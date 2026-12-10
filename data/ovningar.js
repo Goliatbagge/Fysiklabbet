@@ -252450,7 +252450,7 @@ Kontroll: $15 + 285 = 300$, alltså hela mängden.
 **Svar:** 15 liter koncentrat och 285 liter vatten`,
                 },
                 natur: {
-                    question: `Ett hästfoder blandas av havre och korn i förhållandet $2 : 3$, räknat i vikt. Hon ska blanda 80 kg. Hur mycket havre och hur mycket korn behövs?`,
+                    question: `Ett hästfoder blandas av havre och korn i förhållandet $2 : 3$, räknat i vikt. Det ska blandas 80 kg. Hur mycket havre och hur mycket korn behövs?`,
                     answer: { value: 32, unit: 'kg' },
                     solution: `Blandningen har $2 + 3 = 5$ delar. En del är
 
@@ -253666,7 +253666,7 @@ Arbetstiden är alltså $8 + 0{,}25 = 8{,}25$ timmar.
 **Svar:** 8,25 timmar`,
                 },
                 industri: {
-                    question: `En operatör arbetade förmiddagsskiftet från klockan 14.30 till 23.24 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    question: `En operatör arbetade eftermiddagsskiftet från klockan 14.30 till 23.24 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
                     answer: { value: 8.4, unit: 'h' },
                     solution: `Från 14.30 till 23.24 är det 8 timmar och 54 minuter. Rasten räknas bort:
 
@@ -253738,7 +253738,7 @@ Arbetstiden är alltså $4 + 0{,}75 = 4{,}75$ timmar.
 **Svar:** 4,75 timmar`,
                 },
                 vard: {
-                    question: `En undersköterska arbetade kvällspasset från klockan 06.45 till 15.27 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
+                    question: `En undersköterska arbetade dagpasset från klockan 06.45 till 15.27 med 30 minuters rast. Hur lång var arbetstiden i timmar i decimalform?`,
                     answer: { value: 8.2, unit: 'h' },
                     solution: `Från 06.45 till 15.27 är det 8 timmar och 42 minuter. Rasten räknas bort:
 
@@ -256055,7 +256055,7 @@ Det ryms i en påse med 5 kg.
                 `Regeln per kväll ger 120 liter.`,
             ],
             correct: 0,
-            solution: `Per timme: $30 cdot 4 cdot 0{,}2 = 24$ liter. Per kväll: $30 cdot 1 = 30$ liter.
+            solution: `Per timme: $30 \\cdot 4 \\cdot 0{,}2 = 24$ liter. Per kväll: $30 \\cdot 1 = 30$ liter.
 
 $$ 30 - 24 = 6 $$
 
@@ -256068,7 +256068,7 @@ $$ 30 - 24 = 6 $$
             answer: { value: 1600, unit: 'g' },
             solution: `Vattnet är 65 % av mjölets vikt, alltså är vattnet 0,65 gånger mjölet:
 
-$$ dfrac{1,040}{0{,}65} = 1,600 $$
+$$ \\dfrac{1\\,040}{0{,}65} = 1\\,600 $$
 
 **Svar:** 1 600 g`,
         },
@@ -256388,7 +256388,7 @@ $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `Fritidsgården hyr en buss till en utflykt. Bussbolaget tar betalt enligt formeln $K = 1\\,200 + 18 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet kilometer bussen kör. En annan utflykt är 60 km tur och retur. Vad kostar bussen då?`,
+                    question: `Fritidsgården hyr en buss till en utflykt. Bussbolaget tar betalt enligt formeln $K = 1\\,200 + 18 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet kilometer bussen kör. Utflykten är 60 km tur och retur. Vad kostar bussen?`,
                     answer: { value: 2280, unit: 'kr' },
                     solution: `Vi sätter in $s = 60$ i formeln. Multiplikationen räknas före additionen:
 
@@ -258629,14 +258629,14 @@ $$
 Vi dividerar båda led med 3:
 
 $$
-dfrac{3x}{3} = dfrac{1\\,485}{3}
+\\dfrac{3x}{3} = \\dfrac{1\\,485}{3}
 $$
 
 $$
 x = 495
 $$
 
-Kontroll: $59 + 3 cdot 495 = 1\\,544$
+Kontroll: $59 + 3 \\cdot 495 = 1\\,544$
 
 **Svar:** En biljett kostar 495 kr.`,
             // Programvarianter (data/program-1a.js): samma uppställning,
@@ -258664,14 +258664,14 @@ $$
 Vi dividerar båda led med 15:
 
 $$
-dfrac{15x}{15} = dfrac{6\\,750}{15}
+\\dfrac{15x}{15} = \\dfrac{6\\,750}{15}
 $$
 
 $$
 x = 450
 $$
 
-Kontroll: $3\\,600 + 15 cdot 450 = 10\\,350$
+Kontroll: $3\\,600 + 15 \\cdot 450 = 10\\,350$
 
 **Svar:** Lägret får kosta 450 kr per ungdom.`,
                 },
@@ -258697,14 +258697,14 @@ $$
 Vi dividerar båda led med 7:
 
 $$
-dfrac{7x}{7} = dfrac{4\\,760}{7}
+\\dfrac{7x}{7} = \\dfrac{4\\,760}{7}
 $$
 
 $$
 x = 680
 $$
 
-Kontroll: $4\\,800 + 7 cdot 680 = 9\\,560$
+Kontroll: $4\\,800 + 7 \\cdot 680 = 9\\,560$
 
 **Svar:** Timpriset är 680 kr.`,
                 },
@@ -258730,14 +258730,14 @@ $$
 Vi dividerar båda led med 5:
 
 $$
-dfrac{5x}{5} = dfrac{3\\,400}{5}
+\\dfrac{5x}{5} = \\dfrac{3\\,400}{5}
 $$
 
 $$
 x = 680
 $$
 
-Kontroll: $495 + 5 cdot 680 = 3\\,895$
+Kontroll: $495 + 5 \\cdot 680 = 3\\,895$
 
 **Svar:** Timpriset är 680 kr.`,
                 },
@@ -258763,14 +258763,14 @@ $$
 Vi dividerar båda led med 1,5:
 
 $$
-dfrac{1{,}5x}{1{,}5} = dfrac{1\\,650}{1{,}5}
+\\dfrac{1{,}5x}{1{,}5} = \\dfrac{1\\,650}{1{,}5}
 $$
 
 $$
 x = 1\\,100
 $$
 
-Kontroll: $2\\,350 + 1{,}5 cdot 1\\,100 = 4\\,000$
+Kontroll: $2\\,350 + 1{,}5 \\cdot 1\\,100 = 4\\,000$
 
 **Svar:** Timpriset är 1 100 kr.`,
                 },
@@ -258796,14 +258796,14 @@ $$
 Vi dividerar båda led med 80:
 
 $$
-dfrac{80x}{80} = dfrac{200}{80}
+\\dfrac{80x}{80} = \\dfrac{200}{80}
 $$
 
 $$
 x = 2{,}5
 $$
 
-Kontroll: $690 + 80 cdot 2{,}5 = 890$
+Kontroll: $690 + 80 \\cdot 2{,}5 = 890$
 
 **Svar:** Färgen kostar 2,5 kr per gram.`,
                 },
@@ -258829,14 +258829,14 @@ $$
 Vi dividerar båda led med 55:
 
 $$
-dfrac{55x}{55} = dfrac{3\\,300}{55}
+\\dfrac{55x}{55} = \\dfrac{3\\,300}{55}
 $$
 
 $$
 x = 60
 $$
 
-Kontroll: $18\\,000 + 55 cdot 60 = 21\\,300$
+Kontroll: $18\\,000 + 55 \\cdot 60 = 21\\,300$
 
 **Svar:** Provisionen är 60 kr per abonnemang.`,
                 },
@@ -258862,14 +258862,14 @@ $$
 Vi dividerar båda led med 30:
 
 $$
-dfrac{30x}{30} = dfrac{12\\,600}{30}
+\\dfrac{30x}{30} = \\dfrac{12\\,600}{30}
 $$
 
 $$
 x = 420
 $$
 
-Kontroll: $2\\,500 + 30 cdot 420 = 15\\,100$
+Kontroll: $2\\,500 + 30 \\cdot 420 = 15\\,100$
 
 **Svar:** Det kostar 420 kr per deltagare.`,
                 },
@@ -258895,14 +258895,14 @@ $$
 Vi dividerar båda led med 250:
 
 $$
-dfrac{250x}{250} = dfrac{150}{250}
+\\dfrac{250x}{250} = \\dfrac{150}{250}
 $$
 
 $$
 x = 0{,}6
 $$
 
-Kontroll: $45 + 250 cdot 0{,}6 = 195$
+Kontroll: $45 + 250 \\cdot 0{,}6 = 195$
 
 **Svar:** Cykeltiden är 0,6 minuter.`,
                 },
@@ -258928,14 +258928,14 @@ $$
 Vi dividerar båda led med 25:
 
 $$
-dfrac{25x}{25} = dfrac{11\\,250}{25}
+\\dfrac{25x}{25} = \\dfrac{11\\,250}{25}
 $$
 
 $$
 x = 450
 $$
 
-Kontroll: $1\\,200 + 25 cdot 450 = 12\\,450$
+Kontroll: $1\\,200 + 25 \\cdot 450 = 12\\,450$
 
 **Svar:** En bal kostar 450 kr.`,
                 },
@@ -258961,14 +258961,14 @@ $$
 Vi dividerar båda led med 60:
 
 $$
-dfrac{60x}{60} = dfrac{9\\,900}{60}
+\\dfrac{60x}{60} = \\dfrac{9\\,900}{60}
 $$
 
 $$
 x = 165
 $$
 
-Kontroll: $1\\,500 + 60 cdot 165 = 11\\,400$
+Kontroll: $1\\,500 + 60 \\cdot 165 = 11\\,400$
 
 **Svar:** Buffén kostar 165 kr per gäst.`,
                 },
@@ -258994,14 +258994,14 @@ $$
 Vi dividerar båda led med 2,5:
 
 $$
-dfrac{2{,}5x}{2{,}5} = dfrac{1\\,900}{2{,}5}
+\\dfrac{2{,}5x}{2{,}5} = \\dfrac{1\\,900}{2{,}5}
 $$
 
 $$
 x = 760
 $$
 
-Kontroll: $595 + 2{,}5 cdot 760 = 2\\,495$
+Kontroll: $595 + 2{,}5 \\cdot 760 = 2\\,495$
 
 **Svar:** Timpriset är 760 kr.`,
                 },
@@ -259027,14 +259027,14 @@ $$
 Vi dividerar båda led med 6:
 
 $$
-dfrac{6x}{6} = dfrac{1\\,200}{6}
+\\dfrac{6x}{6} = \\dfrac{1\\,200}{6}
 $$
 
 $$
 x = 200
 $$
 
-Kontroll: $800 + 6 cdot 200 = 2\\,000$
+Kontroll: $800 + 6 \\cdot 200 = 2\\,000$
 
 **Svar:** Hon ska få 200 ml dropp per timme.`,
                 },
@@ -259049,11 +259049,11 @@ Kontroll: $800 + 6 cdot 200 = 2\\,000$
 
 Gym A:
 
-$$ 495 + 299 cdot 12 = 495 + 3\\,588 = 4\\,083 $$
+$$ 495 + 299 \\cdot 12 = 495 + 3\\,588 = 4\\,083 $$
 
 Gym B:
 
-$$ 95 + 379 cdot 12 = 95 + 4\\,548 = 4\\,643 $$
+$$ 95 + 379 \\cdot 12 = 95 + 4\\,548 = 4\\,643 $$
 
 Skillnaden:
 
@@ -259070,11 +259070,11 @@ $$ 4\\,643 - 4\\,083 = 560 $$
 
 Firma A:
 
-$$ 1\\,200 + 18 cdot 100 = 1\\,200 + 1\\,800 = 3\\,000 $$
+$$ 1\\,200 + 18 \\cdot 100 = 1\\,200 + 1\\,800 = 3\\,000 $$
 
 Firma B:
 
-$$ 600 + 22 cdot 100 = 600 + 2\\,200 = 2\\,800 $$
+$$ 600 + 22 \\cdot 100 = 600 + 2\\,200 = 2\\,800 $$
 
 Skillnaden:
 
@@ -259089,11 +259089,11 @@ $$ 3\\,000 - 2\\,800 = 200 $$
 
 Firma A:
 
-$$ 900 + 1\\,100 cdot 2 = 900 + 2\\,200 = 3\\,100 $$
+$$ 900 + 1\\,100 \\cdot 2 = 900 + 2\\,200 = 3\\,100 $$
 
 Firma B:
 
-$$ 300 + 1\\,250 cdot 2 = 300 + 2\\,500 = 2\\,800 $$
+$$ 300 + 1\\,250 \\cdot 2 = 300 + 2\\,500 = 2\\,800 $$
 
 Skillnaden:
 
@@ -259108,11 +259108,11 @@ $$ 3\\,100 - 2\\,800 = 300 $$
 
 Avtal A:
 
-$$ 59 + 1{,}2 cdot 400 = 59 + 480 = 539 $$
+$$ 59 + 1{,}2 \\cdot 400 = 59 + 480 = 539 $$
 
 Avtal B:
 
-$$ 29 + 1{,}25 cdot 400 = 29 + 500 = 529 $$
+$$ 29 + 1{,}25 \\cdot 400 = 29 + 500 = 529 $$
 
 Skillnaden:
 
@@ -259127,11 +259127,11 @@ $$ 539 - 529 = 10 $$
 
 Firma A:
 
-$$ 500 + 4 cdot 300 = 500 + 1\\,200 = 1\\,700 $$
+$$ 500 + 4 \\cdot 300 = 500 + 1\\,200 = 1\\,700 $$
 
 Firma B:
 
-$$ 200 + 6 cdot 300 = 200 + 1\\,800 = 2\\,000 $$
+$$ 200 + 6 \\cdot 300 = 200 + 1\\,800 = 2\\,000 $$
 
 Skillnaden:
 
@@ -259146,11 +259146,11 @@ $$ 2\\,000 - 1\\,700 = 300 $$
 
 Terminal A:
 
-$$ 199 + 2{,}5 cdot 300 = 199 + 750 = 949 $$
+$$ 199 + 2{,}5 \\cdot 300 = 199 + 750 = 949 $$
 
 Terminal B:
 
-$$ 99 + 3 cdot 300 = 99 + 900 = 999 $$
+$$ 99 + 3 \\cdot 300 = 99 + 900 = 999 $$
 
 Skillnaden:
 
@@ -259165,11 +259165,11 @@ $$ 999 - 949 = 50 $$
 
 Fraktbolag A:
 
-$$ 150 + 8 cdot 20 = 150 + 160 = 310 $$
+$$ 150 + 8 \\cdot 20 = 150 + 160 = 310 $$
 
 Fraktbolag B:
 
-$$ 90 + 10 cdot 20 = 90 + 200 = 290 $$
+$$ 90 + 10 \\cdot 20 = 90 + 200 = 290 $$
 
 Skillnaden:
 
@@ -259184,11 +259184,11 @@ $$ 310 - 290 = 20 $$
 
 Lokal A:
 
-$$ 4\\,000 + 350 cdot 40 = 4\\,000 + 14\\,000 = 18\\,000 $$
+$$ 4\\,000 + 350 \\cdot 40 = 4\\,000 + 14\\,000 = 18\\,000 $$
 
 Lokal B:
 
-$$ 1\\,500 + 450 cdot 40 = 1\\,500 + 18\\,000 = 19\\,500 $$
+$$ 1\\,500 + 450 \\cdot 40 = 1\\,500 + 18\\,000 = 19\\,500 $$
 
 Skillnaden:
 
@@ -259203,11 +259203,11 @@ $$ 19\\,500 - 18\\,000 = 1\\,500 $$
 
 Maskin A:
 
-$$ 60 + 0{,}5 cdot 100 = 60 + 50 = 110 $$
+$$ 60 + 0{,}5 \\cdot 100 = 60 + 50 = 110 $$
 
 Maskin B:
 
-$$ 15 + 0{,}8 cdot 100 = 15 + 80 = 95 $$
+$$ 15 + 0{,}8 \\cdot 100 = 15 + 80 = 95 $$
 
 Skillnaden:
 
@@ -259222,11 +259222,11 @@ $$ 110 - 95 = 15 $$
 
 Maskinstation A:
 
-$$ 1\\,200 + 850 cdot 6 = 1\\,200 + 5\\,100 = 6\\,300 $$
+$$ 1\\,200 + 850 \\cdot 6 = 1\\,200 + 5\\,100 = 6\\,300 $$
 
 Maskinstation B:
 
-$$ 400 + 1\\,050 cdot 6 = 400 + 6\\,300 = 6\\,700 $$
+$$ 400 + 1\\,050 \\cdot 6 = 400 + 6\\,300 = 6\\,700 $$
 
 Skillnaden:
 
@@ -259241,11 +259241,11 @@ $$ 6\\,700 - 6\\,300 = 400 $$
 
 Firma A:
 
-$$ 400 + 12 cdot 80 = 400 + 960 = 1\\,360 $$
+$$ 400 + 12 \\cdot 80 = 400 + 960 = 1\\,360 $$
 
 Firma B:
 
-$$ 100 + 18 cdot 80 = 100 + 1\\,440 = 1\\,540 $$
+$$ 100 + 18 \\cdot 80 = 100 + 1\\,440 = 1\\,540 $$
 
 Skillnaden:
 
@@ -259260,11 +259260,11 @@ $$ 1\\,540 - 1\\,360 = 180 $$
 
 Firma A:
 
-$$ 500 + 150 cdot 3 = 500 + 450 = 950 $$
+$$ 500 + 150 \\cdot 3 = 500 + 450 = 950 $$
 
 Firma B:
 
-$$ 200 + 200 cdot 3 = 200 + 600 = 800 $$
+$$ 200 + 200 \\cdot 3 = 200 + 600 = 800 $$
 
 Skillnaden:
 
@@ -259279,11 +259279,11 @@ $$ 950 - 800 = 150 $$
 
 Bemanningsföretag A:
 
-$$ 2\\,000 + 750 cdot 10 = 2\\,000 + 7\\,500 = 9\\,500 $$
+$$ 2\\,000 + 750 \\cdot 10 = 2\\,000 + 7\\,500 = 9\\,500 $$
 
 Bemanningsföretag B:
 
-$$ 500 + 850 cdot 10 = 500 + 8\\,500 = 9\\,000 $$
+$$ 500 + 850 \\cdot 10 = 500 + 8\\,500 = 9\\,000 $$
 
 Skillnaden:
 
@@ -259680,13 +259680,13 @@ $$ s = 80 \\cdot 1{,}5 = 120 $$
             solution: `Vi löser ut $t$ genom att dividera båda led med $v$:
 
 $$
-t = dfrac{s}{v}
+t = \\dfrac{s}{v}
 $$
 
 Vi sätter in $s = 150$ och $v = 60$ i formeln för $t$:
 
 $$
-t = dfrac{150}{60} = 2{,}5
+t = \\dfrac{150}{60} = 2{,}5
 $$
 
 **Svar:** Det tar 2,5 timmar.`,
@@ -259699,13 +259699,13 @@ $$
                     solution: `Vi löser ut $n$ genom att dividera båda led med $a$:
 
 $$
-n = dfrac{m}{a}
+n = \\dfrac{m}{a}
 $$
 
 Vi sätter in $m = 4{,}5$ och $a = 0{,}15$ i formeln för $n$:
 
 $$
-n = dfrac{4{,}5}{0{,}15} = 30
+n = \\dfrac{4{,}5}{0{,}15} = 30
 $$
 
 **Svar:** Mjölken räcker till 30 barn.`,
@@ -259716,13 +259716,13 @@ $$
                     solution: `Vi löser ut $b$ genom att dividera båda led med $l$:
 
 $$
-b = dfrac{A}{l}
+b = \\dfrac{A}{l}
 $$
 
 Vi sätter in $A = 21$ och $l = 7$ i formeln för $b$:
 
 $$
-b = dfrac{21}{7} = 3
+b = \\dfrac{21}{7} = 3
 $$
 
 **Svar:** Trädäcket blir 3 m brett.`,
@@ -259733,13 +259733,13 @@ $$
                     solution: `Vi löser ut $I$ genom att dividera båda led med $U$:
 
 $$
-I = dfrac{P}{U}
+I = \\dfrac{P}{U}
 $$
 
 Vi sätter in $P = 1\\,150$ och $U = 230$ i formeln för $I$:
 
 $$
-I = dfrac{1\\,150}{230} = 5
+I = \\dfrac{1\\,150}{230} = 5
 $$
 
 **Svar:** Värmefläkten drar 5 A.`,
@@ -259750,13 +259750,13 @@ $$
                     solution: `Vi löser ut $s$ genom att dividera båda led med $f$:
 
 $$
-s = dfrac{V}{f}
+s = \\dfrac{V}{f}
 $$
 
 Vi sätter in $V = 60$ och $f = 0{,}75$ i formeln för $s$:
 
 $$
-s = dfrac{60}{0{,}75} = 80
+s = \\dfrac{60}{0{,}75} = 80
 $$
 
 **Svar:** Bränslet räcker 80 mil.`,
@@ -259767,13 +259767,13 @@ $$
                     solution: `Vi löser ut $n$ genom att dividera båda led med $p$:
 
 $$
-n = dfrac{I}{p}
+n = \\dfrac{I}{p}
 $$
 
 Vi sätter in $I = 9\\,000$ och $p = 500$ i formeln för $n$:
 
 $$
-n = dfrac{9\\,000}{500} = 18
+n = \\dfrac{9\\,000}{500} = 18
 $$
 
 **Svar:** Det behövs 18 klippningar.`,
@@ -259784,13 +259784,13 @@ $$
                     solution: `Vi löser ut $F$ genom att dividera båda led med $p$:
 
 $$
-F = dfrac{P}{p}
+F = \\dfrac{P}{p}
 $$
 
 Vi sätter in $P = 4\\,500$ och $p = 0{,}05$ i formeln för $F$:
 
 $$
-F = dfrac{4\\,500}{0{,}05} = 90\\,000
+F = \\dfrac{4\\,500}{0{,}05} = 90\\,000
 $$
 
 **Svar:** Säljaren måste sälja för 90 000 kr.`,
@@ -259801,13 +259801,13 @@ $$
                     solution: `Vi löser ut $n$ genom att dividera båda led med $p$:
 
 $$
-n = dfrac{I}{p}
+n = \\dfrac{I}{p}
 $$
 
 Vi sätter in $I = 55\\,000$ och $p = 1\\,100$ i formeln för $n$:
 
 $$
-n = dfrac{55\\,000}{1\\,100} = 50
+n = \\dfrac{55\\,000}{1\\,100} = 50
 $$
 
 **Svar:** Det måste hyras ut 50 rum.`,
@@ -259818,13 +259818,13 @@ $$
                     solution: `Vi löser ut $n$ genom att dividera båda led med $c$:
 
 $$
-n = dfrac{T}{c}
+n = \\dfrac{T}{c}
 $$
 
 Vi sätter in $T = 450$ och $c = 1{,}5$ i formeln för $n$:
 
 $$
-n = dfrac{450}{1{,}5} = 300
+n = \\dfrac{450}{1{,}5} = 300
 $$
 
 **Svar:** Maskinen hinner göra 300 detaljer.`,
@@ -259835,13 +259835,13 @@ $$
                     solution: `Vi löser ut $A$ genom att dividera båda led med $u$:
 
 $$
-A = dfrac{m}{u}
+A = \\dfrac{m}{u}
 $$
 
 Vi sätter in $m = 900$ och $u = 150$ i formeln för $A$:
 
 $$
-A = dfrac{900}{150} = 6
+A = \\dfrac{900}{150} = 6
 $$
 
 **Svar:** Utsädet räcker till 6 hektar.`,
@@ -259852,13 +259852,13 @@ $$
                     solution: `Vi löser ut $n$ genom att dividera båda led med $a$:
 
 $$
-n = dfrac{m}{a}
+n = \\dfrac{m}{a}
 $$
 
 Vi sätter in $m = 10{,}5$ och $a = 0{,}35$ i formeln för $n$:
 
 $$
-n = dfrac{10{,}5}{0{,}35} = 30
+n = \\dfrac{10{,}5}{0{,}35} = 30
 $$
 
 **Svar:** Det räcker till 30 bröd.`,
@@ -259869,13 +259869,13 @@ $$
                     solution: `Vi löser ut $t$ genom att dividera båda led med $q$:
 
 $$
-t = dfrac{V}{q}
+t = \\dfrac{V}{q}
 $$
 
 Vi sätter in $V = 150$ och $q = 0{,}25$ i formeln för $t$:
 
 $$
-t = dfrac{150}{0{,}25} = 600
+t = \\dfrac{150}{0{,}25} = 600
 $$
 
 **Svar:** Det tar 600 sekunder. Det är 10 minuter.`,
@@ -259886,13 +259886,13 @@ $$
                     solution: `Vi löser ut $t$ genom att dividera båda led med $q$:
 
 $$
-t = dfrac{V}{q}
+t = \\dfrac{V}{q}
 $$
 
 Vi sätter in $V = 500$ och $q = 100$ i formeln för $t$:
 
 $$
-t = dfrac{500}{100} = 5
+t = \\dfrac{500}{100} = 5
 $$
 
 **Svar:** Påsen räcker i 5 timmar.`,
@@ -260275,7 +260275,7 @@ $$ n = 33 $$
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Priset för en taxiresa räknas ut med formeln $K = 49 + 13 cdot s$, där $K$ är priset i kronor och $s$ är antalet km. Det kostade 309 kr. Hur många km var det?`,
+            question: `Priset för en taxiresa räknas ut med formeln $K = 49 + 13 \\cdot s$, där $K$ är priset i kronor och $s$ är antalet km. Det kostade 309 kr. Hur många km var det?`,
             answer: { value: 20, unit: 'km' },
             solution: `Vi ställer upp en ekvation:
 
@@ -260292,7 +260292,7 @@ $$
 Vi dividerar båda led med 13:
 
 $$
-s = dfrac{260}{13} = 20
+s = \\dfrac{260}{13} = 20
 $$
 
 **Svar:** 20 km`,
@@ -260300,7 +260300,7 @@ $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `Priset för ett läger räknas ut med formeln $K = 300 + 250 cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 1 550 kr. Hur många nätter var det?`,
+                    question: `Priset för ett läger räknas ut med formeln $K = 300 + 250 \\cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 1 550 kr. Hur många nätter var det?`,
                     answer: { value: 5, unit: 'nätter' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260317,13 +260317,13 @@ $$
 Vi dividerar båda led med 250:
 
 $$
-n = dfrac{1\\,250}{250} = 5
+n = \\dfrac{1\\,250}{250} = 5
 $$
 
 **Svar:** 5 nätter`,
                 },
                 bygg: {
-                    question: `Priset för att hyra en minigrävare räknas ut med formeln $K = 650 + 450 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 350 kr. Hur många timmar var det?`,
+                    question: `Priset för att hyra en minigrävare räknas ut med formeln $K = 650 + 450 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 350 kr. Hur många timmar var det?`,
                     answer: { value: 6, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260340,13 +260340,13 @@ $$
 Vi dividerar båda led med 450:
 
 $$
-t = dfrac{2\\,700}{450} = 6
+t = \\dfrac{2\\,700}{450} = 6
 $$
 
 **Svar:** 6 timmar`,
                 },
                 el: {
-                    question: `Priset för ett elarbete räknas ut med formeln $K = 495 + 640 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 695 kr. Hur många timmar var det?`,
+                    question: `Priset för ett elarbete räknas ut med formeln $K = 495 + 640 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 695 kr. Hur många timmar var det?`,
                     answer: { value: 5, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260363,13 +260363,13 @@ $$
 Vi dividerar båda led med 640:
 
 $$
-t = dfrac{3\\,200}{640} = 5
+t = \\dfrac{3\\,200}{640} = 5
 $$
 
 **Svar:** 5 timmar`,
                 },
                 fordon: {
-                    question: `Priset för en reparation räknas ut med formeln $K = 250 + 1\\,050 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 400 kr. Hur många timmar var det?`,
+                    question: `Priset för en reparation räknas ut med formeln $K = 250 + 1\\,050 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 400 kr. Hur många timmar var det?`,
                     answer: { value: 3, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260386,13 +260386,13 @@ $$
 Vi dividerar båda led med 1 050:
 
 $$
-t = dfrac{3\\,150}{1\\,050} = 3
+t = \\dfrac{3\\,150}{1\\,050} = 3
 $$
 
 **Svar:** 3 timmar`,
                 },
                 frisor: {
-                    question: `Priset för att hyra en frisörstol räknas ut med formeln $K = 1\\,500 + 300 cdot d$, där $K$ är priset i kronor och $d$ är antalet dagar. Det kostade 5 100 kr. Hur många dagar var det?`,
+                    question: `Priset för att hyra en frisörstol räknas ut med formeln $K = 1\\,500 + 300 \\cdot d$, där $K$ är priset i kronor och $d$ är antalet dagar. Det kostade 5 100 kr. Hur många dagar var det?`,
                     answer: { value: 12, unit: 'dagar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260409,13 +260409,13 @@ $$
 Vi dividerar båda led med 300:
 
 $$
-d = dfrac{3\\,600}{300} = 12
+d = \\dfrac{3\\,600}{300} = 12
 $$
 
 **Svar:** 12 dagar`,
                 },
                 handel: {
-                    question: `Priset för en hemleverans räknas ut med formeln $K = 395 + 150 cdot n$, där $K$ är priset i kronor och $n$ är antalet kollin. Det kostade 1 295 kr. Hur många kollin var det?`,
+                    question: `Priset för en hemleverans räknas ut med formeln $K = 395 + 150 \\cdot n$, där $K$ är priset i kronor och $n$ är antalet kollin. Det kostade 1 295 kr. Hur många kollin var det?`,
                     answer: { value: 6, unit: 'kollin' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260432,13 +260432,13 @@ $$
 Vi dividerar båda led med 150:
 
 $$
-n = dfrac{900}{150} = 6
+n = \\dfrac{900}{150} = 6
 $$
 
 **Svar:** 6 kollin`,
                 },
                 hotell: {
-                    question: `Priset för en vistelse räknas ut med formeln $K = 300 + 1\\,200 cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 6 300 kr. Hur många nätter var det?`,
+                    question: `Priset för en vistelse räknas ut med formeln $K = 300 + 1\\,200 \\cdot n$, där $K$ är priset i kronor och $n$ är antalet nätter. Det kostade 6 300 kr. Hur många nätter var det?`,
                     answer: { value: 5, unit: 'nätter' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260455,13 +260455,13 @@ $$
 Vi dividerar båda led med 1 200:
 
 $$
-n = dfrac{6\\,000}{1\\,200} = 5
+n = \\dfrac{6\\,000}{1\\,200} = 5
 $$
 
 **Svar:** 5 nätter`,
                 },
                 industri: {
-                    question: `Priset för laserskärning räknas ut med formeln $K = 400 + 65 cdot n$, där $K$ är priset i kronor och $n$ är antalet plåtar. Det kostade 2 350 kr. Hur många plåtar var det?`,
+                    question: `Priset för laserskärning räknas ut med formeln $K = 400 + 65 \\cdot n$, där $K$ är priset i kronor och $n$ är antalet plåtar. Det kostade 2 350 kr. Hur många plåtar var det?`,
                     answer: { value: 30, unit: 'plåtar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260478,13 +260478,13 @@ $$
 Vi dividerar båda led med 65:
 
 $$
-n = dfrac{1\\,950}{65} = 30
+n = \\dfrac{1\\,950}{65} = 30
 $$
 
 **Svar:** 30 plåtar`,
                 },
                 natur: {
-                    question: `Priset för traktor med förare räknas ut med formeln $K = 800 + 950 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 550 kr. Hur många timmar var det?`,
+                    question: `Priset för traktor med förare räknas ut med formeln $K = 800 + 950 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 550 kr. Hur många timmar var det?`,
                     answer: { value: 5, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260501,13 +260501,13 @@ $$
 Vi dividerar båda led med 950:
 
 $$
-t = dfrac{4\\,750}{950} = 5
+t = \\dfrac{4\\,750}{950} = 5
 $$
 
 **Svar:** 5 timmar`,
                 },
                 restaurang: {
-                    question: `Priset för att hyra en festlokal räknas ut med formeln $K = 2\\,000 + 500 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 000 kr. Hur många timmar var det?`,
+                    question: `Priset för att hyra en festlokal räknas ut med formeln $K = 2\\,000 + 500 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 5 000 kr. Hur många timmar var det?`,
                     answer: { value: 6, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260524,13 +260524,13 @@ $$
 Vi dividerar båda led med 500:
 
 $$
-t = dfrac{3\\,000}{500} = 6
+t = \\dfrac{3\\,000}{500} = 6
 $$
 
 **Svar:** 6 timmar`,
                 },
                 vvs: {
-                    question: `Priset för ett rörjobb räknas ut med formeln $K = 595 + 720 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 475 kr. Hur många timmar var det?`,
+                    question: `Priset för ett rörjobb räknas ut med formeln $K = 595 + 720 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 3 475 kr. Hur många timmar var det?`,
                     answer: { value: 4, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260547,13 +260547,13 @@ $$
 Vi dividerar båda led med 720:
 
 $$
-t = dfrac{2\\,880}{720} = 4
+t = \\dfrac{2\\,880}{720} = 4
 $$
 
 **Svar:** 4 timmar`,
                 },
                 vard: {
-                    question: `Priset för hemtjänst räknas ut med formeln $K = 200 + 335 cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 1 875 kr. Hur många timmar var det?`,
+                    question: `Priset för hemtjänst räknas ut med formeln $K = 200 + 335 \\cdot t$, där $K$ är priset i kronor och $t$ är antalet timmar. Det kostade 1 875 kr. Hur många timmar var det?`,
                     answer: { value: 5, unit: 'timmar' },
                     solution: `Vi ställer upp en ekvation:
 
@@ -260570,7 +260570,7 @@ $$
 Vi dividerar båda led med 335:
 
 $$
-t = dfrac{1\\,675}{335} = 5
+t = \\dfrac{1\\,675}{335} = 5
 $$
 
 **Svar:** 5 timmar`,
@@ -276558,7 +276558,7 @@ $$ 6 \\cdot 9 = 54 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En mindre regnvattentunna har innerdiametern 50 cm och höjden 80 cm. Hur många liter rymmer den?`,
+            question: `En regnvattentunna har innerdiametern 50 cm och höjden 80 cm. Hur många liter rymmer den?`,
             answer: { value: 160, unit: 'liter' },
             solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 2{,}5\\ \\mathrm{dm}$ och höjden $h = 8\\ \\mathrm{dm}$:
 
@@ -276569,7 +276569,7 @@ $$ V = \\pi \\cdot 2{,}5^2 \\cdot 8 \\approx 157{,}1 $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `En större rund plaskpool har diametern 3,0 m, och vattnet ska vara 0,40 m djupt. Hur många liter vatten behövs?`,
+                    question: `En rund plaskpool har diametern 3,0 m, och vattnet ska vara 0,40 m djupt. Hur många liter vatten behövs?`,
                     answer: { value: 2800, unit: 'liter' },
                     solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 15\\ \\mathrm{dm}$ och höjden $h = 4\\ \\mathrm{dm}$:
 
@@ -276587,7 +276587,7 @@ $$ V = \\pi \\cdot 1{,}25^2 \\cdot 10 \\approx 49{,}1 $$
 **Svar:** Det går åt cirka 49 liter.`,
                 },
                 el: {
-                    question: `En mindre varmvattenberedare har en tank med innerdiametern 45 cm och höjden 100 cm. Hur många liter rymmer tanken?`,
+                    question: `En varmvattenberedare har en tank med innerdiametern 45 cm och höjden 100 cm. Hur många liter rymmer tanken?`,
                     answer: { value: 160, unit: 'liter' },
                     solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 2{,}25\\ \\mathrm{dm}$ och höjden $h = 10\\ \\mathrm{dm}$:
 
@@ -276605,7 +276605,7 @@ $$ V = \\pi \\cdot 2{,}5^2 \\cdot 10 \\approx 196{,}3 $$
 **Svar:** Den rymmer cirka 200 liter.`,
                 },
                 frisor: {
-                    question: `En större burk med hårvax har innerdiametern 8,0 cm och höjden 3,0 cm. Hur många milliliter rymmer den?`,
+                    question: `En burk med hårvax har innerdiametern 8,0 cm och höjden 3,0 cm. Hur många milliliter rymmer den?`,
                     answer: { value: 150, unit: 'ml' },
                     solution: `Vi räknar i centimeter, så att volymen blir i milliliter. Radien är $r = 4\\ \\mathrm{cm}$ och höjden $h = 3\\ \\mathrm{cm}$:
 
@@ -276668,7 +276668,7 @@ $$ V = \\pi \\cdot 0{,}08^2 \\cdot 400 \\approx 8{,}0 $$
 **Svar:** Det finns cirka 8,0 liter.`,
                 },
                 vard: {
-                    question: `En mindre syrgastub har innerdiametern 10 cm och höjden 40 cm. Hur många liter rymmer den inuti?`,
+                    question: `En syrgastub har innerdiametern 10 cm och höjden 40 cm. Hur många liter rymmer den inuti?`,
                     answer: { value: 3.1, unit: 'liter' },
                     solution: `Vi räknar i decimeter, så att volymen blir i liter. Radien är $r = 0{,}5\\ \\mathrm{dm}$ och höjden $h = 4\\ \\mathrm{dm}$:
 
@@ -277192,7 +277192,11 @@ $$ \\dfrac{140^\\circ}{2} = 70^\\circ $$
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `En list ska kapas så att två bitar möts i ett rätt hörn. Båda bitarna kapas lika. I vilken vinkel ska de kapas?`,
+            question: `En list ska kapas så att två bitar möts i ett rätt hörn. Båda bitarna kapas lika. I vilken vinkel ska de kapas?
+
+<svg viewBox="-52 -30 232 210" width="336" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två listbitar möts i ett rätt hörn. Snittet går snett genom hörnet, och vinkeln mellan snittet och listens kant är okänd.">
+<polygon points="0,0 170,0 170,40 40,40" fill="#d8b98a" stroke="#2b3a4a" stroke-width="1.5"/><polygon points="0,0 40,40 40,170 0,170" fill="#cfae7c" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="0" x2="40" y2="40" stroke="#c0392b" stroke-width="2"/><polyline points="10,0 10,10 0,10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><path d="M15.6,15.6 A22,22 0 0 0 22,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="28.7" y="16.3" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="115" y="-10" font-size="13" text-anchor="middle" fill="#1d2733">list</text><text x="-10" y="115" font-size="13" text-anchor="end" fill="#1d2733">list</text>
+</svg>`,
             answer: { value: 45, unit: '°' },
             solution: `Hörnet är 90°, och de två bitarna delar det lika: $\\dfrac{90^\\circ}{2} = 45^\\circ$.
 
@@ -277304,7 +277308,11 @@ $$ \\dfrac{720^\\circ}{6} = 120^\\circ $$
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Ett tak är likbent. Taket lutar 35° mot vågrätt på båda sidorna. Hur stor är vinkeln i nocken, högst upp?`,
+            question: `Ett tak är likbent. Taket lutar 35° mot vågrätt på båda sidorna. Hur stor är vinkeln i nocken, högst upp?
+
+<svg viewBox="-28 -156 256 200" width="371" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett likbent tak som lutar 35° på båda sidorna. Vinkeln i nocken är okänd.">
+<line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-70" width="200" height="70" fill="#efe6d6" stroke="#2b3a4a" stroke-width="1.8"/><rect x="84" y="-42" width="30" height="42" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.2"/><rect x="24" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><rect x="144" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><polygon points="0,-70 100,-140 200,-70" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/><line x1="0" y1="-70" x2="200" y2="-70" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><path d="M30,-70 A30,30 0 0 0 24.6,-87.2" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="43.9" y="-79.3" font-size="13" text-anchor="middle" fill="#1d2733">35°</text><path d="M175.4,-87.2 A30,30 0 0 0 170,-70" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="156.1" y="-79.3" font-size="13" text-anchor="middle" fill="#1d2733">35°</text><path d="M83.6,-128.5 A20,20 0 0 0 116.4,-128.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="100" y="-101.5" font-size="13" text-anchor="middle" fill="#1d2733">?</text>
+</svg>`,
             answer: { value: 110, unit: '°' },
             solution: `Taket och den vågräta linjen bildar en triangel. Vinkelsumman är 180°:
 
@@ -277843,7 +277851,11 @@ $$ c = \\sqrt{2} \\approx 1{,}41 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En annan stege är 3,5 m lång och står 1,0 m från väggen. Hur högt upp når den?`,
+            question: `En stege är 3,5 m lång och står med foten 1,0 m från en vägg. Hur högt upp på väggen når den?
+
+<svg viewBox="-78 -212 165.7 244" width="240" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stege lutar mot en vägg. Stegen är 3,5 m, foten står 1,0 m från väggen, och höjden är okänd.">
+<rect x="-18" y="-204" width="18" height="204" fill="#e4dccd" stroke="#2b3a4a" stroke-width="1.5"/><line x1="-18" y1="-9" x2="0" y2="-9" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-9" x2="-9" y2="0" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-18" x2="0" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-27" x2="0" y2="-27" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-27" x2="-9" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-36" x2="0" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-45" x2="0" y2="-45" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-45" x2="-9" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-54" x2="0" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-63" x2="0" y2="-63" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-63" x2="-9" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-72" x2="0" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-81" x2="0" y2="-81" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-81" x2="-9" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-90" x2="0" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-99" x2="0" y2="-99" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-99" x2="-9" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-108" x2="0" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-117" x2="0" y2="-117" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-117" x2="-9" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-126" x2="0" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-135" x2="0" y2="-135" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-135" x2="-9" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-144" x2="0" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-153" x2="0" y2="-153" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-153" x2="-9" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-162" x2="0" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-171" x2="0" y2="-171" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-171" x2="-9" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-180" x2="0" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-189" x2="0" y2="-189" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-189" x2="-9" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-198" x2="0" y2="-198" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-38" y1="0" x2="83.7" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-34" y1="1" x2="-40" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-25" y1="1" x2="-31" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="3.8" y1="-181.1" x2="57.5" y2="-1.1" stroke="#8a6236" stroke-width="2.4"/><line x1="-3.8" y1="-178.9" x2="49.8" y2="1.1" stroke="#8a6236" stroke-width="2.4"/><line x1="6.7" y1="-171.6" x2="-1" y2="-169.3" stroke="#8a6236" stroke-width="1.6"/><line x1="10.7" y1="-158.1" x2="3" y2="-155.9" stroke="#8a6236" stroke-width="1.6"/><line x1="14.7" y1="-144.7" x2="7" y2="-142.4" stroke="#8a6236" stroke-width="1.6"/><line x1="18.7" y1="-131.3" x2="11" y2="-129" stroke="#8a6236" stroke-width="1.6"/><line x1="22.7" y1="-117.9" x2="15" y2="-115.6" stroke="#8a6236" stroke-width="1.6"/><line x1="26.7" y1="-104.5" x2="19" y2="-102.2" stroke="#8a6236" stroke-width="1.6"/><line x1="30.7" y1="-91.1" x2="23" y2="-88.8" stroke="#8a6236" stroke-width="1.6"/><line x1="34.7" y1="-77.6" x2="27" y2="-75.4" stroke="#8a6236" stroke-width="1.6"/><line x1="38.7" y1="-64.2" x2="31" y2="-61.9" stroke="#8a6236" stroke-width="1.6"/><line x1="42.7" y1="-50.8" x2="35" y2="-48.5" stroke="#8a6236" stroke-width="1.6"/><line x1="46.7" y1="-37.4" x2="39" y2="-35.1" stroke="#8a6236" stroke-width="1.6"/><line x1="50.7" y1="-24" x2="43" y2="-21.7" stroke="#8a6236" stroke-width="1.6"/><line x1="54.7" y1="-10.6" x2="47" y2="-8.3" stroke="#8a6236" stroke-width="1.6"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-24" y="-85.5" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="26.8" y="22" font-size="13" text-anchor="middle" fill="#1d2733">1,0 m</text><text x="38.3" y="-88.9" font-size="13" text-anchor="start" fill="#1d2733">3,5 m</text>
+</svg>`,
             answer: { value: 3.4, unit: 'm' },
             solution: `Den sökta sidan är en katet:
 
@@ -277856,7 +277868,11 @@ $$ a = \\sqrt{11{,}25} \\approx 3{,}354 $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `En mindre rutschkana har toppen 1,2 m upp och når marken 1,6 m ut. Hur lång är den?`,
+                    question: `En rutschkana går från toppen av en trappa ned till marken. Toppen är 1,2 m över marken, och rutschkanan når marken 1,6 m från trappan. Hur lång är rutschkanan?
+
+<svg viewBox="-78 -149 292 181" width="423" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rutschkana från en trappa 1,2 m upp till marken 1,6 m från trappan. Rutschkanans längd är okänd.">
+<line x1="-26" y1="0" x2="-6" y2="-135" stroke="#8a6236" stroke-width="3"/><line x1="0" y1="0" x2="0" y2="-135" stroke="#8a6236" stroke-width="3"/><line x1="-22.7" y1="-22.5" x2="0" y2="-22.5" stroke="#8a6236" stroke-width="2"/><line x1="-19.3" y1="-45" x2="0" y2="-45" stroke="#8a6236" stroke-width="2"/><line x1="-16" y1="-67.5" x2="0" y2="-67.5" stroke="#8a6236" stroke-width="2"/><line x1="-12.7" y1="-90" x2="0" y2="-90" stroke="#8a6236" stroke-width="2"/><line x1="-9.3" y1="-112.5" x2="0" y2="-112.5" stroke="#8a6236" stroke-width="2"/><rect x="-10" y="-139" width="14" height="5" fill="#b98a55" stroke="#2b3a4a" stroke-width="1"/><line x1="-44" y1="0" x2="210" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-40" y1="1" x2="-46" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-31" y1="1" x2="-37" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-22" y1="1" x2="-28" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-13" y1="1" x2="-19" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-4" y1="1" x2="-10" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="5" y1="1" x2="-1" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="14" y1="1" x2="8" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="23" y1="1" x2="17" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="32" y1="1" x2="26" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="41" y1="1" x2="35" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="50" y1="1" x2="44" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="59" y1="1" x2="53" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="68" y1="1" x2="62" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="77" y1="1" x2="71" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="86" y1="1" x2="80" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="95" y1="1" x2="89" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="104" y1="1" x2="98" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="113" y1="1" x2="107" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="122" y1="1" x2="116" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="131" y1="1" x2="125" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="140" y1="1" x2="134" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="149" y1="1" x2="143" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="158" y1="1" x2="152" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="167" y1="1" x2="161" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="176" y1="1" x2="170" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="185" y1="1" x2="179" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="194" y1="1" x2="188" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="203" y1="1" x2="197" y2="7" stroke="#7d746a" stroke-width="1"/><polygon points="2.4,-138.2 182.4,-3.2 180,0 0,-135" fill="#e07b39" stroke="#2b3a4a" stroke-width="1.2"/><line x1="0" y1="0" x2="0" y2="-135" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-24" y="-63" font-size="13" text-anchor="end" fill="#1d2733">1,2 m</text><text x="90" y="22" font-size="13" text-anchor="middle" fill="#1d2733">1,6 m</text><text x="97.2" y="-72.6" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 2, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277867,7 +277883,11 @@ $$ c = \\sqrt{4} = 2 $$
 **Svar:** 2,0 m`,
                 },
                 bygg: {
-                    question: `Ett garage ska vara 12,0 m långt och 9,0 m brett. Hur lång ska diagonalen vara?`,
+                    question: `Ett garage ska vara 12,0 m långt och 9,0 m brett. Hur lång är golvets diagonal, från hörn till hörn?
+
+<svg viewBox="-8 -158 257.5 188" width="373" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Garagets golv sett uppifrån, 12,0 m gånger 9,0 m, med en streckad diagonal.">
+<rect x="0" y="-150" width="200" height="150" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-150" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">12,0 m</text><text x="208" y="-70.5" font-size="13" text-anchor="start" fill="#1d2733">9,0 m</text><text x="91.6" y="-81.7" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 15, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277878,7 +277898,11 @@ $$ c = \\sqrt{225} = 15 $$
 **Svar:** 15 m`,
                 },
                 el: {
-                    question: `En stolpe är 6,0 m hög och staget fästs i marken 2,5 m från foten. Hur långt är staget?`,
+                    question: `En stolpe är 6,0 m hög. Ett stag går från stolpens topp ned till marken, 2,5 m från stolpens fot. Hur långt är staget?
+
+<svg viewBox="-68 -194 177 226" width="257" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stolpe som är 6,0 m hög med ett stag från toppen till marken 2,5 m från foten.">
+<rect x="-9" y="-186" width="9" height="186" fill="#b98a55" stroke="#2b3a4a" stroke-width="1.4"/><line x1="-28" y1="0" x2="105" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-24" y1="1" x2="-30" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-15" y1="1" x2="-21" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-6" y1="1" x2="-12" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="3" y1="1" x2="-3" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="12" y1="1" x2="6" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="21" y1="1" x2="15" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="30" y1="1" x2="24" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="39" y1="1" x2="33" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="48" y1="1" x2="42" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="57" y1="1" x2="51" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="66" y1="1" x2="60" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="75" y1="1" x2="69" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="84" y1="1" x2="78" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="93" y1="1" x2="87" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="102" y1="1" x2="96" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="0" y1="-180" x2="75" y2="0" stroke="#8d99a6" stroke-width="2.4"/><rect x="71" y="-3" width="8" height="5" fill="#2b3a4a"/><line x1="0" y1="0" x2="0" y2="-180" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-14" y="-85.5" font-size="13" text-anchor="end" fill="#1d2733">6,0 m</text><text x="37.5" y="22" font-size="13" text-anchor="middle" fill="#1d2733">2,5 m</text><text x="48.6" y="-90.1" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 6.5, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277889,7 +277913,11 @@ $$ c = \\sqrt{42{,}25} = 6{,}5 $$
 **Svar:** 6,5 m`,
                 },
                 fordon: {
-                    question: `En ramp är 2,5 m lång och flaket är 0,90 m högt. Hur långt från bilen når rampen marken?`,
+                    question: `En lastramp går från flaket på en bil ned till marken. Rampen är 2,5 m lång, och flaket är 0,90 m högt. Hur långt från bilen når rampen marken?
+
+<svg viewBox="-142 -83.5 356 115.5" width="516" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som är 2,5 m lång går från ett flak 0,90 m högt ned till marken. Avståndet längs marken är okänt.">
+<rect x="-70" y="-69.5" width="70" height="38.2" fill="#d6dde4" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="-52" cy="-13" r="13" fill="#3b4652"/><circle cx="-52" cy="-13" r="5.9" fill="#c9d0d6"/><line x1="-80" y1="0" x2="210" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-76" y1="1" x2="-82" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-67" y1="1" x2="-73" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-58" y1="1" x2="-64" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-49" y1="1" x2="-55" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-40" y1="1" x2="-46" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-31" y1="1" x2="-37" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-22" y1="1" x2="-28" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-13" y1="1" x2="-19" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-4" y1="1" x2="-10" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="5" y1="1" x2="-1" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="14" y1="1" x2="8" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="23" y1="1" x2="17" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="32" y1="1" x2="26" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="41" y1="1" x2="35" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="50" y1="1" x2="44" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="59" y1="1" x2="53" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="68" y1="1" x2="62" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="77" y1="1" x2="71" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="86" y1="1" x2="80" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="95" y1="1" x2="89" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="104" y1="1" x2="98" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="113" y1="1" x2="107" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="122" y1="1" x2="116" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="131" y1="1" x2="125" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="140" y1="1" x2="134" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="149" y1="1" x2="143" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="158" y1="1" x2="152" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="167" y1="1" x2="161" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="176" y1="1" x2="170" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="185" y1="1" x2="179" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="194" y1="1" x2="188" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="203" y1="1" x2="197" y2="7" stroke="#7d746a" stroke-width="1"/><polygon points="1.1,-72.3 181.1,-2.8 180,0 0,-69.5" fill="#9aa3ab" stroke="#2b3a4a" stroke-width="1.2"/><line x1="0" y1="0" x2="0" y2="-69.5" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><line x1="-82" y1="0" x2="-82" y2="-69.5" stroke="#2b3a4a" stroke-width="1"/><line x1="-87" y1="-69.5" x2="-70" y2="-69.5" stroke="#2b3a4a" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="-87" y1="0" x2="-77" y2="0" stroke="#2b3a4a" stroke-width="0.8"/><text x="-88" y="-30.2" font-size="13" text-anchor="end" fill="#1d2733">0,90 m</text><text x="90" y="22" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="94.3" y="-41.4" font-size="13" text-anchor="start" fill="#1d2733">2,5 m</text>
+</svg>`,
                     answer: { value: 2.3, unit: 'm' },
                     solution: `Den sökta sidan är en katet:
 
@@ -277900,7 +277928,11 @@ $$ b = \\sqrt{5{,}44} \\approx 2{,}332 $$
 **Svar:** Cirka 2,3 m`,
                 },
                 frisor: {
-                    question: `En hög spegel är 50 cm bred och 120 cm hög. Hur lång är diagonalen?`,
+                    question: `En spegel är 50 cm bred och 120 cm hög. Hur lång är diagonalen?
+
+<svg viewBox="-8 -208 148.3 238" width="215" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En rektangulär spegel, 50 cm bred och 120 cm hög, med en streckad diagonal.">
+<rect x="0" y="-200" width="83.3" height="200" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="83.3" y2="-200" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="74.3,0 74.3,-9 83.3,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="41.7" y="20" font-size="13" text-anchor="middle" fill="#1d2733">50 cm</text><text x="91.3" y="-95.5" font-size="13" text-anchor="start" fill="#1d2733">120 cm</text><text x="28.7" y="-100.9" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 130, unit: 'cm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277911,7 +277943,11 @@ $$ c = \\sqrt{16\\,900} = 130 $$
 **Svar:** 130 cm`,
                 },
                 handel: {
-                    question: `En mindre skärm är 89 cm bred och 50 cm hög. Hur lång är diagonalen?`,
+                    question: `En skärm är 89 cm bred och 50 cm hög. Hur lång är diagonalen?
+
+<svg viewBox="-8 -120.4 257.5 150.4" width="373" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En skärm, 89 cm bred och 50 cm hög, med en streckad diagonal.">
+<rect x="0" y="-112.4" width="200" height="112.4" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-112.4" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">89 cm</text><text x="208" y="-51.7" font-size="13" text-anchor="start" fill="#1d2733">50 cm</text><text x="93.1" y="-63.9" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 100, unit: 'cm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277922,7 +277958,11 @@ $$ c = \\sqrt{10\\,421} \\approx 102{,}083 $$
 **Svar:** Cirka 100 cm`,
                 },
                 hotell: {
-                    question: `En annan slinga spänns från 5,0 m höjd till en punkt 3,5 m från väggen. Hur lång måste den vara?`,
+                    question: `En ljusslinga ska spännas från en punkt 5,0 m upp på en vägg ned till en punkt på marken 3,5 m från väggen. Hur lång måste slingan vara?
+
+<svg viewBox="-78 -212 238 244" width="345" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ljusslinga från 5,0 m upp på en vägg till marken 3,5 m från väggen.">
+<rect x="-18" y="-204" width="18" height="204" fill="#e4dccd" stroke="#2b3a4a" stroke-width="1.5"/><line x1="-18" y1="-9" x2="0" y2="-9" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-9" x2="-9" y2="0" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-18" x2="0" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-27" x2="0" y2="-27" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-27" x2="-9" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-36" x2="0" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-45" x2="0" y2="-45" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-45" x2="-9" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-54" x2="0" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-63" x2="0" y2="-63" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-63" x2="-9" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-72" x2="0" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-81" x2="0" y2="-81" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-81" x2="-9" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-90" x2="0" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-99" x2="0" y2="-99" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-99" x2="-9" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-108" x2="0" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-117" x2="0" y2="-117" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-117" x2="-9" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-126" x2="0" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-135" x2="0" y2="-135" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-135" x2="-9" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-144" x2="0" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-153" x2="0" y2="-153" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-153" x2="-9" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-162" x2="0" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-171" x2="0" y2="-171" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-171" x2="-9" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-180" x2="0" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-189" x2="0" y2="-189" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-189" x2="-9" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-198" x2="0" y2="-198" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-38" y1="0" x2="156" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-34" y1="1" x2="-40" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-25" y1="1" x2="-31" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="0" y1="-180" x2="126" y2="0" stroke="#3d4a3a" stroke-width="1.6"/><circle cx="7.6" cy="-174.3" r="2.6" fill="#d9a400"/><circle cx="15.1" cy="-163.7" r="2.6" fill="#c0392b"/><circle cx="22.5" cy="-153" r="2.6" fill="#2f6fb0"/><circle cx="30" cy="-142.4" r="2.6" fill="#2e8b57"/><circle cx="37.4" cy="-131.7" r="2.6" fill="#d9a400"/><circle cx="44.9" cy="-121.1" r="2.6" fill="#c0392b"/><circle cx="52.3" cy="-110.4" r="2.6" fill="#2f6fb0"/><circle cx="59.8" cy="-99.8" r="2.6" fill="#2e8b57"/><circle cx="67.3" cy="-89.1" r="2.6" fill="#d9a400"/><circle cx="74.7" cy="-78.5" r="2.6" fill="#c0392b"/><circle cx="82.2" cy="-67.8" r="2.6" fill="#2f6fb0"/><circle cx="89.6" cy="-57.2" r="2.6" fill="#2e8b57"/><circle cx="97.1" cy="-46.5" r="2.6" fill="#d9a400"/><circle cx="104.5" cy="-35.9" r="2.6" fill="#c0392b"/><circle cx="112" cy="-25.2" r="2.6" fill="#2f6fb0"/><circle cx="119.4" cy="-14.6" r="2.6" fill="#2e8b57"/><circle cx="126" cy="0" r="2.6" fill="#2b3a4a"/><circle cx="0" cy="-180" r="2.6" fill="#2b3a4a"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-24" y="-85.5" font-size="13" text-anchor="end" fill="#1d2733">5,0 m</text><text x="63" y="22" font-size="13" text-anchor="middle" fill="#1d2733">3,5 m</text><text x="72.8" y="-92.4" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 6.1, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277933,7 +277973,11 @@ $$ c = \\sqrt{37{,}25} \\approx 6{,}103 $$
 **Svar:** Cirka 6,1 m`,
                 },
                 industri: {
-                    question: `En plåt är 2,0 m lång och 1,0 m bred. Hur långt blir snittet längs diagonalen?`,
+                    question: `En plåt är 2,0 m lång och 1,0 m bred. Hur långt blir snittet längs diagonalen?
+
+<svg viewBox="-8 -108 257.5 138" width="373" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En plåt, 2,0 m gånger 1,0 m, med en streckad diagonal.">
+<rect x="0" y="-100" width="200" height="100" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-100" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">2,0 m</text><text x="208" y="-45.5" font-size="13" text-anchor="start" fill="#1d2733">1,0 m</text><text x="93.7" y="-58" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 2.2, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277944,7 +277988,11 @@ $$ c = \\sqrt{5} \\approx 2{,}236 $$
 **Svar:** Cirka 2,2 m`,
                 },
                 natur: {
-                    question: `Ett skifte är 600 m långt och 250 m brett. Hur lång blir en brandgata från hörn till hörn?`,
+                    question: `Ett skifte är 600 m långt och 250 m brett. Hur lång blir en brandgata från hörn till hörn?
+
+<svg viewBox="-8 -91.3 257.5 121.3" width="373" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett skifte sett uppifrån, 600 m gånger 250 m, med en streckad brandgata från hörn till hörn.">
+<rect x="0" y="-83.3" width="200" height="83.3" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-83.3" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">600 m</text><text x="208" y="-37.2" font-size="13" text-anchor="start" fill="#1d2733">250 m</text><text x="94.6" y="-50.1" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 650, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277955,7 +278003,11 @@ $$ c = \\sqrt{422\\,500} = 650 $$
 **Svar:** 650 m`,
                 },
                 restaurang: {
-                    question: `Ett bord är 1,5 m långt och 0,80 m brett. Hur lång blir en löpare från hörn till hörn?`,
+                    question: `Ett bord är 1,5 m långt och 0,80 m brett. Hur lång blir en löpare från hörn till hörn?
+
+<svg viewBox="-8 -114.7 265 144.7" width="384" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett bord sett uppifrån, 1,5 m gånger 0,80 m, med en streckad löpare från hörn till hörn.">
+<rect x="0" y="-106.7" width="200" height="106.7" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-106.7" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">1,5 m</text><text x="208" y="-48.8" font-size="13" text-anchor="start" fill="#1d2733">0,80 m</text><text x="93.4" y="-61.2" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 1.7, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277966,7 +278018,11 @@ $$ c = \\sqrt{2{,}89} = 1{,}7 $$
 **Svar:** 1,7 m`,
                 },
                 vvs: {
-                    question: `Två anslutningar skiljer sig 1,5 m i höjd och 2,0 m i sidled. Hur långt blir ett rakt rör mellan dem?`,
+                    question: `Två röranslutningar ska kopplas ihop med ett rakt rör. Den ena anslutningen sitter 1,5 m högre än den andra och 2,0 m längre åt sidan. Hur långt blir röret?
+
+<svg viewBox="-24 -180 275.5 212" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rakt rör mellan två anslutningar. Höjdskillnaden är 1,5 m och avståndet i sidled 2,0 m.">
+<line x1="200" y1="0" x2="200" y2="-150" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="-150" stroke="#9aa3ab" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="0" x2="200" y2="-150" stroke="#2b3a4a" stroke-width="1" /><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-70.5" font-size="13" text-anchor="start" fill="#1d2733">1,5 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">2,0 m</text><text x="92.8" y="-80.1" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 2.5, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -277977,7 +278033,11 @@ $$ c = \\sqrt{6{,}25} = 2{,}5 $$
 **Svar:** 2,5 m`,
                 },
                 vard: {
-                    question: `Ett annat rum är 3,8 m långt och 3,0 m brett. Hur långt är det diagonalt över golvet?`,
+                    question: `Ett rum är 3,8 m långt och 3,0 m brett. Hur långt är det diagonalt över golvet, från hörn till hörn?
+
+<svg viewBox="-8 -165.9 257.5 195.9" width="373" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rum sett uppifrån, 3,8 m gånger 3,0 m, med en streckad diagonal.">
+<rect x="0" y="-157.9" width="200" height="157.9" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><line x1="0" y1="0" x2="200" y2="-157.9" stroke="#2f6fb0" stroke-width="2" stroke-dasharray="7 4"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="#1d2733">3,8 m</text><text x="208" y="-74.4" font-size="13" text-anchor="start" fill="#1d2733">3,0 m</text><text x="91.3" y="-85.4" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 4.8, unit: 'm' },
                     solution: `Den sökta sidan är hypotenusan:
 
@@ -278005,7 +278065,11 @@ $$ c = \\sqrt{2\\,500} = 50 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En stege som är 5,0 m lång står 1,5 m från en vägg. Hur högt upp på väggen når den?`,
+            question: `En stege som är 5,0 m lång står 1,5 m från en vägg. Hur högt upp på väggen når den?
+
+<svg viewBox="-78 -212 168.6 244" width="244" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stege som är 5,0 m lutar mot en vägg med foten 1,5 m från väggen.">
+<rect x="-18" y="-204" width="18" height="204" fill="#e4dccd" stroke="#2b3a4a" stroke-width="1.5"/><line x1="-18" y1="-9" x2="0" y2="-9" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-9" x2="-9" y2="0" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-18" x2="0" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-27" x2="0" y2="-27" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-27" x2="-9" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-36" x2="0" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-45" x2="0" y2="-45" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-45" x2="-9" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-54" x2="0" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-63" x2="0" y2="-63" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-63" x2="-9" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-72" x2="0" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-81" x2="0" y2="-81" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-81" x2="-9" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-90" x2="0" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-99" x2="0" y2="-99" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-99" x2="-9" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-108" x2="0" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-117" x2="0" y2="-117" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-117" x2="-9" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-126" x2="0" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-135" x2="0" y2="-135" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-135" x2="-9" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-144" x2="0" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-153" x2="0" y2="-153" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-153" x2="-9" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-162" x2="0" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-171" x2="0" y2="-171" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-171" x2="-9" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-180" x2="0" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-189" x2="0" y2="-189" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-189" x2="-9" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-198" x2="0" y2="-198" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-38" y1="0" x2="86.6" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-34" y1="1" x2="-40" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-25" y1="1" x2="-31" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="3.8" y1="-181.2" x2="60.4" y2="-1.2" stroke="#8a6236" stroke-width="2.4"/><line x1="-3.8" y1="-178.8" x2="52.8" y2="1.2" stroke="#8a6236" stroke-width="2.4"/><line x1="6.8" y1="-171.7" x2="-0.8" y2="-169.3" stroke="#8a6236" stroke-width="1.6"/><line x1="11" y1="-158.3" x2="3.4" y2="-155.9" stroke="#8a6236" stroke-width="1.6"/><line x1="15.2" y1="-145" x2="7.6" y2="-142.6" stroke="#8a6236" stroke-width="1.6"/><line x1="19.4" y1="-131.6" x2="11.8" y2="-129.2" stroke="#8a6236" stroke-width="1.6"/><line x1="23.6" y1="-118.2" x2="16" y2="-115.8" stroke="#8a6236" stroke-width="1.6"/><line x1="27.8" y1="-104.9" x2="20.2" y2="-102.5" stroke="#8a6236" stroke-width="1.6"/><line x1="32" y1="-91.5" x2="24.4" y2="-89.1" stroke="#8a6236" stroke-width="1.6"/><line x1="36.2" y1="-78.2" x2="28.6" y2="-75.8" stroke="#8a6236" stroke-width="1.6"/><line x1="40.4" y1="-64.8" x2="32.8" y2="-62.4" stroke="#8a6236" stroke-width="1.6"/><line x1="44.6" y1="-51.5" x2="37" y2="-49.1" stroke="#8a6236" stroke-width="1.6"/><line x1="48.8" y1="-38.1" x2="41.2" y2="-35.7" stroke="#8a6236" stroke-width="1.6"/><line x1="53" y1="-24.8" x2="45.4" y2="-22.4" stroke="#8a6236" stroke-width="1.6"/><line x1="57.2" y1="-11.4" x2="49.6" y2="-9" stroke="#8a6236" stroke-width="1.6"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-24" y="-85.5" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="28.3" y="22" font-size="13" text-anchor="middle" fill="#1d2733">1,5 m</text><text x="39.7" y="-89.1" font-size="13" text-anchor="start" fill="#1d2733">5,0 m</text>
+</svg>`,
             answer: { value: 4.8, unit: 'm' },
             solution: `Stegen är hypotenusan. Vi söker en katet:
 
@@ -278044,7 +278108,11 @@ $$ c = \\sqrt{50} \\approx 7{,}07 $$
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Ett hörn ska kontrolleras. Man mäter 3,0 m längs den ena väggen och 4,0 m längs den andra och sätter märken. Hur långt ska det vara mellan märkena om hörnet är rätt?`,
+            question: `Ett hörn ska kontrolleras. Man mäter 3,0 m längs den ena väggen och 4,0 m längs den andra och sätter märken. Hur långt ska det vara mellan märkena om hörnet är rätt?
+
+<svg viewBox="-64 -198 232 234" width="336" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett hörn sett uppifrån. Märken 3,0 m ut längs den ena väggen och 4,0 m ut längs den andra.">
+<rect x="-10" y="-190" width="10" height="200" fill="#cfc4b2" stroke="#2b3a4a" stroke-width="1.4"/><rect x="-10" y="0" width="160" height="10" fill="#cfc4b2" stroke="#2b3a4a" stroke-width="1.4"/><line x1="120" y1="-6" x2="120" y2="6" stroke="#c0392b" stroke-width="2.4"/><line x1="-6" y1="-160" x2="6" y2="-160" stroke="#c0392b" stroke-width="2.4"/><line x1="120" y1="0" x2="0" y2="-160" stroke="#2f6fb0" stroke-width="1.8" stroke-dasharray="7 4"/><text x="60" y="26" font-size="13" text-anchor="middle" fill="#1d2733">3,0 m</text><text x="-16" y="-75.5" font-size="13" text-anchor="end" fill="#1d2733">4,0 m</text><text x="50.4" y="-68.3" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text><polyline points="10,0 10,-10 0,-10" fill="none" stroke="#2b3a4a" stroke-width="1.2"/>
+</svg>`,
             answer: { value: 5, unit: 'm' },
             solution: `$$ c^2 = 3{,}0^2 + 4{,}0^2 = 9 + 16 = 25 $$
 
@@ -278084,12 +278152,16 @@ Arean:
 
 $$ A = \\dfrac{10 \\cdot 12}{2} = 60 $$
 
-**Svar:** $60 mathrm{cm}^2$`,
+**Svar:** $60 \\mathrm{cm}^2$`,
         },
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `Ett hus är 8,0 m brett. Taknocken ligger mitt på huset, 2,5 m över väggarnas överkant. Hur långa är takbjälkarna från väggens överkant upp till nocken?`,
+            question: `Ett hus är 8,0 m brett. Taknocken ligger mitt på huset, 2,5 m över väggarnas överkant. Hur långa är takbjälkarna från väggens överkant upp till nocken?
+
+<svg viewBox="-28 -148.5 256 192.5" width="371" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett hus som är 8,0 m brett. Nocken ligger mitt på, 2,5 m över väggarnas överkant.">
+<line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-70" width="200" height="70" fill="#efe6d6" stroke="#2b3a4a" stroke-width="1.8"/><rect x="84" y="-42" width="30" height="42" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.2"/><rect x="24" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><rect x="144" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><polygon points="0,-70 100,-132.5 200,-70" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/><line x1="0" y1="-70" x2="200" y2="-70" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="100" y1="-70" x2="100" y2="-132.5" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="108,-70 108,-78 100,-78" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="106" y="-93.2" font-size="13" text-anchor="start" fill="#1d2733">2,5 m</text><line x1="0" y1="16" x2="200" y2="16" stroke="#2b3a4a" stroke-width="1"/><polygon points="0,16 8,12.5 8,19.5" fill="#2b3a4a"/><polygon points="200,16 192,12.5 192,19.5" fill="#2b3a4a"/><line x1="0" y1="3" x2="0" y2="22" stroke="#2b3a4a" stroke-width="0.8"/><line x1="200" y1="3" x2="200" y2="22" stroke="#2b3a4a" stroke-width="0.8"/><text x="100" y="34" font-size="13" text-anchor="middle" fill="#1d2733">8,0 m</text><text x="55.3" y="-88.3" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
             answer: { value: 4.7, unit: 'm' },
             solution: `En takbjälke är hypotenusa. Kateterna är halva bredden, 4,0 m, och höjden 2,5 m:
 
@@ -278130,7 +278202,11 @@ $$ c = \\sqrt{80} \\approx 8{,}94 $$
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `En båt kör 6,0 km rakt österut och sedan 8,0 km rakt norrut. Hur långt är det fågelvägen tillbaka till starten?`,
+            question: `En båt kör 6,0 km rakt österut och sedan 8,0 km rakt norrut. Hur långt är det fågelvägen tillbaka till starten?
+
+<svg viewBox="-54 -184 250 214" width="363" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Båtens väg: 6,0 km österut och sedan 8,0 km norrut. Den streckade sträckan tillbaka till start är okänd.">
+<circle cx="0" cy="0" r="4" fill="#2b3a4a"/><text x="-8" y="16" font-size="13" text-anchor="end" fill="#1d2733">Start</text><line x1="0" y1="0" x2="122" y2="0" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="butt"/><polygon points="132,0 122,5 122,-5" fill="#2f6fb0"/><line x1="132" y1="0" x2="132" y2="-166" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="butt"/><polygon points="132,-176 137,-166 127,-166" fill="#2f6fb0"/><line x1="132" y1="-176" x2="0" y2="0" stroke="#2b3a4a" stroke-width="1.6" stroke-dasharray="7 4"/><polyline points="123,0 123,-9 132,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="66" y="20" font-size="13" text-anchor="middle" fill="#1d2733">6,0 km</text><text x="140" y="-83.5" font-size="13" text-anchor="start" fill="#1d2733">8,0 km</text><text x="75.6" y="-76.3" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><line x1="-30" y1="-136" x2="-30" y2="-160" stroke="#2b3a4a" stroke-width="1.6" stroke-linecap="butt"/><polygon points="-30,-170 -25,-160 -35,-160" fill="#2b3a4a"/><text x="-30" y="-122" font-size="13" text-anchor="middle" fill="#1d2733">N</text>
+</svg>`,
             answer: { value: 10, unit: 'km' },
             solution: `Vägen österut och vägen norrut bildar en rät vinkel:
 
@@ -278278,7 +278354,12 @@ $$ x = 12 \\cdot \\sin 40^\\circ \\approx 7{,}713 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En annan ramp stiger 0,50 m på 7,0 m vågrätt. Hur många grader lutar den?`,
+            question: `En ramp stiger 0,50 m på 7,0 m räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som stiger 0,50 m på 7,0 m vågrätt. Lutningsvinkeln är okänd.">
+<polygon points="0,0 200,-30 200,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">0,50 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">7,0 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="117.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
             answer: { value: 4.1, unit: '°' },
             solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278289,7 +278370,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}50}{7{,}0}\\right) \\approx 4{,}086^\\
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `En annan backe är 1,8 m hög och 6,0 m lång vågrätt. Hur många grader lutar den?`,
+                    question: `En backe på lekplatsen är 1,8 m hög och 6,0 m lång räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -90 275.5 122" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En backe som är 1,8 m hög och 6,0 m lång vågrätt.">
+<polygon points="0,0 200,-60.00000000000001 200,0" fill="#cfe0b4" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-25.5" font-size="13" text-anchor="start" fill="#1d2733">1,8 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">6,0 m</text><path d="M30,0 A30,30 0 0 0 28.7,-8.6" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="37.8" y="-18" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 17, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278298,7 +278383,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{1{,}8}{6{,}0}\\right) \\approx 16{,}7^\\ci
 **Svar:** Cirka 17°`,
                 },
                 bygg: {
-                    question: `Ett garagetak stiger 1,5 m på 5,0 m vågrätt. Hur många grader lutar det?`,
+                    question: `Ett garagetak stiger 1,5 m på 5,0 m vågrätt. Hur många grader lutar det?
+
+<svg viewBox="-24 -90 275.5 122" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett tak som stiger 1,5 m på 5,0 m vågrätt.">
+<polygon points="0,0 200,-60 200,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-25.5" font-size="13" text-anchor="start" fill="#1d2733">1,5 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">5,0 m</text><path d="M30,0 A30,30 0 0 0 28.7,-8.6" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="37.8" y="-18" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 17, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278307,7 +278396,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{1{,}5}{5{,}0}\\right) \\approx 16{,}7^\\ci
 **Svar:** Cirka 17°`,
                 },
                 el: {
-                    question: `En annan panel är 0,45 m högre baktill, och avståndet är 1,2 m vågrätt. Hur många grader lutar den?`,
+                    question: `En solpanel lutar så att bakkanten är 0,45 m högre än framkanten. Avståndet mellan kanterna är 1,2 m räknat vågrätt. Hur många grader lutar panelen?
+
+<svg viewBox="-24 -105 283 137" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En solpanel med bakkanten 0,45 m högre än framkanten, 1,2 m vågrätt.">
+<line x1="200.00000000000003" y1="0" x2="200" y2="-75" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200.00000000000003" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polygon points="0,0 200,-75 197.9,-80.6 -2.1,-5.6" fill="#2c4a73" stroke="#2b3a4a" stroke-width="1.2"/><line x1="200" y1="0" x2="200" y2="-75" stroke="#8d99a6" stroke-width="2.4"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-33" font-size="13" text-anchor="start" fill="#1d2733">0,45 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">1,2 m</text><path d="M30,0 A30,30 0 0 0 28.1,-10.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="39.8" y="-32" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 21, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278316,7 +278409,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}45}{1{,}2}\\right) \\approx 20{,}56^\\
 **Svar:** Cirka 21°`,
                 },
                 fordon: {
-                    question: `En annan ramp når 0,80 m upp och marken 3,5 m från bilen. Hur många grader lutar den?`,
+                    question: `En lastramp går från flaket på en bil ned till marken. Flaket är 0,80 m högt, och rampen når marken 3,5 m från bilen, räknat vågrätt. Hur många grader lutar rampen?
+
+<svg viewBox="-142 -55.1 356 87.1" width="516" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp från ett flak 0,80 m högt till marken 3,5 m från bilen.">
+<rect x="-70" y="-41.1" width="70" height="22.6" fill="#d6dde4" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="-52" cy="-9.1" r="9.1" fill="#3b4652"/><circle cx="-52" cy="-9.1" r="4.1" fill="#c9d0d6"/><line x1="-80" y1="0" x2="210" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-76" y1="1" x2="-82" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-67" y1="1" x2="-73" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-58" y1="1" x2="-64" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-49" y1="1" x2="-55" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-40" y1="1" x2="-46" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-31" y1="1" x2="-37" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-22" y1="1" x2="-28" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-13" y1="1" x2="-19" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-4" y1="1" x2="-10" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="5" y1="1" x2="-1" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="14" y1="1" x2="8" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="23" y1="1" x2="17" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="32" y1="1" x2="26" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="41" y1="1" x2="35" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="50" y1="1" x2="44" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="59" y1="1" x2="53" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="68" y1="1" x2="62" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="77" y1="1" x2="71" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="86" y1="1" x2="80" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="95" y1="1" x2="89" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="104" y1="1" x2="98" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="113" y1="1" x2="107" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="122" y1="1" x2="116" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="131" y1="1" x2="125" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="140" y1="1" x2="134" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="149" y1="1" x2="143" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="158" y1="1" x2="152" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="167" y1="1" x2="161" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="176" y1="1" x2="170" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="185" y1="1" x2="179" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="194" y1="1" x2="188" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="203" y1="1" x2="197" y2="7" stroke="#7d746a" stroke-width="1"/><polygon points="0.7,-44.1 180.7,-2.9 180,0 0,-41.1" fill="#9aa3ab" stroke="#2b3a4a" stroke-width="1.2"/><line x1="0" y1="0" x2="0" y2="-41.1" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><line x1="-82" y1="0" x2="-82" y2="-41.1" stroke="#2b3a4a" stroke-width="1"/><line x1="-87" y1="-41.1" x2="-70" y2="-41.1" stroke="#2b3a4a" stroke-width="0.8" stroke-dasharray="3 2"/><line x1="-87" y1="0" x2="-77" y2="0" stroke="#2b3a4a" stroke-width="0.8"/><text x="-88" y="-16.1" font-size="13" text-anchor="end" fill="#1d2733">0,80 m</text><text x="90" y="22" font-size="13" text-anchor="middle" fill="#1d2733">3,5 m</text><path d="M156.6,-5.3 A24,24 0 0 0 156,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="144.3" y="-13.6" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 13, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278325,7 +278422,12 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}80}{3{,}5}\\right) \\approx 12{,}88^\\
 **Svar:** Cirka 13°`,
                 },
                 frisor: {
-                    question: `En annan ramp stiger 0,15 m på 1,2 m vågrätt. Hur många grader lutar den?`,
+                    question: `En ramp vid salongens entré stiger 0,15 m på 1,2 m räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som stiger 0,15 m på 1,2 m vågrätt.">
+<polygon points="0,0 200.00000000000003,-30 200.00000000000003,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">0,15 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">1,2 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="117.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
                     answer: { value: 7.1, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278334,7 +278436,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}15}{1{,}2}\\right) \\approx 7{,}125^\\
 **Svar:** Cirka 7,1°`,
                 },
                 handel: {
-                    question: `Ett annat rullband stiger 4,0 m på 20 m vågrätt. Hur många grader lutar det?`,
+                    question: `Ett rullband i ett varuhus stiger 4,0 m på 20 m räknat vågrätt. Hur många grader lutar det?
+
+<svg viewBox="-24 -70 275.5 102" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rullband som stiger 4,0 m på 20 m vågrätt.">
+<line x1="200" y1="0" x2="200" y2="-40" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="-1" y1="-4.9" x2="199" y2="-44.9" stroke="#3b4652" stroke-width="2.4"/><line x1="0" y1="0" x2="200" y2="-40" stroke="#3b4652" stroke-width="2.4"/><circle cx="-0.5" cy="-2.5" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="49.5" cy="-12.5" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="99.5" cy="-22.5" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="149.5" cy="-32.5" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="199.5" cy="-42.5" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><rect x="181.4" y="-53.4" width="14" height="12" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1" transform="rotate(-11.3 188.2 -37.6)"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-15.5" font-size="13" text-anchor="start" fill="#1d2733">4,0 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">20 m</text><path d="M30,0 A30,30 0 0 0 29.4,-5.9" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="45.1" y="-25.2" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 11, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278343,7 +278449,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{4{,}0}{20}\\right) \\approx 11{,}31^\\circ
 **Svar:** Cirka 11°`,
                 },
                 hotell: {
-                    question: `I en källartrappa är varje steg 20 cm högt och 25 cm djupt. Hur många grader lutar trappan?`,
+                    question: `I en källartrappa är varje steg 20 cm högt och 25 cm djupt. Hur många grader lutar trappan?
+
+<svg viewBox="-74 -164 282 180" width="409" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En trappa där varje steg är 20 cm högt och 25 cm djupt. Trappans lutning är streckad.">
+<line x1="-20" y1="0" x2="200" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><path d="M0,0 L0,-27.2 L34,-27.2 L34,-54.4 L68,-54.4 L68,-81.6 L102,-81.6 L102,-108.8 L136,-108.8 L136,-136 L170,-136 L170,0 Z" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.6" stroke-linejoin="round"/><line x1="0" y1="0" x2="170" y2="-136" stroke="#2f6fb0" stroke-width="1.8" stroke-dasharray="7 4"/><text x="130" y="-117.9" font-size="13" text-anchor="end" fill="#1d2733">20 cm</text><text x="153" y="-144" font-size="13" text-anchor="middle" fill="#1d2733">25 cm</text><path d="M40,0 A40,40 0 0 0 31.2,-25" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="52.8" y="-14" font-size="13" text-anchor="middle" fill="#1d2733">?</text>
+</svg>`,
                     answer: { value: 39, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278352,7 +278462,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{20}{25}\\right) \\approx 38{,}66^\\circ $$
 **Svar:** Cirka 39°`,
                 },
                 industri: {
-                    question: `Ett annat band stiger 2,0 m på 5,0 m vågrätt. Hur många grader lutar det?`,
+                    question: `Ett transportband stiger 2,0 m på 5,0 m räknat vågrätt. Hur många grader lutar det?
+
+<svg viewBox="-24 -110 275.5 142" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett transportband som stiger 2,0 m på 5,0 m vågrätt.">
+<line x1="200" y1="0" x2="200" y2="-80" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="-1.9" y1="-4.6" x2="198.1" y2="-84.6" stroke="#3b4652" stroke-width="2.4"/><line x1="0" y1="0" x2="200" y2="-80" stroke="#3b4652" stroke-width="2.4"/><circle cx="-0.9" cy="-2.3" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="49.1" cy="-22.3" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="99.1" cy="-42.3" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="149.1" cy="-62.3" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><circle cx="199.1" cy="-82.3" r="2.6" fill="#c9d0d6" stroke="#3b4652" stroke-width="1"/><rect x="181.4" y="-90" width="14" height="12" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1" transform="rotate(-21.8 188.9 -75.5)"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-35.5" font-size="13" text-anchor="start" fill="#1d2733">2,0 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">5,0 m</text><path d="M30,0 A30,30 0 0 0 27.9,-11.1" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="39" y="-32.9" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+</svg>`,
                     answer: { value: 22, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278361,7 +278475,12 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{2{,}0}{5{,}0}\\right) \\approx 21{,}8^\\ci
 **Svar:** Cirka 22°`,
                 },
                 natur: {
-                    question: `En annan väg stiger 6,0 m på 100 m vågrätt. Hur många grader lutar den?`,
+                    question: `En skogsväg stiger 6,0 m på 100 m räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -60 275.5 110" width="399" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En väg som stiger 6,0 m på 100 m vågrätt.">
+<line x1="200" y1="0" x2="200" y2="-30" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="-30" stroke="#55595e" stroke-width="5"/><line x1="0" y1="0" x2="200" y2="-30" stroke="#f2efe6" stroke-width="1" stroke-dasharray="6 6"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">6,0 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">100 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="113.8" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
                     answer: { value: 3.4, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278370,7 +278489,12 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{6{,}0}{100}\\right) \\approx 3{,}434^\\cir
 **Svar:** Cirka 3,4°`,
                 },
                 restaurang: {
-                    question: `En annan ramp stiger 0,40 m på 4,0 m vågrätt. Hur många grader lutar den?`,
+                    question: `En ramp vid restaurangens entré stiger 0,40 m på 4,0 m räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som stiger 0,40 m på 4,0 m vågrätt.">
+<polygon points="0,0 200,-30 200,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">0,40 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">4,0 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="117.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
                     answer: { value: 5.7, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278379,7 +278503,12 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}40}{4{,}0}\\right) \\approx 5{,}711^\\
 **Svar:** Cirka 5,7°`,
                 },
                 vvs: {
-                    question: `Ett annat rör faller 0,10 m på 12 m vågrätt. Hur många grader lutar det?`,
+                    question: `Ett avloppsrör faller 0,10 m på 12 m räknat vågrätt. Hur många grader lutar det?
+
+<svg viewBox="-59 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rör som faller 0,10 m på 12 m vågrätt.">
+<line x1="0" y1="0" x2="0" y2="-30" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="200" y1="0" x2="0" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="200" y1="0" x2="0" y2="-30" stroke="#9aa3ab" stroke-width="7" stroke-linecap="round"/><line x1="200" y1="0" x2="0" y2="-30" stroke="#2b3a4a" stroke-width="1" /><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-8" y="-10.5" font-size="13" text-anchor="end" fill="#1d2733">0,10 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">12 m</text><path d="M170.3,-4.5 A30,30 0 0 0 170,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="159.4" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="82.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
                     answer: { value: 0.48, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278388,7 +278517,12 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{0{,}10}{12}\\right) \\approx 0{,}477^\\cir
 **Svar:** Cirka 0,48°`,
                 },
                 vard: {
-                    question: `En annan ramp stiger 0,25 m på 3,6 m vågrätt. Hur många grader lutar den?`,
+                    question: `En ramp vid entrén till ett äldreboende stiger 0,25 m på 3,6 m räknat vågrätt. Hur många grader lutar den?
+
+<svg viewBox="-24 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som stiger 0,25 m på 3,6 m vågrätt.">
+<polygon points="0,0 200,-30 200,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">0,25 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">3,6 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="117.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
                     answer: { value: 4, unit: '°' },
                     solution: `Höjden är motstående katet och den vågräta längden närliggande katet:
 
@@ -278422,7 +278556,12 @@ $$ x = 8{,}0 \\cdot \\cos 55^\\circ \\approx 4{,}589 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En väg stiger 6 m på 100 m räknat vågrätt. Hur många grader lutar vägen?`,
+            question: `En väg stiger 6 m på 100 m räknat vågrätt. Hur många grader lutar vägen?
+
+<svg viewBox="-24 -60 260.5 110" width="378" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En väg som stiger 6 m på 100 m vågrätt.">
+<line x1="200" y1="0" x2="200" y2="-30" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="-30" stroke="#55595e" stroke-width="5"/><line x1="0" y1="0" x2="200" y2="-30" stroke="#f2efe6" stroke-width="1" stroke-dasharray="6 6"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">6 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">100 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="106.3" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
             answer: { value: 3.4, unit: '°' },
             solution: `Höjden är motstående katet och längden närliggande katet:
 
@@ -278448,7 +278587,11 @@ $$ \\alpha = \\tan^{-1}\\left(\\dfrac{6}{100}\\right) \\approx 3{,}434^\\circ $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `Ett barn flyger drake med ett snöre som är 50 m långt. Snöret bildar vinkeln 60° med marken. Hur högt upp är draken? Bortse från hur högt handen är.`,
+            question: `Ett barn flyger drake med ett snöre som är 50 m långt. Snöret bildar vinkeln 60° med marken. Hur högt upp är draken? Bortse från hur högt handen är.
+
+<svg viewBox="-28 -194.5 187 208.5" width="271" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett drakssnöre som är 50 m bildar vinkeln 60° med marken. Drakens höjd är okänd.">
+<line x1="-20" y1="0" x2="135" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="0" y1="0" x2="95" y2="-164.5" stroke="#2b3a4a" stroke-width="1.3"/><g transform="translate(95 -164.5) rotate(-20)"><polygon points="0,-14 11,0 0,22 -11,0" fill="#e07b39" stroke="#2b3a4a" stroke-width="1.2"/><line x1="0" y1="-14" x2="0" y2="22" stroke="#2b3a4a" stroke-width="0.8"/><line x1="-11" y1="0" x2="11" y2="0" stroke="#2b3a4a" stroke-width="0.8"/><path d="M0,22 q6,8 0,14 q-6,8 0,14" fill="none" stroke="#2b3a4a" stroke-width="1"/></g><line x1="95" y1="-164.5" x2="95" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="86,0 86,-9 95,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><circle cx="0" cy="0" r="2.8" fill="#2b3a4a"/><text x="57.9" y="-71.8" font-size="13" text-anchor="start" fill="#1d2733">50 m</text><text x="121" y="-77.8" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><path d="M30,0 A30,30 0 0 0 15,-26" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="39.8" y="-18.5" font-size="13" text-anchor="middle" fill="#1d2733">60°</text>
+</svg>`,
             answer: { value: 43, unit: 'm' },
             solution: `Snöret är hypotenusa och höjden motstående katet:
 
@@ -278459,7 +278602,11 @@ $$ 50 \\cdot \\sin 60^\\circ \\approx 43{,}30 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `Solen står 30° över horisonten. Ett träd kastar en skugga som är 20 m lång. Hur högt är trädet?`,
+            question: `Solen står 30° över horisonten. Ett träd kastar en skugga som är 20 m lång. Hur högt är trädet?
+
+<svg viewBox="-69.4 -143.5 303.4 175.5" width="440" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett träd kastar en skugga som är 20 m. Solstrålen bildar 30° med marken.">
+<line x1="-30" y1="0" x2="230" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-26" y1="1" x2="-32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-17" y1="1" x2="-23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-8" y1="1" x2="-14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="1" y1="1" x2="-5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="10" y1="1" x2="4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="19" y1="1" x2="13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="28" y1="1" x2="22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="37" y1="1" x2="31" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="46" y1="1" x2="40" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="55" y1="1" x2="49" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="64" y1="1" x2="58" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="73" y1="1" x2="67" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="82" y1="1" x2="76" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="91" y1="1" x2="85" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="100" y1="1" x2="94" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="109" y1="1" x2="103" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="118" y1="1" x2="112" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="127" y1="1" x2="121" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="136" y1="1" x2="130" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="145" y1="1" x2="139" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="154" y1="1" x2="148" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="163" y1="1" x2="157" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="172" y1="1" x2="166" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="181" y1="1" x2="175" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="190" y1="1" x2="184" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="199" y1="1" x2="193" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="208" y1="1" x2="202" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="217" y1="1" x2="211" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="226" y1="1" x2="220" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-3" width="200" height="3" fill="#6b6259" opacity="0.55"/><rect x="-4" y="-63.5" width="8" height="63.5" fill="#8a6236" stroke="#2b3a4a" stroke-width="1"/><ellipse cx="0" cy="-71.6" rx="25.4" ry="43.9" fill="#7fae6a" stroke="#2b3a4a" stroke-width="1.2"/><line x1="0" y1="-115.5" x2="200" y2="0" stroke="#d9a400" stroke-width="1.6" stroke-dasharray="6 4"/><circle cx="204" cy="-121.5" r="12" fill="#f4c542" stroke="#c99a12" stroke-width="1.2"/><line x1="-35.4" y1="-115.5" x2="-35.4" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="-35.4" y1="-115.5" x2="0" y2="-115.5" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><text x="-41.4" y="-53.2" font-size="13" text-anchor="end" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">20 m</text><path d="M170.6,-17 A34,34 0 0 0 166,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="151.7" y="-8.4" font-size="13" text-anchor="middle" fill="#1d2733">30°</text>
+</svg>`,
             answer: { value: 12, unit: 'm' },
             solution: `Skuggan är närliggande katet och trädet motstående katet:
 
@@ -278479,7 +278626,11 @@ $$ 20 \\cdot \\tan 30^\\circ \\approx 11{,}55 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `Ett hus är 9,0 m brett och nocken ligger mitt på. Taket lutar 30°. Hur högt över väggarnas överkant ligger nocken?`,
+            question: `Ett hus är 9,0 m brett och nocken ligger mitt på. Taket lutar 30°. Hur högt över väggarnas överkant ligger nocken?
+
+<svg viewBox="-28 -143.7 256 187.7" width="371" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett hus som är 9,0 m brett med taket lutande 30°. Nockens höjd över väggarna är okänd.">
+<line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-70" width="200" height="70" fill="#efe6d6" stroke="#2b3a4a" stroke-width="1.8"/><rect x="84" y="-42" width="30" height="42" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.2"/><rect x="24" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><rect x="144" y="-50" width="28" height="22" fill="#dbe7f0" stroke="#2b3a4a" stroke-width="1.2"/><polygon points="0,-70 100,-127.7 200,-70" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2" stroke-linejoin="round"/><line x1="0" y1="-70" x2="200" y2="-70" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="100" y1="-70" x2="100" y2="-127.7" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><polyline points="108,-70 108,-78 100,-78" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="106" y="-90.9" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><line x1="0" y1="16" x2="200" y2="16" stroke="#2b3a4a" stroke-width="1"/><polygon points="0,16 8,12.5 8,19.5" fill="#2b3a4a"/><polygon points="200,16 192,12.5 192,19.5" fill="#2b3a4a"/><line x1="0" y1="3" x2="0" y2="22" stroke="#2b3a4a" stroke-width="0.8"/><line x1="200" y1="3" x2="200" y2="22" stroke="#2b3a4a" stroke-width="0.8"/><text x="100" y="34" font-size="13" text-anchor="middle" fill="#1d2733">9,0 m</text><path d="M30,-70 A30,30 0 0 0 26,-85" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="44.4" y="-77.4" font-size="13" text-anchor="middle" fill="#1d2733">30°</text>
+</svg>`,
             answer: { value: 2.6, unit: 'm' },
             solution: `Den närliggande kateten är halva bredden, 4,5 m. Höjden är motstående katet:
 
@@ -278490,7 +278641,11 @@ $$ 4{,}5 \\cdot \\tan 30^\\circ \\approx 2{,}598 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `Ett flygplan stiger med vinkeln 12°. När det har flugit 5,0 km i luften, hur högt upp är det?`,
+            question: `Ett flygplan stiger med vinkeln 12°. När det har flugit 5,0 km i luften, hur högt upp är det?
+
+<svg viewBox="-24 -72.5 248 104.5" width="360" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett flygplan stiger med vinkeln 12°. Det har flugit 5,0 km. Höjden är okänd.">
+<line x1="200" y1="0" x2="200" y2="-42.5" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="0" y1="0" x2="200" y2="-42.5" stroke="#2b3a4a" stroke-width="1.8" stroke-dasharray="7 4"/><g transform="translate(200 -42.5) rotate(-12)"><path d="M-22,-2 L6,-2 Q12,0 6,2 L-22,2 Z" fill="#dfe5ea" stroke="#2b3a4a" stroke-width="1.2"/><path d="M-8,-2 L-14,-12 L-10,-12 L-1,-2 Z M-8,2 L-14,10 L-10,10 L-1,2 Z M-22,-2 L-26,-9 L-22,-9 L-17,-2 Z" fill="#dfe5ea" stroke="#2b3a4a" stroke-width="1"/></g><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-16.8" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><text x="97.5" y="-28.5" font-size="13" text-anchor="middle" fill="#1d2733">5,0 km</text><path d="M30,0 A30,30 0 0 0 29.3,-6.2" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="39.5" y="-14.8" font-size="13" text-anchor="middle" fill="#1d2733">12°</text>
+</svg>`,
             answer: { value: 1, unit: 'km' },
             solution: `Flygsträckan är hypotenusa och höjden motstående katet:
 
@@ -278516,7 +278671,11 @@ $$ 5{,}0 \\cdot \\sin 12^\\circ \\approx 1{,}040 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `En stege som är 6,0 m lång ska nå 5,5 m upp på en vägg. Vilken vinkel bildar den då med marken?`,
+            question: `En stege som är 6,0 m lång ska nå 5,5 m upp på en vägg. Vilken vinkel bildar den då med marken?
+
+<svg viewBox="-78 -212 190.5 244" width="276" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stege som är 6,0 m når 5,5 m upp på en vägg. Vinkeln mot marken är okänd.">
+<rect x="-18" y="-204" width="18" height="204" fill="#e4dccd" stroke="#2b3a4a" stroke-width="1.5"/><line x1="-18" y1="-9" x2="0" y2="-9" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-9" x2="-9" y2="0" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-18" x2="0" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-27" x2="0" y2="-27" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-27" x2="-9" y2="-18" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-36" x2="0" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-45" x2="0" y2="-45" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-45" x2="-9" y2="-36" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-54" x2="0" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-63" x2="0" y2="-63" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-63" x2="-9" y2="-54" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-72" x2="0" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-81" x2="0" y2="-81" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-81" x2="-9" y2="-72" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-90" x2="0" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-99" x2="0" y2="-99" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-99" x2="-9" y2="-90" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-108" x2="0" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-117" x2="0" y2="-117" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-117" x2="-9" y2="-108" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-126" x2="0" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-135" x2="0" y2="-135" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-135" x2="-9" y2="-126" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-144" x2="0" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-153" x2="0" y2="-153" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-153" x2="-9" y2="-144" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-162" x2="0" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-171" x2="0" y2="-171" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-171" x2="-9" y2="-162" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-180" x2="0" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-189" x2="0" y2="-189" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-9" y1="-189" x2="-9" y2="-180" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-18" y1="-198" x2="0" y2="-198" stroke="#c4b8a3" stroke-width="0.8"/><line x1="-38" y1="0" x2="108.5" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-34" y1="1" x2="-40" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-25" y1="1" x2="-31" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="3.7" y1="-181.6" x2="82.1" y2="-1.6" stroke="#8a6236" stroke-width="2.4"/><line x1="-3.7" y1="-178.4" x2="74.8" y2="1.6" stroke="#8a6236" stroke-width="2.4"/><line x1="7.7" y1="-172.4" x2="0.3" y2="-169.2" stroke="#8a6236" stroke-width="1.6"/><line x1="13.3" y1="-159.6" x2="5.9" y2="-156.4" stroke="#8a6236" stroke-width="1.6"/><line x1="18.9" y1="-146.8" x2="11.5" y2="-143.6" stroke="#8a6236" stroke-width="1.6"/><line x1="24.4" y1="-133.9" x2="17.1" y2="-130.7" stroke="#8a6236" stroke-width="1.6"/><line x1="30" y1="-121.1" x2="22.7" y2="-117.9" stroke="#8a6236" stroke-width="1.6"/><line x1="35.6" y1="-108.3" x2="28.3" y2="-105.1" stroke="#8a6236" stroke-width="1.6"/><line x1="41.2" y1="-95.4" x2="33.9" y2="-92.2" stroke="#8a6236" stroke-width="1.6"/><line x1="46.8" y1="-82.6" x2="39.5" y2="-79.4" stroke="#8a6236" stroke-width="1.6"/><line x1="52.4" y1="-69.8" x2="45.1" y2="-66.6" stroke="#8a6236" stroke-width="1.6"/><line x1="58" y1="-56.9" x2="50.7" y2="-53.7" stroke="#8a6236" stroke-width="1.6"/><line x1="63.6" y1="-44.1" x2="56.3" y2="-40.9" stroke="#8a6236" stroke-width="1.6"/><line x1="69.2" y1="-31.3" x2="61.9" y2="-28.1" stroke="#8a6236" stroke-width="1.6"/><line x1="74.8" y1="-18.4" x2="67.5" y2="-15.2" stroke="#8a6236" stroke-width="1.6"/><line x1="80.4" y1="-5.6" x2="73.1" y2="-2.4" stroke="#8a6236" stroke-width="1.6"/><polyline points="9,0 9,-9 0,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="-24" y="-85.5" font-size="13" text-anchor="end" fill="#1d2733">5,5 m</text><text x="50.2" y="-90.3" font-size="13" text-anchor="start" fill="#1d2733">6,0 m</text><path d="M68.9,-22 A24,24 0 0 0 54.5,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="46.7" y="-16.3" font-size="13" text-anchor="middle" fill="#1d2733">?</text>
+</svg>`,
             answer: { value: 66, unit: '°' },
             solution: `Höjden är motstående katet och stegen hypotenusa:
 
@@ -278527,7 +278686,12 @@ $$ \\alpha = \\sin^{-1}\\left(\\dfrac{5{,}5}{6{,}0}\\right) \\approx 66{,}44^\\c
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `En ramp för rullstolar får luta högst 4,8°. Hur lång måste rampen vara, räknat vågrätt, för att nå 0,60 m upp?`,
+            question: `En ramp för rullstolar får luta högst 4,8°. Hur lång måste rampen vara, räknat vågrätt, för att nå 0,60 m upp?
+
+<svg viewBox="-24 -60 283 110" width="410" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En ramp som lutar 4,8° och når 0,60 m upp. Längden vågrätt är okänd.">
+<polygon points="0,0 200,-30 200,0" fill="#d9d3c7" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">0,60 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733">4,8°</text>
+<text x="117.5" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
             answer: { value: 7.1, unit: 'm' },
             solution: `Höjden är motstående katet och den vågräta längden närliggande katet. Närliggande katet = motstående katet delat med $\\tan \\alpha$:
 
@@ -278547,7 +278711,12 @@ $$ \\dfrac{0{,}60}{\\tan 4{,}8^\\circ} \\approx 7{,}145 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `En backe lutar 10 %. Det betyder att den stiger 10 m på 100 m räknat vågrätt. Hur många grader lutar backen?`,
+            question: `En backe lutar 10 %. Det betyder att den stiger 10 m på 100 m räknat vågrätt. Hur många grader lutar backen?
+
+<svg viewBox="-24 -60 268 110" width="389" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En backe som stiger 10 m på 100 m vågrätt.">
+<polygon points="0,0 200,-30 200,0" fill="#cfe0b4" stroke="#2b3a4a" stroke-width="1.8" stroke-linejoin="round"/><line x1="-20" y1="0" x2="220" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><polyline points="191,0 191,-9 200,-9" fill="none" stroke="#2b3a4a" stroke-width="1.2"/><text x="208" y="-10.5" font-size="13" text-anchor="start" fill="#1d2733">10 m</text><text x="100" y="22" font-size="13" text-anchor="middle" fill="#1d2733">100 m</text><path d="M30,0 A30,30 0 0 0 29.7,-4.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="40.6" y="-12.4" font-size="13" text-anchor="middle" fill="#1d2733"><tspan font-weight="600">?</tspan></text>
+<text x="110" y="42" font-size="11" text-anchor="middle" fill="#5a6470" font-style="italic">Figuren är inte skalenlig.</text>
+</svg>`,
             choices: [
                 `Cirka 5,7°`,
                 `10°`,
@@ -278649,7 +278818,11 @@ $$ F_R = \\sqrt{100} = 10 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `Sara drar en annan väska med kraften 50 N i vinkeln 35° mot marken. Hur stor är den vågräta komposanten?`,
+            question: `Sara drar en resväska med kraften 50 N i vinkeln 35° mot marken. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -140.8 280 154.8" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En resväska dras med kraften 50 N i vinkeln 35° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-60" width="40" height="52" rx="5" fill="#5b7fa6" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="8" cy="-4" r="4" fill="#3b4652"/><circle cx="32" cy="-4" r="4" fill="#3b4652"/><line x1="40" y1="-54" x2="110" y2="-54" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="40" y1="-54" x2="130.1" y2="-117.1" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="138.3,-122.8 133,-113 127.2,-121.2" fill="#2f6fb0"/><path d="M74,-54 A34,34 0 0 0 67.9,-73.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="85.8" y="-63.9" font-size="13" text-anchor="middle" fill="#1d2733">35°</text><text x="148.9" y="-123.4" font-size="13" text-anchor="start" fill="#1d2733">50 N</text>
+</svg>`,
             answer: { value: 41, unit: 'N' },
             solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278660,7 +278833,11 @@ $$ F_x = 50 \\cdot \\cos 35^\\circ \\approx 40{,}96\\ \\mathrm{N} $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `En annan pulka dras med 60 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?`,
+                    question: `En pulka dras med kraften 60 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -82.7 280 96.7" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En pulka dras med kraften 60 N i vinkeln 25° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><path d="M0,-4 L70,-4 Q82,-4 84,-16 L80,-16 Q78,-9 70,-9 L4,-9 Z" fill="#c0392b" stroke="#2b3a4a" stroke-width="1.2"/><line x1="2" y1="-1.5" x2="74" y2="-1.5" stroke="#2b3a4a" stroke-width="2"/><line x1="84" y1="-14" x2="154" y2="-14" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="84" y1="-14" x2="183.7" y2="-60.5" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="192.8,-64.7 185.8,-56 181.6,-65" fill="#2f6fb0"/><path d="M118,-14 A34,34 0 0 0 114.8,-28.4" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="126.8" y="-47.2" font-size="13" text-anchor="middle" fill="#1d2733">25°</text><text x="204" y="-64.1" font-size="13" text-anchor="start" fill="#1d2733">60 N</text>
+</svg>`,
                     answer: { value: 54, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278669,7 +278846,11 @@ $$ F_x = 60 \\cdot \\cos 25^\\circ \\approx 54{,}38\\ \\mathrm{N} $$
 **Svar:** Cirka 54 N`,
                 },
                 bygg: {
-                    question: `En annan säck dras med 250 N i vinkeln 20° mot marken. Hur stor är den vågräta komposanten?`,
+                    question: `En cementsäck dras med kraften 250 N i vinkeln 20° mot marken. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -79 280 93" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En säck dras med kraften 250 N i vinkeln 20° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="183.4" y2="-57.6" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="192.8,-61 185.1,-52.9 181.7,-62.3" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 111.9,-31.6" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="126" y="-50.2" font-size="13" text-anchor="middle" fill="#1d2733">20°</text><text x="204.3" y="-59.8" font-size="13" text-anchor="start" fill="#1d2733">250 N</text>
+</svg>`,
                     answer: { value: 230, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278678,7 +278859,11 @@ $$ F_x = 250 \\cdot \\cos 20^\\circ \\approx 234{,}9\\ \\mathrm{N} $$
 **Svar:** Cirka 230 N`,
                 },
                 el: {
-                    question: `En annan trumma dras med 120 N i vinkeln 25° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En kabeltrumma dras med kraften 120 N i vinkeln 25° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -94.7 280 108.7" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En kabeltrumma dras med kraften 120 N i vinkeln 25° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><circle cx="40" cy="-26" r="26" fill="#9e7c5a" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="40" cy="-26" r="9" fill="#d8c3a5" stroke="#2b3a4a" stroke-width="1"/><line x1="40" y1="-26" x2="110" y2="-26" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="40" y1="-26" x2="139.7" y2="-72.5" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="148.8,-76.7 141.8,-68 137.6,-77" fill="#2f6fb0"/><path d="M74,-26 A34,34 0 0 0 70.8,-40.4" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="82.8" y="-59.2" font-size="13" text-anchor="middle" fill="#1d2733">25°</text><text x="160" y="-76.1" font-size="13" text-anchor="start" fill="#1d2733">120 N</text>
+</svg>`,
                     answer: { value: 110, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278687,7 +278872,11 @@ $$ F_x = 120 \\cdot \\cos 25^\\circ \\approx 108{,}8\\ \\mathrm{N} $$
 **Svar:** Cirka 110 N`,
                 },
                 fordon: {
-                    question: `En annan bil dras med 1 200 N i vinkeln 20° mot vägen. Hur stor är den vågräta komposanten?`,
+                    question: `En bil bogseras med en lina. Linan drar med kraften 1 200 N i vinkeln 20° mot vägen. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -77 319.3 91" width="463" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En bil dras med en lina med kraften 1 200 N i vinkeln 20° mot vägen.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><path d="M0,-12 L0,-28 L22,-30 L36,-44 L80,-44 L96,-30 L112,-28 L112,-12 Z" fill="#9fb7cc" stroke="#2b3a4a" stroke-width="1.5"/><path d="M40,-40 L76,-40 L88,-30 L30,-30 Z" fill="#e8eef3" stroke="#2b3a4a" stroke-width="1"/><circle cx="24" cy="-11" r="11" fill="#3b4652"/><circle cx="24" cy="-11" r="4.5" fill="#c9d0d6"/><circle cx="90" cy="-11" r="11" fill="#3b4652"/><circle cx="90" cy="-11" r="4.5" fill="#c9d0d6"/><line x1="112" y1="-18" x2="182" y2="-18" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="112" y1="-18" x2="215.4" y2="-55.6" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="224.8,-59 217.1,-50.9 213.7,-60.3" fill="#2f6fb0"/><path d="M146,-18 A34,34 0 0 0 143.9,-29.6" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="158" y="-48.2" font-size="13" text-anchor="middle" fill="#1d2733">20°</text><text x="236.3" y="-57.8" font-size="13" text-anchor="start" fill="#1d2733">1 200 N</text>
+</svg>`,
                     answer: { value: 1100, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278696,7 +278885,11 @@ $$ F_x = 1\\,200 \\cdot \\cos 20^\\circ \\approx 1\\,127{,}6\\ \\mathrm{N} $$
 **Svar:** Cirka 1 100 N`,
                 },
                 frisor: {
-                    question: `Vagnen dras med 40 N i vinkeln 45° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En hårvårdsvagn dras med kraften 40 N i vinkeln 45° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -138.9 280 152.9" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En vagn dras med kraften 40 N i vinkeln 45° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-46" width="80" height="38" rx="2" fill="#c9b48f" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="12" cy="-4" r="4" fill="#3b4652"/><circle cx="68" cy="-4" r="4" fill="#3b4652"/><line x1="80" y1="-36" x2="150" y2="-36" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-36" x2="157.8" y2="-113.8" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="164.9,-120.9 161.3,-110.2 154.2,-117.3" fill="#2f6fb0"/><path d="M114,-36 A34,34 0 0 0 104,-60" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="124.3" y="-49.9" font-size="13" text-anchor="middle" fill="#1d2733">45°</text><text x="174.5" y="-122.5" font-size="13" text-anchor="start" fill="#1d2733">40 N</text>
+</svg>`,
                     answer: { value: 28, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278705,7 +278898,11 @@ $$ F_x = 40 \\cdot \\cos 45^\\circ \\approx 28{,}28\\ \\mathrm{N} $$
 **Svar:** Cirka 28 N`,
                 },
                 handel: {
-                    question: `En annan pall dras med 250 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En lastpall dras med kraften 250 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -115.1 280 129.1" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En lastpall dras med kraften 250 N i vinkeln 40° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="164.3" y2="-90.7" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="171.9,-97.1 167.5,-86.9 161.1,-94.5" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 106,-41.9" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="125.1" y="-31.9" font-size="13" text-anchor="middle" fill="#1d2733">40°</text><text x="182.1" y="-98.3" font-size="13" text-anchor="start" fill="#1d2733">250 N</text>
+</svg>`,
                     answer: { value: 190, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278714,7 +278911,11 @@ $$ F_x = 250 \\cdot \\cos 40^\\circ \\approx 191{,}5\\ \\mathrm{N} $$
 **Svar:** Cirka 190 N`,
                 },
                 hotell: {
-                    question: `En annan vagn dras med 70 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En städvagn dras med kraften 70 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -114 280 128" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En städvagn dras med kraften 70 N i vinkeln 30° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-46" width="80" height="38" rx="2" fill="#c9b48f" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="12" cy="-4" r="4" fill="#3b4652"/><circle cx="68" cy="-4" r="4" fill="#3b4652"/><line x1="80" y1="-36" x2="150" y2="-36" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-36" x2="175.3" y2="-91" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="183.9,-96 177.8,-86.7 172.8,-95.3" fill="#2f6fb0"/><path d="M114,-36 A34,34 0 0 0 109.4,-53" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="126.4" y="-43.9" font-size="13" text-anchor="middle" fill="#1d2733">30°</text><text x="194.9" y="-96" font-size="13" text-anchor="start" fill="#1d2733">70 N</text>
+</svg>`,
                     answer: { value: 61, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278723,7 +278924,11 @@ $$ F_x = 70 \\cdot \\cos 30^\\circ \\approx 60{,}62\\ \\mathrm{N} $$
 **Svar:** Cirka 61 N`,
                 },
                 industri: {
-                    question: `En annan låda dras med 1 500 N i vinkeln 15° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En låda dras med kraften 1 500 N i vinkeln 15° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -69.1 290.4 83.1" width="421" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En låda dras med kraften 1 500 N i vinkeln 15° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="186.3" y2="-48.5" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="195.9,-51.1 187.5,-43.6 185,-53.3" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 112.8,-28.8" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="128.9" y="-47" font-size="13" text-anchor="middle" fill="#1d2733">15°</text><text x="207.6" y="-49.1" font-size="13" text-anchor="start" fill="#1d2733">1 500 N</text>
+</svg>`,
                     answer: { value: 1400, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278732,7 +278937,11 @@ $$ F_x = 1\\,500 \\cdot \\cos 15^\\circ \\approx 1\\,448{,}9\\ \\mathrm{N} $$
 **Svar:** Cirka 1 400 N`,
                 },
                 natur: {
-                    question: `En annan stock dras med 1 200 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?`,
+                    question: `En stock dras med kraften 1 200 N i vinkeln 25° mot marken. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -81.7 313.3 95.7" width="454" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stock dras med kraften 1 200 N i vinkeln 25° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-26" width="110" height="26" rx="13" fill="#9e7c5a" stroke="#2b3a4a" stroke-width="1.5"/><ellipse cx="104" cy="-13" rx="6" ry="12" fill="#d8c3a5" stroke="#2b3a4a" stroke-width="1"/><line x1="110" y1="-13" x2="180" y2="-13" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="110" y1="-13" x2="209.7" y2="-59.5" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="218.8,-63.7 211.8,-55 207.6,-64" fill="#2f6fb0"/><path d="M144,-13 A34,34 0 0 0 140.8,-27.4" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="152.8" y="-46.2" font-size="13" text-anchor="middle" fill="#1d2733">25°</text><text x="230" y="-63.1" font-size="13" text-anchor="start" fill="#1d2733">1 200 N</text>
+</svg>`,
                     answer: { value: 1100, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278741,7 +278950,11 @@ $$ F_x = 1\\,200 \\cdot \\cos 25^\\circ \\approx 1\\,087{,}6\\ \\mathrm{N} $$
 **Svar:** Cirka 1 100 N`,
                 },
                 restaurang: {
-                    question: `Trallan dras med 80 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En serveringsvagn dras med kraften 80 N i vinkeln 40° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -131.1 280 145.1" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En serveringsvagn dras med kraften 80 N i vinkeln 40° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-46" width="80" height="38" rx="2" fill="#c9b48f" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="12" cy="-4" r="4" fill="#3b4652"/><circle cx="68" cy="-4" r="4" fill="#3b4652"/><line x1="80" y1="-36" x2="150" y2="-36" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-36" x2="164.3" y2="-106.7" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="171.9,-113.1 167.5,-102.9 161.1,-110.5" fill="#2f6fb0"/><path d="M114,-36 A34,34 0 0 0 106,-57.9" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="125.1" y="-47.9" font-size="13" text-anchor="middle" fill="#1d2733">40°</text><text x="182.1" y="-114.3" font-size="13" text-anchor="start" fill="#1d2733">80 N</text>
+</svg>`,
                     answer: { value: 61, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278750,7 +278963,11 @@ $$ F_x = 80 \\cdot \\cos 40^\\circ \\approx 61{,}28\\ \\mathrm{N} $$
 **Svar:** Cirka 61 N`,
                 },
                 vvs: {
-                    question: `En annan bunt dras med 150 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En bunt rör dras med kraften 150 N i vinkeln 30° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -98 280 112" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En bunt rör dras med kraften 150 N i vinkeln 30° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="175.3" y2="-75" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="183.9,-80 177.8,-70.7 172.8,-79.3" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 109.4,-37" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="126.4" y="-27.9" font-size="13" text-anchor="middle" fill="#1d2733">30°</text><text x="194.9" y="-80" font-size="13" text-anchor="start" fill="#1d2733">150 N</text>
+</svg>`,
                     answer: { value: 130, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278759,7 +278976,11 @@ $$ F_x = 150 \\cdot \\cos 30^\\circ \\approx 129{,}9\\ \\mathrm{N} $$
 **Svar:** Cirka 130 N`,
                 },
                 vard: {
-                    question: `En annan vagn dras med 60 N i vinkeln 35° mot golvet. Hur stor är den vågräta komposanten?`,
+                    question: `En vagn med tvätt dras med kraften 60 N i vinkeln 35° mot golvet. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -122.8 280 136.8" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En tvättvagn dras med kraften 60 N i vinkeln 35° mot golvet.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-46" width="80" height="38" rx="2" fill="#c9b48f" stroke="#2b3a4a" stroke-width="1.5"/><circle cx="12" cy="-4" r="4" fill="#3b4652"/><circle cx="68" cy="-4" r="4" fill="#3b4652"/><line x1="80" y1="-36" x2="150" y2="-36" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-36" x2="170.1" y2="-99.1" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="178.3,-104.8 173,-95 167.2,-103.2" fill="#2f6fb0"/><path d="M114,-36 A34,34 0 0 0 107.9,-55.5" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="125.8" y="-45.9" font-size="13" text-anchor="middle" fill="#1d2733">35°</text><text x="188.9" y="-105.4" font-size="13" text-anchor="start" fill="#1d2733">60 N</text>
+</svg>`,
                     answer: { value: 49, unit: 'N' },
                     solution: `Den vågräta komposanten är närliggande katet, och kraften är hypotenusan:
 
@@ -278772,7 +278993,11 @@ $$ F_x = 60 \\cdot \\cos 35^\\circ \\approx 49{,}15\\ \\mathrm{N} $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En kraft på 100 N drar i vinkeln 30° mot marken. Hur stor är den vågräta komposanten?`,
+            question: `En kraft på 100 N drar i vinkeln 30° mot marken. Hur stor är den vågräta komposanten?
+
+<svg viewBox="-26 -98 280 112" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En låda dras med kraften 100 N i vinkeln 30° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="175.3" y2="-75" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="183.9,-80 177.8,-70.7 172.8,-79.3" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 109.4,-37" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="126.4" y="-27.9" font-size="13" text-anchor="middle" fill="#1d2733">30°</text><text x="194.9" y="-80" font-size="13" text-anchor="start" fill="#1d2733">100 N</text>
+</svg>`,
             answer: { value: 87, unit: 'N' },
             solution: `$$ F_x = 100 \\cdot \\cos 30^\\circ \\approx 86{,}60\\ \\mathrm{N} $$
 
@@ -278781,7 +279006,11 @@ $$ F_x = 60 \\cdot \\cos 35^\\circ \\approx 49{,}15\\ \\mathrm{N} $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En kraft på 200 N drar i vinkeln 60° mot marken. Hur stor är den lodräta komposanten?`,
+            question: `En kraft på 200 N drar i vinkeln 60° mot marken. Hur stor är den lodräta komposanten?
+
+<svg viewBox="-26 -133.3 280 147.3" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En låda dras med kraften 200 N i vinkeln 60° mot marken.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="130" y2="-106.6" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="135,-115.3 134.3,-104.1 125.7,-109.1" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 97,-49.4" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="121.6" y="-39.5" font-size="13" text-anchor="middle" fill="#1d2733">60°</text><text x="143" y="-118.2" font-size="13" text-anchor="start" fill="#1d2733">200 N</text>
+</svg>`,
             answer: { value: 170, unit: 'N' },
             solution: `$$ F_y = 200 \\cdot \\sin 60^\\circ \\approx 173{,}2\\ \\mathrm{N} $$
 
@@ -278801,7 +279030,11 @@ $$ F_R = \\sqrt{2\\,500} = 50 $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `En båt kör med farten 4,0 m/s rakt över en å. Vattnet strömmar med 1,5 m/s längs ån. Hur stor blir båtens fart i förhållande till stranden?`,
+            question: `En båt kör med farten 4,0 m/s rakt över en å. Vattnet strömmar med 1,5 m/s längs ån. Hur stor blir båtens fart i förhållande till stranden?
+
+<svg viewBox="-84 -190 372 200" width="539" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En båt kör rakt över en å med 4,0 m/s medan vattnet strömmar 1,5 m/s längs ån. Den sammanlagda farten är okänd.">
+<rect x="-10" y="-180" width="280" height="180" fill="#d6e8f3"/><line x1="-10" y1="0" x2="270" y2="0" stroke="#6b8f5a" stroke-width="4"/><line x1="-10" y1="-180" x2="270" y2="-180" stroke="#6b8f5a" stroke-width="4"/><path d="M210,-40 q8,-5 16,0 q8,5 16,0" fill="none" stroke="#7aa6c4" stroke-width="1.2"/><path d="M210,-140 q8,-5 16,0 q8,5 16,0" fill="none" stroke="#7aa6c4" stroke-width="1.2"/><path d="M64,-4 L76,-4 L76,-16 L70,-24 L64,-16 Z" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.2"/><line x1="70" y1="-26" x2="70" y2="-140" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="70,-150 75,-140 65,-140" fill="#2f6fb0"/><text x="62" y="-84" font-size="13" text-anchor="end" fill="#1d2733">4,0 m/s</text><line x1="70" y1="-150" x2="106.5" y2="-150" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="116.5,-150 106.5,-145 106.5,-155" fill="#2f6fb0"/><text x="93.3" y="-158" font-size="13" text-anchor="middle" fill="#1d2733">1,5 m/s</text><line x1="70" y1="-26" x2="113" y2="-140.6" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="116.5,-150 117.7,-138.9 108.3,-142.4" fill="#2b3a4a"/><text x="104.5" y="-79.3" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><line x1="220" y1="-90" x2="250" y2="-90" stroke="#3f6f93" stroke-width="1.6" stroke-linecap="butt"/><polygon points="260,-90 250,-85 250,-95" fill="#3f6f93"/><text x="240" y="-98" font-size="13" text-anchor="middle" fill="#1d2733">strömmen</text>
+</svg>`,
             answer: { value: 4.3, unit: 'm/s' },
             solution: `Farterna är vinkelräta och läggs ihop som vektorer:
 
@@ -278864,7 +279097,11 @@ $$ F = \\sqrt{16\\,900} = 130 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `Två bogserbåtar drar ett fartyg. Båda drar med 20 kN, och linorna bildar 30° med fartygets färdriktning på var sin sida. Hur stor är den kraft som drar fartyget framåt?`,
+            question: `Två bogserbåtar drar ett fartyg. Båda drar med 20 kN, och linorna bildar 30° med fartygets färdriktning på var sin sida. Hur stor är den kraft som drar fartyget framåt?
+
+<svg viewBox="-10 -90 321.9 180" width="467" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två bogserbåtar drar ett fartyg med 20 kN var. Linorna bildar 30° med färdriktningen på var sin sida.">
+<path d="M0,-16 L120,-16 Q150,0 120,16 L0,16 Z" fill="#9fb7cc" stroke="#2b3a4a" stroke-width="1.5"/><rect x="20" y="-9" width="40" height="18" fill="#e8eef3" stroke="#2b3a4a" stroke-width="1"/><line x1="140" y1="0" x2="235.3" y2="-55" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="butt"/><polygon points="243.9,-60 237.8,-50.7 232.8,-59.3" fill="#2f6fb0"/><text x="196.4" y="-41.9" font-size="13" text-anchor="end" fill="#1d2733">20 kN</text><path d="M247.9,-67 L277.9,-67 Q287.9,-60 277.9,-53 L247.9,-53 Z" fill="#e07b39" stroke="#2b3a4a" stroke-width="1" transform="rotate(-30 243.9 -60)" opacity="0.9"/><line x1="140" y1="0" x2="235.3" y2="55" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="butt"/><polygon points="243.9,60 232.8,59.3 237.8,50.7" fill="#2f6fb0"/><text x="196.4" y="50.9" font-size="13" text-anchor="end" fill="#1d2733">20 kN</text><path d="M247.9,53 L277.9,53 Q287.9,60 277.9,67 L247.9,67 Z" fill="#e07b39" stroke="#2b3a4a" stroke-width="1" transform="rotate(30 243.9 60)" opacity="0.9"/><line x1="140" y1="0" x2="290" y2="0" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><path d="M180,0 A40,40 0 0 0 174.6,-20" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="194.1" y="-10" font-size="13" text-anchor="middle" fill="#1d2733">30°</text><path d="M174.6,20 A40,40 0 0 0 180,0" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="194.1" y="19" font-size="13" text-anchor="middle" fill="#1d2733">30°</text>
+</svg>`,
             answer: { value: 35, unit: 'kN' },
             solution: `Varje båt bidrar med komposanten längs färdriktningen:
 
@@ -278879,7 +279116,11 @@ $$ 2 \\cdot 17{,}32 \\approx 34{,}64\\ \\mathrm{kN} $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `En kraft drar i vinkeln 25° mot marken. Den vågräta komposanten är 90 N. Hur stor är kraften?`,
+            question: `En kraft drar i vinkeln 25° mot marken. Den vågräta komposanten är 90 N. Hur stor är kraften?
+
+<svg viewBox="-26 -97.2 280 111.2" width="406" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En låda dras i vinkeln 25° mot marken. Den vågräta komposanten är 90 N och kraften är okänd.">
+<line x1="-20" y1="0" x2="250" y2="0" stroke="#7d746a" stroke-width="2"/><line x1="-16" y1="1" x2="-22" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="-7" y1="1" x2="-13" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="2" y1="1" x2="-4" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="11" y1="1" x2="5" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="20" y1="1" x2="14" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="29" y1="1" x2="23" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="38" y1="1" x2="32" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="47" y1="1" x2="41" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="56" y1="1" x2="50" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="65" y1="1" x2="59" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="74" y1="1" x2="68" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="83" y1="1" x2="77" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="92" y1="1" x2="86" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="101" y1="1" x2="95" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="110" y1="1" x2="104" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="119" y1="1" x2="113" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="128" y1="1" x2="122" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="137" y1="1" x2="131" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="146" y1="1" x2="140" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="155" y1="1" x2="149" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="164" y1="1" x2="158" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="173" y1="1" x2="167" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="182" y1="1" x2="176" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="191" y1="1" x2="185" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="200" y1="1" x2="194" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="209" y1="1" x2="203" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="218" y1="1" x2="212" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="227" y1="1" x2="221" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="236" y1="1" x2="230" y2="7" stroke="#7d746a" stroke-width="1"/><line x1="245" y1="1" x2="239" y2="7" stroke="#7d746a" stroke-width="1"/><rect x="0" y="-40" width="80" height="40" fill="#c8a36d" stroke="#2b3a4a" stroke-width="1.5"/><line x1="0" y1="-20" x2="80" y2="-20" stroke="#8a6236" stroke-width="1"/><line x1="80" y1="-20" x2="150" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="4 3"/><line x1="80" y1="-20" x2="197.8" y2="-74.9" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="206.9,-79.2 199.9,-70.4 195.7,-79.5" fill="#2f6fb0"/><path d="M114,-20 A34,34 0 0 0 110.8,-34.4" fill="none" stroke="#2b3a4a" stroke-width="1.3"/><text x="122.8" y="-53.2" font-size="13" text-anchor="middle" fill="#1d2733">25°</text><text x="218.1" y="-78.5" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><line x1="80" y1="-20" x2="196.9" y2="-20" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="206.9,-20 196.9,-15 196.9,-25" fill="#2b3a4a"/><line x1="206.88309018513098" y1="-67.16655664369793" x2="206.88309018513098" y2="-20" stroke="#2b3a4a" stroke-width="1" stroke-dasharray="3 3"/><text x="163.4" y="-6" font-size="13" text-anchor="middle" fill="#1d2733">90 N</text>
+</svg>`,
             answer: { value: 99, unit: 'N' },
             solution: `Den vågräta komposanten är närliggande katet. Hypotenusan är närliggande katet delat med $\\cos \\alpha$:
 
@@ -278890,7 +279131,11 @@ $$ F = \\dfrac{90}{\\cos 25^\\circ} \\approx 99{,}30\\ \\mathrm{N} $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `Ett flygplan flyger med farten 250 km/h rakt norrut. Det blåser 50 km/h rakt österut. Hur stor blir planets fart över marken?`,
+            question: `Ett flygplan flyger med farten 250 km/h rakt norrut. Det blåser 50 km/h rakt österut. Hur stor blir planets fart över marken?
+
+<svg viewBox="-74 -185 175 199" width="254" style="max-width:100%;height:auto;display:block;margin:16px auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Planets fart 250 km/h norrut och vinden 50 km/h österut. Den sammanlagda farten är okänd.">
+<line x1="0" y1="0" x2="0" y2="-145" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="0,-155 5,-145 -5,-145" fill="#2f6fb0"/><line x1="0" y1="-155" x2="21" y2="-155" stroke="#2f6fb0" stroke-width="2.6" stroke-linecap="butt"/><polygon points="31,-155 21,-150 21,-160" fill="#2f6fb0"/><line x1="0" y1="0" x2="29" y2="-145.2" stroke="#2b3a4a" stroke-width="1.8" stroke-linecap="butt" stroke-dasharray="6 4"/><polygon points="31,-155 33.9,-144.2 24.1,-146.2" fill="#2b3a4a"/><text x="-8" y="-73" font-size="13" text-anchor="end" fill="#1d2733">250 km/h</text><text x="15.5" y="-165" font-size="13" text-anchor="middle" fill="#1d2733">50 km/h</text><text x="27.3" y="-70.6" font-size="13" text-anchor="start" fill="#1d2733"><tspan font-weight="600">?</tspan></text><line x1="81" y1="-10" x2="81" y2="-34" stroke="#2b3a4a" stroke-width="1.6" stroke-linecap="butt"/><polygon points="81,-44 86,-34 76,-34" fill="#2b3a4a"/><text x="81" y="6" font-size="13" text-anchor="middle" fill="#1d2733">N</text>
+</svg>`,
             answer: { value: 255, unit: 'km/h' },
             solution: `Farterna är vinkelräta:
 
@@ -279581,7 +279826,7 @@ $$ 0{,}7 \\cdot 0{,}4 = 0{,}28 = 28\\ \\% $$
             // talen och sammanhanget hämtas ur elevens yrkesområde.
             varianter: {
                 barn: {
-                    question: `Prognosen ger uppehåll med sannolikheten 0,8 på måndagen och 0,5 på tisdagen. Vi antar att dagarna inte påverkar varandra. Hur stor är sannolikheten att det blir uppehåll båda dagarna, så att utflykterna kan genomföras?`,
+                    question: `Väderprognosen ger uppehåll med sannolikheten 0,8 på måndagen och 0,5 på tisdagen. Vi antar att dagarna inte påverkar varandra. Hur stor är sannolikheten att det blir uppehåll båda dagarna, så att utflykterna kan genomföras?`,
                     answer: { value: 40, unit: '%' },
                     solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
 
@@ -279653,7 +279898,7 @@ $$ 0{,}98 \\cdot 0{,}95 = 0{,}931 = 93{,}1\\ \\% $$
 **Svar:** 93,1 %`,
                 },
                 natur: {
-                    question: `Två frön av en annan sort sås i en kruka. Varje frö gror med sannolikheten 0,7. Fröna påverkar inte varandra. Hur stor är sannolikheten att båda fröna gror?`,
+                    question: `Två frön sås i en kruka. Varje frö gror med sannolikheten 0,7. Fröna påverkar inte varandra. Hur stor är sannolikheten att båda fröna gror?`,
                     answer: { value: 49, unit: '%' },
                     solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
 
@@ -279680,7 +279925,7 @@ $$ 0{,}98 \\cdot 0{,}95 = 0{,}931 = 93{,}1\\ \\% $$
 **Svar:** 93,1 %`,
                 },
                 vard: {
-                    question: `Ett annat snabbtest visar rätt med sannolikheten 0,95. En patient testas två gånger, och testen påverkar inte varandra. Hur stor är sannolikheten att båda testen visar rätt?`,
+                    question: `Ett snabbtest visar rätt med sannolikheten 0,95. En patient testas två gånger, och testen påverkar inte varandra. Hur stor är sannolikheten att båda testen visar rätt?`,
                     answer: { value: 90.25, unit: '%' },
                     solution: `De två händelserna är oberoende. Längs vägen där båda lyckas multipliceras sannolikheterna:
 
@@ -280061,7 +280306,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}09 = 0{,}91 $$
 **Svar:** 91 %`,
                 },
                 restaurang: {
-                    question: `Gästerna uteblir med sannolikheten 0,05. En lunch finns 12 bokningar. Hur stor är sannolikheten att minst ett bokat bord blir tomt?`,
+                    question: `En restaurang har 12 bordsbokningar till en lunch. Varje bokning uteblir med sannolikheten 0,05, oberoende av de andra. Hur stor är sannolikheten att minst ett bokat bord blir tomt?`,
                     answer: { value: 46, unit: '%', tol: 1 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
 
@@ -280887,7 +281132,7 @@ $$ \\dfrac{90}{500} = 0{,}18 = 18\\ \\% $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `I en annan kommun svarade 225 av 625 slumpvis utvalda invånare att de cyklar till jobbet. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
+            question: `I en kommun svarade 225 av 625 slumpvis utvalda invånare att de cyklar till jobbet. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
             answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
             solution: `Andelen i procent:
 

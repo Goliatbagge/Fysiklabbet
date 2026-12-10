@@ -4874,6 +4874,13 @@ Se [`OVNINGAR.md`](OVNINGAR.md) för komplett guide:
 - Nivåer N1/N2/N3 och kalibrering mot Impuls Fysik 1 / kursprov
 - Antal per avsnitt (minst 7 + 7 + 7, kalibrerade mot nationella prov, fler är aldrig en nackdel) och formel-täckning
 - Diagram-helper `makeDiagram` och kraftvektor-helper `makeForceDiagram`
+- **⛔ Varje uppgift står på egna ben** (användarkrav 2026-12-10): ingen
+  frågestam får syfta på en annan uppgift eller ett exempel ("En annan
+  slinga …", "Rampen når …" utan att rampen nämnts). Övningarna visas en
+  och en i Slumpa uppgifter och som programvarianter. Är det inte
+  självklart vilken figur situationen bildar ska den ritas, med de givna
+  måtten och "?" för det som söks. `verify-sprak.js` har regeln
+  `uppgift-hanvisar-bakat`.
 - **Figurer ska ritas, inte beskrivas** — uppgifter med rumslig/geometrisk
   uppställning (kast, hävstång, cirkelrörelse, lutning, pendel, loop) ska ha
   en illustrerande figur. Mekanik-helpers: `makeProjectile`,

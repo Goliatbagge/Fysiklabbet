@@ -451,6 +451,33 @@ layoutkrav. För kretsar utan parallellsektion blir resultatet typiskt
    det ser ut som strömmen "kortsluter" själva batteriet. Bryt ledningen
    exakt i gapet mellan + och − strecket.
 
+## ⛔ Varje uppgift står på egna ben
+
+**En uppgift får aldrig syfta på en annan uppgift, ett exempel i teorin
+eller en situation som bara beskrivs någon annanstans** (användarkrav
+2026-12-10). "En annan slinga spänns från 5,0 m höjd …" förutsätter att
+eleven har sett en första slinga, och det har eleven sällan gjort: övningarna visas
+en och en i Slumpa uppgifter, programvarianterna byter ut grundtexten, och
+eleven kan öppna vilken uppgift som helst först. Felet fanns i 46
+programvarianter i Matematik nivå 1a (7.5–7.7), som skrivits om ur
+teorins exempel.
+
+- Skriv aldrig "En annan …", "Ett annat …", "samma stege", "rampen" (i
+  bestämd form utan att den nämnts) eller "som i förra uppgiften".
+- Introducera varje föremål och varje person i uppgiften själv: "En
+  lastramp går från flaket på en bil ned till marken", inte "Rampen når
+  0,80 m upp".
+- Ett jämförande ord utan något att jämföra med ("En mindre
+  regnvattentunna") tas bort.
+- **Är det inte självklart vilken rätvinklig triangel (eller annan figur)
+  situationen bildar, rita den.** En lina från en vägg till marken, en ramp
+  från ett flak, ett stag, en båt som korsar en å eller en kraft som drar
+  snett uppåt ska ha en figur med de givna måtten och ett "?" för det som
+  söks, även på nivå Grund. Referens: figurerna i `ma1a-7.5`–`7.7`.
+- `verify-sprak.js` (regeln `uppgift-hanvisar-bakat`) ger fel på en
+  frågestam som börjar "En annan", "Ett annat", "Den andra" och liknande.
+  Resten kräver att du läser uppgiften som om den var den enda eleven ser.
+
 ## Figurer ska ritas, inte beskrivas (mekanikscener)
 
 > **⚠️ HUVUDREGEL.** En uppgift om en *rumslig eller geometrisk* uppställning

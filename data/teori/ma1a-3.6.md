@@ -57,14 +57,14 @@ $$
 Vi dividerar båda led med 4:
 
 $$
-dfrac{4x}{4} = dfrac{2\,076}{4}
+\dfrac{4x}{4} = \dfrac{2\,076}{4}
 $$
 
 $$
 x = 519
 $$
 
-Kontroll: $59 + 4 cdot 519 = 2\,135$
+Kontroll: $59 + 4 \cdot 519 = 2\,135$
 
 **Svar:** En biljett kostar 519 kr.
 :::
@@ -98,14 +98,14 @@ $$
 Vi dividerar båda led med 12:
 
 $$
-dfrac{12x}{12} = dfrac{6\,000}{12}
+\dfrac{12x}{12} = \dfrac{6\,000}{12}
 $$
 
 $$
 x = 500
 $$
 
-Kontroll: $3\,600 + 12 cdot 500 = 9\,600$
+Kontroll: $3\,600 + 12 \cdot 500 = 9\,600$
 
 **Svar:** Lägret får kosta 500 kr per ungdom.
 :::
@@ -139,14 +139,14 @@ $$
 Vi dividerar båda led med 9:
 
 $$
-dfrac{9x}{9} = dfrac{6\,480}{9}
+\dfrac{9x}{9} = \dfrac{6\,480}{9}
 $$
 
 $$
 x = 720
 $$
 
-Kontroll: $4\,800 + 9 cdot 720 = 11\,280$
+Kontroll: $4\,800 + 9 \cdot 720 = 11\,280$
 
 **Svar:** Timpriset är 720 kr.
 :::
@@ -180,14 +180,14 @@ $$
 Vi dividerar båda led med 3:
 
 $$
-dfrac{3x}{3} = dfrac{1\,920}{3}
+\dfrac{3x}{3} = \dfrac{1\,920}{3}
 $$
 
 $$
 x = 640
 $$
 
-Kontroll: $495 + 3 cdot 640 = 2\,415$
+Kontroll: $495 + 3 \cdot 640 = 2\,415$
 
 **Svar:** Timpriset är 640 kr.
 :::
@@ -221,14 +221,14 @@ $$
 Vi dividerar båda led med 2,5:
 
 $$
-dfrac{2{,}5x}{2{,}5} = dfrac{2\,625}{2{,}5}
+\dfrac{2{,}5x}{2{,}5} = \dfrac{2\,625}{2{,}5}
 $$
 
 $$
 x = 1\,050
 $$
 
-Kontroll: $2\,350 + 2{,}5 cdot 1\,050 = 4\,975$
+Kontroll: $2\,350 + 2{,}5 \cdot 1\,050 = 4\,975$
 
 **Svar:** Timpriset är 1 050 kr.
 :::
@@ -262,14 +262,14 @@ $$
 Vi dividerar båda led med 60:
 
 $$
-dfrac{60x}{60} = dfrac{180}{60}
+\dfrac{60x}{60} = \dfrac{180}{60}
 $$
 
 $$
 x = 3
 $$
 
-Kontroll: $690 + 60 cdot 3 = 870$
+Kontroll: $690 + 60 \cdot 3 = 870$
 
 **Svar:** Färgen kostar 3 kr per gram.
 :::
@@ -303,14 +303,14 @@ $$
 Vi dividerar båda led med 40:
 
 $$
-dfrac{40x}{40} = dfrac{3\,200}{40}
+\dfrac{40x}{40} = \dfrac{3\,200}{40}
 $$
 
 $$
 x = 80
 $$
 
-Kontroll: $18\,000 + 40 cdot 80 = 21\,200$
+Kontroll: $18\,000 + 40 \cdot 80 = 21\,200$
 
 **Svar:** Provisionen är 80 kr per abonnemang.
 :::
@@ -344,14 +344,14 @@ $$
 Vi dividerar båda led med 24:
 
 $$
-dfrac{24x}{24} = dfrac{9\,480}{24}
+\dfrac{24x}{24} = \dfrac{9\,480}{24}
 $$
 
 $$
 x = 395
 $$
 
-Kontroll: $2\,500 + 24 cdot 395 = 11\,980$
+Kontroll: $2\,500 + 24 \cdot 395 = 11\,980$
 
 **Svar:** Det kostar 395 kr per deltagare.
 :::
@@ -385,14 +385,14 @@ $$
 Vi dividerar båda led med 150:
 
 $$
-dfrac{150x}{150} = dfrac{120}{150}
+\dfrac{150x}{150} = \dfrac{120}{150}
 $$
 
 $$
 x = 0{,}8
 $$
 
-Kontroll: $45 + 150 cdot 0{,}8 = 165$
+Kontroll: $45 + 150 \cdot 0{,}8 = 165$
 
 **Svar:** Cykeltiden är 0,8 minuter.
 :::
@@ -426,14 +426,14 @@ $$
 Vi dividerar båda led med 30:
 
 $$
-dfrac{30x}{30} = dfrac{12\,000}{30}
+\dfrac{30x}{30} = \dfrac{12\,000}{30}
 $$
 
 $$
 x = 400
 $$
 
-Kontroll: $1\,200 + 30 cdot 400 = 13\,200$
+Kontroll: $1\,200 + 30 \cdot 400 = 13\,200$
 
 **Svar:** En bal kostar 400 kr.
 :::
@@ -467,14 +467,14 @@ $$
 Vi dividerar båda led med 40:
 
 $$
-dfrac{40x}{40} = dfrac{7\,400}{40}
+\dfrac{40x}{40} = \dfrac{7\,400}{40}
 $$
 
 $$
 x = 185
 $$
 
-Kontroll: $1\,500 + 40 cdot 185 = 8\,900$
+Kontroll: $1\,500 + 40 \cdot 185 = 8\,900$
 
 **Svar:** Buffén kostar 185 kr per gäst.
 :::
@@ -508,14 +508,14 @@ $$
 Vi dividerar båda led med 3,5:
 
 $$
-dfrac{3{,}5x}{3{,}5} = dfrac{2\,520}{3{,}5}
+\dfrac{3{,}5x}{3{,}5} = \dfrac{2\,520}{3{,}5}
 $$
 
 $$
 x = 720
 $$
 
-Kontroll: $595 + 3{,}5 cdot 720 = 3\,115$
+Kontroll: $595 + 3{,}5 \cdot 720 = 3\,115$
 
 **Svar:** Timpriset är 720 kr.
 :::
@@ -549,14 +549,14 @@ $$
 Vi dividerar båda led med 8:
 
 $$
-dfrac{8x}{8} = dfrac{1\,200}{8}
+\dfrac{8x}{8} = \dfrac{1\,200}{8}
 $$
 
 $$
 x = 150
 $$
 
-Kontroll: $800 + 8 cdot 150 = 2\,000$
+Kontroll: $800 + 8 \cdot 150 = 2\,000$
 
 **Svar:** Hon ska få 150 ml dropp per timme.
 :::
@@ -615,7 +615,7 @@ $$
 Vi dividerar båda led med 80:
 
 $$
-dfrac{80x}{80} = dfrac{400}{80}
+\dfrac{80x}{80} = \dfrac{400}{80}
 $$
 
 $$
@@ -671,7 +671,7 @@ $$
 Vi dividerar båda led med 4:
 
 $$
-dfrac{4x}{4} = dfrac{600}{4}
+\dfrac{4x}{4} = \dfrac{600}{4}
 $$
 
 $$
@@ -727,7 +727,7 @@ $$
 Vi dividerar båda led med 150:
 
 $$
-dfrac{150x}{150} = dfrac{600}{150}
+\dfrac{150x}{150} = \dfrac{600}{150}
 $$
 
 $$
@@ -783,7 +783,7 @@ $$
 Vi dividerar båda led med 0,05:
 
 $$
-dfrac{0{,}05x}{0{,}05} = dfrac{30}{0{,}05}
+\dfrac{0{,}05x}{0{,}05} = \dfrac{30}{0{,}05}
 $$
 
 $$
@@ -839,7 +839,7 @@ $$
 Vi dividerar båda led med 2:
 
 $$
-dfrac{2x}{2} = dfrac{300}{2}
+\dfrac{2x}{2} = \dfrac{300}{2}
 $$
 
 $$
@@ -895,7 +895,7 @@ $$
 Vi dividerar båda led med 0,5:
 
 $$
-dfrac{0{,}5x}{0{,}5} = dfrac{100}{0{,}5}
+\dfrac{0{,}5x}{0{,}5} = \dfrac{100}{0{,}5}
 $$
 
 $$
@@ -951,7 +951,7 @@ $$
 Vi dividerar båda led med 2:
 
 $$
-dfrac{2x}{2} = dfrac{60}{2}
+\dfrac{2x}{2} = \dfrac{60}{2}
 $$
 
 $$
@@ -1007,7 +1007,7 @@ $$
 Vi dividerar båda led med 100:
 
 $$
-dfrac{100x}{100} = dfrac{2\,500}{100}
+\dfrac{100x}{100} = \dfrac{2\,500}{100}
 $$
 
 $$
@@ -1063,7 +1063,7 @@ $$
 Vi dividerar båda led med 0,3:
 
 $$
-dfrac{0{,}3x}{0{,}3} = dfrac{45}{0{,}3}
+\dfrac{0{,}3x}{0{,}3} = \dfrac{45}{0{,}3}
 $$
 
 $$
@@ -1119,7 +1119,7 @@ $$
 Vi dividerar båda led med 200:
 
 $$
-dfrac{200x}{200} = dfrac{800}{200}
+\dfrac{200x}{200} = \dfrac{800}{200}
 $$
 
 $$
@@ -1175,7 +1175,7 @@ $$
 Vi dividerar båda led med 6:
 
 $$
-dfrac{6x}{6} = dfrac{300}{6}
+\dfrac{6x}{6} = \dfrac{300}{6}
 $$
 
 $$
@@ -1231,7 +1231,7 @@ $$
 Vi dividerar båda led med 50:
 
 $$
-dfrac{50x}{50} = dfrac{300}{50}
+\dfrac{50x}{50} = \dfrac{300}{50}
 $$
 
 $$
@@ -1287,7 +1287,7 @@ $$
 Vi dividerar båda led med 100:
 
 $$
-dfrac{100x}{100} = dfrac{1\,500}{100}
+\dfrac{100x}{100} = \dfrac{1\,500}{100}
 $$
 
 $$

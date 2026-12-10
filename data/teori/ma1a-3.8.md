@@ -107,16 +107,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 49 + 13 cdot s
+K = 49 + 13 \cdot s
 $$
 
 Vi sätter in $s = 15$:
 
 $$
-K = 49 + 13 cdot 15 = 49 + 195 = 244
+K = 49 + 13 \cdot 15 = 49 + 195 = 244
 $$
 
-**Svar:** $K = 49 + 13 cdot s$. Det kostar 244 kr.
+**Svar:** $K = 49 + 13 \cdot s$. Det kostar 244 kr.
 :::
 :::
 
@@ -150,16 +150,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 300 + 250 cdot n
+K = 300 + 250 \cdot n
 $$
 
 Vi sätter in $n = 6$:
 
 $$
-K = 300 + 250 cdot 6 = 300 + 1\,500 = 1\,800
+K = 300 + 250 \cdot 6 = 300 + 1\,500 = 1\,800
 $$
 
-**Svar:** $K = 300 + 250 cdot n$. Det kostar 1 800 kr.
+**Svar:** $K = 300 + 250 \cdot n$. Det kostar 1 800 kr.
 :::
 :::
 
@@ -193,16 +193,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 650 + 450 cdot t
+K = 650 + 450 \cdot t
 $$
 
 Vi sätter in $t = 8$:
 
 $$
-K = 650 + 450 cdot 8 = 650 + 3\,600 = 4\,250
+K = 650 + 450 \cdot 8 = 650 + 3\,600 = 4\,250
 $$
 
-**Svar:** $K = 650 + 450 cdot t$. Det kostar 4 250 kr.
+**Svar:** $K = 650 + 450 \cdot t$. Det kostar 4 250 kr.
 :::
 :::
 
@@ -236,16 +236,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 495 + 640 cdot t
+K = 495 + 640 \cdot t
 $$
 
 Vi sätter in $t = 6$:
 
 $$
-K = 495 + 640 cdot 6 = 495 + 3\,840 = 4\,335
+K = 495 + 640 \cdot 6 = 495 + 3\,840 = 4\,335
 $$
 
-**Svar:** $K = 495 + 640 cdot t$. Det kostar 4 335 kr.
+**Svar:** $K = 495 + 640 \cdot t$. Det kostar 4 335 kr.
 :::
 :::
 
@@ -279,16 +279,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 250 + 1\,050 cdot t
+K = 250 + 1\,050 \cdot t
 $$
 
 Vi sätter in $t = 5$:
 
 $$
-K = 250 + 1\,050 cdot 5 = 250 + 5\,250 = 5\,500
+K = 250 + 1\,050 \cdot 5 = 250 + 5\,250 = 5\,500
 $$
 
-**Svar:** $K = 250 + 1\,050 cdot t$. Det kostar 5 500 kr.
+**Svar:** $K = 250 + 1\,050 \cdot t$. Det kostar 5 500 kr.
 :::
 :::
 
@@ -322,16 +322,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 1\,500 + 300 cdot d
+K = 1\,500 + 300 \cdot d
 $$
 
 Vi sätter in $d = 16$:
 
 $$
-K = 1\,500 + 300 cdot 16 = 1\,500 + 4\,800 = 6\,300
+K = 1\,500 + 300 \cdot 16 = 1\,500 + 4\,800 = 6\,300
 $$
 
-**Svar:** $K = 1\,500 + 300 cdot d$. Det kostar 6 300 kr.
+**Svar:** $K = 1\,500 + 300 \cdot d$. Det kostar 6 300 kr.
 :::
 :::
 
@@ -365,16 +365,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 395 + 150 cdot n
+K = 395 + 150 \cdot n
 $$
 
 Vi sätter in $n = 9$:
 
 $$
-K = 395 + 150 cdot 9 = 395 + 1\,350 = 1\,745
+K = 395 + 150 \cdot 9 = 395 + 1\,350 = 1\,745
 $$
 
-**Svar:** $K = 395 + 150 cdot n$. Det kostar 1 745 kr.
+**Svar:** $K = 395 + 150 \cdot n$. Det kostar 1 745 kr.
 :::
 :::
 
@@ -408,16 +408,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 300 + 1\,200 cdot n
+K = 300 + 1\,200 \cdot n
 $$
 
 Vi sätter in $n = 7$:
 
 $$
-K = 300 + 1\,200 cdot 7 = 300 + 8\,400 = 8\,700
+K = 300 + 1\,200 \cdot 7 = 300 + 8\,400 = 8\,700
 $$
 
-**Svar:** $K = 300 + 1\,200 cdot n$. Det kostar 8 700 kr.
+**Svar:** $K = 300 + 1\,200 \cdot n$. Det kostar 8 700 kr.
 :::
 :::
 
@@ -451,16 +451,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 400 + 65 cdot n
+K = 400 + 65 \cdot n
 $$
 
 Vi sätter in $n = 20$:
 
 $$
-K = 400 + 65 cdot 20 = 400 + 1\,300 = 1\,700
+K = 400 + 65 \cdot 20 = 400 + 1\,300 = 1\,700
 $$
 
-**Svar:** $K = 400 + 65 cdot n$. Det kostar 1 700 kr.
+**Svar:** $K = 400 + 65 \cdot n$. Det kostar 1 700 kr.
 :::
 :::
 
@@ -494,16 +494,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 800 + 950 cdot t
+K = 800 + 950 \cdot t
 $$
 
 Vi sätter in $t = 7$:
 
 $$
-K = 800 + 950 cdot 7 = 800 + 6\,650 = 7\,450
+K = 800 + 950 \cdot 7 = 800 + 6\,650 = 7\,450
 $$
 
-**Svar:** $K = 800 + 950 cdot t$. Det kostar 7 450 kr.
+**Svar:** $K = 800 + 950 \cdot t$. Det kostar 7 450 kr.
 :::
 :::
 
@@ -537,16 +537,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 2\,000 + 500 cdot t
+K = 2\,000 + 500 \cdot t
 $$
 
 Vi sätter in $t = 9$:
 
 $$
-K = 2\,000 + 500 cdot 9 = 2\,000 + 4\,500 = 6\,500
+K = 2\,000 + 500 \cdot 9 = 2\,000 + 4\,500 = 6\,500
 $$
 
-**Svar:** $K = 2\,000 + 500 cdot t$. Det kostar 6 500 kr.
+**Svar:** $K = 2\,000 + 500 \cdot t$. Det kostar 6 500 kr.
 :::
 :::
 
@@ -580,16 +580,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 595 + 720 cdot t
+K = 595 + 720 \cdot t
 $$
 
 Vi sätter in $t = 5$:
 
 $$
-K = 595 + 720 cdot 5 = 595 + 3\,600 = 4\,195
+K = 595 + 720 \cdot 5 = 595 + 3\,600 = 4\,195
 $$
 
-**Svar:** $K = 595 + 720 cdot t$. Det kostar 4 195 kr.
+**Svar:** $K = 595 + 720 \cdot t$. Det kostar 4 195 kr.
 :::
 :::
 
@@ -623,16 +623,16 @@ $$
 Formeln för priset $K$ kronor blir
 
 $$
-K = 200 + 335 cdot t
+K = 200 + 335 \cdot t
 $$
 
 Vi sätter in $t = 6$:
 
 $$
-K = 200 + 335 cdot 6 = 200 + 2\,010 = 2\,210
+K = 200 + 335 \cdot 6 = 200 + 2\,010 = 2\,210
 $$
 
-**Svar:** $K = 200 + 335 cdot t$. Det kostar 2 210 kr.
+**Svar:** $K = 200 + 335 \cdot t$. Det kostar 2 210 kr.
 :::
 :::
 :::

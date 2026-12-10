@@ -81,6 +81,17 @@ const REGLER = [
                   '(påpekat 2026-12-02, fy1-5.5). "I lugn och ro" och "i ro och mak" går bra.',
     },
     {
+        namn: 'uppgift-hanvisar-bakat',
+        niva: 'fel',
+        // En frågestam som börjar "En annan stege …" syftar på en uppgift
+        // eller ett exempel som eleven kanske aldrig sett (Slumpa uppgifter,
+        // programvarianter, en enskild övning). Varje uppgift står på egna ben.
+        monster: /question: `(?:En annan|Ett annat|De andra|Den andra|Det andra) /g,
+        rattelse: 'En uppgift får inte syfta på en annan uppgift eller ett exempel ' +
+                  '("En annan slinga …"). Beskriv situationen från början, och rita en ' +
+                  'figur när den inte är självklar (påpekat 2026-12-10, ma1a-7.5).',
+    },
+    {
         namn: 'reflexion',
         niva: 'fel',
         monster: /(?<!['"])\b(?:[Tt]otalreflektion\w*|[Rr]eflektionslag\w*|[Rr]eflektionsvink\w*|partiell reflektion)\b/g,

@@ -84,25 +84,25 @@ variant: standard
 **a)** Vi vill ha $t$ ensamt. $t$ multipliceras med $v$, så vi dividerar båda led med $v$:
 
 $$
-dfrac{s}{v} = dfrac{v cdot t}{v}
+\dfrac{s}{v} = \dfrac{v \cdot t}{v}
 $$
 
 $$
-dfrac{s}{v} = t
+\dfrac{s}{v} = t
 $$
 
 Vi vänder på likheten, så att $t$ står till vänster:
 
 $$
-t = dfrac{s}{v}
+t = \dfrac{s}{v}
 $$
 
-**Svar:** $t = dfrac{s}{v}$
+**Svar:** $t = \dfrac{s}{v}$
 
 **b)** Vi sätter in $s = 240$ och $v = 80$ i formeln för $t$:
 
 $$
-t = dfrac{240}{80} = 3
+t = \dfrac{240}{80} = 3
 $$
 
 **Svar:** Det tar 3 timmar.
@@ -121,25 +121,25 @@ variant: barn
 **a)** Vi vill ha $n$ ensamt. $n$ multipliceras med $a$, så vi dividerar båda led med $a$:
 
 $$
-dfrac{m}{a} = dfrac{a cdot n}{a}
+\dfrac{m}{a} = \dfrac{a \cdot n}{a}
 $$
 
 $$
-dfrac{m}{a} = n
+\dfrac{m}{a} = n
 $$
 
 Vi vänder på likheten, så att $n$ står till vänster:
 
 $$
-n = dfrac{m}{a}
+n = \dfrac{m}{a}
 $$
 
-**Svar:** $n = dfrac{m}{a}$
+**Svar:** $n = \dfrac{m}{a}$
 
 **b)** Vi sätter in $m = 6$ och $a = 0{,}15$ i formeln för $n$:
 
 $$
-n = dfrac{6}{0{,}15} = 40
+n = \dfrac{6}{0{,}15} = 40
 $$
 
 **Svar:** Mjölken räcker till 40 barn.
@@ -158,25 +158,25 @@ variant: bygg
 **a)** Vi vill ha $b$ ensamt. $b$ multipliceras med $l$, så vi dividerar båda led med $l$:
 
 $$
-dfrac{A}{l} = dfrac{l cdot b}{l}
+\dfrac{A}{l} = \dfrac{l \cdot b}{l}
 $$
 
 $$
-dfrac{A}{l} = b
+\dfrac{A}{l} = b
 $$
 
 Vi vänder på likheten, så att $b$ står till vänster:
 
 $$
-b = dfrac{A}{l}
+b = \dfrac{A}{l}
 $$
 
-**Svar:** $b = dfrac{A}{l}$
+**Svar:** $b = \dfrac{A}{l}$
 
 **b)** Vi sätter in $A = 18$ och $l = 6$ i formeln för $b$:
 
 $$
-b = dfrac{18}{6} = 3
+b = \dfrac{18}{6} = 3
 $$
 
 **Svar:** Trädäcket blir 3 m brett.
@@ -195,25 +195,25 @@ variant: el
 **a)** Vi vill ha $I$ ensamt. $I$ multipliceras med $U$, så vi dividerar båda led med $U$:
 
 $$
-dfrac{P}{U} = dfrac{U cdot I}{U}
+\dfrac{P}{U} = \dfrac{U \cdot I}{U}
 $$
 
 $$
-dfrac{P}{U} = I
+\dfrac{P}{U} = I
 $$
 
 Vi vänder på likheten, så att $I$ står till vänster:
 
 $$
-I = dfrac{P}{U}
+I = \dfrac{P}{U}
 $$
 
-**Svar:** $I = dfrac{P}{U}$
+**Svar:** $I = \dfrac{P}{U}$
 
 **b)** Vi sätter in $P = 2\,300$ och $U = 230$ i formeln för $I$:
 
 $$
-I = dfrac{2\,300}{230} = 10
+I = \dfrac{2\,300}{230} = 10
 $$
 
 **Svar:** Värmefläkten drar 10 A.
@@ -232,25 +232,25 @@ variant: fordon
 **a)** Vi vill ha $s$ ensamt. $s$ multipliceras med $f$, så vi dividerar båda led med $f$:
 
 $$
-dfrac{V}{f} = dfrac{f cdot s}{f}
+\dfrac{V}{f} = \dfrac{f \cdot s}{f}
 $$
 
 $$
-dfrac{V}{f} = s
+\dfrac{V}{f} = s
 $$
 
 Vi vänder på likheten, så att $s$ står till vänster:
 
 $$
-s = dfrac{V}{f}
+s = \dfrac{V}{f}
 $$
 
-**Svar:** $s = dfrac{V}{f}$
+**Svar:** $s = \dfrac{V}{f}$
 
 **b)** Vi sätter in $V = 54$ och $f = 0{,}6$ i formeln för $s$:
 
 $$
-s = dfrac{54}{0{,}6} = 90
+s = \dfrac{54}{0{,}6} = 90
 $$
 
 **Svar:** Bränslet räcker 90 mil.
@@ -269,25 +269,25 @@ variant: frisor
 **a)** Vi vill ha $n$ ensamt. $n$ multipliceras med $p$, så vi dividerar båda led med $p$:
 
 $$
-dfrac{I}{p} = dfrac{p cdot n}{p}
+\dfrac{I}{p} = \dfrac{p \cdot n}{p}
 $$
 
 $$
-dfrac{I}{p} = n
+\dfrac{I}{p} = n
 $$
 
 Vi vänder på likheten, så att $n$ står till vänster:
 
 $$
-n = dfrac{I}{p}
+n = \dfrac{I}{p}
 $$
 
-**Svar:** $n = dfrac{I}{p}$
+**Svar:** $n = \dfrac{I}{p}$
 
 **b)** Vi sätter in $I = 12\,600$ och $p = 450$ i formeln för $n$:
 
 $$
-n = dfrac{12\,600}{450} = 28
+n = \dfrac{12\,600}{450} = 28
 $$
 
 **Svar:** Det behövs 28 klippningar.
@@ -306,25 +306,25 @@ variant: handel
 **a)** Vi vill ha $F$ ensamt. $F$ multipliceras med $p$, så vi dividerar båda led med $p$:
 
 $$
-dfrac{P}{p} = dfrac{p cdot F}{p}
+\dfrac{P}{p} = \dfrac{p \cdot F}{p}
 $$
 
 $$
-dfrac{P}{p} = F
+\dfrac{P}{p} = F
 $$
 
 Vi vänder på likheten, så att $F$ står till vänster:
 
 $$
-F = dfrac{P}{p}
+F = \dfrac{P}{p}
 $$
 
-**Svar:** $F = dfrac{P}{p}$
+**Svar:** $F = \dfrac{P}{p}$
 
 **b)** Vi sätter in $P = 6\,000$ och $p = 0{,}04$ i formeln för $F$:
 
 $$
-F = dfrac{6\,000}{0{,}04} = 150\,000
+F = \dfrac{6\,000}{0{,}04} = 150\,000
 $$
 
 **Svar:** Säljaren måste sälja för 150 000 kr.
@@ -343,25 +343,25 @@ variant: hotell
 **a)** Vi vill ha $n$ ensamt. $n$ multipliceras med $p$, så vi dividerar båda led med $p$:
 
 $$
-dfrac{I}{p} = dfrac{p cdot n}{p}
+\dfrac{I}{p} = \dfrac{p \cdot n}{p}
 $$
 
 $$
-dfrac{I}{p} = n
+\dfrac{I}{p} = n
 $$
 
 Vi vänder på likheten, så att $n$ står till vänster:
 
 $$
-n = dfrac{I}{p}
+n = \dfrac{I}{p}
 $$
 
-**Svar:** $n = dfrac{I}{p}$
+**Svar:** $n = \dfrac{I}{p}$
 
 **b)** Vi sätter in $I = 84\,000$ och $p = 1\,200$ i formeln för $n$:
 
 $$
-n = dfrac{84\,000}{1\,200} = 70
+n = \dfrac{84\,000}{1\,200} = 70
 $$
 
 **Svar:** Det måste hyras ut 70 rum.
@@ -380,25 +380,25 @@ variant: industri
 **a)** Vi vill ha $n$ ensamt. $n$ multipliceras med $c$, så vi dividerar båda led med $c$:
 
 $$
-dfrac{T}{c} = dfrac{c cdot n}{c}
+\dfrac{T}{c} = \dfrac{c \cdot n}{c}
 $$
 
 $$
-dfrac{T}{c} = n
+\dfrac{T}{c} = n
 $$
 
 Vi vänder på likheten, så att $n$ står till vänster:
 
 $$
-n = dfrac{T}{c}
+n = \dfrac{T}{c}
 $$
 
-**Svar:** $n = dfrac{T}{c}$
+**Svar:** $n = \dfrac{T}{c}$
 
 **b)** Vi sätter in $T = 480$ och $c = 0{,}8$ i formeln för $n$:
 
 $$
-n = dfrac{480}{0{,}8} = 600
+n = \dfrac{480}{0{,}8} = 600
 $$
 
 **Svar:** Maskinen hinner göra 600 detaljer.
@@ -417,25 +417,25 @@ variant: natur
 **a)** Vi vill ha $A$ ensamt. $A$ multipliceras med $u$, så vi dividerar båda led med $u$:
 
 $$
-dfrac{m}{u} = dfrac{u cdot A}{u}
+\dfrac{m}{u} = \dfrac{u \cdot A}{u}
 $$
 
 $$
-dfrac{m}{u} = A
+\dfrac{m}{u} = A
 $$
 
 Vi vänder på likheten, så att $A$ står till vänster:
 
 $$
-A = dfrac{m}{u}
+A = \dfrac{m}{u}
 $$
 
-**Svar:** $A = dfrac{m}{u}$
+**Svar:** $A = \dfrac{m}{u}$
 
 **b)** Vi sätter in $m = 1\,260$ och $u = 180$ i formeln för $A$:
 
 $$
-A = dfrac{1\,260}{180} = 7
+A = \dfrac{1\,260}{180} = 7
 $$
 
 **Svar:** Utsädet räcker till 7 hektar.
@@ -454,25 +454,25 @@ variant: restaurang
 **a)** Vi vill ha $n$ ensamt. $n$ multipliceras med $a$, så vi dividerar båda led med $a$:
 
 $$
-dfrac{m}{a} = dfrac{a cdot n}{a}
+\dfrac{m}{a} = \dfrac{a \cdot n}{a}
 $$
 
 $$
-dfrac{m}{a} = n
+\dfrac{m}{a} = n
 $$
 
 Vi vänder på likheten, så att $n$ står till vänster:
 
 $$
-n = dfrac{m}{a}
+n = \dfrac{m}{a}
 $$
 
-**Svar:** $n = dfrac{m}{a}$
+**Svar:** $n = \dfrac{m}{a}$
 
 **b)** Vi sätter in $m = 14$ och $a = 0{,}35$ i formeln för $n$:
 
 $$
-n = dfrac{14}{0{,}35} = 40
+n = \dfrac{14}{0{,}35} = 40
 $$
 
 **Svar:** Det räcker till 40 bröd.
@@ -491,25 +491,25 @@ variant: vvs
 **a)** Vi vill ha $t$ ensamt. $t$ multipliceras med $q$, så vi dividerar båda led med $q$:
 
 $$
-dfrac{V}{q} = dfrac{q cdot t}{q}
+\dfrac{V}{q} = \dfrac{q \cdot t}{q}
 $$
 
 $$
-dfrac{V}{q} = t
+\dfrac{V}{q} = t
 $$
 
 Vi vänder på likheten, så att $t$ står till vänster:
 
 $$
-t = dfrac{V}{q}
+t = \dfrac{V}{q}
 $$
 
-**Svar:** $t = dfrac{V}{q}$
+**Svar:** $t = \dfrac{V}{q}$
 
 **b)** Vi sätter in $V = 180$ och $q = 0{,}2$ i formeln för $t$:
 
 $$
-t = dfrac{180}{0{,}2} = 900
+t = \dfrac{180}{0{,}2} = 900
 $$
 
 **Svar:** Det tar 900 sekunder. Det är 15 minuter.
@@ -528,25 +528,25 @@ variant: vard
 **a)** Vi vill ha $t$ ensamt. $t$ multipliceras med $q$, så vi dividerar båda led med $q$:
 
 $$
-dfrac{V}{q} = dfrac{q cdot t}{q}
+\dfrac{V}{q} = \dfrac{q \cdot t}{q}
 $$
 
 $$
-dfrac{V}{q} = t
+\dfrac{V}{q} = t
 $$
 
 Vi vänder på likheten, så att $t$ står till vänster:
 
 $$
-t = dfrac{V}{q}
+t = \dfrac{V}{q}
 $$
 
-**Svar:** $t = dfrac{V}{q}$
+**Svar:** $t = \dfrac{V}{q}$
 
 **b)** Vi sätter in $V = 1\,000$ och $q = 125$ i formeln för $t$:
 
 $$
-t = dfrac{1\,000}{125} = 8
+t = \dfrac{1\,000}{125} = 8
 $$
 
 **Svar:** Påsen räcker i 8 timmar.

@@ -1,0 +1,35 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-10) ===
+03:15:06  [idag] Dagens nyhet finns (förberedd i går).
+03:15:06  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-10) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:26:32  [idag] Artikeln för 11 december är skriven, granskad och committad på grenen `nyhetsjobb` (commit `d231d0d5`). Jag har inte pushat och inte skickat något mejl, eftersom skriptet sköter det.
+03:26:32  [idag] 
+03:26:32  [idag] **Artikeln:** ”En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut” (`2026-12-11-elektronen-och-fotonen`, kategori Kvantfysik). Datumgrinden döljer den till midnatt.
+03:26:32  [idag] - **Vad den handlar om:** forskare i Göttingen (Henke, Jeng, Sivis och Ropers) låter i ett elektronmikroskop en fri elektron passera på båda sidor om ett litet prisma samtidigt. Fotonens polarisation beror på vilken väg elektronen tog, och paret blir sammanflätat.
+03:26:32  [idag] - **Källa:** studien i *Nature Physics*, publicerad 9 december. Den är öppet tillgänglig (CC BY 4.0), och jag läste hela texten och metoddelen. Parallellstudien från Tekniska universitetet i Wien nämns och länkas.
+03:26:32  [idag] - **Ämnesområde:** grannen 10 december är partikelfysik, och senaste kvantfysiknyheten var 28 november. Provrörskronan, som är veckans brevteaser, rörde jag inte.
+03:26:32  [idag] - **Bilder:** huvudbilden är AI-genererad, eftersom jag inte hittade något fritt foto av försöket. I brödtexten ligger figur 1 och en beskuren mikroskopbild ur studien. I AI-bilden korsar en extra grön stråle bilden snett. Den motsvarar ingenting i försöket, men alt-texten nämner den och bilden är märkt som illustration.
+03:26:32  [idag] - **Länk till simulering:** rutan ”Prova själv” går till Dubbelspaltexperimentet.
+03:26:32  [idag] - **Ordlistan:** tre nya uppslag, övergångsstrålning, kvantsuddare och kvanttomografi.
+03:26:32  [idag] 
+03:26:32  [idag] **Granskning:** utgivaren och fysikgranskaren gav först båda ”rätta först”. Det viktigaste felet var meningen om att en mätning på fotonen ändrar elektronens mönster. Det stämmer inte: mönstret syns bara när elektronerna sorteras efter fotonens mätresultat. Fysikgranskaren hittade också felet att laddningar i rörelse i sig ger ljus, när det krävs att de ändrar hastighet eller riktning. Efter rättningarna godkände båda den nya versionen.
+03:26:32  [idag] 
+03:26:32  [idag] **Verifiering:** `verify-navigation`, `verify-begrepp`, `verify-sitemap` och `verify-nyheter-matte` gick igenom utan fel. Jag tog också en skärmdump av förhandsvisningen och kontrollerade att artikeln ser rätt ut.
+03:26:32  [idag] 
+03:26:32  [idag] **Övrigt:**
+03:26:32  [idag] - I `ko.md` har jag lagt tre nya uppslag: rosorna med strukturfärg, röntgenmönstret i en altermagnet och kaffedropparna. `publicerat.md` och `granskningar.md` är uppdaterade.
+03:26:32  [idag] - `granskningar.md` är inte längre ordnad nyast överst. Utgivarens rader står överst, medan fysikgranskarens rader, och flera äldre poster, står sist.
+03:26:32  [idag] - Bygget skrev om flera hundra delningssidor och några i18n-filer, men skillnaden är bara radslut. De är inte committade.
+03:26:32  [idag] - Jag startade en tillfällig webbserver på port 8011 för skärmdumpen, och kommandot som skulle stoppa den gav ett fel. Den kan alltså fortfarande vara igång.
+03:26:32  [idag] Claude avslutade med kod 0
+03:26:33  [idag] Kastar 760 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:26:50  [idag] Pushat till main.
+03:26:53  [idag] Artikel 2026-12-11 pushad: 2026-12-11-elektronen-och-fotonen
+03:28:24  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-11-elektronen-och-fotonen
+03:28:24  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-11).
+03:28:25  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:29:51  [idag] Mejlet skickat till [ägaren] med granskningsnyheten för 2026-12-11 (ämne, HTML- och textversion enligt mallen, med [[UTGIVARE]] ersatt av en kort sammanfattning av utgivarens rättelser). Kvittofilen är skriven med meddelande-id:t.
+03:29:52  [idag] Claude avslutade med kod 0
+03:29:52  [idag] Mejlet till ägaren är skickat.
+03:29:52  [idag] === Nyhetsjobb: slut ===

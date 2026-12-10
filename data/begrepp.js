@@ -63,6 +63,42 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'overgangsstralning',
+    term: 'Övergångsstrålning',
+    former: ['övergångsstrålning', 'övergångsstrålningen'],
+    kort: 'Ljus som sänds ut när en laddad partikel, till exempel en elektron, passerar gränsen mellan två material eller far tätt förbi en metallyta.',
+    relaterade: ['polarisation', 'elektronmikroskop'],
+    body: [
+      { type: 'p', html: 'En elektron i rörelse bär med sig sitt elektriska fält. Så länge den far genom ett enda material, eller genom tomrummet, ser fältet likadant ut hela tiden. Men när elektronen närmar sig en metallyta påverkar fältet de rörliga elektronerna i metallen, ungefär som när en laddad ballong drar till sig håret. När elektronen sedan passerar ytan ändras fältet hastigt, och den snabba ändringen sänds ut som en elektromagnetisk våg, alltså ljus. Det kallas övergångsstrålning, eftersom den uppstår vid övergången mellan två material.' },
+      { type: 'p', html: 'Elektronen förlorar lika mycket energi som ljuset för bort. Övergångsstrålningen har ofta en bestämd polarisation, en bestämd riktning som ljusets elektriska fält svänger i, och den riktningen beror på hur ytan lutar i förhållande till elektronens bana. Det är därför man kan styra ljusets egenskaper genom att forma ytan.' },
+      { type: 'p', html: 'Övergångsstrålning används i partikeldetektorer för att skilja lätta partiklar från tunga. Mängden strålning beror på partikelns energi i förhållande till dess massa, så en elektron ger mycket mer strålning än en tyngre partikel med samma energi. I elektronmikroskop används den för att undersöka hur små metallstrukturer växelverkar med ljus, och den kan få en enda elektron att sända ut en enda foton.' }
+    ]
+  },
+  {
+    id: 'kvantsuddare',
+    term: 'Kvantsuddare',
+    former: ['kvantsuddare', 'kvantsuddaren', 'kvantsuddarförsök', 'kvantsuddarförsöket'],
+    kort: 'Ett försök där information om vilken väg en partikel tog först gör att interferensen försvinner, och där interferensen kan komma tillbaka om informationen suddas ut.',
+    relaterade: ['interferens', 'superposition', 'kvantsammanflatning'],
+    body: [
+      { type: 'p', html: 'Skickar man ljus eller elektroner genom två spalter, en partikel i taget, bildas ändå ett mönster av ljusa och mörka band på skärmen bakom. Varje partikel beter sig som en våg som går genom båda spalterna och interfererar med sig själv. Men om man på något sätt märker partiklarna så att det går att veta vilken spalt de gick igenom, försvinner mönstret. Det räcker att informationen finns, man behöver inte ens läsa av den.' },
+      { type: 'p', html: 'I en kvantsuddare får partikeln en märkning, till exempel en foton med olika polarisation beroende på vilken väg partikeln tog. Märkningen gör att mönstret försvinner. Mäter man sedan märkningen på ett sätt som inte längre kan skilja vägarna åt, och sorterar partiklarna efter resultatet, kommer interferensbanden tillbaka i varje grupp. Informationen om vägen har suddats ut.' },
+      { type: 'p', html: 'Det låter som om mätningen ändrar något som redan hänt, men så är det inte. Mönstret syns bara när man sorterar partiklarna efter mätresultatet på märkningen, och de olika gruppernas mönster tar ut varandra så att helheten ser likadan ut hela tiden. Kvantsuddare används för att visa att partikeln och märkningen är sammanflätade.' }
+    ]
+  },
+  {
+    id: 'kvanttomografi',
+    term: 'Kvanttomografi',
+    former: ['kvanttomografi', 'kvanttomografin', 'kvanttillståndstomografi', 'kvanttillståndstomografin'],
+    kort: 'En metod för att ta reda på ett kvanttillstånd genom att mäta många likadant förberedda partiklar på flera olika sätt och räkna ihop resultaten.',
+    relaterade: ['superposition', 'kvantsammanflatning', 'qubit'],
+    body: [
+      { type: 'p', html: 'Ett kvanttillstånd går inte att läsa av med en enda mätning. Mätningen ger bara ett av några möjliga utfall, och efteråt är tillståndet ändrat. Men om man kan förbereda samma tillstånd om och om igen kan man mäta det många gånger och på olika sätt, och av fördelningen av utfallen räkna ut hur tillståndet ser ut.' },
+      { type: 'p', html: 'Det liknar en tomografi på sjukhuset, där en datortomograf tar röntgenbilder från många olika vinklar och sätter ihop dem till en tredimensionell bild av kroppen. I kvanttomografi är vinklarna olika sätt att mäta, till exempel olika inställningar av ett polarisationsfilter för en foton.' },
+      { type: 'p', html: 'Kvanttomografi används för att kontrollera att en kvantdator eller ett försök verkligen gjort det tillstånd man ville ha, och för att pröva om två partiklar är sammanflätade. Ju fler partiklar tillståndet omfattar, desto fler mätningar behövs, så för stora system blir metoden snabbt mycket tidskrävande.' }
+    ]
+  },
+  {
     id: 'akustisk-stralningskraft',
     term: 'Akustisk strålningskraft',
     former: ['akustisk strålningskraft', 'akustiska strålningskraften', 'akustiska strålningskrafter', 'akustiska strålningskrafterna'],

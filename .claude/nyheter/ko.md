@@ -15,6 +15,15 @@ Format per post:
 - **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
   (tillagd 2026-12-02)
 
+- **Rosor målade utan pigment: varmluft ordnar kiselkulor till strukturfärg (KAIST, Shin-Hyun Kim)** — optik/strukturfärg, Braggreflektion i kolloidala kristaller; toppreflektansen steg från 24 till 62 procent efter varmluftsbehandling. ACS Nano (9 december 2026), DOI 10.1021/acsnano.6c19224. Originalet ej kontrollerat (trolig betalvägg). Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-roses-pigments-hot-air-vivid.html
+  (tillagd 2026-12-10)
+
+- **Röntgen visar växlande elektronmönster i en altermagnet för första gången** — magnetism/kondenserad materia. Originalet ej kontrollerat. Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-rays-reveal-alternating-electron-patterns.html
+  (tillagd 2026-12-10)
+
+- **Kaffedroppar bildar ringar, dyner och skivor när luft blåser över dem (Physics 19, s163)** — strömningslära/avdunstning; OBS strömning 2026-12-09. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.s163
+  (tillagd 2026-12-10)
+
 - **Förbättrad mätning av det sällsynta kaonsönderfallet K⁺ → π⁺νν̄ vid CERN (NA62)** — partikelfysik; OBS partikelfysik 2026-12-10 (ATLAS H → μμ), vänta minst en vecka. Originalet ej kontrollerat. Källa (Phys.org 2026-12-09): https://phys.org/news/2026-12-rare-kaon-decay-cern.html
   (tillagd 2026-12-09)
 

@@ -107,6 +107,70 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-11-elektronen-och-fotonen",
+    date: "2026-12-11",
+    title: "En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut",
+    deck: "I ett elektronmikroskop i Göttingen har forskare låtit en fri elektron passera på båda sidor om ett litet prisma samtidigt. Fotonen som elektronen sänder ut får en polarisation som beror på vilken väg elektronen tog, och mätningar visar att elektronen och fotonen blir sammanflätade. Det är första gången sammanflätning mellan en fri elektron och en foton har påvisats på det här sättet.",
+    category: "Kvantfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-11-elektronen-och-fotonen.jpg",
+    imageAlt: "Illustration av ett litet guldfärgat prisma på spetsen av en glasfiber inne i ett mörkt mikroskop. En tunn grön stråle kommer ovanifrån och delar sig i två som passerar på var sin sida om prismat, och där strålarna nuddar prismat lyser små röda gnistor. En annan grön stråle korsar bilden snett.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
+    tags: ["kvantfysik", "kvantsammanflätning", "superposition", "elektroner", "fotoner", "polarisation", "övergångsstrålning", "elektronmikroskop", "interferens", "dubbelspalt", "våg-partikeldualitet", "kvantsuddare", "kvanttomografi", "göttingen", "max planck"],
+    sources: [
+      { name: "Phys.org: Quantum entanglement between free electrons and photons generated for the first time (Max Planck-institutet för multidisciplinära vetenskaper, 9 december 2026)", url: "https://phys.org/news/2026-12-quantum-entanglement-free-electrons-photons.html" },
+      { name: "Nature Physics: studien i fulltext (öppen, CC BY 4.0)", url: "https://www.nature.com/articles/s41567-026-03508-9" },
+      { name: "arXiv: förtrycket av studien (april 2025)", url: "https://arxiv.org/abs/2504.13047" },
+      { name: "Nature Physics: Preimesberger m.fl., parallell studie från Tekniska universitetet i Wien", url: "https://doi.org/10.1038/s41567-026-03506-x" }
+    ],
+    research: {
+      citation: "J.-W. Henke, H. Jeng, M. Sivis och C. Ropers, ”Observation of quantum entanglement between free electrons and photons”, Nature Physics (publicerad 9 december 2026), DOI 10.1038/s41567-026-03508-9.",
+      url: "https://doi.org/10.1038/s41567-026-03508-9"
+    },
+    simulering: {
+      href: "fysik2-dubbelspalt.html",
+      name: "Dubbelspaltexperimentet",
+      text: "Skjut elektroner en i taget mot en dubbelspalt och se interferensmönstret växa fram. Slå sedan på detektorn vid spalterna och se mönstret försvinna när det går att veta vilken väg elektronen tog."
+    },
+    larare: {
+      moment: [
+        { label: "Våg-partikeldualitet och de Broglies hypotes", href: "katalog.html?id=fy2-4.6" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "Elektronerna i försöket har rörelseenergin 80 keV. Varför går det inte att räkna ut deras fart med $E_k = \\dfrac{m \\cdot v^2}{2}$? Hur stor andel av ljusets hastighet är farten ungefär?",
+        "Elektronerna som bildat en foton har förlorat mellan 1,5 och 2,0 eV i energi. Visa att fotonerna då har våglängder mellan ungefär 620 och 830 nm. Vilka färger motsvarar det?",
+        "I en dubbelspalt försvinner interferensmönstret om man mäter vilken spalt elektronen gick igenom. Varför försvann inte mönstret helt i det här försöket, trots att fotonens polarisation bar information om elektronens väg?"
+      ]
+    },
+    body: [
+      { type: "p", html: "Sammanflätning är kvantfysikens märkligaste samband. Två sammanflätade partiklar har inga egna, färdiga egenskaper. Det är bara paret som helhet som har ett bestämt tillstånd, och en mätning på den ena avgör vad en mätning på den andra kan ge. Sammanflätning har tidigare påvisats mellan atomer, joner, fotoner och flera andra kombinationer av partiklar. Men mellan en fri elektron, alltså en elektron som inte sitter bunden i en atom, och en foton, ljusets minsta portion, hade den inte påvisats förrän nu, då två forskargrupper oberoende av varandra har gjort det. Det är anmärkningsvärt, eftersom laddningar som ändrar hastighet eller riktning, som elektroner, är ljusets mest grundläggande källa." },
+      { type: "p", html: "Nu har Jan-Wilke Henke, Hao Jeng, Murat Sivis och Claus Ropers vid Max Planck-institutet för multidisciplinära vetenskaper och universitetet i Göttingen gjort det i ett elektronmikroskop. Studien publicerades i <em>Nature Physics</em> den 9 december. ”Vi ville ta reda på om elektronen och fotonen den skapade faktiskt uppvisar kvantmekaniska samband”, säger Jan-Wilke Henke, studiens försteförfattare, till Phys.org." },
+      { type: "h2", text: "Två vägar runt ett prisma" },
+      { type: "p", html: "I ett transmissionselektronmikroskop accelereras elektroner så att de får rörelseenergin 80&nbsp;keV. De rör sig då med ungefär halva ljusets hastighet. Elektronerna passerar ett gitter med 130&nbsp;nm breda spalter, och precis som ljus som passerar ett optiskt gitter delas varje elektronvåg upp i flera strålar. Två av strålarna, mindre än 20&nbsp;nm breda och ungefär 0,5&nbsp;µm från varandra, riktas så att de passerar på var sin sida om ett litet prisma. Elektronen tar alltså inte den ena eller den andra vägen. Den befinner sig i en superposition av båda, precis som en elektron i ett dubbelspaltförsök går genom båda spalterna." },
+      { type: "image", src: "nyheter/bilder/2026-12-11-elektronen-och-fotonen-2.jpg", alt: "Principskiss. Två gröna pilar, elektronens två vägar L och R, går nedåt på var sin sida om en gul triangel. Från varje sida av triangeln går en röd våglinje, en foton, snett uppåt. Nedanför står det gemensamma tillståndet: en etta genom roten ur två gånger summan av L, fi L och R, fi R.", caption: "Principen för försöket. Elektronen (grön) är i en superposition av två vägar, $|L\\rangle$ och $|R\\rangle$, på var sin sida om prismat (gult). På varje sida kan den sända ut en foton (röd) med olika polarisation. Elektronen och fotonen hamnar då i ett gemensamt tillstånd, rutan längst ned, där varken elektronens väg eller fotonens polarisation är bestämd var för sig.", credit: "Figur: Henke m.fl., Nature Physics 2026 (CC BY 4.0)" },
+      { type: "p", html: "Prismat är skuret ur kärnan på en glasfiber och täckt med ett ungefär 40&nbsp;nm tunt lager aluminium. Dess två sidor lutar 45° mot elektronstrålen, åt var sitt håll, och basen är omkring en halv mikrometer bred. Elektronen passerar alltså på båda sidor om ett föremål som bara är omkring en hundradel så brett som ett hårstrå." },
+      { type: "h2", text: "Ljus som uppstår när en laddning passerar en yta" },
+      { type: "p", html: "När en laddad partikel passerar genom eller nära en metallyta kan den sända ut ljus, så kallad övergångsstrålning. Elektronens elektriska fält påverkar elektronerna i metallen, och när elektronen passerar sänds en foton ut. Elektronen förlorar då lika mycket energi som fotonen får. Ljusets polarisation, den riktning som ljusets elektriska fält svänger i, beror på hur ytan lutar. Eftersom prismats två sidor lutar åt motsatta håll får fotoner från vänster sida en annan polarisation än fotoner från höger sida." },
+      { type: "p", html: "Det är bara en liten del av elektronerna som skickar ut en foton som fångas upp av glasfibern, ungefär en elektron på 670&nbsp;000. Forskarna väljer därför ut de elektroner som förlorat mellan 1,5 och 2,0&nbsp;eV i energi, vilket motsvarar rött och nära infrarött ljus med våglängder mellan ungefär 620 och 830&nbsp;nm. Fotonerna leds ut ur mikroskopet genom glasfibern och delas efter polarisation till två detektorer som registrerar enstaka fotoner. Varje foton paras sedan ihop med den elektron som träffade elektrondetektorn samtidigt." },
+      { type: "image", src: "nyheter/bilder/2026-12-11-elektronen-och-fotonen-3.jpg", alt: "Svartvit elektronmikroskopbild. Ett ljusgrått, avlångt föremål reser sig snett från en tunn kant nedtill. En rosa prick till vänster om föremålet är märkt L och en gul prick till höger är märkt R. Längst ned till höger finns ett skalstreck för 500 nanometer.", caption: "Elektronmikroskopbild av prismat (Sample) på glasfibern (Fibre). Den rosa och den gula pricken visar var elektronens två vägar, $|L\\rangle$ och $|R\\rangle$, passerar. Skalstrecket är 500&nbsp;nm.", credit: "Bild: Henke m.fl., Nature Physics 2026 (CC BY 4.0), beskuren ur figur 2" },
+      { type: "h2", text: "Interferensen visar sammanflätningen" },
+      { type: "p", html: "Om fotonens polarisation avslöjar vilken väg elektronen tog borde elektronen inte kunna interferera med sig själv, på samma sätt som interferensmönstret i en dubbelspalt försvinner när man mäter vilken spalt partikeln gick igenom. Men fotonen kan också mätas på ett sätt som suddar ut informationen om vägen. Sorterar man sedan elektronerna efter fotonens mätresultat kan interferensen komma tillbaka i varje grupp. Den här typen av försök kallas en kvantsuddare." },
+      { type: "p", html: "Forskarna lät elektronens två strålar mötas igen på elektrondetektorn, där de bildade ett mönster av ljusa och mörka band. De sorterade sedan elektronerna efter vilken av de två fotondetektorerna som klickade samtidigt, och de mätte fotonerna med tre olika inställningar av polarisationsoptiken. Bandens kontrast och läge i varje grupp berodde på hur fotonen mättes. Lägger man ihop grupperna blir mönstret däremot detsamma, hur fotonen än mäts. Det är först när elektronerna sorteras efter fotonens mätresultat som sambandet syns, och det är ett tecken på att paret har ett gemensamt tillstånd." },
+      { type: "p", html: "Samband av det här slaget kan ändå ibland förklaras utan sammanflätning, och därför krävs en noggrannare kontroll. Ur alla mätningarna rekonstruerade forskarna parets fullständiga kvanttillstånd, en metod som kallas kvanttomografi. Sedan prövade de tillståndet mot Peres–Horodeckis kriterium, ett matematiskt test som inget par av osammanflätade partiklar kan ge utslag på. Testet gav utslag med mer än sju standardavvikelsers marginal, så det är mycket osannolikt att utslaget beror på slumpen i mätningarna." },
+      { type: "h2", text: "Svag men säker sammanflätning" },
+      { type: "p", html: "Sammanflätningen är ännu svag. Ett mått på den, concurrence, kan gå från 0 (ingen sammanflätning) till 1 (största möjliga), och här blev det 0,14. Fotonerna från prismats två sidor hade tydligt olika polarisation, men inte så olika att de alltid gick att skilja åt. Dessutom var elektronens två strålar inte helt samstämmiga: när de fick interferera utan att någon foton sänts ut blev kontrasten i mönstret 0,73, där 1 hade varit perfekt. Forskarna räknar med att ett bättre format prisma och mer samstämmiga elektronstrålar ska ge betydligt starkare sammanflätning." },
+      { type: "p", html: "En forskargrupp vid Tekniska universitetet i Wien har i en parallell studie visat sammanflätning mellan elektroner och fotoner på ett annat sätt, i deras läge och rörelsemängd i stället för i väg och polarisation." },
+      { type: "h2", text: "Mot elektronmikroskop som skadar mindre" },
+      { type: "p", html: "Elektronmikroskop kan avbilda enskilda atomer, men elektronerna skadar känsliga prover som proteiner och virus. I kvantfysiken finns metoder där sammanflätade partiklar ger skarpare mätningar med färre partiklar än vad som annars är möjligt. Forskarna föreslår att två elektron–foton-par ska kunna kombineras så att två elektroner blir sammanflätade med varandra, och att sådana elektronpar skulle kunna ge mikroskop som behöver färre elektroner för samma bild. ”På lång sikt kan det här leda till nya tillämpningar som kvantförbättrad avbildning”, säger Claus Ropers, en av institutets direktörer, till Phys.org. Hur långt dit det är går inte att säga i dag." },
+      { type: "fact", title: "Visste du?", items: [
+        "En elektron med rörelseenergin 80&nbsp;keV har de Broglie-våglängden ungefär 4&nbsp;pm. Rött ljus har en våglängd som är mer än hundratusen gånger längre. Därför kan elektronmikroskop se så mycket mindre detaljer än vanliga ljusmikroskop.",
+        "Varje inställning av polarisationsoptiken mättes i minst 440&nbsp;sekunder, eftersom bara omkring 1,5&nbsp;elektroner per miljon ger en foton som fångas upp av fibern.",
+        "Studien lades ut som förtryck i april 2025 och publicerades i <em>Nature Physics</em> 20 månader senare, efter granskning av andra forskare."
+      ] }
+    ]
+  },
+  {
     id: "2026-12-10-higgs-och-myonerna",
     date: "2026-12-10",
     title: "Starkaste beläggen hittills för att myonen får sin massa av higgsfältet",

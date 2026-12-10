@@ -181,6 +181,10 @@
             border-color: var(--lab-ink, #0f1620);
         }
         .btn-mini { padding: 5px 10px; font-size: 12px; flex: 1; }
+        .btn-toggle:disabled { opacity: 0.45; cursor: default; }
+        .scene-toggles .st-title-mellan { margin-top: 9px; }
+        .forsok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+        .forsok-grid .btn-toggle { padding: 7px 9px; font-size: 13px; text-align: left; line-height: 1.25; }
 
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
@@ -274,17 +278,57 @@
             nal:   '#5d646e',    // kompassnålens sydhalva
         };
 
-        // ── Fältmodell: två magnetpoler (N = källa, S = sänka) ──────────
+        // ── Fältmodell: magnetpoler (N = källa, S = sänka) ──────────────
         // Varje magnet modelleras som en +pol vid nordändan och en −pol vid
         // sydändan (1/r²-fält från vardera polen). Det ger den klassiska
         // stavmagnetsbilden: linjer ut ur N, i stora bågar runt magneten och
-        // in i S — och rätt beteende när magneten flyttas eller vänds.
-        const polesOf = (m) => {
+        // in i S. Med flera magneter adderas fälten (superposition), så att
+        // linjerna böjs av mellan olika poler och trycks isär mellan lika.
+        //
+        // Två sorters magneter:
+        //  - stav:    rak, nordändan åt +x i magnetens egna koordinater
+        //  - hästsko: U-formad, båda skänklarna pekar åt +x; nordändan i den
+        //             övre skänkeln (−y), sydändan i den nedre (+y)
+        // Måtten skalas med sk (mindre magneter på en smal skärm).
+        const dimsOf = (m, sk) => m.typ === 'hast'
+            ? { g: 30 * sk, t: 24 * sk, tipX: 50 * sk, arcCx: -36 * sk, poleX: 43 * sk }
+            : { half: 82 * sk, hw: 24 * sk, poleDist: 66 * sk };
+        const toLocal = (m, x, y) => {
             const c = Math.cos(m.ang), s = Math.sin(m.ang);
-            return [
-                { x: m.x + c * m.poleDist, y: m.y + s * m.poleDist, q: +1 },  // N
-                { x: m.x - c * m.poleDist, y: m.y - s * m.poleDist, q: -1 },  // S
-            ];
+            return [(x - m.x) * c + (y - m.y) * s, -(x - m.x) * s + (y - m.y) * c];
+        };
+        const toWorld = (m, lx, ly) => {
+            const c = Math.cos(m.ang), s = Math.sin(m.ang);
+            return [m.x + lx * c - ly * s, m.y + lx * s + ly * c];
+        };
+        // Alla poler: { x, y, q, axel } där axel är riktningen rakt ut ur
+        // polytan (där fältlinjerna sås).
+        const polesOf = (mags, sk) => {
+            const P = [];
+            for (const m of mags) {
+                const D = dimsOf(m, sk);
+                if (m.typ === 'hast') {
+                    const [nx, ny] = toWorld(m, D.poleX, -D.g);
+                    const [sx, sy] = toWorld(m, D.poleX, D.g);
+                    P.push({ x: nx, y: ny, q: +1, axel: m.ang });
+                    P.push({ x: sx, y: sy, q: -1, axel: m.ang });
+                } else {
+                    const [nx, ny] = toWorld(m, D.poleDist, 0);
+                    const [sx, sy] = toWorld(m, -D.poleDist, 0);
+                    P.push({ x: nx, y: ny, q: +1, axel: m.ang });
+                    P.push({ x: sx, y: sy, q: -1, axel: m.ang + Math.PI });
+                }
+            }
+            return P;
+        };
+        // Ligger punkten på magneten (med marginalen marg)?
+        const inMagnet = (m, x, y, marg, sk) => {
+            const D = dimsOf(m, sk);
+            const [lx, ly] = toLocal(m, x, y);
+            if (m.typ !== 'hast') return Math.abs(lx) < D.half + marg && Math.abs(ly) < D.hw + marg;
+            if (lx > D.tipX + marg) return false;
+            if (lx >= D.arcCx) return Math.min(Math.abs(ly + D.g), Math.abs(ly - D.g)) < D.t / 2 + marg;
+            return Math.abs(Math.hypot(lx - D.arcCx, ly) - D.g) < D.t / 2 + marg;
         };
         const fieldAt = (x, y, poles) => {
             let bx = 0, by = 0;
@@ -298,55 +342,59 @@
             return [bx, by];
         };
 
-        // Fältlinje från en startpunkt: RK4 längs fältriktningen tills linjen
-        // når en sydända, lämnar det utökade ritområdet eller tar för många steg.
-        const traceLine = (x0, y0, poles, W, H, sgn = 1) => {
+        // Fältlinje från en startpunkt: RK4 längs fältriktningen (sgn = 1)
+        // eller mot den (sgn = −1) tills linjen når en pol av motsatt slag,
+        // lämnar det utökade ritområdet, fastnar i en punkt där fälten tar ut
+        // varandra eller tar för många steg. Returnerar { pts, slut } där
+        // slut är 'pol' när linjen landade i en pol.
+        const traceLine = (x0, y0, poles, W, H, sgn = 1, stopR = 13) => {
             const pts = [[x0, y0]];
-            let x = x0, y = y0;
+            let x = x0, y = y0, prev = null;
             const dirAt = (px, py) => {
                 const [bx, by] = fieldAt(px, py, poles);
                 const n = Math.hypot(bx, by) || 1;
                 return [sgn * bx / n, sgn * by / n];
             };
-            const M = 140;                               // marginal utanför bilden
-            for (let i = 0; i < 1600; i++) {
-                const ds = 3.2;
+            const M = 70;                                // marginal utanför bilden
+            for (let i = 0; i < 1100; i++) {
+                const ds = 3.4;
                 const k1 = dirAt(x, y);
+                // vänder riktningen tvärt: linjen har nått en punkt där
+                // fälten från magneterna tar ut varandra — sluta där
+                if (prev && k1[0] * prev[0] + k1[1] * prev[1] < -0.2) return { pts, slut: 'noll' };
+                prev = k1;
                 const k2 = dirAt(x + 0.5 * ds * k1[0], y + 0.5 * ds * k1[1]);
                 const k3 = dirAt(x + 0.5 * ds * k2[0], y + 0.5 * ds * k2[1]);
                 const k4 = dirAt(x + ds * k3[0], y + ds * k3[1]);
                 x += ds * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6;
                 y += ds * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6;
                 pts.push([x, y]);
-                if (x < -M || x > W + M || y < -M || y > H + M) break;
-                let done = false;
+                if (x < -M || x > W + M || y < -M || y > H + M) return { pts, slut: 'ut' };
                 for (const p of poles) {
-                    if (p.q * sgn < 0 && Math.hypot(x - p.x, y - p.y) < 13) {
+                    if (p.q * sgn < 0 && Math.hypot(x - p.x, y - p.y) < stopR) {
                         pts.push([p.x, p.y]);
-                        done = true;
+                        return { pts, slut: 'pol' };
                     }
                 }
-                if (done) break;
             }
-            return pts;
+            return { pts, slut: 'stopp' };
         };
 
-        // Pilspetsens plats: där linjen korsar magnetens tvärgående mittplan
-        // (pilspetsen MITT PÅ linjen, aldrig i änden — fältlinjekonvention).
-        const arrowIndexFor = (pts, m) => {
-            const ux = Math.cos(m.ang), uy = Math.sin(m.ang);
-            const hw = 30;
-            let best = -1;
-            for (let i = 1; i < pts.length - 1; i++) {
-                const s0 = (pts[i - 1][0] - m.x) * ux + (pts[i - 1][1] - m.y) * uy;
-                const s1 = (pts[i][0] - m.x) * ux + (pts[i][1] - m.y) * uy;
-                if (s0 * s1 <= 0) {
-                    const px = (pts[i][0] - m.x) * -uy + (pts[i][1] - m.y) * ux;
-                    if (Math.abs(px) > hw) { best = i; break; }
-                }
+        // Pilspetsens plats: mitt på den synliga delen av linjen, mätt längs
+        // linjen (pilspetsen MITT PÅ linjen, aldrig i änden: fältlinjekonvention).
+        // För en ensam stavmagnet hamnar den då i magnetens tvärgående mittplan.
+        const arrowIndexFor = (pts, W, H) => {
+            const inne = (p) => p[0] >= 0 && p[0] <= W && p[1] >= 0 && p[1] <= H;
+            let tot = 0;
+            const cum = [0];
+            for (let i = 1; i < pts.length; i++) {
+                const d = inne(pts[i]) && inne(pts[i - 1])
+                    ? Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) : 0;
+                tot += d; cum.push(tot);
             }
-            if (best < 0) best = Math.floor(pts.length / 2);
-            return best;
+            if (tot < 1) return Math.floor(pts.length / 2);
+            for (let i = 1; i < pts.length - 1; i++) if (cum[i] >= tot / 2) return i;
+            return Math.floor(pts.length / 2);
         };
 
         // Slumptal med frö — järnfilspånen ligger stilla mellan omritningar
@@ -456,6 +504,7 @@
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [styrka, setStyrka] = useState({ pct: 60, ord: 'starkt' });
             const [fontsReady, setFontsReady] = useState(0);
+            const [magInfo, setMagInfo] = useState({ n: 1, typ: 'stav' });   // antal magneter, den valdas typ
 
             const sceneWrapRef = useRef(null);
             const canvasRef = useRef(null);
@@ -477,19 +526,25 @@
                 const ctx = canvas.getContext('2d');
 
                 const st = {
-                    W: 0, H: 0, dpr: 1,
-                    magnet: { x: 0, y: 0, ang: 0, half: 82, hw: 24, poleDist: 66 },
-                    angFrom: 0, angTo: 0, angT: 1,     // vändanimation
+                    W: 0, H: 0, dpr: 1, sk: 1,
+                    // magneterna: { typ: 'stav' | 'hast', x, y, ang, angFrom, angTo, angT }
+                    mags: [{ typ: 'stav', x: 0, y: 0, ang: 0, angFrom: 0, angTo: 0, angT: 1 }],
+                    vald: 0,                           // index för den valda magneten
                     probe: { x: 0, y: 0, ang: 0, w: 0 },
                     needles: [],                        // rutnätets kompassnålar
                     filings: [],
                     filingsDirty: true, linesDirty: true,
                     lines: [], arrows: [],
-                    drag: null,
+                    drag: null, hover: null,
                     placed: false,
                     lastInfo: 0,
                 };
                 stRef.current = st;
+                const meddela = () => {
+                    const m = st.mags[st.vald];
+                    setMagInfo({ n: st.mags.length, typ: m ? m.typ : 'stav' });
+                };
+                const andrat = () => { st.linesDirty = true; st.filingsDirty = true; };
 
                 // Canvasen ligger I FLÖDET (inte absolut) så att mobil-CSS:ens
                 // dockning (sektion 8) kan lägga verktygsrutorna under scenen.
@@ -505,6 +560,22 @@
                     if (narrow) return Math.min(Math.round(w * 0.9), 430);
                     return wrap.clientHeight;
                 };
+                // Bredden till vänster om verktygsrutan, när rutan ligger
+                // ovanpå scenen (på bred skärm). På mobil dockas rutan under
+                // scenen, och då är hela bredden fri.
+                const friBredd = () => {
+                    const tog = wrap.querySelector('.scene-toggles');
+                    const w = wrap.clientWidth;
+                    if (!tog || getComputedStyle(tog).position !== 'absolute' || !tog.offsetWidth) return w;
+                    const r = tog.getBoundingClientRect(), c = wrap.getBoundingClientRect();
+                    return Math.max(w * 0.5, Math.min(w, r.left - c.left - 8));
+                };
+                const RAND = () => 46 * st.sk;            // så nära kanten får en magnets mitt komma
+                const klampa = (m) => {
+                    const r = RAND();
+                    m.x = Math.min(Math.max(m.x, r), st.W - r);
+                    m.y = Math.min(Math.max(m.y, r), st.H - r);
+                };
                 const resize = () => {
                     const w = wrap.clientWidth, h = sceneH(wrap.clientWidth);
                     if (!w || !h) return;
@@ -517,23 +588,25 @@
                     // spara lägen som andelar av scenen, så att en storleks-
                     // ändring (fullskärm, mobil) behåller uppställningen
                     if (st.placed && st.pw && st.ph) {
-                        st.magnet.x *= w / st.pw; st.magnet.y *= h / st.ph;
+                        for (const m of st.mags) { m.x *= w / st.pw; m.y *= h / st.ph; }
                         st.probe.x *= w / st.pw; st.probe.y *= h / st.ph;
                     }
                     st.pw = w; st.ph = h;
                     st.W = w; st.H = h;
+                    // mindre magneter på en smal skärm, så att två får plats
+                    // bredvid varandra i den fria delen av scenen
+                    st.sk = Math.max(0.6, Math.min(1, friBredd() / 540));
                     if (!st.placed) {
-                        st.magnet.x = w * 0.44; st.magnet.y = h * 0.5;
+                        st.mags[0].x = friBredd() * 0.5; st.mags[0].y = h * 0.5;
                         st.probe.x = w * 0.20; st.probe.y = h * 0.22;
                         st.placed = true;
                     }
-                    st.magnet.x = Math.min(Math.max(st.magnet.x, 90), w - 90);
-                    st.magnet.y = Math.min(Math.max(st.magnet.y, 60), h - 60);
+                    st.mags.forEach(klampa);
                     st.probe.x = Math.min(Math.max(st.probe.x, 34), w - 34);
                     st.probe.y = Math.min(Math.max(st.probe.y, 34), h - 34);
                     buildNeedles();
                     buildFilings();
-                    st.linesDirty = true;
+                    andrat();
                 };
 
                 const buildNeedles = () => {
@@ -554,72 +627,171 @@
                     st.filingsDirty = true;
                 };
 
+                // Fältlinjerna räknas om så fort något ändrats, även medan en
+                // magnet dras, så att fältbilden följer med i realtid.
+                // Linjerna sås från varje nordända i en solfjäder. En linje
+                // som lämnar bilden har en motsvarighet som kommer in i en
+                // sydända utifrån; den spåras baklänges från sydändan med
+                // samma solfjäder, så att bilden blir symmetrisk. Linjer som
+                // går från en sydända till en nordända finns redan och ritas
+                // inte två gånger.
                 const rebuildField = () => {
-                    const m = st.magnet;
-                    const poles = polesOf(m);
-                    // fältlinjer: sås strax utanför nordändan i en solfjäder
+                    const poles = polesOf(st.mags, st.sk);
                     st.lines = []; st.arrows = [];
-                    const N = poles[0];
-                    const NL = 13;
-                    for (let i = 0; i < NL; i++) {
-                        const rel = (i / (NL - 1) - 0.5) * 2;        // −1 … 1
-                        const th = m.ang + rel * 2.55;
-                        const x0 = N.x + Math.cos(th) * 15, y0 = N.y + Math.sin(th) * 15;
-                        const pts = traceLine(x0, y0, poles, st.W, st.H);
-                        if (pts.length < 8) continue;
-                        const lagg = (p) => {
-                            st.lines.push(p);
-                            const ai = arrowIndexFor(p, m);
-                            const a = p[ai], b = p[Math.min(ai + 1, p.length - 1)];
-                            st.arrows.push({ x: a[0], y: a[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]) });
-                        };
-                        lagg(pts);
-                        // Lämnar linjen bilden kommer dess spegelbild in i
-                        // sydändan från andra sidan. Spåra den baklänges från
-                        // sydändan, så att fältbilden blir symmetrisk (bågarna
-                        // som når sydändan finns redan och ritas inte två gånger).
-                        const slut = (p, pol) => p[p.length - 1][0] === pol.x && p[p.length - 1][1] === pol.y;
-                        if (!slut(pts, poles[1])) {
-                            const S = poles[1], ths = m.ang + Math.PI - rel * 2.55;
-                            const sp = traceLine(S.x + Math.cos(ths) * 15, S.y + Math.sin(ths) * 15,
-                                                 poles, st.W, st.H, -1);
-                            if (!slut(sp, poles[0]) && sp.length >= 8) lagg(sp.reverse());
+                    const NL = 13, r0 = 15 * st.sk, stopR = 13 * st.sk;
+                    const lagg = (pts) => {
+                        st.lines.push(pts);
+                        const ai = arrowIndexFor(pts, st.W, st.H);
+                        const a = pts[ai], b = pts[Math.min(ai + 1, pts.length - 1)];
+                        st.arrows.push({ x: a[0], y: a[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]) });
+                    };
+                    for (const p of poles) {
+                        for (let i = 0; i < NL; i++) {
+                            const rel = (i / (NL - 1) - 0.5) * 2;        // −1 … 1
+                            const th = p.axel + rel * 2.55;
+                            const x0 = p.x + Math.cos(th) * r0, y0 = p.y + Math.sin(th) * r0;
+                            if (p.q > 0) {
+                                const r = traceLine(x0, y0, poles, st.W, st.H, 1, stopR);
+                                if (r.pts.length >= 6) lagg(r.pts);
+                            } else {
+                                const r = traceLine(x0, y0, poles, st.W, st.H, -1, stopR);
+                                if (r.slut !== 'pol' && r.pts.length >= 6) lagg(r.pts.reverse());
+                            }
                         }
                     }
                     st.linesDirty = false;
                 };
 
-                // ── Pekare: dra magnet eller provkompass ──
+                // ── Magneter: lägga till, ta bort, vända, färdiga försök ──
+                const handtagPos = (m) => {
+                    const D = dimsOf(m, st.sk);
+                    return m.typ === 'hast'
+                        ? toWorld(m, D.arcCx - D.g - D.t / 2 - 15 * st.sk, 0)
+                        : toWorld(m, D.half + 17 * st.sk, 0);
+                };
+                const ledigPlats = () => {
+                    // den punkt på ett glest rutnät som ligger längst från
+                    // magneterna som redan finns och från provkompassen
+                    const F = friBredd();
+                    let bast = [F / 2, st.H / 2], bastD = -1;
+                    for (let i = 1; i <= 5; i++) for (let j = 1; j <= 3; j++) {
+                        const x = F * i / 6, y = st.H * j / 4;
+                        let d = Math.hypot(x - st.probe.x, y - st.probe.y) * 0.7;
+                        for (const m of st.mags) d = Math.min(d, Math.hypot(x - m.x, y - m.y));
+                        if (d > bastD) { bastD = d; bast = [x, y]; }
+                    }
+                    return bast;
+                };
+                const ny = (typ, x, y, ang) => ({ typ, x, y, ang, angFrom: ang, angTo: ang, angT: 1 });
+                st.api = {
+                    lagg: (typ) => {
+                        if (st.mags.length >= 4) return;
+                        const [x, y] = ledigPlats();
+                        const m = ny(typ, x, y, typ === 'hast' ? -Math.PI / 2 : 0);
+                        // hela den nya magneten ska synas, inte bara dess mitt
+                        const kant = (typ === 'hast' ? 60 : 92) * st.sk;
+                        m.x = Math.min(Math.max(m.x, kant), Math.max(kant, friBredd() - kant));
+                        m.y = Math.min(Math.max(m.y, kant), Math.max(kant, st.H - kant));
+                        klampa(m);
+                        st.mags.push(m);
+                        st.vald = st.mags.length - 1;
+                        andrat(); meddela();
+                    },
+                    taBort: () => {
+                        if (st.mags.length <= 1) return;
+                        st.mags.splice(st.vald, 1);
+                        st.vald = Math.max(0, Math.min(st.vald, st.mags.length - 1));
+                        andrat(); meddela();
+                    },
+                    vand: () => {
+                        const m = st.mags[st.vald];
+                        if (!m || m.angT < 1) return;
+                        m.angFrom = m.ang; m.angTo = m.ang + Math.PI; m.angT = 0;
+                    },
+                    forsok: (namn) => {
+                        // försöken ställs upp mitt i den fria delen av scenen
+                        const W = st.W, H = st.H, F = friBredd(), cx = F / 2, cy = H / 2;
+                        const half = 82 * st.sk;
+                        const glipa = Math.max(34, Math.min(100, F - 4 * half - 40));
+                        const d = half + glipa / 2;
+                        if (namn === 'en') st.mags = [ny('stav', cx, cy, 0)];
+                        else if (namn === 'olika') st.mags = [ny('stav', cx - d, cy, 0), ny('stav', cx + d, cy, 0)];
+                        else if (namn === 'lika') st.mags = [ny('stav', cx - d, cy, 0), ny('stav', cx + d, cy, Math.PI)];
+                        else if (namn === 'rad') st.mags = [ny('stav', cx - half, cy, 0), ny('stav', cx + half, cy, 0)];
+                        else if (namn === 'bredvid') st.mags = [ny('stav', cx, cy - 46 * st.sk, 0), ny('stav', cx, cy + 46 * st.sk, Math.PI)];
+                        else if (namn === 'hast') st.mags = [ny('hast', cx, cy + 20 * st.sk, -Math.PI / 2)];
+                        st.mags.forEach(klampa);
+                        // i raden sitter vänstra magnetens vridhandtag i skarven: välj den högra
+                        st.vald = namn === 'rad' ? 1 : 0;
+                        // provkompassen till en ledig plats uppe till vänster
+                        st.probe.x = Math.max(40, W * 0.16); st.probe.y = Math.max(40, H * 0.2);
+                        andrat(); meddela();
+                    },
+                };
+
+                // ── Pekare: dra magnet, vrid magnet eller dra provkompass ──
                 const pos = (e) => {
                     const r = canvas.getBoundingClientRect();
                     return [e.clientX - r.left, e.clientY - r.top];
+                };
+                const traffMagnet = (x, y) => {
+                    for (let i = st.mags.length - 1; i >= 0; i--)
+                        if (inMagnet(st.mags[i], x, y, 8, st.sk)) return i;
+                    return -1;
+                };
+                const traffHandtag = (x, y) => {
+                    const m = st.mags[st.vald];
+                    if (!m) return false;
+                    const [hx, hy] = handtagPos(m);
+                    return Math.hypot(x - hx, y - hy) < 17;
                 };
                 const onDown = (e) => {
                     if (pRef.current.mode !== '2d') return;
                     const [x, y] = pos(e);
                     const p = pRef.current;
-                    if (p.show.prov && Math.hypot(x - st.probe.x, y - st.probe.y) < 34) {
+                    if (traffHandtag(x, y)) {
+                        st.drag = { what: 'vrid' };
+                    } else if (p.show.prov && Math.hypot(x - st.probe.x, y - st.probe.y) < 34) {
                         st.drag = { what: 'probe', dx: st.probe.x - x, dy: st.probe.y - y };
                     } else {
-                        const m = st.magnet;
-                        const c = Math.cos(m.ang), s = Math.sin(m.ang);
-                        const lx = (x - m.x) * c + (y - m.y) * s;
-                        const ly = -(x - m.x) * s + (y - m.y) * c;
-                        if (Math.abs(lx) < m.half + 10 && Math.abs(ly) < m.hw + 10)
+                        const i = traffMagnet(x, y);
+                        if (i >= 0) {
+                            if (i !== st.vald) { st.vald = i; meddela(); }
+                            const m = st.mags[i];
                             st.drag = { what: 'magnet', dx: m.x - x, dy: m.y - y };
+                        }
                     }
                     if (st.drag) { canvas.setPointerCapture(e.pointerId); e.preventDefault(); }
                 };
                 const onMove = (e) => {
-                    if (!st.drag) return;
                     const [x, y] = pos(e);
+                    if (!st.drag) {
+                        // muspekaren visar vad som går att ta tag i
+                        const over = traffHandtag(x, y) ? 'vrid'
+                            : (Math.hypot(x - st.probe.x, y - st.probe.y) < 34 && pRef.current.show.prov) || traffMagnet(x, y) >= 0 ? 'dra' : null;
+                        if (over !== st.hover) {
+                            st.hover = over;
+                            canvas.style.cursor = over === 'vrid' ? 'alias' : over ? 'grab' : 'default';
+                        }
+                        return;
+                    }
                     if (st.drag.what === 'probe') {
                         st.probe.x = Math.min(Math.max(x + st.drag.dx, 34), st.W - 34);
                         st.probe.y = Math.min(Math.max(y + st.drag.dy, 34), st.H - 34);
+                    } else if (st.drag.what === 'vrid') {
+                        const m = st.mags[st.vald];
+                        // handtaget sitter bakom hästskons böj, framför stavens nordända
+                        let a = Math.atan2(y - m.y, x - m.x) + (m.typ === 'hast' ? Math.PI : 0);
+                        // fäst vid jämna 15° när man är nära
+                        const steg = Math.PI / 12, nara = Math.round(a / steg) * steg;
+                        if (Math.abs(a - nara) < 0.06) a = nara;
+                        m.ang = a; m.angT = 1;
+                        andrat();
                     } else {
-                        st.magnet.x = Math.min(Math.max(x + st.drag.dx, 90), st.W - 90);
-                        st.magnet.y = Math.min(Math.max(y + st.drag.dy, 60), st.H - 60);
-                        st.linesDirty = true; st.filingsDirty = true;
+                        const m = st.mags[st.vald];
+                        m.x = x + st.drag.dx; m.y = y + st.drag.dy;
+                        klampa(m);
+                        andrat();
                     }
                 };
                 const onUp = (e) => {
@@ -634,6 +806,7 @@
                 const ro = new ResizeObserver(resize);
                 ro.observe(wrap);
                 resize();
+                meddela();
 
                 // ── Ritfunktioner ──
                 const drawPaper = () => {
@@ -746,53 +919,143 @@
                     ctx.restore();
                 };
 
-                const drawMagnet = () => {
-                    const m = st.magnet;
+                // Bokstav på magneten, alltid upprätt hur magneten än är vriden
+                const bokstav = (m, lx, ly, t, fs) => {
+                    ctx.save();
+                    ctx.translate(lx, ly);
+                    ctx.rotate(-m.ang);
+                    ctx.font = '600 ' + Math.round(fs) + 'px Poppins, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = t === 'N' ? '#ffffff' : COL.spolText;
+                    ctx.fillText(t, 0, 1.5);
+                    ctx.restore();
+                };
+                const drawStav = (m) => {
+                    const D = dimsOf(m, st.sk);
                     ctx.save();
                     ctx.translate(m.x, m.y);
                     ctx.rotate(m.ang);
                     // skugga
                     ctx.fillStyle = 'rgba(15,22,32,0.14)';
-                    rr(-m.half + 2.5, -m.hw + 4, m.half * 2, m.hw * 2, 5);
+                    rr(-D.half + 2.5, -D.hw + 4, D.half * 2, D.hw * 2, 5);
                     ctx.fill();
                     // sydhalva (vit) och nordhalva (röd)
                     ctx.fillStyle = COL.spol;
-                    rr(-m.half, -m.hw, m.half, m.hw * 2, 0);
+                    rr(-D.half, -D.hw, D.half, D.hw * 2, 0);
                     ctx.fill();
                     ctx.fillStyle = COL.npol;
-                    rr(0, -m.hw, m.half, m.hw * 2, 0);
+                    rr(0, -D.hw, D.half, D.hw * 2, 0);
                     ctx.fill();
                     // svag glans upptill
-                    const gl = ctx.createLinearGradient(0, -m.hw, 0, m.hw);
+                    const gl = ctx.createLinearGradient(0, -D.hw, 0, D.hw);
                     gl.addColorStop(0, 'rgba(255,255,255,0.34)');
                     gl.addColorStop(0.45, 'rgba(255,255,255,0.05)');
                     gl.addColorStop(1, 'rgba(15,22,32,0.13)');
                     ctx.fillStyle = gl;
-                    rr(-m.half, -m.hw, m.half * 2, m.hw * 2, 0);
+                    rr(-D.half, -D.hw, D.half * 2, D.hw * 2, 0);
                     ctx.fill();
                     // kant
                     ctx.strokeStyle = '#5d646e';
                     ctx.lineWidth = 1.4;
-                    rr(-m.half, -m.hw, m.half * 2, m.hw * 2, 0);
+                    rr(-D.half, -D.hw, D.half * 2, D.hw * 2, 0);
                     ctx.stroke();
-                    // bokstäver — hålls läsbara även när magneten är vänd
-                    const upright = Math.cos(m.ang) < 0;
-                    ctx.font = '600 21px Poppins, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
+                    bokstav(m, D.half / 2, 0, 'N', 21 * st.sk);
+                    bokstav(m, -D.half / 2, 0, 'S', 21 * st.sk);
+                    ctx.restore();
+                };
+                // Hästskons kontur: yttre båge, skänklarna och inre båge
+                const hastPath = (D, dx, dy) => {
+                    const R = D.g + D.t / 2, r = D.g - D.t / 2;
+                    ctx.beginPath();
+                    ctx.moveTo(D.tipX + dx, -R + dy);
+                    ctx.lineTo(D.arcCx + dx, -R + dy);
+                    ctx.arc(D.arcCx + dx, dy, R, -Math.PI / 2, Math.PI / 2, true);
+                    ctx.lineTo(D.tipX + dx, R + dy);
+                    ctx.lineTo(D.tipX + dx, r + dy);
+                    ctx.lineTo(D.arcCx + dx, r + dy);
+                    ctx.arc(D.arcCx + dx, dy, r, Math.PI / 2, -Math.PI / 2, false);
+                    ctx.lineTo(D.tipX + dx, -r + dy);
+                    ctx.closePath();
+                };
+                const drawHast = (m) => {
+                    const D = dimsOf(m, st.sk);
+                    const R = D.g + D.t / 2;
                     ctx.save();
-                    ctx.translate(m.half / 2, 0);
-                    if (upright) ctx.rotate(Math.PI);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.fillText('N', 0, 1.5);
-                    ctx.restore();
+                    ctx.translate(m.x, m.y);
+                    ctx.rotate(m.ang);
+                    // skugga (förskjuten nedåt på papperet, oavsett vridning)
                     ctx.save();
-                    ctx.translate(-m.half / 2, 0);
-                    if (upright) ctx.rotate(Math.PI);
-                    ctx.fillStyle = COL.spolText;
-                    ctx.fillText('S', 0, 1.5);
+                    ctx.rotate(-m.ang);
+                    ctx.translate(2.5, 4);
+                    ctx.rotate(m.ang);
+                    ctx.fillStyle = 'rgba(15,22,32,0.14)';
+                    hastPath(D, 0, 0);
+                    ctx.fill();
                     ctx.restore();
+                    // södra skänkeln vit, norra röd (delade mitt i böjen)
+                    ctx.fillStyle = COL.spol;
+                    hastPath(D, 0, 0);
+                    ctx.fill();
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(D.arcCx - R - 2, -R - 2, D.tipX - D.arcCx + R + 4, R + 2);
+                    ctx.clip();
+                    ctx.fillStyle = COL.npol;
+                    hastPath(D, 0, 0);
+                    ctx.fill();
                     ctx.restore();
+                    // polytorna: en mörkare rand vid spetsarna
+                    ctx.fillStyle = 'rgba(15,22,32,0.10)';
+                    ctx.fillRect(D.tipX - 7 * st.sk, -R, 7 * st.sk, D.t);
+                    ctx.fillRect(D.tipX - 7 * st.sk, D.g - D.t / 2, 7 * st.sk, D.t);
+                    // svag glans längs skänklarna
+                    const gl = ctx.createLinearGradient(0, -R, 0, R);
+                    gl.addColorStop(0, 'rgba(255,255,255,0.30)');
+                    gl.addColorStop(0.5, 'rgba(255,255,255,0.04)');
+                    gl.addColorStop(1, 'rgba(15,22,32,0.12)');
+                    ctx.fillStyle = gl;
+                    hastPath(D, 0, 0);
+                    ctx.fill();
+                    // gränsen mellan nord- och sydhalvan i böjen
+                    ctx.strokeStyle = 'rgba(93,100,110,0.8)';
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(D.arcCx - R, 0); ctx.lineTo(D.arcCx - (D.g - D.t / 2), 0);
+                    ctx.stroke();
+                    ctx.strokeStyle = '#5d646e';
+                    ctx.lineWidth = 1.4;
+                    hastPath(D, 0, 0);
+                    ctx.stroke();
+                    bokstav(m, D.tipX - 22 * st.sk, -D.g, 'N', 19 * st.sk);
+                    bokstav(m, D.tipX - 22 * st.sk, D.g, 'S', 19 * st.sk);
+                    ctx.restore();
+                };
+                // Den valda magneten: streckad ram och ett runt vridhandtag
+                const drawVald = (m) => {
+                    const [hx, hy] = handtagPos(m);
+                    const D = dimsOf(m, st.sk);
+                    const [ax, ay] = m.typ === 'hast' ? toWorld(m, D.arcCx - D.g - D.t / 2, 0) : toWorld(m, D.half, 0);
+                    ctx.strokeStyle = 'rgba(184,83,31,0.75)';
+                    ctx.lineWidth = 1.4;
+                    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(hx, hy); ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, 9, 0, Math.PI * 2);
+                    ctx.fillStyle = st.drag && st.drag.what === 'vrid' ? '#f7e7d8' : '#fdfaf3';
+                    ctx.fill();
+                    ctx.strokeStyle = '#b8531f';
+                    ctx.lineWidth = 1.7;
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(hx, hy, 4.5, -2.4, 1.2);
+                    ctx.stroke();
+                    // liten pilspets på vridsymbolens båge
+                    const ex = hx + Math.cos(1.2) * 4.5, ey = hy + Math.sin(1.2) * 4.5;
+                    ctx.beginPath();
+                    ctx.moveTo(ex + 2.6, ey - 0.6); ctx.lineTo(ex - 1.8, ey + 2.4); ctx.lineTo(ex - 1.2, ey - 2.4);
+                    ctx.closePath();
+                    ctx.fillStyle = '#b8531f';
+                    ctx.fill();
                 };
                 const rr = (x, y, w, h, r) => {
                     ctx.beginPath();
@@ -816,21 +1079,22 @@
                     const dt = Math.min((now - last) / 1000, 0.05);
                     last = now;
                     const p = pRef.current;
-                    const m = st.magnet;
 
                     // vändanimation
-                    if (st.angT < 1) {
-                        st.angT = Math.min(1, st.angT + dt / 0.5);
-                        const e = st.angT < 0.5 ? 2 * st.angT * st.angT : 1 - Math.pow(-2 * st.angT + 2, 2) / 2;
-                        m.ang = st.angFrom + (st.angTo - st.angFrom) * e;
-                        st.linesDirty = true; st.filingsDirty = true;
+                    for (const m of st.mags) {
+                        if (m.angT < 1) {
+                            m.angT = Math.min(1, m.angT + dt / 0.5);
+                            const e = m.angT < 0.5 ? 2 * m.angT * m.angT : 1 - Math.pow(-2 * m.angT + 2, 2) / 2;
+                            m.ang = m.angFrom + (m.angTo - m.angFrom) * e;
+                            andrat();
+                        }
                     }
 
-                    const poles = polesOf(m);
+                    const poles = polesOf(st.mags, st.sk);
                     if (st.linesDirty) rebuildField();
 
                     // kompassnålarna svänger in sig (fjäder med dämpning)
-                    const settle = (n, r) => {
+                    const settle = (n) => {
                         const [bx, by] = fieldAt(n.x, n.y, poles);
                         const target = Math.atan2(by, bx);
                         let d = target - n.ang;
@@ -860,16 +1124,14 @@
                     if (p.show.linjer) drawLines();
                     if (p.show.kompass) {
                         for (const n of st.needles) {
-                            // göm nålar under magneten
-                            const c = Math.cos(m.ang), s = Math.sin(m.ang);
-                            const lx = (n.x - m.x) * c + (n.y - m.y) * s;
-                            const ly = -(n.x - m.x) * s + (n.y - m.y) * c;
-                            if (Math.abs(lx) < m.half + 16 && Math.abs(ly) < m.hw + 16) continue;
+                            // göm nålar under magneterna
+                            if (st.mags.some((m) => inMagnet(m, n.x, n.y, 14, st.sk))) continue;
                             if (p.show.prov && Math.hypot(n.x - st.probe.x, n.y - st.probe.y) < 44) continue;
                             drawCompass(n.x, n.y, n.ang, 10, false);
                         }
                     }
-                    drawMagnet();
+                    st.mags.forEach((m) => (m.typ === 'hast' ? drawHast(m) : drawStav(m)));
+                    if (st.mags[st.vald]) drawVald(st.mags[st.vald]);
                     if (p.show.prov) drawCompass(st.probe.x, st.probe.y, st.probe.ang, 26, true);
 
                     // avläsning: fältstyrkan vid provkompassen (throttlad)
@@ -1099,16 +1361,23 @@
                 T.groups.poler.visible = show.poler;
             }, [show, flip3d, fontsReady]);
 
-            // ── Vänd magneten (båda vyerna) ──
+            // ── Vänd magneten: i 2D den valda magneten, i 3D den enda ──
             const flipMagnet = () => {
                 const st = stRef.current;
-                if (st && st.angT >= 1) {
-                    st.angFrom = st.magnet.ang;
-                    st.angTo = st.magnet.ang + Math.PI;
-                    st.angT = 0;
+                if (mode === '2d') {
+                    if (st && st.api) st.api.vand();
+                    return;
                 }
                 flipDirRef.current = -flipDirRef.current;
                 setFlip3d((f) => f + 1);
+            };
+            const magApi = (fn, arg) => {
+                const st = stRef.current;
+                if (st && st.api) st.api[fn](arg);
+            };
+            const forsok = (namn) => {
+                setMode('2d');
+                magApi('forsok', namn);
             };
 
             // ── Fullskärm ──
@@ -1170,6 +1439,8 @@
                             <strong> sydändan</strong>. I <strong>2D-läget</strong> ligger magneten på en platta med
                             kompassnålar — dra magneten över plattan och se varje nål svänga in sig i fältets
                             riktning, strö järnfilspån över fältet och flytta provkompassen dit du vill mäta.
+                            Lägg till fler stavmagneter eller en <strong>hästskomagnet</strong> och se hur fälten
+                            från magneterna bildar ett gemensamt fält, med fältlinjer som följer med medan du drar.
                             I <strong>3D-läget</strong> roterar du fritt runt magneten och ser att fältet inte är
                             en platt figur utan finns i hela rummet. Vänd magneten och se hela fältbilden slå om.
                         </p>
@@ -1190,7 +1461,7 @@
 
                                     <div className="scene-hint">
                                         {mode === '2d'
-                                            ? 'Dra i magneten och i provkompassen'
+                                            ? 'Dra i magneterna och i provkompassen. Vrid i det runda handtaget.'
                                             : 'Dra för att rotera — scrolla för att zooma'}
                                     </div>
 
@@ -1224,8 +1495,23 @@
                                                 <span className="st-swatch" style={{ background: COL.npol }}></span>
                                                 <span>Polerna (N och S)</span></label>
                                         )}
+                                        {mode === '2d' && (
+                                            <React.Fragment>
+                                                <div className="st-title st-title-mellan">Magneter ({magInfo.n} av 4)</div>
+                                                <div className="st-mode">
+                                                    <button className="btn-toggle btn-mini" disabled={magInfo.n >= 4}
+                                                            onClick={() => magApi('lagg', 'stav')}>+ Stavmagnet</button>
+                                                    <button className="btn-toggle btn-mini" disabled={magInfo.n >= 4}
+                                                            onClick={() => magApi('lagg', 'hast')}>+ Hästskomagnet</button>
+                                                </div>
+                                            </React.Fragment>
+                                        )}
                                         <div className="st-actions">
-                                            <button className="btn-toggle" onClick={flipMagnet}>Vänd magneten</button>
+                                            <button className="btn-toggle" onClick={flipMagnet}>
+                                                {mode === '2d' && magInfo.n > 1 ? 'Vänd vald magnet' : 'Vänd magneten'}</button>
+                                            {mode === '2d' && magInfo.n > 1 && (
+                                                <button className="btn-toggle" onClick={() => magApi('taBort')}>Ta bort vald magnet</button>
+                                            )}
                                         </div>
                                     </div>
 
@@ -1247,6 +1533,31 @@
                             {/* Sidopanel */}
                             <div className="lg:w-2/5 order-2">
                                 <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-2">Färdiga försök</div>
+                                    <div className="forsok-grid">
+                                        <button className="btn-toggle" onClick={() => forsok('en')}>En stavmagnet</button>
+                                        <button className="btn-toggle" onClick={() => forsok('olika')}>Olika poler möts</button>
+                                        <button className="btn-toggle" onClick={() => forsok('lika')}>Lika poler möts</button>
+                                        <button className="btn-toggle" onClick={() => forsok('rad')}>Två magneter i rad</button>
+                                        <button className="btn-toggle" onClick={() => forsok('bredvid')}>Sida vid sida, vända</button>
+                                        <button className="btn-toggle" onClick={() => forsok('hast')}>Hästskomagnet</button>
+                                    </div>
+                                    <ul className="space-y-2 text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        <li><strong>Olika poler möts:</strong> fältlinjerna går rakt över glappet från
+                                            den ena magnetens nordända till den andras sydända. Magneterna attraherar
+                                            varandra.</li>
+                                        <li><strong>Lika poler möts:</strong> linjerna böjer undan från varandra, och mitt
+                                            emellan finns en punkt där fälten tar ut varandra. Ställ provkompassen där.
+                                            Magneterna repellerar varandra.</li>
+                                        <li><strong>Två magneter i rad</strong> ger utanför magneterna nästan samma
+                                            fältbild som en enda, längre stavmagnet.</li>
+                                        <li><strong>Hästskomagneten</strong> har båda polerna åt samma håll. Mellan
+                                            skänklarna går fältlinjerna nästan raka och lika tätt: där är fältet
+                                            starkt och nästan lika stort överallt.</li>
+                                    </ul>
+                                </div>
+
+                                <div className="glass-card rounded-xl p-4 mb-3">
                                     <div className="flbl mb-2">Utforska</div>
                                     <ul className="space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                         <li><strong>Dra magneten</strong> över plattan — kompassnålarna svänger in sig
@@ -1255,6 +1566,10 @@
                                             blir svagare ju längre bort från polerna den står.</li>
                                         <li><strong>Vänd magneten</strong> och se varje nål slå om — fältets riktning
                                             definieras av åt vilket håll kompassens nordända pekar.</li>
+                                        <li><strong>Lägg till fler magneter</strong>, upp till fyra, stavmagneter eller
+                                            hästskomagneter. Klicka på en magnet för att välja den, och vrid den i det
+                                            runda handtaget. Fältlinjerna ritas om medan du drar, och visar hur
+                                            magneternas fält tillsammans bildar ett resulterande fält.</li>
                                         <li><strong>Slå på järnfilspånen</strong> och jämför mönstret med fältlinjerna
                                             — spånen blir små kompassnålar som lägger sig längs fältet.</li>
                                         <li><strong>Byt till 3D</strong> och rotera runt magneten: fältet finns i hela

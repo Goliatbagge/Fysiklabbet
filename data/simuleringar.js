@@ -191,8 +191,8 @@ window.SIM_NAMES = {
       kw: ['vågor','ljud','doppler','dopplereffekt','rörlig källa','frekvens','våglängd','ljudbang','överljudsfart','överljudshastighet','mach','ambulans','3d'] },
   ],
   'fysik2-stavmagnet-app.html': [
-    { name: 'Stavmagnetens magnetfält', desc: 'Magnetfältet kring en stavmagnet i 2D och 3D — dra magneten över en platta med kompassnålar, strö järnfilspån och rotera fältbilden fritt i rummet.',
-      kw: ['magnetism','elektromagnetism','magnetfält','stavmagnet','permanentmagnet','fältlinjer','kompass','kompassnål','järnfilspån','nordpol','sydpol','nordända','sydända','poler','provkompass','3d'] },
+    { name: 'Stavmagnetens magnetfält', desc: 'Magnetfältet kring en stavmagnet i 2D och 3D — dra magneter över en platta med kompassnålar, lägg till fler magneter eller en hästskomagnet, strö järnfilspån och rotera fältbilden fritt i rummet.',
+      kw: ['magnetism','elektromagnetism','magnetfält','stavmagnet','permanentmagnet','fältlinjer','kompass','kompassnål','järnfilspån','nordpol','sydpol','nordända','sydända','poler','provkompass','3d','hästskomagnet','två magneter','resulterande fält','superposition'] },
     { name: 'Attraktion och repulsion', href: 'fysik2-magnetpoler-app.html', desc: 'Två stavmagneter på en labbänk — vänd polerna, släpp magneterna och se när magnetkraften övervinner friktionen. Lika poler repellerar, olika attraherar.',
       kw: ['magnetism','elektromagnetism','magnetkraft','attraktion','repulsion','attrahera','repellera','poler','nordpol','sydpol','nordända','sydända','stavmagnet','kraft på avstånd','newtons tredje lag'] },
   ],

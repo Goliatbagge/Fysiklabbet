@@ -386,9 +386,14 @@ inre funktionen $g$. Värdet $g(2)$ som kommer ut stoppas sedan in i den
 yttre funktionen $f$. Vi räknar alltså **inifrån och ut**. Observera att
 $f(g(2))$ inte är en multiplikation av $f(2)$ och $g(2)$.
 
+Står det $x$ innerst, som i $f(g(x))$, blir svaret ett uttryck i stället
+för ett tal. Då byter vi först ut $g(x)$ mot sitt uttryck och sätter
+sedan in hela det uttrycket på $x$-ets plats i $f$, med en parentes runt
+sig. Det är samma sak som vi gjorde med $f(x + 2)$ i Exempel 1.
+
 ::: exempel "Exempel 5 — Funktion i funktion (Avancerad)"
 hjälpmedel: utan
-**Låt $f(x) = 3x - 5$ och $g(x) = 2x + 1$. Bestäm<br>a)&nbsp;$f(g(2))$&emsp;&emsp;b)&nbsp;$g(f(2))$**
+**Låt $f(x) = 3x - 5$ och $g(x) = 2x + 1$. Bestäm<br>a)&nbsp;$f(g(2))$&emsp;&emsp;b)&nbsp;$g(f(2))$<br>c)&nbsp;Förenkla $f(g(x))$**
 
 ::: handskrift
 typ: funktionifunktion
@@ -429,6 +434,24 @@ Svaren i a) och b) är olika. Det spelar alltså roll vilken funktion som
 står innerst.
 
 **Svar:** 3
+
+**c)** Nu står $x$ innerst. Eftersom $g(x) = 2x + 1$ byter vi ut $g(x)$
+mot $2x + 1$:
+
+$$
+f(g(x)) = f(2x + 1)
+$$
+
+Hela uttrycket $2x + 1$ ersätter $x$ i $f(x) = 3x - 5$. Vi sätter en
+parentes runt det och multiplicerar sedan in 3 i parentesen:
+
+$$
+f(2x + 1) = 3 \cdot (2x + 1) - 5 = 6x + 3 - 5 = 6x - 2
+$$
+
+Kontroll: sätter vi in $x = 2$ får vi $6 \cdot 2 - 2 = 10$, samma som i a).
+
+**Svar:** $6x - 2$
 :::
 :::
 
@@ -461,6 +484,7 @@ står innerst.
 - Även uttryck fungerar: $f(3a) = 15a - 3$.
 - $f(x) = 7$: byt $f(x)$ mot 7 och lös ekvationen $7 = 5x - 3$.
 - $f(g(2))$ räknas **inifrån och ut**: först $g(2)$, sedan $f$ av svaret.
+- $f(g(x))$: byt $g(x)$ mot sitt uttryck och sätt in det i $f$ inom parentes.
 :::
 
 ::: sampunkt "Läsa av ur en graf"

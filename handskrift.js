@@ -18647,7 +18647,9 @@
   /* ---------------- scen: funktion i funktion (ma1c-4.8 ex 5) ---------
    * f(x) = 3x − 5 och g(x) = 2x + 1. a) f(g(2)) och b) g(f(2)) räknas
    * INIFRÅN OCH UT: först den inre funktionen, sedan den yttre av svaret.
-   * Svaren blir olika (10 och 3), så ordningen spelar roll. */
+   * Svaren blir olika (10 och 3), så ordningen spelar roll.
+   * c) f(g(x)) förenklas till ett uttryck: g(x) byts mot 2x + 1, som
+   * ersätter x i f inom parentes, och svaret 6x − 2 kontrolleras mot a). */
   function layoutFunktionifunktion(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
     var tanke = mkTanke(T);
@@ -18741,6 +18743,79 @@
     ]);
     y += 2.4 * F;
     xe = T.str('Svar: 3', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    /* ---- c) f(g(x)): sammansatt funktion som ett uttryck ----
+     * g(x) byts mot sitt uttryck 2x + 1, som sedan ersätter x i f med en
+     * parentes runt sig. 3:an multipliceras in med bågar (REGEL i
+     * filhuvudet) och konstanterna slås ihop. */
+    y += 3.6 * F;
+    xx = T.str('c) f(g(x))', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Nu står x innerst. g(x) är']],
+      [['samma sak som 2x+1, så jag']],
+      [['byter ut g(x) mot 2x+1.']]
+    ]);
+    y += 3.4 * F;
+    var xc0 = padL;
+    T.str('Byter g(x) mot sitt uttryck', padL, y - 1.6 * F, null, 0.62);
+    xx = T.str('f(g(x))=', padL, y);
+    r = substRings(acts, [[xc0 + T.adv('f('), xc0 + T.adv('f(g(x)'), y, F],
+                          [padL + T.adv('g(x)='), padL + T.adv('g(x)=2x+1'), yFg, F]]);
+    var xc1 = T.str('f(', xx, y);
+    var xc2 = T.str('2x+1', xc1, y);
+    T.str(')', xc2, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Hela 2x+1 ersätter x i f,']],
+      [['så det får en parentes']],
+      [['runt sig.']]
+    ]);
+    var yC1 = y;
+    y += 2.4 * F;
+    r = substRings(acts, [[xc1, xc2, yC1, F],
+                          [padL + T.adv('f(x)=3'), padL + T.adv('f(x)=3x'), yFf, F]]);
+    xx = T.str('=', padL, y);
+    var cF0 = xx; xx = T.str('3', xx, y); var cF1 = xx;
+    xx = T.str('·(', xx, y);
+    var cT0 = xx; xx = T.str('2x', xx, y); var cT1 = xx;
+    xx = T.str('+1', xx, y); var cT2 = xx;
+    T.str(')-5', xx, y);
+    fadeRings(acts, r);
+    T.stepEnd();
+
+    var multIn = mkMultIn(T), yC2 = y;
+    y += 2.4 * F;
+    xx = T.str('=', padL, y);
+    var cDel = [
+      { fran: [cF0, cF1], till: [cT0, cT1], skriv: '6x', hojd: 22 },
+      { fran: [cF0, cF1], till: [cT1, cT2], skriv: '+3', hojd: 30, dx: 4 }
+    ];
+    xx = multIn(xx, y, yC2 - 0.95 * F, cDel);
+    var cM0 = xx; xx = T.str('-5', xx, y); var cM1 = xx;
+    T.stepEnd();
+
+    var samla = mkSamla(T), yC3 = y;
+    y += 2.4 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { skriv: '6x' },
+      { ringar: [[cDel[1].x0, cDel[1].x1, yC3], [cM0, cM1, yC3]], skriv: '-2' }
+    ]);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Kontroll: x = 2 ger']],
+      [['6·2 − 2 = 10, samma']],
+      [['som i a). Det stämmer.']]
+    ]);
+    y += 2.4 * F;
+    xe = T.str('Svar: 6x-2', padL, y);
     T.underline(xe, y);
     T.stepEnd();
 

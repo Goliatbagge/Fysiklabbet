@@ -9663,13 +9663,14 @@
             var r = canvas.getBoundingClientRect();
             return { x: (e.clientX - r.left) * k.W / r.width, y: (e.clientY - r.top) * k.H / r.height };
         };
-        k.bakgrund = function () {
+        k.bakgrund = function (utanRutor) {
             var ctx = k.ctx, W = k.W, H = k.H;
             var g = ctx.createLinearGradient(0, 0, 0, H);
             g.addColorStop(0, '#f7f2e8');
             g.addColorStop(1, '#ece3d2');
             ctx.fillStyle = g;
             ctx.fillRect(0, 0, W, H);
+            if (utanRutor) return;
             ctx.strokeStyle = 'rgba(96,130,175,0.20)';
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -10050,7 +10051,7 @@
         }
         function render() {
             vinklar();
-            k.bakgrund();
+            k.bakgrund(true);              // inget rutnät: det stör 3D-intrycket
             // skugga på bordet
             var sk = [];
             [[-L / 2 - 14, -R - 18], [L / 2 + 14, -R - 18], [L / 2 + 14, R + 18], [-L / 2 - 14, R + 18]].forEach(function (c) {
@@ -10211,7 +10212,7 @@
                     mag.mal = Math.max(XM_MIN, Math.min(XM_MAX, drag.m0 + (dx * drag.ax + dy * drag.ay) / drag.a2));
                 }
             } else {
-                vy.yaw = Math.max(-1.05, Math.min(1.05, drag.yaw + dx * 0.008));
+                vy.yaw = Math.max(-1.05, Math.min(1.05, drag.yaw - dx * 0.008));
                 vy.pitch = Math.max(0.02, Math.min(1.0, drag.pitch + dy * 0.008));
             }
             kick();
@@ -10322,21 +10323,24 @@
         }
         function fyll() {
             sp = []; leder = [];
-            // spikarna läggs i lager (tre i bredd) och får sedan sätta sig
-            var perRad = 3, bredd = B.bw / perRad;
+            // Spikarna hälls i en och en, åt alla håll, så att högen blir
+            // rörig som i en riktig bägare. Allt räknas innan första bilden.
             for (var i = 0; i < N; i++) {
-                var rad = Math.floor(i / perRad), kol = i % perRad;
-                var cx = B.x0 + bredd * (kol + 0.5) + (Math.random() - 0.5) * 6;
-                var cy = B.bot - 6 - rad * 7;
-                var a = (Math.random() - 0.5) * 0.16 + (Math.random() < 0.5 ? 0 : Math.PI);
-                cx = Math.max(B.x0 + Math.abs(Math.cos(a)) * SL / 2 + 3, Math.min(B.x1 - Math.abs(Math.cos(a)) * SL / 2 - 3, cx));
+                var a = Math.random() * Math.PI * 2, hx = Math.abs(Math.cos(a)) * SL / 2;
+                var cx = B.x0 + hx + 4 + Math.random() * Math.max(0, B.bw - 2 * hx - 8);
+                var cy = B.top - 8 - Math.random() * 14;
                 var ax = cx - Math.cos(a) * SL / 2, ay = cy - Math.sin(a) * SL / 2;
                 var bx = cx + Math.cos(a) * SL / 2, by = cy + Math.sin(a) * SL / 2;
-                sp.push({ ax: ax, ay: ay, bx: bx, by: by, pax: ax, pay: ay, pbx: bx, pby: by, djup: 0, fr: -1 });
+                sp.push({ ax: ax, ay: ay, bx: bx, by: by, pax: ax, pay: ay, pbx: bx, pby: by,
+                          djup: 0, fr: -1, sov: false, vila: 0 });
+                for (var t = 0; t < 14; t++) steg(1 / 120, true);
             }
-            // låt spikarna sätta sig i bägaren innan första bilden
-            for (var t = 0; t < 360; t++) steg(1 / 120, true);
-            for (i = 0; i < N; i++) { var s = sp[i]; s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by; }
+            for (t = 0; t < 600; t++) steg(1 / 120, true);
+            for (i = 0; i < sp.length; i++) {
+                var s = sp[i];
+                s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by;
+                s.sov = true; s.vila = 0;
+            }
         }
 
         // ── Hjälpfunktioner för kapslar ──────────────────────────────────
@@ -10368,6 +10372,18 @@
             s.bx += dx * wb / n; s.by += dy * wb / n;
         }
         function ande(s, e) { return e ? [s.bx, s.by] : [s.ax, s.ay]; }
+        // Sömn: en spik som legat still en stund slutar räknas på tills
+        // något rör vid den. Utan det darrar högen av sig själv, eftersom
+        // varje liten krock i Verlet-lösaren blir en liten fart.
+        function vack(s) { s.sov = false; s.vila = 0; }
+        function friktion(s, f) {
+            s.pax += (s.ax - s.pax) * f; s.pay += (s.ay - s.pay) * f;
+            s.pbx += (s.bx - s.pbx) * f; s.pby += (s.by - s.pby) * f;
+        }
+        function naraMag(s) {
+            var mx = (s.ax + s.bx) / 2, my = (s.ay + s.by) / 2;
+            return mag.med && Math.abs(mx - mag.x) < 80 && my - mag.y < 85;
+        }
         function magPol() { return { x0: mag.x - MW / 2, x1: mag.x + MW / 2, y: mag.y }; }
 
         // ── Magnetisering: vem sitter i kedjan? ──────────────────────────
@@ -10380,7 +10396,7 @@
             return n;
         }
         function djupen() {
-            for (var i = 0; i < N; i++) { sp[i].djup = 0; sp[i].fr = -1; sp[i].ledEnde = -1; }
+            for (var i = 0; i < sp.length; i++) { sp[i].djup = 0; sp[i].fr = -1; sp[i].ledEnde = -1; }
             var andrad = true, varv = 0;
             while (andrad && varv++ < 12) {
                 andrad = false;
@@ -10402,8 +10418,9 @@
             mag.x += (mag.mx - mag.x) * Math.min(1, dt * 30);
             mag.y += (mag.my - mag.y) * Math.min(1, dt * 30);
             // Verlet + tyngd
-            for (i = 0; i < N; i++) {
+            for (i = 0; i < sp.length; i++) {
                 s = sp[i];
+                if (s.sov) { if (aktiv && naraMag(s)) vack(s); else continue; }
                 var vax = (s.ax - s.pax) * 0.992, vay = (s.ay - s.pay) * 0.992;
                 var vbx = (s.bx - s.pbx) * 0.992, vby = (s.by - s.pby) * 0.992;
                 var vm = Math.max(Math.abs(vax), Math.abs(vay), Math.abs(vbx), Math.abs(vby));
@@ -10412,7 +10429,7 @@
                 // högen (stötarna i högen ger annars spikar som hoppar), och
                 // mycket små rörelser dämpas bort så att högen ligger still.
                 if (!s.djup) {
-                    var nara = aktiv && Math.abs((s.ax + s.bx) / 2 - mag.x) < 70 && (s.ay + s.by) / 2 - mag.y < 75;
+                    var nara = aktiv && naraMag(s);
                     if (!nara) { if (vay < -0.4) vay = -0.4; if (vby < -0.4) vby = -0.4; }
                     if (vm < 0.06) { vax = vay = vbx = vby = 0; }
                 }
@@ -10423,7 +10440,7 @@
             // magnetisk dragning mot polen och mot kedjans fria ändar
             if (aktiv) {
                 var P = magPol(), styrka = 2.4e6 * dt * dt;
-                for (i = 0; i < N; i++) {
+                for (i = 0; i < sp.length; i++) {
                     s = sp[i];
                     for (var e = 0; e < 2; e++) {
                         var pe = ande(s, e);
@@ -10439,12 +10456,13 @@
                         }
                         // mot fria ändar på spikar som redan sitter i kedjan
                         if (s.djup) continue;
-                        for (j = 0; j < N; j++) {
+                        for (j = 0; j < sp.length; j++) {
                             var t = sp[j];
                             if (j === i || !t.djup || t.djup >= MAXDJUP) continue;
                             var fe = 1 - t.ledEnde, pf = ande(t, fe);
                             dx = pf[0] - pe[0]; dy = pf[1] - pe[1]; d = Math.hypot(dx, dy);
                             if (d > 20 || d < 0.1) continue;
+                            if (s.sov) vack(s);
                             var kraft = Math.pow(0.7, t.djup);
                             acc = Math.min(styrka * 0.25 * kraft / ((d + 6) * (d + 6)), 2);
                             if (e) { s.bx += dx / d * acc; s.by += dy / d * acc; }
@@ -10460,8 +10478,9 @@
             }
             for (var it = 0; it < 8; it++) {
                 // spikens längd
-                for (i = 0; i < N; i++) {
+                for (i = 0; i < sp.length; i++) {
                     s = sp[i];
+                    if (s.sov) continue;
                     var lx = s.bx - s.ax, ly = s.by - s.ay, ll = Math.hypot(lx, ly) || 1, kor = (ll - SL) / ll / 2;
                     s.ax += lx * kor; s.ay += ly * kor; s.bx -= lx * kor; s.by -= ly * kor;
                 }
@@ -10481,21 +10500,34 @@
                     }
                 }
                 // spik mot spik
-                for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
+                for (i = 0; i < sp.length; i++) for (j = i + 1; j < sp.length; j++) {
                     var A = sp[i], Bq = sp[j];
+                    if (A.sov && Bq.sov) continue;
                     if (Math.abs(A.ax - Bq.ax) > SL + 8 || Math.abs(A.ay - Bq.ay) > SL + 8) continue;
                     var r = narmast(A.ax, A.ay, A.bx, A.by, Bq.ax, Bq.ay, Bq.bx, Bq.by);
                     var min = 2 * RS;
                     if (r[4] < min) {
                         var nx = r[4] > 1e-6 ? r[2] / r[4] : 0, ny = r[4] > 1e-6 ? r[3] / r[4] : -1;
-                        var pen = (min - r[4]) * 0.5;
-                        flytta(A, r[0], nx * pen, ny * pen);
-                        flytta(Bq, r[1], -nx * pen, -ny * pen);
+                        var pen = min - r[4];
+                        // En sovande spik ligger kvar som ett fast underlag;
+                        // bara en hård stöt väcker den.
+                        if ((A.sov || Bq.sov) && pen > 3.5) { vack(A); vack(Bq); }
+                        if (A.sov) flytta(Bq, r[1], -nx * pen, -ny * pen);
+                        else if (Bq.sov) flytta(A, r[0], nx * pen, ny * pen);
+                        else {
+                            flytta(A, r[0], nx * pen * 0.5, ny * pen * 0.5);
+                            flytta(Bq, r[1], -nx * pen * 0.5, -ny * pen * 0.5);
+                        }
+                        // friktion: spikar som ligger an mot varandra glider
+                        // inte ned till liggande, så högen blir rörig
+                        if (!A.djup && !A.sov) friktion(A, Bq.sov ? 0.06 : 0.03);
+                        if (!Bq.djup && !Bq.sov) friktion(Bq, A.sov ? 0.06 : 0.03);
                     }
                 }
                 // spik mot bägaren och magneten
-                for (i = 0; i < N; i++) {
+                for (i = 0; i < sp.length; i++) {
                     s = sp[i];
+                    if (s.sov) continue;
                     for (var w = 0; w < B.vagg.length; w++) {
                         var v = B.vagg[w];
                         r = narmast(s.ax, s.ay, s.bx, s.by, v[0], v[1], v[2], v[3]);
@@ -10520,8 +10552,9 @@
                 }
             }
             // bänken och ritytans kanter som sista skydd
-            for (i = 0; i < N; i++) {
+            for (i = 0; i < sp.length; i++) {
                 s = sp[i];
+                if (s.sov) continue;
                 if (s.ay > B.bank - RS) s.ay = B.bank - RS;
                 if (s.by > B.bank - RS) s.by = B.bank - RS;
                 s.ax = Math.max(4, Math.min(k.W - 4, s.ax)); s.bx = Math.max(4, Math.min(k.W - 4, s.bx));
@@ -10534,6 +10567,17 @@
                     if (s.by > B.top || !s.djup) s.bx = Math.max(lo, Math.min(hi, s.bx));
                     if (s.ay > B.bot - RS) s.ay = B.bot - RS;
                     if (s.by > B.bot - RS) s.by = B.bot - RS;
+                }
+            }
+            // spikar som legat still en stund somnar
+            for (i = 0; i < sp.length; i++) {
+                s = sp[i];
+                if (s.sov || s.djup) continue;
+                var rr = Math.max(Math.abs(s.ax - s.pax), Math.abs(s.ay - s.pay), Math.abs(s.bx - s.pbx), Math.abs(s.by - s.pby));
+                s.vila = rr < 0.25 ? s.vila + 1 : 0;
+                if (s.vila > 40 && !(aktiv && naraMag(s))) {
+                    s.sov = true;
+                    s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by;
                 }
             }
             // magneten som tagits bort glider upp och tonar ut
@@ -10634,7 +10678,7 @@
             ctx.font = '600 9px Poppins, system-ui, sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            for (var i = 0; i < N; i++) {
+            for (var i = 0; i < sp.length; i++) {
                 var s = sp[i];
                 if (!s.djup) continue;
                 var dx = s.bx - s.ax, dy = s.by - s.ay, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
@@ -10694,7 +10738,7 @@
             k.bakgrund();
             ritaBank();
             ritaBagare(false);
-            for (var i = 0; i < N; i++) ritaSpik(sp[i], i);
+            for (var i = 0; i < sp.length; i++) ritaSpik(sp[i], i);
             ritaBagare(true);
             ritaMagnet();
             ritaPoler();
@@ -10709,7 +10753,7 @@
             var n = Math.max(1, Math.round(dt / (1 / 120)));
             var rorelse = 0;
             for (var t = 0; t < n; t++) steg(dt / n);
-            for (var i = 0; i < N; i++) {
+            for (var i = 0; i < sp.length; i++) {
                 var s = sp[i];
                 rorelse = Math.max(rorelse, Math.abs(s.ax - s.pax) + Math.abs(s.ay - s.pay) + Math.abs(s.bx - s.pbx) + Math.abs(s.by - s.pby));
             }
@@ -10778,7 +10822,7 @@
                 mag.alfa = 1;
             } else {
                 leder = [];
-                for (var i = 0; i < N; i++) { sp[i].djup = 0; sp[i].ledEnde = -1; }
+                for (var i = 0; i < sp.length; i++) { sp[i].djup = 0; sp[i].ledEnde = -1; }
                 drag = null;
             }
             kick();

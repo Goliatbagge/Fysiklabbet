@@ -11403,6 +11403,11 @@
             controls.appendChild(l);
             return c;
         }
+        // Två varianter av samma regel: tre fingrar (som figuren i avsnittet)
+        // eller platt hand (fingrarna i fältets riktning, kraften ut ur
+        // handflatan). Eleven väljer den som är lättast att se framför sig.
+        var fingerBtn = mkBtn('Tre fingrar');
+        var plattBtn = mkBtn('Platt hand');
         var figurBtn = mkBtn('Visa som i figuren');
         var snurrBtn = mkBtn('Snurra');
         var axelChk = mkCheck('Visa riktningskorset', false);
@@ -11410,10 +11415,36 @@
 
         var info = document.createElement('div');
         info.className = 'minisim-info ms-brod';
-        info.textContent = 'Dra i bilden för att vrida handen. Tummen pekar i strömmens riktning I, ' +
-            'pekfingret i fältets riktning B och långfingret i kraftens riktning F. ' +
-            'Hur du än vrider handen står de tre riktningarna vinkelrätt mot varandra.';
         card.appendChild(info);
+        var INFO = {
+            finger: 'Dra i bilden för att vrida handen. Tummen pekar i strömmens riktning I, ' +
+                'pekfingret i fältets riktning B och långfingret i kraftens riktning F. ' +
+                'Hur du än vrider handen står de tre riktningarna vinkelrätt mot varandra.',
+            platt: 'Dra i bilden för att vrida handen. Tummen pekar i strömmens riktning I och ' +
+                'fingrarna i fältets riktning B. Kraften F pekar rakt ut ur handflatan, som om handen ' +
+                'knuffade på ledaren. Det är samma regel som med tre fingrar, och riktningarna blir desamma.'
+        };
+        var ARIA = {
+            finger: 'En höger hand i 3D som går att vrida. Tummen pekar i strömmens riktning I, ' +
+                'pekfingret i magnetfältets riktning B och långfingret i kraftens riktning F. ' +
+                'De tre riktningarna står vinkelrätt mot varandra.',
+            platt: 'En platt höger hand i 3D som går att vrida. Tummen pekar i strömmens riktning I, ' +
+                'de raka fingrarna i magnetfältets riktning B och kraften F pekar rakt ut ur handflatan.'
+        };
+        var lage = 'finger', valjLage = null;
+        function visaLage() {
+            fingerBtn.classList.toggle('ms-vald', lage === 'finger');
+            plattBtn.classList.toggle('ms-vald', lage === 'platt');
+            fingerBtn.setAttribute('aria-pressed', lage === 'finger' ? 'true' : 'false');
+            plattBtn.setAttribute('aria-pressed', lage === 'platt' ? 'true' : 'false');
+            figurBtn.textContent = lage === 'finger' ? 'Visa som i figuren' : 'Vrid tillbaka';
+            info.textContent = INFO[lage];
+            canvas.setAttribute('aria-label', ARIA[lage]);
+            if (valjLage) valjLage(lage);
+        }
+        fingerBtn.addEventListener('click', function () { lage = 'finger'; visaLage(); });
+        plattBtn.addEventListener('click', function () { lage = 'platt'; visaLage(); });
+        visaLage();
         node.appendChild(card);
 
         laddaThree().then(function () {
@@ -11442,6 +11473,11 @@
             sc.add(rot);
             var hand = new THREE.Group();  // handen, förskjuten så att den vrids kring mitten
             rot.add(hand);
+            // Delar som skiljer de två varianterna åt ligger i egna grupper;
+            // handflatan, tummen, ärmen och I-pilen är gemensamma.
+            var gFinger = new THREE.Group(), gPlatt = new THREE.Group();
+            hand.add(gFinger); hand.add(gPlatt);
+            var del = hand;                // gruppen som kapsel/nagel/pil lägger till i
 
             function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
             var SKIN = new THREE.MeshStandardMaterial({ color: lin(0xf0bd93), roughness: 0.7, metalness: 0 });
@@ -11472,10 +11508,10 @@
                 var q = new THREE.Quaternion().setFromUnitVectors(UPP, d.clone().normalize());
                 var m = new THREE.Mesh(kapselGeo(L, r0, r1), mat || SKIN);
                 m.position.copy(p0); m.quaternion.copy(q);
-                hand.add(m);
+                del.add(m);
                 var k = new THREE.Mesh(kapselGeo(L, r0 + KANT, r1 + KANT), kmat || KONTUR);
                 k.position.copy(p0); k.quaternion.copy(q);
-                hand.add(k);
+                del.add(k);
                 return m;
             }
             // Ett finger som en kedja av leder: pts = ledernas mittpunkter, r = radier.
@@ -11494,12 +11530,12 @@
                 m.quaternion.setFromRotationMatrix(M);
                 m.scale.set(r * 0.62, r * 0.16, r * 0.58);
                 m.position.copy(topp).addScaledVector(x, -r * 0.35).addScaledVector(y, r * 0.86);
-                hand.add(m);
+                del.add(m);
                 var k = new THREE.Mesh(g, KONTUR);
                 k.quaternion.copy(m.quaternion);
                 k.scale.set(r * 0.62 + 0.09, r * 0.16 + 0.09, r * 0.58 + 0.09);
                 k.position.copy(m.position);
-                hand.add(k);
+                del.add(k);
             }
 
             // ---- handflatan: avrundad platta i xy-planet ----
@@ -11538,7 +11574,8 @@
             kapsel(V(8.2, 0.3, 0), V(12.5, 0.2, 0), 2.8, 2.9);
             kapsel(V(11.0, 0.2, 0), V(13.6, 0.2, 0), 3.15, 3.2, ARM, KONTUR_ARM);
 
-            // ---- fingrarna ----
+            // ---- fingrarna, variant tre fingrar ----
+            del = gFinger;
             // Pekfingret rakt åt vänster: B.
             var PEK = [V(0.9, 3.0, 0), V(-3.9, 3.05, 0), V(-6.7, 3.05, 0), V(-8.6, 3.0, 0)];
             finger(PEK, [1.22, 1.1, 1.0, 0.92]);
@@ -11550,6 +11587,29 @@
             // Ringfingret och lillfingret böjda in mot handflatan.
             finger([V(1.0, -1.05, 0.2), V(0.1, -1.1, 3.7), V(2.6, -1.1, 3.6), V(3.7, -1.05, 2.2)], [1.15, 1.06, 0.98, 0.9]);
             finger([V(1.3, -2.85, 0.2), V(0.6, -2.95, 3.0), V(2.7, -2.95, 3.0), V(3.6, -2.85, 1.9)], [1.0, 0.93, 0.86, 0.8]);
+
+            // ---- fingrarna, variant platt hand ----
+            // Alla fyra fingrarna raka åt vänster, tätt intill varandra, i
+            // fältets riktning B. Handflatan är vänd mot betraktaren, så
+            // kraften F = I × B = (+y) × (−x) = +z pekar rakt ut ur den.
+            del = gPlatt;
+            var PLATT = [
+                { y: 3.0,   L: [-3.9, -6.7, -8.6], r: [1.12, 1.03, 0.95, 0.88] },   // pekfingret
+                { y: 0.95,  L: [-4.3, -7.4, -9.5], r: [1.14, 1.05, 0.97, 0.9] },   // långfingret
+                { y: -1.05, L: [-3.9, -6.7, -8.7], r: [1.08, 1.0, 0.93, 0.86] },   // ringfingret
+                { y: -2.85, L: [-2.7, -5.0, -6.7], r: [0.98, 0.91, 0.85, 0.78] }   // lillfingret
+            ];
+            PLATT.forEach(function (f, i) {
+                var x0 = i === 3 ? 1.3 : 0.9;
+                var sv = -0.06 * i;        // fingrarna spretar en aning
+                var p = [V(x0, f.y, 0)];
+                f.L.forEach(function (x, j) { p.push(V(x, f.y + sv * (j + 1), j === 2 ? 0.1 : 0.15)); });
+                finger(p, f.r);
+                nagel(p[3], V(-1, 0, 0), V(0, 0, -1), f.r[3]);
+            });
+
+            // ---- gemensamt för båda varianterna ----
+            del = hand;
             // Tummen uppåt: I.
             var TUMME = [V(6.2, 3.2, 0.5), V(4.7, 5.9, 1.0), V(4.5, 8.7, 1.05), V(4.5, 10.7, 1.05)];
             finger(TUMME, [1.6, 1.35, 1.22, 1.1]);
@@ -11583,16 +11643,23 @@
                 g.add(skaft); g.add(spets);
                 g.position.copy(start);
                 g.quaternion.setFromUnitVectors(UPP, dir.clone().normalize());
-                hand.add(g);
+                del.add(g);
                 var s = textSprite(txt, farg);
                 s.position.copy(start).addScaledVector(dir.clone().normalize(), L + 2.0);
-                hand.add(s);
+                del.add(s);
                 pilar.push(g, s); etiketter.push(s);
             }
             var INK = '#1f2530', RED = '#c0392b', BLUE = '#2563c9';
+            del = hand;
             pil(V(4.5, 12.5, 1.05), V(0, 1, 0), 6.5, INK, 'I');
+            del = gFinger;
             pil(V(-10.3, 3.0, 0), V(-1, 0, 0), 6.5, RED, 'B');
             pil(V(0.9, 0.95, 11.8), V(0, 0, 1), 6.5, BLUE, 'F');
+            // platt hand: B ut från långfingrets topp, F rakt ut ur handflatan
+            del = gPlatt;
+            pil(V(-11.4, 0.77, 0.1), V(-1, 0, 0), 6.5, RED, 'B');
+            pil(V(3.4, 0.1, 1.7), V(0, 0, 1), 8.0, BLUE, 'F');
+            del = hand;
 
             // ---- riktningskorset: I, B och F från en gemensam punkt ----
             // Ritas i ett eget litet fönster i nedre högra hörnet och vrids
@@ -11684,6 +11751,17 @@
 
             // ---- vridning ----
             var FIGUR = { yaw: -0.55, pitch: 0.32 };
+            // Platt hand: från figurens vinkel pekar F nästan rakt mot
+            // betraktaren och syns knappt, så den varianten har ett eget
+            // grundläge snett från sidan där kraften ut ur handflatan syns.
+            var FIGUR_PLATT = { yaw: 0.8, pitch: 0.3 };
+            function grundlage() { return lage === 'platt' ? FIGUR_PLATT : FIGUR; }
+            function vridTill(m) {
+                var d = m.yaw - vy.yaw;
+                d = Math.atan2(Math.sin(d), Math.cos(d));   // kortaste vägen
+                mal = { yaw: vy.yaw + d, pitch: m.pitch };
+                kick();
+            }
             var vy = { yaw: FIGUR.yaw, pitch: FIGUR.pitch }, mal = null, snurr = false;
             function tillampa() { rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ'); }
             var drag = null;
@@ -11713,11 +11791,7 @@
 
             figurBtn.addEventListener('click', function () {
                 snurr = false; snurrBtn.textContent = 'Snurra';
-                // ta kortaste vägen tillbaka
-                var d = FIGUR.yaw - vy.yaw;
-                d = Math.atan2(Math.sin(d), Math.cos(d));
-                mal = { yaw: vy.yaw + d, pitch: FIGUR.pitch };
-                kick();
+                vridTill(grundlage());
             });
             snurrBtn.addEventListener('click', function () {
                 snurr = !snurr; mal = null;
@@ -11799,8 +11873,21 @@
             // Test-handtag för skärmdumpsskript.
             card._hand3d = {
                 satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); ritaAlla(); },
-                axlar: function (on) { axlar.visible = on; ritaAlla(); }
+                axlar: function (on) { axlar.visible = on; ritaAlla(); },
+                lage: function (l) { lage = l; visaLage(); ritaAlla(); },
+                vy: function () { return { yaw: vy.yaw, pitch: vy.pitch, mal: mal, synlig: synlig, igang: igang }; }
             };
+            // Byte av variant: bara fingrarna och pilarna B och F byts. Båda
+            // grupperna var synliga när mitten och radien mättes ovan, så
+            // handen står still och kameran behöver inte flyttas vid bytet.
+            valjLage = function (l) {
+                gFinger.visible = l === 'finger';
+                gPlatt.visible = l === 'platt';
+                // vrid till variantens grundläge, om eleven inte själv snurrar
+                if (!snurr) vridTill(grundlage());
+                kick();
+            };
+            gFinger.visible = true; gPlatt.visible = false;
             tillampa();
             storlek();
         }

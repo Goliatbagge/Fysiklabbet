@@ -476,6 +476,9 @@ teorins exempel.
   söks, även på nivå Grund. Referens: figurerna i `ma1a-7.5`–`7.7`.
 - `verify-sprak.js` (regeln `uppgift-hanvisar-bakat`) ger fel på en
   frågestam som börjar "En annan", "Ett annat", "Den andra" och liknande.
+  Regeln `uppgift-hanvisar-bakat-i-texten` fångar "i förra uppgiften",
+  "som ovan" och "i exemplet" var som helst i frågestammen. Samma fel
+  fanns i fy1-4.9, fy2-1.8, fy2-1.9, ma2c-3.5 och ma4 (rättat samma dag).
   Resten kräver att du läser uppgiften som om den var den enda eleven ser.
 
 ## Figurer ska ritas, inte beskrivas (mekanikscener)

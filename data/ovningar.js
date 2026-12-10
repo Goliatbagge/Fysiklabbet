@@ -31594,7 +31594,7 @@ $$
         },
         {
             level: 1,
-            question: `Samma låda skjuts med konstant fart uppför samma ramp till samma höjd två gånger. Första gången är rampen helt hal, så att friktionen kan försummas. Andra gången finns friktion mellan lådan och rampen. Vilket påstående stämmer?`,
+            question: `En låda skjuts med konstant fart uppför en ramp till samma höjd två gånger. Första gången är rampen helt hal, så att friktionen kan försummas. Andra gången finns friktion mellan lådan och rampen. Vilket påstående stämmer?`,
             choices: ['Arbetet är lika stort båda gångerna', 'Mer arbete krävs med friktion, men lägesenergin ökar lika mycket', 'Mer arbete krävs med friktion, och lägesenergin ökar mer', 'Mindre arbete krävs med friktion, eftersom friktionen håller kvar lådan'],
             correct: 1,
             solution: `Lådan hamnar på samma höjd båda gångerna, så lägesenergins ökning $\\Delta E_p = m \\cdot g \\cdot h$ är lika stor.
@@ -64367,7 +64367,7 @@ $$ x_{\\max} = \\frac{v_0^2 \\cdot \\sin(2\\alpha)}{g} = \\frac{18^2 \\cdot \\si
         },
         {
             level: 1,
-            question: `Samma boll sparkas från marken med utgångsfarten $18\\ \\mathrm{m/s}$ och vinkeln $30^\\circ$. Hur hög blir bollens stighöjd (högsta punkt)? ($g = 9{,}82\\ \\mathrm{m/s^2}$)
+            question: `En boll sparkas från marken med utgångsfarten $18\\ \\mathrm{m/s}$ och vinkeln $30^\\circ$. Hur hög blir bollens stighöjd (högsta punkt)? ($g = 9{,}82\\ \\mathrm{m/s^2}$)
 
 ${makeProjectile({ kind: 'angle', angle: 30, v0Label: 'v_0 = 18 m/s', apex: true, apexLabel: 'y_max' })}`,
             answer: { value: 4.1, unit: 'm' },
@@ -65441,7 +65441,7 @@ $$ a_y = -9{,}82 - \\frac{0{,}0011 \\cdot 20 \\cdot 16}{0{,}0050} = -80{,}22\\ \
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `Badmintonbollen i förra uppgiften ($m = 5{,}0\\ \\mathrm{g}$, $k = 0{,}0011\\ \\mathrm{kg/m}$) släpps från en hög läktare och faller rakt nedåt. En simulering med stegmetoden visar att farten först ökar men sedan närmar sig ett konstant värde. Förklara varför, och bestäm det värdet. ($g = 9{,}82\\ \\mathrm{m/s^2}$)`,
+            question: `En badmintonboll har massan $m = 5{,}0\\ \\mathrm{g}$. Luftmotståndet på den är $F_\\mathrm{luft} = k \\cdot v^2$ med $k = 0{,}0011\\ \\mathrm{kg/m}$. Bollen släpps från en hög läktare och faller rakt nedåt. En simulering med stegmetoden visar att farten först ökar men sedan närmar sig ett konstant värde. Förklara varför, och bestäm det värdet. ($g = 9{,}82\\ \\mathrm{m/s^2}$)`,
             answer: { value: 6.7, unit: 'm/s' },
             solution: `Bollen faller rakt nedåt, så $v_x = 0$ och $v_y$ är negativ. Farten är då $v = -v_y$, och formeln för accelerationen i *y*-led blir
 
@@ -145826,7 +145826,7 @@ det vill säga $t = 0$ (start) och $t = 6$ (landning). Grafiskt: nollstället l�
         {
             level: 1,
             hjalpmedel: 'geogebra',
-            question: `Samma raket har höjden $h(t) = 30t - 5t^2$. Vilken är raketens högsta höjd? Svara i meter.`,
+            question: `En raket har höjden $h(t) = 30t - 5t^2$ meter efter $t$ sekunder. Vilken är raketens högsta höjd? Svara i meter.`,
             answer: { value: 45, unit: 'm' },
             solution: `Högsta höjden är maximipunktens $y$-koordinat. Maximipunkten ligger på symmetrilinjen, mitt emellan nollställena $t = 0$ och $t = 6$, det vill säga vid $t = 3$:
 
@@ -226091,7 +226091,7 @@ $$
         {
             level: 1,
             hjalpmedel: 'geogebra',
-            question: `För samma läkemedel som ovan vill man veta när koncentrationen ökar som snabbast. Man deriverar $K(t)$ och GeoGebra ger derivatans maximipunkt som $A = (0{,}62;\\ 3{,}83)$. Ange den maximala ökningstakten avrundad till en decimal (mg/liter per timme).`,
+            question: `Koncentrationen av ett läkemedel i blodet är $K(t) = 5t^{1{,}4}\\cdot e^{-0{,}25t} + 1{,}5\\cos(0{,}8t) + 3$ mg/liter, där $t$ är tiden i timmar. Man vill veta när koncentrationen ökar som snabbast. Man deriverar $K(t)$ och GeoGebra ger derivatans maximipunkt som $A = (0{,}62;\\ 3{,}83)$. Ange den maximala ökningstakten avrundad till en decimal (mg/liter per timme).`,
             answer: { value: 3.8, unit: 'mg/liter per timme', tol: 0.05 },
             solution: `Ökningstakten är förändringshastigheten, alltså derivatan $K'(t)$. Störst ökning inträffar där $K'(t)$ har sitt största värde, som är $y$-koordinaten i derivatans maximipunkt.
 

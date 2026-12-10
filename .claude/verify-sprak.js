@@ -92,6 +92,17 @@ const REGLER = [
                   'figur när den inte är självklar (påpekat 2026-12-10, ma1a-7.5).',
     },
     {
+        namn: 'uppgift-hanvisar-bakat-i-texten',
+        niva: 'fel',
+        // Samma regel, mitt i frågestammen: "Badmintonbollen i förra uppgiften",
+        // "För samma läkemedel som ovan". Slumpa uppgifter visar uppgifterna
+        // en och en i slumpad ordning, så det finns inget "ovan".
+        monster: /question: `[^`]{0,400}?(?:i förra uppgiften|i föregående uppgift|som ovan|uppgiften ovan|som i exemplet|i exemplet ovan)/g,
+        rattelse: 'En uppgift får inte syfta på en annan uppgift eller ett exempel. ' +
+                  'Skriv ut de givna värdena i uppgiften själv, eftersom den kan visas ensam ' +
+                  'i Slumpa uppgifter (påpekat 2026-12-10).',
+    },
+    {
         namn: 'reflexion',
         niva: 'fel',
         monster: /(?<!['"])\b(?:[Tt]otalreflektion\w*|[Rr]eflektionslag\w*|[Rr]eflektionsvink\w*|partiell reflektion)\b/g,

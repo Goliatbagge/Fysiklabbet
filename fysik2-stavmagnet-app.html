@@ -567,10 +567,24 @@
                         const x0 = N.x + Math.cos(th) * 15, y0 = N.y + Math.sin(th) * 15;
                         const pts = traceLine(x0, y0, poles, st.W, st.H);
                         if (pts.length < 8) continue;
-                        st.lines.push(pts);
-                        const ai = arrowIndexFor(pts, m);
-                        const a = pts[ai], b = pts[Math.min(ai + 1, pts.length - 1)];
-                        st.arrows.push({ x: a[0], y: a[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]) });
+                        const lagg = (p) => {
+                            st.lines.push(p);
+                            const ai = arrowIndexFor(p, m);
+                            const a = p[ai], b = p[Math.min(ai + 1, p.length - 1)];
+                            st.arrows.push({ x: a[0], y: a[1], ang: Math.atan2(b[1] - a[1], b[0] - a[0]) });
+                        };
+                        lagg(pts);
+                        // Lämnar linjen bilden kommer dess spegelbild in i
+                        // sydändan från andra sidan. Spåra den baklänges från
+                        // sydändan, så att fältbilden blir symmetrisk (bågarna
+                        // som når sydändan finns redan och ritas inte två gånger).
+                        const slut = (p, pol) => p[p.length - 1][0] === pol.x && p[p.length - 1][1] === pol.y;
+                        if (!slut(pts, poles[1])) {
+                            const S = poles[1], ths = m.ang + Math.PI - rel * 2.55;
+                            const sp = traceLine(S.x + Math.cos(ths) * 15, S.y + Math.sin(ths) * 15,
+                                                 poles, st.W, st.H, -1);
+                            if (!slut(sp, poles[0]) && sp.length >= 8) lagg(sp.reverse());
+                        }
                     }
                     st.linesDirty = false;
                 };

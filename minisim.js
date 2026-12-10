@@ -104,7 +104,7 @@
  * ── typ: kompassplatta ──────────────────────────────────────────────────
  * Demonstrationen "Magnetfält" i fy2-3.1: en stavmagnet att dra och vrida
  * på en platta med små kompasser, vars röda nordändar ställer in sig i
- * fältets riktning. Kryssrutor för fältlinjer och jordens magnetfält.
+ * fältets riktning. Kryssrutor för fältlinjer och för kompassnålarna.
  *
  * ── typ: magnetpoler / magnetdelning ────────────────────────────────────
  * Stavmagneterna ur fy2-3.1 (Magnetism och magnetfält). magnetpoler: två
@@ -9047,7 +9047,6 @@
         var NAL = 11;                      // halva nålens längd
         var ML = 150, MB = 34;             // magnetens längd och bredd
         var INSET = 16;                    // polerna ligger så långt in från ändarna
-        var JORD = 0.00006;                // jordfältets styrka i modellens enheter
 
         // ── DOM ───────────────────────────────────────────────────────────
         var card = document.createElement('div');
@@ -9113,7 +9112,7 @@
         var vandBtn = mkBtn('Vänd magneten');
         var omBtn = mkBtn('Börja om');
         var linjerChk = mkCheck('Visa fältlinjer', false);
-        var jordChk = mkCheck('Jordens magnetfält', false);
+        var nalChk = mkCheck('Visa kompassnålar', true);
         var info = document.createElement('span');
         info.className = 'minisim-info ms-brod';
         info.textContent = 'Dra magneten över plattan. Vrid den i det runda handtaget eller med knappen.';
@@ -9172,7 +9171,7 @@
                     { x: mag.x - c * d, y: mag.y - s * d, q: -1 }];
         }
         function falt(x, y, P) {
-            var bx = 0, by = jordChk.checked ? -JORD : 0;
+            var bx = 0, by = 0;
             for (var i = 0; i < P.length; i++) {
                 var dx = x - P[i].x, dy = y - P[i].y, r2 = dx * dx + dy * dy + 30;
                 var r3 = r2 * Math.sqrt(r2);
@@ -9196,24 +9195,39 @@
             var P = poler(), ut = [];
             var c = Math.cos(mag.a), s = Math.sin(mag.a);
             var vinklar = [-150, -128, -106, -84, -62, -40, 40, 62, 84, 106, 128, 150, 0];
-            for (var k = 0; k < vinklar.length; k++) {
-                var va = vinklar[k] * Math.PI / 180 + mag.a;
-                var x = P[0].x + Math.cos(va) * 4, y = P[0].y + Math.sin(va) * 4;
+            // Spåra en linje från polen pol längs fältet (riktn = 1) eller
+            // mot fältet (riktn = −1). Returnerar punkterna och om linjen
+            // slutade vid magneten (en sluten båge) eller lämnade plattan.
+            function spara(pol, va, riktn) {
+                var x = pol.x + Math.cos(va) * 4, y = pol.y + Math.sin(va) * 4;
                 // starta vid magnetens kant längs strålen från polen
                 var n = 0;
                 while (underMagnet(x, y, 1) && n < 200) { x += Math.cos(va); y += Math.sin(va); n++; }
-                var pts = [[x, y]];
+                var pts = [[x, y]], tillMagnet = false;
                 for (var st = 0; st < 1400; st++) {
                     var b = falt(x, y, P), l = Math.hypot(b[0], b[1]);
                     if (!l) break;
-                    var mx = x + b[0] / l * 1.5, my = y + b[1] / l * 1.5;
+                    var mx = x + riktn * b[0] / l * 1.5, my = y + riktn * b[1] / l * 1.5;
                     var b2 = falt(mx, my, P), l2 = Math.hypot(b2[0], b2[1]);
-                    x += b2[0] / l2 * 3; y += b2[1] / l2 * 3;
-                    if (underMagnet(x, y, 0)) break;
+                    x += riktn * b2[0] / l2 * 3; y += riktn * b2[1] / l2 * 3;
+                    if (underMagnet(x, y, 0)) { tillMagnet = true; break; }
                     pts.push([x, y]);
                     if (x < -40 || x > W + 40 || y < -40 || y > H + 40) break;
                 }
-                if (pts.length > 4) ut.push(pts);
+                return { pts: pts, tillMagnet: tillMagnet };
+            }
+            for (var k = 0; k < vinklar.length; k++) {
+                // från nordändan, längs fältet
+                var r = spara(P[0], vinklar[k] * Math.PI / 180 + mag.a, 1);
+                if (r.pts.length > 4) ut.push(r.pts);
+                // Lämnar linjen plattan kommer dess spegelbild in i sydändan
+                // från andra sidan. Spåra den baklänges från sydändan, så att
+                // fältbilden blir symmetrisk (bågarna som når sydändan finns
+                // redan och ritas inte två gånger).
+                if (!r.tillMagnet) {
+                    var rs = spara(P[1], (180 - vinklar[k]) * Math.PI / 180 + mag.a, -1);
+                    if (!rs.tillMagnet && rs.pts.length > 4) ut.push(rs.pts.reverse());
+                }
             }
             // inuti magneten: från sydändan till nordändan
             linjer = { ute: ut, c: c, s: s };
@@ -9369,7 +9383,7 @@
         function render() {
             drawBackground();
             for (var i = 0; i < nalar.length; i++) {
-                if (!underMagnet(nalar[i].x, nalar[i].y, 4)) drawNal(nalar[i]);
+                if (nalChk.checked && !underMagnet(nalar[i].x, nalar[i].y, 4)) drawNal(nalar[i]);
             }
             drawLinjer();                  // ovanpå kompasserna, så att linjerna syns hela vägen
             drawMagnet();
@@ -9497,7 +9511,7 @@
         vandBtn.addEventListener('click', function () { mag.aMal += Math.PI; kick(); });
         omBtn.addEventListener('click', function () { reset(); });
         linjerChk.addEventListener('change', function () { linjer = null; render(); });
-        jordChk.addEventListener('change', function () { linjer = null; kick(); });
+        nalChk.addEventListener('change', function () { render(); });
 
         // ── Fullskärm ─────────────────────────────────────────────────────
         function isFs() {

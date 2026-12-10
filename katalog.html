@@ -505,25 +505,35 @@
                     // resonemang som inte alla behöver läsa — t.ex. varför
                     // vridningspunkten får väljas fritt i fy2-1.2.
                     const arForklaring = (ty === 'förklaring' || ty === 'forklaring');
-                    if (((ty === 'härledning' || ty === 'harledning') && parent === 'formel') || arForklaring) {
+                    // ::: kuriosa (och en fristående härledning med rubriken
+                    // "Kuriosa …") är sidospår som inte alla behöver läsa.
+                    // De fälls ihop som förklaringen, så att de inte tar
+                    // plats i genomgången (användarkrav 2026-12-10).
+                    const arKuriosa = ty === 'kuriosa' ||
+                        ((ty === 'härledning' || ty === 'harledning') && parent !== 'formel' && /^\s*kuriosa\b/i.test(title || ''));
+                    if (((ty === 'härledning' || ty === 'harledning') && parent === 'formel') || arForklaring || arKuriosa) {
                         stack.push({ type: ty, close: '</div></details>' });
-                        const label = title
+                        let label = title
                             ? escapeHtml(title).replace(/\*([^*]+)\*/g, '<em>$1</em>')
-                            : I18N.t(arForklaring ? 'Förklaring' : 'Härledning');
+                            : I18N.t(arKuriosa ? 'Kuriosa' : arForklaring ? 'Förklaring' : 'Härledning');
+                        // Kuriosarubriken ("Magnetismens historia") får ordet
+                        // Kuriosa framför sig, så att det syns vad rutan är.
+                        if (arKuriosa && title && !/^\s*kuriosa\b/i.test(title)) label = I18N.t('Kuriosa') + ': ' + label;
                         let attr = '';
-                        if (arForklaring) {
+                        if (arForklaring || arKuriosa) {
                             // Ankare som för rutorna nedan, så att ?block= kan
                             // peka rakt på dropdownen (den fälls då ut).
                             rakn[ty] = (rakn[ty] || 0) + 1;
-                            attr = ' data-blocknr="forklaring-' + rakn[ty] + '"';
+                            attr = ' data-blocknr="' + (arKuriosa ? 'kuriosa-' : 'forklaring-') + rakn[ty] + '"';
                             if (title) {
                                 const slug = blockSlug(title);
                                 attr += ' data-block="' + slug + '"';
-                                const kort = slug.replace(/^(forklaring|explanation)-/, '');
+                                const kort = slug.replace(/^(forklaring|explanation|kuriosa)-/, '');
                                 if (kort && kort !== slug) attr += ' data-blockkort="' + kort + '"';
                             }
                         }
-                        out.push('<details class="formel-harledning' + (arForklaring ? ' lab-forklaring' : '') + '"' + attr + '>');
+                        out.push('<details class="formel-harledning' + (arForklaring || arKuriosa ? ' lab-forklaring' : '') +
+                                 (arKuriosa ? ' lab-kuriosa' : '') + '"' + attr + '>');
                         out.push('<summary>' + label + '<span class="fh-chevron"></span></summary>');
                         out.push('<div class="formel-harledning-body">');
                         out.push('');

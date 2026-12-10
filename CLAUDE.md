@@ -618,6 +618,15 @@ härledningsruta direkt före/efter en formelruta.
   får ankare (`data-block`) som andra rutor, och en `&block=`-länk som
   pekar på den fäller ut den. I presentationsläget är den ett steg och
   visas hopfälld, precis som härledningen i formelrutan.
+- **Kuriosa ligger alltid i en dropdown** (användarkrav 2026-12-10).
+  Rutor av kuriosakaraktär (ordets ursprung, historia, roliga
+  sidospår) tar annars för mycket plats i genomgången. Skriv dem som
+  `::: kuriosa "Rubrik"`: renderarna gör dem till samma hopfällbara
+  ruta som förklaringen (`details.lab-forklaring.lab-kuriosa`), med
+  etiketten "Kuriosa: Rubrik". En fristående `::: härledning` vars
+  rubrik börjar med "Kuriosa" fälls ihop på samma sätt. Ankarna
+  (`kuriosa-N`, rubrikens slug) fungerar som förut, och en
+  `&block=`-länk fäller ut rutan.
 
 ## ⚠️ KRITISK: En exempellösning i teorin ska ALLTID ha en pennlösning
 

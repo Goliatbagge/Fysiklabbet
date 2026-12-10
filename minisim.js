@@ -10250,6 +10250,7 @@
 
         // Test-handtag för skärmdumpsskript.
         k.card._steg = function (n, dt) { for (var i = 0; i < n; i++) step(dt || 0.02); render(); };
+        k.card._span = function () { return { px: px, py: py, pz: pz, ox: ox, oy: oy, oz: oz }; };
         k.card._mag = mag;
         k.card._vy = vy;
         k.card._satt = satt;
@@ -10375,7 +10376,26 @@
         // Sömn: en spik som legat still en stund slutar räknas på tills
         // något rör vid den. Utan det darrar högen av sig själv, eftersom
         // varje liten krock i Verlet-lösaren blir en liten fart.
-        function vack(s) { s.sov = false; s.vila = 0; }
+        function vack(s) { s.sov = false; s.vila = 0; s.ref = null; }
+        // Vilar spiken på något: botten, en vägg eller en spik som ligger
+        // under den (kontaktens normal pekar uppåt mot spiken)?
+        function harStod(s) {
+            var r, w, j, t;
+            for (w = 0; w < B.vagg.length; w++) {
+                var v = B.vagg[w];
+                r = narmast(s.ax, s.ay, s.bx, s.by, v[0], v[1], v[2], v[3]);
+                if (r[4] < RS + 3 + 1.2) return true;
+            }
+            if (Math.max(s.ay, s.by) > B.bank - RS - 1) return true;
+            for (j = 0; j < sp.length; j++) {
+                t = sp[j];
+                if (t === s || t.djup) continue;
+                if (Math.abs(s.ax - t.ax) > SL + 8 || Math.abs(s.ay - t.ay) > SL + 8) continue;
+                r = narmast(s.ax, s.ay, s.bx, s.by, t.ax, t.ay, t.bx, t.by);
+                if (r[4] < 2 * RS + 1.2 && r[3] < 0.3 * r[4]) return true;
+            }
+            return false;
+        }
         function friktion(s, f) {
             s.pax += (s.ax - s.pax) * f; s.pay += (s.ay - s.pay) * f;
             s.pbx += (s.bx - s.pbx) * f; s.pby += (s.by - s.pby) * f;
@@ -10575,10 +10595,27 @@
                 if (s.sov || s.djup) continue;
                 var rr = Math.max(Math.abs(s.ax - s.pax), Math.abs(s.ay - s.pay), Math.abs(s.bx - s.pbx), Math.abs(s.by - s.pby));
                 s.vila = rr < 0.25 ? s.vila + 1 : 0;
-                if (s.vila > 40 && !(aktiv && naraMag(s))) {
+                // En spik som bara gungar fram och tillbaka på samma ställe
+                // (inklämd mellan andra) räknas också som stilla: jämför
+                // läget med läget för 90 delsteg sedan.
+                var mx = (s.ax + s.bx) / 2, my = (s.ay + s.by) / 2, va = Math.atan2(s.by - s.ay, s.bx - s.ax);
+                if (!s.ref) s.ref = [mx, my, va, 0];
+                var gungar = false;
+                if (++s.ref[3] >= 90) {
+                    var dv = Math.abs(va - s.ref[2]); if (dv > Math.PI) dv = 2 * Math.PI - dv;
+                    gungar = Math.hypot(mx - s.ref[0], my - s.ref[1]) < 1 && dv < 0.04;
+                    s.ref = [mx, my, va, 0];
+                }
+                if ((s.vila > 40 || gungar) && !(aktiv && naraMag(s))) {
                     s.sov = true;
                     s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by;
                 }
+            }
+            // En sovande spik som har förlorat sitt stöd (spiken under den
+            // lyftes med kedjan) vaknar och faller, i stället för att sväva.
+            for (i = 0; i < sp.length; i++) {
+                s = sp[i];
+                if (s.sov && !harStod(s)) vack(s);
             }
             // magneten som tagits bort glider upp och tonar ut
             if (!mag.med && mag.alfa > 0) {
@@ -10822,7 +10859,8 @@
                 mag.alfa = 1;
             } else {
                 leder = [];
-                for (var i = 0; i < sp.length; i++) { sp[i].djup = 0; sp[i].ledEnde = -1; }
+                // alla spikar väcks: de som låg på kedjan får falla med den
+                for (var i = 0; i < sp.length; i++) { sp[i].djup = 0; sp[i].ledEnde = -1; vack(sp[i]); }
                 drag = null;
             }
             kick();

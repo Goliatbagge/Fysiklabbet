@@ -19,7 +19,7 @@
  *           Tillgängliga typer: tomtebloss, centrifug, cirkularrorelse,
  *           eulersdisk, fjaderpendel, skiftnyckel, valtning, gaffelbalans,
  *           gaffelbalans3d, dubbelkon, linjal, fodelsedag, talmangder,
- *           magnetpoler, magnetdelning, kompassplatta, ledarfalt, oscilloskop, hogerhand3d, koniskpendel, kastvektorer,
+ *           magnetpoler, magnetdelning, kompassplatta, jarnfilscylinder, spikkedja, ledarfalt, oscilloskop, hogerhand3d, koniskpendel, kastvektorer,
  *           snettkast, skjutochslapp, kanonvagn, galton, kalkylblad,
  *           kopplade-fjadrar, lodlinje, hjulprojektion, svangningsgrafer,
  *           periodtid (fy2-2.4: m, k och A mot periodtiden),
@@ -105,6 +105,19 @@
  * Demonstrationen "Magnetfält" i fy2-3.1: en stavmagnet att dra och vrida
  * på en platta med små kompasser, vars röda nordändar ställer in sig i
  * fältets riktning. Kryssrutor för fältlinjer och för kompassnålarna.
+ *
+ * ── typ: jarnfilscylinder ───────────────────────────────────────────────
+ * Demonstrationen "Magnetfält" i fy2-3.1, i tre dimensioner: en cylinder
+ * med trögflytande vätska och järnfilspån, med ett rör längs axeln där
+ * stavmagneten skjuts in. Skaka cylindern, stick in magneten och dra den
+ * längs röret; spånen vrids in längs fältet och samlas i tofsar vid polerna.
+ * Dra i bilden för att vrida cylindern. Kryssruta för fältlinjer.
+ *
+ * ── typ: spikkedja ──────────────────────────────────────────────────────
+ * Demonstrationen "En kedja av järnspikar" i fy2-3.1: en bägare med
+ * järnspikar. Dra ned stavmagneten bland spikarna och lyft den, så hänger
+ * en kedja under den; varje spik blir en magnet. Ta bort magneten, så
+ * faller kedjan isär. Kryssruta som visar polerna i spikarna.
  *
  * ── typ: magnetpoler / magnetdelning ────────────────────────────────────
  * Stavmagneterna ur fy2-3.1 (Magnetism och magnetfält). magnetpoler: två
@@ -9553,6 +9566,1242 @@
         card._satt = function (x, y, a) { mag.x = x; mag.y = y; mag.a = a; mag.aMal = a; linjer = null; stallNalar(); render(); };
 
         reset();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  Gemensam ram för järnfilscylindern och spikkedjan (fy2-3.1)
+    // ══════════════════════════════════════════════════════════════════════
+    // Bygger kortet (ljust laboranstema), ritytan, fullskärmsknappen och
+    // kontrollraden, och kopplar in fullskärm, storleksbyte och synlighet.
+    // opts.storlek(cssW) → [W, H] väljer ritytans logiska mått.
+    function msLjusKort(node, cfg, aria, opts) {
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label', aria);
+        canvas.style.touchAction = 'none';
+        scene.appendChild(canvas);
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        card.appendChild(controls);
+        node.appendChild(card);
+
+        var k = {
+            card: card, canvas: canvas, controls: controls,
+            ctx: canvas.getContext('2d'), W: 560, H: 360,
+            onResize: null, onVisible: null
+        };
+        k.mkBtn = function (text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        };
+        k.mkCheck = function (text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        };
+        k.mkInfo = function (text) {
+            var s = document.createElement('span');
+            s.className = 'minisim-info ms-brod';
+            s.textContent = text;
+            controls.appendChild(s);
+            return s;
+        };
+        k.valjStorlek = function () {
+            var cssW = canvas.clientWidth || 560;
+            var m = opts.storlek(cssW);
+            var byt = m[0] !== k.W || m[1] !== k.H;
+            k.W = m[0]; k.H = m[1];
+            canvas.style.aspectRatio = k.W + ' / ' + k.H;
+            return byt;
+        };
+        k.resize = function () {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var cssW = canvas.clientWidth || k.W;
+            var scale = cssW / k.W * dpr;
+            var bw = Math.round(k.W * scale), bh = Math.round(k.H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            k.ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        };
+        k.pos = function (e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * k.W / r.width, y: (e.clientY - r.top) * k.H / r.height };
+        };
+        k.bakgrund = function () {
+            var ctx = k.ctx, W = k.W, H = k.H;
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#f7f2e8');
+            g.addColorStop(1, '#ece3d2');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = 'rgba(96,130,175,0.20)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            for (var x = 20; x < W; x += 20) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, H); }
+            for (var y = 20; y < H; y += 20) { ctx.moveTo(0, y + 0.5); ctx.lineTo(W, y + 0.5); }
+            ctx.stroke();
+        };
+        function isFs() {
+            return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+        }
+        fsBtn.addEventListener('click', function () {
+            if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+            else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        });
+        function andrad() {
+            var byt = k.valjStorlek();
+            k.resize();
+            if (k.onResize) k.onResize(byt);
+        }
+        function onFsChange() {
+            var fs = isFs();
+            fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+            fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+            andrad();
+        }
+        document.addEventListener('fullscreenchange', onFsChange);
+        document.addEventListener('webkitfullscreenchange', onFsChange);
+        window.addEventListener('resize', andrad);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (k.onResize) k.onResize(false); });
+        k.visible = true;
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                k.visible = entries[0].isIntersecting;
+                if (k.visible && k.onVisible) k.onVisible();
+            }, { threshold: 0.05 });
+            io.observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { if (!document.hidden && k.onVisible) k.onVisible(); });
+        k.valjStorlek();
+        k.resize();
+        return k;
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  Järnfilscylinder (fy2-3.1): magnetfältet i tre dimensioner
+    // ══════════════════════════════════════════════════════════════════════
+    // En genomskinlig cylinder fylld med trögflytande vätska och järnfilspån
+    // ligger på två gavlar. Längs axeln går ett rör där en stavmagnet kan
+    // skjutas in. Spånen sjunker långsamt i vätskan; skakar man cylindern
+    // sprids de. Med magneten inne vrider sig varje spån längs fältet och
+    // dras långsamt mot polerna, där de samlas i tofsar.
+    //
+    // Modell (mm): magneten är två motsatta poler på axeln (mjukad
+    // 1/r²-lag). Ett spån är en inducerad magnet, så det dras mot starkare
+    // fält med en kraft ∝ ∇(B²). I den trögflytande vätskan är farten
+    // proportionell mot kraften (plus en konstant sjunkfart). Varje spån
+    // fastnar när fältet passerar ett eget tröskelvärde, så att spånen
+    // bildar luddiga skal runt polerna som i ett riktigt försök. Vyn är en
+    // ortografisk projektion som vrids med pekaren.
+    function buildJarnfilscylinder(node, cfg) {
+        var k = msLjusKort(node, cfg,
+            'En genomskinlig cylinder med vätska och järnfilspån ligger på ett bord. ' +
+            'Genom cylinderns mitt går ett rör där en stavmagnet med röd nordända ' +
+            'och vit sydända kan skjutas in. När magneten är inne ställer spånen in ' +
+            'sig längs magnetfältet och samlas i tofsar kring magnetens poler.',
+            { storlek: function (w) { return w < 460 ? [340, 300] : [560, 360]; } });
+        var ctx = k.ctx;
+        var INK = '#1f2530', COL_N = '#c0392b', COL_LINJE = 'rgba(46,94,170,0.8)';
+        var L = 180, R = 52, RT = 12.5;            // cylinderns längd och radie, rörets ytterradie
+        var XT0 = -L / 2 - 16;                     // rörets öppna ände (utanför vänstra gaveln)
+        var ML = 100, MB = 13, PIN = 9;            // magnetens längd, tvärmått, polernas läge
+        var XM_MIN = XT0 + ML / 2 - 30, XM_MAX = L / 2 - ML / 2 - 3;
+        var XC = -18;                               // vyns mitt i x-led
+        var GY = -R - 14;                           // bordets höjd
+        var NF = 2200;
+        var SINK = 3.2, KDRIFT = 3e8, VMAX = 40;
+
+        var shakeBtn = k.mkBtn('Skaka cylindern');
+        var magBtn = k.mkBtn('Stick in magneten');
+        var vandBtn = k.mkBtn('Vänd magneten');
+        var omBtn = k.mkBtn('Börja om');
+        var linjerChk = k.mkCheck('Visa fältlinjer', false);
+        var info = k.mkInfo('Skaka cylindern och stick sedan in magneten. Dra magneten längs röret, och dra i bilden för att vrida cylindern.');
+
+        // ── Tillstånd ─────────────────────────────────────────────────────
+        var px = new Float32Array(NF), py = new Float32Array(NF), pz = new Float32Array(NF);
+        var ox = new Float32Array(NF), oy = new Float32Array(NF), oz = new Float32Array(NF);
+        var thr = new Float32Array(NF), lay = new Float32Array(NF);
+        var vy = { yaw: -0.38, pitch: 0.36 };
+        var mag = { inne: false, x: XM_MIN - 120, mal: XM_MIN - 120, dir: 1, m: 0 };
+        var S = 2, OY = 0;
+        var shakeT = 0, drag = null, linjer = null;
+        var rafId = 0, lastTs = 0, stilla = 0;
+
+        function skala() {
+            S = (k.W - 50) / 262;
+            OY = k.W < 460 ? 6 : 10;
+        }
+        skala();
+
+        function nollaSpan(i) {
+            var s = Math.random();
+            var d = 14 + 34 * Math.pow(s, 1.4);
+            thr[i] = 1 / Math.pow(d * d + 9, 2);
+            lay[i] = Math.random();
+            var u = Math.random() * 2 - 1, f = Math.random() * Math.PI * 2, q = Math.sqrt(1 - u * u);
+            ox[i] = q * Math.cos(f); oy[i] = u; oz[i] = q * Math.sin(f);
+        }
+        function botten() {
+            for (var i = 0; i < NF; i++) {
+                nollaSpan(i);
+                var g = (Math.random() + Math.random() + Math.random() - 1.5) * 0.45;
+                var r = R - 0.6 - lay[i] * 4;
+                px[i] = -L / 2 + 1 + Math.random() * (L - 2);
+                py[i] = -Math.cos(g) * r;
+                pz[i] = Math.sin(g) * r;
+                // liggande spån: riktningen läggs längs botten
+                oy[i] *= 0.2;
+                var n = Math.hypot(ox[i], oy[i], oz[i]); ox[i] /= n; oy[i] /= n; oz[i] /= n;
+            }
+        }
+        function skaka() {
+            for (var i = 0; i < NF; i++) {
+                nollaSpan(i);
+                var r1 = RT + 1.5, r2 = R - 1.5;
+                var r = Math.sqrt(r1 * r1 + Math.random() * (r2 * r2 - r1 * r1));
+                var f = Math.random() * Math.PI * 2;
+                px[i] = -L / 2 + 1 + Math.random() * (L - 2);
+                py[i] = r * Math.cos(f); pz[i] = r * Math.sin(f);
+            }
+            shakeT = 0.6;
+            stilla = 0;
+            kick();
+        }
+
+        // ── Fältet ────────────────────────────────────────────────────────
+        function poler() {
+            var d = ML / 2 - PIN;
+            return [mag.x + mag.dir * d, mag.x - mag.dir * d];  // [nordända, sydända]
+        }
+        var BX = 0, BY = 0, BZ = 0;
+        function falt(x, y, z, P) {
+            var dx = x - P[0], r2 = dx * dx + y * y + z * z + 9, r3 = r2 * Math.sqrt(r2);
+            BX = dx / r3; BY = y / r3; BZ = z / r3;
+            dx = x - P[1]; r2 = dx * dx + y * y + z * z + 9; r3 = r2 * Math.sqrt(r2);
+            BX -= dx / r3; BY -= y / r3; BZ -= z / r3;
+            BX *= mag.m; BY *= mag.m; BZ *= mag.m;
+        }
+        function b2(x, y, z, P) { falt(x, y, z, P); return BX * BX + BY * BY + BZ * BZ; }
+
+        // ── Projektion ────────────────────────────────────────────────────
+        var cyw, syw, cpi, spi;
+        function vinklar() {
+            cyw = Math.cos(vy.yaw); syw = Math.sin(vy.yaw);
+            cpi = Math.cos(vy.pitch); spi = Math.sin(vy.pitch);
+        }
+        var SX = 0, SY = 0, SZ = 0;
+        function proj(x, y, z) {
+            x -= XC;
+            var x1 = x * cyw - z * syw, z1 = x * syw + z * cyw;
+            var y2 = y * cpi - z1 * spi;
+            SZ = y * spi + z1 * cpi;
+            var sk = shakeT > 0 ? Math.sin(shakeT * 60) * shakeT * 8 : 0;
+            SX = k.W / 2 + S * x1 + sk;
+            SY = k.H / 2 + OY - S * y2;
+        }
+        function djupNormal(nx, ny, nz) {
+            var z1 = nx * syw + nz * cyw;
+            return ny * spi + z1 * cpi;
+        }
+        function hull(pts) {
+            pts.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+            function cross(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+            var lo = [], up = [], i;
+            for (i = 0; i < pts.length; i++) {
+                while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], pts[i]) <= 0) lo.pop();
+                lo.push(pts[i]);
+            }
+            for (i = pts.length - 1; i >= 0; i--) {
+                while (up.length >= 2 && cross(up[up.length - 2], up[up.length - 1], pts[i]) <= 0) up.pop();
+                up.push(pts[i]);
+            }
+            up.pop(); lo.pop();
+            return lo.concat(up);
+        }
+        function cirkel(x, r, n) {
+            var ut = [];
+            for (var i = 0; i < n; i++) {
+                var a = i / n * Math.PI * 2;
+                proj(x, r * Math.cos(a), r * Math.sin(a));
+                ut.push([SX, SY]);
+            }
+            return ut;
+        }
+        function vag(pts, sluten) {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+            if (sluten) ctx.closePath();
+        }
+        // En låda (x0..x1, y0..y1, z0..z1): synliga sidor fylls med färg
+        // (funktion av sidans normal), kanterna ritas med stroke.
+        function lada(x0, x1, y0, y1, z0, z1, farg, kant, kantBredd, hoppa) {
+            var sidor = [
+                { n: [1, 0, 0], c: [[x1, y0, z0], [x1, y1, z0], [x1, y1, z1], [x1, y0, z1]] },
+                { n: [-1, 0, 0], c: [[x0, y0, z0], [x0, y1, z0], [x0, y1, z1], [x0, y0, z1]] },
+                { n: [0, 1, 0], c: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]] },
+                { n: [0, -1, 0], c: [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]] },
+                { n: [0, 0, 1], c: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] },
+                { n: [0, 0, -1], c: [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]] }
+            ];
+            for (var s = 0; s < 6; s++) {
+                if (hoppa && hoppa(sidor[s].n)) continue;
+                if (djupNormal(sidor[s].n[0], sidor[s].n[1], sidor[s].n[2]) <= 0.001) continue;
+                var p = sidor[s].c.map(function (c) { proj(c[0], c[1], c[2]); return [SX, SY]; });
+                vag(p, true);
+                ctx.fillStyle = farg(sidor[s].n);
+                ctx.fill();
+                if (kant) { ctx.strokeStyle = kant; ctx.lineWidth = kantBredd || 1; ctx.lineJoin = 'round'; ctx.stroke(); }
+            }
+        }
+
+        // ── Fältlinjer (spåras i 3D, ritas inne i vätskan) ───────────────
+        function beraknaLinjer() {
+            linjer = [];
+            if (!mag.inne || mag.m < 0.99) return;
+            var P = poler();
+            function inne(x, y, z) {
+                var r = Math.hypot(y, z);
+                return Math.abs(x) < L / 2 && r < R && r > RT;
+            }
+            function spara(x, y, z, riktn) {
+                var pts = [], ute = false;
+                for (var st = 0; st < 900; st++) {
+                    falt(x, y, z, P);
+                    var l = Math.hypot(BX, BY, BZ);
+                    if (!l) break;
+                    var mx = x + riktn * BX / l * 0.9, my = y + riktn * BY / l * 0.9, mz = z + riktn * BZ / l * 0.9;
+                    falt(mx, my, mz, P);
+                    l = Math.hypot(BX, BY, BZ);
+                    x += riktn * BX / l * 1.8; y += riktn * BY / l * 1.8; z += riktn * BZ / l * 1.8;
+                    if (!inne(x, y, z)) { ute = Math.hypot(y, z) >= R || Math.abs(x) >= L / 2; break; }
+                    pts.push([x, y, z]);
+                }
+                return { pts: pts, ute: ute };
+            }
+            var polv = [28, 52, 76, 104, 132];
+            for (var a = 0; a < 4; a++) {
+                var fi = a * Math.PI / 2 + Math.PI / 4;
+                for (var t = 0; t < polv.length; t++) {
+                    var th = polv[t] * Math.PI / 180;
+                    var ux = Math.cos(th) * mag.dir, ur = Math.sin(th);
+                    var rs = (RT + 1) / Math.max(0.35, ur);
+                    var r = spara(P[0] + ux * rs, ur * rs * Math.cos(fi), ur * rs * Math.sin(fi), 1);
+                    if (r.pts.length > 3) linjer.push(r.pts);
+                    if (r.ute) {
+                        var r2 = spara(P[1] - ux * rs, ur * rs * Math.cos(fi), ur * rs * Math.sin(fi), -1);
+                        if (r2.ute && r2.pts.length > 3) linjer.push(r2.pts.reverse());
+                    }
+                }
+            }
+        }
+
+        // ── Rendering ─────────────────────────────────────────────────────
+        function ritaGavel(x0, x1) {
+            lada(x0, x1, GY, R + 12, -(R + 12), R + 12,
+                function (n) { return n[0] ? 'rgba(214,231,238,0.30)' : 'rgba(190,214,224,0.42)'; },
+                'rgba(70,104,124,0.55)', 1.1);
+        }
+        function ritaMagnet() {
+            if (mag.m <= 0.01 && !mag.inne) return;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, mag.m * 1.2));
+            var x0 = mag.x - ML / 2, x1 = mag.x + ML / 2, h = MB / 2;
+            var nx0 = mag.dir > 0 ? mag.x : x0, nx1 = mag.dir > 0 ? x1 : mag.x;
+            var sx0 = mag.dir > 0 ? x0 : mag.x, sx1 = mag.dir > 0 ? mag.x : x1;
+            function ton(bas) {
+                return function (n) {
+                    var lj = 0.78 + 0.22 * n[1] + 0.08 * n[2];
+                    return 'rgb(' + bas.map(function (c) { return Math.round(Math.min(255, c * lj)); }).join(',') + ')';
+                };
+            }
+            var mitt = function (n) { return n[0] !== 0; };
+            // den del som ligger längst bort ritas först
+            var forst = djupNormal(1, 0, 0) > 0 ? 'S' : 'N';
+            if (mag.dir < 0) forst = forst === 'S' ? 'N' : 'S';
+            var delar = { N: [nx0, nx1, [214, 58, 44]], S: [sx0, sx1, [246, 243, 236]] };
+            [forst, forst === 'S' ? 'N' : 'S'].forEach(function (d) {
+                var p = delar[d];
+                lada(p[0], p[1], -h, h, -h, h, ton(p[2]), INK, 1.1, function (n) {
+                    if (!n[0]) return false;
+                    // sidan där halvorna möts ritas inte
+                    var x = n[0] > 0 ? p[1] : p[0];
+                    return Math.abs(x - mag.x) < 0.01;
+                });
+            });
+            // bokstäverna på magnetens ovansida
+            ctx.font = '600 ' + Math.round(6.5 * S) + 'px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            [['N', (nx0 + nx1) / 2], ['S', (sx0 + sx1) / 2]].forEach(function (b) {
+                proj(b[1], h, 0);
+                if (b[0] === 'N') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText('N', SX, SY + 1);
+                } else {
+                    ctx.lineWidth = 2.6;
+                    ctx.strokeStyle = INK;
+                    ctx.lineJoin = 'round';
+                    ctx.strokeText('S', SX, SY + 1);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillText('S', SX, SY + 1);
+                }
+            });
+            ctx.restore();
+        }
+        function ritaRor(fyll) {
+            var pts = cirkel(XT0, RT, 40).concat(cirkel(L / 2, RT, 40));
+            vag(hull(pts), true);
+            if (fyll) {
+                ctx.fillStyle = 'rgba(236,244,247,0.30)';
+                ctx.fill();
+                return;
+            }
+            ctx.strokeStyle = 'rgba(70,104,124,0.55)';
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+            vag(cirkel(XT0, RT, 40), true);
+            ctx.stroke();
+            vag(cirkel(XT0, RT - 1.6, 40), true);
+            ctx.strokeStyle = 'rgba(70,104,124,0.35)';
+            ctx.stroke();
+        }
+        function ritaSpan(fram) {
+            var h = 1.7;
+            var P = poler();
+            ctx.beginPath();
+            for (var i = 0; i < NF; i++) {
+                proj(px[i], 0, 0);
+                var az = SZ;
+                proj(px[i], py[i], pz[i]);
+                if ((SZ > az) !== fram) continue;
+                proj(px[i] - ox[i] * h, py[i] - oy[i] * h, pz[i] - oz[i] * h);
+                ctx.moveTo(SX, SY);
+                proj(px[i] + ox[i] * h, py[i] + oy[i] * h, pz[i] + oz[i] * h);
+                ctx.lineTo(SX, SY);
+            }
+            ctx.strokeStyle = fram ? 'rgba(34,36,42,0.85)' : 'rgba(52,56,64,0.5)';
+            ctx.lineWidth = Math.max(0.9, S * 0.5);
+            ctx.lineCap = 'round';
+            ctx.stroke();
+        }
+        function ritaLinjer() {
+            if (!linjerChk.checked || !mag.inne) return;
+            if (!linjer) beraknaLinjer();
+            ctx.strokeStyle = COL_LINJE;
+            ctx.fillStyle = COL_LINJE;
+            ctx.lineWidth = 1.3;
+            ctx.lineCap = 'round';
+            for (var j = 0; j < linjer.length; j++) {
+                var p = linjer[j].map(function (q) { proj(q[0], q[1], q[2]); return [SX, SY]; });
+                vag(p, false);
+                ctx.stroke();
+                var m = Math.floor(p.length / 2);
+                if (m > 0 && m < p.length - 1) {
+                    var dx = p[m + 1][0] - p[m - 1][0], dy = p[m + 1][1] - p[m - 1][1], l = Math.hypot(dx, dy);
+                    if (l) {
+                        var ux = dx / l, uy = dy / l, x = p[m][0], y = p[m][1];
+                        ctx.beginPath();
+                        ctx.moveTo(x + ux * 5, y + uy * 5);
+                        ctx.lineTo(x - ux * 4 - uy * 3.6, y - uy * 4 + ux * 3.6);
+                        ctx.lineTo(x - ux * 4 + uy * 3.6, y - uy * 4 - ux * 3.6);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                }
+            }
+        }
+        function render() {
+            vinklar();
+            k.bakgrund();
+            // skugga på bordet
+            var sk = [];
+            [[-L / 2 - 14, -R - 18], [L / 2 + 14, -R - 18], [L / 2 + 14, R + 18], [-L / 2 - 14, R + 18]].forEach(function (c) {
+                proj(c[0], GY, c[1]); sk.push([SX, SY]);
+            });
+            vag(sk, true);
+            ctx.fillStyle = 'rgba(31,37,48,0.07)';
+            ctx.fill();
+            // gavlarna: den bortre först
+            var gv = [[-L / 2 - 10, -L / 2], [L / 2, L / 2 + 10]];
+            if (djupNormal(1, 0, 0) > 0) gv.reverse();
+            ritaGavel(gv[0][0], gv[0][1]);
+            // vätskan i cylindern
+            var yta = hull(cirkel(-L / 2, R, 56).concat(cirkel(L / 2, R, 56)));
+            vag(yta, true);
+            ctx.fillStyle = 'rgba(214,232,236,0.38)';
+            ctx.fill();
+            ritaSpan(false);
+            ritaMagnet();
+            ritaRor(true);
+            ritaRor(false);
+            ritaSpan(true);
+            ritaLinjer();
+            // glasets kontur och ändar
+            vag(yta, true);
+            ctx.strokeStyle = 'rgba(70,104,124,0.6)';
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = 'rgba(70,104,124,0.4)';
+            vag(cirkel(-L / 2, R, 56), true); ctx.stroke();
+            vag(cirkel(L / 2, R, 56), true); ctx.stroke();
+            // reflex i glaset
+            ctx.beginPath();
+            proj(-L / 2 + 8, R * 0.82, R * 0.55); ctx.moveTo(SX, SY);
+            proj(L / 2 - 8, R * 0.82, R * 0.55); ctx.lineTo(SX, SY);
+            ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ritaGavel(gv[1][0], gv[1][1]);
+        }
+
+        // ── Rörelse ───────────────────────────────────────────────────────
+        function step(dt) {
+            var rorelse = 0;
+            if (shakeT > 0) { shakeT = Math.max(0, shakeT - dt); rorelse = 1; }
+            // magneten glider mot sitt mål och tonar in eller ut
+            var dm = mag.mal - mag.x;
+            if (Math.abs(dm) > 0.05) { mag.x += dm * Math.min(1, dt * (drag && drag.typ === 'magnet' ? 30 : 5)); linjer = null; rorelse = 1; }
+            else mag.x = mag.mal;
+            var mMal = mag.inne ? 1 : 0;
+            if (!mag.inne && mag.x > XM_MIN - 40) mMal = Math.max(0, Math.min(1, (mag.x - (XM_MIN - 120)) / 80));
+            if (Math.abs(mMal - mag.m) > 0.001) { mag.m += (mMal - mag.m) * Math.min(1, dt * 6); rorelse = 1; linjer = null; }
+            else mag.m = mMal;
+            var P = poler(), hd = 0.5, maxd = 0;
+            for (var i = 0; i < NF; i++) {
+                var x = px[i], y = py[i], z = pz[i];
+                var vx = 0, vyy = -SINK, vz = 0;
+                var B2 = mag.m > 0.001 ? b2(x, y, z, P) : 0;
+                if (B2 > 0) {
+                    var bx = BX, by = BY, bz = BZ;
+                    if (B2 >= thr[i]) {
+                        vyy = 0;          // spånet sitter fast i tofsen
+                    } else {
+                        var gx = (b2(x + hd, y, z, P) - b2(x - hd, y, z, P)) / (2 * hd);
+                        var gy = (b2(x, y + hd, z, P) - b2(x, y - hd, z, P)) / (2 * hd);
+                        var gz = (b2(x, y, z + hd, P) - b2(x, y, z - hd, P)) / (2 * hd);
+                        vx = KDRIFT * gx; vyy += KDRIFT * gy; vz = KDRIFT * gz;
+                        var v = Math.hypot(vx, vyy, vz);
+                        if (v > VMAX) { vx *= VMAX / v; vyy *= VMAX / v; vz *= VMAX / v; }
+                    }
+                    // spånet vrids in längs fältet (åt det håll som är närmast)
+                    var bl = Math.sqrt(B2), tx = bx / bl, ty = by / bl, tz = bz / bl;
+                    if (tx * ox[i] + ty * oy[i] + tz * oz[i] < 0) { tx = -tx; ty = -ty; tz = -tz; }
+                    var a = Math.min(1, bl * 1500) * Math.min(1, dt * 9);
+                    var nx = ox[i] + (tx - ox[i]) * a, ny = oy[i] + (ty - oy[i]) * a, nz = oz[i] + (tz - oz[i]) * a;
+                    var nl = Math.hypot(nx, ny, nz) || 1;
+                    var dO = Math.abs(nx / nl - ox[i]) + Math.abs(ny / nl - oy[i]) + Math.abs(nz / nl - oz[i]);
+                    if (dO > maxd) maxd = dO;
+                    ox[i] = nx / nl; oy[i] = ny / nl; oz[i] = nz / nl;
+                }
+                x += vx * dt; y += vyy * dt; z += vz * dt;
+                // väggarna: rörets yta, cylinderns mantel och gavlarna
+                var r = Math.hypot(y, z), rin = RT + 0.6 + lay[i] * 0.8, rut = R - 0.6 - lay[i] * 4;
+                if (r < rin) {
+                    if (r < 1e-6) { y = rin; z = 0; }
+                    else { y *= rin / r; z *= rin / r; }
+                    // ligger spånet ovanpå röret glider det sakta av
+                    if (y > 0) z += (z >= 0 ? 1 : -1) * dt * 0.8;
+                } else if (r > rut) { y *= rut / r; z *= rut / r; }
+                if (x < -L / 2 + 0.8) x = -L / 2 + 0.8;
+                if (x > L / 2 - 0.8) x = L / 2 - 0.8;
+                var d = Math.abs(x - px[i]) + Math.abs(y - py[i]) + Math.abs(z - pz[i]);
+                if (d > maxd) maxd = d;
+                px[i] = x; py[i] = y; pz[i] = z;
+            }
+            return rorelse || maxd > 0.004;
+        }
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.04);
+            var ror = step(dt);
+            render();
+            stilla = ror || drag ? 0 : stilla + 1;
+            if (stilla < 20 && k.visible && !document.hidden) rafId = requestAnimationFrame(frame);
+            else lastTs = 0;
+        }
+        function kick() {
+            stilla = 0;
+            if (rafId) return;
+            lastTs = 0;
+            rafId = requestAnimationFrame(frame);
+        }
+        k.onVisible = kick;
+        k.onResize = function () { skala(); render(); };
+
+        // ── Pekare: dra magneten längs röret, dra i bilden för att vrida ──
+        function traffarMagnet(p) {
+            if (!mag.inne) return false;
+            vinklar();
+            var pts = [];
+            [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sy) { [-1, 1].forEach(function (sz) {
+                proj(mag.x + sx * ML / 2, sy * (MB / 2 + 3), sz * (MB / 2 + 3)); pts.push([SX, SY]);
+            }); }); });
+            var hl = hull(pts), in_ = false;
+            for (var i = 0, j = hl.length - 1; i < hl.length; j = i++) {
+                if (((hl[i][1] > p.y) !== (hl[j][1] > p.y)) &&
+                    p.x < (hl[j][0] - hl[i][0]) * (p.y - hl[i][1]) / (hl[j][1] - hl[i][1]) + hl[i][0]) in_ = !in_;
+            }
+            return in_;
+        }
+        k.canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = k.pos(e);
+            if (traffarMagnet(p)) {
+                vinklar();
+                proj(0, 0, 0); var x0 = SX, y0 = SY;
+                proj(1, 0, 0);
+                var ax = SX - x0, ay = SY - y0;
+                drag = { typ: 'magnet', ax: ax, ay: ay, a2: ax * ax + ay * ay, sx: p.x, sy: p.y, m0: mag.mal, ptr: e.pointerId };
+            } else {
+                drag = { typ: 'vy', sx: p.x, sy: p.y, yaw: vy.yaw, pitch: vy.pitch, ptr: e.pointerId };
+            }
+            e.preventDefault();
+            k.canvas.style.cursor = 'grabbing';
+            try { k.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            kick();
+        });
+        k.canvas.addEventListener('pointermove', function (e) {
+            var p = k.pos(e);
+            if (!drag) { k.canvas.style.cursor = traffarMagnet(p) ? 'grab' : 'move'; return; }
+            if (e.pointerId !== drag.ptr) return;
+            var dx = p.x - drag.sx, dy = p.y - drag.sy;
+            if (drag.typ === 'magnet') {
+                if (drag.a2 > 0.01) {
+                    mag.mal = Math.max(XM_MIN, Math.min(XM_MAX, drag.m0 + (dx * drag.ax + dy * drag.ay) / drag.a2));
+                }
+            } else {
+                vy.yaw = Math.max(-1.05, Math.min(1.05, drag.yaw + dx * 0.008));
+                vy.pitch = Math.max(0.02, Math.min(1.0, drag.pitch + dy * 0.008));
+            }
+            kick();
+        });
+        function slut(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            k.canvas.style.cursor = 'default';
+            kick();
+        }
+        k.canvas.addEventListener('pointerup', slut);
+        k.canvas.addEventListener('pointercancel', slut);
+
+        // ── Knappar ───────────────────────────────────────────────────────
+        function satt(inne) {
+            mag.inne = inne;
+            magBtn.textContent = inne ? 'Ta ut magneten' : 'Stick in magneten';
+            vandBtn.disabled = !inne;
+            if (inne) { if (mag.x < XM_MIN - 60) mag.x = XM_MIN - 60; mag.mal = 0; }
+            else mag.mal = XM_MIN - 120;
+            linjer = null;
+            kick();
+        }
+        shakeBtn.addEventListener('click', skaka);
+        magBtn.addEventListener('click', function () { satt(!mag.inne); });
+        vandBtn.addEventListener('click', function () { mag.dir = -mag.dir; linjer = null; kick(); });
+        omBtn.addEventListener('click', function () {
+            vy.yaw = -0.38; vy.pitch = 0.36;
+            mag.dir = 1; mag.x = XM_MIN - 120; mag.m = 0;
+            satt(false);
+            botten();
+            render();
+        });
+        linjerChk.addEventListener('change', function () { linjer = null; kick(); render(); });
+
+        // Test-handtag för skärmdumpsskript.
+        k.card._steg = function (n, dt) { for (var i = 0; i < n; i++) step(dt || 0.02); render(); };
+        k.card._mag = mag;
+        k.card._vy = vy;
+        k.card._satt = satt;
+        k.card._skaka = skaka;
+
+        botten();
+        satt(false);
+        render();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  Spikkedja (fy2-3.1): järnspikar blir magneter i magnetens fält
+    // ══════════════════════════════════════════════════════════════════════
+    // En bägare full med järnspikar står på labbänken. Dra ned stavmagneten
+    // (nordändan nedåt) bland spikarna och lyft den: spikarna som rör polen
+    // blir själva magneter och håller i sin tur nästa spik, så att en kedja
+    // hänger under magneten. Tas magneten bort upphör spikarna att vara
+    // magneter, och kedjan faller isär ned i bägaren.
+    //
+    // Modell (px): varje spik är två punkter med fast avstånd (Verlet),
+    // som kapslar med kollisioner mot varandra, bägaren och magneten. En
+    // magnetiserad spik (i kedjan) drar till sig fria spikändar på nära
+    // håll, och vid kontakt binds ändarna ihop med en led som bara kan
+    // sträckas till kontaktavståndet. Varje led längre ned i kedjan är
+    // svagare (magnetiseringen avtar), så kedjan blir högst sju spikar lång.
+    function buildSpikkedja(node, cfg) {
+        var k = msLjusKort(node, cfg,
+            'En glasbägare full med järnspikar står på en labbänk. Ovanför hänger en ' +
+            'stavmagnet med den röda nordändan nedåt. Doppas magneten bland spikarna ' +
+            'och lyfts upp hänger en kedja av spikar under den, eftersom varje spik ' +
+            'blir en magnet. Tas magneten bort faller spikarna isär ned i bägaren.',
+            { storlek: function (w) { return w < 460 ? [340, 430] : [560, 430]; } });
+        var ctx = k.ctx;
+        var INK = '#1f2530', COL_N = '#c0392b';
+        var N = 48, SL = 40, RS = 2.4, RK = 5.6;    // antal spikar, längd, kapselradie, kontaktavstånd
+        var G = 1500, MW = 22, MLEN = 130;            // tyngd (px/s²), magnetens bredd och längd
+        var MAXDJUP = 6, KAP_MAG = 3, KAP_SPIK = 1;
+
+        var magBtn = k.mkBtn('Ta bort magneten');
+        var omBtn = k.mkBtn('Börja om');
+        var polChk = k.mkCheck('Visa polerna i spikarna', false);
+        var info = k.mkInfo('Dra ned magneten bland spikarna och lyft den igen. Ta sedan bort magneten.');
+
+        // ── Geometri ──────────────────────────────────────────────────────
+        var B = {};
+        function geometri() {
+            var W = k.W, H = k.H;
+            B.bank = H - 34;
+            B.bot = B.bank - 10;            // insidans botten
+            B.top = B.bank - 172;           // bägarens kant
+            B.bw = W < 460 ? 140 : 150;     // invändig bredd
+            B.x0 = W / 2 - B.bw / 2 + (W < 460 ? 0 : 40);
+            B.x1 = B.x0 + B.bw;
+            B.vagg = [
+                [B.x0 - 3, B.top - 6, B.x0 - 3, B.bot + 3],
+                [B.x1 + 3, B.top - 6, B.x1 + 3, B.bot + 3],
+                [B.x0 - 3, B.bot + 3, B.x1 + 3, B.bot + 3]
+            ];
+        }
+        geometri();
+
+        // ── Tillstånd ─────────────────────────────────────────────────────
+        var sp = [];          // spikar: {ax,ay,bx,by, pax,pay,pbx,pby (förra), djup, foralder}
+        var leder = [];       // {i, ande, typ:'mag', off} eller {i, ande, j, jande}
+        var mag = { x: 0, y: 0, mx: 0, my: 0, med: true, alfa: 1, utT: 0 };
+        var drag = null, rafId = 0, lastTs = 0, stilla = 0, vila = 0;
+
+        function hemlage() {
+            mag.x = mag.mx = (B.x0 + B.x1) / 2;
+            mag.y = mag.my = Math.max(MLEN + 8, B.top - 75);     // nordändans undersida
+        }
+        function fyll() {
+            sp = []; leder = [];
+            // spikarna läggs i lager (tre i bredd) och får sedan sätta sig
+            var perRad = 3, bredd = B.bw / perRad;
+            for (var i = 0; i < N; i++) {
+                var rad = Math.floor(i / perRad), kol = i % perRad;
+                var cx = B.x0 + bredd * (kol + 0.5) + (Math.random() - 0.5) * 6;
+                var cy = B.bot - 6 - rad * 7;
+                var a = (Math.random() - 0.5) * 0.16 + (Math.random() < 0.5 ? 0 : Math.PI);
+                cx = Math.max(B.x0 + Math.abs(Math.cos(a)) * SL / 2 + 3, Math.min(B.x1 - Math.abs(Math.cos(a)) * SL / 2 - 3, cx));
+                var ax = cx - Math.cos(a) * SL / 2, ay = cy - Math.sin(a) * SL / 2;
+                var bx = cx + Math.cos(a) * SL / 2, by = cy + Math.sin(a) * SL / 2;
+                sp.push({ ax: ax, ay: ay, bx: bx, by: by, pax: ax, pay: ay, pbx: bx, pby: by, djup: 0, fr: -1 });
+            }
+            // låt spikarna sätta sig i bägaren innan första bilden
+            for (var t = 0; t < 360; t++) steg(1 / 120, true);
+            for (i = 0; i < N; i++) { var s = sp[i]; s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by; }
+        }
+
+        // ── Hjälpfunktioner för kapslar ──────────────────────────────────
+        // Närmaste punkter mellan sträckorna p1–q1 och p2–q2 → [s, t, dx, dy, d]
+        function narmast(p1x, p1y, q1x, q1y, p2x, p2y, q2x, q2y) {
+            var d1x = q1x - p1x, d1y = q1y - p1y, d2x = q2x - p2x, d2y = q2y - p2y;
+            var rx = p1x - p2x, ry = p1y - p2y;
+            var a = d1x * d1x + d1y * d1y, e = d2x * d2x + d2y * d2y, f = d2x * rx + d2y * ry;
+            var s, t;
+            if (a < 1e-9 && e < 1e-9) { s = t = 0; }
+            else if (a < 1e-9) { s = 0; t = Math.max(0, Math.min(1, f / e)); }
+            else {
+                var c = d1x * rx + d1y * ry;
+                if (e < 1e-9) { t = 0; s = Math.max(0, Math.min(1, -c / a)); }
+                else {
+                    var b = d1x * d2x + d1y * d2y, den = a * e - b * b;
+                    s = den > 1e-9 ? Math.max(0, Math.min(1, (b * f - c * e) / den)) : 0;
+                    t = (b * s + f) / e;
+                    if (t < 0) { t = 0; s = Math.max(0, Math.min(1, -c / a)); }
+                    else if (t > 1) { t = 1; s = Math.max(0, Math.min(1, (b - c) / a)); }
+                }
+            }
+            var cx = p1x + d1x * s - (p2x + d2x * t), cy = p1y + d1y * s - (p2y + d2y * t);
+            return [s, t, cx, cy, Math.hypot(cx, cy)];
+        }
+        function flytta(s, u, dx, dy) {   // flytta punkten vid u ∈ [0,1] längs spiken
+            var wa = 1 - u, wb = u, n = wa * wa + wb * wb;
+            s.ax += dx * wa / n; s.ay += dy * wa / n;
+            s.bx += dx * wb / n; s.by += dy * wb / n;
+        }
+        function ande(s, e) { return e ? [s.bx, s.by] : [s.ax, s.ay]; }
+        function magPol() { return { x0: mag.x - MW / 2, x1: mag.x + MW / 2, y: mag.y }; }
+
+        // ── Magnetisering: vem sitter i kedjan? ──────────────────────────
+        function antalLeder(typ, j, je) {
+            var n = 0;
+            for (var q = 0; q < leder.length; q++) {
+                var l = leder[q];
+                if (typ === 'mag' ? l.typ === 'mag' : (l.j === j && l.jande === je)) n++;
+            }
+            return n;
+        }
+        function djupen() {
+            for (var i = 0; i < N; i++) { sp[i].djup = 0; sp[i].fr = -1; sp[i].ledEnde = -1; }
+            var andrad = true, varv = 0;
+            while (andrad && varv++ < 12) {
+                andrad = false;
+                for (var q = 0; q < leder.length; q++) {
+                    var l = leder[q], s = sp[l.i];
+                    var d = l.typ === 'mag' ? 1 : (sp[l.j].djup ? sp[l.j].djup + 1 : 0);
+                    if (d && (!s.djup || d < s.djup)) { s.djup = d; s.ledEnde = l.ande; andrad = true; }
+                }
+            }
+            // leder vars förälder inte längre sitter i kedjan släpper
+            leder = leder.filter(function (l) { return l.typ === 'mag' || sp[l.j].djup; });
+        }
+
+        // ── Fysiksteg ─────────────────────────────────────────────────────
+        function steg(dt, tyst) {
+            var i, j, q, s;
+            var aktiv = mag.med && !tyst;
+            // magneten följer pekaren
+            mag.x += (mag.mx - mag.x) * Math.min(1, dt * 30);
+            mag.y += (mag.my - mag.y) * Math.min(1, dt * 30);
+            // Verlet + tyngd
+            for (i = 0; i < N; i++) {
+                s = sp[i];
+                var vax = (s.ax - s.pax) * 0.992, vay = (s.ay - s.pay) * 0.992;
+                var vbx = (s.bx - s.pbx) * 0.992, vby = (s.by - s.pby) * 0.992;
+                var vm = Math.max(Math.abs(vax), Math.abs(vay), Math.abs(vbx), Math.abs(vby));
+                if (vm > 6) { vax *= 6 / vm; vay *= 6 / vm; vbx *= 6 / vm; vby *= 6 / vm; }
+                // En lös spik långt från magneten kan inte skjutas uppåt av
+                // högen (stötarna i högen ger annars spikar som hoppar), och
+                // mycket små rörelser dämpas bort så att högen ligger still.
+                if (!s.djup) {
+                    var nara = aktiv && Math.abs((s.ax + s.bx) / 2 - mag.x) < 70 && (s.ay + s.by) / 2 - mag.y < 75;
+                    if (!nara) { if (vay < -0.4) vay = -0.4; if (vby < -0.4) vby = -0.4; }
+                    if (vm < 0.06) { vax = vay = vbx = vby = 0; }
+                }
+                s.pax = s.ax; s.pay = s.ay; s.pbx = s.bx; s.pby = s.by;
+                s.ax += vax; s.ay += vay + G * dt * dt;
+                s.bx += vbx; s.by += vby + G * dt * dt;
+            }
+            // magnetisk dragning mot polen och mot kedjans fria ändar
+            if (aktiv) {
+                var P = magPol(), styrka = 2.4e6 * dt * dt;
+                for (i = 0; i < N; i++) {
+                    s = sp[i];
+                    for (var e = 0; e < 2; e++) {
+                        var pe = ande(s, e);
+                        // mot polen (närmaste punkt på magnetens undersida)
+                        var cx = Math.max(P.x0, Math.min(P.x1, pe[0])), cy = P.y;
+                        var dx = cx - pe[0], dy = cy - pe[1], d = Math.hypot(dx, dy);
+                        if (d < 55 && d > 0.1 && s.djup <= 1) {
+                            var acc = Math.min(styrka / ((d + 10) * (d + 10)), 3.5);
+                            if (e) { s.bx += dx / d * acc; s.by += dy / d * acc; }
+                            else { s.ax += dx / d * acc; s.ay += dy / d * acc; }
+                            if (d < RK && antalLeder('mag') < KAP_MAG && s.djup === 0) {
+                                leder.push({ typ: 'mag', i: i, ande: e, off: cx - mag.x }); s.djup = 1; s.ledEnde = e; }
+                        }
+                        // mot fria ändar på spikar som redan sitter i kedjan
+                        if (s.djup) continue;
+                        for (j = 0; j < N; j++) {
+                            var t = sp[j];
+                            if (j === i || !t.djup || t.djup >= MAXDJUP) continue;
+                            var fe = 1 - t.ledEnde, pf = ande(t, fe);
+                            dx = pf[0] - pe[0]; dy = pf[1] - pe[1]; d = Math.hypot(dx, dy);
+                            if (d > 20 || d < 0.1) continue;
+                            var kraft = Math.pow(0.7, t.djup);
+                            acc = Math.min(styrka * 0.25 * kraft / ((d + 6) * (d + 6)), 2);
+                            if (e) { s.bx += dx / d * acc; s.by += dy / d * acc; }
+                            else { s.ax += dx / d * acc; s.ay += dy / d * acc; }
+                            if (d < RK && antalLeder('spik', j, fe) < KAP_SPIK && !s.djup) {
+                                leder.push({ typ: 'spik', i: i, ande: e, j: j, jande: fe });
+                                s.djup = t.djup + 1; s.ledEnde = e;
+                            }
+                        }
+                    }
+                }
+                djupen();
+            }
+            for (var it = 0; it < 8; it++) {
+                // spikens längd
+                for (i = 0; i < N; i++) {
+                    s = sp[i];
+                    var lx = s.bx - s.ax, ly = s.by - s.ay, ll = Math.hypot(lx, ly) || 1, kor = (ll - SL) / ll / 2;
+                    s.ax += lx * kor; s.ay += ly * kor; s.bx -= lx * kor; s.by -= ly * kor;
+                }
+                // lederna (kan bara sträckas till kontaktavståndet)
+                if (aktiv) for (q = 0; q < leder.length; q++) {
+                    var l = leder[q], a = sp[l.i], pa = ande(a, l.ande), tx, ty, fast = false;
+                    if (l.typ === 'mag') { tx = mag.x + l.off; ty = mag.y + RS; fast = true; }
+                    else { var pb = ande(sp[l.j], l.jande); tx = pb[0]; ty = pb[1]; }
+                    var ddx = tx - pa[0], ddy = ty - pa[1], dd = Math.hypot(ddx, ddy), maxd = fast ? 1.5 : RK - 1;
+                    if (dd > maxd) {
+                        var f = (dd - maxd) / dd;
+                        if (fast) flytta(a, l.ande, ddx * f, ddy * f);
+                        else {
+                            flytta(a, l.ande, ddx * f * 0.5, ddy * f * 0.5);
+                            flytta(sp[l.j], l.jande, -ddx * f * 0.5, -ddy * f * 0.5);
+                        }
+                    }
+                }
+                // spik mot spik
+                for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
+                    var A = sp[i], Bq = sp[j];
+                    if (Math.abs(A.ax - Bq.ax) > SL + 8 || Math.abs(A.ay - Bq.ay) > SL + 8) continue;
+                    var r = narmast(A.ax, A.ay, A.bx, A.by, Bq.ax, Bq.ay, Bq.bx, Bq.by);
+                    var min = 2 * RS;
+                    if (r[4] < min) {
+                        var nx = r[4] > 1e-6 ? r[2] / r[4] : 0, ny = r[4] > 1e-6 ? r[3] / r[4] : -1;
+                        var pen = (min - r[4]) * 0.5;
+                        flytta(A, r[0], nx * pen, ny * pen);
+                        flytta(Bq, r[1], -nx * pen, -ny * pen);
+                    }
+                }
+                // spik mot bägaren och magneten
+                for (i = 0; i < N; i++) {
+                    s = sp[i];
+                    for (var w = 0; w < B.vagg.length; w++) {
+                        var v = B.vagg[w];
+                        r = narmast(s.ax, s.ay, s.bx, s.by, v[0], v[1], v[2], v[3]);
+                        min = RS + 3;
+                        if (r[4] < min) {
+                            nx = r[4] > 1e-6 ? r[2] / r[4] : 0; ny = r[4] > 1e-6 ? r[3] / r[4] : -1;
+                            flytta(s, r[0], nx * (min - r[4]), ny * (min - r[4]));
+                            if (w === 2) {      // friktion mot botten
+                                s.pax += (s.ax - s.pax) * 0.35; s.pbx += (s.bx - s.pbx) * 0.35;
+                            }
+                        }
+                    }
+                    // spiken kan inte ligga utanför bägaren under kanten
+                    if (mag.med || mag.alfa > 0.2) {
+                        r = narmast(s.ax, s.ay, s.bx, s.by, mag.x, mag.y - MW / 2, mag.x, mag.y - MLEN + MW / 2);
+                        min = RS + MW / 2;
+                        if (r[4] < min) {
+                            nx = r[4] > 1e-6 ? r[2] / r[4] : 0; ny = r[4] > 1e-6 ? r[3] / r[4] : 1;
+                            flytta(s, r[0], nx * (min - r[4]), ny * (min - r[4]));
+                        }
+                    }
+                }
+            }
+            // bänken och ritytans kanter som sista skydd
+            for (i = 0; i < N; i++) {
+                s = sp[i];
+                if (s.ay > B.bank - RS) s.ay = B.bank - RS;
+                if (s.by > B.bank - RS) s.by = B.bank - RS;
+                s.ax = Math.max(4, Math.min(k.W - 4, s.ax)); s.bx = Math.max(4, Math.min(k.W - 4, s.bx));
+                // en lös spik i bägaren kan aldrig tränga ut genom glaset (bara
+                // spikar i kedjan kan lyftas över kanten)
+                var mx = (s.ax + s.bx) / 2, my = (s.ay + s.by) / 2;
+                if (mx > B.x0 - 3 && mx < B.x1 + 3 && (my > B.top || !s.djup)) {
+                    var lo = B.x0 + RS + 0.5, hi = B.x1 - RS - 0.5;
+                    if (s.ay > B.top || !s.djup) s.ax = Math.max(lo, Math.min(hi, s.ax));
+                    if (s.by > B.top || !s.djup) s.bx = Math.max(lo, Math.min(hi, s.bx));
+                    if (s.ay > B.bot - RS) s.ay = B.bot - RS;
+                    if (s.by > B.bot - RS) s.by = B.bot - RS;
+                }
+            }
+            // magneten som tagits bort glider upp och tonar ut
+            if (!mag.med && mag.alfa > 0) {
+                mag.alfa = Math.max(0, mag.alfa - dt * 2.2);
+                mag.my -= dt * 160;
+            }
+        }
+
+        // ── Rendering ─────────────────────────────────────────────────────
+        function ritaBank() {
+            var W = k.W;
+            ctx.fillStyle = '#c9a77c';
+            ctx.fillRect(0, B.bank, W, k.H - B.bank);
+            ctx.fillStyle = '#b48d5f';
+            ctx.fillRect(0, B.bank, W, 4);
+            ctx.strokeStyle = 'rgba(120,84,48,0.28)';
+            ctx.lineWidth = 1;
+            for (var y = B.bank + 10; y < k.H; y += 7) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                for (var x = 0; x <= W; x += 40) ctx.lineTo(x, y + Math.sin(x * 0.03 + y) * 1.4);
+                ctx.stroke();
+            }
+        }
+        function ritaBagare(fram) {
+            var x0 = B.x0 - 6, x1 = B.x1 + 6, t = B.top, b = B.bank;
+            if (!fram) {
+                // glasets baksida och bottenplatta
+                ctx.fillStyle = 'rgba(214,232,238,0.35)';
+                ctx.fillRect(x0, t, x1 - x0, b - t);
+                ctx.fillStyle = 'rgba(180,206,216,0.45)';
+                ctx.fillRect(x0, B.bot + 1, x1 - x0, b - B.bot - 1);
+                return;
+            }
+            ctx.strokeStyle = 'rgba(62,96,116,0.75)';
+            ctx.lineWidth = 1.6;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(x0 - 10, t - 6);            // pip
+            ctx.quadraticCurveTo(x0 - 2, t - 2, x0, t + 8);
+            ctx.lineTo(x0, b - 4);
+            ctx.quadraticCurveTo(x0, b, x0 + 4, b);
+            ctx.lineTo(x1 - 4, b);
+            ctx.quadraticCurveTo(x1, b, x1, b - 4);
+            ctx.lineTo(x1, t);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x0 + 6, t + 8); ctx.lineTo(x0 + 6, B.bot + 1); ctx.lineTo(x1 - 6, B.bot + 1); ctx.lineTo(x1 - 6, t);
+            ctx.strokeStyle = 'rgba(62,96,116,0.35)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            // skalstreck och reflex
+            ctx.strokeStyle = 'rgba(62,96,116,0.55)';
+            for (var i = 1; i <= 4; i++) {
+                var y = B.bot - i * 32;
+                ctx.beginPath(); ctx.moveTo(x1 - 6, y); ctx.lineTo(x1 - (i % 2 ? 18 : 26), y); ctx.stroke();
+            }
+            ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(x0 + 14, t + 20); ctx.lineTo(x0 + 14, b - 26); ctx.stroke();
+        }
+        function ritaSpik(s, i) {
+            var dx = s.bx - s.ax, dy = s.by - s.ay, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+            var nx = -uy, ny = ux;
+            // a = huvudet, b = spetsen
+            ctx.beginPath();
+            ctx.moveTo(s.ax + ux * 2, s.ay + uy * 2);
+            ctx.lineTo(s.bx - ux * 6, s.by - uy * 6);
+            ctx.strokeStyle = '#5d636c';
+            ctx.lineWidth = 3.2;
+            ctx.lineCap = 'butt';
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(s.ax + ux * 2 + nx * 0.7, s.ay + uy * 2 + ny * 0.7);
+            ctx.lineTo(s.bx - ux * 6 + nx * 0.7, s.by - uy * 6 + ny * 0.7);
+            ctx.strokeStyle = 'rgba(210,214,220,0.9)';
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+            // spets
+            ctx.beginPath();
+            ctx.moveTo(s.bx - ux * 6 + nx * 1.6, s.by - uy * 6 + ny * 1.6);
+            ctx.lineTo(s.bx, s.by);
+            ctx.lineTo(s.bx - ux * 6 - nx * 1.6, s.by - uy * 6 - ny * 1.6);
+            ctx.closePath();
+            ctx.fillStyle = '#5d636c';
+            ctx.fill();
+            // huvud
+            ctx.beginPath();
+            ctx.moveTo(s.ax + nx * 4.2, s.ay + ny * 4.2);
+            ctx.lineTo(s.ax - nx * 4.2, s.ay - ny * 4.2);
+            ctx.strokeStyle = '#4a5059';
+            ctx.lineWidth = 3.4;
+            ctx.stroke();
+        }
+        function ritaPoler() {
+            if (!polChk.checked || !mag.med) return;
+            ctx.font = '600 9px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            for (var i = 0; i < N; i++) {
+                var s = sp[i];
+                if (!s.djup) continue;
+                var dx = s.bx - s.ax, dy = s.by - s.ay, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+                if (nx < 0) { nx = -nx; ny = -ny; }
+                // änden som rör polen ovanför blir en sydända, den andra en nordända
+                var pS = ande(s, s.ledEnde), pN = ande(s, 1 - s.ledEnde);
+                [[pS, 'S'], [pN, 'N']].forEach(function (p) {
+                    var x = p[0][0] + nx * 8, y = p[0][1] + ny * 8;
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5.6, 0, Math.PI * 2);
+                    ctx.fillStyle = p[1] === 'N' ? COL_N : '#ffffff';
+                    ctx.fill();
+                    ctx.strokeStyle = INK;
+                    ctx.lineWidth = 0.9;
+                    ctx.stroke();
+                    ctx.fillStyle = p[1] === 'N' ? '#ffffff' : INK;
+                    ctx.fillText(p[1], x, y + 0.5);
+                });
+            }
+        }
+        function ritaMagnet() {
+            if (mag.alfa <= 0) return;
+            ctx.save();
+            ctx.globalAlpha = mag.alfa;
+            var x0 = mag.x - MW / 2, yb = mag.y, yt = mag.y - MLEN;
+            ctx.shadowColor = 'rgba(31,37,48,0.25)';
+            ctx.shadowBlur = drag ? 12 : 5;
+            ctx.shadowOffsetY = drag ? 4 : 2;
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x0, yt, MW, MLEN);
+            ctx.shadowColor = 'transparent';
+            ctx.fillStyle = COL_N;
+            ctx.fillRect(x0, yb - MLEN / 2, MW, MLEN / 2);
+            var g = ctx.createLinearGradient(x0, 0, x0 + MW, 0);
+            g.addColorStop(0, 'rgba(255,255,255,0.25)');
+            g.addColorStop(0.5, 'rgba(255,255,255,0)');
+            g.addColorStop(1, 'rgba(0,0,0,0.1)');
+            ctx.fillStyle = g;
+            ctx.fillRect(x0, yt, MW, MLEN);
+            ctx.strokeStyle = INK;
+            ctx.lineWidth = 1.3;
+            ctx.strokeRect(x0, yt, MW, MLEN);
+            ctx.font = '600 15px Poppins, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('N', mag.x, yb - MLEN / 4);
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = INK;
+            ctx.lineJoin = 'round';
+            ctx.strokeText('S', mag.x, yt + MLEN / 4);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('S', mag.x, yt + MLEN / 4);
+            ctx.restore();
+        }
+        function render() {
+            k.bakgrund();
+            ritaBank();
+            ritaBagare(false);
+            for (var i = 0; i < N; i++) ritaSpik(sp[i], i);
+            ritaBagare(true);
+            ritaMagnet();
+            ritaPoler();
+        }
+
+        // ── Loop ──────────────────────────────────────────────────────────
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.04);
+            var n = Math.max(1, Math.round(dt / (1 / 120)));
+            var rorelse = 0;
+            for (var t = 0; t < n; t++) steg(dt / n);
+            for (var i = 0; i < N; i++) {
+                var s = sp[i];
+                rorelse = Math.max(rorelse, Math.abs(s.ax - s.pax) + Math.abs(s.ay - s.pay) + Math.abs(s.bx - s.pbx) + Math.abs(s.by - s.pby));
+            }
+            render();
+            stilla = rorelse > 0.02 || drag || (!mag.med && mag.alfa > 0) ? 0 : stilla + 1;
+            if (stilla < 30 && k.visible && !document.hidden) rafId = requestAnimationFrame(frame);
+            else lastTs = 0;
+        }
+        function kick() {
+            stilla = 0;
+            if (rafId) return;
+            lastTs = 0;
+            rafId = requestAnimationFrame(frame);
+        }
+        k.onVisible = kick;
+        k.onResize = function (byt) {
+            if (byt) { geometri(); hemlage(); fyll(); }
+            render();
+        };
+
+        // ── Pekare: dra magneten ──────────────────────────────────────────
+        function paMagnet(p) {
+            return mag.med && p.x > mag.x - MW / 2 - 8 && p.x < mag.x + MW / 2 + 8 &&
+                p.y > mag.y - MLEN - 6 && p.y < mag.y + 8;
+        }
+        function begransa() {
+            mag.mx = Math.max(B.x0 + MW / 2 + 8, Math.min(B.x1 - MW / 2 - 8, mag.mx));
+            mag.my = Math.max(MLEN + 8, Math.min(B.bot - 8, mag.my));
+        }
+        k.canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = k.pos(e);
+            if (!paMagnet(p)) return;
+            drag = { dx: p.x - mag.mx, dy: p.y - mag.my, ptr: e.pointerId };
+            e.preventDefault();
+            k.canvas.style.cursor = 'grabbing';
+            try { k.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            kick();
+        });
+        k.canvas.addEventListener('pointermove', function (e) {
+            var p = k.pos(e);
+            if (!drag) { k.canvas.style.cursor = paMagnet(p) ? 'grab' : 'default'; return; }
+            if (e.pointerId !== drag.ptr) return;
+            mag.mx = p.x - drag.dx;
+            mag.my = p.y - drag.dy;
+            begransa();
+            kick();
+        });
+        function slut(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            k.canvas.style.cursor = 'default';
+            kick();
+        }
+        k.canvas.addEventListener('pointerup', slut);
+        k.canvas.addEventListener('pointercancel', slut);
+
+        // ── Knappar ───────────────────────────────────────────────────────
+        function sattMagnet(med) {
+            mag.med = med;
+            magBtn.textContent = med ? 'Ta bort magneten' : 'Sätt tillbaka magneten';
+            if (med) {
+                leder = [];
+                hemlage();
+                mag.y = mag.my - 60;
+                mag.alfa = 1;
+            } else {
+                leder = [];
+                for (var i = 0; i < N; i++) { sp[i].djup = 0; sp[i].ledEnde = -1; }
+                drag = null;
+            }
+            kick();
+        }
+        magBtn.addEventListener('click', function () { sattMagnet(!mag.med); });
+        omBtn.addEventListener('click', function () { hemlage(); mag.med = true; mag.alfa = 1; magBtn.textContent = 'Ta bort magneten'; fyll(); render(); kick(); });
+        polChk.addEventListener('change', function () { render(); });
+
+        // Test-handtag för skärmdumpsskript.
+        k.card._mag = mag;
+        k.card._sp = function () { return sp; };
+        k.card._steg = function (n, mx, my) {
+            for (var i = 0; i < n; i++) {
+                if (mx !== undefined) { mag.mx = mx; mag.my = my; begransa(); }
+                steg(1 / 120);
+            }
+            render();
+        };
+        k.card._satt = sattMagnet;
+
+        hemlage();
+        fyll();
+        render();
     }
 
     // ══════════════════════════════════════════════════════════════════════
@@ -20796,7 +22045,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, ledarfalt: buildLedarfalt, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, jarnfilscylinder: buildJarnfilscylinder, spikkedja: buildSpikkedja, ledarfalt: buildLedarfalt, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

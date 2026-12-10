@@ -36,6 +36,8 @@ lansering. Hoppa över sådana commits och flytta pekaren förbi dem.
 
 **⛔ Geobrädan (`geobrada.html`, verktyget Geobräda) postas ALDRIG** (uttryckligt beslut 2026-11-20). Den är ingen lansering att lyfta: hoppa över commits som rör den och flytta pekaren förbi dem.
 
+**⛔ Varianten Platt hand i högerhandssimuleringen (`hogerhand3d` i fy2-3.4, commit 14634a04) postas ALDRIG** (uttryckligt beslut 2026-12-10). Hoppa över den commiten och flytta pekaren förbi den.
+
 Finns ingen sådan lansering: logga `lansering: ingen ny lansering`,
 flytta fram `senaste lanseringskoll:`-pekaren till det du granskat och
 avsluta.

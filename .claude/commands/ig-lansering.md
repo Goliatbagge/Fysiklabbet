@@ -15,6 +15,8 @@ lanseringskollen in i nyhetsjobbet — ett jobb per slot (uttryckligt
 
 **⛔ Geobrädan (`geobrada.html`, verktyget Geobräda) postas ALDRIG** (uttryckligt beslut 2026-11-20), inte ens om Facebook-jobbet skulle ha tagit med den.
 
+**⛔ Varianten Platt hand i högerhandssimuleringen (`hogerhand3d` i fy2-3.4, commit 14634a04) postas ALDRIG** (uttryckligt beslut 2026-12-10), inte ens om Facebook-jobbet skulle ha tagit med den.
+
 ## 0. Läs loggen först
 
 Läs `.claude/facebook/logg.md` (delad med Facebook-jobben). Om dagens

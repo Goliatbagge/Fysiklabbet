@@ -10894,7 +10894,8 @@
     // ström vrids nålarna nära ledaren in längs cirklar runt den: moturs när
     // strömmen går ut ur papperet, medurs när den går in. Fältet räknas med
     // B = k · I / d (k = 2 · 10⁻⁷ T·m/A) och jordens vågräta fält 15 μT mot
-    // norr, i skalan 1 px = 1 mm. Ledaren kan dras. Startläget visar
+    // norr, i skalan 1 px = 1 mm. Jordens fält verkar bara när strömmen är
+    // avslagen; med ström försummas det. Ledaren kan dras. Startläget visar
     // ledarens fältlinjer med strömmen påslagen; kompassnålarna slås på med
     // kryssrutan "Visa kompassnålar" (jordens fält finns alltid med).
     function buildLedarfalt(node, cfg) {
@@ -11031,9 +11032,11 @@
 
         function strom() { return parseFloat(slider.value); }
         // Fältet i tesla i skärmkoordinater (y nedåt). Ström ut ur papperet
-        // ger ett moturs fält: tangenten (dy, −dx)/d.
+        // ger ett moturs fält: tangenten (dy, −dx)/d. Utan ström pekar
+        // nålarna mot norr i jordens fält; med ström försummas jordens fält
+        // helt, så att nålarna bara visar ledarens fält.
         function falt(x, y) {
-            var bx = 0, by = -B_JORD;
+            var bx = 0, by = led.pa ? 0 : -B_JORD;
             if (led.pa) {
                 var dx = x - led.x, dy = y - led.y, d = Math.hypot(dx, dy);
                 if (d > 1) {
@@ -11058,12 +11061,9 @@
                     ? 'Ingen ström: alla nålar pekar mot norr, i jordens magnetfält. Slå på strömmen.'
                     : 'Ingen ström: ledaren har inget magnetfält. Slå på strömmen.';
             } else {
-                // avståndet där ledarens fält är lika starkt som jordens
-                var dLika = KONST * strom() / B_JORD * 100;   // cm
                 info.textContent = 'Strömmen ' + strom().toFixed(0) + ' A går ' +
                     (led.ut ? 'ut ur papperet: fältet går moturs.' : 'in i papperet: fältet går medurs.') +
-                    (kompassChk.checked ? ' På avståndet ' + fmtTal(dLika) +
-                        ' cm är ledarens fält lika starkt som jordens vågräta fält.' : '');
+                    (kompassChk.checked ? ' Jordens magnetfält försummas, så nålarna visar bara ledarens fält.' : '');
             }
         }
 

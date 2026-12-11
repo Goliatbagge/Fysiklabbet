@@ -4093,6 +4093,21 @@ mäter mellanrummen i teorifigurerna och i schemana som
 1. **Axelfärg**: x-axel (y=0) och y-axel (x=0) ljusblå/cyan (`#38bdf8`).
 2. **X-axel-etiketter** placeras direkt **under x-axeln (y=0)**, inte
    längst ned i diagrammet.
+2a. **Storheten och enheten på var sin sida om axeln** (användarkrav
+   2026-12-11). Vid axelns pilspets står storhetsbeteckningen på ena sidan
+   och enheten på den andra, aldrig ihop som "d (mm)":
+   - **x-axeln:** storheten (*d*, *t*) **ovanför** axeln och enheten (mm, s)
+     **under** axeln, båda vid pilspetsen.
+   - **y-axeln:** storheten (*B*, *v*) **till höger** om axeln och enheten
+     (µT, m/s) **till vänster** om axeln, båda vid pilspetsen.
+   Storheten är kursiv och enheten rak (se Typografi). Enheten skrivs utan
+   parentes. Ett axeltal som skulle hamna under enheten tas bort i stället
+   för att krocka med den. Gäller teori-figurer (`::: figur`),
+   övningsfigurer, simuleringarnas diagram, pennlösningarnas
+   koordinatsystem och `::: graf`, där `xetikett: d (mm)` och
+   `yetikett: B (µT)` delas upp automatiskt av `graf.js`
+   (`domän: 0,` begränsar dessutom kurvan till positiva *x*). Äldre
+   diagram saneras när de ändå ändras.
 2b. **Pilspets BARA åt det positiva hållet — aldrig åt båda.** En tallinje
    och en koordinataxel har pilspets i **en enda** ände: tallinjen och
    x-axeln åt **höger**, y-axeln **uppåt**. Den negativa änden lämnas

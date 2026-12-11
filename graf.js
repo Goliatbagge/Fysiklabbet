@@ -269,18 +269,21 @@
     }
 
     // ── SVG-hjälpare ──────────────────────────────────────────────────────
-    // Axeletikett: första ordet kursivt (storheten), resten rakt (enheten).
-    function axelEtikett(attrs, txt) {
+    // Axeletikett "d (mm)" delas i storhet ("d") och enhet ("mm"). Regeln
+    // (CLAUDE.md, Diagramkonventioner): storheten står ovanför x-axeln och
+    // till höger om y-axeln, enheten under x-axeln och till vänster om
+    // y-axeln. Storheten kursiv, enheten rak.
+    function delaEtikett(txt) {
+        var m = String(txt).trim().match(/^(\S+)\s*(.*)$/) || [txt, String(txt), ''];
+        return { sym: m[1], enhet: m[2].replace(/^\((.*)\)$/, '$1').trim() };
+    }
+    function axelText(attrs, str, kursiv) {
         var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
         t.setAttribute('font-size', 14.5);
         t.setAttribute('fill', COL.axis);
+        if (kursiv) t.setAttribute('font-style', 'italic');
         for (var k in attrs) t.setAttribute(k, attrs[k]);
-        var m = String(txt).match(/^(\S+)(.*)$/) || [txt, txt, ''];
-        var v = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-        v.setAttribute('font-style', 'italic');
-        v.textContent = m[1];
-        t.appendChild(v);
-        if (m[2]) t.appendChild(document.createTextNode(m[2].replace(/ /g, '\u00a0')));
+        t.textContent = str;
         return t;
     }
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -470,31 +473,40 @@
                 var ay = yToPx(0);
                 svg.appendChild(svgEl('line', { x1: GEO.l, y1: ay, x2: GEO.l + plotW + 10, y2: ay, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: (GEO.l + plotW + 18) + ',' + ay + ' ' + (GEO.l + plotW + 8) + ',' + (ay - 4.5) + ' ' + (GEO.l + plotW + 8) + ',' + (ay + 4.5), fill: COL.axis }));
-                svg.appendChild(axelEtikett({ x: GEO.W - 4, y: ay + 17, 'text-anchor': 'end' }, cfg.xlabel));
+                var xe = delaEtikett(cfg.xlabel);
+                svg.appendChild(axelText({ x: GEO.W - 4, y: ay - 8, 'text-anchor': 'end' }, xe.sym, true));
+                if (xe.enhet) svg.appendChild(axelText({ x: GEO.W - 4, y: ay + 17, 'text-anchor': 'end' }, xe.enhet, false));
             }
             if (yAxisVisible) {
                 var ax = xToPx(0);
                 svg.appendChild(svgEl('line', { x1: ax, y1: GEO.t + plotH, x2: ax, y2: GEO.t - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: ax + ',' + (GEO.t - 16) + ' ' + (ax - 4.5) + ',' + (GEO.t - 6) + ' ' + (ax + 4.5) + ',' + (GEO.t - 6), fill: COL.axis }));
-                svg.appendChild(axelEtikett({ x: ax + 10, y: GEO.t - 6, 'text-anchor': 'start' }, cfg.ylabel));
+                var ye = delaEtikett(cfg.ylabel);
+                svg.appendChild(axelText({ x: ax + 10, y: GEO.t - 6, 'text-anchor': 'start' }, ye.sym, true));
+                if (ye.enhet) svg.appendChild(axelText({ x: ax - 10, y: GEO.t - 6, 'text-anchor': 'end' }, ye.enhet, false));
             }
 
             // Tick-etiketter (hoppa över 0 — origo markeras inte)
-            // Tal som skulle hamna under x-axelns etikett (längst till höger
-            // på axelns rad) hoppas över, så att etiketten går att läsa.
-            var xEtikettV = xAxisVisible ? GEO.W - 4 - String(cfg.xlabel).length * 14.5 * 0.58 - 6 : Infinity;
+            // Tal som skulle hamna under x-axelns enhet (längst till höger
+            // på axelns rad) hoppas över, så att enheten går att läsa.
+            var xEnh = delaEtikett(cfg.xlabel).enhet;
+            var xEtikettV = (xAxisVisible && xEnh) ? GEO.W - 4 - xEnh.length * 14.5 * 0.75 - 8 : Infinity;
             for (i = i0; i <= i1; i++) {
                 if (i === 0) continue;
                 k = i * gs;
                 var tTxt = fmtDisp(k, dec);
-                if (xToPx(k) + tTxt.length * 11 * 0.3 > xEtikettV) continue;
+                if (xToPx(k) + tTxt.length * 11 * 0.32 > xEtikettV) continue;
                 svg.appendChild(svgText(
                     { x: xToPx(k), y: axisYpx + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
                     fmtDisp(k, dec)));
             }
+            // och tal som skulle hamna under y-axelns enhet (överst, till
+            // vänster om axeln) hoppas över på samma sätt
+            var yEnhTopp = (yAxisVisible && delaEtikett(cfg.ylabel).enhet) ? GEO.t + 12 : -Infinity;
             for (i = j0; i <= j1; i++) {
                 if (i === 0) continue;
                 k = i * gs;
+                if (yToPx(k) < yEnhTopp) continue;
                 svg.appendChild(svgText(
                     { x: axisXpx - 6, y: yToPx(k) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
                     fmtDisp(k, dec)));

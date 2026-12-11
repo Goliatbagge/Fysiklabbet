@@ -7193,7 +7193,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Vid högerhandstumregeln för fältet kring en rak ledare — vad representerar tummen respektive fingrarna på högerhanden?',
+    question: 'Vid tumregeln för fältet kring en rak ledare — vad representerar tummen respektive fingrarna på högerhanden?',
     choices: [
       'Tummen fältets riktning, fingrarna strömmens riktning',
       'Tummen kraftens riktning, fingrarna strömmens riktning',

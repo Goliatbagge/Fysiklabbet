@@ -11911,7 +11911,7 @@
     }
 
     // ══════════════════════════════════════════════════════════════════════
-    //  typ: tumregel3d (fy2-3.2) — högerhandstumregeln som vridbar 3D-hand
+    //  typ: tumregel3d (fy2-3.2) — tumregeln som vridbar 3D-hand
     // ══════════════════════════════════════════════════════════════════════
     // Samma högerhand som i hogerhand3d (kapslar, avrundad handflata, ärm,
     // tecknad kontur), men här griper handen om en lodrät ledare. Tummen

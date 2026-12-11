@@ -78089,7 +78089,7 @@ $$ B = k \\cdot \\frac{I}{d} = 2{,}0\\cdot 10^{-7} \\cdot \\frac{2{,}5}{0{,}040}
 
 **Svar:** Magnetfältet är ungefär $13\\ \\mathrm{\\mu T}$ riktat **nedåt**.
 
-**Generell slutsats:** Högerhandstumregeln är central för att bestämma fältets riktning. Tummen = ström, fingrarna = fält. För ström in i planet är cirkulationen alltid medurs sett från läsaren.`,
+**Generell slutsats:** Tumregeln är central för att bestämma fältets riktning. Tummen = ström, fingrarna = fält. För ström in i planet är cirkulationen alltid medurs sett från läsaren.`,
         },
         {
             level: 2,
@@ -78159,7 +78159,7 @@ $$ x = \\frac{6{,}0 \\cdot 0{,}12}{6{,}0 + 2{,}0} = \\frac{0{,}72}{8{,}0} = 0{,}
                 `Nedåt, mot ledaren`,
             ],
             correct: 2,
-            solution: `Vi använder högerhandsregeln. Tummen pekar i strömmens riktning, alltså ut ur papperet mot dig. Då kröker sig fingrarna **moturs** runt ledaren, sett från dig.
+            solution: `Vi använder tumregeln. Tummen pekar i strömmens riktning, alltså ut ur papperet mot dig. Då kröker sig fingrarna **moturs** runt ledaren, sett från dig.
 
 Fältlinjerna är cirklar runt ledaren, och i varje punkt pekar fältet längs cirkeln, vinkelrätt mot linjen till ledaren. Högst upp på en cirkel som genomlöps moturs pekar riktningen åt vänster.
 
@@ -78289,7 +78289,7 @@ Eftersom produkten $B \\cdot d$ är lika i alla mätningar ger de övriga mätni
 
 Bestäm den magnetiska flödestäthetens storlek och riktning i P. Ange storleken i μT.`,
             answer: { value: 29, unit: 'μT' },
-            solution: `Vi räknar ut fältet från varje ledare för sig, bestämmer riktningarna med högerhandsregeln och lägger sedan ihop fälten.
+            solution: `Vi räknar ut fältet från varje ledare för sig, bestämmer riktningarna med tumregeln och lägger sedan ihop fälten.
 
 **Ledare 1.** Avståndet till P är $d_1 = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m}$.
 
@@ -78335,7 +78335,7 @@ $$ B_1 = 2 \\cdot 10^{-7} \\cdot \\frac{10}{0{,}50} = 4{,}0 \\cdot 10^{-6}\\ \\m
 
 **Svar:** $4{,}0\\ \\mathrm{\\mu T}$
 
-**b)** Strömmarna i de två ledarna är motriktade. Med högerhandsregeln går fältet runt den ena ledaren moturs och runt den andra medurs. I en punkt som ligger på samma sida om båda ledarna pekar fälten därför åt motsatta håll och **motverkar** varandra.
+**b)** Strömmarna i de två ledarna är motriktade. Med tumregeln går fältet runt den ena ledaren moturs och runt den andra medurs. I en punkt som ligger på samma sida om båda ledarna pekar fälten därför åt motsatta håll och **motverkar** varandra.
 
 Den bortre ledaren ligger på avståndet $d_2 = 0{,}50 + 0{,}0040 = 0{,}504\\ \\mathrm{m}$.
 
@@ -78441,7 +78441,7 @@ Rimlighet: resultanten är större än vart och ett av fälten men mindre än su
 
 **Svar:** $50\\ \\mathrm{\\mu T}$
 
-**b)** Riktningarna ges av högerhandsregeln.
+**b)** Riktningarna ges av tumregeln.
 
 - I A går strömmen ut ur papperet, så fältet går moturs. I P pekar $B_\\mathrm{A}$ längs linjen BP, bort från B (snett uppåt åt vänster i figuren).
 - I B går strömmen in i papperet, så fältet går medurs. I P pekar $B_\\mathrm{B}$ längs linjen AP, bort från A (snett uppåt åt höger).
@@ -78719,7 +78719,7 @@ a) Vilken av ledarna för den största strömmen? Motivera ditt svar.<br>b) Best
                 { del: 'b', value: 9.0, unit: 'A', etikett: 'ledare 1' },
                 { del: 'b', value: 3.0, unit: 'A', etikett: 'ledare 2' },
             ],
-            solution: `**a)** Båda strömmarna går ut ur papperet, så enligt högerhandsregeln går båda fälten moturs runt sin ledare.
+            solution: `**a)** Båda strömmarna går ut ur papperet, så enligt tumregeln går båda fälten moturs runt sin ledare.
 
 M ligger till höger om ledare 1, och där pekar ett moturs fält **uppåt**. M ligger till vänster om ledare 2, och där pekar ett moturs fält **nedåt**. I M är fälten alltså motriktade, och det uppmätta fältet pekar åt samma håll som det starkaste av dem.
 
@@ -81403,7 +81403,7 @@ Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
                 { del: 'a' },
                 { del: 'b', value: 72, unit: '°' },
             ],
-            solution: `**a)** Med högerhandstumregeln låter vi tummen peka i strömmens riktning, in i papperet. Fingrarna böjer sig då medurs runt ledaren, sett söderifrån. Ovanför ledaren pekar fältet därför **åt höger** i figuren, och åt höger är öster.
+            solution: `**a)** Med tumregeln låter vi tummen peka i strömmens riktning, in i papperet. Fingrarna böjer sig då medurs runt ledaren, sett söderifrån. Ovanför ledaren pekar fältet därför **åt höger** i figuren, och åt höger är öster.
 
 Ledarens fält vid kompassen pekar alltså mot öster, vinkelrätt mot $B_\\mathrm{jh}$ som pekar mot norr. Nålen ställer in sig längs det resulterande fältet, som pekar mot nordost.
 
@@ -81712,7 +81712,7 @@ Räkna med $k = 2{,}0 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
                 { del: 'b', value: 3.2, unit: 'A' },
                 { del: 'c', value: 32, unit: '°' },
             ],
-            solution: `**Fältets riktning runt ledaren.** Med högerhandstumregeln pekar tummen uppåt, ut ur papperet. Fingrarna böjer sig då moturs runt ledaren, sett ovanifrån. Fältlinjerna är cirklar runt ledaren, och i varje punkt är ledarens fält tangent till cirkeln:
+            solution: `**Fältets riktning runt ledaren.** Med tumregeln pekar tummen uppåt, ut ur papperet. Fingrarna böjer sig då moturs runt ledaren, sett ovanifrån. Fältlinjerna är cirklar runt ledaren, och i varje punkt är ledarens fält tangent till cirkeln:
 
 - i $\\mathrm{P_1}$ (norr om ledaren) pekar fältet mot **väster**,
 - i $\\mathrm{P_2}$ (öster om ledaren) mot **norr**,
@@ -81836,7 +81836,7 @@ $$
 
 $$ B = B_\\mathrm{jh} \\cdot \\sin \\alpha = 13 \\cdot 10^{-6} \\cdot \\sin 10^\\circ = 2{,}257\\ldots \\cdot 10^{-6}\\ \\mathrm{T} $$
 
-**Strömmens riktning.** Kompassen ligger under ledaren. Låt strömmen gå mot norr. Sett söderifrån går den då in i papperet, och med högerhandstumregeln böjer sig fingrarna medurs runt ledaren. Under ledaren pekar fältet alltså åt vänster, och sett söderifrån är vänster väster. Strömmen ska därför gå **mot norr**.
+**Strömmens riktning.** Kompassen ligger under ledaren. Låt strömmen gå mot norr. Sett söderifrån går den då in i papperet, och med tumregeln böjer sig fingrarna medurs runt ledaren. Under ledaren pekar fältet alltså åt vänster, och sett söderifrån är vänster väster. Strömmen ska därför gå **mot norr**.
 
 **Strömmens storlek.** Fältet kring en lång rak ledare är
 

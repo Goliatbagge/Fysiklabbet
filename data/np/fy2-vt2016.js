@@ -228,7 +228,7 @@ window.NP_PROV['fy2-vt2016'] = {
             steg: [
                 {
                     rubrik: 'Bestäm fältriktningen från den vågräta ledaren',
-                    varfor: 'Runt en rak ledare cirklar magnetfältet — riktningen fås med högerhandsregeln: ' +
+                    varfor: 'Runt en rak ledare cirklar magnetfältet — riktningen fås med tumregeln: ' +
                         'tummen i strömmens riktning, fingrarna visar fältets riktning. Vi märker ut ' +
                         'riktningen (in i eller ut ur planet) i varje kvadrant.',
                     text: 'Den vågräta ledaren har strömmen åt höger. Ovanför ledaren pekar fältet ' +
@@ -237,7 +237,7 @@ window.NP_PROV['fy2-vt2016'] = {
                 },
                 {
                     rubrik: 'Bestäm fältriktningen från den lodräta ledaren',
-                    varfor: 'Samma högerhandsregel på den andra ledaren — sedan kan vi jämföra ' +
+                    varfor: 'Samma tumregel på den andra ledaren — sedan kan vi jämföra ' +
                         'riktningarna kvadrant för kvadrant.',
                     text: 'Den lodräta ledaren har strömmen uppåt. Till höger om ledaren pekar fältet ' +
                         '**in i planet** ($\\otimes$), till vänster **ut ur planet** ($\\odot$).',

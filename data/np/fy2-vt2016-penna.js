@@ -1121,7 +1121,7 @@
     });
 
     T.tanke(T.figurBubble(292, [
-      [['Högerhandsregeln på den vågräta']],
+      [['Tumregeln på den vågräta']],
       [['ledaren: fältet går ut ur']],
       [['papperet ovanför och in i']],
       [['papperet nedanför.']]

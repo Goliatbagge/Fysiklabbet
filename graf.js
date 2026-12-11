@@ -208,7 +208,8 @@
         var cfg = {
             title: null, expr: null, eq: null, triangle: false,
             params: [], x: [-6, 6], y: [-6, 6],
-            area: null, corners: false, intercept: true
+            area: null, corners: false, intercept: true,
+            xlabel: 'x', ylabel: 'y', dom: null
         };
         var lines = text.split('\n');
         for (var i = 0; i < lines.length; i++) {
@@ -231,6 +232,16 @@
             else if (key === 'hörn') cfg.corners = /^(ja|yes|1|true)$/i.test(val);
             else if (key === 'skärning') cfg.intercept = !/^(nej|no|0|false)$/i.test(val);
             else if (key === 'x') { var xp = val.split(','); cfg.x = [num(xp[0]), num(xp[1])]; }
+            // axeletiketter, till exempel "d (mm)": första ordet är storheten
+            // (kursiv), resten enheten (rak)
+            else if (key === 'xetikett') cfg.xlabel = val;
+            else if (key === 'yetikett') cfg.ylabel = val;
+            // domän: a, b — kurvan ritas bara för a < x < b (tom gräns = obegränsad)
+            else if (key === 'domän') {
+                var dp = val.split(',');
+                cfg.dom = [dp[0] && dp[0].trim() ? num(dp[0]) : -Infinity,
+                           dp[1] && dp[1].trim() ? num(dp[1]) : Infinity];
+            }
             else if (key === 'y') { var yp = val.split(','); cfg.y = [num(yp[0]), num(yp[1])]; }
             else {
                 // parameter: "namn: värde, min, max[, steg]"
@@ -258,6 +269,20 @@
     }
 
     // ── SVG-hjälpare ──────────────────────────────────────────────────────
+    // Axeletikett: första ordet kursivt (storheten), resten rakt (enheten).
+    function axelEtikett(attrs, txt) {
+        var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        t.setAttribute('font-size', 14.5);
+        t.setAttribute('fill', COL.axis);
+        for (var k in attrs) t.setAttribute(k, attrs[k]);
+        var m = String(txt).match(/^(\S+)(.*)$/) || [txt, txt, ''];
+        var v = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+        v.setAttribute('font-style', 'italic');
+        v.textContent = m[1];
+        t.appendChild(v);
+        if (m[2]) t.appendChild(document.createTextNode(m[2].replace(/ /g, '\u00a0')));
+        return t;
+    }
     var SVGNS = 'http://www.w3.org/2000/svg';
     function svgEl(name, attrs) {
         var el = document.createElementNS(SVGNS, name);
@@ -445,19 +470,24 @@
                 var ay = yToPx(0);
                 svg.appendChild(svgEl('line', { x1: GEO.l, y1: ay, x2: GEO.l + plotW + 10, y2: ay, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: (GEO.l + plotW + 18) + ',' + ay + ' ' + (GEO.l + plotW + 8) + ',' + (ay - 4.5) + ' ' + (GEO.l + plotW + 8) + ',' + (ay + 4.5), fill: COL.axis }));
-                svg.appendChild(svgText({ x: GEO.W - 4, y: ay + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis, 'font-style': 'italic' }, 'x'));
+                svg.appendChild(axelEtikett({ x: GEO.W - 4, y: ay + 17, 'text-anchor': 'end' }, cfg.xlabel));
             }
             if (yAxisVisible) {
                 var ax = xToPx(0);
                 svg.appendChild(svgEl('line', { x1: ax, y1: GEO.t + plotH, x2: ax, y2: GEO.t - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: ax + ',' + (GEO.t - 16) + ' ' + (ax - 4.5) + ',' + (GEO.t - 6) + ' ' + (ax + 4.5) + ',' + (GEO.t - 6), fill: COL.axis }));
-                svg.appendChild(svgText({ x: ax + 10, y: GEO.t - 6, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis, 'font-style': 'italic' }, 'y'));
+                svg.appendChild(axelEtikett({ x: ax + 10, y: GEO.t - 6, 'text-anchor': 'start' }, cfg.ylabel));
             }
 
             // Tick-etiketter (hoppa över 0 — origo markeras inte)
+            // Tal som skulle hamna under x-axelns etikett (längst till höger
+            // på axelns rad) hoppas över, så att etiketten går att läsa.
+            var xEtikettV = xAxisVisible ? GEO.W - 4 - String(cfg.xlabel).length * 14.5 * 0.58 - 6 : Infinity;
             for (i = i0; i <= i1; i++) {
                 if (i === 0) continue;
                 k = i * gs;
+                var tTxt = fmtDisp(k, dec);
+                if (xToPx(k) + tTxt.length * 11 * 0.3 > xEtikettV) continue;
                 svg.appendChild(svgText(
                     { x: xToPx(k), y: axisYpx + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
                     fmtDisp(k, dec)));
@@ -510,10 +540,17 @@
             }
 
             // Kurvan — sampla och bryt vid diskontinuiteter/utanför fönster
+            // (och utanför domänen, om en sådan är angiven)
             var N = 400;
             var d = '', penDown = false;
-            for (var s = 0; s <= N; s++) {
-                var xv = xmin + (xmax - xmin) * s / N;
+            var sx0 = xmin, sx1 = xmax;
+            if (cfg.dom) {
+                var eps = (xmax - xmin) * 1e-4;
+                sx0 = Math.max(xmin, cfg.dom[0] + eps);
+                sx1 = Math.min(xmax, cfg.dom[1] - eps);
+            }
+            for (var s = 0; s <= N && sx1 > sx0; s++) {
+                var xv = sx0 + (sx1 - sx0) * s / N;
                 scope.x = xv;
                 var yv;
                 try { yv = fn(scope); } catch (e) { yv = NaN; }

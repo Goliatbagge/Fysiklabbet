@@ -1845,13 +1845,25 @@ fel på en ruta som skrollar i sig själv eller är nålad fast trots att den
 är högre än sin takhöjd. Kör den vid ändringar i frågekorten,
 uppgiftspanelen eller figurernas CSS.
 
-## ⚠️ Genomgångsfilmer läggs in i sitt avsnitt så snart de finns på YouTube
+## ⚠️ Genomgångsfilmer: användaren granskar först, sedan läggs de in i avsnittet
 
-**När en genomgångsfilm (ett teoriavsnitt som animerad film, se
-`.claude/genomgangsvideor.md`) har laddats upp på YouTube ska den i SAMMA
-arbetspass bäddas in i sitt avsnitt på sajten och pushas till main**
-(uttryckligt krav 2026-11-16). Uppladdningen är inte klar förrän filmen syns
-på sajten. Gör så här:
+**⛔ En film publiceras ALDRIG offentligt innan användaren har tittat på den och
+godkänt den** (uttryckligt krav 2026-12-11, efter att 3.4 Laddade partiklar i
+magnetfält publicerades direkt och visade sig ha ett fysikfel). Gäller alla
+filmer: genomgångsfilmer, lösningsfilmer och Labbfolket.
+
+- Ladda upp filmen som **Olistad**, utan spellista, och skicka länken
+  `https://youtu.be/<id>` så att användaren kan granska den i mobilen.
+- Gör den inte offentlig, lägg den inte i spellistan, bädda inte in den och
+  pusha ingenting om den förrän användaren uttryckligen sagt ja.
+- Låt agenten `fysikgranskare` granska talmanuset och stillbilder ur varje
+  scen INNAN filmen renderas. Felet som utlöste regeln: Ørsteds försök visade
+  positiva laddningar som rörde sig i ledaren, fast det är elektronerna som
+  rör sig i en metallisk ledare.
+
+**När användaren godkänt filmen** görs den offentlig, läggs i kursens spellista
+och bäddas in i sitt avsnitt på sajten i samma arbetspass, och pushas till
+main. Gör så här:
 
 1. Lägg ett `::: video`-block direkt under avsnittets `# Rubrik` i
    `data/teori/<id>.md`, med meningen före:

@@ -10894,7 +10894,9 @@
     // ström vrids nålarna nära ledaren in längs cirklar runt den: moturs när
     // strömmen går ut ur papperet, medurs när den går in. Fältet räknas med
     // B = k · I / d (k = 2 · 10⁻⁷ T·m/A) och jordens vågräta fält 15 μT mot
-    // norr, i skalan 1 px = 1 mm. Ledaren kan dras.
+    // norr, i skalan 1 px = 1 mm. Ledaren kan dras. Startläget visar
+    // ledarens fältlinjer med strömmen påslagen; kompassnålarna slås på med
+    // kryssrutan "Visa kompassnålar" (jordens fält finns alltid med).
     function buildLedarfalt(node, cfg) {
         var W = 560, H = 340;
         var INK = '#1f2530', COL_N = '#c0392b', COL_LINJE = 'rgba(123,63,160,0.75)';
@@ -10963,8 +10965,8 @@
         var stromBtn = mkBtn('Slå på strömmen');
         var bytBtn = mkBtn('Byt strömriktning');
         var omBtn = mkBtn('Börja om');
-        var linjerChk = mkCheck('Visa ledarens fältlinjer', false);
-        var jordChk = mkCheck('Jordens magnetfält', true);
+        var linjerChk = mkCheck('Visa ledarens fältlinjer', true);
+        var kompassChk = mkCheck('Visa kompassnålar', false);
         card.appendChild(controls);
 
         var sliderRow = document.createElement('div');
@@ -11031,7 +11033,7 @@
         // Fältet i tesla i skärmkoordinater (y nedåt). Ström ut ur papperet
         // ger ett moturs fält: tangenten (dy, −dx)/d.
         function falt(x, y) {
-            var bx = 0, by = jordChk.checked ? -B_JORD : 0;
+            var bx = 0, by = -B_JORD;
             if (led.pa) {
                 var dx = x - led.x, dy = y - led.y, d = Math.hypot(dx, dy);
                 if (d > 1) {
@@ -11052,15 +11054,15 @@
             sliderVal.textContent = strom().toFixed(0) + ' A';
             stromBtn.textContent = led.pa ? 'Slå av strömmen' : 'Slå på strömmen';
             if (!led.pa) {
-                info.textContent = jordChk.checked
+                info.textContent = kompassChk.checked
                     ? 'Ingen ström: alla nålar pekar mot norr, i jordens magnetfält. Slå på strömmen.'
-                    : 'Ingen ström och inget jordfält: nålarna har inget fält att ställa in sig efter.';
+                    : 'Ingen ström: ledaren har inget magnetfält. Slå på strömmen.';
             } else {
                 // avståndet där ledarens fält är lika starkt som jordens
                 var dLika = KONST * strom() / B_JORD * 100;   // cm
                 info.textContent = 'Strömmen ' + strom().toFixed(0) + ' A går ' +
                     (led.ut ? 'ut ur papperet: fältet går moturs.' : 'in i papperet: fältet går medurs.') +
-                    (jordChk.checked ? ' På avståndet ' + fmtTal(dLika) +
+                    (kompassChk.checked ? ' På avståndet ' + fmtTal(dLika) +
                         ' cm är ledarens fält lika starkt som jordens vågräta fält.' : '');
             }
         }
@@ -11162,13 +11164,15 @@
         }
         function render() {
             drawBackground();
-            for (var i = 0; i < nalar.length; i++) {
-                var n = nalar[i];
-                if (Math.hypot(n.x - led.x, n.y - led.y) > RLED + RHUS + 4) drawNal(n);
+            if (kompassChk.checked) {
+                for (var i = 0; i < nalar.length; i++) {
+                    var n = nalar[i];
+                    if (Math.hypot(n.x - led.x, n.y - led.y) > RLED + RHUS + 4) drawNal(n);
+                }
             }
             drawLinjer();
             drawLedare();
-            drawNorr();
+            if (kompassChk.checked) drawNorr();
         }
 
         function step(dt) {
@@ -11214,8 +11218,8 @@
             }
         }
         function reset() {
-            led.x = W / 2; led.y = H / 2; led.pa = false; led.ut = true;
-            slider.value = '10'; jordChk.checked = true; linjerChk.checked = false;
+            led.x = W / 2; led.y = H / 2; led.pa = true; led.ut = true;
+            slider.value = '10'; kompassChk.checked = false; linjerChk.checked = true;
             drag = null;
             stallNalar();
             syncText();
@@ -11265,7 +11269,7 @@
         omBtn.addEventListener('click', function () { reset(); });
         slider.addEventListener('input', function () { syncText(); kick(); });
         linjerChk.addEventListener('change', function () { render(); });
-        jordChk.addEventListener('change', function () { syncText(); kick(); });
+        kompassChk.addEventListener('change', function () { stallNalar(); syncText(); kick(); });
 
         function isFs() {
             return document.fullscreenElement === card || document.webkitFullscreenElement === card;

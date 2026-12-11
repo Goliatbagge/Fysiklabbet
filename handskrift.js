@@ -33034,46 +33034,18 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
-  /* ---------------- scen: flödestäthet ur känd kraft (fy2-3.5 Ex 2) ---- */
+  /* ---------------- scen: flödestäthet ur känd kraft (fy2-3.5 Ex 2) ----
+   * Ingen skiss: den skulle bara upprepa de givna värdena (REGEL RITA BARA
+   * AV DET SOM BEHÖVS). Formeln först, sedan klammern och insättningen. */
   function layoutFlodestathet(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var wy = 168;
 
-    T.tanke(T.figurBubble(290, [
-      [['Ritar ledaren i fältet, med']],
-      [['strömmen genom den och kraften']],
-      [['den känner.']]
-    ], 288));
-    (function () {
-      for (var j = 0; j < 4; j++) {
-        var yy = wy - 57 + j * 38;
-        T.line([130, yy], [390, yy]);
-        T.arrowHead(266, yy, 234, yy, 9);
-      }
-    })();
-    T.pause(150);
-    T.line([300, wy - 74], [300, wy + 74]);       /* ledaren */
-    T.stepEnd();
-
-    T.tanke(T.figurBubble(290, [
-      [['Skriver in ledarens längd,']],
-      [['strömmen och kraften.']],
-      [['Flödestätheten ', 0], ['B', 1], [' söker jag.', 0]]
-    ], 288));
-    T.arrow([300, wy - 74], [300, wy - 100], BLUE);
-    T.lbl('I=2,2 A', 312, wy - 92, BLUE);
-    T.pause(150);
-    T.dblArrow([272, wy - 74], [272, wy + 74], BLUE);
-    T.lbl('l=25 mm', 164, wy + 96, BLUE);
-    T.pause(150);
-    T.lbl('F=75 mN', 288, wy + 96, BLUE);
-    T.stepEnd();
-
-    var y = 386;
-    T.tanke(T.bubble(120, T.bubbleTop(wy + 96), bw, [
-      [['Kraften på en strömförande']],
-      [['ledare i ett magnetfält.']]
+    var y = 190;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Ledaren är vinkelrät mot']],
+      [['fältet, så kraften är B·I·l.']],
+      [['Jag löser ut ', 0], ['B', 1], ['.', 0]]
     ]));
     T.str('Magnetisk kraft på ledare', padL, y, null, 0.62);
     T.pause(300);
@@ -33115,10 +33087,10 @@
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['1,4 T är ett kraftigt fält — som']],
-      [['i en MR-kamera. Rimligt att det']],
-      [['krävs för en märkbar kraft på']],
-      [['en så kort ledare!']]
+      [['1,4 T är ett starkt fält, ungefär']],
+      [['som i en MR-kamera. Det är']],
+      [['rimligt för en märkbar kraft på']],
+      [['en så kort ledare.']]
     ]));
     T.underline(T.str('Svar: 1,4 T', padL, y), y);
     T.stepEnd();
@@ -33128,36 +33100,27 @@
 
   /* ---------------- scen: kraft mellan två ledare (fy2-3.5 Ex 3) -------
    * Beloppet ur formeln för kraften mellan två parallella ledare, och
-   * riktningen ur den vänstra ledarens fält + högerhandsregeln. */
+   * riktningen ur den vänstra ledarens fält + högerhandsregeln. Ledarna
+   * ses i tvärsnitt med strömmen in i planet, som i uppgiftens figur. */
   function layoutTvaledare(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var lx = 190, rx = 340, yT = 78, yB = 246;
+    var lx = 150, rx = 380, wy = 190;
 
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
-      T.line([lx, yB], [lx, yT]);
-      T.arrowHead(lx, yT, lx, yT + 40, 10);
-      T.line([rx, yB], [rx, yT]);
-      T.arrowHead(rx, yT, rx, yT + 40, 10);
+      T.symIn(lx, wy, 12);
+      T.symIn(rx, wy, 12);
+      T.lbl('I', lx - 58, wy + 6);
+      T.lbl('I', rx - 4, wy + 36);
+      T.dblArrow([lx, wy + 56], [rx, wy + 56]);
+      T.lbl('3,0 cm', (lx + rx) / 2 - 36, wy + 82);
     });
 
-    T.tanke(T.figurBubble(290, [
-      [['Skriver in strömmarna och']],
-      [['avståndet mellan ledarna. Jag']],
-      [['räknar på en meter av dem.']]
-    ], 296));
-    T.lbl('I_1=1,5 A', lx - 100, yT + 92, BLUE);
-    T.lbl('I_2=1,5 A', rx + 16, yT + 92, BLUE);
-    T.pause(150);
-    T.dblArrow([lx, yB + 26], [rx, yB + 26], BLUE);
-    T.lbl('d=3,0 cm', lx + 8, yB + 54, BLUE);
-    T.stepEnd();
-
-    var y = 396;
-    T.tanke(T.bubble(120, T.bubbleTop(yB + 54), bw, [
-      [['Två strömförande ledare drar i']],
+    var y = 330;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Två strömförande ledare påverkar']],
       [['varandra. Kraften beror på båda']],
       [['strömmarna och på avståndet.']]
     ]));
@@ -33203,18 +33166,26 @@
     /* ---- riktningen ---- */
     y += adv + 1.7 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Nu riktningen. Den vänstra']],
-      [['ledarens fält kröker sig medurs']],
-      [['och pekar IN i planet vid den']],
-      [['högra ledaren.']]
+      [['Nu riktningen. Strömmen går in']],
+      [['i planet, så den vänstra']],
+      [['ledarens fält går medurs. Vid']],
+      [['den högra ledaren pekar det nedåt.']]
     ]));
+    T.circle(lx, wy, 36, BLUE);
+    T.arrowHead(lx + 7, wy - 36, lx - 5, wy - 36, 9, BLUE);
+    T.arrowHead(lx - 7, wy + 36, lx + 5, wy + 36, 9, BLUE);
+    T.pause(150);
+    T.arrow([rx + 26, wy - 24], [rx + 26, wy + 24], BLUE);
+    T.lbl('B', rx + 36, wy + 18, BLUE);
+    T.stepEnd();
+
     T.str('Högerhandsregeln på den högra ledaren', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
-    T.str('tummen: strömmen uppåt', padL, y, null, 0.62);
+    T.str('tummen: strömmen in i planet', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
-    T.str('pekfingret: fältet in i planet', padL, y, null, 0.62);
+    T.str('pekfingret: fältet nedåt', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
     T.str('långfingret: kraften åt vänster', padL, y, null, 0.62);
@@ -33226,19 +33197,18 @@
       [['stor motriktad kraft på den']],
       [['vänstra ledaren.']]
     ]));
-    T.arrow([rx - 10, 160], [rx - 62, 160], BLUE);
-    T.lbl('F', rx - 80, 154, BLUE);
+    T.arrow([rx - 16, wy], [rx - 70, wy], BLUE);
+    T.lbl('F', rx - 58, wy - 12, BLUE);
     T.pause(150);
-    T.arrow([lx + 10, 200], [lx + 62, 200], BLUE);
-    T.lbl('F', lx + 68, 194, BLUE);
+    T.arrow([lx + 16, wy], [lx + 70, wy], BLUE);
+    T.lbl('F', lx + 54, wy - 12, BLUE);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Krafterna pekar mot varandra:']],
-      [['ledarna dras ihop. Strömmar åt']],
-      [['samma håll attraherar — det']],
-      [['stämmer med kursboken!']]
+      [['Krafterna pekar mot varandra,']],
+      [['så ledarna dras ihop. Strömmar']],
+      [['åt samma håll attraherar.']]
     ]));
     T.underline(T.str('Svar: 15 µN, attraherande', padL, y), y);
     T.stepEnd();

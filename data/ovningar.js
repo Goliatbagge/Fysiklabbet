@@ -80300,7 +80300,7 @@ $$ F = 0{,}50 \\cdot 4{,}0 \\cdot 0{,}30 = 0{,}60\\ \\mathrm{N} $$
         },
         {
             level: 1,
-            question: `En rak ledare med längden $0{,}50\\ \\mathrm{m}$ ligger i ett magnetfält $B = 0{,}80\\ \\mathrm{T}$ och påverkas av kraften $1{,}2\\ \\mathrm{N}$. Vilken är strömmen i ledaren?`,
+            question: `En rak ledare med längden $0{,}50\\ \\mathrm{m}$ ligger vinkelrätt mot fältlinjerna i ett magnetfält med $B = 0{,}80\\ \\mathrm{T}$ och påverkas av kraften $1{,}2\\ \\mathrm{N}$. Vilken är strömmen i ledaren?`,
             answer: { value: 3.0, unit: 'A' },
             solution: `Vi löser ut strömmen ur $F = BIl$:
 
@@ -80310,7 +80310,7 @@ $$ I = \\frac{F}{B\\cdot l} = \\frac{1{,}2}{0{,}80 \\cdot 0{,}50} = 3{,}0\\ \\ma
         },
         {
             level: 1,
-            question: `En $25\\ \\mathrm{cm}$ lång rak ledare för strömmen $2{,}5\\ \\mathrm{A}$ och påverkas av den magnetiska kraften $0{,}50\\ \\mathrm{N}$. Bestäm den magnetiska flödestätheten.`,
+            question: `En $25\\ \\mathrm{cm}$ lång rak ledare ligger vinkelrätt mot fältlinjerna i ett magnetfält. Strömmen genom ledaren är $2{,}5\\ \\mathrm{A}$, och den magnetiska kraften på ledaren är $0{,}50\\ \\mathrm{N}$. Bestäm den magnetiska flödestätheten.`,
             answer: { value: 0.80, unit: 'T' },
             solution: `Vi löser ut flödestätheten:
 

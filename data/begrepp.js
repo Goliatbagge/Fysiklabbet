@@ -1890,6 +1890,30 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'koronagraf',
+    term: 'Koronagraf',
+    former: ['koronagraf', 'koronagrafen', 'koronagrafer', 'koronagraferna'],
+    kort: 'Ett instrument i ett teleskop som stänger ute det starka ljuset från en stjärna, så att det svaga ljuset från planeter och stoftskivor runt stjärnan blir synligt.',
+    relaterade: ['exoplanet', 'diffraktion'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du försöker se en eldfluga som flyger alldeles intill en stark strålkastare. Eldflugan finns där, men strålkastaren bländar så mycket att du aldrig ser den. Så är det att leta efter planeter kring andra stjärnor: en stjärna kan lysa hundratals miljoner gånger starkare än en planet som kretsar runt den, och planetens svaga ljus drunknar i stjärnans sken.' },
+      { type: 'p', html: 'En koronagraf löser det genom att skymma stjärnan inne i teleskopet. Det enklaste sättet är en liten mask som täcker stjärnans bild, ungefär som när du håller upp handen framför solen för att se något bredvid den. Men ljus böjer av runt kanter (diffraktion), och ojämnheter i speglarna sprider ljuset, så en del av stjärnljuset läcker ändå förbi. Moderna koronagrafer har därför fler masker och speglar vars yta kan formas om med tusentals små ställdon. Instrumentet mäter hur mycket ljus som fortfarande slipper igenom och justerar speglarna tills ljuset tar ut sig självt i området där planeterna ska sökas.' },
+      { type: 'p', html: 'Namnet kommer från solforskningen. Den första koronagrafen byggdes på 1930-talet av den franske astronomen Bernard Lyot för att kunna se solens korona, den tunna yttre atmosfären som annars bara syns vid en total solförmörkelse. I dag används tekniken både på marken och i rymdteleskop, och målet är att en dag kunna fotografera jordlika planeter kring andra stjärnor.' }
+    ]
+  },
+  {
+    id: 'herbig-haro-objekt',
+    term: 'Herbig-Haro-objekt',
+    former: ['herbig-haro-objekt', 'herbig-haro-objektet', 'herbig-haro-objekten'],
+    kort: 'En lysande fläck i rymden där en gasstråle från en nyfödd stjärna krockar med gasen och stoftet runt omkring och hettar upp det.',
+    relaterade: ['protostjarna', 'ackretionsskiva'],
+    body: [
+      { type: 'p', html: 'När en stjärna bildas faller gas in mot den från en snurrande skiva. Allt kan inte falla in. En del av gasen slungas i stället ut i två smala strålar, åt var sitt håll längs stjärnans rotationsaxel, med hastigheter på hundratals kilometer i sekunden.' },
+      { type: 'p', html: 'Själva strålen är svår att se. Men där den krockar med den långsammare gasen runt omkring bildas chockvågor, ungefär som när en snabb båt plöjer genom stilla vatten. I chockvågorna värms gasen upp och börjar lysa, och då blir strålens väg synlig som en rad små, ljusa knutar och bågar. Det är de fläckarna som kallas Herbig-Haro-objekt, efter de två astronomer som kring 1950 först studerade dem närmare, George Herbig och Guillermo Haro.' },
+      { type: 'p', html: 'Eftersom stjärnorna bildas djupt inne i stoftmoln är många Herbig-Haro-objekt dolda i synligt ljus. I infrarött syns de bättre, bland annat för att uppvärmda vätemolekyler lyser just där. Strålarna avslöjar alltså var nya stjärnor håller på att födas, även när stjärnan själv inte går att se. De lever inte länge: på några tusen år flyttar sig knutarna märkbart och bleknar bort.' }
+    ]
+  },
+  {
     id: 'diffraktion',
     term: 'Diffraktion',
     former: ['diffraktion', 'diffraktionen', 'diffraktera', 'diffrakterar', 'diffrakterat', 'diffraktiv', 'diffraktivt', 'diffraktiva', 'ljusdiffraktion', 'ljusdiffraktionen', 'elektrondiffraktion', 'elektrondiffraktionen', 'röntgendiffraktion', 'röntgendiffraktionen'],

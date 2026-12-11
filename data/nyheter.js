@@ -107,6 +107,82 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-12-romans-forsta-bilder",
+    date: "2026-12-12",
+    title: "Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn",
+    deck: "NASA:s nya rymdteleskop Roman har visat sina första bilder. Det fotograferade Vintergatans centrum med 300 miljoner stjärnor på mindre än ett dygn, och skärmade av mer än 99,9999 procent av ljuset från en närliggande stjärna.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-12-romans-forsta-bilder.jpg",
+    imageAlt: "Orionnebulosan i infrarött ljus: ett ljusblått hålrum av glödande gas i mitten, omgivet av rödbruna och violetta stoftmoln med tusentals stjärnor utspridda över hela bilden.",
+    imageCredit: "Bild: NASA, STScI, Caltech/IPAC. Bildbehandling: Joseph DePasquale, Robert Hurt, Alyssa Pagan, Dario Fadda och Maxime Rizzo. Utsnitt.",
+    tags: ["astronomi", "nancy grace roman", "rymdteleskop", "teleskop", "infrarött", "upplösning", "diffraktion", "koronagraf", "exoplaneter", "gravitationslinsning", "mikrolinsning", "orionnebulosan", "vintergatan", "nasa"],
+    sources: [
+      { name: "NASA — NASA Releases First Images From Nancy Grace Roman Space Telescope (pressmeddelande 26-101, 7 december 2026)", url: "https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" },
+      { name: "NASA — NASA's Roman Image of Orion Nebula Showcases Widespread Star Birth", url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/" },
+      { name: "NASA — NASA's Roman Reveals Milky Way Heart, Home of Monster Black Hole", url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-milky-way-heart-home-of-monster-black-hole/" },
+      { name: "NASA — NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex", url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/" },
+      { name: "NASA — NASA's Roman Reveals Cosmic Confetti Sprinkled in Distant Galaxy Cluster", url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-reveals-cosmic-confetti-sprinkled-in-distant-galaxy-cluster/" },
+      { name: "NASA — NASA's Roman Successfully Masks Glare of Nearby Star Beta Carinae", url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/" },
+      { name: "NASA — presskit för Nancy Grace Roman Space Telescope (augusti 2026)", url: "https://assets.science.nasa.gov/content/dam/science/missions/rst/education/aug%20Roman%20Press%20Kit-508compliant.pdf" },
+      { name: "NASA — Roman Wide Field Instrument, teknisk beskrivning", url: "https://roman.gsfc.nasa.gov/science/WFI_technical.html" },
+      { name: "Physics World — NASA releases dazzling first images from the Nancy Grace Roman Telescope (december 2026)", url: "https://physicsworld.com/a/nasa-releases-dazzling-first-images-from-the-nancy-grace-roman-telescope/" }
+    ],
+    research: null,
+    larare: {
+      moment: [
+        { label: "Ljus, diffraktion och interferens", href: "katalog.html?id=fy2-4.2" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" },
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" }
+      ],
+      fragor: [
+        "Roman och Hubble har lika stora huvudspeglar och har därför samma diffraktionsgräns vid samma våglängd, men Roman ser minst hundra gånger större del av himlen i varje bild. Vad krävs av kameran för att ett större synfält inte ska göra bilden suddigare, och varför går det inte att få samma resultat genom att bara byta till ett vidvinkelobjektiv?",
+        "Upplösningen blir sämre ju längre våglängden är, enligt $\\alpha \\approx 1{,}22 \\cdot \\dfrac{\\lambda}{D}$. Ändå väljer man infrarött ljus för att studera stjärnbildningsområden. Vad vinner man, och vad förlorar man?",
+        "Koronagrafen skärmar av mer än 99,9999 procent av stjärnljuset, men målet är att se planeter vars stjärna lyser tio miljoner gånger starkare än de själva. Räcker avskärmningen ensam? Vad mer behövs för att en planet ska gå att skilja från det ljus som läcker igenom?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'I måndags visade NASA de första bilderna från rymdteleskopet Nancy Grace Roman, som sköts upp den 30 augusti. Bilderna presenterades vid American Geophysical Unions årsmöte i San Francisco: sex bilder och en film, tagna medan teleskopet fortfarande testas och kalibreras. Den största bilden består av mer än tio miljarder bildpunkter.' },
+      { type: 'p', html: 'Den bilden visar Vintergatans centrum. Den är sammanfogad av 28 bildfält och rymmer över 300&nbsp;miljoner stjärnor, och den togs på mindre än ett dygn. Ändå är den inte så skarp som Romans bilder kan bli.' },
+      { type: 'quote', html: 'Hur slående den än är, så är det här Romans tidiga, yrvakna morgonblick, tagen innan fokus var exakt inställt. Nu har Roman gnuggat sömnen ur ögonen och samlar in ännu skarpare bilder.', cite: 'Julie McEnery, ledande projektforskare för Roman vid NASA:s Goddard Space Flight Center (översatt)' },
+
+      { type: 'h2', text: 'Brett och skarpt på samma gång' },
+      { type: 'p', html: 'Ett teleskop brukar få välja: antingen ser det en stor del av himlen, eller så ser det detaljer. Roman gör båda. Huvudspegeln är 2,4&nbsp;meter bred, lika stor som Hubbles, men varje bild täcker en himmelsyta som är minst hundra gånger större än den Hubble fångar i en bild. Bakom spegeln sitter 18 detektorer med sammanlagt 300&nbsp;miljoner bildpunkter.' },
+      { type: 'p', html: 'Hur små detaljer ett teleskop kan skilja åt bestäms av diffraktion. Eftersom spegeln har en begränsad storlek böjs ljuset av en aning, så en stjärna avbildas aldrig som en perfekt punkt utan som en liten fläck. Två stjärnor går att skilja åt om vinkeln mellan dem är minst ungefär' },
+      { type: 'p', html: '$$\\alpha \\approx 1{,}22 \\cdot \\dfrac{\\lambda}{D}$$' },
+      { type: 'p', html: 'där $\\lambda$ är ljusets våglängd och $D$ spegelns diameter. Med $\\lambda = 1{,}0\\ \\text{µm}$ och $D = 2{,}4\\ \\mathrm{m}$ blir vinkeln omkring $5 \\cdot 10^{-7}$&nbsp;radianer, ungefär en tiondels bågsekund. Det motsvarar att se ett mynt som är 2,5&nbsp;cm brett på fem mils avstånd. Den skärpan har Hubble också haft, men bara i ett litet synfält. Roman har den över en yta som är större än fullmånen.' },
+      { type: 'p', html: 'Det syns i tidsåtgången. Bilden av Carinanebulosan, omkring 7&nbsp;500&nbsp;ljusår bort, täcker 19&nbsp;000 kvadratljusår och innehåller mer än två miljoner stjärnor. Roman tog den på nio timmar. Enligt NASA hade tidigare teleskop behövt mer än en månad för att täcka samma yta lika skarpt.' },
+
+      { type: 'h2', text: 'Infrarött ljus tar sig igenom stoftet' },
+      { type: 'p', html: 'Orionnebulosan ligger omkring 1&nbsp;500&nbsp;ljusår bort och är det närmaste område där tunga stjärnor bildas. Hubble fotograferade dess ljusaste del för mer än 30 år sedan och hittade skivor av gas och stoft kring unga stjärnor, skivor där planeter kan bildas. Roman täckte hela nebulosan med åtta bildfält på omkring tio timmar.' },
+      { type: 'p', html: 'Mycket av det som händer i nebulosan är dolt i synligt ljus. Stjärnorna bildas inne i moln av stoft, och stoftkornen är oftast mindre än en mikrometer. Sådana korn absorberar och sprider kortvågigt ljus betydligt effektivare än långvågigt. Romans detektorer känner ljus med våglängder mellan 0,48 och 2,3&nbsp;mikrometer, alltså en bit in i det nära infraröda, och där blir molnen delvis genomskinliga.' },
+      { type: 'p', html: 'I bilden syns därför protostjärnor som fortfarande ligger inbäddade i stoft, och smala strålar av gas som de nyfödda stjärnorna skjuter ut. Strålarna syns först när de krockar med gasen och stoftet runt omkring. Där bildas chockvågor som hettar upp gasen så att den lyser, och i Romans infraröda ljus lyser framför allt uppvärmda vätemolekyler. Så avtecknar sig strålens väg. Sådana lysande fläckar kallas Herbig-Haro-objekt.' },
+
+      { type: 'image', src: 'nyheter/bilder/2026-12-12-romans-forsta-bilder-2.jpg', alt: 'Ett tätt, orangegult hav av stjärnor med mörka stråk av stoft som slingrar sig genom bilden. Mitt i bilden är stjärnorna så tätt packade att de flyter ihop till ett ljusare gult område.', caption: 'Inzoomat på Vintergatans centrum i Romans mosaik. De mörka stråken är stoftmoln som skymmer stjärnorna bakom.', credit: 'Bild: NASA, STScI, Caltech/IPAC. Bildbehandling: Alyssa Pagan, Joseph DePasquale, Robert Hurt, Dario Fadda och Maxime Rizzo.' },
+
+      { type: 'h2', text: 'Stjärnor med tolv spikar' },
+      { type: 'p', html: 'De ljusaste stjärnorna i Romans bilder har tolv smala, spetsiga strålar runt sig. Strålarna finns inte på himlen utan uppstår i teleskopet. Den lilla sekundärspegeln, som tar emot ljuset från huvudspegeln, hålls på plats av stag, och vid stagen diffrakteras ljuset. En rak kant sprider ljuset vinkelrätt mot sig själv, och därför bildas raka strålar. Mönstret beror på hur stagen sitter och på spegelns form, och varje teleskop har sitt eget. Webbs stjärnor har till exempel åtta spikar, och de sex största kommer inte från stagen utan från kanterna på de sexkantiga spegelsegmenten.' },
+
+      { type: 'h2', text: 'En stjärna som skärmas av' },
+      { type: 'p', html: 'Den sjunde visningen är en film, och den visar det man inte ser. Roman riktades mot stjärnan Beta Carinae, 113&nbsp;ljusår bort, med sitt andra instrument, en koronagraf. Den är byggd för att stänga ute ljuset från en stjärna och släppa igenom det svaga ljus som planeter och stoftskivor runt stjärnan reflekterar. Det behövs, eftersom en stjärna kan lysa hundratals miljoner gånger starkare än sina planeter.' },
+      { type: 'p', html: 'Koronagrafen blockerade mer än 99,9999&nbsp;% av stjärnans ljus, alltså släppte den igenom mindre än en miljondel. Den använder små masker och böjbara speglar med tusentals ställdon under ytan. Ytan kan formas med en noggrannhet på omkring 10&nbsp;pikometer, en tiondel av en väteatoms diameter. Teamet arbetade i flera dussin varv på ungefär en timme vardera: teleskopet mätte hur mycket ljus som fortfarande läckte igenom, datorer på jorden räknade ut hur speglarna skulle ändras, och sedan gjordes nästa varv.' },
+      { type: 'p', html: 'Beta Carinae valdes eftersom stjärnan är ljusstark och inte har några kända planeter som kunde störa provet. Kravet för att koronagrafen ska räknas som lyckad är att den kan avbilda planeter och stoftskivor vars stjärna lyser tio miljoner gånger starkare än de själva, med en signal som är minst fem gånger starkare än bruset. Målet är planeter stora som Jupiter, på ungefär samma avstånd från sin stjärna som Jupiter har från solen.' },
+
+      { type: 'image', src: 'nyheter/bilder/2026-12-12-romans-forsta-bilder-3.jpg', alt: 'Många galaxer i olika färger mot svart bakgrund. I mitten en stor, rundad, gulbrun galax, och längs dess övre högra kant löper en tunn blå båge av ljus.', caption: 'Ett utsnitt ur bilden av galaxhopen Abell 3128. Den gulbruna galaxen i mitten ligger långt bakom hopen, och den blå bågen är ljus från en ännu avlägsnare galax som böjts av av den främre galaxens gravitation.', credit: 'Bild: NASA, Caltech/IPAC, STScI. Bildbehandling: Robert Hurt, Alyssa Pagan, Joseph DePasquale, Dario Fadda, Vihang Mehta och Maxime Rizzo.' },
+
+      { type: 'h2', text: 'Från stillbilder till film' },
+      { type: 'p', html: 'Bilderna är en försmak av Romans stora kartläggningar, som börjar senast den 1 januari 2027. En av dem riktas mot Vintergatans centrum. Under sammanlagt 438&nbsp;dygn utspridda över fem år ska Roman fotografera samma områden var tolfte minut. Bilderna blir en film där stjärnor tillfälligt blir ljusare. Det händer när ett föremål, till exempel en planet eller ett svart hål, passerar nästan exakt framför en avlägsen stjärna och dess gravitation böjer stjärnans ljus som en lins. Metoden kallas mikrolinsning och kan avslöja planeter som knappt går att hitta på andra sätt, också sådana som inte kretsar kring någon stjärna alls. Dessutom väntas Roman hitta omkring 100&nbsp;000 planeter som syns när de passerar framför sin stjärna och skymmer en liten del av dess ljus.' },
+      { type: 'p', html: 'Allt Roman fotograferar blir fritt tillgängligt så snart det har behandlats. Varje dygn skickar teleskopet 1,4&nbsp;terabyte data till markstationer i New Mexico, Australien och Japan.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Bilderna av Vintergatans centrum och Orionnebulosan stod inte på det ursprungliga schemat. Teleskopet fungerade så bra från början att det blev tid över för Vintergatsbilden, och Orion fick plats i en lucka i schemat.',
+        'I en liten del av Orionbilden hittade astronomerna en spiralgalax som ingen hade katalogiserat tidigare. Den ligger långt bakom nebulosan och syns genom stoftet.',
+        'Bilden av Stora magellanska molnet, en liten granngalax till Vintergatan, tog omkring 28&nbsp;timmar, gav 2,5&nbsp;terabyte data och visar 10 till 15&nbsp;miljoner stjärnor.',
+        'Galaxen Fornax&nbsp;A, omkring 65&nbsp;miljoner ljusår bort, fick plats i ett enda bildfält, som tog nio timmar. Enligt NASA hade andra teleskop behövt mer än 100 bilder och över en månad.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-11-elektronen-och-fotonen",
     date: "2026-12-11",
     title: "En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut",

@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Thu, 10 Dec 2026 02:25:39 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 02:29:03 GMT</lastBuildDate>
+    <item>
+      <title>En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-11-elektronen-och-fotonen</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-11-elektronen-och-fotonen</guid>
+      <pubDate>Fri, 11 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Kvantfysik</category>
+      <description>I ett elektronmikroskop i Göttingen har forskare låtit en fri elektron passera på båda sidor om ett litet prisma samtidigt. Fotonen som elektronen sänder ut får en polarisation som beror på vilken väg elektronen tog, och mätningar visar att elektronen och fotonen blir sammanflätade. Det är första gången sammanflätning mellan en fri elektron och en foton har påvisats på det här sättet.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-11-elektronen-och-fotonen.jpg" length="544875" type="image/jpeg"/>
+    </item>
     <item>
       <title>Starkaste beläggen hittills för att myonen får sin massa av higgsfältet</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-10-higgs-och-myonerna</link>
@@ -177,15 +186,6 @@
       <category>Astronomi</category>
       <description>Den 18 november 2026 blev rymdsonden Voyager 1 det första föremål som människor har skickat ett helt ljusdygn bort, nästan 26 miljarder kilometer. En radiosignal behöver nu ett dygn för att nå sonden och ett dygn till för att svaret ska komma tillbaka.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort.jpg" length="153252" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Skakade stålkulor minns hur de svalnade</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-21-kulorna-som-minns</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-21-kulorna-som-minns</guid>
-      <pubDate>Sat, 21 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Termodynamik</category>
-      <description>Fysiker i Spanien har skakat 4 711 små stålkulor mellan två plattor och sänkt skakningen. När den sedan höjdes en aning igen, så att kulorna borde ha stannat på den fart de hade, fortsatte de att sakta in en stund, som om de mindes att de var på väg nedåt. Det är första gången den här minneseffekten har setts i temperaturen hos ett skakat granulärt material.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-21-kulorna-som-minns.jpg" length="169483" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

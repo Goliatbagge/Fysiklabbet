@@ -12266,7 +12266,7 @@
                 renderer.setPixelRatio(dpr);
                 renderer.setSize(w, h, false);
                 cam.aspect = w / h;
-                var R = RADIE * 0.8;
+                var R = RADIE * 1.08;   // hela ledaren med pilen och I ska synas
                 var fovV = cam.fov * Math.PI / 180;
                 var fovH = 2 * Math.atan(Math.tan(fovV / 2) * cam.aspect);
                 var d = R / Math.sin(Math.min(fovV, fovH) / 2);

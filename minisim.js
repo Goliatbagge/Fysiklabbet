@@ -11102,12 +11102,25 @@
             if (!linjerChk.checked || !led.pa) return;
             ctx.strokeStyle = COL_LINJE; ctx.fillStyle = COL_LINJE; ctx.lineWidth = 1.5;
             var s = led.ut ? 1 : -1;
-            [34, 70, 112, 160].forEach(function (r) {
+            // Linjernas täthet ska vara proportionell mot fältet B = k · I / d.
+            // Lika många linjer mellan varje par grannlinjer betyder att
+            // ∫B dd är lika stort mellan dem, alltså lika stort steg i
+            // I · ln d. Radierna blir en geometrisk följd r = R0 · qⁿ med
+            // q = e^(C / I): tätare nära ledaren, och tätare överallt när
+            // strömmen ökar. C är vald så att 10 A ger q = 1,4.
+            var R0 = 30, C = 10 * Math.log(1.4);
+            var q = Math.exp(C / strom()), rMax = Math.hypot(W, H);
+            var senastePil = -1e9;
+            for (var r = R0; r < rMax; r *= q) {
                 ctx.beginPath(); ctx.arc(led.x, led.y, r, 0, Math.PI * 2); ctx.stroke();
-                // pilspetsar mitt på linjen, rakt ovanför och under ledaren
-                pil(led.x, led.y - r, -s, 0);
-                pil(led.x, led.y + r, s, 0);
-            });
+                // pilspetsar mitt på linjen, rakt ovanför och under ledaren;
+                // där linjerna ligger tätt får bara var och varannan en pil
+                if (r - senastePil >= 16) {
+                    pil(led.x, led.y - r, -s, 0);
+                    pil(led.x, led.y + r, s, 0);
+                    senastePil = r;
+                }
+            }
         }
         function drawNal(n) {
             var c = Math.cos(n.a), s = Math.sin(n.a);

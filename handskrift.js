@@ -32938,19 +32938,19 @@
     forritad(T, function () {
       (function () {
         for (var j = 0; j < 4; j++) {
-          var yy = 90 + j * 38;
+          var yy = 160 + j * 38;
           T.line([130, yy], [380, yy]);
           T.arrowHead(268, yy, 236, yy, 9);     /* spets MITT på fältlinjen */
         }
       })();
       T.pause(150);
-      T.symIn(300, 166, 13);
-      T.lbl('B', 392, 96, BLUE);
-      T.lbl('I', 300, 202, BLUE);
+      T.symIn(300, 236, 13);
+      T.lbl('B', 392, 166, BLUE);
+      T.lbl('I', 300, 272, BLUE);
     });
 
-    var y = 340;
-    T.tanke(T.bubble(120, T.bubbleTop(268 + 96), bw, [
+    var y = 410;
+    T.tanke(T.bubble(120, T.bubbleTop(338 + 96), bw, [
       [['Högerhanden: tummen längs']],
       [['strömmen, pekfingret längs']],
       [['fältet, så pekar långfingret']],
@@ -32971,8 +32971,8 @@
     T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
       [['Jag ritar in kraften i figuren.']]
     ]));
-    T.arrow([300, 182], [300, 236], BLUE);
-    T.lbl('F', 312, 226, BLUE);
+    T.arrow([300, 252], [300, 306], BLUE);
+    T.lbl('F', 312, 296, BLUE);
     T.stepEnd();
 
     y += adv + 1.4 * F;

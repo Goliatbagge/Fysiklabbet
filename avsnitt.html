@@ -435,7 +435,7 @@
                         let label = title
                             ? escapeHtml(title).replace(/\*([^*]+)\*/g, '<em>$1</em>')
                             : I18N.t(arKuriosa ? 'Kuriosa' : arForklaring ? 'Förklaring' : 'Härledning');
-                        if (arKuriosa && title && !/^\s*kuriosa\b/i.test(title)) label = I18N.t('Kuriosa') + ': ' + label;
+                        if (arKuriosa && title && !/^\s*kuriosa\b/i.test(title) && title.indexOf(':') < 0) label = I18N.t('Kuriosa') + ': ' + label;
                         let attr = '';
                         if (arForklaring || arKuriosa) {
                             // Ankare som för rutorna nedan, så att ?block= kan

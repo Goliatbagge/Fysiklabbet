@@ -5405,11 +5405,15 @@ body.lab-sim.bg-gray-950 .lab-header {
 /* Blockrubrikerna i teorin: halvfet grotesk i normalt skiftläge i stället
    för spärrade versaler. Formeln i rubriken sätts lite större än texten
    (1,12 em, avvägt i skärmdump mot rubrikens versalhöjd), och KaTeX
-   versaliseras fortfarande aldrig (regeln .katex ovan). */
+   versaliseras fortfarande aldrig (regeln .katex ovan).
+   Storleken följer textstorleksglidaren: --text-skala i teorivyn och
+   --pres-skala i presentationsläget (rubrikerna stod kvar på 14,5 px när
+   brödtexten förstorades, påpekat 2026-12-11). Utanför glidarnas rutor
+   är båda variablerna osatta och faktorn 1. */
 .lab-block-title,
 .formel-harledning > summary {
     font-family: var(--lab-font-sans);
-    font-size: 14.5px;
+    font-size: calc(14.5px * var(--text-skala, 1) * var(--pres-skala, 1));
     font-weight: 700;
     letter-spacing: -0.005em;
     text-transform: none;

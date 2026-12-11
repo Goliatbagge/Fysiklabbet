@@ -455,6 +455,13 @@ node .claude/verify-sitemap.js
 # statistiken. Se "Besöksstatistik" nedan.
 node .claude/verify-analytics.js
 
+# Verifiera att varje inbäddad genomgångsfilm har RÄTT miniatyr, titel och
+# beskrivning på YouTube (KÖR FÖRE PUSH när en film laddats upp eller dess
+# miniatyr bytts!) — jämför YouTube-miniatyren med den lokala miniatyren i
+# .shots/genomgang-video/<id>/yt/ och med alla andra filmers. Se
+# "Genomgångsfilmer läggs in i sitt avsnitt" punkt 5. Kräver nätverk + Pillow.
+python .claude/verify-yt-miniatyr.py [avsnitts-id …]
+
 # Uppläsning (talsyntes).
 # ⛔ BORTTAGEN FRÅN SAJTEN (2026-10-05, uttrycklig begäran): spelaren i
 # katalog.html, tts.js och prototyp-tts.html är borttagna, så inget ljud
@@ -1865,6 +1872,19 @@ på sajten. Gör så här:
    samma dag räcker en gemensam rad.
 4. En punkt i `.claude/nyhetsbrev/planerat.md`, så att filmen nämns i nästa
    veckobrev.
+5. **`python .claude/verify-yt-miniatyr.py <id>` innan du pushar.** Visningsbilden
+   i spelaren är miniatyren på YouTube, inte något i repot, och den kan vara
+   fel utan att något ser trasigt ut. Skriptet jämför YouTube-miniatyren med
+   den lokala `.shots/genomgang-video/<id>/yt/miniatyr.jpg` (och med alla
+   andra filmers), kontrollerar att YouTube-titeln börjar med avsnittets
+   nummer och att beskrivningen länkar till `katalog.html?id=<id>`. Felet
+   har hänt (upptäckt 2026-12-11): fy2-3.2 hade fått miniatyren
+   "Vattenvågor och brytningslagen" och fy2-2.9 både miniatyren och
+   beskrivningen från fy2-2.10. **Ladda upp miniatyren och klistra in
+   beskrivningen från filmens EGEN mapp, och kontrollera förhandsvisningen
+   i YouTube Studio innan du sparar.** YouTube kan ta någon minut att byta
+   bilden; kör om skriptet om det larmar direkt efter uppladdningen. Kör
+   det utan argument för att granska alla filmer.
 
 Delade avsnitt (fy2-1.1–1.3, som också visas som fy1-3.11–3.13) och härledda
 kurser (1b, 2b, 3b) får filmen automatiskt. Redigera alltid källavsnittet.

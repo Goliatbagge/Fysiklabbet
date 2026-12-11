@@ -11994,6 +11994,7 @@
             controls.appendChild(l);
             return c;
         }
+        var vandBtn = mkBtn('Vänd strömmen');
         var figurBtn = mkBtn('Vrid tillbaka');
         var snurrBtn = mkBtn('Snurra');
         var faltChk = mkCheck('Visa fältlinjer', true);
@@ -12003,7 +12004,7 @@
         info.className = 'minisim-info ms-brod';
         info.textContent = 'Dra i bilden för att vrida handen. Tummen pekar i strömmens riktning I, ' +
             'och fingrarna lindar sig runt ledaren i magnetfältets riktning B. Fältlinjerna under ' +
-            'handen går åt samma håll som fingrarna.';
+            'handen går åt samma håll som fingrarna. Vänd strömmen och se hur handen vänds.';
         card.appendChild(info);
         node.appendChild(card);
 
@@ -12032,7 +12033,17 @@
             var hand = new THREE.Group();
             rot.add(hand);
             var faltGrupp = new THREE.Group();
-            var del = hand;
+            // Handen (inte ledaren och fältet) sitter i en led som kan vridas
+            // ett halvt varv kring axeln mot betraktaren (z-axeln) genom
+            // ledaren, så att tummen pekar nedåt när strömmen vänds och
+            // fingrarna fortfarande syns framför ledaren.
+            var LX = 1.9, LZ = 2.65, LR = 0.55, PY = 2.5;
+            var led = new THREE.Group();
+            led.position.set(LX, PY, 0);
+            hand.add(led);
+            var del = new THREE.Group();
+            del.position.set(-LX, -PY, 0);
+            led.add(del);
 
             function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
             var SKIN = new THREE.MeshStandardMaterial({ color: lin(0xf0bd93), roughness: 0.7, metalness: 0 });
@@ -12089,7 +12100,6 @@
                 del.add(k);
             }
             // Nageln sitter på fingrets utsida, alltså bort från ledaren.
-            var LX = 1.9, LZ = 2.65, LR = 0.55;
             function utat(p, dir) {
                 var u = V(p.x - LX, 0, p.z - LZ);
                 var d = dir.clone().normalize();
@@ -12116,14 +12126,14 @@
                         depth: 1.6, bevelEnabled: true, bevelThickness: 0.75 + o, bevelSize: 0.6,
                         bevelSegments: 6, curveSegments: 20 });
                     g.translate(0, 0, -0.8);
-                    hand.add(new THREE.Mesh(g, mat));
+                    del.add(new THREE.Mesh(g, mat));
                 }
                 platta(0, SKIN);
                 platta(KANT, KONTUR);
                 var b = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), SKIN);
                 b.scale.set(2.6, 2.0, 1.05);
                 b.position.set(5.6, 2.1, 0.95);
-                hand.add(b);
+                del.add(b);
             })();
 
             // ---- underarmen och ärmen ----
@@ -12170,6 +12180,7 @@
                 return s;
             }
             var BLUE = '#2563c9', RED = '#c0392b';
+            var strom = null, faltPilar = [];
 
             // ---- ledaren med strömpilen ----
             (function () {
@@ -12181,9 +12192,16 @@
                 var spets = new THREE.Mesh(new THREE.ConeGeometry(1.15, HL, 28), mat);
                 spets.position.set(LX, Y1 + HL / 2, LZ);
                 hand.add(spets);
+                // strömpilen nedåt när strömmen är vänd
+                var spetsNed = new THREE.Mesh(new THREE.ConeGeometry(1.15, HL, 28), mat);
+                spetsNed.rotation.z = Math.PI;
+                spetsNed.position.set(LX, Y0 - HL / 2, LZ);
+                spetsNed.visible = false;
+                hand.add(spetsNed);
                 var s = textSprite('I', BLUE);
                 s.position.set(LX - 2.4, Y1 + 1.2, LZ);
                 hand.add(s);
+                strom = { upp: spets, ned: spetsNed, etikett: s, yUpp: Y1 + 1.2, yNed: Y0 - 1.2 };
             })();
 
             // ---- fältlinjerna: ringar runt ledaren med pilar moturs ----
@@ -12203,6 +12221,7 @@
                         kon.position.copy(p);
                         kon.quaternion.setFromUnitVectors(UPP, dir);
                         faltGrupp.add(kon);
+                        faltPilar.push({ kon: kon, dir: dir });
                     });
                 });
                 var s = textSprite('B', RED);
@@ -12229,6 +12248,40 @@
             hand.position.copy(mitt).multiplyScalar(-1);
 
             function ritaAlla() { renderer.render(sc, cam); }
+
+            // ---- vänd strömmen ----
+            // uppat: strömmen uppåt (tummen upp, fältet moturs sett ovanifrån)
+            var uppat = true, vandVinkel = 0, vandMal = 0;
+            var HANDMAT = [SKIN, NAGEL, ARM, KONTUR, KONTUR_ARM];
+            function satStrom() {
+                strom.upp.visible = uppat;
+                strom.ned.visible = !uppat;
+                strom.etikett.position.y = uppat ? strom.yUpp : strom.yNed;
+                faltPilar.forEach(function (f) {
+                    f.kon.quaternion.setFromUnitVectors(UPP, uppat ? f.dir : f.dir.clone().negate());
+                });
+                info.textContent = uppat
+                    ? 'Strömmen går uppåt: tummen pekar uppåt, och fingrarna och fältlinjerna går moturs sett ovanifrån.'
+                    : 'Strömmen går nedåt: handen är vänd så att tummen pekar nedåt, och fingrarna och fältlinjerna går medurs sett ovanifrån.';
+            }
+            function satVand() {
+                led.rotation.z = vandVinkel;
+                // handen tonas ned mitt i vridningen, så att den inte ser ut
+                // att skära genom ledaren
+                var f = Math.abs(Math.sin(vandVinkel));
+                var op = 1 - 0.85 * f;
+                HANDMAT.forEach(function (m) {
+                    m.transparent = op < 0.999;
+                    m.opacity = op;
+                    m.depthWrite = op >= 0.999;
+                });
+            }
+            vandBtn.addEventListener('click', function () {
+                uppat = !uppat;
+                vandMal = uppat ? 0 : Math.PI;
+                satStrom();
+                kick();
+            });
 
             // ---- vridning ----
             var FIGUR = { yaw: -0.45, pitch: 0.38 };
@@ -12297,6 +12350,13 @@
                 senast = tid;
                 var fler = false;
                 if (snurr && !drag) { vy.yaw += dt * 0.7; fler = true; }
+                if (vandVinkel !== vandMal) {
+                    var sg = vandMal > vandVinkel ? 1 : -1;
+                    vandVinkel += sg * dt * Math.PI / 0.9;
+                    if ((vandMal - vandVinkel) * sg <= 0) vandVinkel = vandMal;
+                    satVand();
+                    fler = true;
+                }
                 if (mal) {
                     var k = 1 - Math.pow(0.002, dt);
                     vy.yaw += (mal.yaw - vy.yaw) * k;
@@ -12340,7 +12400,8 @@
             }
 
             card._tumregel = {
-                satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); ritaAlla(); }
+                satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); ritaAlla(); },
+                vand: function (v) { vandVinkel = v; satVand(); ritaAlla(); }
             };
             tillampa();
             storlek();

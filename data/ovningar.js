@@ -79696,9 +79696,9 @@ $$ v = \\frac{1{,}602\\cdot 10^{-19} \\cdot 0{,}40 \\cdot 0{,}035}{1{,}673\\cdot
 
 $$ q\\cdot U = \\frac{m\\cdot v^2}{2} \\quad\\Leftrightarrow\\quad v = \\sqrt{\\frac{2qU}{m}} $$
 
-**Steg 2: banradie i magnetfält.** Från cirkelrörelse:
+**Steg 2: banradie i magnetfält.** Den magnetiska kraften är centripetalkraften i banan, $F_\\mathrm{m} = F_\\mathrm{c}$:
 
-$$ r = \\frac{m\\cdot v}{q\\cdot B} $$
+$$ q\\cdot v\\cdot B = \\frac{m\\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m\\cdot v}{q\\cdot B} $$
 
 **Steg 3: kombinera.** Sätt in uttrycket för $v$:
 
@@ -80249,9 +80249,9 @@ a) Visa att partiklarna möts igen. Hur långt från P möts de? Svara i centime
             ],
             solution: `**a)** **Krafternas riktning i P.** Positronen är positiv och rör sig åt höger, så strömriktningen är åt höger. Elektronen är negativ och rör sig åt vänster, så även dess strömriktning är åt höger. Högerhandsregeln med tummen åt höger och pekfingret in i papperet ger för båda partiklarna en kraft uppåt i figuren.
 
-**Banornas storlek.** Kraften är centripetalkraften, så båda går i cirklar med radien
+**Banornas storlek.** Kraften är centripetalkraften, $F_\\mathrm{m} = F_\\mathrm{c}$, så båda går i cirklar med radien
 
-$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} \\quad\\Leftrightarrow\\quad r = \\frac{m \\cdot v}{q \\cdot B} $$
 
 Partiklarna har samma massa, lika stor laddning och samma fart i samma fält, så radierna är lika stora.
 

@@ -2995,6 +2995,36 @@ uppgiften var 120 N, och ingen verifierare fångar det.
   196,4 och 117,84 bärs vidare oavrundade, och avrundningen sker först i
   sista steget.
 
+### Formler som inte står i formelsamlingen härleds i lösningen
+
+**En lösning får bara börja i formler som står i formelsamlingen**
+(användarkrav 2026-12-11, gäller hela sajten: teori, exempel,
+pennlösningar, övningar, exit tickets, prov, övningsblad och
+lösningsförslag). Eleverna kan inte slå upp en formel som inte står där,
+och man kan inte räkna med att de kan den utantill. Ett samband som
+bara följer ur formelsamlingens formler härleds därför i varje lösning
+där det används. Exempel är radien $r = \dfrac{m \cdot v}{q \cdot B}$ och
+periodtiden $T = \dfrac{2\pi \cdot m}{q \cdot B}$ för en laddning i ett
+magnetfält.
+
+1. Ställ upp det fysikaliska villkoret: $F_\mathrm{m} = F_\mathrm{c}$.
+2. Sätt in formlerna ur formelsamlingen:
+   $q \cdot v \cdot B = \dfrac{m \cdot v^2}{r}$.
+3. Lös ut den sökta storheten, en operation per rad (i pennan med
+   elevens redovisningsläge, Båda led eller Väggen).
+4. Först därefter kommer klammern med värden och insättningen.
+
+- **Ingen grön formelruta (`::: formel`) för sådana samband.** Teorin får
+  gärna resonera om vad sambandet visar (vad som gör cirkeln större), men
+  som en härledning i löptexten, inte som en formel att lära sig.
+- **Hänvisa inte till härledningen i en annan uppgift.** Gör om den.
+  En tidigare deluppgift i samma uppgift går bra.
+- **Referens:** `fy2-3.4`, avsnittet "Cirkelbana i ett homogent
+  magnetfält", exempel 2 och 3, och `radieUrCentripetal` i
+  `handskrift.js`.
+- Äldre innehåll har fortfarande lösningar som börjar i härledda formler.
+  Rätta dem när du ändå arbetar i avsnittet.
+
 ### Räkningen ska räknas om, inte läsas
 
 **Ett slutvärde får aldrig skrivas in utan att det räknats fram ur just det

@@ -32665,12 +32665,87 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
+  /* ---------------- RADIEN I CIRKELBANAN HÄRLEDS (fy2-3.4) -------------
+   * r = m·v/(q·B) står inte i formelsamlingen, och en formel som inte
+   * står där kan eleverna inte förväntas kunna utantill. Lösningen börjar
+   * därför i F_m = F_c, sätter in formlerna som står i formelsamlingen och
+   * löser ut r (användarkrav 2026-12-11, se CLAUDE.md "Formler utanför
+   * formelsamlingen härleds"). v divideras bort genom att strykas
+   * (fysikkonventionen i filhuvudet); ·r och /(q·B) är ekvations-
+   * operationer och följer elevens redovisningsläge. y = baslinjen för
+   * raden F_m=F_c. Returnerar baslinjen för raden r = m·v/(q·B). */
+  function radieUrCentripetal(T, F, vagg, y) {
+    var padL = T.padL, adv = 1.7 * F, bw = 292;
+    var ekvOp = mkEkvOp(T, vagg), K = mkKap2Avancerad(T, F);
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    T.str('F_m=F_c', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    tk([
+      [['Båda krafterna står i formel-']],
+      [['samlingen. Jag sätter in dem.']]
+    ], y - adv);
+    var x = T.str('q·v·B=', padL, y);
+    var nw = T.adv('m·v^2'), w = Math.max(nw, T.adv('r')) + 0.3 * F;
+    var numX = x + (w - nw) / 2, ybNum = y - 0.48 * F;
+    T.fracH('m·v^2', 'r', x, y);
+    T.stepEnd();
+
+    /* v divideras bort: strykning av v till vänster och av kvadraten
+     * till höger, eftersom v² delat med v är v */
+    tk([
+      [['v', 1], [' finns i båda leden. Jag', 0]],
+      [['dividerar bort ett ', 0], ['v', 1], ['. ', 0], ['v', 1], ['2', 0], [' delat med', 0]],
+      [['v', 1], [' är ', 0], ['v', 1], ['.', 0]]
+    ], y, 1.1);
+    var xv = padL + T.adv('q·'), wv = T.adv('v') - 1.5;
+    T.line([xv - 0.16 * F, y + 0.32 * F], [xv + wv + 0.16 * F, y - 0.68 * F], BLUE);
+    T.pause(260);
+    var e0 = numX + T.adv('m·v'), ew = nw - T.adv('m·v');
+    T.line([e0 + 0.04 * F, ybNum - 0.42 * F], [e0 + ew + 0.14 * F, ybNum - 1.06 * F], BLUE);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    x = T.str('q·B=', padL, y);
+    var xRad = T.fracH('m·v', 'r', x, y);
+    T.stepEnd();
+
+    tk([
+      [['Jag multiplicerar båda led med ', 0], ['r', 1], ['.', 0]]
+    ], y, 1.1);
+    y = ekvOp(y, '·r', xRad + 0.5 * F, function (yb) {
+      var xx = T.str('q·B', padL, yb);
+      xx = T.str('·r', xx, yb, BLUE);
+      xx = T.str('=', xx, yb);
+      xx = T.fracH('m·v', 'r', xx, yb);
+      T.str('·r', xx, yb, BLUE);
+    }, { dy: 3.0, dyRes: 2.5, dyVagg: 2.9, vopt: { h0: 1.25, h1: 1.15 } });
+    var xR = T.str('q·B·r=m·v', padL, y);
+    T.stepEnd();
+
+    tk([
+      [['Jag dividerar båda led med ', 0], ['q', 1], [' · ', 0], ['B', 1]],
+      [['så att ', 0], ['r', 1], [' står ensam.', 0]]
+    ], y);
+    y = ekvOp(y, '/q·B', xR + 0.5 * F, function (yb) {
+      var xx = K.fracBla('q·B·r', 'q·B', padL, yb);
+      xx = T.str('=', xx + 0.10 * F, yb);
+      K.fracBla('m·v', 'q·B', xx, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
+    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
+    T.stepEnd();
+    return y;
+  }
+
   /* ---------------- scen: protonens bana (fy2-3.4 Ex 2) ---------------
    * Fältet UT ur papperet ritas som prickar. Radien ur r = m·v/(q·B),
    * sedan riktningen med högerhandsregeln; kraften och den nedåtböjda
    * banan ritas in i figuren först när riktningen är bestämd. */
   function layoutProtonbana(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
+    var vagg = !!cfg.vagg;
     var adv = 1.7 * F, bw = 292;
     var px = 160, py = 170, R = 92;
 
@@ -32718,11 +32793,10 @@
       [['hastigheten, så protonen går i']],
       [['en cirkelbana.']]
     ]));
-    T.str('a) Radien i cirkelbanan', padL, y, null, 0.62);
+    T.str('a) Magnetiska kraften är centripetalkraften', padL, y, null, 0.62);
     T.pause(300);
-    y += 2.6 * F;
-    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
-    T.stepEnd();
+    y += 2.1 * F;
+    y = radieUrCentripetal(T, F, vagg, y);
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
@@ -32811,14 +32885,17 @@
     T.underline(T.str('Svar: Nedåt (medurs)', padL, y), y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: elektronen accelereras först (fy2-3.4 Ex 3) --
    * Ingen figur. a) farten ur q·U = m·v²/2, omskriven med ⟺ (ingen
-   * ekvationsoperation, så inget val av redovisningsläge). b) radien. */
+   * ekvationsoperation). b) radien härleds ur F_m = F_c
+   * (radieUrCentripetal), med elevens val av redovisningsläge. */
   function layoutElektronbana(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
+    var vagg = !!cfg.vagg;
     var adv = 1.7 * F, bw = 292;
 
     var y = 210;
@@ -32887,11 +32964,10 @@
       [['Den magnetiska kraften är']],
       [['centripetalkraften i banan.']]
     ]));
-    T.str('b) Radien i cirkelbanan', padL, y, null, 0.62);
+    T.str('b) Magnetiska kraften är centripetalkraften', padL, y, null, 0.62);
     T.pause(300);
-    y += 2.6 * F;
-    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
-    T.stepEnd();
+    y += 2.1 * F;
+    y = radieUrCentripetal(T, F, vagg, y);
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
@@ -32922,7 +32998,8 @@
     T.underline(T.str('Svar: 5,0 cm', padL, y), y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: kraftens riktning (fy2-3.5 Ex 1) -------------

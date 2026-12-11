@@ -31886,10 +31886,11 @@
    * strömmen och kraften är ANTECKNINGAR i figuren och dras därför med
    * blåpennan (se REGEL i filhuvudet). */
 
-  /* ---------------- scen: magnetfältet i tre punkter (fy2-3.2 Ex 1) ----
+  /* ---------------- scen: magnetfältet i två punkter (fy2-3.2 Ex 1) ----
    * a) rakt ovanför en ledare, b) snett ut från en ledare vinkelrätt mot
-   * papperet, c) mellan två ledare där fälten samverkar. Varje deluppgift
-   * får sin egen figur, ritad direkt före sin uträkning. */
+   * papperet. Varje deluppgift får sin egen figur, ritad direkt före sin
+   * uträkning. (Deluppgiften c med två ledare togs bort 2026-12-11: samma
+   * princip som Exempel 2.) */
   function layoutFaltpunkter(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
@@ -32034,89 +32035,6 @@
       [['Rimligt!']]
     ]));
     T.underline(T.str('Svar: 22 µT snett uppåt höger', padL, y), y);
-    T.stepEnd();
-
-    /* ---- c) punkten R mellan två ledare ---- */
-    fy = y + 150;
-    /* c):s figur är given: den står färdig från början (REGEL
-     * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
-    forritad(T, function () {
-      T.symUt(150, fy, 12);
-      T.symIn(400, fy, 12);
-      T.dot(272, fy);
-      T.str('R', 264, fy - 22, null, 0.62);
-      T.dash([164, fy], [262, fy]);
-      T.dash([282, fy], [386, fy]);
-    });
-    T.tanke(T.bubble(120, fy + 52, bw, [
-      [['c) Två ledare: ström UT ur']],
-      [['planet till vänster, IN i planet']],
-      [['till höger. Skriver in strömmarna']],
-      [['och avstånden till R.']]
-    ]));
-    T.lbl('I=3,2 A', 112, fy - 34, BLUE);
-    T.lbl('I=1,2 A', 356, fy - 34, BLUE);
-    T.lbl('d=2,9 cm', 168, fy + 32, BLUE);
-    T.lbl('d=3,3 cm', 290, fy + 32, BLUE);
-    T.stepEnd();
-
-    y = fy + 132;
-    T.tanke(T.bubble(120, fy + 78, bw, [
-      [['Tumregeln på var ledare för']],
-      [['sig: BÅDA fälten pekar uppåt']],
-      [['vid R. Då samverkar de, och']],
-      [['fältstyrkorna kan adderas.']]
-    ]));
-    T.str('c) Fälten från de två ledarna adderas', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.35 * F;
-    T.str('B=B_v+B_h', padL, y);
-    T.stepEnd();
-
-    y += adv + 1.9 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Ingen av de två fältstyrkorna']],
-      [['är given, så jag räknar ut dem']],
-      [['på var sin rad i klammern.']]
-    ]));
-    klam = valueBracket(acts, [
-      ['B_v=k·', { frac: ['I_v', 'd_v'] }, '=2·10^−^7·',
-       { frac: ['3,2 A', '0,029 m'] }, '=2,206...·10^−^5 T'],
-      ['B_h=k·', { frac: ['I_h', 'd_h'] }, '=2·10^−^7·',
-       { frac: ['1,2 A', '0,033 m'] }, '=7,272...·10^−^6 T']
-    ], padL, y, T.s, F, { rs: 0.7 });
-    T.stepEnd();
-    y = klam.yEnd;
-
-    y += adv + 2.2 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Nu adderar jag de två']],
-      [['fältstyrkorna, utan att']],
-      [['avrunda dem först.']]
-    ]));
-    T.str('B=2,206...·10^−^5+7,272...·10^−^6', padL, y);
-    y += adv + 0.9 * F;
-    xIns = T.str('=2,933...·10^−^5 T', padL, y);
-    T.stepEnd();
-
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
-      [['Först nu avrundar jag.']],
-      [['Strömmarna har två']],
-      [['värdesiffror, så svaret får två.']]
-    ]));
-    var avrS = '≈29 µT';
-    if (xIns + T.adv(avrS) < PAPER_W - 34) T.str(avrS, xIns, y);
-    else { y += adv + 1.2 * F; T.str(avrS, padL, y); }
-    T.stepEnd();
-
-    y += adv + 1.2 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Den närmaste och starkaste']],
-      [['ledaren dominerar, och den']],
-      [['andra lägger på en dryg']],
-      [['tredjedel. Rimligt!']]
-    ]));
-    T.underline(T.str('Svar: 29 µT uppåt', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };

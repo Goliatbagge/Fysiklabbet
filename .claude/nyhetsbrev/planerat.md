@@ -284,16 +284,6 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
 
-- **Genomgång på film: 3.4 Laddade partiklar i magnetfält** (pushat 2026-12-11).
-  Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i avsnittet
-  och på YouTube i spellistan Fysik nivå 2 (FVU9ybZHtNg):
-  `https://fysiklabbet.se/katalog.html?id=fy2-3.4&block=genomgang-film`
-  Kraften F = q · v · B, högerhandsregeln för positiv och negativ laddning,
-  hastighet snett mot fältet med sin α, cirkelbanan med r = m · v/(q · B)
-  och periodtiden som inte beror på farten. Kan nämnas som en kort rad
-  under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
-  skrivet.
-
 - **Genomgång på film: 3.1 Magnetism och magnetfält** (pushat 2026-12-06).
   Första genomgångsfilmen i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (bAjxUG37x2A):

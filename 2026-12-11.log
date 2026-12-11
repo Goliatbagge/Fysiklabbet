@@ -1,0 +1,42 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-11) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-11) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:29:38  [idag] Morgondagens nyhet är skriven, granskad och committad på grenen `nyhetsjobb` (commit `cb0d5a62`). Jag har inte pushat och inte skickat något mejl.
+03:29:38  [idag] 
+03:29:38  [idag] **Artikeln:** ”Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn” (`2026-12-12-romans-forsta-bilder`, Astronomi, datum 2026-12-12). Datumgrinden döljer den till midnatt.
+03:29:38  [idag] - **Ämne:** NASA:s första bilder från rymdteleskopet Nancy Grace Roman, som visades 7 december. Artikeln följer upp uppskjutningsartikeln från 1 september. Förhandsvisningen renderade utan KaTeX-fel.
+03:29:38  [idag] - **Fysiken som förklaras:** hur skarpt ett teleskop kan se (α ≈ 1,22·λ/D, ungefär 0,1 bågsekund för Roman), varför infrarött ljus tar sig igenom stoft, Herbig-Haro-objekt, varför ljusa stjärnor får tolv spetsiga strålar i bilderna, koronagrafen som skärmade av mer än 99,9999 % av en stjärnas ljus, och mikrolinsning.
+03:29:38  [idag] - **Källor:** det finns ingen forskningsstudie, så `research` är `null`. Underlaget är NASA:s pressmeddelande och NASA:s sidor för varje bild, som jag läste i sin helhet, plus NASA:s presskit, den tekniska sidan om kameran och Physics World.
+03:29:38  [idag] - **Bilder:** alla tre är NASA:s egna med kredit (ett utsnitt ur Orionnebulosan överst, Vintergatans centrum och gravitationslinsen i galaxhopen Abell 3128). Ingen AI-bild behövdes.
+03:29:38  [idag] - **Ordlistan:** två nya begrepp, koronagraf och Herbig-Haro-objekt.
+03:29:38  [idag] 
+03:29:38  [idag] **Ämnesval:**
+03:29:38  [idag] - Gårdagens artikel (11 december) handlar om kvantfysik, och den senaste astronominyheten var 4 december, så det blir inte samma område två dagar i rad.
+03:29:38  [idag] - Först valde jag en studie om mönster som tycks trotsa Newtons tredje lag. Den publicerade versionen gick inte att nå (spärrad bakom robotkontroll), och förtrycket saknar algförsöket som är nyhetens poäng. Uppslaget ligger nu i `ko.md` med en anteckning om varför.
+03:29:38  [idag] - Brevteasern om kronformade vätskestrålar rördes inte, eftersom den inte får publiceras före brevet 13 december.
+03:29:38  [idag] 
+03:29:38  [idag] **Granskning:**
+03:29:38  [idag] - Båda granskarna sa först RÄTTA FÖRST.
+03:29:38  [idag] - Fysikgranskarens viktigaste invändning gällde Webbs strålar: de sex största kommer från spegelsegmentens kanter, inte från stagen.
+03:29:38  [idag] - Utgivarens viktigaste invändning var att NASA skriver ”bildfält”, inte ”exponeringar”. Utgivaren saknade också en källa för våglängdsområdet.
+03:29:38  [idag] - Alla punkter är införda. Fysikgranskaren godkände den nya versionen. Utgivaren hittade sedan två meningar med ”tio miljoner gånger svagare” som språkverifieraren stoppar, och de är omskrivna. Enligt utgivaren behövdes ingen ny granskning efter det.
+03:29:38  [idag] - Allt är loggat i `granskningar.md`.
+03:29:38  [idag] 
+03:29:38  [idag] **Kontroller som gick igenom:** `verify-navigation.js`, `verify-begrepp.js`, `verify-nyheter-matte.js`, `verify-sitemap.js`, och `verify-sprak.js` och `verify-nbsp-enhet.js` för artikelns rader. `node data/build-nyheter-og.js` är körd.
+03:29:38  [idag] 
+03:29:38  [idag] **Committat:** bara nyhetsfilerna, det vill säga `data/nyheter.js`, de tre bilderna, delningssidan för artikeln, `feed.xml`, `sitemap.xml`, `data/begrepp.js`, `data/begrepp-sok.js`, `publicerat.md`, `ko.md` och `granskningar.md`.
+03:29:38  [idag] 
+03:29:38  [idag] **Kvar i arbetskatalogen:** bygget skriver om några hundra genererade filer (delningssidorna för katalogen och för gamla nyheter, de engelska och språkgenererade filerna). Ändringen gäller bara radslut, inte innehåll, och de är inte committade.
+03:29:39  [idag] Claude avslutade med kod 0
+03:29:39  [idag] Kastar 760 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:29:47  [idag] Pushat till main.
+03:29:47  [idag] Artikel 2026-12-12 pushad: 2026-12-12-romans-forsta-bilder
+03:31:17  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-12-romans-forsta-bilder
+03:31:17  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-12).
+03:31:17  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:32:24  [idag] Mejlet är skickat till [ägaren] (meddelande-id 1a262f1bb2bfd276), och kvittofilen är skriven.
+03:32:25  [idag] Claude avslutade med kod 0
+03:32:25  [idag] Mejlet till ägaren är skickat.
+03:32:25  [idag] === Nyhetsjobb: slut ===

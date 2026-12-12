@@ -11,6 +11,31 @@ Format:
 - Teaser: <vad som utlovades inför nästa vecka>
 ```
 
+## 2026-12-13 — "Matematik för bygg, vård och frisör, och en kedja av spikar"
+- Status: UTKAST skrivet lördag 2026-12-12 (molnsession, klart cirka 05.35 svensk tid, före 08.00). Tänkt utskick
+  söndag 2026-12-13 (lucia och tredje advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus**
+  (molnet saknar Chrome): kör `/brev-till-octopus` lokalt, testskicka och schemalägg. Bilderna i nyheter/brev/ pushades
+  till main. Förhandsvisningen (JPEG) skickades till användaren.
+- Preheader: "Plus magnetfält i tre dimensioner, tretton filmer och Romans första bilder."
+- Brevperiod 2026-12-06 till 2026-12-12: sju artiklar, alla länkade. Söndagens artikel (12-13, elnätets frekvens)
+  sparas till nästa brev. `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js` utan fel (längdvarning ~772 ord).
+- Nyheter: 2026-12-12-romans-forsta-bilder (hjälte), 2026-12-08-ljudroret och 2026-12-09-bubblan-som-inte-spricker
+  (miniatyrer). Läs även: tidsreflektion (12-06), elektron och foton (12-11), higgs och myonerna (12-10),
+  proteindropparna (12-07, förra brevets teaser, infriad).
+- Nytt på sajten: Matematik nivå 1a (lanserad 2026-12-09; skärmdump av exempel 2 i ma1a-2.3 med programmet Vård och
+  omsorg), järnfilscylindern och spikkedjan i fy2-3.1 (skärmdumpar), kort om stavmagneten med fler magneter och
+  hästskomagnet, Ørsteds kompasser, tumregeln och högerhandsregeln i 3D, oscilloskopet; tretton genomgångsfilmer
+  (fy2-2.5 till 2.14, 3.1 till 3.3). Utelämnat: geobrädan, filmen i fy2-3.4 (borttagen i väntan på granskning),
+  varianten Platt hand, interna ändringar.
+- Anslag: Geminidernas maximum natten 13–14 december (NASA:s guide: tunn månskära som går ned tidigt, cirka 50 i timmen),
+  leder in i Ma 1a.
+- Bilder: nyheter/brev/2026-12-13-{matematik-1a,jarnfilscylinder,spikkedja,roman-hero,ljudroret-thumb,bubblan-thumb}.jpg.
+  Skärmdumparna tagna i Chromium med React/Babel/KaTeX/marked/three från npm och Tailwind byggt lokalt (CDN spärrade).
+- Veckans tips: utelämnat (brevet redan långt). tips.md orörd.
+- Teaser: provröret med kronformade vätskestrålar (Tagawa m.fl., Phys. Rev. Fluids), [BREVTEASER] i ko.md, kontrollerat
+  mot data/nyheter.js och publicerat.md, ej publicerat. Teasat 2026-12-13. OBS: teaserdatumet i ko.md och bockningen
+  i planerat.md (filmerna) gjordes inte (uppdraget tillät bara utkast, logg och bilder i commit).
+
 ## 2026-12-06 — "Över 7 000 övningar, och 23 svarta hål som ingen sett"
 - Status: UTKAST skrivet lördag 2026-12-05 (molnsession, klart cirka 05.30 svensk tid, före 08.00). Tänkt utskick
   söndag 2026-12-06 (andra advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus** (molnet saknar

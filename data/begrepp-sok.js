@@ -10,6 +10,8 @@
  */
 window.BEGREPP_LATT = true;
 window.BEGREPP = [
+  {"id":"svangmassa","term":"Svängmassa","kort":"De roterande delarna i ett elnät, generatorer och turbiner som snurrar i takt med växelspänningen. Deras rörelseenergi fungerar som en buffert som tar emot eller lämnar ifrån sig energi när produktion och förbrukning inte är i balans.","former":["svängmassa","svängmassan","svängmassor","svängmassorna"]},
+  {"id":"frekvensreglering","term":"Frekvensreglering","kort":"De regler och system som får kraftverken att öka eller minska sin effekt när elnätets frekvens avviker från det bestämda värdet, i Europa 50 hertz.","former":["frekvensreglering","frekvensregleringen","frekvensregleringar","frekvensstyrning","frekvensstyrningen"]},
   {"id":"overgangsstralning","term":"Övergångsstrålning","kort":"Ljus som sänds ut när en laddad partikel, till exempel en elektron, passerar gränsen mellan två material eller far tätt förbi en metallyta.","former":["övergångsstrålning","övergångsstrålningen"]},
   {"id":"kvantsuddare","term":"Kvantsuddare","kort":"Ett försök där information om vilken väg en partikel tog först gör att interferensen försvinner, och där interferensen kan komma tillbaka om informationen suddas ut.","former":["kvantsuddare","kvantsuddaren","kvantsuddarförsök","kvantsuddarförsöket"]},
   {"id":"kvanttomografi","term":"Kvanttomografi","kort":"En metod för att ta reda på ett kvanttillstånd genom att mäta många likadant förberedda partiklar på flera olika sätt och räkna ihop resultaten.","former":["kvanttomografi","kvanttomografin","kvanttillståndstomografi","kvanttillståndstomografin"]},

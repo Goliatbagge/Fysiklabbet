@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Fri, 11 Dec 2026 21:38:53 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 02:25:17 GMT</lastBuildDate>
+    <item>
+      <title>Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-12-romans-forsta-bilder</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-12-romans-forsta-bilder</guid>
+      <pubDate>Sat, 12 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Astronomi</category>
+      <description>NASA:s nya rymdteleskop Roman har visat sina första bilder. Det fotograferade Vintergatans centrum med 300 miljoner stjärnor på mindre än ett dygn, och skärmade av mer än 99,9999 procent av ljuset från en närliggande stjärna.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-12-romans-forsta-bilder.jpg" length="301549" type="image/jpeg"/>
+    </item>
     <item>
       <title>En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-11-elektronen-och-fotonen</link>
@@ -177,15 +186,6 @@
       <category>Partikelfysik</category>
       <description>Ett neutrinoteleskop 2 450 meter under Medelhavets yta har registrerat 5 828 neutrinohändelser, nästan alla efter en färd genom jorden. Forskarna letade efter tecken på att Einsteins princip om att naturlagarna är desamma för alla observatörer som rör sig med konstant hastighet inte håller exakt. De hittade inga, men kunde sätta nya gränser för hur stort ett sådant brott kan vara.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-23-neutrinerna-som-provar-einstein.jpg" length="209835" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>SPECIAL: Voyager 1 är nu ett helt ljusdygn från jorden</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-22-voyager-ett-ljusdygn-bort</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-22-voyager-ett-ljusdygn-bort</guid>
-      <pubDate>Sun, 22 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Astronomi</category>
-      <description>Den 18 november 2026 blev rymdsonden Voyager 1 det första föremål som människor har skickat ett helt ljusdygn bort, nästan 26 miljarder kilometer. En radiosignal behöver nu ett dygn för att nå sonden och ett dygn till för att svaret ska komma tillbaka.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort.jpg" length="153252" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'svangmassa',
+    term: 'Svängmassa',
+    former: ['svängmassa', 'svängmassan', 'svängmassor', 'svängmassorna'],
+    kort: 'De roterande delarna i ett elnät, generatorer och turbiner som snurrar i takt med växelspänningen. Deras rörelseenergi fungerar som en buffert som tar emot eller lämnar ifrån sig energi när produktion och förbrukning inte är i balans.',
+    relaterade: ['frekvensreglering', 'troghetsmoment'],
+    body: [
+      { type: 'p', html: 'Tänk dig ett tungt svänghjul som snurrar. Ger du det en liten knuff ändras farten knappt, och bromsar du det en kort stund snurrar det ändå vidare. Ett elnät har ett sådant svänghjul, fast utspritt över hela landet: alla de stora generatorerna i kraftverken som snurrar i exakt samma takt som växelspänningen. Tillsammans kallas deras roterande massa för nätets svängmassa.' },
+      { type: 'p', html: 'Svängmassan lagrar rörelseenergi. Om förbrukningen plötsligt blir större än produktionen, till exempel när ett kraftverk kopplas bort, tas den saknade energin från rotationen. Generatorerna snurrar då lite långsammare, och nätets frekvens sjunker. Ju större svängmassan är, desto långsammare sjunker frekvensen, och desto mer tid får kraftverken på sig att öka sin effekt innan frekvensen hamnar för långt från det tillåtna.' },
+      { type: 'p', html: 'Sol- och vindkraft ansluts oftast till nätet via kraftelektronik och har då ingen roterande massa som följer nätets takt. När en allt större del av elen kommer från sådana källor minskar svängmassan, om inget görs åt saken. Därför diskuteras både synkrongeneratorer som bara snurrar för att stabilisera nätet, och styrsystem som låter kraftelektroniken härma ett svänghjul.' }
+    ]
+  },
+  {
+    id: 'frekvensreglering',
+    term: 'Frekvensreglering',
+    former: ['frekvensreglering', 'frekvensregleringen', 'frekvensregleringar', 'frekvensstyrning', 'frekvensstyrningen'],
+    kort: 'De regler och system som får kraftverken att öka eller minska sin effekt när elnätets frekvens avviker från det bestämda värdet, i Europa 50 hertz.',
+    relaterade: ['svangmassa'],
+    body: [
+      { type: 'p', html: 'Ett elnät kan inte lagra någon större mängd energi i sina ledningar. Den el som förbrukas måste produceras i samma ögonblick. Därför behövs en signal som talar om när det tillverkas för mycket eller för lite, och den signalen är frekvensen. Växelspänningen i Europa svänger 50 gånger per sekund. Används mer el än som produceras bromsas generatorerna en aning och frekvensen sjunker, och tvärtom.' },
+      { type: 'p', html: 'Frekvensregleringen fungerar ungefär som en termostat. Sjunker frekvensen ökar utvalda kraftverk sin effekt, och stiger den minskar de den. Hur kraftigt de ska reagera, och vid vilka avvikelser, bestäms av nätets regler. Mycket små avvikelser brukar man låta vara, eftersom det inte är värt att hela tiden justera kraftverken för småsaker. Det kallas ett dödband. Större avvikelser motverkas allt kraftigare.' },
+      { type: 'p', html: 'Reglerna skiljer sig mellan länder och påverkar hur frekvensen rör sig. Med mildare regler vandrar frekvensen längre från det bestämda värdet innan något händer. Mätningar av frekvensen kan därför avslöja vilka regler som gäller i ett nät, och det kan användas för att pröva hur nya regler skulle påverka stabiliteten.' }
+    ]
+  },
+  {
     id: 'overgangsstralning',
     term: 'Övergångsstrålning',
     former: ['övergångsstrålning', 'övergångsstrålningen'],

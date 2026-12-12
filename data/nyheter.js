@@ -107,6 +107,83 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-13-elnatets-frekvens",
+    date: "2026-12-13",
+    title: "Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz",
+    deck: "Växelspänningen i elnätet ska svänga 50 gånger per sekund, men frekvensen vandrar hela tiden en aning upp och ner. Forskare har mätt den tio gånger i sekunden i Storbritannien och Sydafrika under ett halvår. Deras modell förklarar varför vissa avvikelser är vanligare än andra: topparna i mätningarna ligger där en kraftigare reglering tar vid.",
+    category: "Ellära",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-13-elnatets-frekvens.jpg",
+    imageAlt: "Två kraftledningsstolpar i fackverk i siluett mot en orange och blågrå kvällshimmel. Från den stora stolpen till höger löper flera ledningar snett ner mot en mindre stolpe längre bort, och nedtill syns en mörk rad av träd.",
+    imageCredit: "Foto: Matthew Black, Wikimedia Commons (CC BY-SA 2.0). Kraftledningen på 275 kV vid Hackney Marshes i London. Utsnitt.",
+    tags: ["ellära", "elnät", "växelström", "frekvens", "generator", "effekt", "energiprincipen", "svängmassa", "frekvensreglering", "fasvinkel", "statistisk fysik", "förnybar energi", "storbritannien", "sydafrika"],
+    sources: [
+      { name: "Physics Magazine — Modeling Fluctuations in Electric Power Grids (Physics 19, 173, 11 december 2026)", url: "https://physics.aps.org/articles/v19/173" },
+      { name: "PRX Energy — studien i fulltext (öppen, CC BY 4.0)", url: "https://journals.aps.org/prxenergy/abstract/10.1103/w42m-gb7l" },
+      { name: "arXiv — förtrycket av studien (april 2026)", url: "https://arxiv.org/abs/2604.03133" }
+    ],
+    research: {
+      citation: "A. Lonardi, J. M. Maritz, L. Rydin Gorjão och C. Beck, ”Understanding the complexity of frequency and phase angle fluctuations in power grids”, PRX Energy 5, 043011 (publicerad 11 december 2026), DOI 10.1103/w42m-gb7l.",
+      url: "https://doi.org/10.1103/w42m-gb7l"
+    },
+    simulering: {
+      href: "fysik2-generator-app.html",
+      name: "Vattenkraftverket på labbänken",
+      text: "Låt en vattenstråle driva en generator och tänd lampan. Se hur hjulet bromsas när energin går till ljus, och hur det snurrar fortare igen när lampan släcks."
+    },
+    larare: {
+      moment: [
+        { label: "Växelströmsgenerator", href: "katalog.html?id=fy2-3.10" },
+        { label: "Effekt", href: "katalog.html?id=fy1-4.5" },
+        { label: "Rörelseenergi", href: "katalog.html?id=fy1-4.3" }
+      ],
+      fragor: [
+        "Generatorerna i ett kraftnät snurrar långsammare när förbrukningen plötsligt blir större än produktionen. Förklara varför med hjälp av energiprincipen. Varifrån kommer energin under de första sekunderna, innan något kraftverk hunnit öka sin effekt?",
+        "En generator med ett polpar ger en växelspänning med samma frekvens som rotorns varvtal. Hur många varv per minut snurrar den vid 50 Hz? Hur många polpar behöver en vattenkraftgenerator som snurrar 300 varv per minut?",
+        "I Sydafrika behöver kraftverken inte reagera förrän frekvensen avviker mer än 0,15 Hz från 50 Hz, medan regleringen i Storbritannien slår till redan vid mindre avvikelser. Hur borde det synas i mätningarna, och stämmer det med det forskarna såg?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Varje gång någon tänder en lampa måste ett kraftverk någonstans leverera lite mer effekt. Elnätet har inget stort lager att ta av, så produktion och förbrukning måste hela tiden vara i balans. Hur väl balansen hålls syns i ett enda tal: nätets frekvens. I Europa och Sydafrika ska växelspänningen svänga fram och tillbaka 50 gånger per sekund, men i verkligheten ligger frekvensen nästan aldrig exakt på 50,00&nbsp;Hz.' },
+      { type: 'p', html: 'Nu har fyra forskare mätt hur frekvensen vandrar i Storbritannien och Sydafrika, tio gånger per sekund i ett halvår, och tagit fram en modell som förklarar mönstret. Alessandro Lonardi och Christian Beck vid Queen Mary University of London, Jacques Maritz vid University of the Free State i Bloemfontein och Leonardo Rydin Gorjão vid Open University of the Netherlands och Norges miljö- och biovetenskapliga universitet publicerade studien i <em>PRX Energy</em> den 11 december.' },
+
+      { type: 'h2', text: 'Generatorerna bromsas när förbrukningen ökar' },
+      { type: 'p', html: 'I ett vanligt kraftverk driver en turbin en generator, och generatorns rotor snurrar i takt med växelspänningen. Alla sådana generatorer i samma nät är låsta till samma takt. Tillsammans bildar de en väldig roterande massa, nätets svängmassa, som lagrar rörelseenergi. Blir förbrukningen större än produktionen tas den saknade energin från rotationen: generatorerna snurrar långsammare och frekvensen sjunker. Blir produktionen större än förbrukningen ökar frekvensen. Det är energiprincipen, och den är startpunkten för forskarnas modell:' },
+      { type: 'p', html: '$$P_\\mathrm{prod} - P_\\text{förbr} = \\dfrac{\\Delta E_k}{\\Delta t}$$' },
+      { type: 'p', html: 'där $E_k$ är generatorernas sammanlagda rörelseenergi. Eftersom rörelseenergin bestäms av hur fort generatorerna snurrar, visar frekvensen hur det står till med balansen i hela nätet: sjunker den, är förbrukningen större än produktionen.' },
+      { type: 'quote', html: 'En avvikelse visar att det råder obalans mellan den effekt som produceras och den effekt som förbrukas.', cite: 'Alessandro Lonardi, Queen Mary University of London, till Physics Magazine (översatt)' },
+      { type: 'p', html: 'För att frekvensen inte ska vandra iväg finns frekvensreglering: regler för när kraftverken ska öka eller minska sin effekt. De allra minsta avvikelserna, i storleksordningen en hundradels hertz, får vara: där reagerar regleringen inte alls. I Storbritannien motverkas avvikelser upp till 0,2&nbsp;Hz, och vid 0,1&nbsp;Hz sätter en kraftigare reglering in. I Sydafrika finns inget krav på reglering förrän frekvensen avviker mer än 0,15&nbsp;Hz. Då ska de kraftverk som har avtal om det börja motverka avvikelsen, och vid 0,5&nbsp;Hz måste även de övriga göra det.' },
+
+      { type: 'h2', text: 'Tio mätningar i sekunden' },
+      { type: 'p', html: 'Forskarna mätte med nyinstallerade fasmätenheter, instrument som registrerar växelspänningens form och tidsstämplar varje mätning med hjälp av GPS-klockor. Mätarna satt i London och Glasgow i Storbritannien och i Stellenbosch och Bloemfontein i Sydafrika, och de mätte från april till oktober 2025. Det blev nästan en miljard mätvärden, med ett värde var tiondels sekund. Det är tio gånger tätare än de dataserier med ett värde per sekund som brukar användas.' },
+      { type: 'p', html: 'I medeldygnet syns stora ryck med jämna mellanrum: var trettionde minut i Storbritannien och varje timme i Sydafrika. Det är elmarknadens rytm. Elen handlas i sådana tidsblock, och när ett nytt block börjar ändras produktionen i ett slag. I Sydafrika var spridningen kring 50&nbsp;Hz i genomsnitt 1,6 gånger så stor som i Storbritannien, vilket stämmer med att regleringen där är mildare.' },
+
+      { type: 'image', src: 'nyheter/bilder/2026-12-13-elnatets-frekvens-2.jpg', alt: 'Höga kraftledningsstolpar i stål på en gräsmatta i förgrunden. I bakgrunden syns ett kraftverk med en rad kyltorn och höga skorstenar under en blå himmel med vita moln.', caption: 'Kraftledningar på 275&nbsp;kV vid kolkraftverket Lethabo i Sydafrika. Det sydafrikanska elnätet är Afrikas största, är fortfarande starkt beroende av fossila bränslen och går i takt med elnäten i elva andra länder.', credit: 'Foto: Robosk, Wikimedia Commons (CC BY-SA 4.0)' },
+
+      { type: 'h2', text: 'Toppar där regleringen skärps' },
+      { type: 'p', html: 'Ritar man upp hur ofta varje frekvens förekommer väntar man sig en klockformad kurva, en normalfördelning, med högsta punkten vid 50,00&nbsp;Hz. Så såg det inte ut. I Storbritannien fanns en svacka mitt på 50,00&nbsp;Hz och tydliga toppar vid 0,1&nbsp;Hz över och under. I Sydafrika låg topparna vid 0,15&nbsp;Hz åt båda hållen och var ännu högre. Dessutom var riktigt stora avvikelser vanligare än en normalfördelning förutsäger.' },
+      { type: 'p', html: 'Topparna ligger alltså precis där en kraftigare reglering sätter in. Det liknar en hund i koppel som får springa fritt i mitten men ofta hamnar precis där kopplet sträcks. Obalansen mellan produktion och förbrukning drar frekvensen utåt. Inom gränsen bromsas den bara svagt, i Sydafrika inte alls, men utanför gränsen hålls den hårt kvar. Därför hamnar frekvensen ofta just vid gränsen.' },
+      { type: 'p', html: 'Modellen bygger på en idé från statistisk fysik som kallas superstatistik. Obalansen mellan produktion och förbrukning ändras långsamt, med marknadens tidsblock och med dygnets rytm. Regleringen drar däremot tillbaka frekvensen på några minuter: forskarna uppskattar att en avvikelse krymper till drygt en tredjedel på omkring fyra minuter i Storbritannien och nio minuter i Sydafrika. Under kort tid hinner nätet alltså ställa in sig efter en viss obalans, och hela mätningen blir en blandning av många sådana tillfälliga jämvikter. Ur det fick forskarna en analytisk modell som förklarar både svackan och topparna. För Storbritannien återger den dessutom mätningarnas svacka och de vanliga stora avvikelserna i detalj.' },
+      { type: 'p', html: 'Benjamin Schäfer vid Karlsruhe Institute of Technology, som inte deltog i studien, säger till Physics Magazine att formen på topparna fungerar som ett fingeravtryck av regleringsreglerna. Det skulle kunna användas för att pröva hur en ändring av reglerna påverkar nätets stabilitet.' },
+
+      { type: 'h2', text: 'Två generatorer i en lutande tvättbräda' },
+      { type: 'p', html: 'Forskarna studerade också fasvinkeln. Växelspänningen är en sinusformad svängning, och på olika platser i nätet ligger svängningen lite före eller efter. Vid normal drift är skillnaden i fas mellan två platser nästan konstant, och det är den skillnaden som styr hur mycket effekt som flyter mellan dem.' },
+      { type: 'p', html: 'För Sydafrika passade en mycket enkel modell med bara två generatorer, kopplade till varandra genom en ledning. Fasskillnaden beter sig då som en kula i en svacka i en lutande tvättbräda, där lutningen kommer av att de två generatorerna har olika effekt och slumpmässiga störningar skakar kulan. Modellen stämde förvånansvärt väl med mätningarna mellan Stellenbosch och Bloemfontein, trots att det riktiga nätet har tusentals knutpunkter. Forskarnas gissning är att två områden, kring Johannesburg och kring Kapstaden, står för det mesta av aktiviteten och dominerar dynamiken. De skriver att fler mätningar behövs för att avgöra det.' },
+      { type: 'p', html: 'För Storbritannien fungerade samma modell inte alls. Där var fasskillnaderna mer utspridda än i Sydafrika, trots att frekvensen höll sig närmare 50&nbsp;Hz. Forskarna nämner två tänkbara skäl. Det ena är andelen förnybar el, omkring 49&nbsp;% av elproduktionen i Storbritannien 2024 mot 11&nbsp;% i Sydafrika 2023, eftersom väderberoende produktion gör att effekten mellan regionerna varierar mer. Det andra är att näten är uppbyggda på olika sätt.' },
+
+      { type: 'h2', text: 'Ett nät som förändras' },
+      { type: 'p', html: 'Sol- och vindkraft varierar med vädret, och de ansluts oftast till nätet via kraftelektronik i stället för med generatorer som snurrar i takt med nätet. Ju större del av elen de står för, desto viktigare blir det att förstå hur frekvensen rör sig. ”Reglerna för regleringen ändras, och sättet som energisystemen drivs på ändras. Därför är bättre prognoser mycket viktiga”, säger Lonardi.' },
+      { type: 'p', html: 'Mehrnaz Anvari vid Fraunhofer-institutet för algoritmer och vetenskapliga beräkningar, som inte heller deltog, påpekar att metoderna i studien är välkända, men att den här sortens dataanalys kan ge insikt i hur ett elnät beter sig. Forskarna lyfter särskilt fram Sydafrika. Där har elnätet haft återkommande störningar i två decennier, och det mesta av den forskning som finns handlar om nät i länder med väl utbyggd infrastruktur.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'En generator med ett polpar ger en växelspänning med samma frekvens som rotorns varvtal. Vid 50&nbsp;Hz snurrar den alltså 50 varv per sekund, 3&nbsp;000 varv per minut. Vattenturbiner går långsamt, och därför har vattenkraftgeneratorerna många polpar.',
+        'En avvikelse på 0,1&nbsp;Hz är bara 0,2&nbsp;% av 50&nbsp;Hz. Ändå sätter den kraftigare regleringen in där i Storbritannien, och mindre avvikelser än så motverkas redan.',
+        'Studien bygger på sex mätserier: två med frekvens och fyra med fasvinkel. Med tio värden per sekund i omkring 183&nbsp;dygn blir det $6 \\cdot 10 \\cdot 86\\,400 \\cdot 183 \\approx 9{,}5 \\cdot 10^{8}$ värden, alltså nästan en miljard.',
+        'Forskarnas kartor över näten, byggda ur öppna data, har 2&nbsp;059 knutpunkter och 2&nbsp;614 ledningar i Sydafrika och 2&nbsp;115 knutpunkter och 2&nbsp;467 ledningar i Storbritannien. Knutpunkterna är kraftverk och ställverk.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-12-romans-forsta-bilder",
     date: "2026-12-12",
     title: "Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn",

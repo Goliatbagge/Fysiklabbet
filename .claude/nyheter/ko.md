@@ -15,6 +15,15 @@ Format per post:
 - **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
   (tillagd 2026-12-02)
 
+- **Tryck på 90 GPa lyfter nickelatsupraledning nära flytande kvävets kokpunkt (Stanford/SLAC, Harold Hwang)** — supraledning/kondenserad materia, tunna membran av Nd₀,₈₅Sr₀,₁₅NiO₂ i diamantstäd, "vi gick så högt vi kunde tills alla diamanter sprack". Y. Lee m.fl., ”High-temperature superconductivity in Nd0.85Sr0.15NiO2 membranes under pressure”, Nature (december 2026), DOI 10.1038/s41586-026-11385-8. Originalet ej kontrollerat (trolig betalvägg, leta förtryck). Källa (Phys.org 2026-12-11): https://phys.org/news/2026-12-pressure-nickelate-superconductivity-liquid-nitrogen.html
+  (tillagd 2026-12-12)
+
+- **Kaotiska kvantsystem kan bli de noggrannaste stoppuren** — kvantfysik/tidmätning; OBS kvantfysik 2026-12-11. Originalet ej kontrollerat. Källa (Phys.org 2026-12-11): https://phys.org/news/2026-12-chaotic-quantum-precise-stopwatches.html
+  (tillagd 2026-12-12)
+
+- **Ny mottagare i ALMA Band 6 har tagit sitt första ljus** — astronomi/radioteknik; OBS astronomi 2026-12-12. Originalet ej kontrollerat. Källa (Phys.org 2026-12-11): https://phys.org/news/2026-12-generation-alma-band.html
+  (tillagd 2026-12-12)
+
 - **Mönster som tycks trotsa Newtons tredje lag: icke-reciproka krafter mellan likadana partiklar (Löwen, te Vrugt, Huang m.fl.)** — mekanik/aktiv materia, ”Active Model N”: partiklar med synkon ger körfält, förgrenade nätverk och ”aktivt garn”; den publicerade versionen jämför med algen Chlamydomonas. Z.-F. Huang, M. te Vrugt, J. Mayer Martins, R. Wittkowski och H. Löwen, ”Active pattern formation emergent from single-species nonreciprocity”, Newton (december 2026), DOI 10.1016/j.newton.2026.100742, CC BY 4.0. Förtrycket arXiv:2404.10093v2 läst i sin helhet 2026-12-11 (ren fältteori, inget algförsök); cell.com och sciencedirect.com spärrade av Cloudflare/captcha, så algjämförelsen kunde inte beläggas. Prova i en session med inloggad webbläsare. Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-nature-patterns-defy-newton-law.html
   (tillagd 2026-12-11)
 

@@ -1,0 +1,38 @@
+03:15:03  [idag] === Nyhetsjobb: start (2026-12-12) ===
+03:15:08  [idag] Dagens nyhet finns (förberedd i går).
+03:15:09  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:03  [imorgon] === Nyhetsjobb: start (2026-12-12) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:26:32  [idag] Morgondagens nyhet är skriven, granskad och committad på grenen `nyhetsjobb` (commit `973ceb47`). Den är inte pushad och inget mejl är skickat.
+03:26:33  [idag] 
+03:26:33  [idag] **Artikeln:** "Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz", kategori Ellära, daterad 2026-12-13. Datumgrinden döljer den till midnatt.
+03:26:33  [idag] - **Källa:** Lonardi, Maritz, Rydin Gorjão och Beck i *PRX Energy* 5, 043011 (11 december 2026). Studien är granskad och öppen, och jag läste hela den publicerade PDF:en. Nyheten hittade jag via Physics Magazine (Physics 19, 173), där citaten kommer ifrån. Den kom inte ur kön.
+03:26:33  [idag] - **Innehåll:** Frekvensen i Storbritannien och Sydafrika mättes tio gånger i sekunden under ett halvår. Artikeln förklarar varför generatorerna bromsas när förbrukningen ökar, och varför mätningarna har toppar där regleringen blir kraftigare. Den tar också upp fasvinklarna och skillnaden mellan näten i de två länderna.
+03:26:33  [idag] - **Område:** Grannen den 12 december är astronomi och senaste ellära var den 3 december, så det krockar inte. Brevteasern (provrörskronan) är fryst till efter brevet den 13 december och är orörd.
+03:26:33  [idag] - **Bilder:** Två riktiga foton från Wikimedia Commons med fri licens: kraftledningar vid Hackney Marshes i London som huvudbild och kolkraftverket Lethabo i Sydafrika i brödtexten. Ingen AI-bild.
+03:26:33  [idag] - **Simuleringsruta:** länkar till "Vattenkraftverket på labbänken".
+03:26:33  [idag] - **Ordlistan:** två nya begrepp, svängmassa och frekvensreglering.
+03:26:33  [idag] 
+03:26:33  [idag] **Granskning:** Både utgivaren och fysikgranskaren krävde först rättelser:
+03:26:33  [idag] - Brittisk reglering börjar redan före 0,1 Hz. Topparna ligger där en kraftigare reglering tar vid, inte där regleringen börjar.
+03:26:33  [idag] - Schäfers ord stod som citat men är ett referat i källan, och Anvari-meningen sa mer än källan.
+03:26:33  [idag] - Rubriken säger nu "nästan en miljard", som studien.
+03:26:33  [idag] 
+03:26:33  [idag] Allt är infört och båda godkände sedan. Fysikgranskaren ville också ha en mellanrubrik ändrad och sa att det inte krävde någon ny granskning. Den ändringen är gjord och loggad i `granskningar.md`.
+03:26:33  [idag] 
+03:26:33  [idag] **Verifiering:** `verify-navigation`, `verify-begrepp`, `verify-sitemap` och `verify-nyheter-matte` är gröna, och `build-nyheter-og.js` är körd. Jag kontrollerade förhandsvisningen i en skärmdump, och då syntes att bildkrediten visade `&nbsp;` bokstavligt. Det är rättat. Kön i `ko.md` har fått tre nya uppslag, bland dem nickelatsupraledning under högt tryck.
+03:26:33  [idag] 
+03:26:33  [idag] **Kvar i arbetskatalogen:** `data/en/begrepp-sok.js`, `i18n/gemensamt.js` och `i18n/manifest.js` skrevs om av bygget men committades inte. Det gjorde inte heller hundratals `dela`-sidor som bara har fått andra radslut.
+03:26:33  [idag] 
+03:26:33  [idag] Fysikgranskaren hittade också ett fel på sajten utanför artikeln. `data/teori/fy2-3.10.md`, exempel 1, säger att USA har nätspänningen 110 V, men den nominella är 120 V. Jag har inte rättat det eftersom committen bara ska innehålla nyhetsfiler.
+03:26:33  [idag] Claude avslutade med kod 0
+03:26:34  [idag] Kastar 760 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:26:46  [idag] Pushat till main.
+03:26:46  [idag] Artikel 2026-12-13 pushad: 2026-12-13-elnatets-frekvens
+03:28:18  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-13-elnatets-frekvens
+03:28:18  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-13).
+03:28:18  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:29:46  [idag] Mejlet är skickat till [ägaren] (meddelande-id `1a26815ae0586fea`), och kvittofilen är skriven.
+03:29:47  [idag] Claude avslutade med kod 0
+03:29:47  [idag] Mejlet till ägaren är skickat.
+03:29:47  [idag] === Nyhetsjobb: slut ===

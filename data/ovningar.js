@@ -282013,6 +282013,957 @@ $$ y = 3 \\cdot 10 + 1 = 31 $$
 **Svar:** Den ökar med 2 kWh per dygn`,
         },
     ],
+    'ma2a-1.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $2(x + 4) + 3x$.`,
+            choices: [
+                `$5x + 8$`,
+                `$5x + 4$`,
+                `$2x + 12$`,
+                `$6x + 4$`,
+            ],
+            correct: 0,
+            solution: `Vi multiplicerar in 2 i parentesen och slår ihop $x$-termerna:
+
+$$ 2(x + 4) + 3x = 2x + 8 + 3x = 5x + 8 $$
+
+**Svar:** $5x + 8$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $10 - (3x - 2)$.`,
+            choices: [
+                `$8 - 3x$`,
+                `$7x$`,
+                `$12 - 3x$`,
+                `$10 - 3x - 2$`,
+            ],
+            correct: 2,
+            solution: `Minus framför parentesen byter tecken på båda termerna: $-(3x - 2) = -3x + 2$.
+
+$$ 10 - (3x - 2) = 10 - 3x + 2 = 12 - 3x $$
+
+**Svar:** $12 - 3x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x + 7 = 22$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi subtraherar 7 i båda led och dividerar sedan med 3:
+
+$$ 3x + 7 - 7 = 22 - 7 $$
+
+$$ 3x = 15 $$
+
+$$ \\dfrac{3x}{3} = \\dfrac{15}{3} $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x - 4 = 2x + 11$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi samlar $x$-termerna i vänstra ledet genom att subtrahera $2x$ i båda led:
+
+$$ 5x - 4 - 2x = 2x + 11 - 2x $$
+
+$$ 3x - 4 = 11 $$
+
+Vi adderar 4 i båda led:
+
+$$ 3x - 4 + 4 = 11 + 4 $$
+
+$$ 3x = 15 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{15}{3} $$
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x}{3} = 6$.`,
+            answer: { value: 18, unit: '' },
+            solution: `$x$ divideras med 3, så vi multiplicerar båda led med 3:
+
+$$ \\dfrac{x}{3} \\cdot 3 = 6 \\cdot 3 $$
+
+$$ x = 18 $$
+
+**Svar:** $x = 18$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket av uttrycken är detsamma som $x(x - 4)$?`,
+            choices: [
+                `$2x - 4$`,
+                `$x^2 - 4$`,
+                `$x^2 - 4x$`,
+                `$x - 4x$`,
+            ],
+            correct: 2,
+            solution: `Vi multiplicerar in $x$ i parentesen: $x \\cdot x = x^2$ och $x \\cdot (-4) = -4x$.
+
+$$ x(x - 4) = x^2 - 4x $$
+
+**Svar:** $x^2 - 4x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En taxiresa kostar $K = 45 + 14s$ kronor, där $s$ är sträckan i kilometer. Hur mycket kostar en resa på 18 km?`,
+            answer: { value: 297, unit: 'kr' },
+            solution: `Vi sätter in $s = 18$ i formeln:
+
+$$ K = 45 + 14 \\cdot 18 = 45 + 252 = 297 $$
+
+**Svar:** Resan kostar 297 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård räknar ut kostnaden för en dagsresa med formeln $K = 1\\,800 + 350n$, där $K$ är kostnaden i kronor och $n$ är antalet deltagare. Bussen kostar 1 800 kr och varje deltagare 350 kr i inträde och mat. Vad kostar resan för 24 deltagare?`,
+                    answer: { value: 10200, unit: 'kr' },
+                    solution: `Vi sätter in $n = 24$ i formeln:
+
+$$ K = 1\\,800 + 350 \\cdot 24 = 1\\,800 + 8\\,400 = 10\\,200 $$
+
+**Svar:** Resan kostar 10 200 kr.`,
+                },
+                bygg: {
+                    question: `Att hyra en minigrävare kostar $K = 800 + 950d$ kronor, där $d$ är antalet dygn. Transporten till bygget kostar 800 kr och hyran 950 kr per dygn. Vad kostar det att hyra grävaren i 3 dygn?`,
+                    answer: { value: 3650, unit: 'kr' },
+                    solution: `Vi sätter in $d = 3$ i formeln:
+
+$$ K = 800 + 950 \\cdot 3 = 800 + 2\\,850 = 3\\,650 $$
+
+**Svar:** Det kostar 3 650 kr.`,
+                },
+                el: {
+                    question: `En elektriker tar betalt enligt formeln $K = 495 + 640t$, där $K$ är kostnaden i kronor och $t$ är arbetstiden i timmar. 495 kr är framkörningsavgiften. Vad kostar ett jobb som tar 2,5 timmar?`,
+                    answer: { value: 2095, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2{,}5$ i formeln:
+
+$$ K = 495 + 640 \\cdot 2{,}5 = 495 + 1\\,600 = 2\\,095 $$
+
+**Svar:** Jobbet kostar 2 095 kr.`,
+                },
+                fordon: {
+                    question: `En bärgningsfirma tar betalt enligt formeln $K = 1\\,200 + 35s$, där $K$ är kostnaden i kronor och $s$ är hur många kilometer bilen bogseras. 1 200 kr är grundavgiften. Vad kostar en bärgning där bilen bogseras 40 km?`,
+                    answer: { value: 2600, unit: 'kr' },
+                    solution: `Vi sätter in $s = 40$ i formeln:
+
+$$ K = 1\\,200 + 35 \\cdot 40 = 1\\,200 + 1\\,400 = 2\\,600 $$
+
+**Svar:** Bärgningen kostar 2 600 kr.`,
+                },
+                frisor: {
+                    question: `En salong tar betalt för färgning enligt formeln $P = 690 + 3m$, där $P$ är priset i kronor och $m$ är hur många gram färg som går åt. Vad kostar en färgning där det går åt 45 g färg?`,
+                    answer: { value: 825, unit: 'kr' },
+                    solution: `Vi sätter in $m = 45$ i formeln:
+
+$$ P = 690 + 3 \\cdot 45 = 690 + 135 = 825 $$
+
+**Svar:** Färgningen kostar 825 kr.`,
+                },
+                handel: {
+                    question: `En säljare har månadslönen $L = 18\\,000 + 0{,}05F$, där $L$ är lönen i kronor och $F$ är hur mycket säljaren har sålt för under månaden, i kronor. Vad blir lönen en månad då säljaren sålt för 120 000 kr?`,
+                    answer: { value: 24000, unit: 'kr' },
+                    solution: `Vi sätter in $F = 120\\,000$ i formeln:
+
+$$ L = 18\\,000 + 0{,}05 \\cdot 120\\,000 = 18\\,000 + 6\\,000 = 24\\,000 $$
+
+**Svar:** Lönen blir 24 000 kr.`,
+                },
+                hotell: {
+                    question: `Ett hotell tar betalt för en konferens enligt formeln $K = 3\\,500 + 495n$, där $K$ är kostnaden i kronor och $n$ är antalet deltagare. Lokalen kostar 3 500 kr. Vad kostar konferensen för 16 deltagare?`,
+                    answer: { value: 11420, unit: 'kr' },
+                    solution: `Vi sätter in $n = 16$ i formeln:
+
+$$ K = 3\\,500 + 495 \\cdot 16 = 3\\,500 + 7\\,920 = 11\\,420 $$
+
+**Svar:** Konferensen kostar 11 420 kr.`,
+                },
+                industri: {
+                    question: `Tiden för en order i en maskin är $T = 45 + 0{,}8n$, där $T$ är tiden i minuter och $n$ är antalet detaljer. Ställtiden är 45 minuter och cykeltiden 0,8 minuter. Hur lång tid tar en order på 150 detaljer?`,
+                    answer: { value: 165, unit: 'min' },
+                    solution: `Vi sätter in $n = 150$ i formeln:
+
+$$ T = 45 + 0{,}8 \\cdot 150 = 45 + 120 = 165 $$
+
+**Svar:** Ordern tar 165 minuter.`,
+                },
+                natur: {
+                    question: `En maskinstation tar betalt för plöjning enligt formeln $K = 1\\,200 + 850A$, där $K$ är kostnaden i kronor och $A$ är arean i hektar. 1 200 kr är framkörningen. Vad kostar det att plöja 6 hektar?`,
+                    answer: { value: 6300, unit: 'kr' },
+                    solution: `Vi sätter in $A = 6$ i formeln:
+
+$$ K = 1\\,200 + 850 \\cdot 6 = 1\\,200 + 5\\,100 = 6\\,300 $$
+
+**Svar:** Det kostar 6 300 kr.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar betalt enligt formeln $K = 1\\,500 + 185n$, där $K$ är kostnaden i kronor och $n$ är antalet gäster. 1 500 kr är leverans och uppdukning. Vad kostar cateringen för 30 gäster?`,
+                    answer: { value: 7050, unit: 'kr' },
+                    solution: `Vi sätter in $n = 30$ i formeln:
+
+$$ K = 1\\,500 + 185 \\cdot 30 = 1\\,500 + 5\\,550 = 7\\,050 $$
+
+**Svar:** Cateringen kostar 7 050 kr.`,
+                },
+                vvs: {
+                    question: `En rörmokare tar betalt enligt formeln $K = 595 + 720t$, där $K$ är kostnaden i kronor och $t$ är arbetstiden i timmar. 595 kr är framkörningsavgiften. Vad kostar ett jobb som tar 1,5 timmar?`,
+                    answer: { value: 1675, unit: 'kr' },
+                    solution: `Vi sätter in $t = 1{,}5$ i formeln:
+
+$$ K = 595 + 720 \\cdot 1{,}5 = 595 + 1\\,080 = 1\\,675 $$
+
+**Svar:** Jobbet kostar 1 675 kr.`,
+                },
+                vard: {
+                    question: `En patient får först en dos på 200 ml och sedan dropp med 125 ml per timme. Den totala volymen är $V = 200 + 125t$, där $V$ är volymen i milliliter och $t$ är tiden i timmar. Hur mycket har patienten fått efter 3 timmar?`,
+                    answer: { value: 575, unit: 'ml' },
+                    solution: `Vi sätter in $t = 3$ i formeln:
+
+$$ V = 200 + 125 \\cdot 3 = 200 + 375 = 575 $$
+
+**Svar:** Patienten har fått 575 ml.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3(x - 2) = 2(x + 5)$.`,
+            answer: { value: 16, unit: '' },
+            solution: `Vi multiplicerar in i båda parenteserna:
+
+$$ 3x - 6 = 2x + 10 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ 3x - 6 - 2x = 2x + 10 - 2x $$
+
+$$ x - 6 = 10 $$
+
+Vi adderar 6 i båda led:
+
+$$ x - 6 + 6 = 10 + 6 $$
+
+$$ x = 16 $$
+
+**Svar:** $x = 16$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $2x(x - 3) - x(x + 1)$.`,
+            choices: [
+                `$x^2 - 5x$`,
+                `$x^2 - 7x$`,
+                `$3x^2 - 7x$`,
+                `$x^2 - 2x$`,
+            ],
+            correct: 1,
+            solution: `Vi multiplicerar in i båda parenteserna. Minus framför den andra produkten byter tecken på båda dess termer:
+
+$$ 2x(x - 3) - x(x + 1) = 2x^2 - 6x - x^2 - x $$
+
+Vi slår ihop $x^2$-termerna och $x$-termerna:
+
+$$ 2x^2 - x^2 - 6x - x = x^2 - 7x $$
+
+**Svar:** $x^2 - 7x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{3x}{4} = 9$.`,
+            answer: { value: 12, unit: '' },
+            solution: `Vi multiplicerar båda led med 4:
+
+$$ \\dfrac{3x}{4} \\cdot 4 = 9 \\cdot 4 $$
+
+$$ 3x = 36 $$
+
+Vi dividerar båda led med 3:
+
+$$ \\dfrac{3x}{3} = \\dfrac{36}{3} $$
+
+$$ x = 12 $$
+
+**Svar:** $x = 12$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Arean av en parallelltrapets är $A = \\dfrac{(a + b) \\cdot h}{2}$. Vilket uttryck får man när man löser ut $h$?`,
+            choices: [
+                `$h = \\dfrac{A}{2(a + b)}$`,
+                `$h = 2A - (a + b)$`,
+                `$h = \\dfrac{A(a + b)}{2}$`,
+                `$h = \\dfrac{2A}{a + b}$`,
+            ],
+            correct: 3,
+            solution: `Vi multiplicerar båda led med 2:
+
+$$ 2A = (a + b) \\cdot h $$
+
+Vi dividerar båda led med $(a + b)$:
+
+$$ \\dfrac{2A}{a + b} = h $$
+
+**Svar:** $h = \\dfrac{2A}{a + b}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tre kollegor delar på en bonus. Anna får dubbelt så mycket som Bilal, och Cecilia får 1 000 kr mer än Bilal. Tillsammans får de 9 000 kr. Hur mycket får Bilal?`,
+            answer: { value: 2000, unit: 'kr' },
+            solution: `Låt Bilal få $x$ kr. Då får Anna $2x$ kr och Cecilia $x + 1\\,000$ kr:
+
+$$ x + 2x + x + 1\\,000 = 9\\,000 $$
+
+$$ 4x + 1\\,000 = 9\\,000 $$
+
+Vi subtraherar 1 000 i båda led:
+
+$$ 4x = 8\\,000 $$
+
+Vi dividerar båda led med 4:
+
+$$ x = 2\\,000 $$
+
+Prövning: $2\\,000 + 4\\,000 + 3\\,000 = 9\\,000$.
+
+**Svar:** Bilal får 2 000 kr.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En rektangel har omkretsen 46 cm. Den är 5 cm längre än den är bred. Hur bred är rektangeln?`,
+            answer: { value: 9, unit: 'cm' },
+            solution: `Låt bredden vara $x$ cm. Då är längden $x + 5$ cm, och omkretsen är två längder och två bredder:
+
+$$ 2x + 2(x + 5) = 46 $$
+
+$$ 2x + 2x + 10 = 46 $$
+
+$$ 4x + 10 = 46 $$
+
+Vi subtraherar 10 i båda led:
+
+$$ 4x = 36 $$
+
+Vi dividerar båda led med 4:
+
+$$ x = 9 $$
+
+**Svar:** Rektangeln är 9 cm bred.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En taxiresa kostar $K = 45 + 14s$ kronor, där $s$ är sträckan i kilometer. Hur lång var en resa som kostade 283 kr?`,
+            answer: { value: 17, unit: 'km' },
+            solution: `Vi löser först ut $s$ ur formeln. Vi vill ha $s$ ensamt. Först subtraherar vi 45 i båda led:
+
+$$
+K - 45 = 45 + 14s - 45
+$$
+
+$$
+K - 45 = 14s
+$$
+
+Sedan dividerar vi båda led med 14:
+
+$$
+dfrac{K - 45}{14} = dfrac{14s}{14}
+$$
+
+$$
+dfrac{K - 45}{14} = s
+$$
+
+Formeln för $s$ blir alltså $s = \\dfrac{K - 45}{14}$.
+
+Vi sätter in $K = 283$ i formeln för $s$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+s = dfrac{283 - 45}{14} = dfrac{238}{14} = 17
+$$
+
+**Svar:** Resan var 17 km lång.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En fritidsgård räknar ut kostnaden för en dagsresa med formeln $K = 1\\,800 + 350n$, där $K$ är kostnaden i kronor och $n$ är antalet deltagare. Bussen kostar 1 800 kr och varje deltagare 350 kr i inträde och mat. Resan får kosta 6 700 kr. Hur många deltagare kan följa med?`,
+                    answer: { value: 14, unit: 'deltagare' },
+                    solution: `Vi löser först ut $n$ ur formeln. Vi vill ha $n$ ensamt. Först subtraherar vi 1 800 i båda led:
+
+$$
+K - 1\\,800 = 1\\,800 + 350n - 1\\,800
+$$
+
+$$
+K - 1\\,800 = 350n
+$$
+
+Sedan dividerar vi båda led med 350:
+
+$$
+dfrac{K - 1\\,800}{350} = dfrac{350n}{350}
+$$
+
+$$
+dfrac{K - 1\\,800}{350} = n
+$$
+
+Formeln för $n$ blir alltså $n = \\dfrac{K - 1\\,800}{350}$.
+
+Vi sätter in $K = 6\\,700$ i formeln för $n$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+n = dfrac{6\\,700 - 1\\,800}{350} = dfrac{4\\,900}{350} = 14
+$$
+
+**Svar:** 14 deltagare kan följa med.`,
+                },
+                bygg: {
+                    question: `Att hyra en minigrävare kostar $K = 800 + 950d$ kronor, där $d$ är antalet dygn. Transporten till bygget kostar 800 kr och hyran 950 kr per dygn. Hyran blev 7 450 kr. Hur många dygn hyrdes grävaren?`,
+                    answer: { value: 7, unit: 'dygn' },
+                    solution: `Vi löser först ut $d$ ur formeln. Vi vill ha $d$ ensamt. Först subtraherar vi 800 i båda led:
+
+$$
+K - 800 = 800 + 950d - 800
+$$
+
+$$
+K - 800 = 950d
+$$
+
+Sedan dividerar vi båda led med 950:
+
+$$
+dfrac{K - 800}{950} = dfrac{950d}{950}
+$$
+
+$$
+dfrac{K - 800}{950} = d
+$$
+
+Formeln för $d$ blir alltså $d = \\dfrac{K - 800}{950}$.
+
+Vi sätter in $K = 7\\,450$ i formeln för $d$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+d = dfrac{7\\,450 - 800}{950} = dfrac{6\\,650}{950} = 7
+$$
+
+**Svar:** Grävaren hyrdes i 7 dygn.`,
+                },
+                el: {
+                    question: `En elektriker tar betalt enligt formeln $K = 495 + 640t$, där $K$ är kostnaden i kronor och $t$ är arbetstiden i timmar. 495 kr är framkörningsavgiften. En faktura var på 3 695 kr. Hur många timmar arbetade elektrikern?`,
+                    answer: { value: 5, unit: 'h' },
+                    solution: `Vi löser först ut $t$ ur formeln. Vi vill ha $t$ ensamt. Först subtraherar vi 495 i båda led:
+
+$$
+K - 495 = 495 + 640t - 495
+$$
+
+$$
+K - 495 = 640t
+$$
+
+Sedan dividerar vi båda led med 640:
+
+$$
+dfrac{K - 495}{640} = dfrac{640t}{640}
+$$
+
+$$
+dfrac{K - 495}{640} = t
+$$
+
+Formeln för $t$ blir alltså $t = \\dfrac{K - 495}{640}$.
+
+Vi sätter in $K = 3\\,695$ i formeln för $t$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+t = dfrac{3\\,695 - 495}{640} = dfrac{3\\,200}{640} = 5
+$$
+
+**Svar:** Elektrikern arbetade 5 timmar.`,
+                },
+                fordon: {
+                    question: `En bärgningsfirma tar betalt enligt formeln $K = 1\\,200 + 35s$, där $K$ är kostnaden i kronor och $s$ är hur många kilometer bilen bogseras. 1 200 kr är grundavgiften. En bärgning kostade 3 650 kr. Hur långt bogserades bilen?`,
+                    answer: { value: 70, unit: 'km' },
+                    solution: `Vi löser först ut $s$ ur formeln. Vi vill ha $s$ ensamt. Först subtraherar vi 1 200 i båda led:
+
+$$
+K - 1\\,200 = 1\\,200 + 35s - 1\\,200
+$$
+
+$$
+K - 1\\,200 = 35s
+$$
+
+Sedan dividerar vi båda led med 35:
+
+$$
+dfrac{K - 1\\,200}{35} = dfrac{35s}{35}
+$$
+
+$$
+dfrac{K - 1\\,200}{35} = s
+$$
+
+Formeln för $s$ blir alltså $s = \\dfrac{K - 1\\,200}{35}$.
+
+Vi sätter in $K = 3\\,650$ i formeln för $s$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+s = dfrac{3\\,650 - 1\\,200}{35} = dfrac{2\\,450}{35} = 70
+$$
+
+**Svar:** Bilen bogserades 70 km.`,
+                },
+                frisor: {
+                    question: `En salong tar betalt för färgning enligt formeln $P = 690 + 3m$, där $P$ är priset i kronor och $m$ är hur många gram färg som går åt. En färgning kostade 960 kr. Hur mycket färg gick åt?`,
+                    answer: { value: 90, unit: 'g' },
+                    solution: `Vi löser först ut $m$ ur formeln. Vi vill ha $m$ ensamt. Först subtraherar vi 690 i båda led:
+
+$$
+P - 690 = 690 + 3m - 690
+$$
+
+$$
+P - 690 = 3m
+$$
+
+Sedan dividerar vi båda led med 3:
+
+$$
+dfrac{P - 690}{3} = dfrac{3m}{3}
+$$
+
+$$
+dfrac{P - 690}{3} = m
+$$
+
+Formeln för $m$ blir alltså $m = \\dfrac{P - 690}{3}$.
+
+Vi sätter in $P = 960$ i formeln för $m$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+m = dfrac{960 - 690}{3} = dfrac{270}{3} = 90
+$$
+
+**Svar:** Det gick åt 90 g färg.`,
+                },
+                handel: {
+                    question: `En säljare har månadslönen $L = 18\\,000 + 0{,}05F$, där $L$ är lönen i kronor och $F$ är hur mycket säljaren har sålt för under månaden, i kronor. Säljaren fick 24 000 kr i lön en månad. Hur mycket sålde säljaren för?`,
+                    answer: { value: 120000, unit: 'kr' },
+                    solution: `Vi löser först ut $F$ ur formeln. Vi vill ha $F$ ensamt. Först subtraherar vi 18 000 i båda led:
+
+$$
+L - 18\\,000 = 18\\,000 + 0{,}05F - 18\\,000
+$$
+
+$$
+L - 18\\,000 = 0{,}05F
+$$
+
+Sedan dividerar vi båda led med 0,05:
+
+$$
+dfrac{L - 18\\,000}{0{,}05} = dfrac{0{,}05F}{0{,}05}
+$$
+
+$$
+dfrac{L - 18\\,000}{0{,}05} = F
+$$
+
+Formeln för $F$ blir alltså $F = \\dfrac{L - 18\\,000}{0{,}05}$.
+
+Vi sätter in $L = 24\\,000$ i formeln för $F$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+F = dfrac{24\\,000 - 18\\,000}{0{,}05} = dfrac{6\\,000}{0{,}05} = 120\\,000
+$$
+
+**Svar:** Säljaren sålde för 120 000 kr.`,
+                },
+                hotell: {
+                    question: `Ett hotell tar betalt för en konferens enligt formeln $K = 3\\,500 + 495n$, där $K$ är kostnaden i kronor och $n$ är antalet deltagare. Lokalen kostar 3 500 kr. En konferens kostade 13 400 kr. Hur många deltagare var det?`,
+                    answer: { value: 20, unit: 'deltagare' },
+                    solution: `Vi löser först ut $n$ ur formeln. Vi vill ha $n$ ensamt. Först subtraherar vi 3 500 i båda led:
+
+$$
+K - 3\\,500 = 3\\,500 + 495n - 3\\,500
+$$
+
+$$
+K - 3\\,500 = 495n
+$$
+
+Sedan dividerar vi båda led med 495:
+
+$$
+dfrac{K - 3\\,500}{495} = dfrac{495n}{495}
+$$
+
+$$
+dfrac{K - 3\\,500}{495} = n
+$$
+
+Formeln för $n$ blir alltså $n = \\dfrac{K - 3\\,500}{495}$.
+
+Vi sätter in $K = 13\\,400$ i formeln för $n$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+n = dfrac{13\\,400 - 3\\,500}{495} = dfrac{9\\,900}{495} = 20
+$$
+
+**Svar:** Det var 20 deltagare.`,
+                },
+                industri: {
+                    question: `Tiden för en order i en maskin är $T = 45 + 0{,}8n$, där $T$ är tiden i minuter och $n$ är antalet detaljer. Ställtiden är 45 minuter och cykeltiden 0,8 minuter. En order tog 445 minuter. Hur många detaljer tillverkades?`,
+                    answer: { value: 500, unit: 'detaljer' },
+                    solution: `Vi löser först ut $n$ ur formeln. Vi vill ha $n$ ensamt. Först subtraherar vi 45 i båda led:
+
+$$
+T - 45 = 45 + 0{,}8n - 45
+$$
+
+$$
+T - 45 = 0{,}8n
+$$
+
+Sedan dividerar vi båda led med 0,8:
+
+$$
+dfrac{T - 45}{0{,}8} = dfrac{0{,}8n}{0{,}8}
+$$
+
+$$
+dfrac{T - 45}{0{,}8} = n
+$$
+
+Formeln för $n$ blir alltså $n = \\dfrac{T - 45}{0{,}8}$.
+
+Vi sätter in $T = 445$ i formeln för $n$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+n = dfrac{445 - 45}{0{,}8} = dfrac{400}{0{,}8} = 500
+$$
+
+**Svar:** Det tillverkades 500 detaljer.`,
+                },
+                natur: {
+                    question: `En maskinstation tar betalt för plöjning enligt formeln $K = 1\\,200 + 850A$, där $K$ är kostnaden i kronor och $A$ är arean i hektar. 1 200 kr är framkörningen. Plöjningen kostade 7 150 kr. Hur stor area plöjdes?`,
+                    answer: { value: 7, unit: 'ha' },
+                    solution: `Vi löser först ut $A$ ur formeln. Vi vill ha $A$ ensamt. Först subtraherar vi 1 200 i båda led:
+
+$$
+K - 1\\,200 = 1\\,200 + 850A - 1\\,200
+$$
+
+$$
+K - 1\\,200 = 850A
+$$
+
+Sedan dividerar vi båda led med 850:
+
+$$
+dfrac{K - 1\\,200}{850} = dfrac{850A}{850}
+$$
+
+$$
+dfrac{K - 1\\,200}{850} = A
+$$
+
+Formeln för $A$ blir alltså $A = \\dfrac{K - 1\\,200}{850}$.
+
+Vi sätter in $K = 7\\,150$ i formeln för $A$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+A = dfrac{7\\,150 - 1\\,200}{850} = dfrac{5\\,950}{850} = 7
+$$
+
+**Svar:** Det plöjdes 7 hektar.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar betalt enligt formeln $K = 1\\,500 + 185n$, där $K$ är kostnaden i kronor och $n$ är antalet gäster. 1 500 kr är leverans och uppdukning. En beställning kostade 8 900 kr. Hur många gäster var det?`,
+                    answer: { value: 40, unit: 'gäster' },
+                    solution: `Vi löser först ut $n$ ur formeln. Vi vill ha $n$ ensamt. Först subtraherar vi 1 500 i båda led:
+
+$$
+K - 1\\,500 = 1\\,500 + 185n - 1\\,500
+$$
+
+$$
+K - 1\\,500 = 185n
+$$
+
+Sedan dividerar vi båda led med 185:
+
+$$
+dfrac{K - 1\\,500}{185} = dfrac{185n}{185}
+$$
+
+$$
+dfrac{K - 1\\,500}{185} = n
+$$
+
+Formeln för $n$ blir alltså $n = \\dfrac{K - 1\\,500}{185}$.
+
+Vi sätter in $K = 8\\,900$ i formeln för $n$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+n = dfrac{8\\,900 - 1\\,500}{185} = dfrac{7\\,400}{185} = 40
+$$
+
+**Svar:** Det var 40 gäster.`,
+                },
+                vvs: {
+                    question: `En rörmokare tar betalt enligt formeln $K = 595 + 720t$, där $K$ är kostnaden i kronor och $t$ är arbetstiden i timmar. 595 kr är framkörningsavgiften. En faktura var på 4 195 kr. Hur många timmar arbetade rörmokaren?`,
+                    answer: { value: 5, unit: 'h' },
+                    solution: `Vi löser först ut $t$ ur formeln. Vi vill ha $t$ ensamt. Först subtraherar vi 595 i båda led:
+
+$$
+K - 595 = 595 + 720t - 595
+$$
+
+$$
+K - 595 = 720t
+$$
+
+Sedan dividerar vi båda led med 720:
+
+$$
+dfrac{K - 595}{720} = dfrac{720t}{720}
+$$
+
+$$
+dfrac{K - 595}{720} = t
+$$
+
+Formeln för $t$ blir alltså $t = \\dfrac{K - 595}{720}$.
+
+Vi sätter in $K = 4\\,195$ i formeln för $t$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+t = dfrac{4\\,195 - 595}{720} = dfrac{3\\,600}{720} = 5
+$$
+
+**Svar:** Rörmokaren arbetade 5 timmar.`,
+                },
+                vard: {
+                    question: `En patient får först en dos på 200 ml och sedan dropp med 125 ml per timme. Den totala volymen är $V = 200 + 125t$, där $V$ är volymen i milliliter och $t$ är tiden i timmar. Hur länge har droppet gått när patienten har fått 700 ml?`,
+                    answer: { value: 4, unit: 'h' },
+                    solution: `Vi löser först ut $t$ ur formeln. Vi vill ha $t$ ensamt. Först subtraherar vi 200 i båda led:
+
+$$
+V - 200 = 200 + 125t - 200
+$$
+
+$$
+V - 200 = 125t
+$$
+
+Sedan dividerar vi båda led med 125:
+
+$$
+dfrac{V - 200}{125} = dfrac{125t}{125}
+$$
+
+$$
+dfrac{V - 200}{125} = t
+$$
+
+Formeln för $t$ blir alltså $t = \\dfrac{V - 200}{125}$.
+
+Vi sätter in $V = 700$ i formeln för $t$. Bråkstrecket fungerar som en parentes, så subtraktionen i täljaren räknas först:
+
+$$
+t = dfrac{700 - 200}{125} = dfrac{500}{125} = 4
+$$
+
+**Svar:** Droppet har gått i 4 timmar.`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x}{2} + \\dfrac{x}{3} = 10$.`,
+            answer: { value: 12, unit: '' },
+            solution: `Vi multiplicerar båda led med 6, som är delbart med både 2 och 3, så att bråken försvinner:
+
+$$ 6 \\cdot \\dfrac{x}{2} + 6 \\cdot \\dfrac{x}{3} = 6 \\cdot 10 $$
+
+$$ 3x + 2x = 60 $$
+
+$$ 5x = 60 $$
+
+Vi dividerar båda led med 5:
+
+$$ x = 12 $$
+
+Prövning: $\\dfrac{12}{2} + \\dfrac{12}{3} = 6 + 4 = 10$.
+
+**Svar:** $x = 12$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Formeln $F = 1{,}8 \\cdot C + 32$ gör om grader Celsius till grader Fahrenheit. Vid vilken temperatur visar båda skalorna samma tal?`,
+            answer: { value: -40, unit: '°C' },
+            solution: `Samma tal på båda skalorna betyder att $F = C$. Vi sätter in $C$ i stället för $F$:
+
+$$ C = 1{,}8 \\cdot C + 32 $$
+
+Vi subtraherar $1{,}8 \\cdot C$ i båda led:
+
+$$ C - 1{,}8 \\cdot C = 32 $$
+
+$$ -0{,}8 \\cdot C = 32 $$
+
+Vi dividerar båda led med $-0{,}8$:
+
+$$ C = \\dfrac{32}{-0{,}8} = -40 $$
+
+**Svar:** Vid $-40$ °C, som också är $-40$ °F.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ut $x$ ur $ax + b = c$.`,
+            choices: [
+                `$x = \\dfrac{c}{a} - b$`,
+                `$x = \\dfrac{c - b}{a}$`,
+                `$x = c - b - a$`,
+                `$x = \\dfrac{c + b}{a}$`,
+            ],
+            correct: 1,
+            solution: `Vi subtraherar $b$ i båda led:
+
+$$ ax = c - b $$
+
+Vi dividerar båda led med $a$:
+
+$$ x = \\dfrac{c - b}{a} $$
+
+**Svar:** $x = \\dfrac{c - b}{a}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{12}{x} = 3$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi multiplicerar båda led med $x$, så att $x$ inte längre står i nämnaren:
+
+$$ 12 = 3x $$
+
+Vi dividerar båda led med 3:
+
+$$ x = 4 $$
+
+Prövning: $\\dfrac{12}{4} = 3$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett företag hyr ut en släpvagn. Hos firma A kostar det 300 kr plus 2,50 kr per kilometer, och hos firma B 150 kr plus 4 kr per kilometer. Vid hur många kilometer kostar det lika mycket?`,
+            answer: { value: 100, unit: 'km' },
+            solution: `Låt sträckan vara $x$ km. Kostnaderna är lika när
+
+$$ 300 + 2{,}5x = 150 + 4x $$
+
+Vi subtraherar $2{,}5x$ i båda led:
+
+$$ 300 = 150 + 1{,}5x $$
+
+Vi subtraherar 150 i båda led:
+
+$$ 150 = 1{,}5x $$
+
+Vi dividerar båda led med 1,5:
+
+$$ x = 100 $$
+
+Prövning: firma A tar $300 + 250 = 550$ kr och firma B $150 + 400 = 550$ kr.
+
+**Svar:** Vid 100 km.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2(3x - 1) - (x + 4) = 3(x + 2)$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi multiplicerar in i parenteserna. Minus framför $(x + 4)$ byter tecken på båda termerna:
+
+$$ 6x - 2 - x - 4 = 3x + 6 $$
+
+Vi slår ihop termerna i vänstra ledet:
+
+$$ 5x - 6 = 3x + 6 $$
+
+Vi subtraherar $3x$ i båda led:
+
+$$ 2x - 6 = 6 $$
+
+Vi adderar 6 i båda led:
+
+$$ 2x = 12 $$
+
+Vi dividerar båda led med 2:
+
+$$ x = 6 $$
+
+Prövning: vänstra ledet blir $2 \\cdot 17 - 10 = 24$ och högra ledet $3 \\cdot 8 = 24$.
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Omkretsen av en rektangel är $P = 2(l + b)$. Vilket uttryck ger bredden $b$?`,
+            choices: [
+                `$b = \\dfrac{P}{2} - l$`,
+                `$b = \\dfrac{P - l}{2}$`,
+                `$b = 2P - l$`,
+                `$b = P - 2l$`,
+            ],
+            correct: 0,
+            solution: `Vi dividerar båda led med 2:
+
+$$ \\dfrac{P}{2} = l + b $$
+
+Vi subtraherar $l$ i båda led:
+
+$$ \\dfrac{P}{2} - l = b $$
+
+**Svar:** $b = \\dfrac{P}{2} - l$`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

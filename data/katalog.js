@@ -1360,6 +1360,129 @@ window.MA1A_ALIAS = {};
   };
 })();
 
+// ═══════════════════════════════════════════════════════════════════════
+// Matematik nivå 2a — EGEN kurs för yrkesprogrammen, fortsättningen på 1a
+// (påbörjad 2026-12-13, DOLD tills den lanseras). Styrdokument:
+// .claude/ma2a/PLAN.md.
+//
+// Samma upplägg som 1a: egna genomgångar (data/teori/ma2a-*.md) med
+// programvarianter (data/program-1a.js, programvalet delas med 1a) och
+// pennscener i data/ma2a-penna.js. Ett avsnitt delas med en annan kurs
+// bara när det passar rakt av; då står { fran: '<källid>' } i listan och
+// aliaset hamnar i window.MA2A_ALIAS. Redigera aldrig ett delat avsnitt
+// "för 2a".
+//
+// `dold: true` håller kursen utanför KATALOG_FLAT (sökrutan, sitemapen,
+// sammanfattningssidan). Den nås med katalog.html?id=ma2a. Lanseringen
+// (etapp 17 i planen) tar bort `dold` och lägger in kursen i menyerna.
+// ═══════════════════════════════════════════════════════════════════════
+window.MA2A_ALIAS = {};
+(function () {
+  const A = (num, title, description, keywords, extra) =>
+    Object.assign({ num, title, description, href: null, icon: null, keywords }, extra || {});
+  const KAPITEL = [
+    { namn: 'Algebra och andragradsekvationer',
+      intro: 'Uttryck och formler från arbetslivet, kvadreringsreglerna och konjugatregeln, faktorisering och fyra sätt att lösa andragradsekvationer. Kapitlet slutar med problemlösning och generella resonemang med algebra.',
+      avsnitt: [
+        A('1.1', 'Uttryck, ekvationer och formler i arbetslivet', 'Förenkla uttryck, lösa ekvationer och lösa ut en storhet ur en formel, med formler från olika yrken.', ['uttryck','förenkla','ekvation','formel','lösa ut','sätta in värden','algebra','repetition']),
+        A('1.2', 'Kvadreringsreglerna', 'Utveckla (a + b)² och (a − b)², och se varför reglerna gäller med hjälp av en areafigur.', ['kvadreringsreglerna','kvadreringsregeln','utveckla','parentes','kvadrat','algebra']),
+        A('1.3', 'Konjugatregeln', 'Produkten (a + b)(a − b) = a² − b², varför den gäller och hur den blir ett räknetrick.', ['konjugatregeln','konjugat','utveckla','parentes','algebra','huvudräkning']),
+        A('1.4', 'Faktorisering', 'Bryta ut en gemensam faktor och använda kvadrerings- och konjugatregeln baklänges.', ['faktorisering','faktorisera','bryta ut','faktor','kvadreringsreglerna','konjugatregeln']),
+        A('1.5', 'Ekvationer av typen *x*² = *a*', 'Andragradsekvationer utan förstagradsterm, och varför de oftast har två lösningar.', ['andragradsekvation','x² = a','kvadratrot','roten ur','två lösningar','ekvation']),
+        A('1.6', 'Nollproduktmetoden', 'En produkt är noll bara när någon faktor är noll: lös ekvationer som x(x − 4) = 0.', ['nollproduktmetoden','nollprodukt','faktorisera','andragradsekvation','ekvation']),
+        A('1.7', '*pq*-formeln', 'Formeln som löser alla andragradsekvationer på formen x² + px + q = 0.', ['pq-formeln','andragradsekvation','formel','diskriminant','rötter','lösningar']),
+        A('1.8', 'Problemlösning med andragradsekvationer', 'Ställ upp en andragradsekvation ur ett problem, lös den och välj den lösning som passar.', ['problemlösning','andragradsekvation','area','rektangel','ställa upp ekvation','rimlighet']),
+        A('1.9', 'Mönster och generella resonemang med algebra', 'Beskriv mönster med ett uttryck för figur n och visa med algebra att något alltid gäller.', ['mönster','generellt','figur n','uttryck','visa att','resonemang','algebra']),
+        A('1.S', 'Sammanfattning', 'Kapitlets regler och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','kvadreringsreglerna','konjugatregeln','andragradsekvation','pq-formeln']),
+      ] },
+    { namn: 'Räta linjer och ekvationssystem',
+      intro: 'Linjära samband beskriver allt från taxor till förbrukning. Kapitlet går från räta linjens ekvation till linjära ekvationssystem, som löses grafiskt och algebraiskt och används för att jämföra erbjudanden och hitta nollpunkten i en kalkyl.',
+      avsnitt: [
+        A('2.1', 'Linjära samband i arbetslivet', 'Samma linjära samband som tabell, graf och formel, med fast och rörlig del.', ['linjärt samband','tabell','graf','formel','fast kostnad','rörlig kostnad','repetition']),
+        A('2.2', 'Räta linjens ekvation', 'y = kx + m, lutningen k, m-värdet och parallella linjer.', ['räta linjens ekvation','rät linje','lutning','k-värde','m-värde','parallella linjer','y = kx + m']),
+        A('2.3', 'Bestämma en linjär funktion', 'Linjens ekvation ur två punkter, och en linje som anpassas till mätvärden.', ['linjär funktion','två punkter','riktningskoefficient','k-värde','anpassa linje','mätvärden','modell']),
+        A('2.4', 'Grafisk lösning av ekvationssystem', 'Två linjer som skär varandra: skärningspunkten löser båda ekvationerna.', ['ekvationssystem','grafisk lösning','skärningspunkt','två linjer','digitala verktyg']),
+        A('2.5', 'Substitutionsmetoden', 'Lös ut en variabel i den ena ekvationen och sätt in i den andra.', ['ekvationssystem','substitutionsmetoden','substitution','sätta in','lösa ut']),
+        A('2.6', 'Additionsmetoden', 'Addera ekvationerna så att en variabel försvinner.', ['ekvationssystem','additionsmetoden','addera ekvationer','eliminera']),
+        A('2.7', 'Problemlösning med ekvationssystem', 'Ställ upp ett ekvationssystem ur en textuppgift och tolka lösningen.', ['ekvationssystem','problemlösning','textuppgift','ställa upp','två obekanta']),
+        A('2.8', 'Företagsekonomi: kostnad, intäkt och nollpunkt', 'När går en verksamhet med vinst? Kostnad och intäkt som linjer, och nollpunkten där de möts.', ['företagsekonomi','kostnad','intäkt','vinst','nollpunkt','break-even','fast kostnad','rörlig kostnad']),
+        A('2.S', 'Sammanfattning', 'Kapitlets begrepp om räta linjer och ekvationssystem i kort form inför provet.', ['sammanfattning','repetition','prov','räta linjens ekvation','ekvationssystem']),
+      ] },
+    { namn: 'Andragradsfunktioner',
+      intro: 'En kastad boll, en brobåge och vinsten i ett företag kan beskrivas med andragradsfunktioner. Kapitlet tar upp funktionsbegreppet, parabelns nollställen, symmetrilinje och extrempunkt, och hur man hittar största och minsta värde.',
+      avsnitt: [
+        A('3.1', 'Funktionsbegreppet', 'f(x), funktionsvärden ur formel och graf, definitionsmängd och värdemängd.', ['funktion','f(x)','funktionsvärde','definitionsmängd','värdemängd','graf']),
+        A('3.2', 'Grafen till en andragradsfunktion', 'Parabelns nollställen, symmetrilinje och extrempunkt.', ['andragradsfunktion','parabel','nollställen','symmetrilinje','extrempunkt','maximipunkt','minimipunkt']),
+        A('3.3', 'Största och minsta värde i tillämpningar', 'Maxarea, största vinst och en parabel som bestäms ur bredd och höjd.', ['största värde','minsta värde','maxarea','vinst','andragradsfunktion','modell','optimering']),
+        A('3.4', 'Andragradsfunktioner med digitala verktyg', 'Lös ekvationer och undersök funktioner grafiskt med digitala verktyg.', ['digitala verktyg','geogebra','grafräknare','andragradsekvation','grafisk lösning','skärningspunkt']),
+        A('3.S', 'Sammanfattning', 'Kapitlets begrepp om funktioner och parabler i kort form inför provet.', ['sammanfattning','repetition','prov','andragradsfunktion','parabel','funktion']),
+      ] },
+    { namn: 'Potenser och exponentialekvationer',
+      intro: 'Potenser med negativa och rationella exponenter, potensfunktioner och potensekvationer, och exponentialekvationer som löses med digitala verktyg. Kapitlet slutar med att välja och granska modeller.',
+      avsnitt: [
+        A('4.1', 'Potenslagarna', 'Räkna med potenser med samma bas, och varför lagarna gäller.', ['potenser','potenslagarna','exponent','bas','multiplikation','division']),
+        A('4.2', 'Negativa och rationella exponenter', 'Exponenten noll, negativa exponenter och exponenter i bråkform som rötter.', ['potenser','negativ exponent','exponenten noll','rationell exponent','rot','kvadratrot']),
+        A('4.3', 'Potensfunktioner', 'Funktioner på formen y = C · xᵃ och deras grafer.', ['potensfunktion','y = C · x^a','graf','exponent','modell']),
+        A('4.4', 'Potensekvationer', 'Lös ekvationer som x³ = 50 och x^1,5 = 20.', ['potensekvation','rot','rationell exponent','ekvation','lösa']),
+        A('4.5', 'Exponentialfunktioner och förändringsfaktor', 'Förändring med samma procent varje gång, och en modell ur två värden.', ['exponentialfunktion','förändringsfaktor','procent','tillväxt','minskning','modell']),
+        A('4.6', 'Exponentialekvationer med digitala verktyg', 'När når ett värde en gräns? Lös exponentialekvationer grafiskt och genom prövning.', ['exponentialekvation','digitala verktyg','grafisk lösning','prövning','geogebra','förändringsfaktor']),
+        A('4.7', 'Välja och granska modeller', 'Linjär, exponentiell eller potensmodell: vilken passar, och vad säger den om framtiden?', ['modell','linjär modell','exponentiell modell','potensmodell','prognos','hållbar utveckling','kritisk granskning']),
+        A('4.S', 'Sammanfattning', 'Kapitlets potenslagar, funktioner och ekvationer i kort form inför provet.', ['sammanfattning','repetition','prov','potenser','potensekvation','exponentialekvation']),
+      ] },
+    { namn: 'Statistik',
+      intro: 'Hur beskriver man ett material med några få tal, och hur stor är spridningen? Kapitlet tar upp lägesmått, percentiler och lådagram, standardavvikelse, normalfördelningen och hur man granskar statistik kritiskt.',
+      avsnitt: [
+        A('5.1', 'Lägesmått och diagram', 'Medelvärde, median och typvärde, och vilket lägesmått som passar.', ['statistik','lägesmått','medelvärde','median','typvärde','diagram']),
+        A('5.2', 'Spridningsmått, percentiler och lådagram', 'Variationsbredd, kvartiler, percentiler och lådagram.', ['statistik','spridningsmått','variationsbredd','kvartil','percentil','lådagram']),
+        A('5.3', 'Standardavvikelse', 'Ett mått på hur mycket värdena sprider sig kring medelvärdet, beräknat med digitala verktyg.', ['statistik','standardavvikelse','spridning','medelvärde','digitala verktyg','kalkylprogram']),
+        A('5.4', 'Normalfördelning', 'Den klockformade fördelningen och andelarna inom en, två och tre standardavvikelser.', ['statistik','normalfördelning','standardavvikelse','normalfördelningskurva','andel','sannolikhet']),
+        A('5.5', 'Granska statistik kritiskt', 'Vilseledande diagram, urval och vad ett medelvärde döljer.', ['statistik','kritisk granskning','vilseledande diagram','urval','felkällor']),
+        A('5.S', 'Sammanfattning', 'Kapitlets statistiska mått och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','statistik','standardavvikelse','normalfördelning']),
+      ] },
+    { namn: 'Geometri och matematikens historia',
+      intro: 'Pythagoras sats och varför den gäller, avstånd i ett koordinatsystem, geometriska problem som leder till ekvationer och en resa genom matematikens historia.',
+      avsnitt: [
+        A('6.1', 'Pythagoras sats', 'Pythagoras sats, varför den gäller och hur man kontrollerar att ett hörn är rätt.', ['geometri','pythagoras sats','rätvinklig triangel','hypotenusa','katet','bevis']),
+        A('6.2', 'Avstånd i koordinatsystem', 'Avståndsformeln och mittpunkten mellan två punkter.', ['geometri','avståndsformeln','avstånd','mittpunkt','koordinatsystem','pythagoras sats']),
+        A('6.3', 'Geometri som leder till ekvationer', 'Areor och volymer i arbetet som ger en ekvation att lösa.', ['geometri','area','volym','ekvation','andragradsekvation','tillämpning']),
+        A('6.4', 'Matematikens historia', 'Från babyloniernas andragradsekvationer till Descartes koordinatsystem.', ['historia','matematikens historia','babylonier','pythagoras','descartes','al-khwarizmi','algebra']),
+        A('6.S', 'Sammanfattning', 'Kapitlets satser och metoder i kort form inför provet.', ['sammanfattning','repetition','prov','pythagoras sats','avståndsformeln','geometri']),
+      ] },
+  ];
+
+  const chapters = {};
+  KAPITEL.forEach((kap, ki) => {
+    const nr = ki + 1;
+    let lopnr = 0;
+    const sections = kap.avsnitt.map((a) => {
+      if (!/\.(S|E|A)$/.test(a.num)) {
+        lopnr++;
+        if (a.num !== nr + '.' + lopnr) throw new Error('MA2A: avsnittet ' + a.num + ' borde ha numret ' + nr + '.' + lopnr);
+      }
+      return a;
+    });
+    chapters[kap.namn] = { number: nr, intro: kap.intro, sections };
+  });
+
+  window.KATALOG['Matematik'].courses['Matematik nivå 2a'] = {
+    label: 'Matematik nivå 2a',
+    dold: true,
+    intro: {
+      tagline: 'Den andra matematiknivån för yrkesprogrammen, med exempel från ditt eget yrkesområde.',
+      paragraphs: [
+        'Matematik nivå 2a bygger vidare på nivå 1a. Kursen tar upp algebra och andragradsekvationer, räta linjer och ekvationssystem, andragradsfunktioner, potenser och exponentialekvationer, statistik och Pythagoras sats, med uppgifter som hämtas ur verkliga arbetsuppgifter.',
+        'Välj ditt program, så handlar exemplen och övningarna om just ditt yrkesområde. Matematiken är densamma, bara sammanhanget skiljer sig. Har du redan valt program i nivå 1a gäller valet här också.',
+      ],
+      bullets: [
+        'Du lär dig: andragradsekvationer, ekvationssystem och potenser',
+        'Du tränar på: att lösa ekvationer både med och utan räknare',
+        'Du möter: funktioner, modeller och statistik i yrkets vardag',
+      ],
+    },
+    chapters,
+  };
+})();
+
 // Platt lista — full kontext per avsnitt. Används för sök och listvyer.
 window.KATALOG_FLAT = (function () {
   const out = [];

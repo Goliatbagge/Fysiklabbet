@@ -44,7 +44,7 @@ let antalEx = 0, antalOv = 0;
 
 /* ---------- teorin ---------- */
 const teoriDir = path.join(ROOT, 'data', 'teori');
-for (const f of fs.readdirSync(teoriDir).filter((n) => /^ma1a-.*\.md$/.test(n)).sort()) {
+for (const f of fs.readdirSync(teoriDir).filter((n) => /^ma[12]a-.*\.md$/.test(n)).sort()) {
   const rader = fs.readFileSync(path.join(teoriDir, f), 'utf8').replace(/\r\n/g, '\n').split('\n');
   /* stack över öppna block: { typ, titel, rad } */
   const stack = [];
@@ -128,7 +128,7 @@ for (const [id, lista] of Object.entries(window.OVNINGAR || {})) {
   lista.forEach((u, i) => {
     if (!u || !u.varianter) return;
     const var_ = 'övningar ' + id + ' uppgift ' + (i + 1);
-    if (!/^ma1a-/.test(id)) { fel.push(var_ + ': varianter finns bara i Matematik nivå 1a'); return; }
+    if (!/^ma[12]a-/.test(id)) { fel.push(var_ + ': varianter finns bara i Matematik nivå 1a och 2a'); return; }
     antalOv++;
     for (const p of PROGRAM) if (!u.varianter[p]) fel.push(var_ + ': varianten ' + p + ' saknas');
     for (const [p, v] of Object.entries(u.varianter)) {

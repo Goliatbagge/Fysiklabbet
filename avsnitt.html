@@ -32,6 +32,7 @@
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/ma1a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/ma2a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -48,7 +49,7 @@
         // Delade avsnitt (Matematik 1b/2b ur 1c/2c, kraftmomentet i Fysik
         // nivå 1 ur nivå 2): slå upp teorin under ägarens id.
         const ALIAS = { ...(window.MA1B_ALIAS || {}), ...(window.MA2B_ALIAS || {}),
-                        ...(window.MA3B_ALIAS || {}), ...(window.MA1A_ALIAS || {}),
+                        ...(window.MA3B_ALIAS || {}), ...(window.MA1A_ALIAS || {}), ...(window.MA2A_ALIAS || {}),
                         ...(window.FY1_ALIAS || {}) };
         for (const [aId, srcId] of Object.entries(ALIAS)) {
             if (TEORI[aId] === undefined && TEORI[srcId] !== undefined) TEORI[aId] = TEORI[srcId];

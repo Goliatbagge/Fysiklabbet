@@ -218,7 +218,7 @@ commit, push till main och ett mejl till användaren.
 
 ## 5. Beslut
 
-Föreslås användaren i mejlet efter etapp 0; ändra här när svaren kommit.
+Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 
 1. Egen kurs med programvarianter (inte härledd ur 2c).
 2. Programvalet delas med 1a.
@@ -230,3 +230,20 @@ Föreslås användaren i mejlet efter etapp 0; ändra här när svaren kommit.
 | Etapp | Status | Datum | Commit / kommentar |
 |---|---|---|---|
 | 0 | Klar | 2026-12-13 | ämnesplan, NP-analys, plan |
+| 1 | Klar | 2026-12-13 | kursen dold i katalogen, programvarianter för 1a och 2a, ma2a-1.1 färdigt |
+
+## 7. Så blev tekniken (etapp 1)
+
+- `data/program-1a.js` har listan `KURSER = ['ma1a', 'ma2a']`; varianterna
+  tillämpas på alla id som börjar med någon av dem. Programraden visas för
+  båda kurserna i `katalog.html`, och valet (`localStorage.ma1aProgram`)
+  delas.
+- Pennscenerna ligger i `data/ma2a-penna.js` (laddas efter ma1a-penna.js i
+  `katalog.html` och `avsnitt.html`). Genererade tabeller står mellan
+  markörerna `GENERERADE TABELLER`, ett block per avsnitt.
+- Avsnitten genereras i scratchpad (md, penntabell, övningar, exit tickets
+  ur samma tabeller) och läggs in med ett skript som ersätter tidigare
+  insättning av samma id. Övningar och exit tickets för 2a står sist i
+  `data/ovningar.js` och `data/exittickets.js`.
+- Verifierarna `verify-varianter`, `verify-handskrift` och
+  `verify-exittickets` känner till 2a.

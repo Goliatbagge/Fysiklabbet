@@ -42,6 +42,7 @@
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/ma1a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/ma2a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="kanonisk.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -90,7 +91,9 @@
         // Matematik nivå 1a har egna genomgångar och
         // delar bara enstaka avsnitt med 1c (MA1A_ALIAS).
         const MA1A_ALIAS = window.MA1A_ALIAS || {};
-        for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS })) {
+        // Matematik nivå 2a (dold, under uppbyggnad): samma upplägg (MA2A_ALIAS).
+        const MA2A_ALIAS = window.MA2A_ALIAS || {};
+        for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS, ...MA2A_ALIAS })) {
             if (TEORI[bId] === undefined && TEORI[cId] !== undefined) TEORI[bId] = TEORI[cId];
             if (OVNINGAR[bId] === undefined && OVNINGAR[cId] !== undefined) OVNINGAR[bId] = OVNINGAR[cId];
             if (EXITTICKETS[bId] === undefined && EXITTICKETS[cId] !== undefined) EXITTICKETS[bId] = EXITTICKETS[cId];
@@ -748,6 +751,7 @@
             // kommentaren vid kursen i data/katalog.js).
             if (courseName === 'Matematik specialisering') return 'maspec';
             if (courseName === 'Matematik nivå 1a') return 'ma1a';
+            if (courseName === 'Matematik nivå 2a') return 'ma2a';   // dold kurs
             return null;
         }
 
@@ -4091,7 +4095,8 @@
                         || (window.VISUALISERINGAR || {})[MA2B_ALIAS[id]]
                         || (window.VISUALISERINGAR || {})[MA3B_ALIAS[id]]
                         || (window.VISUALISERINGAR || {})[FY1_ALIAS[id]]
-                        || (window.VISUALISERINGAR || {})[MA1A_ALIAS[id]];
+                        || (window.VISUALISERINGAR || {})[MA1A_ALIAS[id]]
+                        || (window.VISUALISERINGAR || {})[MA2A_ALIAS[id]];
                     if (mod && mod.mount) {
                         instance = mod.mount(hostRef.current);
                     } else {
@@ -4462,9 +4467,9 @@
                                 </div>
                             )}
 
-                            {/* Matematik nivå 1a: eleven väljer sitt program
-                                (data/program-1a.js fyller raden). */}
-                            {course === 'Matematik nivå 1a' && <div className="ma1a-programrad" />}
+                            {/* Matematik nivå 1a och 2a: eleven väljer sitt
+                                program (data/program-1a.js fyller raden). */}
+                            {(course === 'Matematik nivå 1a' || course === 'Matematik nivå 2a') && <div className="ma1a-programrad" />}
 
                             {/* Nivå 1: Kapitel */}
                             <div className="lab-mono-label" style={{ marginBottom: 12 }}>Kapitel</div>
@@ -4873,6 +4878,7 @@
             ma4: ['Matematik', 'Matematik fortsättning nivå 2'],
             maspec: ['Matematik', 'Matematik specialisering'],   // dold kurs
             ma1a: ['Matematik', 'Matematik nivå 1a'],
+            ma2a: ['Matematik', 'Matematik nivå 2a'],            // dold kurs
         };
         function parseInitialState() {
             const out = { subject: 'Fysik', course: null, chapter: null, section: null, view: 'teori' };
@@ -4890,7 +4896,7 @@
             // befintliga länkar ändrar beteende.
             const hash = (window.location.hash || '').replace(/^#/, '')
                 || (params.get('id') || '');
-            const m = hash.match(/^(fy1|fy2|ma1a|ma1b|ma1c|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E|A))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
+            const m = hash.match(/^(fy1|fy2|ma1a|ma1b|ma1c|ma2a|ma2b|ma2c|ma3b|ma3c|ma4|maspec)(?:-(\d+)(?:\.(\d+|S|E|A))?)?(?::(teori|ovningar|exitticket|visualisering|fordjupning|ovningsblad|sammanfattning))?$/);
             if (m && HASH_COURSES[m[1]] && K[HASH_COURSES[m[1]][0]]) {
                 out.subject = HASH_COURSES[m[1]][0];
             }

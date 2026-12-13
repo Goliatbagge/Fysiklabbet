@@ -29223,6 +29223,72 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-1.1': [
+  {
+    question: 'Vad blir $4(x - 2)$ när man multiplicerar in?',
+    choices: [
+      '$4x - 2$',
+      '$4x - 8$',
+      '$4x + 8$',
+      '$x - 8$',
+    ],
+    correct: 1,
+    why: [
+      'Bara $x$ har multiplicerats med 4. Även 2 ska multipliceras med 4.',
+      '4 multipliceras med båda termerna: $4 \\cdot x - 4 \\cdot 2 = 4x - 8$.',
+      'Tecknet ska vara minus: $4 \\cdot (-2) = -8$.',
+      '$x$ ska också multipliceras med 4.',
+    ],
+  },
+  {
+    question: 'Vilket första steg passar bäst för att lösa $5x + 3 = 2x + 12$?',
+    choices: [
+      'Dividera båda led med 5',
+      'Addera $2x$ i båda led',
+      'Subtrahera 12 i båda led',
+      'Subtrahera $2x$ i båda led',
+    ],
+    correct: 3,
+    why: [
+      'Då får man bråk i flera termer. Det är enklare att först samla $x$-termerna.',
+      'Då får man $7x$ i vänstra ledet men har kvar $4x$ i högra.',
+      'Det går, men $x$ står fortfarande i båda led.',
+      'Då står $x$ bara i vänstra ledet: $3x + 3 = 12$.',
+    ],
+  },
+  {
+    question: 'Lös ekvationen $\\dfrac{x}{4} = 5$.',
+    choices: [
+      '$x = 20$',
+      '$x = 1{,}25$',
+      '$x = 9$',
+      '$x = 0{,}8$',
+    ],
+    correct: 0,
+    why: [
+      'Vi multiplicerar båda led med 4: $x = 5 \\cdot 4 = 20$.',
+      'Det är $5$ delat med 4. Man ska multiplicera med 4.',
+      'Det är $5 + 4$. Man ska multiplicera med 4.',
+      'Det är $4$ delat med 5.',
+    ],
+  },
+  {
+    question: 'En hantverkare tar betalt enligt $K = 500 + 600t$, där $t$ är tiden i timmar. Vilket uttryck ger $t$?',
+    choices: [
+      '$t = \\dfrac{K}{600} - 500$',
+      '$t = K - 500 - 600$',
+      '$t = \\dfrac{K - 500}{600}$',
+      '$t = \\dfrac{K + 500}{600}$',
+    ],
+    correct: 2,
+    why: [
+      '500 måste subtraheras innan man dividerar.',
+      'Faktorn 600 ska man dividera med, inte subtrahera.',
+      'Först subtraheras 500 i båda led, sedan divideras båda led med 600.',
+      '500 ska subtraheras, inte adderas.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

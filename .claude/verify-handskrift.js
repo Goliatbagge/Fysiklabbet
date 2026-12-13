@@ -251,6 +251,9 @@ function pennaFiler() {
   /* Matematik nivå 1a: parametriserade scener med programvarianter */
   const ma1a = path.join(ROOT, 'data', 'ma1a-penna.js');
   if (fs.existsSync(ma1a)) ut.push(ma1a);
+  /* Matematik nivå 2a: samma upplägg */
+  const ma2a = path.join(ROOT, 'data', 'ma2a-penna.js');
+  if (fs.existsSync(ma2a)) ut.push(ma2a);
   const ovDir = path.join(ROOT, 'data', 'ovningar-penna');
   if (fs.existsSync(ovDir)) {
     ut.push(...fs.readdirSync(ovDir).filter(n => n.endsWith('.js')).sort()

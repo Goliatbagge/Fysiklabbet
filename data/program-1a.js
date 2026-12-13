@@ -1,4 +1,8 @@
-// Matematik nivå 1a: programvarianter (se .claude/ma1a/PLAN.md, avsnitt 2).
+// Matematik nivå 1a och 2a: programvarianter (se .claude/ma1a/PLAN.md,
+// avsnitt 2, och .claude/ma2a/PLAN.md). Båda kurserna läses på samma
+// yrkesprogram och delar programvalet: en elev som valt Bygg i 1a ser
+// byggvarianten i 2a utan att välja igen. Kurserna med varianter räknas
+// upp i KURSER nedan (prefixen på avsnittens id).
 //
 // Varje tillämpningsuppgift i 1a (exempel i genomgångarna och övningar med
 // ett sammanhang) finns i en variant per yrkesprogram. Eleven väljer sitt
@@ -53,6 +57,10 @@ window.MA1A_PROGRAM = (function () {
     { id: 'vard', namn: 'Vård- och omsorgsprogrammet', kort: 'Vård och omsorg', inriktning: 'vård, omsorg och människonära arbete' },
   ];
   const STANDARD = 'standard';
+  // Kurser med programvarianter. Lägg till kurskoden här för en ny
+  // yrkesprogramskurs; allt annat i filen följer med.
+  const KURSER = ['ma1a', 'ma2a'];
+  const harVarianter = (id) => KURSER.some((k) => id.indexOf(k + '-') === 0);
   const NYCKEL = 'ma1aProgram';
   const IDN = PROGRAM.map((p) => p.id);
   const giltigt = (id) => IDN.indexOf(id) >= 0;
@@ -138,7 +146,7 @@ window.MA1A_PROGRAM = (function () {
   function tillampaTeori(TEORI) {
     if (!TEORI) return;
     for (const id of Object.keys(TEORI)) {
-      if (id.indexOf('ma1a-') === 0 && typeof TEORI[id] === 'string') TEORI[id] = filtreraMd(TEORI[id]);
+      if (harVarianter(id) && typeof TEORI[id] === 'string') TEORI[id] = filtreraMd(TEORI[id]);
     }
   }
 
@@ -156,7 +164,7 @@ window.MA1A_PROGRAM = (function () {
   function tillampaOvningar(OVNINGAR) {
     if (!OVNINGAR) return;
     for (const id of Object.keys(OVNINGAR)) {
-      if (id.indexOf('ma1a-') === 0 && Array.isArray(OVNINGAR[id])) {
+      if (harVarianter(id) && Array.isArray(OVNINGAR[id])) {
         OVNINGAR[id] = OVNINGAR[id].map((u) => valjOvning(u));
       }
     }
@@ -231,5 +239,5 @@ window.MA1A_PROGRAM = (function () {
     else document.addEventListener('DOMContentLoaded', start);
   }
 
-  return { PROGRAM, STANDARD, valt: VALT, satt, namn, filtreraMd, tillampaTeori, valjOvning, tillampaOvningar };
+  return { PROGRAM, STANDARD, KURSER, harVarianter, valt: VALT, satt, namn, filtreraMd, tillampaTeori, valjOvning, tillampaOvningar };
 })();

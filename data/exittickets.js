@@ -29687,7 +29687,7 @@ window.EXITTICKETS = {
 ],
 'ma2a-1.8': [
   {
-    question: 'En rektangel är 2 m längre än den är bred, och arean är 35 m². Vilken ekvation stämmer om bredden är $x$?',
+    question: 'En rektangel är 2 m längre än den är bred, och arean är $35\\ \\mathrm{m^2}$. Vilken ekvation stämmer om bredden är $x$?',
     choices: [
       '$x(x + 2) = 35$',
       '$2x + 2 = 35$',
@@ -29814,6 +29814,204 @@ window.EXITTICKETS = {
       'Det finns tre $n$.',
       'Tre $n$ och $1 + 2 = 3$.',
       'Glöm inte talen 1 och 2.',
+    ],
+  },
+],
+'ma2a-2.1': [
+  {
+    question: 'I $y = 15x + 60$, vad är $m$?',
+    choices: [
+      '15',
+      '60',
+      '75',
+      '$15x$',
+    ],
+    correct: 1,
+    why: [
+      '15 står framför $x$, det är $k$.',
+      'Den fasta delen är talet utan $x$.',
+      'Man adderar inte $k$ och $m$.',
+      '$15x$ är den rörliga delen.',
+    ],
+  },
+  {
+    question: 'Tabellen har $x$ = 0, 1, 2 och $y$ = 30, 38, 46. Vad är $k$?',
+    choices: [
+      '30',
+      '38',
+      '16',
+      '8',
+    ],
+    correct: 3,
+    why: [
+      '30 är $m$.',
+      '38 är värdet när $x = 1$.',
+      '16 är ökningen på två steg.',
+      '$y$ ökar med 8 för varje steg.',
+    ],
+  },
+  {
+    question: 'Var läser man av $m$ i en graf?',
+    choices: [
+      'Där linjen skär $y$-axeln',
+      'Där linjen skär $x$-axeln',
+      'I linjens högsta punkt',
+      'Med ett trappsteg',
+    ],
+    correct: 0,
+    why: [
+      '$m$ är $y$-värdet när $x = 0$.',
+      'Där är $y = 0$, inte $x = 0$.',
+      'En rät linje har ingen högsta punkt.',
+      'Trappsteget ger $k$.',
+    ],
+  },
+  {
+    question: 'A kostar $3x + 50$ och B kostar $5x + 10$. När är de lika dyra?',
+    choices: [
+      '$x = 30$',
+      '$x = 8$',
+      '$x = 20$',
+      '$x = 15$',
+    ],
+    correct: 2,
+    why: [
+      'Då är A $140$ och B $160$.',
+      'Det är $50 - 10 = 40$ delat med 5.',
+      '$3x + 50 = 5x + 10$ ger $40 = 2x$.',
+      'Kontrollera genom insättning.',
+    ],
+  },
+],
+'ma2a-2.2': [
+  {
+    question: 'Vad är $m$ i $y = 6x - 5$?',
+    choices: [
+      '5',
+      '6',
+      '$6x$',
+      '$-5$',
+    ],
+    correct: 3,
+    why: [
+      'Minustecknet hör till $m$.',
+      '6 är $k$.',
+      '$6x$ är en term med $x$.',
+      'Det ensamma talet, med sitt tecken.',
+    ],
+  },
+  {
+    question: 'Ligger $(2, 3)$ på $y = 2x - 1$?',
+    choices: [
+      'Ja',
+      'Nej, $y$ blir 4',
+      'Nej, $y$ blir 5',
+      'Nej, $y$ blir 1',
+    ],
+    correct: 0,
+    why: [
+      '$2 \\cdot 2 - 1 = 3$.',
+      '$2 \\cdot 2 - 1 = 3$, inte 4.',
+      'Glöm inte minus 1.',
+      'Kontrollera: $2 \\cdot 2 - 1 = 3$.',
+    ],
+  },
+  {
+    question: 'Vilken linje är parallell med $y = -x + 4$?',
+    choices: [
+      '$y = x + 4$',
+      '$y = 4x - 1$',
+      '$y = -x - 2$',
+      '$y = -4x$',
+    ],
+    correct: 2,
+    why: [
+      '$k = 1$ är inte samma som $-1$.',
+      '$k = 4$.',
+      'Samma $k = -1$.',
+      '$k = -4$.',
+    ],
+  },
+  {
+    question: 'En linje har $k = -2$. Hur ser den ut?',
+    choices: [
+      'Den stiger',
+      'Den faller',
+      'Den är vågrät',
+      'Den är lodrät',
+    ],
+    correct: 1,
+    why: [
+      'En stigande linje har positivt $k$.',
+      'Negativt $k$ betyder att linjen går ned åt höger.',
+      'Vågrät har $k = 0$.',
+      'En lodrät linje har inget $k$.',
+    ],
+  },
+],
+'ma2a-2.3': [
+  {
+    question: 'Bestäm $k$ för linjen genom $(1, 2)$ och $(3, 8)$.',
+    choices: [
+      '6',
+      '2',
+      '3',
+      '$\\dfrac{1}{3}$',
+    ],
+    correct: 2,
+    why: [
+      '6 är bara ändringen i $y$.',
+      '2 är ändringen i $x$.',
+      '$\\dfrac{8 - 2}{3 - 1} = 3$.',
+      'Ändringen i $y$ står i täljaren.',
+    ],
+  },
+  {
+    question: 'Bestäm $k$ för linjen genom $(-1, 4)$ och $(1, 0)$.',
+    choices: [
+      '2',
+      '$-2$',
+      '$-4$',
+      '$-1$',
+    ],
+    correct: 1,
+    why: [
+      'Linjen faller, så $k$ är negativt.',
+      '$\\dfrac{0 - 4}{1 - (-1)} = \\dfrac{-4}{2}$.',
+      '$-4$ ska delas med 2.',
+      'Ändringen i $x$ är 2, inte 4.',
+    ],
+  },
+  {
+    question: 'En linje har $k = 3$ och går genom $(2, 7)$. Vad är $m$?',
+    choices: [
+      '7',
+      '13',
+      '$-1$',
+      '1',
+    ],
+    correct: 3,
+    why: [
+      '7 är punktens $y$.',
+      'Man ska subtrahera 6, inte addera.',
+      '$7 - 6 = 1$.',
+      '$7 = 3 \\cdot 2 + m$ ger $m = 1$.',
+    ],
+  },
+  {
+    question: 'Vad gör en linjär modell till mätvärden?',
+    choices: [
+      'Den går nära punkterna, med lika många på var sida',
+      'Den går exakt genom alla punkter',
+      'Den går alltid genom origo',
+      'Den går genom första och sista punkten',
+    ],
+    correct: 0,
+    why: [
+      'Mätvärden ligger sällan exakt på en linje.',
+      'Det går oftast inte.',
+      'Det behöver den inte.',
+      'Då kan resten hamna på samma sida.',
     ],
   },
 ],

@@ -137,6 +137,42 @@
     vard: { ds: '2', As: '48', hs: '1', vs: '49', rs: '7', x1s: '6', x2s: '−8', ls: '8', u: 'm' }
   };
   /* ===== slut ma2a-1.8 ===== */
+  /* ===== ma2a-2.1 ===== */
+  /* Exempel 1: tabell → y = kx + m och värdet för x = X. */
+  var LINTAB = {
+    standard: { ms: '300', ks: '250', y1s: '550', Xs: '12', kXs: '3 000', yXs: '3 300', psv: 'Svar: 3 300 kr' },
+    barn: { ms: '150', ks: '90', y1s: '240', Xs: '10', kXs: '900', yXs: '1 050', psv: 'Svar: 1 050 kr' },
+    bygg: { ms: '600', ks: '450', y1s: '1 050', Xs: '8', kXs: '3 600', yXs: '4 200', psv: 'Svar: 4 200 kr' },
+    el: { ms: '500', ks: '650', y1s: '1 150', Xs: '5', kXs: '3 250', yXs: '3 750', psv: 'Svar: 3 750 kr' },
+    fordon: { ms: '150', ks: '30', y1s: '180', Xs: '20', kXs: '600', yXs: '750', psv: 'Svar: 750 kr' },
+    frisor: { ms: '2 000', ks: '50', y1s: '2 050', Xs: '120', kXs: '6 000', yXs: '8 000', psv: 'Svar: 8 000 kr' },
+    handel: { ms: '400', ks: '2', y1s: '402', Xs: '900', kXs: '1 800', yXs: '2 200', psv: 'Svar: 2 200 kr' },
+    hotell: { ms: '3 000', ks: '450', y1s: '3 450', Xs: '40', kXs: '18 000', yXs: '21 000', psv: 'Svar: 21 000 kr' },
+    industri: { ms: '30', ks: '2', y1s: '32', Xs: '150', kXs: '300', yXs: '330', psv: 'Svar: 330 min' },
+    natur: { ms: '800', ks: '500', y1s: '1 300', Xs: '9', kXs: '4 500', yXs: '5 300', psv: 'Svar: 5 300 kr' },
+    restaurang: { ms: '500', ks: '95', y1s: '595', Xs: '60', kXs: '5 700', yXs: '6 200', psv: 'Svar: 6 200 kr' },
+    vvs: { ms: '450', ks: '600', y1s: '1 050', Xs: '6', kXs: '3 600', yXs: '4 050', psv: 'Svar: 4 050 kr' },
+    vard: { ms: '250', ks: '120', y1s: '370', Xs: '30', kXs: '3 600', yXs: '3 850', psv: 'Svar: 3 850 kr' }
+  };
+  /* ===== slut ma2a-2.1 ===== */
+  /* ===== ma2a-2.3 ===== */
+  /* Exempel 2: två värden → k ur två punkter, m ur en punkt, värdet för X. */
+  var TVAPUNKT = {
+    standard: { x1: '4', y1: '1 400', x2: '10', y2: '3 200', dy: '1 800', dx: '6', ks: '300', kx1: '1 200', ms: '200', Xs: '12', kX: '3 600', yXs: '3 800', psv: 'Svar: 3 800 kr' },
+    barn: { x1: '5', y1: '700', x2: '12', y2: '1 540', dy: '840', dx: '7', ks: '120', kx1: '600', ms: '100', Xs: '20', kX: '2 400', yXs: '2 500', psv: 'Svar: 2 500 kr' },
+    bygg: { x1: '3', y1: '1 700', x2: '7', y2: '3 300', dy: '1 600', dx: '4', ks: '400', kx1: '1 200', ms: '500', Xs: '10', kX: '4 000', yXs: '4 500', psv: 'Svar: 4 500 kr' },
+    el: { x1: '2', y1: '1 800', x2: '6', y2: '4 600', dy: '2 800', dx: '4', ks: '700', kx1: '1 400', ms: '400', Xs: '9', kX: '6 300', yXs: '6 700', psv: 'Svar: 6 700 kr' },
+    fordon: { x1: '8', y1: '400', x2: '20', y2: '700', dy: '300', dx: '12', ks: '25', kx1: '200', ms: '200', Xs: '30', kX: '750', yXs: '950', psv: 'Svar: 950 kr' },
+    frisor: { x1: '50', y1: '3 500', x2: '150', y2: '7 500', dy: '4 000', dx: '100', ks: '40', kx1: '2 000', ms: '1 500', Xs: '200', kX: '8 000', yXs: '9 500', psv: 'Svar: 9 500 kr' },
+    handel: { x1: '200', y1: '900', x2: '600', y2: '2 100', dy: '1 200', dx: '400', ks: '3', kx1: '600', ms: '300', Xs: '1 000', kX: '3 000', yXs: '3 300', psv: 'Svar: 3 300 kr' },
+    hotell: { x1: '10', y1: '6 500', x2: '30', y2: '14 500', dy: '8 000', dx: '20', ks: '400', kx1: '4 000', ms: '2 500', Xs: '50', kX: '20 000', yXs: '22 500', psv: 'Svar: 22 500 kr' },
+    industri: { x1: '40', y1: '140', x2: '100', y2: '320', dy: '180', dx: '60', ks: '3', kx1: '120', ms: '20', Xs: '200', kX: '600', yXs: '620', psv: 'Svar: 620 min' },
+    natur: { x1: '4', y1: '2 400', x2: '10', y2: '5 100', dy: '2 700', dx: '6', ks: '450', kx1: '1 800', ms: '600', Xs: '12', kX: '5 400', yXs: '6 000', psv: 'Svar: 6 000 kr' },
+    restaurang: { x1: '20', y1: '2 100', x2: '50', y2: '4 650', dy: '2 550', dx: '30', ks: '85', kx1: '1 700', ms: '400', Xs: '80', kX: '6 800', yXs: '7 200', psv: 'Svar: 7 200 kr' },
+    vvs: { x1: '2', y1: '1 450', x2: '5', y2: '3 100', dy: '1 650', dx: '3', ks: '550', kx1: '1 100', ms: '350', Xs: '8', kX: '4 400', yXs: '4 750', psv: 'Svar: 4 750 kr' },
+    vard: { x1: '10', y1: '1 300', x2: '25', y2: '2 950', dy: '1 650', dx: '15', ks: '110', kx1: '1 100', ms: '200', Xs: '40', kX: '4 400', yXs: '4 600', psv: 'Svar: 4 600 kr' }
+  };
+  /* ===== slut ma2a-2.3 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -1058,5 +1094,373 @@
     y += 2.6 * F;
     svar(T, 'Svar: 101', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= Kapitel 2: räta linjer ================= */
+
+  /* Koordinatsystem på papperets rutnät. Storheten x står ovanför x-axeln
+   * och enheten under; storheten y till höger om y-axeln och enheten till
+   * vänster (diagramregeln). o: mkAxes-inställningar + xt/yt (talen som
+   * skrivs ut) och xu/yu (enheter). */
+  function k2axlar(T, F, o) {
+    var A = V.mkAxes(T, F, o);
+    A.rita = function () {
+      var i0 = T.acts.length;
+      A.axes();
+      /* mkAxes skriver x under pilspetsen: flytta upp den ovanför axeln */
+      var xg = A.X(o.xmax);
+      for (var i = i0; i < T.acts.length; i++) {
+        var a = T.acts[i];
+        if (a.kind !== 'stroke' || a.ax) continue;
+        if (a.pts.every(function (p) { return p[1] > A.oy + 8 && p[0] > xg; }))
+          a.pts = a.pts.map(function (p) { return [p[0], p[1] - 36]; });
+      }
+      A.ticks(o.xs, o.ys, o.xt, o.yt);
+      var x1 = A.X(o.xmax) + 0.85 * A.u, y0 = A.Y(o.ymax) - 0.85 * A.u;
+      if (o.xu) T.str(o.xu, x1 + 8, A.oy + 30, null, 0.45);
+      if (o.yu) T.str(o.yu, A.ox - 12 - T.adv(o.yu, 0.45), y0 + 2, null, 0.45);
+    };
+    return A;
+  }
+  function k2steg(a, b, s) { var v = [], i; for (i = a; i <= b + 1e-9; i += s) v.push(Math.round(i * 1e6) / 1e6); return v; }
+  function k2svarRader(T, rader, x, y, F) {
+    var xe;
+    rader.forEach(function (r, i) { if (i) y += 2.0 * F; xe = T.str(r, x, y); });
+    T.underline(xe, y);
+    T.stepEnd();
+    return y;
+  }
+
+  /* Riktningskoefficient ur två punkter (REGEL INSÄTTNING I FORMELN FÖR k):
+   * punkterna på en rad med x_1, y_1, x_2, y_2 i blått under, formeln, och
+   * insättningen värde för värde: pennan ringar in koordinaten och skriver
+   * den. Negativa värden inom parentes. p = { x1, y1, x2, y2, dy, dx, ks }.
+   * Returnerar y för sista raden (= dy/dx = k). */
+  function kInsatt(T, F, padL, y, p, tanke) {
+    var xx, cols = [];
+    var par = function (v) { return v.charAt(0) === '-' ? '(' + v + ')' : v; };
+    T.str('Punkterna', padL, y - 1.6 * F, null, 0.62);
+    var yp = y;
+    function koord(t) { var x0 = xx; xx = T.str(t, xx, yp); cols.push([x0, xx]); }
+    xx = T.str('(', padL, yp); koord(p.x1); xx = T.str(', ', xx, yp); koord(p.y1);
+    xx = T.str(')  och  (', xx, yp); koord(p.x2); xx = T.str(', ', xx, yp); koord(p.y2);
+    T.str(')', xx, yp);
+    T.stepEnd();
+    ['x_1', 'y_1', 'x_2', 'y_2'].forEach(function (t, i) {
+      var w = T.adv(t, 0.62), c = (cols[i][0] + cols[i][1]) / 2;
+      T.str(t, c - w / 2, yp + 1.15 * F, V.BLUE, 0.62);
+    });
+    T.stepEnd();
+    y += 5.4 * F;
+    T.str('Riktningskoefficient', padL, y - 2.0 * F, null, 0.62);
+    xx = T.str('k=', padL, y);
+    var xk = T.fracH('y_2-y_1', 'x_2-x_1', xx, y);
+    T.stepEnd();
+    if (p.tanke) tanke(y, p.tanke, 1.05);
+    xx = T.str('=', xk, y);
+    var numS = p.y2 + '-' + par(p.y1), denS = p.x2 + '-' + par(p.x1);
+    var ybar = y - 0.34 * F;
+    var fw = Math.max(T.adv(numS), T.adv(denS)) + 0.3 * F;
+    function sattIn(i, t, x, yb) {
+      var st = T.ring(cols[i][0], cols[i][1], yp);
+      T.pause(380);
+      var xe2 = T.str(t, x, yb);
+      T.pause(200);
+      T.fade(st);
+      T.pause(160);
+      return xe2;
+    }
+    var xn = xx + (fw - T.adv(numS)) / 2, yn = ybar - 0.14 * F;
+    xn = sattIn(3, p.y2 + '-', xn, yn);
+    sattIn(1, par(p.y1), xn, yn);
+    T.line([xx, ybar], [xx + fw, ybar]);
+    T.pause(130);
+    var xd = xx + (fw - T.adv(denS)) / 2, yd = ybar + 1.04 * F;
+    xd = sattIn(2, p.x2 + '-', xd, yd);
+    sattIn(0, par(p.x1), xd, yd);
+    T.stepEnd();
+    y += 3.8 * F;
+    xx = T.str('=', padL, y);
+    xx = T.fracH(p.dy, p.dx, xx, y);
+    T.str('=' + p.ks, xx, y);
+    T.stepEnd();
+    return y;
+  }
+
+  /* ----- ma2a-2.1 Exempel 1: tabell → formel (13 varianter). Tabellen står
+   * i uppgiften och ritas inte av. */
+  window.HANDSKRIFT.registrera('ma2a-tabellformel', function (cfg, F) {
+    var d = variant(LINTAB, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['När x=0 är y=' + d.ms + '.']], [['Det är den fasta delen.']]], 0);
+    T.str('a) m=' + d.ms, padL, y);
+    T.stepEnd();
+    tanke(y, [[['För varje steg i x ökar y']], [['lika mycket. Det är k.']]]);
+    y += 2.6 * F;
+    T.str('k=' + d.y1s + '-' + d.ms + '=' + d.ks, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('y=' + d.ks + 'x+' + d.ms, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=' + d.ks + 'x+' + d.ms, padL, y);
+    y += 4.0 * F;
+    T.str('b) y=' + d.ks + '·' + d.Xs + '+' + d.ms, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.kXs + '+' + d.ms + '=' + d.yXs, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-2.1 Exempel 2: taxigrafen y = 25x + 50 (given). */
+  window.HANDSKRIFT.registrera('ma2a-taxigraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var A = k2axlar(T, F, { ox: 108, oy: 513, u: 27, xmin: 0, xmax: 10, ymin: 0, ymax: 300, xsc: 1, ysc: 25,
+      xs: k2steg(1, 10, 1), ys: k2steg(25, 300, 25), xt: [2, 4, 6, 8, 10], yt: [50, 100, 150, 200, 250, 300], xu: 'km', yu: 'kr' });
+    V.forritad(T, function () {
+      A.rita();
+      A.rule([A.X(0), A.Y(50)], [A.X(10), A.Y(300)], V.BLUE);
+    });
+    tanke(A.oy + 1.9 * F, [[['Linjen skär y-axeln i 50.']], [['Det är den fasta avgiften.']]], 0);
+    y = A.oy + 3.2 * F;
+    T.str('a) m=50', padL, y);
+    A.dot(0, 50);
+    T.stepEnd();
+    tanke(y, [[['Från x=0 till x=4 ökar']], [['kostnaden från 50 till 150 kr.']]]);
+    A.stair(0, 50, 4, 150, '4', '100', { pilar: true });
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('k=', padL, y);
+    xx = T.fracH('100', '4', xx, y);
+    T.str('=25', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    y = k2svarRader(T, ['Svar: Fast avgift 50 kr,', '25 kr per km'], padL, y, F);
+    y += 4.0 * F;
+    T.str('b) y=25x+50', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=25x+50', padL, y);
+    y += 4.0 * F;
+    T.str('c) y=25·18+50=450+50=500', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 500 kr', padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-2.1 Exempel 3: två hyrfirmor. Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma2a-erbjudanden', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('2x+300=4x+100') + 0.9 * F;
+    tanke(20, [[['Firmorna kostar lika mycket']], [['när formlerna ger samma y.']]], 0);
+    y = 240;
+    T.str('A: y=2x+300', padL, y);
+    T.pause(200);
+    T.str('B: y=4x+100', padL + 260, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    T.str('a) Lika dyrt när', padL, y - 1.5 * F, null, 0.62);
+    T.str('2x+300=4x+100', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-2x', xw, '2x+300=4x+100');
+    T.str('300=2x+100', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-100', xw, '300=2x+100');
+    T.str('200=2x', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/2', xw, '200=2x');
+    T.str('100=x', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 100 km', padL, y);
+    y += 4.0 * F;
+    T.str('b) A: 2·150+300=600', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('B: 4·150+100=700', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: Firma A', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.2 Exempel 1: k och m, ligger punkten på linjen? */
+  window.HANDSKRIFT.registrera('ma2a-kmekv', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('y=3x-2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['k står framför x. m är talet']], [['utan x, med sitt tecken.']]]);
+    y += 2.6 * F;
+    svar(T, 'Svar: k=3 och m=-2', padL, y);
+    y += 4.0 * F;
+    T.str('b) Punkten (2, 4):', padL, y - 1.5 * F, null, 0.62);
+    T.str('y=3·2-2=4', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Samma y som punkten.']], [['Den ligger på linjen.']]]);
+    y += 3.6 * F;
+    T.str('Punkten (-1, -4):', padL, y - 1.5 * F, null, 0.62);
+    T.str('y=3·(-1)-2=-5', padL, y);
+    T.stepEnd();
+    tanke(y, [[['-5 är inte -4. Punkten']], [['ligger inte på linjen.']]]);
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: (2, 4) ligger på linjen,', '(-1, -4) gör det inte'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-2.2 Exempel 2: läs av linjen y = 2x + 1 (given). */
+  window.HANDSKRIFT.registrera('ma2a-linjegraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T);
+    var A = k2axlar(T, F, { ox: 162, oy: 567, u: 54, xmin: -1, xmax: 3, ymin: -1, ymax: 7,
+      xs: k2steg(-1, 3, 1), ys: k2steg(-1, 7, 1), xt: [-1, 1, 2, 3], yt: [1, 2, 3, 4, 5, 6, 7] });
+    V.forritad(T, function () {
+      A.rita();
+      A.rule([A.X(-1), A.Y(-1)], [A.X(3), A.Y(7)], V.BLUE);
+    });
+    tanke(A.Y(-1) + 1.6 * F, [[['Linjen skär y-axeln i 1,']], [['så m=1.']]], 0);
+    y = A.Y(-1) + 3.0 * F;
+    A.dot(0, 1);
+    T.str('m=1', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Ett steg åt höger: linjen']], [['går två steg upp.']]]);
+    A.stair(0, 1, 1, 3, '1', '2', { pilar: true });
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('k=2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=2x+1', padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-2.2 Exempel 3: parallell linje genom (3, 4). */
+  window.HANDSKRIFT.registrera('ma2a-parallell', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('4=2·3+m') + 0.9 * F;
+    tanke(20, [[['Parallella linjer har samma k.']], [['k=2, och m tar jag reda på.']]], 0);
+    y = 240;
+    T.str('y=2x+m', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    T.str('Sätter in punkten (3, 4)', padL, y - 1.5 * F, null, 0.62);
+    T.str('4=2·3+m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('4=6+m', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-6', xw, '4=6+m');
+    T.str('-2=m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=2x-2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.3 Exempel 1: linjen genom (−2, 1) och (2, 9). */
+  window.HANDSKRIFT.registrera('ma2a-tvapunkt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('9=2·2+m') + 0.9 * F;
+    tanke(20, [[['Jag döper punkterna först och']], [['håller sedan ordning på dem.']]], 0);
+    y = 270;
+    y = kInsatt(T, F, padL, y, { x1: '-2', y1: '1', x2: '2', y2: '9', dy: '8', dx: '4', ks: '2',
+      tanke: [[['Negativa tal sätts in']], [['inom parentes.']]] }, tanke);
+    y += 4.4 * F;
+    T.str('Sätter in punkten (2, 9) i y=2x+m', padL, y - 1.5 * F, null, 0.62);
+    T.str('9=2·2+m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('9=4+m', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-4', xw, '9=4+m');
+    T.str('5=m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=2x+5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.3 Exempel 2: en funktion ur två värden (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-tvapunktfunk', function (cfg, F) {
+    var d = variant(TVAPUNKT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var rad = d.y1 + '=' + d.kx1 + '+m';
+    var xw = padL + T.adv(d.y1 + '=' + d.ks + '·' + d.x1 + '+m') + 0.9 * F;
+    tanke(20, [[['De två värdena ger två punkter']], [['på linjen. Först tar jag fram k.']]], 0);
+    y = 270;
+    y = kInsatt(T, F, padL, y, { x1: d.x1, y1: d.y1, x2: d.x2, y2: d.y2, dy: d.dy, dx: d.dx, ks: d.ks }, tanke);
+    y += 4.4 * F;
+    T.str('Sätter in (' + d.x1 + ', ' + d.y1 + ') i y=' + d.ks + 'x+m', padL, y - 1.5 * F, null, 0.62);
+    T.str(d.y1 + '=' + d.ks + '·' + d.x1 + '+m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str(rad, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-' + d.kx1, xw, rad);
+    T.str(d.ms + '=m', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=' + d.ks + 'x+' + d.ms, padL, y);
+    y += 4.0 * F;
+    T.str('b) y=' + d.ks + '·' + d.Xs + '+' + d.ms, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.kX + '+' + d.ms + '=' + d.yXs, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.3 Exempel 3: anpassa en linje till mätpunkterna (givna). */
+  window.HANDSKRIFT.registrera('ma2a-anpassa', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var P = [[1, 6], [2, 9], [3, 9], [4, 13], [5, 15], [6, 16]];
+    var A = k2axlar(T, F, { ox: 108, oy: 459, u: 27, xmin: 0, xmax: 8, ymin: 0, ymax: 20, xsc: 1, ysc: 2,
+      xs: k2steg(1, 8, 1), ys: k2steg(2, 20, 2), xt: [2, 4, 6, 8], yt: [4, 8, 12, 16, 20], xu: 'veckor', yu: 'cm' });
+    V.forritad(T, function () {
+      A.rita();
+      P.forEach(function (p) { A.dot(p[0], p[1]); });
+    });
+    tanke(A.oy + 1.9 * F, [[['Jag lägger linjalen så att punkterna']], [['hamnar nära linjen, ungefär lika']], [['många över som under.']]], 0);
+    A.linjal([A.X(0), A.Y(4)], [A.X(8), A.Y(20)], V.BLUE);
+    T.stepEnd();
+    y = A.oy + 3.6 * F;
+    T.str('a) Linjen går genom (0, 4) och (6, 16)', padL, y);
+    A.dot(0, 4, V.BLUE);
+    A.dot(6, 16, V.BLUE);
+    T.stepEnd();
+    A.stair(0, 4, 6, 16, '6', '12', { pilar: true });
+    T.stepEnd();
+    y += 3.2 * F;
+    xx = T.str('k=', padL, y);
+    xx = T.fracH('16-4', '6-0', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('12', '6', xx, y);
+    T.str('=2', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    T.str('m=4', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: y=2x+4 (ungefär)', padL, y);
+    y += 4.0 * F;
+    T.str('b) y=2·9+4=22', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Modellen förutsätter att plantan']], [['växer lika fort. Svaret är en']], [['uppskattning.']]]);
+    y += 2.6 * F;
+    svar(T, 'Svar: Cirka 22 cm', padL, y);
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
   });
 })();

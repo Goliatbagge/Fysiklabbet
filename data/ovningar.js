@@ -286694,6 +286694,1401 @@ Det är 4 gånger ett heltal.
 **Svar:** $4n + 4 = 4(n + 1)$`,
         },
     ],
+    'ma2a-2.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett samband har formeln $y = 40x + 200$. Vad är den fasta delen?`,
+            choices: [
+                `40`,
+                `200`,
+                `240`,
+                `$x$`,
+            ],
+            correct: 1,
+            solution: `Den fasta delen är talet som inte multipliceras med $x$: $m = 200$.
+
+**Svar:** 200`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En elektriker tar $y = 600x + 450$ kronor för $x$ timmars arbete. Vad kostar 3 timmar?`,
+            answer: { value: 2250, unit: 'kr' },
+            solution: `$$ y = 600 \\cdot 3 + 450 = 1\\,800 + 450 = 2\\,250 $$
+
+**Svar:** 2 250 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar $x$ = 0, 1, 2, 3 och $y$ = 50, 70, 90, 110. Vilken formel stämmer?`,
+            choices: [
+                `$y = 50x + 20$`,
+                `$y = 70x$`,
+                `$y = 20x + 70$`,
+                `$y = 20x + 50$`,
+            ],
+            correct: 3,
+            solution: `När $x = 0$ är $y = 50$, så $m = 50$. $y$ ökar med 20 för varje steg, så $k = 20$.
+
+**Svar:** $y = 20x + 50$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En taxi tar 45 kr i fast avgift och 18 kr per km. Vad kostar en resa på 10 km?`,
+            answer: { value: 225, unit: 'kr' },
+            solution: `$$ y = 18 \\cdot 10 + 45 = 225 $$
+
+**Svar:** 225 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En linje skär $y$-axeln i 4 och går 3 steg upp för varje steg åt höger. Vilken formel har den?`,
+            choices: [
+                `$y = 3x + 4$`,
+                `$y = 4x + 3$`,
+                `$y = 3x - 4$`,
+                `$y = 7x$`,
+            ],
+            correct: 0,
+            solution: `$m = 4$ (skärningen med $y$-axeln) och $k = 3$ (trappsteget).
+
+**Svar:** $y = 3x + 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett gym tar en startavgift och en avgift per månad. Kostnaden är $y = 250x + 300$ kr för $x$ månader. Hur stor blir kostnaden för 24 månader?`,
+            answer: { value: 6300, unit: 'kr' },
+            solution: `$$ y = 250 \\cdot 24 + 300 = 6\\,000 + 300 = 6\\,300 $$
+
+**Svar:** 6 300 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En simskola tar en anmälningsavgift och ett pris per lektion. Kostnaden är $y = 90x + 150$ kr för $x$ lektioner. Hur stor blir kostnaden för 20 lektioner?`,
+                    answer: { value: 1950, unit: 'kr' },
+                    solution: `$$ y = 90 \\cdot 20 + 150 = 1\\,800 + 150 = 1\\,950 $$
+
+**Svar:** 1 950 kr`,
+                },
+                bygg: {
+                    question: `En hyrfirma tar en grundavgift för en minigrävare och ett pris per timme. Kostnaden är $y = 450x + 600$ kr för $x$ timmar. Hur stor blir kostnaden för 16 timmar?`,
+                    answer: { value: 7800, unit: 'kr' },
+                    solution: `$$ y = 450 \\cdot 16 + 600 = 7\\,200 + 600 = 7\\,800 $$
+
+**Svar:** 7 800 kr`,
+                },
+                el: {
+                    question: `En elektriker tar en framkörningsavgift och ett pris per timme. Kostnaden är $y = 650x + 500$ kr för $x$ timmar. Hur stor blir kostnaden för 10 timmar?`,
+                    answer: { value: 7000, unit: 'kr' },
+                    solution: `$$ y = 650 \\cdot 10 + 500 = 6\\,500 + 500 = 7\\,000 $$
+
+**Svar:** 7 000 kr`,
+                },
+                fordon: {
+                    question: `En firma hyr ut en släpvagn för en fast avgift och ett pris per mil. Kostnaden är $y = 30x + 150$ kr för $x$ mil. Hur stor blir kostnaden för 40 mil?`,
+                    answer: { value: 1350, unit: 'kr' },
+                    solution: `$$ y = 30 \\cdot 40 + 150 = 1\\,200 + 150 = 1\\,350 $$
+
+**Svar:** 1 350 kr`,
+                },
+                frisor: {
+                    question: `En salong hyr ut en arbetsstol för en fast avgift i månaden och ett pris per kund. Kostnaden är $y = 50x + 2\\,000$ kr för $x$ kunder. Hur stor blir kostnaden för 240 kunder?`,
+                    answer: { value: 14000, unit: 'kr' },
+                    solution: `$$ y = 50 \\cdot 240 + 2\\,000 = 12\\,000 + 2\\,000 = 14\\,000 $$
+
+**Svar:** 14 000 kr`,
+                },
+                handel: {
+                    question: `En butik betalar en fast månadskostnad för en kortterminal och en avgift per köp. Kostnaden är $y = 2x + 400$ kr för $x$ köp. Hur stor blir kostnaden för 1 800 köp?`,
+                    answer: { value: 4000, unit: 'kr' },
+                    solution: `$$ y = 2 \\cdot 1\\,800 + 400 = 3\\,600 + 400 = 4\\,000 $$
+
+**Svar:** 4 000 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell tar ett pris för konferenslokalen och ett pris per deltagare. Kostnaden är $y = 450x + 3\\,000$ kr för $x$ deltagare. Hur stor blir kostnaden för 80 deltagare?`,
+                    answer: { value: 39000, unit: 'kr' },
+                    solution: `$$ y = 450 \\cdot 80 + 3\\,000 = 36\\,000 + 3\\,000 = 39\\,000 $$
+
+**Svar:** 39 000 kr`,
+                },
+                industri: {
+                    question: `Det tar en fast tid att ställa in en maskin, och sedan lika lång tid för varje detalj. Tiden är $y = 2x + 30$ min för $x$ detaljer. Hur stor blir tiden för 300 detaljer?`,
+                    answer: { value: 630, unit: 'min' },
+                    solution: `$$ y = 2 \\cdot 300 + 30 = 600 + 30 = 630 $$
+
+**Svar:** 630 min`,
+                },
+                natur: {
+                    question: `En lantbrukare hyr en traktor för en fast avgift och ett pris per timme. Kostnaden är $y = 500x + 800$ kr för $x$ timmar. Hur stor blir kostnaden för 18 timmar?`,
+                    answer: { value: 9800, unit: 'kr' },
+                    solution: `$$ y = 500 \\cdot 18 + 800 = 9\\,000 + 800 = 9\\,800 $$
+
+**Svar:** 9 800 kr`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar en fast avgift för leveransen och ett pris per portion. Kostnaden är $y = 95x + 500$ kr för $x$ portioner. Hur stor blir kostnaden för 120 portioner?`,
+                    answer: { value: 11900, unit: 'kr' },
+                    solution: `$$ y = 95 \\cdot 120 + 500 = 11\\,400 + 500 = 11\\,900 $$
+
+**Svar:** 11 900 kr`,
+                },
+                vvs: {
+                    question: `En rörmokare tar en framkörningsavgift och ett pris per timme. Kostnaden är $y = 600x + 450$ kr för $x$ timmar. Hur stor blir kostnaden för 12 timmar?`,
+                    answer: { value: 7650, unit: 'kr' },
+                    solution: `$$ y = 600 \\cdot 12 + 450 = 7\\,200 + 450 = 7\\,650 $$
+
+**Svar:** 7 650 kr`,
+                },
+                vard: {
+                    question: `En hemtjänst tar en fast avgift i månaden och ett pris per timme. Kostnaden är $y = 120x + 250$ kr för $x$ timmar. Hur stor blir kostnaden för 60 timmar?`,
+                    answer: { value: 7450, unit: 'kr' },
+                    solution: `$$ y = 120 \\cdot 60 + 250 = 7\\,200 + 250 = 7\\,450 $$
+
+**Svar:** 7 450 kr`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I $y = 25x + 50$ är $y$ kostnaden i kr för en taxiresa på $x$ km. Vad betyder 25?`,
+            choices: [
+                `Den fasta avgiften`,
+                `Hela kostnaden`,
+                `Priset per km`,
+                `Antalet km`,
+            ],
+            correct: 2,
+            solution: `Talet framför $x$ är hur mycket kostnaden ökar för varje km.
+
+**Svar:** Priset per km`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett gym tar en startavgift och en avgift per månad. Kostnaden är $y = 250x + 300$ kr för $x$ månader. För hur många månader blir kostnaden 6 300 kr?`,
+            answer: { value: 24, unit: 'månader' },
+            solution: `Vi sätter $y = 6\\,300$ och löser ekvationen:
+
+$$ 6\\,300 = 250x + 300 $$
+
+Vi subtraherar 300 i båda led:
+
+$$ 6\\,000 = 250x $$
+
+Vi dividerar båda led med 250:
+
+$$ x = 24 $$
+
+**Svar:** 24 månader`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En simskola tar en anmälningsavgift och ett pris per lektion. Kostnaden är $y = 90x + 150$ kr för $x$ lektioner. För hur många lektioner blir kostnaden 1 950 kr?`,
+                    answer: { value: 20, unit: 'lektioner' },
+                    solution: `Vi sätter $y = 1\\,950$ och löser ekvationen:
+
+$$ 1\\,950 = 90x + 150 $$
+
+Vi subtraherar 150 i båda led:
+
+$$ 1\\,800 = 90x $$
+
+Vi dividerar båda led med 90:
+
+$$ x = 20 $$
+
+**Svar:** 20 lektioner`,
+                },
+                bygg: {
+                    question: `En hyrfirma tar en grundavgift för en minigrävare och ett pris per timme. Kostnaden är $y = 450x + 600$ kr för $x$ timmar. För hur många timmar blir kostnaden 7 800 kr?`,
+                    answer: { value: 16, unit: 'timmar' },
+                    solution: `Vi sätter $y = 7\\,800$ och löser ekvationen:
+
+$$ 7\\,800 = 450x + 600 $$
+
+Vi subtraherar 600 i båda led:
+
+$$ 7\\,200 = 450x $$
+
+Vi dividerar båda led med 450:
+
+$$ x = 16 $$
+
+**Svar:** 16 timmar`,
+                },
+                el: {
+                    question: `En elektriker tar en framkörningsavgift och ett pris per timme. Kostnaden är $y = 650x + 500$ kr för $x$ timmar. För hur många timmar blir kostnaden 7 000 kr?`,
+                    answer: { value: 10, unit: 'timmar' },
+                    solution: `Vi sätter $y = 7\\,000$ och löser ekvationen:
+
+$$ 7\\,000 = 650x + 500 $$
+
+Vi subtraherar 500 i båda led:
+
+$$ 6\\,500 = 650x $$
+
+Vi dividerar båda led med 650:
+
+$$ x = 10 $$
+
+**Svar:** 10 timmar`,
+                },
+                fordon: {
+                    question: `En firma hyr ut en släpvagn för en fast avgift och ett pris per mil. Kostnaden är $y = 30x + 150$ kr för $x$ mil. För hur många mil blir kostnaden 1 350 kr?`,
+                    answer: { value: 40, unit: 'mil' },
+                    solution: `Vi sätter $y = 1\\,350$ och löser ekvationen:
+
+$$ 1\\,350 = 30x + 150 $$
+
+Vi subtraherar 150 i båda led:
+
+$$ 1\\,200 = 30x $$
+
+Vi dividerar båda led med 30:
+
+$$ x = 40 $$
+
+**Svar:** 40 mil`,
+                },
+                frisor: {
+                    question: `En salong hyr ut en arbetsstol för en fast avgift i månaden och ett pris per kund. Kostnaden är $y = 50x + 2\\,000$ kr för $x$ kunder. För hur många kunder blir kostnaden 14 000 kr?`,
+                    answer: { value: 240, unit: 'kunder' },
+                    solution: `Vi sätter $y = 14\\,000$ och löser ekvationen:
+
+$$ 14\\,000 = 50x + 2\\,000 $$
+
+Vi subtraherar 2 000 i båda led:
+
+$$ 12\\,000 = 50x $$
+
+Vi dividerar båda led med 50:
+
+$$ x = 240 $$
+
+**Svar:** 240 kunder`,
+                },
+                handel: {
+                    question: `En butik betalar en fast månadskostnad för en kortterminal och en avgift per köp. Kostnaden är $y = 2x + 400$ kr för $x$ köp. För hur många köp blir kostnaden 4 000 kr?`,
+                    answer: { value: 1800, unit: 'köp' },
+                    solution: `Vi sätter $y = 4\\,000$ och löser ekvationen:
+
+$$ 4\\,000 = 2x + 400 $$
+
+Vi subtraherar 400 i båda led:
+
+$$ 3\\,600 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ x = 1\\,800 $$
+
+**Svar:** 1 800 köp`,
+                },
+                hotell: {
+                    question: `Ett hotell tar ett pris för konferenslokalen och ett pris per deltagare. Kostnaden är $y = 450x + 3\\,000$ kr för $x$ deltagare. För hur många deltagare blir kostnaden 39 000 kr?`,
+                    answer: { value: 80, unit: 'deltagare' },
+                    solution: `Vi sätter $y = 39\\,000$ och löser ekvationen:
+
+$$ 39\\,000 = 450x + 3\\,000 $$
+
+Vi subtraherar 3 000 i båda led:
+
+$$ 36\\,000 = 450x $$
+
+Vi dividerar båda led med 450:
+
+$$ x = 80 $$
+
+**Svar:** 80 deltagare`,
+                },
+                industri: {
+                    question: `Det tar en fast tid att ställa in en maskin, och sedan lika lång tid för varje detalj. Tiden är $y = 2x + 30$ min för $x$ detaljer. För hur många detaljer blir tiden 630 min?`,
+                    answer: { value: 300, unit: 'detaljer' },
+                    solution: `Vi sätter $y = 630$ och löser ekvationen:
+
+$$ 630 = 2x + 30 $$
+
+Vi subtraherar 30 i båda led:
+
+$$ 600 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ x = 300 $$
+
+**Svar:** 300 detaljer`,
+                },
+                natur: {
+                    question: `En lantbrukare hyr en traktor för en fast avgift och ett pris per timme. Kostnaden är $y = 500x + 800$ kr för $x$ timmar. För hur många timmar blir kostnaden 9 800 kr?`,
+                    answer: { value: 18, unit: 'timmar' },
+                    solution: `Vi sätter $y = 9\\,800$ och löser ekvationen:
+
+$$ 9\\,800 = 500x + 800 $$
+
+Vi subtraherar 800 i båda led:
+
+$$ 9\\,000 = 500x $$
+
+Vi dividerar båda led med 500:
+
+$$ x = 18 $$
+
+**Svar:** 18 timmar`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar en fast avgift för leveransen och ett pris per portion. Kostnaden är $y = 95x + 500$ kr för $x$ portioner. För hur många portioner blir kostnaden 11 900 kr?`,
+                    answer: { value: 120, unit: 'portioner' },
+                    solution: `Vi sätter $y = 11\\,900$ och löser ekvationen:
+
+$$ 11\\,900 = 95x + 500 $$
+
+Vi subtraherar 500 i båda led:
+
+$$ 11\\,400 = 95x $$
+
+Vi dividerar båda led med 95:
+
+$$ x = 120 $$
+
+**Svar:** 120 portioner`,
+                },
+                vvs: {
+                    question: `En rörmokare tar en framkörningsavgift och ett pris per timme. Kostnaden är $y = 600x + 450$ kr för $x$ timmar. För hur många timmar blir kostnaden 7 650 kr?`,
+                    answer: { value: 12, unit: 'timmar' },
+                    solution: `Vi sätter $y = 7\\,650$ och löser ekvationen:
+
+$$ 7\\,650 = 600x + 450 $$
+
+Vi subtraherar 450 i båda led:
+
+$$ 7\\,200 = 600x $$
+
+Vi dividerar båda led med 600:
+
+$$ x = 12 $$
+
+**Svar:** 12 timmar`,
+                },
+                vard: {
+                    question: `En hemtjänst tar en fast avgift i månaden och ett pris per timme. Kostnaden är $y = 120x + 250$ kr för $x$ timmar. För hur många timmar blir kostnaden 7 450 kr?`,
+                    answer: { value: 60, unit: 'timmar' },
+                    solution: `Vi sätter $y = 7\\,450$ och löser ekvationen:
+
+$$ 7\\,450 = 120x + 250 $$
+
+Vi subtraherar 250 i båda led:
+
+$$ 7\\,200 = 120x $$
+
+Vi dividerar båda led med 120:
+
+$$ x = 60 $$
+
+**Svar:** 60 timmar`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett abonnemang kostar 99 kr i månaden plus 0,50 kr per sms. En månad blev räkningen 149 kr. Hur många sms skickades?`,
+            answer: { value: 100, unit: 'sms' },
+            solution: `$$ 0{,}50x + 99 = 149 $$
+
+$$ 0{,}50x = 50 $$
+
+$$ x = 100 $$
+
+**Svar:** 100 sms`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Firma A tar 500 kr plus 150 kr per timme. Firma B tar 200 kr plus 200 kr per timme. Efter hur många timmar kostar de lika mycket?`,
+            answer: { value: 6, unit: 'h' },
+            solution: `$$ 150x + 500 = 200x + 200 $$
+
+Vi subtraherar $150x$ i båda led:
+
+$$ 500 = 50x + 200 $$
+
+Vi subtraherar 200 i båda led:
+
+$$ 300 = 50x $$
+
+$$ x = 6 $$
+
+**Svar:** Efter 6 timmar.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar $x$ = 0, 2, 4, 6 och $y$ = 10, 16, 22, 28. Vilken formel stämmer?`,
+            choices: [
+                `$y = 6x + 10$`,
+                `$y = 3x + 10$`,
+                `$y = 2x + 10$`,
+                `$y = 3x + 16$`,
+            ],
+            correct: 1,
+            solution: `$m = 10$. Men $x$ ökar med 2 i varje steg och $y$ med 6, så $y$ ökar med 3 när $x$ ökar med 1: $k = 3$.
+
+**Svar:** $y = 3x + 10$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En pool töms. Från början finns 12 000 liter, och det pumpas ut 400 liter per minut. Efter hur många minuter är poolen tom?`,
+            answer: { value: 30, unit: 'min' },
+            solution: `Vattenmängden är $y = 12\\,000 - 400x$. Poolen är tom när $y = 0$:
+
+$$ 12\\,000 - 400x = 0 $$
+
+$$ 400x = 12\\,000 $$
+
+$$ x = 30 $$
+
+**Svar:** Efter 30 minuter.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En linje i ett diagram skär $y$-axeln i 100 och går genom punkten (5, 350). Vilken formel har den?`,
+            choices: [
+                `$y = 70x + 100$`,
+                `$y = 250x + 100$`,
+                `$y = 50x + 350$`,
+                `$y = 50x + 100$`,
+            ],
+            correct: 3,
+            solution: `Från $x = 0$ till $x = 5$ ökar $y$ med $350 - 100 = 250$. Per steg:
+
+$$ k = \\dfrac{250}{5} = 50 $$
+
+**Svar:** $y = 50x + 100$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En sjuksköterska ger ett dropp. I påsen finns 1 000 ml, och det rinner 125 ml per timme. Hur många ml finns kvar efter 6 timmar?`,
+            answer: { value: 250, unit: 'ml' },
+            solution: `$$ y = 1\\,000 - 125 \\cdot 6 = 1\\,000 - 750 = 250 $$
+
+**Svar:** 250 ml`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett gym erbjuder två kort. Kort A kostar 400 kr i månaden. Kort B kostar 150 kr i månaden plus 25 kr per besök. Hur många besök i månaden behövs för att kort A ska vara billigast?`,
+            answer: { value: 11, unit: 'besök' },
+            solution: `Kort B kostar $25x + 150$. Det kostar lika mycket som A när
+
+$$ 25x + 150 = 400 $$
+
+$$ 25x = 250 $$
+
+$$ x = 10 $$
+
+Vid 10 besök kostar korten lika mycket. A är billigast vid fler besök, alltså från 11 besök.
+
+**Svar:** 11 besök`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En bil kostar 300 kr per dag plus 3 kr per km att hyra. Elin hyr bilen i 2 dagar och betalar 1 380 kr. Hur långt körde hon?`,
+            answer: { value: 260, unit: 'km' },
+            solution: `$$ 300 \\cdot 2 + 3x = 1\\,380 $$
+
+$$ 600 + 3x = 1\\,380 $$
+
+$$ 3x = 780 $$
+
+$$ x = 260 $$
+
+Kontroll: $600 + 3 \\cdot 260 = 1\\,380$. Hon körde alltså 260 km.
+
+**Svar:** 260 km`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två linjer $y = 2x + 300$ och $y = 4x + 100$ beskriver två hyrfirmor. Vad betyder skärningspunkten (100, 500)?`,
+            choices: [
+                `Vid 100 km kostar båda 500 kr`,
+                `Vid 500 km kostar båda 100 kr`,
+                `Den fasta avgiften är 100 kr`,
+                `Firmorna kostar alltid 500 kr`,
+            ],
+            correct: 0,
+            solution: `I skärningspunkten har båda linjerna samma $x$ och samma $y$: vid 100 km är kostnaden 500 kr hos båda.
+
+**Svar:** Vid 100 km kostar båda 500 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En elräkning består av en fast månadsavgift och ett pris per kWh. 300 kWh kostar 750 kr och 500 kWh kostar 1 150 kr. Hur stor är den fasta avgiften?`,
+            answer: { value: 150, unit: 'kr' },
+            solution: `200 kWh mer kostar $1\\,150 - 750 = 400$ kr mer, så en kWh kostar $\\dfrac{400}{200} = 2$ kr.
+
+$$ 750 = 2 \\cdot 300 + m $$
+
+$$ m = 750 - 600 = 150 $$
+
+**Svar:** 150 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken tabell visar ett linjärt samband?`,
+            choices: [
+                `$x$: 0, 1, 2, 3 och $y$: 1, 2, 4, 8`,
+                `$x$: 0, 1, 2, 3 och $y$: 0, 1, 4, 9`,
+                `$x$: 0, 1, 2, 3 och $y$: 7, 4, 1, $-2$`,
+                `$x$: 0, 1, 2, 3 och $y$: 5, 6, 8, 11`,
+            ],
+            correct: 2,
+            solution: `I ett linjärt samband ändras $y$ lika mycket för varje steg. 7, 4, 1, $-2$ minskar med 3 varje gång. De andra ändras olika mycket.
+
+**Svar:** $x$: 0, 1, 2, 3 och $y$: 7, 4, 1, $-2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En maskin har en ställtid på 25 minuter och tillverkar sedan en detalj på 1,5 minuter. Hur många detaljer hinner den tillverka på ett arbetspass på 8 timmar?`,
+            answer: { value: 303, unit: 'detaljer' },
+            solution: `8 timmar är 480 minuter:
+
+$$ 1{,}5x + 25 = 480 $$
+
+$$ 1{,}5x = 455 $$
+
+$$ x = 303{,}33\\ldots $$
+
+Maskinen hinner bara hela detaljer.
+
+**Svar:** 303 detaljer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett kafé betalar 18 000 kr i månaden i hyra och tjänar 15 kr på varje kopp kaffe. Vinsten är $y = 15x - 18\\,000$ kr för $x$ koppar. Hur många koppar måste kaféet sälja i månaden för att gå med vinst?`,
+            answer: { value: 1201, unit: 'koppar' },
+            solution: `Kaféet går jämnt upp när $y = 0$:
+
+$$ 15x - 18\\,000 = 0 $$
+
+$$ 15x = 18\\,000 $$
+
+$$ x = 1\\,200 $$
+
+Vid 1 200 koppar är vinsten 0. För att gå med vinst behövs en kopp till.
+
+**Svar:** 1 201 koppar`,
+        },
+    ],
+    'ma2a-2.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är $k$ i $y = -4x + 7$?`,
+            choices: [
+                `4`,
+                `$-4$`,
+                `7`,
+                `$-7$`,
+            ],
+            correct: 1,
+            solution: `Talet framför $x$, med sitt tecken.
+
+**Svar:** $-4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Var skär linjen $y = 5x - 3$ $y$-axeln?`,
+            choices: [
+                `I $(0, 5)$`,
+                `I $(-3, 0)$`,
+                `I $(0, 3)$`,
+                `I $(0, -3)$`,
+            ],
+            correct: 3,
+            solution: `$m = -3$, så linjen skär $y$-axeln där $y = -3$.
+
+**Svar:** I $(0, -3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken linje faller?`,
+            choices: [
+                `$y = -2x + 8$`,
+                `$y = 2x - 8$`,
+                `$y = 0{,}5x$`,
+                `$y = 3$`,
+            ],
+            correct: 0,
+            solution: `En linje faller när $k < 0$.
+
+**Svar:** $y = -2x + 8$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Punkten $(4, b)$ ligger på linjen $y = 2x + 3$. Bestäm $b$.`,
+            answer: { value: 11, unit: '' },
+            solution: `$$ y = 2 \\cdot 4 + 3 = 11 $$
+
+**Svar:** $b = 11$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ligger punkten $(1, 6)$ på linjen $y = 4x + 2$?`,
+            choices: [
+                `Nej, $y$ blir 4`,
+                `Nej, $y$ blir 8`,
+                `Ja`,
+                `Nej, $y$ blir 2`,
+            ],
+            correct: 2,
+            solution: `$$ y = 4 \\cdot 1 + 2 = 6 $$
+
+Det stämmer med punktens $y$.
+
+**Svar:** Ja`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken linje är parallell med $y = 3x + 1$?`,
+            choices: [
+                `$y = -3x + 1$`,
+                `$y = 3x - 4$`,
+                `$y = x + 3$`,
+                `$y = 1x + 3$`,
+            ],
+            correct: 1,
+            solution: `Parallella linjer har samma $k$, här 3.
+
+**Svar:** $y = 3x - 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur ser linjen $y = 4$ ut?`,
+            choices: [
+                `Lodrät`,
+                `Den stiger`,
+                `Den faller`,
+                `Vågrät`,
+            ],
+            correct: 3,
+            solution: `$k = 0$, så $y$ är 4 för alla $x$. Linjen är vågrät.
+
+**Svar:** Vågrät`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En linje skär $y$-axeln i $-1$ och går 3 steg ned när man går ett steg åt höger. Vilken ekvation har den?`,
+            choices: [
+                `$y = -3x - 1$`,
+                `$y = 3x - 1$`,
+                `$y = -x - 3$`,
+                `$y = -3x + 1$`,
+            ],
+            correct: 0,
+            solution: `$m = -1$ och $k = -3$.
+
+**Svar:** $y = -3x - 1$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = kx + 4$ går genom punkten $(2, 10)$. Bestäm $k$.`,
+            answer: { value: 3, unit: '' },
+            solution: `$$ 10 = k \\cdot 2 + 4 $$
+
+$$ 6 = 2k $$
+
+$$ k = 3 $$
+
+**Svar:** $k = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm ekvationen för linjen som är parallell med $y = -x + 2$ och går genom $(0, 5)$.`,
+            choices: [
+                `$y = x + 5$`,
+                `$y = -x + 2$`,
+                `$y = -x + 5$`,
+                `$y = 5x - 1$`,
+            ],
+            correct: 2,
+            solution: `Samma $k = -1$. Punkten $(0, 5)$ ligger på $y$-axeln, så $m = 5$.
+
+**Svar:** $y = -x + 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = 2x + m$ går genom $(5, 7)$. Bestäm $m$.`,
+            answer: { value: -3, unit: '' },
+            solution: `$$ 7 = 2 \\cdot 5 + m $$
+
+$$ 7 = 10 + m $$
+
+$$ m = -3 $$
+
+**Svar:** $m = -3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Var skär linjen $y = 2x - 8$ $x$-axeln? Ange $x$-koordinaten.`,
+            answer: { value: 4, unit: '' },
+            solution: `På $x$-axeln är $y = 0$:
+
+$$ 2x - 8 = 0 $$
+
+$$ 2x = 8 $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv linjen $2x + y = 6$ på formen $y = kx + m$.`,
+            choices: [
+                `$y = 2x + 6$`,
+                `$y = -2x + 6$`,
+                `$y = -2x - 6$`,
+                `$y = 6x - 2$`,
+            ],
+            correct: 1,
+            solution: `Vi subtraherar $2x$ i båda led:
+
+$$ y = -2x + 6 $$
+
+**Svar:** $y = -2x + 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket påstående om linjerna $y = 2x + 1$ och $y = 2x - 3$ stämmer?`,
+            choices: [
+                `De skär varandra i $(0, 1)$`,
+                `De är samma linje`,
+                `De skär varandra i $(2, 1)$`,
+                `De är parallella och skär aldrig varandra`,
+            ],
+            correct: 3,
+            solution: `Samma $k = 2$ men olika $m$. Linjerna är parallella.
+
+**Svar:** De är parallella och skär aldrig varandra.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = kx + m$ är parallell med $y = -3x + 1$ och går genom $(2, -4)$. Bestäm $m$.`,
+            answer: { value: 2, unit: '' },
+            solution: `Parallell, så $k = -3$:
+
+$$ -4 = -3 \\cdot 2 + m $$
+
+$$ -4 = -6 + m $$
+
+$$ m = 2 $$
+
+**Svar:** $m = 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Skriv linjen $3x - 2y = 4$ på formen $y = kx + m$.`,
+            choices: [
+                `$y = 1{,}5x - 2$`,
+                `$y = -1{,}5x + 2$`,
+                `$y = 3x - 4$`,
+                `$y = 1{,}5x + 2$`,
+            ],
+            correct: 0,
+            solution: `Vi subtraherar $3x$ i båda led:
+
+$$ -2y = -3x + 4 $$
+
+Vi dividerar båda led med $-2$:
+
+$$ y = 1{,}5x - 2 $$
+
+**Svar:** $y = 1{,}5x - 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `För vilket värde på $a$ är linjerna $y = (a - 1)x + 3$ och $y = 4x - 2$ parallella?`,
+            answer: { value: 5, unit: '' },
+            solution: `Parallella linjer har samma $k$:
+
+$$ a - 1 = 4 $$
+
+$$ a = 5 $$
+
+**Svar:** $a = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = 2x + 6$ skär axlarna i två punkter. Hur stor area har triangeln som linjen bildar med axlarna?`,
+            answer: { value: 9, unit: 'areaenheter' },
+            solution: `Skärningen med $y$-axeln är $(0, 6)$. Med $x$-axeln: $2x + 6 = 0$ ger $x = -3$. Triangeln har kateterna 3 och 6:
+
+$$ \\dfrac{3 \\cdot 6}{2} = 9 $$
+
+**Svar:** 9 areaenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En linje är parallell med $x$-axeln och går genom $(3, -2)$. Vilken ekvation har den?`,
+            choices: [
+                `$x = 3$`,
+                `$y = 3x - 2$`,
+                `$y = -2$`,
+                `$y = -2x + 3$`,
+            ],
+            correct: 2,
+            solution: `En linje parallell med $x$-axeln är vågrät, $k = 0$. Alla punkter har $y = -2$.
+
+**Svar:** $y = -2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Punkterna $(1, 5)$ och $(t, 17)$ ligger båda på linjen $y = 3x + 2$. Bestäm $t$.`,
+            answer: { value: 5, unit: '' },
+            solution: `$$ 17 = 3t + 2 $$
+
+$$ 15 = 3t $$
+
+$$ t = 5 $$
+
+**Svar:** $t = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken av linjerna skär $y = 2x + 1$?`,
+            choices: [
+                `$y = 2x + 5$`,
+                `$y = -2x + 1$`,
+                `$y = 2x - 1$`,
+                `$y = 2(x + 2)$`,
+            ],
+            correct: 1,
+            solution: `Linjer med samma $k$ är parallella. $y = 2(x + 2) = 2x + 4$ har också $k = 2$. Bara $y = -2x + 1$ har ett annat $k$.
+
+**Svar:** $y = -2x + 1$`,
+        },
+    ],
+    'ma2a-2.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm $k$ för linjen genom $(1, 3)$ och $(3, 11)$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$$ k = \\dfrac{11 - 3}{3 - 1} = \\dfrac{8}{2} = 4 $$
+
+**Svar:** $k = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm $k$ för linjen genom $(0, 5)$ och $(4, 1)$.`,
+            answer: { value: -1, unit: '' },
+            solution: `$$ k = \\dfrac{1 - 5}{4 - 0} = \\dfrac{-4}{4} = -1 $$
+
+**Svar:** $k = -1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En linje har $k = 2$ och går genom $(3, 10)$. Vad är $m$?`,
+            choices: [
+                `10`,
+                `6`,
+                `16`,
+                `4`,
+            ],
+            correct: 3,
+            solution: `$$ 10 = 2 \\cdot 3 + m $$
+
+$$ m = 4 $$
+
+**Svar:** 4`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm ekvationen för linjen genom $(0, 2)$ och $(2, 8)$.`,
+            choices: [
+                `$y = 3x + 2$`,
+                `$y = 2x + 3$`,
+                `$y = 6x + 2$`,
+                `$y = 3x + 8$`,
+            ],
+            correct: 0,
+            solution: `$$ k = \\dfrac{8 - 2}{2 - 0} = 3 $$
+
+Linjen går genom $(0, 2)$, så $m = 2$.
+
+**Svar:** $y = 3x + 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm $k$ för linjen genom $(-1, 2)$ och $(3, 10)$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$$ k = \\dfrac{10 - 2}{3 - (-1)} = \\dfrac{8}{4} = 2 $$
+
+**Svar:** $k = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många räta linjer går genom två givna punkter?`,
+            choices: [
+                `Två`,
+                `Ingen`,
+                `En`,
+                `Oändligt många`,
+            ],
+            correct: 2,
+            solution: `Genom två punkter går exakt en rät linje.
+
+**Svar:** En`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En taxiresa kostar 130 kr för 4 km och 210 kr för 8 km. Vad kostar varje km?`,
+            choices: [
+                `32,50 kr`,
+                `20 kr`,
+                `26,25 kr`,
+                `80 kr`,
+            ],
+            correct: 1,
+            solution: `4 km mer kostar 80 kr mer:
+
+$$ k = \\dfrac{210 - 130}{8 - 4} = \\dfrac{80}{4} = 20 $$
+
+**Svar:** 20 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett gym tar en startavgift och en avgift per månad. Kostnaden är en linjär funktion av antalet månader. För 8 månader blir kostnaden 2 600 kr och för 20 månader blir den 6 200 kr. Hur stor är den fasta delen?`,
+            answer: { value: 200, unit: 'kr' },
+            solution: `$$ k = \\dfrac{6\\,200 - 2\\,600}{20 - 8} = \\dfrac{3\\,600}{12} = 300 $$
+
+Vi sätter in den första punkten i $y = 300x + m$:
+
+$$ 2\\,600 = 300 \\cdot 8 + m $$
+
+$$ 2\\,600 = 2\\,400 + m $$
+
+$$ m = 200 $$
+
+**Svar:** Den fasta delen är 200 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En simskola tar en anmälningsavgift och ett pris per lektion. Kostnaden är en linjär funktion av antalet lektioner. För 10 lektioner blir kostnaden 1 300 kr och för 24 lektioner blir den 2 980 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 100, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{2\\,980 - 1\\,300}{24 - 10} = \\dfrac{1\\,680}{14} = 120 $$
+
+Vi sätter in den första punkten i $y = 120x + m$:
+
+$$ 1\\,300 = 120 \\cdot 10 + m $$
+
+$$ 1\\,300 = 1\\,200 + m $$
+
+$$ m = 100 $$
+
+**Svar:** Den fasta delen är 100 kr.`,
+                },
+                bygg: {
+                    question: `En hyrfirma tar en grundavgift för en minigrävare och ett pris per timme. Kostnaden är en linjär funktion av antalet timmar. För 6 timmar blir kostnaden 2 900 kr och för 14 timmar blir den 6 100 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 500, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{6\\,100 - 2\\,900}{14 - 6} = \\dfrac{3\\,200}{8} = 400 $$
+
+Vi sätter in den första punkten i $y = 400x + m$:
+
+$$ 2\\,900 = 400 \\cdot 6 + m $$
+
+$$ 2\\,900 = 2\\,400 + m $$
+
+$$ m = 500 $$
+
+**Svar:** Den fasta delen är 500 kr.`,
+                },
+                el: {
+                    question: `En elektriker tar en framkörningsavgift och ett pris per timme. Kostnaden är en linjär funktion av antalet timmar. För 4 timmar blir kostnaden 3 200 kr och för 12 timmar blir den 8 800 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 400, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{8\\,800 - 3\\,200}{12 - 4} = \\dfrac{5\\,600}{8} = 700 $$
+
+Vi sätter in den första punkten i $y = 700x + m$:
+
+$$ 3\\,200 = 700 \\cdot 4 + m $$
+
+$$ 3\\,200 = 2\\,800 + m $$
+
+$$ m = 400 $$
+
+**Svar:** Den fasta delen är 400 kr.`,
+                },
+                fordon: {
+                    question: `En firma hyr ut en släpvagn för en fast avgift och ett pris per mil. Kostnaden är en linjär funktion av antalet mil. För 16 mil blir kostnaden 600 kr och för 40 mil blir den 1 200 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 200, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{1\\,200 - 600}{40 - 16} = \\dfrac{600}{24} = 25 $$
+
+Vi sätter in den första punkten i $y = 25x + m$:
+
+$$ 600 = 25 \\cdot 16 + m $$
+
+$$ 600 = 400 + m $$
+
+$$ m = 200 $$
+
+**Svar:** Den fasta delen är 200 kr.`,
+                },
+                frisor: {
+                    question: `En salong hyr ut en arbetsstol för en fast avgift i månaden och ett pris per kund. Kostnaden är en linjär funktion av antalet kunder. För 100 kunder blir kostnaden 5 500 kr och för 300 kunder blir den 13 500 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 1500, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{13\\,500 - 5\\,500}{300 - 100} = \\dfrac{8\\,000}{200} = 40 $$
+
+Vi sätter in den första punkten i $y = 40x + m$:
+
+$$ 5\\,500 = 40 \\cdot 100 + m $$
+
+$$ 5\\,500 = 4\\,000 + m $$
+
+$$ m = 1\\,500 $$
+
+**Svar:** Den fasta delen är 1 500 kr.`,
+                },
+                handel: {
+                    question: `En butik betalar en fast månadskostnad för en kortterminal och en avgift per köp. Kostnaden är en linjär funktion av antalet köp. För 400 köp blir kostnaden 1 500 kr och för 1 200 köp blir den 3 900 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 300, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{3\\,900 - 1\\,500}{1\\,200 - 400} = \\dfrac{2\\,400}{800} = 3 $$
+
+Vi sätter in den första punkten i $y = 3x + m$:
+
+$$ 1\\,500 = 3 \\cdot 400 + m $$
+
+$$ 1\\,500 = 1\\,200 + m $$
+
+$$ m = 300 $$
+
+**Svar:** Den fasta delen är 300 kr.`,
+                },
+                hotell: {
+                    question: `Ett hotell tar ett pris för konferenslokalen och ett pris per deltagare. Kostnaden är en linjär funktion av antalet deltagare. För 20 deltagare blir kostnaden 10 500 kr och för 60 deltagare blir den 26 500 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 2500, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{26\\,500 - 10\\,500}{60 - 20} = \\dfrac{16\\,000}{40} = 400 $$
+
+Vi sätter in den första punkten i $y = 400x + m$:
+
+$$ 10\\,500 = 400 \\cdot 20 + m $$
+
+$$ 10\\,500 = 8\\,000 + m $$
+
+$$ m = 2\\,500 $$
+
+**Svar:** Den fasta delen är 2 500 kr.`,
+                },
+                industri: {
+                    question: `Det tar en fast tid att ställa in en maskin, och sedan lika lång tid för varje detalj. Tiden är en linjär funktion av antalet detaljer. För 80 detaljer blir tiden 260 min och för 200 detaljer blir den 620 min. Hur stor är den fasta delen?`,
+                    answer: { value: 20, unit: 'min' },
+                    solution: `$$ k = \\dfrac{620 - 260}{200 - 80} = \\dfrac{360}{120} = 3 $$
+
+Vi sätter in den första punkten i $y = 3x + m$:
+
+$$ 260 = 3 \\cdot 80 + m $$
+
+$$ 260 = 240 + m $$
+
+$$ m = 20 $$
+
+**Svar:** Den fasta delen är 20 min.`,
+                },
+                natur: {
+                    question: `En lantbrukare hyr en traktor för en fast avgift och ett pris per timme. Kostnaden är en linjär funktion av antalet timmar. För 8 timmar blir kostnaden 4 200 kr och för 20 timmar blir den 9 600 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 600, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{9\\,600 - 4\\,200}{20 - 8} = \\dfrac{5\\,400}{12} = 450 $$
+
+Vi sätter in den första punkten i $y = 450x + m$:
+
+$$ 4\\,200 = 450 \\cdot 8 + m $$
+
+$$ 4\\,200 = 3\\,600 + m $$
+
+$$ m = 600 $$
+
+**Svar:** Den fasta delen är 600 kr.`,
+                },
+                restaurang: {
+                    question: `En cateringfirma tar en fast avgift för leveransen och ett pris per portion. Kostnaden är en linjär funktion av antalet portioner. För 40 portioner blir kostnaden 3 800 kr och för 100 portioner blir den 8 900 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 400, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{8\\,900 - 3\\,800}{100 - 40} = \\dfrac{5\\,100}{60} = 85 $$
+
+Vi sätter in den första punkten i $y = 85x + m$:
+
+$$ 3\\,800 = 85 \\cdot 40 + m $$
+
+$$ 3\\,800 = 3\\,400 + m $$
+
+$$ m = 400 $$
+
+**Svar:** Den fasta delen är 400 kr.`,
+                },
+                vvs: {
+                    question: `En rörmokare tar en framkörningsavgift och ett pris per timme. Kostnaden är en linjär funktion av antalet timmar. För 4 timmar blir kostnaden 2 550 kr och för 10 timmar blir den 5 850 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 350, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{5\\,850 - 2\\,550}{10 - 4} = \\dfrac{3\\,300}{6} = 550 $$
+
+Vi sätter in den första punkten i $y = 550x + m$:
+
+$$ 2\\,550 = 550 \\cdot 4 + m $$
+
+$$ 2\\,550 = 2\\,200 + m $$
+
+$$ m = 350 $$
+
+**Svar:** Den fasta delen är 350 kr.`,
+                },
+                vard: {
+                    question: `En hemtjänst tar en fast avgift i månaden och ett pris per timme. Kostnaden är en linjär funktion av antalet timmar. För 20 timmar blir kostnaden 2 400 kr och för 50 timmar blir den 5 700 kr. Hur stor är den fasta delen?`,
+                    answer: { value: 200, unit: 'kr' },
+                    solution: `$$ k = \\dfrac{5\\,700 - 2\\,400}{50 - 20} = \\dfrac{3\\,300}{30} = 110 $$
+
+Vi sätter in den första punkten i $y = 110x + m$:
+
+$$ 2\\,400 = 110 \\cdot 20 + m $$
+
+$$ 2\\,400 = 2\\,200 + m $$
+
+$$ m = 200 $$
+
+**Svar:** Den fasta delen är 200 kr.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm ekvationen för linjen genom $(1, 4)$ och $(3, -2)$.`,
+            choices: [
+                `$y = 3x + 1$`,
+                `$y = -3x + 4$`,
+                `$y = -2x + 6$`,
+                `$y = -3x + 7$`,
+            ],
+            correct: 3,
+            solution: `$$ k = \\dfrac{-2 - 4}{3 - 1} = \\dfrac{-6}{2} = -3 $$
+
+$$ 4 = -3 \\cdot 1 + m $$
+
+$$ m = 7 $$
+
+**Svar:** $y = -3x + 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjen genom $(2, 5)$ och $(6, 7)$ har ekvationen $y = kx + m$. Bestäm $m$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$$ k = \\dfrac{7 - 5}{6 - 2} = \\dfrac{2}{4} = 0{,}5 $$
+
+$$ 5 = 0{,}5 \\cdot 2 + m $$
+
+$$ m = 4 $$
+
+**Svar:** $m = 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En ljusstake är 25 cm hög när den tänds. Efter 2 timmar är den 21 cm. Höjden minskar linjärt. Efter hur många timmar har ljuset brunnit ner helt?`,
+            answer: { value: 12.5, unit: 'h' },
+            solution: `Ljuset minskar $\\dfrac{21 - 25}{2} = -2$ cm per timme, så $y = -2x + 25$. Det är slut när $y = 0$:
+
+$$ -2x + 25 = 0 $$
+
+$$ x = 12{,}5 $$
+
+**Svar:** Efter 12,5 timmar.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Mätvärden ligger nästan på en rät linje. Vad är en bra regel för att anpassa en linje för hand?`,
+            choices: [
+                `Ungefär lika många punkter på var sida om linjen`,
+                `Linjen ska gå genom de två första punkterna`,
+                `Linjen ska alltid gå genom origo`,
+                `Alla punkter ska ligga under linjen`,
+            ],
+            correct: 0,
+            solution: `En anpassad linje går så nära punkterna som möjligt, med ungefär lika många över som under.
+
+**Svar:** Ungefär lika många punkter på var sida om linjen.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Temperaturen sjunker linjärt en kväll. Kl. 18 är det 14 °C och kl. 22 är det 6 °C. Hur varmt är det kl. 19?`,
+            answer: { value: 12, unit: '°C' },
+            solution: `Temperaturen sjunker $\\dfrac{6 - 14}{22 - 18} = -2$ grader per timme. En timme efter kl. 18:
+
+$$ 14 - 2 = 12 $$
+
+**Svar:** 12 °C`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjen genom $(-3, 2)$ och $(1, 2)$ är`,
+            choices: [
+                `lodrät, $x = 2$`,
+                `$y = 2x$`,
+                `vågrät, $y = 2$`,
+                `$y = x + 2$`,
+            ],
+            correct: 2,
+            solution: `$$ k = \\dfrac{2 - 2}{1 - (-3)} = 0 $$
+
+Linjen är vågrät och alla punkter har $y = 2$.
+
+**Svar:** vågrät, $y = 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Punkterna $(1, 3)$, $(4, 9)$ och $(6, a)$ ligger på samma räta linje. Bestäm $a$.`,
+            answer: { value: 13, unit: '' },
+            solution: `$$ k = \\dfrac{9 - 3}{4 - 1} = 2 $$
+
+$$ 3 = 2 \\cdot 1 + m \\quad \\text{ger} \\quad m = 1 $$
+
+$$ a = 2 \\cdot 6 + 1 = 13 $$
+
+**Svar:** $a = 13$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En vattentank töms. Efter 3 min finns 840 liter kvar och efter 10 min finns 560 liter kvar. Hur många liter fanns från början?`,
+            answer: { value: 960, unit: 'liter' },
+            solution: `$$ k = \\dfrac{560 - 840}{10 - 3} = \\dfrac{-280}{7} = -40 $$
+
+$$ 840 = -40 \\cdot 3 + m $$
+
+$$ m = 960 $$
+
+**Svar:** 960 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Mätpunkterna $(0, 3)$, $(1, 5)$, $(2, 8)$, $(3, 9)$, $(4, 11)$ ska beskrivas med en linje. Vilken modell passar bäst?`,
+            choices: [
+                `$y = 3x + 3$`,
+                `$y = 2x + 3$`,
+                `$y = x + 5$`,
+                `$y = 2x + 8$`,
+            ],
+            correct: 1,
+            solution: `Pröva $y = 2x + 3$: den ger 3, 5, 7, 9, 11. Bara $x = 2$ avviker, med 1. De andra modellerna avviker mer.
+
+**Svar:** $y = 2x + 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En fjäder är 12 cm lång med en vikt på 200 g och 15 cm lång med 500 g. Längden är en linjär funktion av vikten. Hur lång är fjädern utan vikt?`,
+            answer: { value: 10, unit: 'cm' },
+            solution: `$$ k = \\dfrac{15 - 12}{500 - 200} = \\dfrac{3}{300} = 0{,}01 $$
+
+$$ 12 = 0{,}01 \\cdot 200 + m $$
+
+$$ m = 10 $$
+
+**Svar:** 10 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjen genom $(2, 1)$ och $(5, 7)$ skär $x$-axeln i`,
+            choices: [
+                `$(0;\\ -3)$`,
+                `$(3;\\ 0)$`,
+                `$(-1{,}5;\\ 0)$`,
+                `$(1{,}5;\\ 0)$`,
+            ],
+            correct: 3,
+            solution: `$$ k = \\dfrac{7 - 1}{5 - 2} = 2 \\qquad 1 = 2 \\cdot 2 + m \\quad \\text{ger} \\quad m = -3 $$
+
+$y = 2x - 3 = 0$ ger $x = 1{,}5$.
+
+**Svar:** $(1{,}5;\\ 0)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En bils värde minskar linjärt. Efter 2 år är värdet 180 000 kr och efter 5 år 120 000 kr. Vad var bilen värd som ny?`,
+            answer: { value: 220000, unit: 'kr' },
+            solution: `$$ k = \\dfrac{120\\,000 - 180\\,000}{5 - 2} = -20\\,000 $$
+
+$$ 180\\,000 = -20\\,000 \\cdot 2 + m $$
+
+$$ m = 220\\,000 $$
+
+**Svar:** 220 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En modell $y = 2x + 4$ beskriver en plantas höjd i cm efter $x$ veckor. Varför är det osäkert att använda den efter 52 veckor?`,
+            choices: [
+                `Plantan växer troligen inte lika fort hela tiden`,
+                `Modellen ger negativa värden`,
+                `Linjen är inte rät`,
+                `Man får inte sätta in stora tal`,
+            ],
+            correct: 0,
+            solution: `En modell gäller bara i det område där den bygger på mätningar. Ingen planta växer 2 cm i veckan i ett helt år.
+
+**Svar:** Plantan växer troligen inte lika fort hela tiden.`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

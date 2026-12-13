@@ -288089,6 +288089,1279 @@ $$ m = 220\\,000 $$
 **Svar:** Plantan växer troligen inte lika fort hela tiden.`,
         },
     ],
+    'ma2a-2.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två linjer skär varandra i punkten $(4, 1)$. Vilken är lösningen till ekvationssystemet?`,
+            choices: [
+                `$x = 1$, $y = 4$`,
+                `$x = 4$`,
+                `$x = 4$, $y = 1$`,
+                `Systemet saknar lösning`,
+            ],
+            correct: 2,
+            solution: `Skärningspunkten ligger på båda linjerna, så $x = 4$ och $y = 1$.
+
+**Svar:** $x = 4$, $y = 1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Är $(1, 3)$ en lösning till systemet $y = 2x + 1$ och $y = x + 2$?`,
+            choices: [
+                `Ja`,
+                `Nej, bara till den första`,
+                `Nej, bara till den andra`,
+                `Nej, till ingen av dem`,
+            ],
+            correct: 0,
+            solution: `$2 \\cdot 1 + 1 = 3$ och $1 + 2 = 3$. Punkten uppfyller båda.
+
+**Svar:** Ja`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många lösningar har systemet $y = 3x + 1$ och $y = 3x - 2$?`,
+            choices: [
+                `En`,
+                `Två`,
+                `Oändligt många`,
+                `Ingen`,
+            ],
+            correct: 3,
+            solution: `Samma $k$ men olika $m$. Linjerna är parallella och skär aldrig varandra.
+
+**Svar:** Ingen`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många lösningar har systemet $y = x + 4$ och $y = -x + 4$?`,
+            choices: [
+                `Ingen`,
+                `En`,
+                `Två`,
+                `Oändligt många`,
+            ],
+            correct: 1,
+            solution: `Olika $k$, så linjerna skär varandra i exakt en punkt, här $(0, 4)$.
+
+**Svar:** En`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken punkt ligger på båda linjerna $y = x$ och $y = 6 - x$?`,
+            choices: [
+                `$(2, 4)$`,
+                `$(6, 0)$`,
+                `$(3, 3)$`,
+                `$(0, 6)$`,
+            ],
+            correct: 2,
+            solution: `$(3, 3)$: $3 = 3$ och $6 - 3 = 3$. Övriga punkter stämmer bara i en av ekvationerna.
+
+**Svar:** $(3, 3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder det att ett ekvationssystem saknar lösning?`,
+            choices: [
+                `Linjerna är parallella och skär aldrig varandra`,
+                `Linjerna skär varandra i origo`,
+                `Linjerna är samma linje`,
+                `En av linjerna är vågrät`,
+            ],
+            correct: 0,
+            solution: `Ingen punkt ligger på båda linjerna, eftersom de är parallella.
+
+**Svar:** Linjerna är parallella och skär aldrig varandra.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Ett gym har två kort. Kort A kostar 400 kr i startavgift och 150 kr i månaden. Kort B kostar 100 kr i startavgift och 250 kr i månaden. Vid hur många månader kostar lika mycket? Använd ett digitalt verktyg.`,
+            answer: { value: 3, unit: 'månader' },
+            solution: `Rita $y = 150x + 400$ och $y = 250x + 100$ och läs av skärningspunkten, $(3, 850)$.
+
+**Svar:** Vid 3 månader.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Två simskolor tar betalt på olika sätt. Simskola A tar 300 kr i anmälningsavgift och 60 kr per lektion. Simskola B tar 100 kr och 100 kr per lektion. Vid hur många lektioner kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 5, unit: 'lektioner' },
+                    solution: `Rita $y = 60x + 300$ och $y = 100x + 100$ och läs av skärningspunkten, $(5, 600)$.
+
+**Svar:** Vid 5 lektioner.`,
+                },
+                bygg: {
+                    question: `Två firmor hyr ut byggställningar. Firma A tar 1 200 kr i grundavgift och 300 kr per dag. Firma B tar 600 kr och 450 kr per dag. Vid hur många dagar kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 4, unit: 'dagar' },
+                    solution: `Rita $y = 300x + 1\\,200$ och $y = 450x + 600$ och läs av skärningspunkten, $(4, 2\\,400)$.
+
+**Svar:** Vid 4 dagar.`,
+                },
+                el: {
+                    question: `Två elektriker lämnar pris. Elektriker A tar 600 kr i framkörning och 500 kr per timme. Elektriker B tar 300 kr och 600 kr per timme. Vid hur många timmar kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `Rita $y = 500x + 600$ och $y = 600x + 300$ och läs av skärningspunkten, $(3, 2\\,100)$.
+
+**Svar:** Vid 3 timmar.`,
+                },
+                fordon: {
+                    question: `Två firmor hyr ut släpvagnar. Firma A tar 300 kr och 20 kr per mil. Firma B tar 100 kr och 40 kr per mil. Vid hur många mil kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 10, unit: 'mil' },
+                    solution: `Rita $y = 20x + 300$ och $y = 40x + 100$ och läs av skärningspunkten, $(10, 500)$.
+
+**Svar:** Vid 10 mil.`,
+                },
+                frisor: {
+                    question: `En frisör jämför två lokaler. Lokal A har 3 000 kr i månadshyra och en avgift på 20 kr per kund. Lokal B har 1 000 kr i hyra och 40 kr per kund. Vid hur många kunder kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 100, unit: 'kunder' },
+                    solution: `Rita $y = 20x + 3\\,000$ och $y = 40x + 1\\,000$ och läs av skärningspunkten, $(100, 5\\,000)$.
+
+**Svar:** Vid 100 kunder.`,
+                },
+                handel: {
+                    question: `En butik jämför två kortterminaler. Terminal A kostar 500 kr i månaden och 2 kr per köp. Terminal B kostar 200 kr i månaden och 3 kr per köp. Vid hur många köp kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 300, unit: 'köp' },
+                    solution: `Rita $y = 2x + 500$ och $y = 3x + 200$ och läs av skärningspunkten, $(300, 1\\,100)$.
+
+**Svar:** Vid 300 köp.`,
+                },
+                hotell: {
+                    question: `Två konferenslokaler hyrs ut. Lokal A kostar 4 000 kr och 300 kr per deltagare. Lokal B kostar 2 000 kr och 400 kr per deltagare. Vid hur många deltagare kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 20, unit: 'deltagare' },
+                    solution: `Rita $y = 300x + 4\\,000$ och $y = 400x + 2\\,000$ och läs av skärningspunkten, $(20, 10\\,000)$.
+
+**Svar:** Vid 20 deltagare.`,
+                },
+                industri: {
+                    question: `Två maskiner kan tillverka samma detalj. Maskin A har 60 minuters ställtid och tar 2 minuter per detalj. Maskin B har 20 minuters ställtid och tar 4 minuter per detalj. Vid hur många detaljer tar lika lång tid? Använd ett digitalt verktyg.`,
+                    answer: { value: 20, unit: 'detaljer' },
+                    solution: `Rita $y = 2x + 60$ och $y = 4x + 20$ och läs av skärningspunkten, $(20, 100)$.
+
+**Svar:** Vid 20 detaljer.`,
+                },
+                natur: {
+                    question: `En lantbrukare kan hyra två traktorer. Traktor A kostar 1 000 kr och 400 kr per timme. Traktor B kostar 400 kr och 600 kr per timme. Vid hur många timmar kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `Rita $y = 400x + 1\\,000$ och $y = 600x + 400$ och läs av skärningspunkten, $(3, 2\\,200)$.
+
+**Svar:** Vid 3 timmar.`,
+                },
+                restaurang: {
+                    question: `Två cateringfirmor lämnar pris. Firma A tar 800 kr för leveransen och 80 kr per portion. Firma B tar 200 kr och 100 kr per portion. Vid hur många portioner kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 30, unit: 'portioner' },
+                    solution: `Rita $y = 80x + 800$ och $y = 100x + 200$ och läs av skärningspunkten, $(30, 3\\,200)$.
+
+**Svar:** Vid 30 portioner.`,
+                },
+                vvs: {
+                    question: `Två rörmokare lämnar pris. Rörmokare A tar 500 kr i framkörning och 550 kr per timme. Rörmokare B tar 200 kr och 650 kr per timme. Vid hur många timmar kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `Rita $y = 550x + 500$ och $y = 650x + 200$ och läs av skärningspunkten, $(3, 2\\,150)$.
+
+**Svar:** Vid 3 timmar.`,
+                },
+                vard: {
+                    question: `Två taxibolag kör färdtjänst. Bolag A tar 100 kr och 15 kr per km. Bolag B tar 40 kr och 20 kr per km. Vid hur många km kostar lika mycket? Använd ett digitalt verktyg.`,
+                    answer: { value: 12, unit: 'km' },
+                    solution: `Rita $y = 15x + 100$ och $y = 20x + 40$ och läs av skärningspunkten, $(12, 280)$.
+
+**Svar:** Vid 12 km.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös grafiskt: $y = x - 1$ och $y = -2x + 5$.`,
+            choices: [
+                `$x = 1$, $y = 2$`,
+                `$x = 3$, $y = 2$`,
+                `$x = 2$, $y = -1$`,
+                `$x = 2$, $y = 1$`,
+            ],
+            correct: 3,
+            solution: `Rita linjerna. De skär varandra i $(2, 1)$. Kontroll: $2 - 1 = 1$ och $-4 + 5 = 1$.
+
+**Svar:** $x = 2$, $y = 1$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur många lösningar har systemet $y = 2x + 4$ och $2y = 4x + 8$?`,
+            choices: [
+                `Ingen`,
+                `Oändligt många`,
+                `En`,
+                `Två`,
+            ],
+            correct: 1,
+            solution: `Den andra ekvationen delad med 2 blir $y = 2x + 4$. Det är samma linje.
+
+**Svar:** Oändligt många`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Linjerna $y = 3x - 2$ och $y = x + 4$ skär varandra. Bestäm skärningspunktens $y$-koordinat.`,
+            answer: { value: 7, unit: '' },
+            solution: `Där linjerna skär varandra är $y$ lika:
+
+$$ 3x - 2 = x + 4 $$
+
+$$ 2x = 6 $$
+
+$$ x = 3 $$
+
+$$ y = 3 + 4 = 7 $$
+
+**Svar:** $y = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket värde på $m$ gör att systemet $y = -x + 2$ och $y = -x + m$ har oändligt många lösningar?`,
+            choices: [
+                `$m = -2$`,
+                `$m = 0$`,
+                `$m = 2$`,
+                `Inget värde`,
+            ],
+            correct: 2,
+            solution: `Samma $k$, och då behöver också $m$ vara lika för att det ska vara samma linje.
+
+**Svar:** $m = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett gym kostar $y = 200x + 500$ kr för $x$ månader och ett annat $y = 300x + 200$ kr. Efter hur många månader kostar de lika mycket?`,
+            answer: { value: 3, unit: 'månader' },
+            solution: `$$ 200x + 500 = 300x + 200 $$
+
+$$ 300 = 100x $$
+
+$$ x = 3 $$
+
+**Svar:** Efter 3 månader.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En elev löser ett system grafiskt och läser av $(1{,}5;\\ 2)$. Hur kan eleven kontrollera svaret?`,
+            choices: [
+                `Sätta in $x = 1{,}5$ och $y = 2$ i båda ekvationerna`,
+                `Rita en tredje linje`,
+                `Sätta in punkten i en av ekvationerna`,
+                `Byta plats på $x$ och $y$`,
+            ],
+            correct: 0,
+            solution: `En lösning måste stämma i båda ekvationerna.
+
+**Svar:** Sätta in $x = 1{,}5$ och $y = 2$ i båda ekvationerna.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket system har lösningen $x = 0$, $y = 3$?`,
+            choices: [
+                `$y = 3x$ och $y = x + 3$`,
+                `$y = x - 3$ och $y = 2x - 3$`,
+                `$y = 3$ och $y = x$`,
+                `$y = 2x + 3$ och $y = -x + 3$`,
+            ],
+            correct: 3,
+            solution: `Båda linjerna i det första systemet går genom $(0, 3)$.
+
+**Svar:** $y = 2x + 3$ och $y = -x + 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjerna $y = 2x + 1$ och $y = kx + 7$ skär varandra i en punkt där $x = 3$. Bestäm $k$.`,
+            answer: { value: 0, unit: '' },
+            solution: `I skärningspunkten är $y = 2 \\cdot 3 + 1 = 7$. Den ska också ligga på den andra linjen:
+
+$$ 7 = 3k + 7 $$
+
+$$ k = 0 $$
+
+**Svar:** $k = 0$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `För vilket värde på $a$ saknar systemet $y = ax + 1$ och $y = 4x - 3$ lösning?`,
+            choices: [
+                `$a = -4$`,
+                `$a = 4$`,
+                `$a = 1$`,
+                `För inget värde`,
+            ],
+            correct: 1,
+            solution: `Systemet saknar lösning när linjerna är parallella men inte samma linje: samma $k$, olika $m$. Här är $m$ olika (1 och $-3$), så $a = 4$.
+
+**Svar:** $a = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företag har kostnaden $y = 20x + 6\\,000$ kr och intäkten $y = 50x$ kr när det säljer $x$ varor. Vid hur många varor går företaget jämnt upp?`,
+            answer: { value: 200, unit: 'varor' },
+            solution: `Företaget går jämnt upp när intäkten är lika stor som kostnaden:
+
+$$ 50x = 20x + 6\\,000 $$
+
+$$ 30x = 6\\,000 $$
+
+$$ x = 200 $$
+
+**Svar:** 200 varor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjerna $y = x + 1$, $y = -x + 5$ och $y = 3$ ritas. Vad gäller?`,
+            choices: [
+                `Ingen punkt ligger på alla tre`,
+                `De två första är parallella`,
+                `Alla tre går genom $(2, 3)$`,
+                `Den tredje linjen är lodrät`,
+            ],
+            correct: 2,
+            solution: `De två första skär varandra där $x + 1 = -x + 5$, alltså $x = 2$ och $y = 3$. Den punkten ligger också på $y = 3$.
+
+**Svar:** Alla tre går genom $(2, 3)$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Linjen $y = 2x - 4$ skär $x$-axeln och $y$-axeln. Hur långt är det mellan de två skärningspunkterna? Svara med en decimal.`,
+            answer: { value: 4.5, unit: '' },
+            solution: `$y$-axeln: $(0, -4)$. $x$-axeln: $2x - 4 = 0$ ger $(2, 0)$. Avståndet är hypotenusan i en triangel med kateterna 2 och 4:
+
+$$ \\sqrt{2^2 + 4^2} = \\sqrt{20} \\approx 4{,}5 $$
+
+**Svar:** Cirka 4,5`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två bilar kör längs samma väg. Bil A: $s = 80t$. Bil B: $s = 60t + 40$, där $s$ är sträckan i km och $t$ tiden i timmar. Vad betyder lösningen $t = 2$, $s = 160$?`,
+            choices: [
+                `Efter 2 timmar är bilarna på samma ställe, 160 km bort`,
+                `Bil A har kört 2 km`,
+                `Bilarna har samma fart`,
+                `Bil B kör ifatt A efter 160 timmar`,
+            ],
+            correct: 0,
+            solution: `I lösningen har bilarna samma sträcka vid samma tid. A kör ifatt B efter 2 h, 160 km bort.
+
+**Svar:** Efter 2 timmar är bilarna på samma ställe, 160 km bort.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Ett gym har två kort. Kort A kostar 400 kr i startavgift och 150 kr i månaden. Kort B kostar 100 kr i startavgift och 250 kr i månaden. Anta att den fasta delen för A i stället är 700 kr. Vid hur många månader kostar lika mycket då?`,
+            answer: { value: 6, unit: 'månader' },
+            solution: `$$ 150x + 700 = 250x + 100 $$
+
+Vi subtraherar $150x$ och 100 i båda led:
+
+$$ 600 = 100x $$
+
+$$ x = 6 $$
+
+Kontroll: båda ger 1 600 kr.
+
+**Svar:** Vid 6 månader.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Två simskolor tar betalt på olika sätt. Simskola A tar 300 kr i anmälningsavgift och 60 kr per lektion. Simskola B tar 100 kr och 100 kr per lektion. Anta att den fasta delen för A i stället är 500 kr. Vid hur många lektioner kostar lika mycket då?`,
+                    answer: { value: 10, unit: 'lektioner' },
+                    solution: `$$ 60x + 500 = 100x + 100 $$
+
+Vi subtraherar $60x$ och 100 i båda led:
+
+$$ 400 = 40x $$
+
+$$ x = 10 $$
+
+Kontroll: båda ger 1 100 kr.
+
+**Svar:** Vid 10 lektioner.`,
+                },
+                bygg: {
+                    question: `Två firmor hyr ut byggställningar. Firma A tar 1 200 kr i grundavgift och 300 kr per dag. Firma B tar 600 kr och 450 kr per dag. Anta att den fasta delen för A i stället är 1 800 kr. Vid hur många dagar kostar lika mycket då?`,
+                    answer: { value: 8, unit: 'dagar' },
+                    solution: `$$ 300x + 1\\,800 = 450x + 600 $$
+
+Vi subtraherar $300x$ och 600 i båda led:
+
+$$ 1\\,200 = 150x $$
+
+$$ x = 8 $$
+
+Kontroll: båda ger 4 200 kr.
+
+**Svar:** Vid 8 dagar.`,
+                },
+                el: {
+                    question: `Två elektriker lämnar pris. Elektriker A tar 600 kr i framkörning och 500 kr per timme. Elektriker B tar 300 kr och 600 kr per timme. Anta att den fasta delen för A i stället är 900 kr. Vid hur många timmar kostar lika mycket då?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 500x + 900 = 600x + 300 $$
+
+Vi subtraherar $500x$ och 300 i båda led:
+
+$$ 600 = 100x $$
+
+$$ x = 6 $$
+
+Kontroll: båda ger 3 900 kr.
+
+**Svar:** Vid 6 timmar.`,
+                },
+                fordon: {
+                    question: `Två firmor hyr ut släpvagnar. Firma A tar 300 kr och 20 kr per mil. Firma B tar 100 kr och 40 kr per mil. Anta att den fasta delen för A i stället är 500 kr. Vid hur många mil kostar lika mycket då?`,
+                    answer: { value: 20, unit: 'mil' },
+                    solution: `$$ 20x + 500 = 40x + 100 $$
+
+Vi subtraherar $20x$ och 100 i båda led:
+
+$$ 400 = 20x $$
+
+$$ x = 20 $$
+
+Kontroll: båda ger 900 kr.
+
+**Svar:** Vid 20 mil.`,
+                },
+                frisor: {
+                    question: `En frisör jämför två lokaler. Lokal A har 3 000 kr i månadshyra och en avgift på 20 kr per kund. Lokal B har 1 000 kr i hyra och 40 kr per kund. Anta att den fasta delen för A i stället är 5 000 kr. Vid hur många kunder kostar lika mycket då?`,
+                    answer: { value: 200, unit: 'kunder' },
+                    solution: `$$ 20x + 5\\,000 = 40x + 1\\,000 $$
+
+Vi subtraherar $20x$ och 1 000 i båda led:
+
+$$ 4\\,000 = 20x $$
+
+$$ x = 200 $$
+
+Kontroll: båda ger 9 000 kr.
+
+**Svar:** Vid 200 kunder.`,
+                },
+                handel: {
+                    question: `En butik jämför två kortterminaler. Terminal A kostar 500 kr i månaden och 2 kr per köp. Terminal B kostar 200 kr i månaden och 3 kr per köp. Anta att den fasta delen för A i stället är 800 kr. Vid hur många köp kostar lika mycket då?`,
+                    answer: { value: 600, unit: 'köp' },
+                    solution: `$$ 2x + 800 = 3x + 200 $$
+
+Vi subtraherar $2x$ och 200 i båda led:
+
+$$ 600 = 1x $$
+
+$$ x = 600 $$
+
+Kontroll: båda ger 2 000 kr.
+
+**Svar:** Vid 600 köp.`,
+                },
+                hotell: {
+                    question: `Två konferenslokaler hyrs ut. Lokal A kostar 4 000 kr och 300 kr per deltagare. Lokal B kostar 2 000 kr och 400 kr per deltagare. Anta att den fasta delen för A i stället är 6 000 kr. Vid hur många deltagare kostar lika mycket då?`,
+                    answer: { value: 40, unit: 'deltagare' },
+                    solution: `$$ 300x + 6\\,000 = 400x + 2\\,000 $$
+
+Vi subtraherar $300x$ och 2 000 i båda led:
+
+$$ 4\\,000 = 100x $$
+
+$$ x = 40 $$
+
+Kontroll: båda ger 18 000 kr.
+
+**Svar:** Vid 40 deltagare.`,
+                },
+                industri: {
+                    question: `Två maskiner kan tillverka samma detalj. Maskin A har 60 minuters ställtid och tar 2 minuter per detalj. Maskin B har 20 minuters ställtid och tar 4 minuter per detalj. Anta att den fasta delen för A i stället är 100 min. Vid hur många detaljer tar lika lång tid då?`,
+                    answer: { value: 40, unit: 'detaljer' },
+                    solution: `$$ 2x + 100 = 4x + 20 $$
+
+Vi subtraherar $2x$ och 20 i båda led:
+
+$$ 80 = 2x $$
+
+$$ x = 40 $$
+
+Kontroll: båda ger 180 min.
+
+**Svar:** Vid 40 detaljer.`,
+                },
+                natur: {
+                    question: `En lantbrukare kan hyra två traktorer. Traktor A kostar 1 000 kr och 400 kr per timme. Traktor B kostar 400 kr och 600 kr per timme. Anta att den fasta delen för A i stället är 1 600 kr. Vid hur många timmar kostar lika mycket då?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 400x + 1\\,600 = 600x + 400 $$
+
+Vi subtraherar $400x$ och 400 i båda led:
+
+$$ 1\\,200 = 200x $$
+
+$$ x = 6 $$
+
+Kontroll: båda ger 4 000 kr.
+
+**Svar:** Vid 6 timmar.`,
+                },
+                restaurang: {
+                    question: `Två cateringfirmor lämnar pris. Firma A tar 800 kr för leveransen och 80 kr per portion. Firma B tar 200 kr och 100 kr per portion. Anta att den fasta delen för A i stället är 1 400 kr. Vid hur många portioner kostar lika mycket då?`,
+                    answer: { value: 60, unit: 'portioner' },
+                    solution: `$$ 80x + 1\\,400 = 100x + 200 $$
+
+Vi subtraherar $80x$ och 200 i båda led:
+
+$$ 1\\,200 = 20x $$
+
+$$ x = 60 $$
+
+Kontroll: båda ger 6 200 kr.
+
+**Svar:** Vid 60 portioner.`,
+                },
+                vvs: {
+                    question: `Två rörmokare lämnar pris. Rörmokare A tar 500 kr i framkörning och 550 kr per timme. Rörmokare B tar 200 kr och 650 kr per timme. Anta att den fasta delen för A i stället är 800 kr. Vid hur många timmar kostar lika mycket då?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 550x + 800 = 650x + 200 $$
+
+Vi subtraherar $550x$ och 200 i båda led:
+
+$$ 600 = 100x $$
+
+$$ x = 6 $$
+
+Kontroll: båda ger 4 100 kr.
+
+**Svar:** Vid 6 timmar.`,
+                },
+                vard: {
+                    question: `Två taxibolag kör färdtjänst. Bolag A tar 100 kr och 15 kr per km. Bolag B tar 40 kr och 20 kr per km. Anta att den fasta delen för A i stället är 160 kr. Vid hur många km kostar lika mycket då?`,
+                    answer: { value: 24, unit: 'km' },
+                    solution: `$$ 15x + 160 = 20x + 40 $$
+
+Vi subtraherar $15x$ och 40 i båda led:
+
+$$ 120 = 5x $$
+
+$$ x = 24 $$
+
+Kontroll: båda ger 520 kr.
+
+**Svar:** Vid 24 km.`,
+                },
+            },
+        },
+    ],
+    'ma2a-2.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = x + 2$ och $2x + y = 8$.`,
+            choices: [
+                `$x = 4$, $y = 2$`,
+                `$x = 3$, $y = 5$`,
+                `$x = 2$, $y = 6$`,
+                `$x = 2$, $y = 4$`,
+            ],
+            correct: 3,
+            solution: `$$ 2x + (x + 2) = 8 $$
+
+$$ 3x = 6 $$
+
+$$ x = 2 \\qquad y = 2 + 2 = 4 $$
+
+**Svar:** $x = 2$, $y = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = 3x$ och $x + y = 12$.`,
+            choices: [
+                `$x = 4$, $y = 8$`,
+                `$x = 3$, $y = 9$`,
+                `$x = 9$, $y = 3$`,
+                `$x = 2$, $y = 6$`,
+            ],
+            correct: 1,
+            solution: `$$ x + 3x = 12 $$
+
+$$ 4x = 12 $$
+
+$$ x = 3 \\qquad y = 3 \\cdot 3 = 9 $$
+
+**Svar:** $x = 3$, $y = 9$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I systemet $x + y = 10$ och $x - 2y = 1$: vad får man om man löser ut $x$ ur den första ekvationen?`,
+            choices: [
+                `$x = y - 10$`,
+                `$x = 10 + y$`,
+                `$x = 10 - y$`,
+                `$x = 10y$`,
+            ],
+            correct: 2,
+            solution: `Vi subtraherar $y$ i båda led: $x = 10 - y$.
+
+**Svar:** $x = 10 - y$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = 2x - 3$ och $y = 5$. Ange $x$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$$ 2x - 3 = 5 $$
+
+$$ 2x = 8 $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x = 2y$ och $x + y = 9$.`,
+            choices: [
+                `$x = 6$, $y = 3$`,
+                `$x = 3$, $y = 6$`,
+                `$x = 4$, $y = 5$`,
+                `$x = 2$, $y = 7$`,
+            ],
+            correct: 0,
+            solution: `$$ 2y + y = 9 $$
+
+$$ 3y = 9 $$
+
+$$ y = 3 \\qquad x = 2 \\cdot 3 = 6 $$
+
+**Svar:** $x = 6$, $y = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad blir $3x + y = 14$ om man sätter in $y = x - 2$?`,
+            choices: [
+                `$3x + x + 2 = 14$`,
+                `$3(x - 2) = 14$`,
+                `$3x - 2 = 14$`,
+                `$3x + (x - 2) = 14$`,
+            ],
+            correct: 3,
+            solution: `$y$ byts ut mot hela uttrycket $x - 2$, inom parentes.
+
+**Svar:** $3x + (x - 2) = 14$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = 4 - x$ och $y = x$.`,
+            choices: [
+                `$x = 4$, $y = 0$`,
+                `$x = 2$, $y = 2$`,
+                `$x = 0$, $y = 4$`,
+                `$x = 1$, $y = 3$`,
+            ],
+            correct: 1,
+            solution: `$$ x = 4 - x $$
+
+$$ 2x = 4 $$
+
+$$ x = 2 \\qquad y = 2 $$
+
+**Svar:** $x = 2$, $y = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x + y = 5$ och $3x - y = 7$.`,
+            choices: [
+                `$x = 2$, $y = 3$`,
+                `$x = 4$, $y = 1$`,
+                `$x = 3$, $y = 2$`,
+                `$x = 3$, $y = -2$`,
+            ],
+            correct: 2,
+            solution: `Ur den första: $y = 5 - x$.
+
+$$ 3x - (5 - x) = 7 $$
+
+$$ 4x - 5 = 7 $$
+
+$$ x = 3 \\qquad y = 5 - 3 = 2 $$
+
+**Svar:** $x = 3$, $y = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = 2x + 1$ och $4x - y = 5$.`,
+            choices: [
+                `$x = 3$, $y = 7$`,
+                `$x = 2$, $y = 5$`,
+                `$x = 1$, $y = 3$`,
+                `$x = 3$, $y = 5$`,
+            ],
+            correct: 0,
+            solution: `$$ 4x - (2x + 1) = 5 $$
+
+$$ 2x - 1 = 5 $$
+
+$$ x = 3 \\qquad y = 2 \\cdot 3 + 1 = 7 $$
+
+**Svar:** $x = 3$, $y = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Summan av två tal är 30 och det ena är 6 större än det andra. Vilket är det största talet?`,
+            answer: { value: 18, unit: '' },
+            solution: `$$ \\begin{cases} x + y = 30 \\\\ x = y + 6 \\end{cases} $$
+
+$$ (y + 6) + y = 30 $$
+
+$$ 2y = 24 $$
+
+$$ y = 12 \\qquad x = 18 $$
+
+**Svar:** 18`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `På en gård finns höns och kor, sammanlagt 20 djur. Djuren har tillsammans 56 ben. Hur många kor finns det?`,
+            answer: { value: 8, unit: 'kor' },
+            solution: `Låt antalet höns vara $h$ och antalet kor $k$:
+
+$$ \\begin{cases} h + k = 20 & (1) \\\\ 2h + 4k = 56 & (2) \\end{cases} $$
+
+Ur (1): $h = 20 - k$. Detta i (2):
+
+$$ 2(20 - k) + 4k = 56 $$
+
+$$ 40 + 2k = 56 $$
+
+$$ k = 8 $$
+
+**Svar:** 8 kor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $2x + y = 1$ och $x - 2y = 8$.`,
+            choices: [
+                `$x = -2$, $y = 3$`,
+                `$x = 3$, $y = -5$`,
+                `$x = 1$, $y = -1$`,
+                `$x = 2$, $y = -3$`,
+            ],
+            correct: 3,
+            solution: `Ur den första: $y = 1 - 2x$.
+
+$$ x - 2(1 - 2x) = 8 $$
+
+$$ x - 2 + 4x = 8 $$
+
+$$ 5x = 10 $$
+
+$$ x = 2 \\qquad y = 1 - 4 = -3 $$
+
+**Svar:** $x = 2$, $y = -3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kaffe och en bulle kostar 55 kr. Kaffet kostar 15 kr mer än bullen. Vad kostar bullen?`,
+            answer: { value: 20, unit: 'kr' },
+            solution: `$$ \\begin{cases} k + b = 55 \\\\ k = b + 15 \\end{cases} $$
+
+$$ (b + 15) + b = 55 $$
+
+$$ 2b = 40 $$
+
+$$ b = 20 $$
+
+**Svar:** 20 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $y = 3x - 4$ och $y = x + 6$. Ange $y$.`,
+            answer: { value: 11, unit: '' },
+            solution: `$$ 3x - 4 = x + 6 $$
+
+$$ 2x = 10 $$
+
+$$ x = 5 \\qquad y = 5 + 6 = 11 $$
+
+**Svar:** $y = 11$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $3x + 2y = 12$ och $x = 2y - 4$.`,
+            choices: [
+                `$x = 3$, $y = 2$`,
+                `$x = 2$, $y = 3$`,
+                `$x = 4$, $y = 0$`,
+                `$x = 0$, $y = 6$`,
+            ],
+            correct: 1,
+            solution: `$$ 3(2y - 4) + 2y = 12 $$
+
+$$ 6y - 12 + 2y = 12 $$
+
+$$ 8y = 24 $$
+
+$$ y = 3 \\qquad x = 2 \\cdot 3 - 4 = 2 $$
+
+**Svar:** $x = 2$, $y = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En biograf säljer biljetter för 120 kr och 90 kr. En kväll såldes 200 biljetter för totalt 21 300 kr. Hur många 120-kronorsbiljetter såldes?`,
+            answer: { value: 110, unit: 'biljetter' },
+            solution: `$$ \\begin{cases} x + y = 200 & (1) \\\\ 120x + 90y = 21\\,300 & (2) \\end{cases} $$
+
+Ur (1): $y = 200 - x$. Detta i (2):
+
+$$ 120x + 90(200 - x) = 21\\,300 $$
+
+$$ 120x + 18\\,000 - 90x = 21\\,300 $$
+
+$$ 30x = 3\\,300 $$
+
+$$ x = 110 $$
+
+**Svar:** 110 biljetter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En blandning ska bestå av 10 liter saft med 20 % socker. Man blandar en saft med 30 % socker och en med 10 % socker. Hur många liter av 30 %-saften behövs?`,
+            answer: { value: 5, unit: 'liter' },
+            solution: `Låt $a$ liter vara 30 %-saften och $b$ liter 10 %-saften. Sockret i blandningen är $0{,}20 \\cdot 10 = 2$ liter:
+
+$$ \\begin{cases} a + b = 10 & (1) \\\\ 0{,}30a + 0{,}10b = 2 & (2) \\end{cases} $$
+
+Ur (1): $b = 10 - a$. Detta i (2):
+
+$$ 0{,}30a + 0{,}10(10 - a) = 2 $$
+
+$$ 0{,}20a + 1 = 2 $$
+
+$$ a = 5 $$
+
+**Svar:** 5 liter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vad händer om man löser $y = 2x + 3$ och $4x - 2y = 1$ med substitution?`,
+            choices: [
+                `Man får $x = 1$`,
+                `Man får $0 = 0$, oändligt många lösningar`,
+                `Man får $-6 = 1$, så systemet saknar lösning`,
+                `Man får $y = 3$`,
+            ],
+            correct: 2,
+            solution: `$$ 4x - 2(2x + 3) = 1 $$
+
+$$ 4x - 4x - 6 = 1 $$
+
+$$ -6 = 1 $$
+
+Det stämmer aldrig. Linjerna är parallella.
+
+**Svar:** Man får $-6 = 1$, så systemet saknar lösning.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett rektangulärt staket har omkretsen 46 m. Längden är 5 m mer än dubbla bredden. Hur lång är rektangeln?`,
+            answer: { value: 17, unit: 'm' },
+            solution: `$$ \\begin{cases} 2l + 2b = 46 & (1) \\\\ l = 2b + 5 & (2) \\end{cases} $$
+
+Detta i (1):
+
+$$ 2(2b + 5) + 2b = 46 $$
+
+$$ 6b + 10 = 46 $$
+
+$$ b = 6 \\qquad l = 2 \\cdot 6 + 5 = 17 $$
+
+**Svar:** 17 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $\\dfrac{x}{2} + y = 7$ och $y = x - 2$. Ange $x$.`,
+            answer: { value: 6, unit: '' },
+            solution: `$$ \\dfrac{x}{2} + (x - 2) = 7 $$
+
+Vi multiplicerar båda led med 2:
+
+$$ x + 2x - 4 = 14 $$
+
+$$ 3x = 18 $$
+
+$$ x = 6 $$
+
+**Svar:** $x = 6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken variabel är smartast att lösa ut i systemet $4x + y = 10$ och $3x - 5y = 19$?`,
+            choices: [
+                `$y$ ur den första`,
+                `$x$ ur den första`,
+                `$x$ ur den andra`,
+                `$y$ ur den andra`,
+            ],
+            correct: 0,
+            solution: `$y$ har koefficienten 1 i den första ekvationen, så $y = 10 - 4x$ ger inga bråk.
+
+**Svar:** $y$ ur den första`,
+        },
+    ],
+    'ma2a-2.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x + y = 8$ och $x - y = 2$.`,
+            choices: [
+                `$x = 3$, $y = 5$`,
+                `$x = 6$, $y = 2$`,
+                `$x = 4$, $y = 4$`,
+                `$x = 5$, $y = 3$`,
+            ],
+            correct: 3,
+            solution: `Addera: $2x = 10$, så $x = 5$ och $y = 8 - 5 = 3$.
+
+**Svar:** $x = 5$, $y = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad får man om man adderar $2x + y = 9$ och $3x - y = 6$?`,
+            choices: [
+                `$5x + 2y = 15$`,
+                `$5x = 15$`,
+                `$x = 3$`,
+                `$5x = 3$`,
+            ],
+            correct: 1,
+            solution: `$y$ och $-y$ tar ut varandra: $5x = 15$.
+
+**Svar:** $5x = 15$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x + 2y = 11$ och $-x + y = 1$. Ange $y$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Addera: $3y = 12$, så $y = 4$.
+
+**Svar:** $y = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $3x + y = 11$ och $x - y = 1$.`,
+            choices: [
+                `$x = 2$, $y = 3$`,
+                `$x = 4$, $y = -1$`,
+                `$x = 3$, $y = 2$`,
+                `$x = 3$, $y = -2$`,
+            ],
+            correct: 2,
+            solution: `Addera: $4x = 12$, så $x = 3$. Insättning i den andra: $3 - y = 1$, alltså $y = 2$.
+
+**Svar:** $x = 3$, $y = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad blir $x - 2y = 3$ multiplicerad med 2?`,
+            choices: [
+                `$2x - 4y = 6$`,
+                `$2x - 2y = 6$`,
+                `$2x - 4y = 3$`,
+                `$x - 4y = 6$`,
+            ],
+            correct: 0,
+            solution: `Varje term, i båda led, multipliceras med 2.
+
+**Svar:** $2x - 4y = 6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Med vilket tal ska $x + 3y = 7$ multipliceras för att $x$ ska försvinna när den adderas till $2x - y = 0$?`,
+            choices: [
+                `2`,
+                `3`,
+                `$-3$`,
+                `$-2$`,
+            ],
+            correct: 3,
+            solution: `$-2x$ och $2x$ tar ut varandra, så den första ekvationen multipliceras med $-2$.
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x + y = 12$ och $x - y = 6$. Ange $x$.`,
+            answer: { value: 9, unit: '' },
+            solution: `Addera: $2x = 18$, så $x = 9$.
+
+**Svar:** $x = 9$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $2x + 3y = 8$ och $x - 3y = -5$.`,
+            choices: [
+                `$x = 2$, $y = 1$`,
+                `$x = 1$, $y = 2$`,
+                `$x = -1$, $y = 2$`,
+                `$x = 1$, $y = -2$`,
+            ],
+            correct: 1,
+            solution: `Addera: $3x = 3$, så $x = 1$. I den andra: $1 - 3y = -5$, $y = 2$.
+
+**Svar:** $x = 1$, $y = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $x + 2y = 7$ och $3x - y = 7$.`,
+            choices: [
+                `$x = 2$, $y = 3$`,
+                `$x = 1$, $y = 3$`,
+                `$x = 3$, $y = 2$`,
+                `$x = 3$, $y = -2$`,
+            ],
+            correct: 2,
+            solution: `Multiplicera den andra med 2: $6x - 2y = 14$. Addera med den första:
+
+$$ 7x = 21 $$
+
+$$ x = 3 $$
+
+$3 + 2y = 7$ ger $y = 2$.
+
+**Svar:** $x = 3$, $y = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $5x + 2y = 16$ och $3x - 4y = 7$. Ange $x$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Multiplicera den första med 2: $10x + 4y = 32$. Addera med den andra:
+
+$$ 13x = 39 $$
+
+$$ x = 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två äpplen och tre päron kostar 26 kr. Två äpplen och ett päron kostar 14 kr. Vad kostar ett päron?`,
+            answer: { value: 6, unit: 'kr' },
+            solution: `$$ \\begin{cases} 2a + 3p = 26 & (1) \\\\ 2a + p = 14 & (2) \\end{cases} $$
+
+Multiplicera (2) med $-1$ och addera:
+
+$$ 2p = 12 $$
+
+$$ p = 6 $$
+
+**Svar:** 6 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $4x + 3y = 10$ och $2x + 3y = 2$.`,
+            choices: [
+                `$x = 4$, $y = -2$`,
+                `$x = 2$, $y = -1$`,
+                `$x = -4$, $y = 2$`,
+                `$x = 4$, $y = 2$`,
+            ],
+            correct: 0,
+            solution: `Multiplicera den andra med $-1$ och addera:
+
+$$ 2x = 8 $$
+
+$$ x = 4 $$
+
+$2 \\cdot 4 + 3y = 2$ ger $3y = -6$, $y = -2$.
+
+**Svar:** $x = 4$, $y = -2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken metod är enklast för systemet $y = 5x - 2$ och $3x + y = 14$?`,
+            choices: [
+                `Additionsmetoden`,
+                `Grafisk lösning`,
+                `Ingen metod fungerar`,
+                `Substitutionsmetoden, eftersom $y$ står ensamt`,
+            ],
+            correct: 3,
+            solution: `$y$ står redan ensamt i den första ekvationen, så det går att sätta in direkt.
+
+**Svar:** Substitutionsmetoden, eftersom $y$ står ensamt.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Summan av två tal är 25 och skillnaden är 7. Vilket är det minsta talet?`,
+            answer: { value: 9, unit: '' },
+            solution: `$$ \\begin{cases} x + y = 25 \\\\ x - y = 7 \\end{cases} $$
+
+Addera: $2x = 32$, $x = 16$. Då är $y = 9$.
+
+**Svar:** 9`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $3x + 4y = 18$ och $2x + 3y = 13$.`,
+            choices: [
+                `$x = 3$, $y = 2$`,
+                `$x = 2$, $y = 3$`,
+                `$x = 6$, $y = 0$`,
+                `$x = -2$, $y = 6$`,
+            ],
+            correct: 1,
+            solution: `Multiplicera den första med 2 och den andra med $-3$:
+
+$$ 6x + 8y = 36 $$
+
+$$ -6x - 9y = -39 $$
+
+Addera: $-y = -3$, så $y = 3$. Då $3x + 12 = 18$, $x = 2$.
+
+**Svar:** $x = 2$, $y = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett café säljer kaffe och te. En dag såldes 3 kaffe och 2 te för 140 kr, och en annan dag 5 kaffe och 3 te för 225 kr. Vad kostar en kopp te?`,
+            answer: { value: 25, unit: 'kr' },
+            solution: `$$ \\begin{cases} 3k + 2t = 140 & (1) \\\\ 5k + 3t = 225 & (2) \\end{cases} $$
+
+Multiplicera (1) med 5 och (2) med $-3$:
+
+$$ 15k + 10t = 700 $$
+
+$$ -15k - 9t = -675 $$
+
+Addera: $t = 25$.
+
+**Svar:** 25 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vad händer när man adderar $2x + y = 5$ multiplicerad med $-2$ och $4x + 2y = 10$?`,
+            choices: [
+                `Man får $0 = 20$, ingen lösning`,
+                `Man får $x = 0$`,
+                `Man får $0 = 0$, oändligt många lösningar`,
+                `Man får $y = 5$`,
+            ],
+            correct: 2,
+            solution: `$$ -4x - 2y = -10 $$
+
+Adderat till $4x + 2y = 10$ blir det $0 = 0$. Det är samma linje.
+
+**Svar:** Man får $0 = 0$, oändligt många lösningar.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös systemet $0{,}5x + 0{,}2y = 3$ och $x - y = -1$. Ange $y$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Multiplicera den första med 10: $5x + 2y = 30$. Multiplicera den andra med 2: $2x - 2y = -2$. Addera:
+
+$$ 7x = 28 $$
+
+$$ x = 4 $$
+
+$4 - y = -1$ ger $y = 5$.
+
+**Svar:** $y = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En båt åker 24 km medströms på 2 timmar och samma sträcka motströms på 3 timmar. Hur fort strömmar vattnet, i km/h?`,
+            answer: { value: 2, unit: 'km/h' },
+            solution: `Låt båtens fart i stilla vatten vara $b$ och strömmens $s$:
+
+$$ \\begin{cases} b + s = 12 & (1) \\\\ b - s = 8 & (2) \\end{cases} $$
+
+Multiplicera (2) med $-1$ och addera: $2s = 4$, $s = 2$.
+
+**Svar:** 2 km/h`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `För vilket $a$ saknar systemet $x + 2y = 3$ och $2x + ay = 1$ lösning?`,
+            choices: [
+                `$a = 4$`,
+                `$a = 2$`,
+                `$a = -4$`,
+                `$a = 6$`,
+            ],
+            correct: 0,
+            solution: `Multiplicera den första med $-2$: $-2x - 4y = -6$. Addera: $(a - 4)y = -5$. Om $a = 4$ blir det $0 = -5$, som aldrig stämmer.
+
+**Svar:** $a = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En vägg målas av två personer. Om Ali målar 3 timmar och Bea 2 timmar hinner de 26 m². Om Ali målar 1 timme och Bea 4 timmar hinner de 22 m². Hur många m² hinner Ali per timme?`,
+            answer: { value: 6, unit: 'm²' },
+            solution: `$$ \\begin{cases} 3a + 2b = 26 & (1) \\\\ a + 4b = 22 & (2) \\end{cases} $$
+
+Multiplicera (1) med $-2$ och addera till (2):
+
+$$ -5a = -30 $$
+
+$$ a = 6 $$
+
+**Svar:** 6 m²`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

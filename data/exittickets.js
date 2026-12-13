@@ -30015,6 +30015,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-2.4': [
+  {
+    question: 'Vad är lösningen till ett ekvationssystem grafiskt?',
+    choices: [
+      'Där en linje skär $y$-axeln',
+      'Där en linje skär $x$-axeln',
+      'Linjernas lutning',
+      'Linjernas skärningspunkt',
+    ],
+    correct: 3,
+    why: [
+      'Den punkten ligger bara på en av linjerna.',
+      'Den punkten ligger bara på en av linjerna.',
+      'Lutningen är $k$, inte en lösning.',
+      'Skärningspunkten ligger på båda linjerna.',
+    ],
+  },
+  {
+    question: 'Är $(2, 5)$ en lösning till $y = 3x - 1$ och $y = x + 3$?',
+    choices: [
+      'Nej, bara till den första',
+      'Ja',
+      'Nej, bara till den andra',
+      'Nej',
+    ],
+    correct: 1,
+    why: [
+      'Den stämmer i båda.',
+      '$3 \\cdot 2 - 1 = 5$ och $2 + 3 = 5$.',
+      'Den stämmer i båda.',
+      'Sätt in i båda: båda ger 5.',
+    ],
+  },
+  {
+    question: 'Hur många lösningar har $y = 2x + 5$ och $y = 2x - 1$?',
+    choices: [
+      'En',
+      'Två',
+      'Ingen',
+      'Oändligt många',
+    ],
+    correct: 2,
+    why: [
+      'Samma $k$ betyder att linjerna inte skär varandra.',
+      'Två räta linjer skär varandra högst en gång.',
+      'Parallella linjer skär aldrig varandra.',
+      'Då skulle också $m$ vara lika.',
+    ],
+  },
+  {
+    question: 'Vilket GeoGebra-kommando ger skärningspunkten mellan $f$ och $g$?',
+    choices: [
+      'Skärning(f, g)',
+      'Lös(f)',
+      'Extrempunkt(f)',
+      'Nollställe(g)',
+    ],
+    correct: 0,
+    why: [
+      'Skärning ger punkten där graferna möts.',
+      'Lös löser en enda ekvation.',
+      'Extrempunkt ger högsta eller lägsta punkten.',
+      'Nollställe ger var en graf skär $x$-axeln.',
+    ],
+  },
+],
+'ma2a-2.5': [
+  {
+    question: 'Vad blir $x + y = 8$ när man sätter in $y = 3x$?',
+    choices: [
+      '$3x + y = 8$',
+      '$x + 3 = 8$',
+      '$4 + x = 8$',
+      '$x + 3x = 8$',
+    ],
+    correct: 3,
+    why: [
+      'Det är $y$ som ska bytas ut, inte $x$.',
+      '$y$ är $3x$, inte 3.',
+      'Slå ihop först: $x + 3x = 4x$.',
+      '$y$ byts mot $3x$.',
+    ],
+  },
+  {
+    question: 'Lös $y = x + 1$ och $x + y = 7$.',
+    choices: [
+      '$x = 4$, $y = 3$',
+      '$x = 3$, $y = 4$',
+      '$x = 3$, $y = 3$',
+      '$x = 6$, $y = 7$',
+    ],
+    correct: 1,
+    why: [
+      'Då är $y = 3$, inte $x + 1$.',
+      '$x + x + 1 = 7$ ger $x = 3$.',
+      '$y = 3 + 1 = 4$.',
+      'Kontrollera: $6 + 7 \\neq 7$.',
+    ],
+  },
+  {
+    question: 'Vad blir $2x - (5 - x)$?',
+    choices: [
+      '$x - 5$',
+      '$3x + 5$',
+      '$3x - 5$',
+      '$x + 5$',
+    ],
+    correct: 2,
+    why: [
+      'Tecknet framför $x$ byts till plus.',
+      'Femman får minustecken.',
+      'Minus framför parentesen byter båda tecknen: $2x - 5 + x$.',
+      'Båda tecknen ska bytas.',
+    ],
+  },
+  {
+    question: 'Ur $x + y = 12$ löser man ut $y$. Vad får man?',
+    choices: [
+      '$y = 12 - x$',
+      '$y = x - 12$',
+      '$y = 12 + x$',
+      '$y = 12x$',
+    ],
+    correct: 0,
+    why: [
+      'Subtrahera $x$ i båda led.',
+      'Tecknen blev omvända.',
+      'Man subtraherar $x$, inte adderar.',
+      'Det är en summa, inte en produkt.',
+    ],
+  },
+],
+'ma2a-2.6': [
+  {
+    question: 'Vad får man när man adderar $x + y = 9$ och $x - y = 3$?',
+    choices: [
+      '$2y = 6$',
+      '$x = 12$',
+      '$2x + 2y = 12$',
+      '$2x = 12$',
+    ],
+    correct: 3,
+    why: [
+      'Det är $y$ som försvinner, inte $x$.',
+      'Det blir två $x$.',
+      '$y - y = 0$.',
+      '$y$ och $-y$ tar ut varandra.',
+    ],
+  },
+  {
+    question: 'Med vad ska $2x - y = 4$ multipliceras för att $y$ ska försvinna mot $x + 3y = 9$?',
+    choices: [
+      '$-3$',
+      '3',
+      '2',
+      '$-1$',
+    ],
+    correct: 1,
+    why: [
+      'Då blir det $3y + 3y$.',
+      '$-3y$ och $3y$ tar ut varandra.',
+      'Då blir det $-2y$.',
+      'Då blir det $y + 3y$.',
+    ],
+  },
+  {
+    question: 'Lös $x + y = 6$ och $x - y = 2$.',
+    choices: [
+      '$x = 2$, $y = 4$',
+      '$x = 3$, $y = 3$',
+      '$x = 4$, $y = 2$',
+      '$x = 8$, $y = 2$',
+    ],
+    correct: 2,
+    why: [
+      'Kontroll: $2 - 4 \\neq 2$.',
+      'Kontroll: $3 - 3 \\neq 2$.',
+      '$2x = 8$ ger $x = 4$.',
+      '$2x = 8$, inte $x = 8$.',
+    ],
+  },
+  {
+    question: 'Vad är viktigt när man multiplicerar en ekvation?',
+    choices: [
+      'Alla termer i båda led multipliceras',
+      'Bara vänsterledet multipliceras',
+      'Bara $x$-termen multipliceras',
+      'Högerledet blir alltid 0',
+    ],
+    correct: 0,
+    why: [
+      'Annars är ekvationen inte längre sann.',
+      'Båda led måste ändras lika.',
+      'Varje term ska multipliceras.',
+      'Högerledet ändras på samma sätt som vänsterledet.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

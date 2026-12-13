@@ -235,6 +235,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 3 | Klar | 2026-12-13 | 1.5 x² = a (13 programvarianter), 1.6 nollproduktmetoden, 1.7 pq-formeln |
 | 4 | Klar | 2026-12-13 | 1.8 problemlösning (13 programvarianter), 1.9 mönster och generella resonemang, 1.S. Kapitel 1 klart |
 | 5 | Klar | 2026-12-13 | 2.1 linjära samband (13 programvarianter), 2.2 räta linjens ekvation med ::: graf, 2.3 linjen ur två punkter (13 programvarianter) och anpassad linje |
+| 6 | Klar | 2026-12-13 | 2.4 grafisk lösning (exempel 3 och två övningar i 13 programvarianter), 2.5 substitutionsmetoden, 2.6 additionsmetoden (rent algebraiska, inga varianter) |
 
 ## 7. Så blev tekniken (etapp 1)
 

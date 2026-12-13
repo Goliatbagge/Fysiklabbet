@@ -30213,6 +30213,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-2.7': [
+  {
+    question: 'Pennor kostar 4 kr och block 10 kr. Någon köper 8 saker för 50 kr. Vilken ekvation beskriver priset?',
+    choices: [
+      '$x + y = 50$',
+      '$4x + 10y = 8$',
+      '$14(x + y) = 50$',
+      '$4x + 10y = 50$',
+    ],
+    correct: 3,
+    why: [
+      'Det beskriver antalet, och det är 8.',
+      '8 är antalet, inte priset.',
+      'Sorterna har olika pris.',
+      'Pris gånger antal för varje sort, tillsammans 50 kr.',
+    ],
+  },
+  {
+    question: 'En resa på 10 km kostar 250 kr och en på 20 km 400 kr. Vad kostar en kilometer?',
+    choices: [
+      '15 kr',
+      '25 kr',
+      '20 kr',
+      '150 kr',
+    ],
+    correct: 0,
+    why: [
+      '10 km till kostar 150 kr, alltså 15 kr per km.',
+      '250 kr delat med 10 tar med den fasta avgiften.',
+      '400 kr delat med 20 tar med den fasta avgiften.',
+      '150 kr är skillnaden för 10 km.',
+    ],
+  },
+  {
+    question: 'Ett system ger $x = -3$ för antalet sålda varor. Vad betyder det?',
+    choices: [
+      'Tre varor lämnades tillbaka',
+      'Svaret är 3 varor',
+      'Något är fel, ett antal kan inte vara negativt',
+      'Systemet saknar lösning',
+    ],
+    correct: 2,
+    why: [
+      'Texten säger inget om returer.',
+      'Man får inte ta bort minustecknet.',
+      'Lösningen är inte rimlig, så uppställningen bör kontrolleras.',
+      'Systemet har en lösning, men den passar inte texten.',
+    ],
+  },
+  {
+    question: 'Vad är första steget i en textuppgift med två obekanta?',
+    choices: [
+      'Rita en graf',
+      'Bestämma vad $x$ och $y$ står för',
+      'Gissa svaret',
+      'Addera ekvationerna',
+    ],
+    correct: 1,
+    why: [
+      'Det kan komma senare, men först behövs variablerna.',
+      'Utan det går ekvationerna inte att tolka.',
+      'Pröva gärna, men ställ först upp.',
+      'Ekvationerna finns inte än.',
+    ],
+  },
+],
+'ma2a-2.8': [
+  {
+    question: 'Vilken formel ger den totala kostnaden?',
+    choices: [
+      '$K = p \\cdot x$',
+      '$K = I - V$',
+      '$K = F + r \\cdot x$',
+      '$K = F \\cdot r$',
+    ],
+    correct: 2,
+    why: [
+      'Det är intäkten.',
+      'Det stämmer, men det är inte så man räknar ut den ur fast och rörlig kostnad.',
+      'Fast del plus rörlig del.',
+      'Den fasta och rörliga kostnaden ska adderas.',
+    ],
+  },
+  {
+    question: '$K = 4\\,000 + 20x$ och $I = 60x$. Var ligger nollpunkten?',
+    choices: [
+      '$x = 200$',
+      '$x = 100$',
+      '$x = 50$',
+      '$x = 4\\,000$',
+    ],
+    correct: 1,
+    why: [
+      '$4\\,000 / 20 = 200$ glömmer intäkten.',
+      '$60x = 4\\,000 + 20x$ ger $40x = 4\\,000$.',
+      'Kontrollera: $60 \\cdot 50 = 3\\,000$ och $K = 5\\,000$.',
+      'Det är den fasta kostnaden.',
+    ],
+  },
+  {
+    question: 'Intäkten är 18 000 kr och kostnaden 21 000 kr. Vad gäller?',
+    choices: [
+      'Vinst på 3 000 kr',
+      'Vinst på 39 000 kr',
+      'Nollpunkten är nådd',
+      'Förlust på 3 000 kr',
+    ],
+    correct: 3,
+    why: [
+      'Kostnaden är större än intäkten.',
+      'Vinst är intäkt minus kostnad.',
+      'Då skulle intäkt och kostnad vara lika.',
+      'Vinsten är $18\\,000 - 21\\,000 = -3\\,000$.',
+    ],
+  },
+  {
+    question: 'Var skär kostnadslinjen $K$ $y$-axeln?',
+    choices: [
+      'I den fasta kostnaden',
+      'I nollpunkten',
+      'I priset',
+      'I origo',
+    ],
+    correct: 0,
+    why: [
+      'När $x = 0$ är bara den fasta kostnaden kvar.',
+      'Nollpunkten är där $K$ och $I$ skär varandra.',
+      'Priset är intäktslinjens lutning.',
+      'Det gör intäktslinjen.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

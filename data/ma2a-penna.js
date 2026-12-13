@@ -191,6 +191,42 @@
     vard: { ka: '15', ma: '100', kb: '20', mb: '40', xs: '12', ys: '280', kax: '180', kbx: '240', psv: 'Svar: Vid 12 km' }
   };
   /* ===== slut ma2a-2.4 ===== */
+  /* ===== ma2a-2.7 ===== */
+  /* Exempel 1: två sorter, antal och värde. */
+  var TVASORTER = {
+    standard: { N: '40', T: '7 600', px: '250', py: '150', dd: '100', pyN: '6 000', rest: '1 600', xs: '16', ys: '24', xn: 'vuxenbiljetter', yn: 'ungdomsbiljetter' },
+    barn: { N: '25', T: '2 440', px: '120', py: '80', dd: '40', pyN: '2 000', rest: '440', xs: '11', ys: '14', xn: 'pussel', yn: 'bilderböcker' },
+    bygg: { N: '50', T: '2 250', px: '60', py: '35', dd: '25', pyN: '1 750', rest: '500', xs: '20', ys: '30', xn: 'plankor', yn: 'reglar' },
+    el: { N: '30', T: '4 300', px: '250', py: '90', dd: '160', pyN: '2 700', rest: '1 600', xs: '10', ys: '20', xn: 'dimrar', yn: 'LED-lampor' },
+    fordon: { N: '32', T: '4 200', px: '150', py: '100', dd: '50', pyN: '3 200', rest: '1 000', xs: '20', ys: '12', xn: 'oljefilter', yn: 'luftfilter' },
+    frisor: { N: '36', T: '12 200', px: '450', py: '200', dd: '250', pyN: '7 200', rest: '5 000', xs: '20', ys: '16', xn: 'klippningar', yn: 'skäggtrimningar' },
+    handel: { N: '45', T: '9 450', px: '300', py: '150', dd: '150', pyN: '6 750', rest: '2 700', xs: '18', ys: '27', xn: 'tröjor', yn: 't-shirts' },
+    hotell: { N: '40', T: '10 700', px: '350', py: '200', dd: '150', pyN: '8 000', rest: '2 700', xs: '18', ys: '22', xn: 'båtturer', yn: 'stadsvandringar' },
+    industri: { N: '60', T: '180', px: '4', py: '2', dd: '2', pyN: '120', rest: '60', xs: '30', ys: '30', xn: 'stora lådor', yn: 'små lådor' },
+    natur: { N: '40', T: '8 940', px: '350', py: '120', dd: '230', pyN: '4 800', rest: '4 140', xs: '18', ys: '22', xn: 'äppelträd', yn: 'bärbuskar' },
+    restaurang: { N: '80', T: '7 800', px: '115', py: '65', dd: '50', pyN: '5 200', rest: '2 600', xs: '52', ys: '28', xn: 'luncher', yn: 'barnportioner' },
+    vvs: { N: '30', T: '12 900', px: '1 200', py: '150', dd: '1 050', pyN: '4 500', rest: '8 400', xs: '8', ys: '22', xn: 'blandare', yn: 'packningssatser' },
+    vard: { N: '40', T: '2 600', px: '80', py: '50', dd: '30', pyN: '2 000', rest: '600', xs: '20', ys: '20', xn: 'kartonger handskar', yn: 'kartonger munskydd' }
+  };
+  /* ===== slut ma2a-2.7 ===== */
+  /* ===== ma2a-2.8 ===== */
+  /* Exempel 1: kostnad, intäkt, nollpunkt och vinst. */
+  var NOLLPUNKT = {
+    standard: { F: '2 400', r: '30', p: '90', X: '60', dd: '60', x0: '40', pX: '5 400', rX: '1 800', K: '4 200', V: '1 200', enh: 'skal' },
+    barn: { F: '3 000', r: '15', p: '40', X: '150', dd: '25', x0: '120', pX: '6 000', rX: '2 250', K: '5 250', V: '750', enh: 'barn' },
+    bygg: { F: '6 000', r: '80', p: '230', X: '55', dd: '150', x0: '40', pX: '12 650', rX: '4 400', K: '10 400', V: '2 250', enh: 'holkar' },
+    el: { F: '12 000', r: '300', p: '900', X: '30', dd: '600', x0: '20', pX: '27 000', rX: '9 000', K: '21 000', V: '6 000', enh: 'jobb' },
+    fordon: { F: '18 000', r: '25', p: '175', X: '150', dd: '150', x0: '120', pX: '26 250', rX: '3 750', K: '21 750', V: '4 500', enh: 'tvättar' },
+    frisor: { F: '36 000', r: '50', p: '450', X: '110', dd: '400', x0: '90', pX: '49 500', rX: '5 500', K: '41 500', V: '8 000', enh: 'kunder' },
+    handel: { F: '24 000', r: '20', p: '50', X: '1 000', dd: '30', x0: '800', pX: '50 000', rX: '20 000', K: '44 000', V: '6 000', enh: 'glassar' },
+    hotell: { F: '45 000', r: '150', p: '450', X: '200', dd: '300', x0: '150', pX: '90 000', rX: '30 000', K: '75 000', V: '15 000', enh: 'gästnätter' },
+    industri: { F: '120 000', r: '40', p: '100', X: '2 500', dd: '60', x0: '2 000', pX: '250 000', rX: '100 000', K: '220 000', V: '30 000', enh: 'detaljer' },
+    natur: { F: '3 000', r: '15', p: '45', X: '140', dd: '30', x0: '100', pX: '6 300', rX: '2 100', K: '5 100', V: '1 200', enh: 'kartonger' },
+    restaurang: { F: '60 000', r: '40', p: '115', X: '1 000', dd: '75', x0: '800', pX: '115 000', rX: '40 000', K: '100 000', V: '15 000', enh: 'luncher' },
+    vvs: { F: '30 000', r: '600', p: '1 600', X: '40', dd: '1 000', x0: '30', pX: '64 000', rX: '24 000', K: '54 000', V: '10 000', enh: 'jobb' },
+    vard: { F: '15 000', r: '40', p: '340', X: '70', dd: '300', x0: '50', pX: '23 800', rX: '2 800', K: '17 800', V: '6 000', enh: 'behandlingar' }
+  };
+  /* ===== slut ma2a-2.8 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -1500,24 +1536,30 @@
   var K2_NR = 470;
   function k2system(T, F, x, y, e1, e2, n1, n2) {
     var xx = k2klammer(T, F, x, y - 1.0 * F, y + 3.1 * F);
+    /* numren rakt under varandra, till höger om den längsta ekvationen */
+    var xn = Math.max(K2_NR, xx + Math.max(T.adv(e1), T.adv(e2)) + 1.2 * F);
     var x1 = T.str(e1, xx, y);
-    T.str(n1 || '(1)', K2_NR, y);
+    T.str(n1 || '(1)', xn, y);
     T.pause(240);
     var x2 = T.str(e2, xx, y + 2.4 * F);
-    T.str(n2 || '(2)', K2_NR, y + 2.4 * F);
+    T.str(n2 || '(2)', xn, y + 2.4 * F);
     T.stepEnd();
-    return { y1: y, y2: y + 2.4 * F, xe: Math.max(x1, x2), xs: xx };
+    return { y1: y, y2: y + 2.4 * F, xe: Math.max(x1, x2), xs: xx, xn: xn };
   }
   /* Additionsmetoden: vänsterleden adderas och högerleden adderas, på
    * EN rad: (x+y)+(x-y)=10+4. Plustecknen som adderar ekvationerna står i
    * blått. Sedan summan på nästa rad. r1, r2, res = [vänster, höger]. */
   function k2addera(T, F, x0, y, r1, r2, res) {
     var par = function (v) { return v.charAt(0) === '-' ? '(' + v + ')' : v; };
-    var x = T.str('(' + r1[0] + ')', x0, y);
-    x = T.str('+', x, y, V.BLUE);
-    x = T.str('(' + r2[0] + ')=' + r1[1], x, y);
-    x = T.str('+', x, y, V.BLUE);
-    T.str(par(r2[1]), x, y);
+    /* EN EKVATION SKRIVS PÅ EN RAD: ryms raden inte före pilzonen skrivs
+     * den lite mindre, aldrig uppdelad. */
+    var w = T.adv('(' + r1[0] + ')+(' + r2[0] + ')=' + r1[1] + '+' + par(r2[1]));
+    var sc = Math.min(1, (V.PAPER_W - 46 - x0) / w);
+    var x = T.str('(' + r1[0] + ')', x0, y, null, sc);
+    x = T.str('+', x, y, V.BLUE, sc);
+    x = T.str('(' + r2[0] + ')=' + r1[1], x, y, null, sc);
+    x = T.str('+', x, y, V.BLUE, sc);
+    T.str(par(r2[1]), x, y, null, sc);
     T.stepEnd();
     y += 2.6 * F;
     T.str(res[0] + '=' + res[1], x0, y);
@@ -1671,7 +1713,7 @@
     T.stepEnd();
     y = ekvOp(y, '-x', xw, 'x+y=7');
     T.str('y=7-x', padL, y);
-    T.str('(3)', K2_NR, y);
+    T.str('(3)', S.xn, y);
     T.stepEnd();
     y += 3.6 * F;
     k2rubrik(T, F, 'Detta i ekvation (2) ger', padL, y);
@@ -1788,7 +1830,7 @@
     }, { dy: 3.0 });
     if (vagg) y = S.y2 + 3.0 * F;
     T.str('12x-3y=15', padL, y);
-    T.str('(3)', K2_NR, y);
+    T.str('(3)', S.xn, y);
     T.stepEnd();
     y += 3.6 * F;
     k2rubrik(T, F, 'Adderar (1) och (3)', padL, y);
@@ -1829,7 +1871,7 @@
     }, { dy: 2.4 + 3.0 });
     if (vagg) y = S.y2 + 3.0 * F;
     T.str('9x+6y=48', padL, y);
-    T.str('(3)', K2_NR, y);
+    T.str('(3)', S.xn, y);
     T.stepEnd();
     var yR = y;
     y = ekvOp(S.y2, '·(-2)', xw, function (yb) {
@@ -1840,7 +1882,7 @@
     }, { dy: (yR - S.y2) / F + 2.4 });
     if (vagg) y = yR + 2.4 * F;
     T.str('-4x-6y=-28', padL, y);
-    T.str('(4)', K2_NR, y);
+    T.str('(4)', S.xn, y);
     T.stepEnd();
     y += 3.6 * F;
     k2rubrik(T, F, 'Adderar (3) och (4)', padL, y);
@@ -1867,6 +1909,258 @@
     T.stepEnd();
     y += 2.8 * F;
     svar(T, 'Svar: x=4 och y=2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= Kapitel 2: tillämpningar av ekvationssystem ================= */
+
+  /* ----- ma2a-2.7 Exempel 1: två sorter, antal och värde (13 varianter).
+   * Substitution: y löses ut ur (1) och sätts in i (2). */
+  window.HANDSKRIFT.registrera('ma2a-tvasorter', function (cfg, F) {
+    var d = variant(TVASORTER, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T);
+    var rad2 = d.px + 'x+' + d.py + '(' + d.N + '-x)=' + d.T;
+    var rad3 = d.px + 'x+' + d.pyN + '-' + d.py + 'x=' + d.T;
+    /* väggen räknas ur raderna som får en vägg, inte ur de längre
+     * insättningsraderna (VÄGGEN HAMNAR ALDRIG PÅ BLÄCK) */
+    var xw = padL + Math.max(T.adv('x+y=' + d.N), T.adv(d.dd + 'x+' + d.pyN + '=' + d.T)) + 0.9 * F;
+    tanke(20, [[['Två villkor i texten: antalet']], [['och det sammanlagda värdet.']], [['Det ger två ekvationer.']]], 0);
+    y = 238;
+    T.str('x: antal ' + d.xn, padL, y, null, 0.62);
+    T.str('y: antal ' + d.yn, padL, y + 1.2 * F, null, 0.62);
+    T.stepEnd();
+    var S = k2system(T, F, padL, y + 3.6 * F, 'x+y=' + d.N, d.px + 'x+' + d.py + 'y=' + d.T);
+    y = S.y2 + 3.6 * F;
+    k2rubrik(T, F, 'Löser ut y ur ekvation (1)', padL, y);
+    T.str('x+y=' + d.N, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-x', xw, 'x+y=' + d.N);
+    T.str('y=' + d.N + '-x', padL, y);
+    T.str('(3)', S.xn, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    T.str('Detta i ekvation (2) ger', padL, y - 2.8 * F, null, 0.62);
+    xx = T.str(d.px + 'x+', padL, y);
+    var P = parentes(T, d.py, d.N, '-', 'x', xx, y);
+    T.str('=' + d.T, P.x, y);
+    T.stepEnd();
+    var yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = T.str(d.px + 'x', padL, y);
+    xx = multIn(xx, y, yArc, [
+      { fran: P.f, till: P.a, skriv: '+' + d.pyN, hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '-' + d.py + 'x', hojd: 42, dx: 4 }
+    ]);
+    T.str('=' + d.T, xx, y);
+    T.stepEnd();
+    tanke(y, [[[d.px + 'x minus ' + d.py + 'x blir ' + d.dd + 'x.']]]);
+    y += 2.6 * F;
+    T.str(d.dd + 'x+' + d.pyN + '=' + d.T, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-' + d.pyN, xw, d.dd + 'x+' + d.pyN + '=' + d.T);
+    T.str(d.dd + 'x=' + d.rest, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/' + d.dd, xw, d.dd + 'x=' + d.rest);
+    T.str('x=' + d.xs, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Detta i ekvation (3) ger', padL, y);
+    T.str('y=' + d.N + '-' + d.xs + '=' + d.ys, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k2svarRader(T, ['Svar: ' + d.xs + ' ' + d.xn, 'och ' + d.ys + ' ' + d.yn], padL, y, F);
+    y += 2.0 * F;
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.7 Exempel 2: fast avgift och pris per km (addition). */
+  window.HANDSKRIFT.registrera('ma2a-taxisys', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('m+25k=590') + 1.6 * F;
+    tanke(20, [[['m = fast avgift, k = pris per km.']], [['Resan kostar m+k·antal km.']]], 0);
+    var S = k2system(T, F, padL, 240, 'm+10k=290', 'm+25k=590');
+    tanke(S.y2, [[['Gånger -1 gör m till -m, så att']], [['m försvinner när jag adderar.']]]);
+    y = ekvOp(S.y1, '·(-1)', xw, function (yb) {
+      var x = T.str('-1·', padL, yb, V.BLUE);
+      x = T.str('(m+10k)=', x, yb);
+      x = T.str('-1·', x, yb, V.BLUE);
+      T.str('290', x, yb);
+    }, { dy: 2.4 + 3.0 });
+    if (vagg) y = S.y2 + 3.0 * F;
+    T.str('-m-10k=-290', padL, y);
+    T.str('(3)', S.xn, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Adderar (2) och (3)', padL, y);
+    y = k2addera(T, F, padL, y, ['m+25k', '590'], ['-m-10k', '-290'], ['15k', '300']);
+    y = ekvOp(y, '/15', xw, '15k=300');
+    T.str('k=20', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Detta i ekvation (1) ger', padL, y);
+    T.str('m+10·20=290', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('m+200=290', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-200', xw, 'm+200=290');
+    T.str('m=90', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    k2svarRader(T, ['Svar: Den fasta avgiften är 90 kr', 'och en kilometer kostar 20 kr.'], padL, y, F);
+    y += 2.0 * F;
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.7 Exempel 3: hagen, omkrets och längd, sedan arean. */
+  window.HANDSKRIFT.registrera('ma2a-hage', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T);
+    var xw = padL + T.adv('2(b+20)+2b=140') + 0.9 * F;
+    tanke(20, [[['l = längden, b = bredden.']], [['Omkretsen och skillnaden']], [['ger två ekvationer.']]], 0);
+    var S = k2system(T, F, padL, 240, '2l+2b=140', 'l=b+20');
+    y = S.y2 + 4.6 * F;
+    T.str('Detta i ekvation (1) ger', padL, y - 2.8 * F, null, 0.62);
+    var P = parentes(T, '2', 'b', '+', '20', padL, y);
+    T.str('+2b=140', P.x, y);
+    T.stepEnd();
+    var yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = multIn(padL, y, yArc, [
+      { fran: P.f, till: P.a, skriv: '2b', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '+40', hojd: 42, dx: 4 }
+    ]);
+    T.str('+2b=140', xx, y);
+    T.stepEnd();
+    tanke(y, [[['2b och 2b blir 4b.']]]);
+    y += 2.6 * F;
+    T.str('4b+40=140', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-40', xw, '4b+40=140');
+    T.str('4b=100', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/4', xw, '4b=100');
+    T.str('b=25', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Detta i ekvation (2) ger', padL, y);
+    T.str('l=25+20=45', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Frågan gäller arean:']], [['längden gånger bredden.']]]);
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Arean', padL, y);
+    T.str('A=45·25=1 125', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Arean är 1 125 m^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.8 Exempel 1: kostnad, intäkt, nollpunkt och vinst
+   * (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-nollpunkt', function (cfg, F) {
+    var d = variant(NOLLPUNKT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var ekvB = d.p + 'x=' + d.F + '+' + d.r + 'x';
+    var xw = padL + T.adv(ekvB) + 0.9 * F;
+    tanke(20, [[['Kostnad: fast del plus rörlig del.']], [['Intäkt: priset gånger antalet.']]], 0);
+    y = 238;
+    k2rubrik(T, F, 'a) Kostnad och intäkt', padL, y);
+    k2svarRader(T, ['Svar: K=' + d.F + '+' + d.r + 'x', 'och I=' + d.p + 'x'], padL, y, F);
+    y += 2.0 * F + 4.4 * F;
+    T.str('b) Jämnt upp när intäkten är lika med kostnaden', padL, y - 1.5 * F, null, 0.62);
+    T.str(ekvB, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-' + d.r + 'x', xw, ekvB);
+    T.str(d.dd + 'x=' + d.F, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/' + d.dd, xw, d.dd + 'x=' + d.F);
+    T.str('x=' + d.x0, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Vid ' + d.x0 + ' ' + d.enh, padL, y);
+    tanke(y, [[['Först intäkten och kostnaden.']], [['Vinst är intäkt minus kostnad.']]]);
+    y += 4.4 * F;
+    T.str('c) Intäkt och kostnad när x=' + d.X, padL, y - 1.5 * F, null, 0.62);
+    T.str('I=' + d.p + '·' + d.X + '=' + d.pX, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('K=' + d.F + '+' + d.r + '·' + d.X, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.F + '+' + d.rX + '=' + d.K, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Vinsten', padL, y);
+    T.str('V=' + d.pX + '-' + d.K + '=' + d.V, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Vinsten blir ' + d.V + ' kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-2.8 Exempel 2: läs av i grafen. Grafen står i uppgiften
+   * och ritas inte av (rita bara av det som behövs). */
+  window.HANDSKRIFT.registrera('ma2a-ftggraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Nollpunkten är där linjerna']], [['för I och K skär varandra.']]], 0);
+    T.str('a) Linjerna skär varandra vid', padL, y - 1.5 * F, null, 0.62);
+    T.str('x=30', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 30 varor', padL, y);
+    tanke(y, [[['Vid x=40 läser jag av båda']], [['linjerna och tar skillnaden.']]]);
+    y += 4.4 * F;
+    T.str('b) Avläst vid x=40', padL, y - 1.5 * F, null, 0.62);
+    T.str('I=2 400 och K=2 000', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('V=2 400-2 000=400', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 400 kr', padL, y);
+    tanke(y, [[['Den fasta kostnaden finns även']], [['när inget säljs, alltså vid x=0.']]]);
+    y += 4.4 * F;
+    T.str('c) K-linjen skär y-axeln i', padL, y - 1.5 * F, null, 0.62);
+    T.str('K=1 200', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 1 200 kr', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-2.8 Exempel 3: hur många måste säljas för en viss vinst? */
+  window.HANDSKRIFT.registrera('ma2a-vinstkrav', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('50x-4 000=6 000') + 0.9 * F;
+    tanke(20, [[['Vinst är intäkt minus kostnad.']], [['Den ska bli 6 000 kr.']]], 0);
+    y = 240;
+    k2rubrik(T, F, 'Vinsten när x kassar säljs', padL, y);
+    T.str('V=75x-(4 000+25x)', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=75x-4 000-25x', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=50x-4 000', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Vinsten ska vara 6 000 kr', padL, y);
+    T.str('50x-4 000=6 000', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+4 000', xw, '50x-4 000=6 000');
+    T.str('50x=10 000', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/50', xw, '50x=10 000');
+    T.str('x=200', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 200 kassar', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
   });
 })();

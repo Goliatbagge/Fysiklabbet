@@ -289362,6 +289362,1256 @@ $$ a = 6 $$
 **Svar:** 6 m²`,
         },
     ],
+    'ma2a-2.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två tal har summan 20 och skillnaden 4. Vilket är det största talet?`,
+            answer: { value: 12, unit: '' },
+            solution: `$$ \\begin{cases} x + y = 20 & (1) \\\\ x - y = 4 & (2) \\end{cases} $$
+
+Vi adderar ekvationerna: $2x = 24$, så $x = 12$ och $y = 8$.
+
+**Svar:** 12`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Pennor kostar 5 kr och suddgummin 3 kr. Elin köper 10 saker för 42 kr. Vilket ekvationssystem passar, om $x$ är antalet pennor och $y$ antalet suddgummin?`,
+            choices: [
+                `$x + y = 42$ och $5x + 3y = 10$`,
+                `$x + y = 10$ och $5x + 3y = 42$`,
+                `$5x + 3y = 10$ och $x - y = 42$`,
+                `$x + y = 10$ och $3x + 5y = 42$`,
+            ],
+            correct: 1,
+            solution: `Antalet saker är $x + y = 10$. Pennorna kostar $5x$ och suddgummina $3y$, tillsammans 42 kr.
+
+**Svar:** $x + y = 10$ och $5x + 3y = 42$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tre äpplen och två päron kostar 31 kr. Ett äpple och två päron kostar 17 kr. Vad kostar ett äpple?`,
+            answer: { value: 7, unit: 'kr' },
+            solution: `$$ \\begin{cases} 3a + 2p = 31 & (1) \\\\ a + 2p = 17 & (2) \\end{cases} $$
+
+Vi multiplicerar (2) med $-1$ och adderar: $2a = 14$, så $a = 7$.
+
+**Svar:** 7 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En skolklass säljer biljetter till en konsert. En vuxenbiljett kostar 250 kr och en ungdomsbiljett 150 kr. De säljer 40 biljetter för sammanlagt 7 600 kr. Hur många vuxenbiljetter är det?`,
+            answer: { value: 16, unit: 'vuxenbiljetter' },
+            solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 250x + 150y = 7\\,600 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 250x + 150(40 - x) = 7\\,600 $$
+
+$$ 100x + 6\\,000 = 7\\,600 $$
+
+$$ 100x = 1\\,600 $$
+
+$$ x = 16 $$
+
+**Svar:** 16 vuxenbiljetter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola köper pussel för 120 kr styck och bilderböcker för 80 kr styck. De köper 25 saker för sammanlagt 2 440 kr. Hur många pussel är det?`,
+                    answer: { value: 11, unit: 'pussel' },
+                    solution: `$$ \\begin{cases} x + y = 25 & (1) \\\\ 120x + 80y = 2\\,440 & (2) \\end{cases} $$
+
+Ur (1): $y = 25 - x$. Detta i (2):
+
+$$ 120x + 80(25 - x) = 2\\,440 $$
+
+$$ 40x + 2\\,000 = 2\\,440 $$
+
+$$ 40x = 440 $$
+
+$$ x = 11 $$
+
+**Svar:** 11 pussel`,
+                },
+                bygg: {
+                    question: `En byggfirma köper plankor för 60 kr styck och reglar för 35 kr styck. Firman köper 50 stycken för sammanlagt 2 250 kr. Hur många plankor är det?`,
+                    answer: { value: 20, unit: 'plankor' },
+                    solution: `$$ \\begin{cases} x + y = 50 & (1) \\\\ 60x + 35y = 2\\,250 & (2) \\end{cases} $$
+
+Ur (1): $y = 50 - x$. Detta i (2):
+
+$$ 60x + 35(50 - x) = 2\\,250 $$
+
+$$ 25x + 1\\,750 = 2\\,250 $$
+
+$$ 25x = 500 $$
+
+$$ x = 20 $$
+
+**Svar:** 20 plankor`,
+                },
+                el: {
+                    question: `En elektriker köper dimrar för 250 kr styck och LED-lampor för 90 kr styck. Hon köper 30 stycken för sammanlagt 4 300 kr. Hur många dimrar är det?`,
+                    answer: { value: 10, unit: 'dimrar' },
+                    solution: `$$ \\begin{cases} x + y = 30 & (1) \\\\ 250x + 90y = 4\\,300 & (2) \\end{cases} $$
+
+Ur (1): $y = 30 - x$. Detta i (2):
+
+$$ 250x + 90(30 - x) = 4\\,300 $$
+
+$$ 160x + 2\\,700 = 4\\,300 $$
+
+$$ 160x = 1\\,600 $$
+
+$$ x = 10 $$
+
+**Svar:** 10 dimrar`,
+                },
+                fordon: {
+                    question: `En verkstad köper oljefilter för 150 kr styck och luftfilter för 100 kr styck. Verkstaden köper 32 filter för sammanlagt 4 200 kr. Hur många oljefilter är det?`,
+                    answer: { value: 20, unit: 'oljefilter' },
+                    solution: `$$ \\begin{cases} x + y = 32 & (1) \\\\ 150x + 100y = 4\\,200 & (2) \\end{cases} $$
+
+Ur (1): $y = 32 - x$. Detta i (2):
+
+$$ 150x + 100(32 - x) = 4\\,200 $$
+
+$$ 50x + 3\\,200 = 4\\,200 $$
+
+$$ 50x = 1\\,000 $$
+
+$$ x = 20 $$
+
+**Svar:** 20 oljefilter`,
+                },
+                frisor: {
+                    question: `En frisör tar 450 kr för en klippning och 200 kr för en skäggtrimning. En dag hade frisören 36 kunder, som fick en behandling var, och tog in 12 200 kr. Hur många klippningar är det?`,
+                    answer: { value: 20, unit: 'klippningar' },
+                    solution: `$$ \\begin{cases} x + y = 36 & (1) \\\\ 450x + 200y = 12\\,200 & (2) \\end{cases} $$
+
+Ur (1): $y = 36 - x$. Detta i (2):
+
+$$ 450x + 200(36 - x) = 12\\,200 $$
+
+$$ 250x + 7\\,200 = 12\\,200 $$
+
+$$ 250x = 5\\,000 $$
+
+$$ x = 20 $$
+
+**Svar:** 20 klippningar`,
+                },
+                handel: {
+                    question: `En butik säljer tröjor för 300 kr och t-shirts för 150 kr. En dag sålde butiken 45 plagg för sammanlagt 9 450 kr. Hur många tröjor är det?`,
+                    answer: { value: 18, unit: 'tröjor' },
+                    solution: `$$ \\begin{cases} x + y = 45 & (1) \\\\ 300x + 150y = 9\\,450 & (2) \\end{cases} $$
+
+Ur (1): $y = 45 - x$. Detta i (2):
+
+$$ 300x + 150(45 - x) = 9\\,450 $$
+
+$$ 150x + 6\\,750 = 9\\,450 $$
+
+$$ 150x = 2\\,700 $$
+
+$$ x = 18 $$
+
+**Svar:** 18 tröjor`,
+                },
+                hotell: {
+                    question: `En turistbyrå säljer biljetter till båtturer för 350 kr och till stadsvandringar för 200 kr. En dag sålde byrån 40 biljetter för sammanlagt 10 700 kr. Hur många båtturer är det?`,
+                    answer: { value: 18, unit: 'båtturer' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 350x + 200y = 10\\,700 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 350x + 200(40 - x) = 10\\,700 $$
+
+$$ 150x + 8\\,000 = 10\\,700 $$
+
+$$ 150x = 2\\,700 $$
+
+$$ x = 18 $$
+
+**Svar:** 18 båtturer`,
+                },
+                industri: {
+                    question: `Ett lager skickar lådor av två storlekar. En stor låda väger 4 kg och en liten låda 2 kg. En leverans med 60 lådor väger sammanlagt 180 kg. Hur många stora lådor är det?`,
+                    answer: { value: 30, unit: 'stora lådor' },
+                    solution: `$$ \\begin{cases} x + y = 60 & (1) \\\\ 4x + 2y = 180 & (2) \\end{cases} $$
+
+Ur (1): $y = 60 - x$. Detta i (2):
+
+$$ 4x + 2(60 - x) = 180 $$
+
+$$ 2x + 120 = 180 $$
+
+$$ 2x = 60 $$
+
+$$ x = 30 $$
+
+**Svar:** 30 stora lådor`,
+                },
+                natur: {
+                    question: `En plantskola säljer äppelträd för 350 kr och bärbuskar för 120 kr. En kund köper 40 plantor för sammanlagt 8 940 kr. Hur många äppelträd är det?`,
+                    answer: { value: 18, unit: 'äppelträd' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 350x + 120y = 8\\,940 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 350x + 120(40 - x) = 8\\,940 $$
+
+$$ 230x + 4\\,800 = 8\\,940 $$
+
+$$ 230x = 4\\,140 $$
+
+$$ x = 18 $$
+
+**Svar:** 18 äppelträd`,
+                },
+                restaurang: {
+                    question: `En restaurang säljer luncher för 115 kr och barnportioner för 65 kr. En dag såldes 80 portioner för sammanlagt 7 800 kr. Hur många luncher är det?`,
+                    answer: { value: 52, unit: 'luncher' },
+                    solution: `$$ \\begin{cases} x + y = 80 & (1) \\\\ 115x + 65y = 7\\,800 & (2) \\end{cases} $$
+
+Ur (1): $y = 80 - x$. Detta i (2):
+
+$$ 115x + 65(80 - x) = 7\\,800 $$
+
+$$ 50x + 5\\,200 = 7\\,800 $$
+
+$$ 50x = 2\\,600 $$
+
+$$ x = 52 $$
+
+**Svar:** 52 luncher`,
+                },
+                vvs: {
+                    question: `En rörfirma köper blandare för 1 200 kr styck och packningssatser för 150 kr styck. Firman köper 30 stycken för sammanlagt 12 900 kr. Hur många blandare är det?`,
+                    answer: { value: 8, unit: 'blandare' },
+                    solution: `$$ \\begin{cases} x + y = 30 & (1) \\\\ 1\\,200x + 150y = 12\\,900 & (2) \\end{cases} $$
+
+Ur (1): $y = 30 - x$. Detta i (2):
+
+$$ 1\\,200x + 150(30 - x) = 12\\,900 $$
+
+$$ 1\\,050x + 4\\,500 = 12\\,900 $$
+
+$$ 1\\,050x = 8\\,400 $$
+
+$$ x = 8 $$
+
+**Svar:** 8 blandare`,
+                },
+                vard: {
+                    question: `Ett äldreboende köper handskar för 80 kr per kartong och munskydd för 50 kr per kartong. De köper 40 kartonger för sammanlagt 2 600 kr. Hur många kartonger handskar är det?`,
+                    answer: { value: 20, unit: 'kartonger handskar' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 80x + 50y = 2\\,600 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 80x + 50(40 - x) = 2\\,600 $$
+
+$$ 30x + 2\\,000 = 2\\,600 $$
+
+$$ 30x = 600 $$
+
+$$ x = 20 $$
+
+**Svar:** 20 kartonger handskar`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ali är 4 år äldre än Bea. Tillsammans är de 30 år. Hur gamla är de?`,
+            choices: [
+                `Ali 13 år och Bea 17 år`,
+                `Ali 15 år och Bea 15 år`,
+                `Ali 18 år och Bea 14 år`,
+                `Ali 17 år och Bea 13 år`,
+            ],
+            correct: 3,
+            solution: `$$ \\begin{cases} a = b + 4 & (1) \\\\ a + b = 30 & (2) \\end{cases} $$
+
+Detta i (2): $b + 4 + b = 30$, så $2b = 26$ och $b = 13$. Då är $a = 17$.
+
+**Svar:** Ali 17 år och Bea 13 år`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en klass går 28 elever. Det finns 6 fler tjejer än killar. Hur många killar går i klassen?`,
+            answer: { value: 11, unit: 'killar' },
+            solution: `$$ \\begin{cases} t + k = 28 & (1) \\\\ t = k + 6 & (2) \\end{cases} $$
+
+Detta i (1): $k + 6 + k = 28$, så $2k = 22$ och $k = 11$.
+
+**Svar:** 11 killar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel har omkretsen 30 cm. Längden är dubbelt så lång som bredden. Hur bred är rektangeln?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `$$ \\begin{cases} 2l + 2b = 30 & (1) \\\\ l = 2b & (2) \\end{cases} $$
+
+Detta i (1): $4b + 2b = 30$, så $6b = 30$ och $b = 5$.
+
+**Svar:** 5 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En taxiresa på 5 km kostar 170 kr och en resa på 12 km kostar 310 kr. Priset är en fast avgift plus ett pris per kilometer. Hur stor är den fasta avgiften?`,
+            answer: { value: 70, unit: 'kr' },
+            solution: `$$ \\begin{cases} m + 5k = 170 & (1) \\\\ m + 12k = 310 & (2) \\end{cases} $$
+
+Vi multiplicerar (1) med $-1$ och adderar: $7k = 140$, så $k = 20$. Detta i (1): $m + 100 = 170$, så $m = 70$.
+
+**Svar:** 70 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Till en match säljs biljetter för 120 kr och 80 kr. Det säljs 50 biljetter för sammanlagt 4 800 kr. Hur många 120-kronorsbiljetter såldes?`,
+            answer: { value: 20, unit: 'biljetter' },
+            solution: `$$ \\begin{cases} x + y = 50 & (1) \\\\ 120x + 80y = 4\\,800 & (2) \\end{cases} $$
+
+Ur (1): $y = 50 - x$. Detta i (2):
+
+$$ 120x + 80(50 - x) = 4\\,800 $$
+
+$$ 40x + 4\\,000 = 4\\,800 $$
+
+$$ 40x = 800 $$
+
+$$ x = 20 $$
+
+**Svar:** 20 biljetter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangulär hage har omkretsen 100 m. Längden är 10 m mer än bredden. Hur stor är hagens area?`,
+            answer: { value: 600, unit: 'm²' },
+            solution: `$$ \\begin{cases} 2l + 2b = 100 & (1) \\\\ l = b + 10 & (2) \\end{cases} $$
+
+Detta i (1): $2(b + 10) + 2b = 100$, så $4b + 20 = 100$, $b = 20$ och $l = 30$.
+
+$$ A = 30 \\cdot 20 = 600 $$
+
+**Svar:** $600\\ \\mathrm{m^2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I en sparbössa finns 20 mynt, femkronor och tiokronor, värda 140 kr tillsammans. Hur många tiokronor finns det?`,
+            choices: [
+                `8`,
+                `12`,
+                `6`,
+                `10`,
+            ],
+            correct: 0,
+            solution: `Låt $x$ vara antalet tiokronor. Då är $20 - x$ femkronor:
+
+$$ 10x + 5(20 - x) = 140 $$
+
+$$ 5x + 100 = 140 $$
+
+$$ x = 8 $$
+
+**Svar:** 8`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En skolklass säljer biljetter till en konsert. En vuxenbiljett kostar 250 kr och en ungdomsbiljett 150 kr. De säljer 40 biljetter för sammanlagt 7 600 kr. Hur många ungdomsbiljetter är det?`,
+            answer: { value: 24, unit: 'ungdomsbiljetter' },
+            solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 250x + 150y = 7\\,600 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 250x + 150(40 - x) = 7\\,600 $$
+
+$$ 100x = 1\\,600 $$
+
+$$ x = 16 \\qquad y = 40 - 16 = 24 $$
+
+**Svar:** 24 ungdomsbiljetter`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola köper pussel för 120 kr styck och bilderböcker för 80 kr styck. De köper 25 saker för sammanlagt 2 440 kr. Hur många bilderböcker är det?`,
+                    answer: { value: 14, unit: 'bilderböcker' },
+                    solution: `$$ \\begin{cases} x + y = 25 & (1) \\\\ 120x + 80y = 2\\,440 & (2) \\end{cases} $$
+
+Ur (1): $y = 25 - x$. Detta i (2):
+
+$$ 120x + 80(25 - x) = 2\\,440 $$
+
+$$ 40x = 440 $$
+
+$$ x = 11 \\qquad y = 25 - 11 = 14 $$
+
+**Svar:** 14 bilderböcker`,
+                },
+                bygg: {
+                    question: `En byggfirma köper plankor för 60 kr styck och reglar för 35 kr styck. Firman köper 50 stycken för sammanlagt 2 250 kr. Hur många reglar är det?`,
+                    answer: { value: 30, unit: 'reglar' },
+                    solution: `$$ \\begin{cases} x + y = 50 & (1) \\\\ 60x + 35y = 2\\,250 & (2) \\end{cases} $$
+
+Ur (1): $y = 50 - x$. Detta i (2):
+
+$$ 60x + 35(50 - x) = 2\\,250 $$
+
+$$ 25x = 500 $$
+
+$$ x = 20 \\qquad y = 50 - 20 = 30 $$
+
+**Svar:** 30 reglar`,
+                },
+                el: {
+                    question: `En elektriker köper dimrar för 250 kr styck och LED-lampor för 90 kr styck. Hon köper 30 stycken för sammanlagt 4 300 kr. Hur många LED-lampor är det?`,
+                    answer: { value: 20, unit: 'LED-lampor' },
+                    solution: `$$ \\begin{cases} x + y = 30 & (1) \\\\ 250x + 90y = 4\\,300 & (2) \\end{cases} $$
+
+Ur (1): $y = 30 - x$. Detta i (2):
+
+$$ 250x + 90(30 - x) = 4\\,300 $$
+
+$$ 160x = 1\\,600 $$
+
+$$ x = 10 \\qquad y = 30 - 10 = 20 $$
+
+**Svar:** 20 LED-lampor`,
+                },
+                fordon: {
+                    question: `En verkstad köper oljefilter för 150 kr styck och luftfilter för 100 kr styck. Verkstaden köper 32 filter för sammanlagt 4 200 kr. Hur många luftfilter är det?`,
+                    answer: { value: 12, unit: 'luftfilter' },
+                    solution: `$$ \\begin{cases} x + y = 32 & (1) \\\\ 150x + 100y = 4\\,200 & (2) \\end{cases} $$
+
+Ur (1): $y = 32 - x$. Detta i (2):
+
+$$ 150x + 100(32 - x) = 4\\,200 $$
+
+$$ 50x = 1\\,000 $$
+
+$$ x = 20 \\qquad y = 32 - 20 = 12 $$
+
+**Svar:** 12 luftfilter`,
+                },
+                frisor: {
+                    question: `En frisör tar 450 kr för en klippning och 200 kr för en skäggtrimning. En dag hade frisören 36 kunder, som fick en behandling var, och tog in 12 200 kr. Hur många skäggtrimningar är det?`,
+                    answer: { value: 16, unit: 'skäggtrimningar' },
+                    solution: `$$ \\begin{cases} x + y = 36 & (1) \\\\ 450x + 200y = 12\\,200 & (2) \\end{cases} $$
+
+Ur (1): $y = 36 - x$. Detta i (2):
+
+$$ 450x + 200(36 - x) = 12\\,200 $$
+
+$$ 250x = 5\\,000 $$
+
+$$ x = 20 \\qquad y = 36 - 20 = 16 $$
+
+**Svar:** 16 skäggtrimningar`,
+                },
+                handel: {
+                    question: `En butik säljer tröjor för 300 kr och t-shirts för 150 kr. En dag sålde butiken 45 plagg för sammanlagt 9 450 kr. Hur många t-shirts är det?`,
+                    answer: { value: 27, unit: 't-shirts' },
+                    solution: `$$ \\begin{cases} x + y = 45 & (1) \\\\ 300x + 150y = 9\\,450 & (2) \\end{cases} $$
+
+Ur (1): $y = 45 - x$. Detta i (2):
+
+$$ 300x + 150(45 - x) = 9\\,450 $$
+
+$$ 150x = 2\\,700 $$
+
+$$ x = 18 \\qquad y = 45 - 18 = 27 $$
+
+**Svar:** 27 t-shirts`,
+                },
+                hotell: {
+                    question: `En turistbyrå säljer biljetter till båtturer för 350 kr och till stadsvandringar för 200 kr. En dag sålde byrån 40 biljetter för sammanlagt 10 700 kr. Hur många stadsvandringar är det?`,
+                    answer: { value: 22, unit: 'stadsvandringar' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 350x + 200y = 10\\,700 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 350x + 200(40 - x) = 10\\,700 $$
+
+$$ 150x = 2\\,700 $$
+
+$$ x = 18 \\qquad y = 40 - 18 = 22 $$
+
+**Svar:** 22 stadsvandringar`,
+                },
+                industri: {
+                    question: `Ett lager skickar lådor av två storlekar. En stor låda väger 4 kg och en liten låda 2 kg. En leverans med 60 lådor väger sammanlagt 180 kg. Hur många små lådor är det?`,
+                    answer: { value: 30, unit: 'små lådor' },
+                    solution: `$$ \\begin{cases} x + y = 60 & (1) \\\\ 4x + 2y = 180 & (2) \\end{cases} $$
+
+Ur (1): $y = 60 - x$. Detta i (2):
+
+$$ 4x + 2(60 - x) = 180 $$
+
+$$ 2x = 60 $$
+
+$$ x = 30 \\qquad y = 60 - 30 = 30 $$
+
+**Svar:** 30 små lådor`,
+                },
+                natur: {
+                    question: `En plantskola säljer äppelträd för 350 kr och bärbuskar för 120 kr. En kund köper 40 plantor för sammanlagt 8 940 kr. Hur många bärbuskar är det?`,
+                    answer: { value: 22, unit: 'bärbuskar' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 350x + 120y = 8\\,940 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 350x + 120(40 - x) = 8\\,940 $$
+
+$$ 230x = 4\\,140 $$
+
+$$ x = 18 \\qquad y = 40 - 18 = 22 $$
+
+**Svar:** 22 bärbuskar`,
+                },
+                restaurang: {
+                    question: `En restaurang säljer luncher för 115 kr och barnportioner för 65 kr. En dag såldes 80 portioner för sammanlagt 7 800 kr. Hur många barnportioner är det?`,
+                    answer: { value: 28, unit: 'barnportioner' },
+                    solution: `$$ \\begin{cases} x + y = 80 & (1) \\\\ 115x + 65y = 7\\,800 & (2) \\end{cases} $$
+
+Ur (1): $y = 80 - x$. Detta i (2):
+
+$$ 115x + 65(80 - x) = 7\\,800 $$
+
+$$ 50x = 2\\,600 $$
+
+$$ x = 52 \\qquad y = 80 - 52 = 28 $$
+
+**Svar:** 28 barnportioner`,
+                },
+                vvs: {
+                    question: `En rörfirma köper blandare för 1 200 kr styck och packningssatser för 150 kr styck. Firman köper 30 stycken för sammanlagt 12 900 kr. Hur många packningssatser är det?`,
+                    answer: { value: 22, unit: 'packningssatser' },
+                    solution: `$$ \\begin{cases} x + y = 30 & (1) \\\\ 1\\,200x + 150y = 12\\,900 & (2) \\end{cases} $$
+
+Ur (1): $y = 30 - x$. Detta i (2):
+
+$$ 1\\,200x + 150(30 - x) = 12\\,900 $$
+
+$$ 1\\,050x = 8\\,400 $$
+
+$$ x = 8 \\qquad y = 30 - 8 = 22 $$
+
+**Svar:** 22 packningssatser`,
+                },
+                vard: {
+                    question: `Ett äldreboende köper handskar för 80 kr per kartong och munskydd för 50 kr per kartong. De köper 40 kartonger för sammanlagt 2 600 kr. Hur många kartonger munskydd är det?`,
+                    answer: { value: 20, unit: 'kartonger munskydd' },
+                    solution: `$$ \\begin{cases} x + y = 40 & (1) \\\\ 80x + 50y = 2\\,600 & (2) \\end{cases} $$
+
+Ur (1): $y = 40 - x$. Detta i (2):
+
+$$ 80x + 50(40 - x) = 2\\,600 $$
+
+$$ 30x = 600 $$
+
+$$ x = 20 \\qquad y = 40 - 20 = 20 $$
+
+**Svar:** 20 kartonger munskydd`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En båt åker 36 km medströms på 2 timmar och samma sträcka motströms på 3 timmar. Hur fort går båten i stilla vatten, i km/h?`,
+            answer: { value: 15, unit: 'km/h' },
+            solution: `Medströms är farten $36 / 2 = 18$ km/h och motströms $36 / 3 = 12$ km/h. Låt $b$ vara båtens fart och $s$ strömmens:
+
+$$ \\begin{cases} b + s = 18 & (1) \\\\ b - s = 12 & (2) \\end{cases} $$
+
+Vi adderar: $2b = 30$, så $b = 15$.
+
+**Svar:** 15 km/h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En elev ställer upp ett system för hur många elever som åker buss och hur många som cyklar, och får $x = 12{,}5$. Vad ska eleven göra?`,
+            choices: [
+                `Avrunda till 13 och svara`,
+                `Svara 12,5 elever`,
+                `Kontrollera uppställningen, eftersom antalet elever måste vara ett heltal`,
+                `Byta till grafisk lösning`,
+            ],
+            correct: 2,
+            solution: `Ett antal elever kan inte vara 12,5. Svaret är inte rimligt, så det har troligen blivit fel i uppställningen eller räkningen.
+
+**Svar:** Kontrollera uppställningen, eftersom antalet elever måste vara ett heltal.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett tvåsiffrigt tal har siffersumman 9. Om siffrorna byter plats blir talet 27 mindre. Vilket är talet?`,
+            answer: { value: 63, unit: '' },
+            solution: `Låt tiotalssiffran vara $a$ och entalssiffran $b$. Talet är $10a + b$:
+
+$$ \\begin{cases} a + b = 9 & (1) \\\\ (10a + b) - (10b + a) = 27 & (2) \\end{cases} $$
+
+Ekvation (2) blir $9a - 9b = 27$, alltså $a - b = 3$. Vi adderar med (1): $2a = 12$, så $a = 6$ och $b = 3$.
+
+**Svar:** 63`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Tre kaffe och två bullar kostar 105 kr. Två kaffe och tre bullar kostar 95 kr. Vad kostar en bulle?`,
+            answer: { value: 15, unit: 'kr' },
+            solution: `$$ \\begin{cases} 3k + 2b = 105 & (1) \\\\ 2k + 3b = 95 & (2) \\end{cases} $$
+
+Vi multiplicerar (1) med 2 och (2) med $-3$:
+
+$$ 6k + 4b = 210 $$
+
+$$ -6k - 9b = -285 $$
+
+Vi adderar: $-5b = -75$, så $b = 15$.
+
+**Svar:** 15 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lena köper 4 kg äpplen och 3 kg päron för 130 kr. Äpplena kostar 6 kr mindre per kilogram än päronen. Vad kostar päronen per kilogram?`,
+            answer: { value: 22, unit: 'kr' },
+            solution: `$$ \\begin{cases} 4a + 3p = 130 & (1) \\\\ a = p - 6 & (2) \\end{cases} $$
+
+Detta i (1):
+
+$$ 4(p - 6) + 3p = 130 $$
+
+$$ 7p - 24 = 130 $$
+
+$$ 7p = 154 $$
+
+$$ p = 22 $$
+
+**Svar:** 22 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kalle är tre gånger så gammal som Lisa. Om 5 år är han dubbelt så gammal som hon. Hur gammal är Lisa nu?`,
+            answer: { value: 5, unit: 'år' },
+            solution: `$$ \\begin{cases} k = 3l & (1) \\\\ k + 5 = 2(l + 5) & (2) \\end{cases} $$
+
+Detta i (2):
+
+$$ 3l + 5 = 2l + 10 $$
+
+$$ l = 5 $$
+
+**Svar:** 5 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två taxibolag har samma pris per kilometer men olika fast avgift. Efter hur långt kostar resorna lika mycket?`,
+            choices: [
+                `Efter lika många kilometer som skillnaden i avgift`,
+                `Aldrig, linjerna är parallella`,
+                `Direkt från start`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Samma pris per kilometer betyder samma $k$. Med olika $m$ är linjerna parallella och skär aldrig varandra.
+
+**Svar:** Aldrig, linjerna är parallella.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett hotell har 40 rum. Ett enkelrum kostar 700 kr per natt och ett dubbelrum 1 000 kr. En natt är alla rum uthyrda och intäkten blir 34 600 kr. Hur många dubbelrum har hotellet?`,
+            answer: { value: 22, unit: 'dubbelrum' },
+            solution: `Låt $d$ vara antalet dubbelrum. Då är $40 - d$ enkelrum:
+
+$$ 1\\,000d + 700(40 - d) = 34\\,600 $$
+
+$$ 300d + 28\\,000 = 34\\,600 $$
+
+$$ 300d = 6\\,600 $$
+
+$$ d = 22 $$
+
+**Svar:** 22 dubbelrum`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Summan av två tal är 50. Tre gånger det ena talet minus det andra är 30. Vilket är det minsta talet?`,
+            answer: { value: 20, unit: '' },
+            solution: `$$ \\begin{cases} x + y = 50 & (1) \\\\ 3x - y = 30 & (2) \\end{cases} $$
+
+Vi adderar: $4x = 80$, så $x = 20$ och $y = 30$.
+
+**Svar:** 20`,
+        },
+    ],
+    'ma2a-2.8': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av kostnaderna är en fast kostnad för ett café?`,
+            choices: [
+                `Kaffebönorna`,
+                `Mjölken till varje latte`,
+                `Muggarna som säljs med kaffet`,
+                `Hyran för lokalen`,
+            ],
+            correct: 3,
+            solution: `Hyran är densamma hur mycket som än säljs. Övriga kostnader följer antalet sålda.
+
+**Svar:** Hyran för lokalen`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Den fasta kostnaden är 5 000 kr och den rörliga 20 kr per vara. Hur stor är den totala kostnaden när 300 varor tillverkas?`,
+            answer: { value: 11000, unit: 'kr' },
+            solution: `$$ K = 5\\,000 + 20 \\cdot 300 = 5\\,000 + 6\\,000 = 11\\,000 $$
+
+**Svar:** 11 000 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En vara säljs för 80 kr. Hur stor blir intäkten när 150 varor säljs?`,
+            answer: { value: 12000, unit: 'kr' },
+            solution: `$$ I = 80 \\cdot 150 = 12\\,000 $$
+
+**Svar:** 12 000 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Intäkten en månad är 20 000 kr och kostnaden 14 500 kr. Hur stor är vinsten?`,
+            answer: { value: 5500, unit: 'kr' },
+            solution: `$$ V = 20\\,000 - 14\\,500 = 5\\,500 $$
+
+**Svar:** 5 500 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är nollpunkten?`,
+            choices: [
+                `Antalet där intäkten är lika stor som kostnaden`,
+                `Antalet där kostnaden är noll`,
+                `Priset där ingen köper något`,
+                `Den fasta kostnaden`,
+            ],
+            correct: 0,
+            solution: `I nollpunkten är $I = K$, och då är vinsten noll.
+
+**Svar:** Antalet där intäkten är lika stor som kostnaden.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett UF-företag säljer mobilskal. Tryckmaskinen hyrs för 2 400 kr i månaden, materialet kostar 30 kr per skal och skalen säljs för 90 kr. Var ligger nollpunkten?`,
+            answer: { value: 40, unit: 'skal' },
+            solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 90x = 2\\,400 + 30x $$
+
+$$ 60x = 2\\,400 $$
+
+$$ x = 40 $$
+
+**Svar:** Vid 40 skal`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett fritidshem ordnar ett disco. Lokal och dj kostar 3 000 kr, fikat kostar 15 kr per barn och inträdet är 40 kr. Var ligger nollpunkten?`,
+                    answer: { value: 120, unit: 'barn' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 40x = 3\\,000 + 15x $$
+
+$$ 25x = 3\\,000 $$
+
+$$ x = 120 $$
+
+**Svar:** Vid 120 barn`,
+                },
+                bygg: {
+                    question: `En snickerifirma tillverkar fågelholkar. Lokal och verktyg kostar 6 000 kr i månaden, materialet 80 kr per holk, och holkarna säljs för 230 kr. Var ligger nollpunkten?`,
+                    answer: { value: 40, unit: 'holkar' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 230x = 6\\,000 + 80x $$
+
+$$ 150x = 6\\,000 $$
+
+$$ x = 40 $$
+
+**Svar:** Vid 40 holkar`,
+                },
+                el: {
+                    question: `En elfirma installerar utomhusbelysning. De fasta kostnaderna är 12 000 kr i månaden, materialet kostar 300 kr per jobb, och ett jobb kostar 900 kr. Var ligger nollpunkten?`,
+                    answer: { value: 20, unit: 'jobb' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 900x = 12\\,000 + 300x $$
+
+$$ 600x = 12\\,000 $$
+
+$$ x = 20 $$
+
+**Svar:** Vid 20 jobb`,
+                },
+                fordon: {
+                    question: `En biltvätt har fasta kostnader på 18 000 kr i månaden. Vatten och tvättmedel kostar 25 kr per tvätt, och en tvätt kostar 175 kr. Var ligger nollpunkten?`,
+                    answer: { value: 120, unit: 'tvättar' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 175x = 18\\,000 + 25x $$
+
+$$ 150x = 18\\,000 $$
+
+$$ x = 120 $$
+
+**Svar:** Vid 120 tvättar`,
+                },
+                frisor: {
+                    question: `En frisörsalong har fasta kostnader på 36 000 kr i månaden. Produkterna kostar 50 kr per kund, och en klippning kostar 450 kr. Var ligger nollpunkten?`,
+                    answer: { value: 90, unit: 'kunder' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 450x = 36\\,000 + 50x $$
+
+$$ 400x = 36\\,000 $$
+
+$$ x = 90 $$
+
+**Svar:** Vid 90 kunder`,
+                },
+                handel: {
+                    question: `En kiosk har fasta kostnader på 24 000 kr i månaden. En glass köps in för 20 kr och säljs för 50 kr. Var ligger nollpunkten?`,
+                    answer: { value: 800, unit: 'glassar' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 50x = 24\\,000 + 20x $$
+
+$$ 30x = 24\\,000 $$
+
+$$ x = 800 $$
+
+**Svar:** Vid 800 glassar`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem har fasta kostnader på 45 000 kr i månaden. Städning och tvätt kostar 150 kr per gästnatt, och en gästnatt kostar 450 kr. Var ligger nollpunkten?`,
+                    answer: { value: 150, unit: 'gästnätter' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 450x = 45\\,000 + 150x $$
+
+$$ 300x = 45\\,000 $$
+
+$$ x = 150 $$
+
+**Svar:** Vid 150 gästnätter`,
+                },
+                industri: {
+                    question: `En fabrik har fasta kostnader på 120 000 kr i månaden. Varje detalj kostar 40 kr att tillverka och säljs för 100 kr. Var ligger nollpunkten?`,
+                    answer: { value: 2000, unit: 'detaljer' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 100x = 120\\,000 + 40x $$
+
+$$ 60x = 120\\,000 $$
+
+$$ x = 2\\,000 $$
+
+**Svar:** Vid 2 000 detaljer`,
+                },
+                natur: {
+                    question: `En gårdsbutik säljer ägg. Hönshuset kostar 3 000 kr i månaden, fodret 15 kr per kartong, och en kartong säljs för 45 kr. Var ligger nollpunkten?`,
+                    answer: { value: 100, unit: 'kartonger' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 45x = 3\\,000 + 15x $$
+
+$$ 30x = 3\\,000 $$
+
+$$ x = 100 $$
+
+**Svar:** Vid 100 kartonger`,
+                },
+                restaurang: {
+                    question: `En lunchrestaurang har fasta kostnader på 60 000 kr i månaden. Råvarorna kostar 40 kr per lunch, och en lunch kostar 115 kr. Var ligger nollpunkten?`,
+                    answer: { value: 800, unit: 'luncher' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 115x = 60\\,000 + 40x $$
+
+$$ 75x = 60\\,000 $$
+
+$$ x = 800 $$
+
+**Svar:** Vid 800 luncher`,
+                },
+                vvs: {
+                    question: `En VVS-firma byter blandare. De fasta kostnaderna är 30 000 kr i månaden, materialet kostar 600 kr per jobb, och ett jobb kostar 1 600 kr. Var ligger nollpunkten?`,
+                    answer: { value: 30, unit: 'jobb' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 1\\,600x = 30\\,000 + 600x $$
+
+$$ 1\\,000x = 30\\,000 $$
+
+$$ x = 30 $$
+
+**Svar:** Vid 30 jobb`,
+                },
+                vard: {
+                    question: `En fotvårdsklinik har fasta kostnader på 15 000 kr i månaden. Materialet kostar 40 kr per behandling, och en behandling kostar 340 kr. Var ligger nollpunkten?`,
+                    answer: { value: 50, unit: 'behandlingar' },
+                    solution: `I nollpunkten är intäkten lika stor som kostnaden:
+
+$$ 340x = 15\\,000 + 40x $$
+
+$$ 300x = 15\\,000 $$
+
+$$ x = 50 $$
+
+**Svar:** Vid 50 behandlingar`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Kostnaden är $K = 3\\,000 + 40x$ och intäkten $I = 100x$. Vid vilket $x$ ligger nollpunkten?`,
+            answer: { value: 50, unit: '' },
+            solution: `$$ 100x = 3\\,000 + 40x $$
+
+$$ 60x = 3\\,000 $$
+
+$$ x = 50 $$
+
+**Svar:** $x = 50$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett företag har fasta kostnader på 12 000 kr i månaden och en rörlig kostnad på 30 kr per vara. Varorna säljs för 90 kr. Hur många varor måste säljas för att företaget ska gå jämnt upp?`,
+            answer: { value: 200, unit: 'varor' },
+            solution: `$$ 90x = 12\\,000 + 30x $$
+
+$$ 60x = 12\\,000 $$
+
+$$ x = 200 $$
+
+**Svar:** 200 varor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Samma företag som ovan, med fasta kostnader 12 000 kr, rörlig kostnad 30 kr och priset 90 kr, säljer 400 varor. Hur stor blir vinsten?`,
+            answer: { value: 12000, unit: 'kr' },
+            solution: `$$ V = 90 \\cdot 400 - (12\\,000 + 30 \\cdot 400) = 36\\,000 - 24\\,000 = 12\\,000 $$
+
+**Svar:** 12 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett företags vinst är $V = 50x - 4\\,000$. Vad betyder talet 50?`,
+            choices: [
+                `Priset är 50 kr`,
+                `Den fasta kostnaden är 50 kr`,
+                `Varje såld vara ger 50 kr mer i intäkt än i rörlig kostnad`,
+                `Företaget säljer 50 varor`,
+            ],
+            correct: 2,
+            solution: `$50x$ är skillnaden mellan intäkt och rörlig kostnad. Varje vara bidrar alltså med 50 kr till att betala de fasta kostnaderna.
+
+**Svar:** Varje såld vara ger 50 kr mer i intäkt än i rörlig kostnad.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Fasta kostnader 8 000 kr, rörlig kostnad 25 kr och pris 65 kr. En månad säljs 150 varor. Hur stor blir förlusten?`,
+            answer: { value: 2000, unit: 'kr' },
+            solution: `$$ V = 65 \\cdot 150 - (8\\,000 + 25 \\cdot 150) = 9\\,750 - 11\\,750 = -2\\,000 $$
+
+Vinsten är negativ, alltså en förlust.
+
+**Svar:** 2 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett UF-företag säljer mobilskal. Tryckmaskinen hyrs för 2 400 kr i månaden, materialet kostar 30 kr per skal och skalen säljs för 90 kr. Hur stor blir vinsten när antalet sålda skal per månad är 60?`,
+            answer: { value: 1200, unit: 'kr' },
+            solution: `$$ V = 90 \\cdot 60 - (2\\,400 + 30 \\cdot 60) $$
+
+$$ = 5\\,400 - 4\\,200 = 1\\,200 $$
+
+**Svar:** 1 200 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett fritidshem ordnar ett disco. Lokal och dj kostar 3 000 kr, fikat kostar 15 kr per barn och inträdet är 40 kr. Hur stor blir vinsten när antalet barn som kommer är 150?`,
+                    answer: { value: 750, unit: 'kr' },
+                    solution: `$$ V = 40 \\cdot 150 - (3\\,000 + 15 \\cdot 150) $$
+
+$$ = 6\\,000 - 5\\,250 = 750 $$
+
+**Svar:** 750 kr`,
+                },
+                bygg: {
+                    question: `En snickerifirma tillverkar fågelholkar. Lokal och verktyg kostar 6 000 kr i månaden, materialet 80 kr per holk, och holkarna säljs för 230 kr. Hur stor blir vinsten när antalet sålda holkar per månad är 55?`,
+                    answer: { value: 2250, unit: 'kr' },
+                    solution: `$$ V = 230 \\cdot 55 - (6\\,000 + 80 \\cdot 55) $$
+
+$$ = 12\\,650 - 10\\,400 = 2\\,250 $$
+
+**Svar:** 2 250 kr`,
+                },
+                el: {
+                    question: `En elfirma installerar utomhusbelysning. De fasta kostnaderna är 12 000 kr i månaden, materialet kostar 300 kr per jobb, och ett jobb kostar 900 kr. Hur stor blir vinsten när antalet jobb per månad är 30?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `$$ V = 900 \\cdot 30 - (12\\,000 + 300 \\cdot 30) $$
+
+$$ = 27\\,000 - 21\\,000 = 6\\,000 $$
+
+**Svar:** 6 000 kr`,
+                },
+                fordon: {
+                    question: `En biltvätt har fasta kostnader på 18 000 kr i månaden. Vatten och tvättmedel kostar 25 kr per tvätt, och en tvätt kostar 175 kr. Hur stor blir vinsten när antalet tvättar per månad är 150?`,
+                    answer: { value: 4500, unit: 'kr' },
+                    solution: `$$ V = 175 \\cdot 150 - (18\\,000 + 25 \\cdot 150) $$
+
+$$ = 26\\,250 - 21\\,750 = 4\\,500 $$
+
+**Svar:** 4 500 kr`,
+                },
+                frisor: {
+                    question: `En frisörsalong har fasta kostnader på 36 000 kr i månaden. Produkterna kostar 50 kr per kund, och en klippning kostar 450 kr. Hur stor blir vinsten när antalet kunder per månad är 110?`,
+                    answer: { value: 8000, unit: 'kr' },
+                    solution: `$$ V = 450 \\cdot 110 - (36\\,000 + 50 \\cdot 110) $$
+
+$$ = 49\\,500 - 41\\,500 = 8\\,000 $$
+
+**Svar:** 8 000 kr`,
+                },
+                handel: {
+                    question: `En kiosk har fasta kostnader på 24 000 kr i månaden. En glass köps in för 20 kr och säljs för 50 kr. Hur stor blir vinsten när antalet sålda glassar per månad är 1 000?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `$$ V = 50 \\cdot 1\\,000 - (24\\,000 + 20 \\cdot 1\\,000) $$
+
+$$ = 50\\,000 - 44\\,000 = 6\\,000 $$
+
+**Svar:** 6 000 kr`,
+                },
+                hotell: {
+                    question: `Ett vandrarhem har fasta kostnader på 45 000 kr i månaden. Städning och tvätt kostar 150 kr per gästnatt, och en gästnatt kostar 450 kr. Hur stor blir vinsten när antalet gästnätter per månad är 200?`,
+                    answer: { value: 15000, unit: 'kr' },
+                    solution: `$$ V = 450 \\cdot 200 - (45\\,000 + 150 \\cdot 200) $$
+
+$$ = 90\\,000 - 75\\,000 = 15\\,000 $$
+
+**Svar:** 15 000 kr`,
+                },
+                industri: {
+                    question: `En fabrik har fasta kostnader på 120 000 kr i månaden. Varje detalj kostar 40 kr att tillverka och säljs för 100 kr. Hur stor blir vinsten när antalet sålda detaljer per månad är 2 500?`,
+                    answer: { value: 30000, unit: 'kr' },
+                    solution: `$$ V = 100 \\cdot 2\\,500 - (120\\,000 + 40 \\cdot 2\\,500) $$
+
+$$ = 250\\,000 - 220\\,000 = 30\\,000 $$
+
+**Svar:** 30 000 kr`,
+                },
+                natur: {
+                    question: `En gårdsbutik säljer ägg. Hönshuset kostar 3 000 kr i månaden, fodret 15 kr per kartong, och en kartong säljs för 45 kr. Hur stor blir vinsten när antalet sålda kartonger per månad är 140?`,
+                    answer: { value: 1200, unit: 'kr' },
+                    solution: `$$ V = 45 \\cdot 140 - (3\\,000 + 15 \\cdot 140) $$
+
+$$ = 6\\,300 - 5\\,100 = 1\\,200 $$
+
+**Svar:** 1 200 kr`,
+                },
+                restaurang: {
+                    question: `En lunchrestaurang har fasta kostnader på 60 000 kr i månaden. Råvarorna kostar 40 kr per lunch, och en lunch kostar 115 kr. Hur stor blir vinsten när antalet sålda luncher per månad är 1 000?`,
+                    answer: { value: 15000, unit: 'kr' },
+                    solution: `$$ V = 115 \\cdot 1\\,000 - (60\\,000 + 40 \\cdot 1\\,000) $$
+
+$$ = 115\\,000 - 100\\,000 = 15\\,000 $$
+
+**Svar:** 15 000 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma byter blandare. De fasta kostnaderna är 30 000 kr i månaden, materialet kostar 600 kr per jobb, och ett jobb kostar 1 600 kr. Hur stor blir vinsten när antalet jobb per månad är 40?`,
+                    answer: { value: 10000, unit: 'kr' },
+                    solution: `$$ V = 1\\,600 \\cdot 40 - (30\\,000 + 600 \\cdot 40) $$
+
+$$ = 64\\,000 - 54\\,000 = 10\\,000 $$
+
+**Svar:** 10 000 kr`,
+                },
+                vard: {
+                    question: `En fotvårdsklinik har fasta kostnader på 15 000 kr i månaden. Materialet kostar 40 kr per behandling, och en behandling kostar 340 kr. Hur stor blir vinsten när antalet behandlingar per månad är 70?`,
+                    answer: { value: 6000, unit: 'kr' },
+                    solution: `$$ V = 340 \\cdot 70 - (15\\,000 + 40 \\cdot 70) $$
+
+$$ = 23\\,800 - 17\\,800 = 6\\,000 $$
+
+**Svar:** 6 000 kr`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Kostnaden är $K = 2\\,000 + 15x$ och intäkten $I = 55x$. Hur många varor måste säljas för att vinsten ska bli 6 000 kr?`,
+            answer: { value: 200, unit: 'varor' },
+            solution: `$$ V = 55x - (2\\,000 + 15x) = 40x - 2\\,000 $$
+
+$$ 40x - 2\\,000 = 6\\,000 $$
+
+$$ 40x = 8\\,000 $$
+
+$$ x = 200 $$
+
+**Svar:** 200 varor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vad händer med nollpunkten om priset per vara höjs och kostnaderna är oförändrade?`,
+            choices: [
+                `Den kommer vid ett större antal`,
+                `Den kommer vid ett mindre antal`,
+                `Den ändras inte`,
+                `Den försvinner`,
+            ],
+            correct: 1,
+            solution: `Varje vara ger mer pengar, så det behövs färre sålda varor för att betala de fasta kostnaderna.
+
+**Svar:** Den kommer vid ett mindre antal.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `De fasta kostnaderna är 10 000 kr och den rörliga kostnaden 30 kr per vara. Vilket pris behövs för att nollpunkten ska ligga vid 250 varor?`,
+            answer: { value: 70, unit: 'kr' },
+            solution: `I nollpunkten är $I = K$:
+
+$$ 250p = 10\\,000 + 30 \\cdot 250 $$
+
+$$ 250p = 17\\,500 $$
+
+$$ p = 70 $$
+
+**Svar:** 70 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företag säljer en vara för 50 kr med rörlig kostnad 20 kr. Hyran höjs, så att de fasta kostnaderna går från 6 000 kr till 9 000 kr. Hur många fler varor måste säljas för att gå jämnt upp?`,
+            answer: { value: 100, unit: 'varor' },
+            solution: `Varje vara ger $50 - 20 = 30$ kr. Före: $6\\,000 / 30 = 200$ varor. Efter: $9\\,000 / 30 = 300$ varor.
+
+**Svar:** 100 varor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kostnaden för att tillverka 100 varor är 9 000 kr och för 300 varor 15 000 kr. Kostnaden är linjär. Hur stor är den fasta kostnaden?`,
+            answer: { value: 6000, unit: 'kr' },
+            solution: `Den rörliga kostnaden är
+
+$$ r = \\dfrac{15\\,000 - 9\\,000}{300 - 100} = \\dfrac{6\\,000}{200} = 30 $$
+
+Då är $9\\,000 = F + 30 \\cdot 100$, så $F = 6\\,000$.
+
+**Svar:** 6 000 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Samma företag som ovan, med fasta kostnader 6 000 kr och rörlig kostnad 30 kr, säljer varan för 120 kr. Hur många varor måste minst säljas för att företaget inte ska gå med förlust?`,
+            answer: { value: 67, unit: 'varor' },
+            solution: `$$ 120x = 6\\,000 + 30x $$
+
+$$ 90x = 6\\,000 $$
+
+$$ x \\approx 66{,}7 $$
+
+Med 66 varor blir det förlust, så det behövs minst 67.
+
+**Svar:** 67 varor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företags vinst är $V = 25x - 5\\,000$, och det kan som mest tillverka 300 varor i månaden. Kan företaget nå en vinst på 3 000 kr?`,
+            choices: [
+                `Ja, vid 300 varor`,
+                `Ja, vid 200 varor`,
+                `Nej, företaget går alltid med förlust`,
+                `Nej, största vinsten är 2 500 kr`,
+            ],
+            correct: 3,
+            solution: `Vid 300 varor är vinsten $25 \\cdot 300 - 5\\,000 = 2\\,500$ kr, och det är det mesta som går.
+
+**Svar:** Nej, största vinsten är 2 500 kr.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett UF-företag säljer muggar för 120 kr. Materialet kostar 45 kr per mugg och tryckmaskinen hyrs för 3 000 kr. De vill ha en vinst på 4 500 kr. Hur många muggar måste de sälja?`,
+            answer: { value: 100, unit: 'muggar' },
+            solution: `$$ V = 120x - (3\\,000 + 45x) = 75x - 3\\,000 $$
+
+$$ 75x - 3\\,000 = 4\\,500 $$
+
+$$ 75x = 7\\,500 $$
+
+$$ x = 100 $$
+
+**Svar:** 100 muggar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vad är vinsten $V = I - K$ när ingenting säljs, $x = 0$?`,
+            choices: [
+                `Minus den fasta kostnaden`,
+                `Noll`,
+                `Lika med den fasta kostnaden`,
+                `Lika med priset`,
+            ],
+            correct: 0,
+            solution: `Med $x = 0$ är $I = 0$ och $K = F$, så $V = -F$. Förlusten är lika stor som den fasta kostnaden.
+
+**Svar:** Minus den fasta kostnaden.`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

@@ -63,6 +63,31 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'kavitation',
+    term: 'Kavitation',
+    former: ['kavitation', 'kavitationen', 'kavitationsbubbla', 'kavitationsbubblan',
+             'kavitationsbubblor', 'kavitationsbubblorna'],
+    kort: 'När trycket i en vätska sjunker så lågt att vätskan börjar koka fast den är kall, och små ångbubblor bildas. När trycket stiger igen klappar bubblorna ihop med kraftiga tryckpulser.',
+    relaterade: ['tryckstot', 'viskositet'],
+    body: [
+      { type: 'p', html: 'Vatten kokar vid 100&nbsp;°C, men bara vid vanligt lufttryck. Uppe på ett högt berg, där trycket är lägre, kokar det redan vid en lägre temperatur, och sänker man trycket tillräckligt mycket kokar vattnet vid rumstemperatur. Det är det som händer vid kavitation: någonstans i en vätska blir trycket så lågt att vätskan förångas på stället och det bildas små bubblor fyllda med ånga, trots att vätskan är kall.' },
+      { type: 'p', html: 'Lågt tryck kan uppstå på flera sätt. Vid en propeller som snurrar fort strömmar vattnet så snabbt förbi bladens sugsida, den sida som vetter framåt, att trycket där sjunker kraftigt. I en vätska som får en hård stöt kan en tryckvåg studsa mot en fri yta och komma tillbaka som en våg där trycket sjunker i stället för att stiga. Även pistolräkan utnyttjar fenomenet: den slår ihop sin klo så snabbt att det bildas en kavitationsbubbla, och smällen när bubblan klappar ihop bedövar bytet.' },
+      { type: 'p', html: 'Det dramatiska händer när trycket stiger igen. Ångan i bubblan blir vätska på nytt, och bubblan klappar ihop på en bråkdel av en sekund. Vätskan runt omkring rusar in och krockar i mitten, och det ger en kort men mycket kraftig tryckpuls. Händer det intill en metallyta, som ett pumphjul eller ett propellerblad, slår pulserna med tiden bort små bitar av metallen. Kavitation är därför något ingenjörer försöker undvika, men samma kraft används också med avsikt, till exempel i ultraljudsbad som rengör smycken och instrument.' }
+    ]
+  },
+  {
+    id: 'tryckstot',
+    term: 'Tryckstöt',
+    former: ['tryckstöt', 'tryckstöten', 'tryckstötar', 'tryckstötarna', 'vattenslag', 'vattenslaget'],
+    kort: 'En plötslig och kraftig tryckökning i en vätska som stoppas tvärt, till exempel när en kran stängs snabbt. Tryckökningen färdas genom vätskan som en våg med ljudets hastighet.',
+    relaterade: ['kavitation'],
+    body: [
+      { type: 'p', html: 'Har du hört ett dunk i vattenledningarna när någon stänger en kran snabbt? Det är en tryckstöt, som också kallas vattenslag. Vattnet i röret var på väg framåt, och när kranen stängs måste det stanna. Men allt vatten stannar inte på en gång. Först stannar det som ligger närmast kranen, och det trycks ihop en aning av vattnet bakom som fortfarande rör sig. Den ihoptryckta zonen växer sedan bakåt genom röret som en våg, nästan lika fort som ljudet i vatten, cirka 1&nbsp;500&nbsp;m/s i ett styvt rör. I rör av plast går vågen långsammare, eftersom väggarna ger efter.' },
+      { type: 'p', html: 'Tryckökningen blir stor eftersom vätskor är så svåra att trycka ihop. En bra uppskattning för ett styvt rör är att trycket ökar med vätskans densitet gånger ljudhastigheten gånger den fart vätskan hade. För vatten som strömmar med 1&nbsp;m/s blir det 1&nbsp;000&nbsp;·&nbsp;1&nbsp;500&nbsp;·&nbsp;1 = 1,5&nbsp;miljoner pascal, ungefär femton gånger lufttrycket. Sambandet kallas Joukowskys formel, efter den ryske forskare som undersökte Moskvas vattenledningar på 1890-talet.' },
+      { type: 'p', html: 'När vågen når rörets ände studsar den och går tillbaka, och den kan studsa fram och tillbaka många gånger. Därför kan rören slå flera gånger efter varandra. På vägen tillbaka kan trycket också bli lägre än från början, och blir det tillräckligt lågt bildas ångbubblor. I stora vattenkraftverk och fjärrvärmenät byggs därför särskilda utjämningsschakt och tryckkärl som tar upp stöten, och i hushållen finns slagdämpare som gör samma sak i liten skala.' }
+    ]
+  },
+  {
     id: 'svangmassa',
     term: 'Svängmassa',
     former: ['svängmassa', 'svängmassan', 'svängmassor', 'svängmassorna'],

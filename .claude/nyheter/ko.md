@@ -12,8 +12,8 @@ Format per post:
 
 ## Kö
 
-- **Fallande provrör ger kronformade vätskestrålar (Tokyo University of Agriculture and Technology, Saitama och Imperial College, Yoshiyuki Tagawa)** **[BREVTEASER]** (nominerad 2026-12-06 när proteindropparna löstes in 2026-12-07: ett provrör med vätska som tappas mot bordet skjuter upp en stråle med en krona omkring, och bubblor som uppstår i vätskan verkar vara kronans frön; bildmässig och lätt att sammanfatta) — strömningslära/tryckvågor och kavitation, fallhöjder upp till 12 cm. H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Phys. Rev. Fluids 11, 120508 (1 december 2026), DOI 10.1103/knwt-n9qr, Gallery of Fluid Motion; PDF:en gick att hämta 2026-12-06 (kort artikel, läs hela före publicering). OBS strömning 2026-12-03. Källa (Physics Magazine Snapshot, Physics 19, 166): https://physics.aps.org/articles/v19/166
-  (tillagd 2026-12-02)
+- **Flytväst som själv skapar en nödsignal ur vågornas rörelse (Weihua Li och Michael Dickey m.fl., affiliering ej kontrollerad)** **[BREVTEASER]** (nominerad 2026-12-13 när provrörskronan löstes in 2026-12-14: en flytväst som känner av när bäraren faller i vattnet och driver sin egen nödsignal med rörelseenergi, utan batteri; vardagsnära och lätt att sammanfatta) — ellära/energiomvandling, elektroder av flytande gallium-indium i natriumhydroxid; Physics World anger cirka 2 V med 40 enheter kopplade, under 1 mV till cirka 6 mV vid olika rörelser och en spänningstopp över 30 mV vid fall (kontrollera allt i studien). X. Zhou, H. Lu, J. Wang, Y. Guo, L. Gong, J. Shu, Z. Lv, H. Du, S. Zhang, M. D. Dickey och W. Li, ”Mechano-electrochemical energy harvesting and self-powered sensing via dynamic liquid metal-electrolyte interfaces”, Science Advances 12 (45), eaej0867 (4 november 2026), DOI 10.1126/sciadv.aej0867, öppen; science.org bakom Cloudflare men fulltexten finns i Europe PMC (PMC13733897), kontrollerat 2026-12-13. OBS ellära 2026-12-13. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
+  (tillagd 2026-12-07, uppdaterad 2026-12-13)
 
 - **Tryck på 90 GPa lyfter nickelatsupraledning nära flytande kvävets kokpunkt (Stanford/SLAC, Harold Hwang)** — supraledning/kondenserad materia, tunna membran av Nd₀,₈₅Sr₀,₁₅NiO₂ i diamantstäd, "vi gick så högt vi kunde tills alla diamanter sprack". Y. Lee m.fl., ”High-temperature superconductivity in Nd0.85Sr0.15NiO2 membranes under pressure”, Nature (december 2026), DOI 10.1038/s41586-026-11385-8. Originalet ej kontrollerat (trolig betalvägg, leta förtryck). Källa (Phys.org 2026-12-11): https://phys.org/news/2026-12-pressure-nickelate-superconductivity-liquid-nitrogen.html
   (tillagd 2026-12-12)
@@ -53,9 +53,6 @@ Format per post:
 
 - **Magnetarer på millisekunder (Physics Magazine Viewpoint, Physics 19, 167)** — astronomi; OBS astronomi 2026-12-04. Originalet ej kontrollerat. Källa: https://link.aps.org/doi/10.1103/Physics.19.167
   (tillagd 2026-12-08)
-
-- **Flytväst som själv skapar en nödsignal ur vågornas rörelse (mjuk energiskördare)** — ellära/energiomvandling, vardagsnära. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
-  (tillagd 2026-12-07)
 
 - **Mars vulkaner kan vara vilande, inte utslocknade (ExoMars TGO hittar väteklorid)** — planetfysik/astronomi; OBS astronomi 2026-12-04. Originalet ej kontrollerat. Källa (Physics World, december 2026): https://physicsworld.com/a/martian-volcanos-may-be-dormant-not-extinct/
   (tillagd 2026-12-07)

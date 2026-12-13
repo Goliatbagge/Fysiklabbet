@@ -10,6 +10,8 @@
  */
 window.BEGREPP_LATT = true;
 window.BEGREPP = [
+  {"id":"kavitation","term":"Kavitation","kort":"När trycket i en vätska sjunker så lågt att vätskan börjar koka fast den är kall, och små ångbubblor bildas. När trycket stiger igen klappar bubblorna ihop med kraftiga tryckpulser.","former":["kavitation","kavitationen","kavitationsbubbla","kavitationsbubblan","kavitationsbubblor","kavitationsbubblorna"]},
+  {"id":"tryckstot","term":"Tryckstöt","kort":"En plötslig och kraftig tryckökning i en vätska som stoppas tvärt, till exempel när en kran stängs snabbt. Tryckökningen färdas genom vätskan som en våg med ljudets hastighet.","former":["tryckstöt","tryckstöten","tryckstötar","tryckstötarna","vattenslag","vattenslaget"]},
   {"id":"svangmassa","term":"Svängmassa","kort":"De roterande delarna i ett elnät, generatorer och turbiner som snurrar i takt med växelspänningen. Deras rörelseenergi fungerar som en buffert som tar emot eller lämnar ifrån sig energi när produktion och förbrukning inte är i balans.","former":["svängmassa","svängmassan","svängmassor","svängmassorna"]},
   {"id":"frekvensreglering","term":"Frekvensreglering","kort":"De regler och system som får kraftverken att öka eller minska sin effekt när elnätets frekvens avviker från det bestämda värdet, i Europa 50 hertz.","former":["frekvensreglering","frekvensregleringen","frekvensregleringar","frekvensstyrning","frekvensstyrningen"]},
   {"id":"overgangsstralning","term":"Övergångsstrålning","kort":"Ljus som sänds ut när en laddad partikel, till exempel en elektron, passerar gränsen mellan två material eller far tätt förbi en metallyta.","former":["övergångsstrålning","övergångsstrålningen"]},

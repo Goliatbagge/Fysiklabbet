@@ -107,6 +107,65 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-14-kronan-i-provroret",
+    date: "2026-12-14",
+    title: "Ett provrör som tappas i bordet kan skjuta upp en vätskestråle med en krona omkring",
+    deck: "När ett provrör med silikonolja faller 12,5 centimeter och slår i en hård platta skjuter en tunn stråle upp ur vätskeytan. Forskare i Japan och Storbritannien har filmat hur strålen sedan får sällskap av tunna vätskeväggar som formar sig till en krona, och kronorna tycks hänga ihop med ångbubblor som bildas och klappar ihop nere i vätskan.",
+    category: "Strömningslära",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-14-kronan-i-provroret.jpg",
+    imageAlt: "Fyra svartvita höghastighetsbilder bredvid varandra mot vit bakgrund. I alla står en smal mörk vätskestråle rakt upp från en vätskeyta. I den första syns bara en låg ringformad vätskevägg vid strålens fot. I de följande omges den av genomskinliga, böjda vätskeväggar vars övre kant är vågig med små droppar på topparna, som en krona. I de sista bilderna syns två kronor ovanpå varandra.",
+    imageCredit: "Bild: H. Watanabe m.fl., Physical Review Fluids 11, 120508 (2026), CC BY 4.0. Fyra bilder tagna 3,2, 4,9, 6,6 och 8,2 millisekunder efter nedslaget. Utfylld med vit bakgrund till bredformat, utan figurens etiketter.",
+    tags: ["strömningslära", "tryck", "tryckvåg", "kavitation", "ytspänning", "reflexion", "ljudhastighet", "fritt fall", "höghastighetsfilm", "vätskestråle", "japan"],
+    sources: [
+      { name: "Physics Magazine — Snapshot: Fluid Spouts Made for a King (Physics 19, 166, 1 december 2026)", url: "https://physics.aps.org/articles/v19/166" },
+      { name: "Physical Review Fluids — studien i fulltext (öppen, CC BY 4.0)", url: "https://journals.aps.org/prfluids/abstract/10.1103/knwt-n9qr" },
+      { name: "arXiv — A. Kiyama m.fl., den tidigare studien om tryckvågor och kavitation i provröret (Journal of Fluid Mechanics 2016)", url: "https://arxiv.org/abs/1502.04425" }
+    ],
+    research: {
+      citation: "H. Watanabe, K. Hashimoto, W. K. A. Worby, A. Kiyama, L. Kahouadji, O. K. Matar och Y. Tagawa, ”Jet coronation: Coexistence of compressible and incompressible dynamics”, Physical Review Fluids 11, 120508 (publicerad 1 december 2026), DOI 10.1103/knwt-n9qr.",
+      url: "https://doi.org/10.1103/knwt-n9qr"
+    },
+    larare: {
+      moment: [
+        { label: "Reflexion, transmission och superposition", href: "katalog.html?id=fy2-2.8" },
+        { label: "Vätsketryck", href: "katalog.html?id=fy1-5.3" },
+        { label: "Acceleration och fritt fall", href: "katalog.html?id=fy1-2.4" }
+      ],
+      fragor: [
+        "Provröret faller fritt 12,5 cm innan det slår i plattan. Hur stor är dess fart precis före nedslaget? Varför blir vätskeytan rund och skålformad under fallet, fast den är nästan plan när röret står still?",
+        "En tryckvåg som går uppåt i vätskan studsar mot vätskeytan. Där kan vätskan röra sig fritt: den får dubbelt så stor fart, medan trycket vänds från övertryck till undertryck. Vid botten kan vätskan inte röra sig, och där fördubblas i stället trycket. Jämför med en puls på ett rep mot en lös ände och en fast ände, och låt vätskans rörelse motsvara repets utböjning. Vilken ände liknar vätskeytan, och vilken liknar provrörets botten?",
+        "Forskarna ser att kronorna börjar växa strax efter att ångbubblorna i vätskan klappat ihop, men skriver att mekanismen är oklar. Vad mer skulle behöva mätas för att visa att bubblorna verkligen orsakar kronorna, och inte bara råkar inträffa samtidigt?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Fyll ett provrör till hälften, håll det lodrätt och släpp det ett par decimeter ned i en hård bordsskiva. I samma ögonblick som röret slår i skjuter en tunn vätskestråle upp ur ytan, mycket fortare än röret föll. Fenomenet har varit känt i över femtio år och kallas ofta Pokrovskis försök. Nu har forskare i Japan och Storbritannien filmat vad som händer när nedslaget är kraftigt, och i detalj följt hur strålen då får en krona omkring sig. Kronorna sågs redan i en studie från samma grupp 2016, men nu har forskarna jämfört dem med bubblorna i vätskan över tid.' },
+      { type: 'p', html: 'Studien gjordes av forskargruppen kring Yoshiyuki Tagawa vid Tokyo University of Agriculture and Technology, tillsammans med kollegor vid Saitama University och Imperial College London. Den publicerades i <em>Physical Review Fluids</em> den 1 december, som en del av samlingen Gallery of Fluid Motion, där bilderna från forskarnas prisbelönta poster från 2025 års konferens för strömningsfysiker beskrivs.' },
+
+      { type: 'h2', text: 'Ytan blir en skål under fallet' },
+      { type: 'p', html: 'När provröret står på bordet är vätskeytan nästan plan. Men under det fria fallet faller röret och vätskan lika fort, och vätskan trycker inte längre mot botten: den är tyngdlös. Då tar ytspänningen över. Silikonoljan väter glaset och kryper upp längs väggen, så att ytan blir rund och skålformad, med botten mitt i röret.' },
+      { type: 'p', html: 'När röret slår i plattan får vätskan en kraftig stöt uppåt. Vid ytan riktas rörelsen vinkelrätt mot ytan, och eftersom ytan är skålformad pekar den snett in mot mitten från alla håll. I mitten möts strömmarna och pressas uppåt i en smal stråle. I en tidigare studie från samma grupp rörde sig strålen vid svaga nedslag ungefär 2,2 gånger så fort som vätskeytan direkt efter nedslaget, och ännu fortare när det bildades ångbubblor.' },
+
+      { type: 'h2', text: 'En tryckvåg som studsar' },
+      { type: 'p', html: 'Vätskor räknas ofta som omöjliga att trycka ihop, men vid ett hårt nedslag går det inte att bortse från att de ger efter en aning. Nedslaget skickar en tryckvåg uppåt genom vätskan med ljudets hastighet, i silikonoljan omkring 990&nbsp;m/s. Den når ytan på ungefär en tiondels millisekund, studsar där och går tillbaka nedåt som en våg som sänker trycket igen. När den vågen i sin tur studsar mot botten sjunker trycket långt under det ursprungliga. Blir trycket tillräckligt lågt börjar vätskan koka trots att den är kall: det bildas ångbubblor, något som kallas kavitation.' },
+      { type: 'p', html: 'En grov uppskattning visar hur stora trycken kan bli. Provröret föll 12,5&nbsp;cm och slog alltså i med farten $v = \\sqrt{2 \\cdot g \\cdot h} \\approx 1{,}57\\ \\mathrm{m/s}$. När en vätska med densiteten $\\rho$ stoppas tvärt ökar trycket med ungefär $\\Delta p = \\rho \\cdot c \\cdot v$, där $c$ är ljudhastigheten. För silikonoljan blir det $930 \\cdot 990 \\cdot 1{,}57 \\approx 1{,}4 \\cdot 10^{6}\\ \\mathrm{Pa}$, omkring fjorton gånger lufttrycket. Samma slags tryckstöt får vattenledningar att slå när en kran stängs tvärt.' },
+
+      { type: 'image', src: 'nyheter/bilder/2026-12-14-kronan-i-provroret-2.jpg', alt: 'Fyra grupper av svartvita höghastighetsbilder märkta a till d. a: en ensam smal stråle ur vätskeytan i ett provrör. b: en stråle omgiven av ringar av vätska som stänker ut från strålens fot. c: fyra bilder ur en kolv där ytan bryts upp i små droppar. d: ett helt provrör med bubblor nere i vätskan, och en förstoring där strålen omges av en krona med två våningar.', caption: 'Fyra sätt som vätskeytan kan reagera på nedslaget. a) En ensam slät stråle vid ett svagt nedslag. b) En stråle omgiven av ringformade vätskeväggar vid ett kraftigare. c) I en kolv bryts ytan upp i små droppar. d) En stråle med krona, och samtidigt ångbubblor nere i vätskan.', credit: 'Bild: H. Watanabe m.fl., Physical Review Fluids 11, 120508 (2026), CC BY 4.0' },
+
+      { type: 'h2', text: 'Kronan växer när bubblorna klappar ihop' },
+      { type: 'p', html: 'Forskarna fyllde ett provrör av glas, 14,2&nbsp;mm brett invändigt, med silikonolja till en höjd av 103&nbsp;mm och släppte det från 12,5&nbsp;cm höjd. Två höghastighetskameror filmade samtidigt hela röret och vätskeytan, med 20&nbsp;000 och 30&nbsp;000 bilder per sekund. Strålen bildades direkt efter nedslaget. Omkring 2,3 millisekunder senare började en tunn ringformad vätskevägg växa upp från strålens fot. Kanten på väggen fick små vågor runt om, och vågtopparna växte till en krona med droppar på spetsarna. Sedan kom en andra krona.' },
+      { type: 'p', html: 'Samtidigt försvann ångbubblorna nere i röret och kom tillbaka, flera gånger om. När forskarna jämförde bubblornas volym med kronans höjd över tid såg de ett mönster: den första vätskeväggen började växa efter att bubblorna klappat ihop första gången, och den andra efter att de klappat ihop andra gången. Forskarnas förslag, som gruppen förde fram redan 2016, är att en bubbla som klappar ihop sänder ut en egen tryckpuls, som når den lilla gropen vid strålens fot och kan slunga upp vätska där, på samma sätt som nedslagets tryckvåg skapade själva strålen.' },
+      { type: 'p', html: 'Än så länge är det en hypotes. Forskarna skriver att observationerna tyder på ett samband mellan vätskeväggarna och bubblornas tillväxt och kollaps, men att den detaljerade mekanismen är oklar och kräver fler undersökningar. Det som gör försöket intressant är att två sorters fysik syns på en gång: strålen och kronan beter sig som om vätskan inte gick att trycka ihop, medan bubblorna och tryckpulserna bara uppstår för att den gör det en aning.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Silikonoljan i försöket har omkring tio gånger så hög viskositet som vatten, och dess ytspänning, 20–21&nbsp;mN/m, är mindre än en tredjedel av vattnets.',
+        'Tryckvågens väg från botten till ytan tar ungefär en tiondels millisekund, medan strålen växer under flera millisekunder. Det är därför tryckvågorna kan gå fram och tillbaka i vätskan medan strålen fortfarande håller på att bildas.',
+        'Kavitation är vanlig i tekniken. Den kan skada fartygspropellrar och pumphjul, eftersom bubblorna klappar ihop med våldsamma tryckpulser intill metallen.',
+        'Studiens engelska titel, ”Jet coronation”, är en ordlek. <em>Coronation</em> betyder kröning, och Physics Magazine kallade bilderna vätskefontäner ”gjorda för en kung”.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-13-elnatets-frekvens",
     date: "2026-12-13",
     title: "Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz",

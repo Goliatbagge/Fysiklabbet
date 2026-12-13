@@ -29487,6 +29487,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-1.5': [
+  {
+    question: 'Lös ekvationen $x^2 = 64$.',
+    choices: [
+      '$x = 8$',
+      '$x = \\pm 32$',
+      '$x = 32$',
+      '$x = \\pm 8$',
+    ],
+    correct: 3,
+    why: [
+      'Även $-8$ är en lösning, eftersom $(-8)^2 = 64$.',
+      'Roten ur 64 är 8. Man delar inte med 2.',
+      'Man ska dra roten ur 64, inte dela med 2.',
+      'Både $8^2$ och $(-8)^2$ är 64.',
+    ],
+  },
+  {
+    question: 'Hur många lösningar har $x^2 = -4$?',
+    choices: [
+      'En',
+      'Ingen',
+      'Två',
+      'Fyra',
+    ],
+    correct: 1,
+    why: [
+      'Ingen kvadrat blir negativ, inte ens för ett enda tal.',
+      'Ingen kvadrat är negativ.',
+      'Både $2^2$ och $(-2)^2$ är $+4$, inte $-4$.',
+      'En andragradsekvation har högst två lösningar.',
+    ],
+  },
+  {
+    question: 'Lös ekvationen $4x^2 = 36$.',
+    choices: [
+      '$x = \\pm 9$',
+      '$x = \\pm 6$',
+      '$x = \\pm 3$',
+      '$x = \\pm 4{,}5$',
+    ],
+    correct: 2,
+    why: [
+      'Då har du stannat vid $x^2 = 9$. Roten ska dras ur.',
+      '$\\sqrt{36} = 6$, men först ska båda led delas med 4.',
+      'Dela med 4: $x^2 = 9$, så $x = \\pm 3$.',
+      'Du har delat 36 med 8.',
+    ],
+  },
+  {
+    question: 'En kvadrat har arean $49\\ \\mathrm{m^2}$. Varför är svaret bara 7 m och inte $\\pm 7$ m?',
+    choices: [
+      'En sida kan inte vara negativ',
+      'Ekvationen har bara en lösning',
+      'Roten ur 49 är alltid positiv i en ekvation',
+      'Man räknade fel med minus',
+    ],
+    correct: 0,
+    why: [
+      'Ekvationen $s^2 = 49$ har lösningarna $\\pm 7$, men en längd är positiv.',
+      '$s^2 = 49$ har två lösningar, $7$ och $-7$.',
+      'Ekvationen har två lösningar. Det är sammanhanget som väljer den positiva.',
+      'Ingenting är felräknat. Den negativa lösningen är bara inte rimlig.',
+    ],
+  },
+],
+'ma2a-1.6': [
+  {
+    question: 'Lös ekvationen $(x - 4)(x + 1) = 0$.',
+    choices: [
+      '$x_1 = -4,\\ x_2 = 1$',
+      '$x = 4$',
+      '$x_1 = 4,\\ x_2 = -1$',
+      '$x_1 = 4,\\ x_2 = 1$',
+    ],
+    correct: 2,
+    why: [
+      'Tecknen blev omvända: $x - 4 = 0$ ger $x = 4$.',
+      'Även $x + 1 = 0$ ger en lösning.',
+      '$x - 4 = 0$ ger 4 och $x + 1 = 0$ ger $-1$.',
+      '$x + 1 = 0$ ger $x = -1$.',
+    ],
+  },
+  {
+    question: 'Vilken ekvation kan lösas direkt med nollproduktmetoden?',
+    choices: [
+      '$x(x - 2) = 0$',
+      '$x(x - 2) = 3$',
+      '$x^2 - 2 = 5$',
+      '$x + 2 = 0 + x$',
+    ],
+    correct: 0,
+    why: [
+      'Produkten är 0, så någon faktor är 0.',
+      'Det står 3 i högra ledet, inte 0.',
+      'Det står ingen produkt lika med 0.',
+      'Det är ingen produkt, och $x$ tar ut varandra.',
+    ],
+  },
+  {
+    question: 'Faktorisera och lös $x^2 + 8x = 0$.',
+    choices: [
+      '$x_1 = 0,\\ x_2 = 8$',
+      '$x = -8$',
+      '$x = 8$',
+      '$x_1 = 0,\\ x_2 = -8$',
+    ],
+    correct: 3,
+    why: [
+      '$x + 8 = 0$ ger $x = -8$.',
+      'Även $x = 0$ är en lösning.',
+      'Både tecknet och lösningen $x = 0$ är fel.',
+      '$x(x + 8) = 0$ ger $x = 0$ eller $x = -8$.',
+    ],
+  },
+  {
+    question: 'Varför ska man inte dividera båda led med $x$ i $x^2 = 5x$?',
+    choices: [
+      'Det blir fel tecken',
+      'Lösningen $x = 0$ försvinner',
+      'Man får inte dividera med 5',
+      'Ekvationen blir svårare',
+    ],
+    correct: 1,
+    why: [
+      'Tecknen ändras inte av att man dividerar med $x$.',
+      '$x$ kan vara 0, och med 0 får man inte dividera.',
+      'Det är $x$ man dividerar med, inte 5.',
+      'Den blir enklare, men en lösning försvinner.',
+    ],
+  },
+],
+'ma2a-1.7': [
+  {
+    question: 'Vad är $p$ och $q$ i $x^2 - 6x + 2 = 0$?',
+    choices: [
+      '$p = 6,\\ q = 2$',
+      '$p = -6,\\ q = -2$',
+      '$p = 2,\\ q = -6$',
+      '$p = -6,\\ q = 2$',
+    ],
+    correct: 3,
+    why: [
+      'Minustecknet framför $6x$ hör till $p$.',
+      '$q$ är $+2$.',
+      '$p$ står framför $x$ och $q$ är det ensamma talet.',
+      'Tecknen följer med: $p = -6$ och $q = 2$.',
+    ],
+  },
+  {
+    question: 'Lös $x^2 + 2x - 3 = 0$.',
+    choices: [
+      '$x_1 = -1,\\ x_2 = 3$',
+      '$x_1 = 1,\\ x_2 = -3$',
+      '$x_1 = 2,\\ x_2 = -2$',
+      '$x = 1$',
+    ],
+    correct: 1,
+    why: [
+      '$-\\dfrac{p}{2} = -1$, inte $+1$.',
+      '$x = -1 \\pm \\sqrt{1 + 3} = -1 \\pm 2$.',
+      'Glöm inte $-\\dfrac{p}{2}$ före rottecknet.',
+      'Även $-1 - 2 = -3$ är en lösning.',
+    ],
+  },
+  {
+    question: 'Vad ska man göra först med $3x^2 + 6x - 9 = 0$?',
+    choices: [
+      'Sätta $p = 6$ och $q = -9$',
+      'Dra roten ur båda led',
+      'Dividera båda led med 3',
+      'Dividera båda led med $x$',
+    ],
+    correct: 2,
+    why: [
+      'Det går först när ekvationen står på normalform.',
+      'Det fungerar bara när det saknas $x$-term.',
+      'Formeln kräver att det står 1 framför $x^2$.',
+      'Då kan en lösning försvinna, och det ger ingen normalform.',
+    ],
+  },
+  {
+    question: 'Under rottecknet i *pq*-formeln blir det $-5$. Vad betyder det?',
+    choices: [
+      'Ekvationen saknar lösning',
+      'Det finns två lösningar',
+      'Lösningen är $x = -5$',
+      'Man har räknat fel',
+    ],
+    correct: 0,
+    why: [
+      'Det finns inget tal vars kvadrat är negativ.',
+      'Två lösningar får man när talet är positivt.',
+      'Talet under roten är ingen lösning.',
+      'Det kan vara rätt: ekvationen kan sakna lösning.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

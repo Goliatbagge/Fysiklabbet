@@ -99,6 +99,25 @@
     vard: { Y: 'V', X: 't', ms: '200', ks: '125', ys: '950', ds: '750', xs: '6', psv: 'Svar: 6 timmar' }
   };
   /* ===== slut ma2a-1.1 ===== */
+  /* ===== ma2a-1.5 ===== */
+  /* Exempel 3: Y = k·X² (k = 1 för kvadratiska ytor), lös ut X.
+   * Tabellen är genererad tillsammans med textlösningarna (samma tal). */
+  var KVADRAT = {
+    standard: { Y: 'A', X: 's', ks: '', ys: '625', qs: '625', rs: '25', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 25 m' },
+    barn: { Y: 'A', X: 's', ks: '', ys: '6,25', qs: '6,25', rs: '2,5', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 2,5 m' },
+    bygg: { Y: 'A', X: 's', ks: '', ys: '30,25', qs: '30,25', rs: '5,5', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 5,5 m' },
+    el: { Y: 'P', X: 'I', ks: '20', ys: '500', qs: '25', rs: '5', neg: 'Vi söker strömmens storlek, som är positiv.', psv: 'Svar: 5 A' },
+    fordon: { Y: 's', X: 'v', ks: '0,005', ys: '32', qs: '6 400', rs: '80', neg: 'Farten är positiv.', psv: 'Svar: 80 km/h' },
+    frisor: { Y: 'A', X: 's', ks: '', ys: '20,25', qs: '20,25', rs: '4,5', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 4,5 m' },
+    handel: { Y: 'A', X: 's', ks: '', ys: '144', qs: '144', rs: '12', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 12 m' },
+    hotell: { Y: 'A', X: 's', ks: '', ys: '64', qs: '64', rs: '8', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 8 m' },
+    industri: { Y: 'A', X: 's', ks: '', ys: '0,49', qs: '0,49', rs: '0,7', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 0,7 m' },
+    natur: { Y: 'A', X: 's', ks: '', ys: '2 500', qs: '2 500', rs: '50', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 50 m' },
+    restaurang: { Y: 'A', X: 's', ks: '', ys: '1 600', qs: '1 600', rs: '40', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 40 cm' },
+    vvs: { Y: 'A', X: 's', ks: '', ys: '6,76', qs: '6,76', rs: '2,6', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 2,6 m' },
+    vard: { Y: 'A', X: 's', ks: '', ys: '100', qs: '100', rs: '10', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 10 cm' }
+  };
+  /* ===== slut ma2a-1.5 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -540,6 +559,295 @@
     medRegel(T, F, 'Andra kvadreringsregeln: a^2-2ab+b^2=(a-b)^2', '=(x-6)^2', padL, y);
     y += 2.6 * F;
     svar(T, 'Svar: (x-6)^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+  /* ================= ma2a-1.5 Ekvationer av typen x² = a ================= */
+
+  /* Dela en tankerad i rader om högst max tecken. */
+  function radbryt(text, max) {
+    var ord = text.split(' '), rader = [], rad = '';
+    ord.forEach(function (o) {
+      if (rad && (rad + ' ' + o).length > max) { rader.push(rad); rad = o; } else rad = rad ? rad + ' ' + o : o;
+    });
+    if (rad) rader.push(rad);
+    return rader.map(function (r) { return [[r]]; });
+  }
+  /* Roten ur båda led som egen rad: X=±√q, sedan X=±r (ROTEN UR BÅDA LED
+   * SOM EGEN RAD). Returnerar y för raden med ±r. */
+  function rotRader(T, F, X, qs, rs, padL, y, ungefar) {
+    var xx = T.str(X + '=±', padL, y);
+    T.rot(qs, xx + 0.15 * F, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str(X + (ungefar ? '≈±' : '=±') + rs, padL, y);
+    T.stepEnd();
+    return y;
+  }
+
+  /* Ex 1: a) x²=49, b) 3x²−12=0. Båda redovisningslägena (b). */
+  window.HANDSKRIFT.registrera('ma2a-xkvadrat', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('b) 3x^2-12=0') + 0.9 * F;
+    tanke(20, [[['Jag drar roten ur båda led.']], [['Både 7 och -7 i kvadrat blir 49.']]], 0);
+    y = 230;
+    T.str('a) x^2=49', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = rotRader(T, F, 'x', '49', '7', padL, y);
+    y += 2.4 * F;
+    svar(T, 'Svar: x=±7', padL, y);
+
+    tanke(y, [[['Först får jag x^2 ensamt,']], [['sedan drar jag roten ur.']]]);
+    y += 4.0 * F;
+    T.str('b) 3x^2-12=0', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+12', xw, '3x^2-12=0');
+    T.str('3x^2=12', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', xw, '3x^2=12');
+    T.str('x^2=4', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = rotRader(T, F, 'x', '4', '2', padL, y);
+    y += 2.4 * F;
+    svar(T, 'Svar: x=±2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* Ex 2: a) x²=20 (räknare), b) x²+9=0 saknar lösning. */
+  window.HANDSKRIFT.registrera('ma2a-xkvadratrot', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('b) x^2+9=0') + 0.9 * F;
+    tanke(20, [[['Roten ur 20 går inte jämnt upp.']], [['Jag tar räknaren till hjälp.']]], 0);
+    y = 230;
+    T.str('a) x^2=20', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = rotRader(T, F, 'x', '20', '4,47', padL, y, true);
+    y += 2.4 * F;
+    svar(T, 'Svar: x≈±4,47', padL, y);
+
+    y += 4.0 * F;
+    T.str('b) x^2+9=0', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-9', xw, 'x^2+9=0');
+    T.str('x^2=-9', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Ingen kvadrat är negativ. Inget']], [['tal i kvadrat blir -9.']]]);
+    y += 2.6 * F;
+    xx = T.str('Svar: Ekvationen saknar lösning', padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* Ex 3: Y = k·X² med 13 varianter (tabellen KVADRAT). k saknas (ks '')
+   * för kvadratiska ytor: då behövs ingen division. */
+  window.HANDSKRIFT.registrera('ma2a-kvadratyta', function (cfg, F) {
+    var d = variant(KVADRAT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var hl = d.ks ? d.ks + '·' + d.X + '^2' : d.X + '^2';
+    var rad1 = d.ys + '=' + hl;
+    var xw = padL + T.adv(rad1) + 0.9 * F;
+    tanke(20, [[['Jag sätter in ' + d.Y + '=' + d.ys + ' i formeln']], [['och löser ut ' + d.X + '.']]], 0);
+    y = 230;
+    T.str(d.Y + '=' + hl, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str(rad1, padL, y);
+    T.stepEnd();
+    if (d.ks) {
+      y = ekvOp(y, '/' + d.ks, xw, rad1, { dyVagg: 2.6 });
+      T.str(d.qs + '=' + d.X + '^2', padL, y);
+      T.stepEnd();
+    }
+    y += 2.6 * F;
+    T.str(d.X + '^2=' + d.qs, padL, y);
+    T.stepEnd();
+    tanke(y, [[['Roten ur båda led ger']], [['två lösningar.']]]);
+    y += 2.8 * F;
+    y = rotRader(T, F, d.X, d.qs, d.rs, padL, y);
+    tanke(y, radbryt(d.neg, 26));
+    y += 2.6 * F;
+    svar(T, d.psv, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.6 Nollproduktmetoden ================= */
+
+  /* "f1=0  eller  f2=0" och lösningarna rakt under. */
+  var NP_X2 = 330;
+  function ellerRad(T, F, v1, v2, padL, y) {
+    T.str(v1, padL, y);
+    T.pause(200);
+    T.str('eller', padL + NP_X2 - 3.2 * F, y, null, 0.62);
+    T.pause(200);
+    T.str(v2, padL + NP_X2, y);
+    T.stepEnd();
+  }
+  function losRad(T, F, l1, l2, padL, y) {
+    T.str(l1, padL, y);
+    T.pause(260);
+    T.str(l2, padL + NP_X2, y);
+    T.stepEnd();
+  }
+
+  window.HANDSKRIFT.registrera('ma2a-nollprod', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('a) (x-3)(x+5)=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Produkten är 0, så någon av']], [['parenteserna måste vara 0.']]]);
+    y += 2.8 * F;
+    ellerRad(T, F, 'x-3=0', 'x+5=0', padL, y);
+    y += 2.6 * F;
+    losRad(T, F, 'x_1=3', 'x_2=-5', padL, y);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=3, x_2=-5', padL, y);
+
+    y += 4.2 * F;
+    T.str('b) x(2x-7)=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Faktorerna är x och 2x-7.']]]);
+    y += 2.8 * F;
+    ellerRad(T, F, 'x=0', '2x-7=0', padL, y);
+    y += 2.6 * F;
+    T.str('2x=7', padL + NP_X2, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    losRad(T, F, 'x_1=0', 'x_2=3,5', padL, y);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=0, x_2=3,5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 2: x²−6x=0. x bryts ut (parentesen stängs sist). */
+  window.HANDSKRIFT.registrera('ma2a-nollprodbryt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T);
+    T.str('x^2-6x=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Båda termerna innehåller x.']], [['Jag bryter ut x.']]]);
+    y += 2.6 * F;
+    xx = T.str('x(', padL, y);
+    T.pause(200);
+    xx = T.str('x', xx, y);
+    T.pause(200);
+    T.str('-6)=0', xx, y);
+    T.stepEnd();
+    tanke(y, [[['Nu är det en produkt som är 0.']]]);
+    y += 2.8 * F;
+    ellerRad(T, F, 'x=0', 'x-6=0', padL, y);
+    y += 2.6 * F;
+    losRad(T, F, 'x_1=0', 'x_2=6', padL, y);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=0, x_2=6', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 3: 3x²=12x. Allt till ett led (båda redovisningslägena), bryt ut 3x. */
+  window.HANDSKRIFT.registrera('ma2a-nollprodekv', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('3x^2-12x=0') + 0.9 * F;
+    tanke(20, [[['Jag dividerar inte med x, då']], [['försvinner lösningen x=0.']], [['Jag samlar allt i ett led.']]], 0);
+    y = 240;
+    T.str('3x^2=12x', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-12x', xw, '3x^2=12x');
+    T.str('3x^2-12x=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Båda termerna innehåller 3x.']], [['Jag bryter ut 3x.']]]);
+    y += 2.6 * F;
+    xx = T.str('3x(', padL, y);
+    T.pause(200);
+    xx = T.str('x', xx, y);
+    T.pause(200);
+    T.str('-4)=0', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    ellerRad(T, F, '3x=0', 'x-4=0', padL, y);
+    y += 2.6 * F;
+    losRad(T, F, 'x_1=0', 'x_2=4', padL, y);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=0, x_2=4', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.7 pq-formeln ================= */
+
+  /* Insättning i pq-formeln: rubrik, x=m±√(inre), x=m±√v, (x=m±r),
+   * x_1 och x_2. o: { rubrik, m, inre, v, r, x1, x2, ungefar } */
+  function pqRader(T, F, padL, y, o, tanke) {
+    T.str(o.rubrik, padL, y - 2.1 * F, null, 0.62);
+    var xx = T.str('x=' + o.m + '±', padL, y);
+    T.rot(o.inre, xx + 0.15 * F, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('x=' + o.m + '±', padL, y);
+    xx = T.rot(o.v, xx + 0.15 * F, y);
+    if (o.r) xx = T.str('=' + o.m + '±' + o.r, xx, y);
+    T.stepEnd();
+    if (o.tanke2) tanke(y, o.tanke2);
+    y += 3.0 * F;
+    T.str(o.x1, padL, y);
+    T.pause(260);
+    T.str(o.x2, padL + 300, y);
+    T.stepEnd();
+    return y;
+  }
+
+  window.HANDSKRIFT.registrera('ma2a-pq1', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('x^2+2x-15=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Normalform med p=2 och q=-15.']], [['Halva p är 1, så -p/2=-1.']]]);
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=2 och q=-15 i formeln', m: '-1', inre: '1^2+15', v: '16', r: '4',
+      x1: 'x_1=-1+4=3', x2: 'x_2=-1-4=-5' }, tanke);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=3, x_2=-5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 2: dela med 2 först (båda redovisningslägena). */
+  window.HANDSKRIFT.registrera('ma2a-pq2', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('2x^2-8x-10=0') + 0.9 * F;
+    tanke(20, [[['Framför x^2 står 2. Formeln kräver']], [['1, så jag dividerar med 2 först.']]], 0);
+    y = 230;
+    T.str('2x^2-8x-10=0', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/2', xw, '2x^2-8x-10=0');
+    T.str('x^2-4x-5=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['p=-4 och q=-5.']], [['-p/2=2.']]]);
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=-4 och q=-5 i formeln', m: '2', inre: '2^2+5', v: '9', r: '3',
+      x1: 'x_1=2+3=5', x2: 'x_2=2-3=-1' }, tanke);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1=5, x_2=-1', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* Ex 3: roten går inte jämnt upp, svar med två decimaler. */
+  window.HANDSKRIFT.registrera('ma2a-pq3', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('x^2-3x-2=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['p=-3 och q=-2. Halva p är']], [['-1,5, så -p/2=1,5.']]]);
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=-3 och q=-2 i formeln', m: '1,5', inre: '1,5^2+2', v: '4,25',
+      tanke2: [[['Roten ur 4,25 går inte jämnt']], [['upp. Jag använder räknaren.']]],
+      x1: 'x_1≈3,56', x2: 'x_2≈-0,56' }, tanke);
+    y += 2.6 * F;
+    svar(T, 'Svar: x_1≈3,56, x_2≈-0,56', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 })();

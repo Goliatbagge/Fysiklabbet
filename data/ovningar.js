@@ -283983,6 +283983,1669 @@ $$ x^2 + 2xy + y^2 = (x + y)^2 = 7^2 = 49 $$
 **Svar:** 49`,
         },
     ],
+    'ma2a-1.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 36$.`,
+            choices: [
+                `$x = 6$`,
+                `$x = 18$`,
+                `$x = \\pm 6$`,
+                `$x = \\pm 18$`,
+            ],
+            correct: 2,
+            solution: `Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{36} $$
+
+$$ x = \\pm 6 $$
+
+**Svar:** $x = \\pm 6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 100$.`,
+            choices: [
+                `$x = \\pm 10$`,
+                `$x = 10$`,
+                `$x = \\pm 50$`,
+                `$x = -10$`,
+            ],
+            correct: 0,
+            solution: `$$ x = \\pm\\sqrt{100} $$
+
+$$ x = \\pm 10 $$
+
+**Svar:** $x = \\pm 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 16 = 0$.`,
+            choices: [
+                `$x = \\pm 8$`,
+                `$x = 4$`,
+                `$x = 16$`,
+                `$x = \\pm 4$`,
+            ],
+            correct: 3,
+            solution: `Vi adderar 16 i båda led:
+
+$$ x^2 = 16 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{16} $$
+
+$$ x = \\pm 4 $$
+
+**Svar:** $x = \\pm 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x^2 = 50$.`,
+            choices: [
+                `$x = \\pm 25$`,
+                `$x = \\pm 5$`,
+                `$x = \\pm 10$`,
+                `$x = 5$`,
+            ],
+            correct: 1,
+            solution: `Vi dividerar båda led med 2:
+
+$$ x^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{25} $$
+
+$$ x = \\pm 5 $$
+
+**Svar:** $x = \\pm 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = -9$.`,
+            choices: [
+                `$x = \\pm 3$`,
+                `$x = -3$`,
+                `Ekvationen saknar lösning`,
+                `$x = \\pm 4{,}5$`,
+            ],
+            correct: 2,
+            solution: `Ingen kvadrat är negativ, så inget tal $x$ ger $x^2 = -9$.
+
+**Svar:** Ekvationen saknar lösning.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kvadratisk tomt har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 900 m². Hur lång är sidan?`,
+            answer: { value: 30, unit: 'm' },
+            solution: `Vi sätter in $A = 900$:
+
+$$ 900 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{900} $$
+
+$$ s = \\pm 30 $$
+
+En sida kan inte vara negativ, så bara $s = 30$ är ett rimligt svar.
+
+**Svar:** Sidan är 30 m.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola bygger en kvadratisk sandlåda med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 4 m². Hur lång är sidan?`,
+                    answer: { value: 2, unit: 'm' },
+                    solution: `Vi sätter in $A = 4$:
+
+$$ 4 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{4} $$
+
+$$ s = \\pm 2 $$
+
+En sida kan inte vara negativ, så bara $s = 2$ är ett rimligt svar.
+
+**Svar:** Sidan är 2 m.`,
+                },
+                bygg: {
+                    question: `Ett kvadratiskt golv har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 36 m². Hur lång är sidan?`,
+                    answer: { value: 6, unit: 'm' },
+                    solution: `Vi sätter in $A = 36$:
+
+$$ 36 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{36} $$
+
+$$ s = \\pm 6 $$
+
+En sida kan inte vara negativ, så bara $s = 6$ är ett rimligt svar.
+
+**Svar:** Sidan är 6 m.`,
+                },
+                el: {
+                    question: `I ett värmeelement med resistansen 20 Ω är effekten $P = 20 \\cdot I^2$, där $P$ är effekten i watt och $I$ är strömmen i ampere. Effekten är 180 W. Hur stor är strömmen?`,
+                    answer: { value: 3, unit: 'A' },
+                    solution: `Vi sätter in $P = 180$:
+
+$$ 180 = 20 \\cdot I^2 $$
+
+Vi dividerar båda led med 20:
+
+$$ \\dfrac{180}{20} = \\dfrac{20 \\cdot I^2}{20} $$
+
+$$ 9 = I^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ I = \\pm\\sqrt{9} $$
+
+$$ I = \\pm 3 $$
+
+Vi söker strömmens storlek, som är positiv, så bara $I = 3$ är ett rimligt svar.
+
+**Svar:** Strömmen är 3 A.`,
+                },
+                fordon: {
+                    question: `På torr asfalt är en bils bromssträcka ungefär $s = 0{,}005 \\cdot v^2$, där $s$ är bromssträckan i meter och $v$ är farten i km/h. Bromssträckan var 50 m. Hur fort körde bilen?`,
+                    answer: { value: 100, unit: 'km/h' },
+                    solution: `Vi sätter in $s = 50$:
+
+$$ 50 = 0{,}005 \\cdot v^2 $$
+
+Vi dividerar båda led med 0,005:
+
+$$ \\dfrac{50}{0{,}005} = \\dfrac{0{,}005 \\cdot v^2}{0{,}005} $$
+
+$$ 10\\,000 = v^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ v = \\pm\\sqrt{10\\,000} $$
+
+$$ v = \\pm 100 $$
+
+Farten är positiv, så bara $v = 100$ är ett rimligt svar.
+
+**Svar:** Bilen körde 100 km/h.`,
+                },
+                frisor: {
+                    question: `En frisörsalong har ett kvadratiskt golv med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 49 m². Hur lång är sidan?`,
+                    answer: { value: 7, unit: 'm' },
+                    solution: `Vi sätter in $A = 49$:
+
+$$ 49 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{49} $$
+
+$$ s = \\pm 7 $$
+
+En sida kan inte vara negativ, så bara $s = 7$ är ett rimligt svar.
+
+**Svar:** Sidan är 7 m.`,
+                },
+                handel: {
+                    question: `En butik har en kvadratisk säljyta med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 400 m². Hur lång är sidan?`,
+                    answer: { value: 20, unit: 'm' },
+                    solution: `Vi sätter in $A = 400$:
+
+$$ 400 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{400} $$
+
+$$ s = \\pm 20 $$
+
+En sida kan inte vara negativ, så bara $s = 20$ är ett rimligt svar.
+
+**Svar:** Sidan är 20 m.`,
+                },
+                hotell: {
+                    question: `Ett hotell har en kvadratisk pool med sidan $s$ meter. Poolens yta är $A = s^2$ kvadratmeter. Arean är 100 m². Hur lång är sidan?`,
+                    answer: { value: 10, unit: 'm' },
+                    solution: `Vi sätter in $A = 100$:
+
+$$ 100 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{100} $$
+
+$$ s = \\pm 10 $$
+
+En sida kan inte vara negativ, så bara $s = 10$ är ett rimligt svar.
+
+**Svar:** Sidan är 10 m.`,
+                },
+                industri: {
+                    question: `En kvadratisk stålplåt har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 0,81 m². Hur lång är sidan?`,
+                    answer: { value: 0.9, unit: 'm' },
+                    solution: `Vi sätter in $A = 0{,}81$:
+
+$$ 0{,}81 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{0{,}81} $$
+
+$$ s = \\pm 0{,}9 $$
+
+En sida kan inte vara negativ, så bara $s = 0{,}9$ är ett rimligt svar.
+
+**Svar:** Sidan är 0,9 m.`,
+                },
+                natur: {
+                    question: `En kvadratisk hage har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 3 600 m². Hur lång är sidan?`,
+                    answer: { value: 60, unit: 'm' },
+                    solution: `Vi sätter in $A = 3\\,600$:
+
+$$ 3\\,600 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{3\\,600} $$
+
+$$ s = \\pm 60 $$
+
+En sida kan inte vara negativ, så bara $s = 60$ är ett rimligt svar.
+
+**Svar:** Sidan är 60 m.`,
+                },
+                restaurang: {
+                    question: `En kvadratisk bakplåt har sidan $s$ centimeter. Arean är $A = s^2$ kvadratcentimeter. Arean är 900 cm². Hur lång är sidan?`,
+                    answer: { value: 30, unit: 'cm' },
+                    solution: `Vi sätter in $A = 900$:
+
+$$ 900 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{900} $$
+
+$$ s = \\pm 30 $$
+
+En sida kan inte vara negativ, så bara $s = 30$ är ett rimligt svar.
+
+**Svar:** Sidan är 30 cm.`,
+                },
+                vvs: {
+                    question: `Ett kvadratiskt badrumsgolv har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 9 m². Hur lång är sidan?`,
+                    answer: { value: 3, unit: 'm' },
+                    solution: `Vi sätter in $A = 9$:
+
+$$ 9 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{9} $$
+
+$$ s = \\pm 3 $$
+
+En sida kan inte vara negativ, så bara $s = 3$ är ett rimligt svar.
+
+**Svar:** Sidan är 3 m.`,
+                },
+                vard: {
+                    question: `Ett kvadratiskt sårförband har sidan $s$ centimeter. Arean är $A = s^2$ kvadratcentimeter. Arean är 64 cm². Hur lång är sidan?`,
+                    answer: { value: 8, unit: 'cm' },
+                    solution: `Vi sätter in $A = 64$:
+
+$$ 64 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{64} $$
+
+$$ s = \\pm 8 $$
+
+En sida kan inte vara negativ, så bara $s = 8$ är ett rimligt svar.
+
+**Svar:** Sidan är 8 cm.`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 0$.`,
+            choices: [
+                `$x = 0$`,
+                `$x = \\pm 1$`,
+                `Ekvationen saknar lösning`,
+                `$x = 1$`,
+            ],
+            correct: 0,
+            solution: `Det enda tal som i kvadrat blir 0 är 0. Ekvationen har en lösning.
+
+**Svar:** $x = 0$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 7 = 32$.`,
+            choices: [
+                `$x = \\pm \\sqrt{39}$`,
+                `$x = \\pm 25$`,
+                `$x = 5$`,
+                `$x = \\pm 5$`,
+            ],
+            correct: 3,
+            solution: `Vi subtraherar 7 i båda led:
+
+$$ x^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{25} $$
+
+$$ x = \\pm 5 $$
+
+**Svar:** $x = \\pm 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x^2 - 20 = 0$.`,
+            choices: [
+                `$x = \\pm 4$`,
+                `$x = \\pm 2$`,
+                `$x = \\pm 20$`,
+                `$x = 2$`,
+            ],
+            correct: 1,
+            solution: `Vi adderar 20 i båda led:
+
+$$ 5x^2 = 20 $$
+
+Vi dividerar båda led med 5:
+
+$$ x^2 = 4 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{4} $$
+
+$$ x = \\pm 2 $$
+
+**Svar:** $x = \\pm 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $x^2 = 12$. Ange den positiva lösningen med två decimaler.`,
+            answer: { value: 3.46, unit: '' },
+            solution: `Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{12} $$
+
+$$ x \\approx \\pm 3{,}46 $$
+
+**Svar:** Den positiva lösningen är $x \\approx 3{,}46$.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kvadratisk tomt har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 500 m². Hur lång är sidan? Svara med en decimal.`,
+            answer: { value: 22.4, unit: 'm' },
+            solution: `Vi sätter in $A = 500$:
+
+$$ 500 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{500} $$
+
+$$ s \\approx \\pm 22{,}4 $$
+
+En sida kan inte vara negativ, så bara $s = 22{,}4$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 22,4 m.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En förskola bygger en kvadratisk sandlåda med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 5 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 2.2, unit: 'm' },
+                    solution: `Vi sätter in $A = 5$:
+
+$$ 5 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{5} $$
+
+$$ s \\approx \\pm 2{,}2 $$
+
+En sida kan inte vara negativ, så bara $s = 2{,}2$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 2,2 m.`,
+                },
+                bygg: {
+                    question: `Ett kvadratiskt golv har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 40 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 6.3, unit: 'm' },
+                    solution: `Vi sätter in $A = 40$:
+
+$$ 40 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{40} $$
+
+$$ s \\approx \\pm 6{,}3 $$
+
+En sida kan inte vara negativ, så bara $s = 6{,}3$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 6,3 m.`,
+                },
+                el: {
+                    question: `I ett värmeelement med resistansen 20 Ω är effekten $P = 20 \\cdot I^2$, där $P$ är effekten i watt och $I$ är strömmen i ampere. Effekten är 300 W. Hur stor är strömmen? Svara med en decimal.`,
+                    answer: { value: 3.9, unit: 'A' },
+                    solution: `Vi sätter in $P = 300$:
+
+$$ 300 = 20 \\cdot I^2 $$
+
+Vi dividerar båda led med 20:
+
+$$ \\dfrac{300}{20} = \\dfrac{20 \\cdot I^2}{20} $$
+
+$$ 15 = I^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ I = \\pm\\sqrt{15} $$
+
+$$ I \\approx \\pm 3{,}9 $$
+
+Vi söker strömmens storlek, som är positiv, så bara $I = 3{,}9$ är ett rimligt svar.
+
+**Svar:** Strömmen är cirka 3,9 A.`,
+                },
+                fordon: {
+                    question: `På torr asfalt är en bils bromssträcka ungefär $s = 0{,}005 \\cdot v^2$, där $s$ är bromssträckan i meter och $v$ är farten i km/h. Bromssträckan var 40 m. Hur fort körde bilen? Avrunda till hela tal.`,
+                    answer: { value: 89, unit: 'km/h' },
+                    solution: `Vi sätter in $s = 40$:
+
+$$ 40 = 0{,}005 \\cdot v^2 $$
+
+Vi dividerar båda led med 0,005:
+
+$$ \\dfrac{40}{0{,}005} = \\dfrac{0{,}005 \\cdot v^2}{0{,}005} $$
+
+$$ 8\\,000 = v^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ v = \\pm\\sqrt{8\\,000} $$
+
+$$ v \\approx \\pm 89 $$
+
+Farten är positiv, så bara $v = 89$ är ett rimligt svar.
+
+**Svar:** Bilen körde cirka 89 km/h.`,
+                },
+                frisor: {
+                    question: `En frisörsalong har ett kvadratiskt golv med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 30 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 5.5, unit: 'm' },
+                    solution: `Vi sätter in $A = 30$:
+
+$$ 30 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{30} $$
+
+$$ s \\approx \\pm 5{,}5 $$
+
+En sida kan inte vara negativ, så bara $s = 5{,}5$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 5,5 m.`,
+                },
+                handel: {
+                    question: `En butik har en kvadratisk säljyta med sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 300 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 17.3, unit: 'm' },
+                    solution: `Vi sätter in $A = 300$:
+
+$$ 300 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{300} $$
+
+$$ s \\approx \\pm 17{,}3 $$
+
+En sida kan inte vara negativ, så bara $s = 17{,}3$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 17,3 m.`,
+                },
+                hotell: {
+                    question: `Ett hotell har en kvadratisk pool med sidan $s$ meter. Poolens yta är $A = s^2$ kvadratmeter. Arean är 75 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 8.7, unit: 'm' },
+                    solution: `Vi sätter in $A = 75$:
+
+$$ 75 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{75} $$
+
+$$ s \\approx \\pm 8{,}7 $$
+
+En sida kan inte vara negativ, så bara $s = 8{,}7$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 8,7 m.`,
+                },
+                industri: {
+                    question: `En kvadratisk stålplåt har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 0,5 m². Hur lång är sidan? Svara med två decimaler.`,
+                    answer: { value: 0.71, unit: 'm' },
+                    solution: `Vi sätter in $A = 0{,}5$:
+
+$$ 0{,}5 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{0{,}5} $$
+
+$$ s \\approx \\pm 0{,}71 $$
+
+En sida kan inte vara negativ, så bara $s = 0{,}71$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 0,71 m.`,
+                },
+                natur: {
+                    question: `En kvadratisk hage har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 2 000 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 44.7, unit: 'm' },
+                    solution: `Vi sätter in $A = 2\\,000$:
+
+$$ 2\\,000 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{2\\,000} $$
+
+$$ s \\approx \\pm 44{,}7 $$
+
+En sida kan inte vara negativ, så bara $s = 44{,}7$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 44,7 m.`,
+                },
+                restaurang: {
+                    question: `En kvadratisk bakplåt har sidan $s$ centimeter. Arean är $A = s^2$ kvadratcentimeter. Arean är 1 200 cm². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 34.6, unit: 'cm' },
+                    solution: `Vi sätter in $A = 1\\,200$:
+
+$$ 1\\,200 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{1\\,200} $$
+
+$$ s \\approx \\pm 34{,}6 $$
+
+En sida kan inte vara negativ, så bara $s = 34{,}6$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 34,6 cm.`,
+                },
+                vvs: {
+                    question: `Ett kvadratiskt badrumsgolv har sidan $s$ meter. Arean är $A = s^2$ kvadratmeter. Arean är 8 m². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 2.8, unit: 'm' },
+                    solution: `Vi sätter in $A = 8$:
+
+$$ 8 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{8} $$
+
+$$ s \\approx \\pm 2{,}8 $$
+
+En sida kan inte vara negativ, så bara $s = 2{,}8$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 2,8 m.`,
+                },
+                vard: {
+                    question: `Ett kvadratiskt sårförband har sidan $s$ centimeter. Arean är $A = s^2$ kvadratcentimeter. Arean är 50 cm². Hur lång är sidan? Svara med en decimal.`,
+                    answer: { value: 7.1, unit: 'cm' },
+                    solution: `Vi sätter in $A = 50$:
+
+$$ 50 = s^2 $$
+
+Vi drar roten ur båda led. Ekvationen har två lösningar:
+
+$$ s = \\pm\\sqrt{50} $$
+
+$$ s \\approx \\pm 7{,}1 $$
+
+En sida kan inte vara negativ, så bara $s = 7{,}1$ är ett rimligt svar.
+
+**Svar:** Sidan är cirka 7,1 cm.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $\\dfrac{x^2}{4} = 9$.`,
+            choices: [
+                `$x = \\pm 3$`,
+                `$x = \\pm 36$`,
+                `$x = \\pm 6$`,
+                `$x = \\pm 1{,}5$`,
+            ],
+            correct: 2,
+            solution: `Vi multiplicerar båda led med 4:
+
+$$ x^2 = 36 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{36} $$
+
+$$ x = \\pm 6 $$
+
+**Svar:** $x = \\pm 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kvadrat har arean 81 cm². Hur lång är kvadratens omkrets?`,
+            answer: { value: 36, unit: 'cm' },
+            solution: `Kalla sidan $s$. Då är $s^2 = 81$, så $s = \\pm\\sqrt{81} = \\pm 9$. En sida är positiv, så $s = 9$ cm. Omkretsen är fyra sidor:
+
+$$ 4 \\cdot 9 = 36 $$
+
+**Svar:** Omkretsen är 36 cm.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av ekvationerna saknar lösning?`,
+            choices: [
+                `$x^2 + 5 = 0$`,
+                `$x^2 - 5 = 0$`,
+                `$x^2 = 0$`,
+                `$5x^2 = 5$`,
+            ],
+            correct: 0,
+            solution: `$x^2 + 5 = 0$ ger $x^2 = -5$, och ingen kvadrat är negativ. De andra ger $x^2 = 5$, $x^2 = 0$ och $x^2 = 1$, som alla har lösningar.
+
+**Svar:** $x^2 + 5 = 0$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x - 1)^2 = 16$.`,
+            choices: [
+                `$x = \\pm 4$`,
+                `$x_1 = 17,\\ x_2 = -15$`,
+                `$x = 5$`,
+                `$x_1 = 5,\\ x_2 = -3$`,
+            ],
+            correct: 3,
+            solution: `Vi drar roten ur båda led. Hela parentesen är det som kvadreras:
+
+$$ x - 1 = \\pm 4 $$
+
+Vi adderar 1 i båda led:
+
+$$ x = 1 \\pm 4 $$
+
+$$ x_1 = 1 + 4 = 5 \\qquad x_2 = 1 - 4 = -3 $$
+
+**Svar:** $x_1 = 5$, $x_2 = -3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 3)^2 = 49$.`,
+            choices: [
+                `$x_1 = 10,\\ x_2 = -4$`,
+                `$x_1 = 4,\\ x_2 = -10$`,
+                `$x = \\pm 7$`,
+                `$x = 4$`,
+            ],
+            correct: 1,
+            solution: `Vi drar roten ur båda led:
+
+$$ x + 3 = \\pm 7 $$
+
+Vi subtraherar 3 i båda led:
+
+$$ x = -3 \\pm 7 $$
+
+$$ x_1 = -3 + 7 = 4 \\qquad x_2 = -3 - 7 = -10 $$
+
+**Svar:** $x_1 = 4$, $x_2 = -10$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En cirkel har arean 30 cm². Arean är $A = \\pi r^2$. Beräkna radien $r$ med en decimal.`,
+            answer: { value: 3.1, unit: 'cm' },
+            solution: `Vi sätter in $A = 30$ och dividerar båda led med $\\pi$:
+
+$$ 30 = \\pi r^2 $$
+
+$$ r^2 = \\dfrac{30}{\\pi} \\approx 9{,}549 $$
+
+Vi drar roten ur båda led. En radie är positiv:
+
+$$ r \\approx 3{,}1 $$
+
+**Svar:** Radien är cirka 3,1 cm.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En sten faller från en klippa. Sträckan den har fallit är $s = 4{,}9 t^2$, där $s$ är sträckan i meter och $t$ tiden i sekunder. Hur lång tid tar det för stenen att falla 30 m? Svara med en decimal.`,
+            answer: { value: 2.5, unit: 's' },
+            solution: `Vi sätter in $s = 30$:
+
+$$ 30 = 4{,}9 t^2 $$
+
+Vi dividerar båda led med 4,9:
+
+$$ t^2 = \\dfrac{30}{4{,}9} \\approx 6{,}122 $$
+
+Vi drar roten ur båda led. Tiden är positiv:
+
+$$ t \\approx 2{,}5 $$
+
+**Svar:** Det tar cirka 2,5 s.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x^2 = 2x^2 + 25$.`,
+            choices: [
+                `$x = \\pm 25$`,
+                `$x = 5$`,
+                `$x = \\pm 5$`,
+                `$x = \\pm \\sqrt{5}$`,
+            ],
+            correct: 2,
+            solution: `Vi subtraherar $2x^2$ i båda led:
+
+$$ x^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ x = \\pm\\sqrt{25} $$
+
+$$ x = \\pm 5 $$
+
+**Svar:** $x = \\pm 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två kvadrater ligger bredvid varandra. Den stora har dubbelt så lång sida som den lilla. Tillsammans är arean 125 cm². Hur lång är den lilla kvadratens sida?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Kalla den lilla sidan $x$. Den stora sidan är $2x$ och dess area $(2x)^2 = 4x^2$:
+
+$$ x^2 + 4x^2 = 125 $$
+
+$$ 5x^2 = 125 $$
+
+Vi dividerar båda led med 5:
+
+$$ x^2 = 25 $$
+
+Vi drar roten ur båda led. En sida är positiv:
+
+$$ x = 5 $$
+
+**Svar:** Den lilla kvadratens sida är 5 cm.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 2{,}25$.`,
+            choices: [
+                `$x = \\pm 1{,}5$`,
+                `$x = \\pm 1{,}125$`,
+                `$x = \\pm 0{,}15$`,
+                `$x = 1{,}5$`,
+            ],
+            correct: 0,
+            solution: `$1{,}5^2 = 2{,}25$, så
+
+$$ x = \\pm\\sqrt{2{,}25} $$
+
+$$ x = \\pm 1{,}5 $$
+
+**Svar:** $x = \\pm 1{,}5$`,
+        },
+    ],
+    'ma2a-1.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x - 2)(x + 7) = 0$.`,
+            choices: [
+                `$x_1 = -2,\\ x_2 = 7$`,
+                `$x = 2$`,
+                `$x_1 = 2,\\ x_2 = 7$`,
+                `$x_1 = 2,\\ x_2 = -7$`,
+            ],
+            correct: 3,
+            solution: `Någon av parenteserna är 0:
+
+$$ x - 2 = 0 \\quad \\text{eller} \\quad x + 7 = 0 $$
+
+$$ x_1 = 2 \\qquad x_2 = -7 $$
+
+**Svar:** $x_1 = 2$, $x_2 = -7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x(x - 9) = 0$.`,
+            choices: [
+                `$x = 9$`,
+                `$x_1 = 0,\\ x_2 = 9$`,
+                `$x_1 = 0,\\ x_2 = -9$`,
+                `$x = 0$`,
+            ],
+            correct: 1,
+            solution: `$$ x = 0 \\quad \\text{eller} \\quad x - 9 = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = 9 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 9$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 4)(x + 1) = 0$.`,
+            choices: [
+                `$x_1 = 4,\\ x_2 = 1$`,
+                `$x_1 = -4,\\ x_2 = 1$`,
+                `$x_1 = -4,\\ x_2 = -1$`,
+                `$x = -5$`,
+            ],
+            correct: 2,
+            solution: `$$ x + 4 = 0 \\quad \\text{eller} \\quad x + 1 = 0 $$
+
+$$ x_1 = -4 \\qquad x_2 = -1 $$
+
+**Svar:** $x_1 = -4$, $x_2 = -1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 5x = 0$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = 5$`,
+                `$x = 5$`,
+                `$x_1 = 0,\\ x_2 = -5$`,
+                `$x_1 = 5,\\ x_2 = -5$`,
+            ],
+            correct: 0,
+            solution: `Vi bryter ut $x$:
+
+$$ x(x - 5) = 0 $$
+
+$$ x = 0 \\quad \\text{eller} \\quad x - 5 = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = 5 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 3x = 0$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = 3$`,
+                `$x = -3$`,
+                `$x_1 = 3,\\ x_2 = -3$`,
+                `$x_1 = 0,\\ x_2 = -3$`,
+            ],
+            correct: 3,
+            solution: `Vi bryter ut $x$:
+
+$$ x(x + 3) = 0 $$
+
+$$ x = 0 \\quad \\text{eller} \\quad x + 3 = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = -3 $$
+
+**Svar:** $x_1 = 0$, $x_2 = -3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x(x - 6) = 0$.`,
+            choices: [
+                `$x_1 = 2,\\ x_2 = 6$`,
+                `$x_1 = 0,\\ x_2 = 6$`,
+                `$x = 6$`,
+                `$x_1 = 0,\\ x_2 = 3$`,
+            ],
+            correct: 1,
+            solution: `Faktorn 2 kan aldrig bli 0. Kvar är
+
+$$ x = 0 \\quad \\text{eller} \\quad x - 6 = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = 6 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad säger nollproduktsatsen?`,
+            choices: [
+                `Om en summa är 0 är båda termerna 0`,
+                `En produkt kan aldrig vara 0`,
+                `Om en produkt är 0 är minst en av faktorerna 0`,
+                `Om en faktor är 0 är den andra också 0`,
+            ],
+            correct: 2,
+            solution: `$a \\cdot b = 0$ betyder att $a = 0$ eller $b = 0$.
+
+**Svar:** Om en produkt är 0 är minst en av faktorerna 0.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(2x - 1)(x + 3) = 0$.`,
+            choices: [
+                `$x_1 = 0{,}5,\\ x_2 = -3$`,
+                `$x_1 = 1,\\ x_2 = -3$`,
+                `$x_1 = 2,\\ x_2 = -3$`,
+                `$x_1 = -0{,}5,\\ x_2 = 3$`,
+            ],
+            correct: 0,
+            solution: `$$ 2x - 1 = 0 \\quad \\text{eller} \\quad x + 3 = 0 $$
+
+Den första ger $2x = 1$, alltså $x = 0{,}5$.
+
+$$ x_1 = 0{,}5 \\qquad x_2 = -3 $$
+
+**Svar:** $x_1 = 0{,}5$, $x_2 = -3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $4x^2 - 12x = 0$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = 12$`,
+                `$x = 3$`,
+                `$x_1 = 4,\\ x_2 = 3$`,
+                `$x_1 = 0,\\ x_2 = 3$`,
+            ],
+            correct: 3,
+            solution: `Vi bryter ut $4x$:
+
+$$ 4x(x - 3) = 0 $$
+
+$$ 4x = 0 \\quad \\text{eller} \\quad x - 3 = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = 3 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 49 = 0$ genom att faktorisera.`,
+            choices: [
+                `$x = 7$`,
+                `$x_1 = 7,\\ x_2 = -7$`,
+                `$x_1 = 0,\\ x_2 = 49$`,
+                `$x_1 = 0,\\ x_2 = 7$`,
+            ],
+            correct: 1,
+            solution: `Konjugatregeln baklänges:
+
+$$ (x + 7)(x - 7) = 0 $$
+
+$$ x + 7 = 0 \\quad \\text{eller} \\quad x - 7 = 0 $$
+
+$$ x_1 = -7 \\qquad x_2 = 7 $$
+
+**Svar:** $x = \\pm 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x^2 = 15x$.`,
+            choices: [
+                `$x = 3$`,
+                `$x_1 = 0,\\ x_2 = 15$`,
+                `$x_1 = 0,\\ x_2 = 3$`,
+                `$x_1 = 5,\\ x_2 = 3$`,
+            ],
+            correct: 2,
+            solution: `Vi samlar allt i vänstra ledet:
+
+$$ 5x^2 - 15x = 0 $$
+
+Vi bryter ut $5x$:
+
+$$ 5x(x - 3) = 0 $$
+
+$$ x_1 = 0 \\qquad x_2 = 3 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x(x + 2)(x - 8) = 0$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = -2,\\ x_3 = 8$`,
+                `$x_1 = -2,\\ x_2 = 8$`,
+                `$x_1 = 0,\\ x_2 = 2,\\ x_3 = -8$`,
+                `$x = 8$`,
+            ],
+            correct: 0,
+            solution: `Det finns tre faktorer, och var och en kan vara 0:
+
+$$ x = 0 \\quad \\text{eller} \\quad x + 2 = 0 \\quad \\text{eller} \\quad x - 8 = 0 $$
+
+**Svar:** $x_1 = 0$, $x_2 = -2$, $x_3 = 8$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ekvationen $x^2 - kx = 0$ har lösningarna $x = 0$ och $x = 6$. Bestäm talet $k$.`,
+            answer: { value: 6, unit: '' },
+            solution: `Vi bryter ut $x$: $x(x - k) = 0$. Lösningarna är $x = 0$ och $x = k$, så $k = 6$.
+
+**Svar:** $k = 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 10x + 25 = 0$.`,
+            choices: [
+                `$x_1 = 5,\\ x_2 = -5$`,
+                `$x_1 = 0,\\ x_2 = 10$`,
+                `$x = 25$`,
+                `$x = 5$`,
+            ],
+            correct: 3,
+            solution: `Andra kvadreringsregeln baklänges:
+
+$$ (x - 5)^2 = 0 $$
+
+Båda faktorerna är $x - 5$, så det finns en enda lösning:
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x - 3)(x + 2) = 4(x - 3)$.`,
+            choices: [
+                `$x = 2$`,
+                `$x_1 = 3,\\ x_2 = 2$`,
+                `$x_1 = 3,\\ x_2 = -2$`,
+                `$x = 3$`,
+            ],
+            correct: 1,
+            solution: `Vi dividerar inte med $x - 3$, för då försvinner en lösning. I stället samlar vi allt i vänstra ledet:
+
+$$ (x - 3)(x + 2) - 4(x - 3) = 0 $$
+
+Båda termerna innehåller $(x - 3)$, som vi bryter ut:
+
+$$ (x - 3)(x + 2 - 4) = 0 $$
+
+$$ (x - 3)(x - 2) = 0 $$
+
+$$ x_1 = 3 \\qquad x_2 = 2 $$
+
+**Svar:** $x_1 = 3$, $x_2 = 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En boll kastas rakt upp. Höjden är $h = 20t - 5t^2$, där $h$ är höjden i meter och $t$ tiden i sekunder. Efter hur lång tid är bollen tillbaka på marken?`,
+            answer: { value: 4, unit: 's' },
+            solution: `Bollen är på marken när $h = 0$:
+
+$$ 20t - 5t^2 = 0 $$
+
+Vi bryter ut $5t$:
+
+$$ 5t(4 - t) = 0 $$
+
+$$ t = 0 \\quad \\text{eller} \\quad 4 - t = 0 $$
+
+$t = 0$ är när bollen kastas, så den landar vid $t = 4$.
+
+**Svar:** Efter 4 s.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $9x^2 - 4 = 0$.`,
+            choices: [
+                `$x = \\pm \\dfrac{4}{9}$`,
+                `$x = \\pm \\dfrac{3}{2}$`,
+                `$x = \\pm \\dfrac{2}{3}$`,
+                `$x = \\dfrac{2}{3}$`,
+            ],
+            correct: 2,
+            solution: `Konjugatregeln baklänges med $9x^2 = (3x)^2$ och $4 = 2^2$:
+
+$$ (3x + 2)(3x - 2) = 0 $$
+
+$$ 3x + 2 = 0 \\quad \\text{eller} \\quad 3x - 2 = 0 $$
+
+$$ x_1 = -\\dfrac{2}{3} \\qquad x_2 = \\dfrac{2}{3} $$
+
+**Svar:** $x = \\pm \\dfrac{2}{3}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^3 - 4x = 0$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = 2,\\ x_3 = -2$`,
+                `$x_1 = 2,\\ x_2 = -2$`,
+                `$x_1 = 0,\\ x_2 = 4$`,
+                `$x = 2$`,
+            ],
+            correct: 0,
+            solution: `Vi bryter ut $x$ och använder sedan konjugatregeln:
+
+$$ x(x^2 - 4) = 0 $$
+
+$$ x(x + 2)(x - 2) = 0 $$
+
+**Svar:** $x_1 = 0$, $x_2 = 2$, $x_3 = -2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 1)^2 = 4(x + 1)$.`,
+            choices: [
+                `$x = 3$`,
+                `$x_1 = 1,\\ x_2 = -3$`,
+                `$x_1 = -1,\\ x_2 = 4$`,
+                `$x_1 = -1,\\ x_2 = 3$`,
+            ],
+            correct: 3,
+            solution: `Vi samlar allt i vänstra ledet och bryter ut $(x + 1)$:
+
+$$ (x + 1)^2 - 4(x + 1) = 0 $$
+
+$$ (x + 1)(x + 1 - 4) = 0 $$
+
+$$ (x + 1)(x - 3) = 0 $$
+
+$$ x_1 = -1 \\qquad x_2 = 3 $$
+
+**Svar:** $x_1 = -1$, $x_2 = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Produkten av ett tal och talet minskat med 7 är 0. Talet är inte 0. Vilket är talet?`,
+            answer: { value: 7, unit: '' },
+            solution: `Kalla talet $x$. Då gäller
+
+$$ x(x - 7) = 0 $$
+
+$$ x = 0 \\quad \\text{eller} \\quad x = 7 $$
+
+Talet är inte 0, så det är 7.
+
+**Svar:** 7`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En elev löser $x^2 = 3x$ genom att dividera båda led med $x$ och får $x = 3$. Vad är fel?`,
+            choices: [
+                `$x = 3$ är ingen lösning`,
+                `Lösningen $x = 0$ försvinner`,
+                `Man får inte dividera med 3`,
+                `Ingenting, svaret är fullständigt`,
+            ],
+            correct: 1,
+            solution: `Man får inte dividera med 0, och $x$ kan vara 0. Rätt är att samla allt i ett led:
+
+$$ x^2 - 3x = 0 $$
+
+$$ x(x - 3) = 0 $$
+
+Lösningarna är $x = 0$ och $x = 3$.
+
+**Svar:** Lösningen $x = 0$ försvinner.`,
+        },
+    ],
+    'ma2a-1.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 6x + 8 = 0$.`,
+            choices: [
+                `$x_1 = 2,\\ x_2 = 4$`,
+                `$x_1 = -2,\\ x_2 = 4$`,
+                `$x_1 = -2,\\ x_2 = -4$`,
+                `$x_1 = -3,\\ x_2 = 1$`,
+            ],
+            correct: 2,
+            solution: `$p = 6$ och $q = 8$, så $-\\dfrac{p}{2} = -3$:
+
+$$ x = -3 \\pm \\sqrt{3^2 - 8} = -3 \\pm \\sqrt{1} = -3 \\pm 1 $$
+
+$$ x_1 = -2 \\qquad x_2 = -4 $$
+
+**Svar:** $x_1 = -2$, $x_2 = -4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 2x - 8 = 0$.`,
+            choices: [
+                `$x_1 = 4,\\ x_2 = -2$`,
+                `$x_1 = -4,\\ x_2 = 2$`,
+                `$x_1 = 1,\\ x_2 = 3$`,
+                `$x_1 = 2,\\ x_2 = -4$`,
+            ],
+            correct: 0,
+            solution: `$p = -2$ och $q = -8$, så $-\\dfrac{p}{2} = 1$:
+
+$$ x = 1 \\pm \\sqrt{1^2 + 8} = 1 \\pm \\sqrt{9} = 1 \\pm 3 $$
+
+$$ x_1 = 4 \\qquad x_2 = -2 $$
+
+**Svar:** $x_1 = 4$, $x_2 = -2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket värde har $p$ i ekvationen $x^2 + 10x - 3 = 0$?`,
+            answer: { value: 10, unit: '' },
+            solution: `Talet framför $x$ är $p$, alltså $p = 10$ (och $q = -3$).
+
+**Svar:** $p = 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket värde har $q$ i ekvationen $x^2 - 4x - 12 = 0$?`,
+            choices: [
+                `$12$`,
+                `$-4$`,
+                `$4$`,
+                `$-12$`,
+            ],
+            correct: 3,
+            solution: `$q$ är det ensamma talet, med sitt tecken: $q = -12$.
+
+**Svar:** $q = -12$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 4x - 5 = 0$.`,
+            choices: [
+                `$x_1 = -1,\\ x_2 = 5$`,
+                `$x_1 = 1,\\ x_2 = -5$`,
+                `$x_1 = 2,\\ x_2 = -2$`,
+                `$x_1 = 5,\\ x_2 = -1$`,
+            ],
+            correct: 1,
+            solution: `$p = 4$ och $q = -5$, så $-\\dfrac{p}{2} = -2$:
+
+$$ x = -2 \\pm \\sqrt{2^2 + 5} = -2 \\pm \\sqrt{9} = -2 \\pm 3 $$
+
+$$ x_1 = 1 \\qquad x_2 = -5 $$
+
+**Svar:** $x_1 = 1$, $x_2 = -5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 6x + 9 = 0$.`,
+            choices: [
+                `$x_1 = 3,\\ x_2 = -3$`,
+                `$x = -3$`,
+                `$x = 3$`,
+                `Ekvationen saknar lösning`,
+            ],
+            correct: 2,
+            solution: `$p = -6$ och $q = 9$, så $-\\dfrac{p}{2} = 3$:
+
+$$ x = 3 \\pm \\sqrt{3^2 - 9} = 3 \\pm \\sqrt{0} = 3 $$
+
+Talet under roten är 0, så det finns en lösning.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 - 8x + 15 = 0$.`,
+            choices: [
+                `$x_1 = 5,\\ x_2 = 3$`,
+                `$x_1 = -5,\\ x_2 = -3$`,
+                `$x_1 = 4,\\ x_2 = 1$`,
+                `$x_1 = 8,\\ x_2 = 15$`,
+            ],
+            correct: 0,
+            solution: `$p = -8$ och $q = 15$, så $-\\dfrac{p}{2} = 4$:
+
+$$ x = 4 \\pm \\sqrt{4^2 - 15} = 4 \\pm \\sqrt{1} = 4 \\pm 1 $$
+
+$$ x_1 = 5 \\qquad x_2 = 3 $$
+
+**Svar:** $x_1 = 5$, $x_2 = 3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x^2 + 4x - 30 = 0$.`,
+            choices: [
+                `$x_1 = -3,\\ x_2 = 5$`,
+                `$x_1 = 6,\\ x_2 = -10$`,
+                `$x_1 = 1,\\ x_2 = -15$`,
+                `$x_1 = 3,\\ x_2 = -5$`,
+            ],
+            correct: 3,
+            solution: `Vi dividerar båda led med 2:
+
+$$ x^2 + 2x - 15 = 0 $$
+
+$p = 2$ och $q = -15$:
+
+$$ x = -1 \\pm \\sqrt{1^2 + 15} = -1 \\pm 4 $$
+
+$$ x_1 = 3 \\qquad x_2 = -5 $$
+
+**Svar:** $x_1 = 3$, $x_2 = -5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 3x - 10 = 0$.`,
+            choices: [
+                `$x_1 = -2,\\ x_2 = 5$`,
+                `$x_1 = 2,\\ x_2 = -5$`,
+                `$x_1 = 5,\\ x_2 = -2$`,
+                `$x_1 = 1{,}5,\\ x_2 = -3{,}5$`,
+            ],
+            correct: 1,
+            solution: `$p = 3$ och $q = -10$, så $-\\dfrac{p}{2} = -1{,}5$:
+
+$$ x = -1{,}5 \\pm \\sqrt{1{,}5^2 + 10} = -1{,}5 \\pm \\sqrt{12{,}25} = -1{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 2 \\qquad x_2 = -5 $$
+
+**Svar:** $x_1 = 2$, $x_2 = -5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $x^2 - 4x - 3 = 0$. Ange den positiva lösningen med två decimaler.`,
+            answer: { value: 4.65, unit: '' },
+            solution: `$p = -4$ och $q = -3$, så $-\\dfrac{p}{2} = 2$:
+
+$$ x = 2 \\pm \\sqrt{2^2 + 3} = 2 \\pm \\sqrt{7} $$
+
+Den positiva lösningen är
+
+$$ x = 2 + \\sqrt{7} \\approx 4{,}65 $$
+
+**Svar:** $x \\approx 4{,}65$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 2x + 5 = 0$.`,
+            choices: [
+                `$x_1 = 1,\\ x_2 = -3$`,
+                `$x = -1$`,
+                `Ekvationen saknar lösning`,
+                `$x_1 = -1,\\ x_2 = 5$`,
+            ],
+            correct: 2,
+            solution: `$p = 2$ och $q = 5$:
+
+$$ x = -1 \\pm \\sqrt{1^2 - 5} = -1 \\pm \\sqrt{-4} $$
+
+Talet under roten är negativt, så det finns ingen lösning.
+
+**Svar:** Ekvationen saknar lösning.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 5x + 14$.`,
+            choices: [
+                `$x_1 = 7,\\ x_2 = -2$`,
+                `$x_1 = -7,\\ x_2 = 2$`,
+                `$x_1 = 5,\\ x_2 = 14$`,
+                `$x_1 = 2{,}5,\\ x_2 = 4{,}5$`,
+            ],
+            correct: 0,
+            solution: `Vi skriver ekvationen på normalform genom att subtrahera $5x$ och 14 i båda led:
+
+$$ x^2 - 5x - 14 = 0 $$
+
+$p = -5$ och $q = -14$, så $-\\dfrac{p}{2} = 2{,}5$:
+
+$$ x = 2{,}5 \\pm \\sqrt{2{,}5^2 + 14} = 2{,}5 \\pm \\sqrt{20{,}25} = 2{,}5 \\pm 4{,}5 $$
+
+$$ x_1 = 7 \\qquad x_2 = -2 $$
+
+**Svar:** $x_1 = 7$, $x_2 = -2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x^2 - 12x + 9 = 0$.`,
+            choices: [
+                `$x_1 = -3,\\ x_2 = -1$`,
+                `$x_1 = 9,\\ x_2 = 3$`,
+                `$x_1 = 4,\\ x_2 = 3$`,
+                `$x_1 = 3,\\ x_2 = 1$`,
+            ],
+            correct: 3,
+            solution: `Vi dividerar båda led med 3:
+
+$$ x^2 - 4x + 3 = 0 $$
+
+$p = -4$ och $q = 3$:
+
+$$ x = 2 \\pm \\sqrt{2^2 - 3} = 2 \\pm 1 $$
+
+$$ x_1 = 3 \\qquad x_2 = 1 $$
+
+**Svar:** $x_1 = 3$, $x_2 = 1$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangulär rabatt har arean 40 m². Den är 3 m längre än den är bred. Hur bred är rabatten?`,
+            answer: { value: 5, unit: 'm' },
+            solution: `Låt bredden vara $x$ m. Då är längden $x + 3$ m:
+
+$$ x(x + 3) = 40 $$
+
+$$ x^2 + 3x - 40 = 0 $$
+
+$p = 3$ och $q = -40$:
+
+$$ x = -1{,}5 \\pm \\sqrt{1{,}5^2 + 40} = -1{,}5 \\pm \\sqrt{42{,}25} = -1{,}5 \\pm 6{,}5 $$
+
+$$ x_1 = 5 \\qquad x_2 = -8 $$
+
+En bredd är positiv, så $x = 5$. Prövning: $5 \\cdot 8 = 40$.
+
+**Svar:** Rabatten är 5 m bred.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $x^2 + x - 1 = 0$. Ange den positiva lösningen med två decimaler.`,
+            answer: { value: 0.62, unit: '' },
+            solution: `$p = 1$ och $q = -1$, så $-\\dfrac{p}{2} = -0{,}5$:
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}5^2 + 1} = -0{,}5 \\pm \\sqrt{1{,}25} $$
+
+Den positiva lösningen är
+
+$$ x = -0{,}5 + \\sqrt{1{,}25} \\approx 0{,}62 $$
+
+**Svar:** $x \\approx 0{,}62$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 2)(x - 4) = 7$.`,
+            choices: [
+                `$x_1 = -2,\\ x_2 = 4$`,
+                `$x_1 = 5,\\ x_2 = -3$`,
+                `$x_1 = 9,\\ x_2 = 3$`,
+                `$x_1 = 3,\\ x_2 = -5$`,
+            ],
+            correct: 1,
+            solution: `Produkten är inte 0, så nollproduktmetoden fungerar inte. Vi multiplicerar ihop parenteserna:
+
+$$ x^2 - 4x + 2x - 8 = 7 $$
+
+$$ x^2 - 2x - 15 = 0 $$
+
+$p = -2$ och $q = -15$:
+
+$$ x = 1 \\pm \\sqrt{1^2 + 15} = 1 \\pm 4 $$
+
+$$ x_1 = 5 \\qquad x_2 = -3 $$
+
+**Svar:** $x_1 = 5$, $x_2 = -3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `För vilket värde på $q$ har ekvationen $x^2 + 6x + q = 0$ exakt en lösning?`,
+            answer: { value: 9, unit: '' },
+            solution: `Det finns exakt en lösning när talet under rottecknet är 0:
+
+$$ \\left(\\frac{6}{2}\\right)^2 - q = 0 $$
+
+$$ 9 - q = 0 $$
+
+$$ q = 9 $$
+
+**Svar:** $q = 9$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En tavla är 20 cm bred och 30 cm hög. Den får en ram som är lika bred runt om. Tavlan med ram har arean 1 000 cm². Hur bred är ramen? Svara med en decimal.`,
+            answer: { value: 3.5, unit: 'cm' },
+            solution: `Låt ramens bredd vara $x$ cm. Med ram är tavlan $20 + 2x$ cm bred och $30 + 2x$ cm hög:
+
+$$ (20 + 2x)(30 + 2x) = 1\\,000 $$
+
+$$ 600 + 40x + 60x + 4x^2 = 1\\,000 $$
+
+$$ 4x^2 + 100x - 400 = 0 $$
+
+Vi dividerar båda led med 4:
+
+$$ x^2 + 25x - 100 = 0 $$
+
+$p = 25$ och $q = -100$:
+
+$$ x = -12{,}5 \\pm \\sqrt{12{,}5^2 + 100} = -12{,}5 \\pm \\sqrt{256{,}25} $$
+
+Bara den positiva lösningen är rimlig:
+
+$$ x = -12{,}5 + \\sqrt{256{,}25} \\approx 3{,}5 $$
+
+**Svar:** Ramen är cirka 3,5 cm bred.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x(x - 6) = -5$.`,
+            choices: [
+                `$x_1 = 0,\\ x_2 = 6$`,
+                `$x_1 = -5,\\ x_2 = -1$`,
+                `$x_1 = 5,\\ x_2 = 1$`,
+                `$x_1 = 6,\\ x_2 = 1$`,
+            ],
+            correct: 2,
+            solution: `Vi multiplicerar in $x$ och adderar 5 i båda led:
+
+$$ x^2 - 6x + 5 = 0 $$
+
+$p = -6$ och $q = 5$:
+
+$$ x = 3 \\pm \\sqrt{3^2 - 5} = 3 \\pm 2 $$
+
+$$ x_1 = 5 \\qquad x_2 = 1 $$
+
+**Svar:** $x_1 = 5$, $x_2 = 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Summan av ett positivt tal och talets kvadrat är 30. Vilket är talet?`,
+            answer: { value: 5, unit: '' },
+            solution: `Kalla talet $x$:
+
+$$ x^2 + x = 30 $$
+
+$$ x^2 + x - 30 = 0 $$
+
+$p = 1$ och $q = -30$:
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}5^2 + 30} = -0{,}5 \\pm \\sqrt{30{,}25} = -0{,}5 \\pm 5{,}5 $$
+
+$$ x_1 = 5 \\qquad x_2 = -6 $$
+
+Talet är positivt.
+
+**Svar:** 5`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hur många lösningar har ekvationen $x^2 - 4x + 7 = 0$?`,
+            choices: [
+                `Ingen`,
+                `En`,
+                `Två`,
+                `Tre`,
+            ],
+            correct: 0,
+            solution: `Talet under rottecknet blir
+
+$$ \\left(\\frac{-4}{2}\\right)^2 - 7 = 4 - 7 = -3 $$
+
+Det är negativt, så ekvationen saknar lösning.
+
+**Svar:** Ingen`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

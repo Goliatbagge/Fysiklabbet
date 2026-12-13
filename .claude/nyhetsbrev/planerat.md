@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.4 Laddade partiklar i magnetfält** (pushat
+  2026-12-13). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (RmkvutEgmQo):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.4&block=genomgang-film`
+  Kraften F = q · v · B, högerhandsregeln för positiva och negativa
+  laddningar, hastigheten snett mot fältet och skruvlinjen, och radien i
+  cirkelbanan. Kan nämnas som en kort rad under "Nytt på Fysiklabbet" i
+  nästa brev. Bocka av här när brevet är skrivet.
 
 - **Genomgång på film: 3.1 Magnetism och magnetfält** (pushat 2026-12-06).
   Första genomgångsfilmen i kapitel 3 i Fysik nivå 2, inbäddad överst i

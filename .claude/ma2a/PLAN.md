@@ -231,6 +231,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 |---|---|---|---|
 | 0 | Klar | 2026-12-13 | ämnesplan, NP-analys, plan |
 | 1 | Klar | 2026-12-13 | kursen dold i katalogen, programvarianter för 1a och 2a, ma2a-1.1 färdigt |
+| 2 | Klar | 2026-12-13 | 1.2 kvadreringsreglerna (areafigur), 1.3 konjugatregeln, 1.4 faktorisering; väntar på användarens granskning av nivån |
 
 ## 7. Så blev tekniken (etapp 1)
 
@@ -246,4 +247,8 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
   insättning av samma id. Övningar och exit tickets för 2a står sist i
   `data/ovningar.js` och `data/exittickets.js`.
 - Verifierarna `verify-varianter`, `verify-handskrift` och
-  `verify-exittickets` känner till 2a.
+  `verify-exittickets` känner till 2a, och sedan etapp 2 även
+  `verify-figur-bounds` (som fortfarande hoppar över 1a).
+- Regelnoter (kvadreringsreglerna, konjugatregeln) skrivs med `medRegel`
+  i `data/ma2a-penna.js`: noten ovanför raden, en not per klicksteg.
+  Flervalens rätta svar placeras av generatorn på roterande plats.

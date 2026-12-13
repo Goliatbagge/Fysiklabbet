@@ -50,6 +50,35 @@
     return { f: [f0, f1], a: [a0, a1], b: [b0, b1], x: x };
   }
 
+  /* REGELNOT (se filhuvudet i handskrift.js): en regel som bara tillämpas
+   * i raden poppar upp i blått ovanför raden och tonar bort när raden är
+   * klar. En regelnot per klicksteg. */
+  function regelNot(T, F, text, x, yb) {
+    var tmp = [], sc = 0.7;
+    V.placeString(text, x, yb, (F / 100) * sc, F * sc, tmp, BLUE);
+    var n = { pop: 1, wins: [],
+              strokes: tmp.filter(function (a) { return a.kind === 'stroke'; }) };
+    T.acts.push({ kind: 'show', obj: n });
+    T.pause(520);
+    return n;
+  }
+  function regelGom(T, n) {
+    T.pause(320);
+    T.acts.push({ kind: 'hide', obj: n });
+    T.pause(200);
+  }
+  /* Skriv en rad där en regel tillämpas: noten ovanför, raden, noten bort. */
+  function medRegel(T, F, regel, rad, x, y, utanSteg) {
+    var n = regelNot(T, F, regel, x, y - 1.45 * F);
+    var xe = T.str(rad, x, y);
+    regelGom(T, n);
+    if (!utanSteg) T.stepEnd();
+    return xe;
+  }
+  var KV1 = 'Första kvadreringsregeln: (a+b)^2=a^2+2ab+b^2';
+  var KV2 = 'Andra kvadreringsregeln: (a-b)^2=a^2-2ab+b^2';
+  var KONJ = 'Konjugatregeln: (a+b)(a-b)=a^2-b^2';
+
   /* ===== GENERERADE TABELLER ===== */
   /* ===== ma2a-1.1 ===== */
   /* Exempel 3: Y = m + kX, lös ut X och sätt in. Tabellen är genererad
@@ -253,5 +282,264 @@
     y += 3.0 * F;
     svar(T, d.psv, padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.2 Kvadreringsreglerna ================= */
+
+  /* Utveckla med regeln (ex 1, och ex 1 i 1.3 med konjugatregeln).
+   * delar: [{ bokstav, uttryck, regel, insatt, tanke1, tanke2, resultat }] */
+  function utvecklaScen(cfg, F, delar) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    delar.forEach(function (d, i) {
+      if (i) y += 4.2 * F;
+      T.str(d.bokstav + ') ' + d.uttryck, padL, y);
+      T.stepEnd();
+      tanke(y, d.tanke1);
+      y += 3.0 * F;
+      medRegel(T, F, d.regel, '=' + d.insatt, padL, y);
+      tanke(y, d.tanke2);
+      y += 2.6 * F;
+      T.str('=' + d.resultat, padL, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      svar(T, 'Svar: ' + d.resultat, padL, y);
+    });
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  }
+
+  window.HANDSKRIFT.registrera('ma2a-kvadrering', function (cfg, F) {
+    return utvecklaScen(cfg, F, [
+      { bokstav: 'a', uttryck: '(x+5)^2', regel: KV1, insatt: 'x^2+2·x·5+5^2', resultat: 'x^2+10x+25',
+        tanke1: [[['Första kvadreringsregeln']], [['med a=x och b=5.']]],
+        tanke2: [[['2·x·5=10x och 5^2=25.']]] },
+      { bokstav: 'b', uttryck: '(2x-3)^2', regel: KV2, insatt: '(2x)^2-2·2x·3+3^2', resultat: '4x^2-12x+9',
+        tanke1: [[['Andra kvadreringsregeln med']], [['a=2x och b=3.']]],
+        tanke2: [[['Hela 2x kvadreras:']], [['(2x)^2=4x^2.']]] }
+    ]);
+  });
+
+  /* Ex 2: (x+4)^2-(x-1)^2. Teckenbytet skrivs i blått, termerna som tar
+   * ut varandra ringas in. */
+  window.HANDSKRIFT.registrera('ma2a-kvadforenkla', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T), samla = V.mkSamla(T);
+    T.str('(x+4)^2-(x-1)^2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag utvecklar båda kvadraterna.']], [['Den andra behåller sin parentes.']]]);
+    y += 3.0 * F;
+    xx = medRegel(T, F, KV1, '=x^2+8x+16', padL, y);
+    var n2 = regelNot(T, F, KV2, padL, y - 1.45 * F);
+    T.str('-(x^2-2x+1)', xx, y);
+    regelGom(T, n2);
+    T.stepEnd();
+    tanke(y, [[['Minus framför parentesen byter']], [['tecken på varje term i den.']]]);
+    var yRad = y;
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    var t = {};
+    [['a', 'x^2', null], ['b', '+8x', null], ['c', '+16', null],
+     ['d', '-x^2', BLUE], ['e', '+2x', BLUE], ['f', '-1', BLUE]].forEach(function (p) {
+      var x0 = xx; xx = T.str(p[1], xx, y, p[2]); t[p[0]] = [x0, xx, y];
+    });
+    T.stepEnd();
+    tanke(y, [[['x^2 och -x^2 tar ut varandra.']], [['Sedan samlar jag x-termerna och talen.']]]);
+    y += 2.6 * F;
+    xx = T.str('=', padL, y);
+    samla(xx, y, [
+      { ringar: [t.a, t.d], skriv: '' },
+      { ringar: [t.b, t.e], skriv: '10x' },
+      { ringar: [t.c, t.f], skriv: '+15' }
+    ]);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 10x+15', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 3: (x+3)^2 = x^2+33. Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma2a-kvadekv', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x^2+6x+9=x^2+33') + 0.9 * F;
+    tanke(20, [[['Först utvecklar jag kvadraten.']], [['Sedan tar x^2 ut varandra.']]], 0);
+    y = 220;
+    T.str('(x+3)^2=x^2+33', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    medRegel(T, F, KV1, 'x^2+6x+9=x^2+33', padL, y);
+    tanke(y, [[['x^2 finns i båda led. Jag']], [['subtraherar x^2 i båda led.']]]);
+    y = ekvOp(y, '-x^2', xw, 'x^2+6x+9=x^2+33');
+    T.str('6x+9=33', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-9', xw, '6x+9=33');
+    T.str('6x=24', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/6', xw, '6x=24');
+    T.str('x=4', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: x=4', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.3 Konjugatregeln ================= */
+
+  window.HANDSKRIFT.registrera('ma2a-konjugat', function (cfg, F) {
+    return utvecklaScen(cfg, F, [
+      { bokstav: 'a', uttryck: '(x+6)(x-6)', regel: KONJ, insatt: 'x^2-6^2', resultat: 'x^2-36',
+        tanke1: [[['Samma termer, olika tecken:']], [['konjugatregeln med a=x och b=6.']]],
+        tanke2: [[['6^2=36.']]] },
+      { bokstav: 'b', uttryck: '(3x+2)(3x-2)', regel: KONJ, insatt: '(3x)^2-2^2', resultat: '9x^2-4',
+        tanke1: [[['Konjugatregeln med a=3x']], [['och b=2.']]],
+        tanke2: [[['Hela 3x kvadreras:']], [['(3x)^2=9x^2.']]] }
+    ]);
+  });
+
+  /* Ex 2: 52·48 i huvudet. */
+  window.HANDSKRIFT.registrera('ma2a-konjugatrakna', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('52·48', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Båda talen ligger 2 från 50:']], [['52=50+2 och 48=50-2.']]]);
+    y += 2.6 * F;
+    T.str('=(50+2)(50-2)', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    medRegel(T, F, KONJ, '=50^2-2^2', padL, y);
+    y += 2.6 * F;
+    T.str('=2 500-4', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=2 496', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 2 496', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 3: (x+4)(x-4) = x(x-2). Vänster led med konjugatregeln, höger led
+   * med bågar från x. Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma2a-konjugatekv', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T);
+    var xw = padL + T.adv('x^2-16=x^2-2x') + 1.6 * F;
+    tanke(20, [[['Vänster led med konjugatregeln,']], [['höger led genom att multiplicera in x.']]], 0);
+    y = 240;
+    T.str('(x+4)(x-4)=x(x-2)', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = medRegel(T, F, KONJ, 'x^2-16=', padL, y, true);
+    var P = parentes(T, 'x', 'x', '-', '2', xx, y);
+    T.stepEnd();
+    var yArc = y - 0.95 * F;
+    tanke(y, [[['x multipliceras med varje term']], [['i parentesen.']]]);
+    y += 2.6 * F;
+    xx = T.str('x^2-16=', padL, y);
+    multIn(xx, y, yArc, [
+      { fran: P.f, till: P.a, skriv: 'x^2', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '-2x', hojd: 42, dx: 4 }
+    ]);
+    T.stepEnd();
+    tanke(y, [[['x^2 finns i båda led och']], [['tar ut varandra.']]]);
+    y = ekvOp(y, '-x^2', xw, 'x^2-16=x^2-2x');
+    T.str('-16=-2x', padL, y);
+    T.stepEnd();
+    /* Väggen skriver /(-2); i båda led står -2 utan parentes i nämnaren. */
+    y = ekvOp(y, '/(-2)', xw, function (yb) {
+      var q = T.fracH('-16', '-2', padL, yb, null, BLUE);
+      q = T.str('=', q, yb);
+      T.fracH('-2x', '-2', q, yb, null, BLUE);
+    }, { dy: 3.0, dyRes: 2.9 });
+    T.str('8=x', padL, y);
+    T.stepEnd();
+    y += 2.4 * F;
+    svar(T, 'Svar: x=8', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.4 Faktorisering ================= */
+
+  /* Ex 1: bryt ut. Faktorn skrivs, den öppnande parentesen, termerna en i
+   * taget och den stängande parentesen med sista termen (PARENTESEN
+   * STÄNGS SIST). */
+  window.HANDSKRIFT.registrera('ma2a-brytaut', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T);
+    function del(bokstav, uttryck, t1, mellan, faktor, a, b, svarText, tankar) {
+      T.str(bokstav + ') ' + uttryck, padL, y);
+      T.stepEnd();
+      tanke(y, tankar[0]);
+      y += 2.6 * F;
+      T.str('=' + mellan, padL, y);
+      T.stepEnd();
+      tanke(y, tankar[1]);
+      y += 2.6 * F;
+      xx = T.str('=' + faktor + '(', padL, y);
+      T.pause(200);
+      xx = T.str(a, xx, y);
+      T.pause(200);
+      T.str(b + ')', xx, y);
+      T.stepEnd();
+      y += 2.6 * F;
+      svar(T, 'Svar: ' + svarText, padL, y);
+    }
+    del('a', '12x-18', null, '6·2x-6·3', '6', '2x', '-3', '6(2x-3)', [
+      [[['12 och 18 är båda delbara']], [['med 6. Jag skriver varje']], [['term som 6 gånger något.']]],
+      [[['6 är gemensam. Den bryts ut']], [['och skrivs framför parentesen.']]]
+    ]);
+    y += 4.2 * F;
+    del('b', '5x^2+15x', null, '5x·x+5x·3', '5x', 'x', '+3', '5x(x+3)', [
+      [[['Båda termerna innehåller 5']], [['och x. Gemensam faktor: 5x.']]],
+      [[['5x bryts ut.']]]
+    ]);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  var KONJB = 'Konjugatregeln: a^2-b^2=(a+b)(a-b)';
+  window.HANDSKRIFT.registrera('ma2a-faktkonjugat', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    function del(bokstav, uttryck, kvadrater, svarText, tankar) {
+      T.str(bokstav + ') ' + uttryck, padL, y);
+      T.stepEnd();
+      tanke(y, tankar[0]);
+      y += 2.6 * F;
+      T.str('=' + kvadrater, padL, y);
+      T.stepEnd();
+      tanke(y, tankar[1]);
+      y += 3.0 * F;
+      medRegel(T, F, KONJB, '=' + svarText, padL, y);
+      y += 2.6 * F;
+      svar(T, 'Svar: ' + svarText, padL, y);
+    }
+    del('a', 'x^2-64', 'x^2-8^2', '(x+8)(x-8)', [
+      [[['64=8^2, så det är en skillnad']], [['mellan två kvadrater.']]],
+      [[['Konjugatregeln baklänges']], [['med a=x och b=8.']]]
+    ]);
+    y += 4.2 * F;
+    del('b', '4x^2-9', '(2x)^2-3^2', '(2x+3)(2x-3)', [
+      [[['4x^2=(2x)^2 och 9=3^2.']]],
+      [[['Konjugatregeln baklänges']], [['med a=2x och b=3.']]]
+    ]);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  window.HANDSKRIFT.registrera('ma2a-faktkvadrat', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    T.str('x^2-12x+36', padL, y);
+    T.stepEnd();
+    tanke(y, [[['x^2 och 36=6^2 är kvadrater.']], [['Är -12x dubbla produkten?']]]);
+    y += 2.6 * F;
+    T.str('=x^2-2·x·6+6^2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Ja, 2·x·6=12x. Andra']], [['kvadreringsregeln baklänges.']]]);
+    y += 3.0 * F;
+    medRegel(T, F, 'Andra kvadreringsregeln: a^2-2ab+b^2=(a-b)^2', '=(x-6)^2', padL, y);
+    y += 2.6 * F;
+    svar(T, 'Svar: (x-6)^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 })();

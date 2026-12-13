@@ -282964,6 +282964,1025 @@ $$ \\dfrac{P}{2} - l = b $$
 **Svar:** $b = \\dfrac{P}{2} - l$`,
         },
     ],
+    'ma2a-1.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(x + 3)^2$.`,
+            choices: [
+                `$x^2 + 9$`,
+                `$x^2 + 6x + 9$`,
+                `$x^2 + 3x + 9$`,
+                `$x^2 + 6x + 6$`,
+            ],
+            correct: 1,
+            solution: `Första kvadreringsregeln med $a = x$ och $b = 3$:
+
+$$ (x + 3)^2 = x^2 + 2 \\cdot x \\cdot 3 + 3^2 = x^2 + 6x + 9 $$
+
+**Svar:** $x^2 + 6x + 9$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(x - 4)^2$.`,
+            choices: [
+                `$x^2 - 16$`,
+                `$x^2 + 16$`,
+                `$x^2 - 8x - 16$`,
+                `$x^2 - 8x + 16$`,
+            ],
+            correct: 3,
+            solution: `Andra kvadreringsregeln med $a = x$ och $b = 4$. Sista termen blir positiv:
+
+$$ (x - 4)^2 = x^2 - 2 \\cdot x \\cdot 4 + 4^2 = x^2 - 8x + 16 $$
+
+**Svar:** $x^2 - 8x + 16$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(a + 1)^2$.`,
+            choices: [
+                `$a^2 + 2a + 1$`,
+                `$a^2 + 1$`,
+                `$a^2 + a + 1$`,
+                `$2a + 2$`,
+            ],
+            correct: 0,
+            solution: `Första kvadreringsregeln med $b = 1$:
+
+$$ (a + 1)^2 = a^2 + 2 \\cdot a \\cdot 1 + 1^2 = a^2 + 2a + 1 $$
+
+**Svar:** $a^2 + 2a + 1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket tal ska stå på den tomma platsen?<br>$(x + 7)^2 = x^2 + square, x + 49$`,
+            answer: { value: 14, unit: '' },
+            solution: `Mittentermen är $2 \\cdot x \\cdot 7 = 14x$.
+
+**Svar:** 14`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(y - 10)^2$.`,
+            choices: [
+                `$y^2 - 100$`,
+                `$y^2 - 10y + 100$`,
+                `$y^2 - 20y + 100$`,
+                `$y^2 + 20y - 100$`,
+            ],
+            correct: 2,
+            solution: `Andra kvadreringsregeln:
+
+$$ (y - 10)^2 = y^2 - 2 \\cdot y \\cdot 10 + 10^2 = y^2 - 20y + 100 $$
+
+**Svar:** $y^2 - 20y + 100$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Det gäller att $(x + a)^2 = x^2 + 12x + 36$. Vilket är talet $a$?`,
+            answer: { value: 6, unit: '' },
+            solution: `Mittentermen är $2 \\cdot x \\cdot a = 12x$, så $2a = 12$ och $a = 6$. Det stämmer med sista termen: $6^2 = 36$.
+
+**Svar:** $a = 6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken likhet är sann för alla $x$?`,
+            choices: [
+                `$(x + 2)^2 = x^2 + 4$`,
+                `$(x + 2)^2 = x^2 + 4x + 4$`,
+                `$(x + 2)^2 = x^2 + 2x + 4$`,
+                `$(x + 2)^2 = 2x + 4$`,
+            ],
+            correct: 1,
+            solution: `Första kvadreringsregeln:
+
+$$ (x + 2)^2 = x^2 + 2 \\cdot x \\cdot 2 + 2^2 = x^2 + 4x + 4 $$
+
+**Svar:** $(x + 2)^2 = x^2 + 4x + 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(2x + 5)^2$.`,
+            choices: [
+                `$4x^2 + 10x + 25$`,
+                `$2x^2 + 20x + 25$`,
+                `$4x^2 + 25$`,
+                `$4x^2 + 20x + 25$`,
+            ],
+            correct: 3,
+            solution: `Första kvadreringsregeln med $a = 2x$ och $b = 5$. Hela $2x$ kvadreras:
+
+$$ (2x + 5)^2 = (2x)^2 + 2 \\cdot 2x \\cdot 5 + 5^2 = 4x^2 + 20x + 25 $$
+
+**Svar:** $4x^2 + 20x + 25$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(3x - 1)^2$.`,
+            choices: [
+                `$9x^2 - 6x + 1$`,
+                `$9x^2 - 3x + 1$`,
+                `$3x^2 - 6x + 1$`,
+                `$9x^2 + 1$`,
+            ],
+            correct: 0,
+            solution: `Andra kvadreringsregeln med $a = 3x$ och $b = 1$:
+
+$$ (3x - 1)^2 = (3x)^2 - 2 \\cdot 3x \\cdot 1 + 1^2 = 9x^2 - 6x + 1 $$
+
+**Svar:** $9x^2 - 6x + 1$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(x + 3)^2 - x^2$.`,
+            choices: [
+                `$9$`,
+                `$3x + 9$`,
+                `$6x + 9$`,
+                `$2x^2 + 6x + 9$`,
+            ],
+            correct: 2,
+            solution: `Vi utvecklar kvadraten och subtraherar $x^2$:
+
+$$ (x + 3)^2 - x^2 = x^2 + 6x + 9 - x^2 = 6x + 9 $$
+
+**Svar:** $6x + 9$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 2)^2 = x^2 + 24$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi utvecklar kvadraten:
+
+$$ x^2 + 4x + 4 = x^2 + 24 $$
+
+Vi subtraherar $x^2$ i båda led:
+
+$$ 4x + 4 = 24 $$
+
+Vi subtraherar 4 i båda led:
+
+$$ 4x = 20 $$
+
+Vi dividerar båda led med 4:
+
+$$ x = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(x + 1)^2 + (x - 1)^2$.`,
+            choices: [
+                `$2x^2$`,
+                `$2x^2 + 2$`,
+                `$2x^2 + 4x + 2$`,
+                `$x^2 + 2$`,
+            ],
+            correct: 1,
+            solution: `Vi utvecklar båda kvadraterna:
+
+$$ (x + 1)^2 + (x - 1)^2 = x^2 + 2x + 1 + x^2 - 2x + 1 $$
+
+$2x$ och $-2x$ tar ut varandra:
+
+$$ = 2x^2 + 2 $$
+
+**Svar:** $2x^2 + 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $31^2$ utan räknare genom att skriva $31 = 30 + 1$.`,
+            answer: { value: 961, unit: '' },
+            solution: `Första kvadreringsregeln med $a = 30$ och $b = 1$:
+
+$$ 31^2 = (30 + 1)^2 = 30^2 + 2 \\cdot 30 \\cdot 1 + 1^2 = 900 + 60 + 1 = 961 $$
+
+**Svar:** 961`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kvadratisk gräsmatta har sidan $x$ m. Sidan görs 2 m längre.<br>a)&nbsp;Visa att arean ökar med $4x + 4$ m².<br>b)&nbsp;Hur mycket ökar arean om gräsmattan från början har sidan 10 m?`,
+            answer: { value: 44, unit: 'm²' },
+            solution: `**a)** Den nya arean är $(x + 2)^2$ och den gamla $x^2$. Ökningen är
+
+$$ (x + 2)^2 - x^2 = x^2 + 4x + 4 - x^2 = 4x + 4 $$
+
+**b)** Vi sätter in $x = 10$:
+
+$$ 4 \\cdot 10 + 4 = 44 $$
+
+**Svar:** Arean ökar med 44 m².`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x - 3)^2 = (x + 1)^2$.`,
+            answer: { value: 1, unit: '' },
+            solution: `Vi utvecklar båda kvadraterna:
+
+$$ x^2 - 6x + 9 = x^2 + 2x + 1 $$
+
+Vi subtraherar $x^2$ i båda led:
+
+$$ -6x + 9 = 2x + 1 $$
+
+Vi subtraherar $2x$ i båda led:
+
+$$ -8x + 9 = 1 $$
+
+Vi subtraherar 9 i båda led:
+
+$$ -8x = -8 $$
+
+Vi dividerar båda led med $-8$:
+
+$$ x = 1 $$
+
+Prövning: $(1 - 3)^2 = 4$ och $(1 + 1)^2 = 4$.
+
+**Svar:** $x = 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(2x + 3)^2 - (2x - 3)^2$.`,
+            choices: [
+                `$0$`,
+                `$18$`,
+                `$8x^2 + 18$`,
+                `$24x$`,
+            ],
+            correct: 3,
+            solution: `Vi utvecklar båda kvadraterna och behåller parentesen kring den andra:
+
+$$ (2x + 3)^2 - (2x - 3)^2 = 4x^2 + 12x + 9 - (4x^2 - 12x + 9) $$
+
+Minustecknet byter tecken på varje term i parentesen:
+
+$$ = 4x^2 + 12x + 9 - 4x^2 + 12x - 9 = 24x $$
+
+**Svar:** $24x$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 4)^2 - (x - 2)^2 = 60$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi utvecklar kvadraterna:
+
+$$ x^2 + 8x + 16 - (x^2 - 4x + 4) = 60 $$
+
+$$ x^2 + 8x + 16 - x^2 + 4x - 4 = 60 $$
+
+$$ 12x + 12 = 60 $$
+
+Vi subtraherar 12 i båda led:
+
+$$ 12x = 48 $$
+
+Vi dividerar båda led med 12:
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(x^2 + 1)^2$.`,
+            choices: [
+                `$x^4 + 2x^2 + 1$`,
+                `$x^4 + 1$`,
+                `$x^4 + x^2 + 1$`,
+                `$x^2 + 2x + 1$`,
+            ],
+            correct: 0,
+            solution: `Första kvadreringsregeln med $a = x^2$ och $b = 1$. $(x^2)^2 = x^4$:
+
+$$ (x^2 + 1)^2 = (x^2)^2 + 2 \\cdot x^2 \\cdot 1 + 1^2 = x^4 + 2x^2 + 1 $$
+
+**Svar:** $x^4 + 2x^2 + 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $99^2$ utan räknare.`,
+            answer: { value: 9801, unit: '' },
+            solution: `Vi skriver $99 = 100 - 1$ och använder andra kvadreringsregeln:
+
+$$ 99^2 = (100 - 1)^2 = 100^2 - 2 \\cdot 100 \\cdot 1 + 1^2 = 10\\,000 - 200 + 1 = 9\\,801 $$
+
+**Svar:** 9 801`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket tal $c$ gör att $x^2 + 10x + c$ kan skrivas som en kvadrat $(x + b)^2$?`,
+            answer: { value: 25, unit: '' },
+            solution: `$(x + b)^2 = x^2 + 2bx + b^2$. Mittentermen ska vara $10x$, så $2b = 10$ och $b = 5$. Då är $c = b^2 = 25$, och $x^2 + 10x + 25 = (x + 5)^2$.
+
+**Svar:** $c = 25$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kvadrat har sidan $x + 3$ cm och en annan kvadrat sidan $x$ cm. Den stora kvadratens area är 39 cm² större än den lillas. Bestäm $x$.`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Skillnaden i area ger ekvationen
+
+$$ (x + 3)^2 - x^2 = 39 $$
+
+$$ x^2 + 6x + 9 - x^2 = 39 $$
+
+$$ 6x + 9 = 39 $$
+
+Vi subtraherar 9 i båda led:
+
+$$ 6x = 30 $$
+
+Vi dividerar båda led med 6:
+
+$$ x = 5 $$
+
+Prövning: $8^2 - 5^2 = 64 - 25 = 39$.
+
+**Svar:** $x = 5$ cm`,
+        },
+    ],
+    'ma2a-1.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(x + 3)(x - 3)$.`,
+            choices: [
+                `$x^2 + 9$`,
+                `$x^2 - 6x - 9$`,
+                `$x^2 - 9$`,
+                `$x^2 - 3$`,
+            ],
+            correct: 2,
+            solution: `Konjugatregeln med $a = x$ och $b = 3$:
+
+$$ (x + 3)(x - 3) = x^2 - 3^2 = x^2 - 9 $$
+
+**Svar:** $x^2 - 9$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(a - 5)(a + 5)$.`,
+            choices: [
+                `$a^2 + 25$`,
+                `$a^2 - 25$`,
+                `$a^2 - 10a + 25$`,
+                `$a^2 - 5$`,
+            ],
+            correct: 1,
+            solution: `Ordningen spelar ingen roll. Konjugatregeln ger
+
+$$ (a - 5)(a + 5) = a^2 - 5^2 = a^2 - 25 $$
+
+**Svar:** $a^2 - 25$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $21 \\cdot 19$ med konjugatregeln.`,
+            answer: { value: 399, unit: '' },
+            solution: `$21 = 20 + 1$ och $19 = 20 - 1$:
+
+$$ 21 \\cdot 19 = (20 + 1)(20 - 1) = 20^2 - 1^2 = 400 - 1 = 399 $$
+
+**Svar:** 399`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(y + 1)(y - 1)$.`,
+            choices: [
+                `$y^2 + 1$`,
+                `$y^2 - 2y - 1$`,
+                `$2y$`,
+                `$y^2 - 1$`,
+            ],
+            correct: 3,
+            solution: `Konjugatregeln med $b = 1$:
+
+$$ (y + 1)(y - 1) = y^2 - 1^2 = y^2 - 1 $$
+
+**Svar:** $y^2 - 1$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket positivt tal ska stå i båda rutorna?<br>$(x + \\square)(x - \\square) = x^2 - 64$`,
+            answer: { value: 8, unit: '' },
+            solution: `$x^2 - 64 = x^2 - 8^2$, så talet är 8: $(x + 8)(x - 8) = x^2 - 64$.
+
+**Svar:** 8`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken produkt kan beräknas direkt med konjugatregeln?`,
+            choices: [
+                `$(x + 4)(x - 4)$`,
+                `$(x + 4)(x + 4)$`,
+                `$(x - 4)(x - 4)$`,
+                `$(x + 4)(x - 2)$`,
+            ],
+            correct: 0,
+            solution: `Konjugatregeln gäller när parenteserna har samma termer och bara skiljer sig i tecknet, som $(x + 4)(x - 4)$.
+
+**Svar:** $(x + 4)(x - 4)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $32 \\cdot 28$ utan räknare.`,
+            answer: { value: 896, unit: '' },
+            solution: `Båda talen ligger 2 från 30:
+
+$$ 32 \\cdot 28 = (30 + 2)(30 - 2) = 30^2 - 2^2 = 900 - 4 = 896 $$
+
+**Svar:** 896`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(2x + 3)(2x - 3)$.`,
+            choices: [
+                `$2x^2 - 9$`,
+                `$4x^2 - 6$`,
+                `$4x^2 - 9$`,
+                `$4x^2 + 9$`,
+            ],
+            correct: 2,
+            solution: `Konjugatregeln med $a = 2x$ och $b = 3$:
+
+$$ (2x + 3)(2x - 3) = (2x)^2 - 3^2 = 4x^2 - 9 $$
+
+**Svar:** $4x^2 - 9$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(5 - x)(5 + x)$.`,
+            choices: [
+                `$x^2 - 25$`,
+                `$25 - x^2$`,
+                `$25 + x^2$`,
+                `$25 - 2x$`,
+            ],
+            correct: 1,
+            solution: `Här är $a = 5$ och $b = x$:
+
+$$ (5 - x)(5 + x) = 5^2 - x^2 = 25 - x^2 $$
+
+**Svar:** $25 - x^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 5)(x - 5) = x^2 + 2x - 35$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vänstra ledet med konjugatregeln:
+
+$$ x^2 - 25 = x^2 + 2x - 35 $$
+
+Vi subtraherar $x^2$ i båda led:
+
+$$ -25 = 2x - 35 $$
+
+Vi adderar 35 i båda led:
+
+$$ 10 = 2x $$
+
+Vi dividerar båda led med 2:
+
+$$ 5 = x $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(x + 2)(x - 2) - (x + 2)^2$.`,
+            choices: [
+                `$-8$`,
+                `$4x$`,
+                `$-4x$`,
+                `$-4x - 8$`,
+            ],
+            correct: 3,
+            solution: `Konjugatregeln och första kvadreringsregeln. Den andra parentesen behålls eftersom det står minus framför:
+
+$$ (x + 2)(x - 2) - (x + 2)^2 = x^2 - 4 - (x^2 + 4x + 4) $$
+
+$$ = x^2 - 4 - x^2 - 4x - 4 = -4x - 8 $$
+
+**Svar:** $-4x - 8$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $105 \\cdot 95$ utan räknare.`,
+            answer: { value: 9975, unit: '' },
+            solution: `Båda talen ligger 5 från 100:
+
+$$ 105 \\cdot 95 = (100 + 5)(100 - 5) = 100^2 - 5^2 = 10\\,000 - 25 = 9\\,975 $$
+
+**Svar:** 9 975`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Utveckla $(3a + 2b)(3a - 2b)$.`,
+            choices: [
+                `$9a^2 - 4b^2$`,
+                `$3a^2 - 2b^2$`,
+                `$9a^2 + 4b^2$`,
+                `$9a^2 - 12ab - 4b^2$`,
+            ],
+            correct: 0,
+            solution: `Konjugatregeln med termerna $3a$ och $2b$:
+
+$$ (3a + 2b)(3a - 2b) = (3a)^2 - (2b)^2 = 9a^2 - 4b^2 $$
+
+**Svar:** $9a^2 - 4b^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x(x + 3) = (x + 3)(x - 3)$.`,
+            answer: { value: -3, unit: '' },
+            solution: `Vi multiplicerar in $x$ i vänstra ledet och använder konjugatregeln i högra:
+
+$$ x^2 + 3x = x^2 - 9 $$
+
+Vi subtraherar $x^2$ i båda led:
+
+$$ 3x = -9 $$
+
+Vi dividerar båda led med 3:
+
+$$ x = -3 $$
+
+**Svar:** $x = -3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $2\\,003 \\cdot 1\\,997$ utan räknare.`,
+            answer: { value: 3999991, unit: '' },
+            solution: `Båda talen ligger 3 från 2 000:
+
+$$ 2\\,003 \\cdot 1\\,997 = (2\\,000 + 3)(2\\,000 - 3) = 2\\,000^2 - 3^2 = 4\\,000\\,000 - 9 = 3\\,999\\,991 $$
+
+**Svar:** 3 999 991`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(x + 1)(x - 1)(x^2 + 1)$.`,
+            choices: [
+                `$x^4 + 1$`,
+                `$x^3 - 1$`,
+                `$x^4 - 1$`,
+                `$x^4 - 2x^2 + 1$`,
+            ],
+            correct: 2,
+            solution: `Konjugatregeln två gånger. Först de två första parenteserna:
+
+$$ (x + 1)(x - 1) = x^2 - 1 $$
+
+Sedan är $(x^2 - 1)(x^2 + 1)$ också konjugat:
+
+$$ (x^2 - 1)(x^2 + 1) = (x^2)^2 - 1^2 = x^4 - 1 $$
+
+**Svar:** $x^4 - 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(2x + 1)(2x - 1) = 4x^2 + 3x + 8$.`,
+            answer: { value: -3, unit: '' },
+            solution: `Konjugatregeln i vänstra ledet:
+
+$$ 4x^2 - 1 = 4x^2 + 3x + 8 $$
+
+Vi subtraherar $4x^2$ i båda led:
+
+$$ -1 = 3x + 8 $$
+
+Vi subtraherar 8 i båda led:
+
+$$ -9 = 3x $$
+
+Vi dividerar båda led med 3:
+
+$$ x = -3 $$
+
+**Svar:** $x = -3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(a + b)^2 - (a + b)(a - b)$.`,
+            choices: [
+                `$2ab$`,
+                `$2ab + 2b^2$`,
+                `$2b^2$`,
+                `$2a^2 + 2ab$`,
+            ],
+            correct: 1,
+            solution: `Kvadreringsregeln och konjugatregeln. Den andra produkten behåller parentesen:
+
+$$ (a + b)^2 - (a + b)(a - b) = a^2 + 2ab + b^2 - (a^2 - b^2) $$
+
+$$ = a^2 + 2ab + b^2 - a^2 + b^2 = 2ab + 2b^2 $$
+
+**Svar:** $2ab + 2b^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två tal har summan 20 och differensen 4. Hur stor är skillnaden mellan talens kvadrater?`,
+            answer: { value: 80, unit: '' },
+            solution: `Kalla talen $a$ och $b$. Konjugatregeln baklänges ger
+
+$$ a^2 - b^2 = (a + b)(a - b) = 20 \\cdot 4 = 80 $$
+
+Vi behöver alltså inte ta reda på talen. (De är 12 och 8, och $144 - 64 = 80$.)
+
+**Svar:** 80`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $50{,}5 \\cdot 49{,}5$ utan räknare.`,
+            answer: { value: 2499.75, unit: '' },
+            solution: `Båda talen ligger 0,5 från 50:
+
+$$ 50{,}5 \\cdot 49{,}5 = (50 + 0{,}5)(50 - 0{,}5) = 50^2 - 0{,}5^2 = 2\\,500 - 0{,}25 = 2\\,499{,}75 $$
+
+**Svar:** 2 499,75`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel har sidorna $x + 6$ cm och $x - 6$ cm. En kvadrat har sidan $x$ cm. Vilket påstående stämmer för alla $x > 6$?`,
+            choices: [
+                `Rektangelns area är 36 cm² större`,
+                `Rektangelns area är 12 cm² mindre`,
+                `Areorna är lika stora`,
+                `Rektangelns area är 36 cm² mindre`,
+            ],
+            correct: 3,
+            solution: `Rektangelns area är, med konjugatregeln,
+
+$$ (x + 6)(x - 6) = x^2 - 36 $$
+
+Kvadratens area är $x^2$, så rektangelns area är alltid 36 cm² mindre.
+
+**Svar:** Rektangelns area är 36 cm² mindre.`,
+        },
+    ],
+    'ma2a-1.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $4x + 12$.`,
+            choices: [
+                `$4(x + 3)$`,
+                `$4(x + 12)$`,
+                `$4x(x + 3)$`,
+                `$12(x + 4)$`,
+            ],
+            correct: 0,
+            solution: `4 är en faktor i båda termerna: $4x + 12 = 4 \\cdot x + 4 \\cdot 3 = 4(x + 3)$.
+
+**Svar:** $4(x + 3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^2 + 7x$.`,
+            choices: [
+                `$7x(x + 1)$`,
+                `$x^2(1 + 7)$`,
+                `$x(x + 7)$`,
+                `$(x + 7)^2$`,
+            ],
+            correct: 2,
+            solution: `Båda termerna innehåller $x$: $x^2 + 7x = x \\cdot x + x \\cdot 7 = x(x + 7)$.
+
+**Svar:** $x(x + 7)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $10x - 15$.`,
+            choices: [
+                `$5(2x - 15)$`,
+                `$5(2x - 3)$`,
+                `$10(x - 5)$`,
+                `$5x(2 - 3)$`,
+            ],
+            correct: 1,
+            solution: `5 är största gemensamma faktorn: $10x - 15 = 5 \\cdot 2x - 5 \\cdot 3 = 5(2x - 3)$.
+
+**Svar:** $5(2x - 3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket tal ska stå på den tomma platsen?<br>$6x + 18 = 6(x + \\square)$`,
+            answer: { value: 3, unit: '' },
+            solution: `$18 = 6 \\cdot 3$, så $6x + 18 = 6(x + 3)$.
+
+**Svar:** 3`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^2 - 25$.`,
+            choices: [
+                `$(x - 5)^2$`,
+                `$x(x - 25)$`,
+                `$(x + 25)(x - 1)$`,
+                `$(x + 5)(x - 5)$`,
+            ],
+            correct: 3,
+            solution: `$25 = 5^2$, så konjugatregeln baklänges ger $x^2 - 25 = (x + 5)(x - 5)$.
+
+**Svar:** $(x + 5)(x - 5)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^2 + 6x + 9$.`,
+            choices: [
+                `$(x + 3)^2$`,
+                `$(x + 9)^2$`,
+                `$(x + 3)(x - 3)$`,
+                `$x(x + 6) + 9$`,
+            ],
+            correct: 0,
+            solution: `$9 = 3^2$ och mittentermen är $6x = 2 \\cdot x \\cdot 3$. Första kvadreringsregeln baklänges:
+
+$$ x^2 + 6x + 9 = (x + 3)^2 $$
+
+**Svar:** $(x + 3)^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $3x^2 + 6x$ så långt det går.`,
+            choices: [
+                `$3(x^2 + 6x)$`,
+                `$x(3x + 2)$`,
+                `$3x(x + 2)$`,
+                `$3x(x + 6)$`,
+            ],
+            correct: 2,
+            solution: `Båda termerna innehåller både 3 och $x$, så $3x$ bryts ut:
+
+$$ 3x^2 + 6x = 3x \\cdot x + 3x \\cdot 2 = 3x(x + 2) $$
+
+**Svar:** $3x(x + 2)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $4x^2 - 9$.`,
+            choices: [
+                `$(4x + 3)(x - 3)$`,
+                `$(2x + 3)(2x - 3)$`,
+                `$(2x - 3)^2$`,
+                `$4(x + 3)(x - 3)$`,
+            ],
+            correct: 1,
+            solution: `$4x^2 = (2x)^2$ och $9 = 3^2$:
+
+$$ 4x^2 - 9 = (2x + 3)(2x - 3) $$
+
+**Svar:** $(2x + 3)(2x - 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^2 - 14x + 49$.`,
+            choices: [
+                `$(x + 7)^2$`,
+                `$(x + 7)(x - 7)$`,
+                `$(x - 14)^2$`,
+                `$(x - 7)^2$`,
+            ],
+            correct: 3,
+            solution: `$49 = 7^2$ och $-14x = -2 \\cdot x \\cdot 7$. Andra kvadreringsregeln baklänges:
+
+$$ x^2 - 14x + 49 = (x - 7)^2 $$
+
+**Svar:** $(x - 7)^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $8x^2 - 12x$ så långt det går.`,
+            choices: [
+                `$4x(2x - 3)$`,
+                `$4(2x^2 - 3x)$`,
+                `$2x(4x - 6)$`,
+                `$8x(x - 12)$`,
+            ],
+            correct: 0,
+            solution: `Största gemensamma faktorn är $4x$:
+
+$$ 8x^2 - 12x = 4x \\cdot 2x - 4x \\cdot 3 = 4x(2x - 3) $$
+
+**Svar:** $4x(2x - 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $2x^2 - 18$ så långt det går.`,
+            choices: [
+                `$2(x - 3)^2$`,
+                `$2(x + 9)(x - 9)$`,
+                `$2(x + 3)(x - 3)$`,
+                `$(x + 3)(x - 6)$`,
+            ],
+            correct: 2,
+            solution: `Först bryter vi ut 2, sedan använder vi konjugatregeln på parentesen:
+
+$$ 2x^2 - 18 = 2(x^2 - 9) = 2(x + 3)(x - 3) $$
+
+**Svar:** $2(x + 3)(x - 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $47^2 - 43^2$ utan räknare.`,
+            answer: { value: 360, unit: '' },
+            solution: `Konjugatregeln baklänges:
+
+$$ 47^2 - 43^2 = (47 + 43)(47 - 43) = 90 \\cdot 4 = 360 $$
+
+**Svar:** 360`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $9x^2 + 12x + 4$.`,
+            choices: [
+                `$(9x + 2)^2$`,
+                `$(3x + 2)^2$`,
+                `$(3x + 4)^2$`,
+                `$(3x + 2)(3x - 2)$`,
+            ],
+            correct: 1,
+            solution: `$9x^2 = (3x)^2$, $4 = 2^2$ och $12x = 2 \\cdot 3x \\cdot 2$:
+
+$$ 9x^2 + 12x + 4 = (3x + 2)^2 $$
+
+**Svar:** $(3x + 2)^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^3 + 5x^2$.`,
+            choices: [
+                `$x(x^2 + 5)$`,
+                `$5x^2(x + 1)$`,
+                `$x^3(1 + 5)$`,
+                `$x^2(x + 5)$`,
+            ],
+            correct: 3,
+            solution: `Båda termerna innehåller $x^2$:
+
+$$ x^3 + 5x^2 = x^2 \\cdot x + x^2 \\cdot 5 = x^2(x + 5) $$
+
+**Svar:** $x^2(x + 5)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $5x^2 - 20$ så långt det går.`,
+            choices: [
+                `$5(x + 2)(x - 2)$`,
+                `$5(x^2 - 4)$`,
+                `$5(x - 2)^2$`,
+                `$(5x + 2)(x - 10)$`,
+            ],
+            correct: 0,
+            solution: `Bryt ut 5 och använd sedan konjugatregeln:
+
+$$ 5x^2 - 20 = 5(x^2 - 4) = 5(x + 2)(x - 2) $$
+
+**Svar:** $5(x + 2)(x - 2)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $3x^2 - 30x + 75$ så långt det går.`,
+            choices: [
+                `$3(x + 5)^2$`,
+                `$3(x + 5)(x - 5)$`,
+                `$3(x - 5)^2$`,
+                `$(3x - 5)^2$`,
+            ],
+            correct: 2,
+            solution: `Bryt ut 3 och känn igen andra kvadreringsregeln i parentesen:
+
+$$ 3x^2 - 30x + 75 = 3(x^2 - 10x + 25) = 3(x - 5)^2 $$
+
+**Svar:** $3(x - 5)^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket tal $c$ gör att $x^2 - 16x + c = (x - 8)^2$?`,
+            answer: { value: 64, unit: '' },
+            solution: `$(x - 8)^2 = x^2 - 16x + 64$, så $c = 8^2 = 64$.
+
+**Svar:** $c = 64$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $x^4 - 1$ så långt det går.`,
+            choices: [
+                `$(x^2 + 1)(x^2 - 1)$`,
+                `$(x^2 + 1)(x + 1)(x - 1)$`,
+                `$(x - 1)^4$`,
+                `$(x^2 - 1)^2$`,
+            ],
+            correct: 1,
+            solution: `Konjugatregeln två gånger:
+
+$$ x^4 - 1 = (x^2)^2 - 1^2 = (x^2 + 1)(x^2 - 1) = (x^2 + 1)(x + 1)(x - 1) $$
+
+$x^2 + 1$ går inte att faktorisera vidare.
+
+**Svar:** $(x^2 + 1)(x + 1)(x - 1)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $101^2 - 99^2$ utan räknare.`,
+            answer: { value: 400, unit: '' },
+            solution: `Konjugatregeln baklänges:
+
+$$ 101^2 - 99^2 = (101 + 99)(101 - 99) = 200 \\cdot 2 = 400 $$
+
+**Svar:** 400`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Faktorisera $2ax + 6a$.`,
+            choices: [
+                `$2(ax + 3)$`,
+                `$a(2x + 3)$`,
+                `$6a(x + 1)$`,
+                `$2a(x + 3)$`,
+            ],
+            correct: 3,
+            solution: `Båda termerna innehåller 2 och $a$:
+
+$$ 2ax + 6a = 2a \\cdot x + 2a \\cdot 3 = 2a(x + 3) $$
+
+**Svar:** $2a(x + 3)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Det gäller att $x + y = 7$. Beräkna $x^2 + 2xy + y^2$.`,
+            answer: { value: 49, unit: '' },
+            solution: `Uttrycket är första kvadreringsregeln baklänges:
+
+$$ x^2 + 2xy + y^2 = (x + y)^2 = 7^2 = 49 $$
+
+**Svar:** 49`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

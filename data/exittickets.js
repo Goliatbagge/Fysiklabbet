@@ -29289,6 +29289,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-1.2': [
+  {
+    question: 'Vad blir $(x + 6)^2$?',
+    choices: [
+      '$x^2 + 36$',
+      '$x^2 + 6x + 36$',
+      '$x^2 + 12x + 36$',
+      '$x^2 + 12x + 12$',
+    ],
+    correct: 2,
+    why: [
+      'Mittentermen $2 \\cdot x \\cdot 6 = 12x$ fattas.',
+      'Mittentermen är dubbla produkten, $2 \\cdot 6x = 12x$.',
+      'Första kvadreringsregeln: $x^2 + 2 \\cdot x \\cdot 6 + 6^2$.',
+      'Sista termen är $6^2 = 36$, inte $2 \\cdot 6$.',
+    ],
+  },
+  {
+    question: 'Vad blir $(x - 5)^2$?',
+    choices: [
+      '$x^2 - 25$',
+      '$x^2 - 10x + 25$',
+      '$x^2 - 10x - 25$',
+      '$x^2 + 10x + 25$',
+    ],
+    correct: 1,
+    why: [
+      'Mittentermen $-10x$ fattas.',
+      'Andra kvadreringsregeln: $x^2 - 2 \\cdot x \\cdot 5 + 5^2$.',
+      '$(-5)^2 = 25$ är positivt.',
+      'Mittentermen ska ha minustecken.',
+    ],
+  },
+  {
+    question: 'Vad blir $(3x)^2$?',
+    choices: [
+      '$3x^2$',
+      '$6x$',
+      '$6x^2$',
+      '$9x^2$',
+    ],
+    correct: 3,
+    why: [
+      'Även 3 ska kvadreras.',
+      'Kvadrera betyder multiplicera med sig själv, inte med 2.',
+      '$3 \\cdot 3 = 9$, inte 6.',
+      'Både 3 och $x$ kvadreras: $3^2 \\cdot x^2 = 9x^2$.',
+    ],
+  },
+  {
+    question: 'Vilket uttryck är detsamma som $x^2 + 8x + 16$?',
+    choices: [
+      '$(x + 4)^2$',
+      '$(x + 8)^2$',
+      '$(x + 16)^2$',
+      '$(x - 4)^2$',
+    ],
+    correct: 0,
+    why: [
+      '$(x + 4)^2 = x^2 + 2 \\cdot 4x + 16 = x^2 + 8x + 16$.',
+      '$(x + 8)^2 = x^2 + 16x + 64$.',
+      '$(x + 16)^2$ ger sista termen 256.',
+      'Andra kvadreringsregeln ger $-8x$.',
+    ],
+  },
+],
+'ma2a-1.3': [
+  {
+    question: 'Vad blir $(x + 7)(x - 7)$?',
+    choices: [
+      '$x^2 - 49$',
+      '$x^2 + 49$',
+      '$x^2 - 14x - 49$',
+      '$x^2 - 7$',
+    ],
+    correct: 0,
+    why: [
+      'Konjugatregeln: $x^2 - 7^2 = x^2 - 49$.',
+      'Den andra kvadraten ska subtraheras.',
+      'Mittentermerna tar ut varandra, så ingen $x$-term blir kvar.',
+      '7 ska kvadreras: $7^2 = 49$.',
+    ],
+  },
+  {
+    question: 'Vad blir $(4x + 1)(4x - 1)$?',
+    choices: [
+      '$4x^2 - 1$',
+      '$16x^2 + 1$',
+      '$16x^2 - 1$',
+      '$8x - 1$',
+    ],
+    correct: 2,
+    why: [
+      'Även 4 ska kvadreras: $(4x)^2 = 16x^2$.',
+      'Det ska vara minus mellan termerna.',
+      '$(4x)^2 - 1^2 = 16x^2 - 1$.',
+      'Kvadrera betyder multiplicera med sig själv.',
+    ],
+  },
+  {
+    question: 'Vilket uttryck ger $41 \\cdot 39$?',
+    choices: [
+      '$40^2 + 1^2$',
+      '$40^2 - 1^2$',
+      '$40^2 - 2^2$',
+      '$41^2 - 39^2$',
+    ],
+    correct: 1,
+    why: [
+      'Konjugatregeln ger minus, inte plus.',
+      '$41 \\cdot 39 = (40 + 1)(40 - 1) = 40^2 - 1^2$.',
+      'Båda talen ligger 1 från 40, inte 2.',
+      'Det är en skillnad mellan två andra kvadrater.',
+    ],
+  },
+  {
+    question: 'Varför finns det ingen $x$-term i $(x + 3)(x - 3) = x^2 - 9$?',
+    choices: [
+      'Man får inte multiplicera $x$ med 3',
+      '$x$-termen blir $x^2$',
+      'Konjugatregeln är en räkneregel utan förklaring',
+      '$-3x$ och $+3x$ tar ut varandra',
+    ],
+    correct: 3,
+    why: [
+      'Man multiplicerar $x$ med 3, men de två produkterna tar ut varandra.',
+      '$x^2$ kommer från $x \\cdot x$. $x$-termerna är två andra produkter.',
+      'Regeln går att förklara: mittentermerna tar ut varandra.',
+      'Produkterna $x \\cdot (-3)$ och $3 \\cdot x$ blir $-3x$ och $+3x$, och summan är 0.',
+    ],
+  },
+],
+'ma2a-1.4': [
+  {
+    question: 'Faktorisera $8x + 20$ så långt det går.',
+    choices: [
+      '$4(2x + 5)$',
+      '$2(4x + 10)$',
+      '$8(x + 20)$',
+      '$4x(2 + 5)$',
+    ],
+    correct: 0,
+    why: [
+      '4 är största gemensamma faktorn: $4 \\cdot 2x + 4 \\cdot 5$.',
+      'Det stämmer, men 2 går att bryta ut en gång till. Bryt ut 4.',
+      'Multiplicera in: $8(x + 20) = 8x + 160$.',
+      '20 innehåller inte $x$.',
+    ],
+  },
+  {
+    question: 'Faktorisera $x^2 - 81$.',
+    choices: [
+      '$(x - 9)^2$',
+      '$(x + 81)(x - 1)$',
+      '$(x + 9)(x - 9)$',
+      '$x(x - 81)$',
+    ],
+    correct: 2,
+    why: [
+      '$(x - 9)^2 = x^2 - 18x + 81$.',
+      'Multiplicera in och se att det inte stämmer.',
+      '$81 = 9^2$, så konjugatregeln ger $(x + 9)(x - 9)$.',
+      '81 innehåller inte $x$.',
+    ],
+  },
+  {
+    question: 'Vilket uttryck kan faktoriseras som $(x + 5)^2$?',
+    choices: [
+      '$x^2 + 25$',
+      '$x^2 + 10x + 25$',
+      '$x^2 + 5x + 25$',
+      '$x^2 - 25$',
+    ],
+    correct: 1,
+    why: [
+      'Mittentermen $10x$ fattas.',
+      '$(x + 5)^2 = x^2 + 2 \\cdot 5x + 25$.',
+      'Mittentermen ska vara dubbla produkten, $10x$.',
+      'Det är $(x + 5)(x - 5)$.',
+    ],
+  },
+  {
+    question: 'Hur kan man kontrollera att $6x - 9 = 3(2x - 3)$ är rätt?',
+    choices: [
+      'Dividera med $x$',
+      'Sätta $x = 0$ och bara kolla det',
+      'Kvadrera båda leden',
+      'Multiplicera in 3 igen',
+    ],
+    correct: 3,
+    why: [
+      'Det säger ingenting om faktoriseringen.',
+      'Ett enda värde räcker inte alltid som kontroll.',
+      'Det gör uttrycken krångligare.',
+      '$3 \\cdot 2x - 3 \\cdot 3 = 6x - 9$, alltså samma uttryck.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

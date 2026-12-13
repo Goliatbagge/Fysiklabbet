@@ -233,6 +233,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 1 | Klar | 2026-12-13 | kursen dold i katalogen, programvarianter för 1a och 2a, ma2a-1.1 färdigt |
 | 2 | Klar | 2026-12-13 | 1.2 kvadreringsreglerna (areafigur), 1.3 konjugatregeln, 1.4 faktorisering; användaren sa "kör etapp 3" utan ändringar |
 | 3 | Klar | 2026-12-13 | 1.5 x² = a (13 programvarianter), 1.6 nollproduktmetoden, 1.7 pq-formeln |
+| 4 | Klar | 2026-12-13 | 1.8 problemlösning (13 programvarianter), 1.9 mönster och generella resonemang, 1.S. Kapitel 1 klart |
 
 ## 7. Så blev tekniken (etapp 1)
 

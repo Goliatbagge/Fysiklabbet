@@ -29685,6 +29685,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-1.8': [
+  {
+    question: 'En rektangel är 2 m längre än den är bred, och arean är 35 m². Vilken ekvation stämmer om bredden är $x$?',
+    choices: [
+      '$x(x + 2) = 35$',
+      '$2x + 2 = 35$',
+      '$x + 2 = 35$',
+      '$x^2 = 35 + 2$',
+    ],
+    correct: 0,
+    why: [
+      'Arean är bredd gånger längd, och längden är $x + 2$.',
+      'Det är halva omkretsen gånger två, inte arean.',
+      'Det är bara längden.',
+      'Längden ska multipliceras med bredden.',
+    ],
+  },
+  {
+    question: 'En gång som är $x$ m bred läggs runt en 5 m bred bassäng. Hur bred är hela ytan?',
+    choices: [
+      '$5 + x$',
+      '$5x$',
+      '$2(5 + x)$',
+      '$5 + 2x$',
+    ],
+    correct: 3,
+    why: [
+      'Gången finns på båda sidor, så det blir $2x$.',
+      'Bredderna ska adderas, inte multipliceras.',
+      'Det dubblar även bassängen.',
+      'Gången finns på båda sidor.',
+    ],
+  },
+  {
+    question: 'Ekvationen för en sida ger $x = 7$ och $x = -3$. Vad är svaret?',
+    choices: [
+      '$-3$',
+      '7',
+      '7 och $-3$',
+      'Ingen lösning',
+    ],
+    correct: 1,
+    why: [
+      'En sida kan inte vara negativ.',
+      'En sida kan inte vara negativ.',
+      'Bara den positiva lösningen är en sida.',
+      'Det finns en rimlig lösning: 7.',
+    ],
+  },
+  {
+    question: 'Vilket steg är viktigast att inte hoppa över i en problemuppgift?',
+    choices: [
+      'Skriva $x$ med stor bokstav',
+      'Alltid använda räknare',
+      'Pröva om lösningarna är rimliga',
+      'Bara skriva den positiva lösningen',
+    ],
+    correct: 2,
+    why: [
+      'Bokstaven spelar ingen roll.',
+      'Många uppgifter går lättare utan räknare.',
+      'En andragradsekvation har ofta en lösning som inte passar i sammanhanget.',
+      'Skriv båda och förklara varför du väljer bort den ena.',
+    ],
+  },
+],
+'ma2a-1.9': [
+  {
+    question: 'Figur $n$ har $3n + 2$ stickor. Hur många stickor har figur 5?',
+    choices: [
+      '17',
+      '15',
+      '25',
+      '10',
+    ],
+    correct: 0,
+    why: [
+      '$3 \\cdot 5 + 2 = 17$.',
+      'Glöm inte $+2$.',
+      'Det är $5 \\cdot 5$.',
+      'Det är $5 + 5$.',
+    ],
+  },
+  {
+    question: 'Varför räcker det inte att visa $1 + 2 + 3 = 6$ för att visa att summan av tre tal i följd alltid är delbar med 3?',
+    choices: [
+      'Exemplet är felräknat',
+      '6 är inte delbart med 3',
+      'Man måste använda negativa tal',
+      'Ett exempel visar bara ett fall',
+    ],
+    correct: 3,
+    why: [
+      '$1 + 2 + 3 = 6$ stämmer.',
+      '$6 = 3 \\cdot 2$.',
+      'Det räcker att räkna med en variabel.',
+      'För att visa alla fall räknar man med en variabel.',
+    ],
+  },
+  {
+    question: 'Hur skrivs ett udda tal?',
+    choices: [
+      '$2n$',
+      '$2n + 1$',
+      '$n + 1$',
+      '$n^2$',
+    ],
+    correct: 1,
+    why: [
+      'Det är ett jämnt tal.',
+      'Ett jämnt tal plus 1.',
+      '$n + 1$ kan vara jämnt.',
+      '$n^2$ kan vara jämnt.',
+    ],
+  },
+  {
+    question: 'Vad blir $n + (n + 1) + (n + 2)$?',
+    choices: [
+      '$3n + 2$',
+      '$n + 3$',
+      '$3n + 3$',
+      '$3n$',
+    ],
+    correct: 2,
+    why: [
+      '$1 + 2 = 3$.',
+      'Det finns tre $n$.',
+      'Tre $n$ och $1 + 2 = 3$.',
+      'Glöm inte talen 1 och 2.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

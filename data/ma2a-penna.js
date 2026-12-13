@@ -118,6 +118,25 @@
     vard: { Y: 'A', X: 's', ks: '', ys: '100', qs: '100', rs: '10', neg: 'En sida kan inte vara negativ.', psv: 'Svar: 10 cm' }
   };
   /* ===== slut ma2a-1.5 ===== */
+  /* ===== ma2a-1.8 ===== */
+  /* Exempel 3: x(x + d) = A, rektangel med längden d längre än bredden.
+   * Tabellen är genererad tillsammans med textlösningarna (samma tal). */
+  var REKTANGEL = {
+    standard: { ds: '5', As: '300', hs: '2,5', vs: '306,25', rs: '17,5', x1s: '15', x2s: '−20', ls: '20', u: 'm' },
+    barn: { ds: '6', As: '160', hs: '3', vs: '169', rs: '13', x1s: '10', x2s: '−16', ls: '16', u: 'm' },
+    bygg: { ds: '2', As: '24', hs: '1', vs: '25', rs: '5', x1s: '4', x2s: '−6', ls: '6', u: 'm' },
+    el: { ds: '3', As: '40', hs: '1,5', vs: '42,25', rs: '6,5', x1s: '5', x2s: '−8', ls: '8', u: 'm' },
+    fordon: { ds: '10', As: '600', hs: '5', vs: '625', rs: '25', x1s: '20', x2s: '−30', ls: '30', u: 'm' },
+    frisor: { ds: '4', As: '45', hs: '2', vs: '49', rs: '7', x1s: '5', x2s: '−9', ls: '9', u: 'm' },
+    handel: { ds: '8', As: '240', hs: '4', vs: '256', rs: '16', x1s: '12', x2s: '−20', ls: '20', u: 'm' },
+    hotell: { ds: '3', As: '70', hs: '1,5', vs: '72,25', rs: '8,5', x1s: '7', x2s: '−10', ls: '10', u: 'm' },
+    industri: { ds: '20', As: '1 500', hs: '10', vs: '1 600', rs: '40', x1s: '30', x2s: '−50', ls: '50', u: 'cm' },
+    natur: { ds: '15', As: '700', hs: '7,5', vs: '756,25', rs: '27,5', x1s: '20', x2s: '−35', ls: '35', u: 'm' },
+    restaurang: { ds: '2', As: '35', hs: '1', vs: '36', rs: '6', x1s: '5', x2s: '−7', ls: '7', u: 'm' },
+    vvs: { ds: '1', As: '12', hs: '0,5', vs: '12,25', rs: '3,5', x1s: '3', x2s: '−4', ls: '4', u: 'm' },
+    vard: { ds: '2', As: '48', hs: '1', vs: '49', rs: '7', x1s: '6', x2s: '−8', ls: '8', u: 'm' }
+  };
+  /* ===== slut ma2a-1.8 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -795,7 +814,8 @@
     y += 3.0 * F;
     T.str(o.x1, padL, y);
     T.pause(260);
-    T.str(o.x2, padL + 300, y);
+    if (o.underVarandra) { y += 2.6 * F; T.str(o.x2, padL, y); }
+    else T.str(o.x2, padL + 300, y);
     T.stepEnd();
     return y;
   }
@@ -848,6 +868,195 @@
       x1: 'x_1≈3,56', x2: 'x_2≈-0,56' }, tanke);
     y += 2.6 * F;
     svar(T, 'Svar: x_1≈3,56, x_2≈-0,56', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+  /* ================= ma2a-1.8 Problemlösning ================= */
+
+  /* Rektangel med längden d längre än bredden x och arean A:
+   * x(x+d)=A → x^2+dx−A=0 → pq. d = { ds, As, hs, vs, rs, x1s, x2s, ls, u } */
+  function rektangelScen(cfg, F, d) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T);
+    var rad = 'x^2+' + d.ds + 'x=' + d.As;
+    var xw = padL + T.adv(rad) + 0.9 * F;
+    tanke(20, [[['Bredden är x. Då är längden']], [['x+' + d.ds + ', och arean är bredd']], [['gånger längd.']]], 0);
+    y = 240;
+    var P = parentes(T, 'x', 'x', '+', d.ds, padL, y);
+    T.str('=' + d.As, P.x, y);
+    T.stepEnd();
+    var yArc = y - 0.95 * F;
+    y += 2.6 * F;
+    xx = multIn(padL, y, yArc, [
+      { fran: P.f, till: P.a, skriv: 'x^2', hojd: 26 },
+      { fran: P.f, till: P.b, skriv: '+' + d.ds + 'x', hojd: 42, dx: 4 }
+    ]);
+    T.str('=' + d.As, xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '-' + d.As, xw, rad);
+    T.str('x^2+' + d.ds + 'x-' + d.As + '=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Normalform med p=' + d.ds]], [['och q=-' + d.As + '.']]]);
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=' + d.ds + ' och q=-' + d.As + ' i formeln', m: '-' + d.hs,
+      inre: d.hs + '^2+' + d.As, v: d.vs, r: d.rs,
+      x1: 'x_1=-' + d.hs + '+' + d.rs + '=' + d.x1s, x2: 'x_2=-' + d.hs + '-' + d.rs + '=' + d.x2s.replace('−', '-'), underVarandra: true }, tanke);
+    tanke(y, [[['En bredd kan inte vara negativ.']], [['Bredden är ' + d.x1s + ' ' + d.u + '.']]]);
+    y += 2.6 * F;
+    T.str('Längden: ' + d.x1s + '+' + d.ds + '=' + d.ls, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: Bredden ' + d.x1s + ' ' + d.u + ', längden ' + d.ls + ' ' + d.u, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  }
+
+  window.HANDSKRIFT.registrera('ma2a-rektangelarea', function (cfg, F) {
+    return rektangelScen(cfg, F, { ds: '4', As: '60', hs: '2', vs: '64', rs: '8', x1s: '6', x2s: '-10', ls: '10', u: 'cm' });
+  });
+  window.HANDSKRIFT.registrera('ma2a-rektangel', function (cfg, F) {
+    return rektangelScen(cfg, F, variant(REKTANGEL, cfg));
+  });
+
+  /* Ex 2: gång runt en bassäng, (8+2x)(12+2x)=192. Bågarna från andra
+   * termen ritas underifrån. */
+  window.HANDSKRIFT.registrera('ma2a-gang', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T), samla = V.mkSamla(T);
+    var xw = padL + T.adv('4x^2+40x+96=192') + 0.9 * F;
+    tanke(20, [[['Gången finns på båda sidor.']], [['Hela ytan är 8+2x bred']], [['och 12+2x lång.']]], 0);
+    y = 240;
+    var a1, a1b, a2, a2b, b1, b1b, b2, b2b;
+    xx = T.str('(', padL, y);
+    a1 = xx; xx = T.str('8', xx, y); a1b = xx;
+    xx = T.str('+', xx, y);
+    a2 = xx; xx = T.str('2x', xx, y); a2b = xx;
+    xx = T.str(')(', xx, y);
+    b1 = xx; xx = T.str('12', xx, y); b1b = xx;
+    xx = T.str('+', xx, y);
+    b2 = xx; xx = T.str('2x', xx, y); b2b = xx;
+    T.str(')=192', xx, y);
+    T.stepEnd();
+    tanke(y, [[['Varje term i den första parentesen']], [['gånger varje term i den andra.']]]);
+    var yArc = y - 0.95 * F;
+    y += 3.1 * F;
+    var delar = [
+      { fran: [a1, a1b], till: [b1, b1b], skriv: '96', hojd: 26 },
+      { fran: [a1, a1b], till: [b2, b2b], skriv: '+16x', hojd: 48, dx: 3 },
+      { fran: [a2, a2b], till: [b1, b1b], skriv: '+24x', hojd: 20, under: true },
+      { fran: [a2, a2b], till: [b2, b2b], skriv: '+4x^2', hojd: 36, dx: 3, under: true }
+    ];
+    xx = multIn(padL, y, yArc, delar);
+    T.str('=192', xx, y);
+    T.stepEnd();
+    var yRad = y;
+    y += 2.6 * F;
+    xx = samla(padL, y, [
+      { skriv: '4x^2' },
+      { ringar: [[delar[1].x0, delar[1].x1, yRad], [delar[2].x0, delar[2].x1, yRad]], skriv: '+40x' },
+      { skriv: '+96' }
+    ]);
+    T.str('=192', xx, y);
+    T.stepEnd();
+    y = ekvOp(y, '-192', xw, '4x^2+40x+96=192');
+    T.str('4x^2+40x-96=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Framför x^2 står 4. Jag']], [['dividerar med 4 för normalform.']]]);
+    y = ekvOp(y, '/4', xw, '4x^2+40x-96=0');
+    T.str('x^2+10x-24=0', padL, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=10 och q=-24 i formeln', m: '-5', inre: '5^2+24', v: '49', r: '7',
+      x1: 'x_1=-5+7=2', x2: 'x_2=-5-7=-12' }, tanke);
+    tanke(y, [[['En bredd kan inte vara negativ.']], [['Prövning: 12·16=192.']]]);
+    y += 2.6 * F;
+    svar(T, 'Svar: Gången är 2 m bred', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-1.9 Mönster och generella resonemang ================= */
+
+  /* Ex 1: plattmönster. Figuren står redan i uppgiften och ritas inte av. */
+  window.HANDSKRIFT.registrera('ma2a-monster', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T);
+    tanke(y - 2.6 * F, [[['Figur 3 har en kvadrat med 3·3']], [['plattor och en rad med 3.']]], 0);
+    T.str('a) Figur 10:', padL, y, null, 0.62);
+    y += 2.4 * F;
+    T.str('10·10+10=100+10=110', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 110 plattor', padL, y);
+
+    y += 4.0 * F;
+    T.str('b) Figur n:', padL, y, null, 0.62);
+    tanke(y, [[['Kvadraten har n·n plattor']], [['och raden n plattor.']]]);
+    y += 2.4 * F;
+    T.str('n·n+n=n^2+n', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('Kontroll, figur 2: 2^2+2=6', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: n^2+n', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 2: summan av tre tal i följd. Bevis, ingen svarsrad. */
+  window.HANDSKRIFT.registrera('ma2a-treital', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T);
+    T.str('Talen: n, n+1 och n+2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag kallar det minsta talet n.']], [['Då gäller det för alla heltal.']]]);
+    y += 2.8 * F;
+    T.str('n+(n+1)+(n+2)', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=3n+3', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Båda termerna är delbara']], [['med 3. Jag bryter ut 3.']]]);
+    y += 2.6 * F;
+    xx = T.str('=3(', padL, y);
+    T.pause(200);
+    xx = T.str('n', xx, y);
+    T.pause(200);
+    T.str('+1)', xx, y);
+    T.stepEnd();
+    tanke(y, [[['3 gånger ett heltal är alltid']], [['delbart med 3.']]]);
+    y += 2.8 * F;
+    xx = T.str('Summan är alltid delbar med 3.', padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* Ex 3: (n+1)^2 − n^2 = 2n+1, och 51^2 − 50^2. */
+  window.HANDSKRIFT.registrera('ma2a-uddatal', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T);
+    T.str('a) (n+1)^2-n^2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag utvecklar kvadraten med']], [['första kvadreringsregeln.']]]);
+    y += 3.0 * F;
+    medRegel(T, F, KV1, '=n^2+2n+1-n^2', padL, y);
+    tanke(y, [[['n^2 och -n^2 tar ut varandra.']]]);
+    y += 2.6 * F;
+    T.str('=2n+1', padL, y);
+    T.stepEnd();
+    tanke(y, [[['2n är jämnt, och ett jämnt tal']], [['plus 1 är udda.']]]);
+    y += 2.8 * F;
+    xx = T.str('Skillnaden är alltid udda.', padL, y);
+    T.underline(xx, y);
+    T.stepEnd();
+
+    y += 4.0 * F;
+    T.str('b) 51^2-50^2', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Här är n=50.']]]);
+    y += 2.6 * F;
+    T.str('=2·50+1=101', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    svar(T, 'Svar: 101', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 })();

@@ -285646,6 +285646,1054 @@ Det är negativt, så ekvationen saknar lösning.
 **Svar:** Ingen`,
         },
     ],
+    'ma2a-1.8': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kvadrats sida görs 3 cm längre. Då blir arean 64 cm². Hur lång var sidan från början?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Låt sidan vara $x$ cm. Den nya sidan är $x + 3$ cm:
+
+$$ (x + 3)^2 = 64 $$
+
+Vi drar roten ur båda led:
+
+$$ x + 3 = \\pm 8 $$
+
+$$ x_1 = 5 \\qquad x_2 = -11 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** Sidan var 5 cm.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett positivt tal multiplicerat med sig självt blir 144. Vilket är talet?`,
+            answer: { value: 12, unit: '' },
+            solution: `$$ x^2 = 144 $$
+
+$$ x = \\pm\\sqrt{144} = \\pm 12 $$
+
+Talet är positivt.
+
+**Svar:** 12`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är dubbelt så lång som den är bred. Arean är 50 cm². Hur bred är rektangeln?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Låt bredden vara $x$ cm. Längden är $2x$ cm:
+
+$$ x \\cdot 2x = 50 $$
+
+$$ 2x^2 = 50 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 = 25 $$
+
+$$ x = \\pm 5 $$
+
+En bredd är positiv.
+
+**Svar:** Rektangeln är 5 cm bred.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är 3 m längre än den är bred. Arean är 40 m². Bredden är $x$ m. Vilken ekvation beskriver rektangeln?`,
+            choices: [
+                `$x + x + 3 = 40$`,
+                `$2x + 3 = 40$`,
+                `$x^2 + 3 = 40$`,
+                `$x(x + 3) = 40$`,
+            ],
+            correct: 3,
+            solution: `Längden är $x + 3$, och arean är bredd gånger längd: $x(x + 3) = 40$.
+
+**Svar:** $x(x + 3) = 40$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Två positiva heltal som följer på varandra har produkten 56. Vilket är det minsta talet?`,
+            answer: { value: 7, unit: '' },
+            solution: `Låt talen vara $x$ och $x + 1$:
+
+$$ x(x + 1) = 56 $$
+
+$$ x^2 + x - 56 = 0 $$
+
+*pq*-formeln med $p = 1$ och $q = -56$:
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}5^2 + 56} = -0{,}5 \\pm \\sqrt{56{,}25} = -0{,}5 \\pm 7{,}5 $$
+
+$$ x_1 = 7 \\qquad x_2 = -8 $$
+
+Talen är positiva, så de är 7 och 8.
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kvadrats sida görs 2 cm längre. Då ökar arean med 24 cm². Hur lång var sidan från början?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Låt sidan vara $x$ cm. Ökningen av arean är
+
+$$ (x + 2)^2 - x^2 = 24 $$
+
+$$ x^2 + 4x + 4 - x^2 = 24 $$
+
+$$ 4x + 4 = 24 $$
+
+$$ 4x = 20 $$
+
+$$ x = 5 $$
+
+**Svar:** Sidan var 5 cm.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ekvationen $x(x + 4) = 60$ beskriver en rektangel med bredden $x$ m. Lösningarna är $x = 6$ och $x = -10$. Hur bred är rektangeln?`,
+            choices: [
+                `$-10$ m`,
+                `6 m`,
+                `10 m`,
+                `6 m eller $-10$ m`,
+            ],
+            correct: 1,
+            solution: `En bredd kan inte vara negativ, så bara $x = 6$ är rimligt.
+
+**Svar:** 6 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En rektangulär tomt har arean 150 m². Den är 5 m längre än den är bred. Hur bred är den?`,
+            answer: { value: 10, unit: 'm' },
+            solution: `Låt bredden vara $x$ m. Då är längden $x + 5$ m, och arean är bredden gånger längden:
+
+$$ x(x + 5) = 150 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 5x = 150 $$
+
+Vi subtraherar 150 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 5x - 150 = 0 $$
+
+*pq*-formeln med $p = 5$ och $q = -150$:
+
+$$ x = -2{,}5 pm sqrt{2{,}5^2 + 150} = -2{,}5 pm sqrt{156{,}25} = -2{,}5 pm 12{,}5 $$
+
+$$ x_1 = 10 qquad x_2 = −15 $$
+
+En bredd kan inte vara negativ, så bredden är 10 m och längden 10 + 5 = 15 m.
+
+Prövning: $10 cdot 15 = 150$.
+
+**Svar:** Den är 10 m bred.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En rektangulär lekplats har arean 112 m². Den är 6 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 8, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 6$ m, och arean är bredden gånger längden:
+
+$$ x(x + 6) = 112 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 6x = 112 $$
+
+Vi subtraherar 112 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 6x - 112 = 0 $$
+
+*pq*-formeln med $p = 6$ och $q = -112$:
+
+$$ x = -3 pm sqrt{3^2 + 112} = -3 pm sqrt{121} = -3 pm 11 $$
+
+$$ x_1 = 8 qquad x_2 = −14 $$
+
+En bredd kan inte vara negativ, så bredden är 8 m och längden 8 + 6 = 14 m.
+
+Prövning: $8 cdot 14 = 112$.
+
+**Svar:** Den är 8 m bred.`,
+                },
+                bygg: {
+                    question: `En rektangulär altan har arean 35 m². Den är 2 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 5, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 2$ m, och arean är bredden gånger längden:
+
+$$ x(x + 2) = 35 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 2x = 35 $$
+
+Vi subtraherar 35 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 2x - 35 = 0 $$
+
+*pq*-formeln med $p = 2$ och $q = -35$:
+
+$$ x = -1 pm sqrt{1^2 + 35} = -1 pm sqrt{36} = -1 pm 6 $$
+
+$$ x_1 = 5 qquad x_2 = −7 $$
+
+En bredd kan inte vara negativ, så bredden är 5 m och längden 5 + 2 = 7 m.
+
+Prövning: $5 cdot 7 = 35$.
+
+**Svar:** Den är 5 m bred.`,
+                },
+                el: {
+                    question: `En rektangulär yta med solceller på ett tak har arean 54 m². Den är 3 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 6, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 3$ m, och arean är bredden gånger längden:
+
+$$ x(x + 3) = 54 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 3x = 54 $$
+
+Vi subtraherar 54 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 3x - 54 = 0 $$
+
+*pq*-formeln med $p = 3$ och $q = -54$:
+
+$$ x = -1{,}5 pm sqrt{1{,}5^2 + 54} = -1{,}5 pm sqrt{56{,}25} = -1{,}5 pm 7{,}5 $$
+
+$$ x_1 = 6 qquad x_2 = −9 $$
+
+En bredd kan inte vara negativ, så bredden är 6 m och längden 6 + 3 = 9 m.
+
+Prövning: $6 cdot 9 = 54$.
+
+**Svar:** Den är 6 m bred.`,
+                },
+                fordon: {
+                    question: `En rektangulär parkeringsyta har arean 1 200 m². Den är 10 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 30, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 10$ m, och arean är bredden gånger längden:
+
+$$ x(x + 10) = 1\\,200 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 10x = 1\\,200 $$
+
+Vi subtraherar 1 200 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 10x - 1\\,200 = 0 $$
+
+*pq*-formeln med $p = 10$ och $q = -1\\,200$:
+
+$$ x = -5 pm sqrt{5^2 + 1\\,200} = -5 pm sqrt{1\\,225} = -5 pm 35 $$
+
+$$ x_1 = 30 qquad x_2 = −40 $$
+
+En bredd kan inte vara negativ, så bredden är 30 m och längden 30 + 10 = 40 m.
+
+Prövning: $30 cdot 40 = 1\\,200$.
+
+**Svar:** Den är 30 m bred.`,
+                },
+                frisor: {
+                    question: `En rektangulär salongslokal har arean 60 m². Den är 4 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 6, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 4$ m, och arean är bredden gånger längden:
+
+$$ x(x + 4) = 60 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 4x = 60 $$
+
+Vi subtraherar 60 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 4x - 60 = 0 $$
+
+*pq*-formeln med $p = 4$ och $q = -60$:
+
+$$ x = -2 pm sqrt{2^2 + 60} = -2 pm sqrt{64} = -2 pm 8 $$
+
+$$ x_1 = 6 qquad x_2 = −10 $$
+
+En bredd kan inte vara negativ, så bredden är 6 m och längden 6 + 4 = 10 m.
+
+Prövning: $6 cdot 10 = 60$.
+
+**Svar:** Den är 6 m bred.`,
+                },
+                handel: {
+                    question: `En rektangulär lagerlokal har arean 384 m². Den är 8 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 16, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 8$ m, och arean är bredden gånger längden:
+
+$$ x(x + 8) = 384 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 8x = 384 $$
+
+Vi subtraherar 384 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 8x - 384 = 0 $$
+
+*pq*-formeln med $p = 8$ och $q = -384$:
+
+$$ x = -4 pm sqrt{4^2 + 384} = -4 pm sqrt{400} = -4 pm 20 $$
+
+$$ x_1 = 16 qquad x_2 = −24 $$
+
+En bredd kan inte vara negativ, så bredden är 16 m och längden 16 + 8 = 24 m.
+
+Prövning: $16 cdot 24 = 384$.
+
+**Svar:** Den är 16 m bred.`,
+                },
+                hotell: {
+                    question: `Ett rektangulärt konferensrum har arean 40 m². Den är 3 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 5, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 3$ m, och arean är bredden gånger längden:
+
+$$ x(x + 3) = 40 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 3x = 40 $$
+
+Vi subtraherar 40 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 3x - 40 = 0 $$
+
+*pq*-formeln med $p = 3$ och $q = -40$:
+
+$$ x = -1{,}5 pm sqrt{1{,}5^2 + 40} = -1{,}5 pm sqrt{42{,}25} = -1{,}5 pm 6{,}5 $$
+
+$$ x_1 = 5 qquad x_2 = −8 $$
+
+En bredd kan inte vara negativ, så bredden är 5 m och längden 5 + 3 = 8 m.
+
+Prövning: $5 cdot 8 = 40$.
+
+**Svar:** Den är 5 m bred.`,
+                },
+                industri: {
+                    question: `En rektangulär plåt har arean 2 400 cm². Den är 20 cm längre än den är bred. Hur bred är den?`,
+                    answer: { value: 40, unit: 'cm' },
+                    solution: `Låt bredden vara $x$ cm. Då är längden $x + 20$ cm, och arean är bredden gånger längden:
+
+$$ x(x + 20) = 2\\,400 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 20x = 2\\,400 $$
+
+Vi subtraherar 2 400 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 20x - 2\\,400 = 0 $$
+
+*pq*-formeln med $p = 20$ och $q = -2\\,400$:
+
+$$ x = -10 pm sqrt{10^2 + 2\\,400} = -10 pm sqrt{2\\,500} = -10 pm 50 $$
+
+$$ x_1 = 40 qquad x_2 = −60 $$
+
+En bredd kan inte vara negativ, så bredden är 40 cm och längden 40 + 20 = 60 cm.
+
+Prövning: $40 cdot 60 = 2\\,400$.
+
+**Svar:** Den är 40 cm bred.`,
+                },
+                natur: {
+                    question: `En rektangulär inhägnad för får har arean 1 000 m². Den är 15 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 25, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 15$ m, och arean är bredden gånger längden:
+
+$$ x(x + 15) = 1\\,000 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 15x = 1\\,000 $$
+
+Vi subtraherar 1 000 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 15x - 1\\,000 = 0 $$
+
+*pq*-formeln med $p = 15$ och $q = -1\\,000$:
+
+$$ x = -7{,}5 pm sqrt{7{,}5^2 + 1\\,000} = -7{,}5 pm sqrt{1\\,056{,}25} = -7{,}5 pm 32{,}5 $$
+
+$$ x_1 = 25 qquad x_2 = −40 $$
+
+En bredd kan inte vara negativ, så bredden är 25 m och längden 25 + 15 = 40 m.
+
+Prövning: $25 cdot 40 = 1\\,000$.
+
+**Svar:** Den är 25 m bred.`,
+                },
+                restaurang: {
+                    question: `En rektangulär uteservering har arean 48 m². Den är 2 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 6, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 2$ m, och arean är bredden gånger längden:
+
+$$ x(x + 2) = 48 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 2x = 48 $$
+
+Vi subtraherar 48 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 2x - 48 = 0 $$
+
+*pq*-formeln med $p = 2$ och $q = -48$:
+
+$$ x = -1 pm sqrt{1^2 + 48} = -1 pm sqrt{49} = -1 pm 7 $$
+
+$$ x_1 = 6 qquad x_2 = −8 $$
+
+En bredd kan inte vara negativ, så bredden är 6 m och längden 6 + 2 = 8 m.
+
+Prövning: $6 cdot 8 = 48$.
+
+**Svar:** Den är 6 m bred.`,
+                },
+                vvs: {
+                    question: `Ett rektangulärt badrumsgolv har arean 20 m². Den är 1 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 4, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 1$ m, och arean är bredden gånger längden:
+
+$$ x(x + 1) = 20 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 1x = 20 $$
+
+Vi subtraherar 20 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 1x - 20 = 0 $$
+
+*pq*-formeln med $p = 1$ och $q = -20$:
+
+$$ x = -0{,}5 pm sqrt{0{,}5^2 + 20} = -0{,}5 pm sqrt{20{,}25} = -0{,}5 pm 4{,}5 $$
+
+$$ x_1 = 4 qquad x_2 = −5 $$
+
+En bredd kan inte vara negativ, så bredden är 4 m och längden 4 + 1 = 5 m.
+
+Prövning: $4 cdot 5 = 20$.
+
+**Svar:** Den är 4 m bred.`,
+                },
+                vard: {
+                    question: `Ett rektangulärt dagrum har arean 63 m². Den är 2 m längre än den är bred. Hur bred är den?`,
+                    answer: { value: 7, unit: 'm' },
+                    solution: `Låt bredden vara $x$ m. Då är längden $x + 2$ m, och arean är bredden gånger längden:
+
+$$ x(x + 2) = 63 $$
+
+Vi multiplicerar in $x$:
+
+$$ x^2 + 2x = 63 $$
+
+Vi subtraherar 63 i båda led, så att ekvationen står på normalform:
+
+$$ x^2 + 2x - 63 = 0 $$
+
+*pq*-formeln med $p = 2$ och $q = -63$:
+
+$$ x = -1 pm sqrt{1^2 + 63} = -1 pm sqrt{64} = -1 pm 8 $$
+
+$$ x_1 = 7 qquad x_2 = −9 $$
+
+En bredd kan inte vara negativ, så bredden är 7 m och längden 7 + 2 = 9 m.
+
+Prövning: $7 cdot 9 = 63$.
+
+**Svar:** Den är 7 m bred.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rabatt är 4 m bred och 6 m lång. Runt den läggs en gång som är lika bred överallt. Rabatten och gången har tillsammans arean 48 m². Hur bred är gången?`,
+            answer: { value: 1, unit: 'm' },
+            solution: `Låt gången vara $x$ m bred. Hela ytan är $4 + 2x$ m bred och $6 + 2x$ m lång:
+
+$$ (4 + 2x)(6 + 2x) = 48 $$
+
+$$ 24 + 8x + 12x + 4x^2 = 48 $$
+
+$$ 4x^2 + 20x - 24 = 0 $$
+
+Vi dividerar båda led med 4:
+
+$$ x^2 + 5x - 6 = 0 $$
+
+$$ x = -2{,}5 \\pm \\sqrt{2{,}5^2 + 6} = -2{,}5 \\pm \\sqrt{12{,}25} = -2{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 1 \\qquad x_2 = -6 $$
+
+**Svar:** Gången är 1 m bred.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En boll kastas uppåt. Höjden är $h = 2 + 15t - 5t^2$, där $h$ är höjden i meter och $t$ tiden i sekunder. Vid vilken tidpunkt är bollen 12 m upp för första gången?`,
+            answer: { value: 1, unit: 's' },
+            solution: `Vi sätter $h = 12$:
+
+$$ 2 + 15t - 5t^2 = 12 $$
+
+Vi samlar allt i högra ledet:
+
+$$ 0 = 5t^2 - 15t + 10 $$
+
+Vi dividerar båda led med 5:
+
+$$ t^2 - 3t + 2 = 0 $$
+
+$$ t = 1{,}5 \\pm \\sqrt{1{,}5^2 - 2} = 1{,}5 \\pm \\sqrt{0{,}25} = 1{,}5 \\pm 0{,}5 $$
+
+$$ t_1 = 1 \\qquad t_2 = 2 $$
+
+Bollen är 12 m upp på väg upp och på väg ned. Första gången är vid $t = 1$.
+
+**Svar:** Efter 1 s.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två tal har summan 13 och produkten 40. Vilket är det största talet?`,
+            answer: { value: 8, unit: '' },
+            solution: `Låt det ena talet vara $x$. Då är det andra $13 - x$:
+
+$$ x(13 - x) = 40 $$
+
+$$ 13x - x^2 = 40 $$
+
+$$ x^2 - 13x + 40 = 0 $$
+
+$$ x = 6{,}5 \\pm \\sqrt{6{,}5^2 - 40} = 6{,}5 \\pm \\sqrt{2{,}25} = 6{,}5 \\pm 1{,}5 $$
+
+$$ x_1 = 8 \\qquad x_2 = 5 $$
+
+Talen är 8 och 5.
+
+**Svar:** 8`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett företags vinst är $V = -2x^2 + 80x - 600$ kronor, där $x$ är antalet sålda varor. Hur många varor måste minst säljas för att vinsten ska bli 0?`,
+            answer: { value: 10, unit: 'varor' },
+            solution: `Vi sätter $V = 0$:
+
+$$ -2x^2 + 80x - 600 = 0 $$
+
+Vi dividerar båda led med $-2$:
+
+$$ x^2 - 40x + 300 = 0 $$
+
+$$ x = 20 \\pm \\sqrt{20^2 - 300} = 20 \\pm \\sqrt{100} = 20 \\pm 10 $$
+
+$$ x_1 = 30 \\qquad x_2 = 10 $$
+
+Vinsten är 0 vid 10 och vid 30 varor. Det minsta antalet är 10.
+
+**Svar:** 10 varor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel har en bas som är 4 cm längre än höjden. Arean är 30 cm². Hur hög är triangeln?`,
+            answer: { value: 6, unit: 'cm' },
+            solution: `Låt höjden vara $x$ cm. Basen är $x + 4$ cm:
+
+$$ \\dfrac{x(x + 4)}{2} = 30 $$
+
+Vi multiplicerar båda led med 2:
+
+$$ x^2 + 4x = 60 $$
+
+$$ x^2 + 4x - 60 = 0 $$
+
+$$ x = -2 \\pm \\sqrt{2^2 + 60} = -2 \\pm 8 $$
+
+$$ x_1 = 6 \\qquad x_2 = -10 $$
+
+**Svar:** Triangeln är 6 cm hög.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En rektangel har omkretsen 34 m och arean 60 m². Hur lång är den längsta sidan?`,
+            answer: { value: 12, unit: 'm' },
+            solution: `Omkretsen är 34, så bredd plus längd är 17. Låt ena sidan vara $x$, den andra $17 - x$:
+
+$$ x(17 - x) = 60 $$
+
+$$ x^2 - 17x + 60 = 0 $$
+
+$$ x = 8{,}5 \\pm \\sqrt{8{,}5^2 - 60} = 8{,}5 \\pm \\sqrt{12{,}25} = 8{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 12 \\qquad x_2 = 5 $$
+
+Sidorna är 12 m och 5 m.
+
+**Svar:** 12 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En åker är 30 m lång och 20 m bred. Runt den grävs ett dike som är lika brett överallt. Åkern och diket har tillsammans arean 816 m². Hur brett är diket?`,
+            answer: { value: 2, unit: 'm' },
+            solution: `Låt diket vara $x$ m brett:
+
+$$ (30 + 2x)(20 + 2x) = 816 $$
+
+$$ 600 + 60x + 40x + 4x^2 = 816 $$
+
+$$ 4x^2 + 100x - 216 = 0 $$
+
+Vi dividerar båda led med 4:
+
+$$ x^2 + 25x - 54 = 0 $$
+
+$$ x = -12{,}5 \\pm \\sqrt{12{,}5^2 + 54} = -12{,}5 \\pm \\sqrt{210{,}25} = -12{,}5 \\pm 14{,}5 $$
+
+$$ x_1 = 2 \\qquad x_2 = -27 $$
+
+**Svar:** Diket är 2 m brett.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En bild är 15 cm bred och 10 cm hög. Båda sidorna görs lika mycket längre, så att arean blir dubbelt så stor. Hur mycket längre blir varje sida?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Bildens area är $15 \\cdot 10 = 150$ cm², så den nya arean är 300 cm². Låt varje sida bli $x$ cm längre:
+
+$$ (15 + x)(10 + x) = 300 $$
+
+$$ 150 + 15x + 10x + x^2 = 300 $$
+
+$$ x^2 + 25x - 150 = 0 $$
+
+$$ x = -12{,}5 \\pm \\sqrt{12{,}5^2 + 150} = -12{,}5 \\pm \\sqrt{306{,}25} = -12{,}5 \\pm 17{,}5 $$
+
+$$ x_1 = 5 \\qquad x_2 = -30 $$
+
+**Svar:** Varje sida blir 5 cm längre.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En butik säljer $200 - 4p$ varor när priset är $p$ kronor. Intäkten är då $I = p(200 - 4p)$. Vilket är det lägsta priset som ger intäkten 2 400 kr?`,
+            answer: { value: 20, unit: 'kr' },
+            solution: `Vi sätter $I = 2\\,400$:
+
+$$ p(200 - 4p) = 2\\,400 $$
+
+$$ 200p - 4p^2 = 2\\,400 $$
+
+$$ 4p^2 - 200p + 2\\,400 = 0 $$
+
+Vi dividerar båda led med 4:
+
+$$ p^2 - 50p + 600 = 0 $$
+
+$$ p = 25 \\pm \\sqrt{25^2 - 600} = 25 \\pm \\sqrt{25} = 25 \\pm 5 $$
+
+$$ p_1 = 30 \\qquad p_2 = 20 $$
+
+**Svar:** 20 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En sten faller från 80 m höjd. Höjden är $h = 80 - 5t^2$, där $t$ är tiden i sekunder. När slår stenen i marken?`,
+            answer: { value: 4, unit: 's' },
+            solution: `Stenen är vid marken när $h = 0$:
+
+$$ 80 - 5t^2 = 0 $$
+
+$$ 5t^2 = 80 $$
+
+$$ t^2 = 16 $$
+
+$$ t = \\pm 4 $$
+
+Tiden är positiv.
+
+**Svar:** Efter 4 s.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rektangel är dubbelt så lång som den är bred. Om båda sidorna görs 3 cm längre blir arean 90 cm². Hur bred är rektangeln från början?`,
+            answer: { value: 4.5, unit: 'cm' },
+            solution: `Låt bredden vara $x$ cm och längden $2x$ cm:
+
+$$ (x + 3)(2x + 3) = 90 $$
+
+$$ 2x^2 + 3x + 6x + 9 = 90 $$
+
+$$ 2x^2 + 9x - 81 = 0 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 + 4{,}5x - 40{,}5 = 0 $$
+
+$$ x = -2{,}25 \\pm \\sqrt{2{,}25^2 + 40{,}5} = -2{,}25 \\pm \\sqrt{45{,}5625} = -2{,}25 \\pm 6{,}75 $$
+
+$$ x_1 = 4{,}5 \\qquad x_2 = -9 $$
+
+Prövning: $7{,}5 \\cdot 12 = 90$.
+
+**Svar:** Rektangeln är 4,5 cm bred.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Kvadraten av ett positivt tal är 6 mer än talet självt. Vilket är talet?`,
+            answer: { value: 3, unit: '' },
+            solution: `$$ x^2 = x + 6 $$
+
+$$ x^2 - x - 6 = 0 $$
+
+$$ x = 0{,}5 \\pm \\sqrt{0{,}5^2 + 6} = 0{,}5 \\pm \\sqrt{6{,}25} = 0{,}5 \\pm 2{,}5 $$
+
+$$ x_1 = 3 \\qquad x_2 = -2 $$
+
+Talet är positivt.
+
+**Svar:** 3`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En elev räknar ut bredden på en rektangel och får $x = 5$ och $x = -8$. Hur ska eleven svara?`,
+            choices: [
+                `Bredden är 5 eller $-8$`,
+                `Bredden är $-8$`,
+                `Bredden är 5, eftersom en bredd inte kan vara negativ`,
+                `Uppgiften saknar lösning`,
+            ],
+            correct: 2,
+            solution: `Båda är lösningar till ekvationen, men en bredd är positiv. Bara $x = 5$ är ett rimligt svar.
+
+**Svar:** Bredden är 5, eftersom en bredd inte kan vara negativ.`,
+        },
+    ],
+    'ma2a-1.9': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Talföljden 3, 7, 11, 15, … ökar med 4 varje gång och har formeln $4n - 1$. Vilket är tal nummer 10?`,
+            answer: { value: 39, unit: '' },
+            solution: `$$ 4 \\cdot 10 - 1 = 39 $$
+
+**Svar:** 39`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken formel ger talföljden 5, 8, 11, 14, …?`,
+            choices: [
+                `$3n + 2$`,
+                `$5n$`,
+                `$n + 3$`,
+                `$3n + 5$`,
+            ],
+            correct: 0,
+            solution: `Talföljden ökar med 3, så formeln börjar med $3n$. För $n = 1$ ska det bli 5, så vi lägger till 2: $3 \\cdot 1 + 2 = 5$.
+
+**Svar:** $3n + 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Figur $n$ i ett mönster har $n^2 + 1$ prickar. Hur många prickar har figur 6?`,
+            answer: { value: 37, unit: 'prickar' },
+            solution: `$$ 6^2 + 1 = 36 + 1 = 37 $$
+
+**Svar:** 37 prickar`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Det minsta av tre heltal i följd är $n$. Hur skrivs de tre talen?`,
+            choices: [
+                `$n$, $2n$, $3n$`,
+                `$n$, $n + 2$, $n + 4$`,
+                `$n - 1$, $n$, $n$`,
+                `$n$, $n + 1$, $n + 2$`,
+            ],
+            correct: 3,
+            solution: `Varje tal är 1 större än det förra.
+
+**Svar:** $n$, $n + 1$, $n + 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Figur $n$ i ett mönster har $2n + 3$ rutor. Vilken figur har 25 rutor?`,
+            answer: { value: 11, unit: '' },
+            solution: `$$ 2n + 3 = 25 $$
+
+$$ 2n = 22 $$
+
+$$ n = 11 $$
+
+**Svar:** Figur 11`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur kan man skriva ett jämnt tal med variabeln $n$, där $n$ är ett heltal?`,
+            choices: [
+                `$n + 2$`,
+                `$2n$`,
+                `$2n + 1$`,
+                `$n^2$`,
+            ],
+            correct: 1,
+            solution: `Ett jämnt tal är delbart med 2, alltså 2 gånger ett heltal.
+
+**Svar:** $2n$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur kan man skriva ett udda tal med variabeln $n$, där $n$ är ett heltal?`,
+            choices: [
+                `$2n$`,
+                `$n + 1$`,
+                `$2n + 1$`,
+                `$3n$`,
+            ],
+            correct: 2,
+            solution: `Ett udda tal är ett jämnt tal plus 1.
+
+**Svar:** $2n + 1$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två udda tal kan skrivas $2m + 1$ och $2n + 1$. Vad kan man säga om deras summa?`,
+            choices: [
+                `Den är alltid jämn`,
+                `Den är alltid udda`,
+                `Den är alltid delbar med 4`,
+                `Det beror på talen`,
+            ],
+            correct: 0,
+            solution: `$$ (2m + 1) + (2n + 1) = 2m + 2n + 2 = 2(m + n + 1) $$
+
+Summan är 2 gånger ett heltal och därför alltid jämn.
+
+**Svar:** Den är alltid jämn.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Figur $n$ i ett mönster har $n(n + 1)$ plattor. Hur många plattor har figur 12?`,
+            answer: { value: 156, unit: 'plattor' },
+            solution: `$$ 12 \\cdot (12 + 1) = 12 \\cdot 13 = 156 $$
+
+**Svar:** 156 plattor`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken formel ger talföljden 1, 4, 9, 16, …?`,
+            choices: [
+                `$3n - 2$`,
+                `$2n$`,
+                `$n + 3$`,
+                `$n^2$`,
+            ],
+            correct: 3,
+            solution: `Talen är $1^2$, $2^2$, $3^2$, $4^2$.
+
+**Svar:** $n^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Talföljden har formeln $n^2 + 2$. Vilket nummer har talet 146?`,
+            answer: { value: 12, unit: '' },
+            solution: `$$ n^2 + 2 = 146 $$
+
+$$ n^2 = 144 $$
+
+$$ n = \\pm 12 $$
+
+Numret är positivt.
+
+**Svar:** Nummer 12`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vad blir summan av fyra heltal i följd om det minsta är $n$?`,
+            choices: [
+                `$4n + 4$`,
+                `$4n + 6$`,
+                `$4n + 10$`,
+                `$n + 6$`,
+            ],
+            correct: 1,
+            solution: `$$ n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 $$
+
+**Svar:** $4n + 6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Det gäller att $(n + 1)^2 - n^2 = 2n + 1$. Använd det för att beräkna $31^2 - 30^2$.`,
+            answer: { value: 61, unit: '' },
+            solution: `Här är $n = 30$:
+
+$$ 2 \\cdot 30 + 1 = 61 $$
+
+**Svar:** 61`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Produkten $n(n + 1)$ av två heltal i följd är alltid`,
+            choices: [
+                `udda`,
+                `delbar med 3`,
+                `jämn`,
+                `en kvadrat`,
+            ],
+            correct: 2,
+            solution: `Av två heltal i följd är alltid det ena jämnt. Då är produkten jämn. Till exempel $4 \\cdot 5 = 20$ och $7 \\cdot 8 = 56$.
+
+**Svar:** jämn`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(n + 1)^2 - (n - 1)^2$.`,
+            choices: [
+                `$4n$`,
+                `$2$`,
+                `$2n^2 + 2$`,
+                `$0$`,
+            ],
+            correct: 0,
+            solution: `$$ (n + 1)^2 - (n - 1)^2 = n^2 + 2n + 1 - (n^2 - 2n + 1) = n^2 + 2n + 1 - n^2 + 2n - 1 = 4n $$
+
+**Svar:** $4n$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rad med $n$ kvadrater byggs av tändstickor och kräver $3n + 1$ stickor. Hur många kvadrater får man högst med 100 stickor?`,
+            answer: { value: 33, unit: 'kvadrater' },
+            solution: `$$ 3n + 1 \\leq 100 $$
+
+$$ 3n \\leq 99 $$
+
+$$ n \\leq 33 $$
+
+Med 33 kvadrater går det åt exakt $3 \\cdot 33 + 1 = 100$ stickor.
+
+**Svar:** 33 kvadrater`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett udda tal kan skrivas $2n + 1$. Vad gäller för kvadraten $(2n + 1)^2$?`,
+            choices: [
+                `Den är alltid jämn`,
+                `Den är alltid delbar med 4`,
+                `Det beror på $n$`,
+                `Den är alltid udda`,
+            ],
+            correct: 3,
+            solution: `$$ (2n + 1)^2 = 4n^2 + 4n + 1 = 2(2n^2 + 2n) + 1 $$
+
+Det är ett jämnt tal plus 1, alltså udda.
+
+**Svar:** Den är alltid udda.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Figur $n$ i ett mönster har $(n + 1)(n + 2)$ plattor. Hur många plattor har figur 8?`,
+            answer: { value: 90, unit: 'plattor' },
+            solution: `$$ (8 + 1)(8 + 2) = 9 \\cdot 10 = 90 $$
+
+**Svar:** 90 plattor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken talföljd har formeln $n^2 - n$?`,
+            choices: [
+                `1, 4, 9, 16, …`,
+                `0, 2, 6, 12, …`,
+                `0, 1, 2, 3, …`,
+                `2, 6, 12, 20, …`,
+            ],
+            correct: 1,
+            solution: `$1^2 - 1 = 0$, $2^2 - 2 = 2$, $3^2 - 3 = 6$, $4^2 - 4 = 12$.
+
+**Svar:** 0, 2, 6, 12, …`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Talföljden har formeln $n^2 + n$. Vilket nummer har talet 210?`,
+            answer: { value: 14, unit: '' },
+            solution: `$$ n^2 + n = 210 $$
+
+$$ n^2 + n - 210 = 0 $$
+
+$$ n = -0{,}5 \\pm \\sqrt{0{,}5^2 + 210} = -0{,}5 \\pm \\sqrt{210{,}25} = -0{,}5 \\pm 14{,}5 $$
+
+$$ n_1 = 14 \\qquad n_2 = -15 $$
+
+Numret är positivt.
+
+**Svar:** Nummer 14`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken förenkling visar att $(n + 2)^2 - n^2$ alltid är delbart med 4?`,
+            choices: [
+                `$4 = 4 \\cdot 1$`,
+                `$2n + 4 = 2(n + 2)$`,
+                `$4n + 4 = 4(n + 1)$`,
+                `$n^2 + 4$`,
+            ],
+            correct: 2,
+            solution: `$$ (n + 2)^2 - n^2 = n^2 + 4n + 4 - n^2 = 4n + 4 = 4(n + 1) $$
+
+Det är 4 gånger ett heltal.
+
+**Svar:** $4n + 4 = 4(n + 1)$`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

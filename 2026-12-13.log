@@ -1,0 +1,31 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-13) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-13) ===
+03:20:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+03:20:02  [imorgon] === Nyhetsjobb: slut ===
+03:26:55  [idag] Morgondagens nyhet är committad på grenen `nyhetsjobb` (6fbcde83). Jag har inte pushat och inte skickat något mejl.
+03:26:55  [idag] 
+03:26:55  [idag] **Artikeln:** "Ett provrör som tappas i bordet kan skjuta upp en vätskestråle med en krona omkring", strömningslära, daterad 2026-12-14. Det är brevteasern från söndagens nyhetsbrev, och måndag är första dagen den fick publiceras. Grannen 2026-12-13 handlar om ellära, och den senaste strömningsartikeln kom 2026-12-09, så områdesregeln håller.
+03:26:55  [idag] 
+03:26:55  [idag] - **Källor:** Jag läste hela studien (Watanabe m.fl., *Phys. Rev. Fluids* 11, 120508, öppen licens CC BY 4.0) och gruppens tidigare studie från 2016 (Kiyama m.fl.). Därifrån kommer ljudhastigheten, densiteten och faktorn 2,2.
+03:26:55  [idag] - **Fallhöjden:** Physics Magazine skriver "upp till 12 cm". Artikeln använder studiens egen fallhöjd, 12,5 cm.
+03:26:55  [idag] - **Egna uppskattningar:** Två tal är mina egna räkningar och står som en grov uppskattning: nedslagsfarten cirka 1,57 m/s och trycktoppen cirka 14 gånger lufttrycket.
+03:26:55  [idag] - **Bilder:** Båda är studiens egna höghastighetsbilder (CC BY 4.0), alltså ingen AI-bild. Huvudbilden är figur 3 utfylld med vitt till bredformat, och krediten säger det. Figur 1 ligger i brödtexten.
+03:26:55  [idag] - **Ordlistan:** två nya poster, kavitation och tryckstöt.
+03:26:55  [idag] - **Granskning:** Utgivaren och fysikgranskaren ville båda ha rättningar först, och allt är infört. Därefter godkände båda den nya versionen. Den viktigaste rättningen var att kronorna och förklaringen med bubblorna redan beskrevs av samma grupp 2016. Artikeln säger nu det, i stället för att framställa kronan som en ny upptäckt. Dessutom var ett räknesteg fel, och texten sa fel om var undertrycket uppstår.
+03:26:55  [idag] - **Kön:** Den inlösta teasern är borttagen ur `ko.md`. Ny brevteaser är flytvästen som skapar sin egen nödsignal ur rörelsen (*Science Advances*, fulltexten öppen via Europe PMC). Den handlar om ellära, så den ska inte hamna bredvid en annan ellära-artikel.
+03:26:55  [idag] - **Verifierare:** verify-navigation, verify-begrepp och verify-nyheter-matte är gröna. Jag tog ingen skärmdump av den renderade artikeln, så renderingen är inte kontrollerad i webbläsare.
+03:26:55  [idag] 
+03:26:55  [idag] Committen innehåller bara nyhetsfilerna. Byggskriptet ändrade också några hundra delningssidor och tre genererade filer (`data/en/begrepp-sok.js`, `i18n/manifest.js`, `i18n/gemensamt.js`). Diffen visar inga innehållsändringar där, bara radslut, så jag lämnade dem utanför committen.
+03:26:55  [idag] Claude avslutade med kod 0
+03:26:58  [idag] Kastar 760 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:27:09  [idag] Pushat till main.
+03:27:10  [idag] Artikel 2026-12-14 pushad: 2026-12-14-kronan-i-provroret
+03:28:42  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-14-kronan-i-provroret
+03:28:42  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-14).
+03:28:42  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:30:12  [idag] Mejlet skickat till [ägaren] (meddelande-id `1a26d3c712a56d99`), och kvittot `mejl-kvitto.txt` är skrivet.
+03:30:13  [idag] Claude avslutade med kod 0
+03:30:13  [idag] Mejlet till ägaren är skickat.
+03:30:13  [idag] === Nyhetsjobb: slut ===

@@ -33175,7 +33175,78 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
-  /* ---------------- scen: kraft mellan två ledare (fy2-3.5 Ex 3) -------
+  /* ---------------- scen: vinkeln ur känd kraft (fy2-3.5 Ex 3) --------
+   * Ledaren ligger snett mot fältet, och vinkeln söks. Ingen skiss:
+   * uppgiften har ingen figur, och en avritning skulle bara upprepa de
+   * givna värdena (REGEL RITA BARA AV DET SOM BEHÖVS). sin α löses ut med
+   * ⟺ (en omskrivning, ingen ekvationsoperation), sedan sin⁻¹.
+   * sin α = 0,20 / (0,12 · 5,0 · 0,60) = 0,5555…, α = 33,748…° ≈ 34°.
+   * Siffrorna är identiska med textlösningen i fy2-3.5.md. */
+  function layoutLedareSnett(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+
+    var y = 190;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Ledaren ligger snett mot']],
+      [['fältet, så bara den vinkelräta']],
+      [['delen av fältet ger kraft. Jag']],
+      [['löser ut sin ', 0], ['α', 1], ['.', 0]]
+    ]));
+    T.str('Kraft på ledare snett mot fältet', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.fracH('F', 'B·I·l', T.str('F=B·I·l·sin α⟺sin α=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Alla värden står redan i']],
+      [['SI-enheter.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'F=0,20 N', 'B=0,12 T', 'I=5,0 A', 'l=0,60 m'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('=0,5555...',
+          T.fracH('0,20', '0,12·5,0·0,60', T.str('sin α=', padL, y), y)
+            + 0.15 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.3 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Vinkeln får jag med inversa']],
+      [['sinus på räknaren. Först i sista']],
+      [['steget avrundar jag, till två']],
+      [['värdesiffror.']]
+    ]));
+    var xA = T.str('α=sin^−^1(0,5555...)=33,74...°', padL, y);
+    var avrS = '≈34°';
+    if (xA + T.adv(avrS) < PAPER_W - 34) T.str(avrS, xA, y);
+    else { y += adv + 1.2 * F; T.str(avrS, padL + 30, y); }
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Vinkelrätt mot fältet hade']],
+      [['kraften blivit 0,36 N. Nu är den']],
+      [['0,20 N, alltså mindre. Då ska']],
+      [['vinkeln vara mindre än 90°.']]
+    ]));
+    T.underline(T.str('Svar: 34°', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: kraft mellan två ledare (fy2-3.5 Ex 4) -------
    * Beloppet ur formeln för kraften mellan två parallella ledare, och
    * riktningen ur den vänstra ledarens fält + högerhandsregeln. Ledarna
    * ses i tvärsnitt med strömmen in i planet, som i uppgiftens figur. */
@@ -69805,6 +69876,7 @@
                    elektronbana: layoutElektronbana,
                    hogerhand: layoutHogerhand,
                    flodestathet: layoutFlodestathet,
+                   ledaresnett: layoutLedareSnett,
                    tvaledare: layoutTvaledare,
                    kompassnal: layoutKompassnal,
                    induceradems: layoutInduceradems,

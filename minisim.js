@@ -12601,18 +12601,25 @@
             });
             return { x: bx, y: by };                       // ritytans riktningar (y nedåt)
         }
+        var B0 = 0;
         function kalibrera() {
             // magneten ovanifrån, nordändan nedåt, med spetsen mot lådans överkant:
             // där ska tanh-argumentet vara 1,15
+            // Tröskel: långt bort påverkas pricken inte alls, så att eleven hinner
+            // gissa åt vilket håll den ska flyttas. Tröskeln är fältet när
+            // magneten ligger till höger med spetsen 60 px från lådans kant.
+            var t = falt(LADA.x1 + 60 + MAG_L / 2, SK.cy, true);
+            B0 = Math.hypot(t.x, t.y);
             var b = falt(SK.cx, LADA.y0 - MAG_L / 2, true);
-            Kskala = 1.15 / Math.hypot(b.x, b.y);
+            Kskala = 1.15 / (Math.hypot(b.x, b.y) - B0);
         }
+        function andelAv(n) { return Math.tanh(Kskala * Math.max(0, n - B0)); }
         function uppdatera() {
             var b = falt(mag.x, mag.y, mag.nordMot);
             B.x = b.x; B.y = b.y; B.n = Math.hypot(b.x, b.y);
             // F ∝ (B_y, −B_x) i fysikens axlar; i ritytan (y nedåt): F = (−B_y, B_x)
             var fx = -b.y, fy = b.x, fn = Math.hypot(fx, fy) || 1;
-            var s = RMAX * Math.tanh(Kskala * B.n);
+            var s = RMAX * andelAv(B.n);
             prick.mx = SK.cx + fx / fn * s;
             prick.my = SK.cy + fy / fn * s;
             syncText();
@@ -12632,11 +12639,11 @@
             return u.x > 0 ? 'från vänster' : 'från höger';
         }
         function syncText() {
-            var andel = Math.tanh(Kskala * B.n);
+            var andel = andelAv(B.n);
             var pol = mag.nordMot ? 'Nordändan' : 'Sydändan';
-            if (andel < 0.06) {
+            if (andel < 0.02) {
                 info.textContent = 'Dra stavmagneten mot oscilloskopet, ovanifrån eller från sidan. ' +
-                    pol + ' pekar mot skärmen.';
+                    pol + ' pekar mot skärmen. Gissa åt vilket håll pricken flyttas innan du för magneten närmare.';
                 return;
             }
             info.textContent = pol + ' pekar mot skärmen ' + sida() + '. Vid strålen pekar fältet ' +
@@ -12795,17 +12802,21 @@
             ctx.closePath(); ctx.fill();
         }
         function drawPilar() {
-            // ⊙ i mitten: elektronerna rör sig ut ur skärmen, mot betraktaren
-            var cx = SK.cx, cy = SK.cy, f = Math.min(FS, 15);
+            // ⊗ i mitten: elektronerna rör sig ut ur skärmen, mot betraktaren,
+            // så strömmen I går in i skärmen
+            var cx = SK.cx, cy = SK.cy, f = Math.min(FS, 15), d = 4.2;
             ctx.strokeStyle = '#e8f5ec'; ctx.fillStyle = '#e8f5ec'; ctx.lineWidth = 1.6;
-            ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI * 2); ctx.stroke();
-            ctx.beginPath(); ctx.arc(cx, cy, 1.8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, 6.5, 0, Math.PI * 2); ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(cx - d, cy - d); ctx.lineTo(cx + d, cy + d);
+            ctx.moveTo(cx + d, cy - d); ctx.lineTo(cx - d, cy + d);
+            ctx.stroke();
             ctx.font = 'italic ' + f + 'px Poppins, system-ui, sans-serif';
             ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-            ctx.fillText('v', cx + 9, cy + 12);
-            var andel = Math.tanh(Kskala * B.n);
-            if (andel < 0.06) return;
-            var Lp = 30 + 34 * andel;
+            ctx.fillText('I', cx + 9, cy + 12);
+            var andel = andelAv(B.n);
+            if (andel < 0.02) return;
+            var Lp = 18 + 20 * andel;
             var bx = B.x / B.n, by = B.y / B.n;
             pil(cx + bx * 9, cy + by * 9, cx + bx * (9 + Lp), cy + by * (9 + Lp), ROD_LJUS);
             var fx = -by, fy = bx;

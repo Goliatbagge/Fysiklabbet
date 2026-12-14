@@ -352,6 +352,41 @@
     vard: { sum: '465', m: '66,4', med: '40', max: '240', enh: 'min', ung: '≈', cirka: 'Cirka ' }
   };
   /* ===== slut ma2a-5.1 ===== */
+  /* ===== ma2a-5.3 ===== */
+  /* ===== ma2a-5.3–5.4 ===== */
+  /* 5.3 Exempel 2: vem är jämnast? */
+  var STDVARIANT = {
+    standard: { m: '14,83', mu: '≈', s: '0,65', jv: '1,1', enh: 's', cmp: '<', svar: 'I den första klassen' },
+    barn: { m: '11,25', mu: '=', s: '0,75', jv: '0,5', enh: 'h', cmp: '>', svar: 'På den andra avdelningen' },
+    bygg: { m: '2 400,0', mu: '=', s: '2,8', jv: '1,2', enh: 'mm', cmp: '>', svar: 'Kapsågens reglar' },
+    el: { m: '231,0', mu: '=', s: '2,1', jv: '3,5', enh: 'V', cmp: '<', svar: 'I det första huset' },
+    fordon: { m: '7,10', mu: '=', s: '0,39', jv: '0,9', enh: 'l/100 km', cmp: '<', svar: 'Den första föraren' },
+    frisor: { m: '30,6', mu: '≈', s: '2,5', jv: '4,2', enh: 'min', cmp: '<', svar: 'Den första frisören' },
+    handel: { m: '43,0', mu: '=', s: '4,7', jv: '8,5', enh: 'kunder', cmp: '<', svar: 'I den första butiken' },
+    hotell: { m: '25,6', mu: '≈', s: '2,5', jv: '4,5', enh: 'min', cmp: '<', svar: 'Den första städaren' },
+    industri: { m: '25,000', mu: '=', s: '0,019', jv: '0,04', enh: 'mm', cmp: '<', svar: 'Den första svarven' },
+    natur: { m: '59,5', mu: '=', s: '2,7', jv: '1,5', enh: 'g', cmp: '>', svar: 'På den andra gården' },
+    restaurang: { m: '251,5', mu: '=', s: '6,7', jv: '3,5', enh: 'g', cmp: '>', svar: 'Den andra kocken' },
+    vvs: { m: '9,88', mu: '≈', s: '0,67', jv: '0,3', enh: 'l/min', cmp: '>', svar: 'I det andra huset' },
+    vard: { m: '69,4', mu: '≈', s: '6,4', jv: '12', enh: 'slag/min', cmp: '<', svar: 'På den första avdelningen' }
+  };
+  /* 5.4 Exempel 1: procentsatserna */
+  var NORMVARIANT = {
+    standard: { v: '154|160|166|172|178', s: '6', enh: 'cm', N: '400', c: '63,6', ung: '≈64', cr: '64', cirka: 'Cirka ', sak: 'kvinnor' },
+    barn: { v: '2 500|3 000|3 500|4 000|4 500', s: '500', enh: 'g', N: '600', c: '95,4', ung: '≈95', cr: '95', cirka: 'Cirka ', sak: 'nyfödda barn' },
+    bygg: { v: '2 992|2 996|3 000|3 004|3 008', s: '4', enh: 'mm', N: '500', c: '79,5', ung: '≈80', cr: '80', cirka: 'Cirka ', sak: 'reglar' },
+    el: { v: '21 000|23 000|25 000|27 000|29 000', s: '2 000', enh: 'h', N: '800', c: '127,2', ung: '≈127', cr: '127', cirka: 'Cirka ', sak: 'lampor' },
+    fordon: { v: '35 000|40 000|45 000|50 000|55 000', s: '5 000', enh: 'km', N: '400', c: '63,6', ung: '≈64', cr: '64', cirka: 'Cirka ', sak: 'däck' },
+    frisor: { v: '70|80|90|100|110', s: '10', enh: 'min', N: '200', c: '31,8', ung: '≈32', cr: '32', cirka: 'Cirka ', sak: 'färgningar' },
+    handel: { v: '18 000|21 000|24 000|27 000|30 000', s: '3 000', enh: 'kr', N: '300', c: '47,7', ung: '≈48', cr: '48', cirka: 'Cirka ', sak: 'dagar' },
+    hotell: { v: '140|160|180|200|220', s: '20', enh: 'gäster', N: '300', c: '47,7', ung: '≈48', cr: '48', cirka: 'Cirka ', sak: 'dagar' },
+    industri: { v: '490|495|500|505|510', s: '5', enh: 'g', N: '1 000', c: '159', ung: '', cr: '159', cirka: '', sak: 'påsar' },
+    natur: { v: '1 000|1 200|1 400|1 600|1 800', s: '200', enh: 'g', N: '500', c: '79,5', ung: '≈80', cr: '80', cirka: 'Cirka ', sak: 'smågrisar' },
+    restaurang: { v: '138|144|150|156|162', s: '6', enh: 'g', N: '500', c: '79,5', ung: '≈80', cr: '80', cirka: 'Cirka ', sak: 'hamburgare' },
+    vvs: { v: '54|56|58|60|62', s: '2', enh: '°C', N: '400', c: '63,6', ung: '≈64', cr: '64', cirka: 'Cirka ', sak: 'mätningar' },
+    vard: { v: '100|110|120|130|140', s: '10', enh: 'mmHg', N: '600', c: '95,4', ung: '≈95', cr: '95', cirka: 'Cirka ', sak: 'personer' }
+  };
+  /* ===== slut ma2a-5.3 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -3638,6 +3673,194 @@
     tanke(y, [[['Det näst längsta hoppet är gränsen.']]]);
     y += 4.4 * F;
     svar(T, 'Svar: Minst 452 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-5.3–5.4: standardavvikelse och normalfördelning ================= */
+
+  /* Normalfördelningskurva med sina fem skalvärden (mu − 2 sigma … mu + 2 sigma).
+   * Returnerar { X, y0 } där X(k) är x för mu + k·sigma. */
+  function k7normal(T, F, cx, y0, sx, h, vals) {
+    var pts = [], i, k, x;
+    function X(kk) { return cx + kk * sx; }
+    T.line([X(-3.25), y0], [X(3.25) + 6, y0]);
+    T.line([X(3.25) - 3, y0 - 5], [X(3.25) + 7, y0]);
+    T.line([X(3.25) - 3, y0 + 5], [X(3.25) + 7, y0]);
+    T.pause(140);
+    for (i = 0; i <= 240; i++) {
+      k = -3.1 + 6.2 * i / 240;
+      pts.push([X(k), y0 - h * Math.exp(-k * k / 2)]);
+    }
+    T.acts.push({ kind: 'stroke', pts: pts, color: V.BLUE });
+    T.pause(200);
+    for (k = -2; k <= 2; k++) {
+      x = X(k);
+      T.line([x, y0 - 5], [x, y0 + 5]);
+      T.str(vals[k + 2], x - T.adv(vals[k + 2], 0.5) / 2, y0 + 1.1 * F, null, 0.5);
+    }
+    T.stepEnd();
+    return { X: X, y0: y0, h: h };
+  }
+  /* streckad lodlinje från axeln upp till kurvan vid mu + k·sigma */
+  function k7lod(T, G, k, col) {
+    var x = G.X(k), y1 = G.y0, y2 = G.y0 - G.h * Math.exp(-k * k / 2), i, n = 7;
+    for (i = 0; i < n; i += 2) T.line([x, y1 + (y2 - y1) * i / n], [x, y1 + (y2 - y1) * (i + 1) / n], col || V.BLUE);
+    T.pause(120);
+  }
+
+  /* ----- ma2a-5.3 Exempel 1: vilken har störst spridning? */
+  window.HANDSKRIFT.registrera('ma2a-stdjamfor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Standardavvikelsen visar hur långt']], [['värdena ligger från medelvärdet.']]], 0);
+    k2rubrik(T, F, 'Båda ligger symmetriskt kring 50', padL, y);
+    T.str('A: 46, 48, 50, 52, 54', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('B: 30, 40, 50, 60, 70', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('Medelvärdet=50 för båda', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Största avvikelsen från medelvärdet', padL, y);
+    T.str('A: 54-50=4', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('B: 70-50=20', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Värdena i B ligger mycket']], [['längre från 50.']]]);
+    y += 4.4 * F;
+    y = k2svarRader(T, ['Svar: B, eftersom värdena avviker', 'mer från medelvärdet'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.3 Exempel 2: vem är jämnast? GeoGebra (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-stdvariant', function (cfg, F) {
+    var d = variant(STDVARIANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Alla åtta värden undersöks,']], [['så jag läser av σ, inte s.']]], 0);
+    k2rubrik(T, F, 'a) Kalkylblad och Envariabelanalys i GeoGebra', padL, y);
+    T.str('Medelvärdet' + d.mu + d.m + ' ' + d.enh, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('σ≈' + d.s + ' ' + d.enh, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Medelvärdet ' + (d.mu === '≈' ? 'cirka ' : '') + d.m + ' ' + d.enh, 'och σ cirka ' + d.s + ' ' + d.enh], padL, y, F);
+    tanke(y, [[['Minst standardavvikelse betyder']], [['att värdena ligger tätast.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Jämför standardavvikelserna', padL, y);
+    T.str(d.s + ' ' + d.enh + '  ' + d.cmp + '  ' + d.jv + ' ' + d.enh, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.svar, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.3 Exempel 3: stickprov, limporna. */
+  window.HANDSKRIFT.registrera('ma2a-stickprov', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Bara 6 av 200 limpor vägs.']], [['Det är ett stickprov.']]], 0);
+    k2rubrik(T, F, 'Stickprov: standardavvikelsen s', padL, y);
+    T.str('498, 505, 492, 510, 501, 496', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Envariabelanalys i GeoGebra, läser av s', padL, y);
+    T.str('s=6,470...', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('s≈6,5 g', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 6,5 g', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.4 Exempel 1: procentsatserna (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-normalvariant', function (cfg, F) {
+    var d = variant(NORMVARIANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vals = d.v.split('|');
+    tanke(20, [[['Medelvärdet under toppen, sedan ett']], [['steg på ' + d.s + ' ' + d.enh + ' i taget åt båda håll.']]], 0);
+    var G = k7normal(T, F, padL + 300, 360, 92, 120, vals);
+    T.str(d.enh, G.X(3.25) - T.adv(d.enh, 0.5), G.y0 + 2.2 * F, null, 0.5);
+    k7lod(T, G, -1);
+    k7lod(T, G, 2);
+    T.str('34,1 %', G.X(-0.5) - T.adv('34,1 %', 0.42) / 2, G.y0 - 0.45 * G.h, null, 0.42);
+    T.str('34,1 %', G.X(0.5) - T.adv('34,1 %', 0.42) / 2, G.y0 - 0.45 * G.h, null, 0.42);
+    T.str('13,6 %', G.X(1.5) - T.adv('13,6 %', 0.42) / 2, G.y0 - 0.12 * G.h, null, 0.42);
+    T.str('13,6 %', G.X(-1.5) - T.adv('13,6 %', 0.42) / 2, G.y0 - 0.12 * G.h, null, 0.42);
+    T.str('2,3 %', G.X(2.55) - T.adv('2,3 %', 0.42) / 2, G.y0 - 0.2 * G.h, null, 0.42);
+    T.str('2,3 %', G.X(-2.55) - T.adv('2,3 %', 0.42) / 2, G.y0 - 0.2 * G.h, null, 0.42);
+    T.stepEnd();
+    y = G.y0 + 5.6 * F;
+    k2rubrik(T, F, 'a) Ett steg åt vänster och två åt höger', padL, y);
+    T.str('34,1 %+34,1 %+13,6 %=81,8 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 81,8 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Under ' + vals[1] + ' ' + d.enh + ': ett steg och svansen', padL, y);
+    T.str('13,6 %+2,3 %=15,9 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 15,9 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) 15,9 % av ' + d.N + ' ' + d.sak, padL, y);
+    T.str('0,159·' + d.N + '=' + d.c + d.ung, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.cirka + d.cr + ' ' + d.sak, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.4 Exempel 2: ojämna gränser, mjölkpaketen. */
+  window.HANDSKRIFT.registrera('ma2a-normalggb', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['1 005 ml ligger inte på hela']], [['standardavvikelser. Jag tar kalkylatorn.']]], 0);
+    k2rubrik(T, F, 'Sannolikhetskalkylatorn', padL, y);
+    T.str('µ=1 012 ml, σ=6 ml', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'a) Öppet åt vänster: mindre än 1 005 ml', padL, y);
+    T.str('P(X≤1 005)=0,1216...', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 12 %', padL, y);
+    tanke(y, [[['95 % mer än gränsen betyder']], [['att 5 % ligger under den.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Öppet åt vänster med andelen 0,05', padL, y);
+    T.str('P(X≤1 002,13...)=0,05', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 1 002 ml', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.4 Exempel 3: två maskiner (kurvorna står i uppgiften). */
+  window.HANDSKRIFT.registrera('ma2a-tvakurvor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Toppen visar medelvärdet,']], [['bredden visar spridningen.']]], 0);
+    k2rubrik(T, F, 'a) Medelvärdet ligger rakt under toppen', padL, y);
+    T.str('A: 250 g     B: 255 g', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Maskin A 250 g', 'och maskin B 255 g'], padL, y, F);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Bredare kurva: mer utspridda vikter', padL, y - 0.6 * F);
+    y = k2svarRader(T, ['Svar: Maskin B, eftersom', 'dess kurva är bredare'], padL, y, F);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Två standardavvikelser över medelvärdet', padL, y);
+    T.str('250+2·3=256', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Bortom µ+2σ ligger 2,3 %.']]]);
+    y += 4.4 * F;
+    svar(T, 'Svar: 2,3 %', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 

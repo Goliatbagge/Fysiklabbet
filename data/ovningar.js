@@ -296185,6 +296185,646 @@ Värdena är 4, 8, 9, 12 och 20, och summan är $4 + 8 + 9 + 12 + 20 = 53$.
 **Svar:** 53`,
         },
     ],
+    'ma2a-5.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad beskriver standardavvikelsen?`,
+            choices: [
+                `Skillnaden mellan högsta och lägsta värdet`,
+                `Hur mycket värdena i genomsnitt avviker från medelvärdet`,
+                `Det mittersta värdet`,
+                `Det vanligaste värdet`,
+            ],
+            correct: 1,
+            solution: `Standardavvikelsen är ett spridningsmått: den anger hur mycket värdena i genomsnitt avviker från medelvärdet.
+
+**Svar:** Hur mycket värdena i genomsnitt avviker från medelvärdet.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken datamängd har störst standardavvikelse?`,
+            choices: [
+                `10, 10, 10, 10`,
+                `8, 9, 11, 12`,
+                `9, 10, 10, 11`,
+                `2, 6, 14, 18`,
+            ],
+            correct: 3,
+            solution: `Alla har medelvärdet 10. I 2, 6, 14, 18 ligger värdena längst från 10.
+
+**Svar:** 2, 6, 14, 18`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken standardavvikelse har datamängden 7, 7, 7, 7, 7?`,
+            answer: { value: 0, unit: '' },
+            solution: `Alla värden är lika med medelvärdet 7, så ingen avvikelse finns.
+
+**Svar:** 0`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur betecknas standardavvikelsen när bara en del av gruppen undersöks?`,
+            choices: [
+                `$s$`,
+                `$\\sigma$`,
+                `$\\bar{x}$`,
+                `$n$`,
+            ],
+            correct: 0,
+            solution: `Vid en stickprovsundersökning betecknas standardavvikelsen $s$.
+
+**Svar:** $s$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Bestäm standardavvikelsen för 3, 5, 8, 10 och 14.`,
+            answer: { value: 3.85, unit: '' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*.
+
+$$ \\sigma = 3{,}8470\\ldots \\approx 3{,}85 $$
+
+**Svar:** Cirka 3,85`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Bestäm standardavvikelsen för 12, 15, 11, 18 och 14.`,
+            answer: { value: 2.45, unit: '' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*.
+
+$$ \\sigma = 2{,}4494\\ldots \\approx 2{,}45 $$
+
+**Svar:** Cirka 2,45`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `På ett prov hade klass A standardavvikelsen 2,1 poäng och klass B 5,8 poäng. Vilket stämmer?`,
+            choices: [
+                `Klass A fick bättre resultat`,
+                `Klass B har högre medelvärde`,
+                `Resultaten i klass A ligger närmare medelvärdet`,
+                `Resultaten i klass B är jämnare`,
+            ],
+            correct: 2,
+            solution: `En mindre standardavvikelse betyder att värdena ligger närmare medelvärdet. Standardavvikelsen säger ingenting om vilken klass som fick bäst resultat.
+
+**Svar:** Resultaten i klass A ligger närmare medelvärdet.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två maskiner fyller påsar med medelvikten 500 g. Maskin A har standardavvikelsen 2 g och maskin B 9 g. Vilken maskin är bäst om påsarna ska väga så nära 500 g som möjligt?`,
+            choices: [
+                `Maskin B`,
+                `Maskin A`,
+                `De är lika bra`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Medelvikten är densamma. Maskin A har minst standardavvikelse, så dess påsar ligger närmast 500 g.
+
+**Svar:** Maskin A`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `En skola har 300 elever. Tio av dem fick svara på hur många timmar de tränar i veckan: 2, 5, 3, 8, 4, 6, 1, 7, 3 och 5. Bestäm standardavvikelsen.`,
+            answer: { value: 2.22, unit: 'h' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*. Det är ett stickprov, så vi läser av $s$.
+
+$$ s = 2{,}2211\\ldots \\approx 2{,}22\\ \\mathrm{h} $$
+
+**Svar:** Cirka 2,22 h`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `När används $s$ i stället för $\\sigma$?`,
+            choices: [
+                `När alla i gruppen undersöks`,
+                `När värdena är decimaltal`,
+                `När standardavvikelsen är liten`,
+                `När bara en del av gruppen undersöks`,
+            ],
+            correct: 3,
+            solution: `$s$ används vid ett stickprov, alltså när bara en del av gruppen undersöks.
+
+**Svar:** När bara en del av gruppen undersöks.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Lägsta temperaturen under en vecka i februari var −2, 1, 3, 0, −4, 2 och 4 °C. Bestäm standardavvikelsen.`,
+            answer: { value: 2.61, unit: '°C' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*.
+
+$$ \\sigma = 2{,}6108\\ldots \\approx 2{,}61\\ \\mathrm{°C} $$
+
+**Svar:** Cirka 2,61 °C`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Alla värden i en datamängd ökas med 10. Hur ändras standardavvikelsen?`,
+            choices: [
+                `Den ändras inte`,
+                `Den ökar med 10`,
+                `Den blir 10 gånger större`,
+                `Den minskar`,
+            ],
+            correct: 0,
+            solution: `Alla värden och medelvärdet flyttas lika mycket, så avvikelserna från medelvärdet blir desamma.
+
+**Svar:** Den ändras inte.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Alla värden i en datamängd fördubblas. Hur ändras standardavvikelsen?`,
+            choices: [
+                `Den ändras inte`,
+                `Den ökar med 2`,
+                `Den fördubblas`,
+                `Den halveras`,
+            ],
+            correct: 2,
+            solution: `Medelvärdet fördubblas också, och varje avvikelse blir dubbelt så stor.
+
+**Svar:** Den fördubblas.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Bestäm standardavvikelsen för 4, 4, 6, 6, 6, 8, 8 och 10.`,
+            answer: { value: 1.94, unit: '' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*.
+
+$$ \\sigma = 1{,}9364\\ldots \\approx 1{,}94 $$
+
+**Svar:** Cirka 1,94`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Datamängden 2, 4, 6, 8, 10 har standardavvikelsen 2,83. Vilken standardavvikelse har 102, 104, 106, 108, 110?`,
+            choices: [
+                `102,83`,
+                `2,83`,
+                `28,3`,
+                `0,283`,
+            ],
+            correct: 1,
+            solution: `Varje värde är 100 större, och medelvärdet också. Avvikelserna blir desamma.
+
+**Svar:** 2,83`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Fem värden har medelvärdet 20 och standardavvikelsen 0. Vilket är det största av värdena?`,
+            answer: { value: 20, unit: '' },
+            solution: `Standardavvikelsen 0 betyder att inget värde avviker från medelvärdet. Alla fem värden är 20.
+
+**Svar:** 20`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett nytt värde som är lika med medelvärdet läggs till i en datamängd. Vad händer med standardavvikelsen $\\sigma$?`,
+            choices: [
+                `Den ökar`,
+                `Den ändras inte`,
+                `Den blir 0`,
+                `Den minskar`,
+            ],
+            correct: 3,
+            solution: `Medelvärdet ändras inte, och det nya värdet har avvikelsen 0. Den genomsnittliga avvikelsen räknas nu över fler värden och blir mindre.
+
+**Svar:** Den minskar.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Elias fick 12, 15, 9, 14 och 10 poäng på fem prov. Saga fick 11, 12, 12, 13 och 12 poäng. Båda har medelvärdet 12. Hur mycket större är standardavvikelsen för Elias resultat än för Sagas?`,
+            answer: { value: 1.65, unit: '' },
+            solution: `GeoGebra ger
+
+$$ \\sigma_{\\mathrm{Elias}} \\approx 2{,}28 $$
+
+$$ \\sigma_{\\mathrm{Saga}} \\approx 0{,}63 $$
+
+Skillnaden är
+
+$$ 2{,}28 - 0{,}63 = 1{,}65 $$
+
+Sagas resultat är jämnare.
+
+**Svar:** Cirka 1,65 poäng större`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Till värdena 10, 11, 12, 13 och 14 läggs värdet 100. Vad händer med standardavvikelsen?`,
+            choices: [
+                `Den ökar kraftigt`,
+                `Den ökar lite`,
+                `Den ändras inte`,
+                `Den minskar`,
+            ],
+            correct: 0,
+            solution: `Det nya värdet avviker mycket från de andra, och standardavvikelsen tar hänsyn till alla värden. Den ökar från cirka 1,4 till cirka 32.
+
+**Svar:** Den ökar kraftigt.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `En kvalitetskontrollant väljer ut fyra av dagens 500 kartonger och väger dem: 4, 8, 6 och 2 kg. Bestäm standardavvikelsen.`,
+            answer: { value: 2.58, unit: 'kg' },
+            solution: `Värdena skrivs in i GeoGebras kalkylblad och analyseras med *Envariabelanalys*. Det är ett stickprov, så vi läser av $s$.
+
+$$ s = 2{,}5819\\ldots \\approx 2{,}58\\ \\mathrm{kg} $$
+
+**Svar:** Cirka 2,58 kg`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En lärare skriver: "Medelvärdet på provet var 14 poäng och standardavvikelsen 0." Vad betyder det?`,
+            choices: [
+                `Ingen fick 14 poäng`,
+                `Hälften fick mer än 14 poäng`,
+                `Alla fick 14 poäng`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 2,
+            solution: `Standardavvikelsen 0 betyder att ingen avviker från medelvärdet.
+
+**Svar:** Alla fick 14 poäng.`,
+        },
+    ],
+    'ma2a-5.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En storhet är normalfördelad med medelvärdet 50 och standardavvikelsen 5. Hur stor andel av värdena ligger mellan 45 och 55?`,
+            answer: { value: 68.2, unit: '%' },
+            solution: `45 och 55 ligger en standardavvikelse på var sida om medelvärdet:
+
+$$ 34{,}1\\ \\% + 34{,}1\\ \\% = 68{,}2\\ \\% $$
+
+**Svar:** 68,2 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur stor andel av värdena i en normalfördelning ligger mellan $\\mu$ och $\\mu + \\sigma$?`,
+            answer: { value: 34.1, unit: '%' },
+            solution: `Det första steget åt höger om medelvärdet rymmer 34,1 %.
+
+**Svar:** 34,1 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `IQ är normalfördelat med medelvärdet 100 och standardavvikelsen 15. Vilket IQ ligger två standardavvikelser över medelvärdet?`,
+            answer: { value: 130, unit: '' },
+            solution: `$$ 100 + 2 \\cdot 15 = 130 $$
+
+**Svar:** 130`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur stor andel av värdena i en normalfördelning ligger över $\\mu + 2\\sigma$?`,
+            answer: { value: 2.3, unit: '%' },
+            solution: `Svansen bortom två standardavvikelser rymmer 2,3 %.
+
+**Svar:** 2,3 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken form har en normalfördelningskurva?`,
+            choices: [
+                `En rät linje`,
+                `En symmetrisk klocka`,
+                `En kurva som bara stiger`,
+                `En U-form`,
+            ],
+            correct: 1,
+            solution: `Kurvan är klockformad och symmetrisk kring medelvärdet.
+
+**Svar:** En symmetrisk klocka`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tiden för en arbetsuppgift är normalfördelad med medelvärdet 70 min och standardavvikelsen 4 min. Hur stor andel tar kortare tid än 70 min?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Kurvan är symmetrisk kring medelvärdet, så hälften ligger på var sida.
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad står $\\mu$ för i en normalfördelning?`,
+            choices: [
+                `Standardavvikelsen`,
+                `Medianen av halvorna`,
+                `Antalet värden`,
+                `Medelvärdet`,
+            ],
+            correct: 3,
+            solution: `$\\mu$ är medelvärdet och $\\sigma$ standardavvikelsen.
+
+**Svar:** Medelvärdet`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Längden hos vuxna kvinnor i ett land är normalfördelad med medelvärdet 166 cm och standardavvikelsen 6 cm. Hur stor andel av kvinnorna är längre än 172 cm?`,
+            answer: { value: 15.9, unit: '%' },
+            solution: `172 cm är en standardavvikelse över medelvärdet, eftersom $166 + 6 = 172$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Födelsevikten hos nyfödda barn är normalfördelad med medelvärdet 3 500 g och standardavvikelsen 500 g. Hur stor andel av barnen väger mer än 4 000 g?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `4 000 g är en standardavvikelse över medelvärdet, eftersom $3\\,500 + 500 = 4\\,000$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                bygg: {
+                    question: `Längden hos reglar från en kapsåg är normalfördelad med medelvärdet 3 000 mm och standardavvikelsen 4 mm. Hur stor andel av reglarna är längre än 3 004 mm?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `3 004 mm är en standardavvikelse över medelvärdet, eftersom $3\\,000 + 4 = 3\\,004$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                el: {
+                    question: `Livslängden hos en sorts LED-lampa är normalfördelad med medelvärdet 25 000 h och standardavvikelsen 2 000 h. Hur stor andel av lamporna håller längre än 27 000 h?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `27 000 h är en standardavvikelse över medelvärdet, eftersom $25\\,000 + 2\\,000 = 27\\,000$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                fordon: {
+                    question: `Hur långt en sorts däck håller är normalfördelat med medelvärdet 45 000 km och standardavvikelsen 5 000 km. Hur stor andel av däcken håller längre än 50 000 km?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `50 000 km är en standardavvikelse över medelvärdet, eftersom $45\\,000 + 5\\,000 = 50\\,000$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                frisor: {
+                    question: `Tiden för en hårfärgning på en salong är normalfördelad med medelvärdet 90 min och standardavvikelsen 10 min. Hur stor andel av färgningarna tar längre tid än 100 min?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `100 min är en standardavvikelse över medelvärdet, eftersom $90 + 10 = 100$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                handel: {
+                    question: `En butiks försäljning per dag är normalfördelad med medelvärdet 24 000 kr och standardavvikelsen 3 000 kr. Hur stor andel av dagarna har en försäljning över 27 000 kr?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `27 000 kr är en standardavvikelse över medelvärdet, eftersom $24\\,000 + 3\\,000 = 27\\,000$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                hotell: {
+                    question: `Antalet frukostgäster per dag på ett hotell är normalfördelat med medelvärdet 180 gäster och standardavvikelsen 20 gäster. Hur stor andel av dagarna har fler än 200 gäster?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `200 gäster är en standardavvikelse över medelvärdet, eftersom $180 + 20 = 200$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                industri: {
+                    question: `Vikten hos påsar med skruv från en packmaskin är normalfördelad med medelvärdet 500 g och standardavvikelsen 5 g. Hur stor andel av påsarna väger mer än 505 g?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `505 g är en standardavvikelse över medelvärdet, eftersom $500 + 5 = 505$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                natur: {
+                    question: `Födelsevikten hos smågrisar på en gård är normalfördelad med medelvärdet 1 400 g och standardavvikelsen 200 g. Hur stor andel av smågrisarna väger mer än 1 600 g?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `1 600 g är en standardavvikelse över medelvärdet, eftersom $1\\,400 + 200 = 1\\,600$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                restaurang: {
+                    question: `Vikten hos hamburgare från ett kök är normalfördelad med medelvärdet 150 g och standardavvikelsen 6 g. Hur stor andel av hamburgarna väger mer än 156 g?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `156 g är en standardavvikelse över medelvärdet, eftersom $150 + 6 = 156$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                vvs: {
+                    question: `Temperaturen på varmvattnet i en fastighet är normalfördelad med medelvärdet 58 °C och standardavvikelsen 2 °C. Hur stor andel av mätningarna visar mer än 60 °C?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `60 °C är en standardavvikelse över medelvärdet, eftersom $58 + 2 = 60$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+                vard: {
+                    question: `Det systoliska blodtrycket hos vuxna i en grupp är normalfördelat med medelvärdet 120 mmHg och standardavvikelsen 10 mmHg. Hur stor andel av personerna har ett blodtryck högre än 130 mmHg?`,
+                    answer: { value: 15.9, unit: '%' },
+                    solution: `130 mmHg är en standardavvikelse över medelvärdet, eftersom $120 + 10 = 130$. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vikten hos limpor är normalfördelad med medelvärdet 200 g och standardavvikelsen 8 g. Hur stor andel väger mellan 184 och 208 g?`,
+            answer: { value: 81.8, unit: '%' },
+            solution: `184 g är $200 - 2 \\cdot 8$ och 208 g är $200 + 8$. Två steg åt vänster och ett åt höger:
+
+$$ 13{,}6\\ \\% + 34{,}1\\ \\% + 34{,}1\\ \\% = 81{,}8\\ \\% $$
+
+**Svar:** 81,8 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Restiden till jobbet är normalfördelad med medelvärdet 40 min och standardavvikelsen 5 min. Hur stor andel av resorna tar längre tid än 45 min?`,
+            answer: { value: 15.9, unit: '%' },
+            solution: `45 min är en standardavvikelse över medelvärdet. Över det ligger
+
+$$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
+
+**Svar:** 15,9 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Längden hos 1 000 vuxna män är normalfördelad med medelvärdet 179 cm och standardavvikelsen 7 cm. Ungefär hur många är längre än 193 cm?`,
+            answer: { value: 23, unit: 'män' },
+            solution: `193 cm är $179 + 2 \\cdot 7$, två standardavvikelser över medelvärdet. Över det ligger 2,3 %:
+
+$$ 0{,}023 \\cdot 1\\,000 = 23 $$
+
+**Svar:** Cirka 23 män`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två normalfördelningskurvor har samma medelvärde. Kurva A är hög och smal och kurva B låg och bred. Vilket stämmer?`,
+            choices: [
+                `B har störst standardavvikelse`,
+                `A har störst standardavvikelse`,
+                `B har högst medelvärde`,
+                `A rymmer fler värden`,
+            ],
+            correct: 0,
+            solution: `En bredare kurva betyder större spridning, alltså större standardavvikelse.
+
+**Svar:** B har störst standardavvikelse.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Vikten hos vuxna hundar av en ras är normalfördelad med medelvärdet 65 kg och standardavvikelsen 9 kg. Hur stor andel väger mellan 60 och 75 kg?`,
+            answer: { value: 58, unit: '%' },
+            solution: `Gränserna ligger inte på hela standardavvikelser. Sannolikhetskalkylatorn med $\\mu = 65$, $\\sigma = 9$ och slutet intervall ger
+
+$$ P(60 \\leq X \\leq 75) = 0{,}5774\\ldots \\approx 58\\ \\% $$
+
+**Svar:** Cirka 58 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur stor andel av värdena i en normalfördelning ligger mellan $\\mu - 2\\sigma$ och $\\mu + 2\\sigma$?`,
+            answer: { value: 95.4, unit: '%' },
+            solution: `$$ 13{,}6\\ \\% + 34{,}1\\ \\% + 34{,}1\\ \\% + 13{,}6\\ \\% = 95{,}4\\ \\% $$
+
+**Svar:** 95,4 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Kaffepaket fylls med i genomsnitt 500 g och standardavvikelsen 5 g. Vikten är normalfördelad. Vilken vikt väger 90 % av paketen mer än?`,
+            answer: { value: 494, unit: 'g' },
+            solution: `Väger 90 % mer, så väger 10 % mindre. Sannolikhetskalkylatorn, öppet åt vänster med andelen 0,10:
+
+$$ P(X \\leq 493{,}59\\ldots) = 0{,}10 $$
+
+**Svar:** Cirka 494 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vikten hos ägg är normalfördelad med medelvärdet 62 g. 2,3 % av äggen väger mer än 72 g. Bestäm standardavvikelsen.`,
+            answer: { value: 5, unit: 'g' },
+            solution: `2,3 % ligger bortom två standardavvikelser, så 72 g är $\\mu + 2\\sigma$:
+
+$$ 62 + 2\\sigma = 72 $$
+
+$$ 2\\sigma = 10 $$
+
+$$ \\sigma = 5 $$
+
+**Svar:** 5 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett blodvärde är normalfördelat med standardavvikelsen 10. 15,9 % av personerna har ett värde över 130. Bestäm medelvärdet.`,
+            answer: { value: 120, unit: '' },
+            solution: `Över $\\mu + \\sigma$ ligger $13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\%$. Alltså är 130 en standardavvikelse över medelvärdet:
+
+$$ \\mu + 10 = 130 $$
+
+$$ \\mu = 120 $$
+
+**Svar:** 120`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `En maskin fyller flaskor med i genomsnitt 980 ml och standardavvikelsen 12 ml. Hur stor andel av flaskorna innehåller mer än 1 000 ml?`,
+            answer: { value: 4.8, unit: '%' },
+            solution: `Sannolikhetskalkylatorn med $\\mu = 980$, $\\sigma = 12$ och öppet åt höger:
+
+$$ P(X \\geq 1\\,000) = 0{,}0477\\ldots \\approx 4{,}8\\ \\% $$
+
+**Svar:** Cirka 4,8 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilket av följande är troligen INTE normalfördelat?`,
+            choices: [
+                `Längden hos 18-åriga kvinnor`,
+                `Vikten hos mjölkpaket från en maskin`,
+                `Hushållens inkomster i Sverige`,
+                `Tiden för att springa 100 m i en stor grupp`,
+            ],
+            correct: 2,
+            solution: `Inkomster är inte symmetriska: de flesta ligger kring ett typiskt värde, men några få har mycket höga inkomster. Fördelningen får en lång svans åt höger.
+
+**Svar:** Hushållens inkomster i Sverige`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En storhet är normalfördelad med medelvärdet 50 och standardavvikelsen 5. Hur stor andel av värdena ligger mellan 40 och 45?`,
+            answer: { value: 13.6, unit: '%' },
+            solution: `40 är $\\mu - 2\\sigma$ och 45 är $\\mu - \\sigma$. Steget mellan dem rymmer 13,6 %.
+
+**Svar:** 13,6 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Längden hos sökande till ett yrke är normalfördelad med medelvärdet 180 cm och standardavvikelsen 7 cm. De 5 % kortaste får inte arbeta med en viss maskin. Hur lång måste man minst vara?`,
+            answer: { value: 168, unit: 'cm' },
+            solution: `Sannolikhetskalkylatorn, öppet åt vänster med andelen 0,05:
+
+$$ P(X \\leq 168{,}48\\ldots) = 0{,}05 $$
+
+**Svar:** Cirka 168 cm`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

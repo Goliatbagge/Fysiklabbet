@@ -31203,6 +31203,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-5.3': [
+  {
+    question: 'Vilken datamängd har minst standardavvikelse?',
+    choices: [
+      '5, 15, 25, 39',
+      '20, 21, 21, 22',
+      '0, 20, 22, 42',
+      '10, 20, 30, 24',
+    ],
+    correct: 1,
+    why: [
+      'Värdena är utspridda.',
+      'Värdena ligger tätast.',
+      'Värdena ligger långt från medelvärdet.',
+      'Spridningen är stor.',
+    ],
+  },
+  {
+    question: 'Vad betyder det att standardavvikelsen är stor?',
+    choices: [
+      'Medelvärdet är stort',
+      'Det finns många värden',
+      'Värdena är lika',
+      'Värdena är utspridda',
+    ],
+    correct: 3,
+    why: [
+      'Standardavvikelsen säger inget om medelvärdets storlek.',
+      'Antalet påverkar inte på det sättet.',
+      'Lika värden ger standardavvikelsen 0.',
+      'Stor avvikelse från medelvärdet.',
+    ],
+  },
+  {
+    question: '20 av 600 elever svarar på en enkät. Vilken beteckning används för standardavvikelsen?',
+    choices: [
+      '$s$',
+      '$\\sigma$',
+      '$\\bar{x}$',
+      '$Q_1$',
+    ],
+    correct: 0,
+    why: [
+      'Det är ett stickprov.',
+      'Används när alla undersöks.',
+      'Är medelvärdet.',
+      'Är nedre kvartilen.',
+    ],
+  },
+  {
+    question: 'Två maskiner har standardavvikelsen 0,8 mm och 0,3 mm. Vilken ger jämnast resultat?',
+    choices: [
+      'Den med 0,8 mm',
+      'Båda lika',
+      'Den med 0,3 mm',
+      'Det går inte att avgöra',
+    ],
+    correct: 2,
+    why: [
+      'Den har störst spridning.',
+      'Standardavvikelserna skiljer sig.',
+      'Minst spridning.',
+      'Standardavvikelsen jämför just jämnheten.',
+    ],
+  },
+],
+'ma2a-5.4': [
+  {
+    question: 'Hur stor andel ligger inom en standardavvikelse från medelvärdet?',
+    choices: [
+      '34,1 %',
+      '68,2 %',
+      '95,4 %',
+      '50 %',
+    ],
+    correct: 1,
+    why: [
+      'Det är bara ena sidan.',
+      '$34{,}1\\ \\% + 34{,}1\\ \\%$.',
+      'Det är inom två standardavvikelser.',
+      'Det är ena halvan av kurvan.',
+    ],
+  },
+  {
+    question: '$\\mu = 60$ och $\\sigma = 4$. Vilket värde ligger en standardavvikelse under medelvärdet?',
+    choices: [
+      '64',
+      '52',
+      '15',
+      '56',
+    ],
+    correct: 3,
+    why: [
+      'Det ligger över medelvärdet.',
+      'Det är två standardavvikelser under.',
+      'Det är $60/4$.',
+      '$60 - 4 = 56$.',
+    ],
+  },
+  {
+    question: 'Var ligger medelvärdet i en normalfördelningskurva?',
+    choices: [
+      'Rakt under toppen',
+      'Längst till vänster',
+      'Där kurvan börjar',
+      'Längst till höger',
+    ],
+    correct: 0,
+    why: [
+      'Kurvan är symmetrisk kring medelvärdet.',
+      'Där är kurvan nästan noll.',
+      'Kurvan har ingen början.',
+      'Där är kurvan nästan noll.',
+    ],
+  },
+  {
+    question: 'Kurva A är lägre och bredare än kurva B. Vilken har störst standardavvikelse?',
+    choices: [
+      'B',
+      'Lika',
+      'A',
+      'Går inte att avgöra',
+    ],
+    correct: 2,
+    why: [
+      'B är smalare.',
+      'Kurvorna har olika form.',
+      'Bredare betyder mer spridning.',
+      'Formen visar spridningen.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

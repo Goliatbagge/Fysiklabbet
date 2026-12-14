@@ -31898,7 +31898,10 @@
     /* ---- a) punkten P rakt ovanför en vågrät ledare ---- */
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
+    /* deluppgiften inleds med sin bokstav, ovanför figuren; den står
+     * färdigskriven tillsammans med figuren (användarkrav 2026-12-14) */
     forritad(T, function () {
+      T.str('a)', padL, 76, null, 0.62);
       T.arrow([120, 172], [400, 172]);
       T.dot(262, 112);
       T.str('P', 272, 106, null, 0.62);
@@ -31922,7 +31925,7 @@
       [['Fältet kring en rak ledare']],
       [['avtar med avståndet.']]
     ]));
-    T.str('a) Magnetfält kring rak ledare', padL, y, null, 0.62);
+    T.str('Magnetfält kring rak ledare', padL, y, null, 0.62);
     T.pause(300);
     y += 2.35 * F;
     T.fracH('I', 'd', T.str('B=k·', padL, y), y);
@@ -31969,17 +31972,18 @@
     T.stepEnd();
 
     /* ---- b) punkten Q snett ut från en ledare in i planet ---- */
-    var fy = y + 150;
+    var fy = y + 175;
     /* b):s figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
+      T.str('b)', padL, fy - 112, null, 0.62);
       T.symIn(280, fy, 12);
       T.dot(180, fy - 72);
       T.str('Q', 166, fy - 78, null, 0.62);
       T.dash([188, fy - 65], [270, fy - 8]);
     });
     T.tanke(T.bubble(120, fy + 44, bw, [
-      [['b) Ledaren har strömmen in i']],
+      [['Ledaren har strömmen in i']],
       [['planet. Skriver in strömmen och']],
       [['avståndet till Q.']]
     ]));
@@ -31997,7 +32001,7 @@
       [['planet pekar fältet snett uppåt']],
       [['höger vid Q.']]
     ]));
-    T.str('b) Magnetfält kring rak ledare', padL, y, null, 0.62);
+    T.str('Magnetfält kring rak ledare', padL, y, null, 0.62);
     T.pause(300);
     y += 2.35 * F;
     T.fracH('I', 'd', T.str('B=k·', padL, y), y);

@@ -33529,6 +33529,154 @@
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 
+  /* ---------------- scen: jordfältet i Stockholm (fy2-3.6 Ex 2) --------
+   * B_jh = 15 µT och i = 73° ger B_j = 15 / cos 73° = 51,30… µT ≈ 51 µT
+   * och B_jv = 51,30… · sin 73° = 49,06… µT ≈ 49 µT. Figuren är inte given
+   * i uppgiften: pennan ritar fältet och dess komposanter som stöd för
+   * trigonometrin. Omskrivningarna med ⟺ är inga ekvationsoperationer, så
+   * scenen har inget val mellan Båda led och Väggen. */
+  function layoutInklinationstockholm(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    var ox = 200, oy = 140, LB = 200;
+    var inkl = 73 * Math.PI / 180;
+    var tx = ox + LB * Math.cos(inkl), ty = oy + LB * Math.sin(inkl);
+
+    T.str('a)', padL, 76, null, 0.62);
+    T.stepEnd();
+
+    T.tanke(T.figurBubble(292, [
+      [['Ritar marken och fältet, som']],
+      [['pekar snett ned mot norr. Jag']],
+      [['delar upp det i en vågrät och']],
+      [['en lodrät komposant.']]
+    ], 360));
+    T.line([120, oy], [400, oy]);
+    T.arrow([320, oy - 24], [380, oy - 24]);
+    T.str('norr', 322, oy - 34, null, 0.55);
+    T.pause(150);
+    T.arrow([ox, oy], [tx, ty], BLUE);
+    T.lbl('B_j', tx + 10, ty + 4, BLUE);
+    T.pause(150);
+    T.dash([ox, oy], [tx, oy], BLUE);
+    T.arrowHead(tx, oy, tx - 10, oy, 9, BLUE);
+    T.lbl('B_j_h', tx + 8, oy + 22, BLUE);
+    T.pause(150);
+    T.dash([ox, oy], [ox, ty], BLUE);
+    T.arrowHead(ox, ty, ox, ty - 10, 9, BLUE);
+    T.lbl('B_j_v', ox - 58, ty - 6, BLUE);
+    T.dash([ox, ty], [tx, ty]);
+    T.dash([tx, oy], [tx, ty]);
+    T.pause(150);
+    (function () {                                     /* vinkelbågen */
+      var pts = [], n = 14, r = 30;
+      for (var i = 0; i <= n; i++) {
+        var a = inkl * i / n;
+        pts.push([ox + r * Math.cos(a), oy + r * Math.sin(a)]);
+      }
+      acts.push({ kind: 'stroke', pts: pts });
+    })();
+    T.lbl('i', ox + 36, oy + 34, BLUE);
+    T.stepEnd();
+
+    var y = 500;
+    T.tanke(T.bubble(120, T.bubbleTop(360 + 114), bw, [
+      [['B_j är hypotenusan och B_j_h']],
+      [['kateten närmast vinkeln i.']],
+      [['Jag löser ut B_j.']]
+    ]));
+    T.str('Löser ut fältet ur horisontalkomposanten', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    var xt = T.str('B_j_h=B_j·cos i ⟺B_j=', padL, y);
+    T.fracH('B_j_h', 'cos i', xt + 0.12 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Värdena ur uppgiften.']]
+    ]));
+    var klam = valueBracket(acts, ['B_j_h=15 µT', 'i=73°'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    var xIns = T.str('=51,30... µT',
+                     T.fracH('15', 'cos 73°', T.str('B_j=', padL, y), y) + 0.12 * F, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 1.4 * F), bw, [
+      [['15 µT har två värdesiffror,']],
+      [['så svaret får två.']]
+    ]));
+    var avrS = '≈51 µT';
+    if (xIns + T.adv(avrS) < PAPER_W - 34) T.str(avrS, xIns, y);
+    else { y += adv + 1.4 * F; T.str(avrS, padL, y); }
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Fältet pekar nästan rakt ned,']],
+      [['så bara en liten del är vågrät.']],
+      [['B_j ska vara mycket större än']],
+      [['B_j_h. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 51 µT', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) ---- */
+    y += adv + 2.2 * F;
+    T.str('b)', padL, y, null, 0.62);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['B_j_v är kateten mitt emot']],
+      [['vinkeln i i samma triangel.']]
+    ]));
+    T.str('Vertikalkomposanten är kateten mitt emot i', padL, y, null, 0.62);
+    T.pause(300);
+    y += 1.9 * F;
+    T.str('B_j_v=B_j·sin i', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Jag räknar med det oavrundade']],
+      [['värdet från a).']]
+    ]));
+    klam = valueBracket(acts, ['B_j=51,30... µT', 'i=73°'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Insättning, och sedan avrundning']],
+      [['till två värdesiffror.']]
+    ]));
+    xIns = T.str('B_j_v=51,30...·sin 73°=49,06... µT', padL, y);
+    T.pause(200);
+    avrS = '≈49 µT';
+    if (xIns + T.adv(avrS) < PAPER_W - 34) T.str(avrS, xIns, y);
+    else { y += adv + 1.2 * F; T.str(avrS, padL, y); }
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Nästan hela fältet är lodrätt,']],
+      [['så B_j_v ligger nära B_j.']],
+      [['Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 49 µT', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
   /* ---------------- scen: inducerad ems i två fall (fy2-3.7 Ex 1) ------
    * a) ledaren rör sig tvärs sin egen längdriktning — ems induceras.
    * b) ledaren rör sig LÄNGS sin egen riktning — ingen ems. Poängen är
@@ -69932,6 +70080,7 @@
                    ledaresnett: layoutLedareSnett,
                    tvaledare: layoutTvaledare,
                    kompassnal: layoutKompassnal,
+                   inklinationstockholm: layoutInklinationstockholm,
                    induceradems: layoutInduceradems,
                    induceradstrom: layoutInduceradstrom,
                    lenzslinga: layoutLenzslinga,

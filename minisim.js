@@ -23777,11 +23777,13 @@
                 var kon = new THREE.Mesh(strom ? new THREE.ConeGeometry(1.0, 2.6, 24)
                                                : new THREE.ConeGeometry(0.62, 1.7, 20), m);
                 function sym(tex) {
-                    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }));
+                    // Strömmens symboler sitter mitt i ledaren och skulle annars döljas av
+                    // den: de ritas därför utan djuptest, sist, ovanpå ledaren.
+                    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false, depthTest: !strom }));
                     var st = strom ? 3.2 : 2.6;
                     sp.scale.set(st, st, 1);
                     sp.visible = false;
-                    sp.renderOrder = 5;
+                    sp.renderOrder = strom ? 20 : 5;
                     kon.add(sp);
                     return sp;
                 }

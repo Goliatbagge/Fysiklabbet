@@ -43,3 +43,11 @@
 07:45:31  [svar] Claude avslutade med kod 0
 07:45:31  [svar] Inga obehandlade svar.
 07:45:31  [svar] === Nyhetsjobb: slut ===
+11:45:01  [svar] === Nyhetsjobb: start (2026-12-14) ===
+11:45:03  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+11:45:42  [svar] SVAR: NONE
+11:45:42  [svar] 
+11:45:42  [svar] Inga av de fyra "[Nyhet …]"-trådarna från de senaste 4 dagarna har något svar (alla har `messageCount: 1`, bara jobbets eget utskickade mejl med FL-JOBB-markören). Två av dem ligger i papperskorgen utan svar, vilket räknas som godkänt. Resultatet är skrivet till `svar-besked.txt`.
+11:45:42  [svar] Claude avslutade med kod 0
+11:45:42  [svar] Inga obehandlade svar.
+11:45:42  [svar] === Nyhetsjobb: slut ===

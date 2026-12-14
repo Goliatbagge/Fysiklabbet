@@ -23503,6 +23503,412 @@
         universumLaddning.then(montera);
     }
 
+    // ---------------------------------------------------------------
+    // stromslinga3d (fy2-3.3): en strömslinga i 3D som går att vrida fritt.
+    // Fältlinjerna räknas fram ur Biot–Savarts lag för en cirkulär slinga
+    // (summa över 160 korta ledarbitar) och spåras med RK4 i ett plan
+    // genom slingans axel; samma kurvor vrids sedan runt axeln.
+    //
+    // Koordinater: y uppåt (slingans axel), x åt höger, z mot betraktaren.
+    // Ledaren ligger i xz-planet: p(t) = (−R cos t, 0, R sin t). Strömmen går
+    // alltså moturs sett ovanifrån, ut ur bilden (+z) i vänsterkanten och in i
+    // bilden (−z) i högerkanten, precis som i figuren ovanför. Fältet inuti
+    // slingan pekar då uppåt: dl × r = (+z) × (+x) = +y i vänsterkanten.
+    function buildStromslinga3d(node, cfg) {
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus';
+        if (cfg.titel) {
+            var t = document.createElement('div');
+            t.className = 'minisim-title';
+            t.textContent = cfg.titel;
+            card.appendChild(t);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.style.aspectRatio = '560 / 430';
+        canvas.style.touchAction = 'none';
+        canvas.style.cursor = 'grab';
+        canvas.style.background =
+            'linear-gradient(rgba(70,110,170,0.10) 1px, transparent 1px) 0 0 / 22px 22px,' +
+            'linear-gradient(90deg, rgba(70,110,170,0.10) 1px, transparent 1px) 0 0 / 22px 22px,' +
+            'linear-gradient(#f7f2e8, #ece3d2)';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'En cirkulär strömslinga i 3D som går att vrida. Strömmen går moturs sett ovanifrån. ' +
+            'Röda fältlinjer går uppåt genom slingans mitt och böjer runt ledaren tillbaka nedåt utanför slingan.');
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+        card.appendChild(scene);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        function mkBtn(text) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn';
+            b.textContent = text;
+            controls.appendChild(b);
+            return b;
+        }
+        function mkCheck(text, on) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!on;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(' ' + text));
+            controls.appendChild(l);
+            return c;
+        }
+        var ovanBtn = mkBtn('Ovanifrån');
+        var sidaBtn = mkBtn('Från sidan');
+        var snettBtn = mkBtn('Snett ovanifrån');
+        var snurrBtn = mkBtn('Snurra');
+        var runtChk = mkCheck('Fältlinjer runt hela slingan', true);
+        card.appendChild(controls);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod';
+        info.textContent = 'Dra i bilden för att vrida slingan. Fältlinjerna går uppåt genom slingan och ' +
+            'böjer runt ledaren tillbaka nedåt utanför den. Från sidan ser du samma bild som i figuren ovanför, ' +
+            'och ovanifrån pekar fältet inuti slingan rakt mot dig.';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        laddaThree().then(function () {
+            if (!window.THREE) { info.textContent = 'Kunde inte ladda 3D-grafiken.'; return; }
+            bygg(window.THREE);
+        });
+
+        function bygg(THREE) {
+            var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setClearColor(0x000000, 0);
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            var sc = new THREE.Scene();
+            var cam = new THREE.PerspectiveCamera(30, 560 / 430, 1, 500);
+
+            sc.add(new THREE.HemisphereLight(0xfff4e6, 0x9a7458, 0.9));
+            var sol = new THREE.DirectionalLight(0xffffff, 0.7);
+            sol.position.set(-30, 50, 60);
+            sc.add(sol);
+            var fyll = new THREE.DirectionalLight(0xffe2c8, 0.3);
+            fyll.position.set(40, -30, 20);
+            sc.add(fyll);
+
+            var rot = new THREE.Group();
+            sc.add(rot);
+            function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
+            var V = function (x, y, z) { return new THREE.Vector3(x, y, z); };
+            var UPP = V(0, 1, 0);
+
+            var R = 8;               // slingans radie
+            var XMAX = 19, YMAX = 17; // fältlinjerna klipps i den här rutan
+
+            // ---- ledaren ----
+            var KOPPAR = new THREE.MeshStandardMaterial({ color: lin(0xc87f3a), roughness: 0.38, metalness: 0.45 });
+            var torus = new THREE.Mesh(new THREE.TorusGeometry(R, 0.55, 20, 140), KOPPAR);
+            torus.rotation.x = Math.PI / 2;   // ligger i xz-planet
+            rot.add(torus);
+
+            // strömpilar (blå) längs ledaren, i strömmens riktning
+            var BLA = new THREE.MeshStandardMaterial({ color: lin(0x2563c9), roughness: 0.5, metalness: 0 });
+            function ledare(tt) { return V(-R * Math.cos(tt), 0, R * Math.sin(tt)); }
+            function ledarRiktning(tt) { return V(Math.sin(tt), 0, Math.cos(tt)); }
+            [0.25, 0.75, 1.25, 1.75].forEach(function (f) {
+                var tt = f * Math.PI;
+                var kon = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.6, 24), BLA);
+                kon.position.copy(ledare(tt));
+                kon.quaternion.setFromUnitVectors(UPP, ledarRiktning(tt));
+                rot.add(kon);
+            });
+
+            // ---- magnetfältet (Biot–Savart, konstanter utelämnade) ----
+            var NSEG = 160, segP = [], segD = [];
+            for (var i = 0; i < NSEG; i++) {
+                var t0 = 2 * Math.PI * i / NSEG, t1 = 2 * Math.PI * (i + 1) / NSEG;
+                var a = ledare(t0), b = ledare(t1);
+                segP.push(a.clone().add(b).multiplyScalar(0.5));
+                segD.push(b.clone().sub(a));
+            }
+            function falt(p) {
+                var B = V(0, 0, 0), r = V(0, 0, 0), c = V(0, 0, 0);
+                for (var k = 0; k < NSEG; k++) {
+                    r.copy(p).sub(segP[k]);
+                    var d2 = r.lengthSq();
+                    var d3 = d2 * Math.sqrt(d2) + 1e-6;
+                    c.crossVectors(segD[k], r).multiplyScalar(1 / d3);
+                    B.add(c);
+                }
+                return B;
+            }
+            // RK4 längs fältets riktning i planet z = 0.
+            function riktning(p, s) {
+                var B = falt(p);
+                var L = B.length();
+                return L < 1e-12 ? V(0, 0, 0) : B.multiplyScalar(s / L);
+            }
+            function spara(start, s) {
+                var pts = [start.clone()], p = start.clone(), h = 0.12, stangd = false;
+                for (var n = 0; n < 4000; n++) {
+                    var k1 = riktning(p, s);
+                    var k2 = riktning(p.clone().addScaledVector(k1, h / 2), s);
+                    var k3 = riktning(p.clone().addScaledVector(k2, h / 2), s);
+                    var k4 = riktning(p.clone().addScaledVector(k3, h), s);
+                    p.addScaledVector(k1, h / 6).addScaledVector(k2, h / 3)
+                     .addScaledVector(k3, h / 3).addScaledVector(k4, h / 6);
+                    p.z = 0;
+                    if (n % 3 === 0) pts.push(p.clone());
+                    if (Math.abs(p.x) > XMAX || Math.abs(p.y) > YMAX) { pts.push(p.clone()); break; }
+                    if (n > 40 && p.distanceTo(start) < 0.25) { stangd = true; break; }
+                }
+                return { pts: pts, stangd: stangd };
+            }
+            // Startpunkter i slingans plan, innanför ledaren (x > 0; den
+            // speglade linjen på andra sidan får man genom symmetrin).
+            var STARTX = [2.8, 5.2, 6.9];
+            var linjer2d = [];       // kurvor i planet z = 0, x ≥ 0-halvan
+            STARTX.forEach(function (x0) {
+                var st = V(x0, 0, 0);
+                var fram = spara(st, 1);
+                var pts;
+                if (fram.stangd) {
+                    pts = fram.pts.concat([st.clone()]);
+                } else {
+                    var bak = spara(st, -1);
+                    pts = bak.pts.slice(1).reverse().concat(fram.pts);
+                }
+                linjer2d.push({ pts: pts, stangd: fram.stangd });
+            });
+
+            var ROD = new THREE.MeshStandardMaterial({ color: lin(0xc0392b), roughness: 0.6, metalness: 0 });
+            var RODSVAG = new THREE.MeshStandardMaterial({ color: lin(0xc0392b), roughness: 0.6, metalness: 0,
+                transparent: true, opacity: 0.38, depthWrite: false });
+
+            // Pilspets mitt på linjen (fältlinjer har aldrig spetsen i änden):
+            // i slingans plan, både innanför (uppåt) och utanför (nedåt).
+            function spetsVid(pts, villkor) {
+                for (var j = 1; j < pts.length; j++) {
+                    var p0 = pts[j - 1], p1 = pts[j];
+                    if ((p0.y < 0) !== (p1.y < 0) && villkor(p0.x)) {
+                        var f = p0.y / (p0.y - p1.y);
+                        return { pos: p0.clone().lerp(p1, f), dir: p1.clone().sub(p0).normalize() };
+                    }
+                }
+                return null;
+            }
+            function fältPlan(phi, mat, grupp) {
+                var c = Math.cos(phi), s = Math.sin(phi);
+                function vrid(p, spegel) {
+                    var x = spegel ? -p.x : p.x;
+                    return V(x * c, p.y, -x * s);
+                }
+                [false, true].forEach(function (spegel) {
+                    linjer2d.forEach(function (L) {
+                        var pts = L.pts.map(function (p) { return vrid(p, spegel); });
+                        var kurva = new THREE.CatmullRomCurve3(pts, L.stangd);
+                        var rör = new THREE.Mesh(new THREE.TubeGeometry(kurva, Math.max(60, pts.length * 2), 0.13, 8, L.stangd), mat);
+                        grupp.add(rör);
+                        [function (x) { return Math.abs(x) < R; }, function (x) { return Math.abs(x) > R; }]
+                            .forEach(function (v) {
+                                var sp = spetsVid(L.pts, v);
+                                if (!sp) return;
+                                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), mat);
+                                kon.position.copy(vrid(sp.pos, spegel));
+                                var d = vrid(sp.dir, spegel).normalize();
+                                kon.quaternion.setFromUnitVectors(UPP, d);
+                                grupp.add(kon);
+                            });
+                    });
+                });
+            }
+            // Planet som syns rakt framifrån "Från sidan" (som figuren) ritas starkt,
+            // de andra planen svagare så att bilden inte blir en härva.
+            var huvud = new THREE.Group(), runt = new THREE.Group();
+            rot.add(huvud); rot.add(runt);
+            fältPlan(0, ROD, huvud);
+            fältPlan(Math.PI / 3, RODSVAG, runt);
+            fältPlan(2 * Math.PI / 3, RODSVAG, runt);
+            // fältlinjen längs axeln
+            var axelRor = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 2 * YMAX, 10), ROD);
+            huvud.add(axelRor);
+            [YMAX * 0.55, -YMAX * 0.55].forEach(function (y) {
+                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), ROD);
+                kon.position.set(0, y, 0);
+                huvud.add(kon);
+            });
+
+            // ---- etiketter ----
+            function textSprite(txt, farg) {
+                var cv = document.createElement('canvas');
+                cv.width = cv.height = 128;
+                var x = cv.getContext('2d');
+                x.font = 'italic 600 92px Poppins, system-ui, sans-serif';
+                x.textAlign = 'center'; x.textBaseline = 'middle';
+                x.fillStyle = farg;
+                x.fillText(txt, 64, 68);
+                var tex = new THREE.CanvasTexture(cv);
+                tex.encoding = THREE.sRGBEncoding;
+                var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+                sp.renderOrder = 10;
+                return sp;
+            }
+            var etiketter = [];
+            var lblI = textSprite('I', '#2563c9');
+            lblI.position.copy(ledare(0.25 * Math.PI)).add(V(-1.6, -2.6, 2.4));
+            rot.add(lblI); etiketter.push(lblI);
+            var lblB = textSprite('B', '#c0392b');
+            lblB.position.set(-1.9, YMAX - 1.2, 0);
+            rot.add(lblB); etiketter.push(lblB);
+
+            // ---- vridning ----
+            var LAGEN = {
+                ovan: { yaw: 0, pitch: Math.PI / 2 },
+                sida: { yaw: 0, pitch: 0 },
+                snett: { yaw: -0.55, pitch: 0.42 }
+            };
+            var vy = { yaw: LAGEN.snett.yaw, pitch: LAGEN.snett.pitch }, mal = null, snurr = false;
+            // Ovanifrån hamnar B-etiketten mitt i slingan, ovanpå fältlinjerna: tona bort den.
+            function tillampa() {
+                rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ');
+                lblB.material.opacity = Math.max(0, Math.min(1, (1.3 - Math.abs(vy.pitch)) / 0.3));
+            }
+            function vridTill(l) {
+                snurr = false; snurrBtn.textContent = 'Snurra';
+                // ta kortaste vägen runt i sidled
+                var dy = l.yaw - vy.yaw;
+                dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+                mal = { yaw: vy.yaw + dy, pitch: l.pitch };
+                kick();
+            }
+            var drag = null;
+            canvas.addEventListener('pointerdown', function (e) {
+                if (e.button && e.button !== 0) return;
+                drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+                mal = null;
+                canvas.style.cursor = 'grabbing';
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                e.preventDefault();
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                var k = 4.2 / Math.max(200, canvas.clientWidth);
+                vy.yaw += (e.clientX - drag.x) * k;
+                vy.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, vy.pitch + (e.clientY - drag.y) * k));
+                drag.x = e.clientX; drag.y = e.clientY;
+                kick();
+            });
+            function slapp(e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                drag = null;
+                canvas.style.cursor = 'grab';
+            }
+            canvas.addEventListener('pointerup', slapp);
+            canvas.addEventListener('pointercancel', slapp);
+
+            ovanBtn.addEventListener('click', function () { vridTill(LAGEN.ovan); });
+            sidaBtn.addEventListener('click', function () { vridTill(LAGEN.sida); });
+            snettBtn.addEventListener('click', function () { vridTill(LAGEN.snett); });
+            snurrBtn.addEventListener('click', function () {
+                snurr = !snurr; mal = null;
+                snurrBtn.textContent = snurr ? 'Stanna' : 'Snurra';
+                kick();
+            });
+            runtChk.addEventListener('change', function () { runt.visible = runtChk.checked; kick(); });
+
+            // ---- storlek ----
+            function storlek() {
+                var w = canvas.clientWidth || 560, h = canvas.clientHeight || 430;
+                var dpr = Math.min(2, window.devicePixelRatio || 1);
+                renderer.setPixelRatio(dpr);
+                renderer.setSize(w, h, false);
+                cam.aspect = w / h;
+                var RAD = Math.sqrt(XMAX * XMAX + YMAX * YMAX) * 0.84;
+                var fovV = cam.fov * Math.PI / 180;
+                var fovH = 2 * Math.atan(Math.tan(fovV / 2) * cam.aspect);
+                var d = RAD / Math.sin(Math.min(fovV, fovH) / 2);
+                cam.position.set(0, 0, d);
+                cam.lookAt(0, 0, 0);
+                cam.updateProjectionMatrix();
+                var ls = 3.6 * Math.pow(Math.max(1, 460 / w), 0.75);
+                etiketter.forEach(function (sp) { sp.scale.set(ls, ls, 1); });
+                kick();
+            }
+
+            // ---- ritloop ----
+            var synlig = true, igang = false, senast = 0;
+            function steg(tid) {
+                var dt = senast ? Math.min(0.05, (tid - senast) / 1000) : 0;
+                senast = tid;
+                var fler = false;
+                if (snurr && !drag) { vy.yaw += dt * 0.6; fler = true; }
+                if (mal) {
+                    var k = 1 - Math.pow(0.002, dt);
+                    vy.yaw += (mal.yaw - vy.yaw) * k;
+                    vy.pitch += (mal.pitch - vy.pitch) * k;
+                    if (Math.abs(mal.yaw - vy.yaw) + Math.abs(mal.pitch - vy.pitch) < 0.002) {
+                        vy.yaw = mal.yaw; vy.pitch = mal.pitch; mal = null;
+                    } else fler = true;
+                }
+                tillampa();
+                renderer.render(sc, cam);
+                if (fler && synlig) requestAnimationFrame(steg);
+                else { igang = false; senast = 0; }
+            }
+            function kick() {
+                if (igang) return;
+                igang = true;
+                requestAnimationFrame(steg);
+            }
+
+            function isFs() {
+                return document.fullscreenElement === card || document.webkitFullscreenElement === card;
+            }
+            fsBtn.addEventListener('click', function () {
+                if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+                else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            });
+            function onFs() {
+                var fs = isFs();
+                fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+                fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+                storlek();
+            }
+            document.addEventListener('fullscreenchange', onFs);
+            document.addEventListener('webkitfullscreenchange', onFs);
+            if ('ResizeObserver' in window) new ResizeObserver(storlek).observe(canvas);
+            else window.addEventListener('resize', storlek);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (en) {
+                    synlig = en[0].isIntersecting;
+                    if (synlig) kick();
+                }, { threshold: 0.05 }).observe(card);
+            }
+            card._slinga3d = {
+                satt: function (yaw, pitch) { vy.yaw = yaw; vy.pitch = pitch; mal = null; snurr = false; tillampa(); renderer.render(sc, cam); }
+            };
+            tillampa();
+            storlek();
+        }
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
                   vagbotten: buildVagbotten, udde: buildUdde,
                   reflexion: buildReflexion, centrifug: buildCentrifug,
@@ -23540,7 +23946,8 @@
                   blixtljud: buildBlixtljud, tongenerator: buildTongenerator, simsida: buildSimsida,
                   vagtank: buildVagtank,
                   hogtalarpar: buildHogtalarpar, vagskillnad: buildVagskillnad,
-                  universumsskala: buildUniversumsskala };
+                  universumsskala: buildUniversumsskala,
+                  stromslinga3d: buildStromslinga3d };
 
     function decodeSrc(b64) {
         try { return decodeURIComponent(escape(atob(b64))); }

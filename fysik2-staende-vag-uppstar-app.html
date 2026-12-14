@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <script src="i18n.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Så uppstår en stående våg — Fysiklabbet</title>
+    <meta name="description" content="En vågmaskin svänger ett snöre som sitter fast i ett stativ. Kör i ultrarapid och följ varje vågtopp fram till änden och tillbaka: vid rätt frekvens kommer ekot tillbaka exakt när vågmaskinen skickar ut nästa topp, och då växer en stående våg fram. Dela upp vågen i delvågor, se resonanskurvan och hitta grundtonen och övertonerna.">
+    <link rel="canonical" href="https://fysiklabbet.se/fysik2-staende-vag-uppstar-app.html">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fysiklabbet">
+    <meta property="og:title" content="Så uppstår en stående våg — Fysik nivå 2">
+    <meta property="og:description" content="Kör vågen i ultrarapid och se varför en stående våg bara uppstår vid vissa frekvenser: ekot från änden måste komma tillbaka precis när vågmaskinen skickar ut nästa topp.">
+    <meta property="og:url" content="https://fysiklabbet.se/fysik2-staende-vag-uppstar-app.html">
+    <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Så uppstår en stående våg — Fysik nivå 2">
+    <meta name="twitter:description" content="Kör vågen i ultrarapid och se varför en stående våg bara uppstår vid vissa frekvenser: ekot från änden måste komma tillbaka precis när vågmaskinen skickar ut nästa topp.">
+    <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <script>window.__CB = String(Date.now());</script>
+    <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
+    <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>
+        var __q = new URLSearchParams(location.search);
+        if (__q.has('embed')) document.documentElement.classList.add('embed-mode');
+    </script>
+    <style>
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+        @media (max-width: 600px) {
+            .formula-card .fnum { font-size: 17px; }
+            .formula-card .fk-sep { display: none; }
+        }
+
+        /* Litet stående bråk i löptext (raka bråkstreck, aldrig snedstreck) */
+        .ifrac { display: inline-flex; flex-direction: column; align-items: center;
+                 vertical-align: middle; line-height: 1.05; font-size: 0.92em; margin: 0 2px; }
+        .ifrac > span:first-child { padding: 0 2px; }
+        .ifrac > span:last-child { border-top: 1.5px solid currentColor; padding: 1px 2px 0; align-self: stretch; text-align: center; }
+
+        .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
+                    font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1000 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: #f3eee4;
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
+        }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        @media (min-width: 601px) {
+            .scene-wrap:fullscreen > svg, .scene-wrap:-webkit-full-screen > svg { overflow: visible; }
+        }
+        .scene-wrap .drag-x { cursor: ew-resize; }
+        .scene-wrap .klick { cursor: pointer; }
+
+        .scene-hint {
+            position: absolute; bottom: 10px; left: 12px; z-index: 5;
+            font-size: 12px; color: #e9edf3;
+            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
+            pointer-events: none; font-weight: 500;
+        }
+
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
+            max-width: 250px;
+        }
+        .scene-toggles .st-title {
+            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
+        }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles input[type="checkbox"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles .st-actions {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
+        .scene-toggles .st-actions button { padding: 5px 10px; font-size: 12.5px; }
+        .scene-toggles .seg { margin-bottom: 4px; }
+
+        /* Inställningsrutan är hopfällbar (.st-hide/.st-show-btn) och rymmer
+           glidarna i fullskärm (.st-sliders). Klasserna är centrala och bor i
+           styles-laborans-sim.css (se placeringsregeln i CLAUDE.md). */
+
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-toggle:hover:not(.active):not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-small { padding: 5px 10px; font-size: 12.5px; }
+        .btn-puls { background: #c0392b; color: #fff; border-color: #8e2a1f; }
+        .btn-puls:hover { background: #a93226; }
+        .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+        .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+        .seg .btn-toggle { flex: 1 1 auto; padding: 6px 8px; font-size: 12.5px; }
+        .fin-btn { width: 30px; padding: 4px 0; font-size: 14px; line-height: 1; }
+
+        .svar-in { width: 84px; padding: 5px 8px; border-radius: 7px;
+                   border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                   background: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 600;
+                   font-size: 14px; text-align: right; }
+        .svar-in:focus { outline: none; border-color: var(--lab-accent, #c8324a);
+                         box-shadow: 0 0 0 2px rgba(200,50,74,0.15); }
+        .aterkoppling { border-radius: 8px; padding: 8px 10px; font-size: 13.5px; margin-top: 8px; }
+        .aterkoppling.ratt { background: rgba(63,143,74,0.12); border: 1px solid rgba(63,143,74,0.45); }
+        .aterkoppling.fel  { background: rgba(192,57,43,0.10); border: 1px solid rgba(192,57,43,0.40); }
+
+        .takt-chip { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700;
+                     letter-spacing: 0.03em; }
+        .takt-chip.ok { background: rgba(63,143,74,0.14); color: #2b6b35; border: 1px solid rgba(63,143,74,0.45); }
+        .takt-chip.nej { background: rgba(184,100,30,0.12); color: #8a4a12; border: 1px solid rgba(184,100,30,0.40); }
+
+        .panel-svg { display: block; width: 100%; height: auto; }
+        .kurva-klick { cursor: crosshair; touch-action: none; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
+    </style>
+</head>
+<body class="lab-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
+        <div class="lab-topbar-inner">
+            <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
+        </div>
+    </div>
+
+    <div class="lab-header lab-header--on-sim">
+        <div class="lab-header-inner">
+            <a class="lab-logo" href="index.html">
+                <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+                    <g transform="rotate(-24 18 18)">
+                        <ellipse cx="18" cy="18" rx="15" ry="6" fill="none" stroke="currentColor" stroke-width="1.4" />
+                        <circle cx="28.04" cy="13.54" r="1.9" fill="var(--lab-accent)" />
+                    </g>
+                    <circle cx="18" cy="18" r="2.8" fill="var(--lab-accent)" />
+                </svg>
+                <span class="lab-logo-text">Fysiklabbet</span>
+            </a>
+            <nav class="lab-nav" aria-label="Huvudnavigation">
+                <a href="index.html">Start</a>
+                <div class="lab-nav-dd">
+                    <button type="button" class="lab-nav-dd-trigger" aria-haspopup="true">
+                        Ämne
+                        <svg class="lab-nav-dd-caret" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+                    </button>
+                    <div class="lab-nav-dd-menu">
+                        <div class="lab-nav-dd-grupp">
+                            <button type="button" class="lab-nav-dd-grupp-trigger">
+                                Fysik
+                                <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+                            </button>
+                            <div class="lab-nav-dd-undermeny">
+                                <a href="katalog.html#fy1">Nivå 1</a>
+                                <a href="katalog.html#fy2">Nivå 2</a>
+                            </div>
+                        </div>
+                        <div class="lab-nav-dd-grupp">
+                            <button type="button" class="lab-nav-dd-grupp-trigger">
+                                Matematik
+                                <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+                            </button>
+                            <div class="lab-nav-dd-undermeny">
+                                <a href="katalog.html#ma1a">Nivå 1a</a>
+                                <a href="katalog.html#ma1b">Nivå 1b</a>
+                                <a href="katalog.html#ma1c">Nivå 1c</a>
+                                <a href="katalog.html#ma2b">Nivå 2b</a>
+                                <a href="katalog.html#ma2c">Nivå 2c</a>
+                            </div>
+                        </div>
+                        <div class="lab-nav-dd-grupp">
+                            <button type="button" class="lab-nav-dd-grupp-trigger">
+                                Matematik – fortsättning
+                                <svg class="lab-nav-dd-grupp-caret" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5"/></svg>
+                            </button>
+                            <div class="lab-nav-dd-undermeny">
+                                <a href="katalog.html#ma3b">Nivå 1b</a>
+                                <a href="katalog.html#ma3c">Nivå 1c</a>
+                                <a href="katalog.html#ma4">Nivå 2</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="simuleringar.html">Simuleringar</a>
+                <a href="nyheter.html">Fysiknyheter</a>
+                <a href="om.html">Om</a>
+                <a href="kontakt.html">Kontakt</a>
+            </nav>
+        </div>
+    </div>
+
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useMemo } = React;
+        const tr = (s, v) => {
+            if (window.I18N) return I18N.t(s, v);
+            return v ? s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s;
+        };
+
+        // ── Fysiken ─────────────────────────────────────────────────────
+        // Beteckningarna följer genomgången Stående vågor i strängar
+        // (fy2-2.9): snörets längd l, våglängd λ, frekvens f, utbredningshastighet
+        // v = f · λ, och stående våg när l = n · λ/2 (n bukar).
+        //
+        // Modellen: vågmaskinen bestämmer snörets utslag i början, y(0, t) = H(t).
+        // Varje gång vågen når en ände reflekteras den. Snörets utslag är summan
+        // av alla delvågor (superpositionsprincipen):
+        //   delvåg g = 0 (ut →), 1 (studsat vid änden ←), 2 (studsat vid vågmaskinen →) …
+        // Delvåg g har gått sträckan d_g (g jämnt: g·l + x, g udda: (g + 1)·l − x)
+        // och är H(t − d_g/v), vänd en gång för varje reflexion vid en fast ände
+        // eller vid vågmaskinen (som håller snöret på plats som en fast ände),
+        // och dämpad med faktorn e^(−γ·d_g). Det är d'Alemberts lösning av
+        // vågekvationen, exakt för ett idealt snöre, och den låter oss rita varje
+        // delvåg för sig.
+        const MU = 0.10;                 // snörets massa per meter (kg/m)
+        const FSMIN = 0.4, FSMAX = 6.4;  // spännkraft (N)
+        const LMIN = 1.0, LMAX = 2.0;    // snörets längd (m)
+        const vAv = (Fs) => Math.sqrt(Fs / MU);
+        // Hur stor del av amplituden som finns kvar efter en tur och retur
+        const DAMP = { svag: 0.86, mattlig: 0.78, stark: 0.60 };
+        const DAMP_NAMN = { svag: 'Svag', mattlig: 'Måttlig', stark: 'Stark' };
+        const DTH = 0.001;               // vågmaskinens historik sparas varje millisekund
+        const HN = 1 << 17, HMASK = HN - 1;
+        const NP = 240;                  // punkter längs snöret
+        const YCLIP = 0.105;             // m, snöret ritas aldrig längre ut än så
+        const FARTER = [[1, '1×'], [0.25, '¼'], [0.1, '1/10'], [0.04, '1/25']];
+        const tauAv = (f) => Math.min(0.14, 0.4 / f);
+
+        // ── Scenens geometri ────────────────────────────────────────────
+        // I sidled 400 px per meter (snöret är högst 2,0 m). I höjdled är
+        // utslaget förstorat (1 400 px per meter) så att även vågmaskinens lilla
+        // svängning syns. Därför finns ingen linjal i höjdled.
+        const SCX = 400, SCY = 1400;
+        const X0 = 150, Y0 = 300;
+        const X = (x) => X0 + x * SCX;
+        const Y = (y) => Y0 - y * SCY;
+        const VBW = 1000, VBH = 540;
+        const BANK = 492;
+        const YUPP = 150, YNED = 440;    // spåren där vågbergen och vågdalarna följs
+        const MY = BANK - 11;            // måttlinjen för snörets längd
+
+        const COL = {
+            rep: '#9c3d22', repLjus: '#d98a63', ink: '#1f2530', jamvikt: '#8a8f98',
+            hoger: '#2563c9', vanster: '#7b3fa0', ok: '#2f7d3b', nej: '#b8641e', env: '#c9733f',
+        };
+        // Panelen Varv för varv: en etikettkolumn till vänster, snöret till höger
+        const RX0 = 250, RX1 = 985, RH = 64;
+        const RX = (x) => RX0 + x * (RX1 - RX0) / LMAX;
+        const TOPPFARG = ['#c0392b', '#2563c9', '#1f8a5b', '#b8641e', '#7b3fa0'];
+
+        const fmt = (num, d = 1) => {
+            if (!isFinite(num)) return '–';
+            const s = num.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',');
+        };
+
+        // ── Simuleringens tillstånd ─────────────────────────────────────
+        const nySim = () => ({
+            t: 0, ack: 0, fas: 0, hist: new Float32Array(HN), n: 0,
+            pulsStart: null, tau: 0.14,
+            utsand: [], nesta: 0,               // utskickade vågtoppar (för markörerna)
+            env: new Float32Array(NP + 1), envFg: new Float32Array(NP + 1), envStart: 0,
+            ampHist: [], ampNasta: 0,
+            handelse: null, ring: null,
+            ys: new Float32Array(NP + 1),
+        });
+
+        // Vågmaskinens utslag vid tiden s (linjär interpolation i historiken)
+        function H(sim, s) {
+            if (s <= 0) return 0;
+            const u = s / DTH - 1;
+            const n = sim.n;
+            if (n === 0) return 0;
+            if (u < 0) return sim.hist[0] * (s / DTH);
+            if (u >= n - 1) return sim.hist[(n - 1) & HMASK];
+            if (n - 1 - u > HN - 2) return 0;
+            const i = Math.floor(u), w = u - i;
+            return sim.hist[i & HMASK] * (1 - w) + sim.hist[(i + 1) & HMASK] * w;
+        }
+
+        // Delvåg g i punkten x
+        function delvag(sim, p, g, x) {
+            const jamn = (g & 1) === 0;
+            const d = jamn ? g * p.l + x : (g + 1) * p.l - x;
+            const s = sim.t - d / p.v;
+            if (s <= 0) return 0;
+            const nAnde = (g + 1) >> 1, nMaskin = g >> 1;
+            let tecken = (nMaskin & 1) ? -1 : 1;
+            if (p.slut === 'fast' && (nAnde & 1)) tecken = -tecken;
+            return tecken * Math.exp(-p.gamma * d) * H(sim, s);
+        }
+
+        function antalDelvagor(sim, p) {
+            const gDamp = Math.ceil(Math.log(600) / Math.max(1e-6, p.gamma * p.l)) + 1;
+            const gNatt = Math.floor(p.v * sim.t / p.l) + 2;
+            return Math.min(gDamp, gNatt, 500);
+        }
+
+        function utslag(sim, p, x, G) {
+            let y = 0;
+            for (let g = 0; g < G; g++) y += delvag(sim, p, g, x);
+            return y;
+        }
+
+        // Vågmaskinen: stegas fram i små tidssteg och sparar sitt utslag
+        function stegaVagmaskin(sim, p, dtSim) {
+            sim.ack += dtSim;
+            const TV = 2 * Math.PI;
+            while (sim.ack >= DTH) {
+                sim.ack -= DTH;
+                const t0 = sim.t;
+                sim.t += DTH;
+                let y = 0;
+                if (p.lage === 'sinus') {
+                    const f0 = sim.fas;
+                    sim.fas += TV * p.f * DTH;
+                    y = p.A * Math.sin(sim.fas);
+                    const k1 = Math.floor((f0 - Math.PI / 2) / TV), k2 = Math.floor((sim.fas - Math.PI / 2) / TV);
+                    if (k2 > k1) {
+                        const mal = k2 * TV + Math.PI / 2;
+                        sim.utsand.push({ te: t0 + DTH * (mal - f0) / (sim.fas - f0), id: sim.nesta++, typ: 'topp' });
+                    }
+                } else if (p.lage === 'pulser') {
+                    const f0 = sim.fas;
+                    sim.fas += TV * p.f * DTH;
+                    if (Math.floor(sim.fas / TV) > Math.floor(f0 / TV)) {
+                        const mal = Math.floor(sim.fas / TV) * TV;
+                        sim.pulsStart = t0 + DTH * (mal - f0) / (sim.fas - f0);
+                        sim.tau = tauAv(p.f);
+                        sim.utsand.push({ te: sim.pulsStart + sim.tau / 2, id: sim.nesta++, typ: 'puls' });
+                    }
+                }
+                if (p.lage !== 'sinus' && sim.pulsStart != null) {
+                    const tp = sim.t - sim.pulsStart;
+                    if (tp >= 0 && tp < sim.tau) y = 2 * p.A * Math.pow(Math.sin(Math.PI * tp / sim.tau), 2);
+                }
+                sim.hist[sim.n & HMASK] = y;
+                sim.n++;
+            }
+        }
+
+        // Var en utskickad topp befinner sig: läge, riktning och om den just nu
+        // är ett vågberg (+1) eller en vågdal (−1).
+        function toppLage(e, sim, p) {
+            const s = p.v * (sim.t - e.te);
+            if (s < 0) return null;
+            const varv = 2 * p.l;
+            const k = Math.floor(s / varv), r = s - k * varv;
+            const eps = p.slut === 'fast' ? -1 : 1;
+            const varvFaktor = -eps;            // ändens reflexion och vågmaskinens
+            let tecken = Math.pow(varvFaktor, k);
+            let x, riktning;
+            if (r < p.l) { x = r; riktning = 1; }
+            else { x = varv - r; riktning = -1; tecken *= eps; }
+            return { s, x, riktning, tecken, k };
+        }
+
+        // Ekots tidsfel när det kommer tillbaka till vågmaskinen, i periodtider
+        // (−0,5 … 0,5). 0 betyder att ekot kommer exakt i takt.
+        function taktFel(p) {
+            const r = (2 * p.l / p.v) * p.f - (p.slut === 'fast' ? 0 : 0.5);
+            return r - Math.round(r);
+        }
+        const TAKT_TOL = 0.02;
+
+        // Amplitud efter lång tid (stationärt), som komplex summa av alla
+        // delvågor. Används för resonanskurvan.
+        function stationar(p, f, x) {
+            const k = 2 * Math.PI * f / p.v;
+            const g = p.gamma;
+            const eps = p.slut === 'fast' ? -1 : 1;
+            // e^(−κd) med κ = γ + i·k
+            const ex = (d) => { const m = Math.exp(-g * d); return [m * Math.cos(k * d), -m * Math.sin(k * d)]; };
+            const a = ex(x), b = ex(2 * p.l - x), q0 = ex(2 * p.l);
+            const nr = a[0] + eps * b[0], ni = a[1] + eps * b[1];
+            const dr = 1 + eps * q0[0], di = eps * q0[1];   // 1 − q, q = −ε·e^(−2κl)
+            return Math.hypot(nr, ni) / Math.hypot(dr, di);
+        }
+
+        // ── Formelkortet ────────────────────────────────────────────────
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span>
+                <span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const Frac = ({ topLabel, top, bottomLabel, bottom }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl brak-etikett">{topLabel}</span>
+                <span className="fnum" style={{ padding: '0 3px' }}>{top}</span>
+                <span className="fnum" style={{ alignSelf: 'stretch', textAlign: 'center',
+                                                borderTop: '2px solid currentColor', padding: '3px 3px 0', marginTop: 3 }}>{bottom}</span>
+                <span className="flbl brak-etikett">{bottomLabel}</span>
+            </div>
+        );
+        const IFrac = ({ t, n }) => <span className="ifrac"><span>{t}</span><span>{n}</span></span>;
+        const FormulaCard = () => (
+            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-4 gap-y-4" style={{ color: 'var(--lab-ink)' }}>
+                <div className="flex items-center gap-x-2">
+                    <Vbl label="Snörets längd"><em>l</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label="Antal bukar"><em>n</em></Vbl>
+                    <span className="fnum" style={{ margin: '0 6px' }}>·</span>
+                    <Frac topLabel="Våglängd" top={<em>λ</em>} bottomLabel="" bottom="2" />
+                </div>
+                <span className="fnum fk-sep" style={{ margin: '0 14px', color: 'var(--lab-ink-muted)' }}>|</span>
+                <div className="flex items-center gap-x-2">
+                    <Vbl label="Utbredningshastighet"><em>v</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label="Frekvens"><em>f</em></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label="Våglängd"><em>λ</em></Vbl>
+                </div>
+                <span className="text-sm ml-3" style={{ color: 'var(--lab-ink-soft)', maxWidth: 360 }}>
+                    En stående våg uppstår bara när ekot från änden kommer tillbaka i takt med vågmaskinen.
+                    Kör i ultrarapid och följ topparna.
+                </span>
+            </div>
+        );
+
+        // ── Reglage ─────────────────────────────────────────────────────
+        const Slider = ({ label, value, min, max, step, onChange, valueNode, disabled }) => (
+            <div className="flex items-center gap-2 mb-2">
+                <span className="text-xs flex-shrink-0" style={{ minWidth: 92, color: 'var(--lab-ink-soft)' }}
+                      dangerouslySetInnerHTML={{ __html: label }} />
+                <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
+                       onChange={(e) => onChange(parseFloat(e.target.value))}
+                       className="flex-1 cursor-pointer" />
+                <span style={{ minWidth: 64, textAlign: 'right' }}>{valueNode}</span>
+            </div>
+        );
+        const StSlider = ({ label, value, min, max, step, onChange, valueNode, disabled }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    {valueNode}
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+
+        // Färdiga försök (l = 2,0 m och v = 4,0 m/s ger grundtonen 1,00 Hz)
+        const PRESETS = [
+            { id: 'grundton', namn: 'Grundtonen i ultrarapid', lage: 'sinus', slut: 'fast', f: 1.0, fart: 0.25,
+              text: 'En tur och retur tar 1,00 s, lika lång tid som en periodtid. Följ topp 1: när den kommer tillbaka skickar vågmaskinen ut topp 2 på samma ställe, och de lägger sig ovanpå varandra.' },
+            { id: 'pulserTakt', namn: 'Pulser i takt', lage: 'pulser', slut: 'fast', f: 1.0, fart: 0.25,
+              text: 'Vågmaskinen ger snöret en knuff varje gång den förra pulsen har kommit tillbaka. Som att knuffa en gunga i rätt ögonblick: pulserna växer för varje varv.' },
+            { id: 'pulserOtakt', namn: 'Pulser ur takt', lage: 'pulser', slut: 'fast', f: 1.3, fart: 0.25,
+              text: 'Samma knuffar, men lite för tätt. Ekot kommer tillbaka efter att nästa puls redan har gått, så pulserna hamnar på olika ställen och växer aldrig.' },
+            { id: 'tvaBukar', namn: 'Två bukar', lage: 'sinus', slut: 'fast', f: 2.0, fart: 0.25,
+              text: 'Dubbla frekvensen: nu hinner vågmaskinen skicka ut två toppar under en tur och retur. Ekot kommer i takt med topp nummer tre, och snöret delar sig i två bukar.' },
+            { id: 'treBukar', namn: 'Tre bukar', lage: 'sinus', slut: 'fast', f: 3.0, fart: 1,
+              text: 'Tre gånger grundtonens frekvens ger tre bukar. Våglängden blir en tredjedel av 2l, så tre halva våglängder ryms precis på snöret.' },
+            { id: 'mellan', namn: 'Mellan två resonanser', lage: 'sinus', slut: 'fast', f: 1.5, fart: 0.25,
+              text: 'Tur och retur tar 1,5 periodtider. Ekot kommer tillbaka som en dal precis när vågmaskinen gör en topp, och de tar nästan ut varandra. Snöret rör sig knappt.' },
+            { id: 'enPuls', namn: 'En puls studsar', lage: 'puls', slut: 'fast', f: 1.0, fart: 0.25, skicka: true,
+              text: 'Ett enda vågberg går mot klämman och kommer tillbaka som en vågdal. Vågmaskinen står still och fungerar som en fast ände, så pulsen vänds igen och studsar fram och tillbaka.' },
+            { id: 'losAnde', namn: 'Grundton med lös ände', lage: 'sinus', slut: 'los', f: 0.5, fart: 0.25,
+              text: 'Med lös ände vänds ekot bara vid vågmaskinen. Då behövs en halv periodtid extra, och i grundtonen ryms bara en fjärdedels våglängd på snöret: halva frekvensen jämfört med fast ände.' },
+        ];
+
+        // Testa dig själv
+        const QA_FS = [0.9, 1.6, 2.5, 3.6];          // ger v = 3, 4, 5, 6 m/s
+        const QA_L = [1.2, 1.5, 1.6, 2.0];
+        const QB_FS = [0.9, 1.225, 2.025, 2.5, 3.6]; // ger v = 3,0  3,5  4,5  5,0  6,0 m/s
+        const slumpa = (a) => a[Math.floor(Math.random() * a.length)];
+
+        // ── Huvudapp ────────────────────────────────────────────────────
+        const App = () => {
+            const [lage, setLage] = useState('sinus');       // sinus | pulser | puls
+            const [slut, setSlut] = useState('fast');        // fast | los
+            const [f, setF] = useState(1.0);
+            const [A, setA] = useState(0.006);
+            const [Fs, setFs] = useState(1.6);
+            const [l, setL] = useState(2.0);
+            const [damp, setDamp] = useState('mattlig');
+            const [running, setRunning] = useState(true);
+            const [fart, setFart] = useState(0.25);
+            const [show, setShow] = useState({ toppar: true, env: true, jamvikt: true });
+            const [visaVarv, setVisaVarv] = useState(true);
+            const [preset, setPreset] = useState('grundton');
+            const [togglesOpen, setTogglesOpen] = useState(true);
+            const [isFullscreen, setIsFullscreen] = useState(false);
+            const [quiz, setQuiz] = useState(null);
+            const [poang, setPoang] = useState({ ratt: 0, antal: 0 });
+            const [svarTxt, setSvarTxt] = useState('');
+
+            const v = vAv(Fs);
+            const R = DAMP[damp];
+            const gamma = -Math.log(R) / (2 * l);
+            const lambda = v / f;
+            const tRT = 2 * l / v;
+            const hemlig = quiz && quiz.typ === 'B';
+
+            const simRef = useRef(nySim());
+            const svgRef = useRef(null);
+            const sceneWrapRef = useRef(null);
+            const refs = {
+                rep: useRef(null), repLjus: useRef(null), arm: useRef(null), ring: useRef(null),
+                env: useRef(null), noder: useRef(null), toppar: useRef(null),
+                hand: useRef(null), handRect: useRef(null), handT1: useRef(null), handT2: useRef(null),
+                pling: useRef(null), losRing: useRef(null),
+                varv: [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)],
+                spok: [useRef(null), useRef(null), useRef(null), useRef(null), useRef(null)],
+                varvStatus: useRef(null),
+                amp: useRef(null), ampAxlar: useRef(null),
+            };
+
+            const pRef = useRef({});
+            pRef.current = { lage, slut, f, A, v, l, gamma, R, running, fart, show };
+            const stegaRef = useRef(0);
+            const ampKey = useRef('');
+
+            // ── Animationsloopen skriver direkt i SVG:erna ──────────────
+            useEffect(() => {
+                let raf, last = performance.now();
+                const loop = (now) => {
+                    const p = pRef.current;
+                    const s = simRef.current;
+                    const dtr = Math.min(0.05, (now - last) / 1000);
+                    last = now;
+                    let simTid = p.running ? dtr * p.fart : 0;
+                    if (stegaRef.current > 0) { simTid += stegaRef.current; stegaRef.current = 0; }
+                    if (simTid > 0) stegaVagmaskin(s, p, simTid);
+                    rita(s, p, now, simTid > 0);
+                    raf = requestAnimationFrame(loop);
+                };
+                raf = requestAnimationFrame(loop);
+                return () => cancelAnimationFrame(raf);
+            }, []);
+
+            function rita(s, p, now, framat) {
+                const G = antalDelvagor(s, p);
+                const ys = s.ys;
+                for (let i = 0; i <= NP; i++) {
+                    const x = p.l * i / NP;
+                    const y = i === 0 ? H(s, s.t) : utslag(s, p, x, G);
+                    ys[i] = y;
+                }
+                // Snöret
+                let pts = '';
+                for (let i = 0; i <= NP; i++) {
+                    const yy = Math.max(-YCLIP, Math.min(YCLIP, ys[i]));
+                    pts += X(p.l * i / NP).toFixed(1) + ',' + Y(yy).toFixed(1) + ' ';
+                }
+                if (refs.rep.current) refs.rep.current.setAttribute('points', pts);
+                if (refs.repLjus.current) refs.repLjus.current.setAttribute('points', pts);
+                if (refs.arm.current) refs.arm.current.setAttribute('transform', `translate(0 ${(Y(ys[0]) - Y0).toFixed(1)})`);
+                if (refs.losRing.current) refs.losRing.current.setAttribute('transform', `translate(0 ${(Y(Math.max(-YCLIP, Math.min(YCLIP, ys[NP]))) - Y0).toFixed(1)})`);
+
+                // Ytterlägen: största utslaget i varje punkt under den senaste periodtiden
+                const Tw = p.lage === 'puls' ? 2 * p.l / p.v : 1 / p.f;
+                if (framat) {
+                    if (s.t - s.envStart > Tw) { s.envFg.set(s.env); s.env.fill(0); s.envStart = s.t; }
+                    for (let i = 0; i <= NP; i++) { const a = Math.abs(ys[i]); if (a > s.env[i]) s.env[i] = a; }
+                }
+                const envEl = refs.env.current, nodEl = refs.noder.current;
+                if (envEl) {
+                    if (p.show.env) {
+                        let upp = '', ned = '', emax = 0;
+                        const e = new Float32Array(NP + 1);
+                        for (let i = 0; i <= NP; i++) { e[i] = Math.min(YCLIP, Math.max(s.env[i], s.envFg[i])); if (e[i] > emax) emax = e[i]; }
+                        for (let i = 0; i <= NP; i++) upp += (i ? 'L' : 'M') + X(p.l * i / NP).toFixed(1) + ' ' + Y(e[i]).toFixed(1) + ' ';
+                        for (let i = NP; i >= 0; i--) ned += 'L' + X(p.l * i / NP).toFixed(1) + ' ' + Y(-e[i]).toFixed(1) + ' ';
+                        envEl.setAttribute('d', upp + ned + 'Z');
+                        envEl.style.display = '';
+                        // Noder och bukar, bara när en tydlig stående våg har byggts upp
+                        let html = '';
+                        if (nodEl && emax > 5 * p.A && p.lage === 'sinus') {
+                            // Noder: tydliga minimipunkter. Bukar: största utslaget mellan två noder.
+                            const noder = [];
+                            for (let i = 0; i <= NP; i++) {
+                                const vv = e[i];
+                                const vl = i > 0 ? e[i - 1] : Infinity, vh = i < NP ? e[i + 1] : Infinity;
+                                if (vv <= vl && vv <= vh && vv < 0.22 * emax) {
+                                    if (!noder.length || i - noder[noder.length - 1] > 6) noder.push(i);
+                                }
+                            }
+                            const grans = [0, ...noder, NP];
+                            const bukar = [];
+                            for (let k = 0; k < grans.length - 1; k++) {
+                                const a0 = grans[k], b0 = grans[k + 1];
+                                if (b0 - a0 < 8) continue;
+                                let im = a0;
+                                for (let i = a0; i <= b0; i++) if (e[i] > e[im]) im = i;
+                                if (e[im] > 0.6 * emax) bukar.push(im);
+                            }
+                            noder.forEach((i) => {
+                                const xx = X(p.l * i / NP);
+                                const anc = i === 0 ? 'start' : i === NP ? 'end' : 'middle';
+                                const xt = i === 0 ? xx + 4 : i === NP ? xx - 8 : xx;
+                                html += `<circle cx="${xx.toFixed(1)}" cy="${Y0}" r="5" fill="${COL.ink}"/>`;
+                                html += `<text x="${xt.toFixed(1)}" y="${Y0 + 27}" text-anchor="${anc}" font-size="17" font-weight="600" fill="${COL.ink}">${tr('nod')}</text>`;
+                            });
+                            bukar.forEach((i) => {
+                                const xx = X(p.l * i / NP);
+                                const anc = i >= NP - 2 ? 'end' : 'middle';
+                                html += `<text x="${(i >= NP - 2 ? xx - 8 : xx).toFixed(1)}" y="${(Y(e[i]) - 10).toFixed(1)}" text-anchor="${anc}" font-size="17" font-weight="600" fill="${COL.env}">${tr('buk')}</text>`;
+                            });
+                        }
+                        if (nodEl && nodEl.innerHTML !== html) nodEl.innerHTML = html;
+                    } else {
+                        envEl.style.display = 'none';
+                        if (nodEl && nodEl.innerHTML) nodEl.innerHTML = '';
+                    }
+                }
+
+                // Följ topparna
+                const maxS = p.lage === 'puls' ? 6 * 2 * p.l : 2 * p.l + 0.18 * p.l;
+                for (let k = s.utsand.length - 1; k >= 0; k--) {
+                    const e = s.utsand[k];
+                    const sS = p.v * (s.t - e.te);
+                    if (!e.ankom) e.ankom = 0;
+                    // Ekot är tillbaka vid vågmaskinen
+                    const varvKlara = Math.floor(sS / (2 * p.l));
+                    if (sS >= 0 && varvKlara > e.ankom) {
+                        e.ankom = varvKlara;
+                        if (p.lage === 'puls') {
+                            s.handelse = { typ: 'info', tReal: now,
+                                rad1: tr('Pulsen är tillbaka efter {t} s (tur och retur).', { t: fmt(2 * p.l / p.v, 2) }),
+                                rad2: p.slut === 'fast'
+                                    ? tr('Vänd två gånger: ett vågberg igen. Den studsar vidare.')
+                                    : tr('Vänd en gång: nu en vågdal. Den studsar vidare.') };
+                        } else if (varvKlara === 1 && (p.slut === 'fast' || p.lage === 'sinus')) {
+                            const d = taktFel(p);
+                            const ok = Math.abs(d) < TAKT_TOL;
+                            const proc = Math.round(Math.abs(d) * 100);
+                            const ord = p.lage === 'pulser' ? tr('puls') : tr('topp');
+                            s.handelse = ok ? { typ: 'ok', tReal: now,
+                                rad1: tr('I takt! Ekot kommer tillbaka precis när nästa {o} skickas ut.', { o: ord }),
+                                rad2: p.slut === 'fast' ? tr('De lägger sig ovanpå varandra, och vågen växer.')
+                                                        : tr('Ekot är en dal och möter vågmaskinens dal. Vågen växer.') }
+                                : { typ: 'nej', tReal: now,
+                                rad1: Math.abs(d) > 0.45 ? tr('Ur takt: ekot kommer en halv periodtid fel.')
+                                    : tr('Ur takt: ekot kommer {p} % av en periodtid {n}.', { p: proc, n: d > 0 ? tr('för sent') : tr('för tidigt') }),
+                                rad2: Math.abs(d) > 0.35 ? tr('Det tar delvis ut den nya vågen. Vågen kan inte växa.')
+                                                          : tr('Det förstärker den nya vågen bara delvis.') };
+                            s.ring = { tReal: now, ok };
+                        }
+                    }
+                    if (sS > maxS || (k < s.utsand.length - 60)) s.utsand.splice(k, 1);
+                }
+                const tg = refs.toppar.current;
+                if (tg) {
+                    let html = '';
+                    if (p.show.toppar) {
+                        for (const e of s.utsand) {
+                            const tl = toppLage(e, s, p);
+                            if (!tl || tl.s > maxS) continue;
+                            let x = tl.x;
+                            // efter sista varvet: vänd vid vågmaskinen och smält ihop med den nya toppen
+                            if (p.lage !== 'puls' && tl.k >= 1) x = tl.s - 2 * p.l;
+                            const xx = X(Math.max(0, Math.min(p.l, x)));
+                            const berg = tl.tecken > 0;
+                            const yT = berg ? YUPP : YNED;
+                            const fade = p.lage !== 'puls' && tl.k >= 1 ? Math.max(0, 1 - (tl.s - 2 * p.l) / (0.18 * p.l)) : 1;
+                            const op = Math.max(0.3, Math.exp(-p.gamma * tl.s)) * fade;
+                            const col = p.lage === 'puls' ? TOPPFARG[0] : TOPPFARG[e.id % TOPPFARG.length];
+                            const yStr = Y(Math.max(-YCLIP, Math.min(YCLIP, ys[Math.round(Math.max(0, Math.min(p.l, x)) / p.l * NP)])));
+                            const spets = berg ? yT + 15 : yT - 15;
+                            html += `<g opacity="${op.toFixed(2)}">`;
+                            html += `<line x1="${xx.toFixed(1)}" y1="${spets.toFixed(1)}" x2="${xx.toFixed(1)}" y2="${yStr.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 4"/>`;
+                            html += berg
+                                ? `<polygon points="${(xx - 7).toFixed(1)},${yT + 9} ${(xx + 7).toFixed(1)},${yT + 9} ${xx.toFixed(1)},${yT + 20}" fill="${col}"/>`
+                                : `<polygon points="${(xx - 7).toFixed(1)},${yT - 9} ${(xx + 7).toFixed(1)},${yT - 9} ${xx.toFixed(1)},${yT - 20}" fill="${col}"/>`;
+                            html += `<circle cx="${xx.toFixed(1)}" cy="${yT}" r="14" fill="${col}"/>`;
+                            html += `<text x="${xx.toFixed(1)}" y="${yT + 5.5}" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">${(e.id % 99) + 1}</text>`;
+                            const pil = tl.riktning > 0 || (p.lage !== 'puls' && tl.k >= 1)
+                                ? `<polygon points="${(xx + 18).toFixed(1)},${yT - 6} ${(xx + 28).toFixed(1)},${yT} ${(xx + 18).toFixed(1)},${yT + 6}" fill="${col}"/>`
+                                : `<polygon points="${(xx - 18).toFixed(1)},${yT - 6} ${(xx - 28).toFixed(1)},${yT} ${(xx - 18).toFixed(1)},${yT + 6}" fill="${col}"/>`;
+                            html += pil + '</g>';
+                        }
+                    }
+                    if (tg.innerHTML !== html) tg.innerHTML = html;
+                }
+                // Ringen vid vågmaskinen när ekot kommer tillbaka
+                const rg = refs.pling.current;
+                if (rg) {
+                    const r = s.ring;
+                    const age = r ? (now - r.tReal) / 1000 : 99;
+                    if (r && age < 1.1 && p.show.toppar) {
+                        rg.setAttribute('r', (14 + age * 36).toFixed(1));
+                        rg.setAttribute('stroke', r.ok ? COL.ok : COL.nej);
+                        rg.setAttribute('opacity', (1 - age / 1.1).toFixed(2));
+                        rg.style.display = '';
+                    } else rg.style.display = 'none';
+                }
+                // Meddelandet om ekot
+                const hg = refs.hand.current;
+                if (hg) {
+                    const h = s.handelse;
+                    const age = h ? (now - h.tReal) / 1000 : 99;
+                    const varaktighet = 4.5;
+                    if (h && age < varaktighet && p.show.toppar) {
+                        hg.style.display = '';
+                        hg.setAttribute('opacity', Math.min(1, (varaktighet - age) / 0.6).toFixed(2));
+                        if (refs.handT1.current.textContent !== h.rad1) refs.handT1.current.textContent = h.rad1;
+                        if (refs.handT2.current.textContent !== h.rad2) refs.handT2.current.textContent = h.rad2;
+                        const b = Math.max(h.rad1.length * 8.7, h.rad2.length * 7.6) + 28;
+                        const rc = refs.handRect.current;
+                        rc.setAttribute('width', Math.min(560, b).toFixed(0));
+                        const fill = h.typ === 'ok' ? '#e4f0e2' : h.typ === 'nej' ? '#f6e8da' : '#e8edf5';
+                        const kant = h.typ === 'ok' ? COL.ok : h.typ === 'nej' ? COL.nej : COL.hoger;
+                        rc.setAttribute('fill', fill); rc.setAttribute('stroke', kant);
+                        refs.handT1.current.setAttribute('fill', h.typ === 'ok' ? '#1f5a28' : h.typ === 'nej' ? '#6e3a0e' : '#1d3f7a');
+                    } else hg.style.display = 'none';
+                }
+
+                // Varv för varv: de fem första delvågorna var för sig
+                const hojd = p.lage === 'sinus' ? p.A : 2 * p.A;
+                const skala = 21 / Math.max(1e-4, hojd);
+                for (let g = 0; g < 5; g++) {
+                    const el = refs.varv[g].current;
+                    if (!el) continue;
+                    const cy = RH / 2 + 4 + g * RH;
+                    let ps = '';
+                    for (let i = 0; i <= NP; i += 2) {
+                        const x = p.l * i / NP;
+                        const y = delvag(s, p, g, x);
+                        ps += RX(x).toFixed(1) + ',' + (cy - Math.max(-27, Math.min(27, y * skala))).toFixed(1) + ' ';
+                    }
+                    el.setAttribute('points', ps);
+                    const sp = refs.spok[g].current;
+                    if (sp) {
+                        if (g >= 2) {
+                            const jamfor = g % 2 === 0 ? 0 : 1;
+                            let ps2 = '';
+                            for (let i = 0; i <= NP; i += 2) {
+                                const x = p.l * i / NP;
+                                const y = delvag(s, p, jamfor, x) * Math.exp(-p.gamma * (g - jamfor) * p.l);
+                                ps2 += RX(x).toFixed(1) + ',' + (cy - Math.max(-27, Math.min(27, y * skala))).toFixed(1) + ' ';
+                            }
+                            sp.setAttribute('points', ps2);
+                        }
+                    }
+                }
+
+                // Snörets största utslag under den senaste periodtiden (ytterläget).
+                // Spara var 0,05:e sekund.
+                if (framat && s.t >= s.ampNasta) {
+                    let em = 0;
+                    for (let i = 1; i <= NP; i++) { const a = Math.max(s.env[i], s.envFg[i]); if (a > em) em = a; }
+                    s.ampHist.push([s.t, em]);
+                    s.ampNasta = s.t + 0.05;
+                    while (s.ampHist.length && s.t - s.ampHist[0][0] > 21) s.ampHist.shift();
+                }
+                ritaAmp(s, p);
+            }
+
+            // Diagrammet "Växer svängningen?"
+            const AX0 = 44, AX1 = 360, AY0 = 180, AY1 = 36;
+            function ritaAmp(s, p) {
+                const el = refs.amp.current;
+                if (!el) return;
+                const tSlut = Math.max(20, s.t), tBorj = tSlut - 20;
+                let hogst = 0;
+                for (const [, a] of s.ampHist) if (a > hogst) hogst = a;
+                const steg = [0.01, 0.02, 0.05, 0.10, 0.15, 0.20];
+                let yMax = steg.find((v) => v >= hogst * 1.08) || 0.2;
+                const tx = (t) => AX0 + (t - tBorj) / 20 * (AX1 - AX0);
+                const ty = (a) => AY0 - Math.min(1, a / yMax) * (AY0 - AY1);
+                let ps = '';
+                for (const [t, a] of s.ampHist) ps += tx(t).toFixed(1) + ',' + ty(a).toFixed(1) + ' ';
+                el.setAttribute('points', ps);
+                const key = yMax + ':' + Math.floor(tBorj / 5);
+                if (key !== ampKey.current && refs.ampAxlar.current) {
+                    ampKey.current = key;
+                    let html = '';
+                    const ycm = yMax * 100;
+                    const ystep = ycm <= 2 ? 0.5 : ycm <= 5 ? 1 : 5;
+                    for (let c = 0; c <= ycm + 1e-9; c += ystep) {
+                        const yy = ty(c / 100);
+                        html += `<line x1="${AX0}" y1="${yy.toFixed(1)}" x2="${AX1}" y2="${yy.toFixed(1)}" stroke="#9fb9d6" stroke-width="0.7" opacity="${c === 0 ? 0 : 0.6}"/>`;
+                        html += `<text x="${AX0 - 6}" y="${(yy + 4.5).toFixed(1)}" text-anchor="end" font-size="13" fill="#3a4151">${fmt(c, ystep < 1 ? 1 : 0)}</text>`;
+                    }
+                    for (let t = Math.ceil(tBorj / 5) * 5; t <= tSlut + 1e-9; t += 5) {
+                        const xx = tx(t);
+                        html += `<line x1="${xx.toFixed(1)}" y1="${AY0}" x2="${xx.toFixed(1)}" y2="${AY0 + 5}" stroke="#3a4151" stroke-width="1"/>`;
+                        html += `<text x="${xx.toFixed(1)}" y="${AY0 + 19}" text-anchor="middle" font-size="13" fill="#3a4151">${fmt(t, 0)}</text>`;
+                    }
+                    refs.ampAxlar.current.innerHTML = html;
+                }
+            }
+
+            // ── Fullskärm ───────────────────────────────────────────────
+            useEffect(() => {
+                const handler = () => {
+                    const fs = document.fullscreenElement === sceneWrapRef.current ||
+                        document.webkitFullscreenElement === sceneWrapRef.current;
+                    setIsFullscreen(fs);
+                };
+                document.addEventListener('fullscreenchange', handler);
+                document.addEventListener('webkitfullscreenchange', handler);
+                return () => {
+                    document.removeEventListener('fullscreenchange', handler);
+                    document.removeEventListener('webkitfullscreenchange', handler);
+                };
+            }, []);
+            const toggleFullscreen = () => {
+                const el = sceneWrapRef.current;
+                if (!el) return;
+                if (document.fullscreenElement || document.webkitFullscreenElement)
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+
+            // ── Kommandon ───────────────────────────────────────────────
+            const direkt = (o) => { pRef.current = { ...pRef.current, ...o }; };
+            const nollstall = (lageNy) => {
+                simRef.current = nySim();
+                if ((lageNy || pRef.current.lage) === 'pulser') simRef.current.fas = -1e-9;
+            };
+            const skickaPuls = () => {
+                const s = simRef.current;
+                if (lage !== 'puls') { setLage('puls'); direkt({ lage: 'puls' }); setPreset(null); }
+                s.pulsStart = s.t;
+                s.tau = 0.14;
+                s.utsand.push({ te: s.t + 0.07, id: s.nesta++, typ: 'puls' });
+                setRunning(true);
+            };
+            const valjLage = (lg) => {
+                setPreset(null); setLage(lg); direkt({ lage: lg });
+                const s = simRef.current;
+                if (lg === 'pulser') { s.fas = -1e-9; s.pulsStart = null; }
+                if (lg === 'sinus') s.fas = 0;
+                if (lg === 'puls') s.pulsStart = null;
+                s.utsand = [];
+            };
+            const valjSlut = (sl) => { setPreset(null); setSlut(sl); direkt({ slut: sl }); nollstall(); };
+            const andraFs = (x) => { setPreset(null); setFs(x); direkt({ v: vAv(x) }); nollstall(); };
+            const andraL = (x) => {
+                const ny = Math.round(x * 20) / 20;
+                if (Math.abs(ny - pRef.current.l) < 1e-9) return;
+                setPreset(null); setL(ny);
+                direkt({ l: ny, gamma: -Math.log(DAMP[damp]) / (2 * ny) });
+                nollstall();
+            };
+            const andraDamp = (d) => { setPreset(null); setDamp(d); direkt({ gamma: -Math.log(DAMP[d]) / (2 * l), R: DAMP[d] }); };
+            const andraF = (x) => {
+                const ny = Math.max(0.2, Math.min(6, Math.round(x * 100) / 100));
+                setPreset(null); setF(ny); direkt({ f: ny });
+            };
+            const valjPreset = (pr) => {
+                setQuiz(null);
+                setPreset(pr.id);
+                setLage(pr.lage); setSlut(pr.slut); setF(pr.f); setFs(1.6); setL(2.0); setDamp('mattlig'); setA(0.006);
+                setFart(pr.fart);
+                setShow((sh) => ({ ...sh, toppar: true }));
+                direkt({ lage: pr.lage, slut: pr.slut, f: pr.f, v: vAv(1.6), l: 2.0,
+                         gamma: -Math.log(DAMP.mattlig) / 4, R: DAMP.mattlig, A: 0.006, fart: pr.fart });
+                nollstall(pr.lage);
+                setRunning(true);
+                if (pr.skicka) {
+                    const s = simRef.current;
+                    s.pulsStart = 0.05; s.tau = 0.14;
+                    s.utsand.push({ te: 0.05 + 0.07, id: s.nesta++, typ: 'puls' });
+                }
+            };
+            const tShow = (k) => setShow((sh) => ({ ...sh, [k]: !sh[k] }));
+            const stega = () => {
+                setRunning(false);
+                stegaRef.current = lage === 'puls' ? 0.025 : Math.min(0.05, 1 / (f * 16));
+            };
+
+            // ── Dra stativet: ändra snörets längd ───────────────────────
+            const svgPunkt = (e) => {
+                const svg = svgRef.current;
+                const pt = svg.createSVGPoint();
+                pt.x = e.clientX; pt.y = e.clientY;
+                return pt.matrixTransform(svg.getScreenCTM().inverse());
+            };
+            const draStativ = (e) => {
+                if (quiz) return;
+                e.preventDefault(); e.stopPropagation();
+                const move = (ev) => {
+                    const pt = svgPunkt(ev);
+                    andraL(Math.max(LMIN, Math.min(LMAX, (pt.x - X0) / SCX)));
+                };
+                const up = () => {
+                    window.removeEventListener('pointermove', move);
+                    window.removeEventListener('pointerup', up);
+                    window.removeEventListener('pointercancel', up);
+                };
+                window.addEventListener('pointermove', move);
+                window.addEventListener('pointerup', up);
+                window.addEventListener('pointercancel', up);
+            };
+
+            // ── Testa dig själv ─────────────────────────────────────────
+            const satt = (o) => {
+                setPreset(null);
+                setLage('sinus'); setSlut('fast'); setDamp(o.damp || 'mattlig'); setA(0.006);
+                setFs(o.Fs); setL(o.l); setF(o.f); setFart(1);
+                direkt({ lage: 'sinus', slut: 'fast', v: vAv(o.Fs), l: o.l, f: o.f, A: 0.006, fart: 1,
+                         gamma: -Math.log(DAMP[o.damp || 'mattlig']) / (2 * o.l) });
+                nollstall('sinus');
+                setRunning(true);
+            };
+            const startaA = () => {
+                let Fq, lq, n, fn;
+                do {
+                    Fq = slumpa(QA_FS); lq = slumpa(QA_L); n = 1 + Math.floor(Math.random() * 4);
+                    fn = n * vAv(Fq) / (2 * lq);
+                } while (fn > 6 || fn < 0.5);
+                satt({ Fs: Fq, l: lq, f: 0.4 });
+                setSvarTxt('');
+                setQuiz({ typ: 'A', v: vAv(Fq), l: lq, n, fn, klar: false });
+            };
+            const svaraA = () => {
+                const x = parseFloat(svarTxt.replace(',', '.').replace(/\s/g, ''));
+                if (!isFinite(x) || x <= 0) return;
+                const ratt = Math.abs(x - quiz.fn) / quiz.fn <= 0.02;
+                setPoang((pp) => ({ ratt: pp.ratt + (ratt ? 1 : 0), antal: pp.antal + 1 }));
+                const fx = Math.max(0.2, Math.min(6, x));
+                setF(fx); direkt({ f: fx });
+                setQuiz({ ...quiz, klar: true, ratt, svar: x });
+            };
+            const startaB = () => {
+                const Fq = slumpa(QB_FS), lq = slumpa([1.5, 1.8, 2.0]);
+                satt({ Fs: Fq, l: lq, f: 0.4 });
+                setSvarTxt('');
+                setQuiz({ typ: 'B', v: vAv(Fq), l: lq, klar: false });
+            };
+            const svaraB = () => {
+                const x = parseFloat(svarTxt.replace(',', '.').replace(/\s/g, ''));
+                if (!isFinite(x) || x <= 0) return;
+                const ratt = Math.abs(x - quiz.v) / quiz.v <= 0.04;
+                setPoang((pp) => ({ ratt: pp.ratt + (ratt ? 1 : 0), antal: pp.antal + 1 }));
+                setQuiz({ ...quiz, klar: true, ratt, svar: x });
+            };
+
+            // ── Resonanskurvan (beräknas när snöret ändras) ─────────────
+            const kurva = useMemo(() => {
+                const p = { l, v, gamma, slut };
+                const fl = [];
+                for (let x = 0.2; x <= 6.0001; x += 0.01) fl.push(x);
+                const fn = [];
+                for (let n = 1; n <= 12; n++) {
+                    const fr = slut === 'fast' ? n * v / (2 * l) : (2 * n - 1) * v / (4 * l);
+                    if (fr > 6) break;
+                    fn.push({ n, f: fr });
+                    for (let d = -0.08; d <= 0.0801; d += 0.002) { const x = fr + d; if (x >= 0.2 && x <= 6) fl.push(x); }
+                }
+                fl.sort((a, b) => a - b);
+                const xs = [];
+                for (let i = 0; i <= 40; i++) xs.push(l * i / 40);
+                const amp = (ff) => { let m = 0; for (const x of xs) { const a = stationar(p, ff, x); if (a > m) m = a; } return m; };
+                const pts = fl.map((ff) => [ff, amp(ff)]);
+                const peaks = fn.map((o) => ({ ...o, a: amp(o.f) }));
+                const top = Math.max(...pts.map((q) => q[1]));
+                return { pts, peaks, top, amp };
+            }, [l, v, gamma, slut]);
+
+            // ── Gemensamma reglage ──────────────────────────────────────
+            const lageKnappar = (
+                <div className="seg">
+                    {[['sinus', 'Vågmaskin'], ['pulser', 'Pulser i takt'], ['puls', 'En puls']].map(([k, n]) => (
+                        <button key={k} className={'btn-toggle' + (lage === k ? ' active' : '')} onClick={() => valjLage(k)}
+                                disabled={!!quiz}>{n}</button>
+                    ))}
+                </div>
+            );
+            const slutKnappar = (
+                <div className="seg">
+                    {[['fast', 'Fast ände'], ['los', 'Lös ände']].map(([k, n]) => (
+                        <button key={k} className={'btn-toggle' + (slut === k ? ' active' : '')} onClick={() => valjSlut(k)}
+                                disabled={!!quiz}>{n}</button>
+                    ))}
+                </div>
+            );
+            const fartKnappar = (
+                <div className="seg">
+                    {FARTER.map(([k, n]) => (
+                        <button key={k} className={'btn-toggle' + (fart === k ? ' active' : '')}
+                                onClick={() => { setFart(k); direkt({ fart: k }); }}>{n}</button>
+                    ))}
+                </div>
+            );
+            const fReglage = (St) => lage !== 'puls' && (
+                <St label={lage === 'pulser' ? 'Pulser per sekund (<em>f</em>)' : 'Frekvens (<em>f</em>)'} value={f} min={0.2} max={6} step={0.01}
+                    onChange={andraF}
+                    valueNode={<span className="num-unit">{fmt(f, 2)} Hz</span>} />
+            );
+            const ampReglage = (St) => (
+                <St label="Vågmaskinens amplitud" value={A * 100} min={0.3} max={0.7} step={0.05}
+                    onChange={(x) => { setPreset(null); setA(x / 100); direkt({ A: x / 100 }); }} disabled={!!quiz}
+                    valueNode={<span className="num-unit">{fmt(A * 100, 2)} cm</span>} />
+            );
+            const snoreReglage = (St) => (
+                <React.Fragment>
+                    <St label="Spännkraft (<em>F</em><sub>S</sub>)" value={hemlig ? 3.4 : Fs} min={FSMIN} max={FSMAX} step={0.1}
+                        onChange={andraFs} disabled={!!quiz}
+                        valueNode={<span className="num-unit">{hemlig ? '?' : fmt(Fs, 1)} N</span>} />
+                    <St label="Snörets längd (<em>l</em>)" value={l} min={LMIN} max={LMAX} step={0.05}
+                        onChange={andraL} disabled={!!quiz}
+                        valueNode={<span className="num-unit">{fmt(l, 2)} m</span>} />
+                </React.Fragment>
+            );
+            const dampKnappar = (
+                <div className="seg">
+                    {['svag', 'mattlig', 'stark'].map((d) => (
+                        <button key={d} className={'btn-toggle' + (damp === d ? ' active' : '')} onClick={() => andraDamp(d)}
+                                disabled={!!quiz}>{DAMP_NAMN[d]}</button>
+                    ))}
+                </div>
+            );
+            const primar = running ? 'Pausa' : 'Spela';
+
+            const sceneToggles = () => {
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                            aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" />
+                            <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" />
+                            <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop inställningarna" title="Fäll ihop" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                            <path d="M6 12h12" />
+                        </svg>
+                    </button>
+                    <div className="st-title">Visa</div>
+                    <label><input type="checkbox" checked={show.toppar} onChange={() => tShow('toppar')} />
+                        <span className="st-swatch" style={{ background: TOPPFARG[0] }}></span>
+                        <span>Följ topparna</span></label>
+                    <label><input type="checkbox" checked={show.env} onChange={() => tShow('env')} />
+                        <span className="st-swatch" style={{ background: COL.env }}></span>
+                        <span>Ytterlägen, noder och bukar</span></label>
+                    <label><input type="checkbox" checked={show.jamvikt} onChange={() => tShow('jamvikt')} />
+                        <span className="st-swatch" style={{ background: COL.jamvikt }}></span>
+                        <span>Jämviktsläge</span></label>
+                    {isFullscreen && (
+                        <React.Fragment>
+                            <div className="st-title mt">Vågmaskinen</div>
+                            {lageKnappar}
+                            <div className="st-title mt">Snörets ände</div>
+                            {slutKnappar}
+                            <div className="st-title mt">Reglage</div>
+                            <div className="st-sliders">{fReglage(StSlider)}{ampReglage(StSlider)}{snoreReglage(StSlider)}</div>
+                            <div className="st-title mt">Fart</div>
+                            {fartKnappar}
+                            <div className="st-actions">
+                                {lage === 'puls' && <button className="btn-toggle btn-puls" onClick={skickaPuls}>Skicka puls</button>}
+                                <button className="btn-toggle" onClick={() => setRunning((r) => !r)}>{primar}</button>
+                                <button className="btn-toggle" onClick={stega}>Stega</button>
+                                <button className="btn-toggle" onClick={() => nollstall()}>Börja om</button>
+                            </div>
+                        </React.Fragment>
+                    )}
+                </div>
+                );
+            };
+
+            const fartText = fart === 1 ? '' : tr('Ultrarapid: {f} av verklig fart. ', { f: FARTER.find((q) => q[0] === fart)[1] });
+            const hint = fartText + (lage === 'puls' ? 'Tryck på den röda knappen för att skicka en puls.'
+                : quiz ? 'Snörets längd är låst under uppgiften.' : 'Dra i stativet för att ändra snörets längd.');
+
+            // ── Scenen ──────────────────────────────────────────────────
+            const vbExtra = isFullscreen && togglesOpen && window.innerWidth > 600 ? 300 : 0;
+            const XS = X(l);
+            const Scen = () => (
+                <svg ref={svgRef} viewBox={`0 0 ${VBW + vbExtra} ${VBH}`} xmlns="http://www.w3.org/2000/svg"
+                     fontFamily="Poppins, system-ui, sans-serif" role="img"
+                     aria-label="Ett snöre spänt mellan en vågmaskin och ett stativ på en labbänk.">
+                    <defs>
+                        <pattern id="rutor" width="25" height="25" patternUnits="userSpaceOnUse">
+                            <path d="M25 0H0V25" fill="none" stroke="#9fb9d6" strokeWidth="0.7" opacity="0.45" />
+                        </pattern>
+                        <linearGradient id="papper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={BANK}>
+                            <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
+                        </linearGradient>
+                        <linearGradient id="tra" gradientUnits="userSpaceOnUse" x1="0" y1={BANK} x2="0" y2={VBH}>
+                            <stop offset="0" stopColor="#c99a5e" /><stop offset="1" stopColor="#a97a43" />
+                        </linearGradient>
+                        <linearGradient id="metall" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stopColor="#c9ced6" /><stop offset="0.5" stopColor="#eef1f4" /><stop offset="1" stopColor="#aab1bb" />
+                        </linearGradient>
+                        <linearGradient id="lada" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stopColor="#dfe3e8" /><stop offset="1" stopColor="#c3c9d1" />
+                        </linearGradient>
+                    </defs>
+                    <rect x={-VBW} y={-600} width={3 * VBW} height={BANK + 600} fill="url(#papper)" />
+                    <rect x={-VBW} y={-600} width={3 * VBW} height={BANK + 600} fill="url(#rutor)" />
+
+                    {/* Labbänken */}
+                    <rect x={-VBW} y={BANK} width={3 * VBW} height={VBH - BANK + 600} fill="url(#tra)" />
+                    <rect x={-VBW} y={BANK} width={3 * VBW} height="7" fill="#dcb37a" />
+                    {[508, 518, 530].map((yy, i) => (
+                        <path key={yy} d={`M0 ${yy} C ${200 + i * 60} ${yy - 4}, ${420 - i * 30} ${yy + 5}, 620 ${yy} S ${880 + i * 20} ${yy - 3}, 1000 ${yy + 1}`}
+                              fill="none" stroke="#8f6331" strokeWidth="0.9" opacity="0.45" />
+                    ))}
+
+                    {/* Spåren där topparna följs */}
+                    {show.toppar && (
+                        <g>
+                            <line x1={X0} y1={YUPP} x2={XS} y2={YUPP} stroke="#b9b0a0" strokeWidth="1" strokeDasharray="2 5" />
+                            <line x1={X0} y1={YNED} x2={XS} y2={YNED} stroke="#b9b0a0" strokeWidth="1" strokeDasharray="2 5" />
+                            <text x={X0 + 22} y={YUPP - 20} fontSize="15" fill="#5a6170">{tr('vågberg följs här')}</text>
+                            <text x={X0 + 22} y={YNED + 28} fontSize="15" fill="#5a6170">{tr('vågdal följs här')}</text>
+                        </g>
+                    )}
+
+                    {/* Jämviktsläget */}
+                    {show.jamvikt && <line x1={X0} y1={Y0} x2={XS} y2={Y0} stroke={COL.jamvikt} strokeWidth="1.2" strokeDasharray="7 5" />}
+
+                    {/* Ytterlägena (som en lång exponering) */}
+                    <path ref={refs.env} fill={COL.env} fillOpacity="0.13" stroke={COL.env} strokeOpacity="0.55" strokeWidth="1" strokeDasharray="4 3" />
+
+                    {/* Måttlinje för snörets längd */}
+                    <g>
+                        <line x1={X0} y1={MY - 8} x2={X0} y2={MY + 7} stroke="#5a6170" strokeWidth="1" />
+                        <line x1={XS} y1={MY - 8} x2={XS} y2={MY + 7} stroke="#5a6170" strokeWidth="1" />
+                        <line x1={X0 + 9} y1={MY} x2={XS - 9} y2={MY} stroke="#5a6170" strokeWidth="1.1" />
+                        <polygon points={`${X0 + 1},${MY} ${X0 + 10},${MY - 4} ${X0 + 10},${MY + 4}`} fill="#5a6170" />
+                        <polygon points={`${XS - 1},${MY} ${XS - 10},${MY - 4} ${XS - 10},${MY + 4}`} fill="#5a6170" />
+                        <rect x={(X0 + XS) / 2 - 58} y={MY - 10} width="116" height="20" fill="#ece3d2" />
+                        <text x={(X0 + XS) / 2} y={MY + 5.5} textAnchor="middle" fontSize="16" fill="#2c3440">
+                            <tspan fontStyle="italic">l</tspan> = {fmt(l, 2)} m
+                        </text>
+                    </g>
+
+                    {/* Stativet med snörets ände (dra för att ändra längden) */}
+                    <g className={quiz ? '' : 'drag-x'} onPointerDown={draStativ}>
+                        <title>{quiz ? 'Snörets ände' : 'Dra stativet för att ändra snörets längd'}</title>
+                        <rect x={XS - 34} y={BANK - 8} width="68" height="8" rx="2" fill="#5a6170" />
+                        {slut === 'fast' ? (
+                            <g>
+                                <rect x={XS + 12} y="170" width="7" height={BANK - 178} fill="url(#metall)" stroke="#7d8590" strokeWidth="0.8" />
+                                <rect x={XS + 4} y={Y0 - 13} width="23" height="26" rx="3" fill="#6b7380" stroke="#3f4650" strokeWidth="1" />
+                                <rect x={XS - 6} y={Y0 - 6} width="14" height="12" rx="2" fill="#4a515c" />
+                                <circle cx={XS + 16} cy={Y0 + 20} r="4" fill="#3f4650" />
+                            </g>
+                        ) : (
+                            <g>
+                                <rect x={XS - 3} y="160" width="6" height={BANK - 168} fill="url(#metall)" stroke="#7d8590" strokeWidth="0.8" />
+                                <rect x={XS - 6} y="156" width="12" height="6" rx="2" fill="#5a6170" />
+                            </g>
+                        )}
+                        <rect x={XS - 40} y="150" width="80" height={BANK - 150} fill="transparent" />
+                    </g>
+
+                    {/* Snöret */}
+                    <polyline ref={refs.rep} fill="none" stroke={COL.rep} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+                    <polyline ref={refs.repLjus} fill="none" stroke={COL.repLjus} strokeWidth="1.1" strokeLinejoin="round"
+                              transform="translate(0 -1.2)" opacity="0.8" pointerEvents="none" />
+                    {slut === 'los' && (
+                        <g ref={refs.losRing} pointerEvents="none">
+                            <ellipse cx={XS} cy={Y0} rx="7.5" ry="4" fill="none" stroke="#3a4350" strokeWidth="2.6" />
+                        </g>
+                    )}
+
+                    {/* Noder och bukar */}
+                    <g ref={refs.noder} pointerEvents="none" />
+
+                    {/* Vågmaskinen */}
+                    <g>
+                        <rect x="34" y="214" width="102" height={BANK - 214} rx="8" fill="url(#lada)" stroke="#5a6170" strokeWidth="1.4" />
+                        <rect x="122" y="222" width="10" height="200" rx="5" fill="#2c3440" />
+                        <rect x="44" y="226" width="72" height="48" rx="4" fill="#c9d6b4" stroke="#6b7a5a" strokeWidth="1.2" />
+                        <text x="80" y="246" textAnchor="middle" fontSize="13" fontWeight="600" fill="#1f2a18"
+                              fontFamily="'JetBrains Mono', monospace">
+                            {lage === 'puls' ? tr('PULS') : fmt(f, 2) + ' Hz'}
+                        </text>
+                        <text x="80" y="265" textAnchor="middle" fontSize="10.5" fill="#1f2a18" fontFamily="'JetBrains Mono', monospace">
+                            {lage === 'sinus' ? tr('SINUS') : lage === 'pulser' ? tr('PULSER') : tr('EN PULS')}
+                        </text>
+                        {lage !== 'puls' && (
+                            <g>
+                                <g className="klick" onClick={() => andraF(f - 0.01)} role="button" aria-label="Sänk frekvensen 0,01 Hz">
+                                    <rect x="44" y="282" width="34" height="22" rx="4" fill="#4a515c" />
+                                    <text x="61" y="298" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f3eee4">−</text>
+                                </g>
+                                <g className="klick" onClick={() => andraF(f + 0.01)} role="button" aria-label="Höj frekvensen 0,01 Hz">
+                                    <rect x="82" y="282" width="34" height="22" rx="4" fill="#4a515c" />
+                                    <text x="99" y="298" textAnchor="middle" fontSize="15" fontWeight="700" fill="#f3eee4">+</text>
+                                </g>
+                            </g>
+                        )}
+                        <g className="klick" onClick={skickaPuls} role="button" aria-label="Skicka puls">
+                            <circle cx="78" cy="350" r="19" fill="#8e2a1f" />
+                            <circle cx="78" cy="348" r="16" fill={lage === 'puls' ? '#d64532' : '#b85a4e'} />
+                            <ellipse cx="73" cy="342" rx="6" ry="3.5" fill="#ffffff" opacity="0.25" />
+                        </g>
+                        <text x="78" y="385" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#2c3440" letterSpacing="0.6">{tr('SKICKA PULS')}</text>
+                        <circle cx="56" cy="414" r="5" fill={lage !== 'puls' && running ? '#3fbf4a' : '#7a8288'} stroke="#3f4650" strokeWidth="1" />
+                        <text x="66" y="418" fontSize="9.5" fill="#2c3440">{tr('PÅ')}</text>
+                        <text x="85" y="466" textAnchor="middle" fontSize="9" fontWeight="700" fill="#5a6170" letterSpacing="1.4">{tr('VÅGMASKIN')}</text>
+                    </g>
+                    <g ref={refs.arm} pointerEvents="none">
+                        <rect x="124" y={Y0 - 4} width="27" height="8" rx="2" fill="#7d8590" stroke="#4a515c" strokeWidth="0.8" />
+                        <circle cx={X0} cy={Y0} r="6" fill="#eef1f4" stroke="#3a4350" strokeWidth="2.2" />
+                    </g>
+
+                    {/* Topparna som följs */}
+                    <g ref={refs.toppar} pointerEvents="none" />
+                    <circle ref={refs.pling} cx={X0} cy={YUPP} r="14" fill="none" strokeWidth="3" style={{ display: 'none' }} pointerEvents="none" />
+
+                    {/* Meddelandet när ekot kommer tillbaka */}
+                    <g ref={refs.hand} style={{ display: 'none' }} pointerEvents="none">
+                        <rect ref={refs.handRect} x="80" y="54" width="420" height="58" rx="8" strokeWidth="1.3" />
+                        <text ref={refs.handT1} x="94" y="77" fontSize="16" fontWeight="700"></text>
+                        <text ref={refs.handT2} x="94" y="100" fontSize="14" fill="#2c3440"></text>
+                    </g>
+                </svg>
+            );
+
+            // ── Panelen "Kommer ekot i takt?" ───────────────────────────
+            const T = 1 / f;
+            const kvot = tRT * f;
+            const dTakt = taktFel({ l, v, f, slut });
+            const iTakt = lage !== 'puls' && Math.abs(dTakt) < TAKT_TOL;
+            const nBukar = slut === 'fast' ? Math.round(kvot) : Math.round(kvot - 0.5) + 1;
+            const TaktPanel = () => {
+                const W = 600, x0 = 30, x1 = 580;
+                const tMax = Math.max(tRT * 1.18, 2.2 * T);
+                const tx = (t) => x0 + t / tMax * (x1 - x0);
+                const ticks = [];
+                const pxT = tx(T) - tx(0);
+                for (let k = 0; k * T <= tMax + 1e-9 && k < 40; k++) {
+                    const xx = tx(k * T);
+                    ticks.push(<g key={'t' + k}>
+                        <line x1={xx} y1={46} x2={xx} y2={66} stroke="#c0392b" strokeWidth="2" />
+                        <polygon points={`${xx - 5},${42} ${xx + 5},${42} ${xx},${50}`} fill="#c0392b" />
+                        {pxT > 30 && <text x={xx} y={35} textAnchor="middle" fontSize="14" fill="#8e2a1f">
+                            {k === 0 ? '0' : <React.Fragment>{k > 1 ? k : ''}<tspan fontStyle="italic">T</tspan></React.Fragment>}
+                        </text>}
+                    </g>);
+                    if (slut === 'los' && (k + 0.5) * T <= tMax) {
+                        const xd = tx((k + 0.5) * T);
+                        ticks.push(<g key={'d' + k}>
+                            <line x1={xd} y1={66} x2={xd} y2={84} stroke={COL.vanster} strokeWidth="2" />
+                            <polygon points={`${xd - 5},${88} ${xd + 5},${88} ${xd},${80}`} fill={COL.vanster} />
+                        </g>);
+                    }
+                }
+                const xr = tx(tRT);
+                const kant = iTakt ? COL.ok : COL.nej;
+                return (
+                    <svg className="panel-svg" viewBox={`0 0 ${W} 150`} role="img"
+                         aria-label="Tidslinje som jämför vågmaskinens periodtid med tiden för en tur och retur.">
+                        <line x1={x0} y1={66} x2={x1 + 8} y2={66} stroke="#1f2530" strokeWidth="1.4" />
+                        <polygon points={`${x1 + 14},66 ${x1 + 4},61 ${x1 + 4},71`} fill="#1f2530" />
+                        <text x={x1 + 12} y={57} textAnchor="end" fontSize="16" fontStyle="italic" fill="#1f2530">t</text>
+                        {ticks}
+                        {!hemlig && (
+                            <g>
+                                <line x1={xr} y1={50} x2={xr} y2={118} stroke={kant} strokeWidth="1.6" strokeDasharray="5 4" />
+                                <line x1={x0} y1={112} x2={xr - 9} y2={112} stroke={kant} strokeWidth="3" />
+                                <polygon points={`${xr},112 ${xr - 11},106 ${xr - 11},118`} fill={kant} />
+                                <circle cx={x0} cy={112} r="4" fill={kant} />
+                                <text x={(x0 + xr) / 2} y={136} textAnchor="middle" fontSize="13.5" fill="#1f2530">
+                                    {tr('tur och retur')}: {fmt(tRT, 2)} s
+                                </text>
+                            </g>
+                        )}
+                        {hemlig && <text x={300} y={120} textAnchor="middle" fontSize="15" fill="#5a6170">{tr('Tur och retur är hemlig under uppgiften.')}</text>}
+                    </svg>
+                );
+            };
+
+            // ── Panelen "Resonanskurva" ─────────────────────────────────
+            const KX0 = 44, KX1 = 360, KY0 = 180, KY1 = 40;
+            const kfx = (ff) => KX0 + (ff - 0.2) / 5.8 * (KX1 - KX0);
+            const kyMax = Math.max(0.02, kurva.top * A * 1.16);
+            const kfy = (a) => KY0 - Math.min(1, a / kyMax) * (KY0 - KY1);
+            const kurvKlick = (e) => {
+                if (quiz) return;
+                const svg = e.currentTarget.ownerSVGElement || e.currentTarget;
+                const satt = (ev) => {
+                    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+                    const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+                    const ff = 0.2 + (q.x - KX0) / (KX1 - KX0) * 5.8;
+                    // snäpp till en resonans om man klickar nära toppen
+                    const nara = kurva.peaks.find((pk) => Math.abs(kfx(pk.f) - q.x) < 7);
+                    andraF(nara ? pk2(nara.f) : ff);
+                };
+                const pk2 = (x) => Math.round(x * 100) / 100;
+                satt(e);
+                const move = (ev) => satt(ev);
+                const up = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+                window.addEventListener('pointermove', move);
+                window.addEventListener('pointerup', up);
+            };
+            const KurvPanel = () => {
+                let d = '';
+                kurva.pts.forEach(([ff, a], i) => { d += (i ? 'L' : 'M') + kfx(ff).toFixed(1) + ' ' + kfy(a * A).toFixed(1) + ' '; });
+                const aNu = kurva.amp(f) * A;
+                const ycm = kyMax * 100;
+                const ystep = ycm <= 4 ? 1 : ycm <= 10 ? 2 : 5;
+                const yt = [];
+                for (let c = ystep; c <= ycm; c += ystep) yt.push(c);
+                return (
+                    <svg className="panel-svg" viewBox="0 0 400 206" role="img"
+                         aria-label="Resonanskurva: snörets amplitud efter lång tid som funktion av frekvensen.">
+                        {yt.map((c) => (
+                            <g key={c}>
+                                <line x1={KX0} y1={kfy(c / 100)} x2={KX1} y2={kfy(c / 100)} stroke="#9fb9d6" strokeWidth="0.7" opacity="0.6" />
+                                <text x={KX0 - 7} y={kfy(c / 100) + 4.5} textAnchor="end" fontSize="13" fill="#3a4151">{c}</text>
+                            </g>
+                        ))}
+                        {[1, 2, 3, 4, 5, 6].map((ff) => (
+                            <g key={ff}>
+                                <line x1={kfx(ff)} y1={KY0} x2={kfx(ff)} y2={KY0 + 5} stroke="#3a4151" strokeWidth="1" />
+                                <text x={kfx(ff)} y={KY0 + 19} textAnchor="middle" fontSize="13" fill="#3a4151">{ff}</text>
+                            </g>
+                        ))}
+                        {/* axlar: pilspets bara åt det positiva hållet */}
+                        <line x1={KX0} y1={KY0} x2={KX1 + 14} y2={KY0} stroke="#1f2530" strokeWidth="1.3" />
+                        <polygon points={`${KX1 + 21},${KY0} ${KX1 + 11},${KY0 - 5} ${KX1 + 11},${KY0 + 5}`} fill="#1f2530" />
+                        <line x1={KX0} y1={KY0} x2={KX0} y2={KY1 - 12} stroke="#1f2530" strokeWidth="1.3" />
+                        <polygon points={`${KX0},${KY1 - 19} ${KX0 - 5},${KY1 - 9} ${KX0 + 5},${KY1 - 9}`} fill="#1f2530" />
+                        <text x={KX1 + 28} y={KY0 - 9} textAnchor="end" fontSize="16" fontStyle="italic" fill="#1f2530">f</text>
+                        <text x={KX1 + 28} y={KY0 + 20} textAnchor="end" fontSize="13" fill="#1f2530">Hz</text>
+                        <text x={KX0 + 10} y={KY1 - 12} fontSize="14" fill="#1f2530">{tr('amplitud efter lång tid')}</text>
+                        <text x={KX0 - 9} y={KY1 - 12} textAnchor="end" fontSize="13" fill="#1f2530">cm</text>
+                        {!hemlig && <path d={d} fill="none" stroke={COL.hoger} strokeWidth="2" strokeLinejoin="round" />}
+                        {!hemlig && kurva.peaks.map((pk) => (
+                            <text key={pk.n} x={kfx(pk.f)} y={kfy(pk.a * A) - 7} textAnchor="middle" fontSize="14" fontWeight="700" fill="#1d3f7a">{pk.n}</text>
+                        ))}
+                        {hemlig && <text x={205} y={110} textAnchor="middle" fontSize="14" fill="#5a6170">{tr('Kurvan är dold under uppgiften. Leta själv!')}</text>}
+                        {lage !== 'puls' && (
+                            <g>
+                                <line x1={kfx(f)} y1={KY0} x2={kfx(f)} y2={KY1 - 4} stroke="#c0392b" strokeWidth="1.4" strokeDasharray="4 3" />
+                                {!hemlig && <circle cx={kfx(f)} cy={kfy(aNu)} r="5" fill="#c0392b" />}
+                            </g>
+                        )}
+                        <rect className="kurva-klick" x={KX0} y={KY1 - 20} width={KX1 - KX0} height={KY0 - KY1 + 22} fill="transparent" onPointerDown={kurvKlick} />
+                    </svg>
+                );
+            };
+
+            const Avl = ({ val, lbl, col }) => (
+                <div>
+                    <div style={{ color: col || 'var(--lab-ink)', fontWeight: 700, fontSize: 15 }}>{val}</div>
+                    <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }} dangerouslySetInnerHTML={{ __html: lbl }} />
+                </div>
+            );
+            const presetInfo = PRESETS.find((p) => p.id === preset);
+            const VARV_NAMN = ['ut från vågmaskinen', 'studsad vid änden', 'studsad två gånger', 'studsad tre gånger', 'studsad fyra gånger'];
+
+            const taktText = () => {
+                if (lage === 'puls') return <span>En enda puls: en tur och retur tar tiden <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = {fmt(tRT, 2)} s.</span>;
+                if (hemlig) return <span>Under uppgiften får du själv leta efter den frekvens där ekot kommer i takt.</span>;
+                const ord = lage === 'pulser' ? 'puls' : 'topp';
+                if (iTakt && slut === 'fast') return <span>
+                    Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong>, lika lång tid som <strong>{nBukar} {nBukar === 1 ? 'periodtid' : 'periodtider'}</strong>.
+                    När ekot från {ord} 1 kommer tillbaka skickar vågmaskinen ut {ord} {nBukar + 1}, och de lägger sig
+                    ovanpå varandra. Så blir det varje varv: vågen växer till en <strong>stående våg med {nBukar} {nBukar === 1 ? 'buk' : 'bukar'}</strong>.</span>;
+                if (iTakt) return <span>
+                    Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong> = {fmt(kvot, 2)} periodtider. Med lös ände vänds ekot bara en gång per varv,
+                    så det kommer tillbaka som en vågdal precis när vågmaskinen gör en dal. De förstärker varandra:
+                    en <strong>stående våg med {nBukar} {nBukar === 1 ? 'buk' : 'bukar'}</strong>.</span>;
+                const proc = Math.round(Math.abs(dTakt) * 100);
+                const felTxt = Math.abs(dTakt) > 0.45 ? 'en halv periodtid fel' : proc + ' % av en periodtid' + (dTakt > 0 ? ' för sent' : ' för tidigt');
+                return <span>
+                    Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong> = {fmt(kvot, 2)} periodtider. Ekot kommer {felTxt}, så de nya vågorna hamnar {Math.abs(dTakt) > 0.35 ? 'nästan mitt emot' : 'en bit ifrån'} de gamla
+                    och {Math.abs(dTakt) > 0.35 ? 'tar ut dem' : 'förstärker dem bara delvis'}. Ingen stående våg byggs upp.</span>;
+            };
+
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Så uppstår en stående våg
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Så uppstår en stående våg</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
+                            En vågmaskin svänger ett snöre som sitter fast i ett stativ. Varför blir det bara en kraftig
+                            <strong> stående våg</strong> vid vissa frekvenser? Kör i <strong>ultrarapid</strong> och följ varje vågtopp fram till
+                            änden och tillbaka. Vid rätt frekvens kommer ekot tillbaka exakt när vågmaskinen skickar ut nästa topp,
+                            och då förstärker varje ny topp den gamla.
+                        </p>
+
+                        <FormulaCard />
+
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-2/3 order-1 min-w-0">
+                                <div className={'scene-wrap' + (isFullscreen ? ' is-fs' : '')} data-theme="ljusPapper" ref={sceneWrapRef}>
+                                    {Scen()}
+                                    <div className="scene-hint">{hint}</div>
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
+                                            title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+
+                                {/* Varv för varv */}
+                                <div className="glass-card rounded-xl p-3 mt-4">
+                                    <div className="flex justify-between items-center mb-1">
+                                        <div className="flbl">Varv för varv: vågen delad i delvågor</div>
+                                        <button className="btn-toggle btn-small" onClick={() => setVisaVarv((x) => !x)}>{visaVarv ? 'Dölj' : 'Visa'}</button>
+                                    </div>
+                                    {visaVarv && (
+                                        <React.Fragment>
+                                            <svg className="panel-svg" viewBox={`0 0 1000 ${5 * RH + 8}`} role="img"
+                                                 aria-label="De fem första delvågorna ritade var för sig: vågen ut från vågmaskinen och dess ekon.">
+                                                {[0, 1, 2, 3, 4].map((g) => {
+                                                    const cy = RH / 2 + 4 + g * RH;
+                                                    const col = g % 2 === 0 ? COL.hoger : COL.vanster;
+                                                    const xe = RX(l);
+                                                    return (
+                                                        <g key={g}>
+                                                            {g > 0 && <line x1="0" y1={cy - RH / 2} x2="1000" y2={cy - RH / 2} stroke="#d8cfbf" strokeWidth="1" />}
+                                                            <text x="10" y={cy - 6} fontSize="19" fontWeight="700" fill={col}>{tr('Delvåg')} {g + 1}</text>
+                                                            {g % 2 === 0
+                                                                ? <polygon points={`${150},${cy - 16} ${176},${cy - 16} ${176},${cy - 21} ${186},${cy - 12} ${176},${cy - 3} ${176},${cy - 8} ${150},${cy - 8}`} fill={col} />
+                                                                : <polygon points={`${186},${cy - 16} ${160},${cy - 16} ${160},${cy - 21} ${150},${cy - 12} ${160},${cy - 3} ${160},${cy - 8} ${186},${cy - 8}`} fill={col} />}
+                                                            <text x="10" y={cy + 18} fontSize="16" fill="#2c3440">{tr(VARV_NAMN[g])}</text>
+                                                            <line x1={RX0} y1={cy} x2={xe} y2={cy} stroke="#b9b0a0" strokeWidth="1" strokeDasharray="5 4" />
+                                                            <line x1={RX0} y1={cy - 27} x2={RX0} y2={cy + 27} stroke="#5a6170" strokeWidth="1.5" />
+                                                            <line x1={xe} y1={cy - 27} x2={xe} y2={cy + 27} stroke="#5a6170" strokeWidth="1.5" />
+                                                            {g >= 2 && <polyline ref={refs.spok[g]} fill="none" stroke={col} strokeWidth="1.8" strokeDasharray="6 5" opacity="0.6" />}
+                                                            <polyline ref={refs.varv[g]} fill="none" stroke={col} strokeWidth="2.6" strokeLinejoin="round" />
+                                                        </g>
+                                                    );
+                                                })}
+                                            </svg>
+                                            <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
+                                                Snöret i scenen är summan av alla delvågor (superpositionsprincipen), även de som studsat fler gånger än här.
+                                                Den streckade linjen i rad 3–5 är delvåg 1 eller 2, flyttad hit för jämförelse.
+                                                Vid en resonans ligger varje delvåg exakt ovanpå den streckade: alla ekon förstärker varandra.
+                                                Delvågorna har samma skala, så du ser också hur dämpningen gör varje eko lite svagare.
+                                            </p>
+                                        </React.Fragment>
+                                    )}
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mt-4">
+                                        <div className="flex justify-between items-center mb-1">
+                                            <div className="flbl">Kommer ekot i takt?</div>
+                                            {lage !== 'puls' && !hemlig && <span className={'takt-chip ' + (iTakt ? 'ok' : 'nej')}>{iTakt ? 'I takt' : 'Ur takt'}</span>}
+                                        </div>
+                                        <TaktPanel />
+                                        <div className="flex gap-3 text-xs mb-2" style={{ color: 'var(--lab-ink-muted)' }}>
+                                            <span><span style={{ color: '#c0392b', fontWeight: 700 }}>▼</span> vågmaskinen skickar ut en {lage === 'pulser' ? 'puls' : 'topp'}</span>
+                                            {slut === 'los' && <span><span style={{ color: COL.vanster, fontWeight: 700 }}>▲</span> vågmaskinen gör en dal</span>}
+                                        </div>
+                                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>{taktText()}</p>
+                                </div>
+                                <div className="grid md:grid-cols-2 gap-4 mt-4">
+                                    <div className="glass-card rounded-xl p-3">
+                                        <div className="flbl mb-1">Resonanskurva</div>
+                                        <KurvPanel />
+                                        <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
+                                            Hur stor svängningen blir till slut vid varje frekvens. Topparna ligger där ekot kommer i takt, och talet vid toppen är antalet bukar.
+                                            Klicka i diagrammet för att välja frekvens. {lage === 'pulser' && 'Kurvan gäller vågmaskinens jämna svängning, inte pulserna.'}
+                                        </p>
+                                    </div>
+                                    <div className="glass-card rounded-xl p-3">
+                                        <div className="flbl mb-1">Växer svängningen?</div>
+                                        <svg className="panel-svg" viewBox="0 0 400 206" role="img" aria-label="Snörets största utslag under de senaste 20 sekunderna.">
+                                            <g ref={refs.ampAxlar} />
+                                            <line x1={AX0} y1={AY0} x2={AX1 + 14} y2={AY0} stroke="#1f2530" strokeWidth="1.3" />
+                                            <polygon points={`${AX1 + 21},${AY0} ${AX1 + 11},${AY0 - 5} ${AX1 + 11},${AY0 + 5}`} fill="#1f2530" />
+                                            <line x1={AX0} y1={AY0} x2={AX0} y2={AY1 - 10} stroke="#1f2530" strokeWidth="1.3" />
+                                            <polygon points={`${AX0},${AY1 - 17} ${AX0 - 5},${AY1 - 7} ${AX0 + 5},${AY1 - 7}`} fill="#1f2530" />
+                                            <text x={AX1 + 24} y={AY0 - 9} textAnchor="end" fontSize="16" fontStyle="italic" fill="#1f2530">t</text>
+                                            <text x={AX1 + 24} y={AY0 + 20} textAnchor="end" fontSize="13" fill="#1f2530">s</text>
+                                            <text x={AX0 + 10} y={AY1 - 8} fontSize="14" fill="#1f2530">{tr('största utslag')}</text>
+                                            <text x={AX0 - 9} y={AY1 - 8} textAnchor="end" fontSize="13" fill="#1f2530">cm</text>
+                                            <polyline ref={refs.amp} fill="none" stroke={COL.rep} strokeWidth="2" strokeLinejoin="round" />
+                                        </svg>
+                                        <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
+                                            Det största utslaget på snöret under den senaste periodtiden. I takt växer det varv för varv tills dämpningen tar
+                                            lika mycket energi som vågmaskinen tillför. Ur takt blir det aldrig mycket större än vågmaskinens eget utslag.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="glass-card rounded-xl p-3 mt-4">
+                                        <div className="flbl mb-2">Avläsning</div>
+                                        <div className="grid grid-cols-3 md:grid-cols-6 gap-2 text-center">
+                                            <Avl val={lage === 'puls' ? '–' : fmt(f, 2) + ' Hz'} lbl="frekvens <em>f</em>" />
+                                            <Avl val={lage === 'puls' ? '–' : fmt(T, 2) + ' s'} lbl="periodtid <em>T</em>" />
+                                            <Avl val={hemlig ? '?' : fmt(v, 2) + ' m/s'} lbl="utbredningshastighet <em>v</em>" />
+                                            <Avl val={hemlig || lage === 'puls' ? '?' : fmt(lambda, 2) + ' m'} lbl="våglängd <em>λ</em>" />
+                                            <Avl val={fmt(l, 2) + ' m'} lbl="snörets längd <em>l</em>" />
+                                            <Avl val={hemlig ? '?' : fmt(tRT, 2) + ' s'} lbl="tur och retur" />
+                                        </div>
+                                        {lage === 'sinus' && !hemlig && (
+                                            <p className="text-sm mt-2 text-center" style={{ color: 'var(--lab-ink-soft)' }}>
+                                                Halva våglängder på snöret: <IFrac t={<em>l</em>} n={<span>0,5 · <em>λ</em></span>} /> = <IFrac t={fmt(l, 2) + ' m'} n={fmt(lambda / 2, 2) + ' m'} /> = <strong>{fmt(l / (lambda / 2), 2)}</strong>
+                                                {iTakt && slut === 'fast' ? ' (ett heltal: stående våg)' : ''}
+                                            </p>
+                                        )}
+                                </div>
+                            </div>
+
+                            {/* Kontroller */}
+                            <div className="lg:w-1/3 order-2">
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Vågmaskinen</div>
+                                    {lageKnappar}
+                                    <div className="mt-3">
+                                        {fReglage(Slider)}
+                                        {lage !== 'puls' && (
+                                            <div className="flex items-center gap-2 mb-2 justify-end">
+                                                <span className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>Finjustera</span>
+                                                <button className="btn-toggle fin-btn" onClick={() => andraF(f - 0.01)} aria-label="Sänk 0,01 Hz">−</button>
+                                                <button className="btn-toggle fin-btn" onClick={() => andraF(f + 0.01)} aria-label="Höj 0,01 Hz">+</button>
+                                            </div>
+                                        )}
+                                        {ampReglage(Slider)}
+                                    </div>
+                                    {lage === 'puls' && <button className="btn-toggle btn-puls w-full mt-1" onClick={skickaPuls}>Skicka puls</button>}
+                                    <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
+                                        {lage === 'sinus' ? 'Vågmaskinen svänger snörets början upp och ned som en sinusvåg.'
+                                            : lage === 'pulser' ? 'Vågmaskinen ger snöret en kort knuff, f gånger per sekund, och står still emellan.'
+                                            : 'Vågmaskinen skickar en enda puls och står sedan still.'}
+                                    </p>
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Snörets ände</div>
+                                    {slutKnappar}
+                                    <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>
+                                        {slut === 'fast' ? 'Änden sitter fast i en klämma. Ett vågberg kommer tillbaka som en vågdal.'
+                                            : 'Änden sitter i en lätt ring som glider fritt på stången. Ett vågberg kommer tillbaka som ett vågberg.'}
+                                    </p>
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Snöret</div>
+                                    {snoreReglage(Slider)}
+                                    <div className="flex items-center gap-2 mb-1">
+                                        <span className="text-xs flex-shrink-0" style={{ minWidth: 92, color: 'var(--lab-ink-soft)' }}>Dämpning</span>
+                                        <div className="flex-1">{dampKnappar}</div>
+                                    </div>
+                                    <p className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>
+                                        Efter en tur och retur finns {fmt(R * 100, 0)} % av amplituden kvar. Snöret börjar om när du ändrar
+                                        spännkraften eller längden. Du kan också dra i stativet.
+                                    </p>
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Tiden</div>
+                                    <div className="flex gap-2 flex-wrap mb-2">
+                                        <button className="btn-toggle btn-small flex-1" onClick={() => setRunning((r) => !r)}>{primar}</button>
+                                        <button className="btn-toggle btn-small flex-1" onClick={stega}>Stega</button>
+                                        <button className="btn-toggle btn-small flex-1" onClick={() => nollstall()}>Börja om</button>
+                                    </div>
+                                    <div className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Fart (ultrarapid)</div>
+                                    {fartKnappar}
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Färdiga försök</div>
+                                    <div className="preset-grid">
+                                        {PRESETS.map((pr) => (
+                                            <button key={pr.id} className={'btn-toggle btn-small' + (preset === pr.id ? ' active' : '')} onClick={() => valjPreset(pr)}>{pr.namn}</button>
+                                        ))}
+                                    </div>
+                                    {presetInfo && <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>{presetInfo.text}</p>}
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3">
+                                    <div className="flex justify-between items-baseline mb-2">
+                                        <div className="flbl">Testa dig själv</div>
+                                        {poang.antal > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>{poang.ratt} av {poang.antal} rätt</div>}
+                                    </div>
+                                    {!quiz && (
+                                        <div className="flex flex-col gap-2">
+                                            <button className="btn-toggle btn-small" onClick={startaA}>Förutsäg resonansen</button>
+                                            <button className="btn-toggle btn-small" onClick={startaB}>Hitta grundtonen</button>
+                                            <p className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>
+                                                Räkna först, testa sedan på snöret. I den andra uppgiften är spännkraften hemlig.
+                                            </p>
+                                        </div>
+                                    )}
+                                    {quiz && quiz.typ === 'A' && (
+                                        <div className="text-sm" style={{ color: 'var(--lab-ink)' }}>
+                                            <p>
+                                                Snöret är <strong>{fmt(quiz.l, 2)} m</strong> långt och vågen går med <strong><em>v</em> = {fmt(quiz.v, 1)} m/s</strong>.
+                                                Vid vilken frekvens bildas en stående våg med <strong>{quiz.n} {quiz.n === 1 ? 'buk' : 'bukar'}</strong>?
+                                            </p>
+                                            {!quiz.klar && (
+                                                <div className="flex items-center gap-2 mt-2">
+                                                    <span><em>f</em> =</span>
+                                                    <input className="svar-in" value={svarTxt} inputMode="decimal"
+                                                           onChange={(e) => setSvarTxt(e.target.value)}
+                                                           onKeyDown={(e) => { if (e.key === 'Enter') svaraA(); }} />
+                                                    <span>Hz</span>
+                                                    <button className="btn-toggle btn-small" onClick={svaraA}>Testa</button>
+                                                </div>
+                                            )}
+                                            {quiz.klar && (
+                                                <div className={'aterkoppling ' + (quiz.ratt ? 'ratt' : 'fel')}>
+                                                    <strong>{quiz.ratt ? 'Rätt.' : 'Inte riktigt.'}</strong>{' '}
+                                                    Vågmaskinen svänger nu med din frekvens. Med {quiz.n} {quiz.n === 1 ? 'buk' : 'bukar'} är
+                                                    {' '}<em>l</em> = {quiz.n} · <IFrac t={<em>λ</em>} n="2" />, så
+                                                    {' '}<em>λ</em> = <IFrac t={'2 · ' + fmt(quiz.l, 2)} n={quiz.n} /> = {fmt(2 * quiz.l / quiz.n, 3)} m
+                                                    och <em>f</em> = <IFrac t={<em>v</em>} n={<em>λ</em>} /> = <IFrac t={fmt(quiz.v, 1)} n={fmt(2 * quiz.l / quiz.n, 3)} /> = <strong>{fmt(quiz.fn, 2)} Hz</strong>.
+                                                    {!quiz.ratt && ' Titta på snöret: växer svängningen?'}
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                    {quiz && quiz.typ === 'B' && (
+                                        <div className="text-sm" style={{ color: 'var(--lab-ink)' }}>
+                                            <p>
+                                                Spännkraften är hemlig och snöret är <strong>{fmt(quiz.l, 2)} m</strong> långt. Leta upp
+                                                <strong> grundtonen</strong> (en buk) med frekvensreglaget och bestäm utbredningshastigheten <em>v</em>.
+                                            </p>
+                                            {!quiz.klar && (
+                                                <div className="flex items-center gap-2 mt-2">
+                                                    <span><em>v</em> =</span>
+                                                    <input className="svar-in" value={svarTxt} inputMode="decimal"
+                                                           onChange={(e) => setSvarTxt(e.target.value)}
+                                                           onKeyDown={(e) => { if (e.key === 'Enter') svaraB(); }} />
+                                                    <span>m/s</span>
+                                                    <button className="btn-toggle btn-small" onClick={svaraB}>Kontrollera</button>
+                                                </div>
+                                            )}
+                                            {quiz.klar && (
+                                                <div className={'aterkoppling ' + (quiz.ratt ? 'ratt' : 'fel')}>
+                                                    <strong>{quiz.ratt ? 'Rätt.' : 'Inte riktigt.'}</strong>{' '}
+                                                    Snöret hade <em>v</em> = {fmt(quiz.v, 1)} m/s. Grundtonen har <em>λ</em> = 2<em>l</em> = {fmt(2 * quiz.l, 2)} m
+                                                    och ligger vid <em>f</em> = <IFrac t={<em>v</em>} n={<em>λ</em>} /> = {fmt(quiz.v / (2 * quiz.l), 2)} Hz.
+                                                </div>
+                                            )}
+                                        </div>
+                                    )}
+                                    {quiz && (
+                                        <div className="flex gap-2 mt-3">
+                                            {quiz.klar && <button className="btn-toggle btn-small flex-1" onClick={quiz.typ === 'A' ? startaA : startaB}>Ny uppgift</button>}
+                                            <button className="btn-toggle btn-small flex-1" onClick={() => setQuiz(null)}>Avsluta</button>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </main>
+
+                        {/* Pedagogiska sektioner */}
+                        <div className="grid md:grid-cols-2 gap-4 mt-6">
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Ekot måste komma i takt</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Varje topp som vågmaskinen skickar ut går till änden, vänds till en dal, går tillbaka och vänds
+                                    igen vid vågmaskinen. En tur och retur tar tiden <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} />. Om det är exakt en periodtid
+                                    (eller två, tre …) möter ekot en ny topp på väg ut, och de lägger sig ovanpå varandra. Så blir det
+                                    varje varv, och vågen växer. Det är samma sak som att knuffa en gunga i rätt ögonblick.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Från takt till <em>l</em> = <em>n</em> · <em>λ</em>/2</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    I takt betyder att tur och retur tar <em>n</em> periodtider:
+                                    {' '}<IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <em>n</em> · <em>T</em>.
+                                    Under en periodtid flyttar sig vågen en våglängd, <em>v</em> · <em>T</em> = <em>λ</em>.
+                                    Då blir villkoret 2<em>l</em> = <em>n</em> · <em>λ</em>, alltså
+                                    {' '}<em>l</em> = <em>n</em> · <IFrac t={<em>λ</em>} n="2" />. Det är precis det som står i genomgången:
+                                    snörets längd är ett helt antal halva våglängder.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Varför står noderna still?</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    På snöret finns hela tiden vågor som går åt höger och vågor som går åt vänster. Vid en resonans är de
+                                    lika starka. I en <strong>nod</strong> är den ena alltid en topp när den andra är en dal, så de tar ut
+                                    varandra hela tiden. I en <strong>buk</strong> kommer topparna samtidigt, och snöret svänger med stor
+                                    amplitud. Avståndet mellan två noder är en halv våglängd.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vågmaskinen rör sig nästan inte</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Titta på öglan vid vågmaskinen. Den svänger bara några millimeter, men vid en resonans svänger bukarna
+                                    många centimeter. Energin byggs upp varv för varv, och vågmaskinens ände blir nästan en nod. Därför
+                                    är snörets början en nod i figurerna i genomgången, fast vågmaskinen faktiskt rör sig.
+                                </p>
+                            </div>
+                        </div>
+
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”En stående våg går inte, så den har ingen hastighet.”</strong> Den består av två vågor som går
+                                    åt var sitt håll med hastigheten <em>v</em>. Slå på ”Följ topparna” och se dem röra sig.</li>
+                                <li><strong>”Ju större amplitud vågmaskinen har, desto fler bukar.”</strong> Nej. Antalet bukar avgörs av
+                                    frekvensen. Amplituden avgör bara hur kraftigt snöret svänger.</li>
+                                <li><strong>”Mellan resonanserna står snöret still.”</strong> Nej, det svänger lite hela tiden, men ekona
+                                    förstärker inte varandra, så svängningen blir aldrig stor.</li>
+                                <li><strong>”Den stående vågen finns där direkt.”</strong> Nej. Den byggs upp varv för varv. Titta på
+                                    diagrammet ”Växer svängningen?” efter att du har tryckt på Börja om.</li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+    <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
+    <script src="data/katalog.js"></script>
+    <script src="section-nav.js"></script>
+    <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+<script src="sidhuvud.js" defer></script>
+</body>
+</html>

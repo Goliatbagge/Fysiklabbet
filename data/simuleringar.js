@@ -178,6 +178,12 @@ window.SIM_NAMES = {
   ],
   'fysik2-resonans-app.html': 'Resonans (driven svängning)',
   'fysik2-staende-vag-app.html': 'Stående våg i sträng',
+  'fysik2-staende-vag-uppstar-app.html': [
+    { name: 'Så uppstår en stående våg', desc: 'En vågmaskin svänger ett snöre mot en fast eller lös ände. Kör i ultrarapid och följ varje vågtopp fram och tillbaka: vid rätt frekvens kommer ekot tillbaka exakt när nästa topp skickas ut, och en stående våg växer fram. Delvågor, resonanskurva och pulser i takt.',
+      kw: ['vågor','stående våg','stående vågor','resonans','grundton','överton','övertoner','nod','noder','buk','bukar','sträng','snöre','vågmaskin','reflexion','eko','fast ände','lös ände','superposition','delvåg','resonanskurva','ultrarapid','frekvens','våglängd','pulser'] },
+    { name: 'Stående våg i sträng', href: 'fysik2-staende-vag-app.html', desc: 'En sträng som svänger i grundtonen och övertonerna. Ändra frekvens och spännkraft och se noder och bukar.',
+      kw: ['vågor','stående våg','sträng','övertoner','grundton','spännkraft','frekvens','nod','buk','harmonisk','musik'] },
+  ],
   'fysik2-vagsimulator.html': [
     { name: 'Vågtanken: vattenvågor och brytning', desc: 'En vågtank sedd uppifrån och i 3D: cirkulära vågor från en punktkälla, plana vågor och brytning där vattnet blir grundare.',
       kw: ['vågor','vattenvågor','vågtank','punktkälla','cirkulära vågor','plana vågor','vågfront','vågfronter','våglängd','frekvens','brytning','refraktion','brytningslagen','djupt vatten','grunt vatten','normal','infallsvinkel','brytningsvinkel','3d'] },

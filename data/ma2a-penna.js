@@ -227,6 +227,42 @@
     vard: { F: '15 000', r: '40', p: '340', X: '70', dd: '300', x0: '50', pX: '23 800', rX: '2 800', K: '17 800', V: '6 000', enh: 'behandlingar' }
   };
   /* ===== slut ma2a-2.8 ===== */
+  /* ===== ma2a-3.1 ===== */
+  /* Exempel 3: definitions- och värdemängd i ett sammanhang. */
+  var DEFMANGD = {
+    standard: { fn: 'K', v: 't', F: '200', op: '+', ar: '50', X: '4', rX: '200', Y: '400', max: '6', rmax: '300', Ymax: '500', lo: '200', hi: '500', okar: 1, ts: '4 timmar kostar 400 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 6 timmar.' },
+    barn: { fn: 'K', v: 't', F: '400', op: '+', ar: '100', X: '3', rX: '300', Y: '700', max: '5', rmax: '500', Ymax: '900', lo: '400', hi: '900', okar: 1, ts: '3 timmar kostar 700 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 5 timmar.' },
+    bygg: { fn: 'K', v: 't', F: '600', op: '+', ar: '350', X: '6', rX: '2 100', Y: '2 700', max: '8', rmax: '2 800', Ymax: '3 400', lo: '600', hi: '3 400', okar: 1, ts: '6 timmar kostar 2 700 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 8 timmar.' },
+    el: { fn: 'E', v: 't', F: '20', op: '+', ar: '7', X: '4', rX: '28', Y: '48', max: '6', rmax: '42', Ymax: '62', lo: '20', hi: '62', okar: 1, ts: 'Efter 4 timmar finns 48 kWh.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 6 timmar.' },
+    fordon: { fn: 'K', v: 's', F: '900', op: '+', ar: '12', X: '150', rX: '1 800', Y: '2 700', max: '300', rmax: '3 600', Ymax: '4 500', lo: '900', hi: '4 500', okar: 1, ts: '150 km kostar 2 700 kr.', tb1: 'Sträckan kan inte vara negativ', tb2: 'och är högst 300 km.' },
+    frisor: { fn: 'K', v: 't', F: '150', op: '+', ar: '90', X: '5', rX: '450', Y: '600', max: '8', rmax: '720', Ymax: '870', lo: '150', hi: '870', okar: 1, ts: '5 timmar kostar 600 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 8 timmar.' },
+    handel: { fn: 'K', v: 'd', F: '300', op: '+', ar: '40', X: '14', rX: '560', Y: '860', max: '30', rmax: '1 200', Ymax: '1 500', lo: '300', hi: '1 500', okar: 1, ts: '14 dagar kostar 860 kr.', tb1: 'Antalet dagar kan inte vara', tb2: 'negativt och är högst 30.' },
+    hotell: { fn: 'K', v: 't', F: '800', op: '+', ar: '250', X: '4', rX: '1 000', Y: '1 800', max: '9', rmax: '2 250', Ymax: '3 050', lo: '800', hi: '3 050', okar: 1, ts: '4 timmar kostar 1 800 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 9 timmar.' },
+    industri: { fn: 'V', v: 't', F: '10', op: '+', ar: '4', X: '6', rX: '24', Y: '34', max: '10', rmax: '40', Ymax: '50', lo: '10', hi: '50', okar: 1, ts: 'Efter 6 minuter: 34 liter.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 10 minuter.' },
+    natur: { fn: 'V', v: 't', F: '200', op: '+', ar: '25', X: '8', rX: '200', Y: '400', max: '12', rmax: '300', Ymax: '500', lo: '200', hi: '500', okar: 1, ts: 'Efter 8 minuter: 400 liter.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 12 minuter.' },
+    restaurang: { fn: 'T', v: 't', F: '20', op: '+', ar: '15', X: '10', rX: '150', Y: '170', max: '14', rmax: '210', Ymax: '230', lo: '20', hi: '230', okar: 1, ts: 'Efter 10 minuter: 170 °C.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 14 minuter.' },
+    vvs: { fn: 'K', v: 't', F: '400', op: '+', ar: '150', X: '5', rX: '750', Y: '1 150', max: '8', rmax: '1 200', Ymax: '1 600', lo: '400', hi: '1 600', okar: 1, ts: '5 timmar kostar 1 150 kr.', tb1: 'Tiden kan inte vara negativ', tb2: 'och är högst 8 timmar.' },
+    vard: { fn: 'V', v: 't', F: '500', op: '-', ar: '125', X: '2', rX: '250', Y: '250', max: '4', rmax: '500', Ymax: '0', lo: '0', hi: '500', okar: 0, ts: 'Efter 2 timmar: 250 ml kvar.', tb1: 'Tiden kan inte vara negativ', tb2: 'och påsen är tom efter 4 h.' }
+  };
+  /* ===== slut ma2a-3.1 ===== */
+  /* ===== ma2a-3.3 ===== */
+  /* Exempel 1: största arean mot en vägg. */
+  var MAXHAGE = {
+    standard: { L: '24', h: '12', q: '6', A: '72', kort: 'vägg' },
+    barn: { L: '32', h: '16', q: '8', A: '128', kort: 'vägg' },
+    bygg: { L: '60', h: '30', q: '15', A: '450', kort: 'vägg' },
+    el: { L: '20', h: '10', q: '5', A: '50', kort: 'vägg' },
+    fordon: { L: '80', h: '40', q: '20', A: '800', kort: 'vägg' },
+    frisor: { L: '16', h: '8', q: '4', A: '32', kort: 'vägg' },
+    handel: { L: '28', h: '14', q: '7', A: '98', kort: 'fasad' },
+    hotell: { L: '36', h: '18', q: '9', A: '162', kort: 'fasad' },
+    industri: { L: '100', h: '50', q: '25', A: '1 250', kort: 'vägg' },
+    natur: { L: '120', h: '60', q: '30', A: '1 800', kort: 'vägg' },
+    restaurang: { L: '44', h: '22', q: '11', A: '242', kort: 'vägg' },
+    vvs: { L: '40', h: '20', q: '10', A: '200', kort: 'grund' },
+    vard: { L: '48', h: '24', q: '12', A: '288', kort: 'vägg' }
+  };
+  /* ===== slut ma2a-3.3 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -2163,4 +2199,410 @@
     svar(T, 'Svar: 200 kassar', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
   });
+  /* ================= ma2a kapitel 3: funktioner och parabler ================= */
+
+  /* Ring i en grafs ände: ifylld (punkten hör till grafen) eller tom. */
+  function k3ring(T, A, x, y, fylld, col) {
+    if (fylld) { A.dot(x, y, col); return; }
+    var cx = A.X(x), cy = A.Y(y), r = 5, p = [], i;
+    for (i = 0; i <= 24; i++) p.push([cx + r * Math.cos(i * Math.PI / 12), cy + r * Math.sin(i * Math.PI / 12)]);
+    T.acts.push({ kind: 'stroke', pts: p, color: col || null });
+  }
+  /* Streckad linje i blått mellan två punkter i koordinatsystemet. */
+  function k3streck(T, A, x0, y0, x1, y1) {
+    var p0 = [A.X(x0), A.Y(y0)], p1 = [A.X(x1), A.Y(y1)];
+    var L = Math.sqrt(Math.pow(p1[0] - p0[0], 2) + Math.pow(p1[1] - p0[1], 2));
+    var n = Math.max(3, Math.round(L / 9)), i;
+    for (i = 0; i < n; i += 2) {
+      T.acts.push({ kind: 'stroke', color: BLUE, pts: V.humanize([
+        [p0[0] + (p1[0] - p0[0]) * i / n, p0[1] + (p1[1] - p0[1]) * i / n],
+        [p0[0] + (p1[0] - p0[0]) * (i + 1) / n, p0[1] + (p1[1] - p0[1]) * (i + 1) / n]]) });
+    }
+  }
+  function k3linje(T, p0, p1, col) { T.acts.push({ kind: 'stroke', pts: V.humanize([p0, p1]), color: col || null }); }
+
+  /* ----- ma2a-3.1 Exempel 1: funktionsvärden ur en formel. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-fxinsatt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('3x-5=10') + 1.8 * F;
+    tanke(20, [[['f(4) betyder att jag sätter']], [['in x=4 i stället för x.']]], 0);
+    y = 240;
+    k2rubrik(T, F, 'a) Sätter in x=4', padL, y);
+    T.str('f(4)=3·4-5=12-5=7', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: f(4)=7', padL, y);
+    tanke(y, [[['Ett negativt tal sätts in']], [['inom parentes.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Sätter in x=-2', padL, y);
+    T.str('f(-2)=3·(-2)-5=-6-5=-11', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: f(-2)=-11', padL, y);
+    tanke(y, [[['f(x)=10 betyder att uttrycket']], [['ska vara lika med 10.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Uttrycket ska vara 10', padL, y);
+    T.str('3x-5=10', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+5', xw, '3x-5=10');
+    T.str('3x=15', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3', xw, '3x=15');
+    T.str('x=5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-3.1 Exempel 2: läs av i grafen, f(x) = x² − 6x + 5 på
+   * 0 ≤ x < 6 (samma graf som uppgiftens figur). Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-fxgraf', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var f = function (x) { return x * x - 6 * x + 5; };
+    var A = k2axlar(T, F, { ox: 108, oy: 216, u: 27, xmin: -1, xmax: 7, ymin: -5, ymax: 6, xsc: 1, ysc: 1,
+      xs: k2steg(-1, 7, 1), ys: k2steg(-5, 6, 1), xt: [2, 3, 4, 6, 7], yt: [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6] });
+    V.forritad(T, function () {
+      A.rita();
+      A.curve(f, 0, 6);
+      k3ring(T, A, 0, 5, true, BLUE);
+      k3ring(T, A, 6, 5, false, BLUE);
+    });
+    var xw = padL + T.adv('a+1=3') + 1.8 * F;
+    y = A.oy + 5.5 * 27 + 1.2 * F;
+    tanke(y, [[['f(4) är grafens y-värde']], [['där x=4.']]], 0);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'a) Från x=4 till grafen, sedan till y-axeln', padL, y);
+    k3streck(T, A, 4, -0.9, 4, -3);
+    k3streck(T, A, 0, -3, 4, -3);
+    A.dot(4, -3, BLUE);
+    svar(T, 'Svar: f(4)=-3', padL, y);
+    tanke(y, [[['Jag går vågrätt från y=-3']], [['och ser var grafen skärs.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Linjen y=-3 skär grafen två gånger', padL, y);
+    k3streck(T, A, 4, -3, 5.6, -3);
+    A.dot(2, -3, BLUE);
+    svar(T, 'Svar: x=2 och x=4', padL, y);
+    tanke(y, [[['y=-4 nås bara i lägsta punkten,']], [['där x=3. Parentesen ska bli 3.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Grafen når y=-4 bara där x=3', padL, y);
+    A.dot(3, -4, BLUE);
+    T.str('a+1=3', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-1', xw, 'a+1=3');
+    T.str('a=2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: a=2', padL, y);
+    tanke(y, [[['Ifylld ring vid x=0 är med,']], [['tom ring vid x=6 är inte med.']]]);
+    y += 4.4 * F;
+    y = k2svarRader(T, ['Svar: Definitionsmängd 0≤x<6,', 'värdemängd -4≤f(x)≤5'], padL, y, F);
+    return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-3.1 Exempel 3: definitions- och värdemängd i ett
+   * sammanhang (13 programvarianter, tabellen DEFMANGD). */
+  window.HANDSKRIFT.registrera('ma2a-defmangd', function (cfg, F) {
+    var d = variant(DEFMANGD, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200;
+    var tanke = V.mkTanke(T), fv = d.fn + '(' + d.v + ')';
+    tanke(20, [[['Jag sätter in ' + d.v + '=' + d.X + ' i formeln.']]], 0);
+    k2rubrik(T, F, 'a) Sätter in ' + d.v + '=' + d.X, padL, y);
+    T.str(d.fn + '(' + d.X + ')=' + d.F + d.op + d.ar + '·' + d.X, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.F + d.op + d.rX + '=' + d.Y, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: ' + d.fn + '(' + d.X + ')=' + d.Y, d.ts], padL, y, F);
+    tanke(y, [[[d.tb1]], [[d.tb2]]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Tillåtna värden på ' + d.v, padL, y);
+    svar(T, 'Svar: 0≤' + d.v + '≤' + d.max, padL, y);
+    tanke(y, [[[d.okar ? 'Värdet ökar när ' + d.v + ' ökar,' : 'Värdet minskar när ' + d.v + ' ökar,']],
+      [['så ändpunkterna ger gränserna.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Värdena i ändpunkterna', padL, y);
+    T.str(d.fn + '(0)=' + d.F, padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str(d.fn + '(' + d.max + ')=' + d.F + d.op + d.ar + '·' + d.max + '=' + d.Ymax, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.lo + '≤' + fv + '≤' + d.hi, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.2 Exempel 1: läs av i grafen, f(x) = −x² + 6x − 5 på
+   * 0 ≤ x ≤ 6 (samma graf som uppgiftens figur). */
+  window.HANDSKRIFT.registrera('ma2a-parabelavlas', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    var f = function (x) { return -x * x + 6 * x - 5; };
+    var A = k2axlar(T, F, { ox: 108, oy: 189, u: 27, xmin: -1, xmax: 7, ymin: -6, ymax: 5, xsc: 1, ysc: 1,
+      xs: k2steg(-1, 7, 1), ys: k2steg(-6, 5, 1), xt: [2, 4, 6, 7], yt: [-6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5] });
+    V.forritad(T, function () {
+      A.rita();
+      A.curve(f, 0, 6);
+    });
+    y = A.oy + 6.5 * 27 + 1.2 * F;
+    tanke(y, [[['Nollställena är där grafen']], [['skär x-axeln.']]], 0);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'a) Grafen skär x-axeln två gånger', padL, y);
+    A.dot(1, 0, BLUE);
+    A.dot(5, 0, BLUE);
+    svar(T, 'Svar: x=1 och x=5', padL, y);
+    tanke(y, [[['Symmetrilinjen ligger mitt']], [['emellan nollställena.']]]);
+    y += 4.4 * F;
+    k3streck(T, A, 3, -6, 3, 4.6);
+    xx = T.str('b) x_s=', padL, y);
+    xx = T.fracH('1+5', '2', xx, y);
+    T.str('=3', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: x=3', padL, y);
+    tanke(y, [[['Maximipunkten ligger på']], [['symmetrilinjen, där y=4.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Högsta punkten', padL, y);
+    A.dot(3, 4, BLUE);
+    svar(T, 'Svar: (3, 4)', padL, y);
+    tanke(y, [[['Det största värdet är']], [['maximipunktens y-värde.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'd) Maximipunktens y-värde', padL, y);
+    svar(T, 'Svar: 4', padL, y);
+    return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.2 Exempel 2: nollställen, symmetrilinje och extrempunkt
+   * ur formeln f(x) = x² − 6x + 5. */
+  window.HANDSKRIFT.registrera('ma2a-parabelalg', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 200, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Nollställena är där f(x)=0.']]], 0);
+    k2rubrik(T, F, 'a) Sätter funktionen lika med noll', padL, y);
+    T.str('x^2-6x+5=0', padL, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'pq-formeln med p=-6 och q=5', m: '3', inre: '3^2-5', v: '4', r: '2',
+      x1: 'x_1=3+2=5', x2: 'x_2=3-2=1' }, tanke);
+    y += 2.8 * F;
+    svar(T, 'Svar: x=1 och x=5', padL, y);
+    tanke(y, [[['Symmetrilinjen ligger mitt']], [['emellan nollställena.']]]);
+    y += 4.4 * F;
+    xx = T.str('b) x_s=', padL, y);
+    xx = T.fracH('1+5', '2', xx, y);
+    T.str('=3', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: x=3', padL, y);
+    tanke(y, [[['Extrempunkten ligger på']], [['symmetrilinjen: sätt in x=3.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Sätter in x=3', padL, y);
+    T.str('f(3)=3^2-6·3+5', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=9-18+5=-4', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Talet framför x^2 är positivt,']], [['så parabeln har en minimipunkt.']]]);
+    y += 4.4 * F;
+    svar(T, 'Svar: Minimipunkten (3, -4)', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.2 Exempel 3: tre punkter, symmetrin ger svaret. Pennan
+   * prickar in punkterna och skissar parabeln y = −0,5(x + 1)(x − 4),
+   * den enda som går genom alla tre. */
+  window.HANDSKRIFT.registrera('ma2a-trepunkt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag prickar in punkterna']], [['i ett koordinatsystem.']]], 0);
+    var A = k2axlar(T, F, { ox: 162, oy: 405, u: 54, xmin: -2, xmax: 5, ymin: -1, ymax: 4, xsc: 1, ysc: 1,
+      xs: k2steg(-2, 5, 1), ys: k2steg(-1, 4, 1), xt: [-2, -1, 1, 2, 3, 4, 5], yt: [-1, 1, 2, 3, 4] });
+    A.rita();
+    T.stepEnd();
+    A.dot(-1, 0, BLUE); A.tag(-1, 0, '(-1, 0)', -46, -12, BLUE);
+    A.dot(0, 2, BLUE); A.tag(0, 2, '(0, 2)', 12, 22, BLUE);
+    A.dot(4, 0, BLUE); A.tag(4, 0, '(4, 0)', 6, -12, BLUE);
+    T.stepEnd();
+    y = A.oy + 1.5 * 54 + 1.2 * F;
+    tanke(y, [[['Där x=0 är f(0)=c.']]], 0);
+    y += 3.4 * F;
+    k2rubrik(T, F, 'a) Punkten (0, 2) ligger på y-axeln', padL, y);
+    svar(T, 'Svar: c=2', padL, y);
+    tanke(y, [[['(-1, 0) och (4, 0) är nollställen.']], [['Symmetrilinjen ligger mitt emellan.']]]);
+    y += 4.4 * F;
+    k3streck(T, A, 1.5, -1, 1.5, 3.8);
+    xx = T.str('b) x_s=', padL, y);
+    xx = T.fracH('-1+4', '2', xx, y);
+    T.str('=1,5', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: x=1,5', padL, y);
+    tanke(y, [[['Grafen går upp till (0, 2) och']], [['ned igen: den har en topp.']]]);
+    y += 4.4 * F;
+    A.curve(function (x) { return -0.5 * (x + 1) * (x - 4); }, -1.3, 4.3);
+    k2rubrik(T, F, 'c) Parabeln har en maximipunkt', padL, y);
+    y = k2svarRader(T, ['Svar: a är negativt, eftersom', 'parabeln har en maximipunkt.'], padL, y, F);
+    return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.3 Exempel 1: största arean mot en vägg (13
+   * programvarianter, tabellen MAXHAGE). Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma2a-maxhage', function (cfg, F) {
+    var d = variant(MAXHAGE, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var e2 = d.L + '-2x=0', xw = padL + T.adv(e2) + 1.8 * F;
+    /* skiss: väggen överst med streckning, området under den */
+    var w0 = padL + 30, w1 = padL + 330, wy = 70, r0 = padL + 90, r1 = padL + 270, ry = 170, i;
+    k3linje(T, [w0, wy], [w1, wy]);
+    for (i = w0 + 6; i < w1; i += 16) k3linje(T, [i, wy - 1], [i + 10, wy - 11]);
+    T.str(d.kort, (w0 + w1) / 2 - T.adv(d.kort, 0.5) / 2, wy - 18, null, 0.5);
+    T.pause(200);
+    k3linje(T, [r0, wy], [r0, ry]);
+    k3linje(T, [r0, ry], [r1, ry]);
+    k3linje(T, [r1, ry], [r1, wy]);
+    T.str('x', r0 - 12 - T.adv('x', 0.55), (wy + ry) / 2 + 8, BLUE, 0.55);
+    T.str('x', r1 + 12, (wy + ry) / 2 + 8, BLUE, 0.55);
+    var lt = d.L + '-2x';
+    T.str(lt, (r0 + r1) / 2 - T.adv(lt, 0.55) / 2, ry + 0.9 * F, BLUE, 0.55);
+    T.stepEnd();
+    y = 270;
+    k2rubrik(T, F, 'a) Arean är längd gånger bredd', padL, y);
+    svar(T, 'Svar: A(x)=x(' + d.L + '-2x)', padL, y);
+    tanke(y, [[['Arean är noll när någon']], [['av faktorerna är noll.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Nollställen', padL, y);
+    T.str('x=0  eller  ' + e2, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Löser den andra ekvationen', padL, y);
+    T.str(e2, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+2x', xw, e2);
+    T.str(d.L + '=2x', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/2', xw, d.L + '=2x');
+    T.str(d.h + '=x', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Symmetrilinjen ligger mitt']], [['emellan 0 och ' + d.h + '.']]]);
+    y += 4.6 * F;
+    xx = T.str('x_s=', padL, y);
+    xx = T.fracH('0+' + d.h, '2', xx, y);
+    T.str('=' + d.q, xx, y);
+    T.stepEnd();
+    tanke(y, [[['Talet framför x^2 blir -2, så']], [['arean är störst på symmetrilinjen.']]], 1.2);
+    y += 5.4 * F;
+    T.str('A(' + d.q + ')=' + d.q + '(' + d.L + '-2·' + d.q + ')', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.q + '·' + d.h + '=' + d.A, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: ' + d.A + ' m^2, med sidorna', d.q + ' m och ' + d.h + ' m'], padL, y, F);
+    return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-3.3 Exempel 2: priset som ger störst intäkt. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-maxintakt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('200-5x=0') + 1.8 * F;
+    tanke(20, [[['Intäkt är pris gånger antal.']], [['Båda ändras när priset höjs.']]], 0);
+    y = 240;
+    k2rubrik(T, F, 'a) Pris gånger antal', padL, y);
+    svar(T, 'Svar: I(x)=(20+x)(200-5x)', padL, y);
+    tanke(y, [[['Intäkten är noll när någon']], [['av faktorerna är noll.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Första faktorn är noll', padL, y);
+    T.str('20+x=0', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-20', xw, '20+x=0');
+    T.str('x=-20', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Andra faktorn är noll', padL, y);
+    T.str('200-5x=0', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+5x', xw, '200-5x=0');
+    T.str('200=5x', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/5', xw, '200=5x');
+    T.str('40=x', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Symmetrilinjen ligger mitt']], [['emellan -20 och 40.']]]);
+    y += 4.6 * F;
+    xx = T.str('x_s=', padL, y);
+    xx = T.fracH('-20+40', '2', xx, y);
+    T.str('=10', xx, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Priset höjs med 10 kr, till 30 kr', padL, y);
+    T.str('I(10)=(20+10)(200-5·10)', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=30·150=4 500', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Priset 30 kr ger den', 'största intäkten, 4 500 kr.'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-3.3 Exempel 3: portalen, en parabel ur bredd och höjd.
+   * Pennan lägger in koordinatsystemet med origo vid vänstra foten och
+   * ritar bågen y = −0,2x(x − 10). Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-portal', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var g = function (x) { return -0.2 * x * (x - 10); };
+    var xw = padL + T.adv('k·5·(5-10)=5') + 1.8 * F;
+    var A = k2axlar(T, F, { ox: 81, oy: 216, u: 27, xmin: 0, xmax: 11, ymin: 0, ymax: 5, xsc: 1, ysc: 1,
+      xs: k2steg(1, 11, 1), ys: k2steg(1, 5, 1), xt: [2, 4, 6, 8, 10], yt: [1, 2, 3, 4, 5], xu: 'm', yu: 'm' });
+    A.rita();
+    A.curve(g, 0, 10);
+    A.dot(5, 5, BLUE);
+    T.stepEnd();
+    y = A.oy + 3.6 * F;
+    tanke(y - 1.6 * F, [[['Origo vid vänstra foten: bågen skär']], [['x-axeln där x=0 och x=10.']]], 0);
+    y += 3.2 * F;
+    k2rubrik(T, F, 'a) Nollställen 0 och 10', padL, y);
+    T.str('y=k·x(x-10)', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Mitt på, där x=5, är']], [['höjden 5 m.']]]);
+    y += 4.6 * F;
+    k2rubrik(T, F, 'Sätter in x=5 och y=5', padL, y);
+    T.str('k·5·(5-10)=5', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('-25k=5', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/(-25)', xw, '-25k=5');
+    T.str('k=-0,2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: y=-0,2x(x-10)', padL, y);
+    y += 4.0 * F;
+    k2rubrik(T, F, 'b) Sätter in x=2', padL, y);
+    A.dot(2, g(2), BLUE);
+    T.str('y=-0,2·2·(2-10)', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=-0,4·(-8)=3,2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 3,2 m', padL, y);
+    tanke(y, [[['Bågen är symmetrisk kring x=5,']], [['så höjden är 3,2 m även i x=8.']]]);
+    y += 4.4 * F;
+    k3streck(T, A, 2, g(2), 8, g(8));
+    A.dot(8, g(8), BLUE);
+    k2rubrik(T, F, 'c) Från x=2 till x=8', padL, y);
+    T.str('8-2=6', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 6 m', padL, y);
+    return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
 })();

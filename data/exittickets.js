@@ -30345,6 +30345,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-3.1': [
+  {
+    question: 'Funktionen $f$ ges av $f(x) = 3x - 2$. Vad är $f(4)$?',
+    choices: [
+      '14',
+      '10',
+      '12',
+      '6',
+    ],
+    correct: 1,
+    why: [
+      'Det blir $3 \\cdot 4 + 2$, men det står minus.',
+      '$3 \\cdot 4 - 2 = 12 - 2 = 10$.',
+      '12 är bara $3 \\cdot 4$, utan $-2$.',
+      'Det är $4 + 4 - 2$, men $3x$ betyder 3 gånger $x$.',
+    ],
+  },
+  {
+    question: 'Funktionen $g$ ges av $g(x) = x^2 + 1$. Vad är $g(-3)$?',
+    choices: [
+      '$-8$',
+      '$-5$',
+      '7',
+      '10',
+    ],
+    correct: 3,
+    why: [
+      'Kvadraten på ett negativt tal är positiv.',
+      'Det är $-3 \\cdot 2 + 1$, men $x^2$ betyder $x$ gånger $x$.',
+      'Det är $9 - 2$, men det står $+1$.',
+      '$(-3)^2 = 9$, och $9 + 1 = 10$.',
+    ],
+  },
+  {
+    question: 'Vad är en funktions definitionsmängd?',
+    choices: [
+      'Alla $x$-värden som får sättas in',
+      'Alla $y$-värden som funktionen antar',
+      'Punkten där grafen skär $y$-axeln',
+      'Funktionens största värde',
+    ],
+    correct: 0,
+    why: [
+      'Definitionsmängden gäller $x$.',
+      'Det är värdemängden.',
+      'Det är ett enda funktionsvärde, $f(0)$.',
+      'Det största värdet hör till värdemängden.',
+    ],
+  },
+  {
+    question: 'En graf slutar i en tom ring i punkten $(4, 5)$. Vad betyder det?',
+    choices: [
+      'Punkten $(4, 5)$ hör till grafen',
+      'Grafen fortsätter efter $x = 4$',
+      'Punkten $(4, 5)$ hör inte till grafen',
+      '$f(4) = 0$',
+    ],
+    correct: 2,
+    why: [
+      'Det gäller en ifylld ring.',
+      'Grafen tar slut där.',
+      'En tom ring är inte med, en ifylld ring är med.',
+      'Ringen säger inget om att värdet är 0.',
+    ],
+  },
+],
+'ma2a-3.2': [
+  {
+    question: 'En parabel har nollställena $x = -3$ och $x = 5$. Var ligger symmetrilinjen?',
+    choices: [
+      '$x = 4$',
+      '$x = 1$',
+      '$x = 2$',
+      '$x = -1$',
+    ],
+    correct: 1,
+    why: [
+      'Det är halva avståndet, inte mittpunkten.',
+      '$\\dfrac{-3 + 5}{2} = 1$',
+      'Det är summan $-3 + 5$, som ska delas med 2.',
+      'Tecknet blev fel.',
+    ],
+  },
+  {
+    question: 'Vilken punkt har grafen till $f(x) = -2x^2 + x + 4$?',
+    choices: [
+      'En minimipunkt',
+      'Ingen extrempunkt',
+      'Två extrempunkter',
+      'En maximipunkt',
+    ],
+    correct: 3,
+    why: [
+      'Det gäller när talet framför $x^2$ är positivt.',
+      'Varje parabel har en extrempunkt.',
+      'En parabel har bara en.',
+      '$a = -2$ är negativt, så parabeln öppnar sig nedåt.',
+    ],
+  },
+  {
+    question: 'Var skär grafen till $f(x) = x^2 - 2x - 8$ $y$-axeln?',
+    choices: [
+      '$y = -8$',
+      '$y = 1$',
+      '$y = -2$',
+      '$y = 4$',
+    ],
+    correct: 0,
+    why: [
+      '$f(0) = c = -8$.',
+      'Det är talet framför $x^2$.',
+      'Det är talet framför $x$.',
+      'Det är ett nollställe, $x = 4$, på $x$-axeln.',
+    ],
+  },
+  {
+    question: 'Funktionen $f(x) = (x - 1)(x - 7)$ har symmetrilinjen $x = 4$. Vilket är det minsta värdet?',
+    choices: [
+      '4',
+      '7',
+      '$-9$',
+      '$-7$',
+    ],
+    correct: 2,
+    why: [
+      'Det är symmetrilinjen, inte funktionsvärdet.',
+      '7 är ett nollställe.',
+      '$f(4) = 3 \\cdot (-3) = -9$.',
+      '$-7$ är inte funktionsvärdet i $x = 4$.',
+    ],
+  },
+],
+'ma2a-3.3': [
+  {
+    question: 'En boll har höjden $h(t) = -5t^2 + 30t$. När är bollen som högst?',
+    choices: [
+      'Efter 3 s',
+      'Efter 6 s',
+      'Efter 30 s',
+      'Efter 5 s',
+    ],
+    correct: 0,
+    why: [
+      'Nollställena är 0 och 6, och mitt emellan är 3.',
+      '6 s är när bollen landar.',
+      '30 är talet framför $t$.',
+      '5 är talet framför $t^2$.',
+    ],
+  },
+  {
+    question: 'Ett staket på 40 m ska omge en rektangel på alla fyra sidor. Vilken är den största arean?',
+    choices: [
+      '$400\\ \\mathrm{m^2}$',
+      '$200\\ \\mathrm{m^2}$',
+      '$100\\ \\mathrm{m^2}$',
+      '$40\\ \\mathrm{m^2}$',
+    ],
+    correct: 2,
+    why: [
+      'Det är en kvadrat med sidan 20 m, som kräver 80 m staket.',
+      'Det är $10 \\cdot 20$, och det kräver 60 m staket.',
+      'Kvadraten med sidan 10 m ger $10 \\cdot 10 = 100$.',
+      '40 är staketets längd.',
+    ],
+  },
+  {
+    question: 'En hage mot en mur har arean $A(x) = x(30 - 2x)$. För vilket $x$ är arean störst?',
+    choices: [
+      '$x = 15$',
+      '$x = 7{,}5$',
+      '$x = 30$',
+      '$x = 10$',
+    ],
+    correct: 1,
+    why: [
+      '15 är ett nollställe, där arean är 0.',
+      'Nollställena är 0 och 15, och mitt emellan är 7,5.',
+      '30 är staketets längd.',
+      'Det ger $10 \\cdot 10 = 100$, mindre än $7{,}5 \\cdot 15 = 112{,}5$.',
+    ],
+  },
+  {
+    question: 'Varför sätter man in symmetrilinjens $x$ i funktionen?',
+    choices: [
+      'Funktionsvärdet är noll där',
+      'Grafen skär $y$-axeln där',
+      'Det ger nollställena',
+      'Extrempunkten ligger på symmetrilinjen',
+    ],
+    correct: 3,
+    why: [
+      'Funktionsvärdet är noll i nollställena.',
+      'Grafen skär $y$-axeln där $x = 0$.',
+      'Nollställena behövs för att hitta symmetrilinjen, inte tvärtom.',
+      'Där är funktionen störst eller minst.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

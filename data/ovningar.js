@@ -290628,6 +290628,1733 @@ $$ x = 100 $$
 **Svar:** Minus den fasta kostnaden.`,
         },
     ],
+    'ma2a-3.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 4x - 1$. Beräkna $f(3)$.`,
+            answer: { value: 11, unit: '' },
+            solution: `$$ f(3) = 4 \\cdot 3 - 1 = 12 - 1 = 11 $$
+
+**Svar:** $f(3) = 11$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 2x + 5$. Beräkna $f(-4)$.`,
+            answer: { value: -3, unit: '' },
+            solution: `Det negativa talet sätts in inom parentes:
+
+$$ f(-4) = 2 \\cdot (-4) + 5 = -8 + 5 = -3 $$
+
+**Svar:** $f(-4) = -3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $g$ ges av $g(x) = x^2 + 1$. Beräkna $g(3)$.`,
+            answer: { value: 10, unit: '' },
+            solution: `$$ g(3) = 3^2 + 1 = 9 + 1 = 10 $$
+
+**Svar:** $g(3) = 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `För en funktion $f$ gäller $f(2) = 7$. Vad betyder det för grafen?`,
+            choices: [
+                `Grafen går genom punkten $(7, 2)$`,
+                `Grafen går genom punkten $(2, 7)$`,
+                `Grafen skär $y$-axeln i 7`,
+                `Grafen lutar 7 steg uppåt`,
+            ],
+            correct: 1,
+            solution: `$f(2) = 7$ betyder att $y = 7$ när $x = 2$. Grafen går alltså genom punkten $(2, 7)$.
+
+**Svar:** Grafen går genom punkten $(2, 7)$.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 3x - 6$. Lös ekvationen $f(x) = 0$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$$ 3x - 6 = 0 $$
+
+Vi adderar 6 i båda led:
+
+$$ 3x = 6 $$
+
+Vi dividerar båda led med 3:
+
+$$ x = 2 $$
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Att hyra en släpvagn kostar 200 kr i grundavgift och 50 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 200 + 50t$. Släpvagnen får hyras i högst 6 timmar. Beräkna $K(2)$.`,
+            answer: { value: 300, unit: 'kr' },
+            solution: `Vi sätter in $t = 2$:
+
+$$ K(2) = 200 + 50 \\cdot 2 = 200 + 100 = 300 $$
+
+**Svar:** $K(2) = 300$`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidshemmet hyr en hoppborg för 400 kr i grundavgift och 100 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 400 + 100t$. Hoppborgen får hyras i högst 5 timmar. Beräkna $K(2)$.`,
+                    answer: { value: 600, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2$:
+
+$$ K(2) = 400 + 100 \\cdot 2 = 400 + 200 = 600 $$
+
+**Svar:** $K(2) = 600$`,
+                },
+                bygg: {
+                    question: `Att hyra en minigrävare kostar 600 kr i startavgift och 350 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 600 + 350t$. Grävaren hyrs ut i högst 8 timmar per dag. Beräkna $K(4)$.`,
+                    answer: { value: 2000, unit: 'kr' },
+                    solution: `Vi sätter in $t = 4$:
+
+$$ K(4) = 600 + 350 \\cdot 4 = 600 + 1\\,400 = 2\\,000 $$
+
+**Svar:** $K(4) = 2\\,000$`,
+                },
+                el: {
+                    question: `En elbil laddas. När laddningen börjar finns 20 kWh i batteriet, och laddaren ger 7 kWh per timme. Energin i kWh efter $t$ timmar är $E(t) = 20 + 7t$. Batteriet rymmer 62 kWh, så laddningen pågår i högst 6 timmar. Beräkna $E(2)$.`,
+                    answer: { value: 34, unit: 'kWh' },
+                    solution: `Vi sätter in $t = 2$:
+
+$$ E(2) = 20 + 7 \\cdot 2 = 20 + 14 = 34 $$
+
+**Svar:** $E(2) = 34$`,
+                },
+                fordon: {
+                    question: `Att hyra en lastbil kostar 900 kr per dygn och 12 kr per kilometer. Kostnaden i kronor för ett dygn då man kör $s$ km är $K(s) = 900 + 12s$. Under ett dygn får man köra högst 300 km. Beräkna $K(100)$.`,
+                    answer: { value: 2100, unit: 'kr' },
+                    solution: `Vi sätter in $s = 100$:
+
+$$ K(100) = 900 + 12 \\cdot 100 = 900 + 1\\,200 = 2\\,100 $$
+
+**Svar:** $K(100) = 2\\,100$`,
+                },
+                frisor: {
+                    question: `En salong hyr ut en arbetsplats för 150 kr i grundavgift och 90 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 150 + 90t$. Arbetsplatsen hyrs ut i högst 8 timmar per dag. Beräkna $K(2)$.`,
+                    answer: { value: 330, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2$:
+
+$$ K(2) = 150 + 90 \\cdot 2 = 150 + 180 = 330 $$
+
+**Svar:** $K(2) = 330$`,
+                },
+                handel: {
+                    question: `En butik hyr en reklamskylt för 300 kr i startavgift och 40 kr per dag. Kostnaden i kronor för $d$ dagar är $K(d) = 300 + 40d$. Skylten hyrs ut i högst 30 dagar. Beräkna $K(10)$.`,
+                    answer: { value: 700, unit: 'kr' },
+                    solution: `Vi sätter in $d = 10$:
+
+$$ K(10) = 300 + 40 \\cdot 10 = 300 + 400 = 700 $$
+
+**Svar:** $K(10) = 700$`,
+                },
+                hotell: {
+                    question: `Hotellet hyr ut ett konferensrum för 800 kr i grundavgift och 250 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 800 + 250t$. Rummet hyrs ut i högst 9 timmar per dag. Beräkna $K(2)$.`,
+                    answer: { value: 1300, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2$:
+
+$$ K(2) = 800 + 250 \\cdot 2 = 800 + 500 = 1\\,300 $$
+
+**Svar:** $K(2) = 1\\,300$`,
+                },
+                industri: {
+                    question: `En tank innehåller 10 liter olja och fylls på med 4 liter per minut. Volymen i liter efter $t$ minuter är $V(t) = 10 + 4t$. Tanken rymmer 50 liter, så påfyllningen pågår i högst 10 minuter. Beräkna $V(3)$.`,
+                    answer: { value: 22, unit: 'liter' },
+                    solution: `Vi sätter in $t = 3$:
+
+$$ V(3) = 10 + 4 \\cdot 3 = 10 + 12 = 22 $$
+
+**Svar:** $V(3) = 22$`,
+                },
+                natur: {
+                    question: `Ett vattenkar till korna innehåller 200 liter och fylls på med 25 liter per minut. Volymen i liter efter $t$ minuter är $V(t) = 200 + 25t$. Karet rymmer 500 liter, så påfyllningen pågår i högst 12 minuter. Beräkna $V(4)$.`,
+                    answer: { value: 300, unit: 'liter' },
+                    solution: `Vi sätter in $t = 4$:
+
+$$ V(4) = 200 + 25 \\cdot 4 = 200 + 100 = 300 $$
+
+**Svar:** $V(4) = 300$`,
+                },
+                restaurang: {
+                    question: `En ugn har temperaturen 20 °C när den slås på och blir 15 °C varmare per minut. Temperaturen i °C efter $t$ minuter är $T(t) = 20 + 15t$. Ugnen slutar värmas vid 230 °C, alltså efter högst 14 minuter. Beräkna $T(6)$.`,
+                    answer: { value: 110, unit: '°C' },
+                    solution: `Vi sätter in $t = 6$:
+
+$$ T(6) = 20 + 15 \\cdot 6 = 20 + 90 = 110 $$
+
+**Svar:** $T(6) = 110$`,
+                },
+                vvs: {
+                    question: `Att hyra en rörinspektionskamera kostar 400 kr i startavgift och 150 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 400 + 150t$. Kameran hyrs ut i högst 8 timmar per dag. Beräkna $K(2)$.`,
+                    answer: { value: 700, unit: 'kr' },
+                    solution: `Vi sätter in $t = 2$:
+
+$$ K(2) = 400 + 150 \\cdot 2 = 400 + 300 = 700 $$
+
+**Svar:** $K(2) = 700$`,
+                },
+                vard: {
+                    question: `En droppåse innehåller 500 ml och töms med 125 ml per timme. Volymen i ml som finns kvar efter $t$ timmar är $V(t) = 500 - 125t$. Påsen är tom efter 4 timmar. Beräkna $V(1)$.`,
+                    answer: { value: 375, unit: 'ml' },
+                    solution: `Vi sätter in $t = 1$:
+
+$$ V(1) = 500 - 125 \\cdot 1 = 500 - 125 = 375 $$
+
+**Svar:** $V(1) = 375$`,
+                },
+            },
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett ljus är 20 cm långt och brinner ned 2,5 cm per timme. Längden i cm efter $t$ timmar är $L(t) = 20 - 2{,}5t$. Vilken definitionsmängd är rimlig?`,
+            choices: [
+                `$0 \\leq t \\leq 20$`,
+                `$t \\geq 0$`,
+                `$-8 \\leq t \\leq 8$`,
+                `$0 \\leq t \\leq 8$`,
+            ],
+            correct: 3,
+            solution: `Tiden kan inte vara negativ. Ljuset är slut när $L(t) = 0$:
+
+$$ 20 - 2{,}5t = 0 $$
+
+$$ 2{,}5t = 20 $$
+
+$$ t = 8 $$
+
+**Svar:** $0 \\leq t \\leq 8$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = x^2 - 3x$. Beräkna $f(-2)$.`,
+            answer: { value: 10, unit: '' },
+            solution: `Det negativa talet sätts in inom parentes, också i kvadraten:
+
+$$ f(-2) = (-2)^2 - 3 \\cdot (-2) = 4 + 6 = 10 $$
+
+**Svar:** $f(-2) = 10$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 5 - 2x$. Lös ekvationen $f(x) = 11$.`,
+            answer: { value: -3, unit: '' },
+            solution: `$$ 5 - 2x = 11 $$
+
+Vi subtraherar 5 i båda led:
+
+$$ -2x = 6 $$
+
+Vi dividerar båda led med $-2$:
+
+$$ x = -3 $$
+
+**Svar:** $x = -3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Att hyra en släpvagn kostar 200 kr i grundavgift och 50 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 200 + 50t$. Släpvagnen får hyras i högst 6 timmar. För vilket värde på $t$ är $K(t) = 450$?`,
+            answer: { value: 5, unit: 'timmar' },
+            solution: `$$ 200 + 50t = 450 $$
+
+Vi subtraherar 200 i båda led:
+
+$$ 50t = 250 $$
+
+Vi dividerar båda led med 50:
+
+$$ t = 5 $$
+
+**Svar:** 5 timmar`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Fritidshemmet hyr en hoppborg för 400 kr i grundavgift och 100 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 400 + 100t$. Hoppborgen får hyras i högst 5 timmar. För vilket värde på $t$ är $K(t) = 800$?`,
+                    answer: { value: 4, unit: 'timmar' },
+                    solution: `$$ 400 + 100t = 800 $$
+
+Vi subtraherar 400 i båda led:
+
+$$ 100t = 400 $$
+
+Vi dividerar båda led med 100:
+
+$$ t = 4 $$
+
+**Svar:** 4 timmar`,
+                },
+                bygg: {
+                    question: `Att hyra en minigrävare kostar 600 kr i startavgift och 350 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 600 + 350t$. Grävaren hyrs ut i högst 8 timmar per dag. För vilket värde på $t$ är $K(t) = 2\\,350$?`,
+                    answer: { value: 5, unit: 'timmar' },
+                    solution: `$$ 600 + 350t = 2\\,350 $$
+
+Vi subtraherar 600 i båda led:
+
+$$ 350t = 1\\,750 $$
+
+Vi dividerar båda led med 350:
+
+$$ t = 5 $$
+
+**Svar:** 5 timmar`,
+                },
+                el: {
+                    question: `En elbil laddas. När laddningen börjar finns 20 kWh i batteriet, och laddaren ger 7 kWh per timme. Energin i kWh efter $t$ timmar är $E(t) = 20 + 7t$. Batteriet rymmer 62 kWh, så laddningen pågår i högst 6 timmar. För vilket värde på $t$ är $E(t) = 55$?`,
+                    answer: { value: 5, unit: 'timmar' },
+                    solution: `$$ 20 + 7t = 55 $$
+
+Vi subtraherar 20 i båda led:
+
+$$ 7t = 35 $$
+
+Vi dividerar båda led med 7:
+
+$$ t = 5 $$
+
+**Svar:** 5 timmar`,
+                },
+                fordon: {
+                    question: `Att hyra en lastbil kostar 900 kr per dygn och 12 kr per kilometer. Kostnaden i kronor för ett dygn då man kör $s$ km är $K(s) = 900 + 12s$. Under ett dygn får man köra högst 300 km. För vilket värde på $s$ är $K(s) = 3\\,900$?`,
+                    answer: { value: 250, unit: 'km' },
+                    solution: `$$ 900 + 12s = 3\\,900 $$
+
+Vi subtraherar 900 i båda led:
+
+$$ 12s = 3\\,000 $$
+
+Vi dividerar båda led med 12:
+
+$$ s = 250 $$
+
+**Svar:** 250 km`,
+                },
+                frisor: {
+                    question: `En salong hyr ut en arbetsplats för 150 kr i grundavgift och 90 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 150 + 90t$. Arbetsplatsen hyrs ut i högst 8 timmar per dag. För vilket värde på $t$ är $K(t) = 690$?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 150 + 90t = 690 $$
+
+Vi subtraherar 150 i båda led:
+
+$$ 90t = 540 $$
+
+Vi dividerar båda led med 90:
+
+$$ t = 6 $$
+
+**Svar:** 6 timmar`,
+                },
+                handel: {
+                    question: `En butik hyr en reklamskylt för 300 kr i startavgift och 40 kr per dag. Kostnaden i kronor för $d$ dagar är $K(d) = 300 + 40d$. Skylten hyrs ut i högst 30 dagar. För vilket värde på $d$ är $K(d) = 1\\,100$?`,
+                    answer: { value: 20, unit: 'dagar' },
+                    solution: `$$ 300 + 40d = 1\\,100 $$
+
+Vi subtraherar 300 i båda led:
+
+$$ 40d = 800 $$
+
+Vi dividerar båda led med 40:
+
+$$ d = 20 $$
+
+**Svar:** 20 dagar`,
+                },
+                hotell: {
+                    question: `Hotellet hyr ut ett konferensrum för 800 kr i grundavgift och 250 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 800 + 250t$. Rummet hyrs ut i högst 9 timmar per dag. För vilket värde på $t$ är $K(t) = 2\\,300$?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 800 + 250t = 2\\,300 $$
+
+Vi subtraherar 800 i båda led:
+
+$$ 250t = 1\\,500 $$
+
+Vi dividerar båda led med 250:
+
+$$ t = 6 $$
+
+**Svar:** 6 timmar`,
+                },
+                industri: {
+                    question: `En tank innehåller 10 liter olja och fylls på med 4 liter per minut. Volymen i liter efter $t$ minuter är $V(t) = 10 + 4t$. Tanken rymmer 50 liter, så påfyllningen pågår i högst 10 minuter. För vilket värde på $t$ är $V(t) = 42$?`,
+                    answer: { value: 8, unit: 'minuter' },
+                    solution: `$$ 10 + 4t = 42 $$
+
+Vi subtraherar 10 i båda led:
+
+$$ 4t = 32 $$
+
+Vi dividerar båda led med 4:
+
+$$ t = 8 $$
+
+**Svar:** 8 minuter`,
+                },
+                natur: {
+                    question: `Ett vattenkar till korna innehåller 200 liter och fylls på med 25 liter per minut. Volymen i liter efter $t$ minuter är $V(t) = 200 + 25t$. Karet rymmer 500 liter, så påfyllningen pågår i högst 12 minuter. För vilket värde på $t$ är $V(t) = 450$?`,
+                    answer: { value: 10, unit: 'minuter' },
+                    solution: `$$ 200 + 25t = 450 $$
+
+Vi subtraherar 200 i båda led:
+
+$$ 25t = 250 $$
+
+Vi dividerar båda led med 25:
+
+$$ t = 10 $$
+
+**Svar:** 10 minuter`,
+                },
+                restaurang: {
+                    question: `En ugn har temperaturen 20 °C när den slås på och blir 15 °C varmare per minut. Temperaturen i °C efter $t$ minuter är $T(t) = 20 + 15t$. Ugnen slutar värmas vid 230 °C, alltså efter högst 14 minuter. För vilket värde på $t$ är $T(t) = 200$?`,
+                    answer: { value: 12, unit: 'minuter' },
+                    solution: `$$ 20 + 15t = 200 $$
+
+Vi subtraherar 20 i båda led:
+
+$$ 15t = 180 $$
+
+Vi dividerar båda led med 15:
+
+$$ t = 12 $$
+
+**Svar:** 12 minuter`,
+                },
+                vvs: {
+                    question: `Att hyra en rörinspektionskamera kostar 400 kr i startavgift och 150 kr per timme. Kostnaden i kronor för $t$ timmar är $K(t) = 400 + 150t$. Kameran hyrs ut i högst 8 timmar per dag. För vilket värde på $t$ är $K(t) = 1\\,300$?`,
+                    answer: { value: 6, unit: 'timmar' },
+                    solution: `$$ 400 + 150t = 1\\,300 $$
+
+Vi subtraherar 400 i båda led:
+
+$$ 150t = 900 $$
+
+Vi dividerar båda led med 150:
+
+$$ t = 6 $$
+
+**Svar:** 6 timmar`,
+                },
+                vard: {
+                    question: `En droppåse innehåller 500 ml och töms med 125 ml per timme. Volymen i ml som finns kvar efter $t$ timmar är $V(t) = 500 - 125t$. Påsen är tom efter 4 timmar. För vilket värde på $t$ är $V(t) = 125$?`,
+                    answer: { value: 3, unit: 'timmar' },
+                    solution: `$$ 500 - 125t = 125 $$
+
+Vi subtraherar 500 i båda led:
+
+$$ -125t = -375 $$
+
+Vi dividerar båda led med $-125$:
+
+$$ t = 3 $$
+
+**Svar:** 3 timmar`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 3x + 2$. Vilket uttryck är $f(2a)$?`,
+            choices: [
+                `$6a + 2$`,
+                `$3a + 2$`,
+                `$6a + 4$`,
+                `$2a + 2$`,
+            ],
+            correct: 0,
+            solution: `Vi sätter in $2a$ i stället för $x$:
+
+$$ f(2a) = 3 \\cdot 2a + 2 = 6a + 2 $$
+
+**Svar:** $6a + 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 2x + 1$ har definitionsmängden $0 \\leq x \\leq 5$. Vilken är värdemängden?`,
+            choices: [
+                `$0 \\leq f(x) \\leq 5$`,
+                `$0 \\leq f(x) \\leq 11$`,
+                `$1 \\leq f(x) \\leq 11$`,
+                `$1 \\leq f(x) \\leq 10$`,
+            ],
+            correct: 2,
+            solution: `Funktionen ökar när $x$ ökar, så det minsta värdet fås vid $x = 0$ och det största vid $x = 5$:
+
+$$ f(0) = 2 \\cdot 0 + 1 = 1 $$
+
+$$ f(5) = 2 \\cdot 5 + 1 = 11 $$
+
+**Svar:** $1 \\leq f(x) \\leq 11$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = x^2 - 4$. Lös ekvationen $f(x) = 5$.`,
+            choices: [
+                `$x = 3$`,
+                `$x = 3$ och $x = -3$`,
+                `$x = 9$`,
+                `$x = 1$`,
+            ],
+            correct: 1,
+            solution: `$$ x^2 - 4 = 5 $$
+
+Vi adderar 4 i båda led:
+
+$$ x^2 = 9 $$
+
+$$ x = \\pm\\sqrt{9} $$
+
+$$ x = \\pm 3 $$
+
+**Svar:** $x = 3$ och $x = -3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En vattentank innehåller 600 liter och töms med 40 liter per minut. Volymen i liter efter $t$ minuter är $V(t) = 600 - 40t$. Vilken är funktionens värdemängd?`,
+            choices: [
+                `$0 \\leq V(t) \\leq 15$`,
+                `$-40 \\leq V(t) \\leq 600$`,
+                `$V(t) \\geq 600$`,
+                `$0 \\leq V(t) \\leq 600$`,
+            ],
+            correct: 3,
+            solution: `Tanken är full, 600 liter, när $t = 0$, och volymen minskar ned till 0 liter när tanken är tom. Funktionen antar alla värden däremellan.
+
+**Svar:** $0 \\leq V(t) \\leq 600$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 2x - 3$. Lös ekvationen $f(a + 1) = 7$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vi sätter in $a + 1$ i stället för $x$:
+
+$$ 2(a + 1) - 3 = 7 $$
+
+$$ 2a + 2 - 3 = 7 $$
+
+$$ 2a - 1 = 7 $$
+
+Vi adderar 1 i båda led:
+
+$$ 2a = 8 $$
+
+Vi dividerar båda led med 2:
+
+$$ a = 4 $$
+
+**Svar:** $a = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = 3x + 1$. Beräkna $f(x + 2) - f(x)$.`,
+            answer: { value: 6, unit: '' },
+            solution: `$$ f(x + 2) = 3(x + 2) + 1 = 3x + 6 + 1 = 3x + 7 $$
+
+$$ f(x + 2) - f(x) = (3x + 7) - (3x + 1) = 3x + 7 - 3x - 1 = 6 $$
+
+**Svar:** 6`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = kx + 4$, och $f(2) = 10$. Bestäm $k$.`,
+            answer: { value: 3, unit: '' },
+            solution: `$f(2) = 10$ ger
+
+$$ k \\cdot 2 + 4 = 10 $$
+
+Vi subtraherar 4 i båda led:
+
+$$ 2k = 6 $$
+
+Vi dividerar båda led med 2:
+
+$$ k = 3 $$
+
+**Svar:** $k = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = x^2 - 2x - 3$. Grafen skär linjen $y = -3$ där $x = 0$ och $x = 2$. Lös ekvationen $f(a + 1) = -3$.`,
+            choices: [
+                `$a = -1$ och $a = 1$`,
+                `$a = 0$ och $a = 2$`,
+                `$a = 1$ och $a = 3$`,
+                `$a = -3$`,
+            ],
+            correct: 0,
+            solution: `$f(x) = -3$ har lösningarna $x = 0$ och $x = 2$. Därför måste $a + 1$ vara 0 eller 2:
+
+$$ a + 1 = 0 \\quad \\text{ger} \\quad a = -1 $$
+
+$$ a + 1 = 2 \\quad \\text{ger} \\quad a = 1 $$
+
+**Svar:** $a = -1$ och $a = 1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel har omkretsen 20 cm. Arean i cm² när ena sidan är $x$ cm är $A(x) = x(10 - x)$. Vilken är funktionens definitionsmängd?`,
+            choices: [
+                `$0 \\leq x \\leq 20$`,
+                `$0 < x < 20$`,
+                `$0 < x < 10$`,
+                `$x > 0$`,
+            ],
+            correct: 2,
+            solution: `Båda sidorna måste vara längre än 0. Den ena sidan är $x$ och den andra $10 - x$, så $x > 0$ och $10 - x > 0$, alltså $x < 10$.
+
+**Svar:** $0 < x < 10$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Grafen till $f(x) = 2x + b$ går genom punkten $(1, 5)$. Beräkna $f(10)$.`,
+            answer: { value: 23, unit: '' },
+            solution: `Punkten $(1, 5)$ betyder att $f(1) = 5$:
+
+$$ 2 \\cdot 1 + b = 5 $$
+
+$$ b = 3 $$
+
+Alltså är $f(x) = 2x + 3$, och
+
+$$ f(10) = 2 \\cdot 10 + 3 = 23 $$
+
+**Svar:** $f(10) = 23$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f$ ges av $f(x) = x^2$. Beräkna $f(3) + f(-3)$.`,
+            answer: { value: 18, unit: '' },
+            solution: `$$ f(3) = 3^2 = 9 $$
+
+$$ f(-3) = (-3)^2 = 9 $$
+
+$$ f(3) + f(-3) = 9 + 9 = 18 $$
+
+**Svar:** 18`,
+        },
+    ],
+    'ma2a-3.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm nollställena till $f(x) = x^2 - 4x + 3$.`,
+            choices: [
+                `$x = -1$ och $x = -3$`,
+                `$x = 1$ och $x = 3$`,
+                `$x = 3$`,
+                `$x = 0$ och $x = 4$`,
+            ],
+            correct: 1,
+            solution: `Vi löser $x^2 - 4x + 3 = 0$ med *pq*-formeln, $p = -4$ och $q = 3$:
+
+$$ x = 2 \\pm \\sqrt{2^2 - 3} = 2 \\pm 1 $$
+
+$$ x_1 = 2 + 1 = 3 \\qquad x_2 = 2 - 1 = 1 $$
+
+**Svar:** $x = 1$ och $x = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En parabel har nollställena $x = -2$ och $x = 6$. Bestäm symmetrilinjen $x_s$.`,
+            answer: { value: 2, unit: '' },
+            solution: `Symmetrilinjen ligger mitt emellan nollställena:
+
+$$ x_s = \\dfrac{-2 + 6}{2} = 2 $$
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Var skär grafen till $f(x) = 2x^2 - 3x + 7$ $y$-axeln? Ange $y$-värdet.`,
+            answer: { value: 7, unit: '' },
+            solution: `Grafen skär $y$-axeln där $x = 0$:
+
+$$ f(0) = 2 \\cdot 0^2 - 3 \\cdot 0 + 7 = 7 $$
+
+**Svar:** I $y = 7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Har grafen till $f(x) = -3x^2 + x + 1$ en maximipunkt eller en minimipunkt?`,
+            choices: [
+                `En minimipunkt`,
+                `Båda`,
+                `Ingen av dem`,
+                `En maximipunkt`,
+            ],
+            correct: 3,
+            solution: `Talet framför $x^2$ är $-3$, alltså negativt. Parabeln öppnar sig nedåt och har en högsta punkt.
+
+**Svar:** En maximipunkt`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = x^2 - 4x + 1$ har symmetrilinjen $x = 2$. Bestäm funktionens minsta värde.`,
+            answer: { value: -3, unit: '' },
+            solution: `Minimipunkten ligger på symmetrilinjen. Vi sätter in $x = 2$:
+
+$$ f(2) = 2^2 - 4 \\cdot 2 + 1 = 4 - 8 + 1 = -3 $$
+
+**Svar:** $-3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm nollställena till $f(x) = x^2 - 9$.`,
+            choices: [
+                `$x = 3$ och $x = -3$`,
+                `$x = 9$`,
+                `$x = 3$`,
+                `$x = 81$`,
+            ],
+            correct: 0,
+            solution: `$$ x^2 - 9 = 0 $$
+
+Vi adderar 9 i båda led:
+
+$$ x^2 = 9 $$
+
+$$ x = \\pm\\sqrt{9} $$
+
+$$ x = \\pm 3 $$
+
+**Svar:** $x = 3$ och $x = -3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En parabel öppnar sig nedåt och har extrempunkten $(2, 5)$. Vilket är funktionens största värde?`,
+            answer: { value: 5, unit: '' },
+            solution: `Parabeln öppnar sig nedåt, så extrempunkten är en maximipunkt. Det största värdet är dess $y$-värde.
+
+**Svar:** 5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm nollställena till $f(x) = x^2 + 2x - 8$.`,
+            choices: [
+                `$x = -2$ och $x = 4$`,
+                `$x = 1$ och $x = -8$`,
+                `$x = 2$ och $x = -4$`,
+                `$x = 8$`,
+            ],
+            correct: 2,
+            solution: `*pq*-formeln med $p = 2$ och $q = -8$:
+
+$$ x = -1 \\pm \\sqrt{1^2 + 8} = -1 \\pm \\sqrt{9} = -1 \\pm 3 $$
+
+$$ x_1 = -1 + 3 = 2 \\qquad x_2 = -1 - 3 = -4 $$
+
+**Svar:** $x = 2$ och $x = -4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm minimipunkten till $f(x) = x^2 - 8x + 12$.`,
+            choices: [
+                `$(-4, 4)$`,
+                `$(4, -4)$`,
+                `$(4, 12)$`,
+                `$(2, 0)$`,
+            ],
+            correct: 1,
+            solution: `Nollställena: $x = 4 \\pm \\sqrt{4^2 - 12} = 4 \\pm 2$, alltså $x = 2$ och $x = 6$.
+
+$$ x_s = \\dfrac{2 + 6}{2} = 4 $$
+
+$$ f(4) = 4^2 - 8 \\cdot 4 + 12 = 16 - 32 + 12 = -4 $$
+
+**Svar:** $(4, -4)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm det största värdet för $f(x) = -x^2 + 6x$.`,
+            answer: { value: 9, unit: '' },
+            solution: `Nollställena: $-x^2 + 6x = -x(x - 6) = 0$ ger $x = 0$ och $x = 6$.
+
+$$ x_s = \\dfrac{0 + 6}{2} = 3 $$
+
+$$ f(3) = -(3^2) + 6 \\cdot 3 = -9 + 18 = 9 $$
+
+**Svar:** 9`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = x^2 + 4x + 7$ saknar nollställen. Bestäm ändå symmetrilinjen $x_s$.`,
+            answer: { value: -2, unit: '' },
+            solution: `Med $p = 4$ är symmetrilinjen talet före $\\pm$ i *pq*-formeln:
+
+$$ x_s = -\\dfrac{p}{2} = -\\dfrac{4}{2} = -2 $$
+
+**Svar:** $x = -2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En parabel har ett nollställe i $x = 1$ och symmetrilinjen $x = 4$. Var ligger det andra nollstället?`,
+            answer: { value: 7, unit: '' },
+            solution: `Nollställena ligger lika långt från symmetrilinjen. Från 1 till 4 är det 3 steg, och 3 steg till ger
+
+$$ 4 + 3 = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm det minsta värdet för $f(x) = 2x^2 - 8x + 6$.`,
+            answer: { value: -2, unit: '' },
+            solution: `Nollställena: vi dividerar $2x^2 - 8x + 6 = 0$ med 2 och får $x^2 - 4x + 3 = 0$, så $x = 2 \\pm 1$, alltså $x = 1$ och $x = 3$.
+
+$$ x_s = \\dfrac{1 + 3}{2} = 2 $$
+
+$$ f(2) = 2 \\cdot 2^2 - 8 \\cdot 2 + 6 = 8 - 16 + 6 = -2 $$
+
+**Svar:** $-2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm symmetrilinjen $x_s$ till $f(x) = (x - 3)(x + 5)$.`,
+            answer: { value: -1, unit: '' },
+            solution: `Produkten är noll när $x - 3 = 0$ eller $x + 5 = 0$, alltså i $x = 3$ och $x = -5$.
+
+$$ x_s = \\dfrac{3 + (-5)}{2} = -1 $$
+
+**Svar:** $x = -1$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En parabel har nollställena $x = 1$ och $x = 3$ och skär $y$-axeln i $y = 6$. Den kan skrivas $f(x) = a(x - 1)(x - 3)$. Bestäm $a$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$f(0) = 6$ ger
+
+$$ a(0 - 1)(0 - 3) = 6 $$
+
+$$ 3a = 6 $$
+
+$$ a = 2 $$
+
+**Svar:** $a = 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = x^2 - 6x + c$ har det minsta värdet 4. Bestäm $c$.`,
+            answer: { value: 13, unit: '' },
+            solution: `Symmetrilinjen är $x_s = -\\dfrac{-6}{2} = 3$, och där är funktionsvärdet 4:
+
+$$ 3^2 - 6 \\cdot 3 + c = 4 $$
+
+$$ -9 + c = 4 $$
+
+$$ c = 13 $$
+
+**Svar:** $c = 13$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm värdemängden till $f(x) = -x^2 + 4x + 1$.`,
+            choices: [
+                `$f(x) \\geq 5$`,
+                `$f(x) \\leq 1$`,
+                `$f(x) \\leq 2$`,
+                `$f(x) \\leq 5$`,
+            ],
+            correct: 3,
+            solution: `Vi skriver om $-x^2 + 4x + 1 = 0$ till $x^2 - 4x - 1 = 0$. Symmetrilinjen är talet före $\\pm$ i *pq*-formeln, $x_s = 2$.
+
+$$ f(2) = -(2^2) + 4 \\cdot 2 + 1 = -4 + 8 + 1 = 5 $$
+
+Talet framför $x^2$ är negativt, så 5 är det största värdet.
+
+**Svar:** $f(x) \\leq 5$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Grafen till $f(x) = x^2 + bx + 5$ har symmetrilinjen $x = 3$. Bestäm $b$.`,
+            answer: { value: -6, unit: '' },
+            solution: `Symmetrilinjen är $x_s = -\\dfrac{b}{2}$:
+
+$$ -\\dfrac{b}{2} = 3 $$
+
+Vi multiplicerar båda led med $-2$:
+
+$$ b = -6 $$
+
+**Svar:** $b = -6$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hur många nollställen har $f(x) = x^2 - 4x + 4$?`,
+            answer: { value: 1, unit: 'st' },
+            solution: `*pq*-formeln ger
+
+$$ x = 2 \\pm \\sqrt{2^2 - 4} = 2 \\pm \\sqrt{0} = 2 $$
+
+Roten är noll, så det finns bara ett nollställe. Parabeln nuddar $x$-axeln i sin minimipunkt.
+
+**Svar:** 1 nollställe`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm maximipunkten till $f(x) = -2x^2 + 8x - 6$.`,
+            choices: [
+                `$(2, 2)$`,
+                `$(2, -6)$`,
+                `$(-2, 2)$`,
+                `$(4, -6)$`,
+            ],
+            correct: 0,
+            solution: `Vi dividerar $-2x^2 + 8x - 6 = 0$ med $-2$: $x^2 - 4x + 3 = 0$, så $x = 2 \\pm 1$, alltså $x = 1$ och $x = 3$.
+
+$$ x_s = \\dfrac{1 + 3}{2} = 2 $$
+
+$$ f(2) = -2 \\cdot 2^2 + 8 \\cdot 2 - 6 = -8 + 16 - 6 = 2 $$
+
+**Svar:** $(2, 2)$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En parabel har symmetrilinjen $x = 2$ och går genom punkten $(5, 7)$. Vilken annan punkt ligger säkert på parabeln?`,
+            choices: [
+                `$(2, 7)$`,
+                `$(5, -7)$`,
+                `$(-1, 7)$`,
+                `$(-5, 7)$`,
+            ],
+            correct: 2,
+            solution: `Punkten $(5, 7)$ ligger 3 steg till höger om symmetrilinjen. Spegelbilden ligger 3 steg till vänster, på samma höjd:
+
+$$ 2 - 3 = -1 $$
+
+**Svar:** $(-1, 7)$`,
+        },
+    ],
+    'ma2a-3.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En boll kastas rakt upp. Höjden i meter efter $t$ sekunder är $h(t) = -5t^2 + 20t$. Hur högt kommer bollen?`,
+            answer: { value: 20, unit: 'm' },
+            solution: `Nollställen: $h(t) = 5t(4 - t) = 0$ ger $t = 0$ och $t = 4$.
+
+$$ t_s = \\dfrac{0 + 4}{2} = 2 $$
+
+$$ h(2) = -5 \\cdot 2^2 + 20 \\cdot 2 = -20 + 40 = 20 $$
+
+**Svar:** 20 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Arean av en rektangel är $A(x) = x(12 - x)$. Bestäm den största arean.`,
+            answer: { value: 36, unit: '' },
+            solution: `Nollställena är $x = 0$ och $x = 12$, så symmetrilinjen är
+
+$$ x_s = \\dfrac{0 + 12}{2} = 6 $$
+
+$$ A(6) = 6(12 - 6) = 6 \\cdot 6 = 36 $$
+
+**Svar:** 36`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En funktion beskriver en storhet som ska bli så stor som möjligt. Var finns det största värdet om grafen är en parabel som öppnar sig nedåt?`,
+            choices: [
+                `I nollställena`,
+                `I maximipunkten`,
+                `Där grafen skär $y$-axeln`,
+                `I minimipunkten`,
+            ],
+            correct: 1,
+            solution: `En parabel som öppnar sig nedåt har en högsta punkt, maximipunkten. Där är funktionsvärdet störst.
+
+**Svar:** I maximipunkten`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vinsten i kronor när $x$ varor säljs är $V(x) = -x^2 + 40x - 300$. Nollställena är $x = 10$ och $x = 30$. För vilket $x$ är vinsten störst?`,
+            answer: { value: 20, unit: 'varor' },
+            solution: `Den största vinsten finns på symmetrilinjen, mitt emellan nollställena:
+
+$$ x_s = \\dfrac{10 + 30}{2} = 20 $$
+
+**Svar:** 20 varor`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Intäkten i kronor är $I(x) = x(100 - x)$. Bestäm den största intäkten.`,
+            answer: { value: 2500, unit: 'kr' },
+            solution: `Nollställena är $x = 0$ och $x = 100$, så
+
+$$ x_s = \\dfrac{0 + 100}{2} = 50 $$
+
+$$ I(50) = 50(100 - 50) = 50 \\cdot 50 = 2\\,500 $$
+
+**Svar:** 2 500 kr`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = x^2 - 10x + 30$ har symmetrilinjen $x = 5$. Bestäm det minsta värdet.`,
+            answer: { value: 5, unit: '' },
+            solution: `$$ f(5) = 5^2 - 10 \\cdot 5 + 30 = 25 - 50 + 30 = 5 $$
+
+**Svar:** 5`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett staket på 20 m ska omge en rektangel på alla fyra sidor. Vilken rektangel får störst area?`,
+            choices: [
+                `En rektangel med sidorna 2 m och 8 m`,
+                `En rektangel med sidorna 4 m och 6 m`,
+                `Alla får samma area`,
+                `En kvadrat med sidan 5 m`,
+            ],
+            correct: 3,
+            solution: `Halva omkretsen är 10 m, så sidorna är $x$ och $10 - x$. Arean $A(x) = x(10 - x)$ har nollställena 0 och 10, och symmetrilinjen $x = 5$. Då är båda sidorna 5 m.
+
+**Svar:** En kvadrat med sidan 5 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett kaninhägn ska byggas mot en husvägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 32 m nät. Bestäm den största möjliga arean.`,
+            answer: { value: 128, unit: 'm²' },
+            solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(32 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 16$, så
+
+$$ x_s = \\dfrac{0 + 16}{2} = 8 $$
+
+$$ A(8) = 8(32 - 2 \\cdot 8) = 8 \\cdot 16 = 128 $$
+
+**Svar:** $128\\ \\mathrm{m^2}$`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En lekyta ska hägnas in mot förskolans vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 40 m staket. Bestäm den största möjliga arean.`,
+                    answer: { value: 200, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(40 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 20$, så
+
+$$ x_s = \\dfrac{0 + 20}{2} = 10 $$
+
+$$ A(10) = 10(40 - 2 \\cdot 10) = 10 \\cdot 20 = 200 $$
+
+**Svar:** $200\\ \\mathrm{m^2}$`,
+                },
+                bygg: {
+                    question: `Ett arbetsområde ska spärras av mot en husvägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 68 m byggstängsel. Bestäm den största möjliga arean.`,
+                    answer: { value: 578, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(68 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 34$, så
+
+$$ x_s = \\dfrac{0 + 34}{2} = 17 $$
+
+$$ A(17) = 17(68 - 2 \\cdot 17) = 17 \\cdot 34 = 578 $$
+
+**Svar:** $578\\ \\mathrm{m^2}$`,
+                },
+                el: {
+                    question: `Ett område framför en transformatorstation ska spärras av mot stationens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 28 m staket. Bestäm den största möjliga arean.`,
+                    answer: { value: 98, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(28 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 14$, så
+
+$$ x_s = \\dfrac{0 + 14}{2} = 7 $$
+
+$$ A(7) = 7(28 - 2 \\cdot 7) = 7 \\cdot 14 = 98 $$
+
+**Svar:** $98\\ \\mathrm{m^2}$`,
+                },
+                fordon: {
+                    question: `En uppställningsplats för bilar ska hägnas in mot verkstadens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 88 m staket. Bestäm den största möjliga arean.`,
+                    answer: { value: 968, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(88 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 44$, så
+
+$$ x_s = \\dfrac{0 + 44}{2} = 22 $$
+
+$$ A(22) = 22(88 - 2 \\cdot 22) = 22 \\cdot 44 = 968 $$
+
+**Svar:** $968\\ \\mathrm{m^2}$`,
+                },
+                frisor: {
+                    question: `Salongen ska ha en uteplats för kunderna mot husväggen. Väggen bildar den ena sidan, och de tre andra sidorna görs av 24 m spaljé. Bestäm den största möjliga arean.`,
+                    answer: { value: 72, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(24 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 12$, så
+
+$$ x_s = \\dfrac{0 + 12}{2} = 6 $$
+
+$$ A(6) = 6(24 - 2 \\cdot 6) = 6 \\cdot 12 = 72 $$
+
+**Svar:** $72\\ \\mathrm{m^2}$`,
+                },
+                handel: {
+                    question: `Utanför en butik ska en yta för utomhusförsäljning avgränsas mot fasaden. Fasaden bildar den ena sidan, och de tre andra sidorna görs av 36 m rep. Bestäm den största möjliga arean.`,
+                    answer: { value: 162, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från fasaden blir arean
+
+$$ A(x) = x(36 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 18$, så
+
+$$ x_s = \\dfrac{0 + 18}{2} = 9 $$
+
+$$ A(9) = 9(36 - 2 \\cdot 9) = 9 \\cdot 18 = 162 $$
+
+**Svar:** $162\\ \\mathrm{m^2}$`,
+                },
+                hotell: {
+                    question: `Ett hotell ska bygga en uteservering mot fasaden. Fasaden bildar den ena sidan, och de tre andra sidorna görs av 44 m räcke. Bestäm den största möjliga arean.`,
+                    answer: { value: 242, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från fasaden blir arean
+
+$$ A(x) = x(44 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 22$, så
+
+$$ x_s = \\dfrac{0 + 22}{2} = 11 $$
+
+$$ A(11) = 11(44 - 2 \\cdot 11) = 11 \\cdot 22 = 242 $$
+
+**Svar:** $242\\ \\mathrm{m^2}$`,
+                },
+                industri: {
+                    question: `Ett upplag ska hägnas in mot fabrikens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 108 m stängsel. Bestäm den största möjliga arean.`,
+                    answer: { value: 1458, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(108 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 54$, så
+
+$$ x_s = \\dfrac{0 + 54}{2} = 27 $$
+
+$$ A(27) = 27(108 - 2 \\cdot 27) = 27 \\cdot 54 = 1\\,458 $$
+
+**Svar:** $1\\,458\\ \\mathrm{m^2}$`,
+                },
+                natur: {
+                    question: `En hage ska byggas mot ladugårdens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 128 m elstängsel. Bestäm den största möjliga arean.`,
+                    answer: { value: 2048, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(128 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 64$, så
+
+$$ x_s = \\dfrac{0 + 64}{2} = 32 $$
+
+$$ A(32) = 32(128 - 2 \\cdot 32) = 32 \\cdot 64 = 2\\,048 $$
+
+**Svar:** $2\\,048\\ \\mathrm{m^2}$`,
+                },
+                restaurang: {
+                    question: `En restaurang ska bygga en uteservering mot sin vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av 52 m staket. Bestäm den största möjliga arean.`,
+                    answer: { value: 338, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(52 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 26$, så
+
+$$ x_s = \\dfrac{0 + 26}{2} = 13 $$
+
+$$ A(13) = 13(52 - 2 \\cdot 13) = 13 \\cdot 26 = 338 $$
+
+**Svar:** $338\\ \\mathrm{m^2}$`,
+                },
+                vvs: {
+                    question: `Under ett dräneringsjobb ska ett arbetsområde spärras av mot husgrunden. Grunden bildar den ena sidan, och de tre andra sidorna görs av 48 m avspärrningsband. Bestäm den största möjliga arean.`,
+                    answer: { value: 288, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från grunden blir arean
+
+$$ A(x) = x(48 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 24$, så
+
+$$ x_s = \\dfrac{0 + 24}{2} = 12 $$
+
+$$ A(12) = 12(48 - 2 \\cdot 12) = 12 \\cdot 24 = 288 $$
+
+**Svar:** $288\\ \\mathrm{m^2}$`,
+                },
+                vard: {
+                    question: `Ett äldreboende ska anlägga en trädgård mot husväggen. Väggen bildar den ena sidan, och de tre andra sidorna görs av 56 m staket. Bestäm den största möjliga arean.`,
+                    answer: { value: 392, unit: 'm²' },
+                    solution: `Med $x$ m för de två sidorna som går ut från väggen blir arean
+
+$$ A(x) = x(56 - 2x) $$
+
+Nollställena är $x = 0$ och $x = 28$, så
+
+$$ x_s = \\dfrac{0 + 28}{2} = 14 $$
+
+$$ A(14) = 14(56 - 2 \\cdot 14) = 14 \\cdot 28 = 392 $$
+
+**Svar:** $392\\ \\mathrm{m^2}$`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangel har omkretsen 36 m. Bestäm den största möjliga arean.`,
+            answer: { value: 81, unit: 'm²' },
+            solution: `Halva omkretsen är 18 m. Med ena sidan $x$ m är den andra $18 - x$ m:
+
+$$ A(x) = x(18 - x) $$
+
+Nollställena är 0 och 18, så $x_s = 9$:
+
+$$ A(9) = 9(18 - 9) = 9 \\cdot 9 = 81 $$
+
+**Svar:** $81\\ \\mathrm{m^2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En bagare säljer 160 bröd om dagen för 25 kr styck. För varje krona som priset höjs säljs 4 bröd färre. Vilket pris ger den största intäkten?`,
+            answer: { value: 32.5, unit: 'kr' },
+            solution: `Med höjningen $x$ kr är intäkten
+
+$$ I(x) = (25 + x)(160 - 4x) $$
+
+Nollställena: $25 + x = 0$ ger $x = -25$, och $160 - 4x = 0$ ger $x = 40$.
+
+$$ x_s = \\dfrac{-25 + 40}{2} = 7{,}5 $$
+
+Priset blir $25 + 7{,}5 = 32{,}5$ kr.
+
+**Svar:** 32,50 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En boll kastas uppåt från 1,5 m höjd. Höjden i meter efter $t$ sekunder är $h(t) = -5t^2 + 10t + 1{,}5$. Hur högt kommer bollen?`,
+            answer: { value: 6.5, unit: 'm' },
+            solution: `$h(0) = 1{,}5$ och $h(2) = -20 + 20 + 1{,}5 = 1{,}5$. Bollen är på samma höjd vid $t = 0$ och $t = 2$, så symmetrilinjen är $t = 1$:
+
+$$ h(1) = -5 \\cdot 1^2 + 10 \\cdot 1 + 1{,}5 = -5 + 10 + 1{,}5 = 6{,}5 $$
+
+**Svar:** 6,5 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vinsten i kronor när $x$ varor säljs är $V(x) = -2x^2 + 120x - 1\\,000$. Bestäm den största vinsten.`,
+            answer: { value: 800, unit: 'kr' },
+            solution: `Nollställena: vi dividerar $-2x^2 + 120x - 1\\,000 = 0$ med $-2$ och får $x^2 - 60x + 500 = 0$:
+
+$$ x = 30 \\pm \\sqrt{30^2 - 500} = 30 \\pm \\sqrt{400} = 30 \\pm 20 $$
+
+Nollställena är 10 och 50, så $x_s = 30$:
+
+$$ V(30) = -2 \\cdot 30^2 + 120 \\cdot 30 - 1\\,000 = -1\\,800 + 3\\,600 - 1\\,000 = 800 $$
+
+**Svar:** 800 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två tal har summan 20. Hur stor kan deras produkt högst bli?`,
+            answer: { value: 100, unit: '' },
+            solution: `Med det ena talet $x$ är det andra $20 - x$, och produkten
+
+$$ P(x) = x(20 - x) $$
+
+Nollställena är 0 och 20, så $x_s = 10$:
+
+$$ P(10) = 10 \\cdot 10 = 100 $$
+
+**Svar:** 100`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Kostnaden i kronor per vara när $x$ varor tillverkas är $C(x) = 0{,}5x^2 - 20x + 300$. Bestäm den lägsta kostnaden per vara.`,
+            answer: { value: 100, unit: 'kr' },
+            solution: `Vi dividerar med 0,5 och får $x^2 - 40x + 600$. Symmetrilinjen är talet före $\\pm$ i *pq*-formeln, $x_s = 20$:
+
+$$ C(20) = 0{,}5 \\cdot 20^2 - 20 \\cdot 20 + 300 = 200 - 400 + 300 = 100 $$
+
+**Svar:** 100 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett kaninhägn ska byggas mot en husvägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av nät. Den största möjliga arean ska vara $98\\ \\mathrm{m^2}$. Hur många meter nät behövs?`,
+            answer: { value: 28, unit: 'm' },
+            solution: `Med $L$ m nät och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 98:
+
+$$ \\dfrac{L^2}{8} = 98 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 784 $$
+
+$$ L = \\sqrt{784} = 28 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 28 m`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En lekyta ska hägnas in mot förskolans vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av staket. Den största möjliga arean ska vara $162\\ \\mathrm{m^2}$. Hur många meter staket behövs?`,
+                    answer: { value: 36, unit: 'm' },
+                    solution: `Med $L$ m staket och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 162:
+
+$$ \\dfrac{L^2}{8} = 162 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 1\\,296 $$
+
+$$ L = \\sqrt{1\\,296} = 36 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 36 m`,
+                },
+                bygg: {
+                    question: `Ett arbetsområde ska spärras av mot en husvägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av byggstängsel. Den största möjliga arean ska vara $512\\ \\mathrm{m^2}$. Hur många meter byggstängsel behövs?`,
+                    answer: { value: 64, unit: 'm' },
+                    solution: `Med $L$ m byggstängsel och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 512:
+
+$$ \\dfrac{L^2}{8} = 512 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 4\\,096 $$
+
+$$ L = \\sqrt{4\\,096} = 64 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 64 m`,
+                },
+                el: {
+                    question: `Ett område framför en transformatorstation ska spärras av mot stationens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av staket. Den största möjliga arean ska vara $72\\ \\mathrm{m^2}$. Hur många meter staket behövs?`,
+                    answer: { value: 24, unit: 'm' },
+                    solution: `Med $L$ m staket och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 72:
+
+$$ \\dfrac{L^2}{8} = 72 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 576 $$
+
+$$ L = \\sqrt{576} = 24 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 24 m`,
+                },
+                fordon: {
+                    question: `En uppställningsplats för bilar ska hägnas in mot verkstadens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av staket. Den största möjliga arean ska vara $882\\ \\mathrm{m^2}$. Hur många meter staket behövs?`,
+                    answer: { value: 84, unit: 'm' },
+                    solution: `Med $L$ m staket och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 882:
+
+$$ \\dfrac{L^2}{8} = 882 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 7\\,056 $$
+
+$$ L = \\sqrt{7\\,056} = 84 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 84 m`,
+                },
+                frisor: {
+                    question: `Salongen ska ha en uteplats för kunderna mot husväggen. Väggen bildar den ena sidan, och de tre andra sidorna görs av spaljé. Den största möjliga arean ska vara $50\\ \\mathrm{m^2}$. Hur många meter spaljé behövs?`,
+                    answer: { value: 20, unit: 'm' },
+                    solution: `Med $L$ m spaljé och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 50:
+
+$$ \\dfrac{L^2}{8} = 50 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 400 $$
+
+$$ L = \\sqrt{400} = 20 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 20 m`,
+                },
+                handel: {
+                    question: `Utanför en butik ska en yta för utomhusförsäljning avgränsas mot fasaden. Fasaden bildar den ena sidan, och de tre andra sidorna görs av rep. Den största möjliga arean ska vara $128\\ \\mathrm{m^2}$. Hur många meter rep behövs?`,
+                    answer: { value: 32, unit: 'm' },
+                    solution: `Med $L$ m rep och $x$ m för sidorna som går ut från fasaden är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 128:
+
+$$ \\dfrac{L^2}{8} = 128 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 1\\,024 $$
+
+$$ L = \\sqrt{1\\,024} = 32 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 32 m`,
+                },
+                hotell: {
+                    question: `Ett hotell ska bygga en uteservering mot fasaden. Fasaden bildar den ena sidan, och de tre andra sidorna görs av räcke. Den största möjliga arean ska vara $200\\ \\mathrm{m^2}$. Hur många meter räcke behövs?`,
+                    answer: { value: 40, unit: 'm' },
+                    solution: `Med $L$ m räcke och $x$ m för sidorna som går ut från fasaden är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 200:
+
+$$ \\dfrac{L^2}{8} = 200 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 1\\,600 $$
+
+$$ L = \\sqrt{1\\,600} = 40 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 40 m`,
+                },
+                industri: {
+                    question: `Ett upplag ska hägnas in mot fabrikens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av stängsel. Den största möjliga arean ska vara $1\\,352\\ \\mathrm{m^2}$. Hur många meter stängsel behövs?`,
+                    answer: { value: 104, unit: 'm' },
+                    solution: `Med $L$ m stängsel och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 1 352:
+
+$$ \\dfrac{L^2}{8} = 1\\,352 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 10\\,816 $$
+
+$$ L = \\sqrt{10\\,816} = 104 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 104 m`,
+                },
+                natur: {
+                    question: `En hage ska byggas mot ladugårdens vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av elstängsel. Den största möjliga arean ska vara $1\\,922\\ \\mathrm{m^2}$. Hur många meter elstängsel behövs?`,
+                    answer: { value: 124, unit: 'm' },
+                    solution: `Med $L$ m elstängsel och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 1 922:
+
+$$ \\dfrac{L^2}{8} = 1\\,922 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 15\\,376 $$
+
+$$ L = \\sqrt{15\\,376} = 124 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 124 m`,
+                },
+                restaurang: {
+                    question: `En restaurang ska bygga en uteservering mot sin vägg. Väggen bildar den ena sidan, och de tre andra sidorna görs av staket. Den största möjliga arean ska vara $288\\ \\mathrm{m^2}$. Hur många meter staket behövs?`,
+                    answer: { value: 48, unit: 'm' },
+                    solution: `Med $L$ m staket och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 288:
+
+$$ \\dfrac{L^2}{8} = 288 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 2\\,304 $$
+
+$$ L = \\sqrt{2\\,304} = 48 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 48 m`,
+                },
+                vvs: {
+                    question: `Under ett dräneringsjobb ska ett arbetsområde spärras av mot husgrunden. Grunden bildar den ena sidan, och de tre andra sidorna görs av avspärrningsband. Den största möjliga arean ska vara $242\\ \\mathrm{m^2}$. Hur många meter avspärrningsband behövs?`,
+                    answer: { value: 44, unit: 'm' },
+                    solution: `Med $L$ m avspärrningsband och $x$ m för sidorna som går ut från grunden är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 242:
+
+$$ \\dfrac{L^2}{8} = 242 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 1\\,936 $$
+
+$$ L = \\sqrt{1\\,936} = 44 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 44 m`,
+                },
+                vard: {
+                    question: `Ett äldreboende ska anlägga en trädgård mot husväggen. Väggen bildar den ena sidan, och de tre andra sidorna görs av staket. Den största möjliga arean ska vara $338\\ \\mathrm{m^2}$. Hur många meter staket behövs?`,
+                    answer: { value: 52, unit: 'm' },
+                    solution: `Med $L$ m staket och $x$ m för sidorna som går ut från väggen är arean $A(x) = x(L - 2x)$. Nollställena är $0$ och $\\dfrac{L}{2}$, så den största arean fås när
+
+$$ x = \\dfrac{L}{4} $$
+
+Den tredje sidan är då $L - 2 \\cdot \\dfrac{L}{4} = \\dfrac{L}{2}$, och den största arean
+
+$$ \\dfrac{L}{4} \\cdot \\dfrac{L}{2} = \\dfrac{L^2}{8} $$
+
+Den ska vara 338:
+
+$$ \\dfrac{L^2}{8} = 338 $$
+
+Vi multiplicerar båda led med 8:
+
+$$ L^2 = 2\\,704 $$
+
+$$ L = \\sqrt{2\\,704} = 52 $$
+
+Den negativa roten är inte rimlig för en längd.
+
+**Svar:** 52 m`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En bonde har 60 m stängsel och vill bygga två lika stora rektangulära hagar bredvid varandra, med ett gemensamt stängsel emellan. Stängslet räcker till tre sidor med längden $x$ m och två sidor med längden $y$ m. Bestäm den största sammanlagda arean.`,
+            answer: { value: 150, unit: 'm²' },
+            solution: `Stängslet ger $3x + 2y = 60$, så $y = 30 - 1{,}5x$. Arean är
+
+$$ A(x) = x(30 - 1{,}5x) $$
+
+Nollställen: $x = 0$, och $30 - 1{,}5x = 0$ ger $x = 20$. Alltså $x_s = 10$:
+
+$$ A(10) = 10(30 - 1{,}5 \\cdot 10) = 10 \\cdot 15 = 150 $$
+
+**Svar:** $150\\ \\mathrm{m^2}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En båge har formen av en parabel. Den är 6 m bred vid marken och 4,5 m hög på mitten. Hur hög är bågen 1 m från ena kanten?`,
+            answer: { value: 2.5, unit: 'm' },
+            solution: `Med origo vid ena foten är $y = k \\cdot x(x - 6)$. Mitt på, i $x = 3$, är höjden 4,5:
+
+$$ k \\cdot 3 \\cdot (3 - 6) = 4{,}5 $$
+
+$$ -9k = 4{,}5 $$
+
+$$ k = -0{,}5 $$
+
+I $x = 1$:
+
+$$ y = -0{,}5 \\cdot 1 \\cdot (1 - 6) = -0{,}5 \\cdot (-5) = 2{,}5 $$
+
+**Svar:** 2,5 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Kabeln i en hängbro följer kurvan $y = 0{,}01x^2 - 0{,}8x + 20$, där $y$ är höjden i meter över vägbanan och $x$ avståndet i meter från ena tornet. Hur nära vägbanan kommer kabeln?`,
+            answer: { value: 4, unit: 'm' },
+            solution: `Vi dividerar med 0,01 och får $x^2 - 80x + 2\\,000$. Symmetrilinjen är talet före $\\pm$ i *pq*-formeln, $x_s = 40$:
+
+$$ y = 0{,}01 \\cdot 40^2 - 0{,}8 \\cdot 40 + 20 = 16 - 32 + 20 = 4 $$
+
+**Svar:** 4 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En vattenstråle från en fontän följer $h(x) = -0{,}25x^2 + 2x + 1$, där $h$ är höjden i meter och $x$ avståndet i meter från munstycket. Hur högt når strålen?`,
+            answer: { value: 5, unit: 'm' },
+            solution: `$h(0) = 1$ och $h(8) = -0{,}25 \\cdot 64 + 16 + 1 = 1$. Strålen har samma höjd i $x = 0$ och $x = 8$, så symmetrilinjen är $x = 4$:
+
+$$ h(4) = -0{,}25 \\cdot 4^2 + 2 \\cdot 4 + 1 = -4 + 8 + 1 = 5 $$
+
+**Svar:** 5 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En glassbar räknar ut att vinsten blir lika stor om glassen kostar 18 kr som om den kostar 30 kr. Vinsten som funktion av priset är en andragradsfunktion. Vid vilket pris är vinsten störst?`,
+            answer: { value: 24, unit: 'kr' },
+            solution: `Två priser som ger samma vinst ligger lika långt från symmetrilinjen. Den största vinsten finns mitt emellan:
+
+$$ \\dfrac{18 + 30}{2} = 24 $$
+
+**Svar:** 24 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangel har ett hörn i origo och sidorna längs axlarna. Det motsatta hörnet ligger på linjen $y = 8 - 2x$, med $x > 0$. Bestäm rektangelns största möjliga area.`,
+            answer: { value: 8, unit: 'ae' },
+            solution: `Med hörnet i $(x, 8 - 2x)$ är arean
+
+$$ A(x) = x(8 - 2x) $$
+
+Nollställen: $x = 0$, och $8 - 2x = 0$ ger $x = 4$. Alltså $x_s = 2$:
+
+$$ A(2) = 2(8 - 2 \\cdot 2) = 2 \\cdot 4 = 8 $$
+
+**Svar:** 8 areaenheter`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

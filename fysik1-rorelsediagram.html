@@ -362,8 +362,8 @@
               s0: 0, v0: 12, a: 0, T: 6, speed: 1, visa: { area: true, strobo: true },
               text: 'Med <em>a</em> = 0 försvinner triangeln. <em>v-t</em>-grafen blir vågrät och <em>s-t</em>-grafen en rät linje, och bilen kör lika långt varje sekund.' },
             { id: 'backar', namn: 'Bromsar, stannar och backar', scen: 'vag', obj: 'bil',
-              s0: 0, v0: 12, a: -3, T: 8, speed: 1, visa: { area: true, tangent: true },
-              text: 'Hastigheten är 0 efter 4,0 s och blir sedan negativ, så bilen backar. <em>s-t</em>-grafen vänder vid 24 m, där tangenten är vågrät. Efter 8,0 s är förflyttningen 0 men sträckan 48 m. Räkna alltid med tecken.' },
+              s0: 0, v0: 4, a: -1, T: 8, speed: 1, visa: { area: true, tangent: true },
+              text: 'Som vid en parkering: bilen rullar fram i 4,0 m/s, bromsar mjukt med 1,0 m/s², stannar och backar sedan tillbaka. Hastigheten är 0 efter 4,0 s och blir sedan negativ. <em>s-t</em>-grafen vänder vid 8,0 m, där tangenten är vågrät. Efter 8,0 s är förflyttningen 0 men sträckan 16 m. Räkna alltid med tecken.' },
             { id: 'kast', namn: 'Kast rakt uppåt', scen: 'lod', obj: 'boll',
               s0: 0, v0: 15, a: -G, T: 2 * 15 / G, speed: 1, visa: { area: true, strobo: true },
               text: 'Bollen kastas upp med 15 m/s. Med uppåt som positiv riktning är <em>a</em> = −<em>g</em> = −9,82 m/s² hela tiden, även i vändläget där <em>v</em> = 0. Bollen når 11,5 m efter 1,53 s och är tillbaka efter dubbla tiden.' },
@@ -376,14 +376,50 @@
         ];
 
         const GRANS = {
-            vag: { s0: [-50, 50, 1], v0: [-15, 30, 0.5], a: [-6, 6, 0.1], T: [0.5, 12, 0.1] },
+            vag: { s0: [-50, 50, 1], v0: [-5, 30, 0.5], a: [-6, 6, 0.1], T: [0.5, 12, 0.1] },
             lod: { s0: [-20, 20, 0.5], v0: [-25, 25, 0.5], a: [-G, -G, 0.1], T: [0.1, 6, 0.05] },
         };
-        // Bilens fart får aldrig bli orimlig, hur reglagen än kombineras:
-        // högst 40 m/s (144 km/h) framåt och 15 m/s (54 km/h) när den backar.
-        // Varje reglage har sin egen gräns, men v = v₀ + a · t kunde ändå bli
-        // 102 m/s bakåt efter 12 s (påpekat på Facebook 2026-12-07).
-        const BIL_V = [-15, 40];
+        // Rörelsen ska gå att göra med en riktig bil eller boll, hur reglagen än
+        // kombineras. Varje reglage har sin egen gräns, men v = v₀ + a · t kunde
+        // ändå bli 102 m/s bakåt (påpekat på Facebook 2026-12-07) och sedan
+        // 43 km/h bakåt med 6 m/s² i backen (påpekat 2026-12-14). Reglerna:
+        //  - bilen kör högst 40 m/s (144 km/h) framåt och backar högst 5 m/s (18 km/h),
+        //  - medan den backar ökar farten med högst 2,0 m/s² (backväxeln),
+        //  - framåt orkar motorn mindre i hög fart: a · v ≤ 100 W/kg, som en
+        //    stark personbil (6 m/s² upp till 60 km/h, 2,5 m/s² vid 144 km/h),
+        //  - bromsning (a mot rörelsen) får vara upp till 6 m/s² i båda riktningarna,
+        //  - bollen blir aldrig snabbare än 30 m/s, eftersom luftmotståndet
+        //    försummas och skulle märkas tydligt i högre fart.
+        const BIL_V = [-5, 40], BIL_BACK_A = 2, BIL_EFFEKT = 100, BOLL_V = 30;
+        const rimlig = (n) => {
+            const vT = n.v0 + n.a * n.T, e = 1e-9;
+            if (n.scen === 'lod') return Math.abs(vT) <= BOLL_V + e && Math.abs(n.v0) <= BOLL_V + e;
+            if (vT > BIL_V[1] + e || vT < BIL_V[0] - e) return false;
+            if (n.a < -BIL_BACK_A - e && vT < -e) return false;          // ökar farten bakåt för hårt
+            if (n.a > e && vT > e && n.a * vT > BIL_EFFEKT + e) return false;  // för stark motor
+            return true;
+        };
+        // Gör rörelsen rimlig: först kortas tiden (bilen når gränsen när rörelsen
+        // slutar), och räcker inte det dras accelerationen mot noll.
+        const begransa = (n, g) => {
+            if (rimlig(n)) return n;
+            if (n.scen === 'vag') {
+                // Accelerationer som ingen bil klarar ens i början av rörelsen dras först till gränsen.
+                if (n.v0 <= 0 && n.a < -BIL_BACK_A) n = { ...n, a: -BIL_BACK_A };
+                if (n.v0 > 0 && n.a * n.v0 > BIL_EFFEKT) n = { ...n, a: Math.floor(BIL_EFFEKT / n.v0 * 10 + 1e-9) / 10 };
+                if (rimlig(n)) return n;
+            }
+            const st = g.T[2];
+            for (let k = Math.floor(n.T / st + 1e-9); k * st >= g.T[0] - 1e-9; k--) {
+                const T = avrunda(k * st, 4);
+                if (T <= n.T && rimlig({ ...n, T })) return { ...n, T };
+            }
+            if (n.scen === 'lod') return n;
+            const steg = n.a > 0 ? -0.1 : 0.1;
+            let a = n.a;
+            for (let i = 0; i < 200 && !rimlig({ ...n, a }); i++) a = avrunda(a + steg, 1);
+            return { ...n, a };
+        };
 
         // ── Testa dig själv ──
         const slump = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -391,9 +427,14 @@
             let typ;
             do { typ = slump(['v', 's', 'medel', 'stopp', 'broms', 'fall', 'hojd']); } while (forra && typ === forra);
             if (typ === 'v' || typ === 's' || typ === 'medel') {
-                const v0 = slump([0, 4, 6, 8, 10, 12, 14, 16, 18, 20]);
-                const a = slump([0.5, 1, 1.5, 2, 2.5, 3]);
-                const t = slump([2, 3, 4, 5, 6, 8]);
+                // Bara rörelser som en riktig bil klarar (se rimlig ovan): 20 m/s + 3 m/s² i 8 s
+                // hade gett 158 km/h och en motor starkare än en sportbils.
+                let v0, a, t;
+                do {
+                    v0 = slump([0, 4, 6, 8, 10, 12, 14, 16, 18, 20]);
+                    a = slump([0.5, 1, 1.5, 2, 2.5, 3]);
+                    t = slump([2, 3, 4, 5, 6, 8]);
+                } while (!rimlig({ scen: 'vag', v0, a, T: t }));
                 const start = v0 === 0
                     ? `En bil startar från stillastående och accelererar med ${fmtk(a, 1)} m/s².`
                     : `En bil kör med hastigheten ${fmtk(v0)} m/s och ökar farten med den konstanta accelerationen ${fmtk(a, 1)} m/s².`;
@@ -1159,6 +1200,11 @@
             const Lref = useRef(L); Lref.current = L;
 
             useEffect(() => { if (tc > M.T) setTc(M.T); }, [M.T]);
+            // Linjalen hålls mellan fingrarna och faller högst sin egen längd (30 cm, cirka 0,25 s).
+            // Kastas den, startar högre upp eller faller längre blir det en boll i stället.
+            useEffect(() => {
+                if (obj === 'linjal' && !(p.scen === 'lod' && p.v0 === 0 && p.s0 === 0 && p.T <= 0.25)) setObj('boll');
+            }, [p, obj]);
 
             // Uppspelning
             useEffect(() => {
@@ -1214,23 +1260,7 @@
                     n.v0 = clamp(n.v0, g.v0[0], g.v0[1]);
                     n.a = gam.scen === 'lod' ? -G : clamp(n.a, g.a[0], g.a[1]);
                     n.T = clamp(n.T, g.T[0], g.T[1]);
-                    if (gam.scen === 'vag') {
-                        // Tiden kortas så att bilen når fartgränsen när rörelsen slutar.
-                        // Räcker inte det (kortaste tiden) stannar accelerationen.
-                        const vT = () => n.v0 + n.a * n.T;
-                        const utanfor = () => vT() > BIL_V[1] + 1e-9 || vT() < BIL_V[0] - 1e-9;
-                        const inat = (x, st, upp) => (upp ? Math.floor : Math.ceil)(x / st + (upp ? 1e-9 : -1e-9)) * st;
-                        if (utanfor()) {
-                            const upp = vT() > BIL_V[1], L = upp ? BIL_V[1] : BIL_V[0];
-                            const Tny = n.a !== 0 ? Math.floor((L - n.v0) / n.a * 10 + 1e-9) / 10 : 0;
-                            if (Tny >= g.T[0]) n.T = Tny;
-                        }
-                        if (utanfor()) {
-                            const upp = vT() > BIL_V[1], L = upp ? BIL_V[1] : BIL_V[0];
-                            n.a = avrunda(inat((L - n.v0) / n.T, 0.1, upp), 1);
-                        }
-                    }
-                    return n;
+                    return begransa(n, g);
                 });
             };
 
@@ -1394,8 +1424,8 @@
                     <Reglage kompakt={kompakt} namn={<span>Startläge <em>s</em>₀</span>} aria="Startläge" varde={p.s0} g={g.s0} d={1} enhet="m" onChange={(v) => andra({ s0: v })} av={gissa} />
                     <Reglage kompakt={kompakt} namn={<span>Starthastighet <em>v</em>₀</span>} aria="Starthastighet" varde={p.v0} g={g.v0} d={1} enhet="m/s" onChange={(v) => andra({ v0: v })} av={gissa} />
                     <Reglage kompakt={kompakt} namn={<span>Acceleration <em>a</em></span>} aria="Acceleration" varde={p.a} g={lod ? [-10, 0, 0.01] : g.a} d={2} enhet="m/s²" onChange={(v) => andra({ a: v })} av={gissa || lod} />
-                    {!lod && <p className="anm">Bilen kör högst 144 km/h (40 m/s) framåt och backar högst 54 km/h (15 m/s).</p>}
-                    {lod && <p className="anm">Fritt fall: <em>a</em> = −<em>g</em> = −9,82 m/s², med uppåt som positiv riktning.</p>}
+                    {!lod && <p className="anm">Som en riktig bil: högst 144 km/h (40 m/s) framåt och 18 km/h (5 m/s) bakåt. Med backen i ökar farten med högst 2,0 m/s², och framåt orkar motorn mindre ju fortare bilen kör.</p>}
+                    {lod && <p className="anm">Fritt fall: <em>a</em> = −<em>g</em> = −9,82 m/s², med uppåt som positiv riktning. Luftmotståndet räknas inte med, så bollen blir aldrig snabbare än 30 m/s.</p>}
                     <Reglage kompakt={kompakt} namn={<span>Tid för rörelsen</span>} aria="Tid för rörelsen" varde={p.T} g={g.T} d={lod ? 4 : 1} enhet="s" onChange={(v) => andra({ T: v })} av={gissa} />
                 </React.Fragment>
             );

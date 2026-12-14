@@ -310,8 +310,17 @@
                 x += ctx.measureText(p.t).width;
             });
             const tex = new THREE.CanvasTexture(c);
-            tex.minFilter = THREE.LinearFilter;
-            const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
+            // Mipmaps: texturen (64 px hög glyf) ritas på skärmen bara 10 till 20 px
+            // hög. Utan mipmaps hoppade samplingen över texelrader, och N:ets
+            // vänstra stapel blev randig, som om bokstaven hade hål (påpekat
+            // 2026-12-14). LinearMipmapLinear är standard; WebGL2 klarar NPOT.
+            tex.generateMipmaps = true;
+            tex.minFilter = THREE.LinearMipmapLinearFilter;
+            tex.anisotropy = 4;
+            // Förmultiplicerad alfa, annars ger de genomskinliga (svarta) texlarna
+            // en mörk kant runt bokstaven i de mindre mipmapnivåerna.
+            tex.premultiplyAlpha = true;
+            const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, premultipliedAlpha: true }));
             spr.scale.set(h * c.width / c.height, h, 1);
             spr.renderOrder = 10;
             return spr;

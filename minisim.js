@@ -23730,13 +23730,75 @@
                             .forEach(function (v) {
                                 var sp = spetsVid(L.pts, v);
                                 if (!sp) return;
-                                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), mat);
+                                var kon = faltSpets(mat);
                                 kon.position.copy(vrid(sp.pos, spegel));
                                 var d = vrid(sp.dir, spegel).normalize();
                                 kon.quaternion.setFromUnitVectors(UPP, d);
                                 grupp.add(kon);
                             });
                     });
+                });
+            }
+            // Pilspetsar som pekar rakt mot eller rakt från betraktaren (till
+            // exempel ovanifrån) syns bara som en liten cirkel. De byts då mot
+            // beteckningarna i figuren: ⊙ fältet ut ur planet (mot dig), ⊗ in i
+            // planet (från dig). Varje spets får därför ett eget material som kan
+            // tonas, och de två symbolerna som barn som följer med spetsen.
+            function symbolTextur(kryss) {
+                var cv = document.createElement('canvas');
+                cv.width = cv.height = 128;
+                var x = cv.getContext('2d');
+                x.beginPath(); x.arc(64, 64, 50, 0, 2 * Math.PI);
+                x.fillStyle = '#f7f2e8'; x.fill();
+                x.lineWidth = 10; x.strokeStyle = '#c0392b'; x.stroke();
+                x.fillStyle = '#c0392b'; x.strokeStyle = '#c0392b';
+                if (kryss) {
+                    var k = 50 * 0.68;
+                    x.lineWidth = 10; x.lineCap = 'butt';
+                    x.beginPath(); x.moveTo(64 - k, 64 - k); x.lineTo(64 + k, 64 + k);
+                    x.moveTo(64 + k, 64 - k); x.lineTo(64 - k, 64 + k); x.stroke();
+                } else {
+                    x.beginPath(); x.arc(64, 64, 15, 0, 2 * Math.PI); x.fill();
+                }
+                var tex = new THREE.CanvasTexture(cv);
+                tex.encoding = THREE.sRGBEncoding;
+                return tex;
+            }
+            var TEX_PRICK = symbolTextur(false), TEX_KRYSS = symbolTextur(true);
+            var spetsar = [];
+            function faltSpets(mat) {
+                var m = mat.clone();
+                m.transparent = true;
+                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), m);
+                function sym(tex) {
+                    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }));
+                    sp.scale.set(2.6, 2.6, 1);
+                    sp.visible = false;
+                    sp.renderOrder = 5;
+                    kon.add(sp);
+                    return sp;
+                }
+                spetsar.push({ kon: kon, bas: mat.transparent ? mat.opacity : 1,
+                               prick: sym(TEX_PRICK), kryss: sym(TEX_KRYSS) });
+                return kon;
+            }
+            var qTmp = new THREE.Quaternion(), dTmp = new THREE.Vector3();
+            function uppdateraSpetsar() {
+                rot.updateMatrixWorld(true);
+                spetsar.forEach(function (s) {
+                    s.kon.getWorldQuaternion(qTmp);
+                    dTmp.set(0, 1, 0).applyQuaternion(qTmp);
+                    var dz = dTmp.z;   // kameran ligger på +z: dz > 0 betyder mot betraktaren
+                    var a = Math.abs(dz);
+                    var w = Math.max(0, Math.min(1, (a - 0.9) / 0.08));
+                    w = w * w * (3 - 2 * w);
+                    s.kon.material.opacity = s.bas * (1 - w);
+                    s.kon.material.depthWrite = w < 0.01;
+                    // kon.visible får inte sättas till false: symbolerna är dess barn
+                    s.kon.material.colorWrite = w < 0.99;
+                    s.prick.visible = dz > 0 && w > 0.01;
+                    s.kryss.visible = dz < 0 && w > 0.01;
+                    s.prick.material.opacity = s.kryss.material.opacity = s.bas * w;
                 });
             }
             // Planet som syns rakt framifrån "Från sidan" (som figuren) ritas starkt,
@@ -23750,7 +23812,7 @@
             var axelRor = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 2 * YMAX, 10), ROD);
             huvud.add(axelRor);
             [YMAX * 0.55, -YMAX * 0.55].forEach(function (y) {
-                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), ROD);
+                var kon = faltSpets(ROD);
                 kon.position.set(0, y, 0);
                 huvud.add(kon);
             });
@@ -23789,6 +23851,7 @@
             function tillampa() {
                 rot.rotation.set(vy.pitch, vy.yaw, 0, 'XYZ');
                 lblB.material.opacity = Math.max(0, Math.min(1, (1.3 - Math.abs(vy.pitch)) / 0.3));
+                uppdateraSpetsar();
             }
             function vridTill(l) {
                 snurr = false; snurrBtn.textContent = 'Snurra';

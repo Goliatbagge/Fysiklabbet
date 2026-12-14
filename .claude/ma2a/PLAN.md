@@ -239,6 +239,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 7 | Klar | 2026-12-13 | 2.7 problemlösning med ekvationssystem (13 programvarianter), 2.8 kostnad, intäkt och nollpunkt (13 programvarianter), 2.S. Kapitel 2 klart |
 | 8 | Klar | 2026-12-14 | 3.1 funktionsbegreppet (13 programvarianter), 3.2 parabelns nollställen, symmetrilinje och extrempunkt (med interaktiv graf), 3.3 största och minsta värde (13 programvarianter) |
 | 9 | Klar | 2026-12-14 | 3.4 andragradsekvationer och funktioner med GeoGebra (vinst och pris i 13 programvarianter), 3.S kapitelsammanfattning, 4.1 potenslagarna med motivering. Kapitel 3 klart |
+| 10 | Klar | 2026-12-14 | 4.2 exponenten noll, negativa och rationella exponenter (motiverade ur lagarna), 4.3 potensfunktioner med interaktiv graf, 4.4 potensekvationer exakt och med räknare (tillämpning i 13 programvarianter) |
 
 ## 7. Så blev tekniken (etapp 1)
 

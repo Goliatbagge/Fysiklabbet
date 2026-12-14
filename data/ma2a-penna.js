@@ -281,6 +281,24 @@
     vard: { V: '-2x^2+2 000x-400 000', p: '500', M: '100 000', x1: '276,4', x2: '723,6', k1: '276', k2: '724', per: 'per månad' }
   };
   /* ===== slut ma2a-3.4 ===== */
+  /* ===== ma2a-4.4 ===== */
+  /* Exempel 3: potensekvation i en tillämpning. */
+  var POTMODELL = {
+    standard: { C: '', a: 3, Y: 'V', X: 's', v: '50', q: '50', r3: '3,68', rs: '3,7', enh: 'dm', neg: '' },
+    barn: { C: '', a: 2, Y: 'A', X: 's', v: '6', q: '6', r3: '2,45', rs: '2,4', enh: 'm', neg: 'En sida kan inte vara negativ.' },
+    bygg: { C: '', a: 3, Y: 'V', X: 's', v: '0,2', q: '0,2', r3: '0,585', rs: '0,58', enh: 'm', neg: '' },
+    el: { C: '20', a: 2, Y: 'P', X: 'I', v: '300', q: '15', r3: '3,87', rs: '3,9', enh: 'A', neg: 'Vi söker strömmens storlek, som är positiv.' },
+    fordon: { C: '0,005', a: 2, Y: 's', X: 'v', v: '40', q: '8 000', r3: '89,4', rs: '89', enh: 'km/h', neg: 'Farten är positiv.' },
+    frisor: { C: '', a: 2, Y: 'A', X: 's', v: '4,5', q: '4,5', r3: '2,12', rs: '2,1', enh: 'm', neg: 'En sida kan inte vara negativ.' },
+    handel: { C: '', a: 3, Y: 'V', X: 's', v: '30', q: '30', r3: '3,11', rs: '3,1', enh: 'dm', neg: '' },
+    hotell: { C: '', a: 2, Y: 'A', X: 's', v: '40', q: '40', r3: '6,32', rs: '6,3', enh: 'm', neg: 'En sida kan inte vara negativ.' },
+    industri: { C: '', a: 3, Y: 'V', X: 's', v: '2', q: '2', r3: '1,26', rs: '1,3', enh: 'm', neg: '' },
+    natur: { C: '0,01', a: 3, Y: 'm', X: 'L', v: '800', q: '80 000', r3: '43,1', rs: '43', enh: 'cm', neg: '' },
+    restaurang: { C: '', a: 3, Y: 'V', X: 's', v: '12', q: '12', r3: '2,29', rs: '2,3', enh: 'm', neg: '' },
+    vvs: { C: '', a: 3, Y: 'V', X: 's', v: '1,5', q: '1,5', r3: '1,14', rs: '1,1', enh: 'm', neg: '' },
+    vard: { C: '', a: 2, Y: 'A', X: 's', v: '12', q: '12', r3: '3,46', rs: '3,5', enh: 'm', neg: 'En sida kan inte vara negativ.' }
+  };
+  /* ===== slut ma2a-4.4 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -2817,6 +2835,279 @@
     y += 2.8 * F;
     svar(T, 'Svar: x=6', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-4.2–4.4: potenser och potensekvationer ================= */
+
+  /* ----- ma2a-4.2 Exempel 1: exponenten noll och negativa exponenter. */
+  window.HANDSKRIFT.registrera('ma2a-potneg', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx, x0, n;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Exponenten noll ger alltid 1.']]], 0);
+    k4regelRad(T, F, 'a^0=1', 'a) ', '5^0=1', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: 1', padL, y);
+    tanke(y, [[['En negativ exponent betyder']], [['ett genom potensen.']]]);
+    y += 5.0 * F;
+    x0 = T.str('b) ', padL, y);
+    n = regelNot(T, F, 'a^-^n=1/a^n', x0, y - 2.1 * F);
+    xx = T.str('2^-^3=', x0, y);
+    xx = T.fracH('1', '2^3', xx, y);
+    xx = T.str('=', xx, y);
+    T.fracH('1', '8', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.4 * F;
+    svarBrak(T, 'Svar: ', '1', '8', padL, y, F);
+    y += 5.0 * F;
+    xx = T.str('c) 10^-^2=', padL, y);
+    xx = T.fracH('1', '10^2', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('1', '100', xx, y);
+    T.str('=0,01', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: 0,01', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.2 Exempel 2: exponenter i bråkform. */
+  window.HANDSKRIFT.registrera('ma2a-potrat', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Exponenten 1/2 är roten ur.']]], 0);
+    xx = T.str('a) 25^1^/^2=', padL, y);
+    xx = T.rot('25', xx + 0.15 * F, y);
+    T.str('=5', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 5', padL, y);
+    tanke(y, [[['Vilket tal upphöjt till 3']], [['blir 8? Jo, 2^3=8.']]]);
+    y += 4.6 * F;
+    T.str('b) 8^1^/^3=2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 2', padL, y);
+    y += 5.0 * F;
+    xx = T.str('c) 8^-^1^/^3=', padL, y);
+    xx = T.fracH('1', '8^1^/^3', xx, y);
+    xx = T.str('=', xx, y);
+    T.fracH('1', '2', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    svarBrak(T, 'Svar: ', '1', '2', padL, y, F);
+    tanke(y + 2.0 * F, [[['Först fjärde roten, 2^4=16,']], [['sedan upphöjt till 3.']]]);
+    y += 6.4 * F;
+    T.str('d) 16^3^/^4=(16^1^/^4)^3=2^3=8', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 8', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.2 Exempel 3: lagarna med negativa exponenter och bråk. */
+  window.HANDSKRIFT.registrera('ma2a-potforenkla2', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx, x0, n;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Samma lagar som förut, också']], [['med negativa exponenter.']]], 0);
+    k4regelRad(T, F, 'a^x·a^y=a^(^x^+^y^)', 'a) ', 'x^5·x^-^2=x^(^5^+^(^-^2^)^)=x^3', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: x^3', padL, y);
+    y += 4.4 * F;
+    k4regelRad(T, F, '(a^x)^y=a^(^x^·^y^)', 'b) ', '(x^1^/^2)^4=x^(^1^/^2^·^4^)=x^2', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: x^2', padL, y);
+    tanke(y, [[['Minus ett negativt tal']], [['blir plus.']]]);
+    y += 5.0 * F;
+    x0 = T.str('c) ', padL, y);
+    n = regelNot(T, F, 'a^x/a^y=a^(^x^-^y^)', x0, y - 2.1 * F);
+    xx = T.fracH('a^2', 'a^-^3', x0, y);
+    T.str('=a^(^2^-^(^-^3^)^)=a^5', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: a^5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.3 Exempel 1: funktionsvärden. */
+  window.HANDSKRIFT.registrera('ma2a-potfvarde', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Bara x upphöjs, inte talet 2.']]], 0);
+    k2rubrik(T, F, 'a) Sätter in x=3', padL, y);
+    T.str('f(3)=2·3^3=2·27=54', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 54', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Sätter in x=0,5', padL, y);
+    T.str('f(0,5)=2·0,5^3=2·0,125=0,25', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 0,25', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.3 Exempel 2: skriv på formen C·x^a. */
+  window.HANDSKRIFT.registrera('ma2a-potskrivom', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx, n;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Ett genom en potens ger']], [['negativ exponent.']]], 0);
+    xx = T.str('a) y=0,5·', padL, y);
+    xx = T.fracH('1', 'x', xx, y);
+    n = regelNot(T, F, '1/a^n=a^-^n', xx, y - 2.1 * F);
+    T.str('=0,5·x^-^1', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: y=0,5x^-^1', padL, y);
+    tanke(y, [[['Roten ur x är x^1^/^2.']]]);
+    y += 5.0 * F;
+    xx = T.str('b) y=', padL, y);
+    xx = T.fracH('4', '√x', xx, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('4', 'x^1^/^2', xx, y);
+    T.str('=4x^-^1^/^2', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: y=4x^-^1^/^2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.3 Exempel 3: bestäm C ur en punkt. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-potC', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('C·3^2=36') + 1.8 * F;
+    tanke(20, [[['Punkten ligger på grafen, så']], [['x=3 och y=36 gör formeln sann.']]], 0);
+    k2rubrik(T, F, 'a) Sätter in punkten (3, 36)', padL, y);
+    T.str('C·3^2=36', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('9C=36', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/9', xw, '9C=36');
+    T.str('C=4', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: C=4', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Funktionen är y=4x^2', padL, y);
+    T.str('y=4·5^2=4·25=100', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: y=100', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-4.4 Exempel 1: udda och jämn exponent. */
+  window.HANDSKRIFT.registrera('ma2a-potekv1', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag upphöjer båda led till']], [['ett genom exponenten.']]], 0);
+    T.str('a) x^3=125', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/3', padL, y);
+    T.str('x=125^1^/^3', padL, y);
+    T.stepEnd();
+    tanke(y, [[['5^3=125']]]);
+    y += 4.0 * F;
+    T.str('x=5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=5', padL, y);
+    tanke(y, [[['Jämn exponent: både 3 och -3']], [['upphöjt till 4 blir 81.']]]);
+    y += 4.8 * F;
+    T.str('b) x^4=81', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/4', padL, y);
+    T.str('x=±81^1^/^4', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('x=±3', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=±3', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.4 Exempel 2: exakta svar. Båda lägena (c). */
+  window.HANDSKRIFT.registrera('ma2a-potekv2', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x+1=3') + 1.8 * F;
+    tanke(20, [[['21 är ingen femtepotens, så']], [['svaret får stå som en potens.']]], 0);
+    T.str('a) x^5=21', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/5', padL, y);
+    T.str('x=21^1^/^5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=21^1^/^5', padL, y);
+    y += 4.4 * F;
+    T.str('b) x^1^/^2=6', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Kvadrerar båda led', padL, y);
+    T.str('(x^1^/^2)^2=6^2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('x=36', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=36', padL, y);
+    tanke(y, [[['Hela parentesen är basen.']]]);
+    y += 4.4 * F;
+    T.str('c) (x+1)^3=27', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/3, och 3^3=27', padL, y);
+    T.str('x+1=3', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-1', xw, 'x+1=3');
+    T.str('x=2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=2', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-4.4 Exempel 3: potensekvation i en tillämpning
+   * (13 varianter). Båda lägena när en konstant divideras bort. */
+  window.HANDSKRIFT.registrera('ma2a-potmodell', function (cfg, F) {
+    var d = variant(POTMODELL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var pot = d.X + '^' + d.a, rad0 = d.C ? d.C + '·' + pot + '=' + d.v : pot + '=' + d.v;
+    var xw = padL + T.adv(rad0) + 1.8 * F;
+    tanke(20, [[['Jag sätter in värdet och får']], [['potensen ensam.']]], 0);
+    k2rubrik(T, F, 'Sätter in ' + d.Y + '=' + d.v, padL, y);
+    T.str(rad0, padL, y);
+    T.stepEnd();
+    if (d.C) {
+      y = ekvOp(y, '/' + d.C, xw, rad0);
+      T.str(pot + '=' + d.q, padL, y);
+      T.stepEnd();
+    }
+    y += 2.8 * F;
+    if (d.a === 2) {
+      y = rotRader(T, F, d.X, d.q, d.r3, padL, y, true);
+      tanke(y, [[[d.neg]]]);
+      y += 4.4 * F;
+    } else {
+      T.str(d.X + '=' + d.q + '^1^/^3', padL, y);
+      T.stepEnd();
+      y += 2.8 * F;
+      T.str(d.X + '≈' + d.r3, padL, y);
+      T.stepEnd();
+      y += 2.8 * F;
+    }
+    svar(T, 'Svar: ' + d.rs + ' ' + d.enh, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: d.C ? 1 : 0 };
   });
 
 })();

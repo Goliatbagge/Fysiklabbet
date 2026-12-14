@@ -293143,6 +293143,1151 @@ $$ x = 4 $$
 **Svar:** $x = 4$`,
         },
     ],
+    'ma2a-4.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $7^0$.`,
+            answer: { value: 1, unit: '' },
+            solution: `Exponenten noll ger alltid 1.
+
+**Svar:** 1`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad är $3^{-2}$?`,
+            choices: [
+                `$-9$`,
+                `$\\dfrac{1}{9}$`,
+                `$-6$`,
+                `$9$`,
+            ],
+            correct: 1,
+            solution: `$$ 3^{-2} = \\dfrac{1}{3^2} = \\dfrac{1}{9} $$
+
+**Svar:** $\\dfrac{1}{9}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $10^{-3}$ i decimalform.`,
+            answer: { value: 0.001, unit: '' },
+            solution: `$$ 10^{-3} = \\dfrac{1}{10^3} = \\dfrac{1}{1\\,000} = 0{,}001 $$
+
+**Svar:** 0,001`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $49^{\\frac{1}{2}}$.`,
+            answer: { value: 7, unit: '' },
+            solution: `$$ 49^{\\frac{1}{2}} = \\sqrt{49} = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $27^{\\frac{1}{3}}$.`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi söker det tal som upphöjt till 3 blir 27. Eftersom $3^3 = 27$ är $27^{\\frac{1}{3}} = 3$.
+
+**Svar:** 3`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck är lika med $x^{-1}$?`,
+            choices: [
+                `$-x$`,
+                `$x$`,
+                `$0$`,
+                `$\\dfrac{1}{x}$`,
+            ],
+            correct: 3,
+            solution: `$$ x^{-1} = \\dfrac{1}{x^1} = \\dfrac{1}{x} $$
+
+**Svar:** $\\dfrac{1}{x}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $2^{-1}$ i decimalform.`,
+            answer: { value: 0.5, unit: '' },
+            solution: `$$ 2^{-1} = \\dfrac{1}{2} = 0{,}5 $$
+
+**Svar:** 0,5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $8^{\\frac{2}{3}}$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Först tredje roten, sedan kvadrat. $8^{\\frac{1}{3}} = 2$:
+
+$$ 8^{\\frac{2}{3}} = \\left(8^{\\frac{1}{3}}\\right)^2 = 2^2 = 4 $$
+
+**Svar:** 4`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $4^{-\\frac{1}{2}}$. Svara i decimalform.`,
+            answer: { value: 0.5, unit: '' },
+            solution: `$$ 4^{-\\frac{1}{2}} = \\dfrac{1}{4^{\\frac{1}{2}}} = \\dfrac{1}{2} = 0{,}5 $$
+
+**Svar:** 0,5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $x^3 \\cdot x^{-5}$.`,
+            choices: [
+                `$x^{-2}$`,
+                `$x^{-15}$`,
+                `$x^8$`,
+                `$x^2$`,
+            ],
+            correct: 0,
+            solution: `Exponenterna adderas:
+
+$$ x^3 \\cdot x^{-5} = x^{3 + (-5)} = x^{-2} $$
+
+**Svar:** $x^{-2}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $16^{-\\frac{1}{4}}$. Svara i decimalform.`,
+            answer: { value: 0.5, unit: '' },
+            solution: `$2^4 = 16$, så $16^{\\frac{1}{4}} = 2$:
+
+$$ 16^{-\\frac{1}{4}} = \\dfrac{1}{16^{\\frac{1}{4}}} = \\dfrac{1}{2} = 0{,}5 $$
+
+**Svar:** 0,5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv $\\dfrac{1}{x^3}$ som en potens av $x$.`,
+            choices: [
+                `$x^{\\frac{1}{3}}$`,
+                `$-x^3$`,
+                `$x^{-3}$`,
+                `$x^{3}$`,
+            ],
+            correct: 2,
+            solution: `En negativ exponent betyder ett genom potensen, så $\\dfrac{1}{x^3} = x^{-3}$.
+
+**Svar:** $x^{-3}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv $\\sqrt{x}$ som en potens av $x$.`,
+            choices: [
+                `$x^{2}$`,
+                `$x^{\\frac{1}{2}}$`,
+                `$x^{-2}$`,
+                `$x^{-\\frac{1}{2}}$`,
+            ],
+            correct: 1,
+            solution: `Kvadratroten är exponenten $\\dfrac{1}{2}$: $\\sqrt{x} = x^{\\frac{1}{2}}$.
+
+**Svar:** $x^{\\frac{1}{2}}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\left(2^{-2}\\right)^{-1}$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Exponenterna multipliceras:
+
+$$ \\left(2^{-2}\\right)^{-1} = 2^{(-2) \\cdot (-1)} = 2^2 = 4 $$
+
+**Svar:** 4`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $32^{\\frac{3}{5}}$.`,
+            answer: { value: 8, unit: '' },
+            solution: `$2^5 = 32$, så $32^{\\frac{1}{5}} = 2$:
+
+$$ 32^{\\frac{3}{5}} = \\left(32^{\\frac{1}{5}}\\right)^3 = 2^3 = 8 $$
+
+**Svar:** 8`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\dfrac{a^{\\frac{1}{2}} \\cdot a^{\\frac{3}{2}}}{a^{-1}}$.`,
+            choices: [
+                `$a$`,
+                `$a^2$`,
+                `$a^{-2}$`,
+                `$a^3$`,
+            ],
+            correct: 3,
+            solution: `Täljaren är $a^{\\frac{1}{2} + \\frac{3}{2}} = a^2$. Sedan subtraheras exponenterna:
+
+$$ \\dfrac{a^2}{a^{-1}} = a^{2 - (-1)} = a^3 $$
+
+**Svar:** $a^3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $1\\,000^{-\\frac{2}{3}}$. Svara i decimalform.`,
+            answer: { value: 0.01, unit: '' },
+            solution: `$10^3 = 1\\,000$, så $1\\,000^{\\frac{1}{3}} = 10$:
+
+$$ 1\\,000^{-\\frac{2}{3}} = \\dfrac{1}{\\left(1\\,000^{\\frac{1}{3}}\\right)^2} = \\dfrac{1}{10^2} = 0{,}01 $$
+
+**Svar:** 0,01`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\left(9a^4\\right)^{\\frac{1}{2}}$.`,
+            choices: [
+                `$3a^2$`,
+                `$9a^2$`,
+                `$4{,}5a^2$`,
+                `$3a^4$`,
+            ],
+            correct: 0,
+            solution: `Båda faktorerna upphöjs till $\\dfrac{1}{2}$:
+
+$$ \\left(9a^4\\right)^{\\frac{1}{2}} = 9^{\\frac{1}{2}} \\cdot a^{4 \\cdot \\frac{1}{2}} = 3a^2 $$
+
+**Svar:** $3a^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $2^x = \\dfrac{1}{8}$.`,
+            answer: { value: -3, unit: '' },
+            solution: `$\\dfrac{1}{8} = \\dfrac{1}{2^3} = 2^{-3}$, så
+
+$$ 2^x = 2^{-3} $$
+
+Basen är densamma, så exponenterna är lika.
+
+**Svar:** $x = -3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $0{,}25^{-\\frac{1}{2}}$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$0{,}25^{\\frac{1}{2}} = \\sqrt{0{,}25} = 0{,}5$:
+
+$$ 0{,}25^{-\\frac{1}{2}} = \\dfrac{1}{0{,}5} = 2 $$
+
+**Svar:** 2`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför är $a^0 = 1$?`,
+            choices: [
+                `Noll faktorer blir noll`,
+                `Det gäller bara när $a = 1$`,
+                `$\\dfrac{a^3}{a^3}$ är både 1 och $a^{3 - 3} = a^0$`,
+                `Exponenten noll tar bort basen`,
+            ],
+            correct: 2,
+            solution: `Ett tal delat med sig självt är 1, och lagen för division ger $\\dfrac{a^3}{a^3} = a^0$. Ska lagen gälla måste $a^0 = 1$.
+
+**Svar:** $\\dfrac{a^3}{a^3}$ är både 1 och $a^{3 - 3} = a^0$.`,
+        },
+    ],
+    'ma2a-4.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 4x^2$ är given. Beräkna $f(3)$.`,
+            answer: { value: 36, unit: '' },
+            solution: `$$ f(3) = 4 \\cdot 3^2 = 4 \\cdot 9 = 36 $$
+
+**Svar:** 36`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 5x^3$ är given. Beräkna $f(2)$.`,
+            answer: { value: 40, unit: '' },
+            solution: `$$ f(2) = 5 \\cdot 2^3 = 5 \\cdot 8 = 40 $$
+
+**Svar:** 40`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av funktionerna är en potensfunktion?`,
+            choices: [
+                `$y = 3 \\cdot 4^x$`,
+                `$y = 3x^4$`,
+                `$y = 3x + 4$`,
+                `$y = 4^3$`,
+            ],
+            correct: 1,
+            solution: `I en potensfunktion står variabeln i basen och exponenten är fast. I $y = 3 \\cdot 4^x$ står $x$ i exponenten, och det är en exponentialfunktion.
+
+**Svar:** $y = 3x^4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $y = \\dfrac{2}{x}$ på formen $y = C \\cdot x^a$.`,
+            choices: [
+                `$y = 2x$`,
+                `$y = x^{-2}$`,
+                `$y = 2x^{\\frac{1}{2}}$`,
+                `$y = 2x^{-1}$`,
+            ],
+            correct: 3,
+            solution: `Ett genom $x$ är $x^{-1}$, så $\\dfrac{2}{x} = 2x^{-1}$.
+
+**Svar:** $y = 2x^{-1}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 10x^{\\frac{1}{2}}$ är given. Beräkna $f(16)$.`,
+            answer: { value: 40, unit: '' },
+            solution: `$16^{\\frac{1}{2}} = \\sqrt{16} = 4$:
+
+$$ f(16) = 10 \\cdot 4 = 40 $$
+
+**Svar:** 40`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken punkt ligger på grafen till $y = x^a$ för alla värden på $a$?`,
+            choices: [
+                `$(1, 1)$`,
+                `$(0, 1)$`,
+                `$(1, 0)$`,
+                `$(2, 2)$`,
+            ],
+            correct: 0,
+            solution: `$1^a = 1$ för alla $a$, så punkten $(1, 1)$ ligger på alla graferna.
+
+**Svar:** $(1, 1)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $y = 0{,}5x^3$ när $x = 4$.`,
+            answer: { value: 32, unit: '' },
+            solution: `$$ y = 0{,}5 \\cdot 4^3 = 0{,}5 \\cdot 64 = 32 $$
+
+**Svar:** 32`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen till $y = C \\cdot x^2$ går genom punkten $(2, 20)$. Bestäm $C$.`,
+            answer: { value: 5, unit: '' },
+            solution: `$$ C \\cdot 2^2 = 20 $$
+
+$$ 4C = 20 $$
+
+$$ C = 5 $$
+
+**Svar:** $C = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Vindens fart $v$ m/s beror på vindstyrkan $B$ enligt Beaufortskalan som $v = 0{,}8365 \\cdot B^{1{,}5}$. Beräkna farten vid vindstyrkan 6. Svara med två värdesiffror.`,
+            answer: { value: 12, unit: 'm/s' },
+            solution: `$$ v = 0{,}8365 \\cdot 6^{1{,}5} \\approx 0{,}8365 \\cdot 14{,}70 \\approx 12{,}29 $$
+
+**Svar:** 12 m/s`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Skriv $y = \\dfrac{4}{\\sqrt{x}}$ på formen $y = C \\cdot x^a$.`,
+            choices: [
+                `$y = 4x^{\\frac{1}{2}}$`,
+                `$y = 2x^{-1}$`,
+                `$y = 4x^{-\\frac{1}{2}}$`,
+                `$y = 4x^{-2}$`,
+            ],
+            correct: 2,
+            solution: `$\\sqrt{x} = x^{\\frac{1}{2}}$, och ett genom en potens ger negativ exponent:
+
+$$ \\dfrac{4}{\\sqrt{x}} = \\dfrac{4}{x^{\\frac{1}{2}}} = 4x^{-\\frac{1}{2}} $$
+
+**Svar:** $y = 4x^{-\\frac{1}{2}}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 3x^{-2}$ är given. Beräkna $f(0{,}5)$.`,
+            answer: { value: 12, unit: '' },
+            solution: `$0{,}5^{-2} = \\dfrac{1}{0{,}5^2} = \\dfrac{1}{0{,}25} = 4$:
+
+$$ f(0{,}5) = 3 \\cdot 4 = 12 $$
+
+**Svar:** 12`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kvadrats area är $A = s^2$. Hur många gånger större blir arean om sidan fördubblas?`,
+            answer: { value: 4, unit: 'gånger' },
+            solution: `Med sidan $2s$ blir arean
+
+$$ (2s)^2 = 2^2 \\cdot s^2 = 4s^2 $$
+
+**Svar:** 4 gånger`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av funktionerna avtar för $x > 0$?`,
+            choices: [
+                `$y = 2x^{2}$`,
+                `$y = 2x^{-1}$`,
+                `$y = 2x^{\\frac{1}{2}}$`,
+                `$y = 2x^{3}$`,
+            ],
+            correct: 1,
+            solution: `En negativ exponent ger en avtagande graf när $C > 0$: $y = \\dfrac{2}{x}$ blir mindre när $x$ växer.
+
+**Svar:** $y = 2x^{-1}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen till $y = C \\cdot x^3$ går genom punkten $(2, 24)$. Bestäm $C$.`,
+            answer: { value: 3, unit: '' },
+            solution: `$$ C \\cdot 2^3 = 24 $$
+
+$$ 8C = 24 $$
+
+$$ C = 3 $$
+
+**Svar:** $C = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kubs volym är $V = s^3$. Hur många gånger större blir volymen om sidan tredubblas?`,
+            answer: { value: 27, unit: 'gånger' },
+            solution: `$$ (3s)^3 = 3^3 \\cdot s^3 = 27s^3 $$
+
+**Svar:** 27 gånger`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En potensfunktion $f(x) = C \\cdot x^a$ har $f(1) = 5$ och $f(2) = 40$. Bestäm $a$.`,
+            answer: { value: 3, unit: '' },
+            solution: `$f(1) = C \\cdot 1^a = C$, så $C = 5$. Sedan
+
+$$ 5 \\cdot 2^a = 40 $$
+
+$$ 2^a = 8 = 2^3 $$
+
+**Svar:** $a = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $y = 0{,}8x^{1{,}5}$ när $x = 9$.`,
+            answer: { value: 21.6, unit: '' },
+            solution: `$9^{1{,}5} = 9^{\\frac{3}{2}} = \\left(9^{\\frac{1}{2}}\\right)^3 = 3^3 = 27$:
+
+$$ y = 0{,}8 \\cdot 27 = 21{,}6 $$
+
+**Svar:** 21,6`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Vilken funktion är samma som $y = \\dfrac{3}{x^2}$?`,
+            choices: [
+                `$y = 3x^{2}$`,
+                `$y = \\dfrac{1}{3}x^{2}$`,
+                `$y = 3x^{-\\frac{1}{2}}$`,
+                `$y = 3x^{-2}$`,
+            ],
+            correct: 3,
+            solution: `$\\dfrac{1}{x^2} = x^{-2}$, så $\\dfrac{3}{x^2} = 3x^{-2}$.
+
+**Svar:** $y = 3x^{-2}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En fisks massa $m$ gram beror på längden $L$ cm ungefär som $m = 0{,}012 \\cdot L^3$. Beräkna massan för en fisk som är 30 cm lång.`,
+            answer: { value: 324, unit: 'g' },
+            solution: `$$ m = 0{,}012 \\cdot 30^3 = 0{,}012 \\cdot 27\\,000 = 324 $$
+
+**Svar:** 324 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Hur ser grafen till $y = 2x^{0{,}4}$ ut för $x > 0$?`,
+            choices: [
+                `Den växer allt långsammare`,
+                `Den växer allt snabbare`,
+                `Den avtar`,
+                `Den är en rät linje`,
+            ],
+            correct: 0,
+            solution: `Exponenten ligger mellan 0 och 1, så grafen växer men allt långsammare, som roten ur $x$.
+
+**Svar:** Den växer allt långsammare.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Funktionen $f(x) = 2x^a$ har $f(9) = 6$. Bestäm $a$.`,
+            answer: { value: 0.5, unit: '' },
+            solution: `$$ 2 \\cdot 9^a = 6 $$
+
+$$ 9^a = 3 $$
+
+$9^{\\frac{1}{2}} = \\sqrt{9} = 3$, så $a = \\dfrac{1}{2}$.
+
+**Svar:** $a = 0{,}5$`,
+        },
+    ],
+    'ma2a-4.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^3 = 64$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$$ x = 64^{\\frac{1}{3}} = 4 $$
+
+eftersom $4^3 = 64$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 = 49$.`,
+            choices: [
+                `$x = 7$`,
+                `$x = 24{,}5$`,
+                `$x = \\pm 7$`,
+                `$x = \\pm 24{,}5$`,
+            ],
+            correct: 2,
+            solution: `Exponenten är jämn, så det finns två lösningar:
+
+$$ x = \\pm \\sqrt{49} = \\pm 7 $$
+
+**Svar:** $x = \\pm 7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^{\\frac{1}{2}} = 5$.`,
+            answer: { value: 25, unit: '' },
+            solution: `Vi kvadrerar båda led:
+
+$$ x = 5^2 = 25 $$
+
+**Svar:** $x = 25$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^5 = 32$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$$ x = 32^{\\frac{1}{5}} = 2 $$
+
+eftersom $2^5 = 32$.
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^3 = -8$.`,
+            choices: [
+                `$x = \\pm 2$`,
+                `$x = -2$`,
+                `$x = 2$`,
+                `Ekvationen saknar lösning`,
+            ],
+            correct: 1,
+            solution: `Exponenten är udda, så det finns en lösning. $(-2)^3 = -8$.
+
+**Svar:** $x = -2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^4 = 16$. Ange den positiva lösningen.`,
+            answer: { value: 2, unit: '' },
+            solution: `$$ x = \\pm 16^{\\frac{1}{4}} = \\pm 2 $$
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^7 = 21$ exakt.`,
+            choices: [
+                `$x = 3$`,
+                `$x = 21^7$`,
+                `$x = \\dfrac{21}{7}$`,
+                `$x = 21^{\\frac{1}{7}}$`,
+            ],
+            correct: 3,
+            solution: `Vi upphöjer båda led till $\\dfrac{1}{7}$: $x = 21^{\\frac{1}{7}}$.
+
+**Svar:** $x = 21^{\\frac{1}{7}}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En kubformad förvaringslåda ska ha volymen $20\\ \\mathrm{dm^3}$. Volymen är $V = s^3$, där $s$ är sidan i dm. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+            answer: { value: 2.7, unit: 'dm' },
+            solution: `Vi sätter in $V = 20$ i formeln:
+
+$$ s^3 = 20 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 20^{\\frac{1}{3}} $$
+
+$$ s \\approx 2{,}71 $$
+
+**Svar:** 2,7 dm`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En kvadratisk sandlåda på förskolan ska ha arean $8\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 2.8, unit: 'm' },
+                    solution: `Vi sätter in $A = 8$ i formeln:
+
+$$ s^2 = 8 $$
+
+Vi drar roten ur båda led:
+
+$$ s = \\pm\\sqrt{8} $$
+
+$$ s \\approx \\pm 2{,}83 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** 2,8 m`,
+                },
+                bygg: {
+                    question: `En kubformad betongsockel ska ha volymen $0{,}5\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 0.79, unit: 'm' },
+                    solution: `Vi sätter in $V = 0{,}5$ i formeln:
+
+$$ s^3 = 0{,}5 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 0{,}5^{\\frac{1}{3}} $$
+
+$$ s \\approx 0{,}794 $$
+
+**Svar:** 0,79 m`,
+                },
+                el: {
+                    question: `Effekten i ett värmeelement är $P = 20 \\cdot I^2$, där $P$ är effekten i watt och $I$ strömmen i ampere. Effekten ska vara $500\\ \\mathrm{W}$. Hur stor ska strömmen vara? Svara med två värdesiffror.`,
+                    answer: { value: 5, unit: 'A' },
+                    solution: `Vi sätter in $P = 500$ i formeln:
+
+$$ 20 \\cdot I^2 = 500 $$
+
+Vi dividerar båda led med 20:
+
+$$ I^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ I = \\pm\\sqrt{25} $$
+
+$$ I \\approx \\pm 5 $$
+
+Vi söker strömmens storlek, som är positiv.
+
+**Svar:** 5 A`,
+                },
+                fordon: {
+                    question: `Bromssträckan för en bil på torr asfalt är ungefär $s = 0{,}005 \\cdot v^2$, där $s$ är sträckan i meter och $v$ farten i km/h. Bromssträckan var $60\\ \\mathrm{m}$. Hur stor var farten? Svara med två värdesiffror.`,
+                    answer: { value: 110, unit: 'km/h' },
+                    solution: `Vi sätter in $s = 60$ i formeln:
+
+$$ 0{,}005 \\cdot v^2 = 60 $$
+
+Vi dividerar båda led med 0,005:
+
+$$ v^2 = 12\\,000 $$
+
+Vi drar roten ur båda led:
+
+$$ v = \\pm\\sqrt{12\\,000} $$
+
+$$ v \\approx \\pm 110 $$
+
+Farten är positiv.
+
+**Svar:** 110 km/h`,
+                },
+                frisor: {
+                    question: `En kvadratisk matta i salongen ska ha arean $6\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 2.4, unit: 'm' },
+                    solution: `Vi sätter in $A = 6$ i formeln:
+
+$$ s^2 = 6 $$
+
+Vi drar roten ur båda led:
+
+$$ s = \\pm\\sqrt{6} $$
+
+$$ s \\approx \\pm 2{,}45 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** 2,4 m`,
+                },
+                handel: {
+                    question: `En kubformad kartong ska ha volymen $60\\ \\mathrm{dm^3}$. Volymen är $V = s^3$, där $s$ är sidan i dm. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 3.9, unit: 'dm' },
+                    solution: `Vi sätter in $V = 60$ i formeln:
+
+$$ s^3 = 60 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 60^{\\frac{1}{3}} $$
+
+$$ s \\approx 3{,}91 $$
+
+**Svar:** 3,9 dm`,
+                },
+                hotell: {
+                    question: `En kvadratisk pool vid hotellet ska ha arean $60\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 7.7, unit: 'm' },
+                    solution: `Vi sätter in $A = 60$ i formeln:
+
+$$ s^2 = 60 $$
+
+Vi drar roten ur båda led:
+
+$$ s = \\pm\\sqrt{60} $$
+
+$$ s \\approx \\pm 7{,}75 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** 7,7 m`,
+                },
+                industri: {
+                    question: `En kubformad tank ska ha volymen $5\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 1.7, unit: 'm' },
+                    solution: `Vi sätter in $V = 5$ i formeln:
+
+$$ s^3 = 5 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 5^{\\frac{1}{3}} $$
+
+$$ s \\approx 1{,}71 $$
+
+**Svar:** 1,7 m`,
+                },
+                natur: {
+                    question: `En gädda väger ungefär $m = 0{,}01 \\cdot L^3$ gram, där $L$ är längden i cm. En gädda väger $2\\,000\\ \\mathrm{g}$. Hur lång är den? Svara med två värdesiffror.`,
+                    answer: { value: 58, unit: 'cm' },
+                    solution: `Vi sätter in $m = 2\\,000$ i formeln:
+
+$$ 0{,}01 \\cdot L^3 = 2\\,000 $$
+
+Vi dividerar båda led med 0,01:
+
+$$ L^3 = 200\\,000 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ L = 200\\,000^{\\frac{1}{3}} $$
+
+$$ L \\approx 58{,}5 $$
+
+**Svar:** 58 cm`,
+                },
+                restaurang: {
+                    question: `Ett kubformat kylrum ska ha volymen $20\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 2.7, unit: 'm' },
+                    solution: `Vi sätter in $V = 20$ i formeln:
+
+$$ s^3 = 20 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 20^{\\frac{1}{3}} $$
+
+$$ s \\approx 2{,}71 $$
+
+**Svar:** 2,7 m`,
+                },
+                vvs: {
+                    question: `En kubformad bufferttank ska ha volymen $3\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 1.4, unit: 'm' },
+                    solution: `Vi sätter in $V = 3$ i formeln:
+
+$$ s^3 = 3 $$
+
+Vi tar tredje roten ur båda led, alltså upphöjer till $\\dfrac{1}{3}$:
+
+$$ s = 3^{\\frac{1}{3}} $$
+
+$$ s \\approx 1{,}44 $$
+
+**Svar:** 1,4 m`,
+                },
+                vard: {
+                    question: `Ett kvadratiskt vilorum ska ha arean $15\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Hur lång ska sidan vara? Svara med två värdesiffror.`,
+                    answer: { value: 3.9, unit: 'm' },
+                    solution: `Vi sätter in $A = 15$ i formeln:
+
+$$ s^2 = 15 $$
+
+Vi drar roten ur båda led:
+
+$$ s = \\pm\\sqrt{15} $$
+
+$$ s \\approx \\pm 3{,}87 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** 3,9 m`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $x^3 = 834$. Svara med två decimaler.`,
+            answer: { value: 9.41, unit: '' },
+            solution: `$$ x = 834^{\\frac{1}{3}} \\approx 9{,}41 $$
+
+**Svar:** $x \\approx 9{,}41$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2x^3 = 250$.`,
+            answer: { value: 5, unit: '' },
+            solution: `Vi dividerar båda led med 2:
+
+$$ x^3 = 125 $$
+
+$$ x = 125^{\\frac{1}{3}} = 5 $$
+
+**Svar:** $x = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $x^{1{,}5} = 20$. Svara med två decimaler.`,
+            answer: { value: 7.37, unit: '' },
+            solution: `$1{,}5 = \\dfrac{3}{2}$, så vi upphöjer båda led till $\\dfrac{2}{3}$:
+
+$$ x = 20^{\\frac{2}{3}} \\approx 7{,}37 $$
+
+**Svar:** $x \\approx 7{,}37$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $(x + 1)^3 = 27$.`,
+            answer: { value: 2, unit: '' },
+            solution: `$$ x + 1 = 27^{\\frac{1}{3}} = 3 $$
+
+$$ x = 2 $$
+
+**Svar:** $x = 2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^{\\frac{1}{3}} = 2$.`,
+            choices: [
+                `$x = 8$`,
+                `$x = 6$`,
+                `$x = \\dfrac{2}{3}$`,
+                `$x = 2^{\\frac{1}{3}}$`,
+            ],
+            correct: 0,
+            solution: `Vi upphöjer båda led till 3:
+
+$$ x = 2^3 = 8 $$
+
+**Svar:** $x = 8$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5x^4 = 405$. Ange den positiva lösningen.`,
+            answer: { value: 3, unit: '' },
+            solution: `Vi dividerar båda led med 5:
+
+$$ x^4 = 81 $$
+
+$$ x = \\pm 81^{\\frac{1}{4}} = \\pm 3 $$
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En kubformad förvaringslåda ska ha volymen $50\\ \\mathrm{dm^3}$. Volymen är $V = s^3$, där $s$ är sidan i dm. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+            answer: { value: 33, unit: '%' },
+            solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `En kvadratisk sandlåda på förskolan ska ha arean $6\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Med hur många procent ökar arean om sidan ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras arean med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+                bygg: {
+                    question: `En kubformad betongsockel ska ha volymen $0{,}2\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                el: {
+                    question: `Effekten i ett värmeelement är $P = 20 \\cdot I^2$, där $P$ är effekten i watt och $I$ strömmen i ampere. Effekten ska vara $300\\ \\mathrm{W}$. Med hur många procent ökar effekten om strömmen ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När strömmen ökar med 10 % multipliceras $I$ med 1,1. Då multipliceras effekten med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten 20 påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+                fordon: {
+                    question: `Bromssträckan för en bil på torr asfalt är ungefär $s = 0{,}005 \\cdot v^2$, där $s$ är sträckan i meter och $v$ farten i km/h. Bromssträckan var $40\\ \\mathrm{m}$. Med hur många procent ökar bromssträckan om farten ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När farten ökar med 10 % multipliceras $v$ med 1,1. Då multipliceras bromssträckan med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten 0,005 påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+                frisor: {
+                    question: `En kvadratisk matta i salongen ska ha arean $4{,}5\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Med hur många procent ökar arean om sidan ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras arean med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+                handel: {
+                    question: `En kubformad kartong ska ha volymen $30\\ \\mathrm{dm^3}$. Volymen är $V = s^3$, där $s$ är sidan i dm. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                hotell: {
+                    question: `En kvadratisk pool vid hotellet ska ha arean $40\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Med hur många procent ökar arean om sidan ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras arean med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+                industri: {
+                    question: `En kubformad tank ska ha volymen $2\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                natur: {
+                    question: `En gädda väger ungefär $m = 0{,}01 \\cdot L^3$ gram, där $L$ är längden i cm. En gädda väger $800\\ \\mathrm{g}$. Med hur många procent ökar massan om längden ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När längden ökar med 10 % multipliceras $L$ med 1,1. Då multipliceras massan med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten 0,01 påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                restaurang: {
+                    question: `Ett kubformat kylrum ska ha volymen $12\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                vvs: {
+                    question: `En kubformad bufferttank ska ha volymen $1{,}5\\ \\mathrm{m^3}$. Volymen är $V = s^3$, där $s$ är sidan i meter. Med hur många procent ökar volymen om sidan ökar med 10 %?`,
+                    answer: { value: 33, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras volymen med
+
+$$ 1{,}1^3 = 1{,}331 $$
+
+Förändringsfaktorn 1,331 betyder en ökning med 33,1 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 33 %`,
+                },
+                vard: {
+                    question: `Ett kvadratiskt vilorum ska ha arean $12\\ \\mathrm{m^2}$. Arean är $A = s^2$, där $s$ är sidan i meter. Med hur många procent ökar arean om sidan ökar med 10 %?`,
+                    answer: { value: 21, unit: '%' },
+                    solution: `När sidan ökar med 10 % multipliceras $s$ med 1,1. Då multipliceras arean med
+
+$$ 1{,}1^2 = 1{,}21 $$
+
+Förändringsfaktorn 1,21 betyder en ökning med 21 %. Konstanten i formeln påverkar inte ökningen i procent.
+
+**Svar:** Med cirka 21 %`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $(x + 1)^3 = 28$. Svara med två decimaler.`,
+            answer: { value: 2.04, unit: '' },
+            solution: `Vi upphöjer båda led till $\\dfrac{1}{3}$:
+
+$$ x + 1 = 28^{\\frac{1}{3}} $$
+
+Vi subtraherar 1 i båda led:
+
+$$ x = 28^{\\frac{1}{3}} - 1 \\approx 2{,}04 $$
+
+**Svar:** $x \\approx 2{,}04$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^{\\frac{2}{3}} = 9$. Ange den positiva lösningen.`,
+            answer: { value: 27, unit: '' },
+            solution: `Vi upphöjer båda led till $\\dfrac{3}{2}$:
+
+$$ x = 9^{\\frac{3}{2}} = \\left(9^{\\frac{1}{2}}\\right)^3 = 3^3 = 27 $$
+
+**Svar:** $x = 27$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3x^{0{,}5} + 2 = 14$.`,
+            answer: { value: 16, unit: '' },
+            solution: `Vi subtraherar 2 och dividerar med 3 i båda led:
+
+$$ x^{0{,}5} = 4 $$
+
+Vi kvadrerar båda led:
+
+$$ x = 4^2 = 16 $$
+
+**Svar:** $x = 16$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Vindens fart $v$ m/s beror på vindstyrkan $B$ som $v = 0{,}8365 \\cdot B^{1{,}5}$. Vilken vindstyrka motsvarar farten 20 m/s? Svara med en decimal.`,
+            answer: { value: 8.3, unit: '' },
+            solution: `$$ 0{,}8365 \\cdot B^{1{,}5} = 20 $$
+
+Vi dividerar båda led med 0,8365:
+
+$$ B^{1{,}5} \\approx 23{,}909 $$
+
+$1{,}5 = \\dfrac{3}{2}$, så vi upphöjer båda led till $\\dfrac{2}{3}$:
+
+$$ B \\approx 23{,}909^{\\frac{2}{3}} \\approx 8{,}30 $$
+
+**Svar:** 8,3`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^4 = -16$.`,
+            choices: [
+                `$x = -2$`,
+                `$x = \\pm 2$`,
+                `Ekvationen saknar lösning`,
+                `$x = -4$`,
+            ],
+            correct: 2,
+            solution: `En jämn potens är aldrig negativ: både $2^4$ och $(-2)^4$ är 16. Ekvationen saknar därför lösning.
+
+**Svar:** Ekvationen saknar lösning.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kub har volymen $343\\ \\mathrm{cm^3}$. Hur lång är sidan?`,
+            answer: { value: 7, unit: 'cm' },
+            solution: `$$ s^3 = 343 $$
+
+$$ s = 343^{\\frac{1}{3}} = 7 $$
+
+eftersom $7^3 = 343$.
+
+**Svar:** 7 cm`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

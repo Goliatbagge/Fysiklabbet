@@ -30675,6 +30675,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-4.2': [
+  {
+    question: 'Vad är $4^0$?',
+    choices: [
+      '0',
+      '1',
+      '4',
+      '$\\dfrac{1}{4}$',
+    ],
+    correct: 1,
+    why: [
+      'Exponenten noll ger 1, inte 0.',
+      'Exponenten noll ger alltid 1.',
+      'Det vore $4^1$.',
+      'Det vore $4^{-1}$.',
+    ],
+  },
+  {
+    question: 'Vad är $5^{-2}$?',
+    choices: [
+      '$-25$',
+      '$-10$',
+      '$\\dfrac{1}{10}$',
+      '$\\dfrac{1}{25}$',
+    ],
+    correct: 3,
+    why: [
+      'En negativ exponent gör inte talet negativt.',
+      'Det är $-2 \\cdot 5$.',
+      'Exponenten betyder upprepad multiplikation, inte gånger 2.',
+      'Ett genom $5^2 = 25$.',
+    ],
+  },
+  {
+    question: 'Vad är $36^{\\frac{1}{2}}$?',
+    choices: [
+      '6',
+      '18',
+      '72',
+      '$\\dfrac{1}{36}$',
+    ],
+    correct: 0,
+    why: [
+      'Exponenten $\\dfrac{1}{2}$ är kvadratroten.',
+      'Det är hälften av 36, inte roten.',
+      'Det är 36 gånger 2.',
+      'Det vore $36^{-1}$.',
+    ],
+  },
+  {
+    question: 'Förenkla $x^4 \\cdot x^{-1}$.',
+    choices: [
+      '$x^{-4}$',
+      '$x^5$',
+      '$x^3$',
+      '$x^{-3}$',
+    ],
+    correct: 2,
+    why: [
+      'Exponenterna multipliceras bara vid potens av potens.',
+      'Det vore $4 + 1$.',
+      'Exponenterna adderas: $4 + (-1) = 3$.',
+      'Tecknet blev fel.',
+    ],
+  },
+],
+'ma2a-4.3': [
+  {
+    question: 'Vilken funktion är en potensfunktion?',
+    choices: [
+      '$y = 5 \\cdot 3^x$',
+      '$y = 5x + 3$',
+      '$y = 5x^3$',
+      '$y = 3^5$',
+    ],
+    correct: 2,
+    why: [
+      'Här står $x$ i exponenten: en exponentialfunktion.',
+      'Det är en linjär funktion.',
+      'Variabeln står i basen och exponenten är fast.',
+      'Det är ett tal, ingen funktion av $x$.',
+    ],
+  },
+  {
+    question: '$f(x) = 3x^2$. Vad är $f(4)$?',
+    choices: [
+      '144',
+      '48',
+      '24',
+      '36',
+    ],
+    correct: 1,
+    why: [
+      'Det vore $(3 \\cdot 4)^2$.',
+      '$3 \\cdot 16 = 48$.',
+      'Det vore $3 \\cdot 4 \\cdot 2$.',
+      'Det vore $3^2 \\cdot 4$, där fel tal har upphöjts.',
+    ],
+  },
+  {
+    question: 'Skriv $\\dfrac{6}{x}$ på formen $C \\cdot x^a$.',
+    choices: [
+      '$6x$',
+      '$x^{-6}$',
+      '$6x^{\\frac{1}{2}}$',
+      '$6x^{-1}$',
+    ],
+    correct: 3,
+    why: [
+      'Då vore $x$ i täljaren.',
+      'Talet 6 är konstanten, inte exponenten.',
+      '$x^{\\frac{1}{2}}$ är roten ur $x$.',
+      'Ett genom $x$ är $x^{-1}$.',
+    ],
+  },
+  {
+    question: 'Grafen till $y = C \\cdot x^2$ går genom $(2, 12)$. Vad är $C$?',
+    choices: [
+      '3',
+      '6',
+      '48',
+      '24',
+    ],
+    correct: 0,
+    why: [
+      '$C \\cdot 4 = 12$ ger $C = 3$.',
+      'Det vore $C \\cdot 2 = 12$.',
+      'Det vore $12 \\cdot 4$.',
+      'Det vore $12 \\cdot 2$.',
+    ],
+  },
+],
+'ma2a-4.4': [
+  {
+    question: 'Lös $x^3 = 27$.',
+    choices: [
+      '$x = \\pm 3$',
+      '$x = 3$',
+      '$x = 9$',
+      '$x = 24$',
+    ],
+    correct: 1,
+    why: [
+      'Udda exponent ger bara en lösning: $(-3)^3 = -27$.',
+      '$3^3 = 27$, och udda exponent ger en lösning.',
+      'Det vore $27 / 3$.',
+      'Det vore $27 - 3$.',
+    ],
+  },
+  {
+    question: 'Lös $x^2 = 100$.',
+    choices: [
+      '$x = 10$',
+      '$x = 50$',
+      '$x = \\pm 50$',
+      '$x = \\pm 10$',
+    ],
+    correct: 3,
+    why: [
+      'Även $-10$ är en lösning.',
+      'Det vore $100 / 2$.',
+      'Man drar roten ur, man halverar inte.',
+      'Jämn exponent: både 10 och $-10$ i kvadrat blir 100.',
+    ],
+  },
+  {
+    question: 'Lös $x^{\\frac{1}{2}} = 4$.',
+    choices: [
+      '$x = 16$',
+      '$x = 2$',
+      '$x = 8$',
+      '$x = \\pm 2$',
+    ],
+    correct: 0,
+    why: [
+      'Kvadrera båda led: $4^2 = 16$.',
+      'Det vore roten ur 4.',
+      'Det vore $4 \\cdot 2$.',
+      'Det löser $x^2 = 4$.',
+    ],
+  },
+  {
+    question: 'Hur många lösningar har $x^6 = -5$?',
+    choices: [
+      'En',
+      'Två',
+      'Ingen',
+      'Sex',
+    ],
+    correct: 2,
+    why: [
+      'Udda exponent hade gett en lösning.',
+      'Två lösningar fås när högerledet är positivt.',
+      'En jämn potens är aldrig negativ.',
+      'Exponenten säger inte antalet lösningar.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

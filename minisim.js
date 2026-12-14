@@ -23582,6 +23582,8 @@
         var sidaBtn = mkBtn('Från sidan');
         var snettBtn = mkBtn('Snett ovanifrån');
         var snurrBtn = mkBtn('Snurra');
+        var stromChk = mkCheck('Visa strömmen', true);
+        var faltChk = mkCheck('Visa fältlinjerna', true);
         var runtChk = mkCheck('Fältlinjer runt hela slingan', true);
         card.appendChild(controls);
 
@@ -23632,13 +23634,11 @@
             var BLA = new THREE.MeshStandardMaterial({ color: lin(0x2563c9), roughness: 0.5, metalness: 0 });
             function ledare(tt) { return V(-R * Math.cos(tt), 0, R * Math.sin(tt)); }
             function ledarRiktning(tt) { return V(Math.sin(tt), 0, Math.cos(tt)); }
-            [0.25, 0.75, 1.25, 1.75].forEach(function (f) {
-                var tt = f * Math.PI;
-                var kon = new THREE.Mesh(new THREE.ConeGeometry(1.0, 2.6, 24), BLA);
-                kon.position.copy(ledare(tt));
-                kon.quaternion.setFromUnitVectors(UPP, ledarRiktning(tt));
-                rot.add(kon);
-            });
+            // (pilarna läggs till längre ned, när faltSpets finns)
+            // Strömmen (pilar + I) och fältet (alla fältlinjer + B) ligger i
+            // var sin grupp så att kryssrutorna kan tända och släcka dem.
+            var stromGrupp = new THREE.Group(), faltGrupp = new THREE.Group();
+            rot.add(stromGrupp); rot.add(faltGrupp);
 
             // ---- magnetfältet (Biot–Savart, konstanter utelämnade) ----
             var NSEG = 160, segP = [], segD = [];
@@ -23744,14 +23744,15 @@
             // beteckningarna i figuren: ⊙ fältet ut ur planet (mot dig), ⊗ in i
             // planet (från dig). Varje spets får därför ett eget material som kan
             // tonas, och de två symbolerna som barn som följer med spetsen.
-            function symbolTextur(kryss) {
+            function symbolTextur(kryss, farg) {
+                farg = farg || '#c0392b';
                 var cv = document.createElement('canvas');
                 cv.width = cv.height = 128;
                 var x = cv.getContext('2d');
                 x.beginPath(); x.arc(64, 64, 50, 0, 2 * Math.PI);
                 x.fillStyle = '#f7f2e8'; x.fill();
-                x.lineWidth = 10; x.strokeStyle = '#c0392b'; x.stroke();
-                x.fillStyle = '#c0392b'; x.strokeStyle = '#c0392b';
+                x.lineWidth = 10; x.strokeStyle = farg; x.stroke();
+                x.fillStyle = farg; x.strokeStyle = farg;
                 if (kryss) {
                     var k = 50 * 0.68;
                     x.lineWidth = 10; x.lineCap = 'butt';
@@ -23765,23 +23766,39 @@
                 return tex;
             }
             var TEX_PRICK = symbolTextur(false), TEX_KRYSS = symbolTextur(true);
+            var TEX_PRICK_I = symbolTextur(false, '#2563c9'), TEX_KRYSS_I = symbolTextur(true, '#2563c9');
             var spetsar = [];
-            function faltSpets(mat) {
+            // Samma växling används för strömpilarna (blå): från sidan pekar
+            // pilarna i slingans ändar rakt mot och från betraktaren, och blir
+            // då ⊙ och ⊗ som ledartvärsnitten i figuren.
+            function faltSpets(mat, strom) {
                 var m = mat.clone();
                 m.transparent = true;
-                var kon = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.7, 20), m);
+                var kon = new THREE.Mesh(strom ? new THREE.ConeGeometry(1.0, 2.6, 24)
+                                               : new THREE.ConeGeometry(0.62, 1.7, 20), m);
                 function sym(tex) {
                     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0, depthWrite: false }));
-                    sp.scale.set(2.6, 2.6, 1);
+                    var st = strom ? 3.2 : 2.6;
+                    sp.scale.set(st, st, 1);
                     sp.visible = false;
                     sp.renderOrder = 5;
                     kon.add(sp);
                     return sp;
                 }
                 spetsar.push({ kon: kon, bas: mat.transparent ? mat.opacity : 1,
-                               prick: sym(TEX_PRICK), kryss: sym(TEX_KRYSS) });
+                               prick: sym(strom ? TEX_PRICK_I : TEX_PRICK),
+                               kryss: sym(strom ? TEX_KRYSS_I : TEX_KRYSS) });
                 return kon;
             }
+            // Strömpilarna sitter i slingans fyra "väderstreck": i vänster- och
+            // högerkanten pekar de rakt mot/från betraktaren i vyn från sidan.
+            [0, 0.5, 1, 1.5].forEach(function (f) {
+                var tt = f * Math.PI;
+                var kon = faltSpets(BLA, true);
+                kon.position.copy(ledare(tt));
+                kon.quaternion.setFromUnitVectors(UPP, ledarRiktning(tt));
+                stromGrupp.add(kon);
+            });
             var qTmp = new THREE.Quaternion(), dTmp = new THREE.Vector3();
             function uppdateraSpetsar() {
                 rot.updateMatrixWorld(true);
@@ -23804,7 +23821,7 @@
             // Planet som syns rakt framifrån "Från sidan" (som figuren) ritas starkt,
             // de andra planen svagare så att bilden inte blir en härva.
             var huvud = new THREE.Group(), runt = new THREE.Group();
-            rot.add(huvud); rot.add(runt);
+            faltGrupp.add(huvud); faltGrupp.add(runt);
             fältPlan(0, ROD, huvud);
             fältPlan(Math.PI / 3, RODSVAG, runt);
             fältPlan(2 * Math.PI / 3, RODSVAG, runt);
@@ -23835,10 +23852,10 @@
             var etiketter = [];
             var lblI = textSprite('I', '#2563c9');
             lblI.position.copy(ledare(0.25 * Math.PI)).add(V(-1.6, -2.6, 2.4));
-            rot.add(lblI); etiketter.push(lblI);
+            stromGrupp.add(lblI); etiketter.push(lblI);
             var lblB = textSprite('B', '#c0392b');
             lblB.position.set(-1.9, YMAX - 1.2, 0);
-            rot.add(lblB); etiketter.push(lblB);
+            faltGrupp.add(lblB); etiketter.push(lblB);
 
             // ---- vridning ----
             var LAGEN = {
@@ -23895,6 +23912,12 @@
                 kick();
             });
             runtChk.addEventListener('change', function () { runt.visible = runtChk.checked; kick(); });
+            stromChk.addEventListener('change', function () { stromGrupp.visible = stromChk.checked; kick(); });
+            faltChk.addEventListener('change', function () {
+                faltGrupp.visible = faltChk.checked;
+                runtChk.disabled = !faltChk.checked;   // betyder inget utan fältlinjer
+                kick();
+            });
 
             // ---- storlek ----
             function storlek() {

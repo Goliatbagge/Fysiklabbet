@@ -294288,6 +294288,1063 @@ eftersom $7^3 = 343$.
 **Svar:** 7 cm`,
         },
     ],
+    'ma2a-4.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett pris ökar med 8 %. Vilken är förändringsfaktorn?`,
+            choices: [
+                `0,08`,
+                `1,08`,
+                `8`,
+                `0,92`,
+            ],
+            correct: 1,
+            solution: `Det nya priset är 108 % av det gamla: $a = 1 + 0{,}08 = 1{,}08$.
+
+**Svar:** 1,08`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde minskar med 20 %. Vilken är förändringsfaktorn?`,
+            choices: [
+                `0,20`,
+                `1,20`,
+                `−0,20`,
+                `0,80`,
+            ],
+            correct: 3,
+            solution: `Kvar blir 80 %: $a = 1 - 0{,}20 = 0{,}80$.
+
+**Svar:** 0,80`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förändringsfaktorn är 1,35. Med hur många procent ökar värdet?`,
+            answer: { value: 35, unit: '%' },
+            solution: `$1{,}35 = 1 + 0{,}35$, alltså en ökning med 35 %.
+
+**Svar:** 35 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förändringsfaktorn är 0,96. Med hur många procent minskar värdet?`,
+            answer: { value: 4, unit: '%' },
+            solution: `$0{,}96 = 1 - 0{,}04$, alltså en minskning med 4 %.
+
+**Svar:** 4 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av funktionerna beskriver en minskning?`,
+            choices: [
+                `$y = 500 \\cdot 0{,}9^x$`,
+                `$y = 500 \\cdot 1{,}1^x$`,
+                `$y = 0{,}9 \\cdot 500^x$`,
+                `$y = 500 \\cdot 2^x$`,
+            ],
+            correct: 0,
+            solution: `Förändringsfaktorn $0{,}9$ ligger mellan 0 och 1, så värdet minskar med 10 % per steg.
+
+**Svar:** $y = 500 \\cdot 0{,}9^x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde beskrivs av $y = 300 \\cdot 1{,}2^x$. Vilket är startvärdet?`,
+            answer: { value: 300, unit: '' },
+            solution: `Startvärdet är $C$, värdet när $x = 0$: $y = 300 \\cdot 1{,}2^0 = 300$.
+
+**Svar:** 300`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $y = 200 \\cdot 1{,}5^x$ när $x = 2$.`,
+            answer: { value: 450, unit: '' },
+            solution: `$$ y = 200 \\cdot 1{,}5^2 = 200 \\cdot 2{,}25 = 450 $$
+
+**Svar:** 450`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En lägenhet köptes för 1 800 000 kr. Värdet ökar med 4 % per år. Beräkna lägenhetens värde efter 8 år. Avrunda till tre värdesiffror.`,
+            answer: { value: 2460000, unit: 'kr' },
+            solution: `Förändringsfaktorn är $a = 1 + 0{,}04 = 1{,}04$, så
+
+$$ y = 1\\,800\\,000 \\cdot 1{,}04^{8} \\approx 2\\,463\\,424 $$
+
+**Svar:** Cirka 2 460 000 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `I en kommuns förskolor går 2 400 barn. Antalet minskar med 2 % per år. Beräkna antalet barn efter 7 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 2080, unit: 'barn' },
+                    solution: `Förändringsfaktorn är $a = 1 - 0{,}02 = 0{,}98$, så
+
+$$ y = 2\\,400 \\cdot 0{,}98^{7} \\approx 2\\,084 $$
+
+**Svar:** Cirka 2 080 barn`,
+                },
+                bygg: {
+                    question: `En grävmaskin köptes för 950 000 kr. Värdet minskar med 12 % per år. Beräkna maskinens värde efter 6 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 441000, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $a = 1 - 0{,}12 = 0{,}88$, så
+
+$$ y = 950\\,000 \\cdot 0{,}88^{6} \\approx 441\\,184 $$
+
+**Svar:** Cirka 441 000 kr`,
+                },
+                el: {
+                    question: `I en kommun finns 850 solcellsanläggningar på villor. Antalet ökar med 18 % per år. Beräkna antalet anläggningar efter 7 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 2710, unit: 'anläggningar' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}18 = 1{,}18$, så
+
+$$ y = 850 \\cdot 1{,}18^{7} \\approx 2\\,708 $$
+
+**Svar:** Cirka 2 710 anläggningar`,
+                },
+                fordon: {
+                    question: `En ny bil kostar 320 000 kr. Värdet minskar med 15 % per år. Beräkna bilens värde efter 5 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 142000, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $a = 1 - 0{,}15 = 0{,}85$, så
+
+$$ y = 320\\,000 \\cdot 0{,}85^{5} \\approx 141\\,986 $$
+
+**Svar:** Cirka 142 000 kr`,
+                },
+                frisor: {
+                    question: `En frisörsalong har 450 stamkunder. Antalet ökar med 6 % per år. Beräkna antalet stamkunder efter 6 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 638, unit: 'kunder' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}06 = 1{,}06$, så
+
+$$ y = 450 \\cdot 1{,}06^{6} \\approx 638 $$
+
+**Svar:** Cirka 638 kunder`,
+                },
+                handel: {
+                    question: `En butik har omsättningen 4,2 miljoner kr per år. Omsättningen ökar med 5 % per år. Beräkna omsättningen efter 5 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 5.36, unit: 'miljoner kr' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}05 = 1{,}05$, så
+
+$$ y = 4{,}2 \\cdot 1{,}05^{5} \\approx 5{,}36 $$
+
+**Svar:** Cirka 5,36 miljoner kr`,
+                },
+                hotell: {
+                    question: `Ett hotell har 12 000 övernattningar per år. Antalet ökar med 8 % per år. Beräkna antalet övernattningar efter 7 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 20600, unit: 'övernattningar' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}08 = 1{,}08$, så
+
+$$ y = 12\\,000 \\cdot 1{,}08^{7} \\approx 20\\,566 $$
+
+**Svar:** Cirka 20 600 övernattningar`,
+                },
+                industri: {
+                    question: `En svarv köptes för 2 400 000 kr. Värdet minskar med 10 % per år. Beräkna maskinens värde efter 7 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 1150000, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $a = 1 - 0{,}1 = 0{,}9$, så
+
+$$ y = 2\\,400\\,000 \\cdot 0{,}9^{7} \\approx 1\\,147\\,913 $$
+
+**Svar:** Cirka 1 150 000 kr`,
+                },
+                natur: {
+                    question: `I en sjö finns 6 000 abborrar. Antalet minskar med 7 % per år. Beräkna antalet abborrar efter 8 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 3360, unit: 'abborrar' },
+                    solution: `Förändringsfaktorn är $a = 1 - 0{,}07 = 0{,}93$, så
+
+$$ y = 6\\,000 \\cdot 0{,}93^{8} \\approx 3\\,357 $$
+
+**Svar:** Cirka 3 360 abborrar`,
+                },
+                restaurang: {
+                    question: `Dagens lunch kostar 115 kr. Priset höjs med 3 % per år. Beräkna priset efter 7 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 141, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}03 = 1{,}03$, så
+
+$$ y = 115 \\cdot 1{,}03^{7} \\approx 141 $$
+
+**Svar:** Cirka 141 kr`,
+                },
+                vvs: {
+                    question: `Hyran för en lägenhet är 8 500 kr per månad. Den höjs med 3,5 % per år. Beräkna hyran efter 8 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 11200, unit: 'kr' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}035 = 1{,}035$, så
+
+$$ y = 8\\,500 \\cdot 1{,}035^{8} \\approx 11\\,193 $$
+
+**Svar:** Cirka 11 200 kr`,
+                },
+                vard: {
+                    question: `I en kommun bor 3 200 personer som är över 80 år. Antalet ökar med 4 % per år. Beräkna antalet personer över 80 år efter 10 år. Avrunda till tre värdesiffror.`,
+                    answer: { value: 4740, unit: 'personer' },
+                    solution: `Förändringsfaktorn är $a = 1 + 0{,}04 = 1{,}04$, så
+
+$$ y = 3\\,200 \\cdot 1{,}04^{10} \\approx 4\\,737 $$
+
+**Svar:** Cirka 4 740 personer`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett sparkonto har 10 000 kr och räntan är 3 % per år. Hur mycket finns på kontot efter 10 år? Avrunda till hela kronor.`,
+            answer: { value: 13439, unit: 'kr' },
+            solution: `Förändringsfaktorn är $1{,}03$:
+
+$$ y = 10\\,000 \\cdot 1{,}03^{10} \\approx 13\\,439 $$
+
+**Svar:** 13 439 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En bil kostar 250 000 kr som ny och tappar 18 % av sitt värde varje år. Vad är den värd efter 4 år? Avrunda till tusental kronor.`,
+            answer: { value: 113000, unit: 'kr' },
+            solution: `Förändringsfaktorn är $1 - 0{,}18 = 0{,}82$:
+
+$$ y = 250\\,000 \\cdot 0{,}82^4 \\approx 113\\,030 $$
+
+**Svar:** Cirka 113 000 kr`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En stad har 40 000 invånare, och antalet ökar med 2 % per år. Vilken modell beskriver antalet invånare efter $x$ år?`,
+            choices: [
+                `$y = 40\\,000 \\cdot 2^x$`,
+                `$y = 40\\,000 + 0{,}02x$`,
+                `$y = 40\\,000 \\cdot 1{,}02^x$`,
+                `$y = 40\\,000 \\cdot 0{,}02^x$`,
+            ],
+            correct: 2,
+            solution: `Startvärdet är 40 000 och förändringsfaktorn $1 + 0{,}02 = 1{,}02$.
+
+**Svar:** $y = 40\\,000 \\cdot 1{,}02^x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett värde ökar från 500 till 605 på två år med samma procent varje år. Bestäm förändringsfaktorn per år.`,
+            answer: { value: 1.1, unit: '' },
+            solution: `$$ 500 \\cdot a^2 = 605 $$
+
+$$ a^2 = 1{,}21 $$
+
+$$ a = 1{,}21^{\\frac{1}{2}} = 1{,}1 $$
+
+Den negativa lösningen saknar betydelse här.
+
+**Svar:** 1,1`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett pris höjs med 10 % och sänks sedan med 10 %. Hur många procent lägre än från början är priset? `,
+            answer: { value: 1, unit: '%' },
+            solution: `Den totala förändringsfaktorn är
+
+$$ 1{,}10 \\cdot 0{,}90 = 0{,}99 $$
+
+$0{,}99 = 1 - 0{,}01$, alltså 1 % lägre än från början.
+
+**Svar:** 1 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Grafen till $y = C \\cdot a^x$ skär $y$-axeln i punkten $(0, 4)$. Vad är $C$?`,
+            choices: [
+                `0`,
+                `4`,
+                `1`,
+                `Det går inte att veta utan $a$`,
+            ],
+            correct: 1,
+            solution: `När $x = 0$ är $a^0 = 1$, så $y = C$. Skärningen med $y$-axeln ger alltså $C = 4$.
+
+**Svar:** 4`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En lägenhet köptes för 2 000 000 kr år 2016 och såldes för 2 600 000 kr år 2024. Anta att värdet ökat med samma procent varje år. Med hur många procent per år ökade värdet? Svara med en decimal.`,
+            answer: { value: 3.3, unit: '%' },
+            solution: `Från 2016 till 2024 är det 8 år:
+
+$$ 2\\,000\\,000 \\cdot a^8 = 2\\,600\\,000 $$
+
+$$ a^8 = 1{,}3 $$
+
+$$ a = 1{,}3^{\\frac{1}{8}} \\approx 1{,}0333 $$
+
+$1{,}0333 = 1 + 0{,}0333$, alltså cirka 3,3 % per år.
+
+**Svar:** Cirka 3,3 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En speldator tappar 5 % av sitt värde varje månad. Med hur många procent minskar värdet under ett år? Svara med en decimal.`,
+            answer: { value: 46, unit: '%' },
+            solution: `Förändringsfaktorn per månad är $0{,}95$. Under 12 månader blir den
+
+$$ 0{,}95^{12} \\approx 0{,}5404 $$
+
+$0{,}5404 = 1 - 0{,}4596$, alltså en minskning med cirka 46,0 %.
+
+**Svar:** Cirka 46,0 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Antalet vildsvin i ett område fördubblas vart tredje år. Hur många procent ökar antalet per år? Svara med en decimal.`,
+            answer: { value: 26, unit: '%' },
+            solution: `Fördubbling på tre år betyder
+
+$$ a^3 = 2 $$
+
+$$ a = 2^{\\frac{1}{3}} \\approx 1{,}2599 $$
+
+alltså en ökning med cirka 26,0 % per år.
+
+**Svar:** Cirka 26,0 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Värdet $V$ kronor av en båt efter $t$ år beskrivs av $V = 180\\,000 \\cdot 0{,}88^t$. Vad betyder talet 0,88?`,
+            choices: [
+                `Värdet minskar med 88 % per år`,
+                `Värdet ökar med 88 % per år`,
+                `Värdet minskar med 0,88 kr per år`,
+                `Värdet minskar med 12 % per år`,
+            ],
+            correct: 3,
+            solution: `0,88 är förändringsfaktorn. $0{,}88 = 1 - 0{,}12$, så värdet minskar med 12 % varje år.
+
+**Svar:** Värdet minskar med 12 % per år.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett värde är 800 efter 2 år och 1 152 efter 4 år. Värdet växer exponentiellt. Bestäm startvärdet.`,
+            answer: { value: 555.56, unit: '' },
+            solution: `På de två åren mellan mätningarna gäller
+
+$$ 800 \\cdot a^2 = 1\\,152 $$
+
+$$ a^2 = 1{,}44 $$
+
+$$ a = 1{,}2 $$
+
+Startvärdet $C$ uppfyller $C \\cdot 1{,}2^2 = 800$:
+
+$$ 1{,}44C = 800 $$
+
+$$ C = \\dfrac{800}{1{,}44} \\approx 555{,}56 $$
+
+**Svar:** Cirka 555,56`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett radioaktivt ämne minskar med 6 % per dag. Hur mycket finns kvar av 50 g efter en vecka? Svara med en decimal.`,
+            answer: { value: 32.4, unit: 'g' },
+            solution: `Förändringsfaktorn per dag är $0{,}94$, och en vecka är 7 dagar:
+
+$$ y = 50 \\cdot 0{,}94^7 \\approx 32{,}42 $$
+
+**Svar:** Cirka 32,4 g`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två konton har 10 000 kr var. Konto A ökar med 500 kr per år och konto B med 5 % per år. Vilket påstående är rätt?`,
+            choices: [
+                `B har mer än A efter 10 år`,
+                `A och B har alltid lika mycket`,
+                `A har mer än B efter 10 år`,
+                `B ökar lika mycket varje år`,
+            ],
+            correct: 0,
+            solution: `Efter 10 år har A $10\\,000 + 10 \\cdot 500 = 15\\,000$ kr och B $10\\,000 \\cdot 1{,}05^{10} \\approx 16\\,289$ kr. B växer mer och mer för varje år, eftersom 5 % räknas på ett allt större belopp.
+
+**Svar:** B har mer än A efter 10 år.`,
+        },
+    ],
+    'ma2a-4.6': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2^x = 16$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$2^4 = 16$, så $x = 4$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $3^x = 81$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$3^4 = 81$, så $x = 4$.
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $10^x = 1\\,000$.`,
+            answer: { value: 3, unit: '' },
+            solution: `$10^3 = 1\\,000$, så $x = 3$.
+
+**Svar:** $x = 3$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $5^x = 1$.`,
+            answer: { value: 0, unit: '' },
+            solution: `$5^0 = 1$, så $x = 0$.
+
+**Svar:** $x = 0$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Mellan vilka heltal ligger lösningen till $2^x = 12$?`,
+            choices: [
+                `2 och 3`,
+                `4 och 5`,
+                `3 och 4`,
+                `5 och 6`,
+            ],
+            correct: 2,
+            solution: `$2^3 = 8$ är för litet och $2^4 = 16$ för stort, så lösningen ligger mellan 3 och 4.
+
+**Svar:** 3 och 4`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2^x = 0{,}25$.`,
+            answer: { value: -2, unit: '' },
+            solution: `$2^{-2} = \\dfrac{1}{2^2} = \\dfrac{1}{4} = 0{,}25$, så $x = -2$.
+
+**Svar:** $x = -2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av ekvationerna är en exponentialekvation?`,
+            choices: [
+                `$x^3 = 4$`,
+                `$1{,}5^x = 4$`,
+                `$3x = 4$`,
+                `$x^2 + x = 4$`,
+            ],
+            correct: 1,
+            solution: `I en exponentialekvation står den obekanta i exponenten. I $x^3 = 4$ står den i basen, och det är en potensekvation.
+
+**Svar:** $1{,}5^x = 4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $1{,}5^x = 20$ genom prövning. Svara med en decimal.`,
+            answer: { value: 7.4, unit: '' },
+            solution: `$1{,}5^7 \\approx 17{,}1$ är för litet och $1{,}5^8 \\approx 25{,}6$ för stort. $1{,}5^{7{,}4} \\approx 20{,}1$ är för stort och $1{,}5^{7{,}35} \\approx 19{,}7$ för litet, så lösningen ligger mellan 7,35 och 7,4.
+
+**Svar:** $x \\approx 7{,}4$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `En lägenhet köptes för 1 800 000 kr. Värdet ökar med 4 % per år. Efter hur många år har lägenhetens värde fördubblats? Svara med en decimal.`,
+            answer: { value: 17.7, unit: 'år' },
+            solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}04^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}04^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 17{,}67$.
+
+**Svar:** Efter cirka 17,7 år`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `I en kommuns förskolor går 2 400 barn. Antalet minskar med 2 % per år. Efter hur många år har antalet barn halverats? Svara med en decimal.`,
+                    answer: { value: 34.3, unit: 'år' },
+                    solution: `Halverat betyder att värdet är 0,5 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 0{,}98^x = 0{,}5 $$
+
+Vi skriver in $f(x) = 0{,}98^x$ och $g(x) = 0{,}5$ i GeoGebra. Skärning(f, g) ger $x \\approx 34{,}31$.
+
+**Svar:** Efter cirka 34,3 år`,
+                },
+                bygg: {
+                    question: `En grävmaskin köptes för 950 000 kr. Värdet minskar med 12 % per år. Efter hur många år har maskinens värde halverats? Svara med en decimal.`,
+                    answer: { value: 5.4, unit: 'år' },
+                    solution: `Halverat betyder att värdet är 0,5 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 0{,}88^x = 0{,}5 $$
+
+Vi skriver in $f(x) = 0{,}88^x$ och $g(x) = 0{,}5$ i GeoGebra. Skärning(f, g) ger $x \\approx 5{,}42$.
+
+**Svar:** Efter cirka 5,4 år`,
+                },
+                el: {
+                    question: `I en kommun finns 850 solcellsanläggningar på villor. Antalet ökar med 18 % per år. Efter hur många år har antalet anläggningar fördubblats? Svara med en decimal.`,
+                    answer: { value: 4.2, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}18^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}18^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 4{,}19$.
+
+**Svar:** Efter cirka 4,2 år`,
+                },
+                fordon: {
+                    question: `En ny bil kostar 320 000 kr. Värdet minskar med 15 % per år. Efter hur många år har bilens värde halverats? Svara med en decimal.`,
+                    answer: { value: 4.3, unit: 'år' },
+                    solution: `Halverat betyder att värdet är 0,5 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 0{,}85^x = 0{,}5 $$
+
+Vi skriver in $f(x) = 0{,}85^x$ och $g(x) = 0{,}5$ i GeoGebra. Skärning(f, g) ger $x \\approx 4{,}27$.
+
+**Svar:** Efter cirka 4,3 år`,
+                },
+                frisor: {
+                    question: `En frisörsalong har 450 stamkunder. Antalet ökar med 6 % per år. Efter hur många år har antalet stamkunder fördubblats? Svara med en decimal.`,
+                    answer: { value: 11.9, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}06^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}06^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 11{,}9$.
+
+**Svar:** Efter cirka 11,9 år`,
+                },
+                handel: {
+                    question: `En butik har omsättningen 4,2 miljoner kr per år. Omsättningen ökar med 5 % per år. Efter hur många år har omsättningen fördubblats? Svara med en decimal.`,
+                    answer: { value: 14.2, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}05^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}05^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 14{,}21$.
+
+**Svar:** Efter cirka 14,2 år`,
+                },
+                hotell: {
+                    question: `Ett hotell har 12 000 övernattningar per år. Antalet ökar med 8 % per år. Efter hur många år har antalet övernattningar fördubblats? Svara med en decimal.`,
+                    answer: { value: 9, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}08^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}08^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 9{,}01$.
+
+**Svar:** Efter cirka 9 år`,
+                },
+                industri: {
+                    question: `En svarv köptes för 2 400 000 kr. Värdet minskar med 10 % per år. Efter hur många år har maskinens värde halverats? Svara med en decimal.`,
+                    answer: { value: 6.6, unit: 'år' },
+                    solution: `Halverat betyder att värdet är 0,5 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 0{,}9^x = 0{,}5 $$
+
+Vi skriver in $f(x) = 0{,}9^x$ och $g(x) = 0{,}5$ i GeoGebra. Skärning(f, g) ger $x \\approx 6{,}58$.
+
+**Svar:** Efter cirka 6,6 år`,
+                },
+                natur: {
+                    question: `I en sjö finns 6 000 abborrar. Antalet minskar med 7 % per år. Efter hur många år har antalet abborrar halverats? Svara med en decimal.`,
+                    answer: { value: 9.6, unit: 'år' },
+                    solution: `Halverat betyder att värdet är 0,5 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 0{,}93^x = 0{,}5 $$
+
+Vi skriver in $f(x) = 0{,}93^x$ och $g(x) = 0{,}5$ i GeoGebra. Skärning(f, g) ger $x \\approx 9{,}55$.
+
+**Svar:** Efter cirka 9,6 år`,
+                },
+                restaurang: {
+                    question: `Dagens lunch kostar 115 kr. Priset höjs med 3 % per år. Efter hur många år har priset fördubblats? Svara med en decimal.`,
+                    answer: { value: 23.4, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}03^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}03^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 23{,}45$.
+
+**Svar:** Efter cirka 23,4 år`,
+                },
+                vvs: {
+                    question: `Hyran för en lägenhet är 8 500 kr per månad. Den höjs med 3,5 % per år. Efter hur många år har hyran fördubblats? Svara med en decimal.`,
+                    answer: { value: 20.1, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}035^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}035^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 20{,}15$.
+
+**Svar:** Efter cirka 20,1 år`,
+                },
+                vard: {
+                    question: `I en kommun bor 3 200 personer som är över 80 år. Antalet ökar med 4 % per år. Efter hur många år har antalet personer över 80 år fördubblats? Svara med en decimal.`,
+                    answer: { value: 17.7, unit: 'år' },
+                    solution: `Fördubblat betyder att värdet är 2 gånger startvärdet. Startvärdet tar ut sig självt, så vi löser
+
+$$ 1{,}04^x = 2 $$
+
+Vi skriver in $f(x) = 1{,}04^x$ och $g(x) = 2$ i GeoGebra. Skärning(f, g) ger $x \\approx 17{,}67$.
+
+**Svar:** Efter cirka 17,7 år`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Ett sparkonto har 4 500 kr och räntan är 3 % per år. Lös ekvationen $4\\,500 \\cdot 1{,}03^x = 6\\,000$ med ett digitalt verktyg. Svara med en decimal.`,
+            answer: { value: 9.7, unit: 'år' },
+            solution: `Vi skriver in $f(x) = 4\\,500 \\cdot 1{,}03^x$ och $g(x) = 6\\,000$ i GeoGebra. Skärning(f, g) ger $x \\approx 9{,}73$.
+
+**Svar:** $x \\approx 9{,}7$, alltså efter knappt 10 år.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett värde på 200 minskar med 10 % per år. Vilken ekvation ger tiden tills värdet är 100?`,
+            choices: [
+                `$200 \\cdot 1{,}1^x = 100$`,
+                `$200 - 0{,}1x = 100$`,
+                `$0{,}9 \\cdot 200^x = 100$`,
+                `$200 \\cdot 0{,}9^x = 100$`,
+            ],
+            correct: 3,
+            solution: `Startvärdet är 200 och förändringsfaktorn $1 - 0{,}10 = 0{,}9$.
+
+**Svar:** $200 \\cdot 0{,}9^x = 100$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $3^x = 50$ genom prövning. Svara med en decimal.`,
+            answer: { value: 3.6, unit: '' },
+            solution: `$3^3 = 27$ är för litet och $3^4 = 81$ för stort. $3^{3{,}6} \\approx 52{,}2$ är för stort och $3^{3{,}55} \\approx 49{,}4$ för litet, så lösningen ligger mellan 3,55 och 3,6.
+
+**Svar:** $x \\approx 3{,}6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $500 \\cdot 0{,}8^x = 100$ med ett digitalt verktyg. Svara med en decimal.`,
+            answer: { value: 7.2, unit: '' },
+            solution: `Vi skriver in $f(x) = 500 \\cdot 0{,}8^x$ och $g(x) = 100$ i GeoGebra. Skärning(f, g) ger $x \\approx 7{,}21$.
+
+**Svar:** $x \\approx 7{,}2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lisa löser $1{,}2^x = 3$ och får $x \\approx 6{,}0$. Hur kan hon kontrollera svaret?`,
+            choices: [
+                `Räkna ut $1{,}2^6$ och se om det blir ungefär 3`,
+                `Räkna ut $1{,}2 \\cdot 6$`,
+                `Räkna ut $3^6$`,
+                `Dividera 3 med 6`,
+            ],
+            correct: 0,
+            solution: `Lösningen kontrolleras genom insättning: $1{,}2^6 \\approx 2{,}99$, och det är ungefär 3.
+
+**Svar:** Räkna ut $1{,}2^6$ och se om det blir ungefär 3.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $50 \\cdot 1{,}02^x = x + 160$ med ett digitalt verktyg. Svara med en decimal.`,
+            answer: { value: 79, unit: '' },
+            solution: `Vi skriver in $f(x) = 50 \\cdot 1{,}02^x$ och $g(x) = x + 160$ i GeoGebra. Graferna skär varandra för positiva $x$ i en punkt, och Skärning(f, g) ger $x \\approx 79{,}00$.
+
+**Svar:** $x \\approx 79{,}0$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Lös ekvationen $3^{x+1} = 8$ genom prövning. Svara med en decimal.`,
+            answer: { value: 0.9, unit: '' },
+            solution: `$3^{0{,}9 + 1} = 3^{1{,}9} \\approx 8{,}06$ är för stort och $3^{0{,}85 + 1} = 3^{1{,}85} \\approx 7{,}63$ för litet, så lösningen ligger mellan 0,85 och 0,9.
+
+**Svar:** $x \\approx 0{,}9$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `En fond är värd 20 000 kr. Den ena prognosen säger att värdet ökar med 5 % per år, den andra med 3 % per år. Hur många år längre tar det att nå 30 000 kr med den lägre räntan? Svara med en decimal.`,
+            answer: { value: 5.4, unit: 'år' },
+            solution: `Med 5 %: Skärning mellan $f(x) = 20\\,000 \\cdot 1{,}05^x$ och $g(x) = 30\\,000$ ger $x \\approx 8{,}31$.
+
+Med 3 %: Skärning mellan $h(x) = 20\\,000 \\cdot 1{,}03^x$ och $g(x)$ ger $x \\approx 13{,}72$.
+
+Skillnaden är $13{,}72 - 8{,}31 = 5{,}41$.
+
+**Svar:** Cirka 5,4 år längre`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Ett läkemedel bryts ned så att 18 % försvinner ur kroppen varje timme. Efter hur lång tid finns hälften kvar? Svara med en decimal.`,
+            answer: { value: 3.5, unit: 'h' },
+            solution: `Förändringsfaktorn är $0{,}82$. Hälften kvar betyder
+
+$$ 0{,}82^x = 0{,}5 $$
+
+Skärning mellan $f(x) = 0{,}82^x$ och $g(x) = 0{,}5$ ger $x \\approx 3{,}49$.
+
+**Svar:** Efter cirka 3,5 timmar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ekvationen $1{,}05^x = -2$ har ingen lösning. Varför?`,
+            choices: [
+                `$1{,}05$ är för litet`,
+                `Exponenten måste vara ett heltal`,
+                `$1{,}05^x$ är alltid positivt`,
+                `Högerledet måste vara större än 1,05`,
+            ],
+            correct: 2,
+            solution: `En positiv bas upphöjd till vad som helst ger ett positivt tal. Grafen till $y = 1{,}05^x$ ligger helt ovanför $x$-axeln och når aldrig $-2$.
+
+**Svar:** $1{,}05^x$ är alltid positivt.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Två städer har 50 000 och 80 000 invånare. Den mindre växer med 4 % per år och den större med 1 % per år. Efter hur många år har de lika många invånare? Svara med en decimal.`,
+            answer: { value: 16.1, unit: 'år' },
+            solution: `Vi skriver in $f(x) = 50\\,000 \\cdot 1{,}04^x$ och $g(x) = 80\\,000 \\cdot 1{,}01^x$ i GeoGebra. Skärning(f, g) ger $x \\approx 16{,}06$.
+
+**Svar:** Efter cirka 16,1 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $2^x + 2^x = 32$ utan räknare.`,
+            answer: { value: 4, unit: '' },
+            solution: `$2^x + 2^x = 2 \\cdot 2^x = 2^{x+1}$, så
+
+$$ 2^{x+1} = 32 = 2^5 $$
+
+Exponenterna är lika: $x + 1 = 5$, alltså $x = 4$.
+
+**Svar:** $x = 4$`,
+        },
+    ],
+    'ma2a-4.7': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En lön höjs med 600 kr varje år. Vilken sorts modell passar?`,
+            choices: [
+                `Exponentiell`,
+                `Linjär`,
+                `Potensmodell`,
+                `Ingen av dem`,
+            ],
+            correct: 1,
+            solution: `Samma tal läggs till varje år, och det är en linjär modell.
+
+**Svar:** Linjär`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En lön höjs med 2 % varje år. Vilken sorts modell passar?`,
+            choices: [
+                `Linjär`,
+                `Potensmodell`,
+                `Ingen av dem`,
+                `Exponentiell`,
+            ],
+            correct: 3,
+            solution: `Samma procent varje år ger en exponentiell modell med förändringsfaktorn 1,02.
+
+**Svar:** Exponentiell`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tabellens $y$-värden är 4, 7, 10, 13 när $x$ är 0, 1, 2, 3. Vilken modell passar?`,
+            choices: [
+                `$y = 3x + 4$`,
+                `$y = 4 \\cdot 3^x$`,
+                `$y = 4x + 3$`,
+                `$y = 3 \\cdot 4^x$`,
+            ],
+            correct: 0,
+            solution: `Skillnaden är 3 varje steg, så modellen är linjär med $k = 3$. När $x = 0$ är $y = 4$, så $m = 4$.
+
+**Svar:** $y = 3x + 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Tabellens $y$-värden är 2, 6, 18, 54 när $x$ är 0, 1, 2, 3. Vilken modell passar?`,
+            choices: [
+                `$y = 4x + 2$`,
+                `$y = 3 \\cdot 2^x$`,
+                `$y = 2 \\cdot 3^x$`,
+                `$y = 2x^3$`,
+            ],
+            correct: 2,
+            solution: `Kvoten är $\\dfrac{6}{2} = 3$ varje steg, så modellen är exponentiell med $a = 3$ och startvärdet 2.
+
+**Svar:** $y = 2 \\cdot 3^x$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sorts modell är $A = s^2$ för en kvadrats area?`,
+            choices: [
+                `Linjär modell`,
+                `Potensmodell`,
+                `Exponentiell modell`,
+                `Ingen modell`,
+            ],
+            correct: 1,
+            solution: `Variabeln $s$ står i basen och exponenten 2 är fast. Det är en potensmodell.
+
+**Svar:** Potensmodell`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde är 100 och ökar med 20 per år. Hur stort är det efter 5 år?`,
+            answer: { value: 200, unit: '' },
+            solution: `Linjär ökning: $100 + 5 \\cdot 20 = 200$.
+
+**Svar:** 200`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett värde är 100 och fördubblas varje år. Hur stort är det efter 5 år?`,
+            answer: { value: 3200, unit: '' },
+            solution: `Exponentiell ökning med $a = 2$:
+
+$$ 100 \\cdot 2^5 = 100 \\cdot 32 = 3\\,200 $$
+
+**Svar:** 3 200`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellens $y$-värden är 800, 400, 200, 100 när $x$ är 0, 1, 2, 3. Vilken modell passar?`,
+            choices: [
+                `$y = -400x + 800$`,
+                `$y = 800 \\cdot 2^x$`,
+                `$y = 0{,}5 \\cdot 800^x$`,
+                `$y = 800 \\cdot 0{,}5^x$`,
+            ],
+            correct: 3,
+            solution: `Kvoten är $\\dfrac{400}{800} = 0{,}5$ varje steg. Modellen är exponentiell med $a = 0{,}5$ och startvärdet 800.
+
+**Svar:** $y = 800 \\cdot 0{,}5^x$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En stad hade 30 000 invånare år 2015 och 33 000 år 2020. Använd en linjär modell. Hur många invånare finns det år 2030?`,
+            answer: { value: 39000, unit: '' },
+            solution: `Ökningen är 3 000 på 5 år, alltså $k = 600$ per år. År 2030 är 15 år efter 2015:
+
+$$ y = 600 \\cdot 15 + 30\\,000 = 39\\,000 $$
+
+**Svar:** 39 000 invånare`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Samma stad: 30 000 invånare år 2015 och 33 000 år 2020. Använd en exponentiell modell. Hur många invånare finns det år 2030? Avrunda till hundratal.`,
+            answer: { value: 39900, unit: '' },
+            solution: `$$ 30\\,000 \\cdot a^5 = 33\\,000 $$
+
+$$ a^5 = 1{,}1 $$
+
+År 2030 är 15 år efter 2015, och $a^{15} = (a^5)^3 = 1{,}1^3 = 1{,}331$:
+
+$$ y = 30\\,000 \\cdot 1{,}331 = 39\\,930 $$
+
+**Svar:** Cirka 39 900 invånare`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Försäljningen av ett nytt spel ökade med 40 % per månad under de tre första månaderna. Vilket påstående är rimligast?`,
+            choices: [
+                `Ökningen kan inte fortsätta med 40 % per månad särskilt länge`,
+                `Försäljningen ökar med 40 % per månad för alltid`,
+                `Försäljningen minskar med 40 % nästa månad`,
+                `Modellen gäller alla år framåt`,
+            ],
+            correct: 0,
+            solution: `Med 40 % per månad blir försäljningen efter två år $1{,}4^{24} \\approx 3\\,200$ gånger så stor. Så många köpare finns inte, så ökningen måste avta.
+
+**Svar:** Ökningen kan inte fortsätta med 40 % per månad särskilt länge.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En modell för en hunds vikt $m$ kg är $m = 1{,}2t + 0{,}5$, där $t$ är åldern i månader. Modellen bygger på mätningar under det första halvåret. Vad ger modellen för en 10 år gammal hund, och är det rimligt?`,
+            choices: [
+                `Cirka 13 kg, rimligt`,
+                `Cirka 145 kg, rimligt`,
+                `Cirka 145 kg, orimligt`,
+                `Cirka 12 kg, orimligt`,
+            ],
+            correct: 2,
+            solution: `10 år är 120 månader: $m = 1{,}2 \\cdot 120 + 0{,}5 = 144{,}5$, alltså cirka 145 kg. En hund växer inte i samma takt i tio år, så modellen gäller bara de första månaderna.
+
+**Svar:** Cirka 145 kg, orimligt.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En kubformad låda har sidan $s$ dm. Volymen är $V = s^3$. Hur många gånger större blir volymen när sidan ökar från 2 dm till 4 dm?`,
+            answer: { value: 8, unit: 'gånger' },
+            solution: `$V(2) = 2^3 = 8$ och $V(4) = 4^3 = 64$, och $\\dfrac{64}{8} = 8$.
+
+**Svar:** 8 gånger`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Vilken modell ger störst värde efter 20 år om båda startar på 1 000?`,
+            choices: [
+                `$y = 70x + 1\\,000$`,
+                `$y = 1\\,000 \\cdot 1{,}08^x$`,
+                `Lika stort`,
+                `Det går inte att avgöra`,
+            ],
+            correct: 1,
+            solution: `Linjärt: $70 \\cdot 20 + 1\\,000 = 2\\,400$. Exponentiellt: $1\\,000 \\cdot 1{,}08^{20} \\approx 4\\,661$.
+
+**Svar:** $y = 1\\,000 \\cdot 1{,}08^x$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Ett värde är 2 000 år 2020 och 2 420 år 2022. Värdet ökar exponentiellt. Bestäm det år då värdet för första gången är över 4 000.`,
+            answer: { value: 2028, unit: '' },
+            solution: `$$ 2\\,000 \\cdot a^2 = 2\\,420 $$
+
+$$ a^2 = 1{,}21 $$
+
+$$ a = 1{,}1 $$
+
+Vi löser $2\\,000 \\cdot 1{,}1^x = 4\\,000$, alltså $1{,}1^x = 2$. Skärning i GeoGebra ger $x \\approx 7{,}27$. Värdet passerar 4 000 under det åttonde året efter 2020, så år 2028 är värdet över 4 000.
+
+**Svar:** År 2028`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Mätvärden: 3, 6, 12, 25, 48 när $x$ är 0, 1, 2, 3, 4. Vilken slutsats är bäst?`,
+            choices: [
+                `Exakt linjärt`,
+                `Exakt exponentiellt`,
+                `Varken linjärt eller exponentiellt`,
+                `Ungefär exponentiellt med $a \\approx 2$`,
+            ],
+            correct: 3,
+            solution: `Kvoterna är $2$, $2$, $\\approx 2{,}08$ och $1{,}92$. De är nästan lika, så en exponentiell modell med $a \\approx 2$ passar bra. Mätvärden stämmer sällan exakt.
+
+**Svar:** Ungefär exponentiellt med $a \\approx 2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Världens befolkning var cirka 8,0 miljarder år 2023 och ökade med cirka 0,9 % per år. Hur stor blir den år 2100 med en exponentiell modell? Svara i miljarder med en decimal.`,
+            answer: { value: 15.9, unit: 'miljarder' },
+            solution: `Från 2023 till 2100 är det 77 år:
+
+$$ y = 8{,}0 \\cdot 1{,}009^{77} \\approx 15{,}94 $$
+
+Befolkningsprognoser räknar i stället med att ökningen avtar, och FN:s prognos för år 2100 är cirka 10 miljarder. Den exponentiella modellen överskattar.
+
+**Svar:** Cirka 15,9 miljarder`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Två modeller passar mätvärdena 100 år 0 och 150 år 5: $y = 10x + 100$ och $y = 100 \\cdot 1{,}0845^x$. Vad gäller år 2, mellan mätningarna?`,
+            choices: [
+                `Modellerna ger nästan samma värde`,
+                `Modellerna ger helt olika värden`,
+                `Bara den linjära ger ett värde`,
+                `Ingen av dem ger ett värde`,
+            ],
+            correct: 0,
+            solution: `Linjärt: $10 \\cdot 2 + 100 = 120$. Exponentiellt: $100 \\cdot 1{,}0845^2 \\approx 117{,}6$. Inom mätintervallet ligger modellerna nära varandra. Skillnaden blir stor först långt utanför det.
+
+**Svar:** Modellerna ger nästan samma värde.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett företags koldioxidutsläpp är 1 200 ton per år och ska minska med 7 % per år. Hur stora är utsläppen efter 10 år? Avrunda till tiotal ton.`,
+            answer: { value: 580, unit: 'ton' },
+            solution: `Förändringsfaktorn är $0{,}93$:
+
+$$ y = 1\\,200 \\cdot 0{,}93^{10} \\approx 580{,}8 $$
+
+**Svar:** Cirka 580 ton`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Utsläppen i föregående uppgift minskar med 7 % per år. Når de någonsin noll enligt modellen?`,
+            choices: [
+                `Ja, efter cirka 14 år`,
+                `Ja, efter 100 år`,
+                `Nej, de blir allt mindre men aldrig noll`,
+                `Ja, när $x = 0$`,
+            ],
+            correct: 2,
+            solution: `$1\\,200 \\cdot 0{,}93^x$ är alltid positivt. Varje år försvinner 7 % av det som är kvar, så något blir alltid kvar.
+
+**Svar:** Nej, de blir allt mindre men aldrig noll.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En potensmodell $y = C \\cdot x^2$ ger $y = 50$ när $x = 5$. Vad ger modellen när $x = 8$?`,
+            answer: { value: 128, unit: '' },
+            solution: `$$ C \\cdot 5^2 = 50 $$
+
+$$ 25C = 50 $$
+
+$$ C = 2 $$
+
+$$ y = 2 \\cdot 8^2 = 128 $$
+
+**Svar:** 128`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

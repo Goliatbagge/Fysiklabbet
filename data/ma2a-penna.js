@@ -299,6 +299,41 @@
     vard: { C: '', a: 2, Y: 'A', X: 's', v: '12', q: '12', r3: '3,46', rs: '3,5', enh: 'm', neg: 'En sida kan inte vara negativ.' }
   };
   /* ===== slut ma2a-4.4 ===== */
+  /* ===== ma2a-4.5 ===== */
+  /* ===== ma2a-4.5 och 4.6 ===== */
+  /* 4.5 Exempel 2: modell och värde efter n år. */
+  var EXPMODELL = {
+    standard: { C: '1 800 000', fakt: '1+0,04=1,04', a: '1,04', n: 6, raw: '2 277 574', ans: '2 280 000', enh: 'kr', okn: 'ökar', pr: '4' },
+    barn: { C: '2 400', fakt: '1-0,02=0,98', a: '0,98', n: 5, raw: '2 169', ans: '2 170', enh: 'barn', okn: 'minskar', pr: '2' },
+    bygg: { C: '950 000', fakt: '1-0,12=0,88', a: '0,88', n: 4, raw: '569 711', ans: '570 000', enh: 'kr', okn: 'minskar', pr: '12' },
+    el: { C: '850', fakt: '1+0,18=1,18', a: '1,18', n: 5, raw: '1 945', ans: '1 940', enh: 'anläggningar', okn: 'ökar', pr: '18' },
+    fordon: { C: '320 000', fakt: '1-0,15=0,85', a: '0,85', n: 3, raw: '196 520', ans: '197 000', enh: 'kr', okn: 'minskar', pr: '15' },
+    frisor: { C: '450', fakt: '1+0,06=1,06', a: '1,06', n: 4, raw: '568', ans: '568', enh: 'kunder', okn: 'ökar', pr: '6' },
+    handel: { C: '4,2', fakt: '1+0,05=1,05', a: '1,05', n: 3, raw: '4,862', ans: '4,86', enh: 'miljoner kr', okn: 'ökar', pr: '5' },
+    hotell: { C: '12 000', fakt: '1+0,08=1,08', a: '1,08', n: 5, raw: '17 632', ans: '17 600', enh: 'övernattningar', okn: 'ökar', pr: '8' },
+    industri: { C: '2 400 000', fakt: '1-0,1=0,9', a: '0,9', n: 5, raw: '1 417 176', ans: '1 420 000', enh: 'kr', okn: 'minskar', pr: '10' },
+    natur: { C: '6 000', fakt: '1-0,07=0,93', a: '0,93', n: 6, raw: '3 882', ans: '3 880', enh: 'abborrar', okn: 'minskar', pr: '7' },
+    restaurang: { C: '115', fakt: '1+0,03=1,03', a: '1,03', n: 5, raw: '133', ans: '133', enh: 'kr', okn: 'ökar', pr: '3' },
+    vvs: { C: '8 500', fakt: '1+0,035=1,035', a: '1,035', n: 6, raw: '10 449', ans: '10 400', enh: 'kr', okn: 'ökar', pr: '3,5' },
+    vard: { C: '3 200', fakt: '1+0,04=1,04', a: '1,04', n: 8, raw: '4 379', ans: '4 380', enh: 'personer', okn: 'ökar', pr: '4' }
+  };
+  /* 4.6 Exempel 3: när nås gränsen? */
+  var EXPGGB = {
+    standard: { C: '1 800 000', a: '1,04', G: '2 500 000', x2: '8,38', x1: '8,4', fakt: '1+0,04=1,04' },
+    barn: { C: '2 400', a: '0,98', G: '2 000', x2: '9,02', x1: '9,0', fakt: '1-0,02=0,98' },
+    bygg: { C: '950 000', a: '0,88', G: '400 000', x2: '6,77', x1: '6,8', fakt: '1-0,12=0,88' },
+    el: { C: '850', a: '1,18', G: '2 000', x2: '5,17', x1: '5,2', fakt: '1+0,18=1,18' },
+    fordon: { C: '320 000', a: '0,85', G: '150 000', x2: '4,66', x1: '4,7', fakt: '1-0,15=0,85' },
+    frisor: { C: '450', a: '1,06', G: '600', x2: '4,94', x1: '4,9', fakt: '1+0,06=1,06' },
+    handel: { C: '4,2', a: '1,05', G: '6', x2: '7,31', x1: '7,3', fakt: '1+0,05=1,05' },
+    hotell: { C: '12 000', a: '1,08', G: '20 000', x2: '6,64', x1: '6,6', fakt: '1+0,08=1,08' },
+    industri: { C: '2 400 000', a: '0,9', G: '1 000 000', x2: '8,31', x1: '8,3', fakt: '1-0,1=0,9' },
+    natur: { C: '6 000', a: '0,93', G: '3 000', x2: '9,55', x1: '9,6', fakt: '1-0,07=0,93' },
+    restaurang: { C: '115', a: '1,03', G: '150', x2: '8,99', x1: '9,0', fakt: '1+0,03=1,03' },
+    vvs: { C: '8 500', a: '1,035', G: '10 000', x2: '4,72', x1: '4,7', fakt: '1+0,035=1,035' },
+    vard: { C: '3 200', a: '1,04', G: '5 000', x2: '11,38', x1: '11,4', fakt: '1+0,04=1,04' }
+  };
+  /* ===== slut ma2a-4.5 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -3108,6 +3143,290 @@
     }
     svar(T, 'Svar: ' + d.rs + ' ' + d.enh, padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: d.C ? 1 : 0 };
+  });
+
+  /* ================= ma2a-4.5–4.7: exponentialfunktioner och modeller ================= */
+
+  /* Svarsrad som bryts i två rader om den inte ryms före pilzonen. */
+  function k5svar(T, F, delar, x, y) {
+    var hel = delar.join(' ');
+    if (x + T.adv(hel) < 660) { svar(T, hel, x, y); return y; }
+    return k2svarRader(T, delar, x, y, F);
+  }
+
+  /* ----- ma2a-4.5 Exempel 1: förändringsfaktorer. */
+  window.HANDSKRIFT.registrera('ma2a-forfaktor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Det nya värdet är 106 %']], [['av det gamla.']]], 0);
+    k2rubrik(T, F, 'a) Ökning med 6 %', padL, y);
+    T.str('a=1+0,06=1,06', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 1,06', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Minskning med 15 %, kvar blir 85 %', padL, y);
+    T.str('a=1-0,15=0,85', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 0,85', padL, y);
+    tanke(y, [[['Jag skriver faktorn som 1 plus']], [['eller minus en decimal.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) Faktorn är större än 1', padL, y);
+    T.str('1,25=1+0,25', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: En ökning med 25 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'd) Faktorn är mindre än 1', padL, y);
+    T.str('0,92=1-0,08', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: En minskning med 8 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.5 Exempel 2: modell och värde efter n år (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-expmodell', function (cfg, F) {
+    var d = variant(EXPMODELL, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), modell = 'y=' + d.C + '·' + d.a + '^x', rad = 'y=' + d.C + '·' + d.a + '^' + d.n;
+    tanke(20, [[['Värdet ' + d.okn + ' med ' + d.pr + ' % per år,']], [['så jag tar fram förändringsfaktorn.']]], 0);
+    k2rubrik(T, F, 'a) Förändringsfaktorn', padL, y);
+    T.str('a=' + d.fakt, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Startvärdet är ' + d.C, padL, y);
+    T.str(modell, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + modell, padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Sätter in x=' + d.n, padL, y);
+    if (padL + T.adv(rad + '≈' + d.raw) < 660) {
+      T.str(rad + '≈' + d.raw, padL, y);
+      T.stepEnd();
+    } else {
+      T.str(rad, padL, y);
+      T.stepEnd();
+      y += 2.8 * F;
+      T.str('≈' + d.raw, padL, y);
+      T.stepEnd();
+    }
+    y += 2.8 * F;
+    y = k5svar(T, F, ['Svar: Cirka ' + d.ans, d.enh], padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.5 Exempel 3: förändringsfaktor ur två värden. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-tigrar', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('3 200·a^1^2=4 500') + 1.8 * F;
+    tanke(20, [[['Från 2010 till 2022 är det 12 år,']], [['så faktorn verkar 12 gånger.']]], 0);
+    k2rubrik(T, F, 'a) Tolv år med faktorn a', padL, y);
+    T.str('3 200·a^1^2=4 500', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/3 200', xw, '3 200·a^1^2=4 500');
+    T.str('a^1^2=1,40625', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/12', padL, y);
+    T.str('a=1,40625^1^/^1^2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('a≈1,0288', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 1,0288', padL, y);
+    tanke(y, [[['Jag räknar med det oavrundade']], [['värdet på a i räknaren.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Från 2010 till 2030 är det 20 år', padL, y);
+    T.str('y=3 200·a^2^0≈5 648', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 5 600 tigrar', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-4.6 Exempel 1: läs av i grafen till y = 2^x (figuren står i uppgiften). */
+  window.HANDSKRIFT.registrera('ma2a-exp2x', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag letar var grafen når höjden']], [['i högerledet och kontrollerar.']]], 0);
+    k2rubrik(T, F, 'a) Grafen når y=8 när x=3. Kontroll:', padL, y);
+    T.str('2^3=8', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=3', padL, y);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Grafen når y=0,5 när x=-1. Kontroll:', padL, y);
+    xx = T.str('2^-^1=', padL, y);
+    xx = T.fracH('1', '2', xx, y);
+    T.str('=0,5', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: x=-1', padL, y);
+    tanke(y, [[['5 är inte en jämn potens av 2.']], [['Svaret blir ungefärligt.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) 5 ligger mellan 2^2 och 2^3', padL, y);
+    T.str('4<5<8', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Grafen når y=5 ungefär när', padL, y);
+    T.str('x≈2,3', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x≈2,3', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.6 Exempel 2: prövning, 1,3^x = 75. */
+  window.HANDSKRIFT.registrera('ma2a-expprov', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, i;
+    var tanke = V.mkTanke(T);
+    var xc = padL + T.adv('1,3^1^6^,^4^5≈74,9') + 2.4 * F;
+    var rader = [['1,3^1^6≈66,5', 'för litet'], ['1,3^1^7≈86,5', 'för stort'],
+      ['1,3^1^6^,^5≈75,9', 'för stort'], ['1,3^1^6^,^4≈73,9', 'för litet'], ['1,3^1^6^,^4^5≈74,9', 'för litet']];
+    tanke(20, [[['Jag prövar heltal först och']], [['ringar sedan in lösningen.']]], 0);
+    k2rubrik(T, F, 'Prövar värden på x i 1,3^x', padL, y);
+    for (i = 0; i < rader.length; i++) {
+      T.str(rader[i][0], padL, y);
+      T.str(rader[i][1], xc, y);
+      T.stepEnd();
+      if (i === 1) tanke(y, [[['Lösningen ligger mellan 16 och 17.']]]);
+      y += (i === 1 ? 4.0 : 2.8) * F;
+    }
+    y += 1.2 * F;
+    k2rubrik(T, F, 'Lösningen ligger mellan 16,45 och 16,5', padL, y);
+    T.str('x≈16,5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x≈16,5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.6 Exempel 3: när nås gränsen? GeoGebra (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-expggb', function (cfg, F) {
+    var d = variant(EXPGGB, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vl = d.C + '·' + d.a + '^x';
+    tanke(20, [[['Jag tecknar en ekvation och låter']], [['GeoGebra hitta skärningen.']]], 0);
+    k2rubrik(T, F, 'Förändringsfaktorn', padL, y);
+    T.str('a=' + d.fakt, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Ekvationen', padL, y);
+    T.str(vl + '=' + d.G, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Skriver in vänsterled och högerled i GeoGebra', padL, y);
+    T.str('f(x)=' + vl, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('g(x)=' + d.G, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Skärning(f, g) ger', padL, y);
+    T.str('x≈' + d.x2, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Efter cirka ' + d.x1 + ' år', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.7 Exempel 1: skillnader och kvoter i en tabell. */
+  window.HANDSKRIFT.registrera('ma2a-modelltabell', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx, i;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag jämför värden i rad:']], [['samma skillnad eller samma kvot?']]], 0);
+    k2rubrik(T, F, 'A: skillnaderna mellan värden i rad', padL, y);
+    T.str('8-5=3    11-8=3    14-11=3', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Samma skillnad: linjär, k=3 och m=5', padL, y);
+    T.str('y=3x+5', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: A är linjärt, y=3x+5', padL, y);
+    y += 5.0 * F;
+    k2rubrik(T, F, 'B: kvoterna mellan värden i rad', padL, y - 0.6 * F);
+    xx = padL;
+    var kv = [['10', '5'], ['20', '10'], ['40', '20']];
+    for (i = 0; i < kv.length; i++) {
+      xx = T.fracH(kv[i][0], kv[i][1], xx, y);
+      xx = T.str('=2', xx, y) + 1.6 * F;
+    }
+    T.stepEnd();
+    y += 3.8 * F;
+    k2rubrik(T, F, 'Samma kvot: exponentiell, a=2 och C=5', padL, y);
+    T.str('y=5·2^x', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: B är exponentiellt, y=5·2^x', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.7 Exempel 2: elbilarna, linjär och exponentiell modell. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-elbilar', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('400·a^4=900') + 1.8 * F;
+    tanke(20, [[['Linjär: samma antal till varje år.']], [['Exponentiell: samma procent.']]], 0);
+    k2rubrik(T, F, 'a) Ökningen är 500 bilar på 4 år', padL, y - 0.6 * F);
+    xx = T.str('k=', padL, y);
+    xx = T.fracH('500', '4', xx, y);
+    T.str('=125', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    svar(T, 'Svar: y=125x+400', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Startvärdet 400 och faktorn a', padL, y);
+    T.str('400·a^4=900', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/400', xw, '400·a^4=900');
+    T.str('a^4=2,25', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Upphöjer båda led till 1/4', padL, y);
+    T.str('a=2,25^1^/^4≈1,2247', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: y=400·1,2247^x', padL, y);
+    tanke(y, [[['Jag räknar med det oavrundade']], [['värdet på a i räknaren.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) År 2030 är x=10', padL, y);
+    T.str('y=125·10+400=1 650', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('y=400·a^1^0≈3 038', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Linjär 1 650 elbilar,', 'exponentiell cirka 3 000 elbilar'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-4.7 Exempel 3: granska modellen för granen. */
+  window.HANDSKRIFT.registrera('ma2a-granen', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag sätter in t och ser om']], [['svaret är rimligt.']]], 0);
+    k2rubrik(T, F, 'a) Sätter in t=5', padL, y);
+    T.str('h=0,30·1,4^5≈1,61', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 1,6 m', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Sätter in t=25', padL, y);
+    T.str('h=0,30·1,4^2^5≈1 350', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Cirka 1 350 m', padL, y);
+    tanke(y, [[['En gran som är 1 350 m hög']], [['finns inte!']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) De högsta granarna är omkring 50 m', padL, y);
+    y = k2svarRader(T, ['Svar: Nej, modellen ger en orimlig', 'höjd efter 25 år'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 
 })();

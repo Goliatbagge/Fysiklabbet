@@ -30873,6 +30873,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-4.5': [
+  {
+    question: 'Ett pris ökar med 12 %. Vilken är förändringsfaktorn?',
+    choices: [
+      '0,12',
+      '12',
+      '1,12',
+      '0,88',
+    ],
+    correct: 2,
+    why: [
+      '0,12 är bara ökningen, inte hela nya priset.',
+      'Procenten ska skrivas i decimalform.',
+      '100 % + 12 % = 112 %.',
+      '0,88 hör till en minskning.',
+    ],
+  },
+  {
+    question: 'Förändringsfaktorn är 0,75. Vad betyder det?',
+    choices: [
+      'En minskning med 75 %',
+      'En minskning med 25 %',
+      'En ökning med 75 %',
+      'En ökning med 25 %',
+    ],
+    correct: 1,
+    why: [
+      '75 % är det som blir kvar.',
+      '$0{,}75 = 1 - 0{,}25$.',
+      'Faktorn är mindre än 1.',
+      'Faktorn är mindre än 1, så det är en minskning.',
+    ],
+  },
+  {
+    question: 'Vad är startvärdet i $y = 600 \\cdot 1{,}04^x$?',
+    choices: [
+      '1,04',
+      '624',
+      '4',
+      '600',
+    ],
+    correct: 3,
+    why: [
+      'Det är förändringsfaktorn.',
+      'Det är värdet efter ett år.',
+      'Det är procenten.',
+      '$C = 600$ är värdet när $x = 0$.',
+    ],
+  },
+  {
+    question: 'Vilken modell beskriver 2 000 kr som ökar med 3 % per år?',
+    choices: [
+      '$y = 2\\,000 \\cdot 1{,}03^x$',
+      '$y = 2\\,000 \\cdot 3^x$',
+      '$y = 2\\,000 + 0{,}03x$',
+      '$y = 2\\,000 \\cdot 0{,}03^x$',
+    ],
+    correct: 0,
+    why: [
+      'Startvärde 2 000 och faktor 1,03.',
+      'Faktorn 3 betyder att värdet tredubblas.',
+      'Det är en linjär modell med liten ökning.',
+      'Faktorn 0,03 betyder att nästan allt försvinner.',
+    ],
+  },
+],
+'ma2a-4.6': [
+  {
+    question: 'Lös $2^x = 32$.',
+    choices: [
+      '$x = 16$',
+      '$x = 5$',
+      '$x = 6$',
+      '$x = 4$',
+    ],
+    correct: 1,
+    why: [
+      'Det vore $32 / 2$.',
+      '$2^5 = 32$.',
+      '$2^6 = 64$.',
+      '$2^4 = 16$.',
+    ],
+  },
+  {
+    question: 'Vilken ekvation är en exponentialekvation?',
+    choices: [
+      '$x^{1{,}2} = 5$',
+      '$1{,}2x = 5$',
+      '$x^2 = 5$',
+      '$1{,}2^x = 5$',
+    ],
+    correct: 3,
+    why: [
+      'Här står $x$ i basen.',
+      'Det är en linjär ekvation.',
+      'Det är en andragradsekvation.',
+      'Den obekanta står i exponenten.',
+    ],
+  },
+  {
+    question: '$1{,}5^4 \\approx 5{,}1$ och $1{,}5^5 \\approx 7{,}6$. Var ligger lösningen till $1{,}5^x = 6$?',
+    choices: [
+      'Mellan 4 och 5',
+      'Mellan 5 och 6',
+      'Under 4',
+      'Över 7',
+    ],
+    correct: 0,
+    why: [
+      '6 ligger mellan 5,1 och 7,6.',
+      '$1{,}5^5$ är redan större än 6.',
+      '$1{,}5^4$ är redan för litet.',
+      'Det förväxlar $x$ med funktionsvärdet.',
+    ],
+  },
+  {
+    question: 'Vilket GeoGebra-kommando ger lösningen till $f(x) = g(x)$?',
+    choices: [
+      'Extrempunkt(f)',
+      'Nollställen(g)',
+      'Skärning(f, g)',
+      'Lös(f)',
+    ],
+    correct: 2,
+    why: [
+      'Det ger en högsta eller lägsta punkt.',
+      'Det ger där $g(x) = 0$.',
+      'Skärningspunktens $x$-koordinat är lösningen.',
+      'Kommandot behöver en ekvation.',
+    ],
+  },
+],
+'ma2a-4.7': [
+  {
+    question: 'Ett värde ökar med samma procent varje år. Vilken modell passar?',
+    choices: [
+      'Linjär',
+      'Exponentiell',
+      'Potensmodell',
+      'Konstant',
+    ],
+    correct: 1,
+    why: [
+      'Linjär betyder samma tal varje år.',
+      'Samma procent ger samma förändringsfaktor varje år.',
+      'I en potensmodell står $x$ i basen.',
+      'Värdet ändras ju.',
+    ],
+  },
+  {
+    question: '$y$-värdena är 7, 10, 13, 16. Vilken modell?',
+    choices: [
+      'Exponentiell',
+      'Potensmodell',
+      'Ingen',
+      'Linjär',
+    ],
+    correct: 3,
+    why: [
+      'Kvoterna är inte lika.',
+      'Det syns ingen potens av $x$.',
+      'Samma skillnad visar en linjär modell.',
+      'Skillnaden är 3 varje steg.',
+    ],
+  },
+  {
+    question: '$y$-värdena är 3, 6, 12, 24. Vilken modell?',
+    choices: [
+      '$y = 3 \\cdot 2^x$',
+      '$y = 3x + 3$',
+      '$y = 2 \\cdot 3^x$',
+      '$y = 3x^2$',
+    ],
+    correct: 0,
+    why: [
+      'Kvoten 2 och startvärdet 3.',
+      'Skillnaderna är inte lika.',
+      'Bas och startvärde är förväxlade.',
+      'Ger 0, 3, 12, 27.',
+    ],
+  },
+  {
+    question: 'Varför kan en exponentiell tillväxt inte fortsätta för alltid?',
+    choices: [
+      'Procent kan inte räknas långt fram',
+      'Exponentialfunktioner slutar växa',
+      'Resurser och utrymme räcker inte',
+      'Förändringsfaktorn blir mindre av sig själv',
+    ],
+    correct: 2,
+    why: [
+      'Det går att räkna, men svaret blir orimligt.',
+      'Med $a > 1$ växer funktionen alltid.',
+      'Allt fler kräver allt mer, och det tar slut.',
+      'I modellen är faktorn konstant.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

@@ -32180,36 +32180,85 @@
     T.stepEnd();
     K.sist(sy + 50);
 
+    /* Från B_v = B_h till ekvationen i x, ett steg i taget (användarkrav
+     * 2026-12-14): formeln i båda led, klammern med ström och avstånd,
+     * insättningen, multiplikationen med nämnarna och divisionen med k. */
     y = sy + 50 + 3.4 * F;
-    K.tk([
-      [['k', 1], [' är samma för båda ledarna.', 0]],
-      [['Fälten är lika starka där kvoten']],
-      [['I', 1], ['/', 0], ['d', 1], [' är lika stor. Avstånden får', 0]],
-      [['stå i cm, de jämförs bara.']]
-    ]);
-    T.str('B_v=B_h ger', padL, y, null, 0.62);
-    T.pause(250);
-    y += 2.6 * F;
     var x0 = padL;
-    xx = T.fracH('4,0', 'x', x0, y);
-    xx = T.str('=', xx, y);
+    K.tk([
+      [['I P tar fälten ut varandra.']],
+      [['Då är de lika starka.']]
+    ]);
+    T.str('Fälten är lika starka i P', padL, y, null, 0.62);
+    T.pause(250);
+    y += 2.35 * F;
+    T.str('B_v=B_h', x0, y);
+    T.stepEnd();
+    K.sist(y);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Båda fälten räknas med ', 0], ['B', 1], ['=', 0], ['k', 1],
+       ['·', 0], ['I', 1], ['/', 0], ['d', 1], ['.', 0]],
+      [['Jag skriver formeln i båda led, med']],
+      [['ledarens egen ström och avstånd.']]
+    ]);
+    xx = T.fracH('I_v', 'd_v', T.str('k·', x0, y), y);
+    xx = T.str('=k·', xx, y);
+    T.fracH('I_h', 'd_h', xx, y);
+    T.stepEnd();
+    K.sist(y, 1.1);
+
+    y += adv + 1.7 * F;
+    K.tk([
+      [['Avståndet till vänster är ', 0], ['x', 1], [' och', 0]],
+      [['till höger 6,0 − ', 0], ['x', 1], ['. Avstånden får stå', 0]],
+      [['i cm, samma enhet i båda led.']]
+    ]);
+    klam = valueBracket(acts, [
+      'I_v=4,0 A', 'I_h=2,0 A', 'd_v=x', 'd_h=6,0−x'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+    K.sist(y);
+
+    y += adv + 2.0 * F;
+    K.tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]);
+    xx = T.fracH('4,0', 'x', T.str('k·', x0, y), y);
+    xx = T.str('=k·', xx, y);
     var xRad = T.fracH('2,0', '6,0−x', xx, y);
     T.stepEnd();
     K.sist(y, 1.1);
     /* en gemensam vägg för stegen, efter den bredaste raden */
-    var xVagg = Math.max(xRad, x0 + T.adv('4,0·(6,0−x)=2,0·x')) + 0.6 * F;
+    var xVagg = Math.max(xRad, x0 + T.adv('k·4,0·(6,0−x)=k·2,0·x')) + 0.6 * F;
 
     K.tk([
       [['Jag multiplicerar båda led med']],
       [['båda nämnarna, ', 0], ['x', 1], ['·(6,0 − ', 0], ['x', 1], [').', 0]]
     ]);
     y = ekvOp(y, '·x(6,0−x)', xVagg, function (yb) {
-      var x = T.fracH('4,0', 'x', x0, yb);
+      var x = T.fracH('4,0', 'x', T.str('k·', x0, yb), yb);
       x = T.str('·x(6,0−x)', x, yb, BLUE);
-      x = T.str('=', x, yb);
+      x = T.str('=k·', x, yb);
       x = T.fracH('2,0', '6,0−x', x, yb);
       T.str('·x(6,0−x)', x, yb, BLUE);
     }, { dy: 3.0, dyRes: 2.9, dyVagg: 2.6, vopt: { h0: 1.25, h1: 1.15 } });
+    T.str('k·4,0·(6,0−x)=k·2,0·x', x0, y);
+    T.stepEnd();
+    K.sist(y);
+
+    K.tk([
+      [['k', 1], [' står i båda led. Jag dividerar', 0]],
+      [['båda led med ', 0], ['k', 1], ['.', 0]]
+    ]);
+    y = ekvOp(y, '/k', xVagg, function (yb) {
+      var x = K.fracBla('k·4,0·(6,0−x)', 'k', x0, yb);
+      x = T.str('=', x + 0.10 * F, yb);
+      K.fracBla('k·2,0·x', 'k', x, yb);
+    }, { dy: 3.0, dyRes: 2.9, dyVagg: 2.4 });
     var yParen = y;
     T.str('4,0·(6,0−x)=2,0·x', x0, y);
     T.stepEnd();

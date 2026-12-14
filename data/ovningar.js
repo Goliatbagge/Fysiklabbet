@@ -295345,6 +295345,846 @@ $$ y = 2 \\cdot 8^2 = 128 $$
 **Svar:** 128`,
         },
     ],
+    'ma2a-5.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna medelvärdet av 3, 5, 6, 8 och 13.`,
+            answer: { value: 7, unit: '' },
+            solution: `$$ \\bar{x} = \\dfrac{3 + 5 + 6 + 8 + 13}{5} = \\dfrac{35}{5} = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm medianen av 2, 9, 4, 7 och 5.`,
+            answer: { value: 5, unit: '' },
+            solution: `I storleksordning: 2, 4, 5, 7, 9. Det mittersta värdet är 5.
+
+**Svar:** 5`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm medianen av 3, 6, 8 och 11.`,
+            answer: { value: 7, unit: '' },
+            solution: `Antalet värden är jämnt. Medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{6 + 8}{2} = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm typvärdet av 4, 6, 6, 7, 9, 9, 9 och 10.`,
+            answer: { value: 9, unit: '' },
+            solution: `9 förekommer tre gånger, oftare än något annat värde.
+
+**Svar:** 9`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket diagram passar bäst för att visa hur en stads befolkning har förändrats år för år?`,
+            choices: [
+                `Cirkeldiagram`,
+                `Linjediagram`,
+                `Stapeldiagram med en stapel`,
+                `Inget diagram`,
+            ],
+            correct: 1,
+            solution: `Förändring över tid visas bäst i ett linjediagram.
+
+**Svar:** Linjediagram`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En klass röstar om vilken färg klasströjan ska ha. Vilket lägesmått kan användas?`,
+            choices: [
+                `Medelvärdet`,
+                `Medianen`,
+                `Inget av dem`,
+                `Typvärdet`,
+            ],
+            correct: 3,
+            solution: `Färger är inte tal, så varken medelvärde eller median går att räkna ut. Typvärdet, den vanligaste färgen, går.
+
+**Svar:** Typvärdet`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Fem elever har 2, 3, 3, 4 och 8 böcker i väskan. Hur många böcker har de i genomsnitt?`,
+            answer: { value: 4, unit: 'böcker' },
+            solution: `$$ \\bar{x} = \\dfrac{2 + 3 + 3 + 4 + 8}{5} = \\dfrac{20}{5} = 4 $$
+
+**Svar:** 4 böcker`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Månadslönerna (kr) för de sju anställda på ett litet företag är 26 000, 27 500, 28 000, 29 000, 30 500, 31 000 och 95 000. Det sista värdet gäller chefens lön. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+            answer: { value: 28667, unit: 'kr' },
+            solution: `$$ \\bar{x} = \\dfrac{172\\,000}{6} \\approx 28\\,667 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{28\\,000 + 29\\,000}{2} = 28\\,500 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 28 667 kr och medianen 28 500 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Kostnaden (kr) för sju utflykter med en fritidsgrupp var 120, 150, 150, 180, 200, 220 och 950. Det sista värdet gäller en resa till ett nöjesfält. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 170, unit: 'kr' },
+                    solution: `$$ \\bar{x} = \\dfrac{1\\,020}{6} = 170 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{150 + 180}{2} = 165 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 170 kr och medianen 165 kr.`,
+                },
+                bygg: {
+                    question: `Tiden (dagar) för sju badrumsrenoveringar var 12, 14, 14, 15, 16, 18 och 45. Det sista värdet gäller en renovering med fuktskada. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 14.8, unit: 'dagar' },
+                    solution: `$$ \\bar{x} = \\dfrac{89}{6} \\approx 14{,}8 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{14 + 15}{2} = 14{,}5 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 14,8 dagar och medianen 14,5 dagar.`,
+                },
+                el: {
+                    question: `Elförbrukningen (kWh) under en månad i sju lägenheter var 210, 230, 240, 250, 260, 280 och 900. Det sista värdet gäller en lägenhet med elvärme. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 245, unit: 'kWh' },
+                    solution: `$$ \\bar{x} = \\dfrac{1\\,470}{6} = 245 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{240 + 250}{2} = 245 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 245 kWh och medianen 245 kWh.`,
+                },
+                fordon: {
+                    question: `Reparationskostnaden (kr) för sju bilar på en verkstad var 1 800, 2 100, 2 400, 2 600, 2 900, 3 200 och 18 500. Det sista värdet gäller ett växellådsbyte. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 2500, unit: 'kr' },
+                    solution: `$$ \\bar{x} = \\dfrac{15\\,000}{6} = 2\\,500 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{2\\,400 + 2\\,600}{2} = 2\\,500 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 2 500 kr och medianen 2 500 kr.`,
+                },
+                frisor: {
+                    question: `Priset (kr) för en herrklippning på sju salonger är 380, 420, 450, 450, 480, 520 och 1 500. Det sista värdet gäller en lyxsalong. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 450, unit: 'kr' },
+                    solution: `$$ \\bar{x} = \\dfrac{2\\,700}{6} = 450 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{450 + 450}{2} = 450 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 450 kr och medianen 450 kr.`,
+                },
+                handel: {
+                    question: `Antalet sålda tröjor per dag under en vecka var 12, 14, 15, 15, 17, 18 och 64. Det sista värdet gäller reans första dag. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 15.2, unit: 'tröjor' },
+                    solution: `$$ \\bar{x} = \\dfrac{91}{6} \\approx 15{,}2 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{15 + 15}{2} = 15 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 15,2 tröjor och medianen 15 tröjor.`,
+                },
+                hotell: {
+                    question: `Priset (kr) för ett dubbelrum en natt på sju hotell i en stad är 950, 1 050, 1 100, 1 200, 1 250, 1 300 och 4 900. Det sista värdet gäller ett lyxhotell. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 1142, unit: 'kr' },
+                    solution: `$$ \\bar{x} = \\dfrac{6\\,850}{6} \\approx 1\\,142 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{1\\,100 + 1\\,200}{2} = 1\\,150 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 1 142 kr och medianen 1 150 kr.`,
+                },
+                industri: {
+                    question: `Stilleståndstiden (min) för en maskin under sju dagar var 15, 20, 20, 25, 30, 35 och 240. Det sista värdet gäller en dag med ett större haveri. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 24.2, unit: 'min' },
+                    solution: `$$ \\bar{x} = \\dfrac{145}{6} \\approx 24{,}2 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{20 + 25}{2} = 22{,}5 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 24,2 min och medianen 22,5 min.`,
+                },
+                natur: {
+                    question: `Antalet fåglar vid en fågelmatare under sju dagar var 18, 21, 24, 24, 26, 29 och 110. Det sista värdet gäller en dag när en flock steglitsor kom. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 23.7, unit: 'fåglar' },
+                    solution: `$$ \\bar{x} = \\dfrac{142}{6} \\approx 23{,}7 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{24 + 24}{2} = 24 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 23,7 fåglar och medianen 24 fåglar.`,
+                },
+                restaurang: {
+                    question: `Antalet gäster per kväll på en restaurang under en vecka var 42, 45, 48, 50, 53, 55 och 140. Det sista värdet gäller en kväll med ett bröllop. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 48.8, unit: 'gäster' },
+                    solution: `$$ \\bar{x} = \\dfrac{293}{6} \\approx 48{,}8 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{48 + 50}{2} = 49 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 48,8 gäster och medianen 49 gäster.`,
+                },
+                vvs: {
+                    question: `Vattenförbrukningen (liter) under ett dygn i sju lägenheter var 280, 300, 320, 340, 350, 370 och 1 400. Det sista värdet gäller en lägenhet med en läckande toalett. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 327, unit: 'liter' },
+                    solution: `$$ \\bar{x} = \\dfrac{1\\,960}{6} \\approx 327 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{320 + 340}{2} = 330 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 327 liter och medianen 330 liter.`,
+                },
+                vard: {
+                    question: `Väntetiden (min) på en akutmottagning för sju patienter var 25, 30, 35, 40, 45, 50 och 240. Det sista värdet gäller en patient som fick vänta under en natt med många fall. Ta bort det och beräkna medelvärdet och medianen av de sex övriga värdena.`,
+                    answer: { value: 37.5, unit: 'min' },
+                    solution: `$$ \\bar{x} = \\dfrac{225}{6} \\approx 37{,}5 $$
+
+Med sex värden är medianen medelvärdet av det tredje och det fjärde:
+
+$$ \\dfrac{35 + 40}{2} = 37{,}5 $$
+
+Utan extremvärdet ligger medelvärdet och medianen nära varandra.
+
+**Svar:** Medelvärdet är cirka 37,5 min och medianen 37,5 min.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Medelvärdet av fyra tal är 12. Tre av talen är 8, 10 och 15. Vilket är det fjärde talet?`,
+            answer: { value: 15, unit: '' },
+            solution: `Summan av fyra tal med medelvärdet 12 är $4 \\cdot 12 = 48$. Det fjärde talet är
+
+$$ 48 - 8 - 10 - 15 = 15 $$
+
+**Svar:** 15`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tabellen visar antalet barn i 20 familjer: 0 barn i 4 familjer, 1 barn i 6, 2 barn i 7 och 3 barn i 3. Beräkna medelvärdet.`,
+            answer: { value: 1.45, unit: 'barn' },
+            solution: `$$ 0 \\cdot 4 + 1 \\cdot 6 + 2 \\cdot 7 + 3 \\cdot 3 = 29 $$
+
+$$ \\bar{x} = \\dfrac{29}{20} = 1{,}45 $$
+
+**Svar:** 1,45 barn per familj`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `I ett företag har nio anställda en lön kring 30 000 kr och chefen 120 000 kr. Vilket påstående stämmer?`,
+            choices: [
+                `Medelvärdet är högre än medianen`,
+                `Medianen är högre än medelvärdet`,
+                `Medelvärdet och medianen är lika`,
+                `Typvärdet är 120 000 kr`,
+            ],
+            correct: 0,
+            solution: `Chefens höga lön drar upp medelvärdet, men medianen är fortfarande en lön kring 30 000 kr.
+
+**Svar:** Medelvärdet är högre än medianen.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En elev har fått 14, 17 och 20 poäng på tre prov. Hur många poäng behöver eleven på det fjärde provet för att medelvärdet ska bli 18?`,
+            answer: { value: 21, unit: 'poäng' },
+            solution: `Medelvärdet 18 på fyra prov kräver summan $4 \\cdot 18 = 72$. Eleven har $14 + 17 + 20 = 51$:
+
+$$ 72 - 51 = 21 $$
+
+**Svar:** 21 poäng`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket diagram passar bäst för att visa hur stor andel av hushållets utgifter som går till mat, boende, resor och övrigt?`,
+            choices: [
+                `Linjediagram`,
+                `Histogram`,
+                `Cirkeldiagram`,
+                `Punktdiagram`,
+            ],
+            correct: 2,
+            solution: `Andelar av en helhet visas bäst i ett cirkeldiagram.
+
+**Svar:** Cirkeldiagram`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm medianen av 12, 15, 9, 21, 18 och 10.`,
+            answer: { value: 13.5, unit: '' },
+            solution: `I storleksordning: 9, 10, 12, 15, 18, 21. Medianen är medelvärdet av de två mittersta:
+
+$$ \\dfrac{12 + 15}{2} = 13{,}5 $$
+
+**Svar:** 13,5`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Fyra personers timlöner har variationsbredden 40 kr. Den lägsta timlönen är 162 kr. Bestäm den högsta timlönen.`,
+            answer: { value: 202, unit: 'kr' },
+            solution: `Variationsbredden är skillnaden mellan högsta och lägsta värdet:
+
+$$ 162 + 40 = 202 $$
+
+**Svar:** 202 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Fyra personers timlöner har medelvärdet 180 kr. Den lägsta är 162 kr och den högsta 202 kr. Bestäm medianen.`,
+            answer: { value: 178, unit: 'kr' },
+            solution: `Summan av de fyra timlönerna är $4 \\cdot 180 = 720$. De två mellersta har summan
+
+$$ 720 - 162 - 202 = 356 $$
+
+Medianen är medelvärdet av de två mellersta:
+
+$$ \\dfrac{356}{2} = 178 $$
+
+**Svar:** 178 kr`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en klass med 20 elever är medelvärdet på ett prov 15 poäng. En elev som fick 34 poäng flyttar till en annan klass. Vilket blir medelvärdet för de 19 som är kvar?`,
+            answer: { value: 14, unit: 'poäng' },
+            solution: `Summan för 20 elever är $20 \\cdot 15 = 300$. Utan eleven med 34 poäng blir summan $300 - 34 = 266$:
+
+$$ \\dfrac{266}{19} = 14 $$
+
+**Svar:** 14 poäng`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett värde i en datamängd ändras från 50 till 500. Vad händer med medianen och medelvärdet om 50 var det största värdet?`,
+            choices: [
+                `Båda ökar`,
+                `Medianen ändras inte, medelvärdet ökar`,
+                `Medianen ökar, medelvärdet ändras inte`,
+                `Ingen av dem ändras`,
+            ],
+            correct: 1,
+            solution: `Det största värdet påverkar inte vilket värde som står i mitten, så medianen är densamma. Summan ökar med 450, så medelvärdet ökar.
+
+**Svar:** Medianen ändras inte, medelvärdet ökar.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Medelvärdet av fem tal är 10. Ett sjätte tal läggs till, och medelvärdet blir 11. Vilket är det sjätte talet?`,
+            answer: { value: 16, unit: '' },
+            solution: `Summan av de fem talen är $5 \\cdot 10 = 50$. Summan av sex tal med medelvärdet 11 är $6 \\cdot 11 = 66$. Det sjätte talet är
+
+$$ 66 - 50 = 16 $$
+
+**Svar:** 16`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett företag skriver i en annons: "Medellönen hos oss är 42 000 kr." Varför kan det ge en felaktig bild av en vanlig lön?`,
+            choices: [
+                `Medelvärdet är alltid lägre än medianen`,
+                `Medellön betyder den vanligaste lönen`,
+                `Medelvärdet tar inte med alla löner`,
+                `Några få mycket höga löner kan dra upp medelvärdet`,
+            ],
+            correct: 3,
+            solution: `Medelvärdet påverkas av extremvärden. Har ledningen mycket höga löner kan medellönen bli högre än vad de flesta tjänar. Medianen hade gett en bättre bild.
+
+**Svar:** Några få mycket höga löner kan dra upp medelvärdet.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Nio värden har medianen 12. Ett tionde värde, 30, läggs till. Då är det femte värdet i storleksordning 12 och det sjätte 14. Vilken blir den nya medianen?`,
+            answer: { value: 13, unit: '' },
+            solution: `Med tio värden är medianen medelvärdet av det femte och det sjätte:
+
+$$ \\dfrac{12 + 14}{2} = 13 $$
+
+**Svar:** 13`,
+        },
+    ],
+    'ma2a-5.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm variationsbredden för 12, 7, 19, 4 och 15.`,
+            answer: { value: 15, unit: '' },
+            solution: `$$ 19 - 4 = 15 $$
+
+**Svar:** 15`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm nedre kvartilen för 2, 4, 5, 7, 8, 10 och 13.`,
+            answer: { value: 4, unit: '' },
+            solution: `Medianen är det fjärde värdet, 7. Den nedre halvan är 2, 4, 5, och dess median är 4.
+
+**Svar:** $Q_1 = 4$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm övre kvartilen för 2, 4, 5, 7, 8, 10 och 13.`,
+            answer: { value: 10, unit: '' },
+            solution: `Den övre halvan är 8, 10, 13, och dess median är 10.
+
+**Svar:** $Q_3 = 10$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Ett lådagram har $Q_1 = 12$ och $Q_3 = 20$. Bestäm kvartilavståndet.`,
+            answer: { value: 8, unit: '' },
+            solution: `$$ 20 - 12 = 8 $$
+
+**Svar:** 8`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur stor andel av värdena ligger i lådan i ett lådagram?`,
+            choices: [
+                `50 %`,
+                `25 %`,
+                `75 %`,
+                `100 %`,
+            ],
+            correct: 0,
+            solution: `Lådan går från $Q_1$ till $Q_3$ och rymmer de mittersta 50 % av värdena.
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad betyder strecket inne i lådan i ett lådagram?`,
+            choices: [
+                `Medelvärdet`,
+                `Typvärdet`,
+                `Medianen`,
+                `Variationsbredden`,
+            ],
+            correct: 2,
+            solution: `Strecket i lådan markerar medianen.
+
+**Svar:** Medianen`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En lärares lön ligger på den 60:e percentilen. Vad betyder det?`,
+            choices: [
+                `60 % av lärarna tjänar mer`,
+                `60 % av lärarna tjänar mindre`,
+                `Lönen är 60 % av medellönen`,
+                `Läraren tjänar 60 % mer än medianen`,
+            ],
+            correct: 1,
+            solution: `Den 60:e percentilen är det värde som 60 % av värdena är lägre än.
+
+**Svar:** 60 % av lärarna tjänar mindre.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Månadslönerna (kr) för de sju anställda på ett litet företag är 26 000, 27 500, 28 000, 29 000, 30 500, 31 000 och 95 000. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+            answer: { value: 3500, unit: 'kr' },
+            solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 26 000, 27 500 och 28 000, så $Q_1 = 27\\,500$. Den övre halvan är 30 500, 31 000 och 95 000, så $Q_3 = 31\\,000$.
+
+$$ \\text{kvartilavstånd} = 31\\,000 - 27\\,500 = 3\\,500 $$
+
+$$ \\text{variationsbredd} = 95\\,000 - 26\\,000 = 69\\,000 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 3 500 kr och variationsbredden 69 000 kr.`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Kostnaden (kr) för sju utflykter med en fritidsgrupp var 120, 150, 150, 180, 200, 220 och 950. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 70, unit: 'kr' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 120, 150 och 150, så $Q_1 = 150$. Den övre halvan är 200, 220 och 950, så $Q_3 = 220$.
+
+$$ \\text{kvartilavstånd} = 220 - 150 = 70 $$
+
+$$ \\text{variationsbredd} = 950 - 120 = 830 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 70 kr och variationsbredden 830 kr.`,
+                },
+                bygg: {
+                    question: `Tiden (dagar) för sju badrumsrenoveringar var 12, 14, 14, 15, 16, 18 och 45. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 4, unit: 'dagar' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 12, 14 och 14, så $Q_1 = 14$. Den övre halvan är 16, 18 och 45, så $Q_3 = 18$.
+
+$$ \\text{kvartilavstånd} = 18 - 14 = 4 $$
+
+$$ \\text{variationsbredd} = 45 - 12 = 33 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 4 dagar och variationsbredden 33 dagar.`,
+                },
+                el: {
+                    question: `Elförbrukningen (kWh) under en månad i sju lägenheter var 210, 230, 240, 250, 260, 280 och 900. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 50, unit: 'kWh' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 210, 230 och 240, så $Q_1 = 230$. Den övre halvan är 260, 280 och 900, så $Q_3 = 280$.
+
+$$ \\text{kvartilavstånd} = 280 - 230 = 50 $$
+
+$$ \\text{variationsbredd} = 900 - 210 = 690 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 50 kWh och variationsbredden 690 kWh.`,
+                },
+                fordon: {
+                    question: `Reparationskostnaden (kr) för sju bilar på en verkstad var 1 800, 2 100, 2 400, 2 600, 2 900, 3 200 och 18 500. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 1100, unit: 'kr' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 1 800, 2 100 och 2 400, så $Q_1 = 2\\,100$. Den övre halvan är 2 900, 3 200 och 18 500, så $Q_3 = 3\\,200$.
+
+$$ \\text{kvartilavstånd} = 3\\,200 - 2\\,100 = 1\\,100 $$
+
+$$ \\text{variationsbredd} = 18\\,500 - 1\\,800 = 16\\,700 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 1 100 kr och variationsbredden 16 700 kr.`,
+                },
+                frisor: {
+                    question: `Priset (kr) för en herrklippning på sju salonger är 380, 420, 450, 450, 480, 520 och 1 500. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 100, unit: 'kr' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 380, 420 och 450, så $Q_1 = 420$. Den övre halvan är 480, 520 och 1 500, så $Q_3 = 520$.
+
+$$ \\text{kvartilavstånd} = 520 - 420 = 100 $$
+
+$$ \\text{variationsbredd} = 1\\,500 - 380 = 1\\,120 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 100 kr och variationsbredden 1 120 kr.`,
+                },
+                handel: {
+                    question: `Antalet sålda tröjor per dag under en vecka var 12, 14, 15, 15, 17, 18 och 64. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 4, unit: 'tröjor' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 12, 14 och 15, så $Q_1 = 14$. Den övre halvan är 17, 18 och 64, så $Q_3 = 18$.
+
+$$ \\text{kvartilavstånd} = 18 - 14 = 4 $$
+
+$$ \\text{variationsbredd} = 64 - 12 = 52 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 4 tröjor och variationsbredden 52 tröjor.`,
+                },
+                hotell: {
+                    question: `Priset (kr) för ett dubbelrum en natt på sju hotell i en stad är 950, 1 050, 1 100, 1 200, 1 250, 1 300 och 4 900. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 250, unit: 'kr' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 950, 1 050 och 1 100, så $Q_1 = 1\\,050$. Den övre halvan är 1 250, 1 300 och 4 900, så $Q_3 = 1\\,300$.
+
+$$ \\text{kvartilavstånd} = 1\\,300 - 1\\,050 = 250 $$
+
+$$ \\text{variationsbredd} = 4\\,900 - 950 = 3\\,950 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 250 kr och variationsbredden 3 950 kr.`,
+                },
+                industri: {
+                    question: `Stilleståndstiden (min) för en maskin under sju dagar var 15, 20, 20, 25, 30, 35 och 240. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 15, unit: 'min' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 15, 20 och 20, så $Q_1 = 20$. Den övre halvan är 30, 35 och 240, så $Q_3 = 35$.
+
+$$ \\text{kvartilavstånd} = 35 - 20 = 15 $$
+
+$$ \\text{variationsbredd} = 240 - 15 = 225 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 15 min och variationsbredden 225 min.`,
+                },
+                natur: {
+                    question: `Antalet fåglar vid en fågelmatare under sju dagar var 18, 21, 24, 24, 26, 29 och 110. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 8, unit: 'fåglar' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 18, 21 och 24, så $Q_1 = 21$. Den övre halvan är 26, 29 och 110, så $Q_3 = 29$.
+
+$$ \\text{kvartilavstånd} = 29 - 21 = 8 $$
+
+$$ \\text{variationsbredd} = 110 - 18 = 92 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 8 fåglar och variationsbredden 92 fåglar.`,
+                },
+                restaurang: {
+                    question: `Antalet gäster per kväll på en restaurang under en vecka var 42, 45, 48, 50, 53, 55 och 140. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 10, unit: 'gäster' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 42, 45 och 48, så $Q_1 = 45$. Den övre halvan är 53, 55 och 140, så $Q_3 = 55$.
+
+$$ \\text{kvartilavstånd} = 55 - 45 = 10 $$
+
+$$ \\text{variationsbredd} = 140 - 42 = 98 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 10 gäster och variationsbredden 98 gäster.`,
+                },
+                vvs: {
+                    question: `Vattenförbrukningen (liter) under ett dygn i sju lägenheter var 280, 300, 320, 340, 350, 370 och 1 400. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 70, unit: 'liter' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 280, 300 och 320, så $Q_1 = 300$. Den övre halvan är 350, 370 och 1 400, så $Q_3 = 370$.
+
+$$ \\text{kvartilavstånd} = 370 - 300 = 70 $$
+
+$$ \\text{variationsbredd} = 1\\,400 - 280 = 1\\,120 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 70 liter och variationsbredden 1 120 liter.`,
+                },
+                vard: {
+                    question: `Väntetiden (min) på en akutmottagning för sju patienter var 25, 30, 35, 40, 45, 50 och 240. Bestäm kvartilavståndet och variationsbredden. Svara med kvartilavståndet.`,
+                    answer: { value: 20, unit: 'min' },
+                    solution: `Värdena står i storleksordning. Medianen är det fjärde värdet. Den nedre halvan är 25, 30 och 35, så $Q_1 = 30$. Den övre halvan är 45, 50 och 240, så $Q_3 = 50$.
+
+$$ \\text{kvartilavstånd} = 50 - 30 = 20 $$
+
+$$ \\text{variationsbredd} = 240 - 25 = 215 $$
+
+Variationsbredden blir stor på grund av det sista värdet. Kvartilavståndet påverkas inte av det.
+
+**Svar:** Kvartilavståndet är 20 min och variationsbredden 215 min.`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm kvartilavståndet för 5, 8, 9, 11, 14, 15, 17 och 20.`,
+            answer: { value: 7.5, unit: '' },
+            solution: `Antalet värden är jämnt, 8. Den nedre halvan är 5, 8, 9, 11, och dess median är $\\dfrac{8 + 9}{2} = 8{,}5$. Den övre halvan är 14, 15, 17, 20, och dess median är $\\dfrac{15 + 17}{2} = 16$.
+
+$$ 16 - 8{,}5 = 7{,}5 $$
+
+**Svar:** 7,5`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett lådagram över 40 elevers resultat har medianen 24 och övre kvartilen 31. Hur många elever fick mellan 24 och 31 poäng?`,
+            answer: { value: 10, unit: 'elever' },
+            solution: `Mellan medianen och $Q_3$ ligger 25 % av eleverna:
+
+$$ 0{,}25 \\cdot 40 = 10 $$
+
+**Svar:** Cirka 10 elever`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två grupper har samma median. Grupp A har kvartilavståndet 4 och grupp B kvartilavståndet 12. Vilket påstående stämmer?`,
+            choices: [
+                `Grupp B har högre median`,
+                `Grupp A har större spridning`,
+                `Grupperna har lika stor spridning`,
+                `Värdena i grupp A ligger tätare`,
+            ],
+            correct: 3,
+            solution: `Mindre kvartilavstånd betyder att de mittersta 50 % ligger tätare.
+
+**Svar:** Värdena i grupp A ligger tätare.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Hur stor andel av värdena är större än nedre kvartilen?`,
+            answer: { value: 75, unit: '%' },
+            solution: `Under $Q_1$ ligger 25 %, så $100 - 25 = 75$ % är större.
+
+**Svar:** 75 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Varför är kvartilavståndet ofta ett bättre spridningsmått än variationsbredden?`,
+            choices: [
+                `Det påverkas inte av extremvärden`,
+                `Det är alltid större`,
+                `Det tar med alla värden`,
+                `Det är lättare att räkna ut`,
+            ],
+            correct: 0,
+            solution: `Kvartilavståndet bygger på de mittersta 50 %, så ett enda extremt värde ändrar det inte.
+
+**Svar:** Det påverkas inte av extremvärden.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Tjugo värden står i storleksordning. Hur många av dem är lägre än den 80:e percentilen?`,
+            answer: { value: 16, unit: '' },
+            solution: `80 % av 20 värden:
+
+$$ 0{,}80 \\cdot 20 = 16 $$
+
+**Svar:** 16`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $Q_1$ för 31, 22, 45, 18, 27, 39, 24, 33 och 29.`,
+            answer: { value: 23, unit: '' },
+            solution: `I storleksordning: 18, 22, 24, 27, 29, 31, 33, 39, 45. Medianen är 29. Den nedre halvan är 18, 22, 24, 27, och dess median är
+
+$$ \\dfrac{22 + 24}{2} = 23 $$
+
+**Svar:** $Q_1 = 23$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett lådagram har en mycket lång högra del, från $Q_3$ till högsta värdet. Vad betyder det?`,
+            choices: [
+                `Många har det högsta värdet`,
+                `Medelvärdet är lägre än medianen`,
+                `De högsta 25 % är utspridda över ett stort intervall`,
+                `Det finns fler värden till höger`,
+            ],
+            correct: 2,
+            solution: `Varje del rymmer lika många värden, 25 %. En lång del betyder att de värdena är utspridda.
+
+**Svar:** De högsta 25 % är utspridda över ett stort intervall.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Elva värden har kvartilavståndet 10 och $Q_1 = 14$. Det största värdet ändras från 30 till 80. Vilket blir kvartilavståndet?`,
+            answer: { value: 10, unit: '' },
+            solution: `Det största värdet ingår inte i någon av de mittersta delarna, så $Q_1$ och $Q_3$ ändras inte. Kvartilavståndet är fortfarande 10.
+
+**Svar:** 10`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en grupp på 200 personer ligger Saras inkomst på den 85:e percentilen. Hur många i gruppen har högre inkomst än Sara?`,
+            answer: { value: 30, unit: 'personer' },
+            solution: `15 % har högre inkomst:
+
+$$ 0{,}15 \\cdot 200 = 30 $$
+
+**Svar:** Cirka 30 personer`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två lådagram har samma låda, men det ena har mycket längre strecken. Vad kan man säga?`,
+            choices: [
+                `Kvartilavståndet är större`,
+                `Variationsbredden är större, kvartilavståndet lika`,
+                `Medianen är högre`,
+                `Medelvärdet är detsamma`,
+            ],
+            correct: 1,
+            solution: `Samma låda ger samma $Q_1$, median och $Q_3$, alltså samma kvartilavstånd. Längre strecken betyder att lägsta och högsta värdet ligger längre ut, och då är variationsbredden större.
+
+**Svar:** Variationsbredden är större, kvartilavståndet lika.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Ett lådagram för 60 elevers längder har $Q_1 = 162$ cm, medianen 170 cm och $Q_3 = 177$ cm. Ungefär hur många elever är mellan 162 och 177 cm långa?`,
+            answer: { value: 30, unit: 'elever' },
+            solution: `Lådan rymmer 50 % av eleverna:
+
+$$ 0{,}50 \\cdot 60 = 30 $$
+
+**Svar:** Cirka 30 elever`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Fem värden har lägsta värdet 4, $Q_1 = 6$, medianen 9, $Q_3 = 16$ och högsta värdet 20. Vilken är summan av de fem värdena?`,
+            answer: { value: 53, unit: '' },
+            solution: `Med fem värden är medianen det tredje värdet, 9. Den nedre halvan är 4 och det andra värdet $a$:
+
+$$ \\dfrac{4 + a}{2} = 6 $$
+
+$$ a = 8 $$
+
+Den övre halvan är det fjärde värdet $b$ och 20:
+
+$$ \\dfrac{b + 20}{2} = 16 $$
+
+$$ b = 12 $$
+
+Värdena är 4, 8, 9, 12 och 20, och summan är $4 + 8 + 9 + 12 + 20 = 53$.
+
+**Svar:** 53`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

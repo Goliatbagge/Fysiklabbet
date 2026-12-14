@@ -31071,6 +31071,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-5.1': [
+  {
+    question: 'Vad är medianen av 3, 8, 5, 10 och 6?',
+    choices: [
+      '6',
+      '5',
+      '8',
+      '6,4',
+    ],
+    correct: 0,
+    why: [
+      'I storleksordning 3, 5, 6, 8, 10: mitten är 6.',
+      'Värdena måste ordnas först.',
+      'Det är mitten i den oordnade listan.',
+      'Det är medelvärdet.',
+    ],
+  },
+  {
+    question: 'Vad är medelvärdet av 2, 4, 6 och 12?',
+    choices: [
+      '5',
+      '4',
+      '6',
+      '24',
+    ],
+    correct: 2,
+    why: [
+      'Det är medianen.',
+      'Det är summan delad med 6.',
+      '$\\dfrac{24}{4} = 6$.',
+      'Det är summan.',
+    ],
+  },
+  {
+    question: 'Vilket lägesmått påverkas mest av ett extremvärde?',
+    choices: [
+      'Medianen',
+      'Medelvärdet',
+      'Typvärdet',
+      'Inget av dem',
+    ],
+    correct: 1,
+    why: [
+      'Medianen beror bara på mitten.',
+      'Alla värden räknas in i summan.',
+      'Typvärdet beror på vad som är vanligast.',
+      'Medelvärdet påverkas.',
+    ],
+  },
+  {
+    question: 'Vilket diagram visar bäst hur en temperatur ändras under ett dygn?',
+    choices: [
+      'Cirkeldiagram',
+      'Stapeldiagram över färger',
+      'Inget',
+      'Linjediagram',
+    ],
+    correct: 3,
+    why: [
+      'Cirkeldiagram visar andelar.',
+      'Färger hör inte hit.',
+      'Ett linjediagram passar.',
+      'Förändring över tid.',
+    ],
+  },
+],
+'ma2a-5.2': [
+  {
+    question: 'Vad är variationsbredden för 6, 9, 14 och 21?',
+    choices: [
+      '7,5',
+      '21',
+      '12,5',
+      '15',
+    ],
+    correct: 3,
+    why: [
+      'Det är halva variationsbredden.',
+      'Det är högsta värdet.',
+      'Det är medelvärdet.',
+      '$21 - 6 = 15$.',
+    ],
+  },
+  {
+    question: 'Vad visar lådan i ett lådagram?',
+    choices: [
+      'De mittersta 50 % av värdena',
+      'Alla värden',
+      'De högsta 25 %',
+      'Medelvärdet',
+    ],
+    correct: 0,
+    why: [
+      'Från $Q_1$ till $Q_3$.',
+      'Strecken når ut till alla värden.',
+      'Det är den högra strecken.',
+      'Medelvärdet syns inte i ett lådagram.',
+    ],
+  },
+  {
+    question: '$Q_1 = 8$ och $Q_3 = 17$. Vad är kvartilavståndet?',
+    choices: [
+      '25',
+      '12,5',
+      '9',
+      '8',
+    ],
+    correct: 2,
+    why: [
+      'Det är summan.',
+      'Det är medelvärdet av kvartilerna.',
+      '$17 - 8 = 9$.',
+      'Det är nedre kvartilen.',
+    ],
+  },
+  {
+    question: 'Ett värde ligger på den 90:e percentilen. Vad betyder det?',
+    choices: [
+      '90 % av värdena är högre',
+      '90 % av värdena är lägre',
+      'Värdet är 90',
+      'Värdet är 90 % av medelvärdet',
+    ],
+    correct: 1,
+    why: [
+      'Det är tvärtom.',
+      'Det är definitionen.',
+      'Percentilen är ingen storlek.',
+      'Percentiler jämför andelar av värdena.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

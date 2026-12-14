@@ -334,6 +334,24 @@
     vard: { C: '3 200', a: '1,04', G: '5 000', x2: '11,38', x1: '11,4', fakt: '1+0,04=1,04' }
   };
   /* ===== slut ma2a-4.5 ===== */
+  /* ===== ma2a-5.1 ===== */
+  /* Exempel 2: medelvärde eller median? */
+  var LAGEVARIANT = {
+    standard: { sum: '267 000', m: '38 143', med: '29 000', max: '95 000', enh: 'kr', ung: '≈', cirka: 'Cirka ' },
+    barn: { sum: '1 970', m: '281', med: '180', max: '950', enh: 'kr', ung: '≈', cirka: 'Cirka ' },
+    bygg: { sum: '134', m: '19,1', med: '15', max: '45', enh: 'dagar', ung: '≈', cirka: 'Cirka ' },
+    el: { sum: '2 370', m: '339', med: '250', max: '900', enh: 'kWh', ung: '≈', cirka: 'Cirka ' },
+    fordon: { sum: '33 500', m: '4 786', med: '2 600', max: '18 500', enh: 'kr', ung: '≈', cirka: 'Cirka ' },
+    frisor: { sum: '4 200', m: '600', med: '450', max: '1 500', enh: 'kr', ung: '=', cirka: '' },
+    handel: { sum: '155', m: '22,1', med: '15', max: '64', enh: 'tröjor', ung: '≈', cirka: 'Cirka ' },
+    hotell: { sum: '11 750', m: '1 679', med: '1 200', max: '4 900', enh: 'kr', ung: '≈', cirka: 'Cirka ' },
+    industri: { sum: '385', m: '55', med: '25', max: '240', enh: 'min', ung: '=', cirka: '' },
+    natur: { sum: '252', m: '36', med: '24', max: '110', enh: 'fåglar', ung: '=', cirka: '' },
+    restaurang: { sum: '433', m: '61,9', med: '50', max: '140', enh: 'gäster', ung: '≈', cirka: 'Cirka ' },
+    vvs: { sum: '3 360', m: '480', med: '340', max: '1 400', enh: 'liter', ung: '=', cirka: '' },
+    vard: { sum: '465', m: '66,4', med: '40', max: '240', enh: 'min', ung: '≈', cirka: 'Cirka ' }
+  };
+  /* ===== slut ma2a-5.1 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -3426,6 +3444,200 @@
     y += 4.8 * F;
     k2rubrik(T, F, 'c) De högsta granarna är omkring 50 m', padL, y);
     y = k2svarRader(T, ['Svar: Nej, modellen ger en orimlig', 'höjd efter 25 år'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-5.1–5.2: lägesmått och spridningsmått ================= */
+
+  /* Skriver värdena i en lista med komma emellan och ringar in värdet med
+   * index ring (blått). Returnerar x efter sista värdet. */
+  function k6lista(T, F, v, x, y, ring) {
+    var i, x0, xx = x, rings = [];
+    for (i = 0; i < v.length; i++) {
+      var rg = ring && ring.indexOf(i) >= 0;
+      if (rg) xx += 0.35 * F;
+      x0 = xx;
+      xx = T.str(String(v[i]), xx, y);
+      if (rg) { rings.push([x0 - 0.1 * F, xx + 0.1 * F, y, F]); xx += 0.35 * F; }
+      if (i < v.length - 1) xx = T.str(',', xx, y) + 0.5 * F;
+    }
+    T.stepEnd();
+    if (rings.length) { V.substRings(T.acts, rings); T.stepEnd(); }
+    return xx;
+  }
+
+  /* ----- ma2a-5.1 Exempel 1: tre lägesmått. */
+  window.HANDSKRIFT.registrera('ma2a-lagesmatt', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Medelvärdet: summan delat med']], [['antalet värden, som är 7.']]], 0);
+    k2rubrik(T, F, 'Medelvärdet: summan delat med antalet', padL, y);
+    T.str('4+7+7+8+9+12+16=63', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.str('Medelvärdet=', padL, y);
+    xx = T.fracH('63', '7', xx, y);
+    T.str('=9', xx, y);
+    T.stepEnd();
+    tanke(y + 0.6 * F, [[['Värdena står i ordning. Det']], [['mittersta av sju är det fjärde.']]]);
+    y += 4.6 * F;
+    k2rubrik(T, F, 'Medianen: det mittersta värdet', padL, y);
+    k6lista(T, F, [4, 7, 7, 8, 9, 12, 16], padL, y, [3]);
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Typvärdet: 7 förekommer två gånger', padL, y);
+    T.str('Typvärdet=7', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Medelvärde 9, median 8', 'och typvärde 7'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.1 Exempel 2: medelvärde eller median (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-lagevariant', function (cfg, F) {
+    var d = variant(LAGEVARIANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Det sista värdet är mycket större']], [['än de andra. Det märks här.']]], 0);
+    k2rubrik(T, F, 'a) Summan delat med antalet, 7', padL, y - 0.6 * F);
+    xx = T.str('Medelvärdet=', padL, y);
+    xx = T.fracH(d.sum, '7', xx, y);
+    T.str(d.ung + d.m, xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    svar(T, 'Svar: ' + d.cirka + d.m + ' ' + d.enh, padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Det fjärde av sju värden i ordning', padL, y);
+    T.str('Medianen=' + d.med, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.med + ' ' + d.enh, padL, y);
+    tanke(y, [[['Värdet ' + d.max + ' drar upp medelvärdet.']], [['Medianen påverkas inte.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) Sex av sju värden är mindre än medelvärdet', padL, y);
+    y = k2svarRader(T, ['Svar: Medianen, eftersom det höga', 'värdet drar upp medelvärdet'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.1 Exempel 3: frekvenstabell. */
+  window.HANDSKRIFT.registrera('ma2a-frekvens', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Fem matcher med 1 mål ger 5 mål.']], [['Jag multiplicerar och adderar.']]], 0);
+    k2rubrik(T, F, 'a) Antalet matcher', padL, y);
+    T.str('3+5+6+4+2=20', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Antalet mål', padL, y);
+    T.str('0·3+1·5+2·6+3·4+4·2=37', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.str('Medelvärdet=', padL, y);
+    xx = T.fracH('37', '20', xx, y);
+    T.str('=1,85', xx, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    svar(T, 'Svar: 1,85 mål per match', padL, y);
+    tanke(y, [[['Match 1 till 3 har 0 mål, 4 till 8 har 1']], [['mål och 9 till 14 har 2 mål.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Medianen: medel av match 10 och 11', padL, y);
+    xx = T.str('Medianen=', padL, y);
+    xx = T.fracH('2+2', '2', xx, y);
+    T.str('=2', xx, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Typvärdet: 2 mål förekommer flest gånger, 6', padL, y);
+    T.str('Typvärdet=2', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Medianen är 2 mål', 'och typvärdet 2 mål'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.2 Exempel 1: kvartiler och spridningsmått. */
+  window.HANDSKRIFT.registrera('ma2a-kvartiler', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Elva värden: medianen är']], [['det sjätte.']]], 0);
+    k2rubrik(T, F, 'Medianen, det sjätte av elva värden', padL, y);
+    k6lista(T, F, [3, 5, 6, 8, 9, 10, 12, 13, 15, 18, 22], padL, y, [5]);
+    y += 2.8 * F;
+    T.str('Medianen=10', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Medianen räknas inte med']], [['i någon av halvorna.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'Nedre halvan: dess median är Q_1', padL, y);
+    k6lista(T, F, [3, 5, 6, 8, 9], padL, y, [2]);
+    y += 2.8 * F;
+    T.str('Q_1=6', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Övre halvan: dess median är Q_3', padL, y);
+    k6lista(T, F, [12, 13, 15, 18, 22], padL, y, [2]);
+    y += 2.8 * F;
+    T.str('Q_3=15', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Högsta minus lägsta, och Q_3 minus Q_1', padL, y);
+    T.str('Variationsbredd=22-3=19', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('Kvartilavstånd=15-6=9', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Medianen 10, Q_1=6, Q_3=15,', 'variationsbredden 19 och', 'kvartilavståndet 9'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.2 Exempel 2: jämför två lådagram (figuren står i uppgiften). */
+  window.HANDSKRIFT.registrera('ma2a-ladjamfor', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Medianen är strecket i lådan.']], [['Lådan går från Q_1 till Q_3.']]], 0);
+    k2rubrik(T, F, 'a) Läser av strecket i lådan', padL, y);
+    T.str('A: 18     B: 19', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Klass A 18 poäng,', 'klass B 19 poäng'], padL, y, F);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Kvartilavstånd=Q_3-Q_1', padL, y);
+    T.str('A: 22-14=8     B: 26-10=16', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Klass A 8 poäng,', 'klass B 16 poäng'], padL, y, F);
+    tanke(y, [[['Jag jämför också variationsbredden.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Variationsbredd', padL, y);
+    T.str('A: 28-8=20     B: 30-4=26', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: I klass B', padL, y);
+    tanke(y, [[['14 är nedre kvartilen i A.']], [['Under den ligger 25 %.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'd) Andelen med minst 14 poäng', padL, y);
+    T.str('100 %-25 %=75 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 75 %', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.2 Exempel 3: percentiler. */
+  window.HANDSKRIFT.registrera('ma2a-percentil', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Percentilen säger hur stor andel']], [['som ligger lägre.']]], 0);
+    k2rubrik(T, F, 'a) Den 75:e percentilen', padL, y);
+    y = k2svarRader(T, ['Svar: 75 % av ungdomarna hoppade', 'kortare än Elias'], padL, y, F);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) 10 % av 20 hopp', padL, y);
+    T.str('0,10·20=2', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'De två längsta hoppen', padL, y);
+    k6lista(T, F, [402, 418, 441, 452, 470], padL, y, [3, 4]);
+    tanke(y, [[['Det näst längsta hoppet är gränsen.']]]);
+    y += 4.4 * F;
+    svar(T, 'Svar: Minst 452 cm', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 

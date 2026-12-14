@@ -241,6 +241,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 9 | Klar | 2026-12-14 | 3.4 andragradsekvationer och funktioner med GeoGebra (vinst och pris i 13 programvarianter), 3.S kapitelsammanfattning, 4.1 potenslagarna med motivering. Kapitel 3 klart |
 | 10 | Klar | 2026-12-14 | 4.2 exponenten noll, negativa och rationella exponenter (motiverade ur lagarna), 4.3 potensfunktioner med interaktiv graf, 4.4 potensekvationer exakt och med räknare (tillämpning i 13 programvarianter) |
 | 11 | Klar | 2026-12-14 | 4.5 förändringsfaktor och exponentialfunktioner med interaktiv graf (modell i 13 programvarianter, förändringsfaktor ur två värden), 4.6 exponentialekvationer grafiskt, genom prövning och i GeoGebra (13 programvarianter), 4.7 välja och granska modeller (tabeller, två prognoser, orimlig modell) |
+| 12 | Klar | 2026-12-14 | 4.S kapitelsammanfattning, 5.1 lägesmått och diagram (medelvärde eller median i 13 programvarianter, frekvenstabell), 5.2 spridningsmått, kvartiler, lådagram och percentiler (två lådagram jämförs, variantövning om kvartilavstånd). Kapitel 4 klart |
 
 ## 7. Så blev tekniken (etapp 1)
 

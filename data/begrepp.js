@@ -4774,11 +4774,24 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'mellanstort-svart-hal',
+    term: 'Mellanstort svart hål',
+    former: ['mellanstort svart hål', 'mellanstora svarta hål', 'mellanstora svarta hålet', 'mellanstora svarta hålen'],
+    kort: 'Ett svart hål med en massa på ungefär hundra till hundratusen solmassor, alltså mellan de svarta hål som bildas när stora stjärnor dör och de jättelika i galaxernas mitt. De flesta fynd är fortfarande kandidater, och hål på tusentals solmassor har ännu inte observerats säkert.',
+    relaterade: ['svart-hal', 'solmassa', 'gravitationsvag'],
+    body: [
+      { type: 'p', html: 'De svarta hål som astronomerna känner till faller i två grupper. Den ena är stjärnhålen, som bildas när en mycket tung stjärna har förbrukat sitt bränsle och kollapsar. De väger från några få upp till några tiotal gånger så mycket som solen. Den andra är de supermassiva svarta hålen i galaxernas mitt, som väger miljoner eller miljarder solmassor. Vintergatans eget, Skytten&nbsp;A*, väger drygt fyra miljoner solmassor.' },
+      { type: 'p', html: 'Mellan de två grupperna finns ett glapp. Svarta hål på något tusental solmassor borde rimligen finnas, eftersom de supermassiva hålen måste ha vuxit fram ur något mindre. Kanske har de bildats i täta stjärnhopar där stjärnor och svarta hål krockar och slås ihop, om och om igen. Men eftersom ett svart hål inte lyser själv märks det bara genom hur det påverkar sin omgivning, och mellanstora hål är för små för att synas tydligt på avstånd och för sällsynta för att ofta ligga nära.' },
+      { type: 'p', html: 'Det finns några kandidater, bland annat i klotformiga stjärnhopar, och gravitationsvågsdetektorerna har sett sammanslagningar som gett svarta hål på drygt hundra solmassor. Två svarta hål på något tusental solmassor som kretsar kring varandra sänder under de sista veckorna, dygnen och timmarna före sammanslagningen ut gravitationsvågor med frekvenser från omkring tio millihertz upp till någon hertz, för låga för detektorerna på jorden. Därför hoppas forskarna att framtida detektorer i rymden ska kunna hitta dem.' }
+    ]
+  },
+  {
     id: 'atomur',
     term: 'Atomur',
     former: ['atomur', 'atomuret', 'atomuren', 'atomklocka', 'atomklockan', 'atomklockor',
              'atomklockorna', 'cesiumur', 'cesiumuret', 'cesiumuren', 'cesiumklocka',
-             'cesiumklockan', 'cesiumklockor', 'jonklocka', 'jonklockan', 'jonur', 'aluminiumjonklocka', 'aluminiumjonklockan'],
+             'cesiumklockan', 'cesiumklockor', 'jonklocka', 'jonklockan', 'jonur', 'aluminiumjonklocka', 'aluminiumjonklockan',
+             'optiskt atomur', 'optiska atomur', 'optiska atomuret', 'optiska atomuren', 'strontiumur', 'strontiumuret', 'strontiumuren'],
     kort: 'En klocka som håller tiden med hjälp av en atom i stället för en pendel eller en kvartskristall. Avståndet mellan två av atomens energinivåer är exakt detsamma för varje atom av samma slag, och det avståndet går att räkna svängningar i.',
     relaterade: ['jonfalla', 'laserkylning', 'frekvenskam', 'tidsdilatation'],
     body: [
@@ -5682,7 +5695,7 @@ window.BEGREPP = [
     id: 'ljusgitter',
     term: 'Ljusgitter',
     former: ['ljusgitter', 'ljusgittret', 'ljusgittren'],
-    kort: 'Ett regelbundet mönster av ljusa och mörka fläckar som bildas där laserstrålar korsar varandra, och där ultrakalla atomer kan fångas en och en, som ägg i en äggkartong. Kallas också optiskt gitter.',
+    kort: 'Ett regelbundet mönster av ljusa och mörka områden som bildas där laserstrålar möts, och där ultrakalla atomer kan fångas, ibland en och en, som ägg i en äggkartong. Kallas ibland optiskt gitter, men det ordet används oftare om diffraktionsgitter.',
     relaterade: ['kvantgasmikroskop', 'laserkylning', 'bose-einstein-kondensat', 'qubit'],
     body: [
       { type: 'p', html: 'När två laserstrålar möts lägger sig vågorna ovanpå varandra. På vissa ställen samverkar de och ljuset blir starkt, på andra tar de ut varandra och det blir mörkt. Möts strålarna rakt mot varandra uppstår en stående våg, där de ljusa ränderna ligger en halv våglängd isär. Med flera strålar i olika riktningar blir mönstret ett rutnät i två eller tre dimensioner, med några hundra nanometers mellanrum.' },

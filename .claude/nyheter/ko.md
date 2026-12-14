@@ -15,6 +15,15 @@ Format per post:
 - **Flytväst som själv skapar en nödsignal ur vågornas rörelse (Weihua Li och Michael Dickey m.fl., affiliering ej kontrollerad)** **[BREVTEASER]** (nominerad 2026-12-13 när provrörskronan löstes in 2026-12-14: en flytväst som känner av när bäraren faller i vattnet och driver sin egen nödsignal med rörelseenergi, utan batteri; vardagsnära och lätt att sammanfatta) — ellära/energiomvandling, elektroder av flytande gallium-indium i natriumhydroxid; Physics World anger cirka 2 V med 40 enheter kopplade, under 1 mV till cirka 6 mV vid olika rörelser och en spänningstopp över 30 mV vid fall (kontrollera allt i studien). X. Zhou, H. Lu, J. Wang, Y. Guo, L. Gong, J. Shu, Z. Lv, H. Du, S. Zhang, M. D. Dickey och W. Li, ”Mechano-electrochemical energy harvesting and self-powered sensing via dynamic liquid metal-electrolyte interfaces”, Science Advances 12 (45), eaej0867 (4 november 2026), DOI 10.1126/sciadv.aej0867, öppen; science.org bakom Cloudflare men fulltexten finns i Europe PMC (PMC13733897), kontrollerat 2026-12-13. OBS ellära 2026-12-13. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
   (tillagd 2026-12-07, uppdaterad 2026-12-13)
 
+- **Elektronmikroskop avbildar ett föremål som elektronerna aldrig sett, med hjälp av sammanflätning** — kvantfysik/spökavbildning; OBS kvantfysik 2026-12-11 (elektron–foton-sammanflätning, närliggande), vänta minst en vecka. Nature Physics, DOI 10.1038/s41567-026-03506-x. Originalet ej kontrollerat. Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-electron-microscope-images-electrons-quantum.html
+  (tillagd 2026-12-14)
+
+- **De första ögonblicken av elektroners rörelse i vätskor (attosekundröntgen och koksalt)** — atomfysik/ultrasnabb fysik. Nature, DOI 10.1038/s41586-026-11387-6. Originalet ej kontrollerat. Källa (Phys.org 2026-12-13): https://phys.org/news/2026-12-scientists-capture-moments-electron-motion.html
+  (tillagd 2026-12-14)
+
+- **Ovanlig gammablixt suddar ut gränsen mellan långa och korta** — astronomi. DOI 10.3724/phea-20260001. Originalet ej kontrollerat. Källa (Phys.org 2026-12-13): https://phys.org/news/2026-12-unusual-gamma-ray-distinction-short.html
+  (tillagd 2026-12-14)
+
 - **Tryck på 90 GPa lyfter nickelatsupraledning nära flytande kvävets kokpunkt (Stanford/SLAC, Harold Hwang)** — supraledning/kondenserad materia, tunna membran av Nd₀,₈₅Sr₀,₁₅NiO₂ i diamantstäd, "vi gick så högt vi kunde tills alla diamanter sprack". Y. Lee m.fl., ”High-temperature superconductivity in Nd0.85Sr0.15NiO2 membranes under pressure”, Nature (december 2026), DOI 10.1038/s41586-026-11385-8. Originalet ej kontrollerat (trolig betalvägg, leta förtryck). Källa (Phys.org 2026-12-11): https://phys.org/news/2026-12-pressure-nickelate-superconductivity-liquid-nitrogen.html
   (tillagd 2026-12-12)
 

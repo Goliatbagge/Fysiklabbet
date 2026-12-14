@@ -107,6 +107,70 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-15-atomur-som-lyssnar-pa-rumtiden",
+    date: "2026-12-15",
+    title: "Atomur på satelliter tio miljoner kilometer isär skulle kunna fånga gravitationsvågor",
+    deck: "Fysiker vid University of California, Berkeley, föreslår ett nytt slags gravitationsvågsdetektor: optiska atomur på satelliter långt ute i rymden, som jämför samma laserljus med strontiumatomer i båda ändar av en sträcka på tio miljoner kilometer. Detektorn skulle höra vågor som varken jordens detektorer eller den planerade rymddetektorn LISA hör väl, men tekniken finns ännu inte i rymden.",
+    category: "Relativitetsteori",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-15-atomur-som-lyssnar-pa-rumtiden.jpg",
+    imageAlt: "Ett laboratorium fullt av optik på ett bord inne i ett mörkt skåp. Speglar, linser och metallhållare står tätt, kablar hänger ned från taket, och i mitten lyser violett och rött laserljus kring en vakuumkammare med runda fönster.",
+    imageCredit: "Foto: Ye-gruppen och Baxley/JILA, NIST (public domain, via Wikimedia Commons). JILA:s strontiumur i Boulder, ett sammansatt foto med lång exponering som gör laserstrålarna synliga. Det är inte en del av den nya studien. Beskuren till bredformat.",
+    tags: ["relativitetsteori", "gravitationsvågor", "atomur", "optiskt atomur", "strontium", "dopplereffekt", "svarta hål", "neutronstjärnor", "lisa", "ligo", "satelliter", "berkeley"],
+    sources: [
+      { name: "Phys.org: Atomic clocks in space could detect gravitational waves that current observatories miss (University of California, Berkeley, 10 december 2026)", url: "https://phys.org/news/2026-12-atomic-clocks-space-gravitational-current.html" },
+      { name: "EurekAlert!: University of California, Berkeleys pressmeddelande (9 december 2026)", url: "https://www.eurekalert.org/news-releases/1155135" },
+      { name: "arXiv: förtrycket av studien i fulltext (version 2, 26 augusti 2026)", url: "https://arxiv.org/abs/2606.01516" },
+      { name: "Physical Review D: den publicerade studien", url: "https://journals.aps.org/prd/abstract/10.1103/xr78-l2zs" }
+    ],
+    research: {
+      citation: "D. Ganapathy, D. Singh, S. Singamsetty och S. Kolkowitz, ”Gravitational-wave astronomy with a space-based optical clock network”, Physical Review D 114, 122002 (publicerad 9 december 2026), DOI 10.1103/xr78-l2zs.",
+      url: "https://doi.org/10.1103/xr78-l2zs"
+    },
+    larare: {
+      moment: [
+        { label: "Relativitetsteori", href: "katalog.html?id=fy1-8.1" },
+        { label: "Ljudfrekvens och dopplereffekt", href: "katalog.html?id=fy2-2.12" },
+        { label: "Svarta hål", href: "katalog.html?id=fy2-5.5" }
+      ],
+      fragor: [
+        "Satelliterna ska vara 10 miljoner km från varandra. Hur lång tid tar det för laserljuset att gå mellan dem? Varför måste mätningen i den mottagande satelliten göras just så mycket senare än i den sändande, för att laserns egna störningar ska ta ut varandra?",
+        "En gravitationsvåg med töjningen $h = 10^{-21}$ ändrar avstånd i storleksordningen $h \\cdot L$. Hur mycket ändras avståndet mellan satelliterna? Jämför med diametern hos en atom, omkring $10^{-10}\\ \\mathrm{m}$.",
+        "Laserljuset som når den andra satelliten får en något ändrad frekvens när gravitationsvågen ändrar ljusets gångtid medan ljuset är på väg. Jämför med dopplereffekten för ljud från en källa som rör sig. Vad motsvarar källans rörelse här?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'De bästa atomuren i dag hör till de noggrannaste mätinstrument som finns. Fysiker vid University of California, Berkeley, föreslår nu att sådana ur ska skjutas upp på satelliter och användas till något helt annat än att hålla tiden: att fånga gravitationsvågor, krusningar i själva rumtiden. Förslaget publicerades i <em>Physical Review D</em> den 9 december. Det är en teoretisk studie. Ingen sådan satellit finns, och forskarna säger själva att det kan ta årtionden innan idén går att pröva.' },
+
+      { type: 'h2', text: 'Ett tomrum mellan LIGO och LISA' },
+      { type: 'p', html: 'De gravitationsvågor som hittills uppmätts kommer från tunga föremål, som svarta hål eller neutronstjärnor, som kretsar kring varandra och till slut smälter samman. Sedan den första upptäckten 2015 har detektorerna LIGO i USA, Virgo i Italien och KAGRA i Japan registrerat nästan 400 sådana händelser. Detektorerna står på jorden, där markskakningar och annat brus gör att de bara hör vågor med frekvenser från omkring tio hertz och uppåt. De fångar alltså bara slutet av förloppet: för två svarta hål de sista sekunderna, för två neutronstjärnor de sista minuterna innan de smälter samman.' },
+      { type: 'p', html: 'Den europeiska rymdstyrelsen ESA planerar att omkring år 2035 skjuta upp rymddetektorn LISA, som ska höra vågor kring en millihertz, med perioder på minuter till timmar. Men LISA:s känslighet sjunker kraftigt över tio millihertz. Mellan de två, kring en tiondels hertz, finns ett frekvensband som ingen detektor hör väl. Där borde det finnas signaler från neutronstjärnor som kretsar kring varandra veckor innan de krockar, och från mellanstora svarta hål på något tusental solmassor. Svarta hål i den storleken tros finnas, men inget har ännu observerats säkert.' },
+
+      { type: 'h2', text: 'Laserljus som jämförs med atomer i båda ändar' },
+      { type: 'p', html: 'Idén är att placera satelliter parvis, omkring tio miljoner kilometer från varandra. Den ena satelliten skickar laserljus till den andra. När en gravitationsvåg passerar sträcks och trycks rummet mellan dem ihop, och ljusets gångtid ändras en aning medan ljuset är på väg. Då kommer vågtopparna fram lite tätare eller lite glesare än de skickades iväg, och ljusets frekvens ändras, på liknande sätt som i dopplereffekten.' },
+      { type: 'p', html: 'Den ändringen ska mätas med ett optiskt atomur i varje satellit: ett moln av omkring tio miljoner strontiumatomer som hålls fast i ett ljusgitter, ett mönster av stående ljusvågor som bildas där laserstrålar möts. Den övergång i atomerna som uret bygger på reagerar bara på ljus inom ett extremt smalt frekvensområde: rött ljus med våglängden 698&nbsp;nm som svänger ungefär 429&nbsp;biljoner gånger per sekund. Hur stor andel av atomerna som exciteras visar hur mycket laserljuset avviker från den frekvensen.' },
+      { type: 'p', html: 'Ändringarna är ofattbart små. En gravitationsvåg som når oss har en töjning $h$, hur stor del en sträcka ändras, på omkring $10^{-21}$. Över tio miljoner kilometer blir det en ändring i storleksordningen $h \\cdot L = 10^{-21} \\cdot 10^{10}\\ \\mathrm{m} = 10^{-11}\\ \\mathrm{m}$, en tiondel av en atoms diameter. Den relativa ändringen i ljusets frekvens, $\\dfrac{\\Delta f}{f}$, blir av samma storlek.' },
+      { type: 'p', html: 'Det är därför det behövs två ur. Lasern i den mottagande satelliten låses till ljuset från den sändande, och samma ljus jämförs med atomerna i båda satelliterna. Laserns egna små frekvensvariationer syns då lika i båda mätningarna och tar ut varandra. ”Det fina med upplägget är att man har två satelliter. Man jämför laserljuset med atomerna i den ena satelliten och skickar sedan ljuset över den här mycket långa sträckan, som bara är tom rymd, till den andra satelliten och jämför samma ljus med atomerna där”, säger Shimon Kolkowitz, biträdande professor i fysik vid Berkeley, i universitetets pressmeddelande. ”På så sätt kan man nu överträffa ett enskilt ur.”' },
+
+      { type: 'h2', text: 'En detektor som rattas in som en radio' },
+      { type: 'p', html: 'Atomerna belyses med en följd av laserpulser som vänder på deras tillstånd varje halva svängning av gravitationsvågen. Då adderas bidragen från varje halvsvängning i stället för att ta ut varandra. Pulsföljden fungerar som ett smalt filter som kan ställas in på en viss frekvens, ungefär som när man rattar in en radiostation. När två svarta hål spiralar in mot varandra stiger vågens frekvens, och då kan filtret följa med, om man vet i förväg hur frekvensen ändras. Den kunskapen tänker sig forskarna att LISA ska leverera. Detektorn kan också söka på egen hand, men då blir signalen svagare i förhållande till bruset. I forskarnas exempel blev signal-brus-förhållandet mellan en fjärdedel och tre femtedelar så stort.' },
+      { type: 'p', html: 'Forskarna simulerade ett nätverk med tre satellitpar som kretsar kring solen fyra gånger längre ut än jorden. Ett av testfallen var ett par svarta hål med en så kallad chirpmassa, ett slags sammanvägd massa för paret, på 1&nbsp;000&nbsp;solmassor. Om hålen är lika tunga väger vart och ett omkring 1&nbsp;150&nbsp;solmassor. Paret låg omkring 140 miljoner ljusår bort, 16&nbsp;dygn före sammanslagningen. Med de mest optimistiska antagandena om brus gick det efter 27 timmars mätning att ringa in var på himlen källan låg, med en spegelbild av läget som kvarstående osäkerhet, eftersom alla satelliterna låg i samma plan. För neutronstjärnor kan en tidig varning vara värdefull: när två neutronstjärnor krockar sänds det också ut ljus, och 2017 gav en sådan krock starka belägg för att guld och andra tunga grundämnen bildas där. ”Om vi verkligen kunde börja se de här signalerna i decihertzbandet skulle vi kunna tala om för teleskopen vart de ska rikta sig tre veckor i förväg”, säger studiens försteförfattare Dhruva Ganapathy.' },
+
+      { type: 'h2', text: 'Lika stort som flera elefanter' },
+      { type: 'p', html: 'Vägen dit är lång, och studien säger det öppet. Den prestanda som antas, särskilt i de mest optimistiska räkneexemplen, går enligt forskarna längre än vad dagens rymdtåliga system klarar. I dag håller laboratorierna tiotusentals atomer i ett endimensionellt ljusgitter, inte omkring tio miljoner, som studien räknar med. Så många atomer blir enklare att hantera i ett tredimensionellt ljusgitter. Uren måste dessutom justeras för hand ofta, vilket inte går ute i rymden. Och de är stora. ”Den stora elefanten i rummet är att experimentet är lika stort som flera elefanter”, skämtar Kolkowitz.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-15-atomur-som-lyssnar-pa-rumtiden-2.jpg', alt: 'Två män står i ett laboratorium bredvid en uppställning lika hög som de själva: ställningar fulla av elektronik, kablar och optik på ett svart bord, med gula ställningar och blå ventilationsrör i taket.', caption: 'Ett strontiumur byggt som försöksuppställning inför rymdprojektet Space Optical Clock (SOC), här i drift vid det tyska mätinstitutet PTB i Braunschweig 2016. Uppställningen visar hur mycket utrustning ett optiskt atomur kräver.', credit: 'Foto: Stepschiller, CC BY-SA 4.0, via Wikimedia Commons. Nedskalad.' },
+      { type: 'p', html: 'Men det finns steg på vägen. Satelliten LISA Pathfinder har visat att en testmassa kan hållas i nästan perfekt fritt fall, och delar av ett kompakt strontiumur har provats ombord på den kinesiska rymdstationen. Ganapathy, som tidigare arbetade med förbättringarna av LIGO, jämför med LIGO under 1980- och 90-talen, när en generation fysiker utforskade tekniken i detalj innan detektorn kunde byggas.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Laserljuset behöver omkring 33&nbsp;sekunder för att gå tio miljoner kilometer mellan två satelliter.',
+        'En gravitationsvåg från två föremål som kretsar kring varandra har dubbla omloppsfrekvensen. En våg på tio millihertz kommer alltså från ett par som går ett varv runt varandra på 200&nbsp;sekunder.',
+        'I strontium-87, den isotop som används i uren, lever det övre klocktillståndet i genomsnitt omkring 160&nbsp;sekunder innan det av sig självt faller tillbaka. Därför går det i princip att mäta på samma atomer i en eller ett par minuter åt gången. Forskarna räknar med mätningar på upp till 100&nbsp;sekunder.',
+        'Redan 2016 visade Kolkowitz och hans kollegor i en studie att ett optiskt atomur i princip kan känna av en gravitationsvåg. Den nya studien bygger vidare på den.',
+        'LISA ska bestå av tre satelliter i en triangel med sidor på 2,5 miljoner kilometer.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-14-kronan-i-provroret",
     date: "2026-12-14",
     title: "Ett provrör som tappas i bordet kan skjuta upp en vätskestråle med en krona omkring",

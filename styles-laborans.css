@@ -2332,7 +2332,9 @@ details.lab-forklaring.block-mal,
 
 .lab-block-title {
     font-family: var(--lab-font-mono);
-    font-size: 11px;
+    /* Följer textstorleksglidaren (se bildtexten under .lab-block-figur).
+       --pres-bredd läggs på med zoom i presentationsläget. */
+    font-size: calc(11px * var(--text-skala, 1) * var(--pres-skala, 1));
     letter-spacing: 0.16em;
     text-transform: uppercase;
     margin-bottom: 10px;
@@ -2762,9 +2764,14 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     margin-bottom: 14px;
 }
 /* Kort bildtext under figuren. */
+/* Storleken följer textstorleksglidaren: --text-skala i teorivyn,
+   --pres-skala och --pres-bredd i presentationsläget (variablerna är 1
+   där de inte är satta). Med fast 14 px stod bildtexten kvar i
+   finstil hur mycket läraren än förstorade texten på projektorn
+   (påpekat 2026-12-14, fy2-3.3). */
 .lab-block-figur .lab-figur-cap,
 .lab-block-figur p {
-    font-size: 14px;
+    font-size: calc(14px * var(--text-skala, 1) * var(--pres-skala, 1) * var(--pres-bredd, 1));
     line-height: 1.5;
     color: var(--lab-ink-muted);
     font-style: italic;

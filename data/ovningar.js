@@ -110451,7 +110451,7 @@ Att räkna $10 - 12 + 8 = 6$ % ger fel, eftersom procentsatserna räknas på oli
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Ett pris höjs med $p\\ \\%$. Därefter ska det nya priset sänkas så att det blir lika stort som från början.<br>a) Visa att sänkningen ska vara $\\dfrac{100p}{100 + p}$ procent.<br>b) Förklara med hjälp av formeln varför sänkningen alltid är mindre än höjningen.<br>c) Hur stor ska höjningen vara för att sänkningen ska bli precis hälften så stor som höjningen?`,
+            question: `Ett pris höjs med $p\\ \\%$. Därefter ska det nya priset sänkas så att det blir lika stort som från början.<br>a) Visa att sänkningen ska vara $\\dfrac{100p}{100 + p}$ procent.<br>b) Visa att sänkningen alltid är mindre än höjningen.<br>c) Hur stor ska höjningen vara för att sänkningen ska bli precis hälften så stor som höjningen?`,
             answer: { value: 100, unit: '%' },
             delsvar: [
                 { del: 'a' },
@@ -110460,33 +110460,45 @@ Att räkna $10 - 12 + 8 = 6$ % ger fel, eftersom procentsatserna räknas på oli
             ],
             solution: `**Insikten:** priset ska tillbaka till startvärdet, så den totala förändringsfaktorn ska vara 1.
 
-**a)** Höjningen ger förändringsfaktorn
-
-$$ 1 + \\frac{p}{100} = \\frac{100 + p}{100} $$
+**a)** Höjningen ger förändringsfaktorn $1 + \\dfrac{p}{100}$.
 
 Kalla sänkningen $s\\ \\%$. Den ger förändringsfaktorn $1 - \\dfrac{s}{100}$. Den totala förändringsfaktorn ska vara 1:
 
-$$ \\frac{100 + p}{100} \\cdot \\left(1 - \\frac{s}{100}\\right) = 1 $$
+$$ \\left(1 + \\frac{p}{100}\\right) \\left(1 - \\frac{s}{100}\\right) = 1 $$
 
-Multiplicerar båda led med $\\dfrac{100}{100 + p}$:
+Vänsterledet utvecklas: varje term i första parentesen multipliceras med varje term i den andra.
 
-$$ 1 - \\frac{s}{100} = \\frac{100}{100 + p} $$
+$$ 1 - \\frac{s}{100} + \\frac{p}{100} - \\frac{ps}{100^2} = 1 $$
 
-Adderar $\\dfrac{s}{100}$ i båda led:
+Subtraherar 1 i båda led:
 
-$$ 1 = \\frac{100}{100 + p} + \\frac{s}{100} $$
+$$ \\frac{p}{100} - \\frac{s}{100} - \\frac{ps}{100^2} = 0 $$
 
-Subtraherar $\\dfrac{100}{100 + p}$ i båda led:
+Adderar $\\dfrac{ps}{100^2}$ i båda led:
 
-$$ 1 - \\frac{100}{100 + p} = \\frac{s}{100} $$
+$$ \\frac{p}{100} - \\frac{s}{100} = \\frac{ps}{100^2} $$
 
-Ettan skrivs som $\\dfrac{100 + p}{100 + p}$, så att vänsterledet får ett gemensamt bråkstreck:
+De två bråken i vänsterledet har samma nämnare och skrivs på ett bråkstreck:
 
-$$ \\frac{100 + p - 100}{100 + p} = \\frac{s}{100} $$
-
-$$ \\frac{p}{100 + p} = \\frac{s}{100} $$
+$$ \\frac{p - s}{100} = \\frac{ps}{100^2} $$
 
 Multiplicerar båda led med 100:
+
+$$ p - s = \\frac{ps}{100} \\tag{1} $$
+
+Nu löses $s$ ut ur (1). Multiplicerar båda led med 100:
+
+$$ 100p - 100s = ps $$
+
+Adderar $100s$ i båda led:
+
+$$ 100p = ps + 100s $$
+
+Bryter ut $s$ i högerledet:
+
+$$ 100p = s(100 + p) $$
+
+Dividerar båda led med $100 + p$:
 
 $$ s = \\frac{100p}{100 + p} $$
 
@@ -110494,15 +110506,19 @@ Kontroll med $p = 25$: formeln ger $s = \\dfrac{2\\,500}{125} = 20$, och mycket 
 
 Sänkningen ska alltså vara $\\dfrac{100p}{100 + p}$ procent, vilket skulle visas.
 
-**b)** Formeln kan skrivas
+**b)** Utgå från ekvation (1), $p - s = \\dfrac{ps}{100}$.
 
-$$ s = p \\cdot \\frac{100}{100 + p} $$
+Vid en höjning är $p > 0$, och sänkningen $s$ är också positiv. Då är högerledet $\\dfrac{ps}{100} > 0$, och därför är även vänsterledet positivt:
 
-Vid en höjning är $p > 0$. Då är nämnaren $100 + p$ större än täljaren 100, och bråket $\\dfrac{100}{100 + p}$ är mindre än 1. Sänkningen är alltså höjningen $p$ gånger ett tal som är mindre än 1, och därför mindre än $p$.
+$$ p - s > 0 $$
+
+Adderar $s$ i båda led:
+
+$$ p > s $$
 
 Det stämmer med situationen: sänkningen räknas på det höjda priset, som är större än startpriset. Då räcker det med färre procent för att ta bort lika många kronor.
 
-**Svar:** Eftersom $\\dfrac{100}{100 + p} < 1$ är sänkningen alltid mindre än höjningen.
+**Svar:** Eftersom $p - s = \\dfrac{ps}{100} > 0$ är sänkningen $s$ alltid mindre än höjningen $p$.
 
 **c)** Sänkningen ska vara $\\dfrac{p}{2}$ procent:
 

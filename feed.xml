@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Sun, 13 Dec 2026 02:26:17 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 01:07:49 GMT</lastBuildDate>
+    <item>
+      <title>Ett provrör som tappas i bordet kan skjuta upp en vätskestråle med en krona omkring</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-14-kronan-i-provroret</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-14-kronan-i-provroret</guid>
+      <pubDate>Mon, 14 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Strömningslära</category>
+      <description>När ett provrör med silikonolja faller 12,5 centimeter och slår i en hård platta skjuter en tunn stråle upp ur vätskeytan. Forskare i Japan och Storbritannien har filmat hur strålen sedan får sällskap av tunna vätskeväggar som formar sig till en krona, och kronorna tycks hänga ihop med ångbubblor som bildas och klappar ihop nere i vätskan.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-14-kronan-i-provroret.jpg" length="108404" type="image/jpeg"/>
+    </item>
     <item>
       <title>Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-13-elnatets-frekvens</link>
@@ -177,15 +186,6 @@
       <category>Mekanik</category>
       <description>Den europeisk-japanska rymdsonden BepiColombo har gått in i omloppsbana runt Merkurius. Bromsningen avbröts i förtid av ett programfel, men den hann ändå ge sonden en stabil bana. Sonden kom så långsamt fram att planetens gravitation kunde hålla kvar den en tid även utan motorer, och det är första gången en rymdsond fångats på det sättet av en annan planet.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-25-bepicolombo-fangas-av-merkurius.jpg" length="152509" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Turbulensen tämjer sig själv när ett fusionsplasma plötsligt håller värmen bättre</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-24-turbulensen-som-tammer-sig-sjalv</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-24-turbulensen-som-tammer-sig-sjalv</guid>
-      <pubDate>Tue, 24 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Plasmafysik</category>
-      <description>När ett fusionsplasma värms tillräckligt mycket stillnar virvlarna i dess ytterkant plötsligt, och plasmat håller värmen ungefär dubbelt så länge. Fenomenet upptäcktes 1982, men ingen har kunnat förklara varför det kräver olika mycket effekt vid olika förhållanden. Nu har forskare i Lausanne tagit fram en teori som ger svaret, och den förutsäger hur mycket uppvärmning framtidens stora fusionsanläggningar behöver.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv.jpg" length="133199" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

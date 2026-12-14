@@ -1,0 +1,33 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-14) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-14) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:31:44  [idag] Artikeln för 15 december är skriven, granskad och committad på grenen `nyhetsjobb` (commit `5795a765`). Jag har varken pushat eller skickat mejl.
+03:31:44  [idag] 
+03:31:44  [idag] **Artikeln:** "Atomur på satelliter tio miljoner kilometer isär skulle kunna fånga gravitationsvågor" (kategori Relativitetsteori).
+03:31:44  [idag] - **Nyheten:** fysiker vid UC Berkeley föreslår optiska strontiumur på satellitpar som en ny detektor för gravitationsvågor. Den skulle höra vågor runt 0,1 Hz, ett band som varken LIGO eller den planerade rymddetektorn LISA hör väl.
+03:31:44  [idag] - **Originalkällan:** Ganapathy m.fl., Phys. Rev. D 114, 122002, publicerad 9 december och granskad. Tidskriftsversionen ligger bakom betalvägg, så jag läste fulltexten som förtryck på arXiv. Citaten är översatta från Berkeleys pressmeddelande.
+03:31:44  [idag] - **Granne:** artikeln den 14 december handlar om strömningslära, så det blir inte samma område två dagar i rad. Gaias datasläpp valde jag bort, eftersom de svarta hålen redan har publicerats. Flytvästen, som är nominerad som brevteaser, rörde jag inte.
+03:31:44  [idag] - **Bilder:** båda är fria, så ingen AI-bild behövdes. Huvudbilden är JILA:s strontiumur (NIST, public domain). I brödtexten ligger ett foto av en försöksuppställning för ett rymdur vid PTB (CC BY-SA 4.0).
+03:31:44  [idag] - **Ordlistan:** ett nytt begrepp, "mellanstort svart hål". Atomur har fått formerna "optiskt atomur" och "strontiumur", och kortbeskrivningen av ljusgitter är förtydligad.
+03:31:44  [idag] 
+03:31:44  [idag] **Granskningen:** utgivaren och fysikgranskaren gav båda först RÄTTA FÖRST. Jag förde in alla punkter, och båda godkände sedan den slutliga texten.
+03:31:44  [idag] - De största rättelserna gällde formerna "optiskt gitter", som hade länkat två äldre artiklar fel, och ett påstående i inledningen som saknade källa.
+03:31:44  [idag] - Utgivaren lade också till studiens förbehåll om optimistiskt brus, och atomantalet blev "omkring tio miljoner" i stället för "tiotals miljoner".
+03:31:44  [idag] - Fysikgranskaren rättade bland annat varifrån gravitationsvågor kommer, att neutronstjärnor ligger i LIGO:s band i minuter och inte sekunder, och uppgifterna om mellanstora svarta hål.
+03:31:44  [idag] 
+03:31:44  [idag] Verifierarna för navigation, ordlistan, formlerna i nyheterna och sitemapen är gröna, och `build-nyheter-og.js` har körts. Utvecklingsservern på port 8000 visade huvudkatalogen, inte jobbets arbetskatalog. Jag tittade därför på artikeln via en tillfällig server på port 8137 och stängde av den efteråt. Där renderade artikeln, bilderna och ordlistans länkar som de ska. `publicerat.md`, `ko.md` (tre nya uppslag) och `granskningar.md` är uppdaterade.
+03:31:44  [idag] 
+03:31:44  [idag] Bygget skrev om ungefär 700 delningssidor med bara ändrade radslut, utan innehållsändringar. De ligger utanför committen och står kvar som ändrade i arbetskatalogen.
+03:31:45  [idag] Claude avslutade med kod 0
+03:31:45  [idag] Kastar 759 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:31:52  [idag] Pushat till main.
+03:31:52  [idag] Artikel 2026-12-15 pushad: 2026-12-15-atomur-som-lyssnar-pa-rumtiden
+03:33:22  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-15-atomur-som-lyssnar-pa-rumtiden
+03:33:22  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-15).
+03:33:22  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:34:34  [idag] Mejlet om morgondagens nyhetsartikel (2026-12-15) är skickat till [ägaren], och kvittot är skrivet.
+03:34:35  [idag] Claude avslutade med kod 0
+03:34:35  [idag] Mejlet till ägaren är skickat.
+03:34:35  [idag] === Nyhetsjobb: slut ===

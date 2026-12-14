@@ -292355,6 +292355,794 @@ $$ A(2) = 2(8 - 2 \\cdot 2) = 2 \\cdot 4 = 8 $$
 **Svar:** 8 areaenheter`,
         },
     ],
+    'ma2a-3.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket kommando i GeoGebra ger lösningarna till ekvationen $f(x) = 0$?`,
+            choices: [
+                `Extrempunkt(f)`,
+                `Nollställen(f)`,
+                `f(0)`,
+                `Skärning(f, f)`,
+            ],
+            correct: 1,
+            solution: `Lösningarna till $f(x) = 0$ är de $x$ där grafen skär $x$-axeln, alltså nollställena. f(0) ger i stället var grafen skär $y$-axeln.
+
+**Svar:** Nollställen(f)`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `GeoGebra visar att Extrempunkt(f) ger punkten $(3, -4)$. Grafen är en parabel som vänder uppåt. Vad betyder det?`,
+            choices: [
+                `Funktionens största värde är $3$`,
+                `Funktionen har nollställena 3 och $-4$`,
+                `Grafen skär $y$-axeln i $-4$`,
+                `Funktionens minsta värde är $-4$, när $x = 3$`,
+            ],
+            correct: 3,
+            solution: `En parabel som vänder uppåt har en minimipunkt. Punktens $y$-koordinat är det minsta värdet, och $x$-koordinaten säger var det antas.
+
+**Svar:** Funktionens minsta värde är $-4$, när $x = 3$.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $x^2 - 5x + 3 = 0$ med ett digitalt verktyg. Ange den största lösningen med två decimaler.`,
+            answer: { value: 4.3, unit: '' },
+            solution: `Vi skriver in $f(x) = x^2 - 5x + 3$. Nollställen(f) ger $x \\approx 0{,}70$ och $x \\approx 4{,}30$.
+
+**Svar:** $x \\approx 4{,}30$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $x^2 + 2x - 7 = 0$ med ett digitalt verktyg. Ange den positiva lösningen med två decimaler.`,
+            answer: { value: 1.83, unit: '' },
+            solution: `Vi skriver in $f(x) = x^2 + 2x - 7$. Nollställen(f) ger $x \\approx -3{,}83$ och $x \\approx 1{,}83$.
+
+**Svar:** $x \\approx 1{,}83$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Nollställen(f) ger punkterna $(-1{,}2;\\ 0)$ och $(3{,}5;\\ 0)$. Vilka är lösningarna till $f(x) = 0$?`,
+            choices: [
+                `$x \\approx -1{,}2$ och $x \\approx 3{,}5$`,
+                `$x = 0$`,
+                `$x \\approx 3{,}5$ bara`,
+                `$x \\approx -1{,}2 + 3{,}5 = 2{,}3$`,
+            ],
+            correct: 0,
+            solution: `Nollställena är de $x$ där $f(x) = 0$. Båda punkterna ger en lösning, och $x$ är punktens första koordinat.
+
+**Svar:** $x \\approx -1{,}2$ och $x \\approx 3{,}5$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'geogebra',
+            question: `Bestäm det största värdet för $f(x) = -0{,}5x^2 + 3{,}4x + 1$ med ett digitalt verktyg. Svara med två decimaler.`,
+            answer: { value: 6.78, unit: '' },
+            solution: `Vi skriver in funktionen. Parabeln vänder nedåt, och Extrempunkt(f) ger punkten $(3{,}4;\\ 6{,}78)$.
+
+**Svar:** 6,78`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skärning(f, g), där $g(x) = 5$, ger punkterna $(0{,}7;\\ 5)$ och $(4{,}3;\\ 5)$. Vilka är lösningarna till $f(x) = 5$?`,
+            choices: [
+                `$x = 5$`,
+                `$x \\approx 0{,}7$ bara`,
+                `$x \\approx 0{,}7$ och $x \\approx 4{,}3$`,
+                `Ekvationen saknar lösning`,
+            ],
+            correct: 2,
+            solution: `Skärningspunkterna ligger där $f(x)$ är 5. Lösningarna är punkternas $x$-koordinater.
+
+**Svar:** $x \\approx 0{,}7$ och $x \\approx 4{,}3$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett kafé säljer smoothies. Vinsten i kronor per dag när en smoothie kostar $x$ kr är $V(x) = -2x^2 + 180x - 2\\,550$. Hur stor är vinsten när priset är 36 kr?`,
+            answer: { value: 1338, unit: 'kr' },
+            solution: `Vi sätter in $x = 36$:
+
+$$ V(36) = -2 \\cdot 36^2 + 180 \\cdot 36 - 2\\,550 = 1\\,338 $$
+
+**Svar:** 1 338 kr per dag`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett fritidsföretag ordnar dagläger för barn. Vinsten i kronor per dag när avgiften är $x$ kr per barn är $V(x) = -x^2 + 300x - 16\\,500$. Hur stor är vinsten när priset är 120 kr?`,
+                    answer: { value: 5100, unit: 'kr' },
+                    solution: `Vi sätter in $x = 120$:
+
+$$ V(120) = -120^2 + 300 \\cdot 120 - 16\\,500 = 5\\,100 $$
+
+**Svar:** 5 100 kr per dag`,
+                },
+                bygg: {
+                    question: `En byggfirma hyr ut ställningar. Vinsten i kronor per månad när hyran är $x$ kr per dag är $V(x) = -3x^2 + 2\\,400x - 390\\,000$. Hur stor är vinsten när priset är 320 kr?`,
+                    answer: { value: 70800, unit: 'kr' },
+                    solution: `Vi sätter in $x = 320$:
+
+$$ V(320) = -3 \\cdot 320^2 + 2\\,400 \\cdot 320 - 390\\,000 = 70\\,800 $$
+
+**Svar:** 70 800 kr per månad`,
+                },
+                el: {
+                    question: `Ett elföretag gör kontroller av elen i villor. Vinsten i kronor per månad när en kontroll kostar $x$ kr är $V(x) = -x^2 + 1\\,200x - 260\\,000$. Hur stor är vinsten när priset är 480 kr?`,
+                    answer: { value: 85600, unit: 'kr' },
+                    solution: `Vi sätter in $x = 480$:
+
+$$ V(480) = -480^2 + 1\\,200 \\cdot 480 - 260\\,000 = 85\\,600 $$
+
+**Svar:** 85 600 kr per månad`,
+                },
+                fordon: {
+                    question: `En verkstad byter däck. Vinsten i kronor per vecka när ett däckbyte kostar $x$ kr är $V(x) = -2x^2 + 1\\,600x - 270\\,000$. Hur stor är vinsten när priset är 320 kr?`,
+                    answer: { value: 37200, unit: 'kr' },
+                    solution: `Vi sätter in $x = 320$:
+
+$$ V(320) = -2 \\cdot 320^2 + 1\\,600 \\cdot 320 - 270\\,000 = 37\\,200 $$
+
+**Svar:** 37 200 kr per vecka`,
+                },
+                frisor: {
+                    question: `En salong klipper herrar. Vinsten i kronor per månad när en klippning kostar $x$ kr är $V(x) = -x^2 + 700x - 77\\,500$. Hur stor är vinsten när priset är 280 kr?`,
+                    answer: { value: 40100, unit: 'kr' },
+                    solution: `Vi sätter in $x = 280$:
+
+$$ V(280) = -280^2 + 700 \\cdot 280 - 77\\,500 = 40\\,100 $$
+
+**Svar:** 40 100 kr per månad`,
+                },
+                handel: {
+                    question: `En butik säljer mössor. Vinsten i kronor per månad när en mössa kostar $x$ kr är $V(x) = -4x^2 + 1\\,200x - 60\\,000$. Hur stor är vinsten när priset är 120 kr?`,
+                    answer: { value: 26400, unit: 'kr' },
+                    solution: `Vi sätter in $x = 120$:
+
+$$ V(120) = -4 \\cdot 120^2 + 1\\,200 \\cdot 120 - 60\\,000 = 26\\,400 $$
+
+**Svar:** 26 400 kr per månad`,
+                },
+                hotell: {
+                    question: `Ett hotell hyr ut dubbelrum. Vinsten i kronor per månad när ett rum kostar $x$ kr per natt är $V(x) = -x^2 + 2\\,400x - 1\\,020\\,000$. Hur stor är vinsten när priset är 960 kr?`,
+                    answer: { value: 362400, unit: 'kr' },
+                    solution: `Vi sätter in $x = 960$:
+
+$$ V(960) = -960^2 + 2\\,400 \\cdot 960 - 1\\,020\\,000 = 362\\,400 $$
+
+**Svar:** 362 400 kr per månad`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar en reservdel. Vinsten i kronor per vecka när en reservdel kostar $x$ kr är $V(x) = -50x^2 + 4\\,000x - 50\\,000$. Hur stor är vinsten när priset är 32 kr?`,
+                    answer: { value: 26800, unit: 'kr' },
+                    solution: `Vi sätter in $x = 32$:
+
+$$ V(32) = -50 \\cdot 32^2 + 4\\,000 \\cdot 32 - 50\\,000 = 26\\,800 $$
+
+**Svar:** 26 800 kr per vecka`,
+                },
+                natur: {
+                    question: `En gård håller ridlektioner. Vinsten i kronor per månad när en lektion kostar $x$ kr är $V(x) = -2x^2 + 1\\,200x - 120\\,000$. Hur stor är vinsten när priset är 240 kr?`,
+                    answer: { value: 52800, unit: 'kr' },
+                    solution: `Vi sätter in $x = 240$:
+
+$$ V(240) = -2 \\cdot 240^2 + 1\\,200 \\cdot 240 - 120\\,000 = 52\\,800 $$
+
+**Svar:** 52 800 kr per månad`,
+                },
+                restaurang: {
+                    question: `En restaurang säljer lunch. Vinsten i kronor per vecka när en lunch kostar $x$ kr är $V(x) = -10x^2 + 2\\,200x - 101\\,000$. Hur stor är vinsten när priset är 88 kr?`,
+                    answer: { value: 15160, unit: 'kr' },
+                    solution: `Vi sätter in $x = 88$:
+
+$$ V(88) = -10 \\cdot 88^2 + 2\\,200 \\cdot 88 - 101\\,000 = 15\\,160 $$
+
+**Svar:** 15 160 kr per vecka`,
+                },
+                vvs: {
+                    question: `En VVS-firma gör service på värmepumpar. Vinsten i kronor per månad när en service kostar $x$ kr är $V(x) = -x^2 + 1\\,800x - 610\\,000$. Hur stor är vinsten när priset är 720 kr?`,
+                    answer: { value: 167600, unit: 'kr' },
+                    solution: `Vi sätter in $x = 720$:
+
+$$ V(720) = -720^2 + 1\\,800 \\cdot 720 - 610\\,000 = 167\\,600 $$
+
+**Svar:** 167 600 kr per månad`,
+                },
+                vard: {
+                    question: `Ett företag håller kurser i hjärt-lungräddning. Vinsten i kronor per månad när en kursplats kostar $x$ kr är $V(x) = -2x^2 + 2\\,000x - 400\\,000$. Hur stor är vinsten när priset är 400 kr?`,
+                    answer: { value: 80000, unit: 'kr' },
+                    solution: `Vi sätter in $x = 400$:
+
+$$ V(400) = -2 \\cdot 400^2 + 2\\,000 \\cdot 400 - 400\\,000 = 80\\,000 $$
+
+**Svar:** 80 000 kr per månad`,
+                },
+            },
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $2x^2 - 3x = 7$ med ett digitalt verktyg. Ange den negativa lösningen med två decimaler.`,
+            answer: { value: -1.27, unit: '' },
+            solution: `Vi skriver om ekvationen till $2x^2 - 3x - 7 = 0$ och skriver in $f(x) = 2x^2 - 3x - 7$. Nollställen(f) ger $x \\approx -1{,}27$ och $x \\approx 2{,}77$.
+
+**Svar:** $x \\approx -1{,}27$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Funktionen $f(x) = x^2 - 2x + 1$ är given. Lös ekvationen $f(x) = 8$ med ett digitalt verktyg. Ange den största lösningen med två decimaler.`,
+            answer: { value: 3.83, unit: '' },
+            solution: `Vi skriver in $f(x) = x^2 - 2x + 1$ och $g(x) = 8$. Skärning(f, g) ger punkterna $(-1{,}83;\\ 8)$ och $(3{,}83;\\ 8)$.
+
+**Svar:** $x \\approx 3{,}83$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `En boll kastas uppåt. Höjden i meter efter $t$ sekunder är $h(t) = -4{,}9t^2 + 15t + 2$. Hur högt kommer bollen? Svara med en decimal.`,
+            answer: { value: 13.5, unit: 'm' },
+            solution: `Vi skriver in $h(x) = -4{,}9x^2 + 15x + 2$. Extrempunkt(h) ger punkten $(1{,}53;\\ 13{,}48)$.
+
+**Svar:** 13,5 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `En boll kastas uppåt. Höjden i meter efter $t$ sekunder är $h(t) = -4{,}9t^2 + 15t + 2$. Efter hur lång tid slår bollen i marken? Svara med en decimal.`,
+            answer: { value: 3.2, unit: 's' },
+            solution: `Bollen slår i marken när $h(t) = 0$. Nollställen(h) ger $x \\approx -0{,}13$ och $x \\approx 3{,}19$. Den negativa tiden är inte rimlig.
+
+**Svar:** 3,2 s`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `Lisa löser $x^2 - 4x - 6 = 0$ med GeoGebra. Vilken redovisning visar tydligast hur hon kom fram till svaret?`,
+            choices: [
+                `Svar: $x \\approx -1{,}16$ och $x \\approx 5{,}16$`,
+                `Jag skrev in $f(x) = x^2 - 4x - 6$. Nollställen(f) gav $x \\approx -1{,}16$ och $x \\approx 5{,}16$.`,
+                `Jag använde GeoGebra. $x = 5{,}16$`,
+                `Jag ritade grafen och såg svaret.`,
+            ],
+            correct: 1,
+            solution: `Redovisningen ska visa vilken funktion som skrevs in, vilket kommando som användes och vad det gav. Bara redovisningen som nämner både funktionen och kommandot gör allt det.
+
+**Svar:** Jag skrev in $f(x) = x^2 - 4x - 6$. Nollställen(f) gav $x \\approx -1{,}16$ och $x \\approx 5{,}16$.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'geogebra',
+            question: `En rektangel har omkretsen 40 cm och arean $60\\ \\mathrm{cm^2}$. Bestäm längden på den kortaste sidan med en decimal.`,
+            answer: { value: 3.7, unit: 'cm' },
+            solution: `Halva omkretsen är 20 cm. Med ena sidan $x$ cm är den andra $20 - x$ cm, och arean ger ekvationen
+
+$$ x(20 - x) = 60 $$
+
+Vi skriver in $f(x) = x(20 - x)$ och $g(x) = 60$. Skärning(f, g) ger $x \\approx 3{,}68$ och $x \\approx 16{,}32$. De två lösningarna är rektangelns två sidor.
+
+**Svar:** 3,7 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Ett kafé säljer smoothies. Vinsten i kronor per dag när en smoothie kostar $x$ kr är $V(x) = -2x^2 + 180x - 2\\,550$. Företaget vill ha en vinst på minst 750 kr per dag. Vilket är det lägsta pris i hela kronor som ger det?`,
+            answer: { value: 26, unit: 'kr' },
+            solution: `Vi skriver in $V(x) = -2x^2 + 180x - 2\\,550$ och $g(x) = 750$. Skärning(V, g) ger
+
+$$ x_1 \\approx 25{,}64 \\quad \\text{och} \\quad x_2 \\approx 64{,}36 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 26 kr`,
+            // Programvarianter (data/program-1a.js): samma uppställning,
+            // talen och sammanhanget hämtas ur elevens yrkesområde.
+            varianter: {
+                barn: {
+                    question: `Ett fritidsföretag ordnar dagläger för barn. Vinsten i kronor per dag när avgiften är $x$ kr per barn är $V(x) = -x^2 + 300x - 16\\,500$. Företaget vill ha en vinst på minst 3 000 kr per dag. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 96, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -x^2 + 300x - 16\\,500$ och $g(x) = 3\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 95{,}23 \\quad \\text{och} \\quad x_2 \\approx 204{,}77 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 96 kr`,
+                },
+                bygg: {
+                    question: `En byggfirma hyr ut ställningar. Vinsten i kronor per månad när hyran är $x$ kr per dag är $V(x) = -3x^2 + 2\\,400x - 390\\,000$. Företaget vill ha en vinst på minst 45 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 278, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -3x^2 + 2\\,400x - 390\\,000$ och $g(x) = 45\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 277{,}53 \\quad \\text{och} \\quad x_2 \\approx 522{,}47 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 278 kr`,
+                },
+                el: {
+                    question: `Ett elföretag gör kontroller av elen i villor. Vinsten i kronor per månad när en kontroll kostar $x$ kr är $V(x) = -x^2 + 1\\,200x - 260\\,000$. Företaget vill ha en vinst på minst 50 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 377, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -x^2 + 1\\,200x - 260\\,000$ och $g(x) = 50\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 376{,}39 \\quad \\text{och} \\quad x_2 \\approx 823{,}61 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 377 kr`,
+                },
+                fordon: {
+                    question: `En verkstad byter däck. Vinsten i kronor per vecka när ett däckbyte kostar $x$ kr är $V(x) = -2x^2 + 1\\,600x - 270\\,000$. Företaget vill ha en vinst på minst 25 000 kr per vecka. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 289, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -2x^2 + 1\\,600x - 270\\,000$ och $g(x) = 25\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 288{,}2 \\quad \\text{och} \\quad x_2 \\approx 511{,}8 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 289 kr`,
+                },
+                frisor: {
+                    question: `En salong klipper herrar. Vinsten i kronor per månad när en klippning kostar $x$ kr är $V(x) = -x^2 + 700x - 77\\,500$. Företaget vill ha en vinst på minst 22 500 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 200, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -x^2 + 700x - 77\\,500$ och $g(x) = 22\\,500$. Skärning(V, g) ger
+
+$$ x_1 \\approx 200 \\quad \\text{och} \\quad x_2 \\approx 500 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 200 kr`,
+                },
+                handel: {
+                    question: `En butik säljer mössor. Vinsten i kronor per månad när en mössa kostar $x$ kr är $V(x) = -4x^2 + 1\\,200x - 60\\,000$. Företaget vill ha en vinst på minst 15 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 89, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -4x^2 + 1\\,200x - 60\\,000$ och $g(x) = 15\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 88{,}76 \\quad \\text{och} \\quad x_2 \\approx 211{,}24 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 89 kr`,
+                },
+                hotell: {
+                    question: `Ett hotell hyr ut dubbelrum. Vinsten i kronor per månad när ett rum kostar $x$ kr per natt är $V(x) = -x^2 + 2\\,400x - 1\\,020\\,000$. Företaget vill ha en vinst på minst 210 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 742, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -x^2 + 2\\,400x - 1\\,020\\,000$ och $g(x) = 210\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 741{,}74 \\quad \\text{och} \\quad x_2 \\approx 1\\,658{,}26 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 742 kr`,
+                },
+                industri: {
+                    question: `En fabrik tillverkar en reservdel. Vinsten i kronor per vecka när en reservdel kostar $x$ kr är $V(x) = -50x^2 + 4\\,000x - 50\\,000$. Företaget vill ha en vinst på minst 15 000 kr per vecka. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 23, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -50x^2 + 4\\,000x - 50\\,000$ och $g(x) = 15\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 22{,}68 \\quad \\text{och} \\quad x_2 \\approx 57{,}32 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 23 kr`,
+                },
+                natur: {
+                    question: `En gård håller ridlektioner. Vinsten i kronor per månad när en lektion kostar $x$ kr är $V(x) = -2x^2 + 1\\,200x - 120\\,000$. Företaget vill ha en vinst på minst 30 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 178, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -2x^2 + 1\\,200x - 120\\,000$ och $g(x) = 30\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 177{,}53 \\quad \\text{och} \\quad x_2 \\approx 422{,}47 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 178 kr`,
+                },
+                restaurang: {
+                    question: `En restaurang säljer lunch. Vinsten i kronor per vecka när en lunch kostar $x$ kr är $V(x) = -10x^2 + 2\\,200x - 101\\,000$. Företaget vill ha en vinst på minst 10 000 kr per vecka. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 79, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -10x^2 + 2\\,200x - 101\\,000$ och $g(x) = 10\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 78{,}38 \\quad \\text{och} \\quad x_2 \\approx 141{,}62 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 79 kr`,
+                },
+                vvs: {
+                    question: `En VVS-firma gör service på värmepumpar. Vinsten i kronor per månad när en service kostar $x$ kr är $V(x) = -x^2 + 1\\,800x - 610\\,000$. Företaget vill ha en vinst på minst 100 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 584, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -x^2 + 1\\,800x - 610\\,000$ och $g(x) = 100\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 583{,}77 \\quad \\text{och} \\quad x_2 \\approx 1\\,216{,}23 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 584 kr`,
+                },
+                vard: {
+                    question: `Ett företag håller kurser i hjärt-lungräddning. Vinsten i kronor per månad när en kursplats kostar $x$ kr är $V(x) = -2x^2 + 2\\,000x - 400\\,000$. Företaget vill ha en vinst på minst 50 000 kr per månad. Vilket är det lägsta pris i hela kronor som ger det?`,
+                    answer: { value: 342, unit: 'kr' },
+                    solution: `Vi skriver in $V(x) = -2x^2 + 2\\,000x - 400\\,000$ och $g(x) = 50\\,000$. Skärning(V, g) ger
+
+$$ x_1 \\approx 341{,}89 \\quad \\text{och} \\quad x_2 \\approx 658{,}11 $$
+
+Mellan punkterna ligger grafen ovanför $g$. Det lägsta priset i hela kronor är det första heltalet från och med $x_1$.
+
+**Svar:** 342 kr`,
+                },
+            },
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Funktionerna $f(x) = 0{,}2x^2 - 1{,}6x + 5$ och $g(x) = 0{,}5x + 1$ är givna. Bestäm den största lösningen till $f(x) = g(x)$.`,
+            answer: { value: 8, unit: '' },
+            solution: `Vi skriver in båda funktionerna. Skärning(f, g) ger punkterna $(2{,}5;\\ 2{,}25)$ och $(8;\\ 5)$.
+
+Kontroll: $f(8) = 12{,}8 - 12{,}8 + 5 = 5$ och $g(8) = 4 + 1 = 5$.
+
+**Svar:** $x = 8$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `För vilket värde på $c$ har ekvationen $x^2 - 6x + c = 0$ exakt en lösning?`,
+            answer: { value: 9, unit: '' },
+            solution: `Grafen till $f(x) = x^2 - 6x + c$ har symmetrilinjen $x = 3$. Ekvationen har exakt en lösning när minimipunkten ligger på $x$-axeln, alltså när $f(3) = 0$:
+
+$$ 3^2 - 6 \\cdot 3 + c = 0 $$
+
+$$ 9 - 18 + c = 0 $$
+
+$$ c = 9 $$
+
+**Svar:** $c = 9$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `En bro har en båge som följer $y = -0{,}018x^2 + 1{,}8x$, där $x$ och $y$ är i meter. Hur bred är bågen på höjden 30 m? Svara med en decimal.`,
+            answer: { value: 57.7, unit: 'm' },
+            solution: `Vi skriver in $f(x) = -0{,}018x^2 + 1{,}8x$ och $g(x) = 30$. Skärning(f, g) ger $x \\approx 21{,}13$ och $x \\approx 78{,}87$. Bredden är avståndet mellan punkterna:
+
+$$ 78{,}87 - 21{,}13 = 57{,}74 $$
+
+**Svar:** 57,7 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Vinsten i kronor när $x$ varor säljs är $V(x) = -0{,}4x^2 + 96x - 3\\,000$. Hur många varor måste minst säljas för att vinsten ska bli minst 2 000 kr?`,
+            answer: { value: 77, unit: 'st' },
+            solution: `Vi skriver in $V(x) = -0{,}4x^2 + 96x - 3\\,000$ och $g(x) = 2\\,000$. Skärning(V, g) ger $x \\approx 76{,}4$ och $x \\approx 163{,}6$. Mellan punkterna är vinsten minst 2 000 kr, och antalet måste vara ett heltal.
+
+**Svar:** 77 varor`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Nollställen(f) ger bara en punkt, $(2, 0)$, för en andragradsfunktion $f$. Vad gäller?`,
+            choices: [
+                `Ekvationen $f(x) = 0$ saknar lösning`,
+                `Grafen skär $y$-axeln i 2`,
+                `Funktionen har nollställena 0 och 2`,
+                `Parabelns extrempunkt ligger på $x$-axeln`,
+            ],
+            correct: 3,
+            solution: `En parabel som bara nuddar $x$-axeln har sin extrempunkt där. Ekvationen $f(x) = 0$ har då en enda lösning, $x = 2$.
+
+**Svar:** Parabelns extrempunkt ligger på $x$-axeln.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'geogebra',
+            question: `Lös ekvationen $x^2 = 3x + 5$ med ett digitalt verktyg. Ange den positiva lösningen med två decimaler.`,
+            answer: { value: 4.19, unit: '' },
+            solution: `Vi skriver om ekvationen till $x^2 - 3x - 5 = 0$ och skriver in $f(x) = x^2 - 3x - 5$. Nollställen(f) ger $x \\approx -1{,}19$ och $x \\approx 4{,}19$.
+
+**Svar:** $x \\approx 4{,}19$`,
+        },
+    ],
+    'ma2a-4.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $a^4 \\cdot a^3$.`,
+            choices: [
+                `$a^7$`,
+                `$a^{12}$`,
+                `$2a^7$`,
+                `$a$`,
+            ],
+            correct: 0,
+            solution: `Samma bas multipliceras, så exponenterna adderas:
+
+$$ a^4 \\cdot a^3 = a^{4 + 3} = a^7 $$
+
+**Svar:** $a^7$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\dfrac{b^8}{b^2}$.`,
+            choices: [
+                `$b^4$`,
+                `$b^{10}$`,
+                `$b^6$`,
+                `$b^{16}$`,
+            ],
+            correct: 2,
+            solution: `Samma bas divideras, så exponenterna subtraheras:
+
+$$ \\dfrac{b^8}{b^2} = b^{8 - 2} = b^6 $$
+
+**Svar:** $b^6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\left(x^3\\right)^2$.`,
+            choices: [
+                `$x^5$`,
+                `$x^6$`,
+                `$x^9$`,
+                `$2x^3$`,
+            ],
+            correct: 1,
+            solution: `En potens upphöjs, så exponenterna multipliceras:
+
+$$ \\left(x^3\\right)^2 = x^{3 \\cdot 2} = x^6 $$
+
+**Svar:** $x^6$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $2^3 \\cdot 2^2$ utan räknare.`,
+            answer: { value: 32, unit: '' },
+            solution: `$$ 2^3 \\cdot 2^2 = 2^{3 + 2} = 2^5 = 32 $$
+
+**Svar:** 32`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{10^7}{10^4}$ utan räknare.`,
+            answer: { value: 1000, unit: '' },
+            solution: `$$ \\dfrac{10^7}{10^4} = 10^{7 - 4} = 10^3 = 1\\,000 $$
+
+**Svar:** 1 000`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Förenkla $(3x)^2$.`,
+            choices: [
+                `$3x^2$`,
+                `$6x^2$`,
+                `$9x$`,
+                `$9x^2$`,
+            ],
+            correct: 3,
+            solution: `Båda faktorerna i parentesen upphöjs:
+
+$$ (3x)^2 = 3^2 \\cdot x^2 = 9x^2 $$
+
+**Svar:** $9x^2$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Skriv $7^4 \\cdot 7^5$ som en potens med basen 7. Vilken är exponenten?`,
+            answer: { value: 9, unit: '' },
+            solution: `$$ 7^4 \\cdot 7^5 = 7^{4 + 5} = 7^9 $$
+
+**Svar:** 9`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\dfrac{x^5 \\cdot x^3}{x^6}$.`,
+            choices: [
+                `$x^2$`,
+                `$x^{14}$`,
+                `$x^{2{,}5}$`,
+                `$x^4$`,
+            ],
+            correct: 0,
+            solution: `Först täljaren, sedan divisionen:
+
+$$ \\dfrac{x^5 \\cdot x^3}{x^6} = \\dfrac{x^8}{x^6} = x^{8 - 6} = x^2 $$
+
+**Svar:** $x^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\left(2a^3\\right)^2$.`,
+            choices: [
+                `$2a^6$`,
+                `$4a^5$`,
+                `$4a^6$`,
+                `$2a^9$`,
+            ],
+            correct: 2,
+            solution: `Båda faktorerna upphöjs, och i $\\left(a^3\\right)^2$ multipliceras exponenterna:
+
+$$ \\left(2a^3\\right)^2 = 2^2 \\cdot \\left(a^3\\right)^2 = 4a^6 $$
+
+**Svar:** $4a^6$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{3^7}{3^4 \\cdot 3}$ utan räknare.`,
+            answer: { value: 9, unit: '' },
+            solution: `$3$ är $3^1$, så nämnaren är $3^{4 + 1} = 3^5$:
+
+$$ \\dfrac{3^7}{3^5} = 3^{7 - 5} = 3^2 = 9 $$
+
+**Svar:** 9`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Beräkna $4^3 \\cdot 25^3$ utan räknare.`,
+            answer: { value: 1000000, unit: '' },
+            solution: `Exponenterna är lika, så lagen om en produkt kan användas baklänges:
+
+$$ 4^3 \\cdot 25^3 = (4 \\cdot 25)^3 = 100^3 = 1\\,000\\,000 $$
+
+**Svar:** 1 000 000`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken likhet stämmer **inte**?`,
+            choices: [
+                `$2^3 \\cdot 2^2 = 2^5$`,
+                `$2^3 \\cdot 3^2 = 6^5$`,
+                `$\\left(2^3\\right)^2 = 2^6$`,
+                `$2^3 \\cdot 5^3 = 10^3$`,
+            ],
+            correct: 1,
+            solution: `Lagen $a^x \\cdot a^y = a^{x + y}$ gäller bara samma bas. $2^3 \\cdot 3^2 = 8 \\cdot 9 = 72$, medan $6^5 = 7\\,776$.
+
+**Svar:** Likheten med $6^5$ stämmer inte.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $5^x \\cdot 5^2 = 5^9$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Vänsterledet är $5^{x + 2}$. Basen är densamma i båda led, så exponenterna är lika:
+
+$$ x + 2 = 9 $$
+
+$$ x = 7 $$
+
+**Svar:** $x = 7$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\dfrac{(xy)^4}{x^2 y}$.`,
+            choices: [
+                `$x^2y^4$`,
+                `$xy^3$`,
+                `$x^6y^5$`,
+                `$x^2y^3$`,
+            ],
+            correct: 3,
+            solution: `$(xy)^4 = x^4y^4$. Sedan divideras varje bas för sig, och $y$ är $y^1$:
+
+$$ \\dfrac{x^4y^4}{x^2y} = x^{4 - 2} \\cdot y^{4 - 1} = x^2y^3 $$
+
+**Svar:** $x^2y^3$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $\\left(2^x\\right)^3 = 2^{12}$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vänsterledet är $2^{3x}$, så exponenterna är lika:
+
+$$ 3x = 12 $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $\\dfrac{3^{2x}}{3^x} = 81$.`,
+            answer: { value: 4, unit: '' },
+            solution: `Vänsterledet är $3^{2x - x} = 3^x$, och $81 = 3 \\cdot 3 \\cdot 3 \\cdot 3 = 3^4$:
+
+$$ 3^x = 3^4 $$
+
+**Svar:** $x = 4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Förenkla $\\dfrac{\\left(2x^2\\right)^3 \\cdot 3x}{12x^5}$.`,
+            choices: [
+                `$2x^2$`,
+                `$6x^2$`,
+                `$2x^3$`,
+                `$\\dfrac{x^2}{2}$`,
+            ],
+            correct: 0,
+            solution: `$$ \\dfrac{\\left(2x^2\\right)^3 \\cdot 3x}{12x^5} = \\dfrac{8x^6 \\cdot 3x}{12x^5} = \\dfrac{24x^7}{12x^5} = 2x^2 $$
+
+**Svar:** $2x^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Beräkna $\\dfrac{6^5}{2^5}$ utan räknare.`,
+            answer: { value: 243, unit: '' },
+            solution: `Exponenterna är lika, så lagen om en kvot kan användas baklänges:
+
+$$ \\dfrac{6^5}{2^5} = \\left(\\dfrac{6}{2}\\right)^5 = 3^5 = 243 $$
+
+**Svar:** 243`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $2^x + 2^x = 2^{10}$.`,
+            answer: { value: 9, unit: '' },
+            solution: `Två likadana termer är två gånger termen, och $2 = 2^1$:
+
+$$ 2^x + 2^x = 2 \\cdot 2^x = 2^{x + 1} $$
+
+Exponenterna är lika:
+
+$$ x + 1 = 10 $$
+
+$$ x = 9 $$
+
+**Svar:** $x = 9$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Varför är $a^3 \\cdot a^4 = a^7$?`,
+            choices: [
+                `Man multiplicerar exponenterna`,
+                `$a$ är alltid 1`,
+                `Det blir 3 + 4 = 7 faktorer $a$`,
+                `Det gäller bara när $a = 7$`,
+            ],
+            correct: 2,
+            solution: `$a^3 \\cdot a^4 = (a \\cdot a \\cdot a) \\cdot (a \\cdot a \\cdot a \\cdot a)$, och det är 7 faktorer $a$. Exponenterna multipliceras bara när en potens upphöjs.
+
+**Svar:** Det blir 3 + 4 = 7 faktorer $a$.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Bestäm $x$ så att $8^x = 2^{12}$.`,
+            answer: { value: 4, unit: '' },
+            solution: `$8 = 2^3$, så vänsterledet är $\\left(2^3\\right)^x = 2^{3x}$. Exponenterna är lika:
+
+$$ 3x = 12 $$
+
+$$ x = 4 $$
+
+**Svar:** $x = 4$`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

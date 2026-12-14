@@ -30543,6 +30543,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-3.4': [
+  {
+    question: 'Vilket kommando i GeoGebra ger en parabels största eller minsta värde?',
+    choices: [
+      'Extrempunkt(f)',
+      'Nollställen(f)',
+      'f(0)',
+      'Skärning(f, g)',
+    ],
+    correct: 0,
+    why: [
+      'Extrempunkten är parabelns högsta eller lägsta punkt.',
+      'Nollställena är där grafen skär $x$-axeln.',
+      'f(0) ger där grafen skär $y$-axeln.',
+      'Skärning ger där två grafer möts.',
+    ],
+  },
+  {
+    question: 'Hur löser du $f(x) = 7$ i GeoGebra?',
+    choices: [
+      'Använd Nollställen(f)',
+      'Använd Extrempunkt(f)',
+      'Skriv in $g(x) = 7$ och använd Skärning(f, g)',
+      'Skriv f(7)',
+    ],
+    correct: 2,
+    why: [
+      'Det löser $f(x) = 0$, inte $f(x) = 7$.',
+      'Det ger parabelns topp eller botten.',
+      'Skärningspunkternas $x$ är lösningarna.',
+      'Det ger funktionsvärdet när $x = 7$.',
+    ],
+  },
+  {
+    question: 'Nollställen(h) för en kastad bolls höjd ger $t \\approx -0{,}2$ och $t \\approx 3{,}1$. När slår bollen i marken?',
+    choices: [
+      'Efter cirka $-0{,}2$ s',
+      'Efter cirka 3,1 s',
+      'Efter cirka 2,9 s',
+      'Efter cirka 1,5 s',
+    ],
+    correct: 1,
+    why: [
+      'En negativ tid är före kastet.',
+      'Den positiva lösningen är rimlig.',
+      'Det är skillnaden mellan lösningarna, som inte betyder något här.',
+      'Det är ungefär där bollen är högst.',
+    ],
+  },
+  {
+    question: 'Varför skriver man $\\approx$ i stället för $=$ när svaret kommer från GeoGebra?',
+    choices: [
+      'GeoGebra räknar ofta fel',
+      'Man får inte skriva = med digitala verktyg',
+      'Svaret blir alltid ett heltal',
+      'Verktyget visar avrundade värden',
+    ],
+    correct: 3,
+    why: [
+      'Verktyget räknar rätt, men avrundar det som visas.',
+      'Är svaret exakt får man skriva =.',
+      'Svaret är sällan ett heltal.',
+      'Lösningen har oftast fler decimaler än de som visas.',
+    ],
+  },
+],
+'ma2a-4.1': [
+  {
+    question: 'Förenkla $a^5 \\cdot a^2$.',
+    choices: [
+      '$a^{10}$',
+      '$a^7$',
+      '$a^3$',
+      '$2a^7$',
+    ],
+    correct: 1,
+    why: [
+      'Exponenterna adderas, de multipliceras inte.',
+      'Exponenterna adderas: 5 + 2 = 7.',
+      'Exponenterna subtraheras bara vid division.',
+      'Det blir en potens med basen $a$, ingen faktor 2.',
+    ],
+  },
+  {
+    question: 'Förenkla $\\left(x^4\\right)^3$.',
+    choices: [
+      '$x^7$',
+      '$x^{64}$',
+      '$3x^4$',
+      '$x^{12}$',
+    ],
+    correct: 3,
+    why: [
+      'Exponenterna adderas bara vid multiplikation av potenser.',
+      'Det vore $4^3$ i exponenten.',
+      'Det vore $x^4 + x^4 + x^4$.',
+      'En potens upphöjs, så exponenterna multipliceras: $4 \\cdot 3 = 12$.',
+    ],
+  },
+  {
+    question: 'Varför gäller $a^x \\cdot a^y = a^{x + y}$?',
+    choices: [
+      '$x$ faktorer och $y$ faktorer är $x + y$ faktorer',
+      'Det är en regel man måste lära sig utantill',
+      'Exponenterna multipliceras',
+      'Det gäller bara när $a = 2$',
+    ],
+    correct: 0,
+    why: [
+      'Skriver man ut faktorerna ser man att de räknas ihop.',
+      'Lagen kan motiveras genom att man skriver ut faktorerna.',
+      'Exponenterna multipliceras när en potens upphöjs.',
+      'Lagen gäller för alla baser.',
+    ],
+  },
+  {
+    question: 'Vilket uttryck går **inte** att skriva som en enda potens med basen 2?',
+    choices: [
+      '$2^3 \\cdot 2^4$',
+      '$\\dfrac{2^9}{2^2}$',
+      '$2^3 + 2^4$',
+      '$\\left(2^3\\right)^4$',
+    ],
+    correct: 2,
+    why: [
+      'Det är $2^7$.',
+      'Det är $2^7$.',
+      'Lagarna gäller inte addition: $8 + 16 = 24$ är ingen potens av 2.',
+      'Det är $2^{12}$.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

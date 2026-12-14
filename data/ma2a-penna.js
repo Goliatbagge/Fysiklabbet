@@ -263,6 +263,24 @@
     vard: { L: '48', h: '24', q: '12', A: '288', kort: 'vägg' }
   };
   /* ===== slut ma2a-3.3 ===== */
+  /* ===== ma2a-3.4 ===== */
+  /* Exempel 2: vinsten och priset med GeoGebra. */
+  var GGBVINST = {
+    standard: { V: '-2x^2+180x-2 550', p: '45', M: '1 500', x1: '17,6', x2: '72,4', k1: '18', k2: '72', per: 'per dag' },
+    barn: { V: '-x^2+300x-16 500', p: '150', M: '6 000', x1: '72,5', x2: '227,5', k1: '73', k2: '227', per: 'per dag' },
+    bygg: { V: '-3x^2+2 400x-390 000', p: '400', M: '90 000', x1: '226,8', x2: '573,2', k1: '227', k2: '573', per: 'per månad' },
+    el: { V: '-x^2+1 200x-260 000', p: '600', M: '100 000', x1: '283,8', x2: '916,2', k1: '284', k2: '916', per: 'per månad' },
+    fordon: { V: '-2x^2+1 600x-270 000', p: '400', M: '50 000', x1: '241,9', x2: '558,1', k1: '242', k2: '558', per: 'per vecka' },
+    frisor: { V: '-x^2+700x-77 500', p: '350', M: '45 000', x1: '137,9', x2: '562,1', k1: '138', k2: '562', per: 'per månad' },
+    handel: { V: '-4x^2+1 200x-60 000', p: '150', M: '30 000', x1: '63,4', x2: '236,6', k1: '63', k2: '237', per: 'per månad' },
+    hotell: { V: '-x^2+2 400x-1 020 000', p: '1 200', M: '420 000', x1: '551,9', x2: '1 848,1', k1: '552', k2: '1 848', per: 'per månad' },
+    industri: { V: '-50x^2+4 000x-50 000', p: '40', M: '30 000', x1: '15,5', x2: '64,5', k1: '16', k2: '64', per: 'per vecka' },
+    natur: { V: '-2x^2+1 200x-120 000', p: '300', M: '60 000', x1: '126,8', x2: '473,2', k1: '127', k2: '473', per: 'per månad' },
+    restaurang: { V: '-10x^2+2 200x-101 000', p: '110', M: '20 000', x1: '65,3', x2: '154,7', k1: '65', k2: '155', per: 'per vecka' },
+    vvs: { V: '-x^2+1 800x-610 000', p: '900', M: '200 000', x1: '452,8', x2: '1 347,2', k1: '453', k2: '1 347', per: 'per månad' },
+    vard: { V: '-2x^2+2 000x-400 000', p: '500', M: '100 000', x1: '276,4', x2: '723,6', k1: '276', k2: '724', per: 'per månad' }
+  };
+  /* ===== slut ma2a-3.4 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -2603,6 +2621,202 @@
     y += 2.8 * F;
     svar(T, 'Svar: 6 m', padL, y);
     return { acts: acts, contentW: 640, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-3.4: digitala verktyg ================= */
+
+  /* ----- ma2a-3.4 Exempel 1: andragradsekvation med Nollställen. */
+  window.HANDSKRIFT.registrera('ma2a-ggbnollst', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Lösningarna till ekvationen']], [['är funktionens nollställen.']]], 0);
+    k2rubrik(T, F, 'Skriver in vänsterledet i GeoGebra', padL, y);
+    T.str('f(x)=2x^2-5x-4', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Nollställen(f) ger', padL, y);
+    T.str('x≈-0,64 och x≈3,14', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Verktyget avrundar, så']], [['jag skriver ≈.']]]);
+    y += 4.4 * F;
+    svar(T, 'Svar: x_1≈-0,64 och x_2≈3,14', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.4 Exempel 2: vinsten och priset (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-ggbvinst', function (cfg, F) {
+    var d = variant(GGBVINST, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Grafen vänder nedåt, så den']], [['har en högsta punkt.']]], 0);
+    k2rubrik(T, F, 'a) Skriver in funktionen i GeoGebra', padL, y);
+    T.str('V(x)=' + d.V, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Extrempunkt(V) ger punkten', padL, y);
+    T.str('(' + d.p + ', ' + d.M + ')', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Priset ' + d.p + ' kr ger störst vinst,', d.M + ' kr ' + d.per], padL, y, F);
+    tanke(y, [[['Vinst betyder att V(x)>0,']], [['alltså mellan nollställena.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Nollställen(V) ger', padL, y);
+    T.str('x_1≈' + d.x1 + ' och x_2≈' + d.x2, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Priser mellan cirka ' + d.k1 + ' kr', 'och ' + d.k2 + ' kr ger vinst'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-3.4 Exempel 3: en kastad boll med tre kommandon. */
+  window.HANDSKRIFT.registrera('ma2a-ggbboll', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['GeoGebra använder x i']], [['stället för t.']]], 0);
+    k2rubrik(T, F, 'Skriver in funktionen i GeoGebra', padL, y);
+    T.str('h(x)=-4,9x^2+12x+1,5', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'a) Högsta punkten: Extrempunkt(h) ger', padL, y);
+    T.str('x≈1,22 och h(x)≈8,85', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 8,8 m', padL, y);
+    tanke(y, [[['Höjden 6 m: jag skriver in']], [['g(x)=6 och söker skärningen.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Skriver in g(x)=6. Skärning(h, g) ger', padL, y);
+    T.str('x≈0,46 och x≈1,99', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Efter 0,5 s och efter 2,0 s', padL, y);
+    tanke(y, [[['I marken är höjden 0.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Höjden är noll: Nollställen(h) ger', padL, y);
+    T.str('x≈-0,12 och x≈2,57', padL, y);
+    T.stepEnd();
+    tanke(y, [[['En negativ tid är före']], [['kastet, så den stryks.']]]);
+    y += 4.4 * F;
+    svar(T, 'Svar: Efter 2,6 s', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-4.1: potenslagarna ================= */
+
+  /* Rad som börjar med en deluppgiftsbokstav: regelnoten över uttrycket. */
+  function k4regelRad(T, F, regel, bokstav, rad, x, y) {
+    var x0 = T.str(bokstav, x, y);
+    var n = regelNot(T, F, regel, x0, y - 1.45 * F);
+    T.str(rad, x0, y);
+    regelGom(T, n);
+    T.stepEnd();
+  }
+
+  /* ----- ma2a-4.1 Exempel 1: en lag per deluppgift. */
+  window.HANDSKRIFT.registrera('ma2a-potlagar', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx, x0, n;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Samma bas: jag räknar']], [['med exponenterna.']]], 0);
+    k4regelRad(T, F, 'a^x·a^y=a^(^x^+^y^)', 'a) ', 'x^3·x^5=x^(^3^+^5^)=x^8', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: x^8', padL, y);
+    y += 5.0 * F;
+    x0 = T.str('b) ', padL, y);
+    n = regelNot(T, F, 'a^x/a^y=a^(^x^-^y^)', x0, y - 2.1 * F);
+    xx = T.fracH('y^9', 'y^4', x0, y);
+    T.str('=y^(^9^-^4^)=y^5', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: y^5', padL, y);
+    y += 4.4 * F;
+    k4regelRad(T, F, '(a^x)^y=a^(^x^·^y^)', 'c) ', '(a^2)^4=a^(^2^·^4^)=a^8', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: a^8', padL, y);
+    tanke(y, [[['Också talet 2 ska upphöjas.']]]);
+    y += 4.4 * F;
+    k4regelRad(T, F, '(a·b)^x=a^x·b^x', 'd) ', '(2x)^3=2^3·x^3=8x^3', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: 8x^3', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.1 Exempel 2: flera lagar, en per rad. */
+  window.HANDSKRIFT.registrera('ma2a-potforenkla', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx, n;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag använder en lag i taget.']]], 0);
+    xx = T.fracH('(3x^2)^3·x', '9x^4', padL, y);
+    xx = T.str('=', xx, y);
+    T.stepEnd();
+    n = regelNot(T, F, '(a·b)^x=a^x·b^x', xx, y - 2.1 * F);
+    T.fracH('3^3·(x^2)^3·x', '9x^4', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    tanke(y + 0.6 * F, [[['3^3=27, och i (x^2)^3']], [['multipliceras exponenterna.']]]);
+    y += 5.4 * F;
+    xx = T.str('=', padL, y);
+    n = regelNot(T, F, '(a^x)^y=a^(^x^·^y^)', xx, y - 2.1 * F);
+    T.fracH('27x^6·x', '9x^4', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    tanke(y + 0.6 * F, [[['x är x^1, så exponenterna']], [['blir 6+1=7.']]]);
+    y += 5.4 * F;
+    xx = T.str('=', padL, y);
+    n = regelNot(T, F, 'a^x·a^y=a^(^x^+^y^)', xx, y - 2.1 * F);
+    T.fracH('27x^7', '9x^4', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    tanke(y + 0.6 * F, [[['Talen delas för sig: 27/9=3.']]]);
+    y += 5.0 * F;
+    xx = T.str('=', padL, y);
+    n = regelNot(T, F, 'a^x/a^y=a^(^x^-^y^)', xx, y - 1.45 * F);
+    T.str('3x^(^7^-^4^)=3x^3', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 3x^3', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-4.1 Exempel 3: räkna utan räknare, och en exponent.
+   * Båda redovisningslägena. */
+  window.HANDSKRIFT.registrera('ma2a-potrakna', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx, x0, n;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x+4=10') + 1.8 * F;
+    tanke(20, [[['Samma bas: exponenterna']], [['subtraheras.']]], 0);
+    x0 = T.str('a) ', padL, y);
+    n = regelNot(T, F, 'a^x/a^y=a^(^x^-^y^)', x0, y - 2.1 * F);
+    xx = T.fracH('2^1^0', '2^7', x0, y);
+    T.str('=2^(^1^0^-^7^)=2^3=8', xx, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.0 * F;
+    svar(T, 'Svar: 8', padL, y);
+    tanke(y, [[['Lika exponenter: jag använder']], [['lagen baklänges.']]]);
+    y += 4.6 * F;
+    k4regelRad(T, F, 'a^x·b^x=(a·b)^x', 'b) ', '5^3·2^3=(5·2)^3=10^3=1 000', padL, y);
+    y += 2.8 * F;
+    svar(T, 'Svar: 1 000', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Skriver vänsterledet som en potens', padL, y);
+    T.str('3^x·3^4=3^1^0', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    n = regelNot(T, F, 'a^x·a^y=a^(^x^+^y^)', padL, y - 1.45 * F);
+    T.str('3^(^x^+^4^)=3^1^0', padL, y);
+    regelGom(T, n);
+    T.stepEnd();
+    y += 3.4 * F;
+    k2rubrik(T, F, 'Samma bas, så exponenterna är lika', padL, y);
+    T.str('x+4=10', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-4', xw, 'x+4=10');
+    T.str('x=6', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=6', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
   });
 
 })();

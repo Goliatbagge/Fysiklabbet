@@ -23614,6 +23614,11 @@
             var fyll = new THREE.DirectionalLight(0xffe2c8, 0.3);
             fyll.position.set(40, -30, 20);
             sc.add(fyll);
+            // Strömpilarna ligger i lager 1 och ritas i ett eget pass efter resten,
+            // med nollställt djup: annars sjunker spetsarna in i ledaren, som är
+            // tjockare än pilens spets. Ljuset måste lysa i båda lagren.
+            sc.children.forEach(function (o) { if (o.isLight) o.layers.enable(1); });
+            renderer.autoClear = false;
 
             var rot = new THREE.Group();
             sc.add(rot);
@@ -23784,10 +23789,12 @@
                     sp.scale.set(st, st, 1);
                     sp.visible = false;
                     sp.renderOrder = strom ? 20 : 5;
+                    if (strom) sp.layers.set(1);
                     kon.add(sp);
                     return sp;
                 }
-                spetsar.push({ kon: kon, bas: mat.transparent ? mat.opacity : 1,
+                if (strom) kon.layers.set(1);
+                spetsar.push({ kon: kon, strom: !!strom, bas: mat.transparent ? mat.opacity : 1,
                                prick: sym(strom ? TEX_PRICK_I : TEX_PRICK),
                                kryss: sym(strom ? TEX_KRYSS_I : TEX_KRYSS) });
                 return kon;
@@ -23801,9 +23808,12 @@
                 kon.quaternion.setFromUnitVectors(UPP, ledarRiktning(tt));
                 stromGrupp.add(kon);
             });
-            var qTmp = new THREE.Quaternion(), dTmp = new THREE.Vector3();
+            var qTmp = new THREE.Quaternion(), dTmp = new THREE.Vector3(), pTmp = new THREE.Vector3();
             function uppdateraSpetsar() {
                 rot.updateMatrixWorld(true);
+                // Hur mycket slingan ses ovanifrån (0 = rakt från kanten).
+                var kant = Math.abs(dTmp.set(0, 1, 0).applyQuaternion(rot.quaternion).z);
+                var synligBak = Math.max(0, Math.min(1, (kant - 0.1) / 0.15));
                 spetsar.forEach(function (s) {
                     s.kon.getWorldQuaternion(qTmp);
                     dTmp.set(0, 1, 0).applyQuaternion(qTmp);
@@ -23811,7 +23821,15 @@
                     var a = Math.abs(dz);
                     var w = Math.max(0, Math.min(1, (a - 0.9) / 0.08));
                     w = w * w * (3 - 2 * w);
-                    s.kon.material.opacity = s.bas * (1 - w);
+                    // En strömpil på slingans bortre sida skyms av ledaren när slingan
+                    // ses från kanten. Den ritas ovanpå allt och tonas därför bort där.
+                    var f = 1;
+                    if (s.strom) {
+                        s.kon.getWorldPosition(pTmp);
+                        var bak = Math.max(0, Math.min(1, (-pTmp.z / R - 0.3) / 0.3));
+                        f = 1 - bak * (1 - synligBak);
+                    }
+                    s.kon.material.opacity = s.bas * (1 - w) * f;
                     s.kon.material.depthWrite = w < 0.01;
                     // kon.visible får inte sättas till false: symbolerna är dess barn
                     s.kon.material.colorWrite = w < 0.99;
@@ -23956,7 +23974,13 @@
                     } else fler = true;
                 }
                 tillampa();
+                renderer.clear();
+                cam.layers.set(0);
                 renderer.render(sc, cam);
+                renderer.clearDepth();
+                cam.layers.set(1);
+                renderer.render(sc, cam);
+                cam.layers.set(0);
                 if (fler && synlig) requestAnimationFrame(steg);
                 else { igang = false; senast = 0; }
             }

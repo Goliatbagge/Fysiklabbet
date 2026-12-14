@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.5 Strömförande ledare i magnetfält** (pushat
+  2026-12-14). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (xPJ1JlNp5FQ):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.5&block=genomgang-film`
+  Kraften F = B · I · l och varifrån den kommer, högerhandsregeln för
+  ledaren, hur ledarens fält och magnetens fält läggs ihop, och kraften
+  mellan två parallella ledare. Kan nämnas som en kort rad under "Nytt på
+  Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.4 Laddade partiklar i magnetfält** (pushat
   2026-12-13). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (RmkvutEgmQo):

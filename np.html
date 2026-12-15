@@ -467,14 +467,15 @@
            (38 % av höjden). Ryms det ändå inte (lång frågestam) släpper
            UppgiftView nålen med .np-fraga-los: kortet rullar då med sidan
            som ett vanligt kort. Se "Fastnålade uppgiftsrutor" i CLAUDE.md
-           och node .claude/verify-uppgiftsruta.js. */
+           och node .claude/verify-uppgiftsruta.js. Släppt nål = relative, inte static:
+           knappen Dölj ligger absolut i kortets hörn. */
         .np-fraga-fast {
             position: sticky;
             top: 0;
             z-index: 40;
             box-shadow: 0 12px 20px -14px rgba(15, 22, 32, 0.35);
         }
-        .np-fraga-fast.np-fraga-los { position: static; box-shadow: none; }
+        .np-fraga-fast.np-fraga-los { position: relative; top: auto; box-shadow: none; }
         /* Rutnät, inte float: en float lägger sig bara bredvid text som
            KOMMER EFTER den i DOM:en, och figuren renderas efter frågan.
            Figurkolumnen får högst 42 % av bredden; svg:n krymps i höjd
@@ -993,7 +994,7 @@
         .np-pres .np-pres-fraga-fast .np-fraga {
             box-shadow: 0 14px 24px -14px rgba(15, 22, 32, 0.4);
         }
-        .np-pres .pres-item.np-pres-fraga-fast.np-fraga-los { position: static; }
+        .np-pres .pres-item.np-pres-fraga-fast.np-fraga-los { position: relative; top: auto; }
         .np-pres .np-pres-fraga-fast.np-fraga-los .np-fraga { box-shadow: none; }
         /* (rutnätet text | figur delas med .np-fraga-fast, se ovan) */
         .np-pres .np-pres-fraga-fast .np-figur svg { max-height: 22vh; width: auto; height: auto; }
@@ -1072,6 +1073,9 @@
          (se filhuvudet i data/np/ma1a-vt2022.js). -->
     <script>document.write('<scr' + 'ipt src="data/np/ma1a-vt2022-figurer.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/np/ma1a-vt2022.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <!-- Ma 2a VT 2022 är på samma sätt härlett ur Ma 2c och Ma 2b VT 2022. -->
+    <script>document.write('<scr' + 'ipt src="data/np/ma2a-vt2022-figurer.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/np/ma2a-vt2022.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <!-- Pennlösningarna: motorn + en scenfil per prov. Scenfilerna
          registrerar sina layouter med HANDSKRIFT.registrera() och måste
          därför laddas EFTER handskrift.js. Saknar en uppgift scen visas
@@ -1092,6 +1096,7 @@
     <script>document.write('<scr' + 'ipt src="data/np/ma2b-vt2022-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/np/ma3b-vt2022-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/np/ma1a-vt2022-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="data/np/ma2a-vt2022-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="kanonisk.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>

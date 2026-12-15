@@ -40,6 +40,16 @@ window.NP_INDEX = [
         meta: '28 uppgifter · Delprov B, C och D · Lösningar steg för steg',
     },
     {
+        id: 'ma2a-vt2022',
+        kurs: 'Matematik nivå 2a',
+        namn: 'Nationellt prov, våren 2022',
+        meta: '28 uppgifter · Delprov B, C och D · Lösningar steg för steg',
+        // Dold tills kursen Matematik nivå 2a lanseras (etapp 17 i
+        // .claude/ma2a/PLAN.md). Raden för vt22 i data/np/frislappta.js har
+        // redan losning-länken; np.html länkar den först när dold tas bort.
+        dold: true,
+    },
+    {
         id: 'ma2b-vt2022',
         kurs: 'Matematik nivå 2b',
         namn: 'Nationellt prov, våren 2022',

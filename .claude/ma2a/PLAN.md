@@ -245,6 +245,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 13 | Klar | 2026-12-14 | 5.3 standardavvikelse med GeoGebra och kalkylprogram (vem är jämnast? i 13 programvarianter, stickprov med s), 5.4 normalfördelning (procentsatserna i 13 programvarianter, sannolikhetskalkylatorn, två kurvor jämförs, Galtonbrädan) |
 | 14 | Klar | 2026-12-15 | 5.5 Granska statistik kritiskt, 5.S Sammanfattning och 6.1 Pythagoras sats. 42 övningar, 8 exit tickets, 6 pennscener. Programvarianter i 5.5 exempel 2 (missvisande procent) och 6.1 exempel 2 (är hörnet rätt?). |
 | 15 | Klar | 2026-12-15 | 6.2 Avstånd i koordinatsystem, 6.3 Geometri som leder till ekvationer, 6.4 Matematikens historia och 6.S. 63 övningar, 12 exit tickets, 9 pennscener. Programvarianter i 6.2 exempel 2 (avstånd på en ritning) och 6.3 exempel 2 (cylinderns diameter). |
+| 16 | Klar | 2026-12-15 | NP Ma 2a VT 2022 i `data/np/ma2a-vt2022.js`: 28 uppgifter (55 p), 15 lånade ur Ma 2c och 2b VT 2022 med sina pennscener (KARTA), 13 egna (1, 3, 6, 9, 10, 11, 16, 18, 19, 22, 23, 26, 27) med egna textlösningar, pennscener i `ma2a-vt2022-penna.js` och figurer ur `.claude/np-figs/gen-ma2a-vt2022.js`. Uppgift 19 och 23 finns i 2b och 2c men löses där med logaritmer; här med skärningspunkt i GeoGebra. Länken i `frislappta.js` är inlagd. **Provet är dolt** (`dold: true` i `data/np/index.js`): ta bort raden i etapp 17. |
 
 ## 7. Så blev tekniken (etapp 1)
 

@@ -263,7 +263,7 @@
         {
             amne: 'matematik', kurs: 'Matematik nivå 2a', kort: 'Matematik 2a', kod: 'ma2a',
             kalla: UMU, format: 'pdf', filmall: EGEN + 'ma2a-{t}.pdf',
-            prov: umuTerminer('ht12'),
+            prov: losning(umuTerminer('ht12'), { vt22: 'ma2a-vt2022' }),
         },
         {
             amne: 'matematik', kurs: 'Matematik nivå 2b', kort: 'Matematik 2b', kod: 'ma2b',

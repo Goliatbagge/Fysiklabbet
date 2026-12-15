@@ -10,7 +10,8 @@
  *   2. Gruppindelning         — antal grupper, slumpning (Fisher–Yates) och
  *                               villkoren tillsammans/isär (union–find).
  *   3. Vänsterpanelen         — klasslista, närvaro, tillfälliga elever.
- *   4. Högerpanelen           — gruppstorlek, villkor, slumpknappen.
+ *   4. Högerpanelen           — gruppstorlek, villkor, slumpknappen. Villkoren
+ *                               är dolda för klassen (se villkorOppna).
  *   5. Arket med grupperna    — kort, slumpanimation, flytta/byta elever
  *                               (dra med mus, tryck två gånger på pekskärm).
  *   6. Filer och export       — spara/öppna .json, textfil, kopiera, skriv ut.
@@ -157,19 +158,29 @@
       varn.push(`${c.map(e => e.namn).join(', ')} ska arbeta tillsammans men ryms inte i en grupp med ${maxStorlek} elever. De hamnar ändå i samma grupp, som blir större.`);
     }
 
-    const grupper = Array.from({ length: k }, () => []);
-    let kunde = true;
-    for (const c of lista) {
-      const undvik = new Set();
-      c.forEach(e => (isar.get(e.id) || []).forEach(x => undvik.add(x)));
-      let giltiga = grupper.map((g, i) => i).filter(i => !grupper[i].some(e => undvik.has(e.id)));
-      if (!giltiga.length) { kunde = false; giltiga = grupper.map((g, i) => i); }
-      // Fyll i första hand grupper som har plats kvar för hela klustret.
-      const ryms = giltiga.filter(i => grupper[i].length + c.length <= mal[i]);
-      const kand = ryms.length ? ryms : giltiga;
-      const minst = Math.min(...kand.map(i => grupper[i].length));
-      const basta = kand.filter(i => grupper[i].length === minst);
-      grupper[basta[Math.floor(Math.random() * basta.length)]].push(...c);
+    // Varje försök lägger ut klustren ett i taget och kan måla in sig i ett hörn
+    // fast villkoren går att uppfylla. Försök därför om med ny ordning, och
+    // behåll det bästa: först villkoren, sedan jämna gruppstorlekar.
+    let grupper = null, kunde = false;
+    for (let n = 0; n < 300; n++) {
+      const ordning = n ? blanda(lista).sort((x, y) => y.length - x.length) : lista;
+      const forsok = Array.from({ length: k }, () => []);
+      let gick = true;
+      for (const c of ordning) {
+        const undvik = new Set();
+        c.forEach(e => (isar.get(e.id) || []).forEach(x => undvik.add(x)));
+        let giltiga = forsok.map((g, i) => i).filter(i => !forsok[i].some(e => undvik.has(e.id)));
+        if (!giltiga.length) { gick = false; giltiga = forsok.map((g, i) => i); }
+        // Fyll i första hand grupper som har plats kvar för hela klustret.
+        const ryms = giltiga.filter(i => forsok[i].length + c.length <= mal[i]);
+        const kand = ryms.length ? ryms : giltiga;
+        const minst = Math.min(...kand.map(i => forsok[i].length));
+        const basta = kand.filter(i => forsok[i].length === minst);
+        forsok[basta[Math.floor(Math.random() * basta.length)]].push(...c);
+      }
+      const jamnt = forsok.map(g => g.length).sort((x, y) => y - x).every((x, i) => x === mal[i]);
+      if (!grupper || (gick && !kunde)) { grupper = forsok; kunde = gick; }
+      if (gick && jamnt) { grupper = forsok; break; }
     }
     if (!kunde) varn.push('Alla villkor om att hållas isär gick inte att uppfylla med så här få grupper.');
     return { grupper: blanda(grupper.filter(g => g.length).map(blanda)), varn };
@@ -366,6 +377,12 @@
 
   const H = document.getElementById('hoger');
   let villkorForm = false;
+  // Villkoren är hopfällda tills läraren öppnar dem, och fälls ihop igen när
+  // grupperna slumpas eller visas i fullskärm: eleverna ser ofta skärmen. Den
+  // hopfällda rutan ser likadan ut vare sig det finns villkor eller inte.
+  // Även varningarna från slumpningen (de kan nämna elever) visas bara här.
+  let villkorOppna = false;
+  function doljVillkor() { villkorOppna = false; villkorForm = false; }
   function ritaHoger() {
     H.innerHTML = '';
     const i = S.inst, n = narvarande().length;
@@ -396,7 +413,25 @@
     const vs = h('div', { class: 'sec' });
     const alla = l ? (l.villkor || []).map(v => Object.assign({ alltid: true }, v)).concat(S.tillfVillkor) : [];
     vs.append(h('div', { class: 'sec-h' }, h('h2', { text: 'Villkor' }),
-      l && !villkorForm ? h('button', { class: 'lank', type: 'button', text: 'Lägg till', disabled: l.elever.length + tillf().length < 2, onclick: () => { villkorForm = true; ritaHoger(); } }) : null));
+      h('button', { class: 'lank', type: 'button', id: 'villkorVisa', 'aria-expanded': String(villkorOppna),
+        text: villkorOppna ? 'Dölj' : S.varningar.length ? 'Visa meddelande' : 'Visa',
+        onclick: () => { if (villkorOppna) doljVillkor(); else villkorOppna = true; ritaHoger(); document.getElementById('villkorVisa').focus(); } })));
+    if (!villkorOppna) {
+      vs.append(h('p', { class: 'hint', style: 'margin:0', text: 'Dolt för klassen. Öppna för att se eller ändra.' }));
+    } else {
+      if (S.varningar.length) vs.append(h('div', { class: 'varning', role: 'note' }, S.varningar.map(v => h('p', { text: v }))));
+      ritaVillkor(vs, l, alla);
+    }
+    H.append(vs);
+
+    // Slumpa
+    const sl = h('div', { class: 'sec' });
+    sl.append(h('button', { class: 'primary slumpa', type: 'button', id: 'slumpaKnapp', disabled: n < 2, html: IK.slump + '<span>' + (S.grupper ? 'Slumpa om' : 'Slumpa grupper') + '</span>', onclick: slumpa }));
+    if (n < 2) sl.append(h('p', { class: 'hint', style: 'text-align:center', text: l ? 'Minst två elever behöver vara här.' : 'Skapa en klasslista först.' }));
+    H.append(sl);
+  }
+
+  function ritaVillkor(vs, l, alla) {
     if (alla.length) {
       vs.append(h('ul', { class: 'villkor' }, alla.map(v => h('li', null,
         h('span', { class: 'ik ' + v.typ, html: v.typ === 'ihop' ? IK.ihop : IK.isar }),
@@ -407,13 +442,7 @@
       vs.append(h('p', { class: 'hint', style: 'margin:0', text: 'Ska två elever arbeta tillsammans eller hållas isär? Lägg till ett villkor, så tas hänsyn till det när grupperna slumpas.' }));
     }
     if (villkorForm && l) vs.append(byggVillkorForm(l));
-    H.append(vs);
-
-    // Slumpa
-    const sl = h('div', { class: 'sec' });
-    sl.append(h('button', { class: 'primary slumpa', type: 'button', id: 'slumpaKnapp', disabled: n < 2, html: IK.slump + '<span>' + (S.grupper ? 'Slumpa om' : 'Slumpa grupper') + '</span>', onclick: slumpa }));
-    if (n < 2) sl.append(h('p', { class: 'hint', style: 'text-align:center', text: l ? 'Minst två elever behöver vara här.' : 'Skapa en klasslista först.' }));
-    H.append(sl);
+    if (l && !villkorForm) vs.append(h('button', { class: 'lank villkor-ny', type: 'button', text: 'Lägg till ett villkor', disabled: l.elever.length + tillf().length < 2, onclick: () => { villkorForm = true; ritaHoger(); } }));
   }
 
   function forhandsText(n) {
@@ -488,6 +517,7 @@
     S.grupper = res.grupper.map(g => ({ id: nyttId('g'), elever: g }));
     S.varningar = res.varn;
     vald = null;
+    doljVillkor();
     spara();
     ritaHoger();
     if (window.innerWidth <= 980) A.scrollIntoView({ behavior: minskadRorelse ? 'auto' : 'smooth', block: 'start' });
@@ -534,7 +564,6 @@
            h('button', { class: 'ghost', type: 'button', title: 'Tillbaka till vanlig vy', html: IK.skarmUt + '<span>Avsluta</span>', onclick: storskarm })]
         : [h('button', { class: 'ghost', type: 'button', title: 'Visa grupperna på hela skärmen', html: IK.skarm + '<span>Fullskärm</span>', onclick: storskarm }),
            h('button', { class: 'ghost', type: 'button', title: 'Ta bort grupperna', text: 'Rensa', onclick: () => { S.grupper = null; S.varningar = []; spara(); ritaArk(); ritaHoger(); } })])));
-    if (S.varningar.length && !snurrGrupper) A.append(h('div', { class: 'varning', role: 'note' }, S.varningar.map(v => h('p', { text: v }))));
 
     const nat = h('div', { class: 'grupper' + (snurrGrupper ? ' snurr' : '') });
     const lista_ = snurrGrupper || S.grupper.map(g => g.elever);
@@ -572,7 +601,7 @@
       G[mal.g].elever.push(x);
       if (!G[fran.g].elever.length) G.splice(fran.g, 1);
     }
-    S.varningar = [];
+    if (S.varningar.length) { S.varningar = []; ritaHoger(); }
     spara();
     return true;
   }
@@ -733,6 +762,7 @@
   function storskarm() {
     const el = A;
     if (iStorskarm()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+    doljVillkor(); ritaHoger();
     const f = el.requestFullscreen || el.webkitRequestFullscreen;
     if (f) f.call(el);
   }

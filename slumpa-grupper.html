@@ -112,7 +112,7 @@
      "name": "Kan jag bestämma att två elever inte ska hamna i samma grupp?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Ja. Lägg till ett villkor och välj Hålls isär, eller Tillsammans om de ska arbeta ihop. Villkoret kan gälla alltid eller bara nästa slumpning. Villkor som ska gälla alltid sparas med klasslistan."
+      "text": "Ja. Lägg till ett villkor och välj Hålls isär, eller Tillsammans om de ska arbeta ihop. Villkoret kan gälla alltid eller bara nästa slumpning. Villkor som ska gälla alltid sparas med klasslistan. Eleverna ser inte villkoren när du slumpar: de är dolda tills du trycker på Visa."
      }
     },
     {
@@ -262,6 +262,7 @@ select:focus, .inp:focus, textarea:focus { border-color: var(--blue); box-shadow
 .villkor .txt small { display: block; color: var(--muted); font-size: 12px; }
 .villkor .x { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 2px; display: grid; place-items: center; }
 .villkor .x:hover { color: var(--accent); }
+.villkor-ny { margin-top: 10px; }
 .vform { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 9px; }
 .vform select { width: 100%; }
 .vform .seg { background: var(--bg2); }
@@ -587,7 +588,7 @@ dialog::backdrop { background: rgba(15, 22, 32, .38); backdrop-filter: blur(2px)
       <li><b>Skapa en klasslista.</b> Klistra in namnen, ett per rad, till exempel direkt ur ett kalkylark. Listan sparas i din webbläsare till nästa gång.</li>
       <li><b>Bocka av den som inte är här.</b> Ska någon vara med bara i dag lägger du till namnet under listan.</li>
       <li><b>Välj gruppstorlek</b>, antingen som antal elever per grupp eller som antal grupper. Går det inte jämnt ut väljer du om du hellre vill ha några större eller några mindre grupper.</li>
-      <li><b>Lägg till villkor</b> om två elever ska arbeta tillsammans eller hållas isär.</li>
+      <li><b>Lägg till villkor</b> om två elever ska arbeta tillsammans eller hållas isär. Tryck på Visa bredvid rubriken Villkor. Villkoren döljs igen när grupperna slumpas, så att klassen inte ser dem.</li>
       <li><b>Tryck på Slumpa grupper.</b> Vill du ändra något drar du ett namn till en annan grupp, eller släpper det på ett namn så byter de två plats. På en pekskärm trycker du först på ett namn och sedan dit det ska.</li>
       <li><b>Spara grupperna som fil</b>, visa dem på storskärmen eller skriv ut dem.</li>
     </ol>
@@ -600,7 +601,7 @@ dialog::backdrop { background: rgba(15, 22, 32, .38); backdrop-filter: blur(2px)
       <details><summary>Var sparas mina klasslistor?</summary><p>Klasslistorna sparas bara i din egen webbläsare, på den dator du använder. Inga namn skickas till någon server. Vill du använda en lista på en annan dator sparar du den som fil och öppnar filen där.</p></details>
       <details><summary>Hur sparar jag en gruppindelning?</summary><p>Välj Spara grupperna som fil i menyn Spara. Filen innehåller både grupperna och klasslistan, och när du öppnar den igen visas grupperna precis som du lämnade dem. Grupperna kan också sparas som textfil, kopieras som text eller skrivas ut.</p></details>
       <details><summary>Vad händer om eleverna inte går jämnt ut i grupperna?</summary><p>Då väljer du om du hellre vill ha några större eller några mindre grupper. Med 25 elever och fyra per grupp blir det antingen sex grupper, där en har fem elever, eller sju grupper, där tre har tre elever. Grupperna blir aldrig mer än en elev olika stora.</p></details>
-      <details><summary>Kan jag bestämma att två elever inte ska hamna i samma grupp?</summary><p>Ja. Lägg till ett villkor och välj Hålls isär, eller Tillsammans om de ska arbeta ihop. Villkoret kan gälla alltid eller bara nästa slumpning. Villkor som ska gälla alltid sparas med klasslistan.</p></details>
+      <details><summary>Kan jag bestämma att två elever inte ska hamna i samma grupp?</summary><p>Ja. Lägg till ett villkor och välj Hålls isär, eller Tillsammans om de ska arbeta ihop. Villkoret kan gälla alltid eller bara nästa slumpning. Villkor som ska gälla alltid sparas med klasslistan. Eleverna ser inte villkoren när du slumpar: de är dolda tills du trycker på Visa.</p></details>
       <details><summary>Kostar verktyget något?</summary><p>Nej. Verktyget är gratis och kräver inget konto.</p></details>
     </div>
   </div>
@@ -611,7 +612,7 @@ dialog::backdrop { background: rgba(15, 22, 32, .38); backdrop-filter: blur(2px)
 
 <!-- Versionsnumret gör att HTML och skript alltid hör ihop: GitHub Pages låter
      webbläsaren spara filerna i tio minuter. Öka numret när skriptet ändras. -->
-<script src="slumpa-grupper.js?v=202611171200"></script>
+<script src="slumpa-grupper.js?v=202612151200"></script>
 <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
         data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>

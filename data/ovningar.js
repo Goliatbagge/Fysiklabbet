@@ -296907,6 +296907,692 @@ $$ P(X \\leq 168{,}48\\ldots) = 0{,}05 $$
 **Svar:** Cirka 168 cm`,
         },
     ],
+    'ma2a-5.5': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En skola vill veta vad alla elever tycker om maten. Vilket urval är bäst?`,
+            choices: [
+                `50 elever som står i matkön`,
+                `50 slumpvis valda elever från hela skolan`,
+                `50 elever i årskurs 1`,
+                `50 elever som själva anmäler sig`,
+            ],
+            correct: 1,
+            solution: `Stickprovet ska likna hela gruppen. Med ett slumpvis urval har alla elever samma chans att komma med. I matkön saknas till exempel de som inte äter i skolan.
+
+**Svar:** 50 slumpvis valda elever från hela skolan`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Andelen rökare i en grupp minskade från 12 % till 9 %. Med hur många procentenheter minskade andelen?`,
+            answer: { value: 3, unit: 'procentenheter' },
+            solution: `Procentenheter är skillnaden mellan två procenttal:
+
+$$ 12 - 9 = 3 $$
+
+**Svar:** 3 procentenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Antalet olyckor på en väg ökade från 2 till 3. Med hur många procent ökade antalet?`,
+            answer: { value: 50, unit: '%' },
+            solution: `Ökningen är 1. Vi jämför med det gamla värdet, 2:
+
+$$ \\dfrac{1}{2} = 0{,}5 = 50\\ \\% $$
+
+**Svar:** 50 %`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I ett stapeldiagram börjar den lodräta axeln på 80 i stället för 0. Vad händer?`,
+            choices: [
+                `Skillnaderna ser mindre ut än de är`,
+                `Värdena blir fel`,
+                `Ingenting, diagrammet ser likadant ut`,
+                `Skillnaderna ser större ut än de är`,
+            ],
+            correct: 3,
+            solution: `När den nedre delen av staplarna skärs bort blir de små skillnaderna i toppen en stor del av det som syns. Värdena på axeln är fortfarande rätt.
+
+**Svar:** Skillnaderna ser större ut än de är.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `”9 av 10 tandläkare rekommenderar vår tandkräm.” Vilken fråga är viktigast att ställa?`,
+            choices: [
+                `Hur många tandläkare tillfrågades, och hur valdes de?`,
+                `Vad kostar tandkrämen?`,
+                `Hur gamla är tandläkarna?`,
+                `Hur många tandläkare finns det i Sverige?`,
+            ],
+            correct: 0,
+            solution: `Om bara tio tandläkare har tillfrågats, eller om företaget har valt ut dem, säger siffran nästan ingenting.
+
+**Svar:** Hur många tandläkare tillfrågades, och hur valdes de?`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `När fler paraplyer säljs sker det också fler trafikolyckor. Vad är den troliga förklaringen?`,
+            choices: [
+                `Paraplyer orsakar olyckor`,
+                `Olyckor får folk att köpa paraplyer`,
+                `Regn påverkar båda`,
+                `Det är bara en slump`,
+            ],
+            correct: 2,
+            solution: `När det regnar köper fler paraplyer, och vägarna blir hala och sikten sämre. Regnet ligger bakom båda.
+
+**Svar:** Regn påverkar båda.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en reklam står det att 80 % av kunderna är nöjda. 20 kunder hade svarat. Hur många av dem var nöjda?`,
+            answer: { value: 16, unit: 'kunder' },
+            solution: `$$ 0{,}80 \\cdot 20 = 16 $$
+
+**Svar:** 16 kunder`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett stapeldiagram visar värdena 60 och 75, men axeln börjar på 50. Hur många gånger så hög ser den högre stapeln ut som den lägre?`,
+            answer: { value: 2.5, unit: 'gånger' },
+            solution: `Över 50 syns $60 - 50 = 10$ av den ena stapeln och $75 - 50 = 25$ av den andra:
+
+$$ \\dfrac{25}{10} = 2{,}5 $$
+
+I verkligheten är värdet bara $\\dfrac{75}{60} = 1{,}25$ gånger så stort.
+
+**Svar:** 2,5 gånger`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Ett parti gick från 8 % till 10 % i en väljarundersökning. Med hur många procent ökade andelen?`,
+            answer: { value: 25, unit: '%' },
+            solution: `Ökningen är 2 procentenheter. I procent jämför vi med det gamla värdet:
+
+$$ \\dfrac{2}{8} = 0{,}25 = 25\\ \\% $$
+
+**Svar:** 25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `På en arbetsplats med fem anställda är lönerna 28 000, 29 000, 30 000, 31 000 och 82 000 kr. Chefen säger: ”Hos oss är medellönen 40 000 kr.” Vilket stämmer?`,
+            choices: [
+                `Det är falskt, medellönen är 30 000 kr`,
+                `Det är sant, men medianen 30 000 kr beskriver en typisk lön bättre`,
+                `Det är sant, och de flesta tjänar omkring 40 000 kr`,
+                `Det är falskt, medellönen är 82 000 kr`,
+            ],
+            correct: 1,
+            solution: `Summan av lönerna är 200 000 kr, och
+
+$$ \\dfrac{200\\,000}{5} = 40\\,000 $$
+
+Medelvärdet är alltså rätt. Men lönen 82 000 kr drar upp det, och fyra av fem tjänar högst 31 000 kr. Medianen är 30 000 kr.
+
+**Svar:** Det är sant, men medianen 30 000 kr beskriver en typisk lön bättre.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en enkät med 400 utskickade frågeformulär svarade 60 personer. 45 av dem var nöjda. Hur stor andel av dem som fick enkäten vet vi är nöjda?`,
+            answer: { value: 11.25, unit: '%' },
+            solution: `Av alla 400 som fick enkäten är det 45 som har svarat att de är nöjda:
+
+$$ \\dfrac{45}{400} = 0{,}1125 = 11{,}25\\ \\% $$
+
+Företaget kan skriva ”75 % är nöjda”, eftersom $\\dfrac{45}{60} = 0{,}75$, men 340 personer har inte svarat alls.
+
+**Svar:** 11,25 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Två busslinjer har medelrestiden 30 min. Linje A har standardavvikelsen 2 min och linje B 9 min. Vilken linje är bäst för den som måste passa en tid?`,
+            choices: [
+                `Linje B, eftersom den ibland går snabbare`,
+                `De är lika bra, medelvärdet är detsamma`,
+                `Det går inte att avgöra`,
+                `Linje A, eftersom restiden varierar minst`,
+            ],
+            correct: 3,
+            solution: `Medelvärdet är detsamma, men på linje A ligger restiderna tätt samlade kring 30 min. På linje B kan resan ta mycket längre tid.
+
+**Svar:** Linje A, eftersom restiden varierar minst.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En aktie föll från 200 kr till 100 kr under våren och steg till 130 kr under hösten. Företaget visar bara höstens kurva. Vad är missvisande?`,
+            choices: [
+                `Perioden är vald så att nedgången inte syns`,
+                `Kurvan visar fel värden`,
+                `Aktien har inte stigit under hösten`,
+                `Det ska vara ett cirkeldiagram`,
+            ],
+            correct: 0,
+            solution: `Höstens uppgång från 100 kr till 130 kr är sann, men över hela året har aktien fallit från 200 kr till 130 kr.
+
+**Svar:** Perioden är vald så att nedgången inte syns.`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Risken för en biverkning är 1 på 5 000 med en gammal medicin och 2 på 5 000 med en ny. En tidning skriver att risken har fördubblats. Hur många fler får biverkningen om 10 000 personer byter till den nya medicinen?`,
+            answer: { value: 2, unit: 'personer' },
+            solution: `Med den gamla medicinen: 1 på 5 000 är 2 på 10 000. Med den nya: 2 på 5 000 är 4 på 10 000.
+
+$$ 4 - 2 = 2 $$
+
+Fördubblingen är sann, men det handlar om 2 av 10 000 personer.
+
+**Svar:** 2 personer fler`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I ett diagram är värdena 400 och 440. Axeln är avhuggen så att den högre stapeln ser dubbelt så hög ut som den lägre. På vilket värde börjar axeln?`,
+            answer: { value: 360, unit: '' },
+            solution: `Låt axeln börja på $x$. Staplarnas höjder är då $400 - x$ och $440 - x$, och den ena är dubbelt så hög som den andra:
+
+$$ 440 - x = 2(400 - x) $$
+
+$$ 440 - x = 800 - 2x $$
+
+Vi adderar $2x$ i båda led:
+
+$$ 440 + x = 800 $$
+
+Vi subtraherar 440 i båda led:
+
+$$ x = 360 $$
+
+Kontroll: $400 - 360 = 40$ och $440 - 360 = 80$, som är dubbelt så mycket.
+
+**Svar:** 360`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I kommun A ökade antalet inbrott från 10 till 20. I kommun B ökade det från 400 till 480. Vem har rätt? Ali: ”Ökningen är störst i A.” Bea: ”Ökningen är störst i B.”`,
+            choices: [
+                `Bara Ali`,
+                `Bara Bea`,
+                `Båda, beroende på om man menar procent eller antal`,
+                `Ingen av dem`,
+            ],
+            correct: 2,
+            solution: `I A är ökningen 10 inbrott, vilket är $\\dfrac{10}{10} = 100\\ \\%$. I B är ökningen 80 inbrott, vilket är $\\dfrac{80}{400} = 20\\ \\%$. Ali jämför i procent och Bea i antal.
+
+**Svar:** Båda, beroende på om man menar procent eller antal.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Priset på en vara höjdes med 25 % och sänktes sedan med 20 %. Butiken skriver: ”Nu 20 % billigare!” Med hur många procent har priset ändrats jämfört med före höjningen?`,
+            answer: { value: 0, unit: '%' },
+            solution: `Förändringsfaktorerna multipliceras:
+
+$$ 1{,}25 \\cdot 0{,}80 = 1 $$
+
+Den totala förändringsfaktorn är 1, så priset är tillbaka där det började.
+
+**Svar:** 0 %`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En klass hade medelvärdet 12 poäng på ett prov. Läraren räknade inte med de två elever som fick 0 poäng. 18 elever räknades med. Vilket är medelvärdet för alla 20 elever?`,
+            answer: { value: 10.8, unit: 'poäng' },
+            solution: `De 18 eleverna fick tillsammans
+
+$$ 18 \\cdot 12 = 216 $$
+
+De två andra fick 0 poäng, så summan är densamma för 20 elever:
+
+$$ \\dfrac{216}{20} = 10{,}8 $$
+
+**Svar:** 10,8 poäng`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En maskintillverkare skriver att skruvarnas längd i genomsnitt är 40 mm. Längden är normalfördelad med standardavvikelsen 0,5 mm. Skruvar som är kortare än 39 mm går inte att använda. Ungefär hur många av 2 000 skruvar går inte att använda?`,
+            answer: { value: 46, unit: 'skruvar' },
+            solution: `39 mm är två standardavvikelser under medelvärdet, eftersom $40 - 2 \\cdot 0{,}5 = 39$. Under $\\mu - 2\\sigma$ ligger 2,3 %:
+
+$$ 0{,}023 \\cdot 2\\,000 = 46 $$
+
+**Svar:** Cirka 46 skruvar`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `På sjukhus A dör 3 % av patienterna och på sjukhus B 1 %. Sjukhus A tar emot alla svårt skadade i regionen. Vilken slutsats är rimlig?`,
+            choices: [
+                `Vården är tre gånger så dålig på A`,
+                `Siffrorna räcker inte, patienterna är olika svårt sjuka`,
+                `Vården är bättre på B`,
+                `Vården är lika bra på båda`,
+            ],
+            correct: 1,
+            solution: `Skillnaden kan bero på att sjukhus A har svårare fall från början. För en rättvis jämförelse måste man jämföra patienter med liknande skador.
+
+**Svar:** Siffrorna räcker inte, patienterna är olika svårt sjuka.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Ett företag har två avdelningar. På den ena är medellönen 30 000 kr för 40 anställda och på den andra 45 000 kr för 10 anställda. Företaget skriver att medellönen är 37 500 kr. Vilken är den riktiga medellönen?`,
+            answer: { value: 33000, unit: 'kr' },
+            solution: `Företaget har tagit medelvärdet av 30 000 och 45 000 utan att ta hänsyn till att avdelningarna är olika stora. Summan av alla löner är
+
+$$ 40 \\cdot 30\\,000 + 10 \\cdot 45\\,000 = 1\\,200\\,000 + 450\\,000 = 1\\,650\\,000 $$
+
+Den delas på alla 50 anställda:
+
+$$ \\dfrac{1\\,650\\,000}{50} = 33\\,000 $$
+
+**Svar:** 33 000 kr`,
+        },
+    ],
+    'ma2a-6.1': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en rätvinklig triangel är kateterna 3 cm och 4 cm. Hur lång är hypotenusan?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `$$ c^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
+
+$$ c = \\sqrt{25} = 5 $$
+
+**Svar:** 5 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en rätvinklig triangel är kateterna 9 m och 12 m. Hur lång är hypotenusan?`,
+            answer: { value: 15, unit: 'm' },
+            solution: `$$ c^2 = 9^2 + 12^2 = 81 + 144 = 225 $$
+
+$$ c = \\sqrt{225} = 15 $$
+
+**Svar:** 15 m`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I en rätvinklig triangel är hypotenusan 10 cm och den ena kateten 6 cm. Hur lång är den andra kateten?`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `Hypotenusan är känd, så vi söker en katet:
+
+$$ a^2 = 10^2 - 6^2 = 100 - 36 = 64 $$
+
+$$ a = \\sqrt{64} = 8 $$
+
+**Svar:** 8 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken sida är hypotenusan i en rätvinklig triangel?`,
+            choices: [
+                `Den kortaste sidan`,
+                `Sidan längst ner i figuren`,
+                `En av sidorna som bildar den räta vinkeln`,
+                `Sidan mitt emot den räta vinkeln`,
+            ],
+            correct: 3,
+            solution: `Hypotenusan är alltid sidan mitt emot den räta vinkeln, hur triangeln än är vriden. Den är också den längsta sidan.
+
+**Svar:** Sidan mitt emot den räta vinkeln`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken triangel är rätvinklig?`,
+            choices: [
+                `Den med sidorna 6, 8 och 10`,
+                `Den med sidorna 4, 5 och 6`,
+                `Den med sidorna 5, 6 och 8`,
+                `Den med sidorna 2, 3 och 4`,
+            ],
+            correct: 0,
+            solution: `Vi jämför de korta sidornas kvadrater med den längsta sidans:
+
+$$ 6^2 + 8^2 = 36 + 64 = 100 $$
+
+$$ 10^2 = 100 $$
+
+De är lika, så triangeln är rätvinklig. I de andra tre är talen olika.
+
+**Svar:** Den med sidorna 6, 8 och 10`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `På varje sida i en rätvinklig triangel ritas en kvadrat. Kvadraterna på kateterna har arean 16 cm² och 9 cm². Vilken area har kvadraten på hypotenusan?`,
+            answer: { value: 25, unit: 'cm²' },
+            solution: `Kvadraternas areor är $a^2$, $b^2$ och $c^2$. Pythagoras sats säger att de två mindre tillsammans är lika stora som den största:
+
+$$ 16 + 9 = 25 $$
+
+**Svar:** 25 cm²`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `I en rätvinklig triangel är kateterna 4,0 cm och 7,0 cm. Hur lång är hypotenusan? Svara med en decimal.`,
+            answer: { value: 8.1, unit: 'cm' },
+            solution: `$$ c^2 = 4{,}0^2 + 7{,}0^2 = 16 + 49 = 65 $$
+
+$$ c = \\sqrt{65} \\approx 8{,}1 $$
+
+**Svar:** 8,1 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangel har sidorna 5 cm och 12 cm. Hur lång är diagonalen?`,
+            answer: { value: 13, unit: 'cm' },
+            solution: `Diagonalen är hypotenusa i en rätvinklig triangel med kateterna 5 cm och 12 cm:
+
+$$ d^2 = 5^2 + 12^2 = 25 + 144 = 169 $$
+
+$$ d = \\sqrt{169} = 13 $$
+
+**Svar:** 13 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Kateterna i en rätvinklig triangel är 2 cm och 3 cm. Hur lång är hypotenusan exakt?`,
+            choices: [
+                `$\\sqrt{5}$ cm`,
+                `$5$ cm`,
+                `$\\sqrt{13}$ cm`,
+                `$13$ cm`,
+            ],
+            correct: 2,
+            solution: `$$ c^2 = 2^2 + 3^2 = 4 + 9 = 13 $$
+
+$$ c = \\sqrt{13} $$
+
+Roten går inte jämnt upp, så det exakta svaret skrivs med rottecken.
+
+**Svar:** $\\sqrt{13}$ cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Diagonalen i en kvadrat är 10 cm. Hur lång är kvadratens sida? Svara med en decimal.`,
+            answer: { value: 7.1, unit: 'cm' },
+            solution: `Kalla sidan $x$. Diagonalen är hypotenusa, och båda kateterna är $x$:
+
+$$ x^2 + x^2 = 10^2 $$
+
+$$ 2x^2 = 100 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 = 50 $$
+
+$$ x = \\sqrt{50} \\approx 7{,}1 $$
+
+**Svar:** 7,1 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En triangel har sidorna 7 cm, 24 cm och 25 cm. Är den rätvinklig?`,
+            choices: [
+                `Nej, $7 + 24 \\neq 25$`,
+                `Ja, $7^2 + 24^2 = 25^2$`,
+                `Nej, sidorna är olika långa`,
+                `Det går inte att avgöra utan att mäta vinkeln`,
+            ],
+            correct: 1,
+            solution: `$$ 7^2 + 24^2 = 49 + 576 = 625 $$
+
+$$ 25^2 = 625 $$
+
+Talen är lika, så triangeln är rätvinklig.
+
+**Svar:** Ja, $7^2 + 24^2 = 25^2$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `I en liksidig triangel är alla sidor 8 cm. Hur hög är triangeln? Svara med en decimal.`,
+            answer: { value: 6.9, unit: 'cm' },
+            solution: `Höjden delar basen på mitten. Det ger en rätvinklig triangel med hypotenusan 8 cm och den ena kateten 4 cm:
+
+$$ h^2 = 8^2 - 4^2 = 64 - 16 = 48 $$
+
+$$ h = \\sqrt{48} \\approx 6{,}9 $$
+
+**Svar:** 6,9 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En tv-skärm är 96 cm bred och 54 cm hög. Storleken på en tv anges som diagonalen i tum, och 1 tum är 2,54 cm. Hur många tum är tv:n? Avrunda till heltal.`,
+            answer: { value: 43, unit: 'tum' },
+            solution: `Diagonalen är hypotenusa:
+
+$$ d^2 = 96^2 + 54^2 = 9\\,216 + 2\\,916 = 12\\,132 $$
+
+$$ d = \\sqrt{12\\,132}\\ \\mathrm{cm} $$
+
+Vi gör om till tum:
+
+$$ \\dfrac{\\sqrt{12\\,132}}{2{,}54} \\approx 43 $$
+
+**Svar:** 43 tum`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel har sidorna 5 cm, 6 cm och 8 cm. Vad gäller för vinkeln mitt emot sidan 8 cm?`,
+            choices: [
+                `Den är exakt 90°`,
+                `Den är mindre än 90°`,
+                `Det går inte att avgöra`,
+                `Den är större än 90°`,
+            ],
+            correct: 3,
+            solution: `$$ 5^2 + 6^2 = 25 + 36 = 61 $$
+
+$$ 8^2 = 64 $$
+
+Den längsta sidans kvadrat är större än de andras tillsammans. Sidan är alltså längre än i en rätvinklig triangel, och vinkeln mitt emot den är större än 90°.
+
+**Svar:** Den är större än 90°.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `I en rätvinklig triangel är den ena kateten 7 cm längre än den andra. Hypotenusan är 17 cm. Hur lång är den kortaste kateten?`,
+            answer: { value: 8, unit: 'cm' },
+            solution: `Låt den kortaste kateten vara $x$ cm. Den andra är $x + 7$ cm:
+
+$$ x^2 + (x + 7)^2 = 17^2 $$
+
+$$ x^2 + x^2 + 14x + 49 = 289 $$
+
+Vi subtraherar 289 i båda led:
+
+$$ 2x^2 + 14x - 240 = 0 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 + 7x - 120 = 0 $$
+
+*pq*-formeln med $p = 7$ och $q = -120$:
+
+$$ x = -3{,}5 \\pm \\sqrt{3{,}5^2 + 120} $$
+
+$$ x = -3{,}5 \\pm \\sqrt{132{,}25} = -3{,}5 \\pm 11{,}5 $$
+
+$$ x_1 = 8 \\qquad x_2 = -15 $$
+
+En längd kan inte vara negativ, så $x = 8$.
+
+**Svar:** 8 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En likbent triangel har sidorna 13 cm, 13 cm och 10 cm. Bestäm triangelns area.`,
+            answer: { value: 60, unit: 'cm²' },
+            solution: `Höjden mot basen 10 cm delar basen på mitten. Det ger en rätvinklig triangel med hypotenusan 13 cm och kateten 5 cm:
+
+$$ h^2 = 13^2 - 5^2 = 169 - 25 = 144 $$
+
+$$ h = \\sqrt{144} = 12 $$
+
+Arean är
+
+$$ \\dfrac{10 \\cdot 12}{2} = 60 $$
+
+**Svar:** 60 cm²`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `I en rätvinklig triangel är den ena kateten dubbelt så lång som den andra. Den kortaste är $a$. Vilket uttryck ger hypotenusan?`,
+            choices: [
+                `$a\\sqrt{5}$`,
+                `$3a$`,
+                `$5a$`,
+                `$a\\sqrt{3}$`,
+            ],
+            correct: 0,
+            solution: `Kateterna är $a$ och $2a$:
+
+$$ c^2 = a^2 + (2a)^2 = a^2 + 4a^2 = 5a^2 $$
+
+$$ c = \\sqrt{5a^2} = a\\sqrt{5} $$
+
+**Svar:** $a\\sqrt{5}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Sidorna i en rätvinklig triangel är tre heltal i följd: $x$, $x + 1$ och $x + 2$. Hur lång är hypotenusan?`,
+            answer: { value: 5, unit: '' },
+            solution: `Hypotenusan är den längsta sidan, $x + 2$:
+
+$$ x^2 + (x + 1)^2 = (x + 2)^2 $$
+
+$$ x^2 + x^2 + 2x + 1 = x^2 + 4x + 4 $$
+
+Vi samlar allt i vänstra ledet:
+
+$$ x^2 - 2x - 3 = 0 $$
+
+*pq*-formeln med $p = -2$ och $q = -3$:
+
+$$ x = 1 \\pm \\sqrt{1^2 + 3} $$
+
+$$ x = 1 \\pm \\sqrt{4} = 1 \\pm 2 $$
+
+$$ x_1 = 3 \\qquad x_2 = -1 $$
+
+En längd är positiv, så $x = 3$. Hypotenusan är $3 + 2 = 5$.
+
+**Svar:** 5`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rätvinklig triangel har arean 30 cm², och den ena kateten är 5 cm. Hur lång är hypotenusan?`,
+            answer: { value: 13, unit: 'cm' },
+            solution: `Kateterna är bas och höjd. Kalla den andra kateten $b$:
+
+$$ \\dfrac{5 \\cdot b}{2} = 30 $$
+
+Vi multiplicerar båda led med 2:
+
+$$ 5b = 60 $$
+
+Vi dividerar båda led med 5:
+
+$$ b = 12 $$
+
+Pythagoras sats ger hypotenusan:
+
+$$ c^2 = 5^2 + 12^2 = 25 + 144 = 169 $$
+
+$$ c = \\sqrt{169} = 13 $$
+
+**Svar:** 13 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `En rektangel har omkretsen 34 m och diagonalen 13 m. Hur lång är den kortaste sidan?`,
+            answer: { value: 5, unit: 'm' },
+            solution: `De två olika sidorna är tillsammans hälften av omkretsen, 17 m. Är den ena $x$ är den andra $17 - x$. Diagonalen är hypotenusa:
+
+$$ x^2 + (17 - x)^2 = 13^2 $$
+
+$$ x^2 + 289 - 34x + x^2 = 169 $$
+
+Vi subtraherar 169 i båda led:
+
+$$ 2x^2 - 34x + 120 = 0 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 - 17x + 60 = 0 $$
+
+*pq*-formeln med $p = -17$ och $q = 60$:
+
+$$ x = 8{,}5 \\pm \\sqrt{8{,}5^2 - 60} $$
+
+$$ x = 8{,}5 \\pm \\sqrt{12{,}25} = 8{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 12 \\qquad x_2 = 5 $$
+
+Sidorna är 12 m och 5 m.
+
+**Svar:** 5 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En triangel har sidorna $2n$, $n^2 - 1$ och $n^2 + 1$, där $n$ är ett heltal större än 1. För vilka $n$ är triangeln rätvinklig?`,
+            choices: [
+                `Bara för $n = 2$`,
+                `Bara för jämna $n$`,
+                `För alla sådana $n$`,
+                `Inte för något $n$`,
+            ],
+            correct: 2,
+            solution: `Den längsta sidan är $n^2 + 1$. Vi utvecklar de två andra sidornas kvadrater och lägger ihop dem:
+
+$$ (2n)^2 + (n^2 - 1)^2 = 4n^2 + n^4 - 2n^2 + 1 = n^4 + 2n^2 + 1 $$
+
+Den längsta sidans kvadrat är
+
+$$ (n^2 + 1)^2 = n^4 + 2n^2 + 1 $$
+
+Uttrycken är lika för alla $n$. Till exempel ger $n = 2$ sidorna 4, 3 och 5.
+
+**Svar:** För alla sådana $n$`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

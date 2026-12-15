@@ -31335,6 +31335,138 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-5.5': [
+  {
+    question: 'En andel ökar från 20 % till 30 %. Vad stämmer?',
+    choices: [
+      'Den har ökat med 10 %',
+      'Den har ökat med 50 procentenheter',
+      'Den har ökat med 30 %',
+      'Den har ökat med 10 procentenheter',
+    ],
+    correct: 3,
+    why: [
+      'I procent är ökningen 10 av 20, alltså 50 %.',
+      '50 är ökningen i procent, inte i procentenheter.',
+      '30 % är den nya andelen.',
+      '$30 - 20 = 10$ procentenheter, vilket är en ökning med 50 %.',
+    ],
+  },
+  {
+    question: 'Ett stapeldiagram har en axel som börjar på 90. Värdena är 95 och 100. Hur ser staplarna ut?',
+    choices: [
+      'Den ena ser dubbelt så hög ut',
+      'Staplarna ser nästan lika höga ut',
+      'Den ena ser fem gånger så hög ut',
+      'Den ena ser tio gånger så hög ut',
+    ],
+    correct: 0,
+    why: [
+      'Över 90 syns 5 och 10.',
+      'Så hade det varit om axeln börjat på 0.',
+      'Skillnaden är 5, men höjderna är 5 och 10.',
+      'Den högre stapeln har höjden 10, den lägre 5.',
+    ],
+  },
+  {
+    question: 'Varför räcker det inte att veta att två produkter håller lika länge i genomsnitt?',
+    choices: [
+      'Medelvärdet är alltid fel',
+      'Medianen är alltid bättre',
+      'Spridningen kan vara olika',
+      'Medelvärden går inte att jämföra',
+    ],
+    correct: 2,
+    why: [
+      'Medelvärdet kan vara rätt men ofullständigt.',
+      'Medianen säger inte heller något om spridningen.',
+      'En produkt kan vara mycket ojämnare än den andra.',
+      'Det går att jämföra dem, men det räcker inte.',
+    ],
+  },
+  {
+    question: 'En webbplats låter besökarna själva rösta om en fråga. Vad är problemet?',
+    choices: [
+      'Det blir för många svar',
+      'Bara de som vill svarar, så urvalet liknar inte befolkningen',
+      'Svaren går inte att räkna',
+      'Frågan blir för lätt',
+    ],
+    correct: 1,
+    why: [
+      'Många svar hjälper inte om urvalet är skevt.',
+      'De som bryr sig mest röstar oftast.',
+      'Det går bra att räkna svaren.',
+      'Frågans svårighet är inte problemet.',
+    ],
+  },
+],
+'ma2a-6.1': [
+  {
+    question: 'Kateterna i en rätvinklig triangel är 6 cm och 8 cm. Hur lång är hypotenusan?',
+    choices: [
+      '14 cm',
+      '10 cm',
+      '100 cm',
+      '48 cm',
+    ],
+    correct: 1,
+    why: [
+      'Det är summan av sidorna, inte roten ur summan av kvadraterna.',
+      '$6^2 + 8^2 = 100$ och $\\sqrt{100} = 10$.',
+      '100 är $c^2$. Roten ur saknas.',
+      'Det är produkten av sidorna.',
+    ],
+  },
+  {
+    question: 'Hypotenusan är 13 cm och en katet 12 cm. Vilken uträkning ger den andra kateten?',
+    choices: [
+      '$\\sqrt{13^2 + 12^2}$',
+      '$13 - 12$',
+      '$13^2 - 12^2$',
+      '$\\sqrt{13^2 - 12^2}$',
+    ],
+    correct: 3,
+    why: [
+      'Plus gäller när hypotenusan söks.',
+      'Kvadraterna ska jämföras, inte sidorna.',
+      'Det är katetens kvadrat. Roten ur saknas.',
+      'Katetens kvadrat är skillnaden, och sedan dras roten ur.',
+    ],
+  },
+  {
+    question: 'En triangel har sidorna 4, 5 och 7. Vad gäller?',
+    choices: [
+      'Den är inte rätvinklig, $41 \\neq 49$',
+      'Den är rätvinklig, $4 + 5 > 7$',
+      'Den är rätvinklig, $41 < 49$',
+      'Den är inte rätvinklig, $9 \\neq 7$',
+    ],
+    correct: 0,
+    why: [
+      '$4^2 + 5^2 = 41$ och $7^2 = 49$.',
+      'Det villkoret gäller i alla trianglar.',
+      'Kvadraterna måste vara lika.',
+      'Slutsatsen stämmer, men det är kvadraterna som ska jämföras.',
+    ],
+  },
+  {
+    question: 'Kateterna är $x$ och $x + 1$, och hypotenusan är 5. Vilken ekvation stämmer?',
+    choices: [
+      '$x^2 + x^2 + 1 = 25$',
+      '$x + (x + 1) = 5$',
+      '$x^2 + (x + 1)^2 = 25$',
+      '$x^2 + (x + 1)^2 = 5$',
+    ],
+    correct: 2,
+    why: [
+      '$(x + 1)^2$ är $x^2 + 2x + 1$.',
+      'Sidorna ska vara i kvadrat.',
+      'Båda kateterna i kvadrat är lika med $5^2$.',
+      'Hypotenusan ska också vara i kvadrat.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

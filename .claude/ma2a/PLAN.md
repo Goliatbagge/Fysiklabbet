@@ -243,6 +243,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 11 | Klar | 2026-12-14 | 4.5 förändringsfaktor och exponentialfunktioner med interaktiv graf (modell i 13 programvarianter, förändringsfaktor ur två värden), 4.6 exponentialekvationer grafiskt, genom prövning och i GeoGebra (13 programvarianter), 4.7 välja och granska modeller (tabeller, två prognoser, orimlig modell) |
 | 12 | Klar | 2026-12-14 | 4.S kapitelsammanfattning, 5.1 lägesmått och diagram (medelvärde eller median i 13 programvarianter, frekvenstabell), 5.2 spridningsmått, kvartiler, lådagram och percentiler (två lådagram jämförs, variantövning om kvartilavstånd). Kapitel 4 klart |
 | 13 | Klar | 2026-12-14 | 5.3 standardavvikelse med GeoGebra och kalkylprogram (vem är jämnast? i 13 programvarianter, stickprov med s), 5.4 normalfördelning (procentsatserna i 13 programvarianter, sannolikhetskalkylatorn, två kurvor jämförs, Galtonbrädan) |
+| 14 | Klar | 2026-12-15 | 5.5 Granska statistik kritiskt, 5.S Sammanfattning och 6.1 Pythagoras sats. 42 övningar, 8 exit tickets, 6 pennscener. Programvarianter i 5.5 exempel 2 (missvisande procent) och 6.1 exempel 2 (är hörnet rätt?). |
 
 ## 7. Så blev tekniken (etapp 1)
 

@@ -387,6 +387,41 @@
     vard: { v: '100|110|120|130|140', s: '10', enh: 'mmHg', N: '600', c: '95,4', ung: '≈95', cr: '95', cirka: 'Cirka ', sak: 'personer' }
   };
   /* ===== slut ma2a-5.3 ===== */
+  /* ===== ma2a-5.5 ===== */
+  /* ===== ma2a-5.5 och 6.1 ===== */
+  /* 5.5 Exempel 2: rubriken med procent */
+  var PROCENTVARIANT = {
+    standard: { f: '2', e: '4', n: '500', kv: '2', ok: '1', p: '100', a1: '0,004', a2: '0,008', p1: '0,4', p2: '0,8', pd: '0,4' },
+    barn: { f: '4', e: '6', n: '800', kv: '1,5', ok: '0,5', p: '50', a1: '0,005', a2: '0,0075', p1: '0,5', p2: '0,75', pd: '0,25' },
+    bygg: { f: '2', e: '3', n: '400', kv: '1,5', ok: '0,5', p: '50', a1: '0,005', a2: '0,0075', p1: '0,5', p2: '0,75', pd: '0,25' },
+    el: { f: '4', e: '5', n: '1 000', kv: '1,25', ok: '0,25', p: '25', a1: '0,004', a2: '0,005', p1: '0,4', p2: '0,5', pd: '0,1' },
+    fordon: { f: '5', e: '8', n: '500', kv: '1,6', ok: '0,6', p: '60', a1: '0,01', a2: '0,016', p1: '1', p2: '1,6', pd: '0,6' },
+    frisor: { f: '1', e: '2', n: '200', kv: '2', ok: '1', p: '100', a1: '0,005', a2: '0,01', p1: '0,5', p2: '1', pd: '0,5' },
+    handel: { f: '10', e: '15', n: '2 000', kv: '1,5', ok: '0,5', p: '50', a1: '0,005', a2: '0,0075', p1: '0,5', p2: '0,75', pd: '0,25' },
+    hotell: { f: '5', e: '9', n: '1 000', kv: '1,8', ok: '0,8', p: '80', a1: '0,005', a2: '0,009', p1: '0,5', p2: '0,9', pd: '0,4' },
+    industri: { f: '10', e: '14', n: '5 000', kv: '1,4', ok: '0,4', p: '40', a1: '0,002', a2: '0,0028', p1: '0,2', p2: '0,28', pd: '0,08' },
+    natur: { f: '2', e: '3', n: '250', kv: '1,5', ok: '0,5', p: '50', a1: '0,008', a2: '0,012', p1: '0,8', p2: '1,2', pd: '0,4' },
+    restaurang: { f: '2', e: '6', n: '4 000', kv: '3', ok: '2', p: '200', a1: '0,0005', a2: '0,0015', p1: '0,05', p2: '0,15', pd: '0,1' },
+    vvs: { f: '4', e: '7', n: '1 000', kv: '1,75', ok: '0,75', p: '75', a1: '0,004', a2: '0,007', p1: '0,4', p2: '0,7', pd: '0,3' },
+    vard: { f: '3', e: '6', n: '500', kv: '2', ok: '1', p: '100', a1: '0,006', a2: '0,012', p1: '0,6', p2: '1,2', pd: '0,6' }
+  };
+  /* 6.1 Exempel 2: är hörnet rätt? */
+  var HORNVARIANT = {
+    standard: { a: '4', b: '3', a2: '16', b2: '9', s: '25', m: '5,1', m2: '26,01', r: '5', enh: 'm' },
+    barn: { a: '2,4', b: '1,8', a2: '5,76', b2: '3,24', s: '9', m: '3,1', m2: '9,61', r: '3', enh: 'm' },
+    bygg: { a: '8', b: '6', a2: '64', b2: '36', s: '100', m: '10,1', m2: '102,01', r: '10', enh: 'm' },
+    el: { a: '80', b: '60', a2: '6 400', b2: '3 600', s: '10 000', m: '103', m2: '10 609', r: '100', enh: 'cm' },
+    fordon: { a: '3,6', b: '1,5', a2: '12,96', b2: '2,25', s: '15,21', m: '4', m2: '16', r: '3,9', enh: 'm' },
+    frisor: { a: '160', b: '120', a2: '25 600', b2: '14 400', s: '40 000', m: '203', m2: '41 209', r: '200', enh: 'cm' },
+    handel: { a: '2,4', b: '1', a2: '5,76', b2: '1', s: '6,76', m: '2,7', m2: '7,29', r: '2,6', enh: 'm' },
+    hotell: { a: '6', b: '4,5', a2: '36', b2: '20,25', s: '56,25', m: '7,6', m2: '57,76', r: '7,5', enh: 'm' },
+    industri: { a: '150', b: '80', a2: '22 500', b2: '6 400', s: '28 900', m: '172', m2: '29 584', r: '170', enh: 'cm' },
+    natur: { a: '12', b: '5', a2: '144', b2: '25', s: '169', m: '13,1', m2: '171,61', r: '13', enh: 'm' },
+    restaurang: { a: '210', b: '72', a2: '44 100', b2: '5 184', s: '49 284', m: '224', m2: '50 176', r: '222', enh: 'cm' },
+    vvs: { a: '120', b: '64', a2: '14 400', b2: '4 096', s: '18 496', m: '139', m2: '19 321', r: '136', enh: 'cm' },
+    vard: { a: '2', b: '1,5', a2: '4', b2: '2,25', s: '6,25', m: '2,6', m2: '6,76', r: '2,5', enh: 'm' }
+  };
+  /* ===== slut ma2a-5.5 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -3862,6 +3897,241 @@
     y += 4.4 * F;
     svar(T, 'Svar: 2,3 %', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-5.5 Granska statistik kritiskt ================= */
+
+  /* ----- ma2a-5.5 Exempel 1: avhuggen axel (diagrammen står i uppgiften). */
+  window.HANDSKRIFT.registrera('ma2a-avhuggen', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Axeln börjar på 490. Bara det']], [['som är över 490 syns.']]], 0);
+    k2rubrik(T, F, 'a) Staplarnas höjd över 490', padL, y);
+    T.str('500-490=10', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('520-490=30', padL, y);
+    T.stepEnd();
+    y += 3.4 * F;
+    xx = T.fracH('30', '10', padL, y);
+    T.str('=3', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: 3 gånger så hög', padL, y);
+    tanke(y, [[['Ökningen i procent jämförs']], [['med värdet år 1.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Ökningen i antal kunder', padL, y);
+    T.str('520-500=20', padL, y);
+    T.stepEnd();
+    y += 4.4 * F;
+    k2rubrik(T, F, 'Ökningen jämfört med värdet år 1', padL, y - 0.6 * F);
+    xx = T.fracH('20', '500', padL, y);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('4', '100', xx, y);
+    T.str('=4 %', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: 4 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Ser ut som 3 gånger så mycket, men är 4 % mer', padL, y);
+    y = k2svarRader(T, ['Svar: Axeln börjar på 490, så en', 'liten ökning ser mycket stor ut'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.5 Exempel 2: rubriken med procent (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-missvisande', function (cfg, F) {
+    var d = variant(PROCENTVARIANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Först kontrollerar jag rubriken.']], [['Sedan frågar jag: procent av vad?']]], 0);
+    k2rubrik(T, F, 'a) Förändringsfaktorn, nytt delat med gammalt', padL, y - 0.6 * F);
+    xx = T.fracH(d.e, d.f, padL, y);
+    T.str('=' + d.kv, xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    T.str(d.kv + '-1=' + d.ok + '=' + d.p + ' %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Ökningen är ' + d.p + ' %', padL, y);
+    y += 5.2 * F;
+    k2rubrik(T, F, 'b) Andelen förra året', padL, y - 0.6 * F);
+    xx = T.fracH(d.f, d.n, padL, y);
+    T.str('=' + d.a1 + '=' + d.p1 + ' %', xx, y);
+    T.stepEnd();
+    y += 4.8 * F;
+    k2rubrik(T, F, 'Andelen i år', padL, y - 0.6 * F);
+    xx = T.fracH(d.e, d.n, padL, y);
+    T.str('=' + d.a2 + '=' + d.p2 + ' %', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    y = k2svarRader(T, ['Svar: ' + d.p1 + ' % förra året', 'och ' + d.p2 + ' % i år'], padL, y, F);
+    tanke(y, [[['Så få fall kan bero på slumpen.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'c) Ökningen i procentenheter', padL, y);
+    T.str(d.p2 + '-' + d.p1 + '=' + d.pd, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    y = k2svarRader(T, ['Svar: Ja, rubriken döljer att det', 'bara gäller ' + d.f + ' och ' + d.e + ' av ' + d.n], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-5.5 Exempel 3: lika snabba i genomsnitt. */
+  window.HANDSKRIFT.registrera('ma2a-leverans', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Hur många standardavvikelser']], [['över medelvärdet är 6 dagar?']]], 0);
+    k2rubrik(T, F, 'a) A: 6 dagar är två standardavvikelser över 5', padL, y);
+    T.str('5+2·0,5=6', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Över µ+2σ ligger 2,3 %, resten kommer i tid', padL, y);
+    T.str('100 %-2,3 %=97,7 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 97,7 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) B: 6 dagar är en standardavvikelse över 5', padL, y);
+    T.str('5+1=6', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Andelen över µ+σ', padL, y);
+    T.str('13,6 %+2,3 %=15,9 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('100 %-15,9 %=84,1 %', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 84,1 %', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Samma medelvärde, men B är oftare sen', padL, y);
+    y = k2svarRader(T, ['Svar: Uppgift om spridningen,', 'medelvärdet räcker inte'], padL, y, F);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-6.1 Pythagoras sats ================= */
+
+  /* ----- ma2a-6.1 Exempel 1: hypotenusa och katet. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-pythsida', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x^2+225=289') + 1.2 * F;
+    tanke(20, [[['a) x är mitt emot den räta']], [['vinkeln: x är hypotenusan.']]], 0);
+    k2rubrik(T, F, 'a) x är hypotenusan', padL, y);
+    T.str('x^2=5^2+7^2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('x^2=25+49=74', padL, y);
+    T.stepEnd();
+    y += 4.0 * F;
+    k2rubrik(T, F, 'En längd är positiv', padL, y - 0.2 * F);
+    xx = T.str('x=', padL, y);
+    T.rot('74', xx + 0.15 * F, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('Svar: x=', padL, y);
+    xx = T.rot('74', xx + 0.15 * F, y);
+    xx = T.str(' cm', xx, y);
+    T.underline(xx, y);
+    T.stepEnd();
+    tanke(y, [[['b) Nu är 17 hypotenusan.']], [['Den står ensam i sitt led.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) x är en katet', padL, y);
+    T.str('x^2+15^2=17^2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('x^2+225=289', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-225', xw, 'x^2+225=289');
+    T.str('x^2=64', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('x=', padL, y);
+    xx = T.rot('64', xx + 0.15 * F, y);
+    T.str('=8', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x=8 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-6.1 Exempel 2: är hörnet rätt? (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-horn', function (cfg, F) {
+    var d = variant(HORNVARIANT, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Är hörnet rätt stämmer sidorna']], [['i Pythagoras sats. Jag prövar.']]], 0);
+    k2rubrik(T, F, 'a) Sidornas kvadrater', padL, y);
+    T.str(d.a + '^2+' + d.b + '^2', padL, y);
+    T.stepEnd();
+    y += 2.6 * F;
+    T.str('=' + d.a2 + '+' + d.b2 + '=' + d.s, padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Den uppmätta diagonalens kvadrat', padL, y);
+    T.str(d.m + '^2=' + d.m2, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str(d.s + '≠' + d.m2, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Nej, hörnet är inte rätt', padL, y);
+    tanke(y, [[['Är hörnet rätt är diagonalen']], [['hypotenusa.']]]);
+    y += 4.8 * F;
+    k2rubrik(T, F, 'b) Diagonalen d när hörnet är rätt', padL, y);
+    T.str('d^2=' + d.s, padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = T.str('d=', padL, y);
+    xx = T.rot(d.s, xx + 0.15 * F, y);
+    T.str('=' + d.r, xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.r + ' ' + d.enh, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-6.1 Exempel 3: kateterna x och x+2, hypotenusan 10. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-pythekvation', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg), samla = V.mkSamla(T);
+    var xw = padL + T.adv('2x^2+4x+4=100') + 1.2 * F, x1, x2, x3, yR, xx;
+    tanke(20, [[['Kateterna är x och x+2,']], [['hypotenusan är 10.']]], 0);
+    k2rubrik(T, F, 'Pythagoras sats', padL, y);
+    T.str('x^2+(x+2)^2=10^2', padL, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    var n = regelNot(T, F, KV1, padL, y - 1.45 * F);
+    x1 = T.str('x^2', padL, y);
+    x2 = T.str('+', x1, y);
+    x3 = T.str('x^2', x2, y);
+    T.str('+4x+4=100', x3, y);
+    regelGom(T, n);
+    T.stepEnd();
+    yR = y;
+    y += 2.8 * F;
+    xx = samla(padL, y, [
+      { ringar: [[padL, x1, yR], [x2, x3, yR]], skriv: '2x^2' },
+      { skriv: '+4x+4=100' }
+    ]);
+    T.stepEnd();
+    y = ekvOp(y, '-100', xw, '2x^2+4x+4=100');
+    T.str('2x^2+4x-96=0', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Framför x^2 ska det stå 1.']], [['Jag dividerar med 2.']]]);
+    y = ekvOp(y, '/2', xw, '2x^2+4x-96=0');
+    T.str('x^2+2x-48=0', padL, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=2 och q=-48 i formeln', m: '-1', inre: '1^2+48', v: '49', r: '7',
+      x1: 'x_1=-1+7=6', x2: 'x_2=-1-7=-8' }, tanke);
+    tanke(y, [[['En längd kan inte vara negativ.']], [['Kontroll: 6^2+8^2=100.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'Den andra kateten är x+2', padL, y);
+    T.str('6+2=8', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 6 cm och 8 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
   });
 
 })();

@@ -107,6 +107,70 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-16-blixten-i-ultraviolett",
+    date: "2026-12-16",
+    title: "Ultravioletta bilder av blixtar visar en kanal som pulserar och ser ut att falla isär",
+    deck: "Forskare i Florida har filmat blixtnedslag på några hundra meters håll med en höghastighetskamera som bara ser ultraviolett ljus. I nästan alla nedslag såg den lysande kanalen ut att falla isär i småbitar, och i flera av nedslagen pulserade ljuset omkring tusen till tre tusen gånger per sekund, något som inte syns i vanligt ljus och som forskarna ännu inte kan förklara helt.",
+    category: "Elektromagnetism",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-16-blixten-i-ultraviolett.jpg",
+    imageAlt: "Ett åskmoln i blått och violett ljus över en mörk trädrad. En lång, slingrande blixt går genom molnet, och längst till höger går en blixt ned mot marken alldeles bakom en elstolpe med ledningar.",
+    imageCredit: "Foto: Mitchel Coombs, NOAA Photo Library (public domain, via Wikimedia Commons). Åskväder vid Snyder i Texas i juni 2014, inte från den nya studien. Beskuren till bredformat.",
+    tags: ["elektromagnetism", "blixtar", "åska", "ultraviolett ljus", "plasma", "elektrisk ström", "elektriskt fält", "höghastighetskamera", "atmosfärsfysik", "university of florida"],
+    sources: [
+      { name: "Phys.org: Rare UV images reveal a new lightning behavior (Eos, 14 december 2026)", url: "https://phys.org/news/2026-12-rare-uv-images-reveal-lightning.html" },
+      { name: "Eos (American Geophysical Union): Rare UV images reveal a new lightning behavior", url: "https://eos.org/research-spotlights/rare-uv-images-reveal-a-new-lightning-behavior" },
+      { name: "Geophysical Research Letters: studien i fulltext (öppen, CC BY 4.0)", url: "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2026GL125258" }
+    ],
+    research: {
+      citation: "Z. Ding, S. Pan, V. A. Rakov, S. Chen, Y. Zhu och I. Kereszy, ”Unexpected morphology and dynamics of lightning continuing-current channel as seen in UV”, Geophysical Research Letters 53 (21), e2026GL125258 (publicerad 30 oktober 2026), DOI 10.1029/2026GL125258.",
+      url: "https://doi.org/10.1029/2026GL125258"
+    },
+    larare: {
+      moment: [
+        { label: "Laddning och influens", href: "katalog.html?id=fy1-7.1" },
+        { label: "Elektrisk ström", href: "katalog.html?id=fy1-7.3" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "Kameran tog 15&nbsp;000 bilder per sekund. Hur lång tid gick det mellan två bilder? Den lysande klumpen nära marken pulserade med en periodtid på omkring 311&nbsp;µs. Hur många bilder hann kameran ta under en pulsation, och vilken frekvens motsvarar periodtiden?",
+        "Efter huvudurladdningen kan en jämnare ström på tiotals till hundratals ampere flyta i blixtkanalen. Hur stor laddning flyttas om strömmen är $I = 100\\ \\mathrm{A}$ under $t = 0{,}10\\ \\mathrm{s}$?",
+        "Kameran såg ljus med våglängder mellan 290 och 370&nbsp;nm. Beräkna energin hos en foton med våglängden 337&nbsp;nm och jämför med en foton med våglängden 777&nbsp;nm, som ligger nära gränsen mellan synligt och infrarött ljus. Varför försvagas ultraviolett ljus mer än synligt ljus på vägen genom luften?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'En blixt är över på ett ögonblick, men i det ögonblicket händer mycket. Forskare vid University of Florida har nu filmat blixtnedslag i ultraviolett ljus, på bara några hundra meters avstånd, och sett något som ingen sett förut. Strax efter att blixten slagit ned såg den lysande kanalen ut att falla isär i korta lysande bitar som blinkade av och på, och nära marken pulserade en ljusklump som växte och krympte om och om igen. Resultatet publicerades i den granskade tidskriften <em>Geophysical Research Letters</em> i slutet av oktober.' },
+
+      { type: 'h2', text: 'Ljus som har svårt att ta sig genom luften' },
+      { type: 'p', html: 'Nästan alla bilder av blixtar är tagna i synligt ljus. Ultraviolett ljus, med kortare våglängd än det violetta vi kan se, är mycket svårare att fånga, eftersom luften försvagar det kraftigt på vägen. Enligt studien når bara omkring en tiondel så mycket ultraviolett ljus med våglängden 337&nbsp;nm fram efter tio kilometer genom luften som ljus med våglängden 777&nbsp;nm, i gränslandet mellan rött och infrarött. En blixt långt bort syns därför betydligt svagare i ultraviolett.' },
+      { type: 'p', html: 'Forskarna, med Ziqin Ding och den erfarne blixtforskaren Vladimir Rakov i spetsen, använder därför en speciell kamera vid sitt blixtobservatorium i Gainesville i Florida. Ett filter släpper bara igenom ljus med våglängder mellan 290 och 370&nbsp;nm, och en bildförstärkare gör ljuset 50&nbsp;000 gånger starkare innan det når en höghastighetskamera som tar 15&nbsp;000 bilder per sekund. Varje bild är exponerad i omkring 67&nbsp;mikrosekunder.' },
+      { type: 'p', html: 'Två blixtar, i två olika åskväder, slog ned bara 300 och 350&nbsp;meter från observatoriet. Den ena bestod av tre delurladdningar och den andra av tolv, och alla tolv träffade samma elledning, som hängde omkring 20&nbsp;meter över marken. Den andra blixten, som kom på kvällen den 23 juli 2024, lokal tid, pågick i mer än 0,96&nbsp;sekunder.' },
+
+      { type: 'h2', text: 'Vad som händer i en blixt' },
+      { type: 'p', html: 'En vanlig blixt mellan moln och mark börjar med en svagt lysande förurladdning som letar sig ned från molnet. När den når marken rusar en enorm ström upp genom kanalen. Det är huvudurladdningen, den bländande blixt vi ser, och i de här nedslagen var toppströmmen enligt ett nätverk av blixtpejlare mellan 5 och 66&nbsp;kiloampere. Luften i kanalen hettas upp till tiotusentals grader och blir ett plasma, en gas där många atomer har förlorat elektroner. Samma kanal kan sedan användas av flera huvudurladdningar efter varandra.' },
+      { type: 'p', html: 'Efter huvudurladdningen kan en betydligt svagare men jämnare ström, en efterström på tiotals till hundratals ampere, fortsätta att flyta i kanalen i flera millisekunder eller längre. Under tiden kommer ibland korta ökningar av strömmen och ljuset, så kallade M-komponenter. Det var just under efterströmmen som den ultravioletta kameran såg något nytt.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-16-blixten-i-ultraviolett-2.jpg', alt: 'Tre smala bilder bredvid varandra av samma lodräta blixt som slår ned i marken. Till vänster en grå bild där blixten är en prickig, ojämn rad av ljusa fläckar. I mitten en svartvit bild där blixten är en jämn, vit linje mot molnen och några byggnader. Till höger en bild i falska färger där blixten är ett jämnt gult och rött band mot blå bakgrund.', caption: 'Samma blixt, omkring 4,4 millisekunder efter huvudurladdningen, sedd i ultraviolett ljus (till vänster), synligt ljus (i mitten) och infrarött ljus (till höger). Bara i ultraviolett ser kanalen sönderhackad ut.', credit: 'Bild: Ding m.fl., Geophysical Research Letters 2026, figur 1a (CC BY 4.0). Etiketterna är bortklippta.' },
+
+      { type: 'h2', text: 'En kanal i bitar' },
+      { type: 'p', html: 'I 14 av de 15 delurladdningarna såg kanalen ut att falla isär i ultraviolett, och det började mindre än en millisekund efter huvudurladdningen. I den blixt som också filmades i synligt och infrarött ljus var kanalen hel och jämn där. De ljusa bitarna låg inte heller stilla, utan flyttade sig från bild till bild. När forskarna lade ihop hundra bilder till en blev kanalen betydligt mer sammanhängande.' },
+      { type: 'p', html: 'Ljuset i kanalen pulserade dessutom, med en periodtid på några hundra mikrosekunder, alltså ungefär tusen till tre tusen gånger per sekund. Pulsationerna höll på i några millisekunder, och i de senare delurladdningarna i blixten upp till flera tiotals millisekunder. När en M-komponent kom ändrades ofta takten. Pulsationerna var starkast längst ned, nära marken.' },
+      { type: 'p', html: 'Där syntes också det märkligaste av allt: en lysande klump, som forskarna kallar ”blob”, omkring 25&nbsp;meter över marken. Den växte till omkring tio meter i diameter, blev ljusare och drog sedan ihop sig igen, i en cykel som upprepades med en periodtid på omkring 311&nbsp;mikrosekunder. Kanten rörde sig utåt med en fart av storleksordningen 10&nbsp;000&nbsp;m/s. Varför klumpen finns vet forskarna inte. ”Klumpens natur är i dag inte klarlagd. Det behövs mer forskning”, skriver de.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-16-blixten-i-ultraviolett-3.jpg', alt: 'Sju smala, gråa bilder av samma blixtkanal i ultraviolett ljus, tagna med en millisekunds mellanrum från 1 till 7 ms. Kanalen är en ljus, slingrande linje som efter hand blir alltmer prickig och uppdelad i ljusa fläckar, med flera ljusa klumpar längst ned.', caption: 'Den nionde delurladdningen i den längre blixten, sedd i ultraviolett ljus 1 till 7&nbsp;millisekunder efter huvudurladdningen. Kanalen ser ut att falla sönder i ljusa bitar, och nära marken syns ljusa klumpar som pulserar. Bilderna visar omkring 200&nbsp;meter av kanalen.', credit: 'Bild: Ding m.fl., Geophysical Research Letters 2026, figur 2a (CC BY 4.0). Beskuren.' },
+
+      { type: 'h2', text: 'Inte en blixt som slocknar' },
+      { type: 'p', html: 'Det finns ett känt fenomen som liknar det här: pärlbandsblixten, där kanalen bryts upp i lysande pärlor när den håller på att slockna och svalna. Men forskarna menar att det är något annat. Bitarna syntes alldeles för tidigt, när kanalen enligt spektroskopiska mätningar i andra studier fortfarande borde vara minst 10&nbsp;000&nbsp;kelvin varm, och samtidigt lyste kanalen starkt och jämnt i synligt ljus.' },
+      { type: 'p', html: 'Deras förslag är att det ultravioletta ljuset inte kommer från den heta kärnan i kanalen, utan från ett omgivande koronahölje: ett lager av elektrisk laddning, flera meter tjockt, som förurladdningen lämnat kvar i den kallare luften runt kanalen. Vågor av ström och laddning som går ned längs kanalen och reflekteras mot marken skulle kunna få det elektriska fältet runt kärnan att byta riktning. Då kan små, grenade urladdningar skjutas ut från kärnan i sidled och få kvävemolekylerna i luften att lysa i ultraviolett. Det är än så länge en hypotes, men forskarna föreslår att pulsationerna, liksom M-komponenterna, kan hjälpa till att hålla strömmen igång i kanalen.' },
+      { type: 'p', html: 'Upptäckten kan också ha betydelse utanför blixtforskningen. Blixtar bildar kemiska ämnen i luften, bland annat kväveoxider, och hur det går till är inte helt utrett. Att veta var och när luften kring blixten lyser i ultraviolett kan ge ledtrådar.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Med 15&nbsp;000 bilder per sekund går det knappt 67&nbsp;mikrosekunder mellan två bilder. Under en enda pulsation av den lysande klumpen hann kameran ta fyra till fem bilder.',
+        'En enda blixt kan bestå av 20 eller fler delurladdningar, ofta genom samma kanal. Därför ser en blixt ibland ut att flimra.',
+        'Enligt mätningar i andra studier bör kanalen ha varit minst 10&nbsp;000&nbsp;kelvin varm, betydligt varmare än solens yta, som håller omkring 5&nbsp;800&nbsp;kelvin.',
+        'Bildförstärkaren blev överbelastad av det starka ljuset från de nära blixtarna. Forskarna kunde därför inte mäta hur starkt kanalen lyste, men formen och rörelserna i bilderna återges ändå korrekt.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-15-atomur-som-lyssnar-pa-rumtiden",
     date: "2026-12-15",
     title: "Atomur på satelliter tio miljoner kilometer isär skulle kunna fånga gravitationsvågor",

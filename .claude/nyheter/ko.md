@@ -15,6 +15,18 @@ Format per post:
 - **Flytväst som själv skapar en nödsignal ur vågornas rörelse (Weihua Li och Michael Dickey m.fl., affiliering ej kontrollerad)** **[BREVTEASER]** (nominerad 2026-12-13 när provrörskronan löstes in 2026-12-14: en flytväst som känner av när bäraren faller i vattnet och driver sin egen nödsignal med rörelseenergi, utan batteri; vardagsnära och lätt att sammanfatta) — ellära/energiomvandling, elektroder av flytande gallium-indium i natriumhydroxid; Physics World anger cirka 2 V med 40 enheter kopplade, under 1 mV till cirka 6 mV vid olika rörelser och en spänningstopp över 30 mV vid fall (kontrollera allt i studien). X. Zhou, H. Lu, J. Wang, Y. Guo, L. Gong, J. Shu, Z. Lv, H. Du, S. Zhang, M. D. Dickey och W. Li, ”Mechano-electrochemical energy harvesting and self-powered sensing via dynamic liquid metal-electrolyte interfaces”, Science Advances 12 (45), eaej0867 (4 november 2026), DOI 10.1126/sciadv.aej0867, öppen; science.org bakom Cloudflare men fulltexten finns i Europe PMC (PMC13733897), kontrollerat 2026-12-13. OBS ellära 2026-12-13. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
   (tillagd 2026-12-07, uppdaterad 2026-12-13)
 
+- **Experiment utmanar 125 år gammal teori för hur ljus reflekteras mot metaller (UC Riverside, s-polariserade evanescenta vågor, Drudemodellen, kopplat till Casimirkraften)** — optik/elektromagnetism. Phys. Rev. A, DOI 10.1103/3xtg-1bdt, förtryck arXiv:2611.25856 (öppet, ej läst). Källa (Phys.org 2026-12-14): https://phys.org/news/2026-12-year-theory-metals.html
+  (tillagd 2026-12-15)
+
+- **Ljus knutet i ljusstarka knutar som fungerar som optisk pincett (trefoilknut)** — optik. Phys. Rev. Lett., DOI 10.1103/mfzh-6ssx. Originalet ej kontrollerat. Källa (Phys.org 2026-12-12): https://phys.org/news/2026-12-bright-complex.html
+  (tillagd 2026-12-15)
+
+- **Diamantkomposit som blir grafit vid nedslag i åtta gånger ljudfarten** — mekanik/materialfysik, projektiler över 10&nbsp;000 km/h. Materials Today, DOI 10.1016/j.mattod.2026.103477. Originalet ej kontrollerat. Källa (ScienceDaily 2026-12-13): https://www.sciencedaily.com/releases/2026/12/261213035434.htm
+  (tillagd 2026-12-15)
+
+- **Sanddyner avslöjar forntida vindar på jorden och Mars (kornstorleken beror på vindstyrkan)** — mekanik/geofysik. PNAS, DOI 10.1073/pnas.2613085123. Originalet ej kontrollerat. Källa (Physics World 2026-12-11): https://physicsworld.com/a/sand-dunes-could-shed-light-on-ancient-climate-both-on-earth-and-on-mars/
+  (tillagd 2026-12-15)
+
 - **Elektronmikroskop avbildar ett föremål som elektronerna aldrig sett, med hjälp av sammanflätning** — kvantfysik/spökavbildning; OBS kvantfysik 2026-12-11 (elektron–foton-sammanflätning, närliggande), vänta minst en vecka. Nature Physics, DOI 10.1038/s41567-026-03506-x. Originalet ej kontrollerat. Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-electron-microscope-images-electrons-quantum.html
   (tillagd 2026-12-14)
 

@@ -63,6 +63,42 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'huvudurladdning',
+    term: 'Huvudurladdning',
+    former: ['huvudurladdning', 'huvudurladdningen', 'huvudurladdningar', 'huvudurladdningarna'],
+    kort: 'Den bländande delen av ett blixtnedslag: en kraftig strömstöt som rusar upp genom blixtkanalen när en urladdning från molnet nått marken.',
+    relaterade: ['efterstrom', 'koronaholje', 'plasma'],
+    body: [
+      { type: 'p', html: 'En blixt mellan moln och mark börjar inte med den starka blixt vi ser. Först letar sig en svagt lysande urladdning, en förurladdning, ned från molnet i korta ryck. Den lämnar efter sig en smal kanal av luft som leder ström och som är laddad, oftast negativt. När förurladdningen kommer nära marken möts den av en kort urladdning som växer upp från ett träd, ett hus eller marken, och då är vägen mellan moln och mark sluten.' },
+      { type: 'p', html: 'I samma ögonblick rusar en strömvåg upp genom kanalen, från marken mot molnet. Det är huvudurladdningen. Strömmen når på några mikrosekunder toppvärden på tiotals kiloampere, och luften i kanalen hettas upp till tiotusentals kelvin. Luften blir ett lysande plasma och utvidgas så snabbt att den ger en tryckvåg, som vi hör som åskknallen.' },
+      { type: 'p', html: 'En blixt består ofta av flera huvudurladdningar efter varandra, oftast genom samma kanal, med några hundradels sekunder emellan. Därför ser en blixt ibland ut att flimra. Mellan urladdningarna, eller efter dem, kan en svagare ström fortsätta att flyta i kanalen, en så kallad efterström.' }
+    ]
+  },
+  {
+    id: 'efterstrom',
+    term: 'Efterström',
+    former: ['efterström', 'efterströmmen', 'efterströmmar', 'efterströmmarna'],
+    kort: 'En jämn, förhållandevis svag ström, ofta tiotals till hundratals ampere, som kan fortsätta flyta i en blixtkanal en längre stund efter den kraftiga strömstöten i ett nedslag.',
+    relaterade: ['huvudurladdning'],
+    body: [
+      { type: 'p', html: 'Den kraftiga strömstöten i ett blixtnedslag, huvudurladdningen, är över på någon tiondels millisekund. Men ibland slocknar inte kanalen efteråt. En jämnare ström, ofta tiotals till hundratals ampere, kan fortsätta flyta mellan molnet och marken i tiotals eller till och med hundratals millisekunder. Den kallas efterström, på engelska <em>continuing current</em>. Under tiden lyser kanalen svagare men jämnt.' },
+      { type: 'p', html: 'Även om strömmen bara är en hundradel till en tusendel av toppströmmen i huvudurladdningen kan den flytta mycket laddning, eftersom den håller på så mycket längre. Laddningen är ström gånger tid: 100&nbsp;A under 0,1&nbsp;s flyttar 10&nbsp;C. Blixtar med lång efterström anses ligga bakom många skogsbränder, eftersom strömmen hinner värma upp det den träffar.' },
+      { type: 'p', html: 'Under efterströmmen kommer ibland korta ökningar av strömmen och ljuset, så kallade M-komponenter. Hur strömmen hålls igång så länge i en kanal som är flera kilometer lång är inte helt utrett.' }
+    ]
+  },
+  {
+    id: 'koronaholje',
+    term: 'Koronahölje',
+    former: ['koronahölje', 'koronahöljet', 'koronahöljen', 'koronahöljena'],
+    kort: 'Ett lager av elektrisk laddning i luften runt en blixtkanal. Den heta, ledande kärnan i mitten är bara några centimeter tjock, men laddningen runt den sprider sig flera meter ut.',
+    relaterade: ['huvudurladdning', 'plasma'],
+    body: [
+      { type: 'p', html: 'En blixtkanal är inte bara ett tunt, glödande rör. I mitten finns en het kärna av plasma, bara några centimeter tjock, som leder strömmen. Runt kärnan finns ett mycket tjockare lager av kallare luft där laddning har spridits ut. Det lagret kallas koronahölje, på engelska <em>corona sheath</em>.' },
+      { type: 'p', html: 'Höljet bildas när urladdningen från molnet letar sig ned mot marken. Det elektriska fältet närmast den laddade kanalen är så starkt att små, grenade urladdningar skjuts ut i luften runt omkring, och de lämnar laddning efter sig. Man kan tänka sig kanalen som en ledning med en tjock, laddad isolering omkring.' },
+      { type: 'p', html: 'När den kraftiga strömmen sedan går genom kanalen ska laddningen i höljet neutraliseras, och det sker inte på en gång. Hur laddning flyttas mellan kärnan och höljet påverkar hur strömmen i blixten förändras med tiden, och det är en del av blixtens fysik som forskarna fortfarande försöker förstå.' }
+    ]
+  },
+  {
     id: 'kavitation',
     term: 'Kavitation',
     former: ['kavitation', 'kavitationen', 'kavitationsbubbla', 'kavitationsbubblan',

@@ -3542,6 +3542,17 @@ body.laborans :not(pre) > code {
     overflow-y: visible;
 }
 
+/* Figurerna i övningar och exit tickets krymper med kortet. Många har bara
+   width/height på <svg>, och clip ovan kapade då deras högra del: 307 av
+   1 792 figurer på en telefon (påpekat 2026-12-15, ma1c-6.3). Bara svg:er
+   direkt i textens block, så att KaTeX egna svg:er inte rörs. Katalogens
+   frågor har bara .lab-ovning-question, utan -inline. */
+:is(.lab-article-body-inline, .lab-ovning-question, .lab-exit-why-text) > svg,
+:is(.lab-article-body-inline, .lab-ovning-question, .lab-exit-why-text) :is(p, div, figure, li, td) > svg {
+    max-width: 100%;
+    height: auto;
+}
+
 /* Deluppgifter (a-, b-, c-uppgifter) i exempel — radas upp i en två-
    kolumners-tabell så att c) ligger rakt under a) och d) under b). På
    smala skärmar (och när texten är för lång för 2 kolumner) staplas de

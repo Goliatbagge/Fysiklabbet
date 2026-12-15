@@ -504,6 +504,11 @@
                 '<div class="lab-ovning-input-wrap"><input type="text" class="lab-ovning-answer-input" data-svar="1" aria-label="Ditt svar">' +
                 (q.answer.unit ? '<span class="lab-ovning-unit">' + esc(q.answer.unit) + '</span>' : '') + '</div></div>' +
                 '<span class="su-besked" data-besked="svar"></span></div>';
+        } else {
+            // Öppen fråga utan automaträttning: rutan visas ändå, som i katalogen.
+            svarsdel = '<div class="lab-ovning-answer-row"><div class="lab-ovning-input-col">' +
+                '<div class="lab-ovning-fx-bar"><span class="lab-ovning-answer-label">Ditt svar</span></div>' +
+                '<div class="lab-ovning-input-wrap"><input type="text" class="lab-ovning-answer-input is-ord" aria-label="Ditt svar"></div></div></div>';
         }
         const rattas = delar ? delar.some(d => typeof d.value === 'number' || Array.isArray(d.values)) : (isMC || !!q.answer);
 
@@ -570,6 +575,7 @@
             return;
         }
         const input = el.querySelector('input[data-svar]');
+        if (!input) return;   // öppen fråga: inget facit att rätta mot
         let r = checkAnswer(input.value, q.answer);
         if (r === 'correct' && el._fysik && forMangaVardesiffror(input.value, q.answer, q.solution)) r = 'vardesiffror';
         markera(input, r);

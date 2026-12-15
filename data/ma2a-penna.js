@@ -422,6 +422,42 @@
     vard: { a: '2', b: '1,5', a2: '4', b2: '2,25', s: '6,25', m: '2,6', m2: '6,76', r: '2,5', enh: 'm' }
   };
   /* ===== slut ma2a-5.5 ===== */
+  /* ===== ma2a-6.2 ===== */
+  /* 6.2 Exempel 2: avstånd och mittpunkt på en ritning */
+  var RITNING = {
+    standard: { x1: '2', y1: '1', x2: '9', y2: '6', dx: '7', dy: '5', s: '74', d: '8,6', mx: '5,5', my: '3,5', m: '(5,5; 3,5)', enh: 'm' },
+    barn: { x1: '1', y1: '2', x2: '7', y2: '6', dx: '6', dy: '4', s: '52', d: '7,2', mx: '4', my: '4', m: '(4, 4)', enh: 'm' },
+    bygg: { x1: '2', y1: '3', x2: '10', y2: '8', dx: '8', dy: '5', s: '89', d: '9,4', mx: '6', my: '5,5', m: '(6; 5,5)', enh: 'm' },
+    el: { x1: '1', y1: '1', x2: '8', y2: '5', dx: '7', dy: '4', s: '65', d: '8,1', mx: '4,5', my: '3', m: '(4,5; 3)', enh: 'm' },
+    fordon: { x1: '3', y1: '2', x2: '12', y2: '6', dx: '9', dy: '4', s: '97', d: '9,8', mx: '7,5', my: '4', m: '(7,5; 4)', enh: 'km' },
+    frisor: { x1: '1', y1: '2', x2: '6', y2: '5', dx: '5', dy: '3', s: '34', d: '5,8', mx: '3,5', my: '3,5', m: '(3,5; 3,5)', enh: 'm' },
+    handel: { x1: '2', y1: '1', x2: '8', y2: '4', dx: '6', dy: '3', s: '45', d: '6,7', mx: '5', my: '2,5', m: '(5; 2,5)', enh: 'm' },
+    hotell: { x1: '2', y1: '2', x2: '11', y2: '7', dx: '9', dy: '5', s: '106', d: '10,3', mx: '6,5', my: '4,5', m: '(6,5; 4,5)', enh: 'm' },
+    industri: { x1: '3', y1: '2', x2: '9', y2: '7', dx: '6', dy: '5', s: '61', d: '7,8', mx: '6', my: '4,5', m: '(6; 4,5)', enh: 'cm' },
+    natur: { x1: '10', y1: '20', x2: '70', y2: '60', dx: '60', dy: '40', s: '5 200', d: '72,1', mx: '40', my: '40', m: '(40, 40)', enh: 'm' },
+    restaurang: { x1: '1', y1: '2', x2: '7', y2: '4', dx: '6', dy: '2', s: '40', d: '6,3', mx: '4', my: '3', m: '(4, 3)', enh: 'm' },
+    vvs: { x1: '2', y1: '1', x2: '7', y2: '8', dx: '5', dy: '7', s: '74', d: '8,6', mx: '4,5', my: '4,5', m: '(4,5; 4,5)', enh: 'm' },
+    vard: { x1: '2', y1: '3', x2: '12', y2: '8', dx: '10', dy: '5', s: '125', d: '11,2', mx: '7', my: '5,5', m: '(7; 5,5)', enh: 'm' }
+  };
+  /* ===== slut ma2a-6.2 ===== */
+  /* ===== ma2a-6.3 ===== */
+  /* 6.3 Exempel 2: cylinderns diameter */
+  var CYLINDER = {
+    standard: { V: '200', h: '9', r2: '7,073...', r: '2,659...', D: '5,3', enh: 'dm' },
+    barn: { V: '0,8', h: '0,3', r2: '0,8488...', r: '0,9213...', D: '1,8', enh: 'm' },
+    bygg: { V: '0,15', h: '2,4', r2: '0,01989...', r: '0,1410...', D: '0,28', enh: 'm' },
+    el: { V: '0,2', h: '0,9', r2: '0,07073...', r: '0,2659...', D: '0,53', enh: 'm' },
+    fordon: { V: '300', h: '12', r2: '7,957...', r: '2,820...', D: '5,6', enh: 'dm' },
+    frisor: { V: '500', h: '18', r2: '8,841...', r: '2,973...', D: '5,9', enh: 'cm' },
+    handel: { V: '400', h: '11', r2: '11,57...', r: '3,402...', D: '6,8', enh: 'cm' },
+    hotell: { V: '1,5', h: '0,9', r2: '0,5305...', r: '0,7283...', D: '1,5', enh: 'm' },
+    industri: { V: '6', h: '2,5', r2: '0,7639...', r: '0,8740...', D: '1,7', enh: 'm' },
+    natur: { V: '0,6', h: '0,5', r2: '0,3819...', r: '0,6180...', D: '1,2', enh: 'm' },
+    restaurang: { V: '10 000', h: '20', r2: '159,1...', r: '12,61...', D: '25', enh: 'cm' },
+    vvs: { V: '300', h: '15', r2: '6,366...', r: '2,523...', D: '5,0', enh: 'dm' },
+    vard: { V: '20', h: '7', r2: '0,9094...', r: '0,9536...', D: '1,9', enh: 'cm' }
+  };
+  /* ===== slut ma2a-6.3 ===== */
   /* ===== SLUT GENERERADE TABELLER ===== */
 
   /* -------- förenkla: multiplicera in och slå ihop (ma2a-1.1 ex 1).
@@ -4132,6 +4168,322 @@
     y += 2.8 * F;
     svar(T, 'Svar: 6 cm och 8 cm', padL, y);
     return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-6.2 Avstånd i koordinatsystem ================= */
+
+  function rotUttryck(T, F, start, inre, padL, y) {
+    /* T.rot ritar hela rottecknet i ett drag. Är uttrycket långt buktar
+     * kroken ut över likhetstecknet, så här får taket en egen stödpunkt. */
+    var x = T.str(start, padL, y) + 0.15 * F, iw = T.adv(inre), tak = y - 1.02 * F;
+    T.acts.push({ kind: 'stroke', pts: [
+      [x, y - 0.40 * F], [x + 0.09 * F, y - 0.46 * F],
+      [x + 0.20 * F, y + 0.06 * F], [x + 0.38 * F, tak]] });
+    T.acts.push({ kind: 'stroke', pts: [
+      [x + 0.38 * F, tak], [x + 0.42 * F + iw / 2, tak], [x + 0.56 * F + iw, tak]] });
+    T.pause(150);
+    T.str(inre, x + 0.46 * F, y);
+    return x + 0.46 * F + iw + 0.22 * F;
+  }
+
+  /* ----- ma2a-6.2 Exempel 1 (koordinatsystemet står i uppgiften). */
+  window.HANDSKRIFT.registrera('ma2a-avstand', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Punkt 1 är A och punkt 2 är B.']], [['-3 sätts in med parentes.']]], 0);
+    k2rubrik(T, F, 'a) Avståndsformeln', padL, y - 0.2 * F);
+    rotUttryck(T, F, 'd=', '(x_2-x_1)^2+(y_2-y_1)^2', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    rotUttryck(T, F, 'd=', '(5-(-3))^2+(7-1)^2', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = rotUttryck(T, F, 'd=', '8^2+6^2', padL, y);
+    rotUttryck(T, F, '=', '64+36', xx, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = rotUttryck(T, F, 'd=', '100', padL, y);
+    T.str('=10', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 10 längdenheter', padL, y);
+    tanke(y, [[['Mitt emellan två tal ligger']], [['medelvärdet.']]]);
+    y += 5.2 * F;
+    k2rubrik(T, F, 'b) Medelvärdet av x-koordinaterna', padL, y - 0.6 * F);
+    xx = T.fracH('-3+5', '2', T.str('x_m=', padL, y), y);
+    xx = T.fracH('2', '2', T.str('=', xx, y), y);
+    T.str('=1', xx, y);
+    T.stepEnd();
+    y += 4.8 * F;
+    k2rubrik(T, F, 'Medelvärdet av y-koordinaterna', padL, y - 0.6 * F);
+    xx = T.fracH('1+7', '2', T.str('y_m=', padL, y), y);
+    xx = T.fracH('8', '2', T.str('=', xx, y), y);
+    T.str('=4', xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: (1, 4)', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-6.2 Exempel 2: avstånd på en ritning (13 varianter). */
+  window.HANDSKRIFT.registrera('ma2a-ritning', function (cfg, F) {
+    var d = variant(RITNING, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Det raka avståndet är hypotenusan']], [['i en rätvinklig triangel.']]], 0);
+    k2rubrik(T, F, 'a) Avståndsformeln', padL, y - 0.2 * F);
+    rotUttryck(T, F, 'd=', '(x_2-x_1)^2+(y_2-y_1)^2', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    rotUttryck(T, F, 'd=', '(' + d.x2 + '-' + d.x1 + ')^2+(' + d.y2 + '-' + d.y1 + ')^2', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = rotUttryck(T, F, 'd=', d.dx + '^2+' + d.dy + '^2', padL, y);
+    rotUttryck(T, F, '=', d.s, xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    T.str('d≈' + d.d, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.d + ' ' + d.enh, padL, y);
+    y += 5.2 * F;
+    k2rubrik(T, F, 'b) Medelvärdet av x-koordinaterna', padL, y - 0.6 * F);
+    xx = T.fracH(d.x1 + '+' + d.x2, '2', T.str('x_m=', padL, y), y);
+    T.str('=' + d.mx, xx, y);
+    T.stepEnd();
+    y += 4.8 * F;
+    k2rubrik(T, F, 'Medelvärdet av y-koordinaterna', padL, y - 0.6 * F);
+    xx = T.fracH(d.y1 + '+' + d.y2, '2', T.str('y_m=', padL, y), y);
+    T.str('=' + d.my, xx, y);
+    T.stepEnd();
+    y += 3.2 * F;
+    svar(T, 'Svar: ' + d.m, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ----- ma2a-6.2 Exempel 3: är triangeln rätvinklig? */
+  window.HANDSKRIFT.registrera('ma2a-hornkoord', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 240;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['Jag räknar med sidornas']], [['kvadrater och slipper rötterna.']]], 0);
+    [['Sidan AB i kvadrat', '(5-1)^2+(4-2)^2', '=16+4=20'],
+     ['Sidan BC i kvadrat', '(3-5)^2+(8-4)^2', '=4+16=20'],
+     ['Sidan AC i kvadrat', '(3-1)^2+(8-2)^2', '=4+36=40']].forEach(function (r, i) {
+      if (i) y += 3.6 * F;
+      k2rubrik(T, F, r[0], padL, y);
+      T.str(r[1], padL, y);
+      T.stepEnd();
+      y += 2.4 * F;
+      T.str(r[2], padL, y);
+      T.stepEnd();
+    });
+    tanke(y, [[['AC är längst. Är de två andra']], [['tillsammans lika med 40?']]]);
+    y += 3.8 * F;
+    k2rubrik(T, F, 'Prövar Pythagoras sats', padL, y);
+    T.str('20+20=40', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Ja, den räta vinkeln är vid B', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
+  });
+
+  /* ================= ma2a-6.3 Geometri som leder till ekvationer ================= */
+
+  /* ----- ma2a-6.3 Exempel 1: bakformen. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-bakform', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('5(x-10)^2=2 000') + 1.2 * F;
+    tanke(20, [[['5 cm viks upp på båda sidor.']], [['Bottnen blir 10 cm kortare.']]], 0);
+    k2rubrik(T, F, 'Bottnens sida', padL, y);
+    T.str('x-5-5=x-10', padL, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    k2rubrik(T, F, 'Volymen är 5 gånger bottnens area', padL, y);
+    T.str('5(x-10)^2=2 000', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/5', xw, '5(x-10)^2=2 000');
+    T.str('(x-10)^2=400', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Roten ur båda led ger']], [['två lösningar.']]]);
+    y += 3.0 * F;
+    y = rotRader(T, F, 'x-10', '400', '20', padL, y);
+    y = ekvOp(y, '+10', xw, 'x-10=±20');
+    T.str('x=10±20', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    xx = T.str('x_1=30', padL, y);
+    T.str('x_2=-10', xx + 1.6 * F, y);
+    T.stepEnd();
+    tanke(y, [[['En längd kan inte vara negativ.']], [['Kontroll: 20·20·5=2 000.']]]);
+    y += 2.8 * F;
+    svar(T, 'Svar: 30 cm', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-6.3 Exempel 2: cylinderns diameter (13 varianter). Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-cylinder', function (cfg, F) {
+    var d = variant(CYLINDER, cfg);
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var rad = d.h + 'π·r^2=' + d.V, xw = padL + T.adv(rad) + 1.2 * F;
+    tanke(20, [[['Jag löser ut radien först.']], [['Sedan dubblar jag den.']]], 0);
+    k2rubrik(T, F, 'Cylinderns volym', padL, y);
+    T.str('V=π·r^2·h', padL, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Sätter in V=' + d.V + ' och h=' + d.h, padL, y);
+    T.str(rad, padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '/' + d.h + 'π', xw, rad);
+    y += 0.9 * F;
+    xx = T.fracH(d.V, d.h + 'π', T.str('r^2=', padL, y), y);
+    T.str('=' + d.r2, xx, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    k2rubrik(T, F, 'En längd är positiv', padL, y - 0.2 * F);
+    xx = rotUttryck(T, F, 'r=', d.r2, padL, y);
+    T.str('=' + d.r, xx, y);
+    T.stepEnd();
+    y += 3.6 * F;
+    k2rubrik(T, F, 'Diametern är två radier', padL, y);
+    T.str('2·' + d.r + '≈' + d.D, padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: ' + d.D + ' ' + d.enh, padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-6.3 Exempel 3: gaveln. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-gavel', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('0,25x^2+3x=40') + 1.2 * F;
+    tanke(20, [[['Gaveln är en rektangel och']], [['en triangel.']]], 0);
+    k2rubrik(T, F, 'Rektangelns area', padL, y);
+    T.str('3·x=3x', padL, y);
+    T.stepEnd();
+    y += 4.8 * F;
+    k2rubrik(T, F, 'Triangelns area', padL, y - 0.6 * F);
+    xx = T.fracH('x·0,5x', '2', padL, y);
+    T.str('=0,25x^2', xx, y);
+    T.stepEnd();
+    y += 4.4 * F;
+    k2rubrik(T, F, 'Tillsammans är arean 40', padL, y);
+    T.str('0,25x^2+3x=40', padL, y);
+    T.stepEnd();
+    tanke(y, [[['Jag multiplicerar med 4, så']], [['att det står 1 framför x^2.']]]);
+    y = ekvOp(y, '·4', xw, function (yb) {
+      var q = T.str('(0,25x^2+3x)', padL, yb);
+      q = T.str('·4', q, yb, V.BLUE);
+      q = T.str('=40', q, yb);
+      T.str('·4', q, yb, V.BLUE);
+    });
+    T.str('x^2+12x=160', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-160', xw, 'x^2+12x=160');
+    T.str('x^2+12x-160=0', padL, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=12 och q=-160 i formeln', m: '-6', inre: '6^2+160', v: '196', r: '14',
+      x1: 'x_1=-6+14=8', x2: 'x_2=-6-14=-20', underVarandra: true }, tanke);
+    tanke(y, [[['En bredd kan inte vara negativ.']], [['Kontroll: 24+16=40.']]]);
+    y += 2.8 * F;
+    svar(T, 'Svar: 8 m', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ================= ma2a-6.4 Matematikens historia ================= */
+
+  /* ----- ma2a-6.4 Exempel 1: lertavlans problem. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-lertavla', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x^2+x=0,75') + 1.2 * F;
+    tanke(20, [[['Sidan är x. Då är arean x^2.']]], 0);
+    k2rubrik(T, F, 'Arean plus sidan är 0,75', padL, y);
+    T.str('x^2+x=0,75', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '-0,75', xw, 'x^2+x=0,75');
+    T.str('x^2+x-0,75=0', padL, y);
+    T.stepEnd();
+    y += 4.6 * F;
+    y = pqRader(T, F, padL, y, { rubrik: 'Sätter in p=1 och q=-0,75 i formeln', m: '-0,5', inre: '0,5^2+0,75', v: '1', r: '1',
+      x1: 'x_1=-0,5+1=0,5', x2: 'x_2=-0,5-1=-1,5', underVarandra: true }, tanke);
+    tanke(y, [[['En sida kan inte vara negativ.']], [['Kontroll: 0,25+0,5=0,75.']]]);
+    y += 2.8 * F;
+    svar(T, 'Svar: 0,5', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-6.4 Exempel 2: kvadratkomplettering. Båda lägena. */
+  window.HANDSKRIFT.registrera('ma2a-khwarizmi', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T), vagg = !!cfg.vagg, ekvOp = V.mkEkvOp(T, vagg);
+    var xw = padL + T.adv('x^2+10x=39') + 1.2 * F;
+    tanke(20, [[['Hörnet är lika brett och högt']], [['som rektanglarna är breda.']]], 0);
+    k2rubrik(T, F, 'a) Hörnet har sidan 5', padL, y);
+    T.str('5·5=25', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 25', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Lägger till hörnet i båda led', padL, y);
+    T.str('x^2+10x=39', padL, y);
+    T.stepEnd();
+    y = ekvOp(y, '+25', xw, 'x^2+10x=39');
+    T.str('x^2+10x+25=64', padL, y);
+    T.stepEnd();
+    y += 3.8 * F;
+    k2rubrik(T, F, 'Hela kvadraten har sidan x+5', padL, y);
+    T.str('(x+5)^2=64', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    y = rotRader(T, F, 'x+5', '64', '8', padL, y);
+    y = ekvOp(y, '-5', xw, 'x+5=±8');
+    T.str('x=-5±8', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: x_1=3, x_2=-13', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) En sida kan inte vara negativ', padL, y);
+    svar(T, 'Svar: x=-13', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL, ekvval: 1 };
+  });
+
+  /* ----- ma2a-6.4 Exempel 3: diagonalen på lertavlan. */
+  window.HANDSKRIFT.registrera('ma2a-diagonal', function (cfg, F) {
+    var T = V.mathTools(F), acts = T.acts, padL = T.padL, y = 250, xx;
+    var tanke = V.mkTanke(T);
+    tanke(20, [[['60^2=3 600 och 60^3=216 000.']]], 0);
+    k2rubrik(T, F, 'a) Talet i decimalform', padL, y - 0.6 * F);
+    xx = T.fracH('24', '60', T.str('1+', padL, y), y);
+    xx = T.fracH('51', '3 600', T.str('+', xx, y), y);
+    T.fracH('10', '216 000', T.str('+', xx, y), y);
+    T.stepEnd();
+    y += 3.2 * F;
+    T.str('≈1,414213', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 1,414213', padL, y);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'b) Gånger kvadratens sida', padL, y);
+    T.str('30·1,414213≈42,43', padL, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: 42,43', padL, y);
+    tanke(y, [[['Diagonalen är hypotenusa, båda']], [['kateterna är 30.']]]);
+    y += 4.4 * F;
+    k2rubrik(T, F, 'c) Pythagoras sats', padL, y);
+    T.str('d^2=30^2+30^2=1 800', padL, y);
+    T.stepEnd();
+    y += 3.0 * F;
+    xx = rotUttryck(T, F, 'd=', '1 800', padL, y);
+    T.str('≈42,43', xx, y);
+    T.stepEnd();
+    y += 2.8 * F;
+    svar(T, 'Svar: Samma värde, 42,43', padL, y);
+    return { acts: acts, contentW: 620, lastBase: y + 0.9 * F, padL: padL };
   });
 
 })();

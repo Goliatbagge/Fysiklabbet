@@ -31467,6 +31467,204 @@ window.EXITTICKETS = {
     ],
   },
 ],
+'ma2a-6.2': [
+  {
+    question: 'Hur långt är det mellan $(1,\\ 1)$ och $(4,\\ 5)$?',
+    choices: [
+      '5',
+      '7',
+      '25',
+      '$\\sqrt{7}$',
+    ],
+    correct: 0,
+    why: [
+      'Skillnaderna är 3 och 4, och $\\sqrt{9 + 16} = 5$.',
+      '$3 + 4$ är vägen längs kateterna.',
+      '25 är avståndet i kvadrat.',
+      'Skillnaderna måste kvadreras före additionen.',
+    ],
+  },
+  {
+    question: 'Vilken är mittpunkten mellan $(-2,\\ 4)$ och $(6,\\ 10)$?',
+    choices: [
+      '$(4,\\ 3)$',
+      '$(4,\\ 7)$',
+      '$(2,\\ 7)$',
+      '$(4,\\ 14)$',
+    ],
+    correct: 2,
+    why: [
+      'Här har skillnaderna halverats i stället för summorna.',
+      '$-2 + 6 = 4$ ska delas med 2.',
+      'Medelvärdena är $\\dfrac{4}{2} = 2$ och $\\dfrac{14}{2} = 7$.',
+      'Det är summorna. De ska delas med 2.',
+    ],
+  },
+  {
+    question: 'Hur stor är skillnaden i *x*-led mellan $(-3,\\ 2)$ och $(5,\\ 2)$?',
+    choices: [
+      '2',
+      '8',
+      '$-2$',
+      '15',
+    ],
+    correct: 1,
+    why: [
+      'Så blir det om minustecknet framför 3 tappas bort.',
+      '$5 - (-3) = 8$.',
+      'Det är $3 - 5$. Minustecknet framför 3 har tappats bort.',
+      'Det är en produkt, inte en skillnad.',
+    ],
+  },
+  {
+    question: 'En triangels sidor i kvadrat är 13, 13 och 26. Vad gäller?',
+    choices: [
+      'Triangeln är liksidig',
+      'Triangeln har ingen rät vinkel',
+      'Triangeln går inte att rita',
+      'Triangeln är rätvinklig',
+    ],
+    correct: 3,
+    why: [
+      'Då skulle alla tre vara lika.',
+      'Summan av de två mindre är lika med den största.',
+      'En sådan triangel finns, två sidor är lika långa.',
+      '$13 + 13 = 26$, så Pythagoras sats stämmer.',
+    ],
+  },
+],
+'ma2a-6.3': [
+  {
+    question: 'En kvadratisk platta har arean 81 dm². Hur lång är sidan?',
+    choices: [
+      '9 dm',
+      '40,5 dm',
+      '20,25 dm',
+      '$\\pm 9$ dm',
+    ],
+    correct: 0,
+    why: [
+      '$\\sqrt{81} = 9$, och en längd är positiv.',
+      'Roten ur är inte hälften.',
+      'Det är arean delat med 4, som om 81 vore omkretsen.',
+      'Ekvationen har två lösningar, men en längd är inte negativ.',
+    ],
+  },
+  {
+    question: 'En rektangel är $x$ cm bred och 5 cm längre än den är bred. Arean är 36 cm². Vilken ekvation stämmer?',
+    choices: [
+      '$5x^2 = 36$',
+      '$x^2 + 5 = 36$',
+      '$x^2 + 5x = 36$',
+      '$2x + 5 = 36$',
+    ],
+    correct: 2,
+    why: [
+      'Längden är $x + 5$, inte $5x$.',
+      'Båda termerna i parentesen ska multipliceras med $x$.',
+      '$x(x + 5) = x^2 + 5x$.',
+      'Det är summan av sidorna, inte arean.',
+    ],
+  },
+  {
+    question: 'En tank har volymen 3 m³. Hur många liter är det?',
+    choices: [
+      '300 liter',
+      '3 000 liter',
+      '30 liter',
+      '0,003 liter',
+    ],
+    correct: 1,
+    why: [
+      '1 m³ är inte 100 liter.',
+      '1 m³ är 1 000 liter.',
+      '1 m³ är inte 10 liter.',
+      'Här har volymen dividerats med 1 000.',
+    ],
+  },
+  {
+    question: 'En cylinders volym och höjd är kända. Vad är rätt uttryck för radien?',
+    choices: [
+      '$r = \\dfrac{V}{\\pi \\cdot h}$',
+      '$r = \\sqrt{V \\cdot \\pi \\cdot h}$',
+      '$r = \\dfrac{\\sqrt{V}}{\\pi \\cdot h}$',
+      '$r = \\sqrt{\\dfrac{V}{\\pi \\cdot h}}$',
+    ],
+    correct: 3,
+    why: [
+      'Det är $r^2$. Roten ur saknas.',
+      'Volymen ska divideras med $\\pi \\cdot h$.',
+      'Roten ur gäller hela bråket.',
+      'Dividera med $\\pi \\cdot h$ och dra sedan roten ur.',
+    ],
+  },
+],
+'ma2a-6.4': [
+  {
+    question: 'Vad var det nya i den grekiska matematiken?',
+    choices: [
+      'Att sambandet mellan sidorna i en rätvinklig triangel upptäcktes',
+      'Att man började räkna med negativa tal',
+      'Att man använde basen 60',
+      'Att satser skulle bevisas',
+    ],
+    correct: 3,
+    why: [
+      'Det var känt i Babylonien mer än tusen år tidigare.',
+      'Regler för negativa tal skrevs i Indien, långt senare.',
+      'Basen 60 är babylonisk.',
+      'Euklides bevisade varje sats i *Elementa*.',
+    ],
+  },
+  {
+    question: 'Vem har gett namn åt ordet algoritm?',
+    choices: [
+      'al-Khwarizmi',
+      'Euklides',
+      'Descartes',
+      'Fibonacci',
+    ],
+    correct: 0,
+    why: [
+      'Hans namn skrevs på latin som Algoritmi.',
+      'Euklides är känd för geometriboken *Elementa*.',
+      'Descartes har gett namn åt det kartesiska koordinatsystemet.',
+      'Fibonacci spred siffrorna 0 till 9 i Europa.',
+    ],
+  },
+  {
+    question: 'Vilket tal ska läggas till $x^2 + 12x$ för att det ska bli en kvadrat?',
+    choices: [
+      '6',
+      '12',
+      '36',
+      '144',
+    ],
+    correct: 2,
+    why: [
+      '6 är hörnets sida. Arean är 36.',
+      'Talet framför $x$ ska halveras och kvadreras.',
+      'Hälften av 12 är 6, och $6^2 = 36$.',
+      'Här har 12 kvadrerats utan att halveras först.',
+    ],
+  },
+  {
+    question: 'Varför räknade al-Khwarizmi bara med positiva lösningar?',
+    choices: [
+      'Ekvationerna hade bara en lösning',
+      'Han tänkte på $x$ som en längd',
+      'Han kunde inte dra roten ur tal',
+      'Negativa lösningar är alltid fel',
+    ],
+    correct: 1,
+    why: [
+      'De flesta av dem har också en negativ lösning.',
+      'I figuren är $x$ sidan i en kvadrat, och en sida är positiv.',
+      'Roten ur ingick i hans metod.',
+      'De är riktiga lösningar, men passar inte alltid sammanhanget.',
+    ],
+  },
+],
 };
 
 // Engelsk översättning (data/en/exittickets.js) läggs ovanpå när sidan visas på engelska.

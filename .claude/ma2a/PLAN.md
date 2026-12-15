@@ -244,6 +244,7 @@ Alla fyra godkända av användaren 2026-12-13 ("Ja, kör etapp 1").
 | 12 | Klar | 2026-12-14 | 4.S kapitelsammanfattning, 5.1 lägesmått och diagram (medelvärde eller median i 13 programvarianter, frekvenstabell), 5.2 spridningsmått, kvartiler, lådagram och percentiler (två lådagram jämförs, variantövning om kvartilavstånd). Kapitel 4 klart |
 | 13 | Klar | 2026-12-14 | 5.3 standardavvikelse med GeoGebra och kalkylprogram (vem är jämnast? i 13 programvarianter, stickprov med s), 5.4 normalfördelning (procentsatserna i 13 programvarianter, sannolikhetskalkylatorn, två kurvor jämförs, Galtonbrädan) |
 | 14 | Klar | 2026-12-15 | 5.5 Granska statistik kritiskt, 5.S Sammanfattning och 6.1 Pythagoras sats. 42 övningar, 8 exit tickets, 6 pennscener. Programvarianter i 5.5 exempel 2 (missvisande procent) och 6.1 exempel 2 (är hörnet rätt?). |
+| 15 | Klar | 2026-12-15 | 6.2 Avstånd i koordinatsystem, 6.3 Geometri som leder till ekvationer, 6.4 Matematikens historia och 6.S. 63 övningar, 12 exit tickets, 9 pennscener. Programvarianter i 6.2 exempel 2 (avstånd på en ritning) och 6.3 exempel 2 (cylinderns diameter). |
 
 ## 7. Så blev tekniken (etapp 1)
 

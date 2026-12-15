@@ -297593,6 +297593,1208 @@ Uttrycken är lika för alla $n$. Till exempel ger $n = 2$ sidorna 4, 3 och 5.
 **Svar:** För alla sådana $n$`,
         },
     ],
+    'ma2a-6.2': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm avståndet mellan punkterna $(2,\\ 5)$ och $(9,\\ 5)$.`,
+            answer: { value: 7, unit: 'l.e.' },
+            solution: `Punkterna har samma *y*-koordinat, så sträckan är vågrät. Avståndet är skillnaden mellan *x*-koordinaterna:
+
+$$ 9 - 2 = 7 $$
+
+**Svar:** 7 längdenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm avståndet mellan punkterna $(0,\\ 0)$ och $(3,\\ 4)$.`,
+            answer: { value: 5, unit: 'l.e.' },
+            solution: `$$ d = \\sqrt{(3 - 0)^2 + (4 - 0)^2} $$
+
+$$ d = \\sqrt{9 + 16} = \\sqrt{25} = 5 $$
+
+**Svar:** 5 längdenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken är mittpunkten mellan $(2,\\ 1)$ och $(8,\\ 5)$?`,
+            choices: [
+                `$(10,\\ 6)$`,
+                `$(5,\\ 3)$`,
+                `$(3,\\ 2)$`,
+                `$(6,\\ 4)$`,
+            ],
+            correct: 1,
+            solution: `Vi tar medelvärdet av koordinaterna:
+
+$$ x_m = \\dfrac{2 + 8}{2} = 5 $$
+
+$$ y_m = \\dfrac{1 + 5}{2} = 3 $$
+
+**Svar:** $(5,\\ 3)$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Bestäm avståndet mellan punkterna $(1,\\ 2)$ och $(7,\\ 10)$.`,
+            answer: { value: 10, unit: 'l.e.' },
+            solution: `$$ d = \\sqrt{(7 - 1)^2 + (10 - 2)^2} $$
+
+$$ d = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10 $$
+
+**Svar:** 10 längdenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken uträkning ger avståndet mellan $(1,\\ 3)$ och $(4,\\ 8)$?`,
+            choices: [
+                `$\\sqrt{5^2 + 11^2}$`,
+                `$3 + 5$`,
+                `$\\sqrt{3 + 5}$`,
+                `$\\sqrt{3^2 + 5^2}$`,
+            ],
+            correct: 3,
+            solution: `Skillnaden i *x*-led är $4 - 1 = 3$ och i *y*-led $8 - 3 = 5$. De är kateter i en rätvinklig triangel:
+
+$$ d = \\sqrt{3^2 + 5^2} $$
+
+**Svar:** $\\sqrt{3^2 + 5^2}$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Mittpunkten mellan $(4,\\ 10)$ och $(6,\\ 2)$ har koordinaterna $(5,\\ y_m)$. Bestäm $y_m$.`,
+            answer: { value: 6, unit: '' },
+            solution: `$$ y_m = \\dfrac{10 + 2}{2} = \\dfrac{12}{2} = 6 $$
+
+**Svar:** 6`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `Bestäm avståndet mellan punkterna $(2,\\ 3)$ och $(6,\\ 8)$. Svara med en decimal.`,
+            answer: { value: 6.4, unit: 'l.e.' },
+            solution: `$$ d = \\sqrt{(6 - 2)^2 + (8 - 3)^2} $$
+
+$$ d = \\sqrt{4^2 + 5^2} = \\sqrt{41} \\approx 6{,}4 $$
+
+**Svar:** 6,4 längdenheter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm avståndet mellan punkterna $(-2,\\ -3)$ och $(3,\\ 9)$.`,
+            answer: { value: 13, unit: 'l.e.' },
+            solution: `De negativa värdena sätts in med parentes:
+
+$$ d = \\sqrt{(3 - (-2))^2 + (9 - (-3))^2} $$
+
+$$ d = \\sqrt{5^2 + 12^2} = \\sqrt{25 + 144} $$
+
+$$ d = \\sqrt{169} = 13 $$
+
+**Svar:** 13 längdenheter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken är mittpunkten mellan $(-4,\\ 7)$ och $(2,\\ -1)$?`,
+            choices: [
+                `$(-1,\\ 3)$`,
+                `$(-3,\\ 4)$`,
+                `$(3,\\ 4)$`,
+                `$(1,\\ 3)$`,
+            ],
+            correct: 0,
+            solution: `$$ x_m = \\dfrac{-4 + 2}{2} = \\dfrac{-2}{2} = -1 $$
+
+$$ y_m = \\dfrac{7 + (-1)}{2} = \\dfrac{6}{2} = 3 $$
+
+**Svar:** $(-1,\\ 3)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En cirkel har medelpunkten $(2,\\ 1)$ och går genom punkten $(5,\\ 5)$. Hur stor är cirkelns radie?`,
+            answer: { value: 5, unit: 'l.e.' },
+            solution: `Radien är avståndet från medelpunkten till en punkt på cirkeln:
+
+$$ r = \\sqrt{(5 - 2)^2 + (5 - 1)^2} $$
+
+$$ r = \\sqrt{9 + 16} = \\sqrt{25} = 5 $$
+
+**Svar:** 5 längdenheter`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Sträckan $AB$ har mittpunkten $(4,\\ 3)$. Punkten $A$ är $(1,\\ 1)$. Bestäm *x*-koordinaten för $B$.`,
+            answer: { value: 7, unit: '' },
+            solution: `Mittpunktens *x*-koordinat är medelvärdet av $A$:s och $B$:s *x*-koordinater. Kalla den okända $x$:
+
+$$ \\dfrac{1 + x}{2} = 4 $$
+
+Vi multiplicerar båda led med 2:
+
+$$ 1 + x = 8 $$
+
+Vi subtraherar 1 i båda led:
+
+$$ x = 7 $$
+
+**Svar:** 7`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilken av punkterna ligger närmast origo, $(0,\\ 0)$?`,
+            choices: [
+                `$(6,\\ 0)$`,
+                `$(1,\\ 6)$`,
+                `$(4,\\ 4)$`,
+                `$(5,\\ 3)$`,
+            ],
+            correct: 2,
+            solution: `Vi jämför kvadraterna på avstånden till origo, $x^2 + y^2$:
+
+- $(4,\\ 4)$: $16 + 16 = 32$
+- $(6,\\ 0)$: $36 + 0 = 36$
+- $(1,\\ 6)$: $1 + 36 = 37$
+- $(5,\\ 3)$: $25 + 9 = 34$
+
+Minst kvadrat ger minst avstånd.
+
+**Svar:** $(4,\\ 4)$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En drönare flyger rakt från punkten $(1,\\ 2)$ till $(5,\\ 5)$ och sedan rakt till $(13,\\ 11)$. Enheten är 100 m. Hur många meter flyger den?`,
+            answer: { value: 1500, unit: 'm' },
+            solution: `Den första sträckan:
+
+$$ \\sqrt{(5 - 1)^2 + (5 - 2)^2} = \\sqrt{16 + 9} = 5 $$
+
+Den andra sträckan:
+
+$$ \\sqrt{(13 - 5)^2 + (11 - 5)^2} = \\sqrt{64 + 36} = 10 $$
+
+Tillsammans är det $5 + 10 = 15$ enheter, och varje enhet är 100 m:
+
+$$ 15 \\cdot 100 = 1\\,500 $$
+
+**Svar:** 1 500 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En triangel har hörnen $(0,\\ 0)$, $(6,\\ 0)$ och $(3,\\ 5)$. Bestäm triangelns omkrets. Svara med en decimal.`,
+            answer: { value: 17.7, unit: 'l.e.' },
+            solution: `Sidan mellan $(0,\\ 0)$ och $(6,\\ 0)$ är 6. De två andra är lika långa:
+
+$$ \\sqrt{3^2 + 5^2} = \\sqrt{34} $$
+
+$$ \\sqrt{(6 - 3)^2 + (0 - 5)^2} = \\sqrt{34} $$
+
+Omkretsen är
+
+$$ 6 + 2 \\cdot \\sqrt{34} \\approx 17{,}7 $$
+
+**Svar:** 17,7 längdenheter`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Avståndet mellan $(1,\\ 2)$ och $(a,\\ 6)$ är 5. Vilka värden kan $a$ ha?`,
+            choices: [
+                `Bara $4$`,
+                `$-2$ och $4$`,
+                `$-4$ och $2$`,
+                `$-3$ och $3$`,
+            ],
+            correct: 1,
+            solution: `Avståndsformeln i kvadrat, med avståndet 5:
+
+$$ (a - 1)^2 + (6 - 2)^2 = 5^2 $$
+
+$$ (a - 1)^2 + 16 = 25 $$
+
+Vi subtraherar 16 i båda led:
+
+$$ (a - 1)^2 = 9 $$
+
+$$ a - 1 = \\pm\\sqrt{9} $$
+
+$$ a - 1 = \\pm 3 $$
+
+Vi adderar 1 i båda led:
+
+$$ a = 1 \\pm 3 $$
+
+$$ a_1 = 4 \\qquad a_2 = -2 $$
+
+Båda värdena duger, eftersom en koordinat kan vara negativ.
+
+**Svar:** $-2$ och $4$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rätvinklig triangel har hörnen $(0,\\ 0)$, $(4,\\ 2)$ och $(a,\\ 8)$. Den räta vinkeln är vid $(4,\\ 2)$. Bestäm $a$.`,
+            answer: { value: 1, unit: '' },
+            solution: `Sidan mitt emot den räta vinkeln går mellan $(0,\\ 0)$ och $(a,\\ 8)$ och är hypotenusa. Vi skriver sidornas kvadrater:
+
+- kateterna: $4^2 + 2^2 = 20$ och $(a - 4)^2 + 6^2$
+- hypotenusan: $a^2 + 8^2 = a^2 + 64$
+
+Pythagoras sats:
+
+$$ 20 + (a - 4)^2 + 36 = a^2 + 64 $$
+
+$$ 20 + a^2 - 8a + 16 + 36 = a^2 + 64 $$
+
+$$ a^2 - 8a + 72 = a^2 + 64 $$
+
+Vi subtraherar $a^2$ och 72 i båda led:
+
+$$ -8a = -8 $$
+
+Vi dividerar båda led med $-8$:
+
+$$ a = 1 $$
+
+**Svar:** 1`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Linjen $y = 2x + 3$ går genom två punkter med *x*-koordinaterna 0 och $a$, där $a$ är positivt. Avståndet mellan punkterna är $\\sqrt{45}$. Bestäm $a$.`,
+            answer: { value: 3, unit: '' },
+            solution: `När $x = 0$ är $y = 3$, och när $x = a$ är $y = 2a + 3$. Skillnaden i *x*-led är $a$ och i *y*-led $2a + 3 - 3 = 2a$:
+
+$$ a^2 + (2a)^2 = 45 $$
+
+$$ 5a^2 = 45 $$
+
+Vi dividerar båda led med 5:
+
+$$ a^2 = 9 $$
+
+$$ a = \\pm\\sqrt{9} = \\pm 3 $$
+
+$a$ är positivt, så $a = 3$.
+
+**Svar:** 3`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En fyrhörning har hörnen $(0,\\ 0)$, $(4,\\ 3)$, $(1,\\ 7)$ och $(-3,\\ 4)$, i den ordningen. Vilken figur är det?`,
+            choices: [
+                `En rektangel som inte är en kvadrat`,
+                `En romb som inte är en kvadrat`,
+                `Ingen av sidorna är lika långa`,
+                `En kvadrat`,
+            ],
+            correct: 3,
+            solution: `Sidornas kvadrater:
+
+- $4^2 + 3^2 = 25$
+- $(1 - 4)^2 + (7 - 3)^2 = 9 + 16 = 25$
+- $(-3 - 1)^2 + (4 - 7)^2 = 16 + 9 = 25$
+- $(0 - (-3))^2 + (0 - 4)^2 = 9 + 16 = 25$
+
+Alla sidor är 5. Nu kontrollerar vi vinkeln vid $(4,\\ 3)$. Diagonalen mellan $(0,\\ 0)$ och $(1,\\ 7)$ har kvadraten $1 + 49 = 50$, och
+
+$$ 25 + 25 = 50 $$
+
+Vinkeln är rät. En fyrhörning med fyra lika långa sidor och en rät vinkel är en kvadrat.
+
+**Svar:** En kvadrat`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En cirkel har medelpunkten $(4,\\ 3)$ och går genom origo. Cirkeln skär *x*-axeln i origo och i en punkt till. Bestäm den punktens *x*-koordinat.`,
+            answer: { value: 8, unit: '' },
+            solution: `Radien är avståndet från medelpunkten till origo:
+
+$$ r = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5 $$
+
+En punkt på *x*-axeln skrivs $(x,\\ 0)$. Dess avstånd till medelpunkten ska också vara 5:
+
+$$ (x - 4)^2 + (0 - 3)^2 = 25 $$
+
+$$ (x - 4)^2 = 16 $$
+
+$$ x - 4 = \\pm\\sqrt{16} = \\pm 4 $$
+
+$$ x_1 = 8 \\qquad x_2 = 0 $$
+
+$x = 0$ är origo, så den andra punkten har $x = 8$.
+
+**Svar:** 8`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Punkterna $A = (1,\\ 1)$ och $B = (9,\\ 7)$ är ändpunkter på diametern i en cirkel. Bestäm cirkelns area uttryckt som ett tal gånger $\\pi$. Vilket är talet?`,
+            answer: { value: 25, unit: '' },
+            solution: `Diametern är avståndet mellan $A$ och $B$:
+
+$$ d = \\sqrt{(9 - 1)^2 + (7 - 1)^2} = \\sqrt{64 + 36} = \\sqrt{100} = 10 $$
+
+Radien är hälften, 5. Arean är
+
+$$ \\pi \\cdot r^2 = \\pi \\cdot 5^2 = 25\\pi $$
+
+**Svar:** 25`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En punkt på *y*-axeln ligger lika långt från $(2,\\ 1)$ som från $(4,\\ 5)$. Bestäm punktens *y*-koordinat.`,
+            answer: { value: 4.5, unit: '' },
+            solution: `En punkt på *y*-axeln skrivs $(0,\\ y)$. Avstånden är lika, så deras kvadrater är också lika:
+
+$$ 2^2 + (y - 1)^2 = 4^2 + (y - 5)^2 $$
+
+$$ 4 + y^2 - 2y + 1 = 16 + y^2 - 10y + 25 $$
+
+$$ y^2 - 2y + 5 = y^2 - 10y + 41 $$
+
+Vi subtraherar $y^2$ och 5 i båda led, och adderar $10y$:
+
+$$ 8y = 36 $$
+
+Vi dividerar båda led med 8:
+
+$$ y = 4{,}5 $$
+
+**Svar:** 4,5`,
+        },
+    ],
+    'ma2a-6.3': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är 8 cm bred och har arean 120 cm². Hur lång är den?`,
+            answer: { value: 15, unit: 'cm' },
+            solution: `Kalla längden $x$. Arean är bredden gånger längden:
+
+$$ 8 \\cdot x = 120 $$
+
+Vi dividerar båda led med 8:
+
+$$ x = 15 $$
+
+**Svar:** 15 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En triangel har basen 10 cm och arean 35 cm². Hur hög är den?`,
+            answer: { value: 7, unit: 'cm' },
+            solution: `Kalla höjden $x$:
+
+$$ \\dfrac{10 \\cdot x}{2} = 35 $$
+
+$$ 5x = 35 $$
+
+Vi dividerar båda led med 5:
+
+$$ x = 7 $$
+
+**Svar:** 7 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En låda har formen av ett rätblock. Bottnen är 4 dm gånger 5 dm. Lådan rymmer 60 liter. Hur hög är den?`,
+            answer: { value: 3, unit: 'dm' },
+            solution: `60 liter är 60 dm³. Kalla höjden $x$:
+
+$$ 4 \\cdot 5 \\cdot x = 60 $$
+
+$$ 20x = 60 $$
+
+Vi dividerar båda led med 20:
+
+$$ x = 3 $$
+
+**Svar:** 3 dm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En kub har volymen 64 cm³. Hur lång är kubens sida?`,
+            answer: { value: 4, unit: 'cm' },
+            solution: `Kalla sidan $x$. Volymen är $x^3$:
+
+$$ x^3 = 64 $$
+
+Vi söker det tal som upphöjt till 3 blir 64, och $4 \\cdot 4 \\cdot 4 = 64$:
+
+$$ x = 4 $$
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `En rektangel är dubbelt så lång som den är bred. Bredden är $x$ cm och arean 50 cm². Vilken ekvation stämmer?`,
+            choices: [
+                `$2x^2 = 50$`,
+                `$3x = 50$`,
+                `$4x^2 = 50$`,
+                `$x + 2x = 50$`,
+            ],
+            correct: 0,
+            solution: `Längden är $2x$. Arean är bredden gånger längden:
+
+$$ x \\cdot 2x = 2x^2 $$
+
+**Svar:** $2x^2 = 50$`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Hur många liter rymmer en behållare med volymen 0,25 m³?`,
+            choices: [
+                `25 liter`,
+                `2,5 liter`,
+                `250 liter`,
+                `2 500 liter`,
+            ],
+            correct: 2,
+            solution: `1 m³ är 1 000 dm³, alltså 1 000 liter:
+
+$$ 0{,}25 \\cdot 1\\,000 = 250 $$
+
+**Svar:** 250 liter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'räknare',
+            question: `En cirkelrund duk har arean 2,0 m². Hur stor är radien? Svara med två värdesiffror.`,
+            answer: { value: 0.8, unit: 'm' },
+            solution: `$$ \\pi \\cdot r^2 = 2{,}0 $$
+
+Vi dividerar båda led med $\\pi$:
+
+$$ r^2 = \\dfrac{2{,}0}{\\pi} $$
+
+$$ r = \\sqrt{\\dfrac{2{,}0}{\\pi}} \\approx 0{,}80 $$
+
+**Svar:** 0,80 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En rektangel är tre gånger så lång som den är bred. Arean är 48 cm². Hur bred är den?`,
+            answer: { value: 4, unit: 'cm' },
+            solution: `Bredden är $x$ och längden $3x$:
+
+$$ x \\cdot 3x = 48 $$
+
+$$ 3x^2 = 48 $$
+
+Vi dividerar båda led med 3:
+
+$$ x^2 = 16 $$
+
+En längd är positiv:
+
+$$ x = \\sqrt{16} = 4 $$
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `<svg viewBox="-41 -123 224 149" width="304" height="202" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sidorna 12 cm och 8 cm. I ett hörn är en kvadrat med sidan x bortskuren."><path d="M0 0 H180 V-72 H132 V-120 H0 Z" fill="#e9f0dc" stroke="#2b3a4a" stroke-width="2"/><text x="90" y="19" font-size="14" text-anchor="middle" fill="#1f2530">12 cm</text><text x="-8" y="-55" font-size="14" text-anchor="end" fill="#1f2530">8 cm</text><text x="156" y="-80" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="125" y="-91" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text></svg>
+
+Ur en rektangel med sidorna 12 cm och 8 cm skärs en kvadrat med sidan $x$ cm bort i ett hörn. Arean som är kvar är 80 cm². Bestäm $x$.`,
+            answer: { value: 4, unit: 'cm' },
+            solution: `Rektangelns area är $12 \\cdot 8 = 96$ cm². Den bortskurna kvadraten är $x^2$:
+
+$$ 96 - x^2 = 80 $$
+
+Vi adderar $x^2$ och subtraherar 80 i båda led:
+
+$$ 16 = x^2 $$
+
+En längd är positiv:
+
+$$ x = \\sqrt{16} = 4 $$
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En triangel är 6 cm längre i basen än den är hög. Arean är 20 cm². Hur hög är triangeln?`,
+            answer: { value: 4, unit: 'cm' },
+            solution: `Höjden är $x$ och basen $x + 6$:
+
+$$ \\dfrac{x(x + 6)}{2} = 20 $$
+
+Vi multiplicerar båda led med 2 och multiplicerar in $x$:
+
+$$ x^2 + 6x = 40 $$
+
+$$ x^2 + 6x - 40 = 0 $$
+
+*pq*-formeln med $p = 6$ och $q = -40$:
+
+$$ x = -3 \\pm \\sqrt{3^2 + 40} $$
+
+$$ x = -3 \\pm \\sqrt{49} = -3 \\pm 7 $$
+
+$$ x_1 = 4 \\qquad x_2 = -10 $$
+
+En höjd kan inte vara negativ.
+
+**Svar:** 4 cm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En akvarielåda har kvadratisk botten och är 5 dm hög. Den ska rymma 180 liter. Hur lång ska bottnens sida vara?`,
+            answer: { value: 6, unit: 'dm' },
+            solution: `180 liter är 180 dm³. Kalla bottnens sida $x$:
+
+$$ 5x^2 = 180 $$
+
+Vi dividerar båda led med 5:
+
+$$ x^2 = 36 $$
+
+En längd är positiv:
+
+$$ x = \\sqrt{36} = 6 $$
+
+**Svar:** 6 dm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En sandhög har formen av en kon. Den är 1,2 m hög och innehåller 3,0 m³ sand. Hur stor är radien? Svara med två värdesiffror.`,
+            answer: { value: 1.5, unit: 'm' },
+            solution: `$$ \\dfrac{\\pi \\cdot r^2 \\cdot 1{,}2}{3} = 3{,}0 $$
+
+Vi multiplicerar båda led med 3:
+
+$$ \\pi \\cdot r^2 \\cdot 1{,}2 = 9{,}0 $$
+
+Vi dividerar båda led med $\\pi \\cdot 1{,}2$:
+
+$$ r^2 = \\dfrac{9{,}0}{\\pi \\cdot 1{,}2} $$
+
+$$ r = \\sqrt{\\dfrac{9{,}0}{\\pi \\cdot 1{,}2}} \\approx 1{,}5 $$
+
+**Svar:** 1,5 m`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `En klotformad lampa ska ha volymen 4,0 dm³. Hur stor är radien? Svara med två värdesiffror.`,
+            answer: { value: 0.98, unit: 'dm' },
+            solution: `$$ \\dfrac{4 \\cdot \\pi \\cdot r^3}{3} = 4{,}0 $$
+
+Vi multiplicerar båda led med 3:
+
+$$ 4 \\cdot \\pi \\cdot r^3 = 12 $$
+
+Vi dividerar båda led med $4\\pi$:
+
+$$ r^3 = \\dfrac{12}{4\\pi} $$
+
+Vi upphöjer båda led till $\\dfrac{1}{3}$:
+
+$$ r = \\left(\\frac{12}{4\\pi}\\right)^{\\frac{1}{3}} \\approx 0{,}98 $$
+
+**Svar:** 0,98 dm`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `En cylinder ska rymma dubbelt så mycket, men ha samma höjd. Vad ska radien multipliceras med?`,
+            choices: [
+                `2`,
+                `$\\sqrt{2}$`,
+                `4`,
+                `$\\dfrac{1}{2}$`,
+            ],
+            correct: 1,
+            solution: `Volymen är $\\pi \\cdot r^2 \\cdot h$. Höjden är densamma, så $r^2$ ska bli dubbelt så stort. Multipliceras radien med $\\sqrt{2}$ blir det
+
+$$ (\\sqrt{2} \\cdot r)^2 = 2r^2 $$
+
+**Svar:** $\\sqrt{2}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `<svg viewBox="-3 -3 138 182" width="187" height="247" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En tavla som är 20 cm bred och 30 cm hög med en ram som är x cm bred runt om."><rect x="0" y="0" width="132" height="176" fill="#e8dcc6" stroke="#2b3a4a" stroke-width="2"/><rect x="22" y="22" width="88" height="132" fill="#cfe1f2" stroke="#2b3a4a" stroke-width="1.6"/><text x="66" y="145.2" font-size="13" text-anchor="middle" fill="#1f2530">20 cm</text><text x="26.4" y="88" font-size="13" text-anchor="start" fill="#1f2530">30 cm</text><text x="66" y="15.8" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="11" y="92.4" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text></svg>
+
+En tavla är 20 cm bred och 30 cm hög. Runt om sitter en ram som är $x$ cm bred. Ramens area är lika stor som tavlans. Hur bred är ramen?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Tavlans area är $20 \\cdot 30 = 600$ cm². Med ramen är arean dubbelt så stor, 1 200 cm². Hela bredden är $20 + 2x$ och hela höjden $30 + 2x$:
+
+$$ (20 + 2x)(30 + 2x) = 1\\,200 $$
+
+$$ 600 + 40x + 60x + 4x^2 = 1\\,200 $$
+
+Vi subtraherar 1 200 i båda led:
+
+$$ 4x^2 + 100x - 600 = 0 $$
+
+Vi dividerar båda led med 4:
+
+$$ x^2 + 25x - 150 = 0 $$
+
+*pq*-formeln med $p = 25$ och $q = -150$:
+
+$$ x = -12{,}5 \\pm \\sqrt{12{,}5^2 + 150} $$
+
+$$ x = -12{,}5 \\pm \\sqrt{306{,}25} = -12{,}5 \\pm 17{,}5 $$
+
+$$ x_1 = 5 \\qquad x_2 = -30 $$
+
+En bredd kan inte vara negativ.
+
+**Svar:** 5 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `<svg viewBox="-25 -93 260 119" width="353" height="162" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tvärsnittet av ett dike med formen av ett parallelltrapets. Bottnen är x meter bred, djupet är x meter och bredden upptill är 3x meter."><polygon points="0,-70 70,0 140,0 210,-70" fill="#e3d3b8"/><path d="M-22 -70 H0 L70 0 H140 L210 -70 H232" fill="none" stroke="#2b3a4a" stroke-width="2.2" stroke-linejoin="round"/><line x1="105" y1="0" x2="105" y2="-70" stroke="#2b3a4a" stroke-width="1.3" stroke-dasharray="5 4"/><line x1="0" y1="-70" x2="210" y2="-70" stroke="#2b3a4a" stroke-width="1.3" stroke-dasharray="5 4"/><text x="105" y="19" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="112" y="-30" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="105" y="-78" font-size="14" text-anchor="middle" fill="#1f2530">3<tspan font-style="italic">x</tspan></text></svg>
+
+Figuren visar tvärsnittet av ett dike. Bottnen är $x$ m bred, djupet är $x$ m och bredden upptill är $3x$ m. Diket är 50 m långt. När det grävs tas 25 m³ jord bort. Hur djupt är diket?`,
+            answer: { value: 0.5, unit: 'm' },
+            solution: `Dela tvärsnittet i en kvadrat i mitten och två lika stora trianglar. Kvadraten har arean $x^2$. Varje triangel har basen $\\dfrac{3x - x}{2} = x$ och höjden $x$, så de två trianglarna är tillsammans $x^2$. Tvärsnittets area är
+
+$$ x^2 + x^2 = 2x^2 $$
+
+Volymen är arean gånger längden:
+
+$$ 2x^2 \\cdot 50 = 25 $$
+
+$$ 100x^2 = 25 $$
+
+Vi dividerar båda led med 100:
+
+$$ x^2 = 0{,}25 $$
+
+$$ x = \\sqrt{0{,}25} = 0{,}5 $$
+
+**Svar:** 0,5 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En cylinder är lika hög som sin diameter. Volymen är $16\\pi$ cm³. Hur stor är radien?`,
+            answer: { value: 2, unit: 'cm' },
+            solution: `Höjden är lika med diametern, $h = 2r$:
+
+$$ \\pi \\cdot r^2 \\cdot 2r = 16\\pi $$
+
+$$ 2\\pi r^3 = 16\\pi $$
+
+Vi dividerar båda led med $2\\pi$:
+
+$$ r^3 = 8 $$
+
+Eftersom $2 \\cdot 2 \\cdot 2 = 8$ är
+
+$$ r = 2 $$
+
+**Svar:** 2 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En ståltråd är 40 cm lång. Den klipps i två delar, och varje del böjs till en kvadrat. Kvadraterna har tillsammans arean 58 cm². Hur lång sida har den största kvadraten?`,
+            answer: { value: 7, unit: 'cm' },
+            solution: `Kalla den ena kvadratens sida $x$. Den använder $4x$ cm tråd, så $40 - 4x$ cm är kvar till den andra. Dess sida är
+
+$$ \\dfrac{40 - 4x}{4} = 10 - x $$
+
+Areorna är tillsammans 58 cm²:
+
+$$ x^2 + (10 - x)^2 = 58 $$
+
+$$ x^2 + 100 - 20x + x^2 = 58 $$
+
+Vi subtraherar 58 i båda led:
+
+$$ 2x^2 - 20x + 42 = 0 $$
+
+Vi dividerar båda led med 2:
+
+$$ x^2 - 10x + 21 = 0 $$
+
+*pq*-formeln med $p = -10$ och $q = 21$:
+
+$$ x = 5 \\pm \\sqrt{5^2 - 21} $$
+
+$$ x = 5 \\pm \\sqrt{4} = 5 \\pm 2 $$
+
+$$ x_1 = 7 \\qquad x_2 = 3 $$
+
+Den ena kvadraten har sidan 7 cm och den andra 3 cm.
+
+**Svar:** 7 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En kubs sida ökas med 1 cm. Volymen ökar då med 37 cm³. Hur lång var sidan från början?`,
+            choices: [
+                `4 cm`,
+                `6 cm`,
+                `$\\sqrt{12}$ cm`,
+                `3 cm`,
+            ],
+            correct: 3,
+            solution: `Kalla sidan från början $x$. Den nya volymen är
+
+$$ (x + 1)^3 = (x + 1)(x^2 + 2x + 1) = x^3 + 3x^2 + 3x + 1 $$
+
+Ökningen är 37:
+
+$$ x^3 + 3x^2 + 3x + 1 - x^3 = 37 $$
+
+$$ 3x^2 + 3x - 36 = 0 $$
+
+Vi dividerar båda led med 3:
+
+$$ x^2 + x - 12 = 0 $$
+
+*pq*-formeln med $p = 1$ och $q = -12$:
+
+$$ x = -0{,}5 \\pm \\sqrt{0{,}5^2 + 12} $$
+
+$$ x = -0{,}5 \\pm \\sqrt{12{,}25} = -0{,}5 \\pm 3{,}5 $$
+
+$$ x_1 = 3 \\qquad x_2 = -4 $$
+
+Kontroll: $4^3 - 3^3 = 64 - 27 = 37$.
+
+**Svar:** 3 cm`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rund studsmatta har radien $r$ m. Runt den ska det finnas en 2 m bred säkerhetszon. Studsmattan och zonen har tillsammans arean $25\\pi$ m². Hur stor är studsmattans radie?`,
+            answer: { value: 3, unit: 'm' },
+            solution: `Studsmattan och zonen bildar en cirkel med radien $r + 2$:
+
+$$ \\pi(r + 2)^2 = 25\\pi $$
+
+Vi dividerar båda led med $\\pi$:
+
+$$ (r + 2)^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ r + 2 = \\pm\\sqrt{25} $$
+
+$$ r + 2 = \\pm 5 $$
+
+Vi subtraherar 2 i båda led:
+
+$$ r_1 = 3 \\qquad r_2 = -7 $$
+
+En radie kan inte vara negativ.
+
+**Svar:** 3 m`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En rektangulär plåt är 40 cm bred. Två lika breda kanter viks upp vinkelrätt så att det blir en ränna. Rännans tvärsnitt är en rektangel med arean 150 cm². Kanterna är högst 10 cm. Hur höga är de?`,
+            answer: { value: 5, unit: 'cm' },
+            solution: `Kalla kanternas höjd $x$. Två kanter viks upp, så bottnen blir $40 - 2x$:
+
+$$ x(40 - 2x) = 150 $$
+
+$$ 40x - 2x^2 = 150 $$
+
+Vi samlar allt i högra ledet:
+
+$$ 0 = 2x^2 - 40x + 150 $$
+
+Vi dividerar båda led med 2 och byter plats på leden:
+
+$$ x^2 - 20x + 75 = 0 $$
+
+*pq*-formeln med $p = -20$ och $q = 75$:
+
+$$ x = 10 \\pm \\sqrt{10^2 - 75} $$
+
+$$ x = 10 \\pm \\sqrt{25} = 10 \\pm 5 $$
+
+$$ x_1 = 15 \\qquad x_2 = 5 $$
+
+Kanterna är högst 10 cm, så $x = 5$.
+
+**Svar:** 5 cm`,
+        },
+    ],
+    'ma2a-6.4': [
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket folk löste problem som motsvarar andragradsekvationer redan för nästan 4 000 år sedan?`,
+            choices: [
+                `Babylonierna`,
+                `Grekerna`,
+                `Romarna`,
+                `Vikingarna`,
+            ],
+            correct: 0,
+            solution: `På babyloniska lertavlor från cirka 1800 f.Kr. finns uppgifter om kvadrater och rektanglar som motsvarar andragradsekvationer.
+
+**Svar:** Babylonierna`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Varifrån kommer ordet algebra?`,
+            choices: [
+                `Från namnet på en grekisk matematiker`,
+                `Från det latinska ordet för bokstav`,
+                `Från titeln på en bok av al-Khwarizmi`,
+                `Från en fransk stad`,
+            ],
+            correct: 2,
+            solution: `Boken skrevs i Bagdad cirka år 820. Ordet *al-jabr* i titeln blev algebra.
+
+**Svar:** Från titeln på en bok av al-Khwarizmi`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Babylonierna räknade med basen 60. Talet 2, 30 betyder $2 \\cdot 60 + 30$. Vilket tal är det?`,
+            answer: { value: 150, unit: '' },
+            solution: `$$ 2 \\cdot 60 + 30 = 120 + 30 = 150 $$
+
+Det är samma sak som att 2 timmar och 30 minuter är 150 minuter.
+
+**Svar:** 150`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vad bidrog Descartes med 1637?`,
+            choices: [
+                `Han uppfann siffran noll`,
+                `Han kopplade ihop ekvationer med kurvor`,
+                `Han bevisade Pythagoras sats först av alla`,
+                `Han införde likhetstecknet`,
+            ],
+            correct: 1,
+            solution: `Descartes visade att geometriska kurvor kan beskrivas med ekvationer. Det är grunden till att vi ritar grafer i koordinatsystem.
+
+**Svar:** Han kopplade ihop ekvationer med kurvor.`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `I det gamla Egypten beräknades arean av en cirkel som $\\left(\\frac{8}{9} \\cdot d\\right)^2$, där $d$ är diametern. Vilken area ger metoden när $d = 9$?`,
+            answer: { value: 64, unit: 'areaenheter' },
+            solution: `$$ \\left(\\frac{8}{9} \\cdot 9\\right)^2 = 8^2 = 64 $$
+
+Med $\\pi$ blir arean cirka 63,6, så metoden var bra.
+
+**Svar:** 64 areaenheter`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Egyptiska lantmätare sägs ha gjort räta vinklar med ett rep med 12 lika långa delar, som spändes till en triangel med sidorna 3, 4 och 5. Vilket värde har $3^2 + 4^2$?`,
+            answer: { value: 25, unit: '' },
+            solution: `$$ 3^2 + 4^2 = 9 + 16 = 25 $$
+
+Det är lika med $5^2$, så triangeln är rätvinklig.
+
+**Svar:** 25`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `al-Khwarizmi skrev sin bok cirka år 820 och Descartes sin år 1637. Ungefär hur många år ligger mellan dem?`,
+            answer: { value: 817, unit: 'år' },
+            solution: `$$ 1\\,637 - 820 = 817 $$
+
+**Svar:** Cirka 817 år`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `al-Khwarizmi lade till ett hörn för att göra figuren för $x^2 + 8x$ till en hel kvadrat. Hur stor area har hörnet?`,
+            choices: [
+                `8`,
+                `64`,
+                `4`,
+                `16`,
+            ],
+            correct: 3,
+            solution: `De två rektanglarna är tillsammans $8x$, alltså $4x$ var. Hörnet är då en kvadrat med sidan 4:
+
+$$ 4 \\cdot 4 = 16 $$
+
+Kontroll: $(x + 4)^2 = x^2 + 8x + 16$.
+
+**Svar:** 16`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Lös ekvationen $x^2 + 6x = 16$. Svara med den positiva lösningen, den som al-Khwarizmi räknade med.`,
+            answer: { value: 2, unit: '' },
+            solution: `Hälften av 6 är 3, så hörnet som saknas är $3 \\cdot 3 = 9$. Vi adderar 9 i båda led:
+
+$$ x^2 + 6x + 9 = 25 $$
+
+$$ (x + 3)^2 = 25 $$
+
+Vi drar roten ur båda led:
+
+$$ x + 3 = \\pm\\sqrt{25} $$
+
+$$ x + 3 = \\pm 5 $$
+
+Vi subtraherar 3 i båda led:
+
+$$ x_1 = 2 \\qquad x_2 = -8 $$
+
+**Svar:** 2`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Ett babyloniskt problem: Jag har dragit bort kvadratens sida från kvadratens area. Det som är kvar är 870. Hur lång är sidan?`,
+            answer: { value: 30, unit: '' },
+            solution: `Kalla sidan $x$:
+
+$$ x^2 - x = 870 $$
+
+$$ x^2 - x - 870 = 0 $$
+
+*pq*-formeln med $p = -1$ och $q = -870$:
+
+$$ x = 0{,}5 \\pm \\sqrt{0{,}5^2 + 870} $$
+
+$$ x = 0{,}5 \\pm \\sqrt{870{,}25} = 0{,}5 \\pm 29{,}5 $$
+
+$$ x_1 = 30 \\qquad x_2 = -29 $$
+
+En sida kan inte vara negativ.
+
+**Svar:** 30`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `På lertavlan Plimpton 322 finns en rätvinklig triangel där den ena kateten är 119 och hypotenusan 169. Hur lång är den andra kateten?`,
+            answer: { value: 120, unit: '' },
+            solution: `$$ a^2 = 169^2 - 119^2 = 28\\,561 - 14\\,161 = 14\\,400 $$
+
+$$ a = \\sqrt{14\\,400} = 120 $$
+
+**Svar:** 120`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Arkimedes visade att $\\pi$ är lite mindre än $\\dfrac{22}{7}$. Hur många procent större än $\\pi$ är $\\dfrac{22}{7}$? Svara med två decimaler.`,
+            answer: { value: 0.04, unit: '%' },
+            solution: `Vi delar närmevärdet med $\\pi$:
+
+$$ \\dfrac{22}{7 \\cdot \\pi} \\approx 1{,}0004 $$
+
+Förändringsfaktorn 1,0004 betyder 0,04 % större.
+
+**Svar:** 0,04 %`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'räknare',
+            question: `Eratosthenes räknade ut jordens omkrets cirka 240 f.Kr. Solen stod rakt ovanför staden Syene, men i Alexandria lutade solstrålarna 7,2°. Avståndet mellan städerna var 5 000 stadier. Hur lång blev omkretsen i stadier?`,
+            answer: { value: 250000, unit: 'stadier' },
+            solution: `Vinkeln 7,2° motsvarar avståndet 5 000 stadier. Ett helt varv är 360°:
+
+$$ \\dfrac{360}{7{,}2} = 50 $$
+
+Omkretsen är alltså 50 gånger så lång som avståndet:
+
+$$ 50 \\cdot 5\\,000 = 250\\,000 $$
+
+**Svar:** 250 000 stadier`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vad är skillnaden mellan ett bevis och att pröva många exempel?`,
+            choices: [
+                `Beviset visar att det gäller i alla fall`,
+                `Beviset är ett extra svårt exempel`,
+                `Det är ingen skillnad om exemplen är många`,
+                `Beviset behövs bara i geometri`,
+            ],
+            correct: 0,
+            solution: `Hur många exempel man än prövar kan nästa vara ett undantag. Ett bevis följer logiskt ur det som redan är känt och gäller därför alltid.
+
+**Svar:** Beviset visar att det gäller i alla fall.`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Babylonierna sökte ofta två tal när summan och produkten var kända. Summan är 16 och produkten är 60. Bestäm det största talet.`,
+            answer: { value: 10, unit: '' },
+            solution: `Kalla det ena talet $x$. Det andra är $16 - x$:
+
+$$ x(16 - x) = 60 $$
+
+$$ 16x - x^2 = 60 $$
+
+Vi samlar allt i högra ledet och byter plats på leden:
+
+$$ x^2 - 16x + 60 = 0 $$
+
+*pq*-formeln med $p = -16$ och $q = 60$:
+
+$$ x = 8 \\pm \\sqrt{8^2 - 60} $$
+
+$$ x = 8 \\pm \\sqrt{4} = 8 \\pm 2 $$
+
+$$ x_1 = 10 \\qquad x_2 = 6 $$
+
+Talen är 10 och 6.
+
+**Svar:** 10`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Skriv $x^2 + px$ som en kvadrat med al-Khwarizmis metod. Vilket tal ska läggas till?`,
+            choices: [
+                `$\\dfrac{p}{2}$`,
+                `$p^2$`,
+                `$\\left(\\frac{p}{2}\\right)^2$`,
+                `$2p$`,
+            ],
+            correct: 2,
+            solution: `De två rektanglarna är tillsammans $px$, så varje rektangel har bredden $\\dfrac{p}{2}$. Hörnet som saknas är en kvadrat med den sidan:
+
+$$ \\left(\\frac{p}{2}\\right)^2 $$
+
+Det är därför samma tal finns under rottecknet i *pq*-formeln.
+
+**Svar:** $\\left(\\frac{p}{2}\\right)^2$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `En gammal gåta berättar om matematikern Diofantos liv. Han var barn i $\\dfrac{1}{6}$ av livet och ung i $\\dfrac{1}{12}$. Efter ytterligare $\\dfrac{1}{7}$ gifte han sig, och 5 år senare fick han en son. Sonen levde hälften så länge som fadern, och Diofantos dog 4 år efter sonen. Hur gammal blev Diofantos?`,
+            answer: { value: 84, unit: 'år' },
+            solution: `Kalla åldern $x$. Alla delar av livet är tillsammans hela livet:
+
+$$ \\dfrac{x}{6} + \\dfrac{x}{12} + \\dfrac{x}{7} + 5 + \\dfrac{x}{2} + 4 = x $$
+
+Den minsta gemensamma nämnaren är 84. Vi multiplicerar båda led med 84:
+
+$$ 14x + 7x + 12x + 420 + 42x + 336 = 84x $$
+
+$$ 75x + 756 = 84x $$
+
+Vi subtraherar $75x$ i båda led:
+
+$$ 756 = 9x $$
+
+Vi dividerar båda led med 9:
+
+$$ x = 84 $$
+
+**Svar:** 84 år`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Babylonierna beräknade rötter genom att gissa och förbättra. En gissning $g$ för $\\sqrt{2}$ förbättras till medelvärdet av $g$ och $\\dfrac{2}{g}$. Börja med $g = 1{,}5$ och förbättra två gånger. Vilket värde får du? Svara med fem decimaler.`,
+            answer: { value: 1.41422, unit: '' },
+            solution: `Första förbättringen:
+
+$$ \\dfrac{1{,}5 + \\dfrac{2}{1{,}5}}{2} = 1{,}41666\\ldots $$
+
+Andra förbättringen, med det oavrundade värdet:
+
+$$ \\dfrac{1{,}41666\\ldots + \\dfrac{2}{1{,}41666\\ldots}}{2} = 1{,}414215\\ldots \\approx 1{,}41422 $$
+
+Det rätta värdet är $\\sqrt{2} = 1{,}414213\\ldots$, så två steg räcker till ett mycket bra närmevärde.
+
+**Svar:** 1,41422`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Brahmagupta räknade med negativa tal på 600-talet. I Europa tvekade man om dem ännu på 1500-talet. Vilken av ekvationerna saknar lösning om negativa tal inte är tillåtna?`,
+            choices: [
+                `$x^2 - 7x + 12 = 0$`,
+                `$x^2 + 7x + 12 = 0$`,
+                `$x^2 + x - 12 = 0$`,
+                `$x^2 - x - 12 = 0$`,
+            ],
+            correct: 1,
+            solution: `Är $x$ positivt är $x^2$, $7x$ och 12 alla positiva. Summan kan då aldrig bli 0. Lösningarna till $x^2 + 7x + 12 = 0$ är $-3$ och $-4$.
+
+De andra tre ekvationerna har minst en positiv lösning: 3 och 4, sedan 3, och sist 4.
+
+**Svar:** $x^2 + 7x + 12 = 0$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Det berättas att Gauss som skolpojke snabbt räknade ut $1 + 2 + 3 + \\ldots + 100$. Han parade ihop talen: $1 + 100$, $2 + 99$ och så vidare. Använd samma idé för att beräkna summan av alla heltal från 1 till 60.`,
+            answer: { value: 1830, unit: '' },
+            solution: `Varje par har summan $1 + 60 = 61$. De 60 talen bildar 30 par:
+
+$$ 30 \\cdot 61 = 1\\,830 $$
+
+**Svar:** 1 830`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'räknare',
+            question: `Summan av de $n$ första positiva heltalen är $\\dfrac{n(n + 1)}{2}$. Formeln var känd redan i antiken. För vilket $n$ är summan 78?`,
+            answer: { value: 12, unit: '' },
+            solution: `$$ \\dfrac{n(n + 1)}{2} = 78 $$
+
+Vi multiplicerar båda led med 2 och multiplicerar in $n$:
+
+$$ n^2 + n = 156 $$
+
+$$ n^2 + n - 156 = 0 $$
+
+*pq*-formeln med $p = 1$ och $q = -156$:
+
+$$ n = -0{,}5 \\pm \\sqrt{0{,}5^2 + 156} $$
+
+$$ n = -0{,}5 \\pm \\sqrt{156{,}25} = -0{,}5 \\pm 12{,}5 $$
+
+$$ n_1 = 12 \\qquad n_2 = -13 $$
+
+Antalet tal är positivt.
+
+**Svar:** 12`,
+        },
+    ],
 };
 
 // Engelsk översättning (data/en/ovningar.js) läggs ovanpå när sidan visas på engelska.

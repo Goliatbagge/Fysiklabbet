@@ -449,7 +449,7 @@
         // simuleringssidorna; de inbäddade simuleringarna räknas inte.
         const FAKTA = (() => {
             const runda = n => n >= 50 ? 'över ' + (Math.floor((n - 1) / 10) * 10) : String(n);
-            const alias = Object.assign({}, window.MA1A_ALIAS, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
+            const alias = Object.assign({}, window.MA1A_ALIAS, window.MA2A_ALIAS, window.MA1B_ALIAS, window.MA2B_ALIAS, window.MA3B_ALIAS, window.FY1_ALIAS);
             const kod = window.SOK_COURSE_CODE;
             const genomgangar = kod ? KATALOG.filter(a => !alias[kod(a.course) + '-' + a.num] && !/S$/.test(a.num)).length : 0;
             const simsidor = new Set((window.SOK_INDEX || [])
@@ -460,6 +460,7 @@
         })();
 
         const UPDATES = [
+            { date: '2026-12-15', href: 'katalog.html?id=ma2a', title: 'Ny nivå: Matematik nivå 2a för yrkesprogrammen', text: 'Nu kan du som läser ett yrkesprogram fortsätta med Matematik nivå 2a. Välj ditt program, så handlar många av exemplen och övningarna om ditt yrkesområde. Sex kapitel med genomgångar, pennlösningar, övningar i tre nivåer och snabbkoll: andragradsekvationer, räta linjer och ekvationssystem, funktioner, potenser och exponentialekvationer, statistik och geometri. Det nationella provet i Ma 2a från våren 2022 är också löst steg för steg.' },
             { date: '2026-12-14', href: 'katalog.html?id=fy2-3.6&block=kompassledare', title: 'Ny simulering: kompassen under ledaren', text: 'I avsnittet om det jordmagnetiska fältet i Fysik nivå 2 ligger nu en ledare över en kompass. Ändra strömmen och avståndet, byt strömriktning och se nålen vridas mellan jordens fält och ledarens fält. Pilarna visar de två fälten i samma skala, och sedd söderifrån syns hur långt ovanför kompassen ledaren ligger. Så mäter man jordfältets horisontalkomposant. Avsnittet har också fått ett nytt exempel om inklinationen i Stockholm.' },
             { date: '2026-12-14', href: 'katalog.html?id=fy2-3.5&block=genomgang-film', title: 'Genomgång på film: strömförande ledare i magnetfält', text: 'Avsnittet om strömförande ledare i magnetfält i Fysik nivå 2 finns nu också som film, överst i avsnittet. Se varför ett magnetfält ger en kraft på en ledare som det går ström i, och hur formeln F = B · I · l följer av kraften på varje laddning. Filmen visar hur högerhandsregeln ger kraftens riktning, hur ledarens eget fält och magnetens fält lägger ihop sig, och varför två parallella ledare dras mot varandra när strömmarna går åt samma håll.' },
             { date: '2026-12-14', href: 'katalog.html?id=fy2-3.3&block=stromslinga3d', title: 'Ny simulering: strömslingan och dess magnetfält i 3D', text: 'I avsnittet om magnetfält i spole i Fysik nivå 2 kan du nu vrida en strömslinga fritt och se magnetfältet från alla håll. Rakt från sidan ser du fältlinjerna böja runt ledaren som i figuren, och rakt ovanifrån pekar fältet inuti slingan mot dig. Fältlinjerna är uträknade ur strömmen i slingan.' },
@@ -697,6 +698,7 @@
                                             <a href="katalog.html#ma1a">Nivå 1a</a>
                                             <a href="katalog.html#ma1b">Nivå 1b</a>
                                             <a href="katalog.html#ma1c">Nivå 1c</a>
+                                            <a href="katalog.html#ma2a">Nivå 2a</a>
                                             <a href="katalog.html#ma2b">Nivå 2b</a>
                                             <a href="katalog.html#ma2c">Nivå 2c</a>
                                         </div>
@@ -1205,9 +1207,9 @@
             { id: 'fy', namn: 'Fysik', text: 'Rörelse och krafter, energi, ellära, vågor, astronomi och modern fysik.',
               tidigare: 'Fysik 1 och Fysik 2.',
               nivaer: [['fy1', '1', 'Fysik nivå 1', 'Nivå 1'], ['fy2', '2', 'Fysik nivå 2', 'Nivå 2']] },
-            { id: 'ma', namn: 'Matematik, a-spåret', text: 'För yrkesprogrammen. Tal och enheter, procent och privatekonomi, formler, funktioner, geometri och statistik, med exempel från ditt eget yrkesområde.',
-              tidigare: 'Matematik 1a.',
-              nivaer: [['ma1a', '1a', 'Matematik nivå 1a', 'Nivå 1a']] },
+            { id: 'ma', namn: 'Matematik, a-spåret', text: 'För yrkesprogrammen. Från procent, privatekonomi och formler till andragradsekvationer, räta linjer, potenser och statistik, med exempel från ditt eget yrkesområde.',
+              tidigare: 'Matematik 1a och 2a.',
+              nivaer: [['ma1a', '1a', 'Matematik nivå 1a', 'Nivå 1a'], ['ma2a', '2a', 'Matematik nivå 2a', 'Nivå 2a']] },
             { id: 'mb', namn: 'Matematik, b-spåret', text: 'För ekonomi-, samhälls-, humanistiska och estetiska programmet. Från algebra, funktioner och statistik till derivator, linjär optimering och geometrisk summa.',
               tidigare: 'Matematik 1b, 2b och 3b.',
               nivaer: [['ma1b', '1b', 'Matematik nivå 1b', 'Nivå 1b'], ['ma2b', '2b', 'Matematik nivå 2b', 'Nivå 2b'],

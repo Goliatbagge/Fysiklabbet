@@ -1240,6 +1240,26 @@ läs den innan du ändrar något i kursen.
 - `avsnitt.html` tar bara emot fysikens id:n; matematikens avsnitt nås
   genom `katalog.html?id=…`.
 
+## Matematik nivå 2a: egen kurs med samma programvarianter som 1a
+
+**Matematik nivå 2a (kurskod `ma2a`) är en EGEN kurs för yrkesprogrammen**,
+lanserad 2026-12-15. Allt i avsnittet ovan om programvarianter,
+pennlösningar och verifierare gäller även här; programvalet är gemensamt
+med nivå 1a. Planen och tekniken står i `.claude/ma2a/PLAN.md`; läs den
+innan du ändrar något i kursen. Det som är eget för 2a:
+
+- **Genomgångarna** ligger i `data/teori/ma2a-*.md` och pennscenerna i
+  `data/ma2a-penna.js`. Inget avsnitt delas med en annan kurs i dag
+  (`window.MA2A_ALIAS` är tom).
+- **Programvarianter bara där det är naturligt med en tillämpning**
+  (användarkrav 2026-12-13). Ren algebra har inga varianter.
+- **Logaritmer ingår inte i 2a.** Exponentialekvationer löses grafiskt, med
+  prövning eller i GeoGebra. Använd aldrig logaritmer i en 2a-lösning
+  (Napier i historikavsnittet 6.4 är enda omnämnandet).
+- **NP Ma 2a VT 2022** (`data/np/ma2a-vt2022.js`) hämtar de 15 uppgifter som
+  är desamma som i Ma 2c eller Ma 2b VT 2022 ur källproven (KARTA). Rätta en
+  delad uppgift i källprovets fil.
+
 ## ⚠️ Kraftmomentet delas mellan Fysik nivå 2 och Fysik nivå 1
 
 Med Gy25 flyttade kraftmomentet till Fysik nivå 1, men elever som läser den
@@ -4494,7 +4514,8 @@ går ut automatiskt till varje ny prenumerant utan att någon läser det först.
 
 - Källan är `.claude/nyhetsbrev/valkomstmejl.html`, stycket som börjar
   "Den rymmer tre ämnen på olika nivåer". Varje nivå är en egen länk till
-  `katalog.html?id=<kurskod>` (`fy1`, `fy2`, `ma1c`, `ma2c`, `ma3c`, `ma4`).
+  `katalog.html?id=<kurskod>` (`fy1`, `fy2`, `ma1a`, `ma1b`, `ma1c`, `ma2a`, `ma2b`, `ma2c`, `ma3b`,
+  `ma3c`, `ma4`).
   Länka ALDRIG bara `katalog.html` — utan `?id=` landar man på Fysik nivå 1,
   vilket får katalogen att se ut som om den bara rymmer fysik.
 - Nämns antalet avsnitt någonstans (i dag "matematiken är katalogens största

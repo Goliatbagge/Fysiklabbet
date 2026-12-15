@@ -31576,9 +31576,9 @@ window.EXITTICKETS = {
     ],
     correct: 1,
     why: [
-      '1 m³ är inte 100 liter.',
-      '1 m³ är 1 000 liter.',
-      '1 m³ är inte 10 liter.',
+      '$1\\ \\mathrm{m^3}$ är inte 100 liter.',
+      '$1\\ \\mathrm{m^3}$ är 1 000 liter.',
+      '$1\\ \\mathrm{m^3}$ är inte 10 liter.',
       'Här har volymen dividerats med 1 000.',
     ],
   },

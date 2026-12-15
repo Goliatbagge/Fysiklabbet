@@ -1362,7 +1362,7 @@ window.MA1A_ALIAS = {};
 
 // ═══════════════════════════════════════════════════════════════════════
 // Matematik nivå 2a — EGEN kurs för yrkesprogrammen, fortsättningen på 1a
-// (påbörjad 2026-12-13, DOLD tills den lanseras). Styrdokument:
+// (påbörjad 2026-12-13, lanserad 2026-12-15). Styrdokument:
 // .claude/ma2a/PLAN.md.
 //
 // Samma upplägg som 1a: egna genomgångar (data/teori/ma2a-*.md) med
@@ -1371,10 +1371,6 @@ window.MA1A_ALIAS = {};
 // bara när det passar rakt av; då står { fran: '<källid>' } i listan och
 // aliaset hamnar i window.MA2A_ALIAS. Redigera aldrig ett delat avsnitt
 // "för 2a".
-//
-// `dold: true` håller kursen utanför KATALOG_FLAT (sökrutan, sitemapen,
-// sammanfattningssidan). Den nås med katalog.html?id=ma2a. Lanseringen
-// (etapp 17 i planen) tar bort `dold` och lägger in kursen i menyerna.
 // ═══════════════════════════════════════════════════════════════════════
 window.MA2A_ALIAS = {};
 (function () {
@@ -1466,7 +1462,6 @@ window.MA2A_ALIAS = {};
 
   window.KATALOG['Matematik'].courses['Matematik nivå 2a'] = {
     label: 'Matematik nivå 2a',
-    dold: true,
     intro: {
       tagline: 'Den andra matematiknivån för yrkesprogrammen, med exempel från ditt eget yrkesområde.',
       paragraphs: [

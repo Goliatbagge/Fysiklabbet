@@ -341,6 +341,7 @@ const KURSKOD = {
   'Fysik nivå 1': 'fy1',
   'Fysik nivå 2': 'fy2',
   'Matematik nivå 1a': 'ma1a',
+  'Matematik nivå 2a': 'ma2a',
   'Matematik nivå 1b': 'ma1b',
   'Matematik nivå 1c': 'ma1c',
   'Matematik nivå 2b': 'ma2b',

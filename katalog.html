@@ -91,7 +91,7 @@
         // Matematik nivå 1a har egna genomgångar och
         // delar bara enstaka avsnitt med 1c (MA1A_ALIAS).
         const MA1A_ALIAS = window.MA1A_ALIAS || {};
-        // Matematik nivå 2a (dold, under uppbyggnad): samma upplägg (MA2A_ALIAS).
+        // Matematik nivå 2a: samma upplägg (MA2A_ALIAS).
         const MA2A_ALIAS = window.MA2A_ALIAS || {};
         for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS, ...MA2A_ALIAS })) {
             if (TEORI[bId] === undefined && TEORI[cId] !== undefined) TEORI[bId] = TEORI[cId];
@@ -751,7 +751,7 @@
             // kommentaren vid kursen i data/katalog.js).
             if (courseName === 'Matematik specialisering') return 'maspec';
             if (courseName === 'Matematik nivå 1a') return 'ma1a';
-            if (courseName === 'Matematik nivå 2a') return 'ma2a';   // dold kurs
+            if (courseName === 'Matematik nivå 2a') return 'ma2a';
             return null;
         }
 
@@ -852,6 +852,7 @@
                                             <a href="katalog.html?id=ma1a">Nivå 1a</a>
                                             <a href="katalog.html?id=ma1b">Nivå 1b</a>
                                             <a href="katalog.html?id=ma1c">Nivå 1c</a>
+                                            <a href="katalog.html?id=ma2a">Nivå 2a</a>
                                             <a href="katalog.html?id=ma2b">Nivå 2b</a>
                                             <a href="katalog.html?id=ma2c">Nivå 2c</a>
                                         </div>
@@ -4878,7 +4879,7 @@
             ma4: ['Matematik', 'Matematik fortsättning nivå 2'],
             maspec: ['Matematik', 'Matematik specialisering'],   // dold kurs
             ma1a: ['Matematik', 'Matematik nivå 1a'],
-            ma2a: ['Matematik', 'Matematik nivå 2a'],            // dold kurs
+            ma2a: ['Matematik', 'Matematik nivå 2a'],
         };
         function parseInitialState() {
             const out = { subject: 'Fysik', course: null, chapter: null, section: null, view: 'teori' };

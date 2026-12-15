@@ -30,6 +30,9 @@
 //   - flera value-fält i samma deluppgift med etiketter som numrerar
 //     lösningar (x₁, x₂, α_1, "första lösningen") — det avslöjar antalet
 //   - en tupler-post utan etiketter, eller med tupler av fel längd
+//   - en deluppgift (a, b, c …) saknar ruta i delsvar (påpekat 2026-12-15,
+//     drygt 60 uppgifter). En deluppgift som besvaras i ord ("Visa att",
+//     "Förklara") får { del: 'a' }.
 //
 // Frågor som uttryckligen ber om ETT tal ("ange det minsta av dem som
 // ditt numeriska svar", "Svara med det största värdet") och intervall
@@ -75,6 +78,17 @@ function delText(q, del) {
     return m ? m[1] : q;
 }
 
+// Deluppgifternas bokstäver i frågan. Formler räknas bort, så att
+// "(a + b - c)" inte läses som en deluppgift c).
+function bokstaver(q) {
+    const s = q.replace(/\$\$[\s\S]*?\$\$|\$[^$]*\$/g, ' § ');
+    const re = /(?:^|<br>|&emsp;|\s|\*)([a-h])\)/g;
+    const ut = [];
+    let m;
+    while ((m = re.exec(s))) if (m[1] === 'abcdefgh'[ut.length]) ut.push(m[1]);
+    return ut.length > 1 ? ut : [];
+}
+
 const fel = [];
 const anvanda = new Set();
 let granskade = 0;
@@ -87,6 +101,9 @@ for (const [id, list] of Object.entries(O)) {
         granskade++;
         const q = u.question.replace(/<svg[\s\S]*?<\/svg>/g, ' ');
         const rapport = msg => { if (UNDANTAG[nyckel]) anvanda.add(nyckel); else fel.push(nyckel + '  ' + msg); };
+
+        const utanRuta = bokstaver(q).filter(b => !(u.delsvar || []).some(d => d.del === b));
+        if (utanRuta.length) rapport(`deluppgift ${utanRuta.join(', ')} saknar svarsruta — lägg till { del: '${utanRuta[0]}' } i delsvar`);
 
         if (!u.delsvar) {
             if (ETT.test(q)) return;

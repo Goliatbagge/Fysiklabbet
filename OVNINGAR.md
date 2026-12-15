@@ -951,6 +951,8 @@ Välj fälttyp efter frågan (formatet står i huvudet på `data/ovningar.js`):
 | ett intervall eller en olikhet ("För vilka värden på $k$ …") | `olikhet: '...'` |
 | något som inte är ett tal (punkter, en funktion, ett resonemang) | ett ordfält med etikett, `{ del: 'a', etikett: 'punkterna' }` |
 
+- **Varje deluppgift får en ruta.** Har en deluppgift ett svarsfält ska alla
+  ha det, även "Visa att" och "Förklara": skriv `{ del: 'a' }`.
 - **Numrera aldrig lösningsfälten** ($x_1 =$, $x_2 =$): det talar om att
   det finns exakt två. Använd `values`.
 - **Rätta aldrig ihörande tal var för sig.** Har uppgiften två lösningar

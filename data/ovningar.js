@@ -7370,6 +7370,7 @@ Sammanfattat: den minsta förflyttningen blir noll när den längsta sträckan �
             delsvar: [
                 { del: 'a', value: 1.9, unit: 'm/s', etikett: 'medelfart' },
                 { del: 'b', value: 1.4, unit: 'm/s', etikett: 'medelhastighet' },
+                { del: 'c' },
             ],
             solution: `Fart och sträcka är skalärer, medan hastighet och förflyttning är vektorer. Därför skiljer sig svaren i a) och b): sträckan är hela väglängden, men förflyttningen är den raka pilen från start till slut.
 
@@ -17018,6 +17019,7 @@ $$
 a) Visa med Newtons andra och tredje lag att kvoten $\\dfrac{a_\\mathrm{A}}{a_\\mathrm{B}}$ ska vara densamma vid alla tidpunkter, trots att kraften mellan vagnarna ändras.<br>b) Bestäm vagn B:s massa ur mätvärdena.<br>c) Hur stor var den största kraften mellan vagnarna vid de fem tidpunkterna? Ange svaret i N.`,
             answer: { value: 0.80, unit: 'kg', tol: 0.03 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 0.80, unit: 'kg', tol: 0.03 },
                 { del: 'c', value: 4.0, unit: 'N', tol: 0.03 },
             ],
@@ -31969,6 +31971,10 @@ Den verkliga temperaturökningen blir därför mycket lägre. Resultatet visar �
 
 *Ange svaret på b i procent.*`,
             answer: { value: 63.05, unit: '%', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 63.05, unit: '%', tol: 0.03 },
+            ],
             solution: `**a)** Arbetet går till ökad lägesenergi och friktionsvärme:
 
 $$
@@ -32061,6 +32067,10 @@ a)&nbsp;Visa att den vågräta sträckan från startpunkten till punkten där pu
 
 Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$. *Ange sträckan $d$ (b) som ditt numeriska svar i m.*`,
             answer: { value: 92.83, unit: 'm', tol: 0.03 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 92.83, unit: 'm', tol: 0.03 },
+            ],
             solution: `**a)** Pulkan startar och slutar i vila, så rörelseenergin är noll i båda ändarna. Hela lägesenergin blir friktionsvärme, dels i backen och dels på den plana snön:
 
 $$
@@ -32168,6 +32178,7 @@ $$
 Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$. *Ange arbetet i b som ditt numeriska svar i J.*`,
             answer: { value: 471.36, unit: 'J', tol: 0.03 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 471.36, unit: 'J', tol: 0.03, etikett: '$W =$' },
                 { del: 'c', value: 0.4364, unit: '', tol: 0.04, etikett: '$\\mu =$' },
             ],
@@ -34581,6 +34592,7 @@ Räkna med vattnets densitet 998 kg/m³ och $g = 9{,}82\\ \\mathrm{N/kg}$.
             answer: { value: 590, unit: 'N', tol: 0.03 },
             delsvar: [
                 { del: 'a', value: 590, unit: 'N', tol: 0.03, etikett: '$F_G =$' },
+                { del: 'b' },
             ],
             solution: `**a)** Vattnets volym och massa:
 
@@ -34625,7 +34637,9 @@ Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
 *Ange det lägsta lufttrycket i b) som ditt numeriska svar i kPa.*`,
             answer: { value: 92.4, unit: 'kPa', tol: 0.01 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 92.4, unit: 'kPa', tol: 0.01, etikett: '$p_0 =$' },
+                { del: 'c' },
             ],
             solution: `**a)** Pumpen suger inte upp vattnet. Den tar bort luft ovanför vattnet i röret, så att trycket där blir lägre. Lufttrycket mot brunnens fria vattenyta är oförändrat, och det trycker vattnet uppåt i röret tills trycken är i balans.
 
@@ -34773,6 +34787,7 @@ Räkna med vattnets densitet 998 kg/m³ och $g = 9{,}82\\ \\mathrm{N/kg}$.
             delsvar: [
                 { del: 'a', value: 1.5, unit: 'kN', tol: 0.03, etikett: '$F =$' },
                 { del: 'b', value: 0.5, unit: 'm', tol: 0.05, etikett: '$h =$' },
+                { del: 'c' },
             ],
             solution: `**a)** Utanför bröstkorgen är trycket $p_0 + \\rho \\cdot g \\cdot h$. Inne i lungorna är trycket $p_0$, eftersom luften kommer från ytan genom snorkeln. Lufttrycket finns alltså på båda sidor och tar ut sig självt, precis som för trumhinnan. Nettotrycket som trycker in bröstkorgen är skillnaden:
 
@@ -34841,6 +34856,7 @@ Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
             answer: { value: 106.0, unit: 'kPa', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 106.0, unit: 'kPa', tol: 0.01, etikett: '$p =$' },
+                { del: 'b' },
             ],
             solution: `**a)** Formeln $p = p_0 + \\rho \\cdot g \\cdot h$ gäller för en vätska med en enda densitet. Här ligger två vätskor på varandra, och vi använder samma tanke i två steg: trycket som verkar mot en vätskeyta fortplantas genom vätskan.
 
@@ -34971,6 +34987,7 @@ Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
             delsvar: [
                 { del: 'a', value: 997, unit: 'kg/m³', tol: 0.01, etikett: '$\\rho =$' },
                 { del: 'b', value: 94.7, unit: 'kPa', tol: 0.01, etikett: '$p_0 =$' },
+                { del: 'c' },
             ],
             solution: `**a)** Trycket ökar med 19,4 till 19,8 kPa för varje ökning av djupet med 2,0 m, alltså med ungefär lika mycket varje gång. Punkterna ligger därför nästan på en rät linje, och det stämmer med formeln för totalt tryck:
 
@@ -75078,6 +75095,7 @@ Kontroll med B: $P = 10^{-12} \\cdot 10^{7{,}2} \\cdot 4\\pi \\cdot 24{,}057\\ld
             question: `En ljudkälla sänder ut ljud lika i alla riktningar. På avståndet $r_1$ är ljudnivån $L_1$ och på avståndet $r_2$ är den $L_2$.<br>a) Visa att $L_1 - L_2 = 20 \\cdot \\lg\\!\\left(\\dfrac{r_2}{r_1}\\right)$, oberoende av källans effekt.<br>b) Enligt tillverkaren ger en brandvarnare ljudnivån $85\\ \\mathrm{dB}$ på avståndet $3{,}0\\ \\mathrm{m}$. Vilken ljudnivå ger den på avståndet $7{,}5\\ \\mathrm{m}$, om inget ljud reflekteras? Svara i dB.<br>c) Med hur många procent måste avståndet till en ljudkälla öka för att ljudnivån ska sjunka med $1{,}0\\ \\mathrm{dB}$? Svaret ska gälla oavsett källans effekt och avståndet från början.`,
             answer: { value: 77, unit: 'dB', tol: 0.01 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 77, unit: 'dB', tol: 0.01, etikett: '$L =$' },
                 { del: 'c', value: 12, unit: '%', tol: 0.03, etikett: 'ökning' },
             ],
@@ -75225,6 +75243,7 @@ Rimlighet: var och en ger ungefär $72\\ \\mathrm{dB}$, och två lika starka lju
             answer: { value: 15, unit: 'min', tol: 0.03 },
             delsvar: [
                 { del: 'a', value: 15, unit: 'min', tol: 0.03, etikett: '$t =$' },
+                { del: 'b' },
             ],
             solution: `**a)** Intensiteten är energi per sekund och kvadratmeter. Under tiden *t* tar örat därför emot energin per kvadratmeter
 
@@ -75273,6 +75292,7 @@ a) Använd modellen $I = \\dfrac{P}{4\\pi \\cdot r^{2}}$ och mätningen på $1{,
             answer: { value: 72, unit: 'dB', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 72, unit: 'dB', tol: 0.01, etikett: '$L =$' },
+                { del: 'b' },
                 { del: 'c', value: 3.2e-5, unit: 'W/m²', tol: 0.04, etikett: '$I =$' },
             ],
             solution: `**a)** Enligt modellen är intensiteten omvänt proportionell mot $r^{2}$. På $8{,}0\\ \\mathrm{m}$ är avståndet 8 gånger så stort som på $1{,}0\\ \\mathrm{m}$, så intensiteten blir en sextiofjärdedel, eftersom $8^{2} = 64$. Det ger sänkningen
@@ -75314,6 +75334,7 @@ Kontroll: på $1{,}0\\ \\mathrm{m}$ är efterklangsljudet bara cirka 3 % av det 
             question: `Från en lång, rak och tätt trafikerad motorväg kommer ljud lika mycket från varje meter av vägen. Långt från vägens ändar kan vägen därför betraktas som en lång linje som sänder ut ljud, och inte som en punktkälla. Bortse från ljud som reflekteras i marken.<br>a) Vägen sänder ut ljudeffekten *P* från varje vägsträcka med längden *s*. Ställ upp ett uttryck för ljudintensiteten *I* på avståndet *r* från vägen, och visa att ljudnivån då sjunker med ungefär $3\\ \\mathrm{dB}$ när avståndet till vägen fördubblas.<br>b) På avståndet $60\\ \\mathrm{m}$ från vägen är ljudnivån $66\\ \\mathrm{dB}$. En kommun vill bygga bostäder där ljudnivån från vägen är högst $55\\ \\mathrm{dB}$. Hur långt från vägen måste husen ligga enligt modellen i a)? Svara i meter.<br>c) Hur långt bort hade husen behövt ligga om ljudet i stället kom från en punktkälla som också ger $66\\ \\mathrm{dB}$ på avståndet $60\\ \\mathrm{m}$? Svara i meter.`,
             answer: { value: 760, unit: 'm', tol: 0.02 },
             delsvar: [
+                { del: 'a', etikett: '$I =$' },
                 { del: 'b', value: 760, unit: 'm', tol: 0.02, etikett: '$r =$' },
                 { del: 'c', value: 210, unit: 'm', tol: 0.02, etikett: '$r =$' },
             ],
@@ -97359,6 +97380,7 @@ a) Beräkna $S$ exakt utan räknare. Svara i bråkform.<br>b) Visa att $2^{-1} +
             answer: { value: 1023 / 1024, unit: '', tol: 0.00001 },
             delsvar: [
                 { del: 'a', value: 1023 / 1024, unit: '', tol: 0.00001, etikett: 'S' },
+                { del: 'b' },
             ],
             solution: `Nyckeln är att två lika potenser av 2 tillsammans blir nästa potens. För varje heltal $k$ gäller
 
@@ -97497,8 +97519,10 @@ I alla tre fallen är $(-2)^n$ alltså negativt när $n$ är udda och positivt n
 a) Visa att ett ark i formatet A$k$ har arean $2^{-k}\\ \\mathrm{m^2}$.<br>b) Beräkna arean av ett A4-ark. Svara i cm².<br>c) Hur många A7-ark kan klippas ut ur ett A3-ark?<br>d) Skriv en formel för hur många A$m$-ark som kan klippas ut ur ett A$k$-ark, där $m > k$, och motivera den.`,
             answer: { value: 625, unit: 'cm²', tol: 0.5 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 625, unit: 'cm²', tol: 0.5, etikett: 'arean' },
                 { del: 'c', value: 16, unit: 'st', tol: 0.5, etikett: 'antal A7-ark' },
+                { del: 'd' },
             ],
             solution: `**a)** Varje gång arket delas mitt itu halveras arean, det vill säga den multipliceras med $\\dfrac{1}{2} = 2^{-1}$. Ett A$k$-ark får man genom att dela ett A0-ark $k$ gånger, så arean multipliceras med $2^{-1}$ totalt $k$ gånger:
 
@@ -98018,6 +98042,7 @@ För $x = 1$ är båda leden 1, och för $0 < x < 1$ gäller den omvända olikhe
             question: `En kub har volymen $V$ och begränsningsarean $A$ (summan av de sex sidoytornas areor).<br>a) Visa att $A = 6 \\cdot V^{2/3}$ för alla kuber.<br>b) Hur många gånger större volym måste en kub ha för att dess begränsningsarea ska bli dubbelt så stor? Svara exakt och avrundat till tre värdesiffror.`,
             answer: { value: 2.83, unit: 'gånger', tol: 0.01 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 2.83, unit: 'gånger', etikett: 'volymen', tol: 0.01 },
             ],
             solution: `**a)** Låt kubens kantlängd vara $s$. Volymen är $V = s^3$, och kantlängden fås genom att båda led upphöjs till $\\dfrac{1}{3}$:
@@ -103838,6 +103863,7 @@ $$ x(3 - k) = 4(3 - k) $$
             delsvar: [
                 { del: 'a', value: 60, unit: 'km/h' },
                 { del: 'b', value: 18, unit: 'km/h', etikett: 'medelfarten blir' },
+                { del: 'c' },
             ],
             solution: `**1. Översätt.** Backens längd är inte given, så vi kallar den $s$ km. Farten nedför kallar vi $v$ km/h. Tiden för en sträcka är sträckan delad med farten:
 
@@ -104762,6 +104788,7 @@ $$ x = 4 $$
             delsvar: [
                 { del: 'a' },
                 { del: 'b', value: 35, unit: 'personer' },
+                { del: 'c' },
             ],
             solution: `**a)** Den totala kostnaden är den fasta busskostnaden plus maten för alla: $4\\,800 + 60n$ kr. Delad på $n$ personer blir kostnaden per person
 
@@ -129758,6 +129785,7 @@ a) Bestäm vinkeln $v$. Svara i hela grader.<br>b) Visa att $v$ blir lika stor i
             answer: { value: 53, unit: '°', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 53, unit: '°', tol: 0.01, etikett: '$v =$' },
+                { del: 'b' },
                 { del: 'c', value: 1.73, unit: '', tol: 0.005, etikett: 'långsida / kortsida' },
             ],
             solution: `Kalla kortsidan $b$ och långsidan $a$, och diagonalernas skärningspunkt $O$. Diagonalerna i en rektangel är lika långa och delar varandra mitt itu, så $O$ ligger mitt i rektangeln.
@@ -129799,6 +129827,8 @@ Rimlighet: en större vinkel mellan diagonalerna kräver en rektangel som är mi
                 { del: 'a', value: 5.7, unit: '°', tol: 0.01, etikett: '10 %' },
                 { del: 'a', value: 11.3, unit: '°', tol: 0.01, etikett: '20 %' },
                 { del: 'a', value: 45, unit: '°', tol: 0.01, etikett: '100 %' },
+                { del: 'b' },
+                { del: 'c' },
             ],
             solution: `En lutning på $p$ % betyder en rätvinklig triangel med den vågräta kateten 100 m och den lodräta kateten $p$ m. Lutningsvinkeln $v$ har den lodräta kateten som motstående och den vågräta som närliggande katet, så
 
@@ -129835,7 +129865,9 @@ a) Bestäm synvinkeln när besökaren står 4,0 m från väggen. Svara i hela gr
             answer: { value: 23, unit: '°', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 23, unit: '°', tol: 0.01, etikett: 'synvinkel på 4,0 m' },
+                { del: 'b', etikett: '$v =$' },
                 { del: 'c', value: 1.7, unit: 'm', tol: 0.03, etikett: 'avstånd' },
+                { del: 'd' },
             ],
             solution: `Kalla vinkeln från den vågräta ögonhöjdslinjen upp till siktlinjen mot tavlans överkant $\\alpha$, och upp till siktlinjen mot nederkanten $\\beta$. Synvinkeln är skillnaden mellan dem, $v = \\alpha - \\beta$.
 
@@ -129908,6 +129940,7 @@ a) Hur många grader har solhöjden minskat mellan de två tillfällena? Svara i
             answer: { value: 37, unit: '°', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 37, unit: '°', tol: 0.01, etikett: 'minskning' },
+                { del: 'b' },
             ],
             solution: `Stången, skuggan och solstrålen från stångens topp till skuggans spets bildar en rätvinklig triangel. Solhöjden $v$ sitter vid skuggans spets, med stången som motstående och skuggan som närliggande katet. Kalla stångens höjd $h$.
 
@@ -129951,6 +129984,7 @@ Det var det som skulle visas. Kontroll med a): $63{,}434\\ldots^\\circ + 26{,}56
             delsvar: [
                 { del: 'a', value: 249, unit: 'm', tol: 0.002, etikett: 'höjdökning' },
                 { del: 'b', value: 7.7, unit: '%', tol: 0.01, etikett: 'för stort med' },
+                { del: 'c' },
             ],
             solution: `Procenttalet anger höjdökningen per vågrät sträcka, men Lisa vet sträckan *längs* vägen, alltså hypotenusan. Därför behövs först lutningsvinkeln.
 
@@ -129996,6 +130030,7 @@ a) Hur stor vinkel bildar kursen från Q till Start med riktningen rakt söderut
             delsvar: [
                 { del: 'a', value: 60, unit: '°', tol: 0.01, etikett: 'vinkel mot söder' },
                 { del: 'b', value: 120, unit: '°', tol: 0.01, etikett: 'vridning i Q' },
+                { del: 'c' },
             ],
             solution: `Start, P och Q bildar en rätvinklig triangel med den räta vinkeln i P, eftersom båten först går österut och sedan norrut.
 
@@ -130040,6 +130075,8 @@ a) Bestäm $u$ när benen är 2,0 m långa och fötterna står 1,2 m isär. Svar
             answer: { value: 35, unit: '°', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 35, unit: '°', tol: 0.01, etikett: '$u =$' },
+                { del: 'b', etikett: '$u =$' },
+                { del: 'c' },
             ],
             solution: `Stegen är symmetrisk, eftersom benen är lika långa. En lodrät linje från ledet ned till golvet träffar därför golvet mitt emellan fötterna och delar triangeln som benen och golvet bildar i två likadana rätvinkliga trianglar. I var och en är benet $s$ hypotenusa och halva avståndet $\\dfrac{b}{2}$ motstående katet till halva toppvinkeln $\\dfrac{u}{2}$. Motstående katet och hypotenusa ger sinus:
 
@@ -148387,8 +148424,8 @@ Talen är alltså 53, 54 och 55. Kontroll: $53 + 54 + 55 = 162$.
             question: `Ett udda tal kan alltid skrivas $2k + 1$, där $k$ är ett heltal.<br>a) Vilket udda tal får man när $k = 12$?<br>b) Vilket värde på $k$ ger det udda talet 57?`,
             answer: { value: 25, unit: '' },
             delsvar: [
-                { value: 25, unit: '', etikett: 'a)' },
-                { value: 28, unit: '', etikett: 'b) $k =$' },
+                { del: 'a', value: 25, unit: '' },
+                { del: 'b', value: 28, unit: '', etikett: '$k =$' },
             ],
             solution: `**a)** Vi sätter in $k = 12$ i uttrycket:
 
@@ -148645,7 +148682,8 @@ v.s.v.`,
             question: `Till ett tvåsiffrigt tal hör det tal som har samma siffror i omvänd ordning, till exempel 72 och 27. (Till 40 hör 04, det vill säga 4.)<br>a) Visa att differensen mellan ett tvåsiffrigt tal och det omvända talet alltid är delbar med 9.<br>b) Hur många tvåsiffriga tal finns det där summan av talet och det omvända talet är kvadraten av ett heltal?`,
             answer: { value: 8, unit: '', tol: 0 },
             delsvar: [
-                { value: 8, unit: '', etikett: 'b)' },
+                { del: 'a' },
+                { del: 'b', value: 8, unit: '' },
             ],
             solution: `Vi kallar tiotalssiffran $a$ och entalssiffran $b$, där $a$ är ett heltal från 1 till 9 och $b$ ett heltal från 0 till 9. Siffran $a$ står för $a$ tiotal, så talet har värdet $10a + b$. Det omvända talet har värdet $10b + a$.
 
@@ -151136,6 +151174,7 @@ Rimligt: $CA$ är knappt tre gånger så lång som $CD$, och 28 m är knappt tr
             question: `Triangeln $T_1$ har sidorna 6,0 cm, 8,0 cm och 9,0 cm. Triangeln $T_2$ har sidorna 12 cm, 18 cm och 16 cm.<br>a) Visa att trianglarna är likformiga.<br>b) I $T_1$ är vinkeln mittemot sidan 9,0 cm lika med $79^\\circ$. Hur stor är vinkeln mellan sidorna 12 cm och 16 cm i $T_2$? Svara i grader.`,
             answer: { value: 79, unit: '°' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 79, unit: '°', etikett: 'vinkel' },
             ],
             solution: `**a)** Vi parar ihop sidorna i storleksordning, kortast mot kortast och så vidare, och beräknar sidförhållandena:
@@ -151243,6 +151282,7 @@ a) Bestäm den största area rektangeln kan få. Svara i dm².<br>b) Visa att de
             answer: { value: 27, unit: 'dm²' },
             delsvar: [
                 { del: 'a', value: 27, unit: 'dm²', etikett: 'största area' },
+                { del: 'b' },
             ],
             solution: `**a)** Vi kallar rektangelns höjd $y$ och dess bredd $x$ (i dm), där $0 < y < 9$.
 
@@ -151286,6 +151326,7 @@ Triangelns area är $\\dfrac{bh}{2}$, och $\\dfrac{bh}{4}$ är hälften av den. 
             question: `En gatlykta sitter 4,5 m över marken. Leo, som är 1,8 m lång, går rakt bort från lyktstolpen med den konstanta farten 1,2 m/s.<br>a) Lyktan har höjden $H$ och Leo längden $L$. Visa att Leos skugga har längden $s = \\dfrac{L \\cdot d}{H - L}$ när han befinner sig på avståndet $d$ från stolpen.<br>b) Med vilken fart rör sig skuggans spets längs marken? Svara i m/s.`,
             answer: { value: 2, unit: 'm/s' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 2, unit: 'm/s', etikett: 'fart' },
             ],
             solution: `**a)** Ljusstrålen från lyktan som passerar Leos huvud träffar marken i skuggans spets. Där bildas två rätvinkliga trianglar med en gemensam vinkel i skuggans spets:
@@ -151341,6 +151382,7 @@ Rimligt: spetsen rör sig fortare än Leo, eftersom även skuggan blir längre m
 a) Visa att $h^2 = p \\cdot q$.<br>b) En rätvinklig triangel har hypotenusan 13 cm, och höjden mot hypotenusan är 6,0 cm. Hur långa är de två delar som höjden delar hypotenusan i? Svara i cm.`,
             answer: { value: 4, unit: 'cm' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 4, unit: 'cm', etikett: 'kortare delen' },
                 { del: 'b', value: 9, unit: 'cm', etikett: 'längre delen' },
             ],
@@ -151459,6 +151501,7 @@ Då är båda trianglarna liksidiga.
 a) Visa att $\\dfrac{1}{h} = \\dfrac{1}{a} + \\dfrac{1}{b}$, och att $h$ alltså inte beror på avståndet $d$.<br>b) Bestäm $h$ när $a = 3{,}0$ m och $b = 6{,}0$ m. Svara i meter.<br>c) Den ena stolpen är 4,0 m hög. Hur hög ska den andra vara för att repen ska korsas 3,0 m över marken? Svara i meter.`,
             answer: { value: 2, unit: 'm' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 2, unit: 'm', etikett: '$h$' },
                 { del: 'c', value: 12, unit: 'm', etikett: 'höjd' },
             ],
@@ -153224,6 +153267,7 @@ Rimlighet: samma räkning med en godtycklig vinkel vid $P$ ger $v = 90° - \\dfr
 a) Förklara varför sträckan $AB$ är en diameter.<br>b) Bestäm skivans diameter. Svara i cm.`,
             answer: { value: 40, unit: 'cm' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 40, unit: 'cm', etikett: 'diameter' },
             ],
             solution: `**a)** Vinkeln $ACB$ är 90° och har sin spets på randen, så den är en randvinkel som står på bågen $AB$. Enligt randvinkelsatsen är medelpunktsvinkeln på samma båge dubbelt så stor:
@@ -153284,6 +153328,7 @@ Beviset använder bara att $u$ är spetsig (då ligger medelpunkten på samma si
 a) Visa att vinkeln $AEC$ är lika med halva summan av medelpunktsvinklarna $AOC$ och $BOD$, det vill säga $\\angle AEC = \\dfrac{\\angle AOC + \\angle BOD}{2}$.<br>b) I en annan cirkel skär två kordor varandra på samma sätt, med $\\angle AOC = 110°$ och $\\angle BOD = 50°$. Beräkna vinkeln $AEC$. Svara i grader.`,
             answer: { value: 80, unit: '°' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 80, unit: '°', etikett: '$\\angle AEC =$' },
             ],
             solution: `**a)** Vinkeln $AEC$ har inte spetsen på randen eller i medelpunkten, så ingen sats går att använda direkt. Nyckeln är att dra hjälpkordan $AD$, så att triangeln $AED$ bildas.
@@ -153331,6 +153376,7 @@ a) Bestäm spetsvinkeln i en femuddig stjärna, $n = 5$.<br>b) Visa att spetsvin
             answer: { value: 36, unit: '°' },
             delsvar: [
                 { del: 'a', value: 36, unit: '°', etikett: 'spetsvinkel' },
+                { del: 'b' },
                 { del: 'c', value: 9, unit: '', etikett: '$n =$' },
             ],
             solution: `Kalla punkterna $P_0, P_1, \\ldots, P_{n-1}$ i ordning runt cirkeln, och låt spetsen vara $P_0$. Punkterna delar cirkeln i $n$ lika stora bågar, och medelpunktsvinkeln på en sådan båge är $\\dfrac{360°}{n}$.
@@ -153379,6 +153425,8 @@ Det minsta heltalet som uppfyller olikheten är $n = 9$. Kontroll: $n = 8$ ger p
 a) Bestäm vinkeln $OBC$ uttryckt i $x$ när $x < 90°$.<br>b) Undersök hur vinkeln $OBC$ beror på $x$ när $x > 90°$. Rita gärna en egen figur.<br>c) Beräkna vinkeln $OBC$ när $x = 130°$. Svara i grader.`,
             answer: { value: 40, unit: '°' },
             delsvar: [
+                { del: 'a', etikett: 'vinkeln $OBC$' },
+                { del: 'b' },
                 { del: 'c', value: 40, unit: '°', etikett: '$\\angle OBC =$' },
             ],
             solution: `**a)** När $x < 90°$ ligger $A$ och $O$ på samma sida om kordan $BC$, som i figuren. Randvinkeln $x$ och medelpunktsvinkeln $BOC$ står då på samma båge $BC$:
@@ -153429,6 +153477,7 @@ Kontroll: $\\angle BOC = 360° - 260° = 100°$, och $2 \\cdot 40° + 100° = 18
 a) Förklara varför alla platser $P$ framför fasaden där vinkeln $APB$ är 40° ligger på en cirkelbåge genom $A$ och $B$.<br>b) Bestäm radien i den cirkeln. Svara i meter.<br>c) Hur långt från fasaden står fotografen om hon står mitt framför den? Svara i meter.`,
             answer: { value: 9.3, unit: 'm' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 9.3, unit: 'm', etikett: 'radie' },
                 { del: 'c', value: 16, unit: 'm', etikett: 'avstånd' },
             ],
@@ -153504,7 +153553,9 @@ Fler möjligheter finns inte: medelpunktsvinklarna 60° och 90° är bestämda a
 a) Visa att vinkeln $CBD$ blir lika stor hur linjen genom $A$ än dras.<br>b) I den vänstra cirkeln är medelpunktsvinkeln på bågen $AB$ som inte innehåller $C$ 100°, och i den högra cirkeln är medelpunktsvinkeln på bågen $AB$ som inte innehåller $D$ 140°. Beräkna vinkeln $CBD$. Svara i grader.<br>c) Visa att triangeln $CBD$ är likbent om de två cirklarna har samma radie.`,
             answer: { value: 60, unit: '°' },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 60, unit: '°', etikett: '$\\angle CBD =$' },
+                { del: 'c' },
             ],
             solution: `**a)** Vinkeln $CBD$ har visserligen spetsen på båda cirklarna, men benen $BC$ och $BD$ är kordor i olika cirklar, så randvinkelsatsen går inte att använda på den direkt. Nyckeln är att se de två andra vinklarna i triangeln $CBD$ som randvinklar, en i varje cirkel.
 
@@ -154876,6 +154927,7 @@ Rimlighet: $y(8) = 96$, och $y = 300$ är ungefär tre gånger så mycket. Efter
             delsvar: [
                 { del: 'a', value: 3, unit: '', etikett: '$x =$' },
                 { del: 'a', value: 192, unit: '', etikett: '$y =$' },
+                { del: 'b' },
             ],
             solution: `**a)** I skärningspunkten är funktionsvärdena lika:
 
@@ -174812,6 +174864,7 @@ Det är rimligt att det finns två punkter: $6x^2$ har samma värde för $x$ och
             answer: { value: 14.7, unit: 'm/s', tol: 0.005 },
             delsvar: [
                 { del: 'a', value: 14.7, unit: 'm/s', etikett: "$s'(1{,}5)$" },
+                { del: 'b' },
             ],
             solution: `**a)** Vi deriverar $s(t) = 4{,}91t^2$ med regeln $kx^n \\Rightarrow nkx^{n-1}$.
 
@@ -175799,6 +175852,7 @@ $$
             hjalpmedel: 'utan',
             question: `Låt $f(x) = x^4 - 8x^2 + 3$.<br>a) Visa att tangenterna i $x = a$ och $x = -a$ har motsatta lutningar, vilket värde $a$ än har.<br>b) Bestäm de värden på $x$ där grafen har en vågrät tangent.`,
             delsvar: [
+                { del: 'a' },
                 { del: 'b', values: [-2, 0, 2], unit: '', etikett: '$x =$' },
             ],
             solution: `Vi deriverar term för term. Konstanten $3$ ger $0$.
@@ -182151,6 +182205,7 @@ Kontroll: $f'(x) = 6x^2 - 4x$ och $f''(x) = 12x - 4$. Andra val av konstanter ge
             question: `Vatten fylls i en tank. Volymen vatten i tanken är $V(t)$ liter efter $t$ minuter, och den ökar med hastigheten $V'(t) = 0{,}6t + 2$ liter per minut. Från början innehåller tanken 40 liter.<br>a) Bestäm $V(t)$.<br>b) Hur mycket vatten finns i tanken efter 10 minuter?`,
             answer: { value: 90, unit: 'liter' },
             delsvar: [
+                { del: 'a', etikett: '$V(t) =$' },
                 { del: 'b', value: 90, unit: 'liter', etikett: '$V(10) =$' },
             ],
             solution: `**a)** Hastigheten som volymen ökar med är derivatan $V'(t)$. Volymen $V(t)$ är alltså en primitiv funktion till $V'(t)$. Vi tar fram samtliga primitiva funktioner term för term.
@@ -182412,6 +182467,7 @@ Utvecklar vi högerledet får vi $6\\left(x^2 - \\dfrac{x}{3} + \\dfrac{1}{36}\\
             question: `Anna och Bo ska ange en primitiv funktion till $f(x) = (x + 2)^2$. Anna utvecklar kvadraten och svarar $G(x) = \\dfrac{x^3}{3} + 2x^2 + 4x$. Bo svarar $H(x) = \\dfrac{(x + 2)^3}{3}$.<br>a) Visa att båda svaren är rätt.<br>b) Förklara, utan att räkna, varför $H(x) - G(x)$ måste vara en konstant. Bestäm sedan konstanten.`,
             answer: { value: 2.667, unit: '', tol: 0.01 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 2.667, unit: '', tol: 0.01, etikett: '$H(x) - G(x) =$' },
             ],
             solution: `**a)** Ett svar är rätt om dess derivata är $f(x)$. Vi utvecklar först $f$ med kvadreringsregeln.
@@ -189226,6 +189282,7 @@ I ändpunkterna är $d'(0) = 8{,}1$ och $d'(10) = 2{,}1$, båda positiva, så d�
                 { del: 'a', values: [-2, 2], unit: '', etikett: 'extrempunkternas $x$-koordinater' },
                 { del: 'a', value: -4, unit: '', etikett: 'lokalt maximum' },
                 { del: 'a', value: 4, unit: '', etikett: 'lokalt minimum' },
+                { del: 'b' },
             ],
             solution: `**a)** Vi skriver om bråket som en potens för att kunna derivera.
 
@@ -193554,6 +193611,8 @@ Rimlighet: lådan blir högre än den är bred. Det stämmer med att botten och 
             question: `En rektangel har två hörn på $x$-axeln och två hörn på parabeln $y = a - x^2$, där $a$ är en positiv konstant.<br>a) Bestäm rektangelns största möjliga area uttryckt i $a$.<br>b) Visa att den rektangel som har störst area alltid har höjden $\\dfrac{2a}{3}$, oavsett värdet på $a$.<br>c) För vilket värde på $a$ blir den största arean 4 areaenheter?`,
             answer: { value: 3, unit: '', tol: 0.005 },
             delsvar: [
+                { del: 'a', etikett: 'största arean' },
+                { del: 'b' },
                 { del: 'c', value: 3, unit: '', etikett: '$a =$' },
             ],
             solution: `**a)** Vi låter det övre högra hörnet ha koordinaterna $(x, a - x^2)$, där $0 < x < \\sqrt{a}$. Parabeln är symmetrisk kring $y$-axeln, så rektangeln har bredden $2x$ och höjden $a - x^2$.
@@ -193759,6 +193818,7 @@ Rimlighet: arean är bara lite mindre än den största arean utan krav, $\\dfrac
             question: `Ett företag säljer en vara. När priset är $p$ kr per styck säljs $N - kp$ varor per vecka, där $N$ och $k$ är positiva konstanter. Varje vara kostar företaget $c$ kr att tillverka, där $0 < c < \\dfrac{N}{k}$.<br>a) Visa att vinsten blir störst när priset är medelvärdet av $c$ och det pris där försäljningen upphör.<br>b) Tillverkningskostnaden ökar med 10 kr per styck. Hur mycket ska priset höjas för att vinsten fortfarande ska bli så stor som möjligt?`,
             answer: { value: 5, unit: 'kr', tol: 0.005 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 5, unit: 'kr', etikett: 'prishöjning' },
             ],
             solution: `**a)** Försäljningen upphör när antalet sålda varor är 0:
@@ -193892,6 +193952,7 @@ Rimlighet: när $a$ närmar sig 0 blir tangenten nästan vågrät och triangeln 
             delsvar: [
                 { del: 'a', value: 30, unit: 'km/h', etikett: 'hastighet' },
                 { del: 'a', value: 324000, unit: 'kr', etikett: 'lägsta kostnad' },
+                { del: 'b' },
             ],
             solution: `**a)** Resan tar tiden $t = \\dfrac{1\\,200}{v}$ timmar, eftersom tiden är sträckan delad med hastigheten. Under hela den tiden kostar fartyget $(5\\,400 + 0{,}1v^3)$ kr per timme. Den totala kostnaden blir
 
@@ -197167,6 +197228,7 @@ Kontroll med $a = -0{,}5$: lösningarna är $210^\\circ$ och $330^\\circ$, och $
             question: `En elev ska lösa ekvationen $\\sin v \\cdot \\cos v = 0{,}5\\cos v$ i intervallet $0^\\circ \\leq v \\leq 360^\\circ$. Eleven delar båda leden med $\\cos v$, får $\\sin v = 0{,}5$ och svarar $v = 30^\\circ$ och $v = 150^\\circ$.<br>a) Förklara varför elevens lösning är ofullständig.<br>b) Bestäm alla lösningar till ekvationen i intervallet.`,
             answer: { value: 30, unit: '°', tol: 0.005 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', values: [30, 90, 150, 270], unit: '°', etikett: '$v =$' },
             ],
             solution: `**a)** Att dela med $\\cos v$ går bara när $\\cos v \\neq 0$. De vinklar där $\\cos v = 0$ försvinner därför ur räkningen utan att ha prövats. Sätter vi in $\\cos v = 0$ i den ursprungliga ekvationen blir båda leden 0, så de vinklarna är också lösningar.
@@ -217846,6 +217908,7 @@ Rimlighet: med $k = -\\dfrac{1}{2}$ blir funktionen $-\\dfrac{1}{2} \\sin x + \\
 a) Visa att skivans bredd är $4 \\cos \\alpha + 3 \\sin \\alpha$ decimeter.<br>b) Bestäm skivans största bredd och den vinkel $\\alpha$ då bredden är störst. Avrunda vinkeln till hela grader.`,
             answer: { value: 37, unit: '°', tol: 0.6 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 5, unit: 'dm', tol: 0.05, etikett: 'största bredd' },
                 { del: 'b', value: 37, unit: '°', tol: 0.6, etikett: '$\\alpha =$' },
             ],
@@ -217980,6 +218043,7 @@ och $f\\!\\left(\\dfrac{\\pi}{3}\\right) = 6$ är just detta värde. Punkten är
             question: `Två svängningar med samma periodtid adderas: $y = 3 \\sin x + 4 \\sin(x + \\alpha)$, där $\\alpha$ är en konstant och $0 \\leq \\alpha < 2\\pi$.<br>a) Visa att summan är en sinusfunktion med amplituden $c = \\sqrt{25 + 24 \\cos \\alpha}$.<br>b) Bestäm $\\alpha$ så att amplituden blir $\\sqrt{13}$. Ange alla lösningar exakt.`,
             answer: { value: 2.094, unit: '', tol: 0.005 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', values: [2.094, 4.189], unit: '', tol: 0.005, etikett: '$\\alpha \\approx$' },
             ],
             solution: `**a)** Den andra termen är förskjuten, så formeln för $a \\sin x + b \\cos x$ går inte att använda direkt. Vi utvecklar den med additionsformeln $\\sin(x + \\alpha) = \\sin x \\cos \\alpha + \\cos x \\sin \\alpha$:
@@ -218048,7 +218112,9 @@ Rimlighet: med $\\alpha = 0$ ligger svängningarna i fas och $c = \\sqrt{49} = 7
             question: `För funktionen $f(x) = a \\sin x + b \\cos x$ är $a$ och $b$ konstanter.<br>a) Visa att $\\bigl(f(x)\\bigr)^2 + \\bigl(f'(x)\\bigr)^2 = a^2 + b^2$ för alla $x$.<br>b) Grafen till en sådan funktion har en punkt där funktionsvärdet är 3 och lutningen är $-4$. Bestäm funktionens största värde.<br>c) Kan grafen till en sådan funktion med största värdet 5 ha en punkt där både funktionsvärdet och lutningen är 4? Motivera.`,
             answer: { value: 5, unit: '', tol: 0.05 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 5, unit: '', tol: 0.05, etikett: 'största värde' },
+                { del: 'c' },
             ],
             solution: `**a)** Derivatan är
 
@@ -222130,6 +222196,7 @@ a) Hur snabbt stiger vattenytan när vattendjupet är $5{,}0\\ \\mathrm{cm}$? An
             answer: { value: 0.51, unit: 'cm/min', tol: 0.03 },
             delsvar: [
                 { del: 'a', value: 0.51, unit: 'cm/min', tol: 0.03, etikett: 'stiger med' },
+                { del: 'b' },
             ],
             solution: `Söks: $\\dfrac{dh}{dt}$. Givet: $\\dfrac{dV}{dt} = 0{,}20\\ \\mathrm{liter/min} = 200\\ \\mathrm{cm^3/min}$ (eftersom $1\\ \\mathrm{liter} = 1\\,000\\ \\mathrm{cm^3}$) och $R = 15\\ \\mathrm{cm}$.
 
@@ -222189,6 +222256,7 @@ Eva ska bestämma hur snabbt högen växer på höjden när bottenradien är $2{
 a) Förklara vad som är fel i Evas lösning.<br>b) Bestäm hur snabbt högen växer på höjden när bottenradien är $2{,}0\\ \\mathrm{m}$. Ange svaret i cm/min.`,
             answer: { value: 4.8, unit: 'cm/min', tol: 0.03 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 4.8, unit: 'cm/min', tol: 0.03, etikett: 'höjden växer med' },
             ],
             solution: `**a)** Eva sätter in $r = 2{,}0$ *innan* hon deriverar. Då behandlar hon radien som en konstant, men radien växer samtidigt som höjden (de hänger ihop via $h = 0{,}60r$). Derivatan $\\dfrac{dV}{dh}$ måste ta med att även $r$ ändras när $h$ ändras. Ett värde får sättas in först efter deriveringen.
@@ -222293,6 +222361,7 @@ för alla $x$. Lös uppgiften utan att först bestämma ett uttryck för $f(z)$.
             answer: { value: 1, unit: '', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 1, unit: '', tol: 0.02, etikett: "$f'(3) =$" },
+                { del: 'b', etikett: 'tangentens ekvation' },
                 { del: 'c', value: 2.15, unit: '', tol: 0.03, etikett: 'större $x$' },
                 { del: 'c', value: -0.155, unit: '', tol: 0.05, etikett: 'mindre $x$' },
             ],
@@ -223680,6 +223749,7 @@ Rimlighet: $p = 0$ ger tangenten i $(e, 1)$, alltså tangenten $y = \\dfrac{x}{e
             question: `a) Visa att $D(\\lg x) = \\dfrac{1}{x\\ln 10}$ för $x > 0$.<br>b) Ljudnivån $L$ dB beror av ljudintensiteten $I$ W/m² enligt $L = 10\\lg\\dfrac{I}{I_0}$, där $I_0 = 10^{-12}\\ \\mathrm{W/m^2}$. En ljudkälla skruvas upp så att intensiteten är $I(t) = I_1 \\cdot e^{0{,}2t}$, där $I_1$ är intensiteten då $t = 0$ och $t$ är tiden i sekunder. Visa att ljudnivån ökar lika snabbt hela tiden, oavsett värdet på $I_1$, och bestäm hur snabbt. Svara i dB/s med tre värdesiffror.`,
             answer: { value: 0.869, unit: 'dB/s', tol: 0.01 },
             delsvar: [
+                { del: 'a' },
                 { del: 'b', value: 0.869, unit: 'dB/s', tol: 0.01, etikett: "$L'(t) =$" },
             ],
             solution: `**a)** Vi skriver om $\\lg x$ med den naturliga logaritmen. Per definition är $x = 10^{\\lg x}$. Vi logaritmerar båda led med $\\ln$:
@@ -223739,6 +223809,7 @@ Rimlighet: på $10$ sekunder ökar intensiteten med faktorn $e^{0{,}2 \\cdot 10}
             answer: { value: -2.5, unit: '', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: -2.5, unit: '', tol: 0.01, etikett: "$g'(1) =$" },
+                { del: 'b' },
             ],
             solution: `Vi deriverar $g$ allmänt med kedjeregeln. Den första termen har yttre funktion $\\ln z$ och inre funktion $z = f(x)$, den andra har yttre funktion $e^z$ och inre funktion $z = f(x) - 4$. I båda fallen är den inre derivatan $f'(x)$:
 
@@ -223775,6 +223846,8 @@ En extrempunkt är en punkt där derivatan byter tecken. Eftersom $g'$ och $f'$ 
             answer: { value: 8.4, unit: 'år', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 8.4, unit: 'år', tol: 0.02, etikett: '$t =$' },
+                { del: 'b' },
+                { del: 'c' },
             ],
             solution: `Ökningen i antal fiskar per år är derivatan. Regeln $D(a^x) = \\ln a \\cdot a^x$ ger
 
@@ -241171,6 +241244,7 @@ Lösningen $a = 8$ ger $8 - 6i$, som har samma tangensvärde men ligger i fjärd
                 { del: 'a', value: 2, unit: '', etikett: 'medelpunktens realdel' },
                 { del: 'a', value: -1, unit: '', etikett: 'medelpunktens imaginärdel' },
                 { del: 'a', value: 3, unit: '', etikett: 'radie' },
+                { del: 'b' },
             ],
             solution: `**a)** För att kunna tolka uttrycket som ett avstånd skriver vi det som en **differens** $|z - w|$. Vi sätter de två sista termerna inom en parentes med minustecken framför:
 
@@ -241360,6 +241434,7 @@ Rimlighet med ett exempel: $z = 2i$ har $r = 2$ och $v = 90^\\circ$. Formeln ger
             hjalpmedel: 'räknare',
             question: `Betrakta alla komplexa tal $z$ som uppfyller $|z - 4| = |z - 2i|$.<br>a) Sätt $z = x + yi$ och bestäm en ekvation för mängden. Beskriv mängden geometriskt.<br>b) Bestäm det tal i mängden som har minst absolutbelopp. Svara på formen $a + bi$.`,
             delsvar: [
+                { del: 'a', etikett: 'ekvationen' },
                 { del: 'b', value: 1.2, unit: '', etikett: 'realdel' },
                 { del: 'b', value: -0.6, unit: '', etikett: 'imaginärdel' },
             ],
@@ -241465,6 +241540,7 @@ Rimlighet: hela skivan ligger i första kvadranten (realdelen är minst $3 - 2 =
             question: `För varje reellt tal $a$ är $z = a + (a + 2)i$.<br>a) Bestäm $a$ så att $\\arg z = 120^\\circ$. Svara exakt.<br>b) Undersök om det finns något $a$ så att $\\arg z = -60^\\circ$.`,
             delsvar: [
                 { del: 'a', value: -0.732, unit: '', tol: 0.005, etikett: '$a =$' },
+                { del: 'b' },
             ],
             solution: `Realdelen är $a$ och imaginärdelen är $a + 2$.
 
@@ -241676,6 +241752,8 @@ Kontroll: $|-2{,}4 + 3{,}2i - (6 - 8i)| = |-8{,}4 + 11{,}2i| = \\sqrt{70{,}56 + 
             hjalpmedel: 'utan',
             question: `För vinklar $v$ i intervallet $0^\\circ < v < 180^\\circ$ är $z = 1 + \\cos v + i\\sin v$.<br>a) Visa att $|z| = 2\\cos\\dfrac{v}{2}$.<br>b) Visa att $\\arg z = \\dfrac{v}{2}$.<br>c) Bestäm $v$ så att $|z| = \\sqrt{3}$.`,
             delsvar: [
+                { del: 'a' },
+                { del: 'b' },
                 { del: 'c', value: 60, unit: '°', tol: 0.002, etikett: '$v =$' },
             ],
             solution: `Realdelen är $a = 1 + \\cos v$ och imaginärdelen är $b = \\sin v$. Vi behöver formlerna för dubbla vinkeln med vinkeln $\\dfrac{v}{2}$:
@@ -283195,6 +283273,10 @@ $$ 31^2 = (30 + 1)^2 = 30^2 + 2 \\cdot 30 \\cdot 1 + 1^2 = 900 + 60 + 1 = 961 $$
             hjalpmedel: 'utan',
             question: `En kvadratisk gräsmatta har sidan $x$ m. Sidan görs 2 m längre.<br>a)&nbsp;Visa att arean ökar med $4x + 4$ m².<br>b)&nbsp;Hur mycket ökar arean om gräsmattan från början har sidan 10 m?`,
             answer: { value: 44, unit: 'm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 44, unit: 'm²' },
+            ],
             solution: `**a)** Den nya arean är $(x + 2)^2$ och den gamla $x^2$. Ökningen är
 
 $$ (x + 2)^2 - x^2 = x^2 + 4x + 4 - x^2 = 4x + 4 $$

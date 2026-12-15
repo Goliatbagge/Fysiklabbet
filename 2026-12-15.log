@@ -1,0 +1,35 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-15) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-15) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:30:12  [idag] Tomorrow's article is written, reviewed and committed on the `nyhetsjobb` branch as `c351d865`. Nothing is pushed and no email was sent, as instructed.
+03:30:12  [idag] 
+03:30:12  [idag] **The article:** "Ultravioletta bilder av blixtar visar en kanal som pulserar och ser ut att falla isär", dated 2026-12-16, category Elektromagnetism.
+03:30:12  [idag] - **Study:** University of Florida researchers filmed lightning from 300–350 m with a camera that sees only ultraviolet light. Shortly after the strike, the glowing channel looked like it broke into pulsing pieces, something not visible in ordinary light. Near the ground, a glowing blob expanded and contracted with a period of about 311 µs.
+03:30:12  [idag] - **Source:** Ding et al., *Geophysical Research Letters* 53, e2026GL125258, peer-reviewed and open access under CC BY 4.0. I read the full paper; Wiley blocks plain downloads, so I fetched it with a visible Chrome window.
+03:30:12  [idag] - **Neighbour:** the 2026-12-15 article is relativity, so the two days are different areas. The newsletter teaser (the lifejacket story) was left untouched.
+03:30:12  [idag] - **Images:** the main image is a public-domain NOAA lightning photo. Two figures from the study are in the body, with their English labels cropped out. No AI image was generated.
+03:30:12  [idag] - **Glossary:** three new entries: huvudurladdning, efterström and koronahölje. I didn't use "korona" because that entry already exists for a star's corona.
+03:30:12  [idag] 
+03:30:12  [idag] **Review:** both reviewers first returned RÄTTA FÖRST (fix first), with these main corrections:
+03:30:12  [idag] - The channel only "looks like" it falls apart.
+03:30:12  [idag] - The pulse rate is about 1,000–3,000 times per second.
+03:30:12  [idag] - The date given in the paper is in UTC, so locally the strike was on the evening of 23 July 2024.
+03:30:12  [idag] 
+03:30:12  [idag] All corrections went in, and both reviewers then approved the final version. Their verdicts are logged in `granskningar.md`.
+03:30:12  [idag] 
+03:30:12  [idag] **Checks:** `build-nyheter-og.js` was run, and `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` and `verify-sitemap` all pass. `publicerat.md`, `ko.md` (four new leads added) and `granskningar.md` are updated.
+03:30:12  [idag] 
+03:30:12  [idag] The build script left about 400 other files (old share pages, `i18n` files) marked as modified, but they differ only in line endings. I left them out of the commit.
+03:30:12  [idag] Claude avslutade med kod 0
+03:30:12  [idag] Kastar 759 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:30:18  [idag] Pushat till main.
+03:30:18  [idag] Artikel 2026-12-16 pushad: 2026-12-16-blixten-i-ultraviolett
+03:31:49  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-16-blixten-i-ultraviolett
+03:31:49  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-16).
+03:31:49  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:33:00  [idag] Granskningsmejlet för artikeln 2026-12-16-blixten-i-ultraviolett har skickats till [ägaren], och kvittofilen är skriven.
+03:33:01  [idag] Claude avslutade med kod 0
+03:33:01  [idag] Mejlet till ägaren är skickat.
+03:33:01  [idag] === Nyhetsjobb: slut ===

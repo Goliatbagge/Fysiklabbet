@@ -406,6 +406,12 @@ node .claude/verify-mobil-scen.js
 # Kräver dev-servern på port 8000 + playwright-core i %TEMP%\pptr-test.
 node .claude/verify-sammanfattning.js [avsnitts-id …]
 
+# Bygg avsnittsdelarna efter ändringar i data/ovningar.js eller
+# data/exittickets.js (KÖR FÖRE COMMIT! teorins build.js gör det själv).
+# Utan bygget visar katalogen den GAMLA texten. Se "Katalogen hämtar ett
+# avsnitt i taget" nedan. --kolla kontrollerar utan att skriva.
+node data/build-delar.js
+
 # Bygg teori-bundle efter ändringar i data/teori/*.md (KÖR FÖRE COMMIT!)
 node data/teori/build.js
 
@@ -561,6 +567,36 @@ Två saker gäller när servern är öppen mot nätverket:
 Vill du stänga nätverkstillgången: kör om installationsskriptet med
 `-Lokal` (vakten startar då om servern mot `127.0.0.1`) och
 `oppna-brandvagg.ps1 -Stang` som administratör.
+
+## ⚠️ KRITISK: Katalogen hämtar ett avsnitt i taget (`data/delar/`)
+
+`katalog.html` laddar INTE `data/ovningar.js`, `data/exittickets.js` eller
+`data/teori/bundle.js` (infört 2026-12-15: de hade vuxit till 28 MB och
+gjorde varje sidladdning långsam). `avsnitt-laddare.js` hämtar i stället
+`data/delar/<id>.js` för det avsnitt som öppnas.
+
+- **Redigera källorna som förut, aldrig filerna i `data/delar/`.** Kör sedan
+  `node data/build-delar.js` (ingår i `data/teori/build.js`) och committa
+  `data/delar/` tillsammans med källan. Glöms det bygger
+  `.github/workflows/bygg-delar.yml` om och committar någon minut efter pushen.
+- **Mergekonflikt i `data/delar/`:** lös konflikten i källan och kör bygget
+  om. Lös den aldrig för hand i delarna.
+- **`TEORI[id]` i katalog.html finns bara för laddade avsnitt.** Behöver en vy
+  ett annat avsnitts innehåll, lägg till det i `behov()`. Räcker en uppgift om
+  det (finns det, har det en sammanfattning), lägg den i `data/delar/index.js`
+  via byggskriptet. En rak uppslagning ger `undefined` utan felmeddelande.
+- `sammanfattningar.html`, `slumpa-uppgifter.html`, `avsnitt.html` och den
+  engelska katalogen laddar fortfarande de hela filerna.
+
+## Versionsnummer på filerna (`window.__CB`)
+
+Raden `window.__CB = …` i `<head>` ger `?v=` på sidans egna filer. Den är
+tidpunkten då sajten senast publicerades (`document.lastModified`), samma på
+alla sidor, så webbläsaren behåller filerna mellan sidorna tills något nytt
+publicerats. **Skriv aldrig `Date.now()` där:** då hämtas allt om vid varje
+sidladdning. Kopiera raden från `fysik1-densitet-app.html` till en ny sida.
+Syns en ny ändring inte direkt efter en push: ladda om sidan (webbläsaren
+får behålla själva HTML-filen i tio minuter).
 
 ## ⚠️ KRITISK: Bygg teori-bundle efter md-ändringar
 

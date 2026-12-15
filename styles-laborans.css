@@ -5768,3 +5768,11 @@ a.lab-skapare:hover { color: var(--lab-accent) !important; }
     html.har-menyknapp .lab-nav .lab-nav-dd-menu { border: 0; background: transparent; }
     html.har-menyknapp .lab-nav .lab-nav-dd-menu { border-left: 2px solid var(--lab-signal); }
 }
+
+/* Katalogen hämtar ett avsnitt i taget (avsnitt-laddare.js). Rutan syns bara
+   när hämtningen dröjer eller misslyckas. */
+.lab-hamtar {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 900;
+    padding: 10px 16px; border: 1px solid var(--lab-line-strong); border-radius: 8px;
+    background: var(--lab-bg-raised); color: var(--lab-ink); font-size: 15px;
+}

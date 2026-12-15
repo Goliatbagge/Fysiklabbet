@@ -21,7 +21,7 @@
     <!-- OpenDyslexic — dyslexivänligt typsnitt (toggle på teori-sidorna) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/400.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic@5/700.css">
-    <script>window.__CB = String(Date.now());</script>
+    <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
 </head>
 <body class="laborans">
@@ -32,17 +32,14 @@
     <script>document.write('<scr' + 'ipt src="data/simuleringar.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/begrepp-sok.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/sok.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="data/teori/bundle.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="data/ovningar.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="data/exittickets.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/ovningsblad.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/visualiseringar/index.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="hjalpmedel.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="data/ma1a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
-    <script>document.write('<scr' + 'ipt src="data/ma2a-penna.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <!-- Teori, övningar och exit tickets hämtas per avsnitt (data/delar/), se avsnitt-laddare.js -->
+    <script>document.write('<scr' + 'ipt src="avsnitt-laddare.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="minisim.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="kanonisk.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -57,6 +54,12 @@
         const { useState, useEffect, useMemo, useRef } = React;
         const K = window.KATALOG;
         const KF = window.KATALOG_FLAT;
+        // Innehållet hämtas ett avsnitt i taget: TEORI[id], OVNINGAR[id] och
+        // EXITTICKETS[id] finns först när AVSNITT.ladda([id]) är klar. App väntar
+        // in avsnittet innan det visas, så vyerna nedan kan läsa rakt av. Behövs
+        // något om ett ANNAT avsnitt: lägg till det i behov() eller i
+        // data/delar/index.js (data/build-delar.js).
+        if (window.AVSNITT.allt) window.AVSNITT.allt();
         const TEORI = window.TEORI || {};
         const OVNINGAR = window.OVNINGAR || {};
         const EXITTICKETS = window.EXITTICKETS || {};
@@ -76,9 +79,9 @@
         };
 
         // Matematik nivå 1b delar innehåll med 1c (se MA1B_SPEC i
-        // data/katalog.js): spegla teori, övningar, exit tickets och
-        // visualiseringar via aliaskartan så att ALLA uppslag på ma1b-id
-        // träffar 1c-innehållet. Egna 1b-avsnitt (t.ex. ma1b-3.4) saknas i
+        // data/katalog.js): spegla övningsblad, visualiseringar med mera
+        // via aliaskartan så att ALLA uppslag på ma1b-id träffar
+        // 1c-innehållet (teori, övningar och exit tickets: avsnitt-laddare.js). Egna 1b-avsnitt (t.ex. ma1b-3.4) saknas i
         // kartan och slås upp direkt som vanligt.
         const MA1B_ALIAS = window.MA1B_ALIAS || {};
         // Matematik nivå 2b delar innehåll med 2c på samma sätt (MA2B_SPEC).
@@ -94,21 +97,14 @@
         // Matematik nivå 2a: samma upplägg (MA2A_ALIAS).
         const MA2A_ALIAS = window.MA2A_ALIAS || {};
         for (const [bId, cId] of Object.entries({ ...MA1B_ALIAS, ...MA2B_ALIAS, ...MA3B_ALIAS, ...FY1_ALIAS, ...MA1A_ALIAS, ...MA2A_ALIAS })) {
-            if (TEORI[bId] === undefined && TEORI[cId] !== undefined) TEORI[bId] = TEORI[cId];
-            if (OVNINGAR[bId] === undefined && OVNINGAR[cId] !== undefined) OVNINGAR[bId] = OVNINGAR[cId];
-            if (EXITTICKETS[bId] === undefined && EXITTICKETS[cId] !== undefined) EXITTICKETS[bId] = EXITTICKETS[cId];
             if (OVNINGSBLAD[bId] === undefined && OVNINGSBLAD[cId] !== undefined) OVNINGSBLAD[bId] = OVNINGSBLAD[cId];
             if (VIS_INDEX[bId] === undefined && VIS_INDEX[cId] !== undefined) VIS_INDEX[bId] = VIS_INDEX[cId];
             if (UNDERSOKNINGAR[bId] === undefined && UNDERSOKNINGAR[cId] !== undefined) UNDERSOKNINGAR[bId] = UNDERSOKNINGAR[cId];
             if (KLURIGHETER[bId] === undefined && KLURIGHETER[cId] !== undefined) KLURIGHETER[bId] = KLURIGHETER[cId];
         }
-        // Matematik nivå 1a: välj elevens programvariant i teorin och
-        // övningarna EN gång, innan något renderas eller cachas (se
-        // data/program-1a.js). Ett programbyte laddar om sidan.
-        if (window.MA1A_PROGRAM) {
-            window.MA1A_PROGRAM.tillampaTeori(TEORI);
-            window.MA1A_PROGRAM.tillampaOvningar(OVNINGAR);
-        }
+        // Matematik nivå 1a: elevens programvariant väljs av
+        // avsnitt-laddare.js när avsnittet hämtas (se data/program-1a.js).
+        // Ett programbyte laddar om sidan.
 
         // --- Skydda math-block ($$..$$ och $..$) från markdown-parsern.
         // Annars tolkar marked LaTeX-escape som \; \, \! och dyl. som vanlig
@@ -4174,8 +4170,7 @@
                 ? sections.filter(s => {
                     // Avancerade exempel (K.A) ingår inte i bildspelet.
                     if (String(s.num).endsWith('.A')) return false;
-                    const md = TEORI[teoriId(course, s.num)];
-                    return md && /^:::\s*sammanfattning\b/m.test(md);
+                    return window.AVSNITT.harSammanfattning(teoriId(course, s.num));
                 }).length
                 : 0;
             const avsnittsSamUrl = antalAvsnittsSam
@@ -4946,8 +4941,51 @@
             return out;
         }
 
+        // Avsnitten vars innehåll vyn läser: det valda avsnittet, och för
+        // Avancerade exempel (K.A) hela kapitlet, vars övningar samlas där.
+        function behov(state) {
+            if (!state.section) return [];
+            const kap = K[state.subject]?.courses?.[state.course]?.chapters?.[state.chapter];
+            const nummer = String(state.section).endsWith('.A')
+                ? ((kap && kap.sections) || []).map(s => s.num) : [state.section];
+            return nummer.map(n => teoriId(state.course, n)).filter(Boolean);
+        }
+
+        // Vyn som ska visas: den valda så snart dess innehåll är hämtat.
+        // Under tiden står den förra vyn kvar, så att sidan inte blinkar.
+        function useHamtadVy(state) {
+            const senaste = useRef({ ...state, section: null });
+            const [, rita] = useState(0);
+            const [fel, setFel] = useState(false);
+            const [langsam, setLangsam] = useState(false);
+            const idn = behov(state);
+            const nyckel = idn.join(' ');
+            const klar = window.AVSNITT.klart(idn);
+            const hamta = () => {
+                setFel(false);
+                return window.AVSNITT.ladda(idn).then(() => rita(n => n + 1));
+            };
+            useEffect(() => {
+                setFel(false); setLangsam(false);
+                if (klar) return;
+                let aktiv = true;
+                const t = setTimeout(() => { if (aktiv) setLangsam(true); }, 400);
+                hamta().catch(() => { if (aktiv) setFel(true); });
+                return () => { aktiv = false; clearTimeout(t); };
+            }, [nyckel]);
+            if (klar) senaste.current = state;
+            const ruta = klar ? null : fel ? (
+                <div className="lab-hamtar" role="alert">
+                    Avsnittet kunde inte hämtas.{' '}
+                    <button type="button" className="lab-btn" onClick={() => hamta().catch(() => setFel(true))}>Försök igen</button>
+                </div>
+            ) : langsam ? <div className="lab-hamtar" role="status">Hämtar avsnittet …</div> : null;
+            return [senaste.current, ruta];
+        }
+
         function App() {
             const [state, setState] = useState(parseInitialState);
+            const [visad, hamtarRuta] = useHamtadVy(state);
 
             // Lyssna på hash-ändringar så att klick på Fysik/Fysik nivå 2 i navbar
             // (när användaren redan är på katalog.html) uppdaterar vyn.
@@ -5122,14 +5160,19 @@
                 <div className="lab-page">
                     <Topbar />
                     <Header />
-                    <Breadcrumb {...state} />
-                    <Catalog state={state} setState={setState} />
+                    <Breadcrumb {...visad} />
+                    <Catalog state={visad} setState={setState} />
+                    {hamtarRuta}
                     <Footer />
                 </div>
             );
         }
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+        // Första vyn ritas när dess innehåll är hämtat (det började laddas
+        // redan i avsnitt-laddare.js). Vid nätfel ritas sidan ändå, med rutan
+        // "Försök igen".
+        const starta = () => ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+        window.AVSNITT.ladda(behov(parseInitialState())).then(starta, starta);
     </script>
 
     <script>document.write('<scr' + 'ipt src="feedback.js?v=' + window.__CB + '" defer></scr' + 'ipt>');</script>

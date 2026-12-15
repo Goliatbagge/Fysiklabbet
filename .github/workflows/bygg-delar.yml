@@ -1,0 +1,53 @@
+name: Bygg avsnittsdelarna
+
+# Katalogen hämtar data/delar/<id>.js, en fil per avsnitt, byggda av
+# data/build-delar.js ur data/ovningar.js, data/exittickets.js och
+# data/teori/bundle.js. Glöms bygget i en push visar sajten den gamla texten
+# utan att något ser trasigt ut. Därför byggs delarna om här vid behov och
+# committas direkt, i stället för att körningen bara blir röd.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/ovningar.js'
+      - 'data/exittickets.js'
+      - 'data/teori/bundle.js'
+      - 'data/delar/**'
+      - 'data/build-delar.js'
+  workflow_dispatch:
+
+concurrency:
+  group: bygg-delar
+  cancel-in-progress: false
+
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bygg om vid behov och committa
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for forsok in 1 2 3; do
+            node data/build-delar.js
+            git add data/delar
+            git diff --cached --quiet && { echo "Allt i takt."; exit 0; }
+            git commit -m "Bygg om avsnittsdelarna (automatisk körning)"
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+          done
+          echo "Kunde inte pusha efter tre försök."
+          exit 1

@@ -28,7 +28,7 @@
          sätts med samma matematiksättning som teoriavsnitten (raka
          divisionsstreck, rotmärken som täcker hela uttrycket). -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script>window.__CB = String(Date.now());</script>
+    <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <style>
         /* ── Sidan Nyheter ─────────────────────────────────────────── */

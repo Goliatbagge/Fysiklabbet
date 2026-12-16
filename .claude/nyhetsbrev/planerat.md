@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.6 Det jordmagnetiska fältet** (pushat
+  2026-12-16). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (Aq5NbyE-v5s):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.6&block=genomgang-film`
+  Varifrån jordens magnetfält kommer, varför den norra magnetiska polen är
+  en sydända, polens vandring, deklination och inklination, och hur
+  norrsken uppstår. Kan nämnas som en kort rad under "Nytt på Fysiklabbet"
+  i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.7 Induktion och inducerad spänning** (pushat
   2026-12-16). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (xZTuVw9Kw7Y):

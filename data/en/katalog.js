@@ -2994,7 +2994,7 @@ I18N.katalog({
   },
   "ma1c-6.2": {
    "title": "Sine and cosine",
-   "description": "sin v and cos v link the legs to the hypotenuse, and give the area of the triangle via the height.",
+   "description": "sin *v* and cos *v* link the legs to the hypotenuse. You can also use them to calculate the height and area of a triangle.",
    "keywords": [
     "trigonometry",
     "sine",
@@ -3004,7 +3004,7 @@ I18N.katalog({
     "triangle area",
     "soh cah toa"
    ],
-   "kalla": "d8a6cfd0ee"
+   "kalla": "c23fbdf5a0"
   },
   "ma1c-6.3": {
    "title": "Finding angles with inverse functions",

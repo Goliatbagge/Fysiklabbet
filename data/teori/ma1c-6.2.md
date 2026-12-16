@@ -12,6 +12,10 @@ section: '6.2'
 Kom ihåg från förra genomgången:
 
 ::: formel "Trigonometriska funktioner"
+::: figur
+<svg viewBox="8 4 234 132" width="296" height="167" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den lodräta kateten a, den vågräta kateten b, hypotenusan c och vinkeln v nere till höger."><polygon points="34,12 34,112 234,112" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="46,112 46,100 34,100" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M204,112 A30,30 0 0 1 207.2,98.6" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="189.1" y="105.6" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="24" y="66" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="134" y="130" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="140" y="54" font-size="15" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>
+:::
+
 $$
 \tan v = \frac{\text{motstående katet}}{\text{närliggande katet}} = \frac{a}{b}
 $$
@@ -25,17 +29,16 @@ $$
 $$
 :::
 
-Eftersom hypotenusan, per definition, alltid är längre än katetrarna
-kommer sin $v$ och cos $v$ alltid bli tal som är mindre än 1. Detta
-eftersom vi dividerar sträckan hos en katet (ett mindre tal) med sträckan
-hos hypotenusan (ett större tal).
+Hypotenusan är alltid längre än katetrarna. När vi beräknar $\sin v$ och
+$\cos v$ dividerar vi alltså en kortare sida med en längre, och därför är
+värdena alltid mindre än 1.
 
 ::: exempel "Exempel 1 — Sinus och cosinus ur sidorna (Grund)"
 hjälpmedel: utan
 **Beräkna för triangeln nedan<br>a) sin $u$&emsp;&emsp;b) cos $u$&emsp;&emsp;c) sin $v$&emsp;&emsp;d) cos $v$**
 
 ::: figur
-<svg viewBox="34 22 226 152" width="330" height="222" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med katetrarna 3 och 4 centimeter och hypotenusan 5 centimeter. Vinkeln u ligger överst och vinkeln v nere till höger."><polygon points="90,30 90,150 250,150" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5"/><polyline points="90.0,138.0 102.0,138.0 102.0,150.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M106.0,42.0 A20,20 0 0 1 90.0,50.0" fill="none" stroke="#1f2530" stroke-width="1.3"/><path d="M228.0,150.0 A22,22 0 0 1 232.4,136.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="104" y="58" font-size="13" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="212" y="142" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="78" y="95" font-size="13" text-anchor="end" fill="#1f2530">3 cm</text><text x="170" y="168" font-size="13" text-anchor="middle" fill="#1f2530">4 cm</text><text x="182" y="80" font-size="13" fill="#1f2530">5 cm</text></svg>
+<svg viewBox="34 22 226 152" width="330" height="222" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med katetrarna 3 och 4 centimeter och hypotenusan 5 centimeter. Vinkeln u ligger överst och vinkeln v nere till höger."><polygon points="90,30 90,150 250,150" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="90.0,138.0 102.0,138.0 102.0,150.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M106.0,42.0 A20,20 0 0 1 90.0,50.0" fill="none" stroke="#1f2530" stroke-width="1.3"/><path d="M228.0,150.0 A22,22 0 0 1 232.4,136.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="104" y="58" font-size="13" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="212" y="142" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="78" y="95" font-size="13" text-anchor="end" fill="#1f2530">3 cm</text><text x="170" y="168" font-size="13" text-anchor="middle" fill="#1f2530">4 cm</text><text x="182" y="80" font-size="13" fill="#1f2530">5 cm</text></svg>
 :::
 
 ::: handskrift
@@ -80,10 +83,10 @@ $$
 
 ::: exempel "Exempel 2 — Bestäm hypotenusan (Mellan)"
 hjälpmedel: räknare
-**Bestäm längden hos sidan $a$. Figuren är inte skalenlig.**
+**Bestäm längden av sidan $a$. Figuren är inte skalenlig.**
 
 ::: figur
-<svg viewBox="22 20 280 160" width="380" height="217" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den lodräta kateten 6,1 centimeter, vinkeln 41 grader nere till höger och den okända hypotenusan a."><polygon points="80,28 80,160 290,160" fill="#b5d68f" stroke="#1f2530" stroke-width="1.5"/><polyline points="80.0,148.0 92.0,148.0 92.0,160.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M264.0,160.0 A26,26 0 0 1 268.0,146.2" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="244" y="152" font-size="12" text-anchor="end" fill="#1f2530">41°</text><text x="68" y="100" font-size="13" text-anchor="end" fill="#1f2530">6,1 cm</text><text x="192" y="82" font-size="14" fill="#1f2530"><tspan font-style="italic">a</tspan></text></svg>
+<svg viewBox="22 20 280 160" width="380" height="217" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den lodräta kateten 6,1 centimeter, vinkeln 41 grader nere till höger och den okända hypotenusan a."><polygon points="80,28 80,160 290,160" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="80.0,148.0 92.0,148.0 92.0,160.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M264.0,160.0 A26,26 0 0 1 268.0,146.2" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="244" y="152" font-size="12" text-anchor="end" fill="#1f2530">41°</text><text x="68" y="100" font-size="13" text-anchor="end" fill="#1f2530">6,1 cm</text><text x="192" y="82" font-size="14" fill="#1f2530"><tspan font-style="italic">a</tspan></text></svg>
 :::
 
 ::: handskrift
@@ -92,8 +95,8 @@ typ: hypotenusan
 
 ::: textlosning
 Vi har en vinkel (41°) och dess *motstående katet*. Vi ska beräkna
-*hypotenusan* $a$. Då behöver vi ha en trigonometrisk funktion som
-innehåller motstående katet och hypotenusa. Vilken är det? Jo, sinus! Då
+*hypotenusan* $a$. Då behöver vi en trigonometrisk funktion som
+innehåller motstående katet och hypotenusan. Vilken är det? Jo, sinus! Då
 använder vi sinus för vinkeln:
 
 $$
@@ -109,11 +112,11 @@ $$
 :::
 
 ::: exempel "Exempel 3 — Triangelns area (Mellan)"
-hjälpmedel: utan
+hjälpmedel: räknare
 **Beräkna arean av triangeln nedan.**
 
 ::: figur
-<svg viewBox="58 14 186 178" width="272" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel utan rät vinkel. Sidan snett uppåt till höger är 14, basen är 12 och vinkeln mellan dem är 42 grader."><polygon points="95,22 70,165 230,165" fill="none" stroke="#1f2530" stroke-width="1.5"/><path d="M204.0,165.0 A26,26 0 0 1 212.2,146.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="196" y="157" font-size="12" text-anchor="end" fill="#1f2530">42°</text><text x="172" y="86" font-size="13" fill="#1f2530">14</text><text x="150" y="183" font-size="13" text-anchor="middle" fill="#1f2530">12</text></svg>
+<svg viewBox="58 14 186 178" width="272" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel utan rät vinkel. Sidan snett uppåt till höger är 14, basen är 12 och vinkeln mellan dem är 42 grader."><polygon points="95,22 70,165 230,165" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><path d="M204.0,165.0 A26,26 0 0 1 212.2,146.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="196" y="157" font-size="12" text-anchor="end" fill="#1f2530">42°</text><text x="172" y="86" font-size="13" fill="#1f2530">14</text><text x="150" y="183" font-size="13" text-anchor="middle" fill="#1f2530">12</text></svg>
 :::
 
 ::: handskrift
@@ -127,16 +130,16 @@ $$
 A = \frac{\text{basen} \cdot \text{höjden}}{2} = \frac{b \cdot h}{2}
 $$
 
-Eftersom triangeln inte är rätvinklig utgör ingen av sidorna höjden. Vi
-behöver alltså beräkna höjden $h$. Vi väljer sidan 12 som bas och ritar
+Eftersom triangeln inte är rätvinklig är ingen av sidorna höjd mot en
+annan sida. Vi behöver alltså beräkna höjden $h$. Vi väljer sidan 12 som bas och ritar
 in höjden på triangeln:
 
 ::: figur
-<svg viewBox="58 14 186 178" width="272" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Samma triangel där höjden h är inritad som en streckad lodrät linje från toppen ner till basen."><polygon points="95,22 70,165 230,165" fill="none" stroke="#1f2530" stroke-width="1.5"/><path d="M204.0,165.0 A26,26 0 0 1 212.2,146.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="95" y1="22" x2="95" y2="165" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="5 4"/><polyline points="95.0,155.0 105.0,155.0 105.0,165.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="196" y="157" font-size="12" text-anchor="end" fill="#1f2530">42°</text><text x="172" y="86" font-size="13" fill="#1f2530">14</text><text x="150" y="183" font-size="13" text-anchor="middle" fill="#1f2530">12</text><text x="104" y="100" font-size="13" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+<svg viewBox="58 14 186 178" width="272" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Samma triangel där höjden h är inritad som en streckad lodrät linje från toppen ner till basen."><polygon points="95,22 70,165 230,165" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><path d="M204.0,165.0 A26,26 0 0 1 212.2,146.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="95" y1="22" x2="95" y2="165" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="5 4"/><polyline points="95.0,155.0 105.0,155.0 105.0,165.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="196" y="157" font-size="12" text-anchor="end" fill="#1f2530">42°</text><text x="172" y="86" font-size="13" fill="#1f2530">14</text><text x="150" y="183" font-size="13" text-anchor="middle" fill="#1f2530">12</text><text x="104" y="100" font-size="13" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
 :::
 
-Vi har nu bildat en rätvinklig triangel där höjden $h$ utgör
-*motstående katet* och sidan 14 *hypotenusa*. Vi använder sinus!
+Vi har nu bildat en rätvinklig triangel där höjden $h$ är
+*motstående katet* till vinkeln 42° och sidan 14 är *hypotenusan*. Vi använder sinus!
 
 $$
 \sin 42\degree = \frac{h}{14}
@@ -159,23 +162,24 @@ $$
 
 ::: sampunkt "Formlerna"
 - $\sin v
-  = \dfrac{\text{motstående}}{\text{hypotenusan}}$
+  = \dfrac{\text{motstående}}{\text{hypotenusa}}$
 - $\cos v
-  = \dfrac{\text{närliggande}}{\text{hypotenusan}}$
+  = \dfrac{\text{närliggande}}{\text{hypotenusa}}$
 - $\tan v
   = \dfrac{\text{motstående}}{\text{närliggande}}$
 :::
 
 ::: sampunkt "Sinus och cosinus är alltid mindre än 1"
-- Hypotenusan är alltid längst, så du dividerar med det största talet.
+- Hypotenusan är alltid längst, så du dividerar alltid med den längsta
+  sidan.
 - Får du ett sinus- eller cosinusvärde över 1 har du räknat fel.
 - **Tangens** kan däremot bli hur stor som helst.
 :::
 
 ::: sampunkt "De två spetsiga vinklarna hänger ihop"
 - Det som är motstående för den ena vinkeln är närliggande för den andra.
-- Därför är $\sin u = \cos v$ när $u$ och $v$ är triangelns två spetsiga
-  vinklar.
+- Därför är $\sin u = \cos v$ när $u$ och $v$ är de två spetsiga
+  vinklarna i en rätvinklig triangel.
 
 ::: figur
 <svg viewBox="4 12 186 108" width="221" height="128" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En ratvinklig triangel med den lodrata kateten a, den vagrata kateten b och hypotenusan c. Vinkeln u ligger overst och vinkeln v nere till hoger. Kateten b ar motstaende for u och narliggande for v."><polygon points="24,96 184,96 24,20" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.5" stroke-linejoin="round"/><polyline points="36,96 36,84 24,84" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M158,96 A26,26 0 0 1 160.5,84.8" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="147.9" y="92.9" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><path d="M24,40 A20,20 0 0 0 42.1,28.6" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="40.6" y="51.2" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="16" y="63" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="104" y="115" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="108.7" y="50.1" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>
@@ -185,8 +189,8 @@ $$
 ::: sampunkt "Hitta hypotenusan"
 - Är en katet och en vinkel kända: lös ut hypotenusan ur sinus eller
   cosinus.
-- Hypotenusan hamnar i **nämnaren**, så multiplicera upp den och dividera
-  sedan.
+- Hypotenusan hamnar i **nämnaren**, så multiplicera båda led med hypotenusan
+  och dividera sedan med sinus- eller cosinusvärdet.
 :::
 
 ::: sampunkt "Triangelns area"

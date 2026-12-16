@@ -26,7 +26,7 @@ upp krafter i komposanter.
 - **rät vinkel**: 90°. En **spetsig** vinkel är mindre och en
   **trubbig** större.
 - **skala**: längd på bilden : längd i verkligheten.
-- **likformiga figurer**: samma form men olika storlek.
+- **likformiga figurer**: samma form, men storleken kan vara olika.
 - **kateter**: de två sidor som bildar den räta vinkeln i en rätvinklig
   triangel.
 - **hypotenusa**: den längsta sidan, mitt emot den räta vinkeln.

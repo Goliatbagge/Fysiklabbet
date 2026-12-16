@@ -28608,7 +28608,7 @@ window.EXITTICKETS = {
     why: [
       'Likformiga figurer kan ha olika storlek.',
       'Omkretsen ändras med skalfaktorn.',
-      'Samma form men olika storlek.',
+      'Formen är densamma, men storleken kan vara olika.',
       'Arean ändras med skalfaktorn i kvadrat.',
     ],
   },

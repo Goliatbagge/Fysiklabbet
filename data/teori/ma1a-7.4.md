@@ -380,9 +380,9 @@ $$ \dfrac{450}{100} = 4{,}5\ \mathrm{cm} $$
 
 ## Likformighet
 
-Två figurer är **likformiga** om de har samma form men olika storlek. Då
-är alla vinklar lika stora, och alla sidor i den ena figuren är lika
-många gånger längre än motsvarande sidor i den andra. Det talet heter
+Två figurer är **likformiga** om de har samma form. Storleken kan vara
+olika. Motsvarande vinklar är lika stora, och varje sida i den ena figuren
+är lika många gånger så lång som motsvarande sida i den andra. Det talet heter
 **skalfaktorn**.
 
 ::: exempel "Exempel 2 — Hur högt är trädet?"
@@ -480,7 +480,7 @@ $$ 10 \cdot 15 = 150 \qquad 20 \cdot 30 = 600 \qquad \dfrac{600}{150} = 4 $$
 :::
 
 ::: sampunkt "Likformighet"
-- Samma form, olika storlek.
+- Samma form, men storleken kan vara olika.
 - Lika stora vinklar.
 - Alla sidor ändras med samma skalfaktor.
 :::

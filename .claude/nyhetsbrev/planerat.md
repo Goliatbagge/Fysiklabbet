@@ -283,6 +283,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 6.1 Tangens för en vinkel** (pushat 2026-12-16).
+  Den FÖRSTA genomgångsfilmen i matematik. Kapitel 6 i Matematik nivå 1c,
+  inbäddad överst i avsnittet och på YouTube i spellistan Matematik nivå 1c
+  (-T8dxId8PxA):
+  `https://fysiklabbet.se/katalog.html?id=ma1c-6.1&block=genomgang-film`
+  Hur högt är ett träd? Sidornas namn, varför kvoten mellan kateterna bara
+  beror på vinkeln, tangens med räknaren och trädets höjd. Bör nämnas under
+  "Nytt på Fysiklabbet" i nästa brev, eftersom matematiken inte haft några
+  genomgångsfilmer tidigare. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.6 Det jordmagnetiska fältet** (pushat
   2026-12-16). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (Aq5NbyE-v5s):

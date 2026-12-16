@@ -9,6 +9,14 @@ section: '6.1'
 
 # Tangens för en vinkel
 
+Hela genomgången finns också som film, där begreppen och formlerna förklaras steg för steg.
+
+::: video
+ankare: genomgang-film
+titel: Genomgång: Tangens för en vinkel
+youtube: -T8dxId8PxA
+:::
+
 För att beräkna sidor och vinklar i trianglar kan vi använda oss av de
 **trigonometriska funktionerna**. De vanligaste är tangens (tan), sinus
 (sin) och cosinus (cos).

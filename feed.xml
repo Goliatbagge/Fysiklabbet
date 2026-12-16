@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Tue, 15 Dec 2026 20:23:16 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 02:31:51 GMT</lastBuildDate>
+    <item>
+      <title>Ultravioletta bilder av blixtar visar en kanal som pulserar och ser ut att falla isär</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-16-blixten-i-ultraviolett</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-16-blixten-i-ultraviolett</guid>
+      <pubDate>Wed, 16 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Elektromagnetism</category>
+      <description>Forskare i Florida har filmat blixtnedslag på några hundra meters håll med en höghastighetskamera som bara ser ultraviolett ljus. I nästan alla nedslag såg den lysande kanalen ut att falla isär i småbitar, och i flera av nedslagen pulserade ljuset omkring tusen till tre tusen gånger per sekund, något som inte syns i vanligt ljus och som forskarna ännu inte kan förklara helt.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-16-blixten-i-ultraviolett.jpg" length="107309" type="image/jpeg"/>
+    </item>
     <item>
       <title>Atomur på satelliter tio miljoner kilometer isär skulle kunna fånga gravitationsvågor</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-15-atomur-som-lyssnar-pa-rumtiden</link>
@@ -177,15 +186,6 @@
       <category>Mekanik</category>
       <description>För fyra år sedan körde NASA:s rymdsond DART med flit in i den lilla asteroiden Dimorphos och knuffade den till en ny bana. Nu har den europeiska rymdsonden Hera kommit fram och tagit de första närbilderna av följderna: en tillplattad sida, en asteroid som tumlar och hundratals stenblock som kretsar runt asteroidparet.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-27-kratern-efter-dart.jpg" length="69855" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Vattenmolekylen slits isär innan elektronerna hunnit fylla hålet</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-26-vattnet-som-slits-isar</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-26-vattnet-som-slits-isar</guid>
-      <pubDate>Thu, 26 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Atomfysik</category>
-      <description>När en vattenmolekyl träffas av röntgenljus med rätt energi kan båda väteatomerna flyga iväg på några femtosekunder, innan elektronerna hunnit fylla det hål som ljuset gjort. Kvar blir en ensam syreatom. Det har forskare från Berlin, Uppsala, Lund, Hamburg och Kyoto visat genom att mäta energin hos de elektroner som syreatomen sänder ut.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-26-vattnet-som-slits-isar.jpg" length="458054" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

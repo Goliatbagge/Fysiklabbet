@@ -15,6 +15,15 @@ Format per post:
 - **Flytväst som själv skapar en nödsignal ur vågornas rörelse (Weihua Li och Michael Dickey m.fl., affiliering ej kontrollerad)** **[BREVTEASER]** (nominerad 2026-12-13 när provrörskronan löstes in 2026-12-14: en flytväst som känner av när bäraren faller i vattnet och driver sin egen nödsignal med rörelseenergi, utan batteri; vardagsnära och lätt att sammanfatta) — ellära/energiomvandling, elektroder av flytande gallium-indium i natriumhydroxid; Physics World anger cirka 2 V med 40 enheter kopplade, under 1 mV till cirka 6 mV vid olika rörelser och en spänningstopp över 30 mV vid fall (kontrollera allt i studien). X. Zhou, H. Lu, J. Wang, Y. Guo, L. Gong, J. Shu, Z. Lv, H. Du, S. Zhang, M. D. Dickey och W. Li, ”Mechano-electrochemical energy harvesting and self-powered sensing via dynamic liquid metal-electrolyte interfaces”, Science Advances 12 (45), eaej0867 (4 november 2026), DOI 10.1126/sciadv.aej0867, öppen; science.org bakom Cloudflare men fulltexten finns i Europe PMC (PMC13733897), kontrollerat 2026-12-13. OBS ellära 2026-12-13. Källa (Physics World, december 2026): https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/
   (tillagd 2026-12-07, uppdaterad 2026-12-13)
 
+- **Skrivbordsgyroskop med optisk fiber visar Einsteins hastighetsaddition i undervisningen (Flinders University, Sagnaceffekten)** — relativitet/optik, nära undervisningen; OBS relativitetsteori 2026-12-15, vänta minst en vecka. IEEE Access (15 december 2026), DOI 10.1109/access.2026.3745923, öppen tidskrift, originalet ej läst. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-desktop-gyroscope-einstein-special-classroom.html
+  (tillagd 2026-12-16)
+
+- **Machliknande tryckvågar i överljudsstrålar uppstår på ett nytt sätt (Osaka Metropolitan University)** — strömningslära/akustik, överljudsbuller. Physics of Fluids, DOI 10.1063/5.0354678. Originalet ej kontrollerat. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-mach-insights-mechanisms-generation.html
+  (tillagd 2026-12-16)
+
+- **Fladdermöss ser runt hörn med indirekta ekon (Johns Hopkins, Nikita Finger)** — akustik/vågor, reflexion. OBS 2026-12-16: bara ett konferensföredrag (191:a mötet i Acoustical Society of America, 15–17 december 2026), ingen publicerad studie; vänta på artikeln. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-big-brown-indirect-echoes-hidden.html
+  (tillagd 2026-12-16)
+
 - **Experiment utmanar 125 år gammal teori för hur ljus reflekteras mot metaller (UC Riverside, s-polariserade evanescenta vågor, Drudemodellen, kopplat till Casimirkraften)** — optik/elektromagnetism. Phys. Rev. A, DOI 10.1103/3xtg-1bdt, förtryck arXiv:2611.25856 (öppet, ej läst). Källa (Phys.org 2026-12-14): https://phys.org/news/2026-12-year-theory-metals.html
   (tillagd 2026-12-15)
 
@@ -24,7 +33,7 @@ Format per post:
 - **Diamantkomposit som blir grafit vid nedslag i åtta gånger ljudfarten** — mekanik/materialfysik, projektiler över 10&nbsp;000 km/h. Materials Today, DOI 10.1016/j.mattod.2026.103477. Originalet ej kontrollerat. Källa (ScienceDaily 2026-12-13): https://www.sciencedaily.com/releases/2026/12/261213035434.htm
   (tillagd 2026-12-15)
 
-- **Sanddyner avslöjar forntida vindar på jorden och Mars (kornstorleken beror på vindstyrkan)** — mekanik/geofysik. PNAS, DOI 10.1073/pnas.2613085123. Originalet ej kontrollerat. Källa (Physics World 2026-12-11): https://physicsworld.com/a/sand-dunes-could-shed-light-on-ancient-climate-both-on-earth-and-on-mars/
+- **Sanddyner avslöjar forntida vindar på jorden och Mars (kornstorleken beror på vindstyrkan)** — mekanik/geofysik. PNAS, DOI 10.1073/pnas.2613085123 (M. C. Marvin, A. Gleason, C. Narteau, O. Rozier och M. G. A. Lapôtre, ”Windblown dunes are born in sand at the brink of transport”, PNAS 123 (49), 2026). OBS 2026-12-16: inte öppen (Europe PMC isOpenAccess N, pnas.org bakom Cloudflare), inget förtryck hittat; prova i en session med inloggad webbläsare. Källa (Physics World 2026-12-11): https://physicsworld.com/a/sand-dunes-could-shed-light-on-ancient-climate-both-on-earth-and-on-mars/
   (tillagd 2026-12-15)
 
 - **Elektronmikroskop avbildar ett föremål som elektronerna aldrig sett, med hjälp av sammanflätning** — kvantfysik/spökavbildning; OBS kvantfysik 2026-12-11 (elektron–foton-sammanflätning, närliggande), vänta minst en vecka. Nature Physics, DOI 10.1038/s41567-026-03506-x. Originalet ej kontrollerat. Källa (Phys.org 2026-12-10): https://phys.org/news/2026-12-electron-microscope-images-electrons-quantum.html

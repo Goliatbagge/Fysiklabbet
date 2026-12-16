@@ -5798,7 +5798,55 @@ window.BEGREPP = [
       { type: 'p', html: 'Den uträknade massan kallas invariant, eftersom den blir densamma vem som än mäter, oavsett hur fort mätaren själv rör sig. Det gör den användbar i partikelacceleratorer, där sönderfallen sker i alla möjliga riktningar och hastigheter. Sambandet kommer från relativitetsteorin: för ett system med den sammanlagda energin <em>E</em> och rörelsemängden <em>p</em> gäller (<em>mc</em><sup>2</sup>)<sup>2</sup>&nbsp;=&nbsp;<em>E</em><sup>2</sup>&nbsp;−&nbsp;(<em>pc</em>)<sup>2</sup>.' },
       { type: 'p', html: 'I praktiken ritar forskarna ett diagram över hur många partikelpar som fått en viss invariant massa. Par från processer där paret kan få vilken massa som helst ger en jämn bakgrund, medan par från samma sorts partikel hopar sig vid den partikelns massa och bildar en topp. Så hittades higgsbosonen 2012, som en topp vid omkring 125&nbsp;GeV/<em>c</em><sup>2</sup>.' }
     ]
-  }
+  },
+  {
+    id: 'ytspanning',
+    term: 'Ytspänning',
+    former: ['ytspänning', 'ytspänningen', 'ytspänningar', 'ytspänningarna'],
+    kort: 'En vätskeyta beter sig som ett tunt, spänt membran. Det beror på att molekylerna i vätskan drar i varandra, och det är därför droppar blir runda och kan fastna på ytor.',
+    relaterade: ['laplacetryck', 'webers-tal', 'viskositet'],
+    body: [
+      { type: 'p', html: 'Lägg försiktigt ett gem på en vattenyta, så kan det bli liggande trots att stål är mycket tätare än vatten. Skräddare, de långbenta insekter som springer på dammar, utnyttjar samma sak. Vattenytan beter sig som ett tunt, spänt membran, och den egenskapen kallas ytspänning.' },
+      { type: 'p', html: 'Förklaringen finns i molekylerna. Inne i vätskan dras varje molekyl lika mycket åt alla håll av sina grannar. En molekyl i ytan har grannar bara på ena sidan och dras därför inåt. Vätskan strävar efter att göra ytan så liten som möjligt, och därför blir en fritt svävande droppe klotrund: ett klot har minst yta för en given volym. Ytspänningen mäts i newton per meter, alltså kraft per längd av ytans kant. För vatten i rumstemperatur är den omkring 0,072&nbsp;N/m.' },
+      { type: 'p', html: 'Kraften från ytspänningen växer med längden på droppens kant, men tyngden växer med volymen. För stora droppar vinner tyngden, och de rinner av. För små droppar vinner ytspänningen, och de kan sitta fast som klister. Det är därför små insekter har svårt att bli av med vätskedroppar, och därför fuktar vatten med diskmedel bättre: diskmedlet sänker ytspänningen.' }
+    ]
+  },
+  {
+    id: 'laplacetryck',
+    term: 'Laplacetryck',
+    former: ['laplacetryck', 'laplacetrycket'],
+    kort: 'Tryckskillnaden mellan insidan och utsidan av en krökt vätskeyta, till exempel i en droppe eller en bubbla. Ju mindre droppen är och ju mer krökt ytan är, desto större är tryckskillnaden.',
+    relaterade: ['ytspanning'],
+    body: [
+      { type: 'p', html: 'Blås upp en ballong, så märker du att gummit trycker på luften inuti. Trycket inne i ballongen är högre än utanför. En vätskedroppe fungerar på samma sätt, fast det är ytspänningen som är ”gummit”. Den krökta ytan trycker inåt, och därför är trycket inne i droppen högre än i luften runt omkring. Tryckskillnaden kallas laplacetryck, efter den franske matematikern och fysikern Pierre-Simon de Laplace.' },
+      { type: 'p', html: 'För en klotrund droppe med radien <em>r</em> är tryckskillnaden 2<em>γ</em>/<em>r</em>, där <em>γ</em> är ytspänningen. Ju mindre droppen är, desto större blir alltså trycket inuti. En vattendroppe med radien en millimeter har ett övertryck på bara omkring 140&nbsp;Pa, men en droppe med en tusendel så stor radie har tusen gånger högre övertryck.' },
+      { type: 'p', html: 'Är en vätskeyta olika mycket krökt på olika ställen blir trycket olika stort där, och då trycks vätskan från det kraftigt krökta stället mot det mindre krökta. Det kan användas för att flytta droppar utan pumpar: växter, fåglar och insekter har former som utnyttjar det, och ingenjörer gör likadant i små kanaler för vätskor.' }
+    ]
+  },
+  {
+    id: 'webers-tal',
+    term: 'Webers tal',
+    former: ['webers tal', 'webertal', 'webertalet'],
+    kort: 'Ett tal utan enhet som jämför en droppes tröghet med vätskans ytspänning. Är talet mycket mindre än 1 håller ytspänningen ihop droppen till en kula, är det mycket större än 1 kan droppen deformeras eller slitas sönder.',
+    relaterade: ['ytspanning', 'laplacetryck'],
+    body: [
+      { type: 'p', html: 'När en droppe sätts i rörelse med en knuff, slår i en yta eller skjuts iväg, får den rörelseenergi och kan samtidigt tryckas ihop, sträckas ut eller börja vicka. Ytspänningen strävar efter att dra ihop den till en rund kula igen. Webers tal avgör vilket som vinner: droppens tröghet, som gör att den fortsätter att deformeras, eller ytspänningen, som återställer formen.' },
+      { type: 'p', html: 'Talet räknas ut som <em>We</em>&nbsp;=&nbsp;<em>ρ</em>&nbsp;·&nbsp;<em>v</em><sup>2</sup>&nbsp;·&nbsp;<em>D</em>&nbsp;/&nbsp;<em>γ</em>, där <em>ρ</em> är vätskans densitet, <em>v</em> droppens fart, <em>D</em> dess diameter och <em>γ</em> ytspänningen. Alla enheter tar ut varandra, så talet saknar enhet. En stor droppe som rör sig snabbt får ett stort webertal, en liten och långsam droppe ett litet.' },
+      { type: 'p', html: 'Talet används överallt där droppar och strålar förekommer: i bläckstråleskrivare, i bränsleinsprutning i motorer, när regndroppar slår mot marken och när forskare studerar hur djur och växter skjuter iväg vätska. Det har fått sitt namn efter den tyske ingenjören Moritz Weber.' }
+    ]
+  },
+  {
+    id: 'resilin',
+    term: 'Resilin',
+    former: ['resilin', 'resilinet'],
+    kort: 'Ett gummiliknande protein hos insekter. Det kan töjas ut och studsa tillbaka nästan utan att förlora energi, och insekter använder det som fjäder i vingar, ben och munverktyg.',
+    relaterade: [],
+    body: [
+      { type: 'p', html: 'Insekternas skal är hårt och stelt, men på vissa ställen behöver kroppen vara fjädrande. Där finns resilin, ett protein som beter sig ungefär som ett mycket bra gummi. Det kan töjas ut eller tryckas ihop och sedan återta sin form, och nästan all energi som lagrades när det formades om kommer tillbaka.' },
+      { type: 'p', html: 'Det gör resilin användbart som fjäder. En loppa spänner långsamt ett resilinparti med sina muskler och släpper sedan loss energin på en gång, och då går hoppet mycket fortare än musklerna själva kunde ha klarat. Samma princip, att spänna långsamt och släppa snabbt, finns i en pilbåge och en katapult. Resilin finns också i insekters vingfästen, där det hjälper till att hålla vingslagen igång.' },
+      { type: 'p', html: 'Materialforskare har försökt framställa resilin på konstgjord väg, eftersom ett så elastiskt material skulle kunna användas till exempel i medicinska implantat.' }
+    ]
+  },
 ];
 
 

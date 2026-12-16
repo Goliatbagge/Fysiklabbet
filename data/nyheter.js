@@ -107,6 +107,71 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-17-lyktstritarens-katapult",
+    date: "2026-12-17",
+    title: "Lyktstritens ungar knäpper bort sina klibbiga droppar, de vuxna skjuter iväg dem med katapult",
+    deck: "Insekten lyktstrit suger söt växtsaft och måste hela tiden göra sig av med överskottet som små droppar. Höghastighetsfilmer visar att ungarna knäpper bort dropparna med en sorts gångjärn, medan de vuxna har en fjädrande katapult som slungar iväg dropparna snurrande, med nästan en meter per sekund.",
+    category: "Biofysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-17-lyktstritarens-katapult.jpg",
+    imageAlt: "En vuxen lyktstrit med gråbruna, svartprickiga vingar står på en grå trädgren mot en suddig grön bakgrund. Till höger på grenen går tre mindre nymfer som är röda med svarta och vita fläckar.",
+    imageCredit: "Foto: Stephen Ausmus, USDA Agricultural Research Service (public domain, via Wikimedia Commons). Vuxen lyktstrit och nymfer i Pennsylvania i juli 2018, inte från den nya studien. Beskuren till bredformat.",
+    tags: ["biofysik", "ytspänning", "laplacetryck", "rörelseenergi", "vinkelhastighet", "acceleration", "resonans", "insekter", "höghastighetsfilm", "georgia tech"],
+    sources: [
+      { name: "Phys.org: How spotted lanternflies eject sticky honeydew (PNAS Nexus, 15 december 2026)", url: "https://phys.org/news/2026-12-lanternflies-eject-sticky-honeydew.html" },
+      { name: "PNAS Nexus: studien i fulltext (öppen, CC BY-NC 4.0)", url: "https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgag343/9231795" }
+    ],
+    research: {
+      citation: "N. Ha, E. J. Challita, J. S. Harrison, E. G. Clark, K. E. Larson, M. F. Cooperband och S. Bhamla, ”A developmental switch from capillary rectification to elastic catapult enables honeydew ejection in the spotted lanternfly”, PNAS Nexus 5 (12), pgag343 (publicerad 15 december 2026), DOI 10.1093/pnasnexus/pgag343.",
+      url: "https://doi.org/10.1093/pnasnexus/pgag343"
+    },
+    larare: {
+      moment: [
+        { label: "Periodtid, frekvens, radianer och vinkelhastighet", href: "katalog.html?id=fy2-1.4" },
+        { label: "Rörelseenergi", href: "katalog.html?id=fy1-4.3" },
+        { label: "Acceleration och fritt fall", href: "katalog.html?id=fy1-2.4" },
+        { label: "Resonans", href: "katalog.html?id=fy2-2.6" }
+      ],
+      fragor: [
+        "Pinnen vid lyktstritens bakkropp vrids som snabbast med en vinkelhastighet på omkring $10^{5}$ grader per sekund. Omvandla vinkelhastigheten till radianer per sekund. Hos de vuxna är pinnen omkring 1,2 mm lång. Vilken fart får spetsen om pinnen vrids kring sin bas med den vinkelhastigheten? Jämför med den uppmätta farten 1,64 m/s.",
+        "En vuxen lyktstrits droppe har massan $1{,}8 \\cdot 10^{-7}\\ \\mathrm{kg}$ och lämnar pinnen med farten $0{,}96\\ \\mathrm{m/s}$. En nymfs droppe har massan $1{,}2 \\cdot 10^{-7}\\ \\mathrm{kg}$ och farten $0{,}22\\ \\mathrm{m/s}$. Beräkna dropparnas rörelseenergi. Hur många gånger större är den vuxnas?",
+        "Spetsen på de vuxnas pinne accelererar som mest med omkring 9 200 m/s². Hur många gånger tyngdaccelerationen är det? Hur lång tid skulle det ta att nå farten 1,64 m/s från vila om accelerationen var så stor hela tiden?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Lyktstriten <em>Lycorma delicatula</em>, på engelska <em>spotted lanternfly</em>, lever på söt saft som den suger ur växters silrör. Saften innehåller mer vätska än insekten kan använda, och överskottet måste ut, droppe för droppe, som så kallad honungsdagg. Nu har forskare vid Georgia Institute of Technology i Atlanta, tillsammans med kolleger vid bland annat University of Colorado Boulder och en forskningsstation som hör till det amerikanska jordbruksdepartementet, filmat hur det går till. Ungarna, nymferna, och de vuxna insekterna gör det på två helt olika sätt. Studien publicerades i den granskade tidskriften <em>PNAS Nexus</em> den 15 december.' },
+
+      { type: 'h2', text: 'Svårt att bli av med en droppe' },
+      { type: 'p', html: 'En stor regndroppe på en fönsterruta rinner till slut ned av sin egen tyngd. För ett litet djur är det annorlunda. Ytspänningen håller ihop vätskeytan och får droppen att fastna där den sitter. Kraften från den växer i takt med droppens diameter, medan tyngden växer med volymen. Ju mindre droppen är, desto mer betyder ytspänningen jämfört med tyngden. För insekter som lever på växtsaft kan en droppe därför sitta kvar fast den är jämförbar i storlek med insekten själv.' },
+      { type: 'p', html: 'Lyktstritens droppar är 0,6 till 0,7&nbsp;millimeter i diameter och väger mindre än två tiondels milligram. De växer fram på en liten rörlig pinne längst bak på bakkroppen, och pinnen måste få loss dem. Forskarna undersökte pinnen med röntgentomografi och elektronmikroskop, filmade den med höghastighetskamera och mätte honungsdaggens egenskaper. Ytspänningen var 44&nbsp;mN/m, ungefär 60&nbsp;procent av vattnets, och vätskan var bara lite mer trögflytande än vatten.' },
+
+      { type: 'h2', text: 'Ungarna stänger ett gångjärn' },
+      { type: 'p', html: 'Hos nymferna är pinnen omkring 0,7&nbsp;millimeter lång och består av två delar som fungerar som ett gångjärn. Medan droppen växer öppnas gångjärnet, och när det slår igen lossnar droppen. Hela förloppet tar 15 till 20&nbsp;millisekunder.' },
+      { type: 'p', html: 'Fysiken är densamma som i en såpbubbla: över en krökt vätskeyta finns en tryckskillnad, och den är större ju mer krökt ytan är. När gångjärnet stängs blir droppens yta mer krökt på insidan än på utsidan, och tryckskillnaden, ett så kallat laplacetryck, driver droppen utåt längs pinnen. Enligt forskarnas beräkningar är den drivande kraften i storleksordningen tio gånger större än kraften som håller fast droppen. Droppen lämnar pinnen med 0,22&nbsp;m/s och är nästan helt rund under flykten.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-17-lyktstritarens-katapult-3.jpg', alt: 'Sju smala, gråa bilder i rad av en nymfs bakkropp, som syns som en mörk yta till vänster i varje bild. En blank, genomskinlig droppe växer fram vid kanten, blir större och har i de sista bilderna lossnat och svävar en bit ut från kroppen.', caption: 'En nymf gör sig av med en droppe på 15&nbsp;millisekunder. Gångjärnet öppnas medan droppen växer och slår sedan igen, och droppen lossnar nästan helt rund. Bilderna är tagna vid tiderna 0&nbsp;ms, 5,5&nbsp;ms, 11&nbsp;ms, 13,5&nbsp;ms, 14,5&nbsp;ms, 14,89&nbsp;ms och 15&nbsp;ms.', credit: 'Bild: Ha m.fl., PNAS Nexus 2026, figur 3D (CC BY-NC 4.0). Tidsangivelserna är bortklippta.' },
+
+      { type: 'h2', text: 'De vuxna spänner en fjäder' },
+      { type: 'p', html: 'Hos de vuxna är pinnen längre, omkring 1,2&nbsp;millimeter, och den sitter fast i ett elastiskt parti av resilin, ett gummiliknande protein som många insekter använder som fjäder. Medan droppen växer vrids pinnen bakåt, och mot slutet spänns fjädern. Sedan slår pinnen framåt. Spetsen når farten 1,64&nbsp;m/s, och som mest accelererar den med omkring 9&nbsp;200&nbsp;m/s², nästan tusen gånger tyngdaccelerationen. Droppen trycks ihop mot pinnen och lossnar inom ett par millisekunder.' },
+      { type: 'p', html: 'Den far iväg med 0,96&nbsp;m/s, mer än fyra gånger så fort som nymfens droppe, och snurrar och ändrar form under flykten, ibland i en form som påminner om en jordnöt. Märkligt nog vrids pinnen lika våldsamt hos nymferna: i båda fallen når den en vinkelhastighet på omkring 100&nbsp;000&nbsp;grader per sekund, vilket motsvarar närmare 300&nbsp;varv per sekund. Skillnaden ligger alltså inte i hur fort pinnen vrids, utan i hur rörelsen förs över till droppen.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-17-lyktstritarens-katapult-2.jpg', alt: 'Sex bilder i rad av en vuxen lyktstrits bakkropp i svart motljus mot vit bakgrund, med en smal pinne längst ned. I de mittersta bilderna växer en mörk droppe fram vid pinnen, och i de sista bilderna har droppen sträckts ut, lossnat och flyger droppformad snett nedåt.', caption: 'En vuxen lyktstrits bakkropp i motljus. Droppen växer medan pinnen fälls bakåt (bild 2 och 3). Sedan slår pinnen framåt och trycker ihop droppen (bild 4), som sträcks ut, lossnar och ändrar form under flykten (bild 5 och 6). Bilderna är tagna vid tiderna 0&nbsp;ms, 145,5&nbsp;ms, 182,5&nbsp;ms, 192&nbsp;ms, 193,06&nbsp;ms och 193,72&nbsp;ms. Skalstrecket är 1&nbsp;millimeter.', credit: 'Bild: Ha m.fl., PNAS Nexus 2026, figur 2D (CC BY-NC 4.0). Tidsangivelserna är bortklippta.' },
+
+      { type: 'h2', text: 'En katapult som inte förstärker' },
+      { type: 'p', html: 'Samma forskargrupp visade 2023 att en annan saftsugande insekt, en dvärgstrit som på engelska kallas <em>sharpshooter</em>, kan skjuta iväg sina droppar fortare än pinnen själv rör sig. Den tajmar pinnens rörelse efter droppens egen svängning, ungefär som när man knuffar en gunga i rätt ögonblick. Lyktstritens droppar blir i stället långsammare än pinnen: de vuxnas får omkring 60&nbsp;procent av spetsens fart och nymfernas under 20&nbsp;procent.' },
+      { type: 'p', html: 'Forskarna tror att förklaringen är maten. Dvärgstriten suger saft ur växtens vattenledande kärl, och den saften är nästan bara vatten. Lyktstritens saft är full av socker. Enligt forskarnas överslag innehåller saften mer än 200&nbsp;000 gånger så mycket energi som det kostar en vuxen lyktstrit att göra sig av med samma volym honungsdagg. Då blir det enligt forskarna sannolikt mindre viktigt att trimma katapulten för högsta möjliga fart.' },
+      { type: 'p', html: 'Varför dropparna beter sig så olika efter att de lossnat beskrivs av ett tal som jämför vätskans tröghet med ytspänningen, Webers tal: $We = \\dfrac{\\rho \\cdot v^2 \\cdot D}{\\gamma}$, där $\\rho$ är vätskans densitet, $v$ droppens fart, $D$ dess diameter och $\\gamma$ ytspänningen. För nymfernas droppar är talet 0,63, och ytspänningen hinner hela tiden dra tillbaka droppen till en kula. För de vuxnas droppar är det 14,8, och då vinner trögheten, så att droppen deformeras.' },
+
+      { type: 'h2', text: 'Ett skadedjur som lämnar spår' },
+      { type: 'p', html: 'Lyktstriten är ett invasivt skadedjur som har spridit sig över stora delar av östra USA, delvis med människors hjälp, och hotar frukt- och skogsnäringen. Honungsdaggen som hamnar på växter och andra ytor får mögel att växa och bidrar till de dofter som lockar till sig fler lyktstritar. Var dropparna hamnar kan därför ha betydelse för fällor som ska locka till sig insekten. Varför de vuxna byter metod vet forskarna ännu inte, men de pekar på att de två principerna skulle kunna användas i små konstgjorda system som behöver bli av med droppar.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Nymfernas pinne accelererar som mest med omkring 12&nbsp;000&nbsp;m/s², drygt 1&nbsp;200 gånger tyngdaccelerationen och omkring 30&nbsp;procent mer än hos de vuxna.',
+        'Kanalen som honungsdaggen kommer ut genom är sex till sju gånger så vid hos nymferna som hos de vuxna, 0,34 mot 0,05&nbsp;millimeter, trots att de vuxna insekterna är större.',
+        'En vuxen lyktstrit behöver i genomsnitt omkring 170&nbsp;millisekunder för att få fram en droppe, en nymf bara omkring 11&nbsp;millisekunder.',
+        'För att se pinnens inre byggnad använde forskarna bland annat röntgenljus från synkrotronanläggningen Advanced Light Source i Berkeley i Kalifornien.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-16-blixten-i-ultraviolett",
     date: "2026-12-16",
     title: "Ultravioletta bilder av blixtar visar en kanal som pulserar och ser ut att falla isär",

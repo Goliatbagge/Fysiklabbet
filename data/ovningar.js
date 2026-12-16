@@ -81143,7 +81143,7 @@ Rimlighet: utan friktion skulle staven bara ligga still vid en enda ström, där
             correct: 1,
             solution: `Jordens norra magnetiska pol ligger inte vid den geografiska nordpolen. När den hittades år 1831 låg den i **norra Kanada**, men sedan dess har den vandrat över **Norra ishavet mot Sibirien**. I dag ligger den knappt $500\\ \\mathrm{km}$ från geografiska nordpolen. Vinkelavvikelsen mellan magnetisk och geografisk nordriktning kallas **deklination**, och navigatörer justerar kompassen efter den.
 
-De magnetiska polerna **rör sig över tid** och kan till och med byta plats helt (senast för $786\\,000$ år sedan).`,
+De magnetiska polerna **rör sig över tid** och kan till och med byta plats helt (senast för ungefär $780\\,000$ år sedan).`,
         },
         {
             level: 1,
@@ -81172,8 +81172,8 @@ De magnetiska polerna **rör sig över tid** och kan till och med byta plats hel
             solution: `**Inklination** är vinkeln mellan jordens magnetfält och horisontalplanet vid en viss plats.
 
 - Vid **norra magnetiska polen**: $i = 90^\\circ$ (fältet pekar rakt ned).
-- **I Sverige**: $i \\approx 71^\\circ$ (fältet pekar snett ned mot norr).
-- **Vid ekvatorn**: $i = 0^\\circ$ (fältet är horisontellt).
+- **I Sverige**: $i$ är ungefär $70^\\circ$ till $80^\\circ$ (fältet pekar snett ned mot norr).
+- **Vid den magnetiska ekvatorn**: $i = 0^\\circ$ (fältet är horisontellt).
 - Vid **södra magnetiska polen**: $i = -90^\\circ$ (fältet pekar rakt upp).
 
 **Generell slutsats:** En kompass på det norra halvklotet vill alltså egentligen peka *snett ned*. Det är därför kompassnålar ofta balanseras med en motvikt så att de ändå håller sig horisontella.`,
@@ -81182,7 +81182,7 @@ De magnetiska polerna **rör sig över tid** och kan till och med byta plats hel
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `I Sverige är jordmagnetiska fältets totala flödestäthet $B_j = 50\\ \\mathrm{\\mu T}$ och inklinationen $i = 71^\\circ$. Beräkna fältets **horisontal-** respektive **vertikalkomposant**.`,
+            question: `I södra Sverige är jordmagnetiska fältets totala flödestäthet $B_j = 50\\ \\mathrm{\\mu T}$ och inklinationen $i = 71^\\circ$. Beräkna fältets **horisontal-** respektive **vertikalkomposant**.`,
             answer: { value: 47.3, unit: 'μT' },
             solution: `Inklinationsvinkeln mäts från horisontalplanet ner till fältets riktning, så komposantsuppdelning ger:
 
@@ -81236,7 +81236,7 @@ $$ B_\\text{jh} = \\frac{1{,}5\\cdot 10^{-5}}{\\tan 30^\\circ} = \\frac{1{,}5\\c
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `En kompassnål i Sverige (där $i = 71^\\circ$) är balanserad horisontellt. När man tar med kompassen till **ekvatorn** (där $i = 0^\\circ$) ändras motverkan från fältets vertikalkomposant. Räkna med att jordmagnetiska fältets totala flödestäthet är ungefär densamma på båda platser ($B_j = 50\\ \\mathrm{\\mu T}$). Med vilken faktor ändras den vridande horisontalkomposanten på kompassen från Sverige till ekvatorn?`,
+            question: `En kompassnål i södra Sverige (där $i = 71^\\circ$) är balanserad horisontellt. När man tar med kompassen till den **magnetiska ekvatorn** (där $i = 0^\\circ$) ändras motverkan från fältets vertikalkomposant. Räkna med att jordmagnetiska fältets totala flödestäthet är ungefär densamma på båda platser ($B_j = 50\\ \\mathrm{\\mu T}$). Med vilken faktor ändras den vridande horisontalkomposanten på kompassen från Sverige till ekvatorn?`,
             answer: { value: 3.07, unit: '', tol: 0.03 },
             solution: `**Insikten är att det är *horisontalkomposanten* $B_\\text{jh} = B_j\\cos i$ som vrider kompassnålen**. Vertikalkomposanten verkar lodrätt och påverkar inte kompassens rotation kring vertikalaxeln.
 
@@ -81244,7 +81244,7 @@ $$ B_\\text{jh} = \\frac{1{,}5\\cdot 10^{-5}}{\\tan 30^\\circ} = \\frac{1{,}5\\c
 
 $$ B_\\text{jh,\\text{S}} = B_j \\cos 71^\\circ = 50 \\cdot 0{,}326 \\approx 16{,}3\\ \\mathrm{\\mu T} $$
 
-**Steg 2: horisontalkomposanten vid ekvatorn.**
+**Steg 2: horisontalkomposanten vid den magnetiska ekvatorn.**
 
 $$ B_\\text{jh,\\text{ek}} = B_j \\cos 0^\\circ = 50 \\cdot 1 = 50\\ \\mathrm{\\mu T} $$
 
@@ -81252,9 +81252,9 @@ $$ B_\\text{jh,\\text{ek}} = B_j \\cos 0^\\circ = 50 \\cdot 1 = 50\\ \\mathrm{\\
 
 $$ \\frac{B_\\text{jh,\\text{ek}}}{B_\\text{jh,\\text{S}}} = \\frac{\\cos 0^\\circ}{\\cos 71^\\circ} = \\frac{1}{0{,}326} \\approx 3{,}07 $$
 
-**Svar:** Den vridande horisontalkomposanten är ungefär **$3$ gånger så stor** vid ekvatorn jämfört med i Sverige.
+**Svar:** Den vridande horisontalkomposanten är ungefär **$3$ gånger så stor** vid den magnetiska ekvatorn jämfört med i södra Sverige.
 
-**Generell slutsats:** Det är därför kompasser fungerar **bättre vid ekvatorn** än nära polerna. Vid polerna är fältet nästan rakt ner och horisontalkomposanten försvinner helt, så kompassen "vet inte" vart norr är. Klassiskt kvotresonemang där $B_j$ stryks och kvoten av $\\cos i$-värdena gör hela jobbet.`,
+**Generell slutsats:** Det är därför kompasser fungerar **bättre vid den magnetiska ekvatorn** än nära polerna. Vid polerna är fältet nästan rakt ner och horisontalkomposanten försvinner helt, så kompassen "vet inte" vart norr är. Klassiskt kvotresonemang där $B_j$ stryks och kvoten av $\\cos i$-värdena gör hela jobbet.`,
         },
         {
             level: 1,
@@ -81332,7 +81332,7 @@ $$ \\alpha = \\arctan 0{,}40 = 21{,}8\\ldots^\\circ \\approx 22^\\circ $$
 
 Kapstaden ligger på **södra halvklotet**. Där är fältet riktat snett **upp** från marken mot norr, och inklinationen är negativ. Nålens nordända pekar därför snett uppåt mot norr.
 
-Vågrätt läge gäller vid ekvatorn, nordändan snett nedåt gäller på norra halvklotet (till exempel i Sverige) och nordändan rakt nedåt gäller vid den norra magnetiska polen.
+Vågrätt läge gäller vid den magnetiska ekvatorn, nordändan snett nedåt gäller på norra halvklotet (till exempel i Sverige) och nordändan rakt nedåt gäller vid den norra magnetiska polen.
 
 **Svar:** Snett, med nordändan uppåt mot norr.`,
         },
@@ -81456,7 +81456,7 @@ Rimlighet: ledarens fält är ungefär tre gånger så starkt som $B_\\mathrm{jh
         },
         {
             level: 2,
-            question: `En elektron från solvinden rör sig lodrätt nedåt mot jordytan med farten $5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$.<br>a) Vid ekvatorn är jordmagnetiska fältet vågrätt och har flödestätheten $31\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Ange svaret i N.<br>b) Nära den norra magnetiska polen pekar fältet rakt nedåt och har flödestätheten $58\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Förklara med hjälp av svaren varför norrsken främst syns nära polerna.`,
+            question: `En elektron från solvinden rör sig lodrätt nedåt mot jordytan med farten $5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$.<br>a) Vid den magnetiska ekvatorn är jordmagnetiska fältet vågrätt och har flödestätheten $31\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Ange svaret i N.<br>b) Nära den norra magnetiska polen pekar fältet rakt nedåt och har flödestätheten $58\\ \\mathrm{\\mu T}$. Hur stor magnetisk kraft verkar på elektronen där? Förklara med hjälp av svaren varför norrsken främst syns nära polerna.`,
             answer: { value: 2.5e-17, unit: 'N' },
             delsvar: [
                 { del: 'a', value: 2.5e-17, unit: 'N' },
@@ -81464,7 +81464,7 @@ Rimlighet: ledarens fält är ungefär tre gånger så starkt som $B_\\mathrm{jh
             ],
             solution: `Den magnetiska kraften på en laddning som rör sig **vinkelrätt** mot ett magnetfält är $F = q \\cdot v \\cdot B$. Rör sig laddningen **parallellt** med fältet verkar ingen magnetisk kraft alls.
 
-**a)** Vid ekvatorn är fältet vågrätt och elektronen rör sig lodrätt, alltså vinkelrätt mot fältet.
+**a)** Vid den magnetiska ekvatorn är fältet vågrätt och elektronen rör sig lodrätt, alltså vinkelrätt mot fältet.
 
 $$ F = q \\cdot v \\cdot B $$
 
@@ -81484,7 +81484,7 @@ Kraften är vinkelrät mot rörelsen och böjer av elektronens bana.
 
 **b)** Nära polen pekar fältet rakt nedåt, och elektronen rör sig rakt nedåt. Hastigheten är parallell med fältet, och då verkar ingen magnetisk kraft, hur starkt fältet än är.
 
-Vid ekvatorn böjs elektronen av och hindras från att nå ned i atmosfären. Vid polerna fortsätter den rakt ned längs fältlinjerna, krockar med syre- och kväveatomer högt upp i atmosfären och exciterar dem. Ljuset de sänder ut när de deexciteras är norrskenet.
+Vid den magnetiska ekvatorn böjs elektronen av och hindras från att nå ned i atmosfären. Vid polerna fortsätter den rakt ned längs fältlinjerna, krockar med syre- och kväveatomer högt upp i atmosfären och exciterar dem. Ljuset de sänder ut när de deexciteras är norrskenet.
 
 **Svar:** Kraften är noll, eftersom elektronen rör sig parallellt med fältet. Därför når partiklarna ned i atmosfären nära polerna, och där uppstår norrskenet.`,
         },
@@ -81602,7 +81602,7 @@ Rimlighet: i Sverige är horisontalkomposanten ungefär $16\\ \\mathrm{\\mu T}$,
         },
         {
             level: 3,
-            question: `En likströmsledning hänger vågrätt mellan två stolpar i Sverige och leder strömmen $500\\ \\mathrm{A}$. Jordmagnetiska fältet har där flödestätheten $B_\\mathrm{j} = 50\\ \\mathrm{\\mu T}$ och inklinationen $i = 71^\\circ$.<br>a) Ledningen går i öst–väst-riktning med strömmen mot öster. Bestäm storleken på den magnetiska kraften per meter ledning och beskriv kraftens riktning.<br>b) Ledningen går i stället i nord–syd-riktning med strömmen mot norr. Bestäm kraften per meter och dess riktning.
+            question: `En likströmsledning hänger vågrätt mellan två stolpar i södra Sverige och leder strömmen $500\\ \\mathrm{A}$. Jordmagnetiska fältet har där flödestätheten $B_\\mathrm{j} = 50\\ \\mathrm{\\mu T}$ och inklinationen $i = 71^\\circ$.<br>a) Ledningen går i öst–väst-riktning med strömmen mot öster. Bestäm storleken på den magnetiska kraften per meter ledning och beskriv kraftens riktning.<br>b) Ledningen går i stället i nord–syd-riktning med strömmen mot norr. Bestäm kraften per meter och dess riktning.
 
 Ange storlekarna i N/m.`,
             answer: { value: 0.025, unit: 'N/m' },
@@ -81776,7 +81776,7 @@ Rimlighet: ledarens fält är något svagare än $B_\\mathrm{jh}$, så vinkeln s
         },
         {
             level: 3,
-            question: `Nära den norra magnetiska polen är jordmagnetiska fältet nästan lodrätt. En elektron från solvinden med farten $1{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$ kommer in i ett område där fältet har flödestätheten $45\\ \\mathrm{\\mu T}$, och hastigheten bildar vinkeln $30^\\circ$ med fältlinjerna. Elektronens massa är $9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>a) Visa att elektronen följer en spiralbana runt fältlinjen, och bestäm spiralens radie.<br>b) Hur långt längs fältlinjen förflyttar sig elektronen under ett varv?<br>c) Förklara med hjälp av resultaten varför elektroner från solvinden lätt når ned i atmosfären nära polerna men inte vid ekvatorn.
+            question: `Nära den norra magnetiska polen är jordmagnetiska fältet nästan lodrätt. En elektron från solvinden med farten $1{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$ kommer in i ett område där fältet har flödestätheten $45\\ \\mathrm{\\mu T}$, och hastigheten bildar vinkeln $30^\\circ$ med fältlinjerna. Elektronens massa är $9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>a) Visa att elektronen följer en spiralbana runt fältlinjen, och bestäm spiralens radie.<br>b) Hur långt längs fältlinjen förflyttar sig elektronen under ett varv?<br>c) Förklara med hjälp av resultaten varför elektroner från solvinden lätt når ned i atmosfären nära polerna men inte vid den magnetiska ekvatorn.
 
 Ange svaren i a och b i meter.`,
             answer: { value: 0.63, unit: 'm' },
@@ -81822,9 +81822,9 @@ $$ s = 8{,}66\\ldots \\cdot 10^{6} \\cdot 7{,}93\\ldots \\cdot 10^{-7} = 6{,}87\
 
 **c)** Elektronen är bunden till en tunn spiral, mindre än en meter i radie, kring sin fältlinje, men den glider fritt längs linjen. Nära polerna går fältlinjerna nästan lodrätt ned i atmosfären, så elektronen leds längs dem ned mot marken. Där krockar den med syre- och kväveatomer, och de exciterade atomerna ger norrsken.
 
-Vid ekvatorn är fältet vågrätt. En elektron som kommer uppifrån kan inte ta sig nedåt tvärs mot fältlinjerna, eftersom den bara kan röra sig i små cirklar runt dem. Den följer i stället linjerna mot polerna, eller böjs tillbaka ut i rymden.
+Vid den magnetiska ekvatorn är fältet vågrätt. En elektron som kommer uppifrån kan inte ta sig nedåt tvärs mot fältlinjerna, eftersom den bara kan röra sig i små cirklar runt dem. Den följer i stället linjerna mot polerna, eller böjs tillbaka ut i rymden.
 
-**Svar:** Elektronen kan bara röra sig fritt längs fältlinjerna. Vid polerna leder linjerna rakt ned i atmosfären, men vid ekvatorn går de vågrätt och hindrar elektronen från att nå ned.`,
+**Svar:** Elektronen kan bara röra sig fritt längs fältlinjerna. Vid polerna leder linjerna rakt ned i atmosfären, men vid den magnetiska ekvatorn går de vågrätt och hindrar elektronen från att nå ned.`,
         },
         {
             level: 3,

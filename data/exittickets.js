@@ -7637,7 +7637,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Vad kallas vinkeln mellan den norra magnetiska polen och den geografiska nordpolen, sett från en given plats?',
+    question: 'Vad kallas vinkeln mellan kompassens nordriktning och den geografiska nordriktningen på en viss plats?',
     choices: [
       'Deklination',
       'Inklination',
@@ -7653,7 +7653,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Vad kallas vinkeln som det jordmagnetiska fältet bildar med markytan, och vilket ungefärligt värde har den vid ekvatorn?',
+    question: 'Vad kallas vinkeln som det jordmagnetiska fältet bildar med markytan, och vilket ungefärligt värde har den vid den magnetiska ekvatorn?',
     choices: [
       'Deklination; 90°',
       'Inklination; 90°',
@@ -7662,9 +7662,9 @@ window.EXITTICKETS = {
     ],
     correct: 2,
     why: [
-      'Fenomenet heter inklination, inte deklination, och 90° gäller vid de magnetiska polerna, inte vid ekvatorn.',
-      'Vinkeln kallas rätt (inklination), men värdet 90° gäller vid de magnetiska polerna, där fältet pekar rakt ner eller upp — inte vid ekvatorn.',
-      'Vinkeln mellan fältet och markytan kallas inklination, och vid ekvatorn är fältet horisontellt (parallellt med marken), så $i = 0^\\circ$.',
+      'Fenomenet heter inklination, inte deklination, och 90° gäller vid de magnetiska polerna, inte vid den magnetiska ekvatorn.',
+      'Vinkeln kallas rätt (inklination), men värdet 90° gäller vid de magnetiska polerna, där fältet pekar rakt ner eller upp — inte vid den magnetiska ekvatorn.',
+      'Vinkeln mellan fältet och markytan kallas inklination, och vid den magnetiska ekvatorn är fältet horisontellt (parallellt med marken), så $i = 0^\\circ$.',
       'Fenomenet heter inklination, inte deklination — deklination handlar om nordriktningen, inte vinkeln mot marken.',
     ],
   },

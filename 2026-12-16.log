@@ -1,0 +1,34 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-16) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-16) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:32:45  [idag] Artikeln för 2026-12-17 är skriven, granskad och committad på grenen `nyhetsjobb` (commit `3ce76a8c`). Jag har inte pushat och inget mejl har skickats.
+03:32:45  [idag] 
+03:32:45  [idag] **Artikeln:** "Lyktstritens ungar knäpper bort sina klibbiga droppar, de vuxna skjuter iväg dem med katapult" (Biofysik, id `2026-12-17-lyktstritarens-katapult`). Den bygger på N. Ha m.fl. (Georgia Tech) i PNAS Nexus, publicerad 15 december 2026, en granskad och öppen studie. Förlagets sida spärrar vanliga hämtningar, så jag hämtade fulltexten med Chrome och läste abstract, resultat, diskussion och tabeller. Metodbeskrivningen ligger i ett supplement som jag inte läste.
+03:32:45  [idag] - Den handlar om hur insekten blir av med små droppar söt växtsaft. Ungarna gör det med ett gångjärn som utnyttjar laplacetrycket (tryckskillnaden över en krökt vätskeyta). De vuxna har en fjädrande katapult av resilin, ett gummiliknande protein. Artikeln förklarar också Webers tal och varför forskarna tror att katapulten inte är trimmad för högsta fart.
+03:32:45  [idag] - Gårdagens artikel handlade om blixtar (elektromagnetism), så det blir inte samma område två dagar i rad.
+03:32:45  [idag] - Pressmeddelandets påstående om att insekterna kommunicerar med vibrationer togs inte med, eftersom det inte står i studiens resultat.
+03:32:45  [idag] 
+03:32:45  [idag] **Granskning:** Både utgivaren och fysikgranskaren gav först RÄTTA FÖRST. Deras punkter fördes in: bland annat att det är kraften från ytspänningen som växer med droppen, att 9 200 m/s² är den största accelerationen och inte ett medelvärde, och att Webers tal förklaras utan att trögheten får en "vilja". Vid efterkontrollen godkände båda.
+03:32:45  [idag] 
+03:32:45  [idag] **Bilder:** Huvudbilden är ett fritt USDA-foto av en vuxen lyktstrit och nymfer (public domain). I brödtexten finns två höghastighetsserier ur studien (CC BY-NC 4.0). Ingen AI-bild.
+03:32:45  [idag] 
+03:32:45  [idag] **Övrigt:**
+03:32:45  [idag] - Fyra nya ordlisteposter: ytspänning, laplacetryck, Webers tal och resilin.
+03:32:45  [idag] - `build-nyheter-og.js` har körts, och `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade. Tre nya uppslag ligger i kön: skrivbordsgyroskopet, machvågor och fladdermössen.
+03:32:45  [idag] - `verify-navigation`, `verify-begrepp`, `verify-sitemap` och `verify-nyheter-matte` är gröna. `verify-sprak` rapporterar 4 fel, alla i äldre artiklar.
+03:32:45  [idag] - Bygget fick även många andra filer att se ändrade ut, men det gäller bara radslut och innehållet är oförändrat. De ligger kvar ocommittade.
+03:32:45  [idag] 
+03:32:45  [idag] **Ett fel i äldre artiklar:** Fältet `larare.fragor` visas som ren text, så `&nbsp;` syns bokstavligt i lärarfrågorna, bland annat i artikeln från 2026-12-16. I den nya artikeln har jag använt riktiga hårda mellanslag i stället. De äldre artiklarna har jag inte rört.
+03:32:46  [idag] Claude avslutade med kod 0
+03:32:46  [idag] Kastar 802 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:32:52  [idag] Pushat till main.
+03:32:52  [idag] Artikel 2026-12-17 pushad: 2026-12-17-lyktstritarens-katapult
+03:34:23  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-17-lyktstritarens-katapult
+03:34:23  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-17).
+03:34:23  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:35:27  [idag] Mejlet skickat till [ägaren] (meddelande-id `1a27cb4525866423`), och kvittofilen är skriven.
+03:35:28  [idag] Claude avslutade med kod 0
+03:35:28  [idag] Mejlet till ägaren är skickat.
+03:35:28  [idag] === Nyhetsjobb: slut ===

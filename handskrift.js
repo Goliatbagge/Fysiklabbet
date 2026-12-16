@@ -20185,20 +20185,21 @@
     var tanke = mkTanke(T);
 
     /* triangeln: rät vinkel i C, u vid A (nedre vänster), v vid B (topp) */
-    var A = [padL + 60, 330], C = [padL + 240, 330], B = [padL + 240, 195];
+    var A = [padL + 60, 330], C = [padL + 180, 330], B = [padL + 180, 170];
     /* triangeln är given i uppgiften: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
       T.line(A, C); T.line(C, B); T.line(B, A);
       ratVinkel(T, C, [-1, 0], [0, -1]);
       T.pause(160);
-      T.str('3', (A[0] + C[0]) / 2 - 8, C[1] + 0.85 * F, null, 0.62);
-      T.str('4', C[0] + 14, (C[1] + B[1]) / 2 + 0.2 * F, null, 0.62);
+      T.str('3 cm', (A[0] + C[0]) / 2 - 24, C[1] + 0.85 * F, null, 0.62);
+      T.str('4 cm', C[0] + 14, (C[1] + B[1]) / 2 + 0.2 * F, null, 0.62);
       T.pause(140);
-      vinkelBage(T, A, -0.62, 0, 34);
-      T.str('u', A[0] + 40, A[1] - 8, null, 0.62);
-      vinkelBage(T, B, Math.PI / 2, Math.PI / 2 + 0.93, 32);
-      T.str('v', B[0] - 30, B[1] + 58, null, 0.62);
+      T.str('5 cm', (A[0] + B[0]) / 2 - 62, (A[1] + B[1]) / 2 - 4, null, 0.62);
+      vinkelBage(T, A, -0.927, 0, 32);
+      T.str('u', A[0] + 36, A[1] - 12, null, 0.62);
+      vinkelBage(T, B, Math.PI / 2, Math.PI / 2 + 0.6435, 36);
+      T.str('v', B[0] - 24, B[1] + 62, null, 0.62);
     });
 
     /* ---- a) tan u ---- */
@@ -20210,7 +20211,7 @@
     ], 0);
     y = 430;
     r = trigKvot(T, F, { fn: 'a) tan u=', x: padL, y: y,
-      ring: [A[0] + 30, A[1] - 12, 26, 20],
+      ring: [A[0] + 42, A[1] - 18, 17, 16],
       num: { txt: '4', ord: 'motstående katet',
              svep: [[C[0] + 5, C[1] - 6], [B[0] + 5, B[1] + 6]] },
       den: { txt: '3', ord: 'närliggande katet',
@@ -20232,7 +20233,7 @@
     ], 1.4);
     y += 5.0 * F;
     r = trigKvot(T, F, { fn: 'b) tan v=', x: padL, y: y,
-      ring: [B[0] - 22, B[1] + 26, 24, 20],
+      ring: [B[0] - 18, B[1] + 56, 17, 16],
       num: { txt: '3', ord: 'motstående katet',
              svep: [[A[0] + 6, A[1] + 6], [C[0] - 6, C[1] + 6]] },
       den: { txt: '4', ord: 'närliggande katet',
@@ -20315,7 +20316,7 @@
       T.str('1,3 m', (A[0] + C[0]) / 2 - 30, C[1] + 0.85 * F, null, 0.62);
       T.str('x', C[0] + 14, (C[1] + B[1]) / 2 + 0.2 * F, null, 0.62);
       vinkelBage(T, A, -0.53, 0, 30);
-      T.str('30°', A[0] + 36, A[1] - 7, null, 0.55);
+      T.str('30°', A[0] + 50, A[1] - 8, null, 0.55);
     });
 
     tanke(360, [
@@ -20326,7 +20327,7 @@
     ], 0);
     y = 390;
     r = trigKvot(T, F, { fn: 'tan 30°=', x: padL, y: y,
-      ring: [A[0] + 32, A[1] - 12, 30, 20],
+      ring: [A[0] + 67, A[1] - 14, 28, 17],
       num: { txt: 'x', ord: 'motstående katet',
              svep: [[C[0] + 5, C[1] - 6], [B[0] + 5, B[1] + 6]] },
       den: { txt: '1,3', ord: 'närliggande katet',
@@ -20381,13 +20382,13 @@
       T.pause(150);
       T.str('x', (A2[0] + C2[0]) / 2 - 8, C2[1] + 0.85 * F, null, 0.62);
       T.str('5,0', C2[0] + 14, (C2[1] + B2[1]) / 2 + 0.2 * F, null, 0.62);
-      vinkelBage(T, A2, -0.37, 0, 40);
-      T.str('22°', A2[0] + 59, A2[1] - 7, null, 0.55);
+      vinkelBage(T, A2, -0.373, 0, 54);
+      T.str('22°', A2[0] + 78, A2[1] - 8, null, 0.55);
     });
 
     y = C2[1] + 3.4 * F;
     r = trigKvot(T, F, { fn: 'tan 22°=', x: padL, y: y,
-      ring: [A2[0] + 36, A2[1] - 12, 30, 20],
+      ring: [A2[0] + 95, A2[1] - 14, 28, 17],
       num: { txt: '5,0', ord: 'motstående katet',
              svep: [[C2[0] + 5, C2[1] - 6], [B2[0] + 5, B2[1] + 6]] },
       den: { txt: 'x', ord: 'närliggande katet',

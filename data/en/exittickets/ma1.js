@@ -3965,7 +3965,7 @@ I18N.innehall('exittickets', {
   ]
  },
  "ma1c-6.1": {
-  "kalla": "0b169cfc5c",
+  "kalla": "91604fa6f1",
   "data": [
    {
     "question": "What is the leg OPPOSITE an angle in a right-angled triangle called?",

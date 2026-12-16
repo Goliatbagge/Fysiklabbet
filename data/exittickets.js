@@ -13644,10 +13644,10 @@ window.EXITTICKETS = {
     ],
     correct: 3,
     why: [
-      'För allmänna trianglar krävs andra satser — grunddefinitionerna gäller rätvinkliga.',
+      'För allmänna trianglar krävs andra satser. Grunddefinitionerna gäller rätvinkliga.',
       'Likbenthet har inget med saken att göra.',
       'Liksidiga trianglar är inte ens rätvinkliga.',
-      'Definitionerna bygger på hypotenusa och kateter — de kräver en rät vinkel. (Generaliseringar kommer på senare nivåer.)',
+      'Definitionerna bygger på hypotenusa och kateter, så de kräver en rät vinkel. (Generaliseringar kommer på senare nivåer.)',
     ],
   },
   {
@@ -13661,7 +13661,7 @@ window.EXITTICKETS = {
     correct: 1,
     why: [
       'Sträckor skrivs utan vinkelsymbol, till exempel AC.',
-      'Mittenbokstaven anger hörnet där vinkeln sitter — ∠ABC är vinkeln vid B.',
+      'Den mittersta bokstaven anger hörnet där vinkeln sitter: ∠ABC är vinkeln vid B.',
       'Triangeln betecknas utan vinkelsymbol.',
       'Vinkeln vid A skrivs ∠BAC eller ∠CAB.',
     ],
@@ -13688,14 +13688,14 @@ window.EXITTICKETS = {
       'Ett skrivfel',
       'Longitud och latitud',
       'Likbenta enheter',
-      'Längdenheter — används när enhet saknas i uppgiften',
+      'Längdenheter: används när enhet saknas i uppgiften',
     ],
     correct: 3,
     why: [
       'Beteckningen är standard i svenska läromedel.',
       'Koordinater på jordklotet hör inte hit.',
       '"Likbent" beskriver trianglar, inte enheter.',
-      'Saknar en sträcka enhet anges svaret i l.e. (längdenheter) — som x ≈ 12 l.e. i genomgången.',
+      'Saknar en sträcka enhet anges svaret i l.e. (längdenheter), som x ≈ 12 l.e. i genomgången.',
     ],
   },
 ],

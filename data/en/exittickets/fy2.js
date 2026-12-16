@@ -2904,7 +2904,7 @@ I18N.innehall('exittickets', {
   ]
  },
  "fy2-3.8": {
-  "kalla": "ca495fdd49",
+  "kalla": "34a97acaee",
   "data": [
    {
     "question": "What does Lenz's law say about the direction of an induced current?",
@@ -2916,7 +2916,7 @@ I18N.innehall('exittickets', {
     ],
     "correct": 1,
     "why": [
-     "This is the other way round. If an induced current strengthened its own cause, the induction could keep increasing by itself without limit. Lenz's law says the opposite.",
+     "This is the other way round. If an induced current strengthened its own cause, energy would be created out of nothing.",
      "That is exactly what Lenz's law says: the induced current gets a direction such that the cause of its creation is opposed, for example by braking a motion.",
      "The resistance decides the size of the current through Ohm's law, but it is the cause of the induction (the motion or the change in flux) that decides the direction of the current.",
      "The direction of the current is determined uniquely by the direction of the cause, not by chance."
@@ -2955,26 +2955,26 @@ I18N.innehall('exittickets', {
     ]
    },
    {
-    "question": "A straight conductor of length 0.20 m carries a current of 5.0 A perpendicular to a magnetic field with flux density 2.0 T. How large is the magnetic force on the conductor?",
+    "question": "A magnet is held with its north pole facing a loop and is then pulled away from the loop. What is the direction of the induced field through the loop?",
     "choices": [
-     "$0.40\\ \\mathrm{N}$",
-     "$1.0\\ \\mathrm{N}$",
-     "$10\\ \\mathrm{N}$",
-     "$2.0\\ \\mathrm{N}$"
+     "Opposite to the field of the magnet, since the induced field is always in the opposite direction",
+     "There is no induced field, since the field of the magnet decreases",
+     "Perpendicular to the field of the magnet",
+     "The same as the field of the magnet, since the field of the magnet through the loop decreases"
     ],
     "correct": 3,
     "why": [
-     "This is what you get if the current $I$ is forgotten and only $B \\cdot l = 2.0 \\cdot 0.20$ is calculated.",
-     "This is what you get if the flux density $B$ is forgotten and only $I \\cdot l = 5.0 \\cdot 0.20$ is calculated.",
-     "This is what you get if the length of the conductor $l$ is forgotten and only $B \\cdot I = 2.0 \\cdot 5.0$ is calculated.",
-     "With $F = B \\cdot I \\cdot l$ we get $F = 2.0 \\cdot 5.0 \\cdot 0.20 = 2.0\\ \\mathrm{N}$."
+     "It is the change that is opposed, not the field itself. The induced field is in the opposite direction only when the field of the magnet increases.",
+     "A decrease is also a change in the magnetic field, so a current is induced when the magnet is pulled away too.",
+     "The current goes round the loop, and its field is then directed along the axis of the loop, just like the field of the magnet.",
+     "According to Lenz's law the decrease is opposed. The induced field therefore gets the same direction as the field of the magnet."
     ]
    },
    {
     "question": "In the demonstration with Thomson's ring, a loose aluminium ring is launched when the current in the coil is switched on. Why is an identical plastic ring not affected in the same way?",
     "choices": [
      "Plastic is magnetic and is attracted down towards the coil instead of being pushed upwards",
-     "Plastic does not conduct electricity, so no induced current, and therefore no opposing magnetic field, can form in the ring",
+     "Plastic does not conduct electricity, so no current is induced and the ring gets no opposing magnetic field",
      "Plastic has a much lower density than aluminium and is therefore too light to be affected",
      "The plastic ring melts immediately from the heat of the coil before it has time to move"
     ],
@@ -2983,7 +2983,7 @@ I18N.innehall('exittickets', {
      "Plastic is neither magnetic nor electrically conducting and is not attracted by the field of the coil.",
      "Since plastic does not conduct electricity, no induced current can arise in the ring. Without an induced current no opposing magnetic field forms either, so the ring is neither repelled nor launched.",
      "A lower density would make the ring easier to move, not harder, but that is not the reason it stays still.",
-     "The experiment is about a short current pulse, not heating. The plastic ring is simply not affected at all, because it does not conduct electricity."
+     "The ring is launched within a few hundredths of a second, long before anything has time to get hot. The plastic ring is not affected, because it does not conduct electricity."
     ]
    }
   ]

@@ -50,6 +50,7 @@
  *   titel:  liten rubrik ovanför scenen (valfritt).
  *           ledargunga (fy2-3.5: en ledare hänger i trådar mellan polerna på en hästskomagnet och svänger ut när strömmen slås på)
  *           aluminiumfolie (fy2-3.5: folieremsa mellan två magneter vibrerar i växelström, sedd framifrån och uppifrån)
+ *           thomsonring (fy2-3.8: en ring på en spole med järnkärna skjuts upp när strömmen slås på; hel ring, ring med skåra eller plastring)
  *           universumsskala (fy1-1.1: zooma från plancklängden till hela universum, motorn i universums-skala.js)
  *
  * Widgeten är ren vanilla-JS (ingen React) och har egen intern CSS.
@@ -12048,6 +12049,7 @@
         var geo = {};
 
         var stromBtn = k.mkBtn('Slå på strömmen');
+        stromBtn.classList.add('ms-primar');
         var bytBtn = k.mkBtn('Byt strömriktning');
         var vandBtn = k.mkBtn('Vänd magneten');
         var faltChk = k.mkCheck('Visa fältlinjer', true);
@@ -12258,6 +12260,455 @@
         };
         syncText();
         render();
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: thomsonring (fy2-3.8, demonstrationen Thomsons ring)
+    // ══════════════════════════════════════════════════════════════════════
+    // En spole med en lång järnkärna. En lös ring är trädd över kärnan och
+    // ligger på spolen. När strömmen slås på växer spolens fält genom ringen,
+    // en ström induceras i ringen och ringen skjuts upp längs kärnan. Ringen
+    // kan vara av aluminium, aluminium med skåra eller plast.
+    //
+    // Fysiken räknas i SI-enheter, med z uppåt från spolens ovansida:
+    //   spolens ström    i_s går mot I med tidskonstanten TAU
+    //   flödet           Φ = M(z) · i_s,  M(z) = M0 · e^(−z/LAM)
+    //   ringens ström    L · di/dt + R · i = −dΦ/dt (minustecknet är Lenz lag)
+    //   kraften          F = i · i_s · dM/dz  (energin i två kopplade slingor)
+    // När fältet växer har i och i_s motsatta tecken, och dM/dz < 0: F > 0,
+    // uppåt. När strömmen bryts får i samma tecken som i_s, och ringen dras
+    // nedåt. Byts strömriktningen byter både i_s och i tecken, så F blir
+    // densamma. Ringen: medelradie 25 mm, tvärsnitt 5 × 10 mm, aluminium.
+    function buildThomsonring(node, cfg) {
+        var k = msCanvasKort(node, cfg,
+            'En ring ligger löst på en spole, trädd över en lång järnkärna. När strömmen ' +
+            'i spolen slås på skjuts en hel aluminiumring upp längs kärnan. En ring med ' +
+            'skåra och en plastring ligger kvar.');
+        var card = k.card, canvas = k.canvas, ctx = k.ctx, info = k.info;
+        var INK = '#1f2530', BLA = '#2563c9', FALT = '#c0392b', LILA = '#7b3fa0';
+        var TAU = 0.004, LAM = 0.10, M0 = 1.15e-4, RR = 8.3e-5, LL = 1.6e-7, MASSA = 0.021, G = 9.82;
+        var KNUFF = 0.014, SAKTA = 150, FLYG = 3;       // ultrarapid: knuffen och färden
+        var W = 560, H = 430, PXM = 900, YSP = 306, YBOT = 388, YTOPP = 34, RX = 48, RY = 12, RH = 9;
+        var ZMAX = (YSP - YTOPP) / PXM;
+        var cx = 300;
+
+        var RINGAR = {
+            hel:   { namn: 'Aluminiumring', ljus: '#cfd6dd', mork: '#8c97a3', R: RR },
+            skara: { namn: 'Ring med skåra', ljus: '#cfd6dd', mork: '#8c97a3', R: Infinity },
+            plast: { namn: 'Plastring', ljus: '#58b3a4', mork: '#2f7d71', R: Infinity }
+        };
+        var stromBtn = k.mkBtn('Slå på strömmen');
+        stromBtn.classList.add('ms-primar');
+        var pausBtn = k.mkBtn('Paus');
+        var bytBtn = k.mkBtn('Byt strömriktning');
+        var val = {};
+        Object.keys(RINGAR).forEach(function (n) {
+            var b = k.mkBtn(RINGAR[n].namn);
+            b.addEventListener('click', function () { st.ring = n; nollstall(); });
+            val[n] = b;
+        });
+        var ultraChk = k.mkCheck('Ultrarapid', true);
+        var sl = k.mkSlider('Strömmen i spolen', 5, 10, 1, 8, 'Strömmen i spolen i ampere');
+
+        var st = { ring: 'hel', dir: 1, pa: false, paus: false, t: 1, z: 0, v: 0, is: 0, i: 0, F: 0,
+                   hmax: 0, drag: false, mal: 0, handelse: 'start' };
+        var rafId = 0, lastTs = 0;
+
+        function nollstall() {
+            st.pa = false; st.paus = false; st.t = 1; st.z = 0; st.v = 0; st.is = 0; st.i = 0; st.F = 0;
+            st.hmax = 0; st.handelse = 'start';
+            syncText(); render();
+        }
+        function valjStorlek() {
+            var cssW = canvas.clientWidth || 560;
+            W = cssW < 330 ? 300 : cssW < 460 ? 400 : 560;
+            cx = W === 300 ? 178 : W === 400 ? 232 : 300;
+            canvas.style.aspectRatio = W + ' / ' + H;
+        }
+        function resizeCanvas() {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var scale = (canvas.clientWidth || W) / W * dpr;
+            var bw = Math.round(W * scale), bh = Math.round(H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        }
+
+        function step(dt) {
+            var I = st.pa ? st.dir * parseFloat(sl.input.value) : 0;
+            var M = M0 * Math.exp(-st.z / LAM), dM = -M / LAM;
+            var dis = (I - st.is) / TAU;
+            var R = RINGAR[st.ring].R;
+            if (isFinite(R)) {
+                st.i += (-(M * dis + dM * st.v * st.is) - R * st.i) / LL * dt;
+            } else st.i = 0;
+            st.is += dis * dt;
+            st.F = st.i * st.is * dM;
+            if (st.drag) {
+                st.v = Math.max(-1.5, Math.min(1.5, (st.mal - st.z) / 0.04));
+            } else {
+                st.v += (st.F / MASSA - G) * dt;
+            }
+            st.z += st.v * dt;
+            if (st.z <= 0) { st.z = 0; if (st.v < 0) st.v = st.drag ? 0 : (st.v < -0.4 ? -0.15 * st.v : 0); }
+            if (st.z > ZMAX) { st.z = ZMAX; st.v = Math.min(0, st.v); }
+            if (!st.drag && st.z > st.hmax) st.hmax = st.z;
+            st.t += dt;
+        }
+        function kvar() {
+            return st.drag || st.z > 0 || Math.abs(st.v) > 1e-3 || st.t < 0.06;
+        }
+        function takt() {
+            if (st.drag || !ultraChk.checked) return 1;
+            if (st.t < KNUFF) return SAKTA;
+            return st.z > 0 && st.handelse === 'pa' ? FLYG : 1;
+        }
+
+        function syncText() {
+            sl.val.textContent = sl.input.value + ' A';
+            stromBtn.textContent = st.pa ? 'Bryt strömmen' : 'Slå på strömmen';
+            pausBtn.textContent = st.paus ? 'Fortsätt' : 'Paus';
+            bytBtn.disabled = st.pa;
+            Object.keys(val).forEach(function (n) {
+                var pa = n === st.ring;
+                val[n].setAttribute('aria-pressed', pa ? 'true' : 'false');
+                val[n].classList.toggle('ms-vald', pa);
+            });
+            var t;
+            if (st.handelse === 'start') {
+                t = 'Ingen ström i spolen och inget magnetfält. Förutsäg först: vad händer med ' +
+                    (st.ring === 'hel' ? 'aluminiumringen' : st.ring === 'skara' ? 'ringen med skåra' : 'plastringen') +
+                    ' när strömmen slås på?';
+            } else if (st.ring === 'plast') {
+                t = st.drag || st.z > 0
+                    ? 'Plast leder inte ström. Ingen ström induceras i ringen, så ingen magnetisk kraft verkar ' +
+                      'på den. Släpper du den faller den fritt.'
+                    : 'Plast leder inte ström. Ingen ström kan induceras i ringen, så ringen får inget eget ' +
+                      'magnetfält och ligger kvar.';
+            } else if (st.ring === 'skara') {
+                t = st.drag || st.z > 0
+                    ? 'Skåran bryter kretsen. Strömmen kan inte gå runt i ringen, så fältet bromsar den inte. ' +
+                      'Släpper du den faller den fritt.'
+                    : 'Skåran bryter kretsen. Strömmen kan inte gå runt i ringen, så ringen får inget eget ' +
+                      'magnetfält och ligger kvar.';
+            } else if (st.drag) {
+                t = st.pa
+                    ? 'Fältet ändras inte med tiden, men det är svagare högre upp. När du flyttar ringen ' +
+                      'ändras därför fältet genom den, och en ström induceras som motverkar rörelsen.'
+                    : 'Utan ström i spolen finns inget magnetfält, så ingen ström induceras när du flyttar ' +
+                      'ringen. Slå på strömmen och pröva igen.';
+            } else if (st.handelse === 'slapp' && st.z > 0) {
+                t = st.pa
+                    ? 'Fältet genom ringen blir starkare på vägen ned, och den inducerade strömmen bromsar ' +
+                      'fallet. Bromsningen är starkast nära spolen. Samma sak händer när en magnet faller ' +
+                      'genom ett kopparrör.'
+                    : 'Utan ström i spolen finns inget magnetfält, och ringen faller fritt.';
+            } else if (st.handelse === 'slapp') {
+                t = st.pa ? 'Ringen ligger på spolen. Fältet genom den är konstant, så ingen ström induceras.'
+                    : 'Ringen ligger på spolen. Utan ström i spolen finns inget magnetfält.';
+            } else if (st.handelse === 'av') {
+                t = 'Strömmen bryts och spolens fält försvagas. Nu får ringens fält samma riktning som ' +
+                    'spolens, för att motverka försvagningen. Ringen dras nedåt' +
+                    (st.z > 0 ? '.' : ' och ligger kvar.');
+            } else if (st.t < KNUFF) {
+                t = 'Spolens fält växer genom ringen. Strömmen som induceras ger ringen ett motriktat fält, ' +
+                    'så lika poler möts och ringen skjuts uppåt.';
+            } else if (st.z > 0 && st.v >= 0) {
+                t = 'Spolens ström har nästan nått sitt slutvärde. Knuffen är över, och ringen fortsätter ' +
+                    'uppåt av farten den fick.';
+                if (st.i * st.is > 0) t += ' Fältet är svagare högre upp, så fältet genom ringen minskar. ' +
+                    'Då har ringens ström bytt riktning, och ringen bromsas.';
+            } else if (st.z > 0) {
+                t = 'Ringen nådde höjden ' + msTal(st.hmax * 100, 0) + ' cm och faller tillbaka. ' +
+                    'Strömmen i spolen är fortfarande på, så fallet bromsas.';
+            } else {
+                t = 'Ringen nådde höjden ' + msTal(st.hmax * 100, 0) + ' cm. Nu är fältet konstant, så ingen ström ' +
+                    'induceras i ringen. Bryt strömmen, eller dra ringen uppåt med musen eller fingret.';
+            }
+            if (info.textContent !== t) info.textContent = t;
+        }
+
+        function txt(s, x, y, col, size, align, kursiv) {
+            ctx.font = (kursiv ? 'italic ' : '') + '600 ' + (size || 13) + 'px Poppins, system-ui, sans-serif';
+            ctx.fillStyle = col; ctx.textAlign = align || 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText(s, x, y);
+        }
+        function polBricka(x, y, n) {
+            ctx.fillStyle = n ? MS_POL_N : MS_POL_S;
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+            ctx.fillRect(x - 10, y - 10, 20, 20); ctx.strokeRect(x - 10, y - 10, 20, 20);
+            msPolText(ctx, n ? 'N' : 'S', x, y + 1);
+        }
+        // Fältlinjer från kärnan ut i luften och ned till spolens nederdel.
+        // Spetsen sitter mitt på linjen.
+        function drawFalt() {
+            var a = Math.abs(st.is) / 10;
+            if (a < 0.02) return;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, 0.15 + a);
+            ctx.strokeStyle = FALT; ctx.fillStyle = FALT; ctx.lineWidth = 1.5;
+            var upp = st.is > 0;
+            [[96, 58, 66], [170, 84, 104], [236, 106, 146]].forEach(function (f) {
+                [-1, 1].forEach(function (s) {
+                    if (W < 560 && f[1] > 100 || W === 300 && f[1] > 80) return;
+                    var P = [[cx + s * 24, YSP - 8 - f[2]], [cx + s * f[1] * 1.1, YSP - 30 - f[2] * 1.2],
+                         [cx + s * f[1] * 1.45, YBOT - 30], [cx + s * 56, YBOT - 10]];
+                    ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
+                    ctx.bezierCurveTo(P[1][0], P[1][1], P[2][0], P[2][1], P[3][0], P[3][1]);
+                    ctx.stroke();
+                    var u = 0.52, w = 1 - u, x = 0, y = 0, tx = 0, ty = 0;
+                    var b = [w * w * w, 3 * w * w * u, 3 * w * u * u, u * u * u];
+                    var d = [-3 * w * w, 3 * w * w - 6 * w * u, 6 * w * u - 3 * u * u, 3 * u * u];
+                    for (var j = 0; j < 4; j++) { x += b[j] * P[j][0]; y += b[j] * P[j][1]; tx += d[j] * P[j][0]; ty += d[j] * P[j][1]; }
+                    var n = Math.hypot(tx, ty) * (upp ? 1 : -1);
+                    msSpets(ctx, x + tx / n * 5, y + ty / n * 5, tx / n, ty / n, 10, 4.5);
+                });
+            });
+            ctx.restore();
+        }
+        function drawSpole() {
+            // bottenplatta
+            ctx.fillStyle = '#8a6d4b'; ctx.fillRect(cx - 92, YBOT, 184, 12);
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.strokeRect(cx - 92, YBOT, 184, 12);
+            var g = ctx.createLinearGradient(cx - 56, 0, cx + 56, 0);
+            g.addColorStop(0, '#8e5526'); g.addColorStop(0.35, '#e0a064'); g.addColorStop(1, '#8e5526');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(cx - 56, YSP + 10); ctx.lineTo(cx - 56, YBOT - 10);
+            ctx.ellipse(cx, YBOT - 10, 56, 12, 0, Math.PI, 0, true);
+            ctx.lineTo(cx + 56, YSP + 10);
+            ctx.ellipse(cx, YSP + 10, 56, 14, 0, 0, Math.PI, false);
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(78,44,16,0.65)'; ctx.lineWidth = 1;
+            for (var y = YSP + 16; y < YBOT - 8; y += 6) {
+                ctx.beginPath(); ctx.ellipse(cx, y, 56, 13, 0, 0, Math.PI, false); ctx.stroke();
+            }
+            // flänsen ringen ligger på
+            ctx.fillStyle = '#4a515b';
+            ctx.beginPath(); ctx.ellipse(cx, YSP + 10, 62, 15, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#6a727d';
+            ctx.beginPath(); ctx.ellipse(cx, YSP + 6, 62, 15, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.stroke();
+            // strömmen i spolens framsida
+            if (Math.abs(st.is) > 0.2) {
+                var h = st.is > 0 ? 1 : -1, yy = YSP + 58;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, 0.3 + Math.abs(st.is) / 8);
+                ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.moveTo(cx - h * 20, yy); ctx.lineTo(cx + h * 14, yy); ctx.stroke();
+                msSpets(ctx, cx + h * 24, yy, h, 0, 11, 6);
+                ctx.restore();
+            }
+            // ledningar till spänningskällan (på smal skärm bara värdet)
+            if (W === 300) {
+                txt(msTal(Math.abs(st.is), 1) + ' A', W - 8, H - 14, INK, 15, 'right');
+                return;
+            }
+            var bx = W - 66;
+            ctx.strokeStyle = '#3a3f47'; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(cx + 56, YBOT - 16);
+            ctx.lineTo(bx - 34, YBOT - 16); ctx.moveTo(cx + 92, YBOT + 6); ctx.lineTo(bx - 34, YBOT + 6); ctx.stroke();
+            ctx.fillStyle = '#dfe3e8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+            ctx.fillRect(bx - 34, YBOT - 34, 84, 54); ctx.strokeRect(bx - 34, YBOT - 34, 84, 54);
+            txt(msTal(Math.abs(st.is), 1) + ' A', bx + 8, YBOT - 16, INK, 16, 'center');
+            txt(st.pa ? 'på' : 'av', bx + 8, YBOT + 6, st.pa ? FALT : '#5d646e', 13, 'center');
+        }
+        function ringDel(y, fram) {
+            var r = RINGAR[st.ring], a0 = fram ? 0 : Math.PI, a1 = fram ? Math.PI : Math.PI * 2;
+            function stav(dy, col, w) {
+                ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'butt';
+                if (fram && st.ring === 'skara') {
+                    ctx.beginPath(); ctx.ellipse(cx, y + dy, RX, RY, 0, 0, 0.80, false); ctx.stroke();
+                    ctx.beginPath(); ctx.ellipse(cx, y + dy, RX, RY, 0, 1.10, Math.PI, false); ctx.stroke();
+                } else {
+                    ctx.beginPath(); ctx.ellipse(cx, y + dy, RX, RY, 0, a0, a1, false); ctx.stroke();
+                }
+            }
+            stav(1, INK, 10); stav(-RH, INK, 10);
+            for (var d = 0; d <= RH; d++) stav(-d, r.mork, 7.5);
+            stav(-RH, r.ljus, 7);
+        }
+        function drawKarna() {
+            var g = ctx.createLinearGradient(cx - 24, 0, cx + 24, 0);
+            g.addColorStop(0, '#59616c'); g.addColorStop(0.4, '#aab2bc'); g.addColorStop(1, '#59616c');
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.moveTo(cx - 24, YTOPP - 8); ctx.lineTo(cx - 24, YSP + 4);
+            ctx.ellipse(cx, YSP + 4, 24, 6, 0, Math.PI, 0, true);
+            ctx.lineTo(cx + 24, YTOPP - 8); ctx.fill();
+            ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.stroke();
+            ctx.fillStyle = '#bcc4cd';
+            ctx.beginPath(); ctx.ellipse(cx, YTOPP - 8, 24, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        function drawLinjal() {
+            var x = cx + (W < 560 ? 84 : 116);
+            ctx.strokeStyle = '#5d646e'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(x, YSP); ctx.lineTo(x, YSP - 0.30 * PXM); ctx.stroke();
+            for (var c = 0; c <= 30; c += 5) {
+                var y = YSP - c / 100 * PXM;
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (c % 10 ? 5 : 9), y); ctx.stroke();
+                if (c % 10 === 0) txt(c + (c === 30 && W > 300 ? ' cm' : ''), x + 14, y, '#3a3f47', 13);
+            }
+            if (W === 300) txt('cm', x + 13, YSP - 0.30 * PXM + 17, '#3a3f47', 13);
+            if (st.hmax > 0.005) {
+                var ym = YSP - st.hmax * PXM;
+                ctx.fillStyle = BLA; msSpets(ctx, x - 2, ym, 1, 0, 11, 6);
+            }
+        }
+        function drawRingSaker(y) {
+            var styrka = Math.abs(st.i);
+            if (styrka > 15) {
+                // strömmen i ringens framkant: fält uppåt ger ström åt höger
+                var h = st.i > 0 ? 1 : -1, a0 = h > 0 ? 2.35 : 0.8, a1 = h > 0 ? 0.95 : 2.2;
+                ctx.save();
+                ctx.globalAlpha = Math.min(1, 0.35 + styrka / 150);
+                ctx.strokeStyle = LILA; ctx.fillStyle = LILA; ctx.lineWidth = 3;
+                ctx.beginPath(); ctx.ellipse(cx, y - 3, RX, RY, 0, a0, a1, h > 0); ctx.stroke();
+                var ex = cx + RX * Math.cos(a1), ey = y - 3 + RY * Math.sin(a1);
+                msSpets(ctx, ex + h * 8, ey - 3, h * 0.94, -0.34, 13, 6);
+                txt('I', cx - RX - 27, y - 16, LILA, 17, 'center', true);
+                // ringens poler: fältet går ut ur nordändan
+                polBricka(cx + RX + 22, y - 15, st.i > 0);
+                polBricka(cx + RX + 22, y + 6, st.i < 0);
+                ctx.restore();
+            }
+            if (Math.abs(st.F) > 0.5) {
+                var y1 = y - RH - st.F * 7;
+                msKraftpil(ctx, cx, y - RH, cx, y1, BLA, 4);
+                msKraftEtikett(ctx, cx + 32, st.F > 0 ? y1 + 4 : y - 40, 'F', '', BLA, 'left');
+            }
+        }
+        // Centralbilden: fältet genom ringen från spolen och från ringen själv,
+        // i samma skala.
+        function drawMatare() {
+            var x = W === 300 ? 6 : W === 400 ? 10 : 24, y0 = 264, K = 120 / (M0 * 10);
+            txt('Fältet genom', x, 84, '#3a3f47', 13);
+            txt('ringen, från', x, 101, '#3a3f47', 13);
+            var fs = M0 * Math.exp(-st.z / LAM) * st.is, fr = LL * st.i;
+            var x1 = x + 24, x2 = x + (W < 560 ? 74 : 88);
+            ctx.strokeStyle = 'rgba(31,37,48,0.45)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x2 + 24, y0); ctx.stroke();
+            function pil(px, f, col) {
+                if (Math.abs(f * K) > 2.5) msKraftpil(ctx, px, y0, px, y0 - f * K, col, 7);
+            }
+            pil(x1, fs, FALT); pil(x2, fr, LILA);
+            txt('spolen', x1, 122, FALT, 13, 'center');
+            txt('ringen', x2, 122, LILA, 13, 'center');
+            if (Math.abs(fr * K) <= 2.5 && Math.abs(st.i) <= 15) txt('inget', x2, y0 - 12, '#5d646e', 13, 'center');
+            if (Math.abs(fs * K) <= 2.5) txt('inget', x1, y0 - 12, '#5d646e', 13, 'center');
+        }
+        function render() {
+            k.papper(ctx, W, H);
+            drawFalt();
+            drawLinjal();
+            drawSpole();
+            var y = YSP - st.z * PXM;
+            ringDel(y, false);
+            drawKarna();
+            ringDel(y, true);
+            if (Math.abs(st.is) > 0.5) {
+                polBricka(cx - 74, YSP + 22, st.is > 0);
+                polBricka(cx - 74, YBOT - 16, st.is < 0);
+            }
+            drawRingSaker(y);
+            drawMatare();
+            var n = takt();
+            if (n > 1 && st.handelse !== 'start') {
+                txt('Ultrarapid: 1/' + n + ' av normal fart', W === 300 ? 6 : W === 400 ? 10 : 24, H - 14, '#3a3f47', 13);
+            }
+        }
+
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? Math.min(0.04, (ts - lastTs) / 1000) : 0.016;
+            lastTs = ts;
+            if (!st.paus) {
+                var rest = dt;
+                while (rest > 0) {                        // takten kan bytas mitt i en bildruta
+                    var n = takt(), h = Math.min(1e-5, rest / n);
+                    step(h); rest -= h * n;
+                    if (rest < 1e-9) break;
+                }
+                syncText();
+            }
+            render();
+            if (!st.paus && kvar() && k.visible && !document.hidden) rafId = requestAnimationFrame(frame);
+            else lastTs = 0;
+        }
+        function kick() {
+            if (rafId) return;
+            lastTs = 0;
+            rafId = requestAnimationFrame(frame);
+        }
+
+        stromBtn.addEventListener('click', function () {
+            st.pa = !st.pa; st.paus = false; st.t = 0;
+            st.handelse = st.pa ? 'pa' : 'av';
+            if (st.pa) st.hmax = 0;
+            syncText(); kick();
+        });
+        pausBtn.addEventListener('click', function () { st.paus = !st.paus; syncText(); kick(); });
+        bytBtn.addEventListener('click', function () { st.dir = -st.dir; nollstall(); });
+        sl.input.addEventListener('input', function () {
+            if (st.pa) nollstall(); else syncText();
+        });
+        ultraChk.addEventListener('change', render);
+
+        // Ringen går att dra längs kärnan
+        function punkt(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+        }
+        function paRingen(p) {
+            return Math.abs(p.x - cx) < RX + 14 && Math.abs(p.y - (YSP - st.z * PXM - 4)) < 24;
+        }
+        canvas.style.touchAction = 'pan-y';
+        canvas.addEventListener('touchstart', function (e) {
+            var t = e.touches[0];
+            if (t && paRingen(punkt(t))) e.preventDefault();
+        }, { passive: false });
+        canvas.addEventListener('pointerdown', function (e) {
+            var p = punkt(e);
+            if (!paRingen(p)) return;
+            st.drag = true; st.paus = false; st.grepp = YSP - st.z * PXM - p.y; st.mal = st.z;
+            st.t = 1; st.hmax = 0; st.handelse = 'slapp';
+            try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
+            canvas.style.cursor = 'grabbing';
+            syncText(); kick();
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            var p = punkt(e);
+            if (st.drag) st.mal = Math.max(0, Math.min(ZMAX, (YSP - p.y - st.grepp) / PXM));
+            else canvas.style.cursor = paRingen(p) ? 'grab' : '';
+        });
+        function slapp() {
+            if (!st.drag) return;
+            st.drag = false; st.v = 0; canvas.style.cursor = '';
+            syncText(); kick();
+        }
+        canvas.addEventListener('pointerup', slapp);
+        canvas.addEventListener('pointercancel', slapp);
+
+        function passa() { valjStorlek(); resizeCanvas(); render(); }
+        k.onFs = passa;
+        window.addEventListener('resize', passa);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+        k.observe(function () { if (!st.paus && kvar()) kick(); });
+
+        // Test-handtag för skärmdumpsskript: räkna fram till tiden t (s)
+        // efter att strömmen slagits på (eller brutits) och stå still där.
+        card._satt = function (ring, dir, t, av) {
+            st.ring = ring; st.dir = dir; nollstall();
+            st.pa = true; st.t = 0; st.handelse = 'pa';
+            var n = Math.round((av ? 1.5 : t) / 1e-5), i;
+            for (i = 0; i < n; i++) step(1e-5);
+            if (av) {
+                st.pa = false; st.t = 0; st.handelse = 'av';
+                for (i = 0; i < Math.round(t / 1e-5); i++) step(1e-5);
+            }
+            st.paus = true; syncText(); render();
+            return { z: st.z, hmax: st.hmax, i: st.i, is: st.is, F: st.F };
+        };
+        valjStorlek(); resizeCanvas(); syncText(); render();
     }
 
     // ══════════════════════════════════════════════════════════════════════
@@ -22605,7 +23056,8 @@
         card.appendChild(t);
         var iframe = document.createElement('iframe');
         iframe.className = 'minisim-iframe ms-simsida-ram';
-        iframe.src = src + '?embed=1&mini=1&v=' + (window.__CB || Date.now());
+        /* cb, inte v: flera simuleringar läser v (farten) ur adressen */
+        iframe.src = src + '?embed=1&mini=1&cb=' + (window.__CB || Date.now());
         iframe.setAttribute('allowfullscreen', '');
         iframe.allow = 'fullscreen; autoplay';
         iframe.loading = 'lazy';
@@ -24531,7 +24983,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, jarnfilscylinder: buildJarnfilscylinder, spikkedja: buildSpikkedja, ledarfalt: buildLedarfalt, kompassledare: buildKompassledare, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d, tumregel3d: buildTumregel3d, ledargunga: buildLedargunga, aluminiumfolie: buildAluminiumfolie,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, jarnfilscylinder: buildJarnfilscylinder, spikkedja: buildSpikkedja, ledarfalt: buildLedarfalt, kompassledare: buildKompassledare, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d, tumregel3d: buildTumregel3d, ledargunga: buildLedargunga, aluminiumfolie: buildAluminiumfolie, thomsonring: buildThomsonring,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

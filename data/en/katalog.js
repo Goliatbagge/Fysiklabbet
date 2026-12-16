@@ -1808,16 +1808,20 @@ I18N.katalog({
   },
   "fy2-3.8": {
    "title": "Induced current and Lenz's law",
-   "description": "Grab the bar magnet and move it towards or away from the loop: the galvanometer deflects in different directions, and according to Lenz's law the current always flows in a direction that opposes its cause. Compare the field of the magnet with the induced field of the loop, swap the pole and see the force that brakes the magnet.",
+   "description": "Move the bar magnet towards, through and away from a loop or a coil. The galvanometer deflects in different directions, and according to Lenz's law the current always gets a direction that opposes its cause. Choose 2D or 3D, see the electrons drift opposite to the current, compare the field of the magnet with the induced field and follow the voltage in a graph. A coil with more turns gives a larger voltage.",
    "keywords": [
     "electromagnetism",
     "induction",
     "induced current",
     "lenzs law",
+    "thomsons ring",
+    "coil",
+    "galvanometer",
+    "eddy currents",
     "current",
     "flux"
    ],
-   "kalla": "0aa9900824"
+   "kalla": "2baeb527cb"
   },
   "fy2-3.9": {
    "title": "Magnetic flux and induction",

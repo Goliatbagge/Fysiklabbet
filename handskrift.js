@@ -33814,19 +33814,28 @@
   function layoutInduceradstrom(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var yT = 96, yB = 232, xL = 150, xR = 330;
+    var yT = 76, yB = 252, xL = 168, xR = 309, yM = (yT + yB) / 2;
 
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
-      T.kryssfalt(120, 76, 404, 252, 6, 4);
+      /* kryssen ligger mellan skenorna och på var sida om staven, så att
+       * ingen pil eller etikett hamnar på ett kryss */
+      [191, 238, 285, 333, 380].forEach(function (x) {
+        for (var j = 0; j < 4; j++) {
+          if (x === 333 && j < 2) continue;      /* plats för I */
+          var yk = 98 + 44 * j;
+          T.line([x - 4, yk - 4], [x + 4, yk + 4]);
+          T.line([x + 4, yk - 4], [x - 4, yk + 4]);
+        }
+      });
       T.pause(150);
-      T.line([xL, yT], [xR, yT]);              /* U-kretsen */
-      T.line([xL, yT], [xL, yB]);
-      T.line([xL, yB], [xR, yB]);
+      T.line([xL, yT], [402, yT]);             /* skenorna och kretsens */
+      T.line([xL, yT], [xL, yB]);              /* vänstra sida */
+      T.line([xL, yB], [402, yB]);
       T.pause(150);
-      T.line([xR, yT], [xR, yB]);              /* den glidande ledaren */
-      T.arrow([xR + 12, (yT + yB) / 2], [xR + 66, (yT + yB) / 2], BLUE);
+      T.line([xR, yT - 12], [xR, yB + 12]);    /* den glidande ledaren */
+      T.arrow([xR + 8, yM], [402, yM], BLUE);
     });
 
     T.tanke(T.figurBubble(290, [
@@ -33834,13 +33843,13 @@
       [['farten, fältet och kretsens']],
       [['resistans.']]
     ], 300));
-    T.lbl('v=2,5 m/s', xR + 8, yT + 84, BLUE);
+    T.lbl('v=2,5 m/s', 412, yM + 6, BLUE);
     T.pause(150);
-    T.dblArrow([xR - 26, yT], [xR - 26, yB], BLUE);
-    T.lbl('l=15 cm', xR - 118, (yT + yB) / 2 + 6, BLUE);
+    T.dblArrow([xL - 22, yT], [xL - 22, yB], BLUE);
+    T.lbl('l=15 cm', xL - 34 - T.lblW('l=15 cm'), yM + 6, BLUE);
     T.pause(150);
-    T.lbl('B=0,80 T', 120, 62, BLUE);
-    T.lbl('R=0,75 Ω', xL - 12, yB + 32, BLUE);
+    T.lbl('B=0,80 T', xL, yT - 22, BLUE);
+    T.lbl('R=0,75 Ω', xL, yB + 32, BLUE);
     T.stepEnd();
 
     /* ---- a) strömmen ---- */
@@ -33850,7 +33859,7 @@
       [['driver en ström genom kretsen.']],
       [['Ohms lag ger strömmen.']]
     ]));
-    T.str('a) Ohms lag', padL, y, null, 0.62);
+    T.str('a)', padL, y, null, 0.62);
     T.pause(300);
     y += 2.35 * F;
     T.fracH('e', 'R', T.str('e=R·I⟺I=', padL, y), y);
@@ -33890,10 +33899,10 @@
     y += adv + 2.0 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Strömmen går genom ledaren, som']],
-      [['ligger i fältet. Då känner den']],
-      [['en magnetisk kraft.']]
+      [['ligger i fältet. Då verkar en']],
+      [['magnetisk kraft på den.']]
     ]));
-    T.str('b) Magnetisk kraft på ledare', padL, y, null, 0.62);
+    T.str('b)', padL, y, null, 0.62);
     T.pause(300);
     y += 2.35 * F;
     T.str('F=B·I·l', padL, y);
@@ -33901,8 +33910,7 @@
 
     y += adv + 1.5 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Strömmen tar jag oavrundad']],
-      [['från a).']]
+      [['Strömmen har jag från a).']]
     ]));
     klam = valueBracket(acts, [
       'B=0,80 T', 'I=0,40 A (från a)', 'l=15 cm=0,15 m'
@@ -33942,22 +33950,22 @@
     T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
       [['Jag ritar in strömmen och']],
       [['kraften i figuren. Kraften']],
-      [['BROMSAR rörelsen — precis vad']],
+      [['BROMSAR rörelsen, precis som']],
       [['Lenz lag säger.']]
     ]));
-    T.arrow([xR, yB - 20], [xR, yT + 20], BLUE);
-    T.lbl('I', xR + 10, (yT + yB) / 2 - 40, BLUE);
+    T.arrow([xR, yM - 14], [xR, yT + 14], BLUE);
+    T.lbl('I', xR + 11, yM - 36, BLUE);
     T.pause(150);
-    T.arrow([xR - 6, yB - 46], [xR - 62, yB - 46], BLUE);
-    T.lbl('F', xR - 80, yB - 52, BLUE);
+    T.arrow([xR - 6, yM], [xR - 72, yM], BLUE);
+    T.lbl('F', xR - 92, yM + 6, BLUE);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Kraften är motriktad rörelsen.']],
       [['Annars hade ledaren fått fart']],
-      [['av sig själv — energi ur']],
-      [['ingenting. Rimligt!']]
+      [['av sig själv och fått energi']],
+      [['ur ingenting. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 48 mN åt vänster', padL, y), y);
     T.stepEnd();
@@ -33973,7 +33981,10 @@
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
 
-    function slinga(cx, cy, rx, ry) {           /* slingan sedd snett */
+    /* Slingan sedd snett: den högra kanten är framkanten. Fältlinjerna går
+     * framför bakkanten och bryts där de går bakom framkanten, som i
+     * uppgiftens figur. Strömmen ritas därför på den HÖGRA kanten. */
+    function slinga(cx, cy, rx, ry) {
       var pts = [];
       for (var i = 0; i <= 22; i++) {
         var a = (i / 22) * Math.PI * 2;
@@ -33988,42 +33999,57 @@
       T.str(hoger, (x0 + x1) / 2 + 14, (y0 + y1) / 2 + 8, null, 0.62);
     }
 
+    function faltlinjer(cx, cy, xA, xB, at) {
+      for (var j = -1; j <= 1; j++) {
+        var yy = cy + 30 * j;
+        var xF = cx + 26 * Math.sqrt(1 - Math.pow(30 * j / 62, 2));
+        T.line([xA, yy], [xF - 7, yy]);
+        T.line([xF + 7, yy], [xB, yy]);
+        T.arrowHead(cx + 6 * at, yy, cx - 24 * at, yy, 9);   /* spets MITT på linjen */
+      }
+    }
+    function strom(cx, cy) {                     /* uppåt i framkanten */
+      var pts = [];
+      for (var i = 0; i <= 14; i++) {
+        var a = (48 - i * 96 / 14) * Math.PI / 180;
+        pts.push([cx + 26 * Math.cos(a), cy + 62 * Math.sin(a)]);
+      }
+      acts.push({ kind: 'stroke', pts: pts, color: BLUE });
+      var e = pts[14], f = pts[11];
+      T.arrowHead(e[0], e[1], f[0], f[1], 11, BLUE);
+    }
+    function framkant(cx, cy) {
+      T.line([cx + 18, cy + 52], [cx + 30, cy + 74]);
+      T.lbl('framkant', cx + 22, cy + 92, null, 0.5);
+    }
+
     /* ---- a) magneten närmar sig ---- */
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
-      magnet(130, 130, 250, 186, 'S', 'N');
-      T.pause(150);
-      T.arrow([258, 158], [304, 158], BLUE);
-      T.lbl('magneten rör sig hitåt', 150, 252, BLUE, 0.5);
-      T.pause(150);
-      slinga(360, 158, 26, 62);
-      T.pause(150);
-      for (var j = 0; j < 3; j++) {              /* fältlinjer genom slingan */
-        var yy = 128 + j * 30;
-        T.line([256, yy], [400, yy]);
-        T.arrowHead(330, yy, 300, yy, 9);        /* spets MITT på linjen */
-      }
-      T.lbl('B', 406, 108, BLUE);
+      T.str('a)', padL, 96, null, 0.62);
+      magnet(130, 150, 250, 206, 'S', 'N');
+      T.arrow([160, 132], [220, 132], BLUE);
+      T.lbl('v', 180, 120, BLUE);
+      slinga(350, 178, 26, 62);
+      faltlinjer(350, 178, 256, 412, 1);
+      T.lbl('B', 416, 184, BLUE);
+      framkant(350, 178);
     });
 
-    var y = 342;
+    var y = 350;
     T.tanke(T.bubble(120, T.bubbleTop(290 + 66), bw, [
       [['Lenz lag: den inducerade']],
-      [['strömmen motverkar alltid den']],
-      [['ändring som skapar den.']]
+      [['strömmen motverkar alltid']],
+      [['ändringen av fältet.']]
     ]));
-    T.str('a) Lenz lag', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.1 * F;
-    T.str('ändringen: det högerriktade fältet FÖRSTÄRKS',
-          padL, y, null, 0.62);
+    T.str('magnetens fält åt höger ÖKAR', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
-    T.str('strömmen vill alltså FÖRSVAGA fältet', padL, y, null, 0.62);
+    T.str('Lenz lag: ökningen motverkas', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
-    T.str('den skapar ett vänsterriktat fält i slingan',
+    T.str('det inducerade fältet är riktat åt vänster',
           padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
@@ -34035,8 +34061,8 @@
       [['Jag ritar in strömmen i']],
       [['slingans framkant.']]
     ]));
-    T.arrow([334, 206], [334, 122], BLUE);
-    T.lbl('I', 316, 116, BLUE);
+    strom(350, 178);
+    T.lbl('I', 384, 126, BLUE);
     T.stepEnd();
 
     y += adv + 1.4 * F;
@@ -34044,42 +34070,33 @@
     T.stepEnd();
 
     /* ---- b) magneten avlägsnar sig ---- */
-    var fy = y + 150;
+    var fy = y + 170;
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
+      T.str('b)', padL, fy - 84, null, 0.62);
       slinga(190, fy, 26, 62);
-      T.pause(150);
-      magnet(250, fy - 28, 370, fy + 28, 'N', 'S');
-      T.pause(150);
-      T.arrow([378, fy], [420, fy], BLUE);
-      T.lbl('magneten rör sig bort', 250, fy + 56, BLUE, 0.5);
-      T.pause(150);
-      for (var k = 0; k < 3; k++) {
-        var yk = fy - 30 + k * 30;
-        T.line([150, yk], [252, yk]);
-        T.arrowHead(180, yk, 210, yk, 9);        /* fältet åt vänster */
-      }
-      T.lbl('B', 124, fy - 54, BLUE);
+      magnet(254, fy - 28, 374, fy + 28, 'N', 'S');
+      T.arrow([284, fy - 46], [344, fy - 46], BLUE);
+      T.lbl('v', 304, fy - 58, BLUE);
+      faltlinjer(190, fy, 134, 248, -1);
+      T.lbl('B', 112, fy + 6, BLUE);
+      framkant(190, fy);
     });
 
-    y = fy + 142;
-    T.tanke(T.bubble(120, fy + 100, bw, [
-      [['Samma lag, men nu FÖRSVAGAS']],
-      [['fältet i stället. Då vill']],
-      [['strömmen hålla kvar det.']]
+    y = fy + 172;
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Samma lag, men nu MINSKAR']],
+      [['fältet i stället. Då är det']],
+      [['minskningen som motverkas.']]
     ]));
-    T.str('b) Lenz lag', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.1 * F;
-    T.str('ändringen: det vänsterriktade fältet FÖRSVAGAS',
-          padL, y, null, 0.62);
+    T.str('magnetens fält åt vänster MINSKAR', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
-    T.str('strömmen vill alltså FÖRSTÄRKA fältet', padL, y, null, 0.62);
+    T.str('Lenz lag: minskningen motverkas', padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
-    T.str('den skapar ett vänsterriktat fält i slingan',
+    T.str('det inducerade fältet är också riktat åt vänster',
           padL, y, null, 0.62);
     T.stepEnd();
     y += 1.35 * F;
@@ -34089,19 +34106,19 @@
 
     T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
       [['Jag ritar in strömmen. Den går']],
-      [['åt samma håll som i a) — men av']],
+      [['åt samma håll som i a), men av']],
       [['motsatt anledning!']]
     ]));
-    T.arrow([164, fy + 48], [164, fy - 36], BLUE);
-    T.lbl('I', 208, fy - 56, BLUE);
+    strom(190, fy);
+    T.lbl('I', 226, fy - 52, BLUE);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Samma strömriktning i båda']],
-      [['fallen, fast magneten vänds och']],
-      [['går åt andra hållet. Det är']],
-      [['värt att stanna upp vid!']]
+      [['Kontroll med polerna: slingans']],
+      [['högra sida blir en sydända och']],
+      [['drar till sig nordändan som']],
+      [['rör sig bort. Rimligt!']]
     ]));
     T.underline(T.str('Svar: Uppåt i slingans framkant', padL, y), y);
     T.stepEnd();

@@ -2638,6 +2638,22 @@
                             top: Math.max(0, overlay.scrollTop + oTop - oh * PRES_SAM_TOPP),
                             behavior: 'smooth',
                         });
+                        // Hoppar man hit med End laddas de inbäddade
+                        // simuleringarna ovanför först när sidan rullar förbi
+                        // dem. De växer då och skjuter ned sliden ur bild.
+                        // Placera om, men bara om sidan faktiskt ändrat höjd.
+                        if (!st.vakt) {
+                            let hojd = overlay.scrollHeight, varv = 0;
+                            st.vakt = setInterval(() => {
+                                if (++varv > 12 || !overlay.isConnected || !st.el.classList.contains('is-current')) {
+                                    clearInterval(st.vakt);
+                                    st.vakt = 0;
+                                } else if (Math.abs(overlay.scrollHeight - hojd) > 20) {
+                                    hojd = overlay.scrollHeight;
+                                    place();
+                                }
+                            }, 500);
+                        }
                         return;
                     }
                     // Kontexten (figuren som stycket resonerar om) ska synas

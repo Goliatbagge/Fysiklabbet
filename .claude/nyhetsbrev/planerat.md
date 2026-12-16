@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.7 Induktion och inducerad spänning** (pushat
+  2026-12-16). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (xZTuVw9Kw7Y):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.7&block=genomgang-film`
+  Magneten som förs in i spolen, varför det blir en spänning mellan ändarna
+  på en ledare som rör sig i ett magnetfält, och varifrån formeln
+  e = l · v · B kommer. Kan nämnas som en kort rad under "Nytt på
+  Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.5 Strömförande ledare i magnetfält** (pushat
   2026-12-14). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (xPJ1JlNp5FQ):

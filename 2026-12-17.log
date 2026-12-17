@@ -1,0 +1,34 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-17) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-17) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:30:23  [idag] Morgondagens nyhet är committad på grenen `nyhetsjobb` (51997df3). Jag har inte pushat och inte skickat något mejl.
+03:30:23  [idag] 
+03:30:23  [idag] **Artikeln:** "Stjärnhopar födda samtidigt avslöjar när Vintergatan slukade sin sista stora granne" (Astronomi, datum 2026-12-18, id `2026-12-18-vintergatans-sista-fyrverkeri`). Datumgrinden döljer den till midnatt.
+03:30:23  [idag] 
+03:30:23  [idag] - **Studien:** Laporte och Orkney, *Monthly Notices of the Royal Astronomical Society* 554 (2), publicerad 16 december 2026. Den är granskad och öppen (CC BY 4.0). Jag läste hela den publicerade texten; tidskriftens sida spärrar vanliga nedladdningar, så den hämtades via Chrome.
+03:30:23  [idag] - **Innehåll:** nio klotformiga stjärnhopar föddes för omkring 11,0 miljarder år sedan, inom några hundra miljoner år från varandra. De daterar krocken med galaxen Gaia-Sausage-Enceladus. Forskarna menar att omega Centauri är resterna av den galaxens kärna och att Vintergatans stav har ändrat hopens bana. Förbehållen står kvar i texten: åldrarna kan alla vara förskjutna med 1,5 till 2 miljarder år, och korridoren av stjärnor räknar forskarna bara som preliminära belägg.
+03:30:23  [idag] - **Granne:** artikeln 2026-12-17 handlar om biofysik, och den senaste astronominyheten är från 2026-12-12.
+03:30:24  [idag] - **Bilder:** huvudbilden är ESO:s foto av omega Centauri och i brödtexten ligger forskarnas illustration av krocken. Båda har licensen CC BY 4.0. Ingen AI-bild behövdes.
+03:30:24  [idag] - **Granskning:** utgivaren och fysikgranskaren svarade först "rätta först". Det gällde bland annat att hoparna inte har samma kemiska sammansättning, en felaktig lärarfråga om massorna, antalet stjärnor i en hop och tre fel i ordlisteuppslagen. Allt är rättat, och vid omgranskningen godkände båda.
+03:30:24  [idag] - **Ordlistan:** tre nya uppslag: metallicitet, stjärnbildningsutbrott och dynamisk friktion.
+03:30:24  [idag] - **Kontroller:** ordlistans validerare, formelkontrollen och navigationskontrollen är gröna. Delningssidan, RSS och sitemap är byggda, och artikeln ser rätt ut i en skärmdump av förhandsvisningen.
+03:30:24  [idag] - **Loggar:** `publicerat.md` och `granskningar.md` är uppdaterade. I `ko.md` har jag lagt till två nya uppslag: sandmaskarna i Dune, vars förtryck bara ligger bakom en UCL-inloggning, och en studie om supraledning i trelagersmaterial.
+03:30:24  [idag] - **Brevteasern:** flytvästen i kön är inte teasad i något brev än, så jag lät den vara.
+03:30:24  [idag] 
+03:30:24  [idag] **Utanför committen:**
+03:30:24  [idag] - `verify-sprak.js` hittar fyra fel ("gånger mindre", "gånger sämre") i äldre artiklar, inte i den nya. Jag lät dem vara.
+03:30:24  [idag] - Bygget ändrade radsluten i många delningssidor och i i18n-filerna utan att innehållet ändrades. De ligger kvar oommittade.
+03:30:24  [idag] - Den extra testservern på port 8011 kunde inte stängas automatiskt och kan fortfarande vara igång.
+03:30:24  [idag] Claude avslutade med kod 0
+03:30:24  [idag] Kastar 617 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:30:31  [idag] Pushat till main.
+03:30:31  [idag] Artikel 2026-12-18 pushad: 2026-12-18-vintergatans-sista-fyrverkeri
+03:32:02  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-18-vintergatans-sista-fyrverkeri
+03:32:02  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-18).
+03:32:02  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:32:59  [idag] Granskningsmejlet för artikeln 2026-12-18-vintergatans-sista-fyrverkeri är skickat till [ägaren], och kvittot är skrivet (SKICKAT 1a281d86ecc8c03d).
+03:33:00  [idag] Claude avslutade med kod 0
+03:33:00  [idag] Mejlet till ägaren är skickat.
+03:33:00  [idag] === Nyhetsjobb: slut ===

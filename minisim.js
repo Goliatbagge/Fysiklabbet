@@ -49,6 +49,7 @@
  *                      ljudintensiteten ökas; frekvensen ändras inte)
  *   titel:  liten rubrik ovanför scenen (valfritt).
  *           ledargunga (fy2-3.5: en ledare hänger i trådar mellan polerna på en hästskomagnet och svänger ut när strömmen slås på)
+ *           magnetspole (fy2-3.7: en stavmagnet dras in i och ut ur en spole kopplad till en galvanometer)
  *           aluminiumfolie (fy2-3.5: folieremsa mellan två magneter vibrerar i växelström, sedd framifrån och uppifrån)
  *           thomsonring (fy2-3.8: en ring på en spole med järnkärna skjuts upp när strömmen slås på; hel ring, ring med skåra eller plastring)
  *           universumsskala (fy1-1.1: zooma från plancklängden till hela universum, motorn i universums-skala.js)
@@ -24977,6 +24978,390 @@
         }
     }
 
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: magnetspole (fy2-3.7, demonstrationen Spole + galvanometer)
+    // ══════════════════════════════════════════════════════════════════════
+    // En stavmagnet och en spole ligger på ett bord, sedda uppifrån. Spolen
+    // är kopplad till en galvanometer. Både magneten och spolen går att dra
+    // i, och det är bara deras rörelse i förhållande till varandra som ger
+    // utslag. Grafen bredvid visar utslaget de senaste sekunderna, så att en
+    // långsam och en snabb rörelse går att jämföra.
+    //
+    // Fysiken: magneten räknas som två poler på avståndet LM. Flödet genom
+    // ett varv med radien A på avståndet d från en pol är proportionellt mot
+    // s(d) = sign(d) · (1 − |d| / √(d² + A²)). Mellan polerna läggs
+    // magnetens eget inre flöde till, och då blir flödet kontinuerligt och
+    // störst när magneten ligger mitt i spolen. Emsen är e = −dΦ/dt, och
+    // utslaget är proportionellt mot e (galvanometern släpar 0,05 s efter).
+    // Vilket håll som är höger beror på hur sladdarna är kopplade, så bara
+    // växlingen mellan hållen betyder något.
+    function buildMagnetspole(node, cfg) {
+        var k = msCanvasKort(node, cfg,
+            'En stavmagnet och en spole på ett bord, sedda uppifrån. Spolen är kopplad till ' +
+            'en galvanometer. Nålen slår ut när magneten och spolen rör sig i förhållande ' +
+            'till varandra, åt olika håll när de närmar sig och avlägsnar sig.');
+        var card = k.card, canvas = k.canvas, ctx = k.ctx, info = k.info;
+        var INK = '#1f2530', BLA = '#2563c9', KOPPAR = '#c98a52', KOPPAR_M = '#7d4f28';
+        var A = 2.6, LM = 6.8, NV = 10, DV = 0.58;      // cm
+        var PXCM, MHL, MHB, SHL, SR;        // px, sätts i valjStorlek
+        var VMAX = 50, TFONSTER = 6;
+        var W = 640, H = 400, geo = {};
+
+        var korBtn = k.mkBtn('Skjut in magneten');
+        korBtn.classList.add('ms-primar');
+        var vandBtn = k.mkBtn('Vänd magneten');
+        var omBtn = k.mkBtn('Börja om');
+        var badaChk = k.mkCheck('Flytta magnet och spole tillsammans', false);
+        var sl = k.mkSlider('Fart', 5, VMAX, 5, 30, 'Farten när knappen används, i centimeter per sekund');
+
+        var st = { mx: 0, sx: 0, mmal: 0, smal: 0, dir: 1, utslag: 0, t: 0 };
+        var auto = null, drag = null, logg = [], phi = 0;
+        var rafId = 0, lastTs = 0, stilla = 0, sistRorelse = 'start';
+
+        function s1(d) { return (d < 0 ? -1 : 1) * (1 - Math.abs(d) / Math.sqrt(d * d + A * A)); }
+        // Medelflödet per varv (1 = hela magnetens flöde). rel i cm.
+        function flode(rel) {
+            var sum = 0;
+            for (var i = 0; i < NV; i++) {
+                var u = (i - (NV - 1) / 2) * DV, dN = u - (rel + LM / 2), dS = u - (rel - LM / 2);
+                sum += (s1(dN) - s1(dS)) / 2 + (dN < 0 && dS > 0 ? 1 : 0);
+            }
+            return sum / NV;
+        }
+        // Full skala: den största flödesändringen vid farten VMAX.
+        var LUTN = 0;
+        for (var r0 = -14; r0 < 0; r0 += 0.1) LUTN = Math.max(LUTN, (flode(r0 + 0.1) - flode(r0)) / 0.1);
+        function rel() { return (st.mx - st.sx) / PXCM; }
+
+        function valjStorlek() {
+            var cssW = canvas.clientWidth || 640;
+            var smal = cssW < 480;
+            if (geo.smal === smal) return;
+            var forsta = geo.smal === undefined;
+            geo.smal = smal;
+            W = smal ? 300 : 640; H = smal ? 470 : 410;
+            var sk = smal ? 0.74 : 1;
+            PXCM = 20 * sk; MHL = 75 * sk; MHB = 22 * sk; SHL = 58 * sk; SR = 52 * sk;
+            canvas.style.aspectRatio = W + ' / ' + H;
+            geo.y = smal ? 112 : 104;
+            geo.gal = smal ? { x: 150, y: 206, b: 196, h: 136 } : { x: 160, y: 244, b: 208, h: 146 };
+            geo.graf = smal ? { x0: 30, x1: 274, y0: 374, y1: 456 } : { x0: 324, x1: 606, y0: 268, y1: 380 };
+            geo.mx0 = MHL + (smal ? 8 : 24);
+            geo.sx0 = smal ? 238 : 372;
+            geo.min = MHL + 6; geo.max = W - MHL - 6;
+            geo.smin = SHL + 12; geo.smax = W - SHL - 12;
+            nollstall(forsta);
+        }
+        function nollstall() {
+            st.mx = st.mmal = geo.mx0; st.sx = st.smal = geo.sx0;
+            st.dir = 1; st.utslag = 0; st.t = 0;
+            auto = null; logg = []; phi = flode(rel());
+            sistRorelse = 'start';
+        }
+        function resizeCanvas() {
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var scale = (canvas.clientWidth || W) / W * dpr;
+            var bw = Math.round(W * scale), bh = Math.round(H * scale);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        }
+
+        function inne() { return Math.abs(st.mx - st.sx) < 12; }
+        function syncKnapp() {
+            korBtn.textContent = badaChk.checked ? 'Flytta båda' :
+                (inne() ? 'Dra ut magneten' : 'Skjut in magneten');
+            sl.val.textContent = msTal(parseFloat(sl.input.value), 0) + ' cm/s';
+        }
+        var TXT = {
+            start: 'Dra i magneten eller i spolen, eller använd knappen. Förutsäg först: när ger galvanometern utslag?',
+            still: 'Magneten och spolen står stilla i förhållande till varandra: inget utslag, hur nära de än är.',
+            bada: 'Båda rör sig, men inte i förhållande till varandra: inget utslag.'
+        };
+        function syncText() {
+            var t = TXT[sistRorelse];
+            if (!t) {
+                var d = sistRorelse.split('|');
+                t = 'Magneten och spolen ' + (d[0] === 'nar' ? 'närmar sig' : 'avlägsnar sig från') +
+                    ' varandra: utslag åt ' + (d[1] === 'h' ? 'höger' : 'vänster') +
+                    '. Ju fortare rörelse, desto större utslag.';
+            }
+            if (info.textContent !== t) info.textContent = t;
+        }
+
+        // ── Ritning ───────────────────────────────────────────────────────
+        function rrekt(x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+        }
+        function varvX(i) { return st.sx + (i - (NV - 1) / 2) * DV * PXCM; }
+        function ritaVarv(fram) {
+            for (var i = 0; i < NV; i++) {
+                var x = varvX(i);
+                for (var p = 0; p < 2; p++) {
+                    ctx.beginPath();
+                    ctx.ellipse(x, geo.y, 9, SR, 0, fram ? -Math.PI / 2 : Math.PI / 2, fram ? Math.PI / 2 : Math.PI * 1.5);
+                    ctx.lineCap = 'round';
+                    ctx.lineWidth = p ? 3 : 5;
+                    ctx.strokeStyle = p ? (fram ? KOPPAR : '#b07a4a') : KOPPAR_M;
+                    ctx.stroke();
+                }
+            }
+        }
+        function ritaRor(fram) {
+            var x0 = st.sx - SHL, x1 = st.sx + SHL, r = SR - 5;
+            if (!fram) {
+                var g = ctx.createLinearGradient(0, geo.y - r, 0, geo.y + r);
+                g.addColorStop(0, 'rgba(120,146,166,0.30)'); g.addColorStop(0.5, 'rgba(190,208,220,0.22)');
+                g.addColorStop(1, 'rgba(110,134,154,0.34)');
+                ctx.fillStyle = g;
+                ctx.beginPath();
+                ctx.ellipse(x0, geo.y, 8, r, 0, Math.PI / 2, Math.PI * 1.5);
+                ctx.lineTo(x1, geo.y - r);
+                ctx.ellipse(x1, geo.y, 8, r, 0, -Math.PI / 2, Math.PI / 2);
+                ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = 'rgba(70,96,116,0.55)'; ctx.lineWidth = 1.2;
+                ctx.stroke();
+                ctx.beginPath(); ctx.ellipse(x0, geo.y, 8, r, 0, 0, Math.PI * 2); ctx.stroke();
+            }
+        }
+        function ritaMagnet() {
+            var x = st.mx - MHL, y = geo.y - MHB;
+            ctx.save();
+            ctx.shadowColor = 'rgba(15,22,32,0.28)';
+            ctx.shadowBlur = drag && drag.typ === 'm' ? 12 : 6;
+            ctx.shadowOffsetY = drag && drag.typ === 'm' ? 5 : 3;
+            ctx.fillStyle = '#ffffff';
+            rrekt(x, y, 2 * MHL, 2 * MHB, 5); ctx.fill();
+            ctx.restore();
+            ctx.save();
+            rrekt(x, y, 2 * MHL, 2 * MHB, 5); ctx.clip();
+            ctx.fillStyle = st.dir > 0 ? MS_POL_S : MS_POL_N; ctx.fillRect(x, y, MHL, 2 * MHB);
+            ctx.fillStyle = st.dir > 0 ? MS_POL_N : MS_POL_S; ctx.fillRect(x + MHL, y, MHL, 2 * MHB);
+            var g = ctx.createLinearGradient(0, y, 0, y + 2 * MHB);
+            g.addColorStop(0, 'rgba(255,255,255,0.22)'); g.addColorStop(0.35, 'rgba(255,255,255,0)');
+            g.addColorStop(1, 'rgba(15,22,32,0.16)');
+            ctx.fillStyle = g; ctx.fillRect(x, y, 2 * MHL, 2 * MHB);
+            ctx.restore();
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.3;
+            rrekt(x, y, 2 * MHL, 2 * MHB, 5); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(st.mx, y); ctx.lineTo(st.mx, y + 2 * MHB); ctx.stroke();
+            msPolText(ctx, st.dir > 0 ? 'S' : 'N', st.mx - MHL + 20, geo.y + 1);
+            msPolText(ctx, st.dir > 0 ? 'N' : 'S', st.mx + MHL - 20, geo.y + 1);
+        }
+        function ritaSladdar() {
+            var g = geo.gal, yb = geo.y + SR;
+            [[varvX(0), -44], [varvX(NV - 1), 44]].forEach(function (a) {
+                var x1 = g.x + a[1], y1 = g.y - 3, m = (y1 - yb);
+                ctx.beginPath(); ctx.moveTo(a[0], yb);
+                ctx.bezierCurveTo(a[0], yb + m * 0.75, x1, y1 - m * 0.75, x1, y1);
+                ctx.lineCap = 'round';
+                ctx.strokeStyle = KOPPAR_M; ctx.lineWidth = 4.2; ctx.stroke();
+                ctx.strokeStyle = KOPPAR; ctx.lineWidth = 2.4; ctx.stroke();
+            });
+        }
+        function ritaGalvanometer() {
+            var g = geo.gal, x = g.x - g.b / 2;
+            ctx.save();
+            ctx.shadowColor = 'rgba(15,22,32,0.25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+            ctx.fillStyle = '#3d4653'; rrekt(x, g.y, g.b, g.h, 12); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#fdfaf3';
+            rrekt(x + 10, g.y + 12, g.b - 20, g.h - 44, 6); ctx.fill();
+            [-44, 44].forEach(function (dx) {
+                ctx.beginPath(); ctx.arc(g.x + dx, g.y + 1, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#d9b36a'; ctx.fill();
+                ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke();
+            });
+            var cx = g.x, cy = g.y + g.h - 34, R = g.h - 72;
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
+            ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2 - 0.96, -Math.PI / 2 + 0.96); ctx.stroke();
+            for (var i = -5; i <= 5; i++) {
+                var a = i / 5 * 0.96, l = i % 5 === 0 ? 9 : 5;
+                ctx.beginPath();
+                ctx.moveTo(cx + Math.sin(a) * R, cy - Math.cos(a) * R);
+                ctx.lineTo(cx + Math.sin(a) * (R - l), cy - Math.cos(a) * (R - l));
+                ctx.stroke();
+            }
+            ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            ctx.font = '600 12px Poppins, system-ui, sans-serif';
+            ctx.fillText('0', cx, cy - R - 5);
+            // nålen
+            var v = Math.max(-1.06, Math.min(1.06, st.utslag)) * 0.96;
+            ctx.save();
+            rrekt(x + 10, g.y + 12, g.b - 20, g.h - 44, 6); ctx.clip();
+            ctx.strokeStyle = '#b8531f'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + Math.sin(v) * (R - 3), cy - Math.cos(v) * (R - 3)); ctx.stroke();
+            ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+            ctx.fillStyle = '#f3eee4'; ctx.font = '600 13px Poppins, system-ui, sans-serif';
+            ctx.fillText('Galvanometer', cx, g.y + g.h - 11);
+        }
+        function ritaGraf() {
+            var g = geo.graf, ym = (g.y0 + g.y1) / 2, hh = (g.y1 - g.y0) / 2 - 4;
+            ctx.strokeStyle = INK; ctx.fillStyle = INK; ctx.lineWidth = 1.4; ctx.lineCap = 'butt';
+            ctx.beginPath(); ctx.moveTo(g.x0, g.y1); ctx.lineTo(g.x0, g.y0 - 6);
+            ctx.moveTo(g.x0, ym); ctx.lineTo(g.x1 + 4, ym); ctx.stroke();
+            msSpets(ctx, g.x0, g.y0 - 13, 0, -1, 9, 4);
+            msSpets(ctx, g.x1 + 12, ym, 1, 0, 9, 4);
+            ctx.font = '600 ' + (geo.smal ? 15 : 13) + 'px Poppins, system-ui, sans-serif';
+            ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+            ctx.fillText('Utslag', g.x0 + 10, g.y0 - 6);
+            ctx.textAlign = 'right'; ctx.fillText('tid', g.x1 + 12, ym + 19);
+            ctx.textAlign = 'right'; ctx.fillText('0', g.x0 - 7, ym + 5);
+            if (logg.length < 2) return;
+            var t0 = Math.max(0, st.t - TFONSTER), sk = (g.x1 - g.x0) / TFONSTER, pa = false;
+            ctx.strokeStyle = BLA; ctx.lineWidth = 2.4; ctx.lineJoin = 'round';
+            ctx.beginPath();
+            for (var i = 0; i < logg.length; i++) {
+                if (logg[i][0] < t0) continue;
+                var x = g.x0 + (logg[i][0] - t0) * sk;
+                var y = ym - Math.max(-1.06, Math.min(1.06, logg[i][1])) * hh;
+                if (pa) ctx.lineTo(x, y); else { ctx.moveTo(x, y); pa = true; }
+            }
+            ctx.stroke();
+        }
+        function render() {
+            k.papper(ctx, W, H);
+            ritaSladdar();
+            ritaRor(false);
+            ritaVarv(false);
+            ritaMagnet();
+            ritaVarv(true);
+            ritaGalvanometer();
+            ritaGraf();
+        }
+
+        // ── Rörelse ───────────────────────────────────────────────────────
+        function begransa(v, a, b) { return Math.max(a, Math.min(b, v)); }
+        function step(dt) {
+            var m0 = st.mx, s0 = st.sx;
+            if (auto) {
+                // mjuk start och mjukt stopp, konstant fart däremellan
+                var full = parseFloat(sl.input.value) * PXCM;
+                var kvar = auto.mal - st[auto.vad];
+                auto.v = Math.min(full, auto.v + full * dt / 0.08, Math.max(20, Math.abs(kvar) / 0.05));
+                var d = Math.sign(kvar) * Math.min(Math.abs(kvar), auto.v * dt);
+                st.mx += d; if (auto.bada) st.sx += d;
+                if (Math.abs(auto.mal - st.mx) < 0.01) { auto = null; syncKnapp(); }
+                st.mmal = st.mx; st.smal = st.sx;
+            } else {
+                var f = Math.min(1, dt * 30);
+                st.mx += (st.mmal - st.mx) * f; st.sx += (st.smal - st.sx) * f;
+                if (Math.abs(st.mmal - st.mx) < 0.05) st.mx = st.mmal;
+                if (Math.abs(st.smal - st.sx) < 0.05) st.sx = st.smal;
+            }
+            var ny = flode(rel());
+            var e = -st.dir * (ny - phi) / dt / (LUTN * VMAX);
+            phi = ny;
+            st.utslag += (e - st.utslag) * (1 - Math.exp(-dt / 0.05));
+            if (Math.abs(st.utslag) < 0.001) st.utslag = 0;
+            st.t += dt;
+            logg.push([st.t, st.utslag]);
+            while (logg.length && logg[0][0] < st.t - TFONSTER - 0.2) logg.shift();
+
+            var dm = st.mx - m0, ds = st.sx - s0, dr = dm - ds, ror = Math.abs(dm) + Math.abs(ds) > 0.02;
+            if (Math.abs(dr) > 0.1 && Math.abs(st.utslag) > 0.02) {
+                sistRorelse = (dr * (st.mx - st.sx) < 0 ? 'nar' : 'bort') + '|' + (st.utslag > 0 ? 'h' : 'v');
+            } else if (ror && Math.abs(dr) < 0.02) sistRorelse = 'bada';
+            else if (!ror && stilla > 45 && sistRorelse !== 'start') sistRorelse = 'still';
+            syncText();
+            return ror || Math.abs(st.utslag) > 0.002;
+        }
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = begransa(dt, 0.004, 0.05);
+            var ror = step(dt);
+            render();
+            stilla = ror || auto ? 0 : stilla + 1;
+            if (stilla < 70 && k.visible && !document.hidden) rafId = requestAnimationFrame(frame);
+            else lastTs = 0;
+        }
+        function kick() {
+            stilla = 0;
+            if (rafId) return;
+            lastTs = 0;
+            rafId = requestAnimationFrame(frame);
+        }
+
+        // ── Pekare: dra i magneten eller i spolen ─────────────────────────
+        function pos(e) {
+            var r = canvas.getBoundingClientRect();
+            return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
+        }
+        function traff(p) {
+            if (Math.abs(p.x - st.mx) < MHL + 8 && Math.abs(p.y - geo.y) < MHB + 8) return 'm';
+            if (Math.abs(p.x - st.sx) < SHL + 12 && Math.abs(p.y - geo.y) < SR + 10) return 's';
+            return null;
+        }
+        canvas.addEventListener('pointerdown', function (e) {
+            if (e.button && e.button !== 0) return;
+            var p = pos(e), t = traff(p);
+            if (!t) return;
+            auto = null;
+            st.mmal = st.mx; st.smal = st.sx;
+            drag = { typ: t, x: p.x, m: st.mx, s: st.sx, ptr: e.pointerId };
+            canvas.style.cursor = 'grabbing';
+            try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            e.preventDefault();
+            kick();
+        });
+        canvas.addEventListener('pointermove', function (e) {
+            var p = pos(e);
+            if (!drag) { canvas.style.cursor = traff(p) ? 'grab' : 'default'; return; }
+            if (e.pointerId !== drag.ptr) return;
+            var d = p.x - drag.x;
+            if (badaChk.checked) {
+                d = begransa(d, Math.max(geo.min - drag.m, geo.smin - drag.s), Math.min(geo.max - drag.m, geo.smax - drag.s));
+                st.mmal = drag.m + d; st.smal = drag.s + d;
+            } else if (drag.typ === 'm') st.mmal = begransa(drag.m + d, geo.min, geo.max);
+            else st.smal = begransa(drag.s + d, geo.smin, geo.smax);
+            kick();
+        });
+        function slut(e) {
+            if (!drag || e.pointerId !== drag.ptr) return;
+            drag = null;
+            canvas.style.cursor = 'default';
+            syncKnapp();
+            kick();
+        }
+        canvas.addEventListener('pointerup', slut);
+        canvas.addEventListener('pointercancel', slut);
+
+        korBtn.addEventListener('click', function () {
+            if (auto) return;
+            if (badaChk.checked) {
+                var hoger = Math.min(geo.max - st.mx, geo.smax - st.sx);
+                var vanster = Math.min(st.mx - geo.min, st.sx - geo.smin);
+                auto = { vad: 'mx', mal: hoger > vanster ? st.mx + hoger : st.mx - vanster, v: 0, bada: true };
+            } else if (inne()) {
+                auto = { vad: 'mx', mal: st.sx - geo.min > geo.max - st.sx ? geo.min : geo.max, v: 0 };
+            } else auto = { vad: 'mx', mal: begransa(st.sx, geo.min, geo.max), v: 0 };
+            kick();
+        });
+        vandBtn.addEventListener('click', function () {
+            st.dir = -st.dir;
+            sistRorelse = 'start'; syncText(); render();
+        });
+        omBtn.addEventListener('click', function () { nollstall(); syncKnapp(); syncText(); render(); });
+        badaChk.addEventListener('change', syncKnapp);
+        sl.input.addEventListener('input', syncKnapp);
+        function storlek() { valjStorlek(); resizeCanvas(); syncKnapp(); render(); }
+        k.onFs = storlek;
+        window.addEventListener('resize', storlek);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+        k.observe(kick);
+
+        // Test-handtag: läget, flödet och ett steg utan animationsloop.
+        card._st = st; card._flode = flode; card._steg = step;
+        storlek();
+        syncText();
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
                   vagbotten: buildVagbotten, udde: buildUdde,
                   reflexion: buildReflexion, centrifug: buildCentrifug,
@@ -24999,7 +25384,7 @@
                   dubbelkon: buildDubbelkon,
                   linjal: buildLinjal, linjaltrio: buildLinjaltrio,
                   fodelsedag: buildFodelsedag, talmangder: buildTalmangder,
-                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, jarnfilscylinder: buildJarnfilscylinder, spikkedja: buildSpikkedja, ledarfalt: buildLedarfalt, kompassledare: buildKompassledare, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d, tumregel3d: buildTumregel3d, ledargunga: buildLedargunga, aluminiumfolie: buildAluminiumfolie, thomsonring: buildThomsonring,
+                  magnetpoler: buildMagnetpoler, magnetdelning: buildMagnetdelning, kompassplatta: buildKompassplatta, jarnfilscylinder: buildJarnfilscylinder, spikkedja: buildSpikkedja, ledarfalt: buildLedarfalt, kompassledare: buildKompassledare, oscilloskop: buildOscilloskop, hogerhand3d: buildHogerhand3d, tumregel3d: buildTumregel3d, ledargunga: buildLedargunga, aluminiumfolie: buildAluminiumfolie, thomsonring: buildThomsonring, magnetspole: buildMagnetspole,
                   galton: buildGalton, kalkylblad: buildKalkylblad,
                   lodlinje: buildLodlinje,
                   vinkelrata: buildVinkelrata, pennprovet: buildPennprovet,

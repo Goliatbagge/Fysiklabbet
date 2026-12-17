@@ -115,8 +115,6 @@
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
 
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
 
         .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
@@ -220,8 +218,9 @@
 
         // ── Scen-geometri (viewBox-koordinater) ──
         const VBW = 820, VBH = 540;
-        const RX = 380;                      // ledarens mittpunkt i sidled (px)
+        const RX_TVARS = 380;                // ledarens mittpunkt i sidled (px)
         const YTOP = 140, YBOT = 425;        // ledarens rörelseområde (px)
+        const XMITT = 400, YLANGS = 375;     // läget längs ledaren: banans mitt och höjd
         const MS = 2.2;                      // px per (cm/s) — rörelseskala
 
         const fmt = (num, decimals = 1) => {
@@ -262,12 +261,15 @@
             </div>
         );
 
-        const FsSlider = ({ label, value, min, max, step, onChange, valueText }) => (
-            <div className="fs-row">
-                <span className="fs-label" style={{ minWidth: 150 }} dangerouslySetInnerHTML={{ __html: label }} />
+        // Kompakt glidare för inställningsrutan i fullskärm
+        const StSlider = ({ label, value, min, max, step, onChange, valueText }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    <span>{valueText}</span>
+                </div>
                 <input type="range" min={min} max={max} step={step} value={value}
                        onChange={(e) => onChange(parseFloat(e.target.value))} />
-                <span className="fs-value" style={{ minWidth: 90, textAlign: 'right' }}>{valueText}</span>
             </div>
         );
 
@@ -304,18 +306,29 @@
             const [Bmt, setBmt] = useState(isFinite(parseFloat(q.get('b'))) ? parseFloat(q.get('b')) : 0.85);
             const [lcm, setLcm] = useState(isFinite(parseFloat(q.get('l'))) ? parseFloat(q.get('l')) : 20);
             const [bIn, setBIn] = useState(q.get('falt') !== 'ut');
+            const [langs, setLangs] = useState(q.get('rorelse') === 'langs');   // ledaren rör sig i sin egen längdriktning
             const [running, setRunning] = useState(true);
             const [show, setShow] = useState({ krafter: true, laddningar: true });
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [controlsOpen, setControlsOpen] = useState(true);
+            const [togglesOpen, setTogglesOpen] = useState(true);
             const [, setTick] = useState(0);
 
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
-            const stateRef = useRef({ py: 220, dir: 1, vAct: 0, dragging: false, lastY: 0, lastMove: 0 });
+            const stateRef = useRef({ py: 220, px: RX_TVARS, dir: 1, vAct: 0, dragging: false, lastX: 0, lastY: 0, lastMove: 0 });
             const pRef = useRef({});
 
-            pRef.current = { running, v };
+            pRef.current = { running, v, langs, lcm };
+            // Banans gränser i sidled (ledarens mittpunkt), så att hela ledaren syns
+            const xGranser = (l) => { const rum = VBW / 2 - l * 5 - 118; return [XMITT - rum, XMITT + rum]; };
+            const valjRorelse = (nyLangs) => {
+                const st = stateRef.current;
+                st.vAct = 0; st.dir = 1; st.dragging = false;
+                st.px = nyLangs ? XMITT : RX_TVARS;
+                st.py = nyLangs ? YLANGS : 220;
+                setLangs(nyLangs);
+            };
+            useEffect(() => { if (langs) stateRef.current.py = YLANGS; }, []);
 
             // ── Animationsloop ──
             useEffect(() => {
@@ -330,6 +343,12 @@
                         // mätt hastighet avtar om pekaren står stilla
                         if (now - st.lastMove > 80) st.vAct *= Math.pow(0.0005, dt);
                         if (Math.abs(st.vAct) < 0.5) st.vAct = 0;
+                    } else if (p.running && p.langs) {
+                        const [x0, x1] = xGranser(p.lcm);
+                        st.px += st.dir * p.v * MS * dt;
+                        if (st.px > x1) { st.px = x1; st.dir = -1; }
+                        if (st.px < x0) { st.px = x0; st.dir = 1; }
+                        st.vAct = st.dir * p.v;
                     } else if (p.running) {
                         st.py += st.dir * p.v * MS * dt;
                         if (st.py > YBOT) { st.py = YBOT; st.dir = -1; }
@@ -345,31 +364,39 @@
             }, []);
 
             // ── Dra i ledaren ──
-            const svgY = (e) => {
+            const svgP = (e) => {
                 const svg = svgRef.current;
                 const pt = svg.createSVGPoint();
                 pt.x = e.clientX; pt.y = e.clientY;
-                return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+                return pt.matrixTransform(svg.getScreenCTM().inverse());
             };
             const onRodDown = (e) => {
                 e.preventDefault();
                 const st = stateRef.current;
                 st.dragging = true;
-                st.lastY = svgY(e);
+                const pt = svgP(e);
+                st.lastX = pt.x; st.lastY = pt.y;
                 st.lastMove = performance.now();
             };
             useEffect(() => {
                 const move = (e) => {
                     const st = stateRef.current;
                     if (!st.dragging) return;
-                    const y = svgY(e);
+                    const { x, y } = svgP(e);
                     const now = performance.now();
                     const dt = Math.max((now - st.lastMove) / 1000, 1e-3);
-                    const newPy = Math.max(YTOP, Math.min(YBOT, st.py + (y - st.lastY)));
-                    const vInst = (newPy - st.py) / dt / MS;      // cm/s
+                    let steg;
+                    if (pRef.current.langs) {
+                        const [x0, x1] = xGranser(pRef.current.lcm);
+                        const ny = Math.max(x0, Math.min(x1, st.px + (x - st.lastX)));
+                        steg = ny - st.px; st.px = ny;
+                    } else {
+                        const ny = Math.max(YTOP, Math.min(YBOT, st.py + (y - st.lastY)));
+                        steg = ny - st.py; st.py = ny;
+                    }
+                    const vInst = steg / dt / MS;      // cm/s
                     st.vAct = 0.6 * st.vAct + 0.4 * Math.max(-260, Math.min(260, vInst));
-                    st.py = newPy;
-                    st.lastY = y;
+                    st.lastX = x; st.lastY = y;
                     st.lastMove = now;
                 };
                 const up = () => {
@@ -377,7 +404,7 @@
                     if (!st.dragging) return;
                     st.dragging = false;
                     st.vAct = 0;
-                    st.dir = st.py > (YTOP + YBOT) / 2 ? -1 : 1;
+                    st.dir = (pRef.current.langs ? st.px > XMITT : st.py > (YTOP + YBOT) / 2) ? -1 : 1;
                 };
                 window.addEventListener('pointermove', move);
                 window.addEventListener('pointerup', up);
@@ -393,7 +420,6 @@
                     const fs = document.fullscreenElement === sceneWrapRef.current ||
                         document.webkitFullscreenElement === sceneWrapRef.current;
                     setIsFullscreen(fs);
-                    if (fs) setControlsOpen(false);   // starta hopfälld i fullskärm
                 };
                 document.addEventListener('fullscreenchange', handler);
                 document.addEventListener('webkitfullscreenchange', handler);
@@ -412,13 +438,20 @@
 
             const tShow = (key) => setShow(sh => ({ ...sh, [key]: !sh[key] }));
             // Exempel 1 i teorigenomgången: 20 cm, 80 cm/s, 0,85 mT ⟹ e ≈ 0,14 mV
-            const setExample1 = () => { setLcm(20); setV(80); setBmt(0.85); setBIn(true); setRunning(true); };
+            const setExample1 = () => { valjRorelse(false); setLcm(20); setV(80); setBmt(0.85); setBIn(true); setRunning(true); };
+            const setExample1b = () => { setExample1(); valjRorelse(true); };
 
             // ── Härledda storheter (exakt enligt genomgången) ──
             const st = stateRef.current;
             const vAct = st.vAct;                       // cm/s (med tecken)
-            const e = (lcm / 100) * (Math.abs(vAct) / 100) * (Bmt / 1000);   // V
             const moving = Math.abs(vAct) > 2;
+            // Längs ledaren pekar kraften mot långsidan: ingen spänning mellan C och D
+            const e = langs ? 0 : (lcm / 100) * (Math.abs(vAct) / 100) * (Bmt / 1000);   // V
+            const eText = moving && !langs ? fmtE(e) : '0 V';
+            const RX = langs ? st.px : RX_TVARS;
+            // På en smal skärm krymper scenen: rita etiketterna större, så att de går att läsa
+            const smal = window.innerWidth < 600;
+            const FS = smal ? 29 : 19, FSI = smal ? 20 : 13;
             // B in i planet + ledaren rör sig nedåt ⟹ elektronerna trycks åt vänster
             const negLeft = (vAct > 0 ? 1 : -1) * (bIn ? 1 : -1) > 0;
 
@@ -426,8 +459,8 @@
             const fieldSymbols = useMemo(() => {
                 const els = [];
                 const SP = 58;
-                for (let gx = 44; gx <= VBW - 20; gx += SP) {
-                    for (let gy = 44; gy <= VBH - 20; gy += SP) {
+                for (let gx = 44 - 5 * SP; gx <= VBW + 5 * SP; gx += SP) {
+                    for (let gy = 44 - 5 * SP; gy <= VBH + 5 * SP; gy += SP) {
                         if (bIn) {
                             els.push(<line key={`a${gx}-${gy}`} x1={gx - 5.5} y1={gy - 5.5} x2={gx + 5.5} y2={gy + 5.5}
                                            stroke={COL.falt} strokeWidth="1.8" strokeLinecap="round" />);
@@ -450,7 +483,7 @@
                 const py = st.py;
 
                 els.push(<g key="falt" opacity="0.55">{fieldSymbols}</g>);
-                els.push(<text key="blbl" x={76} y={34} textAnchor="start" fontSize="15" fill={COL.falt}>
+                els.push(<text key="blbl" x={smal ? 112 : 76} y={smal ? 34 : 22} textAnchor="start" fontSize={smal ? 28 : 18} fill={COL.falt}>
                     <tspan fontStyle="italic">B</tspan> = {fmt(Bmt, 2)} mT {bIn ? '(in i planet)' : '(ut ur planet)'}
                 </text>);
 
@@ -461,15 +494,15 @@
                         <rect x={RX - hw - 8} y={py - 22} width={2 * hw + 16} height={44} fill="transparent" />
                         <rect x={RX - hw} y={py - 9} width={2 * hw} height={18} rx="5"
                               fill={COL.stav} stroke={COL.stavK} strokeWidth="1.6" />
-                        <text x={RX - hw - 13} y={py + 5} textAnchor="end" fontSize="15" fill={COL.ink}
+                        <text x={RX - hw - 13} y={py + 5} textAnchor="end" fontSize={FS} fill={COL.ink}
                               style={{ pointerEvents: 'none' }}>C</text>
-                        <text x={RX + hw + 13} y={py + 5} textAnchor="start" fontSize="15" fill={COL.ink}
+                        <text x={RX + hw + 13} y={py + 5} textAnchor="start" fontSize={FS} fill={COL.ink}
                               style={{ pointerEvents: 'none' }}>D</text>
                     </g>
                 );
 
                 // laddningarna vid ändarna (bara när ledaren rör sig)
-                if (show.laddningar && moving) {
+                if (show.laddningar && moving && !langs) {
                     const nx = negLeft ? -1 : 1;
                     const chEls = [];
                     [14, 32].forEach((off, k) => {
@@ -487,29 +520,50 @@
                     const kEls = [];
                     kEls.push(<circle key="el" cx={ex} cy={py} r="8" fill="#f7f2e8" stroke={COL.fm} strokeWidth="1.7" />);
                     kEls.push(<line key="els" x1={ex - 4} y1={py} x2={ex + 4} y2={py} stroke={COL.fm} strokeWidth="1.7" />);
-                    if (moving) {
+                    if (moving && langs) {
+                        // Rörelse längs ledaren: kraften pekar tvärs över den
+                        const fd = (vAct > 0 ? 1 : -1) * (bIn ? 1 : -1);
+                        const Lm = 16 + 0.24 * Math.abs(vAct) * Bmt;
+                        const m0 = py + fd * 8, m1 = m0 + fd * (Lm - 9);
+                        kEls.push(<line key="fml" x1={ex} y1={m0} x2={ex} y2={m1} stroke={COL.fm} strokeWidth="2.6" strokeLinecap="butt" />);
+                        kEls.push(<polygon key="fmh" points={`${ex},${m1 + fd * 9} ${ex - 5},${m1} ${ex + 5},${m1}`} fill={COL.fm} />);
+                        kEls.push(<text key="fmt" x={ex + 13} y={m1 + fd * 9 + (fd > 0 ? 2 : 12)} textAnchor="start" fontSize={FS} fill={COL.fm}>
+                            <tspan fontStyle="italic">F</tspan><tspan fontSize={FSI} dy="4">m</tspan>
+                        </text>);
+                    } else if (moving) {
                         const fd = negLeft ? -1 : 1;                       // Fm mot den negativa änden
                         const Lm = 16 + 0.24 * Math.abs(vAct) * Bmt;
                         // magnetisk kraft Fm
                         const m0 = ex + fd * 8, m1 = m0 + fd * (Lm - 9);
                         kEls.push(<line key="fml" x1={m0} y1={py} x2={m1} y2={py} stroke={COL.fm} strokeWidth="2.2" strokeLinecap="butt" />);
                         kEls.push(<polygon key="fmh" points={`${m1 + fd * 9},${py} ${m1},${py - 4.5} ${m1},${py + 4.5}`} fill={COL.fm} />);
-                        kEls.push(<text key="fmt" x={(m0 + m1 + fd * 9) / 2} y={py - 14} textAnchor="middle" fontSize="14" fill={COL.fm}>
-                            <tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">m</tspan>
+                        kEls.push(<text key="fmt" x={(m0 + m1 + fd * 9) / 2} y={py - 18} textAnchor="middle" fontSize={FS} fill={COL.fm}>
+                            <tspan fontStyle="italic">F</tspan><tspan fontSize={FSI} dy="4">m</tspan>
                         </text>);
                         // elektrisk kraft Fe (lika stor, motriktad — kraftjämvikt)
                         const e0 = ex - fd * 8, e1 = e0 - fd * (Lm - 9);
                         kEls.push(<line key="fel" x1={e0} y1={py} x2={e1} y2={py} stroke={COL.fe} strokeWidth="2.2" strokeLinecap="butt" />);
                         kEls.push(<polygon key="feh" points={`${e1 - fd * 9},${py} ${e1},${py - 4.5} ${e1},${py + 4.5}`} fill={COL.fe} />);
-                        kEls.push(<text key="fet" x={(e0 + e1 - fd * 9) / 2} y={py - 14} textAnchor="middle" fontSize="14" fill={COL.fe}>
-                            <tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">e</tspan>
+                        kEls.push(<text key="fet" x={(e0 + e1 - fd * 9) / 2} y={py - 18} textAnchor="middle" fontSize={FS} fill={COL.fe}>
+                            <tspan fontStyle="italic">F</tspan><tspan fontSize={FSI} dy="4">e</tspan>
                         </text>);
                     }
                     els.push(<g key="krafter" style={{ pointerEvents: 'none' }}>{kEls}</g>);
                 }
 
                 // hastighetspilen v (från ledarens kant i rörelseriktningen)
-                if (moving) {
+                if (moving && langs) {
+                    const vd = vAct > 0 ? 1 : -1;
+                    const Lv = 12 + 0.32 * Math.abs(vAct);
+                    const v0 = RX + vd * (hw + (smal ? 46 : 34)), v1 = v0 + vd * (Lv - 9);
+                    els.push(
+                        <g key="vpil" style={{ pointerEvents: 'none' }}>
+                            <line x1={v0} y1={py} x2={v1} y2={py} stroke={COL.ink} strokeWidth="2.4" strokeLinecap="butt" />
+                            <polygon points={`${v1 + vd * 9},${py} ${v1},${py - 5} ${v1},${py + 5}`} fill={COL.ink} />
+                            <text x={(v0 + v1 + vd * 9) / 2} y={py - 12} textAnchor="middle" fontSize={FS} fill={COL.ink} fontStyle="italic">v</text>
+                        </g>
+                    );
+                } else if (moving) {
                     const vd = vAct > 0 ? 1 : -1;
                     const vx = RX - hw * 0.42;
                     const Lv = 12 + 0.32 * Math.abs(vAct);
@@ -518,7 +572,7 @@
                         <g key="vpil" style={{ pointerEvents: 'none' }}>
                             <line x1={vx} y1={v0} x2={vx} y2={v1} stroke={COL.ink} strokeWidth="2.4" strokeLinecap="butt" />
                             <polygon points={`${vx},${v1 + vd * 9} ${vx - 5},${v1} ${vx + 5},${v1}`} fill={COL.ink} />
-                            <text x={vx + 14} y={v1 + vd * 9 + (vd > 0 ? 2 : 8)} textAnchor="start" fontSize="15" fill={COL.ink}>
+                            <text x={vx + 14} y={v1 + vd * 9 + (vd > 0 ? 2 : 8)} textAnchor="start" fontSize={FS} fill={COL.ink}>
                                 <tspan fontStyle="italic">v</tspan>
                             </text>
                         </g>
@@ -527,23 +581,49 @@
 
                 return (
                     <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
-                         fontFamily="Poppins, sans-serif">
+                         fontFamily="Poppins, sans-serif" style={{ overflow: 'visible' }}>
                         <defs>
-                            <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="paperG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={VBH}>
                                 <stop offset="0" stopColor="#f7f2e8" />
                                 <stop offset="1" stopColor="#ece3d2" />
                             </linearGradient>
                         </defs>
-                        <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
+                        {/* papperet och fältet fortsätter utanför viewBoxen, så att ramen alltid fylls */}
+                        <rect x={-2 * VBW} y={-2 * VBH} width={5 * VBW} height={5 * VBH} fill="url(#paperG)" />
                         {els}
                     </svg>
                 );
             };
 
             // ── Kryssrutor och lägesval (uppe till höger på scenen) ──
-            const sceneToggles = () => (
+            const sceneToggles = () => {
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                            aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" />
+                            <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" />
+                            <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
                 <div className="scene-toggles">
-                    <div className="st-title">Magnetfältet <em style={{ textTransform: 'none' }}>B</em></div>
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+                            <path d="M6 12h12" />
+                        </svg>
+                    </button>
+                    <div className="st-title">Ledaren rör sig</div>
+                    <label><input type="radio" name="rorelse" checked={!langs} onChange={() => valjRorelse(false)} />
+                        <span>Vinkelrätt mot sig själv</span></label>
+                    <label><input type="radio" name="rorelse" checked={langs} onChange={() => valjRorelse(true)} />
+                        <span>I sin egen längdriktning</span></label>
+                    <div className="st-title st-group">Magnetfältet <em style={{ textTransform: 'none' }}>B</em></div>
                     <label><input type="radio" name="falt" checked={bIn} onChange={() => setBIn(true)} />
                         <span>In i planet (kryss)</span></label>
                     <label><input type="radio" name="falt" checked={!bIn} onChange={() => setBIn(false)} />
@@ -555,15 +635,30 @@
                     <label><input type="checkbox" checked={show.laddningar} onChange={() => tShow('laddningar')} />
                         <span className="st-swatch" style={{ background: COL.falt }}></span>
                         <span>Laddningarna vid ändarna</span></label>
-                    {/* Styrknappen visas här BARA i fullskärm — i normalläget finns
-                        den i sidopanelen (aldrig dubblerad). */}
+                    {/* Glidarna och styrknappen visas här BARA i fullskärm. I normalläget
+                        finns de i sidopanelen (aldrig dubblerade). */}
                     {isFullscreen && (
-                        <div className="st-actions">
-                            <button className="btn-toggle" onClick={() => setRunning(r => !r)}>{running ? 'Pausa' : 'Starta'}</button>
-                        </div>
+                        <React.Fragment>
+                            <div className="st-title st-group">Reglage</div>
+                            <div className="st-sliders">
+                                <StSlider label="Hastighet (<em>v</em>)" value={v}
+                                          min={VMINS} max={VMAXS} step={5} onChange={setV}
+                                          valueText={`${fmt(v, 0)} cm/s`} />
+                                <StSlider label="Flödestäthet (<em>B</em>)" value={Bmt}
+                                          min={BMIN} max={BMAX} step={0.05} onChange={setBmt}
+                                          valueText={`${fmt(Bmt, 2)} mT`} />
+                                <StSlider label="Ledarens längd (<em>l</em>)" value={lcm}
+                                          min={LMIN} max={LMAX} step={1} onChange={setLcm}
+                                          valueText={`${fmt(lcm, 0)} cm`} />
+                            </div>
+                            <div className="st-actions">
+                                <button className="btn-toggle" onClick={() => setRunning(r => !r)}>{running ? 'Pausa' : 'Starta'}</button>
+                            </div>
+                        </React.Fragment>
                     )}
                 </div>
-            );
+                );
+            };
 
             const Readout = ({ label, value, unit, color }) => (
                 <div className="p-2 rounded-lg" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)' }}>
@@ -582,12 +677,12 @@
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Induktion och inducerad spänning</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            När en ledare rör sig i ett magnetfält påverkas ledningselektronerna av en magnetisk
-                            kraft som knuffar dem mot ena änden — det uppstår en <strong>inducerad
-                            spänning</strong> (<strong>ems</strong>), <em>e</em>, mellan ledarens ändar. Dra i
-                            ledaren själv eller låt den röra sig automatiskt, och se att spänningen bara finns
-                            <strong> medan ledaren rör sig</strong>. Vid vändningarna byter polariteten håll!
-                        </p>
+                            När en ledare rör sig i ett magnetfält påverkas ledningselektronerna av en magnetisk kraft
+                    som trycker dem mot ena änden. Då uppstår en <strong>inducerad spänning</strong> (<strong>ems</strong>), <em>e</em>,
+                    mellan ledarens ändar. Dra i ledaren själv eller låt den röra sig automatiskt, och se att
+                    spänningen bara finns <strong>medan ledaren rör sig</strong>. Prova också att låta ledaren röra sig
+                    i sin egen längdriktning. Vad händer med spänningen då?
+                </p>
 
                         <FormulaCard />
 
@@ -599,40 +694,13 @@
 
                                     <div className="scene-info">
                                         <span className="si-lbl">Inducerad spänning <em style={{ textTransform: 'none' }}>e</em></span>
-                                        <span className="si-val">{moving ? fmtE(e) : '0 V'}</span>
+                                        <span className="si-val">{eText}</span>
                                         <span className="si-lbl" style={{ marginTop: 4 }}>Hastighet <em style={{ textTransform: 'none' }}>v</em></span>
                                         <span className="si-val">{fmt(Math.abs(vAct), 0)} cm/s</span>
                                     </div>
 
-                                    <div className="scene-hint">Ta tag i ledaren och dra den upp och ner</div>
+                                    <div className="scene-hint">{langs ? 'Ta tag i ledaren och dra den åt sidorna' : 'Ta tag i ledaren och dra den upp och ned'}</div>
                                     {sceneToggles()}
-
-                                    {/* Fullskärm: glidarna i en hopfällbar panel i underkant */}
-                                    {isFullscreen && (
-                                        <React.Fragment>
-                                            <div className={`fs-controls ${controlsOpen ? '' : 'collapsed'}`}>
-                                                <FsSlider label="Hastighet (<em>v</em>)" value={v}
-                                                          min={VMINS} max={VMAXS} step={5} onChange={setV}
-                                                          valueText={`${fmt(v, 0)} cm/s`} />
-                                                <FsSlider label="Flödestäthet (<em>B</em>)" value={Bmt}
-                                                          min={BMIN} max={BMAX} step={0.05} onChange={setBmt}
-                                                          valueText={`${fmt(Bmt, 2)} mT`} />
-                                                <FsSlider label="Ledarens längd (<em>l</em>)" value={lcm}
-                                                          min={LMIN} max={LMAX} step={1} onChange={setLcm}
-                                                          valueText={`${fmt(lcm, 0)} cm`} />
-                                            </div>
-                                            <button className="fs-toggle-handle" onClick={() => setControlsOpen(o => !o)}
-                                                    title={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                                    aria-expanded={controlsOpen}>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                                                     style={{ transform: controlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                                                    <path d="M6 9l6 6 6-6"/>
-                                                </svg>
-                                                <span>{controlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                                            </button>
-                                        </React.Fragment>
-                                    )}
 
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                             title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
@@ -672,6 +740,13 @@
                                 {/* Live-beräkning */}
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2">Beräkning av inducerad spänning</div>
+                                    {langs ? (
+                                        <div style={{ color: 'var(--lab-ink)', fontSize: 15 }}>
+                                            Ledaren rör sig i sin egen längdriktning. Kraften på elektronerna
+                                            pekar mot ledarens långsida, så inga laddningar samlas vid C
+                                            och D: <span style={{ whiteSpace: 'nowrap' }}><em>e</em> = <strong style={{ color: 'var(--lab-accent)' }}>0 V</strong></span>
+                                        </div>
+                                    ) : (
                                     <div className="flex flex-wrap items-center gap-x-2 gap-y-2"
                                          style={{ color: 'var(--lab-ink)', fontSize: 15 }}>
                                         <span><em>e</em></span>
@@ -684,15 +759,20 @@
                                         <span>·</span>
                                         <span style={{ whiteSpace: 'nowrap' }}>{fmt(Bmt, 2)}·10<sup>−3</sup> T</span>
                                         <span>=</span>
-                                        <span className="font-bold" style={{ color: 'var(--lab-accent)', whiteSpace: 'nowrap' }}>{moving ? fmtE(e) : '0 V'}</span>
+                                        <span className="font-bold" style={{ color: 'var(--lab-accent)', whiteSpace: 'nowrap' }}>{eText}</span>
                                     </div>
+                                    )}
                                     <div className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>
-                                        Beräkningen använder ledarens hastighet just nu — pausa eller håll
-                                        ledaren stilla så blir spänningen 0.
+                                        Beräkningen använder ledarens hastighet just nu. Pausa eller håll
+                                        ledaren stilla, så blir spänningen 0.
                                     </div>
                                     <button className="btn-toggle w-full mt-3 text-sm" onClick={setExample1}
                                             title="l = 20 cm, v = 80 cm/s, B = 0,85 mT">
-                                        Exempel 1 ur teorin (20 cm, 80 cm/s, 0,85 mT)
+                                        Exempel 1a ur teorin (20 cm, 80 cm/s, 0,85 mT)
+                                    </button>
+                                    <button className="btn-toggle w-full mt-2 text-sm" onClick={setExample1b}
+                                            title="Samma värden, men ledaren rör sig i sin egen längdriktning">
+                                        Exempel 1b: ledaren rör sig i sin längdriktning
                                     </button>
                                 </div>
 
@@ -700,15 +780,16 @@
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2">Avläsning</div>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Inducerad spänning <em>e</em>" value={moving ? fmtE(e) : '0 V'} unit="" color="var(--lab-accent)" />
+                                        <Readout label="Inducerad spänning <em>e</em>" value={eText} unit="" color="var(--lab-accent)" />
                                         <Readout label="Hastighet just nu" value={fmt(Math.abs(vAct), 0)} unit="cm/s" />
                                         <Readout label="Flödestäthet <em>B</em>" value={fmt(Bmt, 2)} unit="mT" />
                                         <Readout label="Ledarens längd <em>l</em>" value={fmt(lcm, 0)} unit="cm" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Testa: dra ledaren nedåt och titta på laddningarna — dra den sedan uppåt.
+                                        Testa: dra ledaren nedåt och titta på laddningarna. Dra den sedan uppåt.
                                         Plus- och minusändarna byter plats, precis som galvanometerns utslag byter
-                                        håll i demonstrationen.
+                                        håll i demonstrationen. Byt sedan till rörelse i ledarens längdriktning och
+                                        se varför spänningen försvinner.
                                     </div>
                                 </div>
                             </div>
@@ -719,9 +800,9 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Rörelse krävs</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    En ström induceras <strong>endast då magnet och ledare rör sig i förhållande
-                                    till varandra</strong>. Står ledaren stilla i fältet händer ingenting — prova
-                                    att pausa eller hålla ledaren stilla i simuleringen och se att spänningen blir 0.
+                                    I ett oföränderligt magnetfält induceras en spänning <strong>bara när ledaren rör
+                                    sig genom fältet</strong>. Står ledaren stilla händer ingenting. Prova att pausa
+                                    eller hålla ledaren stilla i simuleringen och se att spänningen blir 0.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
@@ -768,7 +849,7 @@
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                 <li><strong>"Det räcker att ledaren är i ett starkt magnetfält."</strong> Nej — utan relativ rörelse induceras ingen spänning alls. En magnet som ligger stilla i en spole ger inget utslag på galvanometern.</li>
-                                <li><strong>"Det spelar ingen roll åt vilket håll ledaren rör sig."</strong> Riktningen avgör polariteten: byter rörelsen håll byter plus- och minusändarna plats. Rör sig ledaren längs sin egen riktning induceras ingen spänning alls (elektronerna trycks då inte tvärs över ledaren).</li>
+                                <li><strong>"Det spelar ingen roll åt vilket håll ledaren rör sig."</strong> Riktningen avgör polariteten: byter rörelsen håll byter plus- och minusändarna plats. Rör sig ledaren längs sin egen riktning induceras ingen spänning mellan ändarna. Kraften på elektronerna pekar då tvärs över ledaren, mot långsidan, och inte mot någon av ändarna.</li>
                                 <li><strong>"Den inducerade spänningen växer så länge ledaren rör sig."</strong> Nej — kraftjämvikten ställer in sig nästan omedelbart, och vid konstant fart är spänningen konstant: <em>e</em> = <em>l</em> · <em>v</em> · <em>B</em>.</li>
                             </ul>
                         </details>

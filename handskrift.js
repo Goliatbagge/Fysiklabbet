@@ -33690,11 +33690,12 @@
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
+      T.str('a)', padL, 62, null, 0.62);
       T.kryssfalt(120, 82, 404, 244, 6, 4);
       T.pause(150);
       T.line([200, ay], [330, ay]);
-      T.str('C', 182, ay + 6, null, 0.62);
-      T.str('D', 338, ay + 6, null, 0.62);
+      T.str('C', 174, ay + 9, null, 0.62);
+      T.str('D', 338, ay + 9, null, 0.62);
       T.pause(150);
       T.arrow([265, ay - 10], [265, ay - 58], BLUE);
     });
@@ -33703,10 +33704,10 @@
       [['Skriver in ledarens längd,']],
       [['farten och flödestätheten.']]
     ], 296));
-    T.lbl('v=80 cm/s', 276, ay - 44, BLUE);
+    T.lbl('v=80 cm/s', 276, ay - 32, BLUE);
     T.pause(150);
-    T.dblArrow([200, ay + 30], [330, ay + 30], BLUE);
-    T.lbl('l=20 cm', 208, ay + 58, BLUE);
+    T.dblArrow([200, ay + 35], [330, ay + 35], BLUE);
+    T.lbl('l=20 cm', 226, ay + 57, BLUE);
     T.pause(150);
     T.lbl('B=0,85 mT', 120, 62, BLUE);
     T.stepEnd();
@@ -33714,10 +33715,10 @@
     var y = 396;
     T.tanke(T.bubble(120, T.bubbleTop(296 + 66), bw, [
       [['Fältet, ledaren och rörelsen']],
-      [['är vinkelräta mot varandra —']],
-      [['då induceras en ems.']]
+      [['är vinkelräta mot varandra,']],
+      [['så en ems induceras.']]
     ]));
-    T.str('a) Inducerad ems i rak ledare', padL, y, null, 0.62);
+    T.str('Alla tre vinkelräta: inducerad ems', padL, y, null, 0.62);
     T.pause(300);
     y += 2.35 * F;
     T.str('e=l·v·B', padL, y);
@@ -33769,40 +33770,167 @@
     /* uppgiftens figur är given: den står färdig från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
+      T.str('b)', padL, fy - 78, null, 0.62);
       T.kryssfalt(120, fy - 78, 404, fy + 78, 6, 4);
       T.pause(150);
       T.line([200, fy], [330, fy]);
-      T.str('C', 182, fy + 6, null, 0.62);
-      T.str('D', 338, fy + 6, null, 0.62);
+      T.str('C', 174, fy + 9, null, 0.62);
+      T.str('D', 338, fy + 9, null, 0.62);
       T.pause(150);
-      T.arrow([340, fy - 26], [396, fy - 26], BLUE);
-      T.lbl('v', 400, fy - 32, BLUE);
+      T.arrow([360, fy], [416, fy], BLUE);
+      T.lbl('v', 422, fy + 5, BLUE);
     });
 
     y = fy + 126;
-    T.tanke(T.bubble(120, fy + 100, bw, [
-      [['Ledarens riktning och rörelsens']],
-      [['riktning är nu DENSAMMA.']],
-      [['Elektronerna knuffas längs']],
-      [['ledaren, inte tvärs över den.']]
+    T.tanke(T.bubble(120, fy + 100 + 3.2 * F, bw, [
+      [['Kraften är alltid vinkelrät mot']],
+      [['rörelsen. Nu pekar den mot']],
+      [['ledarens långsida, inte mot']],
+      [['någon av ändarna.']]
     ]));
-    T.str('b) Ingen ems induceras', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.1 * F;
-    T.str('rörelsen är parallell med ledaren', padL, y, null, 0.62);
+    /* elektronen och kraften på den: tvärs över ledaren */
+    T.circle(262, fy, 8, BLUE);
+    T.line([258, fy], [266, fy], BLUE);
+    T.arrow([262, fy + 9], [262, fy + 54], BLUE);
+    T.lbl('F_m', 294, fy + 47, BLUE, 0.75);
+    T.pause(200);
+    T.str('Ledaren rör sig i sin egen längdriktning', padL, y, null, 0.62);
+    y += 1.4 * F;
+    T.str('Kraften på elektronerna pekar tvärs över den', padL, y, null, 0.62);
     T.stepEnd();
-    y += 1.35 * F;
-    T.str('ingen laddningsseparation mellan C och D', padL, y, null, 0.62);
+    y += 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y + 0.4 * F), bw, [
+      [['Utan laddade ändar finns ingen']],
+      [['spänning mellan C och D.']]
+    ]));
+    T.str('Inga elektroner samlas vid C eller D', padL, y, null, 0.62);
     T.stepEnd();
 
     y += adv + 1.2 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Alla tre riktningarna måste']],
-      [['vara vinkelräta för att en ems']],
-      [['ska uppstå. Här är två av dem']],
-      [['parallella — då blir det noll.']]
-    ]));
     T.underline(T.str('Svar: 0 V', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: bilantennen i jordens magnetfält (fy2-3.7 Ex 2)
+   * a) Elektronerna följer med åt höger = ström åt vänster, B in i
+   *    papperet ger F_m nedåt: Q negativ, P positiv.
+   * b) v = e/(l·B) = 0,40·10⁻³/(0,90·16·10⁻⁶) = 27,77… ≈ 28 m/s,
+   *    vilket är 100 km/h. Siffrorna är identiska med textlösningen. */
+  function layoutAntennems(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292, x0 = 214, yP = 92, yQ = 262;
+
+    T.str('a)', padL, 62, null, 0.62);
+    /* antennen ur uppgiftens figur, förstorad */
+    T.tanke(T.figurBubble(290, [
+      [['Ritar antennen förstorad. Den']],
+      [['rör sig åt höger, och fältet']],
+      [['pekar in i papperet.']]
+    ], 306));
+    T.kryssfalt(120, 82, 404, 274, 6, 4);
+    T.line([x0 - 5, yP], [x0 - 5, yQ]);
+    T.line([x0 + 5, yP], [x0 + 5, yQ]);
+    T.line([x0 - 5, yP], [x0 + 5, yP]);
+    T.line([x0 - 5, yQ], [x0 + 5, yQ]);
+    T.str('P', x0 - 6, yP - 10, null, 0.62);
+    T.str('Q', x0 - 7, yQ + 26, null, 0.62);
+    T.lbl('B', 102, 112, BLUE);
+    T.arrow([x0 + 8, 130], [x0 + 78, 130], BLUE);
+    T.lbl('v', x0 + 86, 136, BLUE);
+    T.stepEnd();
+
+    var y = 356;
+    T.tanke(T.bubble(140, T.bubbleTop(y + 3.1 * F), bw, [
+      [['Elektronerna följer med åt']],
+      [['höger. Det motsvarar en ström']],
+      [['åt vänster. Dit pekar tummen.']]
+    ]));
+    T.str('Högerhandsregeln för elektronerna', padL, y, null, 0.62);
+    T.pause(250);
+    y += 1.5 * F;
+    T.str('tumme (strömmen): åt vänster', padL, y, null, 0.62);
+    y += 1.2 * F;
+    T.str('pekfinger (B): in i papperet', padL, y, null, 0.62);
+    y += 1.2 * F;
+    T.str('långfinger (kraften): nedåt', padL, y, null, 0.62);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.4 * F), bw, [
+      [['Elektronerna trycks nedåt och']],
+      [['samlas vid Q. Vid P fattas det']],
+      [['då elektroner.']]
+    ]));
+    T.circle(x0, 176, 8, BLUE);
+    T.line([x0 - 4, 176], [x0 + 4, 176], BLUE);
+    T.arrow([x0, 185], [x0, 228], BLUE);
+    T.lbl('F_m', x0 + 14, 232, BLUE, 0.75);
+    T.pause(200);
+    T.line([x0 - 4, 250], [x0 + 4, 250], BLUE);
+    T.line([x0 - 4, 104], [x0 + 4, 104], BLUE);
+    T.line([x0, 100], [x0, 108], BLUE);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.underline(T.str('Svar: Den övre änden, P', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) hastigheten ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y + 1.4 * F), bw, [
+      [['Antennen, rörelsen och fältet']],
+      [['är vinkelräta mot varandra, så']],
+      [['induktionslagen gäller.']]
+    ]));
+    T.str('b) Induktionslagen, löser ut hastigheten', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.5 * F;
+    var xx = T.str('e=l·v·B', padL, y);
+    T.stepEnd();
+    T.fracH('e', 'l·B', T.str('⟺v=', xx + 0.12 * F, y), y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Millivolt blir volt och']],
+      [['mikrotesla blir tesla, så att']],
+      [['allt står i SI-enheter.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'e=0,40 mV=0,40·10^−^3 V', 'l=0,90 m', 'B=16 µT=16·10^−^6 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.fracH('0,40·10^−^3', '0,90·16·10^−^6', T.str('v=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.3 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['Givna värden har två']],
+      [['värdesiffror, så svaret får']],
+      [['också två.']]
+    ]));
+    T.str('=27,77... m/s≈28 m/s', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.0 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y), bw, [
+      [['Är det rimligt? Jag räknar om']],
+      [['till km/h. Det är en vanlig']],
+      [['fart på en landsväg. Rimligt!']]
+    ]));
+    T.str('27,77...·3,6=100 km/h', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.1 * F;
+    T.underline(T.str('Svar: 28 m/s (100 km/h)', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -70099,7 +70227,7 @@
                    tvaledare: layoutTvaledare,
                    kompassnal: layoutKompassnal,
                    inklinationstockholm: layoutInklinationstockholm,
-                   induceradems: layoutInduceradems,
+                   induceradems: layoutInduceradems, antennems: layoutAntennems,
                    induceradstrom: layoutInduceradstrom,
                    lenzslinga: layoutLenzslinga,
                    flodesandring: layoutFlodesandring,

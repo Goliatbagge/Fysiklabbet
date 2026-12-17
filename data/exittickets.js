@@ -7771,7 +7771,7 @@ window.EXITTICKETS = {
     question: 'En ledare rör sig i sin egen längdriktning (parallellt med sig själv) genom ett magnetfält, i stället för vinkelrätt mot sig själv. Hur stor blir den inducerade spänningen?',
     choices: [
       'Lika stor som om ledaren rört sig vinkelrätt mot sig själv',
-      '0 V, eftersom elektronerna då rör sig längs ledaren och inte tvärs över den',
+      '0 V, eftersom kraften på elektronerna då pekar tvärs över ledaren och inte längs den',
       'Alltid maximal, oavsett rörelseriktning',
       'Beror bara på fältstyrkan, inte på rörelseriktningen',
     ],

@@ -105,21 +105,28 @@
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 13px;
-            display: flex; flex-direction: column; gap: 3px;
+            border-radius: 10px; padding: 11px 16px;
+            display: flex; flex-direction: column; gap: 6px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 262px;
+            max-width: 320px;
         }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
         .scene-toggles label {
-            display: flex; align-items: center; gap: 7px; cursor: pointer;
-            font-size: 13px; color: var(--lab-ink, #0f1620);
+            display: flex; align-items: center; gap: 9px; cursor: pointer;
+            font-size: 15.5px; color: var(--lab-ink, #0f1620);
         }
         .scene-toggles input[type="checkbox"] {
-            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+            width: 18px; height: 18px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        body.lab-sim .scene-toggles .st-title { font-size: 14px; }
+        @media (min-width: 601px) {
+            .scene-wrap:fullscreen .scene-toggles { padding: 14px 20px; gap: 9px; max-width: 340px; }
+            .scene-wrap:fullscreen .scene-toggles label { font-size: 18px; gap: 11px; }
+            .scene-wrap:fullscreen .scene-toggles input[type="checkbox"] { width: 21px; height: 21px; }
+            body.lab-sim .scene-wrap:fullscreen .scene-toggles .st-title { font-size: 16px; }
         }
         .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {

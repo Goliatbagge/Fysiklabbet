@@ -477,12 +477,15 @@
         '.minisim-slider:focus-visible{outline:2px solid #7aa2e0;outline-offset:4px;}',
         /* Kryssrutor uppe till höger på scenen; på smal skärm under bilden. */
         '.ms-scenval{position:absolute;top:8px;right:8px;z-index:4;display:flex;flex-direction:column;',
-        '  align-items:flex-start;gap:1px;padding:4px 8px;background:rgba(253,250,243,0.72);',
+        '  align-items:flex-start;gap:5px;padding:9px 13px;background:rgba(253,250,243,0.82);',
         '  border:1px solid #d8cdb8;border-radius:8px;}',
-        '.ms-scenval .minisim-check{font-size:12px;line-height:1.35;padding:0;margin:0;gap:5px;}',
-        '.ms-scenval .minisim-check input{width:13px;height:13px;margin:0;}',
+        '.ms-scenval .minisim-check{font-size:15px;line-height:1.35;padding:0;margin:0;gap:8px;}',
+        '.ms-scenval .minisim-check input{width:17px;height:17px;margin:0;flex-shrink:0;}',
+        '@media (min-width:601px){.minisim-card:fullscreen .ms-scenval{top:14px;right:14px;gap:8px;padding:13px 18px;}',
+        '.minisim-card:fullscreen .ms-scenval .minisim-check{font-size:18px;gap:10px;}',
+        '.minisim-card:fullscreen .ms-scenval .minisim-check input{width:20px;height:20px;}}',
         '@media (max-width:600px){.ms-scenval{position:static;border:none;border-top:1px solid #ddd3c0;',
-        '  border-radius:0;gap:4px;padding:7px 11px;}.ms-scenval .minisim-check{font-size:13px;}}',
+        '  border-radius:0;}}',
         /* Fullskärmsknapp — samma utseende som .fs-btn på sims-sidorna
            (vit cirkel, ink-ikon, uppe till vänster på scenen). */
         '.minisim-fsbtn{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;',

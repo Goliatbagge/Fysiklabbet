@@ -606,7 +606,8 @@
                 });
                 ro.observe(wrap);
 
-                // ── Animationsloop: strömprickarna vandrar längs tråden ──
+                // ── Animationsloop: strömpilarna vandrar längs tråden ──
+                const UPP = new THREE.Vector3(0, 1, 0), TANG = new THREE.Vector3();
                 let raf, last = performance.now();
                 const loop = (now) => {
                     raf = requestAnimationFrame(loop);
@@ -619,6 +620,8 @@
                         T.dots.forEach((d) => {
                             d.u = (d.u + dir * speed * dt + 1) % 1;
                             T.wire.getPointAt(d.u, d.mesh.position);
+                            T.wire.getTangentAt(d.u, TANG).multiplyScalar(dir);
+                            d.mesh.quaternion.setFromUnitVectors(UPP, TANG);
                         });
                     }
                     // Mellanlinjernas kamerafadning: en mellanslinga sträcker
@@ -702,10 +705,19 @@
                 );
                 coil.add(tube);
 
-                // ── Strömriktningen: vandrande prickar längs tråden ──
-                // (inga fasta pilar på tråden — rörelsen visar riktningen)
-                const dotGeo = new THREE.SphereGeometry(0.07, 12, 12);
-                const dotMat = new THREE.MeshBasicMaterial({ color: COL.strom });
+                // ── Strömriktningen: vandrande pilspetsar längs tråden ──
+                // Pilens spets är smalare än tråden och skulle sjunka in i den.
+                // Djupet (inte läget) flyttas därför en aning mot kameran, så
+                // att pilen alltid ritas framför sin egen tråd men fortfarande
+                // skyms av varv som ligger närmare betraktaren.
+                const dotGeo = new THREE.ConeGeometry(0.125, 0.36, 20);
+                const dotMat = new THREE.MeshStandardMaterial({ color: COL.strom, roughness: 0.5 });
+                dotMat.onBeforeCompile = (sh) => {
+                    sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>',
+                        '#include <project_vertex>\n' +
+                        'vec4 narmare = projectionMatrix * (mvPosition + vec4(0.0, 0.0, 0.2, 0.0));\n' +
+                        'gl_Position.z = narmare.z / narmare.w * gl_Position.w;');
+                };
                 for (let k = 0; k < 14; k++) {
                     const mesh = new THREE.Mesh(dotGeo, dotMat);
                     const u = k / 14;
@@ -978,7 +990,7 @@
                             Sätter vi ihop flera strömslingor bildas en <strong>spole</strong>. Fälten från varven
                             samverkar, och inuti en lång rak spole — en <strong>solenoid</strong> — blir magnetfältet
                             <strong> homogent</strong>: lika stort överallt. Dra i scenen för att rotera spolen i tre
-                            dimensioner och studera hur tråden är lindad — de blå prickarna som vandrar längs
+                            dimensioner och studera hur tråden är lindad — de blå pilarna som vandrar längs
                             tråden visar åt vilket håll strömmen går runt spolen, och tillsammans med lindningen avgör det fältets
                             riktning (tumregeln). Ändra strömmen <em>I</em>, varvtalet <em>n</em> och spolens
                             längd <em>l</em>, och byt strömriktning för att vända fältet. Vi har byggt en elektromagnet!

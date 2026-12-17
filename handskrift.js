@@ -32711,7 +32711,7 @@
       [['Femtonewton är en försvinnande']],
       [['liten kraft, men elektronen är']],
       [['också försvinnande lätt.']],
-      [['Rimligt!']]
+      [[cfg.jul ? 'Rimligt! Rudolf märker inget.' : 'Rimligt!']]
     ]));
     T.underline(T.str('Svar: 31 fN åt vänster', padL, y), y);
     T.stepEnd();
@@ -32891,7 +32891,7 @@
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['En cirkel stor som en tallrik.']],
+      [[cfg.jul ? 'Stor som en liten julkrans.' : 'En cirkel stor som en tallrik.']],
       [['Rimligt för en snabb proton i']],
       [['ett ganska starkt fält.']]
     ]));
@@ -33044,7 +33044,11 @@
     T.stepEnd();
 
     y += adv + 1.4 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, cfg.jul ? [
+      [['Cirkelns diameter är 10 cm.']],
+      [['Den ryms i en stor julkula.']],
+      [['Rimligt!']]
+    ] : [
       [['En cirkel stor som en']],
       [['tändsticksask. Den syns tydligt']],
       [['i ett elektronrör. Rimligt!']]

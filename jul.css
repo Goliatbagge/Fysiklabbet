@@ -1,0 +1,182 @@
+/* jul.css: katalogens julläge (body.jul). Hämtas av katalog.html först när
+ * julen slås på; snön och släden ritas av jul.js. Knappremsans egna regler
+ * ligger i styles-laborans.css, eftersom den syns även när julen är av.
+ * Bilderna (luvan, rosetten, ljusslingan) är inbäddade SVG:er. */
+:root {
+    --jul-luva: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 58%22%3E%3Cpath d=%22M12 42 C12 18 28 4 44 8 C56 11 64 24 64 36 C58 28 54 26 50 26 C56 32 58 38 58 42 Z%22 fill=%22%23d3202f%22/%3E%3Cpath d=%22M50 26 C46 20 40 18 36 18 C46 22 52 32 53 42 H58 C58 38 56 32 50 26 Z%22 fill=%22%23a31222%22/%3E%3Crect x=%225%22 y=%2238%22 width=%2258%22 height=%2214%22 rx=%227%22 fill=%22%23fff%22 stroke=%22%23c9d3df%22 stroke-width=%221.4%22/%3E%3Cpath d=%22M12 47 q4 -4 8 0 M26 47 q4 -4 8 0 M40 47 q4 -4 8 0%22 fill=%22none%22 stroke=%22%23d5dde7%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2263%22 cy=%2236%22 r=%227%22 fill=%22%23fff%22 stroke=%22%23c9d3df%22 stroke-width=%221.4%22/%3E%3C/svg%3E");
+    --jul-rosett: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 60 40%22%3E%3Cpath d=%22M29 17 C22 24 17 30 13 39 L20 35 L25 39 C27 31 29 25 30 19 C31 25 33 31 35 39 L40 35 L47 39 C43 30 38 24 31 17 Z%22 fill=%22%23a31222%22/%3E%3Cpath d=%22M30 16 C15 0 3 2 3 14 C3 27 16 27 30 16 Z M30 16 C45 0 57 2 57 14 C57 27 44 27 30 16 Z%22 fill=%22%23d3202f%22/%3E%3Cpath d=%22M25 15 C18 9 12 9 10 13 M35 15 C42 9 48 9 50 13%22 fill=%22none%22 stroke=%22%238c0d1a%22 stroke-width=%221.8%22 stroke-linecap=%22round%22/%3E%3Crect x=%2224%22 y=%2210%22 width=%2212%22 height=%2212%22 rx=%224%22 fill=%22%23e8434f%22/%3E%3C/svg%3E");
+    --jul-slinga: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2238%22 viewBox=%220 0 240 38%22%3E%3Cpath d=%22M0 5 Q60 27 120 5 Q180 27 240 5%22 fill=%22none%22 stroke=%22%231f4d33%22 stroke-width=%222.6%22/%3E%3Crect x=%2212%22 y=%228.8%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M15 27.8 C7 21.8 10 14.8 15 13.8 C20 14.8 23 21.8 15 27.8 Z%22 fill=%22%23e8323f%22/%3E%3Cpath d=%22M13 17.8 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%2242%22 y=%2214.3%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M45 33.3 C37 27.3 40 20.3 45 19.3 C50 20.3 53 27.3 45 33.3 Z%22 fill=%22%23ffcf4a%22/%3E%3Cpath d=%22M43 23.3 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%2272%22 y=%2214.3%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M75 33.3 C67 27.3 70 20.3 75 19.3 C80 20.3 83 27.3 75 33.3 Z%22 fill=%22%233fae62%22/%3E%3Cpath d=%22M73 23.3 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%22102%22 y=%228.8%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M105 27.8 C97 21.8 100 14.8 105 13.8 C110 14.8 113 21.8 105 27.8 Z%22 fill=%22%234f97f0%22/%3E%3Cpath d=%22M103 17.8 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%22132%22 y=%228.8%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M135 27.8 C127 21.8 130 14.8 135 13.8 C140 14.8 143 21.8 135 27.8 Z%22 fill=%22%23e8323f%22/%3E%3Cpath d=%22M133 17.8 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%22162%22 y=%2214.3%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M165 33.3 C157 27.3 160 20.3 165 19.3 C170 20.3 173 27.3 165 33.3 Z%22 fill=%22%23ffcf4a%22/%3E%3Cpath d=%22M163 23.3 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%22192%22 y=%2214.3%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M195 33.3 C187 27.3 190 20.3 195 19.3 C200 20.3 203 27.3 195 33.3 Z%22 fill=%22%233fae62%22/%3E%3Cpath d=%22M193 23.3 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3Crect x=%22222%22 y=%228.8%22 width=%226%22 height=%226%22 rx=%221%22 fill=%22%231f4d33%22/%3E%3Cpath d=%22M225 27.8 C217 21.8 220 14.8 225 13.8 C230 14.8 233 21.8 225 27.8 Z%22 fill=%22%234f97f0%22/%3E%3Cpath d=%22M223 17.8 v4%22 stroke=%22%23fff%22 stroke-opacity=%22.75%22 stroke-width=%221.6%22 stroke-linecap=%22round%22/%3E%3C/svg%3E");
+    --jul-sken-a: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2238%22 viewBox=%220 0 240 38%22%3E%3CradialGradient id=%22g0%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23e8323f%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e8323f%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%2215%22 cy=%2220.8%22 r=%2213%22 fill=%22url(%23g0)%22/%3E%3CradialGradient id=%22g2%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%233fae62%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%233fae62%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%2275%22 cy=%2226.3%22 r=%2213%22 fill=%22url(%23g2)%22/%3E%3CradialGradient id=%22g4%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23e8323f%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23e8323f%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%22135%22 cy=%2220.8%22 r=%2213%22 fill=%22url(%23g4)%22/%3E%3CradialGradient id=%22g6%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%233fae62%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%233fae62%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%22195%22 cy=%2226.3%22 r=%2213%22 fill=%22url(%23g6)%22/%3E%3C/svg%3E");
+    --jul-sken-b: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%2238%22 viewBox=%220 0 240 38%22%3E%3CradialGradient id=%22g1%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23ffcf4a%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffcf4a%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%2245%22 cy=%2226.3%22 r=%2213%22 fill=%22url(%23g1)%22/%3E%3CradialGradient id=%22g3%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%234f97f0%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%234f97f0%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%22105%22 cy=%2220.8%22 r=%2213%22 fill=%22url(%23g3)%22/%3E%3CradialGradient id=%22g5%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23ffcf4a%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ffcf4a%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%22165%22 cy=%2226.3%22 r=%2213%22 fill=%22url(%23g5)%22/%3E%3CradialGradient id=%22g7%22%3E%3Cstop offset=%220%22 stop-color=%22%23fff%22 stop-opacity=%22.95%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%234f97f0%22 stop-opacity=%22.75%22/%3E%3Cstop offset=%221%22 stop-color=%22%234f97f0%22 stop-opacity=%220%22/%3E%3C/radialGradient%3E%3Ccircle cx=%22225%22 cy=%2220.8%22 r=%2213%22 fill=%22url(%23g7)%22/%3E%3C/svg%3E");
+}
+
+body.jul {
+    --lab-bg: #fffaf2;
+    --lab-bg-raised: #f6e6dc;
+    --lab-accent: #b8172a;
+    --lab-accent-dark: #8d0f1f;
+    --lab-accent-soft: rgba(184, 23, 42, 0.12);
+    --lab-accent-2: #1c6b3e;
+    --jul-rod: radial-gradient(ellipse at 50% 0%, #c2202f 0%, #9c1322 48%, #6d0a17 100%);
+    --jul-randig: repeating-linear-gradient(-45deg, #cf2233 0 9px, #fff 9px 18px);
+    background: #8d1020 var(--jul-rod) fixed;
+}
+
+/* ── Lagret med snö och släde ─────────────────────────────────────────── */
+.jul-lager {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2147482000;
+}
+.jul-lager canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jul-slade { display: none; position: absolute; left: 0; top: 0; will-change: transform; filter: drop-shadow(0 5px 5px rgba(40, 0, 8, 0.35)); }
+.jul-slade svg { display: block; width: 100%; height: auto; overflow: visible; }
+.jul-ren { animation: jul-hopp 0.52s ease-in-out infinite alternate; }
+.jul-ben-a { animation: jul-ben-a 0.52s ease-in-out infinite alternate; }
+.jul-ben-b { animation: jul-ben-b 0.52s ease-in-out infinite alternate; }
+@keyframes jul-hopp { from { transform: translateY(2.5px); } to { transform: translateY(-3.5px); } }
+@keyframes jul-ben-a { from { transform: rotate(34deg); } to { transform: rotate(-38deg); } }
+@keyframes jul-ben-b { from { transform: rotate(-32deg); } to { transform: rotate(36deg); } }
+
+/* ── Ljusslingan ──────────────────────────────────────────────────────── */
+.jul-slinga {
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 38px;
+    background: var(--jul-slinga) 0 0 / 240px 38px repeat-x;
+    pointer-events: none;
+}
+.jul-slinga::before,
+.jul-slinga::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--jul-sken-a) 0 0 / 240px 38px repeat-x;
+    animation: jul-blink 2.4s ease-in-out infinite alternate;
+}
+.jul-slinga::after { background-image: var(--jul-sken-b); animation-delay: -2.4s; }
+@keyframes jul-blink { from { opacity: 0.1; } to { opacity: 0.95; } }
+/* I presentationsläget är slingan låg, så att den inte skymmer översta raden. */
+.jul-slinga-pres { display: none; height: 24px; background-size: 152px 24px; }
+.jul-slinga-pres::before,
+.jul-slinga-pres::after { background-size: 152px 24px; }
+.jul-lager.i-pres:not(.i-ark) .jul-slinga-pres { display: block; }
+
+/* Luvorna får sticka ut ur rutorna, men sidan får aldrig skrolla i sidled. */
+body.jul .lab-page { overflow-x: clip; }
+
+/* ── Sidan runt arket ─────────────────────────────────────────────────── */
+body.jul .lab-header { background: var(--lab-bg); }
+body.jul .lab-breadcrumb,
+body.jul .lab-breadcrumb :is(span, a),
+body.jul .lab-footer,
+body.jul .lab-footer a { color: #ffeede; }
+body.jul .lab-footer { background: transparent; --skala-farg: #ffeede; --skala-farg-fin: rgba(255, 238, 222, 0.5); }
+body.jul .lab-level-3 { border-color: #f3c64e; box-shadow: 0 18px 44px -18px rgba(40, 0, 8, 0.7); }
+body.jul .lab-section-title { color: #a01225; }
+body.jul .lab-article-body h2 { color: #17603a; }
+
+/* ── Rutorna: polkagrisrand och tomteluva ─────────────────────────────── */
+body.jul .lab-article-body,
+body.jul .lab-article-body-inline { overflow: visible; }
+body.jul .lab-block:is(.lab-block-formel, .lab-block-tips, .lab-block-demo, .lab-block-kuriosa, .lab-block-exempel, .lab-block-sammanfattning) {
+    position: relative;
+    overflow: visible;
+    margin-top: 46px;
+    padding-top: 26px;
+    border-top: 0;
+    border-radius: 6px;
+    background: var(--jul-randig) 0 0 / 100% 8px no-repeat, var(--blk-bg);
+}
+body.jul .lab-block:is(.lab-block-formel, .lab-block-tips, .lab-block-demo, .lab-block-kuriosa, .lab-block-exempel, .lab-block-sammanfattning)::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: -35px;
+    width: 64px;
+    height: 52px;
+    background: var(--jul-luva) center / contain no-repeat;
+    transform: rotate(-13deg);
+    pointer-events: none;
+}
+body.jul .lab-block-exempel { --blk-kant: #e3b3ab; --blk-titel: #a01225; }
+body.jul .lab-block-kuriosa,
+body.jul .lab-block-demo { --blk-bg: #fdebe7; --blk-kant: #ecb5ae; --blk-titel: #97142a; }
+body.jul .lab-block:is(.lab-block-formel, .lab-block-tips) { --blk-bg: #e6f2e7; --blk-kant: #9cc7a4; --blk-titel: #175232; }
+
+/* Kuriosarutorna är hopfällbara (details) och får samma luva. */
+body.jul details.lab-forklaring {
+    position: relative;
+    overflow: visible;
+    margin-top: 46px;
+    border-color: #ecb5ae;
+    border-top: 0;
+    border-radius: 6px;
+    padding-top: 8px;
+    background: var(--jul-randig) 0 0 / 100% 8px no-repeat, #fdebe7;
+}
+body.jul details.lab-forklaring::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: -35px;
+    width: 64px;
+    height: 52px;
+    background: var(--jul-luva) center / contain no-repeat;
+    transform: rotate(-13deg);
+    pointer-events: none;
+}
+
+/* Sammanfattningens kort är paket med snöre och rosett. */
+body.jul .lab-block-sammanfattning .lab-block-sampunkt {
+    position: relative;
+    overflow: visible;
+    border: 1px solid #dcb9a5;
+    background: linear-gradient(90deg, #cf2233, #cf2233) right 26px top 0 / 7px 100% no-repeat, #fffaf2;
+    padding-right: 48px;
+}
+body.jul .lab-block-sammanfattning .lab-block-sampunkt:nth-of-type(even) { background-color: #eef6ee; }
+body.jul .lab-block-sammanfattning .lab-block-sampunkt::before {
+    content: '';
+    position: absolute;
+    right: 4px;
+    top: -15px;
+    width: 52px;
+    height: 35px;
+    background: var(--jul-rosett) center / contain no-repeat;
+}
+/* Sista kortet är julhälsningen: ingen fysik, inget snöre. */
+body.jul .lab-block-sammanfattning .lab-block-sampunkt:last-child { background: #fdebe7; padding-right: 14px; text-align: center; }
+body.jul .lab-block-sammanfattning .lab-block-sampunkt:last-child::before { display: none; }
+body.jul .lab-block-sammanfattning .lab-block-sampunkt:last-child .lab-block-figur p > svg { height: 11.5em; }
+body.jul .lab-block-sammanfattning .lab-block-sampunkt > .lab-block-title { color: #17603a; }
+
+/* ── Presentationsläget: ett ljust ark på röd botten ──────────────────── */
+body.jul .lab-pres { background: #8d1020 var(--jul-rod) fixed; }
+body.jul .lab-pres-progress { display: none; }
+body.jul .lab-pres-title :is(h1, .lab-mono-label) { color: #fff6ea; }
+body.jul .lab-pres-title .lab-mono-label,
+body.jul .lab-pres-hint { color: #ffdccb; }
+body.jul .lab-pres-hint kbd { color: #6d0a17; }
+body.jul .lab-pres-rule { background: var(--jul-randig); width: 180px; height: 9px; border-radius: 5px; }
+body.jul .lab-pres:not(.at-title) .lab-pres-body {
+    background: var(--lab-bg);
+    margin: 0 -44px;
+    padding: 30px 44px 40px;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -20px rgba(40, 0, 8, 0.75);
+}
+/* Sammanfattningen är bredare än arket och står därför ensam på det röda. */
+body.jul .lab-pres:not(.at-title) .lab-pres-body:has(> .lab-block-sammanfattning.is-current) {
+    background: none;
+    box-shadow: none;
+}
+@media (max-width: 600px) {
+    body.jul .lab-pres:not(.at-title) .lab-pres-body { margin: 0 -16px; padding: 22px 16px 30px; }
+    body.jul .lab-block:is(.lab-block-formel, .lab-block-tips, .lab-block-demo, .lab-block-kuriosa, .lab-block-exempel, .lab-block-sammanfattning)::before {
+        left: -12px; top: -30px; width: 52px; height: 42px;
+    }
+    body.jul details.lab-forklaring::before { left: -12px; top: -30px; width: 52px; height: 42px; }
+}

@@ -5784,3 +5784,53 @@ a.lab-skapare:hover { color: var(--lab-accent) !important; }
     padding: 10px 16px; border: 1px solid var(--lab-line-strong); border-radius: 8px;
     background: var(--lab-bg-raised); color: var(--lab-ink); font-size: 15px;
 }
+
+/* ── Julremsan överst i katalogen ─────────────────────────────────────────
+   Knappen som slår på julversionen av en genomgång (JulRemsa i katalog.html).
+   Visas bara på avsnitt som har en julversion. Själva temat ligger i jul.css,
+   som hämtas först när julen slås på. */
+.jul-remsa {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 8px 16px;
+    background: #8d1020;
+}
+.jul-remsa.is-on { padding-bottom: 46px; }
+.jul-remsa .jul-slinga { top: auto; bottom: 2px; }
+.jul-knapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 4px 10px;
+    border: 0;
+    border-radius: var(--lab-radie);
+    background: transparent;
+    color: #fff6ea;
+    font-weight: 600 !important;
+    cursor: pointer;
+}
+body.laborans .jul-knapp:focus-visible { outline-color: #fff6ea; }
+.jul-knapp-spar {
+    position: relative;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 24px;
+    border-radius: 999px;
+    background: rgba(255, 246, 234, 0.35);
+    transition: background 0.2s ease;
+}
+.jul-knapp-spar::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.2s ease;
+}
+.jul-knapp[aria-checked="true"] .jul-knapp-spar { background: #2f8a55; }
+.jul-knapp[aria-checked="true"] .jul-knapp-spar::after { transform: translateX(22px); }

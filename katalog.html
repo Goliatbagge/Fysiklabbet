@@ -4162,7 +4162,7 @@
             );
         }
 
-        function Catalog({ state, setState }) {
+        function Catalog({ state, setState, jul }) {
             const { subject, course, chapter, section } = state;
             const subjectData = K[subject] || {};
             const isMath = subject === 'Matematik';
@@ -4200,6 +4200,8 @@
             // simulering, snabbkoll och övningar.
             const isAvancerad = activeSection && String(activeSection.num).endsWith('.A');
             const hasTeori = tid && TEORI[tid];
+            // Genomgångens text: julversionen när julen är på (se JulRemsa).
+            const textId = jul && tid && TEORI[julId(tid)] ? julId(tid) : tid;
             const hasOvningar = tid && OVNINGAR[tid] && OVNINGAR[tid].length > 0;
             // K.A: kortet Övningar samlar kapitlets uppgifter på nivån Avancerad.
             const antalAvancerade = isAvancerad
@@ -4764,7 +4766,7 @@
                                                         )}
                                                     </div>
                                                 )}
-                                                {view === 'teori' && !isEnhetskoll && <TeoriBody id={tid} bionic={bionic} dyslexia={dyslexia} textScale={textScale} />}
+                                                {view === 'teori' && !isEnhetskoll && <TeoriBody id={textId} bionic={bionic} dyslexia={dyslexia} textScale={textScale} />}
                                                 {/* Enhetskollavsnitt: ingen teoritext — en startruta till quizet. */}
                                                 {isEnhetskoll && (
                                                     <div className="lab-block lab-block-enhetskoll" style={{ marginTop: 8 }}>
@@ -4781,7 +4783,7 @@
                                                 )}
                                                 {presenting && activeSection && (
                                                     <PresentationMode
-                                                        id={tid}
+                                                        id={textId}
                                                         num={activeSection.num}
                                                         title={activeSection.title}
                                                         chapter={chapter}
@@ -4795,7 +4797,7 @@
                                                         bionic={bionic} dyslexia={dyslexia} textScale={textScale} />
                                                 )}
                                                 {view === 'sammanfattning' && (
-                                                    <TeoriBody id={tid} del="sammanfattning"
+                                                    <TeoriBody id={textId} del="sammanfattning"
                                                         bionic={bionic} dyslexia={dyslexia} textScale={textScale} />
                                                 )}
                                                 {view === 'ovningar' && (isAvancerad
@@ -4999,9 +5001,79 @@
             return [senaste.current, ruta];
         }
 
+        // ── Julläget ────────────────────────────────────────────────
+        // Avsnitt med en julversion (data/teori/jul/<id>.js) får en knapp
+        // överst på sidan. När julen är på hämtas jul.css, jul.js och
+        // data/teori/jul.js, och genomgången läses ur TEORI['<id>@jul'].
+        // Valet sparas, och adressen får &jul=1 så att den går att dela.
+        const JULAVSNITT = ['fy2-3.4'];
+        const julId = (id) => id + '@jul';
+        let julHamtning = null;
+        function hamtaJul() {
+            const v = '?v=' + window.__CB;
+            const hamta = (tagg, attr) => new Promise((klar, fel) => {
+                const el = Object.assign(document.createElement(tagg), attr);
+                el.onload = klar; el.onerror = fel;
+                document.head.appendChild(el);
+            });
+            if (!julHamtning) {
+                julHamtning = Promise.all([
+                    hamta('link', { rel: 'stylesheet', href: 'jul.css' + v }),
+                    hamta('script', { src: 'jul.js' + v }),
+                    hamta('script', { src: 'data/teori/jul.js' + v }),
+                ]).then(() => {
+                    for (const id in window.TEORI_JUL) TEORI[julId(id)] = window.TEORI_JUL[id];
+                });
+                julHamtning.catch(() => { julHamtning = null; });
+            }
+            return julHamtning;
+        }
+        function JulRemsa({ pa, aktiv, onChange }) {
+            return (
+                <div className={'jul-remsa' + (aktiv ? ' is-on' : '')}>
+                    <button type="button" className="jul-knapp" role="switch"
+                        aria-checked={pa} onClick={() => onChange(!pa)}>
+                        <span className="jul-knapp-spar" aria-hidden="true" />
+                        {pa ? 'God jul! Julversionen är på' : 'Slå på julen'}
+                    </button>
+                    {aktiv && <div className="jul-slinga" aria-hidden="true" />}
+                </div>
+            );
+        }
+
         function App() {
             const [state, setState] = useState(parseInitialState);
             const [visad, hamtarRuta] = useHamtadVy(state);
+
+            const [jul, setJul] = useState(() => {
+                try {
+                    return new URLSearchParams(window.location.search).get('jul') === '1'
+                        || localStorage.getItem('fl-jul') === '1';
+                } catch (e) { return false; }
+            });
+            const [julKlar, setJulKlar] = useState(false);
+            const harJul = !!visad.section && !(window.I18N && window.I18N.en)
+                && JULAVSNITT.includes(teoriId(visad.course, visad.section));
+            const julAktiv = harJul && jul && julKlar;
+            useEffect(() => {
+                if (!harJul || !jul) return;
+                let kvar = true;
+                hamtaJul().then(() => { if (kvar) setJulKlar(true); },
+                    () => { if (kvar) setJul(false); });
+                return () => { kvar = false; };
+            }, [harJul, jul]);
+            useEffect(() => {
+                if (!julAktiv) return;
+                window.JUL.pa();
+                return () => window.JUL.av();
+            }, [julAktiv]);
+            const bytJul = (pa) => {
+                setJul(pa);
+                try { localStorage.setItem('fl-jul', pa ? '1' : '0'); } catch (e) { /* privat läge */ }
+                const u = new URL(window.location.href);
+                if (pa) u.searchParams.set('jul', '1'); else u.searchParams.delete('jul');
+                window.history.replaceState(null, '', u);
+            };
 
             // Lyssna på hash-ändringar så att klick på Fysik/Fysik nivå 2 i navbar
             // (när användaren redan är på katalog.html) uppdaterar vyn.
@@ -5174,10 +5246,11 @@
 
             return (
                 <div className="lab-page">
+                    {harJul && <JulRemsa pa={jul} aktiv={julAktiv} onChange={bytJul} />}
                     <Topbar />
                     <Header />
                     <Breadcrumb {...visad} />
-                    <Catalog state={visad} setState={setState} />
+                    <Catalog state={visad} setState={setState} jul={julAktiv} />
                     {hamtarRuta}
                     <Footer />
                 </div>

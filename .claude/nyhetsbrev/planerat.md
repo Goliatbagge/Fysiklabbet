@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 6.2 Sinus och cosinus** (pushat 2026-12-17).
+  Den andra genomgångsfilmen i matematik. Kapitel 6 i Matematik nivå 1c,
+  inbäddad överst i avsnittet och på YouTube i spellistan Matematik nivå 1c
+  (Tn_UmbBmq78):
+  `https://fysiklabbet.se/katalog.html?id=ma1c-6.2&block=genomgang-film`
+  En stege mot en vägg: hur högt når den och hur långt från väggen står
+  den? Nämns lämpligen ihop med filmen om tangens (6.1). Bocka av här när
+  brevet är skrivet.
 - **Genomgång på film: 6.1 Tangens för en vinkel** (pushat 2026-12-16).
   Den FÖRSTA genomgångsfilmen i matematik. Kapitel 6 i Matematik nivå 1c,
   inbäddad överst i avsnittet och på YouTube i spellistan Matematik nivå 1c

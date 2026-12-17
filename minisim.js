@@ -12290,7 +12290,10 @@
     // När fältet växer har i och i_s motsatta tecken, och dM/dz < 0: F > 0,
     // uppåt. När strömmen bryts får i samma tecken som i_s, och ringen dras
     // nedåt. Byts strömriktningen byter både i_s och i tecken, så F blir
-    // densamma. Ringen: medelradie 25 mm, tvärsnitt 5 × 10 mm, aluminium.
+    // densamma. Ringen: medelradie 25 mm, tvärsnitt drygt 60 mm², aluminium.
+    // Konstanterna är valda så att 8 A ger en topphöjd på drygt två meter,
+    // som med skolans utrustning. Ringen lämnar då kärnan (30 cm), och
+    // kameran (st.q) backar så att ringen hela tiden syns.
     function buildThomsonring(node, cfg) {
         var k = msCanvasKort(node, cfg,
             'En ring ligger löst på en spole, trädd över en lång järnkärna. När strömmen ' +
@@ -12298,11 +12301,15 @@
             'skåra och en plastring ligger kvar.');
         var card = k.card, canvas = k.canvas, ctx = k.ctx, info = k.info;
         var INK = '#1f2530', BLA = '#2563c9', FALT = '#c0392b', LILA = '#7b3fa0';
-        var TAU = 0.004, LAM = 0.10, M0 = 1.15e-4, RR = 8.3e-5, LL = 1.6e-7, MASSA = 0.021, G = 9.82;
-        var KNUFF = 0.014, SAKTA = 150, FLYG = 3;       // ultrarapid: knuffen och färden
+        var TAU = 0.002, LAM = 0.10, M0 = 2.9e-4, RR = 6.8e-5, LL = 1.6e-7, MASSA = 0.026, G = 9.82;
+        var KNUFF = 0.006, SAKTA = 300, FLYG = 2;       // ultrarapid: knuffen och färden
         var W = 560, H = 430, PXM = 900, YSP = 306, YBOT = 388, YTOPP = 34, RX = 48, RY = 12, RH = 9;
         var ZMAX = (YSP - YTOPP) / PXM;
         var cx = 300;
+        var YB = YBOT + 12;                             // bänkskivan, fast när kameran backar
+        function skY(z) { return YB - (YB - YSP + z * PXM) * st.q; }
+        function passar(z) { return Math.min(1, (YB - 50) / (YB - YSP + z * PXM)); }
+        function hojd(h) { return h >= 1 ? msTal(h, 1) + '\u00a0m' : msTal(h * 100, 0) + '\u00a0cm'; }
 
         var RINGAR = {
             hel:   { namn: 'Aluminiumring', ljus: '#cfd6dd', mork: '#8c97a3', R: RR },
@@ -12319,16 +12326,16 @@
             b.addEventListener('click', function () { st.ring = n; nollstall(); });
             val[n] = b;
         });
-        var ultraChk = k.mkCheck('Ultrarapid', true);
-        var sl = k.mkSlider('Strömmen i spolen', 5, 10, 1, 8, 'Strömmen i spolen i ampere');
+        var ultraChk = k.mkCheck('Ultrarapid', false);
+        var sl = k.mkSlider('Strömmen i spolen', 5, 9, 1, 8, 'Strömmen i spolen i ampere');
 
         var st = { ring: 'hel', dir: 1, pa: false, paus: false, t: 1, z: 0, v: 0, is: 0, i: 0, F: 0,
-                   hmax: 0, drag: false, mal: 0, handelse: 'start' };
+                   hmax: 0, q: 1, drag: false, mal: 0, handelse: 'start' };
         var rafId = 0, lastTs = 0;
 
         function nollstall() {
             st.pa = false; st.paus = false; st.t = 1; st.z = 0; st.v = 0; st.is = 0; st.i = 0; st.F = 0;
-            st.hmax = 0; st.handelse = 'start';
+            st.hmax = 0; st.q = 1; st.handelse = 'start';
             syncText(); render();
         }
         function valjStorlek() {
@@ -12362,12 +12369,19 @@
             }
             st.z += st.v * dt;
             if (st.z <= 0) { st.z = 0; if (st.v < 0) st.v = st.drag ? 0 : (st.v < -0.4 ? -0.15 * st.v : 0); }
-            if (st.z > ZMAX) { st.z = ZMAX; st.v = Math.min(0, st.v); }
+            if (st.drag && st.z > ZMAX) { st.z = ZMAX; st.v = Math.min(0, st.v); }
             if (!st.drag && st.z > st.hmax) st.hmax = st.z;
             st.t += dt;
         }
         function kvar() {
-            return st.drag || st.z > 0 || Math.abs(st.v) > 1e-3 || st.t < 0.06;
+            return st.drag || st.z > 0 || Math.abs(st.v) > 1e-3 || st.t < 0.06 || st.q < 1;
+        }
+        // Kameran backar så att ringen ryms, står kvar medan den faller och
+        // går in igen när ringen är tillbaka vid spolen.
+        function kamera(dt) {
+            if (st.z < 0.2 && st.v <= 0 || st.drag) st.q += (1 - st.q) * (1 - Math.exp(-dt / 0.3));
+            if (st.q > 0.995) st.q = 1;
+            if (!st.drag && st.z > 0.28) st.q = Math.min(st.q, passar(st.z));
         }
         function takt() {
             if (st.drag || !ultraChk.checked) return 1;
@@ -12425,16 +12439,16 @@
                 t = 'Spolens fält växer genom ringen. Strömmen som induceras ger ringen ett motriktat fält, ' +
                     'så lika poler möts och ringen skjuts uppåt.';
             } else if (st.z > 0 && st.v >= 0) {
-                t = 'Spolens ström har nästan nått sitt slutvärde. Knuffen är över, och ringen fortsätter ' +
-                    'uppåt av farten den fick.';
-                if (st.i * st.is > 0) t += ' Fältet är svagare högre upp, så fältet genom ringen minskar. ' +
-                    'Då har ringens ström bytt riktning, och ringen bromsas.';
+                t = 'Spolens fält växte snabbt genom ringen, och strömmen som inducerades gav ringen ett ' +
+                    'motriktat fält. Lika poler möttes och ringen sköts iväg. Knuffen är redan över, och ringen ' +
+                    'fortsätter uppåt av farten den fick.';
             } else if (st.z > 0) {
-                t = 'Ringen nådde höjden ' + msTal(st.hmax * 100, 0) + ' cm och faller tillbaka. ' +
-                    'Strömmen i spolen är fortfarande på, så fallet bromsas.';
+                t = 'Ringen nådde höjden ' + hojd(st.hmax) + ' och faller tillbaka. ' +
+                    'Strömmen i spolen är fortfarande på, så ringen bromsas när den närmar sig spolen.';
             } else {
-                t = 'Ringen nådde höjden ' + msTal(st.hmax * 100, 0) + ' cm. Nu är fältet konstant, så ingen ström ' +
-                    'induceras i ringen. Bryt strömmen, eller dra ringen uppåt med musen eller fingret.';
+                t = 'Ringen nådde höjden ' + hojd(st.hmax) + '. Nu är fältet konstant, så ingen ström ' +
+                    'induceras i ringen. Dra ringen uppåt med musen eller fingret, eller bryt strömmen och gör om ' +
+                    'försöket i ultrarapid.';
             }
             if (info.textContent !== t) info.textContent = t;
         }
@@ -12511,16 +12525,14 @@
                 ctx.restore();
             }
             // ledningar till spänningskällan (på smal skärm bara värdet)
-            if (W === 300) {
-                txt(msTal(Math.abs(st.is), 1) + ' A', W - 8, H - 14, INK, 15, 'right');
-                return;
-            }
+            if (W === 300) return;
             var bx = W - 66;
             ctx.strokeStyle = '#3a3f47'; ctx.lineWidth = 2;
             ctx.beginPath(); ctx.moveTo(cx + 56, YBOT - 16);
             ctx.lineTo(bx - 34, YBOT - 16); ctx.moveTo(cx + 92, YBOT + 6); ctx.lineTo(bx - 34, YBOT + 6); ctx.stroke();
             ctx.fillStyle = '#dfe3e8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
             ctx.fillRect(bx - 34, YBOT - 34, 84, 54); ctx.strokeRect(bx - 34, YBOT - 34, 84, 54);
+            if (st.q < 0.6) return;
             txt(msTal(Math.abs(st.is), 1) + ' A', bx + 8, YBOT - 16, INK, 16, 'center');
             txt(st.pa ? 'på' : 'av', bx + 8, YBOT + 6, st.pa ? FALT : '#5d646e', 13, 'center');
         }
@@ -12553,26 +12565,114 @@
         }
         function drawLinjal() {
             var x = cx + (W < 560 ? 84 : 116);
+            var pm = PXM * st.q, y0 = skY(0);
+            // glesare streck ju längre bort kameran är
+            var steg = pm > 400 ? 0.1 : pm > 190 ? 0.2 : pm > 85 ? 0.5 : 1;
+            var zTopp = Math.floor((y0 - 34) / pm / steg + 1e-6) * steg;
             ctx.strokeStyle = '#5d646e'; ctx.lineWidth = 1.2;
-            ctx.beginPath(); ctx.moveTo(x, YSP); ctx.lineTo(x, YSP - 0.30 * PXM); ctx.stroke();
-            for (var c = 0; c <= 30; c += 5) {
-                var y = YSP - c / 100 * PXM;
-                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (c % 10 ? 5 : 9), y); ctx.stroke();
-                if (c % 10 === 0) txt(c + (c === 30 && W > 300 ? ' cm' : ''), x + 14, y, '#3a3f47', 13);
+            ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y0 - (y0 - st.hmax * pm > 34 ? Math.max(zTopp, st.hmax) : zTopp) * pm); ctx.stroke();
+            for (var j = 0; j <= Math.round(zTopp / steg * 2); j++) {
+                var z = j * steg / 2, y = y0 - z * pm;
+                ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (j % 2 ? 5 : 9), y); ctx.stroke();
+                if (j % 2) continue;
+                var s = steg < 0.2 ? msTal(z * 100, 0) : msTal(z, Math.abs(z - Math.round(z)) > 0.01 ? 1 : 0);
+                var sist = j === Math.round(zTopp / steg * 2);
+                txt(s + (sist && W > 300 ? (steg < 0.2 ? ' cm' : ' m') : ''), x + 14, y, '#3a3f47', 13);
+                if (sist && W === 300) txt(steg < 0.2 ? 'cm' : 'm', x + 13, y + 17, '#3a3f47', 13);
             }
-            if (W === 300) txt('cm', x + 13, YSP - 0.30 * PXM + 17, '#3a3f47', 13);
             if (st.hmax > 0.005) {
-                var ym = YSP - st.hmax * PXM;
-                ctx.fillStyle = BLA; msSpets(ctx, x - 2, ym, 1, 0, 11, 6);
+                ctx.fillStyle = BLA; msSpets(ctx, x - 2, y0 - st.hmax * pm, 1, 0, 11, 6);
             }
+        }
+        // Bänken, och en lärare bakom den som syns när kameran har backat.
+        // Hon är 1,70 m lång och bänken 0,90 m hög, i samma skala som höjden.
+        function drawBank() {
+            ctx.fillStyle = '#dcc7a3'; ctx.fillRect(0, YB, W, H - YB);
+            ctx.strokeStyle = 'rgba(120,88,48,0.28)'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(0, YB + 10); ctx.lineTo(W, YB + 10); ctx.moveTo(0, YB + 21); ctx.lineTo(W, YB + 21); ctx.stroke();
+            ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(0, YB); ctx.lineTo(W, YB); ctx.stroke();
+        }
+        function drawLarare() {
+            var a = Math.max(0, Math.min(1, (0.25 - st.q) / 0.04));
+            if (!a) return;
+            var p = PXM * st.q;
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.beginPath(); ctx.rect(0, 0, W, YB); ctx.clip();
+            // meter som enhet, origo på bänken, y uppåt
+            ctx.translate(cx - 0.62 * p, YB); ctx.scale(p, -p);
+            ctx.lineWidth = 0.008; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+            function form(col, f) { ctx.beginPath(); f(); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.stroke(); }
+            // håret bakom nacken
+            form('#4a2f22', function () {
+                ctx.moveTo(-0.085, 0.70); ctx.bezierCurveTo(-0.15, 0.62, -0.13, 0.50, -0.10, 0.46);
+                ctx.lineTo(0.06, 0.46); ctx.bezierCurveTo(0.06, 0.54, 0.05, 0.62, 0.05, 0.70);
+            });
+            // halsen
+            form('#c98f68', function () {
+                ctx.moveTo(-0.045, 0.62); ctx.lineTo(-0.05, 0.50); ctx.lineTo(0.05, 0.50); ctx.lineTo(0.04, 0.60);
+            });
+            // labbrocken
+            form('#fbfbf8', function () {
+                ctx.moveTo(-0.055, 0.545); ctx.bezierCurveTo(-0.12, 0.52, -0.20, 0.52, -0.215, 0.44);
+                ctx.bezierCurveTo(-0.235, 0.30, -0.24, 0.12, -0.24, -0.1); ctx.lineTo(0.24, -0.1);
+                ctx.bezierCurveTo(0.24, 0.12, 0.235, 0.30, 0.215, 0.44);
+                ctx.bezierCurveTo(0.20, 0.52, 0.12, 0.52, 0.055, 0.545); ctx.lineTo(0, 0.47);
+            });
+            // tröjan i rockens öppning
+            form('#2f7d71', function () {
+                ctx.moveTo(-0.05, 0.54); ctx.quadraticCurveTo(0, 0.50, 0.05, 0.54); ctx.lineTo(0, 0.27);
+            });
+            ctx.beginPath();
+            ctx.moveTo(0, 0.27); ctx.lineTo(0, -0.1);
+            ctx.moveTo(-0.155, 0.34); ctx.lineTo(-0.15, -0.1); ctx.moveTo(0.155, 0.34); ctx.lineTo(0.15, -0.1);
+            ctx.stroke();
+            // huvudet, lätt bakåtlutat med blicken uppåt åt höger
+            ctx.translate(0, 0.69); ctx.rotate(0.22);
+            form('#d9a07a', function () {
+                ctx.moveTo(-0.075, 0.02); ctx.bezierCurveTo(-0.08, 0.13, 0.08, 0.13, 0.078, 0.03);
+                ctx.lineTo(0.098, -0.012); ctx.lineTo(0.078, -0.022);
+                ctx.bezierCurveTo(0.078, -0.07, 0.05, -0.105, 0.015, -0.105);
+                ctx.bezierCurveTo(-0.04, -0.10, -0.075, -0.05, -0.075, 0.02);
+            });
+            form('#4a2f22', function () {
+                ctx.moveTo(0.07, 0.065); ctx.bezierCurveTo(0.05, 0.14, -0.08, 0.14, -0.105, 0.04);
+                ctx.bezierCurveTo(-0.12, -0.03, -0.11, -0.08, -0.085, -0.11);
+                ctx.bezierCurveTo(-0.05, -0.08, -0.035, -0.03, -0.03, 0.02);
+                ctx.bezierCurveTo(0, 0.04, 0.04, 0.05, 0.07, 0.065);
+            });
+            // skyddsglasögon och mun
+            ctx.lineWidth = 0.010;
+            ctx.beginPath(); ctx.moveTo(-0.03, 0.012); ctx.lineTo(0.03, 0.014); ctx.stroke();
+            ctx.fillStyle = 'rgba(150,200,225,0.75)';
+            ctx.beginPath(); ctx.ellipse(0.054, 0.012, 0.027, 0.023, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#7d3b2e';
+            ctx.beginPath(); ctx.ellipse(0.055, -0.058, 0.014, 0.011, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        }
+        // Fartstreck efter ringen, längre ju snabbare den rör sig.
+        function drawFart(y) {
+            var l = Math.abs(st.v) * 0.045 * PXM;
+            if (st.drag || l < 30 || st.z < 0.02) return;
+            var s = st.v > 0 ? 1 : -1;
+            ctx.save();
+            ctx.beginPath(); ctx.rect(cx - 200, -1e4, 400, 1e4 + YSP); ctx.clip();
+            [-RX, -RX * 0.5, RX * 0.5, RX].forEach(function (dx) {
+                var g = ctx.createLinearGradient(0, y, 0, y + s * l);
+                g.addColorStop(0, 'rgba(47,74,110,0.6)'); g.addColorStop(1, 'rgba(47,74,110,0)');
+                ctx.strokeStyle = g; ctx.lineWidth = 1.6 / st.q; ctx.lineCap = 'butt';
+                ctx.beginPath(); ctx.moveTo(cx + dx, y + s * 6); ctx.lineTo(cx + dx, y + s * l); ctx.stroke();
+            });
+            ctx.restore();
         }
         function drawRingSaker(y) {
             var styrka = Math.abs(st.i);
-            if (styrka > 15) {
+            if (styrka > 15 && st.q > 0.6) {
                 // strömmen i ringens framkant: fält uppåt ger ström åt höger
                 var h = st.i > 0 ? 1 : -1, a0 = h > 0 ? 2.35 : 0.8, a1 = h > 0 ? 0.95 : 2.2;
                 ctx.save();
-                ctx.globalAlpha = Math.min(1, 0.35 + styrka / 150);
+                ctx.globalAlpha = Math.min(1, 0.35 + styrka / 400);
                 ctx.strokeStyle = LILA; ctx.fillStyle = LILA; ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.ellipse(cx, y - 3, RX, RY, 0, a0, a1, h > 0); ctx.stroke();
                 var ex = cx + RX * Math.cos(a1), ey = y - 3 + RY * Math.sin(a1);
@@ -12583,8 +12683,8 @@
                 polBricka(cx + RX + 22, y + 6, st.i < 0);
                 ctx.restore();
             }
-            if (Math.abs(st.F) > 0.5) {
-                var y1 = y - RH - st.F * 7;
+            if (Math.abs(st.F) > 4 && st.q > 0.6) {
+                var y1 = y - RH - st.F * 1.4;
                 msKraftpil(ctx, cx, y - RH, cx, y1, BLA, 4);
                 msKraftEtikett(ctx, cx + 32, st.F > 0 ? y1 + 4 : y - 40, 'F', '', BLA, 'left');
             }
@@ -12610,18 +12710,25 @@
         }
         function render() {
             k.papper(ctx, W, H);
-            drawFalt();
+            drawLarare();
             drawLinjal();
+            ctx.save();
+            ctx.translate(cx, YB); ctx.scale(st.q, st.q); ctx.translate(-cx, -YB);
+            drawFalt();
             drawSpole();
             var y = YSP - st.z * PXM;
+            drawFart(y);
             ringDel(y, false);
             drawKarna();
             ringDel(y, true);
-            if (Math.abs(st.is) > 0.5) {
+            if (Math.abs(st.is) > 0.5 && st.q > 0.6) {
                 polBricka(cx - 74, YSP + 22, st.is > 0);
                 polBricka(cx - 74, YBOT - 16, st.is < 0);
             }
             drawRingSaker(y);
+            ctx.restore();
+            drawBank();
+            if (W === 300) txt(msTal(Math.abs(st.is), 1) + ' A', W - 8, H - 14, INK, 15, 'right');
             drawMatare();
             var n = takt();
             if (n > 1 && st.handelse !== 'start') {
@@ -12640,6 +12747,7 @@
                     step(h); rest -= h * n;
                     if (rest < 1e-9) break;
                 }
+                kamera(dt);
                 syncText();
             }
             render();
@@ -12652,10 +12760,65 @@
             rafId = requestAnimationFrame(frame);
         }
 
+        // ── Ljud (Web Audio, helt syntetiserat) ───────────────────────────
+        // När strömmen slås på hörs en duns och ett kort brummande från
+        // spolen och järnkärnan, likadant för alla tre ringarna.
+        var actx = null, ljudPa = true, brumGain = null;
+        var HOGTALARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>';
+        var IKON_PA = HOGTALARE + '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+        var IKON_AV = HOGTALARE + '<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>';
+        var sndBtn = document.createElement('button');
+        sndBtn.type = 'button';
+        sndBtn.className = 'minisim-sndbtn';
+        sndBtn.style.right = 'auto'; sndBtn.style.left = '56px';   // linjalen står till höger
+        sndBtn.setAttribute('aria-label', 'Ljud på/av');
+        sndBtn.title = 'Ljud av';
+        sndBtn.innerHTML = IKON_PA;
+        canvas.parentNode.appendChild(sndBtn);
+        sndBtn.addEventListener('click', function () {
+            ljudPa = !ljudPa;
+            sndBtn.innerHTML = ljudPa ? IKON_PA : IKON_AV;
+            sndBtn.title = ljudPa ? 'Ljud av' : 'Ljud på';
+            if (!ljudPa && brumGain) brumGain.gain.value = 0;
+        });
+        function brumma() {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!ljudPa || !AC) return;
+            if (!actx) actx = new AC();
+            if (actx.state === 'suspended') actx.resume();
+            if (brumGain) brumGain.gain.value = 0;                 // klipp ett tidigare brum
+            var t0 = actx.currentTime + 0.01, styrka = parseFloat(sl.input.value) / 9;
+            var ut = brumGain = actx.createGain();
+            ut.gain.value = 0.5 * styrka;
+            ut.connect(actx.destination);
+            var env = actx.createGain();
+            env.gain.setValueAtTime(0, t0);
+            env.gain.linearRampToValueAtTime(1, t0 + 0.015);
+            env.gain.setValueAtTime(1, t0 + 0.3);
+            env.gain.exponentialRampToValueAtTime(0.001, t0 + 0.7);
+            env.connect(ut);
+            // övertonerna gör att brummet hörs även i en telefons högtalare
+            [[100, 0.42], [200, 0.26], [300, 0.16], [400, 0.10], [600, 0.06]].forEach(function (f) {
+                var o = actx.createOscillator(), g = actx.createGain();
+                o.frequency.value = f[0]; g.gain.value = f[1];
+                o.connect(g); g.connect(env);
+                o.start(t0); o.stop(t0 + 0.75);
+            });
+            var d = actx.createOscillator(), dg = actx.createGain();
+            d.type = 'triangle';
+            d.frequency.setValueAtTime(180, t0);
+            d.frequency.exponentialRampToValueAtTime(50, t0 + 0.1);
+            dg.gain.setValueAtTime(0.7, t0);
+            dg.gain.exponentialRampToValueAtTime(0.001, t0 + 0.16);
+            d.connect(dg); dg.connect(ut);
+            d.start(t0); d.stop(t0 + 0.2);
+        }
+
         stromBtn.addEventListener('click', function () {
             st.pa = !st.pa; st.paus = false; st.t = 0;
             st.handelse = st.pa ? 'pa' : 'av';
-            if (st.pa) st.hmax = 0;
+            if (st.pa) { st.hmax = 0; brumma(); }
             syncText(); kick();
         });
         pausBtn.addEventListener('click', function () { st.paus = !st.paus; syncText(); kick(); });
@@ -12671,7 +12834,7 @@
             return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
         }
         function paRingen(p) {
-            return Math.abs(p.x - cx) < RX + 14 && Math.abs(p.y - (YSP - st.z * PXM - 4)) < 24;
+            return Math.abs(p.x - cx) < RX + 14 && Math.abs(p.y - skY(st.z) + 4) < 24 && st.q === 1 && st.z <= ZMAX;
         }
         canvas.style.touchAction = 'pan-y';
         canvas.addEventListener('touchstart', function (e) {
@@ -12717,8 +12880,9 @@
                 st.pa = false; st.t = 0; st.handelse = 'av';
                 for (i = 0; i < Math.round(t / 1e-5); i++) step(1e-5);
             }
+            st.q = av || st.z > 0.28 ? passar(st.hmax) : 1;
             st.paus = true; syncText(); render();
-            return { z: st.z, hmax: st.hmax, i: st.i, is: st.is, F: st.F };
+            return { q: st.q, v: st.v, z: st.z, hmax: st.hmax, i: st.i, is: st.is, F: st.F };
         };
         valjStorlek(); resizeCanvas(); syncText(); render();
     }

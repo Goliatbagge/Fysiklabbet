@@ -20177,7 +20177,7 @@
   }
 
   /* ---------------- scen: tangens ur sidorna (ma1c-6.1 ex 1) ----------
-   * Rätvinklig triangel med katetrarna 3 och 4. Samma triangel, två
+   * Rätvinklig triangel med kateterna 3 och 4. Samma triangel, två
    * olika vinklar: det som är motstående för u är närliggande för v,
    * och därför byter kvoten plats. */
   function layoutTangenssidor(cfg, F) {
@@ -20493,7 +20493,7 @@
 
     tanke(y, [
       [['Nu byter jag vinkel till v.']],
-      [['Då byter katetrarna roller.']]
+      [['Då byter kateterna roller.']]
     ], 1.4);
     del('c', 'sin v=', ringV, '3', 'motstående katet', svepNarU, '0,6');
 
@@ -20736,16 +20736,18 @@
       [['triangel med kateten 3 cm och']],
       [['hypotenusan 5 cm.']]
     ], 0);
-    var A = [padL + 60, 320], C = [padL + 240, 320], B = [padL + 240, 200];
+    /* Samma läge som textlösningens figur: 3 cm lodrätt, u överst och v
+     * nere till höger. Skalenlig 3-4-5-triangel (40 px per cm). */
+    var A = [padL + 70, 200], C = [padL + 70, 320], B = [padL + 230, 320];
     T.line(A, C); T.line(C, B); T.line(B, A);
-    ratVinkel(T, C, [-1, 0], [0, -1]);
+    ratVinkel(T, C, [1, 0], [0, -1]);
     T.pause(160);
-    T.str('3', (A[0] + C[0]) / 2 - 8, C[1] + 0.85 * F, null, 0.62);
-    T.str('5', (A[0] + B[0]) / 2 - 30, (A[1] + B[1]) / 2 - 12, null, 0.62);
-    vinkelBage(T, A, -0.59, 0, 34);
-    T.str('u', A[0] + 40, A[1] - 8, null, 0.62);
-    vinkelBage(T, B, Math.PI / 2, Math.PI / 2 + 0.98, 32);
-    T.str('v', B[0] - 30, B[1] + 58, null, 0.62);
+    T.str('3 cm', A[0] - 62, 267, null, 0.62);
+    T.str('5 cm', (A[0] + B[0]) / 2 + 12, (A[1] + B[1]) / 2 - 8, null, 0.62);
+    vinkelBage(T, A, Math.PI / 2, Math.atan2(120, 160), 28);
+    T.str('u', A[0] + 13, A[1] + 50, null, 0.62);
+    vinkelBage(T, B, Math.PI, Math.PI + Math.atan2(120, 160), 34);
+    T.str('v', B[0] - 56, B[1] - 8, null, 0.62);
     T.stepEnd();
 
     tanke(390, [
@@ -20755,11 +20757,11 @@
     ], 0);
     y = 420;
     r = trigKvot(T, F, { fn: 'cos u=', x: padL, y: y,
-      ring: [A[0] + 30, A[1] - 12, 26, 20],
+      ring: [A[0] + 19, A[1] + 43, 15, 15],
       num: { txt: '3', ord: 'närliggande katet',
-             svep: [[A[0] + 6, A[1] + 6], [C[0] - 6, C[1] + 6]] },
+             svep: [[A[0] - 6, A[1] + 6], [C[0] - 6, C[1] - 6]] },
       den: { txt: '5', ord: 'hypotenusan',
-             svep: [[A[0] + 6, A[1] - 6], [B[0] - 6, B[1] + 6]] } });
+             svep: [[A[0] + 8, A[1] - 2], [B[0] + 2, B[1] - 8]] } });
     T.fade(r.ring);
     T.stepEnd();
 
@@ -20786,11 +20788,11 @@
     ]);
     y += 3.4 * F;
     r = trigKvot(T, F, { fn: 'sin v=', x: padL, y: y,
-      ring: [B[0] - 22, B[1] + 26, 24, 20],
+      ring: [B[0] - 50, B[1] - 14, 15, 13],
       num: { txt: '3', ord: 'motstående katet',
-             svep: [[A[0] + 6, A[1] + 6], [C[0] - 6, C[1] + 6]] },
+             svep: [[A[0] - 6, A[1] + 6], [C[0] - 6, C[1] - 6]] },
       den: { txt: '5', ord: 'hypotenusan',
-             svep: [[A[0] + 6, A[1] - 6], [B[0] - 6, B[1] + 6]] } });
+             svep: [[A[0] + 8, A[1] - 2], [B[0] + 2, B[1] - 8]] } });
     T.fade(r.ring);
     T.stepEnd();
 
@@ -20820,7 +20822,7 @@
 
   /* ---------------- scen: sträcka och vinkel (ma1c-6.4 ex 1) ----------
    * Två punkter i ett koordinatsystem. Skillnaderna i x- och y-led blir
-   * katetrar i en rätvinklig triangel — då räcker Pythagoras och
+   * kateter i en rätvinklig triangel — då räcker Pythagoras och
    * tangens. */
   function layoutStrackavinkel(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
@@ -20857,7 +20859,7 @@
     T.stepEnd();
 
     tanke(A.Y(-1) + 1.4 * F, [
-      [['Katetrarna är 4 rutor i']],
+      [['Kateterna är 4 rutor i']],
       [['x-led och 3 rutor i y-led.']],
       [['Sträckan är hypotenusan.']]
     ], 0);
@@ -20890,7 +20892,7 @@
     tanke(y, [
       [['I b) söks vinkeln mot']],
       [['x-axeln. Jag har båda']],
-      [['katetrarna, alltså motstående']],
+      [['kateterna, alltså motstående']],
       [['genom närliggande: tangens.']]
     ], 0.5);
     y += 4.5 * F;
@@ -20997,7 +20999,7 @@
   }
 
   /* ---------------- scen: vektorns längd (ma1c-6.5 ex 2) --------------
-   * Vektorn i rutnätet: 8 rutor åt höger och 4 uppåt. Katetrarna är
+   * Vektorn i rutnätet: 8 rutor åt höger och 4 uppåt. Kateterna är
    * givna direkt av rutorna, så Pythagoras räcker. */
   function layoutVektorlangd(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
@@ -21216,7 +21218,7 @@
   }
 
   /* ---------------- scen: längden ur koordinatform (6.8 ex 1) ---------
-   * Koordinaterna ÄR katetrarna. Den negativa koordinaten kvadreras och
+   * Koordinaterna ÄR kateterna. Den negativa koordinaten kvadreras och
    * blir positiv — därför spelar riktningen ingen roll för längden. */
   function layoutKoordinatlangd(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
@@ -21224,7 +21226,7 @@
 
     tanke(34, [
       [['Koordinaterna 11 och −5 är']],
-      [['precis katetrarna i den']],
+      [['precis kateterna i den']],
       [['rätvinkliga triangeln, så']],
       [['Pythagoras räcker.']]
     ], 0);

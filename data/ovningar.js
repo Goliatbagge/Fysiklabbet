@@ -116916,7 +116916,7 @@ $$ \\boldsymbol{\\frac{2}{3}} \\mathbin{\\boldsymbol{\\cdot}} \\frac{3}{2}x = \\
 
 $$ x = \\frac{16}{3} $$
 
-Triangeln har katetrarna 8 och $\\dfrac{16}{3}$, och arean är bas gånger höjd delat med 2:
+Triangeln har kateterna 8 och $\\dfrac{16}{3}$, och arean är bas gånger höjd delat med 2:
 
 $$ \\text{area} = \\frac{1}{2} \\cdot \\frac{16}{3} \\cdot 8 = \\frac{64}{3} \\approx 21{,}3 $$
 
@@ -128217,7 +128217,7 @@ Rimlighet: svaret ska vara större än 40&nbsp;%, som gäller för ett enda hush
             hjalpmedel: 'räknare',
             question: `I en rätvinklig triangel är vinkeln 35° och den närliggande kateten 4,0 m. Beräkna den motstående kateten. Svara i meter med en decimal.`,
             answer: { value: 2.8, unit: 'm', tol: 0.02 },
-            solution: `Tangens kopplar vinkeln till de två katetrarna:
+            solution: `Tangens kopplar vinkeln till de två kateterna:
 
 $$ \\tan 35° = \\frac{x}{4{,}0} $$
 
@@ -128260,7 +128260,7 @@ $$ v_1 - v_2 \\approx 35{,}0° - 23{,}9° = 11{,}1° \\approx 11° $$
 
 **Svar:** cirka 11°
 
-**Generell slutsats:** samma föremål + längre skugga = mindre höjdvinkel. Tangens är rätt verktyg så fort BÅDA katetrarna (höjd och skugga) är inblandade. Hypotenusan behövs aldrig.`,
+**Generell slutsats:** samma föremål + längre skugga = mindre höjdvinkel. Tangens är rätt verktyg så fort BÅDA kateterna (höjd och skugga) är inblandade. Hypotenusan behövs aldrig.`,
         },
         // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
         {
@@ -129477,13 +129477,13 @@ Inga särskilda värden på $a$, $b$ och $c$ har använts, så olikheten gäller
 
 $$ v = \\tan^{-1}(1) = 45° $$
 
-(Rimligt: tangens 1 betyder att katetrarna är lika långa, alltså en 45°-triangel.)
+(Rimligt: tangens 1 betyder att kateterna är lika långa, alltså en 45°-triangel.)
 
 **Svar:** 45°`,
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Vad är ett annat skrivsätt för $\\tan^{-1}$?`,
             choices: [
                 `$\\dfrac{1}{\\tan}$`,
@@ -129538,7 +129538,7 @@ $$ v = \\sin^{-1}(0{,}8666\\ldots) = 60{,}07\\ldots° \\approx 60° $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `I en rätvinklig triangel är katetrarna 5,0 cm och 12 cm. Bestäm triangelns MINSTA vinkel. Svara i grader, avrundat till heltal.`,
+            question: `I en rätvinklig triangel är kateterna 5,0 cm och 12 cm. Bestäm triangelns MINSTA vinkel. Svara i grader, avrundat till heltal.`,
             answer: { value: 23, unit: '°', tol: 0.03 },
             solution: `**Insikten:** den minsta vinkeln ligger alltid mitt emot den kortaste sidan. Välj kvoten så att den korta kateten är motstående.
 
@@ -129601,7 +129601,7 @@ $$ v = \\cos^{-1}(0{,}7272\\ldots) = 43{,}341\\ldots^\\circ \\approx 43^\\circ $
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `I en rätvinklig triangel är den motstående kateten till vinkeln $v$ 3,6 m och hypotenusan 6,0 m. Vilket uttryck ger vinkeln $v$?`,
             choices: [
                 `$v = \\cos^{-1}(0{,}6)$`,
@@ -129645,7 +129645,7 @@ Rimlighet: rampen stiger bara en tolftedel av sin vågräta längd, så den ska 
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `Ett vägmärke varnar för en backe med lutningen 12 %. Det betyder att vägen stiger 12 m för varje 100 m i vågrät led.<br>a) Vilken vinkel bildar vägen med det vågräta planet?<br>b) På en annan väg stiger man 85 m när man kör 1,2 km längs vägen. Vilken vinkel bildar den vägen med det vågräta planet, och vilken av de två vägarna är brantast?<br>Svara i grader med en decimal.`,
+            question: `Ett vägmärke varnar för en backe med lutningen 12 %. Det betyder att vägen stiger 12 m för varje 100 m i vågrät led.<br>a) Vilken vinkel bildar vägen med det vågräta planet?<br>b) På en annan väg stiger man 85 m när man kör 1,2 km längs vägen. Vilken vinkel bildar den vägen med det vågräta planet, och vilken av de två vägarna är brantare?<br>Svara i grader med en decimal.`,
             answer: { value: 6.8, unit: '°', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 6.8, unit: '°', tol: 0.01, etikett: 'vinkel, 12 % lutning' },
@@ -129667,9 +129667,9 @@ $$ \\sin v = \\frac{85}{1\\,200} = 0{,}07083\\ldots $$
 
 $$ v = \\sin^{-1}(0{,}07083\\ldots) = 4{,}061\\ldots^\\circ \\approx 4{,}1^\\circ $$
 
-Vägen med 12 % lutning har den större vinkeln och är alltså brantast.
+Vägen med 12 % lutning har den större vinkeln och är alltså brantare.
 
-**Svar:** $4{,}1^\\circ$. Vägen med 12 % lutning är brantast.`,
+**Svar:** $4{,}1^\\circ$. Vägen med 12 % lutning är brantare.`,
         },
         {
             level: 2,
@@ -129730,7 +129730,7 @@ Bestäm<br>a)&nbsp;takets lutningsvinkel $v$&emsp;&emsp;b)&nbsp;vinkeln $u$ vid 
                 { del: 'a', value: 32, unit: '°', tol: 0.01, etikett: '$v =$' },
                 { del: 'b', value: 116, unit: '°', tol: 0.01, etikett: '$u =$' },
             ],
-            solution: `Takets triangel är inte rätvinklig, men den lodräta linjen från nocken ned till takfoten delar den i två likadana rätvinkliga trianglar. Eftersom nocken ligger mitt över huset är varje sådan triangel
+            solution: `Takets triangel är inte rätvinklig, men den lodräta linjen från nocken rakt ned till takfotens höjd delar den i två likadana rätvinkliga trianglar. Eftersom nocken ligger mitt över huset är varje sådan triangel
 
 $$ \\frac{9{,}6}{2} = 4{,}8\\ \\mathrm{m} $$
 
@@ -129932,7 +129932,7 @@ Sambandet förklarar också svaret i c): varje synvinkel utom den största fås 
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `En flaggstång står på plan mark. Vid lunch är stångens skugga hälften så lång som stången, och sent på eftermiddagen är skuggan dubbelt så lång som stången. Solhöjden $v$ är vinkeln mellan solstrålarna och marken.
+            question: `En flaggstång står på plan mark i södra Spanien. Vid lunch är stångens skugga hälften så lång som stången, och sent på eftermiddagen är skuggan dubbelt så lång som stången. Solhöjden $v$ är vinkeln mellan solstrålarna och marken.
 
 <svg viewBox="16 -2 312 182" width="456" height="266" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En flaggstång på plan mark och dess skugga. En solstråle går från solen förbi stångens topp till skuggans spets, och solhöjden v är vinkeln mellan solstrålen och marken."><line x1="20" y1="150" x2="300" y2="150" stroke="#1f2530" stroke-width="1.6"/><line x1="62" y1="150" x2="238" y2="150" stroke="#8a8274" stroke-width="5"/><rect x="238" y="50" width="4" height="100" fill="#6b5a45" stroke="#1f2530" stroke-width="0.8"/><circle cx="240" cy="48" r="3" fill="#1f2530"/><circle cx="302" cy="18" r="9" fill="#f2c14e" stroke="#1f2530" stroke-width="1.2"/><line x1="302" y1="4" x2="302" y2="0" stroke="#1f2530" stroke-width="1.1"/><line x1="316" y1="18" x2="320" y2="18" stroke="#1f2530" stroke-width="1.1"/><line x1="312" y1="8" x2="315" y2="5" stroke="#1f2530" stroke-width="1.1"/><line x1="312" y1="28" x2="315" y2="31" stroke="#1f2530" stroke-width="1.1"/><line x1="292" y1="8" x2="289" y2="5" stroke="#1f2530" stroke-width="1.1"/><line x1="60" y1="150" x2="290" y2="22.2" stroke="#2f6fb0" stroke-width="1.4" stroke-dasharray="6 4"/><path d="M90,150 A30,30 0 0 0 86.22,135.43" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="99" y="146" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><text x="250" y="104" font-size="13" text-anchor="start" fill="#1f2530">stång</text><text x="150" y="172" font-size="13" text-anchor="middle" fill="#1f2530">skugga</text><text x="130" y="96" font-size="13" text-anchor="end" fill="#1f2530">solstråle</text></svg>
 
@@ -130066,7 +130066,7 @@ Båten har vridit sig exakt ett helt varv när den åter pekar i startriktningen
         },
         {
             level: 3,
-            hjalpmedel: 'utan',
+            hjalpmedel: 'räknare',
             question: `En trappstege har två lika långa ben som är ledade i toppen. Benen är $s$ meter långa, och benens fötter står $b$ meter isär på ett plant golv. Vinkeln mellan benen i toppen kallas $u$.
 
 <svg viewBox="20 26 240 206" width="350" height="301" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En trappstege i profil med två lika långa ben, var och ett med längden s, ledade i toppen. Benens fötter står avståndet b isär på golvet, och vinkeln u mellan benen i toppen är markerad."><line x1="30" y1="190" x2="270" y2="190" stroke="#1f2530" stroke-width="1.6"/><line x1="150" y1="40" x2="96" y2="190" stroke="#a8794a" stroke-width="6" stroke-linecap="butt"/><line x1="150" y1="40" x2="204" y2="190" stroke="#a8794a" stroke-width="6" stroke-linecap="butt"/><line x1="150" y1="40" x2="96" y2="190" stroke="#1f2530" stroke-width="0.8" opacity="0.6"/><line x1="150" y1="40" x2="204" y2="190" stroke="#1f2530" stroke-width="0.8" opacity="0.6"/><circle cx="150" cy="40" r="4.5" fill="#6b5a45" stroke="#1f2530" stroke-width="1"/><path d="M141.19,64.47 A26,26 0 0 0 158.81,64.47" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="150" y="84" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><text x="110" y="113" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">s</tspan></text><text x="190" y="113" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">s</tspan></text><line x1="96" y1="194" x2="96" y2="214" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="204" y1="194" x2="204" y2="214" stroke="#1f2530" stroke-width="0.9" stroke-dasharray="3 2"/><line x1="102" y1="208" x2="198" y2="208" stroke="#1f2530" stroke-width="1.1"/><polygon points="96,208 102,211.2 102,204.8" fill="#1f2530"/><polygon points="204,208 198,204.8 198,211.2" fill="#1f2530"/><text x="150" y="226" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text></svg>
@@ -130131,7 +130131,7 @@ Kontroll med a): där är $s\\sqrt{2} = 2{,}0 \\cdot \\sqrt{2} \\approx 2{,}8$ m
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Vad säger Pythagoras sats för en rätvinklig triangel med katetrarna $a$ och $b$ och hypotenusan $c$?`,
+            question: `Vad säger Pythagoras sats för en rätvinklig triangel med kateterna $a$ och $b$ och hypotenusan $c$?`,
             choices: [
                 `$a^2 + c^2 = b^2$`,
                 `$a^2 - b^2 = c^2$`,
@@ -130146,7 +130146,7 @@ Kontroll med a): där är $s\\sqrt{2} = 2{,}0 \\cdot \\sqrt{2} \\approx 2{,}8$ m
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `En rätvinklig triangel har katetrarna 6 och 8. Hur lång är hypotenusan?`,
+            question: `En rätvinklig triangel har kateterna 6 och 8. Hur lång är hypotenusan?`,
             answer: { value: 10, unit: '' },
             solution: `Pythagoras sats:
 
@@ -130169,7 +130169,7 @@ $$ c = \\sqrt{100} = 10 $$
                 `Den lodräta kateten`,
             ],
             correct: 2,
-            solution: `Katetrarna läggs längs rutnätet (vågrätt och lodrätt) och sträckan mellan punkterna blir triangelns **hypotenusa**, som beräknas med Pythagoras sats.
+            solution: `Kateterna läggs längs rutnätet (vågrätt och lodrätt) och sträckan mellan punkterna blir triangelns **hypotenusa**, som beräknas med Pythagoras sats.
 
 **Svar:** Hypotenusan`,
         },
@@ -130179,7 +130179,7 @@ $$ c = \\sqrt{100} = 10 $$
             hjalpmedel: 'utan',
             question: `Beräkna längden av sträckan mellan punkterna (1, 2) och (7, 10).`,
             answer: { value: 10, unit: 'l.e.' },
-            solution: `Katetrarna är skillnaderna i *x*- och *y*-led:
+            solution: `Kateterna är skillnaderna i *x*- och *y*-led:
 
 $$ \\Delta x = 7 - 1 = 6 \\qquad \\Delta y = 10 - 2 = 8 $$
 
@@ -130208,7 +130208,7 @@ $$ v = \\tan^{-1}(0{,}6) = 30{,}96\\ldots° \\approx 31° $$
             hjalpmedel: 'räknare',
             question: `Triangeln med hörnen A(−3, 1), B(5, 1) och C(5, 7) är rätvinklig. Bestäm vinkeln vid hörn A. Svara i grader, avrundat till heltal.`,
             answer: { value: 37, unit: '°', tol: 0.02 },
-            solution: `**Insikten:** rita (eller skissa) triangeln. Hörnkoordinaterna avslöjar katetrarna direkt.
+            solution: `**Insikten:** rita (eller skissa) triangeln. Hörnkoordinaterna avslöjar kateterna direkt.
 
 A och B har samma *y*-koordinat → AB är vågrät med längden $5 - (-3) = 8$. B och C har samma *x*-koordinat → BC är lodrät med längden $7 - 1 = 6$. Räta vinkeln ligger vid B.
 
@@ -130220,7 +130220,7 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
 
 **Svar:** cirka 37°
 
-**Generell slutsats:** i koordinatsystem är katetrarna alltid skillnaderna i *x*- och *y*-led. Samma 3-4-5-mönster (här skalat till 6-8-10) dyker upp överallt.`,
+**Generell slutsats:** i koordinatsystem är kateterna alltid skillnaderna i *x*- och *y*-led. Samma 3-4-5-mönster (här skalat till 6-8-10) dyker upp överallt.`,
         },
         {
             level: 1,
@@ -130231,7 +130231,7 @@ Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\ta
             answer: { value: 7.2, unit: 'l.e.', tol: 0.01 },
             solution: `Vi läser av punkterna i rutnätet: $A = (-4, -3)$ och $B = (2, 1)$.
 
-Vi bildar en rätvinklig triangel med en vågrät och en lodrät katet längs rutnätet. Sträckan $AB$ blir då hypotenusan $c$. Katetrarna är skillnaderna i *x*-led och *y*-led:
+Vi bildar en rätvinklig triangel med en vågrät och en lodrät katet längs rutnätet. Sträckan $AB$ blir då hypotenusan $c$. Kateterna är skillnaderna i *x*-led och *y*-led:
 
 $$ \\Delta x = 2 - (-4) = 6 \\qquad \\Delta y = 1 - (-3) = 4 $$
 
@@ -130298,7 +130298,7 @@ $$ v = \\tan^{-1}\\left(\\frac{4}{6}\\right) = 33{,}690\\ldots° \\approx 34° $
                 `$4^2 + 7^2$`,
             ],
             correct: 1,
-            solution: `Katetrarna är skillnaderna i *x*-led och *y*-led. Minustecknen måste hanteras rätt:
+            solution: `Kateterna är skillnaderna i *x*-led och *y*-led. Minustecknen måste hanteras rätt:
 
 $$ \\Delta x = 3 - (-1) = 4 \\qquad \\Delta y = 5 - (-2) = 7 $$
 
@@ -130327,7 +130327,7 @@ $$ c^2 = 49 + 16 = 65 $$
 
 $$ c = \\sqrt{65} = 8{,}062\\ldots \\approx 8{,}1 $$
 
-Rimlighet: seglingen ska vara längre än den längsta kateten (7 km) men kortare än katetrarna tillsammans (11 km). 8,1 km stämmer.
+Rimlighet: seglingen ska vara längre än den längsta kateten (7 km) men kortare än kateterna tillsammans (11 km). 8,1 km stämmer.
 
 **Svar:** 8,1 km
 
@@ -130486,7 +130486,7 @@ Rimlighet: rektangeln är mycket bredare än hög, så diagonalerna ligger näst
 
 $$ \\Delta x = p - q \\qquad \\Delta y = q - p $$
 
-Eftersom $p > q$ är $p - q > 0$, så båda katetrarna har längden $p - q$ (tecknet på $\\Delta y$ visar bara att sträckan går nedåt). Med Pythagoras sats blir avståndet $d$
+Eftersom $p > q$ är $p - q > 0$, så båda kateterna har längden $p - q$ (tecknet på $\\Delta y$ visar bara att sträckan går nedåt). Med Pythagoras sats blir avståndet $d$
 
 $$ d^2 = (p - q)^2 + (p - q)^2 = 2(p - q)^2 $$
 
@@ -130502,9 +130502,9 @@ $$ \\tan v = \\frac{p - q}{p - q} = 1 $$
 
 $$ v = \\tan^{-1}(1) = 45° $$
 
-Kvoten blir 1 oavsett vilka tal $p$ och $q$ är, eftersom katetrarna alltid är lika långa. Vinkeln är alltså alltid $45°$. (Punkterna ligger spegelvänt kring linjen $y = x$, och sträckan mellan dem är vinkelrät mot den linjen.)
+Kvoten blir 1 oavsett vilka tal $p$ och $q$ är, eftersom kateterna alltid är lika långa. Vinkeln är alltså alltid $45°$. (Punkterna ligger spegelvänt kring linjen $y = x$, och sträckan mellan dem är vinkelrät mot den linjen.)
 
-Kontroll med ett exempel: $P = (5, 2)$ och $Q = (2, 5)$ ger katetrarna 3 och 3, avståndet $\\sqrt{18} = \\sqrt{2} \\cdot 3$ och vinkeln $45°$.
+Kontroll med ett exempel: $P = (5, 2)$ och $Q = (2, 5)$ ger kateterna 3 och 3, avståndet $\\sqrt{18} = \\sqrt{2} \\cdot 3$ och vinkeln $45°$.
 
 **Svar:** Vinkeln är alltid 45°`,
         },
@@ -130517,7 +130517,7 @@ Kontroll med ett exempel: $P = (5, 2)$ och $Q = (2, 5)$ ger katetrarna 3 och 3, 
                 { value: 12, unit: 'punkter', etikett: 'antal punkter', tol: 0.001 },
                 { etikett: 'punkterna' },
             ],
-            solution: `Låt punkten vara $(x, y)$ där $x$ och $y$ är heltal. Avståndet till origo är hypotenusan i en rätvinklig triangel vars katetrar har längderna $x$ och $y$ utan tecken. Pythagoras sats ger villkoret
+            solution: `Låt punkten vara $(x, y)$ där $x$ och $y$ är heltal. Avståndet till origo är hypotenusan i en rätvinklig triangel vars kateter har längderna $x$ och $y$ utan tecken. Pythagoras sats ger villkoret
 
 $$ x^2 + y^2 = 5^2 = 25 $$
 
@@ -130550,11 +130550,11 @@ Alla möjliga värden på $x$ är prövade, så det finns inga fler punkter. Tot
             answer: { value: 3, unit: '' },
             solution: `En punkt på *x*-axeln har *y*-koordinaten 0. Kalla punkten $P = (x, 0)$.
 
-Avståndet $PA$ är hypotenusa i en rätvinklig triangel med katetrarna $x - 1$ (vågrät) och $4$ (lodrät, från höjden 0 upp till 4). Pythagoras sats ger
+Avståndet $PA$ är hypotenusa i en rätvinklig triangel med kateterna $x - 1$ (vågrät) och $4$ (lodrät, från höjden 0 upp till 4). Pythagoras sats ger
 
 $$ PA^2 = (x - 1)^2 + 4^2 $$
 
-På samma sätt har $PB$ katetrarna $x - 7$ och $2$:
+På samma sätt har $PB$ kateterna $x - 7$ och $2$:
 
 $$ PB^2 = (x - 7)^2 + 2^2 $$
 
@@ -130611,7 +130611,7 @@ Den vågräta linjen genom $B$ bildar en rak vinkel, $180°$, som delas i $v_1$,
 
 $$ B = 180° - v_1 - v_2 $$
 
-Nu kommer insikten: i en rätvinklig triangel med katetrarna 3 och 4 har den ena spetsiga vinkeln tangensvärdet $\\dfrac{3}{4}$ och den andra $\\dfrac{4}{3}$. Vinklarna $v_1$ och $v_2$ är alltså de två spetsiga vinklarna i samma rätvinkliga triangel, och de har summan $180° - 90° = 90°$. Då blir
+Nu kommer insikten: i en rätvinklig triangel med kateterna 3 och 4 har den ena spetsiga vinkeln tangensvärdet $\\dfrac{3}{4}$ och den andra $\\dfrac{4}{3}$. Vinklarna $v_1$ och $v_2$ är alltså de två spetsiga vinklarna i samma rätvinkliga triangel, och de har summan $180° - 90° = 90°$. Då blir
 
 $$ B = 180° - 90° = 90° $$
 
@@ -130619,7 +130619,7 @@ exakt, inte bara ungefär. Med räknare: $\\tan^{-1}\\left(\\dfrac{3}{4}\\right)
 
 **Svar:** Ja, triangeln är rätvinklig med den räta vinkeln vid $B$.
 
-**b)** Eftersom vinkeln vid $B$ är rät är $AB$ och $BC$ katetrar. Pythagoras sats ger deras längder:
+**b)** Eftersom vinkeln vid $B$ är rät är $AB$ och $BC$ kateter. Pythagoras sats ger deras längder:
 
 $$ AB = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5 \\qquad BC = \\sqrt{3^2 + 4^2} = \\sqrt{25} = 5 $$
 
@@ -130765,7 +130765,7 @@ och den högra triangeln, med den närliggande kateten $d - x$, ger
 
 $$ \\tan\\beta = \\frac{y}{d - x} \\qquad \\text{alltså} \\qquad d - x = \\frac{y}{\\tan\\beta} $$
 
-De två vågräta katetrarna är tillsammans hela avståndet mellan fyrarna:
+De två vågräta kateterna är tillsammans hela avståndet mellan fyrarna:
 
 $$ x + (d - x) = d $$
 
@@ -194955,7 +194955,7 @@ $$
 \\sin v = \\frac{2{,}1}{h} \\quad\\Leftrightarrow\\quad h = \\frac{2{,}1}{\\sin 30{,}964\\ldots^\\circ} = 4{,}081\\ldots \\approx 4{,}1\\ \\mathrm{m}
 $$
 
-Observera att $\\tan^{-1}$ av kvoten mellan de två katetrarna INTE ger hypotenusan (det svarar mot vinkeln, inte en sträcka). Ett vanligt misstag är att blanda ihop de båda inversa/direkta stegen.
+Observera att $\\tan^{-1}$ av kvoten mellan de två kateterna INTE ger hypotenusan (det svarar mot vinkeln, inte en sträcka). Ett vanligt misstag är att blanda ihop de båda inversa/direkta stegen.
 
 **Svar:** a) 31°&emsp;&emsp;b) 4,1 m`,
         },

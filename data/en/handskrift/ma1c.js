@@ -1941,7 +1941,7 @@ I18N.add({
     "Sine is the opposite side ¦ over the hypotenuse. The ¦ denominator is 5 in all ¦ four parts.",
   "Cosinus tar i stället den ¦ NÄRLIGGANDE kateten, fast med ¦ samma nämnare.":
     "Cosine takes the ADJACENT ¦ side instead, with the ¦ same denominator.",
-  "Nu byter jag vinkel till v. ¦ Då byter katetrarna roller.":
+  "Nu byter jag vinkel till v. ¦ Då byter kateterna roller.":
     "Now I switch the angle to v. ¦ Then the sides swap roles.",
   "Och cosinus för v tar den ¦ sista kateten.":
     "And cosine of v takes the ¦ last side.",
@@ -1984,11 +1984,11 @@ I18N.add({
   // strackavinkel
   "Jag drar en vågrät och en ¦ lodrät sträcka så att det ¦ bildas en rätvinklig triangel.":
     "I draw a horizontal and a ¦ vertical segment so that a ¦ right-angled triangle forms.",
-  "Katetrarna är 4 rutor i ¦ x-led och 3 rutor i y-led. ¦ Sträckan är hypotenusan.":
+  "Kateterna är 4 rutor i ¦ x-led och 3 rutor i y-led. ¦ Sträckan är hypotenusan.":
     "The legs are 4 squares in ¦ x and 3 squares in y. ¦ It is the hypotenuse.",
   "Roten ur båda led. Roten ger ¦ egentligen ±5, men en sträcka ¦ kan inte vara negativ.":
     "Square root of both sides. It ¦ is really ±5, but a length ¦ cannot be negative.",
-  "I b) söks vinkeln mot ¦ x-axeln. Jag har båda ¦ katetrarna, alltså motstående ¦ genom närliggande: tangens.":
+  "I b) söks vinkeln mot ¦ x-axeln. Jag har båda ¦ kateterna, alltså motstående ¦ genom närliggande: tangens.":
     "In b) I want the angle to ¦ the x-axis. I have both ¦ sides, so opposite over ¦ adjacent: tangent.",
   // vektorjamfor
   "Två vektorer är SAMMA vektor ¦ om de har både samma längd ¦ och samma riktning. Var de ¦ ritats spelar ingen roll.":
@@ -2023,7 +2023,7 @@ I18N.add({
   "Och drar w från den första ¦ startpunkten till den sista ¦ spetsen.":
     "And draw w from the first ¦ tail to the last ¦ tip.",
   // koordinatlangd
-  "Koordinaterna 11 och −5 är ¦ precis katetrarna i den ¦ rätvinkliga triangeln, så ¦ Pythagoras räcker.":
+  "Koordinaterna 11 och −5 är ¦ precis kateterna i den ¦ rätvinkliga triangeln, så ¦ Pythagoras räcker.":
     "The coordinates 11 and −5 are ¦ exactly the sides of the ¦ right-angled triangle, so ¦ Pythagoras is enough.",
   "Minustecknet försvinner när ¦ −5 kvadreras. Längden bryr sig ¦ inte om åt vilket håll ¦ vektorn pekar.":
     "The minus sign disappears when ¦ −5 is squared. Length doesn't ¦ care which way the ¦ vector points.",

@@ -13713,7 +13713,7 @@ window.EXITTICKETS = {
     why: [
       'Cosinus använder den NÄRLIGGANDE kateten och hypotenusan.',
       'Sinus är exakt den kopplingen.',
-      'Tangens använder de två katetrarna — hypotenusan ingår inte.',
+      'Tangens använder de två kateterna — hypotenusan ingår inte.',
       '$\\sin v = \\dfrac{\\text{motstående katet}}{\\text{hypotenusa}}$.',
     ],
   },
@@ -13773,19 +13773,19 @@ window.EXITTICKETS = {
     choices: [
       'Att beräkna sidor när vinklarna är kända',
       'Att invertera bråk',
-      'Att beräkna VINKLAR när sidförhållandena är kända',
+      'Att beräkna vinklar när sidförhållandena är kända',
       'Att rita trianglar',
     ],
     correct: 2,
     why: [
       'Sidor beräknas med de vanliga funktionerna tan, sin och cos.',
-      'Bråkinvertering är något annat — trots det liknande namnet.',
-      'tan⁻¹, sin⁻¹ och cos⁻¹ går "baklänges": från förhållandet till vinkeln, till exempel $v = \\cos^{-1}(0{,}753) \\approx 41°$.',
+      'Bråkinvertering är något annat, trots det liknande namnet.',
+      '$\\tan^{-1}$, $\\sin^{-1}$ och $\\cos^{-1}$ går "baklänges": från förhållandet till vinkeln, till exempel $v = \\cos^{-1}(0{,}753) \\approx 41°$.',
       'De är räkneverktyg, inte ritverktyg.',
     ],
   },
   {
-    question: 'Vad är ett annat namn för sin⁻¹?',
+    question: 'Vad är ett annat namn för $\\sin^{-1}$?',
     choices: [
       'sinh',
       'arcsin ("arcus sinus")',
@@ -13794,10 +13794,10 @@ window.EXITTICKETS = {
     ],
     correct: 1,
     why: [
-      'sinh är sinus hyperbolicus — hör till senare studier.',
-      'sin⁻¹ och arcsin är två skrivsätt för samma inversa funktion — känn igen båda.',
+      'sinh är sinus hyperbolicus och hör till senare studier.',
+      '$\\sin^{-1}$ och arcsin är två skrivsätt för samma inversa funktion. Känn igen båda.',
       'Upphöjt −1 på FUNKTIONEN betyder invers, inte "1 delat med".',
-      'Cosekant är $\\dfrac{1}{\\sin}$ — en annan funktion.',
+      'Cosekant är $\\dfrac{1}{\\sin}$, en annan funktion.',
     ],
   },
   {
@@ -13813,7 +13813,7 @@ window.EXITTICKETS = {
       'Det inverterade bråket är fortfarande ett förhållande, ingen vinkel.',
       'Den inversa funktionen "låser upp" vinkeln ur förhållandet.',
       'Vinkelsumman blandas inte in här.',
-      'tan går åt fel håll — från vinkel till förhållande.',
+      'tan går åt fel håll, från vinkel till förhållande.',
     ],
   },
   {
@@ -13826,10 +13826,10 @@ window.EXITTICKETS = {
     ],
     correct: 0,
     why: [
-      'Närliggande katet och hypotenusa → cosinus, och vinkeln fås med cos⁻¹.',
-      '0,6 är förhållandet, inte vinkeln — inversen behövs.',
-      'sin⁻¹(3/5) ger den ANDRA vinkeln (37°) — där 3 cm är motstående katet.',
-      'Tangens kräver båda katetrarna — hypotenusan ingår inte.',
+      'Närliggande katet och hypotenusa → cosinus, och vinkeln fås med $\\cos^{-1}$.',
+      '0,6 är förhållandet, inte vinkeln. Den inversa funktionen behövs.',
+      '$\\sin^{-1}\\left(\\dfrac{3}{5}\\right)$ ger den ANDRA vinkeln (37°), där 3 cm är motstående katet.',
+      'Tangens kräver båda kateterna, och hypotenusan ingår inte.',
     ],
   },
 ],
@@ -13845,7 +13845,7 @@ window.EXITTICKETS = {
     ],
     correct: 0,
     why: [
-      'Katetrarna läggs vågrätt och lodrätt längs rutnätet; $c^2 = a^2 + b^2$ ger sträckan.',
+      'Kateterna läggs vågrätt och lodrätt längs rutnätet; $c^2 = a^2 + b^2$ ger sträckan.',
       'Koordinatprodukter har ingen geometrisk mening här.',
       'Att räkna rutor fungerar bara för vågräta och lodräta sträckor.',
       '$4 + 3 = 7$ men sträckan är 5 — addition ger fel.',
@@ -13861,7 +13861,7 @@ window.EXITTICKETS = {
     ],
     correct: 2,
     why: [
-      '5 är hypotenusan, inte katetrarna.',
+      '5 är hypotenusan, inte kateterna.',
       'Det är koordinatvärden, inte skillnader.',
       'Vågrätt: från −2 till 2 är 4 rutor. Lodrätt: från 1 till 4 är 3 rutor.',
       'Kateter är längder — alltid positiva.',
@@ -13884,7 +13884,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Hur bestäms vinkeln mellan sträckan och *x*-axeln när katetrarna 3 (motstående) och 4 (närliggande) är kända?',
+    question: 'Hur bestäms vinkeln mellan sträckan och *x*-axeln när kateterna 3 (motstående) och 4 (närliggande) är kända?',
     choices: [
       '$v = \\tan^{-1}\\left(\\dfrac{3}{4}\\right) \\approx 37°$',
       '$v = \\dfrac{3}{4} \\cdot 90°$',
@@ -13895,7 +13895,7 @@ window.EXITTICKETS = {
     why: [
       'Två kateter → tangens, och vinkeln fås med inversen: $\\tan^{-1}(0{,}75) \\approx 37°$.',
       'Vinklar skalas inte linjärt med kvoten.',
-      'sin⁻¹ kräver hypotenusan i nämnaren, och $\\dfrac{3}{4}$ är kvoten av katetrarna.',
+      'sin⁻¹ kräver hypotenusan i nämnaren, och $\\dfrac{3}{4}$ är kvoten av kateterna.',
       'tan utan invers går åt fel håll — från vinkel till kvot.',
     ],
   },
@@ -13967,7 +13967,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Vektorn $\\overrightarrow{AB}$ har katetrarna 8 och 4 i rutnätet. Vad är $|\\overrightarrow{AB}|$?',
+    question: 'Vektorn $\\overrightarrow{AB}$ har kateterna 8 och 4 i rutnätet. Vad är $|\\overrightarrow{AB}|$?',
     choices: [
       '$\\sqrt{80}$ l.e.',
       '$\\sqrt{12}$ l.e.',
@@ -14132,7 +14132,7 @@ window.EXITTICKETS = {
       'Längd och vinkel kan RÄKNAS UT ur koordinaterna, men det är inte de som står där.',
       'Vektorn kan starta var som helst — koordinaterna anger förflyttningen, inte en punkt.',
       'Det är EN vektor med två komponenter.',
-      'Förflyttningen är 8 i *x*-led och 4 i *y*-led — precis katetrarna som går in i Pythagoras sats.',
+      'Förflyttningen är 8 i *x*-led och 4 i *y*-led — precis kateterna som går in i Pythagoras sats.',
     ],
   },
   {
@@ -20558,7 +20558,7 @@ window.EXITTICKETS = {
     choices: [
       'Den ger vinkeln $v$ när kvoten mellan motstående och närliggande katet är känd',
       'Den fungerar bara för vinklar större än 90°',
-      'Den ger kvoten mellan katetrarna när vinkeln $v$ är känd',
+      'Den ger kvoten mellan kateterna när vinkeln $v$ är känd',
       'Den är samma sak som $\\dfrac{1}{\\tan v}$',
     ],
     correct: 0,

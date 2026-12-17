@@ -601,7 +601,7 @@
     tanke(y, [
       [['Längden är hypotenusan i en']],
       [['rätvinklig triangel med']],
-      [['katetrarna 3 och 5 — alltså']],
+      [['kateterna 3 och 5 — alltså']],
       [['Pythagoras sats.']]
     ]);
     y += 3.6 * F;

@@ -14,9 +14,13 @@ Kom ihåg sedan tidigare:
 ::: formel "Trigonometriska funktioner"
 $$
 \tan v = \frac{\text{motstående katet}}{\text{närliggande katet}}
-\qquad
+$$
+
+$$
 \sin v = \frac{\text{motstående katet}}{\text{hypotenusa}}
-\qquad
+$$
+
+$$
 \cos v = \frac{\text{närliggande katet}}{\text{hypotenusa}}
 $$
 :::
@@ -26,40 +30,45 @@ funktionernas **inversa funktioner**.
 
 | Trigonometrisk funktion | Invers funktion |
 | --- | --- |
-| tan | tan⁻¹ ("tangens invers") eller arctan ("arcus tangens") |
-| sin | sin⁻¹ ("sinus invers") eller arcsin ("arcus sinus") |
-| cos | cos⁻¹ ("cosinus invers") eller arccos ("arcus cosinus") |
+| tan | $\tan^{-1}$ ("tangens invers") eller arctan ("arcus tangens") |
+| sin | $\sin^{-1}$ ("sinus invers") eller arcsin ("arcus sinus") |
+| cos | $\cos^{-1}$ ("cosinus invers") eller arccos ("arcus cosinus") |
 
-Alltså är till exempel tan⁻¹ och arctan samma sak — bara olika skrivsätt. Det är
-bra att känna igen båda skrivsätten!
+Alltså är till exempel $\tan^{-1}$ och arctan samma sak, bara skrivna på olika
+sätt. Det är bra att känna igen båda!
 
 ::: formel "Inversa funktioner"
 Om
 
 $$
 \tan v = \frac{a}{b}
-\quad\text{gäller att}\quad
+\quad\text{så gäller att}\quad
 v = \tan^{-1}\left(\frac{a}{b}\right) = \arctan\left(\frac{a}{b}\right)
 $$
 
 $$
 \sin v = \frac{a}{c}
-\quad\text{gäller att}\quad
+\quad\text{så gäller att}\quad
 v = \sin^{-1}\left(\frac{a}{c}\right) = \arcsin\left(\frac{a}{c}\right)
 $$
 
 $$
 \cos v = \frac{b}{c}
-\quad\text{gäller att}\quad
+\quad\text{så gäller att}\quad
 v = \cos^{-1}\left(\frac{b}{c}\right) = \arccos\left(\frac{b}{c}\right)
 $$
+
+- $v$ = spetsig vinkel i en rätvinklig triangel
+- $a$ = motstående katet till $v$
+- $b$ = närliggande katet till $v$
+- $c$ = hypotenusa
 :::
 
-De inversa funktionerna slås på räknare. Lär dig att slå dem!
+Inversa funktioner beräknas med räknare. Lär dig hur du gör på din!
 
 ::: exempel "Exempel 1 — Bestäm vinkeln ur cosinusvärdet (Grund)"
 hjälpmedel: räknare
-**Bestäm vinkeln $v$ om cos $v$ = 0,753.**
+**Bestäm vinkeln $v$ om $\cos v = 0{,}753$. Svara i hela grader.**
 
 ::: handskrift
 typ: inverscos
@@ -79,7 +88,7 @@ $$
 :::
 
 ::: exempel "Exempel 2 — Bestäm triangelns alla vinklar (Mellan)"
-hjälpmedel: utan
+hjälpmedel: räknare
 **Den ena kateten i en rätvinklig triangel är 3 cm och hypotenusan är
 5 cm. Bestäm triangelns vinklar med de inversa funktionerna.**
 

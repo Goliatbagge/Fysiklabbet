@@ -327,6 +327,39 @@
             return spr;
         };
 
+        // Osynlig mask i bokstavens form, lite bredare än bokstaven. Den skriver
+        // bara i stencilbufferten, och fältlinjerna (utanforMask) ritas inte där:
+        // linjerna gör ett uppehåll runt N och S. Annars skymtade en röd fältlinje
+        // bakom det röda N:et, som om bokstaven hade ett hack (påpekat 2026-12-17).
+        const maskSprite = (t, h) => {
+            const FS = 64, PAD = 14, c = document.createElement('canvas');
+            const ctx = c.getContext('2d');
+            const font = `700 ${FS}px Poppins, sans-serif`;
+            ctx.font = font;
+            c.width = Math.ceil(ctx.measureText(t).width) + PAD * 2;
+            c.height = FS + PAD * 2;
+            ctx.font = font;
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'round';
+            ctx.lineWidth = 26;
+            ctx.strokeText(t, PAD, c.height / 2 + 2);
+            ctx.fillText(t, PAD, c.height / 2 + 2);
+            const spr = new THREE.Sprite(new THREE.SpriteMaterial({
+                map: new THREE.CanvasTexture(c), transparent: false, alphaTest: 0.5,
+                colorWrite: false, depthTest: false, depthWrite: false,
+                stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc,
+                stencilZPass: THREE.ReplaceStencilOp,
+            }));
+            spr.scale.set(h * c.width / c.height, h, 1);
+            spr.renderOrder = -1;   // före fältlinjerna
+            return spr;
+        };
+        const utanforMask = (m) => {
+            m.stencilWrite = true;   // slår på stenciltestet
+            m.stencilRef = 1;
+            m.stencilFunc = THREE.NotEqualStencilFunc;
+        };
+
         // Kon (pilspets) orienterad längs en riktningsvektor
         const cone = (dir, pos, len, rad, color, opacity = 1) => {
             const m = new THREE.Mesh(
@@ -869,7 +902,11 @@
                 nSpr.position.set(bDir * polX, polY, -bDir * polZ);
                 const sSpr = textSprite([{ t: 'S', weight: 700, color: COL.spol, stroke: COL.spolKant, strokeWidth: 4.6 }], 0.62);
                 sSpr.position.set(-bDir * polX, polY, bDir * polZ);
-                poler.add(nSpr, sSpr);
+                const nMask = maskSprite('N', 0.62), sMask = maskSprite('S', 0.62);
+                nMask.position.copy(nSpr.position);
+                sMask.position.copy(sSpr.position);
+                poler.add(nMask, sMask, nSpr, sSpr);
+                falt.traverse((o) => { if (o.isMesh) utanforMask(o.material); });
 
                 // ── Måttlinje för spolens längd l (dubbelpil i fri yta under spolen) ──
                 const mz = 0.55, my = -1.62;

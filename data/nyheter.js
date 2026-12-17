@@ -107,6 +107,72 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-18-vintergatans-sista-fyrverkeri",
+    date: "2026-12-18",
+    title: "Stjärnhopar födda samtidigt avslöjar när Vintergatan slukade sin sista stora granne",
+    deck: "För omkring elva miljarder år sedan störtade en mindre galax in i den unga Vintergatan. Nio klotformiga stjärnhopar som bildades samtidigt visar nu när det hände, och forskarna menar att den jättelika stjärnhopen omega Centauri är vad som finns kvar av den uppslukade galaxens centrum.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-18-vintergatans-sista-fyrverkeri.jpg",
+    imageAlt: "Ett tätt, nästan runt moln av tiotusentals stjärnor mot svart rymd. Mitten är så tät att den lyser vitt, och utåt glesnar stjärnorna, som är vita, blåaktiga och orangeröda.",
+    imageCredit: "Foto: ESO (CC BY 4.0). Den centrala delen av den klotformiga stjärnhopen omega Centauri, fotograferad med kameran Wide Field Imager på MPG/ESO:s 2,2-metersteleskop vid La Silla i Chile (2008). Beskuren till bredformat.",
+    tags: ["astronomi", "vintergatan", "galaxer", "klotformiga stjärnhopar", "omega centauri", "gaia-enceladus", "stjärnbildning", "gravitation", "resonans", "gaia"],
+    sources: [
+      { name: "Phys.org: Clearest evidence yet of Milky Way's last 'galactic firework' (Royal Astronomical Society, 16 december 2026)", url: "https://phys.org/news/2026-12-clearest-evidence-milky-galactic-firework.html" },
+      { name: "Monthly Notices of the Royal Astronomical Society: studien i fulltext (öppen, CC BY 4.0)", url: "https://academic.oup.com/mnras/article/doi/10.1093/mnras/stag2079/9209914" },
+      { name: "arXiv: förtrycket av studien (april 2026)", url: "https://arxiv.org/abs/2604.14502" },
+      { name: "ESO: Omega Centauri (pressbild och fakta om stjärnhopen)", url: "https://www.eso.org/public/news/eso0844/" }
+    ],
+    research: {
+      citation: "C. F. P. Laporte och M. D. A. Orkney, ”The last Galactic firework: timing the last significant merger and its starburst with stars, globular clusters, and ωCentauri”, Monthly Notices of the Royal Astronomical Society 554 (2), stag2079 (publicerad 16 december 2026), DOI 10.1093/mnras/stag2079.",
+      url: "https://doi.org/10.1093/mnras/stag2079"
+    },
+    larare: {
+      moment: [
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" },
+        { label: "Stjärnbildning", href: "katalog.html?id=fy2-5.6" },
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" },
+        { label: "Resonans", href: "katalog.html?id=fy2-2.6" }
+      ],
+      fragor: [
+        "Metalliciteten anges som $[\\mathrm{Fe/H}] = \\lg\\left(\\dfrac{(N_\\mathrm{Fe}/N_\\mathrm{H})_\\text{stjärna}}{(N_\\mathrm{Fe}/N_\\mathrm{H})_\\text{solen}}\\right)$, där $N$ är antalet atomer. Hur stor andel av solens järnhalt har en stjärna med $[\\mathrm{Fe/H}] = -1{,}2$? Varför kan metalliciteten användas som en ungefärlig klocka för när en stjärna bildades?",
+        "Stjärnhoparnas medelålder anges som 11,0 ± 0,1 miljarder år med en systematisk osäkerhet på ytterligare ± 1,5 miljarder år. Förklara skillnaden mellan de två osäkerheterna. Varför kan forskarna ändå säga att hoparna föddes inom några hundra miljoner år från varandra?",
+        "Enligt studiens modell bildade den uppslukade galaxen stjärnor med en sammanlagd massa på omkring $4 \\cdot 10^{8}$ solmassor, medan Vintergatan i dag har en stjärnmassa på omkring $6 \\cdot 10^{10}$ solmassor. Hur många gånger större är Vintergatans stjärnmassa i dag? Varför var skillnaden mindre vid krocken för elva miljarder år sedan?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Vintergatan har vuxit genom att svälja mindre galaxer. Den senaste stora måltiden har ett krångligt namn: Gaia-Sausage-Enceladus, ofta förkortat GSE. Resterna av den galaxen pekades ut 2018 i mätningar från rymdteleskopet Gaia, som kartlägger stjärnornas positioner och rörelser. Dess stjärnor går inte runt i Vintergatans skiva som solen, utan rör sig i långsträckta banor som för dem in nära centrum och ut igen. Nu har två astronomer, Chervin Laporte vid CNRS och Observatoire de Paris och Matthew Orkney vid Institutet för kosmosvetenskap vid Barcelonas universitet (ICCUB), tidsbestämt krocken med en ny metod. Studien publicerades i den granskade tidskriften <em>Monthly Notices of the Royal Astronomical Society</em> den 16 december.' },
+
+      { type: 'h2', text: 'En krock som tände nya stjärnor' },
+      { type: 'p', html: 'När två gasrika galaxer krockar pressas gasen ihop, och i den täta gasen kan stjärnor bildas i en snabb takt. Det kallas ett stjärnbildningsutbrott. Datorsimuleringar har länge förutsagt att krocken med GSE borde ha gett ett sådant utbrott i den unga Vintergatans inre delar. Problemet är att utbrottet var kort, bara några hundra miljoner år, och att det skedde för elva miljarder år sedan. Åldern på enskilda stjärnor går inte att mäta så noga. Ett fel på tio procent i åldern är redan omkring en miljard år, och då suddas ett kort utbrott ut till en jämn bakgrund.' },
+      { type: 'p', html: 'Forskarna vände sig därför till klotformiga stjärnhopar: täta, runda klot av tiotusentals upp till miljontals stjärnor som hålls ihop av sin egen gravitation. Alla stjärnor i en hop föddes ungefär samtidigt, ur samma gasmoln. Tunga stjärnor förbrukar sitt bränsle fortare än lätta, så ju äldre hopen är, desto lättare är de tyngsta stjärnor som fortfarande omvandlar väte till helium i sitt centrum. Genom att jämföra hopens stjärnor med modeller av stjärnors utveckling kan åldern bestämmas med en noggrannhet på omkring fem procent. Studien bygger på en katalog där 55 hopars åldrar har bestämts på samma sätt.' },
+
+      { type: 'h2', text: 'Nio hopar med samma födelsedag' },
+      { type: 'p', html: 'Bland Vintergatans egna hopar hittade forskarna nio som har nästan exakt samma ålder och en kemisk sammansättning som passar med gas från den unga Vintergatans inre delar. De föddes, enligt medelvärdet, för 11,0 miljarder år sedan, och spridningen i ålder är så liten att den ryms inom några hundra miljoner år. Forskarna har döpt gruppen till Tainá, ett ord från tupí-guaraní som betyder ”stjärna” eller ”morgonstjärna”. Hoparna har banor av alla slag, från sådana som går runt i skivan till sådana som rör sig huller om buller. Det stämmer med simuleringar där gas i en våldsam krock förlorar en stor del av sin rotation och faller in mot galaxens centrum, där nya stjärnor föds.' },
+      { type: 'p', html: 'Den absoluta åldern är osäkrare än så. Modellerna för stjärnors utveckling kan förskjuta alla åldrar med 1,5 till 2 miljarder år. Men felet flyttar alla hopar ungefär lika mycket, och därför är det hoparnas ålder i förhållande till varandra som bär resultatet.' },
+      { type: 'p', html: 'Samma tidpunkt dyker upp på två andra ställen. De fyra hopar som hör till GSE och som har högst halt av tyngre grundämnen är i genomsnitt 10,9 miljarder år gamla. Forskarna tolkar det som att stjärnbildningen tog fart i båda galaxerna samtidigt, under det första närmandet. Dessutom har forskarna, med enskilda stjärnor vars åldrar och rörelser är kända från kartläggningar med teleskopet LAMOST i Kina och från Gaia, undersökt hur stjärnornas rörelse beror på deras metallicitet, alltså halten av grundämnen tyngre än helium. Stjärnor med låg metallicitet rör sig huller om buller, medan stjärnor med högre metallicitet går runt i skivan. Övergången sker tvärt, och forskarna tolkar den som spåret av krocken. Stjärnorna med just den metalliciteten är omkring elva miljarder år gamla.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-18-vintergatans-sista-fyrverkeri-2.jpg', alt: 'Konstnärlig bild av en ljus, virvlande galax i gult och blått mot mörk rymd. Mot mitten lyser några klara punkter. En bit ut till höger sitter en ljus prick, och en förstorad cirkel bredvid visar ett runt stjärnmoln med etiketten ωCen.', caption: 'Så kan krocken ha sett ut: den unga Vintergatan och den inträngande galaxen, med de nyfödda klotformiga stjärnhoparna som klara punkter nära centrum. Den förstorade cirkeln visar omega Centauri (ωCen), som forskarna menar var den inträngande galaxens kärna. Bilden är en illustration, inte en observation.', credit: 'Illustration: Matthew Orkney (ICCUB) och Chervin Laporte (CNRS), med bildmaterial från NASA, ESA och Hubble Heritage Team (STScI/AURA), tack till A. Cool och J. Anderson (CC BY 4.0).' },
+
+      { type: 'h2', text: 'Skivan fanns redan före krocken' },
+      { type: 'p', html: 'Några av Vintergatans hopar är äldre än Tainá och går ändå runt i skivan. Den äldsta av dem, NGC&nbsp;6218, är omkring 13 miljarder år gammal. Hoparnas rörelser tyder på att Vintergatan redan var en roterande skiva när GSE kom, och att skivan började formas för mer än tolv miljarder år sedan.' },
+
+      { type: 'h2', text: 'Omega Centauri, en galaxkärna som bytt bana?' },
+      { type: 'p', html: 'Omega Centauri är Vintergatans största och mest massiva klotformiga stjärnhop, synlig för blotta ögat från södra halvklotet. Den är omkring 150&nbsp;ljusår i diameter och har länge betraktats som en udda fågel: dess stjärnor skiljer sig mycket åt i järnhalt, vilket tyder på flera generationer av stjärnbildning och är ovanligt i en klotformig hop. Redan för decennier sedan föreslog astronomer att den är kärnan i en galax som Vintergatan slukat. Enligt studien har den mest metallrika stjärnpopulationen i omega Centauri samma ålder, omkring elva miljarder år, och samma metallicitet som GSE:s fyra metallrikaste hopar. Det tyder på att hopen satt i GSE:s centrum.' },
+      { type: 'p', html: 'Det finns en hake. Omega Centauri går runt Vintergatans centrum åt motsatt håll mot de flesta stjärnor, och den ligger djupare ned i Vintergatans gravitationsfält än huvuddelen av GSE:s rester. Den bromsande verkan som omgivande materia har på en tung kropp genom gravitationen, så kallad dynamisk friktion, kan visserligen få hopen att sjunka djupare, men den gör banan mer långsträckt och ger den ingen tydlig rotation åt något håll. Forskarna menar att något mer än dynamisk friktion måste ha verkat och föreslår Vintergatans stav, den avlånga samling stjärnor i centrum vars form roterar som en helhet. En kropp som rör sig kring centrum får regelbundna gravitationsknuffar när staven roterar förbi. Kommer knuffarna i takt med kroppens eget omlopp kan de, som knuffar på en gunga i rätt ögonblick, gradvis ändra både banans energi och dess rörelseriktning. Forskarna hänvisar till simuleringar där en sådan resonans vänder en stjärnas bana på omkring en miljard år. I Gaias data ser forskarna dessutom en smal korridor av stjärnor med låg metallicitet som leder från GSE:s rester mot omega Centauris bana. De kallar det själva preliminära belägg, som behöver bekräftas med fler mätningar.' },
+      { type: 'quote', html: 'Omega Centauris ursprung har varit ett mysterium och omdebatterat i nästan 40 år, men vi tror att vi kanske har knäckt koden.', cite: 'Chervin Laporte, CNRS, i Royal Astronomical Societys pressmeddelande' },
+
+      { type: 'h2', text: 'En metod som på sikt kan användas på andra galaxer' },
+      { type: 'p', html: 'Forskarna prövade metoden på simulerade galaxer som liknar Vintergatan, där krockarnas tidpunkt är känd, och fick fram rätt tid. På sikt hoppas de kunna använda den på Andromedagalaxen, om åldrarna på dess klotformiga stjärnhopar kan mätas noggrannare, till exempel med rymdteleskopet James Webb. Andra forskare har föreslagit ännu äldre krockar i Vintergatans barndom, och dem lämnar studien öppna.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Namnet Gaia-Sausage-Enceladus kommer från två forskargrupper som oberoende av varandra pekade ut galaxens rester 2018. Den ena såg att stjärnornas hastigheter bildade en avlång, korvliknande form (<em>sausage</em> på engelska), den andra döpte galaxen efter jätten Enkelados i den grekiska mytologin.',
+        'Omega Centauri tros innehålla upp till tio miljoner stjärnor och ligger omkring 17&nbsp;000&nbsp;ljusår bort. Den syns inte från Sverige, eftersom den står för långt söderut på himlen.',
+        'Astronomer kallar alla grundämnen tyngre än helium för ”metaller”, även kol och syre. De bildas i stjärnor och sprids när stjärnorna dör, så varje ny stjärngeneration föds ur gas med något högre metallicitet.',
+        'Tidsangivelsen elva miljarder år betyder att krocken skedde när universum var knappt tre miljarder år gammalt.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-17-lyktstritarens-katapult",
     date: "2026-12-17",
     title: "Lyktstritens ungar knäpper bort sina klibbiga droppar, de vuxna skjuter iväg dem med katapult",

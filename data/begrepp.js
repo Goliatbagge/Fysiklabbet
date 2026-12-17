@@ -5847,6 +5847,42 @@ window.BEGREPP = [
       { type: 'p', html: 'Materialforskare har försökt framställa resilin på konstgjord väg, eftersom ett så elastiskt material skulle kunna användas till exempel i medicinska implantat.' }
     ]
   },
+  {
+    id: 'metallicitet',
+    term: 'Metallicitet',
+    former: ['metallicitet', 'metalliciteten', 'metalliciteter', 'metallrik', 'metallrika', 'metallrikaste', 'metallfattig', 'metallfattiga'],
+    kort: 'Hur stor del av en stjärna som består av grundämnen tyngre än väte och helium. Astronomer kallar alla sådana ämnen för metaller, även kol och syre.',
+    relaterade: ['klotformig-stjarnhop', 'vintergatan', 'stjarnbildningsutbrott'],
+    body: [
+      { type: 'p', html: 'Strax efter big bang fanns nästan bara väte och helium. Nästan alla tyngre grundämnen, som kol, syre, kisel och järn, har bildats senare: i stjärnornas inre, när stjärnor exploderar och när neutronstjärnor krockar. De sprids ut i rymden när stjärnor exploderar eller blåser bort sina yttre lager. Astronomer slår ihop alla dessa ämnen till en grupp och kallar dem ”metaller”, fast en kemist bara skulle kalla en del av dem det. Metalliciteten säger hur mycket av en stjärna som består av metaller i den betydelsen.' },
+      { type: 'p', html: 'Metalliciteten mäts i stjärnans ljus. Varje grundämne absorberar ljus vid sina egna våglängder, och mörka linjer i stjärnans spektrum visar hur mycket som finns. Oftast jämför man järnhalten med solens och anger den som en logaritm, [Fe/H]. Värdet 0 betyder samma järnhalt som solen, −1 en tiondel och −2 en hundradel.' },
+      { type: 'p', html: 'Eftersom varje generation stjärnor lämnar efter sig lite mer metaller i gasen, föds nya stjärnor oftast med högre metallicitet än gamla. Metalliciteten fungerar därför som en grov klocka. De mest metallfattiga stjärnor som hittats i Vintergatan har mindre än en tiotusendel av solens järnhalt. Klockan går dock olika fort i olika galaxer: i en liten galax bildas stjärnor långsammare, så där kan en stjärna vara lika gammal som en stjärna i Vintergatan men ha lägre metallicitet.' }
+    ]
+  },
+  {
+    id: 'stjarnbildningsutbrott',
+    term: 'Stjärnbildningsutbrott',
+    former: ['stjärnbildningsutbrott', 'stjärnbildningsutbrottet', 'stjärnbildningsutbrotten'],
+    kort: 'En kort period då en galax bildar nya stjärnor mycket snabbare än vanligt, ofta för att gasen pressats ihop när två galaxer krockat.',
+    relaterade: ['metallicitet', 'klotformig-stjarnhop', 'vintergatan'],
+    body: [
+      { type: 'p', html: 'Stjärnor föds i kalla moln av gas och stoft. Om ett moln blir tillräckligt tätt drar gravitationen ihop det, och i de tätaste klumparna blir trycket och temperaturen så höga att fusion tänds. I en lugn galax som Vintergatan bildas i dag varje år nya stjärnor med en sammanlagd massa av ett par solmassor.' },
+      { type: 'p', html: 'När två gasrika galaxer krockar ändras det. Gasmolnen kolliderar, förlorar rörelse och samlas mot galaxernas centrum, och gasen pressas ihop. Då kan stjärnbildningen öka tiofalt eller mer under någon eller några hundra miljoner år, vilket är kort i en galax liv. Det kallas ett stjärnbildningsutbrott, på engelska <em>starburst</em>. Galaxer mitt i ett sådant utbrott lyser starkt av unga, heta stjärnor och av stoft som värms av dem.' },
+      { type: 'p', html: 'Utbrott i Vintergatans förflutna är svåra att se, eftersom åldern på enskilda gamla stjärnor sällan går att bestämma bättre än på tio procent när. Klotformiga stjärnhopar hjälper, eftersom alla stjärnor i en hop föddes samtidigt och hopens ålder därför går att mäta noggrannare. Föds flera hopar på en gång avslöjar de att ett utbrott har ägt rum.' }
+    ]
+  },
+  {
+    id: 'dynamisk-friktion',
+    term: 'Dynamisk friktion',
+    former: ['dynamisk friktion', 'dynamiska friktionen'],
+    kort: 'Att en tung kropp som rör sig genom ett hav av stjärnor eller mörk materia bromsas, eftersom dess gravitation drar ihop materia bakom den som sedan drar den bakåt.',
+    relaterade: ['stjarnbildningsutbrott', 'klotformig-stjarnhop', 'mork-materia'],
+    body: [
+      { type: 'p', html: 'Vanlig friktion uppstår när två ytor gnider mot varandra. Dynamisk friktion har inget med ytor att göra. Tänk dig en tung båt som glider fram genom ett fält av flytande bollar som dras mot båten. När båten har passerat har bollarna hunnit samlas i ett tätare stråk bakom den, och det stråket drar i båten bakåt. I rymden är det gravitationen som drar, och bollarna är stjärnor, gas och mörk materia.' },
+      { type: 'p', html: 'Ju tyngre kroppen är, desto mer materia samlar den bakom sig och desto starkare bromsas den. En liten galax eller en tung stjärnhop som kretsar kring en större galax förlorar därför energi och sjunker gradvis in mot centrum, ungefär som en satellit i en låg bana som bromsas av atmosfären. En lätt stjärna märker nästan ingenting.' },
+      { type: 'p', html: 'Effekten räknades ut av astrofysikern Subrahmanyan Chandrasekhar på 1940-talet. Den förklarar varför stora galaxer till slut slukar sina små följeslagare, och varför supermassiva svarta hål i två galaxer som slås ihop kan sjunka in mot den nya galaxens mitt och mötas där.' }
+    ]
+  },
 ];
 
 

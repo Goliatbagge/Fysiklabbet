@@ -2061,6 +2061,14 @@ button.lab-card-disabled { pointer-events: none; }
     max-width: none;
 }
 
+/* En tabell direkt under en simulering centreras under den (fy2-3.7).
+   fit-content + auto-marginal: en för bred tabell skrollar som vanligt. */
+.lab-minisim + .lab-tabell > table {
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
 /* Mobil: tätare celler, så att fler tabeller ryms helt utan att behöva
    scrollas — och en smal, synlig scrollbar under dem som ändå måste. */
 @media (max-width: 560px) {

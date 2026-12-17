@@ -25001,6 +25001,7 @@
             'en galvanometer. Nålen slår ut när magneten och spolen rör sig i förhållande ' +
             'till varandra, åt olika håll när de närmar sig och avlägsnar sig.');
         var card = k.card, canvas = k.canvas, ctx = k.ctx, info = k.info;
+        canvas.style.touchAction = 'pan-y';   // sidledsdrag och dubbeltryck går till simuleringen
         var INK = '#1f2530', BLA = '#2563c9', KOPPAR = '#c98a52', KOPPAR_M = '#7d4f28';
         var A = 2.6, LM = 6.8, NV = 10, DV = 0.58;      // cm
         var PXCM, MHL, MHB, SHL, SR;        // px, sätts i valjStorlek
@@ -25073,7 +25074,7 @@
             sl.val.textContent = msTal(parseFloat(sl.input.value), 0) + ' cm/s';
         }
         var TXT = {
-            start: 'Dra i magneten eller i spolen, eller använd knappen. Förutsäg först: när ger galvanometern utslag?',
+            start: 'Dra i magneten eller i spolen, eller använd knappen. Dubbelklicka på magneten för att vända den. Förutsäg först: när ger galvanometern utslag?',
             still: 'Magneten och spolen står stilla i förhållande till varandra: inget utslag, hur nära de än är.',
             bada: 'Båda rör sig, men inte i förhållande till varandra: inget utslag.'
         };
@@ -25304,7 +25305,7 @@
             if (!t) return;
             auto = null;
             st.mmal = st.mx; st.smal = st.sx;
-            drag = { typ: t, x: p.x, m: st.mx, s: st.sx, ptr: e.pointerId };
+            drag = { typ: t, x: p.x, flytt: 0, m: st.mx, s: st.sx, ptr: e.pointerId };
             canvas.style.cursor = 'grabbing';
             try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
             e.preventDefault();
@@ -25315,6 +25316,7 @@
             if (!drag) { canvas.style.cursor = traff(p) ? 'grab' : 'default'; return; }
             if (e.pointerId !== drag.ptr) return;
             var d = p.x - drag.x;
+            drag.flytt = Math.max(drag.flytt, Math.abs(d));
             if (badaChk.checked) {
                 d = begransa(d, Math.max(geo.min - drag.m, geo.smin - drag.s), Math.min(geo.max - drag.m, geo.smax - drag.s));
                 st.mmal = drag.m + d; st.smal = drag.s + d;
@@ -25322,9 +25324,19 @@
             else st.smal = begransa(drag.s + d, geo.smin, geo.smax);
             kick();
         });
+        // Dubbelklick (eller dubbeltryck på en pekskärm) på magneten vänder den.
+        // Egen räkning i stället för dblclick, som inte kommer på alla mobiler.
+        var sistaKlick = -1e9;
+        function vand() {
+            st.dir = -st.dir;
+            sistRorelse = 'start'; syncText(); render();
+        }
         function slut(e) {
             if (!drag || e.pointerId !== drag.ptr) return;
+            var klick = e.type === 'pointerup' && drag.typ === 'm' && drag.flytt < 6;
             drag = null;
+            if (klick && e.timeStamp - sistaKlick < 450) { sistaKlick = -1e9; vand(); }
+            else sistaKlick = klick ? e.timeStamp : -1e9;
             canvas.style.cursor = 'default';
             syncKnapp();
             kick();
@@ -25343,10 +25355,7 @@
             } else auto = { vad: 'mx', mal: begransa(st.sx, geo.min, geo.max), v: 0 };
             kick();
         });
-        vandBtn.addEventListener('click', function () {
-            st.dir = -st.dir;
-            sistRorelse = 'start'; syncText(); render();
-        });
+        vandBtn.addEventListener('click', vand);
         omBtn.addEventListener('click', function () { nollstall(); syncKnapp(); syncText(); render(); });
         badaChk.addEventListener('change', syncKnapp);
         sl.input.addEventListener('input', syncKnapp);

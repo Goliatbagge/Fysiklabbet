@@ -475,6 +475,14 @@
         '.minisim-slider::-moz-range-thumb{width:12px;height:12px;border-radius:50%;',
         '  background:#c95f26;border:2px solid #07090f;cursor:pointer;}',
         '.minisim-slider:focus-visible{outline:2px solid #7aa2e0;outline-offset:4px;}',
+        /* Kryssrutor uppe till höger på scenen; på smal skärm under bilden. */
+        '.ms-scenval{position:absolute;top:8px;right:8px;z-index:4;display:flex;flex-direction:column;',
+        '  align-items:flex-start;gap:1px;padding:4px 8px;background:rgba(253,250,243,0.72);',
+        '  border:1px solid #d8cdb8;border-radius:8px;}',
+        '.ms-scenval .minisim-check{font-size:12px;line-height:1.35;padding:0;margin:0;gap:5px;}',
+        '.ms-scenval .minisim-check input{width:13px;height:13px;margin:0;}',
+        '@media (max-width:600px){.ms-scenval{position:static;border:none;border-top:1px solid #ddd3c0;',
+        '  border-radius:0;gap:4px;padding:7px 11px;}.ms-scenval .minisim-check{font-size:13px;}}',
         /* Fullskärmsknapp — samma utseende som .fs-btn på sims-sidorna
            (vit cirkel, ink-ikon, uppe till vänster på scenen). */
         '.minisim-fsbtn{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:50%;',
@@ -24507,7 +24515,7 @@
             controls.appendChild(b);
             return b;
         }
-        function mkCheck(text, on) {
+        function mkCheck(text, on, plats) {
             var l = document.createElement('label');
             l.className = 'minisim-check';
             var c = document.createElement('input');
@@ -24515,16 +24523,20 @@
             c.checked = !!on;
             l.appendChild(c);
             l.appendChild(document.createTextNode(' ' + text));
-            controls.appendChild(l);
+            plats.appendChild(l);
             return c;
         }
         var ovanBtn = mkBtn('Ovanifrån');
         var sidaBtn = mkBtn('Från sidan');
         var snettBtn = mkBtn('Snett ovanifrån');
         var snurrBtn = mkBtn('Snurra');
-        var stromChk = mkCheck('Visa strömmen', true);
-        var faltChk = mkCheck('Visa fältlinjerna', true);
-        var runtChk = mkCheck('Fältlinjer runt hela slingan', true);
+        // Kryssrutorna ligger uppe till höger på scenen (under den på smal skärm).
+        var val = document.createElement('div');
+        val.className = 'ms-scenval';
+        scene.appendChild(val);
+        var stromChk = mkCheck('Visa strömmen', true, val);
+        var faltChk = mkCheck('Visa fältlinjerna', true, val);
+        var runtChk = mkCheck('Fältlinjer runt hela slingan', false, val);
         card.appendChild(controls);
 
         var info = document.createElement('div');
@@ -24785,6 +24797,7 @@
             fältPlan(0, ROD, huvud);
             fältPlan(Math.PI / 3, RODSVAG, runt);
             fältPlan(2 * Math.PI / 3, RODSVAG, runt);
+            runt.visible = runtChk.checked;
             // fältlinjen längs axeln
             var axelRor = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 2 * YMAX, 10), ROD);
             huvud.add(axelRor);

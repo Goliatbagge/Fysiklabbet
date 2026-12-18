@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.8 Inducerad ström och Lenz lag** (pushat
+  2026-12-18). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (CMCYo4rh1Go):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.8&block=genomgang-film`
+  Ledaren på skenorna, Lenz lag steg för steg med magneten och slingan, och
+  varför en magnet faller långsamt genom ett kopparrör och en aluminiumring
+  skjuts upp från en spole. Kan nämnas som en kort rad under "Nytt på
+  Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 6.2 Sinus och cosinus** (pushat 2026-12-17).
   Den andra genomgångsfilmen i matematik. Kapitel 6 i Matematik nivå 1c,
   inbäddad överst i avsnittet och på YouTube i spellistan Matematik nivå 1c

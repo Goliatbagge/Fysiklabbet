@@ -1,0 +1,55 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-18) ===
+03:15:07  [idag] Dagens nyhet finns (förberedd i går).
+03:15:07  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-18) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:32:15  [idag] Morgondagens nyhet är klar och committad på grenen `nyhetsjobb` (705a88ee). Jag har inte pushat och inte skickat något mejl.
+03:32:15  [idag] 
+03:32:15  [idag] **Artikel:** ”Tre forskargrupper ser supraledning strax under fryspunkten i en förening av lantan, skandium och väte”. Kategori Materialfysik, datum 2026-12-19. Gårdagens artikel var astronomi, så området skiljer sig.
+03:32:15  [idag] 
+03:32:15  [idag] - **Nyheten:** Den 16 december publicerade Nature tre studier om samma förening av lantan, skandium och väte. Den bärs upp av studien från Max Planck-instituten (Du m.fl.), som är öppen och som jag läst i sin helhet. Resistansen börjar falla vid 258–267 K, alltså ungefär −15 till −6 °C, och når noll först vid högst 243 K. Det kräver ett tryck på 240–260 GPa.
+03:32:15  [idag] - **De andra källorna:** De två kinesiska studierna ligger bakom betalvägg. Jag har bara läst sammanfattningarna, och artikeln säger bara det som står i dem. Båda grupperna kommer från Jilin University. Förtrycket från Semenok m.fl. är med som motröst: sju försök gav inga spår av supraledning mellan 245 och 300 K.
+03:32:15  [idag] - **Uppföljning:** Artikeln följer upp nyheten från 2026-09-30 om samma förening. Då fanns bara beräkningen och ett förtryck av mätningen.
+03:32:15  [idag] - **Granskning:** Både utgivaren och fysikgranskaren svarade först RÄTTA FÖRST. Allt är infört, bland annat att skilja på när motståndet börjar falla och när det är noll, H₃S i stället för bara svavelväte, Semenoks temperaturintervall och källor till de två artiklar som Nature drog tillbaka. Vid efterkontrollen godkände fysikgranskaren. Utgivaren hade kvar en mening i ordlistan, och den har jag ändrat ordagrant som utgivaren skrev. Utgivaren sa att artikeln sedan kunde publiceras. Ingen av dem har läst den slutliga meningen igen, men den är strängare formulerad än den version fysikgranskaren godkände.
+03:32:15  [idag] - **Bilder:** Huvudbilden är AI-genererad, eftersom jag inte hittade något fritt foto av en diamantstädcell i användbar storlek. Den bild som användes den 30 september ville jag inte ta igen. I brödtexten ligger två utsnitt ur studiens figurer (CC BY 4.0).
+03:32:15  [idag] - **Ordlistan:** Två nya begrepp, typ II-supraledare och fokuserad jonstråle.
+03:32:15  [idag] - **Kön:** Två nya uppslag, självlärande mekaniska kretsar (Phys. Rev. E) och signaler gömda i havsljud. Brevteasern om flytvästen är orörd.
+03:32:15  [idag] - **Kontroller:** Navigationen och ordlistan klarar sina verifierare, och formlerna står i rätt fält. Jag tittade på artikeln i en skärmdump från en tillfällig server i arbetskatalogen, och den ser rätt ut.
+03:32:15  [idag] - **Kvar sedan tidigare:** `verify-sprak.js` hittar fyra fel av typen ”X gånger mindre” och `verify-nbsp-enhet.js` vanliga mellanslag mellan tal och enhet. Ingen av träffarna ligger i dagens artikel, och jag rörde dem inte.
+03:32:15  [idag] 
+03:32:15  [idag] Bygget ändrade radsluten i `katalog/dela/` och `i18n/`. Jag återställde de filerna, så committen innehåller bara nyhetsfilerna.
+03:32:16  [idag] Claude avslutade med kod 0
+03:32:18  [idag] Auto-merging feed.xml
+03:32:18  [idag] CONFLICT (content): Merge conflict in feed.xml
+03:32:18  [idag] Auto-merging sitemap.xml
+03:32:18  [idag] error: could not apply 705a88ee... Nyhet 2026-12-19: supraledning strax under fryspunkten i lantan-skandiumhydrid (tre studier i Nature)
+03:32:18  [idag] hint: Resolve all conflicts manually, mark them as resolved with
+03:32:18  [idag] hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+03:32:18  [idag] hint: You can instead skip this commit: run "git rebase --skip".
+03:32:18  [idag] hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+03:32:18  [idag] hint: Disable this message with "git config set advice.mergeConflict false"
+03:32:18  [idag] Could not apply 705a88ee... # Nyhet 2026-12-19: supraledning strax under fryspunkten i lantan-skandiumhydrid (tre studier i Nature)
+03:32:18  [idag] OG-delningssidor: 195 skrivna i nyheter/dela/
+03:32:19  [idag] Avsnittsdelning: 615 skrivna i katalog/dela/
+03:32:19  [idag] feed.xml: 20 artiklar i RSS-flödet
+03:32:19  [idag] sitemap.xml: 1463 URL:er (194 artiklar + 479 begrepp + 615 avsnitt + 16 prov + 14 repetitionspaket + sidorna)
+03:32:19  [idag] data/en/begrepp-sok.js: 328 begrepp
+03:32:19  [idag] i18n/manifest.js: 37 överlägg, 17 sidordlistor, 8 gemensamma
+03:32:19  [idag] data/begrepp-sok.js: 479 begrepp, 169 kB (hela ordlistan: 948 kB)
+03:32:19  [idag] warning: in the working copy of 'feed.xml', LF will be replaced by CRLF the next time Git touches it
+03:32:22  [idag] [detached HEAD a49b4fa7] Nyhet 2026-12-19: supraledning strax under fryspunkten i lantan-skandiumhydrid (tre studier i Nature)
+03:32:22  [idag]  12 files changed, 165 insertions(+), 1 deletion(-)
+03:32:22  [idag]  create mode 100644 nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten-2.jpg
+03:32:22  [idag]  create mode 100644 nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten-3.jpg
+03:32:22  [idag]  create mode 100644 nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten.jpg
+03:32:22  [idag]  create mode 100644 nyheter/dela/2026-12-19-supraledning-vid-fryspunkten.html
+03:32:22  [idag] Rebase-konflikt i genererade filer löst genom ombyggnad.
+03:32:27  [idag] Pushat till main.
+03:32:27  [idag] Artikel 2026-12-19 pushad: 2026-12-19-supraledning-vid-fryspunkten
+03:33:57  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-19-supraledning-vid-fryspunkten
+03:33:57  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-19).
+03:33:57  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:35:01  [idag] Mejlet för granskning av artikeln om supraledning (2026-12-19) är skickat till [ägaren], och kvittofilen är skriven.
+03:35:01  [idag] Claude avslutade med kod 0
+03:35:01  [idag] Mejlet till ägaren är skickat.
+03:35:01  [idag] === Nyhetsjobb: slut ===

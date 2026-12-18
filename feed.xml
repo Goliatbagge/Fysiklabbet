@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Thu, 17 Dec 2026 20:44:24 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 02:30:37 GMT</lastBuildDate>
+    <item>
+      <title>Stjärnhopar födda samtidigt avslöjar när Vintergatan slukade sin sista stora granne</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-18-vintergatans-sista-fyrverkeri</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-18-vintergatans-sista-fyrverkeri</guid>
+      <pubDate>Fri, 18 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Astronomi</category>
+      <description>För omkring elva miljarder år sedan störtade en mindre galax in i den unga Vintergatan. Nio klotformiga stjärnhopar som bildades samtidigt visar nu när det hände, och forskarna menar att den jättelika stjärnhopen omega Centauri är vad som finns kvar av den uppslukade galaxens centrum.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-18-vintergatans-sista-fyrverkeri.jpg" length="655458" type="image/jpeg"/>
+    </item>
     <item>
       <title>Lyktstritens ungar knäpper bort sina klibbiga droppar, de vuxna skjuter iväg dem med katapult</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-17-lyktstritarens-katapult</link>
@@ -177,15 +186,6 @@
       <category>Partikelfysik</category>
       <description>Detektorn ATLAS vid CERN har sett fler protonkrockar än väntat där partiklarna, sett från händelsens eget tyngdpunktssystem, sprutar ut nästan lika mycket åt alla håll. Det är det mönster som instantoner, tunnling mellan olika former av fältet som håller ihop kvarkarna, har förutsagts ge. Resultatet är ännu inte granskat av andra forskare och räcker inte för att kallas en upptäckt.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-29-vakuumets-dolda-backar.jpg" length="570660" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Kvantbitar av atomer som sitter till vänster eller till höger</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-28-atomen-till-vanster-eller-hoger</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-28-atomen-till-vanster-eller-hoger</guid>
-      <pubDate>Sat, 28 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Kvantfysik</category>
-      <description>Fysiker i Kina har byggt en kvantprocessor där varje qubit är en enda rubidiumatom som sitter i den vänstra eller den högra av två små gropar i ett gitter av laserljus. Med hjälp av tunneleffekten kopplade de ihop 123 sådana atomer i ett sammanflätat rutnät och tog med den här sortens qubitar de första stegen mot en kvantdator som räknar genom att mäta.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-28-atomen-till-vanster-eller-hoger.jpg" length="198170" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

@@ -112,6 +112,8 @@ och får
 $$
 \text{andel} = \frac{\text{delen}}{\text{hela}}
 \quad\Longleftrightarrow\quad
+\text{andel} \cdot \text{hela} = \text{delen}
+\quad\Longleftrightarrow\quad
 \text{hela} = \frac{\text{delen}}{\text{andelen}}
 $$
 

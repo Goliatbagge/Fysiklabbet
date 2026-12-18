@@ -1,5 +1,5 @@
 ---
-kalla: 891dc5d7c0
+kalla: 81c903b145
 id: ma1c-6.2
 title: Sine and cosine
 course: Matematik nivå 1c
@@ -101,6 +101,15 @@ we use the sine of the angle:
 $$
 \sin 41\degree = \frac{6.1}{a}
 $$
+
+Now $a$ is in the denominator. First we multiply both sides by $a$, so
+that $a$ comes up out of the denominator:
+
+$$
+a \cdot \sin 41\degree = 6.1
+$$
+
+Then we divide both sides by $\sin 41\degree$:
 
 $$
 a = \frac{6.1}{\sin 41\degree} = 9.297\ldots \approx 9.3\ \mathrm{cm}

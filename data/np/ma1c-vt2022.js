@@ -879,7 +879,10 @@ window.NP_PROV['ma1c-vt2022'] = {
                 },
                 {
                     del: 'a', rubrik: 'Lös ut borrhålets längd',
-                    text: '$$L = \\dfrac{125}{\\cos 10{,}0\\degree} \\approx 126{,}93 \\approx 127\\ \\text{m}$$',
+                    varfor: '$L$ står i nämnaren. Först multipliceras båda led med $L$, så att $L$ kommer upp ur ' +
+                        'nämnaren, och sedan divideras båda led med $\\cos 10{,}0\\degree$.',
+                    text: '$$L \\cdot \\cos 10{,}0\\degree = 125$$\n\n' +
+                        '$$L = \\dfrac{125}{\\cos 10{,}0\\degree} \\approx 126{,}93 \\approx 127\\ \\text{m}$$',
                     delsvar: { del: 'a', text: 'Jonas måste borra minst ca $127$ m' },
                 },
                 {
@@ -893,6 +896,7 @@ window.NP_PROV['ma1c-vt2022'] = {
                 },
                 {
                     del: 'b', rubrik: 'Lös ut avståndet',
+                    varfor: 'Båda led multipliceras med $125$.',
                     text: '$$d = 125 \\cdot \\tan 10{,}0\\degree \\approx 22{,}0 \\approx 22\\ \\text{m}$$\n\n' +
                         '*Alternativ:* används borrhålets längd $127$ m från a) fås ' +
                         '$d = 127 \\cdot \\sin 10{,}0\\degree \\approx 22{,}4$ m — även det godtas.',

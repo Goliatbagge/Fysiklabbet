@@ -570,7 +570,8 @@ window.NP_PROV['fy2-vt2016'] = {
                     varfor: 'de Broglievåglängden kopplar partikelns våglängd till dess rörelsemängd, ' +
                         '$\\lambda = h/(mv)$. Vi vet vilken våglängd vi vill ha — då kan vi räkna ut ' +
                         'vilken hastighet elektronen måste få.',
-                    text: '$$\\lambda = \\dfrac{h}{m \\cdot v} \\quad \\Longrightarrow \\quad ' +
+                    text: '$$\\lambda = \\dfrac{h}{m \\cdot v} \\quad \\Longleftrightarrow \\quad ' +
+                        'm \\cdot v \\cdot \\lambda = h \\quad \\Longleftrightarrow \\quad ' +
                         'v = \\dfrac{h}{m \\cdot \\lambda}$$\n\n' +
                         'Mätvärden:\n\n' +
                         '$$\\left[ \\begin{array}{l} ' +

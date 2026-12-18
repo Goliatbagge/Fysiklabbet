@@ -111,6 +111,15 @@ $$
 \sin 41\degree = \frac{6{,}1}{a}
 $$
 
+Nu står $a$ i nämnaren. Först multiplicerar vi båda led med $a$, så att
+$a$ kommer upp ur nämnaren:
+
+$$
+a \cdot \sin 41\degree = 6{,}1
+$$
+
+Sedan dividerar vi båda led med $\sin 41\degree$:
+
 $$
 a = \frac{6{,}1}{\sin 41\degree} = 9{,}297\ldots \approx 9{,}3\ \mathrm{cm}
 $$

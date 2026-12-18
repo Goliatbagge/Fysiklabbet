@@ -1926,7 +1926,7 @@
 
     /* steg 1: variabeln (liten rubrik i grafit) */
     y = 118;
-    T.str('x=repets längd (m)', padL, y, null, 0.62);
+    T.str('x=repets längd (m)', padL, y, null, 0.62);  /* NÄMNAR-undantaget: beteckning, ingen omskrivning */
     T.stepEnd();
 
     /* steg 2: första butikens meterpris */
@@ -3525,6 +3525,8 @@
   reg(28, function (cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
     var A = [60, 236], B = [320, 236], C = [320, 56], D = [60, 56];
     var P = [320, 191];                         /* BP = 45, PC = 135 */
     var Q = [60 + 260 * 180 / 135, 236];        /* DP förlängd till y=236 */
@@ -3604,11 +3606,28 @@
     T.stepEnd();
 
     tanke(y, [
-      [['DC är 3 gånger BQ, så BQ är en']],
-      [['tredjedel av DC. I en rektangel']],
-      [['är motstående sidor lika: DC=AB.']]
+      [['BQ står i nämnaren. Först']],
+      [['multiplicerar jag båda led med']],
+      [['BQ, så att BQ kommer upp ur']],
+      [['nämnaren.']]
     ], 1.05);
-    y += 3.4 * F;
+    /* den obekanta står i nämnaren: först ·BQ, sedan /3 (se REGEL: DEN
+     * OBEKANTA I NÄMNAREN i handskrift.js) */
+    y = ekvOp(y, '·BQ', xx + 0.6 * F, function (yb) {
+      var x = T.fracH('DC', 'BQ', padL, yb);
+      x = T.str('·BQ', x, yb, BLUE);
+      x = T.str('=3', x, yb);
+      T.str('·BQ', x, yb, BLUE);
+    }, { dy: 3.9, dyRes: 3.2, dyVagg: 3.0, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('DC=3·BQ', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med 3.']],
+      [['I en rektangel är motstående']],
+      [['sidor lika: DC=AB.']]
+    ], 1.05);
+    y = ekvOp(y, '/3', xx + 0.6 * F, 'DC=3·BQ', { dyRes: 3.4, dyVagg: 3.4 });
     xx = T.str('BQ=', padL, y);
     xx = T.fracH('DC', '3', xx, y);
     xx = T.str('=', xx, y);
@@ -3655,6 +3674,7 @@
     T.underline(xe, y + 0.95 * F);
     T.stepEnd();
 
-    return { acts: acts, contentW: 640, lastBase: y + 1.9 * F, padL: padL };
+    return { acts: acts, contentW: 640, lastBase: y + 1.9 * F, padL: padL,
+             ekvval: 1 };
   });
 })();

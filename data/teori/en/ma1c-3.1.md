@@ -1,5 +1,5 @@
 ---
-kalla: be09ed10b6
+kalla: efd2321d19
 id: ma1c-3.1
 title: Per cent, per mille and ppm
 course: Matematik nivå 1c
@@ -109,6 +109,8 @@ and get
 
 $$
 \text{proportion} = \frac{\text{part}}{\text{whole}}
+\quad\Longleftrightarrow\quad
+\text{proportion} \cdot \text{whole} = \text{part}
 \quad\Longleftrightarrow\quad
 \text{whole} = \frac{\text{part}}{\text{proportion}}
 $$

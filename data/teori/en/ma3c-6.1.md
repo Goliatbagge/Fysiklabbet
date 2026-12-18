@@ -1,5 +1,5 @@
 ---
-kalla: 0b9a362d49
+kalla: dcaab481a8
 id: ma3c-6.1
 title: Trigonometry in right-angled triangles
 course: Matematik fortsättning nivå 1c
@@ -81,7 +81,20 @@ $$
 $$
 
 $$
-\sin 41^\circ = \frac{6.1\ \text{cm}}{a} \quad\Leftrightarrow\quad a = \frac{6.1\ \text{cm}}{\sin 41^\circ} = 9.297\ldots\ \text{cm} \approx 9.3\ \text{cm}
+\sin 41^\circ = \frac{6.1\ \text{cm}}{a}
+$$
+
+Now $a$ is in the denominator. First we multiply both sides by $a$, so
+that $a$ comes up out of the denominator:
+
+$$
+a \cdot \sin 41^\circ = 6.1\ \text{cm}
+$$
+
+Then we divide both sides by $\sin 41^\circ$:
+
+$$
+a = \frac{6.1\ \text{cm}}{\sin 41^\circ} = 9.297\ldots\ \text{cm} \approx 9.3\ \text{cm}
 $$
 
 **Answer:** 9.3 cm

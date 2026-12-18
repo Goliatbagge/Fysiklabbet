@@ -894,6 +894,51 @@ for (const typ of valda) {
   }
 }
 
+/* DEN OBEKANTA I NÄMNAREN (se REGEL i handskrift.js filhuvud, användar-
+ * krav 2026-12-18). Står den sökta storheten ensam i en nämnare
+ * (sin 41° = 6,1/a, E = h·c/λ) får lösningsraden "a = …" inte komma
+ * direkt: först en rad där båda led multiplicerats med storheten
+ * (a·sin 41° = 6,1), sedan divisionen. Kontrollen letar efter ett bråk
+ * med en ensam bokstavsstorhet i nämnaren och en senare rad i samma
+ * scen som börjar med den storheten och =, utan att storheten står
+ * multiplicerad (·a eller a·) någonstans däremellan. En rad som inte är
+ * en sådan omskrivning (räkning framåt, korsvis multiplikation, en
+ * enhetsräkning) märks med kommentaren "NÄMNAR-undantaget". */
+{
+  const filer = [path.join(ROOT, 'handskrift.js'), ...pennaFiler()];
+  const VAR = "[A-Za-zα-ωΔ](?:[_₀-₉a-zA-Z]{0,4})?";
+  const reFrac = new RegExp("frac[A-Za-z]*\\(\\s*'([^']*)'\\s*,\\s*'(" + VAR + ")'");
+  const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const hopp = [];
+  for (const f of filer) {
+    const rader = fs.readFileSync(f, 'utf8').split('\n');
+    for (let i = 0; i < rader.length; i++) {
+      if (/^\s*(\/\*|\*|\/\/)/.test(rader[i])) continue;
+      const m = rader[i].match(reFrac);
+      if (!m || /^(sin|cos|tan|lg|ln)/.test(m[2])) continue;
+      const v = esc(m[2]);
+      const losRe = new RegExp("str\\(\\s*'(?:\\s*⟺\\s*)?" + v + "\\s*=");
+      const multRe = new RegExp("·\\s*" + v + "(?![A-Za-z_])|(?:^|[^A-Za-z_])" + v + "\\s*·");
+      for (let j = i + 1; j < Math.min(rader.length, i + 45); j++) {
+        if (/function layout|registrera\(|reg\(\d/.test(rader[j])) break;
+        if (!losRe.test(rader[j])) continue;
+        if (!/NÄMNAR-undantaget/.test(rader[j]) &&
+            !multRe.test(rader.slice(i, j).join('\n'))) {
+          hopp.push(path.relative(ROOT, f) + ':' + (j + 1) + ': ' + rader[j].trim().slice(0, 60));
+        }
+        break;
+      }
+    }
+  }
+  if (hopp.length) {
+    felTot += hopp.length;
+    console.log('\n\x1b[31mFEL\x1b[0m  storheten löses ur nämnaren i ett hopp ' +
+                '(skriv först raden där båda led multiplicerats med den, ' +
+                'se REGEL DEN OBEKANTA I NÄMNAREN):');
+    hopp.forEach(r => console.log('      - ' + r));
+  }
+}
+
 /* TECKEN UTAN GLYF — en bokstav som saknas i GLYPHS ritas inte alls men
  * tar plats, så ordet får ett tomrum mitt i ("FÖRST RKS"). Det syns bara
  * i skärmdump, därför räknas missarna medan scenerna byggs. */

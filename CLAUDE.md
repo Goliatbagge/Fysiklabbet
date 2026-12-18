@@ -768,6 +768,14 @@ Så här bygger du scenen:
    stannar med noten kvar, och vid nästa klick tonar den ut, nästa regel
    tonar in och nästa led skrivs (användarkrav 2026-09-20, referens: NP
    Ma 2c VT 2018 uppgift 4b).
+3v. **Den obekanta i nämnaren löses ut i två steg.** `sin 41° = 6,1/a`
+   → (·a i båda led) → `a · sin 41° = 6,1` → (/sin 41° i båda led) →
+   `a = 6,1/sin 41°`, aldrig direkt till `a = 6,1/sin 41°`
+   (användarkrav 2026-12-18, referens `layoutHypotenusan`, `ma1c-6.2`
+   exempel 2). En formel som skrivs om med ⟺ får samma mellanled:
+   `E = h·c/λ ⟺ E·λ = h·c ⟺ λ = h·c/E`. Gäller pennlösning, textlösning,
+   provens `steg` och övningarnas lösningar. `verify-handskrift.js` ger
+   fel på hoppet; se REGEL "DEN OBEKANTA I NÄMNAREN" i filhuvudet.
 3k. **Olikhetstecknet vänds: blå OBS-not.** Varje gång en olikhet
    multipliceras eller divideras med ett negativt tal poppar den blå
    regelnoten "OBS! Vänd olikhetstecknet!" upp till höger om raden där

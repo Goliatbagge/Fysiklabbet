@@ -36,6 +36,7 @@
   if (!HK || !HK.registrera) return;
   var V = HK.verktyg;
   var mathTools = V.mathTools, mkTanke = V.mkTanke, mkMultIn = V.mkMultIn,
+      mkEkvOp = V.mkEkvOp,
       mkAxes = V.mkAxes, substRings = V.substRings, fadeRings = V.fadeRings,
       vecPil = V.vecPil, figurPil = V.figurPil, humanize = V.humanize,
       expFrac = V.expFrac, bigParen = V.bigParen, BLUE = V.BLUE;
@@ -867,7 +868,7 @@
       [['4·4·4=64, alltså är n=4.']]
     ]);
     y += 2.3 * F;
-    T.str('n=4', padL, y);
+    T.str('n=4', padL, y);  /* NÄMNAR-undantaget: jämförelse av nämnarna */
     T.stepEnd();
 
     y += 2.2 * F;
@@ -1980,6 +1981,8 @@
   reg(23, function (cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r, i;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
     /* A överst (vid markytan), B rakt under (djupet 125 m), C är
      * borrhålets slut — 220 px svarar mot 125 m */
     var A = [padL + 250, 170], B = [padL + 250, 390];
@@ -2033,11 +2036,29 @@
     T.stepEnd();
 
     tanke(y, [
-      [['L står i nämnaren. Jag löser']],
-      [['ut den: multiplicera med L och']],
-      [['dividera med cosinus.']]
+      [['L står i nämnaren. Först']],
+      [['multiplicerar jag båda led med']],
+      [['L, så att L kommer upp ur']],
+      [['nämnaren.']]
     ], 1.05);
-    y += 3.6 * F;
+    /* den obekanta står i nämnaren: först ·L, sedan division med
+     * cosinusvärdet (se REGEL: DEN OBEKANTA I NÄMNAREN i handskrift.js) */
+    y = ekvOp(y, '·L', r.x + 0.6 * F, function (yb) {
+      var x = T.str('cos 10,0°', padL, yb);
+      x = T.str('·L', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('125', 'L', x, yb);
+      T.str('·L', x, yb, BLUE);
+    }, { dy: 4.0, dyRes: 3.2, dyVagg: 4.0, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('L·cos 10,0°=125', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med']],
+      [['cos 10,0°. Då står L ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '/cos 10,0°', xx + 0.6 * F, 'L·cos 10,0°=125',
+              { dyRes: 3.4, dyVagg: 3.2 });
     xx = T.str('L=', padL, y);
     xx = T.fracH('125', 'cos 10,0°', xx, y);
     xx = T.str('=126,93...', xx, y);
@@ -2074,7 +2095,15 @@
       [['d står i täljaren, så jag']],
       [['multiplicerar båda led med 125.']]
     ], 1.05);
-    y += 3.6 * F;
+    /* operationen skrivs ut i båda lägena (se REGEL: EKVATIONSOPERATIONEN
+     * SKRIVS ALLTID UT) */
+    y = ekvOp(y, '·125', r.x + 0.6 * F, function (yb) {
+      var x = T.str('tan 10,0°', padL, yb);
+      x = T.str('·125', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('d', '125', x, yb);
+      T.str('·125', x, yb, BLUE);
+    }, { dy: 4.0, dyRes: 3.2, dyVagg: 4.0, vopt: { h0: 1.25, h1: 1.15 } });
     T.str('d=125·tan 10,0°=22,03...', padL, y);
     T.stepEnd();
 
@@ -2089,7 +2118,8 @@
     T.underline(xe, y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 620, lastBase: y + 1.4 * F, padL: padL };
+    return { acts: acts, contentW: 620, lastBase: y + 1.4 * F, padL: padL,
+             ekvval: 1 };
   });
 
   /* ---- Uppgift 24: kalkylbladet ----

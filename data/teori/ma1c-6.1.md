@@ -176,8 +176,14 @@ $$
 \tan 22\degree = \frac{5{,}0}{x}
 $$
 
-Nu står $x$ i nämnaren. Vi multiplicerar båda led med $x$ och dividerar
-sedan båda led med $\tan 22\degree$:
+Nu står $x$ i nämnaren. Först multiplicerar vi båda led med $x$, så att
+$x$ kommer upp ur nämnaren:
+
+$$
+x \cdot \tan 22\degree = 5{,}0
+$$
+
+Sedan dividerar vi båda led med $\tan 22\degree$:
 
 $$
 x = \frac{5{,}0}{\tan 22\degree} = 12{,}375\ldots \approx 12\ \text{l.e.}

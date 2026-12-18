@@ -514,6 +514,29 @@
  * med relationstecknet först på fortsättningsraden.
  * Referensimpl: layoutParentesekv (−12x² i båda led, arkets bredaste rad).
  *
+ * ⚠️ REGEL (DEN OBEKANTA I NÄMNAREN, användarkrav 2026-12-18): står den
+ * sökta storheten ensam i en nämnare löses den aldrig ut i ett hopp.
+ * sin 41° = 6,1/a  →  a = 6,1/sin 41°  döljer två operationer. Skriv:
+ *   1. ·a i båda led (egen rad med ekvOp, blått ·a efter vardera ledet),
+ *   2. raden a·sin 41° = 6,1,
+ *   3. /sin 41° i båda led (ekvOp, bråkrad med blå nämnare),
+ *   4. a = 6,1/sin 41° = …
+ * med en tankebubbla vid steg 1 ("a står i nämnaren. Först multiplicerar
+ * jag båda led med a, så att a kommer upp ur nämnaren.") och en vid
+ * steg 3. Referens: layoutHypotenusan (ma1c-6.2 exempel 2),
+ * layoutOkandsida b), layoutSinussida.
+ * När en FORMEL skrivs om med ⟺ (E = h·c/λ ⟺ … ⟺ λ = h·c/E) räknas det
+ * inte som en ekvationsoperation, men mellanledet ska ändå stå där:
+ * E = h·c/λ ⟺ E·λ = h·c ⟺ λ = h·c/E. Ryms kedjan inte på raden
+ * fortsätter den på nästa rad med ⟺ först (layoutKvantsprang,
+ * layoutPendelG, layoutHubble, layoutFramochtillbaka).
+ * Textlösningen följer med: samma mellanled, och i en exempellösning
+ * orden "Först multiplicerar vi båda led med a …". verify-handskrift.js
+ * ger fel på en lösningsrad "a = …" när a stått ensam i en nämnare och
+ * aldrig multiplicerats upp däremellan. En rad som inte är en sådan
+ * omskrivning (räkning framåt, korsvis multiplikation, enhetsräkning)
+ * märks med kommentaren NÄMNAR-undantaget.
+ *
  * REGEL (FÖRKORTNING OCH FÖRLÄNGNING SKRIVS I TVÅ DRAG, användar-
  * önskemål 2026-08-05): när ett bråk förkortas eller förlängs får pennan
  * ALDRIG skriva det färdiga uttrycket ("5/5" över "20/5") i ett svep.
@@ -9177,7 +9200,13 @@
     y += 2.9 * F;
     xx = T.str('v=', padL, y);
     xx = T.fracH('s', 't', xx, y);
-    xx = T.str(' ⟺ t=', xx, y);
+    xx = T.str(' ⟺ v·t=s', xx, y);
+    T.stepEnd();
+
+    /* t står i nämnaren: först multipliceras t upp, sedan divideras med
+     * v (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    y += 3.2 * F;
+    xx = T.str('⟺ t=', padL, y);
     T.fracH('s', 'v', xx, y);
     T.stepEnd();
 
@@ -12196,7 +12225,14 @@
     xx = T.fracH('delen', 'hela', xx, y);
     T.stepEnd();
 
-    var xf0 = T.str(' ⟺ ', xx, y);
+    /* andelen står i nämnaren: först multipliceras hela upp, sedan
+     * divideras med andelen (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    var xf0 = T.str(' ⟺ andel·hela=delen', xx, y);
+    T.stepEnd();
+
+    y += 3.2 * F;
+    yF = y;                       /* insättningsringen hamnar här */
+    xf0 = T.str('⟺ ', padL, y);
     var xf1 = T.str('hela=', xf0, y);
     xf1 = T.fracH('delen', 'andelen', xf1, y);
     T.stepEnd();
@@ -20397,11 +20433,29 @@
     T.stepEnd();
 
     tanke(y, [
-      [['Nu står x i NÄMNAREN. Då är']],
-      [['det tangensvärdet jag ska']],
-      [['dela med, inte gånga med.']]
+      [['Nu står x i NÄMNAREN. Först']],
+      [['multiplicerar jag båda led med']],
+      [['x, så att x kommer upp ur']],
+      [['nämnaren.']]
     ], 1.05);
-    y += 4.4 * F;
+    /* den obekanta står i nämnaren: först ·x i båda led, sedan
+     * division med funktionsvärdet (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    y = ekvOp(y, '·x', r.x + 0.6 * F, function (yb) {
+      var x = T.str('tan 22°', padL, yb);
+      x = T.str('·x', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('5,0', 'x', x, yb);
+      T.str('·x', x, yb, BLUE);
+    }, { dy: 4.4, dyRes: 3.2, dyVagg: 4.4, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('x·tan 22°=5,0', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med']],
+      [['tan 22°. Då står x ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '/tan 22°', xx + 0.6 * F, 'x·tan 22°=5,0',
+              { dyRes: 3.4, dyVagg: 3.2 });
     xx = T.str('x=', padL, y);
     xx = T.fracH('5,0', 'tan 22°', xx, y);
     T.str('=12,375...', xx, y);
@@ -20521,6 +20575,8 @@
   function layoutHypotenusan(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
 
     var A = [padL + 60, 300], C = [padL + 250, 300], B = [padL + 250, 180];
     /* triangeln är given i uppgiften: den står färdig från början (REGEL
@@ -20553,10 +20609,29 @@
     T.stepEnd();
 
     tanke(y, [
-      [['a står i nämnaren, så det är']],
-      [['sinusvärdet jag ska dela med.']]
+      [['a står i nämnaren. Först']],
+      [['multiplicerar jag båda led med']],
+      [['a, så att a kommer upp ur']],
+      [['nämnaren.']]
     ], 1.05);
-    y += 4.4 * F;
+    /* den obekanta står i nämnaren: först ·a i båda led, sedan
+     * division med funktionsvärdet (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    y = ekvOp(y, '·a', r.x + 0.6 * F, function (yb) {
+      var x = T.str('sin 41°', padL, yb);
+      x = T.str('·a', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('6,1', 'a', x, yb);
+      T.str('·a', x, yb, BLUE);
+    }, { dy: 4.4, dyRes: 3.2, dyVagg: 4.4, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('a·sin 41°=6,1', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med']],
+      [['sin 41°. Då står a ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '/sin 41°', xx + 0.6 * F, 'a·sin 41°=6,1',
+              { dyRes: 3.4, dyVagg: 3.2 });
     xx = T.str('a=', padL, y);
     xx = T.fracH('6,1', 'sin 41°', xx, y);
     T.str('=9,297...', xx, y);
@@ -20576,7 +20651,8 @@
     T.underline(xe, y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: triangelns area (ma1c-6.2 ex 3) -------------
@@ -29681,7 +29757,12 @@
     T.pause(300);
     y += 2.0 * F;
     var xq = T.fracH('l', 'g', T.str('T^2=4π^2·', padL, y), y);
-    xq = T.str('⟺g=', xq + 0.12 * F, y);
+    xq = T.str('⟺T^2·g=4π^2·l', xq + 0.12 * F, y);
+    T.stepEnd();
+
+    /* kedjan fortsätter på nästa rad (raden ryms inte) */
+    y += adv + 1.4 * F;
+    xq = T.str('⟺g=', padL, y);
     T.fracH('4π^2·l', 'T^2', xq, y);
     T.stepEnd();
 
@@ -33484,7 +33565,12 @@
     T.pause(300);
     y += 2.35 * F;
     var xt = T.fracH('B', 'B_j_h', T.str('tan α=', padL, y), y);
-    xt = T.str('⟺B_j_h=', xt + 0.12 * F, y);
+    xt = T.str('⟺B_j_h·tan α=B', xt + 0.12 * F, y);
+    T.stepEnd();
+
+    /* kedjan fortsätter på nästa rad (raden ryms inte) */
+    y += adv + 1.4 * F;
+    xt = T.str('⟺B_j_h=', padL, y);
     T.fracH('B', 'tan α', xt, y);
     T.stepEnd();
 
@@ -35911,6 +35997,7 @@
     T.pause(300);
     y += 2.35 * F;
     var xf = T.fracH('h·c', 'λ', T.str('E=', padL, y), y);
+    xf = T.str('⟺E·λ=h·c', xf + 0.12 * F, y);
     xf = T.str('⟺λ=', xf + 0.12 * F, y);
     T.fracH('h·c', 'E', xf, y);
     T.stepEnd();
@@ -36022,7 +36109,12 @@
     T.pause(300);
     y += 2.5 * F;
     var xa = T.fracH('1 AU', 'r', T.str('tan p=', padL, y), y);
-    xa = T.str('⟺r=', xa + 0.12 * F, y);
+    xa = T.str('⟺r·tan p=1 AU', xa + 0.12 * F, y);
+    T.stepEnd();
+
+    /* kedjan fortsätter på nästa rad (raden ryms inte) */
+    y += adv + 1.4 * F;
+    xa = T.str('⟺r=', padL, y);
     T.fracH('1 AU', 'tan p', xa, y);
     T.stepEnd();
 
@@ -36751,6 +36843,7 @@
     T.pause(300);
     y += 2.35 * F;
     var xf = T.fracH('s', 't', T.str('v_m=', padL, y), y);
+    xf = T.str('⟺v_m·t=s', xf + 0.12 * F, y);
     T.fracH('s', 'v_m', T.str('⟺t=', xf + 0.12 * F, y), y);
     T.stepEnd();
 
@@ -37081,6 +37174,7 @@
     T.pause(300);
     y += 2.5 * F;
     var xa = T.fracH('s_1', 't', T.str('v_1=', padL, y), y);
+    xa = T.str('⟺v_1·t=s_1', xa + 0.12 * F, y);
     xa = T.str('⟺t=', xa + 0.12 * F, y);
     T.fracH('s_1', 'v_1', xa, y);
     T.stepEnd();
@@ -45537,7 +45631,7 @@
       [['fällan i hela kapitlet.']]
     ]));
     T.str('=12 Ω',
-          T.fracH('1', '0,0833...', T.str('R=', padL, y), y) + 0.15 * F, y);
+          T.fracH('1', '0,0833...', T.str('R=', padL, y), y)  /* NÄMNAR-undantaget: inversen förklaras i bubblan */ + 0.15 * F, y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -48460,6 +48554,12 @@
     xc = T.fracH('m_j', 'r^2', xc, y);
     xc = T.str('⟺v^2=G·', xc + 0.15 * F, y);
     xc = T.fracH('m_j', 'r', xc, y);
+    T.stepEnd();
+
+    /* r står i nämnaren: först multipliceras r upp, sedan divideras med
+     * v² (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    y += adv + 1.5 * F;
+    xc = T.str('⟺v^2·r=G·m_j', padL, y);
     xc = T.str('⟺r=G·', xc + 0.15 * F, y);
     T.fracH('m_j', 'v^2', xc, y);
     T.stepEnd();
@@ -49424,6 +49524,8 @@
   function layoutSinussida(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
 
     var A = [padL + 130, 300], B = [padL + 130, 170], C = [padL + 320, 300];
     /* uppgiftens triangel står färdig från början */
@@ -49457,11 +49559,28 @@
 
     tanke(y, [
       [['Den sökta sidan står i']],
-      [['NÄMNAREN. Då är det']],
-      [['sinusvärdet jag ska dela']],
-      [['med, inte gånga med.']]
+      [['NÄMNAREN. Först multiplicerar']],
+      [['jag båda led med a, så att a']],
+      [['kommer upp ur nämnaren.']]
     ], 1.05);
-    y += 4.4 * F;
+    /* den obekanta står i nämnaren: först ·a i båda led, sedan
+     * division med funktionsvärdet (se REGEL: DEN OBEKANTA I NÄMNAREN) */
+    y = ekvOp(y, '·a', r.x + 0.6 * F, function (yb) {
+      var x = T.str('sin 41°', padL, yb);
+      x = T.str('·a', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('6,1', 'a', x, yb);
+      T.str('·a', x, yb, BLUE);
+    }, { dy: 4.4, dyRes: 3.2, dyVagg: 4.4, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('a·sin 41°=6,1', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med']],
+      [['sin 41°. Då står a ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '/sin 41°', xx + 0.6 * F, 'a·sin 41°=6,1',
+              { dyRes: 3.4, dyVagg: 3.2 });
     xx = T.str('a=', padL, y);
     xx = T.fracH('6,1', 'sin 41°', xx, y);
     T.stepEnd();
@@ -49487,7 +49606,8 @@
     T.underline(xe, y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: bestäm en vinkel med tangens (ma4-1.1 ex 2) --
@@ -52087,6 +52207,8 @@
   function layoutTillsincos(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
 
     y = 200;
     xx = T.str('f(x)=4 sin(x+', padL, y);
@@ -52123,15 +52245,38 @@
     xx = T.str('=', xx, y);
     xx = T.fracH('b', 'a', xx, y);
     T.pause(260);
-    T.str('(2)', xx + 1.2 * F, y, null, 0.62);
+    xx = T.str('(2)', xx + 1.2 * F, y, null, 0.62);
     T.stepEnd();
 
     tanke(y, [
-      [['Ur (2) kan jag lösa ut a och']],
-      [['sätta in i (1). Då blir det']],
-      [['bara ett obekant kvar.']]
+      [['Ur (2) löser jag ut a och']],
+      [['sätter in i (1). a står i']],
+      [['nämnaren, så först multiplicerar']],
+      [['jag båda led med a.']]
     ], 1.05);
-    y += 5.2 * F;
+    /* den obekanta står i nämnaren: först ·a, sedan ·√3 (se REGEL: DEN
+     * OBEKANTA I NÄMNAREN) */
+    y = ekvOp(y, '·a', xx + 0.6 * F, function (yb) {
+      var x = T.fracH('1', '√3', padL, yb);
+      x = T.str('·a', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('b', 'a', x, yb);
+      T.str('·a', x, yb, BLUE);
+    }, { dy: 4.2, dyRes: 4.2, dyVagg: 4.4, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.fracH('a', '√3', padL, y);
+    xx = T.str('=b', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Nu multiplicerar jag båda led']],
+      [['med √3. Då står a ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '·√3', xx + 0.6 * F, function (yb) {
+      var x = T.fracH('a', '√3', padL, yb);
+      x = T.str('·√3', x, yb, BLUE);
+      x = T.str('=b', x, yb);
+      T.str('·√3', x, yb, BLUE);
+    }, { dy: 4.2, dyRes: 3.2, dyVagg: 3.4, vopt: { h0: 1.25, h1: 1.15 } });
     xx = T.str('a=b√3', padL, y);
     T.stepEnd();
 
@@ -52171,7 +52316,8 @@
     T.underline(xe, y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- scen: fjäderns amplitud och periodtid (1.15 ex 1) -
@@ -52233,8 +52379,10 @@
   function layoutLammelmodell(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     var tanke = mkTanke(T);
+    /* två redovisningslägen (se EKVATIONSREDOVISNING i filhuvudet) */
+    var vagg = !!cfg.vagg, ekvOp = mkEkvOp(T, vagg);
 
-    y = 186;
+    y = 244;  /* under inställningsrutans högre zon (ekvval) */
     xx = T.str('N(t)=A sin(Bt+C)+D', padL, y);
     T.pause(260);
     T.str('(1)', xx + 1.2 * F, y, null, 0.62);
@@ -52266,7 +52414,29 @@
     xx = T.fracH('2π', 'B', xx, y);
     T.stepEnd();
 
-    y += 4.4 * F;
+    tanke(y, [
+      [['B står i nämnaren. Först']],
+      [['multiplicerar jag båda led med']],
+      [['B, så att B kommer upp ur']],
+      [['nämnaren.']]
+    ], 1.05);
+    /* den obekanta står i nämnaren: först ·B, sedan /4 (se REGEL: DEN
+     * OBEKANTA I NÄMNAREN) */
+    y = ekvOp(y, '·B', xx + 0.6 * F, function (yb) {
+      var x = T.str('4', padL, yb);
+      x = T.str('·B', x, yb, BLUE);
+      x = T.str('=', x, yb);
+      x = T.fracH('2π', 'B', x, yb);
+      T.str('·B', x, yb, BLUE);
+    }, { dy: 4.4, dyRes: 3.2, dyVagg: 3.4, vopt: { h0: 1.25, h1: 1.15 } });
+    xx = T.str('4B=2π', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sedan delar jag båda led med']],
+      [['4. Då står B ensamt.']]
+    ], 1.05);
+    y = ekvOp(y, '/4', xx + 0.6 * F, '4B=2π', { dyRes: 3.4, dyVagg: 3.2 });
     xx = T.str('B=', padL, y);
     xx = T.fracH('2π', '4', xx, y);
     xx = T.str('=1,570...', xx, y);
@@ -52310,7 +52480,8 @@
     T.underline(xe, y);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL,
+             ekvval: 1 };
   }
 
   /* ---------------- hjälpare: gränsvärdessymbolen ---------------------
@@ -55363,7 +55534,7 @@
     y += 5.0 * F;
     xx = T.fracH('liter', 'minut', padL, y);
     xx = T.mul(xx, y);
-    xx = T.str('minut=liter', xx, y);
+    xx = T.str('minut=liter', xx, y);  /* NÄMNAR-undantaget: enhetsräkning */
     T.stepEnd();
 
     tanke(y, [
@@ -59363,7 +59534,7 @@
 
     y = ekvOp(y, '/(-6)', xx + 0.6 * F, '-6x=-21',
               { dyRes: 3.0, dyVagg: 3.0, vopt: { h0: 1.25, h1: 1.15 } });
-    xx = T.str('x=', padL, y);
+    xx = T.str('x=', padL, y);  /* NÄMNAR-undantaget: korsvis multiplikation ovan */
     xx = T.fracH('21', '6', xx, y);
     xx = T.str('=', xx, y);
     T.fracH('7', '2', xx, y);

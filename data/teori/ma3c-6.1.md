@@ -81,7 +81,20 @@ $$
 $$
 
 $$
-\sin 41^\circ = \frac{6{,}1\ \text{cm}}{a} \quad\Leftrightarrow\quad a = \frac{6{,}1\ \text{cm}}{\sin 41^\circ} = 9{,}297\ldots\ \text{cm} \approx 9{,}3\ \text{cm}
+\sin 41^\circ = \frac{6{,}1\ \text{cm}}{a}
+$$
+
+Nu står $a$ i nämnaren. Först multiplicerar vi båda led med $a$, så att
+$a$ kommer upp ur nämnaren:
+
+$$
+a \cdot \sin 41^\circ = 6{,}1\ \text{cm}
+$$
+
+Sedan dividerar vi båda led med $\sin 41^\circ$:
+
+$$
+a = \frac{6{,}1\ \text{cm}}{\sin 41^\circ} = 9{,}297\ldots\ \text{cm} \approx 9{,}3\ \text{cm}
 $$
 
 **Svar:** 9,3 cm

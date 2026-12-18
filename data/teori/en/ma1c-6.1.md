@@ -1,5 +1,5 @@
 ---
-kalla: 058d770e20
+kalla: def5f707d2
 id: ma1c-6.1
 title: The tangent of an angle
 course: Matematik nivå 1c
@@ -164,8 +164,14 @@ $$
 \tan 22\degree = \frac{5.0}{x}
 $$
 
-Now $x$ is in the denominator. We multiply both sides by $x$ and then
-divide both sides by $\tan 22\degree$:
+Now $x$ is in the denominator. First we multiply both sides by $x$, so
+that $x$ comes up out of the denominator:
+
+$$
+x \cdot \tan 22\degree = 5.0
+$$
+
+Then we divide both sides by $\tan 22\degree$:
 
 $$
 x = \frac{5.0}{\tan 22\degree} = 12.375\ldots \approx 12\ \text{l.u.}

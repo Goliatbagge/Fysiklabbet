@@ -1365,8 +1365,9 @@ window.NP_PROV['ma2c-vt2022'] = {
                     varfor: 'I likformiga trianglar är förhållandet mellan motsvarande sidor lika. ' +
                         'Kateten $PC$ i den stora triangeln motsvarar $BP$ i den lilla, och $DC$ ' +
                         'motsvarar $BQ$. Längdskalan är $\\dfrac{PC}{BP} = \\dfrac{3a}{a} = 3$.',
-                    text: '$$\\dfrac{DC}{BQ} = \\dfrac{PC}{BP} = \\dfrac{3a}{a} = 3 \\quad \\Longleftrightarrow \\quad ' +
-                        'BQ = \\dfrac{DC}{3}$$',
+                    text: '$$\\dfrac{DC}{BQ} = \\dfrac{PC}{BP} = \\dfrac{3a}{a} = 3$$\n\n' +
+                        '$BQ$ står i nämnaren. Först multipliceras båda led med $BQ$ och sedan divideras båda led med $3$:\n\n' +
+                        '$$DC = 3 \\cdot BQ \\quad \\Longleftrightarrow \\quad BQ = \\dfrac{DC}{3}$$',
                     figur: 'u28-s2',
                 },
                 {

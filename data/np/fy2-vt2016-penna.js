@@ -576,7 +576,12 @@
     T.str('de Broglies samband', padL, y - 1.5 * F, null, 0.62);
     xx = T.str('λ=', padL, y);
     xx = T.fracH('h', 'm·v', xx, y);
-    xx = T.str(' ⟺ v=', xx, y);
+    xx = T.str(' ⟺ m·v·λ=h', xx, y);
+    T.stepEnd();
+
+    /* kedjan fortsätter på nästa rad (raden ryms inte) */
+    y += adv + 1.4 * F;
+    xx = T.str('⟺ v=', padL, y);
     T.fracH('h', 'm·λ', xx, y);
     T.stepEnd();
 

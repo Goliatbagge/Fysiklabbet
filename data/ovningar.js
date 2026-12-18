@@ -84199,99 +84199,133 @@ Den blå grafen är den vridna slingan och den streckade slingan med en sida par
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            question: `Det svenska elnätet har **effektiv** spänning $U = 230\\ \\mathrm{V}$. Vilken är **toppspänningen** $\\hat{u}$?`,
+            question: `Det svenska elnätet har den effektiva spänningen $U = 230\\ \\mathrm{V}$. Hur stor är toppspänningen $\\hat{u}$?`,
             answer: { value: 325, unit: 'V' },
-            solution: `Effektivvärde och toppvärde:
+            solution: `Effektivvärdet är toppspänningen delad med $\\sqrt{2}$. Vi löser ut toppspänningen:
 
-$$ U = \\frac{\\hat{u}}{\\sqrt{2}} \\quad\\Leftrightarrow\\quad \\hat{u} = U\\sqrt{2} = 230\\sqrt{2} \\approx 325\\ \\mathrm{V} $$
+$$ U = \\frac{\\hat{u}}{\\sqrt{2}} \\quad\\Leftrightarrow\\quad \\hat{u} = \\sqrt{2} \\cdot U $$
 
-**Svar:** Toppspänningen är ungefär $325\\ \\mathrm{V}$.
+Insättning av $U = 230\\ \\mathrm{V}$ ger
 
-**Generell slutsats:** Toppspänningen är ungefär $1{,}41$ gånger effektivvärdet. Det är en av anledningarna till varför man behöver isolering klassad för betydligt högre spänning än "nominella" $230\\ \\mathrm{V}$: kortvarigt når spänningen $\\pm 325\\ \\mathrm{V}$ flera gånger per sekund.`,
+$$ \\hat{u} = \\sqrt{2} \\cdot 230 = 325{,}26\\ldots\\ \\mathrm{V} \\approx 325\\ \\mathrm{V} $$
+
+Rimlighet: toppspänningen ska vara större än effektivvärdet, ungefär 1,4 gånger så stor. Spänningen når $+325\\ \\mathrm{V}$ och $-325\\ \\mathrm{V}$ en gång var per period, alltså 100 gånger per sekund vid $50\\ \\mathrm{Hz}$. Därför måste elsladdarnas isolering tåla mer än $230\\ \\mathrm{V}$.
+
+**Svar:** Cirka $325\\ \\mathrm{V}$`,
         },
         {
             level: 1,
-            question: `Det svenska elnätet har frekvensen $50\\ \\mathrm{Hz}$. Vilken är vinkelhastigheten $\\omega$?`,
+            question: `Det svenska elnätet har frekvensen $50\\ \\mathrm{Hz}$. Hur stor är vinkelhastigheten $\\omega$?`,
             answer: { value: 314, unit: 'rad/s' },
-            solution: `$$ \\omega = 2\\pi f = 2\\pi \\cdot 50 = 100\\pi \\approx 314\\ \\mathrm{rad/s} $$
+            solution: `Sambandet mellan vinkelhastighet och frekvens är
 
-**Svar:** Vinkelhastigheten är ungefär $314\\ \\mathrm{rad/s}$ (eller exakt $100\\pi$).`,
+$$ \\omega = 2\\pi \\cdot f $$
+
+Insättning av $f = 50\\ \\mathrm{Hz}$ ger
+
+$$ \\omega = 2\\pi \\cdot 50 = 100\\pi\\ \\mathrm{rad/s} = 314{,}15\\ldots\\ \\mathrm{rad/s} \\approx 314\\ \\mathrm{rad/s} $$
+
+Rimlighet: ett varv är $2\\pi \\approx 6{,}3\\ \\mathrm{rad}$, och 50 varv per sekund ger drygt $300\\ \\mathrm{rad/s}$.
+
+**Svar:** $100\\pi\\ \\mathrm{rad/s}$, cirka $314\\ \\mathrm{rad/s}$`,
         },
         {
             level: 1,
-            question: `En växelspänning beskrivs av $u = 325\\sin(100\\pi\\, t)\\ \\mathrm{V}$. Vilken är spänningen vid tidpunkten $t = 5{,}0\\ \\mathrm{ms}$?`,
+            question: `En växelspänning beskrivs av $u = 325 \\cdot \\sin(100\\pi \\cdot t)$, med $u$ i volt och $t$ i sekunder. Hur stor är spänningen vid tidpunkten $t = 5{,}0\\ \\mathrm{ms}$?`,
             answer: { value: 325, unit: 'V' },
-            solution: `Sätt in $t = 5{,}0\\cdot 10^{-3}\\ \\mathrm{s}$:
+            solution: `Vi sätter in $t = 5{,}0 \\cdot 10^{-3}\\ \\mathrm{s}$. Vinkeln är i radianer, så räknaren ska stå i radianläge:
 
-$$ u = 325\\sin(100\\pi \\cdot 5{,}0\\cdot 10^{-3}) = 325\\sin(0{,}5\\pi) = 325\\cdot 1 = 325\\ \\mathrm{V} $$
+$$ u = 325 \\cdot \\sin(100\\pi \\cdot 5{,}0 \\cdot 10^{-3}) = 325 \\cdot \\sin(0{,}50\\pi) = 325 \\cdot 1 = 325\\ \\mathrm{V} $$
 
-**Svar:** Spänningen är $325\\ \\mathrm{V}$ (= toppspänningen, eftersom $\\sin(\\pi/2) = 1$).
+Rimlighet: vinkelhastigheten $100\\pi\\ \\mathrm{rad/s}$ ger frekvensen $50\\ \\mathrm{Hz}$ och periodtiden $20\\ \\mathrm{ms}$. Tiden $5{,}0\\ \\mathrm{ms}$ är en kvarts periodtid, och då når spänningen sitt toppvärde. Slingan i generatorn står då parallellt med fältlinjerna, och där ändras flödet som snabbast.
 
-**Generell slutsats:** Vid $t = T/4$ (en kvarts periodtid) når spänningen sitt toppvärde. Det är då rotationsslingan i generatorn är optimalt orienterad för maximal flödesändring.`,
+**Svar:** $325\\ \\mathrm{V}$`,
         },
 
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `En växelströmsgenerator har toppspänningen $\\hat{u} = 170\\ \\mathrm{V}$ och frekvensen $f = 60\\ \\mathrm{Hz}$. (a) Skriv uttrycket för $u(t)$. (b) Vilket är effektivvärdet?
+            question: `En växelströmsgenerator har toppspänningen $\\hat{u} = 170\\ \\mathrm{V}$ och frekvensen $f = 60\\ \\mathrm{Hz}$. Grafen visar hur spänningen varierar med tiden.
 
-${makeOscillation({ A: 170, omega: 2*Math.PI*60, tMax: 0.06, yTicks: [-170, 0, 170], yLabel: '<tspan font-style="italic">u</tspan> (V)' })}`,
-            answer: { value: 120.2, unit: 'V' },
-            solution: `**(a)** Vinkelhastigheten:
+${makeOscillation({ A: 170, omega: 2*Math.PI*60, tMax: 0.06, yTicks: [-170, 0, 170], yLabel: '<tspan font-style="italic">u</tspan> (V)' })}
 
-$$ \\omega = 2\\pi f = 2\\pi \\cdot 60 = 120\\pi\\ \\mathrm{rad/s} $$
+a) Teckna ett uttryck för hur spänningen $u$ varierar med tiden $t$.<br>b) Bestäm spänningens effektivvärde $U$.`,
+            answer: { value: 120, unit: 'V' },
+            solution: `**a)** Momentanspänningen är
 
-Momentanspänningen:
+$$ u = \\hat{u} \\cdot \\sin(\\omega t) \\qquad (1) $$
 
-$$ u(t) = 170\\sin(120\\pi\\,t)\\ \\mathrm{V} $$
+Vinkelhastigheten:
 
-**(b)** Effektivvärdet:
+$$ \\omega = 2\\pi \\cdot f = 2\\pi \\cdot 60 = 120\\pi\\ \\mathrm{rad/s} $$
 
-$$ U = \\frac{\\hat{u}}{\\sqrt{2}} = \\frac{170}{\\sqrt{2}} \\approx 120{,}2\\ \\mathrm{V} $$
+Insättning av $\\hat{u} = 170\\ \\mathrm{V}$ och $\\omega = 120\\pi\\ \\mathrm{rad/s}$ i (1), $u = \\hat{u} \\cdot \\sin(\\omega t)$, ger
 
-**Svar:** $u(t) = 170\\sin(120\\pi t)\\ \\mathrm{V}$ med effektivvärdet ungefär $120\\ \\mathrm{V}$.
+$$ u = 170 \\cdot \\sin(120\\pi \\cdot t) $$
 
-**Generell slutsats:** Detta är ungefär det amerikanska elnätet (110–120 V effektivt, 60 Hz). Effektivvärdet är det "praktiska" värdet som t.ex. anges på apparater. Det är spänningen som *ger samma effekt* som en motsvarande likspänning skulle göra.`,
+**Svar:** $u = 170 \\cdot \\sin(120\\pi \\cdot t)$, med $u$ i volt och $t$ i sekunder
+
+**b)**
+
+$$ U = \\frac{\\hat{u}}{\\sqrt{2}} = \\frac{170}{\\sqrt{2}} = 120{,}20\\ldots\\ \\mathrm{V} \\approx 120\\ \\mathrm{V} $$
+
+Rimlighet: detta är det amerikanska elnätet, $120\\ \\mathrm{V}$ och $60\\ \\mathrm{Hz}$. Det är effektivvärdet som står på apparaterna: det är den likspänning som ger samma medeleffekt.
+
+**Svar:** $120\\ \\mathrm{V}$`,
         },
         {
             level: 2,
-            question: `En enkel växelströmsgenerator har en kvadratisk slinga med sidan $10\\ \\mathrm{cm}$ som roterar i ett magnetfält $B = 0{,}40\\ \\mathrm{T}$. Slingan roterar med frekvensen $50\\ \\mathrm{Hz}$. Beräkna **toppspänningen** $\\hat{u}$ som induceras.`,
-            answer: { value: 1.257, unit: 'V' },
-            solution: `**Steg 1: vinkelhastighet.**
+            question: `En enkel växelströmsgenerator har en kvadratisk slinga med sidan $10\\ \\mathrm{cm}$. Slingan roterar med frekvensen $50\\ \\mathrm{Hz}$ i ett magnetfält med flödestätheten $B = 0{,}40\\ \\mathrm{T}$. Hur stor är toppspänningen $\\hat{u}$?`,
+            answer: { value: 1.3, unit: 'V' },
+            solution: `Slingan har ett enda varv, så toppspänningen är
 
-$$ \\omega = 2\\pi f = 2\\pi \\cdot 50 = 100\\pi\\ \\mathrm{rad/s} $$
+$$ \\hat{u} = B \\cdot A \\cdot \\omega $$
 
-**Steg 2: toppspänning.** För en slinga som roterar i ett magnetfält gäller $\\hat{u} = B\\cdot A\\cdot\\omega$:
+$$
+\\left[ \\begin{array}{l}
+B = 0{,}40\\ \\mathrm{T} \\\\
+A = 0{,}10 \\cdot 0{,}10 = 0{,}010\\ \\mathrm{m^2} \\\\
+\\omega = 2\\pi \\cdot f = 2\\pi \\cdot 50 = 100\\pi\\ \\mathrm{rad/s}
+\\end{array} \\right]
+$$
 
-$$ \\hat{u} = B\\cdot A\\cdot\\omega = 0{,}40 \\cdot (0{,}10)^2 \\cdot 100\\pi = 0{,}40 \\cdot 0{,}010 \\cdot 314{,}16 \\approx 1{,}26\\ \\mathrm{V} $$
+$$ \\hat{u} = 0{,}40 \\cdot 0{,}010 \\cdot 100\\pi = 1{,}256\\ldots\\ \\mathrm{V} \\approx 1{,}3\\ \\mathrm{V} $$
 
-**Svar:** Toppspänningen är ungefär $1{,}3\\ \\mathrm{V}$.
+Rimlighet: en slinga med ett enda varv ger låg spänning. En verklig generator har en spole med många varv, och då blir toppspänningen $N$ gånger så stor, $\\hat{u} = N \\cdot B \\cdot A \\cdot \\omega$.
 
-**Generell slutsats:** En enkel en-varvs-slinga ger låg spänning. För praktiska generatorer ökas spänningen genom att (i) använda **många varv** (multiplicerar $\\hat{u}$ med $N$), (ii) öka magnetfältet $B$, eller (iii) snurra snabbare. Industri-generatorer använder ofta hundratals varv och starka elektromagneter.`,
+**Svar:** $1{,}3\\ \\mathrm{V}$`,
         },
 
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            question: `En glödlampa har en resistans på $230\\ \\mathrm{\\Omega}$ och är ansluten till det svenska elnätet ($U = 230\\ \\mathrm{V}$ effektivt, $f = 50\\ \\mathrm{Hz}$). Bestäm (a) toppströmmen $\\hat{\\imath}$ genom lampan, och (b) den **maximala effekten** under en periodtid.`,
+            question: `En glödlampa med resistansen $230\\ \\mathrm{\\Omega}$ är ansluten till det svenska elnätet, som har den effektiva spänningen $230\\ \\mathrm{V}$ och frekvensen $50\\ \\mathrm{Hz}$.<br>a) Bestäm toppströmmen $\\hat{\\imath}$ genom lampan.<br>b) Bestäm den största effekten i lampan under en period.`,
             answer: { value: 460, unit: 'W' },
-            solution: `**(a) Toppströmmen.** Effektivströmmen är $I = U/R$:
+            delsvar: [
+                { del: 'a', value: 1.4, unit: 'A', etikett: '$\\hat{\\imath} =$' },
+                { del: 'b', value: 460, unit: 'W', etikett: '$P_{\\max} =$' },
+            ],
+            solution: `**a)** Ohms lag gäller för effektivvärdena, eftersom ström och spänning är i fas i lampan:
 
-$$ I = \\frac{230}{230} = 1{,}0\\ \\mathrm{A} $$
+$$ U = R \\cdot I \\quad\\Leftrightarrow\\quad I = \\frac{U}{R} = \\frac{230}{230} = 1{,}0\\ \\mathrm{A} $$
 
 Toppströmmen:
 
-$$ \\hat{\\imath} = I\\sqrt{2} = 1{,}0\\sqrt{2} \\approx 1{,}41\\ \\mathrm{A} $$
+$$ I = \\frac{\\hat{\\imath}}{\\sqrt{2}} \\quad\\Leftrightarrow\\quad \\hat{\\imath} = \\sqrt{2} \\cdot I = \\sqrt{2} \\cdot 1{,}0 = 1{,}414\\ldots\\ \\mathrm{A} \\approx 1{,}4\\ \\mathrm{A} $$
 
-**(b) Maximal effekt.** Maximala effekten inträffar när både spänning och ström är vid toppvärdena samtidigt (de är *i fas* för en resistiv last):
+**Svar:** $1{,}4\\ \\mathrm{A}$
 
-$$ P_{\\max} = \\hat{u}\\cdot\\hat{\\imath} = 325 \\cdot 1{,}41 \\approx 460\\ \\mathrm{W} $$
+**b)** Effekten är störst när både spänningen och strömmen har sina toppvärden, och det sker samtidigt eftersom de är i fas. Toppspänningen är
 
-**Insikt:** Detta är **dubbla** medeleffekten. Medeleffekten är $P_\\text{medel} = U\\cdot I = 230\\cdot 1{,}0 = 230\\ \\mathrm{W}$, vilket är hälften av maxeffekten. Det är därför vi använder effektivvärden: då blir formeln $P = UI$ giltig som *medel*effekt.
+$$ \\hat{u} = \\sqrt{2} \\cdot U = \\sqrt{2} \\cdot 230 = 325{,}26\\ldots\\ \\mathrm{V} $$
 
-**Svar:** (a) Toppströmmen är ungefär $1{,}4\\ \\mathrm{A}$. (b) Maxeffekten är ungefär $460\\ \\mathrm{W}$ (= $2\\cdot P_\\text{medel}$).
+Vi räknar med de oavrundade värdena:
 
-**Generell slutsats:** $P_{\\max} = 2 P_\\text{medel}$ är ett klassiskt fysik 2-resultat som ofta missförstås. Det är därför man måste skilja på *medel*-, *topp*- och *effektiv*-värden i växelströmsanalys.`,
+$$ P_{\\max} = \\hat{u} \\cdot \\hat{\\imath} = 325{,}26\\ldots \\cdot 1{,}414\\ldots = 460\\ \\mathrm{W} $$
+
+Rimlighet: medeleffekten är $P = U \\cdot I = 230 \\cdot 1{,}0 = 230\\ \\mathrm{W}$. Den största effekten är dubbelt så stor, eftersom $\\hat{u} \\cdot \\hat{\\imath} = \\sqrt{2} \\cdot U \\cdot \\sqrt{2} \\cdot I = 2 \\cdot U \\cdot I$. Det är därför effektivvärdena används: med dem ger $P = U \\cdot I$ medeleffekten.
+
+**Svar:** $460\\ \\mathrm{W}$`,
         },
         {
             level: 1,
@@ -84943,6 +84977,24 @@ $$ \\hat{u} = 200 \\cdot 50 \\cdot 10^{-6} \\cdot 0{,}0150 \\cdot 20\\pi = 9{,}4
 Kontroll: komposanterna är vinkelräta mot varandra, så enligt Pythagoras sats ska kvadraterna av svaren i a) och b) tillsammans bli kvadraten av svaret i c). Med de oavrundade värdena blir $3{,}223^2 + 8{,}856^2 \\approx 88{,}8$ och $9{,}425^2 \\approx 88{,}8$, vilket stämmer.
 
 **Svar:** Kring en axel vinkelrät mot jordens magnetfält, till exempel en vågrät axel i riktningen öster och väster. Toppspänningen blir då cirka $9{,}4\\ \\mathrm{mV}$.`,
+        },
+        {
+            level: 1,
+            question: `Det svenska elnätet har frekvensen $50\\ \\mathrm{Hz}$. Hur många gånger per sekund byter strömmen riktning?`,
+            choices: [
+                `100 gånger`,
+                `50 gånger`,
+                `25 gånger`,
+                `230 gånger`,
+            ],
+            correct: 0,
+            solution: `Frekvensen är antalet perioder per sekund. Ett varv av slingan i generatorn ger en hel period, och under ett varv byter strömmen riktning två gånger: en gång efter det första halva varvet och en gång till när varvet är fullbordat.
+
+$$ 2 \\cdot 50 = 100 $$
+
+Svaret 50 får man om man tror att frekvensen är antalet riktningsbyten. Talet 230 är nätspänningen i volt och har inget med frekvensen att göra.
+
+**Svar:** 100 gånger per sekund`,
         },
     ],
 

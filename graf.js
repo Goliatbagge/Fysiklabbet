@@ -117,9 +117,11 @@
                 tokens.push({ t: 'num', v: parseFloat(num) });
                 continue;
             }
-            if (/[a-zA-Z_]/.test(c)) {
+            // Latin-1-bokstäver (û, î) godtas så att parametrarna kan heta som i
+            // genomgången, till exempel toppspänningen û (fy2-3.10).
+            if (/[a-zA-Z_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF]/.test(c)) {
                 var name = '';
-                while (i < n && /[a-zA-Z0-9_]/.test(expr[i])) { name += expr[i++]; }
+                while (i < n && /[a-zA-Z0-9_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u00FF]/.test(expr[i])) { name += expr[i++]; }
                 tokens.push({ t: 'name', v: name });
                 continue;
             }

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Växelströmsgenerator — Fysiklabbet</title>
-    <meta name="description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning — Faradays lag i 3D.">
+    <meta name="description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning. Induktionslagen i 3D.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-vaxelstromsgenerator.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Växelströmsgenerator — Fysik nivå 2">
-    <meta property="og:description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning — Faradays lag i 3D.">
+    <meta property="og:description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning. Induktionslagen i 3D.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-vaxelstromsgenerator.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Växelströmsgenerator — Fysik nivå 2">
-    <meta name="twitter:description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning — Faradays lag i 3D.">
+    <meta name="twitter:description" content="Roterande spole i ett magnetfält alstrar sinusformad växelspänning. Induktionslagen i 3D.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -299,7 +299,7 @@
             <h1 class="section-title glow-text" style="font-size:1.8rem; font-weight:700; color:var(--lab-ink); margin-bottom:0.5rem;">Växelströmsgenerator</h1>
             <p style="color:var(--lab-ink-muted); max-width:720px; line-height:1.7;">
                 Utforska hur en roterande spole i ett magnetfält alstrar en sinusformad växelspänning.
-                Faradays induktionslag förklarar principen bakom all storskalig elproduktion.
+                Induktionslagen förklarar principen bakom all storskalig elproduktion.
             </p>
         </section>
 
@@ -519,7 +519,7 @@
             this.scene.add(ring2);
 
             // Labels
-            this._addLabel('slipringar', new THREE.Vector3(-2.2, -1.5, 0.28), '#94a3b8', 28);
+            this._addLabel('släpringar', new THREE.Vector3(-2.2, -1.5, 0.28), '#94a3b8', 28);
         }
 
         _buildBrushes() {
@@ -943,7 +943,7 @@
         const topVal = emkMax > 0 ? emkMax : 1;
         ctx.fillText('+' + topVal.toFixed(0) + ' V', padL - 4, padT + 4);
         ctx.fillText('0', padL - 4, axisY + 4);
-        ctx.fillText('-' + topVal.toFixed(0) + ' V', padL - 4, padT + gH + 4);
+        ctx.fillText('−' + topVal.toFixed(0) + ' V', padL - 4, padT + gH + 4);
 
         // X label
         ctx.textAlign = 'center';
@@ -1261,10 +1261,10 @@
                         <div className="glass-card" style={{ borderRadius: '12px', padding: '1rem' }}>
                             <div style={{ marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                 <span style={{ fontSize: '0.8rem', color: 'var(--lab-ink-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                    EMK vs tid
+                                    Inducerad spänning mot tid
                                 </span>
-                                <span style={{ fontSize: '0.75rem', color: '#c8324a', fontFamily: 'monospace' }}>
-                                    &epsilon;(t) = NBA&omega;&middot;sin(&omega;t)
+                                <span style={{ fontSize: '0.75rem', color: '#c8324a' }}>
+                                    <em>e</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em>&middot;sin(<em>&omega;t</em>)
                                 </span>
                             </div>
                             <canvas
@@ -1403,35 +1403,35 @@
                             </h3>
                             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.7rem' }}>
                                 <div style={{ background: 'rgba(5,10,30,0.5)', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
-                                    <div className="result-label">Vinkel &theta;</div>
+                                    <div className="result-label">Vinkel <em>&alpha;</em></div>
                                     <div className="result-value">{formatNum(angleDeg % 360, 1)}&deg;</div>
                                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
                                         {formatNum((angle % (2 * Math.PI)), 2)} rad
                                     </div>
                                 </div>
                                 <div style={{ background: 'rgba(5,10,30,0.5)', borderRadius: '8px', padding: '0.6rem 0.8rem' }}>
-                                    <div className="result-label">Vinkelfrekvens &omega;</div>
+                                    <div className="result-label">Vinkelhastighet <em>&omega;</em></div>
                                     <div className="result-value">{formatNum(omega, 1)} rad/s</div>
                                 </div>
                                 <div style={{ background: 'rgba(5,10,30,0.5)', borderRadius: '8px', padding: '0.6rem 0.8rem', gridColumn: '1/-1' }}>
-                                    <div className="result-label">Aktuell EMK &epsilon;</div>
+                                    <div className="result-label">Inducerad spänning <em>e</em></div>
                                     <div className="result-value" style={{ fontSize: '1.35rem' }}>
                                         {formatNum(emkNow, 3)} V
                                     </div>
                                 </div>
                                 <div style={{ background: 'rgba(5,10,30,0.5)', borderRadius: '8px', padding: '0.6rem 0.8rem', gridColumn: '1/-1' }}>
-                                    <div className="result-label">Max-EMK &epsilon;₀ = NBA&omega;</div>
+                                    <div className="result-label">Toppspänning <em>&ecirc;</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em></div>
                                     <div className="result-value" style={{ color: '#f0abfc' }}>
                                         {formatNum(emkMax, 3)} V
                                     </div>
                                 </div>
                                 <div style={{ background: 'rgba(5,10,30,0.5)', borderRadius: '8px', padding: '0.6rem 0.8rem', gridColumn: '1/-1' }}>
-                                    <div className="result-label">Magnetiskt flöde &Phi;</div>
+                                    <div className="result-label">Magnetiskt flöde <em>&Phi;</em></div>
                                     <div className="result-value" style={{ color: '#4ade80', fontSize: '1rem' }}>
                                         {formatNum(fieldB * area * Math.cos(angle) * 1000, 2)} mWb
                                     </div>
                                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>
-                                        &Phi; = BA&middot;cos(&theta;)
+                                        <em>&Phi;</em> = <em>B</em>&middot;<em>A</em>&middot;cos <em>&alpha;</em>
                                     </div>
                                 </div>
                             </div>
@@ -1447,12 +1447,12 @@
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.2rem', marginBottom: '1.2rem' }}>
                         <div>
                             <h3 style={{ fontSize: '0.9rem', fontWeight: '600', color: '#c8324a', marginBottom: '0.4rem' }}>
-                                Faradays induktionslag
+                                Induktionslagen
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: '1.7' }}>
-                                En roterande spole i ett magnetfält genererar en EMK (elektromotorisk kraft)
-                                eftersom det magnetiska flödet &Phi; = BA&middot;cos(&theta;) varierar med tid.
-                                Enligt Faradays lag: <em>&epsilon;</em> = &minus;N d&Phi;/dt
+                                När spolen roterar ändras flödet <em>&Phi;</em> = <em>B</em>&middot;<em>A</em>&middot;cos <em>&alpha;</em> genom
+                                varje varv hela tiden. Då induceras en spänning <em>e</em> i spolen enligt
+                                induktionslagen, och spänningarna från spolens <em>N</em> varv adderas.
                             </p>
                         </div>
                         <div>
@@ -1460,24 +1460,23 @@
                                 Sinusformad växelspänning
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: '1.7' }}>
-                                När slingan roterar med konstant vinkelhastighet &omega; = 2&pi;<em>f</em> fås:
+                                När spolen roterar med konstant vinkelhastighet <em>&omega;</em> = 2&pi;&middot;<em>f</em> blir
                                 <br />
-                                <em>&epsilon;</em>(t) = NBA&omega;&middot;sin(&omega;t)
+                                <em>e</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em>&middot;sin(<em>&omega;t</em>)
                                 <br />
-                                Den maximala spänningen &epsilon;₀ = NBA&omega;
-                                ökar med fältets styrka, slingans area, antal varv och rotationshastighet.
+                                Toppspänningen <em>&ecirc;</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em>
+                                ökar med flödestätheten, spolens area, antalet varv och vinkelhastigheten.
                             </p>
                         </div>
                         <div>
                             <h3 style={{ fontSize: '0.9rem', fontWeight: '600', color: '#c8324a', marginBottom: '0.4rem' }}>
-                                Kraft och strömriktning
+                                Strömriktning och släpringar
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: '1.7' }}>
-                                Kraften på en ström&shy;förande ledare i magnetfält ges av
-                                Lorentzkraften: <em>F</em> = <em>I</em>(<em>L</em> &times; <em>B</em>).
-                                Strömmen byter riktning varje halvvarv via slipringar och borstar,
-                                vilket ger växelström i den externa kretsen.
-                                Glödlampan lyser starkast vid max-EMK.
+                                Efter ett halvt varv rör sig spolens sidor åt motsatt håll genom fältet,
+                                så strömmen byter riktning varje halvt varv. Släpringarna och borstarna
+                                leder strömmen ut till kretsen utan att ledningarna tvinnas. Glödlampan
+                                lyser starkast när spänningen har sitt toppvärde.
                             </p>
                         </div>
                         <div>
@@ -1485,10 +1484,10 @@
                                 Tillämpningar
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: '1.7' }}>
-                                Principen används i alla kraftverk &mdash; vattenkraft, vindkraft,
-                                kärnkraft och värmekraft roterar en generator med exakt detta upplägg,
+                                Principen används i alla kraftverk. Vattenkraft, vindkraft,
+                                kärnkraft och värmekraft roterar en generator med samma upplägg,
                                 men med tusentals varv och starka elektromagneter.
-                                I Sverige är nätfrekvensen 50 Hz, vilket kräver 3 000 varv/min för en 2-polsmaskin.
+                                I Sverige är nätfrekvensen 50 Hz, vilket kräver 3 000 varv/min för en generator med två poler.
                             </p>
                         </div>
                     </div>
@@ -1496,19 +1495,19 @@
                     <hr className="section-divider" />
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem' }}>
                         <div className="formula-box">
-                            <em>&epsilon;</em>(t) = NBA&omega;&middot;sin(&omega;t)
+                            <em>e</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em>&middot;sin(<em>&omega;t</em>)
                         </div>
                         <div className="formula-box">
-                            &epsilon;₀ = NBA&omega;
+                            <em>&ecirc;</em> = <em>N</em>&middot;<em>B</em>&middot;<em>A</em>&middot;<em>&omega;</em>
                         </div>
                         <div className="formula-box">
-                            &Phi;(t) = BA&middot;cos(&omega;t)
+                            <em>&Phi;</em> = <em>B</em>&middot;<em>A</em>&middot;cos(<em>&omega;t</em>)
                         </div>
                         <div className="formula-box">
                             <em>F</em> = <em>BIL</em>
                         </div>
                         <div className="formula-box">
-                            &omega; = 2&pi;<em>f</em> = 2&pi;n
+                            <em>&omega;</em> = 2&pi;&middot;<em>f</em>
                         </div>
                     </div>
                 </div>

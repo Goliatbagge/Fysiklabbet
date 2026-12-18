@@ -8044,7 +8044,7 @@ window.EXITTICKETS = {
     ],
     correct: 1,
     why: [
-      'Härledningen ger en sinusfunktion, inte en cosinusfunktion, eftersom emsen är proportionell mot $\\sin(\\omega t)$ (den fås som derivatan av flödets $\\cos(\\omega t)$).',
+      'Härledningen ger en sinusfunktion, inte en cosinusfunktion, eftersom den inducerade spänningen är proportionell mot $\\sin(\\omega t)$ (den fås som derivatan av flödets $\\cos(\\omega t)$).',
       'Momentanspänningen i en enkel växelströmsgenerator ges av $u = \\hat{u} \\cdot \\sin(\\omega t)$.',
       'Effektivvärdet $U$ ska inte blandas ihop med toppvärdet $\\hat{u}$ i detta uttryck.',
       'Spänningen varierar sinusformat med tiden, inte linjärt.',

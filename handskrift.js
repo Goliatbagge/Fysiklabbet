@@ -34798,16 +34798,23 @@
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
-      [['Skriver in nätspänningen och']],
-      [['frekvensen. Toppspänningen ', 0], ['û', 1]],
-      [['är kurvans högsta värde.']]
+      [['Toppspänningen ', 0], ['û', 1], [' är kurvans', 0]],
+      [['högsta värde. Effektivvärdet']],
+      [['120 V ligger lägre, vid ', 0], ['û', 1], ['/√2.', 0]]
     ], 300));
     T.dash([ox, oy - A], [ox + 0.25 * per, oy - A]);
     T.lbl('û', ox - 24, oy - A + 6, BLUE);
     T.pause(150);
-    T.lbl('U=110 V', ox + 1.6 * per - 40, oy - A - 6, BLUE);
+    /* effektivvärdet som streckad linje på höjden A/√2, med beteckningen
+       vid u-axeln som û (inställningsrutan tar högra hörnet) och värdet
+       under grafen */
+    var yU = oy - A / Math.SQRT2;
+    T.dash([ox, yU], [ox + 2.4 * per, yU], BLUE);
+    T.lbl('U', ox - 24, yU + 14, BLUE);
     T.pause(150);
-    T.lbl('f=60 Hz', ox + 20, oy + A + 44, BLUE);
+    T.lbl('U=120 V', ox + 20, oy + A + 44, BLUE);
+    T.pause(150);
+    T.lbl('f=60 Hz', ox + 150, oy + A + 44, BLUE);
     T.stepEnd();
 
     var y = 396;
@@ -34830,7 +34837,7 @@
       [['rad i klammern.']]
     ]));
     var klam = valueBracket(acts, [
-      'û=√2·U=√2·110 V=155,563... V≈156 V',
+      'û=√2·U=√2·120 V=169,705... V≈170 V',
       'ω=2π·f=2π·60 Hz=120π rad/s'
     ], padL, y, T.s, F);
     T.stepEnd();
@@ -34841,17 +34848,181 @@
       [['Nu sätter jag in värdena ur']],
       [['klammern i formeln.']]
     ]));
-    T.str('u=156·sin(120π·t)', padL, y);
+    T.str('u=170·sin(120π·t)', padL, y);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Toppspänningen är drygt 40 %']],
-      [['högre än de 110 V man mäter,']],
-      [['och 60 svängningar i sekunden']],
-      [['stämmer med nätfrekvensen.']]
+      [['högre än effektivvärdet 120 V,']],
+      [['och 120π rad/s är 60 varv per']],
+      [['sekund. Det stämmer.']]
     ]));
-    T.underline(T.str('Svar: u=156·sin(120π·t)', padL, y), y);
+    T.underline(T.str('Svar: u=170·sin(120π·t)', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: spolen i en generator (fy2-3.10 Ex 2) --------
+   * Toppspänningen ur û = N·B·A·ω, effektivvärdet och ett momentanvärde.
+   * Frekvensen räknas om från varv per minut i klammern, och vinkeln ωt
+   * räknas i radianer. Siffrorna är desamma som i textlösningen. */
+  function layoutGeneratorspole(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+
+    T.tanke(T.figurBubble(292, [
+      [['Ritar spolen mellan magnetens']],
+      [['poler. Den roterar kring den']],
+      [['streckade axeln.']]
+    ], 300));
+    /* polerna */
+    T.line([60, 100], [100, 100]); T.line([100, 100], [100, 240]);
+    T.line([100, 240], [60, 240]); T.line([60, 240], [60, 100]);
+    T.line([380, 100], [420, 100]); T.line([420, 100], [420, 240]);
+    T.line([420, 240], [380, 240]); T.line([380, 240], [380, 100]);
+    T.str('N', 71, 180, null, 0.7);
+    T.str('S', 392, 180, null, 0.7);
+    T.pause(150);
+    /* fältlinjer med spetsen mitt på linjen, före spolen */
+    [140, 200].forEach(function (yy) {
+      T.line([100, yy], [380, yy]);
+      T.arrowHead(154, yy, 134, yy, 9);
+    });
+    T.pause(150);
+    /* spolen 4,0 × 5,0 cm och axeln */
+    T.line([200, 120], [280, 120]); T.line([280, 120], [280, 220]);
+    T.line([280, 220], [200, 220]); T.line([200, 220], [200, 120]);
+    T.dash([240, 96], [240, 226]);
+    T.stepEnd();
+
+    T.tanke(T.figurBubble(292, [
+      [['Skriver in måtten, antalet varv,']],
+      [['flödestätheten och varvtalet.']]
+    ], 300));
+    T.lbl('4,0 cm', 240 - T.lblW('4,0 cm') / 2, 242, BLUE);
+    T.pause(150);
+    T.lbl('5,0 cm', 194 - T.lblW('5,0 cm'), 176, BLUE);
+    T.pause(150);
+    T.lbl('B=0,25 T', 116, 92, BLUE);
+    T.pause(150);
+    T.lbl('N=120 varv', 100, 272, BLUE);
+    T.pause(150);
+    T.lbl('3 000 varv/min', 270, 272, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    var y = 392;
+    T.str('a)', padL, y);
+    T.stepEnd();
+
+    y += 2.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Alla varv får samma spänning,']],
+      [['och spänningarna adderas.']]
+    ]));
+    T.str('Toppspänning för en spole', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.str('û=N·B·A·ω', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['3 000 varv per minut är 50 varv']],
+      [['per sekund. Ett varv är en hel']],
+      [['period, så f = 50 Hz.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'N=120',
+      'B=0,25 T',
+      'A=0,040·0,050 m^2=2,0·10^−^3 m^2',
+      'f=50 Hz',
+      'ω=2π·f=2π·50 rad/s=100π rad/s'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('û=120·0,25·2,0·10^−^3·100π V', padL, y);
+    y += adv + 0.9 * F;
+    T.str('=18,849... V≈19 V', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['En liten spole med drygt hundra']],
+      [['varv ger några tiotal volt. Det']],
+      [['är rimligt för en liten generator.']]
+    ]));
+    T.underline(T.str('Svar: 19 V', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) ---- */
+    y += 3.4 * F;
+    T.str('b)', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Jag räknar vidare med det']],
+      [['oavrundade värdet från a).']]
+    ]));
+    var xb = T.fracH('û', '√2', T.str('U=', padL, y), y);
+    xb = T.fracH('18,849...', '√2', T.str('=', xb + 0.12 * F, y), y);
+    y += adv + 1.4 * F;
+    T.str('=13,328... V≈13 V', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Effektivvärdet ska vara mindre']],
+      [['än toppspänningen. Det är det.']]
+    ]));
+    T.underline(T.str('Svar: 13 V', padL, y), y);
+    T.stepEnd();
+
+    /* ---- c) ---- */
+    y += 3.4 * F;
+    T.str('c)', padL, y);
+    T.stepEnd();
+
+    y += 2.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Spänningen är noll och ökar vid']],
+      [['t = 0, så den följer sinus.']]
+    ]));
+    T.str('Momentanspänning', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.str('u=û·sin(ωt)', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Vinkeln ωt är i radianer, så']],
+      [['räknaren ska stå i radianläge.']]
+    ]));
+    T.str('u=18,849...·sin(100π·1,0·10^−^3)', padL, y);
+    y += adv + 0.9 * F;
+    T.str('=18,849...·sin(0,10π)', padL, y);
+    y += adv + 0.9 * F;
+    T.str('=5,824... V≈5,8 V', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Periodtiden är 20 ms, och 1,0 ms']],
+      [['är mindre än en kvart av den.']],
+      [['Spänningen har inte hunnit upp']],
+      [['till toppvärdet.']]
+    ]));
+    T.underline(T.str('Svar: 5,8 V', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -70625,6 +70796,7 @@
                    flodesandring: layoutFlodesandring,
                    flodesgraf: layoutFlodesgraf,
                    elnat: layoutElnat,
+                   generatorspole: layoutGeneratorspole,
                    transformator: layoutTransformator,
                    /* Fysik 2 kapitel 4 — Ljus och kvantfysik */
                    ficklampa: layoutFicklampa,

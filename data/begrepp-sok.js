@@ -10,6 +10,8 @@
  */
 window.BEGREPP_LATT = true;
 window.BEGREPP = [
+  {"id":"typ-ii-supraledare","term":"Typ II-supraledare","kort":"En supraledare som släpper in ett starkt magnetfält i form av tunna virvlar, i stället för att stänga ute fältet helt. Virvlarna kan fastna i materialet, och det gör att supraledaren kan bära stora strömmar i starka magnetfält.","former":["typ ii-supraledare","typ ii-supraledaren","typ ii-supraledarna"]},
+  {"id":"fokuserad-jonstrale","term":"Fokuserad jonstråle","kort":"En smal stråle av elektriskt laddade atomer som riktas mot ett material för att skära, slipa eller bygga på det med en noggrannhet på bråkdelar av en mikrometer.","former":["fokuserad jonstråle","fokuserade jonstrålen","fokuserade jonstrålar"]},
   {"id":"huvudurladdning","term":"Huvudurladdning","kort":"Den bländande delen av ett blixtnedslag: en kraftig strömstöt som rusar upp genom blixtkanalen när en urladdning från molnet nått marken.","former":["huvudurladdning","huvudurladdningen","huvudurladdningar","huvudurladdningarna"]},
   {"id":"efterstrom","term":"Efterström","kort":"En jämn, förhållandevis svag ström, ofta tiotals till hundratals ampere, som kan fortsätta flyta i en blixtkanal en längre stund efter den kraftiga strömstöten i ett nedslag.","former":["efterström","efterströmmen","efterströmmar","efterströmmarna"]},
   {"id":"koronaholje","term":"Koronahölje","kort":"Ett lager av elektrisk laddning i luften runt en blixtkanal. Den heta, ledande kärnan i mitten är bara några centimeter tjock, men laddningen runt den sprider sig flera meter ut.","former":["koronahölje","koronahöljet","koronahöljen","koronahöljena"]},

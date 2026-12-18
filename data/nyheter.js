@@ -107,6 +107,77 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-19-supraledning-vid-fryspunkten",
+    date: "2026-12-19",
+    title: "Tre forskargrupper ser supraledning strax under fryspunkten i en förening av lantan, skandium och väte",
+    deck: "En förening av lantan, skandium och väte börjar tappa sitt elektriska motstånd vid temperaturer kring −10 °C, men bara när den kläms ihop med ett tryck på omkring 2,5 miljoner gånger lufttrycket. Den 16 december publicerade Nature tre studier från tre olika forskargrupper som ser samma sak. En grupp vid Max Planck-instituten i Tyskland har dessutom tagit bort mycket av det hantverk som gjort sådana försök svåra att upprepa.",
+    category: "Materialfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten.jpg",
+    imageAlt: "En blank, rund metallcell står på ett optiskt bord. Genom ett fönster i mitten syns två slipade diamanter med spetsarna mot varandra, och mellan spetsarna lyser en liten orange punkt. En grön laserstråle går in från sidan, och tunna guldfärgade trådar leder bort från cellen.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad). Bilden visar en tänkt diamantstädcell och är inte den apparat som användes i studierna. I en riktig cell är diamanterna bara några millimeter stora.",
+    tags: ["materialfysik", "supraledning", "högtryck", "väte", "hydrid", "lantan", "skandium", "resistans", "magnetfält", "reproducerbarhet"],
+    sources: [
+      { name: "Phys.org: Superconductivity in high-pressure hydrides confirmed near the ice point (Max Planck-sällskapet, 16 december 2026)", url: "https://phys.org/news/2026-12-superconductivity-high-pressure-hydrides-ice.html" },
+      { name: "Nature: Du med flera, studien från Max Planck-instituten i fulltext (öppen, CC BY 4.0)", url: "https://www.nature.com/articles/s41586-026-11367-w" },
+      { name: "Nature: Song med flera, Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H (16 december 2026)", url: "https://www.nature.com/articles/s41586-026-11438-y" },
+      { name: "Nature: Wu med flera, Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H (16 december 2026)", url: "https://www.nature.com/articles/s41586-026-11437-z" },
+      { name: "Nature: återkallelsenotis för artikeln om supraledning i kol, svavel och väte (26 september 2022)", url: "https://www.nature.com/articles/s41586-022-05294-9" },
+      { name: "Nature: återkallelsenotis för artikeln om supraledning i lutetiumhydrid med kväve (7 november 2023)", url: "https://www.nature.com/articles/s41586-023-06774-2" },
+      { name: "arXiv: Semenok med flera, försök som inte gav supraledning (förtryck, version 2 augusti 2026)", url: "https://arxiv.org/abs/2605.29985" }
+    ],
+    research: {
+      citation: "F. Du, C. M. Guo, V. S. Minkov, P. Kong, M. Mezouar, B. Wehinger, K. V. Glazyrin, A. P. Drozdov och P. J. W. Moll, ”Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H”, Nature (publicerad 16 december 2026), DOI 10.1038/s41586-026-11367-w. Kollegialt granskad, öppen (CC BY 4.0).",
+      url: "https://doi.org/10.1038/s41586-026-11367-w"
+    },
+    larare: {
+      moment: [
+        { label: "Resistans och Ohms lag", href: "katalog.html?id=fy1-7.5" },
+        { label: "Tryck och tryckkraft", href: "katalog.html?id=fy1-5.2" },
+        { label: "Magnetism och magnetfält", href: "katalog.html?id=fy2-3.1" }
+      ],
+      fragor: [
+        "Diamantens spets i försöket är en cirkel med diametern 20 µm, och trycket är 250 GPa. Hur stor kraft motsvarar det? Jämför med tyngden av ett föremål du känner till. Varför går det att nå så höga tryck med en så liten kraft?",
+        "Forskarna mätte resistansen både med två och med fyra kontakter. Med fyra kontakter föll resistansen med en faktor 10 000, med två kontakter gjorde den det inte. Förklara varför mätningen med fyra kontakter visar provets egen resistans, och varför skillnaden talar för att det är provet och inte kontakterna som blir supraledande.",
+        "Två grupper fick fram övergångar strax över 270 K, en grupp strax under, och en fjärde grupp såg ingen supraledning mellan 245 och 300 K i sju försök. Hur skulle du väga samman de fyra resultaten? Vad skulle krävas för att du skulle kalla saken avgjord?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Ett material som leder ström helt utan motstånd vid vanlig rumstemperatur skulle kunna förändra elnät, magneter och elektronik. De flesta supraledare som används i dag, till exempel i magnetkameror på sjukhus, måste kylas med flytande helium till några få grader över absoluta nollpunkten. Den 16&nbsp;december publicerade tidskriften <em>Nature</em> tre studier som tillsammans pekar på att en förening av lantan, skandium och väte blir supraledande strax under vattnets fryspunkt.' },
+      { type: 'p', html: 'Haken är trycket. Föreningen har bara kunnat framställas vid tryck kring 200&nbsp;GPa och högre, och i den studie som beskrivs utförligast här låg trycket mellan 240 och 260&nbsp;GPa. Det är omkring 2,5&nbsp;miljoner gånger lufttrycket vid havsytan, ungefär två tredjedelar av trycket i jordens mitt.' },
+
+      { type: 'h2', text: 'Väte som pressas ihop' },
+      { type: 'p', html: 'I en vanlig metall krockar elektronerna hela tiden med atomernas svängningar, och krockarna märks som resistans. I en konventionell supraledare, och dit tros de väterika föreningarna höra, gör samma svängningar i stället att elektronerna binds ihop två och två till par, och paren kan röra sig genom materialet utan att bromsas. Ju snabbare gittret svänger, och ju starkare elektronerna påverkas av svängningarna, desto högre temperatur kan paren klara. Väte är det lättaste grundämnet och svänger snabbast, och därför har fysiker länge letat efter supraledning i material som innehåller mycket väte.' },
+      { type: 'p', html: 'Problemet är att sådana väterika föreningar bara håller ihop under enormt tryck. Svavelväte som pressats ihop, och då omvandlats till H<sub>3</sub>S, blev 2015 supraledande över 200&nbsp;K, och lantanhydriden LaH<sub>10</sub> 2019 vid omkring 250&nbsp;K och 170&nbsp;GPa. År 2024 förutsade forskare med beräkningar att föreningen LaSc<sub>2</sub>H<sub>24</sub>, där två skandiumatomer kommer till för varje lantanatom, skulle kunna klara ännu högre temperaturer.' },
+
+      { type: 'h2', text: 'Tre grupper, samma riktning' },
+      { type: 'p', html: 'Gruppen i Tyskland och gruppen med Yinggang Song beskriver samma grundmetod. En liten bit av en legering av lantan och skandium läggs mellan spetsarna på två diamanter tillsammans med ammoniakboran, ett ämne som avger väte när det värms. Diamanterna pressas ihop och provet värms med laser tills metallen och vätet reagerar.' },
+      { type: 'p', html: 'En grupp från Jilin University och andra kinesiska universitet och forskningsinstitut, med Yinggang Song som försteförfattare, rapporterar att resistansen börjar falla över 270&nbsp;K vid tryck mellan 195 och 268&nbsp;GPa, i 14&nbsp;prov. Med röntgen ser de en sexkantig kristallstruktur som stämmer med den förutsagda LaSc<sub>2</sub>H<sub>24</sub>. En andra grupp, också från Jilin University, med Xinyue Wu som försteförfattare, rapporterar också en början på övergången över 270&nbsp;K. Den gruppen bytte dessutom ut vätet mot den tyngre isotopen deuterium, och då sjönk övergångstemperaturen tydligt. Det talar för att det är gittrets svängningar som binder elektronparen, eftersom tyngre atomer svänger långsammare. Den gruppen tolkar dock kristallstrukturen som kubisk, samma symmetri som i LaH<sub>10</sub>, med en sammansättning som inte är fastställd.' },
+      { type: 'p', html: 'Den tredje studien kommer från Max Planck-institutet för kemi i Mainz och Max Planck-institutet för materiens struktur och dynamik i Hamburg, med Feng Du som försteförfattare. Den är fritt tillgänglig och är den som beskrivs närmare här. Dess fyra prov tillverkade med den nya metoden blev supraledande med början mellan 258 och 267&nbsp;K, det vill säga mellan ungefär −15 och −6&nbsp;°C. Det högsta värdet där resistansen var noll var 243&nbsp;K, omkring −30&nbsp;°C. Fyra jämförelseprov av LaH<sub>10</sub> utan skandium visade ingen övergång över 250&nbsp;K.' },
+
+      { type: 'h2', text: 'Ett fält där resultat har varit svåra att upprepa' },
+      { type: 'p', html: 'Att samma resultat kommer från flera grupper är viktigt just här. Fältet har präglats av motsägelser och av påståenden som inte höll: två artiklar i <em>Nature</em> om supraledning vid rumstemperatur drogs tillbaka 2022 och 2023. Försöken görs nära gränsen för vad materialen tål, och resultaten har ofta hängt på skickligt handarbete som få kan efterlikna. Också för lantan, skandium och väte finns en grupp som inte fått samma resultat: i ett förtryck beskriver Dmitrii Semenok och kollegor sju försök vid 250 till 280&nbsp;GPa som inte gav några spår av supraledning mellan 245 och 300&nbsp;K. Förtrycket är ännu inte granskat av oberoende forskare.' },
+      { type: 'p', html: 'Gruppen i Tyskland har därför försökt ta bort så mycket som möjligt av handarbetet. Vanligtvis plockar forskaren upp en oregelbunden flaga av utgångsmaterialet med en vass nål och försöker lägga den rätt på diamantens spets, som här bara är omkring 20&nbsp;µm i diameter. I stället skar gruppen ut en bit på 10 gånger 10&nbsp;µm ur en tunn film av legeringen med en fokuserad jonstråle, formade den, i ett av proven, till ett kors med ett hål i mitten och flyttade den med en datorstyrd mikromanipulator till sin plats på diamanten. Där fästes den med små klickar platina mot de guldelektroder som redan låg på diamantytan.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten-2.jpg', alt: 'Elektronmikroskopbild i falska färger av ett lila kors med ett runt hål i mitten och fyra små hål i armarna. Varje arm vilar på en guldgul remsa, och vid ändarna sitter blå klumpar. Bakgrunden är svart. Ett vitt skalstreck syns nere till höger.', caption: 'Provbiten av lantan och skandium före kompressionen, sedd i elektronmikroskop och färglagd i efterhand: korset (lila) ligger på fyra guldelektroder (gula) och är fäst med platina (blått). Skalstrecket är 5 µm. Hålet i mitten skulle ge plats åt mer av ämnet som avger väte.', credit: 'Bild: F. Du med flera, Nature (2026), figur 1d (CC BY 4.0). Utsnitt, panelbokstaven borttagen.' },
+      { type: 'quote', html: 'Ett supraledningsförsök vid 250 GPa är en lång kedja av känsliga steg, och varje steg ska göras utan fel. Ett enda misslyckande i något av stegen kan förstöra veckor av arbete.', cite: 'Alexander Drozdov, Max Planck-institutet för kemi, i Max Planck-sällskapets pressmeddelande' },
+
+      { type: 'h2', text: 'Hur man vet att det är supraledning' },
+      { type: 'p', html: 'När provet kyls faller resistansen brant och når noll. Forskarna mätte med fyra kontakter: två som skickar in ström och två som bara mäter spänningen över provet. Då påverkas mätningen inte av motståndet i kontakterna. Med fyra kontakter föll resistansen med en faktor 10&nbsp;000, medan den inte gjorde det när samma prov mättes med bara två kontakter. Det talar för att det är provet som blir supraledande, inte kontakterna. Mer än nio månader efter tillverkningen mättes ett av proven igen, ned till 2&nbsp;K, och resistansen låg då fortfarande under vad utrustningen kan upptäcka. Mätningarna gjordes i två laboratorier, i Mainz och i Hamburg.' },
+      { type: 'p', html: 'I ett magnetfält flyttas övergången till lägre temperaturer. Det är vad man väntar sig av en supraledare, eftersom magnetfältet bryter upp elektronparen. Forskarna såg också att resistansen i ett magnetfält beror på vad provet varit med om tidigare: magnetfältet fastnar i form av små virvlar som hålls kvar i materialet. Det är typiskt för det som kallas typ II-supraledare.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten-3.jpg', alt: 'Diagram med resistansen i ohm på den lodräta axeln och temperaturen i kelvin på den vågräta, från 180 till 280. Ett knippe kurvor i färger från blått till rött ligger nära noll till vänster och stiger brant mellan ungefär 225 och 260 K. Den blå kurvan, 0 tesla, ligger längst till höger och den röda, 14 tesla, längst till vänster. En mindre ruta visar punkter längs en rät linje.', caption: 'Resistansen hos ett av proven vid 246 GPa, mätt i magnetfält från 0 till 14 tesla i steg om 2 tesla. Ju starkare fält, desto lägre temperatur behövs för att resistansen ska försvinna. Den lilla rutan visar hur det övre kritiska fältet beror på temperaturen.', credit: 'Diagram: F. Du med flera, Nature (2026), figur 2c (CC BY 4.0). Utsnitt, panelbokstaven borttagen.' },
+
+      { type: 'h2', text: 'Det som återstår' },
+      { type: 'p', html: 'Röntgenmätningarna vid synkrotronanläggningar i Grenoble och Hamburg visar att provet innehåller flera kristallfaser: mest av den sexkantiga LaSc<sub>2</sub>H<sub>24</sub>, en mindre del av en fas med samma struktur som LaH<sub>10</sub>, och några toppar som ingen kunnat identifiera. Gruppen skriver därför att den inte säkert kan avgöra vilken fas som är supraledande. Den efterlyser också mätningar av hur provet påverkar ett magnetfält, och av den energi som krävs för att bryta elektronparen, innan supraledningen kan anses helt belagd.' },
+      { type: 'p', html: 'Deras temperaturer ligger något lägre än de båda kinesiska gruppernas. Forskarna pekar på att små skillnader i vätehalten enligt beräkningar kan flytta övergångstemperaturen med flera tiotals grader. Ett material som blir supraledande vid rumstemperatur och vanligt tryck är det fortfarande ingen som har hittat. Målet nu är att förstå de väterika föreningarna så väl att trycket på sikt kan sänkas.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Supraledning upptäcktes 1911 av Heike Kamerlingh Onnes i Leiden, när kvicksilver som kylts med flytande helium plötsligt tappade allt motstånd vid omkring 4&nbsp;K.',
+        'Vattnets fryspunkt är 273&nbsp;K. Övergångarna i den tyska studien, 258 till 267&nbsp;K, motsvarar alltså en kall vinterdag.',
+        'Trycket i en diamantstädcell når så högt för att kraften verkar på en mycket liten yta. Diamant används för att det är det hårdaste naturliga materialet och för att det släpper igenom ljus och röntgenstrålning, så att provet kan studeras medan det kläms.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-18-vintergatans-sista-fyrverkeri",
     date: "2026-12-18",
     title: "Stjärnhopar födda samtidigt avslöjar när Vintergatan slukade sin sista stora granne",

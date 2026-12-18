@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'typ-ii-supraledare',
+    term: 'Typ II-supraledare',
+    former: ['typ ii-supraledare', 'typ ii-supraledaren', 'typ ii-supraledarna'],
+    kort: 'En supraledare som släpper in ett starkt magnetfält i form av tunna virvlar, i stället för att stänga ute fältet helt. Virvlarna kan fastna i materialet, och det gör att supraledaren kan bära stora strömmar i starka magnetfält.',
+    relaterade: ['supraledare', 'meissnereffekten', 'cooperpar'],
+    body: [
+      { type: 'p', html: 'En supraledare leder ström utan motstånd och trycker undan magnetfält. Men ett tillräckligt starkt magnetfält förstör supraledningen. Hur det går till skiljer två sorter åt. I en supraledare av typ I händer allt på en gång: under ett visst fält stängs fältet ute helt, och över det fältet blir hela materialet vanligt igen. De flesta rena metaller som kan bli supraledande, till exempel bly och kvicksilver, hör till den sorten.' },
+      { type: 'p', html: 'En supraledare av typ II gör en kompromiss. När fältet blir starkt nog släpper den in det, men bara i tunna trådar som går rakt igenom materialet, så kallade flödesvirvlar. Runt varje tråd cirkulerar en liten ström, ungefär som vatten runt ett avlopp, och i trådens mitt är materialet inte supraledande. Mellan trådarna är materialet fortfarande supraledande. Först vid ett mycket starkare fält blir trådarna så tätt packade att supraledningen försvinner helt.' },
+      { type: 'p', html: 'Virvlarna kan fastna vid små fel i kristallen, och då stannar de kvar även när det yttre fältet ändras. Det gör att materialet minns vilka fält det utsatts för: ett mätvärde kan bli olika beroende på om fältet nyss ökat eller minskat. Att virvlarna sitter fast är dessutom nyttigt, eftersom virvlar som vandrar omkring ger förluster. Nästan alla supraledare som används i tekniken, till exempel i magneterna i en magnetkamera eller i partikelacceleratorer, är av typ II.' }
+    ]
+  },
+  {
+    id: 'fokuserad-jonstrale',
+    term: 'Fokuserad jonstråle',
+    former: ['fokuserad jonstråle', 'fokuserade jonstrålen', 'fokuserade jonstrålar'],
+    kort: 'En smal stråle av elektriskt laddade atomer som riktas mot ett material för att skära, slipa eller bygga på det med en noggrannhet på bråkdelar av en mikrometer.',
+    relaterade: ['elektronmikroskop', 'diamantstadcell'],
+    body: [
+      { type: 'p', html: 'Tänk dig en sandblästring där varje sandkorn är en enda atom och strålen är tunnare än en tusendels millimeter. Det är ungefär vad en fokuserad jonstråle gör. Atomer av till exempel gallium eller xenon får förlora elektroner, så att de blir positivt laddade joner. Ett elektriskt fält ger jonerna fart, och elektriska linser samlar dem till en mycket smal stråle.' },
+      { type: 'p', html: 'När jonerna träffar ett material slår de loss atomer från ytan, och på så sätt kan strålen skära och gröpa ur med stor precision. Ofta sitter strålen i samma apparat som ett elektronmikroskop, så att den som arbetar kan se exakt var den skär. Släpper man samtidigt in en gas som innehåller en metall, till exempel platina, kan strålen i stället bygga på material och fungera som ett mikroskopiskt lim eller en lödning.' },
+      { type: 'p', html: 'Tekniken används för att tillverka och reparera mikrochips, för att skära ut tunna skivor av prov som ska undersökas i mikroskop och för att forma och flytta små bitar av material till exakt rätt plats. Med en tunn nål, en mikromanipulator, kan bitar som är några mikrometer stora lyftas och läggas ned där de behövs.' }
+    ]
+  },
+  {
     id: 'huvudurladdning',
     term: 'Huvudurladdning',
     former: ['huvudurladdning', 'huvudurladdningen', 'huvudurladdningar', 'huvudurladdningarna'],

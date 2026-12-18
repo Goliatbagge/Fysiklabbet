@@ -273,6 +273,9 @@ I18N.add({
   'b) Vågrät graf: ingen ändring': 'b) Horizontal graph: no change',
   'ΔΦ=0 mellan t=2 s och t=5 s': 'ΔΦ=0 between t=2 s and t=5 s',
   'lutningen är noll, alltså e=0': 'the slope is zero, so e=0',
+  'c) Spänningen är lutningen': 'c) The voltage is the slope',
+  '=0,005 V=5,0 mV': '=0.005 V=5.0 mV',
+  'Svar: 5,0 mV': 'Answer: 5.0 mV',
   // elnat
   'Momentanspänning': 'Instantaneous voltage',
   'Svar: u=156·sin(120π·t)': 'Answer: u=156·sin(120π·t)',
@@ -843,6 +846,11 @@ I18N.add({
   "Några millivolt ur ett flöde ¦ på tiotals milliweber i EN ¦ slinga. Rimligt!": "A few millivolts from a flux ¦ of tens of milliwebers in ONE ¦ loop. Reasonable!",
   "Vid *t*=4 s ligger grafen helt ¦ vågrätt. Flödet ändras inte ¦ alls.": "At *t*=4 s the graph is fully ¦ flat. The flux does not change ¦ at all.",
   "Det är ÄNDRINGEN av flödet som ¦ inducerar spänning — inte ¦ flödet självt. Här är flödet ¦ stort men stilla.": "It is the CHANGE in flux that ¦ induces a voltage, not ¦ the flux itself. Here it is ¦ large but steady.",
+  "Vid *t*=6 s minskar flödet. Där ¦ lutar grafen nedåt, så jag ¦ räknar ut lutningen igen.": "At *t*=6 s the flux decreases. ¦ The graph slopes downwards ¦ there, so I find the slope again.",
+  "Flödet går från 10 mWb vid ¦ *t*=5 s till 0 vid *t*=7 s. Slutvärde ¦ minus startvärde ger ett ¦ negativt ΔΦ.": "The flux goes from 10 mWb at ¦ *t*=5 s to 0 at *t*=7 s. Final ¦ value minus initial value gives ¦ a negative ΔΦ.",
+  "Trappsteget ritas till höger om ¦ den sjunkande delen av grafen.": "The step triangle goes to the ¦ right of the falling part of the graph.",
+  "Nu sätter jag in värdena ur ¦ klammern. Två minus blir plus.": "Now I substitute the values from ¦ the bracket. Two minuses make a plus.",
+  "Flödet minskar, så spänningen ¦ byter tecken jämfört med a). ¦ Lika brant graf ger samma ¦ storlek. Rimligt!": "The flux decreases, so the voltage ¦ changes sign compared with a). ¦ An equally steep graph gives the ¦ same size. Reasonable!",
   // elnat
   "Ritar en sinuskurva: så ¦ varierar spänningen i ett ¦ växelströmsnät.": "A sine curve: this is how ¦ the voltage varies in an ¦ AC network.",
   "Skriver in nätspänningen och ¦ frekvensen. Toppspänningen *û* ¦ är kurvans högsta värde.": "I write the mains voltage and ¦ frequency. Peak voltage *û* ¦ is the curve's highest value.",

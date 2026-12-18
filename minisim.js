@@ -49,7 +49,8 @@
  *                      ljudintensiteten ökas; frekvensen ändras inte)
  *   titel:  liten rubrik ovanför scenen (valfritt).
  *           ledargunga (fy2-3.5: en ledare hänger i trådar mellan polerna på en hästskomagnet och svänger ut när strömmen slås på)
- *           magnetspole (fy2-3.7: en stavmagnet dras in i och ut ur en spole kopplad till en galvanometer)
+ *           magnetspole (fy2-3.7: en stavmagnet dras in i och ut ur en spole kopplad till en galvanometer),
+ *           induktionsgraf (fy2-3.9: dra i en Φ–t-graf och se e–t-grafen som minus lutningen, slinga och voltmeter)
  *           aluminiumfolie (fy2-3.5: folieremsa mellan två magneter vibrerar i växelström, sedd framifrån och uppifrån)
  *           thomsonring (fy2-3.8: en ring på en spole med järnkärna skjuts upp när strömmen slås på; hel ring, ring med skåra eller plastring)
  *           universumsskala (fy1-1.1: zooma från plancklängden till hela universum, motorn i universums-skala.js)
@@ -25535,7 +25536,363 @@
         syncText();
     }
 
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: induktionsgraf (fy2-3.9, från flödesgraf till spänningsgraf)
+    // ══════════════════════════════════════════════════════════════════════
+    // Eleven formar en Φ–t-graf genom att dra i nio punkter (en per sekund).
+    // Under den ritas e–t-grafen som minus grafens lutning, e = −ΔΦ/Δt, och
+    // eftersom grafen är rak mellan punkterna blir spänningen konstant i varje
+    // sekund (mWb/s = mV). Till vänster ligger slingan sedd uppifrån, med
+    // fältlinjer ut ur papperet (fler prickar = större flöde), kopplad till en
+    // voltmeter. Starta låter en tidsmarkör svepa över graferna; man kan också
+    // dra markören i spänningsgrafen. "Ny graf" slumpar en flödesgraf och
+    // döljer spänningsgrafen och voltmetern, så att eleven kan förutsäga svaret
+    // innan kryssrutan visar det. Startgrafen är densamma som i exempel 2.
+    // Texterna går via I18N.t (kortet ligger i teorins .no-i18n-behållare);
+    // den engelska ordlistan står i i18n/gemensamt/minisim.js.
+    var igRaknare = 0;
+    function buildInduktionsgraf(node, cfg) {
+        var INK = '#1f2530', GREY = '#9aa0a6', RUTA = '#2563c9', AXEL = '#38bdf8';
+        var BLA = '#2563c9', LILA = '#7b3fa0', ROD = '#c0392b', LED = '#6b7280', SKALA = '#4a5160';
+        var TMAX = 8, PMAX = 12, EMAX = 12;            // s, mWb, mV
+        var GX0 = 214, GX1 = 574, KX = (GX1 - GX0) / TMAX;
+        var PY0 = 160, KP = 10;                        // Φ-panelens nollnivå, px per mWb
+        var EY0 = 292, KE = 7;                         // e-panelens nollnivå, px per mV
+        var START = [0, 5, 10, 10, 10, 10, 5, 0, 0];  // samma graf som exempel 2
+        var fi = START.slice();
+        var tid = 0, spelar = false, visaE = true;
+        var id = 'ms-ig-rutnat-' + (++igRaknare);
+        // slingan och voltmetern
+        var LX0 = 40, LX1 = 130, LY0 = 76, LY1 = 166, VCX = 85, VCY = 320, VR = 50;
+        var PRICKAR = [];
+        (function () {
+            var pos = [];
+            for (var i = 0; i < 5; i++) for (var j = 0; j < 5; j++) pos.push([LX0 + 9 + 18 * j, LY0 + 9 + 18 * i]);
+            var fro = 7;                                    // fast blandning: prickarna kommer och går på fasta platser
+            for (var k = pos.length - 1; k > 0; k--) {
+                fro = (fro * 9301 + 49297) % 233280;
+                var m = Math.floor(fro / 233280 * (k + 1));
+                var tmp = pos[k]; pos[k] = pos[m]; pos[m] = tmp;
+            }
+            PRICKAR = pos;
+        })();
+
+        function tr(sv, vars) {
+            if (window.I18N && I18N.t) return I18N.t(sv, vars);
+            return vars ? sv.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; }) : sv;
+        }
+        function r1(v) { return Math.round(v * 10) / 10; }
+        function it(t) { return '<tspan font-style="italic">' + t + '</tspan>'; }
+        function lbl(x, y, anchor, inner, size, color, extra) {
+            return '<text x="' + r1(x) + '" y="' + r1(y) + '" text-anchor="' + anchor + '" font-size="' +
+                (size || 15) + '" fill="' + (color || INK) + '"' + (extra || '') + '>' + inner + '</text>';
+        }
+        function fmt(v, d) {
+            var s = v.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',').replace('-', '−');
+        }
+        function tx(t) { return GX0 + t * KX; }
+        function tal(t) { return (window.I18N && I18N.tal) ? I18N.tal(t) : t; }
+        function py(f) { return PY0 - f * KP; }
+        function ey(e) { return EY0 - e * KE; }
+        function seg(t) { return Math.max(0, Math.min(TMAX - 1, Math.floor(t + 1e-9))); }
+        function phiAt(t) { var k = seg(t); return fi[k] + (fi[k + 1] - fi[k]) * (t - k); }
+        function eSeg(k) { return -(fi[k + 1] - fi[k]); }     // mWb per s = mV
+        function pilUpp(x, yTop) {
+            return '<polygon points="' + (x - 4) + ',' + (yTop + 9) + ' ' + x + ',' + yTop + ' ' + (x + 4) + ',' + (yTop + 9) + '" fill="' + AXEL + '"/>';
+        }
+        function pilHoger(xEnd, y) {
+            return '<polygon points="' + (xEnd - 9) + ',' + (y - 4) + ' ' + xEnd + ',' + y + ' ' + (xEnd - 9) + ',' + (y + 4) + '" fill="' + AXEL + '"/>';
+        }
+
+        // ── Fast bakgrund ────────────────────────────────────────────────
+        var bas = '<defs><pattern id="' + id + '" width="20" height="20" patternUnits="userSpaceOnUse">' +
+            '<path d="M 20 0 L 0 0 0 20" fill="none" stroke="' + RUTA + '" stroke-width="0.6" opacity="0.13"/></pattern></defs>' +
+            '<rect x="0" y="-70" width="600" height="480" fill="url(#' + id + ')"/>';
+        // stödlinjer i båda graferna
+        for (var s0 = 1; s0 <= TMAX; s0++) {
+            bas += '<line x1="' + tx(s0) + '" y1="' + py(PMAX) + '" x2="' + tx(s0) + '" y2="' + PY0 + '" stroke="' + GREY + '" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.6"/>';
+            bas += '<line x1="' + tx(s0) + '" y1="' + ey(EMAX) + '" x2="' + tx(s0) + '" y2="' + ey(-EMAX) + '" stroke="' + GREY + '" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.6"/>';
+        }
+        [5, 10].forEach(function (f) {
+            bas += '<line x1="' + GX0 + '" y1="' + py(f) + '" x2="' + GX1 + '" y2="' + py(f) + '" stroke="' + GREY + '" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.6"/>';
+            bas += lbl(GX0 - 7, py(f) + 4.5, 'end', String(f), 12, SKALA);
+        });
+        [-10, -5, 5, 10].forEach(function (e) {
+            bas += '<line x1="' + GX0 + '" y1="' + ey(e) + '" x2="' + GX1 + '" y2="' + ey(e) + '" stroke="' + GREY + '" stroke-width="0.7" stroke-dasharray="2 3" opacity="0.6"/>';
+            bas += lbl(GX0 - 7, ey(e) + 4.5, 'end', fmt(e, 0), 12, SKALA);
+        });
+        // Φ-panelens axlar: storheten till höger om y-axeln, enheten till vänster
+        bas += '<line x1="' + GX0 + '" y1="' + (PY0 + 4) + '" x2="' + GX0 + '" y2="' + (py(PMAX) - 6) + '" stroke="' + AXEL + '" stroke-width="1.5"/>' +
+            pilUpp(GX0, py(PMAX) - 14) +
+            '<line x1="' + (GX0 - 4) + '" y1="' + PY0 + '" x2="' + (GX1 + 9) + '" y2="' + PY0 + '" stroke="' + AXEL + '" stroke-width="1.5"/>' +
+            pilHoger(GX1 + 17, PY0) +
+            lbl(GX0 + 9, py(PMAX) - 4, 'start', it('Φ'), 16, BLA) +
+            lbl(GX0 - 8, py(PMAX) - 4, 'end', 'mWb', 12, SKALA) +
+            lbl(GX1 + 17, PY0 - 8, 'end', it('t'), 14) +
+            lbl(GX1 + 17, PY0 + 17, 'end', 's', 12, SKALA);
+        for (var s1 = 1; s1 < TMAX; s1++) bas += lbl(tx(s1), PY0 + 16, 'middle', String(s1), 12, SKALA);
+        // e-panelens axlar
+        bas += '<line x1="' + GX0 + '" y1="' + (ey(-EMAX) + 4) + '" x2="' + GX0 + '" y2="' + (ey(EMAX) - 6) + '" stroke="' + AXEL + '" stroke-width="1.5"/>' +
+            pilUpp(GX0, ey(EMAX) - 14) +
+            '<line x1="' + (GX0 - 4) + '" y1="' + EY0 + '" x2="' + (GX1 + 9) + '" y2="' + EY0 + '" stroke="' + AXEL + '" stroke-width="1.5"/>' +
+            pilHoger(GX1 + 17, EY0) +
+            lbl(GX0 + 9, ey(EMAX) - 4, 'start', it('e'), 16, LILA) +
+            lbl(GX0 - 8, ey(EMAX) - 4, 'end', 'mV', 12, SKALA) +
+            lbl(GX1 + 17, EY0 - 8, 'end', it('t'), 14) +
+            lbl(GX1 + 17, EY0 + 17, 'end', 's', 12, SKALA);
+        for (var s2 = 1; s2 < TMAX; s2++) bas += lbl(tx(s2), ey(-EMAX) + 16, 'middle', String(s2), 12, SKALA);
+        // slingan sedd uppifrån, med glipa för ledningarna till voltmetern
+        bas += lbl((LX0 + LX1) / 2, LY0 - 14, 'middle', tr('Slingan sedd uppifrån'), 12, SKALA);
+        bas += '<polyline points="' + (VCX - 7) + ',' + LY1 + ' ' + LX0 + ',' + LY1 + ' ' + LX0 + ',' + LY0 + ' ' + LX1 + ',' + LY0 + ' ' +
+            LX1 + ',' + LY1 + ' ' + (VCX + 7) + ',' + LY1 + '" fill="none" stroke="' + LED + '" stroke-width="3.2" stroke-linejoin="round"/>';
+        bas += '<polyline points="' + (VCX - 7) + ',' + LY1 + ' ' + (VCX - 7) + ',' + (VCY - VR - 26) + '" fill="none" stroke="' + LED + '" stroke-width="2"/>' +
+            '<polyline points="' + (VCX + 7) + ',' + LY1 + ' ' + (VCX + 7) + ',' + (VCY - VR - 26) + '" fill="none" stroke="' + LED + '" stroke-width="2"/>';
+        bas += lbl(LX1 + 8, LY0 + 12, 'start', it('B'), 14, ROD);
+        // voltmetern
+        var BX0 = VCX - 67, BX1 = VCX + 67, BY0 = VCY - VR - 26, BY1 = VCY + 22;
+        bas += '<rect x="' + BX0 + '" y="' + BY0 + '" width="' + (BX1 - BX0) + '" height="' + (BY1 - BY0) +
+            '" rx="8" fill="#fbf8f1" stroke="' + INK + '" stroke-width="1.4"/>';
+        bas += '<circle cx="' + (VCX - 7) + '" cy="' + BY0 + '" r="3" fill="' + INK + '"/><circle cx="' + (VCX + 7) + '" cy="' + BY0 + '" r="3" fill="' + INK + '"/>';
+        function vinkel(e) { return (90 - Math.max(-EMAX, Math.min(EMAX, e)) / EMAX * 70) * Math.PI / 180; }
+        var a0 = vinkel(-EMAX), a1 = vinkel(EMAX);
+        bas += '<path d="M ' + r1(VCX + VR * Math.cos(a0)) + ' ' + r1(VCY - VR * Math.sin(a0)) + ' A ' + VR + ' ' + VR + ' 0 0 1 ' +
+            r1(VCX + VR * Math.cos(a1)) + ' ' + r1(VCY - VR * Math.sin(a1)) + '" fill="none" stroke="' + INK + '" stroke-width="1.3"/>';
+        for (var ev = -10; ev <= 10; ev += 5) {
+            var av = vinkel(ev), lang = ev % 10 === 0 ? 8 : 5;
+            bas += '<line x1="' + r1(VCX + VR * Math.cos(av)) + '" y1="' + r1(VCY - VR * Math.sin(av)) + '" x2="' +
+                r1(VCX + (VR - lang) * Math.cos(av)) + '" y2="' + r1(VCY - (VR - lang) * Math.sin(av)) + '" stroke="' + INK + '" stroke-width="1.2"/>';
+            if (ev % 10 === 0) bas += lbl(VCX + (VR + 11) * Math.cos(av), VCY - (VR + 11) * Math.sin(av) + 4, 'middle', fmt(ev, 0), 11, SKALA);
+        }
+        bas += lbl(VCX, VCY + 16, 'middle', 'mV', 11, SKALA);
+
+        // ── Rita det som ändras ──────────────────────────────────────────
+        function rita() {
+            var s = '', k, phiNu = phiAt(tid), kNu = seg(tid), eNu = eSeg(kNu);
+            // fältlinjer genom slingan: antalet prickar följer flödet
+            var n = Math.round(Math.max(0, phiNu) / PMAX * PRICKAR.length);
+            for (k = 0; k < n; k++) {
+                var p = PRICKAR[k];
+                s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="5.2" fill="none" stroke="' + ROD + '" stroke-width="1.4"/>' +
+                    '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="1.7" fill="' + ROD + '"/>';
+            }
+            // voltmeterns visare
+            if (visaE) {
+                var av = vinkel(eNu);
+                s += '<line x1="' + VCX + '" y1="' + VCY + '" x2="' + r1(VCX + (VR - 4) * Math.cos(av)) + '" y2="' + r1(VCY - (VR - 4) * Math.sin(av)) +
+                    '" stroke="' + LILA + '" stroke-width="2.4" stroke-linecap="round"/>';
+            } else {
+                s += lbl(VCX, VCY - 14, 'middle', '?', 22, LILA);
+            }
+            s += '<circle cx="' + VCX + '" cy="' + VCY + '" r="3.5" fill="' + INK + '"/>';
+            // det aktuella partiet av flödesgrafen markeras
+            s += '<line x1="' + r1(tx(kNu)) + '" y1="' + r1(py(fi[kNu])) + '" x2="' + r1(tx(kNu + 1)) + '" y2="' + r1(py(fi[kNu + 1])) +
+                '" stroke="' + BLA + '" stroke-width="7" stroke-opacity="0.18" stroke-linecap="round"/>';
+            var pts = [];
+            for (k = 0; k <= TMAX; k++) pts.push(r1(tx(k)) + ',' + r1(py(fi[k])));
+            s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="' + BLA + '" stroke-width="2.4" stroke-linejoin="round"/>';
+            for (k = 0; k <= TMAX; k++) {
+                s += '<circle cx="' + r1(tx(k)) + '" cy="' + r1(py(fi[k])) + '" r="5.5" fill="#fbf8f1" stroke="' + BLA + '" stroke-width="2"/>';
+            }
+            // spänningsgrafen: konstant i varje sekund
+            if (visaE) {
+                for (k = 0; k < TMAX; k++) {
+                    var e = eSeg(k);
+                    s += '<line x1="' + r1(tx(k)) + '" y1="' + r1(ey(e)) + '" x2="' + r1(tx(k + 1)) + '" y2="' + r1(ey(e)) +
+                        '" stroke="' + LILA + '" stroke-width="2.6" stroke-linecap="butt"/>';
+                    if (k < TMAX - 1 && eSeg(k + 1) !== e) {
+                        s += '<line x1="' + r1(tx(k + 1)) + '" y1="' + r1(ey(e)) + '" x2="' + r1(tx(k + 1)) + '" y2="' + r1(ey(eSeg(k + 1))) +
+                            '" stroke="' + LILA + '" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6"/>';
+                    }
+                }
+            } else {
+                s += lbl((GX0 + GX1) / 2, EY0 - 18, 'middle', tr('Hur ser spänningsgrafen ut?'), 14, LILA, ' font-style="italic"');
+            }
+            // tidsmarkören genom båda graferna
+            var cx = tx(tid);
+            s += '<line x1="' + r1(cx) + '" y1="' + (py(PMAX) - 4) + '" x2="' + r1(cx) + '" y2="' + (ey(-EMAX) + 4) +
+                '" stroke="' + INK + '" stroke-width="1" stroke-dasharray="4 3" opacity="0.55"/>';
+            s += '<circle cx="' + r1(cx) + '" cy="' + r1(py(phiNu)) + '" r="4" fill="' + BLA + '"/>';
+            if (visaE) s += '<circle cx="' + r1(cx) + '" cy="' + r1(ey(eNu)) + '" r="4" fill="' + LILA + '"/>';
+            dyn.innerHTML = s;
+
+            var rad = tr('t = {t} s, Φ = {f} mWb', { t: fmt(tid, 1), f: fmt(phiNu, 1) });
+            if (!visaE) {
+                info.textContent = tal(rad) + tr(', e = ? Förutsäg spänningsgrafen och visa sedan svaret.');
+            } else {
+                var why = eNu < 0 ? tr('Flödet ökar, så spänningen är negativ.') :
+                          eNu > 0 ? tr('Flödet minskar, så spänningen är positiv.') :
+                                    tr('Flödet ändras inte, så ingen spänning induceras.');
+                info.textContent = tal(rad + tr(', e = {e} mV. ', { e: fmt(eNu, 0) })) + why;
+            }
+        }
+
+        // ── DOM ───────────────────────────────────────────────────────────
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-ljus ms-bred';
+        if (cfg.titel) {
+            var tEl = document.createElement('div');
+            tEl.className = 'minisim-title';
+            tEl.textContent = cfg.titel;
+            card.appendChild(tEl);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene ms-kv-scene';
+        scene.innerHTML = '<svg class="ms-kv-svg" viewBox="0 0 600 404" width="620" height="418" ' +
+            'xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" ' +
+            'aria-label="' + tr('Överst en graf över det magnetiska flödet genom en slinga mot tiden, med punkter som går att dra. Under den spänningsgrafen, minus flödesgrafens lutning. Till vänster slingan sedd uppifrån och en voltmeter.') + '">' +
+            bas + '<g class="ms-ig-dyn"></g>' +
+            '<rect class="ms-ig-phi" x="' + (GX0 - 12) + '" y="' + (py(PMAX) - 10) + '" width="' + (GX1 - GX0 + 24) + '" height="' + (PMAX * KP + 20) +
+            '" fill="transparent" style="cursor:ns-resize;touch-action:none"/>' +
+            '<rect class="ms-ig-tid" x="' + (GX0 - 6) + '" y="' + (ey(EMAX) - 6) + '" width="' + (GX1 - GX0 + 12) + '" height="' + (2 * EMAX * KE + 12) +
+            '" fill="transparent" style="cursor:ew-resize;touch-action:pan-y"/></svg>';
+        var dyn = scene.querySelector('.ms-ig-dyn');
+        card.appendChild(scene);
+        msFullskarm(card, scene, 600 / 404, 200);
+
+        function mkBtn(text, cls) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn' + (cls ? ' ' + cls : '');
+            b.textContent = text;
+            return b;
+        }
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        var startBtn = mkBtn(tr('Starta'), 'ms-primar');
+        var nyBtn = mkBtn(tr('Ny graf'));
+        var omBtn = mkBtn(tr('Börja om'));
+        var visaLbl = document.createElement('label');
+        visaLbl.className = 'minisim-check';
+        var visaCb = document.createElement('input');
+        visaCb.type = 'checkbox';
+        visaCb.checked = true;
+        visaLbl.appendChild(visaCb);
+        visaLbl.appendChild(document.createTextNode(tr('Visa spänningsgrafen')));
+        controls.appendChild(startBtn);
+        controls.appendChild(nyBtn);
+        controls.appendChild(omBtn);
+        controls.appendChild(visaLbl);
+        card.appendChild(controls);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info';
+        info.style.marginTop = '6px';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        // ── Dra i flödesgrafens punkter och i tidsmarkören ───────────────
+        var svgEl = scene.querySelector('svg');
+        function svgPunkt(ev) {
+            var pt = svgEl.createSVGPoint();
+            pt.x = ev.clientX; pt.y = ev.clientY;
+            var m = svgEl.getScreenCTM();
+            return m ? pt.matrixTransform(m.inverse()) : null;
+        }
+        // Smalt kort (telefon): slingan och voltmetern tas bort ur bilden så att
+        // graferna får hela bredden. I fullskärm visas alltid hela scenen.
+        function anpassa() {
+            var smal = scene.getBoundingClientRect().width < 420 && !(document.fullscreenElement || document.webkitFullscreenElement);
+            svgEl.setAttribute('viewBox', smal ? '178 -64 422 468' : '0 0 600 404');   // luft ovanför för fullskärmsknappen
+            svgEl.setAttribute('width', smal ? '422' : '620');
+            svgEl.setAttribute('height', smal ? '468' : '418');
+        }
+        if ('ResizeObserver' in window) new ResizeObserver(anpassa).observe(scene);
+        document.addEventListener('fullscreenchange', anpassa);
+        anpassa();
+        var phiYta = scene.querySelector('.ms-ig-phi'), tidYta = scene.querySelector('.ms-ig-tid');
+        var dragPunkt = -1, dragTid = false;
+        function satt(ev) {
+            var p = svgPunkt(ev);
+            if (!p) return;
+            if (dragPunkt < 0) dragPunkt = Math.max(0, Math.min(TMAX, Math.round((p.x - GX0) / KX)));
+            fi[dragPunkt] = Math.max(0, Math.min(PMAX, Math.round((PY0 - p.y) / KP)));
+            rita();
+        }
+        phiYta.addEventListener('pointerdown', function (ev) {
+            dragPunkt = -1;
+            try { phiYta.setPointerCapture(ev.pointerId); } catch (e) {}
+            satt(ev);
+            ev.preventDefault();
+        });
+        phiYta.addEventListener('pointermove', function (ev) { if (dragPunkt >= 0) satt(ev); });
+        function slapp() { dragPunkt = -1; }
+        phiYta.addEventListener('pointerup', slapp);
+        phiYta.addEventListener('pointercancel', slapp);
+        function sattTid(ev) {
+            var p = svgPunkt(ev);
+            if (!p) return;
+            tid = Math.max(0, Math.min(TMAX, (p.x - GX0) / KX));
+            if (spelar) setSpelar(false);
+            startBtn.textContent = tid > 0 && tid < TMAX ? tr('Fortsätt') : tr('Starta');
+            rita();
+        }
+        tidYta.addEventListener('pointerdown', function (ev) {
+            dragTid = true;
+            try { tidYta.setPointerCapture(ev.pointerId); } catch (e) {}
+            sattTid(ev);
+            ev.preventDefault();
+        });
+        tidYta.addEventListener('pointermove', function (ev) { if (dragTid) sattTid(ev); });
+        tidYta.addEventListener('pointerup', function () { dragTid = false; });
+        tidYta.addEventListener('pointercancel', function () { dragTid = false; });
+
+        // ── Knappar ───────────────────────────────────────────────────────
+        function setVisaE(v) { visaE = v; visaCb.checked = v; rita(); }
+        visaCb.addEventListener('change', function () { setVisaE(visaCb.checked); });
+        nyBtn.addEventListener('click', function () {
+            var steg = [-6, -4, -2, 0, 0, 2, 4, 6], ny, platt;
+            do {
+                ny = [Math.floor(Math.random() * 5) * 2];
+                for (var k = 1; k <= TMAX; k++) {
+                    var d = steg[Math.floor(Math.random() * steg.length)];
+                    ny.push(Math.max(0, Math.min(PMAX, ny[k - 1] + d)));
+                }
+                platt = ny.every(function (v, i) { return i === 0 || v === ny[i - 1]; });
+            } while (platt);
+            fi = ny;
+            tid = 0;
+            setSpelar(false);
+            setVisaE(false);
+        });
+        omBtn.addEventListener('click', function () { fi = START.slice(); tid = 0; setSpelar(false); setVisaE(true); });
+
+        // ── Animation ─────────────────────────────────────────────────────
+        var raf = null, senast = 0, synlig = true;
+        function steg(nu) {
+            raf = null;
+            if (!spelar || !synlig) return;
+            var dt = senast ? Math.min(0.05, (nu - senast) / 1000) : 0;
+            senast = nu;
+            tid += dt;
+            if (tid >= TMAX) { tid = TMAX; rita(); setSpelar(false); return; }
+            rita();
+            raf = requestAnimationFrame(steg);
+        }
+        function kor() { if (!raf && spelar && synlig) { senast = 0; raf = requestAnimationFrame(steg); } }
+        function setSpelar(v) {
+            spelar = v;
+            startBtn.textContent = spelar ? tr('Pausa') : (tid > 0 && tid < TMAX ? tr('Fortsätt') : tr('Starta'));
+            startBtn.classList.toggle('ms-primar', !spelar);
+            if (spelar) kor();
+        }
+        startBtn.addEventListener('click', function () {
+            if (!spelar && tid >= TMAX) tid = 0;
+            setSpelar(!spelar);
+        });
+        if ('IntersectionObserver' in window) {
+            var io = new IntersectionObserver(function (entries) {
+                synlig = entries[0].isIntersecting;
+                if (synlig) kor();
+            }, { threshold: 0.05 });
+            io.observe(card);
+        }
+        rita();
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
+                  induktionsgraf: buildInduktionsgraf,
                   vagbotten: buildVagbotten, udde: buildUdde,
                   reflexion: buildReflexion, centrifug: buildCentrifug,
                   stegkast: buildStegkast,

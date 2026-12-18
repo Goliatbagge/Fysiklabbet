@@ -34551,6 +34551,61 @@
     T.underline(T.str('Svar: 0 V', padL, y), y);
     T.stepEnd();
 
+    /* ---- c) t = 6 s: flödet minskar, lutningen är negativ ---- */
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Vid ', 0], ['t', 1], ['=6 s minskar flödet. Där', 0]],
+      [['lutar grafen nedåt, så jag']],
+      [['räknar ut lutningen igen.']]
+    ]));
+    T.str('c) Spänningen är lutningen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.35 * F;
+    T.fracH('ΔΦ', 'Δt', T.str('e=−', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Flödet går från 10 mWb vid', 0]],
+      [['', 0], ['t', 1], ['=5 s till 0 vid ', 0], ['t', 1], ['=7 s. Slutvärde', 0]],
+      [['minus startvärde ger ett', 0]],
+      [['negativt ΔΦ.']]
+    ]));
+    var klamC = valueBracket(acts, [
+      'ΔΦ=(0−10) mWb=−10·10^−^3 Wb', 'Δt=(7−5) s=2 s'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klamC.yEnd;
+
+    T.tanke(T.bubble(140, T.bubbleTop(y, 1.0), bw, [
+      [['Trappsteget ritas till höger om']],
+      [['den sjunkande delen av grafen.']]
+    ]));
+    T.dash(P(5, 10), P(7, 10));
+    T.dash(P(7, 10), P(7, 0));
+    T.lbl('Δt=2 s', ox + 4.85 * kx, oy - 10 * ky - 10, BLUE);
+    T.lbl('ΔΦ=−10 mWb', ox + 7.15 * kx, oy - 5 * ky, BLUE);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern. Två minus blir plus.']]
+    ]));
+    T.str('=0,005 V=5,0 mV',
+          T.fracH('−10·10^−^3', '2', T.str('e=−', padL, y), y) + 0.12 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Flödet minskar, så spänningen']],
+      [['byter tecken jämfört med a).']],
+      [['Lika brant graf ger samma']],
+      [['storlek. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 5,0 mV', padL, y), y);
+    T.stepEnd();
+
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
   }
 

@@ -20904,6 +20904,9 @@
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
     var tanke = mkTanke(T);
 
+    /* deluppgiftens bokstav står överst, före figuren */
+    T.str('a)', padL, 120);
+    T.pause(150);
     var A = mkAxes(T, F, { ox: padL + 150, oy: 300, u: 30,
                            xmin: -3, xmax: 3, ymin: -1, ymax: 5 });
     A.axes();
@@ -20940,12 +20943,24 @@
       [['Sträckan är hypotenusan.']]
     ], 0);
     y = 430;
-    T.str('a) Pythagoras sats', padL, y - 1.6 * F, null, 0.62);
-    T.str('c^2=4^2+3^2', padL, y);
+    T.str('Pythagoras sats ger hypotenusan', padL, y - 1.6 * F, null, 0.62);
+    T.str('a^2+b^2=c^2', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Den vågräta kateten är a = 4']],
+      [['och den lodräta är b = 3.']]
+    ]);
+    y += 3.0 * F;
+    T.str('4^2+3^2=c^2', padL, y);
     T.stepEnd();
 
     y += 2.6 * F;
-    T.str('c^2=16+9=25', padL, y);
+    T.str('16+9=c^2', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.str('c^2=25', padL, y);
     T.stepEnd();
 
     tanke(y, [
@@ -20997,6 +21012,150 @@
 
     y += 2.4 * F;
     xe = T.str('Svar: 37°', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+  }
+
+
+  /* ---------------- scen: avstånd och vinkel mot y-axeln (ma1c-6.4 ex 2)
+   * A = (−3, 5), B = (2, −7). Kateterna räknas ut som skillnader mellan
+   * koordinaterna i stället för att räknas i rutor: Δx = 5, Δy = 12,
+   * hypotenusan 13. Vinkeln mot y-axeln ligger vid A, mellan sträckan
+   * och den LODRÄTA kateten: tan v = 5/12, v = 22,619…° ≈ 23°.
+   * Siffrorna är identiska med textlösningen. */
+  function layoutAvstandvinkely(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe, r;
+    var tanke = mkTanke(T);
+
+    T.str('a)', padL, 110);
+    T.pause(150);
+    var A = mkAxes(T, F, { ox: padL + 200, oy: 297, u: 27,
+                           xmin: -4, xmax: 3, ymin: -8, ymax: 6 });
+    A.axes();
+    A.ticks(heltal(-4, 3), heltal(-8, 6), [1], [1]);
+    T.pause(150);
+    A.dot(-3, 5);
+    A.tag(-3, 5, 'A(−3, 5)', -110, 6);
+    T.pause(200);
+    A.dot(2, -7);
+    A.tag(2, -7, 'B(2, −7)', 12, 6);
+    T.pause(200);
+    A.linjal([A.X(-3), A.Y(5)], [A.X(2), A.Y(-7)]);
+    T.stepEnd();
+
+    var pA = [A.X(-3), A.Y(5)], pB = [A.X(2), A.Y(-7)], pC = [A.X(-3), A.Y(-7)];
+    tanke(A.Y(-8) + 1.4 * F, [
+      [['Jag drar en lodrät och en']],
+      [['vågrät sträcka så att det']],
+      [['bildas en rätvinklig triangel.']]
+    ], 0);
+    A.rule(pA, pC, BLUE);
+    T.pause(200);
+    A.rule(pC, pB, BLUE);
+    T.pause(160);
+    ratVinkel(T, pC, [1, 0], [0, -1], 14);
+    T.stepEnd();
+
+    tanke(A.Y(-8) + 1.4 * F, [
+      [['Att räkna rutor är krångligt.']],
+      [['Jag räknar ut kateterna som']],
+      [['skillnader mellan koordinaterna.']]
+    ], 0);
+    y = A.Y(-8) + 100;
+    T.str('Kateterna räknas ut med koordinaterna', padL, y - 1.6 * F, null, 0.62);
+    T.str('Δx=2−(−3)=5', padL, y);
+    T.pause(200);
+    /* måttet 5 hamnar på y-axeln om det centreras på kateten, så det
+     * står på kateten VÄNSTER om axeln */
+    T.str('5', A.X(-1.5) - 6, A.Y(-7) + 0.85 * F, BLUE, 0.55);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.str('Δy=5−(−7)=12', padL, y);
+    T.pause(200);
+    T.str('12', A.X(-3) - 34, A.Y(-3.5), BLUE, 0.55);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Sträckan är hypotenusan.']],
+      [['Kateterna är a = 5 och b = 12.']]
+    ]);
+    y += 4.0 * F;
+    T.str('Pythagoras sats ger hypotenusan', padL, y - 1.6 * F, null, 0.62);
+    T.str('a^2+b^2=c^2', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.str('5^2+12^2=c^2', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.str('25+144=c^2', padL, y);
+    T.stepEnd();
+
+    y += 2.6 * F;
+    T.str('c^2=169', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Roten ur båda led. Roten ger']],
+      [['±13, men en sträcka kan inte']],
+      [['vara negativ.']]
+    ]);
+    y += 3.0 * F;
+    xx = T.str('c=±', padL, y);
+    xx = T.rot('169', xx, y);
+    T.str('=±13', xx, y);
+    T.stepEnd();
+
+    y += 3.0 * F;
+    xe = T.str('Svar: 13 l.e.', padL, y);
+    T.underline(xe, y);
+    T.stepEnd();
+
+    /* ---- b) vinkeln mot y-axeln ---- */
+    tanke(y, [
+      [['y-axeln är lodrät. Vinkeln v']],
+      [['ligger vid A, mellan sträckan']],
+      [['och den lodräta kateten.']]
+    ], 0.5);
+    var bis = vinkelBage(T, pA, Math.PI / 2, Math.atan2(12, 5), 34);
+    T.str('v', pA[0] + Math.cos(bis) * 52 - 6, pA[1] + Math.sin(bis) * 52 + 7, null, 0.62);
+    T.stepEnd();
+
+    y += 4.5 * F;
+    r = trigKvot(T, F, { fn: 'b) tan v=', x: padL, y: y,
+      ring: [pA[0] + 10, pA[1] + 46, 20, 28],
+      num: { txt: '5', ord: 'motstående katet',
+             svep: [[pC[0] + 6, pC[1] + 6], [pB[0] - 6, pB[1] + 6]] },
+      den: { txt: '12', ord: 'närliggande katet',
+             svep: [[pA[0] - 6, pA[1] + 6], [pC[0] - 6, pC[1] - 6]] } });
+    T.fade(r.ring);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Inversa tangens ger vinkeln.']]
+    ], 1.05);
+    y += 4.4 * F;
+    xx = T.str('v=tan^−^1(', padL, y);
+    xx = T.fracH('5', '12', xx, y);
+    xx = T.str(')', xx, y);
+    T.str('=22,619...°', xx, y);
+    T.stepEnd();
+
+    y += 3.6 * F;
+    T.str('≈23°', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['Rimligt: sträckan är brant,']],
+      [['12 nedåt men bara 5 åt sidan,']],
+      [['så vinkeln mot y-axeln är liten.']]
+    ]);
+    y += 3.0 * F;
+    xe = T.str('Svar: 23°', padL, y);
     T.underline(xe, y);
     T.stepEnd();
 
@@ -70397,6 +70556,7 @@
                    inverscos: layoutInverscos,
                    allavinklar: layoutAllavinklar,
                    strackavinkel: layoutStrackavinkel,
+                   avstandvinkely: layoutAvstandvinkely,
                    vektorjamfor: layoutVektorjamfor,
                    vektorlangd: layoutVektorlangd,
                    adderavektorer: layoutAdderavektorer,

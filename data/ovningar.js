@@ -130216,7 +130216,7 @@ Vinkeln vid A har BC = 6 som motstående katet och AB = 8 som närliggande:
 
 $$ \\tan A = \\frac{6}{8} = 0{,}75 \\qquad A = \\tan^{-1}(0{,}75) = 36{,}86\\ldots° \\approx 37° $$
 
-Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\tan^{-1}(8/6) \\approx 53°$; $37 + 53 + 90 = 180$. Stämmer!
+Kontroll: hypotenusan $AC = \\sqrt{8^2 + 6^2} = 10$ och vinkeln vid C blir $\\tan^{-1}\\left(\\dfrac{8}{6}\\right) \\approx 53°$; $37 + 53 + 90 = 180$. Stämmer!
 
 **Svar:** cirka 37°
 
@@ -130475,7 +130475,7 @@ Rimlighet: rektangeln är mycket bredare än hög, så diagonalerna ligger näst
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Punkterna $P = (p, q)$ och $Q = (q, p)$ har bytt plats på koordinaterna. Anta att $p > q$.<br>a) Bestäm ett förenklat uttryck för avståndet mellan $P$ och $Q$.<br>b) Visa att sträckan $PQ$ alltid bildar samma vinkel med *x*-axeln, och bestäm vinkeln.`,
             answer: { value: 45, unit: '°', tol: 0.01 },
             delsvar: [

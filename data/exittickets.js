@@ -7996,7 +7996,7 @@ window.EXITTICKETS = {
     ],
     correct: 2,
     why: [
-      'Effektivspänningen $U$ är ett slags medelvärde för växelspänningen, inte det momentana maxvärdet.',
+      'Effektivspänningen $U$ är den likspänning som ger samma medeleffekt i en resistor, inte det momentana maxvärdet.',
       'Momentanspänningen $u$ (liten bokstav) anger spänningen vid en godtycklig tidpunkt, inte specifikt maxvärdet.',
       'Det maximala momentana värdet kallas toppspänning och betecknas med cirkumflex, $\\hat{u}$, utläst "u-topp".',
       'Beteckningen $U_0$ används inte i sammanhanget — toppvärden markeras i stället med cirkumflex ($\\hat{u}$, $\\hat{\\imath}$).',

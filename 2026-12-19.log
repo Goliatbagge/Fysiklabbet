@@ -1,0 +1,41 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-19) ===
+03:15:06  [idag] Dagens nyhet finns (förberedd i går).
+03:15:06  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-19) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:33:02  [idag] Nyheten för 2026-12-20 är skriven, godkänd av både utgivaren och fysikgranskaren, och committad på grenen `nyhetsjobb` (f907974b). Jag har inte pushat och inte skickat något mejl, eftersom skriptet sköter det. Datumgrinden håller artikeln dold till midnatt.
+03:33:02  [idag] 
+03:33:02  [idag] **Artikeln:** ”En övervakningskamera filmade hur marken brast vid jordskalvet i Japan, och en parkerad bil blev mätinstrument” (Geofysik, `2026-12-20-kameran-som-sag-marken-brista`).
+03:33:02  [idag] - **Innehåll:** Vid jordskalvet i Kumamoto den 28 juli filmade en övervakningskamera hur förkastningen bröt igenom markytan. En parkerad flakbil med dåligt åtdragen broms stod nästan stilla medan marken rörde sig under den, vilket är Newtons första lag. Ur bilens rörelse i filmen kunde forskarna räkna ut hur marken rörde sig. Skakningen kom i två stötar, en från brottet under jord och en när brottet nådde ytan.
+03:33:02  [idag] - **Originalkälla:** Ando och Murata, *Geophysical Research Letters* 53 (24), publicerad 18 december, granskad och öppen (CC BY 4.0). Hela studien är läst. Wiley spärrar curl, så jag hämtade texten med Chrome.
+03:33:02  [idag] - **Granne:** artikeln för 2026-12-19 handlar om materialfysik, och geofysik hade senast en artikel 2026-10-01.
+03:33:02  [idag] - **Bilder:** huvudbilden är studiens eget foto av sprickan i risfältet, med pilar och etiketter bortmålade. Två figurer ur studien ligger i brödtexten: bilen i filmen och hastighetsdiagrammet. Pressmeddelandets bilder har en licens som förbjuder ändringar och användes inte. Ingen AI-bild.
+03:33:02  [idag] - **Ordlistan:** tre nya uppslag, förkastning, P-våg och S-våg.
+03:33:02  [idag] 
+03:33:02  [idag] **Granskningen** tog flera rundor. De viktigaste rättelserna:
+03:33:02  [idag] - En mening i S-vågsuppslaget gick sönder när jag bytte text med sed. Den är lagad.
+03:33:02  [idag] - Bilen mäter bara markens rörelse vinkelrätt mot förkastningen. En mening jämförde den rörelsen med satellitmätningarna, som visar rörelse främst längs förkastningen, och är omskriven.
+03:33:02  [idag] - Ingressen överdrev djupet och magnituden gick att förväxla med den japanska intensitetsskalan. Båda är rättade, och lärarfråga 3 efterfrågar nu resultanten.
+03:33:02  [idag] 
+03:33:02  [idag] Efter båda godkännandena gjorde jag två små ändringar utan ny granskning:
+03:33:02  [idag] - Jag strök ett dubblerat ”därför” i bilstycket, som utgivaren föreslog.
+03:33:02  [idag] - Jag skrev om ordet ”sidoförskjutning” i förkastningsuppslaget beskrivande, eftersom fackordet inte gick att belägga.
+03:33:02  [idag] 
+03:33:02  [idag] Inget av det ändrar sakinnehållet, och det är loggat i `granskningar.md`.
+03:33:02  [idag] 
+03:33:02  [idag] **Verifiering:** `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` och `verify-sitemap` är gröna, och sökningen efter ”upphets” och ”biljon” gav noll träffar. I skärmdumpen syns artikeln och ordförklaringarna. Brödtextbilderna laddas sent och syns inte på helsidesbilden, men laddas när man scrollar.
+03:33:02  [idag] 
+03:33:02  [idag] `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade. Två nya uppslag ligger i kön: statisk elektricitet som ökar friktionen (Phys. Rev. Lett.) och fladdermusvingar. Brevteasern rördes inte.
+03:33:02  [idag] 
+03:33:02  [idag] Bygget skrev om radsluten i alla äldre delningssidor och några i18n-filer utan att ändra innehållet. De ligger kvar ocommittade, och arbetskatalogen återställs ändå vid nästa körning.
+03:33:02  [idag] Claude avslutade med kod 0
+03:33:03  [idag] Kastar 813 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:33:11  [idag] Pushat till main.
+03:33:11  [idag] Artikel 2026-12-20 pushad: 2026-12-20-kameran-som-sag-marken-brista
+03:34:42  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-20-kameran-som-sag-marken-brista
+03:34:42  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-20).
+03:34:42  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:35:38  [idag] Mejlet om morgondagens nyhet skickades till [ägaren] (meddelande-id 1a28c2796c544f08), och kvittofilen är skriven.
+03:35:38  [idag] Claude avslutade med kod 0
+03:35:38  [idag] Mejlet till ägaren är skickat.
+03:35:38  [idag] === Nyhetsjobb: slut ===

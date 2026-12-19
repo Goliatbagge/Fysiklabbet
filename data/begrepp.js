@@ -5907,6 +5907,42 @@ window.BEGREPP = [
       { type: 'p', html: 'Effekten räknades ut av astrofysikern Subrahmanyan Chandrasekhar på 1940-talet. Den förklarar varför stora galaxer till slut slukar sina små följeslagare, och varför supermassiva svarta hål i två galaxer som slås ihop kan sjunka in mot den nya galaxens mitt och mötas där.' }
     ]
   },
+  {
+    id: 'forkastning',
+    term: 'Förkastning',
+    former: ['förkastning', 'förkastningen', 'förkastningar', 'förkastningarna', 'förkastningszon', 'förkastningszonen', 'förkastningszoner', 'förkastningslinje', 'förkastningslinjen', 'futagawaförkastningen'],
+    kort: 'En spricka i berggrunden där de två sidorna har förskjutits i förhållande till varandra. När sidorna plötsligt glider i förhållande till varandra uppstår ett jordskalv.',
+    relaterade: ['p-vag', 's-vag', 'rayleighvag'],
+    body: [
+      { type: 'p', html: 'Jordskorpan är inte ett helt stycke utan genomkorsad av sprickor. Längs en del av dem har berget på ena sidan flyttat sig i förhållande till berget på den andra, ibland några centimeter, ibland många kilometer under miljontals år. En sådan spricka kallas en förkastning. Ofta är det inte en enda spricka utan ett helt stråk av dem, en förkastningszon.' },
+      { type: 'p', html: 'Sidorna glider sällan jämnt. Friktionen hindrar dem från att glida medan krafterna från jordskorpans rörelser byggs upp, ungefär som när man försöker skjuta en tung byrå över ett golv: först händer ingenting, sedan rycker den plötsligt iväg. När spänningen i berget blir större än vad friktionen klarar glider sidorna på några sekunder, och en del av energin som lagrats i det spända berget sänds ut som vågor. Resten blir främst värme. Det är ett jordskalv.' },
+      { type: 'p', html: 'Förkastningar delas in efter hur sidorna rör sig. Ibland glider sidorna förbi varandra vågrätt, som San Andreas-förkastningen i Kalifornien. Vid en normalförkastning dras berget isär och ena sidan sjunker, och vid en omvänd förkastning pressas berget ihop och ena sidan skjuts upp över den andra. Många förkastningar rör sig på flera sätt samtidigt, både i sidled och i höjdled. Vid kraftiga skalv kan brottet nå ända upp till markytan, och då syns förkastningen som en ny kant eller spricka i landskapet.' }
+    ]
+  },
+  {
+    id: 'p-vag',
+    term: 'P-våg',
+    former: ['p-våg', 'p-vågen', 'p-vågor', 'p-vågorna'],
+    kort: 'Den snabbaste av jordskalvens vågor. Den är en tryckvåg där berget pressas ihop och dras isär i samma riktning som vågen färdas, precis som luften i en ljudvåg.',
+    relaterade: ['s-vag', 'forkastning', 'rayleighvag'],
+    body: [
+      { type: 'p', html: 'När berget brister vid ett jordskalv sänds vågor ut åt alla håll genom jorden. De första som når fram till en mätstation är P-vågorna. Bokstaven P kommer av latinets <em>primae</em>, de första. I en P-våg pressas berget ihop och dras isär om vartannat, och rörelsen sker i samma riktning som vågen färdas. Det är en longitudinell våg, av samma slag som en ljudvåg i luft eller en puls som skickas längs en hoptryckt spiralfjäder.' },
+      { type: 'p', html: 'P-vågor kan färdas genom både fast berg, vätskor och gaser, eftersom alla ämnen trycker tillbaka när de pressas ihop. I jordskorpans berg rör de sig med omkring 6&nbsp;kilometer per sekund, ungefär sjutton gånger fortare än ljudet i luft. När P-vågen når markytan kan en del av den till och med höras som ett muller strax innan skakningen.' },
+      { type: 'p', html: 'Att P-vågen kommer först utnyttjas i varningssystem för jordskalv. Mätstationer nära skalvet registrerar den, och en varning kan skickas ut några sekunder innan de kraftigare vågorna når längre bort. Sekunderna räcker till att börja bromsa tåg, stoppa hissar och söka skydd under ett bord.' }
+    ]
+  },
+  {
+    id: 's-vag',
+    term: 'S-våg',
+    former: ['s-våg', 's-vågen', 's-vågor', 's-vågorna'],
+    kort: 'Den våg från ett jordskalv som kommer fram näst efter P-vågen. Berget svänger vinkelrätt mot den riktning vågen färdas.',
+    relaterade: ['p-vag', 'forkastning', 'rayleighvag'],
+    body: [
+      { type: 'p', html: 'Efter P-vågen kommer S-vågen, som har fått sin bokstav av latinets <em>secundae</em>, de andra. I en S-våg pressas berget inte ihop. I stället förskjuts varje bit av berget fram och tillbaka vinkelrätt mot vågens riktning, ungefär som när man skakar ena änden av ett rep upp och ned och en puls vandrar längs repet. Det är en transversell våg.' },
+      { type: 'p', html: 'En S-våg kräver att materialet håller emot när det skjuvas, alltså när ena skiktet förskjuts i förhållande till skiktet bredvid. Det gör fast berg, men inte en vätska. S-vågor kan därför inte gå genom jordens flytande yttre kärna, och just den upptäckten var en av de viktigaste ledtrådarna till att kärnan är flytande. I berget färdas S-vågorna med knappt 60&nbsp;procent av P-vågornas fart, i lösa avlagringar betydligt långsammare än så.' },
+      { type: 'p', html: 'Tidsskillnaden mellan P-vågen och S-vågen används för att räkna ut hur långt bort ett skalv inträffade: ju längre vågorna har färdats, desto mer hinner den snabbare P-vågen dra ifrån. Med avståndet från tre eller fler stationer går det att bestämma var skalvet skedde. S-vågorna ger dessutom ofta kraftigare skakningar än P-vågorna.' }
+    ]
+  },
 ];
 
 

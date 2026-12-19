@@ -107,6 +107,74 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-20-kameran-som-sag-marken-brista",
+    date: "2026-12-20",
+    title: "En övervakningskamera filmade hur marken brast vid jordskalvet i Japan, och en parkerad bil blev mätinstrument",
+    deck: "När ett kraftigt jordskalv drabbade sydvästra Japan i juli filmade en övervakningskamera hur förkastningen bröt igenom markytan. Med hjälp av en parkerad bil i bilden har forskare mätt hur marken rörde sig, och de såg att skakningen kom i två stötar: en från brottet under markytan och en när brottet nådde ytan.",
+    category: "Geofysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-20-kameran-som-sag-marken-brista.jpg",
+    imageAlt: "Ett grönt risfält i solsken med hus och en skogsklädd bergssida i bakgrunden. Snett genom fältet går en spricka där marken på ena sidan ligger högre än på den andra. I förgrunden till höger är en betongkant och en asfalterad yta brutna och förskjutna.",
+    imageCredit: "Foto: R. Ando och M. Murata, Geophysical Research Letters (2026), figur 1d (CC BY 4.0). Utsnitt; pilar, väderstreck, en markerad ruta och panelbokstaven är bortmålade.",
+    tags: ["geofysik", "jordskalv", "förkastning", "seismiska vågor", "p-våg", "s-våg", "tröghet", "newtons första lag", "japan", "kumamoto"],
+    sources: [
+      { name: "Phys.org: Security camera footage offers a new way to measure earthquakes and improve models (University of Tokyo, 18 december 2026)", url: "https://phys.org/news/2026-12-camera-footage-earthquakes.html" },
+      { name: "Geophysical Research Letters: studien i fulltext (öppen, CC BY 4.0)", url: "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2026GL126638" }
+    ],
+    research: {
+      citation: "R. Ando och M. Murata, ”Ground Truth of Surface Rupture and Very-Near-Fault Ground Motion From Video, Seismic and Field Data”, Geophysical Research Letters 53 (24), e2026GL126638 (publicerad 18 december 2026), DOI 10.1029/2026GL126638.",
+      url: "https://doi.org/10.1029/2026GL126638"
+    },
+    larare: {
+      moment: [
+        { label: "Kraft och Newtons första lag", href: "katalog.html?id=fy1-3.1" },
+        { label: "Läge-tid-diagram", href: "katalog.html?id=fy1-2.3" },
+        { label: "Pulser, vågor och utbredningshastighet", href: "katalog.html?id=fy2-2.7" }
+      ],
+      fragor: [
+        "Forskarna antog att den parkerade bilen stod nästan stilla medan marken rörde sig under den. Förklara med Newtons första lag varför det är rimligt när bromsen inte tar ordentligt. Vad hade bilens rörelse i filmen visat om parkeringsbromsen hade hållit fast den i marken?",
+        "Kameran tar 16 bilder per sekund. Hur lång tid går det mellan två bilder? Hur långt hinner marken flytta sig mellan två bilder när den rör sig med farten $v = 1{,}0\\ \\mathrm{m/s}$?",
+        "Vid fältmätningen hade marken på ena sidan om förkastningen flyttats 0,8 m i sidled och 0,9 m i höjdled i förhållande till den andra sidan. Hur stor är den totala förskjutningen, det vill säga resultanten av de två förskjutningarna, om man bortser från rörelsen vinkelrätt mot förkastningen? Vilken medelfart motsvarar det om glidningen tog omkring 2 s?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Klockan 16.27 den 28 juli 2026 drabbades Kumamoto i sydvästra Japan av ett kraftigt jordskalv. Det hade magnituden 7,1 på den japanska meteorologiska myndighetens magnitudskala och momentmagnituden 6,8, krävde dödsoffer och orsakade stora skador. Skalvet uppstod när berggrunden gled längs Hinagu, en zon av förkastningar som redan var känd och kartlagd. På flera ställen nådde brottet ända upp till markytan: vägar sprack, broar förskjöts och risfält delades i två nivåer.' },
+      { type: 'p', html: 'Bara några tiotals meter från en av dessa sprickor satt en övervakningskamera. Den filmade både hur marken skakade och hur själva förkastningen bröt igenom ytan. Ryosuke Ando och Motomasa Murata vid Tokyos universitet har nu analyserat filmen, jämfört den med seismometrarnas mätningar och mätt upp sprickan i fält. Resultatet publicerades den 18 december i den granskade tidskriften <em>Geophysical Research Letters</em>.' },
+
+      { type: 'h2', text: 'Filmen som nästan försvann' },
+      { type: 'p', html: 'Den 2 och 3 augusti gick en av forskarna längs förkastningen och frågade hushåll och butiker om deras kameror hade spelat in skalvet. De flesta hade det inte, eftersom strömmen gick när marken började skaka. En kamera hade dock fortsatt att spela in, och en butiksägare lämnade ut originalfilen innan den skulle ha skrivits över automatiskt några dagar senare.' },
+      { type: 'quote', html: 'Jag blev personligen mycket förvånad över att vi hittade en sådan film, eftersom bara ett liknande exempel tidigare var känt i jordskalvsobservationernas historia.', cite: 'Ryosuke Ando, Tokyos universitet, i universitetets pressmeddelande' },
+      { type: 'p', html: 'Det exemplet kommer från jordskalvet i Myanmar i mars 2025, där en övervakningskamera för första gången fångade en förkastning som gled. Där fanns dock inga seismometrar i närheten att jämföra med. I Kumamoto fanns det, och därför kunde forskarna kontrollera att det filmen visar stämmer med instrumentens mätningar.' },
+
+      { type: 'h2', text: 'En bil som stod still medan marken rörde sig' },
+      { type: 'p', html: 'Mitt i bilden stod en liten flakbil parkerad, utan förare. Under skalvet flyttade den sig tydligt i förhållande till marken. Forskarna tror att bromsen inte tog ordentligt på den nästan plana parkeringsplatsen. Det gjorde bilen till ett mätinstrument. Enligt Newtons första lag förblir en kropp i vila om ingen resulterande kraft verkar på den. En bil på omkring 800&nbsp;kg som kan rulla nästan fritt får bara små krafter från marken i sin rullriktning. När marken plötsligt rycker iväg i den riktningen stannar bilen i stort sett kvar där den var, och det ser ut som om bilen åker åt motsatt håll. Bilen stod nästan vinkelrätt mot förkastningen och kunde alltså rulla fritt i just den riktningen. Filmen visar därför hur marken rörde sig vinkelrätt mot förkastningen.' },
+      { type: 'p', html: 'Forskarna följde därför två punkter i filmen bild för bild: en under bilens flak och en på en vit linje målad på asfalten. Skillnaden i deras läge ger markens förflyttning. Eftersom båda punkterna skakar lika mycket i bilden när kameran själv skakar, tar den skakningen ut sig när skillnaden räknas. Avståndet mellan bilens hjulaxlar, 1,9&nbsp;meter, gav skalan i meter, och kameran tar 16&nbsp;bilder per sekund. Ur läget bild för bild räknade forskarna sedan ut hastigheten.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-20-kameran-som-sag-marken-brista-2.jpg', alt: 'Fyra stillbilder från en övervakningskamera av en vit flakbil på en parkeringsplats, märkta 21,5 s, 22,5 s, 25,5 s och 26,5 s. Två röda rutor märkta M1 och M2 sitter på bilen och på en vit linje i asfalten, och en streckad blå linje följer bilens bakkant från bild till bild. Vänstra delen av varje bild är suddad.', caption: 'Flakbilen i övervakningskamerans film, sekunder efter 16.27. De röda rutorna är punkterna som följdes, en på bilen (M1) och en på linjen i asfalten (M2). Den blå streckade linjen visar hur läget förändrades mellan bilderna. Delar av bilderna är suddade för att skydda personuppgifter.', credit: 'Bild: R. Ando och M. Murata, Geophysical Research Letters (2026), utsnitt ur figur 2b (CC BY 4.0).' },
+      { type: 'p', html: 'Marken förflyttades mer än en meter vinkelrätt mot förkastningen på omkring 4,5&nbsp;sekunder. Att förflyttningen blev så stor, av samma storleksordning som den permanenta förflyttning som fältmätningarna och satellitmätningarna visar, tyder på att bilen inte följde med marken. Hade bromsen hållit hade bilen följt med marken, och förflyttningen i filmen hade blivit mycket mindre. Rörelsens förlopp liknar dessutom det som två seismometrar 3,7 och 4,8&nbsp;kilometer bort registrerade.' },
+
+      { type: 'h2', text: 'Två stötar i stället för en' },
+      { type: 'p', html: 'Den första vågen från skalvet, P-vågen, nådde platsen 19,0&nbsp;sekunder efter 16.27. P-vågen är en tryckvåg där berget pressas ihop och dras isär i vågens utbredningsriktning, och den är snabbast av jordskalvens vågor. Strax efter kom den kraftiga skakningen. Bilens rörelse visar att den kom i två stötar: marken fick först en hastighet på omkring 1&nbsp;m/s och sedan en något lägre, och varje stöt varade ungefär en till en och en halv sekund.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-20-kameran-som-sag-marken-brista-3.jpg', alt: 'Diagram med tiden i sekunder på den vågräta axeln, från 19 till 30. En grön kurva för markens hastighet i meter per sekund ligger kring noll, dyker till ungefär minus 1 vid 23,3 sekunder och till ungefär minus 0,6 vid 25,7 sekunder. En röd kurva för förflyttningen sjunker i två trappsteg till omkring minus 1,5 meter. En blå och en gul kurva från två seismometrar följer ungefär den röda fram till 24 sekunder. Pilar märker ut N, 1st och 2nd.', caption: 'Markens hastighet (grön) och förflyttning (röd) räknade ur bilens rörelse i filmen, jämförda med förflyttningen som två seismometrar en bit bort registrerade (blå och gul). Pilarna märkta 1st och 2nd visar de två stötarna.', credit: 'Diagram: R. Ando och M. Murata, Geophysical Research Letters (2026), figur 2c (CC BY 4.0). Panelbokstaven borttagen.' },
+      { type: 'p', html: 'I samma film syns, bakom bilen, risfältet där förkastningen gick upp i dagen. Där kunde forskarna se när marken på ena sidan om sprickan började röra sig i förhållande till den andra. Det hände först omkring 24&nbsp;sekunder efter 16.27, ungefär fem sekunder efter P-vågen, och glidningen pågick i omkring två sekunder. Vid fältmätningen efteråt hade marken på ena sidan flyttats ungefär 0,8&nbsp;meter i sidled och 0,9&nbsp;meter i höjdled i förhållande till den andra.' },
+      { type: 'p', html: 'Därmed gick det för första gången att jämföra markens rörelse och förkastningens glidning i samma bild. Den första stöten kom innan förkastningen alls hade rört sig vid ytan. Glidningen vid ytan började först när den stöten hade klingat av, och sammanföll med den andra stöten. Slutsatsen är att den första stöten kom från brottet under jord och den andra från brottet vid ytan.' },
+
+      { type: 'h2', text: 'Ett mjukt lager ovanpå berget' },
+      { type: 'p', html: 'Varför blir det två stötar? Forskarna föreslår en förklaring som de själva betecknar som ett möjligt scenario. I området börjar det fasta berget först omkring en halv kilometer ned längs förkastningen, och ovanpå det ligger ett lager av lösare avlagringar. I berget färdas S-vågorna, där berget svänger vinkelrätt mot vågens utbredningsriktning, med omkring 2,9&nbsp;kilometer per sekund, och där sänder brottet ut kraftiga vågor. När brottet når upp i det mjukare lagret sänder det ut svagare vågor, och skakningen avtar. När brottet till sist slår igenom ytan blir skakningen kraftig igen.' },
+      { type: 'p', html: 'Filmen ger stöd åt bilden av ett brott som kom underifrån. I risfältet syns sprickan först mitt i bilden och breder sedan ut sig åt nordost, alltså åt motsatt håll mot den riktning brottet i stort färdades längs förkastningen. Det tyder på att brottet just där i första hand växte uppåt mot ytan. Exakt på vilket djup vågorna sändes ut behöver dock utredas med mer ingående analyser.' },
+
+      { type: 'h2', text: 'Varför det spelar roll' },
+      { type: 'p', html: 'Vägar, broar, rörledningar och hus som står på eller intill en förkastning måste tåla både att marken skakar och att den flyttar sig permanent. Riskbedömningarna bygger på modeller av hur brottet beter sig, och modellerna har haft mycket få direkta observationer att prövas mot, eftersom ingen kan veta var nästa skalv kommer att slå igenom ytan. Resultatet visar till exempel att två trappsteg i markens förflyttning inte betyder att brottet vid ytan pågick hela den tiden.' },
+      { type: 'p', html: 'Antalet övervakningskameror växer. Forskarna har tagit fram ett sätt att leta upp dem efter ett skalv, med hjälp av digitala kartor (geografiska informationssystem), och hoppas att metoden kan användas efter stora skalv runt om i världen.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Ett jordskalv sänder ut flera sorters vågor. P-vågorna är tryckvågor och kommer först, S-vågorna får berget att svänga vinkelrätt mot vågens utbredningsriktning och kommer efter. Tidsskillnaden mellan dem används för att räkna ut hur långt bort skalvet inträffade.',
+        'Kameran tar 16&nbsp;bilder per sekund, så det går 62,5&nbsp;millisekunder mellan två bilder. Med farten 1&nbsp;m/s hinner marken flytta sig drygt 6&nbsp;centimeter på den tiden.',
+        'Förkastningen i Kumamoto gled både i sidled och i höjdled. Forskarna uppskattar att marken dessutom drogs isär något vinkelrätt mot sprickan, men den rörelsen går inte att mäta i en tvådimensionell filmbild.',
+        'Samma område drabbades 2016 av två kraftiga skalv, det största med momentmagnitud 7,0 på den närliggande Futagawaförkastningen.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-19-supraledning-vid-fryspunkten",
     date: "2026-12-19",
     title: "Tre forskargrupper ser supraledning strax under fryspunkten i en förening av lantan, skandium och väte",

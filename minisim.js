@@ -25891,6 +25891,619 @@
         rita();
     }
 
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: jacobsstege (fy2-3.11 Transformator, under demonstrationen)
+    //  Två stänger i ett smalt V kopplade till en transformator med hög
+    //  spänning. Ljusbågen tänds där gapet är minst, följer den varma luften
+    //  uppåt och sträcks ut. Spänningen som krävs för att hålla den växer
+    //  med längden; när den blir större än transformatorns spänning brister
+    //  bågen och en ny tänds längst ner. Mörk scen (undantag från
+    //  laboranstemat): ljusbågen är ett ljusfenomen som syns i mörker, som
+    //  tomteblosset.
+    //
+    //  Modell (cm, s). Gapet på höjden h: g(h) = G0 + (GT − G0) · h / HR.
+    //  Bågen är en båge mellan stängerna med fötterna på höjden h och mitten
+    //  b cm högre (b = 0,45 · g, plus en extra utbuktning när fötterna nått
+    //  topparna). Spänningen som krävs: U = U0 + E · L, där L är bågens
+    //  längd. Genomslaget längst ner kräver 30 kV/cm · G0 = 6 kV, därför är
+    //  reglagets minsta värde 6 kV.
+    // ══════════════════════════════════════════════════════════════════════
+    function buildJacobsstege(node, cfg) {
+        var W = 560, H = 430, CX = 280;
+        var FS = 13;               // teckenstorlek i scenen (större när kortet är smalt)
+        var S = 9;                 // px per cm
+        var Y0 = 330;              // gapets minsta punkt (h = 0)
+        var HR = 30, G0 = 0.2, GT = 10;   // stängernas höjd och gap (cm)
+        var U0 = 0.6, E = 0.85;     // kV och kV/cm
+        var U_MAX = 16;            // mätarens fulla skala (kV)
+        var V_TOPP = 58;           // bågens stigfart med luftströmmen (cm/s)
+        var ACC = 320;             // uppstart (cm/s²)
+
+        // ── DOM ───────────────────────────────────────────────────────────
+        var card = document.createElement('div');
+        card.className = 'minisim-card';
+        if (cfg.titel) {
+            var tt = document.createElement('div');
+            tt.className = 'minisim-title';
+            tt.textContent = cfg.titel;
+            card.appendChild(tt);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'Jacobs stege: två metallstänger i ett smalt V på en transformator. ' +
+            'En ljusbåge tänds längst ner, klättrar uppåt med den varma luften, ' +
+            'sträcks ut och brister när den blivit för lång.');
+        scene.appendChild(canvas);
+
+        var ICON_EXPAND =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>';
+        var ICON_COMPRESS =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>';
+        var fsBtn = document.createElement('button');
+        fsBtn.type = 'button';
+        fsBtn.className = 'minisim-fsbtn';
+        fsBtn.setAttribute('aria-label', 'Fullskärm');
+        fsBtn.title = 'Fullskärm';
+        fsBtn.innerHTML = ICON_EXPAND;
+        scene.appendChild(fsBtn);
+
+        var ICON_SND_ON =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M11 5 6 9H3v6h3l5 4z"/>' +
+            '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+        var ICON_SND_OFF =
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M11 5 6 9H3v6h3l5 4z"/>' +
+            '<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>';
+        var sndBtn = document.createElement('button');
+        sndBtn.type = 'button';
+        sndBtn.className = 'minisim-sndbtn';
+        sndBtn.setAttribute('aria-label', 'Ljud på/av');
+        sndBtn.title = 'Ljud av';
+        sndBtn.innerHTML = ICON_SND_ON;
+        scene.appendChild(sndBtn);
+        card.appendChild(scene);
+
+        // Mätaren: spänningen som ljusbågen kräver, mot transformatorns.
+        var meter = document.createElement('div');
+        meter.style.cssText = 'margin-top:10px;font-family:' + FONT + ';font-style:normal;';
+        var mHead = document.createElement('div');
+        mHead.style.cssText = 'display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#aab1bf;margin-bottom:5px;';
+        var mLbl = document.createElement('span');
+        mLbl.textContent = 'Spänning som ljusbågen kräver';
+        var mVal = document.createElement('span');
+        mVal.style.cssText = 'color:#dde2ec;font-variant-numeric:tabular-nums;white-space:nowrap;';
+        mHead.appendChild(mLbl);
+        mHead.appendChild(mVal);
+        var track = document.createElement('div');
+        track.style.cssText = 'position:relative;height:12px;border-radius:6px;background:#1c212c;border:1px solid #2f3644;margin-top:20px;';
+        var fill = document.createElement('div');
+        fill.style.cssText = 'position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;background:linear-gradient(90deg,#7b6cf0,#c7b8ff);';
+        var mark = document.createElement('div');
+        mark.style.cssText = 'position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;border-radius:2px;background:#f2a24a;';
+        var markLbl = document.createElement('div');
+        markLbl.style.cssText = 'position:absolute;bottom:100%;margin-bottom:3px;transform:translateX(-50%);white-space:nowrap;font-size:12px;color:#f2a24a;';
+        markLbl.textContent = 'transformatorns spänning';
+        track.appendChild(fill);
+        track.appendChild(mark);
+        track.appendChild(markLbl);
+        meter.appendChild(mHead);
+        meter.appendChild(track);
+        card.appendChild(meter);
+
+        var controls = document.createElement('div');
+        controls.className = 'minisim-controls';
+        var onBtn = document.createElement('button');
+        onBtn.type = 'button';
+        onBtn.className = 'minisim-btn ms-primar';
+        var pausBtn = document.createElement('button');
+        pausBtn.type = 'button';
+        pausBtn.className = 'minisim-btn';
+        function mkCheck(text, checked) {
+            var l = document.createElement('label');
+            l.className = 'minisim-check';
+            var c = document.createElement('input');
+            c.type = 'checkbox';
+            c.checked = !!checked;
+            l.appendChild(c);
+            l.appendChild(document.createTextNode(text));
+            controls.appendChild(l);
+            return c;
+        }
+        controls.appendChild(onBtn);
+        controls.appendChild(pausBtn);
+        var slowCb = mkCheck('Ultrarapid', false);
+        var luftCb = mkCheck('Visa luftströmmen', true);
+        var info = document.createElement('span');
+        info.className = 'minisim-info';
+        controls.appendChild(info);
+        card.appendChild(controls);
+
+        var sliderRow = document.createElement('div');
+        sliderRow.className = 'minisim-slider-row';
+        var sliderLbl = document.createElement('span');
+        sliderLbl.className = 'minisim-slider-lbl';
+        sliderLbl.textContent = 'Transformatorns spänning';
+        var slider = document.createElement('input');
+        slider.type = 'range';
+        slider.className = 'minisim-slider';
+        slider.min = '6';
+        slider.max = '15';
+        slider.step = '0.5';
+        slider.value = '10';
+        slider.setAttribute('aria-label', 'Transformatorns spänning i kilovolt');
+        var sliderVal = document.createElement('span');
+        sliderVal.className = 'minisim-slider-val';
+        sliderRow.appendChild(sliderLbl);
+        sliderRow.appendChild(slider);
+        sliderRow.appendChild(sliderVal);
+        card.appendChild(sliderRow);
+        node.appendChild(card);
+
+        function Utr() { return parseFloat(slider.value); }
+        function syncSlider() {
+            sliderVal.textContent = fmt(Utr(), Utr() % 1 ? 1 : 0) + ' kV';
+            mark.style.left = (Utr() / U_MAX * 100).toFixed(2) + '%';
+            markLbl.style.left = mark.style.left;
+        }
+        syncSlider();
+
+        var ctx = canvas.getContext('2d');
+        // Smalt kort (mobil): scenen beskärs i sidled, så att stängerna och
+        // texten blir större i stället för att allt krymper.
+        function valjBredd() {
+            var cw = scene.clientWidth || 560;
+            W = cw < 420 ? 330 : 560;
+            CX = W / 2;
+            FS = W < 400 ? 17 : 13;
+            S = W < 400 ? 8.4 : 9;      // smalt: stängernas toppar under fullskärmsknappen
+        }
+        function resizeCanvas() {
+            valjBredd();
+            var dpr = Math.min(2, window.devicePixelRatio || 1);
+            var cssW = canvas.clientWidth || W;
+            var sc = cssW / W * dpr;
+            var bw = Math.round(W * sc), bh = Math.round(H * sc);
+            if (canvas.width !== bw || canvas.height !== bh) { canvas.width = bw; canvas.height = bh; }
+            ctx.setTransform(sc, 0, 0, sc, 0, 0);
+        }
+        resizeCanvas();
+
+        // ── Tillstånd ─────────────────────────────────────────────────────
+        var on = false, paused = false;
+        var arc = false;           // brinner en båge just nu?
+        var h = 0, v = 0, bx = 0;  // fötternas höjd, stigfart, extra utbuktning
+        var mork = 0;              // tid kvar innan nästa genomslag
+        var efterglod = 0;         // en brusten båge tonar ut
+        var glodPts = null;
+        var tid = 0, L = 0, Ureq = 0;
+        var luft = [];
+        var running = false, visible = true, lastTs = 0, rafId = 0;
+        var antalBagar = 0;
+
+        function gap(hh) { return G0 + (GT - G0) * Math.min(hh, HR) / HR; }
+        function timeScale() { return slowCb.checked ? 0.18 : 1; }
+
+        // bågens punkter i cm (x från mitten, y uppåt från gapets minsta punkt)
+        function bagPunkter(mitTurb) {
+            var g = gap(h), b = 0.45 * g + bx, n = 34, pts = [];
+            for (var i = 0; i <= n; i++) {
+                var s = i / n, form = 4 * s * (1 - s);
+                var x = (s - 0.5) * g, y = h + b * form;
+                if (mitTurb) {
+                    // turbulens: långsamma vågor längs bågen + fladder, noll vid fötterna
+                    var amp = form * (0.16 + 0.03 * g);
+                    x += amp * 0.6 * Math.sin(9.1 * s + tid * 7.3);
+                    y += amp * (Math.sin(6.3 * s - tid * 9.7) * 0.7 + Math.sin(17 * s + tid * 23) * 0.25)
+                         + form * (Math.random() - 0.5) * 0.1;
+                }
+                pts.push([x, y]);
+            }
+            return pts;
+        }
+        function langd(pts) {
+            var s = 0;
+            for (var i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+            return s;
+        }
+        function px(p) { return [CX + p[0] * S, Y0 - p[1] * S]; }
+
+        // ── Ljud ──────────────────────────────────────────────────────────
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var audio = null, soundOn = true;
+        function brusBuffer(actx, sek, knallar) {
+            var sr = actx.sampleRate, len = Math.floor(sr * sek);
+            var buf = actx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+            for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * 0.08;
+            for (var n = 0; n < knallar; n++) {
+                var pos = Math.floor(Math.random() * (len - sr * 0.02)), amp = 0.3 + Math.random() * 0.7;
+                var tau = sr * (0.0005 + Math.random() * 0.002);
+                for (var k = 0; k < tau * 6; k++) d[pos + k] += (Math.random() * 2 - 1) * amp * Math.exp(-k / tau);
+            }
+            for (i = 0; i < len; i++) d[i] = Math.tanh(d[i]);
+            return buf;
+        }
+        function ensureAudio() {
+            if (audio || !AC) return;
+            var actx = new AC();
+            var master = actx.createGain();
+            master.gain.value = 0.5;
+            master.connect(actx.destination);
+            // brummet: 100 Hz (två toppar per period i 50 Hz växelspänning)
+            var hum = actx.createOscillator();
+            hum.type = 'sawtooth';
+            hum.frequency.value = 100;
+            var bp = actx.createBiquadFilter();
+            bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 0.8;
+            var humG = actx.createGain();
+            humG.gain.value = 0;
+            hum.connect(bp); bp.connect(humG); humG.connect(master);
+            hum.start();
+            // fräset från bågen
+            var src = actx.createBufferSource();
+            src.buffer = brusBuffer(actx, 2, 500);
+            src.loop = true;
+            var hp = actx.createBiquadFilter();
+            hp.type = 'highpass'; hp.frequency.value = 1800;
+            var frasG = actx.createGain();
+            frasG.gain.value = 0;
+            src.connect(hp); hp.connect(frasG); frasG.connect(master);
+            src.start();
+            audio = { ctx: actx, master: master, humG: humG, frasG: frasG, knapp: brusBuffer(actx, 0.09, 30) };
+        }
+        function resumeAudio() {
+            ensureAudio();
+            if (audio && audio.ctx.state === 'suspended') audio.ctx.resume();
+        }
+        function aktivtLjud() { return soundOn && visible && !document.hidden && !paused; }
+        function updateAudio() {
+            if (!audio) return;
+            var t = audio.ctx.currentTime, a = aktivtLjud();
+            audio.humG.gain.setTargetAtTime(a && on ? (arc ? 0.22 + 0.012 * L : 0.08) : 0, t, 0.04);
+            audio.frasG.gain.setTargetAtTime(a && arc ? 0.25 + 0.02 * L : 0, t, 0.03);
+        }
+        function knapp() {
+            if (!audio || !aktivtLjud()) return;
+            var s = audio.ctx.createBufferSource();
+            s.buffer = audio.knapp;
+            var g = audio.ctx.createGain();
+            g.gain.value = 0.9;
+            s.connect(g); g.connect(audio.master);
+            s.start();
+        }
+
+        // ── Fysiken ───────────────────────────────────────────────────────
+        function tand() {
+            arc = true; h = 0; v = 0; bx = 0;
+            antalBagar++;
+        }
+        function step(dt) {
+            tid += dt;
+            if (!on) { arc = false; L = 0; Ureq = 0; }
+            if (efterglod > 0) efterglod = Math.max(0, efterglod - dt);
+            if (on && !arc) {
+                mork -= dt;
+                // genomslag längst ner: 30 kV/cm räcker över 0,2 cm vid 6 kV
+                if (mork <= 0 && Utr() >= 30 * G0) tand();
+            }
+            if (arc) {
+                v = Math.min(V_TOPP, v + ACC * dt);
+                if (h < HR) h = Math.min(HR, h + v * dt);
+                else bx += 0.45 * V_TOPP * dt;      // fötterna sitter i topparna, mitten stiger vidare
+                var pts = bagPunkter(false);
+                L = langd(pts);
+                Ureq = U0 + E * L;
+                if (Ureq > Utr()) {
+                    // bågen brister: den tonar ut, och efter en halv period
+                    // av växelspänningen tänds en ny längst ner
+                    glodPts = bagPunkter(true);
+                    efterglod = 0.12;
+                    arc = false;
+                    mork = 0.03 + Math.random() * 0.03;
+                    Ureq = 0; L = 0;
+                    knapp();
+                }
+            }
+            // varm luft stiger från bågen
+            if (arc && luftCb.checked) {
+                var p2 = bagPunkter(false), n = Math.random() < dt * 60 ? 2 : 1;
+                for (var k = 0; k < n; k++) {
+                    var q = p2[1 + Math.floor(Math.random() * (p2.length - 2))];
+                    luft.push({ x: q[0] + (Math.random() - 0.5) * 0.6, y: q[1], vy: V_TOPP * (0.9 + Math.random() * 0.5),
+                                vx: (Math.random() - 0.5) * 6, age: 0, life: 0.7 + Math.random() * 0.5 });
+                }
+            }
+            for (var i = luft.length - 1; i >= 0; i--) {
+                var a = luft[i];
+                a.age += dt; a.x += a.vx * dt; a.y += a.vy * dt;
+                if (a.age > a.life || a.y > 44) luft.splice(i, 1);
+            }
+            if (!luftCb.checked) luft.length = 0;
+        }
+
+        // ── Rendering ─────────────────────────────────────────────────────
+        function drawBakgrund() {
+            ctx.globalCompositeOperation = 'source-over';
+            var g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, '#0b0f18'); g.addColorStop(1, '#05070c');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+            // labbänken
+            var bg = ctx.createLinearGradient(0, 398, 0, H);
+            bg.addColorStop(0, '#2e241b'); bg.addColorStop(1, '#17120d');
+            ctx.fillStyle = bg;
+            ctx.fillRect(0, 398, W, H - 398);
+            ctx.fillStyle = 'rgba(255,220,180,0.10)';
+            ctx.fillRect(0, 398, W, 1.5);
+        }
+        function drawLinjal() {
+            var x = CX - (W < 400 ? 122 : 160);
+            ctx.strokeStyle = 'rgba(200,208,222,0.35)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x, Y0); ctx.lineTo(x, Y0 - HR * S); ctx.stroke();
+            ctx.font = FS + 'px ' + FONT;
+            ctx.fillStyle = 'rgba(200,208,222,0.7)';
+            ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+            for (var c = 0; c <= HR; c += 5) {
+                var y = Y0 - c * S, lang = c % 10 === 0;
+                ctx.beginPath(); ctx.moveTo(x - (lang ? 8 : 5), y); ctx.lineTo(x, y); ctx.stroke();
+                if (lang) ctx.fillText(String(c), x - 12, y);
+            }
+        }
+        function drawCm() {
+            ctx.font = FS + 'px ' + FONT;
+            ctx.fillStyle = 'rgba(200,208,222,0.7)';
+            ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+            ctx.textAlign = 'left';
+            ctx.fillText('cm', CX - (W < 400 ? 122 : 160) + 6, Y0 - HR * S);
+        }
+        function stangX(hh, sida) { return CX + sida * gap(hh) / 2 * S; }
+        function drawStanger(ljus) {
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            [-1, 1].forEach(function (sd) {
+                var bas = [CX + sd * 16, 352], k = [stangX(0, sd), Y0], top = [stangX(HR, sd), Y0 - HR * S];
+                var rita = function (col, w) {
+                    ctx.strokeStyle = col; ctx.lineWidth = w;
+                    ctx.beginPath(); ctx.moveTo(bas[0], bas[1]); ctx.lineTo(bas[0], 344);
+                    ctx.quadraticCurveTo(bas[0], Y0 + 4, k[0], Y0); ctx.lineTo(top[0], top[1]); ctx.stroke();
+                };
+                rita('#3a2a18', 6.5);
+                rita('#a87a45', 4.4);
+                rita('rgba(255,222,170,0.55)', 1.3);
+            });
+            // ljuset från bågen glänser i stängerna
+            if (ljus) {
+                ctx.globalCompositeOperation = 'lighter';
+                [-1, 1].forEach(function (sd) {
+                    var p = [stangX(ljus.h, sd), Y0 - ljus.h * S];
+                    var g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 26);
+                    g.addColorStop(0, 'rgba(210,190,255,' + (0.55 * ljus.a) + ')');
+                    g.addColorStop(1, 'rgba(120,90,255,0)');
+                    ctx.fillStyle = g;
+                    ctx.fillRect(p[0] - 26, p[1] - 26, 52, 52);
+                });
+                ctx.globalCompositeOperation = 'source-over';
+            }
+        }
+        function drawTransformator() {
+            // isolatorer
+            [-1, 1].forEach(function (sd) {
+                var x = CX + sd * 16;
+                var g = ctx.createLinearGradient(x - 7, 0, x + 7, 0);
+                g.addColorStop(0, '#9c968a'); g.addColorStop(0.45, '#eeeae1'); g.addColorStop(1, '#8a8478');
+                ctx.fillStyle = g;
+                ctx.fillRect(x - 5, 344, 10, 12);
+                for (var r = 0; r < 2; r++) { ctx.fillRect(x - 7.5, 346 + r * 5, 15, 2.6); }
+            });
+            // lådan
+            var g = ctx.createLinearGradient(0, 356, 0, 398);
+            g.addColorStop(0, '#4b525c'); g.addColorStop(1, '#2a2f36');
+            ctx.fillStyle = g;
+            ctx.strokeStyle = '#15181d'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.rect(CX - 94, 356, 188, 42); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = 'rgba(255,255,255,0.08)';
+            ctx.fillRect(CX - 93, 357, 186, 3);
+            // varningsdekal
+            ctx.fillStyle = '#f2c230'; ctx.strokeStyle = '#1b1b1b'; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(CX - 74, 389); ctx.lineTo(CX - 64, 369); ctx.lineTo(CX - 54, 389); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = '#1b1b1b'; ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(CX - 62.5, 374); ctx.lineTo(CX - 66, 381); ctx.lineTo(CX - 62, 381); ctx.lineTo(CX - 65.5, 387); ctx.stroke();
+            ctx.font = (FS + 1) + 'px ' + FONT;
+            ctx.fillStyle = '#cfd4dc';
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            ctx.fillText('Transformator', CX - 44, 377);
+            // lampa: lyser när transformatorn är på
+            ctx.beginPath(); ctx.arc(CX + 80, 377, 4, 0, Math.PI * 2);
+            ctx.fillStyle = on ? '#ff5a3c' : '#4a2a26'; ctx.fill();
+            if (on) {
+                ctx.globalCompositeOperation = 'lighter';
+                var lg = ctx.createRadialGradient(CX + 80, 377, 0, CX + 80, 377, 12);
+                lg.addColorStop(0, 'rgba(255,90,60,0.6)'); lg.addColorStop(1, 'rgba(255,90,60,0)');
+                ctx.fillStyle = lg; ctx.fillRect(CX + 68, 365, 24, 24);
+                ctx.globalCompositeOperation = 'source-over';
+            }
+            // sladden till vägguttaget
+            ctx.strokeStyle = '#111418'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(CX + 94, 390); ctx.bezierCurveTo(CX + 120, 390, CX + 126, 404, CX + 150, 404); ctx.lineTo(W, 404); ctx.stroke();
+        }
+        function strokePts(pts, col, w) {
+            ctx.strokeStyle = col; ctx.lineWidth = w;
+            ctx.beginPath();
+            for (var i = 0; i < pts.length; i++) {
+                var p = px(pts[i]);
+                if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+            }
+            ctx.stroke();
+        }
+        function drawBage(pts, a) {
+            ctx.globalCompositeOperation = 'lighter';
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            // sken runt bågen
+            var m = px(pts[Math.floor(pts.length / 2)]);
+            var r = 40 + 4 * gap(h);
+            var g = ctx.createRadialGradient(m[0], m[1], 0, m[0], m[1], r);
+            g.addColorStop(0, 'rgba(150,120,255,' + (0.35 * a) + ')');
+            g.addColorStop(1, 'rgba(90,60,220,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(m[0] - r, m[1] - r, 2 * r, 2 * r);
+            strokePts(pts, 'rgba(110,80,255,' + (0.18 * a) + ')', 16);
+            strokePts(pts, 'rgba(150,120,255,' + (0.35 * a) + ')', 8);
+            strokePts(pts, 'rgba(205,185,255,' + (0.75 * a) + ')', 3.6);
+            strokePts(pts, 'rgba(255,250,255,' + a + ')', 1.6);
+            // orangea lågspetsar vid fötterna (metallånga)
+            [pts[0], pts[pts.length - 1]].forEach(function (q) {
+                var p = px(q);
+                var fg = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 9);
+                fg.addColorStop(0, 'rgba(255,190,110,' + (0.8 * a) + ')');
+                fg.addColorStop(1, 'rgba(255,120,40,0)');
+                ctx.fillStyle = fg;
+                ctx.fillRect(p[0] - 9, p[1] - 9, 18, 18);
+            });
+            ctx.globalCompositeOperation = 'source-over';
+        }
+        function drawLuft() {
+            ctx.globalCompositeOperation = 'lighter';
+            for (var i = 0; i < luft.length; i++) {
+                var a = luft[i], t = a.age / a.life, p = px([a.x, a.y]);
+                var al = 0.32 * Math.sin(Math.PI * Math.min(1, t));
+                ctx.strokeStyle = 'rgba(255,160,90,' + al.toFixed(3) + ')';
+                ctx.lineWidth = 2;
+                ctx.beginPath(); ctx.moveTo(p[0], p[1] + 7); ctx.lineTo(p[0], p[1]); ctx.stroke();
+            }
+            ctx.globalCompositeOperation = 'source-over';
+            if (luft.length > 6) {
+                ctx.font = FS + 'px ' + FONT;
+                ctx.fillStyle = 'rgba(255,175,110,0.85)';
+                ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+                var ly = W < 400 ? 104 : 40;
+                if (W < 400) { ctx.fillText('varm luft', CX + 62, ly - 6); ctx.fillText('stiger', CX + 62, ly + FS - 4); }
+                else ctx.fillText('varm luft stiger', CX + 62, ly);
+                ctx.strokeStyle = 'rgba(255,175,110,0.8)'; ctx.lineWidth = 1.6;
+                ctx.beginPath(); ctx.moveTo(CX + 54, ly + 18); ctx.lineTo(CX + 54, ly - 12); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(CX + 49, ly - 6); ctx.lineTo(CX + 54, ly - 14); ctx.lineTo(CX + 59, ly - 6); ctx.stroke();
+            }
+        }
+        function render() {
+            drawBakgrund();
+            drawLinjal();
+            drawCm();
+            drawTransformator();
+            var ljus = arc ? { h: h, a: 1 } : (efterglod > 0 ? { h: h, a: efterglod / 0.12 } : null);
+            drawStanger(ljus);
+            if (luftCb.checked) drawLuft();
+            if (arc) drawBage(bagPunkter(true), 1);
+            else if (efterglod > 0 && glodPts) drawBage(glodPts, efterglod / 0.12 * 0.8);
+            if (!on) {
+                ctx.font = (FS + 2) + 'px ' + FONT;
+                ctx.fillStyle = 'rgba(200,208,222,0.75)';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('Slå på transformatorn', CX, 160);
+            }
+        }
+        function updateInfo() {
+            info.textContent = 'Ljusbågens längd: ' + (arc ? fmt(L, 1) : '0') + ' cm';
+            var pct = Math.min(100, Ureq / U_MAX * 100);
+            fill.style.width = pct.toFixed(2) + '%';
+            mVal.textContent = arc ? fmt(Ureq, 1) + ' kV' : '0 kV';
+        }
+
+        function frame(ts) {
+            rafId = 0;
+            var dt = lastTs ? (ts - lastTs) / 1000 : 0.016;
+            lastTs = ts;
+            dt = Math.min(dt, 0.04) * timeScale();
+            if (!paused) {
+                // små delsteg så att genomslag och brott inte hoppas över
+                var n = Math.max(1, Math.ceil(dt / 0.005));
+                for (var i = 0; i < n; i++) step(dt / n);
+            }
+            render();
+            updateInfo();
+            updateAudio();
+            if (shouldRun()) { running = true; rafId = requestAnimationFrame(frame); }
+            else { running = false; lastTs = 0; }
+        }
+        function shouldRun() {
+            if (!visible || document.hidden || paused) return false;
+            return on || efterglod > 0 || luft.length > 0;
+        }
+        function kick() {
+            if (running || rafId) return;
+            lastTs = 0; running = true;
+            rafId = requestAnimationFrame(frame);
+        }
+        function syncUi() {
+            onBtn.textContent = on ? 'Stäng av transformatorn' : 'Slå på transformatorn';
+            pausBtn.textContent = paused ? 'Fortsätt' : 'Pausa';
+            pausBtn.disabled = !on;
+        }
+        onBtn.addEventListener('click', function () {
+            on = !on; paused = false;
+            if (on) { mork = 0.15; } else if (arc) { glodPts = bagPunkter(true); efterglod = 0.12; arc = false; }
+            resumeAudio(); syncUi(); updateAudio(); kick();
+        });
+        pausBtn.addEventListener('click', function () {
+            paused = !paused;
+            syncUi(); updateAudio();
+            if (!paused) kick(); else render();
+        });
+        sndBtn.addEventListener('click', function () {
+            soundOn = !soundOn;
+            sndBtn.innerHTML = soundOn ? ICON_SND_ON : ICON_SND_OFF;
+            sndBtn.title = soundOn ? 'Ljud av' : 'Ljud på';
+            if (soundOn) resumeAudio();
+            updateAudio();
+        });
+        slowCb.addEventListener('change', kick);
+        luftCb.addEventListener('change', function () { render(); kick(); });
+        slider.addEventListener('input', function () { syncSlider(); if (!running) { render(); updateInfo(); } kick(); });
+
+        function isFs() { return document.fullscreenElement === card || document.webkitFullscreenElement === card; }
+        fsBtn.addEventListener('click', function () {
+            if (!isFs()) (card.requestFullscreen || card.webkitRequestFullscreen).call(card);
+            else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        });
+        function onFsChange() {
+            var fs = isFs();
+            fsBtn.innerHTML = fs ? ICON_COMPRESS : ICON_EXPAND;
+            fsBtn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
+            meter.style.width = fs ? 'min(92vw,640px)' : '';
+            resizeCanvas(); render();
+        }
+        document.addEventListener('fullscreenchange', onFsChange);
+        document.addEventListener('webkitfullscreenchange', onFsChange);
+        window.addEventListener('resize', function () { resizeCanvas(); if (!running) render(); });
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+                visible = en[0].isIntersecting;
+                updateAudio();
+                if (visible) kick();
+            }, { threshold: 0.05 }).observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { updateAudio(); if (!document.hidden) kick(); });
+
+        // test-handtag för skärmdumpar: kör fram simuleringen ett antal sekunder
+        card._jacobs = {
+            satt: function (o) { if (o.on != null) on = o.on; if (o.U) { slider.value = String(o.U); syncSlider(); } syncUi(); },
+            kor: function (sek) { var n = Math.round(sek / 0.005); for (var i = 0; i < n; i++) step(0.005); render(); updateInfo(); },
+            lage: function () { return { arc: arc, h: h, L: L, Ureq: Ureq, bagar: antalBagar }; }
+        };
+
+        syncUi();
+        render();
+        updateInfo();
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
                   induktionsgraf: buildInduktionsgraf,
                   vagbotten: buildVagbotten, udde: buildUdde,
@@ -25930,7 +26543,8 @@
                   vagtank: buildVagtank,
                   hogtalarpar: buildHogtalarpar, vagskillnad: buildVagskillnad,
                   universumsskala: buildUniversumsskala,
-                  stromslinga3d: buildStromslinga3d };
+                  stromslinga3d: buildStromslinga3d,
+                  jacobsstege: buildJacobsstege };
 
     function decodeSrc(b64) {
         try { return decodeURIComponent(escape(atob(b64))); }

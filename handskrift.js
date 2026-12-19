@@ -35032,6 +35032,38 @@
    * Uppgiften har inget entydigt svar — den frågar efter ett FÖRSLAG. Det
    * enda som är bestämt är FÖRHÅLLANDET mellan varvtalen; ett av dem
    * väljs sedan fritt. */
+  /* Transformator för pennscenerna i fy2-3.11: en rektangulär järnkärna med
+   * primärlindningen runt vänstra benet och sekundärlindningen runt högra.
+   * Lindningen ritas som EN sammanhängande skruvlinje, inte som lösa ringar,
+   * och sladdarna börjar där tråden slutar. Sladdarna slutar vid kx ± 150 så
+   * att inget bläck hamnar i inställningsrutans mobilzon (x > 420, y < 150). */
+  function ritaTransformatorPenna(T, kx, kT, kB, n1, n2) {
+    var w = 24, rx = 19, ry = 5;
+    T.rect(kx - 112, kT, kx + 112, kB);
+    T.rect(kx - 112 + w, kT + w, kx + 112 - w, kB - w);
+    T.pause(150);
+    function lindning(cx, ya, yb, n, dir) {
+      var pts = [], m = 16 * n;
+      for (var k = 0; k <= m; k++) {
+        var th = (k / m) * 2 * Math.PI * n;
+        pts.push([cx - dir * rx * Math.cos(th),
+                  ya + (yb - ya) * k / m + ry * Math.sin(th)]);
+      }
+      T.acts.push({ kind: 'stroke', pts: pts, color: null });
+    }
+    var xL = kx - 100, xR = kx + 100;
+    var p1 = kT + 22, p2 = kB - 22, s1 = kT + 44, s2 = kB - 44;
+    lindning(xL, p1, p2, n1, 1);
+    T.pause(120);
+    lindning(xR, s1, s2, n2, -1);
+    T.pause(150);
+    T.line([xL - rx, p1], [kx - 150, p1]);
+    T.line([xL - rx, p2], [kx - 150, p2]);
+    T.line([xR + rx, s1], [kx + 150, s1]);
+    T.line([xR + rx, s2], [kx + 150, s2]);
+    return { xL: xL, xR: xR };
+  }
+
   function layoutTransformator(cfg, F) {
     var T = physTools(F), acts = T.acts, padL = T.padL;
     var adv = 1.7 * F, bw = 292;
@@ -35043,19 +35075,7 @@
       [['primärspolen till vänster och']],
       [['sekundärspolen till höger.']]
     ], 300));
-    T.rect(kx - 22, kT, kx + 22, kB);            /* järnkärnan */
-    T.pause(150);
-    for (var i = 0; i < 5; i++) {                /* primärlindningen */
-      T.circle(kx - 44, kT + 26 + i * 24, 15);
-    }
-    for (var j = 0; j < 5; j++) {                /* sekundärlindningen */
-      T.circle(kx + 44, kT + 26 + j * 24, 15);
-    }
-    T.pause(150);
-    T.line([kx - 44, kT + 8], [kx - 130, kT + 8]);
-    T.line([kx - 44, kB - 8], [kx - 130, kB - 8]);
-    T.line([kx + 44, kT + 8], [kx + 130, kT + 8]);
-    T.line([kx + 44, kB - 8], [kx + 130, kB - 8]);
+    ritaTransformatorPenna(T, kx, kT, kB, 8, 3);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
@@ -35064,10 +35084,10 @@
       [['datorns 20 V ut.']]
     ], 300));
     T.lbl('U_1=230 V', 120, kT - 14, BLUE);
-    T.lbl('N_1', 120, kB + 30, BLUE);
+    T.lbl('N_1', 150, kB + 30, BLUE);
     T.pause(150);
     T.lbl('U_2=20 V', 316, kT - 14, BLUE);
-    T.lbl('N_2', 316, kB + 30, BLUE);
+    T.lbl('N_2', 352, kB + 30, BLUE);
     T.stepEnd();
 
     var y = 400;
@@ -35150,15 +35170,7 @@
       [['varv i primärspolen och få i']],
       [['sekundärspolen, där tåget sitter.']]
     ], 300));
-    T.rect(kx - 22, kT, kx + 22, kB);
-    T.pause(150);
-    for (var i = 0; i < 6; i++) T.circle(kx - 44, kT + 22 + i * 20, 13);
-    for (var j = 0; j < 2; j++) T.circle(kx + 44, kT + 52 + j * 40, 15);
-    T.pause(150);
-    T.line([kx - 44, kT + 8], [kx - 130, kT + 8]);
-    T.line([kx - 44, kB - 8], [kx - 130, kB - 8]);
-    T.line([kx + 44, kT + 36], [kx + 130, kT + 36]);
-    T.line([kx + 44, kB - 36], [kx + 130, kB - 36]);
+    ritaTransformatorPenna(T, kx, kT, kB, 8, 3);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
@@ -35169,7 +35181,7 @@
     T.lbl('U_1=230 V', 110, kT - 14, BLUE);
     T.lbl('N_1=2 000', 110, kB + 30, BLUE);
     T.pause(150);
-    T.lbl('I_2=3,0 A', 328, kT + 76, BLUE);
+    T.lbl('I_2=3,0 A', 372, kB - 18, BLUE);
     T.lbl('N_2=80', 330, kB + 30, BLUE);
     T.stepEnd();
 

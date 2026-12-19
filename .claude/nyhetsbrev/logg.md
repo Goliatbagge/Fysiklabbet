@@ -11,6 +11,34 @@ Format:
 - Teaser: <vad som utlovades inför nästa vecka>
 ```
 
+## 2026-12-20 — "Matematik nivå 2a, och en ring som skjuts mot taket"
+- Status: UTKAST skrivet lördag 2026-12-19 (molnsession, klart cirka 05.25 svensk tid, före 08.00). Tänkt utskick
+  söndag 2026-12-20 (fjärde advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus**
+  (molnet saknar Chrome): kör `/brev-till-octopus` lokalt, testskicka och schemalägg. Bilderna i nyheter/brev/ pushades
+  till main. Förhandsvisningen (JPEG) skickades till användaren.
+- Preheader: "Plus de första mattefilmerna, supraledning vid minusgrader och blixtar i ultraviolett."
+- Brevperiod 2026-12-13 till 2026-12-19: sju artiklar, alla länkade. Söndagens artikel (12-20, Kumamoto) sparas
+  till nästa brev. `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js` utan fel (längdvarning ~784 ord).
+- Nyheter: 2026-12-19-supraledning-vid-fryspunkten (hjälte), 2026-12-16-blixten-i-ultraviolett och
+  2026-12-17-lyktstritarens-katapult (miniatyrer). Läs även: provrörskronan (12-14, förra brevets teaser, infriad),
+  Vintergatans sista granne (12-18), atomur och gravitationsvågor (12-15), elnätets frekvens (12-13).
+- Nytt på sajten: Matematik nivå 2a (lanserad 2026-12-15; skärmdump av exempel 2 i ma2a-6.1 med programmet Bygg),
+  de första genomgångsfilmerna i matematik (ma1c-6.1 tangens, ma1c-6.2 sinus och cosinus) plus fem fysikfilmer
+  (fy2-3.4 till 3.8), Thomsons ring (skärmdump), Så uppstår en stående våg (skärmdump), kort om magnet och spole med
+  galvanometer, flödesgrafen, kompassen under ledaren, strömslingan i 3D och aluminiumfolien; julläget i fy2-3.4
+  (knappen Slå på julen, finns inte i UPDATES). Utelämnat: geobrädan, ledaren som gungar ut ur magneten, snabbare
+  laddning av katalogen, interna ändringar.
+- Anslag: vintersolståndet måndag 21 december (solhöjd drygt 7° i Stockholm vid middagstid, jordaxelns lutning 23,4°),
+  jullovet, leder in i Ma 2a.
+- Bilder: nyheter/brev/2026-12-20-{matematik-2a,thomsons-ring,staende-vag,supraledning-hero,blixten-thumb,lyktstrit-thumb}.jpg.
+  Skärmdumparna tagna i Chromium med React/Babel/KaTeX/marked/three/Tailwind (@tailwindcss/browser) från npm,
+  CDN-anropen fångade med page.route() (CDN spärrade).
+- Veckans tips: utelämnat (brevet redan långt). tips.md orörd.
+- Teaser: flytvästen som driver sin egen nödsignal med vågornas rörelse (Zhou, Dickey, Li m.fl., Science Advances),
+  [BREVTEASER] i ko.md (överst), kontrollerat mot data/nyheter.js och publicerat.md, ej publicerat. Teasat 2026-12-20.
+  OBS: teaserdatumet i ko.md och bockningen i planerat.md (filmerna) gjordes inte (uppdraget tillät bara utkast, logg
+  och bilder i commit).
+
 ## 2026-12-13 — "Matematik för bygg, vård och frisör, och en kedja av spikar"
 - Status: UTKAST skrivet lördag 2026-12-12 (molnsession, klart cirka 05.35 svensk tid, före 08.00). Tänkt utskick
   söndag 2026-12-13 (lucia och tredje advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus**

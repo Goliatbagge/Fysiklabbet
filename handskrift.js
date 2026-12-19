@@ -35109,7 +35109,7 @@
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Sambandet ger bara']],
       [['FÖRHÅLLANDET mellan varvtalen.']],
-      [['Ett av dem får jag välja själv —']],
+      [['Ett av dem får jag välja själv,']],
       [['jag tar ett jämnt hundratal.']]
     ]));
     T.str('Väljer ett varvtal', padL, y, null, 0.62);
@@ -35125,11 +35125,195 @@
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Primärspolen ska ha elva och en']],
-      [['halv gånger fler varv, eftersom']],
+      [['halv gånger så många varv, eftersom']],
       [['spänningen ska ned från 230 V']],
       [['till 20 V. Rimligt!']]
     ]));
     T.underline(T.str('Svar: N_1=1 150 och N_2=100 varv', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* fy2-3.11 exempel 2: modelljärnvägens transformator. 2 000 och 80 varv,
+   * 230 V in, tåget drar 3,0 A. a) U_2 = 230 · 80/2 000 = 9,2 V
+   * b) I_1 = 80 · 3,0/2 000 = 0,12 A   c) P = 230 · 0,12 = 27,6 ≈ 28 W.
+   * Den sökta storheten står i nämnaren i a) och b): mellanledet med
+   * produkterna skrivs ut före divisionen. */
+  function layoutTransformatorStrom(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    var kx = 262, kT = 96, kB = 240;
+
+    T.tanke(T.figurBubble(292, [
+      [['Ritar transformatorn: många']],
+      [['varv i primärspolen och få i']],
+      [['sekundärspolen, där tåget sitter.']]
+    ], 300));
+    T.rect(kx - 22, kT, kx + 22, kB);
+    T.pause(150);
+    for (var i = 0; i < 6; i++) T.circle(kx - 44, kT + 22 + i * 20, 13);
+    for (var j = 0; j < 2; j++) T.circle(kx + 44, kT + 52 + j * 40, 15);
+    T.pause(150);
+    T.line([kx - 44, kT + 8], [kx - 130, kT + 8]);
+    T.line([kx - 44, kB - 8], [kx - 130, kB - 8]);
+    T.line([kx + 44, kT + 36], [kx + 130, kT + 36]);
+    T.line([kx + 44, kB - 36], [kx + 130, kB - 36]);
+    T.stepEnd();
+
+    T.tanke(T.figurBubble(292, [
+      [['Skriver in det som är givet:']],
+      [['varvtalen, spänningen in och']],
+      [['strömmen genom tåget.']]
+    ], 300));
+    T.lbl('U_1=230 V', 110, kT - 14, BLUE);
+    T.lbl('N_1=2 000', 110, kB + 30, BLUE);
+    T.pause(150);
+    T.lbl('I_2=3,0 A', 328, kT + 76, BLUE);
+    T.lbl('N_2=80', 330, kB + 30, BLUE);
+    T.stepEnd();
+
+    /* ---- a) ---- */
+    var y = 400;
+    T.tanke(T.bubble(120, T.bubbleTop(kB + 30), bw, [
+      [['Spänningarna förhåller sig']],
+      [['som varvtalen.']]
+    ]));
+    T.str('a) Spänningen över sekundärspolen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.5 * F;
+    var xt = T.fracH('U_1', 'U_2', padL, y);
+    xt = T.str('=', xt + 0.10 * F, y);
+    T.fracH('N_1', 'N_2', xt, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['U_2 står i nämnaren. Jag']],
+      [['multiplicerar båda led med']],
+      [['U_2·N_2 och delar sedan med N_1.']]
+    ]));
+    T.str('⟺U_1·N_2=U_2·N_1', padL, y);
+    T.pause(300);
+    y += 2.6 * F;
+    T.fracH('U_1·N_2', 'N_1', T.str('⟺U_2=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
+      [['Värdena står i uppgiften.']]
+    ]));
+    var klam = valueBracket(acts, ['U_1=230 V', 'N_1=2 000', 'N_2=80'],
+                            padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('=9,2 V',
+          T.fracH('230·80', '2 000', T.str('U_2=', padL, y), y) + 0.15 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['En tjugofemtedel så många varv']],
+      [['ger en tjugofemtedel så stor']],
+      [['spänning. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 9,2 V', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) ---- */
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Strömmarna förhåller sig']],
+      [['OMVÄNT mot varvtalen.']]
+    ]));
+    T.str('b) Strömmen i primärspolen', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.5 * F;
+    xt = T.fracH('N_1', 'N_2', padL, y);
+    xt = T.str('=', xt + 0.10 * F, y);
+    T.fracH('I_2', 'I_1', xt, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['I_1 står i nämnaren. Jag']],
+      [['multiplicerar båda led med']],
+      [['N_2·I_1 och delar sedan med N_1.']]
+    ]));
+    T.str('⟺N_1·I_1=N_2·I_2', padL, y);
+    T.pause(300);
+    y += 2.6 * F;
+    T.fracH('N_2·I_2', 'N_1', T.str('⟺I_1=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
+      [['Värdena står i uppgiften.']]
+    ]));
+    klam = valueBracket(acts, ['N_1=2 000', 'N_2=80', 'I_2=3,0 A'],
+                        padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('=0,12 A',
+          T.fracH('80·3,0', '2 000', T.str('I_1=', padL, y), y) + 0.15 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Spänningen blir en tjugofemtedel,']],
+      [['så primärströmmen är en']],
+      [['tjugofemtedel av tågets. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 0,12 A', padL, y), y);
+    T.stepEnd();
+
+    /* ---- c) ---- */
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Effekten från uttaget är']],
+      [['effekten i primärspolen.']]
+    ]));
+    T.str('c) Effekten från vägguttaget', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('P=U·I', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
+      [['Strömmen tar jag från b).']]
+    ]));
+    klam = valueBracket(acts, ['U_1=230 V', 'I_1=0,12 A'], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    T.str('P=230·0,12 W=27,6 W≈28 W', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Kontroll: 9,2·3,0 W = 27,6 W i']],
+      [['sekundärspolen, lika mycket.']],
+      [['Energin bevaras. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 28 W', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
@@ -70798,6 +70982,7 @@
                    elnat: layoutElnat,
                    generatorspole: layoutGeneratorspole,
                    transformator: layoutTransformator,
+                   'transformator-strom': layoutTransformatorStrom,
                    /* Fysik 2 kapitel 4 — Ljus och kvantfysik */
                    ficklampa: layoutFicklampa,
                    solintensitet: layoutSolintensitet,

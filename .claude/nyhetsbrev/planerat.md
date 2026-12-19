@@ -283,6 +283,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   spole och elektromagneten med järnkärna. Kan nämnas som en kort rad
   under "Nytt på Fysiklabbet" i nästa brev. Bocka av här när brevet är
   skrivet.
+- **Genomgång på film: 3.9 Magnetiskt flöde och induktionslagen** (pushat
+  2026-12-19). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
+  avsnittet och på YouTube i spellistan Fysik nivå 2 (DhuakfCw1-E):
+  `https://fysiklabbet.se/katalog.html?id=fy2-3.9&block=genomgang-film`
+  Flödet genom en yta när fältet, arean och lutningen ändras, ledaren på
+  skenorna som leder fram till induktionslagen, och spänningen avläst som
+  lutningen i en graf över flödet. Kan nämnas som en kort rad under "Nytt
+  på Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
 - **Genomgång på film: 3.8 Inducerad ström och Lenz lag** (pushat
   2026-12-18). Genomgångsfilm i kapitel 3 i Fysik nivå 2, inbäddad överst i
   avsnittet och på YouTube i spellistan Fysik nivå 2 (CMCYo4rh1Go):

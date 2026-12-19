@@ -299,6 +299,15 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   varför en magnet faller långsamt genom ett kopparrör och en aluminiumring
   skjuts upp från en spole. Kan nämnas som en kort rad under "Nytt på
   Fysiklabbet" i nästa brev. Bocka av här när brevet är skrivet.
+- **Genomgång på film: 6.3 Bestämma vinklar med inversa funktioner** (pushat
+  2026-12-19). Den tredje genomgångsfilmen i matematik. Kapitel 6 i
+  Matematik nivå 1c, inbäddad överst i avsnittet och på YouTube i
+  spellistan Matematik nivå 1c (6Gm0r81v9Pk):
+  `https://fysiklabbet.se/katalog.html?id=ma1c-6.3&block=genomgang-film`
+  Vi känner sidorna i en triangel och söker vinkeln med sinus, cosinus
+  och tangens invers på räknaren. Nämns lämpligen ihop med filmerna om
+  tangens (6.1) och sinus och cosinus (6.2). Bocka av här när brevet är
+  skrivet.
 - **Genomgång på film: 6.2 Sinus och cosinus** (pushat 2026-12-17).
   Den andra genomgångsfilmen i matematik. Kapitel 6 i Matematik nivå 1c,
   inbäddad överst i avsnittet och på YouTube i spellistan Matematik nivå 1c

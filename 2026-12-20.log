@@ -1,0 +1,41 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-20) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-20) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:32:36  [idag] Artikeln för den 21 december är skriven, godkänd av båda granskarna och committad lokalt på grenen `nyhetsjobb` (c76ab1f4). Jag har varken pushat eller skickat mejl.
+03:32:36  [idag] 
+03:32:36  [idag] **Artikeln:** *Flytvästen som tänder sin egen nödsignal när vågorna gungar den* (Ellära), id `2026-12-21-flytvasten-som-lyser-av-vagorna`.
+03:32:36  [idag] - **Ämne:** jag valde brevteasern. Den teasades i brevet 2026-12-20, och måndag 21/12 är första dagen den får publiceras. Grannen 20/12 är geofysik, och ellära förekom senast 13/12, så områdena krockar inte.
+03:32:36  [idag] - **Källa:** studien är Zhou m.fl., Science Advances 12 (45), eaej0867 (granskad, öppen). Jag läste hela texten via PubMed Central: abstract, resultat, diskussion och metod.
+03:32:36  [idag] - **Vinkel:** artikeln säger rakt ut att energin till stor del kommer från gallium som reagerar med luftens syre, inte bara från vågornas rörelse. Metallen förbrukas långsamt, och bara cirka 1 % av den möjliga laddningen nådde kretsen.
+03:32:36  [idag] 
+03:32:36  [idag] **Granskning:** båda granskarna gav först RÄTTA FÖRST och godkände sedan den rättade versionen.
+03:32:36  [idag] - **Utgivaren** påpekade bland annat att hållbarhetstestet gjordes genom att en elektrod sänktes ned och drogs upp, inte genom gungning. Livslängden gällde 312 mg metall och inte enheterna i flytvästen.
+03:32:36  [idag] - **Fysikgranskaren** hittade ett sakfel i ordlistans förklaring av varför en eutektisk blandning smälter lägre. Det är rättat, liksom några oprecisa formuleringar.
+03:32:36  [idag] 
+03:32:36  [idag] **Bilder:** huvudbilden är en AI-illustration, eftersom universitetets pressfoton saknar uttalad licens. I brödtexten ligger två utsnitt ur studiens figurer (CC BY-NC 4.0).
+03:32:36  [idag] 
+03:32:36  [idag] **Övrigt i committen:**
+03:32:36  [idag] - Två nya begrepp i ordlistan: eutektisk legering och elektrolyt.
+03:32:36  [idag] - RSS-flödet, sitemapen och delningssidan är ombyggda.
+03:32:36  [idag] - `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade.
+03:32:36  [idag] - Brevteasern är flyttad i `ko.md` till uppslaget om statisk elektricitet och friktion i glas. Det finns som öppet förtryck (arXiv:2606.02128), men jag har bara kontrollerat titeln, inte läst studien.
+03:32:36  [idag] 
+03:32:36  [idag] **Kontroller:**
+03:32:36  [idag] - `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` och `verify-sitemap` är gröna.
+03:32:36  [idag] - En skärmdump av förhandsvisningen visar att artikel, bilder och ordlistans länkar renderar rätt.
+03:32:36  [idag] - `verify-nbsp-enhet` flaggar bara fältet `readingTime: "6 min"`, som ser likadant ut i alla äldre artiklar.
+03:32:36  [idag] 
+03:32:36  [idag] Bygget skrev också om många filer under `katalog/dela/` och `i18n/`. De hör inte till nyheten och ligger kvar ocommittade i arbetskatalogen.
+03:32:37  [idag] Claude avslutade med kod 0
+03:32:37  [idag] Kastar 812 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:32:43  [idag] Pushat till main.
+03:32:43  [idag] Artikel 2026-12-21 pushad: 2026-12-21-flytvasten-som-lyser-av-vagorna
+03:34:13  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-21-flytvasten-som-lyser-av-vagorna
+03:34:13  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-21).
+03:34:13  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:35:26  [idag] Email sent to [ägaren] with the review link intact and the `[[UTGIVARE]]` placeholder replaced by a short summary of the utgivare's four requested corrections. Receipt written to `mejl-kvitto.txt` with message id `1a2914dc0df30a00`.
+03:35:26  [idag] Claude avslutade med kod 0
+03:35:26  [idag] Mejlet till ägaren är skickat.
+03:35:26  [idag] === Nyhetsjobb: slut ===

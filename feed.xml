@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Sat, 19 Dec 2026 02:31:55 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 01:11:52 GMT</lastBuildDate>
+    <item>
+      <title>En övervakningskamera filmade hur marken brast vid jordskalvet i Japan, och en parkerad bil blev mätinstrument</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-20-kameran-som-sag-marken-brista</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-20-kameran-som-sag-marken-brista</guid>
+      <pubDate>Sun, 20 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Geofysik</category>
+      <description>När ett kraftigt jordskalv drabbade sydvästra Japan i juli filmade en övervakningskamera hur förkastningen bröt igenom markytan. Med hjälp av en parkerad bil i bilden har forskare mätt hur marken rörde sig, och de såg att skakningen kom i två stötar: en från brottet under markytan och en när brottet nådde ytan.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-20-kameran-som-sag-marken-brista.jpg" length="276595" type="image/jpeg"/>
+    </item>
     <item>
       <title>Tre forskargrupper ser supraledning strax under fryspunkten i en förening av lantan, skandium och väte</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-19-supraledning-vid-fryspunkten</link>
@@ -177,15 +186,6 @@
       <category>Astronomi</category>
       <description>Astronomer i Australien tror att en stjärna i Stora magellanska molnet lyste starkare i en timme därför att ett osynligt svart hål, ungefär tre gånger så tungt som månen, gled förbi framför den. Två polska astronomer har gått igenom samma bilder och fler till. De ser en vanlig stjärna som ljusnar och mörknar om och om igen.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna.jpg" length="221460" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Ett ord skickat genom en tegelvägg med hjälp av gravitationen</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-11-30-meddelandet-genom-gravitationen</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-11-30-meddelandet-genom-gravitationen</guid>
-      <pubDate>Mon, 30 Nov 2026 04:00:00 GMT</pubDate>
-      <category>Mekanik</category>
-      <description>Fysiker i Australien har skickat ordet ”Gravity” genom en tegelvägg utan radiovågor, ljus eller ljud. I stället flyttade de en motvikt på 1,8 ton upp och ned i ett hisschakt, och en känslig mätare på andra sidan väggen kände av att tyngdkraften ändrades en aning. Varje läge hos motvikten var en etta eller en nolla.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-11-30-meddelandet-genom-gravitationen.jpg" length="464269" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

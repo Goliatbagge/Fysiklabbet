@@ -10,6 +10,8 @@
  */
 window.BEGREPP_LATT = true;
 window.BEGREPP = [
+  {"id":"eutektisk-legering","term":"Eutektisk legering","kort":"En blandning av två eller flera ämnen, i just de proportioner som ger den lägsta möjliga smältpunkten. Den smälter vid en lägre temperatur än vart och ett av ämnena gör för sig.","former":["eutektisk legering","eutektiska legeringen","eutektiska legeringar","eutektiska legeringarna","eutektisk blandning","eutektiska blandningen"]},
+  {"id":"elektrolyt","term":"Elektrolyt","kort":"Ett ämne eller en lösning som leder elektrisk ström med hjälp av joner, alltså laddade atomer eller molekyler som kan röra sig, i stället för med fria elektroner som i en metall.","former":["elektrolyt","elektrolyten","elektrolyter","elektrolyterna"]},
   {"id":"typ-ii-supraledare","term":"Typ II-supraledare","kort":"En supraledare som släpper in ett starkt magnetfält i form av tunna virvlar, i stället för att stänga ute fältet helt. Virvlarna kan fastna i materialet, och det gör att supraledaren kan bära stora strömmar i starka magnetfält.","former":["typ ii-supraledare","typ ii-supraledaren","typ ii-supraledarna"]},
   {"id":"fokuserad-jonstrale","term":"Fokuserad jonstråle","kort":"En smal stråle av elektriskt laddade atomer som riktas mot ett material för att skära, slipa eller bygga på det med en noggrannhet på bråkdelar av en mikrometer.","former":["fokuserad jonstråle","fokuserade jonstrålen","fokuserade jonstrålar"]},
   {"id":"huvudurladdning","term":"Huvudurladdning","kort":"Den bländande delen av ett blixtnedslag: en kraftig strömstöt som rusar upp genom blixtkanalen när en urladdning från molnet nått marken.","former":["huvudurladdning","huvudurladdningen","huvudurladdningar","huvudurladdningarna"]},

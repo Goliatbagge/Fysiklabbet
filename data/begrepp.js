@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'eutektisk-legering',
+    term: 'Eutektisk legering',
+    former: ['eutektisk legering', 'eutektiska legeringen', 'eutektiska legeringar', 'eutektiska legeringarna', 'eutektisk blandning', 'eutektiska blandningen'],
+    kort: 'En blandning av två eller flera ämnen, i just de proportioner som ger den lägsta möjliga smältpunkten. Den smälter vid en lägre temperatur än vart och ett av ämnena gör för sig.',
+    relaterade: ['elektrolyt'],
+    body: [
+      { type: 'p', html: 'Ett rent ämne smälter vid en bestämd temperatur: is vid 0&nbsp;°C, bly vid 327&nbsp;°C. Blandar man två metaller kan något överraskande hända. Blandningen kan smälta vid en lägre temperatur än båda metallerna. För varje par av ämnen finns det en viss blandning, med bestämda andelar av varje ämne, där smältpunkten blir så låg som möjligt. Den blandningen kallas eutektisk, av grekiskans ord för ”lättsmält”.' },
+      { type: 'p', html: 'Förklaringen finns i vätskan. I flytande form kan de två sorternas atomer blandas fritt, och en blandad vätska är stabilare än två rena. I fast form går metallerna däremot dåligt ihop, och var och en kristalliserar nästan för sig. Därför håller sig blandningen flytande ned till en lägre temperatur, på samma sätt som salt sänker fryspunkten hos vatten. En eutektisk blandning går dessutom från fast till flytande vid en enda temperatur, precis som ett rent ämne, medan andra blandningar smälter gradvis över ett temperaturintervall.' },
+      { type: 'p', html: 'Gamla tiders lödtenn var en nästan eutektisk blandning av tenn och bly, vald för att smälta lätt. Ett annat exempel är blandningen av gallium och indium, som smälter redan vid omkring 16&nbsp;°C och därför är flytande vid rumstemperatur. Den används i forskning om mjuk elektronik, där ledningar och elektroder ska gå att böja och tänja utan att gå sönder.' }
+    ]
+  },
+  {
+    id: 'elektrolyt',
+    term: 'Elektrolyt',
+    former: ['elektrolyt', 'elektrolyten', 'elektrolyter', 'elektrolyterna'],
+    kort: 'Ett ämne eller en lösning som leder elektrisk ström med hjälp av joner, alltså laddade atomer eller molekyler som kan röra sig, i stället för med fria elektroner som i en metall.',
+    relaterade: ['eutektisk-legering'],
+    body: [
+      { type: 'p', html: 'I en metallisk ledare är det elektroner som rör sig när det går ström. I en elektrolyt är det i stället joner som vandrar: positivt laddade joner åt ena hållet och negativt laddade åt det andra. Saltvatten är ett vardagligt exempel. När koksalt löses i vatten delar det upp sig i natriumjoner och kloridjoner, och de kan röra sig fritt i vattnet. Rent vatten leder ström mycket dåligt, eftersom det innehåller nästan inga joner.' },
+      { type: 'p', html: 'Varje batteri innehåller en elektrolyt mellan sina två elektroder. Vid elektroderna sker kemiska reaktioner där elektroner lämnar eller tas upp av ämnena. Elektronerna går genom den yttre kretsen, till exempel genom en lampa, medan jonerna i elektrolyten flyttar laddning inne i batteriet så att kretsen sluts. Utan elektrolyten skulle laddning snabbt samlas vid elektroderna och strömmen stanna.' },
+      { type: 'p', html: 'Elektrolyter finns också i kroppen. Salter av natrium, kalium och kalcium som är lösta i blodet och i cellerna gör att nervsignaler kan skickas och att musklerna kan dra ihop sig. Därför talar man om elektrolyter i sportdrycker och vätskeersättning.' }
+    ]
+  },
+  {
     id: 'typ-ii-supraledare',
     term: 'Typ II-supraledare',
     former: ['typ ii-supraledare', 'typ ii-supraledaren', 'typ ii-supraledarna'],

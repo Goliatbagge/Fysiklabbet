@@ -107,6 +107,72 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-21-flytvasten-som-lyser-av-vagorna",
+    date: "2026-12-21",
+    title: "Flytvästen som tänder sin egen nödsignal när vågorna gungar den",
+    deck: "Forskare har byggt en mjuk strömkälla av flytande metall som ger en elektrisk spänning när den gungar. Fyrtio sådana enheter i en flytväst fick lysdioder att visa SOS i ett laboratorieförsök. Energin kommer till stor del från metallen själv, som långsamt reagerar med luftens syre.",
+    category: "Ellära",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-21-flytvasten-som-lyser-av-vagorna.jpg",
+    imageAlt: "En orange flytväst flyter på mörka vågor i skymningen under en blågrå molnhimmel. På västens framsida sitter en ljus, fyrkantig panel med ett mönster av små röda lysdioder som lyser och speglar sig i det våta tyget och i vattnet.",
+    imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
+    tags: ["ellära", "spänning", "seriekoppling", "energiomvandling", "elektrokemi", "flytande metall", "gallium", "flytväst", "sensorer"],
+    sources: [
+      { name: "Physics World: Lifejacket prototype generates its own distress signal from wave motion (1 december 2026)", url: "https://physicsworld.com/a/lifejacket-prototype-generates-its-own-distress-signal-from-wave-motion/" },
+      { name: "University of Wollongong: How self-powered life jackets could turn wave motion into an emergency signal (pressmeddelande, 5 november 2026)", url: "https://www.uow.edu.au/media/2026/how-self-powered-life-jackets-could-turn-wave-motion-into-an-emergency-signal.php" },
+      { name: "Science Advances: studien i fulltext via PubMed Central (öppen, CC BY-NC 4.0)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13733897/" }
+    ],
+    research: {
+      citation: "X. Zhou, H. Lu, J. Wang, Y. Guo, L. Gong, J. Shu, Z. Lv, H. Du, S. Zhang, M. D. Dickey och W. Li, ”Mechano-electrochemical energy harvesting and self-powered sensing via dynamic liquid metal-electrolyte interfaces”, Science Advances 12 (45), eaej0867 (publicerad 4 november 2026), DOI 10.1126/sciadv.aej0867.",
+      url: "https://doi.org/10.1126/sciadv.aej0867"
+    },
+    larare: {
+      moment: [
+        { label: "Spänning", href: "katalog.html?id=fy1-7.4" },
+        { label: "Kopplingsscheman, serie- och parallellkoppling", href: "katalog.html?id=fy1-7.6" },
+        { label: "Elektrisk effekt", href: "katalog.html?id=fy1-7.9" },
+        { label: "Energiprincipen", href: "katalog.html?id=fy1-4.4" }
+      ],
+      fragor: [
+        "Fyrtio enheter kopplade i serie gav en växelspänning på 2 V mellan topp och dal. Hur stor spänning gav en enhet i genomsnitt? Hur många enheter hade behövts för 3 V, om varje enhet ger lika mycket?",
+        "I ett hållbarhetstest sänktes en elektrod ned och drogs upp 6 000 gånger, 4,0 s per gång. Under testet gick laddningen $Q = 0{,}218\\ \\mathrm{C}$ genom kretsen. Hur stor var medelströmmen?",
+        "En strömkälla har ems $E = 50\\ \\mathrm{mV}$ och inre resistans $r = 220\\ \\Omega$. Beräkna effekten i en yttre resistans $R$ när $R = 110\\ \\Omega$, $220\\ \\Omega$ och $440\\ \\Omega$. Vilket värde ger störst effekt, och varför blir effekten mindre åt båda hållen?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Den som faller överbord i mörker är svår att hitta. Många flytvästar har en lampa, men den drivs av ett batteri som måste fungera just när det behövs. En forskargrupp under ledning av Weihua Li vid University of Wollongong i Australien, med kolleger i Kina, Singapore och USA, har byggt en strömkälla som i stället ger ström när den rör sig. I ett försök med en flytväst laddade en vågliknande gungning upp en kondensator, som sedan fick lysdioder att visa SOS. Studien publicerades den 4 november i den granskade tidskriften <em>Science Advances</em>.' },
+
+      { type: 'h2', text: 'Två elektroder av flytande metall i lut' },
+      { type: 'p', html: 'Hjärtat i anordningen är två likadana elektroder av en flytande metall, en blandning av 75,5 viktprocent gallium och 24,5 viktprocent indium. Blandningen är en eutektisk legering: den smälter vid en lägre temperatur än metallerna var för sig, och den är flytande vid rumstemperatur. Metallen ligger som en tunn hinna på kopparbleck, 20&nbsp;mm långa och 5&nbsp;mm breda. De två elektroderna står i en liten låda av mjukt silikongummi, 2&nbsp;cm bred och 1&nbsp;cm hög, delvis fylld med natriumhydroxid (natronlut) med koncentrationen 1&nbsp;mol per liter. Lösningen är en elektrolyt, en vätska som leder ström med hjälp av joner.' },
+      { type: 'p', html: 'När lådan står stilla är båda elektroderna lika djupt nedsänkta, och då är spänningen mellan dem noll. Gallium har en egenskap som gör resten möjlig. I luft bildas genast ett tunt skikt av galliumoxid på ytan, medan luten löser upp oxiden. När lådan lutas kommer en större del av den ena elektroden upp i luften, samtidigt som den andra hamnar djupare i luten. Enligt forskarnas tolkning oxideras den blottade ytan och får en högre potential, medan oxiden löses upp på den nedsänkta ytan så att dess potential sjunker. Då uppstår en spänning mellan elektroderna, och kopplas en yttre krets in går det en ström genom den. Lutas lådan åt andra hållet byter elektroderna roll och spänningen byter tecken. Gungning fram och tillbaka ger alltså en växelspänning.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-21-flytvasten-som-lyser-av-vagorna-2.jpg', alt: 'Två schematiska bilder. Till vänster en genomskinlig ljus låda med två grå stavar som når ned i en blågrön vätska, med etiketterna LM electrode, PDMS shell och Electrolyte. Till höger två lägen av samma par stavar kopplade till en symbol för ett mätinstrument, med en pil för elektroner, e minus, som pekar åt höger i det ena läget och åt vänster i det andra. Inzoomade rutor visar Dissolution of oxide i blått och Formation of oxide i rött, med de kemiska beteckningarna Ga2O3, Ga och Ga(OH)4 minus.', caption: 'Principen. Till vänster en enhet med två elektroder av flytande metall (LM electrode) i en låda av silikongummi (PDMS shell) med elektrolyt. Till höger: när vätskan lutar löses oxiden upp på den nedsänkta ytan (blått) medan ny oxid bildas på ytan i luften (rött), och elektronerna går genom den yttre kretsen. Lutar lådan åt andra hållet byter strömmen riktning.', credit: 'Bild: X. Zhou m.fl., Science Advances (2026), utsnitt ur figur 2a och 2b (CC BY-NC 4.0). Panelbokstäverna borttagna.' },
+      { type: 'p', html: 'Att metallen är flytande spelar roll. Ytan formas om hela tiden, så oxiden blir aldrig ett tätt skal som stoppar reaktionerna. I samma mätuppställning gav elektroder av flytande metall på koppar en spänning på omkring 70&nbsp;millivolt, medan elektroder av fasta metaller, bland annat ren koppar, gav mindre än 30&nbsp;millivolt.' },
+
+      { type: 'h2', text: 'Varifrån kommer energin?' },
+      { type: 'p', html: 'Det är frestande att säga att vågornas rörelseenergi blir elektrisk energi, som i en cykeldynamo. Riktigt så enkelt är det inte. Rörelsen behövs för att skapa skillnaden mellan elektroderna, men energin kommer till stor del från kemiska reaktioner: gallium reagerar med luftens syre, och oxiden löses sedan upp i luten. Forskarna visade syrets betydelse genom att sänka trycket runt anordningen från 101 till 2&nbsp;kilopascal, så att det fanns mycket mindre syre. Spänningen föll då till omkring 10&nbsp;millivolt. Den rest som blev kvar tolkar de som ett kapacitivt bidrag: ett mycket tunt skikt vid metallytan rymmer laddning, och när ytan blir större eller mindre ändras laddningen i skiktet, så att laddning flyttas genom kretsen.' },
+      { type: 'p', html: 'Metallen förbrukas alltså. I ett hållbarhetstest sänktes den ena elektroden ned i luten och drogs upp igen 6&nbsp;000 gånger, fyra sekunder per gång. Under testet minskade elektrodernas massa med omkring 5&nbsp;milligram. Om all den mängden gallium hade oxiderats och varje elektron hade gått genom kretsen, hade laddningen blivit 20,7&nbsp;coulomb. I själva verket gick 0,218&nbsp;coulomb genom kretsen, ungefär en procent. Efter de 6&nbsp;000 gångerna, närmare sju timmar, låg spänningen på 73&nbsp;procent av den ursprungliga. Forskarna visar att en viktig orsak är att luten blivit mindre basisk: med ny lut kom spänningen tillbaka. Räknat bara på hur mycket metall som finns uppskattar de att 312&nbsp;milligram flytande metall teoretiskt räcker till drygt 300 timmars drift, knappt två veckor.' },
+
+      { type: 'h2', text: 'Fyrtio enheter i serie' },
+      { type: 'p', html: 'En enda enhet ger högst några hundra millivolt, och i uppställningen med vaggan i genomsnitt bara omkring 50&nbsp;millivolt. Det är långt under vad en lysdiod behöver. Forskarna kopplade därför 40 enheter i serie, så att spänningarna adderas, och lade dem på en vagga som lutades 30&nbsp;grader fram och tillbaka en gång per sekund. Det gav en växelspänning på 2&nbsp;volt mellan topp och dal. En lysdiod leder bara ström åt ena hållet och behöver dessutom en viss lägsta spänning. Växelspänningen gick därför först genom en spänningstrefaldigare, en krets av dioder och kondensatorer som likriktar spänningen och höjer den. Strömmen laddade en kondensator på 100&nbsp;mikrofarad, och när spänningen blivit tillräckligt hög fick kondensatorns energi lysdioderna på flytvästen att visa SOS. Sedan började laddningen om.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-21-flytvasten-som-lyser-av-vagorna-3.jpg', alt: 'Två suddiga fotografier sida vid sida av en orange flytväst i rött ljus. I den vänstra bilden, märkt Charging, är en liten mörk panel på västen släckt. I den högra, märkt Lighting, lyser bokstäverna SOS i röda lysdioder lodrätt på panelen.', caption: 'Flytvästen i laboratorieförsöket. Till vänster laddas kondensatorn (Charging), till höger lyser lysdioderna SOS (Lighting).', credit: 'Foto: X. Zhou m.fl., Science Advances (2026), utsnitt ur figur 4f (CC BY-NC 4.0).' },
+      { type: 'p', html: 'Försöket gjordes i laboratoriet, med lut och simulerade vågor. Forskarna provade också riktigt havsvatten som elektrolyt. Det fungerade, men spänningen blev lägre än med lut. Lut är frätande, så den måste stängas in i en tät behållare.' },
+
+      { type: 'h2', text: 'Svag men mjuk' },
+      { type: 'p', html: 'Mätt som effekt är strömkällan mycket svag. Den största effekten per ytenhet, 140,2&nbsp;mikrowatt per kvadratmeter elektrodyta, fick forskarna när den yttre resistansen var 220&nbsp;ohm. Det är ett exempel på en allmän regel: en strömkälla lämnar störst effekt till den yttre kretsen när den yttre resistansen är lika stor som källans egen inre resistans. Är den yttre resistansen mindre går en stor del av effekten förlorad inne i källan, och är den större blir strömmen för liten. Som jämförelse ger en vanlig solcellspanel i full sol omkring 200&nbsp;watt per kvadratmeter, mer än en miljon gånger så mycket. Forskarnas poäng är en annan: anordningen är helt mjuk, går att böja och tänja och ger ström även vid långsamma rörelser, där många andra sätt att ta tillvara rörelseenergi fungerar dåligt.' },
+
+      { type: 'h2', text: 'En givare som inte behöver ström' },
+      { type: 'p', html: 'Eftersom spänningen beror på hur mycket av metallen som ligger i luten, fungerar anordningen också som givare. En lutningsgivare gav 6,3&nbsp;millivolt per grad. En tunn variant på handleden fångade pulsen som en signal på 0,88&nbsp;millivolt med periodtiden 0,75&nbsp;sekunder, vilket motsvarar 80 slag per minut. En större variant på kroppen skilde mellan att stå still (under 1&nbsp;millivolt), gå (under 2&nbsp;millivolt), springa (omkring 6&nbsp;millivolt) och falla, som gav en topp på över 30&nbsp;millivolt.' },
+      { type: 'quote', html: 'I avlägsna eller svåra miljöer är det inte alltid praktiskt att byta eller ladda batterier, men det kan betyda mycket för en människas säkerhet.', cite: 'Weihua Li, University of Wollongong, i universitetets pressmeddelande' },
+      { type: 'p', html: 'Mycket återstår innan tekniken kan sitta i en riktig flytväst. Forskarna skriver själva att anordningen behöver syre, att luten kräver en tät inkapsling och att metallen långsamt förbrukas. Enligt Physics World säger Li att hållbarheten, den elektriska effekten och kalibreringen måste förbättras innan anordningen kan användas på riktigt.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Ren gallium smälter vid knappt 30&nbsp;°C och kan smälta i handen. Blandningen med indium smälter redan vid omkring 16&nbsp;°C.',
+        'När spänningskällor kopplas i serie, vända åt samma håll, adderas spänningarna. Här gungar alla enheter i takt på samma vagga, och därför ger 40 enheter med i genomsnitt 50&nbsp;millivolt vardera omkring 2&nbsp;volt.',
+        'En coulomb motsvarar ungefär 6,2&nbsp;·&nbsp;10<sup>18</sup> elektroner. De 0,218&nbsp;coulomb som gick genom kretsen under försöket var alltså drygt en miljard miljarder elektroner.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-20-kameran-som-sag-marken-brista",
     date: "2026-12-20",
     title: "En övervakningskamera filmade hur marken brast vid jordskalvet i Japan, och en parkerad bil blev mätinstrument",

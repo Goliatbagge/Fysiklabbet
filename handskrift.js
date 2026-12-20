@@ -32971,8 +32971,33 @@
    * operationer och följer elevens redovisningsläge. y = baslinjen för
    * raden F_m=F_c. Returnerar baslinjen för raden r = m·v/(q·B). */
   function radieUrCentripetal(T, F, vagg, y) {
-    var padL = T.padL, adv = 1.7 * F, bw = 292;
+    var padL = T.padL, bw = 292;
     var ekvOp = mkEkvOp(T, vagg), K = mkKap2Avancerad(T, F);
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    var r0 = qbrUrCentripetal(T, F, vagg, y);
+    y = r0.y;
+    tk([
+      [['Jag dividerar båda led med ', 0], ['q', 1], [' · ', 0], ['B', 1]],
+      [['så att ', 0], ['r', 1], [' står ensam.', 0]]
+    ], y);
+    y = ekvOp(y, '/q·B', r0.xR + 0.5 * F, function (yb) {
+      var xx = K.fracBla('q·B·r', 'q·B', padL, yb);
+      xx = T.str('=', xx + 0.10 * F, yb);
+      K.fracBla('m·v', 'q·B', xx, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
+    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
+    T.stepEnd();
+    return y;
+  }
+
+  /* Första delen av härledningen ur F_m = F_c, gemensam för radien
+   * (radieUrCentripetal) och massan i masspektrometern (fy2-3.12 Ex 2):
+   * F_m = F_c, formlerna insatta, v stryks, ·r i båda led. Slutar med
+   * raden q·B·r = m·v. Returnerar { y: dess baslinje, xR: dess högerkant }. */
+  function qbrUrCentripetal(T, F, vagg, y) {
+    var padL = T.padL, adv = 1.7 * F, bw = 292;
+    var ekvOp = mkEkvOp(T, vagg);
     function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
 
     T.str('F_m=F_c', padL, y);
@@ -33020,19 +33045,7 @@
     }, { dy: 3.0, dyRes: 2.5, dyVagg: 2.9, vopt: { h0: 1.25, h1: 1.15 } });
     var xR = T.str('q·B·r=m·v', padL, y);
     T.stepEnd();
-
-    tk([
-      [['Jag dividerar båda led med ', 0], ['q', 1], [' · ', 0], ['B', 1]],
-      [['så att ', 0], ['r', 1], [' står ensam.', 0]]
-    ], y);
-    y = ekvOp(y, '/q·B', xR + 0.5 * F, function (yb) {
-      var xx = K.fracBla('q·B·r', 'q·B', padL, yb);
-      xx = T.str('=', xx + 0.10 * F, yb);
-      K.fracBla('m·v', 'q·B', xx, yb);
-    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
-    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
-    T.stepEnd();
-    return y;
+    return { y: y, xR: xR };
   }
 
   /* ---------------- scen: protonens bana (fy2-3.4 Ex 2) ---------------
@@ -33296,6 +33309,319 @@
       [['i ett elektronrör. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 5,0 cm', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
+  }
+
+  /* ---------------- scen: välj ut en fart (fy2-3.12 Ex 1) --------------
+   * Ingen figur. a) 𝔼 = U/d. b) v = 𝔼/B står inte i formelsamlingen och
+   * härleds därför ur F_e = F_m (CLAUDE.md "Formler som inte står i
+   * formelsamlingen härleds"): q stryks i båda led (fysikkonventionen,
+   * som v i radieUrCentripetal), /B följer elevens redovisningsläge. */
+  function layoutHastighetsvaljare(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var vagg = !!cfg.vagg;
+    var adv = 1.7 * F, bw = 292;
+    var ekvOp = mkEkvOp(T, vagg), K = mkKap2Avancerad(T, F);
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    /* ---- a) fältet ---- */
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Fältet mellan två parallella']],
+      [['plattor är homogent. Det är']],
+      [['spänningen delad med avståndet.']]
+    ]));
+    T.str('a) Fältet mellan plattorna', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    T.fracH('U', 'd', T.str('𝔼=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Centimeter görs om till meter.']]
+    ], y - adv);
+    var klam = valueBracket(acts, [
+      'U=450 V',
+      'd=1,5 cm=0,015 m'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.fracH('450', '0,015', T.str('𝔼=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=30 000 V/m=3,0·10^4 V/m', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Trettio kilovolt per meter är']],
+      [['ett starkt men vanligt fält']],
+      [['mellan plattor. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 3,0·10^4 V/m', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) farten ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Partikeln går rakt fram. Då är']],
+      [['krafterna lika stora och']],
+      [['motriktade.']]
+    ]));
+    T.str('b) Krafterna tar ut varandra', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('F_e=F_m', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    tk([
+      [['Jag sätter in formlerna för den']],
+      [['elektriska och den magnetiska']],
+      [['kraften.']]
+    ], y - adv);
+    T.str('q·𝔼=q·v·B', padL, y);
+    T.stepEnd();
+
+    /* q divideras bort: strykning av q i båda led */
+    tk([
+      [['q', 1], [' finns i båda leden. Jag', 0]],
+      [['dividerar bort det.', 0]]
+    ], y, 1.1);
+    var wq = T.adv('q') - 1.5;
+    [padL, padL + T.adv('q·𝔼=')].forEach(function (xq, i) {
+      if (i) T.pause(260);
+      T.line([xq - 0.16 * F, y + 0.32 * F], [xq + wq + 0.16 * F, y - 0.68 * F], BLUE);
+    });
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    var xE = T.str('𝔼=v·B', padL, y);
+    T.stepEnd();
+
+    tk([
+      [['Jag dividerar båda led med ', 0], ['B', 1]],
+      [['så att ', 0], ['v', 1], [' står ensam.', 0]]
+    ], y);
+    y = ekvOp(y, '/B', xE + 0.5 * F, function (yb) {
+      var xx = K.fracBla('𝔼', 'B', padL, yb);
+      xx = T.str('=', xx + 0.10 * F, yb);
+      K.fracBla('v·B', 'B', xx, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
+    T.fracH('𝔼', 'B', T.str('v=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Fältet från a) och']],
+      [['flödestätheten.']]
+    ], y - adv);
+    klam = valueBracket(acts, [
+      '𝔼=3,0·10^4 V/m',
+      'B=0,060 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.fracH('3,0·10^4', '0,060', T.str('v=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=5,0·10^5 m/s', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Femhundra kilometer i sekunden.']],
+      [['Snabbt, men vanligt för joner']],
+      [['och elektroner. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 5,0·10^5 m/s', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
+             ekvval: 1 };
+  }
+
+  /* ---------------- scen: två isotoper av neon (fy2-3.12 Ex 2) ---------
+   * Uppgiftens figur ritas inte av (regel 3m: den behövs inte för att
+   * lösa uppgiften). a) r = x/2, sedan m ur F_m = F_c (qbrUrCentripetal +
+   * /v). b) r ur raden q·B·r = m·v i a), sedan x = 2·r. */
+  function layoutNeonisotoper(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var vagg = !!cfg.vagg;
+    var adv = 1.7 * F, bw = 292;
+    var ekvOp = mkEkvOp(T, vagg), K = mkKap2Avancerad(T, F);
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    /* ---- a) massan ---- */
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Avståndet till fläcken är']],
+      [['halvcirkelns diameter.']],
+      [['Radien är hälften.']]
+    ]));
+    T.str('a) Banradien är halva avståndet', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    var x = T.fracH('x', '2', T.str('r=', padL, y), y);
+    x = T.fracH('0,104', '2', T.str('=', x + 0.10 * F, y), y);
+    T.str('=0,052 m', x + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Den magnetiska kraften är']],
+      [['centripetalkraften i banan.']]
+    ]));
+    T.str('Magnetiska kraften är centripetalkraften', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    var r0 = qbrUrCentripetal(T, F, vagg, y);
+    y = r0.y;
+
+    tk([
+      [['Jag dividerar båda led med ', 0], ['v', 1]],
+      [['så att ', 0], ['m', 1], [' står ensam.', 0]]
+    ], y);
+    y = ekvOp(y, '/v', r0.xR + 0.5 * F, function (yb) {
+      var xx = K.fracBla('q·B·r', 'v', padL, yb);
+      xx = T.str('=', xx + 0.10 * F, yb);
+      K.fracBla('m·v', 'v', xx, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
+    T.fracH('q·B·r', 'v', T.str('m=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    tk([
+      [['Jonerna är enkelt laddade, så']],
+      [['laddningen är elementar-']],
+      [['laddningen.']]
+    ], y - adv);
+    var klam = valueBracket(acts, [
+      'q≈1,602·10^−^1^9 C',
+      'B=0,60 T',
+      'r=0,052 m',
+      'v=1,5·10^5 m/s'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.fracH('1,602·10^−^1^9·0,60·0,052', '1,5·10^5',
+            T.str('m=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=3,332·10^−^2^6 kg', padL, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
+      [['Farten och fältet har två']],
+      [['värdesiffror, så svaret får två.']]
+    ]));
+    y += adv + 0.9 * F;
+    T.str('≈3,3·10^−^2^6 kg', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Tjugo gånger protonens massa.']],
+      [['Det passar neon-20. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 3,3·10^−^2^6 kg', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) neon-22 ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['I a) fick jag ', 0], ['q', 1], [' · ', 0], ['B', 1], [' · ', 0], ['r', 1], [' = ', 0], ['m', 1], [' · ', 0], ['v', 1], ['.', 0]],
+      [['Nu är det radien som söks.', 0]]
+    ]));
+    T.str('b) Radien för neon-22', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    var xR = T.str('q·B·r=m·v', padL, y);
+    T.stepEnd();
+
+    tk([
+      [['Jag dividerar båda led med ', 0], ['q', 1], [' · ', 0], ['B', 1]],
+      [['så att ', 0], ['r', 1], [' står ensam.', 0]]
+    ], y);
+    y = ekvOp(y, '/q·B', xR + 0.5 * F, function (yb) {
+      var xx = K.fracBla('q·B·r', 'q·B', padL, yb);
+      xx = T.str('=', xx + 0.10 * F, yb);
+      K.fracBla('m·v', 'q·B', xx, yb);
+    }, { dy: 3.2, dyRes: 2.9, dyVagg: 2.7 });
+    T.fracH('m·v', 'q·B', T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    tk([
+      [['Massan för neon-22, samma fart']],
+      [['och samma fält.']]
+    ], y - adv);
+    klam = valueBracket(acts, [
+      'm=3,65·10^−^2^6 kg',
+      'v=1,5·10^5 m/s',
+      'q≈1,602·10^−^1^9 C',
+      'B=0,60 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.fracH('3,65·10^−^2^6·1,5·10^5', '1,602·10^−^1^9·0,60',
+            T.str('r=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    T.str('=0,05696 m', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.2 * F;
+    tk([
+      [['Avståndet till fläcken är']],
+      [['diametern, två radier.']]
+    ], y - adv);
+    T.str('x=2·r=2·0,05696', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=0,1139 m≈11 cm', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Den tyngre isotopen hamnar en']],
+      [['centimeter längre bort än']],
+      [['neon-20. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 11 cm', padL, y), y);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL,
@@ -71028,6 +71354,8 @@
                    kraftelektron: layoutKraftelektron,
                    protonbana: layoutProtonbana,
                    elektronbana: layoutElektronbana,
+                   hastighetsvaljare: layoutHastighetsvaljare,
+                   neonisotoper: layoutNeonisotoper,
                    hogerhand: layoutHogerhand,
                    flodestathet: layoutFlodestathet,
                    ledaresnett: layoutLedareSnett,

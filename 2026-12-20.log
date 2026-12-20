@@ -57,3 +57,12 @@
 11:45:41  [svar] Claude avslutade med kod 0
 11:45:41  [svar] Inga obehandlade svar.
 11:45:41  [svar] === Nyhetsjobb: slut ===
+13:15:02  [imorgon] === Nyhetsjobb: start (2026-12-20) ===
+13:15:02  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+13:15:02  [imorgon] === Nyhetsjobb: slut ===
+15:45:02  [svar] === Nyhetsjobb: start (2026-12-20) ===
+15:45:05  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+15:45:45  [svar] No unprocessed owner replies found in the last 4 days. All four review threads (2026-12-18 through 2026-12-21) only contain the job's own sent email, trashed without a reply — which counts as approved. Wrote `SVAR: NONE` to the result file.
+15:45:45  [svar] Claude avslutade med kod 0
+15:45:45  [svar] Inga obehandlade svar.
+15:45:45  [svar] === Nyhetsjobb: slut ===

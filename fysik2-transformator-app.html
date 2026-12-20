@@ -344,19 +344,33 @@
             const f = st.f;
             const els = [], fram = [], bak = [];
 
-            // spolarna: varvens bakre halva ritas före kärnan, den främre efter
-            const spole = (cx, N, farg) => {
-                const n = varv2D(N);
+            // spolarna: EN sammanhängande tråd (skruvlinje) runt benet. Framsidans
+            // halvvarv (nedre bågen) ritas efter kärnan, baksidans före. Tråden
+            // börjar i ledningen upptill och går in i ett framsidesvarv; den
+            // slutar längst ned efter ett baksidesvarv och fortsätter i
+            // ledningen nedtill. sida = −1: ledningarna till vänster (primär),
+            // +1: till höger (sekundär).
+            const spole = (cx, N, farg, sida) => {
+                const n = varv2D(N), stig = (CY1 - CY0) / n, M = 28;
+                const pkt = (t) => [cx + sida * CRX * Math.cos(t),
+                                    CY0 + CRY * Math.sin(t) + stig * t / (2 * Math.PI)];
+                const bit = (t0) => {
+                    let d = '';
+                    for (let j = 0; j <= M; j++) {
+                        const q = pkt(t0 + Math.PI * j / M);
+                        d += (j ? ' L ' : 'M ') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
+                    }
+                    return d;
+                };
                 for (let i = 0; i < n; i++) {
-                    const cy = CY0 + (n === 1 ? 0 : i * (CY1 - CY0) / (n - 1));
-                    bak.push(<path key={`b${cx}-${i}`} d={`M ${cx - CRX} ${cy} A ${CRX} ${CRY} 0 0 1 ${cx + CRX} ${cy}`}
-                                   fill="none" stroke={COL.kopparM} strokeWidth="3.4" strokeLinecap="round" />);
-                    fram.push(<path key={`f${cx}-${i}`} d={`M ${cx - CRX} ${cy} A ${CRX} ${CRY} 0 0 0 ${cx + CRX} ${cy}`}
-                                    fill="none" stroke={farg} strokeWidth="3.6" strokeLinecap="round" />);
+                    bak.push(<path key={`b${cx}-${i}`} d={bit(2 * Math.PI * i + Math.PI)}
+                                   fill="none" stroke={COL.kopparM} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />);
+                    fram.push(<path key={`f${cx}-${i}`} d={bit(2 * Math.PI * i)}
+                                    fill="none" stroke={farg} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />);
                 }
             };
-            spole(LEG1, p.N1, COL.koppar);
-            spole(LEG2, p.N2, COL.koppar);
+            spole(LEG1, p.N1, COL.koppar, -1);
+            spole(LEG2, p.N2, COL.koppar, 1);
 
             // flödets pilar längs kärnans mittlinje (positivt flöde medurs)
             const fluxEls = [];

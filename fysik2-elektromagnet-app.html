@@ -546,9 +546,10 @@
                     const ext = p.core === 'jarn' && p.kalla === 'spole' ? L * 0.09 : (p.kalla === 'stav' ? 0 : fw);
                     return { fw, ext, left: c.x - L / 2, right: c.x + L / 2, outL: c.x - L / 2 - ext, outR: c.x + L / 2 + ext };
                 };
-                const leads = () => {
-                    const c = st.coil, L = st.Lp, ap = st.ap;
-                    return { L: { x: c.x - L / 2 + 10, y: c.y + ap }, R: { x: c.x + L / 2 - 10, y: c.y + ap } };
+                // sladdarna fäster i trådens två ändar (se turns)
+                const leads = (p, E) => {
+                    const [a, b] = turns(p, E).ends;
+                    return a.x < b.x ? { L: a, R: b } : { L: b, R: a };
                 };
 
                 // fält i bildpunkt, i tesla, för given skalfaktor
@@ -867,41 +868,44 @@
                         ctx.fillStyle = g; rr(E.outL, c.y - cr, E.outR - E.outL, cr * 2, 3); ctx.fill();
                         ctx.strokeStyle = '#353a41'; ctx.lineWidth = 1; ctx.stroke();
                     }
-                    drawBackTurns(p, E);
                     // spolstommen (genomskinlig plast), så att fältet syns inuti
                     const g = ctx.createLinearGradient(0, c.y - ap, 0, c.y + ap);
                     g.addColorStop(0, 'rgba(206,214,222,0.55)'); g.addColorStop(0.45, 'rgba(244,247,250,0.42)');
                     g.addColorStop(1, 'rgba(180,190,200,0.55)');
                     ctx.fillStyle = g; ctx.fillRect(c.x - L / 2, c.y - ap, L, ap * 2);
+                    // undersidans halvvarv syns genom plasten (men inte genom en järnkärna)
+                    drawBackTurns(p, E);
                 };
-                // Lindningen: varje varv är en rund koppartråd som går runt röret.
+                // Lindningen: EN koppartråd lindad runt röret (en skruvlinje).
                 // Sett ovanifrån följer tråden y = −a · cos θ medan den flyttar sig
-                // ett halvt varvavstånd i sidled, så framsidans halvvarv blir en
-                // mjuk båge (brant mitt på röret, flackare mot kanterna). Baksidans
-                // halvvarv skymtar genom det genomskinliga röret och binder ihop
-                // varven till en sammanhängande skruvlinje.
+                // ett halvt varvavstånd i sidled, så ovansidans halvvarv blir en
+                // mjuk båge från norra till södra kanten, och undersidans halvvarv
+                // (som skymtar genom det genomskinliga röret) går tillbaka. Tråden
+                // börjar vid södra kanten med ett halvvarv på UNDERSIDAN och slutar
+                // vid södra kanten efter ett halvvarv på OVANSIDAN; sladdarna fäster
+                // i just de två punkterna, så att det syns var tråden går in och ut
+                // (användarkrav 2026-12-20: varven ska läsas som en sammanhängande
+                // tråd, inte som lösa band). p.wind = −1 speglar lindningen.
                 const turns = (p, E) => {
                     const c = st.coil, L = st.Lp, ap = st.ap;
                     const Ns = Math.min(18, Math.max(4, Math.round(p.n / 50)));
                     const x0 = c.x - L / 2 + E.fw, span = L - 2 * E.fw;
-                    const sp = span / Ns;
-                    const tk = Math.min(11, Math.max(3, sp * 0.6));
-                    const pitch = p.wind * sp;                 // ett varv framåt längs axeln
-                    const half = (xs, fram) => {
+                    const sp = span / (Ns + 1.1);
+                    const tk = Math.min(7, Math.max(2.5, sp * 0.42));
+                    const X = (u) => p.wind > 0 ? x0 + 0.3 * sp + u : x0 + span - 0.3 * sp - u;   // u längs lindningens riktning
+                    const half = (ua, fram) => {
                         const pts = [];
                         for (let j = 0; j <= 24; j++) {
                             const t = j / 24, th = Math.PI * t + (fram ? 0 : Math.PI);
-                            pts.push([xs + pitch * 0.5 * t, c.y - ap * Math.cos(th) * 0.985]);
+                            pts.push([X(ua + sp * 0.5 * t), c.y - ap * Math.cos(th) * 0.985]);
                         }
                         return pts;
                     };
                     const list = [];
-                    for (let i = 0; i < Ns; i++) {
-                        // varvets början på ovansidans norra kant
-                        const xs = x0 + (i + 0.5) * sp - pitch * 0.25;
-                        list.push({ fram: half(xs, true), bak: half(xs + pitch * 0.5, false) });
-                    }
-                    return { Ns, sp, tk, list };
+                    for (let i = 0; i < Ns; i++) list.push({ bak: half(i * sp, false), fram: half(i * sp + sp * 0.5, true) });
+                    const yS = c.y + ap * 0.985;
+                    const ends = [{ x: X(0), y: yS, fram: false }, { x: X(Ns * sp), y: yS, fram: true }];
+                    return { Ns, sp, tk, list, ends };
                 };
                 const wirePts = (pts) => {
                     ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
@@ -911,9 +915,16 @@
                     if (p.show.snitt) return;
                     const T = turns(p, E), c = st.coil, L = st.Lp;
                     ctx.save();
-                    ctx.beginPath(); ctx.rect(c.x - L / 2 + E.fw, c.y - st.ap, L - 2 * E.fw, st.ap * 2); ctx.clip();
+                    const xL = c.x - L / 2 + E.fw - T.tk, wL = L - 2 * E.fw + 2 * T.tk, yT = c.y - st.ap - T.tk;
+                    ctx.beginPath();
+                    if (p.core === 'jarn') {
+                        const cr = st.ap * 0.62;
+                        ctx.rect(xL, yT, wL, (c.y - cr) - yT);
+                        ctx.rect(xL, c.y + cr, wL, (c.y + st.ap + T.tk) - (c.y + cr));
+                    } else ctx.rect(xL, yT, wL, st.ap * 2 + 2 * T.tk);
+                    ctx.clip();
                     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-                    ctx.strokeStyle = 'rgba(110,55,18,0.55)'; ctx.lineWidth = T.tk * 0.8;
+                    ctx.strokeStyle = 'rgba(122,61,20,0.55)'; ctx.lineWidth = T.tk * 0.75;
                     T.list.forEach((tn) => { wirePts(tn.bak); ctx.stroke(); });
                     ctx.restore();
                 };
@@ -928,8 +939,8 @@
                         g.addColorStop(0, '#7a3d14'); g.addColorStop(0.28, '#c98146'); g.addColorStop(0.5, '#eaa86b');
                         g.addColorStop(0.72, '#c07337'); g.addColorStop(1, '#6a3410');
                         ctx.save();
-                        ctx.beginPath(); ctx.rect(x0 - T.tk, c.y - ap - 1, L - 2 * E.fw + 2 * T.tk, ap * 2 + 2); ctx.clip();
-                        ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+                        ctx.beginPath(); ctx.rect(x0 - T.tk, c.y - ap - T.tk, L - 2 * E.fw + 2 * T.tk, ap * 2 + 2 * T.tk); ctx.clip();
+                        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
                         T.list.forEach((tn) => {
                             wirePts(tn.fram); ctx.strokeStyle = '#3f1c06'; ctx.lineWidth = T.tk + 2; ctx.stroke();
                             wirePts(tn.fram); ctx.strokeStyle = g; ctx.lineWidth = T.tk; ctx.stroke();
@@ -1330,7 +1341,7 @@
 
                     if (!stav) {
                         // sladdar från nätaggregatet till spolens ändar
-                        const Ld = leads();
+                        const Ld = leads(p, E);
                         const toPlus = p.pol > 0 ? Ld.L : Ld.R, toMinus = p.pol > 0 ? Ld.R : Ld.L;
                         const wRed = wirePath(S.plus, toPlus), wBlack = wirePath(S.minus, toMinus);
                         drawSupply(p, p.I, iNow);
@@ -1352,9 +1363,17 @@
                         const flowOn = Bdir !== 0 && p.show.strom && (!p.gissar || p.fas === 'svar');
                         drawStrips(p, E, (!p.gissar || p.fas === 'svar') ? Bdir : 0, flowOn);
                         drawFlanges(E);
-                        // ledningarnas ändar in i spolen
-                        ctx.strokeStyle = '#b8692f'; ctx.lineWidth = 2.4;
-                        [Ld.L, Ld.R].forEach((P) => { ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(P.x, P.y - 5); ctx.stroke(); });
+                        // trådens ändar: kopparn fortsätter en bit ut ur spolen och
+                        // möter sladden, så att det syns att sladden och lindningen
+                        // är samma ledning
+                        if (!p.show.snitt) {
+                            ctx.lineCap = 'round';
+                            [Ld.L, Ld.R].forEach((P) => {
+                                ctx.beginPath(); ctx.moveTo(P.x, P.y); ctx.lineTo(P.x, P.y + 9);
+                                ctx.strokeStyle = '#3f1c06'; ctx.lineWidth = 4.6; ctx.stroke();
+                                ctx.strokeStyle = '#d08a4e'; ctx.lineWidth = 2.8; ctx.stroke();
+                            });
+                        }
                         if (flowOn) {
                             // konventionell strömriktning: ut ur pluspolen, in i minuspolen
                             flowAlong(wRed, st.phase, 1, 1.9, 46);

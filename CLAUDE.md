@@ -3953,6 +3953,29 @@ en *vit halo runt mörk text*. Här är vitt fyllnadsfärgen och konturen svart.
 Referensimpl: `textSprite()` i `fysik2-magnetfalt-spole-app.html` och
 `createCurvedLabel()` i `fysik2-jordmagnetiska-faltet.html`.
 
+### Spolar: varven är EN sammanhängande tråd, med synlig in- och utgång
+
+**En spole ritas alltid så att man ser att den är lindad av en enda tråd**
+(användarkrav 2026-12-20, efter en extern granskares kommentar på Facebook:
+spolen i simuleringen Magnet, spole och galvanometer var ritad som
+fristående ringar där inget varv nuddade nästa, och yttervarven såg
+slarviga ut). Gäller simuleringar (canvas, SVG, Three.js), minisimuleringar,
+teorifigurer, övningsfigurer och pennscener.
+
+1. **Rita en skruvlinje, inte ringar.** Varje varv går över i nästa:
+   framsidans halvvarv lutar en halv stigning och ligger över kärnan/röret,
+   baksidans halvvarv ligger bakom (dämpat, eller synligt genom ett
+   genomskinligt rör). Rita den ur sin parametrisering, aldrig som
+   upprepade ellipser. Referens: `helixPkt`/`ritaVarv` i
+   `buildMagnetspole` i `minisim.js`.
+2. **Yttervarven ska vara lika omsorgsfulla som de mittersta.** Tråden
+   slutar inte mitt i luften: den börjar och slutar i spolens ändar.
+3. **In- och utgången ska synas.** Sladden till galvanometer, batteri eller
+   kopplingsplint är samma tråd som fortsätter från spolens ände (samma
+   färg och tjocklek), gärna med en liten lödpunkt där den lämnar spolen.
+   Det ska aldrig vara oklart var strömmen går in och var den går ut.
+4. **Granska i inzoomad skärmdump**, i normalläge och på 390 px.
+
 ### Kraftfigurer: angreppspunkt, komposanter, kontakt och etiketter
 
 Detta avsnitt samlar fel som **upprepade gånger** har behövt rättas i

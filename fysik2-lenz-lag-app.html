@@ -860,9 +860,12 @@
                         stolpe.position.set(-0.9, 1.2 + (AXEL_Y - a - 1.2) / 2, 0); stolpe.castShadow = true; ledG.add(stolpe);
                     } else {
                         a = A_SPOLE;
-                        const n = N * 60;
+                        // Tråden börjar längst ned (sladden kommer framifrån in under
+                        // spolen) och slutar mitt på FRAMSIDAN, varifrån sladden går rakt
+                        // ned framför träklossen: så syns var tråden går in och ut.
+                        const n = N * 60, varvTot = N - 0.25;
                         for (let j = 0; j <= n; j++) {
-                            const t = j / n, phi = Math.PI + 2 * Math.PI * N * t;
+                            const t = j / n, phi = Math.PI + 2 * Math.PI * varvTot * t;
                             pts.push(new THREE.Vector3(-L_SPOLE / 2 + L_SPOLE * t, AXEL_Y + a * Math.cos(phi), a * Math.sin(phi)));
                         }
                         ledG.add(tub(pts, 0.16));
@@ -879,14 +882,19 @@
                         });
                     }
                     // ledningar ned till bordet och fram till galvanometern
-                    const ledning = (fran, till, z0) => {
-                        const p = [fran.clone(), new THREE.Vector3(fran.x, 1.4, fran.z), new THREE.Vector3(fran.x, 0.25, fran.z + 1.5),
+                    const ledning = (fran, till, z0, fram) => {
+                        // spolens sladdar dras fram framför träklossarna (som är 4 djupa)
+                        const ut = ledare === 'slinga' ? [] : (fram
+                            ? [new THREE.Vector3(fran.x, fran.y - 1.6, fran.z + 0.25)]
+                            : [new THREE.Vector3(fran.x, fran.y - 0.25, 1.8), new THREE.Vector3(fran.x, fran.y - 1.2, 2.9)]);
+                        const z1 = ledare === 'slinga' ? fran.z : Math.max(fran.z, 2.9);
+                        const p = [fran.clone(), ...ut, new THREE.Vector3(fran.x, 1.4, z1), new THREE.Vector3(fran.x, 0.25, z1 + 1.5),
                                    new THREE.Vector3((fran.x + till.x) / 2, 0.25, z0), new THREE.Vector3(till.x + 1.5, 0.25, till.z + 2),
                                    new THREE.Vector3(till.x, 1.5, till.z + 0.8), till.clone()];
                         ledG.add(tub(new THREE.CatmullRomCurve3(p, false, 'centripetal').getPoints(80), 0.13));
                     };
-                    ledning(endA, polV, 5);
-                    ledning(endB, polH, 6.5);
+                    ledning(endA, polV, 5 + (ledare === 'slinga' ? 0 : 2), false);
+                    ledning(endB, polH, 6.5 + (ledare === 'slinga' ? 0 : 2), true);
                     ledBana = polylinje(pts);
                     // strömpilar och elektroner
                     stromPilar = []; elektroner = [];

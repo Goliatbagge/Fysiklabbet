@@ -12505,10 +12505,29 @@
             ctx.lineTo(cx + 56, YSP + 10);
             ctx.ellipse(cx, YSP + 10, 56, 14, 0, 0, Math.PI, false);
             ctx.fill();
-            ctx.strokeStyle = 'rgba(78,44,16,0.65)'; ctx.lineWidth = 1;
-            for (var y = YSP + 16; y < YBOT - 8; y += 6) {
-                ctx.beginPath(); ctx.ellipse(cx, y, 56, 13, 0, 0, Math.PI, false); ctx.stroke();
-            }
+            // Lindningen: EN tråd i en skruvlinje. Framsidans halvvarv ritas som
+            // lutande trådar (varje halvvarv sjunker ett halvt varvavstånd från
+            // vänster till höger kant), så att varven går över i varandra och
+            // inte ser ut som fristående ringar (användarkrav 2026-12-20).
+            // Tråden börjar upptill vid högra kanten och går in på BAKSIDAN;
+            // den slutar nedtill vid högra kanten efter ett halvvarv på
+            // FRAMSIDAN. Sladdarna till spänningskällan fäster i de punkterna.
+            var STIG = 9, yH0 = YSP + 15, nV = Math.floor((YBOT - 12 - yH0) / STIG - 0.5);
+            function hp(t) { return [cx - 55 * Math.cos(t), yH0 + 12 * Math.sin(t) + STIG * t / (2 * Math.PI)]; }
+            ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            [['#4e2c10', 6.2], ['#c47c42', 4.2], ['rgba(250,210,160,0.55)', 1.2]].forEach(function (l) {
+                ctx.strokeStyle = l[0]; ctx.lineWidth = l[1];
+                for (var v = 1; v <= nV; v++) {
+                    ctx.beginPath();
+                    for (var j = 0; j <= 30; j++) {
+                        var q = hp(2 * Math.PI * v + Math.PI * j / 30);
+                        if (l[1] < 2) q[1] -= 1;
+                        if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
+                    }
+                    ctx.stroke();
+                }
+            });
+            var spEnd = { topp: hp(Math.PI), botten: hp(Math.PI * (2 * nV + 1)) };
             // flänsen ringen ligger på
             ctx.fillStyle = '#4a515b';
             ctx.beginPath(); ctx.ellipse(cx, YSP + 10, 62, 15, 0, 0, Math.PI * 2); ctx.fill();
@@ -12527,10 +12546,19 @@
             }
             // ledningar till spänningskällan (på smal skärm bara värdet)
             if (W === 300) return;
-            var bx = W - 66;
-            ctx.strokeStyle = '#3a3f47'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.moveTo(cx + 56, YBOT - 16);
-            ctx.lineTo(bx - 34, YBOT - 16); ctx.moveTo(cx + 92, YBOT + 6); ctx.lineTo(bx - 34, YBOT + 6); ctx.stroke();
+            var bx = W - 66, xk = bx - 48;
+            // sladdarna är samma tråd som lindningen: den övre från trådens
+            // början (som går in på baksidan), den nedre från dess slut
+            var t1 = spEnd.topp, t2 = spEnd.botten;
+            [[[t1[0], t1[1]], [xk, t1[1]], [xk, YBOT - 26], [bx - 34, YBOT - 26]],
+             [[t2[0], t2[1]], [bx - 34, t2[1]]]].forEach(function (pl) {
+                [['#4e2c10', 4.4], ['#c47c42', 2.6]].forEach(function (l) {
+                    ctx.strokeStyle = l[0]; ctx.lineWidth = l[1];
+                    ctx.beginPath(); ctx.moveTo(pl[0][0], pl[0][1]);
+                    for (var j = 1; j < pl.length; j++) ctx.lineTo(pl[j][0], pl[j][1]);
+                    ctx.stroke();
+                });
+            });
             ctx.fillStyle = '#dfe3e8'; ctx.strokeStyle = INK; ctx.lineWidth = 1.2;
             ctx.fillRect(bx - 34, YBOT - 34, 84, 54); ctx.strokeRect(bx - 34, YBOT - 34, 84, 54);
             if (st.q < 0.6) return;
@@ -25168,7 +25196,7 @@
         var card = k.card, canvas = k.canvas, ctx = k.ctx, info = k.info;
         canvas.style.touchAction = 'pan-y';   // sidledsdrag och dubbeltryck går till simuleringen
         var INK = '#1f2530', BLA = '#2563c9', KOPPAR = '#c98a52', KOPPAR_M = '#7d4f28';
-        var A = 2.6, LM = 6.8, NV = 10, DV = 0.58;      // cm
+        var A = 2.6, LM = 6.8, NV = 8, DV = 0.68;       // cm
         var PXCM, MHL, MHB, SHL, SR;        // px, sätts i valjStorlek
         var VMAX = 50, TFONSTER = 6;
         var W = 640, H = 400, geo = {};
@@ -25261,19 +25289,37 @@
             ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
             ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
         }
-        function varvX(i) { return st.sx + (i - (NV - 1) / 2) * DV * PXCM; }
+        // Spolen ritas som EN sammanhängande tråd (en skruvlinje), inte som
+        // fristående ringar: varje varv går över i nästa, framsidans halvvarv
+        // ligger över röret och baksidans bakom det. Tråden börjar och slutar
+        // längst ned i spolens två ändar, och sladdarna till galvanometern är
+        // samma tråd som fortsätter därifrån, så att det syns var strömmen går
+        // in och ut (besökarpåpekande 2026-12-20: ringarna nuddade inte
+        // varandra och yttervarven såg slarviga ut).
+        function stigning() { return DV * PXCM; }
+        function spolX0() { return st.sx - NV * stigning() / 2; }
+        function helixPkt(t) {
+            var ew = 1.5 * PXCM / 20;
+            return [spolX0() + stigning() * t / (2 * Math.PI) + ew * Math.sin(t), geo.y + SR * Math.cos(t)];
+        }
         function ritaVarv(fram) {
-            for (var i = 0; i < NV; i++) {
-                var x = varvX(i);
-                for (var p = 0; p < 2; p++) {
+            var N = 36, T = 2 * Math.PI * NV;
+            var lager = fram ? [[KOPPAR_M, 5.2], [KOPPAR, 3.2], ['rgba(255,236,206,0.55)', 1]]
+                             : [[KOPPAR_M, 4.4], ['#b9824f', 2.4]];
+            lager.forEach(function (l) {
+                ctx.strokeStyle = l[0]; ctx.lineWidth = l[1] * Math.max(0.85, PXCM / 20);
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                for (var v = 0; v < NV; v++) {
+                    // framsida: t i (0, π) där sin t > 0; baksida: (π, 2π)
+                    var a = 2 * Math.PI * v + (fram ? 0 : Math.PI);
                     ctx.beginPath();
-                    ctx.ellipse(x, geo.y, 9, SR, 0, fram ? -Math.PI / 2 : Math.PI / 2, fram ? Math.PI / 2 : Math.PI * 1.5);
-                    ctx.lineCap = 'round';
-                    ctx.lineWidth = p ? 3 : 5;
-                    ctx.strokeStyle = p ? (fram ? KOPPAR : '#b07a4a') : KOPPAR_M;
+                    for (var j = 0; j <= N; j++) {
+                        var q = helixPkt(a + Math.PI * j / N);
+                        if (j) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]);
+                    }
                     ctx.stroke();
                 }
-            }
+            });
         }
         function ritaRor(fram) {
             var x0 = st.sx - SHL, x1 = st.sx + SHL, r = SR - 5;
@@ -25317,12 +25363,19 @@
             msPolText(ctx, st.dir > 0 ? 'N' : 'S', st.mx + MHL - 20, geo.y + 1);
         }
         function ritaSladdar() {
-            var g = geo.gal, yb = geo.y + SR;
-            [[varvX(0), -44], [varvX(NV - 1), 44]].forEach(function (a) {
+            // Sladden fortsätter i trådens egen riktning där den lämnar spolen
+            // (vågrätt, längs spolens axel), så att den läses som samma tråd:
+            // vänster sladd går in i ett FRAMSIDESVARV, höger sladd kommer ut
+            // ur ett BAKSIDESVARV (som syns dämpat genom röret).
+            var g = geo.gal, yb = geo.y + SR, kk = 26 * PXCM / 20;
+            [[helixPkt(0)[0], -44, -1], [helixPkt(2 * Math.PI * NV)[0], 44, 1]].forEach(function (a) {
                 var x1 = g.x + a[1], y1 = g.y - 3, m = (y1 - yb);
+                var xb = a[0] + a[2] * kk, yk = yb + kk;
+                m = y1 - yk;
                 ctx.beginPath(); ctx.moveTo(a[0], yb);
-                ctx.bezierCurveTo(a[0], yb + m * 0.75, x1, y1 - m * 0.75, x1, y1);
-                ctx.lineCap = 'round';
+                ctx.quadraticCurveTo(xb, yb, xb, yk);
+                ctx.bezierCurveTo(xb, yk + m * 0.6, x1, y1 - m * 0.6, x1, y1);
+                ctx.lineCap = 'round'; ctx.lineJoin = 'round';
                 ctx.strokeStyle = KOPPAR_M; ctx.lineWidth = 4.2; ctx.stroke();
                 ctx.strokeStyle = KOPPAR; ctx.lineWidth = 2.4; ctx.stroke();
             });
@@ -25392,8 +25445,8 @@
         function render() {
             k.papper(ctx, W, H);
             ritaSladdar();
-            ritaRor(false);
             ritaVarv(false);
+            ritaRor(false);
             ritaMagnet();
             ritaVarv(true);
             ritaGalvanometer();

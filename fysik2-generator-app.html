@@ -444,15 +444,29 @@
                 [256, 512, 768].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); });
             });
         }
-        // Lindningen: tätt lindad lackerad koppartråd
+        // Lindningen: EN lackerad koppartråd lindad i en skruvlinje. Texturen
+        // rymmer exakt ett varv i höjdled och förskjuts ett helt varv runt
+        // omkretsen, så att varven går över i varandra utan skarv när den
+        // upprepas längs spolen (inte fristående ringar; användarkrav
+        // 2026-12-20). Mörka glipor mellan varven gör att de syns tydligt.
         function lindTextur() {
-            return canvasTex(512, 512, (ctx, w, h) => {
-                ctx.fillStyle = '#b8642c'; ctx.fillRect(0, 0, w, h);
-                for (let y = 0; y < h; y += 6) {
-                    const g = ctx.createLinearGradient(0, y, 0, y + 6);
-                    g.addColorStop(0, '#7e3f17'); g.addColorStop(0.45, '#e39a5a'); g.addColorStop(1, '#8a4a1e');
-                    ctx.fillStyle = g; ctx.fillRect(0, y, w, 6);
+            return canvasTex(512, 64, (ctx, w, h) => {
+                const img = ctx.createImageData(w, h), d = img.data;
+                const mork = [92, 42, 14], ljus = [236, 160, 98], mitt = [184, 100, 44];
+                for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                    let f = ((y - x * h / w) % h + h) % h / h;          // 0..1 tvärs över tråden
+                    let c;
+                    if (f < 0.08 || f > 0.92) c = mork;                 // glipan mellan varven
+                    else {
+                        const q = (f - 0.08) / 0.84;                     // rund tråd: ljus strimma nära mitten
+                        const k = Math.sin(Math.PI * q);
+                        const g = Math.pow(Math.max(0, 1 - Math.abs(q - 0.4) / 0.22), 2);
+                        c = [0, 1, 2].map(i => mork[i] + (mitt[i] - mork[i]) * k + (ljus[i] - mitt[i]) * g);
+                    }
+                    const o = (y * w + x) * 4;
+                    d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
                 }
+                ctx.putImageData(img, 0, 0);
             });
         }
         function magnetTex(nord) {
@@ -875,14 +889,14 @@
                 for (let i = 0; i < 64; i++) { const m = new THREE.Mesh(stromKon, stromMat); m.renderOrder = 6; stromG.add(m); stromPilar.push(m); }
                 const iLapp = textSprite([{ t: 'i', italic: true, color: COL.ind }], 1.2); stromG.add(iLapp);
 
-                let ritadN = -1, iLappPos = new THREE.Vector3();
+                let ritadN = -1, iLappPos = new THREE.Vector3(), spolTradar = [];
                 function byggSpole() {
                     const p = SIM.p;
                     const xc = spoleX(p.g);
                     const ry = spoleRY(p.N);
                     spoleG.position.set(xc, 0, Z_MAG);
                     lindning.scale.set(ry, 1, ry);
-                    lindTex.repeat.set(3, Math.round(p.N / 40));
+                    lindTex.repeat.set(1, Math.max(8, Math.min(20, Math.round(p.N / 50))));
                     flans.forEach(f => f.scale.set(ry + 0.25, 1, ry + 0.25));
                     const stodH = AY - ry - 0.35;
                     stod.scale.y = stodH; stod.position.y = stodH / 2;
@@ -892,6 +906,23 @@
                     hal.position.set(0, AY, 0);
                     skruvar.forEach((s, i) => s.position.set(skruvPos[i], stodH + 0.27, 1.45));
                     phiLapp.position.set(0, AY + ry + 1.05, 0);
+                    // trådens två ändar: från yttervarven på spolens framsida, längs
+                    // lindningen ned och vidare till anslutningsskruvarna, så att det
+                    // syns var tråden går in i spolen och var den kommer ut
+                    spolTradar.forEach(m => { spoleG.remove(m); m.geometry.dispose(); });
+                    spolTradar = skruvPos.map((dx, i) => {
+                        const sg = i ? 1 : -1, xe = sg * (SPOLE_L / 2 - 0.36), rw = ry + 0.1;
+                        const pts = [];
+                        for (let k = 0; k <= 8; k++) {
+                            const a = -0.1 + 1.3 * k / 8;                 // från strax ovanför mitten ned längs framsidan
+                            pts.push(new THREE.Vector3(xe, AY - rw * Math.sin(a), rw * Math.cos(a)));
+                        }
+                        const topp = new THREE.Vector3(dx, stodH + 0.55, 1.45);
+                        pts.push(new THREE.Vector3((xe + dx) / 2, (pts[8].y + topp.y) / 2, Math.max(pts[8].z, topp.z) + 0.25));
+                        pts.push(topp);
+                        const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.12, 8, false), kopparMat);
+                        m.castShadow = true; spoleG.add(m); return m;
+                    });
                     // ledningar
                     ledningar.forEach(m => { scene.remove(m); m.geometry.dispose(); });
                     ledningar = [];

@@ -26157,11 +26157,16 @@
         var antalBagar = 0;
 
         function gap(hh) { return G0 + (GT - G0) * Math.min(hh, HR) / HR; }
+        // Ritat gap: 2 mm blir 1,8 px, och stängerna (6,5 px breda) gick då
+        // ihop längst ner. Bilden får därför ett minsta gap på GR0, så att
+        // stängerna syns isär. Genomslaget räknas fortfarande med G0.
+        var GR0 = 1.2;
+        function gapRit(hh) { return GR0 + (GT - GR0) * Math.min(hh, HR) / HR; }
         function timeScale() { return slowCb.checked ? 0.18 : 1; }
 
         // bågens punkter i cm (x från mitten, y uppåt från gapets minsta punkt)
         function bagPunkter(mitTurb) {
-            var g = gap(h), b = 0.45 * g + bx, n = 34, pts = [];
+            var g = gapRit(h), b = 0.45 * g + bx, n = 34, pts = [];
             for (var i = 0; i <= n; i++) {
                 var s = i / n, form = 4 * s * (1 - s);
                 var x = (s - 0.5) * g, y = h + b * form;
@@ -26332,7 +26337,7 @@
             ctx.textAlign = 'left';
             ctx.fillText('cm', CX - (W < 400 ? 122 : 160) + 6, Y0 - HR * S);
         }
-        function stangX(hh, sida) { return CX + sida * gap(hh) / 2 * S; }
+        function stangX(hh, sida) { return CX + sida * gapRit(hh) / 2 * S; }
         function drawStanger(ljus) {
             ctx.lineCap = 'round'; ctx.lineJoin = 'round';
             [-1, 1].forEach(function (sd) {

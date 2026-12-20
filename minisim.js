@@ -25975,6 +25975,18 @@
         // ── DOM ───────────────────────────────────────────────────────────
         var card = document.createElement('div');
         card.className = 'minisim-card';
+        // Fullskärm: kortet centreras lodrätt, så ingen del får byta höjd
+        // medan bågen brinner (då hoppar hela bilden). Texterna som ändras
+        // har därför fast bredd, och scenen lämnar plats åt mätaren.
+        if (!document.getElementById('ms-jacobs-css')) {
+            var st = document.createElement('style');
+            st.id = 'ms-jacobs-css';
+            st.textContent = '.ms-jacobs:fullscreen .minisim-scene{width:min(100%,calc((100vh - 250px)*' + (560 / 430) + '));}' +
+                '.ms-jacobs:-webkit-full-screen .minisim-scene{width:min(100%,calc((100vh - 250px)*' + (560 / 430) + '));}' +
+                '.ms-jacobs .minisim-info{display:inline-block;min-width:15.5em;text-align:right;}';
+            document.head.appendChild(st);
+        }
+        card.classList.add('ms-jacobs');
         if (cfg.titel) {
             var tt = document.createElement('div');
             tt.className = 'minisim-title';
@@ -26035,7 +26047,7 @@
         var mLbl = document.createElement('span');
         mLbl.textContent = 'Spänning som ljusbågen kräver';
         var mVal = document.createElement('span');
-        mVal.style.cssText = 'color:#dde2ec;font-variant-numeric:tabular-nums;white-space:nowrap;';
+        mVal.style.cssText = 'color:#dde2ec;font-variant-numeric:tabular-nums;white-space:nowrap;display:inline-block;min-width:4.5em;text-align:right;';
         mHead.appendChild(mLbl);
         mHead.appendChild(mVal);
         var track = document.createElement('div');

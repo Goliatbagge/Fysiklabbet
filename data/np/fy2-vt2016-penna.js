@@ -21,7 +21,8 @@
   var V = HK.verktyg;
   var physTools = V.physTools, mathTools = V.mathTools, mkTanke = V.mkTanke,
       mkAxes = V.mkAxes, valueBracket = V.valueBracket, rotFrac = V.rotFrac,
-      humanize = V.humanize, BLUE = V.BLUE, forritad = V.forritad;
+      humanize = V.humanize, BLUE = V.BLUE, forritad = V.forritad,
+      penSpole = V.penSpole;
 
   function reg(nr, fn) { HK.registrera('fy2-vt2016-u' + nr, fn); }
 
@@ -270,8 +271,14 @@
     T.line([hx0, hy], [hx0, hy + 40]);
     T.line([hx1, hy], [hx1, hy + 40]);
     T.pause(160);
-    for (i = 0; i < 5; i++) {
-      T.circle(hx0 + 50 + i * 50, hy + 20, 13);
+    /* hällens platta spole i genomskärning: varven till vänster om mitten
+     * har strömmen ut ur bilden (punkt), varven till höger in i bilden
+     * (kryss), så att det syns att det är samma tråd som går runt */
+    for (i = 0; i < 6; i++) {
+      var vx = hx0 + 40 + i * 44 + (i > 2 ? 4 : 0), vy = hy + 20;
+      T.circle(vx, vy, 12);
+      if (i < 3) T.dot(vx, vy);
+      else { T.line([vx - 6, vy - 6], [vx + 6, vy + 6]); T.line([vx - 6, vy + 6], [vx + 6, vy - 6]); }
       T.pause(60);
     }
     T.lbl('spole med växelström', hx1 + 12, hy + 26);
@@ -290,10 +297,10 @@
       [['botten.']]
     ], 380));
     for (i = 0; i < 4; i++) {
-      T.arrow([hx0 + 90 + i * 55, hy - 4], [hx0 + 90 + i * 55, hy - 44], BLUE);
+      T.arrow([hx0 + 90 + i * 45, hy - 4], [hx0 + 90 + i * 45, hy - 44], BLUE);
       T.pause(80);
     }
-    T.lbl('B ändras', hx1 - 46, hy - 30, BLUE);
+    T.lbl('B ändras', hx1 - 50, hy - 30, BLUE);
     T.stepEnd();
 
     y = 470;
@@ -799,20 +806,28 @@
     T.rect(kx0, ky0, kx1, ky1);
     T.rect(kx0 + 34, ky0 + 34, kx1 - 34, ky1 - 34);
     T.pause(160);
-    for (i = 0; i < 4; i++) {
-      T.circle(kx0 + 17, ky0 + 46 + i * 34, 13);
-      T.pause(50);
+    /* spolarna som skruvlinjer runt benen (penSpole i handskrift.js):
+     * tråden går in på framsidan upptill och ut från baksidan nedtill */
+    function lindning(cx, dir) {
+      var ya = ky0 + 36, yb = ky0 + 100, n = 4, rx = 24, ry = 5;
+      return penSpole(T, function (t) {
+        return [cx - dir * rx * Math.cos(t), ya + (yb - ya) * t / (2 * Math.PI * n) + ry * Math.sin(t)];
+      }, n, function (t) { return Math.sin(t) > 0; },
+         function (p) { return Math.abs(p[0] - cx) > 18.5; });
     }
-    for (i = 0; i < 4; i++) {
-      T.circle(kx1 - 17, ky0 + 46 + i * 34, 13);
-      T.pause(50);
-    }
+    var sp1 = lindning(kx0 + 17, 1);
+    T.pause(50);
+    var sp2 = lindning(kx1 - 17, -1);
+    T.line(sp1.start, [kx0 - 34, sp1.start[1]]);
+    T.line(sp1.slut, [kx0 - 34, sp1.slut[1]]);
+    T.line(sp2.start, [kx1 + 34, sp2.start[1]]);
+    T.line(sp2.slut, [kx1 + 34, sp2.slut[1]]);
     T.pause(140);
-    T.lbl('N_1', kx0 - 54, ky0 + 100, BLUE);
-    T.lbl('U_1=230 V', kx0 - 130, ky0 + 130, BLUE);
+    T.lbl('N_1', kx0 - 54, ky0 + 78, BLUE);
+    T.lbl('U_1=230 V', kx0 - 130, ky0 + 134, BLUE);
     T.pause(120);
-    T.lbl('N_2', kx1 + 20, ky0 + 100, BLUE);
-    T.lbl('U_2', kx1 + 20, ky0 + 130, BLUE);
+    T.lbl('N_2', kx1 + 20, ky0 + 78, BLUE);
+    T.lbl('U_2', kx1 + 20, ky0 + 134, BLUE);
     });
 
     y = 350;

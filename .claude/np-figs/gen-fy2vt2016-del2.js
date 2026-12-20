@@ -107,25 +107,25 @@ module.exports = function (FIG) {
             g.push(line(core.x + core.w - core.t, core.y + core.t, core.x + core.w, core.y + core.t, { c: SOFT, w: 1.1 }));
             g.push(txt(core.x + core.w / 2, core.y - 10, 'järnkärna med ok', { size: 11, fill: SOFT }));
             if (withCoils) {
-                // primärspole på vänster ben
+                // Spolarna ritas som EN sammanhängande tråd (.claude/spolfigur.js):
+                // tråden går in på framsidan upptill och ut från baksidan nedtill.
+                const S = require('../spolfigur.js');
+                const stB = { kant: '#123f70', fram: BLUE, bak: '#8fb0d6', bakKant: '#5d82ad', bredd: 2.2, kantBredd: 3.6, bakBredd: 1.6, bakKantBredd: 2.8 };
+                const stR = { kant: '#7e1d2d', fram: RED, bak: '#e4a3ae', bakKant: '#bf6c79', bredd: 2.2, kantBredd: 3.6, bakBredd: 1.6, bakKantBredd: 2.8 };
                 const lx = core.x, ly0 = core.y + 52, n1 = 7;
-                for (let i = 0; i < n1; i++) {
-                    const y = ly0 + i * 11;
-                    g.push(`<rect x="${lx - 7}" y="${y}" width="${core.t + 14}" height="7" rx="3.5" fill="rgba(28,95,168,0.12)" stroke="${BLUE}" stroke-width="1.3"/>`);
-                }
-                g.push(line(lx - 7, ly0 - 8, lx - 34, ly0 - 8, { c: BLUE, w: 1.4 }));
-                g.push(line(lx - 7, ly0 + n1 * 11 + 4, lx - 34, ly0 + n1 * 11 + 4, { c: BLUE, w: 1.4 }));
-                g.push(txt(lx - 40, ly0 + 34, '230 V', { size: 11.5, fill: BLUE, anchor: 'end' }));
-                g.push(txt(lx + core.t / 2, core.y + core.h + 22, `${sub('N', '1')} varv`, { size: 11.5, fill: BLUE }));
-                // sekundärspole på höger ben
+                const P = S.lodrat({ cx: lx + core.t / 2, y0: ly0, y1: ly0 + n1 * 11, n: n1, rx: core.t / 2 + 7, ry: 4, sida: -1, stil: stB });
                 const rx = core.x + core.w - core.t, n2 = 4, ry0 = core.y + 66;
-                for (let i = 0; i < n2; i++) {
-                    const y = ry0 + i * 11;
-                    g.push(`<rect x="${rx - 7}" y="${y}" width="${core.t + 14}" height="7" rx="3.5" fill="rgba(200,50,74,0.10)" stroke="${RED}" stroke-width="1.3"/>`);
-                }
-                g.push(line(rx + core.t + 7, ry0 - 8, rx + core.t + 34, ry0 - 8, { c: RED, w: 1.4 }));
-                g.push(line(rx + core.t + 7, ry0 + n2 * 11 + 4, rx + core.t + 34, ry0 + n2 * 11 + 4, { c: RED, w: 1.4 }));
-                g.push(txt(rx + core.t + 40, ry0 + 28, `${sub('U', '2')}`, { size: 12.5, fill: RED, anchor: 'start' }));
+                const Q = S.lodrat({ cx: rx + core.t / 2, y0: ry0, y1: ry0 + n2 * 11, n: n2, rx: core.t / 2 + 7, ry: 4, sida: 1, stil: stR });
+                // baksidorna före kärnan, framsidorna efter
+                g.unshift(P.bak + Q.bak);
+                g.push(P.fram + Q.fram);
+                g.push(S.ledning([P.start, [lx - 34, P.start[1]]], stB));
+                g.push(S.ledning([P.slut, [lx - 34, P.slut[1]]], stB));
+                g.push(txt(lx - 40, ly0 + 42, '230 V', { size: 11.5, fill: BLUE, anchor: 'end' }));
+                g.push(txt(lx + core.t / 2, core.y + core.h + 22, `${sub('N', '1')} varv`, { size: 11.5, fill: BLUE }));
+                g.push(S.ledning([Q.start, [rx + core.t + 34, Q.start[1]]], stR));
+                g.push(S.ledning([Q.slut, [rx + core.t + 34, Q.slut[1]]], stR));
+                g.push(txt(rx + core.t + 40, ry0 + 26, `${sub('U', '2')}`, { size: 12.5, fill: RED, anchor: 'start' }));
                 g.push(txt(rx + core.t / 2, core.y + core.h + 22, `${sub('N', '2')} varv`, { size: 11.5, fill: RED }));
             }
             return g;

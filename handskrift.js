@@ -34515,11 +34515,14 @@
       [['igenom. Flödet växer jämnt']],
       [['under 0,23 sekunder.']]
     ], 288));
-    (function () {
-      for (var i = 0; i < 7; i++) {
-        T.circle(180 + i * 32, 160, 24);
-      }
-    })();
+    /* spolen som en skruvlinje runt den vågräta axeln: tråden går in
+     * nedtill på baksidan (ljus grafit) och ut nedtill efter ett halvvarv
+     * på framsidan; ledningarna går ned från ändarna */
+    var sp = penSpole(T, function (t) {
+      return [172 + 18 * t / (2 * Math.PI) - 5 * Math.sin(t), 160 + 28 * Math.cos(t)];
+    }, 12, function (t) { return Math.sin(t) < 0; }, null, SPOLE_BAK);
+    T.line(sp.start, [sp.start[0], 200]);
+    T.line(sp.slut, [sp.slut[0], 200]);
     T.pause(150);
     for (var j = 0; j < 3; j++) {
       var yy = 140 + j * 20;
@@ -34891,9 +34894,23 @@
       T.arrowHead(154, yy, 134, yy, 9);
     });
     T.pause(150);
-    /* spolen 4,0 × 5,0 cm och axeln */
-    T.line([200, 120], [280, 120]); T.line([280, 120], [280, 220]);
-    T.line([280, 220], [200, 220]); T.line([200, 220], [200, 120]);
+    /* spolen 4,0 × 5,0 cm och axeln. Spolen ses rakt framifrån: tråden
+     * går varv efter varv (tre varv ritade, inåt), och båda ändarna går
+     * upp längs axeln som ledningar. Den inre änden korsar varven på
+     * framsidan. */
+    (function () {
+      var pts = [[232, 102]], d = 8;
+      for (var k = 0; k < 3; k++) {
+        var a = k * d, b = (k + 1) * d;
+        pts.push([232, 120 + a], [280 - a, 120 + a], [280 - a, 220 - a],
+                 [200 + a, 220 - a], [200 + a, 120 + b]);
+        if (k < 2) pts.push([232, 120 + b]);
+      }
+      pts.push([248, 120 + 3 * d], [248, 102]);
+      /* rakt streck för streck, så att hörnen och varvens mellanrum
+       * behåller formen */
+      for (var q = 0; q + 1 < pts.length; q++) T.line(pts[q], pts[q + 1]);
+    })();
     T.dash([240, 96], [240, 226]);
     T.stepEnd();
 
@@ -35037,19 +35054,50 @@
    * Lindningen ritas som EN sammanhängande skruvlinje, inte som lösa ringar,
    * och sladdarna börjar där tråden slutar. Sladdarna slutar vid kx ± 150 så
    * att inget bläck hamnar i inställningsrutans mobilzon (x > 420, y < 150). */
+  /* SPOLE I PENNSCEN (regel i CLAUDE.md, "Spolar: varven är EN
+   * sammanhängande tråd", 2026-12-20). Varven ritas som en skruvlinje,
+   * halvvarv för halvvarv i trådens ordning, så att det syns att tråden
+   * går från varv till varv. Framsidans halvvarv ritas hela i bläck.
+   * Baksidans halvvarv ritas bara där de syns: synlig(p) avgör punkt för
+   * punkt (bakom en järnkärna blir det två korta stumpar vid sidorna),
+   * och utan kärna ritas de i ljusare grafit (bakFarg). Då syns det om
+   * tråden går in eller ut på spolens fram- eller baksida.
+   *   pkt(t)   punkt på tråden, t från 0 till 2πn
+   *   fram(t)  true om punkten ligger på framsidan
+   * Returnerar trådens två ändar, där ledningarna ska börja. */
+  var SPOLE_BAK = '#a3a3a3';
+  function penSpole(T, pkt, n, fram, synlig, bakFarg) {
+    var M = 16;
+    for (var h = 0; h < 2 * n; h++) {
+      var a = h * Math.PI, fr = fram(a + Math.PI / 2), seg = [];
+      for (var k = 0; k <= M; k++) {
+        var q = pkt(a + Math.PI * k / M);
+        if (fr || !synlig || synlig(q)) seg.push(q);
+        else { if (seg.length > 1) T.acts.push({ kind: 'stroke', pts: seg, color: fr ? null : (bakFarg || null) }); seg = []; }
+      }
+      if (seg.length > 1) T.acts.push({ kind: 'stroke', pts: seg, color: fr ? null : (bakFarg || null) });
+    }
+    return { start: pkt(0), slut: pkt(2 * Math.PI * n) };
+  }
+
+  /* Transformator för pennscenerna i fy2-3.11: en rektangulär järnkärna med
+   * primärlindningen runt vänstra benet och sekundärlindningen runt högra.
+   * Lindningen ritas med penSpole: framsidans halvvarv över benet, baksidans
+   * bara som stumpar vid sidorna av benet (resten skyms av järnet). Tråden
+   * går in på framsidan upptill och ut från baksidan nedtill, och sladdarna
+   * börjar där tråden slutar. Sladdarna slutar vid kx ± 150 så att inget
+   * bläck hamnar i inställningsrutans mobilzon (x > 420, y < 150). */
   function ritaTransformatorPenna(T, kx, kT, kB, n1, n2) {
     var w = 24, rx = 19, ry = 5;
     T.rect(kx - 112, kT, kx + 112, kB);
     T.rect(kx - 112 + w, kT + w, kx + 112 - w, kB - w);
     T.pause(150);
     function lindning(cx, ya, yb, n, dir) {
-      var pts = [], m = 16 * n;
-      for (var k = 0; k <= m; k++) {
-        var th = (k / m) * 2 * Math.PI * n;
-        pts.push([cx - dir * rx * Math.cos(th),
-                  ya + (yb - ya) * k / m + ry * Math.sin(th)]);
-      }
-      T.acts.push({ kind: 'stroke', pts: pts, color: null });
+      return penSpole(T, function (th) {
+        return [cx - dir * rx * Math.cos(th),
+                ya + (yb - ya) * th / (2 * Math.PI * n) + ry * Math.sin(th)];
+      }, n, function (th) { return Math.sin(th) > 0; },
+         function (p) { return Math.abs(p[0] - cx) > w / 2 + 1.5; });
     }
     var xL = kx - 100, xR = kx + 100;
     var p1 = kT + 22, p2 = kB - 22, s1 = kT + 44, s2 = kB - 44;
@@ -35181,7 +35229,7 @@
     T.lbl('U_1=230 V', 110, kT - 14, BLUE);
     T.lbl('N_1=2 000', 110, kB + 30, BLUE);
     T.pause(150);
-    T.lbl('I_2=3,0 A', 372, kB - 18, BLUE);
+    T.lbl('I_2=3,0 A', 382, kB - 16, BLUE);
     T.lbl('N_2=80', 330, kB + 30, BLUE);
     T.stepEnd();
 
@@ -72852,7 +72900,7 @@
     verktyg: {
       mathTools: mathTools, physTools: physTools,
       mkTanke: mkTanke, mkArc: mkArc, mkMultIn: mkMultIn, mkAxes: mkAxes,
-      forritad: forritad,
+      forritad: forritad, penSpole: penSpole, SPOLE_BAK: SPOLE_BAK,
       linjalStreck: linjalStreck, linjalPil: linjalPil,
       mkEkvOp: mkEkvOp, mkSamla: mkSamla,
       diagram: diagram, trigKvot: trigKvot, vinkelBage: vinkelBage,

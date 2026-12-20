@@ -646,6 +646,6 @@ if (require.main === module) {
         out.push(`  '${k}': ${JSON.stringify(v)},`);
     }
     out.push('};');
-    fs.writeFileSync('C:\\claude\\Fysiklabbet\\data\\np\\fy2-vt2016-figurer.js', out.join('\n') + '\n');
+    fs.writeFileSync(path.join(__dirname, '..', '..', 'data', 'np', 'fy2-vt2016-figurer.js'), out.join('\n') + '\n');
     console.log('Figurer:', Object.keys(FIG).length, '->', Object.keys(FIG).join(', '));
 }

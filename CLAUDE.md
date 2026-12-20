@@ -3967,13 +3967,22 @@ teorifigurer, övningsfigurer och pennscener.
    baksidans halvvarv ligger bakom (dämpat, eller synligt genom ett
    genomskinligt rör). Rita den ur sin parametrisering, aldrig som
    upprepade ellipser. Referens: `helixPkt`/`ritaVarv` i
-   `buildMagnetspole` i `minisim.js`.
+   `buildMagnetspole` i `minisim.js`. I SVG-figurer: `.claude/spolfigur.js`
+   (`lodrat`, `vagrat`, `ovanifran`, `ledning`), som används av
+   `.claude/rita-spolar.js` och provfigurgeneratorerna. I pennscener:
+   `penSpole()` i `handskrift.js` (exporterad i `HANDSKRIFT.verktyg`), där
+   baksidans halvvarv bara ritas där kärnan inte skymmer dem, eller i
+   ljusare grafit (`SPOLE_BAK`) när spolen saknar kärna.
 2. **Yttervarven ska vara lika omsorgsfulla som de mittersta.** Tråden
    slutar inte mitt i luften: den börjar och slutar i spolens ändar.
-3. **In- och utgången ska synas.** Sladden till galvanometer, batteri eller
-   kopplingsplint är samma tråd som fortsätter från spolens ände (samma
-   färg och tjocklek), gärna med en liten lödpunkt där den lämnar spolen.
-   Det ska aldrig vara oklart var strömmen går in och var den går ut.
+3. **In- och utgången ska synas, och det ska synas om tråden går in/ut
+   på spolens framsida eller baksida.** Sladden till galvanometer, batteri
+   eller kopplingsplint är samma tråd som fortsätter från spolens ände
+   (samma färg och tjocklek) och nuddar trådänden utan glipa. Ingen
+   lödpunkt behövs (användarbeslut 2026-12-20). Låt helst ena änden gå in
+   på framsidan och den andra lämna spolen från baksidan, med baksidans
+   halvvarv tydligt dämpade eller skymda av kärnan, så att det aldrig är
+   oklart var strömmen går in och var den går ut.
 4. **Granska i inzoomad skärmdump**, i normalläge och på 390 px.
 
 ### Kraftfigurer: angreppspunkt, komposanter, kontakt och etiketter

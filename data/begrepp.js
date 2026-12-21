@@ -2608,7 +2608,7 @@ window.BEGREPP = [
   {
     id: 'spektroskopi',
     term: 'Spektroskopi',
-    former: ['spektroskopi', 'spektroskopin', 'spektroskopisk', 'spektroskopiskt', 'spektroskopiska', 'laserspektroskopi', 'fotoelektronspektroskopi', 'gammaspektroskopi', 'gammaspektroskopin', 'terahertzspektroskopi', 'terahertzspektroskopin'],
+    former: ['spektroskopi', 'spektroskopin', 'röntgenspektroskopi', 'spektroskopisk', 'spektroskopiskt', 'spektroskopiska', 'laserspektroskopi', 'fotoelektronspektroskopi', 'gammaspektroskopi', 'gammaspektroskopin', 'terahertzspektroskopi', 'terahertzspektroskopin'],
     kort: 'Konsten att dela upp ljus efter våglängd och läsa av mönstret av ljusa och mörka linjer. Eftersom varje grundämne har sitt eget linjemönster går det att bestämma vad något består av utan att röra vid det.',
     relaterade: ['vaglangd', 'gitter', 'exciterat-tillstand', 'diffraktionsgitter', 'spektrum', 'spektrometer'],
     body: [
@@ -3290,6 +3290,32 @@ window.BEGREPP = [
       { type: 'p', html: 'Myonen är en av standardmodellens tolv materiepartiklar. Den har exakt samma laddning som elektronen och beter sig i stort sett likadant, men väger omkring 207 gånger mer. När den upptäcktes 1936 var den så oväntad att fysikern Isidor Rabi lär ha frågat: ”Vem beställde den?” Ingen hade sett något behov av en tyngre kopia av elektronen, och frågan varför naturen ändå har tre generationer av materiepartiklar är fortfarande obesvarad.' },
       { type: 'p', html: 'Myoner bildas högt uppe i atmosfären när partiklar från rymden krockar med luftmolekyler. De är instabila och sönderfaller efter i genomsnitt ett par miljondels sekunder — så kort tid att de även i nästan ljusets hastighet borde hinna någon halvkilometer innan de var borta. Ändå når de marken i stora mängder. Förklaringen är relativitetsteorin: sett från vårt perspektiv går myonens inre klocka långsammare, och sett från myonens eget perspektiv är sträckan ner till marken hoptryckt. Kosmiska myoner är därför ett av de tydligaste vardagsbevisen för att tid och längd inte är absoluta.' },
       { type: 'p', html: 'För den som bygger känsliga detektorer djupt under jord är samma myoner ett problem. De tränger igenom berg bättre än någon annan laddad partikel och slår loss neutroner och kortlivade kärnor i omgivningen, vilket kan ge signaler som liknar dem man letar efter. Därför förläggs experimenten i gruvor och tunnlar, omges av vetoskikt som larmar när en myon passerar, och räknar bort den tid då en myon nyss varit framme. Samma genomträngningsförmåga används också med flit: genom att mäta hur många myoner som tar sig igenom ett föremål kan man röntga sådant som pyramider och vulkaner.' }
+    ]
+  },
+
+  {
+    id: 'myonatom',
+    term: 'Myonatom',
+    former: ['myonatom', 'myonatomen', 'myonatomer', 'myonatomerna', 'myonisk atom', 'myoniska atomer', 'myoniska atomerna'],
+    kort: 'En atom där en av elektronerna har bytts ut mot en myon, en drygt 200 gånger tyngre släkting till elektronen. Myonen hamnar så nära kärnan att atomen blir ett känsligt mätinstrument för kärnans storlek.',
+    relaterade: ['myon', 'laddningsradie', 'spektroskopi', 'myonium'],
+    body: [
+      { type: 'p', html: 'I en vanlig atom kretsar elektroner runt kärnan. Skjuter man in en myon, som har samma negativa laddning som elektronen men omkring 207 gånger så stor massa, kan atomen fånga in den. Myonen tar då en elektrons plats och faller på mindre än en miljarddel av en sekund ned mot den lägsta energinivån. De sista hoppen ned mot den lägsta nivån sker genom att myonen sänder ut fotoner, och eftersom energierna där är så stora blir fotonerna röntgenstrålning.' },
+      { type: 'p', html: 'Det speciella är avståndet. Ju tyngre partikeln är, desto närmare kärnan ligger dess energinivåer, och en elektron ligger omkring 200 gånger längre bort än myonen. Det är som om ett barn som brukar springa runt en hel idrottsplats plötsligt springer runt en enda fotboll. Så nära kärnan märker myonen att kärnan inte är en punkt utan har en storlek. Energinivåerna förskjuts en aning, och genom att mäta röntgenfotonernas energi noggrant kan man räkna ut hur stor kärnan är.' },
+      { type: 'p', html: 'Myonatomen lever inte länge. Myonen sönderfaller efter i genomsnitt drygt två miljondelar av en sekund, eller fångas in av kärnan. Men det är mer än tusen gånger längre tid än det tar för den att falla ned till den lägsta nivån, så det hinner komma ut de röntgenfotoner som behövs. Myoner för sådana försök framställs i stora acceleratoranläggningar.' }
+    ]
+  },
+
+  {
+    id: 'laddningsradie',
+    term: 'Laddningsradie',
+    former: ['laddningsradie', 'laddningsradien', 'laddningsradier', 'laddningsradierna'],
+    kort: 'Ett mått på hur stor en atomkärna (eller en proton) är, räknat utifrån hur utspridd dess elektriska laddning är. Den anges oftast i femtometer, miljarddelar av en miljondels meter.',
+    relaterade: ['myonatom', 'isotop'],
+    body: [
+      { type: 'p', html: 'En atomkärna har ingen skarp yta, ungefär som ett moln inte har någon tydlig kant. Protonerna i kärnan är utspridda över ett litet område, ungefär lika tätt i det inre och glesare mot kanten. För att ändå kunna säga hur stor kärnan är räknar man ut ett slags medelavstånd från mitten till laddningen. Det kallas laddningsradien.' },
+      { type: 'p', html: 'Laddningsradien är mycket liten. För en proton är den knappt en femtometer, och för de tyngsta kärnorna omkring fem–sex femtometer. En femtometer är 10<sup>−15</sup>&nbsp;meter, så atomen är tiotusentals gånger större än kärnan som sitter i den. Om atomen vore lika stor som en fotbollsarena, skulle kärnan vara som ett knappnålshuvud på mittcirkeln.' },
+      { type: 'p', html: 'Laddningsradien mäts på några olika sätt: genom att skjuta elektroner mot kärnor och se hur de sprids, med laserljus som mäter små förskjutningar i atomernas energinivåer, eller med myonatomer, där en myon ligger så nära kärnan att kärnans storlek märks tydligt. Måtten används för att pröva teorier om hur protoner och neutroner håller ihop.' }
     ]
   },
 

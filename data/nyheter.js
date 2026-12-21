@@ -107,6 +107,75 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-22-myonen-som-mater-karnan",
+    date: "2026-12-22",
+    title: "Atomer med en myon i stället för en elektron gav det noggrannaste måttet hittills på berylliumkärnan",
+    deck: "En myon är en tyngre släkting till elektronen. I en atom hamnar den så nära kärnan att kärnans storlek märks i den röntgenstrålning myonen sänder ut. Med en detektor som är kyld till under en tiondels grad över den absoluta nollpunkten har forskare nu mätt berylliumkärnans radie till 2,5515 femtometer, med en osäkerhet på fem tusendelar av en femtometer.",
+    category: "Kärnfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-22-myonen-som-mater-karnan.jpg",
+    imageAlt: "Flygbild över Paul Scherrer-institutet i Schweiz en solig sommardag. En grönblå flod slingrar sig genom skogsklädda kullar. På vänstra stranden ligger åkrar, en stor rund, platt byggnad och flera långa hallar; på högra stranden fler forskningsbyggnader med en skorsten. En bro förbinder de två delarna, och i bakgrunden syns ett kärnkraftverk vid floden, byar och åsar.",
+    imageCredit: "Foto: Paul Scherrer Institute (CC BY-SA 4.0), via Wikimedia Commons. Utsnitt. Mätningen gjordes vid institutets protonaccelerator, som bilden visar utifrån.",
+    tags: ["kärnfysik", "atomkärnan", "myon", "myonatom", "laddningsradie", "röntgenstrålning", "bohrs atommodell", "energinivåer", "beryllium", "paul scherrer-institutet"],
+    sources: [
+      { name: "Physics Magazine: New Measurement of Nuclear Size (Philip Ball, 18 december 2026)", url: "https://physics.aps.org/articles/v19/179" },
+      { name: "arXiv: förtrycket arXiv:2607.13690 i fulltext (öppet, CC BY 4.0)", url: "https://arxiv.org/abs/2607.13690" },
+      { name: "Physical Review Letters: den publicerade studien (sammanfattning)", url: "https://journals.aps.org/prl/abstract/10.1103/l26q-678g" }
+    ],
+    research: {
+      citation: "O. Eizenberg, S. Rathi, A. Abeln m.fl. (QUARTET-samarbetet), ”Nuclear Charge Radius of 9Be from Muonic Atom Spectroscopy Using a Microcalorimeter”, Physical Review Letters 137, 253001 (publicerad 18 december 2026), DOI 10.1103/l26q-678g.",
+      url: "https://doi.org/10.1103/l26q-678g"
+    },
+    simulering: {
+      href: "fysik2-energinivaer.html",
+      name: "Energinivåer i väteatomen",
+      text: "Låt elektronen i en väteatom hoppa mellan energinivåerna och se vilken foton som sänds ut vid varje hopp. Myonen i berylliumatomen gör samma sorts hopp, från andra till första nivån, men fotonen blir en röntgenfoton."
+    },
+    larare: {
+      moment: [
+        { label: "Atomkärnan", href: "katalog.html?id=fy1-9.1" },
+        { label: "Bohrs atommodell och energinivåer", href: "katalog.html?id=fy2-4.8" },
+        { label: "Spektrallinjer", href: "katalog.html?id=fy2-4.7" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "Myonens hopp från andra till första energinivån i berylliumatomen ger en foton med energin $E = 33\\,391{,}48\\ \\mathrm{eV}$. Beräkna fotonens våglängd. I vilken del av det elektromagnetiska spektrumet ligger den?",
+        "I Bohrs modell är energinivåerna i en atom med en enda partikel runt kärnan $E_n = -\\dfrac{13{,}6\\ \\mathrm{eV} \\cdot Z^2}{n^2}$ för en elektron. För en myon blir alla energier ungefär 204 gånger större. Beräkna energin hos fotonen när myonen hoppar från $n = 2$ till $n = 1$ runt berylliumkärnan, $Z = 4$, och jämför med det uppmätta värdet.",
+        "Kärnans storlek ändrar myonens övergångsenergi med omkring 65 eV per femtometer. Mätningen av energin hade osäkerheten 0,35 eV. Hur stor osäkerhet i kärnradien motsvarar det? Varför fungerar metoden mycket sämre med en vanlig elektron, som befinner sig ungefär 200 gånger längre från kärnan?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Hur stor är en atomkärna? Frågan låter enkel, men kärnan har ingen skarp yta, och atomen är tiotusentals gånger större än kärnan. Nu har ett internationellt forskarlag, QUARTET-samarbetet med Ben Ohayon vid Technion i Israel som en av ledarna, mätt berylliumkärnans storlek noggrannare än någon tidigare. Kärnan i beryllium-9, med fyra protoner och fem neutroner, har enligt mätningen radien 2,5515&nbsp;femtometer, med en osäkerhet på 0,0052&nbsp;femtometer. En femtometer är 10<sup>−15</sup>&nbsp;meter. Studien publicerades den 18 december i den granskade tidskriften <em>Physical Review Letters</em>.' },
+
+      { type: 'h2', text: 'Vad betyder kärnans storlek?' },
+      { type: 'p', html: 'Det forskarna mäter är kärnans laddningsradie. Den beskriver hur utspridd kärnans positiva laddning är, alltså var protonerna i genomsnitt befinner sig. Länge har det vanligaste värdet för beryllium-9 kommit från ett försök från 1972, där elektroner sköts mot kärnor och man mätte hur de spreds. Det gav 2,519&nbsp;femtometer. Det nya värdet är 2,3 gånger noggrannare och ligger något högre, med en skillnad som är 2,5 gånger så stor som de två mätningarnas sammanlagda osäkerhet.' },
+      { type: 'p', html: 'För de allra lättaste kärnorna, väte och helium, finns redan mycket noggranna mått, och för tyngre kärnor likaså. Men för grundämnena mellan litium och neon, med tre till tio protoner, är osäkerheten ofta upp till hundra gånger större. Det är den luckan QUARTET-samarbetet vill fylla.' },
+
+      { type: 'h2', text: 'En tung elektron kommer nära kärnan' },
+      { type: 'p', html: 'Tricket är att byta ut en elektron mot en myon. En sådan atom kallas en myonatom. Myonen har samma negativa laddning som elektronen men omkring 207 gånger så stor massa. När en myon fångas in av en atom faller den på mindre än en miljarddel av en sekund ned till den lägsta energinivån, och på vägen sänder den ut fotoner. I Bohrs atommodell är avståndet till kärnan omvänt proportionellt mot massan hos den partikel som kretsar. Därför ligger en elektron omkring 200 gånger längre bort från kärnan än en myon. I berylliumatomen blir avståndet i den lägsta nivån bara omkring 65&nbsp;femtometer, ungefär 25 gånger kärnans radie.' },
+      { type: 'p', html: 'Så nära kärnan spelar kärnans storlek roll. Det finns en viss sannolikhet att träffa myonen inne i kärnan, och där påverkas den bara av en del av kärnans laddning. Den lägsta nivån blir därför lite mindre djup än om all laddning hade suttit i en punkt. En enkel räkning ger att effekten i beryllium är omkring 90&nbsp;elektronvolt, knappt tre tusendelar av energin i myonens hopp. Med en elektron i stället för en myon hade effekten varit mindre än en miljondel så stor.' },
+      { type: 'p', html: 'Forskarna mätte energin hos fotonerna när myonen hoppar från den andra till den första energinivån, övergången som kallas 2p till 1s. Redan Bohrs enkla modell ger en energi på omkring 33&nbsp;300&nbsp;elektronvolt, och den uppmätta energin är 33&nbsp;391,48&nbsp;elektronvolt. Fotonerna är alltså röntgenstrålning. Osäkerheten är bara 0,35&nbsp;elektronvolt, ungefär tio miljondelar av energin, en trettiondel av osäkerheten i den bästa tidigare mätningen av samma övergång. Eftersom kärnans storlek ändrar energin med omkring 65&nbsp;elektronvolt per femtometer, ger det kärnradien med några tusendelars femtometers noggrannhet.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-22-myonen-som-mater-karnan-2.jpg', alt: 'En glänsande, mörkt silvergrå metallbit med skrovlig, kristallin yta som står upprätt på ett rutat papper i solljus och kastar en skugga åt höger.', caption: 'En bit nästan ren beryllium. Naturlig beryllium består helt av isotopen beryllium-9. I försöket användes en skiva av metallen, 2,5&nbsp;mm tjock.', credit: 'Foto: Alchemist-hp, pse-mendelejew.de (CC BY-SA 3.0), via Wikimedia Commons.' },
+
+      { type: 'h2', text: 'En detektor som mäter värme från en enda foton' },
+      { type: 'p', html: 'Myonerna kom från Paul Scherrer-institutet i Schweiz, där en protonaccelerator ger kontinuerliga strålar av myoner. Strålen sköts mot en skiva av mer än 99&nbsp;procent ren beryllium, 21,6&nbsp;millimeter i diameter. Mätningen pågick i 34 timmar, och detektorn fångade i genomsnitt en foton från övergången var åttonde sekund.' },
+      { type: 'p', html: 'Det nya är detektorn, som har byggts vid Heidelbergs universitet i Tyskland. Den består av 64 små bildpunkter på en yta av 4 gånger 4&nbsp;millimeter, var och en med ett tunt guldskikt som stoppar röntgenfotonerna. Detektorn kyls till under en tiondels grad över den absoluta nollpunkten. Varje foton som fångas värmer guldskiktet en aning, och temperaturhöjningen ändrar magnetiseringen i en givare intill. Ändringen läses av med en mycket känslig magnetfältsmätare, en SQUID. Ju större fotonens energi är, desto större blir temperaturhöjningen. Detektorn skiljer på energier som ligger omkring 20&nbsp;elektronvolt från varandra, vilket är 15 gånger bättre än de bästa halvledardetektorerna. Forskarna bestämde sedan mitten av spektrallinjen till en hundradel av dess bredd.' },
+      { type: 'p', html: 'För att vara säkra på energiskalan mätte forskarna samtidigt röntgenstrålning från tunna skikt av barium och lantan, som belystes med ett röntgenrör. Lantan sänder ut en välkänd röntgenlinje som bara ligger omkring 50&nbsp;elektronvolt från myonens linje. Den största delen av den kvarvarande osäkerheten, ungefär hälften, kommer från hur noggrant lantanlinjens energi är känd.' },
+      { type: 'quote', html: 'Den här viktiga nya tekniken öppnar dörren för noggranna mätningar av den absoluta laddningsradien hos lätta kärnor.', cite: 'Kieran Flanagan, kärnfysiker vid University of Manchester, till Physics Magazine' },
+
+      { type: 'h2', text: 'Ett mått som flyttar fler kärnor' },
+      { type: 'p', html: 'Beryllium har också radioaktiva isotoper. Storleken hos fyra av dem, beryllium-7, -10, -11 och -12, har mätts med laserljus, men bara som skillnaden mot beryllium-9. När referensen flyttas, flyttas alla. Enligt forskarna blir de andra isotoperna omkring 0,03&nbsp;femtometer större än man trott, två till tre gånger mer än osäkerheten i de mätningarna. De nya värdena stämmer något bättre med vissa moderna beräkningar av hur protoner och neutroner sitter ihop i kärnan, utom för beryllium-7, där skillnaden mot beräkningen blir större.' },
+      { type: 'p', html: 'Kärnradier behövs också i andra precisionsmätningar, till exempel av vissa betasönderfall som används för att pröva standardmodellen för partikelfysik. Där påverkar kärnans storlek resultatet, och osäkerheten i radien blir en del av osäkerheten i slutsatsen. Endre Takacs vid Clemson University i USA, expert på atomspektroskopi, säger till <em>Physics Magazine</em> att mätningen är ”den hittills noggrannaste bestämningen av laddningsradien för beryllium-9”, och att han hoppas att den snart kan kontrolleras med en oberoende metod.' },
+      { type: 'p', html: 'QUARTET-gruppen har redan samlat in data för fler lätta kärnor och analyserar dem nu. Målet är att mäta kärnorna från litium till neon. Forskarna skriver att detektorn kan förbättras ytterligare, så att noggrannheten kan bli ännu bättre.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'En myon lever i genomsnitt bara drygt två miljondelar av en sekund innan den sönderfaller. Det räcker gott för att den ska hinna falla ned till den lägsta nivån i en atom, vilket tar mindre än en miljarddel av en sekund.',
+        'Fotonen från myonens hopp har energin 33&nbsp;391&nbsp;eV och våglängden omkring 37&nbsp;pikometer, ungefär en tiotusendel av våglängden hos synligt ljus.',
+        'Om avståndet mellan kärnan och myonens lägsta nivå i beryllium förstorades till 65&nbsp;meter, skulle kärnan bli ett klot med en radie på ungefär 2,5&nbsp;meter. För en elektron i samma atom hade avståndet blivit drygt 13&nbsp;kilometer.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-21-flytvasten-som-lyser-av-vagorna",
     date: "2026-12-21",
     title: "Flytvästen som tänder sin egen nödsignal när vågorna gungar den",

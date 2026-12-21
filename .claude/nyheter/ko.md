@@ -15,6 +15,12 @@ Format per post:
 - **Statisk elektricitet gör glas mindre halt: släta ytor laddas upp mer och fastnar (Peng, Demirkurt, Roch, Brouwer, Weber och Bonn, Amsterdam)** **[BREVTEASER]** (nominerad 2026-12-20 när flytvästen löstes in 2026-12-21: att grövre glas glider lättare för att det laddas upp mindre är oväntat och går att säga i en mening; PRL med öppet förtryck arXiv:2606.02128, titeln kontrollerad 2026-12-20; vänta någon vecka efter friktion 2026-12-02 och ellära 2026-12-21) — mekanik/friktion + elektrostatik: grövre glaskulor gav cirka 30 % lägre friktion i torr luft, släta ytor samlar mer laddning, mjuk röntgen joniserar gasen och tar bort skillnaden. L. Peng m.fl., ”Roughness-Controlled Tribocharging Governs Friction in Dry Glass Contacts”, Phys. Rev. Lett. 137, 256202 (15 december 2026), DOI 10.1103/9cl1-ztw6; öppet förtryck arXiv:2606.02128 (ej läst). OBS friktion 2026-12-02 och triboladdning 2026-10-24, vänta någon vecka. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-static-electricity-surfaces-slippery.html
   (tillagd 2026-12-19)
 
+- **En grundregel för hur magnetiska minnen växlar: alla symmetrier mellan önskat och oönskat läge måste brytas (HKUST, Fu Xizhi och Liu Junwei, med Tsinghua)** — magnetism/spinntronik, ferromagneter, antiferromagneter och altermagneten CrSb. Phys. Rev. Lett. (2026), DOI 10.1103/5yxg-sgn1. Originalet ej läst (leta arXiv-förtryck). Källa (Phys.org 2026-12-18): https://phys.org/news/2026-12-physicists-uncover-fundamental-magnetic-memory.html
+  (tillagd 2026-12-21)
+
+- **De tyngsta guldkärnorna är hårt bundna: massmätningar visar oväntade avvikelser i bindningsenergin** — kärnfysik; OBS kärnfysik 2026-12-22, vänta minst en vecka. Physics 19, s167 (synopsis, 17 december 2026). Originalet ej läst. Källa: https://physics.aps.org/articles/v19/s167
+  (tillagd 2026-12-21)
+
 - **Fladdermusvingar både lyfter och reglerar värmeförlusten (Rice University, Andrea Rummel)** — biofysik/värme, strålning och konvektion. Proc. R. Soc. B, DOI 10.1098/rspb.2026.1714. Originalet ej kontrollerat; OBS biofysik 2026-12-17. Källa (Phys.org 2026-12-18): https://phys.org/news/2026-12-wings-duty-flight-generating-loss.html
   (tillagd 2026-12-19)
 

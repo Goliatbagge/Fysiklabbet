@@ -23292,9 +23292,14 @@
                     ro.observe(d.getElementById('root') || d.body);
                 }
             } catch (e) {}
-            setTimeout(passa, 600);
+            /* data-hojd-klar: presentationsläget i katalog.html väntar in
+             * ramar ovanför ett steg tills deras höjd satt sig, innan
+             * steget placeras (en ram växer annars efter skrollningen och
+             * knuffar ned allt under sig). Sidan har då hunnit rendera. */
+            setTimeout(function () { passa(); iframe.setAttribute('data-hojd-klar', ''); }, 600);
             setTimeout(passa, 2000);
         });
+        iframe.addEventListener('error', function () { iframe.setAttribute('data-hojd-klar', ''); });
     }
 
     // ══════════════════════════════════════════════════════════════════════

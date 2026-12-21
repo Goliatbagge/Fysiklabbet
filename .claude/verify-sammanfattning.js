@@ -78,7 +78,16 @@ async function routeCdn(page) {
       await page.click('.lab-pres-launch');
       await page.waitForSelector('.lab-pres.is-ready', { timeout: 20000 });
       if (!knapp) await page.keyboard.press('End');
-      await page.waitForTimeout(2600);
+      // Vänta tills skrollningen har stannat (presentationsläget väntar in
+      // bilder och inbäddade simuleringssidor innan steget placeras), minst
+      // 1,2 s och högst 8 s.
+      await page.waitForTimeout(1200);
+      for (let i = 0, last = -1, lugn = 0; i < 34 && lugn < 3; i++) {
+        const sc = await page.evaluate(() => document.querySelector('.lab-pres').scrollTop);
+        lugn = sc > 0 && Math.abs(sc - last) < 1 ? lugn + 1 : 0;
+        last = sc;
+        await page.waitForTimeout(200);
+      }
       r = await page.evaluate(() => {
         const el = document.querySelector('.lab-pres .lab-block-sammanfattning');
         if (!el) return { saknas: true };

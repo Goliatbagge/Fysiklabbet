@@ -2422,6 +2422,7 @@
                 // de skrollas fram: ett oladdat foto är 0 px högt och flyttar
                 // allt under sig när det dyker upp (se bildväntan i place).
                 root.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
+                root.querySelectorAll('iframe.ms-simsida-ram[loading="lazy"]').forEach(f => { f.loading = 'eager'; });
                 const { steps, blocks } = buildPresSteps(root, { punktVis: /\.S$/.test(id || '') });
                 root.querySelectorAll('.lab-block-textlosning').forEach(tl => {
                     tl.__tlChunks = tlChunks(tl);
@@ -2551,18 +2552,34 @@
                     // 'eager' nedan), och här väntas de som ännu inte är
                     // klara in (ovanför steget och i steget självt), högst
                     // 1,5 s, innan steget placeras EN gång.
+                    // INBÄDDADE SIMULERINGSSIDOR (::: minisim, typ: simsida,
+                    // 2026-12-21, fy2-3.8 och fy2-3.13): ramen får sin höjd
+                    // först när sidan i den har laddats och renderats
+                    // (buildSimsida i minisim.js), och pendelsimuleringen
+                    // växte då från 493 till 1 772 px. Ett End-hopp till
+                    // sammanfattningen räknades ut mot den korta sidan, och
+                    // sliden hamnade långt under bild. Ramar ovanför steget
+                    // väntas därför in på samma sätt som bilderna, tills de
+                    // satt data-hojd-klar, högst 4 s.
                     if (!bildVantan) {
+                        const fore = el => st.el.contains(el) ||
+                            (el.compareDocumentPosition(st.el) & Node.DOCUMENT_POSITION_FOLLOWING);
                         const vantar = Array.from(overlay.querySelectorAll('.lab-pres-body img'))
-                            .filter(im => !im.complete && (st.el.contains(im) ||
-                                (im.compareDocumentPosition(st.el) & Node.DOCUMENT_POSITION_FOLLOWING)));
-                        if (vantar.length) {
+                            .filter(im => !im.complete && fore(im));
+                        const ramar = Array.from(overlay.querySelectorAll('.lab-pres-body iframe.ms-simsida-ram'))
+                            .filter(f => !f.hasAttribute('data-hojd-klar') && fore(f));
+                        if (vantar.length || ramar.length) {
                             bildVantan = true;
                             Promise.race([
                                 Promise.all(vantar.map(im => new Promise(ok => {
                                     im.addEventListener('load', ok, { once: true });
                                     im.addEventListener('error', ok, { once: true });
-                                }))),
-                                new Promise(ok => setTimeout(ok, 1500)),
+                                })).concat(ramar.map(f => new Promise(ok => {
+                                    const koll = () => f.hasAttribute('data-hojd-klar') || !f.isConnected
+                                        ? ok() : setTimeout(koll, 100);
+                                    koll();
+                                })))),
+                                new Promise(ok => setTimeout(ok, ramar.length ? 4000 : 1500)),
                             ]).then(() => { if (placeNrRef.current === placeNr) requestAnimationFrame(place); });
                             return;
                         }
@@ -2634,9 +2651,11 @@
                     // ovanför kontrollisten (den centrerande grenen nedan
                     // sköt ned underkanten bakom listen).
                     if (st.el.classList.contains('lab-block-sammanfattning')) {
+                        const samMal = Math.max(0, overlay.scrollTop + oTop - oh * PRES_SAM_TOPP);
+                        // Långt hopp (End): direkt, se längre ned.
                         overlay.scrollTo({
-                            top: Math.max(0, overlay.scrollTop + oTop - oh * PRES_SAM_TOPP),
-                            behavior: 'smooth',
+                            top: samMal,
+                            behavior: Math.abs(samMal - overlay.scrollTop) > 3 * oh ? 'auto' : 'smooth',
                         });
                         // Hoppar man hit med End laddas de inbäddade
                         // simuleringarna ovanför först när sidan rullar förbi
@@ -2697,7 +2716,12 @@
                         : overlay.scrollTop + rTop - (oh - rH) / 2;
                     // Steget ska aldrig hamna med överkanten ovanför rutan.
                     const maxTop = overlay.scrollTop + oTop - 24;
-                    overlay.scrollTo({ top: Math.max(0, Math.min(top, maxTop)), behavior: 'smooth' });
+                    const mal = Math.max(0, Math.min(top, maxTop));
+                    // Ett långt hopp (End, Home eller ett klick i
+                    // stegraden) görs direkt. En mjuk skrollning genom
+                    // hela genomgången tog flera sekunder och visade
+                    // bara sidor som flimrade förbi.
+                    overlay.scrollTo({ top: mal, behavior: Math.abs(mal - overlay.scrollTop) > 3 * oh ? 'auto' : 'smooth' });
                 };
                 // Titelbilden krymper från 80vh till 16vh under 0,6 s när man
                 // lämnar den. Mäts sidan medan den krympningen pågår räknas

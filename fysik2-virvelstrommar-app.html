@@ -303,7 +303,10 @@
             // pendeln släpps från vänster (negativ vinkel) — fri yta i scenen
             const stateRef = useRef({ th: -(40 * Math.PI) / 180, w: 0, amp: 40 });
             const pRef = useRef({});
-            pRef.current = { running, B: magnetOn ? B : 0, platta };
+            const svgRef = useRef(null);
+            const dragRef = useRef(null);      // pekar-id medan pendeln hålls med musen eller fingret
+            const [dragging, setDragging] = useState(false);
+            pRef.current = { running: running && !dragging, B: magnetOn ? B : 0, platta };
 
             // ── Animationsloop: pendelns rörelseekvation ──
             useEffect(() => {
@@ -385,6 +388,48 @@
                 setTick(t => t + 1);
             };
 
+            // ── Ta tag i pendeln och släpp den ──
+            // Vinkeln räknas ur pekarens läge i förhållande till upphängningspunkten.
+            // Medan pendeln hålls står den still; när den släpps börjar den svänga
+            // från det läget.
+            const MAXDRAG = 80 * Math.PI / 180;
+            const angleFromEvent = (e) => {
+                const svg = svgRef.current;
+                if (!svg) return null;
+                const pt = svg.createSVGPoint();
+                pt.x = e.clientX; pt.y = e.clientY;
+                const m = svg.getScreenCTM();
+                if (!m) return null;
+                const s = pt.matrixTransform(m.inverse());
+                const a = Math.atan2(s.x - PIV.x, Math.max(1, s.y - PIV.y));
+                return Math.max(-MAXDRAG, Math.min(MAXDRAG, a));
+            };
+            const onGrab = (e) => {
+                const a = angleFromEvent(e);
+                if (a === null) return;
+                e.preventDefault();
+                dragRef.current = e.pointerId;
+                try { svgRef.current.setPointerCapture(e.pointerId); } catch (err) {}
+                stateRef.current.th = a;
+                stateRef.current.w = 0;
+                setDragging(true);
+            };
+            const onDragMove = (e) => {
+                if (dragRef.current !== e.pointerId) return;
+                const a = angleFromEvent(e);
+                if (a === null) return;
+                stateRef.current.th = a;
+                stateRef.current.w = 0;
+                stateRef.current.amp = Math.abs(a) * 180 / Math.PI;
+                setTick(t => t + 1);
+            };
+            const onDrop = (e) => {
+                if (dragRef.current !== e.pointerId) return;
+                dragRef.current = null;
+                setDragging(false);
+                setRunning(true);
+            };
+
             // ── Aktuella värden ur simuleringstillståndet ──
             const st = stateRef.current;
             const th = st.th, w = st.w;
@@ -407,11 +452,11 @@
             );
 
             // cirkelbåge med pilhuvud (virvelströmsslinga)
-            const eddyLoop = (cx, cy, r, cw, strength, key) => {
+            const eddyLoop = (cx, cy, r, cw, strength, key, head = 8) => {
                 // cw = medurs (skärmens riktning); ritas som nästan hel cirkel med pil
-                const a0 = -0.4, a1 = 2 * Math.PI - 0.9;
+                const a0 = -0.4, a1 = 2 * Math.PI - 0.9;   // båge med lucka för pilhuvudet
                 const pts = [];
-                for (let a = a0; a <= a1; a += 0.22) {
+                for (let a = a0; a <= a1; a += 0.08) {
                     const ang = cw ? a : -a;
                     pts.push(`${(cx + r * Math.cos(ang)).toFixed(1)},${(cy + r * Math.sin(ang)).toFixed(1)}`);
                 }
@@ -421,12 +466,12 @@
                 const [px2, py2] = pts[pts.length - 2].split(',').map(Number);
                 const ddx = ex - px2, ddy = ey - py2;
                 const m = Math.hypot(ddx, ddy) || 1;
-                const hx = ex + (ddx / m) * 8, hy = ey + (ddy / m) * 8;
+                const hx = ex + (ddx / m) * head, hy = ey + (ddy / m) * head;
                 return (
                     <g key={key} opacity={0.25 + 0.75 * strength}>
                         <polyline points={pts.join(' ')} fill="none" stroke={COL.virvel}
-                                  strokeWidth={1.6 + 2.6 * strength} />
-                        <polygon points={`${hx},${hy} ${ex - (ddy / m) * 5},${ey + (ddx / m) * 5} ${ex + (ddy / m) * 5},${ey - (ddx / m) * 5}`}
+                                  strokeWidth={1.4 + 1.8 * strength} strokeLinecap="round" strokeLinejoin="round" />
+                        <polygon points={`${hx},${hy} ${ex - (ddy / m) * head * 0.62},${ey + (ddx / m) * head * 0.62} ${ex + (ddy / m) * head * 0.62},${ey - (ddx / m) * head * 0.62}`}
                                  fill={COL.virvel} />
                     </g>
                 );
@@ -465,8 +510,75 @@
                 // samma konvention som fysikberäkningen (x = R · sin α).
                 const deg = th * 180 / Math.PI;
                 const plateTop = FCY - PLATE.h / 2;
+
+                // Virvelströmmarna ritas INNE I PLATTAN, i plattans eget
+                // koordinatsystem (gruppen som roteras med pendeln), och klipps
+                // mot plattans kant. Fältområdet ligger still i rummet; i
+                // plattans system ligger dess mitt i
+                //   (PIV.x − RC · sin α, PIV.y + RC · cos α).
+                // Två slingor möts i fältets mitt, där strömmen går uppåt när
+                // plattan rör sig åt höger (Lenz lag: kraften på den strömmen,
+                // I uppåt och B in i planet, pekar åt vänster, mot rörelsen).
+                // Den del av plattan som är på väg in i fältet (åt vänster i
+                // plattan när den rör sig åt höger) får en moturs slinga, den
+                // som är på väg ut en medurs.
+                let eddyEls = null, eddyLabel = null;
+                if (show.virvel && eddy > 0.03 && overlap > 0.03) {
+                    const movingRight = (w * Math.cos(th)) > 0;
+                    const fx = PIV.x - RC * Math.sin(th);
+                    const fy = PIV.y + RC * Math.cos(th);
+                    const spar = platta === 'spar';
+                    const r0 = spar ? 11 : 32;
+                    // Hel platta: två slingor som möts i fältets mitt. Den högra är
+                    // medurs och den vänstra moturs vid rörelse åt höger.
+                    // Platta med spår: strömmen kan inte gå över ett spår, så varje
+                    // remsa mellan två spår får sin egen lilla slinga, och bara de
+                    // remsor som är i fältets kant (där flödet ändras) får ström.
+                    let loops;
+                    if (!spar) {
+                        loops = [
+                            { x: fx + r0 + 3, y: fy, cw: movingRight },
+                            { x: fx - r0 - 3, y: fy, cw: !movingRight },
+                        ];
+                    } else {
+                        const step = PLATE.w / 5;
+                        loops = [0, 1, 2, 3, 4]
+                            .map(i => PIV.x - PLATE.w / 2 + (i + 0.5) * step)
+                            .filter(c => Math.abs(c - fx) > 6 && Math.abs(c - fx) < FIELD.r + 12)
+                            .map(c => ({ x: c, y: fy + 10, cw: (c > fx) === movingRight }));
+                    }
+                    const s = spar ? eddy * 0.45 : eddy;
+                    eddyEls = (
+                        <g clipPath="url(#plattKlipp)" style={{ pointerEvents: 'none' }}>
+                            {loops.map((L, i) => eddyLoop(L.x, L.y, r0, L.cw, s, 'e' + i, spar ? 5 : 8))}
+                        </g>
+                    );
+                    // etiketten I inne i plattan, ovanför den slinga som ligger mest inne i plattan
+                    const inne = loops.length ? loops.reduce((best, L) =>
+                        Math.abs(L.x - PIV.x) < Math.abs(best.x - PIV.x) ? L : best, loops[0]) : null;
+                    if (inne && Math.abs(inne.x - PIV.x) < PLATE.w / 2 - 12) {
+                        // bredvid slingan, på den sida som vänder bort från fältets mitt
+                        const sida = inne.x >= fx ? 1 : -1;
+                        const lx = (spar ? inne.x : inne.x + sida * (r0 + 13)) - PIV.x;
+                        const ly = (spar ? plateTop + 15 : inne.y - r0 + 6) - PIV.y;
+                        // plattans system → rummet (vridning med −α kring pivoten)
+                        const wx = PIV.x + lx * Math.cos(th) + ly * Math.sin(th);
+                        const wy = PIV.y - lx * Math.sin(th) + ly * Math.cos(th);
+                        eddyLabel = (
+                            <text key="ilbl" x={wx} y={wy + 5} textAnchor="middle" fontSize="15"
+                                  fill={COL.virvel} opacity={0.35 + 0.65 * s}>
+                                <tspan fontStyle="italic">I</tspan>
+                            </text>
+                        );
+                    }
+                }
                 els.push(
-                    <g key="pendel" transform={`rotate(${(-deg).toFixed(3)} ${PIV.x} ${PIV.y})`}>
+                    <g key="pendel" transform={`rotate(${(-deg).toFixed(3)} ${PIV.x} ${PIV.y})`}
+                       onPointerDown={onGrab}
+                       style={{ cursor: dragging ? 'grabbing' : 'grab' }}>
+                        {/* bred osynlig stång: lättare att ta tag i */}
+                        <line x1={PIV.x} y1={PIV.y + 20} x2={PIV.x} y2={plateTop}
+                              stroke="transparent" strokeWidth="26" />
                         <line x1={PIV.x} y1={PIV.y} x2={PIV.x} y2={plateTop}
                               stroke="#5d646e" strokeWidth="4" />
                         <rect x={PIV.x - PLATE.w / 2} y={plateTop} width={PLATE.w} height={PLATE.h} rx="6"
@@ -477,6 +589,7 @@
                                          x2={sx} y2={plateTop + 26}
                                          stroke="#f3eee4" strokeWidth="7" strokeLinecap="round" />;
                         })}
+                        {eddyEls}
                     </g>
                 );
 
@@ -493,38 +606,20 @@
                         </g>
                     );
                     els.push(
-                        <text key="blbl" x={PIV.x + PLATE.w / 2 + 16} y={FCY + FIELD.r + 8} textAnchor="start"
-                              fontSize="14" fill={COL.falt}>
-                            <tspan fontStyle="italic">B</tspan>
-                        </text>
-                    );
-                    els.push(
                         <text key="blbl2" x={PIV.x} y={FCY + PLATE.h / 2 + 34} textAnchor="middle"
                               fontSize="12" fill="var(--lab-ink-muted, #5a6170)">
-                            elektromagnetens fält (in i planet)
+                            elektromagnetens fält <tspan fill={COL.falt} fontStyle="italic" fontSize="14">B</tspan> (in i planet)
                         </text>
                     );
                 }
 
-                // virvelströmmar (ritas oroterade vid fältområdet — plattan är där när |dx| liten)
-                if (show.virvel && eddy > 0.03 && overlap > 0.03) {
-                    const movingRight = (w * Math.cos(th)) > 0;   // plattans fart i x-led
-                    // flödet ökar framför fältområdet (i rörelseriktningen) och minskar bakom.
-                    // Lenz: slingan i fältet får uppåtriktad ström ⟹ främre slingan medurs om
-                    // rörelsen är åt höger (skärmens y pekar nedåt), bakre moturs — och tvärtom.
-                    const r0 = platta === 'spar' ? 16 : 26;
-                    const off = FIELD.r + r0 + 8;
-                    const px = PIV.x + dx;   // plattans mitt (ungefär, små vinklar)
-                    const cy = FCY;
-                    // slingorna sitter i plattan, på var sin sida om fältområdet
-                    const lead = movingRight ? PIV.x + off : PIV.x - off;
-                    const trail = movingRight ? PIV.x - off : PIV.x + off;
-                    els.push(eddyLoop(lead, cy, r0, movingRight, eddy, 'e1'));
-                    els.push(eddyLoop(trail, cy, r0, !movingRight, eddy, 'e2'));
+                if (eddyLabel) els.push(eddyLabel);
+
+                if (!running && !dragging) {
                     els.push(
-                        <text key="ilbl" x={trail} y={cy + r0 + 22} textAnchor="middle" fontSize="14"
-                              fill={COL.virvel} opacity={0.35 + 0.65 * eddy}>
-                            <tspan fontStyle="italic">I</tspan>
+                        <text key="draghint" x={PIV.x} y={28} textAnchor="middle" fontSize="13"
+                              fill="var(--lab-ink-muted, #5a6170)">
+                            Ta tag i pendeln, dra ut den och släpp
                         </text>
                     );
                 }
@@ -562,9 +657,14 @@
                 }
 
                 return (
-                    <svg viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
-                         fontFamily="Poppins, sans-serif">
+                    <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                         fontFamily="Poppins, sans-serif"
+                         onPointerMove={onDragMove} onPointerUp={onDrop} onPointerCancel={onDrop}>
                         <defs>
+                            <clipPath id="plattKlipp">
+                                <rect x={PIV.x - PLATE.w / 2 + 1} y={FCY - PLATE.h / 2 + 1}
+                                      width={PLATE.w - 2} height={PLATE.h - 2} rx="5" />
+                            </clipPath>
                             <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0" stopColor="#f7f2e8" />
                                 <stop offset="1" stopColor="#ece3d2" />
@@ -711,6 +811,7 @@
                                         <Readout label="Platta" value={platta === 'spar' ? 'med spår' : 'hel'} unit="" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
+                                        Ta tag i pendeln med musen, dra ut den och släpp den.
                                         Prova: släpp pendeln med magneten avstängd och slå på den mitt i
                                         svängningen — pendeln fastnar nästan direkt när plattan är i fältet.
                                         Rörelseenergin blir värme i plattan.

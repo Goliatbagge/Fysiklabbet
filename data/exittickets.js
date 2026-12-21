@@ -8360,7 +8360,7 @@ window.EXITTICKETS = {
       'Bromskraften är proportionell mot farten, inte mot farten i kvadrat. Halva farten ger halva kraften, inte en fjärdedel.',
       'Bromskraften är inte konstant. Den inducerade strömmen blir svagare när farten minskar, och då blir också kraften mindre.',
       'Bromskraften minskar när farten minskar, eftersom den inducerade spänningen och strömmen blir mindre.',
-      'Bromskraften är proportionell mot farten, $F = \\dfrac{B^2 \\cdot l^2 \\cdot v}{R}$. Halva farten ger halva bromskraften, alltså $2{,}0\\ \\mathrm{kN}$.',
+      'Bromskraften är proportionell mot farten. Halva farten ger halva bromskraften, alltså $2{,}0\\ \\mathrm{kN}$.',
     ],
   },
   {

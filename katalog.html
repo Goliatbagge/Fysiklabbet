@@ -1239,9 +1239,11 @@
                 // kapitelsammanfattningarnas formelsektioner) lämnas i sitt
                 // naturliga flöde — tvåkolumnslayouten antar EN formel och EN
                 // "där"-lista och flyttar annars fel lista åt sidan.
-                // (Innehåll i härlednings-dropdownen <details> räknas inte.)
+                // (Innehåll i härlednings-dropdownen <details> räknas inte.
+                // Bara en dropdown INUTI rutan: ligger hela formelrutan i en
+                // fördjupnings-dropdown (fy2-3.13) räknas listan ändå.)
                 const uls = Array.from(box.querySelectorAll('ul'))
-                    .filter(u => !u.closest('details'));
+                    .filter(u => { const d = u.closest('details'); return !d || !box.contains(d); });
                 if (uls.length > 1) return;
                 // Kapitelsammanfattningarnas "Kapitlets formler" radar upp
                 // flera formler under var sin fetstilsrubrik, ofta med flera

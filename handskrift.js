@@ -33628,6 +33628,438 @@
              ekvval: 1 };
   }
 
+  /* ---------------- scen: magnetbromsen i ett fritt fall (fy2-3.13 Ex 1) --
+   * Ingen figur. Energiprincipen med värme, nollnivån där bromsningen
+   * slutar (samma rytm som layoutEddiebacken). */
+  function layoutFallbroms(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Bromsen gör rörelseenergi och']],
+      [['lägesenergi till värme. Värmen']],
+      [['måste med i energiprincipen.']]
+    ]));
+    T.str('Energiprincipen med värme', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('E_p_1+E_k_1=E_p_2+E_k_2+E_v', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nollnivån lägger jag där']],
+      [['bromsningen slutar, så']],
+      [['lägesenergin där är noll.']],
+      [['Sedan löser jag ut värmen.']]
+    ]));
+    var xa = T.fracH('m·v_1^2', '2', T.str('E_v=m·g·h+', padL, y), y);
+    xa = T.str('-', xa + 0.06 * F, y);
+    T.fracH('m·v_2^2', '2', xa, y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Alla tre termerna innehåller ', 0], ['m', 1], ['.', 0]],
+      [['Jag bryter ut det, så blir', 0]],
+      [['raden kortare.', 0]]
+    ]));
+    xa = bigParen(T, F, T.str('E_v=m·', padL, y) + 0.22 * F, y);
+    xa = T.fracH('v_1^2', '2', T.str('g·h+', xa, y), y);
+    xa = T.fracH('v_2^2', '2', T.str('-', xa + 0.06 * F, y), y);
+    bigParen(T, F, xa + 0.12 * F, y, true);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.4), bw, [
+      [['Höjden är sträckan gondolen']],
+      [['faller under bromsningen.']]
+    ]));
+    var klam = valueBracket(acts, [
+      'm=1 800 kg', 'g≈9,82 N/kg', 'h=25 m', 'v_1=30 m/s', 'v_2=6,0 m/s'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ]));
+    var xb = bigParen(T, F, T.str('E_v=1 800·', padL, y) + 0.22 * F, y);
+    xb = T.fracH('30^2', '2', T.str('9,82·25+', xb, y), y);
+    xb = T.fracH('6,0^2', '2', T.str('-', xb + 0.06 * F, y), y);
+    bigParen(T, F, xb + 0.12 * F, y, true);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    T.str('=1 800·(245,5+450-18)', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=1 800·677,5', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=1 219 500 J', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Först nu avrundar jag.']],
+      [['Mätvärdena har två']],
+      [['värdesiffror.']]
+    ]));
+    T.str('≈1,2 MJ', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Lika mycket energi som en']],
+      [['vattenkokare på 2 kW använder']],
+      [['på tio minuter. Rimligt för en']],
+      [['tung gondol i hög fart!']]
+    ]));
+    T.underline(T.str('Svar: 1,2 MJ', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: magneten i kopparröret (fy2-3.13 Ex 2) -------
+   * Ingen figur. a) konstant fart ger F = F_G. b) hela minskningen av
+   * lägesenergin blir värme. c) halva farten ger halva bromskraften,
+   * F_R = F_G − F och a ur F_R = m·a (omskriven med ⟺). */
+  function layoutMagnetrorfall(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    /* ---- a) bromskraften ---- */
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Farten är konstant. Då är den']],
+      [['resulterande kraften noll, och']],
+      [['bromskraften är lika stor som']],
+      [['tyngdkraften.']]
+    ]));
+    T.str('a) Krafterna tar ut varandra', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('F=F_G=m·g', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Gram görs om till kilogram.']]
+    ], y - adv);
+    var klam = valueBracket(acts, [
+      'm=15 g=0,015 kg',
+      'g≈9,82 N/kg'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.4 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.str('F=0,015·9,82=0,1473 N', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('≈0,15 N', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Bromskraften är lika stor som']],
+      [['magnetens tyngd. Ett par tiondels']],
+      [['newton är rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 0,15 N', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) värmen ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Farten är konstant, så']],
+      [['rörelseenergin ändras inte.']],
+      [['Hela minskningen av lägesenergin']],
+      [['blir värme i röret.']]
+    ]));
+    T.str('b) Lägesenergin blir värme', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('E_v=m·g·h', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Höjden är sträckan magneten']],
+      [['faller med konstant fart.']]
+    ], y - adv);
+    klam = valueBracket(acts, [
+      'm=0,015 kg',
+      'g≈9,82 N/kg',
+      'h=1,2 m'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.4 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.str('E_v=0,015·9,82·1,2=0,17676 J', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('≈0,18 J', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Lite värme, och den sprids i']],
+      [['hela röret. Röret blir inte']],
+      [['märkbart varmt. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 0,18 J', padL, y), y);
+    T.stepEnd();
+
+    /* ---- c) accelerationen vid halva farten ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['0,12 m/s är halva farten.']],
+      [['Bromskraften är proportionell']],
+      [['mot farten, så den är hälften']],
+      [['så stor som i a).']]
+    ]));
+    T.str('c) Halva farten ger halva bromskraften', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.6 * F;
+    var xh = T.fracH('0,1473', '2', T.str('F=', padL, y), y);
+    T.str('=0,07365 N', xh + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    tk([
+      [['Tyngdkraften är nedåt och']],
+      [['bromskraften uppåt.']]
+    ], y - adv);
+    T.str('F_R=F_G-F=0,1473-0,07365', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=0,07365 N', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.0 * F;
+    tk([
+      [['Newtons andra lag ger']],
+      [['accelerationen.']]
+    ], y - adv);
+    /* täljaren F_R har ett nedsänkt index som annars nuddar strecket:
+     * samma bråk som T.fracH, men täljaren lyft som för g, y, j, p */
+    (function (x0) {
+      var ybar = y - 0.34 * F, nw = T.adv('F_R'), dw = T.adv('m');
+      var w = Math.max(nw, dw) + 0.3 * F;
+      T.str('F_R', x0 + (w - nw) / 2, ybar - 0.36 * F);
+      T.pause(130);
+      T.line([x0, ybar], [x0 + w, ybar]);
+      T.pause(130);
+      T.str('m', x0 + (w - dw) / 2, ybar + 1.04 * F);
+    })(T.str('F_R=m·a⟺a=', padL, y));
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    var xq = T.fracH('0,07365', '0,015', T.str('a=', padL, y), y);
+    T.str('=4,91 m/s^2', xq + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.0 * F;
+    T.str('≈4,9 m/s^2', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Halva bromskraften tar ut halva']],
+      [['tyngdkraften. Då blir']],
+      [['accelerationen halva']],
+      [['tyngdaccelerationen. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 4,9 m/s^2', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
+  /* ---------------- scen: kopparramen faller in i ett fält (fy2-3.13 Ex 3)
+   * Uppgiftens figur ritas inte av (regel 3p). a) e = l·v·B, I = e/R
+   * och F = B·I·l, en formel i taget. b) baklänges: F = F_G ger I, Ohms
+   * lag ger e, och e = l·v·B ger farten. Alla omskrivningar med ⟺. */
+  function layoutKopparramfalt(cfg, F) {
+    var T = physTools(F), acts = T.acts, padL = T.padL;
+    var adv = 1.7 * F, bw = 292;
+    function tk(rader, yb, d) { T.tanke(T.bubble(140, T.bubbleTop(yb, d), bw, rader)); }
+
+    /* ---- a) kraften vid 5,0 cm/s ---- */
+    var y = 210;
+    T.tanke(T.bubble(40, 30, bw, [
+      [['Den nedre sidan rör sig i fältet.']],
+      [['Den fungerar som en ledare och']],
+      [['får en inducerad spänning.']]
+    ]));
+    T.str('a) Inducerad spänning i nedre sidan', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('e=l·v·B', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Centimeter görs om till meter.']]
+    ], y - adv);
+    var klam = valueBracket(acts, [
+      'l=10 cm=0,10 m',
+      'v=5,0 cm/s=0,050 m/s',
+      'B=0,50 T'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.4 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    T.str('e=0,10·0,050·0,50=0,0025 V', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Spänningen driver en ström runt']],
+      [['ramen. Ohms lag ger strömmen.']],
+      [['2,0 mΩ är 0,0020 Ω.']]
+    ], y - adv);
+    T.fracH('e', 'R', T.str('e=R·I⟺I=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    var xi = T.fracH('0,0025', '0,0020', T.str('I=', padL, y), y);
+    T.str('=1,25 A', xi + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    tk([
+      [['Strömmen går genom den nedre']],
+      [['sidan, som är i fältet. Den får']],
+      [['en magnetisk kraft.']]
+    ], y - adv);
+    T.str('F=B·I·l=0,50·1,25·0,10', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=0,0625 N≈63 mN', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Krafterna på de lodräta sidorna']],
+      [['tar ut varandra. Enligt Lenz lag']],
+      [['motverkar kraften rörelsen,']],
+      [['så den är riktad uppåt.']]
+    ]));
+    T.underline(T.str('Svar: 63 mN uppåt', padL, y), y);
+    T.stepEnd();
+
+    /* ---- b) största farten ---- */
+    y += adv + 1.8 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Farten ökar så länge tyngdkraften']],
+      [['är större. Den största farten']],
+      [['nås när krafterna är lika stora.']]
+    ]));
+    T.str('b) Krafterna lika stora', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('F=F_G', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Jag sätter in formlerna för']],
+      [['krafterna och löser ut strömmen.']]
+    ], y - adv);
+    T.fracH('m·g', 'B·l', T.str('B·I·l=m·g⟺I=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    tk([
+      [['Gram görs om till kilogram.']]
+    ], y - adv);
+    klam = valueBracket(acts, [
+      'm=12 g=0,012 kg',
+      'g≈9,82 N/kg',
+      'B=0,50 T',
+      'l=0,10 m'
+    ], padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.4 * F;
+    tk([
+      [['Nu sätter jag in värdena ur']],
+      [['klammern i formeln.']]
+    ], y - adv);
+    var xm = T.fracH('0,012·9,82', '0,50·0,10', T.str('I=', padL, y), y);
+    T.str('=2,3568 A', xm + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.6 * F;
+    tk([
+      [['Ohms lag ger spänningen som']],
+      [['behövs för den strömmen.']]
+    ], y - adv);
+    T.str('e=R·I=0,0020·2,3568', padL, y);
+    T.stepEnd();
+
+    y += adv + 0.9 * F;
+    T.str('=0,0047136 V', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    tk([
+      [['Farten fås ur den inducerade']],
+      [['spänningen.']]
+    ], y - adv);
+    T.fracH('e', 'l·B', T.str('e=l·v·B⟺v=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    var xv = T.fracH('0,0047136', '0,10·0,50', T.str('v=', padL, y), y);
+    T.str('=0,094272 m/s', xv + 0.10 * F, y);
+    T.stepEnd();
+
+    y += adv + 1.0 * F;
+    T.str('≈9,4 cm/s', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.4 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Ramen faller långsamt genom']],
+      [['fältgränsen, ungefär som magneten']],
+      [['i kopparröret. Rimligt!']]
+    ]));
+    T.underline(T.str('Svar: 9,4 cm/s', padL, y), y);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: y + 40, padL: padL };
+  }
+
   /* ---------------- scen: kraftens riktning (fy2-3.5 Ex 1) -------------
    * Ren riktningsuppgift utan räkning: högerhandsregeln i två fall.
    * Kraften ritas in i figuren med blåpennan när den bestämts. */
@@ -71356,6 +71788,9 @@
                    elektronbana: layoutElektronbana,
                    hastighetsvaljare: layoutHastighetsvaljare,
                    neonisotoper: layoutNeonisotoper,
+                   fallbroms: layoutFallbroms,
+                   magnetrorfall: layoutMagnetrorfall,
+                   kopparramfalt: layoutKopparramfalt,
                    hogerhand: layoutHogerhand,
                    flodestathet: layoutFlodestathet,
                    ledaresnett: layoutLedareSnett,

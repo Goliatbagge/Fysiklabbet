@@ -8296,7 +8296,7 @@ window.EXITTICKETS = {
       'Spåren gör tvärtom att strömmarna hindras från att cirkulera fritt, vilket minskar (inte ökar) den bromsande effekten.',
       'Magnetfältet är visserligen oförändrat, men pendelns förmåga att bilda fria virvelströmmar ändras av spåren, vilket ger en tydligt märkbar skillnad.',
       'Spåren bryter upp de slutna banor virvelströmmarna annars skulle cirkulera i, så den bromsande kraften blir mindre.',
-      'Lenz lag gör att den inducerade strömmen alltid motverkar rörelsen, aldrig förstärker den — pendeln kan alltså inte accelerera av detta.',
+      'Lenz lag gör att den inducerade strömmen alltid motverkar rörelsen, aldrig förstärker den. Pendeln kan alltså inte accelerera av detta.',
     ],
   },
   {
@@ -8325,8 +8325,8 @@ window.EXITTICKETS = {
     ],
     correct: 3,
     why: [
-      'Värmeledningsförmåga hos metallen är inte skälet — det handlar om att fältet ska kunna inducera strömmar i materialet.',
-      'Det är tvärtom hällens funktion att kastrullens botten själv blir varm genom virvelströmmarna — inte hällen.',
+      'Värmeledningsförmåga hos metallen är inte skälet. Det handlar om att fältet ska kunna inducera strömmar i materialet.',
+      'Det är tvärtom hällens funktion att kastrullens botten själv blir varm genom virvelströmmarna, inte hällen.',
       'Frekvensen (omkring 50 kHz) är inte tillräckligt hög för att smälta metall; problemet med en icke-magnetisk kastrull är i stället att den värms upp för lite.',
       'Virvelströmmar induceras i alla metaller, men i ett magnetiskt material samlas det växlande fältet och strömmarna koncentreras till ett tunt skikt i botten, så att de ger mycket värme. Hysteresen bidrar också. I en kastrull av till exempel aluminium blir uppvärmningen för svag.',
     ],
@@ -8345,6 +8345,38 @@ window.EXITTICKETS = {
       'De inducerade virvelströmmarna skapar ett magnetfält som enligt Lenz lag motverkar plattans rörelse genom fältet, vilket bromsar den.',
       'Bromsningen är en direkt mekanisk effekt på rörelsen (en kraft), inte enbart en uppvärmning.',
       'Effekten är en bromskraft i rörelseriktningen, inte ett vridmoment som ger rotation.',
+    ],
+  },
+  {
+    question: 'En vagn bromsas av en magnetbroms. När farten är $20\\ \\mathrm{m/s}$ är bromskraften $4{,}0\\ \\mathrm{kN}$. Hur stor är bromskraften när farten har minskat till $10\\ \\mathrm{m/s}$?',
+    choices: [
+      '$1{,}0\\ \\mathrm{kN}$',
+      '$4{,}0\\ \\mathrm{kN}$',
+      '$8{,}0\\ \\mathrm{kN}$',
+      '$2{,}0\\ \\mathrm{kN}$',
+    ],
+    correct: 3,
+    why: [
+      'Bromskraften är proportionell mot farten, inte mot farten i kvadrat. Halva farten ger halva kraften, inte en fjärdedel.',
+      'Bromskraften är inte konstant. Den inducerade strömmen blir svagare när farten minskar, och då blir också kraften mindre.',
+      'Bromskraften minskar när farten minskar, eftersom den inducerade spänningen och strömmen blir mindre.',
+      'Bromskraften är proportionell mot farten, $F = \\dfrac{B^2 \\cdot l^2 \\cdot v}{R}$. Halva farten ger halva bromskraften, alltså $2{,}0\\ \\mathrm{kN}$.',
+    ],
+  },
+  {
+    question: 'En magnet faller med konstant fart genom ett lodrätt kopparrör. Vilket påstående stämmer?',
+    choices: [
+      'Bromskraften är större än tyngdkraften, annars skulle magneten fortsätta att öka farten',
+      'Ingen energi omvandlas, eftersom farten är konstant',
+      'Bromskraften är lika stor som tyngdkraften, och minskningen av lägesenergin blir värme i röret',
+      'Magneten bromsas eftersom koppar är ett magnetiskt material som drar i magneten',
+    ],
+    correct: 2,
+    why: [
+      'Vid konstant fart är den resulterande kraften noll. En större bromskraft skulle minska farten.',
+      'Rörelseenergin är konstant, men lägesenergin minskar hela tiden. Den energin blir värme i röret.',
+      'Konstant fart betyder att den resulterande kraften är noll, så bromskraften är lika stor som tyngdkraften. Rörelseenergin ändras inte, så hela minskningen av lägesenergin blir värme genom virvelströmmarna.',
+      'Koppar är inte magnetiskt. Bromskraften kommer från virvelströmmar som induceras i röret när magnetfältet där ändras.',
     ],
   },
 ],

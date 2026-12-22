@@ -130860,7 +130860,7 @@ Kontroll med a): $d = 8$, $\\alpha = 30°$ och $\\beta = 45°$ ger $y = \\dfrac{
                 `En vektor har både storlek och riktning; en skalär har bara storlek`,
             ],
             correct: 3,
-            solution: `Vektorer (till exempel hastighet, kraft, acceleration) anges med storlek OCH riktning; skalärer (till exempel vikt, tid, temperatur) med enbart storlek.
+            solution: `Vektorer (till exempel hastighet, kraft, acceleration) anges med storlek OCH riktning; skalärer (till exempel massa, tid, temperatur) med enbart storlek.
 
 **Svar:** En vektor har både storlek och riktning.`,
         },
@@ -130870,12 +130870,12 @@ Kontroll med a): $d = 8$, $\\alpha = 30°$ och $\\beta = 45°$ ger $y = \\dfrac{
             question: `Vilken av följande storheter är en VEKTOR?`,
             choices: [
                 `Temperatur`,
-                `Vikt`,
+                `Massa`,
                 `Kraft`,
                 `Tid`,
             ],
             correct: 2,
-            solution: `Kraft har både storlek och riktning, alltså en vektor. Temperatur, tid och vikt är skalärer (enbart storlek).
+            solution: `Kraft har både storlek och riktning, alltså en vektor. Temperatur, tid och massa är skalärer (enbart storlek).
 
 **Svar:** Kraft`,
         },
@@ -131041,7 +131041,7 @@ Den negativa lösningen bortser vi från, eftersom en längd inte kan vara negat
         // ── Nivå 2 (Mellan), nya ─────────
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Figuren visar fem vektorer i ett rutnät.
 
 <svg viewBox="-8 -14 568 214" width="664" height="250" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem vektorer i ett rutnät. Vektorn a går 4 rutor åt höger och 3 uppåt. Vektorn b går 5 åt höger. Vektorn c går 3 åt vänster och 4 nedåt. Vektorn d går 8 åt vänster och 6 nedåt. Vektorn e går 2 åt höger och 4 nedåt."><line x1="0" y1="0" x2="0" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="288" y1="0" x2="288" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="312" y1="0" x2="312" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="336" y1="0" x2="336" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="360" y1="0" x2="360" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="384" y1="0" x2="384" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="408" y1="0" x2="408" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="432" y1="0" x2="432" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="456" y1="0" x2="456" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="480" y1="0" x2="480" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="504" y1="0" x2="504" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="528" y1="0" x2="528" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="552" y1="0" x2="552" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="552" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="552" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="552" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="552" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="552" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="552" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="552" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="168" x2="552" y2="168" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="192" x2="552" y2="192" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24.0" y1="120.0" x2="112.0" y2="54.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(120.0,48.0) rotate(-36.9)" fill="#c8324a"/><text x="80" y="99" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">a</tspan></text><line x1="74.8" y1="87" x2="84.3" y2="87" stroke="#c8324a" stroke-width="1"/><polygon points="87.8,87 83.8,85 83.8,89" fill="#c8324a"/><line x1="144.0" y1="24.0" x2="187.5" y2="111.1" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(192.0,120.0) rotate(63.4)" fill="#c8324a"/><text x="180" y="71" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">e</tspan></text><line x1="174.8" y1="59" x2="184.3" y2="59" stroke="#c8324a" stroke-width="1"/><polygon points="187.8,59 183.8,57 183.8,61" fill="#c8324a"/><line x1="144.0" y1="168.0" x2="254.0" y2="168.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(264.0,168.0) rotate(0.0)" fill="#c8324a"/><text x="204" y="160" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">b</tspan></text><line x1="198.8" y1="145" x2="208.3" y2="145" stroke="#c8324a" stroke-width="1"/><polygon points="211.8,145 207.8,143 207.8,147" fill="#c8324a"/><line x1="336.0" y1="24.0" x2="270.0" y2="112.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(264.0,120.0) rotate(126.9)" fill="#c8324a"/><text x="310" y="85" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">c</tspan></text><line x1="304.8" y1="73" x2="314.3" y2="73" stroke="#c8324a" stroke-width="1"/><polygon points="317.8,73 313.8,71 313.8,75" fill="#c8324a"/><line x1="528.0" y1="24.0" x2="344.0" y2="162.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(336.0,168.0) rotate(143.1)" fill="#c8324a"/><text x="440" y="111" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">d</tspan></text><line x1="434.8" y1="96" x2="444.3" y2="96" stroke="#c8324a" stroke-width="1"/><polygon points="447.8,96 443.8,94 443.8,98" fill="#c8324a"/></svg>
@@ -131057,7 +131057,7 @@ $\\vec{c}$ går 3 åt vänster och 4 nedåt: $|\\vec{c}| = \\sqrt{3^2 + 4^2} = \
 
 $\\vec{d}$ går 8 åt vänster och 6 nedåt: $|\\vec{d}| = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$
 
-$\\vec{e}$ går 2 åt höger och 4 nedåt: $|\\vec{e}| = \\sqrt{2^2 + 4^2} = \\sqrt{20} \\approx 4{,}47$
+$\\vec{e}$ går 2 åt höger och 4 nedåt: $|\\vec{e}| = \\sqrt{2^2 + 4^2} = \\sqrt{20}$, som är mindre än 5 eftersom $20 < 25$
 
 **Svar:** $\\vec{b}$ och $\\vec{c}$
 

@@ -21163,34 +21163,35 @@
   }
 
   /* ---------------- scen: jämför vektorer (ma1c-6.5 ex 1) -------------
-   * Fyra vektorer. Två frågor att pröva på varje par: har de samma
-   * LÄNGD, och har de samma RIKTNING? */
+   * Fem vektorer, EXAKT samma som i uppgiftens figur (REGEL SAMMA GRAF
+   * SOM I UPPGIFTEN), en figurruta = en papperruta. I rutor (x åt höger,
+   * y nedåt) går v1 (1,4)→(5,3), v2 (5,1)→(1,2), v3 (2,6)→(10,4),
+   * v4 (7,2)→(11,1) och v5 (11,6)→(12,3). Två frågor att pröva på varje
+   * par: har de samma LÄNGD, och har de samma RIKTNING? */
   function layoutVektorjamfor(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xe;
     var tanke = mkTanke(T);
 
-    /* alla fyra är parallella (samma lutning); v2 är motriktad, v3 kortare */
-    var d = [78, -52];
-    var start = [[padL + 40, 250], [padL + 230, 200], [padL + 330, 250],
-                 [padL + 470, 250]];
-    var vek = [[start[0], [start[0][0] + d[0], start[0][1] + d[1]]],
-               [start[1], [start[1][0] - d[0], start[1][1] - d[1]]],
-               [start[2], [start[2][0] + d[0] * 0.55, start[2][1] + d[1] * 0.55]],
-               [start[3], [start[3][0] + d[0], start[3][1] + d[1]]]];
+    function P(rx, ry) { return [RUTA * (2 + rx), RUTA * (5 + ry)]; }
+    var vek = [[P(1, 4), P(5, 3)], [P(5, 1), P(1, 2)], [P(2, 6), P(10, 4)],
+               [P(7, 2), P(11, 1)], [P(11, 6), P(12, 3)]];
+    /* etiketternas baslinjer: v2 och v4 ovanför sin vektor, v1 och v3
+     * under, v5 till höger. vecPil ritar pilen 0,68·F ovanför baslinjen,
+     * så en etikett under en vektor måste ligga en bit ned. */
+    var lbl = [[P(3, 3.5)[0] - 8, P(3, 3.5)[1] + 1.25 * F],
+               [P(3, 1.5)[0] - 8, P(3, 1.5)[1] - 0.35 * F],
+               [P(6, 5)[0] - 8, P(6, 5)[1] + 1.25 * F],
+               [P(9, 1.5)[0] - 8, P(9, 1.5)[1] - 0.35 * F],
+               [P(11.67, 4)[0] + 10, P(11.67, 4)[1] + 0.3 * F]];
     var i;
-    /* ⚠️ etiketterna på EN gemensam rad under vektorerna: vecPil ritar
-     * pilen 1,05·F ovanför baslinjen, så en etikett strax under en
-     * vektor får sin pil rakt ovanpå vektorn. */
-    var yLbl = 320;
     /* vektorerna är givna i uppgiften: de står färdiga från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
-      for (i = 0; i < 4; i++) {
+      for (i = 0; i < 5; i++) {
         figurPil(T, vek[i][0], vek[i][1]);
-        var mx = (vek[i][0][0] + vek[i][1][0]) / 2;
-        var xv = T.str('v', mx - 14, yLbl, null, 0.62);
-        T.str('_' + (i + 1), xv - 4, yLbl, null, 0.62);
-        vecPil(T, F, mx - 14, xv - 2, yLbl, null, 0.68);
+        var xv = T.str('v', lbl[i][0], lbl[i][1], null, 0.62);
+        T.str('_' + (i + 1), xv - 4, lbl[i][1], null, 0.62);
+        vecPil(T, F, lbl[i][0], xv - 2, lbl[i][1], null, 0.68);
         T.pause(180);
       }
     });
@@ -21210,19 +21211,20 @@
     tanke(y, [
       [['Motsatta vektorer är lika']],
       [['långa men pekar åt rakt']],
-      [['motsatt håll.']]
+      [['motsatt håll. v_4 är samma']],
+      [['vektor som v_1.']]
     ], 0.5);
     y += 4.5 * F;
     T.str('b) Lika långa, motsatt riktning', padL, y - 1.6 * F, null, 0.62);
-    xe = T.str('Svar: v_1 och v_2', padL, y);
+    xe = T.str('Svar: v_2 och v_1 samt v_2 och v_4', padL, y);
     T.underline(xe, y);
     T.stepEnd();
 
     tanke(y, [
       [['Parallella kräver bara samma']],
       [['LUTNING. Längd och riktning']],
-      [['får skilja sig, så här duger']],
-      [['alla fyra.']]
+      [['får skilja sig. Alla utom v_5']],
+      [['har samma lutning.']]
     ], 0.5);
     y += 4.5 * F;
     T.str('c) Samma lutning', padL, y - 1.6 * F, null, 0.62);
@@ -21240,16 +21242,16 @@
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     var tanke = mkTanke(T);
 
-    var A = mkAxes(T, F, { ox: padL + 90, oy: 290, u: 26,
+    /* uppgiftens figur är ett rutnät UTAN axlar (REGEL SAMMA GRAF SOM I
+     * UPPGIFTEN), så bara papperets rutor används: en ruta = 1 l.e. mkAxes
+     * ger koordinaterna på rutlinjerna, men axlarna ritas inte. */
+    var A = mkAxes(T, F, { ox: padL + 90, oy: 290, u: 27,
                            xmin: -1, xmax: 9, ymin: -1, ymax: 5 });
     /* vektorn i rutnätet är given i uppgiften: den står färdig från början
      * (REGEL UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
     forritad(T, function () {
-      A.axes();
-      A.ticks(heltal(-1, 9), heltal(-1, 5), [2, 4, 6, 8], [2, 4]);
-      T.pause(150);
       figurPil(T, [A.X(0), A.Y(0)], [A.X(8), A.Y(4)]);
-      T.str('A', A.X(0) - 32, A.Y(0) - 10, null, 0.62);
+      T.str('A', A.X(0) - 24, A.Y(0) + 14, null, 0.62);
       T.str('B', A.X(8) + 8, A.Y(4) - 8, null, 0.62);
     });
 
@@ -21286,14 +21288,20 @@
       [['negativa roten faller bort.']]
     ]);
     y += 3.2 * F;
-    var x1 = T.str('|AB|=', padL, y);
+    var x1 = T.str('|AB|=±', padL, y);
+    vecPil(T, F, padL + T.adv('|'), padL + T.adv('|AB'), y);
+    T.rot('80', x1, y);
+    T.stepEnd();
+
+    y += 3.0 * F;
+    x1 = T.str('|AB|=', padL, y);
     vecPil(T, F, padL + T.adv('|'), padL + T.adv('|AB'), y);
     T.rot('80', x1, y);
     T.stepEnd();
 
     tanke(y, [
-      [['80 är inte en jämn kvadrat,']],
-      [['så roten lämnas som den är.']],
+      [['80 är inget kvadrattal, så']],
+      [['roten lämnas som den är.']],
       [['Det är det exakta svaret.']]
     ]);
     y += 3.0 * F;

@@ -13944,10 +13944,10 @@ window.EXITTICKETS = {
     ],
     correct: 2,
     why: [
-      'Kraft har riktning — en vektor.',
-      'Hastighet har riktning — en vektor.',
-      'Temperatur har bara storlek — ingen riktning. En skalär.',
-      'Acceleration har riktning — en vektor.',
+      'Kraft har riktning. Den är en vektor.',
+      'Hastighet har riktning. Den är en vektor.',
+      'Temperatur har bara storlek, ingen riktning. Den är en skalär.',
+      'Acceleration har riktning. Den är en vektor.',
     ],
   },
   {
@@ -13969,14 +13969,14 @@ window.EXITTICKETS = {
   {
     question: 'Vad händer med en vektor när den parallellförflyttas?',
     choices: [
-      'Ingenting — det är fortfarande samma vektor',
+      'Ingenting, det är fortfarande samma vektor',
       'Den byter riktning',
       'Den blir en skalär',
       'Den blir längre',
     ],
     correct: 0,
     why: [
-      'Startpunkten ingår inte i vektorn — bara storlek och riktning. Flyttas den utan att dessa ändras är den identisk.',
+      'Startpunkten ingår inte i vektorn, bara storlek och riktning gör det. Flyttas den utan att dessa ändras är den identisk.',
       'Riktningen bevaras vid parallellförflyttning.',
       'Vektorer förblir vektorer.',
       'Längden bevaras också.',
@@ -13985,10 +13985,10 @@ window.EXITTICKETS = {
   {
     question: 'Hur skrivs och utläses längden av vektorn $\\vec{u}$?',
     choices: [
-      '$u°$ — "u grader"',
-      '$\\vec{u}^2$ — "u i kvadrat"',
-      '$|\\vec{u}|$ — "absolutbeloppet av u"',
-      '$-\\vec{u}$ — "motsatta u"',
+      '$u°$, utläses "u grader"',
+      '$\\vec{u}^2$, utläses "u i kvadrat"',
+      '$|\\vec{u}|$, utläses "absolutbeloppet av u"',
+      '$-\\vec{u}$, utläses "motsatta u"',
     ],
     correct: 2,
     why: [
@@ -13999,7 +13999,7 @@ window.EXITTICKETS = {
     ],
   },
   {
-    question: 'Vektorn $\\overrightarrow{AB}$ har kateterna 8 och 4 i rutnätet. Vad är $|\\overrightarrow{AB}|$?',
+    question: 'Vektorn $\\overrightarrow{AB}$ går 8 rutor åt höger och 4 rutor uppåt i ett rutnät där en ruta motsvarar 1 l.e. Vad är $|\\overrightarrow{AB}|$?',
     choices: [
       '$\\sqrt{80}$ l.e.',
       '$\\sqrt{12}$ l.e.',
@@ -14009,8 +14009,8 @@ window.EXITTICKETS = {
     correct: 0,
     why: [
       '$|\\overrightarrow{AB}|^2 = 8^2 + 4^2 = 80$, så längden är $\\sqrt{80}$ l.e.',
-      '$\\sqrt{8 + 4}$ blandar ihop — kvadrera FÖRST, addera sedan.',
-      '$8 + 4 = 12$ — men kateter adderas inte; Pythagoras sats gäller.',
+      '$\\sqrt{8 + 4}$ blandar ihop stegen. Kvadrera FÖRST, addera sedan.',
+      '$8 + 4 = 12$, men stegen kan inte adderas så. Längden ges av Pythagoras sats.',
       '80 är längdens KVADRAT.',
     ],
   },

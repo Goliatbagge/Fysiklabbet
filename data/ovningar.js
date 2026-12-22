@@ -131756,7 +131756,7 @@ $$ |\\vec{c}| = \\sqrt{25} = 5 $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En drönare flyger först $120\\ \\mathrm{m}$ rakt österut, sedan $90\\ \\mathrm{m}$ rakt norrut och sist $40\\ \\mathrm{m}$ rakt västerut. Hur långt från startpunkten är drönaren då, fågelvägen? Svara i meter.`,
-            answer: { value: 120, unit: 'm', tol: 1 },
+            answer: { value: 120, unit: 'm', tol: 0.01 },
             solution: `Förflyttningarna är vektorer, och drönarens läge fås av resultanten när de tre läggs i en kedja (polygonmetoden). Ordningen spelar ingen roll, så de två vågräta förflyttningarna kan läggas efter varandra.
 
 Österut och västerut har motsatta riktningar:
@@ -131834,10 +131834,10 @@ Rimligt: alla sidor i triangeln har blivit tre gånger så långa, och $3 \\cdot
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett flygplan håller kursen rakt norrut med farten $240\\ \\mathrm{km/h}$ i förhållande till luften. Det blåser en vind rakt österut med farten $70\\ \\mathrm{km/h}$. Planets hastighet i förhållande till marken är summan av de två hastighetsvektorerna.<br>a) Bestäm planets fart i förhållande till marken.<br>b) Hur många grader avviker planets färdriktning över marken från rakt norrut?`,
-            answer: { value: 250, unit: 'km/h', tol: 0.5 },
+            answer: { value: 250, unit: 'km/h', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 250, unit: 'km/h', etikett: 'fart' },
-                { del: 'b', value: 16, unit: '°', tol: 0.5, etikett: 'vinkel' },
+                { del: 'b', value: 16, unit: '°', tol: 0.02, etikett: 'vinkel' },
             ],
             solution: `Rita planets hastighet (norrut) och vindens hastighet (österut) i en kedja med polygonmetoden. Vektorerna är vinkelräta, så de bildar kateterna i en rätvinklig triangel där resultanten, hastigheten i förhållande till marken, är hypotenusan.
 
@@ -131867,11 +131867,11 @@ Rimligt: vinden är mycket svagare än planets egen fart, så avdriften blir lit
 <svg viewBox="0 0 340 200" width="461" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En flod sedd uppifrån, 60 meter bred, där vattnet strömmar åt höger med 0,8 meter per sekund. En simmerska startar vid den nedre stranden och simmar rakt mot den andra stranden med 1,2 meter per sekund i förhållande till vattnet."><rect x="0" y="0" width="340" height="30" fill="#e6d9b8"/><rect x="0" y="170" width="340" height="30" fill="#e6d9b8"/><rect x="0" y="30" width="340" height="140" fill="#dce9f4"/><line x1="0" y1="30" x2="340" y2="30" stroke="#1f2530" stroke-width="1.4"/><line x1="0" y1="170" x2="340" y2="170" stroke="#1f2530" stroke-width="1.4"/><line x1="175.0" y1="62.0" x2="211.0" y2="62.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(221.0,62.0) rotate(0.0)" fill="#3b6e9c"/><line x1="250.0" y1="115.0" x2="286.0" y2="115.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(296.0,115.0) rotate(0.0)" fill="#3b6e9c"/><line x1="190.0" y1="148.0" x2="226.0" y2="148.0" stroke="#3b6e9c" stroke-width="1.8" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(236.0,148.0) rotate(0.0)" fill="#3b6e9c"/><text x="292" y="66" font-size="14" text-anchor="middle" fill="#3b6e9c">0,8 m/s</text><circle cx="140" cy="170" r="4" fill="#c8324a"/><line x1="140.0" y1="166.0" x2="140.0" y2="88.0" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(140.0,78.0) rotate(-90.0)" fill="#c8324a"/><text x="148" y="110" font-size="14" fill="#c8324a">1,2 m/s</text><text x="140" y="190" font-size="13" text-anchor="middle" fill="#1f2530">start</text><line x1="30" y1="40" x2="30" y2="160" stroke="#1f2530" stroke-width="1.2"/><polygon points="30,31 26,40 34,40" fill="#1f2530"/><polygon points="30,169 26,160 34,160" fill="#1f2530"/><text x="38" y="105" font-size="14" fill="#1f2530">60 m</text></svg>
 
 a) Hon simmar hela tiden rakt mot den andra stranden, som i figuren. Hur långt nedströms från punkten rakt mitt emot startpunkten kommer hon i land?<br>b) Hon vill i stället komma i land rakt mitt emot startpunkten. Hur många grader mot strömmen ska hon då vinkla sin simriktning, räknat från riktningen rakt över floden?<br>c) Hur många sekunder längre tar överfarten i b) än i a)?`,
-            answer: { value: 40, unit: 'm', tol: 0.5 },
+            answer: { value: 40, unit: 'm', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 40, unit: 'm', etikett: 'nedströms' },
-                { del: 'b', value: 42, unit: '°', tol: 0.5, etikett: 'vinkel' },
-                { del: 'c', value: 17, unit: 's', tol: 0.6, etikett: 'längre tid' },
+                { del: 'b', value: 42, unit: '°', tol: 0.02, etikett: 'vinkel' },
+                { del: 'c', value: 17, unit: 's', tol: 0.02, etikett: 'längre tid' },
             ],
             solution: `**a)** Hastigheten rakt över floden, $1{,}2\\ \\mathrm{m/s}$, är den enda som för henne mot andra stranden. Strömmen är vinkelrät mot den och påverkar inte hur fort hon kommer över, bara hur långt hon förs med. Tiden för överfarten blir
 
@@ -132195,7 +132195,7 @@ Sedan används polygonmetoden som vanligt.
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Vilket är FÖRSTA steget när $\\vec{w} = \\vec{u} - \\vec{v}$ ska ritas?`,
+            question: `Vilket är det **första** steget när $\\vec{w} = \\vec{u} - \\vec{v}$ ska ritas?`,
             choices: [
                 `Rita den motsatta vektorn $-\\vec{v}$`,
                 `Rita resultanten direkt`,
@@ -132203,7 +132203,7 @@ Sedan används polygonmetoden som vanligt.
                 `Vrida $\\vec{u}$ 180°`,
             ],
             correct: 0,
-            solution: `Skriv om till addition och rita $-\\vec{v}$ (lika lång, motriktad). Sedan parallellförflyttas den till spetsen av $\\vec{u}$, och resultanten dras från start till slut.
+            solution: `Subtraktionen skrivs om som additionen $\\vec{u} + (-\\vec{v})$, så först ritas $-\\vec{v}$, som är lika lång som $\\vec{v}$ men motriktad. Sedan parallellförflyttas den till spetsen av $\\vec{u}$, och resultanten dras från start till slut.
 
 **Svar:** Rita den motsatta vektorn $-\\vec{v}$.`,
         },
@@ -132219,11 +132219,11 @@ Sedan används polygonmetoden som vanligt.
                 `10 rutor åt höger`,
             ],
             correct: 2,
-            solution: `$-\\vec{v}$ pekar 3 rutor åt vänster. Kedja: 7 åt höger följt av 3 åt vänster ger netto
+            solution: `$-\\vec{v}$ pekar 3 rutor åt vänster. Med polygonmetoden går vi först 7 rutor åt höger och sedan 3 rutor tillbaka åt vänster:
 
 $$ 7 - 3 = 4\\ \\text{rutor åt höger} $$
 
-(10 åt höger vore ADDITIONEN $\\vec{u} + \\vec{v}$.)
+Alternativet 10 rutor åt höger är summan $\\vec{u} + \\vec{v}$, inte differensen.
 
 **Svar:** 4 rutor åt höger.`,
         },
@@ -132232,11 +132232,13 @@ $$ 7 - 3 = 4\\ \\text{rutor åt höger} $$
             hjalpmedel: 'utan',
             question: `$\\vec{u}$ pekar 4 rutor åt höger och $\\vec{v}$ pekar 3 rutor uppåt. Hur lång blir $\\vec{w} = \\vec{u} - \\vec{v}$?`,
             answer: { value: 5, unit: 'rutor' },
-            solution: `$-\\vec{v}$ pekar 3 rutor NEDÅT. Kedjan blir 4 åt höger + 3 nedåt, alltså en rätvinklig triangel:
+            solution: `$-\\vec{v}$ pekar 3 rutor nedåt. Med polygonmetoden går vi 4 rutor åt höger och sedan 3 rutor nedåt. De två vektorerna är vinkelräta, så de är kateter i en rätvinklig triangel där $\\vec{w}$ är hypotenusan. Pythagoras sats ger
 
-$$ |\\vec{w}|^2 = 4^2 + 3^2 = 25 \\qquad |\\vec{w}| = 5\\ \\text{rutor} $$
+$$ |\\vec{w}|^2 = 4^2 + 3^2 = 16 + 9 = 25 $$
 
-(Notera att $|\\vec{u} - \\vec{v}| = |\\vec{u} + \\vec{v}| = 5$ här: vinkelräta vektorer ger samma längd åt båda hållen, men riktningarna skiljer.)
+$$ |\\vec{w}| = \\sqrt{25} = 5\\ \\text{rutor} $$
+
+Här är också $|\\vec{u} + \\vec{v}| = 5$ rutor. När vektorerna är vinkelräta är summan och differensen lika långa, men de pekar åt olika håll.
 
 **Svar:** 5 rutor`,
         },
@@ -132244,7 +132246,7 @@ $$ |\\vec{w}|^2 = 4^2 + 3^2 = 25 \\qquad |\\vec{w}| = 5\\ \\text{rutor} $$
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Två vektorer är lika långa: $|\\vec{u}| = |\\vec{v}| = 6$. Vad gäller för $\\vec{w} = \\vec{u} - \\vec{v}$ om $\\vec{u}$ och $\\vec{v}$ har SAMMA riktning?`,
+            question: `Två vektorer är lika långa: $|\\vec{u}| = |\\vec{v}| = 6$. Vad gäller för $\\vec{w} = \\vec{u} - \\vec{v}$ om $\\vec{u}$ och $\\vec{v}$ har **samma** riktning?`,
             choices: [
                 `$|\\vec{w}| = 12$`,
                 `$|\\vec{w}| = 6$`,
@@ -132252,17 +132254,17 @@ $$ |\\vec{w}|^2 = 4^2 + 3^2 = 25 \\qquad |\\vec{w}| = 5\\ \\text{rutor} $$
                 `Subtraktionen är inte definierad`,
             ],
             correct: 2,
-            solution: `**Insikten:** subtraktion av två identiska vektorer tar ut allt, precis som $a - a = 0$ för tal.
+            solution: `**Insikten:** en vektor minus sig själv blir nollvektorn, precis som $a - a = 0$ för tal.
 
-$\\vec{u}$ och $\\vec{v}$ har samma längd OCH samma riktning, det vill säga $\\vec{u} = \\vec{v}$. Kedjan blir: gå 6 steg åt ett håll ($\\vec{u}$), sedan 6 steg rakt tillbaka ($-\\vec{v}$). Start- och slutpunkt sammanfaller:
+$\\vec{u}$ och $\\vec{v}$ har samma längd och samma riktning, det vill säga $\\vec{u} = \\vec{v}$. Med polygonmetoden går vi först 6 steg åt ett håll ($\\vec{u}$) och sedan 6 steg rakt tillbaka ($-\\vec{v}$). Vi slutar alltså där vi började:
 
 $$ \\vec{w} = \\vec{u} - \\vec{u} = \\vec{0} \\qquad |\\vec{w}| = 0 $$
 
-($|\\vec{w}| = 12$ hade krävt MOTSATTA riktningar: då pekar $-\\vec{v}$ åt samma håll som $\\vec{u}$ och längderna adderas.)
+Längden 12 fås i stället när $\\vec{u}$ och $\\vec{v}$ har **motsatta** riktningar. Då pekar $-\\vec{v}$ åt samma håll som $\\vec{u}$, och längderna adderas.
 
-**Svar:** Nollvektorn, längd 0.
+**Svar:** $\\vec{w}$ blir nollvektorn, som har längden 0.
 
-**Generell slutsats:** $|\\vec{u} - \\vec{v}|$ mäter SKILLNADEN mellan vektorerna: 0 när de är lika, störst ($|u|+|v|$) när de är motsatta. Jämför gärna med kraftjämvikt i fysiken.`,
+**Generell slutsats:** längden av $\\vec{u} - \\vec{v}$ beror på hur vektorerna är riktade. Den är som minst när de har samma riktning och som störst, $|\\vec{u}| + |\\vec{v}|$, när de har motsatt riktning.`,
         },
         // ── Nivå 1 (Grund), nya ─────────
         {
@@ -132406,7 +132408,7 @@ $$ |\\overrightarrow{BC}|^2 = 3^2 + 3^2 = 9 + 9 = 18 $$
 
 $$ |\\overrightarrow{BC}| = \\sqrt{18} \\approx 4{,}24 $$
 
-**Svar:** $\\sqrt{18}$ rutor $\\approx$ 4,24 rutor`,
+**Svar:** $\\sqrt{18} \\approx 4{,}24$ rutor`,
         },
         {
             level: 2,
@@ -132531,7 +132533,7 @@ $$ |2\\vec{u} - \\vec{v}| = \\sqrt{26} \\approx 5{,}10 $$
 
 Rimligt: 5 rutor åt sidan och bara 1 nedåt ger en längd strax över 5.
 
-**Svar:** $\\sqrt{26}$ rutor $\\approx$ 5,10 rutor`,
+**Svar:** $\\sqrt{26} \\approx 5{,}10$ rutor`,
         },
         // ── Nivå 3 (Avancerad), nya ─────────
         {
@@ -132683,7 +132685,7 @@ Rimligt: $AD$ är en diagonal genom medelpunkten, alltså två sidlängder lång
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Tre elever påstår följande om två vektorer $\\vec{u}$ och $\\vec{v}$ som inte är nollvektorer.<br>Ali: $|\\vec{u} - \\vec{v}| = |\\vec{u}| - |\\vec{v}|$<br>Bea: $\\vec{u} - \\vec{v} = \\vec{v} - \\vec{u}$<br>Cem: $|\\vec{u} - \\vec{v}| \\leq |\\vec{u}| + |\\vec{v}|$<br>Avgör för varje påstående om det gäller alltid, ibland eller aldrig. Motivera, och ge ett motexempel när påståendet inte alltid gäller.`,
+            question: `Tre elever påstår följande om två vektorer $\\vec{u}$ och $\\vec{v}$ som båda har en längd större än 0.<br>Ali: $|\\vec{u} - \\vec{v}| = |\\vec{u}| - |\\vec{v}|$<br>Bea: $\\vec{u} - \\vec{v} = \\vec{v} - \\vec{u}$<br>Cem: $|\\vec{u} - \\vec{v}| \\leq |\\vec{u}| + |\\vec{v}|$<br>Avgör för varje påstående om det gäller alltid, ibland eller aldrig. Motivera, och ge ett motexempel när påståendet inte alltid gäller.`,
             solution: `Vi skriver om differensen som en summa, $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$, och använder att $-\\vec{v}$ är lika lång som $\\vec{v}$, $|-\\vec{v}| = |\\vec{v}|$.
 
 **Ali.** Motexempel: $\\vec{u}$ pekar 4 rutor åt höger och $\\vec{v}$ 3 rutor uppåt. Då går $\\vec{u} - \\vec{v}$ 4 åt höger och 3 nedåt, och
@@ -132722,7 +132724,7 @@ $$ h^2 = 25 - 9 = 16 $$
 
 $$ h = 4 $$
 
-($h$ är en längd, så den negativa roten är ointressant.) $V$ ligger alltså 3 rutor åt höger och 4 rutor uppåt eller 4 rutor nedåt från $O$.
+Den negativa roten bortser vi från, eftersom $h$ är en längd. $V$ ligger alltså 3 rutor åt höger och 4 rutor uppåt eller 4 rutor nedåt från $O$.
 
 **Inga fler lösningar.** Alla punkter som ligger lika långt från $O$ och $U$ finns på den lodräta linjen genom $M$. På den linjen ligger bara två punkter på avståndet 5 från $O$: en på höjden 4 ovanför $M$ och en på höjden 4 nedanför. Därför finns exakt två vektorer.
 
@@ -132764,12 +132766,12 @@ Rimligt: vinkeln är mindre än $60^\\circ$, så triangeln är smalare än en li
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Vektorn $\\vec{x}$ uppfyller sambandet $\\vec{x} - \\vec{u} = \\vec{v} - \\vec{x}$.<br>a) $\\vec{u}$ pekar 4 rutor åt höger och 1 ruta uppåt, och $\\vec{v}$ pekar 2 rutor åt höger och 5 rutor uppåt. Bestäm hur $\\vec{x}$ pekar, och beräkna $|\\vec{x}|$ exakt, med en rutas sida som längdenhet.<br>b) Låt $\\vec{u}$, $\\vec{v}$ och $\\vec{x}$ börja i samma punkt. Visa att spetsen av $\\vec{x}$ då alltid ligger mitt emellan spetsarna av $\\vec{u}$ och $\\vec{v}$.`,
-            answer: { value: 4.24, unit: 'rutor', tol: 0.01 },
+            question: `Vektorn $\\vec{x}$ uppfyller sambandet $\\vec{x} - \\vec{u} = \\vec{v} - \\vec{x}$.<br>a) $\\vec{u}$ pekar 4 rutor åt höger och 1 ruta uppåt, och $\\vec{v}$ pekar 2 rutor åt höger och 7 rutor uppåt. Bestäm hur $\\vec{x}$ pekar, och beräkna $|\\vec{x}|$ med en rutas sida som längdenhet.<br>b) Låt $\\vec{u}$, $\\vec{v}$ och $\\vec{x}$ börja i samma punkt. Visa att spetsen av $\\vec{x}$ då alltid ligger mitt emellan spetsarna av $\\vec{u}$ och $\\vec{v}$.`,
+            answer: { value: 5, unit: 'rutor', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 3, unit: 'rutor', etikett: 'åt höger' },
-                { del: 'a', value: 3, unit: 'rutor', etikett: 'uppåt' },
-                { del: 'a', value: 4.24, unit: 'rutor', tol: 0.01, etikett: `$|\\vec{x}|$` },
+                { del: 'a', value: 4, unit: 'rutor', etikett: 'uppåt' },
+                { del: 'a', value: 5, unit: 'rutor', tol: 0.01, etikett: `$|\\vec{x}|$` },
                 { del: 'b' },
             ],
             solution: `**a)** Vi löser ut $\\vec{x}$ på samma sätt som i en vanlig ekvation:
@@ -132784,19 +132786,21 @@ $$ 2\\vec{x} - \\vec{u} \\mathbin{\\boldsymbol{+}} \\boldsymbol{\\vec{u}} = \\ve
 
 $$ 2\\vec{x} = \\vec{u} + \\vec{v} $$
 
+Vi multiplicerar båda led med $\\dfrac{1}{2}$:
+
 $$ \\vec{x} = \\dfrac{1}{2}(\\vec{u} + \\vec{v}) $$
 
-$\\vec{u} + \\vec{v}$ pekar $4 + 2 = 6$ rutor åt höger och $1 + 5 = 6$ rutor uppåt. Halva den vektorn pekar 3 rutor åt höger och 3 rutor uppåt.
+$\\vec{u} + \\vec{v}$ pekar $4 + 2 = 6$ rutor åt höger och $1 + 7 = 8$ rutor uppåt. Halva den vektorn pekar 3 rutor åt höger och 4 rutor uppåt.
 
-Kontroll: $\\vec{x} - \\vec{u}$ pekar $3 - 4 = -1$, alltså 1 åt vänster, och $3 - 1 = 2$ uppåt. $\\vec{v} - \\vec{x}$ pekar $2 - 3 = -1$, alltså 1 åt vänster, och $5 - 3 = 2$ uppåt. De två leden är lika.
+Kontroll: $\\vec{x} - \\vec{u}$ pekar $3 - 4 = -1$, alltså 1 åt vänster, och $4 - 1 = 3$ uppåt. $\\vec{v} - \\vec{x}$ pekar $2 - 3 = -1$, alltså 1 åt vänster, och $7 - 4 = 3$ uppåt. De två leden är lika.
 
 Längden med Pythagoras sats:
 
-$$ |\\vec{x}|^2 = 3^2 + 3^2 = 18 $$
+$$ |\\vec{x}|^2 = 3^2 + 4^2 = 9 + 16 = 25 $$
 
-$$ |\\vec{x}| = \\sqrt{18} = \\sqrt{9 \\cdot 2} = 3\\sqrt{2} $$
+$$ |\\vec{x}| = \\sqrt{25} = 5 $$
 
-**Svar:** $\\vec{x}$ pekar 3 rutor åt höger och 3 rutor uppåt, och $|\\vec{x}| = 3\\sqrt{2}$ rutor $\\approx$ 4,24 rutor.
+**Svar:** $\\vec{x}$ pekar 3 rutor åt höger och 4 rutor uppåt, och $|\\vec{x}| = 5$ rutor.
 
 **b)** Låt vektorerna börja i punkten $O$ och kalla spetsarna $U$, $V$ och $X$.
 
@@ -132815,7 +132819,7 @@ Sambandet $\\vec{x} - \\vec{u} = \\vec{v} - \\vec{x}$ säger därför att $\\ove
 
 Punkten $X$ ligger alltså på sträckan $UV$, lika långt från båda ändpunkterna, det vill säga i mittpunkten. Resonemanget använder inga särskilda längder eller riktningar, så det gäller för alla $\\vec{u}$ och $\\vec{v}$. Om $\\vec{u} = \\vec{v}$ sammanfaller $U$ och $V$, och då är $X$ samma punkt.
 
-I a) stämmer det: $U$ ligger i $(4, 1)$ och $V$ i $(2, 5)$ räknat i rutor från $O$, och mitt emellan ligger $(3, 3)$, där $\\vec{x}$ slutar.
+I a) stämmer det: $U$ ligger i $(4, 1)$ och $V$ i $(2, 7)$ räknat i rutor från $O$, och mitt emellan ligger $(3, 4)$, där $\\vec{x}$ slutar.
 
 **Svar:** $\\vec{x} - \\vec{u}$ och $\\vec{v} - \\vec{x}$ är vektorerna från $U$ till $X$ och från $X$ till $V$. Att de är lika betyder att $X$ är mittpunkten på sträckan $UV$, vilket skulle visas.`,
         },

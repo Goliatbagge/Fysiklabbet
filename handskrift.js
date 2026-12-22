@@ -21314,6 +21314,29 @@
     return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
   }
 
+  /* Vektorer som pennan drar i 6.6 och 6.7. namn() skriver en vektors namn
+   * med pil över (ett inledande minustecken får ingen pil), dra() ritar
+   * vektorn längs linjalen med samma spets som figurPil. */
+  function mkVektorRit(T, F) {
+    return {
+      namn: function (t, x, y, col) {
+        T.str(t, x, y, col, 0.62);
+        var x0 = t.charAt(0) === '−' ? x + T.adv('−', 0.62) : x;
+        vecPil(T, F, x0, x + T.adv(t, 0.62), y, col, 0.68);
+      },
+      dra: function (p, q, col) {
+        var L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        var ux = (q[0] - p[0]) / L, uy = (q[1] - p[1]) / L;
+        linjalStreck(T.acts, p, [q[0] - ux * 6.5, q[1] - uy * 6.5], col);
+        [1, -1].forEach(function (s) {
+          T.acts.push({ kind: 'stroke', color: col || null,
+            pts: humanize([[q[0] - ux * 13 - s * uy * 5.5,
+                            q[1] - uy * 13 + s * ux * 5.5], q]) });
+        });
+      }
+    };
+  }
+
   /* ---------------- scen: addera vektorer (ma1c-6.6 ex 1) -------------
    * EXAKT uppgiftens vektorer (REGEL SAMMA GRAF SOM I UPPGIFTEN), en
    * figurruta = en papperruta. I rutor (x åt höger, y nedåt):
@@ -21330,21 +21353,7 @@
       return function (rx, ry) { return [RUTA * (2 + rx), RUTA * (rad + ry)]; };
     }
     var A = P(2), B = P(15);
-    function namn(t, x, y, col) {
-      T.str(t, x, y, col, 0.62);
-      vecPil(T, F, x, x + T.adv(t, 0.62), y, col, 0.68);
-    }
-    /* vektor som pennan drar längs linjalen, med figurPil:s spets */
-    function dra(p, q, col) {
-      var L = Math.hypot(q[0] - p[0], q[1] - p[1]);
-      var ux = (q[0] - p[0]) / L, uy = (q[1] - p[1]) / L;
-      linjalStreck(acts, p, [q[0] - ux * 6.5, q[1] - uy * 6.5], col);
-      [1, -1].forEach(function (s) {
-        acts.push({ kind: 'stroke', color: col || null,
-          pts: humanize([[q[0] - ux * 13 - s * uy * 5.5,
-                          q[1] - uy * 13 + s * ux * 5.5], q]) });
-      });
-    }
+    var V = mkVektorRit(T, F), namn = V.namn, dra = V.dra;
 
     /* vektorerna är givna i uppgiften: de står färdiga från början (REGEL
      * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
@@ -21403,73 +21412,65 @@
 
   /* ---------------- scen: subtrahera vektorer (ma1c-6.7 ex 1) ---------
    * Subtraktion görs om till addition: u − v är u + (−v). Då gäller
-   * exakt samma regel som i föregående avsnitt. */
+   * exakt samma regel som i föregående avsnitt. EXAKT uppgiftens vektorer
+   * (REGEL SAMMA GRAF SOM I UPPGIFTEN), en figurruta = en papperruta. I
+   * rutor (x åt höger, y nedåt): u (1,1)→(7,1), v (8,5)→(10,2). En
+   * ritningsuppgift: scenen slutar när figuren är klar, utan svarsrad. */
   function layoutSubtraheravektorer(cfg, F) {
-    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xe;
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y;
     var tanke = mkTanke(T);
+    var V = mkVektorRit(T, F), namn = V.namn, dra = V.dra;
 
-    var u = [160, -70], v = [120, 70];
-    var P = [padL + 70, 260], Q = [P[0] + u[0], P[1] + u[1]];
-    var S = [padL + 360, 200];
+    function P(rx, ry) { return [RUTA * (2 + rx), RUTA * (3 + ry)]; }
 
-    T.str('u', (P[0] + Q[0]) / 2 - 6, (P[1] + Q[1]) / 2 + 30, null, 0.62);
-    figurPil(T, P, Q);
-    vecPil(T, F, (P[0] + Q[0]) / 2 - 6,
-           (P[0] + Q[0]) / 2 - 6 + T.adv('u', 0.62), (P[1] + Q[1]) / 2 + 30, null, 0.68);
-    T.pause(200);
-    figurPil(T, S, [S[0] + v[0], S[1] + v[1]]);
-    T.str('v', S[0] + v[0] / 2 + 10, S[1] + v[1] / 2, null, 0.62);
-    vecPil(T, F, S[0] + v[0] / 2 + 10,
-           S[0] + v[0] / 2 + 10 + T.adv('v', 0.62), S[1] + v[1] / 2);
-    T.stepEnd();
+    /* vektorerna är givna i uppgiften: de står färdiga från början (REGEL
+     * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
+    forritad(T, function () {
+      figurPil(T, P(1, 1), P(7, 1));
+      namn('u', P(3.8, 0)[0], P(0, 0.6)[1]);
+      figurPil(T, P(8, 5), P(10, 2));
+      namn('v', P(8, 0)[0], P(0, 3.3)[1]);
+    });
 
-    tanke(360, [
-      [['Subtraktion är krångligt att']],
-      [['rita. Men u minus v är samma']],
-      [['sak som u plus motsatsen']],
-      [['till v.']]
+    y = P(0, 9)[1];
+    tanke(P(0, 7)[1], [
+      [['En differens är svår att rita']],
+      [['direkt, men att dra bort v']],
+      [['är samma sak som att addera']],
+      [['den motsatta vektorn −v.']]
     ], 0);
-    y = 400;
-    var xw = T.str('w=u-v=u+(-v)', padL, y);
+    T.str('Skriver om subtraktionen som en addition', padL, y - 1.6 * F, null, 0.62);
+    var str = 'w=u−v=u+(−v)', x1 = T.str(str, padL, y);
+    [0, 2, 4, 6, 10].forEach(function (i) {
+      vecPil(T, F, padL + T.adv(str.slice(0, i)),
+             padL + T.adv(str.slice(0, i + 1)), y);
+    });
     T.stepEnd();
 
     tanke(y, [
-      [['Motsatta vektorn är lika lång']],
-      [['men pekar åt andra hållet.']]
+      [['Den motsatta vektorn är']],
+      [['lika lång men pekar åt']],
+      [['motsatt håll.']]
     ]);
-    var M = [padL + 360, 300];
-    figurPil(T, M, [M[0] - v[0], M[1] - v[1]], BLUE);
-    var yNv = M[1] - v[1] / 2 + 28;
-    T.str('-v', M[0] - v[0] / 2 - 34, yNv, BLUE, 0.62);
-    vecPil(T, F, M[0] - v[0] / 2 - 34 + T.adv('-', 0.62),
-           M[0] - v[0] / 2 - 34 + T.adv('-v', 0.62), yNv, BLUE, 0.68);
+    dra(P(13, 2), P(11, 5), BLUE);
+    namn('−v', P(12.5, 0)[0], P(0, 4)[1], BLUE);
     T.stepEnd();
 
     tanke(y, [
-      [['Nu flyttar jag den så att den']],
-      [['börjar i u:s spets, precis som']],
-      [['vid en vanlig addition.']]
+      [['Nu flyttar jag −v så att den']],
+      [['startar vid spetsen av u,']],
+      [['som vid en vanlig addition.']]
     ]);
-    var R = [Q[0] - v[0], Q[1] - v[1]];
-    figurPil(T, Q, R, BLUE);
+    dra(P(7, 1), P(5, 4), BLUE);
+    namn('−v', P(6.4, 0)[0], P(0, 3)[1], BLUE);
     T.stepEnd();
 
     tanke(y, [
-      [['Och drar w från den första']],
-      [['startpunkten till den sista']],
-      [['spetsen.']]
+      [['Resultanten går från u:s']],
+      [['start till spetsen av −v.']]
     ]);
-    figurPil(T, P, R);
-    var wx = (P[0] + R[0]) / 2 - 16, wy = (P[1] + R[1]) / 2 - 18;
-    T.str('w', wx, wy, null, 0.62);
-    vecPil(T, F, wx, wx + T.adv('w', 0.62), wy);
-    T.stepEnd();
-
-    y += 3.0 * F;
-    xe = T.str('Regeln: gör om minus till plus', padL, y, null, 0.72);
-    T.stepEnd();
-    y += 1.9 * F;
-    T.str('med den motsatta vektorn', padL, y, null, 0.72);
+    dra(P(1, 1), P(5, 4));
+    namn('w', P(2.1, 0)[0], P(0, 3.3)[1]);
     T.stepEnd();
 
     return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };

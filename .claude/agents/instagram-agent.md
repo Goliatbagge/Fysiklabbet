@@ -24,8 +24,21 @@ förändringar utifrån data — aldrig utifrån känsla.
 
 ## Kanalens läge (uppdatera vid varje månadsgenomgång)
 
-Senast uppdaterat 2026-11-01 (oktoberrapporten i
-`.claude/some/rapporter/2026-10-instagram.md`). Kontot startat 2026-08-16:
+Senast uppdaterat 2026-12-01 (novemberrapporten i
+`.claude/some/rapporter/2026-11-instagram.md`). Kontot startat 2026-08-16:
+
+- **13 följare** den 1 dec (+2 i november).
+- **Statistikpanelen november** (30 dagar): 5 733 visningar, 96,1 % från
+  icke-följare, 4 159 tittare, 78 interaktioner från 38 konton, 13
+  profilbesök (var 24), 2 länktryck. 98,7 % från reels.
+- **Nyheten som reel (infört 1 nov) fungerar**: 76 konton per nyhet mot
+  3,7 för stillbilderna i oktober. Lanseringsreelsen 115 konton, korta
+  filmerna kl 16 74 konton, stillbilderna 4,8.
+- **Problemet nu är omvandlingen**: tusentals tittare men bara +2
+  följare och färre profilbesök.
+- **Missat**: utloggat 20–23 nov, åtta inlägg uteblev.
+
+Äldre läge (oktoberrapporten):
 
 - **11 följare** den 1 nov (+6 i oktober, mer än en fördubbling).
 - **Reels fungerar sedan 19 okt** (kräver synligt Chrome-fönster på

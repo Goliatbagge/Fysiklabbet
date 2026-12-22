@@ -1,0 +1,60 @@
+Scen 1 · 4 s · AI-SCEN
+"En häst drar en vagn framåt."
+
+Scen 2 · 4 s · EGEN INSPELNING
+"Vagnen drar lika hårt bakåt i hästen."
+
+Egen animation: häst och vagn i profil (fronten åt höger, 25–60 % av höjden). En blå pil på skaklarna framåt (hästens kraft på vagnen), sedan en röd pil exakt lika lång med svansen i selen vid hästens bringa, bakåt (vagnens kraft på hästen). Raka pilände, svansen i angreppspunkten.
+
+Scen 3 · 4 s · AI-SCEN
+"Borde inte häst och vagn stå stilla då?"
+
+Scen 4 · 4 s · AI-SCEN
+"Vad tror du?"
+
+Scen 5 · 4 s · AI-SCEN
+"Ändå kommer de iväg."
+
+Scen 6 · 4 s · EGEN INSPELNING
+"Enligt Newtons tredje lag är krafterna lika stora."
+
+Egen animation: den röda pilen glider ned och läggs parallellt intill den blå, så att längderna jämförs sida vid sida; ett blått likhetsstreck blinkar; pilen glider tillbaka till selen.
+
+Scen 7 · 4 s · EGEN INSPELNING
+"Men kraft och motkraft verkar på olika föremål."
+
+Egen animation: sprängskiss. Hästen glider upp (20–40 %), vagnen ned (45–65 %) med skaklarna. Röda pilen följer hästen, blå pilen vagnen. Hästen ringas in rött, vagnen blått.
+
+Scen 8 · 4 s · EGEN INSPELNING
+"Hästens kraft på vagnen, vagnens kraft på hästen."
+
+Egen animation: samma sprängskiss. Blå pilen pulserar på "hästens kraft på vagnen", röda på "vagnens kraft på hästen".
+
+Scen 9 · 4 s · AI-SCEN
+"Titta först på krafterna som verkar på hästen."
+
+Scen 10 · 4 s · EGEN INSPELNING
+"Hästen trycker hovarna bakåt mot marken."
+
+Egen animation: närbild på bakhov mot marken (marken vid 55 %). Hoven pressas bakåt, en jordkoka knuffas. Blå pil från kontaktpunkten bakåt längs marken (hovens kraft på marken).
+
+Scen 11 · 4 s · EGEN INSPELNING
+"Då trycker marken hästen framåt."
+
+Egen animation: samma närbild. Röd pil exakt lika lång från samma kontaktpunkt framåt (markens kraft på hästen); blå tonar ned. Sista sekunden zoom ut mot hela hästen.
+
+Scen 12 · 4 s · EGEN INSPELNING
+"Marken trycker framåt hårdare än vagnen drar bakåt."
+
+Egen animation: hästen ensam i profil, vågräta krafter skalenligt. Markens kraft framåt vid hovarna 1,5, vagnens kraft bakåt i selen 1,0. Streckad resultant framåt 0,5. Inga lodräta krafter.
+
+Scen 13 · 4 s · EGEN INSPELNING
+"Och hästen drar vagnen hårdare än friktionen håller emot."
+
+Egen animation: vagnen ensam i profil. Hästens kraft framåt i skaklarna 1,0, friktion bakåt vid hjulens kontaktpunkt 0,7. Streckad resultant framåt 0,3 (hästen tyngre än vagnen, samma acceleration).
+
+Scen 14 · 4 s · AI-SCEN
+"Kraft och motkraft tar aldrig ut varandra."
+
+Scen 15 · 4 s · AI-SCEN
+"(inget tal, slutskylten läggs på i redigeringen)"

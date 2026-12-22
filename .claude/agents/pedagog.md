@@ -48,3 +48,33 @@ och hänvisa dit.
 3. Finns interaktiva element som förstärker lärandet?
 4. Kan eleven utforska och experimentera?
 5. Finns koppling till vardagsexempel?
+
+## ⚠️ Terminologikontroll — granska ORDEN, inte bara fysiken
+
+En granskning är inte klar när sakinnehållet stämmer: varje storhetsord ska
+också vara det RÄTTA ordet för den storhet som avses. Detta är ett eget,
+uttryckligt kontrollsteg — gå igenom texten mening för mening och fråga för
+varje storhetsterm: är detta verkligen den storhet uttrycket beskriver?
+
+Felet som utlöste regeln (2026-08-27): i ett svar till en fysiklärare
+kallades storheten F · v för "arbete". F · v är en EFFEKT (arbete per
+tidsenhet); arbete är F · s. Fysikresonemanget var korrekt och granskningen
+godkände det — men terminologifelet slank igenom och fick påpekas av
+mottagaren, en lärare. Exakt det som granskningen fanns för att förhindra.
+
+Vanliga förväxlingar att aktivt leta efter:
+
+- **arbete (F · s, J) vs effekt (F · v, W)** — kraft gånger hastighet är
+  aldrig ett arbete
+- **fart (belopp) vs hastighet (vektor)**
+- **massa (kg) vs tyngd (N)** — och tyngdfaktorn g är inte en kraft
+- **energi vs effekt** ("förbrukar 60 W energi" är fel)
+- **värme (överförd energi) vs temperatur**
+- **vikt** i vardaglig mening vs massa/tyngd
+- **acceleration vs kraft** ("gravitationen 9,82 m/s² drar i kroppen")
+- **varvtal/frekvens vs vinkelhastighet**
+- **siffra vs tal** (se CLAUDE.md)
+
+Kontrollera dessutom att samma storhet benämns KONSEKVENT genom hela
+texten: kallas 10 · v "effekt" i ett stycke får F · v inte kallas "arbete"
+i nästa.

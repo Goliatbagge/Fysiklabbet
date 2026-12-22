@@ -60,8 +60,11 @@ function DagensSektion {
     $rader = @(Get-Content $someLogg -Encoding utf8)
     $idag  = Get-Date -Format 'yyyy-MM-dd'
     $start = -1
+    # FÖRSTA rubriken för i dag, inte den sista: jobbskripten skriver
+    # rubriken själva (dagens-rubrik.ps1) och en agent kan ändå lägga till en
+    # egen — med "sista" tappades då alla rader mellan de två rubrikerna.
     for ($i = 0; $i -lt $rader.Count; $i++) {
-        if ($rader[$i] -match "^\s*#*\s*$idag\b") { $start = $i }
+        if ($rader[$i] -match "^\s*#*\s*$idag\b") { $start = $i; break }
     }
     if ($start -lt 0) { return @() }
     return $rader[$start..($rader.Count - 1)]
@@ -198,6 +201,22 @@ if ((Get-Date).TimeOfDay -ge [timespan]'20:15') {
     $jobb += @{ namn = 'Facebook-lansering';  falt = 'fbL'; skript = 'fb-lansering.ps1'; logg = 'fb-lansering.log'; kommando = '/fb-lansering' }
     $jobb += @{ namn = 'Instagram-lansering'; falt = 'igL'; skript = 'ig-lansering.ps1'; logg = 'ig-lansering.log'; kommando = '/ig-lansering' }
 }
+
+# Pausade kanaler bevakas inte. Är en kanals schemalagda uppgift inaktiverad
+# (Instagram pausades 2026-11-23 när kontot var avstängt i väntan på
+# överklagande) ska vakten varken köra om jobbet eller larma för det.
+# Aktiveras uppgiften igen bevakas kanalen av sig själv.
+$pausade = @{
+    'Instagram-nyhet'     = 'Fysiklabbet Instagram-inlagg'
+    'Instagram-lansering' = 'Fysiklabbet Instagram-lansering'
+}
+$jobb = @($jobb | Where-Object {
+    $uppg = $pausade[$_.namn]
+    if (-not $uppg) { return $true }
+    $t = Get-ScheduledTask -TaskName $uppg -ErrorAction SilentlyContinue
+    if ($t -and $t.State -eq 'Disabled') { Logga "$($_.namn): uppgiften '$uppg' är pausad - bevakas inte."; return $false }
+    $true
+})
 
 $status = JobbStatus
 $olosta = @($jobb | Where-Object { -not $status.($_.falt) })

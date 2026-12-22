@@ -1,4 +1,4 @@
-# Kör det dagliga Facebook-jobbet: startar en headless Claude Code-session
+﻿# Kör det dagliga Facebook-jobbet: startar en headless Claude Code-session
 # som följer .claude/commands/fb-daglig.md (dagens fysiknyhet på sidan
 # facebook.com/fysiklabbet; lanseringsinlägg sköts av kvällsjobbet
 # fb-lansering.ps1 kl 19:33).
@@ -35,6 +35,12 @@ if (-not (Get-Process chrome -ErrorAction SilentlyContinue)) {
 $antalFonster = AterstallChromeFonster
 if ($antalFonster -gt 0) { Logga "Aterstallde $antalFonster minimerade Chrome-fonster." }
 
+# Rör inte Telegram-kanalen. Telegram-pluginens MCP-server dödar den
+# befintliga getUpdates-pollaren vid start (server.ts rad 62+) och tar den
+# med sig när jobbet slutar — det sänkte starta-telegram.cmd-sessionen.
+# Utan token avslutar servern direkt (rad 47-54), före den koden.
+$env:TELEGRAM_STATE_DIR = Join-Path $env:TEMP 'telegram-ingen-kanal'
+
 $claude = 'C:\Users\sam_s\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe'
 if (-not (Test-Path $claude)) {
     # Winget-sökvägen kan ändras vid uppdatering - falla tillbaka på PATH.
@@ -59,6 +65,7 @@ Set-Location $repo
 # --chrome är obligatoriskt: utan flaggan får en headless session aldrig
 # Chrome-MCP-verktygen, oavsett --allowedTools (missarna 2026-08-17/19).
 . (Join-Path $PSScriptRoot 'claude-token.ps1')   # langlivad nyckel, se filen
+. (Join-Path $PSScriptRoot 'dagens-rubrik.ps1'); SakerstallDagensRubrik   # datumrubrik i logg.md, se filen
 $ut = & $claude --chrome -p '/fb-daglig' --allowedTools $verktyg 2>&1 | Out-String
 Logga $ut.Trim()
 $exitKod = $LASTEXITCODE

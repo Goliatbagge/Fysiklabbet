@@ -1,4 +1,4 @@
-# Registrerar den schemalagda uppgiften "Fysiklabbet Instagram-inlagg":
+﻿# Registrerar den schemalagda uppgiften "Fysiklabbet Instagram-inlagg":
 # kör ig-daglig.ps1 varje dag vid lunch 13:18 (efter Facebook-jobbet
 # 13:03), endast när användaren är inloggad. Kör en gång per maskin.
 # -Avinstallera tar bort uppgiften.
@@ -16,8 +16,10 @@ if ($Avinstallera) {
 }
 
 $skript = Join-Path $PSScriptRoot 'ig-daglig.ps1'
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$skript`""
+# Via kor-dolt.vbs (wscript): -WindowStyle Hidden blinkar ändå till med ett svart konsolfönster.
+$dolt = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' `
+    -Argument "//B //Nologo `"$dolt`" powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$skript`""
 $trigger = New-ScheduledTaskTrigger -Daily -At 13:18
 # Lokal tid UTAN tidszon i StartBoundary: New-ScheduledTaskTrigger skriver annars
 # in aktuell UTC-forskjutning, och korningen hamnar en timme fel nar klockan

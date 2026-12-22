@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#f7f2e8}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// De egna scenerna i filmen "Hästen och vagnen" (Newtons tredje lag, fy1-3.3).
+// window.rita(scen, t) ritar scenen vid tiden t (s). Fysiken:
+//   scen 2, 6:  hästens kraft på vagnen och vagnens kraft på hästen verkar i
+//               samma punkt (där skaklarna möter bogträt), är lika stora och
+//               motriktade. Pilarna är exakt lika långa.
+//   scen 7, 8:  sprängskiss: kraft och motkraft verkar på olika föremål.
+//               Röd = kraft på hästen, blå = kraft från hästen på något annat.
+//   scen 10–11: hoven trycker bakåt på marken, marken trycker lika hårt framåt
+//               på hästen (kraft och motkraft, samma kontaktpunkt).
+//   scen 12:    vågräta krafter på hästen, skalenligt (1 enhet = 300 px):
+//               markens kraft framåt 1,5, vagnens kraft bakåt 1,0,
+//               resulterande kraft framåt 0,5 (streckad).
+//   scen 13:    vågräta krafter på vagnen: hästens kraft framåt 1,0,
+//               friktion bakåt 0,7, resulterande kraft framåt 0,3.
+//               (Hästen är tyngre än vagnen, 0,5/0,3 = 5/3, så båda får samma
+//               acceleration.) Lodräta krafter tar ut varandra och ritas inte.
+// Inget ritas i bandet y 1370–1560 (undertexterna).
+const c = document.getElementById('c'), x = c.getContext('2d');
+const BLA = '#2b5ca8', INK = '#0f1620', ROD = '#c8324a', RUT = 'rgba(147,174,199,.55)', GRA = '#3f4a5c', FRI = '#4a5263';
+const VIT = '#ffffff', HAR = '#fdfbf6', LJBLA = '#e3edf7', LJBLA2 = '#cfdeee', TRA = '#f6ebd5', TRA2 = '#eedfc2', JORD = '#efe3cc';
+const ENH = 300;   // px per kraftenhet (scen 12–13)
+const H12 = { x: 470, g: 1150, s: 1.6 };   // hästen i scen 12, och målet för utzoomningen i scen 11
+let SLOT = {};
+window.satt = s => Object.assign(SLOT, s);
+
+// ---------- Verktyg ----------
+function slump(fro) { let a = fro >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const klamp = u => Math.min(1, Math.max(0, u));
+const tona = (t, t0, d) => klamp((t - t0) / (d || .5));
+const mjuk = u => u * u * (3 - 2 * u);
+const lerp = (a, b, u) => a + (b - a) * u;
+// Linjebredd som växer långsammare än skalan, så att en närbild inte får grova streck
+const lw = w => { const k = Math.abs(x.getTransform().a) || 1; return w * Math.sqrt(k) / k; };
+
+function papper() {
+  const gr = x.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#f7f2e8'); gr.addColorStop(1, '#ece3d2');
+  x.fillStyle = gr; x.fillRect(0, 0, 1080, 1920);
+  x.strokeStyle = RUT; x.lineWidth = 1.5;
+  for (let i = 0; i <= 1920; i += 27) { x.beginPath(); x.moveTo(0, i + .75); x.lineTo(1080, i + .75); x.stroke(); }
+  for (let i = 0; i <= 1080; i += 27) { x.beginPath(); x.moveTo(i + .75, 0); x.lineTo(i + .75, 1920); x.stroke(); }
+  const r = slump(7); x.fillStyle = 'rgba(120,100,70,.05)';
+  for (let i = 0; i < 900; i++) x.fillRect(r() * 1080, r() * 1920, 2, 2);
+  x.lineCap = 'round'; x.lineJoin = 'round'; x.setLineDash([]);
+}
+// Kulspetslinje: huvudstreck + ett tunt, lätt förskjutet andra drag
+function blak(p, w, col, alfa) {
+  x.save(); x.globalAlpha *= (alfa === undefined ? 1 : alfa);
+  const W = lw(w), k = Math.abs(x.getTransform().a) || 1;
+  x.strokeStyle = col || BLA; x.lineWidth = W; x.stroke(p);
+  x.globalAlpha *= .32; x.lineWidth = W * .55; x.translate(1.1 / k, .7 / k); x.stroke(p);
+  x.restore();
+}
+function fyll(p, col, alfa) { x.save(); x.globalAlpha *= (alfa === undefined ? 1 : alfa); x.fillStyle = col; x.fill(p); x.restore(); }
+function skraff(p, vinkel, steg, col, w, alfa, bbox) {
+  const [x0, y0, x1, y1] = bbox;
+  x.save(); x.clip(p); x.strokeStyle = col; x.lineWidth = lw(w); x.globalAlpha *= alfa;
+  const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.hypot(x1 - x0, y1 - y0) / 2 + 10;
+  const ux = Math.cos(vinkel), uy = Math.sin(vinkel), nx = -uy, ny = ux;
+  x.beginPath();
+  for (let s = -R; s <= R; s += steg) { x.moveTo(cx + nx * s - ux * R, cy + ny * s - uy * R); x.lineTo(cx + nx * s + ux * R, cy + ny * s + uy * R); }
+  x.stroke(); x.restore();
+}
+function poly(pts, sluten = true) { const p = new Path2D(); pts.forEach(([a, b], i) => i ? p.lineTo(a, b) : p.moveTo(a, b)); if (sluten) p.closePath(); return p; }
+function rundPoly(pts, r) {
+  const p = new Path2D(), n = pts.length;
+  const s = [(pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2]; p.moveTo(s[0], s[1]);
+  for (let i = 0; i < n; i++) { const a = pts[i], b = pts[(i + 1) % n]; p.arcTo(a[0], a[1], b[0], b[1], r); }
+  p.closePath(); return p;
+}
+function text(s, px, py, size, col, align, vikt) {
+  x.font = `${vikt || 600} ${size}px Poppins`; x.fillStyle = col || INK; x.textAlign = align || 'center'; x.textBaseline = 'alphabetic';
+  x.fillText(s, px, py);
+}
+function rubrik(s, alfa) { x.save(); x.globalAlpha = alfa === undefined ? 1 : alfa; text(s, 540, 300, 66, INK, 'center', 700); x.restore(); }
+// Etikett i en eller flera rader
+function etikett(rader, px, py, col, align, alfa, size) {
+  if (alfa <= 0) return; size = size || 42;
+  x.save(); x.globalAlpha = alfa;
+  rader.forEach((s, i) => text(s, px, py + i * size * 1.18, size, col, align, 700));
+  x.restore();
+}
+function ring(cx, cy, rx, ry, u, col) {
+  if (u <= 0) return;
+  const p = new Path2D(); const a0 = -2.2;
+  for (let i = 0; i <= 80; i++) {
+    const a = a0 + i / 80 * (2 * Math.PI + .35) * u, k = 1 + .035 * Math.sin(a * 3);
+    const px = cx + rx * k * Math.cos(a), py = cy + ry * k * Math.sin(a);
+    i ? p.lineTo(px, py) : p.moveTo(px, py);
+  }
+  blak(p, 5.5, col || BLA);
+}
+// Kraftpil: svansen i angreppspunkten (x0, y0), riktning (ux, uy), längd L.
+// Skaftet slutar vid huvudets bas (butt), tunn mörk kant för separation.
+function pil(x0, y0, ux, uy, L, col, o) {
+  o = o || {}; const u = o.u === undefined ? 1 : o.u; if (u <= 0 || L <= 0) return;
+  const w = o.w || 13, len = L * u, h = Math.min(36, Math.max(18, len * .45)), b = h * .58;
+  const tx = x0 + ux * len, ty = y0 + uy * len, bx = tx - ux * h, by = ty - uy * h, nx = -uy, ny = ux;
+  x.save(); x.globalAlpha *= (o.alfa === undefined ? 1 : o.alfa); x.lineCap = 'butt';
+  if (o.streck) x.setLineDash([20, 13]);
+  if (len > h) {
+    x.strokeStyle = 'rgba(15,22,32,.5)'; x.lineWidth = w + 4; x.beginPath(); x.moveTo(x0, y0); x.lineTo(bx, by); x.stroke();
+    x.strokeStyle = col; x.lineWidth = w; x.beginPath(); x.moveTo(x0, y0); x.lineTo(bx, by); x.stroke();
+  }
+  x.setLineDash([]);
+  const hp = poly([[tx, ty], [bx + nx * b, by + ny * b], [bx - nx * b, by - ny * b]]);
+  x.fillStyle = col; x.fill(hp); x.strokeStyle = 'rgba(15,22,32,.55)'; x.lineWidth = 2; x.lineJoin = 'round'; x.stroke(hp);
+  x.restore();
+  return [tx, ty];
+}
+
+// ---------- Hästen (sedd från sidan, nosen åt höger) ----------
+// Lokala koordinater: marken y = 0, uppåt negativt. Bogträt/selen i KRAGE.
+const KRAGE = [170, -250], BAKHOV = -205;
+// Ett ben som en mjuk kontur kring punkterna P med bredderna W (uppifrån och ned)
+function ben(P, W) {
+  const V = [], H = [], n = P.length;
+  for (let i = 0; i < n; i++) {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(n - 1, i + 1)];
+    const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
+    V.push([P[i][0] + nx * W[i] / 2, P[i][1] + ny * W[i] / 2]); H.push([P[i][0] - nx * W[i] / 2, P[i][1] - ny * W[i] / 2]);
+  }
+  return rundPoly([...V, ...H.reverse()], 7);
+}
+// Framben: armbåge, knä, skena, kota, hov (fx = hovens mitt)
+const framBen = (tx, fx) => [[tx, -200], [tx + 6, -150], [tx + (fx - tx) * .45 + 4, -102], [tx + (fx - tx) * .7, -62], [fx - 8, -42], [fx - 2, -30]];
+const FRAM_W = [50, 40, 30, 22, 30, 26];
+// Bakben: lår, has (spetsen bakåt), skena, kota, hov
+const bakBen = (tx, fx) => [[tx, -215], [tx - 22, -160], [tx - 38, -112], [fx + 12, -62], [fx + 4, -42], [fx, -30]];
+const BAK_W = [64, 48, 34, 22, 30, 26];
+function hovskagg(fx) {   // en kardborrhästs fjädrar kring kotan
+  const p = new Path2D(); p.moveTo(fx - 18, -56);
+  [[-26, -40], [-22, -30], [-12, -26], [0, -28], [12, -25], [22, -30], [20, -44]].forEach(([a, b], i) => p.quadraticCurveTo(fx + a - 4, -48 + (i % 2) * 4, fx + a, b));
+  p.lineTo(fx + 14, -58); p.closePath();
+  fyll(p, LJBLA); blak(p, 2.4, BLA, .85);
+  const s = new Path2D(); [-14, -4, 6].forEach(a => { s.moveTo(fx + a, -50); s.quadraticCurveTo(fx + a - 4, -40, fx + a - 2, -31); }); blak(s, 1.6, BLA, .6);
+}
+function hov(fx, langt) {
+  const h = poly([[fx - 19, -30], [fx + 15, -30], [fx + 22, 0], [fx - 22, 0]]);
+  fyll(h, langt ? '#b8c9de' : LJBLA2); blak(h, 3, BLA);
+  const k = new Path2D(); k.moveTo(fx + 18, -14); k.lineTo(fx - 18, -14); blak(k, 1.8, BLA, .5);
+}
+function helBen(P, W, fx, langt) {
+  const b = ben(P, W);
+  fyll(b, langt ? '#eef2f7' : HAR); blak(b, langt ? 3.4 : 3.8, BLA, langt ? .8 : 1);
+  // knä- eller hasknöl och en sena
+  const d = new Path2D(); d.moveTo(P[2][0] - 8, P[2][1] - 6); d.quadraticCurveTo(P[2][0], P[2][1] + 4, P[2][0] + 8, P[2][1] - 4);
+  d.moveTo(P[3][0] - 7, P[3][1] - 26); d.lineTo(P[4][0] - 6, P[4][1] - 4);
+  blak(d, 2, BLA, .55);
+  hov(fx, langt); hovskagg(fx);
+}
+function hast(ox, oy, s, o) {
+  o = o || {}; const tryck = o.tryck || 0;
+  x.save(); x.translate(ox, oy); x.scale(s, s);
+  // bortre benen (ljusare)
+  helBen(framBen(95, 112), FRAM_W, 112, true);
+  helBen(bakBen(-118, -165), BAK_W, -165, true);
+  // svansen
+  const sv = new Path2D();
+  sv.moveTo(-180, -282); sv.bezierCurveTo(-240, -270, -248, -190, -232, -112);
+  sv.quadraticCurveTo(-226, -96, -212, -112); sv.quadraticCurveTo(-206, -128, -200, -110);
+  sv.bezierCurveTo(-212, -190, -200, -240, -172, -262); sv.closePath();
+  fyll(sv, LJBLA); blak(sv, 3.4, BLA);
+  const svs = new Path2D(); [[-198, -262, -228, -150], [-188, -250, -214, -140], [-205, -240, -226, -125]].forEach(([a, b, cc, d]) => { svs.moveTo(a, b); svs.quadraticCurveTo(cc + 6, (b + d) / 2, cc, d); });
+  blak(svs, 2, BLA, .7);
+  // kroppen med hals och huvud
+  const k = new Path2D();
+  k.moveTo(140, -195);
+  k.quadraticCurveTo(60, -160, -60, -170);
+  k.quadraticCurveTo(-150, -175, -178, -212);
+  k.quadraticCurveTo(-205, -250, -186, -285);
+  k.quadraticCurveTo(-150, -312, -60, -292);
+  k.quadraticCurveTo(30, -282, 80, -300);
+  k.quadraticCurveTo(160, -340, 205, -425);
+  k.quadraticCurveTo(218, -450, 248, -446);
+  k.quadraticCurveTo(300, -420, 338, -342);
+  k.quadraticCurveTo(352, -306, 324, -292);
+  k.quadraticCurveTo(296, -284, 276, -300);
+  k.quadraticCurveTo(250, -298, 236, -322);
+  k.quadraticCurveTo(226, -345, 214, -352);
+  k.quadraticCurveTo(190, -300, 168, -262);
+  k.quadraticCurveTo(150, -232, 140, -195);
+  k.closePath();
+  // närmre benen ritas före kroppen, så att kroppen täcker benens överdel
+  helBen(framBen(125, 160), FRAM_W, 160);
+  helBen(bakBen(-142, BAKHOV - tryck), BAK_W, BAKHOV - tryck);
+  fyll(k, HAR);
+  // skuggning under buken och bakom bogen
+  const sk = new Path2D(); sk.moveTo(-190, -235); sk.quadraticCurveTo(-40, -205, 150, -225); sk.lineTo(150, -150); sk.lineTo(-190, -150); sk.closePath();
+  x.save(); x.clip(k); skraff(sk, -.75, 9, BLA, 1.6, .4, [-200, -260, 160, -150]); x.restore();
+  blak(k, 4.4, BLA);
+  // muskellinjer: lår och bog
+  const m = new Path2D();
+  m.moveTo(-95, -282); m.quadraticCurveTo(-100, -225, -140, -208);
+  m.moveTo(95, -285); m.quadraticCurveTo(120, -240, 112, -200);
+  m.moveTo(20, -175); m.quadraticCurveTo(40, -185, 70, -180);
+  blak(m, 2.4, BLA, .65);
+  // manen
+  const ma = new Path2D(); ma.moveTo(78, -300);
+  const man = [[95, -322], [112, -330], [128, -350], [146, -360], [162, -382], [180, -392], [196, -414], [212, -424]];
+  man.forEach(([a, b], i) => { const ut = i % 2 ? 26 : 34; ma.quadraticCurveTo(a - ut * .7, b - ut * .5, a, b); });
+  ma.lineTo(226, -436); ma.quadraticCurveTo(160, -330, 85, -298); ma.closePath();
+  fyll(ma, LJBLA); blak(ma, 3, BLA);
+  const pann = new Path2D(); pann.moveTo(240, -446); pann.quadraticCurveTo(256, -428, 270, -430); pann.quadraticCurveTo(256, -418, 250, -410); blak(pann, 2.6, BLA);
+  // örat
+  const ora = new Path2D(); ora.moveTo(224, -444); ora.quadraticCurveTo(216, -478, 230, -494); ora.quadraticCurveTo(250, -472, 246, -446); ora.closePath();
+  fyll(ora, HAR); blak(ora, 3.2, BLA);
+  const ori = new Path2D(); ori.moveTo(229, -456); ori.quadraticCurveTo(229, -474, 233, -482); blak(ori, 2, BLA, .6);
+  // kinden, ögat, näsborren och munnen
+  const kind = new Path2D(); kind.moveTo(240, -320); kind.bezierCurveTo(268, -340, 266, -372, 236, -382); blak(kind, 2.4, BLA, .7);
+  const og = new Path2D(); og.ellipse(276, -404, 10, 8, .3, 0, 7); fyll(og, VIT); blak(og, 2.6, BLA);
+  const pu = new Path2D(); pu.arc(279, -403, 4.6, 0, 7); fyll(pu, INK);
+  const gl = new Path2D(); gl.arc(281, -405, 1.6, 0, 7); fyll(gl, VIT);
+  const ogl = new Path2D(); ogl.moveTo(262, -418); ogl.quadraticCurveTo(276, -424, 290, -412); blak(ogl, 2.4, BLA);
+  const nb = new Path2D(); nb.moveTo(332, -334); nb.quadraticCurveTo(320, -332, 322, -320); nb.moveTo(318, -298); nb.quadraticCurveTo(306, -296, 298, -300); blak(nb, 2.4, BLA);
+  // selen: grimma, bogträ (rött) och en rem över ryggen
+  const gr = new Path2D(); gr.moveTo(244, -432); gr.lineTo(308, -370); gr.moveTo(264, -316); gr.lineTo(292, -384); blak(gr, 3, BLA, .8);
+  if (o.sele !== false) {
+    const rem = new Path2D(); rem.moveTo(0, -292); rem.quadraticCurveTo(6, -235, 2, -176); blak(rem, 7, GRA, .55);
+    const kr = new Path2D(); kr.ellipse(162, -268, 34, 78, -.5, 0, 7); kr.ellipse(158, -270, 18, 58, -.5, 0, 7, true);
+    fyll(kr, ROD); blak(kr, 3, INK, .8);
+  }
+  x.restore();
+}
+const harTill = (ox, oy, s, [lx, ly]) => [ox + s * lx, oy + s * ly];
+
+// ---------- Vagnen ----------
+// Lokalt: hjulets kontaktpunkt i (0, 0), framkanten i FRAM.
+const FRAM = [165, -190], HJ = 105;
+function vagn(ox, oy, s, spets, o) {
+  o = o || {};
+  x.save(); x.translate(ox, oy); x.scale(s, s);
+  // skaklarna (bortre ljusare), till spetsen i världskoordinater
+  const sp = [(spets[0] - ox) / s, (spets[1] - oy) / s];
+  const skakel = (dy, alfa) => {
+    const p = new Path2D(); p.moveTo(FRAM[0] - 20, FRAM[1] + 8 + dy); p.quadraticCurveTo((FRAM[0] + sp[0]) / 2, (FRAM[1] + sp[1]) / 2 + dy + 12, sp[0], sp[1] + dy);
+    x.save(); x.globalAlpha *= alfa; x.strokeStyle = TRA2; x.lineWidth = lw(13); x.stroke(p); x.restore(); blak(p, 3, BLA, alfa);
+    const p2 = new Path2D(); p2.moveTo(FRAM[0] - 20, FRAM[1] + 15 + dy); p2.quadraticCurveTo((FRAM[0] + sp[0]) / 2, (FRAM[1] + sp[1]) / 2 + dy + 19, sp[0], sp[1] + dy + 7);
+    blak(p2, 1.6, BLA, .5 * alfa);
+  };
+  skakel(-14, .55);
+  // lasten: tre säckar
+  [[-112, -272, 64, 50, .1], [70, -270, 60, 48, -.12], [-22, -292, 66, 56, 0]].forEach(([cx, cy, rx, ry, v], i) => {
+    const p = new Path2D(); p.ellipse(cx, cy, rx, ry, v, 0, 7);
+    fyll(p, TRA); skraff(p, -.9, 11, BLA, 1.4, .35, [cx - rx, cy - ry, cx + rx, cy]);
+    blak(p, 3.4, BLA);
+    const kn = new Path2D(); kn.moveTo(cx - 8, cy - ry + 4); kn.quadraticCurveTo(cx, cy - ry - 14, cx + 9, cy - ry + 3); kn.moveTo(cx - 14, cy - ry + 12); kn.lineTo(cx + 14, cy - ry + 12); blak(kn, 2.6, BLA);
+    const vk = new Path2D(); vk.moveTo(cx - rx * .4, cy + 6); vk.quadraticCurveTo(cx, cy + 16, cx + rx * .35, cy + 4); blak(vk, 1.8, BLA, .6);
+  });
+  // flaket
+  const fl = rundPoly([[-178, -238], [168, -238], [160, -160], [-170, -160]], 6);
+  fyll(fl, TRA2); blak(fl, 4, BLA);
+  const pl = new Path2D(); pl.moveTo(-174, -212); pl.lineTo(165, -212); pl.moveTo(-172, -186); pl.lineTo(163, -186);
+  [-100, 10, 110].forEach(v => { pl.moveTo(v, -238); pl.lineTo(v, -160); });
+  blak(pl, 2, BLA, .7);
+  const sp1 = new Path2D(); [[-160, -228], [150, -228], [-160, -170], [150, -170]].forEach(([a, b]) => { sp1.moveTo(a + 4, b); sp1.arc(a, b, 4, 0, 7); }); blak(sp1, 2, BLA, .7);
+  // bortre hjulet skymtar
+  const hj2 = new Path2D(); hj2.arc(-14, -HJ - 4, HJ, Math.PI * 1.02, Math.PI * 1.98); blak(hj2, 3, BLA, .4);
+  // hjulet
+  const rot = o.rot || 0;
+  const hj = new Path2D(); hj.arc(0, -HJ, HJ, 0, 7); hj.arc(0, -HJ, HJ - 16, 0, 7, true);
+  fyll(hj, TRA2); blak(hj, 4, BLA);
+  const ek = new Path2D();
+  for (let i = 0; i < 8; i++) { const a = rot + i * Math.PI / 4; ek.moveTo(Math.cos(a) * 18, -HJ + Math.sin(a) * 18); ek.lineTo(Math.cos(a) * (HJ - 16), -HJ + Math.sin(a) * (HJ - 16)); }
+  x.save(); x.strokeStyle = TRA2; x.lineWidth = lw(9); x.stroke(ek); x.restore(); blak(ek, 2.8, BLA);
+  const nav = new Path2D(); nav.arc(0, -HJ, 18, 0, 7); fyll(nav, LJBLA2); blak(nav, 3, BLA);
+  const nv = new Path2D(); nv.arc(0, -HJ, 6, 0, 7); fyll(nv, BLA);
+  // närmre skakeln
+  skakel(0, 1);
+  // ögla vid spetsen
+  const og = new Path2D(); og.arc(sp[0], sp[1] + 3, 7, 0, 7); blak(og, 2.6, BLA);
+  x.restore();
+}
+
+// ---------- Vägen ----------
+function vag(gy, alfa) {
+  x.save(); x.globalAlpha *= (alfa === undefined ? 1 : alfa);
+  const v = new Path2D(); v.moveTo(-20, gy); v.bezierCurveTo(300, gy - 3, 700, gy + 3, 1100, gy); blak(v, 4.5, BLA);
+  const r = slump(gy | 0), st = new Path2D();
+  for (let i = 0; i < 14; i++) { const a = r() * 1080, b = gy + 18 + r() * 70; st.moveTo(a, b); st.lineTo(a + 18 + r() * 40, b); }
+  blak(st, 2, BLA, .45);
+  const gras = new Path2D();
+  [40, 470, 1000].forEach(a => { [-14, -4, 6, 14].forEach((d, i) => { gras.moveTo(a + d, gy); gras.quadraticCurveTo(a + d * 1.4, gy - 14, a + d * 2 + (i - 1.5) * 3, gy - 26 - (i % 2) * 8); }); });
+  blak(gras, 2.4, BLA, .7);
+  const sten = new Path2D(); [[620, 30], [880, 52], [190, 44]].forEach(([a, b]) => { sten.moveTo(a + 9, gy + b); sten.ellipse(a, gy + b, 9, 5, 0, 0, 7); }); blak(sten, 2, BLA, .55);
+  x.restore();
+}
+// Jordskikt i närbild (marken i genomskärning)
+function mark(gy) {
+  const p = new Path2D(); p.rect(-10, gy, 1100, 70); fyll(p, JORD);
+  skraff(p, -.8, 14, BLA, 1.6, .3, [-10, gy, 1100, gy + 70]);
+  const kant = new Path2D(); kant.moveTo(-10, gy); kant.bezierCurveTo(300, gy - 2, 700, gy + 2, 1100, gy); blak(kant, 5, BLA);
+  const und = new Path2D(); und.moveTo(-10, gy + 70); und.lineTo(1100, gy + 70); blak(und, 2.4, BLA, .5);
+  const r = slump(33), st = new Path2D(); for (let i = 0; i < 16; i++) { const a = r() * 1080, b = gy + 14 + r() * 46, rr = 4 + r() * 8; st.moveTo(a + rr, b); st.ellipse(a, b, rr, rr * .6, r(), 0, 7); }
+  blak(st, 2, BLA, .55);
+}
+
+// ---------- Uppställningen: häst + vagn ----------
+const G0 = 1180, HX0 = 640, CX0 = 185;
+function lage(e) {   // e = 0 ihop, 1 isärdraget
+  const HX = HX0 + 40 * e, HG = G0 - 350 * e, CX = CX0 + 20 * e, CG = G0 + 110 * e;
+  const krage = harTill(HX, HG, 1, KRAGE);
+  const spets = [HX0 + KRAGE[0] + 20 * e, G0 + KRAGE[1] + 110 * e];
+  const fram = [CX + FRAM[0], CG + FRAM[1]];
+  const L = Math.hypot(spets[0] - fram[0], spets[1] - fram[1]);
+  return { HX, HG, CX, CG, krage, spets, u: [(spets[0] - fram[0]) / L, (spets[1] - fram[1]) / L] };
+}
+function ekipage(e, o) {
+  o = o || {}; const p = lage(e);
+  if (e < .02) vag(G0);
+  else { vag(p.CG, 1); x.save(); x.globalAlpha = 1 - mjuk(klamp(e * 3)); vag(G0); x.restore(); vag(p.HG, mjuk(klamp(e * 2 - 1))); }
+  vagn(p.CX, p.CG, 1, p.spets);
+  hast(p.HX, p.HG, 1);
+  // när de sitter ihop ritas skakelns främre del över hästens bog
+  if (e < .5) {
+    x.save(); x.globalAlpha = 1 - e * 2;
+    const a = [p.spets[0] - 150 * p.u[0], p.spets[1] - 150 * p.u[1]];
+    const s = new Path2D(); s.moveTo(a[0], a[1] + 4); s.lineTo(p.spets[0], p.spets[1] + 2);
+    x.strokeStyle = TRA2; x.lineWidth = 13; x.stroke(s); blak(s, 3, BLA);
+    x.restore();
+  }
+  return p;
+}
+const LP = 170;   // pilarnas längd i scen 2–8 (lika stora krafter)
+function parPilar(p, o) {
+  o = o || {};
+  const [ux, uy] = p.u;
+  if (o.bla !== undefined) pil(p.spets[0], p.spets[1], ux, uy, LP, BLA, { u: o.bla, w: o.wb });
+  if (o.rod !== undefined) pil(p.krage[0], p.krage[1], -ux, -uy, LP, ROD, { u: o.rod, w: o.wr });
+}
+
+// ---------- Scenerna ----------
+window.rita = (n, t) => {
+  papper();
+  const d = SLOT[n] || 4;
+  if (n === 2) {
+    rubrik('Kraft och motkraft', tona(t, 0, .3));
+    const p = ekipage(0);
+    const bu = mjuk(tona(t, .15, .5)), ru = mjuk(tona(t, 1.0, .6));
+    parPilar(p, { bla: bu, rod: ru });
+    etikett(['hästens kraft på vagnen'], 1050, G0 + 80, BLA, 'right', tona(t, .4, .3), 42);
+    etikett(['vagnens kraft på hästen'], 440, 790, ROD, 'center', tona(t, 1.4, .3), 42);
+  }
+  if (n === 6) {
+    rubrik('Newtons tredje lag');
+    const p = ekipage(0);
+    const [ux, uy] = p.u, nx = -uy, ny = ux;
+    pil(p.spets[0], p.spets[1], ux, uy, LP, BLA);
+    // den röda pilen glider in under den blå, jämförs och glider tillbaka
+    const ga = mjuk(tona(t, .3, .7)) * (1 - mjuk(tona(t, d - 1.1, .7)));
+    const off = 46;
+    const rx = p.krage[0] + ga * (LP * ux + nx * off), ry = p.krage[1] + ga * (LP * uy + ny * off);
+    pil(rx, ry, -ux, -uy, LP, ROD);
+    // två tunna lodstreck visar att ändarna står mitt för varandra
+    const lik = tona(t, 1.1, .3) * (1 - tona(t, d - 1.3, .2));
+    if (lik > 0) {
+      const ls = new Path2D();
+      [[0], [LP]].forEach(([s]) => { const a = p.spets[0] + ux * s, b = p.spets[1] + uy * s; ls.moveTo(a - nx * 16, b - ny * 16); ls.lineTo(a + nx * (off + 16), b + ny * (off + 16)); });
+      x.save(); x.setLineDash([7, 7]); blak(ls, 2.4, INK, .7 * lik); x.restore();
+      // likhetstecknet blinkar
+      const bl = .55 + .45 * Math.cos((t - 1.1) * 7);
+      const ex = p.spets[0] + ux * (LP + 58) + nx * off / 2, ey = p.spets[1] + uy * (LP + 58) + ny * off / 2;
+      const eq = new Path2D(); eq.moveTo(ex - 18, ey - 9); eq.lineTo(ex + 18, ey - 9); eq.moveTo(ex - 18, ey + 9); eq.lineTo(ex + 18, ey + 9);
+      blak(eq, 7, BLA, lik * bl);
+      etikett(['lika stora'], 1050, G0 + 84, INK, 'right', lik, 50);
+    }
+  }
+  if (n === 7 || n === 8) {
+    rubrik(n === 7 ? 'Olika föremål' : 'Två krafter, två föremål');
+    const e = n === 7 ? mjuk(tona(t, .25, 1.0)) : 1;
+    const p = ekipage(e);
+    let wb = 13, wr = 13, ab = 1, ar = 1;
+    if (n === 8) {
+      // hästens kraft på vagnen först, sedan vagnens kraft på hästen
+      const h = d * .48;
+      const pb = t < h ? Math.sin(Math.PI * klamp((t - .1) / (h - .1))) : 0;
+      const pr = t >= h ? Math.sin(Math.PI * klamp((t - h) / (d - h - .1))) : 0;
+      wb = 13 + 9 * pb; wr = 13 + 9 * pr;
+      ab = t < h ? 1 : .45 + .55 * (1 - tona(t, h, .3)); ar = t >= h ? 1 : .45;
+      ring(780, 600 - 10 * pr, 300, 245, pr > .05 ? 1 : 0, ROD);
+      ring(410, 1150, 400, 172, pb > .05 ? 1 : 0, BLA);
+    } else {
+      ring(780, 600, 300, 245, mjuk(tona(t, 1.6, .5)), ROD);
+      ring(410, 1150, 400, 172, mjuk(tona(t, 2.5, .5)), BLA);
+    }
+    x.save(); x.globalAlpha = ab; parPilar(p, { bla: 1, wb }); x.restore();
+    x.save(); x.globalAlpha = ar; parPilar(p, { rod: 1, wr }); x.restore();
+    const la = n === 7 ? tona(t, 1.2, .3) : 1;
+    etikett(['hästens kraft', 'på vagnen'], 1050, 1110, BLA, 'right', la * ab, 38);
+    etikett(['vagnens kraft på hästen'], 270, 470, ROD, 'center', la * ar, 40);
+  }
+  if (n === 10 || n === 11) {
+    // närbild på bakhoven; i slutet av scen 11 zoomas ut till scen 12:s bild
+    let z = 0;
+    if (n === 11) z = mjuk(tona(t, d - 1.15, 1.0));
+    const s = Math.exp(lerp(Math.log(3.2), Math.log(H12.s), z));
+    const P = lerp(600, H12.x + H12.s * BAKHOV, z), gy = lerp(1056, H12.g, z);
+    const tryck = n === 10 ? 12 * mjuk(tona(t, .25, .9)) : 12;
+    const kx = P - tryck * s;                      // kontaktpunkten flyttar med hoven
+    const ox = P - BAKHOV * s;
+    if (z < 1) { x.save(); x.globalAlpha = 1 - z; mark(gy); x.restore(); }
+    if (z > 0) vag(gy, z);
+    // jordkokan som knuffas bakåt, och smulor som sprätter
+    const ka = n === 10 ? mjuk(tona(t, .3, 1.2)) : 1;
+    x.save(); x.globalAlpha = 1 - z;
+    const kx0 = kx - 110 - 120 * ka, ky0 = gy - 30 - 10 * Math.sin(Math.PI * ka);
+    const kk = new Path2D();
+    kk.moveTo(kx0 - 56, gy); kk.bezierCurveTo(kx0 - 66, ky0 - 10, kx0 - 30, ky0 - 44, kx0 + 4, ky0 - 38);
+    kk.bezierCurveTo(kx0 + 40, ky0 - 34, kx0 + 56, ky0 - 6, kx0 + 50, gy); kk.closePath();
+    fyll(kk, JORD); skraff(kk, -.8, 9, BLA, 1.5, .45, [kx0 - 70, ky0 - 50, kx0 + 60, gy]); blak(kk, 3.6, BLA);
+    const gs = new Path2D(); gs.moveTo(kx0 - 20, ky0 - 38); gs.quadraticCurveTo(kx0 - 26, ky0 - 70, kx0 - 10, ky0 - 86); gs.moveTo(kx0 - 4, ky0 - 38); gs.quadraticCurveTo(kx0 + 4, ky0 - 62, kx0 + 18, ky0 - 72); blak(gs, 3, BLA);
+    const gr = new Path2D(); gr.moveTo(kx - 46, gy + 2); gr.quadraticCurveTo(kx - 100, gy - 8 * ka, kx - 150 - 80 * ka, gy + 2); blak(gr, 3, BLA, .6 * ka);
+    if (n === 10) for (let i = 0; i < 12; i++) {
+      const r = slump(i * 17 + 3), t0 = .45 + r() * 1.1, a = t - t0; if (a < 0 || a > .9) continue;
+      const px = kx - 60 - a * (260 + 200 * r()), py = gy - 18 - 170 * a + 330 * a * a;
+      const sm = new Path2D(); sm.arc(px, py, 6 + 6 * r(), 0, 7); fyll(sm, JORD); blak(sm, 2.2, BLA, .85);
+    }
+    x.restore();
+    hast(ox, gy, s, { tryck });
+    const L = lerp(300, 1.5 * ENH, z);
+    const ba = n === 10 ? 1 : 1 - .65 * mjuk(tona(t, .1, .5));
+    pil(kx, gy + 24, -1, 0, 300, BLA, { u: n === 10 ? mjuk(tona(t, .9, .6)) : 1, alfa: ba * (1 - z) });
+    etikett(['hovens kraft', 'på marken'], 420, 1180, BLA, 'center', (n === 10 ? tona(t, 1.3, .3) : ba) * klamp(1 - z * 2), 44);
+    if (n === 11) {
+      pil(kx, gy - 22 + 14 * z, 1, 0, L, ROD, { u: mjuk(tona(t, .25, .6)) });
+      etikett(['markens kraft', 'på hästen'], 790, 1180, ROD, 'center', tona(t, .7, .3) * klamp(1 - z * 2), 44);
+    }
+  }
+  if (n === 12) {
+    rubrik('Krafterna på hästen', tona(t, 0, .3));
+    const { x: HX, g: G, s: S } = H12;
+    vag(G); hast(HX, G, S, { tryck: 12 });
+    const kx = HX + S * (BAKHOV - 12), kr = harTill(HX, G, S, KRAGE);
+    const LM = 1.5 * ENH, LV = 1.0 * ENH, LR = .5 * ENH;
+    // markens kraft står kvar från scen 11
+    pil(kx, G - 8, 1, 0, LM, ROD);
+    etikett(['markens kraft på hästen'], kx + LM / 2, G + 76, ROD, 'center', tona(t, .1, .3), 44);
+    pil(kr[0], kr[1], -1, 0, LV, ROD, { u: mjuk(tona(t, .8, .6)) });
+    etikett(['vagnens kraft på hästen'], 280, 640, ROD, 'center', tona(t, 1.2, .3), 42);
+    // jämförelse: vagnens kraft läggs längs markens kraft, det som blir över är resultanten
+    const jm = mjuk(tona(t, 2.0, .5));
+    if (jm > 0) {
+      const y = G + 22;
+      const bar = new Path2D(); bar.moveTo(kx, y); bar.lineTo(kx + LV * jm, y);
+      x.save(); x.lineCap = 'butt'; x.strokeStyle = ROD; x.globalAlpha = .35; x.lineWidth = 12; x.stroke(bar); x.restore();
+      const ov = tona(t, 2.5, .3);
+      if (ov > 0) { const ob = new Path2D(); ob.moveTo(kx + LV, y - 30); ob.lineTo(kx + LV, y + 14); ob.moveTo(kx + LM, y - 30); ob.lineTo(kx + LM, y + 14); blak(ob, 3.4, INK, ov); }
+    }
+    // överskottet lyfts upp och blir den resulterande kraften
+    const lyft = mjuk(tona(t, 2.9, .7));
+    if (lyft > 0) {
+      const sx = lerp(kx + LV, HX, lyft), sy = lerp(G - 8, 520, lyft);
+      pil(sx, sy, 1, 0, LR, ROD, { streck: lyft > .98, alfa: .5 + .5 * lyft });
+    }
+    etikett(['resulterande kraft'], HX + LR / 2, 470, ROD, 'center', tona(t, 3.6, .3), 42);
+  }
+  if (n === 13) {
+    rubrik('Krafterna på vagnen', tona(t, 0, .3));
+    const CX = 330, G = 1150, S = 1.6;
+    const spets = [740, 820];
+    vag(G); vagn(CX, G, S, spets);
+    const fram = [CX + S * FRAM[0], G + S * FRAM[1]], L0 = Math.hypot(spets[0] - fram[0], spets[1] - fram[1]);
+    const u = [(spets[0] - fram[0]) / L0, (spets[1] - fram[1]) / L0];
+    const LH = 1.0 * ENH, LF = .7 * ENH, LR = .3 * ENH;
+    pil(spets[0], spets[1], u[0], u[1], LH, BLA, { u: mjuk(tona(t, .15, .6)) });
+    etikett(['hästens kraft', 'på vagnen'], 1050, 910, BLA, 'right', tona(t, .5, .3), 42);
+    pil(CX, G - 8, -1, 0, LF, FRI, { u: mjuk(tona(t, 1.6, .6)) });
+    etikett(['friktion'], CX - LF / 2, G + 76, FRI, 'center', tona(t, 2.0, .3), 44);
+    const nx = -u[1], ny = u[0];
+    const jm = mjuk(tona(t, 2.3, .5));
+    if (jm > 0) {
+      const a = [spets[0] - nx * 30, spets[1] - ny * 30];
+      const bar = new Path2D(); bar.moveTo(a[0], a[1]); bar.lineTo(a[0] + u[0] * LF * jm, a[1] + u[1] * LF * jm);
+      x.save(); x.lineCap = 'butt'; x.strokeStyle = FRI; x.globalAlpha = .4; x.lineWidth = 12; x.stroke(bar); x.restore();
+      const ov = tona(t, 2.8, .3);
+      if (ov > 0) { const ob = new Path2D(); [LF, LH].forEach(s => { const b = [spets[0] + u[0] * s, spets[1] + u[1] * s]; ob.moveTo(b[0] - nx * 44, b[1] - ny * 44); ob.lineTo(b[0] + nx * 16, b[1] + ny * 16); }); blak(ob, 3.4, INK, ov); }
+    }
+    const lyft = mjuk(tona(t, 3.0, .7));
+    if (lyft > 0) {
+      const b0 = [spets[0] + u[0] * LF, spets[1] + u[1] * LF];
+      const sx = lerp(b0[0], CX, lyft), sy = lerp(b0[1], 520, lyft);
+      pil(sx, sy, lerp(u[0], 1, lyft), lerp(u[1], 0, lyft), LR, BLA, { streck: lyft > .98, alfa: .5 + .5 * lyft });
+    }
+    etikett(['resulterande kraft'], CX + LR / 2, 470, BLA, 'center', tona(t, 3.7, .3), 42);
+  }
+};
+window.info = () => ({ enhet_px: ENH, hast: [1.5, 1.0, 0.5], vagn: [1.0, 0.7, 0.3] });
+</script></body></html>

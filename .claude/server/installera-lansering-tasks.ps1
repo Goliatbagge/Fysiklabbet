@@ -1,4 +1,4 @@
-# Registrerar de schemalagda uppgifterna för kvällens lanseringsinlägg
+﻿# Registrerar de schemalagda uppgifterna för kvällens lanseringsinlägg
 # (uttryckligt önskemål 2026-09-05: fysiknyheten vid lunch, sajtnyheter
 # och tips senare på dagen — lanseringarna bytte därför plats med
 # nyhetsjobben, som nu ligger 13:03/13:18; 2026-08-18 till 2026-09-05
@@ -28,8 +28,10 @@ if ($Avinstallera) {
 
 foreach ($u in $uppgifter) {
     $skript = Join-Path $PSScriptRoot $u.skript
-    $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-        -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$skript`""
+    # Via kor-dolt.vbs (wscript): -WindowStyle Hidden blinkar ändå till med ett svart konsolfönster.
+    $dolt = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+    $action = New-ScheduledTaskAction -Execute 'wscript.exe' `
+        -Argument "//B //Nologo `"$dolt`" powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$skript`""
     $trigger = New-ScheduledTaskTrigger -Daily -At $u.tid
     # Lokal tid UTAN tidszon i StartBoundary: New-ScheduledTaskTrigger skriver annars
     # in aktuell UTC-forskjutning, och korningen hamnar en timme fel nar klockan

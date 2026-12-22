@@ -30,8 +30,22 @@ föreslår förändringar utifrån uppmätt data — aldrig utifrån känsla.
 
 ## Kanalens läge (uppdatera detta avsnitt vid varje månadsgenomgång)
 
-Senast uppdaterat 2026-11-01 (oktoberrapporten i
-`.claude/some/rapporter/2026-10-facebook.md`). Sidan startad 2026-08-16:
+Senast uppdaterat 2026-12-01 (novemberrapporten i
+`.claude/some/rapporter/2026-11-facebook.md`). Sidan startad 2026-08-16:
+
+- **83 följare** den 1 dec (+44 i november, mer än en fördubbling).
+- **November (3–30 nov, 67 inlägg)**: 3 884 visningar, 2 941 tittare,
+  11 reaktioner, 4 delningar, cirka 6 besökarkommentarer.
+- **Korta filmer kl 16 (Labbfolket m.fl.) bär sidan**: nio filmer, 271
+  tittare per film, 83 % av månadens tittare. Hästen och vagnen 10 nov
+  fick 1 090 tittare. Utan filmer (11–28 nov) föll sidan till 8–11
+  tittare per inlägg.
+- **Lanseringsreelen (infört 1 nov) lyfte inte på Facebook**: 10,3
+  tittare per lansering mot 14,3 för stillbilderna i oktober.
+- **Nyheterna (stillbild)**: 7,6 tittare per inlägg (12,3 i oktober).
+- **Sent**: nyheten 20, 22 och 25 nov gick ut på kvällen.
+
+Äldre läge (oktoberrapporten):
 
 - **39 följare** den 1 nov (+2 i oktober).
 - **Oktober (4–31 okt, 54 inlägg)**: 2 031 visningar. Fotoinläggen 25,4

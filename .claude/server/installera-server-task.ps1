@@ -1,4 +1,4 @@
-# =====================================================================
+﻿# =====================================================================
 #  Fysiklabbet - registrerar den lokala utvecklingsservern som en
 #  schemalagd uppgift, sa att http://localhost:8000 alltid ar igang.
 #
@@ -69,10 +69,13 @@ Write-Output "Skript: $Script"
 Write-Output "Port:   $Port"
 Write-Output ''
 
-$Argument = '-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "{0}" -Port {1}' -f $Script, $Port
+# Via kor-dolt.vbs (wscript): powershell.exe -WindowStyle Hidden blinkar anda
+# till med ett svart konsolfonster vid varje korning - wscript gor det inte.
+$Dolt     = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+$Argument = '//B //Nologo "{0}" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{1}" -Port {2}' -f $Dolt, $Script, $Port
 if ($Natverk) { $Argument += ' -Natverk' }
 
-$Action = New-ScheduledTaskAction -Execute 'powershell.exe' `
+$Action = New-ScheduledTaskAction -Execute 'wscript.exe' `
                                   -Argument $Argument `
                                   -WorkingDirectory $Repo
 

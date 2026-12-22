@@ -2279,6 +2279,15 @@ simulering, på startsidan och i ett nyhetsbrev (påpekat 2026-08-29).
   sammanfattad 2026-11-19). Ber användaren om **lättläst** text gäller
   `.claude/lattlast.md` (MTM:s råd), som går längre. Projektets egna
   typografiregler går före i båda.
+- **Provuppgifter skrivs med tydligt och enkelt språk** (användarkrav
+  2026-12-07), i matematik och fysik: prov, diagnoser, övningar, exempel
+  och övningsblad. Elever med lässvårigheter eller annat modersmål ska
+  prövas på ämnet, inte på språket. Tillämpningsuppgifter får ha längre
+  text, men ingen formulering får gå att läsa på två sätt, och krångliga
+  ord som INTE ingår i kursen byts mot vardagsord ("används", inte
+  "nyttjas"). Kursens begrepp (interferens, diffraktion, derivata …)
+  står förstås kvar. Läs varje uppgift en gång till med frågan: finns
+  ett enklare ord, kan meningen missförstås?
 - **"I vila", aldrig "i ro".** "Hålla kuben i ro" är en översättning av
   engelskans *at rest*; på svenska är ett föremål *i vila* eller *står
   still* (påpekat 2026-12-02, fy1-5.5). "I lugn och ro" och "i ro och mak"
@@ -4164,6 +4173,12 @@ fysikfigurer). Dessa fel har ALLA förekommit och rättats i stor skala
    sidans mittpunkt, med ändpunkterna symmetriskt på var sin sida om
    sidan (± ~4 px längs sidans normal; flera streck förskjuts ~2,5 px
    längs sidan). Ett streck som lutar längs sidan är fel.
+5b. **Lika vinklar får ett streck på respektive båge** (användarkrav
+   2026-10-29). Vertikalvinklar, likbelägna vinklar och andra vinklar som
+   är lika stora markeras med ett kort streck tvärs över bågen, mitt på
+   den och riktat mot hörnet (radiellt). Ett andra par lika vinklar får
+   två streck, ett tredje tre. Gäller teorifigurer, övningsfigurer,
+   pennscener och lösningsfilmer. Räta vinklar behåller sin fyrkant.
 6. **Skalenlighet**: sträckor som påstås/markeras lika ritas LIKA LÅNGA;
    vinklar ritas nära sina angivna gradtal; likformiga figurer ritas
    likformiga (samma form, olika skala); längdförhållanden i uppgiften

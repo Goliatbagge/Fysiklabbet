@@ -326,17 +326,11 @@ STOPPA. VÄNTA.
 
 ## STEG 5: KARAKTÄRSARK
 
-När användaren skriver "nästa", fråga exakt:
+Båda arken finns redan i `.claude/video/karaktarer/`. Ställ därför ingen
+fråga om karaktärsarket (användarens beslut 2026-11-05): när användaren
+skriver "nästa" efter STEG 4 går du direkt till STEG 6.
 
-"Har du redan [NILS/MALIN]s karaktärsark sparat? Svara 'ja' eller 'nej'."
-
-(Båda arken finns i `.claude/video/karaktarer/`, så svaret är normalt ja.)
-
-STOPPA. VÄNTA.
-
-Vid "ja": hoppa direkt till STEG 6.
-
-Vid "nej": skriv en bildprompt (engelska) för ett karaktärsark i 16:9,
+Bara om huvudfigurens ark saknas i `karaktarer/`: skriv en bildprompt (engelska) för ett karaktärsark i 16:9,
 oavsett filmens format (arket återanvänds i alla filmer och är bara en
 referens för hur figuren ser ut), på ren cream squared notebook paper utan
 miljöer. Säg att arket ska laddas upp som referensbild i videoverktyget,
@@ -434,7 +428,10 @@ inställningar och värden som ska ställas in, vad som ska synas under
 scenens sekunder och hur bilden beskärs till det valda formatet. Värdena
 ska vara exakt desamma som i manuset och faktakontrollen.
 
-Avsluta med exakt:
+Stanna INTE här (användarens beslut 2026-11-05): har du repot och
+Chrome-verktygen genererar du själv AI-klippen i Google Flow direkt efter
+scenplanen, enligt `produktion.md` steg 4–6, och går sedan vidare till
+STEG 7. Bara utan de verktygen avslutar du med exakt:
 
 "Skriv 'nästa' när klippen är klara, så får du redigeringsplanen."
 

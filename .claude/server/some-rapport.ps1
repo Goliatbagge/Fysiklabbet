@@ -50,6 +50,12 @@ if (-not (Get-Process chrome -ErrorAction SilentlyContinue)) {
     Start-Sleep -Seconds 20
 }
 
+# Rör inte Telegram-kanalen. Telegram-pluginens MCP-server dödar den
+# befintliga getUpdates-pollaren vid start (server.ts rad 62+) och tar den
+# med sig när jobbet slutar — det sänkte starta-telegram.cmd-sessionen.
+# Utan token avslutar servern direkt (rad 47-54), före den koden.
+$env:TELEGRAM_STATE_DIR = Join-Path $env:TEMP 'telegram-ingen-kanal'
+
 $claude = 'C:\Users\sam_s\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe'
 if (-not (Test-Path $claude)) {
     # Winget-sökvägen kan ändras vid uppdatering - falla tillbaka på PATH.
@@ -63,7 +69,7 @@ $verktyg = @(
     'Read'
     'Grep'
     'Glob'
-    'Write(.claude/some/rapporter/*)'
+    # Edit-regler täcker även Write; Write(sökväg) matchas inte alls.
     'Edit(.claude/some/rapporter/*)'
     'Edit(.claude/agents/facebook-agent.md)'
     'Edit(.claude/agents/instagram-agent.md)'
@@ -73,9 +79,18 @@ $verktyg = @(
 Set-Location $repo
 # --chrome är obligatoriskt: utan flaggan får en headless session aldrig
 # Chrome-MCP-verktygen (missarna 2026-08-17/19).
+# claude.exe skriver UTF-8. Utan detta avkodar PowerShell 5.1 utdata med
+# konsolens OEM-teckentabell och å/ä/ö blir "├ñ" i sammanfattningen.
+[Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+# stderr (varningar) hålls isär från stdout så att de bara hamnar i loggen,
+# inte överst i sammanfattningsfilen.
 . (Join-Path $PSScriptRoot 'claude-token.ps1')   # langlivad nyckel, se filen
-$ut = & $claude --chrome -p '/some-rapport' --allowedTools $verktyg 2>&1 | Out-String
+$res = & $claude --chrome -p '/some-rapport' --allowedTools $verktyg 2>&1
 $kod = $LASTEXITCODE
+$ut  = ($res | Where-Object { $_ -isnot [Management.Automation.ErrorRecord] }) | Out-String
+$fel = ($res | Where-Object { $_ -is [Management.Automation.ErrorRecord] } |
+        ForEach-Object { $_.Exception.Message }) -join "`r`n"
+if ($fel) { Logga "stderr: $fel" }
 Logga $ut.Trim()
 
 # Sammanfattningen sparas som en läsbar fil och notisen pekar på den —

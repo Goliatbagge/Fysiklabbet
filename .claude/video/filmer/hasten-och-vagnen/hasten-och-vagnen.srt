@@ -1,0 +1,66 @@
+1
+00:00:00,300 --> 00:00:02,620
+En häst drar en vagn framåt.
+
+2
+00:00:02,870 --> 00:00:06,070
+Vagnen drar lika hårt
+bakåt i hästen.
+
+3
+00:00:06,320 --> 00:00:09,120
+Borde inte häst och vagn
+stå stilla då?
+
+4
+00:00:09,370 --> 00:00:11,520
+Vad tror du?
+
+5
+00:00:11,770 --> 00:00:13,610
+Ändå kommer de iväg.
+
+6
+00:00:13,860 --> 00:00:17,860
+Enligt Newtons tredje lag
+är krafterna lika stora.
+
+7
+00:00:18,110 --> 00:00:22,030
+Men kraft och motkraft
+verkar på olika föremål.
+
+8
+00:00:22,280 --> 00:00:26,600
+Hästens kraft på vagnen,
+vagnens kraft på hästen.
+
+9
+00:00:26,850 --> 00:00:29,890
+Titta först på krafterna
+som verkar på hästen.
+
+10
+00:00:30,140 --> 00:00:33,340
+Hästen trycker hovarna
+bakåt mot marken.
+
+11
+00:00:33,590 --> 00:00:36,550
+Då trycker marken
+hästen framåt.
+
+12
+00:00:36,800 --> 00:00:41,360
+Marken trycker framåt hårdare
+än vagnen drar bakåt.
+
+13
+00:00:41,610 --> 00:00:45,930
+Och hästen drar vagnen hårdare
+än friktionen håller emot.
+
+14
+00:00:46,180 --> 00:00:49,460
+Kraft och motkraft
+tar aldrig ut varandra.

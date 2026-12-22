@@ -28,6 +28,7 @@ BIND = sys.argv[2] if len(sys.argv) > 2 else '127.0.0.1'
 LOKALA_MAPPAR = {
     'genomgångar', 'uppgifter', 'kursprovsuppgifter', 'np',
     'docs-vault', '.git', 'tillfälligt', 'kurslitteratur', 'tyngdpunkten',
+    'helsingfors',
 }
 
 
@@ -50,7 +51,45 @@ class NoCacheHandler(SimpleHTTPRequestHandler):
         if self._sparrad():
             self.send_error(404, 'Not Found')
             return None
+        # Range-anrop (206): utan dem spelar Safari på iPhone inte upp video,
+        # och ingen webbläsare kan spola i en film.
+        self._range_kvar = None
+        rng = self.headers.get('Range', '')
+        path = self.translate_path(self.path)
+        if rng.startswith('bytes=') and os.path.isfile(path):
+            try:
+                a, b = rng[6:].split(',')[0].strip().split('-')
+                size = os.path.getsize(path)
+                start = int(a) if a else size - int(b)
+                end = int(b) if a and b else size - 1
+                end = min(end, size - 1)
+                if start < 0 or start > end:
+                    raise ValueError
+            except ValueError:
+                self.send_error(416, 'Range Not Satisfiable')
+                return None
+            f = open(path, 'rb')
+            f.seek(start)
+            self.send_response(206)
+            self.send_header('Content-type', self.guess_type(path))
+            self.send_header('Accept-Ranges', 'bytes')
+            self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+            self.send_header('Content-Length', str(end - start + 1))
+            self.end_headers()
+            self._range_kvar = end - start + 1
+            return f
         return super().send_head()
+
+    def copyfile(self, source, outputfile):
+        if self._range_kvar is None:
+            return super().copyfile(source, outputfile)
+        kvar = self._range_kvar
+        while kvar > 0:
+            buf = source.read(min(65536, kvar))
+            if not buf:
+                break
+            outputfile.write(buf)
+            kvar -= len(buf)
 
 
 def lokal_ip():
@@ -70,4 +109,8 @@ if __name__ == '__main__':
     if BIND not in ('127.0.0.1', 'localhost'):
         print(f'Nätverket: http://{lokal_ip()}:{PORT}  '
               f'(spärrade mappar: {", ".join(sorted(LOKALA_MAPPAR))})')
+    # Standardkön (5) räcker inte när flera webbläsare/testskript laddar
+    # katalog.html samtidigt (ett tjugotal skript per sida): överskjutande
+    # anslutningar nekades med ERR_CONNECTION_REFUSED.
+    ThreadingHTTPServer.request_queue_size = 128
     ThreadingHTTPServer((BIND, PORT), NoCacheHandler).serve_forever()

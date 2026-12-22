@@ -44,7 +44,10 @@ function LarmaVidInloggningsfel($jobbNamn, $utskrift, $loggDir) {
     $larmFil = Join-Path $loggDir 'SOME-LARM.txt'
     $text    = "LARM $stamp - $jobbNamn kunde inte logga in (claude.exe: OAuth-sessionen utgången). Kör 'claude login' i en terminal, eller logga in i Chrome-utökningen, så att vaktens omkörning lyckas."
     Add-Content -Path $larmFil -Value $text -Encoding utf8
-    VisaNotis 'Fysiklabbet: inloggningen har gått ut!' "$jobbNamn kunde inte logga in. Kör 'claude login' nu, annars uteblir dagens inlägg." | Out-Null
+    # Flaggan säger åt snabbkollen (auth-koll.ps1 -Snabb, var tionde minut)
+    # att börja prova inloggningen, och att köra ikapp så fort den fungerar.
+    Set-Content -Path (Join-Path $loggDir 'UTLOGGAD.txt') -Value "$stamp $jobbNamn" -Encoding utf8
+    VisaNotis 'Fysiklabbet: inloggningen har gått ut!' "$jobbNamn kunde inte logga in. Starta claude i en terminal och skriv /login. Missade inlägg körs sedan ikapp av sig själva." | Out-Null
     SkickaEpostlarm 'inloggning' 'claude.exe är utloggad' (InloggningsText $jobbNamn) $loggDir | Out-Null
     return $true
 }
@@ -77,7 +80,8 @@ Kontrollera på BOSGAME:
 
 - att Chrome är igång (inte bara minimerat till ingenting efter en omstart),
 - att tillägget Claude in Chrome är aktiverat och inloggat på samma konto som claude.exe,
-- att en interaktiv session med claude --chrome hittar webbläsaren.
+- att en interaktiv session med claude --chrome hittar webbläsaren,
+- att CLAUDE_CODE_OAUTH_TOKEN INTE är satt för jobbet: med den långlivade nyckeln får claude.exe inga Chrome-verktyg (orsaken till att inget postades 31 oktober till 5 november 2026, se .claude/server/claude-token.ps1).
 
 Inlägg som uteblivit postas inte i efterhand av sig själva. Loggarna ligger i .claude\server\logg\.
 "@
@@ -92,9 +96,9 @@ Logga in igen i Kommandotolken på BOSGAME:
 
     "$exe" auth login
 
-Jobben använder i första hand den långlivade nyckeln i C:\Users\sam_s\.claude\nyhetsjobb-token.txt (se .claude/server/claude-token.ps1). Har den gått ut eller blivit ogiltig: kör "$exe" setup-token och spara den nya nyckeln i filen (bara nyckeln, en rad).
+Facebook-, Instagram- och nyhetsbrevsjobben kör på den vanliga inloggningen, eftersom den långlivade nyckeln (setup-token) stänger av Chrome-verktygen. Se .claude/server/claude-token.ps1.
 
-Inlägg som uteblivit postas inte i efterhand av sig själva. Loggarna ligger i .claude\server\logg\.
+Så fort inloggningen fungerar igen kör inloggningskollen ikapp av sig själv (inom tio minuter): dagens missade Facebook- och Instagram-inlägg via SoMe-vakten och nyhetsjobbets kontroll av svaren på granskningsmejlen. Loggarna ligger i .claude\server\logg\.
 "@
 }
 

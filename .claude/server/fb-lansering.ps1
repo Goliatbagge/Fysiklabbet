@@ -1,4 +1,4 @@
-# Kör Facebook-lanseringsjobbet: startar en headless Claude Code-session
+﻿# Kör Facebook-lanseringsjobbet: startar en headless Claude Code-session
 # som följer .claude/commands/fb-lansering.md (ev. inlägg om större
 # lanseringar på sajten, på sidan facebook.com/fysiklabbet).
 #
@@ -36,6 +36,12 @@ if (-not (Get-Process chrome -ErrorAction SilentlyContinue)) {
 $antalFonster = AterstallChromeFonster
 if ($antalFonster -gt 0) { Logga "Aterstallde $antalFonster minimerade Chrome-fonster." }
 
+# Rör inte Telegram-kanalen. Telegram-pluginens MCP-server dödar den
+# befintliga getUpdates-pollaren vid start (server.ts rad 62+) och tar den
+# med sig när jobbet slutar — det sänkte starta-telegram.cmd-sessionen.
+# Utan token avslutar servern direkt (rad 47-54), före den koden.
+$env:TELEGRAM_STATE_DIR = Join-Path $env:TEMP 'telegram-ingen-kanal'
+
 $claude = 'C:\Users\sam_s\AppData\Local\Microsoft\WinGet\Packages\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe\claude.exe'
 if (-not (Test-Path $claude)) {
     # Winget-sökvägen kan ändras vid uppdatering - falla tillbaka på PATH.
@@ -64,6 +70,7 @@ $verktyg = @(
 
 Set-Location $repo
 . (Join-Path $PSScriptRoot 'claude-token.ps1')   # langlivad nyckel, se filen
+. (Join-Path $PSScriptRoot 'dagens-rubrik.ps1'); SakerstallDagensRubrik   # datumrubrik i logg.md, se filen
 $ut = & $claude --chrome -p '/fb-lansering' --allowedTools $verktyg 2>&1 | Out-String
 Logga $ut.Trim()
 $exitKod = $LASTEXITCODE

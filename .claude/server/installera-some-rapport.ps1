@@ -19,7 +19,9 @@ if ($Avinstallera) {
 }
 
 $skript = Join-Path $PSScriptRoot 'some-rapport.ps1'
-$kommando = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$skript`""
+# Via kor-dolt.vbs (wscript): -WindowStyle Hidden blinkar ändå till med ett svart konsolfönster.
+$dolt = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+$kommando = "wscript.exe //B //Nologo `"$dolt`" powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$skript`""
 
 schtasks.exe /create /f /tn $namn /tr $kommando /sc monthly /d 1 /st 10:03 | Out-Null
 if ($LASTEXITCODE -ne 0) { Write-Host "FEL: schtasks misslyckades (exit $LASTEXITCODE)."; exit 1 }

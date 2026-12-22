@@ -1,4 +1,4 @@
-# Registrerar den schemalagda uppgiften "Fysiklabbet Facebook-inlagg":
+﻿# Registrerar den schemalagda uppgiften "Fysiklabbet Facebook-inlagg":
 # kör fb-daglig.ps1 varje dag vid lunch 13:03, endast när användaren är
 # inloggad (interaktivt — Chrome med Claude-utökningen krävs).
 # (Tidshistorik: 07:33 fram till 2026-08-27, sedan 19:33 som kvällstest,
@@ -18,8 +18,10 @@ if ($Avinstallera) {
 }
 
 $skript = Join-Path $PSScriptRoot 'fb-daglig.ps1'
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$skript`""
+# Via kor-dolt.vbs (wscript): -WindowStyle Hidden blinkar ändå till med ett svart konsolfönster.
+$dolt = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' `
+    -Argument "//B //Nologo `"$dolt`" powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$skript`""
 $trigger = New-ScheduledTaskTrigger -Daily -At 13:03
 # Lokal tid UTAN tidszon i StartBoundary: New-ScheduledTaskTrigger skriver annars
 # in aktuell UTC-forskjutning, och korningen hamnar en timme fel nar klockan

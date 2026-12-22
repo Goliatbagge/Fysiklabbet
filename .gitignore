@@ -69,6 +69,9 @@ figur-preview.html
 # Käll-PDF:er för nationella prov — endast lokala
 /NP/
 
+# Konferensmaterial (NGGN Finland 2026) med deltagarlista — endast lokalt
+/Helsingfors/
+
 # Diagnoser och prov med facit och bedömningsanvisningar (byggs av
 # .claude/bygg-diagnos*.js). Får aldrig hamna på sajten, där elever
 # skulle kunna läsa facit före provet.

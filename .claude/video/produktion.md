@@ -275,7 +275,8 @@ Business Suite: `https://business.facebook.com/latest/posts/published_posts?asse
 
 ## Steg 12: Länken i första kommentaren på Facebook
 
-Facebook-texten lovar en länk i första kommentaren. Lägg en engångsuppgift
+Facebook-texten lovar en länk i första kommentaren. Lägg ALLTID, utan att
+fråga, en engångsuppgift (Sams stående beslut 2026-11-07)
 med `create_scheduled_task` (`fireAt` = publiceringen + 15 minuter) som
 öppnar reelen som sidan Fysiklabbet och skriver
 "Testa själv i simuleringen X: https://fysiklabbet.se/…". Kopiera prompten

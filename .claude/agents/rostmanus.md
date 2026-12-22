@@ -93,9 +93,12 @@ hittar du ett uttryck som saknas, lägg till det här när du är klar.
 | 20/10 | tjugo delat med tio; *eller* tjugo genom tio |
 | Δy / Δx | delta y genom delta x; *hellre:* förändringen i y delat med förändringen i x |
 | x² | x i kvadrat; x upphöjt till två |
+| sin² α, cos² α | sinus kvadrat alfa, cosinus kvadrat alfa (aldrig "sinus alfa i kvadrat", som låter som (sin α)² skrivet på ett annat sätt; användarkrav 2026-12-03) |
+| A · sin(ω · t), cos(ω · t) | A gånger sinus omega T, cosinus omega T (aldrig "sinus av" eller "cosinus av"; användarkrav 2026-12-04) |
 | √9 | roten ur nio |
 | 3,5 | tre komma fem |
-| 0,25 | noll komma tjugofem |
+| 0,25 | noll komma två fem |
+| 316,43 | trehundrasexton komma fyra tre |
 | 10⁶ | tio upphöjt till sex |
 | 2 000 | tvåtusen |
 | f(x) | f av x |
@@ -127,6 +130,13 @@ Regler bakom tabellen:
   långt uttryck i två meningar hellre än att läsa en lång rad: "Vi sätter
   in det. Tio är lika med två gånger två plus m."
 - **Decimaltecken är alltid "komma".** Aldrig punkt, aldrig "och".
+- **⛔ Decimalerna läses siffra för siffra** (användarkrav 2026-11-14):
+  0,85 är "noll komma åtta fem", aldrig "noll komma åttiofem"; 316,43 är
+  "trehundrasexton komma fyra tre", 2,11 är "två komma ett ett", 1,05 är
+  "ett komma noll fem". Heltalsdelen läses som vanligt tal. "Komma
+  åttiofem" låter som ett annat tal och är dessutom tyngre att följa.
+  `node .claude/verify-rostmanus.js` ger fel på varje "komma" följt av
+  ett tal över nio.
 - **Tusental sägs som tal**: "tvåtusen", "tolvtusen femhundra".
 
 ## Så låter en engagerad lärare
@@ -285,9 +295,14 @@ samma granskning.
     lg 1 "LG ett", lg 10¹² "LG tio upphöjt till tolv". Står argumentet i
     en parentes säger rösten "parentesen": lg(I/I₀) läses "LG parentesen
     I delat med I noll", aldrig "LG av kvoten I delat med I noll". Samma
-    sak med sin, cos och tan: "sinus omega T", aldrig "sinus av". Ska
+    sak med sin, cos och tan (regel 76 i `genomgangsvideor.md`).
+    **Undantag: de inversa funktionerna läses med "för"** (Sam
+    2026-12-19): sin⁻¹(a/c) blir "sinus invers för A delat med C", aldrig
+    "sinus invers parentesen A delat med C"; likadant cosinus och tangens
+    invers. Ett ensamt tal läses utan "för": "cosinus invers noll komma
+    tre" (lärdom 184 i `genomgangsvideor.md`). Ska
     begreppet förklaras i ord används hela ordet: "tio-logaritmen för ett
-    tal är …". Sök efter "LG av" och "LN av" i manuset innan rösten görs.
+    tal är …".
 20. **Ett begrepp som inte alla skolor tar upp förklaras där det sägs.**
     Ordet får stå kvar om det är korrekt, men det följs direkt av en
     förklaring med ord som alla känner igen: "Symmetrilinjen går genom
@@ -309,6 +324,204 @@ samma granskning.
 24. **Prövningen sätts in i den ursprungliga ekvationen.** "Vänsterledet
     blir …, och dä är … precis som högerledet. Dä stämmer." Inte en
     kedja inifrån och ut där eleven inte ser vilken ekvation som prövas.
+
+### Regler ur granskningen av NP Ma 1c VT 2022 (2026-10-30)
+
+25. **En ensam bokstav först i meningen kan läsas som ett ord.** "k är
+    förändringen i y …" uttalades "ka". Står variabeln först i meningen
+    stavas den som den låter: **Kå**. Inne i meningen uttalas k rätt.
+26. **Liten och stor bokstav för olika storheter: säg "lilla" och
+    "stora".** När både *r* och *R* (eller *v* och *V*, *t* och *T*)
+    förekommer hörs ingen skillnad i talet. Från det ögonblick den andra
+    beteckningen införs säger rösten "lilla r" och "stora R" varje gång,
+    och ett uttryck som π*R*² läses "pi gånger stora R i kvadrat", inte
+    "pi R kvadrat". Innan den andra beteckningen införts räcker "r".
+    **Men bara när båda står i samma ekvation eller bild** (användarkrav
+    2026-11-16): har gravitationslagen bara *G* och lägesenergin bara *g*,
+    säger rösten bara "G" i båda, utan "stora" och "lilla".
+    **Undantag: accelerationen och amplituden i en svängning**
+    (användarkrav 2026-12-04). I *a* = −ω²·*A*·sin(ω·*t*) och
+    *a*_max = ω²·*A* säger rösten bara "A", aldrig "lilla a" eller
+    "stora A": "A max är lika med omega i kvadrat gånger A".
+    Sammanhanget räcker, och "lilla" och "stora" gör meningen tung.
+27. **Motivera varför de andra alternativen stryks.** I en flervalsfråga
+    säger rösten varför, till exempel "Bara ett av alternativen är rätt.
+    Eftersom vi har hittat det kan vi stryka dom andra."
+28. **Nämn begreppet när metoden bygger på det.** Räknar lösningen med
+    motsatsen ("ett minus sannolikheten för ingen vinst") ska ordet
+    *komplementhändelse* sägas, och stå i bild.
+29. **Skriv ut varje enhetsomvandling.** "Fem tredjedels minut är en
+    minut och fyrtio sekunder" hoppar över steget många inte ser.
+    Skriv och säg hela kedjan: 5/3 min = 5/3 · 60 s = 300/3 s = 100 s =
+    1 min 40 s. Bråk framför en enhet böjs med genitiv-s: "fem
+    tredjedels minut", "trehundra tredjedels sekunder", aldrig "fem
+    tredjedelar minut" (användarkrav 2026-10-30).
+30. **Faktorisering och liknande baklängesräkning görs term för term,
+    direkt i raden.** Skriv `12x − 30 = 2(` och fyll på parentesen: rösten
+    säger "Två gånger något ska bli tolv x. Det är sex x." och `6x` skrivs
+    in, sedan "Två gånger något ska bli minus trettio. Det är minus
+    femton." och `−15)` skrivs in. Inga separata rader som
+    `2 · ? = 12x ⇒ ? = 6x`, det blir onödigt omständligt (användarkrav
+    2026-10-30, NP Ma 1c VT 2022 uppgift 10).
+
+### Regler ur granskningen av NP Ma 3c VT 2022 (2026-11-01)
+
+31. **CAS sägs "kass".** Skriv `kass` i `tal` ("I kass skriver vi …",
+    "ett kass-fönster"). Skrivet CAS läses som "sass".
+32. **Primitiv funktion: "delat med den nya exponenten".** När en
+    exponent höjs ett steg säger rösten "och vi delar med den nya
+    exponenten tre", inte bara "delar med tre". Samma ord när regeln
+    presenteras: "delat med den nya exponenten n plus ett".
+33. **Rätt talmängd i påståenden om tal.** "Ett REELLT tal i kvadrat är
+    aldrig negativt", inte "ett tal i kvadrat". Skriv likadant i bild.
+34. **Gemensamt bråkstreck.** Två bråk som slås ihop skrivs "på ett
+    gemensamt bråkstreck", aldrig bara "på ett bråkstreck".
+
+### Regler ur granskningen av NP Ma 4 VT 2022 (2026-11-07)
+
+35. **z skrivs alltid `säta` i `tal`.** Ett ensamt "z" först i meningen
+    blev "sät" (uppgift 6). Skriv "säta" varje gång, även inne i meningen
+    och i "säta-konjugat".
+36. **Namn och lånord skrivs som de uttalas.** de Moivre uttalas på
+    franska: skriv `dö Moavrs formel`. Zara uttalas som Sara (rimmar på
+    bara): skriv `Sara`. Gäller varje namn som rösten kan läsa på
+    svenska eller engelska i stället för som det ska låta.
+    **Hookes lag skrivs `Hooks lag`** (uttalas som engelskans hook,
+    "Captain Hook"). `Huks lag` blev fel: rösten sade "huks" med kort,
+    tryckt u (användarkrav 2026-12-04, fy2-2.1).
+    **Mach-konen skrivs `Mack-konen`**, så att rösten inte läser ch som
+    sje-ljud. `dopplereffekten` skrivs `doppler-effekten` och
+    `fosterdiagnostik` `foster-diagnostik`, så att leden hörs (fy2-2.12).
+    **Ord på -tion skrivs med -sjon när rösten läser dem på engelska:**
+    `repulsion` uttalades med engelskt uttal, `repulsjon` lät svenskt
+    (användarens val bland fem provljud 2026-12-14, fy2-3.5; `repulschon`
+    var näst bäst). Lyssna efter samma fel i attraktion, induktion,
+    reflektion och liknande, och pröva -sjon först.
+37. **pq-formeln har betoning på p.** Skrivet "p q-formeln" fick
+    betoningen på q ("peKU-formeln"). Skriv `pekuformeln` i ett ord, så
+    hamnar betoningen på första stavelsen som i andra svenska
+    sammansättningar.
+37b. **Förkortningar som bokstaveras skrivs som de låter, med betoningen
+    i versaler.** SMHI har betoningen på H: skriv `äss ämm HÅ i`
+    (användarkrav 2026-11-14). Lyssna efter betoningen i varje
+    bokstavsförkortning (KPI, SCB, SMHI) och skriv ut den på samma sätt
+    när rösten lägger den fel.
+37c. **Sammansatta namn delas med bindestreck så att leden hörs.**
+    Glassen Päronis i NP Ma 1b VT 2022 uppgift 5 är päron + is: skriv
+    `päron-is`, annars läser rösten ett okänt ord med fel betoning
+    (användarkrav 2026-11-14). Gäller produktnamn, ortnamn och andra
+    egennamn i uppgifterna som rösten inte känner igen.
+37d. **Facksammansättningar med fel betoning delas också med
+    bindestreck.** "Pendellängden" lästes "pendéllängden", med betoningen
+    på andra stavelsen (fy2-1.7, användarkrav 2026-12-03). Skriv
+    `pendel-längden`, så hörs pendel + längden. Gäller varje
+    sammansättning där förledet slutar på -el, -er eller -en (pendel-,
+    spänning-, fjäder-) och rösten kan läsa ihop leden till ett okänt
+    ord. Ankras bilden till ordet (`WD`) ska ankaret skrivas likadant.
+    **Bindestrecket räcker inte alltid.** Samma `pendel-längden` blev rätt
+    i en replik men fel i en annan. Hör man fel betoning en gång till:
+    skriv om så att sammansättningen försvinner, `pendelns längd`, i
+    stället för att generera samma text igen och hoppas.
+37e. **Delta skrivs `dälta` i `tal`**, med kort ä som i det grekiska
+    namnet. Skrivet "delta" läste rösten ibland "délta", som verbet att
+    delta (fy2-2.2, användarkrav 2026-12-04). Gäller Δ överallt: `dälta L`,
+    `dälta t`, `dälta L ett`. Ankras bilden till ordet ska ankaret skrivas
+    `WD(id, 'dälta L')`.
+37f. **"Vikt" i obestämd form kan läsas med långt i**, som imperfekt av
+    att vika ("en vikt svänger" blev "viiikt", fy2-2.2, användarkrav
+    2026-12-04). Skriv hellre bestämd form (`vikten`) eller ett
+    sammanhang där ordet inte kan vara ett verb. Hörs felet ändå: skriv
+    om meningen.
+38. **En skärning med den imaginära axeln anges med talet på axeln.**
+    "Linjen skär den imaginära axeln i två", inte "i två i". Axeln
+    graderas med imaginärdelen, som är ett reellt tal. Samma sak i bild:
+    "skärningen 2 med Im-axeln".
+39. **Säg vad som återstår att göra, inte bara vad som finns kvar.**
+    "Så bara ett komma nio blir kvar att sätta in", inte "blir kvar".
+    Ett avkortat decimaltal från räknaren läses "tre komma fem nio tre och
+    så vidare".
+40. **Meningen får inte gå att läsa på två sätt.** "Området mellan kurvan
+    … och x-axeln roteras kring x-axeln" kan höras som att x-axeln
+    roteras. Skriv "Området mellan x-axeln och kurvan … roteras kring
+    x-axeln", så att det som roteras står samlat först.
+
+### Regler ur granskningen av första genomgångsvideon (2026-11-14)
+
+Användaren granskade genomgången av cirkulär rörelse (fy2-1.5).
+
+41. **Ändelsen -tiell skrivs som den låter: -siell.** Rösten sa
+    "tangen-ti-ellt". Skriv **tangensiellt** i `tal`, och på samma sätt
+    potensiell, exponensiell, differensiell, essensiell. Bilden behåller
+    stavningen tangentiellt (regel 14 gäller).
+42. **En formel från en tidigare bild får en hänvisning när den används.**
+    "Vi sätter in v i kvadrat genom r" säger inte varifrån uttrycket
+    kommer, om formeln stod på förra bilden. Lägg till bisatsen: "v i
+    kvadrat genom r, från formeln för centripetalaccelerationen". Bilden
+    visar formeln igen (se `.claude/genomgangsvideor.md`).
+43. **Jämförelser och gränsvärden säger vad de gäller.** "En snäv kurva
+    kräver mer än en vid" säger inte *vad* som krävs eller under vilket
+    villkor. Skriv ut storheten och villkoret: "I en snäv kurva, alltså en
+    kurva med liten radie, är accelerationen större än i en vid kurva, om
+    farten är densamma." På samma sätt får "den minsta farten" sitt
+    villkor: "den minsta farten i det övre läget, för att vikten precis
+    ska ta sig runt". Testet: kan eleven fråga "mer av vad?" eller "minst
+    för vad?" Då saknas något.
+44. **Storheten heter samma sak hela vägen.** *T* är **periodtid**, aldrig
+    bara "period" (användarkrav 2026-11-14). Har en storhet ett namn i
+    bilden ska rösten använda exakt samma namn.
+45. **Ett nytt resultat sägs som ett resultat.** När en härledning ger en
+    ny formel räcker inte "kvar står omega i kvadrat gånger r". Lägg en
+    egen replik, ankrad på ögonblicket då formeln förs upp i rutan, som
+    säger vad vi har fått: "En alternativ formel för
+    centripetalaccelerationen är alltså omega i kvadrat gånger r."
+    (användarkrav 2026-11-15).
+
+### Regler ur granskningen av NP Ma 3b VT 2022 (2026-11-15)
+
+46. **Konsonanter som sväljs i en sammansättning: dela med bindestreck.**
+    Rösten sa "fyhörningen" utan r. Skriv `fyr-hörningen` i `tal`, och
+    på samma sätt där ett ljud kan försvinna i skarven mellan två led
+    (regel 37c gäller samma knep för namn). Lyssna särskilt på
+    sammansättningar där första ledet slutar på r, l eller n.
+47. **Betona verbet när handlingen är poängen.** "Vi prövar på räknaren"
+    fick betoningen på "på". Står det något nytt som görs (prövar,
+    kontrollerar, sätter in) skrivs verbet i versaler: "Vi PRÖVAR på
+    räknaren". Lyssna efter repliker där ett litet ord (på, i, med) fått
+    tyngden.
+48. **Säg var ett värde sätts in.** "y är hundratjugofem minus femtio"
+    säger inte varifrån uttrycket kommer. Säg vilken ekvation värdet
+    sätts in i: "Vi sätter in x lika med femtio i den andra linjens
+    ekvation, y är lika med hundratjugofem minus x." Bilden visar samma
+    ekvation, i samma färg som linjen, före insättningen.
+49. **Förklara varför ett uttryck ser ut som det gör när det ställs upp.**
+    En målfunktion, ett villkor eller en modell som skrivs direkt ur
+    uppgiftstexten får en mening om varje term: "Varje kudde av modell A
+    ger femhundra kronor i vinst, så x kuddar ger femhundra x." Bilden
+    visar förklaringen som textrader under uttrycket.
+
+### Regler ur provlyssningen av Energi och gravitation (2026-11-16)
+
+50. **⛔ Bokstäver skrivs som VERSALER, aldrig fonetiskt.** "eff ge",
+    "em", "ve", "eff ce", "em jot", "e pe" lästes som ord: "ge" blev
+    verbet ge ("je"), "em" blev "e ämm", "ve" blev "ve e", "ce" blev
+    "se e", "jot" blev "jått". Skriv **F G, F C, F S, M ett, M två, M J,
+    V, G, R, R J, E P, E K**: versaler ger bokstavsnamnen med hårt G.
+    Bara **hå** och **bé** (punkt 24 i genomgangsvideor.md) och **Kå**
+    först i en mening (punkt 25) skrivs som de låter.
+51. **Ord som kan höras som ett annat ord skrivs om.** "Banans radie"
+    hördes som frukten: skriv "cirkelns radie" eller "banradien".
+    **⛔ Ordet "banans" används aldrig, i någon fras.** Felet kom tillbaka
+    i fy2-1.8 ("Banans utseende", "banans högsta punkt", tre ställen),
+    trots att regeln fanns. "Banan" i grundform uttalas rätt, så skriv om
+    med preposition: "hur banan ser ut", "den högsta punkten på banan".
+    Sök efter "banans" i manuset innan du lämnar det.
+    **"Banan" först i en sats blir också frukten:** "Hur banan ser ut"
+    lästes som frukten, medan "den högsta punkten på banan" och "i banan"
+    lät rätt. Skriv hellre om helt utan ordet ("hur bollen rör sig",
+    "kastet"), och använd "banan" bara efter en preposition.
+52. **Inga elliptiska fraser.** "Ett fall från vila höjden H" är ingen
+    mening. Skriv ut den: "Ett föremål som släpps från vila och faller
+    höjden H får farten …"
 
 ### Rösten är filmens enda ljud
 

@@ -28,6 +28,17 @@ användaren själv läser, eventuellt justerar och skickar.
    **kontakt@fysiklabbet.se** (aliaset "Sam på Fysiklabbet", inrättat
    2026-08-18), aldrig den privata gmailadressen. Kan du inte skapa
    Gmail-utkast i den aktuella miljön: spara utkastet som fil, se punkt 2.
+
+   ⚠️ **`create_draft` KAN INTE sätta avsändaren.** Verktyget har inget
+   `from`-fält, så utkastet får alltid kontots standardavsändare. Är inte
+   kontakt@fysiklabbet.se satt som standard i Gmail (Inställningar →
+   Konton och import → Skicka e-post som → "gör till standard") går svaret
+   från den privata adressen, och det syns bara om man dubbelkollar innan
+   man trycker skicka. Det hände 2026-08-24 i ett svar till en besökare.
+   **Avsluta därför ALLTID rapporten om ett Gmail-utkast med en rad som
+   ber användaren kontrollera avsändaren i utkastet innan det skickas**,
+   och skriv överst i utkastets brödtext ingenting om saken (raden hör
+   hemma i rapporten, inte i mailet).
 2. **Facebook- och Instagram-svar (och mail som reservväg):** spara
    utkastet i `.claude/svar/utkast/ÅÅÅÅ-MM-DD-<kanal>-<kort-ämne>.md`
    (t.ex. `2026-08-18-facebook-vridmoment.md`). Filen inleds med tre rader

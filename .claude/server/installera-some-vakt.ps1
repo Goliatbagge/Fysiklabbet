@@ -1,4 +1,4 @@
-# Registrerar den schemalagda uppgiften "Fysiklabbet SoMe-vakt": kör
+﻿# Registrerar den schemalagda uppgiften "Fysiklabbet SoMe-vakt": kör
 # some-vakt.ps1 kl 14:00 och 21:00 varje dag, endast när användaren är
 # inloggad (vakten kan behöva köra om Facebook-/Instagram-jobben, och de
 # kräver Chrome med Claude-utökningen i den interaktiva sessionen).
@@ -19,8 +19,10 @@ if ($Avinstallera) {
 }
 
 $skript = Join-Path $PSScriptRoot 'some-vakt.ps1'
-$action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-    -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$skript`""
+# Via kor-dolt.vbs (wscript): -WindowStyle Hidden blinkar ändå till med ett svart konsolfönster.
+$dolt = Join-Path $PSScriptRoot 'kor-dolt.vbs'
+$action = New-ScheduledTaskAction -Execute 'wscript.exe' `
+    -Argument "//B //Nologo `"$dolt`" powershell.exe -NoProfile -ExecutionPolicy Bypass -File `"$skript`""
 # Två kontroller per dag: en strax efter lunchjobben och en efter kvällsjobben.
 $triggers = @(
     (New-ScheduledTaskTrigger -Daily -At 14:00),

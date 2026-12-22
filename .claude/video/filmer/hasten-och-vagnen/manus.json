@@ -1,0 +1,22 @@
+{
+ "film": "Hästen och vagnen",
+ "figur": "Mattias",
+ "rost": "Pl7pcT0MQ5oC83oklshh",
+ "teori": "fy1-3.3",
+ "segment": [
+  {"scen": 1, "tal": "En häst drar en vagn framåt.", "undertext": "En häst drar en vagn framåt."},
+  {"scen": 2, "tal": "Vagnen drar lika hårt bakåt i hästen.", "undertext": "Vagnen drar lika hårt bakåt i hästen."},
+  {"scen": 3, "tal": "Borde inte häst och vagn stå stilla då?", "undertext": "Borde inte häst och vagn stå stilla då?"},
+  {"scen": 4, "tal": "[curious] Vad tror du?", "undertext": "Vad tror du?"},
+  {"scen": 5, "tal": "Ändå kommer dom iväg.", "undertext": "Ändå kommer de iväg."},
+  {"scen": 6, "tal": "Enligt Newtons tredje lag är krafterna lika stora.", "undertext": "Enligt Newtons tredje lag är krafterna lika stora."},
+  {"scen": 7, "tal": "Men kraft och motkraft verkar på olika föremål.", "undertext": "Men kraft och motkraft verkar på olika föremål."},
+  {"scen": 8, "tal": "Hästens kraft på vagnen, vagnens kraft på hästen.", "undertext": "Hästens kraft på vagnen, vagnens kraft på hästen."},
+  {"scen": 9, "tal": "Titta först på krafterna som verkar på hästen.", "undertext": "Titta först på krafterna som verkar på hästen."},
+  {"scen": 10, "tal": "Hästen trycker hovarna bakåt mot marken.", "undertext": "Hästen trycker hovarna bakåt mot marken."},
+  {"scen": 11, "tal": "Då trycker marken hästen framåt.", "undertext": "Då trycker marken hästen framåt."},
+  {"scen": 12, "tal": "Marken trycker framåt [emphasis] hårdare än vagnen drar bakåt.", "undertext": "Marken trycker framåt hårdare än vagnen drar bakåt."},
+  {"scen": 13, "tal": "Och hästen drar vagnen hårdare än friktionen håller emot.", "undertext": "Och hästen drar vagnen hårdare än friktionen håller emot."},
+  {"scen": 14, "tal": "Kraft och motkraft tar aldrig ut varandra.", "undertext": "Kraft och motkraft tar aldrig ut varandra."}
+ ]
+}

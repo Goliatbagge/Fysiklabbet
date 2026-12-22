@@ -962,6 +962,13 @@ Välj fälttyp efter frågan (formatet står i huvudet på `data/ovningar.js`):
   numeriska svar") går ett `value` bra, men skriv hellre om frågan och
   använd rätt fälttyp: instruktionen finns bara för att fältet var för
   snålt.
+- **`tol` är relativ, aldrig ett antal enheter.** `tol: 0.02` är 2 %, och
+  `tol: 1` på svaret 120 m godkänner allt mellan 0 och 240 m. Räknade svar
+  ska ha 0.01 till 0.02 (standard 0.02), och ett heltal som är exakt så liten
+  marginal att talet bredvid underkänns: högst 0.6 delat med svaret. Ett
+  svar som är rätt avrundat godkänns ändå av sidan. Större marginal än 5 %
+  är bara för svar som läses av ur en graf, bestäms ur mätvärden eller
+  uppskattas, och uppgiften läggs då i `STOR_MARGINAL` i skriptet.
 - **Kör `node .claude/verify-svarsfalt.js` före commit.** Den ger fel när
   frågan ber om par men fälten rättas var för sig, när frågan ber om alla
   lösningar men fältet tar ett enda tal, och när lösningsfälten är

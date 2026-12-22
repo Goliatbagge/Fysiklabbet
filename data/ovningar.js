@@ -31,7 +31,8 @@
 // 1) Räkneuppgift med numeriskt svar (auto-rättning via talvärde):
 //      answer: { value: 24, unit: 'km/h', tol: 0.02 }
 //    Eleven skriver bara värdet — enheten visas som hint till höger om
-//    input-fältet. tol är relativ tolerans (default 0.02 = 2 %).
+//    input-fältet. tol är relativ tolerans (default 0.02 = 2 %), ALDRIG ett
+//    antal enheter: tol: 1 på svaret 120 godkänner allt mellan 0 och 240.
 //
 // 1b) Räkneuppgift med deluppgifter (a, b, c …): ett svarsfält per
 //    deluppgift, så att eleven aldrig behöver välja vilken deluppgift
@@ -84251,6 +84252,7 @@ ${makeOscillation({ A: 170, omega: 2*Math.PI*60, tMax: 0.06, yTicks: [-170, 0, 1
 
 a) Teckna ett uttryck för hur spänningen $u$ varierar med tiden $t$.<br>b) Bestäm spänningens effektivvärde $U$.`,
             answer: { value: 120, unit: 'V' },
+            delsvar: [{ del: 'a', etikett: '$u =$' }, { del: 'b', value: 120, unit: 'V', etikett: '$U =$' }],
             solution: `**a)** Momentanspänningen är
 
 $$ u = \\hat{u} \\cdot \\sin(\\omega t) \\qquad (1) $$
@@ -96757,7 +96759,7 @@ Det är en etta följd av tio nollor.
             answer: { value: 64, unit: 'lager' },
             delsvar: [
                 { del: 'a', value: 64, unit: 'lager' },
-                { del: 'b', value: 102.4, unit: 'mm', tol: 0.5 },
+                { del: 'b', value: 102.4, unit: 'mm', tol: 0.005 },
             ],
             solution: `Från början finns 1 lager. Varje vikning multiplicerar antalet lager med 2, så efter $n$ vikningar är antalet lager
 
@@ -97319,7 +97321,7 @@ där negativa värden på $t$ betyder tid före klockan 12.00.<br>a) Vilket vär
             answer: { value: -3, unit: '', tol: 0.001 },
             delsvar: [
                 { del: 'a', value: -3, unit: '', tol: 0.001, etikett: 't' },
-                { del: 'b', value: 100, unit: 'st', tol: 0.5, etikett: 'antal bakterier' },
+                { del: 'b', value: 100, unit: 'st', tol: 0.005, etikett: 'antal bakterier' },
                 { del: 'c', value: 5, unit: 'h', tol: 0.01, etikett: 'tid före 12.00' },
             ],
             solution: `**a)** Klockan 09.00 är 3 timmar *före* klockan 12.00. Tid före 12.00 räknas negativt, så
@@ -97510,7 +97512,7 @@ Kontroll med ett exempel, $a = 2$ och $b = 3$: täljaren är $\\dfrac{1}{2} + \\
 $$ 0{,}01 < 2^n < 10 $$
 
 Motivera att du har hittat alla.`,
-            answer: { value: 10, unit: 'st', tol: 0.5 },
+            answer: { value: 10, unit: 'st', tol: 0.02 },
             solution: `**Insikten:** när $n$ ökar med 1 multipliceras $2^n$ med 2, och när $n$ minskar med 1 halveras $2^n$. Potensen växer alltså hela tiden när $n$ ökar. Det räcker därför att hitta det minsta och det största heltalet som fungerar; alla heltal mellan dem fungerar också, och inga andra.
 
 **Övre gränsen.** Vi söker det största $n$ med $2^n < 10$:
@@ -97569,11 +97571,11 @@ I alla tre fallen är $(-2)^n$ alltså negativt när $n$ är udda och positivt n
 <svg viewBox="0 0 344 246" width="436" height="312" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett rektangulärt A0-ark uppdelat i mindre ark. Vänstra halvan är ett A1-ark. Högra halvan är delad i ett A2-ark upptill och nedanför det ett A3-ark, ett A4-ark och två A5-ark."><rect x="4" y="4" width="168" height="238" fill="#e6eef8" stroke="#0f1620" stroke-width="1.4"/><rect x="172" y="4" width="168" height="119" fill="#f6ead9" stroke="#0f1620" stroke-width="1.4"/><rect x="172" y="123" width="84" height="119" fill="#e7f0e2" stroke="#0f1620" stroke-width="1.4"/><rect x="256" y="123" width="84" height="59.5" fill="#f3e2ea" stroke="#0f1620" stroke-width="1.4"/><rect x="256" y="182.5" width="42" height="59.5" fill="#ece7f6" stroke="#0f1620" stroke-width="1.4"/><rect x="298" y="182.5" width="42" height="59.5" fill="#ece7f6" stroke="#0f1620" stroke-width="1.4"/><rect x="4" y="4" width="336" height="238" fill="none" stroke="#0f1620" stroke-width="2.2"/><text x="88" y="128.3" font-size="15" text-anchor="middle" fill="#0f1620">A1</text><text x="256" y="68.8" font-size="15" text-anchor="middle" fill="#0f1620">A2</text><text x="214" y="187.4" font-size="14" text-anchor="middle" fill="#0f1620">A3</text><text x="298" y="157" font-size="13" text-anchor="middle" fill="#0f1620">A4</text><text x="277" y="216.5" font-size="12" text-anchor="middle" fill="#0f1620">A5</text><text x="319" y="216.5" font-size="12" text-anchor="middle" fill="#0f1620">A5</text></svg>
 
 a) Visa att ett ark i formatet A$k$ har arean $2^{-k}\\ \\mathrm{m^2}$.<br>b) Beräkna arean av ett A4-ark. Svara i cm².<br>c) Hur många A7-ark kan klippas ut ur ett A3-ark?<br>d) Skriv en formel för hur många A$m$-ark som kan klippas ut ur ett A$k$-ark, där $m > k$, och motivera den.`,
-            answer: { value: 625, unit: 'cm²', tol: 0.5 },
+            answer: { value: 625, unit: 'cm²', tol: 0.001 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 625, unit: 'cm²', tol: 0.5, etikett: 'arean' },
-                { del: 'c', value: 16, unit: 'st', tol: 0.5, etikett: 'antal A7-ark' },
+                { del: 'b', value: 625, unit: 'cm²', tol: 0.001, etikett: 'arean' },
+                { del: 'c', value: 16, unit: 'st', tol: 0.02, etikett: 'antal A7-ark' },
                 { del: 'd' },
             ],
             solution: `**a)** Varje gång arket delas mitt itu halveras arean, det vill säga den multipliceras med $\\dfrac{1}{2} = 2^{-1}$. Ett A$k$-ark får man genom att dela ett A0-ark $k$ gånger, så arean multipliceras med $2^{-1}$ totalt $k$ gånger:
@@ -99553,7 +99555,7 @@ De andra inslagen räknar något annat:
             answer: { value: 7.94, unit: 'cm', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 7.94, unit: 'cm', tol: 0.01, etikett: 'kanten' },
-                { del: 'b', value: 378, unit: 'cm²', tol: 1, etikett: 'arean' },
+                { del: 'b', value: 378, unit: 'cm²', tol: 0.005, etikett: 'arean' },
             ],
             solution: `**a)** Kalla kantlängden $s$. Volymen av en kub är $s^3$, så
 
@@ -99579,7 +99581,7 @@ Rimlighet: en kub med kanten 8 cm har arean $6 \\cdot 64 = 384\\ \\mathrm{cm^2}$
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett uppslagsverk anger jordens massa som \`5,97E24\` kg och månens massa som \`7,35E22\` kg. Hur många gånger större är jordens massa än månens? Svara med två värdesiffror.`,
-            answer: { value: 81, unit: 'gånger', tol: 0.5 },
+            answer: { value: 81, unit: 'gånger', tol: 0.007 },
             solution: `Skriv om E-notationen till grundpotensform:
 
 $$ m_\\text{jorden} = 5{,}97 \\cdot 10^{24}\\ \\mathrm{kg} \\qquad m_\\text{månen} = 7{,}35 \\cdot 10^{22}\\ \\mathrm{kg} $$
@@ -99619,7 +99621,7 @@ Räknaren i bråkläge visar samma sak, $\\dfrac{11}{10}$, som i decimalform är
             level: 2,
             hjalpmedel: 'räknare',
             question: `Beräkna $\\dfrac{2{,}4 \\cdot 10^{5} \\cdot 3{,}0 \\cdot 10^{-2}}{1{,}6 \\cdot 10^{-3}}$ med räknaren. Skriv svaret i grundpotensform.`,
-            answer: { value: 4500000, unit: '', tol: 1 },
+            answer: { value: 4500000, unit: '', tol: 0.001 },
             solution: `Med E-notation slås talen in som \`2.4E5\`, \`3.0E-2\` och \`1.6E-3\`. Täljaren är en produkt av två tal och kan skrivas inom parentes för säkerhets skull:
 
 \`(2.4E5*3.0E-2)/1.6E-3\`
@@ -99863,9 +99865,9 @@ Ett tal mellan $10^{32}$ och $10^{33}$ har 33 siffror, och ett tal mellan $10^{3
             level: 3,
             hjalpmedel: 'räknare',
             question: `Arvid avrundar $\\sqrt{7}$ till 2,65 och använder sedan det avrundade värdet för att beräkna $\\left(\\sqrt{7}\\right)^8$.<br>a) Vilket värde får Arvid, och vilket är det exakta värdet av $\\left(\\sqrt{7}\\right)^8$?<br>b) Hur många procent för stort blir Arvids svar? Svara med två värdesiffror.<br>c) Arvids värde på $\\left(\\sqrt{7}\\right)^2$ blir bara 0,3 % för stort. Förklara varför felet blir större när exponenten är 8.`,
-            answer: { value: 2432, unit: '', tol: 1 },
+            answer: { value: 2432, unit: '', tol: 0.001 },
             delsvar: [
-                { del: 'a', value: 2432, unit: '', tol: 1, etikett: 'Arvids värde' },
+                { del: 'a', value: 2432, unit: '', tol: 0.001, etikett: 'Arvids värde' },
                 { del: 'a', value: 2401, unit: '', tol: 0.001, etikett: 'exakt värde' },
                 { del: 'b', value: 1.3, unit: '%', tol: 0.05, etikett: 'för stort' },
                 { del: 'c' },
@@ -106040,7 +106042,7 @@ $$ x = 125 $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `Ett sparkapital på 20 000 kr växte med samma räntesats varje år, och efter 6 år var det värt 26 000 kr.<br>a) Ställ upp en potensekvation för förändringsfaktorn och bestäm räntesatsen.<br>b) Anta i stället att kapitalet växte till 26 000 kr på bara 3 år. Bestäm räntesatsen, och förklara varför den inte är dubbelt så stor som i a).<br>c) Ett kapital $K$ kr växer på $t$ år till $S$ kr. Härled en formel för räntesatsen $p$ i procent, och kontrollera formeln mot a).`,
-            answer: { value: 4.5, unit: '%', tol: 0.1 },
+            answer: { value: 4.5, unit: '%', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 4.47, unit: '%', tol: 0.03 },
                 { del: 'b', value: 9.14, unit: '%', tol: 0.02 },
@@ -106503,7 +106505,7 @@ Kontroll: $4 \\cdot 4 \\cdot 4 = 64$.
             level: 2,
             hjalpmedel: 'räknare',
             question: `En bil köptes för 280 000 kr. Fem år senare var den värd 145 000 kr. Anta att värdet minskade med lika många procent varje år. Hur många procent minskade bilens värde per år? Svara med en decimal.`,
-            answer: { value: 12.3, unit: '%', tol: 0.1 },
+            answer: { value: 12.3, unit: '%', tol: 0.016 },
             solution: `Kalla förändringsfaktorn per år $x$. Varje år multipliceras värdet med $x$, så efter fem år har det multiplicerats med $x^5$:
 
 $$ 280\\,000 \\cdot x^5 = 145\\,000 $$
@@ -106534,7 +106536,7 @@ Rimlighet: värdet har nästan halverats på fem år. Fem minskningar med drygt 
 <svg viewBox="28 28 144 144" width="182" height="182" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett klot med sin medelpunkt markerad. En sträcka från medelpunkten till ytan är radien r."><circle cx="100" cy="100" r="66" fill="#f4e2bd" stroke="#0f1620" stroke-width="1.6"/><path d="M34,100 A66,16 0 0,1 166,100" fill="none" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><path d="M34,100 A66,16 0 0,0 166,100" fill="none" stroke="#0f1620" stroke-width="1.2"/><line x1="100" y1="100" x2="157.2" y2="67" stroke="#1d5fa8" stroke-width="1.8"/><circle cx="100" cy="100" r="2.6" fill="#0f1620"/><text x="118" y="75" font-size="15" text-anchor="middle" fill="#1d5fa8"><tspan font-style="italic">r</tspan></text></svg>
 
 Hur stor är badbollens radie? Svara i cm med en decimal.`,
-            answer: { value: 10.6, unit: 'cm', tol: 0.1 },
+            answer: { value: 10.6, unit: 'cm', tol: 0.018 },
             solution: `Sätt in volymen i formeln:
 
 $$ \\frac{4\\pi r^3}{3} = 5\\,000 $$
@@ -128096,7 +128098,7 @@ $$ P(\\text{högst 10 min}) = 1 - 0{,}04 = 0{,}96 $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En ljusslinga har 20 lampor som är seriekopplade. Om en enda lampa är trasig lyser ingen av lamporna. Sannolikheten att en lampa är trasig är 2&nbsp;%, oberoende av de andra lamporna. Bestäm sannolikheten att slingan inte lyser. Ange svaret i procent med två värdesiffror.`,
-            answer: { value: 33, unit: '%', tol: 0.5 },
+            answer: { value: 33, unit: '%', tol: 0.018 },
             solution: `Slingan lyser inte om minst en lampa är trasig. "Minst en" kan ske på väldigt många sätt, så vi räknar på komplementhändelsen "alla lampor fungerar".
 
 En lampa fungerar med sannolikheten $1 - 0{,}02 = 0{,}98$. Lamporna är oberoende, så sannolikheterna multipliceras:
@@ -128295,7 +128297,7 @@ $$ x = \\frac{5{,}0}{\\tan 22°} = \\frac{5{,}0}{0{,}4040\\ldots} = 12{,}37\\ldo
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett 4,2 m högt träd står på plan mark. Solen står så att trädets skugga är 6,0 m lång. Senare på dagen har skuggan vuxit till 9,5 m. Hur många grader har solens höjdvinkel SJUNKIT mellan mätningarna? Avrunda till heltal.`,
-            answer: { value: 11, unit: '°', tol: 0.1 },
+            answer: { value: 11, unit: '°', tol: 0.02 },
             solution: `**Insikten:** båda situationerna är rätvinkliga trianglar med samma motstående katet (trädet) men olika närliggande katet (skuggan). Vinklarna fås ur tangens och jämförs. (Att bestämma vinkeln ur tangensvärdet görs med räknarens inversfunktion, som nästa avsnitt fördjupar.)
 
 Första mätningen:
@@ -154373,7 +154375,7 @@ Den positiva lösningen är $x \\approx 2{,}66$.
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett fondkonto växer från 8 000 kr till 12 000 kr på 4 år. Hur stor genomsnittlig årlig ökning i procent motsvarar det? Svara med en decimal.`,
-            answer: { value: 10.7, unit: '%', tol: 0.2 },
+            answer: { value: 10.7, unit: '%', tol: 0.018 },
             solution: `Modellen $y = C \\cdot a^x$ med $y = 12\\,000$, $C = 8\\,000$ och $x = 4$:
 
 $$ 12\\,000 = 8\\,000 \\cdot a^4 $$
@@ -154408,7 +154410,7 @@ Förändringsfaktorn 1,107 motsvarar en ökning med cirka 10,7 %.
             level: 2,
             hjalpmedel: 'räknare',
             question: `Mängden av ett ämne minskar med samma faktor varje år. Efter 6 år återstår 40 % av ursprungsmängden. Hur stor är den **årliga procentuella minskningen**? Svara i procent med en decimal.`,
-            answer: { value: 14.2, unit: '%', tol: 0.3 },
+            answer: { value: 14.2, unit: '%', tol: 0.014 },
             solution: `Nyckelinsikten: "samma faktor varje år" betyder $y = C \\cdot a^x$, och "40 % återstår" ger $y = 0{,}40C$.
 
 $$ 0{,}40C = C \\cdot a^6 $$
@@ -155627,7 +155629,7 @@ $$ x \\cdot \\lg 3 = \\lg 20 \\iff x = \\frac{\\lg 20}{\\lg 3} \\approx 2{,}73 $
             level: 1,
             hjalpmedel: 'räknare',
             question: `Lös logaritmekvationen $\\lg 4x = 3{,}2$. Svara med en decimal.`,
-            answer: { value: 396.2, unit: '', tol: 1 },
+            answer: { value: 396.2, unit: '', tol: 0.005 },
             solution: `Skriv om till potensform:
 
 $$ 10^{3{,}2} = 4x $$
@@ -155702,7 +155704,7 @@ Ett negativt tal kan aldrig vara svaret, eftersom vi bara kan ta logaritmen av p
 $$ 1{,}06^x = 2 $$
 
 Lös ekvationen. Svara i år med en decimal.`,
-            answer: { value: 11.9, unit: 'år', tol: 0.1 },
+            answer: { value: 11.9, unit: 'år', tol: 0.016 },
             solution: `Vi skriver om båda led med basen 10 och förenklar med potenslagarna:
 
 $$ \\left(10^{\\lg 1{,}06}\\right)^x = 10^{\\lg 2} $$
@@ -155756,7 +155758,7 @@ Kontroll: $1{,}5^5 \\approx 7{,}6$ och $1{,}5^6 \\approx 11{,}4$, så $1{,}5^x =
             level: 2,
             hjalpmedel: 'räknare',
             question: `En population av fjällrävar består av 12 000 djur och minskar med 3 % per år. Efter hur lång tid finns det 9 000 djur kvar, om minskningen fortsätter i samma takt? Svara i år med en decimal.`,
-            answer: { value: 9.4, unit: 'år', tol: 0.1 },
+            answer: { value: 9.4, unit: 'år', tol: 0.02 },
             solution: `Förändringsfaktorn är $1 - 0{,}03 = 0{,}97$. Efter $t$ år finns $12\\,000 \\cdot 0{,}97^t$ djur kvar, så vi löser
 
 $$ 12\\,000 \\cdot 0{,}97^t = 9\\,000 $$
@@ -155812,7 +155814,7 @@ Kontroll: $x - 5 = 10^{1{,}5}$ är positivt, så logaritmen är definierad, och 
 $$ \\mathrm{pH} = -\\lg c $$
 
 där $c$ är koncentrationen av vätejoner i mol/dm³. Ett glas apelsinjuice har pH 3,4 och ett prov regnvatten har pH 6,2. Hur många gånger högre är vätejonkoncentrationen i juicen än i regnvattnet?`,
-            answer: { value: 630, unit: '', tol: 5 },
+            answer: { value: 630, unit: '', tol: 0.005 },
             solution: `Vi löser ut koncentrationen ur formeln. Multiplikation med $-1$ i båda led ger $\\lg c = -\\mathrm{pH}$, och omskrivning till potensform ger
 
 $$ c = 10^{-\\mathrm{pH}} $$
@@ -155833,7 +155835,7 @@ Rimligt: skillnaden i pH är knappt 3, och varje steg på pH-skalan motsvarar en
             level: 2,
             hjalpmedel: 'räknare',
             question: `Antalet bakterier i en odling fördubblas var femte timme. Hur lång tid tar det innan antalet bakterier har blivit 1 000 gånger så stort som från början? Svara exakt och i timmar med en decimal.`,
-            answer: { value: 49.8, unit: 'h', tol: 0.1 },
+            answer: { value: 49.8, unit: 'h', tol: 0.005 },
             solution: `Vi kallar antalet bakterier från början $N_0$. Efter 5 timmar är antalet $N_0 \\cdot 2$, efter 10 timmar $N_0 \\cdot 2^2$ och så vidare. Efter $t$ timmar har antalet fördubblats $\\dfrac{t}{5}$ gånger, så antalet är
 
 $$ N_0 \\cdot 2^{t/5} $$
@@ -155875,7 +155877,7 @@ Rimligt: tio fördubblingar ger $2^{10} = 1\\,024$, alltså drygt 1 000 gånger 
             answer: { value: 0.871, unit: '', tol: 0.001 },
             delsvar: [
                 { del: 'a', value: 0.871, unit: '', tol: 0.001, etikett: 'förändringsfaktor' },
-                { del: 'b', value: 11.4, unit: 'år', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 11.4, unit: 'år', tol: 0.017, etikett: 'tid' },
             ],
             solution: `**a)** Vi kallar förändringsfaktorn $a$. Efter sex år är värdet $240\\,000 \\cdot a^6$, så
 
@@ -156002,10 +156004,10 @@ Kontroll: med $3^x = 6$ blir $9^x = 6^2 = 36$, och vänsterledet blir $36 - 4 \\
             level: 3,
             hjalpmedel: 'räknare',
             question: `Ort A har 8 000 invånare och växer med 8 % per år. Ort B har 20 000 invånare och växer med 2 % per år. Anta att båda orterna fortsätter att växa i samma takt.<br>a) Efter hur lång tid har orterna lika många invånare? Ange tiden exakt och i år med en decimal.<br>b) Hur många invånare har var och en av orterna då?`,
-            answer: { value: 16.0, unit: 'år', tol: 0.1 },
+            answer: { value: 16.0, unit: 'år', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 16.0, unit: 'år', tol: 0.1, etikett: 'tid' },
-                { del: 'b', value: 27500, unit: 'invånare', tol: 300, etikett: 'antal invånare' },
+                { del: 'a', value: 16.0, unit: 'år', tol: 0.02, etikett: 'tid' },
+                { del: 'b', value: 27500, unit: 'invånare', tol: 0.005, etikett: 'antal invånare' },
             ],
             solution: `**a)** Efter $x$ år har ort A $8\\,000 \\cdot 1{,}08^x$ invånare och ort B $20\\,000 \\cdot 1{,}02^x$ invånare. Orterna har lika många invånare när
 
@@ -156192,7 +156194,7 @@ I båda fallen är argumentet $10 > 0$, och $\\lg 10 = 1$. Båda lösningarna g�
             delsvar: [
                 { del: 'a' },
                 { del: 'b', value: 3.16, unit: '', tol: 0.01, etikett: '$C \\approx$' },
-                { del: 'b', value: 31.6, unit: '', tol: 0.1, etikett: '$a \\approx$' },
+                { del: 'b', value: 31.6, unit: '', tol: 0.006, etikett: '$a \\approx$' },
             ],
             solution: `**a)** Eftersom $C > 0$ och $a > 0$ kan båda skrivas med basen 10: $C = 10^{\\lg C}$ och $a = 10^{\\lg a}$. Insättning i $f(x) = C \\cdot a^x$ ger
 
@@ -156552,7 +156554,7 @@ Rimligt: för negativa $x$ är $5^x$ mindre än $4^x$, och här ska $5 \\cdot 5^
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ljudnivån $L$ dB beräknas med formeln $L = 10 \\cdot \\lg \\dfrac{I}{I_0}$, där $I$ är ljudintensiteten och $I_0$ en fast referensintensitet. I en skolmatsal sitter först en klass och äter. Sedan kommer sju klasser till, så att åtta lika högljudda klasser låter samtidigt och ljudintensiteten blir åtta gånger så stor.<br>Med hur många decibel ökar ljudnivån? Svara i dB.`,
-            answer: { value: 9.0, unit: 'dB', tol: 0.1 },
+            answer: { value: 9.0, unit: 'dB', tol: 0.02 },
             solution: `Kalla intensiteten från en klass $I$. Ljudnivån är då
 
 $$ L_1 = 10 \\cdot \\lg \\frac{I}{I_0} $$
@@ -156901,7 +156903,7 @@ Fallet $k = -4$ ger roten $x = -2$, som inte uppfyller $x > 0$, och fallet $k < 
             level: 1,
             hjalpmedel: 'räknare',
             question: `Du sätter in 5 000 kr på ett konto med årsräntan 3 %. Hur mycket finns på kontot efter 10 år? Svara i hela kronor.`,
-            answer: { value: 6720, unit: 'kr', tol: 5 },
+            answer: { value: 6720, unit: 'kr', tol: 0.005 },
             solution: `Modellen $y = C \\cdot a^x$ med $C = 5\\,000$, $a = 1{,}03$ och $x = 10$:
 
 $$ y = 5\\,000 \\cdot 1{,}03^{10} = 5\\,000 \\cdot 1{,}3439\\ldots \\approx 6\\,720\\ \\mathrm{kr} $$
@@ -156932,7 +156934,7 @@ $$ \\lg 1{,}2 = x \\cdot \\lg 1{,}023 \\iff x = \\frac{\\lg 1{,}2}{\\lg 1{,}023}
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett kapital växer med 5 % per år. Efter hur många år har det **fördubblats**? Svara med en decimal.`,
-            answer: { value: 14.2, unit: 'år', tol: 0.2 },
+            answer: { value: 14.2, unit: 'år', tol: 0.014 },
             solution: `Fördubbling betyder $y = 2C$:
 
 $$ 2C = C \\cdot 1{,}05^x $$
@@ -156951,7 +156953,7 @@ $$ x = \\frac{\\lg 2}{\\lg 1{,}05} \\approx 14{,}2 $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `En bil är värd 240 000 kr och tappar 15 % av värdet varje år. Efter hur många år är värdet under 100 000 kr? Svara med en decimal.`,
-            answer: { value: 5.4, unit: 'år', tol: 0.2 },
+            answer: { value: 5.4, unit: 'år', tol: 0.02 },
             solution: `Minskning med 15 % ger förändringsfaktorn 0,85:
 
 $$ 100\\,000 = 240\\,000 \\cdot 0{,}85^x $$
@@ -156971,7 +156973,7 @@ $$ x = \\frac{\\lg(100/240)}{\\lg 0{,}85} \\approx 5{,}4 $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En bakteriekultur växer med 8 % per timme. Hur lång tid tar det innan kulturen har vuxit med **50 %**? Svara i timmar med en decimal.`,
-            answer: { value: 5.3, unit: 'h', tol: 0.15 },
+            answer: { value: 5.3, unit: 'h', tol: 0.02 },
             solution: `Nyckelinsikten: "vuxit med 50 %" betyder att nya värdet är 1,5 gånger startvärdet, inte 50 % av det.
 
 $$ 1{,}5C = C \\cdot 1{,}08^x $$
@@ -157018,7 +157020,7 @@ Faktorn 1,12 hör till en ökning med 12 %, och 0,12 skulle betyda att bara 12 %
             level: 1,
             hjalpmedel: 'räknare',
             question: `I ett naturreservat finns $2\\,400$ häckande fåglar. Antalet ökar med 6 % per år. Efter hur många år har antalet ökat till $4\\,000$ fåglar? Svara med en decimal.`,
-            answer: { value: 8.8, unit: 'år', tol: 0.1 },
+            answer: { value: 8.8, unit: 'år', tol: 0.02 },
             solution: `Antalet ökar med samma procent varje år, så vi använder modellen
 
 $$ y = C \\cdot a^x $$
@@ -157059,10 +157061,10 @@ $$ x = \\frac{\\lg \\dfrac{4\\,000}{2\\,400}}{\\lg 1{,}06} = 8{,}766\\ldots \\ap
             level: 1,
             hjalpmedel: 'räknare',
             question: `Antalet bakterier i en odling beskrivs av modellen $y = 500 \\cdot 1{,}35^x$, där $x$ är tiden i timmar.<br>a) Vad betyder talen 500 och 1,35 i modellen?<br>b) Efter hur lång tid är antalet bakterier $10\\,000$? Svara i timmar med en decimal.`,
-            answer: { value: 10.0, unit: 'h', tol: 0.1 },
+            answer: { value: 10.0, unit: 'h', tol: 0.02 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 10.0, unit: 'h', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 10.0, unit: 'h', tol: 0.02, etikett: 'tid' },
             ],
             solution: `**a)** I modellen $y = C \\cdot a^x$ är $C$ startvärdet och $a$ förändringsfaktorn. Här är $C = 500$, alltså fanns det 500 bakterier när mätningen började. Förändringsfaktorn är $a = 1{,}35 = 1 + 0{,}35$, så antalet ökar med 35 % varje timme.
 
@@ -157104,11 +157106,11 @@ ${makeDiagram({
     paths: [{ color: '#2f6fae', points: Array.from({ length: 84 }, (_, i) => [i * 0.05, 200 * Math.pow(1.5, i * 0.05)]) }],
 })}
 a) Avläs startvärdet och antalet efter en vecka, och bestäm en modell på formen $y = C \\cdot a^x$.<br>b) Bestäm algebraiskt när antalet fruktflugor är $1\\,000$. Svara i veckor med en decimal.`,
-            answer: { value: 4.0, unit: 'veckor', tol: 0.1 },
+            answer: { value: 4.0, unit: 'veckor', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 200, unit: '', etikett: '$C =$' },
                 { del: 'a', value: 1.5, unit: '', tol: 0.01, etikett: '$a =$' },
-                { del: 'b', value: 4.0, unit: 'veckor', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 4.0, unit: 'veckor', tol: 0.02, etikett: 'tid' },
             ],
             solution: `**a)** Grafen skär $y$-axeln vid 200, så startvärdet är $C = 200$. Efter en vecka avläser vi $y = 300$. Förändringsfaktorn är kvoten mellan värdet efter en vecka och startvärdet:
 
@@ -157180,9 +157182,9 @@ Uttrycket med 1,25 blandar ihop 2,5 % med 25 %, och de två första uttrycken r�
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ett hus köptes för $2\\,100\\,000$ kr år 2015 och såldes för $3\\,400\\,000$ kr år 2025. Anta att husets värde har ökat med lika många procent varje år.<br>a) Med hur många procent har värdet ökat per år? Svara med en decimal.<br>b) Anta att värdet fortsätter att öka på samma sätt. Under vilket år passerar husets värde $4\\,000\\,000$ kr?`,
-            answer: { value: 4.9, unit: '%', tol: 0.1 },
+            answer: { value: 4.9, unit: '%', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 4.9, unit: '%', tol: 0.1, etikett: 'ökning per år' },
+                { del: 'a', value: 4.9, unit: '%', tol: 0.02, etikett: 'ökning per år' },
                 { del: 'b', value: 2028, unit: '', etikett: 'år' },
             ],
             solution: `**a)** Vi räknar tiden $x$ i år från 2015 och använder modellen $y = C \\cdot a^x$ med $C = 2\\,100\\,000$. År 2025 är $x = 10$ och $y = 3\\,400\\,000$:
@@ -157258,10 +157260,10 @@ Kontroll: efter 12 år har Elin cirka 35 869 kr och Omar 35 223 kr. Efter 13 år
             level: 2,
             hjalpmedel: 'räknare',
             question: `Det radioaktiva ämnet kobolt-60 har halveringstiden 5,3 år. Det betyder att hälften av ämnet återstår efter 5,3 år.<br>a) Med hur många procent minskar mängden kobolt-60 per år? Svara med en decimal.<br>b) Hur lång tid tar det innan bara 10 % av den ursprungliga mängden återstår? Svara i år med en decimal.`,
-            answer: { value: 17.6, unit: 'år', tol: 0.1 },
+            answer: { value: 17.6, unit: 'år', tol: 0.011 },
             delsvar: [
-                { del: 'a', value: 12.3, unit: '%', tol: 0.1, etikett: 'minskning per år' },
-                { del: 'b', value: 17.6, unit: 'år', tol: 0.1, etikett: 'tid' },
+                { del: 'a', value: 12.3, unit: '%', tol: 0.016, etikett: 'minskning per år' },
+                { del: 'b', value: 17.6, unit: 'år', tol: 0.011, etikett: 'tid' },
             ],
             solution: `**a)** Kalla startmängden $C$ och förändringsfaktorn per år $a$. Efter 5,3 år återstår hälften:
 
@@ -157309,10 +157311,10 @@ Rimlighet: efter tre halveringstider, 15,9 år, återstår en åttondel, alltså
 | Antal användare | 1 200 | 1 728 | 2 488 |
 
 a) Antalet användare ökar exponentiellt. Med hur många procent ökar antalet per månad?<br>b) Hur lång tid efter lanseringen når appen $20\\,000$ användare om ökningen fortsätter på samma sätt? Svara i månader med en decimal.`,
-            answer: { value: 15.4, unit: 'månader', tol: 0.1 },
+            answer: { value: 15.4, unit: 'månader', tol: 0.013 },
             delsvar: [
-                { del: 'a', value: 20, unit: '%', tol: 0.5, etikett: 'ökning per månad' },
-                { del: 'b', value: 15.4, unit: 'månader', tol: 0.1, etikett: 'tid' },
+                { del: 'a', value: 20, unit: '%', tol: 0.02, etikett: 'ökning per månad' },
+                { del: 'b', value: 15.4, unit: 'månader', tol: 0.013, etikett: 'tid' },
             ],
             solution: `**a)** Vi använder modellen $y = C \\cdot a^x$, där $x$ är antalet månader. Startvärdet är $C = 1\\,200$. Efter 2 månader är antalet 1 728:
 
@@ -157354,10 +157356,10 @@ $$ x = \\frac{\\lg \\dfrac{20\\,000}{1\\,200}}{\\lg 1{,}2} = 15{,}43\\ldots \\ap
             level: 2,
             hjalpmedel: 'räknare',
             question: `En elcykel tappar i värde med lika många procent varje år. Tre år efter köpet är den värd $12\\,500$ kr, och sju år efter köpet är den värd $9\\,800$ kr.<br>a) Vad kostade cykeln när den var ny? Svara i hela hundratal kronor.<br>b) Hur många år efter köpet är cykeln värd hälften av nypriset? Svara med en decimal.`,
-            answer: { value: 11.4, unit: 'år', tol: 0.1 },
+            answer: { value: 11.4, unit: 'år', tol: 0.017 },
             delsvar: [
-                { del: 'a', value: 15000, unit: 'kr', tol: 50, etikett: 'nypris' },
-                { del: 'b', value: 11.4, unit: 'år', tol: 0.1, etikett: 'tid' },
+                { del: 'a', value: 15000, unit: 'kr', tol: 0.005, etikett: 'nypris' },
+                { del: 'b', value: 11.4, unit: 'år', tol: 0.017, etikett: 'tid' },
             ],
             solution: `Vi låter $x$ vara tiden i år efter köpet och använder modellen $y = C \\cdot a^x$, där $C$ är nypriset. De två värdena ger ett ekvationssystem:
 
@@ -157409,10 +157411,10 @@ Rimlighet: värdet sjunker med knappt 6 % per år. Efter 7 år är det 9 800 kr,
             level: 3,
             hjalpmedel: 'räknare',
             question: `En storhet växer exponentiellt och fördubblas på tiden $T$ år.<br>a) Visa att tiden tills storheten har tiodubblats är $\\dfrac{T}{\\lg 2}$ år.<br>b) Ett belopp på ett konto fördubblas på 6,0 år. Hur lång tid tar det innan beloppet har tiodubblats? Svara i år med en decimal.`,
-            answer: { value: 19.9, unit: 'år', tol: 0.1 },
+            answer: { value: 19.9, unit: 'år', tol: 0.01 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 19.9, unit: 'år', tol: 0.1, etikett: 'tid' },
+                { del: 'b', value: 19.9, unit: 'år', tol: 0.01, etikett: 'tid' },
             ],
             solution: `**a)** Kalla startvärdet $C$ och förändringsfaktorn per år $a$, så att storheten efter $x$ år är $y = C \\cdot a^x$.
 
@@ -157472,12 +157474,12 @@ ${makeDiagram({
     paths: [{ color: '#2f6fae', points: [[0, 2.0], [30, 3.2]] }],
 })}
 a) Bestäm en modell på formen $y = C \\cdot a^x$.<br>b) Med hur många procent ökar antalet celler per timme? Svara med en decimal.<br>c) Efter hur lång tid är antalet celler $1\\,000$? Svara i timmar.`,
-            answer: { value: 25, unit: 'h', tol: 0.2 },
+            answer: { value: 25, unit: 'h', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 100, unit: '', etikett: '$C =$' },
                 { del: 'a', value: 1.096, unit: '', tol: 0.002, etikett: '$a =$' },
-                { del: 'b', value: 9.6, unit: '%', tol: 0.1, etikett: 'ökning per timme' },
-                { del: 'c', value: 25, unit: 'h', tol: 0.2, etikett: 'tid' },
+                { del: 'b', value: 9.6, unit: '%', tol: 0.02, etikett: 'ökning per timme' },
+                { del: 'c', value: 25, unit: 'h', tol: 0.02, etikett: 'tid' },
             ],
             solution: `**a)** Linjen går genom $(0;\\ 2{,}0)$ och $(10;\\ 2{,}4)$. Dess riktningskoefficient är
 
@@ -157570,9 +157572,9 @@ Kontroll: 6 maskiner ger $82 + 10 \\cdot \\lg 6 \\approx 89{,}8$ dB och 7 maskin
             level: 3,
             hjalpmedel: 'räknare',
             question: `Halten av ett miljögift i en sjö minskar med $p$ % per år. Myndigheterna kräver att halten ska ha halverats inom 10 år.<br>a) Bestäm det minsta värdet på $p$ som uppfyller kravet. Svara med en decimal.<br>b) En kollega påstår att om halten i stället minskar med $2p$ % per år, så tar det hälften så lång tid för halten att halveras. Undersök om påståendet stämmer för alla värden på $p$ mellan 0 och 50.`,
-            answer: { value: 6.7, unit: '%', tol: 0.1 },
+            answer: { value: 6.7, unit: '%', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 6.7, unit: '%', tol: 0.1, etikett: '$p$' },
+                { del: 'a', value: 6.7, unit: '%', tol: 0.02, etikett: '$p$' },
                 { del: 'b' },
             ],
             solution: `**a)** Kalla halten från början $C$. Förändringsfaktorn per år är $a = 1 - \\dfrac{p}{100}$. Efter 10 år ska halten vara högst hälften av den ursprungliga:
@@ -157650,7 +157652,7 @@ för varje $p$ mellan 0 och 50. Likhet skulle kräva $(1 - q)^2 = 1 - 2q$, allts
             answer: { value: 35, unit: 'månader' },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 435, unit: '%', tol: 1, etikett: 'ökning per år' },
+                { del: 'b', value: 435, unit: '%', tol: 0.005, etikett: 'ökning per år' },
                 { del: 'c', value: 35, unit: 'månader', etikett: 'tid' },
             ],
             solution: `**a)** Ett år är 12 månader, så $x = 12t$. Insättning i modellen ger
@@ -157762,10 +157764,10 @@ Kontroll efter 24 timmar: kultur A har $1\\,000 \\cdot 1{,}2^{24} \\approx 79\\,
             level: 3,
             hjalpmedel: 'räknare',
             question: `En kopp kaffe har temperaturen 90 °C när den hälls upp i ett rum där temperaturen är 20 °C. Skillnaden mellan kaffets temperatur och rummets temperatur minskar med 4 % per minut. Kaffet är lagom att dricka när temperaturen ligger mellan 50 °C och 65 °C.<br>a) Hur lång tid efter att kaffet hälls upp blir det lagom att dricka? Svara i minuter med en decimal.<br>b) Under hur lång tid är kaffet lagom att dricka? Svara i minuter med en decimal.<br>c) Visa att svaret i b) inte beror på vilken temperatur kaffet har när det hälls upp, så länge den är högre än 65 °C.`,
-            answer: { value: 9.9, unit: 'min', tol: 0.1 },
+            answer: { value: 9.9, unit: 'min', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 10.8, unit: 'min', tol: 0.1, etikett: 'tid' },
-                { del: 'b', value: 9.9, unit: 'min', tol: 0.1, etikett: 'tid' },
+                { del: 'a', value: 10.8, unit: 'min', tol: 0.018, etikett: 'tid' },
+                { del: 'b', value: 9.9, unit: 'min', tol: 0.02, etikett: 'tid' },
                 { del: 'c' },
             ],
             solution: `Det är temperaturskillnaden, inte själva temperaturen, som minskar med samma procent varje minut. Modellen $y = C \\cdot a^x$ ska därför gälla skillnaden. Kalla skillnaden $D$ och tiden $x$ minuter. Från början är skillnaden $90 - 20 = 70$ grader, och förändringsfaktorn är $1 - 0{,}04 = 0{,}96$:
@@ -158140,10 +158142,10 @@ Rimlighet: efter 4 timmar finns $500 \\cdot 2^4 = 8\\,000$ bakterier och efter 5
 <svg style="max-width:100%;height:auto;display:block;margin:12px auto" viewBox="0 0 470 306" width="664" height="432" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Grafen till y = 3 upphöjt till x i ett rutnät. x-axeln går från ungefär minus 0,5 till 3,2 med tunna stödlinjer för varje tiondel. y-axeln går från 0 till 30 med stödlinjer för varje heltal och kraftigare linjer för var femte."><line x1="34" y1="282" x2="34" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="44" y1="282" x2="44" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="54" y1="282" x2="54" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="64" y1="282" x2="64" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="74" y1="282" x2="74" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="84" y1="282" x2="84" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="94" y1="282" x2="94" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="104" y1="282" x2="104" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="114" y1="282" x2="114" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="124" y1="282" x2="124" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="134" y1="282" x2="134" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="144" y1="282" x2="144" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="154" y1="282" x2="154" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="164" y1="282" x2="164" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="174" y1="282" x2="174" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="184" y1="282" x2="184" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="194" y1="282" x2="194" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="204" y1="282" x2="204" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="214" y1="282" x2="214" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="224" y1="282" x2="224" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="234" y1="282" x2="234" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="244" y1="282" x2="244" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="254" y1="282" x2="254" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="264" y1="282" x2="264" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="274" y1="282" x2="274" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="284" y1="282" x2="284" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="294" y1="282" x2="294" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="304" y1="282" x2="304" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="314" y1="282" x2="314" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="324" y1="282" x2="324" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="334" y1="282" x2="334" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="344" y1="282" x2="344" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="354" y1="282" x2="354" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="364" y1="282" x2="364" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="374" y1="282" x2="374" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="384" y1="282" x2="384" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="394" y1="282" x2="394" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="404" y1="282" x2="404" y2="42" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="274" x2="404" y2="274" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="266" x2="404" y2="266" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="258" x2="404" y2="258" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="250" x2="404" y2="250" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="242" x2="404" y2="242" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="234" x2="404" y2="234" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="226" x2="404" y2="226" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="218" x2="404" y2="218" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="210" x2="404" y2="210" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="202" x2="404" y2="202" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="194" x2="404" y2="194" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="186" x2="404" y2="186" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="178" x2="404" y2="178" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="170" x2="404" y2="170" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="162" x2="404" y2="162" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="154" x2="404" y2="154" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="146" x2="404" y2="146" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="138" x2="404" y2="138" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="130" x2="404" y2="130" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="122" x2="404" y2="122" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="114" x2="404" y2="114" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="106" x2="404" y2="106" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="98" x2="404" y2="98" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="90" x2="404" y2="90" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="82" x2="404" y2="82" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="74" x2="404" y2="74" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="66" x2="404" y2="66" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="58" x2="404" y2="58" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="50" x2="404" y2="50" stroke="#d8e2ec" stroke-width="0.6"/><line x1="34" y1="42" x2="404" y2="42" stroke="#a9bccf" stroke-width="0.9"/><line x1="34" y1="282" x2="410" y2="282" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="409,277.5 418,282 409,286.5" fill="#0f1620"/><line x1="84" y1="282" x2="84" y2="34" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="79.5,35 84,26 88.5,35" fill="#0f1620"/><text x="416" y="299" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">x</text><text x="75" y="35" font-size="13" text-anchor="end" fill="#0f1620" font-style="italic">y</text><line x1="184" y1="279" x2="184" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="184" y="298" font-size="12" text-anchor="middle" fill="#0f1620">1</text><line x1="284" y1="279" x2="284" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="284" y="298" font-size="12" text-anchor="middle" fill="#0f1620">2</text><line x1="384" y1="279" x2="384" y2="285" stroke="#0f1620" stroke-width="1.2"/><text x="384" y="298" font-size="12" text-anchor="middle" fill="#0f1620">3</text><text x="79" y="297" font-size="12" text-anchor="end" fill="#0f1620">0</text><line x1="81" y1="242" x2="87" y2="242" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="246" font-size="12" text-anchor="end" fill="#0f1620">5</text><line x1="81" y1="202" x2="87" y2="202" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="206" font-size="12" text-anchor="end" fill="#0f1620">10</text><line x1="81" y1="162" x2="87" y2="162" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="166" font-size="12" text-anchor="end" fill="#0f1620">15</text><line x1="81" y1="122" x2="87" y2="122" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="126" font-size="12" text-anchor="end" fill="#0f1620">20</text><line x1="81" y1="82" x2="87" y2="82" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="86" font-size="12" text-anchor="end" fill="#0f1620">25</text><line x1="81" y1="42" x2="87" y2="42" stroke="#0f1620" stroke-width="1.2"/><text x="29" y="46" font-size="12" text-anchor="end" fill="#0f1620">30</text><polyline points="34,277.4 36,277.3 38,277.2 40,277.1 42,277 44,276.8 46,276.7 48,276.6 50,276.5 52,276.4 54,276.2 56,276.1 58,276 60,275.9 62,275.7 64,275.6 66,275.4 68,275.3 70,275.1 72,275 74,274.8 76,274.7 78,274.5 80,274.3 82,274.2 84,274 86,273.8 88,273.6 90,273.5 92,273.3 94,273.1 96,272.9 98,272.7 100,272.5 102,272.3 104,272 106,271.8 108,271.6 110,271.4 112,271.1 114,270.9 116,270.6 118,270.4 120,270.1 122,269.9 124,269.6 126,269.3 128,269 130,268.7 132,268.4 134,268.1 136,267.8 138,267.5 140,267.2 142,266.9 144,266.5 146,266.2 148,265.8 150,265.5 152,265.1 154,264.7 156,264.4 158,264 160,263.6 162,263.2 164,262.7 166,262.3 168,261.9 170,261.4 172,261 174,260.5 176,260 178,259.5 180,259 182,258.5 184,258 186,257.5 188,256.9 190,256.4 192,255.8 194,255.2 196,254.6 198,254 200,253.4 202,252.8 204,252.1 206,251.4 208,250.8 210,250.1 212,249.4 214,248.6 216,247.9 218,247.1 220,246.4 222,245.6 224,244.8 226,243.9 228,243.1 230,242.2 232,241.3 234,240.4 236,239.5 238,238.6 240,237.6 242,236.6 244,235.6 246,234.6 248,233.5 250,232.4 252,231.3 254,230.2 256,229.1 258,227.9 260,226.7 262,225.5 264,224.2 266,222.9 268,221.6 270,220.3 272,218.9 274,217.5 276,216.1 278,214.6 280,213.1 282,211.6 284,210 286,208.4 288,206.8 290,205.1 292,203.4 294,201.6 296,199.9 298,198 300,196.2 302,194.3 304,192.3 306,190.3 308,188.3 310,186.2 312,184.1 314,181.9 316,179.7 318,177.4 320,175.1 322,172.7 324,170.3 326,167.8 328,165.2 330,162.7 332,160 334,157.3 336,154.5 338,151.7 340,148.8 342,145.8 344,142.8 346,139.7 348,136.6 350,133.3 352,130 354,126.6 356,123.2 358,119.7 360,116.1 362,112.4 364,108.6 366,104.8 368,100.8 370,96.8 372,92.7 374,88.5 376,84.2 378,79.8 380,75.3 382,70.7 384,66 386,61.2 388,56.3 390,51.3 392,46.2 393.6,42" fill="none" stroke="#1f5fa8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><text x="410" y="66" font-size="13" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = 3<tspan dy="-6" font-size="10" font-style="italic">x</tspan></text></svg>
 
 a) Ange exakt det $x$-värde där $y = 20$.<br>b) Använd grafen för att bestämma ett närmevärde till $\\log_3 20$ med en decimal.`,
-            answer: { value: 2.7, unit: '', tol: 0.1 },
+            answer: { value: 2.7, unit: '', tol: 0.02 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 2.7, unit: '', tol: 0.1, etikett: '$\\log_3 20 \\approx$' },
+                { del: 'b', value: 2.7, unit: '', tol: 0.02, etikett: '$\\log_3 20 \\approx$' },
             ],
             solution: `**a)** Punkten på grafen med $y = 20$ uppfyller $3^x = 20$. Ekvationen $a^x = b$ har lösningen $x = \\log_a b$, så
 
@@ -158357,11 +158359,11 @@ Kontroll: $\\log_2 64 = 6$, $\\log_4 64 = 3$ eftersom $4^3 = 64$, och $\\log_8 6
             level: 3,
             hjalpmedel: 'räknare',
             question: `I liksvävande stämning delas en oktav, där frekvensen fördubblas, in i 12 halvtonsteg. Vid varje halvtonsteg uppåt multipliceras frekvensen med samma faktor $k$.<br>a) Visa att antalet halvtonsteg $n$ från frekvensen $f_1$ upp till frekvensen $f_2$ är $n = 12 \\cdot \\log_2 \\dfrac{f_2}{f_1}$.<br>b) Tonen A har frekvensen 440 Hz. Hur många halvtonsteg ovanför A ligger en ton med frekvensen 660 Hz? Svara med en decimal.<br>c) Vilken frekvens har tonen som ligger 5 halvtonsteg ovanför A? Svara i Hz.`,
-            answer: { value: 7.0, unit: 'halvtonsteg', tol: 0.1 },
+            answer: { value: 7.0, unit: 'halvtonsteg', tol: 0.02 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 7.0, unit: 'halvtonsteg', tol: 0.1, etikett: '$n \\approx$' },
-                { del: 'c', value: 587, unit: 'Hz', tol: 1, etikett: 'frekvens' },
+                { del: 'b', value: 7.0, unit: 'halvtonsteg', tol: 0.02, etikett: '$n \\approx$' },
+                { del: 'c', value: 587, unit: 'Hz', tol: 0.005, etikett: 'frekvens' },
             ],
             solution: `**a)** Tolv halvtonsteg fördubblar frekvensen, så faktorn $k$ uppfyller
 
@@ -161242,7 +161244,7 @@ $$ \\sigma_{\\text{Blå}} = \\sqrt{22{,}5} = 4{,}743\\ldots \\approx 4{,}7 $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Hur stor andel av ett normalfördelat material ligger inom **en standardavvikelse** från medelvärdet (mellan $\\mu - \\sigma$ och $\\mu + \\sigma$)? Svara i procent med en decimal.`,
-            answer: { value: 68.2, unit: '%', tol: 0.1 },
+            answer: { value: 68.2, unit: '%', tol: 0.005 },
             solution: `Normalfördelningskurvan ger 34,1 % på vardera sidan om medelvärdet:
 
 $$ 34{,}1\\ \\% + 34{,}1\\ \\% = 68{,}2\\ \\% $$
@@ -161253,7 +161255,7 @@ $$ 34{,}1\\ \\% + 34{,}1\\ \\% = 68{,}2\\ \\% $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Mäns längd är normalfördelad med $\\mu = 181$ cm och $\\sigma = 8$ cm. Hur stor andel är längre än 189 cm? Svara i procent med en decimal.`,
-            answer: { value: 15.9, unit: '%', tol: 0.1 },
+            answer: { value: 15.9, unit: '%', tol: 0.013 },
             solution: `189 cm är $\\mu + \\sigma$. Ovanför den gränsen ligger
 
 $$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
@@ -161280,7 +161282,7 @@ $$ 13{,}6\\ \\% + 2{,}3\\ \\% = 15{,}9\\ \\% $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Mäns längd är normalfördelad med $\\mu = 181$ cm och $\\sigma = 8$ cm. Hur stor andel är mellan 165 cm och 197 cm? Svara i procent med en decimal.`,
-            answer: { value: 95.4, unit: '%', tol: 0.1 },
+            answer: { value: 95.4, unit: '%', tol: 0.005 },
             solution: `165 cm är $\\mu - 2\\sigma$ och 197 cm är $\\mu + 2\\sigma$. Inom två standardavvikelser ligger
 
 $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
@@ -161309,7 +161311,7 @@ $$ 13{,}6 + 34{,}1 + 34{,}1 + 13{,}6 = 95{,}4\\ \\% $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `IQ är normalfördelat med $\\mu = 100$ och $\\sigma = 15$. Hur stor andel av befolkningen har IQ över 130? Svara i procent med en decimal.`,
-            answer: { value: 2.3, unit: '%', tol: 0.1 },
+            answer: { value: 2.3, unit: '%', tol: 0.02 },
             solution: `Nyckelinsikten: uttryck gränsen i standardavvikelser från medelvärdet.
 
 $$ 130 = 100 + 2 \\cdot 15 = \\mu + 2\\sigma $$
@@ -161990,7 +161992,7 @@ $$ y = 270 \\cdot 25 + 2\\,500 = 6\\,750 + 2\\,500 = 9\\,250 $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `Modellen $y = 270x + 2\\,500$ beskriver glassförsäljningen. Vilken medeltemperatur motsvarar försäljningen 9 100 kr? Svara i °C med en decimal.`,
-            answer: { value: 24.4, unit: '°C', tol: 0.2 },
+            answer: { value: 24.4, unit: '°C', tol: 0.008 },
             solution: `Sätt in $y = 9\\,100$ och lös ut $x$:
 
 $$ 9\\,100 = 270x + 2\\,500 $$
@@ -162798,7 +162800,7 @@ Vid val av modell hjälper kännetecknen (går kurvan genom origo?) och $r^2$-v�
 | $y$ (cm) | 5 | 8 | 11 | 14 | 17 |
 
 Visa att en linjär modell beskriver mätningarna exakt och bestäm modellens ekvation. Hur hög är vattennivån efter 10 minuter enligt modellen? Svara i cm.`,
-            answer: { value: 35, unit: 'cm', tol: 0.5 },
+            answer: { value: 35, unit: 'cm', tol: 0.017 },
             solution: `Kännetecknet för en linjär modell är att ökningen är lika stor överallt. Vi beräknar ökningen för varje minut:
 
 $$ 8 - 5 = 3 \\qquad 11 - 8 = 3 \\qquad 14 - 11 = 3 \\qquad 17 - 14 = 3 $$
@@ -162844,7 +162846,7 @@ $$ y = 3 \\cdot 10 + 5 = 35 $$
 $$ y = 120 \\cdot 1{,}08^x $$
 
 där $y$ är antalet prenumeranter i tusental och $x$ är antalet år efter 2020. Hur många prenumeranter har kanalen år 2030 enligt modellen? Svara i tusental.`,
-            answer: { value: 259, unit: 'tusen', tol: 1 },
+            answer: { value: 259, unit: 'tusen', tol: 0.005 },
             solution: `År 2030 är 10 år efter 2020, så vi sätter in $x = 10$ i modellen:
 
 $$ y = 120 \\cdot 1{,}08^{10} \\approx 259{,}07 $$
@@ -162863,7 +162865,7 @@ Rimlighet: förändringsfaktorn 1,08 betyder en ökning med 8 % per år. På tio
 | $y$ (tusental) | 2 | 6 | 18 | 54 | 162 |
 
 Visa att en exponentiell modell $y = C \\cdot a^x$ beskriver tabellen exakt och bestäm hur många bakterier det finns efter 6 timmar enligt modellen. Svara i tusental.`,
-            answer: { value: 1458, unit: 'tusen', tol: 1 },
+            answer: { value: 1458, unit: 'tusen', tol: 0.0003 },
             solution: `En exponentiell modell ökar med samma **faktor** i varje steg. Vi dividerar varje värde med värdet före:
 
 $$ \\frac{6}{2} = 3 \\qquad \\frac{18}{6} = 3 \\qquad \\frac{54}{18} = 3 \\qquad \\frac{162}{54} = 3 $$
@@ -162914,10 +162916,10 @@ Rimlighet: efter 5 år är värdet $240\\,000 \\cdot 0{,}85^5 \\approx 106\\,489
             level: 2,
             hjalpmedel: 'räknare',
             question: `Antalet sälar i ett skärgårdsområde var 800 år 2015 och 1 250 år 2020. Antalet antas växa exponentiellt enligt modellen $y = C \\cdot a^x$, där $x$ är antalet år efter 2015.<br>a) Med hur många procent per år ökar antalet sälar enligt modellen?<br>b) Hur många sälar finns det år 2030 enligt modellen?`,
-            answer: { value: 9.3, unit: '%', tol: 0.1 },
+            answer: { value: 9.3, unit: '%', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 9.3, unit: '%', tol: 0.1, etikett: 'årlig ökning' },
-                { del: 'b', value: 3100, unit: 'sälar', tol: 60, etikett: 'antal år 2030' },
+                { del: 'a', value: 9.3, unit: '%', tol: 0.02, etikett: 'årlig ökning' },
+                { del: 'b', value: 3100, unit: 'sälar', tol: 0.02, etikett: 'antal år 2030' },
             ],
             solution: `Startvärdet är antalet år 2015, alltså $C = 800$. År 2020 är $x = 5$, så
 
@@ -162951,11 +162953,11 @@ Rimlighet: på 5 år ökade antalet med faktorn 1,56, alltså drygt 1,5. Tre så
 $$ y = -4x^2 + 48x + 20 $$
 
 där $y$ är antalet besökare och $x$ är antalet timmar efter klockan 8.<br>a) Hur många besökare är det som mest enligt modellen, och vilken tid är det?<br>b) Vad ger modellen för antal besökare klockan 21? Vad säger det om modellen?`,
-            answer: { value: 164, unit: 'besökare', tol: 0.5 },
+            answer: { value: 164, unit: 'besökare', tol: 0.005 },
             delsvar: [
-                { del: 'a', value: 164, unit: 'besökare', tol: 0.5, etikett: 'största antalet' },
+                { del: 'a', value: 164, unit: 'besökare', tol: 0.005, etikett: 'största antalet' },
                 { del: 'a', value: 14, unit: '', tol: 0.05, etikett: 'klockan' },
-                { del: 'b', value: -32, unit: 'besökare', tol: 0.5, etikett: 'modellens värde' },
+                { del: 'b', value: -32, unit: 'besökare', tol: 0.018, etikett: 'modellens värde' },
             ],
             solution: `Modellen är ett andragradspolynom med negativ $x^2$-term, så grafen är en parabel med en maximipunkt.
 
@@ -163042,11 +163044,11 @@ Rimlighet: en längre pendel ska ha längre periodtid. 2,2 m är längre än 1,5
 | $y$ | 3 | 12 | 96 | 192 |
 
 a) Undersök om en exponentiell modell $y = C \\cdot a^x$ beskriver tabellen exakt, och bestäm i så fall $C$ och $a$.<br>b) Bestäm $y$ när $x = 10$ enligt modellen.`,
-            answer: { value: 3072, unit: '', tol: 0.5 },
+            answer: { value: 3072, unit: '', tol: 0.0001 },
             delsvar: [
                 { del: 'a', value: 3, unit: '', tol: 0.001, etikett: '$C =$' },
                 { del: 'a', value: 2, unit: '', tol: 0.001, etikett: '$a =$' },
-                { del: 'b', value: 3072, unit: '', tol: 0.5, etikett: '$y =$' },
+                { del: 'b', value: 3072, unit: '', tol: 0.0001, etikett: '$y =$' },
             ],
             solution: `Kvoterna mellan grannvärdena, $\\dfrac{12}{3} = 4$, $\\dfrac{96}{12} = 8$ och $\\dfrac{192}{96} = 2$, är olika. Det betyder ändå inte att modellen är fel, eftersom stegen i $x$ är olika långa (2, 3 och 1). I en exponentiell modell multipliceras $y$ med $a$ för **varje** steg på 1 i $x$. Ett steg på $n$ ger därför faktorn $a^n$.
 
@@ -163083,10 +163085,10 @@ $$ y = 3 \\cdot 2^{10} = 3 \\cdot 1024 = 3072 $$
 | $y$ (pulser/min) | 800 | 560 | 392 | 274 |
 
 a) Undersök med beräkningar om en linjär eller en exponentiell modell passar bäst, och bestäm modellen.<br>b) Hur lång tid efter starten understiger räknehastigheten 100 pulser per minut enligt modellen? Svara i minuter med två värdesiffror.`,
-            answer: { value: 58, unit: 'min', tol: 0.6 },
+            answer: { value: 58, unit: 'min', tol: 0.01 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 58, unit: 'min', tol: 0.6, etikett: 'tid' },
+                { del: 'b', value: 58, unit: 'min', tol: 0.01, etikett: 'tid' },
             ],
             solution: `**a)** I en linjär modell minskar $y$ lika mycket varje tiominutersperiod. Vi beräknar minskningarna:
 
@@ -163139,9 +163141,9 @@ Rimlighet: efter 60 minuter, alltså sex perioder, är $y = 800 \\cdot 0{,}70^6 
 | Sålda telefoner, $y$ (tusental) | 64 | 102 | 164 | 262 | 419 |
 
 Regressionsanalys gav två modeller: den linjära $y = 87x - 58{,}8$ med $r^2 = 0{,}932$ och den exponentiella $y = 40 \\cdot 1{,}6^x$ med $r^2 = 0{,}9999$.<br>a) Under vilket år efter lanseringen säljs det enligt den exponentiella modellen fler telefoner än landet har invånare?<br>b) Förklara varför ingen av modellerna kan beskriva försäljningen på lång sikt, fast båda har ett $r^2$-värde nära 1. Beskriv vilken form en bättre modell borde ha.`,
-            answer: { value: 12, unit: '', tol: 0.5 },
+            answer: { value: 12, unit: '', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 12, unit: '', tol: 0.5, etikett: 'år efter lanseringen' },
+                { del: 'a', value: 12, unit: '', tol: 0.02, etikett: 'år efter lanseringen' },
                 { del: 'b' },
             ],
             solution: `**a)** 10 miljoner är 10 000 tusen. Vi söker när $y = 10\\,000$:
@@ -163183,10 +163185,10 @@ En bättre modell borde öka ungefär exponentiellt i början, sedan öka allt l
 | $y$ | 3 | 12 | 48 | 192 |
 
 a) Avgör om tabellen beskrivs exakt av en exponentiell modell $y = C \\cdot a^x$ eller av en potensmodell $y = Cx^a$. Bestäm den modell som stämmer.<br>b) Bestäm $y$ när $x = 10$ enligt modellen.`,
-            answer: { value: 300, unit: '', tol: 0.5 },
+            answer: { value: 300, unit: '', tol: 0.001 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 300, unit: '', tol: 0.5, etikett: '$y =$' },
+                { del: 'b', value: 300, unit: '', tol: 0.001, etikett: '$y =$' },
             ],
             solution: `Vid varje steg i tabellen multipliceras $y$ med 4. Samtidigt **fördubblas** $x$ i varje steg, och det är nyckeln.
 
@@ -163263,7 +163265,7 @@ med $r^2 = 0{,}99$. Spridningsdiagrammet visar mätpunkterna och modellen.
 a) Vid vilken hastighet är förbrukningen lägst enligt modellen, och hur stor är den?<br>b) För vilka hastigheter ger modellen en förbrukning på högst 6,0 liter per 100 km?<br>c) Hur säkert är svaret i b)? Motivera med hänsyn till mätningarna.`,
             answer: { value: 4.6, unit: 'l/100 km', tol: 0.05 },
             delsvar: [
-                { del: 'a', value: 62.5, unit: 'km/h', tol: 0.6, etikett: 'hastighet' },
+                { del: 'a', value: 62.5, unit: 'km/h', tol: 0.01, etikett: 'hastighet' },
                 { del: 'a', value: 4.6, unit: 'l/100 km', tol: 0.05, etikett: 'lägsta förbrukning' },
                 { del: 'b', olikhet: '28.5 <= x <= 96.5', etikett: '$x$' },
                 { del: 'c' },
@@ -163308,10 +163310,10 @@ Parabeln öppnar sig uppåt, så förbrukningen är högst 6,0 mellan de två l�
             level: 3,
             hjalpmedel: 'utan',
             question: `Under ett biologiförsök mättes höjden $y$ cm hos en planta efter $x$ veckor vid tre tillfällen: $(1, 4)$, $(2, 7)$ och $(4, 9)$. En elev gjorde en regressionsanalys med en andragradsmodell och fick $r^2 = 1$. Eleven drog slutsatsen att modellen är perfekt.<br>a) Visa att det finns exakt en andragradsfunktion $y = ax^2 + bx + c$ vars graf går genom alla tre punkterna, och bestäm den.<br>b) Vad förutsäger modellen för höjden efter 10 veckor?<br>c) Förklara varför $r^2 = 1$ inte visar att modellen är bra i det här fallet.`,
-            answer: { value: -17, unit: 'cm', tol: 0.5 },
+            answer: { value: -17, unit: 'cm', tol: 0.02 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: -17, unit: 'cm', tol: 0.5, etikett: 'höjd' },
+                { del: 'b', value: -17, unit: 'cm', tol: 0.02, etikett: 'höjd' },
                 { del: 'c' },
             ],
             solution: `**a)** Att punkterna ligger på grafen ger en ekvation för varje punkt:
@@ -163366,11 +163368,11 @@ $$ y = -\\frac{2}{3} \\cdot 10^2 + 5 \\cdot 10 - \\frac{1}{3} = -\\frac{200}{3} 
 $$ y = 0 \\cdot 1{,}12^x $$
 
 med $r^2 = 0{,}996$, och grafen följde ändå punkterna väl. Modellen ger till exempel $y = 45$ för år 2015.<br>a) Förklara varför Geogebra visar $C = 0$, och bestäm $C$ med två värdesiffror. Räkna med $a = 1{,}12$.<br>b) Visa att modellen kan skrivas $y = 45 \\cdot 1{,}12^t$, där $t$ är antalet år efter 2015.<br>c) Vilket år passerar antalet laddboxar 200 tusen enligt modellen?`,
-            answer: { value: 2028, unit: '', tol: 0.5 },
+            answer: { value: 2028, unit: '', tol: 0.0002 },
             delsvar: [
                 { del: 'a' },
                 { del: 'b' },
-                { del: 'c', value: 2028, unit: '', tol: 0.5, etikett: 'år' },
+                { del: 'c', value: 2028, unit: '', tol: 0.0002, etikett: 'år' },
             ],
             solution: `**a)** Modellen ger $y = 45$ när $x = 2015$:
 
@@ -168172,11 +168174,11 @@ N(t) = \\frac{800t + 300}{t + 2}
 $$
 
 a) Hur många gösar planterades, och mot vilket antal går beståndet på lång sikt?<br>b) Efter hur lång tid har beståndet nått 90 % av antalet på lång sikt? Svara i år.<br>c) Visa att beståndet enligt modellen aldrig når upp till antalet på lång sikt.`,
-            answer: { value: 14.25, unit: 'år', tol: 0.3 },
+            answer: { value: 14.25, unit: 'år', tol: 0.014 },
             delsvar: [
                 { del: 'a', value: 150, unit: 'gösar', etikett: 'planterade' },
                 { del: 'a', value: 800, unit: 'gösar', etikett: 'på lång sikt' },
-                { del: 'b', value: 14.25, unit: 'år', tol: 0.3 },
+                { del: 'b', value: 14.25, unit: 'år', tol: 0.014 },
                 { del: 'c' },
             ],
             solution: `**a)** Antalet som planterades är $N(0)$.
@@ -179697,7 +179699,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Antalet bakterier $B(t)$ i en odling ges av $B(t) = 500 \\cdot 1{,}08^t$, där $t$ är tiden i timmar. Beräkna och tolka $B'(3)$.`,
-            answer: { value: 48.5, unit: 'bakterier/h', tol: 0.3 },
+            answer: { value: 48.5, unit: 'bakterier/h', tol: 0.005 },
             solution: `Vi deriverar $B(t)$ och sätter sedan in $t = 3$.
 
 $$
@@ -198883,7 +198885,7 @@ Kontroll: $T(60^\\circ) = T(80^\\circ) \\approx 66{,}3$, som är mindre. Rimligt
             level: 1,
             hjalpmedel: 'räknare',
             question: `Beräkna arean av en triangel $ABC$ där sidan $a = 6{,}0$ cm, sidan $b = 9{,}0$ cm och vinkeln $C = 50^\\circ$ (mellanliggande vinkel till $a$ och $b$).`,
-            answer: { value: 20.7, unit: 'cm²', tol: 0.1 },
+            answer: { value: 20.7, unit: 'cm²', tol: 0.009 },
             solution: `Areasatsen $T = \\dfrac{ab\\sin C}{2}$ ger
 
 $$
@@ -198915,7 +198917,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Beräkna arean av en triangel $ABC$ där sidan $b = 5{,}0$ cm, sidan $c = 8{,}0$ cm och vinkeln $A = 110^\\circ$.`,
-            answer: { value: 18.8, unit: 'cm²', tol: 0.1 },
+            answer: { value: 18.8, unit: 'cm²', tol: 0.011 },
             solution: `Vinkeln $A$ är mellanliggande vinkel till sidorna $b$ och $c$, så areasatsen $T = \\dfrac{bc\\sin A}{2}$ ger
 
 $$
@@ -198942,7 +198944,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `En triangel $ABC$ har sidorna $a = 7{,}0$ cm, $b = 9{,}45$ cm och $c = 13{,}0$ cm. Vinkeln $B = 45^\\circ$. Beräkna triangelns area.`,
-            answer: { value: 32.2, unit: 'cm²', tol: 0.1 },
+            answer: { value: 32.2, unit: 'cm²', tol: 0.006 },
             solution: `Vinkeln $B$ är mellanliggande vinkel till sidorna $a$ och $c$, inte till $b$, som inte behövs här. Areasatsen $T = \\dfrac{ac\\sin B}{2}$ ger
 
 $$
@@ -198956,7 +198958,7 @@ $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En parallellogram har två sidor med längderna $8{,}0$ cm och $5{,}0$ cm, och vinkeln mellan dem är $65^\\circ$. Bestäm parallellogrammens area.<br>(Tips: en diagonal delar parallellogrammen i två kongruenta trianglar.)`,
-            answer: { value: 36.3, unit: 'cm²', tol: 0.1 },
+            answer: { value: 36.3, unit: 'cm²', tol: 0.005 },
             solution: `En diagonal i parallellogrammen delar den i två kongruenta trianglar, båda med sidorna $8{,}0$ cm och $5{,}0$ cm och den mellanliggande vinkeln $65^\\circ$. Varje triangel har enligt areasatsen arean
 
 $$
@@ -199647,7 +199649,7 @@ Rimligt: triangeln är smal och ligger i en liten del av cirkeln, så arean ska 
             level: 1,
             hjalpmedel: 'räknare',
             question: `En triangel $ABC$ har sidorna $a = 7$ cm och $b = 9$ cm samt den mellanliggande vinkeln $C = 50^\\circ$. Bestäm triangelns area.`,
-            answer: { value: 24.1, unit: 'cm²', tol: 0.1 },
+            answer: { value: 24.1, unit: 'cm²', tol: 0.008 },
             solution: `Två sidor och den mellanliggande vinkeln är kända, så vi använder areasatsen.
 
 $$
@@ -199678,7 +199680,7 @@ $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En triangel $ABC$ har sidorna $a = 6$ cm och $b = 9$ cm samt den mellanliggande vinkeln $C = 55^\\circ$. Bestäm vinkeln $A$.`,
-            answer: { value: 41.5, unit: '°', tol: 0.2 },
+            answer: { value: 41.5, unit: '°', tol: 0.005 },
             solution: `Vi känner två sidor och den mellanliggande vinkeln, men en vinkel efterfrågas. Det tar **två steg**. Först bestämmer vi sidan $c$ med cosinussatsen.
 
 $$
@@ -199701,7 +199703,7 @@ $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En triangel $ABC$ har vinklarna $A = 40^\\circ$, $B = 75^\\circ$ och sidan $a = 10$ cm. Bestäm triangelns area.`,
-            answer: { value: 68.1, unit: 'cm²', tol: 0.3 },
+            answer: { value: 68.1, unit: 'cm²', tol: 0.005 },
             solution: `Arean kräver två kända sidor och den mellanliggande vinkeln, men vi har bara en sida. Det tar **två steg**. Först bestämmer vi vinkeln $C$ och sidan $b$.
 
 $$
@@ -199727,7 +199729,7 @@ $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `Ett fyrtorn (18 meter högt) står på toppen av en klippa. Från en båt är höjdvinkeln till fyrtornets topp $40^\\circ$, samtidigt som höjdvinkeln till klippans topp (tornets fot) är $28^\\circ$. Hur hög är klippan?`,
-            answer: { value: 31.1, unit: 'm', tol: 0.5 },
+            answer: { value: 31.1, unit: 'm', tol: 0.006 },
             solution: `Precis som i tillämpningsexemplet i teorin behöver vi använda triangelsatserna i **två trianglar efter varandra**. Sträckan mellan båten och tornets fot är bryggan mellan dem.
 
 Låt $A$ vara tornets topp, $D$ klippans topp (tornets fot), $B$ båten och $C$ foten av lodlinjen från $A$ och $D$, rakt under $D$. Den enda kända sidan är tornet $AD = 18$ m, som tillhör triangeln $ABD$.
@@ -199780,7 +199782,7 @@ Cosinussatsen kräver två kända sidor, och areasatsen ger en area, inte en sid
 <svg viewBox="13 26 189 161" width="276" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangelformad tomt. Två av sidorna är 42 meter och 35 meter, och vinkeln mellan dem är 68 grader."><polygon points="30,160 198,160 82.44,30.19" fill="#4a7d3a" fill-opacity="0.14" stroke="#4a7d3a" stroke-width="1.8" stroke-linejoin="round"/><path d="M 54,160 A 24 24 0 0 0 38.99,137.75" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="63.16" dy="4" y="137.63" font-size="13" text-anchor="middle" fill="#0f1620">68°</text><text x="114" y="179" font-size="13" text-anchor="middle" fill="#0f1620">42 m</text><text x="46.22" y="99.1" font-size="13" text-anchor="end" fill="#0f1620">35 m</text></svg>
 
 Bestäm tomtens area. Svara i m².`,
-            answer: { value: 680, unit: 'm²', tol: 2 },
+            answer: { value: 680, unit: 'm²', tol: 0.005 },
             solution: `Två sidor och den mellanliggande vinkeln är kända, så vi använder areasatsen.
 
 $$
@@ -199834,7 +199836,7 @@ Rimlighet: vinkeln mellan rutterna är mindre än $90^\\circ$, så avståndet sk
 <svg viewBox="-4 37 278 200" width="406" height="292" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En älv med ett träd T på andra stranden. På den här stranden ligger punkterna A och B 60 meter från varandra. Vinkeln vid A mellan AB och riktningen mot trädet är 48 grader och vinkeln vid B är 64 grader."><rect x="0" y="102.33" width="270" height="48" fill="#2563c9" fill-opacity="0.12"/><line x1="0" y1="102.33" x2="270" y2="102.33" stroke="#2563c9" stroke-width="1.2" stroke-linecap="butt"/><line x1="0" y1="150.33" x2="270" y2="150.33" stroke="#2563c9" stroke-width="1.2" stroke-linecap="butt"/><line x1="40" y1="210" x2="220" y2="210" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><line x1="40" y1="210" x2="156.76" y2="80.33" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><line x1="220" y1="210" x2="156.76" y2="80.33" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><line x1="156.76" y1="80.33" x2="156.76" y2="64.33" stroke="#6b4a2b" stroke-width="3" stroke-linecap="butt"/><circle cx="156.76" cy="54.33" r="13" fill="#4a7d3a" fill-opacity="0.85"/><circle cx="40" cy="210" r="3" fill="#0f1620"/><circle cx="220" cy="210" r="3" fill="#0f1620"/><circle cx="156.76" cy="80.33" r="3" fill="#0f1620"/><path d="M 70,210 A 30 30 0 0 0 60.07,187.71" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="82.02" dy="4" y="191.29" font-size="13" text-anchor="middle" fill="#0f1620">48°</text><path d="M 190,210 A 30 30 0 0 1 206.85,183.04" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="180.99" dy="4" y="185.62" font-size="13" text-anchor="middle" fill="#0f1620">64°</text><text x="40" y="229" font-size="13" text-anchor="middle" fill="#0f1620">A</text><text x="220" y="229" font-size="13" text-anchor="middle" fill="#0f1620">B</text><text x="174.76" y="84.33" font-size="13" text-anchor="start" fill="#0f1620">T</text><text x="130" y="229" font-size="13" text-anchor="middle" fill="#0f1620">60 m</text></svg>
 
 Bestäm avståndet $AT$. Svara i m.`,
-            answer: { value: 58, unit: 'm', tol: 0.5 },
+            answer: { value: 58, unit: 'm', tol: 0.01 },
             solution: `Den enda kända sidan är $AB = 60$ m, och den ligger mitt emot vinkeln vid $T$. Vinkeln vid $T$ får vi ur vinkelsumman i triangeln.
 
 $$
@@ -199856,10 +199858,10 @@ Rimlighet: $AT$ ligger mitt emot en vinkel som är lite mindre än vinkeln mitt 
             level: 2,
             hjalpmedel: 'räknare',
             question: `En park har formen av en triangel med sidorna 25 m, 31 m och 44 m.<br>a) Bestäm parkens största vinkel.<br>b) Bestäm parkens area.`,
-            answer: { value: 103, unit: '°', tol: 0.5 },
+            answer: { value: 103, unit: '°', tol: 0.005 },
             delsvar: [
-                { del: 'a', value: 103, unit: '°', tol: 0.5, etikett: 'största vinkeln' },
-                { del: 'b', value: 380, unit: 'm²', tol: 3, etikett: 'arean' },
+                { del: 'a', value: 103, unit: '°', tol: 0.005, etikett: 'största vinkeln' },
+                { del: 'b', value: 380, unit: 'm²', tol: 0.01, etikett: 'arean' },
             ],
             solution: `**a)** Den största vinkeln ligger alltid mitt emot den längsta sidan. Kalla den vinkeln $C$, så att $c = 44$ m, $a = 25$ m och $b = 31$ m. Alla tre sidorna är kända men ingen vinkel, så vi använder cosinussatsen och löser ut $\\cos C$.
 
@@ -199895,10 +199897,10 @@ $$
 <svg viewBox="-12 48 240 179" width="351" height="262" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En fyrhörning ABCD. AB är 50 meter, BC 70 meter, CD 60 meter och DA 55 meter. Vinkeln B är 100 grader. Diagonalen AC är streckad."><polygon points="19.16,81.82 40,200 208,200 150.44,68.01" fill="#c98a2b" fill-opacity="0.12" stroke="#0f1620" stroke-width="1.8" stroke-linejoin="round"/><line x1="19.16" y1="81.82" x2="208" y2="200" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="butt"/><path d="M 62,200 A 22 22 0 0 0 36.18,178.33" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="63.14" dy="4" y="172.42" font-size="13" text-anchor="middle" fill="#0f1620">100°</text><text x="32" y="218" font-size="13" text-anchor="end" fill="#0f1620">B</text><text x="216" y="216" font-size="13" text-anchor="start" fill="#0f1620">C</text><text x="11.16" y="77.82" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="158.44" y="62.01" font-size="13" text-anchor="start" fill="#0f1620">D</text><text x="124" y="219" font-size="13" text-anchor="middle" fill="#0f1620">70 m</text><text x="21.58" y="144.91" font-size="13" text-anchor="end" fill="#0f1620">50 m</text><text x="189.22" y="138" font-size="13" text-anchor="start" fill="#0f1620">60 m</text><text x="80.8" y="64.91" font-size="13" text-anchor="end" fill="#0f1620">55 m</text></svg>
 
 a) Bestäm längden av diagonalen $AC$.<br>b) Bestäm vinkeln $D$.`,
-            answer: { value: 93, unit: 'm', tol: 0.5 },
+            answer: { value: 93, unit: 'm', tol: 0.006 },
             delsvar: [
-                { del: 'a', value: 93, unit: 'm', tol: 0.5, etikett: '$AC \\approx$' },
-                { del: 'b', value: 108, unit: '°', tol: 0.5, etikett: '$D \\approx$' },
+                { del: 'a', value: 93, unit: 'm', tol: 0.006, etikett: '$AC \\approx$' },
+                { del: 'b', value: 108, unit: '°', tol: 0.005, etikett: '$D \\approx$' },
             ],
             solution: `Diagonalen $AC$ delar fyrhörningen i två trianglar, $ABC$ och $ACD$. Vi räknar i den ena triangeln först och använder sedan resultatet i den andra.
 
@@ -199967,7 +199969,7 @@ Båda fungerar, eftersom vinkelsumman inte överskrids i något av fallen: $40^\
 <svg viewBox="0 97 266 133" width="389" height="194" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Ett kyrktorn med höjden h. På marken ligger punkterna A och B på en rak linje mot tornet, 40 meter från varandra. Höjdvinkeln till tornets topp är 23 grader från A och 37 grader från B."><line x1="10" y1="190" x2="261.51" y2="190" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><polygon points="212.51,190 230.51,190 230.51,126.46 212.51,126.46" fill="#9aa1ab" fill-opacity="0.35" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><polygon points="210.51,126.46 232.51,126.46 221.51,104.46" fill="#6b7280" fill-opacity="0.55" stroke="#0f1620" stroke-width="1.4" stroke-linejoin="round"/><line x1="20" y1="190" x2="221.51" y2="104.46" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="108" y1="190" x2="221.51" y2="104.46" stroke="#0f1620" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="butt"/><circle cx="20" cy="190" r="3" fill="#0f1620"/><circle cx="108" cy="190" r="3" fill="#0f1620"/><circle cx="221.51" cy="104.46" r="2.6" fill="#0f1620"/><path d="M 66,190 A 46 46 0 0 0 62.34,172.03" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="80.76" dy="4" y="177.64" font-size="13" text-anchor="middle" fill="#0f1620">23°</text><path d="M 138,190 A 30 30 0 0 0 131.96,171.95" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="151.62" dy="4" y="175.4" font-size="13" text-anchor="middle" fill="#0f1620">37°</text><text x="13" y="205" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="115" y="205" font-size="13" text-anchor="start" fill="#0f1620">B</text><line x1="20" y1="196" x2="20" y2="226" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="108" y1="196" x2="108" y2="226" stroke="#0f1620" stroke-width="0.9" stroke-dasharray="3 3" stroke-linecap="butt"/><line x1="27" y1="222" x2="101" y2="222" stroke="#0f1620" stroke-width="1.2" stroke-linecap="butt"/><polygon points="20,222 28,218.5 28,225.5" fill="#0f1620" stroke="none" stroke-width="1.6" stroke-linejoin="round"/><polygon points="108,222 100,218.5 100,225.5" fill="#0f1620" stroke="none" stroke-width="1.6" stroke-linejoin="round"/><text x="64" y="216" font-size="13" text-anchor="middle" fill="#0f1620">40 m</text><text x="237.51" y="151.23" font-size="13" text-anchor="start" fill="#0f1620"><tspan font-style="italic">h</tspan></text></svg>
 
 Bestäm tornets höjd $h$. Svara i m.`,
-            answer: { value: 39, unit: 'm', tol: 0.5 },
+            answer: { value: 39, unit: 'm', tol: 0.015 },
             solution: `Kalla tornets topp $T$. Den enda kända sträckan är $AB = 40$ m, och den tillhör triangeln $ABT$. Vi tar först fram vinklarna i den triangeln.
 
 Vinkeln vid $B$ i triangeln $ABT$ ligger bredvid höjdvinkeln $37^\\circ$ på den raka marken.
@@ -200002,10 +200004,10 @@ $$
 <svg viewBox="16 120 247 97" width="361" height="142" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En båt går rakt från S till K, 8,0 kilometer, svänger 35 grader åt vänster och går 5,0 kilometer till P. Sträckan SP är streckad."><line x1="24" y1="190" x2="168" y2="190" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><line x1="168" y1="190" x2="241.72" y2="138.38" stroke="#0f1620" stroke-width="2" stroke-linecap="butt"/><line x1="168" y1="190" x2="238" y2="190" stroke="#0f1620" stroke-width="1.1" stroke-dasharray="4 3" stroke-linecap="butt"/><line x1="24" y1="190" x2="241.72" y2="138.38" stroke="#2563c9" stroke-width="1.3" stroke-dasharray="6 4" stroke-linecap="butt"/><circle cx="24" cy="190" r="3" fill="#0f1620"/><circle cx="168" cy="190" r="3" fill="#0f1620"/><circle cx="241.72" cy="138.38" r="3" fill="#0f1620"/><path d="M 198,190 A 30 30 0 0 0 192.57,172.79" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="210.87" dy="4" y="180.1" font-size="13" text-anchor="middle" fill="#0f1620">35°</text><text x="24" y="209" font-size="13" text-anchor="middle" fill="#0f1620">S</text><text x="168" y="209" font-size="13" text-anchor="middle" fill="#0f1620">K</text><text x="250.72" y="134.38" font-size="13" text-anchor="start" fill="#0f1620">P</text><text x="96" y="209" font-size="13" text-anchor="middle" fill="#0f1620">8,0 km</text><text x="214.86" y="170.19" font-size="13" text-anchor="start" fill="#0f1620">5,0 km</text></svg>
 
 a) Hur långt från $S$ är båten när den kommer till $P$? Svara i km.<br>b) Hur stor är vinkeln vid $S$ mellan den ursprungliga färdriktningen och riktningen till $P$?`,
-            answer: { value: 12, unit: 'km', tol: 0.5 },
+            answer: { value: 12, unit: 'km', tol: 0.04 },
             delsvar: [
-                { del: 'a', value: 12, unit: 'km', tol: 0.5, etikett: '$SP \\approx$' },
-                { del: 'b', value: 13, unit: '°', tol: 0.5, etikett: 'vinkeln vid $S$' },
+                { del: 'a', value: 12, unit: 'km', tol: 0.04, etikett: '$SP \\approx$' },
+                { del: 'b', value: 13, unit: '°', tol: 0.03, etikett: 'vinkeln vid $S$' },
             ],
             solution: `**a)** Svängen på $35^\\circ$ mäts från den förlängda färdriktningen. Vinkeln vid $K$ inne i triangeln $SKP$ är därför
 
@@ -200046,10 +200048,10 @@ $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `I en triangel $ABC$ är sidan $a$ och de två vinklarna $B$ och $C$ vid sidans ändpunkter kända.<br>a) Visa att triangelns area är $T = \\dfrac{a^2 \\sin B \\sin C}{2\\sin(B + C)}$.<br>b) Använd formeln för att bestämma arean när $a = 12{,}0$ cm, $B = 40^\\circ$ och $C = 75^\\circ$. Svara i cm².`,
-            answer: { value: 49.3, unit: 'cm²', tol: 0.1 },
+            answer: { value: 49.3, unit: 'cm²', tol: 0.005 },
             delsvar: [
                 { del: 'a' },
-                { del: 'b', value: 49.3, unit: 'cm²', tol: 0.1, etikett: '$T \\approx$' },
+                { del: 'b', value: 49.3, unit: 'cm²', tol: 0.005, etikett: '$T \\approx$' },
             ],
             solution: `**a)** Areasatsen kräver två sidor och vinkeln mellan dem. Vinkeln mellan sidorna $a$ och $b$ är $C$, så vi tar fram sidan $b$ med sinussatsen.
 
@@ -200169,7 +200171,7 @@ Slutsatsen går också att se geometriskt: avståndet från $C$ till linjen geno
 <svg viewBox="-3 49 372 184" width="544" height="269" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En mast FT står på vågrät mark. Punkterna A och B på marken ligger 120 meter från varandra. I markplanet är vinkeln ABF 110 grader. Höjdvinkeln till mastens topp T är 18 grader från A och 30 grader från B."><polygon points="1.06,212.61 260.26,212.61 364.04,133.94 104.84,133.94" fill="#4a7d3a" fill-opacity="0.08" stroke="#4a7d3a" stroke-width="1" stroke-opacity="0.5" stroke-linejoin="round"/><line x1="30" y1="205" x2="192" y2="205" stroke="#0f1620" stroke-width="1.8" stroke-linecap="butt"/><line x1="30" y1="205" x2="320.46" y2="143.64" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="192" y1="205" x2="320.46" y2="143.64" stroke="#0f1620" stroke-width="1.4" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="320.46" y1="143.64" x2="320.46" y2="63.43" stroke="#0f1620" stroke-width="3" stroke-linecap="butt"/><line x1="30" y1="205" x2="320.46" y2="63.43" stroke="#2563c9" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="butt"/><line x1="192" y1="205" x2="320.46" y2="63.43" stroke="#2563c9" stroke-width="1.3" stroke-dasharray="5 4" stroke-linecap="butt"/><path d="M 86.75,193.01 A 58 58 0 0 0 82.14,179.59" fill="none" stroke="#2563c9" stroke-width="1.2"/><path d="M 228.09,187.76 A 40 40 0 0 0 218.88,175.38" fill="none" stroke="#2563c9" stroke-width="1.2"/><path d="M 179.00,205.00 A 13 13 0 0 1 203.73,199.40" fill="none" stroke="#0f1620" stroke-width="1.2"/><text x="98.10" y="185.61" font-size="13" text-anchor="middle" fill="#2563c9">18°</text><text x="235.32" y="176.76" font-size="13" text-anchor="middle" fill="#2563c9">30°</text><text x="186.70" y="185.59" font-size="13" text-anchor="middle" fill="#0f1620">110°</text><circle cx="30" cy="205" r="3" fill="#0f1620"/><circle cx="192" cy="205" r="3" fill="#0f1620"/><circle cx="320.46" cy="143.64" r="2.6" fill="#0f1620"/><circle cx="320.46" cy="63.43" r="2.6" fill="#0f1620"/><text x="24.00" y="221.00" font-size="13" text-anchor="end" fill="#0f1620">A</text><text x="196.00" y="222.00" font-size="13" text-anchor="start" fill="#0f1620">B</text><text x="328.46" y="155.64" font-size="13" text-anchor="start" fill="#0f1620">F</text><text x="328.46" y="67.43" font-size="13" text-anchor="start" fill="#0f1620">T</text><text x="111.00" y="223.00" font-size="13" text-anchor="middle" fill="#0f1620">120 m</text></svg>
 
 Bestäm mastens höjd. Svara i m.`,
-            answer: { value: 59, unit: 'm', tol: 0.5 },
+            answer: { value: 59, unit: 'm', tol: 0.01 },
             solution: `Kalla mastens höjd $h$. I marktriangeln $ABF$ känner vi bara en sida och en vinkel, och i de två lodräta trianglarna känner vi ingen sida alls. Ingen triangel går alltså att lösa direkt. Nyckeln är att uttrycka avstånden till mastens fot med hjälp av $h$.
 
 **Steg 1: avstånden till foten uttryckta i $h$.** Masten står lodrätt, så trianglarna $AFT$ och $BFT$ är rätvinkliga med den räta vinkeln vid $F$. Höjden $h$ är den motstående kateten till höjdvinkeln, och avståndet till foten är den närliggande kateten.
@@ -205859,7 +205861,7 @@ Förändringsfaktorn 1,06 svarar mot räntan 6 %. Kontroll: hälften av pengarna
 a) Hur lång sträcka har bollen rört sig, uppåt och nedåt sammanlagt, när den slår i golvet för sjätte gången? Svara i meter med två värdesiffror.<br>b) Vid vilket nedslag är den sammanlagda sträckan för första gången större än 13&nbsp;m?<br>c) Visa att den sammanlagda sträckan aldrig blir 14&nbsp;m, hur länge bollen än studsar.`,
             answer: { value: 11, unit: 'm' },
             delsvar: [
-                { del: 'a', value: 11, unit: 'm', tol: 0.5 },
+                { del: 'a', value: 11, unit: 'm', tol: 0.02 },
                 { del: 'b', value: 10, unit: '', etikett: 'nedslag nummer' },
                 { del: 'c' },
             ],
@@ -206536,7 +206538,7 @@ Rimlighet: med månadsbetalningar börjar skulden minska redan efter en månad i
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ella vill låna pengar till en bil. Hon har räknat ut att hon kan betala högst 2&nbsp;500&nbsp;kr i månaden. Banken erbjuder ett annuitetslån med årsräntan 6&nbsp;% och en betalning i slutet av varje månad i 4&nbsp;år. Månadsräntan räknas som årsräntan delad med 12. Hur mycket kan Ella låna som mest? Svara i hela kronor.`,
-            answer: { value: 106450, unit: 'kr', tol: 1 },
+            answer: { value: 106450, unit: 'kr', tol: 0.005 },
             solution: `Här är annuiteten känd, $A = 2\\,500$, och lånebeloppet $G$ söks. Månadsräntan är
 
 $$
@@ -206915,7 +206917,7 @@ Rimlighet: det tar mer än halva lånetiden att betala halva lånet. Det stämme
             level: 3,
             hjalpmedel: 'geogebra',
             question: `En butik säljer en tv för 12&nbsp;000&nbsp;kr kontant. Man kan också betala med 12 månadsbetalningar på 1&nbsp;080&nbsp;kr, den första en månad efter köpet. Butiken kallar det ett räntefritt köp med en liten avgift. Vilken årsränta motsvarar avbetalningen, om årsräntan räknas som månadsräntan gånger 12? Svara i procent med en decimal.`,
-            answer: { value: 14.5, unit: '%', tol: 0.1 },
+            answer: { value: 14.5, unit: '%', tol: 0.014 },
             solution: `Avbetalningen är i praktiken ett annuitetslån på 12&nbsp;000&nbsp;kr med annuiteten 1&nbsp;080&nbsp;kr och 12 betalningar. Räntan är okänd, så vi kallar förändringsfaktorn för en månad $k$.
 
 Lånebeloppet är lika med summan av betalningarnas nuvärden:
@@ -207207,7 +207209,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `I en rätvinklig triangel är den motstående kateten till vinkeln $v$ 4,0 m och den närliggande kateten 6,0 m. Bestäm vinkeln $v$. Avrunda till hela grader.`,
-            answer: { value: 34, unit: '°', tol: 1 },
+            answer: { value: 34, unit: '°', tol: 0.017 },
             solution: `Motstående och närliggande katet hör ihop via tangens. Vi använder dess invers.
 
 $$
@@ -208771,7 +208773,7 @@ Rimligt: då ligger diametern $PQ$ längs $y$-axeln. Triangeln har basen $PQ = 2
             level: 1,
             hjalpmedel: 'utan',
             question: `Ekvationen $\\sin x = a$ har lösningen $v_1 = 25^\\circ$ i intervallet $0^\\circ \\leq x \\leq 360^\\circ$. Vilken är den andra lösningen i samma intervall? Svara i hela grader.`,
-            answer: { value: 155, unit: '°', tol: 1 },
+            answer: { value: 155, unit: '°', tol: 0.005 },
             solution: `För sinus fås den andra lösningen som $180^\\circ$ minus den första.
 
 $$
@@ -209573,7 +209575,7 @@ Kontroll med $b = 0$: $\\cos 2x = 0$ ger $2x = 90^\\circ$, $270^\\circ$ och $450
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\sin(2x) = 0$. Ange den minsta positiva lösningen (i grader).`,
-            answer: { value: 90, unit: '°', tol: 0.5 },
+            answer: { value: 90, unit: '°', tol: 0.006 },
             solution: `$\\sin(2x) = 0$ ger de två fallen
 
 $$
@@ -209633,7 +209635,7 @@ Alla fyra värdena ligger i $0^\\circ \\le x < 360^\\circ$.
             level: 2,
             hjalpmedel: 'räknare',
             question: `Hur många lösningar har ekvationen $\\tan(2x) = 1$ i intervallet $0^\\circ \\le x < 360^\\circ$?`,
-            answer: { value: 4, unit: 'st', tol: 0.5 },
+            answer: { value: 4, unit: 'st', tol: 0.02 },
             solution: `Tangens har perioden $180^\\circ$, så
 
 $$
@@ -209682,7 +209684,7 @@ Fällan är att glömma dela periodtermen med 2 (ger fel period $180^\\circ$) el
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $2\\cos x = 1$ i intervallet $0^\\circ \\le x < 360^\\circ$.`,
-            answer: { value: 60, unit: '°', tol: 0.5 },
+            answer: { value: 60, unit: '°', tol: 0.01 },
             delsvar: [
                 { values: [60, 300], unit: '°', etikett: '$x =$' },
             ],
@@ -209713,7 +209715,7 @@ Nu prövar vi vilka heltal $n$ som ger lösningar i intervallet $0^\\circ \\le x
             question: `Figuren visar enhetscirkeln och linjen $y = 0{,}6$. Linjen skär cirkeln i punkterna P och Q, och punkten P hör till vinkeln $36{,}9^\\circ$.<br>a) Vilken vinkel mellan $0^\\circ$ och $180^\\circ$ hör till punkten Q?<br>b) Ange alla lösningar till ekvationen $\\sin x = 0{,}6$ i intervallet $0^\\circ \\le x < 720^\\circ$. Svara med en decimal.
 
 <svg viewBox="10 2 318 250" width="432" height="339" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" style="display:block;margin:16px auto;max-width:100%;height:auto" role="img" aria-label="Enhetscirkeln med den vågräta linjen y = 0,6. Linjen skär cirkeln i punkterna P och Q. Radien till P bildar vinkeln 36,9 grader med den positiva x-axeln."><line x1="20" y1="130" x2="262" y2="130" stroke="#0f1620" stroke-width="1.4" stroke-linecap="butt"/><polygon points="270,130 261,126 261,134" fill="#0f1620"/><line x1="140" y1="245" x2="140" y2="18" stroke="#0f1620" stroke-width="1.4"/><polygon points="140,10 136,19 144,19" fill="#0f1620"/><text x="266" y="147" font-size="13" text-anchor="middle" font-style="italic" fill="#0f1620">x</text><text x="150" y="19" font-size="13" font-style="italic" fill="#0f1620">y</text><circle cx="140" cy="130" r="95" fill="none" stroke="#0f1620" stroke-width="1.8"/><text x="242" y="146" font-size="12" fill="#0f1620">1</text><line x1="20" y1="73" x2="262" y2="73" stroke="#c8324a" stroke-width="1.6" stroke-dasharray="6 4"/><text x="268" y="77" font-size="13" fill="#c8324a"><tspan font-style="italic">y</tspan> = 0,6</text><line x1="140" y1="130" x2="216" y2="73" stroke="#1c3d6b" stroke-width="2"/><line x1="140" y1="130" x2="64" y2="73" stroke="#1c3d6b" stroke-width="2"/><path d="M 166 130 A 26 26 0 0 0 160.8 114.4" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="170.4" y="123.9" font-size="12" fill="#0f1620">36,9°</text><circle cx="216" cy="73" r="3.4" fill="#0f1620"/><circle cx="64" cy="73" r="3.4" fill="#0f1620"/><text x="222" y="65" font-size="14" fill="#0f1620">P</text><text x="58" y="65" font-size="14" text-anchor="end" fill="#0f1620">Q</text></svg>`,
-            answer: { value: 143.1, unit: '°', tol: 0.1 },
+            answer: { value: 143.1, unit: '°', tol: 0.005 },
             delsvar: [
                 { del: 'a', value: 143.1, unit: '°', etikett: 'vinkeln till Q' },
                 { del: 'b', values: [36.9, 143.1, 396.9, 503.1], unit: '°', etikett: '$x =$' },
@@ -209743,7 +209745,7 @@ Intervallet $0^\\circ \\le x < 720^\\circ$ är två varv, så $n = 0$ och $n = 1
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\sin(x - 20^\\circ) = 0$ i intervallet $0^\\circ \\le x < 360^\\circ$.`,
-            answer: { value: 20, unit: '°', tol: 0.5 },
+            answer: { value: 20, unit: '°', tol: 0.02 },
             delsvar: [
                 { values: [20, 200], unit: '°', etikett: '$x =$' },
             ],
@@ -209794,7 +209796,7 @@ Alternativet med $n \\cdot 360^\\circ$ tappar hälften av lösningarna, och $26{
             level: 2,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\cos(2x) = -\\dfrac{1}{2}$ i intervallet $0^\\circ \\le x < 360^\\circ$.`,
-            answer: { value: 60, unit: '°', tol: 0.5 },
+            answer: { value: 60, unit: '°', tol: 0.01 },
             delsvar: [
                 { values: [60, 120, 240, 300], unit: '°', etikett: '$x =$' },
             ],
@@ -209823,7 +209825,7 @@ Rimlighet: när $x$ går ett varv går $2x$ två varv, och cosinus antar varje v
             level: 2,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $2\\sin x \\cos x = \\sin x$ i intervallet $0^\\circ \\le x < 360^\\circ$.`,
-            answer: { value: 0, unit: '°', tol: 0.5 },
+            answer: { value: 0, unit: '°', tol: 0.01 },
             delsvar: [
                 { values: [0, 60, 180, 300], unit: '°', etikett: '$x =$' },
             ],
@@ -209851,7 +209853,7 @@ Enligt nollproduktmetoden är vänsterledet noll om minst en av faktorerna är n
             level: 2,
             hjalpmedel: 'räknare',
             question: `Lös ekvationen $3\\sin(2x) = -4\\cos(2x)$ i intervallet $0^\\circ \\le x < 180^\\circ$. Svara med en decimal.`,
-            answer: { value: 63.4, unit: '°', tol: 0.1 },
+            answer: { value: 63.4, unit: '°', tol: 0.005 },
             delsvar: [
                 { values: [63.4, 153.4], unit: '°', etikett: '$x =$' },
             ],
@@ -209893,7 +209895,7 @@ $$
 h(t) = 12 - 10\\cos(18t)
 $$
 och $t$ är tiden i sekunder från det att korgen var längst ned. Argumentet $18t$ är i grader.<br>Vid vilka tidpunkter under de första 40 sekunderna är korgen 17 meter över marken? Svara i sekunder med en decimal.`,
-            answer: { value: 6.7, unit: 's', tol: 0.1 },
+            answer: { value: 6.7, unit: 's', tol: 0.02 },
             delsvar: [
                 { values: [6.7, 13.3, 26.7, 33.3], unit: 's', etikett: '$t =$' },
             ],
@@ -210100,11 +210102,11 @@ eftersom alla termer med $v$ tar ut varandra. Summan är alltså $720^\\circ$ oa
 ${makeClock({ size: 170, hour: 90, minute: 0 })}
 
 a) Förklara varför visarna är vinkelräta precis när $\\cos(5{,}5t) = 0$.<br>b) Hur många gånger under ett dygn, $0 \\le t < 1\\,440$, är visarna vinkelräta?<br>c) Hur många minuter efter klockan 15.00 är visarna vinkelräta nästa gång? Svara med en decimal.`,
-            answer: { value: 44, unit: 'gånger', tol: 0.5 },
+            answer: { value: 44, unit: 'gånger', tol: 0.014 },
             delsvar: [
                 { del: 'a' },
                 { del: 'b', value: 44, unit: 'gånger' },
-                { del: 'c', value: 32.7, unit: 'min', tol: 0.1 },
+                { del: 'c', value: 32.7, unit: 'min', tol: 0.006 },
             ],
             solution: `**a)** Visarna är vinkelräta när vinkeln mellan dem är $90^\\circ$ eller $270^\\circ$, plus ett helt antal varv. Det är just de vinklar där cosinus är noll, eftersom $\\cos v = 0$ ger $v = 90^\\circ + n \\cdot 180^\\circ$. Med vinkeln $v = 5{,}5t$ är visarna alltså vinkelräta precis när $\\cos(5{,}5t) = 0$.
 
@@ -210207,7 +210209,7 @@ För $k = 3{,}25$ blir $x_3 = 360^\\circ$, och då finns fyra lösningar. Därf�
             level: 3,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\sin(3x) = \\sin(x + 60^\\circ)$ i intervallet $0^\\circ \\le x < 360^\\circ$.`,
-            answer: { value: 30, unit: '°', tol: 0.5 },
+            answer: { value: 30, unit: '°', tol: 0.02 },
             delsvar: [
                 { values: [30, 120, 210, 300], unit: '°', etikett: '$x =$' },
             ],
@@ -210282,7 +210284,7 @@ Kontroll för $x = 120^\\circ$: $\\sin 360^\\circ = 0$ och $\\sin 180^\\circ = 0
             level: 1,
             hjalpmedel: 'utan',
             question: `Omvandla $\\dfrac{2\\pi}{3}$ rad till grader.`,
-            answer: { value: 120, unit: '°', tol: 0.5 },
+            answer: { value: 120, unit: '°', tol: 0.005 },
             solution: `Vi utnyttjar att $\\pi$ rad $= 180^\\circ$.
 
 $$
@@ -210315,7 +210317,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Omvandla $1{,}5$ rad till grader. Avrunda till hela grader.`,
-            answer: { value: 86, unit: '°', tol: 1 },
+            answer: { value: 86, unit: '°', tol: 0.006 },
             solution: `Här saknas $\\pi$, men eftersom $\\pi$ rad $= 180^\\circ$ gäller $1\\ \\text{rad} = \\dfrac{180^\\circ}{\\pi}$.
 
 $$
@@ -212632,7 +212634,7 @@ Rimlighet: $\\sin^4 x + \\cos^4 x$ är aldrig större än $\\sin^2 x + \\cos^2 x
             delsvar: [
                 { values: [0.411, -0.911], unit: '', tol: 0.001, etikett: '$x$-koordinaterna' },
                 { values: [0.911, -0.411], unit: '', tol: 0.001, etikett: '$y$-koordinaterna' },
-                { values: [65.7, 204.3], unit: '°', tol: 0.1, etikett: '$v =$' },
+                { values: [65.7, 204.3], unit: '°', tol: 0.005, etikett: '$v =$' },
             ],
             solution: `Punkten hör till en vinkel $v$ och har koordinaterna $(\\cos v,\\ \\sin v)$. Villkoret i uppgiften är
 
@@ -213705,9 +213707,9 @@ $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\cos^2 x - \\sin^2 x = \\dfrac{1}{2}$ i intervallet $0^\\circ \\le x \\le 180^\\circ$. Svara i grader.`,
-            answer: { value: 150, unit: '°', tol: 0.5 },
+            answer: { value: 150, unit: '°', tol: 0.005 },
             delsvar: [
-                { values: [30, 150], unit: '°', tol: 0.5, etikett: '$x =$' },
+                { values: [30, 150], unit: '°', tol: 0.005, etikett: '$x =$' },
             ],
             solution: `Vänsterledet är en av formerna för dubbla vinkeln, $\\cos 2x = \\cos^2 x - \\sin^2 x$. Ekvationen blir därför
 
@@ -213760,9 +213762,9 @@ Formerna $1 - 2\\sin^2 x$ och $\\cos^2 x - \\sin^2 x$ innehåller sinus, och $2\
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\sin^2 x = 3\\cos^2 x$ i intervallet $0^\\circ \\le x \\le 180^\\circ$. Svara i grader.`,
-            answer: { value: 120, unit: '°', tol: 0.5 },
+            answer: { value: 120, unit: '°', tol: 0.005 },
             delsvar: [
-                { values: [60, 120], unit: '°', tol: 0.5, etikett: '$x =$' },
+                { values: [60, 120], unit: '°', tol: 0.005, etikett: '$x =$' },
             ],
             solution: `Vi vill få en enda trigonometrisk funktion. Eftersom $\\tan x = \\dfrac{\\sin x}{\\cos x}$ dividerar vi båda led med $\\cos^2 x$.
 
@@ -213798,9 +213800,9 @@ I intervallet ger den första serien $x = 60^\\circ$ och den andra $x = -60^\\ci
             level: 1,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\cos x \\cos 40^\\circ + \\sin x \\sin 40^\\circ = 0$ i intervallet $0^\\circ \\le x \\le 360^\\circ$.`,
-            answer: { value: 310, unit: '°', tol: 0.5 },
+            answer: { value: 310, unit: '°', tol: 0.005 },
             delsvar: [
-                { values: [130, 310], unit: '°', tol: 0.5, etikett: '$x =$' },
+                { values: [130, 310], unit: '°', tol: 0.005, etikett: '$x =$' },
             ],
             solution: `Vänsterledet har samma form som subtraktionsformeln $\\cos (u - v) = \\cos u \\cdot \\cos v + \\sin u \\cdot \\sin v$, med $u = x$ och $v = 40^\\circ$. Ekvationen blir
 
@@ -213904,9 +213906,9 @@ I Fall 1 räcker perioden $180^\\circ$, eftersom $\\cos x = 0$ både för $90^\\
             level: 2,
             hjalpmedel: 'utan',
             question: `Lös ekvationen $\\sin x \\cos 20^\\circ + \\cos x \\sin 20^\\circ = \\dfrac{1}{2}$ i intervallet $0^\\circ \\le x \\le 360^\\circ$.`,
-            answer: { value: 130, unit: '°', tol: 0.5 },
+            answer: { value: 130, unit: '°', tol: 0.005 },
             delsvar: [
-                { values: [10, 130], unit: '°', tol: 0.5, etikett: '$x =$' },
+                { values: [10, 130], unit: '°', tol: 0.005, etikett: '$x =$' },
             ],
             solution: `Vänsterledet har samma form som additionsformeln $\\sin(u + v) = \\sin u \\cdot \\cos v + \\cos u \\cdot \\sin v$, med $u = x$ och $v = 20^\\circ$. Ekvationen blir
 
@@ -214174,9 +214176,9 @@ där $g = 9{,}82\\ \\mathrm{m/s^2}$. Bollen ska landa i en hink som står $10{,}
 
 a) Bestäm alla utkastvinklar mellan $0^\\circ$ och $90^\\circ$ som gör att bollen landar i hinken. Svara med en decimal.<br>b) Visa att de två utkastvinklarna alltid har summan $90^\\circ$, oavsett $v_0$ och $L$, när det finns två vinklar mellan $0^\\circ$ och $90^\\circ$ som ger samma kastlängd.<br>c) Hur långt bort kan hinken som längst stå, om bollen ska nå den med farten $12{,}0\\ \\mathrm{m/s}$? Svara i meter.`,
             delsvar: [
-                { del: 'a', values: [21.5, 68.5], unit: '°', tol: 0.15, etikett: '$\\alpha =$' },
+                { del: 'a', values: [21.5, 68.5], unit: '°', tol: 0.005, etikett: '$\\alpha =$' },
                 { del: 'b' },
-                { del: 'c', value: 14.7, unit: 'm', tol: 0.1 },
+                { del: 'c', value: 14.7, unit: 'm', tol: 0.014 },
             ],
             solution: `**a)** Vi löser ut $\\sin 2\\alpha$ ur formeln och sätter in värdena:
 
@@ -214424,7 +214426,7 @@ Kontroll med $c = -1$: då är $b = 3$, och (1) blir $2t^2 + 3t - 2 = (2t - 1)(t
             level: 1,
             hjalpmedel: 'utan',
             question: `Ekvationen $\\sin x = 0{,}4$ har inom ett varv ($0^\\circ \\leq x < 360^\\circ$) lösningarna $x_1 \\approx 23{,}6^\\circ$ och $x_2$. Bestäm $x_2$ i grader.`,
-            answer: { value: 156.4, unit: '°', tol: 0.5 },
+            answer: { value: 156.4, unit: '°', tol: 0.005 },
             solution: `Sinuskurvan är symmetrisk kring $x = 90^\\circ$ inom det första varvet, så den andra lösningen speglas: $x_2 = 180^\\circ - x_1$.
 
 $$
@@ -214453,7 +214455,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Ekvationen $\\sin x = 0{,}4$ har inom första varvet lösningen $x_1 \\approx 23{,}6^\\circ$. Bestäm den minsta lösning som är större än $360^\\circ$. Avrunda till en decimal.`,
-            answer: { value: 383.6, unit: '°', tol: 0.5 },
+            answer: { value: 383.6, unit: '°', tol: 0.005 },
             solution: `Nästa gång sinuskurvan tar värdet $0{,}4$ efter $x_1$ i ett nytt varv är exakt en period ($360^\\circ$) senare.
 
 $$
@@ -217007,10 +217009,10 @@ Kontroll: $2 \\cdot \\dfrac{\\pi}{3} + \\dfrac{5\\pi}{6} = \\dfrac{4\\pi}{6} + \
             level: 2,
             hjalpmedel: 'räknare',
             question: `Ekvationen $\\tan 3x = 2$ ska lösas i intervallet $0^\\circ \\leq x \\leq 180^\\circ$.<br>a)&nbsp;Hur många lösningar har ekvationen i intervallet? Motivera med funktionens period.<br>b)&nbsp;Bestäm lösningarna. Avrunda till en decimal.`,
-            answer: { value: 21.1, unit: '°', tol: 0.1 },
+            answer: { value: 21.1, unit: '°', tol: 0.009 },
             delsvar: [
                 { del: 'a', value: 3, unit: '', tol: 0, etikett: 'antal lösningar' },
-                { del: 'b', values: [21.1, 81.1, 141.1], unit: '°', tol: 0.1 },
+                { del: 'b', values: [21.1, 81.1, 141.1], unit: '°', tol: 0.005 },
             ],
             solution: `**a)** Funktionen $y = \\tan 3x$ har perioden
 
@@ -217797,7 +217799,7 @@ Kontroll: $\\sin 0 + \\cos 0 = 0 + 1 = 1$ och $\\sin\\dfrac{\\pi}{2} + \\cos\\df
             question: `Två växelspänningar kopplas i serie. Den ena är $u_1 = 30 \\sin 100\\pi t$ och den andra $u_2 = 40 \\cos 100\\pi t$, där spänningarna anges i volt, tiden $t$ i sekunder och vinklarna i radianer. Den sammanlagda spänningen är $u = u_1 + u_2$.<br>a) Bestäm den sammanlagda spänningens största värde.<br>b) Vid vilken tidpunkt efter $t = 0$ är den sammanlagda spänningen störst för första gången? Svara i millisekunder.`,
             answer: { value: 2.0, unit: 'ms', tol: 0.05 },
             delsvar: [
-                { del: 'a', value: 50, unit: 'V', tol: 0.5, etikett: 'största värde' },
+                { del: 'a', value: 50, unit: 'V', tol: 0.012, etikett: 'största värde' },
                 { del: 'b', value: 2.0, unit: 'ms', tol: 0.05, etikett: '$t =$' },
             ],
             solution: `Den sammanlagda spänningen $u = 30 \\sin 100\\pi t + 40 \\cos 100\\pi t$ är av typen $a \\sin x + b \\cos x$, där $100\\pi t$ spelar rollen av $x$, med $a = 30$ och $b = 40$.
@@ -217962,11 +217964,11 @@ Rimlighet: med $k = -\\dfrac{1}{2}$ blir funktionen $-\\dfrac{1}{2} \\sin x + \\
 </svg>
 
 a) Visa att skivans bredd är $4 \\cos \\alpha + 3 \\sin \\alpha$ decimeter.<br>b) Bestäm skivans största bredd och den vinkel $\\alpha$ då bredden är störst. Avrunda vinkeln till hela grader.`,
-            answer: { value: 37, unit: '°', tol: 0.6 },
+            answer: { value: 37, unit: '°', tol: 0.016 },
             delsvar: [
                 { del: 'a' },
                 { del: 'b', value: 5, unit: 'dm', tol: 0.05, etikett: 'största bredd' },
-                { del: 'b', value: 37, unit: '°', tol: 0.6, etikett: '$\\alpha =$' },
+                { del: 'b', value: 37, unit: '°', tol: 0.016, etikett: '$\\alpha =$' },
             ],
             solution: `**a)** Bredden består av två delar på var sin sida om hörnet som vilar mot bordet.
 
@@ -218271,7 +218273,7 @@ Amplituden är alltid positiv. Minustecknet speglar bara grafen i $x$-axeln.
             level: 1,
             hjalpmedel: 'räknare',
             question: `En harmonisk svängning har periodtiden $T = 0{,}50\\ \\mathrm{s}$. Bestäm konstanten $B$ i modellen $y = A \\sin Bt$ (radianer). Avrunda till en decimal.`,
-            answer: { value: 12.6, unit: '', tol: 0.1 },
+            answer: { value: 12.6, unit: '', tol: 0.015 },
             solution: `Ur $T = \\dfrac{2\\pi}{B}$ löser vi ut $B$:
 
 $$
@@ -218341,11 +218343,11 @@ Fällan är att sätta argumentet till $0$ i stället för $\\dfrac{\\pi}{2}$ vi
             level: 1,
             hjalpmedel: 'utan',
             question: `Höjden över marken för en gondol i ett pariserhjul beskrivs av $h(t) = 18 - 16\\cos 0{,}21t$, där $h$ är höjden i meter och $t$ är tiden i sekunder (radianer). Bestäm<br>a) gondolens största höjd&emsp;&emsp;b) gondolens minsta höjd&emsp;&emsp;c) periodtiden.`,
-            answer: { value: 30, unit: 's', tol: 0.5 },
+            answer: { value: 30, unit: 's', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 34, unit: 'm', tol: 0.01, etikett: 'största höjd' },
                 { del: 'b', value: 2, unit: 'm', tol: 0.01, etikett: 'minsta höjd' },
-                { del: 'c', value: 30, unit: 's', tol: 0.5, etikett: '$T =$' },
+                { del: 'c', value: 30, unit: 's', tol: 0.02, etikett: '$T =$' },
             ],
             solution: `Funktionen har formen $h(t) = A\\cos Bt + D$ med $A = -16$, $B = 0{,}21$ och $D = 18$. Cosinus varierar mellan $-1$ och $1$, så höjden varierar med amplituden $|A| = 16$ kring jämviktsläget $D = 18$.
 
@@ -218401,10 +218403,10 @@ ${makeDiagram({
             level: 1,
             hjalpmedel: 'utan',
             question: `Spänningen i ett vägguttag beskrivs av $u(t) = 325\\sin 100\\pi t$, där $u$ är spänningen i volt och $t$ är tiden i sekunder (radianer). Bestäm<br>a) spänningens största värde (toppspänningen)&emsp;&emsp;b) periodtiden i millisekunder.`,
-            answer: { value: 20, unit: 'ms', tol: 0.1 },
+            answer: { value: 20, unit: 'ms', tol: 0.02 },
             delsvar: [
-                { del: 'a', value: 325, unit: 'V', tol: 0.5, etikett: 'toppspänning' },
-                { del: 'b', value: 20, unit: 'ms', tol: 0.1, etikett: '$T =$' },
+                { del: 'a', value: 325, unit: 'V', tol: 0.005, etikett: 'toppspänning' },
+                { del: 'b', value: 20, unit: 'ms', tol: 0.02, etikett: '$T =$' },
             ],
             solution: `Funktionen har formen $u = A\\sin Bt$ med $A = 325$ och $B = 100\\pi$.
 
@@ -218582,10 +218584,10 @@ Kontroll i grafen: kurvan passerar 17 °C på väg upp strax efter midnatt och p
             level: 2,
             hjalpmedel: 'räknare',
             question: `Dagens längd $L$ i timmar i en svensk stad kan beskrivas med $L(t) = 6{,}1\\sin(0{,}0172t - 1{,}38) + 12{,}2$, där $t$ är antalet dygn efter nyår (radianer).<br>a) Hur lång är dagen när $t = 172$? Svara med en decimal.<br>b) Efter hur många dygn är dagen 15 timmar lång för första gången under året?`,
-            answer: { value: 108, unit: 'dygn', tol: 0.6 },
+            answer: { value: 108, unit: 'dygn', tol: 0.005 },
             delsvar: [
                 { del: 'a', value: 18.3, unit: 'h', tol: 0.05, etikett: 'dagens längd' },
-                { del: 'b', value: 108, unit: 'dygn', tol: 0.6, etikett: '$t \\approx$' },
+                { del: 'b', value: 108, unit: 'dygn', tol: 0.005, etikett: '$t \\approx$' },
             ],
             solution: `**a)** Vi sätter in $t = 172$. Först argumentet:
 
@@ -220441,7 +220443,7 @@ Vi delade med $100$ i båda led, tog den naturliga logaritmen av båda led och d
             level: 2,
             hjalpmedel: 'räknare',
             question: `En kula skjuts rakt uppåt. Dess höjd över marken efter $t$ sekunder är $h(t) = 1{,}5 + 24t - 4{,}9t^2$ meter. Bestäm kulans hastighet när den är på höjden $20$ meter på väg nedåt. Låt riktningen uppåt vara positiv, och svara i m/s.`,
-            answer: { value: -15, unit: 'm/s', tol: 0.5 },
+            answer: { value: -15, unit: 'm/s', tol: 0.03 },
             solution: `Hastigheten är derivatan av höjden:
 
 $$
@@ -221589,7 +221591,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `En sten kastas i en damm och ger upphov till en cirkulär ring vars radie växer med hastigheten $2\\ \\mathrm{m/s}$. Hur snabbt växer den cirkelns area i det ögonblick då radien är $5\\ \\mathrm{m}$? Svara i $\\mathrm{m^2/s}$ (avrunda till en decimal).`,
-            answer: { value: 62.83, unit: 'm²/s', tol: 0.5 },
+            answer: { value: 62.83, unit: 'm²/s', tol: 0.005 },
             solution: `Vi kopplar arean till tiden med kedjeregeln. Med $A(r) = \\pi r^2$ är $\\dfrac{dA}{dr} = 2\\pi r$.
 
 $$
@@ -221603,7 +221605,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `En klotformad ballong blåses upp så att radien växer med hastigheten $0{,}5\\ \\mathrm{cm/s}$. Hur snabbt ökar volymen i det ögonblick då radien är $10\\ \\mathrm{cm}$? Volymen för ett klot är $V(r) = \\dfrac{4\\pi r^3}{3}$. Svara i $\\mathrm{cm^3/s}$ (avrunda till heltal).`,
-            answer: { value: 628.3, unit: 'cm³/s', tol: 1 },
+            answer: { value: 628.3, unit: 'cm³/s', tol: 0.005 },
             solution: `Vi ställer upp kedjeregeln. Deriverar vi $V(r) = \\dfrac{4\\pi r^3}{3}$ får vi $\\dfrac{dV}{dr} = \\dfrac{3\\cdot 4\\pi r^2}{3} = 4\\pi r^2$.
 
 $$
@@ -226324,8 +226326,8 @@ Den högsta temperaturen är punktens $y$-koordinat, och den nås drygt fem dygn
 
 a) Hur många enheter ska tillverkas för att kostnaden per enhet ska bli så låg som möjligt?<br>b) Hur stor är den lägsta kostnaden per enhet?`,
             delsvar: [
-                { del: 'a', value: 6000, unit: 'enheter', tol: 500 },
-                { del: 'b', value: 48, unit: 'kr', tol: 2 },
+                { del: 'a', value: 6000, unit: 'enheter', tol: 0.005 },
+                { del: 'b', value: 48, unit: 'kr', tol: 0.012 },
             ],
             solution: `Den lägsta kostnaden svarar mot grafens minimipunkt. Vi läser av den med hjälp av rutnätet, där en ruta är $1$ i $x$-led och $4$ i $C$-led. Kurvans lägsta punkt ligger vid $x = 6$ och $C = 48$, alltså två rutor ovanför linjen för $40$.
 
@@ -226342,7 +226344,7 @@ a) Hur många enheter ska tillverkas för att kostnaden per enhet ska bli så l�
             hjalpmedel: 'geogebra',
             question: `En bils bränsleförbrukning beror på farten. Förbrukningen beskrivs av $B(v) = 0{,}2 + 0{,}000\\,04v^2 + \\dfrac{25}{v}$, där $B$ är förbrukningen i liter per mil och $v$ är farten i km/h. Modellen gäller för $30 \\leq v \\leq 120$.<br>a) Bestäm med ett digitalt hjälpmedel den fart som ger lägst förbrukning. Svara i hela km/h.<br>b) Hur stor är den lägsta förbrukningen? Svara med två decimaler.`,
             delsvar: [
-                { del: 'a', value: 68, unit: 'km/h', tol: 0.5 },
+                { del: 'a', value: 68, unit: 'km/h', tol: 0.008 },
                 { del: 'b', value: 0.75, unit: 'liter per mil', tol: 0.005 },
             ],
             solution: `Den lägsta förbrukningen svarar mot minimipunkten på grafen till $B(v)$. Vi ritar grafen i modellens intervall, till exempel med \`Funktion(0.2 + 0.00004x^2 + 25/x, 30, 120)\` i GeoGebra, och använder verktyget för extrempunkter. Minimipunkten är
@@ -226366,8 +226368,8 @@ Grafen ligger högre i båda ändpunkterna, $B(30) \\approx 1{,}07$ och $B(120) 
             hjalpmedel: 'geogebra',
             question: `Ett företag säljer en vara och har undersökt hur antalet sålda varor beror på priset. Om priset är $p$ kr säljs $N(p) = 5\\,000\\cdot e^{-0{,}04p}$ varor per vecka. Varje vara kostar företaget $12$ kr att tillverka.<br>a) Vilket pris ger störst vinst per vecka? Svara i hela kronor.<br>b) Hur stor är vinsten per vecka vid det priset? Avrunda till hundratal kronor.`,
             delsvar: [
-                { del: 'a', value: 37, unit: 'kr', tol: 0.5 },
-                { del: 'b', value: 28500, unit: 'kr', tol: 100 },
+                { del: 'a', value: 37, unit: 'kr', tol: 0.016 },
+                { del: 'b', value: 28500, unit: 'kr', tol: 0.005 },
             ],
             solution: `Vinsten per vara är priset minus tillverkningskostnaden, $p - 12$ kr. Vinsten per vecka är vinsten per vara gånger antalet sålda varor:
 
@@ -226426,7 +226428,7 @@ $$
             question: `Under en varm vårvecka smälter snön på en åker. Snödjupet beskrivs av modellen $S(t) = \\dfrac{90}{1 + 0{,}02t^{2{,}5}}$, där $S$ är snödjupet i cm och $t$ är tiden i dygn, $t \\geq 0$.<br>a) Efter hur lång tid minskar snödjupet som snabbast? Svara med en decimal.<br>b) Hur snabbt minskar snödjupet då? Svara i cm per dygn med en decimal.`,
             delsvar: [
                 { del: 'a', value: 3.4, unit: 'dygn', tol: 0.05 },
-                { del: 'b', value: 13.9, unit: 'cm/dygn', tol: 0.1, ignoreSign: true },
+                { del: 'b', value: 13.9, unit: 'cm/dygn', tol: 0.014, ignoreSign: true },
             ],
             solution: `Hur snabbt snödjupet ändras beskrivs av derivatan $S'(t)$. Eftersom snön smälter är $S'(t)$ negativ, och snödjupet minskar som snabbast där derivatan har sitt **minsta** (mest negativa) värde. Vi ska alltså undersöka grafen till $S'(t)$, inte grafen till $S(t)$.
 
@@ -226450,7 +226452,7 @@ $$
             level: 2,
             hjalpmedel: 'geogebra',
             question: `En vandringsled är 9,0 km lång. Höjden över havet längs leden beskrivs av $h(x) = 200 + 15x\\sin(0{,}8x)$, där $h$ är höjden i meter och $x$ är sträckan i km från startpunkten, $0 \\leq x \\leq 9{,}0$. Vinkeln är i radianer. Bestäm den största höjd över havet som vandraren når på leden. Svara i hela meter.`,
-            answer: { value: 307, unit: 'm', tol: 1 },
+            answer: { value: 307, unit: 'm', tol: 0.005 },
             solution: `Vi ritar grafen till $h(x)$ i intervallet $0 \\leq x \\leq 9{,}0$ och använder verktyget för extrempunkter. Det ger en lokal maximipunkt och en lokal minimipunkt:
 
 $$
@@ -226526,7 +226528,7 @@ Vid $t \\approx 2{,}4$ har derivatan sitt största värde. Där **ökar** vatten
             question: `En konservburk ska rymma $500\\ \\mathrm{cm^3}$ och ha formen av en cylinder med radien $r$ cm och höjden $h$ cm. Botten och lock görs av tjock plåt som kostar 0,025 kr per cm², och mantelytan av tunn plåt som kostar 0,010 kr per cm². Dessutom ska burken fogas runt botten, runt locket och längs mantelns höjd, och fogen kostar 0,040 kr per cm.<br>a) Bestäm den radie och den höjd som ger lägst kostnad för en burk. Svara med tre värdesiffror.<br>b) Bortse från fogen. Visa att den billigaste burken då har höjden $h = 5r$, och förklara varför den blir högre och smalare än den burk som har minst area, där $h = 2r$.`,
             delsvar: [
                 { del: 'a', value: 3.09, unit: 'cm', tol: 0.01, etikett: 'radien $r$' },
-                { del: 'a', value: 16.6, unit: 'cm', tol: 0.1, etikett: 'höjden $h$' },
+                { del: 'a', value: 16.6, unit: 'cm', tol: 0.012, etikett: 'höjden $h$' },
                 { del: 'b' },
             ],
             solution: `**a)** Kostnaden består av tre delar.
@@ -226673,7 +226675,7 @@ Ju längre tid som går mellan tabletterna, desto mindre finns kvar av den förs
 a) Antag att $L = 6{,}0$. Var ska $P$ ligga för att resan ska ta så kort tid som möjligt, och hur lång tid tar resan då? Svara i minuter.<br>b) Undersök för vilka värden på $L$ det går snabbast att cykla rakt från $A$ till $B$.`,
             delsvar: [
                 { del: 'a', value: 0.87, unit: 'km', tol: 0.01, etikett: 'avståndet $x$' },
-                { del: 'a', value: 32, unit: 'min', tol: 0.5, etikett: 'tiden' },
+                { del: 'a', value: 32, unit: 'min', tol: 0.018, etikett: 'tiden' },
                 { del: 'b' },
             ],
             solution: `**a)** Låt $P$ ligga $x$ km från punkten närmast $A$. Sträckan i terrängen är enligt Pythagoras sats $\\sqrt{x^2 + 2{,}0^2}$ km och sträckan på vägen $L - x$ km. Tiden är sträcka delat med fart, så restiden i timmar är
@@ -226730,7 +226732,7 @@ där vi bara tar den positiva roten eftersom $x \\geq 0$. För $x < 0{,}873$ är
             question: `Försäljningstakten för en ny mobiltelefon beskrivs av $f(t) = 200t^2\\cdot e^{-0{,}4t}$ telefoner per vecka, där $t$ är tiden i veckor efter lanseringen. Företaget ska köra en reklamkampanj som pågår i exakt tre veckor, och vill lägga den när flest telefoner säljs.<br>a) Ställ upp ett uttryck för antalet telefoner som säljs under en kampanj som börjar vid tiden $a$. Bestäm sedan med ett digitalt hjälpmedel när kampanjen ska börja och hur många telefoner som säljs under den. Svara med två värdesiffror för tiden.<br>b) Visa att försäljningstakten är lika stor när den bästa kampanjen börjar som när den slutar.`,
             delsvar: [
                 { del: 'a', value: 3.6, unit: 'veckor', tol: 0.05, etikett: 'start' },
-                { del: 'a', value: 1970, unit: 'telefoner', tol: 10, etikett: 'antal' },
+                { del: 'a', value: 1970, unit: 'telefoner', tol: 0.005, etikett: 'antal' },
                 { del: 'b' },
             ],
             solution: `**a)** Antalet sålda telefoner under ett tidsintervall är integralen av försäljningstakten över intervallet. En kampanj som börjar vid $a$ slutar vid $a + 3$, så antalet är
@@ -226785,7 +226787,7 @@ Tolkning: så länge takten vid slutet är större än vid början lönar det si
 a) Ställ upp ett uttryck för $\\beta(x)$ och bestäm med ett digitalt hjälpmedel det avstånd som ger störst synvinkel. Ange också den största synvinkeln.<br>b) Gör samma undersökning för en tavla med kanterna 0,5 m och 2,0 m över ögonhöjden och för en tavla med kanterna 2,0 m och 4,5 m över ögonhöjden. Formulera en förmodan om hur det bästa avståndet beror av den nedre kantens höjd $a$ och den övre kantens höjd $b$, och kontrollera förmodan mot a).`,
             delsvar: [
                 { del: 'a', value: 1.90, unit: 'm', tol: 0.01, etikett: 'avståndet $x$' },
-                { del: 'a', value: 25.4, unit: '°', tol: 0.1, etikett: 'synvinkeln $\\beta$' },
+                { del: 'a', value: 25.4, unit: '°', tol: 0.007, etikett: 'synvinkeln $\\beta$' },
                 { del: 'b' },
             ],
             solution: `**a)** Låt $\\alpha_1$ vara vinkeln från den vågräta siktlinjen upp till tavlans nedre kant och $\\alpha_2$ vinkeln upp till den övre kanten. I de rätvinkliga trianglarna med den vågräta kateten $x$ gäller
@@ -232799,7 +232801,7 @@ $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Beräkna arean av området som begränsas av linjen $y = 9$ (övre) och parabeln $y = x^2$ (undre).`,
-            answer: { value: 36, unit: '', tol: 0.1 },
+            answer: { value: 36, unit: '', tol: 0.016 },
             solution: `Kurvorna skär varandra där $x^2 = 9$, alltså $x = -3$ och $x = 3$. Linjen $y = 9$ är övre funktion:
 
 $$
@@ -233587,7 +233589,7 @@ Arean under en hastighet–tid-graf är alltså en sträcka i meter.
             level: 1,
             hjalpmedel: 'utan',
             question: `En kropps hastighet ges av $v(t) = 3t$ (m/s). Hur lång sträcka färdas kroppen mellan $t = 0$ och $t = 2\\ \\mathrm{s}$?`,
-            answer: { value: 6, unit: 'm', tol: 0.1 },
+            answer: { value: 6, unit: 'm', tol: 0.02 },
             solution: `Sträckan är integralen av hastigheten över tiden:
 
 $$
@@ -233622,7 +233624,7 @@ Enheten blir $\\mathrm{W}\\cdot \\mathrm{s} = \\mathrm{J}$, alltså energi i jou
             level: 1,
             hjalpmedel: 'utan',
             question: `Effekten i en resistor ges av $P(t) = 6t^2$ (W). Hur stor energi omvandlas under de första två sekunderna?`,
-            answer: { value: 16, unit: 'J', tol: 0.1 },
+            answer: { value: 16, unit: 'J', tol: 0.02 },
             solution: `Energin är integralen av effekten mellan $t = 0$ och $t = 2$:
 
 $$
@@ -233635,7 +233637,7 @@ $$
             level: 1,
             hjalpmedel: 'utan',
             question: `En kropps hastighet ges av $v(t) = 1{,}5t + 4$ (m/s). Bestäm förflyttningen mellan $t = 0$ och $t = 4\\ \\mathrm{s}$.`,
-            answer: { value: 28, unit: 'm', tol: 0.1 },
+            answer: { value: 28, unit: 'm', tol: 0.02 },
             solution: `Förflyttningen är integralen av hastigheten över tiden:
 
 $$
@@ -235956,7 +235958,7 @@ $$
             level: 1,
             hjalpmedel: 'räknare',
             question: `Området begränsas av linjen $x = 2$, $y$-axeln, $y = 0$ och $y = 3$ och roterar kring $y$-axeln. Beräkna volymen. Svara i volymsenheter (v.e.) med en decimal.`,
-            answer: { value: 37.70, unit: 'v.e.', tol: 0.2 },
+            answer: { value: 37.70, unit: 'v.e.', tol: 0.005 },
             solution: `Radien är konstant, $x = 2$, så kroppen är en cylinder. Vi använder formeln med gränserna $a = 0$ och $b = 3$:
 
 $$
@@ -242730,7 +242732,7 @@ Kvoten är alltså $\\dfrac{-\\sqrt{3}\\,i}{1} = -\\sqrt{3}\\,i$. Realdelen är 
             level: 1,
             hjalpmedel: 'utan',
             question: `Låt $z = 3(\\cos 20^\\circ + i\\sin 20^\\circ)$. Vilket blir absolutbeloppet $|z^4|$?`,
-            answer: { value: 81, unit: '', tol: 0.5 },
+            answer: { value: 81, unit: '', tol: 0.007 },
             solution: `Enligt de Moivres formel upphöjs beloppet till exponenten:
 
 $$
@@ -242743,7 +242745,7 @@ $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Låt $z = \\cos 15^\\circ + i\\sin 15^\\circ$. Vilket blir argumentet för $z^6$?`,
-            answer: { value: 90, unit: '°', tol: 0.5 },
+            answer: { value: 90, unit: '°', tol: 0.006 },
             solution: `Enligt de Moivres formel multipliceras argumentet med exponenten:
 
 $$
@@ -243639,7 +243641,7 @@ För $n = 0, 1, 2$ blir $v = 0^\\circ,\\ 120^\\circ,\\ 240^\\circ$.
             level: 1,
             hjalpmedel: 'utan',
             question: `Ett komplext tal $w$ har argumentet $\\arg w = 120^\\circ$. Bestäm det minsta positiva argumentet ($k = 0$) bland lösningarna till $z^4 = w$.`,
-            answer: { value: 30, unit: '°', tol: 0.1 },
+            answer: { value: 30, unit: '°', tol: 0.02 },
             solution: `Argumenten ges av $v = \\dfrac{\\arg w + k\\cdot 360^\\circ}{4}$, där nämnaren är exponenten $4$. Det minsta argumentet fås för $k = 0$:
 
 $$
@@ -279331,7 +279333,7 @@ $$ v = \\sqrt{65\\,000} \\approx 254{,}95 $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Du slår en vanlig tärning. Hur stor är sannolikheten att du får en sexa? Svara i procent, avrundat till heltal.`,
-            answer: { value: 17, unit: '%', tol: 1 },
+            answer: { value: 17, unit: '%', tol: 0.02 },
             solution: `En gynnsam av sex möjliga:
 
 $$ P(\\text{sexa}) = \\dfrac{1}{6} \\approx 0{,}17 $$
@@ -279598,7 +279600,7 @@ $$ P(\\text{inte grön}) = \\dfrac{5}{10} = 0{,}5 = 50\\ \\% $$
             level: 2,
             hjalpmedel: 'utan',
             question: `Du slår en vanlig tärning. Hur stor är sannolikheten att du får mindre än 3? Svara i procent, avrundat till heltal.`,
-            answer: { value: 33, unit: '%', tol: 1 },
+            answer: { value: 33, unit: '%', tol: 0.018 },
             solution: `Gynnsamma utfall är 1 och 2:
 
 $$ P(\\text{mindre än 3}) = \\dfrac{2}{6} = \\dfrac{1}{3} \\approx 0{,}33 $$
@@ -279693,7 +279695,7 @@ $$ P(\\text{en av varje}) = \\dfrac{2}{4} = 0{,}5 = 50\\ \\% $$
 <text x="0" y="-2" font-size="13" text-anchor="start" fill="#1d2733">tärning 2</text>
 <text x="120" y="234" font-size="13" text-anchor="middle" fill="#1d2733">tärning 1</text>
 </svg>`,
-            answer: { value: 2.8, unit: '%', tol: 0.1 },
+            answer: { value: 2.8, unit: '%', tol: 0.02 },
             solution: `Bara en av de 36 rutorna har två sexor:
 
 $$ P(\\text{två sexor}) = \\dfrac{1}{36} \\approx 0{,}028 = 2{,}8\\ \\% $$
@@ -279802,7 +279804,7 @@ $$ P(\\text{mål}) \\approx \\dfrac{18}{24} = 0{,}75 = 75\\ \\% $$
 <text x="0" y="-2" font-size="13" text-anchor="start" fill="#1d2733">tärning 2</text>
 <text x="120" y="234" font-size="13" text-anchor="middle" fill="#1d2733">tärning 1</text>
 </svg>`,
-            answer: { value: 8.3, unit: '%', tol: 0.1 },
+            answer: { value: 8.3, unit: '%', tol: 0.02 },
             solution: `Summan 11 finns i 2 rutor och summan 12 i 1 ruta, alltså 3 rutor av 36:
 
 $$ P(\\text{minst 11}) = \\dfrac{3}{36} = \\dfrac{1}{12} \\approx 0{,}083 = 8{,}3\\ \\% $$
@@ -279813,7 +279815,7 @@ $$ P(\\text{minst 11}) = \\dfrac{3}{36} = \\dfrac{1}{12} \\approx 0{,}083 = 8{,}
             level: 3,
             hjalpmedel: 'utan',
             question: `Du slår två tärningar. Hur stor är sannolikheten att skillnaden mellan dem blir 3? Svara i procent, avrundat till heltal.`,
-            answer: { value: 17, unit: '%', tol: 1 },
+            answer: { value: 17, unit: '%', tol: 0.02 },
             solution: `Paren 1 och 4, 2 och 5 samt 3 och 6 ger skillnaden 3. Varje par kan komma i två ordningar, så det blir 6 utfall av 36:
 
 $$ P(\\text{skillnaden 3}) = \\dfrac{6}{36} = \\dfrac{1}{6} \\approx 0{,}17 $$
@@ -279920,7 +279922,7 @@ $$ \\dfrac{10}{0{,}08} = 125 $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Du slår en tärning och singlar en slant. Hur stor är sannolikheten att få en sexa och krona? Svara i procent, avrundat till heltal.`,
-            answer: { value: 8, unit: '%', tol: 1 },
+            answer: { value: 8, unit: '%', tol: 0.045 },
             solution: `$$ \\dfrac{1}{6} \\cdot \\dfrac{1}{2} = \\dfrac{1}{12} \\approx 0{,}083 $$
 
 **Svar:** Cirka 8 %`,
@@ -280089,7 +280091,7 @@ $$ 0{,}95 \\cdot 0{,}95 = 0{,}9025 = 90{,}25\\ \\% $$
             level: 2,
             hjalpmedel: 'utan',
             question: `En påse innehåller 5 röda och 5 blå kulor. Du tar två kulor utan att lägga tillbaka. Hur stor är sannolikheten att båda är röda? Svara i procent, avrundat till heltal.`,
-            answer: { value: 22, unit: '%', tol: 1 },
+            answer: { value: 22, unit: '%', tol: 0.02 },
             solution: `Efter en röd finns 4 röda kvar av 9:
 
 $$ \\dfrac{5}{10} \\cdot \\dfrac{4}{9} = \\dfrac{20}{90} = \\dfrac{2}{9} \\approx 0{,}22 $$
@@ -280163,7 +280165,7 @@ $$ 0{,}1 \\cdot 0{,}1 = 0{,}01 = 1\\ \\% $$
             level: 3,
             hjalpmedel: 'utan',
             question: `I ett lotteri finns 10 lotter. 2 av dem ger vinst. Du köper 2 lotter. Hur stor är sannolikheten att båda ger vinst? Svara i procent med en decimal.`,
-            answer: { value: 2.2, unit: '%', tol: 0.1 },
+            answer: { value: 2.2, unit: '%', tol: 0.02 },
             solution: `Efter en vinstlott finns 1 vinst kvar bland 9 lotter:
 
 $$ \\dfrac{2}{10} \\cdot \\dfrac{1}{9} = \\dfrac{2}{90} = \\dfrac{1}{45} \\approx 0{,}022 $$
@@ -280174,7 +280176,7 @@ $$ \\dfrac{2}{10} \\cdot \\dfrac{1}{9} = \\dfrac{2}{90} = \\dfrac{1}{45} \\appro
             level: 3,
             hjalpmedel: 'utan',
             question: `I ett lotteri finns 10 lotter. 2 av dem ger vinst. Du köper 2 lotter. Hur stor är sannolikheten att exakt en av dem ger vinst? Svara i procent, avrundat till heltal.`,
-            answer: { value: 36, unit: '%', tol: 1 },
+            answer: { value: 36, unit: '%', tol: 0.016 },
             solution: `Vinst och sedan nitlott:
 
 $$ \\dfrac{2}{10} \\cdot \\dfrac{8}{9} = \\dfrac{16}{90} $$
@@ -280208,7 +280210,7 @@ $$ \\dfrac{1}{4} + \\dfrac{1}{4} = \\dfrac{1}{2} = 50\\ \\% $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `Ett frö gror med sannolikheten 0,8. Du sår tre frön. Hur stor är sannolikheten att alla tre gror? Svara i procent med en decimal.`,
-            answer: { value: 51.2, unit: '%', tol: 0.1 },
+            answer: { value: 51.2, unit: '%', tol: 0.005 },
             solution: `Tre oberoende steg längs samma väg:
 
 $$ 0{,}8 \\cdot 0{,}8 \\cdot 0{,}8 = 0{,}512 = 51{,}2\\ \\% $$
@@ -280219,7 +280221,7 @@ $$ 0{,}8 \\cdot 0{,}8 \\cdot 0{,}8 = 0{,}512 = 51{,}2\\ \\% $$
             level: 3,
             hjalpmedel: 'utan',
             question: `I en låda ligger 4 svarta och 2 vita strumpor. Du tar två strumpor i mörkret. Hur stor är sannolikheten att de har samma färg? Svara i procent, avrundat till heltal.`,
-            answer: { value: 47, unit: '%', tol: 1 },
+            answer: { value: 47, unit: '%', tol: 0.013 },
             solution: `Två svarta:
 
 $$ \\dfrac{4}{6} \\cdot \\dfrac{3}{5} = \\dfrac{12}{30} $$
@@ -280275,7 +280277,7 @@ $$ \\dfrac{0{,}42}{0{,}7} = 0{,}6 $$
             level: 1,
             hjalpmedel: 'utan',
             question: `Du slår en tärning. Hur stor är sannolikheten att du **inte** får en sexa? Svara i procent, avrundat till heltal.`,
-            answer: { value: 83, unit: '%', tol: 1 },
+            answer: { value: 83, unit: '%', tol: 0.007 },
             solution: `$$ P(\\text{inte sexa}) = 1 - \\dfrac{1}{6} = \\dfrac{5}{6} \\approx 0{,}83 $$
 
 **Svar:** Cirka 83 %`,
@@ -280345,7 +280347,7 @@ $$ P(\\text{minst en krona}) = 1 - \\dfrac{1}{4} = \\dfrac{3}{4} = 75\\ \\% $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `En skraplott ger vinst med sannolikheten 0,25. Kalle köper 2 lotter. Hur stor är sannolikheten att han vinner på minst en lott?`,
-            answer: { value: 44, unit: '%', tol: 1 },
+            answer: { value: 44, unit: '%', tol: 0.014 },
             solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}25 = 0{,}75$:
 
 $$ P(\\text{ingen}) = 0{,}75^{2} = 0{,}5625 $$
@@ -280358,7 +280360,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}5625 = 0{,}4375 $$
             varianter: {
                 barn: {
                     question: `Ett barn har glömt matsäcken till en utflykt med sannolikheten 0,05. Gruppen har 10 barn. Hur stor är sannolikheten att minst ett barn har glömt matsäcken?`,
-                    answer: { value: 40, unit: '%', tol: 1 },
+                    answer: { value: 40, unit: '%', tol: 0.015 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
 
 $$ P(\\text{ingen}) = 0{,}95^{10} \\approx 0{,}5987 $$
@@ -280369,7 +280371,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}5987 = 0{,}4013 $$
                 },
                 bygg: {
                     question: `En dag i maj regnar det med sannolikheten 0,2. Ett takjobb tar 4 dagar. Hur stor är sannolikheten att det regnar minst en av dagarna?`,
-                    answer: { value: 59, unit: '%', tol: 1 },
+                    answer: { value: 59, unit: '%', tol: 0.01 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}2 = 0{,}8$:
 
 $$ P(\\text{ingen}) = 0{,}8^{4} = 0{,}4096 $$
@@ -280380,7 +280382,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}4096 = 0{,}5904 $$
                 },
                 el: {
                     question: `En serverhall har två reservaggregat. Vart och ett startar med sannolikheten 0,95, oberoende av det andra. Hur stor är sannolikheten att minst ett startar?`,
-                    answer: { value: 99.8, unit: '%', tol: 0.1 },
+                    answer: { value: 99.8, unit: '%', tol: 0.005 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}95 = 0{,}05$:
 
 $$ P(\\text{ingen}) = 0{,}05^{2} = 0{,}0025 $$
@@ -280391,7 +280393,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}0025 = 0{,}9975 $$
                 },
                 fordon: {
                     question: `En lastbil har 6 däck. Under en körning punkteras ett däck med sannolikheten 0,01. Hur stor är sannolikheten att minst ett däck punkteras?`,
-                    answer: { value: 5.9, unit: '%', tol: 0.1 },
+                    answer: { value: 5.9, unit: '%', tol: 0.02 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}01 = 0{,}99$:
 
 $$ P(\\text{ingen}) = 0{,}99^{6} \\approx 0{,}9415 $$
@@ -280402,7 +280404,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}9415 = 0{,}0585 $$
                 },
                 frisor: {
                     question: `En kund uteblir med sannolikheten 0,05. En dag finns 8 bokningar. Hur stor är sannolikheten att minst en kund uteblir?`,
-                    answer: { value: 34, unit: '%', tol: 1 },
+                    answer: { value: 34, unit: '%', tol: 0.017 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
 
 $$ P(\\text{ingen}) = 0{,}95^{8} \\approx 0{,}6634 $$
@@ -280413,7 +280415,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}6634 = 0{,}3366 $$
                 },
                 handel: {
                     question: `En kund lämnar tillbaka en sorts byxor med sannolikheten 0,05. Butiken säljer 20 par. Hur stor är sannolikheten att minst ett par lämnas tillbaka?`,
-                    answer: { value: 64, unit: '%', tol: 1 },
+                    answer: { value: 64, unit: '%', tol: 0.009 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
 
 $$ P(\\text{ingen}) = 0{,}95^{20} \\approx 0{,}3585 $$
@@ -280424,7 +280426,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}3585 = 0{,}6415 $$
                 },
                 hotell: {
                     question: `En gäst uteblir med sannolikheten 0,04. En natt finns 30 bokningar. Hur stor är sannolikheten att minst en gäst uteblir?`,
-                    answer: { value: 71, unit: '%', tol: 1 },
+                    answer: { value: 71, unit: '%', tol: 0.008 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}04 = 0{,}96$:
 
 $$ P(\\text{ingen}) = 0{,}96^{30} \\approx 0{,}2939 $$
@@ -280435,7 +280437,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}2939 = 0{,}7061 $$
                 },
                 industri: {
                     question: `En svetsfog blir underkänd med sannolikheten 0,01. En konstruktion har 20 fogar. Hur stor är sannolikheten att minst en fog blir underkänd?`,
-                    answer: { value: 18, unit: '%', tol: 1 },
+                    answer: { value: 18, unit: '%', tol: 0.02 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}01 = 0{,}99$:
 
 $$ P(\\text{ingen}) = 0{,}99^{20} \\approx 0{,}8179 $$
@@ -280446,7 +280448,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}8179 = 0{,}1821 $$
                 },
                 natur: {
                     question: `Ett frö gror med sannolikheten 0,7. I varje kruka sås 2 frön. Hur stor är sannolikheten att minst ett frö gror i en kruka?`,
-                    answer: { value: 91, unit: '%', tol: 0.1 },
+                    answer: { value: 91, unit: '%', tol: 0.006 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}7 = 0{,}3$:
 
 $$ P(\\text{ingen}) = 0{,}3^{2} = 0{,}09 $$
@@ -280457,7 +280459,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}09 = 0{,}91 $$
                 },
                 restaurang: {
                     question: `En restaurang har 12 bordsbokningar till en lunch. Varje bokning uteblir med sannolikheten 0,05, oberoende av de andra. Hur stor är sannolikheten att minst ett bokat bord blir tomt?`,
-                    answer: { value: 46, unit: '%', tol: 1 },
+                    answer: { value: 46, unit: '%', tol: 0.013 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}05 = 0{,}95$:
 
 $$ P(\\text{ingen}) = 0{,}95^{12} \\approx 0{,}5404 $$
@@ -280468,7 +280470,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}5404 = 0{,}4596 $$
                 },
                 vvs: {
                     question: `Ett avlopp har två pumpar. Var och en fungerar med sannolikheten 0,9, oberoende av den andra. Hur stor är sannolikheten att minst en pump fungerar?`,
-                    answer: { value: 99, unit: '%', tol: 0.1 },
+                    answer: { value: 99, unit: '%', tol: 0.006 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}9 = 0{,}1$:
 
 $$ P(\\text{ingen}) = 0{,}1^{2} = 0{,}01 $$
@@ -280479,7 +280481,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}01 = 0{,}99 $$
                 },
                 vard: {
                     question: `En patient missar en dos med sannolikheten 0,1. Patienten ska ta 5 doser. Hur stor är sannolikheten att patienten missar minst en dos?`,
-                    answer: { value: 41, unit: '%', tol: 1 },
+                    answer: { value: 41, unit: '%', tol: 0.015 },
                     solution: `Komplementet till ”minst en” är ”ingen”. Varje gång är sannolikheten att det inte händer $1 - 0{,}1 = 0{,}9$:
 
 $$ P(\\text{ingen}) = 0{,}9^{5} \\approx 0{,}5905 $$
@@ -280494,7 +280496,7 @@ $$ P(\\text{minst en}) = 1 - 0{,}5905 = 0{,}4095 $$
             level: 2,
             hjalpmedel: 'utan',
             question: `Du singlar en slant tre gånger. Hur stor är sannolikheten att du får minst en krona? Svara i procent med en decimal.`,
-            answer: { value: 87.5, unit: '%', tol: 0.1 },
+            answer: { value: 87.5, unit: '%', tol: 0.005 },
             solution: `$$ P(\\text{ingen krona}) = \\dfrac{1}{2} \\cdot \\dfrac{1}{2} \\cdot \\dfrac{1}{2} = \\dfrac{1}{8} $$
 
 $$ P(\\text{minst en krona}) = 1 - \\dfrac{1}{8} = \\dfrac{7}{8} = 0{,}875 = 87{,}5\\ \\% $$
@@ -280584,7 +280586,7 @@ $$ P(\\text{minst en fungerar}) = 1 - 0{,}01 = 0{,}99 = 99\\ \\% $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `Du slår en tärning 4 gånger. Hur stor är sannolikheten att du får minst en sexa? Svara i procent, avrundat till heltal.`,
-            answer: { value: 52, unit: '%', tol: 1 },
+            answer: { value: 52, unit: '%', tol: 0.012 },
             solution: `$$ P(\\text{ingen sexa}) = \\left(\\frac{5}{6}\\right)^4 \\approx 0{,}482 $$
 
 $$ P(\\text{minst en sexa}) = 1 - 0{,}482 = 0{,}518 $$
@@ -280612,7 +280614,7 @@ Först vid 4 kast är sannolikheten större än 0,5.
             level: 3,
             hjalpmedel: 'räknare',
             question: `Ett lyckohjul ger vinst med sannolikheten 0,2 vid varje snurr. Du snurrar 7 gånger. Hur stor är sannolikheten att du vinner minst en gång? Svara i procent, avrundat till heltal.`,
-            answer: { value: 79, unit: '%', tol: 1 },
+            answer: { value: 79, unit: '%', tol: 0.007 },
             solution: `$$ P(\\text{ingen vinst}) = 0{,}8^7 \\approx 0{,}210 $$
 
 $$ P(\\text{minst en vinst}) = 1 - 0{,}210 = 0{,}790 $$
@@ -281170,7 +281172,7 @@ $$ \\text{det åttonde värdet} = 1 $$
 <text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">104</text>
 <text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Pris (kr)</text>
 </svg>`,
-            answer: { value: 6.3, unit: '%', tol: 0.1 },
+            answer: { value: 6.3, unit: '%', tol: 0.02 },
             solution: `Skillnaden är $102 - 96 = 6$ kr. Jämfört med priset i butik A:
 
 $$ \\dfrac{6}{96} = 0{,}0625 \\approx 6{,}3\\ \\% $$
@@ -281283,7 +281285,7 @@ $$ \\dfrac{90}{500} = 0{,}18 = 18\\ \\% $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `I en kommun svarade 225 av 625 slumpvis utvalda invånare att de cyklar till jobbet. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-            answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+            answer: { value: 3.8, unit: 'procentenheter', tol: 0.02 },
             solution: `Andelen i procent:
 
 $$ p = \\dfrac{225}{625} = 0{,}36 = 36\\ \\% $$
@@ -281298,7 +281300,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{36(100 - 36)}{625}} = 1{,}96 \\cdot \\sqrt{3
             varianter: {
                 barn: {
                     question: `I en elevenkät svarade 160 av 400 elever på fritids att de vill ha fler utflykter. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 4.8, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 4.8, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{160}{400} = 0{,}4 = 40\\ \\% $$
@@ -281311,7 +281313,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{400}} = 1{,}96 \\cdot \\sqrt{6
                 },
                 bygg: {
                     question: `Ett byggföretag frågade 400 kunder efter avslutat jobb. 340 kunde tänka sig att anlita företaget igen. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 3.5, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 3.5, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{340}{400} = 0{,}85 = 85\\ \\% $$
@@ -281324,7 +281326,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{85(100 - 85)}{400}} = 1{,}96 \\cdot \\sqrt{3
                 },
                 el: {
                     question: `Ett elnätsbolag frågade 625 kunder. 250 kunde tänka sig att ladda elbilen på natten när elen är billigare. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{250}{625} = 0{,}4 = 40\\ \\% $$
@@ -281337,7 +281339,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{625}} = 1{,}96 \\cdot \\sqrt{3
                 },
                 fordon: {
                     question: `En däckfirma frågade 625 kunder. 250 ville att firman skulle förvara deras däck. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{250}{625} = 0{,}4 = 40\\ \\% $$
@@ -281350,7 +281352,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{40(100 - 40)}{625}} = 1{,}96 \\cdot \\sqrt{3
                 },
                 frisor: {
                     question: `En salongskedja frågade 400 kunder. 120 ville kunna boka tid via en app. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{120}{400} = 0{,}3 = 30\\ \\% $$
@@ -281363,7 +281365,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{30(100 - 30)}{400}} = 1{,}96 \\cdot \\sqrt{5
                 },
                 handel: {
                     question: `En butikskedja frågade 400 kunder. 120 ville kunna betala med mobilen i självkassan. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 4.5, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{120}{400} = 0{,}3 = 30\\ \\% $$
@@ -281376,7 +281378,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{30(100 - 30)}{400}} = 1{,}96 \\cdot \\sqrt{5
                 },
                 hotell: {
                     question: `En hotellkedja frågade 625 gäster. 375 ville kunna checka in med mobilen. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 3.8, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{375}{625} = 0{,}6 = 60\\ \\% $$
@@ -281389,7 +281391,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{60(100 - 60)}{625}} = 1{,}96 \\cdot \\sqrt{3
                 },
                 industri: {
                     question: `I ett stickprov på 625 svetsfogar var 25 underkända. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 1.5, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 1.5, unit: 'procentenheter', tol: 0.025 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{25}{625} = 0{,}04 = 4\\ \\% $$
@@ -281402,7 +281404,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{4(100 - 4)}{625}} = 1{,}96 \\cdot \\sqrt{0{,
                 },
                 natur: {
                     question: `I ett stickprov på 625 plantor i en plantskola hade 50 skador av frost. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 2.1, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 2.1, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{50}{625} = 0{,}08 = 8\\ \\% $$
@@ -281415,7 +281417,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{8(100 - 8)}{625}} = 1{,}96 \\cdot \\sqrt{1{,
                 },
                 restaurang: {
                     question: `En restaurangkedja frågade 400 gäster. 100 ville ha fler vegetariska rätter. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{100}{400} = 0{,}25 = 25\\ \\% $$
@@ -281428,7 +281430,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{25(100 - 25)}{400}} = 1{,}96 \\cdot \\sqrt{4
                 },
                 vvs: {
                     question: `I ett stickprov på 625 lägenheter hade 75 ett element som inte blev varmt. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 2.5, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 2.5, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{75}{625} = 0{,}12 = 12\\ \\% $$
@@ -281441,7 +281443,7 @@ $$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{12(100 - 12)}{625}} = 1{,}96 \\cdot \\sqrt{1
                 },
                 vard: {
                     question: `I en enkät till 400 anhöriga på ett äldreboende var 300 nöjda med informationen de fick. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$. Svara med en decimal.`,
-                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.1 },
+                    answer: { value: 4.2, unit: 'procentenheter', tol: 0.02 },
                     solution: `Andelen i procent:
 
 $$ p = \\dfrac{300}{400} = 0{,}75 = 75\\ \\% $$
@@ -281499,7 +281501,7 @@ $$ \\dfrac{680}{1\\,000} = 0{,}68 = 68\\ \\% $$
             level: 2,
             hjalpmedel: 'räknare',
             question: `I ett stickprov på 100 personer svarade 50 % ja. Beräkna felmarginalen med formeln $f = 1{,}96 \\cdot \\sqrt{\\dfrac{p(100 - p)}{n}}$.`,
-            answer: { value: 9.8, unit: 'procentenheter', tol: 0.1 },
+            answer: { value: 9.8, unit: 'procentenheter', tol: 0.02 },
             solution: `$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{50(100 - 50)}{100}} = 1{,}96 \\cdot \\sqrt{25} = 1{,}96 \\cdot 5 = 9{,}8 $$
 
 **Svar:** 9,8 procentenheter`,
@@ -281553,7 +281555,7 @@ $$ 0{,}04 \\cdot 2\\,000 = 80 $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `I ett stickprov på 2 500 personer svarade 50 % ja. Beräkna felmarginalen. Svara med en decimal.`,
-            answer: { value: 2, unit: 'procentenheter', tol: 0.1 },
+            answer: { value: 2, unit: 'procentenheter', tol: 0.025 },
             solution: `$$ f = 1{,}96 \\cdot \\sqrt{\\dfrac{50(100 - 50)}{2\\,500}} = 1{,}96 \\cdot \\sqrt{1} = 1{,}96 \\approx 2{,}0 $$
 
 **Svar:** 2,0 procentenheter`,
@@ -281562,7 +281564,7 @@ $$ 0{,}04 \\cdot 2\\,000 = 80 $$
             level: 3,
             hjalpmedel: 'räknare',
             question: `När ungefär hälften svarar ja är felmarginalen ungefär $\\dfrac{98}{\\sqrt{n}}$ procentenheter. Hur många behöver tillfrågas för att felmarginalen ska bli 2 procentenheter?`,
-            answer: { value: 2401, unit: 'personer', tol: 10 },
+            answer: { value: 2401, unit: 'personer', tol: 0.005 },
             solution: `Felmarginalen 2 ger
 
 $$ \\dfrac{98}{\\sqrt{n}} = 2 \\quad \\Longleftrightarrow \\quad \\sqrt{n} = \\dfrac{98}{2} = 49 $$

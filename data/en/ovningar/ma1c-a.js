@@ -1919,7 +1919,7 @@ I18N.innehall('ovningar', {
     "answer": {
      "value": 4.5,
      "unit": "%",
-     "tol": 0.1
+     "tol": 0.02
     },
     "delsvar": [
      {

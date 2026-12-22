@@ -294,7 +294,9 @@ node .claude/verify-ovningar-flerval.js
 # Felet har hänt: ma1c-1.6 Avancerad 5 frågade efter alla par av heltal
 # a och b men hade en ruta för a och en för b (påpekat 2026-12-03), och
 # ett trettiotal uppgifter till hade samma sorts fel. Se OVNINGAR.md,
-# "Svarsfälten ska passa frågan".
+# "Svarsfälten ska passa frågan". Ger också fel på en svarsmarginal över
+# 5 %: tol är RELATIV (0.02 = 2 %), aldrig ett antal enheter. Felet har
+# hänt: drygt 200 svar godkände helt fel värden (upptäckt 2026-12-22).
 node .claude/verify-svarsfalt.js
 
 # Verifiera att FRÅGAN BER OM DET SOM FACIT ANGER (KÖR FÖRE COMMIT vid nya

@@ -34,6 +34,13 @@
 //     drygt 60 uppgifter). En deluppgift som besvaras i ord ("Visa att",
 //     "Förklara") får { del: 'a' }.
 //
+//   - svarsmarginalen tol är större än 5 % utan att uppgiften står i
+//     STOR_MARGINAL. tol är RELATIV: 0.02 = 2 %, tol: 1 på svaret 120
+//     godkänner allt mellan 0 och 240. Felet fanns i drygt 200 svar
+//     (upptäckt 2026-12-22), eftersom marginalen skrivits som ett antal
+//     enheter. Större marginal än 5 % är bara för svar som läses av ur en
+//     graf, bestäms ur mätvärden eller uppskattas.
+//
 // Frågor som uttryckligen ber om ETT tal ("ange det minsta av dem som
 // ditt numeriska svar", "Svara med det största värdet") och intervall
 // besvarade med två fält (minsta/största) godkänns. Medvetna undantag
@@ -88,6 +95,23 @@ function bokstaver(q) {
     while ((m = re.exec(s))) if (m[1] === 'abcdefgh'[ut.length]) ut.push(m[1]);
     return ut.length > 1 ? ut : [];
 }
+
+// Uppgifter där en marginal över 5 % är motiverad: avläsning ur graf,
+// bestämning ur mätvärden eller uppskattning. Granskade en och en 2026-12-22.
+// Lägg bara till en uppgift där två noggranna elever kan få olika svar.
+const MAX_MARGINAL = 0.05;
+const STOR_MARGINAL = new Set([
+    'fy1-1.2:17', 'fy1-1.2:18', 'fy1-2.3:17', 'fy1-2.3:19', 'fy1-2.5:19',
+    'fy1-2.6:15', 'fy1-3.2:21', 'fy1-3.4:18', 'fy1-3.6:23', 'fy1-3.7:19',
+    'fy1-4.4:13', 'fy1-4.4:18', 'fy1-4.7:18', 'fy1-5.7:20', 'fy1-6.2:17',
+    'fy1-6.4:13', 'fy1-7.6:17', 'fy1-7.3:19', 'fy1-7.4:22', 'fy1-7.8:21',
+    'fy1-7.13:22', 'fy1-9.1:23', 'fy1-9.2:18', 'fy1-9.2:22', 'fy1-9.5:15',
+    'fy2-1.6:19', 'fy2-1.7:18', 'fy2-1.9:13', 'fy2-1.9:18', 'fy2-2.2:18',
+    'fy2-2.2:20', 'fy2-2.4:17', 'fy2-2.6:22', 'fy2-2.10:20', 'fy2-2.12:19',
+    'fy2-3.3:19', 'fy2-3.6:16', 'fy2-3.9:18', 'fy2-3.13:18', 'ma2c-6.6:13',
+    'ma3c-2.2:16', 'ma3c-2.4:11', 'fy2-5.1:18', 'fy2-5.2:19', 'fy2-5.3:18',
+    'fy2-5.3:21', 'fy2-5.4:20', 'fy2-5.6:5',
+]);
 
 const fel = [];
 const anvanda = new Set();
@@ -144,6 +168,22 @@ for (const [id, list] of Object.entries(O)) {
     });
 }
 
+// Svarsmarginalerna, även i programvarianterna (se filhuvudet).
+const storaKvar = new Set();
+for (const id of Object.keys(O)) {
+    O[id].forEach((u, i) => {
+        const nyckel = id + ':' + (i + 1);
+        for (const [namn, q] of [['', u], ...Object.entries(u.varianter || {})]) {
+            for (const a of [q.answer, ...(q.delsvar || [])]) {
+                if (!a || !(a.tol > MAX_MARGINAL)) continue;
+                if (STOR_MARGINAL.has(nyckel)) { storaKvar.add(nyckel); continue; }
+                fel.push(`${nyckel}${namn ? ' (' + namn + ')' : ''}  tol ${a.tol} på svaret ${a.values || a.value} är en marginal på ±${Math.round(a.tol * 100)} % — tol är relativ, använd högst ${MAX_MARGINAL}`);
+            }
+        }
+    });
+}
+for (const k of STOR_MARGINAL) if (!storaKvar.has(k)) fel.push(k + '  står i STOR_MARGINAL men behövs inte längre: ta bort den');
+
 for (const k of Object.keys(UNDANTAG)) {
     const [id, nr] = k.split(':');
     if (!O[id] || !O[id][+nr - 1]) fel.push(k + '  står i UNDANTAG men finns inte');
@@ -151,7 +191,7 @@ for (const k of Object.keys(UNDANTAG)) {
 }
 
 if (fel.length) {
-    console.log(`FEL: ${fel.length} uppgifter där svarsfälten inte passar frågan\n`);
+    console.log(`FEL: ${fel.length} uppgifter där svarsfälten eller svarsmarginalen är fel\n`);
     fel.forEach(f => console.log('  ' + f));
     console.log('\nSe "Svarsfälten ska passa frågan" i OVNINGAR.md.');
     process.exit(1);

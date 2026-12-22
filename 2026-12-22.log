@@ -1,0 +1,30 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-22) ===
+03:15:03  [idag] Dagens nyhet finns (förberedd i går).
+03:15:03  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-22) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:28:37  [idag] Artikeln för 23 december är skriven, granskad och committad på grenen `nyhetsjobb` (commit `bb6e996e`). Jag har inte pushat och inte skickat något mejl.
+03:28:37  [idag] 
+03:28:37  [idag] **Rubrik:** "En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035". Id: `2026-12-23-novan-som-kommer-tillbaka`, kategori Astronomi.
+03:28:37  [idag] 
+03:28:37  [idag] - **Nyheten:** AT 2026lck är en återkommande nova i Vintergatan. Den upptäcktes i april 2026, och i gamla mätdata fanns ett nästan likadant utbrott från 2017, alltså 9,3 år mellan utbrotten. Det är den elfte bekräftade i vår galax och den första som hittats enbart med automatiska kartläggningar av himlen.
+03:28:37  [idag] - **Källa:** jag läste hela studien, Frostig m.fl., förtryck arXiv:2612.13832. Den är inskickad till The Astrophysical Journal men ännu inte granskad av andra forskare, och artikeln säger det i första stycket.
+03:28:37  [idag] - **Grannarna:** artikeln den 22 december handlar om kärnfysik, och den senaste astronominyheten är från den 18 december.
+03:28:37  [idag] - **Granskning:** både utgivaren och fysikgranskaren krävde först rättningar, och alla är införda. Fysikgranskaren godkände den nya versionen. Utgivarens efterkontroll lämnade en sista punkt, ett årtal i en bildtext som inte gick att belägga. Jag rättade den ordagrant som utgivaren föreslog, och utgivaren sa att artikeln därefter kunde publiceras utan ny granskning.
+03:28:37  [idag] - **Bilder:** två riktiga bilder, ingen AI-bild. Huvudbilden är en illustration från NOIRLab (CC BY 4.0) som föreställer en annan återkommande nova, vilket bildtexten säger. I brödtexten ligger ett foto från ESO (CC BY 4.0) av Vintergatans stoftmoln.
+03:28:37  [idag] - **Ordlistan:** två nya begrepp, "återkommande nova" och "interstellärt stoft".
+03:28:37  [idag] - **Loggar:** `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade. Två nya uppslag ligger i kön. Det ena är en pulsar i extremt elliptisk bana, som får vänta eftersom studien ligger bakom betalvägg och inget förtryck finns. Brevteasern om friktion i glas rördes inte.
+03:28:37  [idag] - **Kontroller:** `node data/build-nyheter-og.js` är kört. `verify-navigation`, `verify-begrepp`, `verify-sitemap` och `verify-nyheter-matte` ger inga fel. Jag kontrollerade i en skärmdump att artikeln och bilderna visas rätt.
+03:28:37  [idag] 
+03:28:37  [idag] Bygget ändrade radslut i ett par hundra genererade filer (`nyheter/dela`, `katalog/dela`, `i18n`) utan att innehållet ändrades. De är inte med i committen och ligger kvar som ändrade filer i arbetskatalogen.
+03:28:37  [idag] Claude avslutade med kod 0
+03:28:37  [idag] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:28:45  [idag] Pushat till main.
+03:28:45  [idag] Artikel 2026-12-23 pushad: 2026-12-23-novan-som-kommer-tillbaka
+03:30:15  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-23-novan-som-kommer-tillbaka
+03:30:15  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-23).
+03:30:15  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:17  [idag] Granskningsmejlet för artikeln 2026-12-23-novan-som-kommer-tillbaka är skickat till [ägaren], och kvittofilen är skriven.
+03:31:17  [idag] Claude avslutade med kod 0
+03:31:17  [idag] Mejlet till ägaren är skickat.
+03:31:17  [idag] === Nyhetsjobb: slut ===

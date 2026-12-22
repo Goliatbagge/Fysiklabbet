@@ -3523,6 +3523,18 @@ body.laborans :not(pre) > code {
 .katex-display .katex {
     white-space: normal;
 }
+/* Bråk i löptext: lite luft runt formeln, så att två bråk på var sin rad
+   inte ligger ovanpå varandra när texten bryts på en smal skärm. KaTeX
+   ritar nämnaren nedanför radens egen ruta. */
+:not(.katex-display) > .katex .base:has(.mfrac) {
+    margin: 2px 0 5px;
+}
+/* Sätts av formelpassning.js, som själv bryter en för bred formel vid
+   likhetstecken och pilar. Webbläsarens egen brytning delade annars formeln
+   mitt i en produkt, och bråken på raderna krockade (rättat 2026-12-22). */
+.katex-display.en-rad .katex {
+    white-space: nowrap;
+}
 
 /* Långa formler skalas ned så de håller sig inom rammen istället för att
    sidoscrolla. JS sätter transform/scale på .katex efter rendering — vi
@@ -3534,6 +3546,15 @@ body.laborans :not(pre) > code {
     /* Luft för KaTeX överhäng nedåt — se --katex-luft-botten överst i
        filen. Rutan klipper i höjdled, så utan paddingen kapas nämnaren. */
     padding: 2px 0 var(--katex-luft-botten);
+}
+
+/* En formel som inte går att bryta och som skulle bli oläsligt liten rullar
+   i sidled i sin egen ruta. */
+.katex-display.formel-rullar {
+    overflow-x: auto;
+}
+.katex-display.formel-tat > .katex {
+    padding-left: 0 !important;
 }
 
 .lab-block,

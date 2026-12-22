@@ -93665,13 +93665,13 @@ $$ 9 + (-15) = 9 - 15 = -6 $$
             correct: 1,
             solution: `**Insikten:** testa med konkreta tal och motivera sedan generellt. Ta till exempel $a = -5$ och $b = -2$ (då gäller $a < b$ eftersom −5 ligger till vänster om −2 på tallinjen).
 
-**a)** $a \\cdot b$: minus gånger minus ger plus, t.ex. $(-5) \\cdot (-2) = 10$. Produkten av två negativa tal är **alltid positiv**.
+**a)** $a \\cdot b$: minus gånger minus ger plus, till exempel $(-5) \\cdot (-2) = 10$. Produkten av två negativa tal är **alltid positiv**.
 
-**b)** $a + b$: summan av två negativa tal är alltid **negativ**, t.ex. $(-5) + (-2) = -7$.
+**b)** $a + b$: summan av två negativa tal är alltid **negativ**, till exempel $(-5) + (-2) = -7$.
 
-**c)** $a - b$: eftersom $a < b$ är $a - b$ **negativt**, t.ex. $(-5) - (-2) = -5 + 2 = -3$.
+**c)** $a - b$: eftersom $a < b$ är $a - b$ **negativt**, till exempel $(-5) - (-2) = -5 + 2 = -3$.
 
-**d)** $b - a$: eftersom $b > a$ är $b - a$ **positivt**, t.ex. $(-2) - (-5) = -2 + 5 = 3$. Skillnaden "större minus mindre" är alltid positiv.
+**d)** $b - a$: eftersom $b > a$ är $b - a$ **positivt**, till exempel $(-2) - (-5) = -2 + 5 = 3$. Skillnaden "större minus mindre" är alltid positiv.
 
 **Svar:** a och d.
 
@@ -93774,11 +93774,12 @@ Rimlighet: på förmiddagen hamnar temperaturen 3 grader över noll, och när de
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Ett läge under vattnet anges med ett tal i meter, där havsytan är 0 och uppåt är positiv riktning. En ubåt befinner sig på läget −180 m och stiger rakt uppåt med 15 m per minut. I samma ögonblick befinner sig en dykare på läget −30 m och dyker rakt nedåt med 10 m per minut.<br>a) Vilket läge har ubåten efter 4 minuter? Ange svaret i m.<br>b) Efter hur många minuter befinner sig ubåten och dykaren på samma djup, och vilket läge har de då?`,
+            question: `Ett läge under vattnet anges med ett tal i meter, där havsytan är 0 och uppåt är positiv riktning. En ubåt befinner sig på läget −180 m och stiger rakt uppåt med 15 m per minut. I samma ögonblick befinner sig en dykare på läget −30 m och dyker rakt nedåt med 10 m per minut.<br>a) Vilket läge har ubåten efter 4 minuter? Ange svaret i m.<br>b) Efter hur många minuter befinner sig ubåten och dykaren på samma djup? Vilket läge har de då? Ange tiden i minuter och läget i m.`,
             answer: { value: -120, unit: 'm', tol: 0.005 },
             delsvar: [
                 { del: 'a', value: -120, unit: 'm', etikett: 'läge' },
                 { del: 'b', value: 6, unit: 'min', etikett: 'tid' },
+                { del: 'b', value: -90, unit: 'm', etikett: 'läge' },
             ],
             solution: `**a)** Ubåten stiger, så läget ökar med 15 m varje minut. På 4 minuter stiger den $4 \\cdot 15 = 60$ m:
 
@@ -93837,7 +93838,7 @@ Rimlighet: tre av orterna har minusgrader och Kiruna drar ned medelvärdet kraft
         },
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Här är fem tal: $-\\dfrac{12}{4}$&emsp;$\\sqrt{16}$&emsp;$0{,}333\\ldots$ (treor i all oändlighet)&emsp;$\\sqrt{7}$&emsp;$-2{,}5$<br>a) Vilka av talen är naturliga tal?<br>b) Vilka av talen är heltal?<br>c) Vilka av talen är irrationella?`,
             delsvar: [
                 { del: 'a' },
@@ -93917,7 +93918,7 @@ Rimlighet: först behövs 55 kr för att komma upp till noll, och sedan 200 kr t
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Medeltemperaturen under en vecka i februari var −2 °C. Under veckans fem första dagar var medeltemperaturen −5 °C. De två sista dagarna hade samma medeltemperatur. Vilken medeltemperatur hade de två sista dagarna? Ange svaret i °C.`,
+            question: `Medeltemperaturen under en vecka i februari var −2 °C. Under veckans fem första dagar var medeltemperaturen −5 °C. De två sista dagarna hade lika hög medeltemperatur som varandra. Vilken medeltemperatur hade var och en av dem? Ange svaret i °C.`,
             answer: { value: 5.5, unit: '°C', tol: 0.005 },
             solution: `Medeltemperaturen gånger antalet dagar ger summan av dagarnas temperaturer. Det gör att delarna går att jämföra med helheten.
 
@@ -94101,7 +94102,7 @@ Täljaren $p \\cdot s + r \\cdot q$ är ett heltal, eftersom produkter och summo
 
 $$ 1 - 2 + 3 - 4 + 5 - 6 + \\ldots + 99 - 100 $$
 
-a) Beräkna summan.<br>b) Bestäm ett uttryck för summan $1 - 2 + 3 - 4 + \\ldots + (2n - 1) - 2n$, som har $2n$ termer.<br>c) Beräkna $1 - 2 + 3 - 4 + \\ldots - 100 + 101$.`,
+a) Beräkna summan.<br>b) Bestäm ett uttryck för motsvarande summa med talen från 1 till $2n$, alltså $1 - 2 + 3 - \\ldots - 2n$.<br>c) Beräkna motsvarande summa med talen från 1 till 101, alltså $1 - 2 + 3 - \\ldots + 101$.`,
             answer: { value: -50, unit: '' },
             delsvar: [
                 { del: 'a', value: -50, unit: '' },
@@ -94131,6 +94132,26 @@ Kontroll: $n = 2$ ger $1 - 2 + 3 - 4 = -2$, och $n = 50$ ger −50 som i a).
 $$ -50 + 101 = 51 $$
 
 **Svar:** 51`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilken av olikheterna stämmer?`,
+            choices: [
+                '$-7 > -4$',
+                '$-12 < -15$',
+                '$-9 < -2$',
+                '$0 < -5$',
+            ],
+            correct: 2,
+            solution: `Det tal som ligger längst till vänster på tallinjen är minst, och olikhetstecknet gapar åt det större talet. Pröva alternativen ett i taget:
+
+- $-7 > -4$ stämmer inte. −7 ligger till vänster om −4 och är alltså mindre.
+- $-12 < -15$ stämmer inte. −15 ligger till vänster om −12, så −12 är det större av talen.
+- $-9 < -2$ stämmer. −9 ligger till vänster om −2.
+- $0 < -5$ stämmer inte. Alla negativa tal är mindre än 0.
+
+**Svar:** $-9 < -2$`,
         },
     ],
 
@@ -94183,7 +94204,7 @@ $$ \\frac{3}{5} = \\frac{3 \\cdot 4}{5 \\cdot 4} = \\frac{12}{20} $$
                 `Produkt`,
             ],
             correct: 2,
-            solution: `Talet under bråkstrecket kallas **nämnare** och talet ovanför kallas **täljare**. Kom ihåg-regel: **t**äljaren i **t**oppen, **n**ämnaren där **n**ere.
+            solution: `Talet under bråkstrecket kallas **nämnare** och talet ovanför kallas **täljare**. Minnesregel: **t**äljaren i **t**oppen, **n**ämnaren där **n**ere.
 
 **Svar:** Nämnare`,
         },
@@ -94381,6 +94402,12 @@ När nämnarna är lika avgör täljarna: $24 < 27 < 28 < 30$.
             level: 2,
             hjalpmedel: 'utan',
             question: `Två klasser röstade om en klassresa. I klass A röstade 18 av 24 elever ja, och i klass B röstade 20 av 28 elever ja. I vilken klass var andelen ja-röster störst?`,
+            choices: [
+                'I klass B',
+                'Andelen var lika stor i båda klasserna',
+                'I klass A',
+            ],
+            correct: 2,
             solution: `Andelen ja-röster är antalet ja-röster delat med antalet elever i klassen. Vi förkortar först båda bråken:
 
 $$ \\text{Klass A:}\\quad \\frac{18}{24} = \\frac{18/6}{24/6} = \\frac{3}{4} \\qquad\\qquad \\text{Klass B:}\\quad \\frac{20}{28} = \\frac{20/4}{28/4} = \\frac{5}{7} $$
@@ -94464,7 +94491,12 @@ $$ \\frac{3 \\cdot 5}{3 \\cdot 7} = \\frac{15}{21} = \\frac{15/3}{21/3} = \\frac
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Ida påstår: ”Det finns inget bråk mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$. Med nämnaren 24 blir de $\\dfrac{8}{24}$ och $\\dfrac{9}{24}$, och det finns inget heltal mellan 8 och 9.”<br>a) Visa att Ida har gjort om bråken till nämnaren 24 på rätt sätt.<br>b) Har Ida rätt i sin slutsats? Om inte, ange två olika bråk som ligger mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$, och visa att de gör det.<br>c) Visa att det mellan två olika positiva bråk alltid finns ett tredje bråk.`,
+            question: `Ida påstår: ”Det finns inget bråk mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$. Med nämnaren 24 blir de $\\dfrac{8}{24}$ och $\\dfrac{9}{24}$, och det finns inget heltal mellan 8 och 9.”<br>a) Visa att Ida har gjort om bråken till nämnaren 24 på rätt sätt.<br>b) Har Ida rätt i sin slutsats? Om inte, ange två olika bråk som ligger mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$, och visa att de gör det.<br>c) Ett bråk med täljaren 12 ligger mellan $\\dfrac{1}{3}$ och $\\dfrac{3}{8}$. Vilka nämnare kan bråket ha? Motivera att du har hittat alla.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c', values: [33, 34, 35], unit: '', etikett: 'nämnare' },
+            ],
             solution: `**a)** Vi förlänger $\\dfrac{1}{3}$ med 8 och $\\dfrac{3}{8}$ med 3:
 
 $$ \\frac{1}{3} = \\frac{1 \\cdot 8}{3 \\cdot 8} = \\frac{8}{24} \\qquad \\frac{3}{8} = \\frac{3 \\cdot 3}{8 \\cdot 3} = \\frac{9}{24} $$
@@ -94483,28 +94515,27 @@ så både $\\dfrac{25}{72}$ och $\\dfrac{26}{72}$ ligger mellan $\\dfrac{1}{3}$ 
 
 **Svar:** Nej, Ida har fel. Till exempel ligger $\\dfrac{25}{72}$ och $\\dfrac{26}{72}$ mellan bråken.
 
-**c)** Vi gör som i b), men med bokstäver. Kalla de två bråken $\\dfrac{a}{b}$ och $\\dfrac{c}{d}$, där $a$, $b$, $c$ och $d$ är positiva heltal och $\\dfrac{a}{b}$ är det mindre bråket.
+**c)** Vi förlänger båda bråken så att täljaren blir 12. Då går de att jämföra med de bråk vi söker:
 
-Först ger vi bråken samma nämnare $b \\cdot d$, genom att förlänga $\\dfrac{a}{b}$ med $d$ och $\\dfrac{c}{d}$ med $b$:
+$$ \\frac{1}{3} = \\frac{1 \\cdot 12}{3 \\cdot 12} = \\frac{12}{36} \\qquad \\frac{3}{8} = \\frac{3 \\cdot 4}{8 \\cdot 4} = \\frac{12}{32} $$
 
-$$ \\frac{a}{b} = \\frac{a \\cdot d}{b \\cdot d} \\qquad \\frac{c}{d} = \\frac{c \\cdot b}{d \\cdot b} $$
+Bråk med samma täljare har lika många delar. Störst är det bråk som har störst delar, alltså minst nämnare. Ett bråk med täljaren 12 är därför större än $\\dfrac{12}{36}$ precis när nämnaren är mindre än 36, och mindre än $\\dfrac{12}{32}$ precis när nämnaren är större än 32.
 
-Täljarna $a \\cdot d$ och $c \\cdot b$ är heltal, och eftersom nämnarna är lika och $\\dfrac{a}{b}$ är mindre är $a \\cdot d < c \\cdot b$. Två olika heltal skiljer sig med minst 1, men det kan vara precis 1, som för Ida. Därför förlänger vi båda bråken med 2:
+Nämnaren är ett heltal, och mellan 32 och 36 finns bara heltalen 33, 34 och 35. Därför finns det inga fler bråk:
 
-$$ \\frac{a}{b} = \\frac{2 \\cdot a \\cdot d}{2 \\cdot b \\cdot d} \\qquad \\frac{c}{d} = \\frac{2 \\cdot c \\cdot b}{2 \\cdot b \\cdot d} $$
+$$ \\frac{12}{36} < \\frac{12}{35} < \\frac{12}{34} < \\frac{12}{33} < \\frac{12}{32} $$
 
-Nu skiljer sig täljarna med minst 2, så heltalet $2 \\cdot a \\cdot d + 1$ ligger mellan dem. Bråket
-
-$$ \\frac{2 \\cdot a \\cdot d + 1}{2 \\cdot b \\cdot d} $$
-
-har samma nämnare som de båda andra och en täljare mellan deras täljare, så det ligger mellan $\\dfrac{a}{b}$ och $\\dfrac{c}{d}$. Kontroll med Idas bråk: $a = 1$, $b = 3$, $c = 3$ och $d = 8$ ger $\\dfrac{2 \\cdot 1 \\cdot 8 + 1}{2 \\cdot 3 \\cdot 8} = \\dfrac{17}{48}$, och med nämnaren 48 är $\\dfrac{1}{3} = \\dfrac{16}{48}$ och $\\dfrac{3}{8} = \\dfrac{18}{48}$.
-
-Därmed är det visat att det mellan två olika positiva bråk alltid finns ett tredje bråk. Upprepar man resonemanget finns det till och med oändligt många.`,
+**Svar:** Nämnaren kan vara 33, 34 eller 35.`,
         },
         {
             level: 3,
             hjalpmedel: 'utan',
             question: `Om man adderar 1 till både täljaren och nämnaren i $\\dfrac{2}{5}$ får man $\\dfrac{3}{6}$.<br>a) Visa att $\\dfrac{3}{6}$ är större än $\\dfrac{2}{5}$.<br>b) Visa att det gäller generellt: om $a$ och $b$ är positiva heltal och $a < b$, så är $\\dfrac{a + 1}{b + 1}$ större än $\\dfrac{a}{b}$.<br>c) Gäller det också när täljaren är större än nämnaren? Undersök med bråket $\\dfrac{7}{4}$.`,
+            delsvar: [
+                { del: 'a' },
+                { del: 'b' },
+                { del: 'c' },
+            ],
             solution: `**a)** Vi förlänger varje bråk med det andra bråkets nämnare, så att båda får nämnaren 30:
 
 $$ \\frac{2}{5} = \\frac{2 \\cdot 6}{5 \\cdot 6} = \\frac{12}{30} \\qquad \\frac{3}{6} = \\frac{3 \\cdot 5}{6 \\cdot 5} = \\frac{15}{30} $$
@@ -94603,7 +94634,9 @@ Kontroll: $\\dfrac{5}{12} = \\dfrac{25}{60}$ och $\\dfrac{8}{12} = \\dfrac{40}{6
             correct: 2,
             solution: `**Insikten:** i varje bråk är täljaren exakt 1 mindre än nämnaren. Varje bråk är alltså en hel minus en enda del:
 
-$$ \\frac{10}{11} = \\frac{11}{11} - \\frac{1}{11} \\qquad \\frac{11}{12} = \\frac{12}{12} - \\frac{1}{12} \\qquad \\frac{12}{13} = \\frac{13}{13} - \\frac{1}{13} \\qquad \\frac{13}{14} = \\frac{14}{14} - \\frac{1}{14} $$
+$$ \\frac{10}{11} = \\frac{11}{11} - \\frac{1}{11} \\qquad \\frac{11}{12} = \\frac{12}{12} - \\frac{1}{12} $$
+
+$$ \\frac{12}{13} = \\frac{13}{13} - \\frac{1}{13} \\qquad \\frac{13}{14} = \\frac{14}{14} - \\frac{1}{14} $$
 
 Det bråk som saknar minst för att bli en hel är störst. Delarna $\\dfrac{1}{11}$, $\\dfrac{1}{12}$, $\\dfrac{1}{13}$ och $\\dfrac{1}{14}$ har samma täljare, och ju fler delar en hel delas i, desto mindre är varje del. Minst är alltså $\\dfrac{1}{14}$, och därför är $\\dfrac{13}{14}$ störst.
 
@@ -94742,7 +94775,7 @@ $$ \\frac{5}{6} - \\frac{1}{3} = \\frac{5}{6} - \\frac{1 \\cdot 2}{3 \\cdot 2} =
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Skriv $2\\dfrac{3}{4}$ i bråkform.`,
+            question: `Skriv $2\\frac{3}{4}$ i bråkform.`,
             choices: [
                 `$\\dfrac{6}{4}$`,
                 `$\\dfrac{23}{4}$`,
@@ -94750,7 +94783,7 @@ $$ \\frac{5}{6} - \\frac{1}{3} = \\frac{5}{6} - \\frac{1 \\cdot 2}{3 \\cdot 2} =
                 `$\\dfrac{11}{4}$`,
             ],
             correct: 3,
-            solution: `Ta talet framför bråket (2) och multiplicera med nämnaren (4). Addera talet i täljaren (3). Dela hela summan med nämnaren:
+            solution: `En hel är 4 fjärdedelar. Multiplicera därför talet framför bråket (2) med nämnaren (4) och addera täljaren (3). Nämnaren är fortfarande 4:
 
 $$ 2\\frac{3}{4} = \\frac{2 \\cdot 4 + 3}{4} = \\frac{11}{4} $$
 
@@ -94783,10 +94816,14 @@ Att addera täljare och nämnare var för sig ($\\dfrac{8}{10}$) är fel: bråke
             answer: { value: 24, unit: '' },
             solution: `Skriv upp multiplarna av 8 och 12 i varsin kolumn:
 
-Multiplar av 8: 8, 16, **24**, 32, 40 …
-Multiplar av 12: 12, **24**, 36, 48 …
+| Multiplar av 8 | Multiplar av 12 |
+| --- | --- |
+| 8 | 12 |
+| 16 | **24** |
+| **24** | 36 |
+| 32 | 48 |
 
-Den första multipel som dyker upp i båda kolumnerna är 24.
+Det första talet som finns i båda kolumnerna är 24.
 
 **Svar:** MGN = 24`,
         },
@@ -94821,11 +94858,11 @@ Kontroll: $120 = 20 \\cdot 6 = 24 \\cdot 5$, så 120 är delbart med båda nämn
             correct: 2,
             solution: `**Insikten:** alla tre bråken behöver samma nämnare på en gång. Sök minsta gemensamma nämnaren till 6, 8 och 12 genom att lista multiplar:
 
-Multiplar av 6: 6, 12, 18, **24** …
-Multiplar av 8: 8, 16, **24** …
-Multiplar av 12: 12, **24** …
+- Multiplar av 6: 6, 12, 18, **24**
+- Multiplar av 8: 8, 16, **24**
+- Multiplar av 12: 12, **24**
 
-MGN = 24. Förläng bråken med 4, 3 respektive 2:
+$\\text{MGN} = 24$. Förläng bråken med 4, 3 respektive 2:
 
 $$ \\frac{5}{6} + \\frac{3}{8} - \\frac{7}{12} = \\frac{20}{24} + \\frac{9}{24} - \\frac{14}{24} = \\frac{20 + 9 - 14}{24} = \\frac{15}{24} $$
 
@@ -94948,7 +94985,7 @@ $$ \\frac{3}{4} - \\frac{2}{5} = \\frac{3 \\cdot 5}{4 \\cdot 5} - \\frac{2 \\cdo
                 { del: 'a' },
                 { del: 'b' },
             ],
-            solution: `**a)** Hur många hela sjättedelar ryms i 23? Sex sjättedelar är en hel, och $3 \\cdot 6 = 18$ är den största multipeln av 6 som är högst 23. Det blir 3 hela, och kvar blir $23 - 18 = 5$ sjättedelar:
+            solution: `**a)** Hur många hela ryms i 23 sjättedelar? En hel är 6 sjättedelar, och $3 \\cdot 6 = 18$ är den största multipeln av 6 som är högst 23. Det blir 3 hela, och kvar blir $23 - 18 = 5$ sjättedelar:
 
 $$ \\frac{23}{6} = \\frac{18}{6} + \\frac{5}{6} = 3\\frac{5}{6} $$
 
@@ -95084,7 +95121,7 @@ $$ \\frac{5}{6} - \\frac{3}{8} = \\frac{5 \\cdot 4}{6 \\cdot 4} - \\frac{3 \\cdo
 
 Kontroll: $\\dfrac{3}{8} + \\dfrac{11}{24} = \\dfrac{9}{24} + \\dfrac{11}{24} = \\dfrac{20}{24} = \\dfrac{5}{6}$.
 
-Alternativet $\\dfrac{29}{24}$ får den som adderar i stället för att subtrahera, och det är större än $\\dfrac{5}{6}$ på egen hand.
+Alternativet $\\dfrac{29}{24}$ får den som adderar i stället för att subtrahera, men det kan inte stämma. Det talet är ensamt större än summan $\\dfrac{5}{6}$.
 
 **Svar:** $\\dfrac{11}{24}$`,
         },
@@ -95114,7 +95151,12 @@ $$ \\frac{1}{1 \\cdot 2} = \\frac{1}{1} - \\frac{1}{2}, \\qquad \\frac{1}{2 \\cd
 
 Summan blir
 
-$$ \\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) + \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\ldots + \\left(\\frac{1}{9} - \\frac{1}{10}\\right) $$
+$$
+\\begin{aligned}
+&\\left(\\frac{1}{1} - \\frac{1}{2}\\right) + \\left(\\frac{1}{2} - \\frac{1}{3}\\right) \\\\[6pt]
+&+ \\left(\\frac{1}{3} - \\frac{1}{4}\\right) + \\ldots + \\left(\\frac{1}{9} - \\frac{1}{10}\\right)
+\\end{aligned}
+$$
 
 Varje bråk från $\\dfrac{1}{2}$ till $\\dfrac{1}{9}$ förekommer en gång med plustecken och en gång med minustecken och tar därför ut sig självt. Kvar blir bara den första och den sista termen:
 
@@ -95141,20 +95183,28 @@ Det räcker alltså att pröva $a = 7, 8, 9, 10, 11, 12$.
 
 $$ \\frac{1}{6} - \\frac{1}{a} = \\frac{a}{6a} - \\frac{6}{6a} = \\frac{a - 6}{6a} $$
 
-| $a$ | $\\dfrac{a - 6}{6a}$ | Förkortat | Stambråk? |
+| $a$ | $\\dfrac{a - 6}{6a}$ | Förkortat | $b$ |
 | --- | --- | --- | --- |
-| 7 | $\\dfrac{1}{42}$ | $\\dfrac{1}{42}$ | ja, $b = 42$ |
-| 8 | $\\dfrac{2}{48}$ | $\\dfrac{1}{24}$ | ja, $b = 24$ |
-| 9 | $\\dfrac{3}{54}$ | $\\dfrac{1}{18}$ | ja, $b = 18$ |
-| 10 | $\\dfrac{4}{60}$ | $\\dfrac{1}{15}$ | ja, $b = 15$ |
-| 11 | $\\dfrac{5}{66}$ | $\\dfrac{5}{66}$ | nej |
-| 12 | $\\dfrac{6}{72}$ | $\\dfrac{1}{12}$ | ja, $b = 12$ |
+| 7 | $\\dfrac{1}{42}$ | $\\dfrac{1}{42}$ | 42 |
+| 8 | $\\dfrac{2}{48}$ | $\\dfrac{1}{24}$ | 24 |
+| 9 | $\\dfrac{3}{54}$ | $\\dfrac{1}{18}$ | 18 |
+| 10 | $\\dfrac{4}{60}$ | $\\dfrac{1}{15}$ | 15 |
+| 11 | $\\dfrac{5}{66}$ | $\\dfrac{5}{66}$ | saknas |
+| 12 | $\\dfrac{6}{72}$ | $\\dfrac{1}{12}$ | 12 |
 
 För $a = 11$ går 5 inte jämnt upp i 66, så $\\dfrac{5}{66}$ kan inte förkortas till ett stambråk.
 
 Kontroll av ett fall: $\\dfrac{1}{9} + \\dfrac{1}{18} = \\dfrac{2}{18} + \\dfrac{1}{18} = \\dfrac{3}{18} = \\dfrac{1}{6}$.
 
-Sätten är $\\dfrac{1}{7} + \\dfrac{1}{42}$, $\\dfrac{1}{8} + \\dfrac{1}{24}$, $\\dfrac{1}{9} + \\dfrac{1}{18}$, $\\dfrac{1}{10} + \\dfrac{1}{15}$ och $\\dfrac{1}{12} + \\dfrac{1}{12}$. Fler finns inte, eftersom alla tänkbara värden på $a$ är prövade.
+Sätten är
+
+- $\\dfrac{1}{7} + \\dfrac{1}{42}$
+- $\\dfrac{1}{8} + \\dfrac{1}{24}$
+- $\\dfrac{1}{9} + \\dfrac{1}{18}$
+- $\\dfrac{1}{10} + \\dfrac{1}{15}$
+- $\\dfrac{1}{12} + \\dfrac{1}{12}$
+
+Fler finns inte, eftersom alla tänkbara värden på $a$ är prövade.
 
 **Svar:** 5 sätt`,
         },
@@ -95223,7 +95273,7 @@ Kontroll med rören A och B ovan: $\\dfrac{4 \\cdot 6}{4 + 6} = \\dfrac{24}{10} 
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `a) Bestäm det bråk med nämnaren 48 som ligger mellan $\\dfrac{3}{8}$ och $\\dfrac{5}{12}$.<br>b) Visa att det mellan två olika positiva bråk $\\dfrac{p}{q}$ och $\\dfrac{r}{s}$, där $p$, $q$, $r$ och $s$ är positiva heltal, alltid finns ett tredje bråk.`,
+            question: `a) Bestäm det bråk med nämnaren 48 som ligger mellan $\\dfrac{3}{8}$ och $\\dfrac{5}{12}$.<br>b) Ett bråk har nämnaren 8 och ett annat har nämnaren 12. Täljarna är heltal och bråken är olika stora. Visa att skillnaden mellan bråken är minst $\\dfrac{1}{24}$.`,
             answer: { value: 19 / 48, unit: '', tol: 0.0005 },
             delsvar: [
                 { del: 'a', value: 19 / 48, unit: '', tol: 0.0005 },
@@ -95237,23 +95287,17 @@ Mellan 18 och 20 finns bara heltalet 19, så det enda bråket med nämnaren 48 m
 
 **Svar:** $\\dfrac{19}{48}$
 
-**b)** Anta att $\\dfrac{p}{q}$ är det mindre bråket. Ge båda bråken nämnaren $q \\cdot s$ genom att förlänga med varandras nämnare:
+**b)** Kalla bråken $\\dfrac{a}{8}$ och $\\dfrac{b}{12}$, där $a$ och $b$ är heltal. Minsta gemensamma nämnaren till 8 och 12 är 24, så vi förlänger med 3 respektive 2:
 
-$$ \\frac{p}{q} = \\frac{p \\cdot s}{q \\cdot s} \\qquad \\frac{r}{s} = \\frac{r \\cdot q}{s \\cdot q} $$
+$$ \\frac{a}{8} = \\frac{3a}{24} \\qquad \\frac{b}{12} = \\frac{2b}{24} $$
 
-Täljarna $p \\cdot s$ och $r \\cdot q$ är heltal, och $p \\cdot s < r \\cdot q$ eftersom bråken har samma nämnare och det första är mindre. Men täljarna kan skilja sig med bara 1, och då finns inget heltal mellan dem. Med $\\dfrac{1}{3}$ och $\\dfrac{1}{2}$ blir de till exempel $\\dfrac{2}{6}$ och $\\dfrac{3}{6}$. Förläng därför båda en gång till, med 2:
+Täljarna $3a$ och $2b$ är heltal. Bråken är olika stora och har nu samma nämnare, så täljarna är olika. Två olika heltal skiljer sig med minst 1. Skillnaden mellan bråken är alltså minst en tjugofjärdedel.
 
-$$ \\frac{p}{q} = \\frac{2ps}{2qs} \\qquad \\frac{r}{s} = \\frac{2rq}{2qs} $$
+Skillnaden kan vara precis så liten. För bråken i a) är den
 
-Nu skiljer täljarna sig med minst 2, eftersom $2rq - 2ps = 2 \\cdot (rq - ps)$ och $rq - ps$ är ett positivt heltal. Då ligger heltalet $2ps + 1$ strikt mellan täljarna, och bråket
+$$ \\frac{5}{12} - \\frac{3}{8} = \\frac{10}{24} - \\frac{9}{24} = \\frac{1}{24} $$
 
-$$ \\frac{2ps + 1}{2qs} $$
-
-ligger strikt mellan $\\dfrac{p}{q}$ och $\\dfrac{r}{s}$. Det fungerar för alla val av bråk, så det finns alltid ett tredje bråk mellan två olika bråk.
-
-Exempel: med $\\dfrac{1}{3}$ och $\\dfrac{1}{2}$ blir nämnaren $2 \\cdot 3 \\cdot 2 = 12$, bråken blir $\\dfrac{4}{12}$ och $\\dfrac{6}{12}$, och $\\dfrac{5}{12}$ ligger mellan dem.
-
-**Svar:** Påståendet är visat ovan.`,
+**Svar:** Skillnaden är minst $\\dfrac{1}{24}$, vilket är visat ovan.`,
         },
         {
             level: 3,
@@ -95394,7 +95438,7 @@ Förkorta med 8 innan multiplikationen ($96/8 = 12$):
 
 $$ \\frac{3 \\cdot 96/8}{8/8} = 3 \\cdot 12 = 36 $$
 
-**Svar:** 36 kr`,
+**Svar:** 36 kr`,
         },
         {
             level: 2,
@@ -95592,9 +95636,9 @@ Kontroll: det som blir kvar ska vara $\\dfrac{2}{3}$ av en sats, och $\\dfrac{2}
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Ida har sparat $\\dfrac{2}{5}$ av det hon behöver till en ny cykelhjälm. Hon har sparat 84 kr. Vad kostar hjälmen?`,
+            question: `Ida har sparat $\\dfrac{2}{5}$ av det hon behöver till en ny cykelhjälm. Hon har sparat 84 kr. Vad kostar hjälmen?`,
             answer: { value: 210, unit: 'kr', tol: 0.001 },
-            solution: `Kalla hjälmens pris $x$ kr. Att $\\dfrac{2}{5}$ **av** priset är 84 kr betyder
+            solution: `Kalla hjälmens pris $x$ kr. Att $\\dfrac{2}{5}$ **av** priset är 84 kr betyder
 
 $$ \\frac{2}{5} \\cdot x = 84 $$
 
@@ -95602,9 +95646,9 @@ För att få $x$ ensamt dividerar vi båda leden med $\\dfrac{2}{5}$. Division m
 
 $$ x = 84 \\Big/ \\frac{2}{5} = 84 \\cdot \\frac{5}{2} = \\frac{84 \\cdot 5}{2} = 42 \\cdot 5 = 210 $$
 
-Kontroll med en annan väg: två femtedelar är 84 kr, så en femtedel är $84/2 = 42$ kr, och fem femtedelar är $5 \\cdot 42 = 210$ kr.
+Kontroll med en annan väg: två femtedelar är 84 kr, så en femtedel är $84/2 = 42$ kr, och fem femtedelar är $5 \\cdot 42 = 210$ kr.
 
-**Svar:** 210 kr`,
+**Svar:** 210 kr`,
         },
         {
             level: 2,
@@ -95677,7 +95721,7 @@ Andra $n$ ger inget heltal, eftersom ett tal som inte delar 42 lämnar en rest. 
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `I en vattencistern på en gård används $\\dfrac{1}{3}$ av vattnet den första dagen. Den andra dagen används $\\dfrac{1}{4}$ av det som då är kvar, och den tredje dagen $\\dfrac{1}{5}$ av det som då är kvar. Det regnar inte under perioden.<br>a) Efter de tre dagarna finns 240 liter kvar. Hur mycket vatten fanns i cisternen från början?<br>b) Mönstret fortsätter: dag 4 används $\\dfrac{1}{6}$ av det som är kvar, dag 5 $\\dfrac{1}{7}$ och så vidare. Visa att andelen av det ursprungliga vattnet som är kvar efter $k$ dagar är $\\dfrac{2}{k + 2}$.<br>c) Efter hur många dagar är det för första gången mindre än $\\dfrac{1}{10}$ av det ursprungliga vattnet kvar?`,
+            question: `I en vattencistern på en gård används $\\dfrac{1}{3}$ av vattnet den första dagen. Den andra dagen används $\\dfrac{1}{4}$ av det som då är kvar, och den tredje dagen $\\dfrac{1}{5}$ av det som då är kvar. Det regnar inte under perioden.<br>a) Efter de tre dagarna finns 240 liter kvar. Hur mycket vatten fanns i cisternen från början?<br>b) Mönstret fortsätter: dag 4 används $\\dfrac{1}{6}$ av det som är kvar, dag 5 $\\dfrac{1}{7}$ och så vidare. Visa att andelen av det ursprungliga vattnet som är kvar efter $k$ dagar är $\\dfrac{2}{k + 2}$.<br>c) Efter hur många dagar är det för första gången mindre än $\\dfrac{1}{10}$ av det ursprungliga vattnet kvar?`,
             answer: { value: 600, unit: 'liter', tol: 0.001 },
             delsvar: [
                 { del: 'a', value: 600, unit: 'liter', tol: 0.001 },
@@ -95694,7 +95738,7 @@ $$ \\frac{2}{5} \\cdot V = 240 $$
 
 $$ V = 240 \\Big/ \\frac{2}{5} = 240 \\cdot \\frac{5}{2} = 600 $$
 
-**Svar:** 600 liter
+**Svar:** 600 liter
 
 **b)** Dag $d$ används $\\dfrac{1}{d + 2}$ av det som är kvar, så andelen som blir kvar den dagen är
 
@@ -95920,7 +95964,7 @@ Räkningen använder inga särskilda värden på $x$ och $y$, så likheten gäll
         // ── Nivå 1 (Grund) ───────────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Avrunda 3,276 till tiondelar.`,
             answer: { value: 3.3, unit: '', tol: 0.001 },
             solution: `Tiondelssiffran är 2. Siffran *efter* tvåan är 7, och eftersom 7 hör till gruppen 5–9 ökas avrundningssiffran med 1:
@@ -95932,7 +95976,7 @@ $$ 3{,}276 \\approx 3{,}3 $$
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Vilken siffra i talet 5 830,47 står för antalet **hundratal**?`,
+            question: `Vilken siffra i talet 5 830,47 står för antalet **hundratal**?`,
             choices: [
                 `5`,
                 `8`,
@@ -95946,7 +95990,7 @@ $$ 3{,}276 \\approx 3{,}3 $$
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Hur många värdesiffror har talet 0,0450?`,
             choices: [
                 `2`,
@@ -95983,7 +96027,7 @@ $$ 586{,}8\\ \\mathrm{cm^2} \\approx 590\\ \\mathrm{cm^2} $$
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Beräkna $4{,}62 + 2{,}1$ och svara med korrekt antal decimaler.`,
             answer: { value: 6.7, unit: '', tol: 0.001 },
             solution: `Summan är
@@ -95999,7 +96043,7 @@ $$ 6{,}72 \\approx 6{,}7 $$
         // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Talet 7,4498 ska avrundas till **en decimal**. Amir avrundar i två steg: först till två decimaler (7,45) och sedan till en decimal (7,5). Vilket påstående stämmer?`,
             choices: [
                 `Amirs metod är fel: rätt svar är 7,4, eftersom avrundningen ska göras direkt från originaltalet`,
@@ -96022,8 +96066,8 @@ Amirs tvåstegsmetod ger 7,45 → 7,5, men 7,4498 ligger närmare 7,4 än 7,5 (a
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
-            question: `Avrunda talet 4 096,53 till<br>a) tiotal&emsp;&emsp;b) tiondelar&emsp;&emsp;c) tusental`,
+            hjalpmedel: 'utan',
+            question: `Avrunda talet 4 096,53 till<br>a) tiotal&emsp;&emsp;b) tiondelar&emsp;&emsp;c) tusental`,
             delsvar: [
                 { del: 'a', value: 4100, unit: '' },
                 { del: 'b', value: 4096.5, unit: '' },
@@ -96031,21 +96075,21 @@ Amirs tvåstegsmetod ger 7,45 → 7,5, men 7,4498 ligger närmare 7,4 än 7,5 (a
             ],
             solution: `Titta varje gång på siffran direkt *efter* avrundningssiffran, och utgå alltid från originaltalet.
 
-**a)** Tiotalssiffran är 9. Siffran efter är 6, som hör till gruppen 5 till 9, så nian ökas med 1. Då blir det tio tiotal, alltså ett hundratal till: 4 096 blir 4 100, och entalet fylls ut med en nolla.
+**a)** Tiotalssiffran är 9. Siffran efter är 6, som hör till gruppen 5 till 9, så nian ökas med 1. Då blir det tio tiotal, alltså ett hundratal till: 4 096 blir 4 100, och entalet fylls ut med en nolla.
 
-**Svar:** 4 100
+**Svar:** 4 100
 
 **b)** Tiondelssiffran är 5. Siffran efter är 3, som hör till gruppen 0 till 4, så femman behålls.
 
-**Svar:** 4 096,5
+**Svar:** 4 096,5
 
 **c)** Tusentalssiffran är 4. Siffran efter är 0, så fyran behålls och resten fylls ut med nollor.
 
-**Svar:** 4 000`,
+**Svar:** 4 000`,
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Hur många värdesiffror har talen?<br>a) 3,050&emsp;&emsp;b) 0,00702&emsp;&emsp;c) 120,0`,
             delsvar: [
                 { del: 'a', value: 4, unit: 'värdesiffror' },
@@ -96071,15 +96115,21 @@ Amirs tvåstegsmetod ger 7,45 → 7,5, men 7,4498 ligger närmare 7,4 än 7,5 (a
             hjalpmedel: 'utan',
             question: `Skriv i decimalform det tal som består av 3 tusental, 4 tiotal, 6 tiondelar och 2 tusendelar.`,
             answer: { value: 3040.602, unit: '', tol: 0.0001 },
-            solution: `Ställ upp positionerna i ordning och sätt en nolla i varje position som saknas:
+            solution: `Gå igenom positionerna i ordning och sätt en nolla i varje position som saknas:
 
-| tusental | hundratal | tiotal | ental | , | tiondelar | hundradelar | tusendelar |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 3 | 0 | 4 | 0 | , | 6 | 0 | 2 |
+| Position | Siffra |
+| --- | --- |
+| tusental | 3 |
+| hundratal | 0 |
+| tiotal | 4 |
+| ental | 0 |
+| tiondelar | 6 |
+| hundradelar | 0 |
+| tusendelar | 2 |
 
-Hundratal, ental och hundradelar saknas, så där står en nolla.
+Hundratal, ental och hundradelar saknas, så där står en nolla. Decimaltecknet står mellan entalen och tiondelarna.
 
-**Svar:** 3 040,602`,
+**Svar:** 3 040,602`,
         },
         {
             level: 1,
@@ -96098,7 +96148,7 @@ $$ 23{,}846\\ldots\\ \\mathrm{km/h} \\approx 24\\ \\mathrm{km/h} $$
         },
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `En längd har mätts och avrundats till $3{,}7\\ \\mathrm{m}$. Vilken är den minsta längd det kan ha varit, och under vilken längd måste den ha legat? Ange svaren i meter.`,
             delsvar: [
                 { value: 3.65, unit: 'm', etikett: 'minst' },
@@ -96106,18 +96156,18 @@ $$ 23{,}846\\ldots\\ \\mathrm{km/h} \\approx 24\\ \\mathrm{km/h} $$
             ],
             solution: `Värdet 3,7 är avrundat till en decimal. Avrundningssiffran är tiondelssiffran, och det är siffran i hundradelsposition som avgör om det avrundas uppåt eller nedåt.
 
-**Den minsta längden:** en längd under 3,7 avrundas uppåt till 3,7 om hundradelssiffran är 5 till 9 och tiondelssiffran är 6. Den minsta sådana längden är 3,65 m (den avrundas uppåt till 3,7).
+**Den minsta längden:** en längd under 3,7 avrundas uppåt till 3,7 om hundradelssiffran är 5 till 9 och tiondelssiffran är 6. Den minsta sådana längden är 3,65 m (den avrundas uppåt till 3,7).
 
-**Den övre gränsen:** en längd över 3,7 avrundas nedåt till 3,7 så länge hundradelssiffran är 0 till 4. Längden 3,749… avrundas till 3,7, men 3,75 avrundas uppåt till 3,8. Längden måste alltså vara mindre än 3,75 m.
+**Den övre gränsen:** en längd över 3,7 avrundas nedåt till 3,7 så länge hundradelssiffran är 0 till 4. Längden 3,749… avrundas till 3,7, men 3,75 avrundas uppåt till 3,8. Längden måste alltså vara mindre än 3,75 m.
 
 $$ 3{,}65\\ \\mathrm{m} \\leq \\text{längden} < 3{,}75\\ \\mathrm{m} $$
 
-**Svar:** Längden var minst 3,65 m och mindre än 3,75 m.`,
+**Svar:** Längden var minst 3,65 m och mindre än 3,75 m.`,
         },
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `<svg viewBox="0 0 280 176" width="380" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär gräsmatta sedd uppifrån. Den långa sidan är 12,35 m och den korta sidan är 8,40 m."><rect x="20" y="10" width="200" height="136" fill="#dfe8cf" stroke="#0f1620" stroke-width="1.8"/><g stroke="#8fa872" stroke-width="1.1" stroke-linecap="round"><line x1="44" y1="38" x2="46" y2="32"/><line x1="48" y1="38" x2="48" y2="31"/><line x1="52" y1="38" x2="50" y2="32"/><line x1="148" y1="56" x2="150" y2="50"/><line x1="152" y1="56" x2="152" y2="49"/><line x1="156" y1="56" x2="154" y2="50"/><line x1="86" y1="108" x2="88" y2="102"/><line x1="90" y1="108" x2="90" y2="101"/><line x1="94" y1="108" x2="92" y2="102"/><line x1="180" y1="124" x2="182" y2="118"/><line x1="184" y1="124" x2="184" y2="117"/><line x1="188" y1="124" x2="186" y2="118"/></g><text x="120" y="167" font-size="14" text-anchor="middle" fill="#0f1620">12,35 m</text><text x="228" y="83" font-size="14" text-anchor="start" fill="#0f1620">8,40 m</text></svg>
+            question: `<svg viewBox="0 0 280 176" width="380" height="239" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär gräsmatta sedd uppifrån. Den långa sidan är 12,35 m och den korta sidan är 8,40 m."><rect x="20" y="10" width="200" height="136" fill="#dfe8cf" stroke="#0f1620" stroke-width="1.8"/><g stroke="#8fa872" stroke-width="1.1" stroke-linecap="round"><line x1="44" y1="38" x2="46" y2="32"/><line x1="48" y1="38" x2="48" y2="31"/><line x1="52" y1="38" x2="50" y2="32"/><line x1="148" y1="56" x2="150" y2="50"/><line x1="152" y1="56" x2="152" y2="49"/><line x1="156" y1="56" x2="154" y2="50"/><line x1="86" y1="108" x2="88" y2="102"/><line x1="90" y1="108" x2="90" y2="101"/><line x1="94" y1="108" x2="92" y2="102"/><line x1="180" y1="124" x2="182" y2="118"/><line x1="184" y1="124" x2="184" y2="117"/><line x1="188" y1="124" x2="186" y2="118"/></g><text x="120" y="167" font-size="14" text-anchor="middle" fill="#0f1620">12,35 m</text><text x="228" y="83" font-size="14" text-anchor="start" fill="#0f1620">8,40 m</text></svg>
 
 En rektangulär gräsmatta har sidorna $12{,}35\\ \\mathrm{m}$ och $8{,}40\\ \\mathrm{m}$, se figuren. Svara med korrekt noggrannhet.<br>a) Hur lång är kanten runt gräsmattan? Ange svaret i meter.<br>b) Hur stor är gräsmattans area? Ange svaret i m².`,
             delsvar: [
@@ -96132,7 +96182,7 @@ $$ \\text{omkrets} = 12{,}35 + 8{,}40 + 12{,}35 + 8{,}40 = 41{,}50\\ \\mathrm{m}
 
 Vid addition är det antalet **decimaler** som avgör. Båda måtten har två decimaler, så svaret ska ha två decimaler. Nollan på slutet ska alltså stå kvar.
 
-**Svar:** 41,50 m
+**Svar:** 41,50 m
 
 **b)** Arean är bas gånger höjd:
 
@@ -96169,7 +96219,7 @@ $$ 27{,}0918 \\approx 27 $$
         },
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Vilket av talen blir 6,40 när det avrundas till två decimaler?`,
             choices: [
                 `6,394`,
@@ -96190,7 +96240,7 @@ $$ 27{,}0918 \\approx 27 $$
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `I talet 4 444,44 står siffran 4 på sex olika positioner. Hur många gånger större värde har den fyra som står för hundratal än den fyra som står för hundradelar?`,
+            question: `I talet 4 444,44 står siffran 4 på sex olika positioner. Hur många gånger större värde har den fyra som står för hundratal än den fyra som står för hundradelar?`,
             answer: { value: 10000, unit: 'gånger', tol: 0.001 },
             solution: `Siffrans position avgör vad den står för. Fyran i hundratalspositionen betyder 4 hundratal och fyran i hundradelspositionen betyder 4 hundradelar:
 
@@ -96202,7 +96252,7 @@ $$ \\dfrac{400}{0{,}04} = 10\\,000 $$
 
 Det stämmer med positionssystemet: varje steg åt vänster gör värdet tio gånger större. Från hundradelar till hundratal är det fyra steg (hundradelar, tiondelar, ental, tiotal, hundratal), och $10 \\cdot 10 \\cdot 10 \\cdot 10 = 10\\,000$.
 
-**Svar:** 10 000 gånger större`,
+**Svar:** 10 000 gånger större`,
         },
         {
             level: 2,
@@ -96225,7 +96275,7 @@ $$ 9{,}3 \\cdot 1{,}45 = 13{,}485 \\approx 13 $$
 
 $$ 2{,}46 \\cdot 3{,}8 \\cdot 1{,}45 = 13{,}5546 \\approx 14 $$
 
-**Svar:** Elsa får 13 liter och Jonas 14 liter.
+**Svar:** Elsa får 13 liter och Jonas 14 liter.
 
 **b)** Jonas har rätt. Elsa kastar bort 0,048 när hon avrundar 9,348 till 9,3, och det felet följer med och multipliceras med 1,45. Hennes slutresultat 13,485 hamnar då under gränsen 13,5, medan det exakta värdet 13,5546 ligger över den. Avrundar man i mellanleden kan felen växa, så avrundningen ska göras först i sista steget.
 
@@ -96234,7 +96284,7 @@ $$ 2{,}46 \\cdot 3{,}8 \\cdot 1{,}45 = 13{,}5546 \\approx 14 $$
         {
             level: 3,
             hjalpmedel: 'räknare',
-            question: `<svg viewBox="0 0 196 158" width="266" height="214" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat där en sida är märkt 4,6 cm."><rect x="20" y="10" width="120" height="120" fill="#e9eef6" stroke="#0f1620" stroke-width="1.8"/><text x="80" y="150" font-size="14" text-anchor="middle" fill="#0f1620">4,6 cm</text><text x="148" y="75" font-size="14" text-anchor="start" fill="#0f1620">4,6 cm</text></svg>
+            question: `<svg viewBox="0 0 196 158" width="266" height="214" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kvadrat där en sida är märkt 4,6 cm."><rect x="20" y="10" width="120" height="120" fill="#e9eef6" stroke="#0f1620" stroke-width="1.8"/><text x="80" y="150" font-size="14" text-anchor="middle" fill="#0f1620">4,6 cm</text><text x="148" y="75" font-size="14" text-anchor="start" fill="#0f1620">4,6 cm</text></svg>
 
 En kvadratisk platta har sidan $4{,}6\\ \\mathrm{cm}$. Måttet är avrundat till en decimal.<br>a) Bestäm den minsta arean plattan kan ha och den gräns som arean måste ligga under. Ange svaren i cm².<br>b) Alva räknar ut $4{,}6 \\cdot 4{,}6 = 21{,}16$ och svarar att arean är $21{,}16\\ \\mathrm{cm^2}$. Använd resultatet i a) för att förklara varför svaret ska avrundas till två värdesiffror.`,
             delsvar: [
@@ -96242,11 +96292,11 @@ En kvadratisk platta har sidan $4{,}6\\ \\mathrm{cm}$. Måttet är avrundat till
                 { del: 'a', value: 21.6225, unit: 'cm²', tol: 0.001, etikett: 'mindre än' },
                 { del: 'b' },
             ],
-            solution: `**a)** Sidan är avrundad till 4,6 cm. Precis som för ett avrundat tal ligger den verkliga sidan någonstans i intervallet
+            solution: `**a)** Sidan är avrundad till 4,6 cm. Precis som för ett avrundat tal ligger den verkliga sidan någonstans i intervallet
 
 $$ 4{,}55\\ \\mathrm{cm} \\leq \\text{sidan} < 4{,}65\\ \\mathrm{cm} $$
 
-Arean är sidan gånger sidan. Den minsta arean fås med den minsta sidan, och den största med en sida strax under 4,65 cm:
+Arean är sidan gånger sidan. Den minsta arean fås med den minsta sidan, och den största med en sida strax under 4,65 cm:
 
 $$ 4{,}55 \\cdot 4{,}55 = 20{,}7025 $$
 
@@ -96256,26 +96306,29 @@ $$ 20{,}7025\\ \\mathrm{cm^2} \\leq \\text{arean} < 21{,}6225\\ \\mathrm{cm^2} $
 
 **Svar:** Arean är minst $20{,}7025\\ \\mathrm{cm^2}$ och mindre än $21{,}6225\\ \\mathrm{cm^2}$.
 
-**b)** Alvas svar 21,16 påstår att arean är känd på en hundradel när. Men enligt a) kan den verkliga arean vara allt från 20,7 till nästan 21,6. Redan entalssiffran är osäker (20 eller 21), och siffrorna efter decimaltecknet säger ingenting alls.
+**b)** Alvas svar 21,16 påstår att arean är känd på en hundradel när. Men enligt a) kan den verkliga arean vara allt från drygt 20,7 till drygt 21,6. Redan entalssiffran är osäker (20 eller 21), och siffrorna efter decimaltecknet säger ingenting alls.
 
-Ett svar med två värdesiffror, 21 cm², betyder att arean ligger mellan 20,5 och 21,5 cm². Det stämmer ganska väl med intervallet i a). Tre värdesiffror, 21,2 cm², skulle påstå en noggrannhet på tiondelar som mätningen inte har. Det är just detta regeln uttrycker: 4,6 har två värdesiffror, så produkten ska ha två värdesiffror.
+Ett svar med två värdesiffror, 21 cm², betyder att arean ligger mellan 20,5 och 21,5 cm². Det stämmer ganska väl med intervallet i a). Tre värdesiffror, 21,2 cm², skulle påstå en noggrannhet på tiondelar som mätningen inte har. Det är just detta regeln uttrycker: 4,6 har två värdesiffror, så produkten ska ha två värdesiffror.
 
-**Svar:** Arean ska anges som 21 cm², eftersom mätningen bara gör de två första siffrorna någorlunda säkra.`,
+**Svar:** Arean ska anges som 21 cm², eftersom mätningen bara gör de två första siffrorna någorlunda säkra.`,
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Ett tal $x$ ger 8 när det avrundas till ental. Talet $y$ är samma tal $x$ avrundat till en decimal. Hur många olika värden kan $y$ ha? Motivera.`,
             answer: { value: 11, unit: 'värden', tol: 0.001 },
-            solution: `**Vilka tal x är möjliga?** Ett tal avrundas till 8 när siffran efter entalssiffran gör att det blir 8. Det gäller för talen från 7,5 och upp till (men inte med) 8,5:
+            solution: `**Vilka tal *x* är möjliga?** Ett tal avrundas till 8 när siffran efter entalssiffran gör att det blir 8. Det gäller för talen från 7,5 och upp till (men inte med) 8,5:
 
 $$ 7{,}5 \\leq x < 8{,}5 $$
 
-**Vilka värden kan y få?** Den minsta möjliga avrundningen till en decimal är 7,5 (till exempel $x = 7{,}5$). I andra änden kan $x$ vara till exempel 8,47, som avrundas till 8,5 eftersom hundradelssiffran är 7. Talet 8,5 är alltså möjligt för $y$, trots att $x$ själv är mindre än 8,5.
+**Vilka värden kan *y* få?** Den minsta möjliga avrundningen till en decimal är 7,5 (till exempel $x = 7{,}5$). I andra änden kan $x$ vara till exempel 8,47, som avrundas till 8,5 eftersom hundradelssiffran är 7. Talet 8,5 är alltså möjligt för $y$, trots att $x$ själv är mindre än 8,5.
 
 Mellan dessa kan $y$ vara vilken tiondel som helst, eftersom varje tal med en decimal i intervallet är ett möjligt $x$ som avrundas till sig självt:
 
-$$ 7{,}5;\\ 7{,}6;\\ 7{,}7;\\ 7{,}8;\\ 7{,}9;\\ 8{,}0;\\ 8{,}1;\\ 8{,}2;\\ 8{,}3;\\ 8{,}4;\\ 8{,}5 $$
+$$ \\begin{aligned}
+&7{,}5;\\ 7{,}6;\\ 7{,}7;\\ 7{,}8;\\ 7{,}9; \\\\
+&8{,}0;\\ 8{,}1;\\ 8{,}2;\\ 8{,}3;\\ 8{,}4;\\ 8{,}5
+\\end{aligned} $$
 
 Inga andra värden går: $y = 7{,}4$ skulle kräva $x < 7{,}45$, och $y = 8{,}6$ skulle kräva $x \\geq 8{,}55$, och båda ligger utanför intervallet.
 
@@ -96285,7 +96338,7 @@ Lägg märke till fallet $y = 8{,}5$: avrundar man det vidare till ental blir de
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Ett tal $a$ har avrundats till två decimaler och blivit 3,40.<br>a) Hur stor kan skillnaden mellan $a$ och 3,40 som mest vara?<br>b) Ett tal avrundas till $n$ decimaler. Visa att skillnaden mellan talet och det avrundade värdet aldrig kan vara större än $\\dfrac{1}{2 \\cdot 10^n}$.`,
             delsvar: [
                 { del: 'a', value: 0.005, unit: '', tol: 0.0001, etikett: 'största skillnad' },
@@ -96317,7 +96370,7 @@ Kontroll med a): $n = 2$ ger $\\dfrac{1}{2 \\cdot 100} = 0{,}005$, vilket stämm
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Ett tal mellan 0 och 1 skrivs med två decimaler. Tiondelssiffran är $a$ och hundradelssiffran är $b$ (i talet 0,72 är till exempel $a = 7$ och $b = 2$). Ett nytt tal bildas genom att de två siffrorna byter plats.<br>Visa att skillnaden mellan det ursprungliga och det nya talet alltid är $0{,}09 \\cdot (a - b)$.`,
             solution: `**Skriv talen med positionernas värden.** Tiondelssiffran står för tiondelar och hundradelssiffran för hundradelar. Det ursprungliga talet är därför
 
@@ -96345,7 +96398,7 @@ Eftersom $a$ och $b$ inte fick några särskilda värden gäller detta för alla
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `a) Hur många tal som skrivs med tre decimaler (till exempel 2,513) ger 2,5 när de avrundas till en decimal?<br>b) Hur många tal som skrivs med $n$ decimaler ger 2,5 när de avrundas till en decimal? Ange ett uttryck i $n$ ($n \\geq 2$) och motivera.`,
             delsvar: [
                 { del: 'a', value: 100, unit: 'tal', tol: 0.001 },
@@ -96365,7 +96418,10 @@ Man kan också se det så: siffrorna efter "2," går från 450 till 549, och det
 
 **b)** Intervallet från 2,45 till 2,55 har längden $0{,}1 = \\dfrac{1}{10}$. Med $n$ decimaler är steget mellan två tal $\\dfrac{1}{10^n}$. Intervallet innehåller sin nedre gräns men inte sin övre, så antalet tal är längden delat med steget:
 
-$$ \\dfrac{\\dfrac{1}{10}}{\\dfrac{1}{10^n}} = \\dfrac{10^n}{10} = 10^{n-1} $$
+$$ \\begin{aligned}
+\\dfrac{\\;\\dfrac{1}{10}\\rule[-1em]{0pt}{1em}\\;}{\\;\\dfrac{1}{10^n}\\rule{0pt}{1.7em}\\;} &= \\dfrac{1}{10} \\cdot \\dfrac{10^n}{1} \\\\[2.4em]
+&= \\dfrac{10^n}{10} = 10^{n-1}
+\\end{aligned} $$
 
 Kontroll: $n = 3$ ger $10^2 = 100$, som i a). $n = 2$ ger $10^1 = 10$, och mycket riktigt är talen 2,45; 2,46; … ; 2,54 tio stycken.
 
@@ -96373,14 +96429,16 @@ Kontroll: $n = 3$ ger $10^2 = 100$, som i a). $n = 2$ ger $10^1 = 10$, och mycke
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Två mätvärden är avrundade till en decimal: $a \\approx 3{,}7$ och $b \\approx 1{,}2$. Enligt regeln för subtraktion ska $a - b$ anges med en decimal, och $3{,}7 - 1{,}2 = 2{,}5$.<br>Undersök vilka värden $a - b$ avrundat till en decimal faktiskt kan få. Motivera att du har hittat alla.`,
             delsvar: [
                 { values: [2.4, 2.5, 2.6], unit: '', etikett: '$a - b \\approx$' },
             ],
-            solution: `**Intervallen för a och b.** Ett tal som avrundas till 3,7 ligger från 3,65 upp till 3,75, och ett tal som avrundas till 1,2 ligger från 1,15 upp till 1,25:
+            solution: `**Intervallen för *a* och *b*.** Ett tal som avrundas till 3,7 ligger från 3,65 upp till 3,75, och ett tal som avrundas till 1,2 ligger från 1,15 upp till 1,25:
 
-$$ 3{,}65 \\leq a < 3{,}75 \\qquad 1{,}15 \\leq b < 1{,}25 $$
+$$ 3{,}65 \\leq a < 3{,}75 $$
+
+$$ 1{,}15 \\leq b < 1{,}25 $$
 
 **Den största skillnaden** fås när $a$ är så stort som möjligt och $b$ så litet som möjligt. Den kommer godtyckligt nära, men når aldrig,
 
@@ -96451,7 +96509,7 @@ Kontroll med a): $k = 1$ ger $x = \\dfrac{52{,}74}{10 - 1} = 5{,}86$, vilket st�
             hjalpmedel: 'utan',
             question: `Beräkna $2^5$.`,
             answer: { value: 32, unit: '' },
-            solution: `Exponenten 5 anger hur många gånger basen 2 ska multipliceras med sig själv:
+            solution: `Exponenten 5 betyder att talet 2 är faktor fem gånger:
 
 $$ 2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32 $$
 
@@ -96530,6 +96588,10 @@ När båda led är en enda potens med samma bas måste exponenterna vara lika:
 
 $$ n + 3 = 9 $$
 
+Subtrahera 3 från båda led:
+
+$$ n + 3 - 3 = 9 - 3 $$
+
 $$ n = 6 $$
 
 **Svar:** $n = 6$`,
@@ -96546,7 +96608,7 @@ $$ n = 6 $$
                 `$2^{6x-1}$`,
             ],
             correct: 2,
-            solution: `**Insikten:** gör om både täljare och nämnare till EN potens med samma bas, precis som i genomgångens sista exempel.
+            solution: `**Insikten:** gör om både täljare och nämnare till EN potens med samma bas.
 
 Nämnaren är en summa av två lika termer, alltså en multiplikation:
 
@@ -96558,7 +96620,10 @@ $$ 4^{3x} = (2^2)^{3x} = 2^{6x} $$
 
 Nu kan divisionens potenslag användas:
 
-$$ \\frac{2^{6x}}{2^{1+x}} = 2^{6x - (1+x)} = 2^{6x - 1 - x} = 2^{5x-1} $$
+$$ \\begin{aligned}
+\\frac{2^{6x}}{2^{1+x}} &= 2^{6x - (1+x)} \\\\[0.7em]
+&= 2^{6x - 1 - x} = 2^{5x-1}
+\\end{aligned} $$
 
 **Svar:** $2^{5x-1}$
 
@@ -96574,7 +96639,7 @@ $$ \\frac{2^{6x}}{2^{1+x}} = 2^{6x - (1+x)} = 2^{6x - 1 - x} = 2^{5x-1} $$
                 { del: 'b', value: -32, unit: '' },
                 { del: 'c', value: 1000000, unit: '' },
             ],
-            solution: `Exponenten anger hur många gånger basen ska multipliceras med sig själv.
+            solution: `Exponenten anger hur många lika faktorer som ska multipliceras.
 
 **a)** Basen är 3 och exponenten 4:
 
@@ -96592,7 +96657,7 @@ $$ (-2)^5 = (-2) \\cdot (-2) \\cdot (-2) \\cdot (-2) \\cdot (-2) = 4 \\cdot 4 \\
 
 $$ 10^6 = 10 \\cdot 10 \\cdot 10 \\cdot 10 \\cdot 10 \\cdot 10 = 1\\ 000\\ 000 $$
 
-**Svar:** 1 000 000`,
+**Svar:** 1 000 000`,
         },
         {
             level: 1,
@@ -96722,6 +96787,10 @@ Båda led är nu en enda potens med basen 3, så exponenterna måste vara lika:
 
 $$ x + 2 = 7 $$
 
+Subtrahera 2 från båda led:
+
+$$ x + 2 - 2 = 7 - 2 $$
+
 $$ x = 5 $$
 
 Kontroll: $3^5 \\cdot 9 = 243 \\cdot 9 = 2\\ 187$ och $3^7 = 2\\ 187$. Det stämmer.
@@ -96782,7 +96851,7 @@ $$ 1\\ 024 \\cdot 0{,}1 = 102{,}4\\ \\mathrm{mm} $$
 
 Rimlighet: drygt tusen lager av ett papper som är en tiondels millimeter tjockt ger ungefär $100\\ \\mathrm{mm}$, alltså cirka en decimeter. Det är därför det i praktiken är omöjligt att vika ett vanligt papper så många gånger.
 
-**Svar:** Cirka $102\\ \\mathrm{mm}$, alltså ungefär 1 dm`,
+**Svar:** $102{,}4\\ \\mathrm{mm}$, alltså ungefär 1 dm`,
         },
         {
             level: 2,
@@ -96850,6 +96919,10 @@ Samma bas i båda led, så exponenterna måste vara lika:
 
 $$ x + 2 = 11 $$
 
+Subtrahera 2 från båda led:
+
+$$ x + 2 - 2 = 11 - 2 $$
+
 $$ x = 9 $$
 
 Kontroll: $4 \\cdot 2^9 = 4 \\cdot 512 = 2\\ 048$ och $2^{11} = 2\\ 048$. Det stämmer.
@@ -96878,7 +96951,7 @@ $$ 25 \\cdot 5^n - 1 \\cdot 5^n = 24 \\cdot 5^n $$
 
 Eftersom $n$ är ett positivt heltal är $5^n$ ett heltal (en produkt av femmor). Uttrycket är alltså 24 gånger ett heltal, och därmed delbart med 24.
 
-Kontroll med $n = 1$: $5^3 - 5^1 = 125 - 5 = 120 = 24 \\cdot 5$. Med $n = 2$: $5^4 - 5^2 = 625 - 25 = 600 = 24 \\cdot 25$.
+Kontroll med $n = 1$: $5^3 - 5^1 = 125 - 5 = 120$ och $24 \\cdot 5^1 = 120$. Med $n = 2$: $5^4 - 5^2 = 625 - 25 = 600$ och $24 \\cdot 5^2 = 600$. Det stämmer.
 
 **Svar:** $5^{n+2} - 5^n = 24 \\cdot 5^n$, som är delbart med 24 för alla positiva heltal $n$.`,
         },
@@ -96886,9 +96959,10 @@ Kontroll med $n = 1$: $5^3 - 5^1 = 125 - 5 = 120 = 24 \\cdot 5$. Med $n = 2$: $5
             level: 3,
             hjalpmedel: 'utan',
             question: `Talet $2^{12} \\cdot 5^{9}$ ska skrivas ut i vanlig form, med siffror.<br>a) Hur många siffror har talet, och vilken är dess siffersumma?<br>b) Visa att talet $2^{n+3} \\cdot 5^{n}$ har siffersumman 8 för alla positiva heltal $n$.`,
-            answer: { value: 10, unit: 'siffror' },
+            answer: { value: 10, unit: 'siffror', etikett: 'antal siffror' },
             delsvar: [
-                { del: 'a', value: 10, unit: 'siffror' },
+                { del: 'a', value: 10, unit: '', etikett: 'antal siffror' },
+                { del: 'a', value: 8, unit: '', etikett: 'siffersumma' },
                 { del: 'b' },
             ],
             solution: `Att räkna ut talet direkt går, men det är onödigt tungt. Nyckeln är att $2 \\cdot 5 = 10$: varje par av en tvåa och en femma blir en faktor 10, och en faktor 10 lägger bara till en nolla.
@@ -96970,7 +97044,7 @@ Kontroll: $4^3 \\cdot 8^2 = 64 \\cdot 64 = 4\\ 096$ och $2^{12} = 4\\ 096$. Det 
 | Antal korn | 1 | 2 | 4 | 8 | 16 |
 | Som potens | $2^0$ | $2^1$ | $2^2$ | $2^3$ | $2^4$ |
 
-Exponenten är hela tiden ett mindre än rutans nummer, eftersom den första rutan ännu inte har fördubblats någon gång.
+Exponenten är hela tiden ett mindre än rutans nummer, eftersom den första rutan ännu inte har fördubblats någon gång. (Att $2^0 = 1$ förklaras i avsnittet Negativa exponenter och exponenten noll.)
 
 **Svar:** $2^{n-1}$ korn på ruta nummer $n$
 
@@ -96986,7 +97060,10 @@ $2^{19}$ är mindre än en miljon, men $2^{20}$ är större. Antalet $2^{20}$ li
 
 **c)** Enligt a) ligger det $2^{n+k-1}$ korn på ruta $n + k$ och $2^{n-1}$ korn på ruta $n$. Hur många gånger fler det är får vi genom att dividera, med potenslagen för division:
 
-$$ \\frac{2^{n+k-1}}{2^{n-1}} = 2^{(n+k-1)-(n-1)} = 2^{n+k-1-n+1} = 2^k $$
+$$ \\begin{aligned}
+\\frac{2^{n+k-1}}{2^{n-1}} &= 2^{(n+k-1)-(n-1)} \\\\[0.7em]
+&= 2^{n+k-1-n+1} = 2^k
+\\end{aligned} $$
 
 Kvoten beror bara på $k$, alltså på hur många rutor längre fram man går, och inte på var man börjar. Till exempel ligger det $2^{10} = 1\\ 024$ gånger fler korn på ruta 40 än på ruta 30.
 
@@ -97183,7 +97260,7 @@ Alternativet $(4x)^{-3}$ är fel, eftersom det betyder $\\dfrac{1}{(4x)^3} = \\d
         },
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Skriv i decimalform.<br>a)&nbsp;$10^{-2}$&emsp;&emsp;b)&nbsp;$5 \\cdot 10^{-3}$`,
             answer: { value: 0.01, unit: '', tol: 0.00001 },
             delsvar: [
@@ -97507,7 +97584,7 @@ Kontroll med ett exempel, $a = 2$ och $b = 3$: täljaren är $\\dfrac{1}{2} + \\
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Hur många heltal $n$ finns det sådana att
 
 $$ 0{,}01 < 2^n < 10 $$
@@ -97518,19 +97595,34 @@ Motivera att du har hittat alla.`,
 
 **Övre gränsen.** Vi söker det största $n$ med $2^n < 10$:
 
-$$ 2^3 = 8 < 10 \\qquad 2^4 = 16 > 10 $$
+$$ 2^3 = 8 < 10 $$
+
+$$ 2^4 = 16 > 10 $$
 
 Alltså fungerar $n = 3$, men inte $n = 4$ eller något större heltal.
 
 **Undre gränsen.** Vi söker det minsta $n$ med $2^n > 0{,}01 = \\dfrac{1}{100}$. Med negativ exponent är $2^{-m} = \\dfrac{1}{2^m}$, och $\\dfrac{1}{2^m} > \\dfrac{1}{100}$ precis när $2^m < 100$:
 
-$$ 2^6 = 64 < 100 \\qquad 2^7 = 128 > 100 $$
+$$ 2^6 = 64 < 100 $$
 
-Alltså är $2^{-6} = \\dfrac{1}{64} \\approx 0{,}016 > 0{,}01$, men $2^{-7} = \\dfrac{1}{128} \\approx 0{,}0078 < 0{,}01$. Det minsta heltalet som fungerar är $n = -6$.
+$$ 2^7 = 128 > 100 $$
+
+Alltså gäller
+
+$$ 2^{-6} = \\dfrac{1}{64} > \\dfrac{1}{100} $$
+
+men
+
+$$ 2^{-7} = \\dfrac{1}{128} < \\dfrac{1}{100} $$
+
+Det minsta heltalet som fungerar är $n = -6$.
 
 **Antal.** Heltalen är
 
-$$ n = -6,\\ -5,\\ -4,\\ -3,\\ -2,\\ -1,\\ 0,\\ 1,\\ 2,\\ 3 $$
+$$ \\begin{aligned}
+&{-6},\\ -5,\\ -4,\\ -3,\\ -2,\\ -1, \\\\
+&0,\\ 1,\\ 2,\\ 3
+\\end{aligned} $$
 
 Det är $3 - (-6) + 1 = 10$ stycken. Glöm inte $n = 0$, där $2^0 = 1$ ligger mellan 0,01 och 10.
 
@@ -97593,7 +97685,7 @@ En kvadratmeter är $100\\ \\mathrm{cm} \\cdot 100\\ \\mathrm{cm} = 10\\,000\\ \
 
 $$ \\frac{10\\,000}{16} = 625 $$
 
-Rimlighet: ett A4-ark är ungefär 21 cm brett och 30 cm högt, och $21 \\cdot 30 = 630$, vilket ligger nära 625.
+Rimlighet: ett A4-ark är ungefär 21 cm brett och 30 cm högt, och $21 \\cdot 30 = 630$, vilket ligger nära 625.
 
 **Svar:** $625\\ \\mathrm{cm^2}$
 
@@ -97668,7 +97760,7 @@ $$ 81^{1/2} = \\sqrt{81} = 9 $$
             hjalpmedel: 'utan',
             question: `Beräkna $125^{1/3}$ utan räknare.`,
             answer: { value: 5, unit: '' },
-            solution: `Exponenten $\\dfrac{1}{3}$ betyder tredjeroten (kubikroten). Vi söker det tal som multiplicerat med sig själv tre gånger blir 125:
+            solution: `Exponenten $\\dfrac{1}{3}$ betyder tredjeroten (kubikroten). Vi söker det tal som upphöjt till 3 blir 125:
 
 $$ 5 \\cdot 5 \\cdot 5 = 125 \\quad \\Rightarrow \\quad 125^{1/3} = \\sqrt[3]{125} = 5 $$
 
@@ -97728,29 +97820,27 @@ $$ \\frac{x^{5/2}}{x^2} = x^{5/2 - 2} = x^{5/2 - 4/2} = x^{1/2} = \\sqrt{x} $$
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Vilket av talen är störst: $2^{30}$, $4^{16}$ eller $8^{11}$?`,
+            question: `Vilket av talen är störst: $2^{3/2}$, $4^{2/3}$ eller $8^{3/5}$?`,
             choices: [
-                `$2^{30}$`,
-                `$4^{16}$`,
-                `$8^{11}$`,
+                `$2^{3/2}$`,
+                `$4^{2/3}$`,
+                `$8^{3/5}$`,
                 `De är lika stora`,
             ],
             correct: 2,
-            solution: `**Insikten:** potenser med olika baser kan inte jämföras direkt. Skriv om alla med samma bas. Här fungerar basen 2, eftersom $4 = 2^2$ och $8 = 2^3$:
+            solution: `Potenser med olika baser är svåra att jämföra direkt. Här går alla att skriva med basen 2, eftersom $4 = 2^2$ och $8 = 2^3$. Vid potens av potens multipliceras exponenterna:
 
-$$ 4^{16} = \\left(2^2\\right)^{16} = 2^{2 \\cdot 16} = 2^{32} $$
+$$ 4^{2/3} = \\left(2^2\\right)^{2/3} = 2^{2 \\cdot \\frac{2}{3}} = 2^{4/3} $$
 
-$$ 8^{11} = \\left(2^3\\right)^{11} = 2^{3 \\cdot 11} = 2^{33} $$
+$$ 8^{3/5} = \\left(2^3\\right)^{3/5} = 2^{3 \\cdot \\frac{3}{5}} = 2^{9/5} $$
 
-Nu har alla tre talen basen 2, och då avgör exponenten:
+Nu har alla tre talen basen 2, och då är talet med störst exponent störst. Exponenterna är
 
-$$ 2^{30} < 2^{32} < 2^{33} $$
+$$ \\frac{3}{2} = 1{,}5 \\qquad \\frac{4}{3} \\approx 1{,}33 \\qquad \\frac{9}{5} = 1{,}8 $$
 
-Störst är alltså $2^{33} = 8^{11}$.
+Störst är alltså $2^{9/5}$, det vill säga $8^{3/5}$.
 
-**Svar:** $8^{11}$
-
-**Generell slutsats:** samma-bas-tricket från potensekvationerna fungerar även för jämförelser, och "potens av potens" betyder att exponenterna multipliceras.`,
+**Svar:** $8^{3/5}$`,
         },
         // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
         {
@@ -97771,7 +97861,7 @@ $$ 64^{1/2} = \\sqrt{64} = 8 \\qquad \\text{eftersom } 8 \\cdot 8 = 64 $$
 
 **Svar:** 8
 
-**b)** Exponenten $\\dfrac{1}{3}$ betyder tredjeroten. Vi söker det tal som multiplicerat med sig självt tre gånger blir 64:
+**b)** Exponenten $\\dfrac{1}{3}$ betyder tredjeroten. Vi söker det tal som upphöjt till 3 blir 64:
 
 $$ 64^{1/3} = \\sqrt[3]{64} = 4 \\qquad \\text{eftersom } 4 \\cdot 4 \\cdot 4 = 64 $$
 
@@ -97811,13 +97901,13 @@ Roten dras alltså ur både täljaren och nämnaren. De andra alternativen komme
 
 Hur lång är kanten? Ange svaret i meter.`,
             answer: { value: 0.7, unit: 'm', tol: 0.01 },
-            solution: `Exponenten $\\dfrac{1}{3}$ betyder tredjeroten. Kantlängden är alltså det tal som multiplicerat med sig självt tre gånger ger volymen:
+            solution: `Exponenten $\\dfrac{1}{3}$ betyder tredjeroten. Kantlängden är alltså det tal som upphöjt till 3 ger volymen:
 
 $$ s = V^{1/3} = 0{,}343^{1/3} = \\sqrt[3]{0{,}343} = 0{,}7 $$
 
 Kontroll: $0{,}7 \\cdot 0{,}7 \\cdot 0{,}7 = 0{,}343$. Det stämmer.
 
-**Svar:** Kanten är 0,7 m lång.`,
+**Svar:** Kanten är 0,7 m lång.`,
         },
         {
             level: 1,
@@ -97837,7 +97927,7 @@ $$ \\sqrt[3]{x} = x^{1/3} $$
 
 **Svar:** $x^{1/3}$
 
-**c)** Först skrivs roten som en potens, och sedan används $\\dfrac{1}{a^n} = a^{-n}$ från förra avsnittet:
+**c)** Först skrivs roten som en potens, och sedan används regeln $\\dfrac{1}{a^n} = a^{-n}$ för negativa exponenter:
 
 $$ \\frac{1}{\\sqrt{x}} = \\frac{1}{x^{1/2}} = x^{-1/2} $$
 
@@ -97930,10 +98020,10 @@ Kontroll: $27^{2/3} = \\left(\\sqrt[3]{27}\\right)^2 = 3^2 = 9$. Det stämmer.
         },
         {
             level: 2,
-            hjalpmedel: 'utan',
+            hjalpmedel: 'räknare',
             question: `Hur mycket energi ett däggdjur gör av med i vila beror på dess massa. En modell är
 $$ P = 3{,}4 \\cdot m^{3/4} $$
-där $P$ är effekten i watt (W) och $m$ är massan i kilogram.<br>a) Beräkna utan räknare effekten för en hund som väger 16 kg.<br>b) Beräkna effekten för en människa som väger 70 kg.<br>c) En katt gör av med 10 W i vila. Hur mycket väger katten enligt modellen?`,
+där $P$ är effekten i watt (W) och $m$ är massan i kilogram.<br>a) Beräkna effekten för en hund som väger 16 kg.<br>b) Beräkna effekten för en människa som väger 70 kg.<br>c) En katt gör av med 10 W i vila. Hur mycket väger katten enligt modellen?`,
             answer: { value: 27, unit: 'W', tol: 0.02 },
             delsvar: [
                 { del: 'a', value: 27, unit: 'W', etikett: 'hunden' },
@@ -98043,7 +98133,7 @@ Rimlighet med räknare: $5^{1/5} \\approx 1{,}380$, $2^{1/2} \\approx 1{,}414$ o
         },
         {
             level: 3,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Bestäm talet $n$ så att
 $$ \\frac{\\sqrt{8} \\cdot 4^{1/3}}{\\sqrt[6]{2}} = 2^n $$`,
             answer: { value: 2, unit: '' },
@@ -98063,7 +98153,9 @@ $$ \\frac{3}{2} + \\frac{2}{3} - \\frac{1}{6} = \\frac{9}{6} + \\frac{4}{6} - \\
 
 Vänster led är alltså $2^2 = 4$. Två potenser med samma bas är lika precis när exponenterna är lika, så $n = 2$.
 
-Kontroll med räknare: $\\sqrt{8} \\cdot 4^{1/3} / \\sqrt[6]{2} \\approx 2{,}828 \\cdot 1{,}587 / 1{,}122 \\approx 4{,}00$.
+Kontroll med räknare:
+
+$$ \\frac{\\sqrt{8} \\cdot 4^{1/3}}{\\sqrt[6]{2}} \\approx \\frac{2{,}828 \\cdot 1{,}587}{1{,}122} \\approx 4{,}00 $$
 
 **Svar:** $n = 2$`,
         },
@@ -98071,6 +98163,9 @@ Kontroll med räknare: $\\sqrt{8} \\cdot 4^{1/3} / \\sqrt[6]{2} \\approx 2{,}828
             level: 3,
             hjalpmedel: 'utan',
             question: `För vilka positiva tal $x$ är $x^{1/2} > x^{1/3}$? Bestäm alla sådana $x$ och motivera algebraiskt.`,
+            delsvar: [
+                { olikhet: 'x > 1' },
+            ],
             solution: `**Idé:** båda leden är positiva när $x > 0$. För positiva tal $p$ och $q$ gäller $p > q$ precis när $p^6 > q^6$, eftersom upphöjning till ett positivt heltal behåller storleksordningen mellan positiva tal. Vi upphöjer därför båda leden till 6, som gör båda exponenterna till heltal.
 
 $$ \\left(x^{1/2}\\right)^6 = x^{\\frac{1}{2} \\cdot 6} = x^3 \\qquad \\left(x^{1/3}\\right)^6 = x^{\\frac{1}{3} \\cdot 6} = x^2 $$
@@ -98079,13 +98174,11 @@ Olikheten är alltså uppfylld precis när
 
 $$ x^3 > x^2 $$
 
-$x^2$ subtraheras från båda led, och $x^2$ bryts ut:
+Eftersom $x > 0$ är $x^2$ positivt. Vi kan därför dividera båda led med $x^2$, och olikhetstecknet behåller sin riktning:
 
-$$ x^3 - x^2 > 0 $$
+$$ \\frac{x^3}{x^2} > \\frac{x^2}{x^2} $$
 
-$$ x^2(x - 1) > 0 $$
-
-Eftersom $x > 0$ är $x^2 > 0$. Produkten är då positiv precis när den andra faktorn är positiv, det vill säga när $x - 1 > 0$, alltså $x > 1$.
+$$ x > 1 $$
 
 För $x = 1$ är båda leden 1, och för $0 < x < 1$ gäller den omvända olikheten. Kontroll med räknare: $x = 4$ ger $4^{1/2} = 2$ och $4^{1/3} \\approx 1{,}59$, medan $x = 0{,}064$ ger $0{,}064^{1/2} \\approx 0{,}25$ och $0{,}064^{1/3} = 0{,}4$. Båda stämmer med slutsatsen.
 
@@ -98128,7 +98221,7 @@ Svaret beror inte på hur stor den första kuben är. Kontroll: kantlängden vä
         },
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Lös ekvationen
 $$ 4^{x} = \\frac{1}{\\sqrt[3]{2}} $$
 Svara exakt och i decimalform med två decimaler.`,
@@ -98153,7 +98246,11 @@ Båda led delas med 2:
 
 $$ x = -\\frac{1}{6} \\approx -0{,}17 $$
 
-Kontroll: $4^{-1/6} = \\dfrac{1}{4^{1/6}} = \\dfrac{1}{\\left(2^2\\right)^{1/6}} = \\dfrac{1}{2^{1/3}} = \\dfrac{1}{\\sqrt[3]{2}}$. Det stämmer. Att $x$ är negativt är också rimligt, eftersom höger led är mindre än 1 och $4^x < 1$ bara när $x < 0$.
+Kontroll:
+
+$$ 4^{-1/6} = \\frac{1}{4^{1/6}} = \\frac{1}{\\left(2^2\\right)^{1/6}} = \\frac{1}{2^{1/3}} = \\frac{1}{\\sqrt[3]{2}} $$
+
+ Det stämmer. Att $x$ är negativt är också rimligt, eftersom höger led är mindre än 1 och $4^x < 1$ bara när $x < 0$.
 
 **Svar:** $x = -\\dfrac{1}{6} \\approx -0{,}17$`,
         },
@@ -98201,10 +98298,10 @@ som är samma formel med $n + 1$ i stället för $n$. Och för $n = 1$ ger forme
         },
         {
             level: 3,
-            hjalpmedel: 'utan',
+            hjalpmedel: 'räknare',
             question: `Enligt Keplers tredje lag gäller för planeterna i vårt solsystem sambandet
 $$ T = a^{3/2} $$
-där $T$ är omloppstiden i år och $a$ är medelavståndet till solen i astronomiska enheter (AE). Jorden har $a = 1$ och $T = 1$.<br>a) Mars har medelavståndet 1,52 AE. Beräkna omloppstiden.<br>b) En asteroid har omloppstiden 8 år. Bestäm utan räknare dess medelavstånd till solen.<br>c) Planet B har dubbelt så lång omloppstid som planet A. Hur många gånger större medelavstånd har planet B?`,
+där $T$ är omloppstiden i år och $a$ är medelavståndet till solen i astronomiska enheter (AE). Jorden har $a = 1$ och $T = 1$.<br>a) Mars har medelavståndet 1,52 AE. Beräkna omloppstiden.<br>b) En asteroid har omloppstiden 8 år. Bestäm dess medelavstånd till solen.<br>c) Planet B har dubbelt så lång omloppstid som planet A. Hur många gånger större medelavstånd har planet B?`,
             answer: { value: 1.87, unit: 'år', tol: 0.01 },
             delsvar: [
                 { del: 'a', value: 1.87, unit: 'år', etikett: 'Mars' },
@@ -98229,7 +98326,7 @@ $$ a = 8^{2/3} = \\left(\\sqrt[3]{8}\\right)^2 = 2^2 = 4 $$
 
 Rimlighet: asteroiden ligger längre ut än Mars och har mycket längre omloppstid. Det stämmer.
 
-**Svar:** 4 AE
+**Svar:** 4 AE
 
 **c)** Lös ut avståndet ur sambandet på samma sätt som i b): $a = T^{2/3}$. Om planet A har omloppstiden $T$, har planet B omloppstiden $2T$. Förhållandet mellan avstånden blir
 
@@ -98237,12 +98334,16 @@ $$ \\frac{a_B}{a_A} = \\frac{(2T)^{2/3}}{T^{2/3}} = \\frac{2^{2/3} \\cdot T^{2/3
 
 Resultatet beror inte på $T$, så det gäller för alla par av planeter där den ena har dubbelt så lång omloppstid. Rimlighet: avståndet ökar mindre än omloppstiden, eftersom exponenten $\\dfrac{2}{3}$ är mindre än 1.
 
-**Svar:** Cirka 1,59 gånger större`,
+**Svar:** Cirka 1,59 gånger större`,
         },
         {
             level: 3,
             hjalpmedel: 'utan',
             question: `För vilka positiva heltal $n$ är $64^{1/n}$ ett heltal? Bestäm alla sådana $n$ och visa att det inte finns några fler.`,
+            answer: { value: 1, unit: '', tol: 0 },
+            delsvar: [
+                { values: [1, 2, 3, 6], unit: '', etikett: '$n =$' },
+            ],
             solution: `**Primtalsfaktorisera:** $64 = 2^6$. Då är
 
 $$ 64^{1/n} = \\left(2^6\\right)^{1/n} = 2^{6/n} $$
@@ -98265,6 +98366,133 @@ $$ \\left(2^j\\right)^n = 2^{jn} = 2^6 $$
 så $j \\cdot n = 6$, det vill säga $n$ måste dela 6. De positiva delarna till 6 är 1, 2, 3 och 6, och fler finns inte. För till exempel $n = 4$ blir $64^{1/4} = 2^{3/2} \\approx 2{,}83$, som inte är ett heltal.
 
 **Svar:** $n = 1$, $2$, $3$ och $6$`,
+        },
+        // ── Rötter ur produkt och kvot, lyfta ut och lyfta in ────────────
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Beräkna utan räknare<br>a)&nbsp;$\\sqrt{9 \\cdot 16}$&emsp;&emsp;b)&nbsp;$\\sqrt{\\dfrac{36}{49}}$&emsp;&emsp;c)&nbsp;$\\sqrt{3} \\cdot \\sqrt{12}$`,
+            answer: { value: 12, unit: '' },
+            delsvar: [
+                { del: 'a', value: 12, unit: '' },
+                { del: 'b', value: 6 / 7, unit: '', tol: 0.001 },
+                { del: 'c', value: 6, unit: '' },
+            ],
+            solution: `**a)** Roten ur en produkt är roten ur varje faktor för sig:
+
+$$ \\sqrt{9 \\cdot 16} = \\sqrt{9} \\cdot \\sqrt{16} = 3 \\cdot 4 = 12 $$
+
+**Svar:** 12
+
+**b)** Roten ur en kvot är roten ur täljaren delat med roten ur nämnaren:
+
+$$ \\sqrt{\\frac{36}{49}} = \\frac{\\sqrt{36}}{\\sqrt{49}} = \\frac{6}{7} $$
+
+**Svar:** $\\dfrac{6}{7}$
+
+**c)** Varken $\\sqrt{3}$ eller $\\sqrt{12}$ är ett heltal, men $3 \\cdot 12 = 36$ är ett kvadrattal. Vi samlar därför allt under ett rottecken:
+
+$$ \\sqrt{3} \\cdot \\sqrt{12} = \\sqrt{3 \\cdot 12} = \\sqrt{36} = 6 $$
+
+**Svar:** 6`,
+        },
+        {
+            level: 1,
+            hjalpmedel: 'utan',
+            question: `Vilket uttryck är lika med $\\sqrt{20}$?`,
+            choices: [
+                `$2\\sqrt{5}$`,
+                `$4\\sqrt{5}$`,
+                `$5\\sqrt{2}$`,
+                `$10$`,
+            ],
+            correct: 0,
+            solution: `Kvadrattalet 4 går jämnt upp i 20, eftersom $20 = 4 \\cdot 5$. Roten dras ur fyran, och femman står kvar under rottecknet:
+
+$$ \\sqrt{20} = \\sqrt{4 \\cdot 5} = \\sqrt{4} \\cdot \\sqrt{5} = 2\\sqrt{5} $$
+
+De andra alternativen kommer av vanliga misstag. I $4\\sqrt{5}$ har fyran lyfts ut utan att roten dragits ur den, i $5\\sqrt{2}$ har fel tal hamnat framför rottecknet, och 10 är hälften av 20.
+
+**Svar:** $2\\sqrt{5}$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Bestäm heltalen $a$ och $b$.<br>a)&nbsp;$\\sqrt{98} = a\\sqrt{2}$&emsp;&emsp;b)&nbsp;$\\sqrt{75} = b\\sqrt{3}$`,
+            answer: { value: 7, unit: '' },
+            delsvar: [
+                { del: 'a', value: 7, unit: '', etikett: '$a =$' },
+                { del: 'b', value: 5, unit: '', etikett: '$b =$' },
+            ],
+            solution: `Talet som ska stå kvar under rottecknet är givet. Vi delar därför upp i ett kvadrattal gånger det talet.
+
+**a)** $98 = 49 \\cdot 2$, och 49 är ett kvadrattal:
+
+$$ \\sqrt{98} = \\sqrt{49 \\cdot 2} = \\sqrt{49} \\cdot \\sqrt{2} = 7\\sqrt{2} $$
+
+**Svar:** $a = 7$
+
+**b)** $75 = 25 \\cdot 3$, och 25 är ett kvadrattal:
+
+$$ \\sqrt{75} = \\sqrt{25 \\cdot 3} = \\sqrt{25} \\cdot \\sqrt{3} = 5\\sqrt{3} $$
+
+**Svar:** $b = 5$`,
+        },
+        {
+            level: 2,
+            hjalpmedel: 'utan',
+            question: `Vilket av talen är störst: $3\\sqrt{5}$, $\\sqrt{46}$ eller $2\\sqrt{11}$?`,
+            choices: [
+                `$3\\sqrt{5}$`,
+                `$\\sqrt{46}$`,
+                `$2\\sqrt{11}$`,
+                `De är lika stora`,
+            ],
+            correct: 1,
+            solution: `Talen är lätta att jämföra när alla är skrivna som roten ur ett enda tal. Vi lyfter därför in faktorn framför rottecknet genom att kvadrera den:
+
+$$ 3\\sqrt{5} = \\sqrt{9} \\cdot \\sqrt{5} = \\sqrt{9 \\cdot 5} = \\sqrt{45} $$
+
+$$ 2\\sqrt{11} = \\sqrt{4} \\cdot \\sqrt{11} = \\sqrt{4 \\cdot 11} = \\sqrt{44} $$
+
+Ju större tal under rottecknet, desto större rot:
+
+$$ \\sqrt{44} < \\sqrt{45} < \\sqrt{46} $$
+
+**Svar:** $\\sqrt{46}$`,
+        },
+        {
+            level: 3,
+            hjalpmedel: 'utan',
+            question: `Två kvadratiska kakelplattor ligger bredvid varandra. Den stora har arean $50\\ \\mathrm{cm^2}$ och den lilla har arean $8\\ \\mathrm{cm^2}$.
+
+<svg viewBox="0 0 289.6 236" width="348" height="283" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En stor kvadratisk platta med arean 50 kvadratcentimeter och en liten kvadratisk platta med arean 8 kvadratcentimeter står bredvid varandra på samma linje. Ett mått under figuren visar den sammanlagda bredden."><rect x="26" y="20.3" width="169.7" height="169.7" fill="#c8dcec" stroke="#0f1620" stroke-width="1.8"/><rect x="33" y="27.3" width="155.7" height="155.7" fill="#d7e6f2"/><rect x="195.7" y="122.1" width="67.9" height="67.9" fill="#e9c9a4" stroke="#0f1620" stroke-width="1.8"/><rect x="200.7" y="127.1" width="57.9" height="57.9" fill="#f3dfc6"/><text x="110.9" y="110.1" font-size="15" text-anchor="middle" fill="#0f1620">50 cm²</text><text x="229.6" y="161.1" font-size="15" text-anchor="middle" fill="#0f1620">8 cm²</text><line x1="26" y1="196" x2="26" y2="218" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="263.6" y1="196" x2="263.6" y2="218" stroke="#0f1620" stroke-width="1" stroke-dasharray="4 3"/><line x1="34" y1="212" x2="255.6" y2="212" stroke="#0f1620" stroke-width="1.6"/><polygon points="26,212 35,207.5 35,216.5" fill="#0f1620"/><polygon points="263.6,212 254.6,207.5 254.6,216.5" fill="#0f1620"/><text x="144.8" y="231" font-size="15" text-anchor="middle" fill="#0f1620">bredden</text></svg>
+
+a) Visa att plattorna tillsammans är exakt $7\\sqrt{2}\\ \\mathrm{cm}$ breda.<br>b) En tredje kvadratisk platta är lika bred som de två plattorna tillsammans. Bestäm dess area.`,
+            answer: { value: 98, unit: 'cm²' },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 98, unit: 'cm²' },
+            ],
+            solution: `**a)** Sidan i en kvadrat är kvadratroten ur arean. Plattornas sidor är alltså $\\sqrt{50}\\ \\mathrm{cm}$ och $\\sqrt{8}\\ \\mathrm{cm}$. Vi lyfter ut så stora faktorer som möjligt ur rottecknen:
+
+$$ \\sqrt{50} = \\sqrt{25 \\cdot 2} = \\sqrt{25} \\cdot \\sqrt{2} = 5\\sqrt{2} $$
+
+$$ \\sqrt{8} = \\sqrt{4 \\cdot 2} = \\sqrt{4} \\cdot \\sqrt{2} = 2\\sqrt{2} $$
+
+Fem stycken $\\sqrt{2}$ och två stycken $\\sqrt{2}$ är tillsammans sju stycken $\\sqrt{2}$:
+
+$$ \\sqrt{50} + \\sqrt{8} = 5\\sqrt{2} + 2\\sqrt{2} = 7\\sqrt{2} $$
+
+Plattorna är alltså tillsammans $7\\sqrt{2}\\ \\mathrm{cm}$ breda, vilket skulle visas.
+
+**b)** Den tredje plattan har sidan $7\\sqrt{2}\\ \\mathrm{cm}$. Arean är sidan i kvadrat:
+
+$$ \\left(7\\sqrt{2}\\right)^2 = 7^2 \\cdot \\left(\\sqrt{2}\\right)^2 = 49 \\cdot 2 = 98 $$
+
+Arean är större än de två plattornas areor tillsammans, som är $50 + 8 = 58\\ \\mathrm{cm^2}$. Det stämmer med att $\\sqrt{50} + \\sqrt{8}$ inte är samma sak som $\\sqrt{50 + 8}$.
+
+**Svar:** $98\\ \\mathrm{cm^2}$`,
         },
     ],
 
@@ -98300,7 +98528,7 @@ $63 \\cdot 10^3$ och $0{,}63 \\cdot 10^5$ har rätt värde men är inte grundpot
                 `$5{,}2 \\cdot 10^{4}$`,
             ],
             correct: 1,
-            solution: `Grundpotensformen inleds med 5,2. Antalet nollor före den första icke-nollan ger den negativa exponenten, här 4 nollor (0,000…):
+            solution: `Grundpotensformen inleds med 5,2. Talet är mindre än 1, så exponenten är negativ. Före femman står 4 nollor:
 
 $$ 0{,}00052 = 5{,}2 \\cdot 10^{-4} $$
 
@@ -98315,7 +98543,7 @@ $$ 0{,}00052 = 5{,}2 \\cdot 10^{-4} $$
 
 $$ 6{,}5\\ \\mathrm{km} = 6{,}5 \\cdot 10^3\\ \\mathrm{m} = 6\\ 500\\ \\mathrm{m} $$
 
-**Svar:** 6 500 m`,
+**Svar:** 6 500 m`,
         },
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
@@ -98352,7 +98580,7 @@ $$ 3{,}9 \\cdot 10^{-6}\\ \\mathrm{s} = 3{,}9\\ \\mathrm{µs} $$
             correct: 2,
             solution: `Grundpotensform: $45\\ 000\\ 000\\ \\mathrm{W} = 4{,}5 \\cdot 10^7\\ \\mathrm{W}$.
 
-Vi har inget prefix för $10^7$, så vi skriver om med en tiopotens som har prefix, till exempel $10^6$ (mega). När tiopotensen delas med 10 måste talet framför bli 10 gånger större:
+Vi har inget prefix för $10^7$, så vi skriver om med en tiopotens som har prefix, till exempel $10^6$ (mega). När tiopotensen delas med 10 måste talet framför bli 10 gånger större:
 
 $$ 4{,}5 \\cdot 10^7\\ \\mathrm{W} = 45 \\cdot 10^6\\ \\mathrm{W} = 45\\ \\mathrm{MW} $$
 
@@ -98362,7 +98590,7 @@ $$ 4{,}5 \\cdot 10^7\\ \\mathrm{W} = 45 \\cdot 10^6\\ \\mathrm{W} = 45\\ \\mathr
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `En lagringsserver rymmer 1,8 TB. En musikfil är i genomsnitt 9,0 MB. Hur många musikfiler får plats på servern?`,
+            question: `En lagringsserver rymmer 1,8 TB. En musikfil är i genomsnitt 9,0 MB. Hur många musikfiler får plats på servern?`,
             answer: { value: 200000, unit: 'st' },
             solution: `**Insikten:** täljare och nämnare måste ha samma enhet innan divisionen. Skriv om prefixen som tiopotenser.
 
@@ -98372,12 +98600,12 @@ $$ \\text{antal filer} = \\frac{1{,}8 \\cdot 10^{12}\\ \\mathrm{B}}{9{,}0 \\cdot
 
 **Svar:** 200 000 st
 
-**Generell slutsats:** dividera talen för sig och tiopotenserna för sig ($10^{12}/10^{6} = 10^{6}$), och kontrollera att enheterna verkligen tar ut varandra innan du litar på svaret.`,
+**Generell slutsats:** dividera talen för sig och tiopotenserna för sig ($10^{12 - 6} = 10^{6}$), och kontrollera att enheterna verkligen tar ut varandra innan du litar på svaret.`,
         },
         // ── Nivå 1 (Grund), nya ──────────────────────────────────────────
         {
             level: 1,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Skriv i decimalform<br>a)&nbsp;$3{,}04 \\cdot 10^{5}$&emsp;&emsp;b)&nbsp;$6{,}8 \\cdot 10^{-3}$&emsp;&emsp;c)&nbsp;$1{,}2 \\cdot 10^{-6}$`,
             answer: { value: 304000, unit: '' },
             delsvar: [
@@ -98414,7 +98642,7 @@ Före ettan står sex nollor, en före decimaltecknet och fem efter.
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Ett influensavirus har en diameter på 120 nm. Skriv diametern i meter i grundpotensform.`,
+            question: `Ett influensavirus har en diameter på 120 nm. Skriv diametern i meter i grundpotensform.`,
             answer: { value: 1.2e-7, unit: 'm' },
             solution: `Prefixet n (nano) betyder $10^{-9}$. Byt ut prefixet mot sin tiopotens:
 
@@ -98451,7 +98679,7 @@ Rimlighet: en tiondels mikrometer, $10^{-7}$ m, är långt mindre än vad ögat 
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Skriv om till den enhet som anges.<br>a)&nbsp;0,45 MW i kW&emsp;&emsp;b)&nbsp;2 300 µm i mm`,
+            question: `Skriv om till den enhet som anges.<br>a)&nbsp;0,45 MW i kW&emsp;&emsp;b)&nbsp;2 300 µm i mm`,
             answer: { value: 450, unit: 'kW' },
             delsvar: [
                 { del: 'a', value: 450, unit: 'kW' },
@@ -98512,7 +98740,7 @@ Var försiktig med exponenten: $4 - (-3) = 4 + 3 = 7$.
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `En processor utför en enkel beräkning på 0,25 ns. Hur många sådana beräkningar hinner den göra på 1,0 ms?`,
+            question: `En processor utför en enkel beräkning på 0,25 ns. Hur många sådana beräkningar hinner den göra på 1,0 ms?`,
             answer: { value: 4000000, unit: 'st' },
             solution: `Antalet beräkningar är den totala tiden delat med tiden för en beräkning. Skriv båda tiderna i sekunder med tiopotenser:
 
@@ -98522,9 +98750,9 @@ $$ \\text{antal} = \\frac{1{,}0 \\cdot 10^{-3}\\ \\mathrm{s}}{0{,}25 \\cdot 10^{
 
 Var försiktig med exponenterna: $-3 - (-9) = -3 + 9 = 6$.
 
-Rimlighet: 1 ms är $10^{6}$ gånger så lång tid som 1 ns, och varje beräkning tar en fjärdedels nanosekund, alltså fyra beräkningar per nanosekund. Det ger $4 \\cdot 10^{6}$.
+Rimlighet: 1 ms är $10^{6}$ gånger så lång tid som 1 ns, och varje beräkning tar en fjärdedels nanosekund, alltså fyra beräkningar per nanosekund. Det ger $4 \\cdot 10^{6}$.
 
-**Svar:** $4{,}0 \\cdot 10^{6}$ beräkningar (4 miljoner)`,
+**Svar:** $4{,}0 \\cdot 10^{6}$ beräkningar (4 miljoner)`,
         },
         {
             level: 2,
@@ -98560,10 +98788,10 @@ En vanlig miss är att räkna $125 \\cdot 125 = 15\\,625\\ \\mathrm{mm^2}$ och s
             correct: 3,
             solution: `Effekterna kan bara jämföras när de står i samma enhet. Skriv alla i watt i grundpotensform:
 
-- $0{,}08\\ \\mathrm{GW} = 0{,}08 \\cdot 10^{9}\\ \\mathrm{W} = 8{,}0 \\cdot 10^{7}\\ \\mathrm{W}$
-- $75\\ \\mathrm{MW} = 75 \\cdot 10^{6}\\ \\mathrm{W} = 7{,}5 \\cdot 10^{7}\\ \\mathrm{W}$
+- $0{,}08\\ \\mathrm{GW} = 0{,}08 \\cdot 10^{9}\\ \\mathrm{W}$ $= 8{,}0 \\cdot 10^{7}\\ \\mathrm{W}$
+- $75\\ \\mathrm{MW} = 75 \\cdot 10^{6}\\ \\mathrm{W}$ $= 7{,}5 \\cdot 10^{7}\\ \\mathrm{W}$
 - $7{,}9 \\cdot 10^{7}\\ \\mathrm{W}$
-- $82\\,000\\ \\mathrm{kW} = 82\\,000 \\cdot 10^{3}\\ \\mathrm{W} = 8{,}2 \\cdot 10^{7}\\ \\mathrm{W}$
+- $82\\,000\\ \\mathrm{kW} = 82\\,000 \\cdot 10^{3}\\ \\mathrm{W}$ $= 8{,}2 \\cdot 10^{7}\\ \\mathrm{W}$
 
 Alla har exponenten 7, så det räcker att jämföra talen framför tiopotensen: 8,2 är störst.
 
@@ -98586,7 +98814,7 @@ $$ \\text{mängd} = 4\\,434{,}75 \\cdot 10^{9}\\ \\mathrm{l} = 4{,}43475 \\cdot 
 
 De givna talen har två värdesiffror, så svaret avrundas till två värdesiffror: $4{,}4 \\cdot 10^{12}$ liter. Med prefix blir det 4,4 Tl (teraliter).
 
-Rimlighet: överslag med $8 \\cdot 10^{9}$ personer, 1,5 liter och 400 dygn ger $8 \\cdot 1{,}5 \\cdot 400 \\cdot 10^{9} = 4\\,800 \\cdot 10^{9} \\approx 5 \\cdot 10^{12}$, alltså samma storleksordning.
+Rimlighet: överslag med $8 \\cdot 10^{9}$ personer, 1,5 liter och 400 dygn ger $8 \\cdot 1{,}5 \\cdot 400 \\cdot 10^{9} = 4\\,800 \\cdot 10^{9}$ $\\approx 5 \\cdot 10^{12}$, alltså samma storleksordning.
 
 **Svar:** $4{,}4 \\cdot 10^{12}$ liter`,
         },
@@ -98646,7 +98874,7 @@ $$ \\frac{1}{x} = \\frac{1}{10^{n}} = 1 \\cdot 10^{-n} $$
         {
             level: 2,
             hjalpmedel: 'räknare',
-            question: `Östersjön innehåller cirka 21 700 km³ vatten. En vattendroppe har volymen 0,050 ml. Ungefär hur många droppar vatten finns det i Östersjön? Svara i grundpotensform.`,
+            question: `Östersjön innehåller cirka 21 700 km³ vatten. En vattendroppe har volymen 0,050 ml. Ungefär hur många droppar vatten finns det i Östersjön? Svara i grundpotensform.`,
             answer: { value: 4.3e20, unit: 'st', tol: 0.03 },
             solution: `Antalet droppar är hela volymen delat med en droppes volym. Båda volymerna måste stå i samma enhet. Vi går via kubikmeter och liter.
 
@@ -98656,9 +98884,11 @@ $$ 1\\ \\mathrm{km^3} = (10^{3}\\ \\mathrm{m})^{3} = 10^{9}\\ \\mathrm{m^3} $$
 
 $$ 21\\,700\\ \\mathrm{km^3} = 2{,}17 \\cdot 10^{4} \\cdot 10^{9}\\ \\mathrm{m^3} = 2{,}17 \\cdot 10^{13}\\ \\mathrm{m^3} $$
 
-**Kubikmeter till milliliter.** En kubikmeter är 1 000 liter, och en liter är 1 000 milliliter:
+**Kubikmeter till milliliter.** En kubikmeter är 1 000 liter, och en liter är 1 000 milliliter:
 
-$$ 2{,}17 \\cdot 10^{13}\\ \\mathrm{m^3} = 2{,}17 \\cdot 10^{13} \\cdot 10^{3}\\ \\mathrm{l} = 2{,}17 \\cdot 10^{16}\\ \\mathrm{l} = 2{,}17 \\cdot 10^{16} \\cdot 10^{3}\\ \\mathrm{ml} = 2{,}17 \\cdot 10^{19}\\ \\mathrm{ml} $$
+$$ 2{,}17 \\cdot 10^{13}\\ \\mathrm{m^3} = 2{,}17 \\cdot 10^{13} \\cdot 10^{3}\\ \\mathrm{l} = 2{,}17 \\cdot 10^{16}\\ \\mathrm{l} $$
+
+$$ 2{,}17 \\cdot 10^{16}\\ \\mathrm{l} = 2{,}17 \\cdot 10^{16} \\cdot 10^{3}\\ \\mathrm{ml} = 2{,}17 \\cdot 10^{19}\\ \\mathrm{ml} $$
 
 **Antalet droppar:**
 
@@ -98673,7 +98903,7 @@ Rimlighet: den som (felaktigt) räknar $1\\ \\mathrm{km^3} = 10^{3}\\ \\mathrm{m
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Vilka av följande längder är lika med 0,3 mm? Utan räknare. Ange alla som stämmer och motivera varför de andra inte gör det.<br>(1)&nbsp;$3 \\cdot 10^{-4}$ m&emsp;&emsp;(2)&nbsp;30 µm&emsp;&emsp;(3)&nbsp;0,03 cm&emsp;&emsp;(4)&nbsp;$3 \\cdot 10^{5}$ nm&emsp;&emsp;(5)&nbsp;$3 \\cdot 10^{-6}$ km`,
+            question: `Vilka av följande längder är lika med 0,3 mm? Ange alla som stämmer och motivera varför de andra inte gör det.<br>(1)&nbsp;$3 \\cdot 10^{-4}$ m&emsp;&emsp;(2)&nbsp;30 µm&emsp;&emsp;(3)&nbsp;0,03 cm<br>(4)&nbsp;$3 \\cdot 10^{5}$ nm&emsp;&emsp;(5)&nbsp;$3 \\cdot 10^{-6}$ km`,
             solution: `Skriv först 0,3 mm i meter i grundpotensform, så att varje längd kan jämföras med samma tal:
 
 $$ 0{,}3\\ \\mathrm{mm} = 0{,}3 \\cdot 10^{-3}\\ \\mathrm{m} = 3 \\cdot 10^{-1} \\cdot 10^{-3}\\ \\mathrm{m} = 3 \\cdot 10^{-4}\\ \\mathrm{m} $$
@@ -98681,10 +98911,10 @@ $$ 0{,}3\\ \\mathrm{mm} = 0{,}3 \\cdot 10^{-3}\\ \\mathrm{m} = 3 \\cdot 10^{-1} 
 Gör om varje alternativ till meter:
 
 - (1) $3 \\cdot 10^{-4}\\ \\mathrm{m}$. Samma tal. **Stämmer.**
-- (2) $30\\ \\mathrm{µm} = 30 \\cdot 10^{-6}\\ \\mathrm{m} = 3 \\cdot 10^{-5}\\ \\mathrm{m}$. Det är en tiondel av 0,3 mm. **Stämmer inte** (rätt hade varit 300 µm).
-- (3) $0{,}03\\ \\mathrm{cm} = 0{,}03 \\cdot 10^{-2}\\ \\mathrm{m} = 3 \\cdot 10^{-2} \\cdot 10^{-2}\\ \\mathrm{m} = 3 \\cdot 10^{-4}\\ \\mathrm{m}$. **Stämmer.**
-- (4) $3 \\cdot 10^{5}\\ \\mathrm{nm} = 3 \\cdot 10^{5} \\cdot 10^{-9}\\ \\mathrm{m} = 3 \\cdot 10^{-4}\\ \\mathrm{m}$. **Stämmer.**
-- (5) $3 \\cdot 10^{-6}\\ \\mathrm{km} = 3 \\cdot 10^{-6} \\cdot 10^{3}\\ \\mathrm{m} = 3 \\cdot 10^{-3}\\ \\mathrm{m}$. Det är 3 mm, tio gånger för mycket. **Stämmer inte** (rätt hade varit $3 \\cdot 10^{-7}$ km).
+- (2) $30\\ \\mathrm{µm} = 30 \\cdot 10^{-6}\\ \\mathrm{m}$ $= 3 \\cdot 10^{-5}\\ \\mathrm{m}$. Det är en tiondel av 0,3 mm. **Stämmer inte** (rätt hade varit 300 µm).
+- (3) $0{,}03\\ \\mathrm{cm} = 0{,}03 \\cdot 10^{-2}\\ \\mathrm{m}$ $= 3 \\cdot 10^{-2} \\cdot 10^{-2}\\ \\mathrm{m}$ $= 3 \\cdot 10^{-4}\\ \\mathrm{m}$. **Stämmer.**
+- (4) $3 \\cdot 10^{5}\\ \\mathrm{nm} = 3 \\cdot 10^{5} \\cdot 10^{-9}\\ \\mathrm{m}$ $= 3 \\cdot 10^{-4}\\ \\mathrm{m}$. **Stämmer.**
+- (5) $3 \\cdot 10^{-6}\\ \\mathrm{km} = 3 \\cdot 10^{-6} \\cdot 10^{3}\\ \\mathrm{m}$ $= 3 \\cdot 10^{-3}\\ \\mathrm{m}$. Det är 3 mm, tio gånger för mycket. **Stämmer inte** (rätt hade varit $3 \\cdot 10^{-7}$ km).
 
 Alla fem alternativ har talet 3 framför tiopotensen, så det är bara exponenten som avgör. Det är just där felen sitter i (2) och (5).
 
@@ -98721,10 +98951,10 @@ Det är viktigt att $n$ och $m$ är heltal och att $a$ och $b$ ligger mellan 1 o
             hjalpmedel: 'räknare',
             question: `Ett pappersark är 0,10 mm tjockt. Varje gång arket viks på mitten fördubblas antalet lager, och därmed tjockleken. Tänk dig att det gick att vika arket hur många gånger som helst.
 
-<svg viewBox="0 36 420 108" width="613" height="158" style="display:block;margin:16px auto;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra pappersbuntar på en bänk: ett lager före vikning, två lager efter en vikning, fyra lager efter två vikningar och åtta lager efter tre vikningar."><line x1="8" y1="112" x2="412" y2="112" stroke="#0f1620" stroke-width="1.6"/><g fill="#efe4cc" stroke="#0f1620" stroke-width="0.9"><rect x="24" y="106" width="72" height="6"/><rect x="124" y="106" width="72" height="6"/><rect x="124" y="100" width="72" height="6"/><rect x="224" y="106" width="72" height="6"/><rect x="224" y="100" width="72" height="6"/><rect x="224" y="94" width="72" height="6"/><rect x="224" y="88" width="72" height="6"/><rect x="324" y="106" width="72" height="6"/><rect x="324" y="100" width="72" height="6"/><rect x="324" y="94" width="72" height="6"/><rect x="324" y="88" width="72" height="6"/><rect x="324" y="82" width="72" height="6"/><rect x="324" y="76" width="72" height="6"/><rect x="324" y="70" width="72" height="6"/><rect x="324" y="64" width="72" height="6"/></g><g fill="#0f1620" font-size="13" text-anchor="middle"><text x="60" y="97">1 lager</text><text x="160" y="91">2 lager</text><text x="260" y="79">4 lager</text><text x="360" y="55">8 lager</text></g><g fill="#5a6270" font-size="13" text-anchor="middle"><text x="60" y="132">0 vikningar</text><text x="160" y="132">1 vikning</text><text x="260" y="132">2 vikningar</text><text x="360" y="132">3 vikningar</text></g></svg>
+<svg viewBox="0 22 258 118" width="361" height="165" style="display:block;margin:16px auto;max-width:100%;height:auto" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra pappersbuntar på en bänk: ett lager före vikning, två lager efter en vikning, fyra lager efter två vikningar och åtta lager efter tre vikningar."><line x1="4" y1="101" x2="254" y2="101" stroke="#0f1620" stroke-width="1.6"/><g fill="#efe4cc" stroke="#0f1620" stroke-width="0.9"><rect x="14" y="94" width="44" height="7"/><rect x="76" y="94" width="44" height="7"/><rect x="76" y="87" width="44" height="7"/><rect x="138" y="94" width="44" height="7"/><rect x="138" y="87" width="44" height="7"/><rect x="138" y="80" width="44" height="7"/><rect x="138" y="73" width="44" height="7"/><rect x="200" y="94" width="44" height="7"/><rect x="200" y="87" width="44" height="7"/><rect x="200" y="80" width="44" height="7"/><rect x="200" y="73" width="44" height="7"/><rect x="200" y="66" width="44" height="7"/><rect x="200" y="59" width="44" height="7"/><rect x="200" y="52" width="44" height="7"/><rect x="200" y="45" width="44" height="7"/></g><g fill="#0f1620" font-size="13.5" text-anchor="middle"><text x="36" y="87">1 lager</text><text x="98" y="80">2 lager</text><text x="160" y="66">4 lager</text><text x="222" y="38">8 lager</text></g><g fill="#5a6270" font-size="13.5" text-anchor="middle"><text x="36" y="117">0</text><text x="98" y="117">1</text><text x="160" y="117">2</text><text x="222" y="117">3</text><text x="129" y="135">Antal vikningar</text></g></svg>
 
 Hur många gånger måste arket vikas för att bunten ska bli tjockare än avståndet från jorden till solen, $1{,}5 \\cdot 10^{11}$ m?`,
-            answer: { value: 51, unit: 'st' },
+            answer: { value: 51, unit: 'st', tol: 0.01 },
             solution: `Inför beteckningar: efter $k$ vikningar finns $2^{k}$ lager. Ett lagers tjocklek är
 
 $$ 0{,}10\\ \\mathrm{mm} = 0{,}10 \\cdot 10^{-3}\\ \\mathrm{m} = 1{,}0 \\cdot 10^{-4}\\ \\mathrm{m} $$
@@ -98739,17 +98969,21 @@ $$ 2^{50} \\approx 1{,}13 \\cdot 10^{15} \\qquad 2^{51} \\approx 2{,}25 \\cdot 1
 
 Efter 50 vikningar är $2^{50} < 1{,}5 \\cdot 10^{15}$, så bunten räcker inte. Efter 51 vikningar är $2^{51} > 1{,}5 \\cdot 10^{15}$. Det minsta antalet är därför 51.
 
-Kontroll i meter: efter 51 vikningar är bunten $1{,}0 \\cdot 10^{-4} \\cdot 2{,}25 \\cdot 10^{15} \\approx 2{,}3 \\cdot 10^{11}$ m, och efter 50 vikningar $1{,}1 \\cdot 10^{11}$ m, alltså kortare än $1{,}5 \\cdot 10^{11}$ m.
+Kontroll i meter: efter 51 vikningar är bunten $1{,}0 \\cdot 10^{-4} \\cdot 2{,}25 \\cdot 10^{15}$ $\\approx 2{,}3 \\cdot 10^{11}\\ \\mathrm{m}$, och efter 50 vikningar $1{,}1 \\cdot 10^{11}\\ \\mathrm{m}$, alltså kortare än $1{,}5 \\cdot 10^{11}\\ \\mathrm{m}$.
 
 Rimlighet: varje fördubbling lägger till lika mycket som hela bunten hittills, så ett litet antal vikningar räcker för enorma längder. Därför blir svaret ett tvåsiffrigt tal och inte miljarder.
 
-**Svar:** 51 gånger`,
+**Svar:** 51 gånger`,
         },
         {
             level: 3,
             hjalpmedel: 'utan',
             question: `Hur många siffror har talet $5^{20} \\cdot 2^{23}$ när det skrivs ut i decimalform, och vilken är dess första siffra? Lös uppgiften utan räknare.`,
             answer: { value: 21, unit: 'st' },
+            delsvar: [
+                { value: 21, unit: 'st', etikett: 'antal siffror' },
+                { value: 8, unit: '', etikett: 'första siffran' },
+            ],
             solution: `Talet är för stort för att räknas ut för hand, men det går att skriva i grundpotensform. Då avslöjar exponenten antalet siffror.
 
 **Para ihop femmor och tvåor.** Eftersom $5 \\cdot 2 = 10$ blir varje par av en femma och en tvåa en tia. Dela upp $2^{23}$ så att det finns lika många tvåor som femmor:
@@ -98758,11 +98992,11 @@ $$ 2^{23} = 2^{20} \\cdot 2^{3} $$
 
 $$ 5^{20} \\cdot 2^{23} = 5^{20} \\cdot 2^{20} \\cdot 2^{3} = (5 \\cdot 2)^{20} \\cdot 2^{3} = 10^{20} \\cdot 8 = 8 \\cdot 10^{20} $$
 
-**Läs av antalet siffror.** Talet $8 \\cdot 10^{20}$ är skrivet i grundpotensform, eftersom $1 \\leq 8 < 10$. För ett tal större än 1 anger exponenten antalet siffror efter den första siffran. Efter åttan står alltså 20 siffror (alla nollor), och tillsammans med åttan blir det $1 + 20 = 21$ siffror.
+**Läs av antalet siffror.** Talet $8 \\cdot 10^{20}$ är skrivet i grundpotensform, eftersom $1 \\leq 8 < 10$. För ett tal större än 1 anger exponenten antalet siffror efter den första siffran. Efter åttan står alltså 20 siffror (alla nollor), och tillsammans med åttan blir det $1 + 20 = 21$ siffror.
 
-Det är viktigt att talet verkligen står i grundpotensform innan siffrorna räknas. Hade uppgiften i stället varit $5^{23} \\cdot 2^{20}$ hade vi fått $5^{3} \\cdot 10^{20} = 125 \\cdot 10^{20} = 1{,}25 \\cdot 10^{22}$, alltså 23 siffror och inte 21.
+Det är viktigt att talet verkligen står i grundpotensform innan siffrorna räknas. Hade uppgiften i stället varit $5^{23} \\cdot 2^{20}$ hade vi fått $5^{3} \\cdot 10^{20} = 125 \\cdot 10^{20} = 1{,}25 \\cdot 10^{22}$, alltså 23 siffror och inte 21.
 
-**Svar:** Talet har 21 siffror, och den första siffran är 8.`,
+**Svar:** Talet har 21 siffror, och den första siffran är 8.`,
         },
         {
             level: 3,
@@ -98792,7 +99026,9 @@ Eftersom $200 < 243 < 250$ gäller
 
 $$ 200^{4} < 3^{20} < 250^{4} $$
 
-$$ 200^{4} = 2^{4} \\cdot 100^{4} = 16 \\cdot 10^{8} = 1{,}6 \\cdot 10^{9} \\qquad 250^{4} = 2{,}5^{4} \\cdot 100^{4} = 39{,}0625 \\cdot 10^{8} \\approx 3{,}9 \\cdot 10^{9} $$
+$$ 200^{4} = 2^{4} \\cdot 100^{4} = 16 \\cdot 10^{8} = 1{,}6 \\cdot 10^{9} $$
+
+$$ 250^{4} = 2{,}5^{4} \\cdot 100^{4} = 39{,}0625 \\cdot 10^{8} \\approx 3{,}9 \\cdot 10^{9} $$
 
 Alltså ligger $3^{20}$ mellan $1{,}6 \\cdot 10^{9}$ och $3{,}9 \\cdot 10^{9}$.
 
@@ -98819,7 +99055,7 @@ Kontroll med räknare: $2^{30} \\approx 1{,}07 \\cdot 10^{9}$ och $3^{20} \\appr
 
 $$ 7 + 3 \\cdot 4 = 7 + 12 = 19 $$
 
-Räknar man vänster till höger utan prioritering får man det felaktiga $10 \\cdot 4 = 40$.
+Räknar man från vänster till höger utan att tänka på prioriteringen får man det felaktiga $10 \\cdot 4 = 40$.
 
 **Svar:** 19`,
         },
@@ -98861,7 +99097,7 @@ Summa hör till addition, differens till subtraktion och kvot till division.
 
 $$ 4 \\cdot 6 - (9 - 2 \\cdot 3)^2 = 4 \\cdot 6 - (9 - 6)^2 = 4 \\cdot 6 - 3^2 $$
 
-Sedan potensen, multiplikationen och till sist differensen:
+Sedan potensen, multiplikationen och till sist subtraktionen:
 
 $$ 4 \\cdot 6 - 9 = 24 - 9 = 15 $$
 
@@ -98872,7 +99108,7 @@ $$ 4 \\cdot 6 - 9 = 24 - 9 = 15 $$
             hjalpmedel: 'utan',
             question: `Beräkna $\\dfrac{24}{10 - 2 \\cdot 3}$.`,
             answer: { value: 6, unit: '' },
-            solution: `I divisioner finns "osynliga" parenteser kring täljare och nämnare. Hela nämnaren beräknas först, med prioriteringsreglerna inuti:
+            solution: `Bråkstrecket fungerar som "osynliga" parenteser kring täljaren och nämnaren. Hela nämnaren beräknas först, med prioriteringsreglerna inuti:
 
 $$ \\frac{24}{10 - 2 \\cdot 3} = \\frac{24}{10 - 6} = \\frac{24}{4} = 6 $$
 
@@ -98894,13 +99130,17 @@ $$ \\frac{24}{10 - 2 \\cdot 3} = \\frac{24}{10 - 6} = \\frac{24}{4} = 6 $$
 
 Utan parentes: $12 - 4 \\cdot 2 + 6 = 12 - 8 + 6 = 10$.
 
-$$ (12 - 4) \\cdot 2 + 6 = 8 \\cdot 2 + 6 = 16 + 6 = 22 \\quad \\text{(stämmer!)} $$
+$$ (12 - 4) \\cdot 2 + 6 = 8 \\cdot 2 + 6 = 16 + 6 = 22 $$
+
+Det stämmer. De andra placeringarna ger inte 22:
 
 $$ 12 - 4 \\cdot (2 + 6) = 12 - 4 \\cdot 8 = 12 - 32 = -20 $$
 
-$$ 12 - (4 \\cdot 2) + 6 = 12 - 8 + 6 = 10 \\quad \\text{(parentesen ändrar inget, multiplikationen prioriteras ändå)} $$
+$$ 12 - (4 \\cdot 2) + 6 = 12 - 8 + 6 = 10 $$
 
-$$ (12 - 4 \\cdot 2) + 6 = 4 + 6 = 10 \\quad \\text{(samma sak, ordningen var redan denna)} $$
+$$ (12 - 4 \\cdot 2) + 6 = 4 + 6 = 10 $$
+
+De två sista parenteserna ändrar ingenting, eftersom beräkningen ändå hade gjorts i den ordningen.
 
 **Svar:** $(12 - 4) \\cdot 2 + 6$
 
@@ -99022,7 +99262,7 @@ Multiplikation och division har samma prioritet, så de ska utföras i den ordni
         {
             level: 2,
             hjalpmedel: 'utan',
-            question: `Tre vänner går på bio. Biljetterna kostar 110 kr styck. De köper också en stor popcorn för 75 kr att dela på och var sin läsk för 25 kr. De delar lika på hela kostnaden. Skriv ETT uttryck för vad var och en ska betala, och beräkna uttryckets värde. Ange svaret i kr.`,
+            question: `Tre vänner går på bio. Biljetterna kostar 110 kr styck. De köper också en stor popcorn för 75 kr att dela på och var sin läsk för 25 kr. De delar lika på hela kostnaden. Skriv ETT uttryck för vad var och en ska betala, och beräkna uttryckets värde. Ange svaret i kr.`,
             answer: { value: 160, unit: 'kr' },
             solution: `Den totala kostnaden är tre biljetter, en popcorn och tre läsk:
 
@@ -99032,9 +99272,9 @@ Hela summan ska delas med 3. Därför måste summan stå inom parentes, eller i 
 
 $$ \\frac{3 \\cdot 110 + 75 + 3 \\cdot 25}{3} = \\frac{330 + 75 + 75}{3} = \\frac{480}{3} = 160 $$
 
-Rimlighet: en biljett kostar 110 kr och en läsk 25 kr, och sedan tillkommer en tredjedel av popcornen, 25 kr. Det blir $110 + 25 + 25 = 160$ kr, samma svar.
+Rimlighet: en biljett kostar 110 kr och en läsk 25 kr, och sedan tillkommer en tredjedel av popcornen, 25 kr. Det blir $110 + 25 + 25 = 160$ kr, samma svar.
 
-**Svar:** Uttrycket är $\\dfrac{3 \\cdot 110 + 75 + 3 \\cdot 25}{3}$, och var och en betalar 160 kr.`,
+**Svar:** Uttrycket är $\\dfrac{3 \\cdot 110 + 75 + 3 \\cdot 25}{3}$, och var och en betalar 160 kr.`,
         },
         {
             level: 2,
@@ -99055,7 +99295,9 @@ $$ -3^2 + (-3)^2 = -9 + 9 = 0 $$
 
 **b)** Parentesen först, sedan potensen, sedan multiplikationen och sist subtraktionen:
 
-$$ (5 - 8)^3 - 2 \\cdot (-4) = (-3)^3 - 2 \\cdot (-4) = -27 - (-8) = -27 + 8 = -19 $$
+$$ (5 - 8)^3 - 2 \\cdot (-4) = (-3)^3 - 2 \\cdot (-4) = -27 - (-8) $$
+
+$$ -27 - (-8) = -27 + 8 = -19 $$
 
 Ett negativt tal upphöjt till 3 blir negativt, eftersom det är tre negativa faktorer.
 
@@ -99106,7 +99348,7 @@ Bara bråket har värdet 2. Bråkstrecket grupperar hela täljaren och hela näm
 <g font-size="22" fill="#0f1620" text-anchor="middle">
 <text x="30" y="38">2</text><text x="122" y="38">5</text><text x="214" y="38">3</text><text x="306" y="38">4</text><text x="398" y="38">6</text>
 </g>
-<text x="8" y="87" font-size="15" fill="#0f1620">Tecken att placera:</text>
+<text x="8" y="90" font-size="23" fill="#0f1620">Tecken:</text>
 <g fill="#e8eef6" stroke="#2f6fb0" stroke-width="1.4">
 <rect x="176" y="66" width="32" height="32" rx="5"/><rect x="220" y="66" width="32" height="32" rx="5"/><rect x="264" y="66" width="32" height="32" rx="5"/><rect x="308" y="66" width="32" height="32" rx="5"/>
 </g>
@@ -99133,9 +99375,11 @@ Står de två gångertecknen i rutor bredvid varandra bildas en produkt av tre t
 | 2, $5 \\cdot 3 \\cdot 4$ och 6 | $2 + 60 - 6 = 56$ och $2 - 60 + 6 = -52$ |
 | 2, 5 och $3 \\cdot 4 \\cdot 6$ | $2 + 5 - 72 = -65$ och $2 - 5 + 72 = 69$ |
 
-**Två produkter av två tal.** Gångertecknen står då i ruta 1 och 3, i ruta 1 och 4 eller i ruta 2 och 4. Termerna blir
+**Två produkter av två tal.** Gångertecknen står då i ruta 1 och 3, i ruta 1 och 4 eller i ruta 2 och 4. Termerna blir i tur och ordning
 
-$$ 2 \\cdot 5 = 10,\\ 3 \\cdot 4 = 12 \\text{ och } 6 \\qquad 10,\\ 3 \\text{ och } 4 \\cdot 6 = 24 \\qquad 2,\\ 5 \\cdot 3 = 15 \\text{ och } 24 $$
+- $2 \\cdot 5 = 10$, $3 \\cdot 4 = 12$ och 6
+- $2 \\cdot 5 = 10$, 3 och $4 \\cdot 6 = 24$
+- 2, $5 \\cdot 3 = 15$ och $4 \\cdot 6 = 24$
 
 Summan av alla tre termerna är som mest $2 + 15 + 24 = 41$. Värdet kan därför aldrig bli större än 41, och aldrig mindre än $-41$, när gångertecknen inte står bredvid varandra.
 
@@ -99298,19 +99542,19 @@ Det som inte får göras är att byta en term mot en faktor, eftersom talet då 
 
 När ett positivt tal blir större växer både termen och produkten, så värdet växer hela tiden. Under 5 blir värdet därför mindre än 30 och över 5 större än 30. Bland de positiva talen ger bara 5 värdet 30, och talet 0 ger $0 + 0 \\cdot 0 = 0$.
 
-För ett negativt tal är produkten positiv, eftersom två negativa faktorer ger en positiv produkt. Talet själv gör däremot att något dras ifrån:
+För ett negativt tal är produkten positiv, eftersom två negativa faktorer ger en positiv produkt. Talet själv gör däremot att något dras ifrån. För $-5$ är produkten $(-5) \\cdot (-5) = 25$, och så vidare:
 
 | Tal | Värde |
 |---|---|
-| $-5$ | $-5 + (-5) \\cdot (-5) = -5 + 25 = 20$ |
-| $-6$ | $-6 + (-6) \\cdot (-6) = -6 + 36 = 30$ |
-| $-7$ | $-7 + (-7) \\cdot (-7) = -7 + 49 = 42$ |
+| $-5$ | $-5 + 25 = 20$ |
+| $-6$ | $-6 + 36 = 30$ |
+| $-7$ | $-7 + 49 = 42$ |
 
 När det negativa talet flyttas ett steg längre från 0 växer produkten med mer än 1 (från 25 till 36 är 11, från 36 till 49 är 13), medan det som dras ifrån bara växer med 1. Värdet växer alltså hela tiden ju längre från 0 talet ligger, och bara $-6$ ger 30.
 
 **Svar:** 5 och $-6$
 
-**b)** Parentesen beräknas först och blir dubbla talet. Uttrycket är alltså 2 gånger talet gånger talet. För att få 30 måste talet gånger sig självt bli $30 / 2 = 15$.
+**b)** Parentesen beräknas först och blir dubbla talet. Uttrycket är alltså 2 gånger talet gånger talet. För att få 30 måste talet gånger sig självt bli $30 / 2 = 15$.
 
 Men $3 \\cdot 3 = 9$ och $4 \\cdot 4 = 16$, så inget positivt heltal gånger sig självt blir 15. Ett negativt heltal ger samma produkter, till exempel $(-4) \\cdot (-4) = 16$, och talet 0 ger 0.
 
@@ -99385,7 +99629,7 @@ $$ 6{,}1\\mathrm{E}9 = 6{,}1 \\cdot 10^9 = 6\\ 100\\ 000\\ 000 $$
         // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Nadia ska beräkna $\\dfrac{480}{4 \\cdot 6}$ och skriver \`480/4*6\` på räknaren, som svarar 720. Det korrekta svaret är 20. Vad blev fel?`,
             choices: [
                 `Hon skulle ha använt decimalkomma i stället för punkt`,
@@ -99461,7 +99705,7 @@ $$ 4{,}2 \\cdot 10^{-5} = 0{,}000\\,042 $$
         {
             level: 1,
             hjalpmedel: 'räknare',
-            question: `a) Beräkna $(-4{,}5)^2$ med räknaren.<br>b) Vilket svar visar räknaren om du i stället slår \`-4,5^2\` utan parentes?`,
+            question: `a) Beräkna $(-4{,}5)^2$ med räknaren.<br>b) Vilket svar visar räknaren om du i stället slår \`-4.5^2\` utan parentes?`,
             answer: { value: 20.25, unit: '', tol: 0.005 },
             delsvar: [
                 { del: 'a', value: 20.25, unit: '', tol: 0.005, etikett: '$(-4{,}5)^2 =$' },
@@ -99508,7 +99752,7 @@ Bråket $\\dfrac{9}{24}$ är lika stort, men det går att förkorta vidare med 3
                 { del: 'a', value: 8, unit: '', tol: 0.005, etikett: 'rätt värde' },
                 { del: 'b', value: 13.69, unit: '', tol: 0.005, etikett: 'Kims värde' },
             ],
-            solution: `**a)** Både täljaren och nämnaren består av flera tal, så båda ska stå inom parentes: \`(12.6+3.4)/(2.5*0.8)\`.
+            solution: `**a)** Både täljaren och nämnaren innehåller en beräkning, så båda ska stå inom parentes: \`(12.6+3.4)/(2.5*0.8)\`.
 
 $$ \\frac{12{,}6 + 3{,}4}{2{,}5 \\cdot 0{,}8} = \\frac{16}{2} = 8 $$
 
@@ -99528,7 +99772,7 @@ Räknaren har alltså beräknat $12{,}6 + \\dfrac{3{,}4}{2{,}5} \\cdot 0{,}8$, e
         },
         {
             level: 2,
-            hjalpmedel: 'räknare',
+            hjalpmedel: 'utan',
             question: `Vilket inslag på räknaren ger värdet av $20^{3/4}$?`,
             choices: [
                 `\`20^3/4\``,
@@ -99564,7 +99808,7 @@ $$ s^3 = 500 $$
 
 $$ s = \\sqrt[3]{500} \\approx 7{,}937\\ \\mathrm{cm} $$
 
-**Svar:** Cirka 7,94 cm
+**Svar:** Cirka 7,94 cm
 
 **b)** Varje sida är en kvadrat med arean $s^2$, och kuben har sex sidor. Med det oavrundade värdet på $s$:
 
@@ -99574,9 +99818,9 @@ På räknaren: \`6*500^(2/3)\`.
 
 $$ A \\approx 6 \\cdot 62{,}996 \\approx 377{,}98\\ \\mathrm{cm^2} $$
 
-Rimlighet: en kub med kanten 8 cm har arean $6 \\cdot 64 = 384\\ \\mathrm{cm^2}$, lite mer än svaret, vilket stämmer eftersom kanten är något kortare än 8 cm.
+Rimlighet: en kub med kanten 8 cm har arean $6 \\cdot 64 = 384\\ \\mathrm{cm^2}$, lite mer än svaret, vilket stämmer eftersom kanten är något kortare än 8 cm.
 
-**Svar:** Cirka 378 cm²`,
+**Svar:** Cirka 378 cm²`,
         },
         {
             level: 2,
@@ -99593,7 +99837,7 @@ $$ \\frac{5{,}97 \\cdot 10^{24}}{7{,}35 \\cdot 10^{22}} = \\frac{5{,}97}{7{,}35}
 
 Rimlighet: $10^{24}$ är hundra gånger $10^{22}$, och $5{,}97$ är lite mindre än $7{,}35$. Svaret ska alltså vara lite mindre än 100.
 
-**Svar:** Jordens massa är cirka 81 gånger större.`,
+**Svar:** Jordens massa är cirka 81 gånger större.`,
         },
         {
             level: 2,
@@ -99623,7 +99867,7 @@ Räknaren i bråkläge visar samma sak, $\\dfrac{11}{10}$, som i decimalform är
             hjalpmedel: 'räknare',
             question: `Beräkna $\\dfrac{2{,}4 \\cdot 10^{5} \\cdot 3{,}0 \\cdot 10^{-2}}{1{,}6 \\cdot 10^{-3}}$ med räknaren. Skriv svaret i grundpotensform.`,
             answer: { value: 4500000, unit: '', tol: 0.001 },
-            solution: `Med E-notation slås talen in som \`2.4E5\`, \`3.0E-2\` och \`1.6E-3\`. Täljaren är en produkt av två tal och kan skrivas inom parentes för säkerhets skull:
+            solution: `Med E-notation slås talen in som \`2.4E5\`, \`3.0E-2\` och \`1.6E-3\`. Täljaren är en produkt av två tal och kan stå inom parentes, men det behövs inte eftersom räknaren ändå räknar från vänster till höger:
 
 \`(2.4E5*3.0E-2)/1.6E-3\`
 
@@ -99827,16 +100071,16 @@ Kontroll med räknaren: $\\sqrt[19]{1\\,000\\,000} \\approx 2{,}07$ och $\\sqrt[
 
 <svg viewBox="0 0 300 92" width="317" height="97" style="display:block;margin:16px auto;max-width:100%;height:auto" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Räknarens fönster med inslaget 7 upphöjt till 20 och resultatet 7,979226630E16"><rect x="2" y="2" width="296" height="88" rx="12" fill="#3b4552"/><rect x="14" y="12" width="272" height="68" rx="6" fill="#dfe6d2" stroke="#0f1620" stroke-width="1.2"/><text x="26" y="36" font-size="14" fill="#0f1620" font-family="Consolas, 'Courier New', monospace">7^20</text><text x="274" y="66" font-size="19" fill="#0f1620" text-anchor="end" font-family="Consolas, 'Courier New', monospace">7,979226630E16</text></svg>
 
-a) Hur många siffror har $7^{20}$ när talet skrivs ut helt?<br>b) Använd räknarens visning för $7^{20}$ och visa, utan att beräkna $7^{40}$ direkt, hur många siffror $7^{40}$ har.<br>c) Ett positivt heltal $x$ har 17 siffror. Hur många siffror kan $x^2$ ha? Motivera.`,
+a) Hur många siffror har $7^{20}$ när talet skrivs ut helt?<br>b) Använd räknarens visning för $7^{20}$ och visa, utan att beräkna $7^{40}$ direkt, hur många siffror $7^{40}$ har.<br>c) Ett positivt heltal $x$ har 17 siffror. Hur många siffror kan $x^2$ ha? Motivera.`,
             answer: { value: 17, unit: 'siffror', tol: 0.001 },
             delsvar: [
                 { del: 'a', value: 17, unit: 'siffror', tol: 0.001, etikett: '$7^{20}$ har' },
                 { del: 'b', value: 34, unit: 'siffror', tol: 0.001, etikett: '$7^{40}$ har' },
                 { del: 'c' },
             ],
-            solution: `**a)** Visningen betyder $7^{20} \\approx 7{,}979 \\cdot 10^{16}$. Talet $10^{16}$ är en etta följd av 16 nollor och har 17 siffror. Att multiplicera med 7,979 ger ett tal mellan $10^{16}$ och $10^{17}$, och alla sådana heltal har 17 siffror.
+            solution: `**a)** Visningen betyder $7^{20} \\approx 7{,}979 \\cdot 10^{16}$. Talet $10^{16}$ är en etta följd av 16 nollor och har 17 siffror. Att multiplicera med 7,979 ger ett tal mellan $10^{16}$ och $10^{17}$, och alla sådana heltal har 17 siffror.
 
-**Svar:** 17 siffror
+**Svar:** 17 siffror
 
 **b)** Enligt potenslagen är $7^{40} = \\left(7^{20}\\right)^2$:
 
@@ -99848,9 +100092,9 @@ $$ 63{,}66 \\cdot 10^{32} = 6{,}366 \\cdot 10^{33} $$
 
 Talet ligger mellan $10^{33}$ och $10^{34}$, och har därför $33 + 1 = 34$ siffror. Avrundningen av 7,979 påverkar inte detta, eftersom $6{,}366$ ligger långt från både 1 och 10.
 
-**Svar:** 34 siffror
+**Svar:** 34 siffror
 
-**c)** Ett heltal med 17 siffror ligger mellan $10^{16}$ (det minsta, en etta och 16 nollor) och $10^{17}$:
+**c)** Ett heltal med 17 siffror ligger mellan $10^{16}$ (det minsta, en etta och 16 nollor) och $10^{17}$:
 
 $$ 10^{16} \\leq x < 10^{17} $$
 
@@ -99858,9 +100102,9 @@ Kvadrera alla led (alla är positiva):
 
 $$ 10^{32} \\leq x^2 < 10^{34} $$
 
-Ett tal mellan $10^{32}$ och $10^{33}$ har 33 siffror, och ett tal mellan $10^{33}$ och $10^{34}$ har 34 siffror. Båda fallen förekommer: $x = 10^{16}$ ger $x^2 = 10^{32}$ med 33 siffror, och $x = 7^{20}$ ger 34 siffror enligt b).
+Ett tal mellan $10^{32}$ och $10^{33}$ har 33 siffror, och ett tal mellan $10^{33}$ och $10^{34}$ har 34 siffror. Båda fallen förekommer: $x = 10^{16}$ ger $x^2 = 10^{32}$ med 33 siffror, och $x = 7^{20}$ ger 34 siffror enligt b).
 
-**Svar:** $x^2$ har 33 eller 34 siffror.`,
+**Svar:** $x^2$ har 33 eller 34 siffror.`,
         },
         {
             level: 3,

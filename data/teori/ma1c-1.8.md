@@ -9,16 +9,29 @@ section: '1.8'
 
 # Rationella exponenter
 
-En exponent som innehåller ett bråk kallas **rationell exponent**. Hur ska
-vi tolka rationella exponenter, till exempel $25^{1/2}$?
+Ett tal som kan skrivas som ett bråk av två heltal kallas rationellt. En
+exponent som är ett bråk, till exempel $\dfrac{1}{2}$ eller $\dfrac{2}{3}$,
+kallas därför **rationell exponent**.
+
+En potens som $5^2$ betyder $5 \cdot 5$, men det går inte att multiplicera
+25 med sig självt "en halv gång". Hur ska vi då tolka $25^{1/2}$? Svaret ges
+av potenslagarna: bråket i exponenten betyder att vi drar en rot.
 
 ::: formel "Rationella exponenter"
 $$
 a^{1/n} = \sqrt[n]{a}
 $$
 
+$$
+a^{m/n} = \left(\sqrt[n]{a}\right)^m
+$$
+
+**Nämnaren** $n$ talar om vilken rot vi drar. **Täljaren** $m$ talar om vad
+vi sedan upphöjer till. Reglerna gäller när $a \geq 0$ och när $m$ och $n$ är
+positiva heltal.
+
 ::: härledning "Undersökning — Tolkning av rationella exponenter"
-Vi bildar till exempel talet 25 på två sätt.
+Vi upphöjer $25^{1/2}$ och $\sqrt{25}$ till 2, var för sig, och jämför.
 
 **Med potenslagarna:**
 
@@ -32,7 +45,9 @@ $$
 \left(\sqrt{25}\right)^2 = 5^2 = 25
 $$
 
-Båda sätt är korrekta. Vi ser alltså att $25^{1/2} = \sqrt{25}$.
+Båda blir 25 när de upphöjs till 2. Det finns bara ett positivt tal med den
+egenskapen, så om potenslagarna ska gälla även för bråk måste
+$25^{1/2} = \sqrt{25}$.
 
 På motsvarande sätt gäller
 
@@ -45,6 +60,15 @@ $$
 $$
 
 det vill säga $27^{1/3} = \sqrt[3]{27}$.
+
+**Andra täljare än 1.** Exponenten $\dfrac{2}{3}$ är samma sak som
+$\dfrac{1}{3} \cdot 2$, så potenslagen "potens av potens" ger
+
+$$
+27^{2/3} = \left(27^{1/3}\right)^2 = \left(\sqrt[3]{27}\right)^2
+$$
+
+Vi drar alltså först tredjeroten och upphöjer sedan till 2.
 :::
 :::
 
@@ -85,7 +109,7 @@ $$
 
 ::: exempel "Exempel 2 — Förenkla med potenslagarna (Mellan)"
 hjälpmedel: utan
-**Förenkla $\dfrac{x^{\frac{7}{2}}}{x^3}$.**
+**Förenkla $\dfrac{x^{7/2}}{x^3}$, där $x > 0$.**
 
 ::: handskrift
 typ: rotforenkla
@@ -96,8 +120,7 @@ Vi använder potenslagen för division och räknar med exponenterna som med
 vanliga bråk:
 
 $$
-\frac{x^{\frac{7}{2}}}{x^3} = x^{\frac{7}{2} - 3}
-= x^{\frac{7}{2} - \frac{6}{2}} = x^{\frac{1}{2}} = \sqrt{x}
+\frac{x^{7/2}}{x^3} = x^{7/2 - 3} = x^{7/2 - 6/2} = x^{1/2} = \sqrt{x}
 $$
 
 **Svar:** $\sqrt{x}$
@@ -113,7 +136,9 @@ roten ur täljaren delat med roten ur nämnaren.
 ::: formel "Roten ur en produkt och roten ur en kvot"
 $$
 \sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}
-\qquad\qquad
+$$
+
+$$
 \sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}
 $$
 
@@ -141,14 +166,20 @@ Regeln gäller **bara** för en produkt eller en kvot under rottecknet. Vid
 addition och subtraktion får vi inte dra roten ur termerna var för sig:
 
 $$
-\sqrt{9 + 16} = \sqrt{25} = 5 \qquad \text{men} \qquad \sqrt{9} + \sqrt{16} = 3 + 4 = 7
+\begin{aligned}
+\sqrt{9 + 16} &= \sqrt{25} = 5 \\
+\sqrt{9} + \sqrt{16} &= 3 + 4 = 7
+\end{aligned}
 $$
 
 $$
-\sqrt{25 - 16} = \sqrt{9} = 3 \qquad \text{men} \qquad \sqrt{25} - \sqrt{16} = 5 - 4 = 1
+\begin{aligned}
+\sqrt{25 - 16} &= \sqrt{9} = 3 \\
+\sqrt{25} - \sqrt{16} &= 5 - 4 = 1
+\end{aligned}
 $$
 
-Alltså är $\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}$. Räkna först ut summan
+Svaren blir olika, så $\sqrt{9 + 16} \neq \sqrt{9} + \sqrt{16}$. Räkna först ut summan
 eller differensen under rottecknet och dra roten ur först därefter.
 :::
 
@@ -177,7 +208,7 @@ $$
 
 **Svar:** $\dfrac{3}{5}$
 
-**c)** Varken 2 eller 8 har en jämn kvadratrot. Regeln gäller även
+**c)** Varken $\sqrt{2}$ eller $\sqrt{8}$ är ett heltal. Regeln gäller även
 baklänges, så vi samlar allt under ett rottecken:
 
 $$
@@ -191,8 +222,8 @@ $$
 ## Lyfta ut och lyfta in en faktor
 
 Regeln för roten ur en produkt gör att vi kan förenkla en rot. Vi delar
-upp talet under rottecknet i en kvadrat (4, 9, 16, 25 …) gånger ett annat
-tal, och drar sedan roten ur kvadraten för sig:
+upp talet under rottecknet i ett kvadrattal (4, 9, 16, 25, 36 …) gånger ett
+annat tal, och drar sedan roten ur kvadrattalet för sig:
 
 $$
 \sqrt{45} = \sqrt{9 \cdot 5} = \sqrt{9} \cdot \sqrt{5} = 3\sqrt{5}
@@ -216,14 +247,14 @@ höger när en faktor lyfts ut och från höger till vänster när den lyfts in.
 
 ::: exempel "Exempel 4 — Lyfta ut och lyfta in (Mellan)"
 hjälpmedel: utan
-**Förenkla genom att lyfta ut en faktor ur rottecknet.<br>a)&nbsp;$\sqrt{12}$&emsp;&emsp;b)&nbsp;$\sqrt{50}$<br>c)&nbsp;Skriv $2\sqrt{7}$ som roten ur ett enda tal.**
+**a) Förenkla $\sqrt{12}$ genom att lyfta ut en faktor ur rottecknet.<br>b) Förenkla $\sqrt{72}$ så långt som möjligt.<br>c) Skriv $2\sqrt{7}$ som roten ur ett enda tal.**
 
 ::: handskrift
 typ: rotlyft
 :::
 
 ::: textlosning
-**a)** Kvadraten 4 går jämnt upp i 12, eftersom $12 = 4 \cdot 3$:
+**a)** Kvadrattalet 4 går jämnt upp i 12, eftersom $12 = 4 \cdot 3$:
 
 $$
 \sqrt{12} = \sqrt{4 \cdot 3} = \sqrt{4} \cdot \sqrt{3} = 2\sqrt{3}
@@ -231,13 +262,17 @@ $$
 
 **Svar:** $2\sqrt{3}$
 
-**b)** Kvadraten 25 går jämnt upp i 50, eftersom $50 = 25 \cdot 2$:
+**b)** Flera kvadrattal går jämnt upp i 72. Vi väljer det största, 36,
+eftersom $72 = 36 \cdot 2$:
 
 $$
-\sqrt{50} = \sqrt{25 \cdot 2} = \sqrt{25} \cdot \sqrt{2} = 5\sqrt{2}
+\sqrt{72} = \sqrt{36 \cdot 2} = \sqrt{36} \cdot \sqrt{2} = 6\sqrt{2}
 $$
 
-**Svar:** $5\sqrt{2}$
+Börjar man i stället med 4 blir det $\sqrt{72} = 2\sqrt{18}$. Det är rätt, men
+inte färdigt: 9 går jämnt upp i 18, så $2\sqrt{18} = 2 \cdot 3\sqrt{2} = 6\sqrt{2}$.
+
+**Svar:** $6\sqrt{2}$
 
 **c)** Faktorn 2 är roten ur 4, så den lyfts in som 4:
 
@@ -252,7 +287,7 @@ $$
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Rationella exponenter"
-- En exponent som är ett bråk.
+- **Rationell exponent:** en exponent som är ett bråk.
 - $a^{1/n} = \sqrt[n]{a}$
 - $25^{1/2} = \sqrt{25} = 5$ och
   $27^{1/3} = \sqrt[3]{27} = 3$.
@@ -260,27 +295,31 @@ $$
 
 ::: sampunkt "Varför det stämmer"
 - $\left(25^{1/2}\right)^{2} = 25^{1} = 25$ enligt potenslagarna.
-- $\left(\sqrt{25}\right)^{2} = 25$ enligt rotdefinitionen.
+- $\left(\sqrt{25}\right)^{2} = 5^2 = 25$.
 - Alltså måste $25^{1/2}$ och $\sqrt{25}$ vara samma tal.
 :::
 
 ::: sampunkt "Allmän form"
-- $a^{m/n} = \sqrt[n]{a^m}
-  = \left(\sqrt[n]{a}\right)^{m}$.
-- **Nämnaren** är rotens ordning, **täljaren** är exponenten.
+- $a^{m/n} = \left(\sqrt[n]{a}\right)^{m}$
+- **Nämnaren** är roten vi drar, **täljaren** är det vi upphöjer till.
 - $27^{2/3} = \left(\sqrt[3]{27}\right)^{2} = 3^2 = 9$.
 :::
 
 ::: sampunkt "Rötter ur produkt och kvot"
 - $\sqrt{a \cdot b} = \sqrt{a} \cdot \sqrt{b}$ och $\sqrt{\dfrac{a}{b}} = \dfrac{\sqrt{a}}{\sqrt{b}}$.
 - $\sqrt{4 \cdot 49} = 2 \cdot 7 = 14$.
-- Lyfta ut: $\sqrt{45} = \sqrt{9} \cdot \sqrt{5} = 3\sqrt{5}$.
 - **Inte** vid $+$ och $-$: $\sqrt{9 + 16} = 5$, men $\sqrt{9} + \sqrt{16} = 7$.
 :::
 
-::: sampunkt "Räkna med dem"
-- Alla potenslagar gäller precis som vanligt, även med bråkexponenter.
-- $\dfrac{x^{\frac{7}{2}}}{x^{3}} = x^{\frac{7}{2} - 3}
-  = x^{\frac{1}{2}} = \sqrt{x}$.
+::: sampunkt "Lyfta ut och lyfta in"
+- Lyfta ut: dela upp i ett kvadrattal gånger ett annat tal.
+- $\sqrt{45} = \sqrt{9} \cdot \sqrt{5} = 3\sqrt{5}$.
+- Lyfta in: kvadrera faktorn. $2\sqrt{7} = \sqrt{4 \cdot 7} = \sqrt{28}$.
+:::
+
+::: sampunkt "Potenslagarna gäller"
+- Alla potenslagar gäller även när exponenterna är bråk.
+- Gemensam nämnare behövs när exponenterna adderas eller subtraheras.
+- $\dfrac{7}{2} - 3 = \dfrac{1}{2}$, så $\dfrac{x^{7/2}}{x^{3}} = x^{1/2} = \sqrt{x}$.
 :::
 :::

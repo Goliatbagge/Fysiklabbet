@@ -149,22 +149,22 @@
         function domainNoteStep3(n) {
             if (!isIntish(n)) {
                 return 'Just nu är <em>n</em> inte ett heltal, så kurvan finns bara för ' +
-                    '<em>x</em> ≥ 0 — roten ur ett negativt tal är inte definierad här.';
+                    (n < 0 ? '<em>x</em> &gt; 0' : '<em>x</em> ≥ 0') + '. Roten ur ett negativt tal är inte definierad här.';
             }
             var k = Math.round(n);
             if (k === 0) {
                 return 'Vid <em>n</em> = 0 är <em>x</em><sup>0</sup> = 1 för alla <em>x</em> utom ' +
-                    '<em>x</em> = 0 — den öppna punkten ovanför origo markerar hålet.';
+                    '<em>x</em> = 0. Den öppna punkten ovanför origo markerar hålet.';
             }
             if (k > 0) {
                 return 'Vid <em>n</em> = ' + fmtDisp(k) + ' är kurvan definierad för alla <em>x</em> ' +
-                    '— inga asymptoter.';
+                    'och har inga asymptoter.';
             }
             var evenK = Math.abs(k) % 2 === 0;
             return 'Exponenten <em>n</em> = ' + fmtDisp(k) + ' är ' + (evenK ? 'jämn' : 'udda') +
                 ', så kurvans grenar hamnar i ' +
                 (evenK ? 'kvadrant I och II (alltid <em>y</em> > 0)' : 'kvadrant I och III (symmetriska kring origo)') +
-                '. Kurvan är aldrig definierad vid <em>x</em> = 0 — där skulle vi dela med noll.';
+                '. Kurvan är aldrig definierad vid <em>x</em> = 0, för där skulle vi dela med noll.';
         }
 
         // ── DOM-skelett ──────────────────────────────────────────────────
@@ -194,7 +194,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv graf: kurvan y lika med x upphöjt till n. Dra i n-glidaren ' +
-                'eller tryck på snabbknapparna för att ändra exponenten n och se kurvan morfa ' +
+                'eller tryck på snabbknapparna för att ändra exponenten n och se kurvan ändra form ' +
                 'mellan hyperbel, konstant funktion, rotkurva, rät linje, parabel och kubik.'
         });
         svg.classList.add('lab-graf-svg');
@@ -245,22 +245,22 @@
 
         // ── Steg-knappar ─────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Fri morfning' },
+            { n: 1, label: '1 · Dra fritt' },
             { n: 2, label: '2 · Roten ur x' },
             { n: 3, label: '3 · Negativa exponenter' }
         ];
         var INSTR = {
             1: 'Dra i <em>n</em>-glidaren eller tryck på en snabbknapp och se hur kurvan ' +
-               '<em>y</em> = <em>x</em><sup><em>n</em></sup> morfar mjukt mellan kända former. ' +
+               '<em>y</em> = <em>x</em><sup><em>n</em></sup> övergår mjukt mellan kända former. ' +
                'Hyperbel, konstant funktion, rotkurva, rät linje, parabel och kubik är bara sex ' +
                'punkter på samma sammanhängande skala.',
             2: 'Vid <em>n</em> = 1/2 blir kurvan kvadratroten, <em>y</em> = √<em>x</em>. Punkten ' +
                '(4, 2) ligger på kurvan eftersom 2<sup>2</sup> = 4. Gissa själv vad kurvan ger vid ' +
-               '<em>x</em> = 9 innan du trycker på "Visa svaret" — dra sedan den röda punkten ' +
+               '<em>x</em> = 9 innan du trycker på "Visa svaret". Dra sedan den röda punkten ' +
                'längs kurvan för att pröva andra tal.',
-            3: 'Vid negativa exponenter, t.ex. <em>n</em> = −1, blir <em>y</em> = ' +
+            3: 'Vid negativa exponenter, till exempel <em>n</em> = −1, blir <em>y</em> = ' +
                '<em>x</em><sup><em>n</em></sup> en hyperbel: <em>y</em> = 1/<em>x</em>. Kurvan är ' +
-               'inte definierad vid <em>x</em> = 0 — där skulle vi dela med noll. Dra ' +
+               'inte definierad vid <em>x</em> = 0, för där skulle vi dela med noll. Dra ' +
                '<em>n</em>-glidaren mot −2 och se hur kurvans grenar byter kvadrant.'
         };
         var stepBtns = [];
@@ -295,7 +295,7 @@
         }
         var legCurve = legendItem(COL.curve, '<em>y</em> = <em>x</em><sup><em>n</em></sup>');
         var legA = legendItem(COL.pointA, 'given punkt (4, 2)');
-        var legB = legendItem(COL.pointB, 'din punkt — dra mig');
+        var legB = legendItem(COL.pointB, 'din punkt, dra mig');
         var legAsym = legendItem(COL.dash, 'asymptoter: <em>x</em> = 0 och <em>y</em> = 0');
         legend.appendChild(legCurve);
         legend.appendChild(legA);
@@ -332,7 +332,7 @@
         var playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'lab-btn';
-        playBtn.textContent = 'Spela morfningen';
+        playBtn.textContent = 'Spela upp';
         playBtn.addEventListener('click', function () { startAnim(); });
         quickRow.appendChild(playBtn);
 
@@ -623,7 +623,7 @@
             if (state.step === 1) {
                 note.innerHTML = info.name
                     ? 'Just nu är kurvan en <em>' + info.name + '</em>.'
-                    : 'Ingen namngiven kurvtyp just här — men det är fortfarande exakt samma familj ' +
+                    : 'Ingen namngiven kurvtyp just här, men det är fortfarande exakt samma familj ' +
                       '<em>y</em> = <em>x</em><sup><em>n</em></sup>.';
             } else if (state.step === 2) {
                 if (state.guessRevealed) {

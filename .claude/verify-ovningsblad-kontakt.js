@@ -45,7 +45,7 @@ if (!files.length) {
   for (const f of files) {
     const page = await browser.newPage();
     await page.setViewport({ width: 1100, height: 900 });
-    await page.goto('http://localhost:8000/' + f.replace(/\\/g, '/'), { waitUntil: 'load' });
+    await page.goto((process.env.BAS || 'http://localhost:8000/') + f.replace(/\\/g, '/'), { waitUntil: 'load' });
     const res = await page.evaluate((TOL) => {
       const out = [];
       document.querySelectorAll('svg').forEach((svg, si) => {

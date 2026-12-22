@@ -278,8 +278,8 @@
  *   1. skriv av uppgiften                     — INGEN tanke (inget har hänt än)
  *   2. tanke: "Att upphöja till 1/3 är detsamma som att ta tredjeroten."
  *      → ledet =5·∛8
- *   3. tanke: "Tredjeroten ur 8 är det tal som multiplicerat med sig
- *      självt tre gånger blir 8. Alltså 2, för 2·2·2=8."  → ledet =5·2
+ *   3. tanke: "Tredjeroten ur 8 är det tal som upphöjt till 3 blir 8.
+ *      Alltså 2, för 2·2·2=8."  → ledet =5·2
  *   4. ledet =10                              — INGEN tanke (självklart)
  * Varje led i kedjan blir alltså ett eget klicksteg (fortsättning på
  * samma rad, kollegieblock-stil) med sin tanke i steget före.
@@ -2478,7 +2478,9 @@
     var xf = placeString('Duger: ', padL, y, s, F, acts);
     xf = fracH('5', '2', xf, y);
     xf = placeString(', ', xf, y, s, F, acts);
-    xf = fracH('−3', '4', xf, y);
+    /* minus FÖRE bråket, som i textlösningen, med luft till strecket */
+    xf = placeString('−', xf, y, s, F, acts) + 0.22 * F;
+    xf = fracH('3', '4', xf, y);
     xf = placeString(', 0,7', xf, y, s, F, acts);
     stepEnd();
 
@@ -2497,7 +2499,7 @@
 
     /* ---- steg 5: svar ---- */
     y = 546;
-    var xe = placeString('Svar: T.ex. ', padL, y, s, F, acts);
+    var xe = placeString('Svar: Till exempel ', padL, y, s, F, acts);
     xe = fracH('1', '3', xe, y);
     underline(xe, y + 0.95 * F);
     stepEnd();
@@ -2537,7 +2539,7 @@
 
     /* en tallinje med pilspets ENBART åt höger (positiva hållet — se REGEL
      * i filhuvudet), heltalssteg och etiketter.
-     * marks = [värde, ...] markeras med blå prick + blå siffra OVANFÖR. */
+     * marks = [värde, ...] markeras med blå prick + talet i blått OVANFÖR. */
     function tallinje(ty, vMin, vMax, x0, u, labels, marks) {
       var xa = x0 - 20, xb = x0 + (vMax - vMin) * u + 32;
       line([xa, ty], [xb, ty]);
@@ -2611,7 +2613,7 @@
     ]);
     tanke(bB2);
     y = 492;
-    xe = placeString('Svar: (−20)<(−3)', padL, y, s, F, acts);
+    xe = placeString('Svar: −20<−3', padL, y, s, F, acts);
     underline(xe, y);
     stepEnd();
 
@@ -2786,7 +2788,7 @@
     tanke(bC);
     y += 2.4 * F + 0.55 * F;
     var xx = placeString('c) ', padL, y, s, F, acts);
-    xx = fracH('35', '−7', xx, y);
+    xx = fracH('35', '(−7)', xx, y);
     placeString('=−5', xx, y, s, F, acts);
     stepEnd();
     y += adv + 0.65 * F;
@@ -2802,7 +2804,7 @@
     tanke(bD);
     y += 2.4 * F + 0.55 * F;
     xx = placeString('d) ', padL, y, s, F, acts);
-    xx = fracH('−42', '−7', xx, y);
+    xx = fracH('(−42)', '(−7)', xx, y);
     placeString('=6', xx, y, s, F, acts);
     stepEnd();
     y += adv + 0.65 * F;
@@ -3945,7 +3947,7 @@
     return { acts: acts, contentW: 620, lastBase: y + 1.9 * F, padL: padL };
   }
 
-  /* ---------------- scen: blandad form → bråkform (ma1c-1.3 ex 4) ------
+  /* ---------------- scen: blandad form → bråkform (ma1c-1.3 ex 5) ------
    * a) 1 4/5 och b) 3 1/7. Talet framför bråket multipliceras med
    * nämnaren och täljaren adderas — den uträkningen är det man GÖR med
    * talet, så täljaren skrivs med blåpennan. */
@@ -3958,14 +3960,14 @@
     /* ---- a) 1 4/5 ---- */
     y = 92;
     xx = T.str('a) 1', padL, y);
-    xx = T.fracH('4', '5', xx, y);
+    xx = T.fracH('4', '5', xx + 5, y);
     T.stepEnd();
 
     tanke(y, [
       [['Talet framför bråket (1)']],
       [['gånger nämnaren (5), plus']],
-      [['täljaren (4). Allt delat']],
-      [['med nämnaren.']]
+      [['täljaren (4) är antalet']],
+      [['femtedelar.']]
     ], 1.05);
     xx = T.str('=', xx, y);
     xx = T.fracSeg([['1·5+4', BLUE]], [['5']], xx, y);
@@ -3984,7 +3986,7 @@
     /* ---- b) 3 1/7 ---- */
     y += 3.8 * F;
     xx = T.str('b) 3', padL, y);
-    xx = T.fracH('1', '7', xx, y);
+    xx = T.fracH('1', '7', xx + 5, y);
     T.stepEnd();
 
     tanke(y, [
@@ -4002,6 +4004,52 @@
     y += 2.8 * F;
     xe = T.str('Svar: ', padL, y);
     xe = T.fracH('22', '7', xe, y);
+    T.underline(xe, y + 0.95 * F);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 520, lastBase: y + 1.9 * F, padL: padL };
+  }
+
+  /* ---------------- scen: bråkform → blandad form (ma1c-1.3 ex 6) ------
+   * 14/3 delas upp i de hela (12/3) och det som blir över (2/3). */
+  function layoutBlandadform(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    function tanke(yb, rader, dyn) {
+      T.tanke(T.bubble(120, T.bubbleTop(yb, dyn), 268, rader));
+    }
+
+    y = 92;
+    xx = T.fracH('14', '3', padL, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['En hel är 3 tredjedelar.']],
+      [['4·3=12, så 14 tredjedelar']],
+      [['räcker till 4 hela. Kvar']],
+      [['blir 14-12=2 tredjedelar.']]
+    ], 1.05);
+    xx = T.str('=', xx, y);
+    xx = T.fracH('12', '3', xx, y);
+    xx = T.str('+', xx, y);
+    T.fracH('2', '3', xx, y);
+    T.stepEnd();
+
+    y += 3.3 * F;
+    xx = T.str('=4+', padL, y);
+    xx = T.fracH('2', '3', xx, y);
+    T.stepEnd();
+
+    tanke(y, [
+      [['I blandad form skrivs']],
+      [['plustecknet inte ut.']]
+    ], 1.05);
+    xx = T.str('=4', xx, y);
+    T.fracH('2', '3', xx + 5, y);
+    T.stepEnd();
+
+    y += 2.8 * F;
+    xe = T.str('Svar: 4', padL, y);
+    xe = T.fracH('2', '3', xe + 5, y);
     T.underline(xe, y + 0.95 * F);
     T.stepEnd();
 
@@ -4468,7 +4516,7 @@
     var bB = T.bubble(120, T.bubbleTop(y, 0.5), 280, [
       [['b) Entalssiffran är 1.']],
       [['Siffran efter är 4, alltså']],
-      [['mindre än 5 — ettan behålls.']]
+      [['mindre än 5. Ettan behålls.']]
     ]);
     T.tanke(bB);
     y += 3.0 * F;
@@ -4666,9 +4714,9 @@
     var bA = T.bubble(120, 40, 268, [
       [['a) Parentesen tar med']],
       [['minustecknet, så hela']],
-      [['talet −9 är basen. Den']],
-      [['ska multipliceras med']],
-      [['sig själv två gånger.']]
+      [['talet −9 är basen.']],
+      [['Exponenten 2 betyder']],
+      [['två faktorer.']]
     ]);
     T.tanke(bA);
     y = 168;
@@ -5005,8 +5053,9 @@
     T.stepEnd();
 
     tanke(y, [
-      [['Potens av potens: exponen-']],
-      [['terna multipliceras, 3·5x=15x.']]
+      [['En potens av en potens:']],
+      [['multiplicera exponenterna,']],
+      [['3·5x=15x.']]
     ], 1.05);
     xx = T.str('=', xx, y);
     T.fracH('3^1^5^x', '3^1^+^x', xx, y);
@@ -5349,9 +5398,9 @@
 
     tanke(y, [
       [['Tredjeroten ur 8 är det']],
-      [['tal som multiplicerat med']],
-      [['sig självt tre gånger blir']],
-      [['8. Alltså 2, för 2·2·2=8.']]
+      [['tal som upphöjt till 3']],
+      [['blir 8. Alltså 2, för']],
+      [['2·2·2=8.']]
     ]);
     xx = T.str('=5·2', xx, y);
     T.stepEnd();
@@ -5583,10 +5632,10 @@
     T.stepEnd();
 
     tanke(y, [
-      [['Varken 2 eller 8 har en']],
-      [['jämn rot. Regeln gäller']],
-      [['även baklänges, så jag']],
-      [['samlar allt under en rot.']]
+      [['Ingen av rötterna är ett']],
+      [['heltal. Regeln gäller även']],
+      [['baklänges, så jag samlar']],
+      [['allt under en rot.']]
     ]);
     xx = T.str('=', xx, y);
     xx = T.rot('2·8', xx + 0.14 * F, y);
@@ -5612,9 +5661,9 @@
   }
 
   /* ---------------- scen: lyfta ut och in en faktor (ma1c-1.8 ex 4) ---
-   * a) √12 = 2√3, b) √50 = 5√2 och c) 2√7 = √28. Talet under rottecknet
-   * delas upp i en kvadrat gånger ett annat tal, och roten ur kvadraten
-   * dras för sig. I c) går det baklänges: faktorn lyfts in som kvadrat. */
+   * a) √12 = 2√3, b) √72 = 6√2 och c) 2√7 = √28. Talet under rottecknet
+   * delas upp i ett kvadrattal gånger ett annat tal, och roten ur
+   * kvadrattalet dras för sig. I b) väljs det STÖRSTA kvadrattalet. I c) går det baklänges: faktorn lyfts in som kvadrat. */
   function layoutRotlyft(cfg, F) {
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     function tanke(yb, rader, dyn) {
@@ -5660,9 +5709,10 @@
     /* ---- a) ---- (under inställningsrutans mobilzon) */
     y = 185;
     lyftUt('a)', '12', '4', '3', '2', [
-      [['Jag letar efter en kvadrat']],
-      [['som går jämnt upp i 12.']],
-      [['4 gör det: 12=4·3.']]
+      [['Jag letar efter ett']],
+      [['kvadrattal som går jämnt']],
+      [['upp i 12. 4 gör det:']],
+      [['12=4·3.']]
     ], [
       [['Roten ur 4 är 2. Roten']],
       [['ur 3 är inget heltal, så']],
@@ -5671,11 +5721,12 @@
 
     /* ---- b) ---- */
     y += 3.4 * F;
-    lyftUt('b)', '50', '25', '2', '5', [
-      [['Kvadraten 25 går jämnt']],
-      [['upp i 50: 50=25·2.']]
+    lyftUt('b)', '72', '36', '2', '6', [
+      [['Flera kvadrattal går jämnt']],
+      [['upp i 72. Jag tar det']],
+      [['största, 36: 72=36·2.']]
     ], [
-      [['Roten ur 25 är 5.']]
+      [['Roten ur 36 är 6.']]
     ]);
 
     /* ---- c) ---- */
@@ -5733,6 +5784,9 @@
       }
       return { pos: pos, end: x };
     }
+    function tanke(yb, rader, dyn) {
+      T.tanke(T.bubble(120, T.bubbleTop(yb, dyn), 268, rader));
+    }
     /* blått streck under tecknen i0..i1 + en liten räkne-etikett */
     function rakna(pos, i0, i1, yb, text) {
       T.line([pos[i0][0] + 1, yb + 0.30 * F],
@@ -5742,20 +5796,20 @@
     }
 
     /* ---- a) ---- */
-    var bA = T.bubble(120, 40, 268, [
-      [['Grundpotensform: ett']],
-      [['tal mellan 1 och 10']],
-      [['gånger en tiopotens. a)']],
-      [['Första siffran är 8.']],
-      [['Sedan räknar jag']],
-      [['siffrorna efter den.']]
-    ]);
-    T.tanke(bA);
     y = 178;
     var A = talrad('a) ', '8 000 000 000', y);
     T.stepEnd();
+    tanke(y, [
+      [['Antalet siffror efter den']],
+      [['första ger exponenten.']]
+    ]);
     rakna(A.pos, 1, 12, y, '9 siffror efter den första');
     T.stepEnd();
+    tanke(y, [
+      [['Talet framför tiopotensen']],
+      [['ska vara mellan 1 och 10.']],
+      [['Här blir det 8.']]
+    ], 1.15);
     T.str('=8·10^9', A.end, y);
     T.stepEnd();
 
@@ -5765,20 +5819,21 @@
     T.stepEnd();
 
     /* ---- b) ---- */
-    var bB = T.bubble(120, T.bubbleTop(y, 0.5), 268, [
-      [['b) Talet framför']],
-      [['tiopotensen blir 7,43.']],
-      [['Exponenten räknas']],
-      [['fortfarande på ALLA']],
-      [['siffror efter den']],
-      [['första, inte 3.']]
-    ]);
-    T.tanke(bB);
     y += 3.6 * F;
     var B = talrad('b) ', '743 000', y);
     T.stepEnd();
+    tanke(y, [
+      [['Jag räknar ALLA siffror']],
+      [['efter sjuan, även 4 och 3,']],
+      [['inte bara nollorna.']]
+    ]);
     rakna(B.pos, 1, 6, y, '5 siffror efter den första');
     T.stepEnd();
+    tanke(y, [
+      [['Talet framför tiopotensen']],
+      [['ska vara mellan 1 och 10.']],
+      [['Därför 7,43 och inte 743.']]
+    ], 1.15);
     T.str('=7,43·10^5', B.end, y);
     T.stepEnd();
 
@@ -5788,20 +5843,21 @@
     T.stepEnd();
 
     /* ---- c) ---- */
-    var bC = T.bubble(120, T.bubbleTop(y, 0.5), 268, [
-      [['c) Talet är mindre än']],
-      [['1. Då räknar jag']],
-      [['nollorna före den']],
-      [['första siffran som inte']],
-      [['är 0, och exponenten']],
-      [['blir negativ.']]
-    ]);
-    T.tanke(bC);
     y += 3.6 * F;
     var C = talrad('c) ', '0,0009', y);
     T.stepEnd();
+    tanke(y, [
+      [['Talet är mindre än 1. Då']],
+      [['räknar jag nollorna före']],
+      [['den första siffran som']],
+      [['inte är 0.']]
+    ]);
     rakna(C.pos, 0, 4, y, '4 nollor före nian');
     T.stepEnd();
+    tanke(y, [
+      [['Ett tal mindre än 1 ger']],
+      [['en negativ exponent.']]
+    ], 1.15);
     T.str('=9·10^-^4', C.end, y);
     T.stepEnd();
 
@@ -5811,17 +5867,16 @@
     T.stepEnd();
 
     /* ---- d) ---- */
-    var bD = T.bubble(120, T.bubbleTop(y, 0.5), 268, [
-      [['d) Samma sak här. Talet']],
-      [['framför tiopotensen']],
-      [['blir 2,4.']]
-    ]);
-    T.tanke(bD);
-    y += 3.2 * F;
+    y += 3.6 * F;
     var D = talrad('d) ', '0,000024', y);
     T.stepEnd();
     rakna(D.pos, 0, 5, y, '5 nollor före tvåan');
     T.stepEnd();
+    tanke(y, [
+      [['Talet framför tiopotensen']],
+      [['ska vara mellan 1 och 10,']],
+      [['så det blir 2,4.']]
+    ], 1.15);
     T.str('=2,4·10^-^5', D.end, y);
     T.stepEnd();
 
@@ -6061,6 +6116,51 @@
     return { acts: acts, contentW: 560, lastBase: y + 0.9 * F, padL: padL };
   }
 
+  /* ---------------- scen: från vänster till höger (ma1c-1.10 ex 2) ----
+   * a) 20−8+5 och b) 24/6·2. Räknesätt med samma prioritet beräknas från
+   * vänster till höger; det som räknas först ringas in. */
+  function layoutVanstertillhoger(cfg, F) {
+    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
+    function del(bokst, forst, sen, led, svar, rader) {
+      xx = T.str(bokst + ' ', padL, y);
+      var b0 = xx;
+      xx = T.str(forst, xx, y);
+      var b1 = xx;
+      xx = T.str(sen, xx, y);
+      T.stepEnd();
+
+      T.tanke(T.bubble(120, T.bubbleTop(y), 268, rader));
+      var r = T.ring(b0, b1, y);
+      T.stepEnd();
+      T.fade(r);
+      xx = T.str('=' + led + sen, xx, y);
+      T.stepEnd();
+
+      T.str('=' + svar, xx, y);
+      T.stepEnd();
+
+      y += 2.1 * F;
+      xe = T.str('Svar: ' + svar, padL, y);
+      T.underline(xe, y);
+      T.stepEnd();
+    }
+    y = 185;
+    del('a)', '20-8', '+5', '12', '17', [
+      [['Minus och plus har samma']],
+      [['prioritet. Då räknar jag']],
+      [['från vänster, så 20-8']],
+      [['kommer först.']]
+    ]);
+    y += 3.4 * F;
+    del('b)', '24/6', '·2', '4', '8', [
+      [['Division och multiplikation']],
+      [['har samma prioritet.']],
+      [['Divisionen står längst till']],
+      [['vänster, så den är först.']]
+    ]);
+    return { acts: acts, contentW: 560, lastBase: y + 0.9 * F, padL: padL };
+  }
+
   /* ---------------- scen: prioriteringsregler (ma1c-1.10 ex 1) --------
    * a) 5·(3+6), b) 8·10−(4·2−3), c) 9·5−(10−7)² och d) 15/(5−2). Ordning:
    * parenteser, potenser, multiplikation och division, addition och
@@ -6127,8 +6227,8 @@
     T.stepEnd();
 
     tanke(y, [
-      [['Nu är parentesen en enda']],
-      [['subtraktion. Den räknas ut']],
+      [['Nu står bara 8-3 kvar i']],
+      [['parentesen. Den räknas ut']],
       [['före multiplikationen.']]
     ]);
     r = T.ring(b0, b1, y);
@@ -12553,12 +12653,12 @@
     var T = mathTools(F), acts = T.acts, padL = T.padL, y, xx, xe;
     var tanke = mkTanke(T);
 
-    tanke(20, [
+    tanke(85, [
       [['Räntan är densamma varje år,']],
       [['så förändringsfaktorn är']],
       [['också densamma varje år.']]
     ], 0);
-    y = 100;
+    y = 165;
     T.str('Förändringsfaktor', padL, y - 1.6 * F, null, 0.62);
     T.str('ff=1+0,025=1,025', padL, y);
     T.stepEnd();
@@ -17890,7 +17990,7 @@
       [['3/2 gånger 2 är 3.']]
     ], 1.05);
     var xw = padL + T.fracW('3', '2') + T.adv('+2x=6') + 0.9 * F;
-    y += 1.6 * F;
+    if (!vagg) y += 1.6 * F; /* plats för den höga parentesen, bara i Båda led */
     y = ekvOp(y, '·2', xw, function (yb) {
       var x = bigParen(T, F, padL, yb);
       x = T.fracH('3', '2', x + 2, yb);
@@ -18038,7 +18138,10 @@
       [['Minst fattas till 1 för det']],
       [['andra talet. Då är det störst.']]
     ], 1.05);
-    y += 4.8 * F;
+    y += 3.2 * F;
+    T.str('Minst fattas till 1 för det andra talet', padL, y, null, 0.62);
+    T.stepEnd();
+    y += 2.8 * F;
     xx = T.str('Svar: ', padL, y);
     xx = T.fracH('2 025', '2 026', xx, y);
     xe = T.str(' är störst', xx, y);
@@ -50841,8 +50944,10 @@
         'max-width:40%;margin:0 0 4px 18px}' +
       '.hk-upg-inner::after{content:"";display:block;clear:both}' +
       /* figuren får en fast höjd i förhållande till skärmen (växer på en
-       * stor duk, precis som texten); viewBox håller proportionerna */
-      '.hk-upg-inner svg{height:22vh;max-height:22vh;width:auto;max-width:100%}' +
+       * stor duk, precis som texten); viewBox håller proportionerna.
+       * KaTeX ritar rottecken som svg: de får inte träffas av regeln, då
+       * försvinner eller förskjuts rottecknet i uppgiftstexten */
+      '.hk-upg-inner svg:not(.katex svg){height:22vh;max-height:22vh;width:auto;max-width:100%}' +
       '.hk-uppgift.hk-hopfalld .hk-upg-inner{display:none}' +
       /* släppt nål: panelen står först i flödet och rullar bort med arket */
       '.hk-wrap:fullscreen .hk-uppgift.hk-los,' +
@@ -71582,7 +71687,8 @@
                    samnamnare: layoutSamnamnare,
                    olikanamnare: layoutOlikanamnare, mgn: layoutMgn,
                    mgnprim: layoutMgnPrim,
-                   brakform: layoutBrakform, brakmult: layoutBrakmult,
+                   brakform: layoutBrakform, blandadform: layoutBlandadform,
+                   brakmult: layoutBrakmult,
                    faktorisera: layoutFaktorisera, brakdiv: layoutBrakdiv,
                    brakdel: layoutBrakdel, avrundning: layoutAvrundning,
                    vardesiffror: layoutVardesiffror,
@@ -71607,6 +71713,7 @@
                    utanprefix: layoutUtanprefix,
                    harddisk: layoutHarddisk,
                    prioritering: layoutPrioritering,
+                   vanstertillhoger: layoutVanstertillhoger,
                    /* ma1c kapitel 2 — Algebra och ekvationer */
                    tecknaalder: layoutTecknaalder,
                    tolkauttryck: layoutTolkauttryck,

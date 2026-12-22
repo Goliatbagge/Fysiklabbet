@@ -11,25 +11,39 @@ section: '1.9'
 
 ## Grundpotensform
 
-En potens av 10 kallas **tiopotens**. För att enklare skriva stora och små
-tal kan man använda sig av tiopotenser. Om man anger ett tal med ett tal
-mellan 1 och 10 följt av en tiopotens är det skrivet i **grundpotensform**.
+En potens med basen 10 kallas **tiopotens**. Med tiopotenser går det att
+skriva mycket stora och mycket små tal kort. Ett tal står i
+**grundpotensform** när det är skrivet som ett tal mellan 1 och 10
+multiplicerat med en tiopotens.
 
 ::: formel "Grundpotensform"
 Ett tal i grundpotensform skrivs
 
 $$
-a \cdot 10^n \quad \text{där } 1 \leq a < 10 \text{ och } n \text{ är ett heltal.}
+a \cdot 10^n
 $$
+
+Talet framför tiopotensen ska vara minst 1 men mindre än 10, alltså
+$1 \leq a < 10$. Exponenten $n$ är ett heltal.
 :::
 
-::: formel "Tiopotensens exponent"
-Om ett tal är skrivet i grundpotensform gäller för tal
+När ett tal multipliceras med 10 flyttas decimaltecknet ett steg åt höger, och
+när det divideras med 10 flyttas decimaltecknet ett steg åt vänster. Exponenten
+talar alltså om hur många steg decimaltecknet flyttas, och tecknet framför
+exponenten talar om åt vilket håll:
 
-- **större än 1** att tiopotensens exponent anger antalet heltalssiffror
-  *efter* den första siffran
-- **mindre än 1** att tiopotensens exponent anger antalet nollor *innan*
-  första siffran.
+- $5{,}12 \cdot 10^4 = 51\,200$ (fyra steg åt höger)
+- $6 \cdot 10^{-3} = 0{,}006$ (tre steg åt vänster).
+
+Därför går det att räkna fram exponenten direkt ur talet.
+
+::: formel "Tiopotensens exponent"
+När ett positivt tal skrivs i grundpotensform gäller:
+
+- **Tal större än 1:** exponenten är antalet heltalssiffror *efter* den första
+  siffran.
+- **Tal mindre än 1:** exponenten är **minus** antalet nollor *före* den första
+  siffran som inte är noll. Nollan före decimaltecknet räknas med.
 :::
 
 ::: exempel "Exempel 1 — Skriv i grundpotensform (Grund)"
@@ -41,27 +55,38 @@ typ: grundpotens
 :::
 
 ::: textlosning
-**a)** Det inledande talet ska vara mellan 1 och 10. I detta fall är det 8.
-Antalet siffror efter den första ger tiopotensens exponent. I detta fall är
-det 9.
+**a)** Talet framför tiopotensen ska vara mellan 1 och 10, här 8. Efter åttan
+står det 9 siffror, så exponenten är 9:
+
+$$
+8\,000\,000\,000 = 8 \cdot 10^9
+$$
 
 **Svar:** $8 \cdot 10^9$
 
-**b)** I detta fall inleds grundpotensformen med 7,43. Antalet siffror
-efter den första ger tiopotensens exponent. I detta fall är det 5.
+**b)** Talet framför tiopotensen blir 7,43. Exponenten räknas på *alla* siffror
+efter sjuan, även 4 och 3. Det är 5 siffror, så exponenten är 5 och inte 3:
 
-**Svar:** $7{,}43 \cdot 10^5$ (observera att exponenten ska vara 5 och
-inte 3)
+$$
+743\,000 = 7{,}43 \cdot 10^5
+$$
 
-**c)** I detta fall inleds grundpotensformen med 9. Antalet nollor före den
-första icke-nollan ger tiopotensens negativa exponent. I detta fall är det
-4 nollor.
+**Svar:** $7{,}43 \cdot 10^5$
+
+**c)** Talet är mindre än 1, så exponenten är negativ. Före nian står det
+4 nollor:
+
+$$
+0{,}0009 = 9 \cdot 10^{-4}
+$$
 
 **Svar:** $9 \cdot 10^{-4}$
 
-**d)** I detta fall inleds grundpotensformen med 2,4. Antalet nollor före
-den första icke-nollan ger tiopotensens negativa exponent. I detta fall är
-det 5 nollor.
+**d)** Talet framför tiopotensen blir 2,4. Före tvåan står det 5 nollor:
+
+$$
+0{,}000024 = 2{,}4 \cdot 10^{-5}
+$$
 
 **Svar:** $2{,}4 \cdot 10^{-5}$
 :::
@@ -69,8 +94,10 @@ det 5 nollor.
 
 ## Prefix
 
-En bokstav som ersätter en tiopotens och sätts framför en enhet kallas
-**prefix**. Alla nödvändiga prefix finns i formelbladet.
+Ett **prefix** är en eller två bokstäver som sätts framför en enhet och
+ersätter en tiopotens. I 5 km står k för $10^3$, så 5 km är
+$5 \cdot 10^3$ m. Prefixen står i formelbladet till det nationella provet,
+men de vanligaste är bra att kunna.
 
 ::: formel "Prefix"
 | Beteckning | Namn | Tiopotens |
@@ -104,21 +131,21 @@ En bokstav som ersätter en tiopotens och sätts framför en enhet kallas
 
 ::: exempel "Exempel 2 — Skriv med lämpligt prefix (Mellan)"
 hjälpmedel: utan
-**Skriv med lämpligt prefix<br>a) 2 000 000 000 000 B&emsp;&emsp;b) 0,0047 l&emsp;&emsp;c) 270 000 N&emsp;&emsp;d) 0,000082 g**
+**Skriv med lämpligt prefix<br>a) 2 000 000 000 000 B<br>b) 0,0047 l&emsp;&emsp;c) 270 000 N&emsp;&emsp;d) 0,000082 g**
 
 ::: handskrift
 typ: prefix
 :::
 
 ::: textlosning
-**a)** Ett bra första steg är att skriva talet i grundpotensform:
+**a)** Vi börjar med att skriva talet i grundpotensform:
 
 $$
 2\,000\,000\,000\,000\ \mathrm{B} = 2{,}0 \cdot 10^{12}\ \mathrm{B}
 $$
 
-Därefter byter du ut tiopotensen mot sitt prefix. $10^{12}$ byts här ut mot
-T (se tabellen ovan).
+Sedan byter vi ut tiopotensen mot sitt prefix. Enligt tabellen heter $10^{12}$
+tera och skrivs T.
 
 **Svar:** 2,0 TB
 
@@ -132,24 +159,26 @@ $$
 
 **c)** I grundpotensform: $270\,000\ \mathrm{N} = 2{,}7 \cdot 10^5\ \mathrm{N}$.
 
-Vi har inget prefix för $10^5$. Vi skriver om talet med en tiopotens i
-närheten som vi har prefix för, till exempel $10^6$. **OBS!** När vi ökar
-tiopotensen från $10^5$ till $10^6$ gör vi tiopotensen 10 gånger så stor.
-För att talet ska behålla sin storlek måste vi samtidigt göra talet framför
-tiopotensen 10 "gånger så litet", det vill säga 2,7 ska då ändras till
-$\dfrac{2{,}7}{10} = 0{,}27$:
+Det finns inget prefix för $10^5$, så vi skriver om talet med en tiopotens i
+närheten som har ett prefix, till exempel $10^6$. Tiopotensen blir då 10 gånger
+så stor. För att talet ska behålla sin storlek måste talet framför tiopotensen
+divideras med 10, så att 2,7 blir $\dfrac{2{,}7}{10} = 0{,}27$:
 
 $$
 2{,}7 \cdot 10^5\ \mathrm{N} = 0{,}27 \cdot 10^6\ \mathrm{N} = 0{,}27\ \mathrm{MN}
 $$
 
+Det går lika bra att välja $10^3$, som har prefixet kilo. Då blir svaret 270 kN.
+
 **Svar:** 0,27 MN
 
-**d)** Grundpotensform, justering till en tiopotens med prefix och byte
-till prefixet:
+**d)** I grundpotensform: $0{,}000082\ \mathrm{g} = 8{,}2 \cdot 10^{-5}\ \mathrm{g}$.
+
+Det finns inget prefix för $10^{-5}$, men $10^{-6}$ heter mikro. Tiopotensen
+blir då en tiondel så stor, så talet framför måste multipliceras med 10:
 
 $$
-0{,}000082\ \mathrm{g} = 8{,}2 \cdot 10^{-5}\ \mathrm{g} = 82 \cdot 10^{-6}\ \mathrm{g} = 82\ \mathrm{µg}
+8{,}2 \cdot 10^{-5}\ \mathrm{g} = 82 \cdot 10^{-6}\ \mathrm{g} = 82\ \mathrm{µg}
 $$
 
 **Svar:** 82 µg
@@ -165,36 +194,40 @@ typ: utanprefix
 :::
 
 ::: textlosning
-Ersätt prefixet med sin tiopotens:
+M står för mega, som är $10^6$. Vi byter ut prefixet mot sin tiopotens:
 
 $$
-5\ \mathrm{MHz} = 5 \cdot 10^6\ \mathrm{Hz}
+5\ \mathrm{MHz} = 5 \cdot 10^6\ \mathrm{Hz} = 5\,000\,000\ \mathrm{Hz}
 $$
 
-**Svar:** $5 \cdot 10^6$ Hz (5 000 000 Hz)
+**Svar:** $5 \cdot 10^6$ Hz
 :::
 :::
 
 ::: exempel "Exempel 4 — Hårddisken (Mellan)"
 hjälpmedel: utan
 **Josefin har köpt en extern hårddisk på 2,0 TB. Hur många videofiler får
-plats på den om en fil i genomsnitt är 4,0 GB?**
+plats på den, om en fil i genomsnitt är 4,0 GB?**
 
 ::: handskrift
 typ: harddisk
 :::
 
 ::: textlosning
-Vi ska ta reda på hur många filer med storleken 4,0 GB som får plats på en
-hårddisk med storleken 2,0 TB. Vi ska alltså dividera hårddiskens storlek
-med storleken hos en fil för att få antalet. För att få det korrekta
-antalet behöver vi göra om det till samma enhet i täljare och nämnare,
-till exempel genom att skriva om prefixen som tiopotenser:
+Antalet filer är hårddiskens storlek dividerad med storleken på en fil.
+Täljaren och nämnaren har olika prefix, så vi skriver först om båda till byte
+genom att byta prefixen mot tiopotenser:
 
 $$
 \text{antal filer} = \frac{2{,}0\ \mathrm{TB}}{4{,}0\ \mathrm{GB}}
 = \frac{2{,}0 \cdot 10^{12}\ \mathrm{B}}{4{,}0 \cdot 10^{9}\ \mathrm{B}}
-= 0{,}5 \cdot 10^3 = 500\ \text{st}
+$$
+
+Vi dividerar talen för sig och tiopotenserna för sig. Vid division av
+tiopotenser subtraheras exponenterna, $12 - 9 = 3$:
+
+$$
+\frac{2{,}0 \cdot 10^{12}}{4{,}0 \cdot 10^{9}} = 0{,}5 \cdot 10^3 = 500
 $$
 
 **Svar:** 500 st
@@ -205,26 +238,31 @@ $$
 
 ::: sampunkt "Grundpotensform"
 - $a \cdot 10^{n}$ där $1 \leq a < 10$ och $n$ är ett heltal.
-- Ett bekvämt sätt att skriva mycket stora och mycket små tal.
+- Ett kort sätt att skriva mycket stora och mycket små tal.
+- Exponenten säger hur många steg decimaltecknet flyttas:
+  $5{,}12 \cdot 10^4 = 51\,200$.
 :::
 
 ::: sampunkt "Bestämma exponenten"
 - **Tal större än 1**: exponenten är antalet heltalssiffror **efter** den
   första siffran. $743\,000 = 7{,}43 \cdot 10^{5}$.
-- **Tal mindre än 1**: exponenten är **minus** antalet nollor före första
-  siffran skild från noll. $0{,}0009 = 9 \cdot 10^{-4}$.
+- **Tal mindre än 1**: exponenten är **minus** antalet nollor före den första
+  siffran som inte är noll. $0{,}0009 = 9 \cdot 10^{-4}$.
 :::
 
 ::: sampunkt "Prefix"
-- En bokstav som ersätter en tiopotens och sätts framför enheten.
-- Stora: T ($10^{12}$), G ($10^{9}$), M ($10^{6}$), k ($10^{3}$).
+- En eller två bokstäver framför enheten som ersätter en tiopotens.
+- Stora: T ($10^{12}$), G ($10^{9}$), M ($10^{6}$), k ($10^{3}$),
+  h ($10^{2}$), da ($10^{1}$).
 - Små: d ($10^{-1}$), c ($10^{-2}$), m ($10^{-3}$),
   µ ($10^{-6}$), n ($10^{-9}$), p ($10^{-12}$).
-- Alla nödvändiga prefix finns i **formelbladet**.
 :::
 
 ::: sampunkt "Räkna med prefix"
-- Skriv om till grundpotensform först, räkna sedan.
+- Saknas prefix för tiopotensen: byt till en som har prefix och ändra
+  talet framför. $2{,}7 \cdot 10^5\ \mathrm{N} = 0{,}27 \cdot 10^6\ \mathrm{N}$,
+  alltså $0{,}27\ \mathrm{MN}$.
+- Byt prefixen mot tiopotenser först, räkna sedan.
 - $2{,}0\ \mathrm{TB}$ delat med $4{,}0\ \mathrm{GB}$ blir
   $\dfrac{2{,}0 \cdot 10^{12}}{4{,}0 \cdot 10^{9}} = 500$.
 :::

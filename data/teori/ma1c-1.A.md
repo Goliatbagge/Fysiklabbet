@@ -67,7 +67,7 @@ $$
 Vi multiplicerar båda led med 2, så att bråket försvinner.
 
 $$
-\left(\frac{3}{2} + 2x\right) \boldsymbol{\cdot 2} = 6 \boldsymbol{\cdot 2}
+\left(\frac{3}{2} + 2x\right) \mathbin{\boldsymbol{\cdot}} \boldsymbol{2} = 6 \mathbin{\boldsymbol{\cdot}} \boldsymbol{2}
 $$
 
 $$
@@ -175,24 +175,28 @@ $$
 $$
 
 Båda talen är alltså 1 minus ett litet bråk. Bråken har samma täljare, 1,
-och nämnaren 2 026 är störst. Då är $\dfrac{1}{2\,026}$ den minsta delen.
+och $2\,026$ är den största nämnaren. Då är $\dfrac{1}{2\,026}$ det minsta
+bråket.
 
 $$
 \frac{1}{2\,026} < \frac{1}{2\,025}
 $$
 
-Ju mindre som fattas till 1, desto större är talet. Det betyder att
-$1 - \dfrac{1}{2\,026}$ är störst.
+Ju mindre som fattas till 1, desto större är talet. Minst fattas för
+$\dfrac{2\,025}{2\,026}$, så det talet är störst.
 
-**Svar:** $\dfrac{2\,025}{2\,026}$ är störst, eftersom det bara fattas
-$\dfrac{1}{2\,026}$ till 1, medan det fattas $\dfrac{1}{2\,025}$ för det
-andra talet, och $\dfrac{1}{2\,026} < \dfrac{1}{2\,025}$.
+**Svar:** $\dfrac{2\,025}{2\,026}$ är störst, eftersom det är minst som
+fattas till 1.
 :::
 :::
 
 ::: exempel "Exempel 4: En summa som nästan försvinner (Avancerad)"
 hjälpmedel: utan
-**a) Visa att $\dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{3 \cdot 4}$.<br>b) Beräkna $\dfrac{1}{1 \cdot 2} + \dfrac{1}{2 \cdot 3} + \dfrac{1}{3 \cdot 4} + \ldots + \dfrac{1}{9 \cdot 10}$ utan räknare.**
+**a) Visa att $\dfrac{1}{3} - \dfrac{1}{4} = \dfrac{1}{3 \cdot 4}$.<br>b) Beräkna summan nedan utan räknare.**
+
+$$
+\frac{1}{1 \cdot 2} + \frac{1}{2 \cdot 3} + \frac{1}{3 \cdot 4} + \ldots + \frac{1}{9 \cdot 10}
+$$
 
 ::: handskrift
 typ: teleskopsumma
@@ -234,7 +238,10 @@ $$
 Summan blir
 
 $$
-\frac{1}{1} - \frac{1}{2} + \frac{1}{2} - \frac{1}{3} + \frac{1}{3} - \ldots + \frac{1}{9} - \frac{1}{10}
+\begin{aligned}
+&\frac{1}{1} - \frac{1}{2} + \frac{1}{2} - \frac{1}{3} + \frac{1}{3} \\[6pt]
+&- \ldots + \frac{1}{9} - \frac{1}{10}
+\end{aligned}
 $$
 
 Varje bråk i mitten förekommer två gånger, en gång med plus och en gång
@@ -242,7 +249,10 @@ med minus, så de tar ut varandra. Kvar blir bara det första och det sista
 bråket.
 
 $$
-\frac{1}{1} - \frac{1}{10} = \frac{10}{10} - \frac{1}{10} = \frac{9}{10}
+\begin{aligned}
+\frac{1}{1} - \frac{1}{10} &= \frac{10}{10} - \frac{1}{10} \\[6pt]
+&= \frac{9}{10}
+\end{aligned}
 $$
 
 **Svar:** $\dfrac{9}{10}$
@@ -271,6 +281,6 @@ $$
 ::: sampunkt "Smarta bråk"
 - Bråk nära 1: jämför hur mycket som fattas till 1.
 - Samma täljare: större nämnare ger mindre bråk.
-- $\dfrac{1}{n} - \dfrac{1}{n + 1} = \dfrac{1}{n(n + 1)}$, så de mittersta termerna tar ut varandra.
+- $\dfrac{1}{n} - \dfrac{1}{n + 1} = \dfrac{1}{n(n + 1)}$, så termerna i mitten av summan tar ut varandra.
 :::
 :::

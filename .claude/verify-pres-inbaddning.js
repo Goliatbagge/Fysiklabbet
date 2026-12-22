@@ -43,7 +43,7 @@ const INB = /^:::\s*(minisim|graf|video)\b/m;
   let fel = 0;
   for (const id of ids) {
     try {
-      await page.goto('http://localhost:8000/katalog.html?id=' + id, { waitUntil: 'domcontentloaded' });
+      await page.goto((process.env.BAS || 'http://localhost:8000/') + 'katalog.html?id=' + id, { waitUntil: 'domcontentloaded' });
       await page.waitForSelector('.lab-pres-launch', { timeout: 20000 });
       await page.waitForTimeout(800);
       await page.click('.lab-pres-launch');

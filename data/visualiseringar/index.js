@@ -41,27 +41,27 @@ window.VISUALISERINGAR_INDEX = {
     },
     'ma1c-1.2': {
         titel: 'Bråkverkstaden',
-        beskrivning: 'Bråk som areor — förläng utan att arean ändras, och se varför addition kräver lika stora bitar.',
+        beskrivning: 'Bråk som areor: förläng utan att arean ändras, och se varför addition kräver lika stora bitar.',
         fil: 'data/visualiseringar/ma1c-1.3.js'
     },
     'ma1c-1.3': {
         titel: 'Bråkverkstaden',
-        beskrivning: 'Bråk som areor — förläng utan att arean ändras, och se varför addition kräver lika stora bitar.',
+        beskrivning: 'Bråk som areor: förläng utan att arean ändras, och se varför addition kräver lika stora bitar.',
         fil: 'data/visualiseringar/ma1c-1.3.js'
     },
     'ma1c-1.4': {
         titel: 'Bråkverkstaden',
-        beskrivning: 'Multiplikation som area av area i ett rutnät — och division som "hur många gånger ryms?".',
+        beskrivning: 'Multiplikation som en del av en del i ett rutnät, och division som ”hur många gånger ryms?”.',
         fil: 'data/visualiseringar/ma1c-1.3.js'
     },
     'ma1c-1.6': {
         titel: 'Potenstrappan',
-        beskrivning: 'Kliv nedåt genom exponenttrappan — a⁰ = 1 och a⁻ⁿ = 1/aⁿ är mönstrets tvingande fortsättning.',
+        beskrivning: 'Kliv nedåt genom exponenttrappan. Mönstret visar varför a⁰ = 1 och a⁻ⁿ = 1/aⁿ.',
         fil: 'data/visualiseringar/ma1c-1.6.js'
     },
     'ma1c-1.7': {
         titel: 'Potenstrappan',
-        beskrivning: 'Kliv nedåt genom exponenttrappan — a⁰ = 1 och a⁻ⁿ = 1/aⁿ är mönstrets tvingande fortsättning.',
+        beskrivning: 'Kliv nedåt genom exponenttrappan. Mönstret visar varför a⁰ = 1 och a⁻ⁿ = 1/aⁿ.',
         fil: 'data/visualiseringar/ma1c-1.6.js'
     },
     'ma1c-2.11': {
@@ -571,7 +571,7 @@ window.VISUALISERINGAR_INDEX = {
     },
     'ma1c-1.9': {
         titel: 'Zoomresan',
-        beskrivning: 'Zooma från en atom till Vintergatan och se att tiopotensen bara är en position på skalan — a·10ⁿ är talet gånger zoomnivån.',
+        beskrivning: 'Zooma från en atom till Vintergatan och se att tiopotensen bara är en position på skalan. I a·10ⁿ är 10ⁿ zoomnivån.',
         fil: 'data/visualiseringar/ma1c-1.9.js'
     },
     'ma1c-4.10': {
@@ -606,7 +606,7 @@ window.VISUALISERINGAR_INDEX = {
     },
     'ma1c-1.8': {
         titel: 'Exponentglidaren',
-        beskrivning: 'Dra i exponenten n från −2 till 3 och se hyperbel, rotkurva, rät linje, parabel och kubik glida fram ur samma kurva xⁿ — roten ur x är bara punkten n = 1/2.',
+        beskrivning: 'Dra i exponenten n från −2 till 3 och se hyperbel, rotkurva, rät linje, parabel och kubik glida fram ur samma kurva xⁿ. Roten ur x är bara punkten n = 1/2.',
         fil: 'data/visualiseringar/ma1c-1.8.js'
     },
     'ma1c-3.4': {

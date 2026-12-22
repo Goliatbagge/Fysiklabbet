@@ -170,7 +170,7 @@
     var DECADES = [
         {
             key: 'atom', n: -10, a: 1, name: 'en atom',
-            caption: 'Ungefär så stor är en atom – en kärna omgiven av ett elektronmoln.',
+            caption: 'Ungefär så stor är en atom, en kärna omgiven av ett elektronmoln.',
             draw: function (g) {
                 [0, 60, 120].forEach(function (rot) {
                     g.appendChild(svgEl('ellipse', {
@@ -191,7 +191,7 @@
         },
         {
             key: 'virus', n: -8, a: 3, name: 'ett virus',
-            caption: 'Ett virus – så litet att det bara syns i ett elektronmikroskop.',
+            caption: 'Ett virus. Det är så litet att det bara syns i ett elektronmikroskop.',
             draw: function (g) {
                 var R = 44;
                 g.appendChild(svgEl('circle', { cx: 0, cy: 0, r: R, fill: INK_FAINT2, stroke: INK, 'stroke-width': 1.6 }));
@@ -232,7 +232,7 @@
         },
         {
             key: 'human', n: 0, a: 1.8, name: 'en människa',
-            caption: 'En människa – vår egen vardagliga skala.',
+            caption: 'En människa, vår egen vardagliga skala.',
             draw: function (g) {
                 g.appendChild(svgEl('circle', { cx: 0, cy: -56, r: 13, fill: INK }));
                 g.appendChild(svgEl('path', {
@@ -335,7 +335,7 @@
         },
         {
             key: 'milkyway', n: 21, a: 1, name: 'Vintergatan',
-            caption: 'Vintergatan – vår galax, med hundratals miljarder stjärnor.',
+            caption: 'Vintergatan, vår galax, med hundratals miljarder stjärnor.',
             draw: function (g) {
                 g.appendChild(svgEl('path', { d: spiralPathD(1.4, 90, 48, 0), fill: 'none', stroke: INK_SOFT, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
                 g.appendChild(svgEl('path', { d: spiralPathD(1.4, 90, 48, Math.PI), fill: 'none', stroke: INK_SOFT, 'stroke-width': 2.4, 'stroke-linecap': 'round' }));
@@ -360,9 +360,9 @@
 
     // ── Sökuppdrag ──────────────────────────────────────────────────────
     var MISSIONS = [
-        { text: 'Hitta en atom', a: 1, n: -10, tol: 0.3, found: 'Så liten är en atom – kärnan omgiven av ett elektronmoln.' },
-        { text: 'Hitta en stad', a: 5, n: 3, tol: 0.3, found: 'Nu är du på en stads skala – hustaken sträcker sig kilometervis.' },
-        { text: 'Hitta månens bana', a: 3, n: 8, tol: 0.3, found: 'Så långt är det till månen – omkring 3,8 · 10<sup>8</sup> m.' }
+        { text: 'Hitta en atom', a: 1, n: -10, tol: 0.3, found: 'Så liten är en atom, med kärnan omgiven av ett elektronmoln.' },
+        { text: 'Hitta en stad', a: 5, n: 3, tol: 0.3, found: 'Nu är du på en stads skala. Hustaken sträcker sig kilometervis.' },
+        { text: 'Hitta månens bana', a: 3, n: 8, tol: 0.3, found: 'Så långt är det till månen, omkring 3,8 · 10<sup>8</sup> m.' }
     ];
     MISSIONS.forEach(function (m) { m.L = m.n + Math.log10(m.a); });
 
@@ -402,7 +402,7 @@
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Zoomresan – grundpotensform';
+        title.textContent = 'Zoomresan: grundpotensform';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -540,7 +540,7 @@
         convInput.className = 'lab-graf-num';
         convInput.style.width = '170px';
         convInput.style.textAlign = 'left';
-        convInput.placeholder = 't.ex. 45000 eller 0,0007';
+        convInput.placeholder = 'till exempel 45000 eller 0,0007';
         convInput.setAttribute('aria-label', 'Skriv ett eget tal att omvandla');
         convInputRow.appendChild(convInput);
         var convBtn = document.createElement('button');
@@ -560,7 +560,7 @@
             var parsed = parseToGrundpotens(raw);
             if (!parsed) {
                 convResult.textContent = '';
-                convNote.textContent = 'Kunde inte tolka talet – skriv t.ex. 384000000 eller 0,0009.';
+                convNote.textContent = 'Kunde inte tolka talet. Skriv till exempel 384000000 eller 0,0009.';
                 return;
             }
             var aTex = texFromDot(parsed.aStr);
@@ -738,10 +738,10 @@
             { n: 4, label: '4 · Prefixen' }
         ];
         var INSTR = {
-            1: 'Dra i glidaren – eller tryck <em>×10</em>/<em>÷10</em> – och res genom skalorna, från atomens inre till Vintergatans yttre kant.',
+            1: 'Dra i glidaren, eller tryck på <em>×10</em> och <em>÷10</em>, och res genom skalorna, från atomens inre till Vintergatans yttre kant.',
             2: 'Välj ett tal (eller skriv ett eget) och se det skrivas om i grundpotensform, steg för steg. Zoomvyn hoppar dit.',
             3: 'Ställ in glidaren så nära målvärdet som möjligt för varje uppdrag. Kommer du inom räckhåll blir det klart.',
-            4: 'Prefixen ersätter tiopotensen framför en enhet. De är markerade på skalan nedanför – dra glidaren eller tryck på ett prefix för att hoppa dit.'
+            4: 'Prefixen ersätter tiopotensen framför en enhet. De är markerade på skalan nedanför. Dra i glidaren eller tryck på ett prefix för att hoppa dit.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -862,7 +862,7 @@
                 if (!missionDone[i] && Math.abs(state.n - m.L) <= m.tol) missionDone[i] = true;
                 var mr = missionRows[i];
                 mr.dot.style.background = missionDone[i] ? GOOD : 'var(--lab-line-strong)';
-                mr.txt.innerHTML = m.text + (missionDone[i] ? ' – klart! ' + m.found : '');
+                mr.txt.innerHTML = m.text + (missionDone[i] ? '. Klart! ' + m.found : '');
                 mr.row.style.background = missionDone[i] ? 'var(--lab-bg-raised)' : '';
             });
         }

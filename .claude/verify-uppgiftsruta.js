@@ -206,7 +206,7 @@ async function matPenna(page, i, smal) {
       let fas = 'sidan';
       try {
         if (t.typ === 'teori') {
-          await page.goto('http://localhost:8000/katalog.html?id=' + t.id, { waitUntil: 'domcontentloaded' });
+          await page.goto((process.env.BAS || 'http://localhost:8000/') + 'katalog.html?id=' + t.id, { waitUntil: 'domcontentloaded' });
           await page.waitForSelector('.lab-article-body', { timeout: 20000 });
           await page.waitForTimeout(1500);
           laddadNp = false;
@@ -221,7 +221,7 @@ async function matPenna(page, i, smal) {
         } else {
           const hash = '#' + t.prov + ':' + t.nr;
           if (!laddadNp) {
-            await page.goto('http://localhost:8000/np.html' + hash, { waitUntil: 'domcontentloaded' });
+            await page.goto((process.env.BAS || 'http://localhost:8000/') + 'np.html' + hash, { waitUntil: 'domcontentloaded' });
             laddadNp = true;
           } else {
             await page.evaluate(h => { location.hash = h; }, hash);

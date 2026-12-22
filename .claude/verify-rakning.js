@@ -45,6 +45,10 @@ const UNDANTAG = [
     ['ma3c-6.4', '\\ \\frac{585^\\circ}{2} = 22{,}5^\\circ'],
     // Saras felräkning, som uppgiften ber eleven granska.
     ['ma1a-1.4', '\\dfrac{1}{3} + \\dfrac{1}{4} = \\dfrac{2}{7}'],
+    // Avsnittet lär ut just regeln att 24 / 6 · 2 räknas från vänster. Skriptet
+    // läser annars allt efter snedstrecket som nämnare (se term()).
+    ['ma1c-1.10', '24 / 6 \\cdot 2 = 4 \\cdot 2'],
+    ['ma1c-1.10', '36 / 6 \\cdot 3 = 6 \\cdot 3'],
 ];
 
 // ÖVERSLAG: 19 · 395 ≈ 20 · 400. Ett ≈ där högerledet har lika många tal

@@ -2993,7 +2993,7 @@ Luften sätts på två ställen — rör dem bara med den här regeln i huvudet:
    ändra den andra**, annars flyttar sig hela sidans vertikala rytm.
    (Marginaler kollapsar mot grannens marginal, padding gör det inte —
    därför räcker det inte att bara lägga på padding.)
-2. **`scaleDownDisplay()`** i `katalog.html` och `avsnitt.html` skalar ned
+2. **`skalaNed()`** i `formelpassning.js` skalar ned
    en formel som är för bred och sätter då rutans höjd själv. Höjden ska
    räknas på INNEHÅLLETS höjd (`scrollHeight`), aldrig på `.katex`
    `offsetHeight` — den saknar överhänget, och det var precis så `a`:et
@@ -3012,6 +3012,14 @@ det går att dra fram.
 formel (nästlade bråk, höga rottecken, `\begin{array}` med bråk på sista
 raden). Mätningen är geometrisk och kan i teorin missa ett tecken vars
 glyf sticker längre ned än sin ruta.
+
+**Breda formler bryts av `formelpassning.js`** (katalogen och
+avsnittssidan, 2026-12-22): vid pilar och `\qquad`, sedan vid
+likhetstecknen, och först därefter skalas formeln ned (aldrig under 55 %,
+då rullar den i stället i sin egen ruta). Klassen `.en-rad` stänger av
+webbläsarens egen brytning, som annars delar formeln mitt i en produkt så
+att bråken krockar. Ta inte bort den klassen. En kedja med likhetstecken
+behöver alltså inte delas för hand för mobilens skull.
 
 ### Mätvärdesklammern: ett värde per rad, alltid
 

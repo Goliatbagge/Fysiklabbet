@@ -147,7 +147,7 @@ function mal(t) {
       const m = mal(t);
       let r;
       try {
-        await page.goto('http://localhost:8000/' + m.url, { waitUntil: 'domcontentloaded' });
+        await page.goto((process.env.BAS || 'http://localhost:8000/') + m.url, { waitUntil: 'domcontentloaded' });
         await page.waitForSelector(m.vanta, { timeout: 20000 });
         await page.waitForTimeout(1200);
         // Fäll ut härledningar och andra dropdowns så även deras formler mäts,
@@ -181,7 +181,7 @@ function mal(t) {
   if (fel) {
     console.log('\n' + fel + ' klippt(a) formler i ' + granskade + ' granskade sidor.');
     console.log('Formeln kapas av sin egen ruta. Kontrollera --katex-luft-botten '
-      + 'i styles-laborans.css\noch scaleDownDisplay() i katalog.html/avsnitt.html.');
+      + 'i styles-laborans.css\noch skalaNed() i formelpassning.js.');
     process.exit(1);
   }
   console.log('ok    inga klippta block-formler (' + granskade + ' sidor).');

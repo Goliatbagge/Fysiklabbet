@@ -556,6 +556,10 @@
         '  transform-box:fill-box;transform-origin:center;}',
         '.ms-tm-grupp.ms-tm-hover .ms-tm-sym,',
         '.ms-tm-grupp.ms-tm-vald .ms-tm-sym{transform:scale(1.35);fill:var(--tmf);}',
+        /* på telefon krymper figuren till halva storleken: talen förstoras */
+        '@media (max-width:600px){.ms-tm-tal>text,.ms-tm-tal>.ms-tm-brak,.ms-tm-extra text{',
+        '  transform-box:fill-box;transform-origin:center;transform:scale(1.35);}',
+        '  .ms-tm-sym{transform:scale(1.25);}}',
         '.ms-tm-extra{opacity:0;transition:opacity .35s ease;pointer-events:none;}',
         '.ms-tm-grupp.ms-tm-vald .ms-tm-extra{opacity:1;}',
         '.ms-tm-panel{margin-top:10px;font-family:' + FONT + ';font-style:normal;',
@@ -7558,44 +7562,44 @@
               farg: '#7b52c4', namn: 'Reella tal',
               aria: 'Reella tal, R. Klicka för fler exempel.',
               besk: 'Alla tal som finns på tallinjen. Här ingår även de ' +
-                    'irrationella talen — tal som inte kan skrivas som bråk ' +
-                    'och vars decimalutveckling är oändlig utan att upprepa sig.',
+                    'irrationella talen, alltså tal som inte kan skrivas som ett ' +
+                    'bråk med heltal.',
               ring: 'I den yttersta ringen ligger tal som är reella men inte ' +
                     'rationella: π, √3, √2 och −π.',
               kedja: 'ℝ rymmer alla de andra talmängderna: ℚ, ℤ och ℕ.',
-              extra: [{ t: '√2', x: 80, y: 120 }, { t: '−π', x: 150, y: 40 }] },
+              extra: [{ t: '√2', x: 112, y: 52 }, { t: '−π', x: 235, y: 30 }] },
             { id: 'Q', sym: 'ℚ', symX: 118, symY: 136, symSize: 16,
               e: [255, 126, 165, 84], inre: [290, 130, 112, 60],
               farg: '#2563c9', namn: 'Rationella tal',
               aria: 'Rationella tal, Q. Klicka för fler exempel.',
-              besk: 'Alla tal som kan skrivas som ett bråk — en kvot av två ' +
-                    'heltal. Även tal med ändligt antal decimaler, som 0,25, ' +
+              besk: 'Alla tal som kan skrivas som ett bråk med heltal i ' +
+                    'täljaren och nämnaren. Även tal med ändligt antal decimaler, som 0,25, ' +
                     'är rationella.',
               ring: 'Mellan ℚ och ℤ ligger rationella tal som inte är heltal: ' +
                     '<sup>2</sup>⁄<sub>3</sub>, −<sup>5</sup>⁄<sub>9</sub>, ' +
                     '0,25 och −1,5.',
               kedja: 'Alla heltal och naturliga tal är också rationella.',
-              extra: [{ t: '0,25', x: 168, y: 130 }, { t: '−1,5', x: 240, y: 58 }] },
+              extra: [{ t: '0,25', x: 198, y: 74 }, { t: '−1,5', x: 268, y: 60 }] },
             { id: 'Z', sym: 'ℤ', symX: 202, symY: 140, symSize: 15,
               e: [290, 130, 112, 60], inre: [322, 133, 62, 38],
               farg: '#1f7a4d', namn: 'Heltal',
               aria: 'Heltal, Z. Klicka för fler exempel.',
-              besk: 'Samtliga heltal — de negativa, nollan och de positiva.',
+              besk: 'Samtliga heltal: de negativa, nollan och de positiva.',
               ring: 'Mellan ℤ och ℕ ligger de negativa heltalen: −2, −7, ' +
                     '−11 och −573.',
               kedja: 'Alla naturliga tal är också heltal, och varje heltal ' +
                      'är i sin tur rationellt och reellt.',
-              extra: [{ t: '−7', x: 300, y: 86 }, { t: '−573', x: 300, y: 185 }] },
+              extra: [{ t: '−7', x: 300, y: 86 }, { t: '−573', x: 296, y: 184 }] },
             { id: 'N', sym: 'ℕ', symX: 273, symY: 142, symSize: 14,
               e: [322, 133, 62, 38], inre: null,
               farg: '#c0392b', namn: 'Naturliga tal',
               aria: 'Naturliga tal, N. Klicka för fler exempel.',
-              besk: 'Alla icke-negativa heltal: 0, 1, 2, 3 … och så vidare.',
+              besk: 'Alla heltal som inte är negativa: 0, 1, 2, 3 och så vidare.',
               ring: 'I den innersta ringen ser du de naturliga talen 0, 2, ' +
                     '6, 9 och 31.',
               kedja: 'Varje naturligt tal är också ett heltal (ℤ), ett ' +
                      'rationellt tal (ℚ) och ett reellt tal (ℝ).',
-              extra: [{ t: '0', x: 302, y: 148 }, { t: '31', x: 338, y: 114 }] }
+              extra: [{ t: '0', x: 302, y: 148 }, { t: '31', x: 329, y: 112 }] }
         ];
 
         // En ellips som sluten path-subbana (för evenodd-ringar).
@@ -7646,16 +7650,16 @@
 
         // Exempeltalen ur den gamla figuren — alltid synliga, i bläck.
         svgDelar.push(
-            '<g fill="#1f2530" pointer-events="none">' +
+            '<g class="ms-tm-tal" fill="#1f2530" pointer-events="none">' +
             '<text x="62" y="66" font-size="16" text-anchor="middle">π</text>' +
-            '<text x="60" y="190" font-size="15" text-anchor="middle">√3</text>' +
-            '<text x="140" y="81" font-size="13" text-anchor="middle">2</text>' +
-            '<line x1="132" y1="85.5" x2="148" y2="85.5" stroke="#1f2530" stroke-width="1.2"/>' +
-            '<text x="140" y="99" font-size="13" text-anchor="middle">3</text>' +
-            '<text x="124" y="172" font-size="14" text-anchor="end">−</text>' +
-            '<text x="136" y="163" font-size="13" text-anchor="middle">5</text>' +
-            '<line x1="128" y1="167.5" x2="144" y2="167.5" stroke="#1f2530" stroke-width="1.2"/>' +
-            '<text x="136" y="181" font-size="13" text-anchor="middle">9</text>' +
+            '<text x="72" y="172" font-size="15" text-anchor="middle">√3</text>' +
+            '<g class="ms-tm-brak"><text x="148" y="85" font-size="13" text-anchor="middle">2</text>' +
+            '<line x1="140" y1="89.5" x2="156" y2="89.5" stroke="#1f2530" stroke-width="1.2"/>' +
+            '<text x="148" y="103" font-size="13" text-anchor="middle">3</text></g>' +
+            '<g class="ms-tm-brak"><text x="146" y="171" font-size="14" text-anchor="end">−</text>' +
+            '<text x="157" y="162" font-size="13" text-anchor="middle">5</text>' +
+            '<line x1="149" y1="166.5" x2="165" y2="166.5" stroke="#1f2530" stroke-width="1.2"/>' +
+            '<text x="157" y="180" font-size="13" text-anchor="middle">9</text></g>' +
             '<text x="243" y="97" font-size="15" text-anchor="middle">−11</text>' +
             '<text x="237" y="168" font-size="15" text-anchor="middle">−2</text>' +
             '<text x="303" y="125" font-size="15" text-anchor="middle">2</text>' +
@@ -7684,14 +7688,13 @@
             'Talmängderna ligger inuti varandra: varje naturligt tal är också ' +
             'ett heltal, varje heltal är också ett rationellt tal och varje ' +
             'rationellt tal är också ett reellt tal. ' +
-            '<b>Peka på figuren och klicka på en talmängd</b> för att se fler ' +
-            'tal som ingår i den.';
+            '<b>Klicka på en talmängd</b> för att se fler tal som ingår i den.';
 
         var vald = null;
         function visaPanel(s) {
             if (!s) { panel.innerHTML = STANDARDTEXT; return; }
             panel.innerHTML =
-                '<b style="color:' + s.farg + '">' + s.sym + ' — ' + s.namn +
+                '<b style="color:' + s.farg + '">' + s.sym + ' &nbsp;' + s.namn +
                 '</b><br>' + s.besk + ' ' + s.ring + ' ' + s.kedja;
         }
         visaPanel(null);

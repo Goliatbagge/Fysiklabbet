@@ -272768,7 +272768,7 @@ Efter 6 månader är skulden inte riktigt dubbelt så stor, men efter 7 månader
             level: 3,
             hjalpmedel: 'räknare',
             question: `En tvättmaskin kostar 9 990 kr kontant. Med avbetalning betalar man 36 gånger 349 kr, och det tillkommer en uppläggningsavgift på 495 kr och en aviavgift på 39 kr i månaden. Hur mycket dyrare blir den, i kronor och i procent?`,
-            answer: { value: 4473, unit: 'kr' },
+            answer: { value: 4473, unit: 'kr' }, delsvar: [{ value: 4473, unit: 'kr', etikett: 'dyrare i kronor' }, { value: 45, unit: '%', etikett: 'dyrare i procent' }],
             solution: `Totalt betalas
 
 $$ 36 \\cdot 349\\ \\mathrm{kr} + 36 \\cdot 39\\ \\mathrm{kr} + 495\\ \\mathrm{kr} = 14\\,463\\ \\mathrm{kr} $$

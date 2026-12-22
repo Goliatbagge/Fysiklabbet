@@ -35,11 +35,13 @@ for (const [id, lista] of Object.entries(D)) {
     const a = u.answer;
     if (!a || harDeluppgifter(q)) return;
     const enhet = (a.unit || '').trim();
+    // Har uppgiften flera svarsrutor räcker det att en av dem tar emot andelen.
+    const andelsRuta = (u.delsvar || []).some(d => (d.unit || '').trim() === '%');
     const andelsSvar = enhet === '%' || enhet === '';
     const var_ = `${id} uppgift ${i + 1}`;
-    if (ANDEL.test(q) && !andelsSvar)
+    if (ANDEL.test(q) && !andelsSvar && !andelsRuta)
       fel.push(`${var_}: frågan ber om en andel ("${q.match(ANDEL)[0]}") men facit är i ${enhet}`);
-    else if (PROCENT.test(q) && enhet !== '%')
+    else if (PROCENT.test(q) && enhet !== '%' && !andelsRuta)
       fel.push(`${var_}: frågan ber om procent men facit är i ${enhet || '(utan enhet)'}`);
     else if (MANGD.test(q) && andelsSvar)
       fel.push(`${var_}: frågan ber om en mängd ("${q.match(MANGD)[0]}") men facit är ${enhet || 'utan enhet'}`);

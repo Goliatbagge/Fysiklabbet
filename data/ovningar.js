@@ -21593,7 +21593,7 @@ Rimlighet: varje kedja bär halva tyngden, 29,46 N, med sin lodräta komposant. 
         },
         {
             level: 1,
-            question: `En lampa hänger stilla i två rep enligt figuren. Rep 1 bildar vinkeln 60° och rep 2 vinkeln 30° med det vågräta. Spännkraften i rep 1 är 30 N. Hur stor del av lampans tyngd bär rep 1, det vill säga hur stor är den **lodräta** komposanten av spännkraften i rep 1? Ange svaret i N.
+            question: `En lampa hänger stilla i två rep enligt figuren. Rep 1 bildar vinkeln 60° och rep 2 vinkeln 30° med det vågräta. Spännkraften i rep 1 är 30 N. Hur stor är den **lodräta** komposanten av spännkraften i rep 1, alltså den kraft uppåt som rep 1 bär lampan med? Ange svaret i N.
 
 ${makeHangingRopes({ angL: 60, angR: 30, ropeLabels: ['rep 1', 'rep 2'] })}`,
             answer: { value: 26, unit: 'N', tol: 0.03 },
@@ -55587,8 +55587,9 @@ Här minskar bindningsenergin. Tre heliumkärnor väger mer än kolkärnan, så 
 
 ${makeDiagram({ xMax: 260, yMin: 7, yMax: 9, xTicks: [0, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 220, 240, 260], yTicks: [7, 7.2, 7.4, 7.6, 7.8, 8, 8.2, 8.4, 8.6, 8.8, 9], xLabel: '<tspan font-style="italic">A</tspan>', yLabel: '<tspan font-style="italic">E</tspan>/<tspan font-style="italic">A</tspan> (MeV)', paths: [{ points: [[40, 8.634], [42.5, 8.666], [45, 8.692], [47.5, 8.712], [50, 8.729], [52.5, 8.741], [55, 8.750], [57.5, 8.756], [60, 8.760], [62.5, 8.761], [65, 8.760], [67.5, 8.757], [70, 8.753], [72.5, 8.747], [75, 8.740], [77.5, 8.732], [80, 8.722], [82.5, 8.712], [85, 8.700], [87.5, 8.688], [90, 8.676], [92.5, 8.662], [95, 8.648], [97.5, 8.633], [100, 8.618], [102.5, 8.603], [105, 8.587], [107.5, 8.570], [110, 8.554], [112.5, 8.537], [115, 8.519], [117.5, 8.502], [120, 8.484], [122.5, 8.466], [125, 8.448], [127.5, 8.430], [130, 8.411], [132.5, 8.392], [135, 8.374], [137.5, 8.355], [140, 8.336], [142.5, 8.316], [145, 8.297], [147.5, 8.278], [150, 8.259], [152.5, 8.239], [155, 8.220], [157.5, 8.200], [160, 8.181], [162.5, 8.161], [165, 8.142], [167.5, 8.122], [170, 8.103], [172.5, 8.083], [175, 8.063], [177.5, 8.044], [180, 8.024], [182.5, 8.005], [185, 7.985], [187.5, 7.966], [190, 7.946], [192.5, 7.927], [195, 7.907], [197.5, 7.888], [200, 7.868], [202.5, 7.849], [205, 7.829], [207.5, 7.810], [210, 7.791], [212.5, 7.772], [215, 7.752], [217.5, 7.733], [220, 7.714], [222.5, 7.695], [225, 7.676], [227.5, 7.657], [230, 7.638], [232.5, 7.619], [235, 7.600], [237.5, 7.582], [240, 7.563], [242.5, 7.544], [245, 7.526], [247.5, 7.507], [250, 7.488]] }] })}
 
-En kärna med masstalet 240 klyvs i två lika stora delar. Bestäm med hjälp av grafen ungefär hur stor andel av kärnans massa som omvandlas till energi, och uppskatta hur mycket energi som frigörs när $1{,}0\\ \\mathrm{kg}$ av ämnet klyvs på detta sätt. Svara i joule.`,
+En kärna med masstalet 240 klyvs i två lika stora delar. Bestäm med hjälp av grafen ungefär hur stor andel av kärnans massa som omvandlas till energi, och uppskatta hur mycket energi som frigörs när $1{,}0\\ \\mathrm{kg}$ av ämnet klyvs på detta sätt. Svara i procent och i joule.`,
             answer: { value: 9e13, unit: 'J', tol: 0.15 },
+            delsvar: [{ value: 0.1, unit: '%', tol: 0.15, etikett: 'andel av massan' }, { value: 9e13, unit: 'J', tol: 0.15, etikett: 'energi' }],
             solution: `**Frigjord energi per nukleon.** De två delarna får masstalet $\\dfrac{240}{2} = 120$ var. Vi läser av
 
 - $7{,}6\\ \\mathrm{MeV}$ per nukleon när $A = 240$

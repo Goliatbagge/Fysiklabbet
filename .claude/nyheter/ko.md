@@ -15,6 +15,12 @@ Format per post:
 - **Statisk elektricitet gör glas mindre halt: släta ytor laddas upp mer och fastnar (Peng, Demirkurt, Roch, Brouwer, Weber och Bonn, Amsterdam)** **[BREVTEASER]** (nominerad 2026-12-20 när flytvästen löstes in 2026-12-21: att grövre glas glider lättare för att det laddas upp mindre är oväntat och går att säga i en mening; PRL med öppet förtryck arXiv:2606.02128, titeln kontrollerad 2026-12-20; vänta någon vecka efter friktion 2026-12-02 och ellära 2026-12-21) — mekanik/friktion + elektrostatik: grövre glaskulor gav cirka 30 % lägre friktion i torr luft, släta ytor samlar mer laddning, mjuk röntgen joniserar gasen och tar bort skillnaden. L. Peng m.fl., ”Roughness-Controlled Tribocharging Governs Friction in Dry Glass Contacts”, Phys. Rev. Lett. 137, 256202 (15 december 2026), DOI 10.1103/9cl1-ztw6; öppet förtryck arXiv:2606.02128 (ej läst). OBS friktion 2026-12-02 och triboladdning 2026-10-24, vänta någon vecka. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-static-electricity-surfaces-slippery.html
   (tillagd 2026-12-19)
 
+- **Dubbelneutronstjärna i extremt elliptisk bana: millisekundpulsaren PSR J0653+0443 (FAST, JinLin Han m.fl.)** — astronomi/gravitation, Keplerbanor, periastronvridning, förmörkelse 85 s, supernovaspark. Nature Physics (4 december 2026), DOI 10.1038/s41567-026-03535-6, exklusiv licens (betalvägg), inget arXiv-förtryck hittat 2026-12-22; läs inte förrän fulltext finns. Källa (Phys.org 2026-12-21): https://phys.org/news/2026-12-astronomers-pulsar-unusually-elongated-orbit.html
+  (tillagd 2026-12-22)
+
+- **Ljus styr hur en halvledarkristall deformeras (Osaka, Nagoya och Tsinghua, zinkoxid och dislokationer)** — materialfysik/mekanik, plastisk deformation. Advanced Materials, DOI 10.1002/adma.76168. Originalet ej kontrollerat; OBS materialfysik 2026-12-19. Källa (Phys.org 2026-12-21): https://phys.org/news/2026-12-semiconductors-deform.html
+  (tillagd 2026-12-22)
+
 - **En grundregel för hur magnetiska minnen växlar: alla symmetrier mellan önskat och oönskat läge måste brytas (HKUST, Fu Xizhi och Liu Junwei, med Tsinghua)** — magnetism/spinntronik, ferromagneter, antiferromagneter och altermagneten CrSb. Phys. Rev. Lett. (2026), DOI 10.1103/5yxg-sgn1. Originalet ej läst (leta arXiv-förtryck). Källa (Phys.org 2026-12-18): https://phys.org/news/2026-12-physicists-uncover-fundamental-magnetic-memory.html
   (tillagd 2026-12-21)
 

@@ -107,6 +107,76 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-23-novan-som-kommer-tillbaka",
+    date: "2026-12-23",
+    title: "En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035",
+    deck: "I april 2026 blossade en okänd stjärna upp i Vintergatans plan. När astronomer letade i gamla mätdata visade det sig att samma stjärna hade gjort nästan likadant 2017. Det är en återkommande nova: en vit dvärg som om och om igen samlar på sig gas från en granne tills ytan exploderar. Bara tio sådana var kända i vår galax.",
+    category: "Astronomi",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-23-novan-som-kommer-tillbaka.jpg",
+    imageAlt: "Konstnärlig illustration mot en mörk stjärnhimmel. Till vänster en stor, glödande orangegul stjärna. En ström av rödaktig gas går från den till en platt, röd skiva till höger, och i skivans mitt lyser en liten, intensivt vit punkt omgiven av ett blåvitt moln som kastas utåt.",
+    imageCredit: "Illustration: International Gemini Observatory/NOIRLab/NSF/AURA/M. Garlick, M. Zamani (CC BY 4.0), via Wikimedia Commons. Utsnitt. Bilden föreställer en annan återkommande nova, LMC 1968-12a i Stora magellanska molnet, inte AT 2026lck.",
+    tags: ["astronomi", "nova", "återkommande nova", "vit dvärg", "dubbelstjärna", "fusion", "magnitud", "dopplereffekt", "spektrallinjer", "interstellärt stoft", "vintergatan"],
+    sources: [
+      { name: "Phys.org: Rare Milky Way nova erupts twice in less than a decade (21 december 2026)", url: "https://phys.org/news/2026-12-rare-milky-nova-erupts-decade.html" },
+      { name: "arXiv: förtrycket arXiv:2612.13832 i fulltext (öppet)", url: "https://arxiv.org/abs/2612.13832" }
+    ],
+    research: {
+      citation: "D. Frostig, V. R. Karambelkar, K. De m.fl., ”AT 2026lck: A New Galactic Recurrent Nova”, förtryck arXiv:2612.13832 (8 december 2026), inskickad till The Astrophysical Journal och ännu inte granskad.",
+      url: "https://arxiv.org/abs/2612.13832"
+    },
+    larare: {
+      moment: [
+        { label: "Spektrallinjer", href: "katalog.html?id=fy2-4.7" },
+        { label: "Ljudfrekvens och dopplereffekt", href: "katalog.html?id=fy2-2.12" },
+        { label: "Massdefekt och bindningsenergi", href: "katalog.html?id=fy1-9.2" },
+        { label: "Mäta avstånd i rymden", href: "katalog.html?id=fy2-5.2" },
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" }
+      ],
+      fragor: [
+        "Novan blev ungefär sju magnituder ljusare än i viloläget. Varje steg på fem magnituder betyder att ljusstyrkan ändras 100 gånger, så förhållandet blir $\\dfrac{I_1}{I_2} = 10^{0{,}4 \\cdot \\Delta m}$. Hur många gånger ljusare blev stjärnan? Varför använder astronomer en logaritmisk skala i stället för att ange ljusstyrkan direkt?",
+        "Väte sänder ut en röd spektrallinje vid våglängden 656,3 nm. I novans spektrum absorberade gas som rörde sig mot oss med farten 1 500 km/s. Använd $\\dfrac{\\Delta \\lambda}{\\lambda} = \\dfrac{v}{c}$ och beräkna vid vilken våglängd absorptionen hamnar. Varför hamnar den på den blå sidan av linjen och inte på den röda?",
+        "Enligt de modeller forskarna använder måste den vita dvärgen samla in mellan $2 \\cdot 10^{-8}$ och $2{,}5 \\cdot 10^{-7}$ solmassor gas per år för att explodera var 9,3:e år. Hur mycket gas samlas då mellan två utbrott? Jämför med jordens massa, som är $3{,}0 \\cdot 10^{-6}$ solmassor. Varför behöver en tyngre vit dvärg mindre gas innan vätet tänds?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Den 23 april 2026 upptäckte en automatisk himmelsövervakning vid Palomarobservatoriet i Kalifornien en ljuspunkt som inte borde finnas där. Under de följande veckorna blev den omkring sju magnituder ljusare, vilket motsvarar ungefär 630 gånger så starkt ljus som tidigare. Objektet fick namnet AT 2026lck. När forskare letade i äldre mätdata från samma punkt på himlen hittade de ett nästan identiskt utbrott från 2017. Stjärnan har alltså exploderat två gånger med drygt nio års mellanrum. Upptäckten beskrivs i en studie av Danielle Frostig vid Center for Astrophysics | Harvard &amp; Smithsonian i USA och 21 kolleger. Studien publicerades som förtryck den 8 december och är inskickad till tidskriften <em>The Astrophysical Journal</em>, men den har ännu inte granskats av andra forskare.' },
+
+      { type: 'h2', text: 'En stjärna som spränger bort sin egen yta' },
+      { type: 'p', html: 'En nova uppstår i ett dubbelstjärnesystem där den ena stjärnan är en vit dvärg, den utbrända kärnan efter en död stjärna. En vit dvärg har ungefär lika mycket massa som solen men är inte mycket större än jorden, så gravitationen vid ytan är enorm. Om den andra stjärnan ligger tillräckligt nära drar den vita dvärgen över gas från den. Gasen, som mest består av väte, virvlar först runt i en skiva och lägger sig sedan som ett allt tjockare lager på dvärgens yta.' },
+      { type: 'p', html: 'Längst ner i lagret stiger trycket och temperaturen. Till slut börjar vätet fusionera till helium. Det sker inte lugnt som i solens inre. Gasen är så hårt hoppressad att den inte kan utvidga sig och svalna, som gasen i solen gör. Fusionen värmer gasen, värmen snabbar på fusionen, och processen skenar iväg. Lagret exploderar och slungas ut i rymden, och systemet lyser under några veckor eller månader starkare än förut. Den vita dvärgen själv överlever. Till skillnad från en supernova sprängs bara ytskiktet bort, och dvärgen kan genast börja samla ny gas.' },
+      { type: 'p', html: 'Alla novor tros därför komma tillbaka, men för de flesta dröjer det mycket längre än ett människoliv. Bara i vissa system går det så fort att människor hinner se samma stjärna explodera två gånger. Sådana kallas återkommande novor. Av ungefär 400 kända novor i Vintergatan var bara tio bekräftat återkommande, och alla tio upptäcktes en gång i tiden av människor som tittade på himlen eller på fotografiska plåtar. AT 2026lck är den elfte, och den första som har hittats enbart med moderna automatiska kartläggningar av himlen.' },
+
+      { type: 'h2', text: 'Spåren från 2017 låg redan i arkiven' },
+      { type: 'p', html: 'Utbrottet 2026 nådde sitt ljusaste kring den 1 juni. Ljuskurvan hade tre toppar med svackor emellan, ett mönster som astronomer på engelska kallar <em>jitter</em>. Det tog omkring 53 dagar för novan att bli tre magnituder svagare än toppen, vilket är långsamt för en återkommande nova. Under hela förloppet tog forskarna nio spektrum i nära infrarött ljus och fyra i synligt ljus. De visade starka spektrallinjer från väte och helium, typiska för gas som en nova har kastat ut.' },
+      { type: 'p', html: 'Toppen 2017 hann ingen se. Men fyra olika projekt, bland dem den europeiska rymdsonden Gaia och NASA:s infraröda rymdteleskop NEOWISE, råkade mäta stjärnan medan den bleknade. Gaia registrerade dessutom ett grovt spektrum den 15 april 2017. Forskarna räknade fram hur ett sådant spektrum skulle ha sett ut för utbrottet 2026 vid samma tidpunkt efter starten, och det stämde nära med det som Gaia mätte nio år tidigare. Även ljuskurvorna stämmer: när de två utbrotten läggs ovanpå varandra skiljer de sig mindre än en halv magnitud under större delen av avklingningen. Det ger tiden mellan utbrotten, 9,3&nbsp;år.' },
+      { type: 'p', html: 'Bara en enda annan återkommande nova i Vintergatan, U Scorpii, kommer regelbundet tillbaka inom ungefär ett decennium. Gamla data antyder dessutom att något hände i systemet 1999–2000 och 2010, men forskarna kan inte säga om det var utbrott eller andra variationer. Fotografiska plåtar från 1888 och framåt visar inga utbrott, men de täcker bara en liten del av tiden.' },
+
+      { type: 'h2', text: 'Gasen kastas ut med över 2 000 kilometer i sekunden' },
+      { type: 'p', html: 'I spektrumet syns också hur fort den utkastade gasen rör sig. Flera linjer har en så kallad P&nbsp;Cygni-profil: en ljus emissionslinje med en mörk absorptionsdal bredvid, på den blå sidan. Dalen kommer från den del av gasmolnet som ligger mellan oss och stjärnan och rör sig mot oss. Gasen absorberar ljus med en bestämd våglängd i sitt eget system, men eftersom den rör sig mot oss ser vi absorptionen vid en kortare våglängd enligt dopplereffekten, $\\dfrac{\\Delta \\lambda}{\\lambda} = \\dfrac{v}{c}$. Absorptionen visade att gasen rörde sig mot oss med omkring 1&nbsp;500&nbsp;km/s under den första månaden och med omkring 2&nbsp;100&nbsp;km/s efter drygt två månader. Linjerna i sig var breda, med de snabbaste delarna upp till omkring 2&nbsp;200&nbsp;km/s, och de visar att det fanns både ett långsammare och ett snabbare utflöde.' },
+
+      { type: 'h2', text: 'Dold bakom Vintergatans stoft' },
+      { type: 'p', html: 'Med en största ljusstyrka på magnitud 13,6 i rött ljus syntes novan inte för blotta ögat, men den kunde följas med teleskop, även av amatörastronomer. Den ligger dessutom nära Vintergatans plan, där moln av interstellärt stoft, fina korn av bland annat kol och silikater, ligger mellan stjärnorna. Stoftet sprider och absorberar blått ljus mer än rött, så stjärnan ser både svagare och rödare ut än den är. Forskarna uppskattar att stoftet dämpar det synliga ljuset med omkring sex till sju magnituder, alltså flera hundra gånger. Ingen annan känd återkommande nova i Vintergatan ligger så djupt inne i stoft.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-23-novan-som-kommer-tillbaka-2.jpg', alt: 'Natthimmel över ett observatorium i bergen. Till vänster står en stor parabolantenn i grå metall på ett hus, med en nattsvart bergskedja i bakgrunden. Vintergatan går som ett ljust, stjärnfyllt band snett över himlen, genomskuret av mörka, oregelbundna fält.', caption: 'Vintergatan över La Silla-observatoriet i Chile. De mörka fälten i bandet är moln av stoft som skymmer stjärnorna bakom. Antennen till vänster är det svensk-europeiska teleskopet SEST. När bilden togs syntes också en annan nova i Vintergatan, Nova Centauri 2013.', credit: 'Foto: Y. Beletsky (LCO)/ESO (CC BY 4.0), via Wikimedia Commons.' },
+      { type: 'p', html: 'Stoftet gör också avståndet osäkert. Genom att jämföra med kartor över stoftet i Vintergatan och med hur stjärnan rör sig över himlen enligt Gaia kommer forskarna fram till att den ligger mellan 4 och 14&nbsp;kiloparsek bort, ungefär 13&nbsp;000 till 46&nbsp;000&nbsp;ljusår. Ljuset från utbrottet 2026 lämnade alltså stjärnan för mer än tiotusen år sedan.' },
+
+      { type: 'h2', text: 'En tung vit dvärg nära gränsen' },
+      { type: 'p', html: 'För att en nova ska komma tillbaka på bara nio år krävs två saker. Den vita dvärgen måste vara tung, eftersom en tyngre dvärg är mindre och har starkare gravitation vid ytan. Då når trycket i botten av gaslagret den nivå där vätet tänds redan när lagret är tunt. Dessutom måste gasen strömma in snabbt. Enligt de modeller forskarna jämför med måste den vita dvärgen ha minst omkring 1,1&nbsp;solmassor. Det är inte långt från Chandrasekhargränsen på ungefär 1,4&nbsp;solmassor, den största massa en vit dvärg kan ha.' },
+      { type: 'p', html: 'Om grannstjärnan vet forskarna lite. Ljuset från systemet mellan utbrotten passar antingen en stjärna som just börjat svälla upp mot att bli en röd jätte, tillsammans med en gasskiva, eller en enda, varmare ljuskälla, som kan vara en mycket ljusstark gasskiva. Det senare liknar tolkningen av den kända återkommande novan T Pyxidis. Att skilja på de två kräver nya mätningar när systemet säkert har lugnat ned sig. Återkommande novor studeras också för att de kan vara en möjlig väg till de supernovor av typ Ia som används för att mäta avstånd i universum, eftersom en vit dvärg som växer mot massgränsen till slut kan sprängas helt. Om dvärgarna i sådana system faktiskt växer är ännu en öppen fråga.' },
+
+      { type: 'h2', text: 'Många fler kan finnas' },
+      { type: 'p', html: 'Kartläggningar i synligt ljus hittar i dag omkring tio novor per år i Vintergatan, medan det uppskattningsvis inträffar mellan 26 och 46. Resten döljs av stoft eller inträffar när ingen tittar. Enligt en kommande studie som forskarna hänvisar till, och som ännu inte är publicerad, hittar sökningen i befintliga data bara omkring 15&nbsp;procent av alla system som liknar AT 2026lck. I andra galaxer, som Andromedagalaxen, är snabba återkommande novor betydligt vanligare bland de kända. Det tyder på att många fler finns i vår egen galax. Med nya instrument som Vera C. Rubin-observatoriet i Chile och teleskop som mäter i infrarött ljus, där stoftet skymmer mindre, hoppas forskarna hitta fler.' },
+      { type: 'quote', html: 'Resultaten tyder på att det finns en dold population av återkommande novor i Vintergatan med korta återkomsttider.', cite: 'Danielle Frostig och kollegerna i studien (översatt)' },
+      { type: 'p', html: 'Och om mönstret håller kommer AT 2026lck själv tillbaka. Med 9,3&nbsp;år mellan utbrotten bör nästa ske omkring år 2035, och den gången kan teleskopen vara riktade mot den redan från början.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Bokstäverna AT i namnet står för engelskans <em>astronomical transient</em>, ett tillfälligt fenomen på himlen. Namnet delas ut av en internationell databas så snart någon rapporterar ett nytt sådant objekt, innan man vet vad det är.',
+        'Magnitudskalan är baklänges och logaritmisk: ett större tal betyder en svagare stjärna, och fem magnituder motsvarar en faktor 100 i ljusstyrka. Sju magnituder blir därför ungefär 630 gånger.',
+        'Namnet nova kommer från latinets <em>nova stella</em>, ny stjärna. För blotta ögat ser det ut som om en ny stjärna tänds, men i själva verket är det en gammal, svag stjärna som tillfälligt lyser upp.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-22-myonen-som-mater-karnan",
     date: "2026-12-22",
     title: "Atomer med en myon i stället för en elektron gav det noggrannaste måttet hittills på berylliumkärnan",

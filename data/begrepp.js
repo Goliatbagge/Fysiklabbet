@@ -2532,6 +2532,30 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'aterkommande-nova',
+    term: 'Återkommande nova',
+    former: ['återkommande nova', 'återkommande novan', 'återkommande novor', 'återkommande novorna'],
+    kort: 'En nova som har setts explodera mer än en gång. Den vita dvärgen i systemet är så tung och samlar gas så snabbt att utbrotten kommer med bara några år eller decenniers mellanrum.',
+    relaterade: ['nova', 'vit-dvarg', 'ackretionsskiva', 'chandrasekhargransen'],
+    body: [
+      { type: 'p', html: 'En nova är ett utbrott på ytan av en vit dvärg, en utbränd stjärnrest som drar till sig gas från en granne i ett dubbelstjärnesystem. När gaslagret på ytan blivit tillräckligt tjockt tänds vätet i botten av lagret, och lagret sprängs bort. Den vita dvärgen överlever och börjar genast samla ny gas. Alla novor tros därför komma tillbaka förr eller senare, men för de flesta dröjer det så länge att ingen människa hinner se två utbrott från samma stjärna.' },
+      { type: 'p', html: 'I några system går det mycket fortare, och de kallas återkommande novor. Det krävs två saker. Den vita dvärgen måste vara tung, oftast över en solmassa och i en del system nära den övre gränsen på ungefär 1,4&nbsp;solmassor. En tyngre vit dvärg är nämligen mindre, så gravitationen vid ytan blir starkare, och trycket i gaslagret räcker för att tända vätet redan när lagret är tunt. Dessutom måste gasen strömma över snabbt från grannstjärnan. Jämför med en hink under en kran: ju mindre hinken är och ju mer kranen är öppen, desto oftare rinner den över.' },
+      { type: 'p', html: 'I Vintergatan är bara elva återkommande novor bekräftade. Den mest kända är T&nbsp;Coronae Borealis i Norra kronan, som har setts bryta ut 1866 och 1946. U&nbsp;Scorpii kommer tillbaka ungefär vart tionde år, oftare än nästan alla andra kända i Vintergatan. Många missas antagligen, eftersom stoft i Vintergatan skymmer dem eller för att utbrotten sker när ingen tittar. Astronomer studerar dem bland annat för att förstå om vita dvärgar kan växa så mycket att de till slut sprängs helt i en supernova.' }
+    ]
+  },
+  {
+    id: 'interstellart-stoft',
+    term: 'Interstellärt stoft',
+    former: ['interstellärt stoft', 'interstellära stoftet', 'interstellära stoftkorn', 'interstellära stoftkornen'],
+    kort: 'Mycket små korn av bland annat kol och silikater som svävar i rymden mellan stjärnorna. Stoftet dämpar och rodnar ljuset från stjärnor som ligger bakom det.',
+    relaterade: ['magnitud', 'aterkommande-nova'],
+    body: [
+      { type: 'p', html: 'Rymden mellan stjärnorna är nästan tom, men inte helt. Där finns tunn gas och dessutom stoft: korn som oftast är mindre än en tusendels millimeter och består av bland annat kol, silikater (samma slags ämnen som i sand och sten) och is. Kornen har bildats i de yttre lagren av gamla stjärnor och i stjärnexplosioner. En mörk natt syns stoftet med blotta ögat som de svarta fläckarna och banden i Vintergatan, där moln av stoft skymmer stjärnorna bakom.' },
+      { type: 'p', html: 'Stoftkornen sprider och absorberar ljus, och de påverkar blått ljus mer än rött, eftersom kornen är ungefär lika stora som ljusets våglängd eller mindre. En stjärna bakom ett stoftmoln ser därför både svagare och rödare ut än den egentligen är. Det liknar varför solen blir röd när den står lågt vid horisonten och ljuset passerar mycket luft, men där är det luftens molekyler som sprider det blå ljuset. Astronomer kallar dämpningen extinktion och mäter den i magnituder. Mot Vintergatans centrum kan stoftet dämpa det synliga ljuset med omkring 30&nbsp;magnituder, så att bara ungefär en foton på tusen miljarder (en biljon) kommer fram.' },
+      { type: 'p', html: 'Infrarött ljus har längre våglängd och tar sig mycket lättare genom stoftet. Därför använder astronomer infraröda teleskop för att se in i stoftmoln där nya stjärnor bildas och för att hitta stjärnor och utbrott som är dolda i synligt ljus. Stoftet är dessutom viktigt i sig: det är ur sådana korn som planeter, och till slut också vi själva, har byggts.' }
+    ]
+  },
+  {
     id: 'exoplanet',
     term: 'Exoplanet',
     former: ['exoplanet', 'exoplaneten', 'exoplaneter', 'exoplaneterna', 'exoplanetatmosfär', 'exoplanetatmosfärer'],

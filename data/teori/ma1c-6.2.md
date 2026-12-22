@@ -41,6 +41,37 @@ Hypotenusan är alltid längre än kateterna. När vi beräknar $\sin v$ och
 $\cos v$ dividerar vi alltså en kortare sida med en längre, och därför är
 värdena alltid mindre än 1.
 
+::: tips "Geometriska begrepp"
+Sidorna i en triangel är sträckor. Här är fyra begrepp som är bra att kunna
+skilja på. En streckad ände betyder att linjen eller strålen fortsätter.
+
+::: rutnat
+::: figur
+<svg viewBox="4 8 192 82" width="278" height="119" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rak linje genom punkterna A och B. Den är streckad i båda ändar, eftersom den fortsätter åt båda hållen."><line x1="36" y1="75.6" x2="10" y2="86" stroke="#1f2530" stroke-width="2" stroke-dasharray="5 4"/><line x1="36" y1="75.6" x2="164" y2="24.4" stroke="#1f2530" stroke-width="2"/><line x1="164" y1="24.4" x2="190" y2="14" stroke="#1f2530" stroke-width="2" stroke-dasharray="5 4"/><circle cx="66" cy="63.6" r="3.6" fill="#1f5fa8"/><text x="61" y="54.6" font-size="13" text-anchor="middle" fill="#1f2530">A</text><circle cx="134" cy="36.4" r="3.6" fill="#1f5fa8"/><text x="129" y="27.4" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+**Linje:** är rak och saknar ändpunkter. Den fortsätter oändligt långt åt båda hållen.
+:::
+
+::: figur
+<svg viewBox="10 8 186 82" width="270" height="119" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En stråle som börjar i punkten A och går genom punkten B. Den är streckad i den ände där den fortsätter."><line x1="24" y1="80.4" x2="164" y2="24.4" stroke="#1f2530" stroke-width="2"/><line x1="164" y1="24.4" x2="190" y2="14" stroke="#1f2530" stroke-width="2" stroke-dasharray="5 4"/><circle cx="24" cy="80.4" r="3.6" fill="#1f5fa8"/><text x="19" y="71.4" font-size="13" text-anchor="middle" fill="#1f2530">A</text><circle cx="114" cy="44.4" r="3.6" fill="#1f5fa8"/><text x="109" y="35.4" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+**Stråle:** börjar i en punkt och fortsätter oändligt långt åt ett håll.
+:::
+
+::: figur
+<svg viewBox="16 2 156 84" width="226" height="122" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En sträcka med ändpunkterna A och B."><line x1="30" y1="78" x2="160" y2="26" stroke="#1f2530" stroke-width="2"/><circle cx="30" cy="78" r="3.6" fill="#1f5fa8"/><text x="25" y="69" font-size="13" text-anchor="middle" fill="#1f2530">A</text><circle cx="160" cy="26" r="3.6" fill="#1f5fa8"/><text x="155" y="17" font-size="13" text-anchor="middle" fill="#1f2530">B</text></svg>
+
+**Sträcka:** den raka vägen mellan två ändpunkter. Den har en bestämd längd.
+:::
+
+::: figur
+<svg viewBox="20 6 166 84" width="241" height="122" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En vinkel som delas mitt itu av en blå bisektris. De två halva vinklarna är lika stora."><path d="M66,86 A38,38 0 0 0 62.2,69.3" fill="none" stroke="#1f2530" stroke-width="1.3"/><path d="M62.2,69.3 A38,38 0 0 0 51.4,56.1" fill="none" stroke="#1f2530" stroke-width="1.3"/><line x1="61.1" y1="78.4" x2="68.9" y2="76.6" stroke="#1f2530" stroke-width="1.3"/><line x1="54.4" y1="64.6" x2="60.6" y2="59.6" stroke="#1f2530" stroke-width="1.3"/><line x1="28" y1="86" x2="178" y2="86" stroke="#1f2530" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="86" x2="87.1" y2="10.4" stroke="#1f2530" stroke-width="2" stroke-linecap="round"/><line x1="28" y1="86" x2="141.2" y2="30.8" stroke="#1f5fa8" stroke-width="2.4" stroke-linecap="round"/><line x1="141.2" y1="30.8" x2="166.4" y2="18.5" stroke="#1f5fa8" stroke-width="2.4" stroke-dasharray="5 4"/></svg>
+
+**Bisektris:** en stråle som delar en vinkel i två lika stora vinklar.
+:::
+:::
+:::
+
 ::: exempel "Exempel 1 — Sinus och cosinus ur sidorna (Grund)"
 hjälpmedel: utan
 **Beräkna för triangeln nedan<br>a) sin $u$&emsp;&emsp;b) cos $u$&emsp;&emsp;c) sin $v$&emsp;&emsp;d) cos $v$**
@@ -214,5 +245,12 @@ $$
 - $A = \dfrac{\text{basen} \cdot \text{höjden}}{2}$
 - Saknas höjden: räkna först ut den med trigonometri, sedan arean.
 - Areaenheter skrivs **a.e.** när enhet saknas.
+:::
+
+::: sampunkt "Geometriska begrepp"
+- **Linje:** saknar ändpunkter.
+- **Stråle:** har en ändpunkt.
+- **Sträcka:** har två ändpunkter och en bestämd längd.
+- **Bisektris:** delar en vinkel i två lika stora vinklar.
 :::
 :::

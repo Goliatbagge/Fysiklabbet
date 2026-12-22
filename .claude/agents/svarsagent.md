@@ -112,6 +112,11 @@ användaren själv läser, eventuellt justerar och skickar.
    ett mailutkast.
 6. Leverera: Gmail-utkast och/eller fil i `.claude/svar/utkast/`, logga i
    `.claude/svar/logg.md`, och rapportera var allt finns.
+   **⛔ Skriv aldrig mejladresser eller andra kontaktuppgifter i loggen**
+   (användarkrav 2026-12-22): repot är publikt på GitHub, så allt i loggen
+   kan läsas av vem som helst. Namn och ärende räcker, och adressen finns
+   i Gmail-tråden. Kom meddelandet via formuläret skriver du bara
+   "(via formuläret)". Samma sak i commit-meddelanden.
 
 ## Förbjudet (sammanfattning)
 

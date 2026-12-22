@@ -131548,9 +131548,9 @@ Det betyder att båda paren av motstående sidor i $ABCD$ är parallella och lik
                 `Ingenting, skalärer påverkar inte vektorer`,
             ],
             correct: 1,
-            solution: `Multiplikation med en positiv skalär skalar längden och behåller riktningen: $3\\vec{w}$ är tre gånger så lång som $\\vec{w}$.
+            solution: `När en vektor multipliceras med ett positivt tal multipliceras längden med talet, och riktningen är densamma: $3\\vec{w}$ är tre gånger så lång som $\\vec{w}$.
 
-(Negativ faktor hade dessutom vänt riktningen.)
+Ett negativt tal hade dessutom vänt riktningen.
 
 **Svar:** Tre gånger så lång, samma riktning.`,
         },
@@ -131580,7 +131580,7 @@ Det betyder att båda paren av motstående sidor i $ABCD$ är parallella och lik
                 `Resultant`,
             ],
             correct: 3,
-            solution: `Summan av vektorer kallas **resultant**. Den dras från startpunkten till slutpunkten när vektorerna lagts efter varandra (polygonmetoden).
+            solution: `Summan av två vektorer kallas **resultant**. Den dras från startpunkten till slutpunkten när vektorerna har lagts efter varandra (polygonmetoden).
 
 **Svar:** Resultant`,
         },
@@ -131588,7 +131588,7 @@ Det betyder att båda paren av motstående sidor i $ABCD$ är parallella och lik
         {
             level: 1,
             hjalpmedel: 'utan',
-            question: `Beskriv polygonmetoden för att addera $\\vec{u}$ och $\\vec{v}$.`,
+            question: `Hur adderas $\\vec{u}$ och $\\vec{v}$ med polygonmetoden?`,
             choices: [
                 `Flytta $\\vec{v}$ så att den startar vid spetsen av $\\vec{u}$; resultanten går från $\\vec{u}$:s start till $\\vec{v}$:s spets`,
                 `Lägg vektorerna med samma startpunkt och dra resultanten mellan spetsarna`,
@@ -131596,18 +131596,18 @@ Det betyder att båda paren av motstående sidor i $ABCD$ är parallella och lik
                 `Rita båda vektorerna från origo och addera vinklarna`,
             ],
             correct: 0,
-            solution: `Polygonmetoden: parallellförflytta den ena vektorn till den andras spets och dra resultanten från start till slut.
+            solution: `Med polygonmetoden parallellförflyttas den ena vektorn så att den startar vid den andras spets. Resultanten dras sedan från den första vektorns startpunkt till den sista vektorns spets.
 
-(Att dra en vektor mellan spetsarna när de har samma startpunkt ger i stället DIFFERENSEN. Den kommer i nästa avsnitt.)
+Dras en vektor mellan spetsarna när vektorerna har samma startpunkt blir den i stället **differensen**, som kommer i nästa avsnitt.
 
-**Svar:** Spets-till-start-kedjan med resultanten från start till slut.`,
+**Svar:** Flytta $\\vec{v}$ så att den startar vid spetsen av $\\vec{u}$. Resultanten går från $\\vec{u}$:s start till $\\vec{v}$:s spets.`,
         },
         {
             level: 1,
             hjalpmedel: 'utan',
             question: `$\\vec{u}$ pekar 5 rutor åt höger och $\\vec{v}$ pekar 3 rutor åt höger (båda vågräta). Hur lång blir resultanten $\\vec{w} = \\vec{u} + \\vec{v}$?`,
             answer: { value: 8, unit: 'rutor' },
-            solution: `Vektorer med samma riktning adderas som längder. Kedja dem efter varandra:
+            solution: `Vektorerna läggs efter varandra med polygonmetoden. Eftersom de har samma riktning blir resultantens längd summan av längderna:
 
 $$ |\\vec{w}| = 5 + 3 = 8\\ \\text{rutor} $$
 
@@ -131619,19 +131619,19 @@ $$ |\\vec{w}| = 5 + 3 = 8\\ \\text{rutor} $$
             hjalpmedel: 'utan',
             question: `$\\vec{u}$ pekar 6 rutor åt höger och $\\vec{v}$ pekar 8 rutor uppåt. Hur lång blir resultanten $\\vec{w} = \\vec{u} + \\vec{v}$?`,
             answer: { value: 10, unit: 'rutor' },
-            solution: `**Insikten:** vinkelräta vektorer bildar en rätvinklig triangel med resultanten som hypotenusa: polygonmetoden möter Pythagoras.
+            solution: `**Insikten:** två vinkelräta vektorer bildar en rätvinklig triangel där resultanten är hypotenusan.
 
-Kedja vektorerna: gå 6 åt höger, sedan 8 uppåt. Resultanten går diagonalt från start till slut:
+Lägg vektorerna efter varandra: 6 rutor åt höger och sedan 8 rutor uppåt. Resultanten går snett uppåt från start till slut. Pythagoras sats ger
 
 $$ |\\vec{w}|^2 = 6^2 + 8^2 = 36 + 64 = 100 $$
 
-$$ |\\vec{w}| = 10\\ \\text{rutor} $$
+$$ |\\vec{w}| = \\sqrt{100} = 10\\ \\text{rutor} $$
 
-Observera att $|\\vec{w}| \\neq |\\vec{u}| + |\\vec{v}| = 14$. Längder adderas bara när vektorerna har SAMMA riktning.
+Observera att resultanten är kortare än $|\\vec{u}| + |\\vec{v}| = 6 + 8 = 14$ rutor. Längderna kan bara adderas när vektorerna har **samma** riktning.
 
 **Svar:** 10 rutor
 
-**Generell slutsats:** resultantens längd beror på vinkeln mellan vektorerna: från $|u| + |v|$ (samma riktning) ner till $||u| - |v||$ (motsatta). Vinkelräta fall ger alltid Pythagoras.`,
+**Generell slutsats:** resultantens längd beror på vinkeln mellan vektorerna: den är som störst när vektorerna har samma riktning och som minst när de har motsatt riktning. När vektorerna är vinkelräta ger Pythagoras sats längden.`,
         },
         // ── Nivå 1 (Grund), nya ────────────────────────────────────────
         {
@@ -131885,11 +131885,11 @@ $$ s = 0{,}8 \\cdot 50 = 40 $$
 
 **b)** För att hamna rakt mitt emot måste resultanten peka rakt över floden. Hennes hastighet i vattnet (1,2 m/s) och strömmens hastighet (0,8 m/s) läggs i en kedja så att resultanten blir vinkelrät mot strömmen. Då bildar de en rätvinklig triangel där hennes hastighet i vattnet är hypotenusan och strömmen är en katet.
 
-Kalla vinkeln mellan simriktningen och riktningen rakt över floden $\\beta$. Strömmens hastighet är motstående katet till $\\beta$:
+Kalla vinkeln mellan simriktningen och riktningen rakt över floden $\\alpha$. Strömmens hastighet är motstående katet till $\\alpha$:
 
-$$ \\sin \\beta = \\dfrac{0{,}8}{1{,}2} $$
+$$ \\sin \\alpha = \\dfrac{0{,}8}{1{,}2} $$
 
-$$ \\beta = \\sin^{-1}\\!\\left(\\dfrac{0{,}8}{1{,}2}\\right) \\approx 41{,}81^\\circ $$
+$$ \\alpha = \\sin^{-1}\\!\\left(\\dfrac{0{,}8}{1{,}2}\\right) \\approx 41{,}81^\\circ $$
 
 **Svar:** Cirka $42^\\circ$ mot strömmen
 
@@ -131913,7 +131913,7 @@ sekunder längre. Rimligt: en del av hennes fart går åt till att motverka str�
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Figuren visar vektorerna $\\vec{a}$ och $\\vec{b}$. Vektorn $\\vec{c}$ ska väljas så att $\\vec{a} + \\vec{b} + 2\\vec{c}$ blir nollvektorn.<br>a) Hur många rutor åt höger eller vänster och uppåt eller nedåt pekar $\\vec{c}$?<br>b) Bestäm längden av $\\vec{c}$, med en rutas sida som längdenhet.
+            question: `Figuren visar vektorerna $\\vec{a}$ och $\\vec{b}$. Vektorn $\\vec{c}$ ska väljas så att $\\vec{a} + \\vec{b} + 2\\vec{c}$ blir nollvektorn, det vill säga vektorn med längden 0.<br>a) Hur många rutor åt höger eller vänster och uppåt eller nedåt pekar $\\vec{c}$?<br>b) Bestäm längden av $\\vec{c}$, med en rutas sida som längdenhet.
 
 <svg viewBox="-4 -4 206 140" width="280" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Rutnät med vektorn a, som pekar tre rutor åt höger och en uppåt, och vektorn b, som pekar en ruta åt höger och fyra nedåt."><line x1="0" y1="0" x2="0" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="198" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="198" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="198" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="198" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="88" x2="198" y2="88" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="110" x2="198" y2="110" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="132" x2="198" y2="132" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22.0" y1="44.0" x2="78.5" y2="25.2" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(88.0,22.0) rotate(-18.4)" fill="#1f2530"/><text x="50.9" y="25.7" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="46.9" y1="12.7" x2="54.9" y2="12.7" stroke="#1f2530" stroke-width="1"/><polygon points="57.9,12.7 53.9,10.7 53.9,14.7" fill="#1f2530"/><line x1="132.0" y1="22.0" x2="151.6" y2="100.3" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(154.0,110.0) rotate(76.0)" fill="#1f2530"/><text x="130.4" y="74.2" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><line x1="126.4" y1="61.2" x2="134.4" y2="61.2" stroke="#1f2530" stroke-width="1"/><polygon points="137.4,61.2 133.4,59.2 133.4,63.2" fill="#1f2530"/></svg>`,
             answer: { value: 2.5, unit: 'rutor', tol: 0.01 },
@@ -132039,7 +132039,7 @@ Beviset använder inga särskilda längder eller vinklar, så sambandet gäller 
         {
             level: 3,
             hjalpmedel: 'utan',
-            question: `Vektorn $\\vec{u}$ har längden 3 och vektorn $\\vec{v}$ har längden 4. Båda vektorerna pekar längs linjerna i ett rutnät, det vill säga åt höger, åt vänster, uppåt eller nedåt.<br>a) Undersök vilka längder resultanten $\\vec{u} + \\vec{v}$ kan ha. Motivera att du har hittat alla.<br>b) En tredje vektor $\\vec{w}$ pekar också längs rutnätets linjer och väljs så att $\\vec{u} + \\vec{v} + \\vec{w}$ blir nollvektorn. Vilka längder kan $\\vec{w}$ ha? Motivera.`,
+            question: `Vektorn $\\vec{u}$ har längden 3 och vektorn $\\vec{v}$ har längden 4. Båda vektorerna pekar längs linjerna i ett rutnät, det vill säga åt höger, åt vänster, uppåt eller nedåt.<br>a) Undersök vilka längder resultanten $\\vec{u} + \\vec{v}$ kan ha. Motivera att du har hittat alla.<br>b) En tredje vektor $\\vec{w}$ pekar också längs rutnätets linjer och väljs så att $\\vec{u} + \\vec{v} + \\vec{w}$ blir nollvektorn, det vill säga vektorn med längden 0. Vilka längder kan $\\vec{w}$ ha? Motivera.`,
             answer: { value: 7, unit: '', tol: 0.01 },
             delsvar: [
                 { del: 'a', values: [1, 5, 7], unit: '', etikett: 'längd' },

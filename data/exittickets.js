@@ -14018,19 +14018,19 @@ window.EXITTICKETS = {
 
 'ma1c-6.6': [
   {
-    question: 'Vad händer med en vektor som multipliceras med en NEGATIV skalär?',
+    question: 'Vad händer med en vektor som multipliceras med ett negativt tal?',
     choices: [
-      'Storleken skalas och riktningen vänds',
+      'Längden multipliceras med talet utan minustecken, och riktningen vänds',
       'Vektorn försvinner',
-      'Bara storleken ändras',
+      'Bara längden ändras',
       'Vektorn vrids 90 grader',
     ],
     correct: 0,
     why: [
       'Till exempel är $-2\\vec{w}$ dubbelt så lång som $\\vec{w}$ och pekar åt motsatt håll.',
-      'Bara multiplikation med 0 nollar vektorn.',
-      'Minustecknet gör mer än så — det vänder riktningen.',
-      'Skalärmultiplikation vrider aldrig — den skalar och kan vända.',
+      'Det är bara multiplikation med 0 som ger en vektor med längden 0.',
+      'Minustecknet gör mer än så: det vänder riktningen.',
+      'Den nya vektorn är alltid parallell med den gamla. Riktningen kan bli motsatt, men aldrig vinkelrät.',
     ],
   },
   {
@@ -14039,14 +14039,14 @@ window.EXITTICKETS = {
       'Den längre vektorn väljs som svar',
       'Vektorerna ritas ovanpå varandra',
       'Vinkeln mellan dem halveras',
-      'Den ena flyttas till den andras spets; resultanten dras från start till slut',
+      'Den ena flyttas till den andras spets, och resultanten dras från start till slut',
     ],
     correct: 3,
     why: [
       'Båda vektorerna bidrar till resultanten.',
-      'Ovanpå varandra går ingenting att avläsa.',
+      'Vektorerna ska ligga efter varandra, spets mot start, inte ovanpå varandra.',
       'Vinklar halveras inte i vektoraddition.',
-      'Spets-till-start-kedja, sedan resultanten från första startpunkten till sista spetsen.',
+      'Vektorerna läggs spets mot start. Resultanten går från den första startpunkten till den sista spetsen.',
     ],
   },
   {
@@ -14059,14 +14059,14 @@ window.EXITTICKETS = {
     ],
     correct: 1,
     why: [
-      'Invers används om funktioner och motsatta vektorer, inte summor.',
+      'Invers används till exempel om tal och funktioner, inte om en summa av vektorer.',
       'Summavektorn kallas resultant.',
-      'Skalärprodukt är en annan operation (senare nivåer).',
+      'Skalärprodukten är en annan räkneoperation, som ger ett tal och inte en vektor.',
       'Komplement hör till sannolikhetsläran.',
     ],
   },
   {
-    question: 'Jämfört med $\\vec{w}$ — vad är $3\\vec{w}$?',
+    question: 'Hur är vektorn $3\\vec{w}$ jämfört med $\\vec{w}$?',
     choices: [
       'Tre gånger så lång, samma riktning',
       'Lika lång, annan riktning',
@@ -14075,10 +14075,10 @@ window.EXITTICKETS = {
     ],
     correct: 0,
     why: [
-      'Positiv faktor: längden skalas, riktningen behålls.',
-      'Längden ändras med faktorn 3.',
-      'Produkten av skalär och vektor är fortfarande en vektor.',
-      'Motsatt riktning kräver negativ faktor.',
+      'Talet 3 är positivt, så längden blir tre gånger så stor och riktningen är densamma.',
+      'Längden blir tre gånger så stor, och riktningen ändras inte.',
+      'Produkten av en skalär och en vektor är en vektor.',
+      'Riktningen blir motsatt bara när talet är negativt.',
     ],
   },
 ],

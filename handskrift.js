@@ -21315,75 +21315,90 @@
   }
 
   /* ---------------- scen: addera vektorer (ma1c-6.6 ex 1) -------------
-   * Summan ritas spets-mot-start: v parallellförflyttas så att den
-   * börjar där u slutar, och w dras från den första starten till den
-   * sista spetsen. */
+   * EXAKT uppgiftens vektorer (REGEL SAMMA GRAF SOM I UPPGIFTEN), en
+   * figurruta = en papperruta. I rutor (x åt höger, y nedåt):
+   *   a) v (1,2)→(4,2), u (1,5)→(6,5)    b) u (1,1)→(4,4), v (7,2)→(5,3)
+   * v parallellförflyttas till u:s spets och w dras från den första
+   * starten till den sista spetsen. I a) ligger kedjan på en linje, så w
+   * ritas en ruta nedanför för att synas. En ritningsuppgift: scenen
+   * slutar när figuren är klar, utan svarsrad. */
   function layoutAdderavektorer(cfg, F) {
-    var T = mathTools(F), acts = T.acts, padL = T.padL, y, xe;
+    var T = mathTools(F), acts = T.acts, padL = T.padL;
     var tanke = mkTanke(T);
 
-    /* sida = −1 lägger u-etiketten OVANFÖR sin vektor, +1 nedanför.
-     * Den ska alltid hamna på motsatt sida om w-vektorn. */
-    function fall(bok, oy, u, v, txt, sida) {
-      var P = [padL + 70, oy];
-      var Q = [P[0] + u[0], P[1] + u[1]];
-      var R = [Q[0] + v[0], Q[1] + v[1]];
-      T.str(bok + ')', padL, oy - 2.6 * F, null, 0.62);
-      figurPil(T, P, Q);
-      var yU = (P[1] + Q[1]) / 2 + sida * 30 + (sida < 0 ? -6 : 0);
-      T.str('u', (P[0] + Q[0]) / 2 - 6, yU, null, 0.62);
-      vecPil(T, F, (P[0] + Q[0]) / 2 - 6,
-             (P[0] + Q[0]) / 2 - 6 + T.adv('u', 0.62), yU, null, 0.68);
-      T.pause(200);
-      /* v ritas där den står i uppgiften: en bit vid sidan om */
-      var S = [padL + 340, oy - 40];
-      figurPil(T, S, [S[0] + v[0], S[1] + v[1]]);
-      T.str('v', S[0] + v[0] / 2 - 6, S[1] + v[1] / 2 + 30, null, 0.62);
-      vecPil(T, F, S[0] + v[0] / 2 - 6,
-             S[0] + v[0] / 2 - 6 + T.adv('v', 0.62), S[1] + v[1] / 2 + 30);
-      T.stepEnd();
-
-      tanke(oy + 1.9 * F, txt, 0);
-      figurPil(T, Q, R, BLUE);
-      T.str('v', (Q[0] + R[0]) / 2 - 6, (Q[1] + R[1]) / 2 - 16, BLUE, 0.62);
-      vecPil(T, F, (Q[0] + R[0]) / 2 - 6,
-             (Q[0] + R[0]) / 2 - 6 + T.adv('v', 0.62),
-             (Q[1] + R[1]) / 2 - 16, BLUE);
-      T.stepEnd();
-
-      tanke(oy + 1.9 * F, [
-        [['Summan går från den FÖRSTA']],
-        [['startpunkten till den SISTA']],
-        [['spetsen.']]
-      ], 0);
-      figurPil(T, P, R);
-      var wx = (P[0] + R[0]) / 2 - 20, wy = (P[1] + R[1]) / 2 - 18;
-      T.str('w', wx, wy, null, 0.62);
-      vecPil(T, F, wx, wx + T.adv('w', 0.62), wy);
-      T.stepEnd();
-      return R;
+    function P(rad) {
+      return function (rx, ry) { return [RUTA * (2 + rx), RUTA * (rad + ry)]; };
+    }
+    var A = P(2), B = P(15);
+    function namn(t, x, y, col) {
+      T.str(t, x, y, col, 0.62);
+      vecPil(T, F, x, x + T.adv(t, 0.62), y, col, 0.68);
+    }
+    /* vektor som pennan drar längs linjalen, med figurPil:s spets */
+    function dra(p, q, col) {
+      var L = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      var ux = (q[0] - p[0]) / L, uy = (q[1] - p[1]) / L;
+      linjalStreck(acts, p, [q[0] - ux * 6.5, q[1] - uy * 6.5], col);
+      [1, -1].forEach(function (s) {
+        acts.push({ kind: 'stroke', color: col || null,
+          pts: humanize([[q[0] - ux * 13 - s * uy * 5.5,
+                          q[1] - uy * 13 + s * ux * 5.5], q]) });
+      });
     }
 
-    fall('a', 250, [150, -70], [110, 60], [
+    /* vektorerna är givna i uppgiften: de står färdiga från början (REGEL
+     * UPPGIFTENS FIGUR STÅR FÄRDIG FRÅN BÖRJAN) */
+    forritad(T, function () {
+      T.str('a)', padL, A(0, 0)[1], null, 0.62);
+      figurPil(T, A(1, 2), A(4, 2));
+      namn('v', A(2.3, 0)[0], A(0, 1.6)[1]);
+      figurPil(T, A(1, 5), A(6, 5));
+      namn('u', A(3.3, 0)[0], A(0, 4.6)[1]);
+      T.str('b)', padL, B(0, 0)[1], null, 0.62);
+      figurPil(T, B(1, 1), B(4, 4));
+      namn('u', B(2.9, 0)[0], B(0, 2.3)[1]);
+      figurPil(T, B(7, 2), B(5, 3));
+      namn('v', B(6.2, 0)[0], B(0, 3.6)[1]);
+    });
+
+    tanke(A(0, 7)[1], [
       [['Jag parallellförflyttar v så']],
-      [['att den börjar där u slutar.']],
-      [['Längd och riktning ändras']],
-      [['inte, bara startpunkten.']]
-    ], -1);
+      [['att den startar vid spetsen']],
+      [['av u. Längd och riktning']],
+      [['ändras inte.']]
+    ], 0);
+    dra(A(6, 5), A(9, 5), BLUE);
+    namn('v', A(7.3, 0)[0], A(0, 4.6)[1], BLUE);
+    T.stepEnd();
 
-    fall('b', 560, [140, 60], [130, -80], [
+    tanke(A(0, 7)[1], [
+      [['Summan går från u:s start']],
+      [['till v:s spets. Jag ritar']],
+      [['den strax under, så att']],
+      [['alla tre syns.']]
+    ], 0);
+    dra(A(1, 6), A(9, 6));
+    namn('w', A(4.8, 0)[0], A(0, 7.2)[1]);
+    T.stepEnd();
+
+    tanke(B(0, 6)[1], [
       [['Samma sak här: v flyttas så']],
-      [['att den börjar i u:s spets.']]
-    ], 1);
-
-    y = 700;
-    T.str('Regeln: spets mot start, sedan från', padL, y, null, 0.72);
-    T.stepEnd();
-    y += 1.9 * F;
-    xe = T.str('första starten till sista spetsen', padL, y, null, 0.72);
+      [['att den startar vid spetsen']],
+      [['av u.']]
+    ], 0);
+    dra(B(4, 4), B(2, 5), BLUE);
+    namn('v', B(3.3, 0)[0], B(0, 5.7)[1], BLUE);
     T.stepEnd();
 
-    return { acts: acts, contentW: 660, lastBase: y + 0.9 * F, padL: padL };
+    tanke(B(0, 6)[1], [
+      [['Summan går från u:s start']],
+      [['till v:s spets.']]
+    ], 0);
+    dra(B(1, 1), B(2, 5));
+    namn('w', B(0.5, 0)[0], B(0, 3.8)[1]);
+    T.stepEnd();
+
+    return { acts: acts, contentW: 660, lastBase: B(0, 6.5)[1], padL: padL };
   }
 
   /* ---------------- scen: subtrahera vektorer (ma1c-6.7 ex 1) ---------

@@ -1,0 +1,42 @@
+03:15:03  [idag] === Nyhetsjobb: start (2026-12-23) ===
+03:15:10  [idag] Dagens nyhet finns (förberedd i går).
+03:15:10  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:04  [imorgon] === Nyhetsjobb: start (2026-12-23) ===
+03:20:04  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:26:53  [idag] Artikeln till julafton är skriven, granskad och committad på grenen `nyhetsjobb` (7955a9a1). Jag har inte pushat och inte skickat något mejl.
+03:26:53  [idag] 
+03:27:03  [idag] **Artikeln:** "Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida" (Mekanik, `2026-12-24-kropparna-som-alltid-reser-sig`).
+03:27:03  [idag] - **Studien:** Almádi och Domokos i Budapest, förtrycket arXiv:2612.06550. Jag läste hela texten och figurerna. Studien är inte granskad av andra forskare, och det står både i första stycket och i källhänvisningen.
+03:27:04  [idag] - **Innehållet:** artikeln förklarar varför kroppen tippar (tyngdpunktens lodlinje och kraftmomentet kring kanten) och varför det kräver trubbiga vinklar mellan sidorna. Den förklarar också hur luft, en tunn kolfiberram och en liten metallkil ger den extrema skillnaden i densitet.
+03:27:04  [idag] - **Grannartikeln:** den 23 december handlade om astronomi, så det blir inte samma område två dagar i rad.
+03:27:04  [idag] 
+03:27:04  [idag] **Bild:** ett foto av en gömböc från Wikimedia Commons, fritt att använda (public domain). Bildtexten säger att bilden visar gömböcen och inte de nya kropparna. Forskarnas egna foton har ingen fri licens och är inte med. Ingen AI-bild gjordes.
+03:27:04  [idag] 
+03:27:04  [idag] **Granskning:** utgivaren och fysikgranskaren ville båda ha rättningar först. De viktigaste:
+03:27:04  [idag] - Det var två matematiker 1999, Dawson och Finbow, inte en.
+03:27:04  [idag] - "Homogent material" i stället för "jämntjockt".
+03:27:04  [idag] - "Konvexa" lades till i definitionen av platonska kroppar.
+03:27:04  [idag] - Beviset för att det bara finns fem sådana kroppar kompletterades i ordlistan.
+03:27:04  [idag] 
+03:27:04  [idag] Efter rättningarna godkände båda den nya versionen.
+03:27:04  [idag] 
+03:27:05  [idag] **Övrigt i committen:**
+03:27:05  [idag] - Tre nya ord i ordlistan: monostabil, platonska kroppar och gömböc.
+03:27:05  [idag] - En "Prova själv"-ruta som länkar till simuleringen Vältning.
+03:27:05  [idag] - Delningssida, RSS-flöde och sitemap är ombyggda. Loggarna `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade, och två nya uppslag ligger i kön.
+03:27:05  [idag] - Kontrollerna för navigation, ordlistan, formlerna och sitemapen är gröna. Språkkontrollen hittar inget i den nya texten. Kontrollen av mellanslag mellan tal och enhet slår bara på fältet `readingTime` ("5 min"), som skrivs likadant i alla artiklar.
+03:27:05  [idag] 
+03:27:05  [idag] Byggskriptet markerade drygt 800 andra genererade filer som ändrade. Det gäller bara radslut, och ingen av dem har innehållsändringar. De ligger utanför committen och finns kvar som ändringar i arbetskatalogen.
+03:27:05  [idag] 
+03:27:05  [idag] Brevteasern om friktion i glas är ännu inte teasad i något nyhetsbrev, så jag lät den vara.
+03:27:06  [idag] Claude avslutade med kod 0
+03:27:09  [idag] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:27:47  [idag] Pushat till main.
+03:27:48  [idag] Artikel 2026-12-24 pushad: 2026-12-24-kropparna-som-alltid-reser-sig
+03:29:18  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-24-kropparna-som-alltid-reser-sig
+03:29:18  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-24).
+03:29:18  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:04  [idag] Granskningsmejlet för artikeln "2026-12-24-kropparna-som-alltid-reser-sig" är skickat till [ägaren], och kvittofilen är skriven med meddelande-id:t `1a2a0bcccac55612`.
+03:31:04  [idag] Claude avslutade med kod 0
+03:31:04  [idag] Mejlet till ägaren är skickat.
+03:31:05  [idag] === Nyhetsjobb: slut ===

@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Wed, 23 Dec 2026 02:24:48 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:16:21 GMT</lastBuildDate>
+    <item>
+      <title>Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-24-kropparna-som-alltid-reser-sig</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-24-kropparna-som-alltid-reser-sig</guid>
+      <pubDate>Thu, 24 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Mekanik</category>
+      <description>En vanlig tärning kan bli liggande på vilken sida som helst. Gábor Domokos och Gergő Almádi i Budapest har byggt en oktaeder och en ikosaeder med så skickligt placerad vikt att de bara kan ligga still på en enda sida. Ställs de på någon annan sida tippar de, steg för steg, tills de når den. Två matematiker visade 1999 att det borde gå men ansåg att det var omöjligt att bygga.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-24-kropparna-som-alltid-reser-sig.jpg" length="106399" type="image/jpeg"/>
+    </item>
     <item>
       <title>En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-23-novan-som-kommer-tillbaka</link>
@@ -177,15 +186,6 @@
       <category>Halvledarfysik</category>
       <description>Ett material som är bra på att absorbera ljus är också bra på att sända ut det, och i en solcell betyder det att laddningarna som ljuset frigör försvinner snabbt. Forskare i Oxford har visat att halvledaren vismutsulfid delvis tar sig runt den regeln. Den absorberar ljus starkt, men enligt forskarnas beräkningar är takten då elektronerna och hålen återförenas omkring 75 procent lägre än i ett material som absorberar lika bra på det vanliga sättet.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna.jpg" length="334452" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Gaias nya karta avslöjar 23 dolda svarta hål i Vintergatan</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-04-gaias-karta-over-vintergatan</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-04-gaias-karta-over-vintergatan</guid>
-      <pubDate>Fri, 04 Dec 2026 04:00:00 GMT</pubDate>
-      <category>Astronomi</category>
-      <description>Rymdteleskopet Gaia har släppt sin största samling mätningar hittills, med positioner, rörelser och ljusstyrkor för nästan två miljarder stjärnor. I dem har forskarna hittat 23 nya svarta hål som bara syns genom att en stjärna bredvid vinglar. Det närmaste ligger omkring 650 ljusår bort och kretsas av en vit dvärg.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-04-gaias-karta-over-vintergatan.jpg" length="145034" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

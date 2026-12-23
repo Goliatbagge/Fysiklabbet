@@ -71,3 +71,8 @@
 15:46:59  [svar] Claude avslutade med kod 0
 15:46:59  [svar] Inga obehandlade svar.
 15:46:59  [svar] === Nyhetsjobb: slut ===
+19:15:01  [svar] === Nyhetsjobb: start (2026-12-23) ===
+19:15:04  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+19:15:24  [svar] You've hit your session limit · resets 8pm (Europe/Stockholm)
+19:15:25  [svar] Claude avslutade med kod 1
+19:15:25  [svar] === Nyhetsjobb: slut ===

@@ -6017,6 +6017,42 @@ window.BEGREPP = [
       { type: 'p', html: 'Tidsskillnaden mellan P-vågen och S-vågen används för att räkna ut hur långt bort ett skalv inträffade: ju längre vågorna har färdats, desto mer hinner den snabbare P-vågen dra ifrån. Med avståndet från tre eller fler stationer går det att bestämma var skalvet skedde. S-vågorna ger dessutom ofta kraftigare skakningar än P-vågorna.' }
     ]
   },
+  {
+    id: 'monostabil',
+    term: 'Monostabil',
+    former: ['monostabil', 'monostabila', 'monostabilt', 'monostabilitet', 'monostabiliteten'],
+    kort: 'En kropp som bara kan ligga still i ett enda läge. Lägger man den på något annat sätt välter eller rullar den av sig själv tills den hamnat där.',
+    relaterade: ['platonska-kroppar', 'gomboc', 'masscentrum'],
+    body: [
+      { type: 'p', html: 'De flesta föremål kan ligga still på flera sätt. En bok kan ligga platt eller stå på kanten, och en tärning blir liggande på vilken av sina sex sidor som helst. En monostabil kropp har bara ett enda stabilt läge. Ett välkänt exempel är leksaksfiguren med rund botten och en tung vikt längst ned, som alltid reser sig när man knuffar omkull den.' },
+      { type: 'p', html: 'Det som avgör saken är tyngdpunkten. Ett föremål ligger still om lodlinjen rakt ned från tyngdpunkten går genom den yta som föremålet vilar på. Hamnar lodlinjen utanför kanten vrider tyngdkraften föremålet över kanten, och det faller till ett nytt läge där tyngdpunkten ligger lägre. En monostabil kropp är formad, eller har vikten placerad, så att det bara finns ett enda läge där den ligger stabilt. Från alla andra lägen leder rörelsen dit, så kroppen hittar rätt utan att någon behöver hjälpa till.' },
+      { type: 'p', html: 'Egenskapen är användbar inom tekniken. En landare som sätts ned på en annan himlakropp behöver hamna rätt upp av sig själv. Vissa sköldpaddor har skal med en form som gör det lättare för dem att vända sig om de hamnat på rygg. Matematiskt är frågan svår: det är fortfarande okänt hur få plana sidor en monostabil kropp av homogent material kan ha.' }
+    ]
+  },
+  {
+    id: 'platonska-kroppar',
+    term: 'Platonska kroppar',
+    former: ['platonska kroppar', 'platonska kropparna', 'platonsk kropp', 'platonska kroppen'],
+    kort: 'De fem konvexa kroppar där alla sidor är likadana regelbundna månghörningar och lika många sidor möts i varje hörn: tetraedern, kuben, oktaedern, dodekaedern och ikosaedern.',
+    relaterade: ['monostabil'],
+    body: [
+      { type: 'p', html: 'En tärning är en kub: sex kvadrater som möts tre och tre i varje hörn. Kuben är en av de platonska kropparna. De andra är tetraedern med fyra liksidiga trianglar, oktaedern med åtta, ikosaedern med tjugo och dodekaedern med tolv regelbundna femhörningar. Rollspelstärningar finns i alla fem formerna.' },
+      { type: 'p', html: 'Det finns bara fem, och det går att förstå varför. I ett hörn måste minst tre sidor mötas, och vinklarna i hörnet måste tillsammans bli mindre än 360°. Blir summan exakt 360° ligger sidorna platt, och blir den större går hörnet inte att vika ihop. Liksidiga trianglar har vinklar på 60°, så tre, fyra eller fem av dem får plats i ett hörn, men inte sex. Kvadraternas 90° tillåter bara tre, och femhörningarnas 108° också bara tre. Sexhörningar har 120°, så tre av dem blir redan 360°, och månghörningar med fler hörn har ännu större vinklar. Det ger exakt fem möjligheter.' },
+      { type: 'p', html: 'Kropparna har fått namn efter den grekiske filosofen Platon, som kopplade fyra av dem till de fyra element man då trodde att världen var byggd av, och den femte, dodekaedern, till hela världsalltet. I naturen dyker formerna upp i kristaller, i vissa virus som har formen av en ikosaeder och i molekyler. Kolatomen binder till exempel ofta fyra grannar som sitter i hörnen av en tetraeder.' }
+    ]
+  },
+  {
+    id: 'gomboc',
+    term: 'Gömböc',
+    former: ['gömböc', 'gömböcen', 'gömböcer'],
+    kort: 'En kropp av helt homogent material som ändå bara har ett stabilt läge. Hur man än lägger den rullar den tillbaka till samma ställning.',
+    relaterade: ['monostabil'],
+    body: [
+      { type: 'p', html: 'En leksak som alltid reser sig har oftast en tung vikt i botten. Gömböcen klarar samma sak utan någon vikt: den är gjord av ett och samma material rakt igenom, och det är bara formen som gör jobbet. Den liknar ett ägg med en spetsig topp och mjukt böjda kanter, och lagd på ett bord vaggar och rullar den alltid tillbaka till samma läge.' },
+      { type: 'p', html: 'En gömböc har exakt ett stabilt och exakt ett instabilt jämviktsläge. Det stabila är det läge den hamnar i. Det instabila är när den balanserar på toppen, där minsta knuff får den att falla. Länge var det oklart om en sådan kropp ens kunde finnas, men 2006 presenterade de ungerska forskarna Gábor Domokos och Péter Várkonyi en. Formen måste vara mycket exakt: en liten avvikelse ger fler jämviktslägen.' },
+      { type: 'p', html: 'Gömböcens form påminner om skalet hos vissa sköldpaddor, som kan vända sig när de hamnat på rygg. I Budapest står en gömböc som stor staty.' }
+    ]
+  },
 ];
 
 

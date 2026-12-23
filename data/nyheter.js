@@ -107,6 +107,65 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-24-kropparna-som-alltid-reser-sig",
+    date: "2026-12-24",
+    title: "Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida",
+    deck: "En vanlig tärning kan bli liggande på vilken sida som helst. Gábor Domokos och Gergő Almádi i Budapest har byggt en oktaeder och en ikosaeder med så skickligt placerad vikt att de bara kan ligga still på en enda sida. Ställs de på någon annan sida tippar de, steg för steg, tills de når den. Två matematiker visade 1999 att det borde gå men ansåg att det var omöjligt att bygga.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-24-kropparna-som-alltid-reser-sig.jpg",
+    imageAlt: "Svartvitt foto av en vit, rundad kropp som står på ett ljust träbord mot svart bakgrund. Kroppen liknar ett ägg med en spetsig topp och har mjuka, böjda kanter som delar ytan i fält.",
+    imageCredit: "Foto: Domokos (public domain), via Wikimedia Commons. Utsnitt. Bilden visar en gömböc, en tidigare uppfinning av samma forskare, inte de nya kropparna.",
+    tags: ["mekanik", "stabilitet", "jämvikt", "tyngdpunkt", "kraftmoment", "vältning", "densitet", "monostabil", "platonska kroppar", "gömböc", "geometri"],
+    sources: [
+      { name: "Phys.org: Weighted octahedron and icosahedron right themselves without changing shape (22 december 2026, pressmeddelande från Hungarian Research Network)", url: "https://phys.org/news/2026-12-weighted-octahedron-icosahedron.html" },
+      { name: "arXiv: förtrycket arXiv:2612.06550 i fulltext (öppet)", url: "https://arxiv.org/abs/2612.06550" }
+    ],
+    research: {
+      citation: "G. Almádi och G. Domokos, ”Building monostable Platonic solids”, förtryck arXiv:2612.06550 (3 december 2026), ännu inte granskat av andra forskare.",
+      url: "https://arxiv.org/abs/2612.06550"
+    },
+    simulering: {
+      href: "fysik2-valtning-app.html",
+      name: "Vältning",
+      text: "Luta en kloss tills den välter och se när lodlinjen från tyngdpunkten passerar kanten. Lägg en last i klossen och se hur tyngdpunkten flyttar sig och ändrar vinkeln där den välter."
+    },
+    larare: {
+      moment: [
+        { label: "Kraftmoment", href: "katalog.html?id=fy2-1.1" },
+        { label: "Stabilitet", href: "katalog.html?id=fy2-1.3" },
+        { label: "Densitet", href: "katalog.html?id=fy1-5.1" }
+      ],
+      fragor: [
+        "En kub kan inte göras monostabil hur vikten än placeras, men en oktaeder kan. Rita en kub och en oktaeder som står på en sida och lodlinjen genom en tänkt tyngdpunkt. Varför kan lodlinjen genom kubens tyngdpunkt aldrig hamna utanför den sida den står på, medan oktaederns lodlinje kan det?",
+        "Oktaederns ram består av tolv kolfiberrör, 10 cm långa, med ytterdiametern 1,0 mm och innerdiametern 0,5 mm och densiteten 1,36 g/cm³. Oktaederns volym är $V = \\dfrac{\\sqrt{2}}{3} \\cdot a^3$ där $a$ är kantlängden. Beräkna ramens massa och dess medeldensitet räknat över hela oktaederns volym. Hur många gånger tätare är volframkarbiden, 14,15 g/cm³? Jämför med forskarnas krav på minst 4 128 gånger.",
+        "För att en vanlig tärning ska tippa över en kant måste tyngdpunkten först lyftas en bit. Hur rör sig tyngdpunkten när en monostabil kropp tippar från en instabil sida, och varför kan kroppen inte bli liggande kvar där?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Ställ en vanlig tärning på ett bord, och den blir liggande på den sida du valde. Alla sex sidor är stabila. Två forskare vid Tekniska och ekonomiska universitetet i Budapest, Gergő Almádi och Gábor Domokos, har nu byggt två regelbundna kroppar där det är tvärtom: av alla sidor är bara en stabil. Kropparna är en oktaeder med åtta trekantiga sidor och en ikosaeder med tjugo. Ställs oktaedern på fel sida tippar den över en kant till nästa sida, och sedan vidare, högst tre gånger, tills den ligger på den stabila. Ikosaedern behöver som mest fem tippningar. Studien publicerades som förtryck den 3 december och har ännu inte granskats av andra forskare.' },
+
+      { type: 'h2', text: 'Var tyngdpunkten hamnar avgör allt' },
+      { type: 'p', html: 'En kropp som står på en plan sida är i stabil jämvikt om lodlinjen genom tyngdpunkten går genom sidan som den står på. Hamnar lodlinjen utanför någon av sidans kanter blir det ett kraftmoment kring den kanten, $M = F_\\mathrm{G} \\cdot l$, där $l$ är det vågräta avståndet från kanten till lodlinjen. Kroppen vrids då över kanten och faller ned på nästa sida. En kropp som bara har en stabil sida kallas monostabil. Den kan alltså resa sig själv, från vilket läge som helst, utan att någon behöver tillföra energi.' },
+      { type: 'p', html: 'Men det går bara om kroppen har rätt form. Tippningen kräver att en del av kroppen hänger ut över kanten, utanför det lodräta planet genom den. Det gör den bara när vinkeln mellan de två sidoytor som möts i kanten är trubbig, alltså större än 90°. I en kub är vinkeln exakt 90° och i en tetraeder, en pyramid med fyra trekantiga sidor, ungefär 71°. Där ligger hela kroppen rakt ovanför den sida den står på, och tyngdpunkten kan aldrig hamna utanför. Därför är kuben och tetraedern stabila på alla sidor, hur man än placerar vikten inuti dem. I oktaedern, dodekaedern och ikosaedern är vinklarna ungefär 109°, 117° och 138°.' },
+
+      { type: 'h2', text: 'Ett bevis som ansågs omöjligt att bygga' },
+      { type: 'p', html: 'Kuben, tetraedern, oktaedern, dodekaedern och ikosaedern är de fem platonska kropparna, de enda konvexa kropparna där alla sidor är likadana regelbundna månghörningar och lika många sidor möts i varje hörn. År 1999 visade matematikerna Robert Dawson och Wendy Finbow att de tre senare i princip kan göras monostabila genom att vikten fördelas ojämnt. De ansåg dock att det var fysiskt omöjligt att bygga en sådan kropp. Tyngdpunkten måste nämligen ligga extremt nära kroppens yta, och då måste nästan all massa samlas i en liten del medan resten är nästan viktlös.' },
+      { type: 'p', html: 'Almádi och Domokos har tidigare, tillsammans med Robert Dawson, tagit fram en metod som räknar ut den minst krävande viktfördelningen för en önskad tyngdpunkt. Den består av en tung och en lätt del, åtskilda av ett plan. Det som avgör hur svår kroppen är att bygga är kvoten mellan den tunga och den lätta delens densitet. För oktaedern måste den tunga delen vara minst 4&nbsp;128 gånger tätare än resten, och för ikosaedern minst 442 gånger. Dodekaedern skulle kräva över 36&nbsp;000 gånger, och den har forskarna inte byggt.' },
+
+      { type: 'h2', text: 'Kolfiber, luft och en kil av metall' },
+      { type: 'p', html: 'Lösningen blev att göra den lätta delen av nästan bara luft. Båda kropparna har 10&nbsp;cm långa kanter och en ram av tunna kolfiberstavar. I oktaedern är stavarna rör med en ytterdiameter på 1&nbsp;mm. Den tunga delen är en liten kil vid den stabila sidan, placerad så att tyngdpunkten hamnar mycket nära kroppens yta, i oktaedern av volframkarbid med densiteten 14,15&nbsp;g/cm³ och i ikosaedern av en aluminiumlegering med densiteten 2,70&nbsp;g/cm³. I oktaedern är volframkarbiden bara ungefär tio gånger tätare än själva kolfibern. Men ramen är så tunn att den lätta delens medeldensitet, räknat över hela kroppens volym, bara blir några tusendels gram per kubikcentimeter.' },
+      { type: 'p', html: 'Forskarna har filmat hur kropparna tippar och ritat upp en karta över vilka sidor som leder till vilka. På vissa sidor finns mer än en kant att tippa över, och då kan kroppen ta olika vägar, men alla vägar slutar på samma sida. De tippningar som forskarna observerade stämmer med dem de hade räknat ut för den ideala geometrin.' },
+      { type: 'p', html: 'Gábor Domokos är sedan tidigare känd för gömböcen, en kropp av helt homogent material, med samma densitet överallt, som ändå bara har ett stabilt läge. Den löser problemet med formen, medan de nya kropparna har en fast, given form och löser det med viktfördelningen. Enligt forskarna är egenskapen önskvärd i till exempel landare som ska sättas ned på andra himlakroppar och som behöver hamna rätt upp utan hjälp.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Dawson och Finbows artikel från 1999 hette ”What shape is a loaded die?”, ungefär ”Vilken form har en fusktärning?”. En fusktärning har en vikt inuti som gör att vissa sidor hamnar uppåt oftare.',
+        'År 2025 byggde Almádi, Dawson och Domokos den första monostabila tetraedern, kallad Bille. Den är inte regelbunden, och den tunga delen är drygt 2&nbsp;000 gånger tätare än den lätta.',
+        'I planet går det inte på samma sätt. En homogen månghörning, med samma densitet överallt, kan aldrig vara monostabil, och en triangel eller en regelbunden månghörning kan det inte ens med vikten fördelad hur som helst.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-23-novan-som-kommer-tillbaka",
     date: "2026-12-23",
     title: "En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035",

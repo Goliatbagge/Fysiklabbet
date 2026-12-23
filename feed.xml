@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Tue, 22 Dec 2026 21:14:42 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:24:48 GMT</lastBuildDate>
+    <item>
+      <title>En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-23-novan-som-kommer-tillbaka</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-23-novan-som-kommer-tillbaka</guid>
+      <pubDate>Wed, 23 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Astronomi</category>
+      <description>I april 2026 blossade en okänd stjärna upp i Vintergatans plan. När astronomer letade i gamla mätdata visade det sig att samma stjärna hade gjort nästan likadant 2017. Det är en återkommande nova: en vit dvärg som om och om igen samlar på sig gas från en granne tills ytan exploderar. Bara tio sådana var kända i vår galax.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-23-novan-som-kommer-tillbaka.jpg" length="394008" type="image/jpeg"/>
+    </item>
     <item>
       <title>Atomer med en myon i stället för en elektron gav det noggrannaste måttet hittills på berylliumkärnan</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-22-myonen-som-mater-karnan</link>
@@ -177,15 +186,6 @@
       <category>Astronomi</category>
       <description>Rymdteleskopet Gaia har släppt sin största samling mätningar hittills, med positioner, rörelser och ljusstyrkor för nästan två miljarder stjärnor. I dem har forskarna hittat 23 nya svarta hål som bara syns genom att en stjärna bredvid vinglar. Det närmaste ligger omkring 650 ljusår bort och kretsas av en vit dvärg.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-04-gaias-karta-over-vintergatan.jpg" length="145034" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Teslas hundraåriga ventil fungerar också för elektroner</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-03-elektroner-genom-teslas-ventil</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-03-elektroner-genom-teslas-ventil</guid>
-      <pubDate>Thu, 03 Dec 2026 04:00:00 GMT</pubDate>
-      <category>Ellära</category>
-      <description>Nikola Tesla fick 1920 patent på en ventil utan rörliga delar som släpper igenom vatten lättare åt ena hållet. Forskare i Novosibirsk har byggt samma form i en halvledare, med kanaler som bara är några tusendels millimeter breda. När strömmen blir tillräckligt stor blir resistansen åt ena hållet upp till omkring 40 gånger större än åt det andra, och det tyder på att elektronerna strömmar som en vätska.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-03-elektroner-genom-teslas-ventil.jpg" length="247972" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

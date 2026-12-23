@@ -943,3 +943,12 @@ Källa: Phys.org 21 december 2026 (”Rare Milky Way nova erupts twice in less t
 > Bilder: huvudbild NOIRLab noirlab2509a (Garlick/Zamani, CC BY 4.0, Commons, utsnitt 16:9, föreställer LMC 1968-12a); ESO image3_ncen (Y. Beletsky, CC BY 4.0) i brödtexten. Ingen AI-bild.
 > Nya begrepp: återkommande nova, interstellärt stoft.
 > Ingen simuleringsruta. Spektrallinjer (fy2-4.7), Dopplereffekt (fy2-2.12), Massdefekt (fy1-9.2), Mäta avstånd (fy2-5.2), Gravitationslagen (fy1-3.5) i larare.moment.
+
+## 2026-12-24 — 2026-12-24-kropparna-som-alltid-reser-sig
+**Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida** (Mekanik)
+Källa: Phys.org 22 december 2026 (pressmeddelande från HUN-REN, ”Weighted octahedron and icosahedron right themselves without changing shape”); original G. Almádi och G. Domokos, ”Building monostable Platonic solids”, förtryck arXiv:2612.06550v1 (3 december 2026), EJ granskat (sägs i första stycket och i research.citation); hela förtrycket läst inklusive fig. 2–4. Värden: högst 3 tippningar (oktaeder) och 5 (ikosaeder) ur fig. 4, densitetskvoter 4 128 och 442, dodekaeder 36 660 (ej byggd), kanter 10 cm, kolfiber 1,36 g/cm³, rör 1/0,5 mm, stavar 2 mm, volframkarbid 14,15 g/cm³, AlMgSi 2,70 g/cm³, Dawson och Finbow 1999 (”What shape is a loaded die?”), Bille 2025 kvot 2 074,3, homogena månghörningar/trianglar/regelbundna månghörningar aldrig monostabila, landare. Egna räkningar: dihedralvinklar 71/90/109/117/138°, ramens medeldensitet 0,0020 och 0,0059 g/cm³, 14,15/1,36 ≈ 10.
+> Skriven 2026-12-23 av nattjobbet, ett dygn i förväg (julafton). Uppslaget kom INTE ur kön (Phys.org, dagsfärskt). Granne: 2026-12-23 astronomi; mekanik senast 2026-12-17 (lyktstriten, biomekanik) och 2026-12-02 (friktion). Brevteasern (friktion i glas) är inte teasad än och rördes inte.
+> Utgivaren: RÄTTA FÖRST (två matematiker, homogent, konvexa, Dawson, bildkredit, Bille, landare), efterkontroll GODKÄND. Fysikgranskaren: RÄTTA FÖRST (samma plus monostabil-posten, beviset för fem kroppar, Platon, kilen), efterkontroll GODKÄND.
+> Bild: huvudbild Commons File:Gomboc2.jpg (Domokos, public domain, utsnitt 16:9), föreställer en gömböc, inte de nya kropparna (sägs i imageCredit). Studiens foton har bara arXivs standardlicens och användes inte. Ingen AI-bild.
+> Nya begrepp: monostabil, platonska kroppar, gömböc.
+> Simuleringsruta: Vältning. Kraftmoment (fy2-1.1), Stabilitet (fy2-1.3), Densitet (fy1-5.1) i larare.moment.

@@ -14,3 +14,40 @@
 03:20:09  [imorgon] FEL: Claude avslutade utan att skriva någon artikel för 2026-12-25.
 03:20:10  [imorgon] Claude-gränsen nådd. Nytt försök planerat 04:05.
 03:20:10  [imorgon] === Nyhetsjobb: slut ===
+04:05:11  [imorgon] === Nyhetsjobb: start (2026-12-24) ===
+04:06:23  [imorgon] Dagens nyhet finns (förberedd i går).
+04:07:06  [imorgon] Startar Claude Code (headless, modell opus, nyckel)...
+05:05:40  [imorgon] Artikeln för den 25 december är skriven och committad på grenen `nyhetsjobb` (595cd681). Den är inte pushad och inget mejl är skickat, som uppdraget sa.
+05:05:40  [imorgon] 
+05:05:40  [imorgon] **Nyheten:** LZ-detektorn ligger 1 478 m under jord i South Dakota och rymmer sju ton flytande xenon. Den 16 juni 2023 registrerade den en enda händelse som ser ut som en kraftig knuff (248 keV) på en xenonkärna. Ingen känd strålning förklarar den på ett troligt sätt, och den passar med en tung partikel av mörk materia (WIMP). Men den globala signifikansen är bara 2,6 sigma, långt från de 5 sigma som krävs för en upptäckt. Studien är granskad och publicerades i *Physical Review Letters* 137, 261002 den 22 december, samtidigt som en kommentar i Physics Magazine.
+05:05:40  [imorgon] 
+05:05:40  [imorgon] - **Område:** partikelfysik. Grannen den 24 december är mekanik, och senaste kärn- eller partikelfysik var den 22 december, så två dagar i rad undveks.
+05:05:40  [imorgon] - **Originalkälla:** hela förtrycket arXiv:2609.02823 är läst, och citaten är kontrollerade ordagrant mot Physics-artikeln.
+05:05:41  [imorgon] - **Resultatet är inte helt nytt:** det presenterades redan i september. Publiceringen i tidskriften är nyhetskroken, och vi har inte skrivit om händelsen tidigare.
+05:05:41  [imorgon] - **Bild:**
+05:05:41  [imorgon]   - Huvudbilden föreställer föregångaren LUX i samma vattentank där LZ står i dag. Den har fri licens (CC BY 3.0, Wikimedia Commons) och är beskuren så att fotografens signatur inte syns. Bildtexten säger att det är LUX och inte LZ.
+05:05:42  [imorgon]   - Det finns ingen fri bild av LZ själv i bra upplösning. Gruvans pressbild hade vattenstämpel och var bara 700 px bred, så jag valde bort den.
+05:05:42  [imorgon]   - Ingen AI-bild skapades.
+05:05:42  [imorgon] - **Granskning:** utgivaren och fysikgranskaren gav först båda "rätta först". De viktigaste punkterna:
+05:05:42  [imorgon]   - Kärnstöten stod som ett faktum fast studien bara säger att händelsen ser ut som en.
+05:05:42  [imorgon]   - Hur den första ljusblixten uppstår var fel beskrivet.
+05:05:42  [imorgon]   - Energin från sönderfallen av xenon-124 och jod-125 var fel formulerad.
+05:05:42  [imorgon] 
+05:05:42  [imorgon]   Allt är rättat, och båda godkände sedan den nya versionen.
+05:05:42  [imorgon] - **Valfritt förslag jag inte tog:** utgivaren föreslog att även "kärnan hade fått rörelseenergin 248 keV" i brödtexten skulle tonas ned. Jag lät det stå, eftersom varje ändring efter godkännandet hade krävt en ny granskning.
+05:05:42  [imorgon] - **Ordlistan:** nytt uppslag "Blind analys". Båda granskarna påpekade att kortversionen av det befintliga uppslaget "Statistisk signifikans" beskrev p-värdet fel, och den är rättad i samma commit.
+05:05:42  [imorgon] - **Övrigt:** rutan "Prova själv" länkar till simuleringen Elastisk och oelastisk stöt. Tre nya uppslag står i kön (atomavläsning med Rydbergpolaritoner från MIT, ett Bell-test med en detektor som missar fotoner, och Romans koronagraf). Brevteasern är orörd.
+05:05:42  [imorgon] - **Kontroller:** navigationen, ordlistan, formlerna och hårda mellanslag är gröna för artikeln. `verify-sprak.js` hittar 4 fel av typen "gånger mindre" i äldre artiklar, inte i den nya. Förhandsvisningen renderar som den ska. Jag fick visa den via en tillfällig server i arbetskatalogen, eftersom servern på port 8000 visar den vanliga projektmappen. Den servern är stoppad igen.
+05:05:42  [imorgon] 
+05:05:42  [imorgon] Byggskriptet skrev om en del filer som inte hör till nyheten (`katalog/dela/*`, `i18n/*`, `data/en/begrepp-sok.js`). De ligger kvar ändrade men är inte committade.
+05:05:42  [imorgon] Claude avslutade med kod 0
+05:05:45  [imorgon] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+05:07:15  [imorgon] Pushat till main.
+05:07:15  [imorgon] Artikel 2026-12-25 pushad: 2026-12-25-den-ensamma-stoten-i-xenonet
+05:08:46  [imorgon] https://fysiklabbet.se/nyheter.html?forhand=2026-12-25-den-ensamma-stoten-i-xenonet
+05:08:46  [imorgon] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-25).
+05:08:46  [imorgon] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+05:10:20  [imorgon] Mejlet skickat till [ägaren] (meddelande-id 1a2a63dfedb8ed36), och kvittofilen är skriven.
+05:10:22  [imorgon] Claude avslutade med kod 0
+05:10:22  [imorgon] Mejlet till ägaren är skickat.
+05:10:22  [imorgon] === Nyhetsjobb: slut ===

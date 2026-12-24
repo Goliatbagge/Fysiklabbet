@@ -15,6 +15,15 @@ Format per post:
 - **Statisk elektricitet gör glas mindre halt: släta ytor laddas upp mer och fastnar (Peng, Demirkurt, Roch, Brouwer, Weber och Bonn, Amsterdam)** **[BREVTEASER]** (nominerad 2026-12-20 när flytvästen löstes in 2026-12-21: att grövre glas glider lättare för att det laddas upp mindre är oväntat och går att säga i en mening; PRL med öppet förtryck arXiv:2606.02128, titeln kontrollerad 2026-12-20; vänta någon vecka efter friktion 2026-12-02 och ellära 2026-12-21) — mekanik/friktion + elektrostatik: grövre glaskulor gav cirka 30 % lägre friktion i torr luft, släta ytor samlar mer laddning, mjuk röntgen joniserar gasen och tar bort skillnaden. L. Peng m.fl., ”Roughness-Controlled Tribocharging Governs Friction in Dry Glass Contacts”, Phys. Rev. Lett. 137, 256202 (15 december 2026), DOI 10.1103/9cl1-ztw6; öppet förtryck arXiv:2606.02128 (ej läst). OBS friktion 2026-12-02 och triboladdning 2026-10-24, vänta någon vecka. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-static-electricity-surfaces-slippery.html
   (tillagd 2026-12-19)
 
+- **Ljus ser en atom utan att belysa den: Rydbergpolaritoner läser av en atoms tillstånd över 100 gånger snabbare (MIT, Vuletić, Tsesses m.fl.)** — kvantfysik/optik. Physical Review X (23 december 2026), DOI 10.1103/bm5h-5jpx, ”Controlling Rydberg Atom-Polariton Interactions: From Exceptional Points to Fast Readout”. PRX är öppen; originalet ej läst än. Källa (Phys.org 2026-12-23): https://phys.org/news/2026-12-physicists-atom-illuminating.html
+  (tillagd 2026-12-24)
+
+- **En detektor som missar nästan hälften av fotonerna räcker för att visa kvantmekanikens spöklika korrelationer (Bells olikhet utan detektionskryphål)** — kvantfysik. Originalet ej kontrollerat. Källa (Phys.org 2026-12-23): https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html
+  (tillagd 2026-12-24)
+
+- **Romans koronagraf dämpar stjärnljuset mer än tio miljoner gånger (NASA)** — astronomi/optik; OBS astronomi 2026-12-23 och Roman 2026-12-12. Källa: https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html
+  (tillagd 2026-12-24)
+
 - **Matematisk modell förklarar varför en katt kan spinna länge (Phys.org 2026-12-23)** — biofysik/svängningar; OBS biofysik/biomekanik 2026-12-17. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-cat-purring-math.html
   (tillagd 2026-12-23)
 

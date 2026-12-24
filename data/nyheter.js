@@ -107,6 +107,77 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-25-den-ensamma-stoten-i-xenonet",
+    date: "2026-12-25",
+    title: "En ensam stöt i sju ton flytande xenon kan vara ett spår av mörk materia, men det räcker inte för en upptäckt",
+    deck: "Djupt under jord i South Dakota registrerade detektorn LZ i juni 2023 något som ser ut som en kraftig knuff på en atomkärna, och den är svår att förklara med känd strålning. Händelsen passar med en tung partikel av mörk materia, men statistiken är svag: med bara vanlig bakgrund skulle ett lika avvikande utfall uppstå ungefär en gång på 200.",
+    category: "Partikelfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-25-den-ensamma-stoten-i-xenonet.jpg",
+    imageAlt: "Vidvinkelbild inifrån en stor tank med vita, vadderade väggar och tak. I mitten hänger en blank metallcylinder i en ställning av stålbalkar, bredvid en gul byggnadsställning och en gul stege. Runt väggarna sitter rader av ljuskänsliga rör med guldglänsande glas.",
+    imageCredit: "Foto: C. Faham/Gigaparsec på engelskspråkiga Wikipedia (CC BY 3.0), via Wikimedia Commons. Utsnitt. Bilden visar föregångaren LUX i vattentanken 1 478 meter under jord, samma tank som LZ står i i dag.",
+    tags: ["partikelfysik", "mörk materia", "wimp", "lz", "xenon", "elastisk stöt", "rörelsemängd", "statistisk signifikans", "neutroner", "underjordiska laboratorier"],
+    sources: [
+      { name: "Physics Magazine: A Possible Hint of a Mighty WIMP (Abigail M. Kopec, 22 december 2026)", url: "https://physics.aps.org/articles/v19/177" },
+      { name: "arXiv: förtrycket arXiv:2609.02823 i fulltext (öppet)", url: "https://arxiv.org/abs/2609.02823" },
+      { name: "Physical Review Letters: den publicerade studien (öppen, CC BY 4.0)", url: "https://journals.aps.org/prl/abstract/10.1103/zh6b-1771" },
+      { name: "arXiv: LZ-samarbetet, The LUX-ZEPLIN (LZ) Experiment (detektorns uppbyggnad och vattentanken)", url: "https://arxiv.org/abs/1910.09124" }
+    ],
+    research: {
+      citation: "D. S. Akerib m.fl. (LZ-samarbetet), ”Search for Dark Matter Particle Interactions in an Extended Nuclear Recoil Energy Window with the LUX-ZEPLIN (LZ) Experiment”, Physical Review Letters 137, 261002 (publicerad 22 december 2026), DOI 10.1103/zh6b-1771.",
+      url: "https://doi.org/10.1103/zh6b-1771"
+    },
+    simulering: {
+      href: "fysik1-stotar-app.html",
+      name: "Elastisk och oelastisk stöt",
+      text: "Låt två föremål med mycket olika massa krocka elastiskt och se hur rörelseenergin fördelas. Ett lätt föremål som studsar mot ett tungt lämnar bara lite energi efter sig, medan ett tungt föremål kan ge ett lätt nästan dubbla sin egen fart."
+    },
+    larare: {
+      moment: [
+        { label: "Rörelsemängdens bevarande och stötar", href: "katalog.html?id=fy1-4.8" },
+        { label: "Rörelsemängd och impuls", href: "katalog.html?id=fy1-4.7" },
+        { label: "Standardmodellen", href: "katalog.html?id=fy1-9.6" },
+        { label: "Universums struktur", href: "katalog.html?id=fy2-5.1" }
+      ],
+      fragor: [
+        "En neutron med massan 1 u stöter centralt och elastiskt mot en xenonkärna med massan 131 u som är i vila. Visa att kärnan får omkring 3 % av neutronens rörelseenergi. Hur stor rörelseenergi måste neutronen minst ha haft för att ge kärnan 248 keV?",
+        "Xenonkärnan i LZ fick rörelseenergin 248 keV. Beräkna kärnans fart. Om stöten var central och elastisk och partikeln som träffade var mycket tyngre än kärnan, hur snabb måste partikeln då minst ha varit? Jämför med solens fart runt Vintergatans centrum, drygt 200 km/s.",
+        "Forskarna prövade många olika modeller för hur mörk materia skulle kunna stöta mot en kärna. Varför räknas en avvikelse på 3,4 sigma i den modell som passar bäst bara som 2,6 sigma totalt? Och varför kräver fysiker 5 sigma innan de talar om en upptäckt?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Den 16 juni 2023 registrerade ett av världens känsligaste instrument något som ser ut som en kraftig knuff på en enda xenonkärna. Instrumentet heter LZ, efter de äldre experimenten LUX och ZEPLIN, och är en tank med sju ton flytande xenon som står 1&nbsp;478&nbsp;meter under jord, i en gammal guldgruva i Lead i South Dakota. Nu har LZ-samarbetet, ett par hundra forskare, beskrivit händelsen i den granskade tidskriften <em>Physical Review Letters</em>, som publicerade studien den 22 december. Händelsen passar med det man väntar sig om en tung partikel av mörk materia hade stött mot kärnan. Men forskarna skriver inte att de har hittat mörk materia, och statistiken räcker inte på långa vägar för en upptäckt.' },
+
+      { type: 'h2', text: 'Partiklar som ska strömma genom oss' },
+      { type: 'p', html: 'Galaxerna roterar så fort att de borde slitas isär om de bara innehöll stjärnor och gas. Något osynligt bidrar med extra gravitation. Enligt mätningar av universums sammansättning står atomerna bara för ungefär en sjättedel av all materia, och resten kallas mörk materia. En av de mest studerade förklaringarna är att den består av tunga partiklar som nästan inte påverkar vanlig materia alls, utom genom gravitationen och genom en mycket svag växelverkan. På engelska kallas en sådan partikel WIMP, efter <em>weakly interacting massive particle</em>.' },
+      { type: 'p', html: 'Om WIMP-hypotesen stämmer är Vintergatan omgiven av ett moln av sådana partiklar, och när solen far runt galaxens centrum i drygt 200&nbsp;km/s strömmar de genom jorden och genom oss hela tiden. Nästan alla passerar rakt igenom. Men någon enstaka gång borde en partikel stöta mot en atomkärna, och då får kärnan en rekyl, ungefär som en biljardboll som blir träffad av en annan.' },
+
+      { type: 'h2', text: 'Två ljusblixtar berättar vad som hände' },
+      { type: 'p', html: 'När en kärna i det flytande xenonet knuffas till, stöter den i sin tur till grannatomerna. En del av dem exciteras och sänder ut ljus, och från andra slås elektroner loss. Det ger först en svag ljusblixt i vätskan. Ett elektriskt fält drar sedan de lösslagna elektronerna uppåt till ett tunt lager xenongas överst i tanken. Där accelereras de och ger en andra ljusblixt. Ljuset fångas av ljuskänsliga rör i detektorns tak och botten. Tiden mellan blixtarna visar hur djupt ned stöten skedde, och mönstret av ljus i taket visar var i sidled.' },
+      { type: 'p', html: 'Förhållandet mellan de två blixtarna avslöjar vad som träffades. Gammastrålning och betastrålning från radioaktiva ämnen knuffar till elektroner, och då blir den andra blixten relativt stor. När en neutron eller en WIMP stöter mot en hel kärna blir den andra blixten mindre i förhållande till den första. Av de 1&nbsp;710 händelser som fanns kvar i mätområdet efter alla urval var nästan alla stötar mot elektroner.' },
+      { type: 'p', html: 'Händelsen den 16 juni stack ut. Mellan blixtarna gick 859&nbsp;mikrosekunder, och stöten skedde 26&nbsp;centimeter ovanför botten av den del som mäter och 27&nbsp;centimeter från väggen, alltså väl inne i vätskan, dit strålning från väggarna sällan når. Blixtarna låg tydligt där kärnstötar hamnar, och kärnan hade fått rörelseenergin 248&nbsp;kiloelektronvolt, med en statistisk och en systematisk osäkerhet på 23&nbsp;kiloelektronvolt vardera. Det är en ovanligt kraftig knuff.' },
+
+      { type: 'h2', text: 'Varför vanlig strålning inte passar' },
+      { type: 'p', html: 'Den vanligaste orsaken till en kärnstöt är en neutron, till exempel från radioaktiva ämnen i detektorns egna material. Men en neutron har ungefär en hundratrettioförstadel av xenonkärnans massa, och i en elastisk stöt mellan ett lätt och ett tungt föremål får det tunga bara en liten del av energin. Även i en central stöt får kärnan högst omkring 3&nbsp;procent. Neutronen måste därför ha haft minst 8&nbsp;megaelektronvolt. Så snabba neutroner träffar dessutom oftast snett och ger små knuffar, så forskarna hade väntat sig flera mindre stötar för varje stor. Runt tanken finns också två vaktdetektorer, ett skal av två ton flytande xenon och utanför det 17&nbsp;ton vätska som blixtrar till när den träffas av gammastrålning eller fångar in en neutron, i en vattentank med 229&nbsp;ton vatten. Ingen av dem reagerade.' },
+      { type: 'p', html: 'Neutriner från kosmisk strålning i atmosfären kan också knuffa till en hel kärna, men de ger nästan alltid mycket mindre stötar. Två slumpvis sammanparade blixtar från olika händelser ger också mest låga energier. I den del av mätområdet där händelsen hamnade väntade forskarna sig sammanlagt omkring en hundradel av en bakgrundshändelse under de 220 mätdagarna. Enligt studien passar händelsen bäst med modeller av mörk materia där partikeln i regel är mer än omkring 200 gånger tyngre än en proton.' },
+
+      { type: 'h2', text: 'Långt ifrån en upptäckt' },
+      { type: 'p', html: 'Ändå är resultatet svagt. För den modell som passar bäst är avvikelsen från ren bakgrund 3,4 sigma. Men forskarna prövade många modeller, och ju fler man prövar, desto större är chansen att någon av dem råkar passa en slumpmässig händelse. När det räknas in blir signifikansen 2,6 sigma. Det betyder att om det bara fanns känd bakgrund, skulle ett lika avvikande utfall uppstå ungefär en gång på 200. För att tala om en upptäckt kräver partikelfysiker 5 sigma, ungefär en gång på 3,5 miljoner.' },
+      { type: 'p', html: 'Studien redovisar också flera förbehåll. Forskarna försökte blanda in falska, påhittade händelser i data så att ingen skulle kunna styra analysen mot ett önskat svar, men de falska händelserna stämde inte med hur riktiga kärnstötar ser ut vid höga energier. Analysen räknas därför inte som en blind analys. Bara 25&nbsp;minuter före händelsen hade en kalibreringskälla med kobolt-57 tagits ur detektorn, men på motsatt sida, och dess gammastrålning tränger i genomsnitt mindre än 4&nbsp;millimeter in i xenonet. Vissa sönderfall av xenon-124 och jod-125, där kärnan fångar in elektroner, lämnar omkring 65&nbsp;kiloelektronvolt i xenonet, ungefär lika mycket som händelsen hade motsvarat om den kom från en elektron. Hur ofta sådana sönderfall kan se ut som kärnstötar är osäkert, och den osäkerheten är inte inräknad i statistiken.' },
+      { type: 'quote', html: 'Själva händelsen är ändå onekligen spännande.', cite: 'Abigail M. Kopec, fysiker vid Bucknell University i USA, i Physics Magazine' },
+      { type: 'p', html: 'Kopec påpekar också datumet. I början av juni rör sig jorden i sin bana åt ungefär samma håll som solen rör sig runt galaxen, och då far jorden fortare genom molnet av mörk materia. Vissa modeller förutsäger därför fler stötar kring början av juni. En enda händelse kan förstås inte visa något sådant mönster.' },
+
+      { type: 'h2', text: 'Mer data avgör' },
+      { type: 'p', html: 'LZ har fortsatt att mäta med samma elektriska fält sedan april 2024, och de nya data kan visa om fler liknande händelser dyker upp. Kopec skriver att det också behövs liknande händelser i experiment med andra ämnen, till exempel flytande argon, eftersom det skulle avgränsa partikelns massa och hur starkt den växelverkar. Den föreslagna detektorn XLZD ska rymma omkring tio gånger så mycket xenon som LZ och skulle enligt Kopec kunna samla lika mycket data på ett år som dagens experiment gör på tio. Hennes slutsats är att det, efter årtionden av jakt på mörk materia, är ”värt att vänta några år till” för att reda ut vad som ligger bakom signalen.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Rörelseenergin 248&nbsp;keV motsvarar ungefär 4,0&nbsp;·&nbsp;10<sup>−14</sup>&nbsp;J. Det låter lite, men för en enda xenonkärna innebär det en fart på omkring 600&nbsp;km/s.',
+        'Andelen energi som ett föremål med massan $m$ kan ge ett vilande föremål med massan $M$ i en central, elastisk stöt är $\\dfrac{4 m \\cdot M}{(m + M)^2}$. För en neutron och en xenonkärna blir det omkring 0,03, och för en partikel som är mycket tyngre än kärnan kan kärnan få upp till nästan dubbla partikelns fart.',
+        'Berget ovanför LZ stoppar nästan alla myoner från den kosmiska strålningen. Den senaste myonen som registrerades i den yttre vaktdetektorn före händelsen passerade 41&nbsp;minuter tidigare.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-24-kropparna-som-alltid-reser-sig",
     date: "2026-12-24",
     title: "Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida",

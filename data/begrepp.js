@@ -5455,10 +5455,22 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'blind-analys',
+    term: 'Blind analys',
+    former: ['blind analys', 'blinda analysen', 'blinda analyser', 'blinda analyserna'],
+    kort: 'Ett sätt att analysera mätdata där forskarna bestämmer alla regler innan de får se resultatet, så att deras förhoppningar inte kan styra slutsatsen.',
+    relaterade: ['statistisk-signifikans', 'wimp'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du väger dig varje morgon och hoppas att vikten har gått ned. Visar vågen ett ovanligt högt värde letar du kanske efter ett fel: stod den snett, hade du skor på dig? Visar den ett lågt värde godtar du det direkt. Utan att vilja det har du då gjort resultatet bättre än det är. Forskare riskerar samma sak när de bestämmer vilka mätningar som ska räknas och vilka som ska sorteras bort.' },
+      { type: 'p', html: 'I en blind analys döljs därför den del av mätdata där det intressanta resultatet kan finnas. Forskarna bestämmer först alla urval, alla korrigeringar och hur statistiken ska räknas, och prövar metoden på data där inget nytt väntas. Först när allt är fastlagt tittar de på resultatet, och efter det får reglerna inte ändras. Ett annat knep är att blanda in påhittade händelser i data, så att ingen vet vilka händelser som är äkta förrän analysen är klar. Det kallas på engelska <em>salting</em>, ungefär att salta data.' },
+      { type: 'p', html: 'Metoden används mycket i partikelfysiken och i jakten på mörk materia, där man letar efter några få händelser bland tusentals vanliga. Om en analys inte har kunnat göras blind skriver forskarna det öppet, eftersom läsaren då ska väga in risken att valen i analysen har påverkat resultatet.' }
+    ]
+  },
+  {
     id: 'statistisk-signifikans',
     term: 'Statistisk signifikans',
     former: ['statistisk signifikans', 'statistiska signifikansen', 'signifikans', 'signifikansen', 'tre sigma', 'fem sigma'],
-    kort: 'Ett mått på hur osannolikt det är att ett mätresultat bara beror på slumpen. Inom partikelfysiken anges den i standardavvikelser, och fem standardavvikelser krävs för att kalla något en upptäckt.',
+    kort: 'Ett mått på hur sällan slumpen ensam skulle ge ett lika avvikande mätresultat, om det man letar efter inte fanns. Inom partikelfysiken anges den i standardavvikelser, och fem standardavvikelser krävs för att kalla något en upptäckt.',
     relaterade: ['standardmodellen', 'higgsbosonen'],
     body: [
       { type: 'p', html: 'Kastar du en tärning sex gånger och får tre sexor kan det vara en fuskad tärning, men det kan också vara ren tur. Fysiker har samma problem. När de letar efter en ny partikel eller ett sällsynt sönderfall ser de ofta en liten topp i mätdata, och frågan är om toppen är verklig eller om bakgrunden råkade fluktuera uppåt just där.' },

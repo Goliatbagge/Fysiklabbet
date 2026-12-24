@@ -9,34 +9,33 @@ section: '2.8'
 
 # Rotekvationer
 
-En ekvation där variabeln, till exempel $x$, är under ett rottecken kallas
-**rotekvation**.
+En ekvation där variabeln står under ett rottecken kallas **rotekvation**. Ett
+exempel är $\sqrt{x + 2} = 17$.
 
-::: tips "Lösa rotekvationer — generellt"
-1. Lös ut termen som innehåller rotuttrycket.
-2. Kvadrera båda led (för att bli av med rottecknet) och lös med
-   lämplig metod.
-3. Kontrollera din lösning! Falska rötter kan uppstå.
+Kvadrering är motsatsen till att dra kvadratroten ur ett tal. Därför blir vi av
+med rottecknet genom att kvadrera båda led:
+
+$$
+\left(\sqrt{x + 2}\right)^2 = x + 2
+$$
+
+::: tips "Lösa rotekvationer"
+1. **Lös ut termen med rotuttrycket**, så att den står ensam i ena ledet.
+2. **Kvadrera båda led** och lös ekvationen du får.
+3. **Kontrollera varje lösning** i den ursprungliga ekvationen. Kvadreringen
+   kan ge falska rötter.
 :::
 
-::: tips "Lösa rotekvationer — med variabelsubstitution"
-1. Substituera (byt ut) rotuttrycket, till exempel $\sqrt{x}$, mot en annan
-   variabel, till exempel $t$.
-2. Teckna en ny ekvation med $t$ och lös ekvationen.
-3. Bestäm den ursprungliga variabeln $x$ med hjälp av värdet på $t$.
-4. Kontrollera din lösning! Falska rötter kan uppstå.
-:::
-
-::: exempel "Exempel 1 — Lös rotekvationerna (Mellan)"
+::: exempel "Exempel 1 — Rotuttrycket står ensamt (Grund)"
 hjälpmedel: utan
-**Lös<br>a)&nbsp;$\sqrt{x} = 8$&emsp;&emsp;b)&nbsp;$\sqrt{x + 2} = 17$&emsp;&emsp;c)&nbsp;$x + 3\sqrt{x} - 4 = 0$**
+**Lös ekvationen<br>a)&nbsp;$\sqrt{x} = 8$&emsp;&emsp;b)&nbsp;$\sqrt{x + 2} = 17$**
 
 ::: handskrift
 typ: rotekvationer
 :::
 
 ::: textlosning
-**a)** Vi kvadrerar båda led och löser ekvationen:
+**a)** Vi kvadrerar båda led:
 
 $$
 \left(\sqrt{x}\right)^2 = 8^2
@@ -46,13 +45,17 @@ $$
 x = 64
 $$
 
-Kontroll: Insättning av $x = 64$ i den ursprungliga ekvationen
-$\sqrt{x} = 8$ ger $\mathrm{VL} = \sqrt{64} = 8 = \mathrm{HL}$.
-Stämmer!
+Kontroll av $x = 64$:
+
+$$
+\mathrm{VL} = \sqrt{64} = 8 = \mathrm{HL}
+$$
+
+Det stämmer.
 
 **Svar:** $x = 64$
 
-**b)** Vi kvadrerar båda led och löser ekvationen:
+**b)** Vi kvadrerar båda led:
 
 $$
 \left(\sqrt{x + 2}\right)^2 = 17^2
@@ -62,171 +65,246 @@ $$
 x + 2 = 289
 $$
 
+Vi subtraherar 2 från båda led:
+
+$$
+x + 2 - 2 = 289 - 2
+$$
+
 $$
 x = 287
 $$
 
-Kontroll: Insättning av $x = 287$ i den ursprungliga ekvationen ger
-$\mathrm{VL} = \sqrt{287 + 2} = \sqrt{289} = 17 = \mathrm{HL}$.
-Stämmer!
+Kontroll av $x = 287$:
+
+$$
+\mathrm{VL} = \sqrt{287 + 2} = \sqrt{289} = 17 = \mathrm{HL}
+$$
+
+Det stämmer.
 
 **Svar:** $x = 287$
-
-**c)** Vi löser ut termen med rotuttrycket $3\sqrt{x}$:
-
-$$
-3\sqrt{x} = 4 - x
-$$
-
-Vi kvadrerar båda led:
-
-$$
-\left(3\sqrt{x}\right)^2 = (4 - x)^2
-$$
-
-$$
-9x = 16 - 8x + x^2
-$$
-
-Vi modifierar ekvationen och löser den sedan med *pq*-formeln:
-
-$$
-x^2 - 17x + 16 = 0
-$$
-
-$$
-x = 8{,}5 \pm \sqrt{8{,}5^2 - 16} = 8{,}5 \pm \sqrt{56{,}25} = 8{,}5 \pm 7{,}5
-$$
-
-Detta ger lösningarna
-
-$$
-x_1 = 8{,}5 - 7{,}5 = 1
-$$
-
-$$
-x_2 = 8{,}5 + 7{,}5 = 16
-$$
-
-Kontroll: Insättning av $x = 1$ i den ursprungliga ekvationen
-$x + 3\sqrt{x} - 4 = 0$ ger
-
-$$
-\mathrm{VL} = 1 + 3\sqrt{1} - 4 = 1 + 3 - 4 = 0 = \mathrm{HL}
-$$
-
-Stämmer!
-
-Kontroll: Insättning av $x = 16$ i den ursprungliga ekvationen ger
-
-$$
-\mathrm{VL} = 16 + 3\sqrt{16} - 4 = 16 + 12 - 4 = 24 \neq \mathrm{HL}
-$$
-
-Stämmer inte! **Falsk rot!**
-
-**Svar:** $x = 1$
 :::
 :::
 
-::: exempel "Exempel 2 — Alternativ lösning med variabelsubstitution (Avancerad)"
+## Falska rötter
+
+Talen $3$ och $-3$ är olika, men deras kvadrater är lika:
+
+$$
+3^2 = 9 \qquad (-3)^2 = 9
+$$
+
+Samma sak gäller leden i en ekvation. Är $A = B$, så är också $A^2 = B^2$. Men
+$A^2 = B^2$ gäller även när $A = -B$. Därför kan den kvadrerade ekvationen ha
+en lösning som den ursprungliga ekvationen saknar. En sådan lösning kallas
+**falsk rot**.
+
+Kvadreringen tar däremot aldrig bort någon lösning. Det räcker alltså att
+kontrollera de lösningar vi får fram.
+
+::: exempel "Exempel 2 — En falsk rot (Mellan)"
 hjälpmedel: utan
-**Lös $x + 3\sqrt{x} - 4 = 0$ med variabelsubstitution.**
+**Lös ekvationen $x + 2\sqrt{x} - 8 = 0$.**
+
+::: handskrift
+typ: falskrot
+:::
+
+::: textlosning
+**1. Vi löser ut termen med rotuttrycket.** Vi adderar 8 till båda led:
+
+$$
+x + 2\sqrt{x} - 8 + 8 = 0 + 8
+$$
+
+$$
+x + 2\sqrt{x} = 8
+$$
+
+Vi subtraherar $x$ från båda led:
+
+$$
+x + 2\sqrt{x} - x = 8 - x
+$$
+
+$$
+2\sqrt{x} = 8 - x
+$$
+
+**2. Vi kvadrerar båda led.** Till vänster kvadreras både 2 och $\sqrt{x}$. Till
+höger använder vi andra kvadreringsregeln:
+
+$$
+\left(2\sqrt{x}\right)^2 = (8 - x)^2
+$$
+
+$$
+4x = 64 - 16x + x^2
+$$
+
+Vi subtraherar $4x$ från båda led och skriver termerna i ordning:
+
+$$
+4x - 4x = 64 - 16x + x^2 - 4x
+$$
+
+$$
+0 = x^2 - 20x + 64
+$$
+
+*pq*-formeln med $p = -20$ och $q = 64$ ger
+
+$$
+x = 10 \pm \sqrt{10^2 - 64}
+$$
+
+$$
+x = 10 \pm \sqrt{36}
+$$
+
+$$
+x = 10 \pm 6
+$$
+
+$$
+x_1 = 10 - 6 = 4
+$$
+
+$$
+x_2 = 10 + 6 = 16
+$$
+
+**3. Vi kontrollerar lösningarna** i den ursprungliga ekvationen,
+$x + 2\sqrt{x} - 8 = 0$.
+
+Kontroll av $x = 4$:
+
+$$
+\mathrm{VL} = 4 + 2\sqrt{4} - 8 = 4 + 4 - 8 = 0 = \mathrm{HL}
+$$
+
+Det stämmer.
+
+Kontroll av $x = 16$:
+
+$$
+\mathrm{VL} = 16 + 2\sqrt{16} - 8 = 16 + 8 - 8 = 16 \neq \mathrm{HL}
+$$
+
+Det stämmer inte, så $x = 16$ är en falsk rot.
+
+**Svar:** $x = 4$
+:::
+:::
+
+Var kom den falska roten ifrån? Sätter vi in $x = 16$ i $2\sqrt{x} = 8 - x$ blir
+vänstra ledet $8$ och högra ledet $-8$. Leden är olika, men de har samma
+kvadrat, 64.
+
+## Variabelsubstitution
+
+Innehåller ekvationen både $x$ och $\sqrt{x}$ finns en metod till. Vi byter ut
+rotuttrycket mot en ny variabel och får en vanlig andragradsekvation. Det kallas
+**variabelsubstitution**.
+
+::: tips "Lösa rotekvationer med variabelsubstitution"
+1. **Byt ut** $\sqrt{x}$ mot $t$. Då är $x = t^2$.
+2. **Lös** ekvationen med $t$.
+3. **Förkasta** negativa värden på $t$, eftersom $\sqrt{x}$ aldrig är negativ.
+4. **Gå tillbaka** till $x$ med $x = t^2$ och kontrollera lösningen.
+:::
+
+::: exempel "Exempel 3 — Samma ekvation med variabelsubstitution (Avancerad)"
+hjälpmedel: utan
+**Lös ekvationen $x + 2\sqrt{x} - 8 = 0$ med variabelsubstitution.**
 
 ::: handskrift
 typ: variabelsubst
 :::
 
 ::: textlosning
-Sätt $\sqrt{x} = t$. Detta ger
-$x = \sqrt{x} \cdot \sqrt{x} = t \cdot t = t^2$ och den nya ekvationen
+**1. Vi byter variabel.** Sätt $\sqrt{x} = t$. Då är
 
 $$
-t^2 + 3t - 4 = 0
+x = \sqrt{x} \cdot \sqrt{x} = t \cdot t = t^2
 $$
 
-*pq*-formeln ger
+och ekvationen blir
 
 $$
-t = -1{,}5 \pm \sqrt{1{,}5^2 + 4} = -1{,}5 \pm \sqrt{6{,}25} = -1{,}5 \pm 2{,}5
+t^2 + 2t - 8 = 0
 $$
 
-Detta ger lösningarna
+**2. Vi löser ekvationen.** *pq*-formeln med $p = 2$ och $q = -8$ ger
 
 $$
-t_1 = -1{,}5 - 2{,}5 = -4
+t = -1 \pm \sqrt{1^2 + 8}
 $$
 
 $$
-t_2 = -1{,}5 + 2{,}5 = 1
+t = -1 \pm \sqrt{9}
 $$
 
-$\sqrt{x} = t_1$ ger
-
 $$
-\sqrt{x} = -4 \implies x_1 = 16
+t = -1 \pm 3
 $$
 
-$\sqrt{x} = t_2$ ger
-
 $$
-\sqrt{x} = 1 \implies x_2 = 1
+t_1 = -1 - 3 = -4
 $$
 
-(Kontrollera lösningarna $x_1 = 16$ och $x_2 = 1$ som i första
-lösningen — $x = 16$ visar sig vara en falsk rot.)
+$$
+t_2 = -1 + 3 = 2
+$$
 
-**Svar:** $x = 1$
+**3. Vi förkastar negativa värden.** $t$ är $\sqrt{x}$, och en kvadratrot är
+aldrig negativ. Därför förkastas $t_1 = -4$.
+
+**4. Vi går tillbaka till** $x$. $t = 2$ ger
+
+$$
+\sqrt{x} = 2
+$$
+
+$$
+x = 2^2 = 4
+$$
+
+Kontroll av $x = 4$:
+
+$$
+\mathrm{VL} = 4 + 2\sqrt{4} - 8 = 4 + 4 - 8 = 0 = \mathrm{HL}
+$$
+
+Det stämmer.
+
+**Svar:** $x = 4$
 :::
-:::
-
-::: kuriosa "Varför uppstår falska rötter?"
-Anta $A = B$.
-
-Vi kvadrerar båda led och får
-
-$$
-A^2 = B^2
-$$
-
-Löser vi denna ekvation får vi
-
-$$
-A = \pm B
-$$
-
-Den andra lösningen $A = -B$ är en falsk rot (om $A$ inte är lika
-med 0) eftersom den inte uppfyller det första villkoret $A = B$.
-
-Slutsats: Kvadreringar kan ge extra "falska" rötter.
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Rotekvation"
-- En ekvation där variabeln står **under ett rottecken**.
+- Variabeln står **under ett rottecken**, till exempel $\sqrt{x + 2} = 17$.
+- **Kvadrering** tar bort rottecknet: $\left(\sqrt{x}\right)^2 = x$
 :::
 
-::: sampunkt "Standardmetoden"
-1. Lös ut **termen med rotuttrycket** så att den står ensam.
-2. **Kvadrera båda led**, så försvinner rottecknet.
-3. Lös med lämplig metod.
-4. **Kontrollera lösningen.**
+::: sampunkt "Lösa med kvadrering"
+1. Lös ut **termen med rotuttrycket**.
+2. **Kvadrera** båda led och lös ekvationen.
+3. **Kontrollera** varje lösning i den ursprungliga ekvationen.
 :::
 
 ::: sampunkt "Falska rötter"
-- Kvadrering kan skapa lösningar som **inte** uppfyller den ursprungliga
-  ekvationen.
-- Orsaken: både $3$ och $-3$ ger 9 vid kvadrering.
-- **Kontrollen är därför obligatorisk**, inte en extra vänlighet. Sätt in
-  varje rot i den **ursprungliga** ekvationen.
+- Kvadrering kan ge lösningar som **inte** passar i den ursprungliga ekvationen.
+- Orsaken är att $3$ och $-3$ har samma kvadrat, 9.
+- Därför är kontrollen **en del av lösningen**.
 :::
 
 ::: sampunkt "Variabelsubstitution"
-- Byt ut $\sqrt{x}$ mot en ny variabel, till exempel $t$.
-- Lös den nya ekvationen i $t$.
-- Gå sedan tillbaka: $x = t^2$.
-- Ett negativt $t$ måste förkastas, eftersom $\sqrt{x}$ aldrig är
-  negativ.
+- Används när både $x$ och $\sqrt{x}$ finns med.
+- Sätt $\sqrt{x} = t$. Då är $x = t^2$.
+- Negativa $t$ **förkastas**, eftersom $\sqrt{x}$ aldrig är negativ.
 :::
 :::

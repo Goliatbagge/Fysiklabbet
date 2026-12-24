@@ -434,13 +434,13 @@ Format per idé: kärninsikt → interaktion → missuppfattning som adresseras.
   4) summera: stapelsumman konvergerar mot integralvärdet, formeln byggs
   term för term. Kring y-axeln: skivorna blir RINGAR med area π(R²−r²) —
   eget utforskningsläge. Gissa först: "vilken axel ger störst volym?"
-- [x] **Komplexa planet: multiplikation som rotation + skalning** (KLAR 2026-07-11, `ma4-4.5.js`, täcker även de Moivre + zⁿ = w)
+- [x] **Komplexa planet: multiplikation som rotation + skalning** (KLAR 2026-07-11, `ma4-4.6.js` och `ma4-4.7.js`, täcker även de Moivre + zⁿ = w)
   (ma4-4.5–4.7). VÅG 1 (svit). Dra visarna z och w: produkten ritas live;
   vinkelbågarna staplas synligt (argumenten adderas), beloppen
   multipliceras på en skalstapel. Lager: ett rutnät med inbäddad F-figur
   transformeras av w ↦ z·w — multiplikation är en avbildning av hela
   planet. Missuppfattning: komplex multiplikation som "FOIL utan mening".
-- [x] **de Moivre-spiralen och n:te rötterna** (ma4-4.8–4.9). KLAR 2026-07-11 — ingår i `ma4-4.5.js` (steg 3–4). Knapp
+- [x] **de Moivre-spiralen och n:te rötterna** (ma4-4.8–4.9). KLAR 2026-07-11 — numera i `ma4-4.7.js`. Knapp
   "upphöj": z, z², z³ … ritas som spiral av visare med lika vinkelsteg.
   z^n = w: dra w fritt, de n rötterna ritas som regelbunden n-hörning;
   dra w ett helt varv runt origo → polygonen roterar bara 1/n varv (aha:

@@ -9,79 +9,117 @@ section: '5.4'
 
 # Normalfördelning
 
-Mät längden hos tusen vuxna, vikten hos tusen ägg eller tiden för tusen
-klippningar. Värdena hamnar oftast nära medelvärdet, och ju längre från
-medelvärdet, desto färre blir de. Ett histogram över värdena får formen
-av en klocka. En sådan fördelning kallas **normalfördelning**.
+I början av kapitlet ritade vi ett histogram över vikten hos 40 ägg. Figuren visar det igen. Under det
+visas vikten hos 1 000 ägg med smalare klasser. Då följer staplarna en jämn kurva, formad som en klocka.
 
-En normalfördelning bestäms av två tal: medelvärdet $\mu$ (my) och
-standardavvikelsen $\sigma$. Kurvan är symmetrisk kring medelvärdet, och
-andelen värden i varje steg på en standardavvikelse är alltid densamma.
+::: figur
+<svg viewBox="-4 -126 230 306" width="334" height="444" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två histogram över vikten hos ägg. Det övre visar 40 ägg i klasser på 5 gram. Det undre visar 1 000 ägg i klasser på 1 gram, och staplarna följer en klockformad kurva med toppen vid 62 gram.">
+<text x="0" y="-112" font-size="14" text-anchor="start" fill="#1d2733" font-weight="600">40 ägg, klasser på 5 g</text>
+<rect x="29.5" y="-26" width="29.5" height="26" fill="#cfe0f3" stroke="#1f5fae" stroke-width="1.4"/>
+<rect x="59" y="-65" width="29.5" height="65" fill="#cfe0f3" stroke="#1f5fae" stroke-width="1.4"/>
+<rect x="88.5" y="-91" width="29.5" height="91" fill="#cfe0f3" stroke="#1f5fae" stroke-width="1.4"/>
+<rect x="118" y="-52" width="29.5" height="52" fill="#cfe0f3" stroke="#1f5fae" stroke-width="1.4"/>
+<rect x="147.5" y="-26" width="29.5" height="26" fill="#cfe0f3" stroke="#1f5fae" stroke-width="1.4"/>
+<line x1="0" y1="0" x2="214" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="222,0 213,-4.5 213,4.5" fill="#2b3a4a"/>
+<line x1="29.5" y1="0" x2="29.5" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="29.5" y="20" font-size="14" text-anchor="middle" fill="#1d2733">50</text>
+<line x1="59" y1="0" x2="59" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="59" y="20" font-size="14" text-anchor="middle" fill="#1d2733">55</text>
+<line x1="88.5" y1="0" x2="88.5" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="88.5" y="20" font-size="14" text-anchor="middle" fill="#1d2733">60</text>
+<line x1="118" y1="0" x2="118" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="118" y="20" font-size="14" text-anchor="middle" fill="#1d2733">65</text>
+<line x1="147.5" y1="0" x2="147.5" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="147.5" y="20" font-size="14" text-anchor="middle" fill="#1d2733">70</text>
+<line x1="177" y1="0" x2="177" y2="5" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="177" y="20" font-size="14" text-anchor="middle" fill="#1d2733">75</text>
+<text x="222" y="-9" font-size="14" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="222" y="20" font-size="14" text-anchor="end" fill="#1d2733">g</text>
+<text x="0" y="44" font-size="14" text-anchor="start" fill="#1d2733" font-weight="600">1 000 ägg, klasser på 1 g</text>
+<rect x="11.8" y="150.8" width="5.9" height="5.2" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="17.7" y="154.7" width="5.9" height="1.3" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="23.6" y="148.1" width="5.9" height="7.9" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="29.5" y="141.6" width="5.9" height="14.4" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="35.4" y="142.9" width="5.9" height="13.1" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="41.3" y="132.4" width="5.9" height="23.6" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="47.2" y="128.5" width="5.9" height="27.5" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="53.1" y="114.1" width="5.9" height="41.9" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="59" y="112.8" width="5.9" height="43.2" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="64.9" y="97" width="5.9" height="59" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="70.8" y="85.2" width="5.9" height="70.8" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="76.7" y="81.3" width="5.9" height="74.7" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="82.6" y="66.9" width="5.9" height="89.1" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="88.5" y="65.6" width="5.9" height="90.4" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="94.4" y="64.3" width="5.9" height="91.7" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="100.3" y="59" width="5.9" height="97" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="106.2" y="63" width="5.9" height="93" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="112.1" y="74.8" width="5.9" height="81.2" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="118" y="76.1" width="5.9" height="79.9" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="123.9" y="89.2" width="5.9" height="66.8" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="129.8" y="94.4" width="5.9" height="61.6" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="135.7" y="111.4" width="5.9" height="44.6" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="141.6" y="116.7" width="5.9" height="39.3" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="147.5" y="124.6" width="5.9" height="31.4" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="153.4" y="139" width="5.9" height="17" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="159.3" y="139" width="5.9" height="17" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="165.2" y="146.8" width="5.9" height="9.2" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="171.1" y="146.8" width="5.9" height="9.2" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="177" y="153.4" width="5.9" height="2.6" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="182.9" y="152.1" width="5.9" height="3.9" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<rect x="188.8" y="153.4" width="5.9" height="2.6" fill="#cfe0f3" stroke="#1f5fae" stroke-width="0.7"/>
+<path d="M 3,154.9 L 4.9,154.7 L 6.9,154.5 L 8.9,154.2 L 10.9,153.9 L 12.9,153.5 L 14.9,153 L 16.9,152.5 L 18.9,151.9 L 20.9,151.2 L 22.9,150.5 L 24.9,149.6 L 26.9,148.6 L 28.9,147.5 L 30.9,146.3 L 32.9,145 L 34.9,143.5 L 36.9,141.9 L 38.9,140.1 L 40.9,138.2 L 42.9,136.1 L 44.9,133.8 L 46.9,131.4 L 48.9,128.9 L 50.9,126.1 L 52.9,123.3 L 54.9,120.2 L 56.9,117.1 L 58.9,113.8 L 60.9,110.5 L 62.9,107 L 64.9,103.5 L 66.9,100 L 68.9,96.5 L 70.9,92.9 L 72.9,89.4 L 74.9,86 L 76.9,82.7 L 78.9,79.5 L 80.9,76.5 L 82.9,73.7 L 84.9,71.1 L 86.9,68.7 L 88.9,66.7 L 90.9,64.9 L 92.9,63.4 L 94.9,62.3 L 96.9,61.5 L 98.9,61.1 L 100.9,61 L 102.9,61.3 L 104.9,62 L 106.9,63 L 108.9,64.3 L 110.9,66 L 112.9,67.9 L 114.9,70.2 L 116.9,72.7 L 118.9,75.4 L 120.9,78.4 L 122.9,81.5 L 124.9,84.8 L 126.9,88.1 L 128.9,91.6 L 130.9,95.1 L 132.9,98.7 L 134.9,102.2 L 136.9,105.7 L 138.9,109.2 L 140.9,112.6 L 142.9,115.9 L 144.9,119.1 L 146.9,122.1 L 148.9,125.1 L 150.9,127.8 L 152.9,130.5 L 154.9,132.9 L 156.9,135.3 L 158.9,137.4 L 160.9,139.4 L 162.9,141.2 L 164.9,142.9 L 166.9,144.4 L 168.9,145.8 L 170.9,147.1 L 172.9,148.2 L 174.9,149.2 L 176.9,150.1 L 178.9,150.9 L 180.9,151.7 L 182.9,152.3 L 184.9,152.8 L 186.9,153.3 L 188.9,153.7 L 190.9,154.1 L 192.9,154.4 L 194.9,154.6 L 196.9,154.9 L 198.9,155.1 L 200.9,155.2" fill="none" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+<line x1="0" y1="156" x2="214" y2="156" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="222,156 213,151.5 213,160.5" fill="#2b3a4a"/>
+<line x1="29.5" y1="156" x2="29.5" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="29.5" y="176" font-size="14" text-anchor="middle" fill="#1d2733">50</text>
+<line x1="59" y1="156" x2="59" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="59" y="176" font-size="14" text-anchor="middle" fill="#1d2733">55</text>
+<line x1="88.5" y1="156" x2="88.5" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="88.5" y="176" font-size="14" text-anchor="middle" fill="#1d2733">60</text>
+<line x1="118" y1="156" x2="118" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="118" y="176" font-size="14" text-anchor="middle" fill="#1d2733">65</text>
+<line x1="147.5" y1="156" x2="147.5" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="147.5" y="176" font-size="14" text-anchor="middle" fill="#1d2733">70</text>
+<line x1="177" y1="156" x2="177" y2="161" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="177" y="176" font-size="14" text-anchor="middle" fill="#1d2733">75</text>
+<text x="222" y="147" font-size="14" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="222" y="176" font-size="14" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
+
+De flesta äggen väger nära medelvärdet. Ju längre från medelvärdet, desto färre ägg. Mycket fungerar så, till
+exempel människors längd eller vikten hos förpackningar från en maskin. Det kallas **normalfördelat**, och
+kurvan heter **normalfördelningskurva**.
+
+## Procentsatserna
+
+Kurvan bestäms av två tal: medelvärdet, som skrivs $\mu$ (my), och standardavvikelsen $\sigma$ (sigma). Toppen
+ligger vid medelvärdet, och kurvan är symmetrisk kring det.
+
+Arean under kurvan visar hur stor andel av värdena som ligger där. Hela arean är 100 %. Om vi går en
+standardavvikelse i taget från medelvärdet är andelarna alltid desamma:
+
+::: figur
+<svg viewBox="0 10 266.6 144" width="352" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En normalfördelningskurva med markerade intervall: 34,1 procent mellan medelvärdet och en standardavvikelse åt vardera hållet, 13,6 procent mellan en och två standardavvikelser åt vardera hållet och 2,3 procent bortom två standardavvikelser åt vardera hållet."><style>.m65-s{cursor:pointer;outline:none}.m65-s .m65-om,.m65-s .m65-lbl{opacity:0;transition:opacity .18s ease;pointer-events:none}.m65-s:hover .m65-om,.m65-s:focus .m65-om{opacity:.5}.m65-s:hover .m65-lbl,.m65-s:focus .m65-lbl{opacity:1}.m65-s:hover .m65-pc,.m65-s:focus .m65-pc{font-weight:600}</style><line x1="2" y1="132" x2="256.6" y2="132" stroke="#1f2530" stroke-width="1.4"/><polygon points="264.6,132 255.60000000000002,128 255.60000000000002,136" fill="#1f2530"/><path d="M 6,125.5 L 8,124.9 L 10,124.2 L 12,123.5 L 14,122.7 L 16,121.9 L 18,121 L 20,120 L 22,119 L 24,117.9 L 26,116.8 L 28,115.6 L 30,114.3 L 32,112.9 L 34,111.5 L 36,110 L 38,108.4 L 40,106.7 L 42,105 L 44,103.2 L 46,101.3 L 48,99.3 L 50,97.3 L 52,95.2 L 54,93 L 56,90.8 L 58,88.5 L 60,86.1 L 62,83.7 L 64,81.2 L 66,78.6 L 68,76.1 L 70,73.4 L 72,70.8 L 74,68.1 L 76,65.4 L 78,62.7 L 80,60 L 82,57.3 L 84,54.6 L 86,52 L 88,49.3 L 90,46.7 L 92,44.2 L 94,41.7 L 96,39.3 L 98,36.9 L 100,34.7 L 102,32.5 L 104,30.4 L 106,28.5 L 108,26.6 L 110,24.9 L 112,23.3 L 114,21.9 L 116,20.6 L 118,19.5 L 120,18.5 L 122,17.6 L 124,17 L 126,16.5 L 128,16.2 L 130,16 L 132,16 L 134,16.2 L 136,16.6 L 138,17.1 L 140,17.8 L 142,18.7 L 144,19.7 L 146,20.9 L 148,22.2 L 150,23.6 L 152,25.3 L 154,27 L 156,28.9 L 158,30.8 L 160,32.9 L 162,35.1 L 164,37.4 L 166,39.8 L 168,42.2 L 170,44.7 L 172,47.2 L 174,49.9 L 176,52.5 L 178,55.2 L 180,57.9 L 182,60.6 L 184,63.3 L 186,66 L 188,68.7 L 190,71.3 L 192,74 L 194,76.6 L 196,79.1 L 198,81.7 L 200,84.1 L 202,86.6 L 204,88.9 L 206,91.2 L 208,93.5 L 210,95.6 L 212,97.7 L 214,99.7 L 216,101.7 L 218,103.6 L 220,105.4 L 222,107.1 L 224,108.7 L 226,110.3 L 228,111.8 L 230,113.2 L 232,114.5 L 234,115.8 L 236,117 L 238,118.1 L 240,119.2 L 242,120.2 L 244,121.2 L 246,122 L 248,122.9 L 250,123.6 L 252,124.3 L 254,125 L 255.6,125.5" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="26.8" y1="116.3" x2="26.8" y2="132" stroke="#1f2530" stroke-width="1"/><line x1="78.8" y1="61.6" x2="78.8" y2="132" stroke="#1f2530" stroke-width="1"/><line x1="130.8" y1="16" x2="130.8" y2="132" stroke="#1f2530" stroke-width="1"/><line x1="182.8" y1="61.6" x2="182.8" y2="132" stroke="#1f2530" stroke-width="1"/><line x1="234.8" y1="116.3" x2="234.8" y2="132" stroke="#1f2530" stroke-width="1"/><g class="m65-s" tabindex="0"><rect x="0" y="12" width="26.8" height="120" fill="transparent"/><g class="m65-om"><path d="M 6,132 L 6,125.5 L 8,124.9 L 10,124.2 L 12,123.5 L 14,122.7 L 16,121.9 L 18,121 L 20,120 L 22,119 L 24,117.9 L 26,116.8 L 26.8,116.3 L 26.8,132 Z" fill="#8fb8d8" fill-opacity="1"/><path d="M 234.8,132 L 234.8,116.3 L 236.8,117.5 L 238.8,118.6 L 240.8,119.6 L 242.8,120.6 L 244.8,121.5 L 246.8,122.4 L 248.8,123.2 L 250.8,123.9 L 252.8,124.6 L 254.8,125.2 L 255.6,125.5 L 255.6,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="23.2" y="97" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">2,3 %</text><g class="m65-lbl"><text x="2" y="26" font-size="15" text-anchor="start" fill="#1f2530">Utanför</text><text x="2" y="43" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>:</text><text x="2" y="60" font-size="15" text-anchor="start" fill="#1f2530" font-weight="600">4,6 %</text></g></g><g class="m65-s" tabindex="0"><rect x="26.8" y="12" width="52" height="120" fill="transparent"/><g class="m65-om"><path d="M 26.8,132 L 26.8,116.3 L 28.8,115.1 L 30.8,113.7 L 32.8,112.4 L 34.8,110.9 L 36.8,109.4 L 38.8,107.7 L 40.8,106.1 L 42.8,104.3 L 44.8,102.5 L 46.8,100.5 L 48.8,98.5 L 50.8,96.5 L 52.8,94.3 L 54.8,92.1 L 56.8,89.9 L 58.8,87.5 L 60.8,85.1 L 62.8,82.7 L 64.8,80.2 L 66.8,77.6 L 68.8,75 L 70.8,72.4 L 72.8,69.7 L 74.8,67 L 76.8,64.3 L 78.8,61.6 L 80.8,58.9 L 82.8,56.2 L 84.8,53.6 L 86.8,50.9 L 88.8,48.3 L 90.8,45.7 L 92.8,43.2 L 94.8,40.7 L 96.8,38.3 L 98.8,36 L 100.8,33.8 L 102.8,31.7 L 104.8,29.6 L 106.8,27.7 L 108.8,25.9 L 110.8,24.3 L 112.8,22.7 L 114.8,21.4 L 116.8,20.1 L 118.8,19 L 120.8,18.1 L 122.8,17.4 L 124.8,16.8 L 126.8,16.3 L 128.8,16.1 L 130.8,16 L 132.8,16.1 L 134.8,16.3 L 136.8,16.8 L 138.8,17.4 L 140.8,18.1 L 142.8,19 L 144.8,20.1 L 146.8,21.4 L 148.8,22.7 L 150.8,24.3 L 152.8,25.9 L 154.8,27.7 L 156.8,29.6 L 158.8,31.7 L 160.8,33.8 L 162.8,36 L 164.8,38.3 L 166.8,40.7 L 168.8,43.2 L 170.8,45.7 L 172.8,48.3 L 174.8,50.9 L 176.8,53.6 L 178.8,56.2 L 180.8,58.9 L 182.8,61.6 L 184.8,64.3 L 186.8,67 L 188.8,69.7 L 190.8,72.4 L 192.8,75 L 194.8,77.6 L 196.8,80.2 L 198.8,82.7 L 200.8,85.1 L 202.8,87.5 L 204.8,89.9 L 206.8,92.1 L 208.8,94.3 L 210.8,96.5 L 212.8,98.5 L 214.8,100.5 L 216.8,102.5 L 218.8,104.3 L 220.8,106.1 L 222.8,107.7 L 224.8,109.4 L 226.8,110.9 L 228.8,112.4 L 230.8,113.7 L 232.8,115.1 L 234.8,116.3 L 234.8,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="52.8" y="128" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">13,6 %</text><g class="m65-lbl"><text x="2" y="26" font-size="15" text-anchor="start" fill="#1f2530">Inom</text><text x="2" y="43" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>:</text><text x="2" y="60" font-size="15" text-anchor="start" fill="#1f2530" font-weight="600">95,4 %</text></g></g><g class="m65-s" tabindex="0"><rect x="78.8" y="12" width="52" height="120" fill="transparent"/><g class="m65-om"><path d="M 78.8,132 L 78.8,61.6 L 80.8,58.9 L 82.8,56.2 L 84.8,53.6 L 86.8,50.9 L 88.8,48.3 L 90.8,45.7 L 92.8,43.2 L 94.8,40.7 L 96.8,38.3 L 98.8,36 L 100.8,33.8 L 102.8,31.7 L 104.8,29.6 L 106.8,27.7 L 108.8,25.9 L 110.8,24.3 L 112.8,22.7 L 114.8,21.4 L 116.8,20.1 L 118.8,19 L 120.8,18.1 L 122.8,17.4 L 124.8,16.8 L 126.8,16.3 L 128.8,16.1 L 130.8,16 L 132.8,16.1 L 134.8,16.3 L 136.8,16.8 L 138.8,17.4 L 140.8,18.1 L 142.8,19 L 144.8,20.1 L 146.8,21.4 L 148.8,22.7 L 150.8,24.3 L 152.8,25.9 L 154.8,27.7 L 156.8,29.6 L 158.8,31.7 L 160.8,33.8 L 162.8,36 L 164.8,38.3 L 166.8,40.7 L 168.8,43.2 L 170.8,45.7 L 172.8,48.3 L 174.8,50.9 L 176.8,53.6 L 178.8,56.2 L 180.8,58.9 L 182.8,61.6 L 182.8,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="104.8" y="98" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">34,1 %</text><g class="m65-lbl"><text x="2" y="26" font-size="15" text-anchor="start" fill="#1f2530">Inom</text><text x="2" y="43" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± <tspan font-style="italic">σ</tspan>:</text><text x="2" y="60" font-size="15" text-anchor="start" fill="#1f2530" font-weight="600">68,2 %</text></g></g><g class="m65-s" tabindex="0"><rect x="130.8" y="12" width="52" height="120" fill="transparent"/><g class="m65-om"><path d="M 78.8,132 L 78.8,61.6 L 80.8,58.9 L 82.8,56.2 L 84.8,53.6 L 86.8,50.9 L 88.8,48.3 L 90.8,45.7 L 92.8,43.2 L 94.8,40.7 L 96.8,38.3 L 98.8,36 L 100.8,33.8 L 102.8,31.7 L 104.8,29.6 L 106.8,27.7 L 108.8,25.9 L 110.8,24.3 L 112.8,22.7 L 114.8,21.4 L 116.8,20.1 L 118.8,19 L 120.8,18.1 L 122.8,17.4 L 124.8,16.8 L 126.8,16.3 L 128.8,16.1 L 130.8,16 L 132.8,16.1 L 134.8,16.3 L 136.8,16.8 L 138.8,17.4 L 140.8,18.1 L 142.8,19 L 144.8,20.1 L 146.8,21.4 L 148.8,22.7 L 150.8,24.3 L 152.8,25.9 L 154.8,27.7 L 156.8,29.6 L 158.8,31.7 L 160.8,33.8 L 162.8,36 L 164.8,38.3 L 166.8,40.7 L 168.8,43.2 L 170.8,45.7 L 172.8,48.3 L 174.8,50.9 L 176.8,53.6 L 178.8,56.2 L 180.8,58.9 L 182.8,61.6 L 182.8,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="156.8" y="98" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">34,1 %</text><g class="m65-lbl"><text x="264.6" y="26" font-size="15" text-anchor="end" fill="#1f2530">Inom</text><text x="264.6" y="43" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± <tspan font-style="italic">σ</tspan>:</text><text x="264.6" y="60" font-size="15" text-anchor="end" fill="#1f2530" font-weight="600">68,2 %</text></g></g><g class="m65-s" tabindex="0"><rect x="182.8" y="12" width="52" height="120" fill="transparent"/><g class="m65-om"><path d="M 26.8,132 L 26.8,116.3 L 28.8,115.1 L 30.8,113.7 L 32.8,112.4 L 34.8,110.9 L 36.8,109.4 L 38.8,107.7 L 40.8,106.1 L 42.8,104.3 L 44.8,102.5 L 46.8,100.5 L 48.8,98.5 L 50.8,96.5 L 52.8,94.3 L 54.8,92.1 L 56.8,89.9 L 58.8,87.5 L 60.8,85.1 L 62.8,82.7 L 64.8,80.2 L 66.8,77.6 L 68.8,75 L 70.8,72.4 L 72.8,69.7 L 74.8,67 L 76.8,64.3 L 78.8,61.6 L 80.8,58.9 L 82.8,56.2 L 84.8,53.6 L 86.8,50.9 L 88.8,48.3 L 90.8,45.7 L 92.8,43.2 L 94.8,40.7 L 96.8,38.3 L 98.8,36 L 100.8,33.8 L 102.8,31.7 L 104.8,29.6 L 106.8,27.7 L 108.8,25.9 L 110.8,24.3 L 112.8,22.7 L 114.8,21.4 L 116.8,20.1 L 118.8,19 L 120.8,18.1 L 122.8,17.4 L 124.8,16.8 L 126.8,16.3 L 128.8,16.1 L 130.8,16 L 132.8,16.1 L 134.8,16.3 L 136.8,16.8 L 138.8,17.4 L 140.8,18.1 L 142.8,19 L 144.8,20.1 L 146.8,21.4 L 148.8,22.7 L 150.8,24.3 L 152.8,25.9 L 154.8,27.7 L 156.8,29.6 L 158.8,31.7 L 160.8,33.8 L 162.8,36 L 164.8,38.3 L 166.8,40.7 L 168.8,43.2 L 170.8,45.7 L 172.8,48.3 L 174.8,50.9 L 176.8,53.6 L 178.8,56.2 L 180.8,58.9 L 182.8,61.6 L 184.8,64.3 L 186.8,67 L 188.8,69.7 L 190.8,72.4 L 192.8,75 L 194.8,77.6 L 196.8,80.2 L 198.8,82.7 L 200.8,85.1 L 202.8,87.5 L 204.8,89.9 L 206.8,92.1 L 208.8,94.3 L 210.8,96.5 L 212.8,98.5 L 214.8,100.5 L 216.8,102.5 L 218.8,104.3 L 220.8,106.1 L 222.8,107.7 L 224.8,109.4 L 226.8,110.9 L 228.8,112.4 L 230.8,113.7 L 232.8,115.1 L 234.8,116.3 L 234.8,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="208.8" y="128" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">13,6 %</text><g class="m65-lbl"><text x="264.6" y="26" font-size="15" text-anchor="end" fill="#1f2530">Inom</text><text x="264.6" y="43" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>:</text><text x="264.6" y="60" font-size="15" text-anchor="end" fill="#1f2530" font-weight="600">95,4 %</text></g></g><g class="m65-s" tabindex="0"><rect x="234.8" y="12" width="31.8" height="120" fill="transparent"/><g class="m65-om"><path d="M 6,132 L 6,125.5 L 8,124.9 L 10,124.2 L 12,123.5 L 14,122.7 L 16,121.9 L 18,121 L 20,120 L 22,119 L 24,117.9 L 26,116.8 L 26.8,116.3 L 26.8,132 Z" fill="#8fb8d8" fill-opacity="1"/><path d="M 234.8,132 L 234.8,116.3 L 236.8,117.5 L 238.8,118.6 L 240.8,119.6 L 242.8,120.6 L 244.8,121.5 L 246.8,122.4 L 248.8,123.2 L 250.8,123.9 L 252.8,124.6 L 254.8,125.2 L 255.6,125.5 L 255.6,132 Z" fill="#8fb8d8" fill-opacity="1"/></g><text x="238.4" y="97" font-size="15" text-anchor="middle" fill="#1f2530" class="m65-pc">2,3 %</text><g class="m65-lbl"><text x="264.6" y="26" font-size="15" text-anchor="end" fill="#1f2530">Utanför</text><text x="264.6" y="43" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>:</text><text x="264.6" y="60" font-size="15" text-anchor="end" fill="#1f2530" font-weight="600">4,6 %</text></g></g><text x="26.8" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> − 2<tspan font-style="italic">σ</tspan></text><text x="78.8" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> − <tspan font-style="italic">σ</tspan></text><text x="130.8" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan></text><text x="182.8" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> + <tspan font-style="italic">σ</tspan></text><text x="234.8" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> + 2<tspan font-style="italic">σ</tspan></text></svg>
+
+Peka eller tryck på ett område så visas den samlade andelen på båda sidor om medelvärdet.
+:::
 
 ::: formel "Normalfördelning"
-::: figur
-<svg viewBox="4 22 286 134" width="515" height="241" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En normalfördelningskurva med markerade intervall: 34,1 procent mellan medelvärdet och en standardavvikelse åt vardera håll, 13,6 procent mellan en och två standardavvikelser och 2,3 procent utanför två standardavvikelser. Peka eller tryck på ett intervall så färgas området och den samlade andelen visas." style="overflow:visible"><style>.m65-s{cursor:pointer;outline:none}.m65-s .m65-om{fill:#8fb8d8;opacity:0;transition:opacity .18s ease}.m65-s:hover .m65-om,.m65-s:focus .m65-om{opacity:.45}.m65-s .m65-pc{transition:fill .18s ease}.m65-s:hover .m65-pc,.m65-s:focus .m65-pc{fill:#c8324a;font-weight:600}.m65-s .m65-lbl{opacity:0;transition:opacity .18s ease;pointer-events:none}.m65-s:hover .m65-lbl,.m65-s:focus .m65-lbl{opacity:1}</style><line x1="10" y1="130" x2="270" y2="130" stroke="#1f2530" stroke-width="1.4"/><polygon points="278,130 269,126 269,134" fill="#1f2530"/><path d="M 20,128.9 L 22,128.7 L 24,128.5 L 26,128.3 L 28,128 L 30,127.7 L 32,127.4 L 34,127 L 36,126.6 L 38,126.1 L 40,125.6 L 42,125 L 44,124.4 L 46,123.7 L 48,122.9 L 50,122 L 52,121.1 L 54,120.1 L 56,119 L 58,117.8 L 60,116.5 L 62,115.1 L 64,113.6 L 66,111.9 L 68,110.2 L 70,108.4 L 72,106.4 L 74,104.4 L 76,102.2 L 78,99.9 L 80,97.5 L 82,95 L 84,92.5 L 86,89.8 L 88,87 L 90,84.2 L 92,81.3 L 94,78.4 L 96,75.4 L 98,72.4 L 100,69.3 L 102,66.3 L 104,63.3 L 106,60.3 L 108,57.4 L 110,54.5 L 112,51.7 L 114,49 L 116,46.5 L 118,44 L 120,41.8 L 122,39.6 L 124,37.7 L 126,35.9 L 128,34.4 L 130,33.1 L 132,32 L 134,31.1 L 136,30.5 L 138,30.1 L 140,30 L 142,30.1 L 144,30.5 L 146,31.1 L 148,32 L 150,33.1 L 152,34.4 L 154,35.9 L 156,37.7 L 158,39.6 L 160,41.8 L 162,44 L 164,46.5 L 166,49 L 168,51.7 L 170,54.5 L 172,57.4 L 174,60.3 L 176,63.3 L 178,66.3 L 180,69.3 L 182,72.4 L 184,75.4 L 186,78.4 L 188,81.3 L 190,84.2 L 192,87 L 194,89.8 L 196,92.5 L 198,95 L 200,97.5 L 202,99.9 L 204,102.2 L 206,104.4 L 208,106.4 L 210,108.4 L 212,110.2 L 214,111.9 L 216,113.6 L 218,115.1 L 220,116.5 L 222,117.8 L 224,119 L 226,120.1 L 228,121.1 L 230,122 L 232,122.9 L 234,123.7 L 236,124.4 L 238,125 L 240,125.6 L 242,126.1 L 244,126.6 L 246,127 L 248,127.4 L 250,127.7 L 252,128 L 254,128.3 L 256,128.5 L 258,128.7 L 260,128.9" fill="none" stroke="#1f2530" stroke-width="1.8"/><line x1="60" y1="116.5" x2="60" y2="130" stroke="#1f2530" stroke-width="1"/><line x1="100" y1="69.4" x2="100" y2="130" stroke="#1f2530" stroke-width="1"/><line x1="140" y1="30" x2="140" y2="130" stroke="#1f2530" stroke-width="1"/><line x1="180" y1="69.4" x2="180" y2="130" stroke="#1f2530" stroke-width="1"/><line x1="220" y1="116.5" x2="220" y2="130" stroke="#1f2530" stroke-width="1"/><g class="m65-s" tabindex="0"><rect x="20" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="20,130 20,128.9 30,127.7 40,125.6 50,122 60,116.5 60,130"/><text class="m65-pc" x="34" y="110" font-size="9" text-anchor="middle" fill="#1f2530">2,3 %</text><g class="m65-lbl"><rect x="4" y="30" width="112" height="15" rx="4" fill="#f3eee4"/><text x="60" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Utanför <tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>: 4,6 %</text></g></g><g class="m65-s" tabindex="0"><rect x="60" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="60,130 60,116.5 70,108.4 80,97.5 90,84.2 100,69.4 100,130"/><text class="m65-pc" x="80" y="124" font-size="9" text-anchor="middle" fill="#1f2530">13,6 %</text><g class="m65-lbl"><rect x="8" y="30" width="108" height="15" rx="4" fill="#f3eee4"/><text x="62" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Inom <tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>: 95,4 %</text></g></g><g class="m65-s" tabindex="0"><rect x="100" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="100,130 100,69.4 110,54.5 120,41.8 130,33.1 140,30 140,130"/><text class="m65-pc" x="120" y="84" font-size="10" text-anchor="middle" fill="#1f2530">34,1 %</text><g class="m65-lbl"><rect x="16" y="30" width="100" height="15" rx="4" fill="#f3eee4"/><text x="66" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Inom <tspan font-style="italic">μ</tspan> ± <tspan font-style="italic">σ</tspan>: 68,2 %</text></g></g><g class="m65-s" tabindex="0"><rect x="140" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="140,130 140,30 150,33.1 160,41.8 170,54.5 180,69.4 180,130"/><text class="m65-pc" x="160" y="84" font-size="10" text-anchor="middle" fill="#1f2530">34,1 %</text><g class="m65-lbl"><rect x="164" y="30" width="100" height="15" rx="4" fill="#f3eee4"/><text x="214" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Inom <tspan font-style="italic">μ</tspan> ± <tspan font-style="italic">σ</tspan>: 68,2 %</text></g></g><g class="m65-s" tabindex="0"><rect x="180" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="180,130 180,69.4 190,84.2 200,97.5 210,108.4 220,116.5 220,130"/><text class="m65-pc" x="200" y="124" font-size="9" text-anchor="middle" fill="#1f2530">13,6 %</text><g class="m65-lbl"><rect x="164" y="30" width="108" height="15" rx="4" fill="#f3eee4"/><text x="218" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Inom <tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>: 95,4 %</text></g></g><g class="m65-s" tabindex="0"><rect x="220" y="28" width="40" height="102" fill="transparent"/><polygon class="m65-om" points="220,130 220,116.5 230,122 240,125.6 250,127.7 260,128.9 260,130"/><text class="m65-pc" x="246" y="110" font-size="9" text-anchor="middle" fill="#1f2530">2,3 %</text><g class="m65-lbl"><rect x="164" y="30" width="112" height="15" rx="4" fill="#f3eee4"/><text x="220" y="41" font-size="10" text-anchor="middle" fill="#1f2530">Utanför <tspan font-style="italic">μ</tspan> ± 2<tspan font-style="italic">σ</tspan>: 4,6 %</text></g></g><text x="60" y="146" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> − 2<tspan font-style="italic">σ</tspan></text><text x="100" y="146" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> − <tspan font-style="italic">σ</tspan></text><text x="140" y="146" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan></text><text x="180" y="146" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> + <tspan font-style="italic">σ</tspan></text><text x="220" y="146" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan> + 2<tspan font-style="italic">σ</tspan></text></svg>
+- Mellan $\mu$ och $\mu + \sigma$ ligger 34,1 %.
+- Mellan $\mu + \sigma$ och $\mu + 2\sigma$ ligger 13,6 %.
+- Över $\mu + 2\sigma$ ligger 2,3 %.
 
-Peka eller tryck på ett intervall så färgas området och den samlade
-andelen visas.
+Andelarna är lika stora på andra sidan om medelvärdet.
 :::
 
-- Mellan $\mu$ och $\mu + \sigma$ ligger 34,1 %, och lika mycket på andra sidan.
-- Mellan $\mu + \sigma$ och $\mu + 2\sigma$ ligger 13,6 %, och lika mycket på andra sidan.
-- Bortom $\mu + 2\sigma$ ligger 2,3 %, och lika mycket på andra sidan.
-:::
+Hälften av värdena ligger på varje sida om medelvärdet: $34{,}1\ \% + 13{,}6\ \% + 2{,}3\ \% = 50\ \%$.
 
-Inom en standardavvikelse från medelvärdet ligger alltså
-$34{,}1\ \% + 34{,}1\ \% = 68{,}2\ \%$ av värdena, och inom två
-standardavvikelser $95{,}4\ \%$.
-
-::: demo "Testa själv: Galtonbrädan"
-Varför blir så mycket normalfördelat? I en **Galtonbräda** faller kulor
-genom rader av stift. Vid varje stift studsar kulan slumpmässigt åt
-vänster eller höger. En enskild kula kan hamna nästan var som helst,
-men många kulor tillsammans bildar en klocka. När många små
-slumpmässiga bidrag läggs ihop blir resultatet normalfördelat.
-
-I simuleringen nedan kan du släppa kulor och kryssa i *Visa
-normalfördelningskurva*.
-
-::: minisim
-typ: galton
-:::
-:::
-
-## Spridningen och kurvans form
-
-Arean under kurvan är alltid densamma, eftersom den motsvarar 100 % av
-värdena. Liten spridning ger därför en hög och smal kurva, och stor
-spridning en låg och bred.
-
-::: figur
-<svg viewBox="8 22 280 136" width="504" height="245" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre normalfördelningskurvor med samma medelvärde: en hög och smal grön kurva med liten spridning, en blå mellankurva och en låg och bred röd kurva med stor spridning."><line x1="14" y1="140" x2="272" y2="140" stroke="#1f2530" stroke-width="1.4"/><polygon points="280,140 271,136 271,144" fill="#1f2530"/><path d="M 75,139.3 L 77,139.1 L 79,138.8 L 81,138.4 L 83,137.9 L 85,137.3 L 87,136.6 L 89,135.7 L 91,134.6 L 93,133.3 L 95,131.7 L 97,129.8 L 99,127.6 L 101,125.1 L 103,122.2 L 105,118.9 L 107,115.3 L 109,111.2 L 111,106.7 L 113,101.8 L 115,96.6 L 117,91.1 L 119,85.3 L 121,79.3 L 123,73.3 L 125,67.2 L 127,61.3 L 129,55.6 L 131,50.2 L 133,45.2 L 135,40.8 L 137,37 L 139,34 L 141,31.8 L 143,30.5 L 145,30 L 147,30.5 L 149,31.8 L 151,34 L 153,37 L 155,40.8 L 157,45.2 L 159,50.2 L 161,55.6 L 163,61.3 L 165,67.2 L 167,73.3 L 169,79.3 L 171,85.3 L 173,91.1 L 175,96.6 L 177,101.8 L 179,106.7 L 181,111.2 L 183,115.3 L 185,118.9 L 187,122.2 L 189,125.1 L 191,127.6 L 193,129.8 L 195,131.7 L 197,133.3 L 199,134.6 L 201,135.7 L 203,136.6 L 205,137.3 L 207,137.9 L 209,138.4 L 211,138.8 L 213,139.1 L 215,139.3" fill="none" stroke="#4a7d3a" stroke-width="1.8"/><path d="M 33,139.6 L 35,139.5 L 37,139.4 L 39,139.3 L 41,139.2 L 43,139 L 45,138.8 L 47,138.6 L 49,138.4 L 51,138.1 L 53,137.8 L 55,137.5 L 57,137.1 L 59,136.6 L 61,136.1 L 63,135.6 L 65,134.9 L 67,134.2 L 69,133.5 L 71,132.6 L 73,131.7 L 75,130.6 L 77,129.5 L 79,128.3 L 81,127 L 83,125.6 L 85,124.1 L 87,122.5 L 89,120.8 L 91,119 L 93,117.1 L 95,115.1 L 97,113 L 99,110.8 L 101,108.6 L 103,106.3 L 105,104 L 107,101.6 L 109,99.3 L 111,96.9 L 113,94.5 L 115,92.1 L 117,89.8 L 119,87.5 L 121,85.3 L 123,83.3 L 125,81.3 L 127,79.4 L 129,77.7 L 131,76.2 L 133,74.8 L 135,73.6 L 137,72.6 L 139,71.9 L 141,71.3 L 143,71 L 145,70.9 L 147,71 L 149,71.3 L 151,71.9 L 153,72.6 L 155,73.6 L 157,74.8 L 159,76.2 L 161,77.7 L 163,79.4 L 165,81.3 L 167,83.3 L 169,85.3 L 171,87.5 L 173,89.8 L 175,92.1 L 177,94.5 L 179,96.9 L 181,99.3 L 183,101.6 L 185,104 L 187,106.3 L 189,108.6 L 191,110.8 L 193,113 L 195,115.1 L 197,117.1 L 199,119 L 201,120.8 L 203,122.5 L 205,124.1 L 207,125.6 L 209,127 L 211,128.3 L 213,129.5 L 215,130.6 L 217,131.7 L 219,132.6 L 221,133.5 L 223,134.2 L 225,134.9 L 227,135.6 L 229,136.1 L 231,136.6 L 233,137.1 L 235,137.5 L 237,137.8 L 239,138.1 L 241,138.4 L 243,138.6 L 245,138.8 L 247,139 L 249,139.2 L 251,139.3 L 253,139.4 L 255,139.5 L 257,139.6" fill="none" stroke="#2563c9" stroke-width="1.8"/><path d="M 12,138.2 L 14,138.1 L 16,137.9 L 18,137.6 L 20,137.4 L 22,137.2 L 24,136.9 L 26,136.6 L 28,136.3 L 30,136 L 32,135.6 L 34,135.2 L 36,134.8 L 38,134.4 L 40,133.9 L 42,133.5 L 44,132.9 L 46,132.4 L 48,131.8 L 50,131.2 L 52,130.6 L 54,129.9 L 56,129.2 L 58,128.5 L 60,127.8 L 62,127 L 64,126.2 L 66,125.3 L 68,124.5 L 70,123.6 L 72,122.6 L 74,121.7 L 76,120.7 L 78,119.7 L 80,118.7 L 82,117.7 L 84,116.6 L 86,115.6 L 88,114.5 L 90,113.4 L 92,112.3 L 94,111.2 L 96,110.1 L 98,109.1 L 100,108 L 102,106.9 L 104,105.9 L 106,104.9 L 108,103.9 L 110,102.9 L 112,101.9 L 114,101 L 116,100.2 L 118,99.3 L 120,98.5 L 122,97.8 L 124,97.1 L 126,96.5 L 128,95.9 L 130,95.4 L 132,94.9 L 134,94.5 L 136,94.2 L 138,93.9 L 140,93.7 L 142,93.5 L 144,93.5 L 146,93.5 L 148,93.5 L 150,93.7 L 152,93.9 L 154,94.2 L 156,94.5 L 158,94.9 L 160,95.4 L 162,95.9 L 164,96.5 L 166,97.1 L 168,97.8 L 170,98.5 L 172,99.3 L 174,100.2 L 176,101 L 178,101.9 L 180,102.9 L 182,103.9 L 184,104.9 L 186,105.9 L 188,106.9 L 190,108 L 192,109.1 L 194,110.1 L 196,111.2 L 198,112.3 L 200,113.4 L 202,114.5 L 204,115.6 L 206,116.6 L 208,117.7 L 210,118.7 L 212,119.7 L 214,120.7 L 216,121.7 L 218,122.6 L 220,123.6 L 222,124.5 L 224,125.3 L 226,126.2 L 228,127 L 230,127.8 L 232,128.5 L 234,129.2 L 236,129.9 L 238,130.6 L 240,131.2 L 242,131.8 L 244,132.4 L 246,132.9 L 248,133.5 L 250,133.9 L 252,134.4 L 254,134.8 L 256,135.2 L 258,135.6 L 260,136 L 262,136.3 L 264,136.6 L 266,136.9 L 268,137.2 L 270,137.4 L 272,137.6 L 274,137.9 L 276,138.1" fill="none" stroke="#c8324a" stroke-width="1.8"/><line x1="145" y1="137" x2="145" y2="143" stroke="#1f2530" stroke-width="1.2"/><text x="145" y="156" font-size="10" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan></text><text x="168" y="38" font-size="10" text-anchor="start" fill="#4a7d3a">liten spridning</text><text x="196" y="82" font-size="10" text-anchor="start" fill="#2563c9">mellanstor</text><text x="228" y="112" font-size="10" text-anchor="start" fill="#c8324a">stor spridning</text></svg>
-:::
-
-## Ojämna gränser
-
-Ligger gränserna inte på hela standardavvikelser räcker inte
-procentsatserna. Då används ett digitalt verktyg, till exempel GeoGebras
-sannolikhetskalkylator eller Fysiklabbets
-[sannolikhetskalkylator](sannolikhetskalkylator.html). Man fyller i
-$\mu$ och $\sigma$, väljer vilket slags intervall frågan gäller och
-skriver in gränserna.
-
-| Intervall | Frågan |
-|---|---|
-| Öppet åt vänster | "Hur stor andel är mindre än …?" |
-| Slutet intervall | "Hur stor andel ligger mellan … och …?" |
-| Öppet åt höger | "Hur stor andel är större än …?" |
-
-Söks en gräns i stället för en andel skriver man in andelen, till
-exempel 0,05, och läser av gränsen.
-
-::: exempel "Exempel 1 — Med procentsatserna"
+::: exempel "Exempel 1 — Använda procentsatserna (Grund)"
 hjälpmedel: utan
 ::: variant standard
-**Längden hos vuxna kvinnor i ett land är normalfördelad med medelvärdet 166 cm och standardavvikelsen 6 cm.<br>a) Hur stor andel av kvinnorna är mellan 160 och 178 cm?<br>b) Hur stor andel av kvinnorna är kortare än 160 cm?<br>c) Ungefär hur många av 400 kvinnor är kortare än 160 cm?**
+**Längden hos vuxna kvinnor i ett land är normalfördelad med medelvärdet 166 cm och standardavvikelsen 6 cm.<br>a) Hur stor andel av kvinnorna är mellan 160 och 178 cm långa?<br>b) Hur stor andel av kvinnorna är kortare än 160 cm?<br>c) Ungefär hur många av 400 kvinnor är kortare än 160 cm?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -89,34 +127,64 @@ variant: standard
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 6 cm, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 166 under toppen. Sedan går vi ett steg på 6 cm i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 154 | 160 | 166 | 172 | 178 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 154, 160, 166, 172, 178 cm under kurvan. Området från 160 till 178 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 160 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">154</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">160</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">166</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">172</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">178</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">längd</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">cm</text>
+</svg>
+:::
 
-a) Från 160 till 178 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 160 till 178 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 160 ligger ett steg och svansen bortom två steg:
+**b)** Området under 160 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 400:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 400 = 63{,}6 \approx 64 $$
+$$
+0{,}159 \cdot 400 = 63{,}6 \approx 64
+$$
 
-**Svar:** Cirka 64 kvinnor
+**Svar:** Ungefär 64 kvinnor
 :::
 :::
 
 ::: variant barn
-**Födelsevikten hos nyfödda barn är normalfördelad med medelvärdet 3 500 g och standardavvikelsen 500 g.<br>a) Hur stor andel av barnen väger mellan 3 000 och 4 500 g?<br>b) Hur stor andel av barnen väger mindre än 3 000 g?<br>c) Ungefär hur många av 600 nyfödda barn väger mindre än 3 000 g?**
+**Vikten hos nyfödda barn är normalfördelad med medelvärdet 3 500 g och standardavvikelsen 500 g.<br>a) Hur stor andel av barnen väger mellan 3 000 och 4 500 g?<br>b) Hur stor andel av barnen väger mindre än 3 000 g?<br>c) Ungefär hur många av 600 nyfödda barn väger mindre än 3 000 g?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -124,34 +192,64 @@ variant: barn
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 500 g, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 3 500 under toppen. Sedan går vi ett steg på 500 g i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 2 500 | 3 000 | 3 500 | 4 000 | 4 500 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 2 500, 3 000, 3 500, 4 000, 4 500 g under kurvan. Området från 3 000 till 4 500 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 3 000 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">2 500</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 000</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 500</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">4 000</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">4 500</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
 
-a) Från 3 000 till 4 500 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 3 000 till 4 500 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 3 000 ligger ett steg och svansen bortom två steg:
+**b)** Området under 3 000 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 600:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 600 = 95{,}4 \approx 95 $$
+$$
+0{,}159 \cdot 600 = 95{,}4 \approx 95
+$$
 
-**Svar:** Cirka 95 nyfödda barn
+**Svar:** Ungefär 95 barn
 :::
 :::
 
 ::: variant bygg
-**Längden hos reglar från en kapsåg är normalfördelad med medelvärdet 3 000 mm och standardavvikelsen 4 mm.<br>a) Hur stor andel av reglarna är mellan 2 996 och 3 008 mm?<br>b) Hur stor andel av reglarna är kortare än 2 996 mm?<br>c) Ungefär hur många av 500 reglar är kortare än 2 996 mm?**
+**Längden hos reglar från en kapsåg är normalfördelad med medelvärdet 3 000 mm och standardavvikelsen 4 mm.<br>a) Hur stor andel av reglarna är mellan 2 996 och 3 008 mm långa?<br>b) Hur stor andel av reglarna är kortare än 2 996 mm?<br>c) Ungefär hur många av 200 reglar är kortare än 2 996 mm?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -159,34 +257,64 @@ variant: bygg
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 4 mm, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 3 000 under toppen. Sedan går vi ett steg på 4 mm i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 2 992 | 2 996 | 3 000 | 3 004 | 3 008 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 2 992, 2 996, 3 000, 3 004, 3 008 mm under kurvan. Området från 2 996 till 3 008 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 2 996 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">2 992</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">2 996</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 000</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 004</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 008</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">längd</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">mm</text>
+</svg>
+:::
 
-a) Från 2 996 till 3 008 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 2 996 till 3 008 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 2 996 ligger ett steg och svansen bortom två steg:
+**b)** Området under 2 996 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 500:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 500 = 79{,}5 \approx 80 $$
+$$
+0{,}159 \cdot 200 = 31{,}8 \approx 32
+$$
 
-**Svar:** Cirka 80 reglar
+**Svar:** Ungefär 32 reglar
 :::
 :::
 
 ::: variant el
-**Livslängden hos en sorts LED-lampa är normalfördelad med medelvärdet 25 000 h och standardavvikelsen 2 000 h.<br>a) Hur stor andel av lamporna håller mellan 23 000 och 29 000 h?<br>b) Hur stor andel av lamporna håller kortare tid än 23 000 h?<br>c) Ungefär hur många av 800 lampor håller kortare tid än 23 000 h?**
+**Laddtiden för en sorts elcykelbatteri är normalfördelad med medelvärdet 240 min och standardavvikelsen 15 min.<br>a) Hur stor andel av batterierna laddas på mellan 225 och 270 min?<br>b) Hur stor andel av batterierna laddas på mindre än 225 min?<br>c) Ungefär hur många av 300 batterier laddas på mindre än 225 min?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -194,34 +322,64 @@ variant: el
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 2 000 h, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 240 under toppen. Sedan går vi ett steg på 15 min i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 21 000 | 23 000 | 25 000 | 27 000 | 29 000 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 210, 225, 240, 255, 270 min under kurvan. Området från 225 till 270 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 225 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">210</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">225</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">240</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">255</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">270</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">tid</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">min</text>
+</svg>
+:::
 
-a) Från 23 000 till 29 000 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 225 till 270 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 23 000 ligger ett steg och svansen bortom två steg:
+**b)** Området under 225 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 800:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 800 = 127{,}2 \approx 127 $$
+$$
+0{,}159 \cdot 300 = 47{,}7 \approx 48
+$$
 
-**Svar:** Cirka 127 lampor
+**Svar:** Ungefär 48 batterier
 :::
 :::
 
 ::: variant fordon
-**Hur långt en sorts däck håller är normalfördelat med medelvärdet 45 000 km och standardavvikelsen 5 000 km.<br>a) Hur stor andel av däcken håller mellan 40 000 och 55 000 km?<br>b) Hur stor andel av däcken håller kortare än 40 000 km?<br>c) Ungefär hur många av 400 däck håller kortare än 40 000 km?**
+**En sorts däck håller olika länge. Sträckan är normalfördelad med medelvärdet 4 500 mil och standardavvikelsen 500 mil.<br>a) Hur stor andel av däcken håller mellan 4 000 och 5 500 mil?<br>b) Hur stor andel av däcken håller mindre än 4 000 mil?<br>c) Ungefär hur många av 400 däck håller mindre än 4 000 mil?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -229,34 +387,64 @@ variant: fordon
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 5 000 km, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 4 500 under toppen. Sedan går vi ett steg på 500 mil i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 35 000 | 40 000 | 45 000 | 50 000 | 55 000 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 3 500, 4 000, 4 500, 5 000, 5 500 mil under kurvan. Området från 4 000 till 5 500 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 4 000 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">3 500</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">4 000</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">4 500</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">5 000</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">5 500</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">sträcka</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">mil</text>
+</svg>
+:::
 
-a) Från 40 000 till 55 000 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 4 000 till 5 500 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 40 000 ligger ett steg och svansen bortom två steg:
+**b)** Området under 4 000 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 400:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 400 = 63{,}6 \approx 64 $$
+$$
+0{,}159 \cdot 400 = 63{,}6 \approx 64
+$$
 
-**Svar:** Cirka 64 däck
+**Svar:** Ungefär 64 däck
 :::
 :::
 
 ::: variant frisor
-**Tiden för en hårfärgning på en salong är normalfördelad med medelvärdet 90 min och standardavvikelsen 10 min.<br>a) Hur stor andel av färgningarna tar mellan 80 och 110 min?<br>b) Hur stor andel av färgningarna tar kortare tid än 80 min?<br>c) Ungefär hur många av 200 färgningar tar kortare tid än 80 min?**
+**Tiden för en hårfärgning på en salong är normalfördelad med medelvärdet 90 min och standardavvikelsen 10 min.<br>a) Hur stor andel av färgningarna tar mellan 80 och 110 min?<br>b) Hur stor andel av färgningarna tar mindre än 80 min?<br>c) Ungefär hur många av 200 färgningar tar mindre än 80 min?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -264,34 +452,64 @@ variant: frisor
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 10 min, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 90 under toppen. Sedan går vi ett steg på 10 min i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 70 | 80 | 90 | 100 | 110 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 70, 80, 90, 100, 110 min under kurvan. Området från 80 till 110 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 80 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">70</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">80</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">90</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">100</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">110</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">tid</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">min</text>
+</svg>
+:::
 
-a) Från 80 till 110 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 80 till 110 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 80 ligger ett steg och svansen bortom två steg:
+**b)** Området under 80 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 200:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 200 = 31{,}8 \approx 32 $$
+$$
+0{,}159 \cdot 200 = 31{,}8 \approx 32
+$$
 
-**Svar:** Cirka 32 färgningar
+**Svar:** Ungefär 32 färgningar
 :::
 :::
 
 ::: variant handel
-**En butiks försäljning per dag är normalfördelad med medelvärdet 24 000 kr och standardavvikelsen 3 000 kr.<br>a) Hur stor andel av dagarna har en försäljning mellan 21 000 och 30 000 kr?<br>b) Hur stor andel av dagarna har en försäljning under 21 000 kr?<br>c) Ungefär hur många av 300 dagar har en försäljning under 21 000 kr?**
+**Antalet kunder per dag i en butik är ungefär normalfördelat med medelvärdet 320 kunder och standardavvikelsen 30 kunder.<br>a) Hur stor andel av dagarna kommer mellan 290 och 380 kunder?<br>b) Hur stor andel av dagarna kommer färre än 290 kunder?<br>c) Ungefär hur många av 300 dagar kommer färre än 290 kunder?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -299,34 +517,64 @@ variant: handel
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 3 000 kr, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 320 under toppen. Sedan går vi ett steg på 30 kunder i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 18 000 | 21 000 | 24 000 | 27 000 | 30 000 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 260, 290, 320, 350, 380 kunder under kurvan. Området från 290 till 380 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 290 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">260</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">290</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">320</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">350</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">380</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">antal</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">kunder</text>
+</svg>
+:::
 
-a) Från 21 000 till 30 000 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 290 till 380 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 21 000 ligger ett steg och svansen bortom två steg:
+**b)** Området under 290 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 300:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 300 = 47{,}7 \approx 48 $$
+$$
+0{,}159 \cdot 300 = 47{,}7 \approx 48
+$$
 
-**Svar:** Cirka 48 dagar
+**Svar:** Ungefär 48 dagar
 :::
 :::
 
 ::: variant hotell
-**Antalet frukostgäster per dag på ett hotell är normalfördelat med medelvärdet 180 gäster och standardavvikelsen 20 gäster.<br>a) Hur stor andel av dagarna har mellan 160 och 220 gäster?<br>b) Hur stor andel av dagarna har färre än 160 gäster?<br>c) Ungefär hur många av 300 dagar har färre än 160 gäster?**
+**Antalet gäster per dag på ett hotell är ungefär normalfördelat med medelvärdet 180 gäster och standardavvikelsen 20 gäster.<br>a) Hur stor andel av dagarna bor mellan 160 och 220 gäster på hotellet?<br>b) Hur stor andel av dagarna bor färre än 160 gäster på hotellet?<br>c) Ungefär hur många av 300 dagar bor färre än 160 gäster på hotellet?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -334,34 +582,64 @@ variant: hotell
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 20 gäster, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 180 under toppen. Sedan går vi ett steg på 20 gäster i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 140 | 160 | 180 | 200 | 220 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 140, 160, 180, 200, 220 gäster under kurvan. Området från 160 till 220 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 160 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">140</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">160</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">180</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">200</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">220</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">antal</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">gäster</text>
+</svg>
+:::
 
-a) Från 160 till 220 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 160 till 220 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 160 ligger ett steg och svansen bortom två steg:
+**b)** Området under 160 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 300:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 300 = 47{,}7 \approx 48 $$
+$$
+0{,}159 \cdot 300 = 47{,}7 \approx 48
+$$
 
-**Svar:** Cirka 48 dagar
+**Svar:** Ungefär 48 dagar
 :::
 :::
 
 ::: variant industri
-**Vikten hos påsar med skruv från en packmaskin är normalfördelad med medelvärdet 500 g och standardavvikelsen 5 g.<br>a) Hur stor andel av påsarna väger mellan 495 och 510 g?<br>b) Hur stor andel av påsarna väger mindre än 495 g?<br>c) Ungefär hur många av 1 000 påsar väger mindre än 495 g?**
+**En maskin fyller påsar med skruv. Vikten är normalfördelad med medelvärdet 500 g och standardavvikelsen 5 g.<br>a) Hur stor andel av påsarna väger mellan 495 och 510 g?<br>b) Hur stor andel av påsarna väger mindre än 495 g?<br>c) Ungefär hur många av 1 000 påsar väger mindre än 495 g?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -369,34 +647,64 @@ variant: industri
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 5 g, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 500 under toppen. Sedan går vi ett steg på 5 g i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 490 | 495 | 500 | 505 | 510 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 490, 495, 500, 505, 510 g under kurvan. Området från 495 till 510 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 495 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">490</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">495</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">500</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">505</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">510</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
 
-a) Från 495 till 510 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 495 till 510 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 495 ligger ett steg och svansen bortom två steg:
+**b)** Området under 495 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 1 000:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 1\,000 = 159  $$
+$$
+0{,}159 \cdot 1\,000 = 159
+$$
 
-**Svar:** 159 påsar
+**Svar:** Ungefär 159 påsar
 :::
 :::
 
 ::: variant natur
-**Födelsevikten hos smågrisar på en gård är normalfördelad med medelvärdet 1 400 g och standardavvikelsen 200 g.<br>a) Hur stor andel av smågrisarna väger mellan 1 200 och 1 800 g?<br>b) Hur stor andel av smågrisarna väger mindre än 1 200 g?<br>c) Ungefär hur många av 500 smågrisar väger mindre än 1 200 g?**
+**Vikten hos nyfödda smågrisar är normalfördelad med medelvärdet 1 400 g och standardavvikelsen 200 g.<br>a) Hur stor andel av smågrisarna väger mellan 1 200 och 1 800 g?<br>b) Hur stor andel av smågrisarna väger mindre än 1 200 g?<br>c) Ungefär hur många av 400 smågrisar väger mindre än 1 200 g?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -404,34 +712,64 @@ variant: natur
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 200 g, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 1 400 under toppen. Sedan går vi ett steg på 200 g i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 1 000 | 1 200 | 1 400 | 1 600 | 1 800 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 1 000, 1 200, 1 400, 1 600, 1 800 g under kurvan. Området från 1 200 till 1 800 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 1 200 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">1 000</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">1 200</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">1 400</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">1 600</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">1 800</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
 
-a) Från 1 200 till 1 800 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 1 200 till 1 800 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 1 200 ligger ett steg och svansen bortom två steg:
+**b)** Området under 1 200 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 500:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 500 = 79{,}5 \approx 80 $$
+$$
+0{,}159 \cdot 400 = 63{,}6 \approx 64
+$$
 
-**Svar:** Cirka 80 smågrisar
+**Svar:** Ungefär 64 smågrisar
 :::
 :::
 
 ::: variant restaurang
-**Vikten hos hamburgare från ett kök är normalfördelad med medelvärdet 150 g och standardavvikelsen 6 g.<br>a) Hur stor andel av hamburgarna väger mellan 144 och 162 g?<br>b) Hur stor andel av hamburgarna väger mindre än 144 g?<br>c) Ungefär hur många av 500 hamburgare väger mindre än 144 g?**
+**På en restaurang formas hamburgare för hand. Vikten är normalfördelad med medelvärdet 150 g och standardavvikelsen 6 g.<br>a) Hur stor andel av hamburgarna väger mellan 144 och 162 g?<br>b) Hur stor andel av hamburgarna väger mindre än 144 g?<br>c) Ungefär hur många av 200 hamburgare väger mindre än 144 g?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -439,34 +777,64 @@ variant: restaurang
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 6 g, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 150 under toppen. Sedan går vi ett steg på 6 g i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 138 | 144 | 150 | 156 | 162 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 138, 144, 150, 156, 162 g under kurvan. Området från 144 till 162 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 144 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">138</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">144</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">150</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">156</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">162</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-22" font-size="16.2" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
 
-a) Från 144 till 162 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 144 till 162 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 144 ligger ett steg och svansen bortom två steg:
+**b)** Området under 144 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 500:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 500 = 79{,}5 \approx 80 $$
+$$
+0{,}159 \cdot 200 = 31{,}8 \approx 32
+$$
 
-**Svar:** Cirka 80 hamburgare
+**Svar:** Ungefär 32 hamburgare
 :::
 :::
 
 ::: variant vvs
-**Temperaturen på varmvattnet i en fastighet är normalfördelad med medelvärdet 58 °C och standardavvikelsen 2 °C.<br>a) Hur stor andel av mätningarna visar mellan 56 och 62 °C?<br>b) Hur stor andel av mätningarna visar lägre än 56 °C?<br>c) Ungefär hur många av 400 mätningar visar lägre än 56 °C?**
+**Temperaturen på varmvattnet från en beredare mäts många gånger. Den är normalfördelad med medelvärdet 58 °C och standardavvikelsen 2 °C.<br>a) Hur stor andel av mätningarna visar mellan 56 och 62 °C?<br>b) Hur stor andel av mätningarna visar mindre än 56 °C?<br>c) Ungefär hur många av 300 mätningar visar mindre än 56 °C?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -474,34 +842,64 @@ variant: vvs
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 2 °C, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 58 under toppen. Sedan går vi ett steg på 2 °C i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 54 | 56 | 58 | 60 | 62 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 54, 56, 58, 60, 62 °C under kurvan. Området från 56 till 62 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 56 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">54</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">56</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">58</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">60</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">62</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-57" font-size="16.2" text-anchor="end" fill="#1d2733">temperatur</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">°C</text>
+</svg>
+:::
 
-a) Från 56 till 62 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 56 till 62 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 56 ligger ett steg och svansen bortom två steg:
+**b)** Området under 56 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 400:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
-$$ 0{,}159 \cdot 400 = 63{,}6 \approx 64 $$
+$$
+0{,}159 \cdot 300 = 47{,}7 \approx 48
+$$
 
-**Svar:** Cirka 64 mätningar
+**Svar:** Ungefär 48 mätningar
 :::
 :::
 
 ::: variant vard
-**Det systoliska blodtrycket hos vuxna i en grupp är normalfördelat med medelvärdet 120 mmHg och standardavvikelsen 10 mmHg.<br>a) Hur stor andel av personerna har ett blodtryck mellan 110 och 140 mmHg?<br>b) Hur stor andel av personerna har ett blodtryck lägre än 110 mmHg?<br>c) Ungefär hur många av 600 personer har ett blodtryck lägre än 110 mmHg?**
+**Det övre blodtrycket i en grupp friska vuxna är normalfördelat med medelvärdet 120 mmHg och standardavvikelsen 10 mmHg.<br>a) Hur stor andel av personerna har ett övre blodtryck mellan 110 och 140 mmHg?<br>b) Hur stor andel av personerna har ett övre blodtryck under 110 mmHg?<br>c) Ungefär hur många av 600 personer har ett övre blodtryck under 110 mmHg?**
 
 ::: handskrift
 typ: ma2a-normalvariant
@@ -509,122 +907,248 @@ variant: vard
 :::
 
 ::: textlosning
-Vi skriver medelvärdet under kurvans topp och tar sedan ett steg på en standardavvikelse, 10 mmHg, i taget åt båda hållen:
+Vi ritar kurvan och skriver medelvärdet 120 under toppen. Sedan går vi ett steg på 10 mmHg i taget åt båda hållen.
 
-| $\mu - 2\sigma$ | $\mu - \sigma$ | $\mu$ | $\mu + \sigma$ | $\mu + 2\sigma$ |
-|---|---|---|---|---|
-| 100 | 110 | 120 | 130 | 140 |
+::: figur
+<svg viewBox="-1 -116 285 160" width="342" height="192" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Normalfördelningskurva med värdena 100, 110, 120, 130, 140 mmHg under kurvan. Området från 110 till 140 är blått och består av 34,1, 34,1 och 13,6 procent. Området under 110 är orange och består av 13,6 och 2,3 procent.">
+<path d="M 78.8,0 L 78.8,-67.9 L 80.8,-70.5 L 82.8,-73.1 L 84.8,-75.7 L 86.8,-78.3 L 88.8,-80.8 L 90.8,-83.3 L 92.8,-85.8 L 94.8,-88.1 L 96.8,-90.4 L 98.8,-92.7 L 100.8,-94.8 L 102.8,-96.9 L 104.8,-98.8 L 106.8,-100.7 L 108.8,-102.4 L 110.8,-104 L 112.8,-105.5 L 114.8,-106.8 L 116.8,-108 L 118.8,-109.1 L 120.8,-109.9 L 122.8,-110.7 L 124.8,-111.3 L 126.8,-111.7 L 128.8,-111.9 L 130.8,-112 L 132.8,-111.9 L 134.8,-111.7 L 136.8,-111.3 L 138.8,-110.7 L 140.8,-109.9 L 142.8,-109.1 L 144.8,-108 L 146.8,-106.8 L 148.8,-105.5 L 150.8,-104 L 152.8,-102.4 L 154.8,-100.7 L 156.8,-98.8 L 158.8,-96.9 L 160.8,-94.8 L 162.8,-92.7 L 164.8,-90.4 L 166.8,-88.1 L 168.8,-85.8 L 170.8,-83.3 L 172.8,-80.8 L 174.8,-78.3 L 176.8,-75.7 L 178.8,-73.1 L 180.8,-70.5 L 182.8,-67.9 L 184.8,-65.3 L 186.8,-62.7 L 188.8,-60.1 L 190.8,-57.6 L 192.8,-55 L 194.8,-52.5 L 196.8,-50.1 L 198.8,-47.6 L 200.8,-45.3 L 202.8,-42.9 L 204.8,-40.7 L 206.8,-38.5 L 208.8,-36.4 L 210.8,-34.3 L 212.8,-32.3 L 214.8,-30.4 L 216.8,-28.5 L 218.8,-26.8 L 220.8,-25 L 222.8,-23.4 L 224.8,-21.9 L 226.8,-20.4 L 228.8,-19 L 230.8,-17.6 L 232.8,-16.4 L 234.8,-15.2 L 234.8,0 Z" fill="#8fb8d8" fill-opacity="0.55"/>
+<path d="M 6,0 L 6,-6.3 L 8,-6.9 L 10,-7.6 L 12.1,-8.3 L 14.1,-9 L 16.1,-9.8 L 18.1,-10.7 L 20.2,-11.6 L 22.2,-12.6 L 24.2,-13.7 L 26.2,-14.8 L 28.2,-16 L 30.3,-17.3 L 32.3,-18.6 L 34.3,-20 L 36.3,-21.5 L 38.4,-23.1 L 40.4,-24.7 L 42.4,-26.4 L 44.4,-28.2 L 46.4,-30 L 48.5,-32 L 50.5,-34 L 52.5,-36.1 L 54.5,-38.2 L 56.6,-40.4 L 58.6,-42.7 L 60.6,-45 L 62.6,-47.4 L 64.6,-49.9 L 66.7,-52.3 L 68.7,-54.9 L 70.7,-57.4 L 72.7,-60 L 74.8,-62.7 L 76.8,-65.3 L 78.8,-67.9 L 78.8,0 Z" fill="#e9a07f" fill-opacity="0.55"/>
+<line x1="26.8" y1="0" x2="26.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="26.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">100</text>
+<line x1="78.8" y1="0" x2="78.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="78.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">110</text>
+<line x1="130.8" y1="0" x2="130.8" y2="-112" stroke="#2b3a4a" stroke-width="1"/>
+<text x="130.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">120</text>
+<line x1="182.8" y1="0" x2="182.8" y2="-67.9" stroke="#2b3a4a" stroke-width="1"/>
+<text x="182.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">130</text>
+<line x1="234.8" y1="0" x2="234.8" y2="-15.2" stroke="#2b3a4a" stroke-width="1"/>
+<text x="234.8" y="19" font-size="16.4" text-anchor="middle" fill="#1d2733">140</text>
+<path d="M 6,-6.3 L 8,-6.9 L 10,-7.5 L 12,-8.2 L 14,-9 L 16,-9.8 L 18,-10.6 L 20,-11.6 L 22,-12.5 L 24,-13.6 L 26,-14.7 L 27.9,-15.8 L 29.9,-17.1 L 31.9,-18.4 L 33.9,-19.8 L 35.9,-21.2 L 37.9,-22.7 L 39.9,-24.3 L 41.9,-26 L 43.9,-27.7 L 45.9,-29.5 L 47.9,-31.4 L 49.9,-33.4 L 51.9,-35.4 L 53.9,-37.5 L 55.9,-39.7 L 57.9,-41.9 L 59.9,-44.2 L 61.9,-46.5 L 63.9,-48.9 L 65.9,-51.4 L 67.9,-53.8 L 69.9,-56.4 L 71.8,-58.9 L 73.8,-61.5 L 75.8,-64.1 L 77.8,-66.7 L 79.8,-69.3 L 81.8,-71.9 L 83.8,-74.5 L 85.8,-77 L 87.8,-79.6 L 89.8,-82.1 L 91.8,-84.5 L 93.8,-86.9 L 95.8,-89.3 L 97.8,-91.6 L 99.8,-93.7 L 101.8,-95.8 L 103.8,-97.8 L 105.8,-99.7 L 107.8,-101.5 L 109.8,-103.2 L 111.8,-104.7 L 113.7,-106.1 L 115.7,-107.4 L 117.7,-108.5 L 119.7,-109.5 L 121.7,-110.3 L 123.7,-111 L 125.7,-111.5 L 127.7,-111.8 L 129.7,-112 L 131.7,-112 L 133.7,-111.8 L 135.7,-111.5 L 137.7,-111 L 139.7,-110.4 L 141.7,-109.6 L 143.7,-108.6 L 145.7,-107.5 L 147.7,-106.3 L 149.7,-104.9 L 151.7,-103.3 L 153.7,-101.7 L 155.7,-99.9 L 157.6,-98 L 159.6,-96 L 161.6,-93.9 L 163.6,-91.8 L 165.6,-89.5 L 167.6,-87.2 L 169.6,-84.8 L 171.6,-82.3 L 173.6,-79.8 L 175.6,-77.3 L 177.6,-74.7 L 179.6,-72.1 L 181.6,-69.5 L 183.6,-66.9 L 185.6,-64.3 L 187.6,-61.7 L 189.6,-59.1 L 191.6,-56.6 L 193.6,-54.1 L 195.6,-51.6 L 197.6,-49.1 L 199.5,-46.7 L 201.5,-44.4 L 203.5,-42.1 L 205.5,-39.9 L 207.5,-37.7 L 209.5,-35.6 L 211.5,-33.6 L 213.5,-31.6 L 215.5,-29.7 L 217.5,-27.9 L 219.5,-26.1 L 221.5,-24.5 L 223.5,-22.9 L 225.5,-21.3 L 227.5,-19.9 L 229.5,-18.5 L 231.5,-17.2 L 233.5,-15.9 L 235.5,-14.8 L 237.5,-13.7 L 239.5,-12.6 L 241.5,-11.6 L 243.4,-10.7 L 245.4,-9.9 L 247.4,-9.1 L 249.4,-8.3 L 251.4,-7.6 L 253.4,-6.9 L 255.4,-6.3 L 257.4,-5.8 L 259.4,-5.3 L 261.4,-4.8 L 263.4,-4.3" fill="none" stroke="#1d2733" stroke-width="2" stroke-linejoin="round"/>
+<line x1="2" y1="0" x2="274" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="282,0 273,-4.5 273,4.5" fill="#2b3a4a"/>
+<text x="104.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="156.8" y="-34" font-size="16.2" text-anchor="middle" fill="#1d2733">34,1 %</text>
+<text x="208.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="52.8" y="-4.5" font-size="16.2" text-anchor="middle" fill="#1d2733">13,6 %</text>
+<text x="24" y="-36" font-size="16.2" text-anchor="middle" fill="#1d2733">2,3 %</text>
+<line x1="20" y1="-31" x2="14" y2="-6" stroke="#2b3a4a" stroke-width="1"/>
+<text x="282" y="-57" font-size="16.2" text-anchor="end" fill="#1d2733">blodtryck</text>
+<text x="282" y="38" font-size="16.2" text-anchor="end" fill="#1d2733">mmHg</text>
+</svg>
+:::
 
-a) Från 110 till 140 är det ett steg åt vänster och två steg åt höger om medelvärdet:
+**a)** Området från 110 till 140 är blått i figuren. Det består av tre delar:
 
-$$ 34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \% $$
+$$
+34{,}1\ \% + 34{,}1\ \% + 13{,}6\ \% = 81{,}8\ \%
+$$
 
 **Svar:** 81,8 %
 
-b) Under 110 ligger ett steg och svansen bortom två steg:
+**b)** Området under 110 är orange i figuren. Det består av två delar:
 
-$$ 13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \% $$
+$$
+13{,}6\ \% + 2{,}3\ \% = 15{,}9\ \%
+$$
 
 **Svar:** 15,9 %
 
-c) 15,9 % av 600:
-
-$$ 0{,}159 \cdot 600 = 95{,}4 \approx 95 $$
-
-**Svar:** Cirka 95 personer
-:::
-:::
-:::
-
-::: exempel "Exempel 2 — Ojämna gränser"
-hjälpmedel: geogebra
-**Ett mejeri fyller mjölkpaket med i genomsnitt 1 012 ml och standardavvikelsen 6 ml. Volymen är normalfördelad.<br>a) Hur stor andel av paketen innehåller mindre än 1 005 ml?<br>b) Vilken volym innehåller 95 % av paketen mer än?**
-
-::: handskrift
-typ: ma2a-normalggb
-:::
-
-::: textlosning
-a) 1 005 ml ligger inte på en hel standardavvikelse från
-medelvärdet, så vi använder sannolikhetskalkylatorn. Vi fyller i
-$\mu = 1\,012$ och $\sigma = 6$ och väljer intervallet öppet
-åt vänster:
+**c)** Andelen från b) är 15,9 %. I decimalform är det 0,159:
 
 $$
-P(X \leq 1\,005) = 0{,}1216\ldots \approx 12\ \%
+0{,}159 \cdot 600 = 95{,}4 \approx 95
 $$
 
-**Svar:** Cirka 12 %
-
-b) Innehåller 95 % mer än en viss volym, så innehåller 5 % mindre. Vi
-väljer öppet åt vänster och skriver in andelen 0,05:
-
-$$
-P(X \leq 1\,002{,}13\ldots) = 0{,}05
-$$
-
-**Svar:** Cirka 1 002 ml
+**Svar:** Ungefär 95 personer
+:::
 :::
 :::
 
-::: exempel "Exempel 3 — Två maskiner"
-hjälpmedel: utan
-**Diagrammet visar hur vikten är fördelad hos påsar med nötter från två packmaskiner.**
+## Spridningen och kurvans form
+
+Arean under kurvan är alltid 100 %. Är standardavvikelsen liten ligger värdena tätt, och kurvan blir hög och
+smal. Är standardavvikelsen stor blir kurvan låg och bred.
 
 ::: figur
-<svg viewBox="-13 -123 510 147" width="664" height="191" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två normalfördelningskurvor över påsarnas vikt. Maskin A har en hög och smal kurva med toppen vid 250 gram. Maskin B har en lägre och bredare kurva med toppen vid 255 gram."><polyline points="0.0,-0.0 1.0,-0.0 2.0,-0.0 3.0,-0.0 4.0,-0.0 5.0,-0.0 6.0,-0.0 7.0,-0.0 8.0,-0.0 9.0,-0.0 10.0,-0.0 11.0,-0.0 12.0,-0.0 13.0,-0.0 14.0,-0.0 15.0,-0.0 16.0,-0.0 17.0,-0.0 18.0,-0.0 19.0,-0.0 20.0,-0.0 21.0,-0.0 22.0,-0.0 23.0,-0.0 24.0,-0.0 25.0,-0.0 26.0,-0.0 27.0,-0.0 28.0,-0.0 29.0,-0.0 30.0,-0.0 31.0,-0.0 32.0,-0.0 33.0,-0.0 34.0,-0.0 35.0,-0.0 36.0,-0.0 37.0,-0.0 38.0,-0.1 39.0,-0.1 40.0,-0.1 41.0,-0.1 42.0,-0.1 43.0,-0.1 44.0,-0.1 45.0,-0.1 46.0,-0.1 47.0,-0.1 48.0,-0.1 49.0,-0.2 50.0,-0.2 51.0,-0.2 52.0,-0.2 53.0,-0.2 54.0,-0.3 55.0,-0.3 56.0,-0.3 57.0,-0.4 58.0,-0.4 59.0,-0.4 60.0,-0.5 61.0,-0.5 62.0,-0.6 63.0,-0.6 64.0,-0.7 65.0,-0.7 66.0,-0.8 67.0,-0.9 68.0,-0.9 69.0,-1.0 70.0,-1.1 71.0,-1.2 72.0,-1.3 73.0,-1.4 74.0,-1.6 75.0,-1.7 76.0,-1.8 77.0,-2.0 78.0,-2.2 79.0,-2.3 80.0,-2.5 81.0,-2.7 82.0,-3.0 83.0,-3.2 84.0,-3.4 85.0,-3.7 86.0,-4.0 87.0,-4.3 88.0,-4.6 89.0,-4.9 90.0,-5.3 91.0,-5.6 92.0,-6.0 93.0,-6.5 94.0,-6.9 95.0,-7.4 96.0,-7.9 97.0,-8.4 98.0,-9.0 99.0,-9.5 100.0,-10.2 101.0,-10.8 102.0,-11.5 103.0,-12.2 104.0,-12.9 105.0,-13.7 106.0,-14.5 107.0,-15.4 108.0,-16.2 109.0,-17.2 110.0,-18.1 111.0,-19.1 112.0,-20.2 113.0,-21.2 114.0,-22.4 115.0,-23.5 116.0,-24.7 117.0,-26.0 118.0,-27.2 119.0,-28.6 120.0,-29.9 121.0,-31.3 122.0,-32.8 123.0,-34.3 124.0,-35.8 125.0,-37.4 126.0,-39.0 127.0,-40.6 128.0,-42.3 129.0,-44.0 130.0,-45.7 131.0,-47.5 132.0,-49.3 133.0,-51.2 134.0,-53.0 135.0,-54.9 136.0,-56.9 137.0,-58.8 138.0,-60.8 139.0,-62.7 140.0,-64.7 141.0,-66.7 142.0,-68.7 143.0,-70.8 144.0,-72.8 145.0,-74.8 146.0,-76.8 147.0,-78.8 148.0,-80.8 149.0,-82.8 150.0,-84.8 151.0,-86.8 152.0,-88.7 153.0,-90.6 154.0,-92.5 155.0,-94.3 156.0,-96.1 157.0,-97.8 158.0,-99.6 159.0,-101.2 160.0,-102.8 161.0,-104.4 162.0,-105.9 163.0,-107.3 164.0,-108.7 165.0,-110.0 166.0,-111.3 167.0,-112.4 168.0,-113.5 169.0,-114.5 170.0,-115.5 171.0,-116.3 172.0,-117.1 173.0,-117.8 174.0,-118.3 175.0,-118.8 176.0,-119.3 177.0,-119.6 178.0,-119.8 179.0,-120.0 180.0,-120.0 181.0,-120.0 182.0,-119.8 183.0,-119.6 184.0,-119.3 185.0,-118.8 186.0,-118.3 187.0,-117.8 188.0,-117.1 189.0,-116.3 190.0,-115.5 191.0,-114.5 192.0,-113.5 193.0,-112.4 194.0,-111.3 195.0,-110.0 196.0,-108.7 197.0,-107.3 198.0,-105.9 199.0,-104.4 200.0,-102.8 201.0,-101.2 202.0,-99.6 203.0,-97.8 204.0,-96.1 205.0,-94.3 206.0,-92.5 207.0,-90.6 208.0,-88.7 209.0,-86.8 210.0,-84.8 211.0,-82.8 212.0,-80.8 213.0,-78.8 214.0,-76.8 215.0,-74.8 216.0,-72.8 217.0,-70.8 218.0,-68.7 219.0,-66.7 220.0,-64.7 221.0,-62.7 222.0,-60.8 223.0,-58.8 224.0,-56.9 225.0,-54.9 226.0,-53.0 227.0,-51.2 228.0,-49.3 229.0,-47.5 230.0,-45.7 231.0,-44.0 232.0,-42.3 233.0,-40.6 234.0,-39.0 235.0,-37.4 236.0,-35.8 237.0,-34.3 238.0,-32.8 239.0,-31.3 240.0,-29.9 241.0,-28.6 242.0,-27.2 243.0,-26.0 244.0,-24.7 245.0,-23.5 246.0,-22.4 247.0,-21.2 248.0,-20.2 249.0,-19.1 250.0,-18.1 251.0,-17.2 252.0,-16.2 253.0,-15.4 254.0,-14.5 255.0,-13.7 256.0,-12.9 257.0,-12.2 258.0,-11.5 259.0,-10.8 260.0,-10.2 261.0,-9.5 262.0,-9.0 263.0,-8.4 264.0,-7.9 265.0,-7.4 266.0,-6.9 267.0,-6.5 268.0,-6.0 269.0,-5.6 270.0,-5.3 271.0,-4.9 272.0,-4.6 273.0,-4.3 274.0,-4.0 275.0,-3.7 276.0,-3.4 277.0,-3.2 278.0,-3.0 279.0,-2.7 280.0,-2.5 281.0,-2.3 282.0,-2.2 283.0,-2.0 284.0,-1.8 285.0,-1.7 286.0,-1.6 287.0,-1.4 288.0,-1.3 289.0,-1.2 290.0,-1.1 291.0,-1.0 292.0,-0.9 293.0,-0.9 294.0,-0.8 295.0,-0.7 296.0,-0.7 297.0,-0.6 298.0,-0.6 299.0,-0.5 300.0,-0.5 301.0,-0.4 302.0,-0.4 303.0,-0.4 304.0,-0.3 305.0,-0.3 306.0,-0.3 307.0,-0.2 308.0,-0.2 309.0,-0.2 310.0,-0.2 311.0,-0.2 312.0,-0.1 313.0,-0.1 314.0,-0.1 315.0,-0.1 316.0,-0.1 317.0,-0.1 318.0,-0.1 319.0,-0.1 320.0,-0.1 321.0,-0.1 322.0,-0.1 323.0,-0.0 324.0,-0.0 325.0,-0.0 326.0,-0.0 327.0,-0.0 328.0,-0.0 329.0,-0.0 330.0,-0.0 331.0,-0.0 332.0,-0.0 333.0,-0.0 334.0,-0.0 335.0,-0.0 336.0,-0.0 337.0,-0.0 338.0,-0.0 339.0,-0.0 340.0,-0.0 341.0,-0.0 342.0,-0.0 343.0,-0.0 344.0,-0.0 345.0,-0.0 346.0,-0.0 347.0,-0.0 348.0,-0.0 349.0,-0.0 350.0,-0.0 351.0,-0.0 352.0,-0.0 353.0,-0.0 354.0,-0.0 355.0,-0.0 356.0,-0.0 357.0,-0.0 358.0,-0.0 359.0,-0.0 360.0,-0.0 361.0,-0.0 362.0,-0.0 363.0,-0.0 364.0,-0.0 365.0,-0.0 366.0,-0.0 367.0,-0.0 368.0,-0.0 369.0,-0.0 370.0,-0.0 371.0,-0.0 372.0,-0.0 373.0,-0.0 374.0,-0.0 375.0,-0.0 376.0,-0.0 377.0,-0.0 378.0,-0.0 379.0,-0.0 380.0,-0.0 381.0,-0.0 382.0,-0.0 383.0,-0.0 384.0,-0.0 385.0,-0.0 386.0,-0.0 387.0,-0.0 388.0,-0.0 389.0,-0.0 390.0,-0.0 391.0,-0.0 392.0,-0.0 393.0,-0.0 394.0,-0.0 395.0,-0.0 396.0,-0.0 397.0,-0.0 398.0,-0.0 399.0,-0.0 400.0,-0.0 401.0,-0.0 402.0,-0.0 403.0,-0.0 404.0,-0.0 405.0,-0.0 406.0,-0.0 407.0,-0.0 408.0,-0.0 409.0,-0.0 410.0,-0.0 411.0,-0.0 412.0,-0.0 413.0,-0.0 414.0,-0.0 415.0,-0.0 416.0,-0.0 417.0,-0.0 418.0,-0.0 419.0,-0.0 420.0,-0.0 421.0,-0.0 422.0,-0.0 423.0,-0.0 424.0,-0.0 425.0,-0.0 426.0,-0.0 427.0,-0.0 428.0,-0.0 429.0,-0.0 430.0,-0.0 431.0,-0.0 432.0,-0.0 433.0,-0.0 434.0,-0.0 435.0,-0.0 436.0,-0.0 437.0,-0.0 438.0,-0.0 439.0,-0.0 440.0,-0.0 441.0,-0.0 442.0,-0.0 443.0,-0.0 444.0,-0.0 445.0,-0.0 446.0,-0.0 447.0,-0.0 448.0,-0.0 449.0,-0.0 450.0,-0.0 451.0,-0.0 452.0,-0.0 453.0,-0.0 454.0,-0.0 455.0,-0.0 456.0,-0.0 457.0,-0.0 458.0,-0.0 459.0,-0.0 460.0,-0.0 461.0,-0.0 462.0,-0.0 463.0,-0.0 464.0,-0.0 465.0,-0.0 466.0,-0.0 467.0,-0.0 468.0,-0.0 469.0,-0.0 470.0,-0.0 471.0,-0.0 472.0,-0.0 473.0,-0.0 474.0,-0.0 475.0,-0.0 476.0,-0.0 477.0,-0.0 478.0,-0.0 479.0,-0.0 480.0,-0.0" fill="none" stroke="#2563c9" stroke-width="2"/><text x="132" y="-90" font-size="13" text-anchor="end" fill="#2563c9">Maskin A</text><polyline points="0.0,-0.2 1.0,-0.2 2.0,-0.3 3.0,-0.3 4.0,-0.3 5.0,-0.3 6.0,-0.3 7.0,-0.3 8.0,-0.3 9.0,-0.3 10.0,-0.4 11.0,-0.4 12.0,-0.4 13.0,-0.4 14.0,-0.4 15.0,-0.5 16.0,-0.5 17.0,-0.5 18.0,-0.5 19.0,-0.5 20.0,-0.6 21.0,-0.6 22.0,-0.6 23.0,-0.6 24.0,-0.7 25.0,-0.7 26.0,-0.7 27.0,-0.8 28.0,-0.8 29.0,-0.8 30.0,-0.9 31.0,-0.9 32.0,-0.9 33.0,-1.0 34.0,-1.0 35.0,-1.0 36.0,-1.1 37.0,-1.1 38.0,-1.2 39.0,-1.2 40.0,-1.3 41.0,-1.3 42.0,-1.4 43.0,-1.4 44.0,-1.5 45.0,-1.5 46.0,-1.6 47.0,-1.7 48.0,-1.7 49.0,-1.8 50.0,-1.8 51.0,-1.9 52.0,-2.0 53.0,-2.1 54.0,-2.1 55.0,-2.2 56.0,-2.3 57.0,-2.4 58.0,-2.5 59.0,-2.5 60.0,-2.6 61.0,-2.7 62.0,-2.8 63.0,-2.9 64.0,-3.0 65.0,-3.1 66.0,-3.2 67.0,-3.3 68.0,-3.5 69.0,-3.6 70.0,-3.7 71.0,-3.8 72.0,-3.9 73.0,-4.1 74.0,-4.2 75.0,-4.3 76.0,-4.5 77.0,-4.6 78.0,-4.8 79.0,-4.9 80.0,-5.1 81.0,-5.2 82.0,-5.4 83.0,-5.6 84.0,-5.7 85.0,-5.9 86.0,-6.1 87.0,-6.3 88.0,-6.5 89.0,-6.7 90.0,-6.8 91.0,-7.1 92.0,-7.3 93.0,-7.5 94.0,-7.7 95.0,-7.9 96.0,-8.1 97.0,-8.3 98.0,-8.6 99.0,-8.8 100.0,-9.1 101.0,-9.3 102.0,-9.6 103.0,-9.8 104.0,-10.1 105.0,-10.3 106.0,-10.6 107.0,-10.9 108.0,-11.2 109.0,-11.5 110.0,-11.8 111.0,-12.1 112.0,-12.4 113.0,-12.7 114.0,-13.0 115.0,-13.3 116.0,-13.6 117.0,-13.9 118.0,-14.3 119.0,-14.6 120.0,-15.0 121.0,-15.3 122.0,-15.7 123.0,-16.0 124.0,-16.4 125.0,-16.8 126.0,-17.1 127.0,-17.5 128.0,-17.9 129.0,-18.3 130.0,-18.7 131.0,-19.1 132.0,-19.5 133.0,-19.9 134.0,-20.3 135.0,-20.7 136.0,-21.1 137.0,-21.6 138.0,-22.0 139.0,-22.4 140.0,-22.9 141.0,-23.3 142.0,-23.8 143.0,-24.2 144.0,-24.7 145.0,-25.1 146.0,-25.6 147.0,-26.1 148.0,-26.5 149.0,-27.0 150.0,-27.5 151.0,-27.9 152.0,-28.4 153.0,-28.9 154.0,-29.4 155.0,-29.9 156.0,-30.4 157.0,-30.9 158.0,-31.4 159.0,-31.9 160.0,-32.4 161.0,-32.9 162.0,-33.4 163.0,-33.9 164.0,-34.4 165.0,-34.9 166.0,-35.4 167.0,-35.9 168.0,-36.4 169.0,-36.9 170.0,-37.4 171.0,-37.9 172.0,-38.4 173.0,-38.9 174.0,-39.4 175.0,-39.9 176.0,-40.4 177.0,-40.9 178.0,-41.4 179.0,-41.9 180.0,-42.4 181.0,-42.9 182.0,-43.4 183.0,-43.9 184.0,-44.3 185.0,-44.8 186.0,-45.3 187.0,-45.8 188.0,-46.2 189.0,-46.7 190.0,-47.1 191.0,-47.6 192.0,-48.0 193.0,-48.5 194.0,-48.9 195.0,-49.4 196.0,-49.8 197.0,-50.2 198.0,-50.6 199.0,-51.0 200.0,-51.4 201.0,-51.8 202.0,-52.2 203.0,-52.6 204.0,-52.9 205.0,-53.3 206.0,-53.7 207.0,-54.0 208.0,-54.4 209.0,-54.7 210.0,-55.0 211.0,-55.3 212.0,-55.6 213.0,-55.9 214.0,-56.2 215.0,-56.5 216.0,-56.8 217.0,-57.0 218.0,-57.3 219.0,-57.5 220.0,-57.7 221.0,-57.9 222.0,-58.2 223.0,-58.4 224.0,-58.5 225.0,-58.7 226.0,-58.9 227.0,-59.0 228.0,-59.2 229.0,-59.3 230.0,-59.4 231.0,-59.5 232.0,-59.6 233.0,-59.7 234.0,-59.8 235.0,-59.9 236.0,-59.9 237.0,-59.9 238.0,-60.0 239.0,-60.0 240.0,-60.0 241.0,-60.0 242.0,-60.0 243.0,-59.9 244.0,-59.9 245.0,-59.9 246.0,-59.8 247.0,-59.7 248.0,-59.6 249.0,-59.5 250.0,-59.4 251.0,-59.3 252.0,-59.2 253.0,-59.0 254.0,-58.9 255.0,-58.7 256.0,-58.5 257.0,-58.4 258.0,-58.2 259.0,-57.9 260.0,-57.7 261.0,-57.5 262.0,-57.3 263.0,-57.0 264.0,-56.8 265.0,-56.5 266.0,-56.2 267.0,-55.9 268.0,-55.6 269.0,-55.3 270.0,-55.0 271.0,-54.7 272.0,-54.4 273.0,-54.0 274.0,-53.7 275.0,-53.3 276.0,-52.9 277.0,-52.6 278.0,-52.2 279.0,-51.8 280.0,-51.4 281.0,-51.0 282.0,-50.6 283.0,-50.2 284.0,-49.8 285.0,-49.4 286.0,-48.9 287.0,-48.5 288.0,-48.0 289.0,-47.6 290.0,-47.1 291.0,-46.7 292.0,-46.2 293.0,-45.8 294.0,-45.3 295.0,-44.8 296.0,-44.3 297.0,-43.9 298.0,-43.4 299.0,-42.9 300.0,-42.4 301.0,-41.9 302.0,-41.4 303.0,-40.9 304.0,-40.4 305.0,-39.9 306.0,-39.4 307.0,-38.9 308.0,-38.4 309.0,-37.9 310.0,-37.4 311.0,-36.9 312.0,-36.4 313.0,-35.9 314.0,-35.4 315.0,-34.9 316.0,-34.4 317.0,-33.9 318.0,-33.4 319.0,-32.9 320.0,-32.4 321.0,-31.9 322.0,-31.4 323.0,-30.9 324.0,-30.4 325.0,-29.9 326.0,-29.4 327.0,-28.9 328.0,-28.4 329.0,-27.9 330.0,-27.5 331.0,-27.0 332.0,-26.5 333.0,-26.1 334.0,-25.6 335.0,-25.1 336.0,-24.7 337.0,-24.2 338.0,-23.8 339.0,-23.3 340.0,-22.9 341.0,-22.4 342.0,-22.0 343.0,-21.6 344.0,-21.1 345.0,-20.7 346.0,-20.3 347.0,-19.9 348.0,-19.5 349.0,-19.1 350.0,-18.7 351.0,-18.3 352.0,-17.9 353.0,-17.5 354.0,-17.1 355.0,-16.8 356.0,-16.4 357.0,-16.0 358.0,-15.7 359.0,-15.3 360.0,-15.0 361.0,-14.6 362.0,-14.3 363.0,-13.9 364.0,-13.6 365.0,-13.3 366.0,-13.0 367.0,-12.7 368.0,-12.4 369.0,-12.1 370.0,-11.8 371.0,-11.5 372.0,-11.2 373.0,-10.9 374.0,-10.6 375.0,-10.3 376.0,-10.1 377.0,-9.8 378.0,-9.6 379.0,-9.3 380.0,-9.1 381.0,-8.8 382.0,-8.6 383.0,-8.3 384.0,-8.1 385.0,-7.9 386.0,-7.7 387.0,-7.5 388.0,-7.3 389.0,-7.1 390.0,-6.8 391.0,-6.7 392.0,-6.5 393.0,-6.3 394.0,-6.1 395.0,-5.9 396.0,-5.7 397.0,-5.6 398.0,-5.4 399.0,-5.2 400.0,-5.1 401.0,-4.9 402.0,-4.8 403.0,-4.6 404.0,-4.5 405.0,-4.3 406.0,-4.2 407.0,-4.1 408.0,-3.9 409.0,-3.8 410.0,-3.7 411.0,-3.6 412.0,-3.5 413.0,-3.3 414.0,-3.2 415.0,-3.1 416.0,-3.0 417.0,-2.9 418.0,-2.8 419.0,-2.7 420.0,-2.6 421.0,-2.5 422.0,-2.5 423.0,-2.4 424.0,-2.3 425.0,-2.2 426.0,-2.1 427.0,-2.1 428.0,-2.0 429.0,-1.9 430.0,-1.8 431.0,-1.8 432.0,-1.7 433.0,-1.7 434.0,-1.6 435.0,-1.5 436.0,-1.5 437.0,-1.4 438.0,-1.4 439.0,-1.3 440.0,-1.3 441.0,-1.2 442.0,-1.2 443.0,-1.1 444.0,-1.1 445.0,-1.0 446.0,-1.0 447.0,-1.0 448.0,-0.9 449.0,-0.9 450.0,-0.9 451.0,-0.8 452.0,-0.8 453.0,-0.8 454.0,-0.7 455.0,-0.7 456.0,-0.7 457.0,-0.6 458.0,-0.6 459.0,-0.6 460.0,-0.6 461.0,-0.5 462.0,-0.5 463.0,-0.5 464.0,-0.5 465.0,-0.5 466.0,-0.4 467.0,-0.4 468.0,-0.4 469.0,-0.4 470.0,-0.4 471.0,-0.3 472.0,-0.3 473.0,-0.3 474.0,-0.3 475.0,-0.3 476.0,-0.3 477.0,-0.3 478.0,-0.3 479.0,-0.2 480.0,-0.2" fill="none" stroke="#c8324a" stroke-width="2"/><text x="336" y="-45" font-size="13" text-anchor="start" fill="#c8324a">Maskin B</text><line x1="0" y1="0" x2="486" y2="0" stroke="#1f2530" stroke-width="1.4"/><polygon points="494,0 484,-4.5 484,4.5" fill="#1f2530"/><line x1="0" y1="-4" x2="0" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="0" y="18" font-size="12" text-anchor="middle" fill="#1f2530">235</text><line x1="60" y1="-4" x2="60" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="60" y="18" font-size="12" text-anchor="middle" fill="#1f2530">240</text><line x1="120" y1="-4" x2="120" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="120" y="18" font-size="12" text-anchor="middle" fill="#1f2530">245</text><line x1="180" y1="-4" x2="180" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="180" y="18" font-size="12" text-anchor="middle" fill="#1f2530">250</text><line x1="240" y1="-4" x2="240" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="240" y="18" font-size="12" text-anchor="middle" fill="#1f2530">255</text><line x1="300" y1="-4" x2="300" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="300" y="18" font-size="12" text-anchor="middle" fill="#1f2530">260</text><line x1="360" y1="-4" x2="360" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="360" y="18" font-size="12" text-anchor="middle" fill="#1f2530">265</text><line x1="420" y1="-4" x2="420" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="420" y="18" font-size="12" text-anchor="middle" fill="#1f2530">270</text><line x1="480" y1="-4" x2="480" y2="4" stroke="#1f2530" stroke-width="1.2"/><text x="480" y="18" font-size="12" text-anchor="middle" fill="#1f2530">275</text><text x="494" y="-8" font-size="12" text-anchor="end" fill="#1f2530">g</text></svg>
+<svg viewBox="0 10 272 144" width="359" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre normalfördelningskurvor med samma medelvärde och samma area: en hög och smal kurva med liten spridning, en lägre och bredare kurva med större spridning och en låg och bred kurva med störst spridning."><line x1="2" y1="132" x2="262" y2="132" stroke="#1f2530" stroke-width="1.4"/><polygon points="270,132 261,128 261,136" fill="#1f2530"/><path d="M 6,129.5 L 8,129.3 L 10,129 L 12,128.8 L 14,128.5 L 16,128.1 L 18,127.8 L 20,127.4 L 22,127 L 24,126.6 L 26,126.2 L 28,125.7 L 30,125.2 L 32,124.7 L 34,124.1 L 36,123.5 L 38,122.9 L 40,122.3 L 42,121.6 L 44,120.9 L 46,120.1 L 48,119.4 L 50,118.6 L 52,117.7 L 54,116.9 L 56,116 L 58,115.1 L 60,114.2 L 62,113.2 L 64,112.2 L 66,111.2 L 68,110.2 L 70,109.1 L 72,108.1 L 74,107 L 76,105.9 L 78,104.9 L 80,103.8 L 82,102.7 L 84,101.6 L 86,100.5 L 88,99.5 L 90,98.4 L 92,97.4 L 94,96.4 L 96,95.4 L 98,94.4 L 100,93.5 L 102,92.6 L 104,91.7 L 106,90.9 L 108,90.2 L 110,89.4 L 112,88.8 L 114,88.2 L 116,87.6 L 118,87.1 L 120,86.7 L 122,86.3 L 124,86 L 126,85.8 L 128,85.6 L 130,85.5 L 132,85.5 L 134,85.5 L 136,85.6 L 138,85.8 L 140,86 L 142,86.3 L 144,86.7 L 146,87.1 L 148,87.6 L 150,88.2 L 152,88.8 L 154,89.4 L 156,90.2 L 158,90.9 L 160,91.7 L 162,92.6 L 164,93.5 L 166,94.4 L 168,95.4 L 170,96.4 L 172,97.4 L 174,98.4 L 176,99.5 L 178,100.5 L 180,101.6 L 182,102.7 L 184,103.8 L 186,104.9 L 188,105.9 L 190,107 L 192,108.1 L 194,109.1 L 196,110.2 L 198,111.2 L 200,112.2 L 202,113.2 L 204,114.2 L 206,115.1 L 208,116 L 210,116.9 L 212,117.7 L 214,118.6 L 216,119.4 L 218,120.1 L 220,120.9 L 222,121.6 L 224,122.3 L 226,122.9 L 228,123.5 L 230,124.1 L 232,124.7 L 234,125.2 L 236,125.7 L 238,126.2 L 240,126.6 L 242,127 L 244,127.4 L 246,127.8 L 248,128.1 L 250,128.5 L 252,128.8 L 254,129 L 256,129.3 L 258,129.5" fill="none" stroke="#c8324a" stroke-width="1.8" stroke-linejoin="round"/><path d="M 30,131.4 L 32,131.3 L 34,131.1 L 36,130.9 L 38,130.7 L 40,130.5 L 42,130.2 L 44,129.9 L 46,129.5 L 48,129.1 L 50,128.7 L 52,128.1 L 54,127.5 L 56,126.8 L 58,126.1 L 60,125.2 L 62,124.3 L 64,123.2 L 66,122.1 L 68,120.8 L 70,119.4 L 72,118 L 74,116.3 L 76,114.6 L 78,112.8 L 80,110.8 L 82,108.7 L 84,106.5 L 86,104.2 L 88,101.9 L 90,99.4 L 92,96.8 L 94,94.2 L 96,91.6 L 98,88.9 L 100,86.2 L 102,83.5 L 104,80.8 L 106,78.2 L 108,75.7 L 110,73.3 L 112,71 L 114,68.8 L 116,66.8 L 118,65 L 120,63.4 L 122,62 L 124,60.8 L 126,59.9 L 128,59.2 L 130,58.8 L 132,58.7 L 134,58.8 L 136,59.2 L 138,59.9 L 140,60.8 L 142,62 L 144,63.4 L 146,65 L 148,66.8 L 150,68.8 L 152,71 L 154,73.3 L 156,75.7 L 158,78.2 L 160,80.8 L 162,83.5 L 164,86.2 L 166,88.9 L 168,91.6 L 170,94.2 L 172,96.8 L 174,99.4 L 176,101.9 L 178,104.2 L 180,106.5 L 182,108.7 L 184,110.8 L 186,112.8 L 188,114.6 L 190,116.3 L 192,118 L 194,119.4 L 196,120.8 L 198,122.1 L 200,123.2 L 202,124.3 L 204,125.2 L 206,126.1 L 208,126.8 L 210,127.5 L 212,128.1 L 214,128.7 L 216,129.1 L 218,129.5 L 220,129.9 L 222,130.2 L 224,130.5 L 226,130.7 L 228,130.9 L 230,131.1 L 232,131.3 L 234,131.4" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-linejoin="round"/><path d="M 62,131.6 L 64,131.4 L 66,131.2 L 68,130.9 L 70,130.5 L 72,130.1 L 74,129.5 L 76,128.7 L 78,127.8 L 80,126.6 L 82,125.2 L 84,123.5 L 86,121.5 L 88,119.2 L 90,116.4 L 92,113.2 L 94,109.6 L 96,105.5 L 98,100.9 L 100,95.9 L 102,90.5 L 104,84.6 L 106,78.5 L 108,72 L 110,65.4 L 112,58.8 L 114,52.2 L 116,45.8 L 118,39.7 L 120,34.1 L 122,29.1 L 124,24.8 L 126,21.4 L 128,18.8 L 130,17.3 L 132,16.8 L 134,17.3 L 136,18.8 L 138,21.4 L 140,24.8 L 142,29.1 L 144,34.1 L 146,39.7 L 148,45.8 L 150,52.2 L 152,58.8 L 154,65.4 L 156,72 L 158,78.5 L 160,84.6 L 162,90.5 L 164,95.9 L 166,100.9 L 168,105.5 L 170,109.6 L 172,113.2 L 174,116.4 L 176,119.2 L 178,121.5 L 180,123.5 L 182,125.2 L 184,126.6 L 186,127.8 L 188,128.7 L 190,129.5 L 192,130.1 L 194,130.5 L 196,130.9 L 198,131.2 L 200,131.4 L 202,131.6" fill="none" stroke="#4a7d3a" stroke-width="1.8" stroke-linejoin="round"/><line x1="132" y1="129" x2="132" y2="135" stroke="#1f2530" stroke-width="1"/><text x="132" y="149" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">μ</tspan></text><text x="154" y="36" font-size="15" text-anchor="start" fill="#4a7d3a">liten spridning</text><text x="168" y="65" font-size="15" text-anchor="start" fill="#2563c9">större</text><text x="200" y="96" font-size="15" text-anchor="start" fill="#c8324a">störst</text></svg>
 :::
 
-**a) Läs av medelvikten för varje maskin.<br>b) Vilken maskin har störst standardavvikelse? Motivera.<br>c) Maskin A har standardavvikelsen 3 g. Hur stor andel av påsarna från maskin A väger mer än 256 g?**
+::: demo "Testa själv: Galtonbrädan"
+I en **Galtonbräda** faller kulor genom rader av stift. Vid varje stift studsar kulan slumpmässigt åt vänster
+eller höger. En enskild kula kan hamna nästan var som helst, men många kulor bildar tillsammans en klocka.
+
+När många små slumpmässiga händelser läggs ihop blir resultatet ofta normalfördelat.
+
+Släpp kulor i simuleringen nedan och kryssa i *Visa normalfördelningskurva*:
+
+::: minisim
+typ: galton
+:::
+:::
+
+::: exempel "Exempel 2 — Två maskiner (Mellan)"
+hjälpmedel: utan
+**Två maskiner fyller påsar med nötter. Diagrammet visar hur påsarnas vikt är fördelad.<br>a) Bestäm medelvikten för varje maskin.<br>b) Vilken maskin har störst standardavvikelse? Motivera.<br>c) Maskin A har standardavvikelsen 3 g. Hur stor andel av påsarna från maskin A väger mer än 256 g?**
+
+::: figur
+<svg viewBox="-3 -118 256 143" width="348" height="194" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två normalfördelningskurvor över påsarnas vikt. Maskin A har en hög och smal kurva med toppen vid 250 gram. Maskin B har en hälften så hög och dubbelt så bred kurva med toppen vid 255 gram.">
+<path d="M 20.8,-0.5 L 22.8,-0.7 L 24.8,-0.9 L 26.8,-1.2 L 28.8,-1.7 L 30.8,-2.2 L 32.8,-2.9 L 34.8,-3.8 L 36.9,-4.9 L 38.9,-6.3 L 40.9,-8 L 42.9,-10 L 44.9,-12.3 L 46.9,-15.2 L 48.9,-18.4 L 50.9,-22.2 L 52.9,-26.4 L 54.9,-31.1 L 57,-36.4 L 59,-42 L 61,-48.1 L 63,-54.5 L 65,-61.2 L 67,-67.9 L 69,-74.7 L 71,-81.3 L 73,-87.7 L 75,-93.6 L 77,-98.8 L 79.1,-103.4 L 81.1,-107.1 L 83.1,-109.8 L 85.1,-111.4 L 87.1,-112 L 89.1,-111.4 L 91.1,-109.8 L 93.1,-107.1 L 95.1,-103.4 L 97.2,-98.8 L 99.2,-93.6 L 101.2,-87.7 L 103.2,-81.3 L 105.2,-74.7 L 107.2,-67.9 L 109.2,-61.2 L 111.2,-54.5 L 113.2,-48.1 L 115.2,-42 L 117.3,-36.4 L 119.3,-31.1 L 121.3,-26.4 L 123.3,-22.2 L 125.3,-18.4 L 127.3,-15.2 L 129.3,-12.3 L 131.3,-10 L 133.3,-8 L 135.3,-6.3 L 137.3,-4.9 L 139.4,-3.8 L 141.4,-2.9 L 143.4,-2.2 L 145.4,-1.7 L 147.4,-1.2 L 149.4,-0.9 L 151.4,-0.7 L 153.4,-0.5 L 155.4,-0.3 L 157.5,-0.2 L 159.5,-0.2" fill="none" stroke="#1f5fae" stroke-width="2" stroke-linejoin="round"/>
+<path d="M 4,-0.8 L 6,-1 L 8,-1.1 L 10,-1.3 L 12,-1.5 L 14,-1.7 L 16,-1.9 L 18,-2.2 L 20,-2.4 L 22,-2.8 L 23.9,-3.1 L 25.9,-3.5 L 27.9,-3.9 L 29.9,-4.4 L 31.9,-4.9 L 33.9,-5.5 L 35.9,-6.1 L 37.9,-6.7 L 39.9,-7.5 L 41.9,-8.2 L 43.9,-9.1 L 45.9,-9.9 L 47.9,-10.9 L 49.9,-11.9 L 51.8,-13 L 53.8,-14.1 L 55.8,-15.3 L 57.8,-16.5 L 59.8,-17.9 L 61.8,-19.2 L 63.8,-20.6 L 65.8,-22.1 L 67.8,-23.6 L 69.8,-25.2 L 71.8,-26.8 L 73.8,-28.4 L 75.8,-30.1 L 77.8,-31.7 L 79.7,-33.4 L 81.7,-35.1 L 83.7,-36.8 L 85.7,-38.4 L 87.7,-40.1 L 89.7,-41.7 L 91.7,-43.3 L 93.7,-44.8 L 95.7,-46.2 L 97.7,-47.6 L 99.7,-48.9 L 101.7,-50.1 L 103.7,-51.2 L 105.7,-52.3 L 107.6,-53.2 L 109.6,-54 L 111.6,-54.6 L 113.6,-55.2 L 115.6,-55.6 L 117.6,-55.8 L 119.6,-56 L 121.6,-56 L 123.6,-55.8 L 125.6,-55.6 L 127.6,-55.2 L 129.6,-54.6 L 131.6,-54 L 133.6,-53.2 L 135.5,-52.3 L 137.5,-51.2 L 139.5,-50.1 L 141.5,-48.9 L 143.5,-47.6 L 145.5,-46.2 L 147.5,-44.8 L 149.5,-43.3 L 151.5,-41.7 L 153.5,-40.1 L 155.5,-38.4 L 157.5,-36.8 L 159.5,-35.1 L 161.5,-33.4 L 163.4,-31.7 L 165.4,-30.1 L 167.4,-28.4 L 169.4,-26.8 L 171.4,-25.2 L 173.4,-23.6 L 175.4,-22.1 L 177.4,-20.6 L 179.4,-19.2 L 181.4,-17.9 L 183.4,-16.5 L 185.4,-15.3 L 187.4,-14.1 L 189.4,-13 L 191.3,-11.9 L 193.3,-10.9 L 195.3,-9.9 L 197.3,-9.1 L 199.3,-8.2 L 201.3,-7.5 L 203.3,-6.7 L 205.3,-6.1 L 207.3,-5.5 L 209.3,-4.9 L 211.3,-4.4 L 213.3,-3.9 L 215.3,-3.5 L 217.3,-3.1 L 219.2,-2.8 L 221.2,-2.4 L 223.2,-2.2 L 225.2,-1.9 L 227.2,-1.7 L 229.2,-1.5 L 231.2,-1.3 L 233.2,-1.1 L 235.2,-1 L 237.2,-0.8" fill="none" stroke="#c2410c" stroke-width="2" stroke-linejoin="round"/>
+<text x="66" y="-88" font-size="14.6" text-anchor="end" fill="#1f5fae">Maskin A</text>
+<text x="164.8" y="-48" font-size="14.6" text-anchor="start" fill="#c2410c">Maskin B</text>
+<line x1="0" y1="0" x2="242" y2="0" stroke="#2b3a4a" stroke-width="1.6"/>
+<polygon points="250,0 241,-4.5 241,4.5" fill="#2b3a4a"/>
+<line x1="20.1" y1="-4" x2="20.1" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="20.1" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">240</text>
+<line x1="53.6" y1="-4" x2="53.6" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="53.6" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">245</text>
+<line x1="87.1" y1="-4" x2="87.1" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="87.1" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">250</text>
+<line x1="120.6" y1="-4" x2="120.6" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="120.6" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">255</text>
+<line x1="154.1" y1="-4" x2="154.1" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="154.1" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">260</text>
+<line x1="187.6" y1="-4" x2="187.6" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="187.6" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">265</text>
+<line x1="221.1" y1="-4" x2="221.1" y2="4" stroke="#2b3a4a" stroke-width="1.6"/>
+<text x="221.1" y="20" font-size="14.6" text-anchor="middle" fill="#1d2733">270</text>
+<text x="250" y="-9" font-size="14.6" text-anchor="end" fill="#1d2733">vikt</text>
+<text x="250" y="20" font-size="14.6" text-anchor="end" fill="#1d2733">g</text>
+</svg>
+:::
 
 ::: handskrift
 typ: ma2a-tvakurvor
 :::
 
 ::: textlosning
-a) Medelvärdet ligger rakt under kurvans topp.
+**a)** Medelvärdet ligger rakt under kurvans topp.
 
-**Svar:** Maskin A 250 g och maskin B 255 g.
+**Svar:** 250 g för maskin A och 255 g för maskin B
 
-b) Kurvan för maskin B är lägre och bredare. Vikterna är alltså mer
-utspridda.
+**b)** Kurvan för maskin B är lägre och bredare. Vikterna är alltså mer utspridda.
 
-**Svar:** Maskin B, eftersom dess kurva är bredare.
+**Svar:** Maskin B, eftersom kurvan är bredare.
 
-c) Två standardavvikelser över medelvärdet är
+**c)** Vi går en standardavvikelse, 3 g, i taget från medelvärdet:
 
 $$
-250 + 2 \cdot 3 = 256
+250 + 3 = 253
 $$
 
-Bortom $\mu + 2\sigma$ ligger 2,3 %.
+$$
+253 + 3 = 256
+$$
+
+Gränsen 256 g ligger två standardavvikelser över medelvärdet. Över $\mu + 2\sigma$ ligger 2,3 %.
 
 **Svar:** 2,3 %
 :::
 :::
 
+## Andra gränser
+
+Ligger gränsen inte ett helt antal standardavvikelser från medelvärdet räcker inte procentsatserna. Då behövs
+ett digitalt verktyg, till exempel GeoGebra eller Fysiklabbets
+<a class="artikel-lank" href="sannolikhetskalkylator.html">sannolikhetskalkylator</a>.
+
+::: tips "Normalfördelning i GeoGebra"
+1. Öppna menyn och välj *Perspektiv* och sedan *Sannolikhet*.
+2. Skriv medelvärdet vid $\mu$ och standardavvikelsen vid $\sigma$. Decimaltal skrivs med punkt.
+3. Klicka på den knapp som passar frågan, se tabellen.
+4. Skriv gränsen, så visas andelen. Vet du i stället andelen skriver du den efter likhetstecknet, så visas gränsen.
+:::
+
+| Intervall | Frågan |
+|---|---|
+| Öppet åt vänster | Hur stor andel är mindre än …? |
+| Intervall | Hur stor andel ligger mellan … och …? |
+| Intervallkomplement | Hur stor andel är mindre än … eller större än …? |
+| Öppet åt höger | Hur stor andel är större än …? |
+
+I GeoGebra står till exempel $P(X \leq 1\,005) = 0{,}1217$. Det betyder att 12,17 % av värdena är 1 005 eller
+mindre. $P$ står för sannolikhet och $X$ för värdet.
+
+::: exempel "Exempel 3 — Mjölkpaket (Mellan)"
+hjälpmedel: geogebra
+**Ett mejeri fyller mjölkpaket. Volymen är normalfördelad med medelvärdet 1 012 ml och standardavvikelsen 6 ml.<br>a) Hur stor andel av paketen innehåller mindre än 1 005 ml? Avrunda till hela procent.<br>b) 5 % av paketen innehåller mindre än en viss volym. Bestäm volymen. Avrunda till hela milliliter.**
+
+::: handskrift
+typ: ma2a-normalggb
+:::
+
+::: textlosning
+**a)** En standardavvikelse under medelvärdet är $1\,012 - 6 = 1\,006$ ml. Gränsen 1 005 ml ligger inte på en hel standardavvikelse, så vi använder GeoGebra.
+
+Vi skriver $\mu = 1\,012$ och $\sigma = 6$, väljer öppet åt vänster och skriver gränsen 1 005:
+
+$$
+P(X \leq 1\,005) \approx 0{,}1217
+$$
+
+Lämplig redovisning (GG är kort för GeoGebra):<br>*$\mu = 1\,012$ och $\sigma = 6$ i GG med intervallet $x \leq 1\,005$ ger 12 %.*
+
+Rimligt: under 1 006 ml ligger 15,9 %, och 1 005 ml är lite mindre.
+
+**Svar:** 12 %
+
+**b)** Nu är andelen känd, 5 %, och vi söker gränsen. Vi väljer öppet åt vänster och skriver andelen 0,05 efter likhetstecknet:
+
+$$
+P(X \leq 1\,002{,}13\ldots) = 0{,}05
+$$
+
+Lämplig redovisning:<br>*$\mu = 1\,012$ och $\sigma = 6$ i GG med andelen 0,05 under gränsen ger gränsen 1 002 ml.*
+
+**Svar:** 1 002 ml
+:::
+:::
+
+::: exempel "Exempel 4 — Räkna baklänges (Avancerad)"
+hjälpmedel: utan
+**En maskin fyller påsar med spik. Vikten är normalfördelad med standardavvikelsen 4 g. 2,3 % av påsarna väger mindre än 500 g. Bestäm medelvärdet.**
+
+::: handskrift
+typ: ma2a-normalbak
+:::
+
+::: textlosning
+Under $\mu - 2\sigma$ ligger 2,3 % av värdena. Gränsen 500 g ligger alltså två standardavvikelser under medelvärdet.
+
+Vi går två steg på 4 g uppåt från 500 g:
+
+$$
+500 + 2 \cdot 4 = 508
+$$
+
+Kontroll: $508 - 4 - 4 = 500$.
+
+**Svar:** 508 g
+:::
+:::
+
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Normalfördelning"
-- Klockformad och symmetrisk kring $\mu$.
-- Bestäms av $\mu$ och $\sigma$.
-- Toppen ligger vid medelvärdet.
+- De flesta värdena ligger nära medelvärdet $\mu$. Kurvan är symmetrisk.
+- Arean under kurvan är 100 %.
+- Liten $\sigma$: hög och smal kurva. Stor $\sigma$: låg och bred.
 :::
 
 ::: sampunkt "Procentsatserna"
-- $\mu$ till $\mu \pm \sigma$: 34,1 % på var sida.
-- Nästa steg: 13,6 % på var sida.
-- Bortom $\mu \pm 2\sigma$: 2,3 % på var sida.
+- $\mu$ till $\mu \pm \sigma$: 34,1 % åt vardera hållet.
+- $\mu \pm \sigma$ till $\mu \pm 2\sigma$: 13,6 % åt vardera hållet.
+- Bortom $\mu \pm 2\sigma$: 2,3 % åt vardera hållet.
 :::
 
-::: sampunkt "Arbetsgång"
-- Skriv $\mu$ under toppen.
-- Gå ett $\sigma$ i taget åt båda håll.
-- Lägg ihop andelarna i området.
+::: sampunkt "Så här gör du"
+- Rita kurvan och skriv $\mu$ under toppen.
+- Gå ett steg på $\sigma$ i taget åt båda hållen.
+- Markera området och addera andelarna.
 :::
 
-::: sampunkt "Ojämna gränser"
-- Sannolikhetskalkylatorn: fyll i $\mu$ och $\sigma$.
-- Välj intervall och skriv in gränserna.
-- Söks en gräns: skriv in andelen.
+::: sampunkt "Andra gränser"
+- GeoGebra: *Perspektiv* och *Sannolikhet*.
+- Skriv $\mu$ och $\sigma$, välj intervall och skriv gränsen.
+- Söks gränsen: skriv in andelen.
 :::
 :::

@@ -10,7 +10,7 @@
 //   node .claude/verify-nbsp-enhet.js fil …      bara de filerna
 //
 // Teorins md-filer granskas inte här: data/teori/build.js sätter det hårda
-// mellanslaget själv när bundeln byggs (samma regel, UNIT_RE nedan).
+// mellanslaget själv när bundeln byggs (samma regel, UNIT_RE i nbsp-enhet.js).
 //
 // Granskas: data/**/*.js (utom genererade filer och engelskan/norskan) och
 // HTML-sidorna i roten. Hoppar över inline-matte ($…$), SVG-/HTML-attribut
@@ -29,6 +29,11 @@ function arTextrad(rad) {
 }
 
 const UNDANTAG_FILER = [
+  // Övningarna och exit tickets går genom restoreMath() på varje sida som visar
+  // dem, och där sätter radbrytning.js det hårda mellanslaget. Källan lagas inte:
+  // övningarnas figurkod är full av koordinater ("10 h 20"), och de engelska
+  // posternas fingeravtryck skulle ändras. data/delar/ byggs ur samma källor.
+  /^data\/ovningar\.js$/, /^data\/exittickets\.js$/, /^data\/delar\//,
   /^data\/teori\//,                 // byggs av build.js
   /^data\/en\//, /^i18n\//, /^data\/begrepp-sok\.js$/, /^data\/sok\.js$/,
   /\.min\.js$/, /^data\/tts\//, /^data\/np\/.*-figurer\.js$/,

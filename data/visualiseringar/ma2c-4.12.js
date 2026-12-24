@@ -1,5 +1,4 @@
-/* ma2c-4.12.js — visualisering: "Kordasatsen — rektangeln som vägrar ändra
- * area" (kordasatsen).
+/* ma2c-4.12.js — visualiseringen "Kordasatsen".
  *
  * Kärninsikt: två kordor som skär varandra i en punkt E inuti cirkeln delas
  * upp i segment a, b (korda 1) och c, d (korda 2) — och oavsett hur man
@@ -114,9 +113,9 @@
     };
 
     // ── Scen-geometri (cirkeln) ─────────────────────────────────────────
-    var W = 560, H = 400;
-    var O = { x: 200, y: 205 }, R = 145;
-    var LABEL_R = R + 22;
+    var W = 400, H = 390;
+    var O = { x: 200, y: 195 }, R = 155;
+    var LABEL_R = R + 14;
     var UNIT_PX = 30;                 // px per längdenhet i segmentvärdena
     // MAX_E_DIST begränsar hur nära randen E får dras. Värsta tänkbara
     // segment (när en kordas riktning råkar peka mot närmaste randpunkt)
@@ -130,9 +129,9 @@
     var HIT_R = 17, DOT_R = 4.6;
 
     // ── Rektangelscenen (steg 2) ────────────────────────────────────────
-    var W2 = 560, H2 = 250;
-    var RECT_SCALE = 20;              // px per längdenhet i rektanglarna
-    var RECT_Y0 = 208, RECT_CX1 = 150, RECT_CX2 = 410;
+    var W2 = 400, H2 = 275;
+    var RECT_SCALE = 19;              // px per längdenhet i rektanglarna
+    var RECT_Y0 = 240, RECT_CX1 = 103, RECT_CX2 = 297;
 
     var DEFAULT_STATE = { ex: O.x - 15, ey: O.y + 20, th1: 260, th2: 165 };
 
@@ -192,7 +191,7 @@
         // (text-anchor start/end via radialAnchor) i stället för att centreras
         // på offset-punkten — annars kan långa etiketter ("b = 4,23") svepa
         // tillbaka över den egna kordan när ankaret är "middle".
-        function pickPerpOffset(mid, thetaDeg, offsetPx, E, otherThetaDeg) {
+        function pickPerpOffset(mid, thetaDeg, offsetPx, E, otherThetaDeg, bortFran) {
             var a1 = normDeg(thetaDeg + 90), a2 = normDeg(thetaDeg - 90);
             var r1 = a1 * Math.PI / 180, r2 = a2 * Math.PI / 180;
             var c1 = { x: mid.x + offsetPx * Math.cos(r1), y: mid.y + offsetPx * Math.sin(r1), angle: a1 };
@@ -200,6 +199,12 @@
             var ux = Math.cos(otherThetaDeg * Math.PI / 180), uy = Math.sin(otherThetaDeg * Math.PI / 180);
             function distLine(P) { return Math.abs((P.x - E.x) * uy - (P.y - E.y) * ux); }
             var chosen = distLine(c1) >= distLine(c2) ? c1 : c2;
+            // Med trianglarna framme läggs bokstaven på den sida som vänder
+            // bort från triangeln, så att den aldrig krockar med hjälpsträckan.
+            if (bortFran) {
+                chosen = Math.hypot(c1.x - bortFran.x, c1.y - bortFran.y) >=
+                    Math.hypot(c2.x - bortFran.x, c2.y - bortFran.y) ? c1 : c2;
+            }
             // Punkter nära cirkelns rand (t.ex. segment a/c/d nära en
             // ändpunkt) kan få sin vinkelräta offset tryckt UT genom randen,
             // så texten hamnar ovanpå cirkellinjen. Dra tillbaka radiellt mot
@@ -221,7 +226,7 @@
         // hörn och två segment från olika kordor blir korta samtidigt.
         // Att söka fritt runt hela E och utvärdera det faktiska avståndet
         // till varje etikett är robust oavsett var de landar.
-        function placeELabel(E, segLabelPts) {
+        function placeELabel(E, segLabelPts, riktningar) {
             var best = null, bestScore = -1;
             [16, 24, 32].forEach(function (radius) {
                 for (var ang = 0; ang < 360; ang += 15) {
@@ -229,6 +234,11 @@
                     var score = Infinity;
                     segLabelPts.forEach(function (p) {
                         score = Math.min(score, Math.hypot(p.x - cand.x, p.y - cand.y));
+                    });
+                    // avståndet till kordorna: E får aldrig stå på en linje
+                    riktningar.forEach(function (th) {
+                        score = Math.min(score, 1.8 * radius *
+                            Math.abs(Math.sin((ang - th) * Math.PI / 180)));
                     });
                     if (score > bestScore) { bestScore = score; best = { x: cand.x, y: cand.y, angle: ang }; }
                 }
@@ -238,7 +248,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -259,12 +269,12 @@
 
         var svg = svgEl('svg', {
             viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
+            width: 500, height: Math.round(500 * H / W),
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv figur: en cirkel med två kordor som skär varandra ' +
                 'i punkten E. Dra i ändpunkterna A, B, C, D eller i E för att ändra ' +
-                'segmentens längder a, b, c och d.'
+                'delsträckornas längder a, b, c och d.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -304,7 +314,7 @@
 
         var svg2 = svgEl('svg', {
             viewBox: '0 0 ' + W2 + ' ' + H2,
-            width: W2, height: H2,
+            width: 500, height: Math.round(500 * H2 / W2),
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Två rektanglar: a gånger b i grönt och c gånger d i blått. ' +
@@ -329,16 +339,15 @@
         ];
         var INSTR = {
             1: 'Två kordor skär varandra i punkten <em>E</em> inuti cirkeln. Dra i ' +
-               'ändpunkterna <em>A</em>, <em>B</em>, <em>C</em>, <em>D</em> — eller i ' +
-               '<em>E</em> själv. Segmentens längder <em>a</em>, <em>b</em>, <em>c</em> ' +
-               'och <em>d</em> ändras vilt när du drar. Men något står stilla. Gissa ' +
-               'innan du drar: vad?',
-            2: 'Samma fyra segment ritade som sidor i två rektanglar: <em>a</em> × ' +
-               '<em>b</em> i grönt och <em>c</em> × <em>d</em> i blått. Dra i cirkeln ' +
-               'och se rektanglarna morfa — formen ändras, men arean gör det aldrig.',
+               'ändpunkterna <em>A</em>, <em>B</em>, <em>C</em> och <em>D</em> eller i ' +
+               '<em>E</em>. Delsträckorna <em>a</em>, <em>b</em>, <em>c</em> och <em>d</em> ' +
+               'ändras. Vad är alltid lika?',
+            2: 'De fyra delsträckorna är sidor i två rektanglar. Den gröna har sidorna ' +
+               '<em>a</em> och <em>b</em>, den blå <em>c</em> och <em>d</em>. Dra i ' +
+               'punkterna. Rektanglarna ändrar form, men de har alltid lika stor area.',
             3: 'Kordasatsen: produkten av den ena kordans delsträckor är alltid lika ' +
                'med produkten av den andra kordans delsträckor. Kryssa i rutan för att ' +
-               'se varför — bevisidén bygger på två likformiga trianglar.'
+               'se de två likformiga trianglarna i beviset.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -386,11 +395,12 @@
         function randomizeState() {
             for (var attempt = 0; attempt < 60; attempt++) {
                 var ang = Math.random() * 360;
-                var dist = Math.random() * MAX_E_DIST * 0.85;
+                var dist = Math.random() * MAX_E_DIST * 0.6;
                 var ex = O.x + dist * Math.cos(ang * Math.PI / 180);
                 var ey = O.y + dist * Math.sin(ang * Math.PI / 180);
                 var th1 = Math.random() * 360;
-                var th2 = normDeg(th1 + 35 + Math.random() * 290);
+                // kordorna korsar varandra i minst 60°, så att etiketterna får plats
+                var th2 = normDeg(th1 + 60 + Math.random() * 60 + (Math.random() < 0.5 ? 180 : 0));
                 if (isValidState(ex, ey, th1, th2)) {
                     state.ex = ex; state.ey = ey; state.th1 = th1; state.th2 = th2;
                     state.revealed = true;
@@ -545,10 +555,10 @@
             var midEC = alongFromE(g.C);
             var midDE = alongFromE(g.D);
             var midEB = alongFromE(g.B);
-            var lblA = pickPerpOffset(midAE, g.th1, 20, g.E, g.th2);
-            var lblB = pickPerpOffset(midEC, g.th1, 20, g.E, g.th2);
-            var lblC = pickPerpOffset(midDE, g.th2, 20, g.E, g.th1);
-            var lblD = pickPerpOffset(midEB, g.th2, 20, g.E, g.th1);
+            var lblA = pickPerpOffset(midAE, g.th1, showTri ? 11 : 20, g.E, g.th2, showTri ? g.D : null);
+            var lblB = pickPerpOffset(midEC, g.th1, showTri ? 11 : 20, g.E, g.th2, showTri ? g.B : null);
+            var lblC = pickPerpOffset(midDE, g.th2, showTri ? 11 : 20, g.E, g.th1, showTri ? g.A : null);
+            var lblD = pickPerpOffset(midEB, g.th2, showTri ? 11 : 20, g.E, g.th1, showTri ? g.C : null);
             // Ömsesidig frånstötning: lblA/B tillhör korda 1, lblC/D korda 2 —
             // var och en har redan sin egen vinkelräta offset bort från DEN
             // ANDRA kordans LINJE, men två etiketter från olika kordor kan
@@ -571,21 +581,34 @@
                         }
                     }
                 }
-            })([lblA, lblB, lblC, lblD], 46, 4);
+            })([lblA, lblB, lblC, lblD], showTri ? 20 : 46, 4);
             var ancA = radialAnchor(lblA.angle), ancB = radialAnchor(lblB.angle);
             var ancC = radialAnchor(lblC.angle), ancD = radialAnchor(lblD.angle);
+            // Mätvärdena får inte sticka ut över cirkeln: flytta dem inåt.
+            if (!showTri) {
+                [[lblA, ancA], [lblB, ancB], [lblC, ancC], [lblD, ancD]].forEach(function (par) {
+                    var l = par[0], an = par[1], bredd = 56;
+                    var x0 = an.anchor === 'start' ? 0 : (an.anchor === 'end' ? -bredd : -bredd / 2);
+                    for (var k = 0; k < 16; k++) {
+                        var hoger = Math.hypot(l.x + x0 + bredd - O.x, l.y - O.y) > R - 6;
+                        var vanster = Math.hypot(l.x + x0 - O.x, l.y - O.y) > R - 6;
+                        if (hoger === vanster) break;
+                        l.x += hoger ? -1 : 1;
+                    }
+                });
+            }
             svg.appendChild(svgVarText(
-                { x: lblA.x.toFixed(1), y: (lblA.y + ancA.dy).toFixed(1), 'font-size': 13.5, 'text-anchor': ancA.anchor, fill: COL.chord1 },
-                ['*a', ' = ' + fmt(g.a, 2)]));
+                { x: lblA.x.toFixed(1), y: (lblA.y + ancA.dy).toFixed(1), 'font-size': 16, 'text-anchor': ancA.anchor, fill: COL.chord1 },
+                showTri ? ['*a'] : ['*a', ' = ' + fmt(g.a, 1)]));
             svg.appendChild(svgVarText(
-                { x: lblB.x.toFixed(1), y: (lblB.y + ancB.dy).toFixed(1), 'font-size': 13.5, 'text-anchor': ancB.anchor, fill: COL.chord1 },
-                ['*b', ' = ' + fmt(g.b, 2)]));
+                { x: lblB.x.toFixed(1), y: (lblB.y + ancB.dy).toFixed(1), 'font-size': 16, 'text-anchor': ancB.anchor, fill: COL.chord1 },
+                showTri ? ['*b'] : ['*b', ' = ' + fmt(g.b, 1)]));
             svg.appendChild(svgVarText(
-                { x: lblC.x.toFixed(1), y: (lblC.y + ancC.dy).toFixed(1), 'font-size': 13.5, 'text-anchor': ancC.anchor, fill: COL.chord2 },
-                ['*c', ' = ' + fmt(g.c, 2)]));
+                { x: lblC.x.toFixed(1), y: (lblC.y + ancC.dy).toFixed(1), 'font-size': 16, 'text-anchor': ancC.anchor, fill: COL.chord2 },
+                showTri ? ['*c'] : ['*c', ' = ' + fmt(g.c, 1)]));
             svg.appendChild(svgVarText(
-                { x: lblD.x.toFixed(1), y: (lblD.y + ancD.dy).toFixed(1), 'font-size': 13.5, 'text-anchor': ancD.anchor, fill: COL.chord2 },
-                ['*d', ' = ' + fmt(g.d, 2)]));
+                { x: lblD.x.toFixed(1), y: (lblD.y + ancD.dy).toFixed(1), 'font-size': 16, 'text-anchor': ancD.anchor, fill: COL.chord2 },
+                showTri ? ['*d'] : ['*d', ' = ' + fmt(g.d, 1)]));
 
             // Punktmarkörer (ink)
             [g.A, g.B, g.C, g.D].forEach(function (p) {
@@ -600,17 +623,16 @@
                     var lp = pt(O.x, O.y, LABEL_R, ang);
                     var anc = radialAnchor(ang);
                     svg.appendChild(svgVarText(
-                        { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1), 'font-size': 15, 'text-anchor': anc.anchor, fill: COL.ink },
+                        { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1), 'font-size': 17, 'text-anchor': anc.anchor, fill: COL.ink },
                         [name]));
                 });
             // E-etiketten — provar flera vinklar/radier inom den öppnaste
             // sektorn mellan kordorna och väljer den som ligger längst bort
             // från alla fyra segmentetiketter (se placeELabel()).
             var segLabelPts = [lblA, lblB, lblC, lblD];
-            var eLp = placeELabel(g.E, segLabelPts);
-            var eAnc = radialAnchor(eLp.angle);
+            var eLp = placeELabel(g.E, segLabelPts, [g.th1, g.th2]);
             svg.appendChild(svgVarText(
-                { x: eLp.x.toFixed(1), y: (eLp.y + eAnc.dy).toFixed(1), 'font-size': 14.5, 'text-anchor': eAnc.anchor, fill: COL.ink, 'font-weight': '600' },
+                { x: eLp.x.toFixed(1), y: (eLp.y + 6).toFixed(1), 'font-size': 16, 'text-anchor': 'middle', fill: COL.ink, 'font-weight': '600' },
                 ['E']));
 
             // Dragbara träffytor, sist (överst i z-ordningen)
@@ -641,18 +663,18 @@
                 }));
                 // Bildtext ovanför: "a ⋅ b"
                 svg2.appendChild(svgVarText(
-                    { x: cx, y: (y - 10).toFixed(1), 'font-size': 14, 'text-anchor': 'middle', fill: color },
+                    { x: cx, y: (y - 10).toFixed(1), 'font-size': 17, 'text-anchor': 'middle', fill: color },
                     ['*' + letters[0], ' ⋅ ', '*' + letters[1]]));
                 // Areavärde: inuti om det ryms, annars under baslinjen.
-                var areaTxt = '= ' + fmt(areaVal, 2);
+                var areaTxt = '≈ ' + fmt(areaVal, 1);
                 if (wPx >= 46 && hPx >= 22) {
                     svg2.appendChild(svgEl('text', {
-                        x: cx, y: (y + hPx / 2 + 5).toFixed(1), 'font-size': 14.5,
+                        x: cx, y: (y + hPx / 2 + 5).toFixed(1), 'font-size': 16,
                         'text-anchor': 'middle', fill: color, 'font-weight': '600'
                     })).textContent = areaTxt;
                 } else {
                     svg2.appendChild(svgEl('text', {
-                        x: cx, y: (RECT_Y0 + 20).toFixed(1), 'font-size': 14.5,
+                        x: cx, y: (RECT_Y0 + 20).toFixed(1), 'font-size': 16,
                         'text-anchor': 'middle', fill: color, 'font-weight': '600'
                     })).textContent = areaTxt;
                 }
@@ -664,9 +686,9 @@
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas(g) {
             var aT = fmtTex(g.a, 2), bT = fmtTex(g.b, 2), cT = fmtTex(g.c, 2), dT = fmtTex(g.d, 2);
-            var abT = fmtTex(g.a * g.b, 2), cdT = fmtTex(g.c * g.d, 2);
-            katexInto(formelA, 'a \\cdot b = ' + aT + ' \\cdot ' + bT + ' = ' + abT);
-            katexInto(formelB, 'c \\cdot d = ' + cT + ' \\cdot ' + dT + ' = ' + cdT);
+            var abT = fmtTex(g.a * g.b, 1), cdT = fmtTex(g.c * g.d, 1);
+            katexInto(formelA, 'a \\cdot b = ' + aT + ' \\cdot ' + bT + ' \\approx ' + abT);
+            katexInto(formelB, 'c \\cdot d = ' + cT + ' \\cdot ' + dT + ' \\approx ' + cdT);
             if (state.step === 3) {
                 katexInto(formelSats,
                     '\\textcolor{' + COL.chord1 + '}{a \\cdot b} = \\textcolor{' + COL.chord2 + '}{c \\cdot d}', true);
@@ -678,22 +700,19 @@
             var html = '';
             if (state.step === 1) {
                 if (state.revealed) {
-                    html = 'Produkterna är alltid lika! Oavsett hur du drar <em>E</em>, ' +
-                        '<em>A</em>, <em>B</em>, <em>C</em> eller <em>D</em> gäller ' +
+                    html = 'Produkterna är alltid lika. Var du än placerar punkterna är ' +
                         '<em>a</em> · <em>b</em> = <em>c</em> · <em>d</em>.';
                 }
             } else if (state.step === 2) {
-                html = 'Rektangeln byter form för varje ny dragning — men arean ' +
-                    '(' + fmt(g.a * g.b, 2) + ') förblir exakt densamma.';
+                html = 'Dra i <em>A</em>, <em>B</em>, <em>C</em> eller <em>D</em>: arean är ungefär ' +
+                    fmt(g.a * g.b, 1) + ' hela tiden. Dra i <em>E</em>: arean ändras, ' +
+                    'men den ändras lika mycket för de två rektanglarna.';
             } else if (state.step === 3) {
                 html = state.showTriangles
-                    ? 'Trianglarna <em>ADE</em> och <em>BCE</em> är likformiga — de har ' +
-                      'samma vinklar (randvinklar på samma båge, samt vertikalvinkeln vid ' +
-                      '<em>E</em>). Likformigheten ger <em>a</em>/<em>d</em> = ' +
-                      '<em>c</em>/<em>b</em>, det vill säga <em>a</em> · <em>b</em> = ' +
-                      '<em>c</em> · <em>d</em>.'
-                    : 'Kryssa i rutan nedan för att se bevisidén — två likformiga ' +
-                      'trianglar döljer sig i figuren.';
+                    ? 'Trianglarna <em>ADE</em> och <em>BCE</em> är likformiga. Vinklarna vid ' +
+                      '<em>D</em> och <em>C</em> är randvinklar på samma båge, och ' +
+                      'vinklarna vid <em>E</em> är vertikalvinklar.'
+                    : '';
             }
             note.innerHTML = html;
         }

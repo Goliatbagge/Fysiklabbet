@@ -1,4 +1,4 @@
-/* ma1c-5.1.js — visualisering: "Opinionsmätaren — urval och felmarginal"
+/* ma1c-5.1.js — visualisering: "Opinionsmätaren: urval och felmarginal"
  * (hör till ma1c-5.1, Statistiska undersökningar, urval och felkällor, samt
  * ma1c-5.2, Felmarginal och signifikans).
  *
@@ -203,11 +203,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Opinionsmätaren — urval och felmarginal';
+        title.textContent = 'Opinionsmätaren: urval och felmarginal';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -310,21 +310,21 @@
             { n: 4, label: '4 · Snedvridet urval' }
         ];
         var INSTR = {
-            1: 'En opinionsmätning frågar inte hela populationen — den frågar ett ' +
+            1: 'En opinionsmätning frågar inte hela populationen utan ett ' +
                '<em>urval</em>. Klicka på en knapp för att göra en stickprovsundersökning. ' +
                'Det sanna värdet i populationen är dolt. Gissa innan du klickar: ' +
                'stödjer fler eller färre än hälften Parti A?',
             2: 'Kör 100 mätningar automatiskt, dels med <em>n</em> = 100, dels med ' +
                '<em>n</em> = 400, och jämför hur mycket skattningarna sprider sig. ' +
-               'Formeln visar felmarginalen — spannet skattningen troligen ligger inom. ' +
+               'Formeln visar felmarginalen, alltså hur långt skattningen troligen kan ligga från det sanna värdet. ' +
                'Avslöja sedan det sanna värdet: hamnar det innanför banden?',
             3: 'Parti A och Parti B ligger nära varandra i en opinionsmätning. Dra i ' +
-               '<em>n</em>-glidaren tills den nya mätningen (Parti B) hamnar UTANFÖR förra ' +
-               'mätningens konfidensintervall (Parti A) — då är skillnaden statistiskt ' +
+               '<em>n</em>-glidaren tills den nya mätningen (Parti B) hamnar utanför förra ' +
+               'mätningens konfidensintervall (Parti A). Då är skillnaden statistiskt ' +
                'säkerställd med 95 % säkerhet.',
-            4: 'Fråga bara personer i det streckade hörnet av populationen — precis som ' +
+            4: 'Fråga bara personer i det streckade hörnet av populationen, precis som ' +
                'att bara fråga folk utanför en kyrka om gudstro. Jämför med ett ' +
-               'slumpmässigt urval av samma storlek, och se att ett större urval INTE ' +
+               'slumpmässigt urval av samma storlek, och se att ett större urval inte ' +
                'hjälper mot ett snedvridet urval.'
         };
         var stepBtns = [];
@@ -351,7 +351,7 @@
             return span;
         }
         var legEstimate = legendItem(COL.first, 'skattning (andel för Parti A)');
-        var legBand = legendItem(COL.first, 'mätvärden (100 st)');
+        var legBand = legendItem(COL.first, 'mätvärden (100 st)');
         var legMargin = legendItem(COL.band, 'teoretisk felmarginal');
         var legPartiA = legendItem(COL.first, 'Parti A: mätvärde ± felmarginal');
         var legPartiB = legendItem(COL.second, 'Parti B: ny mätning');
@@ -373,7 +373,7 @@
         }
         var btnAsk50 = makeActionBtn('Fråga 50', function () { doAsk(50); });
         var btnAsk200 = makeActionBtn('Fråga 200', function () { doAsk(200); });
-        var btnAsk1000 = makeActionBtn('Fråga 1000', function () { doAsk(1000); });
+        var btnAsk1000 = makeActionBtn('Fråga 1 000', function () { doAsk(1000); });
         var btnRepeat = makeActionBtn('Upprepa', function () { doAsk(state.lastAsk ? state.lastAsk.n : 200); });
 
         var btnBatch100 = makeActionBtn('Kör 100 mätningar (n = 100)', function () { doBatch(100, 'batch100'); });
@@ -382,7 +382,7 @@
         var btnResample = makeActionBtn('Ny mätning', function () { resample3(); update(); });
 
         var btnCorner200 = makeActionBtn('Fråga i hörnet (n = 200)', function () { doAskCorner(200); });
-        var btnCorner1000 = makeActionBtn('Fråga i hörnet (n = 1000)', function () { doAskCorner(1000); });
+        var btnCorner1000 = makeActionBtn('Fråga i hörnet (n = 1 000)', function () { doAskCorner(1000); });
         var btnRandom4 = makeActionBtn('Fråga slumpmässigt (n = 200)', function () { doAskRandom4(200); });
 
         var btnReveal = makeActionBtn('Avslöja sant värde', function () { state.revealTrue = true; update(); });
@@ -527,6 +527,9 @@
         // ── Tallinje-hjälpare (delad av alla fyra steg) ─────────────────────
         function drawPercentAxis(svg, y, lo, hi, labelText) {
             var step = niceTickStep(hi - lo);
+            var k = (window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 10.5) : 1);
+            svg.setAttribute('viewBox', '0 0 560 ' + (k > 1.2 ? y + 50 : MH));   // större text: namnet under skalan
+            if (k > 1.2) svg.setAttribute('height', y + 50); else svg.setAttribute('height', MH);
             var PL = 28, PR = 528, PW = PR - PL;
             function X(v) { return PL + (v - lo) / (hi - lo) * PW; }
             svg.appendChild(svgEl('line', { x1: PL - 4, y1: y, x2: PR + 6, y2: y, stroke: COL.axis, 'stroke-width': 1.4 }));
@@ -544,7 +547,7 @@
             }
             if (labelText) {
                 svg.appendChild(svgVarText(
-                    { x: PR + 16, y: y - 8, 'font-size': 10.5, 'text-anchor': 'end', fill: COL.tick },
+                    { x: PR + 16, y: k > 1.2 ? y + 42 : y - 8, 'font-size': 10.5, 'text-anchor': 'end', fill: COL.tick },
                     [labelText]));
             }
             return { X: X, PL: PL, PR: PR };
@@ -648,6 +651,7 @@
             var ax = drawPercentAxis(svg, axisY, r.lo, r.hi, 'andel för Parti A (%)');
             var ROW_GAP = 11;
             var TRACK_CORNER_Y = 64, TRACK_RANDOM_Y = 136;
+            var k = (window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 11.5) : 1);
             // Den streckade "sant värde"-linjen ritas FÖRST (underst i
             // z-ordningen), så att spårens etiketter/prickar — ritade efter
             // — alltid hamnar OVANPÅ linjen i stället för att den skär
@@ -677,8 +681,8 @@
             // Bakgrundsplattor bakom spårtitlarna (samma papperston som
             // scenen) döljer linjen där den annars skulle löpa rakt bakom
             // texten — utan detta syns linjen ändå genom en kort lucka.
-            svg.appendChild(svgEl('rect', { x: 26, y: 11, width: 112, height: 14, fill: 'var(--lab-bg-panel, #fff)' }));
-            svg.appendChild(svgEl('rect', { x: 26, y: 81, width: 150, height: 14, fill: 'var(--lab-bg-panel, #fff)' }));
+            svg.appendChild(svgEl('rect', { x: 26, y: 18 - 7 * k, width: 26 + 86 * k, height: 14 * k, fill: 'var(--lab-bg-panel, #fff)' }));
+            svg.appendChild(svgEl('rect', { x: 26, y: 88 - 7 * k, width: 26 + 124 * k, height: 14 * k, fill: 'var(--lab-bg-panel, #fff)' }));
             svg.appendChild(svgVarText(
                 { x: 30, y: 20, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.corner },
                 ['urval i hörnet']));
@@ -692,7 +696,7 @@
                 // etikett (90, överkant ~81) — se till att detta INTE
                 // krockar med någotdera vid ändring.
                 svg.appendChild(svgVarText(
-                    { x: xt + (anc === 'end' ? -6 : anc === 'start' ? 6 : 0), y: 76, 'font-size': 11, 'text-anchor': anc, fill: COL.reveal },
+                    { x: xt + (anc === 'end' ? -6 : anc === 'start' ? 6 : 0), y: k > 1.2 ? 54 : 76, 'font-size': 11, 'text-anchor': anc, fill: COL.reveal },
                     ['sant värde: ' + pctStr(TRUE_P, 1)]));
             }
         }
@@ -717,16 +721,16 @@
         function updateNote() {
             if (state.step === 1) {
                 if (!state.lastAsk) {
-                    note.innerHTML = 'Ingen mätning gjord ännu — gissa först, klicka sedan på en knapp.';
+                    note.innerHTML = 'Ingen mätning gjord ännu. Gissa först och klicka sedan på en knapp.';
                 } else {
                     var a = state.lastAsk;
                     note.innerHTML = '<strong>' + fmtInt(a.countA) + ' av ' + fmtInt(a.n) +
                         '</strong> svarade Parti A &rarr; skattning: <strong>' + pctStr(a.phat, 1) +
-                        '</strong>. Klicka &quot;Upprepa&quot; för att fråga ett NYTT urval av samma storlek.';
+                        '</strong>. Klicka på ”Upprepa” för att fråga ett nytt urval av samma storlek.';
                 }
             } else if (state.step === 2) {
                 if (!state.batch100.length && !state.batch400.length) {
-                    note.textContent = 'Kör minst en batch med 100 mätningar för att se hur mycket skattningarna sprider sig.';
+                    note.textContent = 'Kör 100 mätningar minst en gång för att se hur mycket skattningarna sprider sig.';
                 } else {
                     var msg = '';
                     if (state.batch100.length) {
@@ -735,31 +739,31 @@
                     }
                     if (state.batch400.length) {
                         var f400 = felmarginal(meanOf(state.batch400), 400);
-                        msg += 'Vid <em>n</em> = 400 — fyra gånger så stort urval — är spridningen bara ungefär ± ' +
-                            fmt(f400, 1) + ' procentenheter: ungefär HÄLFTEN. Felmarginalen krymper som 1 genom roten ur <em>n</em>.';
+                        msg += 'Vid <em>n</em> = 400, ett fyra gånger så stort urval, är spridningen bara ungefär ± ' +
+                            fmt(f400, 1) + ' procentenheter, alltså ungefär hälften. Felmarginalen är omvänt proportionell mot roten ur <em>n</em>.';
                     }
                     if (state.revealTrue) msg += ' Det sanna värdet, ' + pctStr(TRUE_P, 1) + ', hamnar oftast innanför banden.';
                     note.innerHTML = msg;
                 }
             } else if (state.step === 3) {
                 if (!state.step3) {
-                    note.textContent = 'Dra i n-glidaren eller klicka "Ny mätning" för att göra en mätning.';
+                    note.textContent = 'Dra i n-glidaren eller klicka på ”Ny mätning” för att göra en mätning.';
                 } else {
                     var s = state.step3;
                     var lo = s.p1 - s.f1, hi = s.p1 + s.f1;
                     var inside = s.p2 >= lo && s.p2 <= hi;
                     note.innerHTML = 'Parti A mättes till <strong>' + pctStr(s.p1, 1) + '</strong> (konfidensintervall ' +
                         pctStr(lo, 1) + '–' + pctStr(hi, 1) + '). Parti B mättes till <strong>' + pctStr(s.p2, 1) +
-                        '</strong>, vilket ligger ' + (inside ? 'INNANFÖR' : 'UTANFÖR') + ' det intervallet — skillnaden är ' +
+                        '</strong>, vilket ligger ' + (inside ? 'innanför' : 'utanför') + ' det intervallet. Skillnaden är ' +
                         (inside ? '<strong>inte statistiskt säkerställd</strong>.' : '<strong>statistiskt säkerställd</strong> (95 % säkerhet).');
                 }
             } else if (state.step === 4) {
                 if (!state.lastCorner) {
-                    note.textContent = 'Klicka "Fråga i hörnet" för att bara intervjua personer i det streckade hörnet.';
+                    note.textContent = 'Klicka på ”Fråga i hörnet” för att bara intervjua personer i det streckade hörnet.';
                 } else {
                     var c = state.lastCorner;
                     var msg2 = 'Urvalet i hörnet ger <strong>' + pctStr(c.phat, 1) + '</strong>. Oavsett om du frågar ' +
-                        '200 eller 1 000 personer DÄR blir skattningen ungefär densamma — hörnet representerar inte ' +
+                        '200 eller 1 000 personer där blir skattningen ungefär densamma, för hörnet representerar inte ' +
                         'hela populationen. Det är ett <em>urvalsfel</em>, inte ett storleksproblem.';
                     if (state.revealTrue) msg2 += ' Det sanna värdet i hela populationen är ' + pctStr(TRUE_P, 1) + '.';
                     note.innerHTML = msg2;

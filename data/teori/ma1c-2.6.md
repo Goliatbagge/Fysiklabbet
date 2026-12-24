@@ -9,9 +9,13 @@ section: '2.6'
 
 # Variabler i båda led
 
-Om vi har variabler på båda sidor om likhetstecknet, så samla dem på ena
-sidan och lös sedan ekvationen som vanligt. Enklast brukar det bli genom
-att ta bort variabeltermen från den sida som har *minst* koefficient.
+När variabeln finns i båda led samlar vi först variabeltermerna i det ena
+ledet. Sedan löser vi ekvationen som vanligt.
+
+Variabeltermer tas bort på samma sätt som andra termer. Enklast brukar det bli
+att ta bort variabeltermen från det led som har **minst koefficient**. Då blir
+koefficienten som är kvar positiv. I $2x + 8 = 9x - 20$ är 2 mindre än 9, så
+där subtraherar vi $2x$ från båda led.
 
 ::: exempel "Exempel 1 — Variabler i båda led (Mellan)"
 hjälpmedel: utan
@@ -22,17 +26,17 @@ typ: variabelbada
 :::
 
 ::: textlosning
-**a)** Vi börjar med att förenkla båda led:
+**a)** Vi börjar med att förenkla vänsterledet, där $5x - 3x = 2x$:
 
 $$
 2x + 8 = 9x - 20
 $$
 
-Därefter tar vi bort variabeltermen från VL, eftersom den har minst
+Därefter tar vi bort variabeltermen från vänsterledet, eftersom den har minst
 koefficient. Vi subtraherar alltså $2x$ från båda led:
 
 $$
-2x + 8 - 2x = 9x - 20 - 2x
+2x + 8 \mathbin{\mathbf{-}} \boldsymbol{2x} = 9x - 20 \mathbin{\mathbf{-}} \boldsymbol{2x}
 $$
 
 $$
@@ -43,17 +47,17 @@ Sedan löser vi ekvationen enligt tidigare metod. Vi adderar 20 till båda
 led:
 
 $$
-8 + 20 = 7x - 20 + 20
+8 \mathbin{\mathbf{+}} \boldsymbol{20} = 7x - 20 \mathbin{\mathbf{+}} \boldsymbol{20}
 $$
 
 $$
 28 = 7x
 $$
 
-Dividerar med 7 i båda led:
+Till sist dividerar vi båda led med 7:
 
 $$
-\frac{28}{7} = \frac{7x}{7}
+\frac{28}{\mathbf{7}} = \frac{7x}{\mathbf{7}}
 $$
 
 $$
@@ -62,8 +66,8 @@ $$
 
 **Svar:** $x = 4$
 
-**b)** Vi börjar återigen med att förenkla båda led. Vi multiplicerar in
-−4 i parentesen (tänk på tecknen: $-4 \cdot (-5) = +20$):
+**b)** Vi börjar med att förenkla vänsterledet. Vi multiplicerar in $-4$ i
+parentesen (tänk på tecknen: $-4 \cdot (-5) = +20$):
 
 $$
 54 - 4(3x - 5) = 25x
@@ -77,21 +81,21 @@ $$
 74 - 12x = 25x
 $$
 
-Därefter tar vi bort variabeltermen från VL, eftersom den har minst
-koefficient (−12 är mindre än 25). Vi adderar $12x$ till båda led:
+Därefter tar vi bort variabeltermen från vänsterledet, eftersom den har minst
+koefficient ($-12$ är mindre än 25). Vi adderar $12x$ till båda led:
 
 $$
-74 - 12x + 12x = 25x + 12x
+74 - 12x \mathbin{\mathbf{+}} \boldsymbol{12x} = 25x \mathbin{\mathbf{+}} \boldsymbol{12x}
 $$
 
 $$
 74 = 37x
 $$
 
-Dividerar med 37 i båda led:
+Till sist dividerar vi båda led med 37:
 
 $$
-\frac{74}{37} = \frac{37x}{37}
+\frac{74}{\mathbf{37}} = \frac{37x}{\mathbf{37}}
 $$
 
 $$
@@ -100,7 +104,7 @@ $$
 
 **Svar:** $x = 2$
 
-**c)** Vi börjar med att utveckla och förenkla båda led:
+**c)** Vi börjar med att utveckla parenteserna i båda led:
 
 $$
 3(7x - 4) = 7(9 + 3x)
@@ -113,16 +117,16 @@ $$
 Vi subtraherar $21x$ från båda led:
 
 $$
-21x - 12 - 21x = 63 + 21x - 21x
+21x - 12 \mathbin{\mathbf{-}} \boldsymbol{21x} = 63 + 21x \mathbin{\mathbf{-}} \boldsymbol{21x}
 $$
 
 $$
 -12 = 63
 $$
 
-Detta är falskt eftersom $-12 \neq 63$. Alltså saknar ekvationen lösningar.
+Detta är falskt eftersom $-12 \neq 63$. Alltså saknar ekvationen lösning.
 
-**Svar:** Saknar lösning.
+**Svar:** Ekvationen saknar lösning.
 :::
 :::
 
@@ -138,7 +142,8 @@ avgör är om den likheten är sann eller falsk.
 Förenkla båda led och lös ekvationen som vanligt. En av tre saker händer:
 
 - **Variabeln blir kvar**, till exempel $x = 7$. Ekvationen har **exakt en
-  lösning**. Det är det vanliga fallet.
+  lösning**. Det är det vanliga fallet. Lösningen kan vara vilket tal som
+  helst, också $x = 0$.
 - **Variabeln försvinner och kvar står en falsk likhet**, till exempel
   $3 = -4$. Inget värde på $x$ kan göra påståendet sant. Ekvationen
   **saknar lösning**.
@@ -155,36 +160,51 @@ saknar ekvationen lösning. Är leden helt identiska, som i
 $4x + 3 = 4x + 3$, är båda led samma uttryck skrivet på två sätt, och då
 är alla tal lösningar.
 
-::: exempel "Exempel 2 — Ekvationer utan lösning och med oändligt många lösningar (Mellan)"
+::: exempel "Exempel 2 — Hur många lösningar har ekvationen? (Mellan)"
 hjälpmedel: utan
-**Lös<br>a)&nbsp;$8x + 3 = 5x + 3x - 4$&emsp;&emsp;b)&nbsp;$4(x - 1) + 7 = 4x + 3$**
+**Lös<br>a)&nbsp;$8x + 3 = 5x + 3$&emsp;&emsp;b)&nbsp;$4(x - 1) + 7 = 4x + 3$**
 
 ::: handskrift
 typ: losningsantal
 :::
 
 ::: textlosning
-**a)** Vi förenklar först högerledet, där $5x + 3x = 8x$:
+**a)** Variabeltermen i högerledet har minst koefficient. Vi subtraherar $5x$
+från båda led:
 
 $$
-8x + 3 = 8x - 4
-$$
-
-Nu står $8x$ i båda led. Vi subtraherar $8x$ från båda led:
-
-$$
-8x + 3 - 8x = 8x - 4 - 8x
+8x + 3 \mathbin{\mathbf{-}} \boldsymbol{5x} = 5x + 3 \mathbin{\mathbf{-}} \boldsymbol{5x}
 $$
 
 $$
-3 = -4
+3x + 3 = 3
 $$
 
-Variabeln försvann, och kvar står en likhet som är falsk: 3 är inte lika
-med $-4$. Det finns alltså inget värde på $x$ som gör att ekvationen
-stämmer.
+Vi subtraherar 3 från båda led:
 
-**Svar:** Ekvationen saknar lösning.
+$$
+3x + 3 \mathbin{\mathbf{-}} \boldsymbol{3} = 3 \mathbin{\mathbf{-}} \boldsymbol{3}
+$$
+
+$$
+3x = 0
+$$
+
+Variabeln är kvar, så ekvationen har exakt en lösning. Vi dividerar båda led
+med 3:
+
+$$
+\frac{3x}{\mathbf{3}} = \frac{0}{\mathbf{3}}
+$$
+
+$$
+x = 0
+$$
+
+Talet 0 är en lösning som alla andra. Att lösningen är 0 är inte samma sak som
+att ekvationen saknar lösning.
+
+**Svar:** $x = 0$
 
 **b)** Vi multiplicerar först in 4 i parentesen:
 
@@ -201,7 +221,7 @@ $$
 Båda led är nu exakt samma uttryck. Vi subtraherar $4x$ från båda led:
 
 $$
-4x + 3 - 4x = 4x + 3 - 4x
+4x + 3 \mathbin{\mathbf{-}} \boldsymbol{4x} = 4x + 3 \mathbin{\mathbf{-}} \boldsymbol{4x}
 $$
 
 $$
@@ -223,32 +243,51 @@ vanlig förstagradsekvation.
 
 ::: exempel "Exempel 3 — Ekvation med parentesmultiplikation (Mellan)"
 hjälpmedel: utan
-**Lös ekvationen $(1 + 4x)(3x - 2) = x(12x - 6)$.**
+**Lös ekvationen $(1 + 4x)(3x - 2)$ $= x(12x - 6)$.**
 
 ::: handskrift
 typ: parentesekv
 :::
 
 ::: textlosning
-Utvecklar parenteserna:
+Vi utvecklar parenteserna i båda led:
 
 $$
 3x - 2 + 12x^2 - 8x = 12x^2 - 6x
 $$
 
-Subtraherar $12x^2$ från båda led och förenklar:
+Vi förenklar vänsterledet, där $3x - 8x = -5x$:
+
+$$
+12x^2 - 5x - 2 = 12x^2 - 6x
+$$
+
+Termen $12x^2$ finns i båda led. Vi subtraherar den från båda led:
+
+$$
+12x^2 - 5x - 2 \mathbin{\mathbf{-}} \boldsymbol{12x^2} = 12x^2 - 6x \mathbin{\mathbf{-}} \boldsymbol{12x^2}
+$$
 
 $$
 -5x - 2 = -6x
 $$
 
-Adderar $6x$ till båda led och förenklar:
+Nu är det en förstagradsekvation. Vi adderar $6x$ till båda led, eftersom $-6$
+är mindre än $-5$:
+
+$$
+-5x - 2 \mathbin{\mathbf{+}} \boldsymbol{6x} = -6x \mathbin{\mathbf{+}} \boldsymbol{6x}
+$$
 
 $$
 x - 2 = 0
 $$
 
-Adderar 2 till båda led och förenklar:
+Till sist adderar vi 2 till båda led:
+
+$$
+x - 2 \mathbin{\mathbf{+}} \boldsymbol{2} = 0 \mathbin{\mathbf{+}} \boldsymbol{2}
+$$
 
 $$
 x = 2
@@ -261,15 +300,15 @@ $$
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Variabler i båda led"
-- **Samla variablerna på ena sidan** och konstanterna på den andra.
-- Ta bort variabeltermen från den sida där koefficienten är **minst**. Då
-  slipper du negativa tal.
+- **Samla variabeltermerna i det ena ledet** och konstanterna i det andra.
+- Ta bort variabeltermen från det led där koefficienten är **minst**. Då blir
+  koefficienten som är kvar positiv.
 :::
 
 ::: sampunkt "Arbetsgång"
 1. Utveckla eventuella parenteser.
 2. Förenkla varje led för sig.
-3. Samla variabeltermerna i ena ledet.
+3. Samla variabeltermerna i det ena ledet.
 4. Samla konstanttermerna i det andra.
 5. Dividera med koefficienten.
 :::
@@ -279,6 +318,7 @@ $$
   eller $-12 = 63$, **saknar ekvationen lösning**.
 - Känns igen på att samma variabelterm står i båda led men konstanterna
   är olika: $4x + 3 = 4x - 4$.
+- $x = 0$ är däremot en lösning.
 :::
 
 ::: sampunkt "Oändligt många lösningar"

@@ -1,4 +1,4 @@
-/* ma2c-4.7.js — visualisering: "Likformighetens tre exponenter". Hör till
+/* ma2c-4.7.js: visualiseringen "Så växer längd, area och volym". Hör till
  * ma2c-4.7 (likformiga månghörningar) och ma2c-4.8 (likformiga trianglar).
  *
  * Referenstriangel: en rätvinklig triangel med sidorna 3, 4, 5 (samma
@@ -13,7 +13,7 @@
  * konsekvent från texten.
  *
  * Fyra steg:
- *   1. Samma form, annan storlek — original (3,4,5) + kopia (3k,4k,5k),
+ *   1. Samma form, annan storlek: original (3,4,5) + kopia (3k,4k,5k),
  *      kvoterna 3k/3 = 4k/4 = 5k/5 = k, vinklarna identiska.
  *   2. Areafällan — vid heltals-k (2 eller 3): fyll den stora triangeln
  *      med k² kopior av den lilla. Area-skalan = k².
@@ -38,6 +38,8 @@
         if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
         return s.replace('.', ',');
     }
+    /* mätvärden i meter: alltid två decimaler */
+    function fmtM(v) { return v.toFixed(2).replace('.', ','); }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -128,11 +130,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Likformighetens tre exponenter';
+        title.textContent = 'Så växer längd, area och volym';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -147,9 +149,11 @@
         var scene = document.createElement('div');
         scene.className = 'lab-graf-scene lab-vis-scene';
         card.appendChild(scene);
-        var W = 560, H = 250;
+        /* en smal rityta med stor text, så att allt går att läsa på mobilen */
+        var W = 400, H = 275, VISW = 500;
+        var ORIG_R = { x: 45, y: 240 }, COPY_R = { x: 215, y: 240 };
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H, width: W, height: H,
+            viewBox: '0 0 ' + W + ' ' + H, width: VISW, height: Math.round(H * VISW / W),
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Två likformiga rätvinkliga trianglar: en fast originaltriangel ' +
@@ -195,7 +199,7 @@
         var fillBtn = document.createElement('button');
         fillBtn.type = 'button';
         fillBtn.className = 'lab-btn';
-        fillBtn.textContent = 'Fyll den stora med kopior av den lilla';
+        fillBtn.textContent = 'Fyll kopian med originalet';
         fillBtn.addEventListener('click', startFill);
         actions.appendChild(fillBtn);
 
@@ -239,9 +243,9 @@
         scene2.className = 'lab-graf-scene lab-vis-scene';
         scene2.style.marginTop = '10px';
         card.appendChild(scene2);
-        var H2 = 300;
+        var H2 = 350;
         var svg2 = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H2, width: W, height: H2,
+            viewBox: '0 0 ' + W + ' ' + H2, width: VISW, height: Math.round(H2 * VISW / W),
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Tre mätare och en graf som visar hur längd, area och volym ' +
@@ -264,9 +268,9 @@
         scene3.className = 'lab-graf-scene lab-vis-scene';
         scene3.style.marginTop = '10px';
         card.appendChild(scene3);
-        var H3 = 310;
+        var H3 = 300;
         var svg3 = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H3, width: W, height: H3,
+            viewBox: '0 0 ' + W + ' ' + H3, width: VISW, height: Math.round(H3 * VISW / W),
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Två likformiga rätvinkliga trianglar: Alva och hennes skugga, ' +
@@ -295,27 +299,22 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Samma form' },
-            { n: 2, label: '2 · Areafällan' },
-            { n: 3, label: '3 · Tre exponenter' },
-            { n: 4, label: '4 · Använd likformigheten' }
+            { n: 2, label: '2 · Arean' },
+            { n: 3, label: '3 · Längd, area och volym' },
+            { n: 4, label: '4 · Flaggstången' }
         ];
         var INSTR = {
-            1: 'Två figurer är <em>likformiga</em> om alla motsvarande sidor skalar med ' +
-               'samma tal — skalfaktorn <em>k</em>. Dra i <em>k</em>-glidaren: sidorna i ' +
-               'kopian ändras, men kvoterna nedanför står stilla på <em>k</em>, och ' +
-               'vinklarna är identiska i båda trianglarna. Gissa först: om alla sidor ' +
-               'dubblas (<em>k</em> = 2) — dubblas arean också?',
-            2: 'Ställ <em>k</em> på 2 eller 3 och tryck på knappen. Kopior av den lilla ' +
-               'triangeln fyller då exakt den stora, en efter en. Räkna hur många som får ' +
-               'plats — arean skalar INTE med <em>k</em>, utan med <em>k</em>².',
-            3: 'Tre storheter skalar olika fort med skalfaktorn: längden med <em>k</em>, ' +
-               'arean med <em>k</em>² och volymen (om figuren fick djup, en 3D-kropp) med ' +
-               '<em>k</em>³. Dra i <em>k</em>-glidaren och se hur staplarna och kurvorna ' +
-               'sprätter isär mer och mer.',
-            4: 'Likformighet används för att räkna ut okända sträckor. Alva mäter sin egen ' +
-               'skugga och flaggstångens skugga — trianglarna är likformiga eftersom ' +
-               'solstrålarna träffar båda under samma vinkel. Dra i skuggans längd eller ' +
-               'tryck på knappen för att se lösningen (Exempel 3, likformiga trianglar).'
+            1: 'Kopian är en förstoring eller förminskning av originalet med skalfaktorn <em>k</em>. ' +
+               'Ändra <em>k</em>. Sidorna i kopian ändras, men vinklarna är desamma, och förhållandet ' +
+               'mellan motsvarande sidor är lika med <em>k</em> för alla tre paren.',
+            2: 'Hur många gånger så stor blir arean när alla sidor blir dubbelt så långa? Gissa först. ' +
+               'Tryck sedan på knappen och räkna hur många original som ryms i kopian.',
+            3: 'När alla sidor blir <em>k</em> gånger så långa blir arean <em>k</em>² gånger så stor. ' +
+               'Volymen hos en kropp, till exempel en låda, blir <em>k</em>³ gånger så stor. ' +
+               'Ändra <em>k</em> och jämför de tre.',
+            4: 'Alva är 1,60 meter lång. Hon mäter sin egen och flaggstångens skugga vid samma tidpunkt. ' +
+               'Solstrålarna har samma lutning, så trianglarna är likformiga. Ändra skuggans längd, ' +
+               'räkna ut höjden <em>x</em> och jämför med lösningen.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -323,7 +322,13 @@
             b.type = 'button';
             b.className = 'lab-vis-step';
             b.textContent = s.label;
-            b.addEventListener('click', function () { stopFillAnim(); state.step = s.n; update(); });
+            b.addEventListener('click', function () {
+                stopFillAnim();
+                state.step = s.n;
+                /* fyllningen kräver ett heltal, så steg 2 börjar med k = 2 */
+                if (s.n === 2 && state.k !== 2 && state.k !== 3) setK(2);
+                else update();
+            });
             stepsRow.appendChild(b);
             stepBtns.push(b);
         });
@@ -457,7 +462,7 @@
             var n = Math.round(state.k);
             if (Math.abs(state.k - n) > 1e-6 || n < 2 || n > 3) return;
             stopFillAnim();
-            var copyR = { x: 230, y: 215 };
+            var copyR = COPY_R;
             currentPieces = buildPieces(n, copyR);
             state.filled = 0;
             var total = currentPieces.length; // = n²
@@ -507,7 +512,7 @@
                 d: 'M ' + a1.x.toFixed(1) + ' ' + a1.y.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 ' + sweep + ' ' + a2.x.toFixed(1) + ' ' + a2.y.toFixed(1),
                 fill: 'none', stroke: color, 'stroke-width': 1.3
             }));
-            g.appendChild(svgVarText({ x: Q.x, y: Q.y - 6, 'font-size': 10.5, 'text-anchor': 'middle', fill: color },
+            g.appendChild(svgVarText({ x: Q.x, y: Q.y - 7, 'font-size': 15, 'text-anchor': 'middle', fill: color },
                 [fmt(angleQdeg(), 1) + '°']));
         }
 
@@ -516,8 +521,7 @@
             var g = svgEl('g');
             svg.appendChild(g);
             var k = state.k;
-            var origR = { x: 70, y: 215 };
-            var copyR = { x: 230, y: 215 };
+            var origR = ORIG_R, copyR = COPY_R;
             var origT = triAt(origR.x, origR.y, UNIT);
             var copyT = triAt(copyR.x, copyR.y, UNIT * k);
 
@@ -544,43 +548,43 @@
             angleArc(g, copyT.Q, copyT.R, copyT.P, COL.axis);
 
             // Sidetiketter: original (rena tal) + kopia (symbol + tal)
-            drawSideLabel(g, origT.R, origT.P, origT.Q, COL.a, [String(LEG_A)], 12, 15);
-            drawSideLabel(g, origT.R, origT.Q, origT.P, COL.b, [String(LEG_B)], 12, 13);
-            drawSideLabel(g, origT.P, origT.Q, origT.R, COL.c, [String(HYP)], 12, 15);
+            drawSideLabel(g, origT.R, origT.P, origT.Q, COL.a, [String(LEG_A)], 16, 17);
+            drawSideLabel(g, origT.R, origT.Q, origT.P, COL.b, [String(LEG_B)], 16, 10);
+            drawSideLabel(g, origT.P, origT.Q, origT.R, COL.c, [String(HYP)], 16, 10);
 
             drawSideLabel(g, copyT.R, copyT.P, copyT.Q, COL.a,
-                [String(LEG_A), '*k', ' = ', fmt(LEG_A * k, 2)], 12, 15);
+                [String(LEG_A), '*k', ' = ', fmt(LEG_A * k, 2)], 16, 17);
             drawSideLabel(g, copyT.R, copyT.Q, copyT.P, COL.b,
-                [String(LEG_B), '*k', ' = ', fmt(LEG_B * k, 2)], 12, 13);
+                [String(LEG_B), '*k', ' = ', fmt(LEG_B * k, 2)], 16, 10);
             drawSideLabel(g, copyT.P, copyT.Q, copyT.R, COL.c,
-                [String(HYP), '*k', ' = ', fmt(HYP * k, 2)], 12, 17);
+                [String(HYP), '*k', ' = ', fmt(HYP * k, 2)], 16, 10);
 
             // "original" / "kopia" — små etiketter i fri yta ovanför resp.
             // figur, ovanför vinkelmåttet (som sitter på Q.y - 6)
-            g.appendChild(svgVarText({ x: origT.Q.x, y: origT.Q.y - 18, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, ['original']));
-            g.appendChild(svgVarText({ x: copyT.Q.x, y: copyT.Q.y - 18, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, ['kopia']));
+            g.appendChild(svgVarText({ x: origT.Q.x, y: origT.Q.y - 25, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick }, ['original']));
+            g.appendChild(svgVarText({ x: copyT.Q.x, y: copyT.Q.y - 25, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick }, ['kopia']));
         }
 
         // ── Rita staplar + graf (steg 3) ──────────────────────────────────
         function drawBarsGraph() {
             while (svg2.firstChild) svg2.removeChild(svg2.firstChild);
             var k = state.k;
-            var L2 = 46, BARPX = 15;
+            var L2 = 60, BARPX = 9.6;
             var rows = [
-                { y: 18, label: 'Längd', color: COL.a, val: k, maxVal: K_MAX, symParts: ['*k', ' = ', fmt(k, 2)] },
-                { y: 54, label: 'Area', color: COL.area, val: k * k, maxVal: K_MAX * K_MAX, symParts: ['*k', '² = ', fmt(k * k, 2)] },
-                { y: 90, label: 'Volym', color: COL.vol, val: k * k * k, maxVal: K_MAX * K_MAX * K_MAX, symParts: ['*k', '³ = ', fmt(k * k * k, 2)] }
+                { y: 10, label: 'Längd', color: COL.a, val: k, maxVal: K_MAX, symParts: ['*k', ' = ', fmt(k, 2)] },
+                { y: 42, label: 'Area', color: COL.area, val: k * k, maxVal: K_MAX * K_MAX, symParts: ['*k', '² = ', fmt(k * k, 2)] },
+                { y: 74, label: 'Volym', color: COL.vol, val: k * k * k, maxVal: K_MAX * K_MAX * K_MAX, symParts: ['*k', '³ = ', fmt(k * k * k, 2)] }
             ];
             rows.forEach(function (row) {
                 var h = 20;
-                svg2.appendChild(svgVarText({ x: L2 - 6, y: row.y + h / 2 + 4, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick }, [row.label]));
+                svg2.appendChild(svgVarText({ x: L2 - 6, y: row.y + h / 2 + 5, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick }, [row.label]));
                 svg2.appendChild(svgEl('rect', { x: L2, y: row.y, width: row.maxVal * BARPX, height: h, fill: COL.track, rx: 2 }));
                 svg2.appendChild(svgEl('rect', { x: L2, y: row.y, width: Math.max(2, row.val * BARPX), height: h, fill: row.color, rx: 2 }));
-                svg2.appendChild(svgVarText({ x: L2 + row.val * BARPX + 8, y: row.y + h / 2 + 4, 'font-size': 12, 'text-anchor': 'start', fill: row.color }, row.symParts));
+                svg2.appendChild(svgVarText({ x: L2 + row.maxVal * BARPX + 8, y: row.y + h / 2 + 5, 'font-size': 15, 'text-anchor': 'start', fill: row.color }, row.symParts));
             });
 
             // Graf: k, k², k³ mot k
-            var L = 46, R = 16, T3 = 140, B3 = 34;
+            var L = 46, R = 26, T3 = 145, B3 = 34;
             var PW = W - L - R, PH = H2 - T3 - B3;
             var YMAX = 30;
             function Xg(kv) { return L + (kv - K_MIN) / (K_MAX - K_MIN) * PW; }
@@ -601,13 +605,13 @@
             svg2.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg2.appendChild(svgEl('line', { x1: L, y1: T3 + PH, x2: L, y2: T3 - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg2.appendChild(svgEl('polygon', { points: L + ',' + (T3 - 16) + ' ' + (L - 4.5) + ',' + (T3 - 6) + ' ' + (L + 4.5) + ',' + (T3 - 6), fill: COL.axis }));
-            svg2.appendChild(svgVarText({ x: L + PW + 2, y: axisY + 17, 'font-size': 13.5, 'text-anchor': 'end', fill: COL.axis }, ['*k']));
+            svg2.appendChild(svgVarText({ x: L + PW + 14, y: axisY - 10, 'font-size': 16, 'text-anchor': 'middle', fill: COL.axis }, ['*k']));
 
             [0.5, 1, 1.5, 2, 2.5, 3].forEach(function (kv) {
-                svg2.appendChild(svgVarText({ x: Xg(kv), y: axisY + 16, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.tick }, [fmt(kv, 2)]));
+                svg2.appendChild(svgVarText({ x: Xg(kv), y: axisY + 20, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick }, [fmt(kv, 2)]));
             });
             [10, 20, 30].forEach(function (v) {
-                svg2.appendChild(svgVarText({ x: L - 6, y: Yg(v) + 3.5, 'font-size': 10.5, 'text-anchor': 'end', fill: COL.tick }, [String(v)]));
+                svg2.appendChild(svgVarText({ x: L - 6, y: Yg(v) + 5, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick }, [String(v)]));
             });
 
             // kurvor
@@ -647,16 +651,16 @@
             var g = svgEl('g');
             svg3.appendChild(g);
             var pxPerM = 18;
-            var baseline = 278;
+            var baseline = 265;
             var personH = 1.60, personShadow = 1.20;
             var poleShadow = state.poleShadow;
             var poleH = poleShadow / personShadow * personH;
 
-            var poleR = { x: 70, y: baseline };
+            var poleR = { x: 85, y: baseline };
             var poleP = { x: poleR.x + poleShadow * pxPerM, y: baseline };
             var poleQ = { x: poleR.x, y: baseline - poleH * pxPerM };
 
-            var personR = { x: 290, y: baseline };
+            var personR = { x: 335, y: baseline };
             var personP = { x: personR.x + personShadow * pxPerM, y: baseline };
             var personQ = { x: personR.x, y: baseline - personH * pxPerM };
 
@@ -670,20 +674,20 @@
             tri(g, personR, personP, personQ, 6);
 
             // Höjd-etiketter (till vänster om lodräta ben)
-            g.appendChild(svgVarText({ x: poleR.x - 8, y: (poleR.y + poleQ.y) / 2 + 4, 'font-size': 12.5, 'text-anchor': 'end', fill: COL.b },
-                state.showSolution4 ? ['*x', ' = ', fmt(poleH, 2)] : ['*x', ' = ?']));
-            g.appendChild(svgVarText({ x: personR.x - 7, y: (personR.y + personQ.y) / 2 + 4, 'font-size': 10.5, 'text-anchor': 'end', fill: COL.b }, [fmt(personH, 2)]));
+            g.appendChild(svgVarText({ x: poleR.x - 8, y: (poleR.y + poleQ.y) / 2 + 4, 'font-size': 16, 'text-anchor': 'end', fill: COL.b },
+                state.showSolution4 ? ['*x', ' = ', fmtM(poleH)] : ['*x', ' = ?']));
+            g.appendChild(svgVarText({ x: personR.x - 7, y: (personR.y + personQ.y) / 2 + 4, 'font-size': 15, 'text-anchor': 'end', fill: COL.b }, [fmtM(personH)]));
 
             // Skugg-etiketter (under baslinjen)
-            g.appendChild(svgVarText({ x: (poleR.x + poleP.x) / 2, y: baseline + 16, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.a }, [fmt(poleShadow, 2)]));
-            g.appendChild(svgVarText({ x: (personR.x + personP.x) / 2, y: baseline + 16, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.a }, [fmt(personShadow, 2)]));
+            g.appendChild(svgVarText({ x: (poleR.x + poleP.x) / 2, y: baseline + 20, 'font-size': 16, 'text-anchor': 'middle', fill: COL.a }, [fmtM(poleShadow)]));
+            g.appendChild(svgVarText({ x: (personR.x + personP.x) / 2, y: baseline + 20, 'font-size': 15, 'text-anchor': 'middle', fill: COL.a }, [fmtM(personShadow)]));
 
             // Namn i fri yta ovanför topparna
-            g.appendChild(svgVarText({ x: poleQ.x, y: Math.max(16, poleQ.y - 10), 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, ['flaggstången']));
-            g.appendChild(svgVarText({ x: personQ.x, y: personQ.y - 10, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, ['Alva']));
+            g.appendChild(svgVarText({ x: poleQ.x, y: Math.max(16, poleQ.y - 10), 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick }, ['flaggstången']));
+            g.appendChild(svgVarText({ x: personQ.x, y: personQ.y - 10, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick }, ['Alva']));
 
             // Enhet i hörnet
-            g.appendChild(svgVarText({ x: W - 10, y: 20, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, ['(m)']));
+            g.appendChild(svgVarText({ x: W - 10, y: 20, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick }, ['(m)']));
         }
 
         // ── Formler ───────────────────────────────────────────────────────
@@ -711,8 +715,8 @@
             } else { formelC1.textContent = ''; formelC2.textContent = ''; formelC3.textContent = ''; }
 
             if (state.step === 4 && state.showSolution4) {
-                var sT = fmtTex(state.poleShadow, 2);
-                var xT = fmtTex(state.poleShadow / 1.20 * 1.60, 2);
+                var sT = fmtM(state.poleShadow).replace(',', '{,}');
+                var xT = fmtM(state.poleShadow / 1.20 * 1.60).replace(',', '{,}');
                 katexInto(formelD,
                     '\\begin{aligned} \\dfrac{x}{1{,}60} &= \\dfrac{' + sT + '}{1{,}20} \\\\[4pt] ' +
                     'x &= \\dfrac{' + sT + '}{1{,}20} \\cdot 1{,}60 = ' + xT + '\\ \\text{m} \\end{aligned}', true);
@@ -724,7 +728,7 @@
                 var n = Math.round(state.k);
                 var isInt = Math.abs(state.k - n) < 1e-6 && n >= 2 && n <= 3;
                 if (!isInt) {
-                    note.innerHTML = 'Fyllningen fungerar bara vid heltalsvärden — prova <em>k</em> = 2 eller <em>k</em> = 3.';
+                    note.innerHTML = 'Fyllningen kräver ett heltal. Välj <em>k</em> = 2 eller <em>k</em> = 3.';
                 } else {
                     var total = n * n;
                     if (state.filled === 0) {
@@ -733,12 +737,12 @@
                         note.innerHTML = 'Kopior hittills: <strong>' + state.filled + '</strong> av <em>k</em>² = ' + total + '.';
                     } else {
                         note.innerHTML = 'Kopior: <strong>' + total + '</strong> = <em>k</em>² = ' + n + '². ' +
-                            'Arean är alltså ' + total + ' gånger så stor som originalets — inte ' + n + ' gånger!';
+                            'Arean är alltså ' + total + ' gånger så stor som originalets, inte ' + n + ' gånger.';
                     }
                 }
             } else if (state.step === 3) {
-                note.innerHTML = 'Tumregel ur naturen: en fisk som är dubbelt så lång (<em>k</em> = 2) väger ungefär ' +
-                    '2³ = 8 gånger så mycket — kroppens volym skalar med <em>k</em>³, inte med <em>k</em>.';
+                note.innerHTML = 'En fisk som är dubbelt så lång som en annan fisk med samma form har 2³ = 8 gånger så stor volym. ' +
+                    'Därför väger den ungefär 8 gånger så mycket.';
             } else {
                 note.textContent = '';
             }

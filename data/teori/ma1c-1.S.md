@@ -7,7 +7,7 @@ chapterNumber: 1
 section: '1.S'
 ---
 
-# Sammanfattning — Aritmetik
+# Sammanfattning: Aritmetik
 
 Det här kapitlet handlade om tal och hur man räknar med dem. Du har lärt dig
 hur tal delas in i talmängder och hur man räknar med negativa tal och med
@@ -64,7 +64,7 @@ en beräkning ska utföras och hur den skrivs på räknaren.
   $3 \cdot 3 \cdot 3 \cdot 3 \cdot 3$ i faktorform.
 - **rationell exponent**: en exponent som är ett bråk.
 - **tiopotens**: en potens med basen 10.
-- **prefix**: en eller två bokstäver framför en enhet som ersätter en
+- **prefix**: står framför en enhet, skrivs med en eller två bokstäver och ersätter en
   tiopotens. I 5 km står k för $10^3$.
 
 **Räknesätten**

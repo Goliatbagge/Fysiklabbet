@@ -175,16 +175,23 @@ function radstartKroka(T) {
 const RADINDRAG_UNDANTAG = {
   /* uppställd addition: plustecknet står i en egen kolumn vid padL och
    * båda ekvationerna och summan står under varandra till höger om det */
-  additionsmetoden: ['-2x+5y=6', '2x=18'],
-  multbadasystem: ['10x+35y=40', '17y=34'],
-  multiplicerasystem: ['10x+8y=60', '12x=48'],
-  summadifferens: ['x+y=19', '2x=24'],
+  additionsmetoden: ['-2x', '2x'],
+  'ma1a-decimaladd': ['3,40', '6,20'],
+  multbadasystem: ['10x', '17y'],
+  'ma2a-add1': ['3x', '4x'],
+  'ma2a-add2': ['2x', '11x'],
+  'ma2a-addsamma': ['5x', '2x'],
+  'ma2a-add3': ['15x', '7x'],
+  multiplicerasystem: ['10x', '12x'],
+  summadifferens: ['x', '2x'],
   /* blåringen kring 4·4 sticker ut till vänster om texten; vid padL
    * hamnade den i vänsterpilens band (kommentaren i layoutPotensskriv) */
   potensskriv: ['4·4=16', '4·4'],
   /* polynomdivision i trappa: minustecknet framför en produkt som dras
    * bort står i sin kolumn under dividenden (se CLAUDE.md, "Polynomdivision") */
   polynomdivision: ['-'],
+  allarotter: ['-'],
+  sneddivision: ['-'],
   'ma4-vt2018-u17': ['-'],
   'ma4-vt2022-u14': ['-'],
 };
@@ -753,7 +760,7 @@ for (const typ of valda) {
       }
       if (kvadrat && !ok) rot.push((i + 1) + ': ' + rad.trim().slice(0, 60));
     }
-    if (/'Svar: [a-zåäö][a-zåäö]/.test(rad)) liten.push((i + 1) + ': ' + rad.trim().slice(0, 60));
+    if (/'Svar: (?!(?:sin|cos|tan|lg|ln)\b)[a-zåäö][a-zåäö]/.test(rad)) liten.push((i + 1) + ': ' + rad.trim().slice(0, 60));
   });
   if (rot.length) {
     felTot += rot.length;

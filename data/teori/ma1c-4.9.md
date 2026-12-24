@@ -13,24 +13,27 @@ När vi löser ekvationer med hjälp av grafer kallas det en **grafisk lösning*
 Vi kan då använda grafritande hjälpmedel, till exempel GeoGebra.
 
 ::: formel "Lösa ekvationer med grafritande hjälpmedel"
-Vi har en ekvation VL = HL.
+Vi har en ekvation $\mathrm{VL} = \mathrm{HL}$, där VL är vänsterledet och HL är högerledet.
 
-1. Rita upp ekvationerna $y = \mathrm{VL}$ och $y = \mathrm{HL}$ i
-   GeoGebra.
-2. Ta fram skärningspunkten och läs av dess *x*-koordinat. Detta är
-   lösningen!
+1. Rita graferna till $y = \mathrm{VL}$ och $y = \mathrm{HL}$ i GeoGebra.
+2. Ta fram skärningspunkten. Där är VL och HL lika stora.
+3. Läs av skärningspunktens *x*-koordinat. Den är lösningen till
+   ekvationen.
+
+Skär graferna varandra i flera punkter har ekvationen en lösning för varje
+punkt. Skär de aldrig varandra saknar ekvationen lösning.
 :::
 
 ::: exempel "Exempel 1 — Grafisk lösning av en ekvation (Grund)"
 hjälpmedel: geogebra
-**Lös med grafritande hjälpmedel ekvationen $3x - 5 = -x + 3$.**
+**Lös ekvationen $3x - 5 = -x + 3$ med grafritande hjälpmedel.**
 
 ::: handskrift
 typ: grafiskekv
 :::
 
 ::: textlosning
-VL = $3x - 5$ och HL = $-x + 3$.
+$\mathrm{VL} = 3x - 5$ och $\mathrm{HL} = -x + 3$.
 
 I filmen nedan visas hela lösningen i GeoGebra Classic, från inmatningsfältet till skärningspunkten. Stegen står också beskrivna under filmen.
 
@@ -44,8 +47,8 @@ länk: https://www.geogebra.org/classic
 :::
 
 Vi klickar i *Inmatningsfältet* uppe till vänster, skriver $y = 3x - 5$
-och trycker Enter. Sedan skriver vi $y = -x + 3$ och trycker Enter. Vi får
-nedanstående grafer:
+och trycker Enter. Sedan skriver vi $y = -x + 3$ och trycker Enter. Då ritas
+de här graferna:
 
 ::: figur
 <img src="media/bilder/teori/geogebra-grafisk-grafer.jpg" alt="GeoGebra Classic med linjerna f: y = 3x − 5 och g: y = −x + 3 i algebrafönstret till vänster och de två linjerna i ritområdet till höger. Linjerna korsar varandra." width="960" height="480" loading="lazy">
@@ -88,18 +91,18 @@ typ: grafiskpotens
 :::
 
 ::: textlosning
-VL = $0{,}5x^3 + 1{,}2$ och HL = $2{,}7$.
+$\mathrm{VL} = 0{,}5x^3 + 1{,}2$ och $\mathrm{HL} = 2{,}7$.
 
 Vi ritar graferna $y = 0{,}5x^3 + 1{,}2$ och $y = 2{,}7$. I GeoGebra
 skrivs decimaltal med punkt, och upphöjt till skrivs med tecknet `^`.
 På ett svenskt tangentbord får du `^` med Skift och tangenten till höger
 om Å. Tryck sedan på mellanslag, så att tecknet kommer fram.
 
-Vi skriver alltså `y = 0.5x^3 + 1.2` i *Inmatningsfältet*. När vi har
+Vi skriver alltså `y=0.5x^3+1.2` i *Inmatningsfältet*. När vi har
 skrivit `^` hamnar markören uppe i exponenten. Där skriver vi 3, och sedan
 trycker vi på högerpilen (→) så att markören kommer ned på raden igen.
-Först då skriver vi `+ 1.2`. Annars hamnar även $+\,1{,}2$ i exponenten.
-Vi trycker Enter och skriver sedan `y = 2.7` och Enter.
+Först då skriver vi `+1.2`. Annars hamnar även $+\,1{,}2$ i exponenten.
+Vi trycker Enter och skriver sedan `y=2.7` och Enter.
 
 Kurvan och den vågräta linjen skär varandra i en punkt. Vi tar fram
 skärningspunkten med verktyget *Skärning mellan två objekt*, som i
@@ -118,7 +121,11 @@ Nu står det `A = (1.442, 2.7)` i algebrafönstret. Skärningspunktens
 `1.4422495703`, och decimalerna tar aldrig slut. Därför måste lösningen
 avrundas, och uppgiften säger att vi ska avrunda till tre decimaler.
 
-Kontroll genom insättning: $x = 1{,}442$ ger VL $= 0{,}5 \cdot 1{,}442^3 + 1{,}2 \approx 2{,}699$, som nästan är lika med HL $= 2{,}7$. Den lilla skillnaden kommer av avrundningen.
+Kontroll genom insättning: $x = 1{,}442$ ger
+
+$$ \mathrm{VL} = 0{,}5 \cdot 1{,}442^3 + 1{,}2 \approx 2{,}699 $$
+
+Det är nästan lika med $\mathrm{HL} = 2{,}7$. Den lilla skillnaden kommer av avrundningen.
 
 **Svar:** $x \approx 1{,}442$
 :::
@@ -133,10 +140,10 @@ typ: grafiskolikhet
 :::
 
 ::: textlosning
-VL = $-2x + 5$ och HL = $x - 4$.
+$\mathrm{VL} = -2x + 5$ och $\mathrm{HL} = x - 4$.
 
 Vi gör på motsvarande sätt som med en ekvation och ritar graferna
-$y = -2x + 5$ och $y = x - 4$ (vi sätter "$y$ =" före vänster och höger
+$y = -2x + 5$ och $y = x - 4$ (vi sätter *y* = framför vänster och höger
 led). I filmen nedan visas hela lösningen i GeoGebra Classic. Stegen står
 också beskrivna under filmen.
 
@@ -167,9 +174,8 @@ exempel 1) klickar vi på den ena linjen och sedan på den andra:
 I algebrafönstret står A = Skärning(f, g) = (3, −1).
 :::
 
-Vi ska nu avgöra när $-2x + 5$ är MINDRE ÄN $x - 4$.
-
-$-2x + 5$ är MINDRE ÄN $x - 4$ när linjen $y = -2x + 5$ ligger *under*
+Vi ska nu avgöra när $-2x + 5$ är **mindre än** $x - 4$. Det är det när
+linjen $y = -2x + 5$ ligger *under*
 linjen $y = x - 4$. Det gör den *till höger* om skärningspunkten, det vill säga
 när $x > 3$.
 
@@ -179,23 +185,37 @@ när $x > 3$.
 Till höger om A ligger linjen f under linjen g.
 :::
 
+Kontroll med $x = 4$: $\mathrm{VL} = -2 \cdot 4 + 5 = -3$ och $\mathrm{HL} = 4 - 4 = 0$. Eftersom $-3 < 0$ gäller olikheten.
+
 **Svar:** $x > 3$
 :::
 :::
 
-::: härledning "GeoGebra — Tips"
+::: härledning "Tips om GeoGebra: tal och tecken"
 **Decimaltal**
 
-Decimaltal i GeoGebra skrivs med punkt (.) istället för decimalkomma (,).
-Om du ska rita upp linjen $y = 7{,}5x + 3$ i GeoGebra ska du alltså
-skriva `y = 7.5x + 3`. Observera skillnaden: **7,5 skrivs 7.5**.
+Decimaltal i GeoGebra skrivs med punkt i stället för decimalkomma: **7,5
+skrivs 7.5**. Linjen $y = 7{,}5x + 3$ skrivs alltså `y=7.5x+3`.
+
+**Mellanslag**
+
+Skriv utan mellanslag runt räknetecken och likhetstecken. GeoGebra kan tolka
+ett mellanslag som ett gångertecken.
 
 **Upphöjt till**
 
 Upphöjt till skrivs med tecknet `^`: $x^3$ skrivs `x^3`. Efter `^` står
 markören i exponenten, så tryck på högerpilen (→) innan du skriver
-resten av uttrycket.
+resten av uttrycket. Gör likadant efter ett bråk, så att resten inte hamnar i
+nämnaren.
 
+**Gånger**
+
+Gånger skrivs med tecknet `*`: $y = 70 \cdot 0{,}96^x$ skrivs
+`y=70*0.96^x`.
+:::
+
+::: härledning "Tips om GeoGebra: decimaler, variabler och glidare"
 **Antal decimaler**
 
 GeoGebra avrundar till två decimaler. Vill du se fler eller färre
@@ -207,18 +227,24 @@ menyknappen (de tre strecken uppe till höger) och väljer
 
 **Variabler**
 
-I grafiska lösningar "förstår" GeoGebra bara variablerna $x$ och $y$. Om
-vi till exempel vill skriva in ekvationen $y = 13t + 5$ behöver vi byta ut
-variabeln $t$ mot $x$ och skriva in det vänstra ledet som $y = 13x + 5$:
-**$y = 13t + 5$ skrivs `y = 13x + 5`**.
+När vi ritar grafer i GeoGebra ska variablerna heta *x* och *y*. I
+$y = 13t + 5$ byter vi därför ut *t* mot *x* och skriver `y=13x+5`.
+Skärningspunktens *x*-koordinat är då värdet på *t*.
+
+**Glidare**
+
+Skriver vi en annan bokstav än *x* och *y*, till exempel `y=k`, skapar
+GeoGebra en **glidare** för *k*. När vi drar i den ändras *k*, och vi ser
+direkt vad som händer med grafen.
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Grafisk lösning"
-1. Rita $y = \mathrm{VL}$ och $y = \mathrm{HL}$ som varsin graf.
+1. Rita $y = \mathrm{VL}$ och $y = \mathrm{HL}$ som var sin graf.
 2. Ta fram **skärningspunkten**.
-3. Skärningspunktens **$x$-koordinat** är lösningen.
+3. Skärningspunktens ***x*-koordinat** är lösningen.
+4. Flera skärningspunkter ger flera lösningar.
 :::
 
 ::: sampunkt "Olikheter grafiskt"
@@ -229,27 +255,27 @@ variabeln $t$ mot $x$ och skriva in det vänstra ledet som $y = 13x + 5$:
   $x > 3$.
 
 ::: figur
-<svg viewBox="20 -4 150 116" width="190" height="147" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjerna y lika med minus 2x plus 5 och y lika med x minus 4 skar varandra dar x ar 3. Till hoger om skarningen ligger den bla linjen y lika med x minus 4 overst, sa olikheten minus 2x plus 5 mindre an x minus 4 galler for x storre an 3, markerat med rott pa x-axeln."><line x1="24.4" y1="64" x2="128.2" y2="64" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="137.2,64 128.2,68 128.2,60" fill="#1f2530"/><line x1="34" y1="110.8" x2="34" y2="9.4" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="34,0.4 38,9.4 30,9.4" fill="#1f2530"/><text x="135.2" y="81" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="42" y="10.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="31.6" y1="-0.8" x2="83.2" y2="102.4" stroke="#1f2530" stroke-width="2.2"/><line x1="44.8" y1="101.2" x2="120.4" y2="25.6" stroke="#2563c9" stroke-width="2.2"/><line x1="70" y1="64" x2="112.8" y2="64" stroke="#c8324a" stroke-width="3.4" stroke-linecap="butt"/><polygon points="122.8,64 112.8,69 112.8,59" fill="#c8324a"/><circle cx="70" cy="64" r="4.5" fill="#f7f2e8" stroke="#c8324a" stroke-width="2"/><line x1="70" y1="76" x2="70" y2="69" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="70" cy="76" r="3.4" fill="#1f2530"/><text x="88.2" y="106.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> + 5</text><text x="114.4" y="23.6" font-size="15" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − 4</text><text x="98.8" y="83" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">x</tspan> &gt; 3</text></svg>
+<svg viewBox="20 -4 150 116" width="190" height="147" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjerna y lika med minus 2x plus 5 och y lika med x minus 4 skär varandra där x är 3. Till höger om skärningen ligger den blå linjen y lika med x minus 4 överst, så olikheten minus 2x plus 5 mindre än x minus 4 gäller för x större än 3, markerat med rött på x-axeln."><line x1="24.4" y1="64" x2="128.2" y2="64" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="137.2,64 128.2,68 128.2,60" fill="#1f2530"/><line x1="34" y1="110.8" x2="34" y2="9.4" stroke="#1f2530" stroke-width="1.5" stroke-linecap="butt"/><polygon points="34,0.4 38,9.4 30,9.4" fill="#1f2530"/><text x="135.2" y="81" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="42" y="10.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="31.6" y1="-0.8" x2="83.2" y2="102.4" stroke="#1f2530" stroke-width="2.2"/><line x1="44.8" y1="101.2" x2="120.4" y2="25.6" stroke="#2563c9" stroke-width="2.2"/><line x1="70" y1="64" x2="112.8" y2="64" stroke="#c8324a" stroke-width="3.4" stroke-linecap="butt"/><polygon points="122.8,64 112.8,69 112.8,59" fill="#c8324a"/><circle cx="70" cy="64" r="4.5" fill="#f7f2e8" stroke="#c8324a" stroke-width="2"/><line x1="70" y1="76" x2="70" y2="69" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><circle cx="70" cy="76" r="3.4" fill="#1f2530"/><text x="88.2" y="106.4" font-size="15" fill="#1f2530"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> + 5</text><text x="114.4" y="23.6" font-size="15" text-anchor="end" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − 4</text><text x="98.8" y="83" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">x</tspan> &gt; 3</text></svg>
 :::
 :::
 
-::: sampunkt "GeoGebra: decimaltal"
+::: sampunkt "GeoGebra: tal och tecken"
 - Skriv **punkt** i stället för decimalkomma.
-- $y = 7{,}5x + 3$ skrivs `y = 7.5x + 3`.
+- $y = 7{,}5x + 3$ skrivs `y=7.5x+3`.
 - Upphöjt till skrivs `^`: $x^3$ blir `x^3`.
+- Gånger skrivs `*`.
+- Skriv **utan mellanslag**.
 - Fler decimaler: menyn, **Inställningar**, **Antal decimaler**.
 :::
 
 ::: sampunkt "GeoGebra: variabler"
-- Programmet förstår bara $x$ och $y$ i grafiska lösningar.
-- $y = 13t + 5$ måste skrivas `y = 13x + 5`.
+- Variablerna ska heta *x* och *y* när vi ritar grafer.
+- $y = 13t + 5$ skrivs `y=13x+5`.
 - Kom ihåg att **tolka tillbaka** svaret till den ursprungliga variabeln.
 :::
 
 ::: sampunkt "Redovisning"
-- Skriv alltid ut **vad du gjorde**: vilka grafer du ritade och var de
-  skar varandra.
-- En avläst skärningspunkt är ett fullgott svar, men motiveringen måste
-  finnas.
+- Skriv **vilka grafer du ritade** och skärningspunktens koordinater.
+- Kontrollera lösningen genom att sätta in den i båda leden.
 :::
 :::

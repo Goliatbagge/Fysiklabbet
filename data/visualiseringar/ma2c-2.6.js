@@ -1,44 +1,16 @@
-/* ma2c-2.6.js — visualisering: "Diskriminantens gränsland".
- * Hör till ma2c-2.6 (antal lösningar till en andragradsekvation) och
- * bryggar till ma4-4.3 (andragradsekvationer med komplexa rötter).
- *
- * Kärninsikt: pq-formeln ger x = -p/2 ± sqrt((p/2)² - q). Antalet lösningar
- * avgörs helt av uttrycket under rottecknet ("diskriminanten"). När det
- * passerar noll KOLLIDERAR de två reella rötterna i en dubbelrot — och
- * viker sedan av VINKELRÄTT ut i det komplexa talplanet som ett
- * komplexkonjugerat par. "Saknar reell lösning" är alltså inte att
- * lösningarna försvinner, utan att de smiter ut ur reella axeln.
- *
- * Beteckningar speglar teorigenomgångarna exakt:
- *   ma2c-2.4.md — pq-formeln: x² + px + q = 0 ⇒ x = -p/2 ± sqrt((p/2)² - q).
- *   ma2c-2.6.md — uttrycket under rottecknet kallas "diskriminanten";
- *                 positiv → två lösningar, noll → en lösning (dubbelrot),
- *                 negativ → inga (reella) lösningar.
- *   ma4-4.3.md  — samma diskriminant, negativ ⇒ två komplexkonjugerade
- *                 rötter x = -p/2 ± i·sqrt(q - (p/2)²).
- *
- * Tre steg (lager):
- *   1. Antal lösningar   — bara parabelpanelen y = x² + px + q + diskriminant-
- *      mätaren. Gissa-först: vad händer med lösningarna när parabeln lyfter
- *      över x-axeln? Rotmarkeringar (gröna prickar) på parabelns skärningar
- *      med x-axeln, bara när diskriminanten är positiv/noll.
- *   2. Kollisionen       — det komplexa talplanet visas under parabeln.
- *      Dra q (glidare, eller dra i parabelns lägsta punkt): rötterna glider
- *      mot varandra på reella axeln, möts i en dubbelrot och viker sedan av
- *      vinkelrätt uppåt/nedåt. Ett spår av svaga prickar ("rot-banan") visar
- *      vägen medan man drar.
- *   3. Komplexa rötterna — lösningarna skrivs ut exakt, x = -p/2 ± i·(tal)
- *      när diskriminanten är negativ (ma4-4.3-notation), och konjugatparet
- *      förbinds med en streckad lodrät linje i det komplexa planet.
- *
- * Startläge p = -2, q = -3 (x² - 2x - 3 = 0, rötterna -1 och 3) — enkla,
- * lättlästa heltal. Snabbknappar hoppar till dubbelrot (q = 1) och komplexa
- * rötter (q = 4) för samma p.
- *
- * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
- * ma2c-3.1.js och ma4-4.5.js). API: window.VISUALISERINGAR['ma2c-2.6'] =
- * { mount }, registrerad även för ma4-4.3.
- */
+/* ma2c-2.6.js: diskriminanten avgör antalet lösningar.
+ * Två utgåvor av samma scen:
+ *   ma2c-2.6 (mount med reell = true): parabeln y = x² + px + q och
+ *     diskriminanten (p/2)² − q. Steg 1 visar antalet lösningar, steg 2
+ *     skriver ut pq-formeln med talen insatta. Komplexa tal nämns inte,
+ *     eftersom de inte hör till nivå 2.
+ *   ma4-4.3: steg 2 och 3 lägger till det komplexa talplanet, där de två
+ *     reella rötterna möts i en dubbelrot och sedan viker av vinkelrätt som
+ *     ett komplexkonjugerat par.
+ * Beteckningarna följer ma2c-2.4, ma2c-2.6 och ma4-4.3.
+ * Startläge p = -2, q = -3 (rötterna -1 och 3), samma ekvationer som i
+ * genomgångens tre fall.
+ * Ren vanilla-JS + SVG. Kortet har klassen vis-stortext (se vis-smal.js). */
 (function () {
     'use strict';
 
@@ -53,6 +25,8 @@
     }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
     function fmtDisp(v, decimals) { return fmt(v, decimals).replace('-', '−'); }
+    // = när talet är exakt med d decimaler, annars ≈
+    function likhet(v, d) { return Math.abs(v - parseFloat(v.toFixed(d))) < 1e-9 ? '=' : '≈'; }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -101,11 +75,11 @@
 
     var uid = 0;
 
-    function mount(el) {
+    function mount(el, reell) {
         // ── Tillstånd: (p, q) är enda sanningskällan ────────────────────
         var P_MIN = -6, P_MAX = 6, P_STEP = 0.1;
         var Q_MIN = -6, Q_MAX = 8, Q_STEP = 0.1;
-        var EPS = 0.06;   // band kring 0 som räknas som "dubbelrot"
+        var EPS = 1e-6;   // bara avrundningsfel: 0,04 är inte 0
         var state = { p: -2, q: -3, step: 1 };
         var trail = [];              // [{kind, x1,x2} | {kind, re,im} | {kind, x}]
         var lastTrailPQ = null;
@@ -143,11 +117,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Diskriminantens gränsland';
+        title.textContent = reell ? 'Diskriminanten och grafen' : 'Diskriminantens gränsland';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -198,8 +172,8 @@
             width: W2, height: H2,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Komplext talplan som visar ekvationens två rötter — gröna på ' +
-                'reella axeln när de är reella, röda som ett komplexkonjugerat par när ' +
+            'aria-label': 'Komplext talplan som visar ekvationens två rötter: gröna på ' +
+                'reella axeln när de är reella, röda som ett konjugerat par när ' +
                 'diskriminanten är negativ. Ett svagt spår visar rötternas väg.'
         });
         svg2.classList.add('lab-graf-svg');
@@ -226,24 +200,30 @@
         el.appendChild(card);
 
         // ── Steg-knappar ──────────────────────────────────────────────────
-        var STEPS = [
+        var STEPS = reell ? [
             { n: 1, label: '1 · Antal lösningar' },
-            { n: 2, label: '2 · Kollisionen' },
-            { n: 3, label: '3 · Komplexa rötterna' }
+            { n: 2, label: '2 · Lösningarna' }
+        ] : [
+            { n: 1, label: '1 · Antal lösningar' },
+            { n: 2, label: '2 · Rötterna möts' },
+            { n: 3, label: '3 · Icke-reella rötter' }
         ];
-        var INSTR = {
-            1: 'Gissa först: vad händer med lösningarna när parabeln lyfter över ' +
-               '<em>x</em>-axeln? Dra i parabelns lägsta punkt, eller i glidarna ' +
-               '<em>p</em> och <em>q</em>, och se skärningspunkterna med <em>x</em>-axeln ' +
-               'glida ihop — och till slut försvinna.',
-            2: 'Nu visas det komplexa talplanet under parabeln. Dra <em>q</em> långsamt ' +
-               'uppåt: de två reella rötterna glider mot varandra, möts i en dubbelrot — ' +
-               'och viker sedan av <strong>vinkelrätt</strong>, rakt uppåt och nedåt, som ' +
-               'ett komplexkonjugerat par. Spåret av svaga prickar visar vägen de tagit.',
-            3: 'Rötternas exakta värden skrivs ut nedan. När diskriminanten är negativ ' +
-               'blir lösningarna <em>x</em> = −<em>p</em>/2 ± <em>i</em> · (ett tal) — ' +
-               'konjugatparet är förbundet med en streckad lodrät linje i det komplexa ' +
-               'planet.'
+        var INSTR1 = 'Vad händer med lösningarna när parabeln flyttas uppåt? Gissa först. ' +
+            'Dra sedan i parabelns lägsta punkt eller i glidarna, och följ ' +
+            'skärningspunkterna med <em>x</em>-axeln.';
+        var INSTR = reell ? {
+            1: INSTR1,
+            2: 'Här är talen insatta i <em>pq</em>-formeln. Jämför talet under rottecknet ' +
+               'med grafen: hur många gånger möter parabeln <em>x</em>-axeln?'
+        } : {
+            1: INSTR1,
+            2: 'Diagrammet under parabeln visar rötterna. Den vågräta axeln (Re) visar ' +
+               'realdelen och den lodräta axeln (Im) visar imaginärdelen. Dra <em>q</em> ' +
+               'långsamt uppåt. De reella rötterna möts i en dubbelrot. Sedan får den ena ' +
+               'en positiv och den andra en negativ imaginärdel. De svaga prickarna visar vägen.',
+            3: 'Rötterna skrivs ut nedan. När diskriminanten är negativ innehåller de ' +
+               '<em>i</em>, och de två rötterna är varandras konjugat. Den streckade ' +
+               'linjen visar att de har samma realdel.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -271,13 +251,14 @@
         }
         var legCurve = legendItem(COL.curve, '<em>y</em> = <em>x</em>² + <em>px</em> + <em>q</em>');
         var legReal = legendItem(COL.real, 'reella lösningar');
-        var legComplex = legendItem(COL.complex, 'komplexa lösningar');
+        var legComplex = legendItem(COL.complex, 'icke-reella lösningar');
+        if (reell) legComplex.remove();
 
         // ── Actions: animation + snabbexempel ──────────────────────────────
         var playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'lab-btn';
-        playBtn.textContent = 'Animera q';
+        playBtn.innerHTML = '<span>Animera <em>q</em></span>';
         playBtn.addEventListener('click', function () { startAnim(); });
         actions.appendChild(playBtn);
 
@@ -295,9 +276,9 @@
             });
             actions.appendChild(b);
         }
-        exampleBtn('Exempel: två lösningar', -2, -3);
-        exampleBtn('Exempel: dubbelrot', -2, 1);
-        exampleBtn('Exempel: komplexa lösningar', -2, 4);
+        exampleBtn('Två lösningar', -2, -3);
+        exampleBtn('En lösning', -2, 1);
+        exampleBtn(reell ? 'Inga reella lösningar' : 'Icke-reella lösningar', -2, 5);
 
         // ── Glidare p och q ───────────────────────────────────────────────
         function makeRow(name, min, max, step, get, set) {
@@ -376,7 +357,7 @@
 
         // ── Spår ("rot-banan") ──────────────────────────────────────────
         function pushTrail() {
-            if (state.step < 2) return;
+            if (reell || state.step < 2) return;
             if (lastTrailPQ && Math.hypot(state.p - lastTrailPQ.p, state.q - lastTrailPQ.q) < 0.2) return;
             lastTrailPQ = { p: state.p, q: state.q };
             var info = rootsOf(state.p, state.q);
@@ -396,7 +377,7 @@
             function frame(ts) {
                 if (t0 == null) t0 = ts;
                 var pr = clampNum((ts - t0) / T_MS, 0, 1);
-                state.q = Q_MIN + (Q_MAX - Q_MIN) * pr;
+                state.q = Math.round((Q_MIN + (Q_MAX - Q_MIN) * pr) / Q_STEP) * Q_STEP;
                 rowQ.sync();
                 pushTrail();
                 update();
@@ -460,8 +441,8 @@
             svg.appendChild(svgEl('polygon', { points: (X(XMAX) + 14) + ',' + axisY + ' ' + (X(XMAX) + 4) + ',' + (axisY - 4.5) + ' ' + (X(XMAX) + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: Y(YMIN), x2: axisX, y2: T - 6, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + (T - 14) + ' ' + (axisX - 4.5) + ',' + (T - 4) + ' ' + (axisX + 4.5) + ',' + (T - 4), fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: T + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis, 'data-skala': 'x', 'data-forst': '' }, ['*x']));
+            svg.appendChild(svgVarText({ x: axisX + 10, y: T + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis, 'data-skala': 'y', 'data-forst': '' }, ['*y']));
 
             // Tick-etiketter (varannan enhet). Rot-etiketterna (se längre
             // ner) delar rad med x-tickens siffror (axisY+16) och sträcker
@@ -479,20 +460,48 @@
                 for (var j = 0; j < arr.length; j++) if (Math.abs(v - arr[j]) < (eps || 0.55)) return true;
                 return false;
             }
+            // Ett tal som kurvan går rakt igenom skrivs inte ut
+            var stor = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 13) : 1;
+            function kurvanKorsar(xa, xb, ya, yb) {
+                for (var n = 0; n <= 20; n++) {
+                    var px = xa + (xb - xa) * n / 20, xv = XMIN + (XMAX - XMIN) * (px - L) / PW;
+                    var py = Y(xv * xv + p * xv + q), f0 = n ? forra : py, forra = py;
+                    if (Math.max(f0, py) > ya && Math.min(f0, py) < yb) return true;
+                }
+                return false;
+            }
             for (i = -6; i <= 6; i += 2) {
                 if (i === 0 || nearAny(i, skipX)) continue;
+                if (kurvanKorsar(X(i) - 9 * stor, X(i) + 9 * stor, axisY + 5, axisY + 5 + 13 * stor)) continue;
                 if (sep && (Math.abs(i - info.x1) < 1.7 || Math.abs(i - info.x2) < 1.7)) continue;
                 if (info.kind === 'real' && !sep && (Math.abs(i - info.x1) < 0.55 || Math.abs(i - info.x2) < 0.55)) continue;
                 if (info.kind === 'double') {
-                    var lo = ddir > 0 ? info.x - 0.4 : info.x - 3.3;
-                    var hi = ddir > 0 ? info.x + 3.3 : info.x + 0.4;
+                    var lo = ddir > 0 ? info.x - 0.4 : info.x - 1.9;
+                    var hi = ddir > 0 ? info.x + 1.9 : info.x + 0.4;
                     if (i >= lo && i <= hi) continue;
                 }
-                svg.appendChild(svgVarText({ x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
+                svg.appendChild(svgVarText({ x: X(i), y: axisY + 17, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x' }, [fmtDisp(i, 0)]));
             }
             for (i = -8; i <= 8; i += 2) {
-                if (i === 0) continue;
-                svg.appendChild(svgVarText({ x: axisX - 8, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                if (i === 0 || kurvanKorsar(axisX - 8 - 18 * stor, axisX - 6, Y(i) - 6 * stor, Y(i) + 6 * stor)) continue;
+                svg.appendChild(svgVarText({ x: axisX - 8, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'y' }, [fmtDisp(i, 0)]));
+            }
+
+            // Rotens etikett står utåt från parabeln. Når den över y-axeln
+            // eller utanför bilden kortas den till beteckningen, eller utgår.
+            function rotEtikett(x, sida, index) {
+                var fs = 14 * (window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 14) : 1);
+                var varde = ' ' + likhet(x, 1) + ' ' + fmtDisp(x, 1), x0 = X(x) + sida * 8;
+                function ryms(tecken) {
+                    var x1 = x0 + sida * tecken * 0.56 * fs;
+                    if (x1 < 2 || x1 > W - 2) return false;
+                    return (x0 - axisX) * (x1 - axisX) > 0 && Math.abs(x1 - axisX) > 3;
+                }
+                var full = ryms(1 + index.length + varde.length);
+                if (!full && !(index && ryms(2))) return;
+                svg.appendChild(svgVarText({ x: x0, y: axisY + 18, 'font-size': 14, 'text-anchor': sida > 0 ? 'start' : 'end',
+                    fill: info.kind === 'double' ? COL.zero : COL.real, 'data-skala': 'x', 'data-forst': '' },
+                    ['*x', index + (full ? varde : '')]));
             }
 
             // Klippram + parabeln
@@ -514,11 +523,6 @@
                 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
             }));
 
-            // Kurvetikett i lugn yta uppe till vänster
-            svg.appendChild(svgVarText(
-                { x: L + 8, y: T + 14, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.curve },
-                ['*y', ' = ', '*x', '² + ', '*px', ' + ', '*q']));
-
             // Rotmarkeringar på x-axeln (bara när reella). Etiketterna
             // placeras UTANFÖR rotparet (bort från valleyn mellan dem) —
             // där är parabeln alltid ≥ 0, så en etikett strax under axeln
@@ -530,12 +534,8 @@
                 if (show1) svg.appendChild(svgEl('circle', { cx: X(info.x1), cy: axisY, r: 4.5, fill: COL.real }));
                 if (show2) svg.appendChild(svgEl('circle', { cx: X(info.x2), cy: axisY, r: 4.5, fill: COL.real }));
                 if (sep) {
-                    if (show1) svg.appendChild(svgVarText(
-                        { x: X(info.x1) - 8, y: axisY + 16, 'font-size': 12, 'text-anchor': 'end', fill: COL.real },
-                        ['*x', '₁ = ' + fmtDisp(info.x1, 1)]));
-                    if (show2) svg.appendChild(svgVarText(
-                        { x: X(info.x2) + 8, y: axisY + 16, 'font-size': 12, 'text-anchor': 'start', fill: COL.real },
-                        ['*x', '₂ = ' + fmtDisp(info.x2, 1)]));
+                    if (show1) rotEtikett(info.x1, -1, '₁');
+                    if (show2) rotEtikett(info.x2, 1, '₂');
                 }
             } else if (info.kind === 'double') {
                 // Vid dubbelrot rör kurvan aldrig axeln nedåt (den nuddar
@@ -544,9 +544,7 @@
                 // korsa kurvan — men läggs ändå åt den sida där det finns
                 // mest fri yta innan viewBox-kanten (ddir), så den inte klipps.
                 svg.appendChild(svgEl('circle', { cx: X(info.x), cy: axisY, r: 4.5, fill: COL.zero }));
-                svg.appendChild(svgVarText(
-                    { x: X(info.x) + ddir * 8, y: axisY + 16, 'font-size': 12, 'text-anchor': ddir > 0 ? 'start' : 'end', fill: COL.zero },
-                    ['*x', ' = ' + fmtDisp(info.x, 1) + ' (dubbelrot)']));
+                rotEtikett(info.x, ddir, '');
             }
 
             // Draghandtag: parabelns lägsta punkt (vertex)
@@ -583,8 +581,8 @@
             svg2.appendChild(svgEl('polygon', { points: (L2 + PW2 + 14) + ',' + axisY2 + ' ' + (L2 + PW2 + 4) + ',' + (axisY2 - 4.5) + ' ' + (L2 + PW2 + 4) + ',' + (axisY2 + 4.5), fill: COL.axis }));
             svg2.appendChild(svgEl('line', { x1: axisX2, y1: (T2 + PH2), x2: axisX2, y2: (T2 - 6), stroke: COL.axis, 'stroke-width': 1.6 }));
             svg2.appendChild(svgEl('polygon', { points: axisX2 + ',' + (T2 - 14) + ' ' + (axisX2 - 4.5) + ',' + (T2 - 4) + ' ' + (axisX2 + 4.5) + ',' + (T2 - 4), fill: COL.axis }));
-            svg2.appendChild(svgVarText({ x: (L2 + PW2 + 12), y: axisY2 + 18, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*Re']));
-            svg2.appendChild(svgVarText({ x: axisX2 + 10, y: T2 - 4, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis }, ['*Im']));
+            svg2.appendChild(svgVarText({ x: (L2 + PW2 + 12), y: axisY2 + 18, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis, 'data-skala': 're', 'data-forst': '' }, ['Re']));
+            svg2.appendChild(svgVarText({ x: axisX2 + 10, y: T2 - 4, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis, 'data-skala': 'im', 'data-forst': '' }, ['Im']));
 
             var avoidX = [], avoidY = [];
             if (info.kind === 'real') { avoidX.push(info.x1, info.x2); avoidY.push(0); }
@@ -594,13 +592,13 @@
                 for (var j = 0; j < arr.length; j++) if (Math.abs(v - arr[j]) < 0.35) return true;
                 return false;
             }
-            for (i = -4; i <= 4; i++) {
+            for (i = -4; i <= 3; i++) {   // vid 4 står axelns namn
                 if (i === 0 || nearAny(i, avoidX)) continue;
-                svg2.appendChild(svgVarText({ x: X2(i), y: axisY2 + 15, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
+                svg2.appendChild(svgVarText({ x: X2(i), y: axisY2 + 17, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 're' }, [fmtDisp(i, 0)]));
             }
             for (i = -3; i <= 3; i++) {
                 if (i === 0 || nearAny(i, avoidY)) continue;
-                svg2.appendChild(svgVarText({ x: axisX2 - 7, y: Y2(i) + 3.5, 'font-size': 10.5, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                svg2.appendChild(svgVarText({ x: axisX2 - 7, y: Y2(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'im' }, [fmtDisp(i, 0)]));
             }
 
             // Klippram + spår
@@ -637,16 +635,16 @@
             if (info.kind === 'real') {
                 g.appendChild(svgEl('circle', { cx: X2(info.x1), cy: axisY2, r: 5, fill: COL.real }));
                 g.appendChild(svgEl('circle', { cx: X2(info.x2), cy: axisY2, r: 5, fill: COL.real }));
-                svg2.appendChild(svgVarText({ x: X2(info.x1), y: axisY2 + 20, 'font-size': 12, 'text-anchor': 'middle', fill: COL.real }, ['*x', '₁']));
-                svg2.appendChild(svgVarText({ x: X2(info.x2), y: axisY2 + 20, 'font-size': 12, 'text-anchor': 'middle', fill: COL.real }, ['*x', '₂']));
+                svg2.appendChild(svgVarText({ x: X2(info.x1), y: axisY2 + 21, 'font-size': 14, 'text-anchor': 'middle', fill: COL.real, 'data-skala': 're', 'data-forst': '' }, ['*x', '₁']));
+                svg2.appendChild(svgVarText({ x: X2(info.x2), y: axisY2 + 21, 'font-size': 14, 'text-anchor': 'middle', fill: COL.real, 'data-skala': 're', 'data-forst': '' }, ['*x', '₂']));
             } else if (info.kind === 'complex') {
                 g.appendChild(svgEl('circle', { cx: X2(info.re), cy: Y2(info.im), r: 5, fill: COL.complex }));
                 g.appendChild(svgEl('circle', { cx: X2(info.re), cy: Y2(-info.im), r: 5, fill: COL.complex }));
-                svg2.appendChild(svgVarText({ x: X2(info.re) + 10, y: Y2(info.im) + 4, 'font-size': 12, 'text-anchor': 'start', fill: COL.complex }, ['*x', '₁']));
-                svg2.appendChild(svgVarText({ x: X2(info.re) + 10, y: Y2(-info.im) + 4, 'font-size': 12, 'text-anchor': 'start', fill: COL.complex }, ['*x', '₂']));
+                svg2.appendChild(svgVarText({ x: X2(info.re) + 10, y: Y2(info.im) + 5, 'font-size': 14, 'text-anchor': 'start', fill: COL.complex }, ['*x', '₁']));
+                svg2.appendChild(svgVarText({ x: X2(info.re) + 10, y: Y2(-info.im) + 5, 'font-size': 14, 'text-anchor': 'start', fill: COL.complex }, ['*x', '₂']));
             } else {
                 g.appendChild(svgEl('circle', { cx: X2(info.x), cy: axisY2, r: 5, fill: COL.zero }));
-                svg2.appendChild(svgVarText({ x: X2(info.x), y: axisY2 + 20, 'font-size': 12, 'text-anchor': 'middle', fill: COL.zero }, ['*x', '₁,₂']));
+                svg2.appendChild(svgVarText({ x: X2(info.x), y: axisY2 + 21, 'font-size': 14, 'text-anchor': 'middle', fill: COL.zero, 'data-skala': 're', 'data-forst': '' }, ['*x', '₁,₂']));
             }
         }
 
@@ -664,48 +662,52 @@
             var col = kindColor(info.kind === 'double' ? 'zero' : info.kind);
             formelDisc.style.color = col;
             katexInto(formelDisc,
-                '\\left(\\dfrac{p}{2}\\right)^2 - q = ' + sqTex(half, 1) + subTermTex(state.q, 1) +
-                ' = ' + fmtTex(D, 2));
+                '\\left(\\dfrac{p}{2}\\right)^2 - q = ' + sqTex(half, 2) + subTermTex(state.q, 1) +
+                ' = ' + fmtTex(D, 4));
 
-            var kindWord = info.kind === 'real' ? 'positiv' : info.kind === 'complex' ? 'negativ' : 'noll';
+            var kindWord = info.kind === 'real' ? 'positiv' : info.kind === 'complex' ? 'negativ' : '0';
             var solText = info.kind === 'real' ? 'två reella lösningar' :
-                info.kind === 'complex' ? 'inga reella lösningar (två komplexa)' : 'en lösning (dubbelrot)';
+                info.kind === 'complex' ? 'inga reella lösningar' : 'en lösning';
             statusNote.style.color = col;
-            statusNote.innerHTML = 'Diskriminanten är <strong>' + kindWord + '</strong> — ekvationen har ' +
-                '<strong>' + solText + '</strong>.';
+            statusNote.innerHTML = 'Diskriminanten är <strong>' + kindWord + '</strong>. Ekvationen har ' +
+                '<strong>' + solText + '</strong>' +
+                (info.kind === 'double' ? ', en dubbelrot' : info.kind === 'complex' && !reell ? ' men två icke-reella' : '') + '.';
 
-            if (state.step === 3) {
-                formelRoots.style.display = '';
-                formelRoots.style.color = col;
-                if (info.kind === 'double') {
-                    katexInto(formelRoots, 'x = -\\dfrac{p}{2} = ' + fmtTex(info.x, 1) + '\\quad(\\text{dubbelrot})');
-                } else if (info.kind === 'real') {
-                    katexInto(formelRoots,
-                        'x = -\\dfrac{p}{2} \\pm \\sqrt{\\left(\\dfrac{p}{2}\\right)^2-q} = ' +
-                        fmtTex(-half, 1) + ' \\pm ' + fmtTex(info.sqrtD, 2) +
-                        ' \\;\\Rightarrow\\; x_1 = ' + fmtTex(info.x1, 2) + ',\\ x_2 = ' + fmtTex(info.x2, 2));
-                } else {
-                    katexInto(formelRoots,
-                        'x = -\\dfrac{p}{2} \\pm i\\sqrt{q-\\left(\\dfrac{p}{2}\\right)^2} = ' +
-                        fmtTex(-half, 1) + ' \\pm ' + fmtTex(info.im, 2) + 'i');
-                }
+            var visaRot = state.step === (reell ? 2 : 3);
+            formelRoots.style.display = visaRot ? '' : 'none';
+            if (!visaRot) return;
+            formelRoots.style.color = col;
+            // −p/2 skrivs inte ut när det är 0
+            var bas = Math.abs(half) < 1e-9 ? '' : fmtTex(-half, 2) + ' ';
+            var rad = bas + '\\pm \\sqrt{' + fmtTex(info.D, 4) + '}';
+            var tex;
+            if (info.kind === 'double') {
+                tex = 'x = ' + (bas ? rad + ' = ' : '\\pm \\sqrt{0} = ') + fmtTex(info.x, 2);
+            } else if (info.kind === 'real') {
+                tex = '\\begin{gathered} x = ' + rad + ' \\\\[4pt] x_1 ' + texLikhet(info.x1) + '\\qquad x_2 ' + texLikhet(info.x2) + '\\end{gathered}';
+            } else if (reell) {
+                tex = 'x = ' + rad;
             } else {
-                formelRoots.style.display = 'none';
+                var im = fmtTex(info.im, 2);
+                tex = 'x = -\\dfrac{p}{2} \\pm i\\sqrt{q-\\left(\\dfrac{p}{2}\\right)^2} ' +
+                    (likhet(info.im, 2) === '=' ? '= ' : '\\approx ') + bas + '\\pm ' + (im === '1' ? '' : im) + 'i';
             }
+            katexInto(formelRoots, tex);
         }
+        function texLikhet(v) { return (likhet(v, 2) === '=' ? '= ' : '\\approx ') + fmtTex(v, 2); }
 
         // ── Master-uppdatering ──────────────────────────────────────────
         function update() {
             stepBtns.forEach(function (b, i) { b.classList.toggle('active', state.step === i + 1); });
             instr.innerHTML = INSTR[state.step];
 
-            legComplex.style.display = state.step >= 2 ? '' : 'none';
-
-            scene2.style.display = state.step >= 2 ? '' : 'none';
+            var plan = !reell && state.step >= 2;
+            legComplex.style.display = plan ? '' : 'none';
+            scene2.style.display = plan ? '' : 'none';
 
             var info = rootsOf(state.p, state.q);
             drawParabola(info);
-            if (state.step >= 2) drawComplex(info);
+            if (plan) drawComplex(info);
             updateFormulas(info);
         }
 
@@ -720,7 +722,6 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma2c-2.6'] = api;
-    window.VISUALISERINGAR['ma4-4.3'] = api;
+    window.VISUALISERINGAR['ma2c-2.6'] = { mount: function (el) { return mount(el, true); } };
+    window.VISUALISERINGAR['ma4-4.3'] = { mount: function (el) { return mount(el, false); } };
 })();

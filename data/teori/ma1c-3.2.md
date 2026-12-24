@@ -9,66 +9,64 @@ section: '3.2'
 
 # Förändringsfaktor
 
-En faktor som anger hur mycket något har förändrats kallas
-**förändringsfaktor** och kan användas för att snabbt beräkna nya värden
-vid procentuella förändringar.
+Ett par skor kostar 200 kr, och priset höjs till 250 kr. Det nya priset är
+$\dfrac{250}{200} = 1{,}25$ gånger så stort som det gamla. Talet 1,25 kallas
+**förändringsfaktor**. Den talar om vad det gamla värdet ska multipliceras
+med för att vi ska få det nya. I uträkningar förkortar vi den ibland *ff*.
 
 ::: formel "Förändringsfaktor, nya och gamla värdet"
 $$
-\begin{gathered}
 \text{förändringsfaktor} = \frac{\text{nya värdet}}{\text{gamla värdet}}
-\\[0.7em]
-\Longleftrightarrow
-\\[0.7em]
+$$
+
+Löser vi ut det nya eller det gamla värdet får vi
+
+$$
 \text{nya värdet} = \text{förändringsfaktor} \cdot \text{gamla värdet}
-\\[0.7em]
-\Longleftrightarrow
-\\[0.7em]
+$$
+
+$$
 \text{gamla värdet} = \frac{\text{nya värdet}}{\text{förändringsfaktor}}
-\end{gathered}
 $$
 :::
 
-Vi kan alltså få det nya värdet med en enda enkel uträkning om vi vet
-förändringsfaktorn. Vet vi i stället det nya värdet och förändringsfaktorn
-får vi det gamla värdet genom att dividera det nya värdet med
-förändringsfaktorn.
+Känner vi förändringsfaktorn får vi alltså det nya värdet med en enda
+uträkning. Är det i stället det gamla värdet som söks dividerar vi det nya
+värdet med förändringsfaktorn.
 
 ::: formel "Bestämma förändringsfaktorn"
-Förändringsfaktorn fås genom att lägga till ändringen i procentform
-till 100 % (100 % står för det vi har från början) och sedan göra om till
-decimalform. Man kan också direkt lägga till ändringen i decimalform till 1,
+Det vi har från början är 100 %. Vid en ökning lägger vi till ändringen till
+100 %, och vid en minskning drar vi bort den. Sedan gör vi om till
+decimalform. Vi kan också räkna i decimalform direkt och utgå från 1,
 eftersom 100 % = 1.
 
+Ökning med $p\ \%$:
+
 $$
-\begin{gathered}
-\text{ökning med } p\ \%\text{:} \quad \text{förändringsfaktor} = 1 + \frac{p}{100}
-\\[0.7em]
-\text{minskning med } p\ \%\text{:} \quad \text{förändringsfaktor} = 1 - \frac{p}{100}
-\end{gathered}
+\text{förändringsfaktor} = 1 + \frac{p}{100}
+$$
+
+Minskning med $p\ \%$:
+
+$$
+\text{förändringsfaktor} = 1 - \frac{p}{100}
 $$
 :::
 
-Exempel:
+Tabellen visar några förändringar och deras förändringsfaktorer, först i
+procentform och sedan i decimalform:
 
-| Förändring | Förändringsfaktor (procentform) | Förändringsfaktor (decimalform) |
+| Förändring | Procentform | Decimalform |
 | --- | --- | --- |
-| + 5 % | 100 % + 5 % = 105 % | 1 + 0,05 = 1,05 |
-| + 27 % | 100 % + 27 % = 127 % | 1 + 0,27 = 1,27 |
-| + 140 % | 100 % + 140 % = 240 % | 1 + 1,40 = 2,40 |
-| − 4 % | 100 % − 4 % = 96 % | 1 − 0,04 = 0,96 |
-| − 25 % | 100 % − 25 % = 75 % | 1 − 0,25 = 0,75 |
+| + 5 % | 100 % + 5 %<br>= 105 % | 1 + 0,05<br>= 1,05 |
+| + 27 % | 100 % + 27 %<br>= 127 % | 1 + 0,27<br>= 1,27 |
+| + 140 % | 100 % + 140 %<br>= 240 % | 1 + 1,40<br>= 2,40 |
+| − 4 % | 100 % − 4 %<br>= 96 % | 1 − 0,04<br>= 0,96 |
+| − 25 % | 100 % − 25 %<br>= 75 % | 1 − 0,25<br>= 0,75 |
 
-Förändringsfaktorn är alltid ett tal som är **större än eller lika med 0**.
-Ett värde kan som mest minska med 100 %, och då blir förändringsfaktorn
-$1 - 1 = 0$. Någon negativ förändringsfaktor finns alltså inte.
-
-Ibland jämför vi två värden procentuellt och då är det inte alltid
-självklart vad som är "nya värdet" och "gamla värdet".
-
-::: formel "Jämförelser"
-Vid jämförelser motsvarar det vi JÄMFÖR MED det gamla värdet.
-:::
+En ökning ger en förändringsfaktor som är större än 1, och en minskning ger
+en som är mindre än 1. Förändringsfaktorn kan aldrig bli negativ. Ett värde kan som mest minska med 100 %, och då blir förändringsfaktorn
+$1 - 1 = 0$.
 
 ::: exempel "Exempel 1 — Prissänkning (Grund)"
 hjälpmedel: utan
@@ -122,7 +120,53 @@ $(132\ \% - 100\ \%) = 32\ \%$.
 :::
 :::
 
-::: exempel "Exempel 3 — Jämföra två butiker (Mellan)"
+::: exempel "Exempel 3 — Bestäm det gamla värdet (Mellan)"
+hjälpmedel: utan
+**Priset på en cykelhjälm sänks med 30 %. Efter sänkningen kostar hjälmen
+490 kr. Vad kostade den före sänkningen?**
+
+::: handskrift
+typ: gamlavardet
+:::
+
+::: textlosning
+Sänkningen med 30 % är räknad på det gamla priset, som vi inte känner. Därför
+går det inte att lägga till 30 % av 490 kr. Vi bestämmer i stället
+förändringsfaktorn:
+
+$$
+100\ \% - 30\ \% = 70\ \% = 0{,}70
+$$
+
+Det nya värdet är 490 kr, och vi löser ut det gamla värdet ur formeln för
+förändringsfaktorn:
+
+$$
+\text{förändringsfaktor} \cdot \text{gamla värdet} = \text{nya värdet}
+\quad \Longleftrightarrow \quad
+\text{gamla värdet} = \frac{\text{nya värdet}}{\text{förändringsfaktor}}
+$$
+
+Insättning ger
+
+$$
+\text{gamla värdet} = \frac{490\ \mathrm{kr}}{0{,}70} = 700\ \mathrm{kr}
+$$
+
+Kontroll: $0{,}70 \cdot 700 = 490$.
+
+**Svar:** 700 kr
+:::
+:::
+
+När vi jämför två värden med varandra finns det inte alltid något som är
+nytt eller gammalt. Då avgör frågan vilket värde som ska stå i nämnaren.
+
+::: formel "Jämföra två värden"
+Det vi **jämför med** motsvarar det gamla värdet.
+:::
+
+::: exempel "Exempel 4 — Jämföra två butiker (Mellan)"
 hjälpmedel: räknare
 **Butik A säljer en chokladkaka för 18 kr. Butik B säljer en likadan
 chokladkaka för 22 kr. Hur många procent<br>a) dyrare är chokladkakan i
@@ -144,7 +188,7 @@ $$
 \ \Longrightarrow\ 22\ \%\ \text{dyrare}
 $$
 
-**Svar:** 22 % dyrare.
+**Svar:** 22 % dyrare
 
 **b)** Nu *jämför vi med butik B*, så B:s pris (22 kr) står i nämnaren:
 
@@ -156,21 +200,61 @@ $$
 
 **Svar:** 18 % billigare
 
-Lägg märke till att svaren i a) och b) *inte* är samma tal — procentsatsen
-beror på vad vi jämför med!
+Lägg märke till att svaren i a) och b) är olika. Procentsatsen beror på vad vi
+jämför med.
+:::
+:::
+
+## Procent och procentenheter
+
+Många uppgifter i nyheter och statistik är redan procentsatser, till exempel
+ett partis andel av rösterna eller räntan på ett lån. Ändras en procentsats kan
+ändringen anges på två sätt: i **procentenheter** eller i procent.
+
+::: formel "Procentenheter"
+Skillnaden mellan två procentsatser anges i **procentenheter**.
+:::
+
+::: exempel "Exempel 5 — Procent eller procentenheter? (Mellan)"
+hjälpmedel: utan
+**På en skola ökade andelen elever som äter vegetarisk lunch från 16 % till
+20 %.<br>a) Med hur många procentenheter ökade andelen?<br>b) Med hur många
+procent ökade andelen?**
+
+::: handskrift
+typ: procentenheter
+:::
+
+::: textlosning
+**a)** Skillnaden mellan procentsatserna är
+
+$$
+20\ \% - 16\ \% = 4\ \text{procentenheter}
+$$
+
+**Svar:** 4 procentenheter
+
+**b)** Nu ska ökningen jämföras med det gamla värdet, 16 %. Vi bestämmer
+förändringsfaktorn:
+
+$$
+\text{förändringsfaktor} = \frac{\text{nya värdet}}{\text{gamla värdet}}
+= \frac{20}{16} = 1{,}25 = 125\ \%
+$$
+
+Andelen har ökat med $125\ \% - 100\ \% = 25\ \%$.
+
+**Svar:** 25 %
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Förändringsfaktor"
-- Ett tal som anger hur mycket något förändrats.
-- $\text{förändringsfaktor}
-  = \dfrac{\text{nya värdet}}{\text{gamla värdet}}$
-- $\text{nya värdet}
-  = \text{förändringsfaktor} \cdot \text{gamla värdet}$
-- $\text{gamla värdet}
-  = \dfrac{\text{nya värdet}}{\text{förändringsfaktor}}$
+- Talet som det gamla värdet multipliceras med.
+- $\text{förändringsfaktor}$ $= \dfrac{\text{nya värdet}}{\text{gamla värdet}}$
+- $\text{nya värdet}$ $= \text{förändringsfaktor}$ $\cdot\ \text{gamla värdet}$
+- $\text{gamla värdet}$ $= \dfrac{\text{nya värdet}}{\text{förändringsfaktor}}$
 :::
 
 ::: sampunkt "Bestämma faktorn"
@@ -183,15 +267,15 @@ beror på vad vi jämför med!
 ::: sampunkt "Tolka faktorn"
 - Faktor **större än 1**: ökning.
 - Faktor **mindre än 1**: minskning.
-- Faktorn är alltid **större än eller lika med 0**.
+- Faktorn är **aldrig negativ**.
 - Faktorn 1,32 betyder en ökning med 32 %, faktorn 0,75 en minskning med
   25 %.
 :::
 
-::: sampunkt "Vid jämförelser"
-- **Det du jämför MED är det gamla värdet**, alltså nämnaren.
-- Därför blir svaren olika åt olika håll: 22 kr är 22 % dyrare än 18 kr,
-  medan 18 kr är 18 % billigare än 22 kr.
-- Läs frågan noga och avgör vilket värde som är jämförelsen.
+::: sampunkt "Jämföra och procentenheter"
+- Det du **jämför med** är det gamla värdet och står i nämnaren.
+- 22 kr är 22 % dyrare än 18 kr, men 18 kr är 18 % billigare än 22 kr.
+- Skillnaden mellan två procentsatser anges i **procentenheter**. Från 16 %
+  till 20 % är 4 procentenheter, men ökningen är 25 %.
 :::
 :::

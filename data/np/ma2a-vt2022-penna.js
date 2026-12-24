@@ -28,7 +28,7 @@
   var V = HK.verktyg;
   var mathTools = V.mathTools, mkTanke = V.mkTanke, mkEkvOp = V.mkEkvOp,
       mkMultIn = V.mkMultIn, forritad = V.forritad, humanize = V.humanize,
-      expFrac = V.expFrac, BLUE = V.BLUE;
+      BLUE = V.BLUE;
 
   function reg(nr, fn) { HK.registrera('ma2a-vt2022-u' + nr, fn); }
 
@@ -221,15 +221,21 @@
 
     /* a) */
     tanke(20, [
-      [['21 är ingen femtepotens, så det']],
-      [['exakta svaret får stå som en']],
-      [['potens.']]
+      [['5 är udda: en lösning. Jag drar']],
+      [['femteroten ur båda led.']]
     ], 0);
     y = 200;
     T.str('a) x^5=21', padL, y);
     T.stepEnd();
-    y += 3.4 * F;
-    rubrik(T, F, 'Upphöjer båda led till 1/5', y);
+    y += 3.8 * F;
+    rubrik(T, F, 'Drar femteroten ur båda led', y, 1.7);
+    T.rot('21', T.str('x=', padL, y) + 0.15 * F, y, 5);
+    T.stepEnd();
+    tanke(y, [
+      [['Svaret ska vara exakt. Roten kan']],
+      [['skrivas som en potens.']]
+    ]);
+    y += 2.6 * F;
     T.str('x=21^1^/^5', padL, y);
     T.stepEnd();
     y += 2.4 * F;
@@ -260,8 +266,14 @@
     T.str('x^1^1=2', padL, y);
     regelGom(T, n);
     T.stepEnd();
-    y += 3.4 * F;
-    rubrik(T, F, 'Upphöjer båda led till 1/11', y);
+    tanke(y, [
+      [['11 är också udda: en lösning.']]
+    ]);
+    y += 3.8 * F;
+    rubrik(T, F, 'Drar elfteroten ur båda led', y, 1.7);
+    T.rot('2', T.str('x=', padL, y) + 0.15 * F, y, 11);
+    T.stepEnd();
+    y += 2.6 * F;
     T.str('x=2^1^/^1^1', padL, y);
     T.stepEnd();
     y += 2.4 * F;
@@ -705,11 +717,12 @@
     T.stepEnd();
     tanke(y, [
       [['1,5 gånger 1/1,5 är 1, så då']],
-      [['står B ensamt.']]
+      [['står B ensamt. B är aldrig']],
+      [['negativt: en lösning.']]
     ]);
     y += 3.8 * F;
     rubrik(T, F, 'Upphöjer båda led till 1/1,5', y);
-    T.str('B=42,080...^1^/^1^,^5', padL, y);
+    T.str('B=(42,080...)^1^/^1^,^5', padL, y);
     T.stepEnd();
     y += 2.4 * F;
     T.str('B=12,09...≈12', padL, y);
@@ -745,14 +758,16 @@
     T.stepEnd();
 
     tanke(y, [
-      [['Jag behåller många decimaler.']],
-      [['Annars kan årtalet bli fel.']]
+      [['a är alltid positiv, så ± behövs']],
+      [['inte. Jag behåller många']],
+      [['decimaler, annars kan årtalet']],
+      [['bli fel.']]
     ], 1.05);
     y += 4.6 * F;
-    rubrik(T, F, 'Upphöjer båda led till 1/12', y, 2.2);
+    rubrik(T, F, 'Drar tolfteroten ur båda led', y, 2.2);
     xx = T.str('a=', padL, y);
     xx = T.parenFrac('2967', '1411', null, xx, y);
-    xx = expFrac(T, F, '1', '12', xx, y - 0.62 * F);
+    xx = T.str('^1^/^1^2', xx, y - 0.62 * F);
     T.str('=1,06389...', xx + 0.06 * F, y);
     T.stepEnd();
 
@@ -777,9 +792,10 @@
     T.stepEnd();
 
     tanke(y, [
-      [['20 år ger ungefär 4870 tigrar']],
-      [['och 21 år ungefär 5181. Antalet']],
-      [['5000 nås alltså under det året.']]
+      [['Kontroll: 20 år ger ungefär']],
+      [['4870 tigrar och 21 år ungefär']],
+      [['5181. Antalet 5000 nås alltså']],
+      [['under det året.']]
     ]);
     y += 3.8 * F;
     rubrik(T, F, '20,4 år efter början av 2006', y);

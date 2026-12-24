@@ -1,6 +1,6 @@
 ---
 id: ma1a-4.2
-title: Promille, ppm och procentenheter
+title: 'Promille, ppm och procentenheter'
 course: Matematik nivå 1a
 chapter: Procent
 chapterNumber: 4
@@ -9,29 +9,38 @@ section: '4.2'
 
 # Promille, ppm och procentenheter
 
-När en andel är mycket liten blir procenttalet krångligt att läsa, till
-exempel 0,3 % eller 0,0002 %. Då används i stället **promille** (‰), som
-betyder tusendelar, eller **ppm**, som betyder miljondelar. Förkortningen
-ppm kommer från engelskans *parts per million*, delar per miljon. Promille
-används bland annat för lutningar på rör och uppfarter, och ppm för små
-halter, till exempel av fluorid i tandkräm eller koldioxid i luften.
+Är en andel mycket liten blir den krånglig att skriva i procent, till
+exempel 0,3 % eller 0,0002 %. Då delar man in det hela i fler och mindre
+delar än hundradelar.
 
-::: formel "Procent, promille och ppm"
-| Andel | Bråkform | Decimalform |
-| --- | --- | --- |
-| 1 % | $\dfrac{1}{100}$ | 0,01 |
-| 1 ‰ | $\dfrac{1}{1\,000}$ | 0,001 |
-| 1 ppm | $\dfrac{1}{1\,000\,000}$ | 0,000 001 |
+## Promille
 
-Vi räknar på samma sätt som med procent: andelen är delen delat med det
-hela. Andelen i decimalform gör vi om genom att multiplicera med 100 för
-procent, med 1 000 för promille och med 1 000 000 för ppm.
+**Promille** (‰) betyder tusendelar. 1 ‰ är en tiondel av 1 %.
+
+::: figur
+<svg viewBox="0 0 300 164" width="356" height="195" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En kvadrat delad i hundra rutor. En av rutorna är 1 procent. Bredvid är den rutan förstorad och delad i tio remsor. En remsa är 1 promille."><rect x="8" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="14" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="26" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="38" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="50" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="50" width="12" height="12" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="62" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="74" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="86" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="98" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="110" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="20" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="32" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="44" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="56" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="68" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="80" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="104" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="116" y="122" width="12" height="12" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="14" width="120" height="120" fill="none" stroke="#1f2933" stroke-width="1.8"/><rect x="116" y="50" width="12" height="12" fill="none" stroke="#b8480f" stroke-width="2"/><line x1="128" y1="50" x2="190" y2="14" stroke="#b8480f" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="128" y1="62" x2="190" y2="104" stroke="#b8480f" stroke-width="1.2" stroke-dasharray="4 3"/><rect x="190" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="199" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="208" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="217" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="226" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="235" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="244" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="253" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="262" y="14" width="9" height="90" fill="#fdebdc" stroke="#9aa3ad" stroke-width="0.8"/><rect x="271" y="14" width="9" height="90" fill="#e8762c" stroke="#9aa3ad" stroke-width="0.8"/><rect x="190" y="14" width="90" height="90" fill="none" stroke="#b8480f" stroke-width="2"/><text x="68" y="154" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2933">1 ruta = 1 %</text><text x="235" y="126" font-size="16" text-anchor="middle" font-weight="600" fill="#b8480f">1 remsa = 1 ‰</text></svg>
+
+En av de hundra rutorna är 1 %. Delas rutan i tio lika stora remsor är varje remsa 1 ‰.
 :::
 
-::: exempel "Exempel 1 — Andelen i promille"
+Vi räknar på samma sätt som med procent. Andelen är delen delat med det
+hela. Skillnaden är att vi multiplicerar decimalformen med 1 000 för att få
+promille, i stället för med 100.
+
+Promille används bland annat för lutningar. Lutningen är höjdskillnaden
+delad med längden. Lutar ett rör 10 ‰ sjunker det 10 mm på varje meter,
+eftersom 1 m är 1 000 mm.
+
+::: figur
+<svg viewBox="0 0 300 130" width="356" height="154" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Ett rör som lutar nedåt åt höger. På 1 meter sjunker röret 10 millimeter."><line x1="22" y1="38" x2="222" y2="38" stroke="#1f2933" stroke-width="1.2"/><polygon points="22,38 29,34.5 29,41.5" fill="#1f2933"/><polygon points="222,38 215,34.5 215,41.5" fill="#1f2933"/><line x1="22" y1="32" x2="22" y2="48" stroke="#1f2933" stroke-width="1.2"/><line x1="222" y1="32" x2="222" y2="100" stroke="#1f2933" stroke-width="1.2"/><text x="122" y="28" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2933">1 m</text><polygon points="22,52 222,82 222,102 22,72" fill="#c9d3dc" stroke="#1f2933" stroke-width="1.8" stroke-linejoin="round"/><polygon points="22,63 222,93 222,102 22,72" fill="#7fb2e0"/><polygon points="22,52 222,82 222,102 22,72" fill="none" stroke="#1f2933" stroke-width="1.8" stroke-linejoin="round"/><line x1="22" y1="72" x2="246" y2="72" stroke="#1f2933" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="222" y1="102" x2="246" y2="102" stroke="#1f2933" stroke-width="1.1"/><line x1="238" y1="74" x2="238" y2="100" stroke="#b8480f" stroke-width="1.4"/><polygon points="238,72 234.5,79 241.5,79" fill="#b8480f"/><polygon points="238,102 234.5,95 241.5,95" fill="#b8480f"/><text x="250" y="93" font-size="16" font-weight="600" fill="#b8480f">10 mm</text></svg>
+
+Röret lutar 10 ‰. Lutningen är ritad större än den är.
+:::
+
+::: exempel "Exempel 1 — Andelen i promille (Grund)"
 hjälpmedel: räknare
 ::: variant standard
-**En stad med 32 000 invånare har 96 nyfödda barn under ett kvartal. Hur många promille av invånarna är det?**
+**8 000 personer springer ett motionslopp. 24 av dem behöver hjälp av sjukvårdare. Hur många promille av löparna behöver hjälp?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -42,21 +51,23 @@ variant: standard
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{96}{32\,000} = 0{,}003
+\text{andelen} = \dfrac{24}{8\,000} = 0{,}003
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}003 = 0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
+0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
 $$
+
+Kontroll: 1 ‰ av 8 000 är 8, och $3 \cdot 8 = 24$.
 
 **Svar:** 3 ‰
 :::
 :::
 
 ::: variant barn
-**På en skolfest säljs 800 lotter. 4 av lotterna vinner ett pris. Hur många promille av lotterna vinner?**
+**Ett lekland har 6 000 besökare på en månad. 18 av dem gör sig illa. Hur många promille av besökarna gör sig illa?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -67,21 +78,23 @@ variant: barn
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{4}{800} = 0{,}005
+\text{andelen} = \dfrac{18}{6\,000} = 0{,}003
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}005 = 0{,}005 \cdot 1\,000\ \text{‰} = 5\ \text{‰}
+0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
 $$
 
-**Svar:** 5 ‰
+Kontroll: 1 ‰ av 6 000 är 6, och $3 \cdot 6 = 18$.
+
+**Svar:** 3 ‰
 :::
 :::
 
 ::: variant bygg
-**En garageuppfart är 18 m lång, och den ena änden ligger 0,27 m högre än den andra. Lutningen är höjdskillnaden som andel av längden. Hur många promille lutar uppfarten?**
+**En dräneringsledning är 20 m lång. Den ena änden ligger 0,1 m lägre än den andra. Hur många promille lutar ledningen?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -89,24 +102,26 @@ variant: bygg
 :::
 
 ::: textlosning
-Andelen är delen delat med det hela:
+Lutningen är höjdskillnaden delad med längden. Höjdskillnaden är alltså delen, och längden är det hela:
 
 $$
-\text{andelen} = \dfrac{0{,}27}{18} = 0{,}015
+\text{andelen} = \dfrac{0{,}1}{20} = 0{,}005
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}015 = 0{,}015 \cdot 1\,000\ \text{‰} = 15\ \text{‰}
+0{,}005 \cdot 1\,000\ \text{‰} = 5\ \text{‰}
 $$
 
-**Svar:** 15 ‰
+Kontroll: 1 ‰ av 20 är 0,02, och $5 \cdot 0{,}02 = 0{,}1$.
+
+**Svar:** 5 ‰
 :::
 :::
 
 ::: variant el
-**Ett solcellsföretag installerade 2 000 solpaneler. 7 av panelerna gick sönder under det första året. Hur många promille av panelerna gick sönder?**
+**Ett solcellsföretag har monterat 2 000 solpaneler. 8 av panelerna går sönder under det första året. Hur många promille av panelerna går sönder?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -117,21 +132,23 @@ variant: el
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{7}{2\,000} = 0{,}0035
+\text{andelen} = \dfrac{8}{2\,000} = 0{,}004
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}0035 = 0{,}0035 \cdot 1\,000\ \text{‰} = 3{,}5\ \text{‰}
+0{,}004 \cdot 1\,000\ \text{‰} = 4\ \text{‰}
 $$
 
-**Svar:** 3,5 ‰
+Kontroll: 1 ‰ av 2 000 är 2, och $4 \cdot 2 = 8$.
+
+**Svar:** 4 ‰
 :::
 :::
 
 ::: variant fordon
-**En däckverkstad monterade 6 000 däck. 9 av däcken reklamerades. Hur många promille av däcken reklamerades?**
+**En däckverkstad har sålt 6 000 däck. 12 av däcken reklameras. Hur många promille av däcken reklameras?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -142,21 +159,23 @@ variant: fordon
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{9}{6\,000} = 0{,}0015
+\text{andelen} = \dfrac{12}{6\,000} = 0{,}002
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}0015 = 0{,}0015 \cdot 1\,000\ \text{‰} = 1{,}5\ \text{‰}
+0{,}002 \cdot 1\,000\ \text{‰} = 2\ \text{‰}
 $$
 
-**Svar:** 1,5 ‰
+Kontroll: 1 ‰ av 6 000 är 6, och $2 \cdot 6 = 12$.
+
+**Svar:** 2 ‰
 :::
 :::
 
 ::: variant frisor
-**En grossist sålde 2 500 förpackningar hårfärg. 5 förpackningar lämnades tillbaka. Hur många promille av förpackningarna lämnades tillbaka?**
+**En grossist har sålt 2 500 förpackningar hårfärg till salonger. 5 av förpackningarna lämnas tillbaka. Hur många promille av förpackningarna lämnas tillbaka?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -173,15 +192,17 @@ $$
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}002 = 0{,}002 \cdot 1\,000\ \text{‰} = 2\ \text{‰}
+0{,}002 \cdot 1\,000\ \text{‰} = 2\ \text{‰}
 $$
+
+Kontroll: 1 ‰ av 2 500 är 2,5, och $2 \cdot 2{,}5 = 5$.
 
 **Svar:** 2 ‰
 :::
 :::
 
 ::: variant handel
-**En livsmedelsbutik säljer 16 000 ägg i månaden. 40 av äggen går sönder innan de säljs. Hur många promille av äggen går sönder?**
+**En livsmedelsbutik köper in 16 000 ägg på en månad. 48 av äggen går sönder. Hur många promille av äggen går sönder?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -192,21 +213,23 @@ variant: handel
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{40}{16\,000} = 0{,}0025
+\text{andelen} = \dfrac{48}{16\,000} = 0{,}003
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}0025 = 0{,}0025 \cdot 1\,000\ \text{‰} = 2{,}5\ \text{‰}
+0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
 $$
 
-**Svar:** 2,5 ‰
+Kontroll: 1 ‰ av 16 000 är 16, och $3 \cdot 16 = 48$.
+
+**Svar:** 3 ‰
 :::
 :::
 
 ::: variant hotell
-**Ett hotell hade 6 000 gästnätter under en månad. 18 gäster klagade på städningen. Hur många promille av gästnätterna gav ett klagomål?**
+**Ett hotell har 6 000 gäster på en månad. 18 av gästerna klagar på städningen. Hur många promille av gästerna klagar?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -223,15 +246,17 @@ $$
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}003 = 0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
+0{,}003 \cdot 1\,000\ \text{‰} = 3\ \text{‰}
 $$
+
+Kontroll: 1 ‰ av 6 000 är 6, och $3 \cdot 6 = 18$.
 
 **Svar:** 3 ‰
 :::
 :::
 
 ::: variant industri
-**En fabrik tillverkade 12 000 detaljer. 54 detaljer kasserades. Hur många promille av detaljerna kasserades?**
+**En fabrik tillverkar 12 000 detaljer. 48 av detaljerna kasseras. Hur många promille av detaljerna kasseras?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -242,21 +267,23 @@ variant: industri
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{54}{12\,000} = 0{,}0045
+\text{andelen} = \dfrac{48}{12\,000} = 0{,}004
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}0045 = 0{,}0045 \cdot 1\,000\ \text{‰} = 4{,}5\ \text{‰}
+0{,}004 \cdot 1\,000\ \text{‰} = 4\ \text{‰}
 $$
 
-**Svar:** 4,5 ‰
+Kontroll: 1 ‰ av 12 000 är 12, och $4 \cdot 12 = 48$.
+
+**Svar:** 4 ‰
 :::
 :::
 
 ::: variant natur
-**En åker gav 7 500 kg vete. Vid skörden spilldes 30 kg vete. Hur många promille av vetet spilldes?**
+**En skogsägare köper 7 500 granplantor. 30 av plantorna är skadade. Hur många promille av plantorna är skadade?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -273,15 +300,17 @@ $$
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}004 = 0{,}004 \cdot 1\,000\ \text{‰} = 4\ \text{‰}
+0{,}004 \cdot 1\,000\ \text{‰} = 4\ \text{‰}
 $$
+
+Kontroll: 1 ‰ av 7 500 är 7,5, och $4 \cdot 7{,}5 = 30$.
 
 **Svar:** 4 ‰
 :::
 :::
 
 ::: variant restaurang
-**En deg väger 2 000 g och innehåller 36 g salt. Hur många promille av degen är salt?**
+**En kock har lagat 2 000 g soppa. Soppan innehåller 16 g salt. Hur många promille av soppan är salt?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -292,21 +321,23 @@ variant: restaurang
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{36}{2\,000} = 0{,}018
+\text{andelen} = \dfrac{16}{2\,000} = 0{,}008
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}018 = 0{,}018 \cdot 1\,000\ \text{‰} = 18\ \text{‰}
+0{,}008 \cdot 1\,000\ \text{‰} = 8\ \text{‰}
 $$
 
-**Svar:** 18 ‰
+Kontroll: 1 ‰ av 2 000 är 2, och $8 \cdot 2 = 16$.
+
+**Svar:** 8 ‰
 :::
 :::
 
 ::: variant vvs
-**Ett avloppsrör är 12 m långt, och den nedre änden ligger 0,12 m lägre än den övre. Lutningen är höjdskillnaden som andel av längden. Hur många promille lutar röret?**
+**En dagvattenledning är 15 m lång. Den ena änden ligger 0,09 m lägre än den andra. Hur många promille lutar ledningen?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -314,24 +345,26 @@ variant: vvs
 :::
 
 ::: textlosning
-Andelen är delen delat med det hela:
+Lutningen är höjdskillnaden delad med längden. Höjdskillnaden är alltså delen, och längden är det hela:
 
 $$
-\text{andelen} = \dfrac{0{,}12}{12} = 0{,}01
+\text{andelen} = \dfrac{0{,}09}{15} = 0{,}006
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}01 = 0{,}01 \cdot 1\,000\ \text{‰} = 10\ \text{‰}
+0{,}006 \cdot 1\,000\ \text{‰} = 6\ \text{‰}
 $$
 
-**Svar:** 10 ‰
+Kontroll: 1 ‰ av 15 är 0,015, och $6 \cdot 0{,}015 = 0{,}09$.
+
+**Svar:** 6 ‰
 :::
 :::
 
 ::: variant vard
-**En vårdcentral gav 4 000 vaccinsprutor under ett år. 2 personer fick en allergisk reaktion. Hur många promille av de vaccinerade fick en allergisk reaktion?**
+**En vårdcentral vaccinerar 4 000 personer. 8 av dem svimmar vid sprutan. Hur många promille av personerna svimmar?**
 
 ::: handskrift
 typ: ma1a-promille
@@ -342,35 +375,53 @@ variant: vard
 Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{2}{4\,000} = 0{,}0005
+\text{andelen} = \dfrac{8}{4\,000} = 0{,}002
 $$
 
 Promille betyder tusendelar, så vi multiplicerar decimalformen med 1 000:
 
 $$
-0{,}0005 = 0{,}0005 \cdot 1\,000\ \text{‰} = 0{,}5\ \text{‰}
+0{,}002 \cdot 1\,000\ \text{‰} = 2\ \text{‰}
 $$
 
-**Svar:** 0,5 ‰
+Kontroll: 1 ‰ av 4 000 är 4, och $2 \cdot 4 = 8$.
+
+**Svar:** 2 ‰
+:::
 :::
 :::
 
+## ppm
+
+För ännu mindre andelar används **ppm**, som betyder miljondelar.
+Förkortningen kommer från engelskans *parts per million*, delar per miljon.
+Man använder ppm för halter, till exempel fluorid i tandkräm och koldioxid
+i luften.
+
+::: formel "Procent, promille och ppm"
+| Andel | Bråkform | Decimalform |
+| --- | --- | --- |
+| 1 % | $\dfrac{1}{100}$ | 0,01 |
+| 1 ‰ | $\dfrac{1}{1\,000}$ | 0,001 |
+| 1 ppm | $\dfrac{1}{1\,000\,000}$ | 0,000 001 |
+
+1 % är alltså 10 ‰, och 1 ‰ är 1 000 ppm.
 :::
 
-Med ppm räknar vi på samma sätt. Ska vi räkna ut delen skriver vi först
-andelen i decimalform genom att dela med en miljon.
+Halter anges ofta i milligram per kilogram. 1 kg är 1 000 g, och 1 g är
+1 000 mg. På 1 kg går det alltså $1\,000 \cdot 1\,000 = 1\,000\,000$ mg.
+Därför är 1 mg per kilogram samma sak som 1 ppm.
 
-::: exempel "Exempel 2 — Fluorid i tandkräm"
+::: exempel "Exempel 2 — Fluorid i tandkräm (Mellan)"
 hjälpmedel: räknare
-**En tub innehåller 100 g tandkräm. Halten fluorid är 1 450 ppm. Hur många milligram fluorid innehåller tuben?**
+**En tub innehåller 100 g tandkräm. Halten fluorid är 1 450 ppm, räknat på vikten. Hur många milligram fluorid innehåller tuben?**
 
 ::: handskrift
 typ: ma1a-ppm
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform. ppm betyder
-miljondelar:
+Det är *delen* som söks. Först skriver vi andelen i decimalform. ppm betyder miljondelar:
 
 $$
 1\,450\ \text{ppm} = \dfrac{1\,450}{1\,000\,000} = 0{,}001\,45
@@ -388,29 +439,43 @@ $$
 0{,}145\ \mathrm{g} = 0{,}145 \cdot 1\,000\ \mathrm{mg} = 145\ \mathrm{mg}
 $$
 
+Kontroll: 1 450 ppm är 1 450 mg per kilogram. 100 g är en tiondel av 1 kg, och en tiondel av 1 450 mg är 145 mg.
+
 **Svar:** 145 mg
 :::
 :::
 
 ## Procent och procentenheter
 
-När ett procenttal ändras kan vi beskriva förändringen på två sätt. Höjs
-räntan från 2 % till 3 % har den ökat med 1 **procentenhet**: det är
-skillnaden mellan de två procenttalen. Men räntan har ökat med 50 %,
-eftersom ökningen 1 är hälften av det gamla värdet 2. Båda svaren är rätt,
-men de betyder olika saker, och därför måste man skriva vilket man menar.
+En ränta höjs från 2 % till 3 %. Hur mycket har den ökat? Det finns två svar,
+och båda är rätt.
 
-::: formel "Procentenheter och procent"
-- Skillnaden mellan två procenttal mäts i **procentenheter**:
-  3 % − 2 % = 1 procentenhet.
-- Förändringen i **procent** får vi genom att dela förändringen med det
-  gamla värdet: $\dfrac{1}{2} = 0{,}5 = 50\ \%$.
+::: figur
+<svg viewBox="0 0 320 142" width="380" height="169" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två staplar. Den första är 2 procent hög och består av två lika stora block. Den andra är 3 procent hög. Det tredje blocket är 1 procentenhet."><rect x="18" y="78" width="64" height="34" fill="#8fb8e3" stroke="#1f2933" stroke-width="1.6"/><rect x="18" y="44" width="64" height="34" fill="#8fb8e3" stroke="#1f2933" stroke-width="1.6"/><rect x="112" y="78" width="64" height="34" fill="#8fb8e3" stroke="#1f2933" stroke-width="1.6"/><rect x="112" y="44" width="64" height="34" fill="#8fb8e3" stroke="#1f2933" stroke-width="1.6"/><rect x="112" y="10" width="64" height="34" fill="#e8762c" stroke="#1f2933" stroke-width="1.6"/><line x1="6" y1="112" x2="190" y2="112" stroke="#1f2933" stroke-width="1.8"/><text x="50" y="134" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2933">2 %</text><text x="144" y="134" font-size="16" text-anchor="middle" font-weight="600" fill="#1f2933">3 %</text><line x1="176" y1="27" x2="190" y2="27" stroke="#b8480f" stroke-width="1.4"/><text x="194" y="33" font-size="15" font-weight="600" fill="#b8480f">1 procentenhet</text></svg>
+
+Räntan före och efter höjningen. Det orange blocket är ökningen.
 :::
 
-::: exempel "Exempel 3 — Procentenheter eller procent?"
+- Räntan har ökat med 1 **procentenhet**. Det är skillnaden mellan de två
+  procenttalen.
+- Räntan har ökat med 50 %. Ökningen är hälften så stor som den gamla räntan.
+
+Svaren betyder olika saker. Därför måste vi alltid skriva om vi menar
+procentenheter eller procent.
+
+::: formel "Procentenheter och procent"
+- **Procentenheter:** skillnaden mellan de två procenttalen.
+  $3\ \% - 2\ \% = 1 \text{ procentenhet}$.
+- **Procent:** förändringen delad med det gamla värdet.
+  $\dfrac{1}{2} = 0{,}5 = 50\ \%$.
+:::
+
+Det gamla värdet är det hela, eftersom det är det gamla värdet som ändras.
+
+::: exempel "Exempel 3 — Procentenheter eller procent? (Mellan)"
 hjälpmedel: utan
 ::: variant standard
-**Räntan på ett sparkonto höjs från 2 % till 3 %.<br>a) Hur många procentenheter har räntan ökat?<br>b) Hur många procent har räntan ökat?**
+**Andelen hushåll som sorterar ut sitt matavfall ökar från 50 % till 60 %.<br>a) Hur många procentenheter har andelen ökat?<br>b) Hur många procent har andelen ökat?**
 
 ::: handskrift
 typ: ma1a-procentenheter
@@ -421,18 +486,18 @@ variant: standard
 **a)** Skillnaden mellan två procenttal mäts i procentenheter:
 
 $$
-3\ \% - 2\ \% = 1 \text{ procentenhet}
+60\ \% - 50\ \% = 10 \text{ procentenheter}
 $$
 
-**Svar:** 1 procentenhet
+**Svar:** 10 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 2 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 50 %:
 
 $$
-\dfrac{1}{2} = 0{,}50 = 50\ \%
+\dfrac{10}{50} = 0{,}20 = 20\ \%
 $$
 
-**Svar:** Räntan har ökat med 50 %.
+**Svar:** Andelen har ökat med 20 %.
 :::
 :::
 
@@ -453,7 +518,7 @@ $$
 
 **Svar:** 15 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 60 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 60 %:
 
 $$
 \dfrac{15}{60} = 0{,}25 = 25\ \%
@@ -480,7 +545,7 @@ $$
 
 **Svar:** 10 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 40 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 40 %:
 
 $$
 \dfrac{10}{40} = 0{,}25 = 25\ \%
@@ -507,7 +572,7 @@ $$
 
 **Svar:** 5 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 10 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 10 %:
 
 $$
 \dfrac{5}{10} = 0{,}50 = 50\ \%
@@ -534,7 +599,7 @@ $$
 
 **Svar:** 10 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 20 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 20 %:
 
 $$
 \dfrac{10}{20} = 0{,}50 = 50\ \%
@@ -561,7 +626,7 @@ $$
 
 **Svar:** 20 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 50 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 50 %:
 
 $$
 \dfrac{20}{50} = 0{,}40 = 40\ \%
@@ -588,7 +653,7 @@ $$
 
 **Svar:** 2 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 8 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 8 %:
 
 $$
 \dfrac{2}{8} = 0{,}25 = 25\ \%
@@ -615,7 +680,7 @@ $$
 
 **Svar:** 12 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 60 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 60 %:
 
 $$
 \dfrac{12}{60} = 0{,}20 = 20\ \%
@@ -642,7 +707,7 @@ $$
 
 **Svar:** 1 procentenhet
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 5 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 5 %:
 
 $$
 \dfrac{1}{5} = 0{,}20 = 20\ \%
@@ -669,7 +734,7 @@ $$
 
 **Svar:** 5 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 20 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 20 %:
 
 $$
 \dfrac{5}{20} = 0{,}25 = 25\ \%
@@ -696,7 +761,7 @@ $$
 
 **Svar:** 5 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 25 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 25 %:
 
 $$
 \dfrac{5}{25} = 0{,}20 = 20\ \%
@@ -723,7 +788,7 @@ $$
 
 **Svar:** 20 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 80 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 80 %:
 
 $$
 \dfrac{20}{80} = 0{,}25 = 25\ \%
@@ -750,7 +815,7 @@ $$
 
 **Svar:** 10 procentenheter
 
-**b)** Förändringen i procent jämförs med det gamla värdet, 40 %. Vi delar förändringen med det gamla värdet:
+**b)** Vi delar förändringen med det gamla värdet, 40 %:
 
 $$
 \dfrac{10}{40} = 0{,}25 = 25\ \%
@@ -765,25 +830,28 @@ $$
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Promille"
 - Tusendelar: 1 ‰ = 0,001.
-- Decimalform till promille: multiplicera med 1 000.
-- 0,003 = 3 ‰.
+- Decimalform till promille: multiplicera med 1 000, 0,003 = 3 ‰.
+- 1 % = 10 ‰.
+- Lutningen 10 ‰: 10 mm på varje meter.
 :::
 
 ::: sampunkt "ppm"
 - Miljondelar: 1 ppm = 0,000 001.
 - Används för mycket små halter.
-- Andel i decimalform: dela med 1 000 000.
+- 1 ‰ = 1 000 ppm.
+- 1 ppm är 1 mg per kilogram.
 :::
 
 ::: sampunkt "Samma räkning som procent"
 - Andelen är delen delat med det hela.
 - Delen är andelen gånger det hela.
-- Räkna alltid med andelen i decimalform.
+- Det hela är delen delat med andelen.
+- Räkna med andelen i decimalform.
 :::
 
 ::: sampunkt "Procentenheter"
-- 2 % till 3 %: ökning med 1 procentenhet.
-- I procent: $\dfrac{1}{2} = 50\ \%$.
-- Procent jämför med det gamla värdet.
+- **Procentenheter:** skillnaden mellan två procenttal.
+- 2 % till 3 % är en ökning med 1 procentenhet.
+- I procent delar vi med det gamla värdet: $\dfrac{1}{2} = 50\ \%$.
 :::
 :::

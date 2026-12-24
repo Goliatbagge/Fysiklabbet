@@ -128,7 +128,9 @@
 
     var uid = 0;
 
-    function mount(el) {
+    /* medGrans: visa gränsvärdet (lim). Falskt för ma3c-1.3, där begreppet
+     * ännu inte är infört. */
+    function mount(el, medGrans) {
         // ── Tillstånd ─────────────────────────────────────────────────
         var state = {
             step: 1,
@@ -149,7 +151,7 @@
         function currentRevealed() { return revealed[state.example]; }
 
         // ── Geometri: huvudscenen ────────────────────────────────────
-        var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
+        var W = 560, H = 400, L = 54, R = 16, T = 14, B = 36;
         var PW = W - L - R, PH = H - T - B;
 
         function currentWindow() {
@@ -163,7 +165,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -300,7 +302,7 @@
             return span;
         }
         var legCurve = legendItem(COL.curve, '<em>f</em>(<em>x</em>)');
-        var legHole = legendItem(COL.hole, 'hål — inte definierad');
+        var legHole = legendItem(COL.hole, 'hål: inte definierad');
         legend.appendChild(legCurve);
         legend.appendChild(legHole);
 
@@ -311,7 +313,7 @@
         var tableTitle = document.createElement('div');
         tableTitle.style.cssText = 'text-align:center;font-size:12px;letter-spacing:.06em;' +
             'text-transform:uppercase;color:var(--lab-ink-soft);margin-bottom:6px;';
-        tableTitle.textContent = 'Tabellen — underifrån och ovanifrån';
+        tableTitle.textContent = 'Värden på båda sidor om hålet';
         var tableScroll = document.createElement('div');
         tableScroll.style.cssText = 'overflow-x:auto;';
         var table = document.createElement('table');
@@ -336,9 +338,9 @@
             while (table.firstChild) table.removeChild(table.firstChild);
             var ex = currentExample(), rv = currentRevealed();
             var head = document.createElement('tr');
-            var hL = document.createElement('th'); hL.innerHTML = 'Underifrån <em>x</em>'; styleHeadCell(hL); head.appendChild(hL);
+            var hL = document.createElement('th'); hL.innerHTML = '<em>x</em> &lt; 1'; styleHeadCell(hL); head.appendChild(hL);
             var hLv = document.createElement('th'); hLv.innerHTML = katexHTML('\\dfrac{' + ex.numTex + '}{' + ex.denTex + '}'); styleHeadCell(hLv); head.appendChild(hLv);
-            var hR = document.createElement('th'); hR.innerHTML = 'Ovanifrån <em>x</em>'; styleHeadCell(hR); head.appendChild(hR);
+            var hR = document.createElement('th'); hR.innerHTML = '<em>x</em> &gt; 1'; styleHeadCell(hR); head.appendChild(hR);
             var hRv = document.createElement('th'); hRv.innerHTML = katexHTML('\\dfrac{' + ex.numTex + '}{' + ex.denTex + '}'); styleHeadCell(hRv); head.appendChild(hRv);
             table.appendChild(head);
             for (var i = 0; i < 3; i++) {
@@ -384,7 +386,14 @@
             ];
             var segIdx = 0, fromX = state.x;
             function nextSeg() {
-                if (segIdx >= seq.length) { fillAnimId = null; return; }
+                if (segIdx >= seq.length) {
+                    /* sluta i hålet, så att ringen syns tom */
+                    fillAnimId = null;
+                    state.x = ex.holeX;
+                    rowX.sync();
+                    update();
+                    return;
+                }
                 var target = seq[segIdx];
                 var t0 = null, startX = fromX, DUR = 480;
                 function frame(ts) {
@@ -463,10 +472,10 @@
             factorBtn.textContent = state.factStage === 0 ? 'Faktorisera'
                 : state.factStage === 1 ? 'Förkorta bort gemensam faktor' : 'Börja om';
             factorNote.innerHTML = state.factStage === 2
-                ? 'Precis som vid förkortning av bråk ändras inte uttryckets storlek av ' +
-                  'förkortningen — men bara där båda formerna är definierade. I <em>x</em> = ' +
-                  fmt(ex.holeX, 0) + ' blir nämnaren i <strong>originaluttrycket</strong> 0, så ' +
-                  'just den punkten saknas i grafen. Det är hålet.'
+                ? 'Förkortningen ändrar inte uttryckets värde där det är definierat. Men för ' +
+                  '<em>x</em>&nbsp;=&nbsp;' + fmt(ex.holeX, 0) + ' är nämnaren i det ' +
+                  '<strong>ursprungliga</strong> uttrycket 0, så den punkten saknas i grafen. ' +
+                  'Det är hålet.'
                 : '';
         }
 
@@ -590,15 +599,15 @@
         var INSTR = {
             1: 'Dra i markören (eller skriv ett <em>x</em>-värde i fältet) och se hur ' +
                '<em>f</em>(<em>x</em>) ändras. Vad tror du händer <strong>exakt</strong> när ' +
-               '<em>x</em> = 1? Testa själv — fyll sedan tabellen och se om du hade rätt.',
-            2: 'Zooma in mot punkten (1, 2). Linjen är spikrak genom den öppna ringen — hur ' +
-               'mycket du än zoomar hittar du aldrig ett funktionsvärde exakt i <em>x</em> = 1. ' +
-               'Ändå pekar allt mot samma punkt: det är gränsvärdet.',
-            3: 'Tryck på knappen för att faktorisera täljare och nämnare. Den gemensamma ' +
-               'faktorn kan förkortas bort — men bara där den inte är 0.',
-            4: 'Samma idé gäller för alla rationella uttryck: en gemensam faktor i täljare ' +
-               'och nämnare ger ett hål just där den faktorn gör nämnaren 0. Välj ett uttryck ' +
-               'och utforska på samma sätt som i steg 1.'
+               '<em>x</em>&nbsp;=&nbsp;1? Testa själv. Fyll sedan tabellen och se vad som händer nära 1.',
+            2: 'Zooma in mot punkten (1, 2). Hur mycket du än zoomar finns inget ' +
+               'funktionsvärde för <em>x</em>&nbsp;=&nbsp;1, och ringen är fortfarande tom. Ändå ' +
+               'går linjen rakt mot den punkten från båda håll.' +
+               (medGrans ? ' Värdet den närmar sig är gränsvärdet.' : ''),
+            3: 'Tryck på knappen för att faktorisera täljaren och nämnaren. Den gemensamma ' +
+               'faktorn är markerad. Den kan förkortas bort för alla <em>x</em> där den inte är 0.',
+            4: 'Här är ett uttryck till där en faktor förkortas bort. Också det har ett hål, ' +
+               'där den faktorn är 0. Välj ett uttryck och utforska på samma sätt som i steg 1.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -684,29 +693,36 @@
             if (xAxisVisible) {
                 svg.appendChild(svgEl('line', { x1: L, y1: axisY, x2: L + PW + 6, y2: axisY, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
-                svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+                svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'data-skala': 'tal', 'data-forst': '', 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             }
             if (yAxisVisible) {
                 svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-                svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+                svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'data-skala': 'tal', 'data-forst': '', 'text-anchor': 'start', fill: COL.axis }, ['*y']));
             }
 
-            // Tick-etiketter
+            // Förstoring av texten på smal skärm (vis-smal.js)
+            var stor = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 12) : 1;
+
+            // Tick-etiketter (talet vid axelns pilspets utelämnas)
             var xTickY = xAxisVisible ? (axisY + 16) : (T + PH + 16);
             var yTickX = yAxisVisible ? (axisX - 6) : (L - 6);
             for (i = Math.ceil(XMIN / xStep - 1e-9); i * xStep <= XMAX + 1e-9; i++) {
                 v = i * xStep;
-                if (xAxisVisible && Math.abs(v) < xStep / 1000) continue;
+                if (xAxisVisible && (Math.abs(v) < xStep / 1000 || X(v) > L + PW - 8)) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(v), y: xTickY, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(v) + (xAxisVisible && Math.abs(ex.simplified(v)) < 1e-9 ? 9 * stor : 0), y: xTickY,
+                      'font-size': 12, 'data-skala': 'tal', 'text-anchor': 'middle', fill: COL.tick },
                     [fmt(v, xDec)]));
             }
             for (i = Math.ceil(YMIN / yStep - 1e-9); i * yStep <= YMAX + 1e-9; i++) {
                 v = i * yStep;
-                if (yAxisVisible && Math.abs(v) < yStep / 1000) continue;
+                if (yAxisVisible && (Math.abs(v) < yStep / 1000 || Y(v) < T + 8)) continue;
+                // Där linjen skär y-axeln står talet till höger, under linjen
+                var vidLinjen = yAxisVisible && Math.abs(ex.simplified(0) - v) < 1e-9;
                 svg.appendChild(svgVarText(
-                    { x: yTickX, y: Y(v) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: vidLinjen ? axisX + 7 : yTickX, y: Y(v) + 3.5 + (vidLinjen ? 6 * stor : 0),
+                      'font-size': 12, 'data-skala': 'tal', 'text-anchor': vidLinjen ? 'start' : 'end', fill: COL.tick },
                     [fmt(v, yDec)]));
             }
 
@@ -717,8 +733,8 @@
             }));
 
             // Kurvetikett f(x) i fri yta, förskjuten vinkelrätt från linjen
-            var lblWx = XMIN + (XMAX - XMIN) * 0.22;
-            var lblPos = perpOffset(lblWx, ex.simplified(lblWx), 15, X, Y, ex);
+            var lblWx = XMIN + (XMAX - XMIN) * 0.75;
+            var lblPos = perpOffset(lblWx, ex.simplified(lblWx), 6 + 9 * stor, X, Y, ex);
             svg.appendChild(svgVarText(
                 { x: lblPos.x, y: lblPos.y, 'font-size': 13, 'text-anchor': lblPos.sx < 0 ? 'end' : 'start', fill: COL.curve },
                 ['*f', '(', '*x', ')']));
@@ -726,24 +742,20 @@
             // Hålet: öppen ring i (holeX, holeY) — fast pixelradie oavsett zoom
             var hx = X(ex.holeX), hy = Y(ex.holeY);
             var atHole = state.x === ex.holeX;
-            if (atHole) {
+            if (atHole && state.step !== 3) {
                 svg.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 10, fill: 'none', stroke: COL.hole, 'stroke-width': 1.2, opacity: 0.4 }));
             }
             svg.appendChild(svgEl('circle', {
                 cx: hx, cy: hy, r: 5.5, style: 'fill:var(--lab-bg-panel);stroke:' + COL.hole + ';stroke-width:2.2'
             }));
 
-            // Hål-etikett, vinkelrätt förskjuten
-            var holePos = perpOffset(ex.holeX, ex.holeY, 32, X, Y, ex);
+            // Hål-etikett snett under ringen: linjen stiger, så där är det fritt
             svg.appendChild(svgVarText(
-                { x: holePos.x, y: holePos.y, 'font-size': 12.5, 'text-anchor': holePos.sx < 0 ? 'end' : 'start', fill: COL.hole },
-                ['hål']));
-            svg.appendChild(svgVarText(
-                { x: holePos.x, y: holePos.y + 14, 'font-size': 12, 'text-anchor': holePos.sx < 0 ? 'end' : 'start', fill: COL.hole },
-                ['(', fmt(ex.holeX, 0), ', ', fmt(ex.holeY, 2), ')']));
+                { x: hx + 10, y: hy + 10 + 10 * stor, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.hole },
+                ['hål (', fmt(ex.holeX, 0), ex.holeY % 1 ? '; ' : ', ', fmt(ex.holeY, 2), ')']));
 
             // Dragbar markör vid (x, f(x)) — bara om x inuti fönstret och x ≠ hål
-            if (state.x >= XMIN - 1e-9 && state.x <= XMAX + 1e-9 && !atHole) {
+            if (state.step !== 3 && state.x >= XMIN - 1e-9 && state.x <= XMAX + 1e-9 && !atHole) {
                 var mx = X(state.x), my = Y(ex.simplified(state.x));
                 svg.appendChild(svgEl('circle', { cx: mx, cy: my, r: 5, fill: COL.hole }));
                 var hit = svgEl('circle', { cx: mx, cy: my, r: 16, fill: 'rgba(0,0,0,0)' });
@@ -754,7 +766,7 @@
                     e.preventDefault();
                 });
                 svg.appendChild(hit);
-            } else if (atHole) {
+            } else if (state.step !== 3 && atHole) {
                 // Osynlig träffyta ovanpå ringen så man kan börja dra därifrån igen
                 var hit2 = svgEl('circle', { cx: hx, cy: hy, r: 16, fill: 'rgba(0,0,0,0)' });
                 hit2.style.cursor = 'grab';
@@ -774,8 +786,8 @@
                 readout.style.color = COL.hole;
                 var numV = ex.num(ex.holeX), denV = ex.den(ex.holeX);
                 readout.innerHTML = katexHTML('f(' + fmtTex(ex.holeX, 0) + ')') +
-                    '&nbsp;är inte definierat — division med 0 (täljare = ' + fmt(numV, 0) +
-                    ', nämnare = ' + fmt(denV, 0) + ')';
+                    '&nbsp;är inte definierat: täljaren är ' + fmt(numV, 0) +
+                    ' och nämnaren är ' + fmt(denV, 0);
             } else {
                 readout.style.color = COL.curve;
                 var xT = fmtTex(state.x, 3), vT = fmtTex(ex.simplified(state.x), 3);
@@ -785,15 +797,18 @@
         function updateLim() {
             var ex = currentExample();
             var tex = '\\lim\\limits_{x \\to ' + fmtTex(ex.holeX, 0) + '} \\dfrac{' + ex.numTex +
-                '}{' + ex.denTex + '} = ' + fmtTex(ex.holeY, 2);
+                '}{' + ex.denTex + '} = ' + (state.example === 1 ? '\\dfrac{5}{3}' : fmtTex(ex.holeY, 2));
             katexInto(limFormula, tex);
         }
         function updateTableNote() {
             var ex = currentExample(), rv = currentRevealed();
             var allDone = rv.left.every(Boolean) && rv.right.every(Boolean);
             tableNote.innerHTML = allDone
-                ? 'Både underifrån och ovanifrån närmar sig samma värde — <em>gränsvärdet</em> ' +
-                  'är ' + fmt(ex.holeY, 2) + ', även om <em>f</em>(' + fmt(ex.holeX, 0) + ') saknas.'
+                ? (medGrans
+                    ? 'Från båda håll närmar sig värdena samma tal. <strong>Gränsvärdet</strong> är '
+                    : 'Från båda håll kommer värdena allt närmare ') +
+                  (state.example === 1 ? katexHTML('\\dfrac{5}{3} \\approx 1{,}67') : fmt(ex.holeY, 2)) +
+                  ', trots att <em>f</em>(' + fmt(ex.holeX, 0) + ') inte är definierat.'
                 : '';
         }
 
@@ -804,7 +819,7 @@
             instr.innerHTML = INSTR[state.step];
 
             exampleRow.style.display = state.step === 4 ? '' : 'none';
-            limFormula.style.display = (state.step === 2 || state.step === 3) ? '' : 'none';
+            limFormula.style.display = medGrans && (state.step === 2 || state.step === 3) ? '' : 'none';
             zoomWrap.style.display = state.step === 2 ? '' : 'none';
             tableWrap.style.display = (state.step === 1 || state.step === 4) ? '' : 'none';
             fillWrap.style.display = (state.step === 1 || state.step === 4) ? '' : 'none';
@@ -832,7 +847,6 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-1.3'] = api;
-    window.VISUALISERINGAR['ma3c-1.6'] = api;
+    window.VISUALISERINGAR['ma3c-1.3'] = { mount: function (el) { return mount(el, false); } };
+    window.VISUALISERINGAR['ma3c-1.6'] = { mount: function (el) { return mount(el, true); } };
 })();

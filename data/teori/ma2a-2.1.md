@@ -9,39 +9,77 @@ section: '2.1'
 
 # Linjära samband i arbetslivet
 
-Många priser och tider på en arbetsplats består av två delar: en **fast
-del**, som är lika stor hur mycket man än köper, och en **rörlig del**, som
-växer lika mycket för varje enhet. En hantverkare tar en framkörningsavgift
-och sedan ett pris per timme. Ett sådant samband kallas **linjärt**, och det
-kan visas på tre sätt: som tabell, som graf och som formel.
+Vilken av två firmor är billigast? Det beror ofta på hur mycket man köper. I det här
+avsnittet repeterar vi fasta och rörliga kostnader från nivå 1a. Sedan lär du dig tre nya
+saker: att använda en tabell där $x$ ökar med mer än 1, att läsa av en graf där axlarna har
+olika skala och att jämföra två erbjudanden.
+
+## Fast del och rörlig del
+
+En glasmästare tar 500 kr för att komma ut till kunden och 400 kr per timme. De 500 kronorna
+är den **fasta** delen, som är lika stor hur lång tid jobbet än tar. Den **rörliga** delen är
+400 kr gånger antalet timmar. För $x$ timmar är kostnaden $y$ kr, där
+
+$$
+y = 400x + 500
+$$
+
+Ett sådant samband kallas **linjärt**, eftersom grafen är en rät linje.
 
 ::: formel "Linjärt samband"
 $$
 y = kx + m
 $$
 
-- $m$ = den fasta delen, värdet på $y$ när $x = 0$
-- $k$ = den rörliga delen, hur mycket $y$ ändras när $x$ ökar med 1
-
-Grafen är en rät linje som skär $y$-axeln i $m$.
+- $k$ är **lutningen**, alltså ändringen i $y$ när $x$ ökar med 1. I en kostnad är det priset för en timme, en meter eller en sak.
+- $m$ är **startvärdet**, alltså $y$ när $x = 0$. I en kostnad är det den fasta delen.
 :::
 
-I en **tabell** syns $m$ i rutan där $x = 0$, och $k$ är skillnaden mellan
-två värden som följer på varandra. I en **graf** läser man av $m$ där
-linjen skär $y$-axeln och $k$ med ett trappsteg: ett steg åt höger, och så
-många steg som linjen går upp.
+När något minskar är $k$ negativt. En tank med 1 000 liter vatten töms med 50 liter per
+minut. Efter $x$ minuter finns det $y = 1\,000 - 50x$ liter kvar.
 
-::: exempel "Exempel 1 — Från tabell till formel"
+## Från tabell till formel
+
+I tabellen ökar $x$ med 2 varje gång, och $y$ ökar med 30 varje gång:
+
+::: figur
+<svg viewBox="0 -2 280 146" width="333" height="174" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En värdetabell. x är 0, 2, 4 och 6 och ökar med 2 varje gång. y är 50, 80, 110 och 140 och ökar med 30 varje gång."><rect x="4" y="34" width="272" height="72" fill="#fffdf8" stroke="#1f2530" stroke-width="1.4"/><line x1="4" y1="70" x2="276" y2="70" stroke="#1f2530" stroke-width="1"/><line x1="38" y1="34" x2="38" y2="106" stroke="#1f2530" stroke-width="1"/><text x="21" y="57" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="21" y="93" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="65" y="58" font-size="16" text-anchor="middle" fill="#1f2530">0</text><text x="65" y="94" font-size="16" text-anchor="middle" fill="#1f2530">50</text><text x="124" y="58" font-size="16" text-anchor="middle" fill="#1f2530">2</text><text x="124" y="94" font-size="16" text-anchor="middle" fill="#1f2530">80</text><text x="183" y="58" font-size="16" text-anchor="middle" fill="#1f2530">4</text><text x="183" y="94" font-size="16" text-anchor="middle" fill="#1f2530">110</text><text x="242" y="58" font-size="16" text-anchor="middle" fill="#1f2530">6</text><text x="242" y="94" font-size="16" text-anchor="middle" fill="#1f2530">140</text><path d="M72 30 Q94.5 12 117 30" fill="none" stroke="#1f5fa8" stroke-width="1.8"/><polygon points="118,32 109,27.5 114.5,22" fill="#1f5fa8"/><text x="94.5" y="13" font-size="14" text-anchor="middle" fill="#1f5fa8">+2</text><path d="M72 110 Q94.5 128 117 110" fill="none" stroke="#b8480f" stroke-width="1.8"/><polygon points="118,108 109,112.5 114.5,118" fill="#b8480f"/><text x="94.5" y="138" font-size="14" text-anchor="middle" fill="#b8480f">+30</text><path d="M131 30 Q153.5 12 176 30" fill="none" stroke="#1f5fa8" stroke-width="1.8"/><polygon points="177,32 168,27.5 173.5,22" fill="#1f5fa8"/><text x="153.5" y="13" font-size="14" text-anchor="middle" fill="#1f5fa8">+2</text><path d="M131 110 Q153.5 128 176 110" fill="none" stroke="#b8480f" stroke-width="1.8"/><polygon points="177,108 168,112.5 173.5,118" fill="#b8480f"/><text x="153.5" y="138" font-size="14" text-anchor="middle" fill="#b8480f">+30</text><path d="M190 30 Q212.5 12 235 30" fill="none" stroke="#1f5fa8" stroke-width="1.8"/><polygon points="236,32 227,27.5 232.5,22" fill="#1f5fa8"/><text x="212.5" y="13" font-size="14" text-anchor="middle" fill="#1f5fa8">+2</text><path d="M190 110 Q212.5 128 235 110" fill="none" stroke="#b8480f" stroke-width="1.8"/><polygon points="236,108 227,112.5 232.5,118" fill="#b8480f"/><text x="212.5" y="138" font-size="14" text-anchor="middle" fill="#b8480f">+30</text></svg>
+:::
+
+Eftersom $y$ ändras lika mycket varje gång är sambandet linjärt. Men $k$ är inte 30, för 30 är
+ökningen när $x$ ökar med 2. När $x$ ökar med 1 ökar $y$ bara hälften så mycket:
+
+$$
+k = \dfrac{30}{2} = 15
+$$
+
+När $x = 0$ är $y = 50$, så $m = 50$. Formeln är $y = 15x + 50$.
+
+::: formel "Från tabell till formel"
+**1.** Läs av $m$ där $x = 0$.
+
+**2.** Dela ändringen i $y$ med ändringen i $x$:
+
+$$
+k = \dfrac{\text{ändringen i } y}{\text{ändringen i } x} = \dfrac{\Delta y}{\Delta x}
+$$
+
+**3.** Skriv formeln $y = kx + m$. Kontrollera den med ett annat värde i tabellen.
+:::
+
+Får man olika $k$ på olika ställen i tabellen är sambandet inte linjärt.
+
+::: exempel "Exempel 1 — Från tabell till formel (Grund)"
 hjälpmedel: utan
 ::: variant standard
-**Ett gym tar en startavgift och en avgift per månad. Tabellen visar kostnaden $y$ kr för $x$ månader.**
+**En idrottsförening beställer medaljer. Företaget tar en startavgift och ett pris per medalj. Tabellen visar kostnaden $y$ kr för $x$ medaljer.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 300 | 550 | 800 | 1 050 |
+| $y$ | $150$ | $450$ | $750$ | $1\,050$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 12 månader?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 40 medaljer?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -49,33 +87,35 @@ variant: standard
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 300$. Det är den fasta delen, $m = 300$.
+**a)** När $x = 0$ är $y = 150$. Det är startvärdet, alltså $m = 150$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 300 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 550 - 300 = 250 $$
+$$
+k = \dfrac{450 - 150}{5 - 0} = \dfrac{300}{5} = 60
+$$
 
-$$ y = 250x + 300 $$
+**Svar:** $y = 60x + 150$
 
-**Svar:** $y = 250x + 300$
+**b)** Vi sätter in $x = 40$ i formeln $y = 60x + 150$:
 
-**b)** Vi sätter in $x = 12$:
+$$
+y = 60 \cdot 40 + 150 = 2\,400 + 150 = 2\,550
+$$
 
-$$ y = 250 cdot 12 + 300 = 3\,000 + 300 = 3\,300 $$
-
-**Svar:** Kostnaden blir 3 300 kr.
+**Svar:** Kostnaden är 2 550 kr.
 :::
 :::
 
 ::: variant barn
-**En simskola tar en anmälningsavgift och ett pris per lektion. Tabellen visar kostnaden $y$ kr för $x$ lektioner.**
+**En förskola gör studiebesök på en bondgård. Bondgården tar en grundavgift och ett pris per barn. Tabellen visar kostnaden $y$ kr för $x$ barn.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 150 | 240 | 330 | 420 |
+| $y$ | $400$ | $650$ | $900$ | $1\,150$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 10 lektioner?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 30 barn?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -83,33 +123,35 @@ variant: barn
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 150$. Det är den fasta delen, $m = 150$.
+**a)** När $x = 0$ är $y = 400$. Det är startvärdet, alltså $m = 400$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 250 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 240 - 150 = 90 $$
+$$
+k = \dfrac{650 - 400}{5 - 0} = \dfrac{250}{5} = 50
+$$
 
-$$ y = 90x + 150 $$
+**Svar:** $y = 50x + 400$
 
-**Svar:** $y = 90x + 150$
+**b)** Vi sätter in $x = 30$ i formeln $y = 50x + 400$:
 
-**b)** Vi sätter in $x = 10$:
+$$
+y = 50 \cdot 30 + 400 = 1\,500 + 400 = 1\,900
+$$
 
-$$ y = 90 cdot 10 + 150 = 900 + 150 = 1\,050 $$
-
-**Svar:** Kostnaden blir 1 050 kr.
+**Svar:** Kostnaden är 1 900 kr.
 :::
 :::
 
 ::: variant bygg
-**En hyrfirma tar en grundavgift för en minigrävare och ett pris per timme. Tabellen visar kostnaden $y$ kr för $x$ timmar.**
+**En firma borrar hål i betong. Den tar en startavgift och ett pris per hål. Tabellen visar kostnaden $y$ kr för $x$ hål.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 600 | 1 050 | 1 500 | 1 950 |
+| $y$ | $900$ | $1\,900$ | $2\,900$ | $3\,900$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 8 timmar?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 30 hål?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -117,33 +159,35 @@ variant: bygg
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 600$. Det är den fasta delen, $m = 600$.
+**a)** När $x = 0$ är $y = 900$. Det är startvärdet, alltså $m = 900$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 1 000 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 1\,050 - 600 = 450 $$
+$$
+k = \dfrac{1\,900 - 900}{5 - 0} = \dfrac{1\,000}{5} = 200
+$$
 
-$$ y = 450x + 600 $$
+**Svar:** $y = 200x + 900$
 
-**Svar:** $y = 450x + 600$
+**b)** Vi sätter in $x = 30$ i formeln $y = 200x + 900$:
 
-**b)** Vi sätter in $x = 8$:
+$$
+y = 200 \cdot 30 + 900 = 6\,000 + 900 = 6\,900
+$$
 
-$$ y = 450 cdot 8 + 600 = 3\,600 + 600 = 4\,200 $$
-
-**Svar:** Kostnaden blir 4 200 kr.
+**Svar:** Kostnaden är 6 900 kr.
 :::
 :::
 
 ::: variant el
-**En elektriker tar en framkörningsavgift och ett pris per timme. Tabellen visar kostnaden $y$ kr för $x$ timmar.**
+**En elfirma drar kabel. Den tar en startavgift och ett pris per meter. Tabellen visar kostnaden $y$ kr för $x$ meter kabel.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 500 | 1 150 | 1 800 | 2 450 |
+| $y$ | $700$ | $1\,000$ | $1\,300$ | $1\,600$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 5 timmar?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 40 meter kabel?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -151,33 +195,35 @@ variant: el
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 500$. Det är den fasta delen, $m = 500$.
+**a)** När $x = 0$ är $y = 700$. Det är startvärdet, alltså $m = 700$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 300 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 1\,150 - 500 = 650 $$
+$$
+k = \dfrac{1\,000 - 700}{5 - 0} = \dfrac{300}{5} = 60
+$$
 
-$$ y = 650x + 500 $$
+**Svar:** $y = 60x + 700$
 
-**Svar:** $y = 650x + 500$
+**b)** Vi sätter in $x = 40$ i formeln $y = 60x + 700$:
 
-**b)** Vi sätter in $x = 5$:
+$$
+y = 60 \cdot 40 + 700 = 2\,400 + 700 = 3\,100
+$$
 
-$$ y = 650 cdot 5 + 500 = 3\,250 + 500 = 3\,750 $$
-
-**Svar:** Kostnaden blir 3 750 kr.
+**Svar:** Kostnaden är 3 100 kr.
 :::
 :::
 
 ::: variant fordon
-**En firma hyr ut en släpvagn för en fast avgift och ett pris per mil. Tabellen visar kostnaden $y$ kr för $x$ mil.**
+**En firma bogserar bilar. Den tar en startavgift och ett pris per kilometer. Tabellen visar kostnaden $y$ kr för $x$ kilometer.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 150 | 180 | 210 | 240 |
+| $y$ | $800$ | $1\,000$ | $1\,200$ | $1\,400$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 20 mil?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 60 kilometer?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -185,33 +231,35 @@ variant: fordon
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 150$. Det är den fasta delen, $m = 150$.
+**a)** När $x = 0$ är $y = 800$. Det är startvärdet, alltså $m = 800$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 200 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 180 - 150 = 30 $$
+$$
+k = \dfrac{1\,000 - 800}{5 - 0} = \dfrac{200}{5} = 40
+$$
 
-$$ y = 30x + 150 $$
+**Svar:** $y = 40x + 800$
 
-**Svar:** $y = 30x + 150$
+**b)** Vi sätter in $x = 60$ i formeln $y = 40x + 800$:
 
-**b)** Vi sätter in $x = 20$:
+$$
+y = 40 \cdot 60 + 800 = 2\,400 + 800 = 3\,200
+$$
 
-$$ y = 30 cdot 20 + 150 = 600 + 150 = 750 $$
-
-**Svar:** Kostnaden blir 750 kr.
+**Svar:** Kostnaden är 3 200 kr.
 :::
 :::
 
 ::: variant frisor
-**En salong hyr ut en arbetsstol för en fast avgift i månaden och ett pris per kund. Tabellen visar kostnaden $y$ kr för $x$ kunder.**
+**En salong beställer hårvax med egen etikett. Tillverkaren tar en startavgift och ett pris per burk. Tabellen visar kostnaden $y$ kr för $x$ burkar.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 2 000 | 2 050 | 2 100 | 2 150 |
+| $y$ | $350$ | $800$ | $1\,250$ | $1\,700$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 120 kunder?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 40 burkar?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -219,33 +267,35 @@ variant: frisor
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 2\,000$. Det är den fasta delen, $m = 2\,000$.
+**a)** När $x = 0$ är $y = 350$. Det är startvärdet, alltså $m = 350$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 450 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 2\,050 - 2\,000 = 50 $$
+$$
+k = \dfrac{800 - 350}{5 - 0} = \dfrac{450}{5} = 90
+$$
 
-$$ y = 50x + 2\,000 $$
+**Svar:** $y = 90x + 350$
 
-**Svar:** $y = 50x + 2\,000$
+**b)** Vi sätter in $x = 40$ i formeln $y = 90x + 350$:
 
-**b)** Vi sätter in $x = 120$:
+$$
+y = 90 \cdot 40 + 350 = 3\,600 + 350 = 3\,950
+$$
 
-$$ y = 50 cdot 120 + 2\,000 = 6\,000 + 2\,000 = 8\,000 $$
-
-**Svar:** Kostnaden blir 8 000 kr.
+**Svar:** Kostnaden är 3 950 kr.
 :::
 :::
 
 ::: variant handel
-**En butik betalar en fast månadskostnad för en kortterminal och en avgift per köp. Tabellen visar kostnaden $y$ kr för $x$ köp.**
+**En butik beställer skyltar till rean. Tryckeriet tar en startavgift och ett pris per skylt. Tabellen visar kostnaden $y$ kr för $x$ skyltar.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 400 | 402 | 404 | 406 |
+| $y$ | $250$ | $650$ | $1\,050$ | $1\,450$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 900 köp?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 30 skyltar?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -253,33 +303,35 @@ variant: handel
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 400$. Det är den fasta delen, $m = 400$.
+**a)** När $x = 0$ är $y = 250$. Det är startvärdet, alltså $m = 250$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 400 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 402 - 400 = 2 $$
+$$
+k = \dfrac{650 - 250}{5 - 0} = \dfrac{400}{5} = 80
+$$
 
-$$ y = 2x + 400 $$
+**Svar:** $y = 80x + 250$
 
-**Svar:** $y = 2x + 400$
+**b)** Vi sätter in $x = 30$ i formeln $y = 80x + 250$:
 
-**b)** Vi sätter in $x = 900$:
+$$
+y = 80 \cdot 30 + 250 = 2\,400 + 250 = 2\,650
+$$
 
-$$ y = 2 cdot 900 + 400 = 1\,800 + 400 = 2\,200 $$
-
-**Svar:** Kostnaden blir 2 200 kr.
+**Svar:** Kostnaden är 2 650 kr.
 :::
 :::
 
 ::: variant hotell
-**Ett hotell tar ett pris för konferenslokalen och ett pris per deltagare. Tabellen visar kostnaden $y$ kr för $x$ deltagare.**
+**Ett hotell skickar lakan till ett tvätteri. Tvätteriet tar en avgift för hämtningen och ett pris per kilogram. Tabellen visar kostnaden $y$ kr för $x$ kilogram lakan.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 3 000 | 3 450 | 3 900 | 4 350 |
+| $y$ | $300$ | $450$ | $600$ | $750$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 40 deltagare?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 80 kilogram lakan?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -287,33 +339,35 @@ variant: hotell
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 3\,000$. Det är den fasta delen, $m = 3\,000$.
+**a)** När $x = 0$ är $y = 300$. Det är startvärdet, alltså $m = 300$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 150 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 3\,450 - 3\,000 = 450 $$
+$$
+k = \dfrac{450 - 300}{5 - 0} = \dfrac{150}{5} = 30
+$$
 
-$$ y = 450x + 3\,000 $$
+**Svar:** $y = 30x + 300$
 
-**Svar:** $y = 450x + 3\,000$
+**b)** Vi sätter in $x = 80$ i formeln $y = 30x + 300$:
 
-**b)** Vi sätter in $x = 40$:
+$$
+y = 30 \cdot 80 + 300 = 2\,400 + 300 = 2\,700
+$$
 
-$$ y = 450 cdot 40 + 3\,000 = 18\,000 + 3\,000 = 21\,000 $$
-
-**Svar:** Kostnaden blir 21 000 kr.
+**Svar:** Kostnaden är 2 700 kr.
 :::
 :::
 
 ::: variant industri
-**Det tar en fast tid att ställa in en maskin, och sedan lika lång tid för varje detalj. Tabellen visar tiden $y$ min för $x$ detaljer.**
+**En verkstad skickar detaljer till en firma som slipar dem. Firman tar en startavgift och ett pris per detalj. Tabellen visar kostnaden $y$ kr för $x$ detaljer.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 30 | 32 | 34 | 36 |
+| $y$ | $600$ | $950$ | $1\,300$ | $1\,650$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir tiden för 150 detaljer?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 40 detaljer?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -321,33 +375,35 @@ variant: industri
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 30$. Det är den fasta delen, $m = 30$.
+**a)** När $x = 0$ är $y = 600$. Det är startvärdet, alltså $m = 600$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 350 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 32 - 30 = 2 $$
+$$
+k = \dfrac{950 - 600}{5 - 0} = \dfrac{350}{5} = 70
+$$
 
-$$ y = 2x + 30 $$
+**Svar:** $y = 70x + 600$
 
-**Svar:** $y = 2x + 30$
+**b)** Vi sätter in $x = 40$ i formeln $y = 70x + 600$:
 
-**b)** Vi sätter in $x = 150$:
+$$
+y = 70 \cdot 40 + 600 = 2\,800 + 600 = 3\,400
+$$
 
-$$ y = 2 cdot 150 + 30 = 300 + 30 = 330 $$
-
-**Svar:** Tiden blir 330 min.
+**Svar:** Kostnaden är 3 400 kr.
 :::
 :::
 
 ::: variant natur
-**En lantbrukare hyr en traktor för en fast avgift och ett pris per timme. Tabellen visar kostnaden $y$ kr för $x$ timmar.**
+**En firma fräser bort stubbar. Den tar en startavgift och ett pris per stubbe. Tabellen visar kostnaden $y$ kr för $x$ stubbar.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 800 | 1 300 | 1 800 | 2 300 |
+| $y$ | $900$ | $1\,650$ | $2\,400$ | $3\,150$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 9 timmar?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 20 stubbar?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -355,33 +411,35 @@ variant: natur
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 800$. Det är den fasta delen, $m = 800$.
+**a)** När $x = 0$ är $y = 900$. Det är startvärdet, alltså $m = 900$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 750 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 1\,300 - 800 = 500 $$
+$$
+k = \dfrac{1\,650 - 900}{5 - 0} = \dfrac{750}{5} = 150
+$$
 
-$$ y = 500x + 800 $$
+**Svar:** $y = 150x + 900$
 
-**Svar:** $y = 500x + 800$
+**b)** Vi sätter in $x = 20$ i formeln $y = 150x + 900$:
 
-**b)** Vi sätter in $x = 9$:
+$$
+y = 150 \cdot 20 + 900 = 3\,000 + 900 = 3\,900
+$$
 
-$$ y = 500 cdot 9 + 800 = 4\,500 + 800 = 5\,300 $$
-
-**Svar:** Kostnaden blir 5 300 kr.
+**Svar:** Kostnaden är 3 900 kr.
 :::
 :::
 
 ::: variant restaurang
-**En cateringfirma tar en fast avgift för leveransen och ett pris per portion. Tabellen visar kostnaden $y$ kr för $x$ portioner.**
+**En restaurang hyr porslin till ett bröllop. Firman tar en avgift för leveransen och ett pris per gäst. Tabellen visar kostnaden $y$ kr för $x$ gäster.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 500 | 595 | 690 | 785 |
+| $y$ | $400$ | $500$ | $600$ | $700$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 60 portioner?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 70 gäster?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -389,33 +447,35 @@ variant: restaurang
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 500$. Det är den fasta delen, $m = 500$.
+**a)** När $x = 0$ är $y = 400$. Det är startvärdet, alltså $m = 400$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 100 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 595 - 500 = 95 $$
+$$
+k = \dfrac{500 - 400}{5 - 0} = \dfrac{100}{5} = 20
+$$
 
-$$ y = 95x + 500 $$
+**Svar:** $y = 20x + 400$
 
-**Svar:** $y = 95x + 500$
+**b)** Vi sätter in $x = 70$ i formeln $y = 20x + 400$:
 
-**b)** Vi sätter in $x = 60$:
+$$
+y = 20 \cdot 70 + 400 = 1\,400 + 400 = 1\,800
+$$
 
-$$ y = 95 cdot 60 + 500 = 5\,700 + 500 = 6\,200 $$
-
-**Svar:** Kostnaden blir 6 200 kr.
+**Svar:** Kostnaden är 1 800 kr.
 :::
 :::
 
 ::: variant vvs
-**En rörmokare tar en framkörningsavgift och ett pris per timme. Tabellen visar kostnaden $y$ kr för $x$ timmar.**
+**En firma isolerar rör. Den tar en startavgift och ett pris per meter. Tabellen visar kostnaden $y$ kr för $x$ meter rör.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 450 | 1 050 | 1 650 | 2 250 |
+| $y$ | $650$ | $1\,000$ | $1\,350$ | $1\,700$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 6 timmar?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 40 meter rör?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -423,33 +483,35 @@ variant: vvs
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 450$. Det är den fasta delen, $m = 450$.
+**a)** När $x = 0$ är $y = 650$. Det är startvärdet, alltså $m = 650$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 350 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 1\,050 - 450 = 600 $$
+$$
+k = \dfrac{1\,000 - 650}{5 - 0} = \dfrac{350}{5} = 70
+$$
 
-$$ y = 600x + 450 $$
+**Svar:** $y = 70x + 650$
 
-**Svar:** $y = 600x + 450$
+**b)** Vi sätter in $x = 40$ i formeln $y = 70x + 650$:
 
-**b)** Vi sätter in $x = 6$:
+$$
+y = 70 \cdot 40 + 650 = 2\,800 + 650 = 3\,450
+$$
 
-$$ y = 600 cdot 6 + 450 = 3\,600 + 450 = 4\,050 $$
-
-**Svar:** Kostnaden blir 4 050 kr.
+**Svar:** Kostnaden är 3 450 kr.
 :::
 :::
 
 ::: variant vard
-**En hemtjänst tar en fast avgift i månaden och ett pris per timme. Tabellen visar kostnaden $y$ kr för $x$ timmar.**
+**En vårdcentral beställer luncher till en utbildningsdag. Köket tar en avgift för leveransen och ett pris per lunch. Tabellen visar kostnaden $y$ kr för $x$ luncher.**
 
-| $x$ | 0 | 1 | 2 | 3 |
+| $x$ | $0$ | $5$ | $10$ | $15$ |
 |---|---|---|---|---|
-| $y$ | 250 | 370 | 490 | 610 |
+| $y$ | $200$ | $650$ | $1\,100$ | $1\,550$ |
 
-**a) Skriv en formel för $y$.**
-**b) Hur stor blir kostnaden för 30 timmar?**
+**a) Skriv en formel för kostnaden.**
+**b) Hur stor är kostnaden för 30 luncher?**
 
 ::: handskrift
 typ: ma2a-tabellformel
@@ -457,125 +519,188 @@ variant: vard
 :::
 
 ::: textlosning
-**a)** När $x = 0$ är $y = 250$. Det är den fasta delen, $m = 250$.
+**a)** När $x = 0$ är $y = 200$. Det är startvärdet, alltså $m = 200$.
 
-För varje steg i $x$ ökar $y$ lika mycket. Det är den rörliga delen:
+När $x$ ökar med 5 ökar $y$ med 450 varje gång. Vi delar ändringen i $y$ med ändringen i $x$:
 
-$$ k = 370 - 250 = 120 $$
+$$
+k = \dfrac{650 - 200}{5 - 0} = \dfrac{450}{5} = 90
+$$
 
-$$ y = 120x + 250 $$
+**Svar:** $y = 90x + 200$
 
-**Svar:** $y = 120x + 250$
+**b)** Vi sätter in $x = 30$ i formeln $y = 90x + 200$:
 
-**b)** Vi sätter in $x = 30$:
+$$
+y = 90 \cdot 30 + 200 = 2\,700 + 200 = 2\,900
+$$
 
-$$ y = 120 cdot 30 + 250 = 3\,600 + 250 = 3\,850 $$
-
-**Svar:** Kostnaden blir 3 850 kr.
+**Svar:** Kostnaden är 2 900 kr.
 :::
 :::
 :::
 
-::: exempel "Exempel 2 — Läs av en graf"
+## Läs av en graf med olika skala på axlarna
+
+I en graf från arbetslivet betyder en ruta sällan 1. Titta därför alltid på talen på axlarna
+innan du läser av. I nästa exempel är en ruta åt höger 10 affischer och en ruta uppåt 50 kr.
+
+Välj två punkter där linjen går genom ett hörn i rutnätet. Räkna inte rutorna mellan dem, utan
+räkna ut ändringen med talen på axlarna.
+
+::: exempel "Exempel 2 — Läs av en graf (Mellan)"
 hjälpmedel: utan
-**Grafen visar vad en taxiresa kostar. $y$ är kostnaden i kronor och $x$ är sträckan i kilometer.<br>a)&nbsp;Hur stor är den fasta avgiften, och vad kostar varje kilometer?<br>b)&nbsp;Skriv en formel för kostnaden.<br>c)&nbsp;Vad kostar en resa på 18 km?**
+**Grafen visar vad det kostar att trycka affischer. $y$ är kostnaden i kronor och $x$ är antalet affischer.<br>a)&nbsp;Hur stor är den fasta kostnaden, och vad kostar varje affisch?<br>b)&nbsp;Skriv en formel för kostnaden.<br>c)&nbsp;Vad kostar 150 affischer?**
 
 ::: figur
-<svg viewBox="-29 -27 356 423" width="438" height="520" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje i ett koordinatsystem med x i kilometer och y i kronor. Linjen börjar i 50 på y-axeln och går genom punkten 4 och 150 och punkten 10 och 300."><line x1="0" y1="0" x2="0" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="240" y1="0" x2="240" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="270" y1="0" x2="270" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300" y1="0" x2="300" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="360" x2="300" y2="360" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="330" x2="300" y2="330" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="300" x2="300" y2="300" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="270" x2="300" y2="270" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="240" x2="300" y2="240" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="300" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="300" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="300" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="300" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="300" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="300" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="300" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="300" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="360" x2="316" y2="360" stroke="#1f2530" stroke-width="1.6"/><polygon points="324,360 314,355.5 314,364.5" fill="#1f2530"/><line x1="0" y1="360" x2="0" y2="-10" stroke="#1f2530" stroke-width="1.6"/><polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/><text x="324" y="352" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="324" y="390" font-size="12" text-anchor="end" fill="#1f2530">km</text><text x="9" y="-12" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="-9" y="-12" font-size="12" text-anchor="end" fill="#1f2530">kr</text><text x="60" y="376" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="120" y="376" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="180" y="376" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="240" y="376" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="300" y="376" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="-6" y="304" font-size="12" text-anchor="end" fill="#1f2530">50</text><text x="-6" y="244" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6" y="184" font-size="12" text-anchor="end" fill="#1f2530">150</text><text x="-6" y="124" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6" y="64" font-size="12" text-anchor="end" fill="#1f2530">250</text><text x="-6" y="4" font-size="12" text-anchor="end" fill="#1f2530">300</text><path d="M0.0 300.0 L300.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/></svg>
+<svg viewBox="-36 -280 260 322" width="329" height="408" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rät linje i ett koordinatsystem. På x-axeln är varje ruta 10 affischer och på y-axeln 50 kronor. Linjen börjar i 200 på y-axeln och går genom punkterna 50, 400 och 100, 600."><line x1="0" y1="0" x2="0" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="20" y1="0" x2="20" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="40" y1="0" x2="40" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="80" y1="0" x2="80" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="100" y1="0" x2="100" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="140" y1="0" x2="140" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="160" y1="0" x2="160" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="200" y1="0" x2="200" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="0" x2="200" y2="0" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-21" x2="200" y2="-21" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-42" x2="200" y2="-42" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-63" x2="200" y2="-63" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-84" x2="200" y2="-84" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-105" x2="200" y2="-105" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-126" x2="200" y2="-126" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-147" x2="200" y2="-147" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-168" x2="200" y2="-168" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-189" x2="200" y2="-189" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-210" x2="200" y2="-210" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-231" x2="200" y2="-231" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-252" x2="200" y2="-252" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="0" x2="212" y2="0" stroke="#1f2530" stroke-width="1.6"/><polygon points="220,0 210,-4.5 210,4.5" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-264" stroke="#1f2530" stroke-width="1.6"/><polygon points="0,-272 -4.5,-262 4.5,-262" fill="#1f2530"/><text x="220" y="-9" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="220" y="34" font-size="15" text-anchor="end" fill="#1f2530">st</text><text x="9" y="-265" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="-9" y="-265" font-size="15" text-anchor="end" fill="#1f2530">kr</text><text x="40" y="18" font-size="15" text-anchor="middle" fill="#1f2530">20</text><text x="80" y="18" font-size="15" text-anchor="middle" fill="#1f2530">40</text><text x="120" y="18" font-size="15" text-anchor="middle" fill="#1f2530">60</text><text x="160" y="18" font-size="15" text-anchor="middle" fill="#1f2530">80</text><text x="200" y="18" font-size="15" text-anchor="middle" fill="#1f2530">100</text><text x="-7" y="-37.5" font-size="15" text-anchor="end" fill="#1f2530">100</text><text x="-7" y="-79.5" font-size="15" text-anchor="end" fill="#1f2530">200</text><text x="-7" y="-121.5" font-size="15" text-anchor="end" fill="#1f2530">300</text><text x="-7" y="-163.5" font-size="15" text-anchor="end" fill="#1f2530">400</text><text x="-7" y="-205.5" font-size="15" text-anchor="end" fill="#1f2530">500</text><text x="-7" y="-247.5" font-size="15" text-anchor="end" fill="#1f2530">600</text><line x1="0" y1="-84" x2="200" y2="-252" stroke="#2563c9" stroke-width="2.4"/></svg>
 :::
 
 ::: handskrift
-typ: ma2a-taxigraf
+typ: ma2a-affischgraf
 :::
 
 ::: textlosning
-**a)** Linjen skär $y$-axeln i 50, så den fasta avgiften är 50 kr. Vid $x = 4$ har kostnaden ökat till 150 kr, alltså med 100 kr på 4 km:
+**a)** Linjen skär *y*-axeln i 200, så $m = 200$. Det är den fasta kostnaden.
+
+Linjen går genom hörn i rutnätet i punkterna $(0, 200)$ och $(50, 400)$. Vi delar ändringen i $y$ med ändringen i $x$:
 
 $$
-k = \dfrac{100}{4} = 25
+k = \dfrac{400 - 200}{50 - 0} = \dfrac{200}{50} = 4
 $$
 
-**Svar:** Den fasta avgiften är 50 kr och varje kilometer kostar 25 kr.
+**Svar:** Den fasta kostnaden är 200 kr och varje affisch kostar 4 kr.
 
-**b)** $m = 50$ och $k = 25$:
+**b)** Vi sätter in $k = 4$ och $m = 200$ i $y = kx + m$.
 
-**Svar:** $y = 25x + 50$
+**Svar:** $y = 4x + 200$
 
-**c)** Vi sätter in $x = 18$:
+**c)** Vi sätter in $x = 150$ i formeln $y = 4x + 200$:
 
 $$
-y = 25 \cdot 18 + 50 = 450 + 50 = 500
+y = 4 \cdot 150 + 200 = 600 + 200 = 800
 $$
 
-**Svar:** Resan kostar 500 kr.
+**Svar:** 150 affischer kostar 800 kr.
 :::
 :::
 
 ## När är två erbjudanden lika dyra?
 
-Två erbjudanden kan jämföras med en ekvation. De kostar lika mycket när
-deras formler ger samma $y$, alltså när högerleden är lika.
+Två firmor hyr ut motorbåtar. Firma A tar 800 kr i startavgift och 200 kr per timme. Firma B
+tar ingen startavgift, men 400 kr per timme. Figuren visar båda kostnaderna:
 
-::: exempel "Exempel 3 — Två hyrfirmor"
+::: figur
+<svg viewBox="-46 -244 278 285" width="352" height="361" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Kostnaden för två båtfirmor som två räta linjer. Linje A börjar i 800 kronor och stiger 200 kronor per timme. Linje B börjar i 0 och stiger 400 kronor per timme. Linjerna skär varandra i punkten 4 timmar och 1 600 kronor. Före 4 timmar ligger B lägst, efter 4 timmar ligger A lägst."><line x1="0" y1="0" x2="0" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="26" y1="0" x2="26" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="52" y1="0" x2="52" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="78" y1="0" x2="78" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="104" y1="0" x2="104" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="130" y1="0" x2="130" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="156" y1="0" x2="156" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="182" y1="0" x2="182" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="208" y1="0" x2="208" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="0" x2="208" y2="0" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-27" x2="208" y2="-27" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-54" x2="208" y2="-54" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-81" x2="208" y2="-81" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-108" x2="208" y2="-108" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-135" x2="208" y2="-135" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-162" x2="208" y2="-162" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-189" x2="208" y2="-189" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="-216" x2="208" y2="-216" stroke="rgba(31,37,48,0.17)" stroke-width="1"/><line x1="0" y1="0" x2="220" y2="0" stroke="#1f2530" stroke-width="1.6"/><polygon points="228,0 218,-4.5 218,4.5" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-228" stroke="#1f2530" stroke-width="1.6"/><polygon points="0,-236 -4.5,-226 4.5,-226" fill="#1f2530"/><text x="228" y="-9" font-size="15" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="228" y="34" font-size="14" text-anchor="end" fill="#1f2530">h</text><text x="9" y="-229" font-size="15" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="-9" y="-229" font-size="14" text-anchor="end" fill="#1f2530">kr</text><text x="26" y="18" font-size="14" text-anchor="middle" fill="#1f2530">1</text><text x="52" y="18" font-size="14" text-anchor="middle" fill="#1f2530">2</text><text x="78" y="18" font-size="14" text-anchor="middle" fill="#1f2530">3</text><text x="104" y="18" font-size="14" text-anchor="middle" fill="#1f2530">4</text><text x="130" y="18" font-size="14" text-anchor="middle" fill="#1f2530">5</text><text x="156" y="18" font-size="14" text-anchor="middle" fill="#1f2530">6</text><text x="182" y="18" font-size="14" text-anchor="middle" fill="#1f2530">7</text><text x="208" y="18" font-size="14" text-anchor="middle" fill="#1f2530">8</text><text x="-7" y="-49.5" font-size="14" text-anchor="end" fill="#1f2530">800</text><text x="-7" y="-103.5" font-size="14" text-anchor="end" fill="#1f2530">1 600</text><text x="-7" y="-157.5" font-size="14" text-anchor="end" fill="#1f2530">2 400</text><text x="-7" y="-211.5" font-size="14" text-anchor="end" fill="#1f2530">3 200</text><line x1="104" y1="0" x2="104" y2="-108" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="0" y1="-108" x2="104" y2="-108" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="0" y1="-54" x2="208" y2="-162" stroke="#2563c9" stroke-width="2.4"/><text x="197.6" y="-126.9" font-size="14" text-anchor="start" fill="#2563c9" font-weight="600">A</text><line x1="0" y1="0" x2="208" y2="-216" stroke="#b8480f" stroke-width="2.4"/><text x="170.3" y="-199.1" font-size="14" text-anchor="start" fill="#b8480f" font-weight="600">B</text><circle cx="104" cy="-108" r="4" fill="#1f2530"/></svg>
+:::
+
+Linjerna möts i punkten $(4, 1\,600)$. Om man hyr båten i 4 timmar kostar det alltså 1 600 kr hos
+båda firmorna. Kortare tid än 4 timmar är B billigast, eftersom linje B ligger lägst. Längre tid än
+4 timmar är A billigast.
+
+Man kan också räkna ut när kostnaderna är lika stora. Då behövs ingen graf.
+
+::: formel "Jämföra två erbjudanden"
+**1.** Skriv en formel för varje kostnad.
+
+**2.** Kostnaderna är lika stora när formlerna ger samma $y$. Sätt därför högerleden lika och lös ekvationen.
+
+**3.** Erbjudandet med lägst pris per timme, meter eller sak är billigast när $x$ är större än lösningen.
+:::
+
+::: exempel "Exempel 3 — Två flyttfirmor (Mellan)"
 hjälpmedel: utan
-**Hyrfirma A tar 300 kr plus 2 kr per km för en bil. Hyrfirma B tar 100 kr plus 4 kr per km.<br>a)&nbsp;Vid hur många km kostar de lika mycket?<br>b)&nbsp;Vilken firma är billigast för en resa på 150 km?**
+**Flyttfirma A tar 900 kr i startavgift och 600 kr per timme. Flyttfirma B tar 300 kr i startavgift och 750 kr per timme.<br>a)&nbsp;Skriv en formel för kostnaden hos varje firma.<br>b)&nbsp;Hur många timmar tar en flytt som kostar lika mycket hos båda?<br>c)&nbsp;Vilken firma är billigast för en flytt som tar 6 timmar?**
 
 ::: handskrift
 typ: ma2a-erbjudanden
 :::
 
 ::: textlosning
-**a)** Kostnaden för $x$ km är $y = 2x + 300$ hos A och $y = 4x + 100$ hos B. De är lika när
+**a)** Flytten tar $x$ timmar och kostar $y$ kr.
+
+**Svar:** Firma A: $y = 600x + 900$<br>Firma B: $y = 750x + 300$
+
+**b)** Kostnaderna är lika stora när högerleden är lika:
 
 $$
-2x + 300 = 4x + 100
+600x + 900 = 750x + 300
 $$
 
-Vi subtraherar $2x$ i båda led:
+Vi subtraherar $600x$ i båda led:
 
 $$
-300 = 2x + 100
+600x + 900 \mathbin{\mathbf{-}} \mathbf{600}\boldsymbol{x} = 750x + 300 \mathbin{\mathbf{-}} \mathbf{600}\boldsymbol{x}
 $$
 
-Vi subtraherar 100 i båda led:
-
 $$
-200 = 2x
+900 = 150x + 300
 $$
 
-Vi dividerar båda led med 2:
+Vi subtraherar 300 i båda led:
 
 $$
-x = 100
+900 \mathbin{\mathbf{-}} \mathbf{300} = 150x + 300 \mathbin{\mathbf{-}} \mathbf{300}
 $$
 
-**Svar:** Vid 100 km.
+$$
+600 = 150x
+$$
 
-**b)** A: $2 \cdot 150 + 300 = 600$ kr. B: $4 \cdot 150 + 100 = 700$ kr.
+Vi dividerar båda led med 150:
+
+$$
+\dfrac{600}{\mathbf{150}} = \dfrac{150x}{\mathbf{150}}
+$$
+
+$$
+4 = x
+$$
+
+Kontroll: A kostar $600 \cdot 4 + 900 = 3\,300$ kr och B kostar $750 \cdot 4 + 300 = 3\,300$ kr.
+
+**Svar:** Flytten tar 4 timmar.
+
+**c)** Vi sätter in $x = 6$ i formlerna $y = 600x + 900$ och $y = 750x + 300$:
+
+$$
+\text{A:}\quad y = 600 \cdot 6 + 900 = 4\,500
+$$
+
+$$
+\text{B:}\quad y = 750 \cdot 6 + 300 = 4\,800
+$$
+
+Det är rimligt att A är billigast, eftersom A har det lägsta priset per timme och flytten tar längre tid än 4 timmar.
 
 **Svar:** Firma A är billigast.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
-::: sampunkt "Fast och rörlig del"
-- $y = kx + m$
-- $m$ = fasta delen.
-- $k$ = ökning per enhet.
+::: sampunkt "Linjärt samband"
+- $y = kx + m$, och grafen är en rät linje.
+- $m$ är startvärdet, den fasta delen.
+- $k$ är ändringen i $y$ när $x$ ökar med 1.
+- När något minskar är $k$ negativt: $y = 1\,000 - 50x$
 :::
 
-::: sampunkt "Tabell"
-- $m$ står där $x = 0$.
-- $k$ = skillnaden mellan två värden i följd.
+::: sampunkt "Från tabell till formel"
+- Läs av $m$ där $x = 0$.
+- $k = \dfrac{\Delta y}{\Delta x}$, ändringen i $y$ delad med ändringen i $x$.
+- $x$ ökar med 2 och $y$ med 30: $k = \dfrac{30}{2} = 15$
+- Olika $k$ i tabellen: inte linjärt.
 :::
 
-::: sampunkt "Graf"
-- $m$ där linjen skär $y$-axeln.
-- $k$ med ett trappsteg.
+::: sampunkt "Läs av en graf"
+- Titta på talen på axlarna, inte på antalet rutor.
+- Läs av $m$ där linjen skär *y*-axeln.
+- Från $(0, 200)$ till $(50, 400)$: $k = \dfrac{200}{50} = 4$
 :::
 
-::: sampunkt "Jämföra"
-- Lika dyrt när formlerna är lika.
-- Lös ekvationen, till exempel $2x + 300 = 4x + 100$.
+::: sampunkt "Jämföra två erbjudanden"
+- Skriv en formel för varje kostnad.
+- Lika dyra när högerleden är lika: $600x + 900 = 750x + 300$ ger $x = 4$
+- Lägst $k$ är billigast när $x$ är större än lösningen.
 :::
 :::

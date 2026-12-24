@@ -146,11 +146,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Kurvor emellan — skannern';
+        title.textContent = 'Arean mellan två kurvor';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -170,9 +170,9 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv graf med tva kurvor f av x och g av x. En ' +
-                'dragbar lodrat skannerlinje visar stapeln mellan kurvorna vid ' +
-                'aktuellt x-varde, och arean malas upp bakom skannern.'
+            'aria-label': 'Graf med två kurvor, f(x) och g(x). En lodrät linje kan dras ' +
+                'i sidled. En stapel visar avståndet mellan kurvorna vid linjen, och ' +
+                'området till vänster om linjen färgas.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'ew-resize';
@@ -223,22 +223,20 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Skannern' },
+            { n: 1, label: '1 · Avståndet' },
             { n: 2, label: '2 · Integralen' },
-            { n: 3, label: '3 · Korsningen — fällan' }
+            { n: 3, label: '3 · Kurvor som korsas' }
         ];
         var INSTR = {
-            1: 'En stapel mellan kurvorna visar höjdskillnaden <em>f</em>(<em>x</em>) ' +
-               '− <em>g</em>(<em>x</em>) vid varje <em>x</em>. Dra i skannerlinjen ' +
-               '(eller <em>x</em>-glidaren) åt höger — bakom den målas arean upp, ' +
-               'i takt med att du drar.',
-            2: 'Arean är summan av alla stapelhöjder mellan skärningspunkterna. ' +
-               'Tryck på "Skanna hela" och se skannern svepa själv medan arean ' +
-               '<em>A</em> räknas upp mot sitt sluttal.',
-            3: 'Nu korsar kurvorna varandra INNE i intervallet, vid <em>x</em> = 4. ' +
-               'Stapeln byter färg när över- och underfunktion byter plats. Dra ' +
-               'skannern över hela sträckan — eller tryck "Skanna hela" — och se ' +
-               'vad som händer om man integrerar rakt över utan att dela upp.'
+            1: 'Dra den lodräta linjen åt höger. Stapeln visar avståndet mellan kurvorna, ' +
+               '<em>f</em>(<em>x</em>) − <em>g</em>(<em>x</em>), och området ' +
+               'bakom linjen färgas.',
+            2: 'Området byggs upp av många smala staplar. Integralen lägger ihop ' +
+               'staplarnas areor. Dra linjen till <em>x</em> = 2, där kurvorna möts, ' +
+               'eller tryck på Visa hela.',
+            3: 'Nu korsas kurvorna vid <em>x</em> = 4. Till vänster om 4 ligger ' +
+               '<em>f</em> överst, till höger ligger <em>g</em> överst. Dra linjen ' +
+               'förbi 4 och se vad som händer med integralens värde.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -269,8 +267,8 @@
         }
         var legF = legendItem(COL.curve, '<em>f</em>(<em>x</em>) = ' + DATASET_A.legendF);
         var legG = legendItem(COL.secant, '<em>g</em>(<em>x</em>) = ' + DATASET_A.legendG);
-        var legPos = legendItem(COL.secant, '<em>f</em> &gt; <em>g</em> (positiv area)');
-        var legNeg = legendItem(COL.tangent, '<em>g</em> &gt; <em>f</em> (tecken vänt)');
+        var legPos = legendItem(COL.secant, '<em>f</em> överst');
+        var legNeg = legendItem(COL.tangent, '<em>g</em> överst');
         legend.appendChild(legF.el);
         legend.appendChild(legG.el);
         legend.appendChild(legPos.el);
@@ -287,7 +285,7 @@
         var sweepBtn = document.createElement('button');
         sweepBtn.type = 'button';
         sweepBtn.className = 'lab-btn';
-        sweepBtn.textContent = 'Skanna hela';
+        sweepBtn.textContent = 'Visa hela';
         sweepBtn.addEventListener('click', function () { startSweep(); });
         actions.appendChild(sweepBtn);
 
@@ -454,13 +452,13 @@
             for (i = Math.ceil(ds.XMIN / ds.xTickStep) * ds.xTickStep; i <= ds.XMAX + 1e-9; i += ds.xTickStep) {
                 if (Math.abs(i) < 1e-6) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i) + (ds.key === 'B' && i === 6 ? 14 : i === -3 ? -5 : 0), y: i === -3 ? axisY - 8 : axisY + 18, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick },
                     [fmtDisp(i, 0)]));
             }
             for (i = Math.ceil(ds.YMIN / ds.yTickStep) * ds.yTickStep; i <= ds.YMAX + 1e-9; i += ds.yTickStep) {
                 if (Math.abs(i) < 1e-6) continue;
                 svg.appendChild(svgVarText(
-                    { x: L - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: L - 6, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick },
                     [fmtDisp(i, 0)]));
             }
 
@@ -534,48 +532,42 @@
             svg.appendChild(svgEl('line', { x1: X(x), y1: T, x2: X(x), y2: T + PH, stroke: COL.handle, 'stroke-width': 1.4 }));
             svg.appendChild(svgEl('circle', { cx: X(x), cy: T + 22, r: 6.5, fill: COL.handle }));
 
-            // Stapelhöjd-etikett i fri yta, ovanför stapelns topp — men ALDRIG
-            // i bandet strax under x-axeln där tick-etiketterna sitter (annars
-            // krockar en kort/nollhög stapel nära axeln med "-3"/"2" osv.).
-            var mid = (ds.a + ds.b) / 2;
-            var anchorStart = x < mid;
-            var labelY = Math.min(Math.min(barTopPix, barBotPix) - 12, axisY - 18);
-            labelY = Math.max(T + 12, labelY);
-            var labelX = X(x) + (anchorStart ? 9 : -9);
+            // Stapelns höjd står på en fast plats i den fria ytan under
+            // kurvorna, så att
+            // texten aldrig hamnar på en kurva eller en axel.
+            // Den byter sida när den lodräta linjen kommer dit.
+            var anchorStart = true;
+            var labelX = ds.key === 'B' ? (x < 3.2 ? X(3.4) : L + 14)
+                                        : (x < -0.4 ? X(0.3) : X(-2.9));
+            var labelY = T + PH - 22;
             svg.appendChild(svgVarText(
-                { x: labelX, y: labelY, 'font-size': 12.5, 'text-anchor': anchorStart ? 'start' : 'end', fill: barCol },
-                ['*f', '(', '*x', ') − ', '*g', '(', '*x', ') = ', fmtDisp(fx - gxv, 2)]));
+                { x: labelX, y: labelY, 'font-size': 15, 'text-anchor': anchorStart ? 'start' : 'end', fill: barCol },
+                ['*f', '(', '*x', ') − ', '*g', '(', '*x', ') ' + (Math.abs((fx - gxv) * 100 - Math.round((fx - gxv) * 100)) < 1e-6 ? '= ' : '≈ '), fmtDisp(fx - gxv, 2)]));
         }
 
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas() {
             var ds = activeDS();
-            if (state.step === 2) {
+            if (state.step >= 2) {
                 var runningVal = ds.antideriv(state.x) - ds.antideriv(ds.a);
+                var exakt = Math.abs(runningVal * 100 - Math.round(runningVal * 100)) < 1e-6;
                 katexInto(runningDiv,
-                    'A(x) = \\displaystyle\\int_{' + fmtTex(ds.a, 0) + '}^{' + fmtTex(state.x, 2) + '} ' +
-                    '\\big(f(x)-g(x)\\big)\\,dx = ' + fmtTex(runningVal, 2) + '\\ \\text{a.e.}');
-            } else if (state.step === 3) {
-                var runningNaive = ds.antideriv(state.x) - ds.antideriv(ds.a);
-                katexInto(runningDiv,
-                    'A_{\\text{naiv}}(x) = \\displaystyle\\int_{' + fmtTex(ds.a, 0) + '}^{' + fmtTex(state.x, 2) + '} ' +
-                    '\\big(f(x)-g(x)\\big)\\,dx = ' + fmtTex(runningNaive, 2) + '\\ \\text{a.e.}');
+                    '\\displaystyle\\int_{' + fmtTex(ds.a, 0) + '}^{' + fmtTex(state.x, 2) + '} ' +
+                    '\\big(f(x)-g(x)\\big)\\,dx ' + (exakt ? '= ' : '\\approx ') + fmtTex(runningVal, 2));
             }
             if (state.step === 2) {
                 katexInto(formelA,
-                    'A = \\int_{' + fmtTex(A_LO, 0) + '}^{' + fmtTex(A_HI, 0) + '} \\big(f(x)-g(x)\\big)\\,dx = ' +
-                    '\\dfrac{125}{12}\\ \\text{a.e.} \\approx ' + fmtTex(A_AREA, 2) + '\\ \\text{a.e.}');
+                    '\\text{Hela arean:}\\quad A = \\dfrac{125}{12}\\ \\text{a.e.} \\approx ' + fmtTex(A_AREA, 2) + '\\ \\text{a.e.}');
             } else formelA.textContent = '';
             if (state.step === 3) {
                 katexInto(formelB,
-                    '\\text{Naiv (fel):}\\quad A_{\\text{naiv}} = \\int_{' + fmtTex(B_LO, 0) + '}^{' + fmtTex(B_HI, 0) + '} ' +
-                    '\\big(f(x)-g(x)\\big)\\,dx = -\\dfrac{8}{3}\\ \\text{a.e.} \\approx ' + fmtTex(B_NAIVE, 2) + '\\ \\text{a.e.}');
+                    '\\text{Hela integralen från 2 till 6:}\\quad -\\dfrac{8}{3}');
                 katexInto(formelC,
-                    '\\text{Rätt, uppdelat vid } x = ' + fmtTex(B_CROSS, 0) + '\\text{:}\\quad A = ' +
+                    '\\text{Arean, uppdelad vid } x = ' + fmtTex(B_CROSS, 0) + '\\text{:}\\quad ' +
                     '\\dfrac{5}{3} + \\dfrac{13}{3} = ' + fmtTex(B_CORRECT, 0) + '\\ \\text{a.e.}');
-                note.innerHTML = 'En negativ area är omöjlig — i den naiva integralen tar den positiva ' +
-                    'delen (<em>f</em> &gt; <em>g</em>) och den negativa delen (<em>g</em> &gt; <em>f</em>) ut ' +
-                    'varandra. Skillnaden mot rätt svar är ' + fmtDisp(B_CORRECT - B_NAIVE, 2) + ' a.e.';
+                note.innerHTML = 'Mellan 4 och 6 är <em>f</em>(<em>x</em>) − <em>g</em>(<em>x</em>) negativ, så den ' +
+                    'delen dras av i integralen. En area är aldrig negativ. Därför räknas ' +
+                    'de två delarna var för sig, med den övre funktionen först.';
             } else { formelB.textContent = ''; formelC.textContent = ''; note.textContent = ''; }
         }
 

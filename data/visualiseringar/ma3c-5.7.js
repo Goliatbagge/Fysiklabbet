@@ -192,7 +192,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -215,7 +215,7 @@
             viewBox: '0 0 ' + W + ' ' + H, width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv graf: bilens hastighet v som funktion av tiden t, ' +
+            'aria-label': 'Bilens hastighet v som funktion av tiden t, ' +
                 'formad av sex dragbara punkter. Arean under kurvan skuggas grön där ' +
                 'hastigheten är positiv och röd där den är negativ. En tidsmarkör kan ' +
                 'dras längs tidsaxeln.'
@@ -233,16 +233,16 @@
         var posLine = document.createElement('div');
         posLine.style.cssText = 'font-size:14.5px;color:var(--lab-ink)';
         var odoLine = document.createElement('div');
-        odoLine.style.cssText = 'font-size:13px;color:var(--lab-ink-soft)';
+        odoLine.style.cssText = 'font-size:14.5px;color:var(--lab-ink-soft)';
         var diffLine = document.createElement('div');
-        diffLine.style.cssText = 'font-size:12.5px;color:var(--lab-accent);margin-top:2px;max-width:56ch;margin-left:auto;margin-right:auto';
+        diffLine.style.cssText = 'font-size:14px;color:var(--lab-accent);margin-top:2px;max-width:56ch;margin-left:auto;margin-right:auto';
         infoBox.appendChild(posLine);
         infoBox.appendChild(odoLine);
         infoBox.appendChild(diffLine);
         card.appendChild(infoBox);
 
         var enhetsNote = document.createElement('div');
-        enhetsNote.style.cssText = 'text-align:center;font-size:12.5px;font-style:italic;color:var(--lab-ink-soft);margin-top:4px';
+        enhetsNote.style.cssText = 'text-align:center;font-size:14px;color:var(--lab-ink-soft);margin-top:4px';
         card.appendChild(enhetsNote);
 
         var formelRow = document.createElement('div');
@@ -287,23 +287,19 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Kör!' },
-            { n: 2, label: '2 · Backa' },
-            { n: 3, label: '3 · Uppdraget' }
+            { n: 1, label: '1 · Framåt' },
+            { n: 2, label: '2 · Bakåt' },
+            { n: 3, label: '3 · Tillbaka till start' }
         ];
         var INSTR = {
-            1: 'Grafen visar bilens hastighet <em>v</em>(<em>t</em>) under 10 sekunder — ' +
-               'kurvan formas av sex punkter du kan dra i (eller styra med reglagen ' +
-               'nedanför). Gissa först: hur långt tror du bilen kommer på 10 s med den ' +
-               'här kurvan? Tryck sedan på Kör, eller dra tidsmarkören själv i grafen — ' +
-               'arean under kurvan är sträckan.',
-            2: 'Dra ner några punkter under nollinjen. Då blir hastigheten negativ och ' +
-               'bilen backar — den röda arean räknas som negativ sträcka. Kör igen och ' +
-               'jämför bilens läge <em>s</em> med hur långt den faktiskt har kört.',
-            3: 'Uppdrag: forma kurvan så att bilen är tillbaka vid startpunkten efter ' +
-               '10 s — fast den har kört hela tiden. Det betyder att integralen ska bli ' +
-               '0: lika stor grön som röd area. Kör (eller dra tidsmarkören till slutet) ' +
-               'för att testa.'
+            1: 'Grafen visar bilens hastighet under 10 sekunder. Gissa hur långt bilen ' +
+               'kommer och tryck på Kör. Arean under grafen är sträckan. Dra sedan i ' +
+               'punkterna och kör igen.',
+            2: 'Dra några punkter under <em>t</em>-axeln och kör. Hastigheten blir ' +
+               'negativ, och bilen backar. Jämför integralen med hur långt bilen har ' +
+               'kört sammanlagt.',
+            3: 'Dra i punkterna så att bilen är tillbaka vid starten efter 10 s. ' +
+               'Integralen ska alltså bli 0. Kör för att testa.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -493,7 +489,7 @@
 
         // ── Rita huvudgrafen ─────────────────────────────────────────────
         var clipId = 'lab-vis-clip-' + (uid++);
-        var V_TICKS = [-8, -4, 0, 4, 8, 12];
+        var V_TICKS = [-8, -4, 4, 8];
         var V_GRID = [-8, -4, 4, 8, 12];
         function drawMain() {
             while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -512,15 +508,17 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 22, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',12 ' + (axisX - 4.5) + ',22 ' + (axisX + 4.5) + ',22', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*t', ' (s)']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: 14, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*v', ' (m/s)']));
+            svg.appendChild(svgVarText({ x: W - 8, y: axisY + 18, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['s']));
+            svg.appendChild(svgVarText({ x: W - 8, y: axisY - 9, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*t']));
+            svg.appendChild(svgVarText({ x: axisX + 10, y: 20, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*v']));
+            svg.appendChild(svgVarText({ x: axisX - 9, y: 20, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['m/s']));
 
             // Tick-etiketter
             T_KNOTS.forEach(function (t) {
-                svg.appendChild(svgVarText({ x: X(t), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(t)]));
+                svg.appendChild(svgVarText({ x: X(t) + (t === 0 ? 10 : t === 10 ? -13 : 0), y: axisY + 18, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick }, [String(t)]));
             });
             V_TICKS.forEach(function (v) {
-                svg.appendChild(svgVarText({ x: axisX - 6, y: Y(v) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [fmtTick(v)]));
+                svg.appendChild(svgVarText({ x: axisX - 7, y: Y(v) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick }, [fmtTick(v)]));
             });
 
             // Klippram
@@ -601,18 +599,18 @@
 
             svg2.appendChild(svgEl('line', { x1: L2, y1: roadY, x2: L2 + PW2, y2: roadY, stroke: COL.axis, 'stroke-width': 2 }));
 
-            var m0 = Math.ceil(bmin / 10) * 10;
-            for (var m = m0; m <= bmax + 1e-6; m += 10) {
+            var mSteg = bmax - bmin > 100 ? 20 : 10;
+            for (var m = Math.ceil(bmin / mSteg) * mSteg; m <= bmax + 1e-6; m += mSteg) {
                 var x = PX(m);
                 if (Math.abs(m) < 1e-6) {
                     svg2.appendChild(svgEl('line', { x1: x, y1: roadY, x2: x, y2: roadY - 24, stroke: COL.marker, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }));
-                    svg2.appendChild(svgVarText({ x: x, y: roadY - 28, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.axis }, ['Start']));
+                    svg2.appendChild(svgVarText({ x: x, y: roadY - 37, 'font-size': 13.5, 'text-anchor': 'middle', fill: COL.axis }, ['Start']));
                 } else {
                     svg2.appendChild(svgEl('line', { x1: x, y1: roadY - 5, x2: x, y2: roadY + 5, stroke: COL.tick, 'stroke-width': 1.4 }));
                 }
-                svg2.appendChild(svgVarText({ x: x, y: roadY + 19, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.tick }, [fmtTick(m)]));
+                svg2.appendChild(svgVarText({ x: x, y: roadY + 21, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick }, [fmtTick(m)]));
             }
-            svg2.appendChild(svgVarText({ x: L2 + PW2 + R2 - 6, y: roadY - 8, 'font-size': 12, 'text-anchor': 'end', fill: COL.axis }, ['*s', ' (m)']));
+            svg2.appendChild(svgVarText({ x: L2 + PW2 + R2 - 6, y: roadY + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['m']));
 
             var vNow = vAt(points, state.tPlay);
             if (vNow > 0.05) state.dir = 1;
@@ -629,43 +627,43 @@
             var odoVal = integrate(points, state.tPlay, true);
 
             posLine.style.display = revealed ? '' : 'none';
-            posLine.innerHTML = 'Bilens läge: <em>s</em> = ' + fmtDisp(posVal, 1) + ' m';
+            katexInto(posLine, '\\int_0^{' + fmtTex(state.tPlay, 1) + '} v(t)\\,dt ' + (Math.abs(posVal * 10 - Math.round(posVal * 10)) < 1e-6 ? '=' : '\\approx') + ' ' + fmtTex(posVal, 1) + '\\ \\mathrm{m}');
 
             var showOdo = revealed && state.step >= 2;
             odoLine.style.display = showOdo ? '' : 'none';
-            if (showOdo) odoLine.textContent = 'Vägmätaren i bilen: ' + fmt(odoVal, 1) + ' m (total körsträcka)';
+            if (showOdo) odoLine.textContent = 'Bilen har kört ' + fmt(odoVal, 1) + ' m sammanlagt.';
 
             var showDiff = showOdo && Math.abs(odoVal - Math.abs(posVal)) > 0.05;
             diffLine.style.display = showDiff ? '' : 'none';
             if (showDiff) {
-                diffLine.textContent = 'Skillnaden: läget räknar med tecken (framåt minus bakåt), medan ' +
-                    'vägmätaren räknar all körd sträcka — oavsett riktning.';
+                diffLine.textContent = 'Integralen räknar vägen bakåt som negativ. Den visar hur långt från ' +
+                    'starten bilen är.';
             }
 
             enhetsNote.style.display = revealed ? '' : 'none';
-            if (revealed) enhetsNote.textContent = 'Enheterna multipliceras: m/s · s = m — arean under grafen är därför en sträcka.';
+            if (revealed) enhetsNote.textContent = 'Enheten: m/s · s = m. Arean under grafen är därför en sträcka.';
 
             var showMission = state.step === 3;
-            formelRow.style.display = showMission ? '' : 'none';
+            formelRow.style.display = showMission && !revealed ? '' : 'none';
             missionNote.style.display = showMission ? '' : 'none';
             if (showMission) {
                 var fullS = integrate(points, 10, false);
-                katexInto(formelRow, 's = \\int_0^{10} v(t)\\,dt = ' + fmtTex(fullS, 1) + '\\ \\mathrm{m}');
+                katexInto(formelRow, '\\int_0^{10} v(t)\\,dt = ' + fmtTex(fullS, 1) + '\\ \\mathrm{m}');
                 if (state.tPlay >= 9.95) {
                     if (Math.abs(fullS) < 2) {
                         var fsTxt = fmt(fullS, 1);
                         missionNote.style.color = '#2f8f4e';
-                        missionNote.innerHTML = 'Träff! Integralen är ' + fsTxt + ' m' + (fsTxt === '0' ? '' : ' ≈ 0') +
-                            ' — bilen är tillbaka vid startpunkten. Ändå visar vägmätaren att den kört ' +
-                            fmt(integrate(points, 10, true), 1) + ' m totalt.';
+                        missionNote.innerHTML = (fsTxt === '0' ? 'Rätt! Integralen är 0, och bilen är tillbaka ' +
+                            'vid starten.' : 'Nästan! Bilen är ' + fmt(Math.abs(fullS), 1) + ' m från starten.') +
+                            ' Den har ändå kört ' + fmt(integrate(points, 10, true), 1) + ' m sammanlagt.';
                     } else {
                         missionNote.style.color = '';
-                        missionNote.textContent = 'Ännu inte: s = ' + fmtDisp(fullS, 1) + ' m. Justera kurvan så att den ' +
-                            'gröna och röda arean tar ut varandra.';
+                        missionNote.textContent = 'Bilen är ' + fmt(Math.abs(fullS), 1) + ' m från starten. Den gröna och ' +
+                            'den röda arean ska vara lika stora.';
                     }
                 } else {
                     missionNote.style.color = '';
-                    missionNote.textContent = 'Kör bilen till slutet (eller dra tidsmarkören till t = 10 s) för att testa om du lyckats.';
+                    missionNote.textContent = 'Kör bilen till slutet för att se om du har lyckats.';
                 }
             }
         }

@@ -24,6 +24,10 @@
  * rutnätet, även touch/pinch) och zoomas (mushjul över rutnätet eller
  * +/−-knapparna).
  *
+ * På en smal yta (telefon) ritas grafen i ytans egna mått i stället för att
+ * den 500 breda bilden krymps, så att axeltalen går att läsa: se grafGeo().
+ * Måtten väljs om när bredden ändras.
+ *
  * Fält i konfigurationen (en per rad, "nyckel: värde"):
  *   titel:    KaTeX-etikett ovanför grafen (valfritt; $ behövs ej).
  *   uttryck:  matematiskt uttryck i x och parametrarna (OBLIGATORISKT).
@@ -44,6 +48,9 @@
  *             hörnen som "x y" åtskilda av semikolon: "0 0; 5 0; 3 2; 0 3"
  *             (valfritt; för linjär optimering, där nivålinjen flyttas
  *             över det tillåtna området, ma3b-2.2).
+ *   punkter:  mätpunkter som står still medan linjen ändras, "x y" åtskilda
+ *             av semikolon: "1 3; 2 2.5; 3 4" (valfritt; att anpassa en linje
+ *             till mätvärden, ma2a-2.3).
  *   hörn:     ja — områdets hörn markeras med prickar och koordinater.
  *   skärning: nej — ingen röd prick i y-skärningen (standard ja).
  *
@@ -210,7 +217,7 @@
         var cfg = {
             title: null, expr: null, eq: null, triangle: false,
             params: [], x: [-6, 6], y: [-6, 6],
-            area: null, corners: false, intercept: true,
+            area: null, points: null, corners: false, intercept: true,
             xlabel: 'x', ylabel: 'y', dom: null
         };
         var lines = text.split('\n');
@@ -225,8 +232,8 @@
             else if (key === 'uttryck') cfg.expr = val;
             else if (key === 'ekvation') cfg.eq = val;
             else if (key === 'lutningstriangel') cfg.triangle = /^(ja|yes|1|true)$/i.test(val);
-            else if (key === 'område') {
-                cfg.area = val.split(';').map(function (pt) {
+            else if (key === 'område' || key === 'punkter') {
+                cfg[key === 'punkter' ? 'points' : 'area'] = val.split(';').map(function (pt) {
                     var q = pt.trim().split(/\s+/);
                     return [num(q[0]), num(q[1])];
                 }).filter(function (q) { return isFinite(q[0]) && isFinite(q[1]); });
@@ -281,7 +288,6 @@
     }
     function axelText(attrs, str, kursiv) {
         var t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-        t.setAttribute('font-size', 14.5);
         t.setAttribute('fill', COL.axis);
         if (kursiv) t.setAttribute('font-style', 'italic');
         for (var k in attrs) t.setAttribute(k, attrs[k]);
@@ -314,10 +320,54 @@
         areaEdge: 'rgba(31,37,48,0.55)',
         track: 'rgba(15,22,32,0.22)'
     };
-    var GEO = { W: 500, H: 400, l: 40, r: 30, t: 22, b: 32 };
+    // Ritytans mått. fs = axeltalen, fsE = övriga etiketter, fsA = axlarnas
+    // namn, ruta = ungefärligt avstånd i px mellan stödlinjerna.
+    var BRED = { W: 500, H: 400, l: 40, r: 30, t: 22, b: 32, fs: 11, fsE: 11.5, fsA: 14.5, ruta: 34, smal: false };
+    // På en smal yta (telefon) skulle en 500 bred bild krympas till halva
+    // storleken och axeltalen bli 5 px höga. Där ritas grafen i stället i
+    // ytans egna mått, alltså i skala 1, ungefär kvadratisk och med glesare
+    // axeltal. bredd = scenens bredd på sidan, 0 om den är dold.
+    var SMAL_UNDER = 420;
+    function grafGeo(bredd, cfg) {
+        if (!bredd) bredd = window.innerWidth <= 600 ? window.innerWidth - 160 : BRED.W;
+        if (bredd >= SMAL_UNDER) return BRED;
+        var W = Math.max(210, Math.round(bredd));
+        var g = { W: W, l: 10, r: 22, t: 22, b: 24, fs: 12.5, fsE: 13, fsA: 15, ruta: 16, smal: true };
+        var bx = cfg.x[1] - cfg.x[0], by = cfg.y[1] - cfg.y[0];
+        // ligger y-axeln längst till vänster behöver dess tal plats utanför
+        if (-cfg.x[0] / bx * (W - g.l - g.r) < 26) g.l = 36;
+        var pw = W - g.l - g.r;
+        g.H = Math.round(pw * clampNum(by / bx, 0.9, 1.2)) + g.t + g.b;
+        return g;
+    }
+    // Bredden i px hos det bredaste av talen a·gs … b·gs, vart n:te
+    function talBredd(a, b, gs, n, dec, fs) {
+        var m = 0;
+        for (var i = Math.ceil(a / n) * n; i <= b; i += n) m = Math.max(m, fmtDisp(i * gs, dec).length * fs * 0.56);
+        return m;
+    }
+    // Vart n:te axeltal skrivs ut när alla inte får plats. Bara jämna steg
+    // (1, 2, 4 eller 5 gånger en tiopotens), aldrig 2,5.
+    function talGleshet(gs, ryms) {
+        for (var n = 1; n < 200; n++) {
+            var st = n * gs, man = st / Math.pow(10, Math.floor(Math.log(st) / Math.LN10 + 1e-9));
+            if ([1, 2, 4, 5].some(function (v) { return Math.abs(v - man) < 1e-6; }) && ryms(n)) return n;
+        }
+        return 200;
+    }
+    // Krymper en formel som är bredare än kortet (bara på en smal yta)
+    function passaFormel(div, smal) {
+        div.style.fontSize = '';
+        var k = div.querySelector('.katex');
+        if (!smal || !k || !div.clientWidth) return;
+        k.style.whiteSpace = 'nowrap';   // annars bryts formeln efter = i stället för att krympa
+        var b = k.getBoundingClientRect().width;
+        if (b > div.clientWidth) div.style.fontSize = Math.floor(parseFloat(getComputedStyle(div).fontSize) * div.clientWidth / b * 10) / 10 + 'px';
+    }
     var uid = 0;   // unika clipPath-id:n även när samma uttryck förekommer flera gånger
 
     function build(el, cfg) {
+        var GEO = BRED;   // byts i passaYta()
         var fn;
         try { fn = compile(cfg.expr); }
         catch (err) {
@@ -388,13 +438,26 @@
         // ── Vy: centrum + skala (px per enhet, SAMMA i x- och y-led) ──────
         // Startfönstret anpassas så att BÅDA de begärda intervallen ryms
         // med kvadratiska rutor; den rymligare riktningen får luft.
-        var plotW = GEO.W - GEO.l - GEO.r;
-        var plotH = GEO.H - GEO.t - GEO.b;
-        var CXpx = GEO.l + plotW / 2, CYpx = GEO.t + plotH / 2;
-        var scale0 = Math.min(plotW / (cfg.x[1] - cfg.x[0]), plotH / (cfg.y[1] - cfg.y[0]));
-        var view0 = { cx: (cfg.x[0] + cfg.x[1]) / 2, cy: (cfg.y[0] + cfg.y[1]) / 2, scale: scale0 };
-        var view = { cx: view0.cx, cy: view0.cy, scale: view0.scale };
-        var SC_MIN = scale0 / 10, SC_MAX = scale0 * 20;
+        var plotW, plotH, CXpx, CYpx, SC_MIN, SC_MAX;
+        var view0 = { cx: (cfg.x[0] + cfg.x[1]) / 2, cy: (cfg.y[0] + cfg.y[1]) / 2, scale: 0 };
+        var view = { cx: view0.cx, cy: view0.cy, scale: 0 };
+        // Väljer mått efter scenens bredd. Vyns mitt och zoomgrad behålls.
+        function passaYta() {
+            GEO = grafGeo(scene.clientWidth, cfg);
+            plotW = GEO.W - GEO.l - GEO.r;
+            plotH = GEO.H - GEO.t - GEO.b;
+            CXpx = GEO.l + plotW / 2; CYpx = GEO.t + plotH / 2;
+            var zoom = view0.scale ? view.scale / view0.scale : 1;
+            view0.scale = Math.min(plotW / (cfg.x[1] - cfg.x[0]), plotH / (cfg.y[1] - cfg.y[0]));
+            view.scale = view0.scale * zoom;
+            SC_MIN = view0.scale / 10; SC_MAX = view0.scale * 20;
+            svg.setAttribute('viewBox', '0 0 ' + GEO.W + ' ' + GEO.H);
+            svg.setAttribute('width', GEO.W);
+            svg.setAttribute('height', GEO.H);
+            scene.classList.toggle('is-smal', GEO.smal);
+            if (cfg.title) passaFormel(card.querySelector('.lab-graf-title'), GEO.smal);
+        }
+        passaYta();
 
         function xToPx(x) { return CXpx + (x - view.cx) * view.scale; }
         function yToPx(y) { return CYpx - (y - view.cy) * view.scale; }
@@ -441,14 +504,21 @@
             // Rutnätssteg: samma i båda riktningarna (kvadratiska rutor).
             // Målet ~34 px per ruta är valt så att standardstartläget
             // (fönster ±6) får stödlinjer för VARJE heltalssteg.
-            var gs = niceStep(34 / view.scale);
+            var gs = niceStep(GEO.ruta / view.scale);
             var dec = gridDecimals(gs);
+            // På en smal yta är rutnätet tätare än talen: vart n:te tal skrivs ut.
+            var gles = 1;
+            if (GEO.smal) gles = talGleshet(gs, function (n) {
+                return n * gs * view.scale >= Math.max(GEO.fs + 3, talBredd(xmin / gs, xmax / gs, gs, n, dec, GEO.fs) + 6);
+            });
 
             var yAxisVisible = (0 >= xmin && 0 <= xmax);
             var xAxisVisible = (0 >= ymin && 0 <= ymax);
             // Tick-etiketternas rad/kolumn: vid axeln om synlig, annars
             // fastnålad vid närmaste plotkant.
-            var axisXpx = clampNum(xToPx(0), GEO.l + 22, GEO.l + plotW - 4);
+            var yTalB = 0;
+            if (GEO.smal) yTalB = talBredd(ymin / gs, ymax / gs, gs, gles, dec, GEO.fs);
+            var axisXpx = clampNum(xToPx(0), GEO.smal ? yTalB + 8 : GEO.l + 22, GEO.l + plotW - 4);
             var axisYpx = clampNum(yToPx(0), GEO.t + 4, GEO.t + plotH);
 
             // Rutnät
@@ -476,16 +546,16 @@
                 svg.appendChild(svgEl('line', { x1: GEO.l, y1: ay, x2: GEO.l + plotW + 10, y2: ay, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: (GEO.l + plotW + 18) + ',' + ay + ' ' + (GEO.l + plotW + 8) + ',' + (ay - 4.5) + ' ' + (GEO.l + plotW + 8) + ',' + (ay + 4.5), fill: COL.axis }));
                 var xe = delaEtikett(cfg.xlabel);
-                svg.appendChild(axelText({ x: GEO.W - 4, y: ay - 8, 'text-anchor': 'end' }, xe.sym, true));
-                if (xe.enhet) svg.appendChild(axelText({ x: GEO.W - 4, y: ay + 17, 'text-anchor': 'end' }, xe.enhet, false));
+                svg.appendChild(axelText({ 'font-size': GEO.fsA, x: GEO.W - 4, y: ay - 8, 'text-anchor': 'end' }, xe.sym, true));
+                if (xe.enhet) svg.appendChild(axelText({ 'font-size': GEO.fsA, x: GEO.W - 4, y: ay + 17, 'text-anchor': 'end' }, xe.enhet, false));
             }
             if (yAxisVisible) {
                 var ax = xToPx(0);
                 svg.appendChild(svgEl('line', { x1: ax, y1: GEO.t + plotH, x2: ax, y2: GEO.t - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
                 svg.appendChild(svgEl('polygon', { points: ax + ',' + (GEO.t - 16) + ' ' + (ax - 4.5) + ',' + (GEO.t - 6) + ' ' + (ax + 4.5) + ',' + (GEO.t - 6), fill: COL.axis }));
                 var ye = delaEtikett(cfg.ylabel);
-                svg.appendChild(axelText({ x: ax + 10, y: GEO.t - 6, 'text-anchor': 'start' }, ye.sym, true));
-                if (ye.enhet) svg.appendChild(axelText({ x: ax - 10, y: GEO.t - 6, 'text-anchor': 'end' }, ye.enhet, false));
+                svg.appendChild(axelText({ 'font-size': GEO.fsA, x: ax + 10, y: GEO.t - 6, 'text-anchor': 'start' }, ye.sym, true));
+                if (ye.enhet) svg.appendChild(axelText({ 'font-size': GEO.fsA, x: ax - 10, y: GEO.t - 6, 'text-anchor': 'end' }, ye.enhet, false));
             }
 
             // Tick-etiketter (hoppa över 0 — origo markeras inte)
@@ -493,24 +563,42 @@
             // på axelns rad) hoppas över, så att enheten går att läsa.
             var xEnh = delaEtikett(cfg.xlabel).enhet;
             var xEtikettV = (xAxisVisible && xEnh) ? GEO.W - 4 - xEnh.length * 14.5 * 0.75 - 8 : Infinity;
+            // Smal yta: upptagna rutor [vänster, topp, höger, botten], så att tal
+            // vid origo inte skrivs på varandra eller på hörnet (0, 0).
+            var tagna = [];
+            function ledig(v, y, h) {
+                if (!GEO.smal) return true;
+                var r = [v - 1, y - GEO.fs * 0.8, h + 1, y + 1];
+                if (tagna.some(function (q) { return r[0] < q[2] && q[0] < r[2] && r[1] < q[3] && q[1] < r[3]; })) return false;
+                tagna.push(r);
+                return true;
+            }
+            if (cfg.area && cfg.corners && cfg.area.some(function (q) { return !q[0] && !q[1]; })) {
+                ledig(xToPx(0) - 6 - 6 * GEO.fsE * 0.47, yToPx(0) + 16, xToPx(0) - 6);
+            }
             for (i = i0; i <= i1; i++) {
-                if (i === 0) continue;
+                if (i === 0 || i % gles) continue;
                 k = i * gs;
                 var tTxt = fmtDisp(k, dec);
-                if (xToPx(k) + tTxt.length * 11 * 0.32 > xEtikettV) continue;
+                if (xToPx(k) + tTxt.length * GEO.fs * 0.32 > xEtikettV) continue;
+                // ett tal får inte klippas av bildens kant
+                if (GEO.smal && (xToPx(k) - tTxt.length * GEO.fs * 0.3 < 0 || xToPx(k) + tTxt.length * GEO.fs * 0.3 > GEO.W)) continue;
+                var xb = tTxt.length * GEO.fs * 0.28;
+                if (!ledig(xToPx(k) - xb, axisYpx + 16, xToPx(k) + xb)) continue;
                 svg.appendChild(svgText(
-                    { x: xToPx(k), y: axisYpx + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: xToPx(k), y: axisYpx + 16, 'font-size': GEO.fs, 'text-anchor': 'middle', fill: COL.tick },
                     fmtDisp(k, dec)));
             }
             // och tal som skulle hamna under y-axelns enhet (överst, till
             // vänster om axeln) hoppas över på samma sätt
             var yEnhTopp = (yAxisVisible && delaEtikett(cfg.ylabel).enhet) ? GEO.t + 12 : -Infinity;
             for (i = j0; i <= j1; i++) {
-                if (i === 0) continue;
+                if (i === 0 || i % gles) continue;
                 k = i * gs;
                 if (yToPx(k) < yEnhTopp) continue;
+                if (!ledig(axisXpx - 6 - fmtDisp(k, dec).length * GEO.fs * 0.56, yToPx(k) + 3.5, axisXpx - 6)) continue;
                 svg.appendChild(svgText(
-                    { x: axisXpx - 6, y: yToPx(k) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisXpx - 6, y: yToPx(k) + 3.5, 'font-size': GEO.fs, 'text-anchor': 'end', fill: COL.tick },
                     fmtDisp(k, dec)));
             }
 
@@ -545,10 +633,10 @@
                     // Etiketter: "1" under/över den vågräta kateten (på motsatt
                     // sida mot kurvan), Δy till höger om den lodräta.
                     gClip.appendChild(svgText(
-                        { x: (tax + tbx) / 2, y: dy > 0 ? tay + 14 : tay - 7, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.tri },
+                        { x: (tax + tbx) / 2, y: dy > 0 ? tay + 14 : tay - 7, 'font-size': GEO.fsE, 'text-anchor': 'middle', fill: COL.tri },
                         '1'));
                     gClip.appendChild(svgText(
-                        { x: tbx + 6, y: (tay + tby) / 2 + 4, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.tri },
+                        { x: tbx + 6, y: (tay + tby) / 2 + 4, 'font-size': GEO.fsE, 'text-anchor': 'start', fill: COL.tri },
                         fmtDisp(dy, 2)));
                 }
             }
@@ -589,6 +677,7 @@
                 mx /= cfg.area.length; my /= cfg.area.length;
                 cfg.area.forEach(function (q) {
                     var hx = xToPx(q[0]), hy = yToPx(q[1]);
+                    if (GEO.smal && (hx < GEO.l - 1 || hx > GEO.l + plotW + 1 || hy < GEO.t - 1 || hy > GEO.t + plotH + 1)) return;
                     gClip.appendChild(svgEl('circle', { cx: hx, cy: hy, r: 3.6, fill: COL.accent }));
                     // etiketten läggs UTANFÖR området, bort från dess mittpunkt
                     var ux = q[0] - mx, uy = q[1] - my, ul = Math.hypot(ux, uy) || 1;
@@ -600,13 +689,21 @@
                     var paX = Math.abs(q[1]) < 1e-9, paY = Math.abs(q[0]) < 1e-9;
                     if (paX && paY) { lx = hx - 6; ly = hy + 16; anc = 'end'; }
                     else if (paX || paY) { lx = hx + 7; ly = hy - 7; anc = 'start'; }
+                    var hTxt = '(' + fmtDisp(q[0], 2) + (!EN && (q[0] % 1 || q[1] % 1) ? '; ' : ', ') + fmtDisp(q[1], 2) + ')';
+                    var hB = hTxt.length * GEO.fsE * 0.47;
+                    if (GEO.smal && anc === 'start' && lx + hB > GEO.W - 2) lx = GEO.W - 2 - hB;
                     svg.appendChild(svgText({
-                        x: lx, y: ly, 'font-size': 11.5,
+                        x: lx, y: ly, 'font-size': GEO.fsE,
                         'text-anchor': anc,
                         fill: COL.accent
-                    }, '(' + fmtDisp(q[0], 2) + (!EN && (q[0] % 1 || q[1] % 1) ? '; ' : ', ') + fmtDisp(q[1], 2) + ')'));
+                    }, hTxt));
                 });
             }
+
+            // Mätpunkter (ovanpå kurvan)
+            (cfg.points || []).forEach(function (q) {
+                gClip.appendChild(svgEl('circle', { cx: xToPx(q[0]), cy: yToPx(q[1]), r: 4.6, fill: COL.axis }));
+            });
 
             // Markera y-skärning (x = 0)
             scope.x = 0;
@@ -617,6 +714,7 @@
             }
 
             updateEq();
+            if (eqDiv) passaFormel(eqDiv, GEO.smal);
             updateChips();
         }
 
@@ -856,6 +954,25 @@
         }
 
         draw();
+        // KaTeX-teckensnitten kan komma efter grafen och är bredare än reserven
+        if (GEO.smal && document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+            if (cfg.title) passaFormel(card.querySelector('.lab-graf-title'), GEO.smal);
+            if (eqDiv) passaFormel(eqDiv, GEO.smal);
+        });
+
+        // Ny bredd (telefonen vrids, en dold ruta visas): välj mått på nytt.
+        if (window.ResizeObserver) {
+            var senast = scene.clientWidth;
+            new ResizeObserver(function () {
+                var b = scene.clientWidth;
+                if (!b || b === senast) return;
+                senast = b;
+                var fore = GEO;
+                if (fore === BRED && b >= SMAL_UNDER) return;
+                passaYta();
+                draw();
+            }).observe(scene);
+        }
     }
 
     // ── Publikt API ───────────────────────────────────────────────────────

@@ -12,223 +12,307 @@ section: '3.S'
      ändring här (bara de här tre sammanfattningarna är egna filer —
      allt annat delas via MA1B_ALIAS i data/katalog.js). -->
 
-# Sammanfattning — Procentuella förändringar
+# Sammanfattning: Procentuella förändringar
 
-Det här kapitlet handlade om att räkna med procentuella förändringar: hur
-andelar anges som procent, promille och ppm, hur en förändringsfaktor gör
-att ett nytt värde kan räknas ut i ett enda steg, och hur upprepade
-förändringar (till exempel flera års ränta) kombineras till en total
-förändringsfaktor. Med indextal jämförde vi priser och löner med ett
-basår — konsumentprisindex (KPI) mäter prisnivån och gör att belopp kan
-räknas om mellan olika års penningvärden. Kapitlet visade också hur ett
-kalkylblad används för att beräkna behållning vid sparande och för att
-bygga en amorteringsplan vid lån. Du ska efter kapitlet kunna räkna med
-andelar, förändringsfaktorer, index och ränta, samt bygga
-kalkylbladsformler med relativa och låsta cellreferenser.
+Det här kapitlet handlade om procent. Du har lärt dig att ange andelar i
+procent, promille och ppm, och att räkna ut andelen, delen eller det hela. Med
+förändringsfaktorn räknar du ut ett nytt värde i ett enda steg. När flera
+förändringar följer på varandra multipliceras förändringsfaktorerna.
+Du har också jämfört värden från olika år med hjälp av indextal och räknat om
+belopp med konsumentprisindex (KPI).
+Till sist har du använt förändringsfaktorer för att räkna på sparande och lån,
+både med en enda uträkning och i ett kalkylblad.
 
 ## Begrepp att kunna
 
-- **procent (%)**: hundradel; $1\ \% = \dfrac{1}{100} = 0{,}01$.
-- **promille (‰)**: tusendel; $1\ \text{‰} = \dfrac{1}{1\,000} = 0{,}001$.
-- **ppm (parts per million)**: miljondel;
-  $1\ \text{ppm} = \dfrac{1}{1\,000\,000} = 0{,}000\,001$.
-- **andel**: delen genom det hela, angiven i bråk- eller decimalform.
-- **förändringsfaktor**: talet man multiplicerar det gamla värdet med för
-  att direkt få det nya värdet vid en procentuell förändring.
-- **total förändringsfaktor**: produkten av flera förändringsfaktorer vid
-  upprepade förändringar.
-- **indextal**: ett värde angivet i förhållande till ett basår, som en
-  procentuell jämförelse utan procenttecken; basåret har alltid index 100.
-- **basår**: det år som valts som jämförelsepunkt i en indexserie.
-- **konsumentprisindex (KPI)**: SCB:s indextal över den allmänna
-  prisnivån på hushållens varor och tjänster, med 1980 som basår.
-- **inflation**: att den allmänna prisnivån stiger (KPI ökar), så att
-  pengarna räcker till mindre.
-- **ränta**: ersättning eller kostnad för lånade pengar, oftast angiven i
-  procent (räntesats).
-- **årsränta**: den procentsats med vilken ett belopp växer (eller
-  kostar) per år; det som avses om enbart "ränta" nämns.
-- **behållning**: beloppet som finns på ett sparkonto vid en given
-  tidpunkt.
-- **kalkylblad, cell**: verktyg (till exempel Google Kalkylark, Excel) uppbyggt
-  av celler namngivna med kolumnbokstav + radnummer (till exempel B3); en formel
-  i en cell inleds alltid med likhetstecknet =.
-- **fyllnadshandtag**: verktyget i kalkylbladets nedre högra cellhörn som
-  kopierar en formel neråt i en kolumn.
-- **relativ och låst cellreferens**: en relativ referens (`B2`) ändras när
-  formeln kopieras till en ny rad; en låst referens (`$B$12`) hålls fast.
-- **lån**: pengar som lånas, från till exempel en bank, och som ska betalas
-  tillbaka.
-- **amortera / amortering**: återbetalning av själva lånebeloppet
-  (skulden).
-- **räntesats**: räntan uttryckt i procent av skulden.
-- **rak amortering**: samma amorteringsbelopp betalas vid varje
-  inbetalning, så räntan (och därmed hela inbetalningen) minskar efter
-  hand som skulden minskar.
+**Andelar**
+
+- **andel**: hur stor del av det hela något är. Andelen är delen dividerad med
+  det hela.
+- **procent (%)**: hundradelar.
+- **promille (‰)**: tusendelar.
+- **ppm (parts per million)**: miljondelar.
+
+**Förändringar**
+
+- **förändringsfaktor (*ff*)**: det tal som det gamla värdet ska multipliceras
+  med för att vi ska få det nya.
+- **total förändringsfaktor**: produkten av förändringsfaktorerna när flera
+  förändringar följer på varandra.
+- **procentenheter**: skillnaden mellan två procentsatser. Från 16 % till
+  20 % är ökningen 4 procentenheter.
+
+**Index**
+
+- **indextal**: visar ett värde i förhållande till värdet under basåret, som en
+  procentuell jämförelse utan procenttecken.
+- **basår**: det år som de andra åren jämförs med. Basåret har index 100.
+- **konsumentprisindex (KPI)**: visar hur priset på det som hushållen köper
+  ändras. SCB räknar ut KPI varje månad. Basåret är 2020 sedan 2026, och
+  tidigare var det 1980.
+- **inflation**: den allmänna prisnivån stiger, så att pengarna räcker till
+  mindre.
+- **köpkraft**: hur mycket pengarna räcker till.
+- **reallön**: lönen räknad i köpkraft.
+
+**Sparande och lån**
+
+- **ränta**: vid sparande det som banken betalar dig, vid lån priset för att få
+  låna.
+- **årsränta**: räntan för ett år. Står det bara ”ränta” menas årsräntan.
+- **räntesats**: räntan angiven i procent av skulden.
+- **behållning**: beloppet som finns på kontot.
+- **amortera**: betala tillbaka på själva lånet.
+- **rak amortering**: amorteringen är lika stor varje gång.
+- **annuitetslån**: hela inbetalningen är lika stor varje gång.
+- **kvartal**: tre månader.
+
+**Kalkylblad**
+
+- **cell**: en ruta i kalkylbladet. Namnet består av kolumnens bokstav och
+  radens tal, till exempel C5.
+- **fyllnadshandtag**: hörnet längst ner till höger på en markerad cell. När vi
+  drar i det kopieras formeln till de andra cellerna.
+- **låst cell**: en cell som skrivs med dollartecken, till exempel `$B$12`. Den
+  ändras inte när formeln kopieras.
 
 ## Formler
 
-::: formel "Kapitlets formler"
-**Procent, promille och ppm**
+::: formel "Procent, promille och ppm"
+| Andel | Bråk | Decimaltal |
+| --- | --- | --- |
+| 1 % | $\dfrac{1}{100}$ | 0,01 |
+| 1 ‰ | $\dfrac{1}{1\,000}$ | 0,001 |
+| 1 ppm | $\dfrac{1}{1\,000\,000}$ | 0,000 001 |
+:::
 
-$$
-1\ \% = \frac{1}{100} = 0{,}01
-\qquad
-1\ \text{‰} = \frac{1}{1\,000} = 0{,}001
-\qquad
-1\ \text{ppm} = \frac{1}{1\,000\,000} = 0{,}000\,001
-$$
-
-**Andel**
-
+::: formel "Andelen, delen och det hela"
 $$
 \text{andel} = \frac{\text{delen}}{\text{hela}}
 $$
 
-där andelen anges i bråk- eller decimalform (kan räknas om till procent,
-promille eller ppm).
-
-**Förändringsfaktor**
-
 $$
-\text{förändringsfaktor} = \frac{\text{nya värdet}}{\text{gamla värdet}}
-\quad\Longleftrightarrow\quad
-\text{nya värdet} = \text{förändringsfaktor} \cdot \text{gamla värdet}
+\text{delen} = \text{andelen} \cdot \text{hela}
 $$
 
-där det man **jämför med** motsvarar det gamla värdet.
+$$
+\text{hela} = \frac{\text{delen}}{\text{andelen}}
+$$
 
-**Total förändringsfaktor vid upprepade förändringar**
+Andelen ska stå i bråkform eller decimalform i formlerna.
+:::
 
+::: formel "Förändringsfaktor"
+$$
+\mathit{ff} = \frac{\text{nya värdet}}{\text{gamla värdet}}
+$$
+
+$$
+\text{nya värdet} = \mathit{ff} \cdot \text{gamla värdet}
+$$
+
+$$
+\text{gamla värdet} = \frac{\text{nya värdet}}{\mathit{ff}}
+$$
+
+Ökning med $p\ \%$:
+
+$$
+\mathit{ff} = 1 + \frac{p}{100}
+$$
+
+Minskning med $p\ \%$:
+
+$$
+\mathit{ff} = 1 - \frac{p}{100}
+$$
+
+*ff* = förändringsfaktorn
+:::
+
+::: formel "Upprepade förändringar"
 $$
 \text{total förändringsfaktor}
-= \text{förändringsfaktor}_1 \cdot \text{förändringsfaktor}_2 \cdot \ldots
+= \mathit{ff}_1 \cdot \mathit{ff}_2 \cdot \ldots
 $$
 
-Är alla förändringsfaktorer lika stora (till exempel samma ränta varje år) blir
-den totala förändringsfaktorn en potens:
+Är förändringen lika stor varje gång blir produkten en potens:
 
 $$
-\text{nytt värde} = \text{gammalt värde} \cdot \text{förändringsfaktor}^{\,n}
+\text{nya värdet} = \text{gamla värdet} \cdot \mathit{ff}^{\,n}
 $$
 
-där *n* = antal upprepningar (till exempel antal år).
+*ff* = förändringsfaktorn
 
-**Indextal**
+*n* = antalet förändringar, till exempel antalet år på ett sparkonto
+:::
 
+::: formel "Index"
 $$
 \text{index} = \frac{\text{värdet}}{\text{värdet under basåret}} \cdot 100
 $$
 
-**Omräkning med index**
+Räkna om ett belopp mellan två år:
 
 $$
-\text{nytt belopp} = \text{gammalt belopp} \cdot
-\frac{\text{index nya året}}{\text{index gamla året}}
+\mathit{ff} = \frac{\text{index nya året}}{\text{index gamla året}}
 $$
 
-**Ränta vid lån**
+$$
+\text{nytt belopp} = \mathit{ff} \cdot \text{gammalt belopp}
+$$
+
+*ff* = förändringsfaktorn mellan åren
+:::
+
+::: formel "Lån"
+$$
+\text{inbetalning} = \text{amortering} + \text{ränta}
+$$
 
 $$
 \text{årsränta} = \text{räntesats} \cdot \text{skuld}
 $$
 
-där räntesatsen är angiven i decimalform. Betalas lånet av månadsvis
-divideras årsräntan med 12:
-
 $$
-\text{ränta per månad} = \frac{\text{årsränta}}{12}
+\text{ränta för en månad} = \frac{\text{årsränta}}{12}
 $$
 
-**Inbetalning vid lån**
+Räntesatsen ska stå i decimalform, och skulden är den skuld som är kvar.
+
+**Rak amortering:**
 
 $$
-\text{inbetalning} = \text{amortering} + \text{ränta}
+\text{amortering} = \frac{\text{lånet}}{\text{antalet inbetalningar}}
 $$
+
+Den totala räntan är antalet inbetalningar gånger medelvärdet av den första och
+den sista räntan.
 :::
 
-## Viktiga samband och metoder
+## Samband och metoder
 
-- Vid en andelsberäkning måste delen och det hela ha **samma enhet** innan
-  de sätts in i formeln — gör till exempel om kilogram till gram innan du
-  dividerar.
-- Procenttriangeln är ett minnesstöd: står storheterna bredvid varandra
-  ska de multipliceras, står de över varandra ska de divideras.
-- Förändringsfaktorn fås genom att lägga ändringen i procentform till (vid
-  ökning) eller dra ifrån (vid minskning) 100 %, och sedan skriva om till
-  decimalform: $+5\ \% \to 1{,}05$, $-25\ \% \to 0{,}75$.
-- Vid jämförelser ("hur många procent mer/mindre") motsvarar det du
-  **jämför med** alltid det gamla värdet — byter du jämförelseobjekt får
-  du ett annat procenttal (18 kr mot 22 kr ger inte samma svar som 22 kr
-  mot 18 kr).
-- En ökning med $x\ \%$ följd av en minskning med $x\ \%$ ger **inte**
-  tillbaka samma värde, eftersom minskningen räknas på ett redan
-  förändrat (större) belopp.
-- Vid upprepade lika stora förändringar (till exempel samma ränta år efter år)
-  multipliceras samma förändringsfaktor med sig själv flera gånger, vilket
-  ger en potens: förändringsfaktor upphöjt till antalet perioder.
-- Ett indextal delat med 100 är förändringsfaktorn från basåret: index
-  175 betyder faktorn 1,75, alltså 75 % över basårets värde.
-- Kvoten mellan två års indextal är förändringsfaktorn **mellan de två
-  åren** — så räknas ett belopp om från ett års penningvärde till ett
-  annat, till exempel med KPI.
-- I ett kalkylblad låses en cellreferens som ska vara oförändrad i alla
-  rader med dollartecken (`$B$12`), medan en referens som ska ändras per
-  rad (`B2`) lämnas relativ.
-- Vid årligt sparande med insättning varje period kombineras tillväxt
-  (multiplikation med förändringsfaktorn) och ny insättning (addition) i
-  samma cellformel, till exempel `=B2*1,028+5000`.
-- Vid ett lån betalar man vid varje inbetalning både **amortering**
-  (avbetalning av skulden) och **ränta** (kostnaden för lånet); räntan
-  beräknas på den skuld som återstår och minskar därför efter hand vid
-  rak amortering.
-- Anges räntan som årsränta men betalningarna sker månadsvis, ska
-  räntesatsen (eller den beräknade årsräntan) delas med 12 innan den
-  används i månadsberäkningen.
-- En kolumn med alla inbetalningar summeras enkelt i kalkylbladet med
-  SUM-funktionen, till exempel `=SUM(D2:D61)`, för att få lånets totala kostnad.
+**Andelar**
+
+- **Samma enhet:** delen och det hela måste ha samma enhet innan du dividerar.
+  120 g av 15 kg är $\dfrac{120}{15\,000}$, inte $\dfrac{120}{15}$.
+- **Från decimalform:** multiplicera med 100 för att få procent, med 1 000 för
+  att få promille och med 1 000 000 för att få ppm.
+  $0{,}008 = 0{,}8\ \% = 8\ \text{‰}$.
+
+**Förändringsfaktor**
+
+- **Från procent till faktor:** utgå från 100 % och lägg till eller dra ifrån
+  ändringen. $+5\ \%$ ger 1,05, $+140\ \%$ ger 2,40 och $-25\ \%$ ger 0,75.
+- **Från faktor till procent:** jämför med 1. Faktorn 1,32 är en ökning med
+  32 %, och faktorn 0,8 är en minskning med 20 %.
+- **Det gamla värdet söks:** dividera det nya värdet med förändringsfaktorn.
+  Kostar en hjälm 490 kr efter en sänkning med 30 % kostade den
+  $\dfrac{490}{0{,}70} = 700$ kr före.
+- **Jämföra två värden:** det vi jämför *med* räknas som det gamla värdet och
+  står i nämnaren. 22 kr är 22 % dyrare än 18 kr, men 18 kr är 18 % billigare
+  än 22 kr.
+- **Procent eller procentenheter:** ökar en andel från 16 % till 20 % är
+  ökningen 4 procentenheter. Räknat i procent är den 25 %, eftersom
+  $\dfrac{20}{16} = 1{,}25$.
+
+**Upprepade förändringar**
+
+- **Multiplicera faktorerna**, addera inte procentsatserna. En höjning med 10 %
+  och sedan en med 20 % ger $1{,}10 \cdot 1{,}20 = 1{,}32$, alltså 32 %.
+- **Upp och ner lika många procent** ger inte tillbaka det gamla värdet:
+  $1{,}15 \cdot 0{,}85 = 0{,}9775$. Sänkningen räknas på det höjda värdet.
+- **Förändringen per år söks:** kalla faktorn för ett år $x$ och dra roten.
+  $x^3 = 0{,}512$ ger $x = \sqrt[3]{0{,}512} = 0{,}8$, alltså en minskning med
+  20 % per år. Det går inte att dela den totala förändringen med antalet år.
+
+**Index**
+
+- **Från index till procent:** dividera indextalet med 100, så får du
+  förändringsfaktorn från basåret. Index 175 är 75 % över basårets värde, och
+  index 91 är 9 % under.
+- **Mellan två år:** kvoten mellan årens indextal är förändringsfaktorn mellan
+  dem. KPI var 303,5 år 2010 och 403,7 år 2023. Kvoten är
+  $\dfrac{403{,}7}{303{,}5} \approx 1{,}33$, så priserna steg med cirka 33 %.
+- **Lön och priser:** dividera lönens förändringsfaktor med prisnivåns, så får
+  du ändringen i köpkraft.
+- **Byta basår:** dividera alla indextal med det nya basårets gamla
+  indextal och multiplicera med 100. Kvoten mellan två år ändras inte.
+
+**Sparande**
+
+- **Ett insatt belopp:** 30 000 kr med 3,5 % ränta är efter 8 år värda
+  $30\,000 \cdot 1{,}035^{8}$ kr.
+- **En insättning varje år:** insättningarna växer olika länge. Multiplicera
+  förra årets behållning med förändringsfaktorn och lägg till den nya
+  insättningen. Upprepa för varje år.
+
+**Lån**
+
+- **Räntan räknas på den skuld som är kvar.** Den minskar därför för varje
+  inbetalning.
+- **Rak amortering:** den första inbetalningen är störst och den sista minst.
+- **Annuitetslån:** räntan minskar och amorteringen ökar lika mycket.
+- **Del av ett år:** räntan för en månad är årsräntan dividerad med 12, och för
+  ett kvartal dividerad med 4.
+- **Totalt att betala** är lånet plus all ränta.
+
+**Kalkylblad**
+
+- **En formel börjar med likhetstecken**, till exempel `=B2-2500`.
+- **Skriv formeln en gång** och dra i fyllnadshandtaget. B2 blir då B3, B4 och
+  så vidare.
+- **Lås en cell som alla rader ska använda:** `=B2*$B$12`.
+- **Årligt sparande:** `=B2*1,028+5000` ger ränta på förra behållningen och
+  lägger till en ny insättning.
+- **Månadsränta:** `=B2*0,048/12` när B2 är skulden och årsräntan är 4,8 %.
+- **Summera en kolumn:** `=SUM(D2:D61)`. I svenska Excel heter funktionen
+  `SUMMA`.
 
 ## Figurer värda att minnas
 
-Procenttriangeln sammanfattar sambandet mellan delen, andelen och det
-hela — täck över den storhet du söker, så visar triangeln formeln:
+Procenttriangeln i figuren hjälper dig att minnas de tre formlerna för andelar.
+Täck över den storhet du söker:
 
 ::: figur
 <svg viewBox="16 6 288 152" width="342" height="181" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Procenttriangeln: en triangel med ordet delen i toppen och orden andelen gånger hela i botten, åtskilda av ett vågrätt streck. Delen är lika med andelen gånger hela, andelen är delen genom hela och hela är delen genom andelen."><polygon points="160,10 20,150 300,150" fill="#fdfaf3" stroke="#1f2530" stroke-width="1.5"/><line x1="75" y1="95" x2="245" y2="95" stroke="#1f2530" stroke-width="1.5"/><text x="160" y="72" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2530">delen</text><text x="160" y="132" font-size="16" font-weight="600" text-anchor="middle" fill="#1f2530">andelen · hela</text></svg>
 
-Triangeln sammanfattar: delen = andelen · hela,
-andelen = delen/hela och hela = delen/andelen.
+Står de kvarvarande storheterna bredvid varandra ska de multipliceras. Står de
+över varandra ska de divideras.
+:::
+
+Diagrammet visar rak amortering av ett lån på 40 000 kr under 4 år med räntan
+5 %:
+
+::: figur
+<svg viewBox="-1 1 248 240" width="337" height="326" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Stapeldiagram över de fyra årliga inbetalningarna. Amorteringen är 10 000 kronor varje år. Räntan minskar från 2 000 kronor till 500 kronor, så att inbetalningen minskar från 12 000 till 10 500 kronor."><rect x="52" y="4" width="12" height="12" fill="#c8324a"/><text x="69" y="15" font-size="14" fill="#1f2530">Ränta</text><rect x="126" y="4" width="12" height="12" fill="#2563c9"/><text x="143" y="15" font-size="14" fill="#1f2530">Amortering</text><text x="45" y="222" font-size="14" text-anchor="end" fill="#1f2530">0</text><line x1="51" y1="152" x2="244" y2="152" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><text x="45" y="157" font-size="14" text-anchor="end" fill="#1f2530">5&#160;000</text><line x1="51" y1="87" x2="244" y2="87" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><text x="45" y="92" font-size="14" text-anchor="end" fill="#1f2530">10&#160;000</text><rect x="65" y="87" width="30" height="130" fill="#2563c9"/><rect x="65" y="61" width="30" height="26" fill="#c8324a"/><text x="80" y="56" font-size="14" text-anchor="middle" fill="#1f2530">12&#160;000</text><text x="80" y="235" font-size="14" text-anchor="middle" fill="#1f2530">År&#160;1</text><rect x="112" y="87" width="30" height="130" fill="#2563c9"/><rect x="112" y="67.5" width="30" height="19.5" fill="#c8324a"/><text x="127" y="62.5" font-size="14" text-anchor="middle" fill="#1f2530">11&#160;500</text><text x="127" y="235" font-size="14" text-anchor="middle" fill="#1f2530">År&#160;2</text><rect x="159" y="87" width="30" height="130" fill="#2563c9"/><rect x="159" y="74" width="30" height="13" fill="#c8324a"/><text x="174" y="69" font-size="14" text-anchor="middle" fill="#1f2530">11&#160;000</text><text x="174" y="235" font-size="14" text-anchor="middle" fill="#1f2530">År&#160;3</text><rect x="206" y="87" width="30" height="130" fill="#2563c9"/><rect x="206" y="80.5" width="30" height="6.5" fill="#c8324a"/><text x="221" y="75.5" font-size="14" text-anchor="middle" fill="#1f2530">10&#160;500</text><text x="221" y="235" font-size="14" text-anchor="middle" fill="#1f2530">År&#160;4</text><line x1="51" y1="217" x2="244" y2="217" stroke="#1f2530" stroke-width="1.4"/><line x1="51" y1="217" x2="51" y2="42" stroke="#1f2530" stroke-width="1.4"/><polygon points="51,33 46.5,43 55.5,43" fill="#1f2530"/><text x="43" y="44" font-size="14" text-anchor="end" fill="#1f2530">kr</text></svg>
+
+Amorteringen är lika stor varje år, men räntan minskar.
 :::
 
 ## Inför provet
 
-- Kan du förklara skillnaden mellan procent, promille och ppm, och räkna
-  om mellan bråkform, decimalform och de olika enheterna?
-- Kan du bestämma andelen, delen eller det hela när två av de tre är
-  kända, till exempel med hjälp av procenttriangeln?
-- Kan du bestämma en förändringsfaktor utifrån en procentuell ökning
-  eller minskning, och vet du att en minskning ger en faktor mindre än 1?
-- Kan du använda förändringsfaktorn för att räkna ut ett nytt värde
-  direkt, utan mellansteg?
-- Vet du att man vid jämförelser alltid utgår från det man **jämför med**
-  som "gamla värdet", och att svaret beror på vilket håll man jämför?
-- Kan du förklara varför en ökning med $x\ \%$ följd av en minskning med
-  samma $x\ \%$ inte ger tillbaka ursprungsvärdet?
-- Kan du räkna ut en total förändringsfaktor vid flera upprepade
-  förändringar, till exempel flera års sparande med samma ränta?
-- Kan du bestämma ett indextal ur ett värde och basårets värde, och
-  tolka vad till exempel index 132 betyder?
-- Vet du vad konsumentprisindex mäter, och kan du med två års KPI räkna
-  om ett belopp till ett annat års penningvärde?
-- Kan du bygga ett kalkylblad som beräknar behållningen på ett sparkonto
-  år för år, och vet du skillnaden mellan en relativ (`B2`) och en låst
-  (`$B$12`) cellreferens?
-- Kan du bygga ett kalkylblad för ett återkommande sparande där både
-  tillväxt och ny insättning ingår i samma formel?
-- Vet du skillnaden mellan amortering och ränta vid ett lån, och att
-  räntan beräknas på den skuld som återstår?
-- Kan du räkna om en årsränta till en månadsränta och sätta upp ett
-  kalkylblad som visar skuld, ränta och inbetalning månad för månad vid
+- Kan du skriva en andel i procent, promille och ppm, och växla mellan
+  bråkform, decimalform och procent?
+- Kan du bestämma andelen, delen eller det hela när du känner de två andra?
+- Kan du bestämma förändringsfaktorn vid en ökning och vid en minskning?
+- Kan du räkna ut det nya värdet, det gamla värdet och ändringen i procent?
+- Vet du vilket värde som ska stå i nämnaren när två värden jämförs?
+- Kan du förklara skillnaden mellan procent och procentenheter?
+- Kan du räkna ut den totala förändringen när flera förändringar följer på
+  varandra, och förklara varför procentsatserna inte får adderas?
+- Kan du bestämma hur många procent något har ändrats per år när du vet den
+  totala förändringen?
+- Kan du räkna ut ett indextal och förklara vad till exempel index 132 betyder?
+- Vet du vad KPI mäter, och kan du räkna om ett belopp till ett annat års
+  penningvärde?
+- Kan du avgöra om en lön har fått större eller mindre köpkraft?
+- Kan du byta basår i en tabell med indextal?
+- Kan du räkna ut behållningen på ett konto efter några år, både när ett belopp
+  sätts in en gång och när det sätts in lika mycket varje år?
+- Vet du skillnaden mellan amortering och ränta?
+- Kan du räkna ut den första inbetalningen och den totala räntan för ett lån med
   rak amortering?
-- Kan du summera en kolumn i ett kalkylblad, till exempel med SUM-funktionen,
-  för att få lånets totala kostnad?
+- Kan du förklara skillnaden mellan rak amortering och ett annuitetslån?
+- Kan du skriva formlerna för ett sparkonto och ett lån i ett kalkylblad, och
+  vet du när en cell ska låsas?

@@ -54,7 +54,6 @@ const O = window.OVNINGAR;
 // 'avsnitt:uppgiftsnummer' (1-baserat) → varför fältet ändå är rätt
 const UNDANTAG = {
     'ma1c-4.3:22': 'c) svaras med gränsen i ett fält märkt "k större än", lösningen är −2 < k < 0',
-    'ma3c-4.6:18': 'b) fältet är övre gränsen, märkt "a ≤"',
     'ma3c-4.4:22': 'b) fältet är gränsen, märkt "a ska vara mindre än"; om gränsen själv ingår avgörs i lösningen',
     'ma4-1.3:7': 'samtliga lösningar ges som en serie, fältet har enheten "° + n · 180°"',
     'ma4-1.3:11': 'samtliga lösningar ges som en serie, fältet har enheten "° + n · 60°"',
@@ -108,7 +107,7 @@ const STOR_MARGINAL = new Set([
     'fy1-7.13:22', 'fy1-9.1:23', 'fy1-9.2:18', 'fy1-9.2:22', 'fy1-9.5:15',
     'fy2-1.6:19', 'fy2-1.7:18', 'fy2-1.9:13', 'fy2-1.9:18', 'fy2-2.2:18',
     'fy2-2.2:20', 'fy2-2.4:17', 'fy2-2.6:22', 'fy2-2.10:20', 'fy2-2.12:19',
-    'fy2-3.3:19', 'fy2-3.6:16', 'fy2-3.9:18', 'fy2-3.13:18', 'ma2c-6.6:13',
+    'fy2-3.3:19', 'fy2-3.6:16', 'fy2-3.9:18', 'fy2-3.13:18',
     'ma3c-2.2:16', 'ma3c-2.4:11', 'fy2-5.1:18', 'fy2-5.2:19', 'fy2-5.3:18',
     'fy2-5.3:21', 'fy2-5.4:20', 'fy2-5.6:5',
 ]);
@@ -128,6 +127,12 @@ for (const [id, list] of Object.entries(O)) {
 
         const utanRuta = bokstaver(q).filter(b => !(u.delsvar || []).some(d => d.del === b));
         if (utanRuta.length) rapport(`deluppgift ${utanRuta.join(', ')} saknar svarsruta — lägg till { del: '${utanRuta[0]}' } i delsvar`);
+
+        // Sidan rättar bara answer.value. Med något annat händer ingenting när
+        // eleven trycker på Kontrollera.
+        for (const [namn, a] of [['', u.answer], ...Object.entries(u.varianter || {}).map(([p, v]) => [p, v.answer])]) {
+            if (a && (a.values || a.tupler || a.olikhet || a.value === undefined)) fel.push(nyckel + (namn ? ' (' + namn + ')' : '') + '  answer saknar value och går inte att kontrollera — lägg listan i delsvar: [{ values: … }]');
+        }
 
         if (!u.delsvar) {
             if (ETT.test(q)) return;

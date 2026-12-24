@@ -9,31 +9,60 @@ section: '2.4'
 
 # Grafisk lösning av ekvationssystem
 
-Två ekvationer med två obekanta som ska gälla samtidigt kallas ett
-**ekvationssystem**. Det skrivs med en klammer:
+I avsnitt 2.1 räknade vi ut när två erbjudanden kostar lika mycket. I ett koordinatsystem möts deras
+linjer då i en punkt. Den punkten stämmer i båda formlerna. Här lär du dig att hitta en sådan punkt genom att rita, för hand och med GeoGebra. Du får också
+se att det inte alltid finns någon.
 
-$$
-\begin{cases} y = 2x - 1 & (1) \\ y = -x + 5 & (2) \end{cases}
-$$
+## Två ekvationer samtidigt
 
-Att lösa systemet betyder att hitta de värden på $x$ och $y$ som gör
-**båda** ekvationerna sanna.
+Ekvationen $y = x + 2$ har två obekanta tal, $x$ och $y$. Den har oändligt många lösningar, för
+varje punkt på linjen stämmer. Detsamma gäller $y = -2x + 8$. Men finns det något $x$ som
+ger samma $y$ i båda?
 
-::: formel "Grafisk lösning"
-Varje ekvation är en rät linje. Lösningen är linjernas skärningspunkt,
-eftersom den ligger på båda linjerna.
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $y = x + 2$ | $2$ | $3$ | $\mathbf{4}$ | $5$ |
+| $y = -2x + 8$ | $8$ | $6$ | $\mathbf{4}$ | $2$ |
 
-- Linjerna skär varandra: en lösning.
-- Linjerna är parallella (samma $k$, olika $m$): ingen lösning.
-- Linjerna sammanfaller (samma $k$ och samma $m$): oändligt många lösningar.
+Ja, när $x = 2$ är $y = 4$ i båda. I figuren är det punkten $(2, 4)$, där linjerna skär varandra. Den kallas
+**skärningspunkt**.
+
+::: figur
+<svg viewBox="-28 -314 286 336" width="352" height="414" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjerna y = x + 2 och y = −2x + 8 i samma koordinatsystem. De skär varandra i punkten (2, 4)."><line x1="0" y1="0" x2="0" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="36" y1="0" x2="36" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="108" y1="0" x2="108" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="180" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-36" x2="180" y2="-36" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-72" x2="180" y2="-72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-108" x2="180" y2="-108" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-144" x2="180" y2="-144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-180" x2="180" y2="-180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-216" x2="180" y2="-216" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-252" x2="180" y2="-252" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="-288" x2="180" y2="-288" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="198" y2="0" stroke="#1f2530" stroke-width="1.6"/><polygon points="207,0 197,-4.5 197,4.5" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-300" stroke="#1f2530" stroke-width="1.6"/><polygon points="0,-309 -4.5,-299 4.5,-299" fill="#1f2530"/><text x="206" y="-9" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9" y="-298" font-size="16" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="36" y="17" font-size="14" text-anchor="middle" fill="#1f2530">1</text><text x="72" y="17" font-size="14" text-anchor="middle" fill="#1f2530">2</text><text x="108" y="17" font-size="14" text-anchor="middle" fill="#1f2530">3</text><text x="144" y="17" font-size="14" text-anchor="middle" fill="#1f2530">4</text><text x="180" y="17" font-size="14" text-anchor="middle" fill="#1f2530">5</text><text x="-6" y="-31" font-size="14" text-anchor="end" fill="#1f2530">1</text><text x="-6" y="-67" font-size="14" text-anchor="end" fill="#1f2530">2</text><text x="-6" y="-103" font-size="14" text-anchor="end" fill="#1f2530">3</text><text x="-6" y="-139" font-size="14" text-anchor="end" fill="#1f2530">4</text><text x="-6" y="-175" font-size="14" text-anchor="end" fill="#1f2530">5</text><text x="-6" y="-211" font-size="14" text-anchor="end" fill="#1f2530">6</text><text x="-6" y="-247" font-size="14" text-anchor="end" fill="#1f2530">7</text><text x="-6" y="-283" font-size="14" text-anchor="end" fill="#1f2530">8</text><line x1="0" y1="-72" x2="180" y2="-252" stroke="#1f5fa8" stroke-width="2.6"/><line x1="0" y1="-288" x2="144" y2="0" stroke="#c8324a" stroke-width="2.6"/><circle cx="72" cy="-144" r="5" fill="#1f2530"/><text x="85" y="-138" font-size="14" text-anchor="start" fill="#1f2530">(2, 4)</text><text x="186" y="-247" font-size="14" text-anchor="start" fill="#1f5fa8"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> + 2</text><text x="136" y="-40" font-size="14" text-anchor="start" fill="#c8324a"><tspan font-style="italic">y</tspan> = −2<tspan font-style="italic">x</tspan> + 8</text></svg>
 :::
 
-::: exempel "Exempel 1 — Rita linjerna"
+::: formel "Ekvationssystem"
+Två ekvationer som ska stämma samtidigt kallas ett **ekvationssystem**. De skrivs med en klammer framför:
+
+$$
+\begin{cases}
+y = x + 2 \\
+y = -2x + 8
+\end{cases}
+$$
+
+**Lösningen** är det $x$ och det $y$ som stämmer i båda ekvationerna. Här är den $x = 2$ och $y = 4$.
+:::
+
+::: formel "Lös ett ekvationssystem grafiskt"
+**1.** Rita båda linjerna i samma koordinatsystem.
+
+**2.** Läs av skärningspunkten. Det första talet är $x$ och det andra är $y$.
+
+**3.** Kontrollera genom att sätta in punkten i **båda** ekvationerna.
+:::
+
+Kontrollen är viktig, för det är lätt att läsa av lite fel.
+
+::: exempel "Exempel 1 — Rita linjerna (Grund)"
 hjälpmedel: utan
 **Lös ekvationssystemet grafiskt.**
 
 $$
-\begin{cases} y = 2x - 1 & (1) \\ y = -x + 5 & (2) \end{cases}
+\begin{cases}
+y = 2x - 1 \\
+y = -x + 5
+\end{cases}
 $$
 
 ::: handskrift
@@ -41,22 +70,32 @@ typ: ma2a-sysgrafiskt
 :::
 
 ::: textlosning
-Vi ritar båda linjerna. Linje (1) skär $y$-axeln i $-1$ och går 2 steg upp för varje steg åt höger. Linje (2) skär $y$-axeln i 5 och går 1 steg ned för varje steg åt höger.
+Den första linjen har $m = -1$ och $k = 2$. Vi börjar i $(0, -1)$ och går 2 steg uppåt för varje steg åt höger.
 
-Linjerna skär varandra i $(2, 3)$.
+Den andra linjen har $m = 5$ och $k = -1$. Vi börjar i $(0, 5)$ och går 1 steg nedåt för varje steg åt höger.
 
-Kontroll: i (1) är $2 \cdot 2 - 1 = 3$ och i (2) är $-2 + 5 = 3$. Båda stämmer.
+Linjerna skär varandra i punkten $(2, 3)$. Vi kontrollerar den i båda ekvationerna:
 
-**Svar:** $x = 2$, $y = 3$
+$$
+2 \cdot 2 - 1 = 3
+$$
+
+$$
+-2 + 5 = 3
+$$
+
+Båda ger $y = 3$, så punkten stämmer.
+
+**Svar:** $x = 2$ och $y = 3$
 :::
 :::
 
-::: exempel "Exempel 2 — Läs av skärningspunkten"
+::: exempel "Exempel 2 — Från figur till ekvationssystem (Mellan)"
 hjälpmedel: utan
-**Figuren visar linjerna $y = x + 1$ och $y = -0{,}5x + 4$. Vilken lösning har ekvationssystemet som består av de två ekvationerna?**
+**Figuren visar två linjer.<br>a)&nbsp;Vilket ekvationssystem visar figuren?<br>b)&nbsp;Vilken lösning har systemet?**
 
 ::: figur
-<svg viewBox="-13 -27 250 250" width="339" height="339" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två räta linjer i ett koordinatsystem. Linjen y = x + 1 stiger och linjen y = −0,5x + 4 faller. De skär varandra i punkten 2 och 3."><line x1="0" y1="0" x2="0" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="30" y1="0" x2="30" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="60" y1="0" x2="60" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150" y1="0" x2="150" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="210" y1="0" x2="210" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="210" x2="210" y2="210" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="180" x2="210" y2="180" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="150" x2="210" y2="150" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="210" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="90" x2="210" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="60" x2="210" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="30" x2="210" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="210" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-8" y1="150" x2="226" y2="150" stroke="#1f2530" stroke-width="1.6"/><polygon points="234,150 224,145.5 224,154.5" fill="#1f2530"/><line x1="60" y1="218" x2="60" y2="-10" stroke="#1f2530" stroke-width="1.6"/><polygon points="60,-18 55.5,-8 64.5,-8" fill="#1f2530"/><text x="234" y="142" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="69" y="-12" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="0" y="166" font-size="12" text-anchor="middle" fill="#1f2530">−2</text><text x="30" y="166" font-size="12" text-anchor="middle" fill="#1f2530">−1</text><text x="90" y="166" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="120" y="166" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="150" y="166" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="180" y="166" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="210" y="166" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="54" y="214" font-size="12" text-anchor="end" fill="#1f2530">−2</text><text x="54" y="184" font-size="12" text-anchor="end" fill="#1f2530">−1</text><text x="54" y="124" font-size="12" text-anchor="end" fill="#1f2530">1</text><text x="54" y="94" font-size="12" text-anchor="end" fill="#1f2530">2</text><text x="54" y="64" font-size="12" text-anchor="end" fill="#1f2530">3</text><text x="54" y="34" font-size="12" text-anchor="end" fill="#1f2530">4</text><text x="54" y="4" font-size="12" text-anchor="end" fill="#1f2530">5</text><path d="M0.0 180.0 L180.0 0.0" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linecap="butt"/><path d="M0.0 0.0 L210.0 105.0" fill="none" stroke="#b4532a" stroke-width="2.2" stroke-linecap="butt"/><text x="162" y="2.9999999999999893" font-size="13" text-anchor="end" fill="#2563c9">y = x + 1</text><text x="210" y="124.50000000000001" font-size="13" text-anchor="end" fill="#b4532a">y = −0,5x + 4</text></svg>
+<svg viewBox="-119 -164 241 191" width="297" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två linjer. Linje A skär y-axeln i 4 och går 1 steg uppåt när man går 1 steg åt höger. Linje B skär y-axeln i 1 och går 1 steg nedåt när man går 2 steg åt höger."><line x1="-115" y1="23" x2="-115" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-92" y1="23" x2="-92" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-69" y1="23" x2="-69" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-46" y1="23" x2="-46" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-23" y1="23" x2="-23" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="23" x2="0" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="23" y1="23" x2="23" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="46" y1="23" x2="46" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="69" y1="23" x2="69" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="92" y1="23" x2="92" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="23" x2="92" y2="23" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="0" x2="92" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-23" x2="92" y2="-23" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-46" x2="92" y2="-46" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-69" x2="92" y2="-69" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-92" x2="92" y2="-92" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-115" x2="92" y2="-115" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="-138" x2="92" y2="-138" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="-115" y1="0" x2="110" y2="0" stroke="#1f2530" stroke-width="1.6"/><polygon points="119,0 109,-4.5 109,4.5" fill="#1f2530"/><line x1="0" y1="23" x2="0" y2="-150" stroke="#1f2530" stroke-width="1.6"/><polygon points="0,-159 -4.5,-149 4.5,-149" fill="#1f2530"/><text x="118" y="-9" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9" y="-148" font-size="16" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="-69" y="17" font-size="14" text-anchor="middle" fill="#1f2530">−3</text><text x="-46" y="17" font-size="14" text-anchor="middle" fill="#1f2530">−2</text><text x="-23" y="17" font-size="14" text-anchor="middle" fill="#1f2530">−1</text><text x="23" y="17" font-size="14" text-anchor="middle" fill="#1f2530">1</text><text x="46" y="17" font-size="14" text-anchor="middle" fill="#1f2530">2</text><text x="-6" y="-41" font-size="14" text-anchor="end" fill="#1f2530">2</text><text x="-6" y="-64" font-size="14" text-anchor="end" fill="#1f2530">3</text><text x="-6" y="-110" font-size="14" text-anchor="end" fill="#1f2530">5</text><text x="-6" y="-133" font-size="14" text-anchor="end" fill="#1f2530">6</text><text x="7" y="-82" font-size="14" text-anchor="start" fill="#1f2530">4</text><text x="7" y="-28" font-size="14" text-anchor="start" fill="#1f2530">1</text><text x="-89" y="17" font-size="14" text-anchor="middle" fill="#1f2530">−4</text><line x1="-115" y1="23" x2="46" y2="-138" stroke="#1f5fa8" stroke-width="2.6"/><line x1="-115" y1="-80.5" x2="92" y2="23" stroke="#c8324a" stroke-width="2.6"/><text x="54" y="-124" font-size="16" text-anchor="start" fill="#1f5fa8" font-weight="600">A</text><text x="-109" y="-89.5" font-size="16" text-anchor="start" fill="#c8324a" font-weight="600">B</text></svg>
 :::
 
 ::: handskrift
@@ -64,18 +103,127 @@ typ: ma2a-sysavlas
 :::
 
 ::: textlosning
-Linjerna skär varandra i punkten $(2, 3)$.
+**a)** Linje A skär *y*-axeln i 4, så $m = 4$. När vi går 1 steg åt höger går linjen 1 steg uppåt, så $k = 1$. Ekvationen är $y = x + 4$.
 
-Kontroll: $2 + 1 = 3$ och $-0{,}5 \cdot 2 + 4 = 3$.
+Linje B skär *y*-axeln i 1, så $m = 1$. När vi går 2 steg åt höger går linjen 1 steg nedåt:
 
-**Svar:** $x = 2$, $y = 3$
+$$
+k = \dfrac{-1}{2} = -0{,}5
+$$
+
+Ekvationen är $y = -0{,}5x + 1$.
+
+**Svar:**
+
+$$
+\begin{cases}
+y = x + 4 \\
+y = -0{,}5x + 1
+\end{cases}
+$$
+
+**b)** Linjerna skär varandra i punkten $(-2, 2)$. Vi kontrollerar den i båda ekvationerna:
+
+$$
+-2 + 4 = 2
+$$
+
+$$
+-0{,}5 \cdot (-2) + 1 = 1 + 1 = 2
+$$
+
+**Svar:** $x = -2$ och $y = 2$
 :::
 :::
 
-::: exempel "Exempel 3 — När är alternativen lika?"
+## Hur många lösningar finns det?
+
+Två räta linjer kan ligga på tre olika sätt:
+
+::: figur
+<svg viewBox="-8 -100 340 150" width="418" height="184" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre fall. En lösning: linjerna skär varandra i en punkt. Ingen lösning: linjerna är parallella. Oändligt många lösningar: linjerna ligger på varandra."><line x1="0" y1="0" x2="92" y2="0" stroke="#1f2530" stroke-width="1.5"/><polygon points="99,0 90,-4 90,4" fill="#1f2530"/><line x1="0" y1="0" x2="0" y2="-90" stroke="#1f2530" stroke-width="1.5"/><polygon points="0,-97 -4,-88 4,-88" fill="#1f2530"/><line x1="0" y1="-15" x2="84" y2="-78" stroke="#1f5fa8" stroke-width="2.6"/><line x1="0" y1="-76" x2="84" y2="-20" stroke="#c8324a" stroke-width="2.6"/><circle cx="43.06" cy="-47.3" r="4.6" fill="#1f2530"/><text x="46" y="24" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">En</text><text x="46" y="43" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">lösning</text><line x1="115" y1="0" x2="207" y2="0" stroke="#1f2530" stroke-width="1.5"/><polygon points="214,0 205,-4 205,4" fill="#1f2530"/><line x1="115" y1="0" x2="115" y2="-90" stroke="#1f2530" stroke-width="1.5"/><polygon points="115,-97 111,-88 119,-88" fill="#1f2530"/><line x1="115" y1="-38" x2="199" y2="-88" stroke="#1f5fa8" stroke-width="2.6"/><line x1="115" y1="-10" x2="199" y2="-60" stroke="#c8324a" stroke-width="2.6"/><text x="161" y="24" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">Ingen</text><text x="161" y="43" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">lösning</text><line x1="230" y1="0" x2="322" y2="0" stroke="#1f2530" stroke-width="1.5"/><polygon points="329,0 320,-4 320,4" fill="#1f2530"/><line x1="230" y1="0" x2="230" y2="-90" stroke="#1f2530" stroke-width="1.5"/><polygon points="230,-97 226,-88 234,-88" fill="#1f2530"/><line x1="230" y1="-20" x2="314" y2="-74" stroke="#1f5fa8" stroke-width="6"/><line x1="230" y1="-20" x2="314" y2="-74" stroke="#c8324a" stroke-width="2.6" stroke-dasharray="9 7"/><text x="276" y="24" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">Oändligt</text><text x="276" y="43" font-size="16" text-anchor="middle" fill="#1f2530" font-weight="600">många</text></svg>
+:::
+
+::: formel "Antal lösningar"
+Skriv först båda ekvationerna som $y = kx + m$. Jämför sedan $k$ och $m$.
+
+- **Olika $k$**: linjerna skär varandra i en punkt. Systemet har **en** lösning.
+- **Samma $k$ men olika $m$**: linjerna är parallella. Systemet har **ingen** lösning.
+- **Samma $k$ och samma $m$**: det är samma linje. Systemet har **oändligt många** lösningar.
+:::
+
+::: exempel "Exempel 3 — Hur många lösningar? (Mellan)"
+hjälpmedel: utan
+**Hur många lösningar har ekvationssystemet?**
+
+$$
+\text{a)}\quad \begin{cases}
+y = 3x + 1 \\
+y = 3x - 2
+\end{cases}
+$$
+
+$$
+\text{b)}\quad \begin{cases}
+y = 2x + 4 \\
+2y = 4x + 8
+\end{cases}
+$$
+
+$$
+\text{c)}\quad \begin{cases}
+y = 2x + 4 \\
+y = -2x + 4
+\end{cases}
+$$
+
+::: handskrift
+typ: ma2a-antallosn
+:::
+
+::: textlosning
+**a)** Båda linjerna har $k = 3$, men $m$ är olika. Linjerna är parallella och skär aldrig varandra.
+
+**Svar:** Ingen lösning
+
+**b)** I den andra ekvationen står $2y$. Vi dividerar båda led med 2, så att $y$ står ensamt:
+
+$$
+\dfrac{2y}{\mathbf{2}} = \dfrac{4x + 8}{\mathbf{2}}
+$$
+
+$$
+y = 2x + 4
+$$
+
+Nu ser vi att båda ekvationerna är samma linje. Varje punkt på linjen är en lösning.
+
+**Svar:** Oändligt många lösningar
+
+**c)** Linjerna har $k = 2$ och $k = -2$. När $k$ är olika skär linjerna varandra i en punkt. Här är det $(0, 4)$, eftersom båda har $m = 4$.
+
+**Svar:** En lösning
+:::
+:::
+
+## Skärningspunkten med GeoGebra
+
+När talen är stora är det svårt att rita för hand. Då är GeoGebra till hjälp.
+
+::: formel "Skärningspunkten i GeoGebra"
+**1.** Skriv in båda formlerna, till exempel `f(x)=2x-1` och `g(x)=-x+5`. Skriv stora tal utan mellanslag.
+
+**2.** Skriv `Skärning(f, g)`. GeoGebra svarar med punkten, här $(2, 3)$.
+
+**3.** Tänk efter vad de två talen betyder i uppgiften.
+:::
+
+Syns inte linjerna? Zooma ut tills du ser båda.
+
+::: exempel "Exempel 4 — När är de lika? (Mellan)"
 hjälpmedel: geogebra
 ::: variant standard
-**Ett gym har två kort. Kort A kostar 400 kr i startavgift och 150 kr i månaden. Kort B kostar 100 kr i startavgift och 250 kr i månaden.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**Lo har 5 400 kr på sitt konto och tar ut 250 kr varje vecka. Kim har 1 200 kr och sätter in 350 kr varje vecka. Efter $x$ veckor har de $y$ kr.<br>a)&nbsp;Skriv en formel för Los konto och en för Kims konto.<br>b)&nbsp;Efter hur många veckor har de lika mycket, och hur mycket har de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -83,20 +231,31 @@ variant: standard
 :::
 
 ::: textlosning
-Vi kallar antalet månader $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För Los konto minskar $y$ med 250 varje gång $x$ ökar med 1, så där är $k = -250$. För Kims konto ökar $y$ med 350.
 
-$$ \begin{cases} y = 150x + 400 & (1) \\ y = 250x + 100 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 150x + 400$ och $g(x) = 250x + 100$. Kommandot Skärning(f, g) ger skärningspunkten $(3, 850)$.
+$$
+\begin{cases}
+y = -250x + 5\,400 \\
+y = 350x + 1\,200
+\end{cases}
+$$
 
-Kontroll: $150 \cdot 3 + 400 = 850$ och $250 \cdot 3 + 100 = 850$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 3 månader kostar lika mycket, 850 kr.
+`f(x)=-250x+5400`<br>`g(x)=350x+1200`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(7, 3\,650)$. Talet 7 är antalet veckor och talet 3 650 är beloppet i kronor.
+
+Kontroll: $-250 \cdot 7 + 5\,400 = 3\,650$ och $350 \cdot 7 + 1\,200 = 3\,650$.
+
+**Svar:** Efter 7 veckor har båda 3 650 kr.
 :::
 :::
 
 ::: variant barn
-**Två simskolor tar betalt på olika sätt. Simskola A tar 300 kr i anmälningsavgift och 60 kr per lektion. Simskola B tar 100 kr och 100 kr per lektion.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**I en kommun finns två förskolor. Förskola A har 96 barn och får 4 färre varje år. Förskola B har 40 barn och får 4 fler varje år. Efter $x$ år är antalet barn $y$.<br>a)&nbsp;Skriv en formel för förskola A och en för förskola B.<br>b)&nbsp;Efter hur många år har de lika många barn, och hur många är det då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -104,20 +263,31 @@ variant: barn
 :::
 
 ::: textlosning
-Vi kallar antalet lektioner $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För förskola A minskar $y$ med 4 varje gång $x$ ökar med 1, så där är $k = -4$. För förskola B ökar $y$ med 4.
 
-$$ \begin{cases} y = 60x + 300 & (1) \\ y = 100x + 100 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 60x + 300$ och $g(x) = 100x + 100$. Kommandot Skärning(f, g) ger skärningspunkten $(5, 600)$.
+$$
+\begin{cases}
+y = -4x + 96 \\
+y = 4x + 40
+\end{cases}
+$$
 
-Kontroll: $60 \cdot 5 + 300 = 600$ och $100 \cdot 5 + 100 = 600$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 5 lektioner kostar lika mycket, 600 kr.
+`f(x)=-4x+96`<br>`g(x)=4x+40`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(7, 68)$. Talet 7 är antalet år och talet 68 är antalet barn.
+
+Kontroll: $-4 \cdot 7 + 96 = 68$ och $4 \cdot 7 + 40 = 68$.
+
+**Svar:** Efter 7 år har båda 68 barn.
 :::
 :::
 
 ::: variant bygg
-**Två firmor hyr ut byggställningar. Firma A tar 1 200 kr i grundavgift och 300 kr per dag. Firma B tar 600 kr och 450 kr per dag.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**På en byggarbetsplats ligger två högar med grus. Ur hög A tar man 12 ton om dagen. Till hög B kör man 8 ton om dagen. Från början är hög A 160 ton och hög B 40 ton. Efter $x$ dagar är mängden $y$ ton.<br>a)&nbsp;Skriv en formel för hög A och en för hög B.<br>b)&nbsp;Efter hur många dagar är högarna lika stora, och hur stora är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -125,20 +295,31 @@ variant: bygg
 :::
 
 ::: textlosning
-Vi kallar antalet dagar $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För hög A minskar $y$ med 12 varje gång $x$ ökar med 1, så där är $k = -12$. För hög B ökar $y$ med 8.
 
-$$ \begin{cases} y = 300x + 1\,200 & (1) \\ y = 450x + 600 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 300x + 1\,200$ och $g(x) = 450x + 600$. Kommandot Skärning(f, g) ger skärningspunkten $(4, 2\,400)$.
+$$
+\begin{cases}
+y = -12x + 160 \\
+y = 8x + 40
+\end{cases}
+$$
 
-Kontroll: $300 \cdot 4 + 1\,200 = 2\,400$ och $450 \cdot 4 + 600 = 2\,400$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 4 dagar kostar lika mycket, 2 400 kr.
+`f(x)=-12x+160`<br>`g(x)=8x+40`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(6, 88)$. Talet 6 är antalet dagar och talet 88 är mängden i ton.
+
+Kontroll: $-12 \cdot 6 + 160 = 88$ och $8 \cdot 6 + 40 = 88$.
+
+**Svar:** Efter 6 dagar är båda högarna 88 ton.
 :::
 :::
 
 ::: variant el
-**Två elektriker lämnar pris. Elektriker A tar 600 kr i framkörning och 500 kr per timme. Elektriker B tar 300 kr och 600 kr per timme.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**Batteri A innehåller 80 kWh och laddas ur med 6 kWh per timme. Batteri B innehåller 10 kWh och laddas med 8 kWh per timme. Efter $x$ timmar är energin $y$ kWh.<br>a)&nbsp;Skriv en formel för batteri A och en för batteri B.<br>b)&nbsp;Efter hur många timmar innehåller batterierna lika mycket energi, och hur mycket är det då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -146,20 +327,31 @@ variant: el
 :::
 
 ::: textlosning
-Vi kallar antalet timmar $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För batteri A minskar $y$ med 6 varje gång $x$ ökar med 1, så där är $k = -6$. För batteri B ökar $y$ med 8.
 
-$$ \begin{cases} y = 500x + 600 & (1) \\ y = 600x + 300 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 500x + 600$ och $g(x) = 600x + 300$. Kommandot Skärning(f, g) ger skärningspunkten $(3, 2\,100)$.
+$$
+\begin{cases}
+y = -6x + 80 \\
+y = 8x + 10
+\end{cases}
+$$
 
-Kontroll: $500 \cdot 3 + 600 = 2\,100$ och $600 \cdot 3 + 300 = 2\,100$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 3 timmar kostar lika mycket, 2 100 kr.
+`f(x)=-6x+80`<br>`g(x)=8x+10`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(5, 50)$. Talet 5 är antalet timmar och talet 50 är energin i kilowattimmar.
+
+Kontroll: $-6 \cdot 5 + 80 = 50$ och $8 \cdot 5 + 10 = 50$.
+
+**Svar:** Efter 5 timmar innehåller båda batterierna 50 kWh.
 :::
 :::
 
 ::: variant fordon
-**Två firmor hyr ut släpvagnar. Firma A tar 300 kr och 20 kr per mil. Firma B tar 100 kr och 40 kr per mil.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**En personbil är 550 km från Malmö och kör mot staden i 90 km/h. En lastbil är 40 km från Malmö och kör åt andra hållet på samma väg, i 80 km/h. Efter $x$ timmar är avståndet till Malmö $y$ km.<br>a)&nbsp;Skriv en formel för personbilen och en för lastbilen.<br>b)&nbsp;Efter hur många timmar möts de, och hur långt från Malmö är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -167,20 +359,31 @@ variant: fordon
 :::
 
 ::: textlosning
-Vi kallar antalet mil $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För personbilen minskar $y$ med 90 varje gång $x$ ökar med 1, så där är $k = -90$. För lastbilen ökar $y$ med 80.
 
-$$ \begin{cases} y = 20x + 300 & (1) \\ y = 40x + 100 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 20x + 300$ och $g(x) = 40x + 100$. Kommandot Skärning(f, g) ger skärningspunkten $(10, 500)$.
+$$
+\begin{cases}
+y = -90x + 550 \\
+y = 80x + 40
+\end{cases}
+$$
 
-Kontroll: $20 \cdot 10 + 300 = 500$ och $40 \cdot 10 + 100 = 500$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 10 mil kostar lika mycket, 500 kr.
+`f(x)=-90x+550`<br>`g(x)=80x+40`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(3, 280)$. Talet 3 är antalet timmar och talet 280 är avståndet i kilometer.
+
+Kontroll: $-90 \cdot 3 + 550 = 280$ och $80 \cdot 3 + 40 = 280$.
+
+**Svar:** Efter 3 timmar möts de 280 km från Malmö.
 :::
 :::
 
 ::: variant frisor
-**En frisör jämför två lokaler. Lokal A har 3 000 kr i månadshyra och en avgift på 20 kr per kund. Lokal B har 1 000 kr i hyra och 40 kr per kund.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**Kunderna i en salong bokar tid på telefon eller på nätet. En månad görs 180 bokningar på telefon och 40 på nätet. Telefonbokningarna minskar med 12 varje månad och nätbokningarna ökar med 16. Efter $x$ månader är antalet bokningar $y$.<br>a)&nbsp;Skriv en formel för telefonbokningarna och en för nätbokningarna.<br>b)&nbsp;Efter hur många månader är de lika många, och hur många är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -188,20 +391,31 @@ variant: frisor
 :::
 
 ::: textlosning
-Vi kallar antalet kunder $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För telefonbokningarna minskar $y$ med 12 varje gång $x$ ökar med 1, så där är $k = -12$. För nätbokningarna ökar $y$ med 16.
 
-$$ \begin{cases} y = 20x + 3\,000 & (1) \\ y = 40x + 1\,000 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 20x + 3\,000$ och $g(x) = 40x + 1\,000$. Kommandot Skärning(f, g) ger skärningspunkten $(100, 5\,000)$.
+$$
+\begin{cases}
+y = -12x + 180 \\
+y = 16x + 40
+\end{cases}
+$$
 
-Kontroll: $20 \cdot 100 + 3\,000 = 5\,000$ och $40 \cdot 100 + 1\,000 = 5\,000$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 100 kunder kostar lika mycket, 5 000 kr.
+`f(x)=-12x+180`<br>`g(x)=16x+40`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(5, 120)$. Talet 5 är antalet månader och talet 120 är antalet bokningar.
+
+Kontroll: $-12 \cdot 5 + 180 = 120$ och $16 \cdot 5 + 40 = 120$.
+
+**Svar:** Efter 5 månader är det 120 av varje sort.
 :::
 :::
 
 ::: variant handel
-**En butik jämför två kortterminaler. Terminal A kostar 500 kr i månaden och 2 kr per köp. Terminal B kostar 200 kr i månaden och 3 kr per köp.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**En klädkedja säljer för 420 tusen kronor i månaden i butiken och för 140 tusen kronor på nätet. Försäljningen i butiken minskar med 15 tusen kronor varje månad. På nätet ökar den med 20 tusen kronor. Efter $x$ månader är försäljningen $y$ tusen kronor.<br>a)&nbsp;Skriv en formel för butiken och en för näthandeln.<br>b)&nbsp;Efter hur många månader säljer de för lika mycket, och hur mycket är det då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -209,20 +423,31 @@ variant: handel
 :::
 
 ::: textlosning
-Vi kallar antalet köp $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För butiken minskar $y$ med 15 varje gång $x$ ökar med 1, så där är $k = -15$. För näthandeln ökar $y$ med 20.
 
-$$ \begin{cases} y = 2x + 500 & (1) \\ y = 3x + 200 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 2x + 500$ och $g(x) = 3x + 200$. Kommandot Skärning(f, g) ger skärningspunkten $(300, 1\,100)$.
+$$
+\begin{cases}
+y = -15x + 420 \\
+y = 20x + 140
+\end{cases}
+$$
 
-Kontroll: $2 \cdot 300 + 500 = 1\,100$ och $3 \cdot 300 + 200 = 1\,100$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 300 köp kostar lika mycket, 1 100 kr.
+`f(x)=-15x+420`<br>`g(x)=20x+140`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(8, 300)$. Talet 8 är antalet månader och talet 300 är försäljningen i tusen kronor.
+
+Kontroll: $-15 \cdot 8 + 420 = 300$ och $20 \cdot 8 + 140 = 300$.
+
+**Svar:** Efter 8 månader säljer båda för 300 tusen kronor.
 :::
 :::
 
 ::: variant hotell
-**Två konferenslokaler hyrs ut. Lokal A kostar 4 000 kr och 300 kr per deltagare. Lokal B kostar 2 000 kr och 400 kr per deltagare.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**Ett hotell har två sorters gäster. En månad bor 310 affärsresenärer och 130 turister på hotellet. Affärsresenärerna blir 10 färre varje månad och turisterna 20 fler. Efter $x$ månader är antalet gäster $y$.<br>a)&nbsp;Skriv en formel för affärsresenärerna och en för turisterna.<br>b)&nbsp;Efter hur många månader är de lika många, och hur många är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -230,20 +455,31 @@ variant: hotell
 :::
 
 ::: textlosning
-Vi kallar antalet deltagare $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För affärsresenärerna minskar $y$ med 10 varje gång $x$ ökar med 1, så där är $k = -10$. För turisterna ökar $y$ med 20.
 
-$$ \begin{cases} y = 300x + 4\,000 & (1) \\ y = 400x + 2\,000 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 300x + 4\,000$ och $g(x) = 400x + 2\,000$. Kommandot Skärning(f, g) ger skärningspunkten $(20, 10\,000)$.
+$$
+\begin{cases}
+y = -10x + 310 \\
+y = 20x + 130
+\end{cases}
+$$
 
-Kontroll: $300 \cdot 20 + 4\,000 = 10\,000$ och $400 \cdot 20 + 2\,000 = 10\,000$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 20 deltagare kostar lika mycket, 10 000 kr.
+`f(x)=-10x+310`<br>`g(x)=20x+130`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(6, 250)$. Talet 6 är antalet månader och talet 250 är antalet gäster.
+
+Kontroll: $-10 \cdot 6 + 310 = 250$ och $20 \cdot 6 + 130 = 250$.
+
+**Svar:** Efter 6 månader är det 250 av varje sort.
 :::
 :::
 
 ::: variant industri
-**Två maskiner kan tillverka samma detalj. Maskin A har 60 minuters ställtid och tar 2 minuter per detalj. Maskin B har 20 minuters ställtid och tar 4 minuter per detalj.<br>Använd ett digitalt verktyg för att ta reda på när alternativen tar lika lång tid.**
+**Ugn A är 860 °C och svalnar med 30 °C per minut. Ugn B är 20 °C och värms med 40 °C per minut. Efter $x$ minuter är temperaturen $y$ °C.<br>a)&nbsp;Skriv en formel för ugn A och en för ugn B.<br>b)&nbsp;Efter hur många minuter är ugnarna lika varma, och hur varma är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -251,20 +487,31 @@ variant: industri
 :::
 
 ::: textlosning
-Vi kallar antalet detaljer $x$ och tiden i minuter $y$. De två alternativen är
+**a)** För ugn A minskar $y$ med 30 varje gång $x$ ökar med 1, så där är $k = -30$. För ugn B ökar $y$ med 40.
 
-$$ \begin{cases} y = 2x + 60 & (1) \\ y = 4x + 20 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 2x + 60$ och $g(x) = 4x + 20$. Kommandot Skärning(f, g) ger skärningspunkten $(20, 100)$.
+$$
+\begin{cases}
+y = -30x + 860 \\
+y = 40x + 20
+\end{cases}
+$$
 
-Kontroll: $2 \cdot 20 + 60 = 100$ och $4 \cdot 20 + 20 = 100$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 20 detaljer tar lika lång tid, 100 min.
+`f(x)=-30x+860`<br>`g(x)=40x+20`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(12, 500)$. Talet 12 är antalet minuter och talet 500 är temperaturen i grader Celsius.
+
+Kontroll: $-30 \cdot 12 + 860 = 500$ och $40 \cdot 12 + 20 = 500$.
+
+**Svar:** Efter 12 minuter är båda ugnarna 500 °C.
 :::
 :::
 
 ::: variant natur
-**En lantbrukare kan hyra två traktorer. Traktor A kostar 1 000 kr och 400 kr per timme. Traktor B kostar 400 kr och 600 kr per timme.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**Två fiskdammar rensas i tur och ordning. Vattnet i damm A är 90 cm djupt och sjunker 4 cm per dygn. Vattnet i damm B är 20 cm djupt och stiger 3 cm per dygn. Efter $x$ dygn är djupet $y$ cm.<br>a)&nbsp;Skriv en formel för damm A och en för damm B.<br>b)&nbsp;Efter hur många dygn är dammarna lika djupa, och hur djupa är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -272,20 +519,31 @@ variant: natur
 :::
 
 ::: textlosning
-Vi kallar antalet timmar $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För damm A minskar $y$ med 4 varje gång $x$ ökar med 1, så där är $k = -4$. För damm B ökar $y$ med 3.
 
-$$ \begin{cases} y = 400x + 1\,000 & (1) \\ y = 600x + 400 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 400x + 1\,000$ och $g(x) = 600x + 400$. Kommandot Skärning(f, g) ger skärningspunkten $(3, 2\,200)$.
+$$
+\begin{cases}
+y = -4x + 90 \\
+y = 3x + 20
+\end{cases}
+$$
 
-Kontroll: $400 \cdot 3 + 1\,000 = 2\,200$ och $600 \cdot 3 + 400 = 2\,200$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 3 timmar kostar lika mycket, 2 200 kr.
+`f(x)=-4x+90`<br>`g(x)=3x+20`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(10, 50)$. Talet 10 är antalet dygn och talet 50 är djupet i centimeter.
+
+Kontroll: $-4 \cdot 10 + 90 = 50$ och $3 \cdot 10 + 20 = 50$.
+
+**Svar:** Efter 10 dygn är båda dammarna 50 cm djupa.
 :::
 :::
 
 ::: variant restaurang
-**Två cateringfirmor lämnar pris. Firma A tar 800 kr för leveransen och 80 kr per portion. Firma B tar 200 kr och 100 kr per portion.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**En restaurang säljer 150 luncher i veckan som äts på plats och 60 som hämtas. Luncherna på plats blir 4 färre varje vecka och hämtluncherna 6 fler. Efter $x$ veckor är antalet luncher $y$.<br>a)&nbsp;Skriv en formel för luncherna på plats och en för hämtluncherna.<br>b)&nbsp;Efter hur många veckor är de lika många, och hur många är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -293,20 +551,31 @@ variant: restaurang
 :::
 
 ::: textlosning
-Vi kallar antalet portioner $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För luncherna på plats minskar $y$ med 4 varje gång $x$ ökar med 1, så där är $k = -4$. För hämtluncherna ökar $y$ med 6.
 
-$$ \begin{cases} y = 80x + 800 & (1) \\ y = 100x + 200 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 80x + 800$ och $g(x) = 100x + 200$. Kommandot Skärning(f, g) ger skärningspunkten $(30, 3\,200)$.
+$$
+\begin{cases}
+y = -4x + 150 \\
+y = 6x + 60
+\end{cases}
+$$
 
-Kontroll: $80 \cdot 30 + 800 = 3\,200$ och $100 \cdot 30 + 200 = 3\,200$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 30 portioner kostar lika mycket, 3 200 kr.
+`f(x)=-4x+150`<br>`g(x)=6x+60`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(9, 114)$. Talet 9 är antalet veckor och talet 114 är antalet luncher.
+
+Kontroll: $-4 \cdot 9 + 150 = 114$ och $6 \cdot 9 + 60 = 114$.
+
+**Svar:** Efter 9 veckor är det 114 av varje sort.
 :::
 :::
 
 ::: variant vvs
-**Två rörmokare lämnar pris. Rörmokare A tar 500 kr i framkörning och 550 kr per timme. Rörmokare B tar 200 kr och 650 kr per timme.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**I ett pannrum står två vattentankar. Tank A är 75 °C och svalnar med 2 °C per timme. Tank B är 25 °C och värms med 8 °C per timme. Efter $x$ timmar är temperaturen $y$ °C.<br>a)&nbsp;Skriv en formel för tank A och en för tank B.<br>b)&nbsp;Efter hur många timmar är tankarna lika varma, och hur varma är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -314,20 +583,31 @@ variant: vvs
 :::
 
 ::: textlosning
-Vi kallar antalet timmar $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För tank A minskar $y$ med 2 varje gång $x$ ökar med 1, så där är $k = -2$. För tank B ökar $y$ med 8.
 
-$$ \begin{cases} y = 550x + 500 & (1) \\ y = 650x + 200 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 550x + 500$ och $g(x) = 650x + 200$. Kommandot Skärning(f, g) ger skärningspunkten $(3, 2\,150)$.
+$$
+\begin{cases}
+y = -2x + 75 \\
+y = 8x + 25
+\end{cases}
+$$
 
-Kontroll: $550 \cdot 3 + 500 = 2\,150$ och $650 \cdot 3 + 200 = 2\,150$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 3 timmar kostar lika mycket, 2 150 kr.
+`f(x)=-2x+75`<br>`g(x)=8x+25`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(5, 65)$. Talet 5 är antalet timmar och talet 65 är temperaturen i grader Celsius.
+
+Kontroll: $-2 \cdot 5 + 75 = 65$ och $8 \cdot 5 + 25 = 65$.
+
+**Svar:** Efter 5 timmar är båda tankarna 65 °C.
 :::
 :::
 
 ::: variant vard
-**Två taxibolag kör färdtjänst. Bolag A tar 100 kr och 15 kr per km. Bolag B tar 40 kr och 20 kr per km.<br>Använd ett digitalt verktyg för att ta reda på när alternativen kostar lika mycket.**
+**En vårdcentral får 140 telefonsamtal och 35 digitala ärenden om dagen. Samtalen blir 5 färre för varje månad och de digitala ärendena 10 fler. Efter $x$ månader är antalet per dag $y$.<br>a)&nbsp;Skriv en formel för telefonsamtalen och en för de digitala ärendena.<br>b)&nbsp;Efter hur många månader är de lika många, och hur många är de då? Använd GeoGebra.**
 
 ::: handskrift
 typ: ma2a-skarning
@@ -335,45 +615,53 @@ variant: vard
 :::
 
 ::: textlosning
-Vi kallar antalet km $x$ och kostnaden i kronor $y$. De två alternativen är
+**a)** För telefonsamtalen minskar $y$ med 5 varje gång $x$ ökar med 1, så där är $k = -5$. För de digitala ärendena ökar $y$ med 10.
 
-$$ \begin{cases} y = 15x + 100 & (1) \\ y = 20x + 40 & (2) \end{cases} $$
+**Svar:** Systemet är
 
-I GeoGebra skriver vi in $f(x) = 15x + 100$ och $g(x) = 20x + 40$. Kommandot Skärning(f, g) ger skärningspunkten $(12, 280)$.
+$$
+\begin{cases}
+y = -5x + 140 \\
+y = 10x + 35
+\end{cases}
+$$
 
-Kontroll: $15 \cdot 12 + 100 = 280$ och $20 \cdot 12 + 40 = 280$.
+**b)** Vi skriver in formlerna och kommandot i GeoGebra:
 
-**Svar:** Vid 12 km kostar lika mycket, 280 kr.
+`f(x)=-5x+140`<br>`g(x)=10x+35`<br>`Skärning(f, g)`
+
+GeoGebra ger punkten $(7, 105)$. Talet 7 är antalet månader och talet 105 är antalet per dag.
+
+Kontroll: $-5 \cdot 7 + 140 = 105$ och $10 \cdot 7 + 35 = 105$.
+
+**Svar:** Efter 7 månader är det 105 av varje sort per dag.
 :::
 :::
 :::
-
-## Ingen eller oändligt många lösningar
-
-Två linjer med samma riktningskoefficient är parallella. Har de olika $m$
-skär de aldrig varandra, och systemet saknar lösning. Är också $m$ lika är
-det samma linje, och varje punkt på den är en lösning.
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Ekvationssystem"
-- Två ekvationer som gäller samtidigt.
-- Skrivs med klammer.
+- Två ekvationer som ska stämma samtidigt.
+- Lösningen är det $x$ och det $y$ som stämmer i båda.
+- I grafen är det linjernas **skärningspunkt**.
 :::
 
-::: sampunkt "Grafisk lösning"
-- Rita båda linjerna.
-- Lösningen är skärningspunkten.
+::: sampunkt "Lös grafiskt"
+- Rita båda linjerna i samma koordinatsystem.
+- Läs av skärningspunkten: $(2, 3)$ betyder $x = 2$ och $y = 3$
 - Kontrollera i båda ekvationerna.
 :::
 
 ::: sampunkt "Antal lösningar"
 - Olika $k$: en lösning.
-- Samma $k$, olika $m$: ingen.
-- Samma linje: oändligt många.
+- Samma $k$, olika $m$: ingen lösning.
+- Samma $k$, samma $m$: oändligt många.
+- Skriv om till $y = kx + m$ först.
 :::
 
-::: sampunkt "Digitalt"
-- Skriv in båda funktionerna.
-- Skärning(f, g) i GeoGebra.
+::: sampunkt "Med GeoGebra"
+- Skriv in formlerna som `f(x)` och `g(x)`.
+- Kommandot `Skärning(f, g)` ger punkten.
+- Säg vad $x$ och $y$ betyder i uppgiften.
 :::
 :::

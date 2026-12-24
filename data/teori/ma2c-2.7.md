@@ -9,34 +9,37 @@ section: '2.7'
 
 # Problemlösning med andragradsekvationer
 
-Vid problemlösning är det ofta bra att följa nedanstående procedur.
+När två okända storheter multipliceras med varandra, som sidorna i en
+rektangel, leder problemet ofta till en andragradsekvation. Den kan ha
+**två lösningar**, men alla lösningar till ekvationen är inte alltid svar på
+frågan. Därför måste vi pröva dem mot texten.
 
 ::: tips "Problemlösning"
-1. **Tolka problemet.** Definiera införda variabler och rita vid behov
-   figur.
-2. **Ställ upp en eller flera ekvationer.**
-3. **Lös ekvationen eller ekvationssystemet.** Använd lämplig metod.
-4. **Tolka svaret.** Vad stod variablerna för? Är svaret rimligt? Kan
-   någon lösning bortses?
+1. **Tolka problemet.** Skriv ner vad variablerna betyder och rita en
+   figur om det hjälper.
+2. **Ställ upp en ekvation** eller ett ekvationssystem.
+3. **Lös ekvationen** med lämplig metod.
+4. **Tolka lösningarna.** Vilka är möjliga i problemet? En längd kan till
+   exempel inte vara negativ. Kontrollera mot texten och svara på frågan.
 :::
 
-::: exempel "Exempel 1 — Differens och produkt (Avancerad)"
+::: exempel "Exempel 1 — Differens och produkt (Mellan)"
 hjälpmedel: räknare
 **Två positiva tal har differensen 21 och produkten 1 080. Vilka är
 talen?**
-
-**1. Vi inför och definierar variabler.**
 
 ::: handskrift
 typ: differensprodukt
 :::
 
 ::: textlosning
+**1. Vi inför variabler**
+
 - $x$ = det mindre talet
 - $y$ = det större talet
 
-**2. Vi ställer upp ett ekvationssystem.** Eftersom vi har **två**
-obekanta, måste vi ställa upp **två** ekvationer:
+**2. Vi ställer upp ett ekvationssystem.** Differensen är det större talet
+minus det mindre. Produkten är det vi får när talen multipliceras:
 
 $$
 \begin{cases}
@@ -45,35 +48,56 @@ x \cdot y = 1\,080 & (2)
 \end{cases}
 $$
 
-**3. Vi löser ekvationssystemet.** Vi löser ut $y$ från ekvation (1)
-och får
+**3. Vi löser ekvationssystemet** med substitutionsmetoden. Först löser vi ut
+$y$ genom att addera $x$ till båda led i ekvation (1), $y - x = 21$:
+
+$$
+y - x + x = 21 + x
+$$
 
 $$
 y = 21 + x \qquad (3)
 $$
 
-Vi använder substitutionsmetoden och sätter in $y = 21 + x$ i (2):
+Detta i ekvation (2), $x \cdot y = 1\,080$, ger
 
 $$
 x(21 + x) = 1\,080
 $$
 
-Vi utvecklar VL och löser sedan ekvationen med *pq*-formeln:
+Vi multiplicerar in $x$ i parentesen:
 
 $$
 21x + x^2 = 1\,080
+$$
+
+Vi subtraherar 1 080 från båda led, så att högerledet blir 0, och skriver
+termerna i ordning:
+
+$$
+21x + x^2 - 1\,080 = 1\,080 - 1\,080
 $$
 
 $$
 x^2 + 21x - 1\,080 = 0
 $$
 
+*pq*-formeln med $p = 21$ och $q = -1\,080$ ger
+
 $$
 x = -\frac{21}{2} \pm \sqrt{\left(\frac{21}{2}\right)^2 + 1\,080}
 $$
 
 $$
-x = -10{,}5 \pm \sqrt{1\,190{,}25} = -10{,}5 \pm 34{,}5
+x = -10{,}5 \pm \sqrt{110{,}25 + 1\,080}
+$$
+
+$$
+x = -10{,}5 \pm \sqrt{1\,190{,}25}
+$$
+
+$$
+x = -10{,}5 \pm 34{,}5
 $$
 
 $$
@@ -84,15 +108,16 @@ $$
 x_2 = -10{,}5 + 34{,}5 = 24
 $$
 
-**4. Vi tolkar svaret.** Eftersom $x$ skulle vara ett positivt tal kan
-lösningen $x_1 = -45$ bortses. Alltså gäller $x = 24$. Insättning av
-$x = 24$ i (3) ger
+**4. Vi tolkar lösningarna.** Talen är positiva enligt texten, så
+$x_1 = -45$ förkastas. Kvar är $x = 24$.
+
+Detta i ekvation (3), $y = 21 + x$, ger
 
 $$
 y = 21 + 24 = 45
 $$
 
-Kontroll: $45 - 24 = 21$ och $24 \cdot 45 = 1\,080$. Stämmer!
+Kontroll mot texten: $45 - 24 = 21$ och $24 \cdot 45 = 1\,080$. Det stämmer.
 
 **Svar:** Talen är 24 och 45.
 :::
@@ -101,48 +126,54 @@ Kontroll: $45 - 24 = 21$ och $24 \cdot 45 = 1\,080$. Stämmer!
 ::: exempel "Exempel 2 — Rektangelns omkrets (Mellan)"
 hjälpmedel: utan
 **En rektangel har arean $1\,215\ \mathrm{cm}^2$. Den ena sidan är 18 cm kortare
-än den andra. Vilken är rektangelns omkrets?**
+än den andra. Bestäm rektangelns omkrets.**
 
 ::: handskrift
 typ: rektangelomkrets
 :::
 
 ::: textlosning
-**1. Vi ritar figur och inför variabler.** Sidorna blir $x$ cm
-respektive $(x - 18)$ cm.
+**1. Vi ritar en figur och inför en variabel.** Den längre sidan är $x$ cm. Då är
+den kortare $(x - 18)$ cm.
 
 ::: figur
-<svg viewBox="24 6 268 158" width="364" height="214" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med basen x centimeter och höjden x minus 18 centimeter."><rect x="30" y="24" width="180" height="110" fill="none" stroke="#1f2530" stroke-width="1.8"/><text x="120" y="156" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="220" y="84" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">x</tspan> − 18</text><text x="290" y="18" font-size="12" text-anchor="end" fill="#1f2530">(cm)</text></svg>
+<svg viewBox="0 0 252 140" width="302" height="168" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med sidan x cm, den kortare sidan x minus 18 cm och arean 1 215 kvadratcentimeter."><rect x="4" y="6" width="170" height="102" fill="rgba(37,99,201,0.10)" stroke="#1f2530" stroke-width="2"/><text x="89" y="63" font-size="16" text-anchor="middle" fill="#1f2530">1 215 cm²</text><text x="89" y="131" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">x</tspan> cm</text><text x="181" y="55" font-size="16" fill="#2563c9">(<tspan font-style="italic">x</tspan> − 18)</text><text x="181" y="75" font-size="16" fill="#2563c9">cm</text></svg>
 :::
 
-**2. Omkretsen $O$ är då**
-
-$$
-O = x + x + (x - 18) + (x - 18)
-$$
-
-$$
-O = 4x - 36
-$$
-
-**3. Vi behöver hitta $x$. Vi utnyttjar arean!**
+**2. Vi ställer upp en ekvation.** Arean är basen gånger höjden:
 
 $$
 x(x - 18) = 1\,215
 $$
 
+**3. Vi löser ekvationen.** Först multiplicerar vi in $x$ i parentesen:
+
 $$
 x^2 - 18x = 1\,215
+$$
+
+Vi subtraherar 1 215 från båda led:
+
+$$
+x^2 - 18x - 1\,215 = 1\,215 - 1\,215
 $$
 
 $$
 x^2 - 18x - 1\,215 = 0
 $$
 
-*pq*-formeln ger
+*pq*-formeln med $p = -18$ och $q = -1\,215$ ger
 
 $$
-x = 9 \pm \sqrt{9^2 + 1\,215} = 9 \pm \sqrt{1\,296} = 9 \pm 36
+x = 9 \pm \sqrt{9^2 + 1\,215}
+$$
+
+$$
+x = 9 \pm \sqrt{1\,296}
+$$
+
+$$
+x = 9 \pm 36
 $$
 
 $$
@@ -153,46 +184,136 @@ $$
 x_2 = 9 + 36 = 45
 $$
 
-**4. Vi tolkar svaret.** En sträcka kan inte vara negativ så lösningen
-$x = -27$ kan bortses. Alltså gäller $x = 45$ cm.
-
-Insättning av $x = 45$ cm i formeln för omkretsen $O = 4x - 36$ ger
+**4. Vi tolkar lösningarna.** En sida kan inte ha negativ längd, så
+$x_1 = -27$ förkastas. Den längre sidan är 45 cm, och den kortare är
 
 $$
-O = 4 \cdot 45 - 36 = 180 - 36 = 144\ \mathrm{cm}
+45 - 18 = 27\ \mathrm{cm}
 $$
 
-**Svar:** 144 cm
+Kontroll mot texten: $45 \cdot 27 = 1\,215$. Det stämmer.
+
+Frågan gällde omkretsen $O$. Den är summan av alla fyra sidor:
+
+$$
+O = 2 \cdot 45 + 2 \cdot 27 = 90 + 54 = 144\ \mathrm{cm}
+$$
+
+**Svar:** Omkretsen är 144 cm.
 :::
 :::
+
+Ibland är båda lösningarna positiva. Då räcker det inte att titta på tecknet,
+utan varje lösning måste prövas mot situationen.
+
+::: exempel "Exempel 3 — Gångar genom en odling (Avancerad)"
+hjälpmedel: utan
+**En rektangulär odling är 20 m lång och 12 m bred. Två lika breda gångar
+läggs tvärs över den, som i figuren. Efteråt finns det
+$180\ \mathrm{m}^2$ kvar att odla på. Hur breda är gångarna?**
+
+::: figur
+<svg viewBox="0 0 276 186" width="328" height="221" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangulär odling, 20 m lång och 12 m bred. En lodrät och en vågrät gång, båda x m breda, korsar varandra och delar odlingen i fyra bitar."><rect x="46" y="28" width="200" height="120" fill="#e6d5b4"/><g fill="#b9d3a0" stroke="#5f7f45" stroke-width="1.2"><rect x="46" y="28" width="120" height="66"/><rect x="186" y="28" width="60" height="66"/><rect x="46" y="114" width="120" height="34"/><rect x="186" y="114" width="60" height="34"/></g><rect x="46" y="28" width="200" height="120" fill="none" stroke="#1f2530" stroke-width="1.8"/><text x="176" y="19" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">x</tspan> m</text><text x="251" y="109.5" font-size="16" fill="#2563c9"><tspan font-style="italic">x</tspan> m</text><text x="146" y="172" font-size="16" text-anchor="middle" fill="#1f2530">20 m</text><text x="41" y="93" font-size="16" text-anchor="end" fill="#1f2530">12 m</text></svg>
+:::
+
+::: handskrift
+typ: gangarodling
+:::
+
+::: textlosning
+**1. Vi inför en variabel.** Gångarna är $x$ m breda.
+
+**2. Vi ställer upp en ekvation.** Om vi skjuter ihop de fyra gröna bitarna
+bildar de en ny rektangel. Den är $(20 - x)$ m lång och $(12 - x)$ m bred,
+eftersom en gångbredd har försvunnit åt varje håll. Arean är
+$180\ \mathrm{m}^2$:
+
+$$
+(20 - x)(12 - x) = 180
+$$
+
+**3. Vi löser ekvationen.** Vi multiplicerar ihop parenteserna:
+
+$$
+240 - 20x - 12x + x^2 = 180
+$$
+
+$$
+x^2 - 32x + 240 = 180
+$$
+
+Vi subtraherar 180 från båda led:
+
+$$
+x^2 - 32x + 240 - 180 = 180 - 180
+$$
+
+$$
+x^2 - 32x + 60 = 0
+$$
+
+*pq*-formeln med $p = -32$ och $q = 60$ ger
+
+$$
+x = 16 \pm \sqrt{16^2 - 60}
+$$
+
+$$
+x = 16 \pm \sqrt{196}
+$$
+
+$$
+x = 16 \pm 14
+$$
+
+$$
+x_1 = 16 - 14 = 2
+$$
+
+$$
+x_2 = 16 + 14 = 30
+$$
+
+**4. Vi tolkar lösningarna.** Båda är positiva, men odlingen är bara 12 m
+bred. En gång kan alltså inte vara 30 m bred, så $x_2 = 30$ förkastas.
+
+Kontroll mot texten: med $x = 2$ blir arean
+$18 \cdot 10 = 180\ \mathrm{m}^2$. Det stämmer.
+
+**Svar:** Gångarna är 2 m breda.
+:::
+:::
+
+Det händer också att båda lösningarna är svar på frågan. En boll som kastas
+uppåt passerar till exempel samma höjd två gånger, först på vägen upp och
+sedan på vägen ned.
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Fyra steg"
-1. **Tolka problemet.** Definiera variablerna och rita figur vid behov.
-2. **Ställ upp** en eller flera ekvationer.
+1. **Tolka problemet:** inför variabler och rita figur.
+2. **Ställ upp** en ekvation eller ett ekvationssystem.
 3. **Lös** med lämplig metod.
-4. **Tolka svaret.** Vad stod variablerna för och är svaret rimligt?
+4. **Tolka lösningarna** och svara på frågan.
 :::
 
-::: sampunkt "Två okända kräver två ekvationer"
-- "Differensen 21" ger $y - x = 21$.
-- "Produkten 1 080" ger $x \cdot y = 1\,080$.
-- Substitutionsmetoden ger då en **andragradsekvation** att lösa.
+::: sampunkt "Från text till ekvation"
+- **Differensen** är 21: $y - x = 21$
+- **Produkten** är 1 080: $x \cdot y = 1\,080$
+- En sida är 18 cm kortare än den andra: $x$ och $x - 18$
+- **Rektangelns area:** $x(x - 18)$
 :::
 
-::: sampunkt "Det avgörande sista steget"
-- En andragradsekvation ger **två** rötter, men problemet har ofta bara
-  **en** rimlig lösning.
-- Negativa längder, negativa antal eller negativa tal när uppgiften sagt
-  positiva ska **förkastas**.
-- Skriv ut varför du förkastar den, det hör till lösningen.
+::: sampunkt "Pröva varje lösning"
+- En längd, en ålder eller ett antal kan inte vara negativ.
+- En **positiv** lösning kan också vara omöjlig: en gång genom en 12 m
+  bred odling kan inte vara 30 m bred.
+- Ibland är **båda** lösningarna svar på frågan.
 :::
 
-::: sampunkt "Vanliga uppställningar"
-- Rektangelns area: $\text{bas} \cdot \text{höjd}$, där den ena uttrycks
-  med hjälp av den andra.
-- Tal med känd summa eller differens och känd produkt.
-- Ritar du en figur blir sambanden nästan alltid tydligare.
+::: sampunkt "Innan du svarar"
+- Skriv varför en lösning **förkastas**.
+- Kontrollera mot **texten**, inte bara mot ekvationen.
+- Svara på **frågan**. Gäller den omkretsen räcker det inte med $x$.
 :::
 :::

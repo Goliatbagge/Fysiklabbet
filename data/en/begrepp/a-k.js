@@ -113,7 +113,7 @@ I18N.innehall('begrepp', {
   }
  },
  "aktinid": {
-  "kalla": "fbf040bd7a",
+  "kalla": "c7e6d312ed",
   "data": {
    "term": "Actinide",
    "former": [
@@ -2565,7 +2565,7 @@ I18N.innehall('begrepp', {
   }
  },
  "galaxhop": {
-  "kalla": "da97976335",
+  "kalla": "2da5a58583",
   "data": {
    "term": "Galaxy cluster",
    "former": [
@@ -4417,7 +4417,7 @@ I18N.innehall('begrepp', {
   }
  },
  "kosmisk-mikrovagsbakgrund": {
-  "kalla": "83f5ca8ca5",
+  "kalla": "a75d493958",
   "data": {
    "term": "Cosmic microwave background",
    "former": [

@@ -22,11 +22,11 @@ window.NP_PROV['ma3c-vt2022'] = {
         'Välj en uppgift, lös den själv, och klicka sedan fram lösningen ett steg i taget. ' +
         'Varje steg förklarar både vad som görs och varför, och figurerna byggs upp i takt ' +
         'med lösningen.',
-    kravgranser: 'Provet (delprov B–D) ger totalt 58 poäng varav 21 E-, 21 C- och 16 A-poäng. ' +
+    kravgranser: 'Provet (delprov B–D) ger totalt 58 poäng varav 21 E-, 21 C- och 16 A-poäng. ' +
         'Poängen skrivs (E/C/A) — till exempel betyder (3/2/1) att uppgiften kan ge 3 E-, 2 C- och ' +
-        '1 A-poäng. Gräns för provbetyget: E minst 15 poäng · D minst 24 poäng varav 7 på ' +
-        'minst C-nivå · C minst 31 poäng varav 13 på minst C-nivå · B minst 39 poäng varav ' +
-        '5 på A-nivå · A minst 45 poäng varav 8 på A-nivå.',
+        '1 A-poäng. Gräns för provbetyget: E minst 15 poäng · D minst 24 poäng varav 7 på ' +
+        'minst C-nivå · C minst 31 poäng varav 13 på minst C-nivå · B minst 39 poäng varav ' +
+        '5 på A-nivå · A minst 45 poäng varav 8 på A-nivå.',
     delprov: {
         B: {
             tid: '120 minuter för delprov B och C tillsammans',
@@ -591,7 +591,7 @@ window.NP_PROV['ma3c-vt2022'] = {
             fraga: 'Figuren visar ett gråmarkerat område som begränsas av grafen till funktionen ' +
                 '$g$, den räta linjen $x = 3$ samt de positiva koordinataxlarna.\n\n' +
                 'Funktionen $g$ ges av $g(x) = 5 + px - x^2$ där $p$ är en konstant.\n\n' +
-                'Bestäm $p$ så att det gråmarkerade områdets area blir 24 areaenheter.',
+                'Bestäm $p$ så att det gråmarkerade områdets area blir 24 areaenheter.',
             figur: 'u15',
             steg: [
                 {
@@ -707,7 +707,7 @@ window.NP_PROV['ma3c-vt2022'] = {
             fraga: 'Figuren visar grafen till tredjegradsfunktionen $f$ som ges av $f(x) = x^3$ och ' +
                 'en tangent till grafen i den punkt där $x = a$. Tangenten, den positiva $x$-axeln ' +
                 'och linjen $x = a$ begränsar ett område som har formen av en triangel.\n\n' +
-                'Bestäm $a$ så att triangeln får arean 1,5 areaenheter.',
+                'Bestäm $a$ så att triangeln får arean 1,5 areaenheter.',
             figur: 'u18',
             steg: [
                 {
@@ -815,7 +815,7 @@ window.NP_PROV['ma3c-vt2022'] = {
                 '$f(x) = 78 \\cdot \\mathrm{e}^{0{,}07x}$ där $f(x)$ är längden i centimeter och ' +
                 '$x$ är pojkars ålder i år.<br>' +
                 '**a)** Bestäm vid vilken ålder som pojkar är 125 cm långa enligt modellen.<br>' +
-                '**b)** Använd modellen och bestäm hur snabbt pojkar växer då de är exakt 6 år.<br>' +
+                '**b)** Använd modellen och bestäm hur snabbt pojkar växer då de är exakt 6 år.<br>' +
                 '**c)** Undersök om modellen även är giltig för pojkar som går på gymnasiet.',
             figur: null,
             steg: [
@@ -851,13 +851,13 @@ window.NP_PROV['ma3c-vt2022'] = {
                     varfor: 'Sätt in $x = 6$ — svaret får enheten cm per år, eftersom det är en ' +
                         'hastighet.',
                     text: '$$f\'(6) = 5{,}46 \\cdot \\mathrm{e}^{0{,}07 \\cdot 6} \\approx 8{,}3\\ \\text{cm/år}$$',
-                    delsvar: { del: 'b', text: 'Vid 6 års ålder växer pojkar cirka $8{,}3$ cm/år enligt modellen.' },
+                    delsvar: { del: 'b', text: 'Vid 6 års ålder växer pojkar cirka $8{,}3$ cm/år enligt modellen.' },
                 },
                 {
                     del: 'c',
                     rubrik: 'Testa modellen för en gymnasieålder',
                     varfor: 'En modell prövas genom att sätta in ett relevant värde och bedöma ' +
-                        'rimligheten. Gymnasiepojkar är cirka 16–19 år — testa till exempel $x = 16$.',
+                        'rimligheten. Gymnasiepojkar är cirka 16–19 år — testa till exempel $x = 16$.',
                     text: '$$f(16) = 78 \\cdot \\mathrm{e}^{0{,}07 \\cdot 16} \\approx 240\\ \\text{cm}$$\n\n' +
                         'En medellängd på $2{,}4$ meter för 16-åringar är orimlig (och för 19-åringar ' +
                         'ger modellen nästan $2{,}9$ meter) — **modellen är inte giltig för pojkar på ' +

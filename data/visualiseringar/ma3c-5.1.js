@@ -1,15 +1,14 @@
-/* ma3c-5.1.js — visualisering: "Primitivornas parallellskara". Hör till
+/* ma3c-5.1.js — visualisering: "Samtliga primitiva funktioner". Hör till
  * ma3c-5.1 (primitiva funktioner) och ma3c-5.2 (primitiva funktioner med
  * villkor).
  *
- * Funktionen är f(x) = 2x med F(x) = x² + C — det allra första exemplet i
- * genomgången ("En primitiv funktion till f(x) = 2x är alltså F(x) = x² ...
- * Men även F(x) = x² + 7 eller F(x) = x² − 12 har derivatan F'(x) = 2x.").
+ * Funktionen är f(x) = 2x med F(x) = x² + C, som i
+ * genomgången av ma3c-5.1 och ma3c-5.2.
  * Villkoret i steg 3 (F(2) = 7 ⟹ C = 3) ligger inom C-glidarens intervall
  * (−4…4), i samma anda som genomgångens exempel på skiftade konstanter.
  *
  * Tre steg (lager):
- *   1. Skaran            — C-glidare/dragbar punkt på y-axeln: EN kurva
+ *   1. Ändra C           — C-glidare/dragbar punkt på y-axeln: EN kurva
  *                          glider upp/ner, ett spöke-spår av tidigare
  *                          C-lägen ackumuleras. F(x) = x² + C, och
  *                          F'(x) = 2x = f(x) — oberoende av C.
@@ -17,7 +16,7 @@
  *                          tangenter på tre av skarans kurvor (C = −2,0,2)
  *                          — alla exakt parallella. Gissa-först-fråga med
  *                          avslöj-kryssruta.
- *   3. Villkoret väljer  — en fast punkt (villkor) ritas i undre panelen;
+ *   3. Ett villkor       — en fast punkt (villkor) ritas i undre panelen;
  *                          dra C tills kurvan träffar den. KaTeX-lösningen
  *                          som i genomgången (sätt in villkoret, lös ut C).
  *
@@ -133,11 +132,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Primitivornas parallellskara';
+        title.textContent = 'Samtliga primitiva funktioner';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -196,7 +195,7 @@
             width: W, height: H2,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Koordinatsystem med skaran av primitiva funktioner ' +
+            'aria-label': 'Koordinatsystem med samtliga primitiva funktioner ' +
                 'F(x) = x-kvadrat + C. Dra i punkten på y-axeln eller C-glidaren ' +
                 'för att ändra C.'
         });
@@ -217,9 +216,9 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Skaran' },
+            { n: 1, label: '1 · Ändra C' },
             { n: 2, label: '2 · Parallella tangenter' },
-            { n: 3, label: '3 · Villkoret väljer' }
+            { n: 3, label: '3 · Ett villkor' }
         ];
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -242,22 +241,21 @@
 
         function instrText() {
             if (state.step === 1) {
-                return 'Varje val av <em>C</em> ger en ny primitiv funktion till ' +
+                return 'Varje värde på <em>C</em> ger en ny primitiv funktion till ' +
                     '<em>f</em>(<em>x</em>) = 2<em>x</em>. Dra i punkten på ' +
-                    'y-axeln (eller <em>C</em>-glidaren) — bakom kurvan syns var ' +
-                    'den legat innan, och en hel parallellskara växer fram.';
+                    '<em>y</em>-axeln eller i glidaren för <em>C</em>. Grafen flyttas uppåt ' +
+                    'eller nedåt, och de tidigare lägena syns kvar.';
             }
             if (state.step === 2) {
                 return state.showTangents
-                    ? 'Tangenterna är exakt parallella i varje <em>x</em> — ' +
-                      'lutningen beror bara på <em>x</em>, inte på <em>C</em>.'
-                    : 'Gissa först: kan två olika kurvor ur skaran ha olika ' +
-                      'lutning i samma <em>x</em>? Dra <em>x</em>-markören, bocka ' +
-                      'sedan i rutan för att se svaret.';
+                    ? 'De tre tangenterna är parallella. Dra i <em>x</em>: de har samma lutning ' +
+                      'överallt. Lutningen beror alltså på <em>x</em> men inte på <em>C</em>.'
+                    : 'Gissa först: kan två av graferna ha olika lutning för samma ' +
+                      '<em>x</em>? Dra i glidaren för <em>x</em>, och bocka sedan i ' +
+                      'rutan för att se svaret.';
             }
-            return 'En primitiv funktion ska gå genom den markerade punkten — ' +
-                'det kallas ett <em>villkor</em>. Dra <em>C</em> tills kurvan ' +
-                'träffar ringen.';
+            return 'Grafen ska gå genom den markerade punkten. Det är ett ' +
+                '<strong>villkor</strong>. Dra i <em>C</em> tills grafen går genom ringen.';
         }
 
         // ── Legend ────────────────────────────────────────────────────────
@@ -274,7 +272,7 @@
         }
         var legF = legendItem(COL.f, '<em>f</em>(<em>x</em>) = 2<em>x</em>');
         var legFam = legendItem(COL.F, '<em>F</em>(<em>x</em>) = <em>x</em>² + <em>C</em>');
-        var legPreset = legendItem(COL.preset, 'tre kurvor: <em>C</em> = −2, 0, 2');
+        var legPreset = legendItem(COL.preset, '<em>F</em>(<em>x</em>) med <em>C</em> = −2, 0 och 2');
         var legTan = legendItem(COL.tangent, 'tangent');
         legend.appendChild(legF.el);
         legend.appendChild(legFam.el);
@@ -456,8 +454,8 @@
                 if (v === 0) return;
                 if (xSkip != null && Math.abs(v - xSkip) < 0.6) return;
                 svgNode.appendChild(svgVarText(
-                    { x: X(v), y: axisYpx + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(v)]));
+                    { x: X(v), y: axisYpx + (svgNode === svg && v < 0 ? -7 : 16), 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x' },
+                    [String(v).replace('-', '−')]));
             });
         }
 
@@ -472,10 +470,10 @@
             YGRID_F.forEach(function (v) {
                 if (v === 0) return;
                 svg.appendChild(svgVarText(
-                    { x: axisXpx - 6, y: Y(v) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(v)]));
+                    { x: axisXpx - 6, y: Y(v) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'y' },
+                    [String(v).replace('-', '−')]));
             });
-            svg.appendChild(svgVarText({ x: W - 4, y: axisYpx + 17, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisYpx - 9, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: axisXpx + 9, y: T + 4, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis }, ['*f']));
 
             var defs = svgEl('defs');
@@ -504,13 +502,13 @@
                 }));
                 var dotCol = state.showTangents ? COL.tangent : COL.dash;
                 g.appendChild(svgEl('circle', { cx: X(mx), cy: Y(fy), r: 4.5, fill: dotCol }));
-                var labelRight = mx <= 2.6;
+                var labelRight = mx <= 2.2;   // i ytan under linjen, till höger om y-axeln
                 svg.appendChild(svgVarText(
                     {
-                        x: labelRight ? X(mx) + 8 : X(mx) - 8, y: Y(fy) - 7,
+                        x: labelRight ? X(2.3) : X(mx) - 8, y: Y(-6.4),
                         'font-size': 12, 'text-anchor': labelRight ? 'start' : 'end', fill: COL.axis
                     },
-                    ['*f', '(', '*x', ') = ', fmtDisp(fy, 1)]));
+                    ['*f', '(' + fmtDisp(mx, 1) + ') = ' + fmtDisp(fy, 1)]));
             }
 
             var hit = svgEl('circle', { cx: X(0), cy: Y(0), r: 1, fill: 'rgba(0,0,0,0)' });
@@ -537,10 +535,10 @@
             YGRID_FAM.forEach(function (v) {
                 if (v === 0) return;
                 svg2.appendChild(svgVarText(
-                    { x: axisXpx - 6, y: Y2(v) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(v)]));
+                    { x: axisXpx - 6, y: Y2(v) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'y' },
+                    [String(v).replace('-', '−')]));
             });
-            svg2.appendChild(svgVarText({ x: W - 4, y: axisYpx + 17, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg2.appendChild(svgVarText({ x: W - 4, y: axisYpx - 9, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg2.appendChild(svgVarText({ x: axisXpx + 9, y: T2 + 4, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis }, ['*F']));
 
             var defs = svgEl('defs');
@@ -565,7 +563,7 @@
                 hit.addEventListener('pointerdown', function (e) { startDrag(svg2, e, 'C'); });
                 svg2.appendChild(hit);
 
-                var right = X(4.15);
+                var right = X(3.8);
                 svg2.appendChild(svgVarText(
                     { x: right, y: Y2(Fval(4.15, state.C)) - 7, 'font-size': 12.5, 'text-anchor': 'end', fill: COL.F },
                     ['*C', ' = ', fmtDisp(state.C, 1)]));
@@ -620,7 +618,7 @@
                     },
                     ['*F', '(', fmtDisp(state.villkor.x0, 0), ') = ', fmtDisp(state.villkor.y0, 0)]));
 
-                var right3 = X(4.15);
+                var right3 = X(3.8);
                 svg2.appendChild(svgVarText(
                     { x: right3, y: Y2(Fval(4.15, state.C)) - 7, 'font-size': 12.5, 'text-anchor': 'end', fill: COL.F },
                     ['*C', ' = ', fmtDisp(state.C, 1)]));
@@ -636,9 +634,9 @@
             } else if (state.step === 2) {
                 if (state.showTangents) {
                     var mx = state.markerX, k = 2 * mx;
-                    katexInto(formelA, "k = F'(x) = 2x = 2 \\cdot " + fmtTex(mx, 1) + ' = ' + fmtTex(k, 1));
-                    note.innerHTML = 'Överst: <span style="white-space:nowrap"><em>f</em>(' + fmt(mx, 1) + ') = ' +
-                        fmt(f(mx), 1) + '</span> — exakt samma tal som lutningen på alla tre kurvorna.';
+                    katexInto(formelA, "k = F'(x) = 2x = 2 \\cdot " + (mx < 0 ? '(' + fmtTex(mx, 1) + ')' : fmtTex(mx, 1)) + ' = ' + fmtTex(k, 1));
+                    note.innerHTML = 'I det övre diagrammet är <span style="white-space:nowrap"><em>f</em>(' + fmtDisp(mx, 1) + ') = ' +
+                        fmtDisp(f(mx), 1) + '</span>. Det är samma tal som lutningen på alla tre graferna.';
                 } else {
                     formelA.textContent = '';
                     note.textContent = '';
@@ -652,10 +650,10 @@
                 katexInto(formelB, 'C = ' + String(y0) + ' - ' + x0Sq + ' = ' + String(Ct));
                 var matched = Math.abs(state.C - Ct) < 0.01;
                 note.innerHTML = matched
-                    ? 'Rätt! <span style="white-space:nowrap"><em>C</em> = ' + fmt(Ct, 1) +
-                      '</span> uppfyller villkoret — kurvan går genom punkten.'
-                    : 'Din kurva har just nu <span style="white-space:nowrap"><em>C</em> = ' +
-                      fmt(state.C, 1) + '</span>. Dra tills den går genom ringen.';
+                    ? 'Rätt! Med <span style="white-space:nowrap"><em>C</em> = ' + fmtDisp(Ct, 1) +
+                      '</span> går grafen genom punkten.'
+                    : 'Just nu är <span style="white-space:nowrap"><em>C</em> = ' +
+                      fmtDisp(state.C, 1) + '</span>. Dra tills grafen går genom ringen.';
             }
         }
 

@@ -87,16 +87,16 @@
         function bMaxDyn(a) { return clampNum(a - 0.5, B_MIN, B_MAX); }
 
         // ── Geometri (pixel-rum) ───────────────────────────────────────
-        var W = 560, H = 420, DRAWW = 290;
-        var originX = (W - DRAWW) / 2, originY = 80;
+        var W = 440, H = 392, DRAWW = 290;
+        var originX = (W - DRAWW) / 2, originY = 52;
 
         // ── DOM-skelett ─────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Kvadrerings- och konjugatregeln som areor';
+        title.textContent = 'Reglerna som areor';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -157,32 +157,33 @@
 
         // ── Steg-knappar ────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Kvadraten (a+b)²' },
+            { n: 1, label: '1 · Kvadraten (<em>a</em> + <em>b</em>)²' },
             { n: 2, label: '2 · Formeln term för term' },
             { n: 3, label: '3 · Andra kvadreringsregeln' },
             { n: 4, label: '4 · Konjugatregeln' }
         ];
         var INSTR = {
             1: 'En kvadrat med sidan <em>a</em> + <em>b</em> delas upp i fyra fält. ' +
-               'Dra i glidarna — eller i den svarta punkten mitt i kvadraten — och ' +
+               'Dra i glidarna, eller i den svarta punkten i figuren, och ' +
                'se hur fälten ändras.',
             2: 'Varje fält är en term i formeln. Lägg ihop dem: <em>a</em>² + <em>ab</em> ' +
                '+ <em>ab</em> + <em>b</em>² = <em>a</em>² + 2<em>ab</em> + <em>b</em>². ' +
-               'Observera att <em>a</em>² + <em>b</em>² ensamt inte räcker.',
-            3: 'Samma idé baklänges: i en kvadrat med sidan <em>a</em> skuggas en ' +
-               'remsa med bredden <em>b</em> bort längs två kanter. Hörnet skuggas ' +
-               'då bort två gånger — därför läggs <em>b</em>² tillbaka.',
-            4: 'Klipp bort ett <em>b</em>×<em>b</em>-hörn ur kvadraten <em>a</em>². ' +
-               'Tryck på "Flytta biten" för att pussla ihop resten till en rektangel ' +
-               'med sidorna (<em>a</em>+<em>b</em>) och (<em>a</em>−<em>b</em>) — ' +
-               'samma area som innan!'
+               'Det räcker alltså inte med <em>a</em>² + <em>b</em>².',
+            3: 'Börja med en kvadrat med sidan <em>a</em> och ta bort en remsa med ' +
+               'bredden <em>b</em> längs två av kanterna. Varje remsa har arean ' +
+               '<em>ab</em>. Hörnet dras då bort två gånger, så <em>b</em>² läggs ' +
+               'tillbaka en gång.',
+            4: 'Klipp bort en kvadrat med sidan <em>b</em> ur en kvadrat med sidan <em>a</em>. ' +
+               'Det som blir kvar har arean <em>a</em>² − <em>b</em>² och kan ' +
+               'pusslas ihop till en rektangel med sidorna <em>a</em> + <em>b</em> ' +
+               'och <em>a</em> − <em>b</em>.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'lab-vis-step';
-            b.textContent = s.label;
+            b.innerHTML = s.label;
             b.addEventListener('click', function () { state.step = s.n; update(); });
             stepsRow.appendChild(b);
             stepBtns.push(b);
@@ -208,13 +209,13 @@
                 legend.appendChild(legendItem(COL.ab, '<em>ab</em> (två fält)'));
                 legend.appendChild(legendItem(COL.bSq, '<em>b</em>²'));
             } else if (state.step === 3) {
-                legend.appendChild(legendItem(COL.aSq, '(<em>a</em>−<em>b</em>)² — resultatet'));
-                legend.appendChild(legendItem(COL.ab, '<em>ab</em> — skuggade remsor'));
-                legend.appendChild(legendItem(COL.bSq, '<em>b</em>² — hörnet läggs tillbaka', true));
+                legend.appendChild(legendItem(COL.aSq, '(<em>a</em>−<em>b</em>)², det som blir kvar'));
+                legend.appendChild(legendItem(COL.ab, '<em>ab</em>, remsorna som tas bort'));
+                legend.appendChild(legendItem(COL.bSq, '<em>b</em>², läggs tillbaka', true));
             } else if (state.step === 4) {
-                legend.appendChild(legendItem(COL.aSq, '<em>a</em>(<em>a</em>−<em>b</em>) — flyttas inte'));
-                legend.appendChild(legendItem(COL.ab, '<em>b</em>(<em>a</em>−<em>b</em>) — flyttas'));
-                legend.appendChild(legendItem(COL.ink, '<em>b</em>² — klipps bort', true));
+                legend.appendChild(legendItem(COL.aSq, '<em>a</em>(<em>a</em>−<em>b</em>), ligger kvar'));
+                legend.appendChild(legendItem(COL.ab, '<em>b</em>(<em>a</em>−<em>b</em>), flyttas'));
+                legend.appendChild(legendItem(COL.ink, '<em>b</em>², klipps bort', true));
             }
         }
 
@@ -390,7 +391,10 @@
             }));
         }
         function fieldLabel(g, cx, cy, wpx, hpx, parts, color, fontSize) {
-            if (wpx < 24 || hpx < 24) return;
+            // Etiketten ritas bara när den ryms i fältet (texten är större på mobil)
+            var fs = fontSize || 15, k = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1;
+            var tecken = parts.join('').replace(/\*/g, '').length;
+            if (wpx < tecken * 0.58 * fs * k + 4 || hpx < 1.2 * fs * k) return;
             g.appendChild(svgVarText(
                 { x: cx, y: cy + 5, 'font-size': fontSize || 15, 'text-anchor': 'middle', fill: color || COL.ink },
                 parts));
@@ -422,6 +426,13 @@
             }));
             parent.appendChild(svgVarText(
                 { x: x - 9, y: (y1 + y2) / 2 + 4, 'font-size': 14, 'text-anchor': 'end', fill: COL.ink }, parts));
+        }
+
+        // Måtten a − b och b längs underkanten (steg 3 och 4)
+        function dimDelar(x0, x1, x2, y) {
+            var k = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 14) : 1;
+            dimSegH(svg, x0, x1, y, x1 - x0 > 32 * k ? ['*a', '−', '*b'] : []);
+            dimSegH(svg, x1, x2, y, ['*b']);
         }
 
         // ── Steg 1/2: kvadraten (a+b)² ──────────────────────────────────
@@ -493,6 +504,7 @@
 
             dimSegH(svg, X(0), X(a), Y(0) - 22, ['*a']);
             dimSegV(svg, Y(0), Y(a), X(0) - 22, ['*a']);
+            dimDelar(X(0), X(ab), X(a), Y(a) + 34);
 
             makeDragHandle(X(ab), Y(ab), scale, 'b');
         }
@@ -562,9 +574,10 @@
             if (t < 0.5) {
                 dimSegH(svg, X(0), X(a), Y(0) - 22, ['*a']);
                 dimSegV(svg, Y(0), Y(a), X(0) - 22, ['*a']);
+                dimDelar(X(0), X(ab), X(a), Y(a) + 34);
             } else {
-                dimSegH(svg, X(0), X(a + b), Y(0) - 22, ['(', '*a', '+', '*b', ')']);
-                dimSegV(svg, Y(0), Y(ab), X(0) - 22, ['(', '*a', '−', '*b', ')']);
+                dimSegH(svg, X(0), X(a + b), Y(0) - 22, ['*a', '+', '*b']);
+                dimSegV(svg, Y(0), Y(ab), X(0) - 22, ['*a', '−', '*b']);
             }
         }
 
@@ -591,8 +604,8 @@
                 note.innerHTML = 'Vanligt fel: <span style="white-space:nowrap">(<em>a</em>+<em>b</em>)² ≠ ' +
                     '<em>a</em>²+<em>b</em>²</span>. Med dessa tal: <span style="white-space:nowrap">(' +
                     fmt(a, 0) + '+' + fmt(b, 1) + ')² = ' + fmt(sum) + '</span> men <span style="white-space:nowrap">' +
-                    '<em>a</em>²+<em>b</em>² = ' + fmt(a2plusb2) + '</span> — mellanskillnaden <span style="white-space:nowrap">' +
-                    '2<em>ab</em> = ' + fmt(twoab) + '</span> glöms ofta bort.';
+                    '<em>a</em>²+<em>b</em>² = ' + fmt(a2plusb2) + '</span>. Det som saknas är <span style="white-space:nowrap">' +
+                    '2<em>ab</em> = ' + fmt(twoab) + '</span>.';
             } else if (state.step === 3) {
                 formelA.style.display = '';
                 formelB.style.display = '';
@@ -605,9 +618,9 @@
                 katexInto(formelB,
                     '(' + aT + '-' + bT2 + ')^2 = ' + fmtTex(a2_) + ' - 2\\cdot ' + fmtTex(a * bEff) + ' + ' +
                     fmtTex(b2_) + ' = ' + fmtTex(ab2));
-                note.innerHTML = 'Hörnet <span style="white-space:nowrap"><em>b</em>² = ' + fmt(b2_) +
-                    '</span> skuggas två gånger när de två <span style="white-space:nowrap">2<em>ab</em> = ' +
-                    fmt(twoab_) + '</span>-remsorna tas bort — därför läggs det tillbaka en gång.';
+                note.innerHTML = 'De två remsorna har tillsammans arean <span style="white-space:nowrap">2<em>ab</em> = ' +
+                    fmt(twoab_) + '</span>. Hörnet <span style="white-space:nowrap"><em>b</em>² = ' + fmt(b2_) +
+                    '</span> ingår i båda och läggs därför tillbaka en gång.';
             } else if (state.step === 4) {
                 formelA.style.display = '';
                 formelB.style.display = '';
@@ -617,9 +630,9 @@
                 katexInto(formelA, 'a^2 - b^2 = (a+b)(a-b)');
                 var lhs = a * a - bEff4 * bEff4, rhs = (a + bEff4) * (a - bEff4);
                 katexInto(formelB,
-                    aT + '^2 - ' + bT4 + '^2 = (' + fmtTex(a + bEff4) + ')(' + fmtTex(a - bEff4) + ') = ' + fmtTex(rhs));
+                    aT + '^2 - ' + bT4 + '^2 = ' + fmtTex(a + bEff4) + ' \\cdot ' + fmtTex(a - bEff4) + ' = ' + fmtTex(rhs));
                 if (state.example) {
-                    note.innerHTML = 'Räkneknep: <span style="white-space:nowrap">19 · 21 = (20−1)(20+1)</span> = ' +
+                    note.innerHTML = 'Huvudräkning: <span style="white-space:nowrap">19 · 21 = (20−1)(20+1)</span> = ' +
                         '<span style="white-space:nowrap">20<sup>2</sup> − 1<sup>2</sup> = 400 − 1 = 399</span>.';
                 } else if (state.moveT >= 0.999) {
                     note.innerHTML = 'Arean är oförändrad efter flytten: <span style="white-space:nowrap">' +

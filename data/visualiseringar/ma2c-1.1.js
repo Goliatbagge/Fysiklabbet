@@ -1,4 +1,4 @@
-/* ma2c-1.1.js — visualisering: "Ekvationssystemets tre öden".
+/* ma2c-1.1.js — visualisering: "Hur många lösningar har systemet?".
  * Hör till ma2c-1.1 (grafisk lösning), ma2c-1.2 (substitutionsmetoden),
  * ma2c-1.3 (additionsmetoden) och ma2c-1.4 (problemlösning).
  *
@@ -15,8 +15,8 @@
  *   2. Algebran följer med — substitutionsstegen med aktuella tal, live,
  *      färgkodade (vänsterled blått, högerled grönt). Kollapsar automatiskt
  *      till "0 = …" när linjerna blir parallella/sammanfallande.
- *   3. De tre ödena — uppdragsknappar styr eleven mot "olösligt" eller
- *      "oändligt många lösningar"; en "Visa facit"-knapp hjälper om man
+ *   3. Antalet lösningar — uppdragsknappar styr eleven mot "inga lösningar"
+ *      eller "oändligt många lösningar"; en "Visa facit"-knapp hjälper om man
  *      kör fast.
  *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som graf.js
@@ -28,7 +28,7 @@
 
     // ── Sifferformatering (svensk: komma, exakt/avrundat noll → "0") ──────
     function fmt(v, decimals) {
-        if (!isFinite(v)) return '–';
+        if (!isFinite(v)) return '';
         var d = decimals == null ? 2 : decimals;
         var s = v.toFixed(d);
         if (parseFloat(s) === 0) return '0';
@@ -37,6 +37,13 @@
     }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
     function fmtDisp(v, decimals) { return fmt(v, decimals).replace('-', '−'); }
+    // Likhetstecken när det visade värdet är exakt, annars ungefär lika med
+    function lika(v) { return Math.abs(v - parseFloat(v.toFixed(2))) < 1e-9 ? ' = ' : ' \\approx '; }
+    // Punktens koordinater: semikolon när någon av dem har decimalkomma
+    function punktText(p) {
+        var a = fmtDisp(p.x, 2), b = fmtDisp(p.y, 2);
+        return '(' + a + ((a + b).indexOf(',') >= 0 ? '; ' : ', ') + b + ')';
+    }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -90,7 +97,7 @@
         if (!kZero) {
             if (Math.abs(k - 1) < 1e-9) { parts.push('*x'); }
             else if (Math.abs(k + 1) < 1e-9) { parts.push('−'); parts.push('*x'); }
-            else { parts.push(fmtDisp(Math.abs(k), 2)); parts.push('*x'); }
+            else { parts.push((k < 0 ? '−' : '') + fmtDisp(Math.abs(k), 2)); parts.push('*x'); }
             any = true;
         }
         if (!mZero) {
@@ -104,11 +111,13 @@
     }
     // Insättning av x0 i "y = kx + m" som KaTeX, med resultatet y0 utskrivet
     function insertTex(k, m, x0, y0) {
-        var kT = fmtTex(k, 2), x0T = fmtTex(x0, 2), y0T = fmtTex(y0, 2);
-        var sign = m < 0 ? ' - ' : ' + ';
-        var mAbsT = fmtTex(Math.abs(m), 2);
-        if (Math.abs(m) < 1e-9) { sign = ''; mAbsT = ''; }
-        return 'y = ' + kT + ' \\cdot ' + x0T + sign + mAbsT + ' = ' + y0T;
+        // negativa värden sätts in med parentes; en term som är 0 skrivs inte
+        var ut = Math.abs(k) < 1e-9 ? '' : fmtTex(k, 2) + ' \\cdot ' + (x0 < 0 ? '(' + fmtTex(x0, 2) + ')' : fmtTex(x0, 2));
+        if (ut === '') ut = fmtTex(m, 2);
+        else if (Math.abs(m) > 1e-9) ut += (m < 0 ? ' - ' : ' + ') + fmtTex(Math.abs(m), 2);
+        else if (Math.abs(k - 1) < 1e-9) return 'y = x' + lika(x0) + fmtTex(y0, 2);
+        if (Math.abs(k) < 1e-9) return 'y = ' + ut;
+        return 'y = ' + ut + (Math.abs(x0 - parseFloat(x0.toFixed(2))) < 1e-9 ? lika(y0) : ' \\approx ') + fmtTex(y0, 2);
     }
     function normalize(v) {
         var l = Math.sqrt(v.x * v.x + v.y * v.y) || 1;
@@ -194,11 +203,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Ekvationssystemets tre öden';
+        title.textContent = 'Hur många lösningar har systemet?';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -290,18 +299,18 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Skärningspunkten' },
-            { n: 2, label: '2 · Algebran följer med' },
-            { n: 3, label: '3 · De tre ödena' }
+            { n: 2, label: '2 · Samma sak med algebra' },
+            { n: 3, label: '3 · Antalet lösningar' }
         ];
         var INSTR = {
-            1: 'Dra i linjernas handtag (eller <em>k</em>- och <em>m</em>-glidarna) och se ' +
-               'hur skärningspunkten flyttar sig. Skärningspunkten ÄR ekvationssystemets ' +
-               'lösning — dess koordinater löser båda ekvationerna samtidigt.',
-            2: 'Samma lösning går att räkna fram algebraiskt. Sätt de två högerleden lika ' +
-               '(substitutionsmetoden) och lös ut <em>x</em>, precis som i genomgången — ' +
-               'talen uppdateras live när du drar i linjerna.',
-            3: 'Ett linjärt ekvationssystem kan ha tre olika öden. Välj ett uppdrag nedan ' +
-               'och dra linjerna dit — knappen "Visa facit" hjälper dig om du kör fast.'
+            1: 'Dra i prickarna på linjerna (eller i <em>k</em>- och <em>m</em>-glidarna) och se ' +
+               'hur skärningspunkten flyttar sig. Skärningspunkten är ekvationssystemets lösning: ' +
+               'dess koordinater passar i båda ekvationerna samtidigt.',
+            2: 'Samma lösning går att räkna fram. Sätt de två högerleden lika och lös ut ' +
+               '<em>x</em>. Talen ändras när du drar i linjerna.',
+            3: 'Ett linjärt ekvationssystem har en lösning, ingen lösning eller oändligt många. ' +
+               'Välj ett uppdrag nedan och flytta linjerna dit. Knappen Visa facit hjälper ' +
+               'dig om du kör fast.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -340,7 +349,7 @@
         var missionNone = document.createElement('button');
         missionNone.type = 'button';
         missionNone.className = 'lab-btn';
-        missionNone.textContent = 'Gör systemet olösligt';
+        missionNone.textContent = 'Ingen lösning';
         missionNone.addEventListener('click', function () {
             state.mission = state.mission === 'olosligt' ? null : 'olosligt';
             update();
@@ -350,7 +359,7 @@
         var missionInf = document.createElement('button');
         missionInf.type = 'button';
         missionInf.className = 'lab-btn';
-        missionInf.textContent = 'Gör det till oändligt många lösningar';
+        missionInf.textContent = 'Oändligt många lösningar';
         missionInf.addEventListener('click', function () {
             state.mission = state.mission === 'oandligt' ? null : 'oandligt';
             update();
@@ -482,59 +491,80 @@
             return hc;
         }
 
-        // ── Rita linje-etikett i fri yta, offsetad vinkelrätt från linjen ──
-        // Väljer bland fyra kandidatpunkter (nära vardera segmentände, på
-        // ömse sidor av linjen) den som ligger längst bort från både
-        // koordinataxlarna OCH övriga upptagna punkter (skärningspunkt,
-        // redan placerade etiketter) — så etiketten aldrig hamnar på en
-        // linje, en axel eller ovanpå en annan etikett.
-        function labelCandidate(k, m, t, offPx) {
-            var len = Math.sqrt(1 + k * k);
-            var offWorld = offPx / SCALE;
-            return { x: t - k / len * offWorld, y: (k * t + m) + 1 / len * offWorld };
+        // ── Etiketter i fri yta ───────────────────────────────────────────
+        // Varje etikett prövas på många platser och får den som krockar minst
+        // med linjer, axlar, handtag, skalans tal och redan satta etiketter.
+        // Måtten räknas i den storlek texten verkligen får: på en telefon
+        // förstorar vis-smal.js texten (FYSIKVISSMAL.faktor).
+        var hinder = { linjer: [], rutor: [] };
+        function textMatt(txt, fs) {
+            var f = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1;
+            return { w: txt.length * fs * f * 0.53 + 4, h: fs * f * 1.05 };
         }
-        function ptDist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
-        function candScore(pt, avoid) {
-            var s = Math.min(Math.abs(pt.x), Math.abs(pt.y));
-            for (var i = 0; i < avoid.length; i++) {
-                if (!avoid[i]) continue;
-                var d = ptDist(pt, avoid[i]);
-                if (d < s) s = d;
+        function skar(l, r) {   // korsar sträckan l rutan r (med lite luft)?
+            var t0 = 0, t1 = 1, dx = l.x1 - l.x0, dy = l.y1 - l.y0;
+            var p = [-dx, dx, -dy, dy];
+            var q = [l.x0 - (r.x0 - 3), (r.x1 + 3) - l.x0, l.y0 - (r.y0 - 3), (r.y1 + 3) - l.y0];
+            for (var i = 0; i < 4; i++) {
+                if (Math.abs(p[i]) < 1e-9) { if (q[i] < 0) return false; continue; }
+                var u = q[i] / p[i];
+                if (p[i] < 0) t0 = Math.max(t0, u); else t1 = Math.min(t1, u);
+                if (t0 > t1) return false;
             }
+            return true;
+        }
+        function krock(cx, cy, d) {
+            var r = { x0: cx - d.w / 2, x1: cx + d.w / 2, y0: cy - d.h / 2, y1: cy + d.h / 2 }, s = 0;
+            if (r.x0 < 4 || r.x1 > W - 2 || r.y0 < 4 || r.y1 > H - 4) return 1e6;
+            hinder.linjer.forEach(function (l) { if (skar(l, r)) s += l.vikt; });
+            hinder.rutor.forEach(function (b) {
+                if (r.x0 < b.x1 + 3 && r.x1 > b.x0 - 3 && r.y0 < b.y1 + 2 && r.y1 > b.y0 - 2) s += b.vikt;
+            });
             return s;
         }
-        function drawLineLabel(root, k, m, seg, color, avoid) {
-            var margin = 1.0;
-            var tLo = clampNum(seg.tMin + margin, seg.tMin, seg.tMax);
-            var tHi = clampNum(seg.tMax - margin, seg.tMin, seg.tMax);
-            if (seg.tMax - seg.tMin < 2) { tLo = tHi = (seg.tMin + seg.tMax) / 2; }
-            var offPx = 18;
-            var cands = [
-                labelCandidate(k, m, tLo, offPx), labelCandidate(k, m, tLo, -offPx),
-                labelCandidate(k, m, tHi, offPx), labelCandidate(k, m, tHi, -offPx)
-            ];
-            var best = cands[0], bestScore = -Infinity;
-            cands.forEach(function (c) {
-                var sc = candScore(c, avoid);
-                if (sc > bestScore) { bestScore = sc; best = c; }
+        function satt(kand, d) {
+            var bast = null;
+            kand.forEach(function (c) {
+                var s = krock(c.x, c.y, d) + (c.pris || 0);
+                if (!bast || s < bast.s) bast = { x: c.x, y: c.y, s: s };
             });
-            var px = clampNum(best.x, XMIN + 0.35, XMAX - 0.35);
-            var py = clampNum(best.y, YMIN + 0.35, YMAX - 0.35);
-            var sx = X(px), sy = Y(py);
-            // För branta linjer måste texten VÄXA BORT från linjen — en
-            // mitten-ankrad ~60 px bred etikett korsar annars tillbaka över
-            // linjen trots den vinkelräta offseten.
-            var anchor = 'middle';
-            if (Math.abs(k) >= 0.7) {
-                var lineX = (py - m) / k;
-                anchor = px < lineX ? 'end' : 'start';
+            hinder.rutor.push({ x0: bast.x - d.w / 2, x1: bast.x + d.w / 2,
+                                y0: bast.y - d.h / 2, y1: bast.y + d.h / 2, vikt: 60 });
+            return bast;
+        }
+        // Linjens ekvation: intill linjen, vinkelrätt ut så att rutan går fri
+        function drawLineLabel(k, m, seg, color) {
+            var delar = kxplusmParts(k, m), fs = 14;
+            var d = textMatt(delar.join('').replace(/\*/g, ''), fs);
+            var len = Math.sqrt(1 + k * k), nx = k / len, ny = 1 / len;   // skärmnormalen (nedåt höger)
+            var ut = Math.abs(nx) * d.w / 2 + Math.abs(ny) * d.h / 2 + 7, kand = [];
+            for (var i = 1; i < 24; i++) {
+                var t = seg.tMin + (seg.tMax - seg.tMin) * i / 24;
+                [1, -1].forEach(function (sida) {
+                    kand.push({ x: X(t) + sida * nx * ut, y: Y(k * t + m) + sida * ny * ut,
+                                pris: 6 * (1 - Math.abs(i - 12) / 12) });
+                });
             }
-            if (sx > W - 76) anchor = 'end';
-            else if (sx < L + 46) anchor = 'start';
-            root.appendChild(svgVarText(
-                { x: sx, y: sy + 4, 'font-size': 12.5, 'text-anchor': anchor, fill: color },
-                kxplusmParts(k, m)));
-            return { x: px, y: py };
+            var b = satt(kand, d);
+            svg.appendChild(svgVarText({ x: b.x, y: b.y + 0.35 * fs, 'font-size': fs,
+                'text-anchor': 'middle', fill: color }, delar));
+        }
+        // Skärningspunktens koordinater: runt punkten (px, py)
+        function drawPointLabel(px, py, p) {
+            var txt = punktText(p), fs = 14, d = textMatt(txt, fs), kand = [];
+            for (var i = 0; i < 24; i++) {
+                var v = i * Math.PI / 12, c = Math.cos(v), s = Math.sin(v);
+                [0, 10, 24].forEach(function (extra) {
+                    var r = Math.min(Math.abs(c) < 0.01 ? 1e9 : (d.w / 2 + 9) / Math.abs(c),
+                                     Math.abs(s) < 0.01 ? 1e9 : (d.h / 2 + 9) / Math.abs(s)) + extra;
+                    kand.push({ x: px + c * r, y: py + s * r, pris: extra / 10 });
+                });
+            }
+            var b = satt(kand, d);
+            var el2 = svgEl('text', { x: b.x, y: b.y + 0.35 * fs, 'font-size': fs,
+                'text-anchor': 'middle', fill: COL.point, 'font-weight': 600 });
+            el2.textContent = txt;
+            svg.appendChild(el2);
         }
 
         // ── Rita scenen ───────────────────────────────────────────────────
@@ -556,14 +586,14 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY - 9, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
             // Tick-etiketter varannan enhet
             for (i = -8; i <= 8; i += 2) {
                 if (i === 0) continue;
-                svg.appendChild(svgVarText({ x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
-                svg.appendChild(svgVarText({ x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                svg.appendChild(svgVarText({ x: X(i), y: axisY + 17, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x' }, [fmtDisp(i, 0)]));
+                svg.appendChild(svgVarText({ x: axisX - 7, y: Y(i) + 4, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'y' }, [fmtDisp(i, 0)]));
             }
 
             // Klippram för linjerna
@@ -590,18 +620,21 @@
                 }));
             }
 
-            // Linje-etiketter i fri yta — undvik skärningspunkten, axlarna
-            // och varandra. Sammanfaller linjerna helt (samma k och m) syns
-            // bara EN linje på skärmen, så bara EN etikett ritas (annars
-            // hamnar de exakt ovanpå varandra).
+            // Hinder för etiketterna: linjerna, axlarna och skalans tal
             var cls = classify();
-            var avoidPts = [];
-            var pInt = intersection();
-            if (pInt && pInt.x >= XMIN - 1e-9 && pInt.x <= XMAX + 1e-9 && pInt.y >= YMIN - 1e-9 && pInt.y <= YMAX + 1e-9) {
-                avoidPts.push(pInt);
+            hinder = { linjer: [
+                { x0: L, y0: axisY, x1: W, y1: axisY, vikt: 12 },
+                { x0: axisX, y0: 8, x1: axisX, y1: T + PH, vikt: 12 }
+            ], rutor: [] };
+            [seg1, seg2].forEach(function (q) {
+                if (q) hinder.linjer.push({ x0: X(q.x0), y0: Y(q.y0), x1: X(q.x1), y1: Y(q.y1), vikt: 40 });
+            });
+            var tm = textMatt('−8', 13);
+            for (i = -8; i <= 8; i += 2) {
+                if (i === 0) continue;
+                hinder.rutor.push({ x0: X(i) - tm.w / 2, x1: X(i) + tm.w / 2, y0: axisY + 6, y1: axisY + 10 + tm.h, vikt: 8 });
+                hinder.rutor.push({ x0: axisX - 7 - tm.w, x1: axisX - 5, y0: Y(i) - tm.h / 2, y1: Y(i) + tm.h / 2, vikt: 8 });
             }
-            if (seg1) avoidPts.push(drawLineLabel(svg, state.k1, state.m1, seg1, COL.line1, avoidPts));
-            if (seg2 && cls !== 'infinite') drawLineLabel(svg, state.k2, state.m2, seg2, COL.line2, avoidPts);
 
             // Handtag: m-handtag vid (0, m), k-handtag längre ut på linjen
             [1, 2].forEach(function (line) {
@@ -613,10 +646,12 @@
                 var mx = X(0), my = Y(m);
                 svg.appendChild(svgEl('circle', { cx: mx, cy: my, r: 4.5, fill: color }));
                 svg.appendChild(hitCircle(mx, my, line, 'm'));
+                hinder.rutor.push({ x0: mx - 6, x1: mx + 6, y0: my - 6, y1: my + 6, vikt: 15 });
                 var tk = kHandleT(seg);
                 var kx = X(tk), ky = Y(k * tk + m);
                 svg.appendChild(svgEl('circle', { cx: kx, cy: ky, r: 4.5, fill: color, stroke: 'rgba(15,22,32,0.5)', 'stroke-width': 1 }));
                 svg.appendChild(hitCircle(kx, ky, line, 'k'));
+                hinder.rutor.push({ x0: kx - 6, x1: kx + 6, y0: ky - 6, y1: ky + 6, vikt: 15 });
             });
 
             // Skärningspunkt
@@ -626,13 +661,7 @@
                 if (inside) {
                     var px = X(p.x), py = Y(p.y);
                     svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 5, fill: COL.point }));
-                    var anchor = 'start', dx = 11, dy = -10;
-                    if (px > W - 96) { anchor = 'end'; dx = -11; }
-                    if (py < T + 26) { dy = 20; }
-                    else if (py > T + PH - 14) { dy = -14; }
-                    svg.appendChild(svgEl('text', {
-                        x: px + dx, y: py + dy, 'font-size': 13, 'text-anchor': anchor, fill: COL.point
-                    })).textContent = '(' + fmtDisp(p.x, 2) + ', ' + fmtDisp(p.y, 2) + ')';
+                    drawPointLabel(px, py, p);
                 } else {
                     // Utanför rutnätet: pil vid kanten + koordinater
                     var dxw = p.x, dyw = p.y;
@@ -648,15 +677,13 @@
                     var b1x = baseX2 + perpX * 5.5, b1y = baseY2 + perpY * 5.5;
                     var b2x = baseX2 - perpX * 5.5, b2y = baseY2 - perpY * 5.5;
                     svg.appendChild(svgEl('polygon', { points: tipX + ',' + tipY + ' ' + b1x + ',' + b1y + ' ' + b2x + ',' + b2y, fill: COL.point }));
-                    var lx = ecx - dirScreen.x * 30, ly = ecy - dirScreen.y * 30;
-                    var lanchor = dirScreen.x > 0.15 ? 'end' : (dirScreen.x < -0.15 ? 'start' : 'middle');
-                    lx = clampNum(lx, L + 4, L + PW - 4);
-                    ly = clampNum(ly, T + 12, T + PH - 6);
-                    svg.appendChild(svgEl('text', {
-                        x: lx, y: ly, 'font-size': 12.5, 'text-anchor': lanchor, fill: COL.point
-                    })).textContent = '(' + fmtDisp(p.x, 2) + ', ' + fmtDisp(p.y, 2) + ')';
+                    drawPointLabel(ecx, ecy, p);
                 }
             }
+            // Linjernas ekvationer sist, när allt annat har fått sin plats.
+            // Sammanfaller linjerna ritas bara en etikett.
+            if (seg1) drawLineLabel(state.k1, state.m1, seg1, COL.line1);
+            if (seg2 && cls !== 'infinite') drawLineLabel(state.k2, state.m2, seg2, COL.line2);
         }
 
         // ── Formler ───────────────────────────────────────────────────────
@@ -674,13 +701,13 @@
                 if (cls === 'one') {
                     var p = intersection();
                     katexInto(formelSolution,
-                        '\\begin{cases} x = ' + fmtTex(p.x, 2) + ' \\\\ y = ' + fmtTex(p.y, 2) + ' \\end{cases}');
+                        '\\begin{cases} x' + lika(p.x) + fmtTex(p.x, 2) + ' \\\\ y' + lika(p.y) + fmtTex(p.y, 2) + ' \\end{cases}');
                     verify1.style.display = '';
                     verify2.style.display = '';
                     katexInto(verify1, insertTex(k1, m1, p.x, p.y));
                     katexInto(verify2, insertTex(k2, m2, p.x, p.y));
                 } else {
-                    katexInto(formelSolution, cls === 'none' ? '\\text{Systemet saknar lösning}' : '\\text{Oändligt många lösningar}');
+                    katexInto(formelSolution, cls === 'none' ? '\\text{Systemet saknar lösningar}' : '\\text{Oändligt många lösningar}');
                     verify1.style.display = 'none';
                     verify2.style.display = 'none';
                 }
@@ -688,18 +715,31 @@
 
             if (state.step === 2) {
                 var lines = [];
-                lines.push('\\textcolor{' + COL.line1 + '}{' + kxplusmTex(k1, m1) + '} = \\textcolor{' + COL.line2 + '}{' + kxplusmTex(k2, m2) + '}');
                 var diffK = k1 - k2, diffM = m2 - m1;
-                lines.push('(' + fmtTex(k1, 2) + ' - (' + fmtTex(k2, 2) + '))\\,x = (' + fmtTex(m2, 2) + ') - (' + fmtTex(m1, 2) + ')');
+                lines.push('\\textcolor{' + COL.line1 + '}{' + kxplusmTex(k1, m1) + '} &= \\textcolor{' + COL.line2 + '}{' + kxplusmTex(k2, m2) + '}');
+                // samla x-termerna till vänster och talen till höger
+                function term(v, x, forst) {
+                    if (Math.abs(v) < 1e-9) return '';
+                    var a = Math.abs(v), t = x && Math.abs(a - 1) < 1e-9 ? 'x' : fmtTex(a, 2) + (x ? 'x' : '');
+                    return forst ? (v < 0 ? '-' : '') + t : (v < 0 ? ' - ' : ' + ') + t;
+                }
+                function led(a, b, x) {
+                    var u = term(a, x, true);
+                    u += term(b, x, u === '');
+                    return u === '' ? '0' : u;
+                }
+                if (Math.abs(k1 * k2) > 1e-9 || Math.abs(m1 * m2) > 1e-9) lines.push(led(k1, -k2, true) + ' &= ' + led(m2, -m1, false));
                 if (Math.abs(diffK) < 1e-9) {
-                    lines.push('0 = ' + fmtTex(diffM, 2));
+                    lines.push('0 &' + (Math.abs(diffM) < 1e-9 ? '= ' : '= ') + fmtTex(diffM, 2));
                 } else {
                     var x0 = diffM / diffK, y0 = k1 * x0 + m1;
-                    lines.push(fmtTex(diffK, 2) + '\\,x = ' + fmtTex(diffM, 2));
-                    lines.push('x = \\dfrac{' + fmtTex(diffM, 2) + '}{' + fmtTex(diffK, 2) + '} = ' + fmtTex(x0, 2));
-                    lines.push('\\textcolor{' + COL.line1 + '}{y = ' + fmtTex(k1, 2) + ' \\cdot ' + fmtTex(x0, 2) + ' + (' + fmtTex(m1, 2) + ') = ' + fmtTex(y0, 2) + '}');
+                    if (Math.abs(diffK - 1) > 1e-9) {
+                        lines.push(term(diffK, true, true) + ' &= ' + fmtTex(diffM, 2));
+                        lines.push('x &= \\dfrac{' + fmtTex(diffM, 2) + '}{' + fmtTex(diffK, 2) + '}' + lika(x0) + fmtTex(x0, 2));
+                    } else lines.push('x &= ' + fmtTex(diffM, 2));
+                    lines.push('\\textcolor{' + COL.line1 + '}{y} &\\textcolor{' + COL.line1 + '}{' + insertTex(k1, m1, x0, y0).slice(2) + '}');
                 }
-                katexInto(formelAlgebra, '\\begin{aligned}' + lines.join('\\\\') + '\\end{aligned}');
+                katexInto(formelAlgebra, '\\begin{aligned}' + lines.join('\\\\[4pt]') + '\\end{aligned}');
             }
         }
 
@@ -715,23 +755,23 @@
                     if (state.mission === 'olosligt') {
                         var diff = state.m2 - state.m1;
                         note.innerHTML = 'Uppdrag klarat! Linjerna är parallella (samma <em>k</em> = ' +
-                            fmt(state.k1, 2) + ', olika <em>m</em>) — algebran kollapsar till <strong>0 = ' +
-                            fmtDisp(diff, 2) + '</strong>, en orimlighet. Systemet saknar lösning.';
+                            fmtDisp(state.k1, 2) + ', olika <em>m</em>). Räknar man ut det får man <strong>0 = ' +
+                            fmtDisp(diff, 2) + '</strong>, vilket aldrig stämmer. Systemet saknar lösningar.';
                     } else {
-                        note.innerHTML = 'Uppdrag klarat! Linjerna sammanfaller helt (samma <em>k</em> och ' +
-                            '<em>m</em>) — algebran kollapsar till <strong>0 = 0</strong>, sant för alla ' +
+                        note.innerHTML = 'Uppdrag klarat! Linjerna sammanfaller (samma <em>k</em> och ' +
+                            '<em>m</em>). Räknar man ut det får man <strong>0 = 0</strong>, vilket stämmer för alla ' +
                             '<em>x</em>. Varje punkt på linjen är en lösning.';
                     }
                 } else {
                     note.style.color = COL.axis;
                     if (state.mission === 'olosligt') {
                         note.innerHTML = cls === 'infinite'
-                            ? 'Nästan — linjerna sammanfaller helt just nu. Ändra <em>m</em> på en av dem så höjden skiljer sig, men behåll samma lutning.'
-                            : 'Ändra <em>k</em>₂ tills den blir exakt lika med <em>k</em>₁ = ' + fmt(state.k1, 2) + '.';
+                            ? 'Nästan! Nu är det samma linje. Ändra <em>m</em>-värdet på en av dem, men behåll lutningen.'
+                            : 'Ändra <em>k</em>₂ så att det blir lika med <em>k</em>₁ = ' + fmtDisp(state.k1, 2) + '.';
                     } else {
                         note.innerHTML = cls === 'none'
-                            ? 'Bra början — samma lutning! Ändra nu <em>m</em>₂ tills den blir exakt lika med <em>m</em>₁ = ' + fmt(state.m1, 2) + '.'
-                            : 'Ändra både <em>k</em>₂ och <em>m</em>₂ tills de blir exakt lika med linje 1: <em>k</em> = ' + fmt(state.k1, 2) + ', <em>m</em> = ' + fmt(state.m1, 2) + '.';
+                            ? 'Bra början! Linjerna har samma lutning. Ändra nu <em>m</em>₂ så att det blir lika med <em>m</em>₁ = ' + fmtDisp(state.m1, 2) + '.'
+                            : 'Ändra <em>k</em>₂ och <em>m</em>₂ så att de blir lika med <em>k</em>₁ = ' + fmtDisp(state.k1, 2) + ' och <em>m</em>₁ = ' + fmtDisp(state.m1, 2) + '.';
                     }
                 }
                 return;
@@ -742,13 +782,13 @@
                 var outside = Math.abs(p.x) > XMAX + 1e-9 || Math.abs(p.y) > YMAX + 1e-9;
                 note.style.color = COL.axis;
                 note.innerHTML = outside
-                    ? 'Skärningspunkten ligger utanför det synliga rutnätet, vid (' + fmtDisp(p.x, 2) + ', ' + fmtDisp(p.y, 2) + ') — pilen vid kanten pekar mot den.'
-                    : 'En lösning — linjerna skär varandra i exakt en punkt.';
+                    ? 'Skärningspunkten ligger utanför rutnätet, i ' + punktText(p) + '. Den röda pilen i kanten pekar mot den.'
+                    : 'En lösning: linjerna skär varandra i exakt en punkt.';
             } else if (cls === 'none') {
-                note.innerHTML = 'Linjerna är parallella (samma <em>k</em>, olika <em>m</em>) — de möts aldrig. Systemet saknar lösning.';
+                note.innerHTML = 'Linjerna är parallella (samma <em>k</em>, olika <em>m</em>) och möts aldrig. Systemet saknar lösningar.';
             } else {
                 note.style.color = COL.infinite;
-                note.innerHTML = 'Linjerna sammanfaller helt (samma <em>k</em> och <em>m</em>) — varje punkt på linjen är en gemensam lösning till båda ekvationerna.';
+                note.innerHTML = 'Linjerna sammanfaller (samma <em>k</em> och <em>m</em>). Varje punkt på linjen är en lösning till båda ekvationerna.';
             }
         }
 

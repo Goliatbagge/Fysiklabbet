@@ -48,6 +48,8 @@
         return s.replace('.', ',');
     }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
+    // Är sidan avrundad till två decimaler skrivs ≈ i stället för =
+    function likaTex(v) { return Math.abs(v - Math.round(v * 100) / 100) < 1e-9 ? '=' : '\\approx'; }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -207,7 +209,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -281,10 +283,10 @@
                'kateterna och hypotenusan ändras. Gissa: går de två små kvadraterna ' +
                'alltid att pussla ihop så att de exakt fyller den stora?',
             2: 'Den större av de två kvadraterna delas i fyra bitar. Tryck på ' +
-               '"Pussla om" — bitarna FLYTTAS bara (ingen rotation behövs!) tills de, ' +
+               '"Pussla om". Bitarna flyttas utan att vridas tills de, ' +
                'tillsammans med den mindre kvadraten, exakt fyller kvadraten på ' +
                'hypotenusan.',
-            3: 'Dra i hörnet vid <em>C</em> — eller glidaren — för att ändra vinkeln. ' +
+            3: 'Dra i den svarta punkten eller i glidaren för att ändra vinkeln <em>C</em>. ' +
                'Jämför <em>a</em>² + <em>b</em>² med <em>c</em>²: likheten gäller ' +
                'bara när vinkeln är exakt 90°.'
         };
@@ -528,12 +530,13 @@
                 var sweep = diff > 0 ? 1 : 0;
                 var d = 'M ' + q1[0].toFixed(1) + ' ' + q1[1].toFixed(1) + ' A ' + rArc + ' ' + rArc + ' 0 0 ' + sweep + ' ' + q2[0].toFixed(1) + ' ' + q2[1].toFixed(1);
                 svg.appendChild(svgEl('path', { d: d, fill: 'none', stroke: COL.ink, 'stroke-width': 1.5 }));
-                var bisAng = ang1 + diff / 2;
-                var lr = rArc + 17;
-                var lx = Rpx[0] + Math.cos(bisAng) * lr, ly = Rpx[1] + Math.sin(bisAng) * lr;
+            }
+            // Gradtalet skrivs i figurens nedre högra hörn, under ritytan som
+            // kvadraterna fyller. Inne i en smal triangel hamnade det på sidorna.
+            if (state.step === 3) {
                 svg.appendChild(svgVarText(
-                    { x: lx, y: ly + 4, 'font-size': 13, 'text-anchor': 'middle', fill: COL.ink },
-                    [fmt(state.angleC, 0) + '°']));
+                    { x: W - 24, y: H - 10, 'font-size': 15, 'text-anchor': 'end', fill: COL.ink },
+                    ['Vinkeln ', '*C', ' = ' + fmt(state.angleC, 0) + '°']));
             }
         }
 
@@ -543,10 +546,13 @@
             cornersPx.forEach(function (p) { cx += p[0]; cy += p[1]; });
             cx /= cornersPx.length; cy /= cornersPx.length;
             var side = dist(cornersPx[0], cornersPx[1]);
-            if (side < 30) return;
+            var stor = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 15) : 1;
+            // Får inte hela likheten plats skrivs bara a², b² eller c²
+            var hel = side > (30 + 9 * fmt(value).length) * stor + 8;
+            if (side < 22 * stor) return;
             svg.appendChild(svgVarText(
                 { x: cx, y: cy + 5, 'font-size': 15, 'text-anchor': 'middle', fill: color },
-                ['*' + letter, '² = ', fmt(value)]));
+                hel ? ['*' + letter, '² = ', fmt(value)] : ['*' + letter, '²']));
         }
 
         // ── Steg 1: tre kvadrater ────────────────────────────────────────
@@ -651,23 +657,23 @@
                     '\\textcolor{' + COL.aSq + '}{a^2} + \\textcolor{' + COL.bSq + '}{b^2} = \\textcolor{' + COL.cSq + '}{c^2}');
                 katexInto(formelB,
                     '\\textcolor{' + COL.aSq + '}{' + fmtTex(a) + '^2} + \\textcolor{' + COL.bSq + '}{' + fmtTex(b) + '^2} = ' +
-                    fmtTex(a * a) + ' + ' + fmtTex(b * b) + ' = ' + fmtTex(a * a + b * b) + ' = \\textcolor{' + COL.cSq + '}{' + fmtTex(c90) + '^2}');
+                    fmtTex(a * a) + ' + ' + fmtTex(b * b) + ' = ' + fmtTex(a * a + b * b) + ' ' + likaTex(c90) + ' \\textcolor{' + COL.cSq + '}{' + fmtTex(c90) + '^2}');
                 if (state.step === 1) {
                     if (state.guess === 'ja') {
-                        note.innerHTML = 'Rätt — så länge vinkeln är exakt 90° kan de två små kvadraterna ' +
+                        note.innerHTML = 'Rätt. När vinkeln är 90° kan de två små kvadraterna ' +
                             'alltid pusslas ihop till en exakt kopia av den stora. Se beviset i steg 2.';
                     } else if (state.guess === 'nej') {
-                        note.innerHTML = 'Testa igen: svaret är faktiskt <em>ja</em> — så länge vinkeln är rät ' +
+                        note.innerHTML = 'Svaret är ja. När vinkeln är rät ' +
                             '(90°) går det alltid ihop exakt. Se beviset i steg 2.';
                     } else {
                         note.textContent = '';
                     }
                 } else {
                     var phase = state.puzzleT < 0.02 ? 'Bitarna ligger kvar i sina ursprungliga lägen.'
-                        : state.puzzleT > 0.98 ? 'Klart! Bitarna fyller kvadraten på hypotenusan exakt — ingen glipa, inget överlapp.'
-                        : 'Bitarna glider rakt (ingen rotation) mot sina platser i kvadraten på hypotenusan.';
+                        : state.puzzleT > 0.98 ? 'Klart! Bitarna fyller kvadraten på hypotenusan exakt, utan glipor och utan att överlappa.'
+                        : 'Bitarna flyttas till sina platser i kvadraten på hypotenusan.';
                     note.innerHTML = phase + ' Arean är hela tiden oförändrad: <em>a</em>² + <em>b</em>² = ' +
-                        fmt(a * a + b * b) + ' = <em>c</em>² = ' + fmt(c90 * c90) + '.';
+                        '<em>c</em>² = ' + fmt(a * a + b * b) + '.';
                 }
             } else if (state.step === 3) {
                 var g = triangleGeom(a, b, state.angleC);
@@ -680,9 +686,9 @@
                 katexInto(formelA, 'a^2 + b^2 \\; ' + opTex + ' \\; \\textcolor{' + cColor + '}{c^2}');
                 katexInto(formelB,
                     fmtTex(a) + '^2 + ' + fmtTex(b) + '^2 = ' + fmtTex(lhs) + ' \\; ' + opTex + ' \\; ' +
-                    fmtTex(rhs) + ' = \\textcolor{' + cColor + '}{' + fmtTex(g.c) + '^2}');
+                    fmtTex(rhs) + ' ' + likaTex(g.c) + ' \\textcolor{' + cColor + '}{' + fmtTex(g.c) + '^2}');
                 if (equalNow) {
-                    note.innerHTML = 'Vinkeln är exakt 90° — <em>a</em>² + <em>b</em>² = <em>c</em>². ' +
+                    note.innerHTML = 'Vinkeln är 90°, och <em>a</em>² + <em>b</em>² = <em>c</em>². ' +
                         'Det är precis Pythagoras sats.';
                 } else if (state.angleC < 90) {
                     note.innerHTML = 'Vinkeln är spetsig (mindre än 90°): sidan mitt emot blir kortare, så ' +

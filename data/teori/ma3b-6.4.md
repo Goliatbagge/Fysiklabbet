@@ -38,32 +38,39 @@ hundratals gånger mer ris än vad hela världen skördar på ett år.
 Summan av de $n$ första elementen i en geometrisk talföljd är
 
 $$
-s_{\mathit{n}} = a_1 + a_1 \cdot k + a_1 \cdot k^2 + \ldots + a_1 \cdot k^{n-1} = \frac{a_1(k^n - 1)}{k - 1}
+\begin{aligned}
+s_{\mathit{n}} &= a_1 + a_1 k + \ldots + a_1 k^{n-1} \\[4pt]
+&= \frac{a_1(k^n - 1)}{k - 1}
+\end{aligned}
 $$
-
-där
 
 - $s_{\mathit{n}}$ = summa av de $n$ första elementen
 - $a_1$ = första element
 - $k$ = kvot ($k \neq 1$)
 - $n$ = antal termer
 
-::: härledning "Härledning — formeln för geometrisk summa"
+::: härledning "Härledning — Formeln för geometrisk summa"
 Vi skriver ut summan, term för term:
 
 $$
-s_{\mathit{n}} = a_1 + a_1 k + a_1 k^2 + \ldots + a_1 k^{n-1} \tag{1}
+\begin{aligned}
+s_{\mathit{n}} &= a_1 + a_1 k + a_1 k^2 + \ldots \\
+&\quad + a_1 k^{n-1} \quad (1)
+\end{aligned}
 $$
 
 Vi multiplicerar båda led med kvoten $k$. Varje term flyttar då ett steg
 uppåt i talföljden:
 
 $$
-k \cdot s_{\mathit{n}} = a_1 k + a_1 k^2 + \ldots + a_1 k^{n-1} + a_1 k^n \tag{2}
+\begin{aligned}
+k \cdot s_{\mathit{n}} &= a_1 k + a_1 k^2 + \ldots \\
+&\quad + a_1 k^{n-1} + a_1 k^n \quad (2)
+\end{aligned}
 $$
 
 Nästan alla termer finns i båda summorna. Bara $a_1$ i (1) och
-$a_1 k^n$ i (2) saknar en partner. Därför försvinner alla de andra
+$a_1 k^n$ i (2) är ensamma om sitt värde. Därför försvinner alla de andra
 termerna när vi subtraherar (1),
 $s_{\mathit{n}} = a_1 + a_1 k + \ldots + a_1 k^{n-1}$, från (2):
 
@@ -86,10 +93,14 @@ $$
 :::
 :::
 
-Är kvoten mindre än 1 blir både täljaren och nämnaren negativa, men
-kvoten mellan dem blir ändå positiv. Formeln fungerar alltså för alla
-kvoter utom $k = 1$. (Är $k = 1$ är alla termer lika med $a_1$, och då
-är summan helt enkelt $n \cdot a_1$.)
+Formeln gäller för alla kvoter utom $k = 1$.
+
+- Är $0 < k < 1$ blir både $k^n - 1$ och $k - 1$ negativa. De två
+  minustecknen tar ut varandra. Man kan också byta tecken i båda parenteserna:
+  $s_{\mathit{n}} = \dfrac{a_1(1 - k^n)}{1 - k}$.
+- Är $k$ negativ fungerar formeln som vanligt. Skriv parentes runt $k$ när du
+  sätter in värdet, till exempel $(-2)^n$.
+- Är $k = 1$ är alla termer lika med $a_1$, och då är summan $n \cdot a_1$.
 
 ::: tips "Så hittar du $a_1$, $k$ och $n$ i en summa"
 1. $a_1$ är summans första term.
@@ -136,7 +147,7 @@ som den ska när alla termer är positiva.
 :::
 
 ::: exempel "Exempel 2 — Hur många termer? (Mellan)"
-hjälpmedel: utan
+hjälpmedel: räknare
 **Summan $5 + 15 + 45 + \ldots + 98\,415$ är en geometrisk summa.<br>a) Hur många termer har summan?<br>b) Bestäm summan.**
 
 ::: handskrift
@@ -157,15 +168,15 @@ $$
 3^{n-1} = 19\,683
 $$
 
-Den obekanta står i exponenten, så vi logaritmerar båda led och flyttar
-ned exponenten med logaritmlagen:
+Den obekanta står i exponenten, så vi logaritmerar båda led. Enligt
+logaritmlagen $\lg a^x = x \cdot \lg a$ kan exponenten sedan flyttas ned framför
+logaritmen:
 
 $$
-\lg 3^{n-1} = \lg 19\,683
-$$
-
-$$
-(n - 1) \cdot \lg 3 = \lg 19\,683
+\begin{aligned}
+\lg 3^{n-1} &= \lg 19\,683 \\
+(n - 1) \cdot \lg 3 &= \lg 19\,683
+\end{aligned}
 $$
 
 Vi dividerar båda led med $\lg 3$:
@@ -203,7 +214,7 @@ sista insättningen görs i slutet av år 10 och hinner inte växa alls.
 Figuren nedan visar hur länge varje insättning växer.
 
 ::: figur
-<svg viewBox="-73.3 -4 400.9 190" width="664" height="315" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tidslinje över tio år. Insättningarna 1, 2, 3, 9 och 10 görs i slutet av år 1, 2, 3, 9 och 10. En pil från varje insättning till år 10 visar hur länge den växer: insättning 1 blir 5 000 gånger 1,028 upphöjt till 9, insättning 2 blir 5 000 gånger 1,028 upphöjt till 8, och den sista insättningen, 5 000 kr, hinner inte växa alls."><line x1="250" y1="2" x2="250" y2="150" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/><text x="-6" y="18" font-size="11" text-anchor="end" fill="#1f2530">Insättning 1</text><line x1="52" y1="14" x2="242" y2="14" stroke="#2b5ca8" stroke-width="1.6" stroke-linecap="butt"/><polygon points="249,14 241,10.4 241,17.6" fill="#2b5ca8"/><circle cx="52" cy="14" r="3.2" fill="#1f2530"/><text x="258" y="18" font-size="11" fill="#1f2530">5&#160;000 · 1,028<tspan dy="-5" font-size="8">9</tspan></text><text x="-6" y="40" font-size="11" text-anchor="end" fill="#1f2530">Insättning 2</text><line x1="74" y1="36" x2="242" y2="36" stroke="#2b5ca8" stroke-width="1.6" stroke-linecap="butt"/><polygon points="249,36 241,32.4 241,39.6" fill="#2b5ca8"/><circle cx="74" cy="36" r="3.2" fill="#1f2530"/><text x="258" y="40" font-size="11" fill="#1f2530">5&#160;000 · 1,028<tspan dy="-5" font-size="8">8</tspan></text><text x="-6" y="62" font-size="11" text-anchor="end" fill="#1f2530">Insättning 3</text><line x1="96" y1="58" x2="242" y2="58" stroke="#2b5ca8" stroke-width="1.6" stroke-linecap="butt"/><polygon points="249,58 241,54.4 241,61.6" fill="#2b5ca8"/><circle cx="96" cy="58" r="3.2" fill="#1f2530"/><text x="258" y="62" font-size="11" fill="#1f2530">5&#160;000 · 1,028<tspan dy="-5" font-size="8">7</tspan></text><circle cx="162" cy="74" r="1.3" fill="#1f2530"/><circle cx="162" cy="80" r="1.3" fill="#1f2530"/><circle cx="162" cy="86" r="1.3" fill="#1f2530"/><text x="-6" y="108" font-size="11" text-anchor="end" fill="#1f2530">Insättning 9</text><line x1="228" y1="104" x2="242" y2="104" stroke="#2b5ca8" stroke-width="1.6" stroke-linecap="butt"/><polygon points="249,104 241,100.4 241,107.6" fill="#2b5ca8"/><circle cx="228" cy="104" r="3.2" fill="#1f2530"/><text x="258" y="108" font-size="11" fill="#1f2530">5&#160;000 · 1,028</text><text x="-6" y="130" font-size="11" text-anchor="end" fill="#1f2530">Insättning 10</text><circle cx="250" cy="126" r="3.2" fill="#1f2530"/><text x="258" y="130" font-size="11" fill="#1f2530">5&#160;000</text><line x1="30" y1="150" x2="264" y2="150" stroke="#1f2530" stroke-width="1.4"/><polygon points="272,150 262,145.5 262,154.5" fill="#1f2530"/><line x1="30" y1="147" x2="30" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="30" y="166" font-size="11" text-anchor="middle" fill="#1f2530">0</text><line x1="52" y1="147" x2="52" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="52" y="166" font-size="11" text-anchor="middle" fill="#1f2530">1</text><line x1="74" y1="147" x2="74" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="74" y="166" font-size="11" text-anchor="middle" fill="#1f2530">2</text><line x1="96" y1="147" x2="96" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="96" y="166" font-size="11" text-anchor="middle" fill="#1f2530">3</text><line x1="118" y1="147" x2="118" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="118" y="166" font-size="11" text-anchor="middle" fill="#1f2530">4</text><line x1="140" y1="147" x2="140" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="140" y="166" font-size="11" text-anchor="middle" fill="#1f2530">5</text><line x1="162" y1="147" x2="162" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="162" y="166" font-size="11" text-anchor="middle" fill="#1f2530">6</text><line x1="184" y1="147" x2="184" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="184" y="166" font-size="11" text-anchor="middle" fill="#1f2530">7</text><line x1="206" y1="147" x2="206" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="206" y="166" font-size="11" text-anchor="middle" fill="#1f2530">8</text><line x1="228" y1="147" x2="228" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="228" y="166" font-size="11" text-anchor="middle" fill="#1f2530">9</text><line x1="250" y1="147" x2="250" y2="153" stroke="#1f2530" stroke-width="1.2"/><text x="250" y="166" font-size="11" text-anchor="middle" fill="#1f2530">10</text><text x="272" y="181" font-size="11" text-anchor="end" fill="#1f2530">År</text></svg>
+<svg viewBox="8 3 284 219" width="400" height="308" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tidslinje över tio år. Insättningarna 1, 2, 3, 9 och 10 görs i slutet av år 1, 2, 3, 9 och 10. En pil från varje insättning till år 10 visar hur länge den växer. Insättning 1 blir 5 000 gånger 1,028 upphöjt till 9, insättning 2 blir 5 000 gånger 1,028 upphöjt till 8, och den sista insättningen, 5 000 kronor, hinner inte växa alls."><line x1="265" y1="14" x2="265" y2="182" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/><circle cx="44.5" cy="30" r="3.6" fill="#1f2530"/><line x1="44.5" y1="30" x2="256" y2="30" stroke="#2b5ca8" stroke-width="1.8"/><polygon points="264,30 255,34.5 255,25.5" fill="#2b5ca8"/><text x="44.5" y="21" font-size="13" fill="#1f2530">Insättning 1: 5 000 · 1,028<tspan dy="-5" font-size="11.9">9</tspan></text><circle cx="69" cy="62" r="3.6" fill="#1f2530"/><line x1="69" y1="62" x2="256" y2="62" stroke="#2b5ca8" stroke-width="1.8"/><polygon points="264,62 255,66.5 255,57.5" fill="#2b5ca8"/><text x="69" y="53" font-size="13" fill="#1f2530">Insättning 2: 5 000 · 1,028<tspan dy="-5" font-size="11.9">8</tspan></text><circle cx="93.5" cy="94" r="3.6" fill="#1f2530"/><line x1="93.5" y1="94" x2="256" y2="94" stroke="#2b5ca8" stroke-width="1.8"/><polygon points="264,94 255,98.5 255,89.5" fill="#2b5ca8"/><text x="93.5" y="85" font-size="13" fill="#1f2530">Insättning 3: 5 000 · 1,028<tspan dy="-5" font-size="11.9">7</tspan></text><circle cx="167" cy="108" r="1.4" fill="#1f2530"/><circle cx="167" cy="114" r="1.4" fill="#1f2530"/><circle cx="167" cy="120" r="1.4" fill="#1f2530"/><circle cx="240.5" cy="138" r="3.6" fill="#1f2530"/><line x1="240.5" y1="138" x2="256" y2="138" stroke="#2b5ca8" stroke-width="1.8"/><polygon points="264,138 255,142.5 255,133.5" fill="#2b5ca8"/><text x="231.5" y="142.5" font-size="13" text-anchor="end" fill="#1f2530">Insättning 9: 5 000 · 1,028</text><circle cx="265" cy="162" r="3.6" fill="#1f2530"/><text x="256" y="166.5" font-size="13" text-anchor="end" fill="#1f2530">Insättning 10: 5 000</text><line x1="12" y1="184" x2="280" y2="184" stroke="#1f2530" stroke-width="1.5"/><polygon points="289,184 280,188.5 280,179.5" fill="#1f2530"/><line x1="20" y1="180" x2="20" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="20" y="203" font-size="13" text-anchor="middle" fill="#1f2530">0</text><line x1="44.5" y1="180" x2="44.5" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="44.5" y="203" font-size="13" text-anchor="middle" fill="#1f2530">1</text><line x1="69" y1="180" x2="69" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="69" y="203" font-size="13" text-anchor="middle" fill="#1f2530">2</text><line x1="93.5" y1="180" x2="93.5" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="93.5" y="203" font-size="13" text-anchor="middle" fill="#1f2530">3</text><line x1="118" y1="180" x2="118" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="118" y="203" font-size="13" text-anchor="middle" fill="#1f2530">4</text><line x1="142.5" y1="180" x2="142.5" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="142.5" y="203" font-size="13" text-anchor="middle" fill="#1f2530">5</text><line x1="167" y1="180" x2="167" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="167" y="203" font-size="13" text-anchor="middle" fill="#1f2530">6</text><line x1="191.5" y1="180" x2="191.5" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="191.5" y="203" font-size="13" text-anchor="middle" fill="#1f2530">7</text><line x1="216" y1="180" x2="216" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="216" y="203" font-size="13" text-anchor="middle" fill="#1f2530">8</text><line x1="240.5" y1="180" x2="240.5" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="240.5" y="203" font-size="13" text-anchor="middle" fill="#1f2530">9</text><line x1="265" y1="180" x2="265" y2="188" stroke="#1f2530" stroke-width="1.3"/><text x="265" y="203" font-size="13" text-anchor="middle" fill="#1f2530">10</text><text x="289" y="218" font-size="13" text-anchor="end" fill="#1f2530">år</text></svg>
 
 Varje pil visar hur många år insättningen växer fram till slutet av år 10.
 :::
@@ -212,7 +223,10 @@ Direkt efter den tionde insättningen är behållningen summan av alla
 insättningarnas värden. Vi skriver den med den sista insättningen först:
 
 $$
-5\,000 + 5\,000 \cdot 1{,}028 + 5\,000 \cdot 1{,}028^2 + \ldots + 5\,000 \cdot 1{,}028^9
+\begin{aligned}
+&5\,000 + 5\,000 \cdot 1{,}028 \\
+&\quad + 5\,000 \cdot 1{,}028^2 + \ldots + 5\,000 \cdot 1{,}028^9
+\end{aligned}
 $$
 
 Det är en geometrisk summa. Första termen är $a_1 = 5\,000$, kvoten är
@@ -234,7 +248,7 @@ för varje insättning.
 
 ::: exempel "Exempel 3 — Sparkontot (Mellan)"
 hjälpmedel: räknare
-**Elin sätter in 5 000 kr på ett sparkonto i slutet av varje år. Räntan är 2,8 %.<br>a) Hur mycket finns på kontot direkt efter den tionde insättningen?<br>b) Hur mycket hade funnits på kontot i slutet av det tionde året om Elin i stället hade satt in pengarna i början av varje år?**
+**Elin sätter in 5 000 kr på ett sparkonto i slutet av varje år. Räntan är 2,8 %.<br>a) Hur mycket finns på kontot direkt efter den tionde insättningen?<br>b) Hur mycket hade funnits på kontot i slutet av det tionde året om Elin i stället hade satt in pengarna i början av varje år?<br>Svara i kronor och ören.**
 
 ::: handskrift
 typ: geosparkonto
@@ -245,7 +259,10 @@ typ: geosparkonto
 sista insättningen först (se figuren ovan):
 
 $$
-5\,000 + 5\,000 \cdot 1{,}028 + \ldots + 5\,000 \cdot 1{,}028^9
+\begin{aligned}
+&5\,000 + 5\,000 \cdot 1{,}028 \\
+&\quad + \ldots + 5\,000 \cdot 1{,}028^9
+\end{aligned}
 $$
 
 Det är en geometrisk summa med $a_1 = 5\,000$, $k = 1{,}028$ och
@@ -276,7 +293,7 @@ $$
 s_{10} = \frac{5\,140(1{,}028^{10} - 1)}{1{,}028 - 1} = 58\,384{,}481\ldots \approx 58\,384{,}48
 $$
 
-Det är 1 590,24 kr mer än i a). Pengarna har ju fått växa ett år
+Det är 1 590,24 kr mer än i a). Varje insättning har fått växa ett år
 längre.
 
 **Svar:** 58 384,48 kr
@@ -320,14 +337,13 @@ $$
 $$
 
 Den obekanta står i exponenten, så vi logaritmerar båda led och flyttar
-ned exponenten med logaritmlagen:
+ned exponenten med logaritmlagen $\lg a^x = x \cdot \lg a$:
 
 $$
-\lg 1{,}028^n = \lg 1{,}56
-$$
-
-$$
-n \cdot \lg 1{,}028 = \lg 1{,}56
+\begin{aligned}
+\lg 1{,}028^n &= \lg 1{,}56 \\
+n \cdot \lg 1{,}028 &= \lg 1{,}56
+\end{aligned}
 $$
 
 Vi dividerar båda led med $\lg 1{,}028$:
@@ -341,11 +357,10 @@ behållningen ännu inte nått 100 000 kr, så det behövs en insättning
 till. Vi kontrollerar:
 
 $$
-s_{16} = \frac{5\,000(1{,}028^{16} - 1)}{1{,}028 - 1} \approx 99\,209
-$$
-
-$$
-s_{17} = \frac{5\,000(1{,}028^{17} - 1)}{1{,}028 - 1} \approx 106\,987
+\begin{aligned}
+s_{16} &= \frac{5\,000(1{,}028^{16} - 1)}{0{,}028} \approx 99\,209 \\[6pt]
+s_{17} &= \frac{5\,000(1{,}028^{17} - 1)}{0{,}028} \approx 106\,987
+\end{aligned}
 $$
 
 **Svar:** 17 insättningar
@@ -363,7 +378,7 @@ $$
 
 ::: sampunkt "Hitta $a_1$, $k$ och $n$"
 - $a_1$ är första termen.
-- $k = \dfrac{a_2}{a_1}$, en term delad med termen före.
+- $k = \dfrac{a_2}{a_1}$, en term dividerad med termen före.
 - $n$ är antalet termer: exponenten i sista termen **plus 1**.
 :::
 

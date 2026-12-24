@@ -9,93 +9,139 @@ section: '4.2'
 
 # Derivatans nollställen
 
-Vi vet sedan tidigare att tecknet på derivatan $f'(x)$ avgör om en funktion
-är växande eller avtagande i ett intervall: $f'(x) > 0$ ger en växande
-funktion och $f'(x) < 0$ ger en avtagande funktion. Men vad händer i den
-punkt där derivatan är exakt 0, det vill säga där $f'(x) = 0$? Där är kurvans
-tangent vågrät, och punkten är antingen en **lokal maximipunkt**, en
-**lokal minimipunkt** eller en **terrasspunkt**.
+I förra avsnittet delade derivatans nollställen in $x$-axeln i intervall där
+funktionen växer eller avtar. Nu undersöker vi själva nollställena. Vad händer
+med kurvan i en punkt där $f'(x) = 0$?
 
-::: tips "Lokal maximipunkt och lokal minimipunkt"
-En punkt på en kurva som vänder kallas en lokal extrempunkt. Vänder kurvan
-i en
+## Lokala extrempunkter
 
-1. "topp" kallas punkten en **lokal maximipunkt**. Funktionsvärdet
-   ($y$-värdet) i en lokal maximipunkt kallas **lokalt maximum**.
-2. "dal" kallas punkten en **lokal minimipunkt**. Funktionsvärdet
-   ($y$-värdet) i en lokal minimipunkt kallas **lokalt minimum**.
+Ofta vänder kurvan där derivatan är noll. En punkt där den vänder kallas en
+**lokal extrempunkt**.
 
 ::: figur
-<svg viewBox="4 -2 268 202" width="392" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kurva som stiger till en lokal maximipunkt, sjunker till en lokal minimipunkt och stiger sedan igen. Peka eller tryck på en extrempunkt så visas den vågräta tangenten och att derivatan är 0 där." style="overflow:visible"><style>.q42s{cursor:pointer;outline:none}.q42s .q42-lbl{opacity:0;transition:opacity .18s ease;pointer-events:none}.q42s:hover .q42-lbl,.q42s:focus .q42-lbl{opacity:1}.q42s .q42-pt{transition:transform .18s ease;transform-box:fill-box;transform-origin:center}.q42s:hover .q42-pt,.q42s:focus .q42-pt{transform:scale(1.5)}</style><line x1="20" y1="100" x2="236" y2="100" stroke="#1f2530" stroke-width="1.6"/><polygon points="248,100 236,95 236,105" fill="#1f2530"/><line x1="132" y1="190" x2="132" y2="18" stroke="#1f2530" stroke-width="1.6"/><polygon points="132,4 127,18 137,18" fill="#1f2530"/><text x="244" y="118" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="140" y="15" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><path d="M 40,176.4 C 40.77,173.03 43.07,162.5 44.6,156.2 C 46.13,149.9 47.67,144.08 49.2,138.6 C 50.73,133.12 52.27,128.02 53.8,123.3 C 55.33,118.58 56.87,114.28 58.4,110.3 C 59.93,106.32 61.47,102.7 63,99.4 C 64.53,96.1 66.07,93.17 67.6,90.5 C 69.13,87.83 70.67,85.47 72.2,83.4 C 73.73,81.33 75.27,79.62 76.8,78.1 C 78.33,76.58 79.87,75.32 81.4,74.3 C 82.93,73.28 84.47,72.53 86,72 C 87.53,71.47 89.07,71.22 90.6,71.1 C 92.13,70.98 93.67,71.07 95.2,71.3 C 96.73,71.53 98.27,71.93 99.8,72.5 C 101.33,73.07 102.87,73.83 104.4,74.7 C 105.93,75.57 107.47,76.58 109,77.7 C 110.53,78.82 112.07,80.08 113.6,81.4 C 115.13,82.72 116.67,84.13 118.2,85.6 C 119.73,87.07 121.27,88.63 122.8,90.2 C 124.33,91.77 125.87,93.37 127.4,95 C 128.93,96.63 130.47,98.33 132,100 C 133.53,101.67 135.07,103.37 136.6,105 C 138.13,106.63 139.67,108.23 141.2,109.8 C 142.73,111.37 144.27,112.93 145.8,114.4 C 147.33,115.87 148.87,117.28 150.4,118.6 C 151.93,119.92 153.47,121.18 155,122.3 C 156.53,123.42 158.07,124.43 159.6,125.3 C 161.13,126.17 162.67,126.93 164.2,127.5 C 165.73,128.07 167.27,128.47 168.8,128.7 C 170.33,128.93 171.87,129.02 173.4,128.9 C 174.93,128.78 176.47,128.53 178,128 C 179.53,127.47 181.07,126.72 182.6,125.7 C 184.13,124.68 185.67,123.42 187.2,121.9 C 188.73,120.38 190.27,118.67 191.8,116.6 C 193.33,114.53 194.87,112.17 196.4,109.5 C 197.93,106.83 199.47,103.9 201,100.6 C 202.53,97.3 204.07,93.68 205.6,89.7 C 207.13,85.72 208.67,81.42 210.2,76.7 C 211.73,71.98 213.27,66.88 214.8,61.4 C 216.33,55.92 217.87,50.1 219.4,43.8 C 220.93,37.5 223.23,26.97 224,23.6" fill="none" stroke="#2563c9" stroke-width="2"/><g class="q42s" tabindex="0"><circle cx="92" cy="71" r="16" fill="transparent"/><circle class="q42-pt" cx="92" cy="71" r="3.2" fill="#c8324a"/><g class="q42-lbl"><line x1="62" y1="71" x2="122" y2="71" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="5 4"/><text x="90" y="58" font-size="11.5" text-anchor="middle" fill="#c8324a">derivatan är 0</text></g></g><g class="q42s" tabindex="0"><circle cx="172" cy="129" r="16" fill="transparent"/><circle class="q42-pt" cx="172" cy="129" r="3.2" fill="#c8324a"/><g class="q42-lbl"><line x1="142" y1="129" x2="202" y2="129" stroke="#c8324a" stroke-width="1.4" stroke-dasharray="5 4"/><text x="160" y="150" font-size="11.5" text-anchor="end" fill="#c8324a">derivatan är 0</text></g></g><text x="8" y="34" font-size="12.5" fill="#1f2530">lokal</text><text x="8" y="47" font-size="12.5" fill="#1f2530">maximipunkt</text><text x="182" y="150" font-size="12.5" fill="#1f2530">lokal</text><text x="182" y="163" font-size="12.5" fill="#1f2530">minimipunkt</text></svg>
-
-Peka eller tryck på en extrempunkt så visas den vågräta tangenten.
-:::
+<svg viewBox="0 0 300 243.2" width="336" height="272" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En kurva som stiger till den lokala maximipunkten (1, 4), sjunker till den lokala minimipunkten (3, 2) och sedan stiger igen, högre än 4. Tangenterna i de två punkterna är vågräta."><line x1="81.2" y1="18" x2="81.2" y2="229.2" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="129.2" y1="18" x2="129.2" y2="229.2" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="177.2" y1="18" x2="177.2" y2="229.2" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="225.2" y1="18" x2="225.2" y2="229.2" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="273.2" y1="18" x2="273.2" y2="229.2" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="184.4" x2="278" y2="184.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="152.4" x2="278" y2="152.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="120.4" x2="278" y2="120.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="88.4" x2="278" y2="88.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="56.4" x2="278" y2="56.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="24.4" x2="278" y2="24.4" stroke="rgba(31,37,48,0.13)" stroke-width="1"/><line x1="14" y1="216.4" x2="282" y2="216.4" stroke="#1f2530" stroke-width="1.6"/><polygon points="288,216.4 279,211.9 279,220.9" fill="#1f2530"/><line x1="33.2" y1="229.2" x2="33.2" y2="14" stroke="#1f2530" stroke-width="1.6"/><polygon points="33.2,8 28.7,17 37.7,17" fill="#1f2530"/><text x="287" y="207.4" font-size="17" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="43.2" y="19" font-size="17" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="81.2" y="235.4" font-size="17" text-anchor="middle" fill="#1f2530">1</text><text x="177.2" y="235.4" font-size="17" text-anchor="middle" fill="#1f2530">3</text><text x="27.2" y="158.4" font-size="17" text-anchor="end" fill="#1f2530">2</text><text x="27.2" y="94.4" font-size="17" text-anchor="end" fill="#1f2530">4</text><polyline points="18.8,204.7 21.3,194.3 23.8,184.6 26.2,175.4 28.7,166.7 31.2,158.6 33.7,151 36.2,143.9 38.6,137.3 41.1,131.2 43.6,125.6 46.1,120.4 48.5,115.6 51,111.3 53.5,107.4 56,104 58.5,100.9 60.9,98.1 63.4,95.8 65.9,93.8 68.4,92.1 70.9,90.8 73.3,89.8 75.8,89 78.3,88.6 80.8,88.4 83.3,88.5 85.7,88.8 88.2,89.4 90.7,90.2 93.2,91.1 95.7,92.3 98.1,93.7 100.6,95.2 103.1,96.9 105.6,98.7 108,100.6 110.5,102.7 113,104.8 115.5,107.1 118,109.4 120.4,111.7 122.9,114.2 125.4,116.6 127.9,119.1 130.4,121.6 132.8,124 135.3,126.5 137.8,128.9 140.3,131.3 142.8,133.6 145.2,135.8 147.7,138 150.2,140.1 152.7,142 155.2,143.8 157.6,145.5 160.1,147 162.6,148.4 165.1,149.6 167.5,150.6 170,151.4 172.5,152 175,152.3 177.5,152.4 179.9,152.2 182.4,151.8 184.9,151.1 187.4,150.1 189.9,148.8 192.3,147.1 194.8,145.1 197.3,142.8 199.8,140.1 202.3,137 204.7,133.6 207.2,129.7 209.7,125.4 212.2,120.7 214.7,115.6 217.1,110 219.6,103.9 222.1,97.3 224.6,90.3 227,82.7 229.5,74.6 232,66 234.5,56.8 237,47.1 239.4,36.8 241.9,25.9 244.4,14.4" fill="none" stroke="#2563c9" stroke-width="2.4" stroke-linejoin="round"/><line x1="54.8" y1="88.4" x2="107.6" y2="88.4" stroke="#c8324a" stroke-width="2"/><line x1="150.8" y1="152.4" x2="203.6" y2="152.4" stroke="#c8324a" stroke-width="2"/><circle cx="81.2" cy="88.4" r="3.6" fill="#c8324a"/><circle cx="177.2" cy="152.4" r="3.6" fill="#c8324a"/><text x="50" y="70.4" font-size="17" text-anchor="start" fill="#c8324a">lokal maximipunkt</text><text x="177.2" y="184" font-size="17" text-anchor="middle" fill="#c8324a">lokal minimipunkt</text></svg>
 :::
 
-Ett gemensamt namn för lokala maximi- och minimipunkter är **lokala
-extrempunkter**, och funktionsvärdet i en sådan punkt kallas **lokalt
-extremvärde**. Ordet "lokal" används eftersom det bara gäller i ett litet
-intervall kring punkten — kurvan kan mycket väl ha andra delar med större
-eller mindre funktionsvärden. I en lokal extrempunkt är derivatan
-(lutningen) lika med 0.
+::: tips "Lokal maximipunkt och lokal minimipunkt"
+- Vänder kurvan i en topp är punkten en **lokal maximipunkt**. Funktionsvärdet
+  där kallas ett **lokalt maximum**.
+- Vänder kurvan i en dal är punkten en **lokal minimipunkt**. Funktionsvärdet
+  där kallas ett **lokalt minimum**.
 
-::: formel "Terrasspunkt"
-Om en kurva planar ut i en punkt (tangenten blir vågrät) men sedan
-fortsätter i samma riktning som innan kallas punkten en **terrasspunkt**.
-Även i en terrasspunkt är derivatan (lutningen) lika med 0.
+Lokala maximum och minimum har det gemensamma namnet **lokala extremvärden**.
 :::
 
-Sammanfattningsvis gäller att om $f'(a) = 0$ så är punkten där $x = a$
-antingen en lokal maximipunkt, en lokal minimipunkt eller en
-terrasspunkt.
+En punkt har alltid två koordinater, medan ett extremvärde är ett enda tal. I
+figuren är $(1, 4)$ en lokal maximipunkt och det lokala maximumet är $4$. Den
+lokala minimipunkten är $(3, 2)$ och det lokala minimumet är $2$.
 
-Huruvida en punkt är en maximi-, minimi- eller terrasspunkt kallas
-punktens **karaktär**. Karaktären kan alltid bestämmas med hjälp av en
-**teckentabell**, där vi undersöker tecknet på $f'(x)$ strax till vänster
-och strax till höger om punkten (se exemplet nedan). Är funktionen en
-andragradsfunktion kan karaktären bestämmas snabbare, direkt utifrån
-tecknet framför $x^2$-termen: en positiv $x^2$-term ger en "glad" kurva
-och en minimipunkt, medan en negativ $x^2$-term ger en "sur" kurva och en
-maximipunkt.
+Ordet lokal betyder att vi bara jämför med punkter i närheten. Längst till
+höger i figuren når kurvan högre än $4$, men det ändrar inte att $(1, 4)$ är en
+lokal maximipunkt.
 
-## Bestämma extrempunkter och deras karaktär
+## Terrasspunkter
 
-::: tips "Bestämma extrempunkter och deras karaktär"
-1. Derivera den ursprungliga funktionen, sätt derivatan lika med 0 och lös
-   ekvationen. Det ger extrempunkternas $x$-koordinater.
-2. Sätt in $x$-värdena från steg 1 i den **ursprungliga** funktionen. Det
-   ger extrempunkternas $y$-koordinater.
-3. Bestäm punkternas karaktär med hjälp av en teckentabell.
+Derivatan kan vara noll utan att kurvan vänder. Kurvan planar ut så att
+tangenten blir vågrät, men fortsätter sedan åt samma håll som förut. En sådan
+punkt kallas en **terrasspunkt**. Ett exempel är origo på kurvan $y = x^3$.
+
+Derivatans tecken på var sida om punkten visar vilken sorts punkt det är, det
+vill säga vilken **karaktär** punkten har.
+
+::: figur
+<svg viewBox="8 0 280 226" width="336" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra punkter med vågrät tangent. I en maximipunkt är derivatan positiv före och negativ efter. I en minimipunkt är den negativ före och positiv efter. I en terrasspunkt har den samma tecken på båda sidor, antingen positivt eller negativt."><polyline points="24.6,78.4 26.2,75.5 27.9,72.6 29.5,69.9 31.2,67.3 32.8,64.8 34.5,62.4 36.1,60.1 37.8,57.9 39.4,55.7 41.1,53.7 42.7,51.8 44.4,50 46,48.2 47.7,46.6 49.3,45.1 50.9,43.7 52.6,42.3 54.2,41.1 55.9,40 57.5,38.9 59.2,38 60.8,37.2 62.5,36.4 64.1,35.8 65.8,35.2 67.4,34.8 69.1,34.4 70.7,34.2 72.4,34 74,34 75.6,34 77.3,34.2 78.9,34.4 80.6,34.8 82.2,35.2 83.9,35.8 85.5,36.4 87.2,37.2 88.8,38 90.5,38.9 92.1,40 93.8,41.1 95.4,42.3 97.1,43.7 98.7,45.1 100.3,46.6 102,48.2 103.6,50 105.3,51.8 106.9,53.7 108.6,55.7 110.2,57.9 111.9,60.1 113.5,62.4 115.2,64.8 116.8,67.3 118.5,69.9 120.1,72.6 121.8,75.5 123.4,78.4" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="49" y1="34" x2="99" y2="34" stroke="#c8324a" stroke-width="2.2"/><circle cx="74" cy="34" r="3.8" fill="#c8324a"/><text x="38" y="101" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="101" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="110" y="101" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="74" y="17" font-size="16" text-anchor="middle" fill="#1f2530">maximipunkt</text><polyline points="172.6,29.6 174.2,32.5 175.9,35.4 177.5,38.1 179.2,40.7 180.8,43.2 182.5,45.6 184.1,47.9 185.8,50.1 187.4,52.3 189.1,54.3 190.7,56.2 192.4,58 194,59.8 195.7,61.4 197.3,62.9 198.9,64.3 200.6,65.7 202.2,66.9 203.9,68 205.5,69.1 207.2,70 208.8,70.8 210.5,71.6 212.1,72.2 213.8,72.8 215.4,73.2 217.1,73.6 218.7,73.8 220.4,74 222,74 223.6,74 225.3,73.8 226.9,73.6 228.6,73.2 230.2,72.8 231.9,72.2 233.5,71.6 235.2,70.8 236.8,70 238.5,69.1 240.1,68 241.8,66.9 243.4,65.7 245.1,64.3 246.7,62.9 248.3,61.4 250,59.8 251.6,58 253.3,56.2 254.9,54.3 256.6,52.3 258.2,50.1 259.9,47.9 261.5,45.6 263.2,43.2 264.8,40.7 266.5,38.1 268.1,35.4 269.8,32.5 271.4,29.6" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="197" y1="74" x2="247" y2="74" stroke="#c8324a" stroke-width="2.2"/><circle cx="222" cy="74" r="3.8" fill="#c8324a"/><text x="186" y="101" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="101" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="258" y="101" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="222" y="17" font-size="16" text-anchor="middle" fill="#1f2530">minimipunkt</text><polyline points="29.2,210.9 30.7,207.7 32.1,204.7 33.6,202 35.1,199.4 36.6,197 38.1,194.8 39.6,192.8 41.1,191 42.6,189.3 44.1,187.7 45.6,186.3 47.1,185.1 48.6,184 50.1,183 51.6,182.1 53.1,181.3 54.6,180.7 56.1,180.1 57.6,179.6 59.1,179.2 60.5,178.9 62,178.6 63.5,178.4 65,178.3 66.5,178.2 68,178.1 69.5,178 71,178 72.5,178 74,178 75.5,178 77,178 78.5,178 80,177.9 81.5,177.8 83,177.7 84.5,177.6 86,177.4 87.5,177.1 88.9,176.8 90.4,176.4 91.9,175.9 93.4,175.3 94.9,174.7 96.4,173.9 97.9,173 99.4,172 100.9,170.9 102.4,169.7 103.9,168.3 105.4,166.7 106.9,165 108.4,163.2 109.9,161.2 111.4,159 112.9,156.6 114.4,154 115.9,151.3 117.3,148.3 118.8,145.1" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="49" y1="178" x2="99" y2="178" stroke="#c8324a" stroke-width="2.2"/><circle cx="74" cy="178" r="3.8" fill="#c8324a"/><text x="38" y="223" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="223" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="110" y="223" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="139" font-size="16" text-anchor="middle" fill="#1f2530">terrasspunkt</text><polyline points="177.2,145.1 178.7,148.3 180.1,151.3 181.6,154 183.1,156.6 184.6,159 186.1,161.2 187.6,163.2 189.1,165 190.6,166.7 192.1,168.3 193.6,169.7 195.1,170.9 196.6,172 198.1,173 199.6,173.9 201.1,174.7 202.6,175.3 204.1,175.9 205.6,176.4 207.1,176.8 208.5,177.1 210,177.4 211.5,177.6 213,177.7 214.5,177.8 216,177.9 217.5,178 219,178 220.5,178 222,178 223.5,178 225,178 226.5,178 228,178.1 229.5,178.2 231,178.3 232.5,178.4 234,178.6 235.5,178.9 236.9,179.2 238.4,179.6 239.9,180.1 241.4,180.7 242.9,181.3 244.4,182.1 245.9,183 247.4,184 248.9,185.1 250.4,186.3 251.9,187.7 253.4,189.3 254.9,191 256.4,192.8 257.9,194.8 259.4,197 260.9,199.4 262.4,202 263.9,204.7 265.3,207.7 266.8,210.9" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="197" y1="178" x2="247" y2="178" stroke="#c8324a" stroke-width="2.2"/><circle cx="222" cy="178" r="3.8" fill="#c8324a"/><text x="186" y="223" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="223" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="258" y="223" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="139" font-size="16" text-anchor="middle" fill="#1f2530">terrasspunkt</text></svg>
 :::
 
-::: exempel "Exempel 1 — Bestäm lokala extrempunkter och deras karaktär (Mellan)"
+::: tips "Punktens karaktär"
+Om $f'(a) = 0$ avgör derivatans tecken före och efter $x = a$ punktens
+karaktär:
+
+- Från $+$ till $-$ ger en **lokal maximipunkt**.
+- Från $-$ till $+$ ger en **lokal minimipunkt**.
+- Samma tecken på båda sidor ger en **terrasspunkt**.
+:::
+
+Ekvationen $f'(x) = 0$ ger alltså bara de punkter som kan vara
+extrempunkter. Vi måste också undersöka derivatans tecken.
+
+## Bestäm extrempunkter och deras karaktär
+
+::: tips "Så gör du"
+1. Derivera funktionen och lös ekvationen $f'(x) = 0$. Det ger punkternas
+   $x$-koordinater.
+2. Sätt in $x$-värdena i den **ursprungliga** funktionen $f(x)$. Det ger
+   punkternas $y$-koordinater.
+3. Gör en teckentabell och bestäm punkternas karaktär.
+:::
+
+::: exempel "Exempel 1 — Extrempunkten till en andragradsfunktion (Grund)"
 hjälpmedel: utan
-**Bestäm de lokala extrempunkterna och deras karaktär till funktionen**
+**Bestäm extrempunkten till funktionen $f(x) = 3x^2 - 6x + 2$ och avgör om den
+är en maximipunkt eller en minimipunkt.**
+
+::: handskrift
+typ: extrempunktandragrad
+:::
+
+::: textlosning
+Vi deriverar funktionen.
+
+$$
+f'(x) = 6x - 6
+$$
+
+Sedan löser vi ekvationen $f'(x) = 0$.
+
+$$
+\begin{aligned}
+6x - 6 &= 0 \\
+6x &= 6 \\
+x &= 1
+\end{aligned}
+$$
+
+Vi sätter in $x = 1$ i den ursprungliga funktionen för att få
+$y$-koordinaten.
+
+$$
+\begin{aligned}
+f(1) &= 3 \cdot 1^2 - 6 \cdot 1 + 2 \\
+&= 3 - 6 + 2 = -1
+\end{aligned}
+$$
+
+Till en andragradsfunktion behöver vi ingen teckentabell. Koefficienten framför
+$x^2$ är $3$. Den är positiv, så parabeln är glad och extrempunkten är en
+minimipunkt.
+
+**Svar:** $(1, -1)$ är en minimipunkt.
+:::
+:::
+
+::: exempel "Exempel 2 — Extrempunkter med teckentabell (Mellan)"
+hjälpmedel: utan
+**Bestäm de lokala extrempunkterna till funktionen
+$f(x) = x^3 - 6x^2 + 9x + 3$ och avgör deras karaktär.**
 
 ::: handskrift
 typ: extrempunkterkarak
 :::
 
 ::: textlosning
-$$
-f(x) = x^3 - 6x^2 + 9x + 3
-$$
-
-Steg 1: Vi deriverar funktionen, sätter derivatan lika med 0 och löser
-ekvationen för att få fram extrempunkternas $x$-koordinater.
+Vi deriverar funktionen.
 
 $$
 f'(x) = 3x^2 - 12x + 9
 $$
 
-$$
-f'(x) = 0 \quad \Rightarrow \quad 3x^2 - 12x + 9 = 0
-$$
-
-Vi delar båda led med 3 och löser med $pq$-formeln.
+Vi sätter derivatan lika med noll och dividerar båda led med $3$, så att
+*pq*-formeln går att använda.
 
 $$
-x^2 - 4x + 3 = 0
+\begin{aligned}
+3x^2 - 12x + 9 &= 0 \\
+x^2 - 4x + 3 &= 0
+\end{aligned}
 $$
 
 $$
@@ -106,122 +152,136 @@ x &= 2 \pm 1
 \end{aligned}
 $$
 
-vilket ger $x_1 = 1$ och $x_2 = 3$.
-
-Steg 2: Vi sätter in $x$-värdena i den ursprungliga funktionen för att få
-fram extrempunkternas $y$-koordinater.
+Nollställena är alltså $x_1 = 1$ och $x_2 = 3$. Vi sätter in dem i den
+ursprungliga funktionen för att få $y$-koordinaterna.
 
 $$
-f(1) = 1^3 - 6 \cdot 1^2 + 9 \cdot 1 + 3 = 7
+\begin{aligned}
+f(1) &= 1^3 - 6 \cdot 1^2 + 9 \cdot 1 + 3 \\
+&= 1 - 6 + 9 + 3 = 7 \\
+f(3) &= 3^3 - 6 \cdot 3^2 + 9 \cdot 3 + 3 \\
+&= 27 - 54 + 27 + 3 = 3
+\end{aligned}
 $$
 
-$$
-f(3) = 3^3 - 6 \cdot 3^2 + 9 \cdot 3 + 3 = 3
-$$
-
-Punkterna $(1, 7)$ och $(3, 3)$ har alltså derivatan 0.
-
-Steg 3: Vi bestämmer punkternas karaktär med en teckentabell. Vi sätter in
-ett valfritt värde mindre än 1 (till exempel $x = 0$), ett värde mellan 1 och 3
-(till exempel $x = 2$) och ett värde större än 3 (till exempel $x = 10$) i derivatan.
+Karaktären bestämmer vi med en teckentabell. Vi beräknar derivatan för ett
+$x$-värde i varje intervall, här $0$, $2$ och $4$.
 
 $$
-f'(0) = 3 \cdot 0^2 - 12 \cdot 0 + 9 = 9 > 0
+\begin{aligned}
+f'(0) &= 3 \cdot 0^2 - 12 \cdot 0 + 9 \\
+&= 9 > 0 \\
+f'(2) &= 3 \cdot 2^2 - 12 \cdot 2 + 9 \\
+&= 12 - 24 + 9 = -3 < 0 \\
+f'(4) &= 3 \cdot 4^2 - 12 \cdot 4 + 9 \\
+&= 48 - 48 + 9 = 9 > 0
+\end{aligned}
 $$
 
-$$
-f'(2) = 3 \cdot 2^2 - 12 \cdot 2 + 9 = -3 < 0
-$$
-
-$$
-f'(10) = 3 \cdot 10^2 - 12 \cdot 10 + 9 = 189 > 0
-$$
-
-| $x$ | $x < 1$ | $x = 1$ | $1 < x < 3$ | $x = 3$ | $x > 3$ |
-| --- | --- | --- | --- | --- | --- |
+| $x$ | | $1$ | | $3$ | |
+|:---:|:---:|:---:|:---:|:---:|:---:|
 | $f'(x)$ | $+$ | $0$ | $-$ | $0$ | $+$ |
 | $f(x)$ | $\nearrow$ | $7$ | $\searrow$ | $3$ | $\nearrow$ |
 
-Derivatans teckenväxling $+ \to 0 \to -$ vid $x = 1$ visar att $(1, 7)$ är
-en lokal maximipunkt, och teckenväxlingen $- \to 0 \to +$ vid $x = 3$
-visar att $(3, 3)$ är en lokal minimipunkt.
+Vid $x = 1$ går derivatan från plus till minus, så kurvan vänder i en topp.
+Vid $x = 3$ går den från minus till plus, så kurvan vänder i en dal.
 
 **Svar:** $(1, 7)$ är en lokal maximipunkt och $(3, 3)$ är en lokal
 minimipunkt.
 :::
 :::
 
-::: exempel "Exempel 2 — Extrempunkt till en andragradsfunktion (Grund)"
+::: exempel "Exempel 3 — Alla nollställen ger inte extrempunkter (Mellan)"
 hjälpmedel: utan
-**Bestäm extrempunkten och dess karaktär till funktionen**
+**Grafen till funktionen $f(x) = 3x^4 - 4x^3 + 1$ har två punkter där tangenten
+är vågrät. Bestäm punkternas koordinater och karaktär.**
 
 ::: handskrift
-typ: extrempunktandragrad
+typ: terrasspunktkarak
 :::
 
 ::: textlosning
-$$
-f(x) = 3x^2 - 6x + 2
-$$
-
-Vi deriverar funktionen, sätter derivatan lika med 0 och löser ekvationen
-för att få fram extrempunktens $x$-koordinat.
+Tangenten är vågrät där derivatan är noll. Vi deriverar och bryter ut $12x^2$.
 
 $$
-f'(x) = 6x - 6
+f'(x) = 12x^3 - 12x^2
 $$
 
 $$
-f'(x) = 0 \quad \Rightarrow \quad 6x - 6 = 0 \quad \Rightarrow \quad x = 1
+\begin{aligned}
+12x^3 - 12x^2 &= 0 \\
+12x^2(x - 1) &= 0
+\end{aligned}
 $$
 
-Vi sätter in $x = 1$ i den ursprungliga funktionen för att få fram
-extrempunktens $y$-koordinat.
+Produkten är noll när $x^2 = 0$ eller $x - 1 = 0$, alltså när $x_1 = 0$ och
+$x_2 = 1$. Vi beräknar $y$-koordinaterna.
 
 $$
-f(1) = 3 \cdot 1^2 - 6 \cdot 1 + 2 = -1
+\begin{aligned}
+f(0) &= 3 \cdot 0^4 - 4 \cdot 0^3 + 1 = 1 \\
+f(1) &= 3 \cdot 1^4 - 4 \cdot 1^3 + 1 = 0
+\end{aligned}
 $$
 
-Extrempunkten har alltså koordinaterna $(1, -1)$.
+Sedan beräknar vi derivatan för ett $x$-värde i varje intervall. Mellan $0$ och
+$1$ väljer vi $x = 0{,}5$.
 
-Eftersom $f(x)$ är en andragradsfunktion kan vi bestämma karaktären
-snabbare, utan teckentabell, genom tecknet framför $x^2$-termen.
-Koefficienten framför $x^2$ är 3, som är positiv, vilket ger en "glad"
-kurva och därmed en minimipunkt.
+$$
+\begin{aligned}
+f'(-1) &= 12 \cdot (-1)^3 - 12 \cdot (-1)^2 \\
+&= -12 - 12 = -24 < 0 \\
+f'(0{,}5) &= 12 \cdot 0{,}5^3 - 12 \cdot 0{,}5^2 \\
+&= 1{,}5 - 3 = -1{,}5 < 0 \\
+f'(2) &= 12 \cdot 2^3 - 12 \cdot 2^2 \\
+&= 96 - 48 = 48 > 0
+\end{aligned}
+$$
 
-**Svar:** $(1, -1)$ är en lokal minimipunkt.
+| $x$ | | $0$ | | $1$ | |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $f'(x)$ | $-$ | $0$ | $-$ | $0$ | $+$ |
+| $f(x)$ | $\searrow$ | $1$ | $\searrow$ | $0$ | $\nearrow$ |
+
+Vid $x = 0$ är derivatan negativ på båda sidor. Kurvan planar ut men fortsätter
+nedåt, så punkten är en terrasspunkt. Vid $x = 1$ går derivatan från minus till
+plus, så kurvan vänder i en dal.
+
+**Svar:** $(0, 1)$ är en terrasspunkt och $(1, 0)$ är en lokal minimipunkt.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
-::: sampunkt "Var derivatan är noll"
-- Där $f'(x) = 0$ är tangenten vågrät.
-- Punkten är då antingen en **lokal maximipunkt**, en **lokal minimipunkt** eller en **terrasspunkt**.
-- **Terrasspunkt:** kurvan planar ut men fortsätter sedan i samma riktning.
+::: sampunkt "Punkt och värde"
+- **Lokal maximipunkt:** kurvan vänder i en topp.
+- **Lokal minimipunkt:** kurvan vänder i en dal.
+- Punkterna kallas **lokala extrempunkter**.
+- Funktionsvärdet där är ett **lokalt extremvärde**: ett maximum eller ett
+  minimum.
 :::
 
-::: sampunkt "Extrempunkt och extremvärde"
-- Maximi- och minimipunkter kallas gemensamt **lokala extrempunkter**.
-- Funktionsvärdet i en sådan punkt är det **lokala extremvärdet**.
-- Ordet lokal betyder att det bara gäller i ett litet intervall kring punkten.
+::: sampunkt "Karaktär där $f'(x) = 0$"
+- Från $+$ till $-$: lokal maximipunkt.
+- Från $-$ till $+$: lokal minimipunkt.
+- Samma tecken på båda sidor: **terrasspunkt**. Kurvan planar ut men vänder
+  inte.
 :::
-
-::: sampunkt "Arbetsgång"
-1. Derivera, sätt $f'(x) = 0$ och lös ekvationen. Det ger $x$-koordinaterna.
-2. Sätt in $x$-värdena i den **ursprungliga** funktionen. Det ger $y$-koordinaterna.
-3. Bestäm punkternas karaktär med en teckentabell.
-:::
-
-::: sampunkt "Karaktär"
-- Teckenväxling $+ \to 0 \to -$ ger en **maximipunkt**.
-- Teckenväxling $- \to 0 \to +$ ger en **minimipunkt**.
-- Samma tecken på båda sidor ger en terrasspunkt.
-- Genväg för andragradsfunktioner: positiv $x^2$-term ger minimipunkt, negativ ger maximipunkt.
 
 ::: figur
-<svg viewBox="0 22 272 88" width="369" height="119" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Tre punkter dar derivatan ar 0 och tangenten vagrat. Maximipunkt med plus fore och minus efter, minimipunkt med minus fore och plus efter, terrasspunkt med plus pa bada sidor."><polyline points="11.6,69.2 12,68.4 12.4,67.7 12.8,67 13.2,66.3 13.6,65.6 14,65 14.4,64.3 14.8,63.6 15.2,63 15.7,62.3 16.1,61.7 16.5,61.1 16.9,60.5 17.3,59.8 17.7,59.3 18.1,58.7 18.5,58.1 18.9,57.5 19.3,57 19.7,56.4 20.1,55.9 20.5,55.3 20.9,54.8 21.3,54.3 21.7,53.8 22.1,53.3 22.5,52.8 22.9,52.3 23.3,51.9 23.7,51.4 24.2,50.9 24.6,50.5 25,50.1 25.4,49.6 25.8,49.2 26.2,48.8 26.6,48.4 27,48 27.4,47.7 27.8,47.3 28.2,46.9 28.6,46.6 29,46.2 29.4,45.9 29.8,45.6 30.2,45.3 30.6,45 31,44.7 31.4,44.4 31.9,44.1 32.3,43.8 32.7,43.6 33.1,43.3 33.5,43.1 33.9,42.8 34.3,42.6 34.7,42.4 35.1,42.2 35.5,42 35.9,41.8 36.3,41.6 36.7,41.5 37.1,41.3 37.5,41.2 37.9,41 38.3,40.9 38.7,40.8 39.1,40.7 39.5,40.6 39.9,40.5 40.4,40.4 40.8,40.3 41.2,40.2 41.6,40.2 42,40.1 42.4,40.1 42.8,40 43.2,40 43.6,40 44,40 44.4,40 44.8,40 45.2,40 45.6,40.1 46,40.1 46.4,40.2 46.8,40.2 47.2,40.3 47.6,40.4 48.1,40.5 48.5,40.6 48.9,40.7 49.3,40.8 49.7,40.9 50.1,41 50.5,41.2 50.9,41.3 51.3,41.5 51.7,41.6 52.1,41.8 52.5,42 52.9,42.2 53.3,42.4 53.7,42.6 54.1,42.8 54.5,43.1 54.9,43.3 55.3,43.6 55.7,43.8 56.2,44.1 56.6,44.4 57,44.7 57.4,45 57.8,45.3 58.2,45.6 58.6,45.9 59,46.2 59.4,46.6 59.8,46.9 60.2,47.3 60.6,47.7 61,48 61.4,48.4 61.8,48.8 62.2,49.2 62.6,49.6 63,50.1 63.4,50.5 63.8,50.9 64.3,51.4 64.7,51.9 65.1,52.3 65.5,52.8 65.9,53.3 66.3,53.8 66.7,54.3 67.1,54.8 67.5,55.3 67.9,55.9 68.3,56.4 68.7,57 69.1,57.5 69.5,58.1 69.9,58.7 70.3,59.3 70.7,59.8 71.1,60.5 71.5,61.1 71.9,61.7 72.4,62.3 72.8,63 73.2,63.6 73.6,64.3 74,65 74.4,65.6 74.8,66.3 75.2,67 75.6,67.7 76,68.4 76.4,69.2" fill="none" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><line x1="28" y1="40" x2="60" y2="40" stroke="#c8324a" stroke-width="1.8"/><circle cx="44" cy="40" r="3.4" fill="#c8324a"/><text x="14" y="46" text-anchor="middle" font-size="14" fill="#4a7d3a">+</text><text x="74" y="46" text-anchor="middle" font-size="14" fill="#4a7d3a">−</text><polyline points="103.6,40.8 104,41.6 104.4,42.3 104.8,43 105.2,43.7 105.6,44.4 106,45 106.4,45.7 106.8,46.4 107.2,47 107.7,47.7 108.1,48.3 108.5,48.9 108.9,49.5 109.3,50.2 109.7,50.7 110.1,51.3 110.5,51.9 110.9,52.5 111.3,53 111.7,53.6 112.1,54.1 112.5,54.7 112.9,55.2 113.3,55.7 113.7,56.2 114.1,56.7 114.5,57.2 114.9,57.7 115.3,58.1 115.8,58.6 116.2,59.1 116.6,59.5 117,59.9 117.4,60.4 117.8,60.8 118.2,61.2 118.6,61.6 119,62 119.4,62.3 119.8,62.7 120.2,63.1 120.6,63.4 121,63.8 121.4,64.1 121.8,64.4 122.2,64.7 122.6,65 123,65.3 123.4,65.6 123.9,65.9 124.3,66.2 124.7,66.4 125.1,66.7 125.5,66.9 125.9,67.2 126.3,67.4 126.7,67.6 127.1,67.8 127.5,68 127.9,68.2 128.3,68.4 128.7,68.5 129.1,68.7 129.5,68.8 129.9,69 130.3,69.1 130.7,69.2 131.1,69.3 131.5,69.4 132,69.5 132.4,69.6 132.8,69.7 133.2,69.8 133.6,69.8 134,69.9 134.4,69.9 134.8,70 135.2,70 135.6,70 136,70 136.4,70 136.8,70 137.2,70 137.6,69.9 138,69.9 138.4,69.8 138.8,69.8 139.2,69.7 139.6,69.6 140.1,69.5 140.5,69.4 140.9,69.3 141.3,69.2 141.7,69.1 142.1,69 142.5,68.8 142.9,68.7 143.3,68.5 143.7,68.4 144.1,68.2 144.5,68 144.9,67.8 145.3,67.6 145.7,67.4 146.1,67.2 146.5,66.9 146.9,66.7 147.3,66.4 147.7,66.2 148.2,65.9 148.6,65.6 149,65.3 149.4,65 149.8,64.7 150.2,64.4 150.6,64.1 151,63.8 151.4,63.4 151.8,63.1 152.2,62.7 152.6,62.3 153,62 153.4,61.6 153.8,61.2 154.2,60.8 154.6,60.4 155,59.9 155.4,59.5 155.8,59.1 156.3,58.6 156.7,58.1 157.1,57.7 157.5,57.2 157.9,56.7 158.3,56.2 158.7,55.7 159.1,55.2 159.5,54.7 159.9,54.1 160.3,53.6 160.7,53 161.1,52.5 161.5,51.9 161.9,51.3 162.3,50.7 162.7,50.2 163.1,49.5 163.5,48.9 163.9,48.3 164.4,47.7 164.8,47 165.2,46.4 165.6,45.7 166,45 166.4,44.4 166.8,43.7 167.2,43 167.6,42.3 168,41.6 168.4,40.8" fill="none" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><line x1="120" y1="70" x2="152" y2="70" stroke="#c8324a" stroke-width="1.8"/><circle cx="136" cy="70" r="3.4" fill="#c8324a"/><text x="106" y="76" text-anchor="middle" font-size="14" fill="#4a7d3a">−</text><text x="166" y="76" text-anchor="middle" font-size="14" fill="#4a7d3a">+</text><polyline points="193.7,82.6 194.1,81.6 194.5,80.6 195,79.6 195.4,78.7 195.8,77.7 196.3,76.8 196.7,76 197.1,75.1 197.5,74.3 198,73.5 198.4,72.7 198.8,71.9 199.3,71.2 199.7,70.5 200.1,69.8 200.5,69.1 201,68.5 201.4,67.8 201.8,67.2 202.3,66.6 202.7,66.1 203.1,65.5 203.5,65 204,64.5 204.4,64 204.8,63.5 205.3,63 205.7,62.6 206.1,62.2 206.6,61.7 207,61.3 207.4,61 207.8,60.6 208.3,60.2 208.7,59.9 209.1,59.6 209.6,59.3 210,59 210.4,58.7 210.8,58.4 211.3,58.2 211.7,58 212.1,57.7 212.6,57.5 213,57.3 213.4,57.1 213.8,56.9 214.3,56.8 214.7,56.6 215.1,56.5 215.6,56.3 216,56.2 216.4,56.1 216.8,55.9 217.3,55.8 217.7,55.7 218.1,55.7 218.6,55.6 219,55.5 219.4,55.4 219.8,55.4 220.3,55.3 220.7,55.3 221.1,55.2 221.6,55.2 222,55.1 222.4,55.1 222.9,55.1 223.3,55.1 223.7,55.1 224.1,55 224.6,55 225,55 225.4,55 225.9,55 226.3,55 226.7,55 227.1,55 227.6,55 228,55 228.4,55 228.9,55 229.3,55 229.7,55 230.1,55 230.6,55 231,55 231.4,55 231.9,55 232.3,54.9 232.7,54.9 233.1,54.9 233.6,54.9 234,54.9 234.4,54.8 234.9,54.8 235.3,54.7 235.7,54.7 236.2,54.6 236.6,54.6 237,54.5 237.4,54.4 237.9,54.3 238.3,54.3 238.7,54.2 239.2,54.1 239.6,53.9 240,53.8 240.4,53.7 240.9,53.5 241.3,53.4 241.7,53.2 242.2,53.1 242.6,52.9 243,52.7 243.4,52.5 243.9,52.3 244.3,52 244.7,51.8 245.2,51.6 245.6,51.3 246,51 246.4,50.7 246.9,50.4 247.3,50.1 247.7,49.8 248.2,49.4 248.6,49 249,48.7 249.5,48.3 249.9,47.8 250.3,47.4 250.7,47 251.2,46.5 251.6,46 252,45.5 252.5,45 252.9,44.5 253.3,43.9 253.7,43.4 254.2,42.8 254.6,42.2 255,41.5 255.5,40.9 255.9,40.2 256.3,39.5 256.7,38.8 257.2,38.1 257.6,37.3 258,36.5 258.5,35.7 258.9,34.9 259.3,34 259.7,33.2 260.2,32.3 260.6,31.3 261,30.4 261.5,29.4 261.9,28.4 262.3,27.4" fill="none" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><line x1="212" y1="55" x2="244" y2="55" stroke="#c8324a" stroke-width="1.8"/><circle cx="228" cy="55" r="3.4" fill="#c8324a"/><text x="204" y="45" text-anchor="middle" font-size="14" fill="#4a7d3a">+</text><text x="252" y="72" text-anchor="middle" font-size="14" fill="#4a7d3a">+</text><text x="44" y="104" text-anchor="middle" font-size="14" fill="#1f2530">maximipunkt</text><text x="136" y="104" text-anchor="middle" font-size="14" fill="#1f2530">minimipunkt</text><text x="228" y="104" text-anchor="middle" font-size="14" fill="#1f2530">terrasspunkt</text></svg>
+<svg class="sam-skala" style="--sam-fig-h: 15em" viewBox="8 0 280 226" width="336" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra punkter med vågrät tangent. I en maximipunkt är derivatan positiv före och negativ efter. I en minimipunkt är den negativ före och positiv efter. I en terrasspunkt har den samma tecken på båda sidor, antingen positivt eller negativt."><polyline points="24.6,78.4 26.2,75.5 27.9,72.6 29.5,69.9 31.2,67.3 32.8,64.8 34.5,62.4 36.1,60.1 37.8,57.9 39.4,55.7 41.1,53.7 42.7,51.8 44.4,50 46,48.2 47.7,46.6 49.3,45.1 50.9,43.7 52.6,42.3 54.2,41.1 55.9,40 57.5,38.9 59.2,38 60.8,37.2 62.5,36.4 64.1,35.8 65.8,35.2 67.4,34.8 69.1,34.4 70.7,34.2 72.4,34 74,34 75.6,34 77.3,34.2 78.9,34.4 80.6,34.8 82.2,35.2 83.9,35.8 85.5,36.4 87.2,37.2 88.8,38 90.5,38.9 92.1,40 93.8,41.1 95.4,42.3 97.1,43.7 98.7,45.1 100.3,46.6 102,48.2 103.6,50 105.3,51.8 106.9,53.7 108.6,55.7 110.2,57.9 111.9,60.1 113.5,62.4 115.2,64.8 116.8,67.3 118.5,69.9 120.1,72.6 121.8,75.5 123.4,78.4" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="49" y1="34" x2="99" y2="34" stroke="#c8324a" stroke-width="2.2"/><circle cx="74" cy="34" r="3.8" fill="#c8324a"/><text x="38" y="101" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="101" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="110" y="101" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="74" y="17" font-size="16" text-anchor="middle" fill="#1f2530">maximipunkt</text><polyline points="172.6,29.6 174.2,32.5 175.9,35.4 177.5,38.1 179.2,40.7 180.8,43.2 182.5,45.6 184.1,47.9 185.8,50.1 187.4,52.3 189.1,54.3 190.7,56.2 192.4,58 194,59.8 195.7,61.4 197.3,62.9 198.9,64.3 200.6,65.7 202.2,66.9 203.9,68 205.5,69.1 207.2,70 208.8,70.8 210.5,71.6 212.1,72.2 213.8,72.8 215.4,73.2 217.1,73.6 218.7,73.8 220.4,74 222,74 223.6,74 225.3,73.8 226.9,73.6 228.6,73.2 230.2,72.8 231.9,72.2 233.5,71.6 235.2,70.8 236.8,70 238.5,69.1 240.1,68 241.8,66.9 243.4,65.7 245.1,64.3 246.7,62.9 248.3,61.4 250,59.8 251.6,58 253.3,56.2 254.9,54.3 256.6,52.3 258.2,50.1 259.9,47.9 261.5,45.6 263.2,43.2 264.8,40.7 266.5,38.1 268.1,35.4 269.8,32.5 271.4,29.6" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="197" y1="74" x2="247" y2="74" stroke="#c8324a" stroke-width="2.2"/><circle cx="222" cy="74" r="3.8" fill="#c8324a"/><text x="186" y="101" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="101" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="258" y="101" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="222" y="17" font-size="16" text-anchor="middle" fill="#1f2530">minimipunkt</text><polyline points="29.2,210.9 30.7,207.7 32.1,204.7 33.6,202 35.1,199.4 36.6,197 38.1,194.8 39.6,192.8 41.1,191 42.6,189.3 44.1,187.7 45.6,186.3 47.1,185.1 48.6,184 50.1,183 51.6,182.1 53.1,181.3 54.6,180.7 56.1,180.1 57.6,179.6 59.1,179.2 60.5,178.9 62,178.6 63.5,178.4 65,178.3 66.5,178.2 68,178.1 69.5,178 71,178 72.5,178 74,178 75.5,178 77,178 78.5,178 80,177.9 81.5,177.8 83,177.7 84.5,177.6 86,177.4 87.5,177.1 88.9,176.8 90.4,176.4 91.9,175.9 93.4,175.3 94.9,174.7 96.4,173.9 97.9,173 99.4,172 100.9,170.9 102.4,169.7 103.9,168.3 105.4,166.7 106.9,165 108.4,163.2 109.9,161.2 111.4,159 112.9,156.6 114.4,154 115.9,151.3 117.3,148.3 118.8,145.1" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="49" y1="178" x2="99" y2="178" stroke="#c8324a" stroke-width="2.2"/><circle cx="74" cy="178" r="3.8" fill="#c8324a"/><text x="38" y="223" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="223" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="110" y="223" font-size="17" text-anchor="middle" fill="#1f2530">+</text><text x="74" y="139" font-size="16" text-anchor="middle" fill="#1f2530">terrasspunkt</text><polyline points="177.2,145.1 178.7,148.3 180.1,151.3 181.6,154 183.1,156.6 184.6,159 186.1,161.2 187.6,163.2 189.1,165 190.6,166.7 192.1,168.3 193.6,169.7 195.1,170.9 196.6,172 198.1,173 199.6,173.9 201.1,174.7 202.6,175.3 204.1,175.9 205.6,176.4 207.1,176.8 208.5,177.1 210,177.4 211.5,177.6 213,177.7 214.5,177.8 216,177.9 217.5,178 219,178 220.5,178 222,178 223.5,178 225,178 226.5,178 228,178.1 229.5,178.2 231,178.3 232.5,178.4 234,178.6 235.5,178.9 236.9,179.2 238.4,179.6 239.9,180.1 241.4,180.7 242.9,181.3 244.4,182.1 245.9,183 247.4,184 248.9,185.1 250.4,186.3 251.9,187.7 253.4,189.3 254.9,191 256.4,192.8 257.9,194.8 259.4,197 260.9,199.4 262.4,202 263.9,204.7 265.3,207.7 266.8,210.9" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><line x1="197" y1="178" x2="247" y2="178" stroke="#c8324a" stroke-width="2.2"/><circle cx="222" cy="178" r="3.8" fill="#c8324a"/><text x="186" y="223" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="223" font-size="17" text-anchor="middle" fill="#c8324a">0</text><text x="258" y="223" font-size="17" text-anchor="middle" fill="#1f2530">−</text><text x="222" y="139" font-size="16" text-anchor="middle" fill="#1f2530">terrasspunkt</text></svg>
 :::
+
+::: sampunkt "Så gör du"
+1. Derivera och lös $f'(x) = 0$. Det ger $x$-koordinaterna.
+2. Sätt in dem i $f(x)$. Det ger $y$-koordinaterna.
+3. Bestäm karaktären med en teckentabell.
+:::
+
+::: sampunkt "Andragradsfunktion"
+- Den har en enda extrempunkt.
+- Positiv koefficient framför $x^2$: minimipunkt.
+- Negativ koefficient framför $x^2$: maximipunkt.
 :::
 
 :::

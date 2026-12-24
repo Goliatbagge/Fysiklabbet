@@ -7,56 +7,58 @@ chapterNumber: 6
 section: '6.S'
 ---
 
-# Sammanfattning — Trigonometri
+# Sammanfattning: Trigonometri
 
 Det här kapitlet handlade om trigonometri i rätvinkliga trianglar och om
 vektorer. Du har lärt dig beräkna sidor och vinklar med tangens, sinus,
-cosinus och deras inversa funktioner, samt bestämma sträckor och vinklar
-mellan punkter i ett koordinatsystem med Pythagoras sats. Du har också
-lärt dig skillnaden mellan vektorer och skalärer, hur en vektors längd
-beräknas, och hur vektorer adderas, subtraheras och multipliceras med en
-skalär — både grafiskt och i koordinatform.
+cosinus och deras inversa funktioner, och att bestämma sträckor och
+vinklar i ett koordinatsystem. Du har också lärt dig skillnaden mellan
+vektorer och skalärer, hur en vektors längd beräknas och hur vektorer
+adderas, subtraheras och multipliceras med ett tal, både grafiskt och i
+koordinatform.
 
 ## Begrepp att kunna
 
-- **hypotenusa**: den längsta sidan i en rätvinklig triangel, sidan mitt
-  emot den räta vinkeln.
+**Trianglar och geometri**
+
+- **hypotenusa**: den längsta sidan i en rätvinklig triangel, mitt emot
+  den räta vinkeln.
 - **katet**: en av de två kortare sidorna i en rätvinklig triangel.
-- **motstående katet**: kateten som ligger mitt emot den aktuella
-  vinkeln.
-- **närliggande katet**: kateten som (tillsammans med hypotenusan)
-  bildar den aktuella vinkeln.
-- **tangens, sinus, cosinus (tan, sin, cos)**: trigonometriska
-  funktioner som beskriver förhållandet mellan två sidor i en rätvinklig
-  triangel för en given vinkel.
-- **inversa trigonometriska funktioner (tan⁻¹/arctan, sin⁻¹/arcsin,
-  cos⁻¹/arccos)**: används för att bestämma en vinkel när ett
-  sidoförhållande är känt.
-- **Pythagoras sats**: sambandet mellan kateterna och hypotenusan i en
-  rätvinklig triangel; används för sträckor i koordinatsystem och för
-  vektorers längd.
-- **l.e. och a.e. (längdenheter och areaenheter)**: beteckningar som
-  används när en sträcka respektive area saknar angiven enhet.
-- **storhet**: en egenskap som kan mätas, till exempel sträcka, hastighet eller
+- **motstående katet**: kateten mitt emot den aktuella vinkeln.
+- **närliggande katet**: kateten som tillsammans med hypotenusan bildar
+  den aktuella vinkeln.
+- **tangens, sinus och cosinus (tan, sin och cos)**: förhållandet mellan
+  två av sidorna i en rätvinklig triangel för en given vinkel.
+- **inversa funktioner ($\tan^{-1}$, $\sin^{-1}$ och $\cos^{-1}$)**: ger
+  vinkeln när förhållandet mellan två sidor är känt. De skrivs också
+  arctan, arcsin och arccos.
+- **linje**: saknar ändpunkter.
+- **stråle**: har en ändpunkt.
+- **sträcka**: har två ändpunkter och en bestämd längd.
+- **bisektris**: delar en vinkel i två lika stora vinklar.
+- **l.e. och a.e.**: längdenheter och areaenheter. De används när
+  uppgiften saknar enhet.
+
+**Vektorer**
+
+- **vektor**: en storhet med både storlek och riktning, till exempel
+  hastighet, kraft och acceleration. Den betecknas $\vec{u}$.
+- **skalär**: en storhet med bara storlek, till exempel massa, tid och
   temperatur.
-- **vektor**: en storhet som anges med både storlek och riktning, till exempel
-  hastighet, kraft och acceleration; betecknas $\vec{u}$.
-- **skalär**: en storhet som endast anges med storlek, till exempel massa, tid
-  och temperatur.
-- **vektorns längd (belopp) ($|\vec{u}|$)**: vektorns storlek, beräknas
-  med Pythagoras sats eller ur koordinatformen.
-- **motsatta vektorer**: vektorer med samma storlek men motsatt
-  riktning, till exempel $\vec{v}_2 = -\vec{v}_1$.
-- **parallella vektorer**: vektorer som har samma lutning, oavsett om de
-  är olika stora eller motriktade.
-- **resultant**: den vektor som fås när två (eller flera) vektorer
-  adderas, med polygonmetoden.
+- **vektorns längd**: skrivs $|\vec{u}|$ och utläses ”absolutbeloppet av
+  $u$”.
+- **parallella vektorer**: har samma lutning. De kan ha olika längd eller
+  motsatt riktning.
+- **motsatta vektorer**: är lika långa men har motsatt riktning. Den
+  motsatta vektorn till $\vec{v}$ skrivs $-\vec{v}$.
+- **resultant**: summan av två eller flera vektorer.
+- **koordinatform**: vektorn skriven med sina koordinater,
+  $\vec{u} = (a,\ b)$. Förflyttningen i *x*-led står först och
+  förflyttningen i *y*-led sist.
 
 ## Formler
 
-::: formel "Kapitlets formler"
-**Trigonometriska funktioner**
-
+::: formel "Trigonometriska funktioner"
 $$
 \tan v = \frac{\text{motstående katet}}{\text{närliggande katet}} = \frac{a}{b}
 $$
@@ -69,136 +71,149 @@ $$
 \cos v = \frac{\text{närliggande katet}}{\text{hypotenusa}} = \frac{b}{c}
 $$
 
-där *a* är motstående katet, *b* är närliggande katet och *c* är
-hypotenusan till vinkeln *v*.
+- $v$ = spetsig vinkel i en rätvinklig triangel
+- $a$ = motstående katet till $v$
+- $b$ = närliggande katet till $v$
+- $c$ = hypotenusa
+:::
 
-**Inversa trigonometriska funktioner**
-
+::: formel "Inversa funktioner"
 $$
 v = \tan^{-1}\left(\frac{a}{b}\right)
-\qquad
-v = \sin^{-1}\left(\frac{a}{c}\right)
-\qquad
-v = \cos^{-1}\left(\frac{b}{c}\right)
 $$
 
-där tan⁻¹ (arctan), sin⁻¹ (arcsin) och cos⁻¹ (arccos) är de inversa
-funktionerna till tan, sin respektive cos.
+$$
+v = \sin^{-1}\left(\frac{a}{c}\right)
+$$
 
-**Pythagoras sats**
+$$
+v = \cos^{-1}\left(\frac{b}{c}\right)
+$$
+:::
 
+::: formel "Pythagoras sats"
 $$
 a^2 + b^2 = c^2
 $$
 
-där *a* och *b* är kateterna och *c* är hypotenusan i en rätvinklig
-triangel.
+- $a$ = ena kateten
+- $b$ = andra kateten
+- $c$ = hypotenusa
+:::
 
-**Triangelns area**
-
+::: formel "Triangelns area"
 $$
 A = \frac{b \cdot h}{2}
 $$
 
-där *b* är basen och *h* är höjden mot basen.
-
-**Vektorns längd i koordinatform**
-
-$$
-|\vec{u}| = \sqrt{a_x^2 + a_y^2}
-$$
-
-där $\vec{u} = (a_x,\ a_y)$.
-
-**Subtraktion av vektorer**
-
-$$
-\vec{u} - \vec{v} = \vec{u} + (-\vec{v})
-$$
-
-där subtraktionen skrivs om som en addition av den motsatta vektorn
-$-\vec{v}$.
+- $A$ = area
+- $b$ = bas
+- $h$ = höjd mot basen
 :::
 
-## Viktiga samband och metoder
+::: formel "Vektorer i koordinatform"
+För vektorerna $\vec{u} = (a,\ b)$ och $\vec{v} = (c,\ d)$ och talet $k$
+gäller
 
-- Välj rätt trigonometrisk funktion utifrån vilka två sidor (eller sida
-  och vinkel) som är kända eller efterfrågade: tangens kopplar ihop de
-  två kateterna, sinus kopplar motstående katet och hypotenusa, cosinus
-  kopplar närliggande katet och hypotenusa.
-- Sök en vinkel med den *inversa* funktionen (tan⁻¹, sin⁻¹ eller cos⁻¹)
-  — inte med den vanliga funktionen — när sidoförhållandet redan är
-  känt.
-- Rita alltid en skiss och markera vilken sida som är motstående
-  respektive närliggande katet till den aktuella vinkeln innan du väljer
-  formel — annars är det lätt att blanda ihop tan, sin och cos.
-- Är triangeln inte rätvinklig: rita in höjden mot en av sidorna för att
-  bilda en rätvinklig deltriangel, beräkna höjden med sinus och sätt
-  sedan in den i triangelns areaformel.
-- Sträckan och vinkeln mellan två punkter i ett koordinatsystem bestäms
-  genom att bilda en rätvinklig triangel med kateterna längs *x*- och
-  *y*-led: sträckan (hypotenusan) fås med Pythagoras sats, vinkeln mot
-  *x*-axeln fås med tangens.
-- Saknar en sträcka enhet i uppgiften: svara i l.e. (längdenheter);
-  motsvarande gäller area i a.e. (areaenheter).
-- En vektor kan parallellförflyttas utan att ändras — det är storleken
-  och riktningen som avgör om två vektorer är samma vektor, inte var i
-  planet de ritas.
-- Vid addition av vektorer: parallellförflytta den ena vektorn så att
-  den startar vid den andras spets (polygonmetoden); resultanten dras
-  sedan från startpunkten till den slutliga spetsen.
-- Vid subtraktion $\vec{u} - \vec{v}$: rita den motsatta vektorn
-  $-\vec{v}$ (lika lång men motriktad mot $\vec{v}$) och addera den till
-  $\vec{u}$ som vanligt.
-- Multiplikation av en vektor med en skalär ändrar bara vektorns storlek
-  (och, om skalären är negativ, dess riktning) — aldrig dess lutning.
-- En sträckas eller en vektors längd är alltid positiv: bortse från den
-  negativa lösningen när du löser ut roten i Pythagoras sats.
-- I koordinatform motsvarar en vektors koordinater precis kateternas
-  längd i den rätvinkliga triangel som bildas — därför fungerar samma
-  formel, $|\vec{u}| = \sqrt{a_x^2 + a_y^2}$, oavsett om koordinaterna är
-  negativa.
+$$
+|\vec{u}| = \sqrt{a^2 + b^2}
+$$
+
+$$
+\vec{u} + \vec{v} = (a + c,\ b + d)
+$$
+
+$$
+\vec{u} - \vec{v} = (a - c,\ b - d)
+$$
+
+$$
+k\vec{u} = (k \cdot a,\ k \cdot b)
+$$
+:::
+
+## Samband och metoder
+
+**Beräkna sidor och vinklar**
+
+- **Rita en skiss** och markera hypotenusan, motstående katet och
+  närliggande katet innan du väljer funktion.
+- **Välj funktion efter sidorna.** Tangens innehåller de två kateterna,
+  sinus motstående katet och hypotenusan, cosinus närliggande katet och
+  hypotenusan.
+- **Söks en vinkel** används den inversa funktionen: $\tan^{-1}$,
+  $\sin^{-1}$ eller $\cos^{-1}$.
+- **Står den sökta sidan i nämnaren:** multiplicera båda led med den, och
+  dividera sedan.
+- **Sinus och cosinus för en spetsig vinkel är alltid mindre än 1**,
+  eftersom hypotenusan är längst. Tangens kan bli större än 1.
+- **Triangelns area när höjden saknas:** rita höjden, så bildas en
+  rätvinklig triangel. Beräkna höjden med trigonometri och sätt in den i
+  areaformeln.
+
+**Koordinatsystem**
+
+- **Avståndet mellan två punkter** är hypotenusan i en rätvinklig
+  triangel med kateterna $\Delta x$ och $\Delta y$. Det beräknas med
+  Pythagoras sats.
+- **Vinkeln mot *x*-axeln** ligger vid den vågräta kateten:
+  $\tan v = \dfrac{\Delta y}{\Delta x}$.
+- **Vinkeln mot *y*-axeln** ligger vid den lodräta kateten:
+  $\tan v = \dfrac{\Delta x}{\Delta y}$.
+- $\Delta x$ och $\Delta y$ är här kateternas längder och räknas som
+  positiva.
+
+**Vektorer**
+
+- **En vektor får parallellförflyttas.** Storleken och riktningen avgör
+  vilken vektor det är, inte platsen.
+- **Addition:** låt den ena vektorn börja där den andra slutar.
+  Resultanten går från den första vektorns start till den sistas spets.
+  Det kallas polygonmetoden.
+- **Subtraktion:** vänd den vektor som ska dras bort och addera,
+  $\vec{u} - \vec{v} = \vec{u} + (-\vec{v})$.
+- **Multiplikation med ett tal** ändrar längden. Är talet negativt blir
+  riktningen den motsatta.
+- **Vektorn från $A$ till $B$** är slutpunktens koordinater minus
+  startpunktens.
+- **Koordinaterna är kateter** när längden beräknas. Skriv negativa
+  koordinater inom parentes, till exempel $(-5)^2 = 25$.
 
 ## Figurer värda att minnas
 
-Grundfiguren för all trigonometri i kapitlet: en rätvinklig triangel med
-kateterna *a* och *b*, hypotenusan *c* och vinkeln *v*. Det är denna
-uppställning tan, sin, cos och Pythagoras sats bygger på:
+Den rätvinkliga triangeln med kateterna $a$ och $b$, hypotenusan $c$ och
+vinkeln $v$ är grunden för tangens, sinus, cosinus och Pythagoras sats:
 
 ::: figur
 <svg viewBox="36 28 212 128" width="288" height="174" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rätvinklig triangel med den lodräta kateten a, den vågräta kateten b, hypotenusan c och vinkeln v nere till höger."><polygon points="60,40 60,130 240,130" fill="none" stroke="#1f2530" stroke-width="1.5"/><polyline points="60.0,118.0 72.0,118.0 72.0,130.0" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M218.0,130.0 A22,22 0 0 1 220.3,120.2" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="48" y="90" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="150" y="148" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="158" y="76" font-size="14" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="196" y="124" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">v</tspan></text></svg>
 :::
 
-Så här adderas två vektorer med polygonmetoden: den ena vektorn
-parallellförflyttas till den andras spets, och resultanten
-$\vec{w} = \vec{u} + \vec{v}$ dras från startpunkten till den nya
-slutpunkten:
+Vektorerna $\vec{u} = (5,\ 1)$ och $\vec{v} = (2,\ 3)$ adderas med
+polygonmetoden. Resultanten är $\vec{w} = (7,\ 4)$:
 
 ::: figur
-<svg viewBox="6 -4 302 92" width="410" height="125" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Samma kedja där resultanten w lika med u plus v är dragen som en röd pil från startpunkten av u till slutpunkten av v."><line x1="0" y1="0" x2="0" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="22" y1="0" x2="22" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="242" y1="0" x2="242" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="264" y1="0" x2="264" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="286" y1="0" x2="286" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="286" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="22" x2="286" y2="22" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="44" x2="286" y2="44" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="66" x2="286" y2="66" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="14.0" y1="26.0" x2="180.0" y2="26.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(190.0,26.0) rotate(0.0)" fill="#1f2530"/><text x="100" y="16" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">u</tspan></text><line x1="96.0" y1="2" x2="104.0" y2="2" stroke="#1f2530" stroke-width="1"/><polygon points="107.0,2 103.0,0 103.0,4" fill="#1f2530"/><line x1="190.0" y1="26.0" x2="290.0" y2="26.0" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(300.0,26.0) rotate(0.0)" fill="#1f2530"/><text x="246" y="16" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">v</tspan></text><line x1="242.0" y1="2" x2="250.0" y2="2" stroke="#1f2530" stroke-width="1"/><polygon points="253.0,2 249.0,0 249.0,4" fill="#1f2530"/><line x1="14.0" y1="56.0" x2="290.0" y2="56.0" stroke="#c8324a" stroke-width="2.6" stroke-linecap="butt"/><polygon points="0,0 -10,4.5 -10,-4.5" transform="translate(300.0,56.0) rotate(0.0)" fill="#c8324a"/><text x="150" y="80" font-size="14" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">w</tspan> = <tspan font-style="italic">u</tspan> + <tspan font-style="italic">v</tspan></text><line x1="126" y1="66" x2="134" y2="66" stroke="#c8324a" stroke-width="1"/><polygon points="137,66 133,64 133,68" fill="#c8324a"/><line x1="152" y1="66" x2="160" y2="66" stroke="#c8324a" stroke-width="1"/><polygon points="163,66 159,64 159,68" fill="#c8324a"/><line x1="178" y1="66" x2="186" y2="66" stroke="#c8324a" stroke-width="1"/><polygon points="189,66 185,64 185,68" fill="#c8324a"/></svg>
+<svg viewBox="-6 -6 228 156" width="308" height="211" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Vektorn u går 5 rutor åt höger och 1 ruta uppåt. Vektorn v börjar vid spetsen av u och går 2 rutor åt höger och 3 rutor uppåt. Resultanten w går från startpunkten av u till spetsen av v, 7 rutor åt höger och 4 rutor uppåt."><line x1="0" y1="0" x2="0" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="0" x2="24" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="48" y1="0" x2="48" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="96" y1="0" x2="96" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="120" y1="0" x2="120" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="168" y1="0" x2="168" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="192" y1="0" x2="192" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="216" y1="0" x2="216" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="0" x2="216" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="24" x2="216" y2="24" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="48" x2="216" y2="48" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="72" x2="216" y2="72" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="96" x2="216" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="120" x2="216" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0" y1="144" x2="216" y2="144" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="24" y1="120" x2="192" y2="120" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="192" y1="120" x2="192" y2="24" stroke="#1f2530" stroke-width="1.2" stroke-dasharray="5 4"/><line x1="24" y1="120" x2="134.2" y2="98" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="144,96 135.1,102.4 133.3,93.5" fill="#1f2530"/><line x1="144" y1="96" x2="186.5" y2="32.3" stroke="#1f2530" stroke-width="2.2" stroke-linecap="butt"/><polygon points="192,24 190.2,34.8 182.7,29.8" fill="#1f2530"/><line x1="24" y1="120" x2="183.3" y2="29" stroke="#c8324a" stroke-width="2.2" stroke-linecap="butt"/><polygon points="192,24 185.6,32.9 181.1,25.1" fill="#c8324a"/><circle cx="24" cy="120" r="3" fill="#1f2530"/><line x1="144" y1="116" x2="144" y2="124" stroke="#1f2530" stroke-width="1.4"/><line x1="188" y1="96" x2="196" y2="96" stroke="#1f2530" stroke-width="1.4"/><text x="84" y="137" font-size="14" text-anchor="middle" fill="#1f2530">5</text><text x="168" y="137" font-size="14" text-anchor="middle" fill="#1f2530">2</text><text x="199" y="113" font-size="14" fill="#1f2530">1</text><text x="199" y="65" font-size="14" fill="#1f2530">3</text><text x="112" y="92" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">u</tspan></text><line x1="106.5" y1="77" x2="114.5" y2="77" stroke="#2563c9" stroke-width="1.1"/><polygon points="118.5,77 113.5,74.8 113.5,79.2" fill="#2563c9"/><text x="179" y="78" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">v</tspan></text><line x1="173.5" y1="63" x2="181.5" y2="63" stroke="#2563c9" stroke-width="1.1"/><polygon points="185.5,63 180.5,60.8 180.5,65.2" fill="#2563c9"/><text x="84" y="60" font-size="15" text-anchor="middle" fill="#c8324a"><tspan font-style="italic">w</tspan></text><line x1="77.5" y1="45" x2="87.5" y2="45" stroke="#c8324a" stroke-width="1.1"/><polygon points="91.5,45 86.5,42.8 86.5,47.2" fill="#c8324a"/></svg>
 :::
 
 ## Inför provet
 
-- Kan du namnge hypotenusa, motstående katet och närliggande katet till
-  en given vinkel i en rätvinklig triangel?
-- Kan du ställa upp och beräkna tan, sin och cos för en vinkel utifrån
-  sidornas längd?
-- Vet du hur du väljer rätt trigonometrisk funktion beroende på vilka
-  sidor och vinklar som är kända?
-- Kan du använda de inversa funktionerna (tan⁻¹, sin⁻¹, cos⁻¹) för att
-  bestämma en okänd vinkel?
-- Kan du beräkna arean av en triangel som inte är rätvinklig genom att
-  först bestämma höjden med trigonometri?
-- Kan du bestämma sträckan och vinkeln mellan två punkter i ett
-  koordinatsystem genom att bilda en rätvinklig triangel och använda
-  Pythagoras sats respektive tangens?
-- Vet du skillnaden mellan en vektor och en skalär, och kan du ge
-  exempel på var och en?
-- Kan du avgöra om två vektorer är samma, motsatta eller parallella
-  utifrån storlek och riktning?
-- Kan du beräkna en vektors längd (belopp), både grafiskt med Pythagoras
-  sats och ur koordinatformen $|\vec{u}| = \sqrt{a_x^2 + a_y^2}$?
-- Kan du addera och subtrahera vektorer grafiskt med polygonmetoden?
-- Vet du vad som händer med en vektors storlek och riktning när den
-  multipliceras med en positiv respektive negativ skalär?
+- Kan du peka ut hypotenusan, motstående katet och närliggande katet till
+  en given vinkel?
+- Kan du välja mellan tangens, sinus och cosinus utifrån vilka sidor och
+  vinklar som är kända?
+- Kan du beräkna en okänd sida, även när den står i nämnaren?
+- Kan du bestämma en vinkel med $\tan^{-1}$, $\sin^{-1}$ eller
+  $\cos^{-1}$?
+- Kan du beräkna arean av en triangel genom att först bestämma höjden med
+  trigonometri?
+- Kan du bestämma avståndet mellan två punkter i ett koordinatsystem, och
+  vinkeln mellan sträckan och en axel?
+- Kan du förklara skillnaden mellan en vektor och en skalär och ge
+  exempel?
+- Kan du avgöra om två vektorer är lika, motsatta eller parallella?
+- Kan du addera och subtrahera vektorer grafiskt?
+- Vet du vad som händer med en vektor när den multipliceras med ett
+  positivt eller negativt tal?
+- Kan du skriva en vektor i koordinatform och räkna med koordinaterna?
+- Kan du beräkna en vektors längd, både ur ett rutnät och ur
+  koordinatformen?

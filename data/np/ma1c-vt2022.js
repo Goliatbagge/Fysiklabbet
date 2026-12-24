@@ -34,11 +34,11 @@ window.NP_PROV['ma1c-vt2022'] = {
         '(Skolverket/PRIM-gruppen — provet är frisläppt och återanvänds inte). ' +
         'Välj en uppgift, lös den själv, och klicka sedan fram lösningen ett steg i taget. ' +
         'Varje steg förklarar både vad som görs och varför.',
-    kravgranser: 'Provet (delprov B–D) ger totalt högst 70 poäng. Poängen skrivs (E/C/A) — ' +
+    kravgranser: 'Provet (delprov B–D) ger totalt högst 70 poäng. Poängen skrivs (E/C/A) — ' +
         'till exempel betyder (1/0/1) att uppgiften kan ge 1 E-poäng och 1 A-poäng. ' +
-        'Gräns för provbetyget: E minst 14 poäng · D minst 27 poäng varav 12 på lägst C-nivå · ' +
-        'C minst 35 poäng varav 18 på lägst C-nivå · B minst 46 poäng varav 6 på A-nivå · ' +
-        'A minst 55 poäng varav 11 på A-nivå.',
+        'Gräns för provbetyget: E minst 14 poäng · D minst 27 poäng varav 12 på lägst C-nivå · ' +
+        'C minst 35 poäng varav 18 på lägst C-nivå · B minst 46 poäng varav 6 på A-nivå · ' +
+        'A minst 55 poäng varav 11 på A-nivå.',
     delprov: {
         B: {
             tid: '60 minuter',
@@ -1044,14 +1044,14 @@ window.NP_PROV['ma1c-vt2022'] = {
             nr: 27, del: 'D', poang: [0, 2, 0], omrade: 'Procent — årlig förändringsfaktor',
             genomgangar: ['ma1c-3.3', 'ma1c-2.10'],
             endastSvar: false,
-            fraga: 'Moa har en bil som hon köpt för $230\\,000$ kr. Hon säljer bilen efter 6 år ' +
+            fraga: 'Moa har en bil som hon köpt för $230\\,000$ kr. Hon säljer bilen efter 6 år ' +
                 'för $157\\,000$ kr. Hur mycket har bilens värde minskat procentuellt i genomsnitt per år?',
             figur: null,
             steg: [
                 {
                     rubrik: 'Teckna den totala förändringsfaktorn',
                     varfor: 'Värdeminskningen sker med samma procent varje år — då multipliceras värdet ' +
-                        'med samma förändringsfaktor $a$ sex gånger. Den totala förändringen på 6 år är ' +
+                        'med samma förändringsfaktor $a$ sex gånger. Den totala förändringen på 6 år är ' +
                         'kvoten mellan slutvärde och startvärde.',
                     text: '$$a^6 = \\dfrac{157\\,000}{230\\,000} \\approx 0{,}6826$$',
                 },

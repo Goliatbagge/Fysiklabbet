@@ -25,25 +25,46 @@ Vi kan skriva ett uttryck för kostnaden att hyra studion i *x* timmar som
 $800 + 150 \cdot x$ eller $800 + 150x$.
 
 Vi ska nu titta på uttrycket $800 + 150x$ och gå igenom vad de olika
-delarna heter. Lär dig de fetmarkerade begreppen i högra kolumnen!
+delarna heter. Lär dig de fetmarkerade begreppen i tabellen!
 
 ::: formel "Uttryckets delar"
-| Innehåll | Förklaring | Begrepp |
-| --- | --- | --- |
-| $x$ | bokstaven | **variabel** |
-| 150 | "talet framför $x$", talet som multipliceras med variabeln | **koefficient** |
-| $150x$ | hela termen som innehåller variabeln | **variabelterm** |
-| 800 | termen som bara består av ett tal | **konstantterm** |
+| Begrepp | I uttrycket $800 + 150x$ |
+| --- | --- |
+| **variabel** | $x$, bokstaven som kan stå för olika tal |
+| **koefficient** | 150, "talet framför $x$", som multipliceras med variabeln |
+| **variabelterm** | $150x$, hela termen som innehåller variabeln |
+| **konstantterm** | 800, termen som bara består av ett tal |
 :::
 
-Kostnaden för att hyra studion i exempelvis 12 timmar beräknar vi genom att
-sätta $x = 12$ och sätta in i formeln $800 + 150x$:
+Tecknet framför en term hör till termen. I uttrycket $20 - 3x$ är
+koefficienten alltså $-3$ och konstanttermen 20.
+
+Vad kostar det att hyra studion i till exempel 12 timmar? Då ersätter vi $x$
+med 12 i uttrycket $800 + 150x$ och räknar ut:
 
 $$
 800 + 150 \cdot 12 = 800 + 1\,800 = 2\,600
 $$
 
-Kostnaden blir alltså 2 600 kr, där 2 600 kallas uttryckets **värde**.
+Kostnaden blir alltså 2 600 kr. Talet 2 600 kallas uttryckets **värde** när
+$x = 12$.
+
+## Från ord till uttryck
+
+När du tecknar ett uttryck översätter du text till matematik. Tabellen visar
+hur vanliga formuleringar skrivs, om talet vi utgår från är $x$:
+
+| Med ord | Uttryck |
+| --- | --- |
+| 5 mer än $x$ | $x + 5$ |
+| 5 mindre än $x$ | $x - 5$ |
+| dubbelt så mycket som $x$ | $2x$ |
+| hälften av $x$ | $\dfrac{x}{2}$ |
+| 3 gånger summan av $x$ och 4 | $3(x + 4)$ |
+
+Se upp med "5 mindre än $x$". Femman nämns först, men det är från $x$ som vi
+subtraherar, så uttrycket är $x - 5$ och inte $5 - x$. På sista raden behövs
+parentesen, eftersom det är hela summan som ska multipliceras med 3.
 
 ::: exempel "Exempel 1 — Teckna uttryck för ålder (Mellan)"
 hjälpmedel: utan
@@ -63,7 +84,8 @@ för 12 år sedan.
 **b)** Linn är $x$ år nu. För 4 år sedan var hon $(x - 4)$ år. Albin är
 alltså 3 gånger så gammal som det, det vill säga Albin är $3(x - 4)$ år.
 
-Faktorer framför parenteser multiplicerar vi in med varje term:
+Uttrycket kan också skrivas utan parentes. Då multiplicerar vi trean med
+varje term i parentesen (mer om detta i avsnitt 2.3):
 
 $$
 3(x - 4) = 3x - 12
@@ -75,14 +97,14 @@ $$
 
 ::: exempel "Exempel 2 — Tolka uttryck (Grund)"
 hjälpmedel: utan
-**Äpplen kostar $a$ kr/st och päron $b$ kr/st. Tolka<br>a)&nbsp;$3a + 4b$&emsp;&emsp;b)&nbsp;$10a - 7b$**
+**Äpplen kostar $a$ kr/st och päron $b$ kr/st. Tolka uttrycket<br>a)&nbsp;$3a + 4b$&emsp;&emsp;b)&nbsp;$10a - 7b$**
 
 ::: handskrift
 typ: tolkauttryck
 :::
 
 ::: textlosning
-**a)** Tre äpplen kostar $3a$ kr och fyra päron kostar $4b$ kr — summan är
+**a)** Tre äpplen kostar $3a$ kr och fyra päron kostar $4b$ kr. Summan är
 den totala kostnaden.
 
 **Svar:** Kostnaden för 3 äpplen och 4 päron.
@@ -95,7 +117,7 @@ den totala kostnaden.
 
 ::: exempel "Exempel 3 — Beräkna uttryckets värde (Grund)"
 hjälpmedel: utan
-**Beräkna värdet för $20 - 3x$ om<br>a)&nbsp;$x = 4$&emsp;&emsp;b)&nbsp;$x = -5$**
+**Beräkna värdet av $20 - 3x$ när<br>a)&nbsp;$x = 4$&emsp;&emsp;b)&nbsp;$x = -5$**
 
 ::: handskrift
 typ: uttryckvarde
@@ -110,8 +132,8 @@ $$
 
 **Svar:** 8
 
-**b)** Ersätt $x$ med −5 — tänk på teckenreglerna (minus gånger minus ger
-plus):
+**b)** Ersätt $x$ med $-5$. Sätt parentes runt det negativa talet och tänk på
+teckenreglerna (minus gånger minus ger plus):
 
 $$
 20 - 3 \cdot (-5) = 20 + 15 = 35
@@ -125,7 +147,8 @@ $$
 
 ::: sampunkt "Uttryckets delar"
 - **Variabel**: bokstaven, till exempel $x$.
-- **Koefficient**: talet framför variabeln, det som multipliceras med den.
+- **Koefficient**: talet framför variabeln. Tecknet följer med, så
+  $20 - 3x$ har koefficienten $-3$.
 - **Variabelterm**: hela termen som innehåller variabeln, som $150x$.
 - **Konstantterm**: termen som bara är ett tal, som 800.
 :::
@@ -146,9 +169,9 @@ $$
 :::
 
 ::: sampunkt "Ord som blir räknesätt"
-- "gånger så gammal" betyder multiplikation.
-- "för 4 år sedan" betyder subtraktion, alltså $x - 4$.
-- Gäller det en hel förändrad storhet: sätt **parentes**, som
-  $3(x - 4)$.
+- "3 gånger så gammal" betyder multiplikation, $3x$.
+- "för 4 år sedan" och "4 mindre än $x$" betyder subtraktion, $x - 4$.
+- Ska en hel summa eller differens multipliceras behövs en **parentes**,
+  som i $3(x - 4)$.
 :::
 :::

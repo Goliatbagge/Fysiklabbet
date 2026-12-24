@@ -29,6 +29,7 @@
     <script>document.write('<scr' + 'ipt src="data/teori/bundle.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="hjalpmedel.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="radbrytning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="formelpassning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
@@ -90,13 +91,6 @@
                     '$1<span class="delupp-bokstav">$2)&nbsp;$3</span>')
                 .replace(/(^|[\s>;])([a-h])\)(?:&nbsp;|\u00a0|[ \t])(?=[0-9A-Za-zÅÄÖåäöÉé])/g,
                     '$1$2)&nbsp;')
-                // Tal + procent/promille: hårt mellanslag, så att "100" och "%"
-                // aldrig hamnar på var sin rad (påpekat 2026-11-09 i ma1c-3.2). En
-                // inline-formel före tecknet ("$p$ %") är en inline-ruta, och där
-                // räcker inte NBSP: den limmas ihop med tecknet i en nowrap-span.
-                .replace(/(\d)(?:[ \t]|&nbsp;|\u00a0)+([%‰])/g, '$1&nbsp;$2')
-                .replace(/(@@LABMATH(\d+)@@)(?:[ \t]|&nbsp;|\u00a0)+([%‰])/g, (m, ph, i, t) =>
-                    tokens[+i].startsWith('$$') ? m : '<span class="math-paren">' + ph + '&nbsp;' + t + '</span>')
                 // Parentes + formel och formel + bindestreck + efterled limmas ihop
                 // mot platshållarna, aldrig mot den återställda texten. Ett mönster
                 // som letar "$…$" i löptext vet inte vilka dollartecken som öppnar
@@ -108,6 +102,9 @@
                     tokens[+i].startsWith('$$') ? m : '<span class="math-paren">(' + sp + ph + '</span>')
                 .replace(/(@@LABMATH(\d+)@@)-([a-zA-Zåäöé]+)/g, (m, ph, i, w) =>
                     tokens[+i].startsWith('$$') ? m : '<span class="var-compound">' + ph + '-' + w + '</span>')).join('');
+            // Tal + enhet hålls ihop, och luckan mellan deluppgifter ger inget
+            // indrag efter en radbrytning (radbrytning.js, delas av sidorna).
+            html = window.RADBRYTNING.hallIhop(html, tokens);
             html = html.replace(/@@LABMATH(\d+)@@/g, (_, i) => tokens[+i]);
             // Skydda attributvärden (data-tip="…<em>s-t</em>-graf…") från
             // nowrap-omslagen nedan: en <span class="…"> inuti ett attribut

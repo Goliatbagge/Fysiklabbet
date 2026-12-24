@@ -112,11 +112,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Fundamentalsatsen — arean har en lutning';
+        title.textContent = 'Arean som en funktion';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -207,23 +207,21 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Samla area' },
-            { n: 2, label: '2 · Areafunktionen' },
-            { n: 3, label: '3 · Lutningen = funktionsvärdet' }
+            { n: 1, label: '1 · Integralen växer' },
+            { n: 2, label: '2 · Grafen till A' },
+            { n: 3, label: '3 · Lutningen' }
         ];
         var INSTR = {
-            1: 'Dra markören längs <em>x</em>-axeln i det övre systemet (eller använd ' +
-               'glidaren). Arean mellan kurvan och <em>x</em>-axeln, från 0 till <em>x</em>, ' +
-               'skuggas — grönt där <em>f</em> är positiv, rött där den är negativ. Gissa ' +
-               'innan du drar: var växer <em>A</em>(<em>x</em>) snabbast? Var börjar den krympa?',
-            2: 'I det undre systemet byggs <em>A</em>(<em>x</em>) upp som en egen kurva när ' +
-               'du drar markören — ett spår av all area som samlats hittills. Dra förbi ' +
-               'punkten där den blå kurvan korsar <em>x</em>-axeln: se hur <em>A</em>(<em>x</em>) ' +
-               'får en topp precis där.',
-            3: 'Vid markören ritas tangenten till <em>A</em>(<em>x</em>)-kurvan. Jämför de ' +
-               'två talen nedanför — tangentens lutning <em>A</em>′(<em>x</em>) är alltid ' +
-               'exakt samma tal som <em>f</em>(<em>x</em>) i det övre systemet. Det är ' +
-               'fundamentalsatsen i praktiken.'
+            1: '<em>A</em>(<em>x</em>) är integralen från 0 till <em>x</em>. Dra i punkten på ' +
+               '<em>x</em>-axeln eller i glidaren. Området ovanför <em>x</em>-axeln (grönt) räknas ' +
+               'med plus och området under (rött) med minus. Gissa först: för vilket ' +
+               '<em>x</em> är integralen störst?',
+            2: 'Det undre diagrammet visar grafen till <em>A</em>. Dra förbi punkten där den blå ' +
+               'grafen skär <em>x</em>-axeln. Där har <em>A</em> sitt största värde.',
+            3: 'Nu visas tangenten till grafen för <em>A</em>. Dra i <em>x</em> och jämför de två ' +
+               'talen. Tangentens lutning <em>A</em>′(<em>x</em>) är alltid lika med ' +
+               '<em>f</em>(<em>x</em>). Integralen <em>A</em> är alltså en primitiv funktion ' +
+               'till <em>f</em>.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -265,8 +263,8 @@
             return span;
         }
         var legF = legendLine(COL.curve, '<em>f</em>(<em>x</em>) = 4 − 0,25(<em>x</em> − 2)²');
-        var legPos = legendFill(COL.areaPos, 'positiv area');
-        var legNeg = legendFill(COL.areaNeg, 'negativ area');
+        var legPos = legendFill(COL.areaPos, 'räknas med plus');
+        var legNeg = legendFill(COL.areaNeg, 'räknas med minus');
         var legAcc = legendLine(COL.acc, '<em>A</em>(<em>x</em>)');
         var legTangent = legendLine(COL.tangent, 'tangent, lutning <em>A</em>′(<em>x</em>)');
         legend.appendChild(legF);
@@ -434,17 +432,17 @@
             svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
             // Tick-etiketter (hoppar över de som krockar med markörens etikett)
-            [0, 2, 4, 6, 8].forEach(function (v) {
-                if (Math.abs(v - x) < 0.6) return;
+            [2, 4, 6, 8].forEach(function (v) {
+                if (Math.abs(v - x) < 0.95) return;
                 svg.appendChild(svgVarText(
-                    { x: X(v), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(v), y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick },
                     [String(v)]));
             });
             for (i = -6; i <= 6; i += 2) {
                 if (i === 0) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: axisX - 6, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick },
+                    [String(i).replace('-', '−')]));
             }
 
             // Klippram
@@ -484,7 +482,7 @@
 
             // Kurvetikett i fri yta (övre vänstra hörnet, ovanför kurvans max)
             svg.appendChild(svgVarText(
-                { x: X(0.3), y: T + 18, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.curve },
+                { x: X(0.55), y: T + 18, 'font-size': 14, 'text-anchor': 'start', fill: COL.curve },
                 ['*f', '(', '*x', ') = 4 − 0,25(', '*x', ' − 2)²']));
 
             // Punkt på kurvan (avläsning av f(x), ej dragbar)
@@ -507,7 +505,7 @@
             var xLabelNearAxis = x < 0.45;
             svg.appendChild(svgVarText(
                 {
-                    x: xLabelNearAxis ? hx + 9 : hx, y: axisY + 16, 'font-size': 12.5,
+                    x: xLabelNearAxis ? hx + 9 : hx, y: axisY + 18, 'font-size': 14,
                     'text-anchor': xLabelNearAxis ? 'start' : 'middle', fill: COL.axis
                 },
                 ['*x', ' = ' + fmt(x, 2)]));
@@ -536,16 +534,16 @@
             svg2.appendChild(svgVarText({ x: axisX2 + 10, y: 16, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis },
                 ['*A', '(', '*x', ')']));
 
-            [0, 2, 4, 6, 8].forEach(function (v) {
-                if (Math.abs(v - x) < 0.6) return;
+            [2, 4, 6, 8].forEach(function (v) {
+                if (Math.abs(v - x) < 0.95) return;
                 svg2.appendChild(svgVarText(
-                    { x: X(v), y: axisY2 + 15, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(v), y: axisY2 + 15, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick },
                     [String(v)]));
             });
             for (i = 4; i <= 20; i += 4) {
                 svg2.appendChild(svgVarText(
-                    { x: axisX2 - 6, y: Y2(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: axisX2 - 6, y: Y2(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick },
+                    [String(i).replace('-', '−')]));
             }
 
             var defs = svgEl('defs');
@@ -600,7 +598,7 @@
         function updateFormulas() {
             var x = state.x, fx = f(x), ax = Acc(x);
             var xT = fmtTex(x, 2), axT = fmtTex(ax, 2);
-            katexInto(formelAcc, 'A(' + xT + ') = \\int_0^{' + xT + '} f(t)\\,dt = ' + axT);
+            katexInto(formelAcc, 'A(' + xT + ') = \\int_0^{' + xT + '} f(t)\\,dt \\approx ' + axT);
             if (state.step >= 3) {
                 var fxT = fmtTex(fx, 2);
                 katexInto(pairLeft, 'f(' + xT + ') = ' + fxT);
@@ -612,14 +610,12 @@
             var x = state.x;
             if (Math.abs(x - X0) < 0.12) {
                 note.innerHTML = (state.step >= 3)
-                    ? 'Nu är <em>f</em>(<em>x</em>) = 0 — arean har precis sin topp, ' +
-                      'och tangenten är vågrät.'
-                    : 'Nu är <em>f</em>(<em>x</em>) = 0 — arean har precis sin topp: den ' +
-                      'slutar växa och börjar krympa.';
+                    ? 'Här är <em>f</em>(<em>x</em>) = 0. Integralen är störst, och tangenten är vågrät.'
+                    : 'Här är <em>f</em>(<em>x</em>) = 0. Integralen är störst.';
             } else if (x < X0) {
-                note.innerHTML = 'Arean växer just nu, eftersom <em>f</em>(<em>x</em>) är positiv.';
+                note.innerHTML = 'Integralen ökar, eftersom <em>f</em>(<em>x</em>) är positiv.';
             } else {
-                note.innerHTML = 'Arean krymper nu, eftersom <em>f</em>(<em>x</em>) är negativ.';
+                note.innerHTML = 'Integralen minskar, eftersom <em>f</em>(<em>x</em>) är negativ.';
             }
         }
 

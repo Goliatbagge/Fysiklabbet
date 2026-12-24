@@ -278,10 +278,10 @@
         // Samma konstanter som i teorins exempel (fy2-5.5).
         const G = 6.67e-11, C = 3.00e8, MSOL = 1.99e30;
         const MASSOR = [
-            { kort: 'Solen', sub: '1 solmassa', m: 1, jmf: 'Hålet är knappt 6 km tvärs över, som en mindre stad.' },
-            { kort: 'Stjärna', sub: '10 solmassor', m: 10, jmf: 'Hålet är 59 km tvärs över, nästan som avståndet mellan Stockholm och Uppsala.' },
-            { kort: 'Sgr A*', sub: '4 miljoner solmassor', m: 4e6, jmf: 'Hålet i Vintergatans mitt, Sagittarius A*, är lika brett som 17 solar i rad.' },
-            { kort: 'M87*', sub: '6,5 miljarder solmassor', m: 6.5e9, jmf: 'Hålet i galaxen M87 har en radie som är drygt fyra gånger avståndet mellan solen och Neptunus.' },
+            { kort: 'Solen', sub: '1 solmassa', m: 1, jmf: 'Hålet är knappt 6 km tvärs över, som en mindre stad.' },
+            { kort: 'Stjärna', sub: '10 solmassor', m: 10, jmf: 'Hålet är 59 km tvärs över, nästan som avståndet mellan Stockholm och Uppsala.' },
+            { kort: 'Sgr A*', sub: '4 miljoner solmassor', m: 4e6, jmf: 'Hålet i Vintergatans mitt, Sagittarius A*, är lika brett som 17 solar i rad.' },
+            { kort: 'M87*', sub: '6,5 miljarder solmassor', m: 6.5e9, jmf: 'Hålet i galaxen M87 har en radie som är drygt fyra gånger avståndet mellan solen och Neptunus.' },
         ];
         const gr = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
         const tre = x => { const p = Number(x.toPrecision(3)); const d = Math.max(0, 2 - Math.floor(Math.log10(p) + 1e-9)); const [h, b] = p.toFixed(d).split('.'); return gr(h) + (b ? ',' + b : ''); };
@@ -432,7 +432,7 @@
             const reglage = (C) => (
                 <React.Fragment>
                     <C label="Ljusböjning" value={k} min={0} max={1} step={0.01} onChange={setK} valueText={fmt(k * 100, 0) + '\u00a0%'}
-                       sub={C === Slider ? 'Vid 0 % går ljuset rakt fram. Dra långsamt uppåt och se bågen växa fram.' : undefined} />
+                       sub={C === Slider ? 'Vid 0 % går ljuset rakt fram. Dra långsamt uppåt och se bågen växa fram.' : undefined} />
                     <C label="Avstånd" value={kam.r} min={6} max={60} step={0.5} onChange={setR} valueText={fmt(kam.r, 1) + ' Schwarzschildradier'} />
                 </React.Fragment>
             );

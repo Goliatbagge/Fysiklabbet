@@ -11,7 +11,12 @@ const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROT = path.join(__dirname, '..', '..');
 
 function kalla(x) {
-    const s = typeof x === 'string' ? x.replace(/\r\n?/g, '\n') : JSON.stringify(x);
+    // makeDiagram ger varje diagram även i en smal form för mobilen; den är ingen
+    // ändring av innehållet och räknas inte in i avtrycket.
+    const s = (typeof x === 'string' ? x.replace(/\r\n?/g, '\n') : JSON.stringify(x))
+        .replace(/<svg class=\\?"dia-smal\\?"[\s\S]*?<\/svg>/g, '').replace(/<svg class=\\?"dia-bred\\?" /g, '<svg ')
+        // Standardbeskrivningen ur axlarnas namn (diagramAria) är inget innehåll.
+        .replace(/ role=\\?"img\\?" aria-label=\\?"Diagram med [^"]*? på den lodräta axeln\.\\?"/g, '');
     return crypto.createHash('sha1').update(s, 'utf8').digest('hex').slice(0, 10);
 }
 function kor(fil, win) {

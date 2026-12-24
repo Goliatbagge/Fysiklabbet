@@ -413,11 +413,25 @@ function svarstal(rad) {
     return out;
 }
 
+// Ett exakt svar är ofta ett uttryck: \dfrac{\sqrt{11}}{2} eller 2 - 2\ln 2.
+// Uttrycket räknas ut, också när det är en koordinat i en punkt.
+function svarsuttryck(rad) {
+    const out = [];
+    for (const m of rad.replace(/\{,\}/g, '@').matchAll(/\$([^$]+)\$/g)) {
+        if (!/\\(sqrt|ln|lg|pi)/.test(m[1])) continue;
+        const inre = m[1].replace(/^\s*\\left\(|\\right\)\s*$/g, '');
+        for (const del of inre.split(/[=,]|\\approx/)) {
+            try { const v = evaluate(del.replace(/@/g, '{,}')).v; if (isFinite(v)) out.push(v); } catch (e) { /* inte ett rent taluttryck */ }
+        }
+    }
+    return out;
+}
+
 function checkFacit(u, where) {
     if (!u.answer || typeof u.answer.value !== 'number' || typeof u.solution !== 'string') return;
     const rader = u.solution.split('\n').filter(r => /\*\*Svar/.test(r));
     if (!rader.length) return;
-    const tal = rader.flatMap(svarstal);
+    const tal = rader.flatMap(rad => [...svarstal(rad), ...svarsuttryck(rad)]);
     if (!tal.length) return;
     // Tecknet jämförs inte: svarsraden säger ofta "minskar med 7,7" eller
     // "−4,8 nC (negativ)" medan facit har beloppet, eller tvärtom.

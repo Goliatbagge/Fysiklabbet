@@ -27,8 +27,6 @@ $$
 {B = N \cdot \text{förändringsfaktor}^{\,n}}
 $$
 
-där
-
 - $B$ = belopp efter $n$ år (slutvärde)
 - $N$ = belopp i dag
 - $n$ = antal år
@@ -50,8 +48,6 @@ $$
 {N = \frac{B}{\text{förändringsfaktor}^{\,n}}}
 $$
 
-där
-
 - $N$ = nuvärde
 - $B$ = belopp som betalas ut om $n$ år
 - $n$ = antal år
@@ -71,15 +67,22 @@ $$
 :::
 :::
 
-Vid räntan 4 % är 12 167 kr om fem år alltså värt
-$\dfrac{12\,167}{1{,}04^5} \approx 10\,000$ kr i dag. Räntan man räknar med
-kallas ofta **kalkylränta**. Ju högre räntan är, desto mindre är ett
-framtida belopp värt i dag, och desto mindre är det värt ju längre bort
-utbetalningen ligger.
+Vid räntan 4 % är 12 167 kr om fem år alltså värt
+$\dfrac{12\,167}{1{,}04^5} \approx 10\,000$ kr i dag. Figuren visar att vi
+multiplicerar när vi räknar framåt i tiden och dividerar när vi räknar bakåt.
+
+::: figur
+<svg viewBox="12 18 268 148" width="364" height="201" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tidslinje från i dag till om fem år med räntan 4 procent. 10 000 kronor i dag multipliceras med 1,04 upphöjt till 5 och blir 12 167 kronor om fem år. Åt andra hållet divideras 12 167 kronor med 1,04 upphöjt till 5 och blir 10 000 kronor i dag."><line x1="36" y1="92" x2="262" y2="92" stroke="#1f2530" stroke-width="1.5"/><polygon points="271,92 262,96.5 262,87.5" fill="#1f2530"/><line x1="50" y1="88" x2="50" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="50" y="112" font-size="13" text-anchor="middle" fill="#1f2530">i dag</text><line x1="88" y1="88" x2="88" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="88" y="112" font-size="13" text-anchor="middle" fill="#1f2530">1</text><line x1="126" y1="88" x2="126" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="126" y="112" font-size="13" text-anchor="middle" fill="#1f2530">2</text><line x1="164" y1="88" x2="164" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="164" y="112" font-size="13" text-anchor="middle" fill="#1f2530">3</text><line x1="202" y1="88" x2="202" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="202" y="112" font-size="13" text-anchor="middle" fill="#1f2530">4</text><line x1="240" y1="88" x2="240" y2="96" stroke="#1f2530" stroke-width="1.5"/><text x="240" y="112" font-size="13" text-anchor="middle" fill="#1f2530">5</text><text x="271" y="112" font-size="13" text-anchor="end" fill="#1f2530">år</text><text x="50" y="80" font-size="13" text-anchor="middle" fill="#1f2530" font-weight="600">10 000 kr</text><text x="240" y="80" font-size="13" text-anchor="middle" fill="#1f2530" font-weight="600">12 167 kr</text><path d="M 60 62 C 90 36 192 36 223 57" fill="none" stroke="#2b5ca8" stroke-width="1.8"/><polygon points="230,62 220,60.7 225.1,53.2" fill="#2b5ca8"/><text x="145" y="34" font-size="13" text-anchor="middle" fill="#2b5ca8">multiplicera med 1,04<tspan dy="-5" font-size="11.9">5</tspan></text><path d="M 230 122 C 200 148 98 148 67 127" fill="none" stroke="#c8324a" stroke-width="1.8"/><polygon points="60,122 70,123.3 64.9,130.8" fill="#c8324a"/><text x="145" y="159" font-size="13" text-anchor="middle" fill="#c8324a">dividera med 1,04<tspan dy="-5" font-size="11.9">5</tspan></text></svg>
+
+Räntan är 4 %. Slutvärdet står till höger och nuvärdet till vänster.
+:::
+
+Räntan man räknar med kallas ofta **kalkylränta**. Ett framtida belopp är
+mindre värt i dag ju högre räntan är och ju längre bort utbetalningen ligger.
 
 ::: exempel "Exempel 1 — Arvet (Grund)"
 hjälpmedel: räknare
-**Max ska få ett arv på 200 000 kr om 6 år. Vad är arvet värt i dag om vi räknar med räntan 3 %?**
+**Max ska få ett arv på 200 000 kr om 6 år. Vad är arvet värt i dag om vi räknar med räntan 3 %? Svara i hela kronor.**
 
 ::: handskrift
 typ: nuvardearv
@@ -97,8 +100,8 @@ $$
 N = 167\,496{,}851\ldots \approx 167\,497
 $$
 
-Rimlighet: arvet är värt mindre i dag än när det betalas ut, och 3 % per
-år i sex år motsvarar ungefär 19 %.
+Rimlighet: arvet är värt mindre i dag än när det betalas ut. Kontroll framåt i
+tiden: $167\,497 \cdot 1{,}03^6 \approx 200\,000$ kr.
 
 **Svar:** Cirka 167 497 kr
 :::
@@ -151,11 +154,18 @@ pengarna snabbt på kontot, och då lönar det sig att få dem tidigt.
 
 Betalas ett belopp ut vid flera tillfällen räknar vi ut nuvärdet av varje
 utbetalning för sig och adderar nuvärdena. Varje utbetalning divideras med
-förändringsfaktorn upphöjd till antalet år tills just den betalas ut.
+förändringsfaktorn upphöjd till antalet år tills just den betalas ut. Figuren
+visar hur det går till för tre utbetalningar på 10 000 kr när räntan är 4 %.
+
+::: figur
+<svg viewBox="9 8 285 182" width="387" height="247" font-family="Poppins, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tidslinje med tre utbetalningar på 10 000 kronor, om 1, 2 och 3 år. En pil från varje utbetalning går tillbaka till i dag. Beloppen divideras med 1,04, 1,04 upphöjt till 2 och 1,04 upphöjt till 3 och blir 9 615, 9 246 och 8 890 kronor. Summan är 27 751 kronor."><text x="124" y="22" font-size="13" text-anchor="middle" fill="#1f2530">10 000</text><text x="192" y="22" font-size="13" text-anchor="middle" fill="#1f2530">10 000</text><text x="260" y="22" font-size="13" text-anchor="middle" fill="#1f2530">10 000</text><line x1="18" y1="48" x2="282" y2="48" stroke="#1f2530" stroke-width="1.5"/><polygon points="291,48 282,52.5 282,43.5" fill="#1f2530"/><line x1="36" y1="44" x2="36" y2="52" stroke="#1f2530" stroke-width="1.5"/><text x="36" y="38" font-size="13" text-anchor="middle" fill="#1f2530" font-weight="600">i dag</text><line x1="124" y1="44" x2="124" y2="52" stroke="#1f2530" stroke-width="1.5"/><text x="124" y="38" font-size="13" text-anchor="middle" fill="#1f2530">om 1 år</text><line x1="192" y1="44" x2="192" y2="52" stroke="#1f2530" stroke-width="1.5"/><text x="192" y="38" font-size="13" text-anchor="middle" fill="#1f2530">om 2 år</text><line x1="260" y1="44" x2="260" y2="52" stroke="#1f2530" stroke-width="1.5"/><text x="260" y="38" font-size="13" text-anchor="middle" fill="#1f2530">om 3 år</text><line x1="124" y1="55" x2="124" y2="84" stroke="#2b5ca8" stroke-width="1.6"/><line x1="124.8" y1="84" x2="71" y2="84" stroke="#2b5ca8" stroke-width="1.6"/><polygon points="62,84 71,79.5 71,88.5" fill="#2b5ca8"/><text x="56" y="88.5" font-size="13" text-anchor="end" fill="#1f2530">9 615</text><text x="98" y="77" font-size="13" text-anchor="middle" fill="#2b5ca8">/ 1,04</text><line x1="192" y1="55" x2="192" y2="118" stroke="#2b5ca8" stroke-width="1.6"/><line x1="192.8" y1="118" x2="71" y2="118" stroke="#2b5ca8" stroke-width="1.6"/><polygon points="62,118 71,113.5 71,122.5" fill="#2b5ca8"/><text x="56" y="122.5" font-size="13" text-anchor="end" fill="#1f2530">9 246</text><text x="98" y="111" font-size="13" text-anchor="middle" fill="#2b5ca8">/ 1,04<tspan dy="-5" font-size="11.9">2</tspan></text><line x1="260" y1="55" x2="260" y2="152" stroke="#2b5ca8" stroke-width="1.6"/><line x1="260.8" y1="152" x2="71" y2="152" stroke="#2b5ca8" stroke-width="1.6"/><polygon points="62,152 71,147.5 71,156.5" fill="#2b5ca8"/><text x="56" y="156.5" font-size="13" text-anchor="end" fill="#1f2530">8 890</text><text x="98" y="145" font-size="13" text-anchor="middle" fill="#2b5ca8">/ 1,04<tspan dy="-5" font-size="11.9">3</tspan></text><line x1="12" y1="166" x2="58" y2="166" stroke="#1f2530" stroke-width="1.2"/><text x="56" y="183" font-size="13" text-anchor="end" fill="#1f2530" font-weight="600">27 751</text></svg>
+
+De tre utbetalningarna är tillsammans värda cirka 27 751 kr i dag.
+:::
 
 ::: exempel "Exempel 3 — Vinsten som betalas ut i delar (Mellan)"
 hjälpmedel: räknare
-**En vinst betalas ut som 50 000 kr om 1 år, 50 000 kr om 2 år och 50 000 kr om 3 år. Vad är vinsten värd i dag om vi räknar med räntan 5 %?**
+**En vinst betalas ut som 50 000 kr om 1 år, 50 000 kr om 2 år och 50 000 kr om 3 år. Vad är vinsten värd i dag om vi räknar med räntan 5 %? Svara i hela kronor.**
 
 ::: handskrift
 typ: nuvardeflera
@@ -165,21 +175,21 @@ typ: nuvardeflera
 Vi räknar ut nuvärdet av varje utbetalning. Förändringsfaktorn är 1,05.
 
 $$
-\frac{50\,000}{1{,}05} = 47\,619{,}047\ldots
-$$
-
-$$
-\frac{50\,000}{1{,}05^2} = 45\,351{,}473\ldots
-$$
-
-$$
-\frac{50\,000}{1{,}05^3} = 43\,191{,}879\ldots
+\begin{aligned}
+\frac{50\,000}{1{,}05} &= 47\,619{,}047\ldots \\[12pt]
+\frac{50\,000}{1{,}05^2} &= 45\,351{,}473\ldots \\[12pt]
+\frac{50\,000}{1{,}05^3} &= 43\,191{,}879\ldots
+\end{aligned}
 $$
 
 Vinstens nuvärde är summan av de tre nuvärdena.
 
 $$
-N = 47\,619{,}047\ldots + 45\,351{,}473\ldots + 43\,191{,}879\ldots = 136\,162{,}401\ldots \approx 136\,162
+\begin{aligned}
+N &= 47\,619{,}047\ldots + 45\,351{,}473\ldots \\
+&\quad + 43\,191{,}879\ldots \\
+&= 136\,162{,}401\ldots \approx 136\,162
+\end{aligned}
 $$
 
 Rimlighet: utbetalningarna är tillsammans 150 000 kr, och eftersom alla
@@ -195,7 +205,7 @@ element är det föregående dividerat med 1,05. Kvoten är alltså
 $\dfrac{1}{1{,}05}$. Med många utbetalningar blir det mödosamt att
 räkna ut varje nuvärde för sig. I nästa avsnitt tar vi fram en formel för
 summan av en geometrisk talföljd, och med den går det att räkna ut nuvärdet
-av till exempel 20 års utbetalningar på en rad.
+av till exempel 20 års utbetalningar i en enda beräkning.
 
 ::: sammanfattning "Sammanfattning"
 
@@ -205,8 +215,8 @@ av till exempel 20 års utbetalningar på en rad.
 :::
 
 ::: sampunkt "Slutvärde och nuvärde"
-- Slutvärde: $B = N \cdot \text{förändringsfaktor}^{\,n}$
-- Nuvärde: $N = \dfrac{B}{\text{förändringsfaktor}^{\,n}}$
+- Framåt i tiden, **slutvärde**: $B = N \cdot \text{förändringsfaktor}^{\,n}$
+- Bakåt i tiden, **nuvärde**: $N = \dfrac{B}{\text{förändringsfaktor}^{\,n}}$
 - 200 000 kr om 6 år vid 3 %: $\dfrac{200\,000}{1{,}03^6} \approx 167\,497$ kr.
 :::
 

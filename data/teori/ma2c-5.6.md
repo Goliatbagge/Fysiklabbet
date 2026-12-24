@@ -9,111 +9,349 @@ section: '5.6'
 
 # Logaritmer med andra baser
 
-Ekvationen $10^x = 16$ kan lösas med hjälp av "10-logaritmen för 16"
-som skrivs $x = \lg 16$.
+Tiologaritmen svarar på en fråga om basen 10. $\lg 16$ är det tal som 10 ska
+upphöjas till för att det ska bli 16. Samma fråga kan vi ställa för andra
+baser. Vad ska 2 upphöjas till för att det ska bli 16? Svaret är 4, eftersom
+$2^4 = 16$.
 
-På motsvarande sätt kan ekvationen $2^x = 16$ lösas med "2-logaritmen
-för 16" som skrivs $x = \log_2 16$.
+Det talet kallas **2-logaritmen för 16** och skrivs $\log_2 16$. Basen står
+nedsänkt efter log.
 
-::: formel "Generella logaritmer"
-Ekvationen $a^x = b$ har lösningen
+::: figur
+<svg viewBox="8 0 164 154" width="164" height="154" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två rader som säger samma sak. Överst 2 upphöjt till 4 är lika med 16, där 2 är basen, 4 är exponenten och 16 är talet. Under står 2-logaritmen för 16 är lika med 4, med samma tre delar utpekade."><text x="62" y="50" font-size="20" fill="#2f6db3" text-anchor="middle">2</text><text x="74" y="41" font-size="14" fill="#c0392b" text-anchor="middle">4</text><text x="97" y="50" font-size="19" fill="#1f2530" text-anchor="middle">=</text><text x="127" y="50" font-size="20" fill="#1f2530" text-anchor="middle">16</text><text x="38" y="74" font-size="13" fill="#2f6db3" text-anchor="middle">bas</text><line x1="47" y1="63" x2="57" y2="55" stroke="#2f6db3" stroke-width="1.4"/><text x="86" y="13" font-size="13" fill="#c0392b" text-anchor="middle">exponent</text><line x1="80" y1="18" x2="76" y2="27" stroke="#c0392b" stroke-width="1.4"/><text x="127" y="74" font-size="13" fill="#1f2530" text-anchor="middle">tal</text><line x1="127" y1="62" x2="127" y2="55" stroke="#1f2530" stroke-width="1.4"/><text x="38" y="120" font-size="20" fill="#1f2530" text-anchor="middle">log</text><text x="59" y="125" font-size="14" fill="#2f6db3" text-anchor="middle">2</text><text x="79" y="120" font-size="20" fill="#1f2530" text-anchor="middle">16</text><text x="105" y="120" font-size="19" fill="#1f2530" text-anchor="middle">=</text><text x="127" y="120" font-size="20" fill="#c0392b" text-anchor="middle">4</text><text x="49" y="149" font-size="13" fill="#2f6db3" text-anchor="middle">bas</text><line x1="54" y1="137" x2="58" y2="129" stroke="#2f6db3" stroke-width="1.4"/><text x="82" y="149" font-size="13" fill="#1f2530" text-anchor="middle">tal</text><line x1="81" y1="137" x2="80" y2="125" stroke="#1f2530" stroke-width="1.4"/><text x="134" y="149" font-size="13" fill="#c0392b" text-anchor="middle">exponent</text><line x1="131" y1="137" x2="128" y2="125" stroke="#c0392b" stroke-width="1.4"/></svg>
 
-$$
-x = \log_a b
-$$
+En logaritm är en exponent. De två raderna säger samma sak på två olika sätt.
 :::
 
-De tidigare logaritmlagarna och sambanden gäller även för andra baser
-än 10. På samma sätt som att $10^{\lg 3} = 3$ gäller att
-$7^{\log_7 3} = 3$ och $5^{\log_5 12} = 12$ och så vidare.
+::: formel "Logaritm med basen $a$"
+$$
+a^x = b \iff x = \log_a b
+$$
 
-("10-logaritmen" kan även skrivas $\log_{10}$, men eftersom den är så
-vanlig används det förkortade skrivsättet "lg".)
+- *a* = basen, ett positivt tal som inte är 1
+- *b* = talet, som måste vara positivt
 
-::: exempel "Exempel 1 — Lös med generell logaritm (Grund)"
+$\log_a b$ är det tal som $a$ ska upphöjas till för att det ska bli $b$.
+:::
+
+Basen kan inte vara 1, eftersom $1^x$ alltid är 1. Talet $b$ måste vara
+positivt, eftersom en potens med positiv bas alltid är positiv.
+
+Tiologaritmen $\lg b$ är samma sak som $\log_{10} b$. Den används så ofta att
+den har fått ett eget, kortare skrivsätt.
+
+::: exempel "Exempel 1 — Bestäm utan räknare (Grund)"
 hjälpmedel: utan
-**Lös $3^x = 25$.**
-
-::: handskrift
-typ: generelllogaritm
-:::
-
-::: textlosning
-Enligt definitionen av generella logaritmer är lösningen "3-logaritmen
-för 25":
-
-$$
-x = \log_3 25
-$$
-
-**Svar:** $x = \log_3 25$
-:::
-:::
-
-::: exempel "Exempel 2 — Bestäm utan räknare (Grund)"
-hjälpmedel: utan
-**Bestäm utan räknare<br>a)&nbsp;$\log_2 16$&emsp;&emsp;b)&nbsp;$\log_3 9$**
+**Bestäm utan räknare<br>a)&nbsp;$\log_2 16$&emsp;&emsp;b)&nbsp;$\log_3 \dfrac{1}{9}$&emsp;&emsp;c)&nbsp;$\log_{25} 5$**
 
 ::: handskrift
 typ: logannanbas
 :::
 
 ::: textlosning
-**a)** $\log_2 16$ kan tolkas "vad 2 ska upphöjas till för att bli
-16". Då $2^4 = 16$ gäller $\log_2 16 = 4$.
+**a)** Vad ska 2 upphöjas till för att det ska bli 16? Vi räknar upp potenserna
+av 2: 2, 4, 8, 16. Det är den fjärde potensen:
+
+$$
+2^4 = 16
+$$
+
+$$
+\log_2 16 = 4
+$$
 
 **Svar:** 4
 
-**b)** $\log_3 9$ kan tolkas "vad 3 ska upphöjas till för att bli 9".
-Då $3^2 = 9$ gäller $\log_3 9 = 2$.
+**b)** Vad ska 3 upphöjas till för att det ska bli $\dfrac{1}{9}$? Vi skriver
+talet som en potens med basen 3:
 
-**Svar:** 2
+$$
+\frac{1}{9} = \frac{1}{3^2} = 3^{-2}
+$$
+
+$$
+\log_3 \frac{1}{9} = -2
+$$
+
+**Svar:** $-2$
+
+**c)** Vad ska 25 upphöjas till för att det ska bli 5? Kvadratroten ur 25 är 5,
+och en kvadratrot är detsamma som exponenten $\dfrac{1}{2}$:
+
+$$
+5 = \sqrt{25} = 25^{\frac{1}{2}}
+$$
+
+$$
+\log_{25} 5 = \frac{1}{2}
+$$
+
+**Svar:** $\dfrac{1}{2}$
 :::
 :::
 
-::: exempel "Exempel 3 — Skriv som en potens (Grund)"
+För tiologaritmen gäller $10^{\lg b} = b$. Motsvarande gäller för varje bas,
+och det följer direkt av definitionen: $\log_a b$ är ju det tal som $a$ ska
+upphöjas till för att det ska bli $b$.
+
+::: formel "Grundsambandet"
+$$
+a^{\log_a b} = b
+$$
+:::
+
+Till exempel är $7^{\log_7 3} = 3$. Basen i potensen och basen i logaritmen
+måste vara samma tal.
+
+::: exempel "Exempel 2 — Använd grundsambandet (Mellan)"
 hjälpmedel: utan
-**Skriv 24 som en potens med basen 3.**
+**a) Skriv talet 24 som en potens med basen 3.<br>b) Beräkna $2^{3 + \log_2 5}$ utan räknare.**
 
 ::: handskrift
 typ: skrivpotens
 :::
 
 ::: textlosning
-Talet som 3 ska upphöjas till för att bli 24 är (per definition)
-$\log_3 24$. Alltså gäller
+**a)** Vi söker det tal som 3 ska upphöjas till för att det ska bli 24. Det
+talet är $\log_3 24$ enligt definitionen:
 
 $$
-3^{\log_3 24} = 24
+24 = 3^{\log_3 24}
 $$
 
 **Svar:** $3^{\log_3 24}$
+
+**b)** Exponenten är en summa. Potenslagen $a^{m + n} = a^m \cdot a^n$ delar upp
+potensen i en produkt:
+
+$$
+2^{3 + \log_2 5} = 2^3 \cdot 2^{\log_2 5}
+$$
+
+Grundsambandet, $a^{\log_a b} = b$, ger $2^{\log_2 5} = 5$:
+
+$$
+2^3 \cdot 2^{\log_2 5} = 8 \cdot 5 = 40
+$$
+
+**Svar:** 40
+:::
+:::
+
+## Räkna ut ett närmevärde
+
+Med definitionen kan vi skriva lösningen till en exponentialekvation direkt.
+Ekvationen $3^x = 25$ har den exakta lösningen $x = \log_3 25$. Alla räknare
+har inte en knapp för andra baser än 10, men det går alltid att räkna ut
+värdet med tiologaritmer.
+
+::: formel "Byte till tiologaritmer"
+$$
+\log_a b = \frac{\lg b}{\lg a}
+$$
+
+::: härledning "Bevis — Byte till tiologaritmer"
+Vi kallar logaritmen för $x$:
+
+$$
+x = \log_a b
+$$
+
+Enligt definitionen är då
+
+$$
+a^x = b
+$$
+
+Vi logaritmerar båda led med tiologaritmen:
+
+$$
+\lg a^x = \lg b
+$$
+
+Tredje logaritmlagen flyttar ner exponenten:
+
+$$
+x \cdot \lg a = \lg b
+$$
+
+Basen $a$ är inte 1, så $\lg a$ är inte 0. Vi kan därför dividera båda led med
+$\lg a$:
+
+$$
+x = \frac{\lg b}{\lg a}
+$$
+
+Eftersom $x = \log_a b$ är sambandet bevisat.
+:::
+:::
+
+::: exempel "Exempel 3 — Exakt svar och närmevärde (Mellan)"
+hjälpmedel: räknare
+**Lös ekvationerna. Svara exakt med en logaritm och ange sedan ett närmevärde med två decimaler.<br>a)&nbsp;$3^x = 25$&emsp;&emsp;b)&nbsp;$2 \cdot 7^x = 90$**
+
+::: handskrift
+typ: generelllogaritm
+:::
+
+::: textlosning
+**a)** Basen är 3 och talet är 25, så definitionen ger den exakta lösningen
+direkt:
+
+$$
+x = \log_3 25
+$$
+
+Närmevärdet räknar vi ut med tiologaritmer:
+
+$$
+\log_3 25 = \frac{\lg 25}{\lg 3} = 2{,}929\ldots \approx 2{,}93
+$$
+
+Det är rimligt, eftersom $3^3 = 27$ är lite mer än 25.
+
+**Svar:** $x = \log_3 25 \approx 2{,}93$
+
+**b)** Potensen måste stå ensam innan vi använder definitionen. Vi dividerar
+båda led med 2:
+
+$$
+\frac{2 \cdot 7^x}{\boldsymbol{2}} = \frac{90}{\boldsymbol{2}}
+$$
+
+$$
+7^x = 45
+$$
+
+Nu är basen 7 och talet 45:
+
+$$
+x = \log_7 45
+$$
+
+$$
+\log_7 45 = \frac{\lg 45}{\lg 7} = 1{,}956\ldots \approx 1{,}96
+$$
+
+Det är rimligt, eftersom $7^2 = 49$ är lite mer än 45.
+
+**Svar:** $x = \log_7 45 \approx 1{,}96$
+:::
+:::
+
+## Logaritmlagarna gäller för alla baser
+
+Logaritmlagarna bygger på potenslagarna, och de gäller vilken bas potensen än
+har. Därför gäller samma lagar för alla logaritmer, så länge **basen är
+densamma** i alla termer.
+
+::: formel "Logaritmlagarna med basen $a$"
+$$
+\log_a x + \log_a y = \log_a xy
+$$
+
+$$
+\log_a x - \log_a y = \log_a \frac{x}{y}
+$$
+
+$$
+\log_a x^p = p \cdot \log_a x
+$$
+
+Lagarna gäller när $x > 0$ och $y > 0$.
+:::
+
+::: exempel "Exempel 4 — Logaritmekvationer (Mellan)"
+hjälpmedel: utan
+**Lös ekvationerna.<br>a)&nbsp;$\log_5 (x + 3) = 2$&emsp;&emsp;b)&nbsp;$\log_4 x + \log_4 2 = 3$**
+
+::: handskrift
+typ: logekvbas
+:::
+
+::: textlosning
+**a)** Vi skriver om ekvationen till potensform. Det som står inuti logaritmen
+är lika med basen 5 upphöjt till högerledet:
+
+$$
+x + 3 = 5^2
+$$
+
+$$
+x + 3 = 25
+$$
+
+Vi subtraherar 3 från båda led:
+
+$$
+x + 3 \boldsymbol{{}- 3} = 25 \boldsymbol{{}- 3}
+$$
+
+$$
+x = 22
+$$
+
+Kontroll: $\log_5 (22 + 3) = \log_5 25 = 2$, vilket stämmer.
+
+**Svar:** $x = 22$
+
+**b)** Båda logaritmerna har basen 4. Första logaritmlagen,
+$\log_a x + \log_a y = \log_a xy$, slår ihop dem till en enda logaritm:
+
+$$
+\log_4 2x = 3
+$$
+
+Vi skriver om till potensform med basen 4:
+
+$$
+2x = 4^3
+$$
+
+$$
+2x = 64
+$$
+
+Vi dividerar båda led med 2:
+
+$$
+\frac{2x}{\boldsymbol{2}} = \frac{64}{\boldsymbol{2}}
+$$
+
+$$
+x = 32
+$$
+
+Kontroll: $\log_4 32 + \log_4 2 = \log_4 64$. Det är lika med 3, eftersom
+$4^3 = 64$.
+
+**Svar:** $x = 32$
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
-::: sampunkt "Logaritm med valfri bas"
-- Ekvationen $a^x = b$ har lösningen $x = \log_a b$.
-- $\log_a b$ läses "$a$-logaritmen för $b$" och betyder: vad $a$ ska upphöjas till för att bli $b$.
-- $3^x = 25$ har alltså lösningen $x = \log_3 25$.
-:::
-
-::: sampunkt "Skrivsätt"
-- Tiologaritmen kan skrivas $\log_{10}$, men förkortas nästan alltid $\lg$.
-- Basen skrivs som index: $\log_2 16$, $\log_5 12$.
-:::
-
-::: sampunkt "Grundsamband och lagar"
-- $a^{\log_a b} = b$, precis som $10^{\lg a} = a$. Exempel: $7^{\log_7 3} = 3$.
-- Logaritmlagarna och de tidigare sambanden gäller för alla baser, inte bara 10.
-- Därför kan varje tal skrivas som en potens med vald bas: 24 med basen 3 blir $3^{\log_3 24}$.
-:::
-
-::: sampunkt "Räkna i huvudet"
-- Fråga: vilken exponent gör basen till talet?
+::: sampunkt "Logaritm med basen $a$"
+- $a^x = b$ betyder samma sak som $x = \log_a b$.
+- $\log_a b$ är det tal som $a$ ska upphöjas till för att det ska bli $b$.
 - $\log_2 16 = 4$ eftersom $2^4 = 16$.
-- $\log_3 9 = 2$ eftersom $3^2 = 9$.
+- $\lg b$ är samma sak som $\log_{10} b$.
+:::
+
+::: sampunkt "Grundsambandet"
+- $a^{\log_a b} = b$, till exempel $7^{\log_7 3} = 3$.
+- Varje positivt tal kan skrivas som en potens med vald bas: $24 = 3^{\log_3 24}$.
+:::
+
+::: sampunkt "Exakt svar och närmevärde"
+- $3^x = 25$ har den exakta lösningen $x = \log_3 25$.
+- Närmevärdet fås med tiologaritmer: $\log_a b = \dfrac{\lg b}{\lg a}$.
+- $\log_3 25 = \dfrac{\lg 25}{\lg 3} \approx 2{,}93$
+:::
+
+::: sampunkt "Lagar och ekvationer"
+- Logaritmlagarna gäller när **alla logaritmer har samma bas**.
+- Lös en logaritmekvation genom att skriva om till potensform: $\log_5 (x + 3) = 2$ ger $x + 3 = 5^2$.
 :::
 
 :::

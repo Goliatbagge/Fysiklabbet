@@ -17,9 +17,10 @@
  * nedre halva = de 7 värdena FÖRE medianen, övre halva = de 7 värdena
  * EFTER). Vid JÄMNT antal delas datamängden exakt i två lika stora halvor
  * (ingen exkludering behövs, eftersom medianen redan är ett medelvärde och
- * inte ett eget datavärde). Denna metod kallas ibland "exklusiv median"-
- * metoden (samma som Tukeys hinges för udda n). Se funktionerna median()
- * och quartiles() nedan.
+ * inte ett eget datavärde). GeoGebras Q1 och Q3 räknas på samma sätt. Se
+ * funktionerna median() och quartiles() nedan.
+ *
+ * Kortet har klassen vis-stortext (se vis-smal.js).
  *
  * Variationsbredd = största värdet − minsta värdet.
  * Kvartilavstånd  = övre kvartil − nedre kvartil.
@@ -172,20 +173,20 @@
 
         // ── Delad geometri för alla tallinjer (0–30 mappat likadant) ──────
         var mainCfg = {
-            W: 560, H: 260, L: 28, R: 28,
+            W: 560, H: 274, L: 28, R: 28,
             medianLabelY: 20, boxTop: 34, boxBottom: 72,
             meanTip: 76, meanBase: 88, belowLabelY: 104,
-            guideTop: 110, axisY: 220, tickLabelY: 236, axisWordY: 250,
-            dotStep: 11, dotR: 5, hitR: 15, minGap: 27,
-            fontVal: 12.5, fontTick: 11, showMean: true
+            guideTop: 114, axisY: 220, tickLabelY: 238, axisWordY: 264,
+            dotStep: 11, dotR: 5, hitR: 15, minGap: 32,
+            fontVal: 14, fontTick: 13, showMean: true
         };
         mainCfg.PW = mainCfg.W - mainCfg.L - mainCfg.R;
         var miniCfg = {
-            W: 560, H: 150, L: 28, R: 28,
-            medianLabelY: 16, boxTop: 22, boxBottom: 48,
-            belowLabelY: 64, guideTop: 68, axisY: 118, tickLabelY: 132,
-            dotStep: 9, dotR: 4, hitR: 13, minGap: 23,
-            fontVal: 10.5, fontTick: 9.5, showMean: false
+            W: 560, H: 164, L: 28, R: 28,
+            medianLabelY: 17, boxTop: 26, boxBottom: 52,
+            belowLabelY: 69, guideTop: 78, axisY: 128, tickLabelY: 146,
+            dotStep: 10, dotR: 4.5, hitR: 14, minGap: 32,
+            fontVal: 14, fontTick: 13, showMean: false
         };
         miniCfg.PW = miniCfg.W - miniCfg.L - miniCfg.R;
 
@@ -199,7 +200,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -229,7 +230,7 @@
         });
         svgMain.classList.add('lab-graf-svg');
         svgMain.style.cursor = 'default';
-        svgMain.style.touchAction = 'none';
+        svgMain.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         scene.appendChild(svgMain);
 
         var legend = document.createElement('div');
@@ -248,14 +249,14 @@
 
         // Värdetabell (lägesmått + spridningsmått), steg 1 & 2
         var statsGrid = document.createElement('div');
-        statsGrid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);' +
-            'gap:10px 16px;margin:12px 2px 4px;';
+        statsGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(max(118px,30%),1fr));' +
+            'gap:10px 12px;margin:12px 2px 4px;';
         card.appendChild(statsGrid);
         function statCell(labelHtml) {
             var cell = document.createElement('div');
             cell.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
             var lbl = document.createElement('span');
-            lbl.style.cssText = 'font-size:11px;color:' + COL.tick + ';letter-spacing:.02em;';
+            lbl.style.cssText = 'font-size:13px;color:' + COL.tick + ';letter-spacing:.02em;';
             lbl.innerHTML = labelHtml;
             var val = document.createElement('span');
             val.style.cssText = 'font-size:19px;font-weight:600;color:' + COL.axis + ';';
@@ -272,7 +273,7 @@
 
         // Δ-panel, endast steg 2
         var deltaPanel = document.createElement('div');
-        deltaPanel.style.cssText = 'display:flex;gap:28px;align-items:baseline;' +
+        deltaPanel.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;' +
             'margin:6px 2px 4px;padding:10px 14px;border:1px solid rgba(31,37,48,0.15);' +
             'border-radius:8px;background:rgba(37,99,201,0.045);';
         card.appendChild(deltaPanel);
@@ -280,7 +281,7 @@
             var cell = document.createElement('div');
             cell.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
             var lbl = document.createElement('span');
-            lbl.style.cssText = 'font-size:11px;color:' + COL.tick + ';';
+            lbl.style.cssText = 'font-size:13px;color:' + COL.tick + ';';
             lbl.innerHTML = labelHtml;
             var val = document.createElement('span');
             val.style.cssText = 'font-size:20px;font-weight:700;color:' + color + ';';
@@ -288,8 +289,8 @@
             deltaPanel.appendChild(cell);
             return val;
         }
-        var deltaMeanVal = deltaCell('Δ medelvärde (jämfört med start)', COL.mean);
-        var deltaMedianVal = deltaCell('Δ median (jämfört med start)', COL.axis);
+        var deltaMeanVal = deltaCell('Medelvärdet har ändrats med', COL.mean);
+        var deltaMedianVal = deltaCell('Medianen har ändrats med', COL.axis);
 
         var note = document.createElement('div');
         note.className = 'lab-vis-note';
@@ -302,7 +303,7 @@
         var rebaseBtn = document.createElement('button');
         rebaseBtn.type = 'button';
         rebaseBtn.className = 'lab-btn';
-        rebaseBtn.textContent = 'Nollställ jämförelse';
+        rebaseBtn.textContent = 'Jämför med läget nu';
         rebaseBtn.addEventListener('click', function () {
             baseline = { mean: computeStats(valuesOf(pointsMain)).mean, median: computeStats(valuesOf(pointsMain)).median };
             update();
@@ -327,11 +328,11 @@
         });
         svgA.classList.add('lab-graf-svg');
         svgA.style.cursor = 'default';
-        svgA.style.touchAction = 'none';
+        svgA.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         sceneA.appendChild(svgA);
 
         var fiveA = document.createElement('div');
-        fiveA.style.cssText = 'font-size:12px;color:' + COL.axis + ';margin:2px 2px 0;';
+        fiveA.style.cssText = 'font-size:13px;color:' + COL.axis + ';margin:2px 2px 0;';
         card.appendChild(fiveA);
 
         var titleB = document.createElement('div');
@@ -351,11 +352,11 @@
         });
         svgB.classList.add('lab-graf-svg');
         svgB.style.cursor = 'default';
-        svgB.style.touchAction = 'none';
+        svgB.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         sceneB.appendChild(svgB);
 
         var fiveB = document.createElement('div');
-        fiveB.style.cssText = 'font-size:12px;color:' + COL.axis + ';margin:2px 2px 0;';
+        fiveB.style.cssText = 'font-size:13px;color:' + COL.axis + ';margin:2px 2px 0;';
         card.appendChild(fiveB);
 
         var matchBox = document.createElement('div');
@@ -371,34 +372,29 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Måtten i handen' },
-            { n: 2, label: '2 · Robusthet' },
-            { n: 3, label: '3 · Lådans blinda fläck' }
+            { n: 1, label: '1 · Dra i punkterna' },
+            { n: 2, label: '2 · Ett extremvärde' },
+            { n: 3, label: '3 · Samma låda, olika data' }
         ];
         var INSTR = {
-            1: 'Dra i punkterna på tallinjen (eller lådagrammet ritar om sig ' +
-               'direkt) och se hur alla mått i tabellen ändras live. Gissa ' +
-               'först: vad händer med medianen om du drar den största punkten ' +
-               'långt åt höger? Och med medelvärdet?',
-            2: 'Dra den högraste punkten mot 30 — som om en av observationerna ' +
-               'blev ett extremvärde. Jämför förändringen (Δ) i medelvärde och ' +
-               'median mot utgångsläget nedan.',
-            3: 'Datamängderna A och B har just nu exakt samma lådagram — fast ' +
-               'punkterna ligger helt olika (A jämnt utspridd, B klumpad). Dra ' +
-               'punkterna i någon av dem. Klarar du att flytta en punkt utan ' +
-               'att lådans fem tal ändras? Eller: hur lite behövs för att ' +
-               'lådorna ska bli olika?'
+            1: 'Dra i punkterna på tallinjen. Lådagrammet och alla mått ändras ' +
+               'direkt. Gissa först: vad händer med medianen om du drar den ' +
+               'största punkten långt åt höger? Och med medelvärdet?',
+            2: 'Dra punkten längst till höger mot 30, så att ett av värdena ' +
+               'blir ett extremvärde. Hur mycket ändras medelvärdet? Hur ' +
+               'mycket ändras medianen?',
+            3: 'Datamängderna A och B har samma lådagram, fast punkterna ligger ' +
+               'olika. Dra i punkterna. Kan du flytta en punkt utan att ' +
+               'lådagrammet ändras?'
         };
         var NOTE = {
             1: '',
-            2: 'Ett enda extremvärde drar medelvärdet med sig, men rubbar ' +
-               'knappt medianen — precis som i genomgångens exempel med ' +
-               '61-åringen: vid sneda fördelningar med utstickande värden är ' +
-               'medianen ofta det mest representativa lägesmåttet.',
-            3: 'Lådagrammet sammanfattar en hel datamängd med bara fem tal ' +
-               '(minsta värdet, nedre kvartil, median, övre kvartil, största ' +
-               'värdet). Två helt olika fördelningar kan därför se identiska ut ' +
-               'i lådagrammet — lådan visar inte allt.'
+            2: 'Ett enda extremvärde drar med sig medelvärdet, men medianen står ' +
+               'still. Därför beskriver medianen ofta materialet bättre när ' +
+               'enstaka värden sticker ut.',
+            3: 'Ett lådagram visar bara fem tal: minsta värdet, nedre kvartilen, ' +
+               'medianen, övre kvartilen och största värdet. Hur värdena ligger ' +
+               'inom varje del syns inte.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -430,9 +426,9 @@
             span.appendChild(txt);
             return span;
         }
-        var legDot = legendItem(COL.dot, 'datapunkt');
-        var legBox = legendItem(COL.box, 'låda (<em>Q</em>₁–<em>Q</em>₃) med medianen som streck');
-        var legMean = legendItem(COL.mean, 'medelvärde (markör)');
+        var legDot = legendItem(COL.dot, 'mätvärde');
+        var legBox = legendItem(COL.box, 'lådan från <em>Q</em>₁ till <em>Q</em>₃, med medianen som streck');
+        var legMean = legendItem(COL.mean, 'medelvärde');
         legend.appendChild(legDot);
         legend.appendChild(legBox);
         legend.appendChild(legMean);
@@ -443,9 +439,10 @@
         reset.className = 'lab-graf-reset';
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
-            pointsMain = BASE_MAIN.map(function (v, i) { return { id: 'm' + i, value: v }; });
-            pointsA = INITIAL_A.map(function (v, i) { return { id: 'a' + i, value: v }; });
-            pointsB = INITIAL_B.map(function (v, i) { return { id: 'b' + i, value: v }; });
+            // samma objekt som drag-hanterarna håller i, bara nya värden
+            pointsMain.forEach(function (p, i) { p.value = BASE_MAIN[i]; });
+            pointsA.forEach(function (p, i) { p.value = INITIAL_A[i]; });
+            pointsB.forEach(function (p, i) { p.value = INITIAL_B[i]; });
             var st = computeStats(valuesOf(pointsMain));
             baseline = { mean: st.mean, median: st.median };
             update();
@@ -505,17 +502,16 @@
                     x1: tx, y1: cfg.axisY - 4, x2: tx, y2: cfg.axisY + 4,
                     stroke: COL.tick, 'stroke-width': 1
                 }));
-                var ta = anchorFor(tx, cfg.L, cfg.L + cfg.PW);
                 svg.appendChild(svgText({
-                    x: ta.x, y: cfg.tickLabelY, 'font-size': cfg.fontTick,
-                    'text-anchor': ta.anchor, fill: COL.tick
+                    x: tx, y: cfg.tickLabelY, 'font-size': cfg.fontTick,
+                    'text-anchor': 'middle', fill: COL.tick
                 }, String(tv)));
             }
             if (cfg.axisWordY) {
                 svg.appendChild(svgText({
                     x: cfg.L + cfg.PW / 2, y: cfg.axisWordY, 'font-size': cfg.fontTick + 1,
                     'text-anchor': 'middle', fill: COL.tick
-                }, 'mätvärde (0–30)'));
+                }, 'Mätvärde'));
             }
 
             // Lådagram: box + morrhår + median
@@ -553,9 +549,11 @@
 
             // etiketter: min, Q1, Q3, max (under lådan, deklutterade)
             var trueX = [X(cfg, st.min), boxX1, boxX2, X(cfg, st.max)];
-            var labX = declutter(trueX, cfg.minGap, cfg.L, cfg.L + cfg.PW);
+            var forst = window.FYSIKVISSMAL ? FYSIKVISSMAL.faktor(svg, cfg.fontVal) : 1;
+            var labX = declutter(trueX, cfg.minGap * forst, cfg.L, cfg.L + cfg.PW);
             var labStr = [fmt(st.min, 1), fmt(st.q1, 1), fmt(st.q3, 1), fmt(st.max, 1)];
             for (var i = 0; i < 4; i++) {
+                if (i > 0 && labStr[i] === labStr[i - 1]) continue;   // samma värde skrivs en gång
                 var a = anchorFor(labX[i], cfg.L, cfg.L + cfg.PW);
                 svg.appendChild(svgText({
                     x: a.x, y: cfg.belowLabelY, 'font-size': cfg.fontVal,
@@ -608,10 +606,10 @@
         // ── Formler (variationsbredd, kvartilavstånd) ─────────────────────
         function updateFormulas(st) {
             katexInto(formelA,
-                '\\text{variationsbredd} = \\text{största värdet} - \\text{minsta värdet} = ' +
+                '\\text{variationsbredd} = ' +
                 fmtTex(st.max, 1) + ' - ' + fmtTex(st.min, 1) + ' = ' + fmtTex(st.range, 1));
             katexInto(formelB,
-                '\\text{kvartilavstånd} = \\text{övre kvartil} - \\text{nedre kvartil} = ' +
+                '\\text{kvartilavstånd} = ' +
                 fmtTex(st.q3, 1) + ' - ' + fmtTex(st.q1, 1) + ' = ' + fmtTex(st.iqr, 1));
         }
 
@@ -651,18 +649,18 @@
             } else {
                 var stA = renderScene(svgA, pointsA, miniCfg, 'A', null);
                 var stB = renderScene(svgB, pointsB, miniCfg, 'B', null);
-                fiveA.innerHTML = 'min ' + fmt(stA.min, 1) + ' &middot; <em>Q</em>₁ ' + fmt(stA.q1, 1) +
+                fiveA.innerHTML = 'minst ' + fmt(stA.min, 1) + ' &middot; <em>Q</em>₁ ' + fmt(stA.q1, 1) +
                     ' &middot; median ' + fmt(stA.median, 1) + ' &middot; <em>Q</em>₃ ' + fmt(stA.q3, 1) +
-                    ' &middot; max ' + fmt(stA.max, 1);
-                fiveB.innerHTML = 'min ' + fmt(stB.min, 1) + ' &middot; <em>Q</em>₁ ' + fmt(stB.q1, 1) +
+                    ' &middot; störst ' + fmt(stA.max, 1);
+                fiveB.innerHTML = 'minst ' + fmt(stB.min, 1) + ' &middot; <em>Q</em>₁ ' + fmt(stB.q1, 1) +
                     ' &middot; median ' + fmt(stB.median, 1) + ' &middot; <em>Q</em>₃ ' + fmt(stB.q3, 1) +
-                    ' &middot; max ' + fmt(stB.max, 1);
+                    ' &middot; störst ' + fmt(stB.max, 1);
                 var same = Math.abs(stA.min - stB.min) < 0.01 && Math.abs(stA.q1 - stB.q1) < 0.01 &&
                     Math.abs(stA.median - stB.median) < 0.01 && Math.abs(stA.q3 - stB.q3) < 0.01 &&
                     Math.abs(stA.max - stB.max) < 0.01;
                 matchBox.textContent = same
-                    ? 'Lådorna är identiska — alla fem tal matchar exakt.'
-                    : 'Lådorna skiljer sig nu — jämför de fem talen ovan.';
+                    ? 'Lådagrammen är lika. Alla fem tal stämmer överens.'
+                    : 'Lådagrammen skiljer sig åt. Jämför de fem talen.';
             }
         }
 

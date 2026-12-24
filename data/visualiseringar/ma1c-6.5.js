@@ -71,6 +71,14 @@
         }
         div.textContent = tex.replace(/\{,\}/g, ',');
     }
+    // Vektorbeteckning med pil i löptext, samma sättning som i formlerna.
+    function vek(tex) {
+        if (window.katex) {
+            try { return window.katex.renderToString(tex.replace(/[uvw]/g, '\\vec{$&}'), { throwOnError: false }); }
+            catch (e) { /* fall igenom */ }
+        }
+        return '<em>' + tex + '</em>';
+    }
     function hexToRgb(hex) {
         hex = hex.replace('#', '');
         return [parseInt(hex.substring(0, 2), 16), parseInt(hex.substring(2, 4), 16), parseInt(hex.substring(4, 6), 16)];
@@ -137,7 +145,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -230,21 +238,21 @@
             { n: 4, label: '4 · Skattjakten' }
         ];
         var INSTR = {
-            1: 'En vektor är en <em>förflyttning</em> — den har både storlek och ' +
+            1: 'En vektor är en <em>förflyttning</em>. Den har både storlek och ' +
                'riktning. Dra i pilens spets och se hur komposanterna ' +
-               '<em>v</em>ₓ, <em>v</em>ᵧ och längden |<em>v</em>| ändras.',
+               '<em>v</em>ₓ, <em>v</em>ᵧ och längden ' + vek('|v|') + ' ändras.',
             2: 'Två vektorer adderas genom att den ena parallellförflyttas så att ' +
                'den startar vid den andras spets (polygonmetoden). Dra i ' +
-               'spetsarna på <em>u</em> och <em>v</em>. Resultanten ' +
-               '<em>w</em> = <em>u</em> + <em>v</em> (röd) går från start till ' +
-               'slut i kedjan. Prova "Byt ordning" — resultanten står stilla!',
+               'spetsarna på ' + vek('u') + ' och ' + vek('v') + '. Resultanten ' +
+               vek('w = u + v') + ' (röd) går från start till ' +
+               'slut i kedjan. Prova ”Byt ordning”, så ser du att resultanten står stilla.',
             3: 'En subtraktion skrivs om som en addition: ' +
-               '<em>u</em> − <em>v</em> = <em>u</em> + (−<em>v</em>). Kryssa i ' +
-               'rutan för att vända <em>v</em> till −<em>v</em> (samma längd, ' +
+               vek('u - v = u + (-v)') + '. Kryssa i ' +
+               'rutan för att vända ' + vek('v') + ' till ' + vek('-v') + ' (samma längd, ' +
                'motsatt riktning) och se kedjan bilda resultanten ' +
-               '<em>w</em> = <em>u</em> − <em>v</em>.',
-            4: 'En skatt ligger gömd i punkten (<em>t</em>ₓ, <em>t</em>ᵧ). Dra ' +
-               '<em>u</em> och <em>v</em> så att kedjan <em>u</em> + <em>v</em> ' +
+               vek('w = u - v') + '.',
+            4: 'En skatt ligger i punkten (<em>t</em>ₓ, <em>t</em>ᵧ). Dra ' +
+               'i spetsarna på ' + vek('u') + ' och ' + vek('v') + ' så att kedjan ' + vek('u + v') + ' ' +
                'landar precis på skattkistan.'
         };
         var stepBtns = [];
@@ -270,9 +278,9 @@
             span.appendChild(txt);
             return { el: span, txt: txt };
         }
-        var legV = legendItem(COL.v, '<em>v</em>');
-        var legU = legendItem(COL.u, '<em>u</em>');
-        var legW = legendItem(COL.sum, '<em>w</em> = <em>u</em> + <em>v</em>');
+        var legV = legendItem(COL.v, vek('v'));
+        var legU = legendItem(COL.u, vek('u'));
+        var legW = legendItem(COL.sum, vek('w = u + v'));
         legend.appendChild(legV.el);
         legend.appendChild(legU.el);
         legend.appendChild(legW.el);
@@ -292,7 +300,7 @@
         flipCb.addEventListener('change', function () { toggleFlip(flipCb.checked); });
         flipLabel.appendChild(flipCb);
         var flipTxt = document.createElement('span');
-        flipTxt.innerHTML = 'Visa −<em>v</em> (<em>u</em> − <em>v</em>)';
+        flipTxt.innerHTML = 'Visa ' + vek('-v') + ' (' + vek('u - v') + ')';
         flipLabel.appendChild(flipTxt);
         actions.appendChild(flipLabel);
 
@@ -309,7 +317,7 @@
             row.className = 'lab-graf-row';
             var lbl = document.createElement('label');
             lbl.className = 'lab-graf-lbl';
-            lbl.innerHTML = '<em>' + letter + '</em><span style="font-size:0.7em;vertical-align:sub">' + sub + '</span>';
+            lbl.innerHTML = '<span><em>' + letter + '</em><sub style="font-size:0.7em"><em style="font-size:1em">' + sub + '</em></sub></span>';
             var slider = document.createElement('input');
             slider.type = 'range';
             slider.className = 'lab-graf-slider';
@@ -408,7 +416,7 @@
         // ── Skattjakt ───────────────────────────────────────────────
         function newTreasure() {
             var tx, ty;
-            do { tx = randInt(-6, 6); ty = randInt(-6, 6); } while (tx === 0 && ty === 0);
+            do { tx = randInt(-6, 6); ty = randInt(-6, 6); } while ((tx === 0 && ty === 0) || (tx === 2 && ty === 2));  // (2, 2) är startläget
             state.target = { x: tx, y: ty };
             state.u = { x: 2, y: 0 };
             state.v = { x: 0, y: 2 };
@@ -460,8 +468,98 @@
         svg.addEventListener('pointercancel', endDrag);
 
         // ── Ritfunktioner: grundritning ────────────────────────────
-        function drawGridAxes(relX, relY) {
+        // På smal skärm förstorar vis-smal.js texten. Etiketternas rutor och
+        // avstånd räknas därför med samma faktor (1 på bred skärm).
+        function forstoring(fs) {
+            return window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1;
+        }
+        var skaltal = [], pilar = [], rutor = [];
+        function textRuta(t) {
+            var fs = parseFloat(t.getAttribute('font-size')), k = forstoring(fs);
+            var b = t.getComputedTextLength() * k, h = fs * k;
+            var x = parseFloat(t.getAttribute('x')), y = parseFloat(t.getAttribute('y')) - 0.35 * fs;
+            var a = t.getAttribute('text-anchor');
+            var x0 = a === 'end' ? x - b : a === 'middle' ? x - b / 2 : x;
+            return { x0: x0, x1: x0 + b, y0: y - h * 0.45, y1: y + h * 0.45 };
+        }
+        function rutorKrockar(a, b, m) {
+            return a.x0 < b.x1 + m && a.x1 > b.x0 - m && a.y0 < b.y1 + m && a.y1 > b.y0 - m;
+        }
+        // Går sträckan p genom rutan r (med marginalen m)?
+        function skar(p, r, m) {
+            var t0 = 0, t1 = 1, dx = p[2] - p[0], dy = p[3] - p[1];
+            var kanter = [[-dx, p[0] - r.x0 + m], [dx, r.x1 + m - p[0]], [-dy, p[1] - r.y0 + m], [dy, r.y1 + m - p[1]]];
+            for (var i = 0; i < 4; i++) {
+                var a = kanter[i][0], b = kanter[i][1];
+                if (Math.abs(a) < 1e-9) { if (b < 0) return false; continue; }
+                if (a < 0) t0 = Math.max(t0, b / a); else t1 = Math.min(t1, b / a);
+                if (t0 > t1) return false;
+            }
+            return true;
+        }
+        // Skaltal som en pil eller en etikett täcker visas inte.
+        function rensaSkaltal() {
+            skaltal.forEach(function (t) {
+                var r = textRuta(t);
+                if (rutor.some(function (q) { return rutorKrockar(r, q, 2); }) ||
+                    pilar.some(function (p) { return skar(p, r, 1); })) t.setAttribute('visibility', 'hidden');
+            });
+        }
+        // Etikett till pilen (px1, py1)–(px2, py2). Prövar först den önskade
+        // platsen, sedan andra platser längs pilen, på båda sidorna och
+        // efter spetsen, och tar den som krockar minst.
+        function placera(px1, py1, px2, py2, color, html, foredrar, avoidPx, avoidPy) {
+            var k = forstoring(14), fs = 14 * k;
+            var t = svgEl('text', { x: 0, y: 0, 'font-size': fs, 'text-anchor': 'middle', fill: color, 'data-fast': '' });
+            t.innerHTML = html;
+            svg.appendChild(t);
+            var hb = t.getComputedTextLength() / 2, hh = fs * 0.55;
+            var dx = px2 - px1, dy = py2 - py1, len = Math.hypot(dx, dy) || 1;
+            var ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+            var mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
+            if (nx * (mx - avoidPx) + ny * (my - avoidPy) < 0) { nx = -nx; ny = -ny; }
+            var kand = [];
+            function sida(tecken, andel, extra) {
+                var d = 6 + extra + Math.abs(nx) * hb + Math.abs(ny) * hh;
+                kand.push([px1 + dx * andel + tecken * nx * d, py1 + dy * andel + tecken * ny * d]);
+            }
+            function spets() {
+                var d = 8 + Math.abs(ux) * hb + Math.abs(uy) * hh;
+                kand.push([px2 + ux * d, py2 + uy * d]);
+            }
+            if (foredrar === 'spets') spets();
+            [0.5, 0.62, 0.38, 0.75, 0.25].forEach(function (a) { sida(1, a, 0); });
+            [0.5, 0.62, 0.38, 0.75, 0.25].forEach(function (a) { sida(-1, a, 0); });
+            if (foredrar !== 'spets') spets();
+            [0.5, 0.8].forEach(function (a) { sida(1, a, 14); sida(-1, a, 14); });
+            var axlar = [[L, Y(0), L + PW + 16, Y(0)], [X(0), T - 16, X(0), T + PH]];
+            var bast = null, lagst = Infinity;
+            kand.forEach(function (c, i) {
+                var x = clampNum(c[0], L + hb, L + PW - hb), y = clampNum(c[1], T + hh, T + PH - hh);
+                var r = { x0: x - hb, x1: x + hb, y0: y - hh, y1: y + hh };
+                var pris = i * 0.05;
+                pilar.forEach(function (p) { if (skar(p, r, 2)) pris += 4; });
+                rutor.forEach(function (q) { if (rutorKrockar(r, q, 3)) pris += 6; });
+                axlar.forEach(function (p) { if (skar(p, r, 1)) pris += 1.5; });
+                if (pris < lagst) { lagst = pris; bast = { x: x, y: y, r: r }; }
+            });
+            t.setAttribute('x', bast.x);
+            t.setAttribute('y', bast.y + fs * 0.42);
+            rutor.push(bast.r);
+            // Vektorpil över varje vektorbeteckning, som i genomgångens figurer.
+            var txt = t.textContent;
+            for (var c = 0; c < txt.length; c++) {
+                if (!/[uvw]/.test(txt.charAt(c))) continue;
+                var a = t.getStartPositionOfChar(c).x + fs * 0.03, y = bast.y - fs * 0.27, l = fs * 0.62;
+                svg.appendChild(svgEl('line', { x1: a, y1: y, x2: a + l - 3, y2: y, stroke: color, 'stroke-width': 0.075 * fs }));
+                svg.appendChild(svgEl('polygon', {
+                    points: (a + l) + ',' + y + ' ' + (a + l - 0.28 * fs) + ',' + (y - 0.14 * fs) + ' ' + (a + l - 0.28 * fs) + ',' + (y + 0.14 * fs), fill: color
+                }));
+            }
+        }
+        function drawGridAxes() {
             var i;
+            skaltal = []; pilar = []; rutor = [];
             for (i = -GRID_N; i <= GRID_N; i++) {
                 svg.appendChild(svgEl('line', { x1: X(i), y1: T, x2: X(i), y2: T + PH, stroke: COL.grid, 'stroke-width': 1 }));
             }
@@ -474,21 +572,15 @@
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: T - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + (T - 16) + ' ' + (axisX - 4.5) + ',' + (T - 6) + ' ' + (axisX + 4.5) + ',' + (T - 6), fill: COL.axis }));
             svg.appendChild(svgVarText({ x: W - 6, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: T - 8, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: axisX + 10, y: T - 6, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
             for (i = -GRID_N; i <= GRID_N; i += 2) {
                 if (i === 0) continue;
-                var skipX = relX.some(function (rx) { return Math.abs(rx - i) < 0.6; });
-                if (!skipX) {
-                    svg.appendChild(svgVarText(
-                        { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                        [fmtDisp(i, 0)]));
-                }
-                var skipY = relY.some(function (ry) { return Math.abs(ry - i) < 0.6; });
-                if (!skipY) {
-                    svg.appendChild(svgVarText(
-                        { x: axisX - 7, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                        [fmtDisp(i, 0)]));
-                }
+                skaltal.push(svg.appendChild(svgVarText(
+                    { x: X(i), y: axisY + 16 + 5 * (forstoring(11) - 1), 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    [fmtDisp(i, 0)])));
+                skaltal.push(svg.appendChild(svgVarText(
+                    { x: axisX - 7, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    [fmtDisp(i, 0)])));
             }
         }
 
@@ -519,52 +611,6 @@
                 points: px2 + ',' + py2 + ' ' + b1x + ',' + b1y + ' ' + b2x + ',' + b2y, fill: color
             }));
         }
-        // Etikett vid mittpunkten, förskjuten vinkelrätt ut, bort från en
-        // "undvik"-punkt (default origo). Origo funkar bra som referens för
-        // kedjesegment, men INTE för summapilen (som själv utgår från
-        // origo — då blir sido-testet riktningslöst/instabilt). Ange då
-        // armbågspunkten som avoidPx/avoidPy i stället.
-        function arrowLabel(container, px1, py1, px2, py2, color, html, dist, avoidPx, avoidPy) {
-            var mx = (px1 + px2) / 2, my = (py1 + py2) / 2;
-            var dx = px2 - px1, dy = py2 - py1, len = Math.hypot(dx, dy) || 1;
-            var ux = dx / len, uy = dy / len;
-            var nx = -uy, ny = ux;
-            var avx = avoidPx == null ? X(0) : avoidPx, avy = avoidPy == null ? Y(0) : avoidPy;
-            var ox = mx - avx, oy = my - avy;
-            var dot = nx * ox + ny * oy;
-            if (dot < 0) { nx = -nx; ny = -ny; }
-            var d = dist == null ? 15 : dist;
-            var lx = mx + nx * d, ly = my + ny * d;
-            var clamped = clampPx(lx, ly);
-            var t = svgEl('text', {
-                x: clamped.x, y: clamped.y + 4.5, 'font-size': 14, 'text-anchor': 'middle', fill: color
-            });
-            t.innerHTML = html;
-            container.appendChild(t);
-        }
-        // Resultantens etikett är ofta bred ("w = u + v"/"w = u − v") — vid
-        // korta vektorer räcker inget vinkelrätt sidoval (etiketten är
-        // bredare än avståndet till kedjans andra segment). Lägg den i
-        // stället EFTER pilspetsen, ut i fri yta i pilens egen riktning
-        // (samma princip som kraftetiketter i CLAUDE.md: "etiketten startar
-        // vid pilens spets och löper utåt").
-        function tipLabel(container, px1, py1, px2, py2, color, html) {
-            var dx = px2 - px1, dy = py2 - py1, len = Math.hypot(dx, dy) || 1;
-            var ux = dx / len, uy = dy / len;
-            var ext = 20;
-            var lx = px2 + ux * ext, ly = py2 + uy * ext;
-            // Bredare marginal än clampPx: etiketten ("w = u + v") är bred
-            // och centreras (anchor "middle"), så båda sidor om ankaret
-            // måste rymmas innanför ramen även i ett hörn av rutnätet.
-            var clamped = { x: clampNum(lx, L + 46, L + PW - 46), y: clampNum(ly, T + 12, T + PH - 12) };
-            var t = svgEl('text', {
-                x: clamped.x, y: clamped.y + 4.5, 'font-size': 14,
-                'text-anchor': 'middle',
-                fill: color
-            });
-            t.innerHTML = html;
-            container.appendChild(t);
-        }
         function hitCircle(container, px, py, kind) {
             var clamped = clampPx(px, py);
             var c = svgEl('circle', { cx: clamped.x, cy: clamped.y, r: 16, fill: 'rgba(0,0,0,0)' });
@@ -578,8 +624,11 @@
         // ── Steg 1: en dragbar vektor v ────────────────────────────
         function drawStep1() {
             var vx = state.v.x, vy = state.v.y;
-            drawGridAxes([vx, vx / 2], [vy, vy / 2]);
+            drawGridAxes();
             var ox = X(0), oy = Y(0), px = X(vx), py = Y(vy);
+
+            var k = forstoring(14);
+            pilar.push([ox, oy, px, py]);
 
             // Komposant-trappa (streckad) + rätvinkel-markör
             if (Math.abs(vx) > 0.01) {
@@ -598,30 +647,34 @@
             }
             // Komposant-etiketter i fri yta
             if (Math.abs(vx) > 0.5) {
-                var vxLabelY = oy + (vy >= 0 ? 17 : -12);
-                svg.appendChild(svgVarText(
-                    { x: (ox + px) / 2, y: vxLabelY, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.axis },
-                    ['*v', 'ₓ = ' + fmtDisp(vx, 0)]));
+                // Under axeln står axeltalen (baslinje +16), så etiketten läggs på
+                // raden nedanför dem, och nära origo knuffas den ut från y-axeln.
+                var vxLabelY = oy + (vy >= 0 ? 34 + 14 * (k - 1) : -12 - 5 * (k - 1));
+                var vxLabelX = vx > 0 ? Math.max((ox + px) / 2, ox + 32 * k) : Math.min((ox + px) / 2, ox - 30 * k - 18);
+                rutor.push(textRuta(svg.appendChild(svgVarText(
+                    { x: vxLabelX, y: vxLabelY, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis },
+                    ['*v', 'ₓ = ' + fmtDisp(vx, 0)]))));
             }
             if (Math.abs(vy) > 0.5) {
                 var vyLabelX = px + (vx >= 0 ? 10 : -10);
-                svg.appendChild(svgVarText(
-                    { x: vyLabelX, y: (oy + py) / 2 + 4, 'font-size': 12.5, 'text-anchor': vx >= 0 ? 'start' : 'end', fill: COL.axis },
-                    ['*v', 'ᵧ = ' + fmtDisp(vy, 0)]));
+                rutor.push(textRuta(svg.appendChild(svgVarText(
+                    { x: vyLabelX, y: (oy + py) / 2 + 4, 'font-size': 14, 'text-anchor': vx >= 0 ? 'start' : 'end', fill: COL.axis },
+                    ['*v', 'ᵧ = ' + fmtDisp(vy, 0)]))));
             }
 
             drawArrow(svg, ox, oy, px, py, COL.v, 2.4);
-            arrowLabel(svg, ox, oy, px, py, COL.v, '<tspan style="font-style:italic">v</tspan>', 16);
+            // v-etiketten står på motsatt sida om pilen mot komposanterna.
+            placera(ox, oy, px, py, COL.v, '<tspan style="font-style:italic">v</tspan>',
+                Math.abs(vx) <= 2 ? 'spets' : 'sida',
+                px + (vx >= 0 ? 1 : -1), oy + (vy >= 0 ? 1 : -1));
+            rensaSkaltal();
             tipDot(svg, ox, oy, COL.axis);
             hitCircle(svg, px, py, 'v1');
         }
 
         // ── Steg 2/4: additionskedja ────────────────────────────────
         function drawChainAdd(withTreasure) {
-            var relX = [state.u.x, state.v.x, state.u.x + state.v.x];
-            var relY = [state.u.y, state.v.y, state.u.y + state.v.y];
-            if (withTreasure) { relX.push(state.target.x); relY.push(state.target.y); }
-            drawGridAxes(relX, relY);
+            drawGridAxes();
             var ox = X(0), oy = Y(0);
 
             var elbowW = { x: lerp(state.u.x, state.v.x, state.orderT), y: lerp(state.u.y, state.v.y, state.orderT) };
@@ -635,17 +688,16 @@
 
             if (withTreasure) drawChest(state.target.x, state.target.y, state.solved);
 
+            pilar.push([ox, oy, ex, ey], [ex, ey, sx, sy], [ox, oy, sx, sy]);
             drawArrow(svg, ox, oy, ex, ey, c1, 2.3);
-            arrowLabel(svg, ox, oy, ex, ey, c1, '<tspan style="font-style:italic">' + firstLetter + '</tspan>', 15, sx, sy);
             drawArrow(svg, ex, ey, sx, sy, c2, 2.3);
-            arrowLabel(svg, ex, ey, sx, sy, c2, '<tspan style="font-style:italic">' + secondLetter + '</tspan>', 15);
             drawArrow(svg, ox, oy, sx, sy, COL.sum, 2.6);
-            var sumHtml = '<tspan style="font-style:italic">w</tspan> = <tspan style="font-style:italic">u</tspan> + <tspan style="font-style:italic">v</tspan>';
-            if (withTreasure) {
-                arrowLabel(svg, ox, oy, sx, sy, COL.sum, sumHtml, -17, ex, ey);
-            } else {
-                tipLabel(svg, ox, oy, sx, sy, COL.sum, sumHtml);
-            }
+            placera(ox, oy, ex, ey, c1, '<tspan style="font-style:italic">' + firstLetter + '</tspan>', 'sida', sx, sy);
+            placera(ex, ey, sx, sy, c2, '<tspan style="font-style:italic">' + secondLetter + '</tspan>', 'sida', ox, oy);
+            placera(ox, oy, sx, sy, COL.sum,
+                '<tspan style="font-style:italic">w</tspan> = <tspan style="font-style:italic">u</tspan> + <tspan style="font-style:italic">v</tspan>',
+                withTreasure ? 'sida' : 'spets', ex, ey);
+            rensaSkaltal();
 
             tipDot(svg, ox, oy, COL.axis);
             hitCircle(svg, ex, ey, 'elbow');
@@ -659,23 +711,23 @@
             var angle = theta0 + Math.PI * state.flipT;
             var dispV = r < 1e-6 ? { x: 0, y: 0 } : { x: r * Math.cos(angle), y: r * Math.sin(angle) };
             var sumDisp = { x: state.u.x + dispV.x, y: state.u.y + dispV.y };
-            var relX = [state.u.x, state.v.x, -state.v.x, state.u.x + state.v.x, state.u.x - state.v.x];
-            var relY = [state.u.y, state.v.y, -state.v.y, state.u.y + state.v.y, state.u.y - state.v.y];
-            drawGridAxes(relX, relY);
+            drawGridAxes();
             var ox = X(0), oy = Y(0);
             var ex = X(state.u.x), ey = Y(state.u.y);
             var sx = X(sumDisp.x), sy = Y(sumDisp.y);
             var flipped = restFlip() === 1;
 
+            pilar.push([ox, oy, ex, ey], [ex, ey, sx, sy], [ox, oy, sx, sy]);
             drawArrow(svg, ox, oy, ex, ey, COL.u, 2.3);
-            arrowLabel(svg, ox, oy, ex, ey, COL.u, '<tspan style="font-style:italic">u</tspan>', 15, sx, sy);
             drawArrow(svg, ex, ey, sx, sy, COL.v, 2.3);
-            arrowLabel(svg, ex, ey, sx, sy, COL.v,
-                flipped ? '−<tspan style="font-style:italic">v</tspan>' : '<tspan style="font-style:italic">v</tspan>', 15);
             drawArrow(svg, ox, oy, sx, sy, COL.sum, 2.6);
-            tipLabel(svg, ox, oy, sx, sy, COL.sum,
+            placera(ox, oy, ex, ey, COL.u, '<tspan style="font-style:italic">u</tspan>', 'sida', sx, sy);
+            placera(ex, ey, sx, sy, COL.v,
+                (flipped ? '−' : '') + '<tspan style="font-style:italic">v</tspan>', 'sida', ox, oy);
+            placera(ox, oy, sx, sy, COL.sum,
                 '<tspan style="font-style:italic">w</tspan> = <tspan style="font-style:italic">u</tspan> ' +
-                (flipped ? '−' : '+') + ' <tspan style="font-style:italic">v</tspan>');
+                (flipped ? '−' : '+') + ' <tspan style="font-style:italic">v</tspan>', 'spets', ex, ey);
+            rensaSkaltal();
 
             tipDot(svg, ox, oy, COL.axis);
             hitCircle(svg, ex, ey, 'elbow');
@@ -703,10 +755,16 @@
                 fill: COL.chestLock, stroke: COL.axis, 'stroke-width': 1
             }));
             svg.appendChild(g);
-            var labelY = cy - bh / 2 - lh * 1.7 - 10;
-            svg.appendChild(svgVarText(
-                { x: cx, y: labelY, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.axis },
-                ['(' + fmtDisp(tx, 0) + ', ' + fmtDisp(ty, 0) + ')']));
+            // Koordinaterna ovanför kistan. Nära y-axeln eller överkanten står
+            // de på den lediga sidan.
+            var k = forstoring(12.5), txt = '(' + fmtDisp(tx, 0) + ', ' + fmtDisp(ty, 0) + ')';
+            var sidan = Math.abs(tx) <= 1 || Math.abs(ty) === 1;
+            var at = sidan
+                ? { x: cx + (tx < 0 ? -1 : 1) * (bw / 2 + (solved && tx >= 0 ? 24 : 6)), y: cy + (ty < 0 ? 8 : 2) + (Math.abs(ty) <= 1 ? (ty < 0 ? 6 : -6) : 0), 'text-anchor': tx < 0 ? 'end' : 'start' }
+                : { x: cx, y: cy - bh / 2 - lh * 1.7 - 6 - 5 * (k - 1), 'text-anchor': 'middle' };
+            at['font-size'] = 12.5; at.fill = COL.axis;
+            rutor.push(textRuta(svg.appendChild(svgVarText(at, [txt]))));
+            rutor.push({ x0: cx - bw / 2, x1: cx + bw / 2 + (solved ? 20 : 0), y0: cy - bh / 2 - lh * 1.7, y1: cy + bh / 2 });
             if (solved) {
                 var chk = svgEl('path', {
                     d: 'M ' + (cx + bw / 2 - 3) + ' ' + (cy - bh / 2 - 2) +
@@ -774,7 +832,7 @@
             if (state.step === 4) {
                 if (state.solved) {
                     note.style.color = COL.success;
-                    note.innerHTML = 'Skatten är funnen! <em>u</em> + <em>v</em> = (' +
+                    note.innerHTML = 'Skatten är funnen! ' + vek('u + v') + ' = (' +
                         fmtDisp(state.target.x, 0) + ', ' + fmtDisp(state.target.y, 0) + ')';
                 } else {
                     note.style.color = '';
@@ -783,19 +841,24 @@
             } else {
                 note.innerHTML = '';
             }
+            var minus = state.step === 3 && restFlip() === 1;
+            if (state.step >= 2 && Math.max(Math.abs(minus ? u.x - v.x : u.x + v.x), Math.abs(minus ? u.y - v.y : u.y + v.y)) > GRID_N) {
+                note.style.color = '';
+                note.innerHTML = 'Spetsen på ' + vek('w') + ' hamnar utanför rutnätet. Gör vektorerna kortare för att se hela pilen.';
+            }
         }
 
         // ── Legend (dynamisk text) ─────────────────────────────────
         function updateLegend() {
             if (state.step === 3 && restFlip() === 1) {
-                legV.txt.innerHTML = '−<em>v</em>';
-                legW.txt.innerHTML = '<em>w</em> = <em>u</em> − <em>v</em>';
+                legV.txt.innerHTML = vek('-v');
+                legW.txt.innerHTML = vek('w = u - v');
             } else if (state.step === 3) {
-                legV.txt.innerHTML = '<em>v</em>';
-                legW.txt.innerHTML = '<em>w</em> = <em>u</em> + <em>v</em>';
+                legV.txt.innerHTML = vek('v');
+                legW.txt.innerHTML = vek('w = u + v');
             } else {
-                legV.txt.innerHTML = '<em>v</em>';
-                legW.txt.innerHTML = '<em>w</em> = <em>u</em> + <em>v</em>';
+                legV.txt.innerHTML = vek('v');
+                legW.txt.innerHTML = vek('w = u + v');
             }
         }
 
@@ -838,8 +901,19 @@
 
         update();
 
+        // Etiketterna placeras efter förstoringen: rita om när den ändras.
+        var senastK = forstoring(14), storlek = null;
+        if (window.ResizeObserver) {
+            storlek = new ResizeObserver(function () {
+                var k = forstoring(14);
+                if (Math.abs(k - senastK) > 0.01) { senastK = k; drawScene(); }
+            });
+            storlek.observe(svg);
+        }
+
         return {
             destroy: function () {
+                if (storlek) storlek.disconnect();
                 stopOrderAnim();
                 stopFlipAnim();
                 el.innerHTML = '';

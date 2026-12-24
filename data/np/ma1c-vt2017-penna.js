@@ -1153,7 +1153,7 @@
 
     tanke(y, [
       [['Kontroll: (√3)^3 upphöjt till 4']],
-      [['är (√3)^12, och det är 3^6.']]
+      [['är (√3)^1^2, och det är 3^6.']]
     ]);
     y += 2.5 * F;
     xe = T.str('Svar: x=3', padL, y);

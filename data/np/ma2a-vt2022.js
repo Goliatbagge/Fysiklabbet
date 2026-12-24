@@ -18,9 +18,7 @@
 // ma2a-vt2022-figurer.js (nycklar 'a<nr>…', så att de aldrig krockar med de
 // lånade 'u<nr>…'-nycklarna).
 //
-// Teorilänkarna pekar på Ma 2a-avsnitten. Kursen är dold tills den lanseras
-// (etapp 17 i .claude/ma2a/PLAN.md), och så länge visar np.html inga länkar
-// till den. Provet har därför också dold: true i data/np/index.js.
+// Teorilänkarna pekar på Ma 2a-avsnitten.
 //
 // Dataformat: se data/np/RIKTLINJER.md och huvudet i ma1c-vt2022.js.
 // Källa: Skolverket/Umeå universitet. Provet är frisläppt och återanvänds inte.
@@ -169,12 +167,11 @@ window.NP_PROV = window.NP_PROV || {};
             figur: null,
             steg: [
                 {
-                    del: 'a', rubrik: 'Upphöj båda leden till 1/5',
-                    varfor: 'Att upphöja till $\\dfrac{1}{5}$ tar bort exponenten $5$, eftersom ' +
-                        '$5 \\cdot \\dfrac{1}{5} = 1$. Exponenten är udda, så det finns bara en lösning. ' +
-                        'Svaret ska vara exakt och får därför stå som en potens.',
-                    text: '$$x^5 = 21$$\n\n$$x = 21^{\\frac{1}{5}}$$',
-                    delsvar: { del: 'a', text: '$x = 21^{\\frac{1}{5}}$' },
+                    del: 'a', rubrik: 'Dra femteroten ur båda leden',
+                    varfor: 'Dra femteroten ur båda leden. Exponenten $5$ är udda, så det finns bara en lösning. ' +
+                        'Svaret ska vara exakt. Därför får roten stå kvar. Den kan också skrivas som en potens med exponenten $1/5$.',
+                    text: '$$x^5 = 21$$\n\n$$x = \\sqrt[\\scriptstyle 5]{21}$$\n\n$$x = 21^{1/5}$$',
+                    delsvar: { del: 'a', text: '$x = 21^{1/5}$' },
                 },
                 {
                     del: 'b', rubrik: 'Förenkla täljaren',
@@ -188,32 +185,34 @@ window.NP_PROV = window.NP_PROV || {};
                     text: '$$x^{8 - (-3)} = 2$$\n\n$$x^{11} = 2$$',
                 },
                 {
-                    del: 'b', rubrik: 'Upphöj båda leden till 1/11',
-                    text: '$$x = 2^{\\frac{1}{11}}$$',
-                    delsvar: { del: 'b', text: '$x = 2^{\\frac{1}{11}}$' },
+                    del: 'b', rubrik: 'Dra elfteroten ur båda leden',
+                    varfor: 'Dra elfteroten ur båda leden. Exponenten $11$ är udda, så det finns bara en lösning. Vi skriver roten som en ' +
+                        'potens, precis som i a).',
+                    text: '$$x = \\sqrt[\\scriptstyle 11]{2}$$\n\n$$x = 2^{1/11}$$',
+                    delsvar: { del: 'b', text: '$x = 2^{1/11}$' },
                 },
                 {
                     del: 'c', rubrik: 'Kvadrera båda leden',
-                    varfor: 'Hela parentesen är upphöjd till $\\dfrac{1}{2}$. Upphöjs båda leden till $2$ ' +
+                    varfor: 'Hela parentesen är upphöjd till $1/2$. Upphöjs båda leden till $2$ ' +
                         'blir exponenten $\\dfrac{1}{2} \\cdot 2 = 1$, och parentesen står ensam kvar.',
-                    text: '$$\\left((2x + 6)^{\\frac{1}{2}}\\right)^2 = 2^2$$\n\n$$2x + 6 = 4$$',
+                    text: '$$\\left((2x + 6)^{1/2}\\right)^2 = 2^2$$\n\n$$2x + 6 = 4$$',
                 },
                 {
                     del: 'c', rubrik: 'Lös den linjära ekvationen',
                     varfor: 'Subtrahera $6$ från båda leden och dividera sedan båda leden med $2$.',
                     text: '$$2x + 6 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6} = 4 \\mathbin{\\boldsymbol{-}} \\boldsymbol{6}$$\n\n' +
                         '$$2x = -2$$\n\n$$\\dfrac{2x}{\\boldsymbol{2}} = \\dfrac{-2}{\\boldsymbol{2}}$$\n\n$$x = -1$$\n\n' +
-                        'Kontroll: $(2 \\cdot (-1) + 6)^{\\frac{1}{2}} = 4^{\\frac{1}{2}} = 2$. Stämmer.',
+                        'Kontroll: $(2 \\cdot (-1) + 6)^{1/2} = 4^{1/2} = 2$. Stämmer.',
                     delsvar: { del: 'c', text: '$x = -1$' },
                 },
             ],
             // d) är samma ekvation som uppgift 6 e) i Ma 2c VT 2022
             stegLan: { prov: C, nr: 6, franDel: 'e', del: 'd', delsvar: '$x_1 = 5987$ och $x_2 = 5985$' },
-            svar: '**a)** $x = 21^{\\frac{1}{5}}$&emsp;&emsp;**b)** $x = 2^{\\frac{1}{11}}$&emsp;&emsp;' +
+            svar: '**a)** $x = 21^{1/5}$&emsp;&emsp;**b)** $x = 2^{1/11}$&emsp;&emsp;' +
                 '**c)** $x = -1$&emsp;&emsp;**d)** $x_1 = 5987$ och $x_2 = 5985$',
             bedomning: [
-                ['a) Korrekt svar $\\left(x = 21^{\\frac{1}{5}}\\right)$', '+E'],
-                ['b) Korrekt svar $\\left(x = 2^{\\frac{1}{11}}\\right)$', '+C'],
+                ['a) Korrekt svar ($x = 21^{1/5}$)', '+E'],
+                ['b) Korrekt svar ($x = 2^{1/11}$)', '+C'],
                 ['c) Korrekt svar ($x = -1$)', '+C'],
                 ['d) Korrekt svar ($x_1 = 5987$ och $x_2 = 5985$)', '+A'],
             ],
@@ -321,7 +320,7 @@ window.NP_PROV = window.NP_PROV || {};
                         'är inte säkert sant.',
                 },
                 {
-                    rubrik: 'Pröva D: andelen med minst 9 poäng',
+                    rubrik: 'Pröva D: andelen med minst 9 poäng',
                     varfor: 'Den nedre kvartilen är $9$ poäng, så ungefär $75\\ \\%$ av de första eleverna fick ' +
                         '$9$ poäng eller mer. Om lika stor andel av de nya eleverna fick det ändras inte andelen.',
                     text: 'Vi vet inte hur många av de nya eleverna som fick minst $9$ poäng, bara att deras median är ' +
@@ -429,7 +428,7 @@ window.NP_PROV = window.NP_PROV || {};
                     varfor: 'Det obekanta står i exponenten. Då löser vi ekvationen grafiskt: vänsterledet blir en ' +
                         'kurva och högerledet en vågrät linje. I GeoGebra skriver vi exponenten inom parentes, ' +
                         '7^(x/5).',
-                    text: '$$f(x) = 7^{\\frac{x}{5}} \\qquad\\qquad g(x) = 1{,}3$$',
+                    text: '$$f(x) = 7^{x/5} \\qquad\\qquad g(x) = 1{,}3$$',
                 },
                 {
                     rubrik: 'Låt verktyget hitta skärningspunkten',
@@ -441,7 +440,7 @@ window.NP_PROV = window.NP_PROV || {};
                 {
                     rubrik: 'Kontrollera lösningen',
                     varfor: 'Sätt in värdet i vänsterledet och se att det blir $1{,}3$.',
-                    text: '$$7^{\\frac{0{,}674}{5}} \\approx 1{,}30$$\n\nStämmer.',
+                    text: '$$7^{0{,}674/5} \\approx 1{,}30$$\n\nStämmer.',
                 },
             ],
             svar: '$x \\approx 0{,}67$',
@@ -475,8 +474,10 @@ window.NP_PROV = window.NP_PROV || {};
                 },
                 {
                     rubrik: 'Upphöj båda leden till 1/1,5',
-                    varfor: 'Då blir exponenten $1{,}5 \\cdot \\dfrac{1}{1{,}5} = 1$, och $B$ står ensamt.',
-                    text: '$$B = (42{,}080\\ldots)^{\\frac{1}{1{,}5}} = 12{,}09\\ldots \\approx 12$$',
+                    varfor: 'Upphöj båda leden till $1/1{,}5$. Då blir exponenten $1{,}5 \\cdot \\dfrac{1}{1{,}5} = 1$, och $B$ står ensamt. ' +
+                        'Beauforttalet är aldrig negativt, så det finns bara en lösning. På räknaren sätter vi ' +
+                        'exponenten inom parentes, (1/1.5).',
+                    text: '$$B = (42{,}080\\ldots)^{1/1{,}5}$$\n\n$$B = 12{,}09\\ldots \\approx 12$$',
                 },
                 {
                     rubrik: 'Kontrollera',
@@ -515,10 +516,13 @@ window.NP_PROV = window.NP_PROV || {};
                 },
                 {
                     rubrik: 'Lös ut förändringsfaktorn',
-                    varfor: 'Dividera båda leden med $1411$ och upphöj sedan båda leden till $\\dfrac{1}{12}$. Behåll ' +
-                        'många decimaler, annars kan årtalet bli fel.',
-                    text: '$$a^{12} = \\dfrac{2967}{1411}$$\n\n' +
-                        '$$a = \\left(\\dfrac{2967}{1411}\\right)^{\\frac{1}{12}} = 1{,}06389\\ldots$$\n\n' +
+                    varfor: 'Dividera båda leden med $1411$ och dra sedan tolfteroten ur båda leden. Exponenten är ' +
+                        'jämn, men förändringsfaktorn är alltid positiv, så $\\pm$ behövs inte. Vi skriver roten ' +
+                        'som en potens för att kunna räkna ut den på räknaren. Behåll många decimaler, annars kan ' +
+                        'årtalet bli fel.',
+                    text: '$$\\dfrac{1411 \\cdot a^{12}}{\\boldsymbol{1411}} = \\dfrac{2967}{\\boldsymbol{1411}}$$\n\n' +
+                        '$$a^{12} = \\dfrac{2967}{1411}$$\n\n' +
+                        '$$a = \\left(\\dfrac{2967}{1411}\\right)^{1/12} = 1{,}06389\\ldots$$\n\n' +
                         'Antalet ökar alltså med cirka $6{,}4\\ \\%$ per år.',
                 },
                 {
@@ -536,10 +540,10 @@ window.NP_PROV = window.NP_PROV || {};
                 },
                 {
                     rubrik: 'Tolka lösningen som ett årtal',
-                    varfor: '$20{,}4$ år efter början av $2006$ är en bit in på år $2026$. En prövning visar samma sak: ' +
-                        'i början av $2026$ är antalet under $5000$ och i början av $2027$ är det över.',
-                    text: '$$1411 \\cdot 1{,}06389\\ldots^{\\,20} \\approx 4870 \\qquad\\qquad ' +
-                        '1411 \\cdot 1{,}06389\\ldots^{\\,21} \\approx 5181$$\n\n' +
+                    varfor: '$20{,}4$ år efter början av $2006$ är en bit in på år $2026$. ' +
+                        'I början av $2026$ är antalet under $5000$ och i början av $2027$ är det över.',
+                    text: 'Kontroll:\n\n$$1411 \\cdot 1{,}06389\\ldots^{\\,20} \\approx 4870$$\n\n' +
+                        '$$1411 \\cdot 1{,}06389\\ldots^{\\,21} \\approx 5181$$\n\n' +
                         'Antalet tigrar förväntas vara $5000$ under år $2026$.',
                 },
             ],
@@ -657,26 +661,26 @@ window.NP_PROV = window.NP_PROV || {};
             'Provet är frisläppt och återanvänds inte. Välj en uppgift, lös den själv, och ' +
             'klicka sedan fram lösningen ett steg i taget. Varje steg förklarar både vad som ' +
             'görs och varför, och varje uppgift kan också följas som en pennlösning.',
-        kravgranser: 'Provet (delprov B–D) ger totalt 55 poäng varav 23 E-, 20 C- och 12 A-poäng. ' +
-            'Poängen skrivs (E/C/A). Till exempel betyder (3/2/1) att uppgiften kan ge 3 E-, 2 C- och ' +
-            '1 A-poäng. Gräns för provbetyget: E minst 15 poäng · D minst 23 poäng varav 6 på ' +
-            'minst C-nivå · C minst 30 poäng varav 11 på minst C-nivå · B minst 38 poäng varav ' +
-            '4 på A-nivå · A minst 44 poäng varav 7 på A-nivå.',
+        kravgranser: 'Provet (delprov B–D) ger totalt 55 poäng varav 23 E-, 20 C- och 12 A-poäng. ' +
+            'Poängen skrivs (E/C/A). Till exempel betyder (3/2/1) att uppgiften kan ge 3 E-, 2 C- och ' +
+            '1 A-poäng. Gräns för provbetyget: E minst 15 poäng · D minst 23 poäng varav 6 på ' +
+            'minst C-nivå · C minst 30 poäng varav 11 på minst C-nivå · B minst 38 poäng varav ' +
+            '4 på A-nivå · A minst 44 poäng varav 7 på A-nivå.',
         delprov: {
             B: {
-                tid: '120 minuter för delprov B och C tillsammans',
+                tid: '120 minuter för delprov B och C tillsammans',
                 hjalpmedel: 'Formelblad och linjal. Inga digitala verktyg',
                 hjalpmedelKort: 'Utan digitala verktyg',
                 beskrivning: 'Uppgift 1–11. Endast svar krävs.',
             },
             C: {
-                tid: '120 minuter för delprov B och C tillsammans',
+                tid: '120 minuter för delprov B och C tillsammans',
                 hjalpmedel: 'Formelblad och linjal. Inga digitala verktyg',
                 hjalpmedelKort: 'Utan digitala verktyg',
                 beskrivning: 'Uppgift 12–17. Fullständiga lösningar krävs.',
             },
             D: {
-                tid: '120 minuter',
+                tid: '120 minuter',
                 hjalpmedel: 'Digitala verktyg, formelblad och linjal',
                 hjalpmedelKort: 'Digitala verktyg tillåtna',
                 beskrivning: 'Uppgift 18–28. Fullständiga lösningar krävs.',

@@ -23,10 +23,10 @@ window.NP_PROV['ma1c-vt2017'] = {
         'delprov A är ett muntligt gruppdelprov och ingår inte. ' +
         'Välj en uppgift, lös den själv, och klicka sedan fram lösningen ett steg i taget. ' +
         'Varje steg förklarar både vad som görs och varför.',
-    kravgranser: 'Provet (delprov A–D) ger totalt högst 87 poäng. Poängen skrivs (E/C/A). ' +
-        'Gräns för provbetyget: E minst 19 poäng · D minst 32 poäng varav 12 på lägst C-nivå · ' +
-        'C minst 43 poäng varav 22 på lägst C-nivå · B minst 55 poäng varav 7 på A-nivå · ' +
-        'A minst 66 poäng varav 13 på A-nivå.',
+    kravgranser: 'Provet (delprov A–D) ger totalt högst 87 poäng. Poängen skrivs (E/C/A). ' +
+        'Gräns för provbetyget: E minst 19 poäng · D minst 32 poäng varav 12 på lägst C-nivå · ' +
+        'C minst 43 poäng varav 22 på lägst C-nivå · B minst 55 poäng varav 7 på A-nivå · ' +
+        'A minst 66 poäng varav 13 på A-nivå.',
     delprov: {
         B: {
             tid: '60 minuter',
@@ -346,7 +346,7 @@ window.NP_PROV['ma1c-vt2017'] = {
                     text: '$$32 + 16 + 2 = 50$$\n\nLäraren fyller alltså $50$ år.',
                 },
             ],
-            svar: '50 år',
+            svar: '50 år',
             bedomning: [['Korrekt svar: 50', '+C']],
         },
 
@@ -554,7 +554,7 @@ window.NP_PROV['ma1c-vt2017'] = {
                     figur: 'u16-los',
                 },
                 {
-                    del: 'I', rubrik: 'Hitta utfallen som ger −8 poäng',
+                    del: 'I', rubrik: 'Hitta utfallen som ger −8 poäng',
                     varfor: 'Man får $-8$ poäng bara när tärningarna är *lika* och tillsammans visar $8$ ' +
                         'prickar. Det kräver att båda visar $4$ (eftersom $4 + 4 = 8$).',
                     text: 'Endast utfallet $(4,\\ 4)$ ger $-8$ poäng — $1$ gynnsamt utfall av $36$:\n\n' +
@@ -570,7 +570,7 @@ window.NP_PROV['ma1c-vt2017'] = {
                     delsvar: { del: 'II', text: '$P(\\text{minuspoäng}) = \\dfrac{6}{36} = \\dfrac{1}{6}$' },
                 },
                 {
-                    del: 'III', rubrik: 'Hitta utfallen som ger precis +1 poäng',
+                    del: 'III', rubrik: 'Hitta utfallen som ger precis +1 poäng',
                     varfor: 'Man får $+1$ poäng när tärningarna är *olika* och den minsta visar $1$. ' +
                         'Det betyder att den ena tärningen visar $1$ och den andra visar något annat ' +
                         '($2$–$6$). Vi måste räkna båda ordningarna, eftersom tärningarna hålls isär.',
@@ -786,7 +786,7 @@ window.NP_PROV['ma1c-vt2017'] = {
                 ['a) Godtagbart svar i intervallet $2019$–$2022$', '+E'],
                 ['b) Tecknar en relevant kvot', '+E'],
                 ['b) Lösning med godtagbart svar ($15$–$20\\ \\%$)', '+C'],
-                ['c) Påbörjad lösning, till exempel beräknar elevökning per år eller per 4 år', '+C'],
+                ['c) Påbörjad lösning, till exempel beräknar elevökning per år eller per 4 år', '+C'],
                 ['c) Lösning med godtagbart svar ($2027$–$2030$)', '+C'],
             ],
         },
@@ -1152,7 +1152,7 @@ window.NP_PROV['ma1c-vt2017'] = {
                     delsvar: { del: 'a', text: '$T = \\dfrac{70}{p}$' },
                 },
                 {
-                    del: 'b', rubrik: 'Sätt in fördubblingstiden 14 år',
+                    del: 'b', rubrik: 'Sätt in fördubblingstiden 14 år',
                     varfor: 'Nu är fördubblingstiden känd ($T = 14$) och vi söker procenttalet $p$. ' +
                         'Sätt in $14$ i tumregeln och lös ut $p$.',
                     text: '$$14 = \\dfrac{70}{p} \\quad \\Longrightarrow \\quad p = \\dfrac{70}{14} = 5$$\n\n' +

@@ -22,6 +22,15 @@ avrundas till hela kronor eller ören, och en längd till hela millimeter. Det
 är siffran direkt efter den sista som ska stå kvar som avgör åt vilket håll
 vi avrundar.
 
+Ska 4,738 ha en decimal finns två tal att välja mellan: 4,7 och 4,8. Vi tar
+det som ligger närmast.
+
+::: figur
+<svg viewBox="0 16 242 66" width="339" height="92" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Tallinje från 4,7 till 4,8. Talet 4,738 ligger till vänster om mitten, 4,75."><line x1="8" y1="50" x2="226" y2="50" stroke="#1f2933" stroke-width="1.6"/><polygon points="236,50 226,45.5 226,54.5" fill="#1f2933"/><line x1="20" y1="42" x2="20" y2="58" stroke="#1f2933" stroke-width="1.4"/><line x1="40" y1="45" x2="40" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="60" y1="45" x2="60" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="80" y1="45" x2="80" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="100" y1="45" x2="100" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="120" y1="42" x2="120" y2="58" stroke="#1f2933" stroke-width="1.4"/><line x1="140" y1="45" x2="140" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="160" y1="45" x2="160" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="180" y1="45" x2="180" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="200" y1="45" x2="200" y2="55" stroke="#1f2933" stroke-width="1.4"/><line x1="220" y1="42" x2="220" y2="58" stroke="#1f2933" stroke-width="1.4"/><text x="20" y="75" font-size="14" text-anchor="middle" fill="#1f2933">4,7</text><text x="120" y="75" font-size="14" text-anchor="middle" fill="#1f2933">4,75</text><text x="220" y="75" font-size="14" text-anchor="middle" fill="#1f2933">4,8</text><circle cx="96" cy="50" r="5" fill="#c0392b"/><text x="96" y="31" font-size="15" font-weight="600" text-anchor="middle" fill="#c0392b">4,738</text></svg>
+
+Talet 4,738 ligger närmare 4,7 än 4,8, så $4{,}738 \approx 4{,}7$.
+:::
+
 ::: formel "Så avrundar vi"
 - Är nästa siffra 0, 1, 2, 3 eller 4: avrunda **nedåt**. Siffrorna efter
   tas bort.
@@ -31,7 +40,7 @@ vi avrundar.
   med: $4{,}738 \approx 4{,}7$.
 :::
 
-::: exempel "Exempel 1 — Avrunda"
+::: exempel "Exempel 1 — Avrunda (Grund)"
 hjälpmedel: utan
 **Avrunda talet 4,738 till<br>a)&nbsp;ett heltal&emsp;&emsp;b)&nbsp;en decimal&emsp;&emsp;c)&nbsp;två decimaler**
 
@@ -66,17 +75,62 @@ $$
 :::
 :::
 
+När ett heltal avrundas till tiotal, hundratal eller tusental måste
+siffrorna som försvinner ersättas med nollor. Annars blir talet alldeles för
+litet.
+
+::: exempel "Exempel 2 — Nollor i avrundade tal (Mellan)"
+hjälpmedel: utan
+**Avrunda 48 627 till<br>a) tusental&emsp;&emsp;b) hundratal<br>Avrunda 3,96 till<br>c) en decimal**
+
+::: handskrift
+typ: ma1a-avrundanollor
+:::
+
+::: textlosning
+**a)** Tusentalssiffran är 8, och nästa siffra är 6. Vi avrundar uppåt och fyller ut med tre nollor:
+
+$$
+48\,627 \approx 49\,000
+$$
+
+**Svar:** 49 000
+
+**b)** Hundratalssiffran är 6, och nästa siffra är 2. Vi avrundar nedåt och fyller ut med två nollor:
+
+$$
+48\,627 \approx 48\,600
+$$
+
+**Svar:** 48 600
+
+**c)** Den första decimalen är 9, och nästa siffra är 6. Vi avrundar uppåt. Då blir 9 tiondelar 10 tiondelar, alltså en hel:
+
+$$
+3{,}96 \approx 4{,}0
+$$
+
+Nollan skrivs ut, eftersom svaret ska ha en decimal.
+
+**Svar:** 4,0
+:::
+:::
+
+Avrunda alltid från det ursprungliga talet, aldrig i två steg. Talet 3,449
+avrundat till en decimal är 3,4. Den som först avrundar till 3,45 och sedan
+till 3,5 får fel svar.
+
 ## Överslag
 
 Ett **överslag** är en snabb uppskattning av ett svar. Vi avrundar talen
 till tal som är lätta att räkna med i huvudet, och räknar sedan med dem.
-Överslaget används för att få en känsla för storleken på svaret, till
-exempel om pengarna räcker, eller för att kontrollera ett svar på räknaren.
+Ett överslag visar till exempel om pengarna räcker, eller om ett svar på
+räknaren kan stämma.
 
-::: exempel "Exempel 2 — Ungefär hur mycket?"
+::: exempel "Exempel 3 — Ungefär hur mycket? (Grund)"
 hjälpmedel: utan
 ::: variant standard
-**Ett mobilabonnemang kostar 198 kr i månaden. Gör ett överslag: ungefär hur mycket kostar abonnemanget på ett år?**
+**Selma jobbar 19 timmar en vecka. Timlönen är 148 kr. Gör ett överslag: ungefär hur stor blir lönen?**
 
 ::: handskrift
 typ: ma1a-overslag
@@ -84,15 +138,15 @@ variant: standard
 :::
 
 ::: textlosning
-Vi avrundar till tal som är lätta att räkna med: 198 är nära 200.
+Vi avrundar till tal som är lätta att räkna med: 19 är nära 20 och 148 är nära 150.
 
 $$
-12 \cdot 198 \approx 12 \cdot 200 = 2\,400
+19 \cdot 148 \approx 20 \cdot 150 = 3\,000
 $$
 
-Med räknare blir det 2 376 kr, så överslaget hamnar nära.
+Räknaren ger 2 812 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
-**Svar:** Ungefär 2 400 kr
+**Svar:** Ungefär 3 000 kr
 :::
 :::
 
@@ -111,7 +165,7 @@ $$
 29 \cdot 48 \approx 30 \cdot 50 = 1\,500
 $$
 
-Med räknare blir det 1 392 kr, så överslaget hamnar nära.
+Räknaren ger 1 392 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
 **Svar:** Ungefär 1 500 kr
 :::
@@ -132,7 +186,7 @@ $$
 19 \cdot 395 \approx 20 \cdot 400 = 8\,000
 $$
 
-Med räknare blir det 7 505 kr, så överslaget hamnar nära.
+Räknaren ger 7 505 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
 **Svar:** Ungefär 8 000 kr
 :::
@@ -153,7 +207,7 @@ $$
 48 \cdot 11{,}90 \approx 50 \cdot 12 = 600
 $$
 
-Med räknare blir det 571,20 kr, så överslaget hamnar nära.
+Räknaren ger 571,20 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
 **Svar:** Ungefär 600 kr
 :::
@@ -174,14 +228,14 @@ $$
 38 \cdot 20{,}85 \approx 40 \cdot 20 = 800
 $$
 
-Med räknare blir det 792,30 kr, så överslaget hamnar nära.
+Räknaren ger 792,30 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 800 kr
 :::
 :::
 
 ::: variant frisor
-**En salong köper in 11 flaskor hårvårdsolja som kostar 189 kr styck. Gör ett överslag: ungefär hur mycket kostar oljan?**
+**En salong köper in 11 flaskor hårolja som kostar 189 kr styck. Gör ett överslag: ungefär hur mycket kostar oljan?**
 
 ::: handskrift
 typ: ma1a-overslag
@@ -195,7 +249,7 @@ $$
 11 \cdot 189 \approx 10 \cdot 200 = 2\,000
 $$
 
-Med räknare blir det 2 079 kr, så överslaget hamnar nära.
+Räknaren ger 2 079 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 2 000 kr
 :::
@@ -216,14 +270,14 @@ $$
 32 \cdot 495 \approx 30 \cdot 500 = 15\,000
 $$
 
-Med räknare blir det 15 840 kr, så överslaget hamnar nära.
+Räknaren ger 15 840 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 15 000 kr
 :::
 :::
 
 ::: variant hotell
-**Ett hotell serverar frukost till 58 gäster. Frukosten kostar 145 kr per person. Gör ett överslag: ungefär hur mycket betalar gästerna tillsammans för frukosten?**
+**Ett hotell serverar frukost till 58 gäster. Frukosten kostar 145 kr per person. Gör ett överslag: ungefär hur mycket betalar gästerna tillsammans?**
 
 ::: handskrift
 typ: ma1a-overslag
@@ -237,7 +291,7 @@ $$
 58 \cdot 145 \approx 60 \cdot 150 = 9\,000
 $$
 
-Med räknare blir det 8 410 kr, så överslaget hamnar nära.
+Räknaren ger 8 410 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
 **Svar:** Ungefär 9 000 kr
 :::
@@ -258,7 +312,7 @@ $$
 21 \cdot 590 \approx 20 \cdot 600 = 12\,000
 $$
 
-Med räknare blir det 12 390 kr, så överslaget hamnar nära.
+Räknaren ger 12 390 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 12 000 kr
 :::
@@ -279,7 +333,7 @@ $$
 19 \cdot 315 \approx 20 \cdot 300 = 6\,000
 $$
 
-Med räknare blir det 5 985 kr, så överslaget hamnar nära.
+Räknaren ger 5 985 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 6 000 kr
 :::
@@ -300,14 +354,14 @@ $$
 42 \cdot 9{,}90 \approx 40 \cdot 10 = 400
 $$
 
-Med räknare blir det 415,80 kr, så överslaget hamnar nära.
+Räknaren ger 415,80 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 400 kr
 :::
 :::
 
 ::: variant vvs
-**Tilda behöver 23 m rör-i-rör till vattenledningar som kostar 48 kr/m. Gör ett överslag: ungefär hur mycket kostar röret?**
+**Tilda behöver 23 m vattenrör som kostar 48 kr/m. Gör ett överslag: ungefär hur mycket kostar röret?**
 
 ::: handskrift
 typ: ma1a-overslag
@@ -321,7 +375,7 @@ $$
 23 \cdot 48 \approx 20 \cdot 50 = 1\,000
 $$
 
-Med räknare blir det 1 104 kr, så överslaget hamnar nära.
+Räknaren ger 1 104 kr. Överslaget ligger nära, eftersom vi avrundade det ena talet uppåt och det andra nedåt.
 
 **Svar:** Ungefär 1 000 kr
 :::
@@ -342,7 +396,7 @@ $$
 48 \cdot 79 \approx 50 \cdot 80 = 4\,000
 $$
 
-Med räknare blir det 3 792 kr, så överslaget hamnar nära.
+Räknaren ger 3 792 kr. Överslaget är lite för stort, eftersom vi avrundade båda talen uppåt.
 
 **Svar:** Ungefär 4 000 kr
 :::
@@ -364,10 +418,10 @@ ett överslag. Det andra är att tänka på vad svaret betyder: en dörr som är
 3. Räkna om och skriv svaret med lagom många decimaler.
 :::
 
-::: exempel "Exempel 3 — Är svaret rimligt?"
+::: exempel "Exempel 4 — Är svaret rimligt? (Mellan)"
 hjälpmedel: räknare
 ::: variant standard
-**Noah köper 2,4 kg ost som kostar 129 kr/kg. Han räknar ut priset på mobilen och får 3 096 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Noah köper 2,4 kg ost som kostar 129 kr/kg. Han räknar ut priset med mobilen och får 3 096 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -383,7 +437,7 @@ $$
 
 **Svar:** Ungefär 260 kr
 
-**b)** Räknarens svar, 3 096 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 24 slogs in i stället för 2,4. Rätt uträkning:
+**b)** Svaret 3 096 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 24 i stället för 2,4. Rätt uträkning:
 
 $$
 2{,}4 \cdot 129 = 309{,}60\ \mathrm{kr}
@@ -394,7 +448,7 @@ $$
 :::
 
 ::: variant barn
-**Bussen till lägerskolan kör 6,5 mil och kostar 95 kr per mil. Ali räknar ut kostnaden på räknaren och får 6 175 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Ett fritids köper 2,8 kg clementiner som kostar 29 kr/kg. Ali räknar ut priset med mobilen och får 812 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -405,23 +459,23 @@ variant: barn
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-6{,}5 \cdot 95 \approx 7 \cdot 100 = 700
+2{,}8 \cdot 29 \approx 3 \cdot 30 = 90
 $$
 
-**Svar:** Ungefär 700 kr
+**Svar:** Ungefär 90 kr
 
-**b)** Räknarens svar, 6 175 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 65 slogs in i stället för 6,5. Rätt uträkning:
+**b)** Svaret 812 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 28 i stället för 2,8. Rätt uträkning:
 
 $$
-6{,}5 \cdot 95 = 617{,}50\ \mathrm{kr}
+2{,}8 \cdot 29 = 81{,}20\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 617,50 kr.
+**Svar:** Nej. Det rätta svaret är 81,20 kr.
 :::
 :::
 
 ::: variant bygg
-**Isak ska lägga 7,5 m² klinker som kostar 289 kr/m². Han räknar ut priset på räknaren och får 21 675 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Isak ska lägga 7,8 m² klinker som kostar 289 kr/m². Han räknar ut priset med mobilen och får 22 542 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -432,23 +486,23 @@ variant: bygg
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-7{,}5 \cdot 289 \approx 8 \cdot 300 = 2\,400
+7{,}8 \cdot 289 \approx 8 \cdot 300 = 2\,400
 $$
 
 **Svar:** Ungefär 2 400 kr
 
-**b)** Räknarens svar, 21 675 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 75 slogs in i stället för 7,5. Rätt uträkning:
+**b)** Svaret 22 542 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 78 i stället för 7,8. Rätt uträkning:
 
 $$
-7{,}5 \cdot 289 = 2\,167{,}50\ \mathrm{kr}
+7{,}8 \cdot 289 = 2\,254{,}20\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 2 167,50 kr.
+**Svar:** Nej. Det rätta svaret är 2 254,20 kr.
 :::
 :::
 
 ::: variant el
-**Ett elarbete tar 4,5 timmar och timpriset är 595 kr. Hanna räknar ut arbetskostnaden på räknaren och får 26 775 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Ett elarbete tar 4,5 timmar och kostar 595 kr per timme. Hanna räknar ut kostnaden med mobilen och får 26 775 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -464,7 +518,7 @@ $$
 
 **Svar:** Ungefär 3 000 kr
 
-**b)** Räknarens svar, 26 775 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 45 slogs in i stället för 4,5. Rätt uträkning:
+**b)** Svaret 26 775 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 45 i stället för 4,5. Rätt uträkning:
 
 $$
 4{,}5 \cdot 595 = 2\,677{,}50\ \mathrm{kr}
@@ -475,7 +529,7 @@ $$
 :::
 
 ::: variant fordon
-**En bil behöver 4,3 liter motorolja som kostar 145 kr/liter. Alexander räknar ut priset på räknaren och får 6 235 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**En bil behöver 4,3 liter motorolja som kostar 145 kr/liter. Alexander räknar ut priset med mobilen och får 6 235 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -491,7 +545,7 @@ $$
 
 **Svar:** Ungefär 600 kr
 
-**b)** Räknarens svar, 6 235 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 43 slogs in i stället för 4,3. Rätt uträkning:
+**b)** Svaret 6 235 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 43 i stället för 4,3. Rätt uträkning:
 
 $$
 4{,}3 \cdot 145 = 623{,}50\ \mathrm{kr}
@@ -502,7 +556,7 @@ $$
 :::
 
 ::: variant frisor
-**Salongen köper 3,6 liter schampo i storpack för 185 kr/liter. Ebba räknar ut priset på räknaren och får 6 660 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**En hårförlängning tar 3,5 timmar och kostar 595 kr per timme. Ebba räknar ut priset med mobilen och får 20 825 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -513,23 +567,23 @@ variant: frisor
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-3{,}6 \cdot 185 \approx 4 \cdot 200 = 800
+3{,}5 \cdot 595 \approx 4 \cdot 600 = 2\,400
 $$
 
-**Svar:** Ungefär 800 kr
+**Svar:** Ungefär 2 400 kr
 
-**b)** Räknarens svar, 6 660 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 36 slogs in i stället för 3,6. Rätt uträkning:
+**b)** Svaret 20 825 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 35 i stället för 3,5. Rätt uträkning:
 
 $$
-3{,}6 \cdot 185 = 666\ \mathrm{kr}
+3{,}5 \cdot 595 = 2\,082{,}50\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 666 kr.
+**Svar:** Nej. Det rätta svaret är 2 082,50 kr.
 :::
 :::
 
 ::: variant handel
-**En kund köper 1,8 kg lösgodis som kostar 99 kr/kg. Adam räknar ut priset på räknaren och får 1 782 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**En kund köper 1,8 kg lösgodis som kostar 99 kr/kg. Adam räknar ut priset med mobilen och får 1 782 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -545,7 +599,7 @@ $$
 
 **Svar:** Ungefär 200 kr
 
-**b)** Räknarens svar, 1 782 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 18 slogs in i stället för 1,8. Rätt uträkning:
+**b)** Svaret 1 782 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 18 i stället för 1,8. Rätt uträkning:
 
 $$
 1{,}8 \cdot 99 = 178{,}20\ \mathrm{kr}
@@ -556,7 +610,7 @@ $$
 :::
 
 ::: variant hotell
-**Hotellet köper 2,4 kg kaffebönor som kostar 249 kr/kg. Selma räknar ut priset på räknaren och får 5 976 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Hotellet köper 2,8 kg kaffebönor som kostar 249 kr/kg. Selma räknar ut priset med mobilen och får 6 972 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -567,23 +621,23 @@ variant: hotell
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-2{,}4 \cdot 249 \approx 2 \cdot 250 = 500
+2{,}8 \cdot 249 \approx 3 \cdot 250 = 750
 $$
 
-**Svar:** Ungefär 500 kr
+**Svar:** Ungefär 750 kr
 
-**b)** Räknarens svar, 5 976 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 24 slogs in i stället för 2,4. Rätt uträkning:
+**b)** Svaret 6 972 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 28 i stället för 2,8. Rätt uträkning:
 
 $$
-2{,}4 \cdot 249 = 597{,}60\ \mathrm{kr}
+2{,}8 \cdot 249 = 697{,}20\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 597,60 kr.
+**Svar:** Nej. Det rätta svaret är 697,20 kr.
 :::
 :::
 
 ::: variant industri
-**Verkstaden köper 3,2 kg svetstråd som kostar 118 kr/kg. Viktor räknar ut priset på räknaren och får 3 776 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Verkstaden köper 3,2 kg svetstråd som kostar 118 kr/kg. Viktor räknar ut priset med mobilen och får 3 776 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -599,7 +653,7 @@ $$
 
 **Svar:** Ungefär 360 kr
 
-**b)** Räknarens svar, 3 776 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 32 slogs in i stället för 3,2. Rätt uträkning:
+**b)** Svaret 3 776 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 32 i stället för 3,2. Rätt uträkning:
 
 $$
 3{,}2 \cdot 118 = 377{,}60\ \mathrm{kr}
@@ -610,7 +664,7 @@ $$
 :::
 
 ::: variant natur
-**En häst äter 8,5 kg hö om dagen, och höet kostar 3,20 kr/kg. Wilma räknar ut vad höet kostar per dag och får 272 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Wilma köper 2,6 m³ planteringsjord som kostar 495 kr/m³. Hon räknar ut priset med mobilen och får 12 870 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -621,23 +675,23 @@ variant: natur
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-8{,}5 \cdot 3{,}20 \approx 9 \cdot 3 = 27
+2{,}6 \cdot 495 \approx 3 \cdot 500 = 1\,500
 $$
 
-**Svar:** Ungefär 27 kr
+**Svar:** Ungefär 1 500 kr
 
-**b)** Räknarens svar, 272 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 85 slogs in i stället för 8,5. Rätt uträkning:
+**b)** Svaret 12 870 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 26 i stället för 2,6. Rätt uträkning:
 
 $$
-8{,}5 \cdot 3{,}20 = 27{,}20\ \mathrm{kr}
+2{,}6 \cdot 495 = 1\,287\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 27,20 kr.
+**Svar:** Nej. Det rätta svaret är 1 287 kr.
 :::
 :::
 
 ::: variant restaurang
-**Köket köper 4,5 kg lax som kostar 189 kr/kg. Noel räknar ut priset på räknaren och får 8 505 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Köket köper 4,8 kg lax som kostar 189 kr/kg. Noel räknar ut priset med mobilen och får 9 072 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -648,23 +702,23 @@ variant: restaurang
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-4{,}5 \cdot 189 \approx 5 \cdot 200 = 1\,000
+4{,}8 \cdot 189 \approx 5 \cdot 200 = 1\,000
 $$
 
 **Svar:** Ungefär 1 000 kr
 
-**b)** Räknarens svar, 8 505 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 45 slogs in i stället för 4,5. Rätt uträkning:
+**b)** Svaret 9 072 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 48 i stället för 4,8. Rätt uträkning:
 
 $$
-4{,}5 \cdot 189 = 850{,}50\ \mathrm{kr}
+4{,}8 \cdot 189 = 907{,}20\ \mathrm{kr}
 $$
 
-**Svar:** Nej. Det rätta svaret är 850,50 kr.
+**Svar:** Nej. Det rätta svaret är 907,20 kr.
 :::
 :::
 
 ::: variant vvs
-**Tilda behöver 7,2 m avloppsrör som kostar 56 kr/m. Hon räknar ut priset på räknaren och får 4 032 kr.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**Tilda behöver 7,2 m avloppsrör som kostar 56 kr/m. Hon räknar ut priset med mobilen och får 4 032 kr.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -680,7 +734,7 @@ $$
 
 **Svar:** Ungefär 420 kr
 
-**b)** Räknarens svar, 4 032 kr, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 72 slogs in i stället för 7,2. Rätt uträkning:
+**b)** Svaret 4 032 kr är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 72 i stället för 7,2. Rätt uträkning:
 
 $$
 7{,}2 \cdot 56 = 403{,}20\ \mathrm{kr}
@@ -691,7 +745,7 @@ $$
 :::
 
 ::: variant vard
-**En patient ska få 2,5 ml av ett läkemedel vid vart och ett av 12 dostillfällen. Yusuf räknar ut hur mycket läkemedel som behövs och får 300 ml.<br>a) Gör ett överslag.<br>b) Är svaret på räknaren rimligt? Om inte, vad blir det rätta svaret?**
+**En läkemedelspump ger 2,2 ml i timmen. Yusuf räknar med mobilen ut hur mycket pumpen ger på 19 timmar och får 418 ml.<br>a) Gör ett överslag.<br>b) Är svaret rimligt? Om inte, vad är det rätta svaret?**
 
 ::: handskrift
 typ: ma1a-rimlighet
@@ -702,27 +756,32 @@ variant: vard
 **a)** Vi avrundar till tal som är lätta att räkna med:
 
 $$
-2{,}5 \cdot 12 \approx 3 \cdot 10 = 30
+2{,}2 \cdot 19 \approx 2 \cdot 20 = 40
 $$
 
-**Svar:** Ungefär 30 ml
+**Svar:** Ungefär 40 ml
 
-**b)** Räknarens svar, 300 ml, är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att 25 slogs in i stället för 2,5. Rätt uträkning:
+**b)** Svaret 418 ml är ungefär tio gånger så stort som överslaget, så det är inte rimligt. Troligen har decimaltecknet fallit bort, så att det står 22 i stället för 2,2. Rätt uträkning:
 
 $$
-2{,}5 \cdot 12 = 30\ \mathrm{ml}
+2{,}2 \cdot 19 = 41{,}8\ \mathrm{ml}
 $$
 
-**Svar:** Nej. Det rätta svaret är 30 ml.
+**Svar:** Nej. Det rätta svaret är 41,8 ml.
 :::
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Avrundning"
-- Nästa siffra 0–4: nedåt.
-- Nästa siffra 5–9: uppåt.
-- $4{,}738 \approx 4{,}7$
+- Nästa siffra 0–4: nedåt. Nästa siffra 5–9: uppåt.
+- $4{,}738 \approx 4{,}7$ (en decimal)
+- Tecknet $\approx$ betyder ungefär lika med.
+:::
+
+::: sampunkt "Nollor"
+- Heltal fylls ut med nollor: $48\,627 \approx 49\,000$
+- Rätt antal decimaler skrivs ut: $3{,}96 \approx 4{,}0$
 :::
 
 ::: sampunkt "Överslag"
@@ -734,11 +793,6 @@ $$
 ::: sampunkt "Rimlighet"
 - Jämför svaret med ett överslag.
 - Tänk på vad svaret betyder.
-- Tio gånger för stort: ett decimaltecken har fallit bort.
-:::
-
-::: sampunkt "Tecknet ≈"
-- Betyder ungefär lika med.
-- Används för avrundade värden och överslag.
+- Tio gånger för stort: ett decimaltecken kan ha fallit bort.
 :::
 :::

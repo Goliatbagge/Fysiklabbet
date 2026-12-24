@@ -108,6 +108,8 @@
     }
     // Krymper formelns teckenstorlek tills den ryms i kortets bredd.
     function fitFormula(div, baseSize) {
+        // På smal skärm bryts raden i stället (passaFormelrad i formelpassning.js).
+        if (window.FYSIKVISSMAL && window.FYSIKVISSMAL.arSmal(div)) { div.style.fontSize = baseSize + 'px'; return; }
         var size = baseSize;
         div.style.fontSize = size + 'px';
         var inner = div.firstElementChild;
@@ -122,6 +124,18 @@
     }
     // Väljer säker text-anchor/x så att en etikett ovanför en stapel aldrig
     // sticker ut genom viewBox-kanterna.
+    // Hur mycket större texten ritas på smal skärm (vis-smal.js).
+    function storlek(svg, fs) { return window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1; }
+    // Baslinje för en etikett ovanför stapel nr i: högre upp om texten också
+    // når in över en högre granne. staplar = [{ x, topp }], b = stapelbredd.
+    function ovanStaplar(staplar, lab, bredd, b, luft) {
+        var x0 = lab.anchor === 'end' ? lab.x - bredd : lab.anchor === 'start' ? lab.x : lab.x - bredd / 2;
+        var topp = Infinity;
+        staplar.forEach(function (s) {
+            if (s.x + b / 2 > x0 - 2 && s.x - b / 2 < x0 + bredd + 2) topp = Math.min(topp, s.topp);
+        });
+        return topp - luft;
+    }
     function safeLabel(cx, W, margin) {
         var m = margin == null ? 8 : margin;
         if (cx > W - 74) return { anchor: 'end', x: W - m };
@@ -217,7 +231,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -270,7 +284,7 @@
         var H3 = 380, L3 = 62, R3 = 16, T3 = 18, B3 = 40;
         var g3 = { L: L3, R: R3, T: T3, B: B3, PW: W - L3 - R3, PH: H3 - T3 - B3, W: W, H: H3 };
         var s3 = makeScene(H3, 'Stapeldiagram: staplarna visar hur mycket kapital du själv satt ' +
-            'in hittills. En kurva ovanpå staplarna visar den verkliga behållningen — gapet ' +
+            'in hittills. En kurva ovanpå staplarna visar den verkliga behållningen. Gapet ' +
             'mellan dem är räntedelen.');
 
         var H4a = 260, L4a = 62, R4a = 16, T4a = 18, B4a = 36;
@@ -280,7 +294,7 @@
 
         var H4b = 210, L4b = 62, R4b = 16, T4b = 16, B4b = 32;
         var g4b = { L: L4b, R: R4b, T: T4b, B: B4b, PW: W - L4b - R4b, PH: H4b - T4b - B4b, W: W, H: H4b };
-        var s4b = makeScene(H4b, 'Linjediagram: den kvarvarande skulden minskar rakt linjärt över ' +
+        var s4b = makeScene(H4b, 'Linjediagram: den kvarvarande skulden minskar linjärt över ' +
             'åren, eftersom amorteringen är lika stor varje månad.');
 
         var legend = document.createElement('div');
@@ -471,6 +485,10 @@
 
         // ── Baslinje-helper (kategoriska stapeldiagram) ───────────────────
         function drawBaseline(svg, geom) {
+            // Större text på smal skärm: plats för axelnamnet under skalan.
+            var h = geom.H + (storlek(svg, 11.5) > 1.2 ? 14 : 0);
+            svg.setAttribute('viewBox', '0 0 ' + geom.W + ' ' + h);
+            svg.setAttribute('height', h);
             var axisY = geom.T + geom.PH;
             svg.appendChild(svgEl('line', {
                 x1: geom.L - 6, y1: axisY, x2: geom.L + geom.PW + 6, y2: axisY,
@@ -503,7 +521,7 @@
                 var hLin = Math.max(0, v.lin * scale);
                 var yComp = axisY - hComp;
                 var yLin = axisY - hLin;
-                // Blå del: enkel ränta (utan ränta-på-ränta)
+                // Blå del: enkel ränta (med enkel ränta)
                 svg.appendChild(svgEl('rect', {
                     x: cx - barWidth / 2, y: yLin, width: barWidth, height: Math.max(0, axisY - yLin),
                     fill: COL.principalFill, stroke: COL.principal, 'stroke-width': 1.2
@@ -525,13 +543,15 @@
                 // Etikett endast på år 0 och sista året
                 if (i === 0 || i === vals.length - 1) {
                     var lab = safeLabel(cx, g1.W);
+                    var txt = fmtKr(v.comp, 0) + ' kr', k = storlek(svg, 11);
+                    var staplar = vals.map(function (q, j) { return { x: g1.L + colW * (j + 0.5), topp: axisY - q.comp * scale }; });
                     svg.appendChild(svgText(
-                        { x: lab.x, y: yComp - 8, 'font-size': 11, 'text-anchor': lab.anchor, fill: COL.ink, 'font-weight': '600' },
-                        fmtKr(v.comp, 0) + ' kr'));
+                        { x: lab.x, y: ovanStaplar(staplar, lab, txt.length * 6.2 * k, barWidth, 8 + 3 * (k - 1)), 'font-size': 11, 'text-anchor': lab.anchor, fill: COL.ink, 'font-weight': '600' },
+                        txt));
                 }
             });
             svg.appendChild(svgVarText(
-                { x: g1.L + g1.PW, y: axisY + 30, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
+                { x: g1.L + g1.PW, y: axisY + 30 + 7 * (storlek(svg, 11.5) - 1), 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
                 ['år']));
         }
 
@@ -566,7 +586,7 @@
                     fill: COL.gainFill, stroke: COL.gain, 'stroke-width': 1.3
                 }));
                 svg.appendChild(svgText(
-                    { x: cx, y: yTot - 9, 'font-size': 12, 'text-anchor': 'middle', fill: COL.ink, 'font-weight': '600' },
+                    { x: cx, y: yTot - 9 - 4 * (storlek(svg, 12) - 1), 'font-size': 12, 'text-anchor': 'middle', fill: COL.ink, 'font-weight': '600' },
                     fmtKr(totalK, 0) + ' kr'));
                 svg.appendChild(svgText(
                     { x: cx, y: axisY + 18, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.tick },
@@ -610,7 +630,7 @@
                     // men kan ligga nära eller inuti den högra.
                     svg.appendChild(svgText(
                         { x: g2.L + 2, y: Math.max(g2.T + 10, yNaive - 6), 'font-size': 10, 'text-anchor': 'start', fill: COL.loss },
-                        'om avkastningen bara dubblades'));
+                        'fördubblad avkastning'));
                 }
             }
         }
@@ -668,8 +688,8 @@
                 { x: lab.x, y: last.y - 10, 'font-size': 11.5, 'text-anchor': lab.anchor, fill: COL.curve, 'font-weight': '600' },
                 fmtKr(vals[vals.length - 1], 0) + ' kr'));
             svg.appendChild(svgVarText(
-                { x: g3.L + g3.PW, y: axisY + 30, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
-                ['insättning nr']));
+                { x: g3.L + g3.PW, y: axisY + 30 + 7 * (storlek(svg, 11.5) - 1), 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
+                ['insättning nummer']));
         }
 
         // ── Steg 4a: betalningar per år (amortering + ränta) ──────────────
@@ -712,13 +732,15 @@
                     String(yy)));
                 if (idx === 0 || idx === years4 - 1) {
                     var lab = safeLabel(cx, g4a.W);
+                    var txt = fmtKr(totYear, 0) + ' kr', k = storlek(svg, 10.5);
+                    var staplar = rantaYear.map(function (r, j) { return { x: g4a.L + colW * (j + 0.5), topp: axisY - (amortYear + r) * scale }; });
                     svg.appendChild(svgText(
-                        { x: lab.x, y: yTot - 8, 'font-size': 10.5, 'text-anchor': lab.anchor, fill: COL.ink, 'font-weight': '600' },
-                        fmtKr(totYear, 0) + ' kr'));
+                        { x: lab.x, y: ovanStaplar(staplar, lab, txt.length * 6 * k, barWidth, 8 + 3 * (k - 1)), 'font-size': 10.5, 'text-anchor': lab.anchor, fill: COL.ink, 'font-weight': '600' },
+                        txt));
                 }
             }
             svg.appendChild(svgVarText(
-                { x: g4a.L + g4a.PW, y: axisY + 30, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
+                { x: g4a.L + g4a.PW, y: axisY + 30 + 7 * (storlek(svg, 11.5) - 1), 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
                 ['år']));
         }
 
@@ -730,6 +752,7 @@
             var scaleInfo = niceScale(loan, 4);
             var axisY = g4b.T + g4b.PH;
             var axisX = g4b.L;
+            var tusen = storlek(svg, 10) > 1.2;   // smal skärm: 150 i stället för 150 000
 
             // Gridlinjer + y-etiketter
             for (var v = 0; v <= scaleInfo.max + 1e-6; v += scaleInfo.step) {
@@ -738,7 +761,7 @@
                 if (v > 0) {
                     svg.appendChild(svgText(
                         { x: g4b.L - 8, y: y + 3.5, 'font-size': 10, 'text-anchor': 'end', fill: COL.tick },
-                        fmtKr(v, 0)));
+                        fmtKr(tusen ? v / 1000 : v, 0)));
                 }
             }
             // Axlar
@@ -746,8 +769,8 @@
             svg.appendChild(svgEl('polygon', { points: (g4b.L + g4b.PW + 14) + ',' + axisY + ' ' + (g4b.L + g4b.PW + 4) + ',' + (axisY - 4) + ' ' + (g4b.L + g4b.PW + 4) + ',' + (axisY + 4), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: axisY, x2: axisX, y2: g4b.T - 4, stroke: COL.axis, 'stroke-width': 1.5 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + (g4b.T - 12) + ' ' + (axisX - 4) + ',' + (g4b.T - 2) + ' ' + (axisX + 4) + ',' + (g4b.T - 2), fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: g4b.L + g4b.PW + 14, y: axisY - 9, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.axis }, ['år']));
-            svg.appendChild(svgText({ x: axisX + 8, y: g4b.T + 4, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.axis }, 'skuld (kr)'));
+            svg.appendChild(svgVarText({ x: g4b.L + g4b.PW + 14, y: axisY - 9 - 4 * (storlek(svg, 11.5) - 1), 'font-size': 11.5, 'text-anchor': 'end', fill: COL.axis }, ['år']));
+            svg.appendChild(svgText({ x: axisX + 8, y: g4b.T + 4, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.axis }, tusen ? 'skuld (tusen kr)' : 'skuld (kr)'));
 
             // Reservera lite luft i högerkanten (PWeff) så den sista
             // årsprickens tick-etikett aldrig kolliderar med "år"-etiketten
@@ -777,27 +800,27 @@
         function instrHTML() {
             if (state.step === 1) {
                 return 'Ett engångsbelopp sätts in på ett sparkonto. Varje år växer ' +
-                    '<em>behållningen</em> med samma <em>förändringsfaktor</em> — det kallas ' +
+                    '<em>behållningen</em> med samma <em>förändringsfaktor</em>. Det kallas ' +
                     'ränta på ränta. Den blå delen av stapeln visar vad du hade fått med enkel ' +
-                    'ränta (ingen ränta-på-ränta-effekt); den gröna delen är det extra.';
+                    'ränta, alltså utan ränta på ränta. Den gröna delen är det extra.';
             }
             if (state.step === 2) {
                 return state.guessed
                     ? 'Så här blev det. Klicka <em>Gissa igen</em> för att prova andra värden ' +
                       '(ändra räntesats eller antal år i steg 1), eller gå vidare till steg 3.'
-                    : 'Samma sparkonto, men räntesatsen fördubblas — från <em>' + fmtTrim(state.p, 1) +
+                    : 'Samma sparkonto, men räntesatsen fördubblas, från <em>' + fmtTrim(state.p, 1) +
                       ' %</em> till <em>' + fmtTrim(2 * state.p, 1) + ' %</em>. Fördubblas då ' +
                       'avkastningen (räntan du tjänar) efter <em>' + state.n + '</em> år? Gissa innan du testar.';
             }
             if (state.step === 3) {
                 return 'Du sätter in samma <em>insättning</em> varje år. Staplarna visar hur ' +
                     'mycket kapital du själv satt in hittills (trappstegen); kurvan ovanpå visar ' +
-                    'den verkliga <em>behållningen</em>. Gapet mellan dem är <em>räntedelen</em> — ' +
-                    'pengar du fått "gratis" genom ränta på ränta.';
+                    'den verkliga <em>behållningen</em>. Gapet mellan dem är <em>räntedelen</em>, ' +
+                    'all ränta du fått på sparandet.';
             }
             return 'Ett lån betalas av med <em>rak amortering</em>: samma amorteringsbelopp varje ' +
-                'månad. Övre diagrammet visar varje års inbetalningar (blått = amortering, rött = ' +
-                'ränta); nedre diagrammet visar hur <em>skulden</em> minskar rakt linjärt.';
+                'månad. Det övre diagrammet visar varje års inbetalningar (blått är amortering, rött är ' +
+                'ränta). Det nedre diagrammet visar hur <em>skulden</em> minskar linjärt.';
         }
 
         function updateFormula() {
@@ -813,7 +836,7 @@
                 formelA.style.display = '';
                 fitFormula(formelA, 15.5);
                 katexInto(formelB,
-                    '\\text{utan ränta-på-ränta} = ' + fmtTexMoney(K0, 0) + '\\ \\text{kr} \\cdot (1 + ' +
+                    '\\text{med enkel ränta} = ' + fmtTexMoney(K0, 0) + '\\ \\text{kr} \\cdot (1 + ' +
                     n + ' \\cdot ' + fmtTex(p / 100, 4) + ') = ' + fmtTexMoney(linResult, 2) + '\\ \\text{kr}');
                 formelB.style.color = COL.principal;
                 formelB.style.display = '';
@@ -821,9 +844,9 @@
                 note.style.color = COL.gain;
                 var extra = result - linResult;
                 note.innerHTML = n >= 1
-                    ? 'Ränta-på-ränta-effekten har gett dig <strong>' + fmtKr(extra, 2) + ' kr</strong> extra ' +
+                    ? 'Ränta på ränta har gett dig <strong>' + fmtKr(extra, 2) + ' kr</strong> extra ' +
                       'jämfört med enkel ränta efter ' + n + ' år.'
-                    : 'Vid år 0 finns ingen skillnad ännu — dra i <em>antal år</em>.';
+                    : 'Vid år 0 finns ingen skillnad ännu. Dra i <em>antal år</em>.';
             } else if (state.step === 2) {
                 if (state.guessed) {
                     var K02 = state.K0, p2 = state.p, n2 = state.n;
@@ -832,23 +855,27 @@
                     var ratio = avkP > 0 ? avk2P / avkP : 0;
                     katexInto(formelA,
                         '\\text{avkastning vid ' + fmtTrim(p2, 1) + '\\,\\%} = ' + fmtTexMoney(avkP, 2) +
-                        '\\ \\text{kr}, \\quad \\text{vid ' + fmtTrim(2 * p2, 1) + '\\,\\%} = ' +
+                        '\\ \\text{kr}');
+                    katexInto(formelB,
+                        '\\text{avkastning vid ' + fmtTrim(2 * p2, 1) + '\\,\\%} = ' +
                         fmtTexMoney(avk2P, 2) + '\\ \\text{kr}');
+                    formelB.style.color = COL.gain;
+                    formelB.style.display = '';
+                    fitFormula(formelB, 14.5);
                     formelA.style.color = COL.gain;
                     formelA.style.display = '';
                     fitFormula(formelA, 14.5);
-                    formelB.style.display = 'none';
                     var guessedDouble = state.guess === 'double';
                     var lead = guessedDouble
-                        ? 'Du gissade &quot;Ja, den fördubblas&quot; — men så blev det inte.'
-                        : 'Du gissade &quot;Nej&quot; — och du hade rätt.';
+                        ? 'Du gissade ”Ja, den fördubblas”, men så blev det inte.'
+                        : 'Du gissade ”Nej”, och du hade rätt.';
                     var relation;
-                    if (n2 < 1) relation = 'Vid 0 år finns ingen intjänad ränta ännu — det går inte att jämföra.';
+                    if (n2 < 1) relation = 'Vid 0 år finns ingen intjänad ränta ännu. Det går inte att jämföra.';
                     else if (Math.abs(ratio - 2) < 0.01) relation = 'Avkastningen blev nästan exakt dubbelt så stor (kvot ' +
-                        fmtTrim(ratio, 2) + ') — vid bara 1 år hinner ränta-på-ränta-effekten knappt synas.';
+                        fmtTrim(ratio, 2) + '). På ett enda år hinner det inte bli någon ränta på ränta.';
                     else relation = 'Avkastningen blev <strong>' + fmtTrim(ratio, 2) + ' gånger</strong> så stor, inte ' +
-                        'exakt 2,00 gånger — räntan har själv börjat ge ränta (ränta på ränta), så en dubblad ' +
-                        'räntesats ger MER än dubbelt så stor avkastning.';
+                        'exakt 2,00 gånger. Räntan ger själv ränta (ränta på ränta), så en dubblad ' +
+                        'räntesats ger <em>mer</em> än dubbelt så stor avkastning.';
                     note.style.color = COL.ink;
                     note.innerHTML = lead + ' ' + relation;
                 } else {
@@ -869,8 +896,8 @@
                 formelA.style.display = '';
                 fitFormula(formelA, 15);
                 katexInto(formelB,
-                    '\\text{behållning} = ' + fmtTexMoney(behall, 2) + '\\ \\text{kr} \\quad(\\text{räntedel} = ' +
-                    fmtTexMoney(rantedel, 2) + '\\ \\text{kr})');
+                    '\\text{behållning} = ' + fmtTexMoney(behall, 2) + '\\ \\text{kr, varav ränta }' +
+                    fmtTexMoney(rantedel, 2) + '\\ \\text{kr}');
                 formelB.style.color = COL.gain;
                 formelB.style.display = '';
                 fitFormula(formelB, 14.5);
@@ -880,7 +907,7 @@
             } else {
                 var sched = loanSchedule(state.loan, state.p4, state.years4);
                 katexInto(formelA,
-                    '\\text{amortering/månad} = \\dfrac{' + fmtTexMoney(state.loan, 0) + '\\ \\text{kr}}{' +
+                    '\\text{amortering per månad} = \\dfrac{' + fmtTexMoney(state.loan, 0) + '\\ \\text{kr}}{' +
                     sched.months + '} = ' + fmtTexMoney(sched.amort, 0) + '\\ \\text{kr}');
                 formelA.style.color = COL.principal;
                 formelA.style.display = '';
@@ -894,8 +921,8 @@
                 fitFormula(formelB, 14);
                 note.style.color = COL.loss;
                 note.innerHTML = 'Du lånade <strong>' + fmtKr(state.loan, 0) + ' kr</strong> men betalar totalt ' +
-                    '<strong>' + fmtKr(sched.totalPaid, 0) + ' kr</strong> — ' + fmtKr(sched.totalRanta, 0) +
-                    ' kr av det är ränta, kostnaden för lånet.';
+                    '<strong>' + fmtKr(sched.totalPaid, 0) + ' kr</strong>. Av det är ' + fmtKr(sched.totalRanta, 0) +
+                    ' kr ränta, som är kostnaden för lånet.';
             }
         }
 
@@ -917,7 +944,7 @@
             [rowLoan, rowP4, rowYears4].forEach(function (r) { r.row.style.display = state.step === 4 ? '' : 'none'; });
 
             if (state.step === 1) {
-                setLegend([[COL.principal, 'utan ränta-på-ränta'], [COL.gain, 'extra: ränta på ränta']]);
+                setLegend([[COL.principal, 'med enkel ränta'], [COL.gain, 'extra: ränta på ränta']]);
                 drawStep1();
             } else if (state.step === 2) {
                 setLegend([[COL.principal, 'insatt belopp'], [COL.gain, 'avkastning (ränta)']]);

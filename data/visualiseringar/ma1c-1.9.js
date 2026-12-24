@@ -398,7 +398,7 @@
 
         // ── DOM-skelett ──────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -514,7 +514,7 @@
                     btn.style.color = (v === 7 || (v === val && val !== 7)) ? '#fff' : '';
                     btn.style.borderColor = v === 7 ? GOOD : (v === val && val !== 7 ? '#a83232' : '');
                 });
-                quizReveal.innerHTML = 'Rätt svar är 7. Varje ×10-steg höjer exponenten n med exakt 1, och 7 − 0 = 7 steg skiljer människan (10<sup>0</sup> m) från jorden (10<sup>7</sup> m).';
+                quizReveal.innerHTML = 'Rätt svar är 7. Varje ×10-steg höjer exponenten <em>n</em> med exakt 1, och 7 − 0 = 7 steg skiljer människan (10<sup>0</sup> m) från jorden (10<sup>7</sup> m).';
                 quizActions.style.display = '';
             });
             quizBtns.appendChild(b);
@@ -810,7 +810,9 @@
 
         function renderRuler() {
             while (svg2.firstChild) svg2.removeChild(svg2.firstChild);
-            var hNow = state.step === 4 ? H2_PREFIX : H2;
+            // Större text på smal skärm (vis-smal.js) kräver glesare prefixrader.
+            var radavst = (window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg2, 9.5) : 1) > 1.2 ? 22 : 12;
+            var hNow = state.step === 4 ? H2_PREFIX + 2.6 * (radavst - 12) : H2;
             svg2.setAttribute('viewBox', '0 0 ' + W2 + ' ' + hNow);
             svg2.setAttribute('height', hNow);
             var baseY = 34;
@@ -819,8 +821,8 @@
                 var tall = LABEL_NS.indexOf(n) >= 0;
                 svg2.appendChild(svgEl('line', { x1: rx(n), y1: baseY - (tall ? 8 : 4), x2: rx(n), y2: baseY, stroke: INK_SOFT, 'stroke-width': tall ? 1.3 : 1 }));
                 if (tall) {
-                    var labelY = (n === N_MIN || n === N_MAX) ? 13 : 20;
-                    svg2.appendChild(svgText({ x: rx(n), y: labelY, 'font-size': 9, 'text-anchor': 'middle', fill: INK_SOFT }, '10' + supStr(n)));
+                    var labelY = (n === N_MIN || n === N_MAX) && radavst === 12 ? 13 : 20;
+                    svg2.appendChild(svgText({ x: rx(n), y: labelY, 'data-skala': 'n', 'font-size': 9, 'text-anchor': 'middle', fill: INK_SOFT }, '10' + supStr(n)));
                 }
             }
             DECADES.forEach(function (d) {
@@ -830,11 +832,11 @@
                 PREFIXES.forEach(function (p, i) {
                     var level = i % 3;
                     svg2.appendChild(svgEl('line', { x1: rx(p.n), y1: baseY, x2: rx(p.n), y2: baseY + 9, stroke: PATH, 'stroke-width': 1.5 }));
-                    svg2.appendChild(svgText({ x: rx(p.n), y: baseY + 20 + level * 12, 'font-size': 9.5, 'text-anchor': 'middle', fill: PATH }, p.sym));
+                    svg2.appendChild(svgText({ x: rx(p.n), y: baseY + 20 + (radavst - 12) * 0.4 + level * radavst, 'font-size': 9.5, 'text-anchor': 'middle', fill: PATH }, p.sym));
                 });
             }
             var mx = rx(state.n);
-            svg2.appendChild(svgEl('line', { x1: mx, y1: 8, x2: mx, y2: baseY - 8, stroke: PATH, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }));
+            svg2.appendChild(svgEl('line', { x1: mx, y1: 24, x2: mx, y2: baseY - 8, stroke: PATH, 'stroke-width': 1.3, 'stroke-dasharray': '3 3' }));
             svg2.appendChild(svgEl('polygon', { points: (mx - 5) + ',' + (baseY - 8) + ' ' + (mx + 5) + ',' + (baseY - 8) + ' ' + mx + ',' + baseY, fill: PATH }));
         }
 

@@ -9,41 +9,175 @@ section: '8.4'
 
 # Tolka och granska tabeller och diagram
 
-Försäljningssiffror, besöksstatistik, löner och mätvärden presenteras
-nästan alltid i en tabell eller ett diagram. I det här avsnittet läser
-vi av och räknar på sådana uppgifter, och vi lär oss se när ett diagram
-ger en skev bild.
+Försäljning, löner, besökare och temperaturer visas ofta i en tabell eller ett
+diagram. Här läser vi av tabeller och diagram och beskriver många värden med ett enda
+tal. Vi lär oss också att se när ett diagram ger en skev bild.
 
-## Tabeller och diagram
+## Tabeller
 
-I en **frekvenstabell** står hur många gånger varje värde eller svar
-förekommer. Antalet kallas **frekvens**. Frekvensens andel av det totala
-antalet kallas **relativ frekvens**, och den skrivs ofta i procent.
+40 personer svarade på vad de brukar äta till frukost. I tabellen står hur många som
+gav varje svar. Det antalet kallas **frekvens**, och tabellen kallas en
+**frekvenstabell**.
+
+| Frukost | Frekvens | Relativ frekvens |
+|:---|:---:|:---:|
+| smörgås | 18 | 45 % |
+| fil | 12 | 30 % |
+| gröt | 6 | 15 % |
+| ingen frukost | 4 | 10 % |
+| **Totalt** | **40** | **100 %** |
+
+Den **relativa frekvensen** är andelen som gav svaret. Den skrivs ofta i procent.
 
 ::: formel "Relativ frekvens"
-$$ \text{relativ frekvens} = \frac{\text{frekvensen}}{\text{totala antalet}} $$
+Dela frekvensen med det totala antalet:
+
+$$
+\text{relativ frekvens} = \dfrac{\text{frekvensen}}{\text{totala antalet}}
+$$
+
+För smörgås blir det
+
+$$
+\dfrac{18}{40} = 0{,}45 = 45\ \%
+$$
 :::
 
-Olika diagram passar för olika uppgifter:
+## Diagram
 
-- **Stapeldiagram** jämför antal eller storlek i olika grupper.
-- **Linjediagram** visar hur något förändras över tid.
-- **Cirkeldiagram** visar hur en helhet delas upp. Hela cirkeln är
-  100 %, och en sektor på $36^\circ$ är $\dfrac{36}{360} = 10\ \%$.
+Ett **stapeldiagram** passar när man vill jämföra grupper. Höjden på stapeln visar hur
+många det är. I figuren nedan når stapeln för fil upp till 12:
+
+::: figur
+<svg viewBox="-34 -32 304 212" width="410" height="286" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Stapeldiagram över frukosten: smörgås 18 personer, fil 12, gröt 6 och ingen frukost 4.">
+<text x="-7" y="155" font-size="14" text-anchor="end" fill="#1d2733">0</text>
+<line x1="0" y1="113.5" x2="260" y2="113.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="118.5" font-size="14" text-anchor="end" fill="#1d2733">5</text>
+<line x1="0" y1="77" x2="260" y2="77" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="82" font-size="14" text-anchor="end" fill="#1d2733">10</text>
+<line x1="0" y1="40.5" x2="260" y2="40.5" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="45.5" font-size="14" text-anchor="end" fill="#1d2733">15</text>
+<line x1="0" y1="4" x2="260" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="9" font-size="14" text-anchor="end" fill="#1d2733">20</text>
+<rect x="12.5" y="18.6" width="40" height="131.4" fill="#2b5ca8"/>
+<text x="32.5" y="168" font-size="14" text-anchor="middle" fill="#1d2733">smörgås</text>
+<rect x="77.5" y="62.4" width="40" height="87.6" fill="#2b5ca8"/>
+<text x="97.5" y="168" font-size="14" text-anchor="middle" fill="#1d2733">fil</text>
+<rect x="142.5" y="106.2" width="40" height="43.8" fill="#2b5ca8"/>
+<text x="162.5" y="168" font-size="14" text-anchor="middle" fill="#1d2733">gröt</text>
+<rect x="207.5" y="120.8" width="40" height="29.2" fill="#2b5ca8"/>
+<text x="227.5" y="168" font-size="14" text-anchor="middle" fill="#1d2733">ingen</text>
+<line x1="0" y1="150" x2="260" y2="150" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="0" y1="150" x2="0" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/>
+<text x="10" y="-10" font-size="14" text-anchor="start" fill="#1d2733">antal personer</text>
+</svg>
+
+Samma svar som i tabellen, i ett stapeldiagram.
+:::
+
+Ett **cirkeldiagram** passar när man vill visa hur något helt är uppdelat. Varje del
+kallas en **sektor**. Hela cirkeln är 100 %, som i figuren nedan:
+
+::: figur
+<svg viewBox="0 0 300 206" width="405" height="278" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Cirkeldiagram över frukosten: smörgås 45 procent, fil 30 procent, gröt 15 procent och ingen frukost 10 procent.">
+<path d="M150 103 L150 5 A98 98 0 0 1 180.3 196.2 Z" fill="#2b5ca8" stroke="#ffffff" stroke-width="2"/>
+<path d="M150 103 L180.3 196.2 A98 98 0 0 1 52 103 Z" fill="#2f7d4f" stroke="#ffffff" stroke-width="2"/>
+<path d="M150 103 L52 103 A98 98 0 0 1 92.4 23.7 Z" fill="#b45309" stroke="#ffffff" stroke-width="2"/>
+<path d="M150 103 L92.4 23.7 A98 98 0 0 1 150 5 Z" fill="#5b6470" stroke="#ffffff" stroke-width="2"/>
+<text x="198" y="90" font-size="15" text-anchor="middle" fill="#ffffff">smörgås</text>
+<text x="198" y="109" font-size="15" text-anchor="middle" fill="#ffffff">45 %</text>
+<text x="118" y="156" font-size="15" text-anchor="middle" fill="#ffffff">fil</text>
+<text x="118" y="174" font-size="15" text-anchor="middle" fill="#ffffff">30 %</text>
+<text x="90" y="72" font-size="15" text-anchor="middle" fill="#ffffff">gröt</text>
+<text x="88" y="91" font-size="15" text-anchor="middle" fill="#ffffff">15 %</text>
+<text x="126" y="34" font-size="15" text-anchor="middle" fill="#ffffff">10 %</text>
+<text x="100" y="14" font-size="15" text-anchor="end" fill="#1d2733">ingen</text>
+</svg>
+
+Samma svar i ett cirkeldiagram. Nästan hälften äter smörgås.
+:::
+
+::: formel "Från vinkel till procent"
+Hela cirkeln är $360^\circ$. Dela sektorns vinkel med 360.
+
+Sektorn för fil har vinkeln $108^\circ$:
+
+$$
+\dfrac{108}{360} = 0{,}3 = 30\ \%
+$$
+:::
+
+Ett **linjediagram** passar när man vill visa hur något ändras med tiden. Ju brantare
+linjen är, desto snabbare är ändringen. Figuren nedan visar batteriet i en mobil under
+en dag:
+
+::: figur
+<svg viewBox="-44 -32 304 228" width="410" height="308" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Linjediagram över batteriet i en mobil: 100 procent klockan 8, 90 klockan 10, 80 klockan 12, 45 klockan 14, 30 klockan 16 och 20 klockan 18.">
+<text x="-7" y="155" font-size="14" text-anchor="end" fill="#1d2733">0</text>
+<line x1="0" y1="120.8" x2="250" y2="120.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="125.8" font-size="14" text-anchor="end" fill="#1d2733">20</text>
+<line x1="0" y1="91.6" x2="250" y2="91.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="96.6" font-size="14" text-anchor="end" fill="#1d2733">40</text>
+<line x1="0" y1="62.4" x2="250" y2="62.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="67.4" font-size="14" text-anchor="end" fill="#1d2733">60</text>
+<line x1="0" y1="33.2" x2="250" y2="33.2" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="38.2" font-size="14" text-anchor="end" fill="#1d2733">80</text>
+<line x1="0" y1="4" x2="250" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="9" font-size="14" text-anchor="end" fill="#1d2733">100</text>
+<line x1="0" y1="150" x2="250" y2="150" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="0" y1="150" x2="0" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/>
+<text x="10" y="-10" font-size="14" text-anchor="start" fill="#1d2733">laddning</text>
+<text x="-10" y="-10" font-size="14" text-anchor="end" fill="#1d2733">%</text>
+<polyline points="20.8,4 62.5,18.6 104.2,33.2 145.8,84.3 187.5,106.2 229.2,120.8" fill="none" stroke="#2b5ca8" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="20.8" cy="4" r="4" fill="#2b5ca8"/>
+<line x1="20.8" y1="150" x2="20.8" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="20.8" y="169" font-size="14" text-anchor="middle" fill="#1d2733">8</text>
+<circle cx="62.5" cy="18.6" r="4" fill="#2b5ca8"/>
+<line x1="62.5" y1="150" x2="62.5" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="62.5" y="169" font-size="14" text-anchor="middle" fill="#1d2733">10</text>
+<circle cx="104.2" cy="33.2" r="4" fill="#2b5ca8"/>
+<line x1="104.2" y1="150" x2="104.2" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="104.2" y="169" font-size="14" text-anchor="middle" fill="#1d2733">12</text>
+<circle cx="145.8" cy="84.3" r="4" fill="#2b5ca8"/>
+<line x1="145.8" y1="150" x2="145.8" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="145.8" y="169" font-size="14" text-anchor="middle" fill="#1d2733">14</text>
+<circle cx="187.5" cy="106.2" r="4" fill="#2b5ca8"/>
+<line x1="187.5" y1="150" x2="187.5" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="187.5" y="169" font-size="14" text-anchor="middle" fill="#1d2733">16</text>
+<circle cx="229.2" cy="120.8" r="4" fill="#2b5ca8"/>
+<line x1="229.2" y1="150" x2="229.2" y2="154" stroke="#1f2530" stroke-width="1.2"/>
+<text x="229.2" y="169" font-size="14" text-anchor="middle" fill="#1d2733">18</text>
+<text x="250" y="189" font-size="14" text-anchor="end" fill="#1d2733">klockslag</text>
+</svg>
+
+Linjen är brantast mellan klockan 12 och 14. Då sjönk laddningen från 80 % till 45 %.
+:::
 
 ## Lägesmått
 
-Ett **lägesmått** är ett tal som beskriver ett typiskt värde i en
-samling värden. Det finns tre vanliga:
+Ett **lägesmått** är ett enda tal som beskriver en hel samling värden. Det finns tre
+vanliga lägesmått.
 
 ::: formel "Lägesmått"
-- **Medelvärde**: summan av alla värden delat med antalet värden.
-- **Median**: det mittersta värdet när värdena står i storleksordning.
-  Är antalet värden jämnt är medianen medelvärdet av de två mittersta.
-- **Typvärde**: det värde som förekommer flest gånger.
+**Medelvärde**: lägg ihop alla värden och dela med antalet värden.
+
+**Median**: skriv värdena i storleksordning och ta det mittersta.
+
+**Typvärde**: ta det värde som finns flest gånger.
+
+För 2, 3, 3, 5 och 7 är
+
+- summan 20 och medelvärdet $\dfrac{20}{5} = 4$
+- medianen 3, det tredje av de fem värdena
+- typvärdet 3, som finns två gånger.
+
+**Jämnt antal värden:** då finns det två värden i mitten. Medianen är medelvärdet av
+dem. För 2, 3, 6 och 9 är medianen $\dfrac{3 + 6}{2} = 4{,}5$.
 :::
 
-::: exempel "Exempel 1 — Mål i nio matcher"
+::: exempel "Exempel 1 — Mål i nio matcher (Grund)"
 hjälpmedel: utan
 **Ett fotbollslag gjorde 3, 1, 0, 4, 1, 2, 1, 6 och 0 mål i sina nio senaste matcher. Bestäm<br>a)&nbsp;medelvärdet&emsp;&emsp;b)&nbsp;medianen&emsp;&emsp;c)&nbsp;typvärdet**
 
@@ -52,34 +186,121 @@ typ: ma1a-lagesmatt
 :::
 
 ::: textlosning
-**a)** Summan av målen delat med antalet matcher:
+**a)** Vi lägger ihop målen och delar med antalet matcher, 9:
 
-$$ \text{medelvärde} = \dfrac{3 + 1 + 0 + 4 + 1 + 2 + 1 + 6 + 0}{9} = \dfrac{18}{9} = 2 $$
+$$
+\dfrac{3 + 1 + 0 + 4 + 1 + 2 + 1 + 6 + 0}{9} = \dfrac{18}{9} = 2
+$$
 
 **Svar:** 2 mål
 
-**b)** I storleksordning blir det 0, 0, 1, 1, 1, 2, 3, 4, 6. Det mittersta
-av nio värden är det femte:
+**b)** Vi skriver värdena i storleksordning. Det mittersta av nio värden är det femte:
 
-$$ 0,\ 0,\ 1,\ 1,\ \underline{1},\ 2,\ 3,\ 4,\ 6 $$
+$$
+0,\ 0,\ 1,\ 1,\ \underline{1},\ 2,\ 3,\ 4,\ 6
+$$
 
 **Svar:** 1 mål
 
-**c)** Värdet 1 förekommer tre gånger, oftare än något annat.
+**c)** Värdet 1 finns tre gånger. Det är fler än något annat värde.
 
 **Svar:** 1 mål
 :::
 :::
 
-Medelvärdet påverkas av alla värden, även av ett enda som är mycket
-större eller mycket mindre än de andra. Medianen påverkas inte av det.
-Därför används medianen ofta för löner och bostadspriser, där några få
-mycket höga värden annars drar upp medelvärdet.
+### Från medelvärde till summa
 
-::: exempel "Exempel 2 — Ett avvikande värde"
+Medelvärdet är summan delat med antalet. Då är summan medelvärdet gånger antalet. Det
+kan man använda när ett värde saknas.
+
+::: formel "Hitta ett värde som saknas"
+Fyra arbetspass var i genomsnitt 7 timmar långa. Tre av dem var 6, 8 och 5 timmar. Hur
+långt var det fjärde?
+
+1. **Räkna ut summan.** Alla fyra passen är tillsammans $7 \cdot 4 = 28$ timmar.
+2. **Lägg ihop de värden du känner till.** $6 + 8 + 5 = 19$ timmar.
+3. **Ta skillnaden.** Det fjärde passet var $28 - 19 = 9$ timmar.
+:::
+
+”I genomsnitt” betyder att det är medelvärdet man menar.
+
+### Lägesmått ur en frekvenstabell
+
+25 personer svarade på hur många koppar kaffe de dricker på en dag:
+
+| Koppar | Antal personer |
+|:---:|:---:|
+| 0 | 3 |
+| 1 | 6 |
+| 2 | 9 |
+| 3 | 7 |
+
+Två koppar står en gång i tabellen, men 9 personer gav det svaret. Värdet 2 ska alltså
+räknas 9 gånger.
+
+::: formel "Lägesmått ur en frekvenstabell"
+**Medelvärde**: multiplicera varje värde med dess antal, lägg ihop och dela med
+totala antalet.
+
+$$
+0 \cdot 3 + 1 \cdot 6 + 2 \cdot 9 + 3 \cdot 7 = 45
+$$
+
+$$
+\dfrac{45}{25} = 1{,}8\ \text{koppar}
+$$
+
+**Median**: räkna dig fram till det mittersta värdet. Av 25 värden är det nummer 13.
+De första $3 + 6 = 9$ värdena är 0 eller 1. De nästa 9, nummer 10 till 18, är 2.
+Medianen är 2 koppar.
+
+**Typvärde**: ta det värde som har störst antal. Det är 2 koppar.
+:::
+
+### Värden som avviker
+
+Ibland är ett värde mycket större eller mycket mindre än de andra. Det kallas ett
+**avvikande värde**. Då beskriver medelvärdet och medianen olika saker. Figuren nedan
+visar värdena 22, 24, 25, 27 och 57:
+
+::: figur
+<svg viewBox="0 0 300 100" width="450" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="De fem värdena 22, 24, 25, 27 och 57 som punkter på en tallinje. Medianen 25 ligger bland de fyra värden som är samlade. Medelvärdet 31 ligger till höger om dem.">
+<line x1="12" y1="70" x2="284" y2="70" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="294,70 284,65.5 284,74.5" fill="#1f2530"/>
+<line x1="20" y1="65" x2="20" y2="75" stroke="#1f2530" stroke-width="1.4"/>
+<text x="20" y="92" font-size="14" text-anchor="middle" fill="#1d2733">20</text>
+<line x1="85" y1="65" x2="85" y2="75" stroke="#1f2530" stroke-width="1.4"/>
+<text x="85" y="92" font-size="14" text-anchor="middle" fill="#1d2733">30</text>
+<line x1="150" y1="65" x2="150" y2="75" stroke="#1f2530" stroke-width="1.4"/>
+<text x="150" y="92" font-size="14" text-anchor="middle" fill="#1d2733">40</text>
+<line x1="215" y1="65" x2="215" y2="75" stroke="#1f2530" stroke-width="1.4"/>
+<text x="215" y="92" font-size="14" text-anchor="middle" fill="#1d2733">50</text>
+<line x1="280" y1="65" x2="280" y2="75" stroke="#1f2530" stroke-width="1.4"/>
+<text x="280" y="92" font-size="14" text-anchor="middle" fill="#1d2733">60</text>
+<circle cx="33" cy="70" r="4.6" fill="#2b5ca8"/>
+<circle cx="46" cy="70" r="4.6" fill="#2b5ca8"/>
+<circle cx="52.5" cy="70" r="4.6" fill="#2b5ca8"/>
+<circle cx="65.5" cy="70" r="4.6" fill="#2b5ca8"/>
+<circle cx="260.5" cy="70" r="4.6" fill="#2b5ca8"/>
+<line x1="52.5" y1="23" x2="52.5" y2="60" stroke="#2f7d4f" stroke-width="1.8"/>
+<text x="18.5" y="18" font-size="15" text-anchor="start" fill="#2f7d4f">median 25</text>
+<line x1="91.5" y1="45" x2="91.5" y2="60" stroke="#b45309" stroke-width="1.8"/>
+<text x="87.5" y="40" font-size="15" text-anchor="start" fill="#b45309">medelvärde 31</text>
+</svg>
+
+Värdet 57 drar upp medelvärdet till 31, som är större än de fyra andra värdena.
+Medianen 25 ligger kvar bland dem.
+:::
+
+Medelvärdet påverkas av alla värden. Medianen påverkas inte av hur stort det största
+värdet är. Därför använder man ofta medianen för löner, där några få tjänar mycket mer
+än andra. År 2025 var medellönen i Sverige 42 900 kr i månaden, men medianlönen var
+38 300 kr (källa: SCB).
+
+::: exempel "Exempel 2 — Ett värde som avviker (Mellan)"
 hjälpmedel: utan
 ::: variant standard
-**Alex mätte restiden till jobbet under en vecka: 24, 22, 55, 26 och 23 minuter. Den dag det tog 55 minuter var det en olycka på vägen.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig resa bäst? Motivera.**
+**Alex mätte restiden till jobbet under en vecka: 24, 22, 55, 26 och 23 minuter. Den dag det tog 55 minuter var det en olycka på vägen.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket lägesmått beskriver en vanlig resa bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -87,26 +308,30 @@ variant: standard
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{24 + 22 + 55 + 26 + 23}{5} = \dfrac{150}{5} = 30 $$
+$$
+\dfrac{24 + 22 + 55 + 26 + 23}{5} = \dfrac{150}{5} = 30
+$$
 
 **Svar:** 30 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 22, 23, \underline{24}, 26, 55 $$
+$$
+22,\ 23,\ \underline{24},\ 26,\ 55
+$$
 
 **Svar:** 24 min
 
-**c)** Värdet 55 från olycksdagen avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 55 från olycksdagen ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 24 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 24 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant barn
-**Antalet barn på fritids efter skolan en vecka var 46, 48, 44, 47 och 15. Den sista dagen var en klämdag före lovet.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig dag när personalen ska planeras bäst? Motivera.**
+**Antalet barn på fritids måndag till fredag var 46, 48, 44, 47 och 15. Fredagen var en klämdag.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Personalen ska planeras för en vanlig dag. Vilket lägesmått passar bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -114,26 +339,30 @@ variant: barn
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{46 + 48 + 44 + 47 + 15}{5} = \dfrac{200}{5} = 40 $$
+$$
+\dfrac{46 + 48 + 44 + 47 + 15}{5} = \dfrac{200}{5} = 40
+$$
 
 **Svar:** 40 barn
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 15, 44, \underline{46}, 47, 48 $$
+$$
+15,\ 44,\ \underline{46},\ 47,\ 48
+$$
 
 **Svar:** 46 barn
 
-**c)** Värdet 15 från klämdagen avviker mycket från de andra. Det drar ner medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 15 från klämdagen ligger långt från de andra. Det drar ner medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 46 barn, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 46 barn, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant bygg
-**Ett golvlag lade under en vecka 32, 30, 34, 31 och 8 kvadratmeter parkett per dag. Den sista dagen kom materialet för sent.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig arbetsdag när nästa jobb ska planeras bäst? Motivera.**
+**Ett golvlag lade parkett i fem dagar: 32, 30, 34, 31 och 8 kvadratmeter. Den sista dagen kom materialet för sent.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Nästa jobb ska planeras. Vilket lägesmått beskriver en vanlig arbetsdag bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -141,26 +370,30 @@ variant: bygg
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{32 + 30 + 34 + 31 + 8}{5} = \dfrac{135}{5} = 27 $$
+$$
+\dfrac{32 + 30 + 34 + 31 + 8}{5} = \dfrac{135}{5} = 27
+$$
 
 **Svar:** 27 $\mathrm{m}^2$
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 8, 30, \underline{31}, 32, 34 $$
+$$
+8,\ 30,\ \underline{31},\ 32,\ 34
+$$
 
 **Svar:** 31 $\mathrm{m}^2$
 
-**c)** Värdet 8 från dagen då materialet kom sent avviker mycket från de andra. Det drar ner medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 8 från dagen då materialet kom för sent ligger långt från de andra. Det drar ner medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 31 $\mathrm{m}^2$, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 31 $\mathrm{m}^2$, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant el
-**En elektriker antecknade tiden för fem installationer av laddboxar: 110, 95, 105, 100 och 240 minuter. På det sista jobbet fick en ny kabel dras genom hela huset.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver ett vanligt jobb när en offert ska skrivas bäst? Motivera.**
+**En elektriker installerade fem laddboxar. Tiderna var 110, 95, 105, 100 och 240 minuter. På det sista jobbet fick en ny kabel dras genom hela huset.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) En offert ska skrivas. Vilket lägesmått beskriver ett vanligt jobb bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -168,26 +401,30 @@ variant: el
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{110 + 95 + 105 + 100 + 240}{5} = \dfrac{650}{5} = 130 $$
+$$
+\dfrac{110 + 95 + 105 + 100 + 240}{5} = \dfrac{650}{5} = 130
+$$
 
 **Svar:** 130 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 95, 100, \underline{105}, 110, 240 $$
+$$
+95,\ 100,\ \underline{105},\ 110,\ 240
+$$
 
 **Svar:** 105 min
 
-**c)** Värdet 240 från jobbet med den nya kabeln avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 240 från jobbet med den nya kabeln ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 105 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 105 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant fordon
-**En mekaniker mätte tiden för hjulbyte på fem bilar: 22, 25, 20, 23 och 60 minuter. På den sista bilen satt en bult fastrostad.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver ett vanligt hjulbyte när tider ska bokas bäst? Motivera.**
+**En mekaniker skiftade hjul på fem bilar. Tiderna var 18, 21, 20, 19 och 47 minuter. På den sista bilen satt en bult fastrostad.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Tider ska bokas. Vilket lägesmått beskriver ett vanligt hjulskifte bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -195,26 +432,30 @@ variant: fordon
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{22 + 25 + 20 + 23 + 60}{5} = \dfrac{150}{5} = 30 $$
+$$
+\dfrac{18 + 21 + 20 + 19 + 47}{5} = \dfrac{125}{5} = 25
+$$
 
-**Svar:** 30 min
+**Svar:** 25 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 20, 22, \underline{23}, 25, 60 $$
+$$
+18,\ 19,\ \underline{20},\ 21,\ 47
+$$
 
-**Svar:** 23 min
+**Svar:** 20 min
 
-**c)** Värdet 60 från bilen med den fastrostade bulten avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 47 från bilen med den fastrostade bulten ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 23 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 20 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant frisor
-**En frisör mätte tiden för fem herrklippningar: 30, 28, 32, 30 och 55 minuter. Den sista kunden ville också ha skägget formklippt.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig klippning när tider ska bokas bäst? Motivera.**
+**En frisör mätte tiden för fem herrklippningar: 30, 28, 33, 31 och 53 minuter. Den sista kunden ville också ha skägget klippt.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Tider ska bokas. Vilket lägesmått beskriver en vanlig herrklippning bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -222,26 +463,30 @@ variant: frisor
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{30 + 28 + 32 + 30 + 55}{5} = \dfrac{175}{5} = 35 $$
+$$
+\dfrac{30 + 28 + 33 + 31 + 53}{5} = \dfrac{175}{5} = 35
+$$
 
 **Svar:** 35 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 28, 30, \underline{30}, 32, 55 $$
+$$
+28,\ 30,\ \underline{31},\ 33,\ 53
+$$
 
-**Svar:** 30 min
+**Svar:** 31 min
 
-**c)** Värdet 55 från kunden som också ville ha skägget klippt avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 53 från kunden som också ville ha skägget klippt ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 30 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 31 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant handel
-**En butik sålde under fem dagar för 42, 38, 45, 40 och 110 tusen kronor. Den sista dagen var första readagen.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig dag när personalen ska schemaläggas bäst? Motivera.**
+**En butik sålde under fem dagar för 42, 38, 45, 40 och 110 tusen kronor. Den sista dagen började rean.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Personalen ska planeras för en vanlig dag. Vilket lägesmått passar bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -249,26 +494,30 @@ variant: handel
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{42 + 38 + 45 + 40 + 110}{5} = \dfrac{275}{5} = 55 $$
+$$
+\dfrac{42 + 38 + 45 + 40 + 110}{5} = \dfrac{275}{5} = 55
+$$
 
 **Svar:** 55 tusen kr
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 38, 40, \underline{42}, 45, 110 $$
+$$
+38,\ 40,\ \underline{42},\ 45,\ 110
+$$
 
 **Svar:** 42 tusen kr
 
-**c)** Värdet 110 från readagen avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 110 från dagen då rean började ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 42 tusen kr, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 42 tusen kr, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant hotell
-**Antalet gäster på frukosten måndag till fredag var 85, 90, 88, 92 och 195. På fredagen hade hotellet en stor konferens.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig dag när frukosten ska beställas bäst? Motivera.**
+**Antalet frukostgäster måndag till fredag var 85, 90, 88, 92 och 195. På fredagen hade hotellet en stor konferens.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Mat ska beställas för en vanlig dag. Vilket lägesmått passar bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -276,26 +525,30 @@ variant: hotell
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{85 + 90 + 88 + 92 + 195}{5} = \dfrac{550}{5} = 110 $$
+$$
+\dfrac{85 + 90 + 88 + 92 + 195}{5} = \dfrac{550}{5} = 110
+$$
 
 **Svar:** 110 gäster
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 85, 88, \underline{90}, 92, 195 $$
+$$
+85,\ 88,\ \underline{90},\ 92,\ 195
+$$
 
 **Svar:** 90 gäster
 
-**c)** Värdet 195 från konferensdagen avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 195 från konferensdagen ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 90 gäster, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 90 gäster, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant industri
-**Cykeltiden för fem detaljer i en maskin var 42, 44, 41, 43 och 95 sekunder. Vid den sista detaljen byttes ett verktyg.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig detalj när produktionen ska planeras bäst? Motivera.**
+**En maskin tillverkade fem detaljer. Tiderna var 42, 44, 41, 43 och 95 sekunder. Vid den sista detaljen byttes ett verktyg.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Produktionen ska planeras. Vilket lägesmått beskriver en vanlig detalj bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -303,26 +556,30 @@ variant: industri
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{42 + 44 + 41 + 43 + 95}{5} = \dfrac{265}{5} = 53 $$
+$$
+\dfrac{42 + 44 + 41 + 43 + 95}{5} = \dfrac{265}{5} = 53
+$$
 
 **Svar:** 53 s
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 41, 42, \underline{43}, 44, 95 $$
+$$
+41,\ 42,\ \underline{43},\ 44,\ 95
+$$
 
 **Svar:** 43 s
 
-**c)** Värdet 95 från verktygsbytet avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 95 från detaljen då verktyget byttes ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 43 s, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 43 s, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant natur
-**Fem kor i en besättning mjölkade 33, 30, 35, 32 och 10 liter ett dygn. Den sista kon var sjuk.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig ko i besättningen bäst? Motivera.**
+**Fem kor gav 33, 30, 35, 32 och 10 liter mjölk under ett dygn. Den sista kon var sjuk.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket lägesmått beskriver en vanlig ko i gruppen bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -330,26 +587,30 @@ variant: natur
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{33 + 30 + 35 + 32 + 10}{5} = \dfrac{140}{5} = 28 $$
+$$
+\dfrac{33 + 30 + 35 + 32 + 10}{5} = \dfrac{140}{5} = 28
+$$
 
 **Svar:** 28 liter
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 10, 30, \underline{32}, 33, 35 $$
+$$
+10,\ 30,\ \underline{32},\ 33,\ 35
+$$
 
 **Svar:** 32 liter
 
-**c)** Värdet 10 från den sjuka kon avviker mycket från de andra. Det drar ner medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 10 från den sjuka kon ligger långt från de andra. Det drar ner medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 32 liter, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 32 liter, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant restaurang
-**En lunchrestaurang sålde 85, 92, 88, 90 och 35 luncher under en vecka. En dag var det snöoväder.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver en vanlig dag när råvarorna ska beställas bäst? Motivera.**
+**En restaurang sålde måndag till fredag 85, 92, 88, 90 och 35 luncher. På fredagen var det snöoväder.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Råvaror ska beställas för en vanlig dag. Vilket lägesmått passar bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -357,26 +618,30 @@ variant: restaurang
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{85 + 92 + 88 + 90 + 35}{5} = \dfrac{390}{5} = 78 $$
+$$
+\dfrac{85 + 92 + 88 + 90 + 35}{5} = \dfrac{390}{5} = 78
+$$
 
 **Svar:** 78 luncher
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 35, 85, \underline{88}, 90, 92 $$
+$$
+35,\ 85,\ \underline{88},\ 90,\ 92
+$$
 
 **Svar:** 88 luncher
 
-**c)** Värdet 35 från dagen med snöovädret avviker mycket från de andra. Det drar ner medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 35 från dagen med snöoväder ligger långt från de andra. Det drar ner medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 88 luncher, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 88 luncher, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant vvs
-**En rörmokare antecknade tiden för fem byten av blandare: 45, 50, 40, 55 och 160 minuter. På det sista jobbet läckte en gammal ventil som också fick bytas.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver ett vanligt byte när en offert ska skrivas bäst? Motivera.**
+**En rörmokare bytte fem köksblandare. Tiderna var 45, 50, 40, 55 och 160 minuter. På det sista jobbet måste en gammal ventil också bytas.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) En offert ska skrivas. Vilket lägesmått beskriver ett vanligt byte bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -384,26 +649,30 @@ variant: vvs
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{45 + 50 + 40 + 55 + 160}{5} = \dfrac{350}{5} = 70 $$
+$$
+\dfrac{45 + 50 + 40 + 55 + 160}{5} = \dfrac{350}{5} = 70
+$$
 
 **Svar:** 70 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 40, 45, \underline{50}, 55, 160 $$
+$$
+40,\ 45,\ \underline{50},\ 55,\ 160
+$$
 
 **Svar:** 50 min
 
-**c)** Värdet 160 från jobbet med den läckande ventilen avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 160 från jobbet med den gamla ventilen ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 50 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 50 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 
 ::: variant vard
-**En undersköterska mätte tiden för fem hembesök: 20, 25, 22, 23 och 60 minuter. Vid det sista besöket hade brukaren fallit och behövde hjälp.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Vilket av lägesmåtten beskriver ett vanligt besök när rutten ska planeras bäst? Motivera.**
+**En undersköterska gjorde fem hembesök. Tiderna var 25, 30, 26, 29 och 60 minuter. Vid det sista besöket hade brukaren ramlat och behövde mer hjälp.<br>a) Beräkna medelvärdet.<br>b) Bestäm medianen.<br>c) Rutten ska planeras. Vilket lägesmått beskriver ett vanligt besök bäst? Motivera.**
 
 ::: handskrift
 typ: ma1a-avvikande
@@ -411,91 +680,177 @@ variant: vard
 :::
 
 ::: textlosning
-**a)** Lägg ihop värdena och dela med antalet, 5:
+**a)** Vi lägger ihop värdena och delar med antalet värden, 5:
 
-$$ \text{medelvärde} = \dfrac{20 + 25 + 22 + 23 + 60}{5} = \dfrac{150}{5} = 30 $$
+$$
+\dfrac{25 + 30 + 26 + 29 + 60}{5} = \dfrac{170}{5} = 34
+$$
 
-**Svar:** 30 min
+**Svar:** 34 min
 
-**b)** Sortera värdena i storleksordning. Medianen är det mittersta:
+**b)** Vi skriver värdena i storleksordning och tar det mittersta:
 
-$$ 20, 22, \underline{23}, 25, 60 $$
+$$
+25,\ 26,\ \underline{29},\ 30,\ 60
+$$
 
-**Svar:** 23 min
+**Svar:** 29 min
 
-**c)** Värdet 60 från besöket där brukaren hade fallit avviker mycket från de andra. Det drar upp medelvärdet, men medianen påverkas inte av hur stort det är.
+**c)** Värdet 60 från besöket där brukaren hade ramlat ligger långt från de andra. Det drar upp medelvärdet. Medianen ligger kvar bland de vanliga värdena.
 
-**Svar:** Medianen, 23 min, eftersom ett enda avvikande värde inte påverkar den.
+**Svar:** Medianen, 29 min, eftersom den inte påverkas av det avvikande värdet
 :::
 :::
 :::
 
 ## Granska diagram
 
-Ett diagram kan vara rätt ritat och ändå ge en skev bild. Det här är de
-vanligaste fällorna:
+Ett diagram kan visa rätt värden och ändå ge en skev bild. Här är tre vanliga
+fällor.
 
-- **Avhuggen axel.** Börjar *y*-axeln inte på 0 ser små skillnader stora
-  ut.
-- **Ytor i stället för höjder.** Görs en bild både dubbelt så bred och
-  dubbelt så hög blir ytan fyra gånger så stor, fast värdet bara
-  fördubblats.
-- **Antal i stället för andel.** En stor stad har fler olyckor än en
-  liten. För att jämföra räknar man per invånare, till exempel antalet
-  olyckor per 1 000 invånare.
+**Axeln börjar inte på 0.** Då syns bara den översta delen av staplarna, och små
+skillnader ser stora ut. I exempel 3 jämför vi två sådana diagram.
 
-Titta alltid på var axeln börjar och räkna ut den verkliga förändringen.
-
-::: exempel "Exempel 3 — Avhuggen axel"
-hjälpmedel: utan
-**Ett museum hade 12 000 besökare år 2024 och 12 600 år 2025. Diagram A och diagram B visar samma siffror.<br>a) I diagram A börjar *y*-axeln på 11 800. Hur många gånger så hög som stapeln för 2024 ser stapeln för 2025 ut att vara?<br>b) Med hur många procent ökade antalet besökare egentligen?**
+**Bilder i stället för staplar.** I figuren nedan har antalet paket fördubblats, från
+100 till 200. Men kartongen är ritad både dubbelt så bred och dubbelt så hög:
 
 ::: figur
-<svg viewBox="-48.6 -20.4 439.6 214.2" width="642" height="313" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två stapeldiagram över samma besökarantal, 12 000 år 2024 och 12 600 år 2025. I diagram A börjar y-axeln på 11 800 och stapeln för 2025 ser fyra gånger så hög ut som stapeln för 2024. I diagram B börjar axeln på 0 och staplarna är nästan lika höga.">
-<line x1="0" y1="120" x2="138" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="90" x2="138" y2="90" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="60" x2="138" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="30" x2="138" y2="30" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="138" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<rect x="22" y="120" width="36" height="30" fill="#2b5ca8"/>
-<text x="40" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2024</text>
-<rect x="80" y="30" width="36" height="120" fill="#2b5ca8"/>
-<text x="98" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2025</text>
-<line x1="0" y1="150" x2="138" y2="150" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<line x1="0" y1="150" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="-7" y="154.5" font-size="13" text-anchor="end" fill="#1d2733">11 800</text>
-<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">12 000</text>
-<text x="-7" y="94.5" font-size="13" text-anchor="end" fill="#1d2733">12 200</text>
-<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">12 400</text>
-<text x="-7" y="34.5" font-size="13" text-anchor="end" fill="#1d2733">12 600</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">12 800</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Besökare</text>
-<text x="69" y="188" font-size="13" text-anchor="middle" fill="#1d2733">Diagram A</text>
-<line x1="250" y1="128.6" x2="388" y2="128.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="107.1" x2="388" y2="107.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="85.7" x2="388" y2="85.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="64.3" x2="388" y2="64.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="42.9" x2="388" y2="42.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="21.4" x2="388" y2="21.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="388" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<rect x="272" y="21.4" width="36" height="128.6" fill="#2b5ca8"/>
-<text x="290" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2024</text>
-<rect x="330" y="15" width="36" height="135" fill="#2b5ca8"/>
-<text x="348" y="167" font-size="13" text-anchor="middle" fill="#1d2733">2025</text>
-<line x1="250" y1="150" x2="388" y2="150" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<line x1="250" y1="150" x2="250" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="250,-16 245.5,-6 254.5,-6" fill="#1f2530"/>
-<text x="243" y="154.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="243" y="133.1" font-size="13" text-anchor="end" fill="#1d2733">2 000</text>
-<text x="243" y="111.6" font-size="13" text-anchor="end" fill="#1d2733">4 000</text>
-<text x="243" y="90.2" font-size="13" text-anchor="end" fill="#1d2733">6 000</text>
-<text x="243" y="68.8" font-size="13" text-anchor="end" fill="#1d2733">8 000</text>
-<text x="243" y="47.4" font-size="13" text-anchor="end" fill="#1d2733">10 000</text>
-<text x="243" y="25.9" font-size="13" text-anchor="end" fill="#1d2733">12 000</text>
-<text x="243" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">14 000</text>
-<text x="259" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Besökare</text>
-<text x="319" y="188" font-size="13" text-anchor="middle" fill="#1d2733">Diagram B</text>
+<svg viewBox="0 0 300 176" width="405" height="238" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En liten kartong för 100 paket år 2024 och en stor för 200 paket år 2025. Den stora är dubbelt så bred och dubbelt så hög, så fyra små får plats i den.">
+<rect x="30" y="72" width="60" height="60" fill="#d9b382" stroke="#7a5b2e" stroke-width="1.6"/>
+<rect x="55.2" y="72" width="9.6" height="60" fill="#c49a62"/>
+<rect x="55.2" y="72" width="9.6" height="18" fill="#f0dfbf" stroke="#a98450" stroke-width="0.8"/>
+<path d="M70.80000000000001 123.6 v-8.4 m-3 3 l3 -3 l3 3 M80.4 123.6 v-8.4 m-3 3 l3 -3 l3 3" fill="none" stroke="#7a5b2e" stroke-width="1.6"/>
+<rect x="150" y="12" width="120" height="120" fill="#d9b382" stroke="#7a5b2e" stroke-width="1.6"/>
+<rect x="200.4" y="12" width="19.2" height="120" fill="#c49a62"/>
+<rect x="200.4" y="12" width="19.2" height="36" fill="#f0dfbf" stroke="#a98450" stroke-width="0.8"/>
+<path d="M231.60000000000002 115.2 v-16.8 m-6 6 l6 -6 l6 6 M250.8 115.2 v-16.8 m-6 6 l6 -6 l6 6" fill="none" stroke="#7a5b2e" stroke-width="1.6"/>
+<path d="M210 12 V132 M150 72 H270" stroke="#1f2530" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="10" y1="132.8" x2="290" y2="132.8" stroke="#1f2530" stroke-width="1.6"/>
+<text x="60" y="151" font-size="14" text-anchor="middle" fill="#1d2733">2024</text>
+<text x="60" y="169" font-size="14" text-anchor="middle" fill="#1d2733">100 paket</text>
+<text x="210" y="151" font-size="14" text-anchor="middle" fill="#1d2733">2025</text>
+<text x="210" y="169" font-size="14" text-anchor="middle" fill="#1d2733">200 paket</text>
+</svg>
+
+Fyra små kartonger får plats i den stora. Ytan är $2 \cdot 2 = 4$ gånger så stor, fast
+antalet bara är dubbelt så stort.
+:::
+
+**Antal i stället för andel.** I en stor kommun händer mer än i en liten. För att
+jämföra rättvist räknar man till exempel per 1 000 invånare.
+
+::: formel "Räkna per 1 000 invånare"
+Dela antalet med hur många tusen invånare det finns.
+
+- Kommun A har 50 000 invånare och 100 cykelstölder: $\dfrac{100}{50} = 2$ stölder per
+  1 000 invånare.
+- Kommun B har 20 000 invånare och 60 cykelstölder: $\dfrac{60}{20} = 3$ stölder per
+  1 000 invånare.
+
+Kommun A har flest stölder, men kommun B har flest i förhållande till antalet
+invånare.
+:::
+
+Titta alltid på var *y*-axeln börjar, och räkna ut den verkliga ändringen i procent.
+
+::: exempel "Exempel 3 — Axeln börjar inte på 0 (Mellan)"
+hjälpmedel: utan
+**Ett museum hade 12 000 besökare år 2024 och 12 600 besökare år 2025. Diagram A och diagram B visar samma värden.<br>a) I diagram A börjar *y*-axeln på 11 800. Hur många gånger så hög som stapeln för 2024 ser stapeln för 2025 ut att vara?<br>b) Med hur många procent ökade antalet besökare egentligen?**
+
+::: figur
+<svg class="dia-bred" viewBox="-58 -32 460 238" width="644" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två stapeldiagram över samma antal besökare, 12 000 år 2024 och 12 600 år 2025. I diagram A börjar y-axeln på 11 800 och stapeln för 2025 ser fyra gånger så hög ut som stapeln för 2024. I diagram B börjar y-axeln på 0 och staplarna är nästan lika höga.">
+<text x="-7" y="165" font-size="14" text-anchor="end" fill="#1d2733">11 800</text>
+<line x1="0" y1="128.8" x2="140" y2="128.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="133.8" font-size="14" text-anchor="end" fill="#1d2733">12 000</text>
+<line x1="0" y1="97.6" x2="140" y2="97.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="102.6" font-size="14" text-anchor="end" fill="#1d2733">12 200</text>
+<line x1="0" y1="66.4" x2="140" y2="66.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="71.4" font-size="14" text-anchor="end" fill="#1d2733">12 400</text>
+<line x1="0" y1="35.2" x2="140" y2="35.2" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="40.2" font-size="14" text-anchor="end" fill="#1d2733">12 600</text>
+<line x1="0" y1="4" x2="140" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="9" font-size="14" text-anchor="end" fill="#1d2733">12 800</text>
+<rect x="15" y="128.8" width="40" height="31.2" fill="#2b5ca8"/>
+<text x="35" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2024</text>
+<rect x="85" y="35.2" width="40" height="124.8" fill="#2b5ca8"/>
+<text x="105" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2025</text>
+<line x1="0" y1="160" x2="140" y2="160" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="0" y1="160" x2="0" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/>
+<text x="10" y="-10" font-size="14" text-anchor="start" fill="#1d2733">besökare</text>
+<text x="70" y="200" font-size="14" text-anchor="middle" fill="#1d2733">Diagram A</text>
+<text x="251" y="165" font-size="14" text-anchor="end" fill="#1d2733">0</text>
+<line x1="258" y1="137.7" x2="398" y2="137.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="142.7" font-size="14" text-anchor="end" fill="#1d2733">2 000</text>
+<line x1="258" y1="115.4" x2="398" y2="115.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="120.4" font-size="14" text-anchor="end" fill="#1d2733">4 000</text>
+<line x1="258" y1="93.1" x2="398" y2="93.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="98.1" font-size="14" text-anchor="end" fill="#1d2733">6 000</text>
+<line x1="258" y1="70.9" x2="398" y2="70.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="75.9" font-size="14" text-anchor="end" fill="#1d2733">8 000</text>
+<line x1="258" y1="48.6" x2="398" y2="48.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="53.6" font-size="14" text-anchor="end" fill="#1d2733">10 000</text>
+<line x1="258" y1="26.3" x2="398" y2="26.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="31.3" font-size="14" text-anchor="end" fill="#1d2733">12 000</text>
+<line x1="258" y1="4" x2="398" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="251" y="9" font-size="14" text-anchor="end" fill="#1d2733">14 000</text>
+<rect x="273" y="26.3" width="40" height="133.7" fill="#2b5ca8"/>
+<text x="293" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2024</text>
+<rect x="343" y="19.6" width="40" height="140.4" fill="#2b5ca8"/>
+<text x="363" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2025</text>
+<line x1="258" y1="160" x2="398" y2="160" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="258" y1="160" x2="258" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="258,-18 253.5,-8 262.5,-8" fill="#1f2530"/>
+<text x="268" y="-10" font-size="14" text-anchor="start" fill="#1d2733">besökare</text>
+<text x="328" y="200" font-size="14" text-anchor="middle" fill="#1d2733">Diagram B</text>
+</svg>
+<svg class="dia-smal" viewBox="-62 -32 232 480" width="290" height="600" style="display:none" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Två stapeldiagram över samma antal besökare, 12 000 år 2024 och 12 600 år 2025. I diagram A börjar y-axeln på 11 800 och stapeln för 2025 ser fyra gånger så hög ut som stapeln för 2024. I diagram B börjar y-axeln på 0 och staplarna är nästan lika höga.">
+<text x="-7" y="165" font-size="14" text-anchor="end" fill="#1d2733">11 800</text>
+<line x1="0" y1="128.8" x2="160" y2="128.8" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="133.8" font-size="14" text-anchor="end" fill="#1d2733">12 000</text>
+<line x1="0" y1="97.6" x2="160" y2="97.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="102.6" font-size="14" text-anchor="end" fill="#1d2733">12 200</text>
+<line x1="0" y1="66.4" x2="160" y2="66.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="71.4" font-size="14" text-anchor="end" fill="#1d2733">12 400</text>
+<line x1="0" y1="35.2" x2="160" y2="35.2" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="40.2" font-size="14" text-anchor="end" fill="#1d2733">12 600</text>
+<line x1="0" y1="4" x2="160" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="9" font-size="14" text-anchor="end" fill="#1d2733">12 800</text>
+<rect x="20" y="128.8" width="40" height="31.2" fill="#2b5ca8"/>
+<text x="40" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2024</text>
+<rect x="100" y="35.2" width="40" height="124.8" fill="#2b5ca8"/>
+<text x="120" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2025</text>
+<line x1="0" y1="160" x2="160" y2="160" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="0" y1="160" x2="0" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/>
+<text x="10" y="-10" font-size="14" text-anchor="start" fill="#1d2733">besökare</text>
+<text x="80" y="200" font-size="14" text-anchor="middle" fill="#1d2733">Diagram A</text>
+<g transform="translate(0 240)">
+<text x="-7" y="165" font-size="14" text-anchor="end" fill="#1d2733">0</text>
+<line x1="0" y1="137.7" x2="160" y2="137.7" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="142.7" font-size="14" text-anchor="end" fill="#1d2733">2 000</text>
+<line x1="0" y1="115.4" x2="160" y2="115.4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="120.4" font-size="14" text-anchor="end" fill="#1d2733">4 000</text>
+<line x1="0" y1="93.1" x2="160" y2="93.1" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="98.1" font-size="14" text-anchor="end" fill="#1d2733">6 000</text>
+<line x1="0" y1="70.9" x2="160" y2="70.9" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="75.9" font-size="14" text-anchor="end" fill="#1d2733">8 000</text>
+<line x1="0" y1="48.6" x2="160" y2="48.6" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="53.6" font-size="14" text-anchor="end" fill="#1d2733">10 000</text>
+<line x1="0" y1="26.3" x2="160" y2="26.3" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="31.3" font-size="14" text-anchor="end" fill="#1d2733">12 000</text>
+<line x1="0" y1="4" x2="160" y2="4" stroke="rgba(31,37,48,0.15)" stroke-width="1"/>
+<text x="-7" y="9" font-size="14" text-anchor="end" fill="#1d2733">14 000</text>
+<rect x="20" y="26.3" width="40" height="133.7" fill="#2b5ca8"/>
+<text x="40" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2024</text>
+<rect x="100" y="19.6" width="40" height="140.4" fill="#2b5ca8"/>
+<text x="120" y="178" font-size="14" text-anchor="middle" fill="#1d2733">2025</text>
+<line x1="0" y1="160" x2="160" y2="160" stroke="#1f2530" stroke-width="1.6"/>
+<line x1="0" y1="160" x2="0" y2="-8" stroke="#1f2530" stroke-width="1.6"/>
+<polygon points="0,-18 -4.5,-8 4.5,-8" fill="#1f2530"/>
+<text x="10" y="-10" font-size="14" text-anchor="start" fill="#1d2733">besökare</text>
+<text x="80" y="200" font-size="14" text-anchor="middle" fill="#1d2733">Diagram B</text>
+</g>
 </svg>
 :::
 
@@ -504,44 +859,65 @@ typ: ma1a-avhuggen
 :::
 
 ::: textlosning
-**a)** I diagram A syns bara den del av staplarna som ligger ovanför
-11 800. Stapeln för 2024 är $12\,000 - 11\,800 = 200$ hög, och stapeln
-för 2025 är $12\,600 - 11\,800 = 800$ hög:
+**a)** I diagram A syns bara den del av staplarna som ligger ovanför 11 800. Vi räknar
+ut hur mycket som syns av varje stapel:
 
-$$ \dfrac{800}{200} = 4 $$
+$$
+2024\!: \quad 12\,000 - 11\,800 = 200
+$$
+
+$$
+2025\!: \quad 12\,600 - 11\,800 = 800
+$$
+
+Vi delar den höga stapeln med den låga:
+
+$$
+\dfrac{800}{200} = 4
+$$
 
 **Svar:** 4 gånger så hög
 
-**b)** Ökningen är $12\,600 - 12\,000 = 600$ besökare. Jämfört med 2024
-blir det
+**b)** Vi räknar ut ökningen och delar den med antalet från början, 12 000:
 
-$$ \dfrac{600}{12\,000} = 0{,}05 = 5\ \% $$
+$$
+12\,600 - 12\,000 = 600
+$$
 
-**Svar:** 5 %. Diagram B, som börjar på 0, visar ökningen rätt.
+$$
+\dfrac{600}{12\,000} = 0{,}05 = 5\ \%
+$$
+
+**Svar:** 5 %
 :::
 :::
+
+I diagram B börjar *y*-axeln på 0. Där ser man att ökningen är liten.
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Tabeller och diagram"
-- Relativ frekvens $= \dfrac{\text{frekvensen}}{\text{totala antalet}}$
-- Stapel: jämföra. Linje: över tid. Cirkel: delar av en helhet.
+- **Frekvens**: antalet gånger ett svar finns.
+- **Relativ frekvens**: $\dfrac{\text{frekvensen}}{\text{totala antalet}}$, till exempel $\dfrac{18}{40} = 45\ \%$
+- Stapeldiagram jämför grupper, linjediagram visar ändring med tiden och cirkeldiagram visar delar av en helhet.
 :::
 
 ::: sampunkt "Lägesmått"
-- Medelvärde: summan delat med antalet.
-- Median: det mittersta i storleksordning.
-- Typvärde: det vanligaste värdet.
+- **Medelvärde**: summan delat med antalet.
+- **Median**: det mittersta i storleksordning. Är det två i mitten tar man medelvärdet av dem.
+- **Typvärde**: det som finns flest gånger.
+- Summan är medelvärdet gånger antalet.
 :::
 
-::: sampunkt "Avvikande värden"
-- Ett mycket stort eller litet värde drar medelvärdet.
-- Medianen påverkas inte.
+::: sampunkt "Värden som avviker"
+- Ett mycket stort eller mycket litet värde drar med sig medelvärdet.
+- Medianen ligger kvar.
+- 22, 24, 25, 27 och 57 har medelvärdet 31 och medianen 25.
 :::
 
 ::: sampunkt "Granska diagram"
 - Börjar *y*-axeln på 0?
-- Jämförs höjder eller ytor?
-- Antal eller andel per invånare?
-- Räkna ut den verkliga förändringen.
+- Är bilder ritade både bredare och högre?
+- Är det antal eller andel? Räkna till exempel per 1 000 invånare.
+- Räkna ut den verkliga ändringen i procent.
 :::
 :::

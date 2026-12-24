@@ -94,7 +94,7 @@
         track: 'rgba(15,22,32,0.22)'
     };
 
-    function mount(el) {
+    function mount(el, start) {
         // ── Geometrikonstanter: huvudscenen (steg 1–4, rotation kring x) ──
         var W = 560, H = 400, L = 48, R = 18, T = 20, Bm = 44;
         var A = 0, B = 4;                       // integrationsgränser i x
@@ -122,17 +122,17 @@
         var N5 = 8;                              // fast antal skivor i steg 5
 
         // ── Tillstånd ─────────────────────────────────────────────────────
-        var state = { step: 1, angle: 0, n: 8, i: 3, j: 6 };
+        var state = { step: start || 1, angle: 0, n: 8, i: 3, j: 6 };
         var animId = null;
         var dragging = null;   // 'angle' | 'sliceX' | 'sliceY' | null
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Rotationskroppar steg för steg';
+        title.textContent = start === 5 ? 'Rotation kring y-axeln' : 'Från område till rotationskropp';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -152,7 +152,7 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv figur: kurvan f(x) = roten ur x roterad ' +
+            'aria-label': 'Interaktiv figur: kurvan y = roten ur x roterad ' +
                 'kring x-axeln (eller y-axeln i steg 5) bildar en rotationskropp ' +
                 'av tunna cylinderskivor.'
         });
@@ -212,30 +212,27 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Området' },
-            { n: 2, label: '2 · Rotera' },
+            { n: 2, label: '2 · Kroppen' },
             { n: 3, label: '3 · Skivorna' },
             { n: 4, label: '4 · Summera' },
             { n: 5, label: '5 · Kring y-axeln' }
         ];
         var INSTR = {
-            1: 'Området mellan kurvan <em>y</em> = <em>f</em>(<em>x</em>) och ' +
-               '<em>x</em>-axeln på intervallet <em>a</em> ≤ <em>x</em> ≤ <em>b</em> ' +
-               'ska rotera ett helt varv runt <em>x</em>-axeln. Det skuggade ' +
-               'området är det som sveper ut kroppen.',
-            2: 'Dra i den röda markören (eller vinkel-glidaren <em>α</em>) och se ' +
-               'området svänga runt <em>x</em>-axeln. Den ljusa konturen visar var ' +
-               'den färdiga kroppen hamnar. Tryck på knappen för att se ett helt varv.',
-            3: 'Kroppen delas in i <em>n</em> tunna cylinderskivor. Varje skiva har ' +
-               'radien <em>f</em>(<em>x</em>ᵢ) och tjockleken <em>Δx</em>. Dra i ' +
-               'markören (eller <em>i</em>-glidaren) för att välja en skiva — den ' +
-               'visas förstorad till höger.',
-            4: 'Summan av alla skivornas volymer, <em>Σ</em> <em>π</em>·<em>f</em>(<em>x</em>ᵢ)²·<em>Δx</em>, ' +
-               'närmar sig den exakta volymen <em>V</em> = <em>π</em>∫<em>f</em>(<em>x</em>)²<em>dx</em> ' +
-               'när <em>n</em> blir stort. Dra <em>n</em>-glidaren och se skillnaden krympa.',
-            5: 'Samma kurva kan i stället rotera runt <em>y</em>-axeln. Nu blir ' +
-               'skivorna vågräta, med radien <em>x</em> = <em>g</em>(<em>y</em>) i ' +
-               'stället för <em>y</em> = <em>f</em>(<em>x</em>). Dra i markören för ' +
-               'att välja en skiva.'
+            1: 'Det blå området ligger mellan kurvan <em>y</em> = √<em>x</em> och ' +
+               '<em>x</em>-axeln, från <em>a</em> = 0 till <em>b</em> = 4. Det ska rotera ' +
+               'ett varv kring <em>x</em>-axeln.',
+            2: 'Dra i den röda punkten eller i glidaren för vinkeln <em>α</em>. Området ' +
+               'vrids kring <em>x</em>-axeln. Den streckade konturen visar kroppen som ' +
+               'bildas efter ett helt varv.',
+            3: 'Kroppen är delad i <em>n</em> skivor. Varje skiva är en cylinder med radien ' +
+               '<em>y</em> och tjockleken Δ<em>x</em>. Dra i den röda pilen eller i glidaren ' +
+               '<em>i</em> för att välja en skiva. Den visas förstorad under figuren.',
+            4: 'Lägg ihop alla skivors volymer. Dra i glidaren <em>n</em>. Ju fler och tunnare ' +
+               'skivor, desto närmare kommer summan kroppens volym.',
+            5: 'Nu roterar området mellan kurvan <em>y</em> = √<em>x</em> och <em>y</em>-axeln ' +
+               'kring <em>y</em>-axeln. Skivorna ligger ned. Radien är <em>x</em> och ' +
+               'tjockleken är Δ<em>y</em>. Dra i den röda pilen eller i glidaren <em>j</em> ' +
+               'för att välja en skiva.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -260,7 +257,7 @@
             span.appendChild(txt);
             return span;
         }
-        var legCurve = legendItem(COL.curve, '<em>f</em>(<em>x</em>) = √<em>x</em>');
+        var legCurve = legendItem(COL.curve, '<em>y</em> = √<em>x</em>');
         var legBody = legendItem(COL.bodyLine, 'rotationskropp');
         var legSlice = legendItem(COL.accent, 'vald skiva');
         legend.appendChild(legCurve);
@@ -450,18 +447,19 @@
         function drawAxesMain(target) {
             hArrow(target, L, CY, W - R, COL.axis);
             vArrow(target, CX, H - Bm, T, COL.axis);
-            target.appendChild(svgVarText({ x: W - 6, y: CY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            target.appendChild(svgVarText({ x: W - 6, y: CY - 11, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             target.appendChild(svgVarText({ x: CX + 10, y: T + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
         }
         // Siffer-etiketterna ritas SIST (efter kropp/skivor) så de alltid
         // hamnar ovanpå fyllda ytor — aldrig under en halvgenomskinlig kropp.
-        function drawTicksMain(target) {
+        function drawTicksMain(target, undvik) {
             var i;
             for (i = 1; i <= 4; i++) {
-                target.appendChild(svgVarText({ x: X(i), y: CY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
+                if (undvik != null && Math.abs(X(i) - undvik) < 34) continue;
+                target.appendChild(svgVarText({ x: X(i), y: CY + 17, 'font-size': 12, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
             }
             for (i = 1; i <= 2; i++) {
-                target.appendChild(svgVarText({ x: CX - 8, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                target.appendChild(svgVarText({ x: CX - 8, y: Y(i) + 4, 'font-size': 12, 'data-skala': 'y', 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
             }
         }
 
@@ -490,11 +488,11 @@
 
             // Gränslinjer a och b
             svg.appendChild(svgEl('line', { x1: X(B), y1: Y(f(B)), x2: X(B), y2: CY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
-            svg.appendChild(svgVarText({ x: X(A) - 9, y: CY + 30, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*a', ' = 0']));
-            svg.appendChild(svgVarText({ x: X(B), y: CY + 30, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis }, ['*b', ' = 4']));
+            svg.appendChild(svgVarText({ x: X(A) - 9, y: CY + 44, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['*a', ' = 0']));
+            svg.appendChild(svgVarText({ x: X(B), y: CY + 44, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis }, ['*b', ' = 4']));
 
             // Kurvetikett i fri yta ovanför kurvans slut
-            svg.appendChild(svgVarText({ x: X(2.55), y: Y(f(2.55)) - 14, 'font-size': 13, 'text-anchor': 'middle', fill: COL.curve }, ['*y', ' = ', '*f', '(', '*x', ') = √', '*x']));
+            svg.appendChild(svgVarText({ x: X(2.2), y: Y(f(2.55)) - 22, 'font-size': 14, 'text-anchor': 'middle', fill: COL.curve }, ['*y', ' = √', '*x']));
 
             drawTicksMain(svg);
         }
@@ -533,7 +531,7 @@
             drawAxesMain(svg);
 
             // Spöke: färdig kropp, mycket ljus
-            drawBodyGhost(svg, 0.07);
+            drawBodyGhost(svg, state.angle >= 359.5 ? 0.3 : 0.07);
 
             // Roterande "spade": det platta området vridet till aktuell vinkel
             var nSamp = 70, pts = [[X(A), CY]];
@@ -580,7 +578,7 @@
             svg.appendChild(hit);
 
             // Vinkeletikett i fri yta ovanför protraktorn
-            svg.appendChild(svgVarText({ x: X(B) + rx + 12, y: T + 14, 'font-size': 13, 'text-anchor': 'start', fill: COL.accent }, ['*α', ' = ' + fmt(state.angle, 0) + '°']));
+            svg.appendChild(svgVarText({ x: W - 10, y: T + 2, 'font-size': 14, 'text-anchor': 'end', fill: COL.accent }, ['*α', ' = ' + fmt(state.angle, 0) + '°']));
 
             drawTicksMain(svg);
         }
@@ -642,9 +640,10 @@
                 });
                 svg.appendChild(hit);
                 // xi-etikett
-                svg.appendChild(svgVarText({ x: X(sel.xi), y: CY + 32, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.accent }, ['*x', '*ᵢ']));
+                svg.appendChild(svgEl('line', { x1: mid, y1: CY + 24, x2: mid, y2: H - 30, stroke: COL.accent, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+                svg.appendChild(svgVarText({ x: mid, y: H - 12, 'font-size': 14, 'text-anchor': 'middle', fill: COL.accent }, ['*x', '*ᵢ']));
             }
-            drawTicksMain(svg);
+            drawTicksMain(svg, highlightOn ? X((slices[state.i].xi + slices[state.i].xEnd) / 2) : null);
         }
 
         // ── Förstorad skiva (steg 3, kring x-axeln — "rör"-orientering) ────
@@ -669,47 +668,46 @@
             svg2.appendChild(svgEl('line', { x1: dimX, y1: CY2, x2: dimX, y2: CY2 - ry2, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: dimX - 4, y1: CY2, x2: dimX + 4, y2: CY2, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: dimX - 4, y1: CY2 - ry2, x2: dimX + 4, y2: CY2 - ry2, stroke: COL.dash, 'stroke-width': 1.2 }));
-            svg2.appendChild(svgVarText({ x: dimX - 8, y: CY2 - ry2 / 2 + 4, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*r']));
+            svg2.appendChild(svgVarText({ x: dimX - 8, y: CY2 - ry2 / 2 + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['radie ', '*y']));
 
             // Tjockleksmått (horisontellt, under)
             var dimY = CY2 + ry2 + 26;
             svg2.appendChild(svgEl('line', { x1: backX, y1: dimY, x2: frontX, y2: dimY, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: backX, y1: dimY - 4, x2: backX, y2: dimY + 4, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: frontX, y1: dimY - 4, x2: frontX, y2: dimY + 4, stroke: COL.dash, 'stroke-width': 1.2 }));
-            svg2.appendChild(svgVarText({ x: CX2, y: dimY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis }, ['Δ', '*x']));
+            svg2.appendChild(svgVarText({ x: CX2, y: dimY - 7, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis }, ['Δ', '*x']));
         }
 
         // ── Formler och texter: steg 1–4 ────────────────────────────────────
         function updateFormulasX() {
             if (state.step === 1) {
-                katexInto(formelA, 'y = f(x) = \\sqrt{x}, \\quad 0 \\le x \\le 4');
+                katexInto(formelA, 'y = \\sqrt{x}, \\quad 0 \\le x \\le 4');
                 formelB.textContent = '';
                 note.textContent = '';
             } else if (state.step === 2) {
-                katexInto(formelA, 'y = f(x) = \\sqrt{x}, \\quad 0 \\le x \\le 4');
-                katexInto(formelB, 'V_\\text{skiva} = \\pi r^2 h');
+                katexInto(formelA, 'y = \\sqrt{x}, \\quad 0 \\le x \\le 4');
+                formelB.textContent = '';
                 note.innerHTML = state.angle >= 359.5
-                    ? 'Ett helt varv klart — nu är kroppen färdigsvept.'
+                    ? 'Ett helt varv. Nu är rotationskroppen klar.'
                     : '';
             } else if (state.step === 3) {
                 var dx = (B - A) / state.n, xi = A + state.i * dx, fxi = f(xi);
                 var vSlice = Math.PI * fxi * fxi * dx;
                 katexInto(formelA,
-                    'x_i = ' + fmtTex(xi, 2) + ',\\quad \\Delta x = \\dfrac{b-a}{n} = ' + fmtTex(dx, 3));
+                    'x_i = ' + fmtTex(xi, 2) + ',\\quad y = \\sqrt{x_i} = ' + fmtTex(fxi, 2) + ',\\quad \\Delta x = ' + fmtTex(dx, 3));
                 katexInto(formelB,
-                    'V_\\text{skiva} = \\pi\\cdot f(x_i)^2\\cdot \\Delta x = \\pi\\cdot(' + fmtTex(fxi, 2) + ')^2\\cdot ' +
-                    fmtTex(dx, 3) + ' = ' + fmtTex(vSlice, 3) + '\\ \\text{v.e.}');
+                    'V_\\text{skiva} = \\pi\\cdot y^2\\cdot \\Delta x \\approx ' + fmtTex(vSlice, 2) + '\\ \\text{v.e.}');
                 note.textContent = '';
             } else if (state.step === 4) {
                 var slices = sliceGeomX(state.n);
                 var sum = 0;
                 slices.forEach(function (sl) { sum += Math.PI * sl.r * sl.r * sl.dx; });
                 katexInto(formelA,
-                    'V \\approx \\sum_{i=0}^{n-1} \\pi\\, f(x_i)^2\\, \\Delta x = ' + fmtTex(sum, 3) + '\\ \\text{v.e.}');
+                    '\\sum \\pi\\cdot y^2\\cdot \\Delta x \\approx ' + fmtTex(sum, 2) + '\\ \\text{v.e.}');
                 katexInto(formelB,
-                    'V = \\pi\\int_0^4 f(x)^2\\, dx = \\pi\\int_0^4 x\\, dx = 8\\pi \\approx ' + fmtTex(VX_EXACT, 2) + '\\ \\text{v.e.}');
+                    'V = \\pi\\int_0^4 y^2\\, dx = \\pi\\int_0^4 x\\, dx = 8\\pi \\approx ' + fmtTex(VX_EXACT, 2) + '\\ \\text{v.e.}');
                 var diff = Math.abs(VX_EXACT - sum), pct = diff / VX_EXACT * 100;
-                note.innerHTML = 'Skillnad: ' + fmt(diff, 3) + NBSP + 'v.e. (' + fmt(pct, 1) + NBSP + '% av exakta volymen)';
+                note.innerHTML = 'Skillnaden är ' + fmt(diff, 2) + NBSP + 'v.e., alltså ' + fmt(pct, 1) + NBSP + '% av volymen.';
             }
         }
 
@@ -738,7 +736,7 @@
             drawGridY(svg);
             hArrow(svg, L, CY5, W - R, COL.axis);
             vArrow(svg, X5(0), H - Bm + 8, T, COL.axis);
-            svg.appendChild(svgVarText({ x: W - 6, y: CY5 + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 6, y: CY5 - 11, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: X5(0) + 10, y: T + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
             var i;
 
@@ -785,14 +783,16 @@
                 e.preventDefault();
             });
             svg.appendChild(hit);
-            svg.appendChild(svgVarText({ x: X5(0) - 26, y: midY - 12, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.accent }, ['*y', '*ⱼ']));
+            svg.appendChild(svgEl('line', { x1: X5(0) - 24, y1: midY, x2: L + 24, y2: midY, stroke: COL.accent, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+            svg.appendChild(svgVarText({ x: L + 18, y: midY + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.accent }, ['*y', '*ⱼ']));
 
             // Siffer-etiketter SIST, ovanpå de fyllda skivorna
             for (i = 2; i <= 4; i += 2) {
-                svg.appendChild(svgVarText({ x: X5(i), y: CY5 + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
+                svg.appendChild(svgVarText({ x: X5(i), y: CY5 + 17, 'font-size': 12, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
             }
             for (i = 1; i <= 2; i++) {
-                svg.appendChild(svgVarText({ x: X5(0) - 8, y: Y5(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                if (Math.abs(Y5(i) - midY) < 30) continue;
+                svg.appendChild(svgVarText({ x: X5(0) - 8, y: Y5(i) + 4, 'font-size': 12, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
             }
         }
         function drawEnlargedSliceY() {
@@ -813,27 +813,26 @@
             svg2.appendChild(svgEl('line', { x1: CX2, y1: dimY, x2: CX2 + rx2, y2: dimY, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: CX2, y1: dimY - 4, x2: CX2, y2: dimY + 4, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: CX2 + rx2, y1: dimY - 4, x2: CX2 + rx2, y2: dimY + 4, stroke: COL.dash, 'stroke-width': 1.2 }));
-            svg2.appendChild(svgVarText({ x: CX2 + rx2 / 2, y: dimY - 8, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis }, ['*x']));
+            svg2.appendChild(svgVarText({ x: CX2 + rx2 / 2, y: dimY - 8, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis }, ['radie ', '*x']));
 
             // Tjockleksmått (vertikalt, till höger)
             var dimX = CX2 + rx2 + 24;
             svg2.appendChild(svgEl('line', { x1: dimX, y1: topY, x2: dimX, y2: botY, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: dimX - 4, y1: topY, x2: dimX + 4, y2: topY, stroke: COL.dash, 'stroke-width': 1.2 }));
             svg2.appendChild(svgEl('line', { x1: dimX - 4, y1: botY, x2: dimX + 4, y2: botY, stroke: COL.dash, 'stroke-width': 1.2 }));
-            svg2.appendChild(svgVarText({ x: dimX + 8, y: CY2 + 4, 'font-size': 13, 'text-anchor': 'start', fill: COL.axis }, ['Δ', '*y']));
+            svg2.appendChild(svgVarText({ x: dimX + 8, y: CY2 + 4, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis }, ['Δ', '*y']));
         }
         function updateFormulasY() {
             var dy = (BY - AY) / N5, yj = AY + state.j * dy, xj = g(yj);
             var vSlice = Math.PI * xj * xj * dy;
             katexInto(formelA,
-                'y_j = ' + fmtTex(yj, 2) + ',\\quad \\Delta y = ' + fmtTex(dy, 3) +
-                ',\\quad V_\\text{skiva} = \\pi\\cdot x_j^2\\cdot \\Delta y = \\pi\\cdot(' + fmtTex(xj, 2) + ')^2\\cdot ' +
-                fmtTex(dy, 3) + ' = ' + fmtTex(vSlice, 3) + '\\ \\text{v.e.}');
+                'y_j = ' + fmtTex(yj, 2) + ',\\quad x = y_j^2 = ' + fmtTex(xj, 2) +
+                ',\\quad \\Delta y = ' + fmtTex(dy, 2));
             katexInto(formelB,
-                'x = g(y) = y^2 \\quad\\Rightarrow\\quad V = \\pi\\int_0^2 x^2\\, dy = \\pi\\int_0^2 y^4\\, dy = ' +
+                'V = \\pi\\int_0^2 x^2\\, dy = \\pi\\int_0^2 (y^2)^2\\, dy = ' +
                 '\\dfrac{32\\pi}{5} \\approx ' + fmtTex(VY_EXACT, 1) + '\\ \\text{v.e.}');
-            note.innerHTML = 'Samma kurva runt <em>y</em>-axeln ger <em>V</em> ≈ ' + fmt(VY_EXACT, 1) + NBSP + 'v.e. — mindre än de ' +
-                fmt(VX_EXACT, 1) + NBSP + 'v.e. som blev resultatet runt <em>x</em>-axeln.';
+            note.innerHTML = 'Den valda skivan har volymen cirka ' + fmt(vSlice, 2) + NBSP + 'v.e. Ur <em>y</em> = √<em>x</em> får vi <em>x</em> = <em>y</em><sup>2</sup>. ' +
+                'Gränserna 0 och 2 är <em>y</em>-värden.';
         }
 
         // ── Visa/dölj per steg + omritning ────────────────────────────────
@@ -850,7 +849,7 @@
             playBtn.style.display = state.step === 2 ? '' : 'none';
             actions.style.display = state.step === 2 ? '' : 'none';
             scene2.style.display = (state.step === 3 || state.step === 5) ? '' : 'none';
-            legSlice.style.display = state.step >= 3 ? '' : 'none';
+            legSlice.style.display = state.step === 3 || state.step === 5 ? '' : 'none';
             legBody.style.display = state.step >= 2 ? '' : 'none';
             note.style.display = (state.step === 2 || state.step === 4 || state.step === 5) ? '' : 'none';
 
@@ -872,7 +871,7 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma4-3.7'] = api;
-    window.VISUALISERINGAR['ma4-3.8'] = api;
+    /* samma scen i två avsnitt: ma4-3.8 börjar i steg 5, kring y-axeln */
+    window.VISUALISERINGAR['ma4-3.7'] = { mount: function (el) { return mount(el); } };
+    window.VISUALISERINGAR['ma4-3.8'] = { mount: function (el) { return mount(el, 5); } };
 })();

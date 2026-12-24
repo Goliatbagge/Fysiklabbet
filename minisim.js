@@ -603,6 +603,9 @@
         '.minisim-card.ms-bred{max-width:664px;}',
         '.ms-kv-scene{background:linear-gradient(180deg,#f7f2e8,#ece3d2);padding:8px 4px 4px;}',
         '.ms-kv-svg{display:block;width:100%;max-width:593px;height:auto;margin:0 auto;font-style:normal;}',
+        // vinkelrata: hela kortet ska rymmas under sitt textstycke på en låg
+        // skärm i presentationsläget, så där begränsas scenens höjd.
+        '.lab-pres .minisim-card:not(:fullscreen) .ms-vr-svg{max-height:46vh;}',
         '.ms-kv-lager{transition:opacity .2s ease;}',
         '.ms-kv-lager.ms-dold{opacity:0;visibility:hidden;}',
         /* SVG-scener med fullskärm (msFullskarm): scenen så stor som höjden
@@ -7107,7 +7110,7 @@
         // fullskärmsknappen, som äger scenens övre vänstra hörn (40 px på
         // 8,8 — husregel). Knappen är lika stor i CSS-px på alla skärmar,
         // vilket är just därför toppmarginalen måste mätas i CSS-px.
-        var PAD_L = 40, PAD_R = 18, PAD_T = 62, PAD_B = 48;
+        var PAD_L = 40, PAD_R = 26, PAD_T = 62, PAD_B = 48;
         var W = 560, H = 430;                      // sätts av layout()
         var PX0 = PAD_L, PX1 = W - PAD_R;          // x för n = 0 … n = NMAX
         var PY0 = H - PAD_B, PY1 = PAD_T;          // y för 0 % … 100 %
@@ -7207,7 +7210,7 @@
         dinCb.type = 'checkbox';
         dinCb.style.accentColor = ORANGE;
         dinLbl.appendChild(dinCb);
-        dinLbl.appendChild(document.createTextNode('Jämför med DIN födelsedag'));
+        dinLbl.appendChild(document.createTextNode('Jämför med din födelsedag'));
         var info = document.createElement('span');
         info.className = 'minisim-info';
         // Avläsningen i klartext: enda vägen in för en skärmläsare (canvas
@@ -18243,7 +18246,12 @@
     function buildVinkelrata(node, cfg) {
         var INK = '#1f2530', BLA = '#2563c9', GRON = '#3f7a2e', ORANGE = '#b8531f';
         var GRID = 'rgba(31,37,48,0.15)';
-        var U = 40, XMIN = -1, XMAX = 7, YMIN = -2, YMAX = 6, PX = 3, PY = 2;
+        // Smal skärm: ett mindre fönster och större skalvärden, så att texten
+        // går att läsa, och luft upptill för fullskärmsknappen.
+        // Även en liggande telefon räknas hit.
+        var smal = window.innerWidth <= 600 || window.innerHeight <= 480;
+        var U = smal ? 28 : 40, XMIN = -1, XMAX = smal ? 6 : 7, YMIN = -1, YMAX = 6, PX = 3, PY = 2;
+        var FT = smal ? 16 : 12, TOPP = smal ? 62 : 24;
         // k₁-värden som glidaren stegar mellan (täljare, nämnare). Listan är
         // sluten under k → −1/k, så att även k₂ alltid är ett "snällt" bråk.
         var KV = [[-3, 1], [-2, 1], [-3, 2], [-1, 1], [-2, 3], [-1, 2], [-1, 3], [0, 1],
@@ -18294,15 +18302,15 @@
         bas += ln(X(0), Y(YMIN), X(0), Y(YMAX) - 6, INK, 1.6) +
             '<polygon points="' + X(0) + ',' + (Y(YMAX) - 16) + ' ' + (X(0) - 4.5) + ',' + (Y(YMAX) - 6) + ' ' +
             (X(0) + 4.5) + ',' + (Y(YMAX) - 6) + '" fill="' + INK + '"/>';
-        bas += '<text x="' + (X(XMAX) + 14) + '" y="' + (Y(0) + 19) + '" font-size="15" text-anchor="end" fill="' + INK + '">' + it('x') + '</text>';
+        bas += '<text x="' + (X(XMAX) + 14) + '" y="' + (Y(0) - 10) + '" font-size="15" text-anchor="end" fill="' + INK + '">' + it('x') + '</text>';
         bas += '<text x="' + (X(0) + 9) + '" y="' + (Y(YMAX) - 6) + '" font-size="15" fill="' + INK + '">' + it('y') + '</text>';
-        for (x = XMIN; x <= XMAX - 1; x++) {
+        for (x = smal ? 1 : XMIN; x <= XMAX - 1; x++) {
             if (x === 0) continue;
-            bas += '<text x="' + X(x) + '" y="' + (Y(0) + 16) + '" font-size="12" text-anchor="middle" fill="' + INK + '">' + minus(x) + '</text>';
+            bas += '<text x="' + X(x) + '" y="' + (Y(0) + FT + 4) + '" font-size="' + FT + '" text-anchor="middle" fill="' + INK + '">' + minus(x) + '</text>';
         }
-        for (y = YMIN; y <= YMAX - 1; y++) {
+        for (y = smal ? 1 : YMIN; y <= YMAX - 1; y++) {
             if (y === 0) continue;
-            bas += '<text x="' + (X(0) - 6) + '" y="' + (Y(y) + 4) + '" font-size="12" text-anchor="end" fill="' + INK + '">' + minus(y) + '</text>';
+            bas += '<text x="' + (X(0) - 6) + '" y="' + (Y(y) + FT / 3) + '" font-size="' + FT + '" text-anchor="end" fill="' + INK + '">' + minus(y) + '</text>';
         }
 
         // ── DOM ───────────────────────────────────────────────────────────
@@ -18317,8 +18325,8 @@
         var W = X(XMAX) + 22, H = Y(YMIN);
         var scene = document.createElement('div');
         scene.className = 'minisim-scene ms-kv-scene';
-        scene.innerHTML = '<svg class="ms-kv-svg" viewBox="-22 -24 ' + (W + 22) + ' ' + (H + 30) + '" width="593" height="' +
-            Math.round(593 * (H + 30) / (W + 22)) + '" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" ' +
+        scene.innerHTML = '<svg class="ms-kv-svg ms-vr-svg" viewBox="-22 ' + (-TOPP) + ' ' + (W + 22) + ' ' + (H + TOPP + 6) + '" width="593" height="' +
+            Math.round(593 * (H + TOPP + 6) / (W + 22)) + '" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" ' +
             'aria-label="Ett koordinatsystem med en blå linje och en grön linje som skär varandra i rät vinkel i punkten (3, 2). ' +
             'Den blå linjens trappsteg går 1 steg åt höger och k1 steg upp. Samma trappsteg vridet ett kvarts varv ligger på den gröna linjen: ' +
             '1 steg upp och k1 steg åt vänster.">' +
@@ -18330,13 +18338,15 @@
         var klippId = 'ms-vr-klipp-' + vrRaknare;
         var dyn = scene.querySelector('.ms-vr-dyn');
         card.appendChild(scene);
-        msFullskarm(card, scene, (W + 22) / (H + 30), 200);
+        msFullskarm(card, scene, (W + 22) / (H + TOPP + 6), 200);
 
         var info = document.createElement('div');
         info.className = 'minisim-info';
         info.style.fontSize = '15px';
         info.style.lineHeight = '1.9';
         info.style.color = INK;
+        info.style.whiteSpace = 'normal';
+        info.style.marginLeft = '0';   // annars skjuts texten åt höger i helskärm
         card.appendChild(info);
 
         var rad = document.createElement('div');
@@ -18411,19 +18421,23 @@
             // när trappan är smal (|k| < 1), annars inne i trappan.
             var sida = k >= 0 ? 1 : -1;
             var inne = Math.abs(k) >= 1;
-            var e1 = rot([0.55, (inne ? 0.28 : -0.4) * sida], v);
+            var e1 = rot([smal && inne ? 0.7 : 0.55, (inne ? (smal ? 0.35 : 0.28) : (smal ? -0.45 : -0.4)) * sida], v);
             s += svgTal(1, 1, X(e1[0]), Y(e1[1]), col, 16);
             if (k !== 0) {
                 // |k| vid steget upp: utanför trappan, på den sida som vänder bort från P
                 // en flack trappa: etiketten sänks så att den går fri från linjen
-                var e2 = rot([1 + (d === 1 ? 0.26 : 0.34), k / 2 - (inne ? 0 : 0.3 * sida)], v);
+                // när steget ligger vågrätt behövs mer luft: etiketten är högre än bred
+                var sv = Math.abs(Math.sin(v));
+                var ut = smal ? (d === 1 ? 0.3 + 0.18 * sv : 0.4 + 0.36 * sv)
+                              : (d === 1 ? 0.26 + 0.08 * sv : 0.34 + 0.2 * sv);
+                var e2 = rot([1 + ut, k / 2 - (inne ? 0 : 0.3 * sida)], v);
                 s += svgTal(Math.abs(n), d, X(e2[0]), Y(e2[1]), col, 16);
             }
             return s;
         }
         // Rät vinkel-markering i P mellan riktningarna (1, k) och (−k, 1)
         function ratVinkel(k) {
-            var L = Math.hypot(1, k), ux = 1 / L, uy = k / L, vx = -k / L, vy = 1 / L, m = 0.3;
+            var L = Math.hypot(1, k), ux = 1 / L, uy = k / L, vx = -k / L, vy = 1 / L, m = smal ? 0.24 : 0.3;
             var p1 = [PX + ux * m, PY + uy * m], p2 = [p1[0] + vx * m, p1[1] + vy * m], p3 = [PX + vx * m, PY + vy * m];
             return '<polyline points="' + r1(X(p1[0])) + ',' + r1(Y(p1[1])) + ' ' + r1(X(p2[0])) + ',' + r1(Y(p2[1])) + ' ' +
                 r1(X(p3[0])) + ',' + r1(Y(p3[1])) + '" fill="none" stroke="' + INK + '" stroke-width="1.5"/>';
@@ -18453,12 +18467,12 @@
             sVal.innerHTML = '<em>k</em>₁ = ' + k1;
             var txt = '<span style="color:' + BLA + ';font-weight:600">Blå linje: <em>k</em>₁ = ' + k1 + '</span>';
             if (n === 0) {
-                txt += '&emsp;<span style="color:' + GRON + ';font-weight:600">Grön linje: lodrät, saknar <em>k</em>-värde</span>' +
+                txt += (smal ? '<br>' : '&emsp;') + '<span style="color:' + GRON + ';font-weight:600">Grön linje: lodrät, saknar <em>k</em>-värde</span>' +
                     '<br><span style="color:#4a5160">En vågrät och en lodrät linje är vinkelräta, men produktregeln går inte att använda här.</span>';
             } else {
                 // k₂ = −d/n
                 var k2 = htmlTal(d, Math.abs(n), n > 0);
-                txt += '&emsp;<span style="color:' + GRON + ';font-weight:600">Grön linje: <em>k</em>₂ = ' + k2 + '</span>' +
+                txt += (smal ? '<br>' : '&emsp;') + '<span style="color:' + GRON + ';font-weight:600">Grön linje: <em>k</em>₂ = ' + k2 + '</span>' +
                     '<br><em>k</em>₁ · <em>k</em>₂ = ' + (n < 0 ? '(' + k1 + ')' : k1) + ' · ' + (n > 0 ? '(' + k2 + ')' : k2) +
                     ' = <strong>−1</strong>';
             }

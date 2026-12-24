@@ -172,13 +172,19 @@ räntesatsen i decimalform *r*. Varje års ränta är *r* gånger skulden, så
 den totala räntan är
 
 $$
-r \cdot 240\,000 + r \cdot 210\,000 + \ldots + r \cdot 30\,000
+\begin{aligned}
+&r \cdot 240\,000 + r \cdot 210\,000 \\
+&\quad + \ldots + r \cdot 30\,000
+\end{aligned}
 $$
 
 *r* är en faktor i varje term. Vi bryter ut *r*.
 
 $$
-r \cdot (240\,000 + 210\,000 + \ldots + 30\,000)
+\begin{aligned}
+&r \cdot (240\,000 + 210\,000 \\
+&\quad + \ldots + 30\,000)
+\end{aligned}
 $$
 
 Summan i parentesen har åtta termer. Den första och den sista är

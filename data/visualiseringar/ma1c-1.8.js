@@ -62,6 +62,13 @@
         }
         return el;
     }
+    function formelHtml(tex) {
+        if (window.katex) {
+            try { return window.katex.renderToString(tex, { throwOnError: false }); }
+            catch (e) { /* fall igenom */ }
+        }
+        return tex.replace(/\\dfrac\{(.)\}\{(.)\}/, '$1/$2');
+    }
     function katexInto(div, tex) {
         if (window.katex) {
             try { window.katex.render(tex, div, { throwOnError: false, displayMode: false }); return; }
@@ -169,7 +176,7 @@
 
         // ── DOM-skelett ──────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -254,12 +261,12 @@
                '<em>y</em> = <em>x</em><sup><em>n</em></sup> övergår mjukt mellan kända former. ' +
                'Hyperbel, konstant funktion, rotkurva, rät linje, parabel och kubik är bara sex ' +
                'punkter på samma sammanhängande skala.',
-            2: 'Vid <em>n</em> = 1/2 blir kurvan kvadratroten, <em>y</em> = √<em>x</em>. Punkten ' +
+            2: 'Vid ' + formelHtml('n = \\dfrac{1}{2}') + ' blir kurvan kvadratroten, <em>y</em> = √<em>x</em>. Punkten ' +
                '(4, 2) ligger på kurvan eftersom 2<sup>2</sup> = 4. Gissa själv vad kurvan ger vid ' +
                '<em>x</em> = 9 innan du trycker på "Visa svaret". Dra sedan den röda punkten ' +
                'längs kurvan för att pröva andra tal.',
             3: 'Vid negativa exponenter, till exempel <em>n</em> = −1, blir <em>y</em> = ' +
-               '<em>x</em><sup><em>n</em></sup> en hyperbel: <em>y</em> = 1/<em>x</em>. Kurvan är ' +
+               '<em>x</em><sup><em>n</em></sup> en hyperbel: ' + formelHtml('y = \\dfrac{1}{x}') + '. Kurvan är ' +
                'inte definierad vid <em>x</em> = 0, för där skulle vi dela med noll. Dra ' +
                '<em>n</em>-glidaren mot −2 och se hur kurvans grenar byter kvadrant.'
         };
@@ -306,7 +313,7 @@
         var QUICK = [
             { value: -1, label: '−1', name: 'hyperbel' },
             { value: 0, label: '0', name: 'konstant' },
-            { value: 0.5, label: '1/2', name: 'rotkurva' },
+            { value: 0.5, label: '0,5', name: 'rotkurva' },
             { value: 1, label: '1', name: 'linje' },
             { value: 2, label: '2', name: 'parabel' },
             { value: 3, label: '3', name: 'kubik' }
@@ -485,20 +492,36 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'data-skala': 'x', 'data-forst': '', 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: axisX + (n < 0 ? -18 : 10), y: 18, 'data-skala': 'y', 'data-forst': '', 'font-size': 14.5, 'text-anchor': n < 0 ? 'end' : 'start', fill: COL.axis }, ['*y']));
 
-            // Tick-etiketter
+            // Tick-etiketter. Där kurvan går genom talets vanliga plats (en
+            // hyperbelgren intill axeln) står talet på axelns andra sida.
+            function kurvaNara(x) {
+                if (n >= 0) return false;
+                return [-0.3, 0, 0.3].some(function (q) {
+                    var d = Y(Math.pow(x + q * view.xTick, n)) - axisY;
+                    return isFinite(d) && d > 0 && d < 30;
+                });
+            }
+            function kurvaIntill(y) {
+                if (n >= 0) return false;
+                return [-0.3, 0, 0.3].some(function (q) {
+                    var yy = y + q * view.yTick, x = yy < 0 ? -Math.pow(-yy, 1 / n) : -Math.pow(yy, 1 / n);
+                    var v = Math.pow(x, n);
+                    return isFinite(v) && Math.abs(v - yy) < 0.01 && axisX - X(x) < 34;
+                });
+            }
             for (i = Math.ceil(view.XMIN / view.xTick) * view.xTick; i <= view.XMAX + 1e-9; i += view.xTick) {
                 if (Math.abs(i) < 1e-9) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + (kurvaNara(i) ? -8 : 16), 'data-skala': 'x', 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
                     [fmtDisp(i, 2)]));
             }
             for (i = Math.ceil(view.YMIN / view.yTick) * view.yTick; i <= view.YMAX + 1e-9; i += view.yTick) {
                 if (Math.abs(i) < 1e-9) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX + (kurvaIntill(i) ? 6 : -6), y: Y(i) + 3.5, 'data-skala': 'y', 'font-size': 11, 'text-anchor': kurvaIntill(i) ? 'start' : 'end', fill: COL.tick },
                     [fmtDisp(i, 2)]));
             }
 

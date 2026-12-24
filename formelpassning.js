@@ -3,7 +3,8 @@
  * KaTeX ritar en displayformel som en enda rad. Ryms den inte i spalten bryts
  * original-LaTeX:n (ur KaTeX:s <annotation>) på ställen som är naturliga att
  * läsa, och formeln renderas om med en rad per led:
- *   1. vid \qquad och pilar (⟺, ⟹) på toppnivå,
+ *   1. vid \qquad, pilar (⟺, ⟹) och orden eller/och mellan två ekvationer,
+ *      med ordet först på den nya raden,
  *   2. vid likhetstecknen (= och ≈), med tecknet först på varje ny rad,
  *   3. som 2, men med vänsterledet ensamt på första raden.
  * Räcker inget av dem skalas formeln ned, men aldrig under MINSTA_SKALA:
@@ -18,6 +19,8 @@
 (function () {
   var MINSTA_SKALA = 0.55;
   var PIL = /^\\(?:Longleftrightarrow|Leftrightarrow|Longrightarrow|Rightarrow|iff|implies)(?![a-zA-Z])/;
+  /* "x = 30° eller x = 150°": ordet med luften efter, så att det följer med raden */
+  var ORD = /^\\text\{\s*(?:eller|och|ger|betyder att)\s*\}(?:\s|\\q?quad(?![a-zA-Z])|\\ )*/;
 
   /* Brytpunkter på toppnivå: aldrig inuti {…}, \left…\right eller en miljö
    * (ett insprutat "&=" där slår sönder den). */
@@ -35,6 +38,11 @@
         else if (n === 'end') env = Math.max(0, env - 1);
         else if (topp && n === 'qquad') ut.push({ typ: 'lucka', fran: i, till: slut });
         else if (topp && PIL.test(latex.slice(i))) ut.push({ typ: 'pil', fran: i, till: i });
+        else if (topp && ORD.test(latex.slice(i))) {
+          ut.push({ typ: 'pil', fran: i, till: i });
+          i += ORD.exec(latex.slice(i))[0].length;
+          continue;
+        }
         else if (topp && n === 'approx') ut.push({ typ: 'lika', fran: i, till: slut, tecken: '\\approx' });
         i = slut;
         continue;
@@ -173,6 +181,182 @@
       if (p.target.isConnected) passa(p.target);
     });
   }) : null;
+
+  /* En formelrad med inline-matte (visualiseringarnas .lab-vis-formel):
+   * samma brytningar som ovan, sedan mindre text, aldrig under 80 %.
+   * Raden ska bestå av en enda formel; annat innehåll lämnas orört. */
+  window.passaFormelrad = function (div) {
+    if (!window.katex) return;
+    var k = div.children.length === 1 && div.firstElementChild;
+    if (!k || !k.classList.contains('katex') || !div.clientWidth) return;
+    var ann = k.querySelector('annotation[encoding="application/x-tex"]');
+    var latex = k.dataset.formelOrig || (ann ? ann.textContent : '');
+    if (!latex) return;
+    function ritaRad(l) {
+      window.katex.render(l, div, { throwOnError: false, displayMode: false });
+      if (l !== latex) div.firstElementChild.dataset.formelOrig = latex;
+    }
+    function forBred() { return div.scrollWidth > div.clientWidth + 1; }
+    if (k.dataset.formelOrig) ritaRad(latex);
+    if (div.dataset.visKrympt) { div.style.fontSize = ''; delete div.dataset.visKrympt; }
+    if (!forBred()) return;
+    /* Ryms ingen variant används den första av de smalaste: en brytning som
+     * inte gör raden smalare delar bara formeln i onödan. */
+    var basta = latex, bast = div.scrollWidth;
+    var ryms = varianter(latex).some(function (v) {
+      ritaRad(v);
+      if (div.scrollWidth < bast - 1) { basta = v; bast = div.scrollWidth; }
+      return !forBred();
+    });
+    if (!ryms) {
+      ritaRad(basta);
+      var px = parseFloat(getComputedStyle(div).fontSize);
+      div.style.fontSize = px * Math.max(0.8, div.clientWidth / div.scrollWidth * 0.98) + 'px';
+      div.dataset.visKrympt = '1';
+    }
+  };
+
+  /* Formler i löptext är nowrap (styles-laborans.css) och flyttas hela till
+   * nästa rad. Är formeln bredare än hela spalten sticker den ut och huggs av
+   * till höger, så att slutet av räkningen försvinner ("= f(x)" i ma3c-5.1,
+   * övning 9, rättat 2026-12-23). Bara sådana formler får klassen .bred-inline
+   * och bryts då efter likhetstecknen. Först om ett led ändå är för brett får
+   * det brytas vid + och −. Körs av sig självt för allt som ritas på sidan. */
+  var klara = new WeakSet();
+  function spalt(k) {
+    var e = k.parentElement;
+    while (e && /^(inline|contents)/.test(getComputedStyle(e).display)) e = e.parentElement;
+    if (!e) return 0;
+    var cs = getComputedStyle(e);
+    return e.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+  }
+  function delaLed(html) {
+    if (html.querySelector('.inline-led')) return;
+    var led = null;
+    Array.prototype.slice.call(html.querySelectorAll('.base')).forEach(function (b) {
+      if (b.parentElement !== html) return;
+      if (!led) {
+        led = document.createElement('span');
+        led.className = 'inline-led';
+        html.insertBefore(led, b);
+      }
+      led.appendChild(b);
+      if (Array.prototype.some.call(b.children, function (c) { return c.classList.contains('mrel'); })) led = null;
+    });
+  }
+  function passaInline() {
+    var breda = [];
+    document.querySelectorAll('.katex').forEach(function (k) {
+      if (klara.has(k) || !k.getClientRects().length) return;
+      klara.add(k);
+      if (k.closest('.katex-display, table, svg, .lab-vis-formel')) return;
+      var html = k.querySelector('.katex-html');
+      if (!html) return;
+      var max = spalt(k);
+      if (max > 0 && html.getBoundingClientRect().width > max + 1) breda.push([k, html, max]);
+    });
+    breda.forEach(function (x) {
+      delaLed(x[1]);
+      x[1].querySelectorAll('.inline-led').forEach(function (l) {
+        l.classList.toggle('far-brytas', l.getBoundingClientRect().width > x[2] + 1);
+      });
+      x[0].classList.add('bred-inline');
+    });
+  }
+  /* Tabeller som är bredare än spalten går att dra i sidled, men det syns
+   * knappt: i ma3b-2.2 stod "= 1" kvar av "= 10" på mobilen, så att eleven
+   * läste ett fel värde (rättat 2026-12-23). En sådan tabell görs smalare i
+   * tre steg: tätare celler, sedan bryts uträkningarna före likhetstecknet
+   * (bredaste kolumnen först), sedan mindre text, aldrig under 82 %. Ryms den
+   * ändå inte ser den ut som förut och går att dra i. Tabeller i ::: stegvis bryts inte,
+   * eftersom formlerna där tänds en i taget.
+   * Mäts av .claude/verify-tabeller-mobil.js. */
+  function passaTabell(ruta) {
+    var tab = ruta.querySelector('table');
+    if (!tab) return;
+    ruta.classList.remove('tabell-tat', 'tabell-tatast');
+    tab.style.fontSize = '';
+    tab.querySelectorAll('.katex[data-formel-orig]').forEach(function (k) {
+      ritaCell(k, k.dataset.formelOrig, null);
+    });
+    var cs = getComputedStyle(ruta);
+    var max = ruta.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    function forBred() { return max > 0 && tab.getBoundingClientRect().width > max + 0.5; }
+    if (!forBred()) return;
+    ruta.classList.add('tabell-tat');
+    if (!forBred()) return;
+    if (!ruta.closest('.lab-stegvis') && tab.rows.length) {
+      var kolumner = Array.prototype.map.call(tab.rows[0].cells, function (c, i) {
+        return { i: i, bredd: c.offsetWidth };
+      }).sort(function (a, b) { return b.bredd - a.bredd; });
+      kolumner.some(function (kol) {
+        Array.prototype.slice.call(tab.rows, 1).forEach(function (rad) {
+          var cell = rad.cells[kol.i];
+          if (!cell) return;
+          cell.querySelectorAll('.katex').forEach(function (k) {
+            var ann = k.querySelector('annotation[encoding="application/x-tex"]');
+            var latex = ann ? ann.textContent : '';
+            var ny = satt(likhetsrader(latex, true).map(function (r) { return r.replace('&\\quad ', '&'); }));
+            if (ny) ritaCell(k, ny, latex);
+          });
+        });
+        return !forBred();
+      });
+    }
+    if (!forBred()) return;
+    var px = parseFloat(getComputedStyle(tab).fontSize);
+    function krymp() {
+      tab.style.fontSize = '';
+      tab.style.fontSize = px * Math.max(0.82, max / tab.getBoundingClientRect().width * 0.98) + 'px';
+    }
+    krymp();
+    if (!forBred()) return;
+    ruta.classList.add('tabell-tatast');
+    krymp();
+    if (!forBred()) return;
+    ruta.classList.remove('tabell-tat', 'tabell-tatast');
+    tab.style.fontSize = '';
+  }
+  function ritaCell(k, latex, orig) {
+    var w = document.createElement('span');
+    window.katex.render(latex.replace(/\\\\\[7pt\]/g, '\\\\[2pt]'), w, { throwOnError: false });
+    var ny = w.firstElementChild;
+    if (!ny) return;
+    if (orig) ny.dataset.formelOrig = orig;
+    k.replaceWith(ny);
+  }
+  function passaTabeller() {
+    if (!window.katex) return;
+    document.querySelectorAll('.lab-tabell').forEach(function (r) {
+      if (klara.has(r) || !r.clientWidth) return;
+      klara.add(r);
+      passaTabell(r);
+    });
+  }
+  if (window.WeakSet && window.MutationObserver) {
+    var vantar = 0;
+    var snart = function () {
+      if (!vantar) vantar = setTimeout(function () { vantar = 0; passaInline(); passaTabeller(); }, 120);
+    };
+    var senast = window.innerWidth;
+    document.addEventListener('DOMContentLoaded', function () {
+      new MutationObserver(snart).observe(document.body, { childList: true, subtree: true });
+      /* En formel som visas först vid ett klick (flik, dropdown) ändrar bara
+       * klass eller open, inte innehåll. */
+      ['click', 'toggle', 'keyup', 'fullscreenchange'].forEach(function (h) {
+        document.addEventListener(h, snart, true);
+      });
+      window.addEventListener('resize', function () {
+        klara = new WeakSet();
+        if (window.innerWidth !== senast) {
+          senast = window.innerWidth;
+          document.querySelectorAll('.bred-inline').forEach(function (k) { k.classList.remove('bred-inline'); });
+        }
+        snart();
+      });
+      snart();
+    });
+  }
 
   window.fitMathDisplays = function (root) {
     if (!root || !window.katex) return;

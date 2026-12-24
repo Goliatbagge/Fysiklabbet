@@ -63,7 +63,7 @@ också gå åt **vänster**. Linjen skär därför *x*-axeln antingen i $(4, 0)$
 eller i $(-4, 0)$.
 
 ::: figur
-<svg viewBox="0 0 280 224" width="442" height="354" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620">
+<svg class="dia-bred" viewBox="0 0 280 224" width="442" height="354" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620" role="img" aria-label="Två linjer genom punkten (0, 6) på y-axeln. Den ena skär x-axeln i (−4, 0) och den andra i (4, 0). Trianglarna mellan linjerna och axlarna är lika stora och ligger på var sin sida om y-axeln.">
 <polygon points="140,184 236,184 140,40" fill="#1f5fa8" fill-opacity="0.12"/>
 <polygon points="140,184 44,184 140,40" fill="#1f5fa8" fill-opacity="0.12"/>
 <line x1="14" y1="184" x2="260" y2="184" stroke="#38bdf8" stroke-width="1.6"/>
@@ -80,7 +80,7 @@ eller i $(-4, 0)$.
 <text x="228" y="201" font-size="12" text-anchor="end">(4, 0)</text>
 <text x="266" y="174" font-size="12" font-style="italic" text-anchor="end">x</text>
 <text x="160" y="18" font-size="12" font-style="italic">y</text>
-</svg>
+</svg><svg class="dia-smal" viewBox="0 0 280 224" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620" role="img" aria-label="Två linjer genom punkten (0, 6) på y-axeln. Den ena skär x-axeln i (−4, 0) och den andra i (4, 0). Trianglarna mellan linjerna och axlarna är lika stora och ligger på var sin sida om y-axeln." style="max-width:400px;width:100%;height:auto;display:none"><polygon points="140,184 236,184 140,40" fill="#1f5fa8" fill-opacity="0.12"/><polygon points="140,184 44,184 140,40" fill="#1f5fa8" fill-opacity="0.12"/><line x1="14" y1="184" x2="260" y2="184" stroke="#38bdf8" stroke-width="1.6"/><polygon points="268,184 259,179.5 259,188.5" fill="#38bdf8"/><line x1="140" y1="212" x2="140" y2="18" stroke="#38bdf8" stroke-width="1.6"/><polygon points="140,10 135.5,19 144.5,19" fill="#38bdf8"/><line x1="28" y1="208" x2="152" y2="22" stroke="#1f5fa8" stroke-width="2.2"/><line x1="252" y1="208" x2="128" y2="22" stroke="#1f5fa8" stroke-width="2.2"/><circle cx="140" cy="40" r="3"/><circle cx="44" cy="184" r="3"/><circle cx="236" cy="184" r="3"/><text x="165" y="47.2" font-size="18.1">(0, 6)</text><text x="52" y="203.2" font-size="18.1">(−4, 0)</text><text x="228" y="203.2" font-size="18.1" text-anchor="end">(4, 0)</text><text x="266" y="176.2" font-size="18.1" font-style="italic" text-anchor="end">x</text><text x="160" y="20.2" font-size="18.1" font-style="italic">y</text></svg>
 :::
 
 Vi beräknar riktningskoefficienten för linjen genom $(0, 6)$ och $(4, 0)$.
@@ -133,12 +133,13 @@ $$
 f(x + 2) - f(x) = kx + 2k + m - (kx + m)
 $$
 
-Minustecknet framför parentesen byter tecken på båda termerna. Sedan tar
-$kx$ och $m$ ut varandra.
+Minustecknet framför parentesen byter tecken på båda termerna.
 
 $$
 f(x + 2) - f(x) = kx + 2k + m - kx - m
 $$
+
+Nu tar $kx$ och $-kx$ ut varandra, och $m$ och $-m$ tar också ut varandra.
 
 $$
 f(x + 2) - f(x) = 2k
@@ -351,7 +352,7 @@ $$
 1 - 0{,}870\ldots = 0{,}129\ldots \approx 13\ \%
 $$
 
-**Svar:** 13 %
+**Svar:** Cirka 13 %
 :::
 :::
 
@@ -420,7 +421,24 @@ Vi prövar heltal. $11^2 = 121 < 125$, men $12^2 = 144 > 125$.
 :::
 
 ::: tips "Följdfråga"
-Vilket är störst av $2^{300}$ och $3^{200}$?
+Vilket är störst av $2^{300}$ och $3^{200}$? Försök själv innan du öppnar
+lösningen.
+:::
+
+::: förklaring "Lösning till följdfrågan"
+Exponenterna 300 och 200 är båda delbara med 100.
+
+$$
+2^{300} = 2^{3 \cdot 100} = (2^3)^{100} = 8^{100}
+$$
+
+$$
+3^{200} = 3^{2 \cdot 100} = (3^2)^{100} = 9^{100}
+$$
+
+Med samma exponent är potensen störst där basen är störst, och $9 > 8$.
+
+**Svar:** $3^{200}$ är störst.
 :::
 
 ::: sammanfattning "Sammanfattning"

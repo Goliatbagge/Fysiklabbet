@@ -1,31 +1,21 @@
 /* ma2c-6.4.js — visualisering: "Standardavvikelsen i handen" (hör till
  * ma2c-6.4, Standardavvikelse).
  *
- * KÄRNINSIKT: standardavvikelsen är ett AVSTÅND — det typiska avståndet
- * från medelvärdet — byggt av kvadrerade avvikelser. Kvadraten straffar
- * långa avstånd hårt, så måttet är känsligt för extremvärden. Det är något
- * helt annat än variationsbredden, som bara ser på de två yttersta värdena.
+ * Standardavvikelsen bygger på värdenas avvikelser från medelvärdet, och
+ * alla värden räknas med. Variationsbredden ser bara på de två yttersta.
  *
- * ── FORMEL (måste stämma EXAKT med data/teori/ma2c-6.4.md) ────────────────
- * Genomgången definierar (kuriosa-rutan "Varför ser formeln ut som den
- * gör?"): standardavvikelse för TOTALUNDERSÖKNING betecknas σ och delas med
- * n:
- *     σ = sqrt( ((x_1-x̄)² + (x_2-x̄)² + … + (x_n-x̄)²) / n )
- * (Stickprov betecknas s och delas i stället med n−1 — nämns kort i en
- * notis men byggs inte som eget läge här, eftersom Exempel 1 i genomgången
- * uttryckligen förutsätter totalundersökning när inget annat anges.)
- * Medelvärdet skrivs x̄ (\bar{x}), precis som i genomgången.
+ * Formeln är den i data/teori/ma2c-6.4.md (totalundersökning, delar med n):
+ *     σ = sqrt( ((x_1-x̄)² + … + (x_n-x̄)²) / n )
+ * Stickprovets formel (n - 1) nämns i noten till steg 2.
  *
  * Fyra steg:
- *   1. Avstånden        — dot plot 0–20, medelvärdesmarkör (triangel),
- *      band x̄ ± σ, en kvadrat per punkt (sida = |avvikelse|). Värdetabell.
- *   2. Formeln byggs     — KaTeX-uppställning: avvikelser → kvadrerade →
- *      medelvärde av kvadraterna → roten ur, med aktuella tal.
- *   3. Extremvärdet       — dra en mellanpunkt till 20: σ sväller (Δ visas)
- *      medan variationsbredden (redan satt av kant-punkterna) inte rör sig.
- *   4. Samma bredd, olika spridning — två datamängder med samma medelvärde
- *      och variationsbredd men olika σ (A klumpad + två ytterpunkter,
- *      B jämnt utspridd).
+ *   1. Dra i punkterna: tallinje 0–20, medelvärde (triangel), band x̄ ± σ
+ *      och en kvadrat per punkt med sidan |avvikelse| (i mindre skala).
+ *   2. Formeln med de aktuella talen.
+ *   3. Flytta ett värde till 20: σ ändras, variationsbredden gör det inte.
+ *   4. Två datamängder med samma medelvärde och variationsbredd, olika σ.
+ *
+ * Kortet har klassen vis-stortext (se vis-smal.js).
  *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
  * ma2c-6.2.js / ma2c-6.6.js / ma3c-2.3.js).
@@ -85,7 +75,7 @@
 
     // ── Statistik ───────────────────────────────────────────────────────
     // σ = kvadratroten ur medelvärdet av de kvadrerade avvikelserna
-    // (totalundersökning: delar med n — se genomgångens kuriosa-ruta).
+    // (totalundersökning: delar med n).
     function computeStats(values) {
         var n = values.length, i, sum = 0;
         for (i = 0; i < n; i++) sum += values[i];
@@ -108,7 +98,7 @@
     // röra variationsbredden (den bestäms redan av 3 och 20).
     var BASE_MAIN = [3, 5, 8, 9, 10, 11, 14, 20];
     // Steg 4: samma medelvärde (10) och samma variationsbredd (0–20), men
-    // olika spridning. A är klumpad kring mitten med två ytterpunkter,
+    // olika spridning. A är samlad kring mitten med två ytterpunkter,
     // B är jämnt utspridd över hela intervallet (σ verifierat olika:
     // A ≈ 5,05, B ≈ 6,44).
     var DATA_A = [0, 9, 9, 10, 10, 11, 11, 20];
@@ -124,21 +114,25 @@
         var dragState = null;   // {key: 'main'|'A'|'B', idx}
 
         function valuesOf(points) { return points.map(function (p) { return p.value; }); }
+        function setBaseline() {
+            var st = computeStats(valuesOf(pointsMain));
+            baseline = { mean: st.mean, sigma: st.sigma, range: st.range };
+        }
 
         // ── Delad geometri (0–20 mappat likadant i alla scener) ───────────
         var mainCfg = {
-            W: 560, H: 300, L: 34, R: 34,
-            meanTip: 24, meanBase: 36, bandTop: 44,
-            dotBase: 96, dotStep: 10, dotR: 4.5, hitR: 15,
-            tickLabelY: 118, axisY: 130, fontTick: 11,
-            sqScale: 6, sqMax: 126
+            W: 560, H: 252, L: 34, R: 34,
+            meanTip: 22, meanBase: 10, bandTop: 28,
+            dotBase: 96, dotStep: 10, dotR: 5, hitR: 15,
+            axisY: 104, tickLabelY: 126, fontTick: 13,
+            sqTop: 140, sqScale: 6
         };
         mainCfg.PW = mainCfg.W - mainCfg.L - mainCfg.R;
         var miniCfg = {
-            W: 560, H: 112, L: 34, R: 34,
-            meanTip: 18, meanBase: 28, bandTop: 34,
-            dotBase: 64, dotStep: 9, dotR: 4, hitR: 13,
-            tickLabelY: 82, axisY: 94, fontTick: 10.5
+            W: 560, H: 126, L: 34, R: 34,
+            meanTip: 20, meanBase: 8, bandTop: 26,
+            dotBase: 90, dotStep: 10, dotR: 5, hitR: 15,
+            axisY: 98, tickLabelY: 120, fontTick: 13
         };
         miniCfg.PW = miniCfg.W - miniCfg.L - miniCfg.R;
 
@@ -162,7 +156,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -188,12 +182,12 @@
             role: 'img',
             'aria-label': 'Tallinje 0 till 20 med åtta dragbara datapunkter. En triangel ' +
                 'markerar medelvärdet, ett skuggat band visar medelvärdet plus/minus ' +
-                'standardavvikelsen, och en kvadrat under varje punkt har sida lika med ' +
-                'punktens avstånd till medelvärdet.'
+                'standardavvikelsen, och under varje punkt finns en kvadrat vars sida ' +
+                'visar punktens avstånd till medelvärdet.'
         });
         svgMain.classList.add('lab-graf-svg');
         svgMain.style.cursor = 'default';
-        svgMain.style.touchAction = 'none';
+        svgMain.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         scene.appendChild(svgMain);
 
         var legend = document.createElement('div');
@@ -209,6 +203,11 @@
         formelA.style.color = COL.axis;
         card.appendChild(formelA);
 
+        var formelSum = document.createElement('div');
+        formelSum.className = 'lab-vis-formel';
+        formelSum.style.color = COL.square;
+        card.appendChild(formelSum);
+
         var formelB = document.createElement('div');
         formelB.className = 'lab-vis-formel';
         formelB.style.color = COL.square;
@@ -216,14 +215,14 @@
 
         // Värdetabell: medelvärde, standardavvikelse, variationsbredd
         var statsGrid = document.createElement('div');
-        statsGrid.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);' +
-            'gap:10px 16px;margin:12px 2px 4px;';
+        statsGrid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(max(130px,30%),1fr));' +
+            'gap:10px 12px;margin:12px 2px 4px;';
         card.appendChild(statsGrid);
         function statCell(labelHtml) {
             var cell = document.createElement('div');
             cell.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
             var lbl = document.createElement('span');
-            lbl.style.cssText = 'font-size:11px;color:' + COL.tick + ';letter-spacing:.02em;';
+            lbl.style.cssText = 'font-size:13px;color:' + COL.tick + ';letter-spacing:.02em;';
             lbl.innerHTML = labelHtml;
             var val = document.createElement('span');
             val.style.cssText = 'font-size:19px;font-weight:600;color:' + COL.axis + ';';
@@ -231,8 +230,8 @@
             statsGrid.appendChild(cell);
             return val;
         }
-        var valMean = statCell('Medelvärdet (<em>x̄</em>)');
-        var valSigma = statCell('Standardavvikelsen (<em>σ</em>)');
+        var valMean = statCell('Medelvärde');
+        var valSigma = statCell('Standardavvikelse <em>σ</em>');
         var valRange = statCell('Variationsbredd');
 
         // Δ-panel, endast steg 3
@@ -245,7 +244,7 @@
             var cell = document.createElement('div');
             cell.style.cssText = 'display:flex;flex-direction:column;gap:2px;';
             var lbl = document.createElement('span');
-            lbl.style.cssText = 'font-size:11px;color:' + COL.tick + ';';
+            lbl.style.cssText = 'font-size:13px;color:' + COL.tick + ';';
             lbl.innerHTML = labelHtml;
             var val = document.createElement('span');
             val.style.cssText = 'font-size:20px;font-weight:700;color:' + color + ';';
@@ -253,9 +252,9 @@
             deltaPanel.appendChild(cell);
             return val;
         }
-        var deltaSigmaVal = deltaCell('Δ <em>σ</em> (jämfört med start)', COL.square);
-        var deltaRangeVal = deltaCell('Δ variationsbredd (jämfört med start)', COL.axis);
-        var deltaMeanVal = deltaCell('Δ medelvärde (jämfört med start)', COL.dot);
+        var deltaSigmaVal = deltaCell('<em>σ</em> har ändrats med', COL.square);
+        var deltaRangeVal = deltaCell('Variationsbredden har ändrats med', COL.axis);
+        var deltaMeanVal = deltaCell('Medelvärdet har ändrats med', COL.dot);
 
         var note = document.createElement('div');
         note.className = 'lab-vis-note';
@@ -263,7 +262,7 @@
 
         // Steg 4: två datamängder A och B
         var titleA = document.createElement('div');
-        titleA.textContent = 'Datamängd A — klumpad med två ytterpunkter';
+        titleA.textContent = 'Datamängd A';
         titleA.style.cssText = 'font-weight:600;font-size:13px;color:' + COL.axis + ';margin:14px 2px 2px;';
         card.appendChild(titleA);
 
@@ -280,15 +279,15 @@
         });
         svgA.classList.add('lab-graf-svg');
         svgA.style.cursor = 'default';
-        svgA.style.touchAction = 'none';
+        svgA.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         sceneA.appendChild(svgA);
 
         var summaryA = document.createElement('div');
-        summaryA.style.cssText = 'font-size:12.5px;color:' + COL.axis + ';margin:2px 2px 0;';
+        summaryA.style.cssText = 'font-size:13.5px;color:' + COL.axis + ';margin:2px 2px 0;';
         card.appendChild(summaryA);
 
         var titleB = document.createElement('div');
-        titleB.textContent = 'Datamängd B — jämnt utspridd';
+        titleB.textContent = 'Datamängd B';
         titleB.style.cssText = 'font-weight:600;font-size:13px;color:' + COL.axis + ';margin:14px 2px 2px;';
         card.appendChild(titleB);
 
@@ -305,11 +304,11 @@
         });
         svgB.classList.add('lab-graf-svg');
         svgB.style.cursor = 'default';
-        svgB.style.touchAction = 'none';
+        svgB.style.touchAction = 'pan-y';   // sidan ska gå att rulla
         sceneB.appendChild(svgB);
 
         var summaryB = document.createElement('div');
-        summaryB.style.cssText = 'font-size:12.5px;color:' + COL.axis + ';margin:2px 2px 0;';
+        summaryB.style.cssText = 'font-size:13.5px;color:' + COL.axis + ';margin:2px 2px 0;';
         card.appendChild(summaryB);
 
         var matchBox = document.createElement('div');
@@ -325,37 +324,32 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Avstånden' },
-            { n: 2, label: '2 · Formeln byggs' },
-            { n: 3, label: '3 · Extremvärdet' },
+            { n: 1, label: '1 · Dra i punkterna' },
+            { n: 2, label: '2 · Formeln' },
+            { n: 3, label: '3 · Flytta ett värde' },
             { n: 4, label: '4 · Samma bredd, olika spridning' }
         ];
         var INSTR = {
-            1: 'Dra punkterna på tallinjen. Medelvärdet (triangeln) och kvadraterna under ' +
-               'varje punkt uppdateras direkt — kvadratens sida är punktens avstånd till ' +
-               'medelvärdet. Gissa först: kan två datamängder ha exakt samma ' +
-               'variationsbredd men helt olika spridning? Testa i steg 4.',
-            2: 'Så byggs formeln: varje punkts avvikelse från medelvärdet kvadreras (så att ' +
-               'minus- och plustecken inte tar ut varandra), kvadraterna summeras och delas ' +
-               'med antalet värden — det ger medelvärdet av kvadraterna. Roten ur det talet ' +
-               'är standardavvikelsen <em>σ</em>.',
-            3: 'Dra en av de mellersta punkterna hela vägen till 20 (rör inte punkterna vid ' +
-               'kanterna, 3 och 20). Se hur <em>σ</em> sväller nedan — och jämför med ' +
-               'variationsbredden, som kanske inte ändras alls.',
-            4: 'Datamängderna A och B har samma medelvärde och samma variationsbredd — men ' +
-               'helt olika standardavvikelse. Dra gärna i punkterna och se hur <em>σ</em> ' +
-               'reagerar på var punkterna faktiskt ligger, inte bara var de yttersta ligger.'
+            1: 'Dra i punkterna på tallinjen. Triangeln visar medelvärdet. Kvadraten ' +
+               'under en punkt har en sida som motsvarar punktens avvikelse från ' +
+               'medelvärdet (ritad i mindre skala). Vad händer med <em>σ</em> när du ' +
+               'samlar punkterna, och när du sprider ut dem?',
+            2: 'Varje avvikelse från medelvärdet kvadreras och kvadraterna läggs ihop. ' +
+               'Summan delas med antalet värden, och till sist dras roten ur. Dra i ' +
+               'punkterna och se hur talen i formeln ändras.',
+            3: 'Dra en av punkterna i mitten till 20, men låt punkterna vid 3 och 20 ' +
+               'vara kvar. Jämför hur <em>σ</em> och variationsbredden ändras.',
+            4: 'Datamängderna A och B har samma medelvärde och samma variationsbredd. ' +
+               'Jämför standardavvikelserna. Dra sedan i punkterna och se vad som ändras.'
         };
         var NOTE = {
             1: '',
-            2: '(Här antar vi en totalundersökning och delar med <em>n</em>, precis som i ' +
-               'genomgångens exempel. Vid ett stickprov delar man i stället med <em>n</em> − 1 ' +
-               'och kallar resultatet <em>s</em>.)',
-            3: 'Kvadraten straffar långa avstånd hårt — ett enda extremvärde drar därför ' +
-               '<em>σ</em> med sig mycket mer än det påverkar variationsbredden.',
-            4: 'Variationsbredden ser bara på de två yttersta värdena. Standardavvikelsen ' +
-               'väger in ALLA punkter — det är därför den är ett bättre mått på den typiska ' +
-               'spridningen.'
+            2: 'Formeln gäller en totalundersökning. Vid ett stickprov delas summan med ' +
+               '<em>n</em> − 1 i stället för med <em>n</em>, och standardavvikelsen betecknas <em>s</em>.',
+            3: 'Variationsbredden bygger bara på det minsta och det största värdet. ' +
+               'Standardavvikelsen bygger på alla värden, så den ändras när ett enda värde flyttas.',
+            4: 'I A ligger de flesta värdena nära medelvärdet. I B är de utspridda. ' +
+               'Variationsbredden visar inte den skillnaden, men det gör standardavvikelsen.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -364,10 +358,7 @@
             b.className = 'lab-vis-step';
             b.textContent = s.label;
             b.addEventListener('click', function () {
-                if (s.n === 3 && state.step !== 3) {
-                    var st = computeStats(valuesOf(pointsMain));
-                    baseline = { mean: st.mean, sigma: st.sigma, range: st.range };
-                }
+                if (s.n === 3 && state.step !== 3) setBaseline();
                 state.step = s.n;
                 update();
             });
@@ -387,10 +378,10 @@
             span.appendChild(txt);
             return span;
         }
-        var legDot = legendItem(COL.dot, 'datapunkt');
-        var legMean = legendItem(COL.mean, 'medelvärde (<em>x̄</em>), triangel');
-        var legBand = legendItem('#2563c9', 'bandet <em>x̄</em> ± <em>σ</em>');
-        var legSquare = legendItem(COL.square, 'avvikelsens kvadrat');
+        var legDot = legendItem(COL.dot, 'mätvärde');
+        var legMean = legendItem(COL.mean, 'medelvärde');
+        var legBand = legendItem('rgba(37,99,201,0.3)', 'högst en standardavvikelse från medelvärdet');
+        var legSquare = legendItem(COL.square, 'avvikelse i kvadrat');
         legend.appendChild(legDot);
         legend.appendChild(legMean);
         legend.appendChild(legBand);
@@ -402,10 +393,11 @@
         reset.className = 'lab-graf-reset';
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
-            pointsMain = BASE_MAIN.map(function (v, i) { return { id: 'm' + i, value: v }; });
-            pointsA = DATA_A.map(function (v, i) { return { id: 'a' + i, value: v }; });
-            pointsB = DATA_B.map(function (v, i) { return { id: 'b' + i, value: v }; });
-            baseline = null;
+            // samma objekt som drag-hanterarna håller i, bara nya värden
+            pointsMain.forEach(function (p, i) { p.value = BASE_MAIN[i]; });
+            pointsA.forEach(function (p, i) { p.value = DATA_A[i]; });
+            pointsB.forEach(function (p, i) { p.value = DATA_B[i]; });
+            setBaseline();
             update();
         });
         foot.appendChild(reset);
@@ -452,10 +444,8 @@
                 svg.appendChild(svgEl('line', {
                     x1: tx, y1: axisY - 4, x2: tx, y2: axisY + 4, stroke: COL.tick, 'stroke-width': 1
                 }));
-                var anchor = tv === 0 ? 'start' : (tv === 20 ? 'end' : 'middle');
-                var lx = tv === 0 ? cfg.L : (tv === 20 ? cfg.L + cfg.PW : tx);
                 svg.appendChild(svgText(
-                    { x: lx, y: cfg.tickLabelY, 'font-size': cfg.fontTick, 'text-anchor': anchor, fill: COL.tick },
+                    { x: tx, y: cfg.tickLabelY, 'font-size': cfg.fontTick, 'text-anchor': 'middle', fill: COL.tick },
                     String(tv)));
             });
 
@@ -478,34 +468,30 @@
                 fill: COL.mean
             }));
 
-            // Kvadraterna: sida = |avvikelse| · skala, hängande från axeln.
+            // Kvadraterna: sida = |avvikelse| · skala, under tallinjens tal.
             // Klampas horisontellt inom [L, L+PW] så en stor kvadrat vid en
             // kantpunkt inte spiller ut ur scenen (asymmetrisk växt inåt).
             if (showSquares) {
                 points.forEach(function (p) {
                     var dev = p.value - st.mean;
                     if (Math.abs(dev) < 0.2) return;
-                    var side = clampNum(Math.abs(dev) * cfg.sqScale, 0, cfg.sqMax);
+                    var side = Math.abs(dev) * cfg.sqScale;
                     var cx = X(cfg, p.value);
                     var x0 = cx - side / 2, x1 = cx + side / 2;
                     if (x0 < cfg.L) { x0 = cfg.L; x1 = cfg.L + side; }
                     if (x1 > cfg.L + cfg.PW) { x1 = cfg.L + cfg.PW; x0 = x1 - side; }
                     svg.appendChild(svgEl('rect', {
-                        x: x0, y: axisY, width: side, height: side,
+                        x: x0, y: cfg.sqTop, width: side, height: side,
                         fill: COL.squareFill, stroke: COL.square, 'stroke-width': 1.1, 'stroke-opacity': 0.6
                     }));
                 });
             }
 
-            // Punkter (dragbara) + droppline ner till axeln
+            // Punkter (dragbara)
             points.forEach(function (p) {
                 var lvl = levels[p.id];
                 var cx = X(cfg, p.value);
                 var cy = cfg.dotBase - lvl * cfg.dotStep;
-                svg.appendChild(svgEl('line', {
-                    x1: cx, y1: cy, x2: cx, y2: axisY,
-                    stroke: COL.dash, 'stroke-width': 1, 'stroke-dasharray': '3 3'
-                }));
                 svg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: cfg.dotR, fill: COL.dot }));
                 var hit = svgEl('circle', { cx: cx, cy: cy, r: cfg.hitR, fill: 'rgba(0,0,0,0)', 'data-pt': p.id });
                 hit.style.cursor = 'grab';
@@ -521,17 +507,18 @@
         }
 
         // ── Formler: allmän form + med aktuella tal (steg 2) ───────────────
-        function termTex(v, meanV) { return '(' + fmtTex(v, 1) + '-' + fmtTex(meanV, 1) + ')^2'; }
+        function lika(v, d) { return Math.abs(v - parseFloat(v.toFixed(d))) < 1e-9 ? ' = ' : ' \\approx '; }
+        function termTex(v, meanV) { return '(' + fmtTex(v, 1) + '-' + fmtTex(meanV, 2) + ')^2'; }
         function updateFormulas(st) {
+            var n = st.n;
             katexInto(formelA,
-                '\\sigma = \\sqrt{\\dfrac{(x_1-\\bar{x})^2+(x_2-\\bar{x})^2+\\ldots+(x_n-\\bar{x})^2}{n}}');
-            var sorted = st.sorted, n = st.n;
-            var t1 = termTex(sorted[0], st.mean), t2 = termTex(sorted[1], st.mean), tn = termTex(sorted[n - 1], st.mean);
+                '\\sigma = \\sqrt{\\dfrac{(x_1-\\bar{x})^2+\\ldots+(x_n-\\bar{x})^2}{n}}');
+            katexInto(formelSum, termTex(st.sorted[0], st.mean) + '+\\ldots+' +
+                termTex(st.sorted[n - 1], st.mean) +
+                (lika(st.mean, 2) === ' = ' ? lika(st.ss, 2) : ' \\approx ') + fmtTex(st.ss, 2));
             katexInto(formelB,
-                '\\sigma = \\sqrt{\\dfrac{' + t1 + '+' + t2 + '+\\ldots+' + tn + '}{' + n + '}}' +
-                ' = \\sqrt{\\dfrac{' + fmtTex(st.ss, 2) + '}{' + n + '}}' +
-                ' = \\sqrt{' + fmtTex(st.variance, 2) + '}' +
-                ' = ' + fmtTex(st.sigma, 2));
+                '\\sigma' + lika(st.ss, 2) + '\\sqrt{\\dfrac{' + fmtTex(st.ss, 2) + '}{' + n + '}}' +
+                lika(st.sigma, 2) + fmtTex(st.sigma, 2));
         }
 
         // ── Visa/dölj per steg + omritning ────────────────────────────────
@@ -544,10 +531,10 @@
             var onMain = state.step <= 3;
             scene.style.display = onMain ? '' : 'none';
             legend.style.display = onMain ? '' : 'none';
-            sumText.style.display = onMain ? '' : 'none';
+            sumText.style.display = state.step === 1 || state.step === 3 ? '' : 'none';
             statsGrid.style.display = onMain ? 'grid' : 'none';
             formelA.style.display = state.step === 2 ? '' : 'none';
-            formelB.style.display = state.step === 2 ? '' : 'none';
+            formelSum.style.display = formelB.style.display = state.step === 2 ? '' : 'none';
             deltaPanel.style.display = state.step === 3 ? 'flex' : 'none';
 
             titleA.style.display = titleB.style.display = sceneA.style.display =
@@ -559,7 +546,7 @@
                 valMean.textContent = fmt(st.mean, 2);
                 valSigma.textContent = fmt(st.sigma, 2);
                 valRange.textContent = fmt(st.range, 1);
-                sumText.innerHTML = 'Summan av alla kvadraters area: <strong>' + fmt(st.ss, 2) + '</strong>';
+                sumText.innerHTML = 'Summan av kvadraterna: <strong>' + fmt(st.ss, 2) + '</strong>';
                 if (state.step === 2) updateFormulas(st);
                 if (state.step === 3 && baseline) {
                     deltaSigmaVal.textContent = fmtDelta(st.sigma - baseline.sigma, 2);
@@ -569,17 +556,17 @@
             } else {
                 var stA = renderScene(svgA, pointsA, miniCfg, 'A', false);
                 var stB = renderScene(svgB, pointsB, miniCfg, 'B', false);
-                summaryA.innerHTML = 'medelvärde ' + fmt(stA.mean, 1) + ' &middot; variationsbredd ' +
+                summaryA.innerHTML = 'medelvärde ' + fmt(stA.mean, 2) + ' &middot; variationsbredd ' +
                     fmt(stA.range, 1) + ' &middot; <em>σ</em> ≈ ' + fmt(stA.sigma, 2);
-                summaryB.innerHTML = 'medelvärde ' + fmt(stB.mean, 1) + ' &middot; variationsbredd ' +
+                summaryB.innerHTML = 'medelvärde ' + fmt(stB.mean, 2) + ' &middot; variationsbredd ' +
                     fmt(stB.range, 1) + ' &middot; <em>σ</em> ≈ ' + fmt(stB.sigma, 2);
                 var sameRange = Math.abs(stA.range - stB.range) < 0.05;
-                var sameMean = Math.abs(stA.mean - stB.mean) < 0.05;
+                var sameMean = Math.abs(stA.mean - stB.mean) < 0.005;
                 var sigmaDiff = Math.abs(stA.sigma - stB.sigma) > 0.1;
-                matchBox.textContent = (sameRange && sameMean && sigmaDiff)
-                    ? 'Samma medelvärde och variationsbredd — men σ skiljer tydligt: ' +
-                      fmt(stA.sigma, 2) + ' mot ' + fmt(stB.sigma, 2) + '.'
-                    : 'Jämför talen ovan: medelvärde, variationsbredd och σ för A och B.';
+                matchBox.innerHTML = (sameRange && sameMean && sigmaDiff)
+                    ? 'Samma medelvärde och samma variationsbredd, men olika <em>σ</em>: ' +
+                      fmt(stA.sigma, 2) + ' och ' + fmt(stB.sigma, 2)
+                    : 'Jämför medelvärdet, variationsbredden och <em>σ</em> för A och B.';
             }
         }
 

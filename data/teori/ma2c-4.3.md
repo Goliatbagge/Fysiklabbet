@@ -9,162 +9,221 @@ section: '4.3'
 
 # Implikation och ekvivalens
 
-Ett logiskt förhållande där ett visst påstående 1 är sant medför att
-ett annat påstående 2 också **måste** vara sant kallas **implikation**.
-Något förenklat kan man säga att en implikation är när något medför
-något annat. Implikation skrivs med symbolen ⟹ och utläses "implicerar"
-eller "medför att".
+Ett **påstående** är något som är antingen sant eller falskt. I matematiken
+behöver vi ofta veta om ett påstående leder till ett annat.
 
-Ett logiskt förhållande där implikationen även gäller åt andra hållet,
-det vill säga om påstående 2 är sant och det medför att påstående 1 också
-**måste** vara sant, kallas **ekvivalens**. Ekvivalens skrivs med
-symbolen ⟺ och utläses "är ekvivalent med".
+## Implikation
 
-Om en implikation är falsk bevisar man det genom att ge ett
-**motexempel** (ett enda motexempel räcker).
+Den som bor i Göteborg bor också i Sverige. Är det första påståendet sant,
+så **måste** det andra också vara sant. Det kallas en **implikation** och
+skrivs
 
-::: formel "Implikation och ekvivalens"
-**Implikation:** $A \implies B$. A leder till B, men B behöver inte
-leda till A.
+$$
+\text{bor i Göteborg} \implies \text{bor i Sverige}
+$$
 
-**Ekvivalens:** $A \iff B$. A leder till B och B leder till A.
+Tecknet ⟹ utläses "medför att" eller "implicerar".
+
+## Motexempel
+
+Vi byter plats på påståendena:
+
+$$
+\text{bor i Sverige} \implies \text{bor i Göteborg}
+$$
+
+Den implikationen är falsk. Moa i figuren bor i Sverige men inte i Göteborg.
+
+::: figur
+<svg viewBox="-141 -85 282 170" width="344" height="207" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En stor oval med texten bor i Sverige. Inuti den ligger en mindre oval med texten bor i Göteborg. En punkt med namnet Moa ligger i den stora ovalen men utanför den lilla."><ellipse cx="0" cy="0" rx="136" ry="80" fill="none" stroke="#1f2530" stroke-width="1.7"/><ellipse cx="-52" cy="10" rx="68" ry="40" fill="rgba(37,99,201,0.08)" stroke="#2563c9" stroke-width="1.7"/><text x="0" y="-52" font-size="16" text-anchor="middle" fill="#1f2530">bor i Sverige</text><text x="-52" y="6" font-size="16" text-anchor="middle" fill="#2563c9">bor i</text><text x="-52" y="25" font-size="16" text-anchor="middle" fill="#2563c9">Göteborg</text><circle cx="58" cy="22" r="2.6" fill="#1f2530"/><text x="66" y="27" font-size="16" text-anchor="start" fill="#1f2530">Moa</text></svg>
 :::
 
-::: exempel "Exempel 1 — Taxen och hunden (Grund)"
+Moa är ett **motexempel**: för Moa är det första påståendet sant, men det
+andra är falskt. Det räcker med **ett enda** motexempel för att visa att en
+implikation är falsk.
+
+När påståendena byter plats får vi implikationens **omvändning**. Exemplet
+visar att en implikation kan vara sann fast omvändningen är falsk. Därför
+måste vi undersöka de två hållen var för sig.
+
+## Ekvivalens
+
+Ibland är implikationen sann åt båda hållen. Då kallas det en
+**ekvivalens** och skrivs med tecknet ⟺, som utläses "är ekvivalent med".
+Ett exempel är
+
+$$
+x + 2 = 5 \iff x = 3
+$$
+
+Är $x + 2 = 5$, så måste $x$ vara 3. Och är $x = 3$, så är $x + 2 = 5$.
+
+::: formel "Implikation och ekvivalens"
+**Implikation**, $A \implies B$: Om $A$ är sant, så är $B$ också sant.
+
+Implikationen kan också skrivas åt andra hållet: $A \impliedby B$ betyder
+att $B$ medför $A$.
+
+**Ekvivalens**, $A \iff B$: Både $A \implies B$ och $B \implies A$ är sanna.
+:::
+
+::: exempel "Exempel 1: Taxen och hunden (Grund)"
 hjälpmedel: utan
-**Betrakta meningen "Om det är en tax, så är det en hund".<br>a) Skriv meningen med logiska symboler.<br>b) Är meningen en implikation eller en ekvivalens?**
+**"Om det är en tax, så är det en hund."<br>a) Skriv meningen med tecknet ⟹.<br>b) Är det en ekvivalens?**
 
 ::: handskrift
 typ: taxenhunden
 :::
 
 ::: textlosning
-**a)** Påståendena som kopplas ihop är "det är en tax" och "det är en
-hund".
+**a)** De två påståendena är "det är en tax" och "det är en hund". Det
+första medför det andra.
 
-**Svar:** Det är en tax ⟹ Det är en hund
+**Svar:** Det är en tax ⟹ det är en hund
 
-**b)** Implikationen *Det är en tax ⟹ Det är en hund* är sann.
+**b)** I en ekvivalens måste också omvändningen vara sann. Vi undersöker
+den:
 
-Vi undersöker omvändningen:
+*Det är en hund ⟹ det är en tax*
 
-*Det är en hund ⟹ Det är en tax*
+Den är falsk. Motexempel: En pudel är en hund men ingen tax.
 
-Detta är falskt. Motexempel: Det kan vara en pudel.
-
-Eftersom implikationen endast gäller åt ett håll är det ingen
-ekvivalens.
-
-**Svar:** Det är en implikation.
+**Svar:** Nej
 :::
 :::
 
-::: exempel "Exempel 2 — Vilket logiskt tecken? (Mellan)"
+::: exempel "Exempel 2: Vilket tecken? (Mellan)"
 hjälpmedel: utan
-**Avgör vilket logiskt tecken som ska vara mellan påståendena:**
+**Vilket av tecknen ⟹, ⟸ och ⟺ ska stå mellan påståendena?<br>a) Alla vinklar i triangeln är 60° ____ Triangeln är liksidig<br>b) Talet är delbart med 3 ____ Talet är delbart med 6**
 
 ::: handskrift
 typ: logisktecken
 :::
 
 ::: textlosning
-*Alla vinklar i triangeln är 60°* ____ *Triangeln är liksidig*
+**a)** Vi undersöker ett håll i taget.
 
-Vi undersöker om implikationerna är sanna åt varje håll.
+*Alla vinklar i triangeln är 60° ⟹ triangeln är liksidig*
 
-*Alla vinklar i triangeln är 60° ⟹ Triangeln är liksidig*
+Sant. När vinklarna är lika stora är sidorna lika långa.
 
-Detta påstående är sant, eftersom det inte finns några trianglar som
-detta gäller för förutom liksidiga trianglar.
+*Triangeln är liksidig ⟹ alla vinklar i triangeln är 60°*
 
-Vi undersöker omvändningen.
+Sant. I en liksidig triangel är alla vinklar 60°.
 
-*Triangeln är liksidig ⟹ Alla vinklar i triangeln är 60°*
-
-Detta påstående är också sant. I alla liksidiga trianglar är alla
-vinklarna 60°.
-
-Implikationen gäller alltså åt båda håll och vi har då en ekvivalens.
+Implikationen är sann åt båda hållen, så det är en ekvivalens.
 
 **Svar:** ⟺
+
+**b)** Vi undersöker ett håll i taget.
+
+*Talet är delbart med 3 ⟹ talet är delbart med 6*
+
+Falskt. Motexempel: 9 är delbart med 3 men inte med 6.
+
+*Talet är delbart med 6 ⟹ talet är delbart med 3*
+
+Sant. Eftersom $6 = 2 \cdot 3$ är varje tal som är delbart med 6 också
+delbart med 3.
+
+Implikationen är bara sann från höger till vänster.
+
+**Svar:** ⟸
 :::
 :::
 
-::: exempel "Exempel 3 — Stämmer implikationerna? (Mellan)"
+::: exempel "Exempel 3: Ekvationer (Mellan)"
 hjälpmedel: utan
-**Avgör om följande implikationer stämmer.<br>a) $2x + 5 = 11 \implies x = 3$<br>b) man äter godis ⟹ man får hål i tänderna<br>c) $x^2 = 25 \implies x = 5$<br>d) $x^3 = 27 \implies x = 3$**
+**Är implikationen sann eller falsk?<br>a)&nbsp;$2x + 5 = 11 \implies x = 3$&emsp;&emsp;b)&nbsp;$x^2 = 25 \implies x = 5$&emsp;&emsp;c)&nbsp;$x^3 = 27 \implies x = 3$**
 
 ::: handskrift
 typ: stammerimplikation
 :::
 
 ::: textlosning
-**a)** Vi löser ekvationen för att undersöka om lösningen entydigt är
-$x = 3$:
+Implikationen är sann om ekvationen inte har någon annan lösning än den som
+står till höger. Vi löser därför ekvationerna.
+
+**a)** Vi subtraherar 5 från båda led:
 
 $$
-2x + 5 = 11 \iff 2x = 6 \iff x = 3
+2x + 5 - 5 = 11 - 5
 $$
 
-och inga andra lösningar finns.
-
-**Svar:** Implikationen gäller.
-
-**b)** man äter godis ⟹ man får hål i tänderna
-
-**Svar:** Implikationen gäller inte. Motexempel: Det finns de som äter
-godis som inte får hål i tänderna.
-
-**c)** Vi löser ekvationen för att undersöka om lösningen entydigt är
-$x = 5$:
-
 $$
-x^2 = 25 \iff x = \pm\sqrt{25} = \pm 5
+2x = 6
 $$
 
-**Svar:** Implikationen gäller inte. Motexempel: $x = -5$.
-
-**d)** Vi löser ekvationen för att undersöka om lösningen entydigt är
-$x = 3$:
+Vi dividerar båda led med 2:
 
 $$
-x^3 = 27 \iff x = \sqrt[3]{27} = 3
+\frac{2x}{2} = \frac{6}{2}
 $$
 
-(inga andra lösningar finns).
+$$
+x = 3
+$$
 
-**Svar:** Implikationen gäller.
+Ekvationen har bara lösningen $x = 3$.
+
+**Svar:** Sann
+
+**b)** Vi drar roten ur båda led:
+
+$$
+x = \pm\sqrt{25}
+$$
+
+$$
+x = \pm 5
+$$
+
+Ekvationen har också lösningen $x = -5$. Då är $x^2 = 25$ sant, men $x = 5$
+är falskt.
+
+**Svar:** Falsk. Motexempel: $x = -5$
+
+**c)** Vi drar tredjeroten ur båda led:
+
+$$
+x = \sqrt[3]{27}
+$$
+
+$$
+x = 3
+$$
+
+Exponenten 3 är udda, så ekvationen har bara den lösningen. Talet $-3$ är
+ingen lösning, eftersom $(-3)^3 = -27$.
+
+**Svar:** Sann
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Implikation"
-- Att ett påstående **medför** ett annat.
-- Skrivs $A \implies B$ och utläses "medför att".
-- Gäller bara **åt ett håll**.
+- $A \implies B$ utläses "$A$ medför att $B$".
+- Om $A$ är sant, så **måste** $B$ vara sant.
+- $A \impliedby B$ betyder att $B$ medför $A$.
 :::
 
 ::: sampunkt "Ekvivalens"
-- Implikationen gäller **åt båda hållen**.
-- Skrivs $A \iff B$ och utläses "är ekvivalent med".
-:::
-
-::: sampunkt "Så avgör du vilket"
-1. Undersök om $A \implies B$ är sant.
-2. Undersök **omvändningen**, alltså $B \implies A$.
-3. Sant åt båda hållen ger ekvivalens, annars bara implikation.
+- $A \iff B$ utläses "$A$ är ekvivalent med $B$".
+- Implikationen är sann **åt båda hållen**.
+- Exempel: $x + 2 = 5 \iff x = 3$
 :::
 
 ::: sampunkt "Motexempel"
-- Är en implikation **falsk** bevisas det med ett **motexempel**.
-- **Ett enda räcker.**
-- "Det är en hund $\implies$ det är en tax" motbevisas av en pudel.
+- Ett fall där $A$ är sant men $B$ är falskt.
+- **Ett enda** räcker för att visa att $A \implies B$ är falsk.
+- $x^2 = 25 \implies x = 5$ är falsk. Motexempel: $x = -5$
 :::
 
-::: sampunkt "Typexempel"
-- "Det är en tax $\implies$ det är en hund": bara implikation.
-- "Alla vinklar är $60^\circ$ $\iff$ triangeln är liksidig": ekvivalens,
-  eftersom båda hållen stämmer.
+::: sampunkt "Avgör vilket tecken"
+- Undersök $A \implies B$.
+- Undersök **omvändningen**, $B \implies A$.
+- Är båda sanna? Skriv ⟺.
+- Är bara en sann? Skriv ⟹ eller ⟸.
 :::
 :::

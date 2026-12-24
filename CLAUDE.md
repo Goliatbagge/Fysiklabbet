@@ -213,6 +213,13 @@ node .claude/verify-matte-radbrytning.js
 # dev-servern på port 8000 + playwright-core i %TEMP%\pptr-test.
 node .claude/verify-formelklipp.js [avsnitts-id …]
 
+# Verifiera att inga formler HUGGS AV TILL HÖGER på mobilen (KÖR FÖRE COMMIT
+# vid ändringar i teori, övningar eller formelpassning.js!) — 390 px, i
+# genomgången och övningarnas lösningar, fristående formler och formler i
+# löptext. formelpassning.js bryter en för bred formel vid likhetstecknen.
+# Kräver dev-servern på port 8000 + playwright-core i %TEMP%\pptr-test.
+node .claude/verify-formler-mobil.js <avsnitts-id …>
+
 # Verifiera att varje INBÄDDNING (::: minisim, ::: graf, ::: video) syns i
 # presentationsläget (KÖR FÖRE COMMIT när du lagt in en ny inbäddning!) —
 # stegar igenom avsnittet på 1290×730 och kräver att varje inbäddning i
@@ -298,6 +305,12 @@ node .claude/verify-ovningar-flerval.js
 # 5 %: tol är RELATIV (0.02 = 2 %), aldrig ett antal enheter. Felet har
 # hänt: drygt 200 svar godkände helt fel värden (upptäckt 2026-12-22).
 node .claude/verify-svarsfalt.js
+
+# Verifiera RÄTTNINGEN av matematikens sifferfält (KÖR FÖRE COMMIT vid nya
+# eller ändrade matteövningar och vid ändringar i exakta-svar.js eller i
+# sidornas checkAnswer!) — exakta svar rättas utan marginal, avrundade med.
+# Se OVNINGAR.md, "Svarsfälten ska passa frågan".
+node .claude/verify-tolerans.js
 
 # Verifiera att FRÅGAN BER OM DET SOM FACIT ANGER (KÖR FÖRE COMMIT vid nya
 # eller ändrade övningar!) — "hur stor del/andel" kräver facit i % eller
@@ -2705,28 +2718,30 @@ Tre fall där radbrytning måste förhindras:
    grupper i samma tal (`10 130 000`) — *alla* mellanslag är NBSP.
 2. **Värde + enhet**: `5,0 m/s` (NBSP mellan 5,0 och m/s). Gäller också
    `100 °C`, `180°`, `5 %`, `3 st`.
-   **Procent och promille sköts automatiskt** (infört 2026-11-09, sedan
-   "100" och "%" hamnat på var sin rad i `ma1c-3.2`): `data/teori/build.js`
-   gör om `5 %` till `5 %` i teorin, och `restoreMath()` i
-   `katalog.html`, `avsnitt.html` och `np.html` gör detsamma i övningar,
-   exit tickets och prov. En inline-formel före tecknet (`$p$ %`) limmas
-   ihop med tecknet i en nowrap-span. **Rör inte de reglerna**, och kopiera
-   dem till varje ny sida som renderar markdown. I HTML-strängar som inte
-   går genom renderarna (`data/nyheter.js`, `data/begrepp.js`) skrivs det
-   hårda mellanslaget direkt i källan.
+   **All markdown sköts automatiskt** av `radbrytning.js` (2026-12-23), som
+   `restoreMath()` i `katalog.html`, `avsnitt.html`, `np.html`,
+   `sammanfattningar.html` och `slumpa-uppgifter.js` anropar: tal + enhet,
+   också procent, promille och tusentalsgrupperna framför, får hårt
+   mellanslag. En inline-formel före enheten (`$p$ %`, `$x$ km`) limmas
+   ihop med den i en nowrap-span. Text i svg och kod rörs inte. Ladda
+   filen på varje ny sida som renderar markdown, och skriv aldrig en egen
+   kopia av regeln. I HTML-strängar som inte går genom renderarna
+   (`data/nyheter.js`, `data/begrepp.js`) skrivs det hårda mellanslaget
+   direkt i källan.
    **⛔ Alla enheter, på hela sajten** (användarkrav 2026-11-12: "10" och
    "meter" bröts på var sin rad i Exempel 1 i `fy2-2.13`). Det gäller både
    enhetssymboler (`10 m`, `3 kWh`, `20 °C`) och utskrivna enheter
    (`10 meter`, `5 minuter`, `200 kr`, `3 ljusår`), och tusentalsgrupperna
-   framför dem (`2 500 meter`). Regeln och enhetslistan bor i
-   `.claude/nbsp-enhet.js`. **Teorin sköts automatiskt** av
-   `data/teori/build.js` (skriv vanligt mellanslag i md-filen). **Allt
-   annat** (övningar, exit tickets, prov, nyheter, ordlistan, katalogen,
-   simuleringarna, sidorna i roten) ska ha U+00A0 i källan:
-   `node .claude/verify-nbsp-enhet.js` ger fel på varje vanligt mellanslag
-   mellan tal och enhet, och `--laga` byter dem. Saknas en enhet i listan,
-   lägg till den i `ENHETER`. Pennlösningarna undantas (de ritas glyf för
-   glyf och bryter aldrig rad).
+   framför dem (`2 500 meter`). Enhetslistan bor i `radbrytning.js`
+   (`ENHETER`) och används också av `.claude/nbsp-enhet.js`. **Teorin**
+   (`data/teori/build.js`), **övningarna och exit tickets** sköts
+   automatiskt: skriv vanligt mellanslag, och kör aldrig `--laga` på
+   `data/ovningar.js` (figurkodens koordinater skadas). **Allt annat**
+   (prov, nyheter, ordlistan, katalogen, simuleringarna, sidorna i roten)
+   ska ha U+00A0 i källan: `node .claude/verify-nbsp-enhet.js` ger fel på
+   varje vanligt mellanslag mellan tal och enhet, och `--laga` byter dem.
+   Saknas en enhet i listan, lägg till den i `ENHETER`. Pennlösningarna
+   undantas (de ritas glyf för glyf och bryter aldrig rad).
 3. **Variabel + värde + enhet**: ALLTID math-block — `$g = 9{,}82\ \mathrm{N/kg}$`.
    Gäller alla operatorer: `=`, `≈` (`\approx`), `<`, `>`, `≤` (`\leq`),
    `≥`, `∝` (`\propto`), `≠`.
@@ -4308,6 +4323,13 @@ mäter mellanrummen i teorifigurerna och i schemana som
    *x* nära men inom högerkant (`x = W - 6`), och placera y-label
    **tillräckligt nedanför** topp-kanten (`y = padT - 8`, inte
    `padT - 18`) så att stora glyfer ryms.
+5. **Text i diagram ska vara minst cirka 11–12 px renderad på en 390 px
+   bred skärm.** En 500 px bred svg krymps till ungefär halva storleken i
+   mobilens spalt. `makeDiagram`/`makeOscillation` ger därför både en
+   bred och en smal svg (CSS-växling vid 600 px, utskrift visar den
+   breda), och `graf.js` ritar `::: graf` i ytans egna mått när den är
+   smalare än 420 px (`grafGeo()`), med glesare axeltal. En ny
+   diagramritare ska göra något av detta, inte bara skala ned.
 
 ```javascript
 const xAxisLabelY = (minY < 0 && maxY > 0)

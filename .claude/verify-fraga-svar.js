@@ -24,7 +24,10 @@ const D = Object.values(window).find(v => v && typeof v === 'object' && v['fy1-4
 if (!D) { console.error('Hittar inte övningsdatat.'); process.exit(2); }
 
 const ANDEL = /\b(hur stor (?:\*\*)?(?:del|andel)|vilken (?:\*\*)?andel)\b/i;
-const PROCENT = /\b(hur många procent|i procent)\b/i;
+// "i procent" räknas bara i själva frågan eller instruktionen ("Ange svaret
+// i procent"), inte när uppgiften beskriver något: "räknas allt i procent av
+// mjölets vikt", "dela 72 med räntan i procent".
+const PROCENT = /\bhur många procent\b|\b(?:svara|ange|skriv|uttryck|bestäm|beräkna)[^.?!]*\bi procent\b|\bi procent\b[^.?!]*\?/i;
 const MANGD = /\b(hur mycket (?:energi|värme|arbete)|hur många (?:joule|kilojoule|watt))\b/i;
 const harDeluppgifter = q => /(^|<br>|\n)\s*\**[a-f]\)/.test(q);
 

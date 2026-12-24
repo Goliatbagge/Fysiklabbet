@@ -23,10 +23,10 @@ window.NP_PROV['ma1c-ht2016'] = {
         'delprov A är ett muntligt gruppdelprov och ingår inte. ' +
         'Välj en uppgift, lös den själv, och klicka sedan fram lösningen ett steg i taget. ' +
         'Varje steg förklarar både vad som görs och varför.',
-    kravgranser: 'Provet (delprov A–D) ger totalt högst 83 poäng. Poängen skrivs (E/C/A). ' +
-        'Gräns för provbetyget: E minst 19 poäng · D minst 34 poäng varav 13 på lägst C-nivå · ' +
-        'C minst 41 poäng varav 19 på lägst C-nivå · B minst 53 poäng varav 7 på A-nivå · ' +
-        'A minst 64 poäng varav 13 på A-nivå.',
+    kravgranser: 'Provet (delprov A–D) ger totalt högst 83 poäng. Poängen skrivs (E/C/A). ' +
+        'Gräns för provbetyget: E minst 19 poäng · D minst 34 poäng varav 13 på lägst C-nivå · ' +
+        'C minst 41 poäng varav 19 på lägst C-nivå · B minst 53 poäng varav 7 på A-nivå · ' +
+        'A minst 64 poäng varav 13 på A-nivå.',
     delprov: {
         B: {
             tid: '60 minuter',
@@ -775,7 +775,7 @@ window.NP_PROV['ma1c-ht2016'] = {
             figur: null,
             steg: [
                 {
-                    rubrik: 'Uttryck 2014 års pris med 2013 års pris',
+                    rubrik: 'Uttryck 2014 års pris med 2013 års pris',
                     varfor: 'Priset $2014$ är $40\\ \\%$ *lägre* än $2013$. "$40\\ \\%$ lägre" betyder att ' +
                         'bara $60\\ \\%$ återstår, alltså förändringsfaktorn $0{,}6$. Kalla $2013$ års pris $x$.',
                     text: '$$0{,}6 \\cdot x = 27$$',
@@ -902,7 +902,7 @@ window.NP_PROV['ma1c-ht2016'] = {
                     text: 'Skulden multipliceras med $1{,}20$ varje månad.',
                 },
                 {
-                    rubrik: 'Teckna skulden efter 12 månader',
+                    rubrik: 'Teckna skulden efter 12 månader',
                     varfor: 'Ett år är $12$ månader, så skulden multipliceras med $1{,}20$ tolv gånger ' +
                         'räknat från startbeloppet $1\\,000$ kr.',
                     text: '$$\\text{skuld} = 1\\,000 \\cdot 1{,}20^{12}$$',
@@ -958,7 +958,7 @@ window.NP_PROV['ma1c-ht2016'] = {
                     text: '$$A_{\\text{stor}} = \\pi R^2 = \\pi \\cdot 2r^2 = 2 \\cdot \\pi r^2 = 2 \\cdot A_{\\text{liten}}$$\n\n' +
                         'Den stora cirkelns area är alltså exakt dubbelt så stor som den lilla cirkelns — ' +
                         'och eftersom vi bara använde $r$ (aldrig ett talvärde) gäller det alltid. ' +
-                        'V.S.B.',
+                        'V.s.v.',
                 },
             ],
             svar: 'Med lilla radien $r$ och stora radien $R$ ger den rätvinkliga triangeln (kateterna ' +
@@ -1036,7 +1036,7 @@ window.NP_PROV['ma1c-ht2016'] = {
                     text: '$$\\text{pris}_{2011} = 3{,}3 \\cdot \\text{pris}_{\\text{basår}}$$',
                 },
                 {
-                    rubrik: 'Läs av 2011 års pris och räkna ut basårets pris',
+                    rubrik: 'Läs av 2011 års pris och räkna ut basårets pris',
                     varfor: 'Ur diagrammet läser vi av priset $2011$. Basårets pris är då detta delat med ' +
                         '$3{,}3$.',
                     text: 'År $2011$ var kaffepriset ungefär $79$ kr/kg (diagrammets sista topp). Basårets pris:\n\n' +

@@ -1,4 +1,4 @@
-/* ma2c-3.1.js — visualisering: "Parabelns tre klädnader".
+/* ma2c-3.1.js — visualisering: "Samma parabel på tre sätt".
  *
  * Kärninsikt: faktorform, symmetrilinje/extrempunkt och allmän form är
  * SAMMA parabel — bara olika skrivsätt som avslöjar olika hemligheter
@@ -39,9 +39,9 @@
         var s = v.toFixed(d);
         if (parseFloat(s) === 0) return '0';
         if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
-        return s.replace('.', ',');
+        return s.replace('.', ',').replace('-', '−');
     }
-    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
+    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}').replace('−', '-'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
     function snap(v) { return Math.round(v / 0.25) * 0.25; }
     function isIntish(v) { return Math.abs(v - Math.round(v)) < 1e-6; }
@@ -70,7 +70,7 @@
         var t1 = svgEl('tspan', { 'font-style': 'italic' });
         t1.textContent = italicMain;
         el.appendChild(t1);
-        var t2 = svgEl('tspan', { 'baseline-shift': '-4', 'font-size': '0.72em' });
+        var t2 = svgEl('tspan', { 'baseline-shift': '-4', 'font-size': 10 });
         t2.textContent = sub;
         el.appendChild(t2);
         return el;
@@ -162,11 +162,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Parabelns tre klädnader';
+        title.textContent = 'Samma parabel på tre sätt';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -186,10 +186,9 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv graf: en parabel med fyra draghandtag — de två ' +
-                'nollställena, extrempunkten och y-skärningen. Dra i punkterna, eller ' +
-                'i a-glidaren, för att se faktorform, symmetrilinje/extrempunkt och ' +
-                'allmän form uppdateras live.'
+            'aria-label': 'Interaktiv graf: en parabel med fyra punkter som går att dra i: de två ' +
+                'nollställena, extrempunkten och skärningen med y-axeln. Faktorformen, ' +
+                'symmetrilinjen, extrempunkten och den allmänna formen ändras när parabeln ändras.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -237,20 +236,19 @@
         // ── Steg-knappar ──────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Nollställena', active: 'factor' },
-            { n: 2, label: '2 · Extrempunkten och symmetrilinjen', active: 'vertex' },
-            { n: 3, label: '3 · Allmänna formen', active: 'general' }
+            { n: 2, label: '2 · Extrempunkten', active: 'vertex' },
+            { n: 3, label: '3 · Allmän form', active: 'general' }
         ];
         var INSTR = {
-            1: 'Dra i punkterna <em>x</em>₁ och <em>x</em>₂ på <em>x</em>-axeln — parabelns ' +
-               'nollställen. Faktorformen därunder lyser upp och uppdateras live. Drar du ' +
-               'bara den ena punkten ligger den andra kvar, men symmetrilinjen flyttar sig.',
-            2: 'Dra i punkten på parabelns topp eller botten — extrempunkten. Den streckade ' +
-               'lodräta linjen är symmetrilinjen: den går alltid genom extrempunkten, mitt ' +
+            1: 'Dra i de gröna punkterna på <span class="var-compound"><em>x</em>-axeln.</span> De är parabelns nollställen, ' +
+               '<em>x</em>₁ och <em>x</em>₂. Det gröna uttrycket är funktionen i faktorform, och där syns ' +
+               'nollställena. Hur flyttar sig symmetrilinjen när du drar i den ena punkten?',
+            2: 'Dra i den röda punkten. Den är parabelns extrempunkt. Den streckade ' +
+               'lodräta linjen är symmetrilinjen. Den går alltid genom extrempunkten, mitt ' +
                'emellan nollställena.',
-            3: 'Dra i punkten där parabeln skär <em>y</em>-axeln, eller använd <em>a</em>-' +
-               'glidaren nedanför för att ändra hur brant parabeln är. Allmänna formen ' +
-               'lyser upp och uppdateras live — prova ett negativt <em>a</em> för en ' +
-               'maximipunkt.'
+            3: 'Dra i den orange punkten, där parabeln skär <span class="var-compound"><em>y</em>-axeln.</span> Vilken konstant i ' +
+               'uttrycket ändras? Ändra sedan <em>a</em> med reglaget längst ned. Hur ser ' +
+               'parabeln ut när <em>a</em> är positivt, och hur ser den ut när <em>a</em> är negativt?'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -279,14 +277,14 @@
         }
         legend.appendChild(legendItem(COL.curve, 'parabeln'));
         legend.appendChild(legendItem(COL.factor, 'nollställen (<em>x</em>₁, <em>x</em>₂)'));
-        legend.appendChild(legendItem(COL.vertex, 'extrempunkt &amp; symmetrilinje'));
-        legend.appendChild(legendItem(COL.general, '<em>y</em>-skärning (<em>c</em>)'));
+        legend.appendChild(legendItem(COL.vertex, 'extrempunkt och symmetrilinje'));
+        legend.appendChild(legendItem(COL.general, 'skärning med <span class="var-compound"><em>y</em>-axeln</span> (<em>c</em>)'));
 
         // ── Exempelknappar ────────────────────────────────────────────
         var exDouble = document.createElement('button');
         exDouble.type = 'button';
         exDouble.className = 'lab-btn';
-        exDouble.textContent = 'Exempel: dubbelrot';
+        exDouble.textContent = 'Exempel: ett nollställe';
         exDouble.addEventListener('click', function () {
             state.a = 1; state.b = -4; state.c = 4; state.active = 'factor';
             syncAll();
@@ -320,10 +318,11 @@
             var field = document.createElement('input');
             field.type = 'number';
             field.className = 'lab-graf-num';
+            field.style.width = '88px';
             field.min = min; field.max = max; field.step = step; field.value = get();
             field.setAttribute('inputmode', 'decimal');
             field.setAttribute('aria-label', 'Värdet på ' + name);
-            var decimals = step < 0.05 ? 2 : step < 1 ? 1 : 0;
+            var decimals = step < 1 ? 2 : 0;
             function paint() {
                 var pct = clampNum((get() - min) / (max - min) * 100, 0, 100);
                 slider.style.background = 'linear-gradient(to right, ' + COL.general + ' 0%, ' +
@@ -333,14 +332,14 @@
                 if (!isFinite(v)) return;
                 set(clampNum(v, min, max));
                 if (from !== 'slider') slider.value = get();
-                if (from !== 'field') field.value = fmt(get(), decimals).replace(',', '.');
+                if (from !== 'field') field.value = fmt(get(), decimals).replace(',', '.').replace('−', '-');
                 paint();
                 update();
             }
             slider.addEventListener('input', function () { apply(parseFloat(slider.value), 'slider'); });
             field.addEventListener('input', function () { apply(parseFloat(String(field.value).replace(',', '.')), 'field'); });
             field.addEventListener('blur', function () {
-                field.value = fmt(get(), decimals).replace(',', '.');
+                field.value = fmt(get(), decimals).replace(',', '.').replace('−', '-');
             });
             paint();
             lbl.appendChild(slider);
@@ -350,7 +349,7 @@
             return {
                 sync: function () {
                     slider.value = get();
-                    field.value = fmt(get(), decimals).replace(',', '.');
+                    field.value = fmt(get(), decimals).replace(',', '.').replace('−', '-');
                     paint();
                 }
             };
@@ -461,21 +460,26 @@
             var skipX = [0, h];
             if (geo.hasRoots) { skipX.push(geo.x1, geo.x2); }
             var skipY = [0, k, c];
-            function nearAny(v, arr) {
-                for (var j = 0; j < arr.length; j++) if (Math.abs(v - arr[j]) < 0.55) return true;
+            function nearAny(v, arr, avst) {
+                for (var j = 0; j < arr.length; j++) if (Math.abs(v - arr[j]) < avst) return true;
                 return false;
             }
             for (i = -6; i <= 6; i += 2) {
-                if (i === 0 || nearAny(i, skipX)) continue;
+                if (i === 0 || nearAny(i, skipX, 1.3)) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(i)]));
+                    { x: X(i), y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x' },
+                    [fmt(i, 0)]));
             }
+            // Skalan på y-axeln byter sida när symmetrilinjen går strax till
+            // vänster om axeln, och ett tal som grafen går genom göms
+            var ySida = h < -0.1 && h > -2 ? 1 : -1;
             for (i = -8; i <= 8; i += 2) {
-                if (i === 0 || nearAny(i, skipY)) continue;
+                if (i === 0 || nearAny(i, skipY, 0.9)) continue;
+                if (Math.abs(f(ySida * 0.3) - i) < 0.9 || Math.abs(f(ySida * 0.6) - i) < 0.9 ||
+                    Math.abs(f(ySida * 0.9) - i) < 0.9) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 8, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: axisX + ySida * 8, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': ySida > 0 ? 'start' : 'end', fill: COL.tick, 'data-skala': 'y' },
+                    [fmt(i, 0)]));
             }
 
             // Symmetrilinjen — alltid synlig, streckad, lodrät genom vertex
@@ -493,9 +497,10 @@
                 if (px > 0) return ((XMAX - px) > px) ? 1 : -1;
                 return 1;
             }
+            // Nära y-axeln står x_s i underkanten, fri från axelns y
             var symDir = pickDir(h);
             svg.appendChild(svgSubText(
-                { x: X(h) + symDir * 9, y: T + 15, 'font-size': 12.5, 'text-anchor': symDir > 0 ? 'start' : 'end', fill: COL.vertex },
+                { x: X(h) + symDir * 9, y: Math.abs(h) < 1.2 ? T + PH - 6 : T + 15, 'font-size': 14, 'text-anchor': symDir > 0 ? 'start' : 'end', fill: COL.vertex },
                 'x', 's'));
 
             // Klippram + parabeln (kan lämna fönstret vertikalt)
@@ -518,28 +523,32 @@
             }));
 
             // Nollställen (om de finns och ligger inom synligt intervall)
+            // Nollställets tal står utanför parabeln, på den sida av x-axeln
+            // där grafen inte går. Skulle det hamna på y-axeln byter det plats.
+            function rotText(r, ut) {
+                var under = a > 0;
+                if (ut !== 0 && r * ut < 0 && Math.abs(r) < 2) { ut = -ut; under = !under; }
+                svg.appendChild(svgVarText(
+                    { x: X(r) + ut * 6, y: under ? axisY + 18 : axisY - 8, 'font-size': 14,
+                      'text-anchor': ut < 0 ? 'end' : ut > 0 ? 'start' : 'middle', fill: COL.factor },
+                    [fmt(r, 2)]));
+            }
             if (geo.hasRoots) {
                 var showX1 = Math.abs(geo.x1) <= X_CLAMP + 0.1;
                 var showX2 = Math.abs(geo.x2) <= X_CLAMP + 0.1;
                 if (geo.isDouble) {
                     if (showX1) {
                         makeHandle(svg, X(geo.x1), axisY, COL.factor, 'root', geo.x2);
-                        svg.appendChild(svgVarText(
-                            { x: X(geo.x1), y: axisY + 17, 'font-size': 12, 'text-anchor': 'middle', fill: COL.factor },
-                            [fmt(geo.x1, 2) + ' (dubbelrot)']));
+                        rotText(geo.x1, geo.x1 < 0 ? -1 : 1);
                     }
                 } else {
                     if (showX1) {
                         makeHandle(svg, X(geo.x1), axisY, COL.factor, 'root', geo.x2);
-                        svg.appendChild(svgVarText(
-                            { x: X(geo.x1), y: axisY + 17, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.factor },
-                            [fmt(geo.x1, 2)]));
+                        rotText(geo.x1, -1);
                     }
                     if (showX2) {
                         makeHandle(svg, X(geo.x2), axisY, COL.factor, 'root', geo.x1);
-                        svg.appendChild(svgVarText(
-                            { x: X(geo.x2), y: axisY + 17, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.factor },
-                            [fmt(geo.x2, 2)]));
+                        rotText(geo.x2, 1);
                     }
                 }
             }
@@ -552,7 +561,7 @@
             if (!vertexOnAxis) {
                 svg.appendChild(svgEl('text', {
                     x: axisX + 11, y: Y(c) + 4 + (a < 0 ? -5 : 5),
-                    'font-size': 12.5, 'text-anchor': 'start', fill: COL.general
+                    'font-size': 14, 'text-anchor': 'start', fill: COL.general
                 })).textContent = '(0' + (isIntish(c) ? ', ' : '; ') + fmt(c, 2) + ')';
             }
 
@@ -571,7 +580,7 @@
                 var vertDy = a < 0 ? -13 : 21;
                 svg.appendChild(svgEl('text', {
                     x: X(h) + vertDir * 9, y: Y(k) + vertDy,
-                    'font-size': 12.5, 'text-anchor': vertDir > 0 ? 'start' : 'end', fill: COL.vertex
+                    'font-size': 14, 'text-anchor': vertDir > 0 ? 'start' : 'end', fill: COL.vertex
                 })).textContent = '(' + fmt(h, 2) + (isIntish(h) && isIntish(k) ? ', ' : '; ') + fmt(k, 2) + ')';
             }
         }
@@ -579,7 +588,7 @@
         // ── Formler och texter ────────────────────────────────────────
         function setActiveStyle(div, key) {
             var active = state.active === key;
-            div.style.opacity = active ? '1' : '0.4';
+            div.style.opacity = active ? '1' : '0.6';
         }
         function updateFormulas(geo) {
             var a = state.a, h = hOf(), k = kOf(h);
@@ -587,7 +596,7 @@
             formelFactor.style.color = COL.factor;
             setActiveStyle(formelFactor, 'factor');
             if (!geo.hasRoots) {
-                formelFactor.innerHTML = 'Inga reella nollställen — parabeln skär inte <em>x</em>-axeln.';
+                formelFactor.innerHTML = 'Nollställen och faktorform saknas.';
             } else if (geo.isDouble) {
                 katexInto(formelFactor, 'f(x) = k(x-x_1)^2 = ' + coefTex(a) + factorTermTex(geo.x1) + '^{2}');
             } else {
@@ -597,8 +606,7 @@
             formelVertex.style.color = COL.vertex;
             setActiveStyle(formelVertex, 'vertex');
             katexInto(formelVertex,
-                'x_s = ' + fmtTex(h, 2) + '\\qquad \\text{Extrempunkt} = ' + pairTex(h, k) +
-                '\\ (' + (a < 0 ? '\\text{maximipunkt}' : '\\text{minimipunkt}') + ')');
+                'x_s = ' + fmtTex(h, 2) + '\\qquad \\text{' + (a < 0 ? 'maximipunkt' : 'minimipunkt') + ' } ' + pairTex(h, k));
 
             formelGeneral.style.color = COL.general;
             setActiveStyle(formelGeneral, 'general');
@@ -606,13 +614,12 @@
 
             // Note: symmetrilinjens samband med nollställena / dubbelrot / saknas
             if (geo.isDouble) {
-                note.innerHTML = 'Nollställena har smält samman till en <strong>dubbelrot</strong> vid ' +
+                note.innerHTML = 'Funktionen har bara ett nollställe, ' +
                     '<span style="white-space:nowrap"><em>x</em> = ' + fmt(geo.x1, 2) +
-                    '</span> — punkten ligger precis på symmetrilinjen.';
+                    '</span>. Där nuddar extrempunkten <span class="var-compound"><em>x</em>-axeln.</span>';
             } else if (geo.hasRoots) {
                 note.innerHTML = 'Symmetrilinjen ligger mitt emellan nollställena: ' +
-                    '<span style="white-space:nowrap"><em>x</em><sub>s</sub> = (' + fmt(geo.x1, 2) +
-                    ' + ' + fmt(geo.x2, 2) + ')/2 = ' + fmt(h, 2) + '</span>.';
+                    '<span style="white-space:nowrap"><em>x</em><sub>s</sub> = ' + fmt(h, 2) + '</span>.';
             } else {
                 note.innerHTML = 'Symmetrilinjen kan bestämmas även utan nollställen: ' +
                     '<span style="white-space:nowrap"><em>x</em><sub>s</sub> = ' + fmt(h, 2) + '</span>.';

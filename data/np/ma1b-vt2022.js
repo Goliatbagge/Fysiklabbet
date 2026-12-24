@@ -302,7 +302,7 @@ window.NP_PROV = window.NP_PROV || {};
             ],
             svar: 'Ungefär $9{,}4$ miljoner kronor i $2016$ års penningvärde.',
             bedomning: [
-                ['Tecknar någon kvot för att kunna bestämma prissumman i 2016 års penningvärde, ' +
+                ['Tecknar någon kvot för att kunna bestämma prissumman i 2016 års penningvärde, ' +
                     'till exempel kvoten för förändringen i index eller kvoten för prissumma per indexenhet', '+C'],
                 ['Lösning med godtagbart svar ($9{,}4$ miljoner kr)', '+C'],
             ],
@@ -320,11 +320,11 @@ window.NP_PROV = window.NP_PROV || {};
             'Provet är frisläppt och återanvänds inte. Välj en uppgift, lös den själv, och ' +
             'klicka sedan fram lösningen ett steg i taget. Varje steg förklarar både vad som ' +
             'görs och varför, och varje uppgift kan också följas som en pennlösning.',
-        kravgranser: 'Provet (delprov B–D) ger totalt högst 67 poäng. Poängen skrivs (E/C/A). ' +
+        kravgranser: 'Provet (delprov B–D) ger totalt högst 67 poäng. Poängen skrivs (E/C/A). ' +
             'Till exempel betyder (1/0/1) att uppgiften kan ge 1 E-poäng och 1 A-poäng. ' +
-            'Gräns för provbetyget: E minst 14 poäng · D minst 25 poäng varav 9 på lägst C-nivå · ' +
-            'C minst 33 poäng varav 14 på lägst C-nivå · B minst 43 poäng varav 6 på A-nivå · ' +
-            'A minst 51 poäng varav 10 på A-nivå.',
+            'Gräns för provbetyget: E minst 14 poäng · D minst 25 poäng varav 9 på lägst C-nivå · ' +
+            'C minst 33 poäng varav 14 på lägst C-nivå · B minst 43 poäng varav 6 på A-nivå · ' +
+            'A minst 51 poäng varav 10 på A-nivå.',
         delprov: {
             B: {
                 tid: '60 minuter',

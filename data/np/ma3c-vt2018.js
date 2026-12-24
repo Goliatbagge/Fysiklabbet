@@ -28,12 +28,12 @@ window.NP_PROV['ma3c-vt2018'] = {
         'lösningen ett steg i taget. Varje steg förklarar både vad som görs och varför, ' +
         'figurerna byggs upp i takt med lösningen och varje uppgift kan också följas som en ' +
         'pennlösning.',
-    kravgranser: 'De skriftliga delproven B–D ger totalt 57 poäng varav 21 E-, 21 C- och 15 A-poäng. ' +
+    kravgranser: 'De skriftliga delproven B–D ger totalt 57 poäng varav 21 E-, 21 C- och 15 A-poäng. ' +
         'Poängen skrivs (E/C/A). Till exempel betyder (3/2/1) att uppgiften kan ge 3 E-, 2 C- och ' +
         '1 A-poäng. Provbetyget räknades på hela provet, inklusive det muntliga delprovet A, som ' +
-        'tillsammans gav 64 poäng varav 24 E-, 22 C- och 18 A-poäng. Gräns för provbetyget: ' +
-        'E minst 18 poäng · D minst 27 poäng varav 7 på minst C-nivå · C minst 34 poäng varav ' +
-        '13 på minst C-nivå · B minst 43 poäng varav 6 på A-nivå · A minst 50 poäng varav 10 ' +
+        'tillsammans gav 64 poäng varav 24 E-, 22 C- och 18 A-poäng. Gräns för provbetyget: ' +
+        'E minst 18 poäng · D minst 27 poäng varav 7 på minst C-nivå · C minst 34 poäng varav ' +
+        '13 på minst C-nivå · B minst 43 poäng varav 6 på A-nivå · A minst 50 poäng varav 10 ' +
         'på A-nivå.',
     delprov: {
         B: {
@@ -1061,7 +1061,7 @@ window.NP_PROV['ma3c-vt2018'] = {
             svar: '**a)** Alternativ C (15.00–16.00)&emsp;&emsp;**b)** $5$ besökare per timme',
             bedomning: [
                 ['a) Korrekt svar (C: 15.00–16.00)', '+E'],
-                ['b) Godtagbar lösning med korrekt svar ($5$ besökare/h). Svar utan godtagbar enhet ges 0 poäng', '+E'],
+                ['b) Godtagbar lösning med korrekt svar ($5$ besökare/h). Svar utan godtagbar enhet ges 0 poäng', '+E'],
             ],
         },
 
@@ -1329,7 +1329,7 @@ window.NP_PROV['ma3c-vt2018'] = {
                 'inkommande röster per minut kan beskrivas med sambandet\n\n' +
                 '$$r(x) = 12\\,600x - 140x^2$$\n\n' +
                 'där $x$ är tiden i minuter efter att röstningen startat. Totalt registrerades ' +
-                '12,6 miljoner röster under tävlingen.\n\n' +
+                '12,6 miljoner röster under tävlingen.\n\n' +
                 'Beräkna hur många minuter röstningen pågick.',
             figur: null,
             steg: [

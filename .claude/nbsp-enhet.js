@@ -6,32 +6,8 @@
 // raden där, så att talet står sist på en rad och enheten först på nästa
 // (påpekat 2026-11-12, Exempel 1 i fy2-2.13). Mellanslaget ska vara U+00A0.
 
-// Enheterna. Ordningen spelar ingen roll; alternativen sorteras längst först.
-const ENHETER = [
-  // längd, area, volym
-  'm', 'cm', 'mm', 'km', 'dm', 'nm', 'μm', 'µm', 'pm', 'fm', 'm²', 'cm²', 'mm²', 'km²', 'dm²', 'm³', 'cm³', 'dm³', 'mm³',
-  'meter', 'metern', 'kilometer', 'centimeter', 'millimeter', 'decimeter', 'nanometer', 'mikrometer',
-  'mil', 'ljusår', 'AE', 'liter', 'litern', 'dl', 'ml', 'cl', 'kvadratmeter', 'kubikmeter',
-  // tid
-  's', 'ms', 'μs', 'µs', 'ns', 'min', 'h', 'sekund', 'sekunder', 'sekunden', 'sekunderna', 'minut', 'minuter', 'minuterna',
-  'timme', 'timmar', 'timmen', 'timmarna', 'dygn', 'dygnet',
-  // massa
-  'kg', 'g', 'mg', 'μg', 'µg', 'ton', 'gram', 'kilogram', 'u',
-  // mekanik och energi
-  'N', 'kN', 'MN', 'mN', 'Nm', 'J', 'kJ', 'MJ', 'GJ', 'TJ', 'W', 'kW', 'MW', 'GW', 'TW', 'mW', 'kWh', 'MWh', 'GWh', 'TWh', 'Wh',
-  'Pa', 'kPa', 'hPa', 'MPa', 'GPa', 'bar', 'mbar', 'newton', 'joule', 'watt', 'pascal', 'kilowattimmar', 'kilowattimme',
-  'm/s', 'm/s²', 'km/h', 'km/s', 'cm/s', 'mm/s', 'N/kg', 'N/m', 'kg/m³', 'g/cm³', 'kg/dm³', 'g/dm³', 'kg·m/s', 'Ns', 'N·s',
-  'rad/s', 'varv/s', 'varv/min', 'Hz', 'kHz', 'MHz', 'GHz', 'hertz',
-  // värme
-  '°C', '°F', 'K', 'grader', 'J/(kg·K)', 'J/kg', 'kJ/kg', 'J/K',
-  // el och magnetism
-  'V', 'kV', 'mV', 'MV', 'A', 'mA', 'kA', 'μA', 'µA', 'Ω', 'kΩ', 'MΩ', 'C', 'mC', 'μC', 'µC', 'nC', 'μF', 'µF', 'nF', 'pF', 'mF',
-  'T', 'mT', 'μT', 'µT', 'nT', 'Wb', 'Ah', 'mAh', 'volt', 'ampere', 'ohm', 'coulomb', 'tesla', 'V/m', 'N/C', 'Ωm', 'Ω·m',
-  // atom- och kärnfysik, strålning, ljud
-  'eV', 'keV', 'MeV', 'GeV', 'TeV', 'Bq', 'kBq', 'MBq', 'Gy', 'mGy', 'Sv', 'mSv', 'μSv', 'µSv', 'dB',
-  // vinkel, pengar, procent
-  '°', 'rad', 'kr', 'kronor', 'procent', 'procentenheter', 'öre', '%', '‰',
-];
+// Enhetslistan bor i radbrytning.js i roten, som sidorna själva laddar.
+const { ENHETER } = require('../radbrytning.js');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const ALT = [...new Set(ENHETER)].sort((a, b) => b.length - a.length).map(esc).join('|');
 const SLUT = '(?![\\p{L}\\p{N}_²³])';  // enheten får inte fortsätta som ett ord ("5 mars", "3 grupper")

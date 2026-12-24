@@ -3,11 +3,14 @@
  * polynomfunktioner) och ma4-2.5 (derivatan av sin x och cos x).
  *
  * Kärninsikt: derivatan är en NY FUNKTION — tangentlutningen utplottad
- * punkt för punkt. Eleven väljer en av tre kurvor (x², x³ − 3x, sin x),
- * känner på lutningen genom att dra en tangentpunkt, ritar sedan sin egen
+ * punkt för punkt. Eleven väljer en av tre kurvor, känner på lutningen genom att dra en tangentpunkt, ritar sedan sin egen
  * gissning på hur f′(x) ser ut i ett tomt koordinatsystem, och slutligen
  * ser facit sveper fram som en animation — elevens gissning ligger kvar
  * som spöklinje för jämförelse.
+ *
+ * Kurvorna beror på avsnittet (URVAL längst ned): bara enkla potens-
+ * funktioner i 3.1, bara polynom i 3.2, och sinus och cosinus först i ma4-2.5. Kapitel 3
+ * i ma3c visas också i nivå 1b, som inte läser trigonometri.
  *
  * Tre steg (lager):
  *   1. Känn lutningen  — bara övre panelen: dragbar tangentpunkt + mätare.
@@ -86,8 +89,8 @@
         panelBorder: 'rgba(15,22,32,0.28)'
     };
 
-    // ── De tre kurvorna ─────────────────────────────────────────────────
-    var FUNCS = [
+    // ── Kurvorna (vilka som visas styrs av URVAL) ─────────────────────────────────────────────────
+    var ALLA = [
         {
             id: 'x2',
             pillLabel: 'f(x) = x²',
@@ -137,6 +140,102 @@
             ]
         },
         {
+            id: 'x3',
+            pillLabel: 'f(x) = x³',
+            legendHtml: '<em>f</em>(<em>x</em>) = <em>x</em>³',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = 3<em>x</em>²',
+            ruleTex: "f(x) = x^3 \\quad\\Rightarrow\\quad f'(x) = 3x^2",
+            f: function (x) { return x * x * x; },
+            fp: function (x) { return 3 * x * x; },
+            xmin: -2.2, xmax: 2.2, ymin: -9.2, ymax: 9.2,
+            y2min: -1.6, y2max: 13,
+            a0: 1, step: 0.02,
+            xTicks: [
+                { x: -2, label: '−2' }, { x: -1, label: '−1' },
+                { x: 1, label: '1' }, { x: 2, label: '2' }
+            ],
+            yTicks: [
+                { y: -8, label: '−8' }, { y: -4, label: '−4' },
+                { y: 4, label: '4' }, { y: 8, label: '8' }
+            ],
+            y2Ticks: [
+                { y: 3, label: '3' }, { y: 6, label: '6' },
+                { y: 9, label: '9' }, { y: 12, label: '12' }
+            ]
+        },
+        {
+            id: '2x',
+            pillLabel: 'f(x) = 2x',
+            legendHtml: '<em>f</em>(<em>x</em>) = 2<em>x</em>',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = 2',
+            ruleTex: "f(x) = 2x \\quad\\Rightarrow\\quad f'(x) = 2",
+            f: function (x) { return 2 * x; },
+            fp: function () { return 2; },
+            xmin: -3.2, xmax: 3.2, ymin: -7, ymax: 7,
+            y2min: -4.6, y2max: 4.6,
+            a0: 1, step: 0.02,
+            xTicks: [
+                { x: -3, label: '−3' }, { x: -2, label: '−2' }, { x: -1, label: '−1' },
+                { x: 1, label: '1' }, { x: 2, label: '2' }, { x: 3, label: '3' }
+            ],
+            yTicks: [
+                { y: -6, label: '−6' }, { y: -4, label: '−4' }, { y: -2, label: '−2' },
+                { y: 2, label: '2' }, { y: 4, label: '4' }, { y: 6, label: '6' }
+            ],
+            y2Ticks: [
+                { y: -4, label: '−4' }, { y: -2, label: '−2' },
+                { y: 2, label: '2' }, { y: 4, label: '4' }
+            ]
+        },
+        {
+            id: 'x2m4x',
+            pillLabel: 'f(x) = x² − 4x',
+            legendHtml: '<em>f</em>(<em>x</em>) = <em>x</em>² − 4<em>x</em>',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = 2<em>x</em> − 4',
+            ruleTex: "f(x) = x^2 - 4x \\quad\\Rightarrow\\quad f'(x) = 2x - 4",
+            f: function (x) { return x * x - 4 * x; },
+            fp: function (x) { return 2 * x - 4; },
+            xmin: -1.2, xmax: 5.2, ymin: -5, ymax: 6.6,
+            y2min: -7.2, y2max: 7.2,
+            a0: 1, step: 0.02,
+            xTicks: [
+                { x: -1, label: '−1' }, { x: 1, label: '1' }, { x: 2, label: '2' },
+                { x: 3, label: '3' }, { x: 4, label: '4' }, { x: 5, label: '5' }
+            ],
+            yTicks: [
+                { y: -4, label: '−4' }, { y: -2, label: '−2' },
+                { y: 2, label: '2' }, { y: 4, label: '4' }, { y: 6, label: '6' }
+            ],
+            y2Ticks: [
+                { y: -6, label: '−6' }, { y: -3, label: '−3' },
+                { y: 3, label: '3' }, { y: 6, label: '6' }
+            ]
+        },
+        {
+            id: 'mx2p2x',
+            pillLabel: 'f(x) = −x² + 2x + 3',
+            legendHtml: '<em>f</em>(<em>x</em>) = −<em>x</em>² + 2<em>x</em> + 3',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = −2<em>x</em> + 2',
+            ruleTex: "f(x) = -x^2 + 2x + 3 \\quad\\Rightarrow\\quad f'(x) = -2x + 2",
+            f: function (x) { return -x * x + 2 * x + 3; },
+            fp: function (x) { return -2 * x + 2; },
+            xmin: -2.2, xmax: 4.2, ymin: -6.6, ymax: 5.2,
+            y2min: -7.2, y2max: 7.2,
+            a0: 0, step: 0.02,
+            xTicks: [
+                { x: -2, label: '−2' }, { x: -1, label: '−1' }, { x: 1, label: '1' },
+                { x: 2, label: '2' }, { x: 3, label: '3' }, { x: 4, label: '4' }
+            ],
+            yTicks: [
+                { y: -6, label: '−6' }, { y: -4, label: '−4' }, { y: -2, label: '−2' },
+                { y: 2, label: '2' }, { y: 4, label: '4' }
+            ],
+            y2Ticks: [
+                { y: -6, label: '−6' }, { y: -3, label: '−3' },
+                { y: 3, label: '3' }, { y: 6, label: '6' }
+            ]
+        },
+        {
             id: 'sin',
             pillLabel: 'f(x) = sin x',
             legendHtml: '<em>f</em>(<em>x</em>) = sin <em>x</em>',
@@ -144,21 +243,57 @@
             ruleTex: "f(x) = \\sin x \\quad\\text{har derivatan}\\quad f'(x) = \\cos x",
             f: Math.sin,
             fp: Math.cos,
-            xmin: -0.3, xmax: 2 * Math.PI + 0.28, ymin: -1.35, ymax: 1.35,
+            tickBotten: true, xmin: 0, xmax: 2 * Math.PI + 0.28, ymin: -1.35, ymax: 1.35,
             y2min: -1.35, y2max: 1.35,
-            a0: Math.PI / 2, step: 0.01,
+            a0: 1, step: 0.01,
             xTicks: [
                 { x: Math.PI / 2, label: 'π/2' }, { x: Math.PI, label: 'π' },
                 { x: 3 * Math.PI / 2, label: '3π/2' }, { x: 2 * Math.PI, label: '2π' }
             ],
             yTicks: [{ y: 1, label: '1' }, { y: -1, label: '−1' }],
             y2Ticks: [{ y: 1, label: '1' }, { y: -1, label: '−1' }]
+        },
+        {
+            id: 'cos',
+            pillLabel: 'f(x) = cos x',
+            legendHtml: '<em>f</em>(<em>x</em>) = cos <em>x</em>',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = −sin <em>x</em>',
+            ruleTex: "f(x) = \\cos x \\quad\\text{har derivatan}\\quad f'(x) = -\\sin x",
+            f: Math.cos,
+            fp: function (x) { return -Math.sin(x); },
+            tickBotten: true, xmin: 0, xmax: 2 * Math.PI + 0.28, ymin: -1.35, ymax: 1.35,
+            y2min: -1.35, y2max: 1.35,
+            a0: 2.5, step: 0.01,
+            xTicks: [
+                { x: Math.PI / 2, label: 'π/2' }, { x: Math.PI, label: 'π' },
+                { x: 3 * Math.PI / 2, label: '3π/2' }, { x: 2 * Math.PI, label: '2π' }
+            ],
+            yTicks: [{ y: 1, label: '1' }, { y: -1, label: '−1' }],
+            y2Ticks: [{ y: 1, label: '1' }, { y: -1, label: '−1' }]
+        },
+        {
+            id: 'sin2x',
+            pillLabel: 'f(x) = sin 2x',
+            legendHtml: '<em>f</em>(<em>x</em>) = sin 2<em>x</em>',
+            facitLegendHtml: '<em>f</em><span style="margin-left:1px">′(</span><em>x</em>) = 2 cos 2<em>x</em>',
+            ruleTex: "f(x) = \\sin 2x \\quad\\text{har derivatan}\\quad f'(x) = 2\\cos 2x",
+            f: function (x) { return Math.sin(2 * x); },
+            fp: function (x) { return 2 * Math.cos(2 * x); },
+            tickBotten: true, xmin: 0, xmax: 2 * Math.PI + 0.28, ymin: -1.35, ymax: 1.35,
+            y2min: -2.5, y2max: 2.5,
+            a0: 1.2, step: 0.01,
+            xTicks: [
+                { x: Math.PI / 2, label: 'π/2' }, { x: Math.PI, label: 'π' },
+                { x: 3 * Math.PI / 2, label: '3π/2' }, { x: 2 * Math.PI, label: '2π' }
+            ],
+            yTicks: [{ y: 1, label: '1' }, { y: -1, label: '−1' }],
+            y2Ticks: [{ y: 2, label: '2' }, { y: 1, label: '1' }, { y: -1, label: '−1' }, { y: -2, label: '−2' }]
         }
     ];
 
     var uid = 0;
 
-    function mount(el) {
+    function mount(el, FUNCS) {
         // ── Geometri: huvudplot (f) ───────────────────────────────────────
         var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
         var PW = W - L - R, PH = H - T - B;
@@ -193,7 +328,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -222,25 +357,23 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv graf: den valda kurvan f(x) med en tangent i en ' +
-                'punkt du kan dra längs kurvan. Lutningen visas i mätaren uppe till höger.'
+                'punkt du kan dra längs kurvan. Lutningen visas i mätaren ovanför grafen.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
         scene.appendChild(svg);
 
         var gaugeWrap = document.createElement('div');
-        gaugeWrap.style.position = 'absolute';
-        gaugeWrap.style.top = '4px';
-        gaugeWrap.style.right = '4px';
-        gaugeWrap.style.width = '84px';
-        gaugeWrap.style.pointerEvents = 'none';
+        /* ovanför scenen: i scenens hörn låg mätaren över kurvan och punkten */
+        gaugeWrap.style.width = '210px';
+        gaugeWrap.style.margin = '6px auto 4px';
         var gaugeSvg = svgEl('svg', {
-            viewBox: '0 0 84 70', width: 84, height: 70,
+            viewBox: '0 0 210 38', width: 210, height: 38,
             role: 'img', 'aria-label': 'Mätare som visar aktuell tangentlutning'
         });
         gaugeSvg.style.display = 'block';
         gaugeWrap.appendChild(gaugeSvg);
-        scene.appendChild(gaugeWrap);
+        card.insertBefore(gaugeWrap, scene);
 
         var legend = document.createElement('div');
         legend.className = 'lab-vis-legend';
@@ -341,16 +474,15 @@
             { n: 3, label: '3 · Facit' }
         ];
         var INSTR = {
-            1: 'Känn efter lutningen. Dra i den röda punkten längs kurvan (eller använd ' +
-               '<em>x</em>-glidaren) och se hur lutningen ändras i mätaren uppe till höger. ' +
-               'Innan du går vidare: var på kurvan är lutningen noll? Var är den som störst?',
-            2: 'Rita din gissning. Dra med pekaren i det tomma koordinatsystemet nedanför ' +
-               'och rita hur du tror att lutningen <em>f</em><span style="margin-left:1px">′(</span><em>x</em>) varierar — högt ' +
-               'där kurvan stiger brant uppåt, noll vid toppar och dalar, negativt i ' +
-               'nedförsbackar. Fel? Tryck Sudda och rita om.',
-            3: 'Facit. Tryck på Plotta derivatan och se den riktiga derivatan växa fram, ' +
-               'punkt för punkt, medan din gissning ligger kvar som en grå spökkurva att ' +
-               'jämföra med.'
+            1: 'Dra i den röda punkten längs kurvan, eller använd <em>x</em>-glidaren, och ' +
+               'se hur lutningen ändras i mätaren. Är lutningen noll någonstans? ' +
+               'Var är den som störst?',
+            2: 'Dra med pekaren i det tomma koordinatsystemet nedanför ' +
+               'och rita hur du tror att lutningen <em>f</em><span style="margin-left:1px">′(</span><em>x</em>) varierar. Den är ' +
+               'positiv där kurvan stiger, noll där tangenten är vågrät och negativ där ' +
+               'kurvan faller. Blev det fel? Tryck på Sudda och rita om.',
+            3: 'Tryck på Plotta derivatan och se den riktiga derivatan ritas punkt för ' +
+               'punkt. Din gissning ligger kvar i grått, så att du kan jämföra.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -615,17 +747,13 @@
             while (gaugeSvg.firstChild) gaugeSvg.removeChild(gaugeSvg.firstChild);
             var cf = curFunc();
             var k = cf.fp(state.a);
-            // Nålens räckvidd (cy ± Ln) hålls klart skild från siffertexten
-            // därunder — annars korsar nålen "k = värde" vid branta lutningar
-            // (nålen kan peka nästan rakt ner/upp och når då nästan ner till
-            // texten om avståndet är för litet).
-            var cx = 42, cy = 30, Ln = 13;
+            var cx = 96, cy = 19, Ln = 14;
             gaugeSvg.appendChild(svgEl('rect', {
-                x: 1, y: 1, width: 82, height: 68, rx: 6,
+                x: 1, y: 1, width: 208, height: 36, rx: 6,
                 fill: COL.panelBg, stroke: COL.panelBorder, 'stroke-width': 1
             }));
             gaugeSvg.appendChild(svgVarText(
-                { x: 42, y: 12, 'font-size': 9.5, 'text-anchor': 'middle', fill: COL.tick },
+                { x: 12, y: 24, 'font-size': 14, 'text-anchor': 'start', fill: COL.tick },
                 ['Lutning']));
             gaugeSvg.appendChild(svgEl('line', {
                 x1: cx - Ln, y1: cy, x2: cx + Ln, y2: cy,
@@ -651,7 +779,7 @@
             }));
             gaugeSvg.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 2, fill: COL.axis }));
             gaugeSvg.appendChild(svgVarText(
-                { x: 42, y: 62, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.tangent },
+                { x: 126, y: 24, 'font-size': 15, 'text-anchor': 'start', fill: COL.tangent },
                 ['*k', ' = ' + fmtDisp(k, 2)]));
         }
 
@@ -672,6 +800,8 @@
             });
 
             var xThresh = (cf.xmax - cf.xmin) * 0.09;
+            // sinus och cosinus korsar axeln vid talen: då står talen längst ned
+            var talY = cf.tickBotten ? T + PH : axisY;
 
             svg.appendChild(svgEl('line', { x1: L, y1: axisY, x2: L + PW + 6, y2: axisY, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
@@ -686,10 +816,10 @@
             svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*f', '(', '*x', ')']));
             cf.xTicks.forEach(function (t) {
                 if (Math.abs(t.x - a) < xThresh) return;
-                svg.appendChild(svgVarText({ x: X(t.x), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [t.label]));
+                svg.appendChild(svgVarText({ x: X(t.x), y: talY + 16, 'font-size': 13, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick }, [t.label]));
             });
             cf.yTicks.forEach(function (t) {
-                svg.appendChild(svgVarText({ x: axisX - 6, y: Y(t.y) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [t.label]));
+                svg.appendChild(svgVarText({ x: axisX - 6, y: Y(t.y) + 3.5, 'font-size': 13, 'data-skala': 'x', 'text-anchor': 'end', fill: COL.tick }, [t.label]));
             });
 
             var defs = svgEl('defs');
@@ -722,11 +852,11 @@
             // "end"/"start" så etiketten aldrig sticker ut ur viewBoxen
             // (t.ex. när facit-sveppet når ända ut till xmin/xmax).
             var Px = X(a), Py = Y(fa);
-            g.appendChild(svgEl('line', { x1: Px, y1: Py, x2: Px, y2: axisY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
+            g.appendChild(svgEl('line', { x1: Px, y1: Py, x2: Px, y2: talY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
             var xLblAnchor = 'middle', xLblX = Px;
             if (Px > W - 45) { xLblAnchor = 'end'; xLblX = W - 4; }
             else if (Px < L + 45) { xLblAnchor = 'start'; xLblX = L + 4; }
-            svg.appendChild(svgVarText({ x: xLblX, y: axisY + 16, 'font-size': 13, 'text-anchor': xLblAnchor, fill: COL.tangent }, ['*x', ' = ' + fmt(a, 2)]));
+            svg.appendChild(svgVarText({ x: xLblX, y: talY + 16, 'font-size': 14.5, 'data-skala': 'x', 'data-forst': '1', 'text-anchor': xLblAnchor, fill: COL.tangent }, ['*x', ' = ' + fmt(a, 2)]));
 
             // Punkten
             g.appendChild(svgEl('circle', { cx: Px, cy: Py, r: 4.5, fill: COL.tangent }));
@@ -764,10 +894,10 @@
             svg2.appendChild(svgVarText({ x: axisX + 10, y: 16, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*f', '′(', '*x', ')']));
 
             cf.xTicks.forEach(function (t) {
-                svg2.appendChild(svgVarText({ x: X(t.x), y: axisY + 15, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [t.label]));
+                svg2.appendChild(svgVarText({ x: X(t.x), y: (cf.tickBotten ? T2 + PH2 : axisY) + 15, 'font-size': 13, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick }, [t.label]));
             });
             cf.y2Ticks.forEach(function (t) {
-                svg2.appendChild(svgVarText({ x: axisX - 6, y: Y2(t.y) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [t.label]));
+                svg2.appendChild(svgVarText({ x: axisX - 6, y: Y2(t.y) + 3.5, 'font-size': 13, 'data-skala': 'x', 'text-anchor': 'end', fill: COL.tick }, [t.label]));
             });
 
             var defs = svgEl('defs');
@@ -829,14 +959,16 @@
             } else {
                 var meanAbs = sum / covered;
                 var rel = meanAbs / (cf.y2max - cf.y2min);
-                if (rel < 0.06) verdict = 'Din gissning följer facit mycket bra!';
+                if (rel < 0.06) verdict = 'Din gissning följer facit mycket bra.';
                 else if (rel < 0.15) verdict = 'Din gissning följer facit ganska bra.';
-                else if (rel < 0.3) verdict = 'Din gissning liknar facit delvis — några delar avviker.';
-                else verdict = 'Pröva igen — jämför var kurvan är för hög, för låg eller har fel tecken.';
+                else if (rel < 0.3) verdict = 'Din gissning liknar facit delvis, men några delar avviker.';
+                else verdict = 'Pröva igen. Jämför var kurvan är för hög, för låg eller har fel tecken.';
             }
-            var extra = cf.id === 'sin'
-                ? ' Lägg märke till att facitkurvan är cos <em>x</em> — precis som i genomgången om derivatan av sin <em>x</em> och cos <em>x</em>.'
-                : '';
+            var extra = {
+                sin: ' Derivatan är cosinuskurvan.',
+                cos: ' Derivatan är sinuskurvan speglad i <em>x</em>-axeln.',
+                sin2x: ' Den inre derivatan är 2. Därför svänger derivatan mellan −2 och 2.'
+            }[cf.id] || '';
             return verdict + extra;
         }
 
@@ -891,8 +1023,15 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-3.1'] = api;
-    window.VISUALISERINGAR['ma3c-3.2'] = api;
-    window.VISUALISERINGAR['ma4-2.5'] = api;
+    var URVAL = {
+        'ma3c-3.1': ['x2', 'x3', '2x'],
+        'ma3c-3.2': ['x2m4x', 'mx2p2x', 'x3m3x'],
+        'ma4-2.5': ['sin', 'cos', 'sin2x']
+    };
+    Object.keys(URVAL).forEach(function (id) {
+        var funcs = URVAL[id].map(function (f) {
+            return ALLA.filter(function (a) { return a.id === f; })[0];
+        });
+        window.VISUALISERINGAR[id] = { mount: function (el) { return mount(el, funcs); } };
+    });
 })();

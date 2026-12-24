@@ -7,7 +7,7 @@
  *
  * Hör till ma1c-2.4 (bryta ut gemensam faktor — grundmetoden denna bygger
  * vidare på), ma2c-2.2 (faktorisering av uttryck) och ma2c-2.3
- * (nollproduktmetoden). Beteckningar speglar genomgångarna: "faktorisera",
+ * (nollproduktmetoden, öppnas direkt i steg 4). Beteckningar speglar genomgångarna: "faktorisera",
  * "rot", nollproduktmetodens teckenbyte-konvention (rot x = −5 ⟹ faktor
  * (x + 5), se ma2c-2.3 Exempel 2).
  *
@@ -18,7 +18,8 @@
  *                              rektangel; sidorna måttsätts = faktorerna.
  *   3. Talparet               — pröva olika talpar (delare till c); rätt par
  *                              (produkt c, summa b) ger en hel rektangel,
- *                              fel par ger synliga glapp eller överskott.
+ *                              fel par ger synliga glapp. Rätt par har
+ *                              alltid minst summa, så remsor blir aldrig över.
  *   4. Nollprodukten          — (x+m)(x+n) som två signerade sidmått på en
  *                              tallinje; en x-glidare visar hur en sida
  *                              krymper till 0 exakt vid roten. Negativa
@@ -106,7 +107,7 @@
     // (x+m) till vänster.
     var EXPRS = [
         { b: 5, c: 6, m: 2, n: 3 },   // x² + 5x + 6 = (x+2)(x+3)
-        { b: 4, c: 3, m: 1, n: 3 },   // x² + 4x + 3 = (x+1)(x+3)
+        { b: 6, c: 9, m: 3, n: 3 },   // x² + 6x + 9 = (x+3)², kvadreringsregeln
         { b: 7, c: 12, m: 3, n: 4 }   // x² + 7x + 12 = (x+3)(x+4)
     ];
 
@@ -119,21 +120,30 @@
     }
 
     // ── Geometri för bit-scenen (steg 1–3) ────────────────────────────────
-    var UNIT = 30;     // px per enhet
+    // Scenen är smal så att texten blir läsbar på mobilen. Enheten väljs
+    // efter uttrycket, så att den längsta rektangeln (1 · c) ryms.
+    var SW = 404, SH = 262;
     var XLEN = 3.2;    // symbolisk längd av x, i enheter (medvetet "ojämn")
-    var XW = XLEN * UNIT;
-    var X0 = 76, Y0 = 46;
-    var STAGING_Y = 176;
+    var UNIT, XW, STAGING_Y;
+    var X0 = 62, Y0 = 14;
+    function setSkala(c) {
+        UNIT = c > 9 ? 22 : (c > 6 ? 26 : 28);
+        XW = XLEN * UNIT;
+        STAGING_Y = Y0 + XW + 20;
+    }
+    setSkala(6);
+    function stripsPerRow() { return Math.floor((SW - X0) / (XW + 10)); }
 
     function stagingStripCenter(idx) {
-        var perRow = 4, cellW = XW + 10, rowH = 40;
+        var perRow = stripsPerRow(), cellW = XW + 10, rowH = UNIT + 10;
         var col = idx % perRow, row = Math.floor(idx / perRow);
         return { x: X0 + XW / 2 + col * cellW, y: STAGING_Y + row * rowH + UNIT / 2 };
     }
     function stagingUnitCenter(idx, available) {
-        var perRow = 6, cellW = UNIT + 7, rowH = UNIT + 7;
-        var stripRows = Math.ceil(available / 4);
-        var baseY = STAGING_Y + stripRows * 40 + 18;
+        var cellW = UNIT + 8, rowH = UNIT + 8;
+        var perRow = Math.floor((SW - X0) / cellW);
+        var stripRows = Math.ceil(available / stripsPerRow());
+        var baseY = STAGING_Y + stripRows * (UNIT + 10) + 10;
         var col = idx % perRow, row = Math.floor(idx / perRow);
         return { x: X0 + UNIT / 2 + col * cellW, y: baseY + row * rowH + UNIT / 2 };
     }
@@ -198,10 +208,11 @@
         };
     }
 
-    function mount(el) {
+    function mount(el, startSteg) {
+        startSteg = startSteg || 1;
         // ── Tillstånd ───────────────────────────────────────────────────
         var state = {
-            exprIdx: 0, step: 1,
+            exprIdx: 0, step: startSteg,
             moveT2: 0,                 // steg 2: animation mot korrekt talpar
             pair3: null, moveT3: 0,    // steg 3: valt talpar + animation
             xVal: 1                    // steg 4: x-glidarens värde
@@ -213,7 +224,7 @@
 
         // ── DOM-skelett ─────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -238,8 +249,8 @@
         card.appendChild(scene);
 
         var svg = svgEl('svg', {
-            viewBox: '0 0 560 372',
-            width: 560, height: 372,
+            viewBox: '0 0 ' + SW + ' ' + SH,
+            width: SW, height: SH,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv figur: ett andragradsuttryck uppdelat i en ' +
@@ -256,13 +267,12 @@
         card.appendChild(scene2);
 
         var svg2 = svgEl('svg', {
-            viewBox: '0 0 560 280',
-            width: 560, height: 280,
+            viewBox: '0 0 404 246',
+            width: 404, height: 246,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Tallinje med en draggbar punkt x. Två staplar visar ' +
-                'faktorernas värden (x+m) och (x+n) — de krymper till noll exakt ' +
-                'vid rötterna.'
+                'faktorernas värden. De krymper till noll vid rötterna.'
         });
         svg2.classList.add('lab-graf-svg');
         svg2.style.cursor = 'default';
@@ -309,7 +319,7 @@
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'lab-btn';
-            b.innerHTML = '<em>x</em><sup style="margin-right:2px">2</sup>+ ' + e.b + '<em>x</em> + ' + e.c;
+            b.innerHTML = '<span><em>x</em><sup style="font-size:0.72em;vertical-align:0.45em;line-height:0">2</sup> + ' + e.b + '<em>x</em> + ' + e.c + '</span>';
             b.addEventListener('click', function () {
                 if (state.exprIdx === idx) return;
                 stopAnim();
@@ -330,16 +340,16 @@
         ];
         var INSTR = {
             1: 'Ett andragradsuttryck kan delas upp i bitar: en <em>x</em>²-kvadrat, ' +
-               '<em>x</em>-remsor och enhetsrutor. Välj ett uttryck ovan — bitarna ' +
-               'motsvarar exakt termerna.',
+               '<span style="white-space:nowrap"><em>x</em>-remsor</span> och enhetsrutor. Välj ett uttryck ovan och räkna ' +
+               'bitarna. Uttrycket säger hur många det är av varje sort.',
             2: 'Att faktorisera är att hitta <em>sidlängderna</em> till en rektangel med ' +
-               'samma area. Tryck på "Pussla ihop" och se bitarna glida på plats.',
+               'samma area. Tryck på Pussla ihop och se bitarna glida på plats.',
             3: 'Konstanttermen kan delas upp i talpar (faktorer som multiplicerade ' +
-               'ger termen). Pröva ett par nedan — bara paret vars <em>summa</em> stämmer med ' +
-               '<em>x</em>-termens koefficient ger en hel rektangel utan glapp.',
-            4: 'Rektangelns sidor är (<em>x</em>+<em>m</em>) och (<em>x</em>+<em>n</em>). ' +
-               'Dra i punkten på tallinjen — vid roten krymper en sida till noll, och ' +
-               'då är hela arean (produkten) noll. Det är nollproduktmetoden!'
+               'ger termen). Pröva ett par nedan. Bara paret vars <em>summa</em> är lika med ' +
+               'antalet remsor ger en hel rektangel.',
+            4: 'Uttrycket är en produkt av två faktorer. Dra i punkten på tallinjen. Vid ' +
+               'en rot krymper en av faktorerna till noll, och då är hela produkten ' +
+               'noll. Det är nollproduktmetoden.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -368,16 +378,15 @@
         function buildLegend() {
             legend.innerHTML = '';
             if (state.step <= 3) {
-                legend.appendChild(legendItem(COL.sq, '<em>x</em>² (kvadrat)'));
-                legend.appendChild(legendItem(COL.strip, '<em>x</em> (remsa)'));
-                legend.appendChild(legendItem(COL.unit, '1 (enhetsruta)'));
-                if (state.step === 3) legend.appendChild(legendItem(COL.wrong, 'glapp/överskott', true));
+                legend.appendChild(legendItem(COL.sq, '<em>x</em>², kvadrat'));
+                legend.appendChild(legendItem(COL.strip, '<em>x</em>, remsa'));
+                legend.appendChild(legendItem(COL.unit, '1, enhetsruta'));
+                if (state.step === 3) legend.appendChild(legendItem(COL.wrong, 'remsa som saknas', true));
             } else {
                 var m = expr().m, n = expr().n;
-                legend.appendChild(legendItem(COL.f1, '(<em>x</em>+' + m + ')'));
-                legend.appendChild(legendItem(COL.f2, '(<em>x</em>+' + n + ')'));
-                legend.appendChild(legendItem(COL.pos, 'produkt ≥ 0'));
-                legend.appendChild(legendItem(COL.neg, 'produkt < 0', true));
+                legend.appendChild(legendItem(COL.f1, 'faktorn <em>x</em> + ' + m));
+                if (n !== m) legend.appendChild(legendItem(COL.f2, 'faktorn <em>x</em> + ' + n));
+                legend.appendChild(legendItem(COL.pos, 'produkten'));
             }
         }
 
@@ -503,7 +512,7 @@
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
             stopAnim();
-            state.exprIdx = 0; state.step = 1;
+            state.exprIdx = 0; state.step = startSteg;
             state.moveT2 = 0; state.pair3 = null; state.moveT3 = 0; state.xVal = 1;
             rowX.sync();
             update();
@@ -541,7 +550,7 @@
             }));
             if (labelParts) {
                 var tg = svgEl('g', { transform: 'rotate(' + (-rot).toFixed(2) + ')' });
-                tg.appendChild(svgVarText({ x: 0, y: 4.5, 'font-size': fontSize || 12, 'text-anchor': 'middle', fill: COL.ink }, labelParts));
+                tg.appendChild(svgVarText({ x: 0, y: 5.4, 'font-size': fontSize || 15.5, 'text-anchor': 'middle', fill: COL.ink }, labelParts));
                 gg.appendChild(tg);
             }
             g.appendChild(gg);
@@ -553,14 +562,14 @@
             parent.appendChild(svgEl('line', { x1: x1, y1: y, x2: x2, y2: y, stroke: COL.ink, 'stroke-width': 1.4 }));
             parent.appendChild(svgEl('polygon', { points: x1 + ',' + y + ' ' + (x1 + asz) + ',' + (y - asz * 0.6) + ' ' + (x1 + asz) + ',' + (y + asz * 0.6), fill: COL.ink }));
             parent.appendChild(svgEl('polygon', { points: x2 + ',' + y + ' ' + (x2 - asz) + ',' + (y - asz * 0.6) + ' ' + (x2 - asz) + ',' + (y + asz * 0.6), fill: COL.ink }));
-            parent.appendChild(svgVarText({ x: (x1 + x2) / 2, y: y + 17, 'font-size': 14, 'text-anchor': 'middle', fill: COL.ink }, parts));
+            parent.appendChild(svgVarText({ x: (x1 + x2) / 2, y: y + 18, 'font-size': 15.5, 'text-anchor': 'middle', fill: COL.ink }, parts));
         }
         function dimSegV(parent, y1, y2, x, parts) {
             var asz = 5;
             parent.appendChild(svgEl('line', { x1: x, y1: y1, x2: x, y2: y2, stroke: COL.ink, 'stroke-width': 1.4 }));
             parent.appendChild(svgEl('polygon', { points: x + ',' + y1 + ' ' + (x - asz * 0.6) + ',' + (y1 + asz) + ' ' + (x + asz * 0.6) + ',' + (y1 + asz), fill: COL.ink }));
             parent.appendChild(svgEl('polygon', { points: x + ',' + y2 + ' ' + (x - asz * 0.6) + ',' + (y2 - asz) + ' ' + (x + asz * 0.6) + ',' + (y2 - asz), fill: COL.ink }));
-            parent.appendChild(svgVarText({ x: x - 9, y: (y1 + y2) / 2 + 4, 'font-size': 14, 'text-anchor': 'end', fill: COL.ink }, parts));
+            parent.appendChild(svgVarText({ x: x - 7, y: (y1 + y2) / 2 + 5, 'font-size': 15.5, 'text-anchor': 'end', fill: COL.ink }, parts));
         }
 
         // ── Rita bit-scenen (steg 1–3) ────────────────────────────────────
@@ -574,6 +583,7 @@
                 if (state.pair3) { pair = state.pair3; moveT = state.moveT3; showGaps = true; }
                 else { pair = { m: e.m, n: e.n }; moveT = 0; showGaps = false; }
             }
+            setSkala(e.c);
             var layout = tilePositions(e, pair, e.b);
             var g = svgEl('g');
             svg.appendChild(g);
@@ -590,13 +600,13 @@
                 drawTile(g, t, moveT,
                     isLeftover ? COL.wrongFill : COL.stripFill,
                     isLeftover ? COL.wrong : COL.strip,
-                    ['*x'], 12);
+                    ['*x'], 15.5);
             });
 
             // Enhetsrutor
             layout.units.forEach(function (t) {
                 var tile = { sx: t.sx, sy: t.sy, srot: 0, ex: t.ex, ey: t.ey, erot: 0, w: t.w, h: t.h };
-                drawTile(g, tile, moveT, COL.unitFill, COL.unit, ['1'], 11);
+                drawTile(g, tile, moveT, COL.unitFill, COL.unit, ['1'], 15);
             });
 
             // Glapp (saknade remsplatser) — bara synliga när showGaps och
@@ -620,19 +630,19 @@
                     fill: 'none', stroke: ok ? COL.ink : COL.wrong, 'stroke-width': 2.2,
                     'stroke-dasharray': ok ? 'none' : '7 5'
                 }));
-                dimSegH(svg, X0, X0 + layout.rectW, Y0 + layout.rectH + 20, ['*x', '+' + layout.n]);
-                dimSegV(svg, Y0, Y0 + layout.rectH, X0 - 18, ['*x', '+' + layout.m]);
+                dimSegH(svg, X0, X0 + layout.rectW, Y0 + layout.rectH + 14, ['*x', '+' + layout.n]);
+                dimSegV(svg, Y0, Y0 + layout.rectH, X0 - 12, ['*x', '+' + layout.m]);
             }
         }
 
         // ── Rita tallinje-scenen (steg 4) ─────────────────────────────────
-        var W2 = 560, L2 = 44, R2 = 20, PW2 = W2 - L2 - R2;
+        var W2 = 404, L2 = 12, R2 = 34, PW2 = W2 - L2 - R2;
         function X4(x) { return L2 + (x - X4MIN) / (X4MAX - X4MIN) * PW2; }
         function drawZeroScene() {
             while (svg2.firstChild) svg2.removeChild(svg2.firstChild);
             var e = expr(), m = e.m, n = e.n;
             var x = state.xVal;
-            var yLine = 46, yTicks = yLine + 15;
+            var yLine = 40, yTicks = yLine + 13;
 
             // Tallinje
             svg2.appendChild(svgEl('line', { x1: L2 - 6, y1: yLine, x2: L2 + PW2 + 10, y2: yLine, stroke: COL.ink, 'stroke-width': 1.6 }));
@@ -640,17 +650,17 @@
                 points: (L2 + PW2 + 18) + ',' + yLine + ' ' + (L2 + PW2 + 8) + ',' + (yLine - 4.5) + ' ' + (L2 + PW2 + 8) + ',' + (yLine + 4.5),
                 fill: COL.ink
             }));
-            svg2.appendChild(svgVarText({ x: L2 + PW2 + 30, y: yLine + 5, 'font-size': 14.5, 'text-anchor': 'middle', fill: COL.ink }, ['*x']));
+            svg2.appendChild(svgVarText({ x: L2 + PW2 + 14, y: yLine - 11, 'font-size': 16, 'text-anchor': 'middle', fill: COL.ink }, ['*x']));
 
             for (var i = -5; i <= 2; i++) {
                 svg2.appendChild(svgEl('line', { x1: X4(i), y1: yLine - 4, x2: X4(i), y2: yLine + 4, stroke: COL.ink, 'stroke-width': 1.2 }));
-                svg2.appendChild(svgVarText({ x: X4(i), y: yTicks + 9, 'font-size': 11, 'text-anchor': 'middle', fill: COL.inkSoft }, [String(i)]));
+                svg2.appendChild(svgVarText({ x: X4(i), y: yTicks + 9, 'font-size': 15, 'text-anchor': 'middle', fill: COL.inkSoft }, [fmtDisp(i, 0)]));
             }
 
             // Rotmarkeringar
-            [{ v: -m, c: COL.f1 }, { v: -n, c: COL.f2 }].forEach(function (r) {
+            (m === n ? [{ v: -m, c: COL.f1 }] : [{ v: -m, c: COL.f1 }, { v: -n, c: COL.f2 }]).forEach(function (r) {
                 svg2.appendChild(svgEl('circle', { cx: X4(r.v), cy: yLine, r: 5, fill: '#fff', stroke: r.c, 'stroke-width': 2 }));
-                svg2.appendChild(svgVarText({ x: X4(r.v), y: yLine - 12, 'font-size': 11.5, 'text-anchor': 'middle', fill: r.c }, ['*x', '=' + fmtDisp(r.v, 0)]));
+                svg2.appendChild(svgVarText({ x: X4(r.v), y: yLine - 15, 'font-size': 15, 'text-anchor': 'middle', fill: r.c }, ['rot']));
             });
 
             // Draggbar punkt
@@ -662,12 +672,12 @@
                 try { svg2.setPointerCapture(ev.pointerId); } catch (err) {}
                 ev.preventDefault();
             });
-            svg2.appendChild(svgEl('line', { x1: X4(x), y1: yLine, x2: X4(x), y2: 205, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
+            svg2.appendChild(svgEl('line', { x1: X4(x), y1: yTicks + 14, x2: X4(x), y2: m === n ? 112 : 164, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '3 3' }));
             svg2.appendChild(svgEl('circle', { cx: X4(x), cy: handleY, r: 5.5, fill: COL.ink }));
             svg2.appendChild(hit);
 
             // Faktor-staplar (signerat mått på samma pixelskala som tallinjen)
-            function bar(rowY, rootV, color, labelParts) {
+            function bar(rowY, rootV, color) {
                 var x0 = X4(rootV), x1 = X4(x);
                 var val = x - rootV;
                 var lo = Math.min(x0, x1), w = Math.abs(x1 - x0);
@@ -681,25 +691,27 @@
                 }
                 svg2.appendChild(svgEl('circle', { cx: x0, cy: rowY, r: 4, fill: color }));
                 svg2.appendChild(svgEl('circle', { cx: x1, cy: rowY, r: collapsed ? 5.5 : 4, fill: collapsed ? COL.wrong : color }));
-                svg2.appendChild(svgVarText({ x: L2 - 6, y: rowY - 12, 'font-size': 12.5, 'text-anchor': 'start', fill: color }, labelParts));
+                // Etiketten står på den sida där den streckade linjen inte går
+                var hoger = x < -1.6;
                 svg2.appendChild(svgVarText(
-                    { x: L2 + PW2 + 10, y: rowY + 4.5, 'font-size': 12.5, 'text-anchor': 'end', fill: collapsed ? COL.wrong : color },
-                    ['*x', '+' + rootFmt(rootV) + ' = ' + fmtDisp(val, 2)]));
+                    { x: hoger ? L2 + PW2 + 10 : L2 - 4, y: rowY - 13, 'font-size': 15.5,
+                      'text-anchor': hoger ? 'end' : 'start', fill: collapsed ? COL.wrong : color },
+                    ['*x', ' + ' + rootFmt(rootV) + ' = ' + fmtDisp(val, 2)]));
             }
             function rootFmt(rootV) {
                 // rootV = -m eller -n → visas som "+m"/"+n" i "x+m"-etiketten
                 return String(-rootV);
             }
-            bar(100, -m, COL.f1, ['*x', '+' + m]);
-            bar(140, -n, COL.f2, ['*x', '+' + n]);
+            bar(112, -m, COL.f1);
+            if (n !== m) bar(164, -n, COL.f2);
 
             // Produktmätare (signerad, egen nollreferens i mitten)
-            var gy = 195, gx0 = X0 + 30; // återanvänd X0 som horisontell ankare
+            var gy = m === n ? 170 : 222, gx0 = 40;
             var prod = (x + m) * (x + n);
-            var scale = 5.2;
-            var pw = clampNum(Math.abs(prod) * scale, 0, 170);
+            var scale = 10;            // högsta produkten är 6 · 5 = 30
+            var pw = Math.abs(prod) * scale;
             var neg = prod < 0;
-            svg2.appendChild(svgEl('line', { x1: 60, y1: gy, x2: 500, y2: gy, stroke: COL.track, 'stroke-width': 1 }));
+            svg2.appendChild(svgEl('line', { x1: L2 - 6, y1: gy, x2: L2 + PW2 + 10, y2: gy, stroke: COL.track, 'stroke-width': 1 }));
             svg2.appendChild(svgEl('line', { x1: gx0, y1: gy - 12, x2: gx0, y2: gy + 12, stroke: COL.ink, 'stroke-width': 1.4 }));
             if (Math.abs(prod) >= 0.03) {
                 svg2.appendChild(svgEl('rect', {
@@ -707,10 +719,11 @@
                     fill: neg ? COL.neg : COL.pos, opacity: 0.75
                 }));
             }
-            svg2.appendChild(svgVarText({ x: gx0, y: gy - 20, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.inkSoft }, ['produkt (', '*x', '+' + m, ')(', '*x', '+' + n, ')']));
             svg2.appendChild(svgVarText(
-                { x: gx0, y: gy + 32, 'font-size': 13, 'text-anchor': 'middle', fill: Math.abs(prod) < 0.03 ? COL.wrong : (neg ? COL.neg : COL.pos) },
-                ['= ' + fmtDisp(prod, 2)]));
+                { x: L2 - 4, y: gy - 18, 'font-size': 15.5, 'text-anchor': 'start',
+                  fill: Math.abs(prod) < 0.03 ? COL.wrong : (neg ? COL.neg : COL.pos) },
+                m === n ? ['(', '*x', ' + ' + m + ')² = ' + fmtDisp(prod, 2)]
+                    : ['(', '*x', ' + ' + m + ')(', '*x', ' + ' + n + ') = ' + fmtDisp(prod, 2)]));
         }
 
         var dragging = false;
@@ -731,6 +744,9 @@
         svg2.addEventListener('pointercancel', endDrag);
 
         // ── Formler och texter ────────────────────────────────────────────
+        function fakTex(p, q) {
+            return p === q ? '(x+' + p + ')^2' : '(x+' + p + ')(x+' + q + ')';
+        }
         function updateFormulas() {
             var e = expr(), b = e.b, c = e.c, m = e.m, n = e.n;
             if (state.step === 1) {
@@ -740,49 +756,52 @@
             } else if (state.step === 2) {
                 formelA.style.display = ''; formelB.style.display = 'none'; note.style.display = '';
                 katexInto(formelA,
-                    '\\textcolor{' + COL.sq + '}{x^2} + \\textcolor{' + COL.strip + '}{' + b + 'x} + \\textcolor{' + COL.unit + '}{' + c + '} = (x+' + n + ')(x+' + m + ')');
+                    '\\textcolor{' + COL.sq + '}{x^2} + \\textcolor{' + COL.strip + '}{' + b + 'x} + \\textcolor{' + COL.unit + '}{' + c + '}' + (state.moveT2 >= 0.999 ? ' = ' + fakTex(m, n) : ''));
                 note.innerHTML = state.moveT2 >= 0.999
-                    ? 'Remsorna delas i <span style="white-space:nowrap">' + n + ' (höger, lodräta)</span> och ' +
-                      '<span style="white-space:nowrap">' + m + ' (nedre, vågräta)</span> — talparet med ' +
+                    ? m === n
+                    ? 'Rektangeln blir en kvadrat, för remsorna delas lika: ' + m + ' till höger och ' + m +
+                      ' nedtill. Uttrycket är alltså en parentes i kvadrat.'
+                    : 'Remsorna delas i <span style="white-space:nowrap">' + n + ' till höger</span> och ' +
+                      '<span style="white-space:nowrap">' + m + ' nedtill</span>. Talen har ' +
                       '<span style="white-space:nowrap">produkt ' + c + '</span> och <span style="white-space:nowrap">summa ' + b + '</span>.'
-                    : 'Tryck på "Pussla ihop" för att se rektangeln växa fram.';
+                    : 'Vilka sidor får rektangeln? Gissa innan du pusslar.';
             } else if (state.step === 3) {
                 formelA.style.display = ''; formelB.style.display = ''; note.style.display = '';
-                katexInto(formelA, '(x+' + n + ')(x+' + m + ') = x^2 + ' + b + 'x + ' + c);
+                katexInto(formelA, 'x^2 + ' + b + 'x + ' + c + ' = (x + \\,?\\,)(x + \\,?\\,)');
                 if (state.pair3) {
                     var pm = state.pair3.m, pn = state.pair3.n, psum = pm + pn;
-                    katexInto(formelB, '(x+' + pn + ')(x+' + pm + ') = x^2 + ' + psum + 'x + ' + c);
+                    katexInto(formelB, fakTex(pm, pn) + ' = x^2 + ' + psum + 'x + ' + c);
                     if (psum === b) {
                         note.innerHTML = 'Talparet <span style="white-space:nowrap">' + pm + ' och ' + pn +
-                            '</span> ger <span style="white-space:nowrap">summa ' + psum + '</span> — precis rätt! Rektangeln blir hel.';
+                            '</span> ger <span style="white-space:nowrap">summa ' + psum + '</span>, lika många som remsorna. Rektangeln blir hel.';
                     } else if (psum > b) {
                         var missing = psum - b;
                         note.innerHTML = 'Talparet ger <span style="white-space:nowrap">summa ' + psum +
-                            '</span>, men uttrycket har bara <span style="white-space:nowrap">' + b + ' remsor</span> — ' +
-                            missing + (missing === 1 ? ' ruta saknas' : ' rutor saknas') + ' (glappen är streckade).';
+                            '</span>, men uttrycket har bara <span style="white-space:nowrap">' + b + ' remsor</span>. ' +
+                            (missing === 1 ? 'En remsa' : missing + ' remsor') + ' saknas, se de streckade glappen.';
                     } else {
                         var over = b - psum;
                         note.innerHTML = 'Talparet ger <span style="white-space:nowrap">summa ' + psum +
-                            '</span>, men uttrycket har <span style="white-space:nowrap">' + b + ' remsor</span> — ' +
+                            '</span>, men uttrycket har <span style="white-space:nowrap">' + b + ' remsor</span>. ' +
                             over + (over === 1 ? ' remsa blir över' : ' remsor blir över') + ' och får inte plats.';
                     }
                 } else {
                     formelB.style.display = 'none';
-                    note.textContent = 'Välj ett talpar nedan och se om det bildar en hel rektangel utan glapp.';
+                    note.textContent = 'Välj ett talpar och se om rektangeln blir hel.';
                 }
             } else {
                 formelA.style.display = ''; formelB.style.display = ''; note.style.display = '';
-                katexInto(formelA, '(x+' + m + ')(x+' + n + ') = 0 \\iff x = ' + (-m) + ' \\ \\text{eller} \\ x = ' + (-n));
+                katexInto(formelA, fakTex(m, n) + ' = 0');
                 var x = state.xVal;
                 var prod = (x + m) * (x + n);
-                katexInto(formelB,
-                    '(' + fmtTex(x + m, 2) + ')(' + fmtTex(x + n, 2) + ') = ' + fmtTex(prod, 2));
+                katexInto(formelB, m === n ? 'x = -' + m : 'x_1 = -' + m + ' \\ \\text{ och } \\ x_2 = -' + n);
                 if (Math.abs(x + m) < 0.03) {
-                    note.innerHTML = 'Nu är sidan <span style="white-space:nowrap">(<em>x</em>+' + m + ') = 0</span> — arean (produkten) är noll!';
+                    note.innerHTML = 'Faktorn <span style="white-space:nowrap"><em>x</em> + ' + m + '</span> är noll. Då är hela produkten noll.' +
+                        (m === n ? ' Båda faktorerna är likadana, så det finns bara en rot.' : '');
                 } else if (Math.abs(x + n) < 0.03) {
-                    note.innerHTML = 'Nu är sidan <span style="white-space:nowrap">(<em>x</em>+' + n + ') = 0</span> — arean (produkten) är noll!';
+                    note.innerHTML = 'Faktorn <span style="white-space:nowrap"><em>x</em> + ' + n + '</span> är noll. Då är hela produkten noll.';
                 } else {
-                    note.textContent = 'Dra punkten mot en av rötterna och se sidan krympa mot noll.';
+                    note.textContent = 'Dra punkten mot en rot och se faktorn krympa mot noll.';
                 }
             }
         }
@@ -799,14 +818,14 @@
             actions.style.display = (state.step === 2 || state.step === 4) ? '' : 'none';
             assembleBtn.style.display = state.step === 2 ? '' : 'none';
             jumpM.style.display = state.step === 4 ? '' : 'none';
-            jumpN.style.display = state.step === 4 ? '' : 'none';
+            jumpN.style.display = state.step === 4 && expr().m !== expr().n ? '' : 'none';
             pairRow.style.display = state.step === 3 ? '' : 'none';
             controls.style.display = state.step === 4 ? '' : 'none';
 
             if (state.step === 2) assembleBtn.textContent = state.moveT2 >= 0.999 ? 'Plocka isär' : 'Pussla ihop';
             if (state.step === 4) {
-                jumpM.textContent = 'Hoppa till x = ' + fmtDisp(-expr().m, 0);
-                jumpN.textContent = 'Hoppa till x = ' + fmtDisp(-expr().n, 0);
+                jumpM.innerHTML = '<span>Hoppa till <em>x</em> = ' + fmtDisp(-expr().m, 0) + '</span>';
+                jumpN.innerHTML = '<span>Hoppa till <em>x</em> = ' + fmtDisp(-expr().n, 0) + '</span>';
             }
             if (state.step === 3) buildPairRow();
 
@@ -829,5 +848,5 @@
     var api = { mount: mount };
     window.VISUALISERINGAR['ma1c-2.4'] = api;
     window.VISUALISERINGAR['ma2c-2.2'] = api;
-    window.VISUALISERINGAR['ma2c-2.3'] = api;
+    window.VISUALISERINGAR['ma2c-2.3'] = { mount: function (el) { return mount(el, 4); } };
 })();

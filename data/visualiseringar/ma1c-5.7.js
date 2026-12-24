@@ -51,7 +51,6 @@
         var g = gcd(n, d);
         return { n: n / g, d: d / g };
     }
-    function fracPlain(n, d) { return n === 0 ? '0' : (n + '/' + d); }
     function fracTexSimplified(s) {
         if (s.n === 0) return '0';
         if (s.d === 1) return String(s.n);
@@ -205,7 +204,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -296,17 +295,17 @@
         var INSTR = {
             1: 'Påsen innehåller <em>röda</em> och <em>blå</em> kulor. Du drar en kula, noterar ' +
                'färgen, lägger den <em>eventuellt</em> tillbaka, och drar sedan en kula till. ' +
-               'Ändra antalet kulor och växla med/utan återläggning — sannolikheterna på ' +
+               'Ändra antalet kulor och växla mellan med och utan återläggning. Sannolikheterna på ' +
                'grenarna räknas om direkt.',
-            2: 'Klicka på ett <em>löv</em> (ett utfall längst till höger) — vägen dit lyser ' +
+            2: 'Klicka på ett <em>utfall</em> längst till höger, så lyser vägen dit ' +
                'grönt. Sannolikheten för en väg fås genom att <em>multiplicera</em> ' +
-               'sannolikheterna längs grenarna. Gissa själv först: blir P(röd, röd) större ' +
+               'sannolikheterna längs vägen. Gissa själv först: blir <em>P</em>(röd, röd) större ' +
                'eller mindre <em>utan</em> återläggning?',
             3: 'Välj en händelse som kan inträffa på flera sätt. Alla vägar som ger händelsen ' +
-               'lyser grönt — sannolikheten fås genom att <em>addera</em> vägarnas produkter.',
-            4: 'Ibland är det enklare att räkna ut motsatsen. Komplementet till "minst en röd" ' +
-               'är "ingen röd" — bara en väg (röd)! Jämför formlerna: <em>samma</em> svar, ' +
-               'färre uträkningar.'
+               'lyser grönt. Sannolikheten fås genom att <em>addera</em> vägarnas produkter.',
+            4: 'Ibland är det enklare att räkna ut motsatsen. Komplementet till ”minst en röd” ' +
+               'är ”ingen röd”, och dit leder bara en väg (den röda). Jämför formlerna: svaret blir ' +
+               'detsamma, med färre uträkningar.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -346,7 +345,7 @@
         var legRed = legendItem(COL.red, 'röd kula');
         var legBlue = legendItem(COL.blue, 'blå kula');
         var legPath = legendItem(COL.highlight, 'markerad väg');
-        var legComp = legendItem(COL.red, 'komplement (ej markerad)');
+        var legComp = legendItem(COL.red, 'vägen till komplementhändelsen');
         legend.appendChild(legRed);
         legend.appendChild(legBlue);
         legend.appendChild(legPath);
@@ -434,6 +433,9 @@
             return { stroke: COL.axis, width: 1.4 };
         }
 
+        // Större text på smal skärm (vis-smal.js)
+        function forstoring() { return window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 13) : 1; }
+
         // ── Rita påsen med kulor ─────────────────────────────────────
         function drawBag(svgRoot) {
             svgRoot.appendChild(svgEl('rect', {
@@ -447,7 +449,7 @@
             svgRoot.appendChild(svgEl('circle', { cx: BAG_CX, cy: BAG.y - 10, r: 2.6, fill: COL.axis }));
 
             var total = state.red + state.blue;
-            var cols = Math.min(4, total);
+            var cols = Math.min(3, total);
             var rows = Math.ceil(total / cols);
             var spacing = 24;
             var startX = BAG_CX - (cols - 1) * spacing / 2;
@@ -458,7 +460,13 @@
                 var color = i < state.red ? COL.red : COL.blue;
                 svgRoot.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 8, fill: color, stroke: 'rgba(15,22,32,0.35)', 'stroke-width': 1 }));
             }
-            svgRoot.appendChild(svgMixText(
+            if (forstoring() > 1.2) {        // tre korta rader på smal skärm
+                [[{ t: state.red + ' röda', fill: COL.red }], [{ t: '+ ' + state.blue + ' blå', fill: COL.blue }],
+                 [{ t: '= ' + total + ' kulor', fill: COL.axis }]].forEach(function (r, j) {
+                    svgRoot.appendChild(svgMixText(
+                        { x: BAG_CX - 40, y: BAG.y + BAG.h + 24 + 22 * j, 'font-size': 13, 'text-anchor': 'start' }, r));
+                });
+            } else svgRoot.appendChild(svgMixText(
                 { x: BAG_CX, y: BAG.y + BAG.h + 20, 'font-size': 13, 'text-anchor': 'middle' },
                 [
                     { t: String(state.red), fill: COL.red }, { t: ' röda + ', fill: COL.axis },
@@ -504,20 +512,32 @@
             }));
 
             function branchLabel(x1, y1, x2, y2, txt, color) {
-                var mx = (x1 + x2) / 2, dy = y2 - y1;
-                var ly = (y1 + y2) / 2 + (dy < 0 ? -9 : 16);
-                svgRoot.appendChild(svgEl('text', { x: mx, y: ly, 'font-size': 13, 'text-anchor': 'middle', fill: color }))
-                    .textContent = txt;
+                // Bråket står vinkelrätt ut från grenens mitt: ovanför en gren
+                // som går uppåt, under en som går nedåt.
+                var fs = 13 * forstoring(), rader = txt.t === 0 ? ['0'] : [String(txt.t), String(txt.n)];
+                var hb = Math.max(rader[0].length, (rader[1] || '').length) * fs * 0.31 + 2;
+                var hh = rader.length === 2 ? fs * 1.02 : fs * 0.4;
+                var dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+                var nx = Math.abs(dy) / len, ny = Math.abs(dx) / len, d = 5 + nx * hb + ny * hh;
+                var cx = (x1 + x2) / 2 - nx * d, cy = (y1 + y2) / 2 + (dy < 0 ? -ny : ny) * d;
+                function rad(t, y) {
+                    svgRoot.appendChild(svgEl('text', { x: cx, y: y, 'font-size': fs, 'text-anchor': 'middle', fill: color, 'data-fast': '' }))
+                        .textContent = t;
+                }
+                if (rader.length === 1) { rad('0', cy + fs * 0.35); return; }
+                rad(rader[0], cy - fs * 0.24);
+                rad(rader[1], cy + fs * 0.96);
+                svgRoot.appendChild(svgEl('line', { x1: cx - hb, y1: cy, x2: cx + hb, y2: cy, stroke: color, 'stroke-width': 1.3 }));
             }
             var t = totals();
-            branchLabel(ROOT.x, ROOT.y, L1.red.x, L1.red.y, fracPlain(state.red, t.total), COL.red);
-            branchLabel(ROOT.x, ROOT.y, L1.blue.x, L1.blue.y, fracPlain(state.blue, t.total), COL.blue);
+            branchLabel(ROOT.x, ROOT.y, L1.red.x, L1.red.y, { t: state.red, n: t.total }, COL.red);
+            branchLabel(ROOT.x, ROOT.y, L1.blue.x, L1.blue.y, { t: state.blue, n: t.total }, COL.blue);
 
             // Nivå 1-noder + etiketter
             svgRoot.appendChild(svgEl('circle', { cx: L1.red.x, cy: L1.red.y, r: 6, fill: COL.red, stroke: 'rgba(15,22,32,0.4)', 'stroke-width': 1 }));
             svgRoot.appendChild(svgEl('circle', { cx: L1.blue.x, cy: L1.blue.y, r: 6, fill: COL.blue, stroke: 'rgba(15,22,32,0.4)', 'stroke-width': 1 }));
-            svgRoot.appendChild(svgEl('text', { x: L1.red.x, y: L1.red.y - 13, 'font-size': 13, 'text-anchor': 'middle', fill: COL.red })).textContent = 'röd';
-            svgRoot.appendChild(svgEl('text', { x: L1.blue.x, y: L1.blue.y - 13, 'font-size': 13, 'text-anchor': 'middle', fill: COL.blue })).textContent = 'blå';
+            svgRoot.appendChild(svgEl('text', { x: L1.red.x - 6, y: L1.red.y - 13, 'font-size': 13, 'text-anchor': 'middle', fill: COL.red })).textContent = 'röd';
+            svgRoot.appendChild(svgEl('text', { x: L1.blue.x - 6, y: L1.blue.y + 24, 'font-size': 13, 'text-anchor': 'middle', fill: COL.blue })).textContent = 'blå';
 
             // Nivå 2-grenar + löv
             LEAF_ORDER.forEach(function (key) {
@@ -530,7 +550,7 @@
                 }));
                 var f = leafFrac(key);
                 var branchColor = m.c2 === 'red' ? COL.red : COL.blue;
-                branchLabel(from.x, from.y, to.x, to.y, fracPlain(f.n2, f.d2), branchColor);
+                branchLabel(from.x, from.y, to.x, to.y, { t: f.n2, n: f.d2 }, branchColor);
 
                 var nodeColor = m.c2 === 'red' ? COL.red : COL.blue;
                 svgRoot.appendChild(svgEl('circle', { cx: to.x, cy: to.y, r: 5, fill: nodeColor, stroke: 'rgba(15,22,32,0.4)', 'stroke-width': 1 }));
@@ -576,7 +596,7 @@
                     note.textContent = '';
                 } else {
                     formelA.textContent = '';
-                    note.textContent = 'Klicka på ett löv i trädet för att se dess sannolikhet.';
+                    note.textContent = 'Klicka på ett utfall i trädet för att se dess sannolikhet.';
                 }
                 formelB.textContent = '';
             } else if (state.step === 3) {
@@ -592,7 +612,7 @@
             } else if (state.step === 4) {
                 katexInto(formelA, buildSumTex('minst en röd', ['RR', 'RB', 'BR']));
                 katexInto(formelB, buildComplementTex());
-                note.innerHTML = 'Samma svar som med addition i steg 3 — men färre uträkningar!';
+                note.innerHTML = 'Samma svar som med addition i steg 3, men färre uträkningar!';
             } else {
                 formelA.textContent = ''; formelB.textContent = ''; note.textContent = '';
             }

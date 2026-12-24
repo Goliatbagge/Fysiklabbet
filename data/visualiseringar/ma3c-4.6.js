@@ -1,4 +1,4 @@
-/* ma3c-4.6.js — visualisering: "Extremvärdesfabriken — lådan" (extremvärdes-
+/* ma3c-4.6.js, visualisering: "Lådan med störst volym" (extremvärdes-
  * problem löst med derivata). Hör till ma3c-4.6 (extremvärdesproblem),
  * ma3c-4.7 (samma sorts problem grafiskt) och ma4-2.9 (repetition).
  *
@@ -34,9 +34,11 @@
         var s = v.toFixed(d);
         if (parseFloat(s) === 0) return '0';
         if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
-        return s.replace('.', ',');
+        return tusen(s).replace('.', ',').replace('-', '−');
     }
-    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
+    // tusentalsgrupp med hårt mellanslag
+    function tusen(s) { return s.replace(/\B(?=(\d{3})+(?!\d))/, '\u00A0'); }
+    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}').replace('−', '-').replace('\u00A0', '\\,'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
     var SVGNS = 'http://www.w3.org/2000/svg';
@@ -81,8 +83,7 @@
         cutFill: 'rgba(31,37,48,0.09)',
         cutStroke: 'rgba(31,37,48,0.55)',
         boxFront: '#cdae82',
-        boxSide: '#a9895d',
-        boxInterior: 'rgba(90,64,38,0.5)'
+        boxSide: '#a9895d'
     };
 
     // ── Matematisk modell ──────────────────────────────────────────────
@@ -92,6 +93,7 @@
     var uid = 0;
 
     function mount(el) {
+        var myId = uid++;
         // ── Tillstånd ─────────────────────────────────────────────────
         var X_MIN = 0.5, X_MAX = 11.5, X_STEP = 0.1;
         var state = { x: 2, step: 1, showCurve: false, guess: null };
@@ -99,11 +101,11 @@
         var lastTrailX = null;
 
         // ── Geometri: huvudscen (ark + låda) ─────────────────────────
-        var W = 560, H = 270;
-        var SX0 = 45, SY0 = 50, SS = 170, S1 = SS / 24;              // arket
-        var BZX = 300, BZY = 50, BZW = 245, BZH = 170;                // lådans zon
+        var W = 480, H = 270;
+        var SX0 = 42, SY0 = 46, SS = 168, S1 = SS / 24;              // arket
+        var BZX = 236, BZY = 46, BZW = 236, BZH = 168;                // lådans zon
         var BOX_CX = BZX + BZW / 2;
-        var S2 = 7.5, BK = 0.42, BANG = 35 * Math.PI / 180;
+        var S2 = 7.2, BK = 0.42, BANG = 35 * Math.PI / 180;
         var BCOS = Math.cos(BANG), BSIN = Math.sin(BANG);
 
         function boxGeom(b, hgt) {
@@ -121,19 +123,19 @@
         }
 
         // ── Geometri: mätdiagram (x, V) ───────────────────────────────
-        var H2 = 250, L = 56, R = 16, T2 = 16, B2 = 34;
+        var H2 = 270, L = 52, R = 18, T2 = 22, B2 = 14;
         var PW = W - L - R, PH2 = H2 - T2 - B2;
-        var GXMIN = -0.6, GXMAX = 12.8, GYMIN = -70, GYMAX = 1150;
+        var GXMIN = -0.6, GXMAX = 12.8, GYMIN = -130, GYMAX = 1150;
         function GX(x) { return L + (x - GXMIN) / (GXMAX - GXMIN) * PW; }
         function GY(y) { return T2 + (GYMAX - y) / (GYMAX - GYMIN) * PH2; }
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Extremvärdesfabriken — lådan';
+        title.textContent = 'Lådan med störst volym';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -147,8 +149,8 @@
         var domainNote = document.createElement('div');
         domainNote.className = 'lab-vis-note';
         domainNote.style.color = 'var(--lab-ink-soft)';
-        domainNote.innerHTML = 'Definitionsmängden: 0 &lt; <em>x</em> &lt; 12 — för litet <em>x</em> blir lådan en tunn ' +
-            'bricka, för stort <em>x</em> en smal, hög pelare (ingen botten kvar).';
+        domainNote.innerHTML = 'Lådan går att vika om 0 &lt; <em>x</em> &lt; 12. Är <em>x</em> litet blir den låg och bred, ' +
+            'och är <em>x</em> stort blir den hög och smal.';
         card.appendChild(domainNote);
 
         var scene = document.createElement('div');
@@ -161,8 +163,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Ett kvadratiskt kartongark där fyra hörnkvadrater med sidan x klipps bort. ' +
-                'Dra i hörnet eller x-glidaren för att ändra x — lådan till höger visar resultatet, ' +
-                'och dess volym uppdateras live.'
+                'Till höger visas den färdiga lådan och dess volym.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -187,7 +188,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Koordinatsystem med x på den vågräta axeln och volymen V på den lodräta. ' +
-                'Varje x-värde du provar prickas in som en mätpunkt.'
+                'Varje x-värde du prövar blir en punkt.'
         });
         svg2.classList.add('lab-graf-svg');
         svg2.style.cursor = 'default';
@@ -227,18 +228,19 @@
         // ── Steg-knappar ──────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Bygg lådan' },
-            { n: 2, label: '2 · Dina mätpunkter' },
-            { n: 3, label: '3 · Derivatan pekar ut toppen' }
+            { n: 2, label: '2 · Dina punkter' },
+            { n: 3, label: '3 · Derivatan' }
         ];
+        var VP = '<span style="white-space:nowrap"><em>V</em>&thinsp;′(<em>x</em>)</span>';
         var INSTR = {
-            1: 'Fyra kvadrater med sidan <em>x</em> klipps bort i hörnen på kartongarket, och kanterna viks ' +
-               'upp till en låda utan lock. Dra i hörnet (eller <em>x</em>-glidaren) och se lådan — och dess ' +
-               'volym — ändras.',
-            2: 'Varje <em>x</em>-värde du provar prickas in här nedanför som en mätpunkt (<em>x</em>, <em>V</em>). ' +
-               'Testa minst fem olika värden på <em>x</em> — vilket mönster anar du? Tryck sedan på ' +
-               '"Rita hela kurvan".',
-            3: 'Derivatan <em>V</em>′(<em>x</em>) är kurvans lutning. Dra <em>x</em> och se tangenten svänga — ' +
-               'i toppen är den vågrät, och <em>V</em>′(<em>x</em>) = 0.'
+            1: 'Fyra kvadrater med sidan <em>x</em> cm klipps bort i hörnen på ett kartongark, och ' +
+               'kanterna viks upp till en låda utan lock. Dra i den blå punkten eller i glidaren och se ' +
+               'hur lådan och volymen ändras.',
+            2: 'Varje <em>x</em>-värde du prövar blir en punkt i koordinatsystemet. Pröva minst fem ' +
+               'olika värden. Var ser volymen ut att vara störst? Tryck sedan på ' +
+               '<strong>Rita hela kurvan</strong>.',
+            3: 'Derivatan ' + VP + ' är tangentens lutning. Dra i glidaren tills tangenten ' +
+               'blir vågrät. Där är <span style="white-space:nowrap"><em>V</em>&thinsp;′(<em>x</em>) = 0</span>.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -264,8 +266,8 @@
             return span;
         }
         var legCurve = legendItem(COL.curve, '<em>V</em>(<em>x</em>) = lådans volym');
-        var legPoints = legendItem(COL.secant, 'dina mätpunkter');
-        var legTangent = legendItem(COL.tangent, 'tangent — vågrät i toppen');
+        var legPoints = legendItem(COL.secant, 'dina punkter');
+        var legTangent = legendItem(COL.tangent, 'tangenten');
         legend.appendChild(legCurve);
         legend.appendChild(legPoints);
         legend.appendChild(legTangent);
@@ -273,7 +275,7 @@
         // ── Gissa-först (steg 1) ──────────────────────────────────────
         var guessLbl = document.createElement('span');
         guessLbl.textContent = 'Gissa: vilket x ger störst volym?';
-        guessLbl.style.fontSize = '13.5px';
+        guessLbl.style.fontSize = '15px';
         guessLbl.style.color = 'var(--lab-ink-soft)';
         guessRow.appendChild(guessLbl);
         var guessBtns = {};
@@ -311,7 +313,7 @@
         var clearTrailBtn = document.createElement('button');
         clearTrailBtn.type = 'button';
         clearTrailBtn.className = 'lab-btn lab-btn-quiet';
-        clearTrailBtn.textContent = 'Rensa mätpunkter';
+        clearTrailBtn.textContent = 'Rensa punkterna';
         clearTrailBtn.addEventListener('click', function () {
             trail = []; lastTrailX = null; state.showCurve = false; update();
         });
@@ -353,14 +355,14 @@
                 if (!isFinite(v)) return;
                 set(clampNum(v, min, max));
                 if (from !== 'slider') slider.value = get();
-                if (from !== 'field') field.value = fmt(get(), decimals).replace(',', '.');
+                if (from !== 'field') field.value = get().toFixed(decimals);
                 paint();
                 update();
             }
             slider.addEventListener('input', function () { apply(parseFloat(slider.value), 'slider'); });
             field.addEventListener('input', function () { apply(parseFloat(String(field.value).replace(',', '.')), 'field'); });
             field.addEventListener('blur', function () {
-                field.value = fmt(get(), decimals).replace(',', '.');
+                field.value = get().toFixed(decimals);
             });
             paint();
             lbl.appendChild(slider);
@@ -370,7 +372,7 @@
             return {
                 sync: function () {
                     slider.value = get();
-                    field.value = fmt(get(), decimals).replace(',', '.');
+                    field.value = get().toFixed(decimals);
                     paint();
                 }
             };
@@ -387,7 +389,7 @@
         var reset = document.createElement('button');
         reset.type = 'button';
         reset.className = 'lab-graf-reset';
-        reset.textContent = 'Återställ';
+        reset.textContent = 'Börja om';
         reset.addEventListener('click', function () {
             state.x = 2; state.step = 1; state.showCurve = false; state.guess = null;
             trail = []; lastTrailX = null;
@@ -428,10 +430,10 @@
             var x = state.x, cs = x * S1, b = 24 - 2 * x;
 
             // Zonrubriker
-            svg.appendChild(svgEl('text', { x: SX0 + SS / 2, y: 24, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.axis }))
-                .textContent = 'Kartongarket (24 × 24 cm)';
-            svg.appendChild(svgEl('text', { x: BOX_CX, y: 24, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.axis }))
-                .textContent = 'Lådan du bygger';
+            svg.appendChild(svgEl('text', { x: SX0 + SS / 2, y: 24, 'font-size': 15, 'text-anchor': 'middle', fill: COL.axis }))
+                .textContent = '24 cm × 24 cm';
+            svg.appendChild(svgEl('text', { x: BOX_CX, y: 24, 'font-size': 15, 'text-anchor': 'middle', fill: COL.axis }))
+                .textContent = 'Lådan';
 
             // Sheet: outer square
             svg.appendChild(svgEl('rect', { x: SX0, y: SY0, width: SS, height: SS, fill: 'none', stroke: COL.axis, 'stroke-width': 1.8 }));
@@ -450,13 +452,13 @@
             var vdX = SX0 - 15;
             svg.appendChild(svgEl('line', { x1: vdX, y1: SY0, x2: vdX, y2: SY0 + cs, stroke: COL.axis, 'stroke-width': 1.2 }));
             if (cs >= 18) { svg.appendChild(arrowUp(vdX, SY0)); svg.appendChild(arrowDown(vdX, SY0 + cs)); }
-            svg.appendChild(svgVarText({ x: vdX - 8, y: SY0 + cs / 2 + 4, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: vdX - 8, y: SY0 + cs / 2 + 5, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
 
             // Måttlinje: 24 − 2x (horisontell, under arket)
             var hdY = SY0 + SS + 14;
             svg.appendChild(svgEl('line', { x1: SX0 + cs, y1: hdY, x2: SX0 + SS - cs, y2: hdY, stroke: COL.axis, 'stroke-width': 1.2 }));
             if (innerSide >= 18) { svg.appendChild(arrowLeft(hdY, SX0 + cs)); svg.appendChild(arrowRight(hdY, SX0 + SS - cs)); }
-            svg.appendChild(svgVarText({ x: SX0 + SS / 2, y: hdY + 15, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis }, ['24 − 2', '*x']));
+            svg.appendChild(svgVarText({ x: SX0 + SS / 2, y: hdY + 20, 'font-size': 16, 'text-anchor': 'middle', fill: COL.axis }, ['24 − 2', '*x']));
 
             // Dragbart hörn (inre fold-hörn uppe till vänster)
             var hx = SX0 + cs, hy = SY0 + cs;
@@ -472,19 +474,29 @@
 
             // Lådan (parallellprojektion)
             var g = boxGeom(b, x);
-            svg.appendChild(svgEl('polygon', { points: polyPts([g.A2, g.B2, g.C2, g.D2]), fill: COL.boxInterior, stroke: 'none' }));
+            // insidan genom öppningen: botten, bakre och vänstra sidan (inget lock)
+            var opId = 'lab-vis-oppning-' + myId;
+            var opDefs = svgEl('defs'), opClip = svgEl('clipPath', { id: opId });
+            opClip.appendChild(svgEl('polygon', { points: polyPts([g.A2, g.B2, g.C2, g.D2]) }));
+            opDefs.appendChild(opClip);
+            svg.appendChild(opDefs);
+            var inne = svgEl('g', { 'clip-path': 'url(#' + opId + ')' });
+            [[[g.A, g.B, g.C, g.D], '#e6d3b3'], [[g.D, g.C, g.C2, g.D2], '#b79a70'], [[g.A, g.D, g.D2, g.A2], '#9c8058']].forEach(function (p) {
+                inne.appendChild(svgEl('polygon', { points: polyPts(p[0]), fill: p[1], stroke: COL.axis, 'stroke-width': 1, 'stroke-linejoin': 'round' }));
+            });
+            svg.appendChild(inne);
             svg.appendChild(svgEl('polygon', { points: polyPts([g.B, g.C, g.C2, g.B2]), fill: COL.boxSide, stroke: COL.axis, 'stroke-width': 1.4 }));
             svg.appendChild(svgEl('polygon', { points: polyPts([g.A, g.B, g.B2, g.A2]), fill: COL.boxFront, stroke: COL.axis, 'stroke-width': 1.4 }));
             svg.appendChild(svgEl('polyline', { points: polyPts([g.A2, g.B2, g.C2, g.D2, g.A2]), fill: 'none', stroke: COL.axis, 'stroke-width': 1.2 }));
 
             // Live V(x)-etikett under lådan
             svg.appendChild(svgVarText(
-                { x: BOX_CX, y: 238, 'font-size': 15, 'text-anchor': 'middle', fill: COL.curve },
+                { x: BOX_CX, y: 248, 'font-size': 17, 'text-anchor': 'middle', fill: COL.curve },
                 ['*V', '(', '*x', ') = ' + fmt(V(x), 1) + ' cm³']));
         }
 
         // ── Rita mätdiagrammet (steg 2+) ──────────────────────────────
-        var clipId = 'lab-vis-clip-' + (uid++);
+        var clipId = 'lab-vis-clip-' + myId;
         function drawGraph() {
             while (svg2.firstChild) svg2.removeChild(svg2.firstChild);
             var axisY = GY(0), axisX = GX(0), i;
@@ -500,14 +512,14 @@
             svg2.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg2.appendChild(svgEl('line', { x1: axisX, y1: T2 + PH2, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg2.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg2.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg2.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*V']));
+            svg2.appendChild(svgVarText({ x: W - 4, y: axisY - 9, 'font-size': 15, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg2.appendChild(svgVarText({ x: axisX + 10, y: 20, 'font-size': 15, 'text-anchor': 'start', fill: COL.axis }, ['*V']));
 
-            for (i = 0; i <= 12; i += 2) {
-                svg2.appendChild(svgVarText({ x: GX(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
+            for (i = 2; i <= 12; i += 2) {
+                svg2.appendChild(svgVarText({ x: GX(i), y: axisY + 18, 'font-size': 13.5, 'text-anchor': 'middle', fill: COL.tick }, [String(i)]));
             }
             for (i = 200; i <= 1000; i += 200) {
-                svg2.appendChild(svgVarText({ x: axisX - 6, y: GY(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(i)]));
+                svg2.appendChild(svgVarText({ x: axisX - 6, y: GY(i) + 4.5, 'font-size': 13.5, 'text-anchor': 'end', fill: COL.tick }, [tusen(String(i))]));
             }
 
             var defs = svgEl('defs');
@@ -520,8 +532,8 @@
 
             // Nollställe x = 4 (steg 3)
             if (state.step === 3) {
-                g.appendChild(svgEl('line', { x1: GX(4), y1: T2, x2: GX(4), y2: T2 + PH2, stroke: COL.tangent, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }));
-                svg2.appendChild(svgVarText({ x: GX(4) + 8, y: T2 + 13, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.tangent }, ['*x', ' = 4']));
+                g.appendChild(svgEl('line', { x1: GX(4), y1: T2, x2: GX(4), y2: GY(0), stroke: COL.tangent, 'stroke-width': 1.4, 'stroke-dasharray': '6 4' }));
+                svg2.appendChild(svgVarText({ x: GX(4) + 8, y: T2 + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.tangent }, ['*x', ' = 4']));
             }
 
             // Hela kurvan V(x) (upplåst efter minst 5 mätpunkter)
@@ -559,26 +571,23 @@
             if (state.step === 3) {
                 katexInto(formelRows[0], "V(x) = x(24-2x)^2 = 4x^3 - 96x^2 + 576x");
                 katexInto(formelRows[1], "V'(x) = 12x^2 - 192x + 576");
-                katexInto(formelRows[2], "V'(x) = 0 \\Leftrightarrow x^2 - 16x + 48 = 0 \\Leftrightarrow x = 4 \\text{ eller } x = 12");
-                katexInto(formelRows[3], "0 < x < 12 \\;\\Rightarrow\\; x = 4 \\text{ är den relevanta lösningen}");
-                katexInto(formelRows[4], "V''(x) = 24x - 192 \\;\\Rightarrow\\; V''(4) = -96 < 0 \\;\\Rightarrow\\; \\text{maximipunkt}");
-                katexInto(formelRows[5], "V(4) = 4\\cdot(24-2\\cdot4)^2 = 4\\cdot16^2 = 1024\\ \\mathrm{cm}^3");
+                katexInto(formelRows[2], "V'(x) = 0 \\text{ ger } x = 4 \\text{ eller } x = 12");
+                katexInto(formelRows[3], "0 < x < 12 \\text{ ger } x = 4");
+                katexInto(formelRows[4], "V''(4) = 24\\cdot 4 - 192 = -96 < 0");
+                katexInto(formelRows[5], "V(4) = 4\\cdot(24-2\\cdot4)^2 = 4\\cdot16^2 = 1\\,024\\ \\mathrm{cm}^3");
                 var xT = fmtTex(state.x, 1), vpT = fmtTex(Vp(state.x), 1);
                 katexInto(formelLive, "V'(" + xT + ") = " + vpT);
 
                 var vpFmt = fmt(Vp(state.x), 1);
                 var signSentence;
-                if (vpFmt === '0') signSentence = 'Precis här är lutningen noll — det här är toppen! <em>V</em>′(<em>x</em>) = 0.';
-                else if (Vp(state.x) > 0) signSentence = '<em>V</em>′(<em>x</em>) &gt; 0 — volymen växer fortfarande när <em>x</em> ökar.';
-                else signSentence = '<em>V</em>′(<em>x</em>) &lt; 0 — volymen minskar. Du har redan passerat toppen.';
+                if (vpFmt === '0') signSentence = VP + ' = 0. Tangenten är vågrät, och volymen är som störst.';
+                else if (Vp(state.x) > 0) signSentence = VP + ' &gt; 0. Volymen ökar när <em>x</em> ökar.';
+                else signSentence = VP + ' &lt; 0. Volymen minskar när <em>x</em> ökar.';
 
                 var guessSentence = '';
-                if (state.guess === 'mitt') {
-                    guessSentence = 'Din gissning stämde: bäst är ett mellanvärde, <em>x</em> = 4 cm, med volymen 1024 cm³.';
-                } else if (state.guess) {
-                    var word = state.guess === 'litet' ? 'ett litet x' : 'ett stort x';
-                    guessSentence = 'Du gissade ' + word + ' — men bäst är faktiskt ett mellanvärde: <em>x</em> = 4 cm ' +
-                        '(volymen 1024 cm³). Varken en tunn bricka eller en smal, hög låda rymmer mest.';
+                if (vpFmt === '0' && state.guess) {
+                    guessSentence = 'Du gissade på ett ' + (state.guess === 'mitt' ? 'mellanstort' : state.guess === 'litet' ? 'litet' : 'stort') +
+                        ' <em>x</em>. Volymen är störst när <em>x</em> = 4 cm.';
                 }
                 note.innerHTML = signSentence + (guessSentence ? '<br>' + guessSentence : '');
             } else {
@@ -605,7 +614,7 @@
             drawCurveBtn.disabled = trail.length < 5;
             drawCurveBtn.style.opacity = drawCurveBtn.disabled ? '0.45' : '1';
             drawCurveBtn.style.cursor = drawCurveBtn.disabled ? 'default' : 'pointer';
-            drawCurveBtn.title = drawCurveBtn.disabled ? 'Prova minst 5 olika x-värden först' : '';
+            drawCurveBtn.title = drawCurveBtn.disabled ? 'Pröva minst 5 olika x-värden först' : '';
 
             drawMain();
             if (state.step >= 2) drawGraph();

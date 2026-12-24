@@ -2085,6 +2085,13 @@ button.lab-card-disabled { pointer-events: none; }
         min-width: 0;
     }
 
+    /* Teckentabeller och andra tabeller med minst sex kolumner: ännu tätare,
+       så att sista kolumnen syns utan att man drar i tabellen. */
+    .lab-tabell table:has(th:nth-child(6)) th,
+    .lab-tabell table:has(th:nth-child(6)) td {
+        padding: 6px 6px;
+    }
+
     .lab-tabell {
         margin: 14px 0 18px;
         padding-bottom: 2px;
@@ -2112,6 +2119,17 @@ button.lab-card-disabled { pointer-events: none; }
         background: rgba(15, 22, 32, 0.28);
         border-radius: 3px;
     }
+}
+
+/* Tabellen är bredare än spalten: tätare celler (sätts av formelpassning.js) */
+.lab-tabell.tabell-tat.tabell-tat > table th,
+.lab-tabell.tabell-tat.tabell-tat > table td {
+    padding: 6px 4px;
+}
+
+.lab-tabell.tabell-tatast.tabell-tatast > table th,
+.lab-tabell.tabell-tatast.tabell-tatast > table td {
+    padding: 6px 2px;
 }
 
 /* Matematik-placeholder */
@@ -2688,7 +2706,10 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     margin: 6px 0 max(0px, calc(8px - var(--katex-luft-botten)));
 }
 @media (max-width: 600px) {
-    .lab-block-sammanfattning { grid-template-columns: 1fr; }
+    /* minmax(0, …): ett långt ord eller märkningen "Fördjupning" får inte
+       göra kolumnen bredare än rutan (då klipptes korten av till höger) */
+    .lab-block-sammanfattning { grid-template-columns: minmax(0, 1fr); }
+    .lab-block-sammanfattning > .lab-block-title { flex-wrap: wrap; row-gap: 0.7em; }
 }
 
 /* Bild — streckad ram, platshållare */
@@ -2987,6 +3008,14 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     display: flex;
     flex-direction: column;
     gap: 5px;
+}
+/* På en smal yta skulle knapparna skymma kurvan: lägg dem under grafen */
+.lab-graf-scene.is-smal .lab-graf-zoom {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    margin: 4px 0 6px;
 }
 .lab-graf-zbtn {
     width: 28px;
@@ -3308,6 +3337,30 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     padding: 26px clamp(16px, 4vw, 48px) 48px;
 }
 
+/* Telefon: ramarna runt avsnittet tog hälften av bredden, och scenen blev
+   180 px bred. Kortet går därför nästan ut i skärmens kanter. Rubriken får
+   plats bredvid fullskärmsknappen. Texten i scenen: vis-smal.js. */
+@media (max-width: 600px) {
+    .lab-vis-host { margin-inline: calc(50% - 50vw + 8px); }
+    .lab-vis-host:fullscreen { padding: 8px 8px 32px; }
+    .lab-vis-host .lab-graf-card { padding: 14px 8px 12px; }
+    .lab-vis-host .lab-graf-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 34px;
+        margin: 0 46px 10px;
+        font-size: 20px;
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+    .lab-pres .lab-pres-vis { padding-inline: 8px; }
+    .lab-pres-vis .lab-vis-host { margin-inline: 0; }
+    .lab-vis-instr { padding: 0 6px; }
+    .lab-vis-step { padding: 7px 11px; }
+    .lab-vis-steps { gap: 6px; }
+}
+
 /* ── Visualisering i presentationsläget ───────────────────────────────
    Ett eget lager ovanpå presentationen (öppnas från nedre listen).
    Presentationen är redan i fullskärm → lagret är stort och rent;
@@ -3456,6 +3509,11 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
 .katex {
     white-space: nowrap;
 }
+/* Undantag: en formel som är bredare än hela spalten får brytas efter
+   likhetstecknen (klasserna sätts av formelpassning.js). */
+.katex.bred-inline { white-space: normal; }
+.katex.bred-inline .inline-led { white-space: nowrap; }
+.katex.bred-inline .inline-led.far-brytas { white-space: normal; }
 /* Öppningsparentes + efterföljande inline-formel limmas ihop (sätts i
    restoreMath) så att "(" aldrig blir ensam kvar i radslutet. */
 .math-paren {
@@ -3467,6 +3525,12 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
    mellanslag. Bokstaven får ALDRIG bli ensam kvar i radslutet. */
 .delupp-bokstav {
     white-space: nowrap;
+}
+/* Luckan mellan deluppgifter på samma rad ("a) …   b) …", &emsp;&emsp; i
+   källan, sätts i radbrytning.js). Ett vanligt mellanslag försvinner när
+   raden bryts just där, så att nästa bokstav börjar vid vänsterkanten. */
+.delupp-lucka {
+    word-spacing: 1.75em;
 }
 /* Variabel + bindestreck + efterled ("$x$-termen", "<em>pq</em>-formeln")
    limmas ihop (sätts i restoreMath) — annars kan raden brytas efter
@@ -3580,6 +3644,15 @@ body.laborans :not(pre) > code {
 :is(.lab-article-body-inline, .lab-ovning-question, .lab-exit-why-text) :is(p, div, figure, li, td) > svg {
     max-width: 100%;
     height: auto;
+}
+
+/* makeDiagram i data/ovningar.js ger varje diagram i två former. Den smala
+   (300 bred, större text) har display:none i sin style och visas bara på en
+   smal skärm, i stället för den breda. "screen" gör att utskrift alltid
+   får den breda. */
+@media screen and (max-width: 600px) {
+    svg.dia-bred { display: none !important; }
+    svg.dia-smal { display: block !important; }
 }
 
 /* Deluppgifter (a-, b-, c-uppgifter) i exempel — radas upp i en två-
@@ -4149,8 +4222,27 @@ body.laborans u .lab-term {
     gap: 12px;
     flex: none;
 }
+/* Mobil: ett långt ord i rubriken ("funktionsvärden") trängde ut ikonen
+   genom rutans kant, och korta rubriker bröts på tre eller fyra rader.
+   Ryms rubriken inte på en rad bredvid nivån och ikonen får den hela
+   bredden, och nivån och ikonen hamnar på raden under. */
+@media (max-width: 600px) {
+    .lab-block-title.har-hjalpmedel {
+        flex-wrap: wrap;
+        gap: 14px 12px;
+    }
+    .lab-block-title.har-hjalpmedel > span:first-child {
+        min-width: 0;
+        max-width: 100%;
+        hyphens: auto;
+        overflow-wrap: break-word;
+    }
+}
 /* Negativ marginal: ikonen får inte göra rubrikraden högre. */
 .lab-block-title .hjalpmedel-ikon { margin: -8px -4px; letter-spacing: normal; }
+@media (max-width: 600px) {
+    .lab-block-title.har-hjalpmedel .hjalpmedel-ikon { margin: -4px 0; }
+}
 .lab-block-title-tom { display: flex; justify-content: flex-end; min-height: 16px; }
 
 .lab-ovning-question {
@@ -4809,6 +4901,7 @@ body.laborans u .lab-term {
     gap: 18px;
     min-height: 16vh;
     transition: min-height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    container-type: inline-size;
 }
 
 .lab-pres.at-title .lab-pres-title { min-height: 80vh; }
@@ -4824,7 +4917,12 @@ body.laborans u .lab-term {
     transition: font-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.lab-pres.at-title .lab-pres-title h1 { font-size: clamp(54px, 7.5vw, 104px); }
+/* Ett långt ord ("tredjegradsekvationer") gick utanför skärmens högerkant.
+   Storleken begränsas därför så att det längsta ordet ryms i spalten:
+   ett tecken är cirka 0,51 em brett, 0,55 ger lite marginal. */
+.lab-pres.at-title .lab-pres-title h1 {
+    font-size: min(clamp(54px, 7.5vw, 104px), calc(100cqw / (var(--langsta-ord, 10) * 0.55)));
+}
 
 .lab-pres-rule {
     width: 64px;
@@ -4890,7 +4988,7 @@ body.laborans u .lab-term {
     gap: 14px;
 }
 @media (max-width: 600px) {
-    .lab-pres .lab-block-sammanfattning { grid-template-columns: 1fr; }
+    .lab-pres .lab-block-sammanfattning { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Dölj allt tills stegen är uppbyggda (undviker blink av hela texten) */
@@ -5855,3 +5953,11 @@ body.laborans .jul-knapp:focus-visible { outline-color: #fff6ea; }
 }
 .jul-knapp[aria-checked="true"] .jul-knapp-spar { background: #2f8a55; }
 .jul-knapp[aria-checked="true"] .jul-knapp-spar::after { transform: translateX(22px); }
+
+/* Exponenter och index på lågupplösta skärmar (projektorer, externa skärmar
+   utan skalning): KaTeX tunna minustecken bleknar nästan bort i x⁻¹ när ett
+   streck är tunnare än en pixel. En tunn kontur i textens egen färg gör det
+   synligt. Från 125 % skalning och på telefoner behövs den inte. */
+@media (max-resolution: 1.2dppx) {
+    .katex .msupsub .mtight { -webkit-text-stroke: 0.3px currentColor; }
+}

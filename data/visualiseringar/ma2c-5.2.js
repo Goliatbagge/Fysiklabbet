@@ -1,30 +1,17 @@
-/* ma2c-5.2.js — visualisering: "Logaritmen som exponentjakt".
+/* ma2c-5.2.js, visualisering: "Logaritmen som exponent".
  * Hör till ma2c-5.2 (tiologaritmer), ma2c-5.3 (exponentialekvationer och
- * tiologaritmer) och ma2c-5.6 (logaritmer med andra baser).
+ * tiologaritmer) och ma2c-5.6 (logaritmer med andra baser). Varje avsnitt
+ * visar bara de steg som hör dit (AVSNITT längst ned):
+ *   5.2: Dra och läs av, Speglingen
+ *   5.3: de två stegen ovan och Lös en ekvation (startar där)
+ *   5.6: Dra och läs av, Speglingen och Andra baser (startar där)
  *
- * Kärninsikt: lg y svarar på frågan "10 upphöjt till VAD blir y?" —
- * logaritmen är exponentialfunktionens invers. Grafiskt är det en
- * spegling i linjen y = x: byt plats på in- och utvärde. En dragbar punkt
- * på kurvan y = 10^x har en spegelpunkt som lämnar ett spår — spåret ÄR
- * logaritmkurvan som växer fram när man drar.
+ * lg y svarar på frågan "vad ska 10 upphöjas till för att det ska bli y?".
+ * Punkten P = (x; 10^x) dras längs den blå kurvan. Q har bytt plats på de
+ * två talen, (10^x; x), och ligger på den gröna logaritmkurvan. P och Q är
+ * spegelbilder i linjen y = x.
  *
- * Fyra steg:
- *   1. Frågan baklänges — dra punkten, läs av paret (x, 10^x) ↔ (10^x, x)
- *      färgkodat. Gissa-först: "10 upphöjt till vad blir 42?" (samma
- *      resonemang som ma2c-5.2: 10^1=10 för litet, 10^2=100 för stort).
- *   2. Speglingen — kryssruta ritar hela y = lg x (grön), exakt spegling
- *      i den streckade linjen y = x. Specialpunkterna (0,1)↔(1,0) och
- *      (1,10)↔(10,1) markeras (lg 1 = 0, lg 10 = 1).
- *   3. Lös genom att dra — lös 10^x = 5 genom att dra till målinjen
- *      y = 5,0. Sedan: 10^x = 53 (Exempel 1a i ma2c-5.3) ligger UTANFÖR
- *      fönstret — poängen med logaritmer är att lösa den ändå, exakt,
- *      utan att rita: x = lg 53 ≈ 1,72. Kopplar även till den omvända
- *      logaritmekvationen lg x = 3 ⟺ x = 1 000.
- *   4. Andra baser — basväljare 2 / e / 10 (ma2c-5.6): kurvorna a^x och
- *      log_a x byter roller på samma sätt, oavsett bas.
- *
- * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
- * ma3c-2.3.js / ma2c-5.4.js / graf.js).
+ * Ren vanilla-JS + SVG. Kortet har klassen vis-stortext (se vis-smal.js).
  * API: window.VISUALISERINGAR['<id>'] = { mount(el) → { destroy() } }.
  */
 (function () {
@@ -92,8 +79,8 @@
     // ── Bas-hjälpare (10 → "lg", annars log_a) ─────────────────────────────
     function logBase(x, a) { return a === 10 ? Math.log10(x) : Math.log(x) / Math.log(a); }
     function powBase(x, a) { return Math.pow(a, x); }
-    function baseNumTex(a) { return a === Math.E ? 'e' : fmt(a, 0); }
-    function baseNumHtml(a) { return a === Math.E ? '<em>e</em>' : fmt(a, 0); }
+    function baseNumTex(a) { return fmt(a, 0); }
+    function baseNumHtml(a) { return fmt(a, 0); }
     function baseApplyTex(a, argTex) {
         return a === 10 ? ('\\lg ' + argTex) : ('\\log_{' + baseNumTex(a) + '} ' + argTex);
     }
@@ -104,28 +91,28 @@
 
     var uid = 0;
 
-    function mount(el) {
+    function mount(el, avsnitt) {
         // ── Tillstånd ─────────────────────────────────────────────────────
         var X0_MIN = -1.3, X0_STEP = 0.05;
         var Y_VISIBLE_MAX = 10.2;
         function xMaxFor(a) { return logBase(Y_VISIBLE_MAX, a); }
 
-        var state = { step: 1, a: 10, x0: 0.7, showLog: false, revealed42: false, trail: [] };
+        var state = { step: avsnitt.start, a: 10, x0: 0.7, showLog: false, visaSvar: false, trail: [] };
 
         // ── Geometri: kvadratiskt fönster så y = x verkligen blir diagonal ──
-        var W = 560, H = 552, L = 50, R = 18, T = 18, B = 42;
-        var PW = W - L - R, PH = H - T - B;                 // 492 × 492
+        var W = 400, H = 400, L = 14, R = 22, T = 24, B = 12;
+        var PW = W - L - R, PH = H - T - B;                 // 364 × 364
         var XMIN = -1.5, XMAX = 10.5, YMIN = -1.5, YMAX = 10.5;
         function X(x) { return L + (x - XMIN) / (XMAX - XMIN) * PW; }
         function Y(y) { return T + (YMAX - y) / (YMAX - YMIN) * PH; }
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Logaritmen som exponentjakt';
+        title.textContent = 'Logaritmen som exponent';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -150,9 +137,8 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktivt koordinatsystem: kurvan y = 10 upphöjt till x (blå) och ' +
-                'dess spegling i linjen y = x. Dra den blå punkten på kurvan för att utforska ' +
-                'sambandet med tiologaritmen — spegelpunkten ritas grön på andra sidan linjen.'
+            'aria-label': 'Koordinatsystem med kurvan y = 10 upphöjt till x (blå) och linjen y = x (streckad). ' +
+                'Punkten P går att dra längs kurvan. Spegelpunkten Q är grön och ligger på andra sidan linjen.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -172,16 +158,7 @@
         formelLog.style.color = COL.log;
         card.appendChild(formelLog);
 
-        var formelBig = document.createElement('div');
-        formelBig.className = 'lab-vis-formel';
-        formelBig.style.color = COL.axis;
-        card.appendChild(formelBig);
 
-        var formelReverse = document.createElement('div');
-        formelReverse.className = 'lab-vis-formel';
-        formelReverse.style.fontSize = '14px';
-        formelReverse.style.color = COL.tick;
-        card.appendChild(formelReverse);
 
         var note = document.createElement('div');
         note.className = 'lab-vis-note';
@@ -203,36 +180,29 @@
         el.appendChild(card);
 
         // ── Steg-knappar ──────────────────────────────────────────────────
-        var STEPS = [
-            { n: 1, label: '1 · Frågan baklänges' },
-            { n: 2, label: '2 · Speglingen' },
-            { n: 3, label: '3 · Lös genom att dra' },
-            { n: 4, label: '4 · Andra baser' }
+        var ALLA_STEG = [
+            { n: 1, label: 'Dra och läs av' },
+            { n: 2, label: 'Speglingen' },
+            { n: 3, label: 'Lös en ekvation' },
+            { n: 4, label: 'Andra baser' }
         ];
+        var STEPS = ALLA_STEG.filter(function (s) { return avsnitt.steg.indexOf(s.n) >= 0; });
         var INSTR = {
-            1: 'Innan du drar: <em>10</em> upphöjt till vad blir 42? Du vet att ' +
-               '10<sup>1</sup> = 10 (för litet) och 10<sup>2</sup> = 100 (för stort) — svaret ' +
-               'ligger alltså mellan 1 och 2. Dra nu den blå punkten längs kurvan ' +
-               '<em>y</em> = 10<sup><em>x</em></sup> och se hur <em>x</em> (frågan) och ' +
-               '<em>y</em> (svaret) hänger ihop.',
-            2: 'En logaritm är en spegling: byt plats på in- och utvärde så får du den ' +
-               'inversa funktionen. Kryssa i rutan nedanför för att rita hela logaritmkurvan ' +
-               '<em>y</em> = lg <em>x</em> — den är en exakt spegelbild av ' +
-               '<em>y</em> = 10<sup><em>x</em></sup> i den streckade linjen <em>y</em> = <em>x</em>.',
-            3: 'Lös ekvationen 10<sup><em>x</em></sup> = 5 genom att dra punkten tills ' +
-               '<em>y</em> = 5,0 (den röda målinjen). Testa sedan att dra till ' +
-               '10<sup><em>x</em></sup> = 53 — vad händer?',
-            4: 'Samma spegling gäller oavsett bas. Välj bas <em>a</em> nedan och dra punkten — ' +
-               'kurvorna <em>y</em> = <em>a</em><sup><em>x</em></sup> och ' +
-               '<em>y</em> = log<sub><em>a</em></sub> <em>x</em> (lg när <em>a</em> = 10) byter ' +
-               'roller på exakt samma sätt.'
+            1: 'Vad ska 10 upphöjas till för att det ska bli 2? Dra punkten <em>P</em> längs den blå ' +
+               'kurvan tills <span style="white-space:nowrap"><em>y</em>-värdet</span> är 2 och läs av <span style="white-space:nowrap"><em>x</em>-värdet</span>. Det är lg 2.',
+            2: 'Punkten <em>Q</em> har samma två tal som <em>P</em>, men i omvänd ordning. Dra <em>P</em> ' +
+               'och se vilken kurva <em>Q</em> följer. Kryssa sedan i rutan och jämför.',
+            3: 'Lös ekvationen 10<sup><em>x</em></sup> = 5. Dra <em>P</em> till den röda linjen ' +
+               '<span style="white-space:nowrap"><em>y</em> = 5</span> och läs av <span style="white-space:nowrap"><em>x</em>-värdet</span>.',
+            4: 'Välj en bas <em>a</em> och dra <em>P</em>. Kurvorna <span style="white-space:nowrap"><em>y</em> = <em>a</em><sup><em>x</em></sup></span> ' +
+               'och <span style="white-space:nowrap"><em>y</em> = log<sub><em>a</em></sub> <em>x</em></span> är spegelbilder för alla tre baserna.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'lab-vis-step';
-            b.textContent = s.label;
+            b.textContent = (stepBtns.length + 1) + ' · ' + s.label;
             b.addEventListener('click', function () {
                 state.step = s.n;
                 if (s.n !== 4 && state.a !== 10) setBase(10);
@@ -243,7 +213,7 @@
         });
 
         // ── Basväljare (steg 4) ──────────────────────────────────────────
-        var BASES = [2, Math.E, 10];
+        var BASES = [2, 3, 10];
         var baseBtns = [];
         BASES.forEach(function (av) {
             var b = document.createElement('button');
@@ -269,7 +239,7 @@
         }
         var legExp = legendItem(COL.curve, '');
         var legLog = legendItem(COL.log, '');
-        var legDiag = legendItem(COL.dash, '<em>y</em> = <em>x</em> (spegellinjen)');
+        var legDiag = legendItem(COL.dash, '<em>y</em> = <em>x</em>');
         legend.appendChild(legExp.el);
         legend.appendChild(legLog.el);
         legend.appendChild(legDiag.el);
@@ -278,13 +248,13 @@
             legLog.txt.innerHTML = '<em>y</em> = ' + baseApplyHtml(state.a) + ' <em>x</em>';
         }
 
-        // ── Reveal-knapp (steg 1: gissningen om 42) ─────────────────────────
+        // ── Svarsknapp (steg 1: lg 2) ──────────────────────────────────────
         var revealBtn = document.createElement('button');
         revealBtn.type = 'button';
         revealBtn.className = 'lab-btn';
-        revealBtn.textContent = 'Visa svaret på gissningen';
+        revealBtn.textContent = 'Visa svaret';
         revealBtn.addEventListener('click', function () {
-            state.revealed42 = !state.revealed42;
+            state.visaSvar = !state.visaSvar;
             update();
         });
         actions.appendChild(revealBtn);
@@ -392,8 +362,8 @@
         reset.className = 'lab-graf-reset';
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
-            state.step = 1; state.a = 10; state.x0 = 0.7;
-            state.showLog = false; state.revealed42 = false;
+            state.step = avsnitt.start; state.a = 10; state.x0 = 0.7;
+            state.showLog = false; state.visaSvar = false;
             state.trail = []; lastTrailX0 = null;
             logCb.checked = false;
             rowX0.setRange(X0_MIN, xMaxFor(10));
@@ -453,21 +423,16 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: T + 6, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + (T - 4) + ' ' + (axisX - 4.5) + ',' + (T + 6) + ' ' + (axisX + 4.5) + ',' + (T + 6), fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: T + 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: W - 5, y: axisY - 10, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: axisX - 12, y: T - 6, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*y']));
 
-            // Tick-etiketter (heltal, hoppar över 0 vid axelkorset). I steg 2
-            // (bas 10) krockar 1 och 10 med specialpunkternas egna etiketter
-            // ((0;1)/(1;0) och (1;10)/(10;1)) — hoppa över dem då.
-            var specialActive = (state.step === 2 && a === 10);
-            for (i = -1; i <= 10; i++) {
-                if (i === 0) continue;
-                if (specialActive && (i === 1 || i === 10)) continue;
+            // Skalvärden: jämna tal, så att de får plats i läsbar storlek
+            for (i = 2; i <= 10; i += 2) {
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 19, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick },
                     [String(i)]));
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 7, y: Y(i) + 5, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick },
                     [String(i)]));
             }
 
@@ -486,7 +451,7 @@
                 stroke: COL.dash, 'stroke-width': 1.4, 'stroke-dasharray': '7 5'
             }));
             g.appendChild(svgVarText(
-                { x: X(6) - 9, y: Y(6) - 9, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.tick },
+                { x: X(8) - 9, y: Y(8) - 5, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick },
                 ['*y', ' = ', '*x']));
 
             // Exponentialkurvan a^x (blå)
@@ -505,8 +470,8 @@
                 }));
             }
 
-            // Spår av tidigare punkter (spegelpunkternas bana — "logaritmkurvan
-            // som växer fram")
+            // Spår av tidigare punkter (spegelpunkternas bana: logaritmkurvan
+            // växer fram när man drar)
             state.trail.forEach(function (xt) {
                 var yt = powBase(xt, a);
                 g.appendChild(svgEl('circle', { cx: X(yt), cy: Y(xt), r: 2.4, fill: 'rgba(74,125,58,0.45)' }));
@@ -517,39 +482,19 @@
             if (state.step === 2 && a === 10) {
                 g.appendChild(svgEl('circle', { cx: X(0), cy: Y(1), r: 3.6, fill: COL.curve }));
                 g.appendChild(svgEl('circle', { cx: X(1), cy: Y(0), r: 3.6, fill: COL.log }));
-                g.appendChild(svgVarText(
-                    { x: X(0) - 8, y: Y(1) + 4, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.curve },
-                    ['(0; 1)']));
-                g.appendChild(svgVarText(
-                    { x: X(1) + 7, y: Y(0) + 15, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.log },
-                    ['(1; 0)']));
                 g.appendChild(svgEl('circle', { cx: X(1), cy: Y(10), r: 3.6, fill: COL.curve }));
                 g.appendChild(svgEl('circle', { cx: X(10), cy: Y(1), r: 3.6, fill: COL.log }));
-                g.appendChild(svgVarText(
-                    { x: X(1) + 7, y: Y(10) - 6, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.curve },
-                    ['(1; 10)']));
-                g.appendChild(svgVarText(
-                    { x: X(10) - 7, y: Y(1) - 7, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.log },
-                    ['(10; 1)']));
             }
 
-            // Steg 3: mållinje y = 5 + "utanför fönstret"-notis om 53
+            // Steg 3: mållinjen y = 5
             if (state.step === 3 && a === 10) {
                 g.appendChild(svgEl('line', {
                     x1: L, y1: Y(5), x2: L + PW, y2: Y(5),
                     stroke: COL.accent, 'stroke-width': 1.6, 'stroke-dasharray': '6 4'
                 }));
                 g.appendChild(svgVarText(
-                    { x: L + PW - 6, y: Y(5) - 7, 'font-size': 12, 'text-anchor': 'end', fill: COL.accent },
-                    ['*y', ' = 5,0']));
-
-                // Liten pil som visar att kurvan rusar vidare uppåt mot y = 53
-                var ex = X(1), ey = Y(10);
-                g.appendChild(svgEl('line', { x1: ex, y1: ey, x2: ex, y2: ey - 14, stroke: COL.accent, 'stroke-width': 1.8 }));
-                g.appendChild(svgEl('polygon', { points: (ex - 4) + ',' + (ey - 10) + ' ' + (ex + 4) + ',' + (ey - 10) + ' ' + ex + ',' + (ey - 18), fill: COL.accent }));
-                g.appendChild(svgVarText(
-                    { x: ex + 10, y: ey - 8, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.accent },
-                    ['kurvan fortsätter till ', '*y', ' = 53']));
+                    { x: L + PW - 4, y: Y(5) - 8, 'font-size': 15, 'text-anchor': 'end', fill: COL.accent },
+                    ['*y', ' = 5']));
             }
 
             // Droppa hjälplinjer till axlarna för aktuell punkt (svaga)
@@ -560,18 +505,23 @@
             g.appendChild(svgEl('line', { x1: Qx, y1: Qy, x2: axisX, y2: Qy, stroke: COL.dash, 'stroke-width': 1, 'stroke-dasharray': '3 3', opacity: 0.5 }));
 
             // Punkten P (på a^x, dragbar) och spegelpunkten Q (på log_a x)
-            g.appendChild(svgEl('circle', { cx: Qx, cy: Qy, r: 4.6, fill: COL.log }));
+            // P får sin bokstav till höger om den branta kurvan, Q ovanför den
+            // flacka. Vid små x byter de sida så att de inte hamnar på axlarna.
+            // Nära (1; 0) står Q under axeln, så att linjen y = x går fri.
+            var hog = x0 > -0.12, naraEtt = hog && y0 < 1.5;
+            var vidMal = state.step === 3 && Math.abs(y0 - 5) < 0.7;
+            g.appendChild(svgEl('circle', { cx: Qx, cy: Qy, r: 5.4, fill: COL.log }));
             g.appendChild(svgVarText(
-                { x: Qx + 8, y: Qy - 8, 'font-size': 12, 'text-anchor': Qx > L + PW - 70 ? 'end' : 'start', fill: COL.log },
-                ['(' + fmtFix(y0, 2) + '; ' + fmtFix(x0, 2) + ')']));
-
-            g.appendChild(svgEl('circle', { cx: Px, cy: Py, r: 4.6, fill: COL.curve }));
+                { x: naraEtt ? Qx + 5 : (hog ? Qx - 4 : Qx + 11), y: naraEtt ? Qy + 20 : (hog ? Qy - 10 : Qy + 8), 'font-size': 16, 'text-anchor': 'start', fill: COL.log },
+                ['*Q']));
+            g.appendChild(svgEl('circle', { cx: Px, cy: Py, r: 5.4, fill: COL.curve }));
             g.appendChild(svgVarText(
-                { x: Px + 8, y: Py - 8, 'font-size': 12, 'text-anchor': Px > L + PW - 70 ? 'end' : 'start', fill: COL.curve },
-                ['(' + fmtFix(x0, 2) + '; ' + fmtFix(y0, 2) + ')']));
+                { x: hog ? Px + 10 : Px + 3, y: hog ? Py + (vidMal ? 24 : 7) : Py - 10, 'font-size': 16, 'text-anchor': hog ? 'start' : 'end', fill: COL.curve },
+                ['*P']));
 
-            var hitP = svgEl('circle', { cx: Px, cy: Py, r: 16, fill: 'rgba(0,0,0,0)' });
+            var hitP = svgEl('circle', { cx: Px, cy: Py, r: 24, fill: 'rgba(0,0,0,0)' });
             hitP.style.cursor = 'grab';
+            hitP.style.touchAction = 'none';
             hitP.addEventListener('pointerdown', function (e) {
                 dragging = true;
                 try { svg.setPointerCapture(e.pointerId); } catch (err) {}
@@ -583,56 +533,47 @@
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas() {
             var a = state.a, x0 = state.x0, y0 = powBase(x0, a);
-            katexInto(formelExp, powExprTex(a, fmtFixTex(x0, 2)) + ' \\approx ' + fmtFixTex(y0, 2));
-            katexInto(formelLog, baseApplyTex(a, fmtFixTex(y0, 2)) + ' \\approx ' + fmtFixTex(x0, 2));
+            // Exakta värden skrivs med likhetstecken: 10^1 = 10
+            var exakt = Math.abs(y0 - Math.round(y0 * 100) / 100) < 1e-9;
+            var rel = exakt ? ' = ' : ' \\approx ';
+            var xT = exakt ? fmtTex(x0, 2) : fmtFixTex(x0, 2), yT = exakt ? fmtTex(y0, 2) : fmtFixTex(y0, 2);
+            katexInto(formelExp, 'P: \\ ' + powExprTex(a, xT) + rel + yT);
+            katexInto(formelLog, 'Q: \\ ' + baseApplyTex(a, yT) + rel + xT);
 
             if (state.step === 1) {
-                if (state.revealed42) {
-                    note.innerHTML = 'lg 42 ≈ <em>1,62</em> eftersom 10<sup>1,62</sup> ≈ 42 — prova gärna ' +
-                        'räknarens lg-knapp. Lägg märke till att 42 ligger utanför vårt fönster ' +
-                        '(<em>y</em> går bara upp till 10 här) — vi löser den typen av ekvationer ' +
-                        'exakt i steg 3, utan att behöva rita.';
-                } else {
-                    note.textContent = '';
-                }
+                note.innerHTML = state.visaSvar
+                    ? 'lg 2 ≈ 0,30, eftersom 10<sup>0,30</sup> ≈ 2.'
+                    : '';
             } else if (state.step === 2) {
                 note.innerHTML = state.showLog
-                    ? 'Punkterna (0; 1) och (1; 0) byter plats — liksom (1; 10) och (10; 1). Det är ' +
-                      'därför lg 1 = 0 och lg 10 = 1: precis samma tal som i tabellen i genomgången.'
+                    ? 'Den gröna kurvan är <em>y</em> = lg <em>x</em>. Kurvan <em>y</em> = 10<sup><em>x</em></sup> går genom ' +
+                      '(0; 1) och (1; 10). Den gröna går genom (1; 0) och (10; 1), eftersom lg 1 = 0 och lg 10 = 1.'
                     : '';
             } else if (state.step === 3) {
-                katexInto(formelBig,
-                    '10^x = 53 \\iff 10^x = 10^{\\lg 53} \\iff x = \\lg 53 \\approx ' + fmtFixTex(Math.log10(53), 2));
-                katexInto(formelReverse, '\\lg x = 3 \\iff x = 10^3 = 1\\,000');
-                if (Math.abs(y0 - 5) < 0.1) {
-                    note.innerHTML = 'Rätt! <em>x</em> ≈ ' + fmt(x0, 2) + ' löser 10<sup><em>x</em></sup> = 5, ' +
-                        'eftersom lg 5 ≈ 0,70.';
-                } else {
-                    note.innerHTML = '10<sup><em>x</em></sup> = 53 går inte att nå genom att dra — kurvan har redan ' +
-                        'rusat ur bild vid <em>x</em> ≈ 1. Det är precis poängen med logaritmer: de tämjer ' +
-                        'stora tal utan att vi behöver rita dem.';
-                }
+                note.innerHTML = (Math.abs(y0 - 5) < 0.1
+                    ? 'Lösningen är <span style="white-space:nowrap"><em>x</em> = lg 5 ≈ 0,70</span>. '
+                    : '') +
+                    'Ekvationen 10<sup><em>x</em></sup> = 53 går inte att lösa i den här bilden, eftersom 53 ligger långt ovanför. ' +
+                    'Med logaritmer går det ändå: <span style="white-space:nowrap"><em>x</em> = lg 53 ≈ 1,72</span>.';
             } else if (state.step === 4) {
-                note.innerHTML = 'Kom ihåg: lg är bara smeknamnet för log₁₀. Kontroll: log₂ 16 = 4 eftersom ' +
-                    '2<sup>4</sup> = 16 (utanför fönstret här, men du kan räkna efter).';
+                note.innerHTML = 'Den gröna kurvan går genom (1; 0) för alla baser, eftersom <em>a</em><sup>0</sup> = 1. ' +
+                    'Logaritmen med basen 10 skrivs lg.';
             }
         }
 
         // ── Visa/dölj per steg + omritning ────────────────────────────────
         function update() {
-            stepBtns.forEach(function (b, i) { b.classList.toggle('active', state.step === i + 1); });
+            stepBtns.forEach(function (b, i) { b.classList.toggle('active', state.step === STEPS[i].n); });
             baseBtns.forEach(function (o) { o.el.classList.toggle('active', o.a === state.a); });
             instr.innerHTML = INSTR[state.step];
             updateLegend();
 
             baseRow.style.display = state.step === 4 ? '' : 'none';
             revealBtn.style.display = state.step === 1 ? '' : 'none';
-            revealBtn.textContent = state.revealed42 ? 'Dölj svaret' : 'Visa svaret på gissningen';
-            logLabel.style.display = state.step === 2 ? '' : 'none';
-            actions.style.display = (state.step === 1 || state.step === 2) ? '' : 'none';
+            revealBtn.textContent = state.visaSvar ? 'Dölj svaret' : 'Visa svaret';
+            logLabel.style.display = (state.step === 2 || state.step === 4) ? '' : 'none';
+            actions.style.display = state.step === 3 ? 'none' : '';
 
-            formelBig.style.display = state.step === 3 ? '' : 'none';
-            formelReverse.style.display = state.step === 3 ? '' : 'none';
 
             drawScene();
             updateFormulas();
@@ -648,8 +589,13 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma2c-5.2'] = api;
-    window.VISUALISERINGAR['ma2c-5.3'] = api;
-    window.VISUALISERINGAR['ma2c-5.6'] = api;
+    // Vilka steg som visas i vilket avsnitt, och vilket det startar på
+    var AVSNITT = {
+        'ma2c-5.2': { steg: [1, 2], start: 1 },
+        'ma2c-5.3': { steg: [1, 2, 3], start: 3 },
+        'ma2c-5.6': { steg: [1, 2, 4], start: 4 }
+    };
+    Object.keys(AVSNITT).forEach(function (id) {
+        window.VISUALISERINGAR[id] = { mount: function (el) { return mount(el, AVSNITT[id]); } };
+    });
 })();

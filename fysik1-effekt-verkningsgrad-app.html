@@ -432,7 +432,7 @@
             { k: 'min',  namn: '1 s = 1 min',  hPerS: 1 / 60 },
             { k: 'h',    namn: '1 s = 1 h',    hPerS: 1 },
             { k: 'dygn', namn: '1 s = 1 dygn', hPerS: 24 },
-            { k: 'vecka', namn: '1 s = 1 vecka', hPerS: 168 },
+            { k: 'vecka', namn: '1 s = 1 vecka', hPerS: 168 },
         ];
 
         // ════════════════════════════════════════════════════════
@@ -1444,7 +1444,7 @@
                                                 ))}
                                             </div>
                                             <div className="mode-seg">
-                                                {[[1, '1 h'], [24, '1 dygn'], [48, '2 dygn'], [365 * 24, '1 år']].map(([t, n]) => (
+                                                {[[1, '1 h'], [24, '1 dygn'], [48, '2 dygn'], [365 * 24, '1 år']].map(([t, n]) => (
                                                     <button key={t} className={tMaxApp === t ? 'active' : ''} disabled={kor} onClick={() => setTMaxApp(t)} style={{ fontSize: 12 }}>{n}</button>
                                                 ))}
                                             </div>

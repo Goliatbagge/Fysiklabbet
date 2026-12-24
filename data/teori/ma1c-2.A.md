@@ -15,8 +15,8 @@ kan börja räkna måste du se hur uppgiften hänger ihop. Ofta är det något a
 det här:
 
 - **Ett påstående som ska gälla alla tal**, så att ett exempel inte räcker.
-- **En okänd konstant**, som ska väljas så att lösningen blir en bestämd.
 - **Ett uttryck som ska beräknas ur ett annat**, utan att variablerna är kända.
+- **En okänd konstant**, som ska väljas så att en olikhet får givna lösningar.
 - **Ett mönster** där du själv måste hitta en formel.
 
 Läs uppgiften och försök först själv. Fundera på vad som är okänt och hur
@@ -25,6 +25,7 @@ det du vet kan skrivas med bokstäver. Titta sedan på lösningen.
 ## Uttryck
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.3">avsnitt 2.3 Multiplicera med parenteser</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.4">avsnitt 2.4 Faktorisera uttryck</a>.*
+
 ::: exempel "Exempel 1: Två jämna tal i rad (Avancerad)"
 hjälpmedel: utan
 **Visa att produkten av två på varandra följande jämna tal alltid är delbar med 8.**
@@ -35,7 +36,7 @@ typ: jamnaprodukt
 
 ::: textlosning
 Påståendet ska gälla alla jämna tal, så vi räknar med bokstäver. Ett
-jämnt tal kan skrivas $2n$, där *n* är ett heltal. Nästa jämna tal ligger
+jämnt tal kan skrivas $2n$, där $n$ är ett heltal. Nästa jämna tal ligger
 två steg längre fram, $2n + 2$. Produkten är
 
 $$
@@ -49,9 +50,9 @@ $$
 $$
 
 Faktorn 4 visar att produkten är delbar med 4. För att den ska vara delbar
-med 8 behövs en faktor 2 till. Den finns i $n(n + 1)$: talen *n* och
+med 8 behövs en faktor 2 till. Den finns i $n(n + 1)$: talen $n$ och
 $n + 1$ är två heltal som följer på varandra, så ett av dem är jämnt. Då
-är också produkten $n(n + 1)$ jämn, och kan skrivas $2k$, där *k* är ett
+är också produkten $n(n + 1)$ jämn, och kan skrivas $2k$, där $k$ är ett
 heltal.
 
 $$
@@ -64,6 +65,7 @@ visas.
 :::
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.3">avsnitt 2.3 Multiplicera med parenteser</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.12">avsnitt 2.12 Använda formler</a>.*
+
 ::: exempel "Exempel 2: Summa och produkt är kända (Avancerad)"
 hjälpmedel: utan
 **För två tal $x$ och $y$ gäller att $x + y = 6$ och $xy = 5$. Bestäm $x^2 + y^2$.**
@@ -73,7 +75,7 @@ typ: summaprodukt
 :::
 
 ::: textlosning
-Vi behöver inte bestämma *x* och *y*. I stället letar vi efter ett uttryck
+Vi behöver inte bestämma $x$ och $y$. I stället letar vi efter ett uttryck
 där både $x + y$ och $x^2 + y^2$ finns med. Det gör produkten
 $(x + y)(x + y)$. Eftersom $x + y = 6$ är
 
@@ -81,7 +83,7 @@ $$
 (x + y)(x + y) = 6 \cdot 6
 $$
 
-Vi multiplicerar ihop parenteserna i vänster led.
+Vi multiplicerar ihop parenteserna i vänsterledet.
 
 $$
 x^2 + xy + yx + y^2 = 36
@@ -120,6 +122,7 @@ $$
 ## Olikheter
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.11">avsnitt 2.11 Olikheter</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.7">avsnitt 2.7 Ekvationer med nämnare</a>.*
+
 ::: exempel "Exempel 3: Välj konstanten (Avancerad)"
 hjälpmedel: utan
 **Bestäm konstanten $a$ så att olikheten $5 - 2x \leq a$ har lösningarna $x \geq -3$.**
@@ -129,7 +132,7 @@ typ: olikhetkonstant
 :::
 
 ::: textlosning
-Vi löser olikheten som vanligt och låter *a* stå kvar som en bokstav.
+Vi löser olikheten som vanligt och låter $a$ stå kvar som en bokstav.
 Sedan jämför vi lösningen med $x \geq -3$.
 
 Vi subtraherar 5 från båda led.
@@ -168,7 +171,7 @@ $$
 Vi multiplicerar båda led med 2.
 
 $$
-\frac{5 - a}{2} \boldsymbol{\cdot 2} = -3 \boldsymbol{\cdot 2}
+\frac{5 - a}{2} \mathbin{\boldsymbol{\cdot}} \boldsymbol{2} = -3 \mathbin{\boldsymbol{\cdot}} \boldsymbol{2}
 $$
 
 $$
@@ -198,6 +201,10 @@ $$
 Kontroll: med $a = 11$ blir olikheten $5 - 2x \leq 11$. Det ger
 $-2x \leq 6$ och $x \geq -3$, som det ska.
 
+Det finns en kortare väg. Vid gränsen $x = -3$ är leden lika stora, så
+$a = 5 - 2 \cdot (-3) = 11$. Kontrollen ovan behövs även då, för den visar
+att olikhetstecknet pekar åt rätt håll.
+
 **Svar:** $a = 11$
 :::
 :::
@@ -205,12 +212,13 @@ $-2x \leq 6$ och $x \geq -3$, som det ska.
 ## Mönster
 
 *Bygger på <a class="artikel-lank" href="katalog.html?id=ma1c-2.13">avsnitt 2.13 Mönster och formler</a> och <a class="artikel-lank" href="katalog.html?id=ma1c-2.1">avsnitt 2.1 Teckna och tolka uttryck</a>.*
+
 ::: exempel "Exempel 4: Rutnät av stickor (Avancerad)"
 hjälpmedel: utan
 **Figurerna nedan byggs av stickor. Figur $n$ är ett kvadratiskt rutnät med $n$ rutor i varje led.<br>a) Bestäm en formel för antalet stickor i figur $n$.<br>b) Vilken är den största figuren som går att bygga av 500 stickor?**
 
 ::: figur
-<svg viewBox="6 9 235 109" width="372" height="173" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620" role="img" aria-label="Tre figurer av stickor. Figur 1 är en kvadrat av fyra stickor. Figur 2 är ett rutnät med två gånger två rutor av tolv stickor. Figur 3 är ett rutnät med tre gånger tre rutor av tjugofyra stickor.">
+<svg class="dia-bred" viewBox="6 9 235 109" width="372" height="173" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620" role="img" aria-label="Tre figurer av stickor. Figur 1 är en kvadrat av fyra stickor. Figur 2 är ett rutnät med två gånger två rutor av tolv stickor. Figur 3 är ett rutnät med tre gånger tre rutor av tjugofyra stickor.">
 <line x1="17.2" y1="66.0" x2="36.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/>
 <circle cx="36.8" cy="66.0" r="2.4" fill="#b8323a"/>
 <line x1="17.2" y1="92.0" x2="36.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/>
@@ -294,7 +302,7 @@ hjälpmedel: utan
 <line x1="236.0" y1="88.8" x2="236.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/>
 <circle cx="236.0" cy="69.2" r="2.4" fill="#b8323a"/>
 <text x="197" y="112" font-size="12" text-anchor="middle">Figur 3</text>
-</svg>
+</svg><svg class="dia-smal" viewBox="-2 9 243 110" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" fill="#0f1620" role="img" aria-label="Tre figurer av stickor. Figur 1 är en kvadrat av fyra stickor. Figur 2 är ett rutnät med två gånger två rutor av tolv stickor. Figur 3 är ett rutnät med tre gånger tre rutor av tjugofyra stickor." style="max-width:400px;width:100%;height:auto;display:none"><line x1="17.2" y1="66.0" x2="36.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="36.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="17.2" y1="92.0" x2="36.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="36.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="14.0" y1="88.8" x2="14.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="14.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="40.0" y1="88.8" x2="40.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="40.0" cy="69.2" r="2.4" fill="#b8323a"/><text x="27" y="113.3" font-size="15.7" text-anchor="middle">Figur 1</text><line x1="75.2" y1="40.0" x2="94.8" y2="40.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="94.8" cy="40.0" r="2.4" fill="#b8323a"/><line x1="101.2" y1="40.0" x2="120.8" y2="40.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="120.8" cy="40.0" r="2.4" fill="#b8323a"/><line x1="75.2" y1="66.0" x2="94.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="94.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="101.2" y1="66.0" x2="120.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="120.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="75.2" y1="92.0" x2="94.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="94.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="101.2" y1="92.0" x2="120.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="120.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="72.0" y1="62.8" x2="72.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="72.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="72.0" y1="88.8" x2="72.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="72.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="98.0" y1="62.8" x2="98.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="98.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="98.0" y1="88.8" x2="98.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="98.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="124.0" y1="62.8" x2="124.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="124.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="124.0" y1="88.8" x2="124.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="124.0" cy="69.2" r="2.4" fill="#b8323a"/><text x="98" y="113.3" font-size="15.7" text-anchor="middle">Figur 2</text><line x1="161.2" y1="14.0" x2="180.8" y2="14.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="180.8" cy="14.0" r="2.4" fill="#b8323a"/><line x1="187.2" y1="14.0" x2="206.8" y2="14.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="206.8" cy="14.0" r="2.4" fill="#b8323a"/><line x1="213.2" y1="14.0" x2="232.8" y2="14.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="232.8" cy="14.0" r="2.4" fill="#b8323a"/><line x1="161.2" y1="40.0" x2="180.8" y2="40.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="180.8" cy="40.0" r="2.4" fill="#b8323a"/><line x1="187.2" y1="40.0" x2="206.8" y2="40.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="206.8" cy="40.0" r="2.4" fill="#b8323a"/><line x1="213.2" y1="40.0" x2="232.8" y2="40.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="232.8" cy="40.0" r="2.4" fill="#b8323a"/><line x1="161.2" y1="66.0" x2="180.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="180.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="187.2" y1="66.0" x2="206.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="206.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="213.2" y1="66.0" x2="232.8" y2="66.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="232.8" cy="66.0" r="2.4" fill="#b8323a"/><line x1="161.2" y1="92.0" x2="180.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="180.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="187.2" y1="92.0" x2="206.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="206.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="213.2" y1="92.0" x2="232.8" y2="92.0" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="232.8" cy="92.0" r="2.4" fill="#b8323a"/><line x1="158.0" y1="36.8" x2="158.0" y2="17.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="17.2" r="2.4" fill="#b8323a"/><line x1="158.0" y1="62.8" x2="158.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="158.0" y1="88.8" x2="158.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="184.0" y1="36.8" x2="184.0" y2="17.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="184.0" cy="17.2" r="2.4" fill="#b8323a"/><line x1="184.0" y1="62.8" x2="184.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="184.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="184.0" y1="88.8" x2="184.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="184.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="210.0" y1="36.8" x2="210.0" y2="17.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="210.0" cy="17.2" r="2.4" fill="#b8323a"/><line x1="210.0" y1="62.8" x2="210.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="210.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="210.0" y1="88.8" x2="210.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="210.0" cy="69.2" r="2.4" fill="#b8323a"/><line x1="236.0" y1="36.8" x2="236.0" y2="17.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="236.0" cy="17.2" r="2.4" fill="#b8323a"/><line x1="236.0" y1="62.8" x2="236.0" y2="43.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="236.0" cy="43.2" r="2.4" fill="#b8323a"/><line x1="236.0" y1="88.8" x2="236.0" y2="69.2" stroke="#b0803f" stroke-width="3" stroke-linecap="round"/><circle cx="236.0" cy="69.2" r="2.4" fill="#b8323a"/><text x="197" y="113.3" font-size="15.7" text-anchor="middle">Figur 3</text></svg>
 :::
 
 ::: handskrift
@@ -323,7 +331,7 @@ $$
 Kontroll mot figurerna: $2 \cdot 1 \cdot 2 = 4$, $2 \cdot 2 \cdot 3 = 12$ och
 $2 \cdot 3 \cdot 4 = 24$. Det stämmer.
 
-**Svar:** $2n(n + 1)$
+**Svar:** $2n(n + 1)$ stickor
 
 **b)** Figur $n$ går att bygga om antalet stickor högst är 500.
 
@@ -341,8 +349,8 @@ $$
 n(n + 1) \leq 250
 $$
 
-Produkten av två heltal som följer på varandra ska vara högst 250. Vi
-prövar tal i närheten av $\sqrt{250} \approx 16$.
+Produkten av två heltal som följer på varandra ska vara högst 250. Eftersom
+$16 \cdot 16 = 256$ prövar vi tal i närheten av 16.
 
 $$
 15 \cdot 16 = 240 \leq 250
@@ -353,7 +361,7 @@ $$
 $$
 
 Figur 15 går att bygga, med $2 \cdot 240 = 480$ stickor. Figur 16 skulle
-kräva $2 \cdot 272 = 544$ stickor.
+kräva $2 \cdot 272 = 544$ stickor, och större figurer kräver ännu fler.
 
 **Svar:** Figur 15
 :::
@@ -369,18 +377,19 @@ kräva $2 \cdot 272 = 544$ stickor.
 
 ::: sampunkt "Uttryck ur andra uttryck"
 - Leta efter ett uttryck där det kända och det sökta finns med.
-- $(x + y)(x + y) = x^2 + 2xy + y^2$
+- $(x + y)(x + y)$ är lika med $x^2 + 2xy + y^2$.
 - Sätt in det kända värdet i stället för att lösa ut variablerna.
 :::
 
 ::: sampunkt "En konstant i olikheten"
 - Lös olikheten med konstanten kvar som en bokstav.
-- Dela med ett negativt tal: vänd olikhetstecknet.
+- Dividera med ett negativt tal: vänd olikhetstecknet.
 - Sätt gränsen lika med den givna och lös ekvationen.
 :::
 
 ::: sampunkt "Mönster med en formel"
-- Ökar antalet olika mycket: leta efter en produkt.
+- Ökar antalet olika mycket: se hur figurerna är byggda. Ofta blir det en
+  produkt.
 - Räkna ordnat, till exempel först vågräta och sedan lodräta delar.
 - Kontrollera formeln mot figurerna.
 :::

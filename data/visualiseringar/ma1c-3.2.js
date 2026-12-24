@@ -157,7 +157,7 @@
         if (n <= 2) return 16;
         if (n === 3) return 15;
         if (n === 4) return 13.5;
-        return 12;
+        return 13.5;
     }
 
     // ── Konstanter ──────────────────────────────────────────────────────
@@ -176,12 +176,21 @@
     var CB = 36;
     var CBASE = CH - CB;
 
+    // Under den här bredden (px) ritas scenerna i en egen smal version där
+    // 1 enhet = 1 px, så att texten behåller sin storlek på en telefon.
+    var SMAL = 460;
+
     // Upprepnings-scenen (steg 3)
     var RW = 560, RH = 380, RL = 46, RR = 16, RT = 34, RB = 40;
     var RPW = RW - RL - RR;
     var RPH = RH - RT - RB;
     var RAXISY = RT + RPH;
     var RMAXBARH = RPH - 22;
+    function repeatGeometri(smalBredd) {
+        if (!smalBredd) return { RW: RW, RH: RH, RL: RL, RT: RT, RPW: RPW, RAXISY: RAXISY, RMAXBARH: RMAXBARH };
+        var h = 290, axis = h - 44;
+        return { RW: smalBredd, RH: h, RL: 8, RT: 6, RPW: smalBredd - 8 - 28, RAXISY: axis, RMAXBARH: axis - 30 };
+    }
 
     function mount(el) {
         // ── Tillstånd ─────────────────────────────────────────────────────
@@ -220,9 +229,8 @@
             width: CW, height: CH,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Kedja av staplar och faktor-brickor. Startbeloppet visas som en ' +
-                'stapel längst till vänster; varje bricka multiplicerar beloppet med en ' +
-                'förändringsfaktor och skapar en ny stapel till höger.'
+            'aria-label': 'Kedja av staplar och brickor. Den första stapeln visar startbeloppet. ' +
+                'Varje bricka multiplicerar beloppet med en förändringsfaktor och ger nästa stapel.'
         });
         svg.classList.add('lab-graf-svg');
         scene.appendChild(svg);
@@ -456,9 +464,63 @@
         });
         foot.appendChild(reset);
 
+        // Scenens bredd i px när den är smal, annars 0 (bred ritning).
+        function smalBredd(sceneEl) {
+            var cs = window.getComputedStyle(sceneEl);
+            var w = Math.floor(sceneEl.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0));
+            return w > 0 && w < SMAL ? Math.max(176, w) : 0;
+        }
+        function setStorlek(s, w, h) {
+            s.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+            s.setAttribute('width', w);
+            s.setAttribute('height', h);
+        }
+
+        // Smal ritning av kedjan: liggande staplar under varandra, med
+        // brickan och en nedåtpil mellan varje par.
+        function drawChainSmal(list, W) {
+            var N = list.length, values = [START1], i;
+            for (i = 0; i < N; i++) values.push(values[i] * (1 + list[i] / 100));
+            var maxVal = Math.max.apply(null, values);
+            var x0 = 68, barH = 26, gap = 38, top = 6;
+            var scale = (W - x0 - 6) / maxVal;
+            var H = top * 2 + (N + 1) * barH + N * gap;
+            setStorlek(svg, W, H);
+            for (i = 0; i <= N; i++) {
+                var y = top + i * (barH + gap);
+                svg.appendChild(svgEl('rect', {
+                    x: x0, y: y, width: Math.max(3, values[i] * scale), height: barH,
+                    fill: COL.barFill, stroke: COL.axis, 'stroke-width': 1.4, rx: 3
+                }));
+                svg.appendChild(svgText(
+                    { x: x0 - 7, y: y + 18, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis },
+                    fmtKr(values[i], 0) + ' kr'));
+                if (i === N) break;
+                var pct = list[i], gain = pct >= 0, c = gain ? COL.gain : COL.loss;
+                var ax = x0 + 9, px = ax + 9, pw = Math.min(124, W - px - 2), y1 = y + barH + 4, y2 = y + barH + gap - 4;
+                svg.appendChild(svgEl('line', { x1: ax, y1: y1, x2: ax, y2: y2 - 6, stroke: COL.inkSoft, 'stroke-width': 1.5 }));
+                svg.appendChild(svgEl('polygon', {
+                    points: ax + ',' + y2 + ' ' + (ax - 4) + ',' + (y2 - 7) + ' ' + (ax + 4) + ',' + (y2 - 7), fill: COL.inkSoft
+                }));
+                svg.appendChild(svgEl('rect', {
+                    x: px, y: y + barH + 6, width: pw, height: gap - 12, rx: 7,
+                    fill: gain ? COL.gainFill : COL.lossFill, stroke: c, 'stroke-width': 1.4
+                }));
+                svg.appendChild(svgText(
+                    { x: px + 5, y: y + barH + gap / 2 + 5, 'font-size': 14, fill: c, 'font-weight': '600' },
+                    '×' + fmtFactor2dp(1 + pct / 100)));
+                svg.appendChild(svgText(
+                    { x: px + pw - 5, y: y + barH + gap / 2 + 5, 'font-size': 14, 'text-anchor': 'end', fill: c },
+                    (gain ? '+' : '−') + fmt(Math.abs(pct), 0) + ' %'));
+            }
+        }
+
         // ── Rita kedje-scenen (steg 1 & 2) ────────────────────────────────
         function drawChainScene(list) {
             while (svg.firstChild) svg.removeChild(svg.firstChild);
+            var smal = smalBredd(scene);
+            if (smal) { drawChainSmal(list, smal); return; }
+            setStorlek(svg, CW, CH);
             var N = list.length;
             var values = [START1];
             var i;
@@ -466,10 +528,7 @@
             var maxVal = Math.max.apply(null, values);
             var colW = CPW / (N + 1);
             var barWidth = Math.min(60, colW * 0.5);
-            var tileWidth = Math.min(60, colW * 0.42);
-            var barFont = barWidth < 45 ? 10 : 12;
-            var tileFactorFont = tileWidth < 45 ? 11 : 13;
-            var tilePctFont = tileWidth < 45 ? 9 : 10.5;
+            var tileWidth = Math.min(60, colW * 0.62);
             var maxBarPixelH = CBASE - CBARTOP;
             var scale = maxVal > 0 ? maxBarPixelH / maxVal : 0;
 
@@ -494,8 +553,10 @@
                 var barCx = CL + colW * (i + 0.5);
                 var tileCx = CL + colW * (i + 1);
                 var nextBarCx = CL + colW * (i + 1.5);
-                connector(barCx + barWidth / 2, tileCx - tileWidth / 2);
-                connector(tileCx + tileWidth / 2, nextBarCx - barWidth / 2);
+                // Bandet ovanför staplarna är tomt, så pilarna får gå in över dem
+                var inne = Math.min(barWidth / 2, 3);
+                connector(barCx + inne, tileCx - tileWidth / 2);
+                connector(tileCx + tileWidth / 2, nextBarCx - inne);
             }
 
             // Staplar + värde-etiketter
@@ -508,7 +569,7 @@
                     fill: COL.barFill, stroke: COL.axis, 'stroke-width': 1.4, rx: 3
                 }));
                 svg.appendChild(svgText(
-                    { x: cx, y: CBASE + 16, 'font-size': barFont, 'text-anchor': 'middle', fill: COL.axis },
+                    { x: cx, y: CBASE + 16, 'font-size': 13.5, 'text-anchor': 'middle', fill: COL.axis },
                     fmtKr(values[i], 0) + ' kr'));
             }
 
@@ -524,10 +585,10 @@
                     fill: fillC, stroke: strokeC, 'stroke-width': 1.4
                 }));
                 svg.appendChild(svgText(
-                    { x: tcx, y: CTILEY + 22, 'font-size': tileFactorFont, 'text-anchor': 'middle', fill: strokeC, 'font-weight': '600' },
+                    { x: tcx, y: CTILEY + 22, 'font-size': 14.5, 'text-anchor': 'middle', fill: strokeC, 'font-weight': '600' },
                     '×' + fmtFactor2dp(1 + pct / 100)));
                 svg.appendChild(svgText(
-                    { x: tcx, y: CTILEY + 39, 'font-size': tilePctFont, 'text-anchor': 'middle', fill: strokeC },
+                    { x: tcx, y: CTILEY + 39, 'font-size': 13.5, 'text-anchor': 'middle', fill: strokeC },
                     (pct >= 0 ? '+' : '−') + fmt(Math.abs(pct), 0) + ' %'));
             }
         }
@@ -535,42 +596,45 @@
         // ── Rita upprepnings-scenen (steg 3) ──────────────────────────────
         function drawRepeat() {
             while (svg3.firstChild) svg3.removeChild(svg3.firstChild);
+            var smal = smalBredd(scene3), g = repeatGeometri(smal);
+            setStorlek(svg3, g.RW, g.RH);
             var n = state.n3, factor = 1 + state.pct3 / 100;
             var values = [], i;
             for (i = 0; i <= n; i++) values.push(START3 * Math.pow(factor, i));
             var maxVal = Math.max.apply(null, values);
-            var colW = RPW / (n + 1);
-            var barWidth = Math.min(60, Math.max(6, colW * 0.7));
-            var scale = maxVal > 0 ? RMAXBARH / maxVal : 0;
+            var colW = g.RPW / (n + 1);
+            var barWidth = Math.min(60, Math.max(5, colW * 0.7));
+            var scale = maxVal > 0 ? g.RMAXBARH / maxVal : 0;
             var gain = state.pct3 > 0.005, loss = state.pct3 < -0.005;
             var hiCol = gain ? COL.gain : (loss ? COL.loss : COL.axis);
             var hiFill = gain ? COL.gainFill : (loss ? COL.lossFill : COL.barFill);
 
             // x-axel med pilspets
-            svg3.appendChild(svgEl('line', { x1: RL - 6, y1: RAXISY, x2: RL + RPW + 6, y2: RAXISY, stroke: COL.axis, 'stroke-width': 1.6 }));
+            svg3.appendChild(svgEl('line', { x1: g.RL - 6, y1: g.RAXISY, x2: g.RL + g.RPW + 6, y2: g.RAXISY, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg3.appendChild(svgEl('polygon', {
-                points: (RL + RPW + 16) + ',' + RAXISY + ' ' + (RL + RPW + 6) + ',' + (RAXISY - 4.5) + ' ' + (RL + RPW + 6) + ',' + (RAXISY + 4.5),
+                points: (g.RL + g.RPW + 16) + ',' + g.RAXISY + ' ' + (g.RL + g.RPW + 6) + ',' + (g.RAXISY - 4.5) + ' ' + (g.RL + g.RPW + 6) + ',' + (g.RAXISY + 4.5),
                 fill: COL.axis
             }));
             svg3.appendChild(svgVarText(
-                { x: RL + RPW + 16, y: RAXISY - 8, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis },
+                { x: g.RL + g.RPW + 13, y: g.RAXISY - 8, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis },
                 ['*n']));
 
             // Tick-etiketter
-            var ticks = [0, 5, 10, 15, 20].filter(function (v) { return v <= n; });
-            if (ticks.indexOf(n) < 0) ticks.push(n);
+            // (de som skulle krocka med sista stapelns n utelämnas)
+            var ticks = [0, 5, 10, 15, 20].filter(function (v) { return v < n && (n - v) * colW >= 22; });
+            ticks.push(n);
             ticks.forEach(function (v) {
-                var cx = RL + colW * (v + 0.5);
+                var cx = g.RL + colW * (v + 0.5);
                 svg3.appendChild(svgText(
-                    { x: cx, y: RAXISY + 15, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: cx, y: g.RAXISY + 17, 'font-size': 13.5, 'text-anchor': 'middle', fill: COL.tick },
                     String(v)));
             });
 
             // Staplar
             for (i = 0; i <= n; i++) {
-                var cx = RL + colW * (i + 0.5);
+                var cx = g.RL + colW * (i + 0.5);
                 var h = Math.max(3, values[i] * scale);
-                var y = RAXISY - h;
+                var y = g.RAXISY - h;
                 var isLast = (i === n);
                 svg3.appendChild(svgEl('rect', {
                     x: cx - barWidth / 2, y: y, width: barWidth, height: h,
@@ -583,27 +647,35 @@
             // Startvärde-etikett under bar 0 (om n > 0 — annars krockar den med
             // toppetiketten på samma stapel)
             if (n > 0) {
-                var cx0 = RL + colW * 0.5;
+                var cx0 = g.RL + colW * 0.5;
                 svg3.appendChild(svgText(
-                    { x: cx0, y: RAXISY + 30, 'font-size': 11, 'text-anchor': 'middle', fill: COL.axis },
+                    { x: smal ? 2 : cx0, y: g.RAXISY + 35, 'font-size': 13.5, 'text-anchor': smal ? 'start' : 'middle', fill: COL.axis },
                     fmtKr(START3, 0) + ' kr'));
             }
 
             // Nuvarande värde ovanför sista stapeln (flyttas till 'end'-ankare
             // nära högerkanten så texten aldrig sticker ut ur viewBoxen)
-            var lastCx = RL + colW * (n + 0.5);
+            var lastCx = g.RL + colW * (n + 0.5);
             var lastH = Math.max(3, values[n] * scale);
-            var lastY = Math.max(RT + 10, RAXISY - lastH - 8);
-            var nearEdge = lastCx > (RW - 110);
+            var nearEdge = lastCx > (g.RW - (smal ? 60 : 110));
+            // Etiketten är bredare än en stapel: lägg den ovanför den högsta
+            // stapeln som den sträcker sig över (annars hamnar den på
+            // grannstaplarna när beloppet minskar)
+            var txt = fmtKr(values[n], 0) + ' kr', tw = txt.length * 8;
+            var vkant = nearEdge ? (g.RL + g.RPW - 2 - tw) : lastCx - tw / 2, hogst = lastH;
+            for (i = 0; i <= n; i++) {
+                if (g.RL + colW * (i + 0.5) + barWidth / 2 > vkant) hogst = Math.max(hogst, values[i] * scale);
+            }
+            var lastY = Math.max(g.RT + 10, g.RAXISY - hogst - 8);
             svg3.appendChild(svgText(
                 {
-                    x: nearEdge ? (RL + RPW - 2) : lastCx,
+                    x: nearEdge ? (g.RL + g.RPW - 2) : lastCx,
                     y: lastY,
-                    'font-size': n >= 15 ? 10.5 : 12,
+                    'font-size': 14,
                     'text-anchor': nearEdge ? 'end' : 'middle',
                     fill: hiCol, 'font-weight': '600'
                 },
-                fmtKr(values[n], 0) + ' kr'));
+                txt));
         }
 
         // ── Instruktion, kvittering och tips per steg ─────────────────────
@@ -618,11 +690,11 @@
             if (state.step === 2) {
                 return 'Bygg en egen kedja med knapparna nedan (max 5 brickor). Den ' +
                     '<em>totala förändringsfaktorn</em> är produkten av alla förändringsfaktorer ' +
-                    'i kedjan — INTE deras summa.';
+                    'i kedjan, inte deras summa.';
             }
-            return 'Samma förändring upprepas <em>n</em> gånger — den totala förändringsfaktorn ' +
-                'blir förändringsfaktorn upphöjd till <em>n</em>. Dra i reglagen: dubblas ' +
-                'beloppet dubbelt så fort om procentsatsen fördubblas?';
+            return 'Samma förändring upprepas <em>n</em> gånger. Den totala förändringsfaktorn ' +
+                'blir förändringsfaktorn upphöjd till <em>n</em>. Dra i reglagen. Blir ' +
+                'ökningen dubbelt så stor om procentsatsen fördubblas?';
         }
 
         function kvitteringHTML() {
@@ -631,11 +703,11 @@
             var pct = (total - 1) * 100;
             var guessedSame = state.guess === 'same';
             var lead = guessedSame
-                ? 'Du gissade &quot;Ja, tillbaka på start&quot; — men så blev det inte.'
-                : 'Du gissade &quot;Nej&quot; — och du hade rätt.';
+                ? 'Du gissade &quot;Ja, tillbaka på start&quot;, men så blev det inte.'
+                : 'Du gissade &quot;Nej&quot;, och du hade rätt.';
             return lead + ' Beloppet blev <strong>' + fmtKr(finalVal, 0) + ' kr</strong>, ' +
                 'inte ' + fmtKr(START1, 0) + ' kr. En ökning med 20 % följd av en ' +
-                'minskning med 20 % ger INTE en förändring på 0 %, utan en minskning ' +
+                'minskning med 20 % ger inte en förändring på 0 %, utan en minskning ' +
                 'med ' + fmt(Math.abs(pct), 2) + ' %.';
         }
 
@@ -647,13 +719,33 @@
                 note.style.color = COL.inkSoft;
                 note.innerHTML = 'Till exempel: två höjningar på 10 % ger tillsammans en ' +
                     'total förändringsfaktor på <span style="white-space:nowrap">1,10 · 1,10 ' +
-                    '= 1,21</span> — en ökning med 21 %, inte 20 %.';
+                    '= 1,21</span>, alltså en ökning med 21 %, inte 20 %.';
             } else {
                 note.style.color = COL.inkSoft;
-                note.innerHTML = 'Märk att en dubbelt så hög procentsats INTE ger en dubbelt så ' +
-                    'stor ökning efter samma antal steg — förändringen växer exponentiellt ' +
-                    '(upphöjt till <em>n</em>), inte proportionellt mot procentsatsen.';
+                note.innerHTML = 'En dubbelt så hög procentsats ger mer än dubbelt så stor ökning när ' +
+                    'förändringen upprepas flera gånger. Varje ny ökning räknas ju på ett ' +
+                    'belopp som redan har växt.';
             }
+        }
+
+        // Formeln på en rad när det finns plats, annars en rad per led.
+        function kedjeFormel(delar, total, pct) {
+            delar = delar.map(function (s) { return s.replace(',', '{,}'); });
+            var led = delar.join(' \\cdot ');
+            var rel = Math.abs(total * 1e4 - Math.round(total * 1e4)) < 1e-6 ? '=' : '\\approx';
+            var slut = fmtTex(total, 4) + ' \\;\\Longrightarrow\\; ' + signPctTex(pct) + '\\ \\%';
+            // En enda bricka: faktorn är redan den totala, så den skrivs bara en gång.
+            if (delar.length === 1) {
+                var enda = led + ' \\;\\Longrightarrow\\; ' + signPctTex(pct) + '\\ \\%';
+                return smalBredd(scene)
+                    ? '\\begin{aligned}&\\text{total}\\\\ &\\text{förändringsfaktor}\\\\ &= ' + enda + '\\end{aligned}'
+                    : '\\text{total förändringsfaktor} = ' + enda;
+            }
+            if (smalBredd(scene)) {
+                if (delar.length > 3) led = delar.slice(0, 3).join(' \\cdot ') + '\\\\ &\\quad \\cdot ' + delar.slice(3).join(' \\cdot ');
+                return '\\begin{aligned}&\\text{total}\\\\ &\\text{förändringsfaktor}\\\\ &= ' + led + '\\\\ &' + rel + ' ' + slut + '\\end{aligned}';
+            }
+            return '\\text{total förändringsfaktor} = ' + led + ' ' + rel + ' ' + slut;
         }
 
         function updateFormula() {
@@ -662,8 +754,7 @@
                     var partsD = DEMO.map(function (p) { return fmtFactor2dp(1 + p / 100); });
                     var totalD = totalFactor(DEMO);
                     var pctD = (totalD - 1) * 100;
-                    katexInto(formel, '\\text{total förändringsfaktor} = ' + partsD.join(' \\cdot ') +
-                        ' = ' + fmtTex(totalD, 4) + ' \\;\\Longrightarrow\\; ' + signPctTex(pctD) + '\\ \\%');
+                    katexInto(formel, kedjeFormel(partsD, totalD, pctD));
                     formel.style.color = colorForPct(pctD);
                     formel.style.display = '';
                     fitFormula(formel, formulaFontSize(DEMO.length));
@@ -675,20 +766,24 @@
                     var parts2 = state.chain.map(function (p) { return fmtFactor2dp(1 + p / 100); });
                     var total2 = totalFactor(state.chain);
                     var pct2 = (total2 - 1) * 100;
-                    katexInto(formel, '\\text{total förändringsfaktor} = ' + parts2.join(' \\cdot ') +
-                        ' = ' + fmtTex(total2, 4) + ' \\;\\Longrightarrow\\; ' + signPctTex(pct2) + '\\ \\%');
+                    katexInto(formel, kedjeFormel(parts2, total2, pct2));
                     formel.style.color = colorForPct(pct2);
                     formel.style.display = '';
-                    fitFormula(formel, formulaFontSize(state.chain.length));
+                    fitFormula(formel, smalBredd(scene) ? Math.max(14, formulaFontSize(state.chain.length)) : formulaFontSize(state.chain.length));
                 } else {
                     formel.style.display = 'none';
                 }
             } else {
                 var factor3 = 1 + state.pct3 / 100;
                 var val3 = START3 * Math.pow(factor3, state.n3);
-                katexInto(formel, '\\text{nya värdet} = \\text{startvärde} \\cdot ' +
-                    '\\text{förändringsfaktor}^n = ' + fmtTexMoney(START3) + ' \\cdot ' +
-                    fmtTex(factor3, 4) + '^{' + state.n3 + '} = ' + fmtTexMoney(val3, 0) + '\\ \\text{kr}');
+                var insatt = fmtTexMoney(START3) + ' \\cdot ' + fmtTex(factor3, 4) + '^{' + state.n3 + '}';
+                var rel3 = Math.abs(val3 - Math.round(val3)) < 1e-6 ? '= ' : '\\approx ';
+                var svar3 = fmtTexMoney(val3, 0) + '\\ \\text{kr}';
+                katexInto(formel, smalBredd(scene3)
+                    ? '\\begin{aligned}&\\text{nya värdet}\\\\ &= \\text{startvärde}\\\\ &\\quad \\cdot \\text{förändringsfaktor}^n\\\\ &= ' +
+                        insatt + '\\\\ &' + rel3 + svar3 + '\\end{aligned}'
+                    : '\\text{nya värdet} = \\text{startvärde} \\cdot \\text{förändringsfaktor}^n = ' +
+                        insatt + ' ' + rel3 + svar3);
                 formel.style.color = colorForPct(state.pct3);
                 formel.style.display = '';
                 fitFormula(formel, 16);
@@ -732,8 +827,20 @@
 
         update();
 
+        // Rita om när bredden ändras (vriden telefon, helskärm)
+        var senasteBredd = card.clientWidth, ro = null;
+        if (window.ResizeObserver) {
+            ro = new ResizeObserver(function () {
+                if (card.clientWidth === senasteBredd) return;
+                senasteBredd = card.clientWidth;
+                window.requestAnimationFrame(update);
+            });
+            ro.observe(card);
+        }
+
         return {
             destroy: function () {
+                if (ro) ro.disconnect();
                 el.innerHTML = '';
             }
         };

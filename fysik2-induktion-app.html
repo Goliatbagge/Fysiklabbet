@@ -447,7 +447,7 @@
             const moving = Math.abs(vAct) > 2;
             // Längs ledaren pekar kraften mot långsidan: ingen spänning mellan C och D
             const e = langs ? 0 : (lcm / 100) * (Math.abs(vAct) / 100) * (Bmt / 1000);   // V
-            const eText = moving && !langs ? fmtE(e) : '0 V';
+            const eText = moving && !langs ? fmtE(e) : '0 V';
             const RX = langs ? st.px : RX_TVARS;
             // På en smal skärm krymper scenen: rita etiketterna större, så att de går att läsa
             const smal = window.innerWidth < 600;
@@ -744,7 +744,7 @@
                                         <div style={{ color: 'var(--lab-ink)', fontSize: 15 }}>
                                             Ledaren rör sig i sin egen längdriktning. Kraften på elektronerna
                                             pekar mot ledarens långsida, så inga laddningar samlas vid C
-                                            och D: <span style={{ whiteSpace: 'nowrap' }}><em>e</em> = <strong style={{ color: 'var(--lab-accent)' }}>0 V</strong></span>
+                                            och D: <span style={{ whiteSpace: 'nowrap' }}><em>e</em> = <strong style={{ color: 'var(--lab-accent)' }}>0 V</strong></span>
                                         </div>
                                     ) : (
                                     <div className="flex flex-wrap items-center gap-x-2 gap-y-2"

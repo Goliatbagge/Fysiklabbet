@@ -98,8 +98,8 @@
             def: { a: -0.5, b: 1.5 },
             gap: 0.3, step: 0.1,
             machine: { min: -2, max: 3, def: 1 },
-            naturalNote: 'Den här kurvan är helt enkelt ritad bara för <em>x</em> mellan −1 och 2 — ' +
-                'precis som grafen i genomgångens Exempel 2. Definitionsmängden är så långt kurvan sträcker sig.'
+            naturalNote: 'Den här grafen är bara ritad för <em>x</em> mellan −1 och 2, precis som i genomgångens ' +
+                'exempel 2. Definitionsmängden är så långt grafen sträcker sig i sidled, och värdemängden så långt den sträcker sig i höjdled.'
         },
         {
             key: 'sqrt',
@@ -110,21 +110,22 @@
             def: { a: 0, b: 3 },
             gap: 0.4, step: 0.1,
             machine: { min: -2.2, max: 7.5, def: 3 },
-            naturalNote: 'Roten kräver att talet under rottecknet aldrig är negativt: ' +
-                '<em>x</em> + 1 ≥ 0, alltså <em>x</em> ≥ −1. Försök dra bandet längre åt vänster — det går inte!'
+            naturalNote: 'Talet under rottecknet får inte vara negativt: ' +
+                '<span class="var-compound"><em>x</em> + 1 ≥ 0</span>, alltså <span class="var-compound"><em>x</em> ≥ −1</span>. Pröva att dra bandet längre åt vänster. Det går inte!'
         },
         {
             key: 'inv',
             tex: 'f(x) = \\dfrac{1}{x}',
             f: function (x) { return 1 / x; },
-            win: { XMIN: -4.2, XMAX: 4.2, YMIN: -4.2, YMAX: 4.2 },
+            win: { XMIN: -4.2, XMAX: 4.2, YMIN: -4.2, YMAX: 5 },
+            yTak: 4.2,     // grafen ritas inte upp i y-axelns etikett
             domain: { hole: 0 },
             def: { a: 1, b: 3 },
             gap: 0.4, step: 0.1,
             dragAMin: 0.15, dragBMax: 3.9,
             machine: { min: -4, max: 4, def: 2 },
-            naturalNote: 'Vi kan aldrig dela med 0, så <em>x</em> ≠ 0. Dra bandet mot 0 och se hur ' +
-                'utmatningen växer utan gräns — och eftersom 1 delat med något aldrig blir 0, är <em>y</em> ≠ 0 också.'
+            naturalNote: 'Division med 0 är inte definierad, så <span class="var-compound"><em>x</em> ≠ 0</span>. Dra vänstra handtaget mot 0 och se hur ' +
+                '<em>y</em> blir hur stort som helst. Eftersom 1 delat med ett tal aldrig blir 0 är också <span class="var-compound"><em>y</em> ≠ 0</span>.'
         }
     ];
 
@@ -138,8 +139,18 @@
         function curWin() { return curFunc().win; }
 
         // ── Geometri ──────────────────────────────────────────────────────
-        var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
-        var PW = W - L - R, PH = H - T - B;
+        // På en smal skärm ritas scenen i en egen, mindre ritning i stället
+        // för att den breda krymps: texten blev annars 4 px hög på en telefon.
+        var W, H, L, R, T, B, PW, PH, smal;
+        function matt() {
+            var bredd = scene.clientWidth;
+            smal = bredd > 0 && bredd < 440;
+            if (smal) { W = Math.max(210, bredd); H = 270; L = 22; R = 18; T = 16; B = 32; }
+            else { W = 560; H = 400; L = 46; R = 16; T = 14; B = 36; }
+            PW = W - L - R; PH = H - T - B;
+            svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+            svg.setAttribute('width', W); svg.setAttribute('height', H);
+        }
         function X(x) { var w = curWin(); return L + (x - w.XMIN) / (w.XMAX - w.XMIN) * PW; }
         function Y(y) { var w = curWin(); return T + (w.YMAX - y) / (w.YMAX - w.YMIN) * PH; }
 
@@ -210,11 +221,11 @@
 
         // ── Notation-byggare (genomgångens skrivsätt: "a ≤ x ≤ b") ─────────
         function xIneqTex(a, b, aOpen, bOpen, bUnbounded) {
-            if (bUnbounded) return fmtTex(a, 2) + (aOpen ? ' < ' : ' \\leq ') + 'x';
+            if (bUnbounded) return 'x' + (aOpen ? ' > ' : ' \\geq ') + fmtTex(a, 2);
             return fmtTex(a, 2) + (aOpen ? ' < ' : ' \\leq ') + 'x' + (bOpen ? ' < ' : ' \\leq ') + fmtTex(b, 2);
         }
         function yIneqTex(yMin, yMax, yMinOpen, yMaxOpen, yUnbounded) {
-            if (yUnbounded) return fmtTex(yMin, 2) + (yMinOpen ? ' < ' : ' \\leq ') + 'y';
+            if (yUnbounded) return 'y' + (yMinOpen ? ' > ' : ' \\geq ') + fmtTex(yMin, 2);
             return fmtTex(yMin, 2) + (yMinOpen ? ' < ' : ' \\leq ') + 'y' + (yMaxOpen ? ' < ' : ' \\leq ') + fmtTex(yMax, 2);
         }
 
@@ -240,8 +251,8 @@
         card.appendChild(scene);
 
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
+            viewBox: '0 0 560 400',
+            width: 560, height: 400,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv graf: en funktionskurva med ett dragbart x-intervall på ' +
@@ -295,19 +306,18 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · In och ut' },
-            { n: 2, label: '2 · Hela funktionens mängder' },
+            { n: 2, label: '2 · Hela mängderna' },
             { n: 3, label: '3 · Maskinen' }
         ];
         var INSTR = {
-            1: 'Dra i de blå handtagen på <em>x</em>-axeln för att välja vilka <em>x</em>-värden ' +
-               'som matas in. Den lysande kurvbiten visar vad som händer med dem. ' +
-               '<strong>Gissa värdemängden innan du kollar!</strong>',
-            2: 'Klicka på knappen för att se HELA funktionens definitions- och värdemängd — så ' +
-               'långt <em>x</em> respektive <em>y</em> får sträcka sig totalt. Byt gärna funktion ' +
-               'ovan och se hur gränserna skiljer sig åt mellan funktionerna.',
-            3: 'Skriv in ett <em>x</em>-värde (eller dra i punkten på <em>x</em>-axeln). Maskinen ' +
-               'matar ut <em>f</em>(<em>x</em>) om <em>x</em> tillhör definitionsmängden — annars ' +
-               'vägrar den ta emot talet.'
+            1: 'Dra i de blå handtagen på <span class="var-compound"><em>x</em>-axeln</span> för att välja vilka <span class="var-compound"><em>x</em>-värden</span> ' +
+               'som matas in. Den mörkblå delen av grafen visar motsvarande <span class="var-compound"><em>y</em>-värden.</span> ' +
+               '<strong>Gissa värdemängden innan du visar den!</strong>',
+            2: 'Klicka på knappen för att se hela funktionens definitionsmängd och värdemängd. ' +
+               'Byt sedan funktion och jämför: vad är det som sätter gränserna?',
+            3: 'Skriv in ett <em>x</em>-värde (eller dra i punkten på <span class="var-compound"><em>x</em>-axeln).</span> Maskinen ' +
+               'matar ut <em>f</em>(<em>x</em>) om <em>x</em> ingår i definitionsmängden. Annars ' +
+               'tar den inte emot talet.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -315,7 +325,11 @@
             b.type = 'button';
             b.className = 'lab-vis-step';
             b.textContent = s.label;
-            b.addEventListener('click', function () { state.step = s.n; update(); });
+            b.addEventListener('click', function () {
+                state.step = s.n;
+                if (s.n === 1) state.wholeShown = false;
+                update();
+            });
             stepsRow.appendChild(b);
             stepBtns.push(b);
         });
@@ -349,15 +363,15 @@
             container.style.display = 'flex';
             container.style.alignItems = 'baseline';
             container.style.justifyContent = 'center';
-            container.style.gap = '9px';
+            container.style.flexWrap = 'wrap';
+            container.style.gap = '2px 9px';
             container.style.color = color;
             var lbl = document.createElement('span');
             lbl.textContent = label;
             lbl.style.fontFamily = 'var(--lab-font-mono)';
-            lbl.style.fontSize = '11px';
+            lbl.style.fontSize = '12.5px';
             lbl.style.letterSpacing = '0.06em';
             lbl.style.textTransform = 'uppercase';
-            lbl.style.opacity = '0.72';
             lbl.style.whiteSpace = 'nowrap';
             container.appendChild(lbl);
             var math = document.createElement('span');
@@ -408,7 +422,9 @@
             field.setAttribute('inputmode', 'decimal');
             field.setAttribute('aria-label', 'Värdet på ' + name);
             function paint() {
-                var pct = clampNum((get() - min) / (max - min) * 100, 0, 100);
+                // gränserna byts med funktionen, så de läses från reglaget
+                var lo = +slider.min, hi = +slider.max;
+                var pct = clampNum((get() - lo) / (hi - lo) * 100, 0, 100);
                 slider.style.background = 'linear-gradient(to right, ' + COL.curve + ' 0%, ' +
                     COL.curve + ' ' + pct + '%, ' + 'var(--lab-line-strong)' + ' ' + pct + '%, ' + 'var(--lab-line-strong)' + ' 100%)';
             }
@@ -592,27 +608,32 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 18, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: axisX + 10, y: 20, 'font-size': 16, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
             return { axisX: axisX, axisY: axisY, i0: i0, i1: i1, j0: j0, j1: j1 };
         }
         function drawTickLabels(ax, skipXNear, skipYNear) {
-            var i;
+            var i, key = curFunc().key, storlek = smal ? 13 : 14;
             for (i = ax.i0; i <= ax.i1; i++) {
-                if (i === 0) continue;
+                if (i === 0 || X(i) > W - 24 || (smal && key === 'inv' && (i === -1 || i === -2))) continue;
                 var skip = skipXNear.some(function (v) { return Math.abs(i - v) < 0.55; });
                 if (skip) continue;
+                // 1/x: talen läggs på den sida av axeln där grafen inte går
+                var ovan = key === 'inv' && i < 0;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: ax.axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(i)]));
+                    { x: X(i), y: ovan ? ax.axisY - 8 : ax.axisY + 18, 'font-size': storlek, 'text-anchor': 'middle', fill: COL.tick },
+                    [fmtDisp(i, 0)]));
             }
             for (i = ax.j0; i <= ax.j1; i++) {
                 if (i === 0) continue;
                 var skipY = skipYNear.some(function (v) { return Math.abs(i - v) < 0.45; });
-                if (skipY) continue;
+                if (skipY || (smal && key === 'inv' && (i === -1 || i === -2))) continue;
+                // Talen flyttas där grafen annars går rakt igenom dem
+                var hoger = (key === 'inv' && i < 0) || (key === 'sqrt' && i === 1);
+                var dy = key === 'quad' && i === 4 ? -6 : key === 'sqrt' && i === 1 ? 16 : 5;
                 svg.appendChild(svgVarText(
-                    { x: ax.axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: ax.axisX + (hoger ? 8 : -8), y: Y(i) + dy, 'font-size': storlek, 'text-anchor': hoger ? 'start' : 'end', fill: COL.tick },
+                    [fmtDisp(i, 0)]));
             }
         }
         function pathForRange(fn, x0, x1, N) {
@@ -620,7 +641,7 @@
             for (var i = 0; i <= N; i++) {
                 var xv = x0 + (x1 - x0) * i / N;
                 var yv = fn.f(xv);
-                if (isFinite(yv) && yv <= w.YMAX + 6 && yv >= w.YMIN - 6) {
+                if (isFinite(yv) && yv <= (fn.yTak || w.YMAX + 6) && yv >= w.YMIN - 6) {
                     d += (penDown ? 'L' : 'M') + X(xv).toFixed(1) + ' ' + Y(yv).toFixed(1) + ' ';
                     penDown = true;
                 } else penDown = false;
@@ -629,7 +650,7 @@
         }
         function drawEndMarker(g0, cx, cy, isOpen, color) {
             if (isOpen) {
-                g0.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 5.5, fill: 'none', stroke: color, 'stroke-width': 2.2 }));
+                g0.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 5.5, fill: '#ffffff', stroke: color, 'stroke-width': 2.2 }));
             } else {
                 g0.appendChild(svgEl('circle', { cx: cx, cy: cy, r: 5, fill: color }));
             }
@@ -647,12 +668,13 @@
 
         function drawMain() {
             while (svg.firstChild) svg.removeChild(svg.firstChild);
+            matt();
             var fn = curFunc(), d = fn.domain;
             var showBand = state.step === 1 || state.step === 2;
             var showY = (state.step === 1 && state.revealY) || state.step === 2;
 
             var ax = drawAxesAndGrid();
-            var skipX = showBand ? [state.a, state.b] : [];
+            var skipX = showBand && !(fn.key === 'inv' && state.wholeShown) ? [state.a, state.b] : [];
             var skipY = [];
 
             var defs = svgEl('defs');
@@ -664,7 +686,7 @@
             svg.appendChild(g);
 
             var rng = null;
-            if (showY && fn.key !== 'inv') {
+            if (showY && !(fn.key === 'inv' && state.wholeShown)) {
                 rng = computeRange(fn, state.a, state.b, curAOpen(), curBOpen());
                 skipY = [rng.yMin, rng.yMax];
             } else if (state.step === 3 && checkDomain(fn, state.machineX)) {
@@ -682,12 +704,29 @@
                 g.appendChild(svgEl('path', { d: pathForRange(fn, domA, domB, 260), fill: 'none', stroke: COL.curveDim, 'stroke-width': 2.2, 'stroke-linecap': 'round' }));
             }
 
+            // Grafens egna ändpunkter: tom ring i (−1, 3), ifylld i (2, 0),
+            // ifylld i (−1, 0) för rotfunktionen. Ritas under den mörka delen.
+            function andpunkter(farg) {
+                if (fn.key === 'inv') return;
+                drawEndMarker(g, X(d.aMin), Y(fn.f(d.aMin)), d.aOpen, farg);
+                if (!d.bUnbounded) drawEndMarker(g, X(d.bMax), Y(fn.f(d.bMax)), d.bOpen, farg);
+            }
+            andpunkter('#a8bfe9');
+
             if (state.step !== 3) {
                 // Lysande kurvbit för det valda intervallet.
+                var helaInv = fn.key === 'inv' && state.wholeShown;
+                if (helaInv) g.appendChild(svgEl('path', {
+                    d: pathForRange(fn, fn.win.XMIN, -0.06, 220), fill: 'none', stroke: COL.curve, 'stroke-width': 3.2
+                }));
                 g.appendChild(svgEl('path', {
-                    d: pathForRange(fn, state.a, state.b, 160), fill: 'none', stroke: COL.curve,
+                    d: helaInv ? pathForRange(fn, 0.06, fn.win.XMAX, 220) : pathForRange(fn, state.a, state.b, 160), fill: 'none', stroke: COL.curve,
                     'stroke-width': 3.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
                 }));
+                if (fn.key !== 'inv' || !state.wholeShown) {
+                    drawEndMarker(g, X(state.a), Y(fn.f(state.a)), curAOpen(), COL.curve);
+                    if (!(fn.key === 'sqrt' && curBUnbounded())) drawEndMarker(g, X(state.b), Y(fn.f(state.b)), curBOpen(), COL.curve);
+                }
 
                 // y-band + projektionslinjer.
                 if (showY) {
@@ -712,8 +751,8 @@
                         drawEndMarker(g, ax.axisX, Y(rng.yMin), rng.yMinOpen, COL.yband);
                         if (yUnb) drawArrowMark(g, ax.axisX, T - 2, 0, -1, COL.yband);
                         else drawEndMarker(g, ax.axisX, Y(rng.yMax), rng.yMaxOpen, COL.yband);
-                        svg.appendChild(svgVarText({ x: ax.axisX - 9, y: Y(rng.yMin) + 12, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.yband }, [fmtDisp(rng.yMin, 2)]));
-                        if (!yUnb) svg.appendChild(svgVarText({ x: ax.axisX - 9, y: Y(rng.yMax) - 5, 'font-size': 11.5, 'text-anchor': 'end', fill: COL.yband }, [fmtDisp(rng.yMax, 2)]));
+                        if (!(smal && fn.key === 'sqrt' && rng.yMin < 0.05)) svg.appendChild(svgVarText({ x: ax.axisX + (Math.abs(rng.yMin) < 0.05 ? 8 : -9), y: Y(rng.yMin) + (fn.key === 'inv' ? 5 : 18), 'font-size': smal ? 13 : 14, 'text-anchor': Math.abs(rng.yMin) < 0.05 ? 'start' : 'end', fill: COL.yband }, [fmtDisp(rng.yMin, 2)]));
+                        if (!yUnb) svg.appendChild(svgVarText({ x: ax.axisX - 9, y: Y(rng.yMax) - 6, 'font-size': smal ? 13 : 14, 'text-anchor': 'end', fill: COL.yband }, [fmtDisp(rng.yMax, 2)]));
                     }
                 }
 
@@ -725,8 +764,8 @@
                     var bUnb = fn.key === 'sqrt' && curBUnbounded();
                     if (bUnb) drawArrowMark(g, xB, ax.axisY, 1, 0, COL.xband);
                     else drawEndMarker(g, xB, ax.axisY, curBOpen(), COL.xband);
-                    svg.appendChild(svgVarText({ x: xA, y: ax.axisY + 30, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.xband }, [fmtDisp(state.a, 2)]));
-                    if (!bUnb) svg.appendChild(svgVarText({ x: xB, y: ax.axisY + 30, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.xband }, [fmtDisp(state.b, 2)]));
+                    svg.appendChild(svgVarText({ x: Math.max(xA, 16), y: ax.axisY + 20, 'font-size': smal ? 13 : 14, 'text-anchor': 'middle', 'font-weight': 600, fill: COL.xband }, [fmtDisp(state.a, 2)]));
+                    if (!bUnb) svg.appendChild(svgVarText({ x: xB, y: ax.axisY + 20, 'font-size': smal ? 13 : 14, 'text-anchor': 'middle', 'font-weight': 600, fill: COL.xband }, [fmtDisp(state.b, 2)]));
 
                     var hitA = svgEl('circle', { cx: xA, cy: ax.axisY, r: 16, fill: 'rgba(0,0,0,0)' });
                     hitA.style.cursor = 'grab';
@@ -858,15 +897,14 @@
             var trapMax = rng.yMax > naive.max + 1e-6;
             var trapMin = rng.yMin < naive.min - 1e-6;
             if (!trapMax && !trapMin) {
-                return 'Gissningen stämde! Grafen är hela tiden stigande eller fallande i det här ' +
-                    'intervallet, så den största och minsta utmatningen ligger precis i ändpunkterna.';
+                return 'Här räcker ändpunkterna. Grafen stiger hela tiden eller faller hela tiden i det här ' +
+                    'intervallet, så det största och det minsta värdet finns i ändarna.';
             }
-            var which = trapMax ? 'en TOPP' : 'en DAL';
+            var which = trapMax ? 'en topp' : 'en dal';
             var word = trapMax ? 'högsta' : 'lägsta';
             var val = trapMax ? fmt(rng.yMax, 2) : fmt(rng.yMin, 2);
-            return 'Se upp — grafen har ' + which + ' mitt i intervallet! Ändpunkterna räcker inte: ' +
-                'den verkliga ' + word + ' utmatningen är <em>f</em>(<em>x</em>) = ' + val +
-                ', inte något av ändpunktsvärdena.';
+            return 'Se upp! Grafen har ' + which + ' inne i intervallet, så ändpunkterna räcker inte. ' +
+                'Det ' + word + ' värdet är <span class="var-compound"><em>y</em> = ' + val.replace('-', '−') + '</span>, och det finns inte i någon av ändarna.';
         }
 
         // ── Visa/dölj per steg + omritning ─────────────────────────────────
@@ -894,8 +932,8 @@
                 if (!state.revealY) {
                     note.style.display = '';
                     note.style.color = 'var(--lab-ink-soft)';
-                    note.innerHTML = 'Gissa: blir värdemängden bara <em>f</em>(<em>a</em>) och ' +
-                        '<em>f</em>(<em>b</em>) — eller gömmer grafen något mitt emellan?';
+                    note.innerHTML = 'Räcker det att räkna ut <em>f</em>(<em>a</em>) och ' +
+                        '<em>f</em>(<em>b</em>), eller når grafen högre eller lägre däremellan?';
                 } else if (rng) {
                     var naive = naiveRange(fn, state.a, state.b);
                     note.style.display = '';
@@ -906,7 +944,7 @@
                 note.style.display = '';
                 note.style.color = 'var(--lab-ink-soft)';
                 note.innerHTML = state.wholeShown ? fn.naturalNote :
-                    'Just nu visas bara ett utvalt intervall. Klicka på knappen nedan för att se HELA definitions- och värdemängden.';
+                    'Nu visas bara ett utvalt intervall.';
             } else {
                 note.style.display = 'none';
                 note.textContent = '';
@@ -917,9 +955,21 @@
         syncSliderRanges();
         update();
 
+        // Rita om när bredden ändras (vriden telefon, helskärm).
+        var ro = null, sistaBredd = scene.clientWidth;
+        if (window.ResizeObserver) {
+            ro = new ResizeObserver(function () {
+                if (Math.abs(scene.clientWidth - sistaBredd) < 2) return;
+                sistaBredd = scene.clientWidth;
+                if (!dragging) update();
+            });
+            ro.observe(scene);
+        }
+
         return {
             destroy: function () {
                 stopAnim();
+                if (ro) ro.disconnect();
                 el.innerHTML = '';
             }
         };

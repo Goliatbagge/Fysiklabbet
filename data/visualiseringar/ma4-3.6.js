@@ -151,7 +151,7 @@
         var shrinkId = null;
 
         // ── Geometri ─────────────────────────────────────────────────────
-        var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
+        var W = 560, H = 400, L = 58, R = 16, T = 14, B = 36;
         var PW = W - L - R, PH = H - T - B;
         function X(x) { return L + (x - XLO) / (XHI - XLO) * PW; }
 
@@ -176,11 +176,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Täthetsfunktionen föds ur histogrammet';
+        title.textContent = 'Från histogram till täthetsfunktion';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -202,7 +202,7 @@
             role: 'img',
             'aria-label': 'Histogram över 500 kroppslängder med en klassbredds-glidare. ' +
                 'En röd normalfördelningskurva kan läggas över, och två dragbara gränser ' +
-                'a och b skuggar sannolikhetsarean mellan sig gron.'
+                'a och b skuggar sannolikhetsarean mellan sig grön.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -249,24 +249,22 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Histogrammet' },
-            { n: 2, label: '2 · Kurvan träder fram' },
-            { n: 3, label: '3 · Sannolikhet som area' },
-            { n: 4, label: '4 · Fällan: exakt värde' }
+            { n: 2, label: '2 · Kurvan' },
+            { n: 3, label: '3 · Arean' },
+            { n: 4, label: '4 · Ett exakt värde' }
         ];
         var INSTR = {
-            1: 'Dra i <em>klassbredd</em>-glidaren (<em>Δx</em>) och se staplarna smalna av. ' +
-               'Varje stapels höjd är <em>andelen per cm</em> — inte antalet — så att arean ' +
-               '(höjd gånger bredd) alltid är rättvisande, oavsett klassbredd.',
-            2: 'Kryssa i "Visa normalfördelningskurvan": en kurva räknad från datans eget ' +
-               'medelvärde och standardavvikelse läggs över staplarna. Dra klassbredden mot ' +
-               '1 cm — staplarna följer kurvan allt bättre.',
-            3: 'Dra i handtagen <em>a</em> och <em>b</em> på x-axeln. Den gröna arean under ' +
-               'kurvan mellan dem är sannolikheten <em>P</em>(<em>a</em> ≤ <em>X</em> ≤ <em>b</em>) ' +
-               '— jämför den med hur stor andel av de 500 datapunkterna som faktiskt hamnar ' +
-               'i intervallet.',
-            4: 'Tryck på "Krymp intervallet" och se <em>b</em> glida mot <em>a</em>. Både arean ' +
-               'och andelen datapunkter rasar mot 0 — ett enda exakt värde har bredden noll, så ' +
-               'sannolikheten att träffa det exakt är alltid 0.'
+            1: 'Dra i glidaren för klassbredden <em>Δx</em> och se staplarna bli smalare. ' +
+               'Varje stapels höjd är <em>andelen per centimeter</em>, inte antalet. Därför är ' +
+               'stapelns area (höjd gånger bredd) andelen personer i den klassen.',
+            2: 'Kryssa i ”Visa normalfördelningskurvan”. Kurvan har samma medelvärde och ' +
+               'standardavvikelse som de 500 längderna. Dra sedan klassbredden mot 1 cm. ' +
+               'Staplarna följer kurvan allt bättre.',
+            3: 'Dra i punkterna <em>a</em> och <em>b</em> på <em>x</em>-axeln. Den gröna arean är ' +
+               'sannolikheten <em>P</em>(<em>a</em> ≤ <em>X</em> ≤ <em>b</em>). Jämför den med ' +
+               'andelen av de 500 längderna som ligger i intervallet.',
+            4: 'Tryck på ”Krymp intervallet” och se <em>b</em> glida mot <em>a</em>. Både arean ' +
+               'och andelen går mot 0. Ett enda exakt värde ger ett område utan bredd.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -293,7 +291,7 @@
         }
         var legBar = legendItem(COL.bar, 'histogram (andel per cm)');
         var legCurve = legendItem(COL.curve, 'normalfördelning <em>f</em>(<em>x</em>)');
-        var legArea = legendItem(COL.handle, '<em>P</em>(<em>a</em> ≤ <em>X</em> ≤ <em>b</em>) — area');
+        var legArea = legendItem(COL.handle, '<em>P</em>(<em>a</em> ≤ <em>X</em> ≤ <em>b</em>)');
         legend.appendChild(legBar);
         legend.appendChild(legCurve);
         legend.appendChild(legArea);
@@ -483,19 +481,20 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: L, y1: T + PH, x2: L, y2: 6, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: L + ',0 ' + (L - 4.5) + ',10 ' + (L + 4.5) + ',10', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*x', ' (cm)']));
-            svg.appendChild(svgVarText({ x: L + 8, y: 16, 'font-size': 11.5, 'text-anchor': 'start', fill: COL.axis }, ['andel per cm']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['cm']));
+            svg.appendChild(svgVarText({ x: W - 6, y: axisY - 11, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: L + 8, y: 16, 'font-size': 13, 'text-anchor': 'start', fill: COL.axis }, ['andel per cm']));
 
             // x-tick-etiketter (hoppa nära a/b i steg 3-4 för att undvika krock)
             var aVal = Math.min(state.a, state.b), bVal = Math.max(state.a, state.b);
             var nearHandles = state.step >= 3;
             for (xt = 160; xt <= 190; xt += 10) {
                 if (nearHandles && (Math.abs(xt - aVal) < 3.5 || Math.abs(xt - bVal) < 3.5)) continue;
-                svg.appendChild(svgVarText({ x: X(xt), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(xt)]));
+                svg.appendChild(svgVarText({ x: X(xt), y: axisY + 16, 'font-size': 12, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick }, [String(xt)]));
             }
             // y-tick-etiketter
             for (yv = yStep; yv <= yMax * 1.001; yv += yStep) {
-                svg.appendChild(svgVarText({ x: L - 6, y: Y(yv) + 3.5, 'font-size': 10, 'text-anchor': 'end', fill: COL.tick }, [fmt(yv, yDecimals)]));
+                svg.appendChild(svgVarText({ x: L - 6, y: Y(yv) + 3.5, 'font-size': 12, 'data-skala': 'y', 'text-anchor': 'end', fill: COL.tick }, [fmt(yv, yDecimals)]));
             }
 
             // Klippram
@@ -516,7 +515,8 @@
                 if (barH < 0.6) continue;
                 g.appendChild(svgEl('rect', {
                     x: X(x0) + 0.5, y: barTop, width: Math.max(0, X(x1v) - X(x0) - 1), height: barH,
-                    fill: COL.bar, 'fill-opacity': curveOn ? 0.5 : 0.82, stroke: COL.axis, 'stroke-width': 1
+                    fill: COL.bar, 'fill-opacity': state.step >= 3 ? 0.16 : curveOn ? 0.5 : 0.82, stroke: COL.axis, 'stroke-width': 1,
+                    'stroke-opacity': state.step >= 3 ? 0.35 : 1
                 }));
             }
 
@@ -547,7 +547,7 @@
                 }));
                 // Kurvetikett i fri yta uppe till höger om toppen
                 svg.appendChild(svgVarText(
-                    { x: X(SAMPLE_MEAN) + 46, y: Y(curvePeak * 0.9), 'font-size': 12.5, 'text-anchor': 'start', fill: COL.curve },
+                    { x: X(SAMPLE_MEAN + 1.35 * SAMPLE_SD), y: Y(curvePeak * 0.6), 'font-size': 14, 'text-anchor': 'start', fill: COL.curve },
                     ['*f', '(', '*x', ')']));
             }
 
@@ -582,14 +582,12 @@
 
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas(counts) {
-            var totalArea = 0;
-            for (var i = 0; i < counts.length; i++) totalArea += counts[i];
-            totalArea = totalArea / DATA.length;
+            var i;
             katexInto(formelA,
-                '\\text{Totalarea} = \\sum_i h_i \\cdot \\Delta x = ' + fmtFixedTex(totalArea, 2));
+                '\\text{staplarnas sammanlagda area} = 1');
 
             katexInto(formelB,
-                'f(x) \\geq 0 \\quad \\text{och} \\quad \\int_{-\\infty}^{\\infty} f(x)\\,dx = 1');
+                'f(x) \\geq 0 \\quad \\text{och} \\quad \\text{hela arean} = 1');
 
             var aVal = Math.min(state.a, state.b), bVal = Math.max(state.a, state.b);
             var areaTheo = trapz(pdfFn, aVal, bVal, 400);
@@ -601,30 +599,27 @@
                 'P(' + aT + ' \\leq X \\leq ' + bT + ') = \\int_{' + aT + '}^{' + bT + '} f(x)\\,dx \\approx ' + areaT);
 
             if (state.step === 1) {
-                note.innerHTML = 'Klassbredden är nu <em>Δx</em> = ' + fmt(state.width, 0) +
-                    '&nbsp;cm. Oavsett hur du sätter den är totalarean alltid 1 — det är hela ' +
-                    'poängen med att normera y-axeln till andel per cm i stället för antal.';
+                note.innerHTML = 'Klassbredden är nu ' + fmt(state.width, 0) +
+                    '&nbsp;cm. Vilken klassbredd du än väljer är staplarnas sammanlagda area 1, ' +
+                    'eftersom alla 500 personer finns med.';
             } else if (state.step === 2) {
                 note.innerHTML = state.showCurve
-                    ? 'Dra klassbredden mot 1 cm — staplarna smälter samman med kurvan. En ' +
-                      'täthetsfunktion måste vara noll eller större överallt, och hela arean ' +
-                      'under den är exakt 1 (samma area som histogrammets, oavsett klassbredd).'
-                    : 'Kryssa i "Visa normalfördelningskurvan" ovan för att lägga kurvan över staplarna.';
+                    ? 'Kurvan är grafen till en täthetsfunktion. Den går aldrig under ' +
+                      '<em>x</em>-axeln, och arean under hela kurvan är 1, precis som staplarnas area.'
+                    : 'Kryssa i ”Visa normalfördelningskurvan” för att lägga kurvan över staplarna.';
             } else if (state.step === 3) {
-                note.innerHTML = 'Andel av de 500 datapunkterna i intervallet: <strong>' +
-                    fmtFixed(empFrac, 2) + '</strong> (' + empCount + ' av 500) — nära den ' +
-                    'teoretiska sannolikheten <strong>' + fmtFixed(areaTheo, 2) + '</strong> från kurvans area.';
+                note.innerHTML = 'Andelen av de 500 längderna i intervallet är <strong>' +
+                    fmtFixed(empFrac, 2) + '</strong> (' + empCount + ' av 500). Arean under kurvan är <strong>' +
+                    fmtFixed(areaTheo, 2) + '</strong>.';
             } else if (state.step === 4) {
                 var gap = bVal - aVal;
                 if (gap < 0.15) {
                     note.innerHTML = 'Nu är intervallet nästan borta: <em>P</em>(<em>X</em> = ' +
-                        fmtFixed(aVal, 1) + '&nbsp;cm) = 0. Ett enda exakt värde har bredden noll ' +
-                        '— sannolikheten att träffa precis det värdet är alltid 0, hur troligt ' +
-                        'värdet än "känns".';
+                        fmt(aVal, 1) + '&nbsp;cm) = 0. Därför frågar man alltid efter sannolikheten ' +
+                        'för ett intervall.';
                 } else {
-                    note.innerHTML = 'Arean (<strong>' + fmtFixed(areaTheo, 2) + '</strong>) och andelen ' +
-                        'datapunkter (<strong>' + fmtFixed(empFrac, 2) + '</strong>) hör ihop. Tryck på ' +
-                        'knappen ovan för att se båda rasa mot 0.';
+                    note.innerHTML = 'Arean är <strong>' + fmtFixed(areaTheo, 2) + '</strong> och andelen är <strong>' +
+                        fmtFixed(empFrac, 2) + '</strong>. Tryck på knappen och se vad som händer med dem.';
                 }
             }
         }

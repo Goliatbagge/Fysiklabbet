@@ -18,6 +18,9 @@ för sig, $y$-termer för sig, $x^2$-termer för sig, konstanttermer för sig,
 och så vidare. Var noga med att titta på tecknet framför varje term!
 :::
 
+En term som skrivs utan tal framför har koefficienten 1 eller −1: $x^2$ är
+detsamma som $1x^2$, och $-x$ är detsamma som $-1x$.
+
 ::: exempel "Exempel 1 — Lägg ihop likadana termer (Grund)"
 hjälpmedel: utan
 **Förenkla<br>a)&nbsp;$8x + 3y - 2x + 9y$&emsp;&emsp;b)&nbsp;$5x^2 + 3x - x^2$**
@@ -34,9 +37,13 @@ $$
 8x + 3y - 2x + 9y = 6x + 12y
 $$
 
+$6x$ och $12y$ är inte likadana termer, så uttrycket kan inte förenklas mer.
+
 **Svar:** $6x + 12y$
 
-**b)** Vi kan bara lägga ihop $x^2$-termer för sig och $x$-termer för sig:
+**b)** Vi lägger ihop $x^2$-termerna för sig. Eftersom $-x^2$ är detsamma som
+$-1x^2$ blir det $5x^2 - 1x^2 = 4x^2$. Termen $3x$ är ensam i sitt slag och
+står kvar:
 
 $$
 5x^2 + 3x - x^2 = 4x^2 + 3x
@@ -45,6 +52,26 @@ $$
 **Svar:** $4x^2 + 3x$
 :::
 :::
+
+## Uttryck med parenteser
+
+Du har 500 kr och köper en tröja för 100 kr med 20 kr i rabatt. Tröjan kostar
+då $(100 - 20)$ kr, och du har kvar
+
+$$
+500 - (100 - 20) = 500 - 80 = 420
+$$
+
+Du kan också tänka att du först betalar hela priset, 100 kr, och sedan får
+tillbaka rabatten, 20 kr:
+
+$$
+500 - 100 + 20 = 420
+$$
+
+Svaret blir detsamma. När parentesen togs bort blev $-20$ till $+20$, eftersom
+rabatten minskar det du betalar och därför ökar det du har kvar. Så fungerar
+det alltid när ett minustecken står framför en parentes.
 
 ::: formel "Addition och subtraktion med parentesuttryck"
 När ett
@@ -114,7 +141,9 @@ $$
 
 ::: sampunkt "Titta på tecknet"
 - Tecknet framför en term hör till den termen.
-- $8x + 3y - 2x + 9y = 6x + 12y$.
+- I $8x + 3y - 2x + 9y$ ger $x$-termerna $8x - 2x = 6x$ och $y$-termerna
+  $3y + 9y = 12y$.
+- $x^2$ betyder $1x^2$, och $-x$ betyder $-1x$.
 :::
 
 ::: sampunkt "Plustecken framför parentes"
@@ -126,6 +155,6 @@ $$
 - Parentesen kan tas bort om **alla tecken inuti byts**.
 - $a - (b + c) = a - b - c$
 - $a - (b - c) = a - b + c$
-- Det är den vanligaste felkällan i hela avsnittet.
+- Vanligt fel: att bara byta tecken på den första termen.
 :::
 :::

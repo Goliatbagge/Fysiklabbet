@@ -375,6 +375,8 @@ body.laborans { overflow: hidden; }
 
 <script>document.write('<scr' + 'ipt src="data/katalog.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
 <script>document.write('<scr' + 'ipt src="data/teori/bundle.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script>document.write('<scr' + 'ipt src="radbrytning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+<script>document.write('<scr' + 'ipt src="formelpassning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
 <script>document.write('<scr' + 'ipt src="sam-disposition.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
 <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
@@ -422,6 +424,9 @@ body.laborans { overflow: hidden; }
             tokens[+i].startsWith('$$') ? m : '<span class="math-paren">(' + sp + ph + '</span>')
             .replace(/(@@LABMATH(\d+)@@)-([a-zA-Zåäöé]+)/g, (m, ph, i, w) =>
                 tokens[+i].startsWith('$$') ? m : '<span class="var-compound">' + ph + '-' + w + '</span>');
+        // Tal + enhet hålls ihop, och luckan mellan deluppgifter ger inget
+        // indrag efter en radbrytning (radbrytning.js, delas av sidorna).
+        html = window.RADBRYTNING.hallIhop(html, tokens);
         html = html.replace(/@@LABMATH(\d+)@@/g, (_, i) => tokens[+i]);
         html = html.replace(/(<em>[^<]{1,8}<\/em>)-([a-zA-Zåäöé]+)/g,
             '<span class="var-compound">$1-$2</span>');

@@ -114,7 +114,8 @@
         var animId = null;
 
         // ── Geometri (pixel-rum) ───────────────────────────────────────
-        var W = 560, H = 420;
+        var W = 488, H = 374;        // den synliga rutan, utan tom luft runt om
+        var VX = 14, VY = 4;        // rutans övre vänstra hörn
         var SQ = 200;    // x²-kvadratens sida (fast ritstorlek — x är okänd)
         var PXP = 20;    // pixlar per enhet p
         var X0 = 120, Y0 = 90;
@@ -127,7 +128,7 @@
 
         // ── DOM-skelett ─────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -147,13 +148,13 @@
         card.appendChild(scene);
 
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H,
+            viewBox: VX + ' ' + VY + ' ' + W + ' ' + H,
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv figur: kvadraten x-kvadrat och remsan p gånger x ' +
                 'ritade som areor. Remsan klyvs i två halvor med bredden p halva, som viks ' +
-                'runt hörnet och nästan bildar kvadraten x plus p halva i kvadrat — hörnet ' +
+                'runt hörnet och nästan bildar kvadraten x plus p halva i kvadrat. Hörnet ' +
                 'som fattas är en kvadrat med sidan p halva. ' +
                 'Dra i remsans kant eller p-glidaren för att ändra bredden.'
         });
@@ -210,21 +211,21 @@
             { n: 5, label: '5 · Prova med tal' }
         ];
         var INSTR = {
-            1: 'Uttrycket <em>x</em>² + <em>px</em> ritat som två areor: en <em>x</em>²-kvadrat ' +
-               'och en <em>p</em>·<em>x</em>-remsa bredvid. Sidan <em>x</em> är okänd (fast ' +
-               'ritstorlek) — dra i remsans kant eller <em>p</em>-glidaren för att ändra bredden.',
-            2: 'Remsan klyvs mitt itu i två lika breda delar — var och en med den nya bredden ' +
-               '<em>p</em>/2, måttsatt ovanför. Dra i remsans kant eller <em>p</em>-glidaren ' +
-               'för att ändra bredden.',
-            3: 'Den ena halvan ligger kvar längs kvadratens högerkant; den andra viks ner till ' +
-               'underkanten. Nästan en kvadrat med sidan <em>x</em> + <em>p</em>/2 — men hörnet ' +
-               'fattas.',
+            1: 'Uttrycket <em>x</em>² + <em>px</em> ritat som två areor: en kvadrat med sidan ' +
+               '<em>x</em> och en remsa med bredden <em>p</em> och höjden <em>x</em>. Dra i ' +
+               'remsans kant eller i glidaren för <em>p</em> för att ändra bredden. (Sidan ' +
+               '<em>x</em> är okänd, så den ritas alltid lika lång.)',
+            2: 'Remsan klyvs mitt itu i två lika breda delar. Var och en har bredden ' +
+               '<em>p</em>/2. Dra i remsans kant eller i glidaren för <em>p</em> för att ' +
+               'ändra bredden.',
+            3: 'Den ena halvan ligger kvar längs kvadratens högerkant. Den andra viks ner till ' +
+               'underkanten. Det blir nästan en kvadrat med sidan <em>x</em> + <em>p</em>/2, ' +
+               'men hörnet fattas.',
             4: 'Hörnet som fattas är en kvadrat med sidan <em>p</em>/2 och arean (<em>p</em>/2)². ' +
-               'Fyll i den — och lägg till (<em>p</em>/2)² på BÅDA led av ekvationen ' +
-               '<em>x</em>² + <em>px</em> + <em>q</em> = 0. Följ omskrivningen steg för steg, ' +
-               'fram till <em>pq</em>-formeln.',
-            5: 'Prova med konkreta tal. Välj ett exempel — eller ställ in <em>p</em> och ' +
-               '<em>q</em> själv — och se hela kedjan fram till lösningarna på en gång.'
+               'För att fylla i det adderar vi (<em>p</em>/2)² till båda led i ekvationen. Följ ' +
+               'omskrivningen rad för rad fram till <em>pq</em>-formeln.',
+            5: 'Prova med andra tal. Välj ett exempel, eller ställ in <em>p</em> och <em>q</em> ' +
+               'själv, och se alla rader fram till lösningarna på en gång.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -284,7 +285,7 @@
             legend.innerHTML = '';
             legendItem(COL.xSq, '<em>x</em>²');
             legendItem(COL.px, '<em>p</em> · <em>x</em>' + (state.step >= 2 ? ' (kluven i två)' : ''));
-            if (state.step >= 4) legendItem(COL.corner, '(<em>p</em>/2)² — hörnet', true);
+            if (state.step >= 4) legendItem(COL.corner, '(<em>p</em>/2)² (hörnet)', true);
         }
 
         // ── Knappar i actions-raden ──────────────────────────────────────
@@ -444,7 +445,7 @@
         var dragging = false;
         function toSvgX(clientX) {
             var r = svg.getBoundingClientRect();
-            return (clientX - r.left) * W / r.width;
+            return VX + (clientX - r.left) * W / r.width;
         }
         svg.addEventListener('pointermove', function (e) {
             if (!dragging) return;
@@ -471,6 +472,14 @@
             svg.appendChild(hit);
         }
 
+        // På en telefon förstoras texten (vis-smal.js). Här räknas etiketternas
+        // plats med samma förstoring, så att de inte hamnar på en linje.
+        function stor(fs) {
+            return window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1;
+        }
+        // Ryms "(p/2)x" vågrätt i en remsa med bredden hw?
+        function halvRyms(hw) { return hw > 48 * stor(13); }
+
         // ── Ritahjälpare: fält, etiketter, måttlinjer ─────────────────────
         function fieldRect(g, x, y, w, h, fill, strokeColor) {
             g.appendChild(svgEl('rect', {
@@ -496,7 +505,7 @@
                 fill: COL.ink
             }));
             parent.appendChild(svgVarText(
-                { x: (x1 + x2) / 2, y: y - 7, 'font-size': 13, 'text-anchor': 'middle', fill: COL.ink }, parts));
+                { x: (x1 + x2) / 2, y: y - 7 - 5 * (stor(13) - 1), 'font-size': 13, 'text-anchor': 'middle', fill: COL.ink }, parts));
         }
         function dimSegV(parent, y1, y2, x, parts) {
             var asz = 5;
@@ -566,7 +575,17 @@
             } else {
                 // Halva A — ligger kvar mot kvadratens högerkant
                 fieldRect(g, X0 + SQ, Y0, hw, SQ, COL.pxFill);
-                fieldLabel(g, X0 + SQ + hw / 2, Y0 + SQ / 2, hw, SQ, ['(', '*p', '/2)', '*x'], COL.px, 13);
+                // Är remsan för smal för etiketten skrivs den längs remsan
+                if (hw >= 20 * stor(13)) {
+                    var ag = svgEl('g', {
+                        transform: 'translate(' + (X0 + SQ + hw / 2) + ',' + (Y0 + SQ / 2) + ')' +
+                            (halvRyms(hw) ? '' : ' rotate(-90)')
+                    });
+                    ag.appendChild(svgVarText(
+                        { x: 0, y: 5, 'font-size': 13, 'text-anchor': 'middle', fill: COL.px },
+                        ['(', '*p', '/2)', '*x']));
+                    g.appendChild(ag);
+                }
 
                 // Spökkontur: där halva B kom ifrån, medan den är på väg
                 if (t > 0.02 && t < 0.98) {
@@ -589,8 +608,10 @@
                     x: (-hw / 2).toFixed(2), y: (-SQ / 2).toFixed(2), width: hw, height: SQ,
                     fill: COL.pxFill, stroke: COL.ink, 'stroke-width': 1, 'stroke-opacity': 0.35
                 }));
-                if (hw >= 24 && SQ >= 24) {
-                    var tg = svgEl('g', { transform: 'rotate(' + (-theta).toFixed(2) + ')' });
+                if (hw >= 20 * stor(13)) {
+                    var tg = svgEl('g', {
+                        transform: 'rotate(' + (halvRyms(hw) ? -theta : -90).toFixed(2) + ')'
+                    });
                     tg.appendChild(svgVarText(
                         { x: 0, y: 5, 'font-size': 13, 'text-anchor': 'middle', fill: COL.px },
                         ['(', '*p', '/2)', '*x']));
@@ -613,7 +634,7 @@
                     fill: COL.cornerFill, stroke: COL.corner,
                     'stroke-width': 1.8, 'stroke-dasharray': '5 4'
                 }));
-                fieldLabel(cg, ccS / 2, ccS / 2, ccS, ccS, ['(', '*p', '/2)', '²'], COL.corner, 12, 48);
+                fieldLabel(cg, ccS / 2, ccS / 2, ccS, ccS, ['(', '*p', '/2)', '²'], COL.corner, 13, 48 * stor(13));
                 g.appendChild(cg);
             }
 
@@ -623,8 +644,8 @@
                     x: X0, y: Y0, width: SQ + ccS, height: SQ + ccS,
                     fill: 'none', stroke: COL.ink, 'stroke-width': 2.4
                 }));
-                dimSegH(svg, X0, X0 + SQ + ccS, Y0 - 22, ['(', '*x', ' + ', '*p', '/2)']);
-                dimSegV(svg, Y0, Y0 + SQ + ccS, X0 - 22, ['(', '*x', ' + ', '*p', '/2)']);
+                dimSegH(svg, X0, X0 + SQ + ccS, Y0 - 22, ['*x', ' + ', '*p', '/2']);
+                dimSegV(svg, Y0, Y0 + SQ + ccS, X0 - 22, ['*x', ' + ', '*p', '/2']);
             } else {
                 dimSegH(svg, X0, X0 + SQ, Y0 - 22, ['*x']);
                 dimSegV(svg, Y0, Y0 + SQ, X0 - 22, ['*x']);
@@ -637,7 +658,7 @@
                     if (t < 0.02) {
                         // Halva B ovikt: eget p/2-mått bredvid — staggra i höjd
                         // vid små p så etiketterna inte kolliderar
-                        var bDimY = hw < 30 ? Y0 - 44 : Y0 - 22;
+                        var bDimY = hw < 32 * stor(13) ? Y0 - 22 - 22 * stor(13) : Y0 - 22;
                         dimSegH(svg, X0 + SQ + hw, X0 + SQ + 2 * hw, bDimY, ['*p', '/2']);
                     } else if (t > 0.98) {
                         // Halva B nedvikt: p/2 är nu en höjd — lodrätt mått till vänster
@@ -687,36 +708,37 @@
                 '(x + ' + hT + ')^2 = ' + sqTex(h, 2) + term(-q, 1) + ' = ' + DT);
             var dbl = isDouble();
             var sqrtD = Math.sqrt(Math.max(D, 0));
+            // går roten inte jämnt ut visas den avrundad, med ungefär lika med
+            var jamn = Math.abs(Math.pow(+sqrtD.toFixed(2), 2) - D) < 1e-9;
             if (mAlg >= 5) {
                 if (state.algStep >= 4) katexInto(lineDivs[4], dbl
                     ? ('x + ' + hT + ' = 0')
-                    : ('x + ' + hT + ' = \\pm\\sqrt{' + DT + '} = \\pm ' + fmtTex(sqrtD, 2)));
+                    : ('x + ' + hT + ' = \\pm\\sqrt{' + DT + '}' + (jamn ? ' = ' : ' \\approx ') + '\\pm ' + fmtTex(sqrtD, 2)));
                 if (state.algStep >= 5) katexInto(lineDivs[5], dbl
                     ? ('x = -' + hT)
-                    : ('x = -' + hT + ' \\pm ' + fmtTex(sqrtD, 2)));
+                    : ('x ' + (jamn ? '=' : '\\approx') + ' -' + hT + ' \\pm ' + fmtTex(sqrtD, 2)));
             }
 
             // Live diskriminant-status
             var col = D > EPS ? COL.real : dbl ? COL.zero : COL.none;
             statusNote.style.color = col;
             statusNote.innerHTML = 'Under rottecknet: (<em>p</em>/2)² − <em>q</em> = ' + fmtDisp(D, 2) +
-                (D > EPS ? ' > 0 → två lösningar.' : dbl ? ' → en dubbelrot.' :
-                    ' < 0 → (<em>x</em> + ' + fmtDisp(h, 2) + ')² kan aldrig bli negativt, så ' +
-                    'ekvationen saknar reella lösningar.');
+                (D > EPS ? ', ett positivt tal. Ekvationen har två lösningar.' : dbl ? '. Ekvationen har en enda lösning, en dubbelrot.' :
+                    ', ett negativt tal. Men (<em>x</em> + ' + fmtDisp(h, 2) + ')² kan aldrig bli negativt, ' +
+                    'så ekvationen saknar reella lösningar.');
 
             // Facit (epilog) när härledningen är fullständig
             if (state.algStep >= mAlg) {
                 epilogue.style.color = col;
                 if (mAlg === 3) {
-                    epilogue.innerHTML = 'Vänsterledet är alltid ≥ 0, men högerledet är ' + fmtDisp(D, 2) +
-                        ' — ekvationen har inga reella lösningar.';
+                    epilogue.innerHTML = '';   // raden ovanför säger redan varför
                 } else if (dbl) {
-                    epilogue.innerHTML = '<em>x</em> = ' + fmtDisp(-h, 2) + ' — en dubbelrot, de två ' +
-                        'lösningarna sammanfaller.';
+                    epilogue.innerHTML = '<em>x</em> = ' + fmtDisp(-h, 2) + ', eftersom plus och minus ger samma värde.';
                 } else {
                     var x1 = -h - sqrtD, x2 = -h + sqrtD;
-                    epilogue.innerHTML = '<em>x</em>₁ = ' + fmtDisp(x1, 2) + '&emsp;<em>x</em>₂ = ' +
-                        fmtDisp(x2, 2) + ' — det här är <em>pq</em>-formeln, med talen isatta.';
+                    epilogue.innerHTML = '<em>x</em>₁ ' + (jamn ? '=' : '≈') + ' ' + fmtDisp(x1, 2) +
+                        '&emsp;<em>x</em>₂ ' + (jamn ? '=' : '≈') + ' ' +
+                        fmtDisp(x2, 2) + '. Den sista raden är <em>pq</em>-formeln med talen insatta.';
                 }
             } else {
                 epilogue.innerHTML = '';

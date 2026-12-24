@@ -23,10 +23,10 @@ window.NP_PROV['fy1-vt2017'] = {
         'inte här. Välj en uppgift, lös den själv, och klicka sedan fram lösningen ett steg ' +
         'i taget. Varje steg förklarar både vad som görs och varför, och figurerna byggs upp ' +
         'i takt med lösningen.',
-    kravgranser: 'Provet (delprov A och B) ger totalt 60 poäng varav 21 E-, 20 C- och 19 A-poäng. ' +
-        'Poängen skrivs (E/C/A). Gräns för provbetyget: E minst 13 poäng · ' +
-        'D minst 21 poäng varav 6 på minst C-nivå · C minst 28 poäng varav 11 på minst C-nivå · ' +
-        'B minst 36 poäng varav 5 på A-nivå · A minst 43 poäng varav 9 på A-nivå.',
+    kravgranser: 'Provet (delprov A och B) ger totalt 60 poäng varav 21 E-, 20 C- och 19 A-poäng. ' +
+        'Poängen skrivs (E/C/A). Gräns för provbetyget: E minst 13 poäng · ' +
+        'D minst 21 poäng varav 6 på minst C-nivå · C minst 28 poäng varav 11 på minst C-nivå · ' +
+        'B minst 36 poäng varav 5 på A-nivå · A minst 43 poäng varav 9 på A-nivå.',
     delprov: {
         A: {
             tid: '240 minuter',

@@ -73,6 +73,22 @@ function jsFiler(dir) {
 }
 for (const f of jsFiler(path.join(ROOT, 'data'))) granska(f, 2);
 
+// Ett ensamt $ på egen rad: ett skript har bytt $$ mot $ (String.replace tolkar $$ som $).
+const ensamma = [];
+for (const [dir, slut] of [[teori, '.md'], [path.join(ROOT, 'data'), '.js']]) {
+  for (const e of fs.readdirSync(dir)) {
+    if (!e.endsWith(slut)) continue;
+    fs.readFileSync(path.join(dir, e), 'utf8').split(/\r?\n/).forEach((r, i) => {
+      if (/^\$\s*$/.test(r)) ensamma.push(`${e}:${i + 1}`);
+    });
+  }
+}
+if (ensamma.length) {
+  console.log('FEL: ett ensamt $ på egen rad. En displayformel ska ha $$ på båda raderna.');
+  ensamma.forEach(r => console.log('  ' + r));
+  process.exitCode = 1;
+}
+
 if (fel.length) {
   console.log('FEL: radbrytning i matteblock med ett ensamt bakstreck i radslutet.');
   console.log('     Skriv \\\\ i md-filerna och \\\\\\\\ i JS-källan, annars hamnar raderna');

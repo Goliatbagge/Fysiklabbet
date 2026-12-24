@@ -9,72 +9,103 @@ section: '6.7'
 
 # Linjär eller exponentiell modell?
 
-En **modell** är en formel som beskriver hur något förändras. Med en modell
-kan man göra en **prognos**, alltså räkna ut hur det kan bli i framtiden.
-Men då måste man välja rätt sorts modell, och komma ihåg att verkligheten
-inte alltid följer formeln.
+En **modell** är en formel som beskriver något i verkligheten, till exempel hur
+antalet elbilar ökar. Med en modell kan man göra en **prognos**, alltså räkna ut
+hur det kan bli i framtiden. Då gäller det att välja rätt sorts modell.
 
 ## Två sorters förändring
 
 ::: formel "Linjär eller exponentiell?"
-- **Linjär modell**, $y = kx + m$: $y$ ändras med **lika mycket** i varje steg. Skillnaden mellan två värden i rad är alltid densamma.
-- **Exponentiell modell**, $y = C \cdot a^x$: $y$ ändras med **samma procent** i varje steg. Kvoten mellan två värden i rad är alltid densamma.
+- **Linjär modell**, $y = kx + m$: $y$ ändras med **lika mycket** i varje steg, till exempel med 20 kr varje år.
+- **Exponentiell modell**, $y = C \cdot a^x$: $y$ ändras med **samma procent** i varje steg, till exempel med 15 % varje år.
 :::
 
-Figuren visar två modeller som båda börjar i 100. Den linjära ökar med 20
-i varje steg. Den exponentiella ökar med 15 %, alltså bara 15 i första
-steget. I början ligger den linjära högst, men den exponentiella ökar mer
-och mer och går till slut förbi.
+I figuren börjar båda modellerna i 100. Modell A ökar med 20 i varje steg. Modell
+B ökar med 15 % i varje steg.
 
 ::: figur
-<svg viewBox="-29 -29 401 322" width="544" height="437" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två grafer som båda börjar i 100. Den röda linjära grafen ökar med 20 per steg och når 300 vid x lika med 10. Den blå exponentiella grafen ökar med 15 procent per steg. Den ligger först under den linjära, går förbi den nära x lika med 5 och når ungefär 405 vid x lika med 10."><line x1="0.0" y1="0.0" x2="0.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="34.0" y1="0.0" x2="34.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="68.0" y1="0.0" x2="68.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="102.0" y1="0.0" x2="102.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="136.0" y1="0.0" x2="136.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="170.0" y1="0.0" x2="170.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="204.0" y1="0.0" x2="204.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="238.0" y1="0.0" x2="238.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="272.0" y1="0.0" x2="272.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="306.0" y1="0.0" x2="306.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="340.0" y1="0.0" x2="340.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="252.0" x2="340.0" y2="252.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="240.0" x2="340.0" y2="240.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="228.0" x2="340.0" y2="228.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="216.0" x2="340.0" y2="216.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="204.0" x2="340.0" y2="204.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="192.0" x2="340.0" y2="192.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="180.0" x2="340.0" y2="180.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="168.0" x2="340.0" y2="168.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="156.0" x2="340.0" y2="156.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="144.0" x2="340.0" y2="144.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="132.0" x2="340.0" y2="132.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="120.0" x2="340.0" y2="120.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="108.0" x2="340.0" y2="108.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="96.0" x2="340.0" y2="96.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="84.0" x2="340.0" y2="84.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="72.0" x2="340.0" y2="72.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="60.0" x2="340.0" y2="60.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="48.0" x2="340.0" y2="48.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="36.0" x2="340.0" y2="36.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="24.0" x2="340.0" y2="24.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="12.0" x2="340.0" y2="12.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="340.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="252.0" x2="360.4" y2="252.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="368.4,252.0 358.4,247.5 358.4,256.5" fill="#1f2530"/><line x1="0.0" y1="252.0" x2="0.0" y2="-7.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-15.2 -4.5,-5.2 4.5,-5.2" fill="#1f2530"/><text x="368.4" y="286.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-13.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="68.0" y="268.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="136.0" y="268.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="204.0" y="268.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="272.0" y="268.0" font-size="12" text-anchor="middle" fill="#1f2530">8</text><text x="340.0" y="268.0" font-size="12" text-anchor="middle" fill="#1f2530">10</text><text x="-6.0" y="196.0" font-size="12" text-anchor="end" fill="#1f2530">100</text><text x="-6.0" y="136.0" font-size="12" text-anchor="end" fill="#1f2530">200</text><text x="-6.0" y="76.0" font-size="12" text-anchor="end" fill="#1f2530">300</text><text x="-6.0" y="16.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><path d="M0.0 192.0 L340.0 72.0" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><path d="M0.0 192.0 L3.0 191.3 L6.0 190.5 L8.9 189.8 L11.9 189.0 L14.9 188.2 L17.9 187.4 L20.9 186.6 L23.9 185.8 L26.8 185.0 L29.8 184.2 L32.8 183.3 L35.8 182.5 L38.8 181.6 L41.8 180.8 L44.7 179.9 L47.7 179.0 L50.7 178.1 L53.7 177.2 L56.7 176.3 L59.6 175.3 L62.6 174.4 L65.6 173.4 L68.6 172.5 L71.6 171.5 L74.6 170.5 L77.5 169.5 L80.5 168.5 L83.5 167.4 L86.5 166.4 L89.5 165.3 L92.5 164.3 L95.4 163.2 L98.4 162.1 L101.4 161.0 L104.4 159.8 L107.4 158.7 L110.4 157.6 L113.3 156.4 L116.3 155.2 L119.3 154.0 L122.3 152.8 L125.3 151.6 L128.2 150.4 L131.2 149.1 L134.2 147.8 L137.2 146.5 L140.2 145.2 L143.2 143.9 L146.1 142.6 L149.1 141.2 L152.1 139.9 L155.1 138.5 L158.1 137.1 L161.1 135.7 L164.0 134.2 L167.0 132.8 L170.0 131.3 L173.0 129.8 L176.0 128.3 L178.9 126.8 L181.9 125.3 L184.9 123.7 L187.9 122.1 L190.9 120.5 L193.9 118.9 L196.8 117.2 L199.8 115.6 L202.8 113.9 L205.8 112.2 L208.8 110.5 L211.8 108.7 L214.7 107.0 L217.7 105.2 L220.7 103.4 L223.7 101.5 L226.7 99.7 L229.6 97.8 L232.6 95.9 L235.6 94.0 L238.6 92.0 L241.6 90.0 L244.6 88.0 L247.5 86.0 L250.5 84.0 L253.5 81.9 L256.5 79.8 L259.5 77.7 L262.5 75.5 L265.4 73.3 L268.4 71.1 L271.4 68.9 L274.4 66.6 L277.4 64.4 L280.4 62.0 L283.3 59.7 L286.3 57.3 L289.3 54.9 L292.3 52.5 L295.3 50.0 L298.2 47.5 L301.2 45.0 L304.2 42.5 L307.2 39.9 L310.2 37.3 L313.2 34.6 L316.1 31.9 L319.1 29.2 L322.1 26.5 L325.1 23.7 L328.1 20.9 L331.1 18.0 L334.0 15.1 L337.0 12.2 L340.0 9.3" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><circle cx="340.0" cy="72.0" r="3.6" fill="#c0392b"/><text x="334.0" y="90.0" font-size="13" text-anchor="end" fill="#1f2530">Linjär</text><circle cx="340.0" cy="9.3" r="3.6" fill="#2563c9"/><text x="332.0" y="11.3" font-size="13" text-anchor="end" fill="#1f2530">Exponentiell</text></svg>
+<svg viewBox="-40 -246 262 274" width="367" height="384" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två grafer som båda börjar i 100 på y-axeln. Den orange grafen A är en rät linje som når 300 när x är 10. Den blå grafen B böjer uppåt. Den ligger först lite under A, går förbi A när x är ungefär 5 och når ungefär 400 när x är 10."><line x1="18" y1="0" x2="18" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="36" y1="0" x2="36" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="54" y1="0" x2="54" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="108" y1="0" x2="108" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="126" y1="0" x2="126" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="162" y1="0" x2="162" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-26" x2="180" y2="-26" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-52" x2="180" y2="-52" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-78" x2="180" y2="-78" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-104" x2="180" y2="-104" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-130" x2="180" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-156" x2="180" y2="-156" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-182" x2="180" y2="-182" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-208" x2="180" y2="-208" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="204" y2="0" stroke="#1f2933" stroke-width="1.6"/><polygon points="212,0 202,-4.5 202,4.5" fill="#1f2933"/><line x1="0" y1="0" x2="0" y2="-232" stroke="#1f2933" stroke-width="1.6"/><polygon points="0,-240 -4.5,-230 4.5,-230" fill="#1f2933"/><text x="36" y="20" font-size="17" text-anchor="middle" fill="#1f2933">2</text><text x="72" y="20" font-size="17" text-anchor="middle" fill="#1f2933">4</text><text x="108" y="20" font-size="17" text-anchor="middle" fill="#1f2933">6</text><text x="144" y="20" font-size="17" text-anchor="middle" fill="#1f2933">8</text><text x="180" y="20" font-size="17" text-anchor="middle" fill="#1f2933">10</text><text x="-7" y="-46" font-size="17" text-anchor="end" fill="#1f2933">100</text><text x="-7" y="-98" font-size="17" text-anchor="end" fill="#1f2933">200</text><text x="-7" y="-150" font-size="17" text-anchor="end" fill="#1f2933">300</text><text x="-7" y="-202" font-size="17" text-anchor="end" fill="#1f2933">400</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1f2933">0</text><text x="212" y="-10" font-size="17" text-anchor="end" fill="#1f2933" font-style="italic">x</text><text x="10" y="-228" font-size="17" fill="#1f2933" font-style="italic">y</text><line x1="0" y1="-52" x2="180" y2="-156" stroke="#c2570c" stroke-width="2.6"/><path d="M0 -52L2.23 -52.91L4.46 -53.83L6.68 -54.77L8.91 -55.72L11.14 -56.7L13.37 -57.69L15.59 -58.69L17.82 -59.72L20.05 -60.76L22.28 -61.82L24.5 -62.9L26.73 -63.99L28.96 -65.11L31.19 -66.25L33.41 -67.4L35.64 -68.58L37.87 -69.77L40.1 -70.99L42.32 -72.23L44.55 -73.49L46.78 -74.77L49.01 -76.08L51.23 -77.4L53.46 -78.75L55.69 -80.13L57.92 -81.53L60.14 -82.95L62.37 -84.4L64.6 -85.87L66.83 -87.37L69.05 -88.89L71.28 -90.44L73.51 -92.02L75.74 -93.62L77.96 -95.26L80.19 -96.92L82.42 -98.61L84.65 -100.33L86.87 -102.08L89.1 -103.86L91.33 -105.67L93.56 -107.52L95.78 -109.39L98.01 -111.3L100.24 -113.24L102.47 -115.22L104.69 -117.23L106.92 -119.27L109.15 -121.36L111.38 -123.47L113.6 -125.63L115.83 -127.82L118.06 -130.05L120.29 -132.32L122.51 -134.63L124.74 -136.97L126.97 -139.36L129.2 -141.8L131.42 -144.27L133.65 -146.79L135.88 -149.35L138.11 -151.95L140.33 -154.6L142.56 -157.3L144.79 -160.04L147.02 -162.84L149.24 -165.68L151.47 -168.57L153.7 -171.51L155.92 -174.5L158.15 -177.55L160.38 -180.64L162.61 -183.79L164.84 -187L167.06 -190.26L169.29 -193.58L171.52 -196.96L173.75 -200.4L175.97 -203.89L178.2 -207.45" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><circle cx="0" cy="-52" r="3.6" fill="#1f2933"/><text x="142.2" y="-110.24" font-size="17" font-weight="600" fill="#c2570c" text-anchor="start">A</text><text x="136.8" y="-171.6" font-size="17" font-weight="600" fill="#2563c9" text-anchor="end">B</text></svg>
+
+A är linjär: $y = 20x + 100$. B är exponentiell: $y = 100 \cdot 1{,}15^x$.
 :::
 
-::: exempel "Exempel 1 — Vilken sorts förändring?"
+I första steget ökar A mest: 20 mot 15. Men de 15 procenten i B räknas på ett
+allt större värde, så grafen blir brantare och brantare. Ungefär när $x = 5$ går B
+förbi A i figuren. En exponentiell ökning går alltid till slut förbi en linjär
+ökning.
+
+## Avgöra från en tabell
+
+När $x$ ökar med 1 för varje kolumn i en tabell kan man se vilken modell som
+passar.
+
+::: formel "Vilken modell passar tabellen?"
+1. **Räkna skillnaden:** varje *y*-värde minus värdet före. Blir den lika stor varje gång är modellen linjär. Skillnaden är $k$.
+2. **Dela annars** varje *y*-värde med värdet före. Blir det samma tal varje gång är modellen exponentiell. Talet är förändringsfaktorn $a$.
+3. **Skriv formeln.** Värdet när $x = 0$ är startvärdet, $m$ eller $C$.
+:::
+
+Ibland passar ingen av modellerna. Och mäter man i verkligheten stämmer det
+sällan exakt. Då räcker det att talen blir ungefär lika.
+
+::: exempel "Exempel 1 — Vilken modell passar? (Mellan)"
 hjälpmedel: utan
-**Avgör om ökningen i tabell A och i tabell B är linjär eller exponentiell, och skriv en formel för $y$.**
+**Är modellen linjär eller exponentiell? Skriv en formel för $y$.**
 
-**Tabell A**
-
-| $x$ | $0$ | $1$ | $2$ | $3$ |
-|---|---|---|---|---|
-| $y$ | $200$ | $230$ | $260$ | $290$ |
-
-**Tabell B**
+**a)**
 
 | $x$ | $0$ | $1$ | $2$ | $3$ |
 |---|---|---|---|---|
-| $y$ | $200$ | $240$ | $288$ | $345{,}6$ |
+| $y$ | $500$ | $600$ | $700$ | $800$ |
+
+**b)**
+
+| $x$ | $0$ | $1$ | $2$ | $3$ |
+|---|---|---|---|---|
+| $y$ | $500$ | $600$ | $720$ | $864$ |
 
 ::: handskrift
 typ: ma1a-linexp
 :::
 
 ::: textlosning
-**Tabell A.** Vi räknar skillnaden mellan två värden i rad:
+**a)** Vi räknar skillnaden, varje värde minus värdet före:
 
-$$ 230 - 200 = 30 \qquad 260 - 230 = 30 \qquad 290 - 260 = 30 $$
+$$
+600 - 500 = 100 \qquad 700 - 600 = 100 \qquad 800 - 700 = 100
+$$
 
-$y$ ökar med 30 i varje steg. Det är linjärt med $k = 30$ och $m = 200$.
+Skillnaden är 100 varje gång, så modellen är linjär med $k = 100$. När $x = 0$ är $y = 500$, så $m = 500$.
 
-**Svar:** Linjär, $y = 30x + 200$
+**Svar:** Linjär, $y = 100x + 500$
 
-**Tabell B.** Skillnaderna är 40 och 48, alltså inte lika. Vi räknar kvoten mellan två värden i rad:
+**b)** Vi börjar med skillnaden:
 
-$$ \dfrac{240}{200} = 1{,}2 \qquad \dfrac{288}{240} = 1{,}2 \qquad \dfrac{345{,}6}{288} = 1{,}2 $$
+$$
+600 - 500 = 100 \qquad 720 - 600 = 120
+$$
 
-$y$ multipliceras med 1,2 i varje steg. Det är exponentiellt med $C = 200$ och $a = 1{,}2$.
+Den är inte lika stor varje gång. Då delar vi varje värde med värdet före:
 
-**Svar:** Exponentiell, $y = 200 \cdot 1{,}2^x$
+$$
+\dfrac{600}{500} = 1{,}2 \qquad \dfrac{720}{600} = 1{,}2 \qquad \dfrac{864}{720} = 1{,}2
+$$
+
+Det blir 1,2 varje gång, så modellen är exponentiell med $a = 1{,}2$. När $x = 0$ är $y = 500$, så $C = 500$.
+
+**Svar:** Exponentiell, $y = 500 \cdot 1{,}2^x$
 :::
 :::
 
 ## Jämföra två modeller
 
-::: exempel "Exempel 2 — Lika mycket eller samma procent?"
+Valet av modell påverkar prognosen, mest när man räknar långt fram i tiden. Vi
+jämför två modeller genom att sätta in samma $x$ i båda formlerna.
+
+::: exempel "Exempel 2 — Lika mycket eller samma procent? (Mellan)"
 hjälpmedel: räknare
 ::: variant standard
-**Hugo får två jobberbjudanden med samma ingångslön, 26 000 kr i månaden. På jobb A höjs lönen med 700 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**Hugo får två jobberbjudanden. Båda har lönen 30 000 kr i månaden från början. På jobb A höjs lönen med 1 000 kr varje år. På jobb B höjs den med 3 % varje år. Låt $y$ kr vara lönen efter $x$ år.<br>a) Skriv en formel för lönen på jobb A och en för lönen på jobb B.<br>b) Vilket jobb ger högst lön efter 3 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -82,36 +113,46 @@ variant: standard
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 700. Det är en linjär modell med $k = 700$ och $m = 26\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 1\,000$ och $m = 30\,000$.
 
-$$ \text{A: } y = 700x + 26\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 30\,000$ och förändringsfaktorn
 
-$$ \text{B: } y = 26\,000 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 3\ \% = 103\ \% = 1{,}03
+$$
 
-**Svar:** A: $y = 700x + 26\,000$&emsp;&emsp;B: $y = 26\,000 \cdot 1{,}025^x$
+**Svar:** A: $y = 1\,000x + 30\,000$&emsp;&emsp;B: $y = 30\,000 \cdot 1{,}03^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 700 \cdot 4 + 26\,000 = 28\,800 $$
+$$
+\text{A: } 1\,000 \cdot 3 + 30\,000 = 33\,000
+$$
 
-$$ \text{B: } y = 26\,000 \cdot 1{,}025^4 \approx 28\,699 $$
+$$
+\text{B: } 30\,000 \cdot 1{,}03^{3} \approx 32\,782
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Jobb A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 700 \cdot 10 + 26\,000 = 33\,000 $$
+$$
+\text{A: } 1\,000 \cdot 10 + 30\,000 = 40\,000
+$$
 
-$$ \text{B: } y = 26\,000 \cdot 1{,}025^{10} \approx 33\,282 $$
+$$
+\text{B: } 30\,000 \cdot 1{,}03^{10} \approx 40\,317
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Jobb B
 :::
 :::
 
 ::: variant barn
-**Elias är fritidsledare och får två jobberbjudanden med samma ingångslön, 27 500 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**En fritidsgård har 80 besökare per kväll. Ledarna gör två prognoser för antalet. Enligt prognos A ökar det med 8 besökare varje år. Enligt prognos B ökar det med 8 % varje år. Låt $y$ vara antalet besökare per kväll efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -119,36 +160,46 @@ variant: barn
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 750. Det är en linjär modell med $k = 750$ och $m = 27\,500$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 8$ och $m = 80$.
 
-$$ \text{A: } y = 750x + 27\,500 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 80$ och förändringsfaktorn
 
-$$ \text{B: } y = 27\,500 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 8\ \% = 108\ \% = 1{,}08
+$$
 
-**Svar:** A: $y = 750x + 27\,500$&emsp;&emsp;B: $y = 27\,500 \cdot 1{,}025^x$
+**Svar:** A: $y = 8x + 80$&emsp;&emsp;B: $y = 80 \cdot 1{,}08^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 4 + 27\,500 = 30\,500 $$
+$$
+\text{A: } 8 \cdot 3 + 80 = 104
+$$
 
-$$ \text{B: } y = 27\,500 \cdot 1{,}025^4 \approx 30\,355 $$
+$$
+\text{B: } 80 \cdot 1{,}08^{3} \approx 101
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 10 + 27\,500 = 35\,000 $$
+$$
+\text{A: } 8 \cdot 10 + 80 = 160
+$$
 
-$$ \text{B: } y = 27\,500 \cdot 1{,}025^{10} \approx 35\,202 $$
+$$
+\text{B: } 80 \cdot 1{,}08^{10} \approx 173
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant bygg
-**Sofia är snickare och får två jobberbjudanden med samma ingångslön, 31 000 kr i månaden. På jobb A höjs lönen med 850 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**En byggfirma använder 400 ton återvunnet material per år. Firman gör två prognoser för mängden. Enligt prognos A ökar den med 22 ton varje år. Enligt prognos B ökar den med 5 % varje år. Låt $y$ ton vara mängden per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -156,36 +207,46 @@ variant: bygg
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 850. Det är en linjär modell med $k = 850$ och $m = 31\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 22$ och $m = 400$.
 
-$$ \text{A: } y = 850x + 31\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 400$ och förändringsfaktorn
 
-$$ \text{B: } y = 31\,000 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 5\ \% = 105\ \% = 1{,}05
+$$
 
-**Svar:** A: $y = 850x + 31\,000$&emsp;&emsp;B: $y = 31\,000 \cdot 1{,}025^x$
+**Svar:** A: $y = 22x + 400$&emsp;&emsp;B: $y = 400 \cdot 1{,}05^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 850 \cdot 4 + 31\,000 = 34\,400 $$
+$$
+\text{A: } 22 \cdot 3 + 400 = 466
+$$
 
-$$ \text{B: } y = 31\,000 \cdot 1{,}025^4 \approx 34\,218 $$
+$$
+\text{B: } 400 \cdot 1{,}05^{3} \approx 463
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 850 \cdot 10 + 31\,000 = 39\,500 $$
+$$
+\text{A: } 22 \cdot 10 + 400 = 620
+$$
 
-$$ \text{B: } y = 31\,000 \cdot 1{,}025^{10} \approx 39\,683 $$
+$$
+\text{B: } 400 \cdot 1{,}05^{10} \approx 652
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant el
-**Ett elnätsföretag gör två prognoser för en laddstation. I dag laddas 40 bilar per dag. Enligt prognos A ökar antalet med 6 per år. Enligt prognos B ökar antalet med 12 % per år.<br>a) Skriv en formel för antalet laddningar $y$ per dag efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger flest laddningar efter 3 år?<br>c) Vilken prognos ger flest laddningar efter 8 år?**
+**I en kommun finns 400 laddplatser för elbilar. Kommunen gör två prognoser för antalet. Enligt prognos A ökar det med 60 laddplatser varje år. Enligt prognos B ökar det med 12 % varje år. Låt $y$ vara antalet laddplatser efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -193,36 +254,46 @@ variant: el
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 6. Det är en linjär modell med $k = 6$ och $m = 40$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}12$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 60$ och $m = 400$.
 
-$$ \text{A: } y = 6x + 40 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 400$ och förändringsfaktorn
 
-$$ \text{B: } y = 40 \cdot 1{,}12^x $$
+$$
+a = 100\ \% + 12\ \% = 112\ \% = 1{,}12
+$$
 
-**Svar:** A: $y = 6x + 40$&emsp;&emsp;B: $y = 40 \cdot 1{,}12^x$
+**Svar:** A: $y = 60x + 400$&emsp;&emsp;B: $y = 400 \cdot 1{,}12^x$
 
 **b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 6 \cdot 3 + 40 = 58 $$
+$$
+\text{A: } 60 \cdot 3 + 400 = 580
+$$
 
-$$ \text{B: } y = 40 \cdot 1{,}12^3 \approx 56 $$
+$$
+\text{B: } 400 \cdot 1{,}12^{3} \approx 562
+$$
 
-**Svar:** Prognos A ger flest laddningar efter 3 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 8$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 6 \cdot 8 + 40 = 88 $$
+$$
+\text{A: } 60 \cdot 10 + 400 = 1\,000
+$$
 
-$$ \text{B: } y = 40 \cdot 1{,}12^8 \approx 99 $$
+$$
+\text{B: } 400 \cdot 1{,}12^{10} \approx 1\,242
+$$
 
-**Svar:** Prognos B ger flest laddningar efter 8 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant fordon
-**Amir är lastbilschaufför och får två jobberbjudanden med samma ingångslön, 30 000 kr i månaden. På jobb A höjs lönen med 800 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**En däckfirma förvarar hjul åt 900 kunder. Firman gör två prognoser för antalet. Enligt prognos A ökar det med 60 kunder varje år. Enligt prognos B ökar det med 6 % varje år. Låt $y$ vara antalet kunder efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -230,36 +301,46 @@ variant: fordon
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 800. Det är en linjär modell med $k = 800$ och $m = 30\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 60$ och $m = 900$.
 
-$$ \text{A: } y = 800x + 30\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 900$ och förändringsfaktorn
 
-$$ \text{B: } y = 30\,000 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 6\ \% = 106\ \% = 1{,}06
+$$
 
-**Svar:** A: $y = 800x + 30\,000$&emsp;&emsp;B: $y = 30\,000 \cdot 1{,}025^x$
+**Svar:** A: $y = 60x + 900$&emsp;&emsp;B: $y = 900 \cdot 1{,}06^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 800 \cdot 4 + 30\,000 = 33\,200 $$
+$$
+\text{A: } 60 \cdot 3 + 900 = 1\,080
+$$
 
-$$ \text{B: } y = 30\,000 \cdot 1{,}025^4 \approx 33\,114 $$
+$$
+\text{B: } 900 \cdot 1{,}06^{3} \approx 1\,072
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 800 \cdot 10 + 30\,000 = 38\,000 $$
+$$
+\text{A: } 60 \cdot 10 + 900 = 1\,500
+$$
 
-$$ \text{B: } y = 30\,000 \cdot 1{,}025^{10} \approx 38\,403 $$
+$$
+\text{B: } 900 \cdot 1{,}06^{10} \approx 1\,612
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant frisor
-**En salong har 120 stamkunder. Ägaren gör två prognoser. Enligt prognos A ökar antalet med 15 stamkunder per år. Enligt prognos B ökar antalet med 10 % per år.<br>a) Skriv en formel för antalet stamkunder $y$ efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger flest stamkunder efter 2 år?<br>c) Vilken prognos ger flest stamkunder efter 6 år?**
+**En salong säljer hårprodukter för 200 000 kr per år. Ägaren gör två prognoser för försäljningen. Enligt prognos A ökar den med 14 000 kr varje år. Enligt prognos B ökar den med 6 % varje år. Låt $y$ kr vara försäljningen per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -267,36 +348,46 @@ variant: frisor
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 15. Det är en linjär modell med $k = 15$ och $m = 120$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}1$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 14\,000$ och $m = 200\,000$.
 
-$$ \text{A: } y = 15x + 120 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 200\,000$ och förändringsfaktorn
 
-$$ \text{B: } y = 120 \cdot 1{,}1^x $$
+$$
+a = 100\ \% + 6\ \% = 106\ \% = 1{,}06
+$$
 
-**Svar:** A: $y = 15x + 120$&emsp;&emsp;B: $y = 120 \cdot 1{,}1^x$
+**Svar:** A: $y = 14\,000x + 200\,000$&emsp;&emsp;B: $y = 200\,000 \cdot 1{,}06^x$
 
-**b)** Vi sätter in $x = 2$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 15 \cdot 2 + 120 = 150 $$
+$$
+\text{A: } 14\,000 \cdot 3 + 200\,000 = 242\,000
+$$
 
-$$ \text{B: } y = 120 \cdot 1{,}1^2 \approx 145 $$
+$$
+\text{B: } 200\,000 \cdot 1{,}06^{3} \approx 238\,203
+$$
 
-**Svar:** Prognos A ger flest stamkunder efter 2 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 6$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 15 \cdot 6 + 120 = 210 $$
+$$
+\text{A: } 14\,000 \cdot 10 + 200\,000 = 340\,000
+$$
 
-$$ \text{B: } y = 120 \cdot 1{,}1^6 \approx 213 $$
+$$
+\text{B: } 200\,000 \cdot 1{,}06^{10} \approx 358\,170
+$$
 
-**Svar:** Prognos B ger flest stamkunder efter 6 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant handel
-**En butik säljer för 50 000 kr i månaden på nätet. Enligt prognos A ökar försäljningen med 6 000 kr per månad. Enligt prognos B ökar den med 10 % per månad.<br>a) Skriv en formel för försäljningen $y$ kr per månad efter $x$ månader enligt A och enligt B.<br>b) Vilken prognos ger störst försäljning efter 3 månader?<br>c) Vilken prognos ger störst försäljning efter 8 månader?**
+**En webbutik skickar 5 000 paket per år. Butiken gör två prognoser för antalet. Enligt prognos A ökar det med 600 paket varje år. Enligt prognos B ökar det med 10 % varje år. Låt $y$ vara antalet paket per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -304,36 +395,46 @@ variant: handel
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 6 000. Det är en linjär modell med $k = 6\,000$ och $m = 50\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}1$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 600$ och $m = 5\,000$.
 
-$$ \text{A: } y = 6\,000x + 50\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 5\,000$ och förändringsfaktorn
 
-$$ \text{B: } y = 50\,000 \cdot 1{,}1^x $$
+$$
+a = 100\ \% + 10\ \% = 110\ \% = 1{,}1
+$$
 
-**Svar:** A: $y = 6\,000x + 50\,000$&emsp;&emsp;B: $y = 50\,000 \cdot 1{,}1^x$
+**Svar:** A: $y = 600x + 5\,000$&emsp;&emsp;B: $y = 5\,000 \cdot 1{,}1^x$
 
 **b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 6\,000 \cdot 3 + 50\,000 = 68\,000 $$
+$$
+\text{A: } 600 \cdot 3 + 5\,000 = 6\,800
+$$
 
-$$ \text{B: } y = 50\,000 \cdot 1{,}1^3 \approx 66\,550 $$
+$$
+\text{B: } 5\,000 \cdot 1{,}1^{3} = 6\,655
+$$
 
-**Svar:** Prognos A ger störst försäljning efter 3 månader.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 8$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 6\,000 \cdot 8 + 50\,000 = 98\,000 $$
+$$
+\text{A: } 600 \cdot 10 + 5\,000 = 11\,000
+$$
 
-$$ \text{B: } y = 50\,000 \cdot 1{,}1^8 \approx 107\,179 $$
+$$
+\text{B: } 5\,000 \cdot 1{,}1^{10} \approx 12\,969
+$$
 
-**Svar:** Prognos B ger störst försäljning efter 8 månader.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant hotell
-**Ett hotell har 8 000 gästnätter per år. Enligt prognos A ökar antalet med 650 gästnätter per år. Enligt prognos B ökar antalet med 7 % per år.<br>a) Skriv en formel för antalet gästnätter $y$ per år efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger flest gästnätter efter 3 år?<br>c) Vilken prognos ger flest gästnätter efter 8 år?**
+**Ett hotell har 8 000 gästnätter per år. Hotellet gör två prognoser för antalet. Enligt prognos A ökar det med 640 gästnätter varje år. Enligt prognos B ökar det med 7 % varje år. Låt $y$ vara antalet gästnätter per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -341,36 +442,46 @@ variant: hotell
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 650. Det är en linjär modell med $k = 650$ och $m = 8\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}07$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 640$ och $m = 8\,000$.
 
-$$ \text{A: } y = 650x + 8\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 8\,000$ och förändringsfaktorn
 
-$$ \text{B: } y = 8\,000 \cdot 1{,}07^x $$
+$$
+a = 100\ \% + 7\ \% = 107\ \% = 1{,}07
+$$
 
-**Svar:** A: $y = 650x + 8\,000$&emsp;&emsp;B: $y = 8\,000 \cdot 1{,}07^x$
+**Svar:** A: $y = 640x + 8\,000$&emsp;&emsp;B: $y = 8\,000 \cdot 1{,}07^x$
 
 **b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 650 \cdot 3 + 8\,000 = 9\,950 $$
+$$
+\text{A: } 640 \cdot 3 + 8\,000 = 9\,920
+$$
 
-$$ \text{B: } y = 8\,000 \cdot 1{,}07^3 \approx 9\,800 $$
+$$
+\text{B: } 8\,000 \cdot 1{,}07^{3} \approx 9\,800
+$$
 
-**Svar:** Prognos A ger flest gästnätter efter 3 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 8$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 650 \cdot 8 + 8\,000 = 13\,200 $$
+$$
+\text{A: } 640 \cdot 10 + 8\,000 = 14\,400
+$$
 
-$$ \text{B: } y = 8\,000 \cdot 1{,}07^8 \approx 13\,745 $$
+$$
+\text{B: } 8\,000 \cdot 1{,}07^{10} \approx 15\,737
+$$
 
-**Svar:** Prognos B ger flest gästnätter efter 8 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant industri
-**En fabrik tillverkar 400 detaljer per dag. Produktionen ska effektiviseras. Enligt prognos A ökar antalet med 30 detaljer per dag varje år. Enligt prognos B ökar antalet med 7 % per år.<br>a) Skriv en formel för antalet detaljer $y$ per dag efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger flest detaljer efter 2 år?<br>c) Vilken prognos ger flest detaljer efter 6 år?**
+**En fabrik tillverkar 3 000 elcyklar per år. Fabriken gör två prognoser för antalet. Enligt prognos A ökar det med 450 elcyklar varje år. Enligt prognos B ökar det med 12 % varje år. Låt $y$ vara antalet elcyklar per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -378,36 +489,46 @@ variant: industri
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 30. Det är en linjär modell med $k = 30$ och $m = 400$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}07$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 450$ och $m = 3\,000$.
 
-$$ \text{A: } y = 30x + 400 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 3\,000$ och förändringsfaktorn
 
-$$ \text{B: } y = 400 \cdot 1{,}07^x $$
+$$
+a = 100\ \% + 12\ \% = 112\ \% = 1{,}12
+$$
 
-**Svar:** A: $y = 30x + 400$&emsp;&emsp;B: $y = 400 \cdot 1{,}07^x$
+**Svar:** A: $y = 450x + 3\,000$&emsp;&emsp;B: $y = 3\,000 \cdot 1{,}12^x$
 
-**b)** Vi sätter in $x = 2$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 30 \cdot 2 + 400 = 460 $$
+$$
+\text{A: } 450 \cdot 3 + 3\,000 = 4\,350
+$$
 
-$$ \text{B: } y = 400 \cdot 1{,}07^2 \approx 458 $$
+$$
+\text{B: } 3\,000 \cdot 1{,}12^{3} \approx 4\,215
+$$
 
-**Svar:** Prognos A ger flest detaljer efter 2 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 6$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 30 \cdot 6 + 400 = 580 $$
+$$
+\text{A: } 450 \cdot 10 + 3\,000 = 7\,500
+$$
 
-$$ \text{B: } y = 400 \cdot 1{,}07^6 \approx 600 $$
+$$
+\text{B: } 3\,000 \cdot 1{,}12^{10} \approx 9\,318
+$$
 
-**Svar:** Prognos B ger flest detaljer efter 6 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant natur
-**Det finns 150 vildsvin i ett viltvårdsområde. Enligt prognos A ökar antalet med 45 djur per år. Enligt prognos B ökar antalet med 20 % per år.<br>a) Skriv en formel för antalet vildsvin $y$ efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger flest vildsvin efter 2 år?<br>c) Vilken prognos ger flest vildsvin efter 6 år?**
+**I ett område finns 200 kronhjortar. Viltvårdarna gör två prognoser för antalet. Enligt prognos A ökar det med 25 hjortar varje år. Enligt prognos B ökar det med 10 % varje år. Låt $y$ vara antalet kronhjortar efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -415,36 +536,46 @@ variant: natur
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 45. Det är en linjär modell med $k = 45$ och $m = 150$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}2$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 25$ och $m = 200$.
 
-$$ \text{A: } y = 45x + 150 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 200$ och förändringsfaktorn
 
-$$ \text{B: } y = 150 \cdot 1{,}2^x $$
+$$
+a = 100\ \% + 10\ \% = 110\ \% = 1{,}1
+$$
 
-**Svar:** A: $y = 45x + 150$&emsp;&emsp;B: $y = 150 \cdot 1{,}2^x$
+**Svar:** A: $y = 25x + 200$&emsp;&emsp;B: $y = 200 \cdot 1{,}1^x$
 
-**b)** Vi sätter in $x = 2$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 45 \cdot 2 + 150 = 240 $$
+$$
+\text{A: } 25 \cdot 3 + 200 = 275
+$$
 
-$$ \text{B: } y = 150 \cdot 1{,}2^2 \approx 216 $$
+$$
+\text{B: } 200 \cdot 1{,}1^{3} \approx 266
+$$
 
-**Svar:** Prognos A ger flest vildsvin efter 2 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 6$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 45 \cdot 6 + 150 = 420 $$
+$$
+\text{A: } 25 \cdot 10 + 200 = 450
+$$
 
-$$ \text{B: } y = 150 \cdot 1{,}2^6 \approx 448 $$
+$$
+\text{B: } 200 \cdot 1{,}1^{10} \approx 519
+$$
 
-**Svar:** Prognos B ger flest vildsvin efter 6 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant restaurang
-**Lina är kock och får två jobberbjudanden med samma ingångslön, 27 000 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**En restaurang säljer 1 500 luncher i månaden. Ägaren gör två prognoser för antalet. Enligt prognos A ökar det med 90 luncher varje år. Enligt prognos B ökar det med 5 % varje år. Låt $y$ vara antalet luncher i månaden efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -452,36 +583,46 @@ variant: restaurang
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 750. Det är en linjär modell med $k = 750$ och $m = 27\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 90$ och $m = 1\,500$.
 
-$$ \text{A: } y = 750x + 27\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 1\,500$ och förändringsfaktorn
 
-$$ \text{B: } y = 27\,000 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 5\ \% = 105\ \% = 1{,}05
+$$
 
-**Svar:** A: $y = 750x + 27\,000$&emsp;&emsp;B: $y = 27\,000 \cdot 1{,}025^x$
+**Svar:** A: $y = 90x + 1\,500$&emsp;&emsp;B: $y = 1\,500 \cdot 1{,}05^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 4 + 27\,000 = 30\,000 $$
+$$
+\text{A: } 90 \cdot 3 + 1\,500 = 1\,770
+$$
 
-$$ \text{B: } y = 27\,000 \cdot 1{,}025^4 \approx 29\,803 $$
+$$
+\text{B: } 1\,500 \cdot 1{,}05^{3} \approx 1\,736
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 10 + 27\,000 = 34\,500 $$
+$$
+\text{A: } 90 \cdot 10 + 1\,500 = 2\,400
+$$
 
-$$ \text{B: } y = 27\,000 \cdot 1{,}025^{10} \approx 34\,562 $$
+$$
+\text{B: } 1\,500 \cdot 1{,}05^{10} \approx 2\,443
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant vvs
-**En villa betalar 20 000 kr per år för fjärrvärme. Enligt prognos A ökar kostnaden med 900 kr per år. Enligt prognos B ökar den med 4 % per år.<br>a) Skriv en formel för kostnaden $y$ kr per år efter $x$ år enligt A och enligt B.<br>b) Vilken prognos ger högst kostnad efter 3 år?<br>c) Vilken prognos ger högst kostnad efter 10 år?**
+**En VVS-firma servar 250 värmepumpar per år. Firman gör två prognoser för antalet. Enligt prognos A ökar det med 20 värmepumpar varje år. Enligt prognos B ökar det med 7 % varje år. Låt $y$ vara antalet värmepumpar per år efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -489,36 +630,46 @@ variant: vvs
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 900. Det är en linjär modell med $k = 900$ och $m = 20\,000$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}04$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 20$ och $m = 250$.
 
-$$ \text{A: } y = 900x + 20\,000 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 250$ och förändringsfaktorn
 
-$$ \text{B: } y = 20\,000 \cdot 1{,}04^x $$
+$$
+a = 100\ \% + 7\ \% = 107\ \% = 1{,}07
+$$
 
-**Svar:** A: $y = 900x + 20\,000$&emsp;&emsp;B: $y = 20\,000 \cdot 1{,}04^x$
+**Svar:** A: $y = 20x + 250$&emsp;&emsp;B: $y = 250 \cdot 1{,}07^x$
 
 **b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 900 \cdot 3 + 20\,000 = 22\,700 $$
+$$
+\text{A: } 20 \cdot 3 + 250 = 310
+$$
 
-$$ \text{B: } y = 20\,000 \cdot 1{,}04^3 \approx 22\,497 $$
+$$
+\text{B: } 250 \cdot 1{,}07^{3} \approx 306
+$$
 
-**Svar:** Prognos A ger högst kostnad efter 3 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 900 \cdot 10 + 20\,000 = 29\,000 $$
+$$
+\text{A: } 20 \cdot 10 + 250 = 450
+$$
 
-$$ \text{B: } y = 20\,000 \cdot 1{,}04^{10} \approx 29\,605 $$
+$$
+\text{B: } 250 \cdot 1{,}07^{10} \approx 492
+$$
 
-**Svar:** Prognos B ger högst kostnad efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 
 ::: variant vard
-**Nora är undersköterska och får två jobberbjudanden med samma ingångslön, 28 500 kr i månaden. På jobb A höjs lönen med 750 kr varje år. På jobb B höjs lönen med 2,5 % varje år.<br>a) Skriv en formel för månadslönen $y$ kr efter $x$ år enligt A och enligt B.<br>b) Vilket jobb ger högst lön efter 4 år?<br>c) Vilket jobb ger högst lön efter 10 år?**
+**Ett team i hemsjukvården har 160 patienter. Regionen gör två prognoser för antalet. Enligt prognos A ökar det med 18 patienter varje år. Enligt prognos B ökar det med 9 % varje år. Låt $y$ vara antalet patienter efter $x$ år.<br>a) Skriv en formel för $y$ enligt prognos A och en enligt prognos B.<br>b) Vilken prognos ger det största värdet efter 3 år?<br>c) Vilken prognos ger det största värdet efter 10 år?**
 
 ::: handskrift
 typ: ma1a-modeller
@@ -526,98 +677,123 @@ variant: vard
 :::
 
 ::: textlosning
-**a)** Enligt A ökar $y$ med lika mycket varje gång, 750. Det är en linjär modell med $k = 750$ och $m = 28\,500$. Enligt B ökar $y$ med samma procent varje gång. Det är en exponentiell modell med förändringsfaktorn $a = 1{,}025$.
+**a)** Enligt A ökar $y$ med lika mycket varje år. Det är en linjär modell, $y = kx + m$, med $k = 18$ och $m = 160$.
 
-$$ \text{A: } y = 750x + 28\,500 $$
+Enligt B ökar $y$ med samma procent varje år. Det är en exponentiell modell, $y = C \cdot a^x$, med $C = 160$ och förändringsfaktorn
 
-$$ \text{B: } y = 28\,500 \cdot 1{,}025^x $$
+$$
+a = 100\ \% + 9\ \% = 109\ \% = 1{,}09
+$$
 
-**Svar:** A: $y = 750x + 28\,500$&emsp;&emsp;B: $y = 28\,500 \cdot 1{,}025^x$
+**Svar:** A: $y = 18x + 160$&emsp;&emsp;B: $y = 160 \cdot 1{,}09^x$
 
-**b)** Vi sätter in $x = 4$ i båda formlerna:
+**b)** Vi sätter in $x = 3$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 4 + 28\,500 = 31\,500 $$
+$$
+\text{A: } 18 \cdot 3 + 160 = 214
+$$
 
-$$ \text{B: } y = 28\,500 \cdot 1{,}025^4 \approx 31\,459 $$
+$$
+\text{B: } 160 \cdot 1{,}09^{3} \approx 207
+$$
 
-**Svar:** Jobb A ger högst lön efter 4 år.
+**Svar:** Prognos A
 
-**c)** Vi sätter in $x = 10$:
+**c)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 750 \cdot 10 + 28\,500 = 36\,000 $$
+$$
+\text{A: } 18 \cdot 10 + 160 = 340
+$$
 
-$$ \text{B: } y = 28\,500 \cdot 1{,}025^{10} \approx 36\,482 $$
+$$
+\text{B: } 160 \cdot 1{,}09^{10} \approx 379
+$$
 
-**Svar:** Jobb B ger högst lön efter 10 år.
+Procenten räknas på ett allt större värde. Därför ökar B mer och mer och har nu gått förbi A.
 
-I början ökar A mest. Men procentökningen i B räknas på ett värde som hela tiden blir större, så till slut går B förbi A.
+**Svar:** Prognos B
 :::
 :::
 :::
 
-## Modeller och hållbar utveckling
+## Kan man lita på en modell?
 
-Prognoser används när man planerar för en hållbar framtid: hur mycket
-energi som behövs, hur mycket avfall som uppstår eller hur fort utsläppen
-kan minska. Valet av modell spelar stor roll för svaret.
+En modell gäller bara så länge förändringen fortsätter på samma sätt. Ju längre
+fram i tiden man räknar, desto osäkrare blir prognosen.
 
-En modell gäller bara så länge förutsättningarna inte ändras. En linjär
-minskning ger till slut negativa värden, vilket är omöjligt för till
-exempel utsläpp. En exponentiell ökning blir till slut så stor att den
-inte kan fortsätta, eftersom jorden har begränsade resurser.
+::: formel "Granska en prognos"
+- **Linjär minskning:** $y$ blir till slut negativt. Det är omöjligt för till exempel en vikt eller ett antal.
+- **Exponentiell ökning:** $y$ blir till slut orimligt stort. I verkligheten tar till exempel maten, platsen eller kunderna slut.
+- **Exponentiell minskning:** $y$ blir mindre och mindre, men modellen når aldrig noll.
+:::
 
-::: exempel "Exempel 3 — Två sätt att minska utsläppen"
+Modeller används ofta i arbetet för en hållbar utveckling, till exempel för att
+planera hur fort utsläppen ska minska.
+
+::: exempel "Exempel 3 — Två sätt att minska utsläppen (Avancerad)"
 hjälpmedel: räknare
-**Ett företag släpper ut 800 ton koldioxid per år. Målet är att halvera utsläppen på 10 år, alltså till högst 400 ton per år. Förslag A är att minska utsläppen med 35 ton varje år. Förslag B är att minska dem med 7 % varje år.<br>a) Skriv en formel för utsläppen $y$ ton per år efter $x$ år enligt varje förslag.<br>b) Vilket förslag når målet efter 10 år?<br>c) Kan utsläppen enligt förslag B någonsin bli noll? Förklara.**
+**Ett företag släpper ut 800 ton koldioxid per år. Målet är att utsläppen ska vara högst 400 ton per år efter 10 år. Enligt förslag A minskar utsläppen med 35 ton varje år. Enligt förslag B minskar de med 7 % varje år.<br>a) Skriv en formel för utsläppen $y$ ton per år efter $x$ år enligt varje förslag.<br>b) Vilka av förslagen når målet?<br>c) Kan utsläppen bli noll enligt förslag B? Förklara.**
 
 ::: handskrift
 typ: ma1a-utslapp
 :::
 
 ::: textlosning
-**a)** Förslag A minskar lika mycket varje år, 35 ton. Det är linjärt med $k = -35$. Förslag B minskar med samma procent varje år. Förändringsfaktorn är $1 - 0{,}07 = 0{,}93$.
+**a)** Förslag A minskar lika mycket varje år. Det är en linjär modell med startvärdet 800 och $k = -35$.
+
+Förslag B minskar med samma procent varje år. Det är en exponentiell modell med $C = 800$ och förändringsfaktorn
+
+$$
+a = 100\ \% - 7\ \% = 93\ \% = 0{,}93
+$$
 
 **Svar:** A: $y = 800 - 35x$&emsp;&emsp;B: $y = 800 \cdot 0{,}93^x$
 
 **b)** Vi sätter in $x = 10$ i båda formlerna:
 
-$$ \text{A: } y = 800 - 35 \cdot 10 = 450 $$
+$$
+\text{A: } 800 - 35 \cdot 10 = 800 - 350 = 450
+$$
 
-$$ \text{B: } y = 800 \cdot 0{,}93^{10} \approx 387 $$
+$$
+\text{B: } 800 \cdot 0{,}93^{10} \approx 387
+$$
 
-A ger 450 ton, vilket är mer än 400 ton. B ger 387 ton.
+A ger 450 ton, och det är mer än 400 ton. B ger cirka 387 ton.
 
-**Svar:** Förslag B når målet.
+**Svar:** Bara förslag B
 
-**c)** Varje år multipliceras utsläppen med 0,93. Då blir de mindre och mindre, men ett tal som inte är noll blir aldrig noll när det multipliceras med 0,93.
+**c)** Varje år finns 93 % kvar av utsläppen året före. Och 93 % av något är aldrig noll.
 
-**Svar:** Nej. Utsläppen minskar hela tiden men blir aldrig exakt noll.
-
-Enligt A skulle utsläppen bli noll efter $\dfrac{800}{35} \approx 23$ år, och efter det negativa. Det visar att den linjära modellen bara kan gälla en begränsad tid.
+**Svar:** Nej, det finns alltid 93 % kvar av utsläppen året före.
 :::
 :::
+
+Enligt förslag A blir utsläppen däremot noll efter ungefär 23 år, eftersom
+$\dfrac{800}{35} \approx 23$. Efter det ger formeln negativa utsläpp. Då gäller
+modellen inte längre.
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Linjär modell"
 - $y = kx + m$
 - Ändras med lika mycket i varje steg.
-- Skillnaden mellan två värden i rad är densamma.
+- Tabell: skillnaden är lika stor varje gång, och den är $k$.
 :::
 
 ::: sampunkt "Exponentiell modell"
 - $y = C \cdot a^x$
 - Ändras med samma procent i varje steg.
-- Kvoten mellan två värden i rad är densamma.
+- Tabell: dela med värdet före. Det blir samma tal varje gång, och det är $a$.
 :::
 
 ::: sampunkt "Jämföra"
-- Räkna ut båda modellerna för samma $x$.
-- En exponentiell ökning går till slut förbi en linjär.
+- Sätt in samma $x$ i båda formlerna.
+- En exponentiell ökning går alltid till slut förbi en linjär ökning.
 :::
 
-::: sampunkt "Granska modellen"
-- En prognos gäller bara en begränsad tid.
+::: sampunkt "Granska en prognos"
+- Den blir osäkrare ju längre fram man räknar.
 - Linjär minskning blir till slut negativ.
-- Exponentiell minskning blir aldrig noll.
+- Exponentiell minskning når aldrig noll.
 :::
 :::

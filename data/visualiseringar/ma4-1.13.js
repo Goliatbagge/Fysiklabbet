@@ -1,30 +1,16 @@
-/* ma4-1.13.js — visualisering: "Tangenten på tan-linjen". Hör till ma4-1.13
- * (grafen till y = tan x).
+/* ma4-1.13.js: visualisering "Tangens som en längd", till ma4-1.13 (grafen
+ * till y = tan x).
  *
- * Kärninsikt: tan v ÄR en längd — sträckan på den lodräta tangentlinjen
- * x = 1 där strålen från origo (genom vinkelpunkten på enhetscirkeln)
- * träffar. Asymptoterna uppstår när strålen blir parallell med linjen
- * (v = 90°, 270°, ...). Perioden är π (inte 2π): strålen är i själva
- * verket en HEL LINJE genom origo, så v och v + 180° ligger på exakt
- * samma linje och träffar tangentlinjen i samma punkt.
+ * tan v är höjden där linjen genom origo och vinkelpunkten träffar den
+ * lodräta linjen x = 1. Vid 90° och 270° är linjerna parallella och möts
+ * aldrig: där har grafen asymptoter. v och v + 180° ligger på samma linje,
+ * och därför är perioden 180°.
  *
- * Startläget är v = 35°, samma exempeltyp som nämns i uppgiften
- * (tan 35° ≈ 0,70) — eleven kan "spela upp" exemplet direkt.
+ * Tre steg: 1 längden tan v, 2 asymptoten, 3 perioden (knappen jämför v med
+ * v + 180°). Axeln graderas i grader, som figuren i genomgången. Scenen är
+ * smal (340 enheter) så att texten är läsbar på mobilen.
  *
- * Tre steg (lager):
- *   1. Längden tan v        — dra vinkeln, segmentet på tangentlinjen och
- *                              grafpunkten följer med. Formel med sin/cos.
- *   2. Asymptoten som rörelse — dra mot 90°: skärningen rusar uppåt,
- *                              värdet exploderar. Exakt vid 90°: strålen är
- *                              parallell med linjen — tan 90° är odefinierad.
- *   3. Perioden är π         — förbi 90° ritas linjens bakåtförlängning
- *                              streckad. Knappen "Jämför v och v + 180°"
- *                              visar att de ligger på exakt samma linje och
- *                              träffar tangentlinjen i samma punkt.
- *
- * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som graf.js,
- * ma3c-2.3.js och ma3c-6.2.js). API: window.VISUALISERINGAR['<id>'] =
- * { mount(el) → { destroy() } }.
+ * API: window.VISUALISERINGAR['<id>'] = { mount(el) → { destroy() } }.
  */
 (function () {
     'use strict';
@@ -38,7 +24,11 @@
         if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
         return s.replace('.', ',');
     }
-    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
+    // Avrundade värden behåller sina decimaler (0,70), exakta skrivs kort (0,5).
+    function fmtTex(v, decimals) {
+        if (chooseEq(v, decimals) === '=') return fmt(v, decimals).replace(',', '{,}');
+        return v.toFixed(decimals).replace('.', '{,}');
+    }
     function fmtDisp(v, decimals) { return fmt(v, decimals).replace('-', '−'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
     // '=' om värdet är exakt (till given decimal), annars '\approx'.
@@ -93,15 +83,15 @@
         var state = { vDeg: 35, step: 1, compare: false };
 
         // ── Geometri: cirkeln + tangentlinjen (vänster) ───────────────────
-        var W = 560, H = 440;
-        var T = 16, BOT = 420;               // synligt fönster (klipps utanför)
-        var CX = 100, CY = 205, R = 72;
+        var W = 340, H = 330;
+        var T = 6, BOT = 324;                // synligt fönster (klipps utanför)
+        var CX = 52, CY = 165, R = 44;
         var X_TAN = CX + R;                  // tangentlinjen x = 1 (världsenhet)
         var TANSCALE = R;                    // px per tan-enhet (samma skala som radien)
-        var RSMALL = 26;                     // liten vinkelbåge nära origo
+        var RSMALL = 15;                     // liten vinkelbåge nära origo
 
         // ── Geometri: grafen y = tan x (höger), domän 0–2π ────────────────
-        var GX0 = 224, GX1 = 548;
+        var GX0 = 130, GX1 = 314;
         var scaleX = (GX1 - GX0) / (2 * Math.PI);
         function GX(rad) { return GX0 + rad * scaleX; }
         // Delad vertikal skala: samma rad ger samma höjd på tangentlinjens
@@ -136,11 +126,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Tangenten på tan-linjen';
+        title.textContent = 'Tangens som en längd';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -157,12 +147,12 @@
 
         var svg = svgEl('svg', {
             viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
+            width: W * 1.5, height: H * 1.5,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Enhetscirkeln till vänster med en dragbar vinkelpunkt och den ' +
-                'lodräta tangentlinjen x = 1, där tan v mäts som en längd. Till höger grafen ' +
-                'y = tan x med lodräta asymptoter. Dra punkten eller glidaren för att ändra v.'
+            'aria-label': 'Enhetscirkeln till vänster med en punkt som går att dra, och den lodräta ' +
+                'linjen x = 1, där tan v syns som en längd. Till höger grafen till ' +
+                'y = tan x med lodräta asymptoter vid 90° och 270°.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -203,26 +193,16 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Längden tan v' },
-            { n: 2, label: '2 · Asymptoten som rörelse' },
-            { n: 3, label: '3 · Perioden är π' }
+            { n: 2, label: '2 · Asymptoten' },
+            { n: 3, label: '3 · Perioden' }
         ];
         var INSTR = {
-            1: 'Dra vinkelpunkten (eller <em>v</em>-glidaren) runt enhetscirkeln. Strålen ' +
-               'från origo genom punkten förlängs tills den skär den lodräta linjen ' +
-               '<em>x</em> = 1 — höjden där de möts är precis <em>tan</em> <em>v</em>, ' +
-               'markerad som ett rött segment. Grafpunkten till höger ligger på exakt ' +
-               'samma höjd.',
-            2: 'Dra <em>v</em> mot 90°. Skärningspunkten rusar uppåt och värdet växer mot ' +
-               'oändligheten — se hur snabbt talet i formeln nedan ökar. Precis vid 90° är ' +
-               'strålen parallell med linjen <em>x</em> = 1: de möts aldrig, så ' +
-               '<em>tan</em> 90° är inte definierat. Samma sak syns i grafen som en lodrät ' +
-               'asymptot.',
-            3: 'Passera 90°: nu räcker inte strålen till linjen längre, så dess ' +
-               'bakåtförlängning (streckad) ritas till skärningspunkten i stället, och ' +
-               '<em>tan</em> <em>v</em> blir negativ. Tryck på knappen för att jämföra ' +
-               '<em>v</em> med <em>v</em> + 180° — de ligger på exakt samma linje genom ' +
-               'origo och träffar tangentlinjen i samma punkt. Därför upprepas tangens ' +
-               'redan efter 180° (π rad), inte 360°.'
+            1: 'Dra den röda punkten runt cirkeln. Linjen genom origo och punkten träffar ' +
+               'den lodräta linjen <em>x</em> = 1. Höjden där de möts är tan <em>v</em>.',
+            2: 'Dra <em>v</em> mot 90°. Höjden växer allt snabbare. Vid 90° är linjerna ' +
+               'parallella och möts aldrig, så tan 90° saknar värde. Där har grafen en asymptot.',
+            3: 'Dra <em>v</em> förbi 90°. Nu är det linjens förlängning bakåt som träffar ' +
+               '<em>x</em> = 1. Jämför sedan <em>v</em> med <em>v</em> + 180°.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -252,8 +232,8 @@
             span.appendChild(txt);
             return span;
         }
-        var legTan = legendItem(COL.tan, '<em>tan</em> <em>v</em> (segment/punkt)');
-        var legCurve = legendItem(COL.curve, '<em>y</em> = <em>tan</em> <em>x</em>');
+        var legTan = legendItem(COL.tan, 'tan <em>v</em>');
+        var legCurve = legendItem(COL.curve, '<em>y</em> = tan <em>x</em>');
         var legAsym = legendItem(COL.tick, 'asymptot', true);
         legend.appendChild(legTan);
         legend.appendChild(legCurve);
@@ -278,7 +258,7 @@
             var lbl = document.createElement('label');
             lbl.className = 'lab-graf-lbl';
             var em = document.createElement('em');
-            em.textContent = name;
+            em.textContent = 'v';
             lbl.appendChild(em);
             var slider = document.createElement('input');
             slider.type = 'range';
@@ -320,7 +300,7 @@
                 }
             };
         }
-        var rowV = makeRow('v (grader)', 0, 360, 1,
+        var rowV = makeRow('v', 0, 360, 1,
             function () { return state.vDeg; },
             function (v) { state.vDeg = v; });
 
@@ -407,42 +387,39 @@
             svg.appendChild(g); // klippt innehåll hittills (grid ovan är utanför g, redan ritat)
 
             // ── Grafens axlar ──────────────────────────────────────────────
-            svg.appendChild(svgEl('line', { x1: GX0, y1: axisY, x2: GX1 + 6, y2: axisY, stroke: COL.axis, 'stroke-width': 1.4 }));
-            svg.appendChild(svgEl('polygon', { points: (GX1 + 14) + ',' + axisY + ' ' + (GX1 + 5) + ',' + (axisY - 4.2) + ' ' + (GX1 + 5) + ',' + (axisY + 4.2), fill: COL.axis }));
+            svg.appendChild(svgEl('line', { x1: GX0, y1: axisY, x2: GX1 + 10, y2: axisY, stroke: COL.axis, 'stroke-width': 1.4 }));
+            svg.appendChild(svgEl('polygon', { points: (GX1 + 20) + ',' + axisY + ' ' + (GX1 + 11) + ',' + (axisY - 4.2) + ' ' + (GX1 + 11) + ',' + (axisY + 4.2), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: GX0, y1: CY + R + 14, x2: GX0, y2: CY - R - 18, stroke: COL.axis, 'stroke-width': 1.4 }));
             svg.appendChild(svgEl('polygon', { points: GX0 + ',' + (CY - R - 26) + ' ' + (GX0 - 4.2) + ',' + (CY - R - 17) + ' ' + (GX0 + 4.2) + ',' + (CY - R - 17), fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: 554, y: axisY - 9, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: GX0 + 8, y: CY - R - 20, 'font-size': 13, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: GX1 + 16, y: axisY - 9, 'font-size': 15, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: GX0 + 8, y: CY - R - 18, 'font-size': 15, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
-            // Radian-ticks + gradtick-rad
+            // Gradering i grader. 90° och 270° står intill sina asymptoter.
             var TICKS = [
-                { rad: Math.PI / 2, lbl: 'π/2', deg: '90°' },
-                { rad: Math.PI, lbl: 'π', deg: '180°' },
-                { rad: 3 * Math.PI / 2, lbl: '3π/2', deg: '270°' },
-                { rad: 2 * Math.PI, lbl: '2π', deg: '360°' }
+                { rad: Math.PI / 2, deg: '90°', dx: 4, a: 'start' },
+                { rad: Math.PI, deg: '180°', dx: 3, a: 'start' },
+                { rad: 3 * Math.PI / 2, deg: '270°', dx: 4, a: 'start' }
             ];
-            svg.appendChild(svgVarText({ x: GX0, y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, ['0']));
-            TICKS.forEach(function (tk) {
+                        TICKS.forEach(function (tk) {
                 var xk = GX(tk.rad);
                 svg.appendChild(svgEl('line', { x1: xk, y1: axisY - 4, x2: xk, y2: axisY + 4, stroke: COL.axis, 'stroke-width': 1.2 }));
-                svg.appendChild(svgVarText({ x: xk, y: axisY + 16, 'font-size': 11.5, 'text-anchor': 'middle', fill: COL.tick }, [tk.lbl]));
-                svg.appendChild(svgVarText({ x: xk, y: axisY + 30, 'font-size': 10.5, 'text-anchor': 'middle', fill: COL.tick }, [tk.deg]));
+                svg.appendChild(svgVarText({ x: xk + tk.dx, y: axisY + 18, 'font-size': 14, 'text-anchor': tk.a, fill: COL.axis }, [tk.deg]));
             });
-            svg.appendChild(svgVarText({ x: GX0 - 8, y: TY(1) + 4, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, ['1']));
-            svg.appendChild(svgVarText({ x: GX0 - 8, y: TY(-1) + 4, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, ['−1']));
+            svg.appendChild(svgVarText({ x: GX0 - 7, y: TY(1) + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['1']));
+            svg.appendChild(svgVarText({ x: GX0 - 7, y: TY(-1) + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis }, ['−1']));
 
             // ── Cirkelns rand ───────────────────────────────────────────────
             svg.appendChild(svgEl('circle', { cx: CX, cy: CY, r: R, fill: 'none', stroke: COL.axis, 'stroke-width': 1.5 }));
 
             // ── Cirkelns egna lokala x/y-axlar ──────────────────────────────
-            svg.appendChild(svgEl('line', { x1: 14, y1: axisY, x2: X_TAN + 18, y2: axisY, stroke: COL.axis, 'stroke-width': 1.4 }));
-            svg.appendChild(svgEl('polygon', { points: (X_TAN + 26) + ',' + axisY + ' ' + (X_TAN + 17) + ',' + (axisY - 4.2) + ' ' + (X_TAN + 17) + ',' + (axisY + 4.2), fill: COL.axis }));
+            svg.appendChild(svgEl('line', { x1: 2, y1: axisY, x2: X_TAN + 12, y2: axisY, stroke: COL.axis, 'stroke-width': 1.4 }));
+            svg.appendChild(svgEl('polygon', { points: (X_TAN + 21) + ',' + axisY + ' ' + (X_TAN + 12) + ',' + (axisY - 4.2) + ' ' + (X_TAN + 12) + ',' + (axisY + 4.2), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: CX, y1: CY + R + 14, x2: CX, y2: CY - R - 18, stroke: COL.axis, 'stroke-width': 1.4 }));
             svg.appendChild(svgEl('polygon', { points: CX + ',' + (CY - R - 26) + ' ' + (CX - 4.2) + ',' + (CY - R - 17) + ' ' + (CX + 4.2) + ',' + (CY - R - 17), fill: COL.axis }));
 
             // ── Tangentlinjen x = 1 (bläck, spänner hela synliga bandet) ────
             svg.appendChild(svgEl('line', { x1: X_TAN, y1: T, x2: X_TAN, y2: BOT, stroke: COL.axis, 'stroke-width': 1.8 }));
-            svg.appendChild(svgVarText({ x: X_TAN + 6, y: T + 12, 'font-size': 12, 'text-anchor': 'start', fill: COL.axis }, ['*x', ' = 1']));
+            svg.appendChild(svgVarText({ x: X_TAN + 7, y: T + 14, 'font-size': 14, 'text-anchor': 'start', fill: COL.axis }, ['*x', ' = 1']));
             // Ruttmärken ±1, ±2 på tangentlinjen
             [1, 2, -1, -2].forEach(function (k) {
                 var ky = TY(k);
@@ -462,8 +439,8 @@
                 svg.appendChild(svgEl('path', { d: dSmall, fill: 'none', stroke: COL.axis, 'stroke-width': 1.3 }));
                 var bisDeg = vDeg / 2;
                 if (Math.abs(bisDeg - 90) < 4) bisDeg -= 6;
-                var bis = circlePoint(bisDeg, RSMALL + 12);
-                svg.appendChild(svgVarText({ x: bis.x, y: bis.y + 4, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis }, ['*v']));
+                var bis = circlePoint(bisDeg, RSMALL + 11);
+                svg.appendChild(svgVarText({ x: bis.x, y: bis.y + 4, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis }, ['*v']));
             }
 
             // ── Konstruktionen: strålen/linjen, segmentet, punkterna ────────
@@ -494,19 +471,10 @@
                     g2.appendChild(svgEl('line', { x1: O.x, y1: O.y, x2: P2.x, y2: P2.y, stroke: COL.tan, 'stroke-width': 1.8 }));
                     g2.appendChild(svgEl('line', { x1: O.x, y1: O.y, x2: hit.x, y2: hit.y, stroke: COL.tan, 'stroke-width': 1.8 }));
                     g2.appendChild(svgEl('circle', { cx: P2.x, cy: P2.y, r: 4, fill: '#fff', stroke: COL.tan, 'stroke-width': 2 }));
-                    // Etiketten nudgas tangentiellt bort från vinkeln 0°/360°
-                    // (tangentpunkten) — annars kan den hamna ovanpå den
-                    // lodräta linjen x = 1 eller det röda segmentet, som
-                    // alltid ligger i just den riktningen från origo.
-                    var lblAngle = vDeg2 + (vDeg2 <= 180 ? 20 : -20);
-                    var lbl2 = circlePoint(lblAngle, R + 14);
-                    // Nära vänsterkanten (vDeg2 ≈ 180°) kan mitten-ankrad
-                    // text sticka ut utanför viewBoxen — ankra då till
-                    // vänster kant i stället och låt texten växa åt höger.
-                    var lblAnchor = 'middle', lblX = lbl2.x;
-                    if (lblX < 46) { lblAnchor = 'start'; lblX = 6; }
+                    // Etiketten står fast under cirkeln, med samma ring som punkten.
+                    svg.appendChild(svgEl('circle', { cx: 12, cy: CY + R + 36, r: 4, fill: '#fff', stroke: COL.tan, 'stroke-width': 2 }));
                     svg.appendChild(svgVarText(
-                        { x: lblX, y: lbl2.y + 4, 'font-size': 11.5, 'text-anchor': lblAnchor, fill: COL.tan },
+                        { x: 21, y: CY + R + 41, 'font-size': 14, 'text-anchor': 'start', fill: COL.tan },
                         ['*v', ' + 180°']));
                 } else if (cosT > 0) {
                     // Strålen räcker fram: en sammanhängande linje O → skärningspunkten.
@@ -557,16 +525,6 @@
                 e.preventDefault();
             });
             svg.appendChild(hitCircle);
-
-            // ── Fast avläsning uppe till vänster (fri yta, kolliderar aldrig) ──
-            var readParts;
-            if (asym) {
-                readParts = ['tan ', String(vDeg) + '° odefinierad'];
-            } else {
-                var eqc = chooseEq(Math.tan(t), 2) === '=' ? '=' : '≈';
-                readParts = ['tan ', '*v', ' ' + eqc + ' ' + fmt(Math.tan(t), 2)];
-            }
-            svg.appendChild(svgVarText({ x: 16, y: T + 16, 'font-size': 13, 'text-anchor': 'start', fill: COL.tan }, readParts));
         }
 
         // ── Formler och texter ────────────────────────────────────────────
@@ -576,28 +534,24 @@
             var sinV = Math.sin(t), cosV = Math.cos(t);
 
             if (asym) {
-                katexInto(formelA, '\\tan ' + vDeg + '^\\circ \\text{ är inte definierat}');
+                katexInto(formelA, '\\tan ' + vDeg + '^\\circ \\text{ saknar värde}');
                 katexInto(formelB,
                     '\\tan v = \\dfrac{\\sin v}{\\cos v} = \\dfrac{' + fmtTex(sinV, 2) + '}{0}');
-                note.innerHTML = 'Vid exakt ' + vDeg + '° är strålen parallell med linjen ' +
-                    '<em>x</em> = 1 — de möts aldrig. <em>tan</em> ' + vDeg + '° är inte definierat.';
+                note.innerHTML = 'Nämnaren är 0. Linjen är parallell med <em>x</em> = 1, och de möts aldrig.';
             } else {
                 var tanV = Math.tan(t);
                 var eq = chooseEq(tanV, 2);
                 katexInto(formelA, '\\tan ' + vDeg + '^\\circ ' + eq + ' ' + fmtTex(tanV, 2));
                 katexInto(formelB,
-                    '\\tan v = \\dfrac{\\sin v}{\\cos v} = \\dfrac{' + fmtTex(sinV, 2) + '}{' +
+                    '\\tan v = \\dfrac{\\sin v}{\\cos v} ' + eq + ' \\dfrac{' + fmtTex(sinV, 2) + '}{' +
                     fmtTex(cosV, 2) + '} ' + eq + ' ' + fmtTex(tanV, 2));
 
                 if (state.compare) {
                     var vDeg2 = (vDeg + 180) % 360;
-                    note.innerHTML = '<em>v</em> = ' + vDeg + '° och <em>v</em> + 180° = ' + vDeg2 +
-                        '° ligger på exakt samma linje genom origo (samma färg i grafen) — de ' +
-                        'träffar tangentlinjen i samma punkt. Perioden är därför 180° (π rad), ' +
-                        'inte 360°.';
+                    note.innerHTML = 'Vinklarna ' + vDeg + '° och ' + vDeg2 + '° ligger på samma linje genom ' +
+                        'origo. Därför är tan ' + vDeg + '° = tan ' + vDeg2 + '°, och perioden är 180°.';
                 } else if (state.step === 2 && Math.min(Math.abs(vDeg - 90), Math.abs(vDeg - 270)) <= 15) {
-                    note.innerHTML = 'Ju närmare 90° (eller 270°), desto snabbare växer <em>tan</em> <em>v</em> ' +
-                        'mot oändligheten.';
+                    note.innerHTML = 'Nämnaren cos <em>v</em> är nästan 0. Då blir kvoten stor eller långt under 0.';
                 } else {
                     note.textContent = '';
                 }

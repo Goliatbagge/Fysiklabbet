@@ -123,7 +123,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -189,17 +189,17 @@
             { n: 3, label: '3 · Byt bas' }
         ];
         var INSTR = {
-            1: 'Trappan visar potenser av <em>a</em> med sjunkande exponent — ' +
+            1: 'Trappan visar potenser av <em>a</em> med minskande exponent: ' +
                '<em>a</em><sup>4</sup>, <em>a</em><sup>3</sup>, <em>a</em><sup>2</sup>… ' +
                'Varje steg nedåt är samma räkneoperation: dividera med <em>a</em>. ' +
-               'Tryck på ÷ <em>a</em> och kliv nedåt till <em>a</em><sup>1</sup> — ' +
-               'se att mönstret stämmer hela vägen.',
+               'Tryck på ÷ <em>a</em> och kliv nedåt till <em>a</em><sup>1</sup>. ' +
+               'Se att mönstret stämmer hela vägen.',
             2: 'Fortsätt trycka på ÷ <em>a</em> förbi <em>a</em><sup>1</sup>. Vad ' +
-               'MÅSTE nästa tal bli, om mönstret ska fortsätta att stämma? Kliv ' +
-               'sedan vidare in i minus-exponenterna också — samma division, ' +
-               'samma mönster, rakt igenom.',
+               'måste nästa tal bli, om mönstret ska fortsätta att stämma? Kliv ' +
+               'sedan vidare till de negativa exponenterna. Det är samma division ' +
+               'och samma mönster hela vägen.',
             3: 'Dra i bas-glidaren <em>a</em> nedanför scenen. Hela trappan räknas ' +
-               'om direkt — men mönstret (÷ <em>a</em> per steg, och att ' +
+               'om direkt, men mönstret (÷ <em>a</em> per steg, och att ' +
                '<em>a</em><sup>0</sup> alltid landar på 1) håller för varje bas.'
         };
         var stepBtns = [];
@@ -230,7 +230,7 @@
             span.appendChild(txt);
             return span;
         }
-        legend.appendChild(legendItem(COL.pos, '<em>a</em><sup><em>n</em></sup>, <em>n</em> ≥ 1 — känt mönster'));
+        legend.appendChild(legendItem(COL.pos, '<em>a</em><sup><em>n</em></sup>, <em>n</em> ≥ 1'));
         legend.appendChild(legendItem(COL.zero, '<em>a</em><sup>0</sup> = 1'));
         legend.appendChild(legendItem(COL.neg, '<em>a</em><sup><em>n</em></sup>, <em>n</em> &lt; 0'));
 
@@ -441,7 +441,7 @@
             if (idx < 1) return '';
             var n = EXPONENTS[idx], a = state.a;
             if (n === 0) {
-                return a + ' ÷ ' + a + ' = 1 — alltså MÅSTE ' + a +
+                return a + ' ÷ ' + a + ' = 1. Alltså måste ' + a +
                     '<sup>0</sup> vara 1!';
             }
             if (n === -1) {
@@ -452,7 +452,7 @@
             if (n === -3) {
                 var v3 = 1 / Math.pow(a, 3);
                 return 'Sista steget: ' + a + '<sup>−3</sup> = ' + fmt(v3, 3) +
-                    ' — trappan är klar! Prova gärna att byta bas i steg 3.';
+                    '. Trappan är klar! Prova gärna att byta bas i steg 3.';
             }
             return '';
         }

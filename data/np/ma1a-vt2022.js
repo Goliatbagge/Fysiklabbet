@@ -482,7 +482,7 @@ window.NP_PROV = window.NP_PROV || {};
             figur: null,
             steg: [
                 {
-                    del: 'a', rubrik: 'Läs av kolumnen för −15 °C',
+                    del: 'a', rubrik: 'Läs av kolumnen för −15 °C',
                     varfor: 'Den faktiska temperaturen står i kolumnrubriken. Vi går ned i den kolumnen ' +
                         'till raderna för $5$ m/s och $15$ m/s.',
                     text: 'Vid $5$ m/s: $-24$ °C\n\nVid $15$ m/s: $-29$ °C',
@@ -658,26 +658,26 @@ window.NP_PROV = window.NP_PROV || {};
             'Provet är frisläppt och återanvänds inte. Välj en uppgift, lös den själv, och ' +
             'klicka sedan fram lösningen ett steg i taget. Varje steg förklarar både vad som ' +
             'görs och varför, och varje uppgift kan också följas som en pennlösning.',
-        kravgranser: 'Provet (delprov B–D) ger totalt högst 66 poäng. Poängen skrivs (E/C/A). ' +
-            'Till exempel betyder (1/0/1) att uppgiften kan ge 1 E-poäng och 1 A-poäng. ' +
-            'Gräns för provbetyget: E minst 14 poäng · D minst 26 poäng varav 9 på lägst C-nivå · ' +
-            'C minst 34 poäng varav 14 på lägst C-nivå · B minst 44 poäng varav 4 på A-nivå · ' +
-            'A minst 51 poäng varav 8 på A-nivå.',
+        kravgranser: 'Provet (delprov B–D) ger totalt högst 66 poäng. Poängen skrivs (E/C/A). ' +
+            'Till exempel betyder (1/0/1) att uppgiften kan ge 1 E-poäng och 1 A-poäng. ' +
+            'Gräns för provbetyget: E minst 14 poäng · D minst 26 poäng varav 9 på lägst C-nivå · ' +
+            'C minst 34 poäng varav 14 på lägst C-nivå · B minst 44 poäng varav 4 på A-nivå · ' +
+            'A minst 51 poäng varav 8 på A-nivå.',
         delprov: {
             B: {
-                tid: '60 minuter',
+                tid: '60 minuter',
                 hjalpmedel: 'Formelblad och linjal. Inga digitala verktyg',
                 hjalpmedelKort: 'Utan digitala verktyg',
                 beskrivning: 'Till uppgifterna behöver du endast ange svar.',
             },
             C: {
-                tid: '60 minuter',
+                tid: '60 minuter',
                 hjalpmedel: 'Formelblad och linjal. Inga digitala verktyg',
                 hjalpmedelKort: 'Utan digitala verktyg',
                 beskrivning: 'Lösningarna ska redovisas.',
             },
             D: {
-                tid: '120 minuter',
+                tid: '120 minuter',
                 hjalpmedel: 'Digitala verktyg, formelblad och linjal',
                 hjalpmedelKort: 'Digitala verktyg tillåtna',
                 beskrivning: 'Lösningarna ska redovisas, om inte uppgiften anger att endast svar krävs.',

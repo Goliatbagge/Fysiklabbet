@@ -267,6 +267,7 @@ for (const f of files) {
         // Undantag: ett exempel med FLERA figurer har en skiss per deluppgift
         // (a/b/c/d) — då ligger figurerna med rätta efter respektive deluppgift.
         // Regeln gäller bara enstaka problem-illustrationsfigur.
+        // En figur inne i ::: textlosning hör till lösningen och räknas inte.
         if (ctx && ctx.figCount === 1 && ctx.fig >= 0 && ctx.sub >= 0 && ctx.fig > ctx.sub) {
             placementProblems++;
             console.log(`  ✗ ${f} (rad ${ctx.start + 1}): figur ligger EFTER deluppgift ` +
@@ -282,7 +283,7 @@ for (const f of files) {
         if (open) {
             const type = open[1].toLowerCase();
             if (type === 'exempel') ctx = { start: i, fig: -1, sub: -1, figCount: 0 };
-            else if (type === 'figur' && ctx) { if (ctx.fig < 0) ctx.fig = i; ctx.figCount++; }
+            else if (type === 'figur' && ctx && !stack.includes('textlosning')) { if (ctx.fig < 0) ctx.fig = i; ctx.figCount++; }
             stack.push(type);
         } else if (close) {
             const popped = stack.pop();

@@ -1,5 +1,5 @@
-/* ma3c-4.1.js — visualisering: "Konkavitetsbilen — teckentabellen som
- * körjournal". Hör till ma3c-4.1 (växande/avtagande), ma3c-4.2 (derivatans
+/* ma3c-4.1.js, visualisering: "Kör längs kurvan". I 4.1 och 4.2 visas bara
+ * steg 1 och 2: andraderivatan (steg 3) införs först i 4.4. Hör till ma3c-4.1 (växande/avtagande), ma3c-4.2 (derivatans
  * nollställen och extrempunktens karaktär), ma3c-4.4 (andraderivatan och
  * grafen) och ma3c-4.5 (andraderivatametoden).
  *
@@ -27,6 +27,7 @@
  *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som ma3c-2.3).
  * API: window.VISUALISERINGAR['<id>'] = { mount(el) → { destroy() } }.
+ * Kortet har klassen vis-stortext (se vis-smal.js).
  */
 (function () {
     'use strict';
@@ -95,7 +96,7 @@
     var X_MIN_PT = 2, F_MIN_PT = -4;
     var X_INFL = 1, F_INFL = -2;
 
-    function mount(el) {
+    function mount(el, medAndra) {
         // ── Tillstånd ─────────────────────────────────────────────────
         var XMIN = -1, XMAX = 3.2, YMIN = -5, YMAX = 3;
         var X_MIN = -0.9, X_MAX = 3.1, X_STEP = 0.02;
@@ -120,11 +121,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Konkavitetsbilen — teckentabellen som körjournal';
+        title.textContent = medAndra ? 'Kör längs kurvan: lutning och böjning' : 'Kör längs kurvan: när växer funktionen?';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -166,7 +167,7 @@
             var c = document.createElement('div');
             c.style.cssText = 'flex:1 1 230px;max-width:270px;background:var(--lab-bg-panel);' +
                 'border:1px solid var(--lab-line-strong);border-radius:8px;' +
-                'padding:9px 14px;display:flex;align-items:center;gap:10px;';
+                'padding:9px 14px;flex-wrap:nowrap;display:flex;align-items:center;gap:10px;';
             var iconWrap = document.createElement('div');
             iconWrap.style.cssText = 'flex:0 0 auto;display:flex;align-items:center;justify-content:center;';
             var isvg = svgEl('svg', { viewBox: '0 0 40 40', width: 34, height: 34 });
@@ -179,18 +180,18 @@
             var textWrap = document.createElement('div');
             textWrap.style.cssText = 'flex:1 1 auto;min-width:0;';
             var lbl = document.createElement('div');
-            lbl.style.cssText = 'font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;' +
+            lbl.style.cssText = 'font-size:13px;' +
                 'color:var(--lab-ink-soft);margin-bottom:2px;';
             lbl.textContent = labelText;
             var val = document.createElement('div');
             val.style.cssText = 'font-size:15.5px;min-height:20px;';
             var desc = document.createElement('div');
-            desc.style.cssText = 'font-size:12px;margin-top:2px;line-height:1.35;';
+            desc.style.cssText = 'font-size:13.5px;margin-top:2px;line-height:1.35;';
             textWrap.appendChild(lbl); textWrap.appendChild(val); textWrap.appendChild(desc);
             c.appendChild(iconWrap); c.appendChild(textWrap);
             return { card: c, g: g, line: line, head: head, val: val, desc: desc };
         }
-        var gauge1 = makeGaugeCard('Lutning');
+        var gauge1 = makeGaugeCard('Derivatan (lutningen)');
         var gauge2 = makeGaugeCard('Andraderivatan');
         panel.appendChild(gauge1.card);
         panel.appendChild(gauge2.card);
@@ -215,13 +216,13 @@
         var tableWrap = document.createElement('div');
         tableWrap.style.cssText = 'margin-top:14px;';
         var tableTitle = document.createElement('div');
-        tableTitle.style.cssText = 'text-align:center;font-size:12px;letter-spacing:.06em;' +
-            'text-transform:uppercase;color:var(--lab-ink-soft);margin-bottom:6px;';
-        tableTitle.textContent = 'Teckentabellen — körjournalen';
+        tableTitle.style.cssText = 'text-align:center;font-size:14px;' +
+            'color:var(--lab-ink-soft);margin-bottom:6px;';
+        tableTitle.textContent = 'Teckentabell';
         var tableScroll = document.createElement('div');
         tableScroll.style.cssText = 'overflow-x:auto;';
         var table = document.createElement('table');
-        table.style.cssText = 'border-collapse:collapse;margin:0 auto;font-size:13.5px;';
+        table.style.cssText = 'border-collapse:collapse;margin:0 auto;font-size:15px;';
         tableScroll.appendChild(table);
         tableWrap.appendChild(tableTitle);
         tableWrap.appendChild(tableScroll);
@@ -241,23 +242,20 @@
         // ── Steg-knappar ──────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Kör!' },
-            { n: 2, label: '2 · Teckentabellen byggs' },
+            { n: 2, label: '2 · Fyll i teckentabellen' },
             { n: 3, label: '3 · Andraderivatan' }
-        ];
+        ].slice(0, medAndra ? 3 : 2);
         var INSTR = {
-            1: 'Dra bilen längs vägen (eller använd <em>x</em>-glidaren). ' +
-               'Lutningsmätaren visar <em>f</em>′(<em>x</em>) — bilens egen lutning ' +
-               'i ratten. Vid en vändpunkt (<em>f</em>′(<em>x</em>) = 0) står bilen ' +
-               'vågrätt, och en markering tänds på kurvan.',
-            2: 'Kör vägen från vänster till höger — teckentabellen fylls i, kolumn ' +
-               'för kolumn, i takt med resan. Ofärdiga kolumner är tomma tills du ' +
-               'kört förbi dem. Tryck på "Kör hela vägen" för att se hela sträckan ' +
-               'i ett svep.',
-            3: '<em>f</em>″(<em>x</em>) beskriver hur lutningen ändras. Där ' +
-               '<em>f</em>″(<em>x</em>) > 0 böjer kurvan uppåt (konvex, röd); där ' +
-               '<em>f</em>″(<em>x</em>) < 0 böjer den nedåt (konkav, blå). Vid ' +
-               '<em>x</em> = 1 byter kurvan bukt — kör dit för att tända ' +
-               'inflexionspunkten.'
+            1: 'Dra bilen längs kurvan, eller använd glidaren. Pilen visar kurvans ' +
+               'lutning, alltså derivatan <span style="white-space:nowrap"><em>f</em>&thinsp;′(<em>x</em>)</span>. Var är den positiv, ' +
+               'negativ och noll?',
+            2: 'Kör från vänster till höger. Teckentabellen fylls i allt eftersom ' +
+               'bilen kommer fram. Knappen <strong>Kör hela vägen</strong> visar hela ' +
+               'turen.',
+            3: 'Andraderivatan <em>f</em>&thinsp;″(<em>x</em>) visar hur lutningen ändras. Där ' +
+               'den är positiv är kurvan konvex (röd), och där den är negativ är ' +
+               'kurvan konkav (blå). Kör till <em>x</em> = 1, där kurvan går från ' +
+               'konkav till konvex.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -282,11 +280,11 @@
             span.appendChild(txt);
             return span;
         }
-        var legCurve = legendItem(COL.curve, '<em>f</em>(<em>x</em>) = <em>x</em>³ − 3<em>x</em>²');
-        var legTurn = legendItem(COL.convex, 'vändpunkt (<em>f</em>′(<em>x</em>) = 0)');
-        var legConcave = legendItem(COL.curve, 'konkav (<em>f</em>″(<em>x</em>) &lt; 0)');
-        var legConvex = legendItem(COL.convex, 'konvex (<em>f</em>″(<em>x</em>) &gt; 0)');
-        var legInfl = legendItem(COL.axis, 'inflexionspunkt (<em>f</em>″(<em>x</em>) = 0)');
+        var legCurve = legendItem(COL.curve, '<em>f</em>(<em>x</em>) = <em>x</em>³ − 3<em>x</em>², som har derivatan <span style="white-space:nowrap"><em>f</em>&thinsp;′(<em>x</em>) = 3<em>x</em>² − 6<em>x</em></span>');
+        var legTurn = legendItem(COL.convex, 'vågrät tangent, <em>f</em>&thinsp;′(<em>x</em>) = 0');
+        var legConcave = legendItem(COL.curve, 'konkav, <em>f</em>&thinsp;″(<em>x</em>) &lt; 0');
+        var legConvex = legendItem(COL.convex, 'konvex, <em>f</em>&thinsp;″(<em>x</em>) &gt; 0');
+        var legInfl = legendItem(COL.axis, 'inflexionspunkt, <em>f</em>&thinsp;″(<em>x</em>) = 0');
         legend.appendChild(legCurve);
         legend.appendChild(legTurn);
         legend.appendChild(legConcave);
@@ -474,16 +472,16 @@
 
             // Tick-etiketter: x-heltal (hoppa när bilen är nära), y-heltal (hoppa 0)
             for (i = Math.ceil(XMIN); i <= Math.floor(XMAX); i++) {
-                if (Math.abs(i - x) < 0.32) continue;
+                if (i === 0 || Math.abs(i - x) < 0.32) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(i)]));
+                    { x: X(i) - (i === 3 ? 13 : 0), y: axisY + 18, 'font-size': 13.5, 'text-anchor': 'middle', fill: COL.tick },
+                    [String(i).replace('-', '−')]));
             }
             for (i = Math.ceil(YMIN); i <= Math.floor(YMAX); i++) {
                 if (i === 0) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 13.5, 'text-anchor': 'end', fill: COL.tick },
+                    [String(i).replace('-', '−')]));
             }
 
             // Klippram
@@ -526,8 +524,8 @@
             // Kurvetikett i fri yta uppe till vänster (curve max där är 0,
             // långt under y = 2) — ankrad mot vänster om y-axeln
             svg.appendChild(svgVarText(
-                { x: axisX - 16, y: Y(2) + 4, 'font-size': 13, 'text-anchor': 'end', fill: COL.curve },
-                ['*f', '(', '*x', ') = ', '*x', '³ − 3', '*x', '²']));
+                { x: axisX - 44, y: Y(2) + 5, 'font-size': 16, 'text-anchor': 'end', fill: COL.curve },
+                ['*f', '(', '*x', ')']));
 
             // Tangentlinje under bilen (kort, streckad, färgad efter tecken)
             var tcol = k > EPS ? COL.grow : (k < -EPS ? COL.fall : COL.axis);
@@ -556,12 +554,12 @@
                 // den står vågrätt (vändpunkt) — offsetta etiketten bortom
                 // karossens högerkant så den aldrig hamnar under bilen.
                 svg.appendChild(svgEl('text', {
-                    x: X(X_MAX_PT) + 36, y: Y(F_MAX_PT) - 12, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.axis
+                    x: X(X_MAX_PT) + 36, y: Y(F_MAX_PT) - 12, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis
                 })).textContent = 'Maximipunkt';
             }
             if (visitedMin) {
                 svg.appendChild(svgEl('text', {
-                    x: X(X_MIN_PT) + 14, y: Y(F_MIN_PT) + 22, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.axis
+                    x: X(X_MIN_PT) + 14, y: Y(F_MIN_PT) + 22, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis
                 })).textContent = 'Minimipunkt';
             }
 
@@ -574,7 +572,7 @@
                 }));
                 if (visitedInfl) {
                     svg.appendChild(svgEl('text', {
-                        x: X(X_INFL) + 34, y: Y(F_INFL) - 30, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.axis
+                        x: X(X_INFL) + 34, y: Y(F_INFL) - 30, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis
                     })).textContent = 'Inflexionspunkt';
                 }
             }
@@ -597,8 +595,8 @@
             var col1 = k > EPS ? COL.grow : (k < -EPS ? COL.fall : COL.axis);
             katexInto(gauge1.val, "f'(x) = " + fmtTex(k, 2));
             gauge1.val.style.color = col1;
-            gauge1.desc.textContent = k > EPS ? 'Bilen kör uppför — funktionen växer.' :
-                (k < -EPS ? 'Bilen kör nedför — funktionen avtar.' : 'Bilen står vågrätt — vändpunkt.');
+            gauge1.desc.textContent = k > EPS ? 'Kurvan stiger' :
+                (k < -EPS ? 'Kurvan sjunker' : 'Tangenten är vågrät');
             gauge1.desc.style.color = col1;
             var deg1 = clampNum(-Math.atan(k) * 180 / Math.PI, -80, 80);
             gauge1.g.setAttribute('transform', 'rotate(' + deg1.toFixed(1) + ' 20 20)');
@@ -610,8 +608,8 @@
                 var col2 = k2 > EPS ? COL.convex : (k2 < -EPS ? COL.curve : COL.axis);
                 katexInto(gauge2.val, "f''(x) = " + fmtTex(k2, 2));
                 gauge2.val.style.color = col2;
-                gauge2.desc.textContent = k2 > EPS ? 'Lutningen ökar — kurvan böjer uppåt (konvex).' :
-                    (k2 < -EPS ? 'Lutningen minskar — kurvan böjer nedåt (konkav).' : 'Lutningen ändras inte — inflexionspunkt.');
+                gauge2.desc.textContent = k2 > EPS ? 'Lutningen ökar: konvex' :
+                    (k2 < -EPS ? 'Lutningen minskar: konkav' : 'Inflexionspunkt');
                 gauge2.desc.style.color = col2;
                 var deg2 = clampNum(-Math.atan(k2) * 180 / Math.PI, -80, 80);
                 gauge2.g.setAttribute('transform', 'rotate(' + deg2.toFixed(1) + ' 20 20)');
@@ -624,16 +622,17 @@
         function updateFormulas() {
             var x = state.x, k = fp(x);
             var xT = fmtTex(x, 2), kT = fmtTex(k, 2);
+            var xP = xT.charAt(0) === '-' ? '(' + xT + ')' : xT;
             var col1 = k > EPS ? COL.grow : (k < -EPS ? COL.fall : COL.axis);
             formelA.style.color = col1;
             katexInto(formelA,
-                "f'(" + xT + ') = 3x^2-6x = 3\\cdot(' + xT + ')^2-6\\cdot(' + xT + ') = ' + kT);
+                "f'(" + xT + ') = 3\\cdot ' + xP + '^2-6\\cdot ' + xP + ' = ' + kT);
             if (state.step >= 3) {
                 var k2 = fpp(x);
                 var k2T = fmtTex(k2, 2);
                 var col2 = k2 > EPS ? COL.convex : (k2 < -EPS ? COL.curve : COL.axis);
                 formelB.style.color = col2;
-                katexInto(formelB, "f''(" + xT + ') = 6x-6 = 6\\cdot(' + xT + ')-6 = ' + k2T);
+                katexInto(formelB, "f''(" + xT + ') = 6\\cdot ' + xP + '-6 = ' + k2T);
             } else formelB.textContent = '';
         }
 
@@ -643,30 +642,31 @@
             var atMax = Math.abs(x - X_MAX_PT) < EPS + 0.02;
             var atMin = Math.abs(x - X_MIN_PT) < EPS + 0.02;
             var atInfl = state.step >= 3 && Math.abs(x - X_INFL) < EPS + 0.02;
-            if (atMax) note.innerHTML = 'Bilen står vågrätt — <em>f</em>′(<em>x</em>) = 0. Lutningen växlar från positiv till negativ: det här är en <strong>maximipunkt</strong>.';
-            else if (atMin) note.innerHTML = 'Bilen står vågrätt — <em>f</em>′(<em>x</em>) = 0. Lutningen växlar från negativ till positiv: det här är en <strong>minimipunkt</strong>.';
-            else if (atInfl) note.innerHTML = 'Kurvan byter bukt här — <em>f</em>″(<em>x</em>) = 0: det här är en <strong>inflexionspunkt</strong>.';
-            else if (x < X_MAX_PT) note.innerHTML = 'Bilen kör uppför — funktionen växer, <em>f</em>′(<em>x</em>) > 0.';
-            else if (x < X_MIN_PT) note.innerHTML = 'Bilen kör nedför — funktionen avtar, <em>f</em>′(<em>x</em>) < 0.';
-            else note.innerHTML = 'Bilen kör uppför igen — funktionen växer, <em>f</em>′(<em>x</em>) > 0.';
+            var FP = '<em>f</em>&thinsp;′(<em>x</em>)';
+            if (atMax) note.innerHTML = FP + ' = 0. Derivatan går från positiv till negativ, så det här är en <strong>maximipunkt</strong>.';
+            else if (atMin) note.innerHTML = FP + ' = 0. Derivatan går från negativ till positiv, så det här är en <strong>minimipunkt</strong>.';
+            else if (atInfl) note.innerHTML = '<em>f</em>&thinsp;″(<em>x</em>) = 0. Kurvan går från konkav till konvex, så det här är en <strong>inflexionspunkt</strong>.';
+            else if (x < X_MAX_PT) note.innerHTML = FP + ' &gt; 0. Funktionen är <strong>växande</strong>.';
+            else if (x < X_MIN_PT) note.innerHTML = FP + ' &lt; 0. Funktionen är <strong>avtagande</strong>.';
+            else note.innerHTML = FP + ' &gt; 0. Funktionen är <strong>växande</strong> igen.';
         }
 
         // ── Teckentabellen ──────────────────────────────────────────────
         var COLS5 = [
-            { key: 'lt0', label: '<em>x</em> &lt; 0', type: 'always', x: -Infinity, fp: '+', f: 'nearrow' },
-            { key: 'eq0', label: '<em>x</em> = 0', type: 'point', x: 0, fp: '0', f: '0 (max)' },
-            { key: 'mid', label: '0 &lt; <em>x</em> &lt; 2', type: 'interval', x: 0, fp: '−', f: 'searrow' },
-            { key: 'eq2', label: '<em>x</em> = 2', type: 'point', x: 2, fp: '0', f: '−4 (min)' },
-            { key: 'gt2', label: '<em>x</em> &gt; 2', type: 'interval', x: 2, fp: '+', f: 'nearrow' }
+            { key: 'lt0', label: '', type: 'always', x: -Infinity, fp: '+', f: 'nearrow' },
+            { key: 'eq0', label: '0', type: 'point', x: 0, fp: '0', f: '0 (max)' },
+            { key: 'mid', label: '', type: 'interval', x: 0, fp: '−', f: 'searrow' },
+            { key: 'eq2', label: '2', type: 'point', x: 2, fp: '0', f: '−4 (min)' },
+            { key: 'gt2', label: '', type: 'interval', x: 2, fp: '+', f: 'nearrow' }
         ];
         var COLS7 = [
-            { key: 'lt0', label: '<em>x</em> &lt; 0', type: 'always', x: -Infinity, fp: '+', f: 'nearrow', fpp: '−' },
-            { key: 'eq0', label: '<em>x</em> = 0', type: 'point', x: 0, fp: '0', f: '0 (max)', fpp: '−' },
-            { key: 'm1', label: '0 &lt; <em>x</em> &lt; 1', type: 'interval', x: 0, fp: '−', f: 'searrow', fpp: '−' },
-            { key: 'eq1', label: '<em>x</em> = 1', type: 'point', x: 1, fp: '−', f: '−2 (inflexion)', fpp: '0' },
-            { key: 'm2', label: '1 &lt; <em>x</em> &lt; 2', type: 'interval', x: 1, fp: '−', f: 'searrow', fpp: '+' },
-            { key: 'eq2', label: '<em>x</em> = 2', type: 'point', x: 2, fp: '0', f: '−4 (min)', fpp: '+' },
-            { key: 'gt2', label: '<em>x</em> &gt; 2', type: 'interval', x: 2, fp: '+', f: 'nearrow', fpp: '+' }
+            { key: 'lt0', label: '', type: 'always', x: -Infinity, fp: '+', f: 'nearrow', fpp: '−' },
+            { key: 'eq0', label: '0', type: 'point', x: 0, fp: '0', f: '0 (max)', fpp: '−' },
+            { key: 'm1', label: '', type: 'interval', x: 0, fp: '−', f: 'searrow', fpp: '−' },
+            { key: 'eq1', label: '1', type: 'point', x: 1, fp: '−', f: '−2 (infl.)', fpp: '0' },
+            { key: 'm2', label: '', type: 'interval', x: 1, fp: '−', f: 'searrow', fpp: '+' },
+            { key: 'eq2', label: '2', type: 'point', x: 2, fp: '0', f: '−4 (min)', fpp: '+' },
+            { key: 'gt2', label: '', type: 'interval', x: 2, fp: '+', f: 'nearrow', fpp: '+' }
         ];
         function isRevealed(c) {
             if (c.type === 'always') return true;
@@ -684,23 +684,23 @@
             if (c.f === 'searrow') return '<span style="color:' + COL.fall + ';font-weight:600;font-size:16px;">↘</span>';
             var m = /^(.*) \((.*)\)$/.exec(c.f);
             return '<span style="color:' + COL.axis + ';font-weight:700;">' + m[1] + '</span>' +
-                '<div style="font-size:10px;color:var(--lab-ink-soft);margin-top:1px;">(' + m[2] + ')</div>';
+                '<div style="font-size:12.5px;color:var(--lab-ink-soft);margin-top:1px;">' + m[2] + '</div>';
         }
         function fppCellHtml(c) {
             return '<span style="color:' + fppColor(c.fpp) + ';font-weight:700;">' + c.fpp + '</span>';
         }
         function styleHeadCell(cell) {
-            cell.style.cssText = 'padding:6px 11px;border-bottom:2px solid var(--lab-ink);' +
-                'font-size:12.5px;text-align:center;white-space:nowrap;color:var(--lab-ink);';
+            cell.style.cssText = 'padding:6px 8px;border-bottom:2px solid var(--lab-ink);' +
+                'font-size:15px;text-align:center;white-space:nowrap;color:var(--lab-ink);';
         }
         function styleRowHeadCell(cell) {
-            cell.style.cssText = 'padding:6px 11px;border-bottom:1px solid var(--lab-line);' +
+            cell.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--lab-line);' +
                 'border-right:1px solid var(--lab-line-strong);font-weight:600;text-align:right;' +
                 'white-space:nowrap;background:var(--lab-bg-raised);color:var(--lab-ink);';
         }
         function styleCell(cell) {
-            cell.style.cssText = 'padding:6px 11px;border-bottom:1px solid var(--lab-line);' +
-                'text-align:center;white-space:nowrap;min-width:56px;';
+            cell.style.cssText = 'padding:6px 8px;border-bottom:1px solid var(--lab-line);' +
+                'text-align:center;white-space:nowrap;min-width:' + (state.step >= 3 ? 24 : 38) + 'px;';
         }
         function rowEl(labelHtml, cols, cellFn) {
             var tr = document.createElement('tr');
@@ -749,7 +749,7 @@
             legConcave.style.display = state.step >= 3 ? '' : 'none';
             legConvex.style.display = state.step >= 3 ? '' : 'none';
             legInfl.style.display = state.step >= 3 ? '' : 'none';
-            gauge2.card.style.display = state.step >= 3 ? '' : 'none';
+            gauge2.card.style.display = state.step >= 3 ? 'flex' : 'none';
             formelB.style.display = state.step >= 3 ? '' : 'none';
             actions.style.display = state.step >= 2 ? '' : 'none';
             tableWrap.style.display = state.step >= 2 ? '' : 'none';
@@ -771,9 +771,9 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-4.1'] = api;
-    window.VISUALISERINGAR['ma3c-4.2'] = api;
-    window.VISUALISERINGAR['ma3c-4.4'] = api;
-    window.VISUALISERINGAR['ma3c-4.5'] = api;
+    var utan = { mount: function (el) { return mount(el, false); } };
+    var med = { mount: function (el) { return mount(el, true); } };
+    window.VISUALISERINGAR['ma3c-4.1'] = utan;
+    window.VISUALISERINGAR['ma3c-4.2'] = utan;
+    window.VISUALISERINGAR['ma3c-4.5'] = med;
 })();

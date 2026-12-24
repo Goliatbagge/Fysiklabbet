@@ -1,6 +1,9 @@
 /* ma2c-4.9.js — visualisering: "Topptriangelsatsen" (och transversalsatsen).
  * Hör till ma2c-4.9 (Triangelsatserna).
  *
+ * Längderna visas i cm: 22 enheter i scenen är 1 cm, så att startfiguren är
+ * exakt triangeln i Exempel 1 (AB = 12, AC = 15, BC = 14).
+ *
  * Kärninsikt: en parallelltransversal genom D (på AB) och E (på AC) skär av
  * en topptriangel ADE som är LIKFORMIG med hela triangeln ABC. Delnings-
  * förhållandet är samma på båda sidorna (transversalsatsen: AD/DB = AE/EC)
@@ -41,6 +44,8 @@
         if (parseFloat(s) === 0) return '0';
         return s.replace('.', ',');
     }
+    // = när kvoten är exakt med två decimaler, annars ≈
+    function likaTex(v) { return Math.abs(v - Math.round(v * 100) / 100) < 1e-6 ? '= ' : '\\approx '; }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -72,6 +77,9 @@
 
     // ── Geometrihjälp ──────────────────────────────────────────────────
     function dist(P1, P2) { return Math.hypot(P2.x - P1.x, P2.y - P1.y); }
+    // längd i cm med högst två decimaler, utan nollor på slutet (4, 5,04)
+    var CM = 22;
+    function cm(d) { return String(Math.round(d / CM * 100) / 100).replace('.', ','); }
     function mid(P1, P2) { return { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 }; }
     function lerp(P1, P2, t) { return { x: P1.x + t * (P2.x - P1.x), y: P1.y + t * (P2.y - P1.y) }; }
     function areaOf(P1, P2, P3) {
@@ -130,9 +138,9 @@
 
     function mount(el) {
         // ── Tillstånd ─────────────────────────────────────────────────────
-        var DEFAULT_A = { x: 220, y: 75.4 };
-        var DEFAULT_B = { x: 150, y: 330 };
-        var DEFAULT_C = { x: 430, y: 330 };
+        var DEFAULT_A = { x: 216.4, y: 81.95 };
+        var DEFAULT_B = { x: 126, y: 330 };
+        var DEFAULT_C = { x: 434, y: 330 };
         var DEFAULT_T = 0.42;
         var T_MIN = 0.1, T_MAX = 0.9, T_STEP = 0.01;
         var BX_MIN = 50, BX_MAX = 510, BY_MIN = 55, BY_MAX = 375;
@@ -151,11 +159,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Topptriangelsatsen';
+        title.textContent = 'Topptriangelsatsen och transversalsatsen';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -230,8 +238,8 @@
             viewBox: '0 0 ' + W + ' ' + H2, width: W, height: H2,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Triangeln ABC och en utlyft kopia av topptriangeln ADE sida vid ' +
-                'sida i samma skala — samma form, bara mindre.'
+            'aria-label': 'Triangeln ABC och en kopia av topptriangeln ADE sida vid ' +
+                'sida i samma skala. De har samma form, men topptriangeln är mindre.'
         });
         svg2.classList.add('lab-graf-svg');
         scene2.appendChild(svg2);
@@ -261,7 +269,7 @@
 
         var exTitle = document.createElement('div');
         exTitle.style.cssText = 'font-size:13px;font-weight:600;color:' + COL.ratio + ';margin:6px 0 -4px;';
-        exTitle.textContent = 'Exempel 1 — Transversalsatsen (Bestäm sidan x)';
+        exTitle.textContent = 'Exempel 1 med transversalsatsen';
         formelExample.appendChild(exTitle);
 
         var exK1 = document.createElement('div');
@@ -291,9 +299,8 @@
         var noteBisektris = document.createElement('div');
         noteBisektris.className = 'lab-vis-note';
         noteBisektris.innerHTML = 'Genomgången tar också upp <em>bisektrissatsen</em>: en bisektris ' +
-            '(vinkelhalverare) delar motstående sida i förhållandet <em>AD</em>/<em>BD</em> = ' +
-            '<em>AC</em>/<em>BC</em>. Konstruktionen är en annan (ingen parallelltransversal) — men ' +
-            'idén att en triangel delas i ett bestämt, beräkningsbart förhållande är densamma.';
+            'delar den motstående sidan i samma förhållande som de två andra sidorna. Den har ingen ' +
+            'parallelltransversal och visas inte här.';
         card.appendChild(noteBisektris);
 
         var controls = document.createElement('div');
@@ -310,23 +317,19 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Dra transversalen' },
-            { n: 2, label: '2 · Topptriangeln lyfts ut' },
-            { n: 3, label: '3 · Använd satsen' }
+            { n: 2, label: '2 · Jämför trianglarna' },
+            { n: 3, label: '3 · Räkna' }
         ];
         var INSTR = {
             1: 'En <em>parallelltransversal</em> genom <em>D</em> på <em>AB</em> och <em>E</em> på ' +
-               '<em>AC</em>, parallell med basen <em>BC</em>, skär av en topptriangel <em>ADE</em>. ' +
-               'Dra handtaget vid <em>D</em> (eller glidaren) uppåt/nedåt — och gärna hörnen ' +
-               '<em>A</em>, <em>B</em>, <em>C</em> för att pröva andra trianglar. Gissa först: om ' +
-               '<em>AD</em> är dubbelt så långt som <em>DB</em> — vad tror du gäller för <em>AE</em> ' +
-               'och <em>EC</em>?',
-            2: 'Topptriangeln <em>ADE</em> är likformig med hela triangeln <em>ABC</em> — samma form, ' +
-               'bara mindre. Tryck på knappen för att lyfta ut en kopia av <em>ADE</em> och jämföra ' +
-               'den, i samma skala, med <em>ABC</em>.',
-            3: 'Testa genomgångens exempel: en parallelltransversal delar <em>AB</em> i 4 cm och 8 cm. ' +
-               'Hur långt är <em>AE</em> = <em>x</em> när <em>EC</em> = 10 cm? Tryck på knappen — ' +
-               'figuren snäpper till exemplets mått och lösningen visas steg för steg. Dra sedan ' +
-               'vidare i figuren: proportionen håller ändå.'
+               '<em>AC</em> är parallell med basen <em>BC</em>. Dra i punkten <em>D</em> eller i ' +
+               'glidaren. Dra också i hörnen <em>A</em>, <em>B</em> och <em>C</em> och pröva andra ' +
+               'trianglar. Längderna är i cm.',
+            2: 'Topptriangeln <em>ADE</em> är likformig med hela triangeln <em>ABC</em>. De har samma ' +
+               'form, men <em>ADE</em> är mindre. Tryck på knappen och jämför dem bredvid varandra.',
+            3: 'I Exempel 1 delar en parallelltransversal sidan <em>AB</em> i 4 cm och 8 cm, och ' +
+               '<em>EC</em> är 10 cm. Hur lång är <em>AE</em>? Räkna själv först. Tryck sedan på ' +
+               'knappen, så ställs figuren in och lösningen visas.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -363,6 +366,7 @@
             var em = document.createElement('em');
             em.textContent = name;
             lbl.appendChild(em);
+            em.style.whiteSpace = 'nowrap';
             var slider = document.createElement('input');
             slider.type = 'range';
             slider.className = 'lab-graf-slider';
@@ -398,7 +402,7 @@
             controls.appendChild(row);
             return { sync: function () { slider.value = get(); field.value = fmt(get(), decimals).replace(',', '.'); paint(); } };
         }
-        var rowT = makeRow('t', T_MIN, T_MAX, T_STEP,
+        var rowT = makeRow('AD/AB', T_MIN, T_MAX, T_STEP,
             function () { return state.t; },
             function (v) { state.t = v; state.interacted = true; });
 
@@ -503,13 +507,13 @@
             // som referensmodulens hopp över kolliderande tick-etiketter).
             var adLen = dist(A, D), aeLen = dist(A, E), deLen = dist(D, E);
             var cramped = Math.min(adLen, aeLen) < 34;
-            var dOff = cramped ? 20 : 13, eOff = cramped ? 20 : 13;
-            if (!cramped) svg.appendChild(segLabel(A, D, nAB, 21, 'a', fmt(adLen, 1), COL.ink));
-            svg.appendChild(segLabel(D, B, nAB, 21, 'b', fmt(dist(D, B), 1), COL.ink));
-            if (!cramped) svg.appendChild(segLabel(A, E, nAC, 21, 'c', fmt(aeLen, 1), COL.ink));
-            svg.appendChild(segLabel(E, C, nAC, 21, 'd', fmt(dist(E, C), 1), COL.ink));
-            if (deLen >= 95) svg.appendChild(segLabel(D, E, { x: -nBC.x, y: -nBC.y }, 15, 'e', fmt(deLen, 1), COL.trans));
-            svg.appendChild(segLabel(B, C, nBC, 19, 'f', fmt(dist(B, C), 1), COL.ink));
+            var dOff = cramped ? 20 : 17, eOff = cramped ? 20 : 17;
+            if (!cramped) svg.appendChild(segLabel(A, D, nAB, 21, 'a', cm(adLen), COL.ink));
+            svg.appendChild(segLabel(D, B, nAB, 21, 'b', cm(dist(D, B)), COL.ink));
+            if (!cramped) svg.appendChild(segLabel(A, E, nAC, 21, 'c', cm(aeLen), COL.ink));
+            svg.appendChild(segLabel(E, C, nAC, 21, 'd', cm(dist(E, C)), COL.ink));
+            if (deLen >= 95) svg.appendChild(segLabel(D, E, t > 0.75 ? { x: -nBC.x, y: -nBC.y } : nBC, 17, 'e', cm(deLen), COL.trans));
+            svg.appendChild(segLabel(B, C, nBC, 19, 'f', cm(dist(B, C)), COL.ink));
 
             // Hörnprickar + punktetiketter — riktning rakt ut från tyngdpunkten
             // (fungerar för godtycklig triangelform, håller etiketterna utanför).
@@ -543,7 +547,7 @@
             var bAbc = bbox([A, B, C]), bAde = bbox([A, D, E]);
             var wAbc = Math.max(bAbc.xmax - bAbc.xmin, 1), hAbc = Math.max(bAbc.ymax - bAbc.ymin, 1);
             var wAde = Math.max(bAde.xmax - bAde.xmin, 1), hAde = Math.max(bAde.ymax - bAde.ymin, 1);
-            var marginL = 34, marginR = 34, marginT = 40, marginB = 20, gap0 = 46;
+            var marginL = 34, marginR = 34, marginT = 34, marginB = 56, gap0 = 46;
             var availW = W - marginL - marginR, availH = H2 - marginT - marginB;
             var S = Math.min(availW / (wAbc + wAde + gap0), availH / Math.max(hAbc, hAde), 0.72);
             if (!isFinite(S) || S <= 0) S = 0.3;
@@ -559,22 +563,22 @@
             svg2.appendChild(svgEl('polygon', { points: pts([A1, B1, C1]), fill: 'none', stroke: COL.ink, 'stroke-width': 2 }));
             svg2.appendChild(svgEl('polygon', { points: pts([A2, D2, E2]), fill: COL.fillTri, stroke: COL.trans, 'stroke-width': 2 }));
 
-            var capAbc = svgEl('text', { x: offXa + S * wAbc / 2, y: marginT - 16, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.ink });
+            var capAbc = svgEl('text', { x: offXa + S * wAbc / 2, y: H2 - 8, 'font-size': 13, 'text-anchor': 'middle', fill: COL.ink });
             capAbc.textContent = 'Hela triangeln';
             svg2.appendChild(capAbc);
-            var capAde = svgEl('text', { x: offXd + S * wAde / 2, y: marginT - 16, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.trans });
+            var capAde = svgEl('text', { x: Math.max(offXd - 6, offXa + S * wAbc + 40), y: H2 - 8, 'font-size': 13, 'text-anchor': 'start', fill: COL.trans });
             capAde.textContent = 'Topptriangeln';
             svg2.appendChild(capAde);
 
             [[A1, 'A', COL.ink], [B1, 'B', COL.ink], [C1, 'C', COL.ink]].forEach(function (item) {
                 svg2.appendChild(svgEl('circle', { cx: item[0].x, cy: item[0].y, r: 3.2, fill: item[2] }));
-                var lb = svgEl('text', { x: item[0].x, y: item[0].y - 8, 'font-size': 12, 'text-anchor': 'middle', fill: item[2] });
+                var lb = svgEl('text', { x: item[0].x, y: item[0].y + (item[0].y > (A1.y + B1.y + C1.y) / 3 ? 17 : -8), 'font-size': 12, 'text-anchor': 'middle', fill: item[2] });
                 lb.textContent = item[1];
                 svg2.appendChild(lb);
             });
             [[A2, 'A', COL.trans], [D2, 'D', COL.trans], [E2, 'E', COL.trans]].forEach(function (item) {
                 svg2.appendChild(svgEl('circle', { cx: item[0].x, cy: item[0].y, r: 3.2, fill: item[2] }));
-                var lb = svgEl('text', { x: item[0].x, y: item[0].y - 8, 'font-size': 12, 'text-anchor': 'middle', fill: item[2] });
+                var lb = svgEl('text', { x: item[0].x, y: item[0].y + (item[0].y > (A2.y + D2.y + E2.y) / 3 ? 17 : -8), 'font-size': 12, 'text-anchor': 'middle', fill: item[2] });
                 lb.textContent = item[1];
                 svg2.appendChild(lb);
             });
@@ -586,27 +590,28 @@
             var D = lerp(A, B, t), E = lerp(A, C, t);
             var AD = dist(A, D), DB = dist(D, B), AE = dist(A, E), EC = dist(E, C);
             var AB = dist(A, B), AC = dist(A, C), DE = dist(D, E), BC = dist(B, C);
+            function cmTex(d) { return cm(d).replace(',', '{,}'); }
             var r1 = AD / DB, r2 = AE / EC, sk = AD / AB;
 
-            katexInto(formelT1, '\\dfrac{AD}{DB} = \\dfrac{' + fmtTex(AD, 1) + '}{' + fmtTex(DB, 1) + '} = ' + fmtTex(r1, 2));
-            katexInto(formelT2, '\\dfrac{AE}{EC} = \\dfrac{' + fmtTex(AE, 1) + '}{' + fmtTex(EC, 1) + '} = ' + fmtTex(r2, 2));
+            katexInto(formelT1, '\\dfrac{AD}{DB} = \\dfrac{' + cmTex(AD) + '}{' + cmTex(DB) + '} ' + likaTex(r1) + fmtTex(r1, 2));
+            katexInto(formelT2, '\\dfrac{AE}{EC} = \\dfrac{' + cmTex(AE) + '}{' + cmTex(EC) + '} ' + likaTex(r2) + fmtTex(r2, 2));
 
             if (!state.interacted) {
-                noteMain.innerHTML = 'Fundera innan du drar: om <em>AD</em> blir dubbelt så långt som ' +
-                    '<em>DB</em> — blir <em>AE</em> också dubbelt så långt som <em>EC</em>?';
+                noteMain.innerHTML = 'Fundera innan du drar: om <em>AD</em> är dubbelt så lång som ' +
+                    '<em>DB</em>, hur många gånger så lång är då <em>AE</em> som <em>EC</em>?';
             } else if (Math.abs(r1 - r2) < 0.06 && Math.abs(r1 - 2) < 0.15) {
-                noteMain.innerHTML = 'Precis — nu är <em>AD</em>/<em>DB</em> ≈ ' + fmt(r1, 1) + ' och ' +
-                    '<em>AE</em>/<em>EC</em> ≈ ' + fmt(r2, 1) + ' också. Kvoterna följs alltid åt.';
+                noteMain.innerHTML = 'Nu är <em>AD</em> ungefär dubbelt så lång som <em>DB</em>. Då är också ' +
+                    '<em>AE</em> ungefär dubbelt så lång som <em>EC</em>.';
             } else {
-                noteMain.innerHTML = 'Kvoterna är exakt lika — oavsett var du drar transversalen eller ' +
-                    'hur du formar triangeln. Det är transversalsatsen.';
+                noteMain.innerHTML = 'De två förhållandena är alltid lika, var du än drar transversalen och ' +
+                    'vilken form triangeln än har. Det är transversalsatsen.';
             }
 
-            katexInto(formelS2, '\\dfrac{AD}{AB} = \\dfrac{AE}{AC} = \\dfrac{DE}{BC} = ' + fmtTex(sk, 2));
+            katexInto(formelS2, '\\dfrac{AD}{AB} = \\dfrac{AE}{AC} = \\dfrac{DE}{BC} ' + likaTex(sk) + fmtTex(sk, 2));
 
             if (state.exampleShown) {
                 katexInto(exK1, '\\dfrac{x}{10} = \\dfrac{4}{8}');
-                katexInto(exK2, 'x = \\dfrac{4}{8} \\cdot 10 = 5');
+                katexInto(exK2, 'x = \\dfrac{4}{8} \\cdot 10 = \\dfrac{40}{8} = 5');
                 exAnswer.innerHTML = '<strong>Svar:</strong> <em>x</em> = 5 cm';
                 katexInto(exAlt, '\\dfrac{4}{4+8} = \\dfrac{x}{x+10} \\implies x = 5');
             }
@@ -622,7 +627,7 @@
             s2Head.style.display = state.step === 2 ? '' : 'none';
             formelS2.style.display = state.step === 2 ? '' : 'none';
             liftBtn.style.display = state.step === 2 ? '' : 'none';
-            liftBtn.textContent = state.lifted ? 'Dölj kopian' : 'Lyft ut topptriangeln';
+            liftBtn.textContent = state.lifted ? 'Dölj jämförelsen' : 'Visa trianglarna bredvid varandra';
             scene2.style.display = (state.step === 2 && state.lifted) ? '' : 'none';
             scene2.style.opacity = (state.step === 2 && state.lifted) ? '1' : '0';
             scene2.style.transform = (state.step === 2 && state.lifted) ? 'translateY(0)' : 'translateY(-6px)';

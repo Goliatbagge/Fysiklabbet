@@ -9,129 +9,178 @@ section: '6.7'
 
 # Olika regressionsmodeller
 
-I förra genomgången såg vi hur vi kunde ta fram ett linjärt samband
-genom att anpassa en rät linje efter punkter. Det finns andra samband
-som inte är linjära och vi kan ta fram många av dessa på liknande sätt.
+I förra avsnittet anpassade vi en rät linje till punkterna. Men punkter kan
+också följa en krökt kurva. Då väljer vi en annan **regressionsmodell**, till
+exempel en exponentialfunktion.
 
-För att veta vilken modell som passar bäst utifrån givna punkter kan
-det vara bra att känna till några kännetecken för utseendet hos olika
-funktioner.
-
-| Funktion | Form | Kännetecken |
-| --- | --- | --- |
-| Linjär | $y = kx + m$ | Rät linje. Ökningen eller minskningen är lika stor överallt. |
-| Exponentiell | $y = Ca^x$ | Liten ökning i början och stor ökning i slutet ELLER stor minskning i början och liten minskning i slutet. |
-| Potens | $y = Cx^a$ | Kurva som vänder och går genom origo. |
-| Polynom | $y = ax^2 + bx + c$ (grad 2) | Kurva som vänder, inte nödvändigtvis genom origo. |
+För att välja modell behöver vi känna igen kurvorna i figuren.
 
 ::: figur
-<svg viewBox="0 0 540 120" width="664" height="148" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra typkurvor: en rät linje, en exponentialkurva som stiger allt brantare, en potenskurva som vänder i origo och en parabel som vänder utan att gå genom origo. Peka eller tryck på en kurva så visas modellens ekvation." style="overflow:visible"><style>.m67-s{cursor:pointer;outline:none}.m67-s .m67-kv{transition:stroke-width .18s ease}.m67-s:hover .m67-kv,.m67-s:focus .m67-kv{stroke-width:3.2}.m67-s .m67-lbl{opacity:0;transition:opacity .18s ease;pointer-events:none}.m67-s:hover .m67-lbl,.m67-s:focus .m67-lbl{opacity:1}</style><g class="m67-s" tabindex="0"><rect x="0" y="0" width="128" height="120" fill="transparent"/><line x1="8" y1="90" x2="120" y2="90" stroke="#1f2530" stroke-width="1.2"/><line x1="14" y1="96" x2="14" y2="8" stroke="#1f2530" stroke-width="1.2"/><line class="m67-kv" x1="20" y1="82" x2="112" y2="18" stroke="#2563c9" stroke-width="1.8"/><text x="64" y="112" font-size="11" text-anchor="middle" fill="#1f2530">Linjär</text><g class="m67-lbl"><rect x="18" y="10" width="66" height="15" rx="4" fill="#f3eee4"/><text x="22" y="21" font-size="10" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">k</tspan><tspan font-style="italic">x</tspan> + <tspan font-style="italic">m</tspan></text></g></g><g class="m67-s" tabindex="0"><rect x="135" y="0" width="128" height="120" fill="transparent"/><line x1="143" y1="90" x2="255" y2="90" stroke="#1f2530" stroke-width="1.2"/><line x1="149" y1="96" x2="149" y2="8" stroke="#1f2530" stroke-width="1.2"/><path class="m67-kv" d="M 152,84 Q 225,76 245,14" fill="none" stroke="#2563c9" stroke-width="1.8"/><text x="199" y="112" font-size="11" text-anchor="middle" fill="#1f2530">Exponentiell</text><g class="m67-lbl"><rect x="153" y="10" width="62" height="15" rx="4" fill="#f3eee4"/><text x="157" y="21" font-size="10" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">a</tspan><tspan font-style="italic" font-size="7" dy="-4">x</tspan></text></g></g><g class="m67-s" tabindex="0"><rect x="270" y="0" width="128" height="120" fill="transparent"/><line x1="278" y1="90" x2="390" y2="90" stroke="#1f2530" stroke-width="1.2"/><line x1="290" y1="96" x2="290" y2="8" stroke="#1f2530" stroke-width="1.2"/><path class="m67-kv" d="M 290,90 Q 345,90 378,16" fill="none" stroke="#2563c9" stroke-width="1.8"/><circle cx="290" cy="90" r="2.4" fill="#2563c9"/><text x="334" y="112" font-size="11" text-anchor="middle" fill="#1f2530">Potens</text><g class="m67-lbl"><rect x="294" y="10" width="62" height="15" rx="4" fill="#f3eee4"/><text x="298" y="21" font-size="10" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">x</tspan><tspan font-style="italic" font-size="7" dy="-4">a</tspan></text></g></g><g class="m67-s" tabindex="0"><rect x="405" y="0" width="135" height="120" fill="transparent"/><line x1="413" y1="90" x2="525" y2="90" stroke="#1f2530" stroke-width="1.2"/><line x1="419" y1="96" x2="419" y2="8" stroke="#1f2530" stroke-width="1.2"/><path class="m67-kv" d="M 428,20 Q 470,132 516,16" fill="none" stroke="#2563c9" stroke-width="1.8"/><text x="469" y="112" font-size="11" text-anchor="middle" fill="#1f2530">Polynom</text><g class="m67-lbl"><rect x="426" y="34" width="94" height="15" rx="4" fill="#f3eee4"/><text x="431" y="45" font-size="10" text-anchor="start" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">a</tspan><tspan font-style="italic">x</tspan><tspan font-size="7" dy="-4">2</tspan><tspan dy="4"> + </tspan><tspan font-style="italic">b</tspan><tspan font-style="italic">x</tspan> + <tspan font-style="italic">c</tspan></text></g></g></svg>
-
-Peka eller tryck på en kurva så visas modellens ekvation.
+<svg class="dia-bred" viewBox="0 2 560 159" width="661" height="188" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra diagram. En rät linje. Två exponentialkurvor, en som stiger allt brantare och en som faller allt långsammare, och ingen av dem når noll. Två potenskurvor som båda börjar i origo. En parabel som först faller och sedan stiger."><path d="M 8,12 V 110 H 120" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,4 3.5,13 12.5,13" fill="#1f2530"/><polygon points="128,110 119,105.5 119,114.5" fill="#1f2530"/><path d="M 8,90 L 10.2,88.9 L 12.4,87.8 L 14.6,86.7 L 16.8,85.6 L 19,84.5 L 21.2,83.4 L 23.4,82.3 L 25.6,81.2 L 27.8,80.1 L 30,79 L 32.2,77.9 L 34.4,76.8 L 36.6,75.7 L 38.8,74.6 L 41,73.5 L 43.2,72.4 L 45.4,71.3 L 47.6,70.2 L 49.8,69.1 L 52,68 L 54.2,66.9 L 56.4,65.8 L 58.6,64.7 L 60.8,63.6 L 63,62.5 L 65.2,61.4 L 67.4,60.3 L 69.6,59.2 L 71.8,58.1 L 74,57 L 76.2,55.9 L 78.4,54.8 L 80.6,53.7 L 82.8,52.6 L 85,51.5 L 87.2,50.4 L 89.4,49.3 L 91.6,48.2 L 93.8,47.1 L 96,46 L 98.2,44.9 L 100.4,43.8 L 102.6,42.7 L 104.8,41.6 L 107,40.5 L 109.2,39.4 L 111.4,38.3 L 113.6,37.2 L 115.8,36.1 L 118,35" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="64" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Linjär</text><text x="64" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">kx</tspan> + <tspan font-style="italic">m</tspan></text><path d="M 145,12 V 110 H 257" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="145,4 140.5,13 149.5,13" fill="#1f2530"/><polygon points="265,110 256,105.5 256,114.5" fill="#1f2530"/><path d="M 145,100 L 147.1,99.6 L 149.2,99.1 L 151.3,98.7 L 153.4,98.2 L 155.4,97.7 L 157.5,97.2 L 159.6,96.6 L 161.7,96 L 163.8,95.5 L 165.9,94.8 L 168,94.2 L 170.1,93.5 L 172.2,92.8 L 174.3,92.1 L 176.3,91.3 L 178.4,90.5 L 180.5,89.7 L 182.6,88.8 L 184.7,87.9 L 186.8,87 L 188.9,86 L 191,85 L 193.1,83.9 L 195.2,82.8 L 197.3,81.7 L 199.3,80.5 L 201.4,79.2 L 203.5,77.9 L 205.6,76.6 L 207.7,75.1 L 209.8,73.6 L 211.9,72.1 L 214,70.5 L 216.1,68.8 L 218.2,67.1 L 220.2,65.2 L 222.3,63.3 L 224.4,61.3 L 226.5,59.3 L 228.6,57.1 L 230.7,54.9 L 232.8,52.5 L 234.9,50.1 L 237,47.5 L 239.1,44.9 L 241.1,42.1 L 243.2,39.2 L 245.3,36.2 L 247.4,33.1 L 249.5,29.8" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 145,38 L 147.2,42.2 L 149.4,46.1 L 151.6,49.8 L 153.8,53.3 L 156,56.6 L 158.2,59.7 L 160.4,62.6 L 162.6,65.4 L 164.8,68 L 167,70.4 L 169.2,72.7 L 171.4,74.9 L 173.6,76.9 L 175.8,78.8 L 178,80.6 L 180.2,82.3 L 182.4,83.9 L 184.6,85.5 L 186.8,86.9 L 189,88.2 L 191.2,89.5 L 193.4,90.7 L 195.6,91.8 L 197.8,92.9 L 200,93.8 L 202.2,94.8 L 204.4,95.7 L 206.6,96.5 L 208.8,97.3 L 211,98 L 213.2,98.7 L 215.4,99.4 L 217.6,100 L 219.8,100.6 L 222,101.1 L 224.2,101.6 L 226.4,102.1 L 228.6,102.6 L 230.8,103 L 233,103.4 L 235.2,103.8 L 237.4,104.2 L 239.6,104.5 L 241.8,104.8 L 244,105.1 L 246.2,105.4 L 248.4,105.7 L 250.6,105.9 L 252.8,106.2 L 255,106.4" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="201" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Exponentiell</text><text x="201" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">a</tspan><tspan font-style="italic" font-size="11" dy="-6">x</tspan></text><path d="M 282,12 V 110 H 394" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="282,4 277.5,13 286.5,13" fill="#1f2530"/><polygon points="402,110 393,105.5 393,114.5" fill="#1f2530"/><path d="M 282,110 L 284.1,110 L 286.2,109.9 L 288.3,109.7 L 290.4,109.5 L 292.6,109.2 L 294.7,108.8 L 296.8,108.4 L 298.9,107.9 L 301,107.3 L 303.1,106.7 L 305.2,106 L 307.3,105.2 L 309.5,104.4 L 311.6,103.5 L 313.7,102.5 L 315.8,101.5 L 317.9,100.4 L 320,99.3 L 322.1,98 L 324.2,96.7 L 326.4,95.4 L 328.5,93.9 L 330.6,92.4 L 332.7,90.9 L 334.8,89.3 L 336.9,87.6 L 339,85.8 L 341.1,84 L 343.2,82.1 L 345.4,80.1 L 347.5,78.1 L 349.6,76 L 351.7,73.9 L 353.8,71.6 L 355.9,69.4 L 358,67 L 360.1,64.6 L 362.3,62.1 L 364.4,59.5 L 366.5,56.9 L 368.6,54.2 L 370.7,51.5 L 372.8,48.7 L 374.9,45.8 L 377,42.8 L 379.2,39.8 L 381.3,36.7 L 383.4,33.6 L 385.5,30.3 L 387.6,27.1" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 282,110 L 284.2,101.8 L 286.4,98.4 L 288.6,95.8 L 290.8,93.6 L 293,91.6 L 295.2,89.9 L 297.4,88.2 L 299.6,86.7 L 301.8,85.3 L 304,84 L 306.2,82.7 L 308.4,81.5 L 310.6,80.4 L 312.8,79.2 L 315,78.2 L 317.2,77.1 L 319.4,76.1 L 321.6,75.1 L 323.8,74.2 L 326,73.2 L 328.2,72.3 L 330.4,71.4 L 332.6,70.6 L 334.8,69.7 L 337,68.9 L 339.2,68.1 L 341.4,67.3 L 343.6,66.5 L 345.8,65.7 L 348,65 L 350.2,64.2 L 352.4,63.5 L 354.6,62.8 L 356.8,62.1 L 359,61.4 L 361.2,60.7 L 363.4,60 L 365.6,59.3 L 367.8,58.7 L 370,58 L 372.2,57.4 L 374.4,56.7 L 376.6,56.1 L 378.8,55.5 L 381,54.8 L 383.2,54.2 L 385.4,53.6 L 387.6,53 L 389.8,52.4 L 392,51.9" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="338" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Potens</text><text x="338" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">x</tspan><tspan font-style="italic" font-size="11" dy="-6">a</tspan></text><path d="M 419,12 V 110 H 531" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="419,4 414.5,13 423.5,13" fill="#1f2530"/><polygon points="539,110 530,105.5 530,114.5" fill="#1f2530"/><path d="M 419,32.6 L 421.1,37.6 L 423.2,42.4 L 425.3,46.9 L 427.4,51.3 L 429.6,55.4 L 431.7,59.4 L 433.8,63.2 L 435.9,66.7 L 438,70 L 440.1,73.2 L 442.2,76.1 L 444.3,78.9 L 446.5,81.4 L 448.6,83.7 L 450.7,85.9 L 452.8,87.8 L 454.9,89.5 L 457,91 L 459.1,92.4 L 461.2,93.5 L 463.4,94.4 L 465.5,95.1 L 467.6,95.6 L 469.7,95.9 L 471.8,96 L 473.9,95.9 L 476,95.6 L 478.1,95.1 L 480.2,94.4 L 482.4,93.5 L 484.5,92.4 L 486.6,91 L 488.7,89.5 L 490.8,87.8 L 492.9,85.9 L 495,83.7 L 497.1,81.4 L 499.3,78.9 L 501.4,76.1 L 503.5,73.2 L 505.6,70 L 507.7,66.7 L 509.8,63.2 L 511.9,59.4 L 514,55.4 L 516.2,51.3 L 518.3,46.9 L 520.4,42.4 L 522.5,37.6 L 524.6,32.6" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="475" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Polynom</text><text x="475" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">ax</tspan><tspan font-size="11" dy="-6">2</tspan><tspan dy="6"> + <tspan font-style="italic">bx</tspan> + <tspan font-style="italic">c</tspan></tspan></text></svg><svg class="dia-smal" style="display:none" viewBox="0 2 272 327" width="286" height="343" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra diagram. En rät linje. Två exponentialkurvor, en som stiger allt brantare och en som faller allt långsammare, och ingen av dem når noll. Två potenskurvor som båda börjar i origo. En parabel som först faller och sedan stiger."><path d="M 8,12 V 110 H 120" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,4 3.5,13 12.5,13" fill="#1f2530"/><polygon points="128,110 119,105.5 119,114.5" fill="#1f2530"/><path d="M 8,90 L 10.2,88.9 L 12.4,87.8 L 14.6,86.7 L 16.8,85.6 L 19,84.5 L 21.2,83.4 L 23.4,82.3 L 25.6,81.2 L 27.8,80.1 L 30,79 L 32.2,77.9 L 34.4,76.8 L 36.6,75.7 L 38.8,74.6 L 41,73.5 L 43.2,72.4 L 45.4,71.3 L 47.6,70.2 L 49.8,69.1 L 52,68 L 54.2,66.9 L 56.4,65.8 L 58.6,64.7 L 60.8,63.6 L 63,62.5 L 65.2,61.4 L 67.4,60.3 L 69.6,59.2 L 71.8,58.1 L 74,57 L 76.2,55.9 L 78.4,54.8 L 80.6,53.7 L 82.8,52.6 L 85,51.5 L 87.2,50.4 L 89.4,49.3 L 91.6,48.2 L 93.8,47.1 L 96,46 L 98.2,44.9 L 100.4,43.8 L 102.6,42.7 L 104.8,41.6 L 107,40.5 L 109.2,39.4 L 111.4,38.3 L 113.6,37.2 L 115.8,36.1 L 118,35" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="64" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Linjär</text><text x="64" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">kx</tspan> + <tspan font-style="italic">m</tspan></text><path d="M 150,12 V 110 H 262" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="150,4 145.5,13 154.5,13" fill="#1f2530"/><polygon points="270,110 261,105.5 261,114.5" fill="#1f2530"/><path d="M 150,100 L 152.1,99.6 L 154.2,99.1 L 156.3,98.7 L 158.4,98.2 L 160.4,97.7 L 162.5,97.2 L 164.6,96.6 L 166.7,96 L 168.8,95.5 L 170.9,94.8 L 173,94.2 L 175.1,93.5 L 177.2,92.8 L 179.3,92.1 L 181.3,91.3 L 183.4,90.5 L 185.5,89.7 L 187.6,88.8 L 189.7,87.9 L 191.8,87 L 193.9,86 L 196,85 L 198.1,83.9 L 200.2,82.8 L 202.3,81.7 L 204.3,80.5 L 206.4,79.2 L 208.5,77.9 L 210.6,76.6 L 212.7,75.1 L 214.8,73.6 L 216.9,72.1 L 219,70.5 L 221.1,68.8 L 223.2,67.1 L 225.2,65.2 L 227.3,63.3 L 229.4,61.3 L 231.5,59.3 L 233.6,57.1 L 235.7,54.9 L 237.8,52.5 L 239.9,50.1 L 242,47.5 L 244.1,44.9 L 246.1,42.1 L 248.2,39.2 L 250.3,36.2 L 252.4,33.1 L 254.5,29.8" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 150,38 L 152.2,42.2 L 154.4,46.1 L 156.6,49.8 L 158.8,53.3 L 161,56.6 L 163.2,59.7 L 165.4,62.6 L 167.6,65.4 L 169.8,68 L 172,70.4 L 174.2,72.7 L 176.4,74.9 L 178.6,76.9 L 180.8,78.8 L 183,80.6 L 185.2,82.3 L 187.4,83.9 L 189.6,85.5 L 191.8,86.9 L 194,88.2 L 196.2,89.5 L 198.4,90.7 L 200.6,91.8 L 202.8,92.9 L 205,93.8 L 207.2,94.8 L 209.4,95.7 L 211.6,96.5 L 213.8,97.3 L 216,98 L 218.2,98.7 L 220.4,99.4 L 222.6,100 L 224.8,100.6 L 227,101.1 L 229.2,101.6 L 231.4,102.1 L 233.6,102.6 L 235.8,103 L 238,103.4 L 240.2,103.8 L 242.4,104.2 L 244.6,104.5 L 246.8,104.8 L 249,105.1 L 251.2,105.4 L 253.4,105.7 L 255.6,105.9 L 257.8,106.2 L 260,106.4" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="206" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Exponentiell</text><text x="206" y="154" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">a</tspan><tspan font-style="italic" font-size="11" dy="-6">x</tspan></text><path d="M 8,178 V 276 H 120" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,170 3.5,179 12.5,179" fill="#1f2530"/><polygon points="128,276 119,271.5 119,280.5" fill="#1f2530"/><path d="M 8,276 L 10.1,276 L 12.2,275.9 L 14.3,275.7 L 16.4,275.5 L 18.6,275.2 L 20.7,274.8 L 22.8,274.4 L 24.9,273.9 L 27,273.3 L 29.1,272.7 L 31.2,272 L 33.3,271.2 L 35.5,270.4 L 37.6,269.5 L 39.7,268.5 L 41.8,267.5 L 43.9,266.4 L 46,265.3 L 48.1,264 L 50.2,262.7 L 52.4,261.4 L 54.5,259.9 L 56.6,258.4 L 58.7,256.9 L 60.8,255.3 L 62.9,253.6 L 65,251.8 L 67.1,250 L 69.2,248.1 L 71.4,246.1 L 73.5,244.1 L 75.6,242 L 77.7,239.9 L 79.8,237.6 L 81.9,235.4 L 84,233 L 86.1,230.6 L 88.3,228.1 L 90.4,225.5 L 92.5,222.9 L 94.6,220.2 L 96.7,217.5 L 98.8,214.7 L 100.9,211.8 L 103,208.8 L 105.2,205.8 L 107.3,202.7 L 109.4,199.6 L 111.5,196.3 L 113.6,193.1" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 8,276 L 10.2,267.8 L 12.4,264.4 L 14.6,261.8 L 16.8,259.6 L 19,257.6 L 21.2,255.9 L 23.4,254.2 L 25.6,252.7 L 27.8,251.3 L 30,250 L 32.2,248.7 L 34.4,247.5 L 36.6,246.4 L 38.8,245.2 L 41,244.2 L 43.2,243.1 L 45.4,242.1 L 47.6,241.1 L 49.8,240.2 L 52,239.2 L 54.2,238.3 L 56.4,237.4 L 58.6,236.6 L 60.8,235.7 L 63,234.9 L 65.2,234.1 L 67.4,233.3 L 69.6,232.5 L 71.8,231.7 L 74,231 L 76.2,230.2 L 78.4,229.5 L 80.6,228.8 L 82.8,228.1 L 85,227.4 L 87.2,226.7 L 89.4,226 L 91.6,225.3 L 93.8,224.7 L 96,224 L 98.2,223.4 L 100.4,222.7 L 102.6,222.1 L 104.8,221.5 L 107,220.8 L 109.2,220.2 L 111.4,219.6 L 113.6,219 L 115.8,218.4 L 118,217.9" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="64" y="298" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Potens</text><text x="64" y="320" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">C</tspan> · <tspan font-style="italic">x</tspan><tspan font-style="italic" font-size="11" dy="-6">a</tspan></text><path d="M 150,178 V 276 H 262" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="150,170 145.5,179 154.5,179" fill="#1f2530"/><polygon points="270,276 261,271.5 261,280.5" fill="#1f2530"/><path d="M 150,198.6 L 152.1,203.6 L 154.2,208.4 L 156.3,212.9 L 158.4,217.3 L 160.6,221.4 L 162.7,225.4 L 164.8,229.2 L 166.9,232.7 L 169,236 L 171.1,239.2 L 173.2,242.1 L 175.3,244.9 L 177.5,247.4 L 179.6,249.7 L 181.7,251.9 L 183.8,253.8 L 185.9,255.5 L 188,257 L 190.1,258.4 L 192.2,259.5 L 194.4,260.4 L 196.5,261.1 L 198.6,261.6 L 200.7,261.9 L 202.8,262 L 204.9,261.9 L 207,261.6 L 209.1,261.1 L 211.2,260.4 L 213.4,259.5 L 215.5,258.4 L 217.6,257 L 219.7,255.5 L 221.8,253.8 L 223.9,251.9 L 226,249.7 L 228.1,247.4 L 230.3,244.9 L 232.4,242.1 L 234.5,239.2 L 236.6,236 L 238.7,232.7 L 240.8,229.2 L 242.9,225.4 L 245,221.4 L 247.2,217.3 L 249.3,212.9 L 251.4,208.4 L 253.5,203.6 L 255.6,198.6" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="206" y="298" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Polynom</text><text x="206" y="320" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">ax</tspan><tspan font-size="11" dy="-6">2</tspan><tspan dy="6"> + <tspan font-style="italic">bx</tspan> + <tspan font-style="italic">c</tspan></tspan></text></svg>
 :::
 
-Ibland är det svårt att avgöra vilken modell som passar bäst. Det kan
-till exempel vara svårt att se om punkterna anpassas bäst av en exponential-
-eller en potensfunktion. Potens- och polynomfunktioner kan vara ännu
-svårare att skilja åt eftersom de dessutom ibland kan sammanfalla
-($y = x^2$ är både en potensfunktion och en polynomfunktion).
+| Modell | Kännetecken |
+| --- | --- |
+| **Linjär**<br>$y = kx + m$ | Rät linje. *y* ändras **lika mycket** i varje steg. |
+| **Exponentiell**<br>$y = C \cdot a^x$ | *y* multipliceras med **samma faktor** *a* i varje steg. Startvärdet är *C*, och kurvan når aldrig *x*-axeln. |
+| **Potens**<br>$y = C \cdot x^a$ | Går genom origo när *a* är positivt. |
+| **Polynom** (grad&nbsp;2)<br>$y = ax^2 + bx + c$ | Parabel. Kurvan vänder i en punkt. |
 
-För att avgöra vilken kurvanpassning som är bäst kan vi utnyttja
-korrelationskoefficientens kvadrat, $r^2$. $r^2$-värdet ligger mellan 0
-(ingen korrelation alls) och 1 (perfekt korrelation). Så ju närmare 1
-som $r^2$-värdet ligger desto bättre anpassad är kurvan. För att ta
-fram $r^2$-värdet matar vi, som vanligt, in värdena i Geogebras
-kalkylblad, klickar på knappen "Visa statistik" och läser av
-$r^2$-värdet i tabellen.
+::: exempel "Exempel 1 — Linjär eller exponentiell? (Grund)"
+hjälpmedel: utan
+**Bestäm en modell som stämmer med värdena i tabellen.<br>a) Storheten *p*&emsp;&emsp;b) Storheten *q***
 
-::: exempel "Exempel 1 — Världens befolkning (Mellan)"
+| *x* | *p* | *q* |
+| --- | --- | --- |
+| 0 | 80 | 80 |
+| 1 | 60 | 40 |
+| 2 | 40 | 20 |
+| 3 | 20 | 10 |
+
+::: handskrift
+typ: regressiontabell
+:::
+
+::: textlosning
+**a)** Vi beräknar hur mycket *p* ändras i varje steg:
+
+$$
+60 - 80 = -20 \qquad 40 - 60 = -20 \qquad 20 - 40 = -20
+$$
+
+Ändringen är lika stor varje gång. Modellen är linjär med lutningen $k = -20$.
+Värdet när $x = 0$ är $m = 80$.
+
+**Svar:** $p = -20x + 80$
+
+**b)** Här är ändringarna $-40$, $-20$ och $-10$, alltså olika stora. Vi
+beräknar i stället kvoterna:
+
+$$
+\frac{40}{80} = 0{,}5 \qquad \frac{20}{40} = 0{,}5 \qquad \frac{10}{20} = 0{,}5
+$$
+
+*q* multipliceras med samma faktor varje gång. Modellen är exponentiell med
+$a = 0{,}5$. Värdet när $x = 0$ är $C = 80$.
+
+**Svar:** $q = 80 \cdot 0{,}5^x$
+:::
+:::
+
+## Hur bra passar modellen?
+
+Verkliga mätvärden stämmer sällan exakt med någon modell, och ibland liknar
+kurvorna varandra. Då kan det vara svårt att välja med blotta ögat. Vissa
+funktioner hör dessutom till två sorter: $y = x^2$ är både en potensfunktion
+och ett polynom.
+
+GeoGebra beräknar därför ett tal mellan 0 och 1 för varje modell. För en rät
+linje är talet korrelationskoefficienten i kvadrat, $r^2$. Det skrivs $r^2$
+eller $R^2$ också för de andra modellerna och kallas **förklaringsgrad**. Ju
+närmare 1 talet ligger, desto närmare ligger punkterna modellens kurva.
+
+::: exempel "Exempel 2 — Världens befolkning (Mellan)"
 hjälpmedel: geogebra
-**Världens befolkning vid några olika årtal redovisas i tabellen
-nedan.**
+**Tabellen visar världens befolkning *y* miljarder *x* år efter 1920 (källa: Our World in Data).**
+
+| År | *x* | *y* |
+| --- | --- | --- |
+| 1920 | 0 | 1,90 |
+| 1940 | 20 | 2,29 |
+| 1960 | 40 | 3,02 |
+| 1980 | 60 | 4,45 |
+| 2000 | 80 | 6,17 |
+| 2020 | 100 | 7,89 |
+
+**a) Bestäm en linjär modell.&emsp;&emsp;b) Bestäm en exponentiell modell.<br>c) Vilken modell passar bäst?<br>d) FN räknar med 9,7 miljarder människor år 2050. Jämför med den exponentiella modellen.**
 
 ::: handskrift
 typ: regressionbefolkning
 :::
 
 ::: textlosning
-| År | Befolkning (miljarder) |
-| --- | --- |
-| 1920 | 1,912 |
-| 1930 | 2,070 |
-| 1940 | 2,307 |
-| 1950 | 2,536 |
-| 1960 | 3,032 |
-| 1970 | 3,692 |
-| 1980 | 4,434 |
-| 1990 | 5,321 |
-| 2000 | 6,145 |
-| 2010 | 6,922 |
-| 2020 | 7,794 |
+**a)** Vi skriver in värdena på *x* och *y* i GeoGebras kalkylblad, med
+decimalpunkt. Vi markerar dem, klickar på menyn "blå staplar" och väljer
+*Tvåvariabels regressionsanalys*.
 
-**Skapa ett spridningsdiagram och ta fram en regressionsmodell som är<br>a) linjär&emsp;&emsp;b) exponentiell<br>c) Vilken av modellerna beskriver sambandet bäst?**
+I rullistan "Regressionsmodell" väljer vi "Linjär" och läser av ekvationen:
 
-**a)** Vi matar in värdena i Geogebras kalkylblad (tänk på att
-decimaltal skrivs med punkt), markerar värdena, klickar på "blå
-staplar" och väljer *Tvåvariabels regressionsanalys*. Ett
-spridningsdiagram erhålls.
+$$
+y = 0{,}0615x + 1{,}2138
+$$
 
-Vi väljer regressionsmodell *Linjär* och läser av ekvationen:
-$y = 0{,}0612x - 116{,}3385$.
+**Svar:** $y = 0{,}0615x + 1{,}21$
 
-**Svar:** $y = 0{,}061x - 120$
+**b)** Vi byter till "Exponentiell C•a^x" i rullistan:
 
-**b)** Vi skiftar regressionsmodell i rullistan till *Exponentiell
-C·aˣ* och läser av ekvationen.
+$$
+y = 1{,}7808 \cdot 1{,}0151^x
+$$
 
-**Svar:** $y = 0 \cdot 1{,}0153^x$
+**Svar:** $y = 1{,}78 \cdot 1{,}0151^x$
 
-(Startvärdet $C = 0$ i modellen är orealistiskt, men Geogebra skriver
-inte ut alla decimaler för tal nära 0.)
+**c)** I figuren ser vi att punkterna böjer uppåt och ligger närmast den
+exponentiella kurvan.
 
-**c)** För att avgöra vilken av modellerna som beskriver sambandet bäst
-tittar vi på vilken kurva som ligger bäst anpassad efter punkterna. I
-detta fall är det lätt att se att exponentialfunktionen passar
-punkterna bättre och därmed är bäst.
+::: figur
+<svg class="dia-bred" viewBox="0 2 340.7 250" width="460" height="338" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter: världens befolkning i miljarder mot antalet år efter 1920. Den exponentiella kurvan följer punkterna nära. Den räta linjen ligger under punkterna i början och slutet och över dem i mitten."><line x1="68.7" y1="210" x2="330.7" y2="210" stroke="#1f2530" stroke-width="1.5"/><line x1="68.7" y1="210" x2="68.7" y2="14" stroke="#1f2530" stroke-width="1.5"/><polygon points="338.7,210 329.7,205.5 329.7,214.5" fill="#1f2530"/><polygon points="68.7,6 64.2,15 73.2,15" fill="#1f2530"/><line x1="68.7" y1="207" x2="68.7" y2="213" stroke="#1f2530"/><text x="68.7" y="228" font-size="14" text-anchor="middle" fill="#1f2530">0</text><line x1="115.9" y1="207" x2="115.9" y2="213" stroke="#1f2530"/><text x="115.9" y="228" font-size="14" text-anchor="middle" fill="#1f2530">20</text><line x1="163" y1="207" x2="163" y2="213" stroke="#1f2530"/><text x="163" y="228" font-size="14" text-anchor="middle" fill="#1f2530">40</text><line x1="210.2" y1="207" x2="210.2" y2="213" stroke="#1f2530"/><text x="210.2" y="228" font-size="14" text-anchor="middle" fill="#1f2530">60</text><line x1="257.4" y1="207" x2="257.4" y2="213" stroke="#1f2530"/><text x="257.4" y="228" font-size="14" text-anchor="middle" fill="#1f2530">80</text><line x1="304.5" y1="207" x2="304.5" y2="213" stroke="#1f2530"/><text x="304.5" y="228" font-size="14" text-anchor="middle" fill="#1f2530">100</text><line x1="65.7" y1="170" x2="71.7" y2="170" stroke="#1f2530"/><text x="60.7" y="174.9" font-size="14" text-anchor="end" fill="#1f2530">2</text><line x1="65.7" y1="130" x2="71.7" y2="130" stroke="#1f2530"/><text x="60.7" y="134.9" font-size="14" text-anchor="end" fill="#1f2530">4</text><line x1="65.7" y1="90" x2="71.7" y2="90" stroke="#1f2530"/><text x="60.7" y="94.9" font-size="14" text-anchor="end" fill="#1f2530">6</text><line x1="65.7" y1="50" x2="71.7" y2="50" stroke="#1f2530"/><text x="60.7" y="54.9" font-size="14" text-anchor="end" fill="#1f2530">8</text><text x="340.7" y="201" font-size="14" text-anchor="end" fill="#1f2530">tid</text><text x="340.7" y="246" font-size="14" text-anchor="end" fill="#1f2530">år</text><text x="77.7" y="17" font-size="14" text-anchor="start" fill="#1f2530">befolkning</text><text x="59.7" y="17" font-size="14" text-anchor="end" fill="#1f2530">miljarder</text><path d="M 68.7,185.7 L 316.3,56.7" fill="none" stroke="#c8324a" stroke-width="2"/><path d="M 68.7,174.4 L 72.8,173.4 L 77,172.5 L 81.1,171.5 L 85.2,170.4 L 89.3,169.4 L 93.5,168.3 L 97.6,167.2 L 101.7,166.1 L 105.8,164.9 L 110,163.7 L 114.1,162.5 L 118.2,161.2 L 122.4,159.9 L 126.5,158.6 L 130.6,157.2 L 134.7,155.8 L 138.9,154.4 L 143,152.9 L 147.1,151.4 L 151.2,149.9 L 155.4,148.3 L 159.5,146.6 L 163.6,144.9 L 167.8,143.2 L 171.9,141.4 L 176,139.6 L 180.1,137.7 L 184.3,135.8 L 188.4,133.9 L 192.5,131.8 L 196.6,129.8 L 200.8,127.6 L 204.9,125.4 L 209,123.2 L 213.2,120.9 L 217.3,118.5 L 221.4,116.1 L 225.5,113.6 L 229.7,111.1 L 233.8,108.4 L 237.9,105.7 L 242,103 L 246.2,100.1 L 250.3,97.2 L 254.4,94.2 L 258.6,91.1 L 262.7,88 L 266.8,84.7 L 270.9,81.4 L 275.1,78 L 279.2,74.5 L 283.3,70.9 L 287.4,67.2 L 291.6,63.4 L 295.7,59.5 L 299.8,55.5 L 304,51.4 L 308.1,47.2 L 312.2,42.9 L 316.3,38.5" fill="none" stroke="#2563c9" stroke-width="2"/><circle cx="68.7" cy="172" r="3.6" fill="#1f2530"/><circle cx="115.9" cy="164.2" r="3.6" fill="#1f2530"/><circle cx="163" cy="149.6" r="3.6" fill="#1f2530"/><circle cx="210.2" cy="121" r="3.6" fill="#1f2530"/><circle cx="257.4" cy="86.6" r="3.6" fill="#1f2530"/><circle cx="304.5" cy="52.2" r="3.6" fill="#1f2530"/><text x="229.1" y="68" font-size="14" text-anchor="end" fill="#2563c9">exponentiell</text><text x="243.2" y="128" font-size="14" text-anchor="start" fill="#c8324a">linjär</text></svg><svg class="dia-smal" style="display:none" viewBox="0 2 270.5 235" width="271" height="235" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter: världens befolkning i miljarder mot antalet år efter 1920. Den exponentiella kurvan följer punkterna nära. Den räta linjen ligger under punkterna i början och slutet och över dem i mitten."><line x1="76.5" y1="195" x2="260.5" y2="195" stroke="#1f2530" stroke-width="1.5"/><line x1="76.5" y1="195" x2="76.5" y2="14" stroke="#1f2530" stroke-width="1.5"/><polygon points="268.5,195 259.5,190.5 259.5,199.5" fill="#1f2530"/><polygon points="76.5,6 72,15 81,15" fill="#1f2530"/><line x1="76.5" y1="192" x2="76.5" y2="198" stroke="#1f2530"/><text x="76.5" y="213" font-size="16" text-anchor="middle" fill="#1f2530">0</text><line x1="141.4" y1="192" x2="141.4" y2="198" stroke="#1f2530"/><text x="141.4" y="213" font-size="16" text-anchor="middle" fill="#1f2530">40</text><line x1="206.3" y1="192" x2="206.3" y2="198" stroke="#1f2530"/><text x="206.3" y="213" font-size="16" text-anchor="middle" fill="#1f2530">80</text><line x1="73.5" y1="158.3" x2="79.5" y2="158.3" stroke="#1f2530"/><text x="68.5" y="163.9" font-size="16" text-anchor="end" fill="#1f2530">2</text><line x1="73.5" y1="121.7" x2="79.5" y2="121.7" stroke="#1f2530"/><text x="68.5" y="127.3" font-size="16" text-anchor="end" fill="#1f2530">4</text><line x1="73.5" y1="85" x2="79.5" y2="85" stroke="#1f2530"/><text x="68.5" y="90.6" font-size="16" text-anchor="end" fill="#1f2530">6</text><line x1="73.5" y1="48.3" x2="79.5" y2="48.3" stroke="#1f2530"/><text x="68.5" y="53.9" font-size="16" text-anchor="end" fill="#1f2530">8</text><text x="270.5" y="186" font-size="16" text-anchor="end" fill="#1f2530">tid</text><text x="270.5" y="231" font-size="16" text-anchor="end" fill="#1f2530">år</text><text x="85.5" y="17" font-size="16" text-anchor="start" fill="#1f2530">befolkning</text><text x="67.5" y="17" font-size="16" text-anchor="end" fill="#1f2530">miljarder</text><path d="M 76.5,172.7 L 246.9,54.4" fill="none" stroke="#c8324a" stroke-width="2"/><path d="M 76.5,162.4 L 79.3,161.5 L 82.2,160.6 L 85,159.7 L 87.9,158.7 L 90.7,157.8 L 93.5,156.8 L 96.4,155.8 L 99.2,154.7 L 102.1,153.7 L 104.9,152.6 L 107.7,151.4 L 110.6,150.3 L 113.4,149.1 L 116.3,147.9 L 119.1,146.6 L 121.9,145.3 L 124.8,144 L 127.6,142.7 L 130.5,141.3 L 133.3,139.9 L 136.1,138.4 L 139,136.9 L 141.8,135.4 L 144.7,133.8 L 147.5,132.1 L 150.3,130.5 L 153.2,128.8 L 156,127 L 158.8,125.2 L 161.7,123.4 L 164.5,121.4 L 167.4,119.5 L 170.2,117.5 L 173,115.4 L 175.9,113.3 L 178.7,111.2 L 181.6,108.9 L 184.4,106.6 L 187.2,104.3 L 190.1,101.9 L 192.9,99.4 L 195.8,96.9 L 198.6,94.3 L 201.4,91.6 L 204.3,88.9 L 207.1,86 L 210,83.1 L 212.8,80.2 L 215.6,77.1 L 218.5,74 L 221.3,70.8 L 224.2,67.5 L 227,64.1 L 229.8,60.6 L 232.7,57.1 L 235.5,53.4 L 238.4,49.6 L 241.2,45.8 L 244,41.8 L 246.9,37.8" fill="none" stroke="#2563c9" stroke-width="2"/><circle cx="76.5" cy="160.2" r="3.6" fill="#1f2530"/><circle cx="109" cy="153" r="3.6" fill="#1f2530"/><circle cx="141.4" cy="139.6" r="3.6" fill="#1f2530"/><circle cx="173.9" cy="113.4" r="3.6" fill="#1f2530"/><circle cx="206.3" cy="81.9" r="3.6" fill="#1f2530"/><circle cx="238.8" cy="50.4" r="3.6" fill="#1f2530"/><text x="186.8" y="64.8" font-size="16" text-anchor="end" fill="#2563c9">exponentiell</text><text x="196.6" y="119.8" font-size="16" text-anchor="start" fill="#c8324a">linjär</text></svg>
+:::
 
-Om vi vill vara säkra kan vi jämföra modellernas $r^2$-värden. Vi
-klickar på knappen "Visa statistik" och läser av vid $R^2$ för
-respektive modell:
+Vi kontrollerar med förklaringsgraden. Vi klickar på knappen
+"Visa statistik" och läser av $R^2$ för varje modell:
 
-- Linjär: $r^2 = 0{,}954$
-- Exponentiell: $r^2 = 0{,}9933$
+- Linjär: $r^2 = 0{,}9495$
+- Exponentiell: $r^2 = 0{,}9943$
 
-Eftersom $r^2$-värdet ligger närmast 1 för exponentialfunktionen är
-denna bäst.
+Den exponentiella modellens värde ligger närmast 1.
 
-**Svar:** Exponentiella modellen är bäst.
+**Svar:** Den exponentiella modellen
+
+**d)** År 2050 är $2050 - 1920 = 130$ år efter 1920. Vi sätter in $x = 130$ i
+modellen från b), $y = 1{,}78 \cdot 1{,}0151^x$:
+
+$$
+y = 1{,}78 \cdot 1{,}0151^{130} = 12{,}49\ldots \approx 12
+$$
+
+Modellen räknar med att befolkningen ökar med 1,51 % varje år. I verkligheten
+har ökningen blivit långsammare, och i dag är den under 1 % per år. Ett högt
+värde på $r^2$ visar bara att modellen passar mellan 1920 och 2020, inte att
+den gäller senare.
+
+**Svar:** Modellen ger cirka 12 miljarder, betydligt mer än FN:s prognos.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
-::: sampunkt "Fyra modeller"
-- **Linjär** $y = kx + m$: rät linje, lika stor ökning överallt.
-- **Exponentiell** $y = C \cdot a^x$: liten ökning i början och stor i slutet, eller stor minskning i början och liten i slutet.
-- **Potens** $y = C \cdot x^a$: kurva som vänder och går genom origo.
-- **Polynom** $y = ax^2 + bx + c$: kurva som vänder, men inte nödvändigtvis genom origo.
+::: sampunkt "Känna igen modellen"
+- **Linjär**, $y = kx + m$: lika stor ändring i varje steg.
+- **Exponentiell**, $y = C \cdot a^x$: samma faktor i varje steg.
+- **Potens**, $y = C \cdot x^a$: genom origo när $a > 0$.
+- **Polynom**, $y = ax^2 + bx + c$: parabel som vänder.
 :::
 
-::: sampunkt "Välja modell"
-- Titta först på hur punkterna ligger och jämför med kurvornas kännetecken.
-- Exponential- och potensfunktioner kan vara svåra att skilja åt, liksom potens och polynom. $y = x^2$ är både och.
-- Skriv bara av den modell som verkligen ligger nära punkterna.
+::: sampunkt "Förklaringsgraden"
+- $r^2$ visar hur nära modellens kurva punkterna ligger.
+- Alltid mellan 0 och 1.
+- Jämför modellerna: närmast 1 passar bäst.
 :::
 
-::: sampunkt "Förklaringsgraden avgör"
-- $r^2$ är korrelationskoefficientens kvadrat och ligger mellan 0 och 1.
-- Ju närmare 1, desto bättre är kurvan anpassad till punkterna.
-- Ta fram det under "Visa statistik" och jämför modellerna.
+::: figur
+<svg class="dia-bred" style="--sam-fig-h: 8em" viewBox="0 2 560 136" width="661" height="160" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra diagram. En rät linje. Två exponentialkurvor, en som stiger allt brantare och en som faller allt långsammare, och ingen av dem når noll. Två potenskurvor som båda börjar i origo. En parabel som först faller och sedan stiger."><path d="M 8,12 V 110 H 120" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,4 3.5,13 12.5,13" fill="#1f2530"/><polygon points="128,110 119,105.5 119,114.5" fill="#1f2530"/><path d="M 8,90 L 10.2,88.9 L 12.4,87.8 L 14.6,86.7 L 16.8,85.6 L 19,84.5 L 21.2,83.4 L 23.4,82.3 L 25.6,81.2 L 27.8,80.1 L 30,79 L 32.2,77.9 L 34.4,76.8 L 36.6,75.7 L 38.8,74.6 L 41,73.5 L 43.2,72.4 L 45.4,71.3 L 47.6,70.2 L 49.8,69.1 L 52,68 L 54.2,66.9 L 56.4,65.8 L 58.6,64.7 L 60.8,63.6 L 63,62.5 L 65.2,61.4 L 67.4,60.3 L 69.6,59.2 L 71.8,58.1 L 74,57 L 76.2,55.9 L 78.4,54.8 L 80.6,53.7 L 82.8,52.6 L 85,51.5 L 87.2,50.4 L 89.4,49.3 L 91.6,48.2 L 93.8,47.1 L 96,46 L 98.2,44.9 L 100.4,43.8 L 102.6,42.7 L 104.8,41.6 L 107,40.5 L 109.2,39.4 L 111.4,38.3 L 113.6,37.2 L 115.8,36.1 L 118,35" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="64" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Linjär</text><path d="M 145,12 V 110 H 257" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="145,4 140.5,13 149.5,13" fill="#1f2530"/><polygon points="265,110 256,105.5 256,114.5" fill="#1f2530"/><path d="M 145,100 L 147.1,99.6 L 149.2,99.1 L 151.3,98.7 L 153.4,98.2 L 155.4,97.7 L 157.5,97.2 L 159.6,96.6 L 161.7,96 L 163.8,95.5 L 165.9,94.8 L 168,94.2 L 170.1,93.5 L 172.2,92.8 L 174.3,92.1 L 176.3,91.3 L 178.4,90.5 L 180.5,89.7 L 182.6,88.8 L 184.7,87.9 L 186.8,87 L 188.9,86 L 191,85 L 193.1,83.9 L 195.2,82.8 L 197.3,81.7 L 199.3,80.5 L 201.4,79.2 L 203.5,77.9 L 205.6,76.6 L 207.7,75.1 L 209.8,73.6 L 211.9,72.1 L 214,70.5 L 216.1,68.8 L 218.2,67.1 L 220.2,65.2 L 222.3,63.3 L 224.4,61.3 L 226.5,59.3 L 228.6,57.1 L 230.7,54.9 L 232.8,52.5 L 234.9,50.1 L 237,47.5 L 239.1,44.9 L 241.1,42.1 L 243.2,39.2 L 245.3,36.2 L 247.4,33.1 L 249.5,29.8" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 145,38 L 147.2,42.2 L 149.4,46.1 L 151.6,49.8 L 153.8,53.3 L 156,56.6 L 158.2,59.7 L 160.4,62.6 L 162.6,65.4 L 164.8,68 L 167,70.4 L 169.2,72.7 L 171.4,74.9 L 173.6,76.9 L 175.8,78.8 L 178,80.6 L 180.2,82.3 L 182.4,83.9 L 184.6,85.5 L 186.8,86.9 L 189,88.2 L 191.2,89.5 L 193.4,90.7 L 195.6,91.8 L 197.8,92.9 L 200,93.8 L 202.2,94.8 L 204.4,95.7 L 206.6,96.5 L 208.8,97.3 L 211,98 L 213.2,98.7 L 215.4,99.4 L 217.6,100 L 219.8,100.6 L 222,101.1 L 224.2,101.6 L 226.4,102.1 L 228.6,102.6 L 230.8,103 L 233,103.4 L 235.2,103.8 L 237.4,104.2 L 239.6,104.5 L 241.8,104.8 L 244,105.1 L 246.2,105.4 L 248.4,105.7 L 250.6,105.9 L 252.8,106.2 L 255,106.4" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="201" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Exponentiell</text><path d="M 282,12 V 110 H 394" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="282,4 277.5,13 286.5,13" fill="#1f2530"/><polygon points="402,110 393,105.5 393,114.5" fill="#1f2530"/><path d="M 282,110 L 284.1,110 L 286.2,109.9 L 288.3,109.7 L 290.4,109.5 L 292.6,109.2 L 294.7,108.8 L 296.8,108.4 L 298.9,107.9 L 301,107.3 L 303.1,106.7 L 305.2,106 L 307.3,105.2 L 309.5,104.4 L 311.6,103.5 L 313.7,102.5 L 315.8,101.5 L 317.9,100.4 L 320,99.3 L 322.1,98 L 324.2,96.7 L 326.4,95.4 L 328.5,93.9 L 330.6,92.4 L 332.7,90.9 L 334.8,89.3 L 336.9,87.6 L 339,85.8 L 341.1,84 L 343.2,82.1 L 345.4,80.1 L 347.5,78.1 L 349.6,76 L 351.7,73.9 L 353.8,71.6 L 355.9,69.4 L 358,67 L 360.1,64.6 L 362.3,62.1 L 364.4,59.5 L 366.5,56.9 L 368.6,54.2 L 370.7,51.5 L 372.8,48.7 L 374.9,45.8 L 377,42.8 L 379.2,39.8 L 381.3,36.7 L 383.4,33.6 L 385.5,30.3 L 387.6,27.1" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 282,110 L 284.2,101.8 L 286.4,98.4 L 288.6,95.8 L 290.8,93.6 L 293,91.6 L 295.2,89.9 L 297.4,88.2 L 299.6,86.7 L 301.8,85.3 L 304,84 L 306.2,82.7 L 308.4,81.5 L 310.6,80.4 L 312.8,79.2 L 315,78.2 L 317.2,77.1 L 319.4,76.1 L 321.6,75.1 L 323.8,74.2 L 326,73.2 L 328.2,72.3 L 330.4,71.4 L 332.6,70.6 L 334.8,69.7 L 337,68.9 L 339.2,68.1 L 341.4,67.3 L 343.6,66.5 L 345.8,65.7 L 348,65 L 350.2,64.2 L 352.4,63.5 L 354.6,62.8 L 356.8,62.1 L 359,61.4 L 361.2,60.7 L 363.4,60 L 365.6,59.3 L 367.8,58.7 L 370,58 L 372.2,57.4 L 374.4,56.7 L 376.6,56.1 L 378.8,55.5 L 381,54.8 L 383.2,54.2 L 385.4,53.6 L 387.6,53 L 389.8,52.4 L 392,51.9" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="338" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Potens</text><path d="M 419,12 V 110 H 531" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="419,4 414.5,13 423.5,13" fill="#1f2530"/><polygon points="539,110 530,105.5 530,114.5" fill="#1f2530"/><path d="M 419,32.6 L 421.1,37.6 L 423.2,42.4 L 425.3,46.9 L 427.4,51.3 L 429.6,55.4 L 431.7,59.4 L 433.8,63.2 L 435.9,66.7 L 438,70 L 440.1,73.2 L 442.2,76.1 L 444.3,78.9 L 446.5,81.4 L 448.6,83.7 L 450.7,85.9 L 452.8,87.8 L 454.9,89.5 L 457,91 L 459.1,92.4 L 461.2,93.5 L 463.4,94.4 L 465.5,95.1 L 467.6,95.6 L 469.7,95.9 L 471.8,96 L 473.9,95.9 L 476,95.6 L 478.1,95.1 L 480.2,94.4 L 482.4,93.5 L 484.5,92.4 L 486.6,91 L 488.7,89.5 L 490.8,87.8 L 492.9,85.9 L 495,83.7 L 497.1,81.4 L 499.3,78.9 L 501.4,76.1 L 503.5,73.2 L 505.6,70 L 507.7,66.7 L 509.8,63.2 L 511.9,59.4 L 514,55.4 L 516.2,51.3 L 518.3,46.9 L 520.4,42.4 L 522.5,37.6 L 524.6,32.6" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="475" y="132" font-size="15" text-anchor="middle" fill="#1f2530" font-weight="600">Polynom</text></svg><svg class="dia-smal" style="--sam-fig-h: 13.6em;display:none" viewBox="0 2 205 226" width="246" height="271" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fyra diagram. En rät linje. Två exponentialkurvor, en som stiger allt brantare och en som faller allt långsammare, och ingen av dem når noll. Två potenskurvor som båda börjar i origo. En parabel som först faller och sedan stiger."><path d="M 8,12 V 90 H 90" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,4 3.5,13 12.5,13" fill="#1f2530"/><polygon points="98,90 89,85.5 89,94.5" fill="#1f2530"/><path d="M 8,74 L 9.7,73.1 L 11.3,72.2 L 12.9,71.4 L 14.6,70.5 L 16.3,69.6 L 17.9,68.7 L 19.5,67.8 L 21.2,67 L 22.9,66.1 L 24.5,65.2 L 26.2,64.3 L 27.8,63.4 L 29.4,62.6 L 31.1,61.7 L 32.8,60.8 L 34.4,59.9 L 36,59 L 37.7,58.2 L 39.3,57.3 L 41,56.4 L 42.6,55.5 L 44.3,54.6 L 45.9,53.8 L 47.6,52.9 L 49.3,52 L 50.9,51.1 L 52.6,50.2 L 54.2,49.4 L 55.9,48.5 L 57.5,47.6 L 59.1,46.7 L 60.8,45.8 L 62.4,45 L 64.1,44.1 L 65.8,43.2 L 67.4,42.3 L 69.1,41.4 L 70.7,40.6 L 72.3,39.7 L 74,38.8 L 75.6,37.9 L 77.3,37 L 79,36.2 L 80.6,35.3 L 82.3,34.4 L 83.9,33.5 L 85.5,32.6 L 87.2,31.8 L 88.9,30.9 L 90.5,30" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="52" y="110" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Linjär</text><path d="M 114,12 V 90 H 196" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="114,4 109.5,13 118.5,13" fill="#1f2530"/><polygon points="204,90 195,85.5 195,94.5" fill="#1f2530"/><path d="M 114,82 L 115.6,81.7 L 117.1,81.3 L 118.7,80.9 L 120.3,80.6 L 121.8,80.1 L 123.4,79.7 L 125,79.3 L 126.5,78.8 L 128.1,78.4 L 129.7,77.9 L 131.2,77.4 L 132.8,76.8 L 134.4,76.3 L 135.9,75.7 L 137.5,75.1 L 139.1,74.4 L 140.6,73.8 L 142.2,73.1 L 143.8,72.4 L 145.3,71.6 L 146.9,70.8 L 148.5,70 L 150.1,69.2 L 151.6,68.3 L 153.2,67.3 L 154.8,66.4 L 156.3,65.4 L 157.9,64.3 L 159.5,63.2 L 161,62.1 L 162.6,60.9 L 164.2,59.7 L 165.7,58.4 L 167.3,57 L 168.9,55.6 L 170.4,54.2 L 172,52.7 L 173.6,51.1 L 175.1,49.4 L 176.7,47.7 L 178.3,45.9 L 179.8,44 L 181.4,42.1 L 183,40 L 184.5,37.9 L 186.1,35.7 L 187.7,33.4 L 189.2,31 L 190.8,28.5 L 192.4,25.9" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 114,32.4 L 115.5,35.5 L 117,38.4 L 118.6,41.2 L 120.1,43.8 L 121.6,46.2 L 123.1,48.6 L 124.6,50.8 L 126.1,52.9 L 127.7,54.9 L 129.2,56.8 L 130.7,58.5 L 132.2,60.2 L 133.7,61.8 L 135.3,63.3 L 136.8,64.8 L 138.3,66.1 L 139.8,67.4 L 141.3,68.6 L 142.8,69.7 L 144.4,70.8 L 145.9,71.9 L 147.4,72.8 L 148.9,73.7 L 150.4,74.6 L 151.9,75.4 L 153.5,76.2 L 155,77 L 156.5,77.7 L 158,78.3 L 159.5,78.9 L 161.1,79.5 L 162.6,80.1 L 164.1,80.6 L 165.6,81.1 L 167.1,81.6 L 168.6,82 L 170.2,82.5 L 171.7,82.9 L 173.2,83.3 L 174.7,83.6 L 176.2,84 L 177.8,84.3 L 179.3,84.6 L 180.8,84.9 L 182.3,85.2 L 183.8,85.4 L 185.3,85.7 L 186.9,85.9 L 188.4,86.1 L 189.9,86.3" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="158" y="110" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Exponentiell</text><path d="M 8,126 V 204 H 90" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="8,118 3.5,127 12.5,127" fill="#1f2530"/><polygon points="98,204 89,199.5 89,208.5" fill="#1f2530"/><path d="M 8,204 L 9.6,204 L 11.2,203.9 L 12.8,203.8 L 14.3,203.6 L 15.9,203.3 L 17.5,203 L 19.1,202.7 L 20.7,202.3 L 22.3,201.9 L 23.8,201.3 L 25.4,200.8 L 27,200.2 L 28.6,199.5 L 30.2,198.8 L 31.8,198 L 33.3,197.2 L 34.9,196.3 L 36.5,195.4 L 38.1,194.4 L 39.7,193.4 L 41.3,192.3 L 42.8,191.2 L 44.4,190 L 46,188.7 L 47.6,187.4 L 49.2,186.1 L 50.8,184.7 L 52.4,183.2 L 53.9,181.7 L 55.5,180.1 L 57.1,178.5 L 58.7,176.8 L 60.3,175.1 L 61.9,173.3 L 63.4,171.5 L 65,169.6 L 66.6,167.7 L 68.2,165.7 L 69.8,163.6 L 71.4,161.5 L 72.9,159.4 L 74.5,157.2 L 76.1,154.9 L 77.7,152.6 L 79.3,150.3 L 80.9,147.8 L 82.4,145.4 L 84,142.8 L 85.6,140.3 L 87.2,137.6" fill="none" stroke="#2563c9" stroke-width="2.2"/><path d="M 8,204 L 9.7,197.4 L 11.3,194.7 L 12.9,192.6 L 14.6,190.8 L 16.3,189.3 L 17.9,187.9 L 19.5,186.6 L 21.2,185.4 L 22.9,184.3 L 24.5,183.2 L 26.2,182.2 L 27.8,181.2 L 29.4,180.3 L 31.1,179.4 L 32.8,178.5 L 34.4,177.7 L 36,176.9 L 37.7,176.1 L 39.3,175.3 L 41,174.6 L 42.6,173.9 L 44.3,173.1 L 45.9,172.5 L 47.6,171.8 L 49.3,171.1 L 50.9,170.5 L 52.6,169.8 L 54.2,169.2 L 55.9,168.6 L 57.5,168 L 59.1,167.4 L 60.8,166.8 L 62.4,166.2 L 64.1,165.6 L 65.8,165.1 L 67.4,164.5 L 69.1,164 L 70.7,163.5 L 72.3,162.9 L 74,162.4 L 75.6,161.9 L 77.3,161.4 L 79,160.9 L 80.6,160.4 L 82.3,159.9 L 83.9,159.4 L 85.5,158.9 L 87.2,158.4 L 88.9,158 L 90.5,157.5" fill="none" stroke="#c8324a" stroke-width="2.2"/><text x="52" y="224" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Potens</text><path d="M 114,126 V 204 H 196" fill="none" stroke="#1f2530" stroke-width="1.5"/><polygon points="114,118 109.5,127 118.5,127" fill="#1f2530"/><polygon points="204,204 195,199.5 195,208.5" fill="#1f2530"/><path d="M 114,142.1 L 115.6,146.1 L 117.2,149.9 L 118.8,153.5 L 120.3,157 L 121.9,160.4 L 123.5,163.5 L 125.1,166.5 L 126.7,169.4 L 128.3,172 L 129.8,174.6 L 131.4,176.9 L 133,179.1 L 134.6,181.1 L 136.2,183 L 137.8,184.7 L 139.3,186.2 L 140.9,187.6 L 142.5,188.8 L 144.1,189.9 L 145.7,190.8 L 147.3,191.5 L 148.8,192.1 L 150.4,192.5 L 152,192.7 L 153.6,192.8 L 155.2,192.7 L 156.8,192.5 L 158.4,192.1 L 159.9,191.5 L 161.5,190.8 L 163.1,189.9 L 164.7,188.8 L 166.3,187.6 L 167.9,186.2 L 169.4,184.7 L 171,183 L 172.6,181.1 L 174.2,179.1 L 175.8,176.9 L 177.4,174.6 L 178.9,172 L 180.5,169.4 L 182.1,166.5 L 183.7,163.5 L 185.3,160.4 L 186.9,157 L 188.4,153.5 L 190,149.9 L 191.6,146.1 L 193.2,142.1" fill="none" stroke="#2563c9" stroke-width="2.2"/><text x="158" y="224" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Polynom</text></svg>
 :::
 
-::: sampunkt "Typuppgift: befolkningen"
-- Världens befolkning 1920 till 2020 ger linjärt $r^2 = 0{,}954$ men exponentiellt $r^2 = 0{,}9933$.
-- Den exponentiella modellen är alltså bäst, vilket också syns direkt i diagrammet.
-- Byt modell i rullistan "Regressionsmodell" och läs av ekvationen under diagrammet.
+::: sampunkt "I GeoGebra"
+1. Markera värdena och välj *Tvåvariabels regressionsanalys*.
+2. Välj modell i rullistan "Regressionsmodell".
+3. Läs av $R^2$ under "Visa statistik".
+:::
+
+::: sampunkt "Med omdöme"
+- Årtal: låt $x$ vara antalet år efter det första årtalet.
+- Ett högt $r^2$ gäller bara inom mätområdet.
+- Fråga alltid om modellens värden är rimliga.
 :::
 
 :::

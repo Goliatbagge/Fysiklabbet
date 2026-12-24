@@ -1,8 +1,8 @@
 /* ma3c-3.4.js — visualisering: "Hitta talet e" (derivatan av aˣ).
  * Hör till ma3c-3.4 (derivatan av eˣ) och ma3c-3.5 (derivatan av eᵏˣ och aˣ).
  *
- * Kärninsikt: e är inte ett godtyckligt tal — det är LÖSNINGEN på
- * sökproblemet "vilken bas a gör att aˣ är sin egen derivata?". Eleven
+ * Kärninsikt: e är LÖSNINGEN på sökproblemet "vilken bas a gör att aˣ är
+ * sin egen derivata?". Eleven
  * hittar e själv genom att dra i basen och jämföra kurvan f(x) = aˣ (blå)
  * med sin derivata (röd, streckad).
  *
@@ -11,9 +11,9 @@
  *      sida. Vid a = 2 ligger derivatan under funktionen, vid a = 3 över.
  *   2. Ringa in — kvoten f'(x)/f(x) är konstant (oberoende av x). Dra a
  *      tills kvoten blir exakt 1 — då har eleven hittat e.
- *   3. Talet e och ln a — visar e = 2,7182818… och sambandet
- *      f'(x) = aˣ · ln a (samma ordning som ma3c-3.5.md). Knapp som
- *      snäpper a till exakt e.
+ *   3. Talet e: visar e = 2,7182818… och sambandet f'(x) = aˣ · k. Knapp
+ *      som sätter a till exakt e. I ma3c-3.5, där ln har införts, skrivs
+ *      sambandet f'(x) = aˣ · ln a (parametern medLn i mount).
  *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som graf.js
  * och ma3c-2.3.js-piloten).
@@ -32,6 +32,8 @@
         return s.replace('.', ',');
     }
     function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
+    // likhetstecken när det visade värdet är exakt, annars ungefär lika med
+    function lik(v, decimals) { return Math.abs(v - parseFloat(v.toFixed(decimals))) < 1e-9 ? ' = ' : ' \\approx '; }
     function fmtDisp(v, decimals) { return fmt(v, decimals).replace('-', '−'); }
     function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
@@ -77,7 +79,7 @@
 
     var uid = 0;
 
-    function mount(el) {
+    function mount(el, medLn) {
         // ── Tillstånd ─────────────────────────────────────────────────────
         var A_MIN = 1.2, A_MAX = 4.0, A_STEP = 0.01;
         var XM_MIN = -1.8, XM_MAX = 2.8, XM_STEP = 0.05;
@@ -94,7 +96,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -198,14 +200,15 @@
                'streckad är dess derivata. Finns det en bas <em>a</em> där de två kurvorna ' +
                'är <strong>exakt</strong> samma kurva? Är den närmare 2 eller 3? Dra i ' +
                '<em>a</em>-glidaren och jämför vid <em>x</em>-markören (dra även den).',
-            2: 'Kvoten mellan derivatan och funktionen — <em>f</em>′(<em>x</em>) delat med ' +
-               '<em>f</em>(<em>x</em>) — är densamma oavsett var du sätter <em>x</em>-' +
-               'markören. Flytta markören och se att kvoten står stilla. Uppdrag: dra ' +
-               '<em>a</em> tills kvoten blir exakt 1.',
+            2: 'Dela derivatan <em>f</em>′(<em>x</em>) med funktionen <em>f</em>(<em>x</em>). ' +
+               'Kvoten är densamma var du än sätter <em>x</em>-markören' +
+               (medLn ? '. ' : ', och den är talet <em>k</em> i genomgången. ') +
+               'Flytta markören och se att kvoten står stilla. Uppdrag: dra i ' +
+               '<em>a</em>-glidaren tills kvoten är så nära 1 som möjligt.',
             3: 'Basen du letade efter kallas <em>e</em>. Sambandet <em>f</em>′(<em>x</em>) = ' +
-               '<em>a</em><sup><em>x</em></sup> · ln <em>a</em> gäller för alla baser — se ' +
-               'vad ln <em>a</em> blir när <em>a</em> = <em>e</em>. Tryck på knappen för att ' +
-               'snäppa <em>a</em> till exakt <em>e</em>.'
+               '<em>a</em><sup><em>x</em></sup> · ' + (medLn ? 'ln <em>a</em>' : '<em>k</em>') +
+               ' gäller för alla baser. Vad blir ' + (medLn ? 'ln <em>a</em>' : '<em>k</em>') +
+               ' när <em>a</em> = <em>e</em>? Tryck på knappen, som sätter <em>a</em> till exakt <em>e</em>.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -231,7 +234,7 @@
             return span;
         }
         legend.appendChild(legendItem(COL.curve, '<em>f</em>(<em>x</em>) = <em>a</em><sup><em>x</em></sup>'));
-        legend.appendChild(legendItem(COL.tangent, '<em>f</em>′(<em>x</em>) — derivatan'));
+        legend.appendChild(legendItem(COL.tangent, 'derivatan <em>f</em>′(<em>x</em>)'));
 
         // ── Knapp: sätt a = e (steg 3) ──────────────────────────────────────
         var snapBtn = document.createElement('button');
@@ -359,19 +362,19 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: axisY, x2: axisX, y2: arrowBaseY, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + arrowTipY + ' ' + (axisX - 4.5) + ',' + arrowBaseY + ' ' + (axisX + 4.5) + ',' + arrowBaseY, fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY - 11, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: axisX + 10, y: arrowTipY + 8, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
             // Tick-etiketter (hoppar över origo, som redan markeras av axlarna)
             for (i = Math.ceil(XMIN); i <= Math.floor(XMAX); i++) {
                 if (i === 0) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(i)]));
+                    { x: X(i), y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x' },
+                    [String(i).replace('-', '−')]));
             }
             for (i = 2; i <= 10; i += 2) {
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick, 'data-skala': 'y' },
                     [String(i)]));
             }
 
@@ -442,18 +445,21 @@
             var aT = fmtTex(a, 2), lnAT = fmtTex(lnA, 2);
 
             if (state.step === 1) {
-                katexInto(formelF, 'f(' + xT + ') = ' + fT);
-                katexInto(formelFp, "f'(" + xT + ') = ' + fpT);
+                katexInto(formelF, 'f(' + xT + ')' + lik(fVal, 2) + fT);
+                katexInto(formelFp, "f'(" + xT + ')' + lik(fpVal, 2) + fpT);
             }
             if (state.step === 2) {
-                var kvotT = fmtTex(fpVal / fVal, 2);
+                var kvotT = fmtTex(fpVal / fVal, 3);
+                xT = fmtTex(xm, 2); fT = fmtTex(fVal, 3); fpT = fmtTex(fpVal, 3);
                 katexInto(formelKvot,
-                    '\\dfrac{f\'(' + xT + ')}{f(' + xT + ')} = \\dfrac{' + fpT + '}{' + fT + '} = ' + kvotT);
+                    '\\dfrac{f\'(' + xT + ')}{f(' + xT + ')} \\approx \\dfrac{' + fpT + '}{' + fT + '} \\approx ' + kvotT);
             }
             if (state.step === 3) {
+                var arE = Math.abs(a - Math.E) < 1e-6, bas = arE ? 'e' : aT;
                 katexInto(formelE, 'e = 2{,}7182818\\ldots \\approx 2{,}72');
                 katexInto(formelDeriv,
-                    "f'(x) = " + aT + '^{x} \\cdot \\ln ' + aT + ' = ' + aT + '^{x} \\cdot ' + lnAT);
+                    medLn ? "f'(x) = " + bas + '^{x} \\cdot \\ln ' + bas + (arE ? ' = ' : ' \\approx ') + bas + '^{x} \\cdot ' + lnAT
+                          : "f'(x) = " + bas + '^{x} \\cdot k' + (arE ? ' = ' : ' \\approx ') + bas + '^{x} \\cdot ' + lnAT);
             }
         }
 
@@ -463,28 +469,28 @@
             if (state.step === 1) {
                 note.style.color = '';
                 if (lnA < 0.985) {
-                    note.innerHTML = 'Den röda kurvan (derivatan) ligger <strong>under</strong> den blå — lutningen är ännu för liten.';
+                    note.innerHTML = 'Den röda kurvan (derivatan) ligger <strong>under</strong> den blå. Lutningen är för liten.';
                 } else if (lnA > 1.015) {
-                    note.innerHTML = 'Den röda kurvan (derivatan) ligger <strong>över</strong> den blå — lutningen är nu för stor.';
+                    note.innerHTML = 'Den röda kurvan (derivatan) ligger <strong>över</strong> den blå. Lutningen är för stor.';
                 } else {
                     note.innerHTML = 'De två kurvorna ligger nästan exakt på varandra!';
                 }
             } else if (state.step === 2) {
-                if (Math.abs(lnA - 1) < 0.01) {
-                    note.style.color = COL.success;
-                    note.innerHTML = 'Du hittade basen! <em>a</em> ≈ 2,72 — talet kallas <em>e</em>.';
-                } else {
-                    note.style.color = '';
-                    note.innerHTML = 'Kvoten är just nu ' + fmtDisp(lnA, 2) + ' — ' +
-                        (lnA < 1 ? 'mindre än 1, prova en <strong>större</strong> bas.' : 'större än 1, prova en <strong>mindre</strong> bas.');
-                }
-            } else {
                 if (Math.abs(state.a - Math.E) < 0.005) {
                     note.style.color = COL.success;
-                    note.innerHTML = 'Nu sammanfaller kurvorna exakt — <em>f</em>(<em>x</em>) = <em>f</em>′(<em>x</em>) för alla <em>x</em>.';
+                    note.innerHTML = 'Du hittade basen! Talet kallas <em>e</em> och är ungefär 2,72.';
                 } else {
                     note.style.color = '';
-                    note.innerHTML = 'Tryck på knappen för att se vad som händer när <em>a</em> = <em>e</em>.';
+                    note.innerHTML = 'Kvoten är ' +
+                        (lnA < 1 ? 'mindre än 1. Prova en <strong>större</strong> bas.' : 'större än 1. Prova en <strong>mindre</strong> bas.');
+                }
+            } else {
+                if (Math.abs(state.a - Math.E) < 1e-6) {
+                    note.style.color = COL.success;
+                    note.innerHTML = 'Nu är kurvorna samma kurva: <em>f</em>′(<em>x</em>) = <em>f</em>(<em>x</em>) för alla <em>x</em>.';
+                } else {
+                    note.style.color = '';
+                    note.innerHTML = 'Tryck på knappen för att se vad som händer när <span style="white-space:nowrap"><em>a</em> = <em>e</em></span>.';
                 }
             }
         }
@@ -515,7 +521,6 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-3.4'] = api;
-    window.VISUALISERINGAR['ma3c-3.5'] = api;
+    window.VISUALISERINGAR['ma3c-3.4'] = { mount: function (el) { return mount(el, false); } };
+    window.VISUALISERINGAR['ma3c-3.5'] = { mount: function (el) { return mount(el, true); } };
 })();

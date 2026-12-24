@@ -85,10 +85,9 @@
     };
 
     // ── Layout: huvudscen ──────────────────────────────────────────────
-    var W = 560, H1 = 380, L = 46, R = 16, T = 14, B = 36;
-    var PW = W - L - R, PH = H1 - T - B;
+    // (bredd och höjd räknas ut i mount(), så att texten är läsbar i mobilen)
     var XMIN = -4, XMAX = 4;
-    var S_MAIN = PW / (XMAX - XMIN);   // px per enhet — bas för linsens skala
+    var S_MAIN = 498 / (XMAX - XMIN);   // px per enhet — bas för linsens skala
 
     // ── Layout: linsen (andra, mindre vy) ─────────────────────────────
     var LENS_W = 232, LENS_H = 232, LENS_CX = LENS_W / 2, LENS_CY = LENS_H / 2;
@@ -169,11 +168,24 @@
         var STATUS = null;   // uppdateras överst i update()
 
         function currentFN() { return FUNCS[state.step]; }
+
+        // På en smal skärm får scenen en egen, mindre ritning, så att texten
+        // blir minst 12 px i stället för att krympa med bilden.
+        var W, H1, L, R, T = 14, B, PW, PH, smal;
+        function matt() {
+            var bredd = Math.round(scene.clientWidth || el.clientWidth || 560);
+            smal = bredd > 0 && bredd < 440;
+            if (smal) { W = Math.max(240, bredd); H1 = 300; L = 12; R = 16; B = 24; }
+            else { W = 560; H1 = 380; L = 46; R = 16; B = 36; }
+            PW = W - L - R; PH = H1 - T - B;
+            svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H1);
+            svg.setAttribute('width', W); svg.setAttribute('height', H1);
+        }
         function X(x) { return L + (x - XMIN) / (XMAX - XMIN) * PW; }
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -193,8 +205,6 @@
         card.appendChild(scene);
 
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H1,
-            width: W, height: H1,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv graf med en dragbar punkt på kurvan. ' +
@@ -268,7 +278,7 @@
                'och se vad som händer i linsen.',
             2: 'Nu undersöker vi <em>f</em>(<em>x</em>) = |<em>x</em>| i ' +
                'hörnpunkten <em>x</em> = 0. Dra <em>zoom</em>-glidaren mellan ' +
-               '×5, ×50 och ×200 — ändras formen i linsen?',
+               '×5, ×50 och ×200. Ändras formen i linsen?',
             3: 'Dra punkten längs kurvan <em>f</em>(<em>x</em>) = ' +
                '|<em>x</em>² − 2|. På de flesta ställen rätas linsen ut till en ' +
                'rät linje. Hitta punkterna där den inte gör det.'
@@ -511,15 +521,15 @@
             // Tick-etiketter: x-heltal (hoppa nära punkten), y var gridStep.
             for (i = -4; i <= 4; i++) {
                 if (i === 0) continue;
-                if (Math.abs(i - x0) < 0.5) continue;
+                if (i === 4 || Math.abs(i - x0) < 0.7) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
-                    [String(i)]));
+                    { x: X(i), y: axisY + 17, 'font-size': smal ? 12.5 : 14, 'text-anchor': 'middle', fill: COL.tick },
+                    [String(i).replace('-', '−')]));
             }
             for (yv = Math.ceil(ymin / gs) * gs; yv <= ymax; yv += gs) {
                 if (Math.abs(yv) < 1e-9) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(yv) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y(yv) + 4.5, 'font-size': smal ? 12.5 : 14, 'text-anchor': 'end', fill: COL.tick },
                     [String(yv)]));
             }
 
@@ -541,14 +551,15 @@
 
             // Kurvetikett i lugn yta
             svg.appendChild(svgVarText(
-                { x: X(-3.7), y: Y(ymax * 0.86), 'font-size': 13, 'text-anchor': 'start', fill: COL.curve },
+                { x: axisX - 24, y: Y(ymax * (state.step === 2 ? 0.76 : 0.86)), 'font-size': 14, 'text-anchor': 'end', fill: COL.curve },
                 FN.parts));
 
             // Projektionslinje ner till x-axeln + x0-etikett
             var Px = X(x0), Py = Y(y0);
             g.appendChild(svgEl('line', { x1: Px, y1: Py, x2: Px, y2: axisY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
             svg.appendChild(svgVarText(
-                { x: Px, y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
+                { x: Math.abs(Px - axisX) < 14 ? axisX - 12 : Px, y: axisY + 17, 'font-size': 14,
+                  'text-anchor': Math.abs(Px - axisX) < 14 ? 'end' : 'middle', fill: COL.axis },
                 ['*x', '₀']));
 
             // Lins-indikator: en svag streckad ring runt punkten
@@ -619,11 +630,11 @@
                 var kAvg = (STATUS.L + STATUS.R) / 2;
                 note.style.color = COL.secant;
                 note.innerHTML = 'Vänster- och högerlutningen närmar sig samma värde, ' +
-                    '<em>k</em> ≈ ' + fmtDisp(kAvg, 2) + ' — kurvan är <strong>deriverbar</strong> här.';
+                    '<em>k</em> ≈ ' + fmtDisp(kAvg, 2) + '. Funktionen är <strong>deriverbar</strong> här.';
             } else if (STATUS.state === 'corner') {
                 note.style.color = COL.tangent;
                 note.innerHTML = 'Vänster- och högerlutningen förblir olika (' + fmtDisp(STATUS.L, 2) +
-                    ' och ' + fmtDisp(STATUS.R, 2) + ') hur mycket du än zoomar — kurvan är ' +
+                    ' och ' + fmtDisp(STATUS.R, 2) + ') hur mycket du än zoomar. Funktionen är ' +
                     '<strong>inte deriverbar</strong> här.';
             } else {
                 note.style.color = COL.axis;
@@ -647,11 +658,20 @@
             syncZoomRow();
         }
 
+        matt();
         update();
+        // rita om när bredden ändras (helskärm, vriden telefon)
+        var ro = window.ResizeObserver ? new ResizeObserver(function () {
+            var forra = W;
+            matt();
+            if (W !== forra) update();
+        }) : null;
+        if (ro) ro.observe(scene);
 
         return {
             destroy: function () {
                 stopAnim();
+                if (ro) ro.disconnect();
                 el.innerHTML = '';
             }
         };

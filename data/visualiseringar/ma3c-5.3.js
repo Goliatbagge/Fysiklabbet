@@ -1,6 +1,8 @@
-/* ma3c-5.3.js — visualisering: "Riemann-kläm: arean under kurvan".
+/* ma3c-5.3.js — visualisering: "Från rektanglar till integral".
  * Hör till ma3c-5.3 (arean under en kurva) och ma4-3.2 (areaberäkning med
  * integraler).
+ *
+ * Kortet har klassen vis-stortext (se vis-smal.js).
  *
  * Kärninsikt: integralen är gränsvärdet av en summa av rektangelareor.
  * Vänstersumman approximerar arean med staplar; undersumman (grön) och
@@ -84,8 +86,6 @@
         dash: 'rgba(31,37,48,0.45)',
         exactFill: 'rgba(37,99,201,0.14)'
     };
-    var SUND = 'S_{\\text{under}}';
-    var SOVER = 'S_{\\text{över}}';
 
     // ── Funktionsval ──────────────────────────────────────────────────
     var FUNCS = [
@@ -137,11 +137,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Riemann-kläm: arean under kurvan';
+        title.textContent = 'Från rektanglar till integral';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -202,22 +202,20 @@
 
         // ── Steg-knappar ──────────────────────────────────────────────
         var STEPS = [
-            { n: 1, label: '1 · Rektanglarna' },
-            { n: 2, label: '2 · Över- och undersumma' },
-            { n: 3, label: '3 · Gränsvärdet' }
+            { n: 1, label: '1 · Rektanglar' },
+            { n: 2, label: '2 · För lite och för mycket' },
+            { n: 3, label: '3 · Integralen' }
         ];
         var INSTR = {
-            1: 'Varje rektangel har bredden Δ<em>x</em> och höjden <em>f</em>(<em>x</em>) ' +
-               'vid sin vänsterkant — tillsammans bildar de vänstersumman. ' +
-               '<strong>Gissa arean under kurvan innan du börjar!</strong> Dra sedan i ' +
-               '<em>n</em>-glidaren: fler och smalare rektanglar ger en bättre uppskattning.',
-            2: 'Nu visas både undersumman (grön) och översumman (röd) samtidigt — ' +
-               'röd sticker upp där en stapel missar kurvan. Undersumman är alltid för ' +
-               'låg, översumman alltid för hög: den sanna arean ligger klämd mellan dem. ' +
-               'Dra <em>n</em> och se glipan krympa.',
-            3: 'Låt <em>n</em> gå mot 100 — glipan mellan under- och översumman krymper ' +
-               'mot 0, och båda summorna klämmer in exakt samma tal. Det talet är ' +
-               'integralens värde: den exakta arean under kurvan.'
+            1: 'Varje rektangel har bredden Δ<em>x</em>, och höjden är <em>f</em>(<em>x</em>) ' +
+               'i rektangelns vänstra kant. <strong>Gissa först hur stor arean under grafen ' +
+               'är.</strong> Dra sedan i glidaren för <em>n</em>, som är antalet rektanglar.',
+            2: 'De gröna rektanglarna ryms under grafen, så deras summa är för liten. De röda ' +
+               'når upp över grafen, så deras summa är för stor. Arean ligger mellan de två ' +
+               'summorna. Dra i <em>n</em> och se skillnaden minska.',
+            3: 'Tryck på knappen, så ökar antalet rektanglar till 100. Skillnaden mellan ' +
+               'summorna går mot 0, och båda närmar sig samma tal. Det talet är integralen, ' +
+               'den exakta arean.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -243,8 +241,8 @@
             return { el: span, txt: txt };
         }
         var legCurve = legendItem(COL.curve, curFunc().legendHtml);
-        var legUnder = legendItem(COL.under, 'undersumma');
-        var legOver = legendItem(COL.over, 'översumma');
+        var legUnder = legendItem(COL.under, 'för lite');
+        var legOver = legendItem(COL.over, 'för mycket');
         legend.appendChild(legCurve.el);
         legend.appendChild(legUnder.el);
         legend.appendChild(legOver.el);
@@ -253,7 +251,7 @@
         var playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'lab-btn';
-        playBtn.textContent = 'Låt n → ∞';
+        playBtn.textContent = 'Öka till 100 rektanglar';
         playBtn.addEventListener('click', function () { startAnim(); });
         actions.appendChild(playBtn);
 
@@ -407,12 +405,12 @@
             for (i = 1; i <= 7; i++) {
                 if (Math.abs(i - a) < 0.5 || Math.abs(i - b) < 0.5) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick },
                     [String(i)]));
             }
             for (i = 1; i <= 6; i++) {
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y(i) + 4.5, 'font-size': 13, 'text-anchor': 'end', fill: COL.tick },
                     [String(i)]));
             }
 
@@ -460,7 +458,7 @@
             // Kurvan f(x)
             var d = '', penDown = false, N = 200;
             for (i = 0; i <= N; i++) {
-                var xw = XMIN + (XMAX - XMIN) * i / N;
+                var xw = XMAX * i / N;
                 var yw = fn.f(xw);
                 if (yw <= YMAX + 6 && yw >= YMIN - 6) {
                     d += (penDown ? 'L' : 'M') + X(xw).toFixed(1) + ' ' + Y(yw).toFixed(1) + ' ';
@@ -476,7 +474,7 @@
             // varken kurvan (som ligger högt där) eller staplarna (som
             // slutar vid b) förekommer, oavsett vald funktion eller n.
             svg.appendChild(svgVarText(
-                { x: X(b + 0.35), y: Y(1.0), 'font-size': 13, 'text-anchor': 'start', fill: COL.curve },
+                { x: X(b + 0.35), y: Y(1.0), 'font-size': 14.5, 'text-anchor': 'start', fill: COL.curve },
                 ['*y', ' = ', '*f', '(', '*x', ')']));
 
             // Dashade gränslinjer vid a och b, upp till kurvan
@@ -490,7 +488,7 @@
                 var xp = X(o.v);
                 svg.appendChild(svgEl('line', { x1: xp, y1: axisY - 4, x2: xp, y2: axisY + 4, stroke: COL.axis, 'stroke-width': 1.3 }));
                 svg.appendChild(svgVarText(
-                    { x: xp, y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
+                    { x: o.v === 0 ? xp - 6 : xp, y: axisY + 17, 'font-size': 14.5, 'text-anchor': o.v === 0 ? 'end' : 'middle', fill: COL.axis },
                     [o.tag]));
             });
         }
@@ -506,22 +504,19 @@
             if (state.step === 1) {
                 formelA.style.color = COL.under;
                 katexInto(formelA,
-                    'S_n = \\sum_{i=0}^{' + (n - 1) + '} f(x_i)\\,\\Delta x \\approx ' +
-                    leftTex + '\\ \\text{a.e.}');
+                    '\\text{Arean} \\approx ' + leftTex + '\\ \\text{a.e.}');
             } else if (state.step === 2) {
                 formelA.style.color = COL.axis;
-                katexInto(formelA, underTex + '\\ \\text{a.e.} \\ \\le\\ A\\ \\le\\ ' + overTex + '\\ \\text{a.e.}');
+                katexInto(formelA, underTex + '\\ <\\ \\text{arean}\\ <\\ ' + overTex);
                 formelB.style.color = COL.diff;
-                katexInto(formelB, '\\Delta S = ' + SOVER + ' - ' + SUND + ' = ' + diffTex + '\\ \\text{a.e.}');
+                katexInto(formelB, '\\text{Skillnad: } ' + diffTex);
             } else {
                 var aStr = fmt(fn.a, 0), bStr = fmt(fn.b, 0), exactTex = fmtTex(fn.exact, 2);
                 formelA.style.color = COL.curve;
-                katexInto(formelA, '\\int_{' + aStr + '}^{' + bStr + '} ' + fn.integrandTex + '\\,dx = ' + exactTex);
+                katexInto(formelA, '\\int_{' + aStr + '}^{' + bStr + '} ' + fn.integrandTex + '\\,dx ' + (fn.exact % 1 ? '\\approx ' : '= ') + exactTex);
                 formelB.style.color = COL.diff;
-                katexInto(formelB, '\\Delta S = ' + diffTex + '\\ \\text{a.e.}\\ \\xrightarrow{n\\,\\to\\,\\infty}\\ 0');
-                note.innerHTML = '∫ är ett utdraget S — tecknet betyder <em>summa</em>. Både undersumman och ' +
-                    'översumman krymper mot samma tal när <em>n</em> → ∞: det talet är integralens värde, ' +
-                    'arean under kurvan.';
+                katexInto(formelB, '\\text{Skillnad: } ' + diffTex);
+                note.innerHTML = 'Integraltecknet ∫ är ett utdraget S, som i ordet summa.';
             }
         }
 

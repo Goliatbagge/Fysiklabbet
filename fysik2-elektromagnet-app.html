@@ -380,7 +380,7 @@
                         <span className="fnum">{'≈'} {fmtB(B)} mT</span>
                     </div>
                     <div style={{ color: 'var(--lab-ink-muted)', fontSize: 12.5, lineHeight: 1.45, maxWidth: 300 }}>
-                        <em>μ</em><sub>0</sub> = 4<em>π</em> · 10<sup>−7</sup> T·m/A. Fältet inuti spolen, utan järnkärna.
+                        <em>μ</em><sub>0</sub> = 4<em>π</em> · 10<sup>−7</sup> T·m/A. Fältet inuti spolen, utan järnkärna.
                         {core === 'jarn' && <React.Fragment> Med järnkärnan blir det ungefär tio gånger starkare, cirka {fmtB(B * KARNA)} mT.</React.Fragment>}
                         {ac && <React.Fragment> Vid växelström är <em>I</em> strömmens toppvärde.</React.Fragment>}
                     </div>
@@ -1589,7 +1589,7 @@
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Elektromagneten</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
-                            En spole med 600 varv koppartråd ligger på bänken, kopplad till ett nätaggregat. Slå på strömmen så
+                            En spole med 600 varv koppartråd ligger på bänken, kopplad till ett nätaggregat. Slå på strömmen så
                             blir spolen en <strong>elektromagnet</strong>: kompassnålarna runt den svänger in sig i ett fält som ser ut
                             precis som en stavmagnets. Flytta provkompassen för att mäta flödestätheten <em>B</em>, dra i spolen, stoppa
                             in en järnkärna och se gemen dras till, och vänd strömmen så byter nordändan och sydändan plats.
@@ -1745,22 +1745,22 @@
                                 <span>Bra att veta om simuleringen</span><span style={{ color: 'var(--lab-ink-muted)' }}>+</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)', paddingLeft: 18, listStyle: 'disc' }}>
-                                <li>Spolen är 10 cm lång och 3,2 cm i diameter. Fältet räknas fram ur alla varvens bidrag,
+                                <li>Spolen är 10 cm lång och 3,2 cm i diameter. Fältet räknas fram ur alla varvens bidrag,
                                     så mitt i spolen blir <em>B</em> nästan lika stort som formeln för en lång rak spole ger.
                                     Formeln gäller bara inuti spolen; utanför blir fältet snabbt svagare.</li>
-                                <li>Kompassnålarna känner också av jordens magnetfält, cirka 0,016 mT mot norr. När strömmen är
+                                <li>Kompassnålarna känner också av jordens magnetfält, cirka 0,016 mT mot norr. När strömmen är
                                     avslagen pekar alla nålar därför mot norr, och långt från en svag spole tar jordfältet över.</li>
                                 <li>En stavmagnet och en spole med samma form har precis samma fält utanför. Inuti magneten går
                                     fältlinjerna från sydändan till nordändan, precis som inuti spolen.</li>
-                                <li>Ett gem börjar glida mot spolen när flödestätheten där det ligger är minst 2,5 mT, och det
-                                    släpper först när fältet vid spolens ände sjunker under 1 mT: ett gem som redan sitter fast
+                                <li>Ett gem börjar glida mot spolen när flödestätheten där det ligger är minst 2,5 mT, och det
+                                    släpper först när fältet vid spolens ände sjunker under 1 mT: ett gem som redan sitter fast
                                     hålls kvar av ett svagare fält än det som krävs för att dra det till sig. Gränserna är valda
                                     för att effekten ska synas och beror i verkligheten på gemets massa och friktionen mot bänken.
                                     Järnkärnan är av mjukt järn, som nästan inte behåller någon magnetism, så gemen släpper även
                                     med kärnan i när strömmen slås av.</li>
                                 <li>Järnkärnans förstärkning är satt till tio gånger. Det är rimligt för en kort, rak järnstav;
                                     en sluten järnkärna, som i en transformator, kan förstärka tusentals gånger.</li>
-                                <li>Växelströmmen går i slow motion, 0,35 perioder per sekund. Elnätets ström har frekvensen 50 Hz
+                                <li>Växelströmmen går i slow motion, 0,35 perioder per sekund. Elnätets ström har frekvensen 50 Hz
                                     och byter alltså riktning 100 gånger per sekund.</li>
                             </ul>
                         </details>

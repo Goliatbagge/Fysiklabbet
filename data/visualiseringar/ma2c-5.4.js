@@ -24,6 +24,9 @@
  * avstånd ∝ lg(värde), så addition/subtraktion av sträckor = addition/
  * subtraktion av logaritmer.
  *
+ * Kortet har klassen vis-stortext (se vis-smal.js): talen på linjalerna är
+ * märkta med data-skala, så att de som inte ryms i mobilen göms.
+ *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
  * ma3c-2.3.js / graf.js).
  * API: window.VISUALISERINGAR['<id>'] = { mount(el) → { destroy() } }.
@@ -163,7 +166,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -194,7 +197,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv räknesticka: två log-graderade linjaler. Dra i den ' +
-                'övre linjalen eller markören för att multiplicera, eller dra flaggorna ' +
+                'övre linjalen eller markören för att multiplicera, eller dra pilarna ' +
                 'för att dividera eller upphöja till en potens.'
         });
         svg.classList.add('lab-graf-svg');
@@ -255,18 +258,18 @@
             { n: 4, label: '4 · Potenslagen' }
         ];
         var INSTR = {
-            1: 'Dra i den <em>övre</em> linjalen tills dess 1:a hamnar över talet <em>a</em> ' +
-               'på den undre — dra sedan den röda markören till talet <em>b</em> på den övre ' +
-               'linjalen. Var pekar markören på den undre linjalen?',
-            2: 'Fundera först: varför sitter markeringarna tätare ju närmare 10 de kommer? ' +
-               'Tryck sedan på knappen nedan för att se varför stickan fungerar — ' +
-               '<em>sträckor läggs i rad</em>.',
-            3: 'Ställ täljaren <em>a</em> på den undre linjalen (dra den gröna flaggan) och ' +
-               'nämnaren <em>b</em> (dra den blå flaggan). Den övre linjalen glider automatiskt ' +
-               'så att dess rödmarkerade 1:a hamnar precis vid svaret <em>a</em>/<em>b</em>.',
-            4: 'Dra den gröna flaggan till talet <em>a</em> och välj exponenten <em>n</em>. ' +
-               'Segmentet lg <em>a</em> kopieras <em>n</em> gånger i rad och landar vid ' +
-               '<em>a</em><sup><em>n</em></sup> (röd flagga).'
+            1: 'Dra den <em>övre</em> linjalen tills dess etta hamnar över talet <em>a</em> ' +
+               'på den undre. Dra sedan den röda markören till talet <em>b</em> på den övre ' +
+               'linjalen. Vilket tal pekar markören på nedtill?',
+            2: 'Den gröna och den blå sträckan ligger i rad. Hur lång är den röda, jämfört med ' +
+               'dem? Fundera också på varför talen sitter tätare ju närmare 10 de kommer. ' +
+               'Tryck sedan på knappen nedan.',
+            3: 'Dra den gröna pilen till täljaren <em>a</em> och den blå pilen till nämnaren ' +
+               '<em>b</em> på den undre linjalen. Den övre linjalen följer med, så att dess röda ' +
+               'etta visar kvoten av <em>a</em> och <em>b</em>.',
+            4: 'Dra den gröna pilen till talet <em>a</em> och välj exponenten <em>n</em>. ' +
+               'Sträckan lg <em>a</em> läggs <em>n</em> gånger i rad och slutar vid ' +
+               '<em>a</em><sup><em>n</em></sup>, där den röda pilen står.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -308,9 +311,9 @@
             span.appendChild(txt);
             return span;
         }
-        var legA = legendItem(COL.segA, 'grönt = <em>lg</em> av första talet');
-        var legB = legendItem(COL.segB, 'blått = <em>lg</em> av andra talet');
-        var legR = legendItem(COL.segTotal, 'rött = <em>lg</em> av resultatet');
+        var legA = legendItem(COL.segA, 'grönt = lg av första talet');
+        var legB = legendItem(COL.segB, 'blått = lg av andra talet');
+        var legR = legendItem(COL.segTotal, 'rött = lg av resultatet');
         legend.appendChild(legA);
         legend.appendChild(legB);
         legend.appendChild(legR);
@@ -378,14 +381,14 @@
                 if (!isFinite(v)) return;
                 set(v);
                 if (from !== 'slider') slider.value = get();
-                if (from !== 'field') field.value = fmt(get(), 1).replace(',', '.');
+                if (from !== 'field') field.value = fmt(get(), 2).replace(',', '.');
                 paint();
                 update();
             }
             slider.addEventListener('input', function () { apply(parseFloat(slider.value), 'slider'); });
             field.addEventListener('input', function () { apply(parseFloat(String(field.value).replace(',', '.')), 'field'); });
             field.addEventListener('blur', function () {
-                field.value = fmt(get(), 1).replace(',', '.');
+                field.value = fmt(get(), 2).replace(',', '.');
             });
             paint();
             lbl.appendChild(slider);
@@ -396,7 +399,7 @@
                 row: row,
                 sync: function () {
                     slider.value = get();
-                    field.value = fmt(get(), 1).replace(',', '.');
+                    field.value = fmt(get(), 2).replace(',', '.');
                     paint();
                 }
             };
@@ -469,7 +472,7 @@
             }));
             TICKS.forEach(function (v) {
                 var x = xFor(v);
-                if (x < -30 || x > W + 30) return;
+                if (x > W - 4) return;          // utanför bilden
                 var isHi = highlightTick != null && Math.abs(v - highlightTick) < 1e-9;
                 var col = isHi ? COL.segTotal : COL.axis;
                 g.appendChild(svgEl('line', {
@@ -478,12 +481,13 @@
                 }));
                 var ly = side === 'above' ? upperLabelY : lowerLabelY;
                 g.appendChild(svgVarText(
-                    { x: x, y: ly, 'font-size': isHi ? 12.5 : 11, 'text-anchor': 'middle', fill: col, 'font-weight': isHi ? '700' : '400' },
+                    { x: Math.min(x, W - 10), y: ly, 'font-size': 14, 'data-skala': side, 'text-anchor': 'middle', fill: col, 'font-weight': isHi ? '700' : '400' },
                     [fmt(v, 1)]));
+                if (isHi || v === 10) g.lastChild.setAttribute('data-forst', '');
             });
             MINOR.forEach(function (v) {
                 var x = xFor(v);
-                if (x < -10 || x > W + 10) return;
+                if (x > W - 4) return;
                 g.appendChild(svgEl('line', {
                     x1: x, y1: y + rulerH * 0.22, x2: x, y2: y + rulerH * 0.78,
                     stroke: COL.axis, 'stroke-width': 1, opacity: 0.35
@@ -602,21 +606,34 @@
         }
 
         // ── Formler ───────────────────────────────────────────────────────
+        // = när det visade värdet är exakt, annars ≈
+        function lika(v) { return Math.abs(v - +v.toFixed(2)) < 1e-9 ? ' = ' : ' \\approx '; }
+        // Räkning med avrundade logaritmer: visad räkning och visat svar jämförs
+        function lika3(raknat, v) { return Math.abs(raknat - +v.toFixed(3)) < 1e-9 ? ' = ' : ' \\approx '; }
+        function r3(v) { return +v.toFixed(3); }
+        // lg 1 = 0 och lg 10 = 1 är exakta och skrivs utan decimaler
+        function hel(v) { return Math.abs(v - Math.round(v)) < 1e-9; }
+        function lgTal(v) { return hel(v) ? String(Math.round(v)) : fmtFixTex(v, 3); }
+        function tecken() {
+            for (var i = 0; i < arguments.length; i++) if (!hel(arguments[i])) return ' \\approx ';
+            return ' = ';
+        }
         function updateFormulas() {
             if (state.step <= 2) {
                 var a = state.a, b = state.b, ab = a * b;
                 var lgA = Math.log10(a), lgB = Math.log10(b);
-                katexInto(formelReadout, fmtTex(a, 2) + ' \\cdot ' + fmtTex(b, 2) + ' = ' + fmtTex(ab, 2));
-                katexInto(formelSegA, '\\lg ' + fmtTex(a, 2) + ' \\approx ' + fmtFixTex(lgA, 2));
-                katexInto(formelSegB, '\\lg ' + fmtTex(b, 2) + ' \\approx ' + fmtFixTex(lgB, 2));
+                katexInto(formelReadout, fmtTex(a, 2) + ' \\cdot ' + fmtTex(b, 2) + lika(ab) + fmtTex(ab, 2));
+                katexInto(formelSegA, '\\lg ' + fmtTex(a, 2) + tecken(lgA) + lgTal(lgA));
+                katexInto(formelSegB, '\\lg ' + fmtTex(b, 2) + tecken(lgB) + lgTal(lgB));
                 if (state.step === 2 && state.revealed) {
                     katexInto(formelCombined,
                         '\\lg(' + fmtTex(a, 2) + '\\cdot ' + fmtTex(b, 2) + ') = \\lg ' + fmtTex(a, 2) +
-                        ' + \\lg ' + fmtTex(b, 2) + ' \\approx ' + fmtFixTex(lgA, 2) + ' + ' + fmtFixTex(lgB, 2) +
-                        ' = ' + fmtFixTex(lgA + lgB, 2) + ' = \\lg ' + fmtTex(ab, 2));
-                    note.innerHTML = 'Skalan är logaritmisk: samma FÖRHÅLLANDE (kvot) mellan två tal ' +
-                        'ger alltid samma sträcka. Från 1 till 2 är kvoten 2 — lång sträcka. Från 9 ' +
-                        'till 10 är kvoten bara 1,11 — kort sträcka. Därför trängs talen ihop mot slutet.';
+                        ' + \\lg ' + fmtTex(b, 2) + tecken(lgA, lgB) + lgTal(lgA) + ' + ' + lgTal(lgB) +
+                        lika3(r3(lgA) + r3(lgB), lgA + lgB) + lgTal(lgA + lgB) + tecken(lgA + lgB) + '\\lg ' + fmtTex(ab, 2));
+                    note.innerHTML = 'Talet <em>x</em> sitter på avståndet lg <em>x</em> från ettan. När två ' +
+                        'sträckor läggs i rad adderas logaritmerna, och då multipliceras talen. ' +
+                        'Från 1 till 2 ökar logaritmen med 0,301 men från 9 till 10 bara med 0,046. ' +
+                        'Därför sitter talen tätare mot slutet.';
                 } else {
                     formelCombined.textContent = '';
                     note.textContent = '';
@@ -624,27 +641,27 @@
             } else if (state.step === 3) {
                 var dA = state.divA, dB = state.divB, q = dA / dB;
                 var lgDA = Math.log10(dA), lgDB = Math.log10(dB);
-                katexInto(formelReadout, '\\dfrac{' + fmtTex(dA, 2) + '}{' + fmtTex(dB, 2) + '} = ' + fmtTex(q, 2));
-                katexInto(formelSegA, '\\lg ' + fmtTex(dA, 2) + ' \\approx ' + fmtFixTex(lgDA, 2));
-                katexInto(formelSegB, '\\lg ' + fmtTex(dB, 2) + ' \\approx ' + fmtFixTex(lgDB, 2));
+                katexInto(formelReadout, '\\dfrac{' + fmtTex(dA, 2) + '}{' + fmtTex(dB, 2) + '}' + lika(q) + fmtTex(q, 2));
+                katexInto(formelSegA, '\\lg ' + fmtTex(dA, 2) + tecken(lgDA) + lgTal(lgDA));
+                katexInto(formelSegB, '\\lg ' + fmtTex(dB, 2) + tecken(lgDB) + lgTal(lgDB));
                 katexInto(formelCombined,
                     '\\lg\\dfrac{' + fmtTex(dA, 2) + '}{' + fmtTex(dB, 2) + '} = \\lg ' + fmtTex(dA, 2) +
-                    ' - \\lg ' + fmtTex(dB, 2) + ' \\approx ' + fmtFixTex(lgDA, 2) + ' - ' + fmtFixTex(lgDB, 2) +
-                    ' = ' + fmtFixTex(lgDA - lgDB, 2) + ' = \\lg ' + fmtTex(q, 2));
-                note.innerHTML = 'Den blå längden (lg <em>b</em>) tas bort från slutet av den gröna ' +
-                    '(lg <em>a</em>) — det som blir kvar är lg(<em>a</em>/<em>b</em>).';
+                    ' - \\lg ' + fmtTex(dB, 2) + tecken(lgDA, lgDB) + lgTal(lgDA) + ' - ' + lgTal(lgDB) +
+                    lika3(r3(lgDA) - r3(lgDB), lgDA - lgDB) + lgTal(lgDA - lgDB) + tecken(lgDA - lgDB) + '\\lg ' + fmtTex(q, 2));
+                note.innerHTML = 'Den blå sträckan, lg <em>b</em>, tas bort från slutet av den gröna, ' +
+                    'lg <em>a</em>. Det som blir kvar är logaritmen av kvoten.';
             } else if (state.step === 4) {
                 var pA = state.powA, n = state.n, res = Math.pow(pA, n);
                 var lgPA = Math.log10(pA);
-                katexInto(formelReadout, fmtTex(pA, 2) + '^{' + n + '} = ' + fmtTex(res, 2));
-                katexInto(formelSegA, '\\lg ' + fmtTex(pA, 2) + ' \\approx ' + fmtFixTex(lgPA, 2));
+                katexInto(formelReadout, fmtTex(pA, 2) + '^{' + n + '}' + lika(res) + fmtTex(res, 2));
+                katexInto(formelSegA, '\\lg ' + fmtTex(pA, 2) + tecken(lgPA) + lgTal(lgPA));
                 formelSegB.textContent = '';
                 katexInto(formelCombined,
-                    '\\lg(' + fmtTex(pA, 2) + '^{' + n + '}) = ' + n + ' \\cdot \\lg ' + fmtTex(pA, 2) +
-                    ' \\approx ' + n + ' \\cdot ' + fmtFixTex(lgPA, 2) + ' = ' + fmtFixTex(n * lgPA, 2) +
-                    ' = \\lg ' + fmtTex(res, 2));
-                note.innerHTML = 'Segmentet lg <em>a</em> upprepas <em>n</em> gånger i rad — därför blir ' +
-                    'lg(<em>a<sup>n</sup></em>) = <em>n</em> · lg <em>a</em>.';
+                    '\\lg ' + fmtTex(pA, 2) + '^{' + n + '} = ' + n + ' \\cdot \\lg ' + fmtTex(pA, 2) +
+                    tecken(lgPA) + n + ' \\cdot ' + lgTal(lgPA) + lika3(n * r3(lgPA), n * lgPA) + lgTal(n * lgPA) +
+                    tecken(n * lgPA) + '\\lg ' + fmtTex(res, 2));
+                note.innerHTML = 'Sträckan lg <em>a</em> ligger <em>n</em> gånger i rad. Därför är ' +
+                    'lg <em>a<sup>n</sup></em> = <em>n</em> · lg <em>a</em>.';
             }
         }
 

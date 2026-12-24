@@ -35,8 +35,11 @@
     <script>document.write('<scr' + 'ipt src="data/ovningsblad.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="data/visualiseringar/index.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="hjalpmedel.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="exakta-svar.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="graf.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="radbrytning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="formelpassning.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
+    <script>document.write('<scr' + 'ipt src="vis-smal.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="prefixtabell.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <script>document.write('<scr' + 'ipt src="handskrift.js?v=' + window.__CB + '"></scr' + 'ipt>');</script>
     <!-- Teori, övningar och exit tickets hämtas per avsnitt (data/delar/), se avsnitt-laddare.js -->
@@ -141,13 +144,6 @@
                     '$1<span class="delupp-bokstav">$2)&nbsp;$3</span>')
                 .replace(/(^|[\s>;])([a-h])\)(?:&nbsp;|\u00a0|[ \t])(?=[0-9A-Za-zÅÄÖåäöÉé])/g,
                     '$1$2)&nbsp;')
-                // Tal + procent/promille: hårt mellanslag, så att "100" och "%"
-                // aldrig hamnar på var sin rad (påpekat 2026-11-09 i ma1c-3.2). En
-                // inline-formel före tecknet ("$p$ %") är en inline-ruta, och där
-                // räcker inte NBSP: den limmas ihop med tecknet i en nowrap-span.
-                .replace(/(\d)(?:[ \t]|&nbsp;|\u00a0)+([%‰])/g, '$1&nbsp;$2')
-                .replace(/(@@LABMATH(\d+)@@)(?:[ \t]|&nbsp;|\u00a0)+([%‰])/g, (m, ph, i, t) =>
-                    tokens[+i].startsWith('$$') ? m : '<span class="math-paren">' + ph + '&nbsp;' + t + '</span>')
                 // Parentes + formel och formel + bindestreck + efterled limmas ihop
                 // mot platshållarna, aldrig mot den återställda texten. Ett mönster
                 // som letar "$…$" i löptext vet inte vilka dollartecken som öppnar
@@ -159,6 +155,9 @@
                     tokens[+i].startsWith('$$') ? m : '<span class="math-paren">(' + sp + ph + '</span>')
                 .replace(/(@@LABMATH(\d+)@@)-([a-zA-Zåäöé]+)/g, (m, ph, i, w) =>
                     tokens[+i].startsWith('$$') ? m : '<span class="var-compound">' + ph + '-' + w + '</span>')).join('');
+            // Tal + enhet hålls ihop, och luckan mellan deluppgifter ger inget
+            // indrag efter en radbrytning (radbrytning.js, delas av sidorna).
+            html = window.RADBRYTNING.hallIhop(html, tokens);
             html = html.replace(/@@LABMATH(\d+)@@/g, (_, i) => tokens[+i]);
             // Skydda attributvärden (data-tip="…<em>s-t</em>-graf…") från
             // nowrap-omslagen nedan: en <span class="…"> inuti ett attribut
@@ -2215,6 +2214,18 @@
                     const film = ctl.filmIFokus && ctl.filmIFokus();
                     const low = film ? py > vh * 0.50 : py > vh * 0.80;
                     const before = overlay.scrollTop;
+                    // En tankebubbla ligger under raden pennan står på: håll
+                    // hela bubblan ovanför kontrollisten (och under överkanten).
+                    const bub = ctl.bubbla && ctl.bubbla();
+                    if (bub) {
+                        const bar = overlay.querySelector('.lab-pres-bar');
+                        const ned = (bar ? Math.min(vh, bar.getBoundingClientRect().top) : vh) - 8;
+                        const d = Math.min(Math.max(0, bub.botten - ned), bub.topp - 8);
+                        if (Math.abs(d) > 1) overlay.scrollTop += (d < 0 ? -1 : 1) * Math.max(1, Math.abs(d) * 0.12);
+                        if (ctl.skriver() || overlay.scrollTop !== before)
+                            hkRaf.current = requestAnimationFrame(tick);
+                        return;
+                    }
                     if (low) overlay.scrollTop += Math.max(1, (py - vh * 0.45) * 0.10);
                     if (ctl.skriver() || (low && overlay.scrollTop !== before))
                         hkRaf.current = requestAnimationFrame(tick);
@@ -2235,7 +2246,11 @@
             };
             const prev = () => {
                 const ctl = curHkCtl();
-                if (ctl && !ctl.vidStart()) { ctl.forra(); return; }
+                if (ctl && !ctl.vidStart()) {
+                    ctl.forra();
+                    if (!fsHkWrap() && ctl.bubbla) followHk(ctl);
+                    return;
+                }
                 cancelAnimationFrame(hkRaf.current);
                 setStep(s => Math.max(s - 1, 0));
             };
@@ -2704,7 +2719,9 @@
             return (
                 <div className={'lab-pres' + (chrome ? ' chrome-on' : '')
                         + (step === 0 ? ' at-title' : '') + (ready ? ' is-ready' : '')}
-                    style={{ '--pres-skala': textScale, '--pres-bredd': presBredd }}
+                    style={{ '--pres-skala': textScale, '--pres-bredd': presBredd,
+                        // Titelbildens teckenstorlek anpassas efter det längsta ordet.
+                        '--langsta-ord': Math.max(...plainTitle(title).split(/[\s-]+/).map(o => o.length)) }}
                     ref={overlayRef} onMouseMove={pokeChrome} onClick={onStageClick}
                     role="dialog" aria-label={I18N.t('Presentationsläge:') + ' ' + plainTitle(title)}>
                     <div className="lab-pres-progress" aria-hidden="true">
@@ -2881,16 +2898,21 @@
             return Number((x * (1 + 1e-10)).toPrecision(n));
         }
 
+        // Matematikens svar har passerat EXAKTA_SVAR.klassa (exakta-svar.js) och
+        // bär exakt: true/false. Ett exakt svar rättas utan marginal och kan
+        // få domen 'avrundat' eller 'nara'. Fysikens svar har inget exakt.
         // expected.ignoreSign: true godtar både +värdet och −värdet (t.ex. en
         // laddning där frågan bara gäller storleken men svaret anger tecknet).
         function checkAnswer(input, expected) {
             if (!expected || typeof expected.value !== 'number') return null;
-            const p = parseAnswerParts(input);
+            const text = typeof expected.exakt === 'boolean' ? EXAKTA_SVAR.forbered(input, expected) : input;
+            const p = parseAnswerParts(text);
             if (!p) return 'unparseable';
             if (expected.ignoreSign) {
-                const utanTecken = input.replace(/^(\s*\(?)\s*[-−–]\s*/, '$1');
+                const utanTecken = text.replace(/^(\s*\(?)\s*[-−–]\s*/, '$1');
                 return checkAnswer(utanTecken, { ...expected, value: Math.abs(expected.value), ignoreSign: false });
             }
+            if (expected.exakt) return EXAKTA_SVAR.dom(p, expected.value, expected.tol, expected.unit);
             const num = p.value;
             const tol = typeof expected.tol === 'number' ? expected.tol : 0.02;
             const abs = Math.abs(expected.value);
@@ -2978,25 +3000,30 @@
         // lösning som ingen annan ruta redan tagit, och alla lösningar ska
         // finnas med ('ofullstandig' när det skrivna stämmer men någon
         // saknas). Ger null när alla fält är tomma.
+        // Exakta svar jämförs utan marginal; ett nästan rätt tal får 'nara'.
         function checkDelsvarMangd(falt, d) {
             const kvar = d.values.slice();
-            const traff = v => kvar.findIndex(e => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001));
+            const nara = (v, e) => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001);
+            const traff = v => kvar.findIndex(e => d.exakt ? EXAKTA_SVAR.lika(v, e) : nara(v, e));
             let ifyllda = 0, allaRatt = true, otolkbar = false;
             const domar = falt.map(f => {
                 if (!f.trim()) return null;
                 ifyllda++;
-                const tal = tolkaLosningar(f);
+                const tal = tolkaLosningar(typeof d.exakt === 'boolean' ? EXAKTA_SVAR.forbered(f, d) : f);
                 if (!tal) { otolkbar = true; return 'unparseable'; }
-                let ratt = true;
+                let dom = 'correct';
                 for (const v of tal) {
                     const i = traff(v);
-                    if (i < 0) ratt = false; else kvar.splice(i, 1);
+                    if (i >= 0) kvar.splice(i, 1);
+                    else if (d.exakt && dom !== 'wrong' && kvar.some(e => nara(v, e))) dom = 'nara';
+                    else dom = 'wrong';
                 }
-                if (!ratt) allaRatt = false;
-                return ratt ? 'correct' : 'wrong';
+                if (dom === 'wrong') allaRatt = false;
+                return dom;
             });
             if (!ifyllda) return null;
-            const r = otolkbar ? 'unparseable' : !allaRatt ? 'wrong' : kvar.length ? 'ofullstandig' : 'correct';
+            const r = otolkbar ? 'unparseable' : !allaRatt ? 'wrong'
+                : domar.includes('nara') ? 'nara' : kvar.length ? 'ofullstandig' : 'correct';
             return { r, falt: domar };
         }
         function checkDelsvar(input, d) {
@@ -3010,7 +3037,8 @@
         // intervall, så skrivsättet spelar ingen roll: "-2 > x" är samma sak
         // som "x < −2", <= samma som ≤, och 1,5 samma som 1.5. Ett villkor kan
         // vara ensidigt (x ≥ 3) eller dubbelt (−2 < x ≤ 5). Bokstaven för
-        // variabeln rättas inte.
+        // variabeln rättas inte. gransFri: true godkänner både < och ≤, för frågor
+        // om var en funktion växer eller avtar (x < 1 och x ≤ 1 är båda rätt).
         function tolkaVillkor(text) {
             const s = text.replace(/[−–—]/g, '-')
                 .replace(/<=|=</g, '≤').replace(/>=|=>/g, '≥')
@@ -3060,7 +3088,7 @@
         function checkOlikhet(falt, d) {
             const facit = tolkaVillkorLista(d.olikhet) || [];
             const tol = d.tol || 0.01;
-            const lika = (a, b) => a === b || Math.abs(a - b) <= Math.max(Math.abs(b) * tol, 0.001);
+            const lika = (a, b) => a === b || (d.exakt ? EXAKTA_SVAR.lika(a, b) : Math.abs(a - b) <= Math.max(Math.abs(b) * tol, 0.001));
             const ensidigVand = (v, e) =>
                 (isFinite(v.hi) && !isFinite(v.lo) && !isFinite(e.hi) && lika(v.hi, e.lo)) ||
                 (isFinite(v.lo) && !isFinite(v.hi) && !isFinite(e.lo) && lika(v.lo, e.hi));
@@ -3070,11 +3098,11 @@
             const domar = falt.map(f => {
                 if (!f.trim()) return null;
                 ifyllda++;
-                const lista = tolkaVillkorLista(f);
+                const lista = tolkaVillkorLista(typeof d.exakt === 'boolean' ? EXAKTA_SVAR.forbered(f, d) : f);
                 if (!lista) return 'unparseable';
                 let dom = 'correct';
                 for (const v of lista) {
-                    const i = kvar.findIndex(e => lika(v.lo, e.lo) && lika(v.hi, e.hi) && v.loIn === e.loIn && v.hiIn === e.hiIn);
+                    const i = kvar.findIndex(e => lika(v.lo, e.lo) && lika(v.hi, e.hi) && (d.gransFri || (v.loIn === e.loIn && v.hiIn === e.hiIn)));
                     let denna;
                     if (i >= 0) { kvar.splice(i, 1); denna = 'correct'; }
                     else if (kvar.some(e => lika(v.lo, e.lo) && lika(v.hi, e.hi))) denna = 'tecken';
@@ -3104,26 +3132,38 @@
         function checkTupler(falt, d) {
             const N = d.etiketter.length;
             const kvar = d.tupler.slice();
-            const lika = (v, e) => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001);
+            const nara = (v, e) => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001);
+            const lika = d.exakt ? EXAKTA_SVAR.lika : nara;
             const rader = [];
             for (let k = 0; k < falt.length; k += N) rader.push(falt.slice(k, k + N));
             let ifyllda = 0;
             const domar = rader.map(rad => {
                 if (rad.every(f => !f.trim())) return null;
                 ifyllda++;
-                const tal = rad.map(f => { const p = parseAnswerParts(f.replace(/[a-zA-Zåäö₀-₉]+\s*=/g, ' ')); return p ? p.value : null; });
+                const tal = rad.map(f => { const p = parseAnswerParts((typeof d.exakt === 'boolean' ? EXAKTA_SVAR.forbered(f, d) : f).replace(/[a-zA-Zåäö₀-₉]+\s*=/g, ' ')); return p ? p.value : null; });
                 if (tal.some(v => v === null)) return 'unparseable';
                 const i = kvar.findIndex(t => t.every((e, c) => lika(tal[c], e)));
-                if (i < 0) return 'wrong';
+                if (i < 0) return d.exakt && kvar.some(t => t.every((e, c) => nara(tal[c], e))) ? 'nara' : 'wrong';
                 kvar.splice(i, 1);
                 return 'correct';
             });
             if (!ifyllda) return null;
             const r = domar.includes('unparseable') ? 'unparseable'
                 : domar.includes('wrong') ? 'wrong'
+                : domar.includes('nara') ? 'nara'
                 : kvar.length ? 'ofullstandig' : 'correct';
             // Rutornas dom: varje ruta i en rad får radens dom.
             return { r, falt: falt.map((_, j) => domar[Math.floor(j / N)]) };
+        }
+        // Besked när ett exakt svar är avrundat eller nästan rätt
+        function ExaktBesked({ dom }) {
+            if (dom === 'avrundat') return (
+                <span className="lab-ovning-feedback is-varning">Nästan. Det ser ut som ett avrundat värde, men här ska svaret vara exakt. Skriv alla siffror.</span>
+            );
+            if (dom === 'nara') return (
+                <span className="lab-ovning-feedback is-wrong">✗ Nära, men inte rätt. Här ska svaret vara exakt, så kontrollera uträkningen.</span>
+            );
+            return null;
         }
         // Med svarsfält per deluppgift är frågans gamla instruktion ("Ange
         // tiden (b) som ditt numeriska svar …") överflödig. Meningen tas
@@ -3253,7 +3293,9 @@
             );
         }
 
-        function Ovning({ uppgift, index, total, fysik }) {
+        function Ovning({ uppgift: radata, index, total, fysik }) {
+            // Utan exakta-svar.js (laddningsfel) rättas allt med marginal, som förut
+            const uppgift = fysik || !window.EXAKTA_SVAR ? radata : EXAKTA_SVAR.klassa(radata);
             const isMC = Array.isArray(uppgift.choices) && typeof uppgift.correct === 'number';
             const [answer, setAnswer] = useState('');
             const [selected, setSelected] = useState(null); // för flerval: index av valt alternativ
@@ -3382,8 +3424,8 @@
 
             const inputClass = 'lab-ovning-answer-input'
                 + (feedback === 'correct' ? ' is-correct' : '')
-                + (feedback === 'wrong' ? ' is-wrong' : '')
-                + (feedback === 'vardesiffror' ? ' is-varning' : '');
+                + (feedback === 'wrong' || feedback === 'nara' ? ' is-wrong' : '')
+                + (feedback === 'vardesiffror' || feedback === 'avrundat' ? ' is-varning' : '');
 
             return (
                 <div className={`lab-ovning lab-ovning-level-${uppgift.level}`}>
@@ -3436,8 +3478,8 @@
                                     const fb = flera ? (delFb[i] && delFb[i].r) : delFb[i];
                                     const klass = (dom) => 'lab-ovning-answer-input'
                                         + (dom === 'correct' ? ' is-correct' : '')
-                                        + (dom === 'vardesiffror' ? ' is-varning' : '')
-                                        + (dom === 'wrong' || dom === 'tecken' || dom === 'riktning' || dom === 'unparseable' && flera ? ' is-wrong' : '');
+                                        + (dom === 'vardesiffror' || dom === 'avrundat' ? ' is-varning' : '')
+                                        + (dom === 'wrong' || dom === 'nara' || dom === 'tecken' || dom === 'riktning' || dom === 'unparseable' && flera ? ' is-wrong' : '');
                                     const etikettText = d.etikett ? ', ' + d.etikett.replace(/\$/g, '') : '';
                                     const falt = (j, varde, dom) => (
                                         <React.Fragment key={j}>
@@ -3448,7 +3490,7 @@
                                                 ref={(el) => { delRefs.current[i + ':' + j] = el; }}
                                                 className={klass(dom) + (ord ? ' is-ord' : '') + (flera && j > 0 ? ' har-ta-bort' : '')}
                                                 value={varde}
-                                                placeholder={ord ? 'Svara i ord' : ''}
+                                                placeholder={ord ? 'Skriv ditt svar' : ''}
                                                 style={!ord && d.unit ? { paddingRight: 24 + d.unit.length * 8 } : undefined}
                                                 aria-label={(d.del ? I18N.t('Svar på') + ' ' + d.del : I18N.t('Svar')) + etikettText + (flera ? ', ' + I18N.t(d.olikhet ? 'villkor' : 'lösning') + ' ' + (j + 1) : '')}
                                                 onFocus={() => { aktivDel.current = { i, j }; }}
@@ -3529,6 +3571,7 @@
                                                 )}
                                                 {fb === 'correct' && <span className="lab-ovning-feedback is-correct">✓ Rätt!</span>}
                                                 {fb === 'vardesiffror' && <VardesiffrorBesked />}
+                                                <ExaktBesked dom={fb} />
                                                 {fb === 'wrong' && <span className="lab-ovning-feedback is-wrong">✗ Inte riktigt, försök igen</span>}
                                                 {fb === 'ofullstandig' && <span className="lab-ovning-feedback is-wrong">{d.olikhet
                                                     ? 'Det du skrivit stämmer, men lösningen är inte komplett. Finns det fler delar av tallinjen där olikheten gäller?'
@@ -3629,6 +3672,7 @@
                                 <span className="lab-ovning-feedback is-correct">✓ Rätt!</span>
                             )}
                             {feedback === 'vardesiffror' && <VardesiffrorBesked />}
+                            <ExaktBesked dom={feedback} />
                             {feedback === 'wrong' && (
                                 <span className="lab-ovning-feedback is-wrong">✗ Inte riktigt — försök igen</span>
                             )}
@@ -3906,7 +3950,7 @@
                 const verdict = frac === 1 ? 'Alla rätt — du har koll på grunderna i avsnittet!'
                     : frac >= 0.8 ? 'Starkt! Du har koll på det mesta — titta en extra gång på det du missade.'
                     : frac >= 0.5 ? 'En bra bit på väg. Läs gärna igenom teorin igen och gör om förhöret.'
-                    : 'Det här avsnittet sitter inte riktigt än — läs teorin en gång till och försök igen.';
+                    : 'Det här avsnittet sitter inte riktigt än. Läs teorin en gång till och försök igen.';
                 return (
                     <div className="lab-exit" ref={topRef}>
                         <div className="lab-exit-result">
@@ -4008,6 +4052,7 @@
                 if (!meta || !hostRef.current) return;
                 let cancelled = false;
                 let instance = null;
+                let slappSmal = null;   // vis-smal.js: läsbar på telefon
                 setError(null);
                 loadVisModule(meta.fil).then(() => {
                     if (cancelled || !hostRef.current) return;
@@ -4022,6 +4067,7 @@
                         || (window.VISUALISERINGAR || {})[MA2A_ALIAS[id]];
                     if (mod && mod.mount) {
                         instance = mod.mount(hostRef.current);
+                        if (window.FYSIKVISSMAL) slappSmal = window.FYSIKVISSMAL.koppla(wrapRef.current);
                     } else {
                         setError('Visualiseringen kunde inte startas.');
                     }
@@ -4030,6 +4076,7 @@
                 });
                 return () => {
                     cancelled = true;
+                    if (slappSmal) slappSmal();
                     if (instance && instance.destroy) instance.destroy();
                 };
             }, [id]);

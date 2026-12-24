@@ -12,10 +12,10 @@
  * Tre steg (lager):
  *   1. Lägg din egen linje — dra i två handtag (bläck); kvadraterna och
  *      den totala kvadratarean uppdateras live. Gissa-först.
- *   2. Facit — regressionslinjen — knappen "Minimera" animerar linjen till
+ *   2. Regressionslinjen — knappen "Minimera" animerar linjen till
  *      den beräknade regressionslinjen (grön); jämförelse mot elevens
  *      gissning (streckad).
- *   3. Outliern — dra en punkt långt bort och tryck Minimera igen: se hur
+ *   3. En avvikande punkt — dra en punkt långt bort och tryck Minimera igen: se hur
  *      hårt en enda avvikande punkt drar regressionslinjen mot sig.
  *
  * Datapunkterna är dragbara i alla steg, och man kan klicka på en tom yta
@@ -104,7 +104,7 @@
             h2: { x: INITIAL_H2.x, y: INITIAL_H2.y },
             revealed: false,
             ghost: null,        // { k, m } — elevens linje precis före senaste Minimera
-            lastResult: null    // { areaUser, areaOpt, pct } — efter senaste animation
+            lastResult: null    // { areaUser, areaOpt } — efter senaste animation
         };
         var animId = null;
         var dragging = null;    // 'H1' | 'H2' | 'P<i>' | null
@@ -142,6 +142,7 @@
             var mR = roundVal(m, 2);
             var sign = mR < 0 ? ' - ' : ' + ';
             var mTex = fmtTex(Math.abs(mR), 2);
+            if (parseFloat(k.toFixed(2)) === 0) return fmtTex(mR, 2);
             return kTex + 'x' + sign + mTex;
         }
 
@@ -172,11 +173,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Minsta kvadratmetoden — med riktiga kvadrater';
+        title.textContent = 'Minsta kvadratmetoden med riktiga kvadrater';
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -259,24 +260,25 @@
         // ── Steg-knappar ──────────────────────────────────────────────────
         var STEPS = [
             { n: 1, label: '1 · Lägg din egen linje' },
-            { n: 2, label: '2 · Facit — regressionslinjen' },
-            { n: 3, label: '3 · Outliern' }
+            { n: 2, label: '2 · Regressionslinjen' },
+            { n: 3, label: '3 · En avvikande punkt' }
         ];
         var INSTR = {
             1: 'Dra i de två svarta handtagen för att lägga din egen räta linje ' +
                'genom punkterna. För varje punkt ritas avvikelsen mot linjen som en ' +
-               'verklig kvadrat — ju sämre linjen passar, desto större blir ' +
+               'verklig kvadrat. Ju sämre linjen passar, desto större blir ' +
                'kvadraterna. Lägg linjen så att den totala kvadratarean blir så ' +
-               'liten du kan! Du kan också klicka på en tom yta i diagrammet för ' +
+               'liten du kan. Du kan också klicka på en tom yta i diagrammet för ' +
                'att lägga till en ny punkt.',
             2: 'Tryck på <em>Minimera</em> för att se din linje glida till ' +
-               '<strong>regressionslinjen</strong> (grön) — den räta linje som ger ' +
+               '<strong>regressionslinjen</strong> (grön), den räta linje som ger ' +
                'minsta möjliga totala kvadratarea. Metoden kallas ' +
                '<em>minsta kvadratmetoden</em>. Din egen gissning visas streckad ' +
                'för jämförelse.',
             3: 'Dra en punkt långt bort från de andra och tryck <em>Minimera</em> ' +
-               'igen — se hur hårt en enda avvikande punkt drar regressionslinjen ' +
-               'mot sig. Kvadratarean växer med kvadraten på avståndet till linjen.'
+               'igen. En enda avvikande punkt flyttar regressionslinjen mycket. Blir ' +
+               'avståndet till linjen dubbelt så stort blir kvadratens area fyra ' +
+               'gånger så stor, så en punkt långt bort påverkar summan mest.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -363,9 +365,7 @@
                 else {
                     animId = null;
                     state.h1.y = h1yT; state.h2.y = h2yT;
-                    var pctVal = areaUserCaptured > 1e-9
-                        ? clampNum(100 * areaOptCaptured / areaUserCaptured, 0, 100) : 100;
-                    state.lastResult = { areaUser: areaUserCaptured, areaOpt: areaOptCaptured, pct: pctVal };
+                    state.lastResult = { areaUser: areaUserCaptured, areaOpt: areaOptCaptured };
                     update();
                 }
             }
@@ -463,23 +463,23 @@
                 fill: COL.axis, 'pointer-events': 'none'
             }));
             svg.appendChild(svgVarText(
-                { x: W - 6, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis, 'pointer-events': 'none' },
+                { x: W - 8, y: axisY - 9, 'font-size': 17, 'text-anchor': 'end', fill: COL.axis, 'pointer-events': 'none' },
                 ['*x']));
             svg.appendChild(svgVarText(
-                { x: axisX + 10, y: 17, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis, 'pointer-events': 'none' },
+                { x: axisX + 11, y: 18, 'font-size': 17, 'text-anchor': 'start', fill: COL.axis, 'pointer-events': 'none' },
                 ['*y']));
 
             // Tick-etiketter (2,4,6,8,10 på båda axlarna + en gemensam "0")
             for (i = 2; i <= 10; i += 2) {
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick, 'pointer-events': 'none' },
+                    { x: X(i), y: axisY + 18, 'font-size': 14, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick, 'pointer-events': 'none' },
                     [String(i)]));
                 svg.appendChild(svgVarText(
-                    { x: axisX - 8, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick, 'pointer-events': 'none' },
+                    { x: axisX - 8, y: Y(i) + 5, 'font-size': 14, 'data-skala': 'y', 'text-anchor': 'end', fill: COL.tick, 'pointer-events': 'none' },
                     [String(i)]));
             }
             svg.appendChild(svgVarText(
-                { x: axisX - 8, y: axisY + 14, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick, 'pointer-events': 'none' },
+                { x: axisX - 8, y: axisY + 18, 'font-size': 14, 'text-anchor': 'end', fill: COL.tick, 'pointer-events': 'none' },
                 ['0']));
 
             // Klippram för linjer + kvadrater
@@ -516,7 +516,14 @@
                 }));
             });
 
-            // Regressionslinjen (grön) — bara när avslöjad
+            // Elevens linje (bläck), alltid synlig och styrs av handtagen
+            var sy1 = sK * XMIN + sM, sy2 = sK * XMAX + sM;
+            g.appendChild(svgEl('line', {
+                x1: X(XMIN), y1: Y(sy1), x2: X(XMAX), y2: Y(sy2),
+                stroke: COL.student, 'stroke-width': 2.2, 'pointer-events': 'none'
+            }));
+
+            // Regressionslinjen (grön) — bara när avslöjad, överst så att den syns när linjerna sammanfaller
             if (showReg) {
                 var ry1 = reg.k * XMIN + reg.m, ry2 = reg.k * XMAX + reg.m;
                 g.appendChild(svgEl('line', {
@@ -524,13 +531,6 @@
                     stroke: COL.regression, 'stroke-width': 2.4, 'pointer-events': 'none'
                 }));
             }
-
-            // Elevens linje (bläck), alltid synlig och styrs av handtagen
-            var sy1 = sK * XMIN + sM, sy2 = sK * XMAX + sM;
-            g.appendChild(svgEl('line', {
-                x1: X(XMIN), y1: Y(sy1), x2: X(XMAX), y2: Y(sy2),
-                stroke: COL.student, 'stroke-width': 2.2, 'pointer-events': 'none'
-            }));
 
             // Datapunkter (dragbara)
             pts.forEach(function (p, idx) {
@@ -591,10 +591,10 @@
             var lines = [];
             lines.push('<em>r</em> ≈ ' + fmtDisp(reg.r, 2));
             if (showReg) {
-                lines.push('Optimal kvadratarea (regressionslinjen): <strong>' + fmt(areaOpt, 2) + '</strong>');
+                lines.push('Minsta möjliga kvadratarea: <strong>' + fmt(areaOpt, 2) + '</strong>');
             }
             if (state.lastResult && state.step >= 2) {
-                lines.push('Du kom inom ' + fmt(state.lastResult.pct, 0) + ' % av optimum!');
+                lines.push('Din egen linje gav arean <strong>' + fmt(state.lastResult.areaUser, 2) + '</strong>.');
             }
             note.innerHTML = lines.join('<br>');
         }

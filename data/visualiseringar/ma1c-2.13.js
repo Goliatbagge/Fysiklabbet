@@ -5,7 +5,7 @@
  *   Exempel 1 — talföljden 3, 7, 11, 15, 19, … → a_n = 4n − 1 (ren talföljd,
  *               ingen figur).
  *   Exempel 2 — "prickmönstret": figur n = en rad med (2n+1) prickar + n
- *               prickar staplade ovanpå mittprickern → a_n = 3n + 1.
+ *               prickar staplade ovanpå mittpricken → a_n = 3n + 1.
  * Modulen bygger huvudsakligen på Exempel 2 (prickfiguren), och använder
  * Exempel 1:s talföljd som ett andra mönster i steg 4 för att visa att
  * samma metod fungerar även utan en figur att rita.
@@ -123,7 +123,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -148,7 +148,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Ett prickmönster: figur n har en rad med prickar och ' +
-                'en stapel prickar ovanpå mittprickern. Dra i n-glidaren för att ' +
+                'en stapel prickar ovanpå mittpricken. Dra i n-glidaren för att ' +
                 'se figuren växa.'
         });
         svg.classList.add('lab-graf-svg');
@@ -164,7 +164,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Stapeldiagram över talföljden 3, 7, 11, 15, 19 och så ' +
-                'vidare — varje stapel är 4 högre än den förra.'
+                'vidare. Varje stapel är 4 högre än den förra.'
         });
         svg2.classList.add('lab-graf-svg');
         scene2Div.appendChild(svg2);
@@ -212,21 +212,21 @@
         ];
         var INSTR = {
             1: 'Dra i <em>n</em>-glidaren och se hur figuren växer. De röda ' +
-               'prickarna är nya jämfört med föregående figur — differensen är ' +
-               'alltid +3. Hur många prickar behöver figur 10? Och figur 100? ' +
+               'prickarna är nya jämfört med föregående figur. Differensen är ' +
+               'alltid 3. Hur många prickar behöver figur 10? Och figur 100? ' +
                'Gissa själv innan du trycker på knappen.',
-            2: 'Bygg en formel på formen <em>a</em> · <em>n</em> + <em>b</em> ' +
-               'genom att välja <em>a</em> och <em>b</em> nedan. Tabellen jämför ' +
-               'din formel med mönstrets riktiga antal, rad för rad — gröna rader ' +
+            2: 'Bygg en formel på formen <em>a</em><sub>n</sub> = <em>kn</em> + <em>m</em> ' +
+               'genom att välja <em>k</em> och <em>m</em> nedan. Tabellen jämför ' +
+               'din formel med mönstrets riktiga antal, rad för rad. Gröna rader ' +
                'stämmer, röda stämmer inte. En formel som stämmer för <em>n</em> = 1 ' +
-               'kan ändå spricka vid <em>n</em> = 10.',
-            3: 'Den blå mittpricken finns med i alla figurer — det är konstanten ' +
-               'i formeln. De gröna prickarna är tre nya för varje steg i ' +
-               '<em>n</em> — det är koefficienten framför <em>n</em>. Dra i ' +
-               'glidaren och se hur grupperna växer.',
+               'kan ändå ge fel antal för <em>n</em> = 10.',
+            3: 'Den blå pricken i mitten finns med i alla figurer. Den är konstanten 1 ' +
+               'i formeln. De gröna prickarna sitter i tre armar med <em>n</em> ' +
+               'prickar i varje arm, alltså 3<em>n</em>. Dra i glidaren och se ' +
+               'hur armarna växer.',
             4: 'Samma metod fungerar även utan en figur att rita! Talföljden ' +
-               '3, 7, 11, 15, 19, … växer med 4 för varje steg. Bygg formeln ' +
-               '<em>a</em> · <em>n</em> + <em>b</em> igen och se att tekniken är densamma.'
+               '3, 7, 11, 15, 19, … ökar med 4 för varje steg. Välj <em>k</em> och ' +
+               '<em>m</em> så att alla rader stämmer.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -318,11 +318,11 @@
             };
         }
         var rowN = makeRow('n', 1, 10, 1, function () { return state.n; }, function (v) { state.n = v; });
-        var rowA = makeRow('a', 0, 6, 1, function () { return state.a; }, function (v) { state.a = v; });
-        var rowB = makeRow('b', -5, 5, 1, function () { return state.b; }, function (v) { state.b = v; });
+        var rowA = makeRow('k', 0, 6, 1, function () { return state.a; }, function (v) { state.a = v; });
+        var rowB = makeRow('m', -5, 5, 1, function () { return state.b; }, function (v) { state.b = v; });
         var rowN4 = makeRow('n', 1, N4MAX, 1, function () { return state.n4; }, function (v) { state.n4 = v; });
-        var rowA4 = makeRow('a', 0, 6, 1, function () { return state.a4; }, function (v) { state.a4 = v; });
-        var rowB4 = makeRow('b', -5, 5, 1, function () { return state.b4; }, function (v) { state.b4 = v; });
+        var rowA4 = makeRow('k', 0, 6, 1, function () { return state.a4; }, function (v) { state.a4 = v; });
+        var rowB4 = makeRow('m', -5, 5, 1, function () { return state.b4; }, function (v) { state.b4 = v; });
 
         // ── Återställ ─────────────────────────────────────────────────────
         var reset = document.createElement('button');
@@ -499,13 +499,13 @@
                 var ok2 = renderComparisonTable(state.a, state.b, dotCount);
                 updateFormula(state.a, state.b, ok2);
                 setNote(ok2
-                    ? 'Alla rader stämmer! Formeln för mönstret är 3<em>n</em> + 1 — precis som i genomgången.'
+                    ? 'Alla rader stämmer! Formeln för mönstret är 3<em>n</em> + 1, precis som i genomgången.'
                     : '');
             } else if (s === 4) {
                 var ok4 = renderComparisonTable(state.a4, state.b4, seqValue);
                 updateFormula(state.a4, state.b4, ok4);
                 setNote(ok4
-                    ? ('Alla rader stämmer! Formeln för talföljden är 4<em>n</em> − 1 — precis som i genomgången. ' +
+                    ? ('Alla rader stämmer! Formeln för talföljden är 4<em>n</em> − 1, precis som i genomgången. ' +
                        'Då vet vi också att det 100:e talet är 4 · 100 − 1 = ' + seqValue(100) + '.')
                     : '');
             } else if (s === 1) {

@@ -29,11 +29,11 @@ window.NP_PROV['ma2c-vt2018'] = {
         'klicka sedan fram lösningen ett steg i taget. Varje steg förklarar både vad som ' +
         'görs och varför, figurerna byggs upp i takt med lösningen och varje uppgift kan ' +
         'också följas som en pennlösning.',
-    kravgranser: 'Provet (delprov B–D) ger totalt 57 poäng varav 20 E-, 20 C- och 17 A-poäng. ' +
+    kravgranser: 'Provet (delprov B–D) ger totalt 57 poäng varav 20 E-, 20 C- och 17 A-poäng. ' +
         'Poängen skrivs (E/C/A). Till exempel betyder (3/2/1) att uppgiften kan ge 3 E-, 2 C- och ' +
-        '1 A-poäng. Gräns för provbetyget: E minst 13 poäng · D minst 22 poäng varav 7 på ' +
-        'minst C-nivå · C minst 29 poäng varav 12 på minst C-nivå · B minst 37 poäng varav ' +
-        '5 på A-nivå · A minst 44 poäng varav 9 på A-nivå.',
+        '1 A-poäng. Gräns för provbetyget: E minst 13 poäng · D minst 22 poäng varav 7 på ' +
+        'minst C-nivå · C minst 29 poäng varav 12 på minst C-nivå · B minst 37 poäng varav ' +
+        '5 på A-nivå · A minst 44 poäng varav 9 på A-nivå.',
     delprov: {
         B: {
             tid: '120 minuter för delprov B och C tillsammans',
@@ -402,15 +402,15 @@ window.NP_PROV['ma2c-vt2018'] = {
                     varfor: 'En minskning med $5\\ \\%$ betyder att $95\\ \\%$ finns kvar efter ' +
                         'varje månad. Förändringsfaktorn är $1 - 0{,}05 = 0{,}95$, och den ' +
                         'används en gång per månad.',
-                    text: '$$\\text{efter 1 månad: } 32\\,997 \\cdot 0{,}95 \\qquad ' +
-                        '\\text{efter 2 månader: } 32\\,997 \\cdot 0{,}95^2$$',
+                    text: '$$\\text{efter 1 månad: } 32\\,997 \\cdot 0{,}95 \\qquad ' +
+                        '\\text{efter 2 månader: } 32\\,997 \\cdot 0{,}95^2$$',
                 },
                 {
                     rubrik: 'Räkna med hela år',
                     varfor: 'Ett år är $12$ månader, så efter ett år har värdet multiplicerats ' +
                         'med $0{,}95$ tolv gånger. Antalet månader är alltid $12$ gånger antalet ' +
                         'år: $2$ år är $24$ månader, och $t$ år är $12 \\cdot t$ månader.',
-                    text: '$$\\text{efter 1 år: } 32\\,997 \\cdot 0{,}95^{12} \\qquad ' +
+                    text: '$$\\text{efter 1 år: } 32\\,997 \\cdot 0{,}95^{12} \\qquad ' +
                         '\\text{efter } t \\text{ år: } 32\\,997 \\cdot 0{,}95^{12t}$$',
                 },
                 {
@@ -1171,7 +1171,7 @@ window.NP_PROV['ma2c-vt2018'] = {
                     rubrik: 'Mata in värdeparen i det digitala verktyget',
                     varfor: 'Ett linjärt samband som passar alla punkter så bra som möjligt bestäms ' +
                         'med linjär regression. Lägg förbrukningen som $x$ och dödstalet som $y$ ' +
-                        '(i GeoGebra: kalkylbladet eller kommandot `RegressionLinjär`, på räknaren: ' +
+                        '(i GeoGebra: kalkylbladet eller kommandot `RegressionLin`, på räknaren: ' +
                         'LinReg). Att bara dra en linje genom två av punkterna räcker inte.',
                     text: 'Elva punkter: $(8;\\ 45)$, $(10;\\ 38)$, $(10;\\ 34)$, $(30;\\ 31)$, $(43;\\ 35)$, ' +
                         '$(50;\\ 26)$, $(67;\\ 24)$, $(84;\\ 21)$, $(88;\\ 20)$, $(100;\\ 18)$ och $(100;\\ 16)$.',

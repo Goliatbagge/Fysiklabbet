@@ -1,7 +1,7 @@
-/* ma2c-4.11.js — visualisering: "Randvinkeljakten" (randvinkelsatsen).
+/* ma2c-4.11.js: visualisering "Randvinkeljakten" (randvinkelsatsen).
  *
  * Kärninsikt: alla randvinklar som står på samma cirkelbåge är lika stora
- * — och exakt hälften av medelpunktsvinkeln. Eleven UPPLEVER invariansen
+ * och exakt hälften av medelpunktsvinkeln. Eleven UPPLEVER invariansen
  * genom att dra periferipunkten P och se gradtalet stå stilla.
  *
  * Beteckningar spelar teorigenomgången ma2c-4.11.md exakt: x = randvinkeln,
@@ -13,11 +13,11 @@
  *                            Gissa-först: växer/krymper/konstant?
  *   2. Medelpunktsvinkeln — + medelpunkten O, radierna OA/OB, medelpunkts-
  *                            vinkeln y (röd). Live-formel y = 2x.
- *   3. Specialfall         — knapp "Gör AB till diameter" (Tales sats,
+ *   3. Specialfall         — knapp "Gör AB till diameter" (halvcirkelbåge,
  *                            x = 90°, rät-vinkel-symbol) + P kan dras till
- *                            den mindre bågen (supplementfallet, 180° − x).
+ *                            den mindre bågen (tillsammans 180° med den förra).
  *
- * A, B och P är alla fritt dragbara längs cirkelns rand (min 15° isär).
+ * A, B och P är alla fritt dragbara längs cirkelns rand (P minst 15°, A och B minst 60° isär).
  * Geometrin beräknas rent ur vinkelpositionerna (ingen "specialkod" för
  * supplementfallet — samma formel täcker alla lägen, se kommentarer vid
  * computeGeometry()).
@@ -121,7 +121,8 @@
         arcHl: '#2563c9'       // gemensam cirkelbåge — blå (samma familj som kurvan)
     };
 
-    var MIN_GAP = 15;   // minsta vinkelavstånd (grader) mellan A, B, P
+    var MIN_GAP = 15;   // minsta vinkelavstånd (grader) mellan P och A/B
+    var GAP_AB = 60;    // mellan A och B, så att gradtalet får plats i vinkeln
 
     function mount(el) {
         // ── Tillstånd ─────────────────────────────────────────────────────
@@ -132,17 +133,19 @@
         var lastTrailAngle = null;
         var animId = null;      // rAF-id för "Gör AB till diameter"
         var dragging = null;    // 'A' | 'B' | 'P' | null
+        // sidan om AB där P ligger från början (för texten i steg 1)
+        var forstaSida = true;
 
         // ── Scen-geometri ────────────────────────────────────────────────
-        var W = 560, H = 400;
-        var O = { x: 280, y: 195 }, R = 145;
-        var R_P = 32, R_O = 34;           // vinkelbågeradier vid P resp. O
+        var W = 400, H = 376;
+        var O = { x: 200, y: 188 }, R = 145;
+        var R_P = 30, R_O = 32;           // vinkelbågeradier vid P resp. O
         var LABEL_R = R + 20;             // radie för A/B/P-etiketter
         var HIT_R = 18, DOT_R = 5;
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -167,7 +170,7 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv figur: en cirkel med punkterna A, B och P på ' +
-                'randen. Dra punkterna för att utforska randvinkelsatsen — randvinkeln ' +
+                'randen. Dra punkterna för att utforska randvinkelsatsen: randvinkeln ' +
                 'vid P och medelpunktsvinkeln vid O.'
         });
         svg.classList.add('lab-graf-svg');
@@ -205,21 +208,14 @@
         ];
         var INSTR = {
             1: 'Punkten <em>P</em> ligger på cirkelns rand. Vinkeln <em>x</em> vid ' +
-               '<em>P</em>, mellan linjerna till <em>A</em> och <em>B</em>, kallas en ' +
-               'randvinkel. Gissa först: vad händer med <em>x</em> när du drar ' +
-               '<em>P</em> längs cirkeln — växer den, krymper den, eller är den ' +
-               'konstant? Dra i punkten och se själv (dra gärna även <em>A</em> och ' +
-               '<em>B</em>).',
-            2: 'Medelpunkten <em>O</em> ligger mitt i cirkeln. Vinkeln <em>y</em> vid ' +
-               '<em>O</em>, mellan radierna till samma punkter <em>A</em> och ' +
-               '<em>B</em>, kallas medelpunktsvinkeln. Dra <em>P</em>, <em>A</em> eller ' +
-               '<em>B</em> och jämför gradtalen — medelpunktsvinkeln är alltid dubbelt ' +
-               'så stor som randvinkeln på samma cirkelbåge.',
-            3: 'Testa specialfallen. Tryck på knappen för att göra <em>AB</em> till en ' +
-               'diameter — då blir randvinkeln exakt 90°, oavsett var <em>P</em> ligger ' +
-               '(Tales sats). Dra sedan <em>P</em> till andra sidan kordan <em>AB</em> ' +
-               '(den mindre bågen) — vinkeln byter till sitt supplement, 180° − ' +
-               '<em>x</em>, eftersom den nu står på den andra bågen.'
+               '<em>P</em> är en randvinkel. Gissa först: vad händer med <em>x</em> när du drar ' +
+               '<em>P</em> längs cirkeln? Dra sedan i punkten och se.',
+            2: 'Vinkeln <em>y</em> vid medelpunkten <em>O</em> är en medelpunktsvinkel. ' +
+               'Den står på samma cirkelbåge som <em>x</em>. Dra i <em>A</em>, ' +
+               '<em>B</em> och <em>P</em> och jämför vinklarna.',
+            3: 'Hur stor blir randvinkeln när <em>AB</em> är en diameter? Gissa och ' +
+               'tryck sedan på knappen. Vad händer när <em>P</em> dras till andra ' +
+               'sidan om kordan <em>AB</em>?'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -244,10 +240,10 @@
             span.appendChild(txt);
             return span;
         }
-        var legArc = legendItem(COL.arcHl, 'gemensam cirkelbåge');
-        var legChord = legendItem(COL.ink, 'korda <em>AB</em>');
-        var legRand = legendItem(COL.rand, 'randvinkel <em>x</em>');
-        var legCentral = legendItem(COL.central, 'medelpunktsvinkel <em>y</em>');
+        var legArc = legendItem(COL.arcHl, 'cirkelbågen');
+        var legChord = legendItem(COL.ink, 'kordan <em>AB</em>');
+        var legRand = legendItem(COL.rand, 'randvinkeln <em>x</em>');
+        var legCentral = legendItem(COL.central, 'medelpunktsvinkeln <em>y</em>');
         legend.appendChild(legArc);
         legend.appendChild(legChord);
         legend.appendChild(legRand);
@@ -302,12 +298,12 @@
             };
         }
 
-        // ── Klämning: håll min. 15° avstånd mellan A, B och P ─────────────
-        function clampAgainst(angle, others) {
+        // ── Klämning: håll avståndet mellan A, B och P ─────────────
+        function clampAgainst(angle, others, gap) {
             others.forEach(function (oa) {
-                var diff = shortSignedDiff(oa, angle);
-                if (Math.abs(diff) < MIN_GAP) {
-                    angle = normDeg(oa + (diff >= 0 ? MIN_GAP : -MIN_GAP));
+                var diff = shortSignedDiff(oa, angle), g = gap || MIN_GAP;
+                if (Math.abs(diff) < g) {
+                    angle = normDeg(oa + (diff >= 0 ? g : -g));
                 }
             });
             return angle;
@@ -324,9 +320,11 @@
             if (!dragging) return;
             var raw = clientToAngle(e.clientX, e.clientY);
             if (dragging === 'A') {
-                state.aA = clampAgainst(raw, [state.aB, state.aP]);
+                state.aA = clampAgainst(clampAgainst(raw, [state.aB], GAP_AB), [state.aP]);
+                if (Math.abs(shortSignedDiff(state.aA, state.aB)) < GAP_AB - 0.01) return;
             } else if (dragging === 'B') {
-                state.aB = clampAgainst(raw, [state.aA, state.aP]);
+                state.aB = clampAgainst(clampAgainst(raw, [state.aA], GAP_AB), [state.aP]);
+                if (Math.abs(shortSignedDiff(state.aA, state.aB)) < GAP_AB - 0.01) return;
             } else {
                 state.aP = clampAgainst(raw, [state.aA, state.aB]);
                 pushTrail();
@@ -387,6 +385,30 @@
                 e.preventDefault();
             });
             return hit;
+        }
+
+        // Letar en plats för en etikett i en vinkel där den går fri från
+        // sträckorna och en annan etikett. Följer bisektrisen utåt, eller
+        // går runt punkten när runt är sant (bokstaven O).
+        function friPlats(V, rikt, r0, streck, annan, runt) {
+            var bast = null, bastD = -1;
+            for (var k = 0; k < 24; k++) {
+                var q = runt
+                    ? pt(V.x, V.y, r0, rikt + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 15)
+                    : pt(V.x, V.y, r0 + k * 3, rikt);
+                var d = 99;
+                streck.forEach(function (s) {
+                    var dx = s[1].x - s[0].x, dy = s[1].y - s[0].y;
+                    var u = clampNum(((q.x - s[0].x) * dx + (q.y - s[0].y) * dy) / (dx * dx + dy * dy), 0, 1);
+                    var ex = q.x - s[0].x - u * dx, ey = q.y - s[0].y - u * dy;
+                    // texten är bredare än den är hög
+                    d = Math.min(d, Math.hypot(ex / (runt ? 1 : 1.35), ey));
+                });
+                if (annan) d = Math.min(d, Math.hypot((q.x - annan.x) / 2, q.y - annan.y));
+                if (d > bastD + 0.5) { bastD = d; bast = q; }
+                if (d >= 13) break;
+            }
+            return bast;
         }
 
         function draw() {
@@ -471,12 +493,13 @@
                 }));
             }
             // x-etiketten: framför bågen, på bisektrisen, i fri yta.
-            var xLabelPt = pt(P.x, P.y, R_P + 17, bisP);
-            var xAnchor = radialAnchor(bisP);
+            var streck = [[A, B], [P, A], [P, B]];
+            if (state.step >= 2) streck.push([O, A], [O, B]);
+            var xLabelPt = friPlats(P, bisP, R_P + 15, streck);
             svg.appendChild(svgVarText(
-                { x: xLabelPt.x.toFixed(1), y: (xLabelPt.y + xAnchor.dy).toFixed(1),
-                  'font-size': 14.5, 'text-anchor': xAnchor.anchor, fill: COL.rand },
-                ['*x', ' = ' + g.xDisplay + '°']));
+                { x: xLabelPt.x.toFixed(1), y: (xLabelPt.y + 5.5).toFixed(1),
+                  'font-size': 16, 'text-anchor': 'middle', fill: COL.rand },
+                [g.xDisplay + '°']));
 
             // Medelpunktsvinkelns båge vid O (steg 2+)
             if (state.step >= 2) {
@@ -484,21 +507,19 @@
                     d: arcPathSide(O.x, O.y, R_O, state.aA, state.aB, !g.isPOnForwardArc),
                     fill: 'none', stroke: COL.central, 'stroke-width': 2
                 }));
-                var yLabelPt = pt(O.x, O.y, R_O + 17, g.midArcAngle);
-                var yAnchor = radialAnchor(g.midArcAngle);
+                var yLabelPt = friPlats(O, g.midArcAngle, R_O + 17, streck, xLabelPt);
                 svg.appendChild(svgVarText(
-                    { x: yLabelPt.x.toFixed(1), y: (yLabelPt.y + yAnchor.dy).toFixed(1),
-                      'font-size': 14.5, 'text-anchor': yAnchor.anchor, fill: COL.central },
-                    ['*y', ' = ' + g.yDisplay + '°']));
+                    { x: yLabelPt.x.toFixed(1), y: (yLabelPt.y + 5.5).toFixed(1),
+                      'font-size': 16, 'text-anchor': 'middle', fill: COL.central },
+                    [g.yDisplay + '°']));
 
                 // O-etiketten, på motsatt sida (in mot P-sidan) för att inte
                 // krocka med y-etiketten/den röda bågen.
                 var oDir = normDeg(g.midArcAngle + 180);
-                var oLabelPt = pt(O.x, O.y, 20, oDir);
-                var oAnchor = radialAnchor(oDir);
+                var oLabelPt = friPlats(O, oDir, 16, streck, xLabelPt, true);
                 svg.appendChild(svgVarText(
-                    { x: oLabelPt.x.toFixed(1), y: (oLabelPt.y + oAnchor.dy).toFixed(1),
-                      'font-size': 14, 'text-anchor': oAnchor.anchor, fill: COL.ink },
+                    { x: oLabelPt.x.toFixed(1), y: (oLabelPt.y + 5.5).toFixed(1),
+                      'font-size': 16, 'text-anchor': 'middle', fill: COL.ink },
                     ['O']));
             }
 
@@ -509,7 +530,7 @@
                 var anc = radialAnchor(ang);
                 svg.appendChild(svgVarText(
                     { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1),
-                      'font-size': 15, 'text-anchor': anc.anchor, fill: COL.ink },
+                      'font-size': 16, 'text-anchor': anc.anchor, fill: COL.ink },
                     [name]));
             });
 
@@ -540,24 +561,24 @@
             var html = '';
             if (state.step === 1) {
                 if (state.revealed) {
-                    html = 'Randvinkeln ändras inte! Alla randvinklar som står på samma ' +
-                        'cirkelbåge är lika stora — just nu alltid <em>x</em> = ' + g.xDisplay +
-                        '°, oavsett var på bågen <em>P</em> ligger.';
+                    html = g.isPOnForwardArc === forstaSida
+                        ? 'Randvinkeln ändras inte. Alla randvinklar på samma cirkelbåge är ' +
+                          'lika stora.'
+                        : 'Nu står randvinkeln på den andra cirkelbågen. Därför har den en ' +
+                          'annan storlek.';
                 }
             } else if (state.step === 2) {
-                html = 'Medelpunktsvinkeln är alltid dubbelt så stor som randvinkeln på ' +
-                    'samma cirkelbåge: <em>y</em> = 2<em>x</em>.';
+                html = 'Medelpunktsvinkeln är dubbelt så stor som randvinkeln på samma ' +
+                    'cirkelbåge.';
             } else if (state.step === 3) {
                 if (g.isDiameter) {
-                    html = '<em>AB</em> är nu en diameter. Randvinkeln är exakt 90°, ' +
-                        'oavsett var <em>P</em> ligger på cirkeln — det här kallas Tales sats.';
+                    html = '<em>AB</em> är en diameter, så <em>y</em> är 180°. Randvinkeln är ' +
+                        '90° var <em>P</em> än ligger.';
                 } else if (g.wantReflex) {
-                    html = '<em>P</em> står nu på den mindre bågen. Vinkeln som bildas är ' +
-                        'supplementet till randvinkeln på den större bågen (180° − <em>x</em>). ' +
-                        'Just nu är <em>x</em> = ' + g.xDisplay + '°.';
+                    html = 'Randvinkeln står nu på den större cirkelbågen. Då är ' +
+                        'medelpunktsvinkeln större än 180° och randvinkeln större än 90°.';
                 } else {
-                    html = 'Dra <em>P</em> till andra sidan kordan <em>AB</em> (den mindre ' +
-                        'bågen) för att se supplementfallet, eller tryck på knappen ovan.';
+                    html = 'Randvinkeln står på den mindre cirkelbågen. Då är den mindre än 90°.';
                 }
             }
             note.innerHTML = html;

@@ -187,7 +187,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -265,7 +265,7 @@
             { n: 1, label: '1 · Bråket som area' },
             { n: 2, label: '2 · Addition kräver lika bitar' },
             { n: 3, label: '3 · Multiplikation som area' },
-            { n: 4, label: '4 · Division — hur många ryms?' }
+            { n: 4, label: '4 · Division: hur många ryms?' }
         ];
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -377,14 +377,14 @@
             controls.style.display = (state.step === 1 || state.step === 3) ? '' : 'none';
 
             if (state.step === 1) {
-                legend.appendChild(legendItem(COL.f1, 'den färgade delen — bråket'));
+                legend.appendChild(legendItem(COL.f1, 'den färgade delen (bråket)'));
 
                 forlangBtn = textButton('Förläng med 2', function () {
                     if (!canForlang()) return;
                     var oldN = state.s1.n * state.s1.k;
                     state.s1.k *= 2;
                     var newN = state.s1.n * state.s1.k;
-                    state.s1.msg = 'Bråket förlängdes — bitarna blev fler och mindre, men den färgade arean är exakt densamma.';
+                    state.s1.msg = 'Bråket förlängdes. Bitarna blev fler och mindre, men den färgade arean är exakt densamma.';
                     state.s1.gridAnim = { from: oldN, to: newN, p: 0 };
                     update();
                     runAnim(650, function (p) { state.s1.gridAnim.p = p; drawStep1(); },
@@ -395,7 +395,7 @@
                         var oldN = state.s1.n * state.s1.k;
                         state.s1.k = state.s1.k / 2;
                         var newN = state.s1.n * state.s1.k;
-                        state.s1.msg = 'Bitarna slogs ihop till färre och större — samma area som innan.';
+                        state.s1.msg = 'Bitarna slogs ihop till färre och större. Arean är densamma som innan.';
                         state.s1.gridAnim = { from: oldN, to: newN, p: 0 };
                     } else {
                         var g = state.s1.t > 0 ? gcd(state.s1.t, state.s1.n) : 1;
@@ -403,7 +403,7 @@
                         var oldN2 = state.s1.n;
                         state.s1.t = state.s1.t / g; state.s1.n = state.s1.n / g;
                         var newN2 = state.s1.n;
-                        state.s1.msg = 'Bråket förkortades — täljare och nämnare delades med samma tal (' + g + '). Värdet ändrades inte.';
+                        state.s1.msg = 'Bråket förkortades. Täljare och nämnare dividerades med samma tal (' + g + '). Värdet ändrades inte.';
                         state.s1.gridAnim = { from: oldN2, to: newN2, p: 0 };
                         rowT.sync(); rowN.sync();
                     }
@@ -461,7 +461,7 @@
 
             } else if (state.step === 4) {
                 legend.appendChild(legendItem(COL.f1, 'bråket som delas upp (utgångsdelen)'));
-                legend.appendChild(legendItem(COL.accent, 'resten — en ofullständig del'));
+                legend.appendChild(legendItem(COL.accent, 'resten (en ofullständig del)'));
 
                 presetBtns4 = [];
                 PRESETS4.forEach(function (pr, idx) {
@@ -554,7 +554,7 @@
         }
         function textStep1() {
             instr.innerHTML = 'Dra i glidarna för <em>täljaren</em> (antal färgade delar) och ' +
-                '<em>nämnaren</em> (antal delar totalt) — kom ihåg: täljaren i toppen, nämnaren där nere. ' +
+                '<em>nämnaren</em> (antal delar totalt). Kom ihåg: täljaren i toppen, nämnaren där nere. ' +
                 'Du kan även klicka direkt i rektangeln. Varje rektangel är en hel enhet.';
             var t = state.s1.t, n = state.s1.n, k = state.s1.k;
             var dT = t * k, dN = n * k;
@@ -630,10 +630,10 @@
                 instr.innerHTML = 'Tryck på knappen "Hitta gemensam nämnare" för att se det rätta svaret.';
                 katexInto(formel, '\\dfrac13 + \\dfrac14 \\stackrel{?}{=} \\dfrac27');
                 if (state.s2.answer === 'nej') {
-                    note.innerHTML = 'Rätt tänkt — två sjundedelar är för litet för att vara summan.';
+                    note.innerHTML = 'Rätt tänkt. Två sjundedelar är för lite för att vara summan.';
                 } else {
                     note.innerHTML = 'Nästan: en tredjedel är redan ungefär 0,33 för sig själv. Lägger vi till mer ' +
-                        'måste summan bli större än 0,33 — men två sjundedelar är bara ungefär 0,29. Något är fel!';
+                        'måste summan bli större än 0,33, men två sjundedelar är bara ungefär 0,29. Något är fel!';
                 }
             } else {
                 instr.innerHTML = 'Nu är alla bitar tolftedelar (samma nämnare) och kan läggas ihop rakt av: ' +
@@ -641,7 +641,7 @@
                 katexInto(formel, '\\dfrac13 + \\dfrac14 = \\dfrac{1\\cdot4}{3\\cdot4} + \\dfrac{1\\cdot3}{4\\cdot3} = ' +
                     '\\dfrac{4}{12} + \\dfrac{3}{12} = \\dfrac{4+3}{12} = \\dfrac{7}{12}');
                 if (phase === 'common') {
-                    note.innerHTML = 'Sju tolftedelar är ungefär 0,583 — inte två sjundedelar (ungefär 0,286).';
+                    note.innerHTML = 'Sju tolftedelar är ungefär 0,583. Två sjundedelar är bara ungefär 0,286.';
                 } else {
                     note.innerHTML = '';
                 }
@@ -700,8 +700,8 @@
             var prefix = '\\dfrac{' + a + '}{' + b + '}\\cdot\\dfrac{' + c + '}{' + d + '} = ' +
                 '\\dfrac{' + a + '\\cdot' + c + '}{' + b + '\\cdot' + d + '} = \\dfrac{' + (a * c) + '}{' + (b * d) + '}';
             katexInto(formel, fracResultTex(prefix, a * c, b * d));
-            note.innerHTML = 'Att beräkna en bråkdel AV något innebär att multiplicera med bråkdelen — precis som ' +
-                'ytan där de två banden överlappar.';
+            note.innerHTML = 'Att beräkna en bråkdel <em>av</em> något är att multiplicera med bråkdelen. Produkten är ' +
+                'ytan där de två banden överlappar varandra.';
         }
 
         // ── Steg 4: Division — hur många ryms? ─────────────────────────────
@@ -772,7 +772,7 @@
                     note.innerHTML = 'Svaret: delen ryms exakt ' + full + ' hela gånger.';
                 } else {
                     var totalDec = full + remCells / chunkSize;
-                    note.innerHTML = 'Svaret: delen ryms ' + full + ' hela gånger, plus en rest — sammanlagt ' +
+                    note.innerHTML = 'Svaret: delen ryms ' + full + ' hela gånger, plus en rest, sammanlagt ' +
                         fmt(totalDec, 2) + ' gånger.';
                 }
             } else {

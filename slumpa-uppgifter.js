@@ -69,6 +69,9 @@
                 tokens[+i].startsWith('$$') ? m : '<span class="math-paren">(' + sp + ph + '</span>')
             .replace(/(@@LABMATH(\d+)@@)-([a-zA-Zåäöé]+)/g, (m, ph, i, w) =>
                 tokens[+i].startsWith('$$') ? m : '<span class="var-compound">' + ph + '-' + w + '</span>')).join('');
+        // Tal + enhet hålls ihop, och luckan mellan deluppgifter ger inget
+        // indrag efter en radbrytning (radbrytning.js, delas av sidorna).
+        html = window.RADBRYTNING.hallIhop(html, tokens);
         html = html.replace(/@@LABMATH(\d+)@@/g, (_, i) => tokens[+i]);
         const attrs = [];
         html = html.replace(/\b(data-tip|title|aria-label)="[^"]*"/g, (m) => {
@@ -216,12 +219,15 @@
     }
     function checkAnswer(input, expected) {
         if (!expected || typeof expected.value !== 'number') return null;
-        const p = parseAnswerParts(input);
+        // exakt: true/false finns bara på matematikens svar (exakta-svar.js)
+        const text = typeof expected.exakt === 'boolean' ? EXAKTA_SVAR.forbered(input, expected) : input;
+        const p = parseAnswerParts(text);
         if (!p) return 'unparseable';
         if (expected.ignoreSign) {
-            const utanTecken = input.replace(/^(\s*\(?)\s*[-−–]\s*/, '$1');
+            const utanTecken = text.replace(/^(\s*\(?)\s*[-−–]\s*/, '$1');
             return checkAnswer(utanTecken, Object.assign({}, expected, { value: Math.abs(expected.value), ignoreSign: false }));
         }
+        if (expected.exakt) return EXAKTA_SVAR.dom(p, expected.value, expected.tol, expected.unit);
         const tol = typeof expected.tol === 'number' ? expected.tol : 0.02;
         const abs = Math.abs(expected.value);
         const margin = abs > 0 ? abs * tol : Math.max(tol, 0.001);
@@ -265,18 +271,25 @@
     }
     function checkDelsvarMangd(input, d) {
         if (!input || !input.trim()) return 'unparseable';
-        const s = input.replace(/[−–—]/g, '-')
+        const s = (typeof d.exakt === 'boolean' ? EXAKTA_SVAR.forbered(input, d) : input).replace(/[−–—]/g, '-')
             .replace(/±\s*(\d+(?:[.,]\d+)?)/g, '$1 och -$1')
             .replace(/[a-zA-Zåäö₀-₉]+\s*=/g, ' ');
         const tokens = s.split(/\s*(?:\boch\b|\beller\b|\band\b|\bor\b|;|,\s+|\s{1,})\s*/i)
             .map(t => parseAnswerParts(t)).filter(Boolean).map(p => p.value);
         if (!tokens.length) return 'unparseable';
         const kvar = d.values.slice();
+        const nara = (v, e) => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001);
+        let nastan = false;
         for (const v of tokens) {
-            const i = kvar.findIndex(e => Math.abs(v - e) <= Math.max(Math.abs(e) * (d.tol || 0.02), 0.001));
+            let i = kvar.findIndex(e => d.exakt ? EXAKTA_SVAR.lika(v, e) : nara(v, e));
+            if (i < 0 && d.exakt) {
+                i = kvar.findIndex(e => nara(v, e));
+                nastan = true;
+            }
             if (i < 0) return 'wrong';
             kvar.splice(i, 1);
         }
+        if (nastan) return 'nara';
         return kvar.length ? 'wrong' : 'correct';
     }
     function checkDelsvar(input, d) {
@@ -298,6 +311,8 @@
         correct: '<span class="lab-ovning-feedback is-correct">✓ Rätt!</span>',
         wrong: '<span class="lab-ovning-feedback is-wrong">✗ Inte riktigt, försök igen</span>',
         unparseable: '<span class="lab-ovning-feedback is-wrong">Kunde inte tolka svaret som ett tal</span>',
+        avrundat: '<span class="lab-ovning-feedback is-varning">Nästan. Det ser ut som ett avrundat värde, men här ska svaret vara exakt. Skriv alla siffror.</span>',
+        nara: '<span class="lab-ovning-feedback is-wrong">✗ Nära, men inte rätt. Här ska svaret vara exakt, så kontrollera uträkningen.</span>',
         ord: '<span class="lab-ovning-feedback is-ord">Jämför med svaret under Visa svar</span>',
         vardesiffror: '<span class="lab-ovning-feedback is-varning">✓ Rätt räknat, men kontrollera antalet ' +
             '<a href="katalog.html?id=fy1-1.2&amp;block=obs-2-vardesiffror" target="_blank" rel="noopener" class="lab-ovning-feedback-lank">värdesiffror</a>. ' +
@@ -462,7 +477,8 @@
     }
 
     function byggKort(u, i) {
-        const q = u.uppgift;
+        // Matematikens svar får exakt: true/false, fysiken rättas som förut
+        const q = /^fy/.test(u.avsnitt) || !window.EXAKTA_SVAR ? u.uppgift : EXAKTA_SVAR.klassa(u.uppgift);
         const plats = platsI(u);
         const isMC = Array.isArray(q.choices) && typeof q.correct === 'number';
         const delar = !isMC && Array.isArray(q.delsvar) && q.delsvar.length ? q.delsvar : null;
@@ -486,7 +502,7 @@
                         '<div class="lab-ovning-del-falt">' +
                         (d.etikett ? '<span class="lab-ovning-del-etikett">' + inlineMatte(d.etikett) + '</span>' : '') +
                         '<div class="lab-ovning-input-wrap"><input type="text" data-del="' + j + '" class="lab-ovning-answer-input' + (ord ? ' is-ord' : '') + '"' +
-                        (ord ? ' placeholder="Svara i ord"' : '') +
+                        (ord ? ' placeholder="Skriv ditt svar"' : '') +
                         (!ord && d.unit ? ' style="padding-right:' + (24 + d.unit.length * 8) + 'px"' : '') +
                         ' aria-label="Svar på ' + esc(d.del || '') + '">' +
                         (!ord && d.unit ? '<span class="lab-ovning-unit">' + esc(d.unit) + '</span>' : '') + '</div>' +
@@ -529,6 +545,7 @@
             '<div class="lab-ovning-answer-only" hidden></div>' +
             '<div class="lab-ovning-solution" hidden></div>';
         el._u = u;
+        el._q = q;
         el._fysik = fysik;
         el._delar = delar;
         el._isMC = isMC;
@@ -537,7 +554,7 @@
     }
 
     function kontrollera(el) {
-        const q = el._u.uppgift;
+        const q = el._q;
         if (el._delar) {
             const resultat = [];
             el._delar.forEach((d, j) => {
@@ -634,8 +651,8 @@
     }
     function markera(input, r) {
         input.classList.toggle('is-correct', r === 'correct');
-        input.classList.toggle('is-wrong', r === 'wrong');
-        input.classList.toggle('is-varning', r === 'vardesiffror');
+        input.classList.toggle('is-wrong', r === 'wrong' || r === 'nara');
+        input.classList.toggle('is-varning', r === 'vardesiffror' || r === 'avrundat');
     }
 
     function vaxla(el, vad) {

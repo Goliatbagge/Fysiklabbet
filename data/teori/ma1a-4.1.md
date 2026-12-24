@@ -9,11 +9,18 @@ section: '4.1'
 
 # Procent: delen, det hela och andelen
 
-Procent betyder hundradelar. 1 % är en hundradel av något, och 100 % är
-hela alltihop. När vi säger att 25 % av eleverna cyklar menar vi att 25 av
-varje 100 elever cyklar, alltså en fjärdedel av eleverna.
+Ordet **procent** betyder hundradel. 1 % av något är en hundradel av det,
+och 100 % är alltihop.
 
-::: formel "Procent i bråkform och decimalform"
+::: figur
+<svg viewBox="0 0 300 164" width="356" height="195" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En kvadrat delad i hundra lika stora rutor. Tjugofem rutor är blå och är 25 procent, en fjärdedel av kvadraten. En ruta är orange och är 1 procent."><rect x="8" y="12" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="12" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="12" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="12" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="12" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="12" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="12" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="12" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="12" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="12" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="26" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="26" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="26" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="26" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="26" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="26" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="26" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="26" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="26" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="26" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="40" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="40" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="40" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="40" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="40" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="40" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="40" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="40" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="40" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="40" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="54" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="54" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="54" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="54" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="54" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="54" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="54" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="54" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="54" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="54" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="68" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="68" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="68" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="68" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="68" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="68" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="68" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="68" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="68" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="68" width="14" height="14" fill="#8fb8e3" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="82" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="96" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="110" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="110" width="14" height="14" fill="#e8762c" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="124" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="22" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="36" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="50" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="64" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="78" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="92" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="106" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="120" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="134" y="138" width="14" height="14" fill="#fffdf8" stroke="#9aa3ad" stroke-width="0.8"/><rect x="8" y="12" width="140" height="140" fill="none" stroke="#1f2933" stroke-width="1.8"/><line x1="148" y1="47" x2="164" y2="47" stroke="#1f5fa8" stroke-width="1.4"/><text x="168" y="42" font-size="16" font-weight="600" fill="#1f5fa8">25 rutor = 25 %</text><text x="168" y="62" font-size="16" fill="#1f5fa8">en fjärdedel</text><line x1="148" y1="117" x2="164" y2="117" stroke="#b8480f" stroke-width="1.4"/><text x="168" y="112" font-size="16" font-weight="600" fill="#b8480f">1 ruta = 1 %</text><text x="168" y="132" font-size="16" fill="#b8480f">en hundradel</text></svg>
+
+Kvadraten är delad i 100 lika stora rutor. Hela kvadraten är 100 %.
+:::
+
+En andel kan skrivas i bråkform, i decimalform eller i procentform. De tre
+formerna betyder samma sak:
+
 | Procentform | Bråkform | Decimalform |
 | --- | --- | --- |
 | 1 % | $\dfrac{1}{100}$ | 0,01 |
@@ -23,18 +30,104 @@ varje 100 elever cyklar, alltså en fjärdedel av eleverna.
 | 75 % | $\dfrac{75}{100} = \dfrac{3}{4}$ | 0,75 |
 | 100 % | $\dfrac{100}{100} = 1$ | 1 |
 
-Från procentform till decimalform delar vi med 100: 35 % = 0,35 och
-8 % = 0,08. Från decimalform till procentform multiplicerar vi med 100:
-0,6 = 60 %.
+::: formel "Byta mellan formerna"
+- **Procentform till decimalform:** dela med 100. $35\ \% = 0{,}35$ och $8\ \% = 0{,}08$.
+- **Decimalform till procentform:** multiplicera med 100. $0{,}35 = 35\ \%$.
+- **Bråkform till procentform:** dela täljaren med nämnaren först. $\dfrac{3}{5} = 0{,}6 = 60\ \%$.
 :::
 
-## Delen, det hela och andelen
+Talet 0,6 är samma tal som 0,60, alltså 60 hundradelar. Därför är 0,6 lika
+med 60 %, inte 6 %.
 
-I en procentuppgift finns det alltid tre storheter. **Det hela** är allt
-vi räknar med, till exempel alla elever i klassen. **Delen** är en del av
-det hela, till exempel de elever som cyklar. **Andelen** talar om hur stor
-del delen är av det hela, och den anges ofta i procent. Känner vi två av
-dem kan vi räkna ut den tredje.
+## Procent av vad?
+
+50 % av 80 kr är 40 kr, men 50 % av 800 kr är 400 kr. En procentsats säger
+alltså inte hur mycket något är förrän vi vet vad den räknas på.
+
+I en klass med 28 elever cyklar 25 % av eleverna till skolan. Det är
+7 elever. Här finns tre storheter:
+
+- **Det hela** är det som procenten räknas på: alla 28 elever. Det hela är
+  alltid 100 %.
+- **Delen** är en del av det hela: de 7 elever som cyklar.
+- **Andelen** talar om hur stor delen är jämfört med det hela: 25 %.
+
+::: figur
+<svg viewBox="0 0 300 148" width="335" height="165" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stapel som är 28 elever lång. Den blå delen är 7 elever och 25 procent av stapeln. Hela stapeln är 100 procent."><text x="14" y="20" font-size="17" font-weight="600" fill="#1f5fa8">delen: 7 elever</text><line x1="48" y1="26" x2="48" y2="38" stroke="#1f5fa8" stroke-width="1.4"/><rect x="14" y="40" width="272" height="32" fill="#fffdf8"/><rect x="14" y="40" width="68.0" height="32" fill="#8fb8e3"/><line x1="82" y1="40" x2="82" y2="78" stroke="#1f2933" stroke-width="1.6"/><rect x="14" y="40" width="272" height="32" fill="none" stroke="#1f2933" stroke-width="1.8"/><line x1="286" y1="72" x2="286" y2="78" stroke="#1f2933" stroke-width="1.6"/><text x="82" y="97" font-size="17" text-anchor="middle" font-weight="600" fill="#1f5fa8">25 %</text><text x="290" y="97" font-size="17" text-anchor="end" font-weight="600" fill="#1f2933">100 %</text><line x1="14" y1="112" x2="286" y2="112" stroke="#1f2933" stroke-width="1.3"/><line x1="14" y1="107" x2="14" y2="117" stroke="#1f2933" stroke-width="1.3"/><line x1="286" y1="107" x2="286" y2="117" stroke="#1f2933" stroke-width="1.3"/><text x="150" y="138" font-size="17" text-anchor="middle" font-weight="600" fill="#1f2933">det hela: 28 elever</text></svg>
+
+Hela stapeln är klassen. Den blå delen är de elever som cyklar.
+:::
+
+Leta efter ordet *av* när du söker det hela. I ”25 % av eleverna” är det
+hela alla elever.
+
+## Procent i huvudet
+
+Några procentsatser är lätta att räkna utan räknare, eftersom de är enkla
+bråk:
+
+| Andel | Samma sak som | Så räknar vi |
+| --- | --- | --- |
+| 50 % | hälften | dela med 2 |
+| 25 % | en fjärdedel | dela med 4 |
+| 10 % | en tiondel | dela med 10 |
+| 1 % | en hundradel | dela med 100 |
+
+Av 10 % och 1 % kan vi bygga många andra. 20 % är två gånger 10 %, och 5 %
+är hälften av 10 %. 15 % är 10 % och 5 % tillsammans.
+
+::: exempel "Exempel 1 — Procent utan räknare (Grund)"
+hjälpmedel: utan
+**Hur mycket av 600 kr är<br>a)&nbsp;10 %&emsp;&emsp;b)&nbsp;5 %&emsp;&emsp;c)&nbsp;30 %&emsp;&emsp;d)&nbsp;3 %**
+
+::: handskrift
+typ: ma1a-procenthuvud
+:::
+
+::: textlosning
+**a)** 10 % är en tiondel, så vi delar med 10:
+
+$$
+\dfrac{600\ \mathrm{kr}}{10} = 60\ \mathrm{kr}
+$$
+
+**Svar:** 60 kr
+
+**b)** 5 % är hälften av 10 %, så vi tar hälften av svaret i a):
+
+$$
+\dfrac{60\ \mathrm{kr}}{2} = 30\ \mathrm{kr}
+$$
+
+**Svar:** 30 kr
+
+**c)** 30 % är tre gånger så mycket som 10 %:
+
+$$
+3 \cdot 60\ \mathrm{kr} = 180\ \mathrm{kr}
+$$
+
+**Svar:** 180 kr
+
+**d)** 1 % är en hundradel, så vi delar med 100:
+
+$$
+\dfrac{600\ \mathrm{kr}}{100} = 6\ \mathrm{kr}
+$$
+
+3 % är tre gånger så mycket:
+
+$$
+3 \cdot 6\ \mathrm{kr} = 18\ \mathrm{kr}
+$$
+
+**Svar:** 18 kr
+:::
+:::
+
+## Räkna ut delen, andelen och det hela
+
+Känner vi två av de tre storheterna kan vi räkna ut den tredje.
 
 ::: formel "Andelen, delen och det hela"
 Andelen är delen delat med det hela:
@@ -43,19 +136,22 @@ $$
 \text{andelen} = \dfrac{\text{delen}}{\text{det hela}}
 $$
 
-Samma samband kan skrivas på två andra sätt, beroende på vad vi söker:
+Samma samband kan skrivas på två andra sätt:
 
 - $\text{delen} = \text{andelen} \cdot \text{det hela}$
 - $\text{det hela} = \dfrac{\text{delen}}{\text{andelen}}$
 
-När vi räknar skriver vi andelen i decimalform, till exempel 0,25 i
-stället för 25 %.
+När vi räknar står andelen i decimalform, till exempel 0,25 i stället för
+25 %.
 :::
 
-::: exempel "Exempel 1 — Hur stor är delen?"
+Börja varje uppgift med att fråga: är det delen, andelen eller det hela som
+söks?
+
+::: exempel "Exempel 2 — Hur stor är delen? (Grund)"
 hjälpmedel: räknare
 ::: variant standard
-**En klass har 28 elever. 25 % av eleverna cyklar till skolan. Hur många elever cyklar?**
+**Till en konsert finns det 1 200 biljetter. Den första dagen såldes 65 % av biljetterna. Hur många biljetter såldes den dagen?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -63,26 +159,26 @@ variant: standard
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 1 200 biljetter. Vi skriver andelen i decimalform:
 
 $$
-25\ \% = \dfrac{25}{100} = 0{,}25
+65\ \% = \dfrac{65}{100} = 0{,}65
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}25 \cdot 28\ \text{elever} = 7\ \text{elever}
+\text{delen} = 0{,}65 \cdot 1\,200\ \text{biljetter} = 780\ \text{biljetter}
 $$
 
-Det är rimligt: delen är mindre än det hela, 28 elever.
+Kontroll: 60 % är 720 biljetter och 70 % är 840 biljetter. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 7 elever
+**Svar:** 780 biljetter
 :::
 :::
 
 ::: variant barn
-**En fritidsgård har en terminsbudget på 24 000 kr. Personalen bestämmer att 35 % av budgeten ska gå till utflykter. Hur mycket pengar får utflykterna?**
+**En fritidsgård har 24 000 kr att använda under terminen. 35 % av pengarna ska gå till utflykter. Hur mycket pengar är det?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -90,7 +186,7 @@ variant: barn
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 24 000 kr. Vi skriver andelen i decimalform:
 
 $$
 35\ \% = \dfrac{35}{100} = 0{,}35
@@ -102,14 +198,14 @@ $$
 \text{delen} = 0{,}35 \cdot 24\,000\ \mathrm{kr} = 8\,400\ \mathrm{kr}
 $$
 
-Det är rimligt: delen är mindre än det hela, 24 000 kr.
+Kontroll: 30 % är 7 200 kr och 40 % är 9 600 kr. Svaret ska ligga mitt emellan, och det gör det.
 
 **Svar:** 8 400 kr
 :::
 :::
 
 ::: variant bygg
-**En plattsättare ska lägga klinker diagonalt på ett badrumsgolv som är 24 m². Vid diagonal läggning räknar man med 15 % spill. Hur mycket extra klinker behövs för spillet?**
+**Ett golv med arean 24 m² ska få fiskbensparkett. Golvläggaren räknar med att spillet blir 15 % av golvets area. Hur många kvadratmeter blir spillet?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -117,7 +213,7 @@ variant: bygg
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 24 m². Vi skriver andelen i decimalform:
 
 $$
 15\ \% = \dfrac{15}{100} = 0{,}15
@@ -126,17 +222,17 @@ $$
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}15 \cdot 24\ \mathrm{m^2} = 3{,}6\ \mathrm{m^2}
+\text{delen} = 0{,}15 \cdot 24\ \mathrm{m}^2 = 3{,}6\ \mathrm{m}^2
 $$
 
-Det är rimligt: delen är mindre än det hela, 24 m².
+Kontroll: 10 % är 2,4 m² och 20 % är 4,8 m². Svaret ska ligga mitt emellan, och det gör det.
 
 **Svar:** 3,6 m²
 :::
 :::
 
 ::: variant el
-**En solcellsanläggning producerar 9 600 kWh el på ett år. 30 % av elen säljs till elnätet. Hur mycket el säljs?**
+**Solcellerna på en villa ger 9 600 kWh el på ett år. 45 % av elen säljs till elnätet. Hur många kilowattimmar säljs?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -144,26 +240,26 @@ variant: el
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 9 600 kWh. Vi skriver andelen i decimalform:
 
 $$
-30\ \% = \dfrac{30}{100} = 0{,}30
+45\ \% = \dfrac{45}{100} = 0{,}45
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}30 \cdot 9\,600\ \mathrm{kWh} = 2\,880\ \mathrm{kWh}
+\text{delen} = 0{,}45 \cdot 9\,600\ \mathrm{kWh} = 4\,320\ \mathrm{kWh}
 $$
 
-Det är rimligt: delen är mindre än det hela, 9 600 kWh.
+Kontroll: 40 % är 3 840 kWh och 50 % är 4 800 kWh. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 2 880 kWh
+**Svar:** 4 320 kWh
 :::
 :::
 
 ::: variant fordon
-**En mekaniker fyller kylsystemet i en bil med kylarvätska som ska innehålla 40 % glykol. Kylsystemet rymmer 8 liter. Hur många liter glykol behövs?**
+**Kylsystemet i en bil rymmer 8 liter kylvätska. 45 % av kylvätskan ska vara glykol, och resten är vatten. Hur många liter glykol behövs?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -171,26 +267,26 @@ variant: fordon
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 8 liter. Vi skriver andelen i decimalform:
 
 $$
-40\ \% = \dfrac{40}{100} = 0{,}40
+45\ \% = \dfrac{45}{100} = 0{,}45
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}40 \cdot 8\ \text{liter} = 3{,}2\ \text{liter}
+\text{delen} = 0{,}45 \cdot 8\ \text{liter} = 3{,}6\ \text{liter}
 $$
 
-Det är rimligt: delen är mindre än det hela, 8 liter.
+Kontroll: 40 % är 3,2 liter och 50 % är 4 liter. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 3,2 liter
+**Svar:** 3,6 liter
 :::
 :::
 
 ::: variant frisor
-**En frisör har provisionslön och får 45 % av det hon tar in på sina behandlingar. En dag tar hon in 4 800 kr. Hur mycket tjänar hon den dagen?**
+**En dag klipper en frisör kunder för 4 800 kr utan moms. Frisören får 45 % av beloppet i lön före skatt. Hur stor blir lönen den dagen?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -198,7 +294,7 @@ variant: frisor
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 4 800 kr. Vi skriver andelen i decimalform:
 
 $$
 45\ \% = \dfrac{45}{100} = 0{,}45
@@ -210,14 +306,14 @@ $$
 \text{delen} = 0{,}45 \cdot 4\,800\ \mathrm{kr} = 2\,160\ \mathrm{kr}
 $$
 
-Det är rimligt: delen är mindre än det hela, 4 800 kr.
+Kontroll: 40 % är 1 920 kr och 50 % är 2 400 kr. Svaret ska ligga mitt emellan, och det gör det.
 
 **Svar:** 2 160 kr
 :::
 :::
 
 ::: variant handel
-**En livsmedelsbutik säljer för 240 000 kr en vecka. Butikens svinn, varor som blir gamla, går sönder eller stjäls, brukar vara 1,5 % av försäljningen. Hur stort blir svinnet i kronor?**
+**En butik säljer varor för 80 000 kr på en vecka. Lönerna får kosta högst 15 % av försäljningen. Hur mycket får lönerna kosta den veckan?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -225,26 +321,26 @@ variant: handel
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 80 000 kr. Vi skriver andelen i decimalform:
 
 $$
-1{,}5\ \% = \dfrac{1{,}5}{100} = 0{,}015
+15\ \% = \dfrac{15}{100} = 0{,}15
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}015 \cdot 240\,000\ \mathrm{kr} = 3\,600\ \mathrm{kr}
+\text{delen} = 0{,}15 \cdot 80\,000\ \mathrm{kr} = 12\,000\ \mathrm{kr}
 $$
 
-Det är rimligt: delen är mindre än det hela, 240 000 kr.
+Kontroll: 10 % är 8 000 kr och 20 % är 16 000 kr. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 3 600 kr
+**Svar:** 12 000 kr
 :::
 :::
 
 ::: variant hotell
-**Ett hotell har 120 rum. En natt i juli är 85 % av rummen bokade. Hur många rum är bokade?**
+**Ett hotell har 340 gäster en natt. 85 % av gästerna äter frukost på hotellet. Hur många gäster äter frukost?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -252,7 +348,7 @@ variant: hotell
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 340 gäster. Vi skriver andelen i decimalform:
 
 $$
 85\ \% = \dfrac{85}{100} = 0{,}85
@@ -261,17 +357,17 @@ $$
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}85 \cdot 120\ \text{rum} = 102\ \text{rum}
+\text{delen} = 0{,}85 \cdot 340\ \text{gäster} = 289\ \text{gäster}
 $$
 
-Det är rimligt: delen är mindre än det hela, 120 rum.
+Kontroll: 80 % är 272 gäster och 90 % är 306 gäster. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 102 rum
+**Svar:** 289 gäster
 :::
 :::
 
 ::: variant industri
-**En fabrik tillverkar 2 500 detaljer under en dag. 4 % av detaljerna har fel och kasseras. Hur många detaljer kasseras?**
+**En motor går som mest med 2 400 varv/min. En operatör ställer in den på 75 % av det högsta varvtalet. Vilket varvtal får motorn?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -279,26 +375,26 @@ variant: industri
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 2 400 varv/min. Vi skriver andelen i decimalform:
 
 $$
-4\ \% = \dfrac{4}{100} = 0{,}04
+75\ \% = \dfrac{75}{100} = 0{,}75
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}04 \cdot 2\,500\ \text{detaljer} = 100\ \text{detaljer}
+\text{delen} = 0{,}75 \cdot 2\,400\ \mathrm{varv/min} = 1\,800\ \mathrm{varv/min}
 $$
 
-Det är rimligt: delen är mindre än det hela, 2 500 detaljer.
+Kontroll: 70 % är 1 680 varv/min och 80 % är 1 920 varv/min. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 100 detaljer
+**Svar:** 1 800 varv/min
 :::
 :::
 
 ::: variant natur
-**En gård har 60 hektar skog. 35 % av skogen är tall. Hur många hektar tall finns det?**
+**I en skog växer det 1 400 träd per hektar. När skogen gallras ska 35 % av träden tas bort. Hur många träd per hektar tas bort?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -306,7 +402,7 @@ variant: natur
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 1 400 träd. Vi skriver andelen i decimalform:
 
 $$
 35\ \% = \dfrac{35}{100} = 0{,}35
@@ -315,17 +411,17 @@ $$
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}35 \cdot 60\ \text{hektar} = 21\ \text{hektar}
+\text{delen} = 0{,}35 \cdot 1\,400\ \text{träd} = 490\ \text{träd}
 $$
 
-Det är rimligt: delen är mindre än det hela, 60 hektar.
+Kontroll: 30 % är 420 träd och 40 % är 560 träd. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 21 hektar
+**Svar:** 490 träd
 :::
 :::
 
 ::: variant restaurang
-**En bagare räknar med bagarprocent: vattnet ska väga 65 % av mjölets vikt. Degen ska innehålla 2 kg mjöl. Hur mycket vatten ska degen ha?**
+**Ett lunchkök lagar 240 portioner. 35 % av portionerna är vegetariska. Hur många vegetariska portioner lagar köket?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -333,26 +429,26 @@ variant: restaurang
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 240 portioner. Vi skriver andelen i decimalform:
 
 $$
-65\ \% = \dfrac{65}{100} = 0{,}65
+35\ \% = \dfrac{35}{100} = 0{,}35
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}65 \cdot 2\ \mathrm{kg} = 1{,}3\ \mathrm{kg}
+\text{delen} = 0{,}35 \cdot 240\ \text{portioner} = 84\ \text{portioner}
 $$
 
-Det är rimligt: delen är mindre än det hela, 2 kg.
+Kontroll: 30 % är 72 portioner och 40 % är 96 portioner. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 1,3 kg
+**Svar:** 84 portioner
 :::
 :::
 
 ::: variant vvs
-**Ett hus använder 22 000 kWh energi per år. 20 % av energin går till varmvatten. Hur mycket energi går till varmvatten?**
+**Ett hus använder 22 000 kWh energi på ett år. 25 % av energin går åt till varmvatten. Hur många kilowattimmar går åt till varmvatten?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -360,26 +456,26 @@ variant: vvs
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 22 000 kWh. Vi skriver andelen i decimalform:
 
 $$
-20\ \% = \dfrac{20}{100} = 0{,}20
+25\ \% = \dfrac{25}{100} = 0{,}25
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}20 \cdot 22\,000\ \mathrm{kWh} = 4\,400\ \mathrm{kWh}
+\text{delen} = 0{,}25 \cdot 22\,000\ \mathrm{kWh} = 5\,500\ \mathrm{kWh}
 $$
 
-Det är rimligt: delen är mindre än det hela, 22 000 kWh.
+Kontroll: 20 % är 4 400 kWh och 30 % är 6 600 kWh. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 4 400 kWh
+**Svar:** 5 500 kWh
 :::
 :::
 
 ::: variant vard
-**En patient ska enligt kostschemat äta 1 800 kcal per dag. 30 % av energin ska komma från lunchen. Hur mycket energi ska lunchen innehålla?**
+**En patient ska få i sig 1 800 kcal per dag. 35 % av energin ska komma från lunchen. Hur många kilokalorier ska lunchen ge?**
 
 ::: handskrift
 typ: ma1a-delen
@@ -387,31 +483,31 @@ variant: vard
 :::
 
 ::: textlosning
-Det är delen som söks. Först skriver vi andelen i decimalform:
+Det är *delen* som söks. Det hela är 1 800 kcal. Vi skriver andelen i decimalform:
 
 $$
-30\ \% = \dfrac{30}{100} = 0{,}30
+35\ \% = \dfrac{35}{100} = 0{,}35
 $$
 
 Delen är andelen gånger det hela:
 
 $$
-\text{delen} = 0{,}30 \cdot 1\,800\ \text{kcal} = 540\ \text{kcal}
+\text{delen} = 0{,}35 \cdot 1\,800\ \text{kcal} = 630\ \text{kcal}
 $$
 
-Det är rimligt: delen är mindre än det hela, 1 800 kcal.
+Kontroll: 30 % är 540 kcal och 40 % är 720 kcal. Svaret ska ligga mitt emellan, och det gör det.
 
-**Svar:** 540 kcal
+**Svar:** 630 kcal
 :::
 :::
-
 :::
 
-När vi i stället känner delen och det hela och vill veta andelen, delar vi
-delen med det hela. Svaret får vi först i decimalform, och sedan gör vi om
-det till procent.
+### När andelen söks
 
-::: exempel "Exempel 2 — Hur stor är andelen?"
+Delen och det hela måste ha samma enhet innan vi delar. Svaret får vi först
+i decimalform, och sedan gör vi om det till procentform.
+
+::: exempel "Exempel 3 — Hur stor är andelen? (Grund)"
 hjälpmedel: räknare
 ::: variant standard
 **Ett lag spelade 24 matcher och vann 18 av dem. Hur många procent av matcherna vann laget?**
@@ -422,24 +518,20 @@ variant: standard
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 18 och det hela är 24. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{18}{24} = 0{,}75
+\text{andelen} = \dfrac{18}{24} = 0{,}75 = 75\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}75 = 75\ \%
-$$
+Kontroll: hälften av 24 är 12. Delen är större än så, och andelen är större än 50 %.
 
 **Svar:** 75 %
 :::
 :::
 
 ::: variant barn
-**Av 32 barn på ett fritidshem äter 8 barn vegetarisk lunch. Hur många procent av barnen äter vegetarisk lunch?**
+**En förskola har 32 inskrivna barn. På höstlovet kommer 8 av barnen. Hur många procent av barnen kommer?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -447,24 +539,20 @@ variant: barn
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 8 och det hela är 32. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{8}{32} = 0{,}25
+\text{andelen} = \dfrac{8}{32} = 0{,}25 = 25\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}25 = 25\ \%
-$$
+Kontroll: hälften av 32 är 16. Delen är mindre än så, och andelen är mindre än 50 %.
 
 **Svar:** 25 %
 :::
 :::
 
 ::: variant bygg
-**Ett golv är 45 m². 18 m² av golvet är redan lagt. Hur många procent av golvet är lagt?**
+**Ett tak har arean 40 m². Den första dagen hinner takläggarna lägga 18 m² av taket. Hur många procent av taket är lagt?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -472,24 +560,20 @@ variant: bygg
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 18 och det hela är 40. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{18}{45} = 0{,}40
+\text{andelen} = \dfrac{18}{40} = 0{,}45 = 45\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 40 är 20. Delen är mindre än så, och andelen är mindre än 50 %.
 
-$$
-0{,}40 = 40\ \%
-$$
-
-**Svar:** 40 %
+**Svar:** 45 %
 :::
 :::
 
 ::: variant el
-**En elektriker ska montera 40 eluttag i ett hus. Hon har monterat 26 av dem. Hur många procent av eluttagen är monterade?**
+**En elektriker ska montera 40 uttag i en skola. 26 av uttagen är monterade. Hur många procent av uttagen är monterade?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -497,24 +581,20 @@ variant: el
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 26 och det hela är 40. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{26}{40} = 0{,}65
+\text{andelen} = \dfrac{26}{40} = 0{,}65 = 65\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}65 = 65\ \%
-$$
+Kontroll: hälften av 40 är 20. Delen är större än så, och andelen är större än 50 %.
 
 **Svar:** 65 %
 :::
 :::
 
 ::: variant fordon
-**En tank rymmer 60 liter diesel. Det finns 21 liter kvar i tanken. Hur många procent av tanken är fylld?**
+**Ett bromsbelägg är 12 mm tjockt när det är nytt. Nu är 3 mm av belägget kvar. Hur många procent av belägget är kvar?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -522,24 +602,20 @@ variant: fordon
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 3 och det hela är 12. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{21}{60} = 0{,}35
+\text{andelen} = \dfrac{3}{12} = 0{,}25 = 25\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 12 är 6. Delen är mindre än så, och andelen är mindre än 50 %.
 
-$$
-0{,}35 = 35\ \%
-$$
-
-**Svar:** 35 %
+**Svar:** 25 %
 :::
 :::
 
 ::: variant frisor
-**En frisör har 10 timmars arbetstid en dag. 7 timmar är bokade. Hur många procent av arbetstiden är bokad?**
+**En frisör arbetar 8 timmar en dag. 6 av timmarna är bokade. Hur många procent av arbetsdagen är bokad?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -547,24 +623,20 @@ variant: frisor
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 6 och det hela är 8. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{7}{10} = 0{,}70
+\text{andelen} = \dfrac{6}{8} = 0{,}75 = 75\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 8 är 4. Delen är större än så, och andelen är större än 50 %.
 
-$$
-0{,}70 = 70\ \%
-$$
-
-**Svar:** 70 %
+**Svar:** 75 %
 :::
 :::
 
 ::: variant handel
-**En butik hade 250 kunder en dag. 45 av kunderna betalade kontant. Hur många procent av kunderna betalade kontant?**
+**En butik köpte in 250 par vinterskor. När säsongen är slut är 45 av paren osålda. Hur många procent av skorna är osålda?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -572,24 +644,20 @@ variant: handel
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 45 och det hela är 250. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{45}{250} = 0{,}18
+\text{andelen} = \dfrac{45}{250} = 0{,}18 = 18\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}18 = 18\ \%
-$$
+Kontroll: hälften av 250 är 125. Delen är mindre än så, och andelen är mindre än 50 %.
 
 **Svar:** 18 %
 :::
 :::
 
 ::: variant hotell
-**Ett hotell har 80 rum. En natt är 68 rum bokade. Hur många procent av rummen är bokade?**
+**Ett hotell har 80 rum. En natt är 68 av rummen uthyrda. Hur många procent av rummen är uthyrda?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -597,24 +665,20 @@ variant: hotell
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 68 och det hela är 80. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{68}{80} = 0{,}85
+\text{andelen} = \dfrac{68}{80} = 0{,}85 = 85\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}85 = 85\ \%
-$$
+Kontroll: hälften av 80 är 40. Delen är större än så, och andelen är större än 50 %.
 
 **Svar:** 85 %
 :::
 :::
 
 ::: variant industri
-**En maskin tillverkade 1 200 skruvar. 30 av skruvarna var felaktiga. Hur många procent av skruvarna var felaktiga?**
+**En maskin ska vara i gång 80 timmar på en vecka. 12 av timmarna står den still på grund av fel. Hur många procent av tiden står maskinen still?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -622,24 +686,20 @@ variant: industri
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 12 och det hela är 80. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{30}{1\,200} = 0{,}025
+\text{andelen} = \dfrac{12}{80} = 0{,}15 = 15\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 80 är 40. Delen är mindre än så, och andelen är mindre än 50 %.
 
-$$
-0{,}025 = 2{,}5\ \%
-$$
-
-**Svar:** 2,5 %
+**Svar:** 15 %
 :::
 :::
 
 ::: variant natur
-**En lantbrukare sådde 150 frön. 138 av fröna grodde. Hur många procent av fröna grodde?**
+**I ett grobarhetstest läggs 150 frön på fuktigt papper. Efter tio dagar har 129 av fröna grott. Hur många procent av fröna har grott?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -647,24 +707,20 @@ variant: natur
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 129 och det hela är 150. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{138}{150} = 0{,}92
+\text{andelen} = \dfrac{129}{150} = 0{,}86 = 86\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 150 är 75. Delen är större än så, och andelen är större än 50 %.
 
-$$
-0{,}92 = 92\ \%
-$$
-
-**Svar:** 92 %
+**Svar:** 86 %
 :::
 :::
 
 ::: variant restaurang
-**En restaurang serverade 140 luncher. 21 av gästerna valde den vegetariska rätten. Hur många procent valde den vegetariska rätten?**
+**En kock filear 20 kg hel lax och får 13 kg filé. Hur många procent av laxens vikt blir filé?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -672,24 +728,20 @@ variant: restaurang
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 13 och det hela är 20. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{21}{140} = 0{,}15
+\text{andelen} = \dfrac{13}{20} = 0{,}65 = 65\ \%
 $$
 
-I procentform multiplicerar vi med 100:
+Kontroll: hälften av 20 är 10. Delen är större än så, och andelen är större än 50 %.
 
-$$
-0{,}15 = 15\ \%
-$$
-
-**Svar:** 15 %
+**Svar:** 65 %
 :::
 :::
 
 ::: variant vvs
-**Ett hyreshus har 64 lägenheter. Rörmokarna har bytt stammar i 16 av dem. Hur många procent av lägenheterna har fått nya stammar?**
+**I ett flerbostadshus ska 64 element bytas. 16 av elementen är bytta. Hur många procent av elementen är bytta?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -697,24 +749,20 @@ variant: vvs
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 16 och det hela är 64. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{16}{64} = 0{,}25
+\text{andelen} = \dfrac{16}{64} = 0{,}25 = 25\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}25 = 25\ \%
-$$
+Kontroll: hälften av 64 är 32. Delen är mindre än så, och andelen är mindre än 50 %.
 
 **Svar:** 25 %
 :::
 :::
 
 ::: variant vard
-**En vårdavdelning har 25 vårdplatser. I dag är 23 av platserna belagda. Hur stor är beläggningen i procent?**
+**På ett äldreboende bor 25 personer. 23 av dem har vaccinerats mot influensa. Hur många procent av de boende har vaccinerats?**
 
 ::: handskrift
 typ: ma1a-andelen
@@ -722,32 +770,51 @@ variant: vard
 :::
 
 ::: textlosning
-Det är andelen som söks. Andelen är delen delat med det hela:
+Det är *andelen* som söks. Delen är 23 och det hela är 25. Andelen är delen delat med det hela:
 
 $$
-\text{andelen} = \dfrac{23}{25} = 0{,}92
+\text{andelen} = \dfrac{23}{25} = 0{,}92 = 92\ \%
 $$
 
-I procentform multiplicerar vi med 100:
-
-$$
-0{,}92 = 92\ \%
-$$
+Kontroll: hälften av 25 är 12,5. Delen är större än så, och andelen är större än 50 %.
 
 **Svar:** 92 %
 :::
 :::
-
 :::
 
-Den tredje sortens uppgift är den svåraste: vi vet hur stor delen är och
-hur många procent den är, men inte hur stort det hela är. Då delar vi delen
-med andelen. Det hela ska alltid bli större än delen.
+Går divisionen inte jämnt ut avrundar vi. Vänta med det tills svaret står i
+procentform. 7 av 23 är till exempel
 
-::: exempel "Exempel 3 — Hur stort är det hela?"
+$$
+\dfrac{7}{23} = 0{,}3043\ldots = 30{,}43\ldots\ \% \approx 30\ \%
+$$
+
+### När det hela söks
+
+Ibland vet vi hur stor delen är och hur många procent den är, men inte hur
+stort det hela är. Linnea sparar till exempel 3 900 kr, och det är 15 % av
+hennes lön.
+
+::: figur
+<svg viewBox="0 0 300 148" width="335" height="165" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="En stapel där den blå delen är 3 900 kronor och 15 procent. Hela stapeln är 100 procent, och hur många kronor det är vet vi inte."><text x="14" y="20" font-size="17" font-weight="600" fill="#1f5fa8">delen: 3 900 kr</text><line x1="34.4" y1="26" x2="34.4" y2="38" stroke="#1f5fa8" stroke-width="1.4"/><rect x="14" y="40" width="272" height="32" fill="#fffdf8"/><rect x="14" y="40" width="40.8" height="32" fill="#8fb8e3"/><line x1="54.8" y1="40" x2="54.8" y2="78" stroke="#1f2933" stroke-width="1.6"/><rect x="14" y="40" width="272" height="32" fill="none" stroke="#1f2933" stroke-width="1.8"/><line x1="286" y1="72" x2="286" y2="78" stroke="#1f2933" stroke-width="1.6"/><text x="54.8" y="97" font-size="17" text-anchor="middle" font-weight="600" fill="#1f5fa8">15 %</text><text x="290" y="97" font-size="17" text-anchor="end" font-weight="600" fill="#1f2933">100 %</text><line x1="14" y1="112" x2="286" y2="112" stroke="#1f2933" stroke-width="1.3"/><line x1="14" y1="107" x2="14" y2="117" stroke="#1f2933" stroke-width="1.3"/><line x1="286" y1="107" x2="286" y2="117" stroke="#1f2933" stroke-width="1.3"/><text x="150" y="138" font-size="17" text-anchor="middle" font-weight="600" fill="#b8480f">det hela: ?</text></svg>
+
+Delen är känd. Det är hela stapeln som söks.
+:::
+
+Vi kan först räkna ut hur mycket 1 % är och sedan ta det 100 gånger:
+
+- 15 % är 3 900 kr.
+- 1 % är $\dfrac{3\,900\ \mathrm{kr}}{15} = 260\ \mathrm{kr}$.
+- 100 % är $100 \cdot 260\ \mathrm{kr} = 26\,000\ \mathrm{kr}$.
+
+Att dela med 15 och sedan multiplicera med 100 är samma sak som att dela med
+0,15. Därför kan vi göra allt på en gång och dela delen med andelen.
+
+::: exempel "Exempel 4 — Hur stort är det hela? (Grund)"
 hjälpmedel: räknare
 ::: variant standard
-**Linnea sparar 15 % av sin lön varje månad. Hon sparar 3 900 kr. Hur stor är hennes lön?**
+**Linnea sparar 15 % av sin lön efter skatt varje månad. Hon sparar 3 900 kr. Hur stor är lönen efter skatt?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -755,7 +822,7 @@ variant: standard
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 3 900 kr. Vi skriver andelen i decimalform:
 
 $$
 15\ \% = \dfrac{15}{100} = 0{,}15
@@ -767,14 +834,14 @@ $$
 \text{det hela} = \dfrac{3\,900\ \mathrm{kr}}{0{,}15} = 26\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}15 \cdot 26\,000\ \mathrm{kr} = 3\,900\ \mathrm{kr}$, som det ska.
+Kontroll: $0{,}15 \cdot 26\,000\ \mathrm{kr} = 3\,900\ \mathrm{kr}$.
 
 **Svar:** 26 000 kr
 :::
 :::
 
 ::: variant barn
-**Föräldraföreningen ger 4 200 kr till fritidshemmets utflykt. Det täcker 35 % av utflyktens kostnad. Vad kostar utflykten?**
+**En fritidsgård lägger 4 200 kr på en utflykt. Det är 35 % av pengarna för terminen. Hur mycket pengar har fritidsgården för terminen?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -782,7 +849,7 @@ variant: barn
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 4 200 kr. Vi skriver andelen i decimalform:
 
 $$
 35\ \% = \dfrac{35}{100} = 0{,}35
@@ -794,14 +861,14 @@ $$
 \text{det hela} = \dfrac{4\,200\ \mathrm{kr}}{0{,}35} = 12\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}35 \cdot 12\,000\ \mathrm{kr} = 4\,200\ \mathrm{kr}$, som det ska.
+Kontroll: $0{,}35 \cdot 12\,000\ \mathrm{kr} = 4\,200\ \mathrm{kr}$.
 
 **Svar:** 12 000 kr
 :::
 :::
 
 ::: variant bygg
-**En kund får ROT-avdrag med 30 % av arbetskostnaden för en badrumsrenovering. Avdraget blev 9 000 kr. Hur stor var arbetskostnaden?**
+**En kund får 9 000 kr i rotavdrag. Avdraget är 30 % av arbetskostnaden. Hur stor är arbetskostnaden?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -809,7 +876,7 @@ variant: bygg
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 9 000 kr. Vi skriver andelen i decimalform:
 
 $$
 30\ \% = \dfrac{30}{100} = 0{,}30
@@ -821,14 +888,14 @@ $$
 \text{det hela} = \dfrac{9\,000\ \mathrm{kr}}{0{,}30} = 30\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}30 \cdot 30\,000\ \mathrm{kr} = 9\,000\ \mathrm{kr}$, som det ska.
+Kontroll: $0{,}30 \cdot 30\,000\ \mathrm{kr} = 9\,000\ \mathrm{kr}$.
 
 **Svar:** 30 000 kr
 :::
 :::
 
 ::: variant el
-**Ett elbilsbatteri har laddats med 48 kWh. Det är 80 % av batteriets kapacitet. Hur stor kapacitet har batteriet?**
+**Batteriet i en elbil är laddat till 80 %. Då innehåller det 48 kWh. Hur mycket energi rymmer batteriet när det är fulladdat?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -836,7 +903,7 @@ variant: el
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 48 kWh. Vi skriver andelen i decimalform:
 
 $$
 80\ \% = \dfrac{80}{100} = 0{,}80
@@ -848,14 +915,14 @@ $$
 \text{det hela} = \dfrac{48\ \mathrm{kWh}}{0{,}80} = 60\ \mathrm{kWh}
 $$
 
-Kontroll: $0{,}80 \cdot 60\ \mathrm{kWh} = 48\ \mathrm{kWh}$, som det ska.
+Kontroll: $0{,}80 \cdot 60\ \mathrm{kWh} = 48\ \mathrm{kWh}$.
 
 **Svar:** 60 kWh
 :::
 :::
 
 ::: variant fordon
-**Bränslemätaren i en bil visar att tanken är fylld till 25 %. Bilens färddator säger att det är 15 liter kvar. Hur mycket rymmer tanken?**
+**När tanken i en bil är fylld till 25 % finns det 15 liter bränsle i den. Hur mycket rymmer hela tanken?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -863,7 +930,7 @@ variant: fordon
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 15 liter. Vi skriver andelen i decimalform:
 
 $$
 25\ \% = \dfrac{25}{100} = 0{,}25
@@ -875,14 +942,14 @@ $$
 \text{det hela} = \dfrac{15\ \text{liter}}{0{,}25} = 60\ \text{liter}
 $$
 
-Kontroll: $0{,}25 \cdot 60\ \text{liter} = 15\ \text{liter}$, som det ska.
+Kontroll: $0{,}25 \cdot 60\ \text{liter} = 15\ \text{liter}$.
 
 **Svar:** 60 liter
 :::
 :::
 
 ::: variant frisor
-**En frisör får 40 % i provision på det hon tar in. En månad tjänar hon 12 800 kr. Hur mycket tog hon in den månaden?**
+**Hyran för en salong är 9 000 kr i månaden. Det är 15 % av salongens intäkter. Hur stora är intäkterna per månad?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -890,26 +957,26 @@ variant: frisor
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 9 000 kr. Vi skriver andelen i decimalform:
 
 $$
-40\ \% = \dfrac{40}{100} = 0{,}40
+15\ \% = \dfrac{15}{100} = 0{,}15
 $$
 
 Det hela är delen delat med andelen:
 
 $$
-\text{det hela} = \dfrac{12\,800\ \mathrm{kr}}{0{,}40} = 32\,000\ \mathrm{kr}
+\text{det hela} = \dfrac{9\,000\ \mathrm{kr}}{0{,}15} = 60\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}40 \cdot 32\,000\ \mathrm{kr} = 12\,800\ \mathrm{kr}$, som det ska.
+Kontroll: $0{,}15 \cdot 60\,000\ \mathrm{kr} = 9\,000\ \mathrm{kr}$.
 
-**Svar:** 32 000 kr
+**Svar:** 60 000 kr
 :::
 :::
 
 ::: variant handel
-**En butik har köpt in varor för 84 000 kr. Det är 70 % av månadens inköpsbudget. Hur stor är inköpsbudgeten?**
+**En butik har sålt varor för 84 000 kr hittills i veckan. Det är 70 % av målet för veckan. Hur stort är målet?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -917,7 +984,7 @@ variant: handel
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 84 000 kr. Vi skriver andelen i decimalform:
 
 $$
 70\ \% = \dfrac{70}{100} = 0{,}70
@@ -929,14 +996,14 @@ $$
 \text{det hela} = \dfrac{84\,000\ \mathrm{kr}}{0{,}70} = 120\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}70 \cdot 120\,000\ \mathrm{kr} = 84\,000\ \mathrm{kr}$, som det ska.
+Kontroll: $0{,}70 \cdot 120\,000\ \mathrm{kr} = 84\,000\ \mathrm{kr}$.
 
 **Svar:** 120 000 kr
 :::
 :::
 
 ::: variant hotell
-**En natt är 102 rum bokade på ett hotell. Beläggningen är 85 %. Hur många rum har hotellet?**
+**Ett företag bokar en konferens på ett hotell och betalar 4 500 kr i förskott. Det är 15 % av priset. Vad kostar konferensen?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -944,26 +1011,26 @@ variant: hotell
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 4 500 kr. Vi skriver andelen i decimalform:
 
 $$
-85\ \% = \dfrac{85}{100} = 0{,}85
+15\ \% = \dfrac{15}{100} = 0{,}15
 $$
 
 Det hela är delen delat med andelen:
 
 $$
-\text{det hela} = \dfrac{102\ \text{rum}}{0{,}85} = 120\ \text{rum}
+\text{det hela} = \dfrac{4\,500\ \mathrm{kr}}{0{,}15} = 30\,000\ \mathrm{kr}
 $$
 
-Kontroll: $0{,}85 \cdot 120\ \text{rum} = 102\ \text{rum}$, som det ska.
+Kontroll: $0{,}15 \cdot 30\,000\ \mathrm{kr} = 4\,500\ \mathrm{kr}$.
 
-**Svar:** 120 rum
+**Svar:** 30 000 kr
 :::
 :::
 
 ::: variant industri
-**En maskinoperatör har tillverkat 720 detaljer. Det är 90 % av dagens order. Hur många detaljer omfattar ordern?**
+**En maskin har tillverkat 720 detaljer. Det är 90 % av alla detaljer i ordern. Hur många detaljer är det i ordern?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -971,7 +1038,7 @@ variant: industri
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 720 detaljer. Vi skriver andelen i decimalform:
 
 $$
 90\ \% = \dfrac{90}{100} = 0{,}90
@@ -983,14 +1050,14 @@ $$
 \text{det hela} = \dfrac{720\ \text{detaljer}}{0{,}90} = 800\ \text{detaljer}
 $$
 
-Kontroll: $0{,}90 \cdot 800\ \text{detaljer} = 720\ \text{detaljer}$, som det ska.
+Kontroll: $0{,}90 \cdot 800\ \text{detaljer} = 720\ \text{detaljer}$.
 
 **Svar:** 800 detaljer
 :::
 :::
 
 ::: variant natur
-**En plantskola vill få 4 600 plantor. Fröerna har en grobarhet på 92 %, det vill säga 92 % av fröerna gror. Hur många frön måste sås?**
+**En plantskola har sått tallfrön. 92 % av fröna har grott, och det är 4 600 frön. Hur många frön såddes?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -998,7 +1065,7 @@ variant: natur
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 4 600 frön. Vi skriver andelen i decimalform:
 
 $$
 92\ \% = \dfrac{92}{100} = 0{,}92
@@ -1010,14 +1077,14 @@ $$
 \text{det hela} = \dfrac{4\,600\ \text{frön}}{0{,}92} = 5\,000\ \text{frön}
 $$
 
-Kontroll: $0{,}92 \cdot 5\,000\ \text{frön} = 4\,600\ \text{frön}$, som det ska.
+Kontroll: $0{,}92 \cdot 5\,000\ \text{frön} = 4\,600\ \text{frön}$.
 
 **Svar:** 5 000 frön
 :::
 :::
 
 ::: variant restaurang
-**I ett bröd ska saltet väga 2 % av mjölets vikt. En bagare har vägt upp 40 g salt. Hur mycket mjöl ska degen ha?**
+**En stek väger 1 800 g när den är färdig. Det är 75 % av vikten före stekningen. Hur mycket vägde steken före stekningen?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -1025,26 +1092,26 @@ variant: restaurang
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 1 800 g. Vi skriver andelen i decimalform:
 
 $$
-2\ \% = \dfrac{2}{100} = 0{,}02
+75\ \% = \dfrac{75}{100} = 0{,}75
 $$
 
 Det hela är delen delat med andelen:
 
 $$
-\text{det hela} = \dfrac{40\ \mathrm{g}}{0{,}02} = 2\,000\ \mathrm{g}
+\text{det hela} = \dfrac{1\,800\ \mathrm{g}}{0{,}75} = 2\,400\ \mathrm{g}
 $$
 
-Kontroll: $0{,}02 \cdot 2\,000\ \mathrm{g} = 40\ \mathrm{g}$, som det ska.
+Kontroll: $0{,}75 \cdot 2\,400\ \mathrm{g} = 1\,800\ \mathrm{g}$.
 
-**Svar:** 2 000 g
+**Svar:** 2 400 g
 :::
 :::
 
 ::: variant vvs
-**En ackumulatortank har fyllts med 450 liter vatten. Det är 75 % av tankens volym. Hur mycket rymmer tanken?**
+**En tank för regnvatten är fylld till 75 %. Då innehåller den 450 liter. Hur mycket rymmer hela tanken?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -1052,7 +1119,7 @@ variant: vvs
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 450 liter. Vi skriver andelen i decimalform:
 
 $$
 75\ \% = \dfrac{75}{100} = 0{,}75
@@ -1064,14 +1131,14 @@ $$
 \text{det hela} = \dfrac{450\ \text{liter}}{0{,}75} = 600\ \text{liter}
 $$
 
-Kontroll: $0{,}75 \cdot 600\ \text{liter} = 450\ \text{liter}$, som det ska.
+Kontroll: $0{,}75 \cdot 600\ \text{liter} = 450\ \text{liter}$.
 
 **Svar:** 600 liter
 :::
 :::
 
 ::: variant vard
-**En patient har fått 600 ml dropp. Det är 40 % av den mängd som läkaren har ordinerat. Hur mycket dropp har läkaren ordinerat?**
+**En patient har druckit 600 ml. Det är 40 % av det patienten ska dricka under dygnet. Hur mycket ska patienten dricka under dygnet?**
 
 ::: handskrift
 typ: ma1a-hela
@@ -1079,7 +1146,7 @@ variant: vard
 :::
 
 ::: textlosning
-Det är det hela som söks. Först skriver vi andelen i decimalform:
+Det är *det hela* som söks. Delen är 600 ml. Vi skriver andelen i decimalform:
 
 $$
 40\ \% = \dfrac{40}{100} = 0{,}40
@@ -1091,76 +1158,78 @@ $$
 \text{det hela} = \dfrac{600\ \mathrm{ml}}{0{,}40} = 1\,500\ \mathrm{ml}
 $$
 
-Kontroll: $0{,}40 \cdot 1\,500\ \mathrm{ml} = 600\ \mathrm{ml}$, som det ska.
+Kontroll: $0{,}40 \cdot 1\,500\ \mathrm{ml} = 600\ \mathrm{ml}$.
 
 **Svar:** 1 500 ml
 :::
 :::
-
 :::
 
-## Procent i huvudet
+### När det hela är en summa
 
-Många procentsatser går att räkna utan räknare. 10 % är en tiondel, så vi
-delar med 10. Ur 10 % får vi sedan 5 % (hälften), 20 % (dubbelt så mycket)
-och 30 % (tre gånger så mycket). 50 % är hälften och 25 % är en fjärdedel.
+Ibland står det hela inte i uppgiften. Då får vi räkna ut det först.
 
-::: exempel "Exempel 4 — Procent utan räknare"
-hjälpmedel: utan
-**Räkna i huvudet. Hur mycket är<br>a)&nbsp;10 % av 340 kr&emsp;&emsp;b)&nbsp;5 % av 340 kr&emsp;&emsp;c)&nbsp;30 % av 340 kr**
+::: exempel "Exempel 5 — Müsli (Mellan)"
+hjälpmedel: räknare
+**En müsli blandas av 1,7 kg havregryn och 300 g russin. Hur många procent av müslin är russin?**
 
 ::: handskrift
-typ: ma1a-procenthuvud
+typ: ma1a-musli
 :::
 
 ::: textlosning
-**a)** 10 % är en tiondel, så vi delar med 10:
+Det är *andelen* som söks. Delen är russinen, 300 g. Det hela är all müsli, alltså havregryn och russin tillsammans.
+
+Vikterna måste ha samma enhet. Vi gör om kilogram till gram:
 
 $$
-\dfrac{340\ \mathrm{kr}}{10} = 34\ \mathrm{kr}
+1{,}7\ \mathrm{kg} = 1\,700\ \mathrm{g}
 $$
 
-**Svar:** 34 kr
-
-**b)** 5 % är hälften av 10 %, så vi tar hälften av svaret i a):
+Det hela är
 
 $$
-\dfrac{34\ \mathrm{kr}}{2} = 17\ \mathrm{kr}
+1\,700\ \mathrm{g} + 300\ \mathrm{g} = 2\,000\ \mathrm{g}
 $$
 
-**Svar:** 17 kr
-
-**c)** 30 % är tre gånger så mycket som 10 %:
+Andelen är delen delat med det hela:
 
 $$
-3 \cdot 34\ \mathrm{kr} = 102\ \mathrm{kr}
+\text{andelen} = \dfrac{300\ \mathrm{g}}{2\,000\ \mathrm{g}} = 0{,}15 = 15\ \%
 $$
 
-**Svar:** 102 kr
+Kontroll: 10 % av 2 000 g är 200 g och 5 % är 100 g. Tillsammans blir det 300 g.
+
+**Svar:** 15 %
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Procent är hundradelar"
-- 1 % = 0,01 och 100 % = 1.
-- Procentform till decimalform: dela med 100, 35 % = 0,35.
-- Decimalform till procentform: multiplicera med 100, 0,6 = 60 %.
+- 1 % är en hundradel, 100 % är alltihop.
+- Procent till decimalform: dela med 100, 8 % = 0,08.
+- Decimalform till procent: multiplicera med 100, 0,6 = 60 %.
+- Bråk till procent: $\dfrac{3}{5} = 0{,}6 = 60\ \%$.
 :::
 
-::: sampunkt "Andelen"
-- Andelen är delen delat med det hela.
-- Svaret i decimalform görs om till procent: 0,75 = 75 %.
+::: sampunkt "Procent av vad?"
+- **Det hela** är det som procenten räknas på. Det är 100 %.
+- **Delen** är en del av det hela.
+- **Andelen** är delen jämförd med det hela.
+- Delen och det hela ska ha samma enhet.
 :::
 
-::: sampunkt "Delen och det hela"
+::: sampunkt "Tre sorters uppgifter"
+- Andelen: delen delat med det hela.
 - Delen: andelen gånger det hela.
 - Det hela: delen delat med andelen.
 - Räkna med andelen i decimalform, 25 % = 0,25.
 :::
 
 ::: sampunkt "Procent i huvudet"
-- 10 %: dela med 10.
-- 5 %: hälften av 10 %. 20 %: dubbelt så mycket.
-- 50 % är hälften och 25 % en fjärdedel.
+- 50 %: dela med 2. 25 %: dela med 4.
+- 10 %: dela med 10. 1 %: dela med 100.
+- 5 % är hälften av 10 %.
+- 30 % är tre gånger 10 %.
 :::
 :::

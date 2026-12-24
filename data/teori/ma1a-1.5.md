@@ -9,76 +9,88 @@ section: '1.5'
 
 # Förhållande och blandningar
 
-Saft, betong, hårfärg och kylarvätska har en sak gemensamt: de är
-blandningar, och på förpackningen står hur de ska blandas. Där står ofta ett
-**förhållande**, till exempel 1 : 4. I det här avsnittet går vi igenom vad
-ett förhållande betyder, hur en blandning delas upp i sina delar och hur
-mycket som behövs när mängden av den ena delen redan är bestämd.
+Saft, betong, hårfärg och kylarvätska är blandningar. På förpackningen står
+det ofta i vilket **förhållande** de ska blandas, till exempel 1 : 4. I det
+här avsnittet går vi igenom vad ett förhållande betyder och hur vi räknar ut
+hur mycket som behövs av varje sort.
 
 ## Vad betyder ett förhållande?
 
-Förhållandet $1 : 4$ läses "ett till fyra". Blandas saft i förhållandet
-$1 : 4$ tar man 1 del koncentrat och 4 delar vatten. En del kan vara en
-deciliter, en liter eller ett mått av vilken storlek som helst, bara alla
-delar är lika stora. Sammanlagt blir det $1 + 4 = 5$ delar, och
-koncentratet är 1 av de 5 delarna, alltså $\dfrac{1}{5}$ av saften.
+Förhållandet $1 : 4$ läses "ett till fyra". Saft som blandas av koncentrat och
+vatten i förhållandet $1 : 4$ har 1 del koncentrat och 4 delar vatten, som i
+figuren.
 
-::: formel "Förhållande"
-I förhållandet $a : b$ finns $a$ delar av det första och $b$ delar av det
-andra, sammanlagt $a + b$ delar.
+::: figur
+<svg viewBox="0 0 292 134" width="423" height="194" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Fem lika stora glas. Ett glas är fyllt med koncentrat och fyra glas med vatten. Tillsammans blir det 5 delar saft."><text x="30" y="16" font-size="15" text-anchor="middle" fill="#1f2530">1 del</text><text x="179" y="16" font-size="15" text-anchor="middle" fill="#1f2530">4 delar</text><path d="M9.2 34 L13 78 H47 L50.8 34 Z" fill="#c0392b" fill-opacity="0.6"/><path d="M8 22 L13 78 H47 L52 22" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M77.2 34 L81 78 H115 L118.8 34 Z" fill="#2563c9" fill-opacity="0.25"/><path d="M76 22 L81 78 H115 L120 22" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M131.2 34 L135 78 H169 L172.8 34 Z" fill="#2563c9" fill-opacity="0.25"/><path d="M130 22 L135 78 H169 L174 22" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M185.2 34 L189 78 H223 L226.8 34 Z" fill="#2563c9" fill-opacity="0.25"/><path d="M184 22 L189 78 H223 L228 22" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M239.2 34 L243 78 H277 L280.8 34 Z" fill="#2563c9" fill-opacity="0.25"/><path d="M238 22 L243 78 H277 L282 22" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><text x="64" y="58" font-size="20" text-anchor="middle" fill="#1f2530">+</text><text x="37" y="95" font-size="14.5" text-anchor="middle" fill="#1f2530">koncentrat</text><text x="179" y="95" font-size="14.5" text-anchor="middle" fill="#1f2530">vatten</text><path d="M8 102 v6 H282 v-6" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="145" y="127" font-size="15" text-anchor="middle" fill="#1f2530">5 delar saft</text></svg>
 
-- Det första är $\dfrac{a}{a + b}$ av blandningen.
-- Ett förhållande förkortas som ett bråk: $12 : 8 = 3 : 2$, där båda talen
-  har delats med 4.
+En del kan vara ett glas, en deciliter eller en hink. Alla delar ska vara lika stora.
 :::
 
-Ordningen spelar roll. Färg och oxidant i förhållandet $1 : 2$ betyder
-dubbelt så mycket oxidant som färg, medan $2 : 1$ betyder tvärtom.
+Det blir $1 + 4 = 5$ delar sammanlagt. Koncentratet är 1 av 5 delar, alltså
+$\dfrac{1}{5}$ av saften. Det är lätt att tro att $1 : 4$ betyder en
+fjärdedel, men 4 är bara antalet delar vatten.
 
-::: exempel "Exempel 1 — Förkorta och läsa ett förhållande"
+Ibland står det 1 + 4 på förpackningen. Det betyder samma sak som $1 : 4$.
+
+Ordningen spelar roll. Färg och oxidant i förhållandet $1 : 2$ är 1 del färg
+och 2 delar oxidant. I förhållandet $2 : 1$ är det tvärtom.
+
+En blandning kan ha fler än två sorter. Betong av cement, sand och sten i
+förhållandet $1 : 3 : 3$ har $1 + 3 + 3 = 7$ delar.
+
+::: formel "Förkorta ett förhållande"
+Dividera båda talen med samma tal, precis som när ett bråk förkortas:
+
+$$
+6 : 10 = \dfrac{6}{2} : \dfrac{10}{2} = 3 : 5
+$$
+:::
+
+::: exempel "Exempel 1 — Förkorta och läsa ett förhållande (Grund)"
 hjälpmedel: utan
-**Förhållanden.<br>a)&nbsp;Skriv förhållandet $12 : 8$ i enklaste form.<br>b)&nbsp;Saft blandas i förhållandet $1 : 4$. Hur stor del av saften är koncentrat? Svara i bråkform och i procent.**
+**a)&nbsp;Skriv förhållandet $12 : 8$ i enklaste form.<br>b)&nbsp;Saft blandas av koncentrat och vatten i förhållandet $1 : 7$. Hur stor del av saften är koncentrat? Svara i bråkform.**
 
 ::: handskrift
 typ: ma1a-forhallande
 :::
 
 ::: textlosning
-**a)** Både 12 och 8 är delbara med 4. Vi delar båda talen med 4:
+**a)** Både 12 och 8 går att dela med 4. Vi delar båda talen med 4:
 
 $$
-12 : 8 = 3 : 2
+12 : 8 = \dfrac{12}{4} : \dfrac{8}{4} = 3 : 2
 $$
 
-3 och 2 har ingen gemensam delare utom 1, så förhållandet kan inte förkortas mer.
+Inget heltal större än 1 går jämnt upp i både 3 och 2, så förhållandet står i enklaste form.
 
 **Svar:** $3 : 2$
 
-**b)** Saften har $1 + 4 = 5$ delar, och koncentratet är 1 av dem:
+**b)** Koncentratet är 1 del och vattnet är 7 delar. Sammanlagt är det
 
 $$
-\dfrac{1}{5} = 0{,}2 = 20\ \%
+1 + 7 = 8\ \text{delar}
 $$
 
-**Svar:** $\dfrac{1}{5}$, alltså 20 %
+Koncentratet är 1 av de 8 delarna.
+
+**Svar:** $\dfrac{1}{8}$
 :::
 :::
 
 ## Dela upp en blandning
 
-Står det hur mycket blandning som behövs, räknar vi först ut hur stor en del
-är. Hela mängden delas med antalet delar. Sedan multipliceras en del med det
-antal delar som varje ingrediens ska ha.
+När vi vet hur mycket det ska bli sammanlagt räknar vi först ut hur mycket en
+del är.
 
-::: formel "Dela upp en blandning i förhållandet $a : b$"
-1. Räkna ihop delarna: $a + b$.
-2. En del är $\dfrac{\text{hela mängden}}{a + b}$.
-3. Det första är $a$ delar och det andra $b$ delar.
+::: formel "Dela upp en blandning"
+1. Räkna ihop **antalet delar**.
+2. Dela hela mängden med antalet delar. Då vet du hur mycket **en del** är.
+3. Multiplicera en del med antalet delar för **varje sort**.
 
-Kontrollera att delarna tillsammans blir hela mängden.
+Kontrollera att sorterna tillsammans blir hela mängden.
 :::
 
-::: exempel "Exempel 2 — Hur mycket av varje?"
+::: exempel "Exempel 2 — Hur mycket av varje? (Mellan)"
 hjälpmedel: utan
 ::: variant standard
 **Saft blandas av koncentrat och vatten i förhållandet $1 : 4$. Hur mycket koncentrat och hur mycket vatten behövs till 2 liter saft?**
@@ -114,7 +126,7 @@ Kontroll: $0{,}4 + 1{,}6 = 2$, alltså hela mängden.
 :::
 
 ::: variant barn
-**Fritidshemmet blandar saft till en utflykt. Koncentrat och vatten blandas i förhållandet $1 : 5$, och de behöver 6 liter saft. Hur mycket koncentrat och hur mycket vatten går åt?**
+**Fritidshemmet blandar saft till en utflykt, koncentrat och vatten i förhållandet $1 : 5$. Det ska bli 12 liter saft. Hur mycket koncentrat och hur mycket vatten behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -125,29 +137,29 @@ variant: barn
 Blandningen har $1 + 5 = 6$ delar. En del är
 
 $$
-\dfrac{6\ \text{liter}}{6} = 1\ \text{liter}
+\dfrac{12\ \text{liter}}{6} = 2\ \text{liter}
 $$
 
 Koncentrat är 1 del:
 
 $$
-1 \cdot 1\ \text{liter} = 1\ \text{liter}
+1 \cdot 2\ \text{liter} = 2\ \text{liter}
 $$
 
 Vatten är 5 delar:
 
 $$
-5 \cdot 1\ \text{liter} = 5\ \text{liter}
+5 \cdot 2\ \text{liter} = 10\ \text{liter}
 $$
 
-Kontroll: $1 + 5 = 6$, alltså hela mängden.
+Kontroll: $2 + 10 = 12$, alltså hela mängden.
 
-**Svar:** 1 liter koncentrat och 5 liter vatten
+**Svar:** 2 liter koncentrat och 10 liter vatten
 :::
 :::
 
 ::: variant bygg
-**Ett enkelt murbruk blandas av cement och sand i förhållandet $1 : 4$, räknat i volym. Murbruket ska vara 30 liter. Hur mycket cement och hur mycket sand behövs?**
+**Till ett murbruk blandas cement och sand i förhållandet $1 : 4$, räknat i volym. Det ska bli sammanlagt 30 liter cement och sand, innan vattnet hälls i. Hur mycket cement och hur mycket sand behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -180,7 +192,7 @@ Kontroll: $6 + 24 = 30$, alltså hela mängden.
 :::
 
 ::: variant el
-**En ingjutningsmassa till en kabelskarv blandas av bas och härdare i förhållandet $2 : 1$. Skarven behöver 300 ml massa. Hur mycket bas och hur mycket härdare ska blandas?**
+**En laddstolpe ska stå på ett fundament av betong. Cement och grus blandas i förhållandet $1 : 5$, räknat i volym. Det ska bli sammanlagt 60 liter cement och grus, innan vattnet hälls i. Hur mycket cement och hur mycket grus behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -188,27 +200,27 @@ variant: el
 :::
 
 ::: textlosning
-Blandningen har $2 + 1 = 3$ delar. En del är
+Blandningen har $1 + 5 = 6$ delar. En del är
 
 $$
-\dfrac{300\ \mathrm{ml}}{3} = 100\ \mathrm{ml}
+\dfrac{60\ \text{liter}}{6} = 10\ \text{liter}
 $$
 
-Bas är 2 delar:
+Cement är 1 del:
 
 $$
-2 \cdot 100\ \mathrm{ml} = 200\ \mathrm{ml}
+1 \cdot 10\ \text{liter} = 10\ \text{liter}
 $$
 
-Härdare är 1 del:
+Grus är 5 delar:
 
 $$
-1 \cdot 100\ \mathrm{ml} = 100\ \mathrm{ml}
+5 \cdot 10\ \text{liter} = 50\ \text{liter}
 $$
 
-Kontroll: $200 + 100 = 300$, alltså hela mängden.
+Kontroll: $10 + 50 = 60$, alltså hela mängden.
 
-**Svar:** 200 ml bas och 100 ml härdare
+**Svar:** 10 liter cement och 50 liter grus
 :::
 :::
 
@@ -246,7 +258,7 @@ Kontroll: $3{,}2 + 4{,}8 = 8$, alltså hela mängden.
 :::
 
 ::: variant frisor
-**En hårfärg blandas av färg och oxidant i förhållandet $1 : 2$. Till en kund behövs 90 ml färdig blandning. Hur mycket färg och hur mycket oxidant ska blandas?**
+**En hårfärg blandas av färg och oxidant i förhållandet $1 : 2$. Till en kund behövs 90 ml färdig blandning. Hur mycket färg och hur mycket oxidant behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -279,7 +291,7 @@ Kontroll: $30 + 60 = 90$, alltså hela mängden.
 :::
 
 ::: variant handel
-**En kaffebutik gör en egen blandning av mörkrostat och ljusrostat kaffe i förhållandet $3 : 1$. De ska blanda 4 kg. Hur mycket av varje sort behövs?**
+**En kaffebutik gör en egen blandning av mörkrostat och ljusrostat kaffe i förhållandet $3 : 1$. Butiken ska blanda 8 kg. Hur mycket av varje sort behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -290,29 +302,29 @@ variant: handel
 Blandningen har $3 + 1 = 4$ delar. En del är
 
 $$
-\dfrac{4\ \mathrm{kg}}{4} = 1\ \mathrm{kg}
+\dfrac{8\ \mathrm{kg}}{4} = 2\ \mathrm{kg}
 $$
 
 Mörkrostat är 3 delar:
 
 $$
-3 \cdot 1\ \mathrm{kg} = 3\ \mathrm{kg}
+3 \cdot 2\ \mathrm{kg} = 6\ \mathrm{kg}
 $$
 
 Ljusrostat är 1 del:
 
 $$
-1 \cdot 1\ \mathrm{kg} = 1\ \mathrm{kg}
+1 \cdot 2\ \mathrm{kg} = 2\ \mathrm{kg}
 $$
 
-Kontroll: $3 + 1 = 4$, alltså hela mängden.
+Kontroll: $6 + 2 = 8$, alltså hela mängden.
 
-**Svar:** 3 kg mörkrostat och 1 kg ljusrostat
+**Svar:** 6 kg mörkrostat och 2 kg ljusrostat
 :::
 :::
 
 ::: variant hotell
-**Till hotellets frukostbuffé blandas apelsinjuice av koncentrat och vatten i förhållandet $1 : 3$. Det ska bli 12 liter juice. Hur mycket koncentrat och hur mycket vatten behövs?**
+**Till hotellets frukost blandas apelsinjuice av koncentrat och vatten i förhållandet $1 : 4$. Det ska bli 15 liter juice. Hur mycket koncentrat och hur mycket vatten behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -320,10 +332,10 @@ variant: hotell
 :::
 
 ::: textlosning
-Blandningen har $1 + 3 = 4$ delar. En del är
+Blandningen har $1 + 4 = 5$ delar. En del är
 
 $$
-\dfrac{12\ \text{liter}}{4} = 3\ \text{liter}
+\dfrac{15\ \text{liter}}{5} = 3\ \text{liter}
 $$
 
 Koncentrat är 1 del:
@@ -332,15 +344,15 @@ $$
 1 \cdot 3\ \text{liter} = 3\ \text{liter}
 $$
 
-Vatten är 3 delar:
+Vatten är 4 delar:
 
 $$
-3 \cdot 3\ \text{liter} = 9\ \text{liter}
+4 \cdot 3\ \text{liter} = 12\ \text{liter}
 $$
 
-Kontroll: $3 + 9 = 12$, alltså hela mängden.
+Kontroll: $3 + 12 = 15$, alltså hela mängden.
 
-**Svar:** 3 liter koncentrat och 9 liter vatten
+**Svar:** 3 liter koncentrat och 12 liter vatten
 :::
 :::
 
@@ -378,7 +390,7 @@ Kontroll: $10 + 190 = 200$, alltså hela mängden.
 :::
 
 ::: variant natur
-**Ett hästfoder blandas av havre och korn i förhållandet $2 : 3$, räknat i vikt. Hon ska blanda 50 kg. Hur mycket havre och hur mycket korn behövs?**
+**Nora blandar foder till djuren av havre och korn i förhållandet $2 : 3$, räknat i vikt. Hon ska blanda 50 kg. Hur mycket havre och hur mycket korn behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -444,7 +456,7 @@ Kontroll: $1{,}5 + 0{,}5 = 2$, alltså hela mängden.
 :::
 
 ::: variant vvs
-**Köldbäraren i en bergvärmepumps kollektor blandas av koncentrat och vatten i förhållandet $1 : 3$. Kollektorn rymmer 400 liter. Hur mycket koncentrat och hur mycket vatten behövs?**
+**I slangen till en bergvärmepump finns en frostskyddad vätska. Den blandas av koncentrat och vatten i förhållandet $1 : 3$. Slangen rymmer 400 liter. Hur mycket koncentrat och hur mycket vatten behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -477,7 +489,7 @@ Kontroll: $100 + 300 = 400$, alltså hela mängden.
 :::
 
 ::: variant vard
-**Ett rengöringsmedel för ytor på avdelningen ska spädas med vatten i förhållandet $1 : 49$, enligt flaskan. Hur mycket koncentrat och hur mycket vatten går åt till en hink med 5 liter färdig lösning?**
+**Ett rengöringsmedel ska enligt flaskan blandas av koncentrat och vatten i förhållandet $1 : 49$. Det ska bli 5 liter färdig blandning. Hur mycket koncentrat och hur mycket vatten behövs?**
 
 ::: handskrift
 typ: ma1a-delaupp
@@ -510,22 +522,22 @@ Kontroll: $0{,}1 + 4{,}9 = 5$, alltså hela mängden.
 :::
 :::
 
-## När mängden av den ena delen är känd
+## När mängden av den ena sorten är känd
 
-Ofta är det bestämt hur mycket det finns av den ena ingrediensen: en säck
-fixpulver, en burk hårfärg, en dunk koncentrat. Då räknar vi ut hur stor en
-del är genom att dela den kända mängden med dess antal delar. Sedan
-multiplicerar vi med den andra ingrediensens antal delar.
+Ibland vet vi hur mycket det finns av den ena sorten, till exempel en burk
+hårfärg eller en dunk koncentrat. Då räknar vi ut hur mycket en del är med
+hjälp av den.
 
-Samma tänkande används när ett recept ska räcka till fler. Ett recept för 4
-portioner som ska räcka till 10 portioner multipliceras med
-$\dfrac{10}{4} = 2{,}5$. Varje ingrediens blir 2,5 gånger så stor, och
-förhållandet mellan dem är detsamma.
+::: formel "När den ena sorten är känd"
+1. Dela den kända mängden med **antalet delar för den sorten**. Då vet du hur
+   mycket en del är.
+2. Multiplicera en del med antalet delar för den **andra** sorten.
+:::
 
-::: exempel "Exempel 3 — Hur mycket behövs till det som finns?"
+::: exempel "Exempel 3 — Hur mycket behövs av den andra sorten? (Mellan)"
 hjälpmedel: utan
 ::: variant standard
-**En pannkakssmet görs av mjöl och mjölk i förhållandet $1 : 2{,}5$, räknat i deciliter. Hur mycket mjölk behövs till 2 dl mjöl?**
+**En pannkakssmet görs av mjöl och mjölk i förhållandet $2 : 5$, räknat i deciliter. Hur mycket mjölk behövs till 4 dl mjöl?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -533,20 +545,24 @@ variant: standard
 :::
 
 ::: textlosning
-Mjöl är 1 del, så en del är $2\ \mathrm{dl}$.
-
-Mjölk är 2,5 delar:
+Mjöl är 2 delar. En del är
 
 $$
-2{,}5 \cdot 2\ \mathrm{dl} = 5\ \mathrm{dl}
+\dfrac{4\ \mathrm{dl}}{2} = 2\ \mathrm{dl}
 $$
 
-**Svar:** 5 dl mjölk
+Mjölk är 5 delar:
+
+$$
+5 \cdot 2\ \mathrm{dl} = 10\ \mathrm{dl}
+$$
+
+**Svar:** 10 dl mjölk
 :::
 :::
 
 ::: variant barn
-**Trolldeg till fritids görs av vetemjöl och salt i förhållandet $2 : 1$, räknat i deciliter. Hur mycket salt behövs till 6 dl mjöl?**
+**Barnen på fritids gör smoothie av yoghurt och bär i förhållandet $3 : 2$, räknat i deciliter. De har 9 dl yoghurt. Hur mycket bär behövs?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -554,24 +570,24 @@ variant: barn
 :::
 
 ::: textlosning
-Mjöl är 2 delar. En del är
+Yoghurt är 3 delar. En del är
 
 $$
-\dfrac{6\ \mathrm{dl}}{2} = 3\ \mathrm{dl}
+\dfrac{9\ \mathrm{dl}}{3} = 3\ \mathrm{dl}
 $$
 
-Salt är 1 del:
+Bär är 2 delar:
 
 $$
-1 \cdot 3\ \mathrm{dl} = 3\ \mathrm{dl}
+2 \cdot 3\ \mathrm{dl} = 6\ \mathrm{dl}
 $$
 
-**Svar:** 3 dl salt
+**Svar:** 6 dl bär
 :::
 :::
 
 ::: variant bygg
-**Fix till kakel blandas av pulver och vatten i förhållandet $4 : 1$, räknat i vikt. Hur mycket vatten behövs till en säck med 20 kg pulver?**
+**Till en betong blandas sand och sten i förhållandet $2 : 3$, räknat i volym. Hur mycket sten behövs till 40 liter sand?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -579,24 +595,24 @@ variant: bygg
 :::
 
 ::: textlosning
-Fixpulver är 4 delar. En del är
+Sand är 2 delar. En del är
 
 $$
-\dfrac{20\ \mathrm{kg}}{4} = 5\ \mathrm{kg}
+\dfrac{40\ \text{liter}}{2} = 20\ \text{liter}
 $$
 
-Vatten är 1 del:
+Sten är 3 delar:
 
 $$
-1 \cdot 5\ \mathrm{kg} = 5\ \mathrm{kg}
+3 \cdot 20\ \text{liter} = 60\ \text{liter}
 $$
 
-**Svar:** 5 kg vatten
+**Svar:** 60 liter sten
 :::
 :::
 
 ::: variant el
-**En ingjutningsmassa blandas av bas och härdare i förhållandet $2 : 1$. Hur mycket härdare behövs till 150 ml bas?**
+**En gjutmassa som skyddar elektronik mot fukt blandas av bas och härdare i förhållandet $5 : 2$. Hur mycket härdare behövs till 150 ml bas?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -604,24 +620,24 @@ variant: el
 :::
 
 ::: textlosning
-Bas är 2 delar. En del är
+Bas är 5 delar. En del är
 
 $$
-\dfrac{150\ \mathrm{ml}}{2} = 75\ \mathrm{ml}
+\dfrac{150\ \mathrm{ml}}{5} = 30\ \mathrm{ml}
 $$
 
-Härdare är 1 del:
+Härdare är 2 delar:
 
 $$
-1 \cdot 75\ \mathrm{ml} = 75\ \mathrm{ml}
+2 \cdot 30\ \mathrm{ml} = 60\ \mathrm{ml}
 $$
 
-**Svar:** 75 ml härdare
+**Svar:** 60 ml härdare
 :::
 :::
 
 ::: variant fordon
-**Spolarvätska blandas av koncentrat och vatten i förhållandet $1 : 2$. Hur mycket vatten behövs till 1,5 liter koncentrat?**
+**Spolarvätska för vintern blandas av koncentrat och vatten i förhållandet $2 : 3$. Hur mycket vatten behövs till 4 liter koncentrat?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -629,20 +645,24 @@ variant: fordon
 :::
 
 ::: textlosning
-Koncentrat är 1 del, så en del är $1{,}5\ \text{liter}$.
-
-Vatten är 2 delar:
+Koncentrat är 2 delar. En del är
 
 $$
-2 \cdot 1{,}5\ \text{liter} = 3\ \text{liter}
+\dfrac{4\ \text{liter}}{2} = 2\ \text{liter}
 $$
 
-**Svar:** 3 liter vatten
+Vatten är 3 delar:
+
+$$
+3 \cdot 2\ \text{liter} = 6\ \text{liter}
+$$
+
+**Svar:** 6 liter vatten
 :::
 :::
 
 ::: variant frisor
-**En hårfärg blandas av färg och oxidant i förhållandet $1 : 1{,}5$. Hur mycket oxidant behövs till 40 ml färg?**
+**En hårfärg blandas av färg och oxidant i förhållandet $2 : 3$. Hur mycket oxidant behövs till 40 ml färg?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -650,12 +670,16 @@ variant: frisor
 :::
 
 ::: textlosning
-Färg är 1 del, så en del är $40\ \mathrm{ml}$.
-
-Oxidant är 1,5 delar:
+Färg är 2 delar. En del är
 
 $$
-1{,}5 \cdot 40\ \mathrm{ml} = 60\ \mathrm{ml}
+\dfrac{40\ \mathrm{ml}}{2} = 20\ \mathrm{ml}
+$$
+
+Oxidant är 3 delar:
+
+$$
+3 \cdot 20\ \mathrm{ml} = 60\ \mathrm{ml}
 $$
 
 **Svar:** 60 ml oxidant
@@ -663,7 +687,7 @@ $$
 :::
 
 ::: variant handel
-**Ett kafé gör iskaffe av kaffe och mjölk i förhållandet $2 : 3$. Hur mycket mjölk behövs till 0,8 liter kaffe?**
+**Butikens kafé gör iskaffe av kaffe och mjölk i förhållandet $2 : 3$. Hur mycket mjölk behövs till 0,8 liter kaffe?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -688,7 +712,7 @@ $$
 :::
 
 ::: variant hotell
-**Gröten till hotellets frukost kokas på havregryn och vatten i förhållandet $1 : 2$, räknat i deciliter. Hur mycket vatten behövs till 15 dl havregryn?**
+**Hotellet gör egen müsli av havregryn och nötter i förhållandet $5 : 2$, räknat i deciliter. Hur mycket nötter behövs till 15 dl havregryn?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -696,20 +720,24 @@ variant: hotell
 :::
 
 ::: textlosning
-Havregryn är 1 del, så en del är $15\ \mathrm{dl}$.
-
-Vatten är 2 delar:
+Havregryn är 5 delar. En del är
 
 $$
-2 \cdot 15\ \mathrm{dl} = 30\ \mathrm{dl}
+\dfrac{15\ \mathrm{dl}}{5} = 3\ \mathrm{dl}
 $$
 
-**Svar:** 30 dl vatten
+Nötter är 2 delar:
+
+$$
+2 \cdot 3\ \mathrm{dl} = 6\ \mathrm{dl}
+$$
+
+**Svar:** 6 dl nötter
 :::
 :::
 
 ::: variant industri
-**Skärvätska blandas av koncentrat och vatten i förhållandet $1 : 19$. Det finns 8 liter koncentrat kvar. Hur mycket vatten ska det blandas med?**
+**En sorts mässing gjuts av koppar och zink i förhållandet $3 : 2$, räknat i vikt. Hur mycket zink behövs till 12 kg koppar?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -717,20 +745,24 @@ variant: industri
 :::
 
 ::: textlosning
-Koncentrat är 1 del, så en del är $8\ \text{liter}$.
-
-Vatten är 19 delar:
+Koppar är 3 delar. En del är
 
 $$
-19 \cdot 8\ \text{liter} = 152\ \text{liter}
+\dfrac{12\ \mathrm{kg}}{3} = 4\ \mathrm{kg}
 $$
 
-**Svar:** 152 liter vatten
+Zink är 2 delar:
+
+$$
+2 \cdot 4\ \mathrm{kg} = 8\ \mathrm{kg}
+$$
+
+**Svar:** 8 kg zink
 :::
 :::
 
 ::: variant natur
-**Bränslet till en motorsåg blandas av bensin och tvåtaktsolja i förhållandet $50 : 1$. Hur mycket olja behövs till 5 liter bensin?**
+**En såjord blandas av torv och sand i förhållandet $5 : 2$, räknat i volym. Hur mycket sand behövs till 20 liter torv?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -738,24 +770,24 @@ variant: natur
 :::
 
 ::: textlosning
-Bensin är 50 delar. En del är
+Torv är 5 delar. En del är
 
 $$
-\dfrac{5\ \text{liter}}{50} = 0{,}1\ \text{liter}
+\dfrac{20\ \text{liter}}{5} = 4\ \text{liter}
 $$
 
-Olja är 1 del:
+Sand är 2 delar:
 
 $$
-1 \cdot 0{,}1\ \text{liter} = 0{,}1\ \text{liter}
+2 \cdot 4\ \text{liter} = 8\ \text{liter}
 $$
 
-**Svar:** 0,1 liter olja
+**Svar:** 8 liter sand
 :::
 :::
 
 ::: variant restaurang
-**En bröddeg görs av mjöl och vatten i förhållandet $5 : 3$, räknat i vikt. Hur mycket vatten behövs till 1 500 g mjöl?**
+**En pizzadeg görs av mjöl och vatten i förhållandet $5 : 3$, räknat i vikt. Hur mycket vatten behövs till 1 500 g mjöl?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -780,7 +812,7 @@ $$
 :::
 
 ::: variant vvs
-**Vätskan i ett solfångarsystem blandas av glykol och vatten i förhållandet $2 : 3$. Hur mycket vatten behövs till 6 liter glykol?**
+**Vätskan i en solfångare blandas av glykol och vatten i förhållandet $2 : 3$. Hur mycket vatten behövs till 6 liter glykol?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -805,7 +837,7 @@ $$
 :::
 
 ::: variant vard
-**Ett rengöringsmedel för ytor ska spädas med vatten i förhållandet $1 : 49$, enligt flaskan. Hur mycket vatten behövs till 20 ml koncentrat?**
+**En energirik dryck till de boende görs av mjölk och grädde i förhållandet $3 : 2$. Hur mycket grädde behövs till 6 dl mjölk?**
 
 ::: handskrift
 typ: ma1a-endel
@@ -813,40 +845,55 @@ variant: vard
 :::
 
 ::: textlosning
-Koncentrat är 1 del, så en del är $20\ \mathrm{ml}$.
-
-Vatten är 49 delar:
+Mjölk är 3 delar. En del är
 
 $$
-49 \cdot 20\ \mathrm{ml} = 980\ \mathrm{ml}
+\dfrac{6\ \mathrm{dl}}{3} = 2\ \mathrm{dl}
 $$
 
-**Svar:** 980 ml vatten
+Grädde är 2 delar:
+
+$$
+2 \cdot 2\ \mathrm{dl} = 4\ \mathrm{dl}
+$$
+
+**Svar:** 4 dl grädde
 :::
 :::
 :::
+
+## Räkna om ett recept
+
+Ett recept för 4 portioner ska räcka till 10 portioner. Det är
+$\dfrac{10}{4} = 2{,}5$ gånger så många portioner. Då behövs 2,5 gånger så
+mycket av varje ingrediens. Står det 2 dl ris i receptet behövs
+$2{,}5 \cdot 2\ \mathrm{dl} = 5\ \mathrm{dl}$.
+
+Förhållandet mellan ingredienserna ändras inte.
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Förhållande"
-- $a : b$ är $a$ delar och $b$ delar.
-- Sammanlagt $a + b$ delar.
+- $1 : 4$ är 1 del av det första och 4 delar av det andra.
+- Sammanlagt 5 delar. Det första är $\dfrac{1}{5}$ av blandningen.
 - Ordningen spelar roll.
-:::
-
-::: sampunkt "Förkorta och andel"
 - Förkorta som ett bråk: $12 : 8 = 3 : 2$
-- I $1 : 4$ är det första $\dfrac{1}{5}$, alltså 20 %.
 :::
 
 ::: sampunkt "Dela upp en blandning"
-- En del: hela mängden delat med $a + b$.
-- Multiplicera en del med $a$ och med $b$.
-- Kontroll: delarna blir hela mängden.
+- Räkna ihop antalet delar.
+- En del: hela mängden delat med antalet delar.
+- Multiplicera för varje sort.
+- Kontroll: summan är hela mängden.
 :::
 
-::: sampunkt "En del är känd"
-- En del: den kända mängden delat med dess antal delar.
-- Multiplicera med den andras antal delar.
-- Recept: multiplicera allt med samma tal.
+::: sampunkt "Den ena sorten är känd"
+- En del: den kända mängden delat med sortens antal delar.
+- Multiplicera med den andra sortens antal delar.
+:::
+
+::: sampunkt "Recept"
+- Hur många gånger så många portioner?
+- Multiplicera varje ingrediens med det talet.
+- Från 4 till 10 portioner: $\dfrac{10}{4} = 2{,}5$
 :::
 :::

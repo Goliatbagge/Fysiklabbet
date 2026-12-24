@@ -9,58 +9,23 @@ section: '1.3'
 
 # Förkortning och förlängning av rationella uttryck
 
-I avsnittet om polynom såg vi att ett **polynom** är en summa av termer
-$a \cdot x^n$, där $n$ är ett heltal som är noll eller positivt. Ett uttryck med ett polynom i täljare och nämnare kallas
-**rationellt uttryck**.
+Ett **rationellt uttryck** är ett bråk där täljaren och nämnaren är polynom,
+till exempel
 
 $$
-\frac{5x^2 - 5x}{3x - 3} \qquad \text{och} \qquad \frac{x + 3}{8}
+\frac{x + 3}{8}
 $$
 
-är exempel på rationella uttryck.
-
-Vi förkortar och förlänger rationella uttryck enligt samma princip som för
-bråk. Kom ihåg att vid förkortning och förlängning av bråk eller rationella
-uttryck så **ändras inte** storleken på uttrycket.
-
-När vi förkortar rationella uttryck gör vi det genom att **faktorisera** för
-att hitta gemensamma faktorer. Sedan tidigare har vi två metoder för att
-faktorisera polynom:
-
-1. Bryta ut gemensam faktor.
-2. Kvadreringsreglerna eller konjugatregeln baklänges.
-
-Det finns en tredje metod för att faktorisera vilket polynomuttryck som
-helst: genom att bestämma polynomets **nollställen**. I avsnittet om polynomekvationer
-såg vi att ett polynom $p(x)$ med nollställena $x_1, x_2, \ldots, x_n$ kunde skrivas enligt $p(x) = k(x - x_1)(x - x_2)\ldots(x - x_n)$. Detta
-är en faktorisering.
-
-::: formel "Faktorisera med nollställen"
-Ett polynom $p(x)$ av grad $n$ med nollställena $x_1, x_2, \ldots, x_n$ kan
-faktoriseras enligt
-
 $$
-p(x) = k(x - x_1)(x - x_2)\ldots(x - x_n)
+\frac{5x^2 - 5x}{3x - 3}
 $$
 
-där $k$ är koefficienten framför $x$-termen med högst grad (exponent).
-:::
+Rationella uttryck förkortas och förlängs på samma sätt som vanliga bråk. Att
+**förlänga** är att multiplicera täljaren och nämnaren med samma tal eller
+uttryck. Att **förkorta** är att dividera täljaren och nämnaren med en gemensam
+faktor. Uttryckets **värde ändras inte**, bara sättet att skriva det.
 
-I uppgifter där vi ska faktorisera uttryck, till exempel när vi ska förenkla
-rationella uttryck, har vi nu tre metoder.
-
-::: tips "Faktorisera"
-1. Bryt ut gemensam faktor.
-2. Kvadreringsreglerna eller konjugatregeln baklänges.
-3. Med hjälp av nollställen.
-:::
-
-## Förläng och förkorta
-
-Vi repeterar först principen med några exempel med bråk. Därefter går vi
-över till rationella uttryck. Att **förlänga** innebär att multiplicera både
-täljare och nämnare med samma tal eller uttryck. Att **förkorta** innebär
-att dividera både täljare och nämnare med en gemensam faktor.
+Vi börjar med två vanliga bråk och går sedan över till uttryck med $x$.
 
 ::: exempel "Exempel 1 — Förläng ett bråk (Grund)"
 hjälpmedel: utan
@@ -71,7 +36,7 @@ typ: forlangfem
 :::
 
 ::: textlosning
-Vi multiplicerar både täljare och nämnare med 5.
+Vi multiplicerar både täljaren och nämnaren med 5:
 
 $$
 \frac{3}{4} = \frac{3 \cdot 5}{4 \cdot 5} = \frac{15}{20}
@@ -83,26 +48,22 @@ $$
 
 ::: exempel "Exempel 2 — Förkorta ett bråk (Grund)"
 hjälpmedel: utan
-**Förkorta $\dfrac{14}{21}$.**
+**Förkorta $\dfrac{14}{21}$ så långt som möjligt.**
 
 ::: handskrift
 typ: forkortafjorton
 :::
 
 ::: textlosning
-Vi ska försöka hitta gemensamma delare till 14 och 21. Vid mindre tal kan vi
-ganska lätt hitta en gemensam delare (i detta fall 7). Alternativt kan vi
-primtalsfaktorisera täljare och nämnare och därefter förkorta med gemensamma
-faktorer, vilket är lämpligt för större tal.
-
-*Alternativ 1:* Vi ser att största gemensamma delaren till 14 och 21 är 7
-och förkortar med den.
+*Alternativ 1:* Den största gemensamma delaren till 14 och 21 är 7. Vi dividerar
+täljaren och nämnaren med 7:
 
 $$
-\frac{14}{21} = \frac{14/7}{21/7} = \frac{2}{3}
+\frac{14}{21} = \frac{\;\dfrac{14}{7}\rule[-1.1em]{0pt}{1em}\;}{\;\dfrac{21}{7}\rule{0pt}{1.7em}\;} = \frac{2}{3}
 $$
 
-*Alternativ 2:* Med primtalsfaktorisering.
+*Alternativ 2:* Vi delar upp täljaren och nämnaren i primtalsfaktorer. Faktorn 7
+finns i båda, så vi förkortar med den:
 
 $$
 \frac{14}{21} = \frac{2 \cdot 7}{3 \cdot 7} = \frac{2}{3}
@@ -111,6 +72,15 @@ $$
 **Svar:** $\dfrac{2}{3}$
 :::
 :::
+
+Det andra sättet är det vi har nytta av när bråket innehåller $x$: skriv täljaren
+och nämnaren som produkter, så syns de gemensamma faktorerna.
+
+## Förlänga ett rationellt uttryck
+
+När vi förlänger med ett uttryck som har flera termer sätter vi parentes om det,
+och även om täljaren och nämnaren när de har flera termer. Annars multipliceras
+inte alla termer.
 
 ::: exempel "Exempel 3 — Förläng ett rationellt uttryck (Grund)"
 hjälpmedel: utan
@@ -122,105 +92,177 @@ typ: forlangrationellt
 :::
 
 ::: textlosning
-Vi multiplicerar täljare och nämnare med $(x - 2)$.
+Vi multiplicerar både täljaren och nämnaren med $(x - 2)$:
 
 $$
-\frac{x + 3}{8} = \frac{(x + 3)(x - 2)}{8(x - 2)} = \frac{x^2 + x - 6}{8x - 16}
+\frac{x + 3}{8} = \frac{(x + 3)(x - 2)}{8(x - 2)}
 $$
 
-**Svar:** $\dfrac{(x + 3)(x - 2)}{8(x - 2)}$ (faktoriserad form) eller
-$\dfrac{x^2 + x - 6}{8x - 16}$ (utvecklad form)
+Det är den faktoriserade formen. Vi utvecklar täljaren:
+
+$$
+(x + 3)(x - 2) = x^2 - 2x + 3x - 6 = x^2 + x - 6
+$$
+
+Vi utvecklar nämnaren:
+
+$$
+8(x - 2) = 8x - 16
+$$
+
+Den utvecklade formen är alltså
+
+$$
+\frac{(x + 3)(x - 2)}{8(x - 2)} = \frac{x^2 + x - 6}{8x - 16}
+$$
+
+**Svar:** Faktoriserad form: $\dfrac{(x + 3)(x - 2)}{8(x - 2)}$. Utvecklad form:
+$\dfrac{x^2 + x - 6}{8x - 16}$.
 :::
 :::
+
+## Förkorta ett rationellt uttryck
+
+Bara **faktorer** får förkortas, aldrig enskilda termer. Därför måste täljaren och
+nämnaren skrivas som produkter innan vi förkortar. Nu har vi tre metoder för att
+faktorisera ett polynom.
+
+::: tips "Faktorisera"
+1. Bryt ut den största gemensamma faktorn.
+2. Använd konjugatregeln eller någon av kvadreringsreglerna baklänges.
+3. Bestäm polynomets nollställen. Nollstället $x_1$ ger faktorn $(x - x_1)$.
+:::
+
+Bryt alltid ut först. Den tredje metoden använder vi när de två andra inte räcker.
+Kom ihåg att koefficienten $k$ framför $x$-termen med högst exponent också ska vara
+med: $p(x) = k(x - x_1)(x - x_2)$ för ett andragradspolynom.
+
+::: formel "Nämnaren får aldrig vara 0"
+Ett rationellt uttryck är inte definierat för de $x$ där nämnaren är 0.
+:::
+
+Uttrycket $\dfrac{5x^2 - 5x}{3x - 3}$ är alltså inte definierat för $x = 1$, eftersom
+$3 \cdot 1 - 3 = 0$. Det gäller även efter en förkortning: det förkortade uttrycket är
+lika med det ursprungliga för alla $x$ där det ursprungliga är definierat.
 
 ::: exempel "Exempel 4 — Förkorta rationella uttryck (Mellan)"
 hjälpmedel: utan
-**Förkorta**
+**Förkorta så långt som möjligt<br>a)&nbsp;$\dfrac{35x^3}{30x^5}$&emsp;&emsp;b)&nbsp;$\dfrac{5x^2 - 5x}{3x - 3}$&emsp;&emsp;c)&nbsp;$\dfrac{x^2 - 8x + 7}{x - 1}$**
 
 ::: handskrift
 typ: forkortarationella
 :::
 
 ::: textlosning
-$$
-\text{a)}\ \frac{35x^3}{30x^5} \qquad
-\text{b)}\ \frac{5x^2 - 5x}{3x - 3} \qquad
-\text{c)}\ \frac{x^2 - 8x + 7}{x - 1}
-$$
-
-**a)** Detta uttryck har en enda term i både täljare och nämnare, så vi
-skriver ut samtliga faktorer för att se vilka förkortningar som är möjliga.
+**a)** Täljaren och nämnaren har en enda term var och är redan produkter. Vi skriver
+ut alla faktorer:
 
 $$
-\frac{35x^3}{30x^5} = \frac{7 \cdot 5 \cdot x \cdot x \cdot x}{5 \cdot 3 \cdot 2 \cdot x \cdot x \cdot x \cdot x \cdot x} = \frac{7}{3 \cdot 2 \cdot x \cdot x} = \frac{7}{6x^2}
+\frac{35x^3}{30x^5} = \frac{7 \cdot 5 \cdot x \cdot x \cdot x}{6 \cdot 5 \cdot x \cdot x \cdot x \cdot x \cdot x}
 $$
 
-**b)** Detta uttryck har flera termer i täljare och nämnare. Vi utnyttjar
-samma princip som för bråken: vi skriver om täljare och nämnare som
-multiplikationer, det vill säga vi **faktoriserar** dem. Vi bryter ut största
-gemensamma faktorn i täljaren respektive nämnaren och förkortar sedan.
+Faktorn 5 och tre stycken $x$ finns i både täljaren och nämnaren. Vi förkortar med
+dem:
 
 $$
-\frac{5x^2 - 5x}{3x - 3} = \frac{5x(x - 1)}{3(x - 1)} = \frac{5x}{3}
+\frac{35x^3}{30x^5} = \frac{7}{6 \cdot x \cdot x} = \frac{7}{6x^2}
 $$
 
-**c)** Nämnaren $x - 1$ kan inte faktoriseras mer. Täljaren kan inte
-faktoriseras med metod 1 eller 2, så vi bestämmer dess nollställen genom att
-sätta uttrycket lika med noll och lösa ekvationen.
+**Svar:** $\dfrac{7}{6x^2}$
+
+**b)** Här finns flera termer, så vi måste faktorisera först. I täljaren bryter vi ut
+$5x$:
+
+$$
+\frac{5x^2 - 5x}{3x - 3} = \frac{5x(x - 1)}{3x - 3}
+$$
+
+I nämnaren bryter vi ut 3:
+
+$$
+\frac{5x(x - 1)}{3x - 3} = \frac{5x(x - 1)}{3(x - 1)}
+$$
+
+Faktorn $(x - 1)$ finns i både täljaren och nämnaren. Vi förkortar med den:
+
+$$
+\frac{5x(x - 1)}{3(x - 1)} = \frac{5x}{3}
+$$
+
+**Svar:** $\dfrac{5x}{3}$
+
+**c)** I täljaren går det inte att bryta ut något, och ingen av reglerna passar. Vi
+bestämmer därför täljarens nollställen:
 
 $$
 x^2 - 8x + 7 = 0
 $$
 
-Vi använder $pq$-formeln och får
+*pq*-formeln med $p = -8$ och $q = 7$ ger
 
 $$
-\begin{aligned}
-x &= 4 \pm \sqrt{4^2 - 7} \\
-x &= 4 \pm \sqrt{9} \\
-x &= 4 \pm 3
-\end{aligned}
+x = 4 \pm \sqrt{16 - 7}
 $$
 
-vilket ger $x_1 = 4 - 3 = 1$ och $x_2 = 4 + 3 = 7$. Täljaren har alltså
-nollställena 1 och 7 och kan då faktoriseras som $(x - 1)(x - 7)$.
-
-Detta ger
+$$
+x = 4 \pm \sqrt{9}
+$$
 
 $$
-\frac{x^2 - 8x + 7}{x - 1} = \frac{(x - 1)(x - 7)}{(x - 1)} = x - 7
+x = 4 \pm 3
+$$
+
+$$
+x_1 = 4 - 3 = 1
+$$
+
+$$
+x_2 = 4 + 3 = 7
+$$
+
+Koefficienten framför $x^2$ är 1, så täljaren är $(x - 1)(x - 7)$:
+
+$$
+\frac{x^2 - 8x + 7}{x - 1} = \frac{(x - 1)(x - 7)}{x - 1}
+$$
+
+Vi förkortar med $(x - 1)$:
+
+$$
+\frac{(x - 1)(x - 7)}{x - 1} = x - 7
 $$
 
 **Svar:** $x - 7$
 :::
 :::
 
+Ett sätt att kontrollera en förkortning är att sätta in ett tal på $x$ i båda
+uttrycken. I c) ger $x = 2$ värdet $\dfrac{4 - 16 + 7}{2 - 1} = -5$ i det ursprungliga
+uttrycket och $2 - 7 = -5$ i det förkortade.
+
 ::: sammanfattning "Sammanfattning"
 
-::: sampunkt "Begrepp"
-- **Polynom:** en summa av termer $a \cdot x^n$, där $n$ är ett heltal som är noll eller positivt.
-- **Rationellt uttryck:** ett polynom i täljaren och ett i nämnaren, till exempel $\dfrac{5x^2 - 5x}{3x - 3}$.
-- Förkortning och förlängning ändrar **inte** uttryckets värde.
-:::
-
-::: sampunkt "Tre sätt att faktorisera"
-1. Bryt ut gemensam faktor.
-2. Kvadreringsreglerna eller konjugatregeln baklänges.
-3. Med hjälp av nollställen.
-- Ett polynom $p(x)$ av grad $n$ med nollställena $x_1, x_2, \ldots, x_n$ kan skrivas $p(x) = k(x - x_1)(x - x_2)\ldots(x - x_n)$, där $k$ är koefficienten framför termen med högst grad.
+::: sampunkt "Rationella uttryck"
+- **Rationellt uttryck:** ett bråk där täljaren och nämnaren är polynom.
+- Nämnaren får aldrig vara 0. För $x = 1$ är $\dfrac{5x^2 - 5x}{3x - 3}$ inte definierat.
 :::
 
 ::: sampunkt "Förlänga och förkorta"
-- **Förlänga:** multiplicera täljare och nämnare med samma tal eller uttryck.
-- **Förkorta:** dividera täljare och nämnare med en gemensam faktor.
-- Har uttrycket bara en term i täljare och nämnare: skriv ut alla faktorer och stryk de gemensamma.
+- **Förlänga:** multiplicera täljaren och nämnaren med samma tal eller uttryck.
+- **Förkorta:** dividera täljaren och nämnaren med en gemensam faktor.
+- Uttryckets värde ändras **inte**.
+:::
+
+::: sampunkt "Tre sätt att faktorisera"
+1. Bryt ut den största gemensamma faktorn.
+2. Konjugatregeln eller en kvadreringsregel baklänges.
+3. Nollställen: $x_1$ och $x_2$ ger $k(x - x_1)(x - x_2)$.
 :::
 
 ::: sampunkt "Arbetsgång vid förkortning"
-1. Faktorisera täljaren och nämnaren så långt det går.
-2. Stryk de faktorer som finns i både täljare och nämnare.
-- $\dfrac{5x^2 - 5x}{3x - 3} = \dfrac{5x(x - 1)}{3(x - 1)} = \dfrac{5x}{3}$.
-- Går inget att bryta ut: bestäm nollställena. $x^2 - 8x + 7$ har nollställena 1 och 7, alltså $(x - 1)(x - 7)$.
+1. Faktorisera täljaren och nämnaren.
+2. Förkorta med gemensamma **faktorer**, aldrig med enskilda termer.
+- $\dfrac{5x^2 - 5x}{3x - 3} = \dfrac{5x(x - 1)}{3(x - 1)}$ $= \dfrac{5x}{3}$
 :::
 
 :::

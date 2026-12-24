@@ -242,7 +242,7 @@ const NYHETER_ALL = [
     title: "En stjärna i Vintergatan har exploderat två gånger på nio år och kan göra det igen omkring 2035",
     deck: "I april 2026 blossade en okänd stjärna upp i Vintergatans plan. När astronomer letade i gamla mätdata visade det sig att samma stjärna hade gjort nästan likadant 2017. Det är en återkommande nova: en vit dvärg som om och om igen samlar på sig gas från en granne tills ytan exploderar. Bara tio sådana var kända i vår galax.",
     category: "Astronomi",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-23-novan-som-kommer-tillbaka.jpg",
     imageAlt: "Konstnärlig illustration mot en mörk stjärnhimmel. Till vänster en stor, glödande orangegul stjärna. En ström av rödaktig gas går från den till en platt, röd skiva till höger, och i skivans mitt lyser en liten, intensivt vit punkt omgiven av ett blåvitt moln som kastas utåt.",
     imageCredit: "Illustration: International Gemini Observatory/NOIRLab/NSF/AURA/M. Garlick, M. Zamani (CC BY 4.0), via Wikimedia Commons. Utsnitt. Bilden föreställer en annan återkommande nova, LMC 1968-12a i Stora magellanska molnet, inte AT 2026lck.",
@@ -278,7 +278,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Alla novor tros därför komma tillbaka, men för de flesta dröjer det mycket längre än ett människoliv. Bara i vissa system går det så fort att människor hinner se samma stjärna explodera två gånger. Sådana kallas återkommande novor. Av ungefär 400 kända novor i Vintergatan var bara tio bekräftat återkommande, och alla tio upptäcktes en gång i tiden av människor som tittade på himlen eller på fotografiska plåtar. AT 2026lck är den elfte, och den första som har hittats enbart med moderna automatiska kartläggningar av himlen.' },
 
       { type: 'h2', text: 'Spåren från 2017 låg redan i arkiven' },
-      { type: 'p', html: 'Utbrottet 2026 nådde sitt ljusaste kring den 1 juni. Ljuskurvan hade tre toppar med svackor emellan, ett mönster som astronomer på engelska kallar <em>jitter</em>. Det tog omkring 53 dagar för novan att bli tre magnituder svagare än toppen, vilket är långsamt för en återkommande nova. Under hela förloppet tog forskarna nio spektrum i nära infrarött ljus och fyra i synligt ljus. De visade starka spektrallinjer från väte och helium, typiska för gas som en nova har kastat ut.' },
+      { type: 'p', html: 'Utbrottet 2026 nådde sitt ljusaste kring den 1 juni. Ljuskurvan hade tre toppar med svackor emellan, ett mönster som astronomer på engelska kallar <em>jitter</em>. Det tog omkring 53 dagar för novan att bli tre magnituder svagare än toppen, vilket är långsamt för en återkommande nova. Under hela förloppet tog forskarna nio spektrum i nära infrarött ljus och fyra i synligt ljus. De visade starka spektrallinjer från väte och helium, typiska för gas som en nova har kastat ut.' },
       { type: 'p', html: 'Toppen 2017 hann ingen se. Men fyra olika projekt, bland dem den europeiska rymdsonden Gaia och NASA:s infraröda rymdteleskop NEOWISE, råkade mäta stjärnan medan den bleknade. Gaia registrerade dessutom ett grovt spektrum den 15 april 2017. Forskarna räknade fram hur ett sådant spektrum skulle ha sett ut för utbrottet 2026 vid samma tidpunkt efter starten, och det stämde nära med det som Gaia mätte nio år tidigare. Även ljuskurvorna stämmer: när de två utbrotten läggs ovanpå varandra skiljer de sig mindre än en halv magnitud under större delen av avklingningen. Det ger tiden mellan utbrotten, 9,3&nbsp;år.' },
       { type: 'p', html: 'Bara en enda annan återkommande nova i Vintergatan, U Scorpii, kommer regelbundet tillbaka inom ungefär ett decennium. Gamla data antyder dessutom att något hände i systemet 1999–2000 och 2010, men forskarna kan inte säga om det var utbrott eller andra variationer. Fotografiska plåtar från 1888 och framåt visar inga utbrott, men de täcker bara en liten del av tiden.' },
 
@@ -312,7 +312,7 @@ const NYHETER_ALL = [
     title: "Atomer med en myon i stället för en elektron gav det noggrannaste måttet hittills på berylliumkärnan",
     deck: "En myon är en tyngre släkting till elektronen. I en atom hamnar den så nära kärnan att kärnans storlek märks i den röntgenstrålning myonen sänder ut. Med en detektor som är kyld till under en tiondels grad över den absoluta nollpunkten har forskare nu mätt berylliumkärnans radie till 2,5515 femtometer, med en osäkerhet på fem tusendelar av en femtometer.",
     category: "Kärnfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-22-myonen-som-mater-karnan.jpg",
     imageAlt: "Flygbild över Paul Scherrer-institutet i Schweiz en solig sommardag. En grönblå flod slingrar sig genom skogsklädda kullar. På vänstra stranden ligger åkrar, en stor rund, platt byggnad och flera långa hallar; på högra stranden fler forskningsbyggnader med en skorsten. En bro förbinder de två delarna, och i bakgrunden syns ett kärnkraftverk vid floden, byar och åsar.",
     imageCredit: "Foto: Paul Scherrer Institute (CC BY-SA 4.0), via Wikimedia Commons. Utsnitt. Mätningen gjordes vid institutets protonaccelerator, som bilden visar utifrån.",
@@ -381,7 +381,7 @@ const NYHETER_ALL = [
     title: "Flytvästen som tänder sin egen nödsignal när vågorna gungar den",
     deck: "Forskare har byggt en mjuk strömkälla av flytande metall som ger en elektrisk spänning när den gungar. Fyrtio sådana enheter i en flytväst fick lysdioder att visa SOS i ett laboratorieförsök. Energin kommer till stor del från metallen själv, som långsamt reagerar med luftens syre.",
     category: "Ellära",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-21-flytvasten-som-lyser-av-vagorna.jpg",
     imageAlt: "En orange flytväst flyter på mörka vågor i skymningen under en blågrå molnhimmel. På västens framsida sitter en ljus, fyrkantig panel med ett mönster av små röda lysdioder som lyser och speglar sig i det våta tyget och i vattnet.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
@@ -419,7 +419,7 @@ const NYHETER_ALL = [
 
       { type: 'h2', text: 'Varifrån kommer energin?' },
       { type: 'p', html: 'Det är frestande att säga att vågornas rörelseenergi blir elektrisk energi, som i en cykeldynamo. Riktigt så enkelt är det inte. Rörelsen behövs för att skapa skillnaden mellan elektroderna, men energin kommer till stor del från kemiska reaktioner: gallium reagerar med luftens syre, och oxiden löses sedan upp i luten. Forskarna visade syrets betydelse genom att sänka trycket runt anordningen från 101 till 2&nbsp;kilopascal, så att det fanns mycket mindre syre. Spänningen föll då till omkring 10&nbsp;millivolt. Den rest som blev kvar tolkar de som ett kapacitivt bidrag: ett mycket tunt skikt vid metallytan rymmer laddning, och när ytan blir större eller mindre ändras laddningen i skiktet, så att laddning flyttas genom kretsen.' },
-      { type: 'p', html: 'Metallen förbrukas alltså. I ett hållbarhetstest sänktes den ena elektroden ned i luten och drogs upp igen 6&nbsp;000 gånger, fyra sekunder per gång. Under testet minskade elektrodernas massa med omkring 5&nbsp;milligram. Om all den mängden gallium hade oxiderats och varje elektron hade gått genom kretsen, hade laddningen blivit 20,7&nbsp;coulomb. I själva verket gick 0,218&nbsp;coulomb genom kretsen, ungefär en procent. Efter de 6&nbsp;000 gångerna, närmare sju timmar, låg spänningen på 73&nbsp;procent av den ursprungliga. Forskarna visar att en viktig orsak är att luten blivit mindre basisk: med ny lut kom spänningen tillbaka. Räknat bara på hur mycket metall som finns uppskattar de att 312&nbsp;milligram flytande metall teoretiskt räcker till drygt 300 timmars drift, knappt två veckor.' },
+      { type: 'p', html: 'Metallen förbrukas alltså. I ett hållbarhetstest sänktes den ena elektroden ned i luten och drogs upp igen 6&nbsp;000 gånger, fyra sekunder per gång. Under testet minskade elektrodernas massa med omkring 5&nbsp;milligram. Om all den mängden gallium hade oxiderats och varje elektron hade gått genom kretsen, hade laddningen blivit 20,7&nbsp;coulomb. I själva verket gick 0,218&nbsp;coulomb genom kretsen, ungefär en procent. Efter de 6&nbsp;000 gångerna, närmare sju timmar, låg spänningen på 73&nbsp;procent av den ursprungliga. Forskarna visar att en viktig orsak är att luten blivit mindre basisk: med ny lut kom spänningen tillbaka. Räknat bara på hur mycket metall som finns uppskattar de att 312&nbsp;milligram flytande metall teoretiskt räcker till drygt 300 timmars drift, knappt två veckor.' },
 
       { type: 'h2', text: 'Fyrtio enheter i serie' },
       { type: 'p', html: 'En enda enhet ger högst några hundra millivolt, och i uppställningen med vaggan i genomsnitt bara omkring 50&nbsp;millivolt. Det är långt under vad en lysdiod behöver. Forskarna kopplade därför 40 enheter i serie, så att spänningarna adderas, och lade dem på en vagga som lutades 30&nbsp;grader fram och tillbaka en gång per sekund. Det gav en växelspänning på 2&nbsp;volt mellan topp och dal. En lysdiod leder bara ström åt ena hållet och behöver dessutom en viss lägsta spänning. Växelspänningen gick därför först genom en spänningstrefaldigare, en krets av dioder och kondensatorer som likriktar spänningen och höjer den. Strömmen laddade en kondensator på 100&nbsp;mikrofarad, och när spänningen blivit tillräckligt hög fick kondensatorns energi lysdioderna på flytvästen att visa SOS. Sedan började laddningen om.' },
@@ -447,7 +447,7 @@ const NYHETER_ALL = [
     title: "En övervakningskamera filmade hur marken brast vid jordskalvet i Japan, och en parkerad bil blev mätinstrument",
     deck: "När ett kraftigt jordskalv drabbade sydvästra Japan i juli filmade en övervakningskamera hur förkastningen bröt igenom markytan. Med hjälp av en parkerad bil i bilden har forskare mätt hur marken rörde sig, och de såg att skakningen kom i två stötar: en från brottet under markytan och en när brottet nådde ytan.",
     category: "Geofysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-20-kameran-som-sag-marken-brista.jpg",
     imageAlt: "Ett grönt risfält i solsken med hus och en skogsklädd bergssida i bakgrunden. Snett genom fältet går en spricka där marken på ena sidan ligger högre än på den andra. I förgrunden till höger är en betongkant och en asfalterad yta brutna och förskjutna.",
     imageCredit: "Foto: R. Ando och M. Murata, Geophysical Research Letters (2026), figur 1d (CC BY 4.0). Utsnitt; pilar, väderstreck, en markerad ruta och panelbokstaven är bortmålade.",
@@ -513,9 +513,9 @@ const NYHETER_ALL = [
     id: "2026-12-19-supraledning-vid-fryspunkten",
     date: "2026-12-19",
     title: "Tre forskargrupper ser supraledning strax under fryspunkten i en förening av lantan, skandium och väte",
-    deck: "En förening av lantan, skandium och väte börjar tappa sitt elektriska motstånd vid temperaturer kring −10 °C, men bara när den kläms ihop med ett tryck på omkring 2,5 miljoner gånger lufttrycket. Den 16 december publicerade Nature tre studier från tre olika forskargrupper som ser samma sak. En grupp vid Max Planck-instituten i Tyskland har dessutom tagit bort mycket av det hantverk som gjort sådana försök svåra att upprepa.",
+    deck: "En förening av lantan, skandium och väte börjar tappa sitt elektriska motstånd vid temperaturer kring −10 °C, men bara när den kläms ihop med ett tryck på omkring 2,5 miljoner gånger lufttrycket. Den 16 december publicerade Nature tre studier från tre olika forskargrupper som ser samma sak. En grupp vid Max Planck-instituten i Tyskland har dessutom tagit bort mycket av det hantverk som gjort sådana försök svåra att upprepa.",
     category: "Materialfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-19-supraledning-vid-fryspunkten.jpg",
     imageAlt: "En blank, rund metallcell står på ett optiskt bord. Genom ett fönster i mitten syns två slipade diamanter med spetsarna mot varandra, och mellan spetsarna lyser en liten orange punkt. En grön laserstråle går in från sidan, och tunna guldfärgade trådar leder bort från cellen.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad). Bilden visar en tänkt diamantstädcell och är inte den apparat som användes i studierna. I en riktig cell är diamanterna bara några millimeter stora.",
@@ -586,7 +586,7 @@ const NYHETER_ALL = [
     title: "Stjärnhopar födda samtidigt avslöjar när Vintergatan slukade sin sista stora granne",
     deck: "För omkring elva miljarder år sedan störtade en mindre galax in i den unga Vintergatan. Nio klotformiga stjärnhopar som bildades samtidigt visar nu när det hände, och forskarna menar att den jättelika stjärnhopen omega Centauri är vad som finns kvar av den uppslukade galaxens centrum.",
     category: "Astronomi",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-18-vintergatans-sista-fyrverkeri.jpg",
     imageAlt: "Ett tätt, nästan runt moln av tiotusentals stjärnor mot svart rymd. Mitten är så tät att den lyser vitt, och utåt glesnar stjärnorna, som är vita, blåaktiga och orangeröda.",
     imageCredit: "Foto: ESO (CC BY 4.0). Den centrala delen av den klotformiga stjärnhopen omega Centauri, fotograferad med kameran Wide Field Imager på MPG/ESO:s 2,2-metersteleskop vid La Silla i Chile (2008). Beskuren till bredformat.",
@@ -610,7 +610,7 @@ const NYHETER_ALL = [
       ],
       fragor: [
         "Metalliciteten anges som $[\\mathrm{Fe/H}] = \\lg\\left(\\dfrac{(N_\\mathrm{Fe}/N_\\mathrm{H})_\\text{stjärna}}{(N_\\mathrm{Fe}/N_\\mathrm{H})_\\text{solen}}\\right)$, där $N$ är antalet atomer. Hur stor andel av solens järnhalt har en stjärna med $[\\mathrm{Fe/H}] = -1{,}2$? Varför kan metalliciteten användas som en ungefärlig klocka för när en stjärna bildades?",
-        "Stjärnhoparnas medelålder anges som 11,0 ± 0,1 miljarder år med en systematisk osäkerhet på ytterligare ± 1,5 miljarder år. Förklara skillnaden mellan de två osäkerheterna. Varför kan forskarna ändå säga att hoparna föddes inom några hundra miljoner år från varandra?",
+        "Stjärnhoparnas medelålder anges som 11,0 ± 0,1 miljarder år med en systematisk osäkerhet på ytterligare ± 1,5 miljarder år. Förklara skillnaden mellan de två osäkerheterna. Varför kan forskarna ändå säga att hoparna föddes inom några hundra miljoner år från varandra?",
         "Enligt studiens modell bildade den uppslukade galaxen stjärnor med en sammanlagd massa på omkring $4 \\cdot 10^{8}$ solmassor, medan Vintergatan i dag har en stjärnmassa på omkring $6 \\cdot 10^{10}$ solmassor. Hur många gånger större är Vintergatans stjärnmassa i dag? Varför var skillnaden mindre vid krocken för elva miljarder år sedan?"
       ]
     },
@@ -622,18 +622,18 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Forskarna vände sig därför till klotformiga stjärnhopar: täta, runda klot av tiotusentals upp till miljontals stjärnor som hålls ihop av sin egen gravitation. Alla stjärnor i en hop föddes ungefär samtidigt, ur samma gasmoln. Tunga stjärnor förbrukar sitt bränsle fortare än lätta, så ju äldre hopen är, desto lättare är de tyngsta stjärnor som fortfarande omvandlar väte till helium i sitt centrum. Genom att jämföra hopens stjärnor med modeller av stjärnors utveckling kan åldern bestämmas med en noggrannhet på omkring fem procent. Studien bygger på en katalog där 55 hopars åldrar har bestämts på samma sätt.' },
 
       { type: 'h2', text: 'Nio hopar med samma födelsedag' },
-      { type: 'p', html: 'Bland Vintergatans egna hopar hittade forskarna nio som har nästan exakt samma ålder och en kemisk sammansättning som passar med gas från den unga Vintergatans inre delar. De föddes, enligt medelvärdet, för 11,0 miljarder år sedan, och spridningen i ålder är så liten att den ryms inom några hundra miljoner år. Forskarna har döpt gruppen till Tainá, ett ord från tupí-guaraní som betyder ”stjärna” eller ”morgonstjärna”. Hoparna har banor av alla slag, från sådana som går runt i skivan till sådana som rör sig huller om buller. Det stämmer med simuleringar där gas i en våldsam krock förlorar en stor del av sin rotation och faller in mot galaxens centrum, där nya stjärnor föds.' },
-      { type: 'p', html: 'Den absoluta åldern är osäkrare än så. Modellerna för stjärnors utveckling kan förskjuta alla åldrar med 1,5 till 2 miljarder år. Men felet flyttar alla hopar ungefär lika mycket, och därför är det hoparnas ålder i förhållande till varandra som bär resultatet.' },
-      { type: 'p', html: 'Samma tidpunkt dyker upp på två andra ställen. De fyra hopar som hör till GSE och som har högst halt av tyngre grundämnen är i genomsnitt 10,9 miljarder år gamla. Forskarna tolkar det som att stjärnbildningen tog fart i båda galaxerna samtidigt, under det första närmandet. Dessutom har forskarna, med enskilda stjärnor vars åldrar och rörelser är kända från kartläggningar med teleskopet LAMOST i Kina och från Gaia, undersökt hur stjärnornas rörelse beror på deras metallicitet, alltså halten av grundämnen tyngre än helium. Stjärnor med låg metallicitet rör sig huller om buller, medan stjärnor med högre metallicitet går runt i skivan. Övergången sker tvärt, och forskarna tolkar den som spåret av krocken. Stjärnorna med just den metalliciteten är omkring elva miljarder år gamla.' },
+      { type: 'p', html: 'Bland Vintergatans egna hopar hittade forskarna nio som har nästan exakt samma ålder och en kemisk sammansättning som passar med gas från den unga Vintergatans inre delar. De föddes, enligt medelvärdet, för 11,0 miljarder år sedan, och spridningen i ålder är så liten att den ryms inom några hundra miljoner år. Forskarna har döpt gruppen till Tainá, ett ord från tupí-guaraní som betyder ”stjärna” eller ”morgonstjärna”. Hoparna har banor av alla slag, från sådana som går runt i skivan till sådana som rör sig huller om buller. Det stämmer med simuleringar där gas i en våldsam krock förlorar en stor del av sin rotation och faller in mot galaxens centrum, där nya stjärnor föds.' },
+      { type: 'p', html: 'Den absoluta åldern är osäkrare än så. Modellerna för stjärnors utveckling kan förskjuta alla åldrar med 1,5 till 2 miljarder år. Men felet flyttar alla hopar ungefär lika mycket, och därför är det hoparnas ålder i förhållande till varandra som bär resultatet.' },
+      { type: 'p', html: 'Samma tidpunkt dyker upp på två andra ställen. De fyra hopar som hör till GSE och som har högst halt av tyngre grundämnen är i genomsnitt 10,9 miljarder år gamla. Forskarna tolkar det som att stjärnbildningen tog fart i båda galaxerna samtidigt, under det första närmandet. Dessutom har forskarna, med enskilda stjärnor vars åldrar och rörelser är kända från kartläggningar med teleskopet LAMOST i Kina och från Gaia, undersökt hur stjärnornas rörelse beror på deras metallicitet, alltså halten av grundämnen tyngre än helium. Stjärnor med låg metallicitet rör sig huller om buller, medan stjärnor med högre metallicitet går runt i skivan. Övergången sker tvärt, och forskarna tolkar den som spåret av krocken. Stjärnorna med just den metalliciteten är omkring elva miljarder år gamla.' },
       { type: 'image', src: 'nyheter/bilder/2026-12-18-vintergatans-sista-fyrverkeri-2.jpg', alt: 'Konstnärlig bild av en ljus, virvlande galax i gult och blått mot mörk rymd. Mot mitten lyser några klara punkter. En bit ut till höger sitter en ljus prick, och en förstorad cirkel bredvid visar ett runt stjärnmoln med etiketten ωCen.', caption: 'Så kan krocken ha sett ut: den unga Vintergatan och den inträngande galaxen, med de nyfödda klotformiga stjärnhoparna som klara punkter nära centrum. Den förstorade cirkeln visar omega Centauri (ωCen), som forskarna menar var den inträngande galaxens kärna. Bilden är en illustration, inte en observation.', credit: 'Illustration: Matthew Orkney (ICCUB) och Chervin Laporte (CNRS), med bildmaterial från NASA, ESA och Hubble Heritage Team (STScI/AURA), tack till A. Cool och J. Anderson (CC BY 4.0).' },
 
       { type: 'h2', text: 'Skivan fanns redan före krocken' },
-      { type: 'p', html: 'Några av Vintergatans hopar är äldre än Tainá och går ändå runt i skivan. Den äldsta av dem, NGC&nbsp;6218, är omkring 13 miljarder år gammal. Hoparnas rörelser tyder på att Vintergatan redan var en roterande skiva när GSE kom, och att skivan började formas för mer än tolv miljarder år sedan.' },
+      { type: 'p', html: 'Några av Vintergatans hopar är äldre än Tainá och går ändå runt i skivan. Den äldsta av dem, NGC&nbsp;6218, är omkring 13 miljarder år gammal. Hoparnas rörelser tyder på att Vintergatan redan var en roterande skiva när GSE kom, och att skivan började formas för mer än tolv miljarder år sedan.' },
 
       { type: 'h2', text: 'Omega Centauri, en galaxkärna som bytt bana?' },
       { type: 'p', html: 'Omega Centauri är Vintergatans största och mest massiva klotformiga stjärnhop, synlig för blotta ögat från södra halvklotet. Den är omkring 150&nbsp;ljusår i diameter och har länge betraktats som en udda fågel: dess stjärnor skiljer sig mycket åt i järnhalt, vilket tyder på flera generationer av stjärnbildning och är ovanligt i en klotformig hop. Redan för decennier sedan föreslog astronomer att den är kärnan i en galax som Vintergatan slukat. Enligt studien har den mest metallrika stjärnpopulationen i omega Centauri samma ålder, omkring elva miljarder år, och samma metallicitet som GSE:s fyra metallrikaste hopar. Det tyder på att hopen satt i GSE:s centrum.' },
       { type: 'p', html: 'Det finns en hake. Omega Centauri går runt Vintergatans centrum åt motsatt håll mot de flesta stjärnor, och den ligger djupare ned i Vintergatans gravitationsfält än huvuddelen av GSE:s rester. Den bromsande verkan som omgivande materia har på en tung kropp genom gravitationen, så kallad dynamisk friktion, kan visserligen få hopen att sjunka djupare, men den gör banan mer långsträckt och ger den ingen tydlig rotation åt något håll. Forskarna menar att något mer än dynamisk friktion måste ha verkat och föreslår Vintergatans stav, den avlånga samling stjärnor i centrum vars form roterar som en helhet. En kropp som rör sig kring centrum får regelbundna gravitationsknuffar när staven roterar förbi. Kommer knuffarna i takt med kroppens eget omlopp kan de, som knuffar på en gunga i rätt ögonblick, gradvis ändra både banans energi och dess rörelseriktning. Forskarna hänvisar till simuleringar där en sådan resonans vänder en stjärnas bana på omkring en miljard år. I Gaias data ser forskarna dessutom en smal korridor av stjärnor med låg metallicitet som leder från GSE:s rester mot omega Centauris bana. De kallar det själva preliminära belägg, som behöver bekräftas med fler mätningar.' },
-      { type: 'quote', html: 'Omega Centauris ursprung har varit ett mysterium och omdebatterat i nästan 40 år, men vi tror att vi kanske har knäckt koden.', cite: 'Chervin Laporte, CNRS, i Royal Astronomical Societys pressmeddelande' },
+      { type: 'quote', html: 'Omega Centauris ursprung har varit ett mysterium och omdebatterat i nästan 40 år, men vi tror att vi kanske har knäckt koden.', cite: 'Chervin Laporte, CNRS, i Royal Astronomical Societys pressmeddelande' },
 
       { type: 'h2', text: 'En metod som på sikt kan användas på andra galaxer' },
       { type: 'p', html: 'Forskarna prövade metoden på simulerade galaxer som liknar Vintergatan, där krockarnas tidpunkt är känd, och fick fram rätt tid. På sikt hoppas de kunna använda den på Andromedagalaxen, om åldrarna på dess klotformiga stjärnhopar kan mätas noggrannare, till exempel med rymdteleskopet James Webb. Andra forskare har föreslagit ännu äldre krockar i Vintergatans barndom, och dem lämnar studien öppna.' },
@@ -652,7 +652,7 @@ const NYHETER_ALL = [
     title: "Lyktstritens ungar knäpper bort sina klibbiga droppar, de vuxna skjuter iväg dem med katapult",
     deck: "Insekten lyktstrit suger söt växtsaft och måste hela tiden göra sig av med överskottet som små droppar. Höghastighetsfilmer visar att ungarna knäpper bort dropparna med en sorts gångjärn, medan de vuxna har en fjädrande katapult som slungar iväg dropparna snurrande, med nästan en meter per sekund.",
     category: "Biofysik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-12-17-lyktstritarens-katapult.jpg",
     imageAlt: "En vuxen lyktstrit med gråbruna, svartprickiga vingar står på en grå trädgren mot en suddig grön bakgrund. Till höger på grenen går tre mindre nymfer som är röda med svarta och vita fläckar.",
     imageCredit: "Foto: Stephen Ausmus, USDA Agricultural Research Service (public domain, via Wikimedia Commons). Vuxen lyktstrit och nymfer i Pennsylvania i juli 2018, inte från den nya studien. Beskuren till bredformat.",
@@ -717,7 +717,7 @@ const NYHETER_ALL = [
     title: "Ultravioletta bilder av blixtar visar en kanal som pulserar och ser ut att falla isär",
     deck: "Forskare i Florida har filmat blixtnedslag på några hundra meters håll med en höghastighetskamera som bara ser ultraviolett ljus. I nästan alla nedslag såg den lysande kanalen ut att falla isär i småbitar, och i flera av nedslagen pulserade ljuset omkring tusen till tre tusen gånger per sekund, något som inte syns i vanligt ljus och som forskarna ännu inte kan förklara helt.",
     category: "Elektromagnetism",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-12-16-blixten-i-ultraviolett.jpg",
     imageAlt: "Ett åskmoln i blått och violett ljus över en mörk trädrad. En lång, slingrande blixt går genom molnet, och längst till höger går en blixt ned mot marken alldeles bakom en elstolpe med ledningar.",
     imageCredit: "Foto: Mitchel Coombs, NOAA Photo Library (public domain, via Wikimedia Commons). Åskväder vid Snyder i Texas i juni 2014, inte från den nya studien. Beskuren till bredformat.",
@@ -781,7 +781,7 @@ const NYHETER_ALL = [
     title: "Atomur på satelliter tio miljoner kilometer isär skulle kunna fånga gravitationsvågor",
     deck: "Fysiker vid University of California, Berkeley, föreslår ett nytt slags gravitationsvågsdetektor: optiska atomur på satelliter långt ute i rymden, som jämför samma laserljus med strontiumatomer i båda ändar av en sträcka på tio miljoner kilometer. Detektorn skulle höra vågor som varken jordens detektorer eller den planerade rymddetektorn LISA hör väl, men tekniken finns ännu inte i rymden.",
     category: "Relativitetsteori",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-15-atomur-som-lyssnar-pa-rumtiden.jpg",
     imageAlt: "Ett laboratorium fullt av optik på ett bord inne i ett mörkt skåp. Speglar, linser och metallhållare står tätt, kablar hänger ned från taket, och i mitten lyser violett och rött laserljus kring en vakuumkammare med runda fönster.",
     imageCredit: "Foto: Ye-gruppen och Baxley/JILA, NIST (public domain, via Wikimedia Commons). JILA:s strontiumur i Boulder, ett sammansatt foto med lång exponering som gör laserstrålarna synliga. Det är inte en del av den nya studien. Beskuren till bredformat.",
@@ -823,7 +823,7 @@ const NYHETER_ALL = [
 
       { type: 'h2', text: 'En detektor som rattas in som en radio' },
       { type: 'p', html: 'Atomerna belyses med en följd av laserpulser som vänder på deras tillstånd varje halva svängning av gravitationsvågen. Då adderas bidragen från varje halvsvängning i stället för att ta ut varandra. Pulsföljden fungerar som ett smalt filter som kan ställas in på en viss frekvens, ungefär som när man rattar in en radiostation. När två svarta hål spiralar in mot varandra stiger vågens frekvens, och då kan filtret följa med, om man vet i förväg hur frekvensen ändras. Den kunskapen tänker sig forskarna att LISA ska leverera. Detektorn kan också söka på egen hand, men då blir signalen svagare i förhållande till bruset. I forskarnas exempel blev signal-brus-förhållandet mellan en fjärdedel och tre femtedelar så stort.' },
-      { type: 'p', html: 'Forskarna simulerade ett nätverk med tre satellitpar som kretsar kring solen fyra gånger längre ut än jorden. Ett av testfallen var ett par svarta hål med en så kallad chirpmassa, ett slags sammanvägd massa för paret, på 1&nbsp;000&nbsp;solmassor. Om hålen är lika tunga väger vart och ett omkring 1&nbsp;150&nbsp;solmassor. Paret låg omkring 140 miljoner ljusår bort, 16&nbsp;dygn före sammanslagningen. Med de mest optimistiska antagandena om brus gick det efter 27 timmars mätning att ringa in var på himlen källan låg, med en spegelbild av läget som kvarstående osäkerhet, eftersom alla satelliterna låg i samma plan. För neutronstjärnor kan en tidig varning vara värdefull: när två neutronstjärnor krockar sänds det också ut ljus, och 2017 gav en sådan krock starka belägg för att guld och andra tunga grundämnen bildas där. ”Om vi verkligen kunde börja se de här signalerna i decihertzbandet skulle vi kunna tala om för teleskopen vart de ska rikta sig tre veckor i förväg”, säger studiens försteförfattare Dhruva Ganapathy.' },
+      { type: 'p', html: 'Forskarna simulerade ett nätverk med tre satellitpar som kretsar kring solen fyra gånger längre ut än jorden. Ett av testfallen var ett par svarta hål med en så kallad chirpmassa, ett slags sammanvägd massa för paret, på 1&nbsp;000&nbsp;solmassor. Om hålen är lika tunga väger vart och ett omkring 1&nbsp;150&nbsp;solmassor. Paret låg omkring 140 miljoner ljusår bort, 16&nbsp;dygn före sammanslagningen. Med de mest optimistiska antagandena om brus gick det efter 27 timmars mätning att ringa in var på himlen källan låg, med en spegelbild av läget som kvarstående osäkerhet, eftersom alla satelliterna låg i samma plan. För neutronstjärnor kan en tidig varning vara värdefull: när två neutronstjärnor krockar sänds det också ut ljus, och 2017 gav en sådan krock starka belägg för att guld och andra tunga grundämnen bildas där. ”Om vi verkligen kunde börja se de här signalerna i decihertzbandet skulle vi kunna tala om för teleskopen vart de ska rikta sig tre veckor i förväg”, säger studiens försteförfattare Dhruva Ganapathy.' },
 
       { type: 'h2', text: 'Lika stort som flera elefanter' },
       { type: 'p', html: 'Vägen dit är lång, och studien säger det öppet. Den prestanda som antas, särskilt i de mest optimistiska räkneexemplen, går enligt forskarna längre än vad dagens rymdtåliga system klarar. I dag håller laboratorierna tiotusentals atomer i ett endimensionellt ljusgitter, inte omkring tio miljoner, som studien räknar med. Så många atomer blir enklare att hantera i ett tredimensionellt ljusgitter. Uren måste dessutom justeras för hand ofta, vilket inte går ute i rymden. Och de är stora. ”Den stora elefanten i rummet är att experimentet är lika stort som flera elefanter”, skämtar Kolkowitz.' },
@@ -835,7 +835,7 @@ const NYHETER_ALL = [
         'En gravitationsvåg från två föremål som kretsar kring varandra har dubbla omloppsfrekvensen. En våg på tio millihertz kommer alltså från ett par som går ett varv runt varandra på 200&nbsp;sekunder.',
         'I strontium-87, den isotop som används i uren, lever det övre klocktillståndet i genomsnitt omkring 160&nbsp;sekunder innan det av sig självt faller tillbaka. Därför går det i princip att mäta på samma atomer i en eller ett par minuter åt gången. Forskarna räknar med mätningar på upp till 100&nbsp;sekunder.',
         'Redan 2016 visade Kolkowitz och hans kollegor i en studie att ett optiskt atomur i princip kan känna av en gravitationsvåg. Den nya studien bygger vidare på den.',
-        'LISA ska bestå av tre satelliter i en triangel med sidor på 2,5 miljoner kilometer.'
+        'LISA ska bestå av tre satelliter i en triangel med sidor på 2,5 miljoner kilometer.'
       ] }
     ]
   },
@@ -845,7 +845,7 @@ const NYHETER_ALL = [
     title: "Ett provrör som tappas i bordet kan skjuta upp en vätskestråle med en krona omkring",
     deck: "När ett provrör med silikonolja faller 12,5 centimeter och slår i en hård platta skjuter en tunn stråle upp ur vätskeytan. Forskare i Japan och Storbritannien har filmat hur strålen sedan får sällskap av tunna vätskeväggar som formar sig till en krona, och kronorna tycks hänga ihop med ångbubblor som bildas och klappar ihop nere i vätskan.",
     category: "Strömningslära",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-12-14-kronan-i-provroret.jpg",
     imageAlt: "Fyra svartvita höghastighetsbilder bredvid varandra mot vit bakgrund. I alla står en smal mörk vätskestråle rakt upp från en vätskeyta. I den första syns bara en låg ringformad vätskevägg vid strålens fot. I de följande omges den av genomskinliga, böjda vätskeväggar vars övre kant är vågig med små droppar på topparna, som en krona. I de sista bilderna syns två kronor ovanpå varandra.",
     imageCredit: "Bild: H. Watanabe m.fl., Physical Review Fluids 11, 120508 (2026), CC BY 4.0. Fyra bilder tagna 3,2, 4,9, 6,6 och 8,2 millisekunder efter nedslaget. Utfylld med vit bakgrund till bredformat, utan figurens etiketter.",
@@ -873,7 +873,7 @@ const NYHETER_ALL = [
     },
     body: [
       { type: 'p', html: 'Fyll ett provrör till hälften, håll det lodrätt och släpp det ett par decimeter ned i en hård bordsskiva. I samma ögonblick som röret slår i skjuter en tunn vätskestråle upp ur ytan, mycket fortare än röret föll. Fenomenet har varit känt i över femtio år och kallas ofta Pokrovskis försök. Nu har forskare i Japan och Storbritannien filmat vad som händer när nedslaget är kraftigt, och i detalj följt hur strålen då får en krona omkring sig. Kronorna sågs redan i en studie från samma grupp 2016, men nu har forskarna jämfört dem med bubblorna i vätskan över tid.' },
-      { type: 'p', html: 'Studien gjordes av forskargruppen kring Yoshiyuki Tagawa vid Tokyo University of Agriculture and Technology, tillsammans med kollegor vid Saitama University och Imperial College London. Den publicerades i <em>Physical Review Fluids</em> den 1 december, som en del av samlingen Gallery of Fluid Motion, där bilderna från forskarnas prisbelönta poster från 2025 års konferens för strömningsfysiker beskrivs.' },
+      { type: 'p', html: 'Studien gjordes av forskargruppen kring Yoshiyuki Tagawa vid Tokyo University of Agriculture and Technology, tillsammans med kollegor vid Saitama University och Imperial College London. Den publicerades i <em>Physical Review Fluids</em> den 1 december, som en del av samlingen Gallery of Fluid Motion, där bilderna från forskarnas prisbelönta poster från 2025 års konferens för strömningsfysiker beskrivs.' },
 
       { type: 'h2', text: 'Ytan blir en skål under fallet' },
       { type: 'p', html: 'När provröret står på bordet är vätskeytan nästan plan. Men under det fria fallet faller röret och vätskan lika fort, och vätskan trycker inte längre mot botten: den är tyngdlös. Då tar ytspänningen över. Silikonoljan väter glaset och kryper upp längs väggen, så att ytan blir rund och skålformad, med botten mitt i röret.' },
@@ -904,7 +904,7 @@ const NYHETER_ALL = [
     title: "Nästan en miljard mätningar visar hur elnätets takt hålls kvar vid 50 hertz",
     deck: "Växelspänningen i elnätet ska svänga 50 gånger per sekund, men frekvensen vandrar hela tiden en aning upp och ner. Forskare har mätt den tio gånger i sekunden i Storbritannien och Sydafrika under ett halvår. Deras modell förklarar varför vissa avvikelser är vanligare än andra: topparna i mätningarna ligger där en kraftigare reglering tar vid.",
     category: "Ellära",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-13-elnatets-frekvens.jpg",
     imageAlt: "Två kraftledningsstolpar i fackverk i siluett mot en orange och blågrå kvällshimmel. Från den stora stolpen till höger löper flera ledningar snett ner mot en mindre stolpe längre bort, och nedtill syns en mörk rad av träd.",
     imageCredit: "Foto: Matthew Black, Wikimedia Commons (CC BY-SA 2.0). Kraftledningen på 275 kV vid Hackney Marshes i London. Utsnitt.",
@@ -968,7 +968,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Mehrnaz Anvari vid Fraunhofer-institutet för algoritmer och vetenskapliga beräkningar, som inte heller deltog, påpekar att metoderna i studien är välkända, men att den här sortens dataanalys kan ge insikt i hur ett elnät beter sig. Forskarna lyfter särskilt fram Sydafrika. Där har elnätet haft återkommande störningar i två decennier, och det mesta av den forskning som finns handlar om nät i länder med väl utbyggd infrastruktur.' },
 
       { type: 'fact', title: 'Visste du?', items: [
-        'En generator med ett polpar ger en växelspänning med samma frekvens som rotorns varvtal. Vid 50&nbsp;Hz snurrar den alltså 50 varv per sekund, 3&nbsp;000 varv per minut. Vattenturbiner går långsamt, och därför har vattenkraftgeneratorerna många polpar.',
+        'En generator med ett polpar ger en växelspänning med samma frekvens som rotorns varvtal. Vid 50&nbsp;Hz snurrar den alltså 50 varv per sekund, 3&nbsp;000 varv per minut. Vattenturbiner går långsamt, och därför har vattenkraftgeneratorerna många polpar.',
         'En avvikelse på 0,1&nbsp;Hz är bara 0,2&nbsp;% av 50&nbsp;Hz. Ändå sätter den kraftigare regleringen in där i Storbritannien, och mindre avvikelser än så motverkas redan.',
         'Studien bygger på sex mätserier: två med frekvens och fyra med fasvinkel. Med tio värden per sekund i omkring 183&nbsp;dygn blir det $6 \\cdot 10 \\cdot 86\\,400 \\cdot 183 \\approx 9{,}5 \\cdot 10^{8}$ värden, alltså nästan en miljard.',
         'Forskarnas kartor över näten, byggda ur öppna data, har 2&nbsp;059 knutpunkter och 2&nbsp;614 ledningar i Sydafrika och 2&nbsp;115 knutpunkter och 2&nbsp;467 ledningar i Storbritannien. Knutpunkterna är kraftverk och ställverk.'
@@ -978,8 +978,8 @@ const NYHETER_ALL = [
   {
     id: "2026-12-12-romans-forsta-bilder",
     date: "2026-12-12",
-    title: "Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn",
-    deck: "NASA:s nya rymdteleskop Roman har visat sina första bilder. Det fotograferade Vintergatans centrum med 300 miljoner stjärnor på mindre än ett dygn, och skärmade av mer än 99,9999 procent av ljuset från en närliggande stjärna.",
+    title: "Romans första bilder: 300 miljoner stjärnor på mindre än ett dygn",
+    deck: "NASA:s nya rymdteleskop Roman har visat sina första bilder. Det fotograferade Vintergatans centrum med 300 miljoner stjärnor på mindre än ett dygn, och skärmade av mer än 99,9999 procent av ljuset från en närliggande stjärna.",
     category: "Astronomi",
     readingTime: "6 min",
     image: "nyheter/bilder/2026-12-12-romans-forsta-bilder.jpg",
@@ -1023,7 +1023,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Det syns i tidsåtgången. Bilden av Carinanebulosan, omkring 7&nbsp;500&nbsp;ljusår bort, täcker 19&nbsp;000 kvadratljusår och innehåller mer än två miljoner stjärnor. Roman tog den på nio timmar. Enligt NASA hade tidigare teleskop behövt mer än en månad för att täcka samma yta lika skarpt.' },
 
       { type: 'h2', text: 'Infrarött ljus tar sig igenom stoftet' },
-      { type: 'p', html: 'Orionnebulosan ligger omkring 1&nbsp;500&nbsp;ljusår bort och är det närmaste område där tunga stjärnor bildas. Hubble fotograferade dess ljusaste del för mer än 30 år sedan och hittade skivor av gas och stoft kring unga stjärnor, skivor där planeter kan bildas. Roman täckte hela nebulosan med åtta bildfält på omkring tio timmar.' },
+      { type: 'p', html: 'Orionnebulosan ligger omkring 1&nbsp;500&nbsp;ljusår bort och är det närmaste område där tunga stjärnor bildas. Hubble fotograferade dess ljusaste del för mer än 30 år sedan och hittade skivor av gas och stoft kring unga stjärnor, skivor där planeter kan bildas. Roman täckte hela nebulosan med åtta bildfält på omkring tio timmar.' },
       { type: 'p', html: 'Mycket av det som händer i nebulosan är dolt i synligt ljus. Stjärnorna bildas inne i moln av stoft, och stoftkornen är oftast mindre än en mikrometer. Sådana korn absorberar och sprider kortvågigt ljus betydligt effektivare än långvågigt. Romans detektorer känner ljus med våglängder mellan 0,48 och 2,3&nbsp;mikrometer, alltså en bit in i det nära infraröda, och där blir molnen delvis genomskinliga.' },
       { type: 'p', html: 'I bilden syns därför protostjärnor som fortfarande ligger inbäddade i stoft, och smala strålar av gas som de nyfödda stjärnorna skjuter ut. Strålarna syns först när de krockar med gasen och stoftet runt omkring. Där bildas chockvågor som hettar upp gasen så att den lyser, och i Romans infraröda ljus lyser framför allt uppvärmda vätemolekyler. Så avtecknar sig strålens väg. Sådana lysande fläckar kallas Herbig-Haro-objekt.' },
 
@@ -1057,7 +1057,7 @@ const NYHETER_ALL = [
     title: "En elektron som tar två vägar samtidigt har sammanflätats med ljuset den sänder ut",
     deck: "I ett elektronmikroskop i Göttingen har forskare låtit en fri elektron passera på båda sidor om ett litet prisma samtidigt. Fotonen som elektronen sänder ut får en polarisation som beror på vilken väg elektronen tog, och mätningar visar att elektronen och fotonen blir sammanflätade. Det är första gången sammanflätning mellan en fri elektron och en foton har påvisats på det här sättet.",
     category: "Kvantfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-11-elektronen-och-fotonen.jpg",
     imageAlt: "Illustration av ett litet guldfärgat prisma på spetsen av en glasfiber inne i ett mörkt mikroskop. En tunn grön stråle kommer ovanifrån och delar sig i två som passerar på var sin sida om prismat, och där strålarna nuddar prismat lyser små röda gnistor. En annan grön stråle korsar bilden snett.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
@@ -1111,7 +1111,7 @@ const NYHETER_ALL = [
       { type: "fact", title: "Visste du?", items: [
         "En elektron med rörelseenergin 80&nbsp;keV har de Broglie-våglängden ungefär 4&nbsp;pm. Rött ljus har en våglängd som är mer än hundratusen gånger längre. Därför kan elektronmikroskop se så mycket mindre detaljer än vanliga ljusmikroskop.",
         "Varje inställning av polarisationsoptiken mättes i minst 440&nbsp;sekunder, eftersom bara omkring 1,5&nbsp;elektroner per miljon ger en foton som fångas upp av fibern.",
-        "Studien lades ut som förtryck i april 2025 och publicerades i <em>Nature Physics</em> 20 månader senare, efter granskning av andra forskare."
+        "Studien lades ut som förtryck i april 2025 och publicerades i <em>Nature Physics</em> 20 månader senare, efter granskning av andra forskare."
       ] }
     ]
   },
@@ -1121,7 +1121,7 @@ const NYHETER_ALL = [
     title: "Starkaste beläggen hittills för att myonen får sin massa av higgsfältet",
     deck: "Experimentet ATLAS vid CERN har gått igenom alla protonkrockar från LHC:s senaste mätperiod och hittat de hittills starkaste beläggen för att higgsbosonen kan sönderfalla till en myon och en antimyon. Det är ett direkt test av att även myonen, en tyngre släkting till elektronen, får sin massa av higgsfältet.",
     category: "Partikelfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-10-higgs-och-myonerna.jpg",
     imageAlt: "Datorbild av en partikelkrock inne i ATLAS-detektorn. Blå detektordelar och svarta magnetrör omger en kärva av orangea spår från mitten. Två röda linjer, myonerna, går rakt ut åt var sitt håll, och två gula koner pekar snett utåt.",
     imageCredit: "Bild: ATLAS-samarbetet/CERN (CC BY 4.0), beskuren. En krock från maj 2026 som är en kandidat till higgsbosonens sönderfall till två myoner (de röda spåren).",
@@ -1180,7 +1180,7 @@ const NYHETER_ALL = [
     title: "En skakande platta håller en bubbla vid liv i tre dygn",
     deck: "En bubbla av ren glycerol brukar spricka på under en sekund. Forskare i Hongkong, Peking och Oxford fick den att stå kvar i 72 timmar genom att skaka underlaget, och den gick att sticka igenom med en nål utan att spricka.",
     category: "Strömningslära",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-12-09-bubblan-som-inte-spricker.jpg",
     imageAlt: "En genomskinlig, halvklotformad bubbla av gulaktig vätska vilar på en rund mässingsfärgad metallplatta. Bakgrunden är mörk och suddig.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
@@ -1236,7 +1236,7 @@ const NYHETER_ALL = [
     title: "Ett osynligt rör av ultraljud leder vatten, pulver och gnistor genom luften",
     deck: "Forskare vid Helsingfors universitet har byggt ett rör utan väggar. 256 små ultraljudshögtalare formar ett ljudfält som håller en vattenstråle, ett pulver eller en gas på plats i luften, och vars bana kan böjas om medan materialet flödar. Det styr till och med vägen för en elektrisk gnista.",
     category: "Akustik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-08-ljudroret.jpg",
     imageAlt: "En tunn vattenstråle går vågrätt genom luften och rakt igenom en kort metallring vars insida är klädd med rader av små runda högtalare. Bakgrunden är ett mörkt laboratorium.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad)",
@@ -1296,7 +1296,7 @@ const NYHETER_ALL = [
     title: "Proteindroppar kan knuffa en liten kula framåt utan någon motor",
     deck: "Två fysiker vid Princeton har räknat fram ett nytt sätt för mikroskopiska föremål att ta sig fram. En droppe av klibbiga proteiner byggs hela tiden upp på nytt bakom en liten kula och trycker den framåt, i upp till en tiondels millimeter per sekund. Än så länge finns mekanismen bara i datorsimuleringar.",
     category: "Biofysik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-12-07-proteindroppar-som-knuffar.jpg",
     imageAlt: "Celler i ett fluorescensmikroskop mot svart bakgrund. Varje cell har en lila, oval cellkärna med små röda prickar i, omgiven av ett grönt nätverk av trådar och gula korta strukturer.",
     imageCredit: "Foto: GerryShaw, celler och antikroppar från EnCor Biotechnology (CC BY-SA 4.0), via Wikimedia Commons, beskuren. HeLa-celler där cellkärnorna lyser lila, nukleolerna rött, mikrotubuli grönt och mitokondrierna gult. Nukleolerna är exempel på proteindroppar i cellen. Bilden visar inte forskarnas system.",
@@ -1356,7 +1356,7 @@ const NYHETER_ALL = [
     title: "Ljus har för första gången reflekterats i tiden i stället för mot en yta",
     deck: "När ett material plötsligt ändrar sina egenskaper kan en del av en ljusvåg i det vända om och gå tillbaka samma väg, utan att träffa någon yta. Det kallas tidsreflektion och har hittills bara setts för vågor med låg frekvens. Nu har forskare vid Technion i Israel visat det för infrarött ljus, genom att ändra ett materials brytningsindex på kortare tid än en enda svängning hos ljusvågen.",
     category: "Optik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-06-ljuset-som-studsar-i-tiden.jpg",
     imageAlt: "Ett mörkt optiskt bord med ett rutnät av skruvhål, sett uppifrån. På bordet står speglar, linshållare och en kristallhållare i en lång rad, upplysta av ett grönt sken.",
     imageCredit: "Foto: Aksy88 (CC BY-SA 4.0), via Wikimedia Commons, beskuren och ljusare. Insidan av en titan-safirlaser som ger femtosekundpulser, samma sorts laser som forskarna använde. Bilden visar inte forskargruppens egen uppställning.",
@@ -1410,7 +1410,7 @@ const NYHETER_ALL = [
     title: "Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort",
     deck: "Ett material som är bra på att absorbera ljus är också bra på att sända ut det, och i en solcell betyder det att laddningarna som ljuset frigör försvinner snabbt. Forskare i Oxford har visat att halvledaren vismutsulfid delvis tar sig runt den regeln. Den absorberar ljus starkt, men enligt forskarnas beräkningar är takten då elektronerna och hålen återförenas omkring 75 procent lägre än i ett material som absorberar lika bra på det vanliga sättet.",
     category: "Halvledarfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna.jpg",
     imageAlt: "Närbild av en mineralstuff i grå, mässingsgula och regnbågsskimrande toner, med tunna, blanka stavformade kristaller och klungor av små vita kristaller.",
     imageCredit: "Foto: Didier Descouens (CC BY-SA 4.0), via Wikimedia Commons, beskuren. Mineralet vismutglans, som är naturlig vismutsulfid, från Horní Slavkov i Tjeckien. Bildfältet är omkring 1,1 cm brett.",
@@ -1468,7 +1468,7 @@ const NYHETER_ALL = [
     title: "Gaias nya karta avslöjar 23 dolda svarta hål i Vintergatan",
     deck: "Rymdteleskopet Gaia har släppt sin största samling mätningar hittills, med positioner, rörelser och ljusstyrkor för nästan två miljarder stjärnor. I dem har forskarna hittat 23 nya svarta hål som bara syns genom att en stjärna bredvid vinglar. Det närmaste ligger omkring 650 ljusår bort och kretsas av en vit dvärg.",
     category: "Astronomi",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-04-gaias-karta-over-vintergatan.jpg",
     imageAlt: "Hela himlen utbredd som ett avlångt band: Vintergatan löper vågrätt genom bilden som ett ljust, gulvitt stråk med mörka dammoln, och under det syns två små ljusa fläckar, Stora och Lilla magellanska molnet.",
     imageCredit: "Bild: ESA/Gaia/DPAC, tack till S. Moreira, A. Moitinho och Gaia Archive Visualisation Service (CC BY-SA 3.0 IGO), beskuren. Hela himlen så som Gaia ser den i Data Release 4.",
@@ -1501,7 +1501,7 @@ const NYHETER_ALL = [
       ]
     },
     body: [
-      { type: "p", html: "Den 2 december släppte den europeiska rymdorganisationen ESA det som rymdteleskopet Gaia byggdes för: Gaia Data Release 4. Samlingen bygger på 66 månaders mätningar, från juli 2014 till januari 2020, och innehåller ungefär 1,5 biljoner observationer av 2,8 miljarder stjärnor och andra himlakroppar. Totalt rör det sig om omkring 400 terabyte, fyrtio gånger mer än i den förra stora releasen 2022." },
+      { type: "p", html: "Den 2 december släppte den europeiska rymdorganisationen ESA det som rymdteleskopet Gaia byggdes för: Gaia Data Release 4. Samlingen bygger på 66 månaders mätningar, från juli 2014 till januari 2020, och innehåller ungefär 1,5 biljoner observationer av 2,8 miljarder stjärnor och andra himlakroppar. Totalt rör det sig om omkring 400 terabyte, fyrtio gånger mer än i den förra stora releasen 2022." },
       { type: "p", html: "Ur mätningarna har forskarna redan plockat fram en rad upptäckter. Den som väckt mest uppmärksamhet är 23 tidigare okända svarta hål, alla med massor över fem solmassor. Ingen har sett dem. De syns bara genom att en stjärna bredvid dem vinglar." },
       { type: "h2", text: "Ett teleskop som mäter vinklar" },
       { type: "p", html: "Gaia sköts upp i december 2013 och avslutade sina mätningar 2025. Teleskopet tar inga vackra bilder i vanlig mening. Dess styrka är astrometri, att med extrem precision mäta var på himlen en stjärna står och hur den flyttar sig. Över åren ger det stjärnans parallax, det lilla årliga skenbara hopp som beror på att jorden går runt solen och som ger avståndet, och dess egenrörelse över himlen." },
@@ -1521,11 +1521,11 @@ const NYHETER_ALL = [
       { type: "p", html: "Eftersom bara en liten del av Vintergatan går att genomsöka så noga, räknar forskarna också upp resultatet. Antar man att det är lika vanligt med sådana system överallt i galaxen kan Vintergatan rymma 100 000 eller fler dubbelstjärnor med ett vilande svart hål." },
       { type: "h2", text: "Tusentals möjliga jätteplaneter" },
       { type: "p", html: "Samma vinglande avslöjar också planeter, bara mycket mindre. I en annan av de nya studierna presenterar Gaiasamarbetet en katalog med omkring 8 200 möjliga planeter som upptäckts genom att deras stjärnor vinglar, och omkring 2 800 av dem bedöms mer sannolikt vara planeter än något annat. Det handlar om jätteplaneter, ofta tyngre än Jupiter, som går i vida banor runt sina stjärnor. Åtta nya planeter, Gaia-7b till Gaia-14b, räknas redan som bekräftade. Enligt ESA finns i materialet också en möjlig planet som kretsar runt en dubbelstjärna, en värld med två solar." },
-      { type: "p", html: "Releasen innehåller också mätningar av mer än 400 miljoner stjärnor som varierar i ljusstyrka, parallaxer som för första gången direkt visar den tredimensionella formen hos grannen Stora magellanska molnet, och rörelserna hos tiotusentals enskilda stjärnor i Andromeda- och Triangelgalaxerna." },
+      { type: "p", html: "Releasen innehåller också mätningar av mer än 400 miljoner stjärnor som varierar i ljusstyrka, parallaxer som för första gången direkt visar den tredimensionella formen hos grannen Stora magellanska molnet, och rörelserna hos tiotusentals enskilda stjärnor i Andromeda- och Triangelgalaxerna." },
       { type: "quote", html: "Den här releasen är den punkt där den vetenskapliga utforskningen verkligen börjar.", cite: "Johannes Sahlmann, projektforskare för Gaia vid ESA (i ESA:s pressmeddelande, översatt från engelska)" },
       { type: "p", html: "Mer återstår. Alla mätningar från Gaias tio och ett halvt år ska släppas i Data Release 5, tidigast i slutet av 2030." },
       { type: "fact", title: "Visste du?", items: [
-        "1,5 biljoner observationer av 2,8 miljarder himlakroppar blir i genomsnitt drygt 500 mätningar per himlakropp.",
+        "1,5 biljoner observationer av 2,8 miljarder himlakroppar blir i genomsnitt drygt 500 mätningar per himlakropp.",
         "Avståndet i parsec är 1 delat med parallaxen i bågsekunder. Parallaxen 5,02 millibågsekunder, alltså 0,00502 bågsekunder, ger $\\dfrac{1}{0{,}00502} \\approx 200$ parsec.",
         "Händelsehorisontens radie för ett svart hål som inte roterar och har massan $M$ är $r = \\dfrac{2 \\cdot G \\cdot M}{c^2}$. För tio solmassor blir den bara omkring 30 km."
       ] }
@@ -1537,7 +1537,7 @@ const NYHETER_ALL = [
     title: "Teslas hundraåriga ventil fungerar också för elektroner",
     deck: "Nikola Tesla fick 1920 patent på en ventil utan rörliga delar som släpper igenom vatten lättare åt ena hållet. Forskare i Novosibirsk har byggt samma form i en halvledare, med kanaler som bara är några tusendels millimeter breda. När strömmen blir tillräckligt stor blir resistansen åt ena hållet upp till omkring 40 gånger större än åt det andra, och det tyder på att elektronerna strömmar som en vätska.",
     category: "Ellära",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-03-elektroner-genom-teslas-ventil.jpg",
     imageAlt: "Svartvitt porträtt av Nikola Tesla som ung man, med bakåtkammat mörkt hår, mustasch, vit krage och mörk kavaj, mot en ljusgrå bakgrund.",
     imageCredit: "Foto: Napoleon Sarony, tagen mellan 1879 och 1896 (public domain), via Library of Congress och Wikimedia Commons, beskuren och utökad till bredformat. Nikola Tesla.",
@@ -1605,7 +1605,7 @@ const NYHETER_ALL = [
     title: "En millimeters snabb glidning kan räcka för att göra isen riktigt hal",
     deck: "Forskare i Oslo har simulerat hur glas glider mot is, molekyl för molekyl. Ett tunt vätskeliknande skikt finns på isen redan innan något rör sig, men det är värmen från friktionen som gör isen riktigt hal. Glider något fortare än omkring en decimeter per sekund räcker en sträcka på ungefär en millimeter för att friktionen ska sjunka kraftigt.",
     category: "Termodynamik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-02-isen-som-blir-halare.jpg",
     imageAlt: "Två curlingspelare i mörkblå tröjor med texten USA lutar sig fram och sopar isen med var sin borste framför en grå granitsten med rött handtag. En tredje spelare står bakom dem och skrattar. Isen är vit med ljusblå linjer.",
     imageCredit: "Foto: Vegar Samestad Hansen/Lillehammer 2016 (CC BY 2.0), via Wikimedia Commons, beskuren. Curling vid ungdoms-OS i Lillehammer 2016.",
@@ -1636,7 +1636,7 @@ const NYHETER_ALL = [
       ]
     },
     body: [
-      { type: "p", html: "Alla som har gått på en isig trottoar vet att is är hal. Förklaringen har ändå varit omstridd i mer än 150 år. Nu har tre forskare, två vid Oslo universitet och en vid Forschungszentrum Jülich i Tyskland och Kinesiska vetenskapsakademien, lagt fram en förklaring som förenar två av de äldsta idéerna. I tidskriften <em>Physical Review Letters</em> visar de att isen har ett tunt vätskeliknande skikt på ytan redan innan något börjar glida, men att det är värmen från friktionen som gör skiktet tjockt och lättflytande nog för att isen ska bli riktigt hal." },
+      { type: "p", html: "Alla som har gått på en isig trottoar vet att is är hal. Förklaringen har ändå varit omstridd i mer än 150 år. Nu har tre forskare, två vid Oslo universitet och en vid Forschungszentrum Jülich i Tyskland och Kinesiska vetenskapsakademien, lagt fram en förklaring som förenar två av de äldsta idéerna. I tidskriften <em>Physical Review Letters</em> visar de att isen har ett tunt vätskeliknande skikt på ytan redan innan något börjar glida, men att det är värmen från friktionen som gör skiktet tjockt och lättflytande nog för att isen ska bli riktigt hal." },
       { type: "p", html: "Det kräver inte mycket. Enligt beräkningarna räcker det att ett föremål glider omkring en millimeter med en fart över ungefär en decimeter per sekund, så stiger temperaturen i kontaktytan mot smältpunkten och friktionen sjunker kraftigt." },
       { type: "h2", text: "Tre gamla förklaringar" },
       { type: "p", html: "Människor har åkt kälke på is i omkring tolvtusen år, men den första vetenskapliga förklaringen kom först på 1850-talet. Michael Faraday föreslog då att is har ett tunt skikt av vätska på ytan även under fryspunkten. Det kallas förmältning eller ytsmältning. Några decennier senare kom tanken att trycket från till exempel en skridsko sänker isens smältpunkt så att isen smälter under skenan. År 1939 föreslog Frank Philip Bowden och T. P. Hughes en tredje förklaring: friktionen mellan isen och det som glider bildar värme, och värmen smälter fram ett tunt vattenskikt som smörjer." },
@@ -1668,7 +1668,7 @@ const NYHETER_ALL = [
     title: "Det svarta hålet från universums början kan ha varit en vanlig variabel stjärna",
     deck: "Astronomer i Australien tror att en stjärna i Stora magellanska molnet lyste starkare i en timme därför att ett osynligt svart hål, ungefär tre gånger så tungt som månen, gled förbi framför den. Två polska astronomer har gått igenom samma bilder och fler till. De ser en vanlig stjärna som ljusnar och mörknar om och om igen.",
     category: "Astronomi",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-12-01-svarta-halet-som-blev-en-stjarna.jpg",
     imageAlt: "En vit teleskopkupol med öppen lucka står mot en natthimmel full av stjärnor, med Vintergatans ljusa band rakt ovanför. Till vänster om kupolen syns siluetten av ett träd, och nere till höger några människor i mörkret.",
     imageCredit: "Foto: CTIO/NOIRLab/NSF/AURA (CC BY 4.0), via Wikimedia Commons, beskuren. Kupolen till Víctor M. Blanco-teleskopet på Cerro Tololo i Chile, där bilderna av stjärnan togs.",
@@ -1734,7 +1734,7 @@ const NYHETER_ALL = [
     title: "Ett ord skickat genom en tegelvägg med hjälp av gravitationen",
     deck: "Fysiker i Australien har skickat ordet ”Gravity” genom en tegelvägg utan radiovågor, ljus eller ljud. I stället flyttade de en motvikt på 1,8 ton upp och ned i ett hisschakt, och en känslig mätare på andra sidan väggen kände av att tyngdkraften ändrades en aning. Varje läge hos motvikten var en etta eller en nolla.",
     category: "Mekanik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-30-meddelandet-genom-gravitationen.jpg",
     imageAlt: "En tvåvånings byggnad i ljus, randig sandsten med valvbågar i bottenvåningen, sedd över en stor grön gräsmatta i solsken. Till höger står ett stort träd med en rund bänk runt stammen, och bakom huset syns en byggkran mot en molnig himmel.",
     imageCredit: "Foto: Kgbo (CC BY-SA 4.0), via Wikimedia Commons, beskuren. Parnell Building vid University of Queensland i Brisbane, där försöket gjordes.",
@@ -1856,7 +1856,7 @@ const NYHETER_ALL = [
     title: "Kvantbitar av atomer som sitter till vänster eller till höger",
     deck: "Fysiker i Kina har byggt en kvantprocessor där varje qubit är en enda rubidiumatom som sitter i den vänstra eller den högra av två små gropar i ett gitter av laserljus. Med hjälp av tunneleffekten kopplade de ihop 123 sådana atomer i ett sammanflätat rutnät och tog med den här sortens qubitar de första stegen mot en kvantdator som räknar genom att mäta.",
     category: "Kvantfysik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-28-atomen-till-vanster-eller-hoger.jpg",
     imageAlt: "Närbild genom en stor kopparfärgad ring på en avlång glascell i ett laboratorium. Inne i glaset skimrar ett gyllene sken, och till höger syns ett genomskinligt glasprisma i rosa ljus.",
     imageCredit: "Foto: Tomasz Kawalec (CC BY-SA 4.0), via Wikimedia Commons, beskuren. En glascell med laserkylda rubidiumatomer och magnetspolar i ett annat laboratorium. Bilden visar inte uppställningen i studien.",
@@ -1915,7 +1915,7 @@ const NYHETER_ALL = [
     title: "Smällen från DART lämnade en krater lika bred som hela asteroiden",
     deck: "För fyra år sedan körde NASA:s rymdsond DART med flit in i den lilla asteroiden Dimorphos och knuffade den till en ny bana. Nu har den europeiska rymdsonden Hera kommit fram och tagit de första närbilderna av följderna: en tillplattad sida, en asteroid som tumlar och hundratals stenblock som kretsar runt asteroidparet.",
     category: "Mekanik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-27-kratern-efter-dart.jpg",
     imageAlt: "Två grå asteroider mot svart rymd. Uppe till vänster en liten, oval och knölig kropp, Dimorphos. Nere till höger en mycket större kropp, Didymos, täckt av grus och stenblock och med en skarp ås tvärs över ytan.",
     imageCredit: "Foto: ESA/Hera Asteroid Framing Camera (©ESA, används enligt ESA:s villkor för utbildning och information), beskuren. Dimorphos uppe till vänster, Didymos nere till höger.",
@@ -1978,7 +1978,7 @@ const NYHETER_ALL = [
     title: "Vattenmolekylen slits isär innan elektronerna hunnit fylla hålet",
     deck: "När en vattenmolekyl träffas av röntgenljus med rätt energi kan båda väteatomerna flyga iväg på några femtosekunder, innan elektronerna hunnit fylla det hål som ljuset gjort. Kvar blir en ensam syreatom. Det har forskare från Berlin, Uppsala, Lund, Hamburg och Kyoto visat genom att mäta energin hos de elektroner som syreatomen sänder ut.",
     category: "Atomfysik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-26-vattnet-som-slits-isar.jpg",
     imageAlt: "En stor hall med en orangemålad, rumsstor stålkur täckt av rör, kablar och kabelstegar. Till vänster står vita och svarta elektronikskåp, framför kuren en vagn med en dataskärm och en blank ståltank. På kuren sitter en skylt med texten NanoMAX.",
     imageCredit: "Foto: Johan Wessman/News Øresund (CC BY 2.0), via Wikimedia Commons. Strållinjen NanoMAX vid MAX IV i Lund. Mätningarna i studien gjordes vid en annan strållinje på samma anläggning, FlexPES, och vid PETRA III i Hamburg.",
@@ -2098,7 +2098,7 @@ const NYHETER_ALL = [
     title: "Turbulensen tämjer sig själv när ett fusionsplasma plötsligt håller värmen bättre",
     deck: "När ett fusionsplasma värms tillräckligt mycket stillnar virvlarna i dess ytterkant plötsligt, och plasmat håller värmen ungefär dubbelt så länge. Fenomenet upptäcktes 1982, men ingen har kunnat förklara varför det kräver olika mycket effekt vid olika förhållanden. Nu har forskare i Lausanne tagit fram en teori som ger svaret, och den förutsäger hur mycket uppvärmning framtidens stora fusionsanläggningar behöver.",
     category: "Plasmafysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-11-24-turbulensen-som-tammer-sig-sjalv.jpg",
     imageAlt: "Vidvinkelbild från insidan av en tokamak. En tjock, lodrät pelare klädd med grå plattor står mitt i en ringformad kammare. Väggarna runt omkring är också täckta av plattor och har runda öppningar för mätinstrument.",
     imageCredit: "Foto: EPFL (CC&nbsp;BY-SA&nbsp;4.0). Insidan av tokamaken TCV vid Swiss Plasma Center i Lausanne.",
@@ -2155,7 +2155,7 @@ const NYHETER_ALL = [
     title: "Neutriner som rest genom jorden prövar relativitetsteorin på Medelhavets botten",
     deck: "Ett neutrinoteleskop 2 450 meter under Medelhavets yta har registrerat 5 828 neutrinohändelser, nästan alla efter en färd genom jorden. Forskarna letade efter tecken på att Einsteins princip om att naturlagarna är desamma för alla observatörer som rör sig med konstant hastighet inte håller exakt. De hittade inga, men kunde sätta nya gränser för hur stort ett sådant brott kan vara.",
     category: "Partikelfysik",
-    readingTime: "6 min",
+    readingTime: "6 min",
     image: "nyheter/bilder/2026-11-23-neutrinerna-som-provar-einstein.jpg",
     imageAlt: "Datorritad bild av ett neutrinoteleskop på havsbotten. Långa, tunna linor står lodrätt från botten upp mot ytan, och längs dem sitter små klot på jämna avstånd. Mitt i bilden hänger en gul boj, och till höger syns ett av kloten på nära håll, fullt av runda ljussensorer. På sandbotten står gula förankringar i rader.",
     imageCredit: "Illustration: Edward Berbee/Nikhef, KM3NeT (CC BY-NC 4.0). Konstnärlig bild. På 2 450 meters djup är det helt mörkt.",
@@ -2210,9 +2210,9 @@ const NYHETER_ALL = [
     id: "2026-11-22-voyager-ett-ljusdygn-bort",
     date: "2026-11-22",
     title: "SPECIAL: Voyager 1 är nu ett helt ljusdygn från jorden",
-    deck: "Den 18 november 2026 blev rymdsonden Voyager 1 det första föremål som människor har skickat ett helt ljusdygn bort, nästan 26 miljarder kilometer. En radiosignal behöver nu ett dygn för att nå sonden och ett dygn till för att svaret ska komma tillbaka.",
+    deck: "Den 18 november 2026 blev rymdsonden Voyager 1 det första föremål som människor har skickat ett helt ljusdygn bort, nästan 26 miljarder kilometer. En radiosignal behöver nu ett dygn för att nå sonden och ett dygn till för att svaret ska komma tillbaka.",
     category: "Astronomi",
-    readingTime: "10 min",
+    readingTime: "10 min",
     image: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort.jpg",
     imageAlt: "Konstnärlig bild av rymden. Från vänster löper en lång, glödande orangeröd ljusstråle in mot rymdsonden Voyager 1 till höger, en liten farkost med en stor parabolantenn och en lång, tunn bom, mot en svart himmel med svaga stjärnor.",
     imageCredit: "Illustration: NASA/JPL-Caltech (public domain).",
@@ -2249,7 +2249,7 @@ const NYHETER_ALL = [
         { label: "Aktivitet och halveringstid", href: "katalog.html?id=fy1-9.4" }
       ],
       fragor: [
-        "Voyager 1 rör sig i dag med ungefär 17\u00a0km/s. Hur lång tid hade det tagit att komma ett ljusdygn bort om sonden hela tiden hållit den farten? Jämför med de drygt 49 år det verkligen tog. Vad kan skillnaden bero på?",
+        "Voyager 1 rör sig i dag med ungefär 17\u00a0km/s. Hur lång tid hade det tagit att komma ett ljusdygn bort om sonden hela tiden hållit den farten? Jämför med de drygt 49 år det verkligen tog. Vad kan skillnaden bero på?",
         "Jorden går runt solen medan Voyager 1 är på väg bort från solsystemet. Hur mycket kan avståndet mellan jorden och sonden ändras under ett år bara på grund av jordens rörelse, och vad betyder det för frågan om exakt när sonden passerar ett ljusdygn?",
         "Ett kommando till Voyager 1 behöver nu ett dygn för att komma fram, och svaret ett dygn till. Hur påverkar det sättet att felsöka sonden, jämfört med att felsöka en satellit i bana runt jorden?"
       ]
@@ -2260,10 +2260,10 @@ const NYHETER_ALL = [
       text: "Följ en ljusstråle från solens yta förbi planeterna och Pluto ända ut till Voyager 1, och se på ljusklockan hur lång tid varje del av resan tar i verkligheten."
     },
     body: [
-      { type: "p", html: "Onsdagen den 18 november 2026 klockan 11.16 svensk tid passerade NASA:s rymdsond Voyager 1 en gräns som inget annat föremål byggt av människor har nått. Sonden är nu ett ljusdygn från jorden, alltså så långt bort som ljuset hinner på 24&nbsp;timmar. Det är ungefär 25,9 miljarder kilometer. Teamet vid NASA:s Jet Propulsion Laboratory (JPL) i Kalifornien fick sondens signal först ett dygn senare, tidigt på torsdagen. Så lång tid behövde radiosignalen för att nå hem." },
+      { type: "p", html: "Onsdagen den 18 november 2026 klockan 11.16 svensk tid passerade NASA:s rymdsond Voyager 1 en gräns som inget annat föremål byggt av människor har nått. Sonden är nu ett ljusdygn från jorden, alltså så långt bort som ljuset hinner på 24&nbsp;timmar. Det är ungefär 25,9 miljarder kilometer. Teamet vid NASA:s Jet Propulsion Laboratory (JPL) i Kalifornien fick sondens signal först ett dygn senare, tidigt på torsdagen. Så lång tid behövde radiosignalen för att nå hem." },
       { type: "p", html: "Milstolpen är ett bra tillfälle att se tillbaka på en av de mest framgångsrika resorna i rymdforskningens historia: vulkaner på en måne, en sond som lagas på miljarder kilometers avstånd, en radiosignal som är ofattbart svag när den når jorden och ett brev till den som kanske en dag hittar sonden." },
       { type: "h2", text: "Ett avstånd, inte en tid" },
-      { type: "p", html: "Ljusdygnet är, precis som ljusåret, ett längdmått. Ljuset färdas knappt 300&nbsp;000&nbsp;km i sekunden i vakuum, och ett dygn har 86&nbsp;400 sekunder. Sträckan blir då $s = c \\cdot t \\approx 3{,}0 \\cdot 10^{8}\\ \\mathrm{m/s} \\cdot 86\\,400\\ \\mathrm{s} \\approx 2{,}6 \\cdot 10^{13}\\ \\mathrm{m}$. Det är drygt 170 gånger avståndet mellan jorden och solen." },
+      { type: "p", html: "Ljusdygnet är, precis som ljusåret, ett längdmått. Ljuset färdas knappt 300&nbsp;000&nbsp;km i sekunden i vakuum, och ett dygn har 86&nbsp;400 sekunder. Sträckan blir då $s = c \\cdot t \\approx 3{,}0 \\cdot 10^{8}\\ \\mathrm{m/s} \\cdot 86\\,400\\ \\mathrm{s} \\approx 2{,}6 \\cdot 10^{13}\\ \\mathrm{m}$. Det är drygt 170 gånger avståndet mellan jorden och solen." },
       { type: "p", html: "Solljuset behöver drygt åtta minuter för att nå jorden. En ljusstråle som passerar jorden behöver sedan ungefär fyra timmar för att nå Neptunus, solsystemets yttersta planet, och därifrån ungefär 20&nbsp;timmar till för att komma ifatt Voyager 1. Till den närmaste stjärnan efter solen, Proxima Centauri, är det drygt fyra ljusår, alltså mer än 1&nbsp;500 ljusdygn." },
       { type: "h2", text: "Ett halvt sekel på väg" },
       { type: "p", html: "Voyager 1 sköts upp den 5 september 1977, drygt två veckor efter tvillingen Voyager 2. Jupiter, Saturnus, Uranus och Neptunus stod då i ett läge som bara återkommer ungefär vart 175:e år. Sonderna kunde därför använda planeternas gravitation för att slungas vidare från den ena planeten till nästa. Tekniken kallas gravitationsslunga. Voyager 1 fick en snabbare bana än sin tvilling och körde om den redan den 15 december 1977, trots att den startat sist." },
@@ -2272,7 +2272,7 @@ const NYHETER_ALL = [
       { type: "image", src: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort-3.jpg", alt: "Jupitermånen Io i gulorange, vita och bruna toner, mot svart rymd. Vid månens vänstra kant stiger en blåaktigt lysande, paraplyformad sky från ett vulkanutbrott upp över horisonten.", caption: "Vulkanen Lokis utbrottsmoln reser sig över kanten på Jupitermånen Io, i en mosaik av bilder som Voyager 1 tog 1979 från ungefär 490&nbsp;000&nbsp;km avstånd. Den mörka fläcken med en ljus ring längre ned är nedfall från en annan vulkan, Pele, vars utbrottsmoln var det Linda Morabito upptäckte.", credit: "Foto: NASA/JPL/USGS (public domain)" },
       { type: "p", html: "Io är ungefär lika stor som jordens måne, och en så liten himlakropp borde för länge sedan ha kallnat. Värmen kommer i stället från Jupiter. Månens bana är lätt avlång, så Jupiters gravitation drar olika hårt i den under varvet. Io knådas ständigt, ungefär som en stressboll som kläms och släpps, och friktionen i berget håller delar av månens inre smält. Kraften som gör det kallas tidvattenkraft, samma slags kraft som ger jordens ebb och flod." },
       { type: "p", html: "Den 12 november 1980 nådde Voyager 1 Saturnus och passerade planeten på 126&nbsp;000&nbsp;km avstånd. Sonden hittade tre nya månar. Två av dem, Prometheus och Pandora, kretsar på var sin sida om den smala F-ringen och håller ringens partiklar på plats med sin gravitation, ungefär som fårhundar vallar en flock. Därför kallas de herdemånar." },
-      { type: "p", html: "Ungefär 18 timmar tidigare hade Voyager 1 passerat Saturnus största måne, Titan, på bara 6&nbsp;490&nbsp;km avstånd. Titan visade sig ha en tjock atmosfär som till största delen består av kväve, och trycket vid ytan är 60 procent högre än vid havsytan på jorden. Valet att flyga så nära Titan hade ett pris. För att nå månen fick sonden passera under Saturnus sydpol, och Saturnus gravitation slungade den då norrut, ut ur det plan där planeterna rör sig. Därefter fanns inga fler planeter att besöka. Eftersom Voyager 1 redan hade klarat av Titan kunde Voyager 2 skickas vidare till Uranus och Neptunus, och den är fortfarande den enda rymdsond som har besökt dem." },
+      { type: "p", html: "Ungefär 18 timmar tidigare hade Voyager 1 passerat Saturnus största måne, Titan, på bara 6&nbsp;490&nbsp;km avstånd. Titan visade sig ha en tjock atmosfär som till största delen består av kväve, och trycket vid ytan är 60 procent högre än vid havsytan på jorden. Valet att flyga så nära Titan hade ett pris. För att nå månen fick sonden passera under Saturnus sydpol, och Saturnus gravitation slungade den då norrut, ut ur det plan där planeterna rör sig. Därefter fanns inga fler planeter att besöka. Eftersom Voyager 1 redan hade klarat av Titan kunde Voyager 2 skickas vidare till Uranus och Neptunus, och den är fortfarande den enda rymdsond som har besökt dem." },
       { type: "h2", text: "Den blekblå pricken" },
       { type: "p", html: "Den 14 februari 1990, ungefär sex miljarder kilometer hemifrån, vände Voyager 1 kamerorna bakåt och fotograferade jorden. Bilden kallas <em>Pale Blue Dot</em>, den blekblå pricken. Strax därefter stängdes kamerorna av för att spara energi." },
       { type: "image", src: "nyheter/bilder/2026-11-22-voyager-ett-ljusdygn-bort-2.jpg", alt: "En nästan enfärgad, blågrå bild med en svagt ljusare, lodrät strimma. Mitt i strimman syns en enda liten ljus prick.", caption: "Jorden som en liten prick i en stråle av spritt solljus, fotograferad av Voyager 1 den 14 februari 1990 från ungefär sex miljarder kilometers avstånd. Utsnitt ur den nybearbetade versionen från 2020.", credit: "Foto: NASA/JPL-Caltech (public domain)" },
@@ -2281,23 +2281,23 @@ const NYHETER_ALL = [
       { type: "p", html: "Den 25 augusti 2012 lämnade Voyager 1 heliosfären, den bubbla av laddade partiklar och magnetfält som solvinden blåser upp kring solsystemet. Den blev då den första rymdsonden i den interstellära rymden. Voyager 2 gjorde samma sak 2018, och i dag är de två sonderna de enda som människor har där ute." },
       { type: "p", html: "Det var inte självklart att sonden verkligen hade passerat gränsen. Instrumentet som skulle ha mätt den omgivande gasen direkt hade slutat fungera redan 1980. Hjälpen kom från solen. I mars 2012 slungade solen ut ett stort gasmoln i ett utbrott, och när stötvågen från utbrottet nådde Voyager 1 i april 2013 började gasen runt sonden svänga. Den laddade gasen kallas plasma. Ett annat instrument, som lyssnar efter vågor i plasman, fångade upp svängningarna. Hur snabbt en plasma svänger beror på hur tät den är, och frekvensen avslöjade att gasen var mer än 40 gånger tätare än innanför gränsen. Just så tät väntade sig forskarna att gasen mellan stjärnorna skulle vara." },
       { type: "p", html: "Senare har samma instrument hittat något mer. Mellan utbrotten finns ett svagt vågbrus i plasman som aldrig upphör. Stella Ocker, doktorand i astronomi vid Cornell University, beskrev det 2021 som ett ihållande surr från gasen mellan stjärnorna. Bruset gör det möjligt att följa gasens täthet hela tiden, inte bara när solen råkar skicka en stöt." },
-      { type: "h2", text: "17 kilometer i sekunden är långsamt mot ljuset" },
-      { type: "p", html: "Voyager 1 färdas i dag med ungefär 61&nbsp;000&nbsp;km/h, eller 17&nbsp;km i sekunden. Det är snabbt med jordiska mått, men ljuset är nästan 18&nbsp;000 gånger snabbare. Varje år kommer sonden drygt 500 miljoner kilometer längre bort, och radiosignalens restid växer med ungefär en halvtimme. Ljuset klarar på ett dygn den resa som har tagit Voyager 1 drygt 49&nbsp;år." },
-      { type: "p", html: "Sonden är på väg i riktning mot stjärnan Gliese 445, som ligger drygt 17&nbsp;ljusår från jorden. Om ungefär 40&nbsp;000 år passerar den stjärnan på omkring 1,7&nbsp;ljusårs avstånd. Tvillingen Voyager 2 tog en annan väg genom solsystemet och beräknas vara ett ljusdygn från jorden i november 2035." },
-      { type: "h2", text: "En viskning från 26 miljarder kilometer" },
+      { type: "h2", text: "17 kilometer i sekunden är långsamt mot ljuset" },
+      { type: "p", html: "Voyager 1 färdas i dag med ungefär 61&nbsp;000&nbsp;km/h, eller 17&nbsp;km i sekunden. Det är snabbt med jordiska mått, men ljuset är nästan 18&nbsp;000 gånger snabbare. Varje år kommer sonden drygt 500 miljoner kilometer längre bort, och radiosignalens restid växer med ungefär en halvtimme. Ljuset klarar på ett dygn den resa som har tagit Voyager 1 drygt 49&nbsp;år." },
+      { type: "p", html: "Sonden är på väg i riktning mot stjärnan Gliese 445, som ligger drygt 17&nbsp;ljusår från jorden. Om ungefär 40&nbsp;000 år passerar den stjärnan på omkring 1,7&nbsp;ljusårs avstånd. Tvillingen Voyager 2 tog en annan väg genom solsystemet och beräknas vara ett ljusdygn från jorden i november 2035." },
+      { type: "h2", text: "En viskning från 26 miljarder kilometer" },
       { type: "p", html: "Voyager 1 skickar hem sina data med en sändare som ger knappt 20&nbsp;watt till antennen, lägre effekt än en vanlig glödlampa. Signalen går ut från en parabolantenn som är 3,7&nbsp;meter i diameter, men inte ens en sådan antenn kan samla signalen i en helt smal stråle. Strålen vidgas på vägen, och effekten sprids ut över en allt större yta. Ytan växer med kvadraten på avståndet, och signalen blir svagare i samma takt: dubbelt så långt bort ger en fjärdedel så stark signal." },
       { type: "p", html: "När signalen når jorden är den därför ofattbart svag. Varje kvadratmeter här tar emot en effekt i storleksordningen 10<sup>−22</sup>&nbsp;watt. Signalen fångas upp av antenner med 70&nbsp;meters diameter i Deep Space Network, NASA:s nät av stora antenner i Kalifornien, Spanien och Australien. Antennerna ligger utspridda runt jorden så att någon av dem alltid har sonden i sikte. Datatakten är 160 bitar per sekund, så ett sms på 160 tecken skulle ta ungefär sju sekunder att föra över. Åt andra hållet är det tvärtom: där sänder en 70-metersantenn med omkring 20&nbsp;kilowatt, så att sonden ska kunna uppfatta kommandot." },
       { type: "h2", text: "Två dygn för varje fråga" },
       { type: "p", html: "Avståndet märks varje gång teamet behöver något från sonden. NASA lyssnar efter Voyager 1 varje dag och skickar kommandon ungefär en gång i veckan. ”Även med ljusets hastighet behöver signalerna nu 24&nbsp;timmar för att nå rymdsonden och 24&nbsp;timmar för att nå oss”, sa projektledaren Suzanne Dodd vid JPL i NASA:s pressmeddelande." },
-      { type: "p", html: "Ändå har teamet lyckats laga sonden på håll gång på gång. I november 2023 började Voyager 1 skicka obegripliga data. Efter månader av felsökning hittade ingenjörerna orsaken: ett enda minneschip i datorn som paketerar sondens data hade gått sönder. Ett chip går inte att byta 24 miljarder kilometer bort, så ingenjörerna delade i stället upp programkoden och flyttade den till andra delar av minnet. I april 2024 kom de tekniska data tillbaka, och i juni samma år skickade alla fyra instrument som då var i gång vetenskapliga data igen." },
+      { type: "p", html: "Ändå har teamet lyckats laga sonden på håll gång på gång. I november 2023 började Voyager 1 skicka obegripliga data. Efter månader av felsökning hittade ingenjörerna orsaken: ett enda minneschip i datorn som paketerar sondens data hade gått sönder. Ett chip går inte att byta 24 miljarder kilometer bort, så ingenjörerna delade i stället upp programkoden och flyttade den till andra delar av minnet. I april 2024 kom de tekniska data tillbaka, och i juni samma år skickade alla fyra instrument som då var i gång vetenskapliga data igen." },
       { type: "p", html: "I oktober 2024 slog sondens skyddssystem över till en reservsändare som inte hade använts för kontakt med jorden sedan 1981. I mars 2025 fick ingenjörerna i gång de huvudraketer som sonden använder för att vrida sig runt sin egen axel. De hade räknats som obrukbara sedan 2004, och sonden hade i stället använt reservraketer. Det var bråttom, eftersom bränsleledningarna till reservraketerna sakta täpps igen." },
       { type: "p", html: "Just nu blir avståndet extra tydligt. När NASA höll pressträff den 19 november hade Voyager 1 sedan den 14 november inte skickat några vetenskapliga eller tekniska data, bara en radiosignal utan innehåll. Det var den signalen, tillsammans med beräkningar av sondens bana, som ingenjörerna använde för att bekräfta att sonden passerat ett ljusdygn. ”Det tar två dygn att undersöka vad som helst på rymdsonden”, sa Dodd till Space.com. Teamet har varit med om liknande fel förut, som felet i samma dator 2023, och räknar med att få tillbaka data." },
       { type: "h2", text: "Energin sinar" },
       { type: "p", html: "Sonden drivs av radioisotopgeneratorer, som gör om värme från sönderfallande plutonium till elektricitet. Eftersom allt mindre plutonium finns kvar tappar båda sonderna ungefär 4&nbsp;watt i effekt per år, och teamet har fått stänga av det ena instrumentet efter det andra. På Voyager 1 är bara två kvar i drift: magnetometern, som mäter magnetfältet, och instrumentet som lyssnar efter vågor i plasman." },
       { type: "p", html: "I september 2026 stängde teamet av tre apparater som håller sonden varm och kopplade in tre snålare i stället. Utan den åtgärden hade ännu ett instrument kanske måst stängas av redan sommaren 2027. Nu hoppas teamet kunna hålla de nuvarande instrumenten i gång åtminstone till 50-årsdagarna av uppskjutningarna, i augusti och september 2027. Enligt NASA kan energin räcka till minst ett instrument en bit in på 2030-talet, men förr eller senare väntas ett tekniskt fel som inte går att lösa på avstånd." },
       { type: "h2", text: "Ett brev till ingen vet vem" },
-      { type: "p", html: "Även när den sista signalen har tystnat fortsätter Voyager 1 utåt. Ombord finns en förgylld kopparskiva, guldskivan, som en kommitté under ledning av astronomen Carl Sagan fyllde med 115 bilder, ljud från naturen, 90 minuter musik och hälsningar på 55 språk. En av hälsningarna är på svenska: ”Hälsningar från en dataprogrammerare i den lilla universitetsstaden Ithaca på planeten Jorden.”" },
-      { type: "p", html: "Omslaget är en bruksanvisning i bilder, utan ord. Den visar hur skivan ska spelas, med 16&#8531; varv per minut, och var solen ligger i förhållande till pulsarer i Vintergatan. Omslaget har också en liten beläggning av uran-238, som har halveringstiden 4,5 miljarder år. Den som hittar skivan kan mäta hur mycket av uranet som har sönderfallit och därmed räkna ut hur länge skivan har varit på väg." },
+      { type: "p", html: "Även när den sista signalen har tystnat fortsätter Voyager 1 utåt. Ombord finns en förgylld kopparskiva, guldskivan, som en kommitté under ledning av astronomen Carl Sagan fyllde med 115 bilder, ljud från naturen, 90 minuter musik och hälsningar på 55 språk. En av hälsningarna är på svenska: ”Hälsningar från en dataprogrammerare i den lilla universitetsstaden Ithaca på planeten Jorden.”" },
+      { type: "p", html: "Omslaget är en bruksanvisning i bilder, utan ord. Den visar hur skivan ska spelas, med 16&#8531; varv per minut, och var solen ligger i förhållande till pulsarer i Vintergatan. Omslaget har också en liten beläggning av uran-238, som har halveringstiden 4,5 miljarder år. Den som hittar skivan kan mäta hur mycket av uranet som har sönderfallit och därmed räkna ut hur länge skivan har varit på väg." },
       { type: "fact", title: "Visste du?", items: [
         "Ljusets hastighet i vakuum är exakt 299&nbsp;792&nbsp;458&nbsp;m/s. Ett ljusdygn blir därför 25&nbsp;902&nbsp;068&nbsp;371&nbsp;km, avrundat till hela kilometer.",
         "Voyager 1 behövde 49&nbsp;år och drygt två månader för att komma ett ljusdygn bort.",
@@ -2312,7 +2312,7 @@ const NYHETER_ALL = [
     title: "Skakade stålkulor minns hur de svalnade",
     deck: "Fysiker i Spanien har skakat 4 711 små stålkulor mellan två plattor och sänkt skakningen. När den sedan höjdes en aning igen, så att kulorna borde ha stannat på den fart de hade, fortsatte de att sakta in en stund, som om de mindes att de var på väg nedåt. Det är första gången den här minneseffekten har setts i temperaturen hos ett skakat granulärt material.",
     category: "Termodynamik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-21-kulorna-som-minns.jpg",
     imageAlt: "Illustration av en rund, genomskinlig behållare på en skakapparat i ett laboratorium. I behållaren ligger tusentals små blanka stålkulor i ett enda lager, och i bakgrunden står en kamera på ett stativ.",
     imageCredit: "Illustration: Fysiklabbet (AI-genererad). Bilden visar inte forskarnas uppställning.",
@@ -2420,7 +2420,7 @@ const NYHETER_ALL = [
     title: "Turbinblad av gummi viker undan när tidvattnet drar för hårt",
     deck: "Under vattnet i starka tidvattenströmmar slits turbinerna hårt, och de största behöver motorer som vrider bladen ur strömmen när den blir för stark. Ingenjörer i Edinburgh har provat blad av gummi som böjer sig själva. Beräkningar byggda på försök med en modellturbin visar att de ger lika mycket energi som blad med motorstyrning. I försöken minskade de snabba lastsvängningarna, som sliter på turbinen, med upp till en tredjedel.",
     category: "Strömningslära",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-19-gummibladen-som-viker-undan.jpg",
     imageAlt: "En stor gul tidvattenturbin står på land vid en kaj, omgiven av ställningar och trappor. Ett av de tre långa bladen pekar rakt upp mot en blå himmel med vita moln.",
     imageCredit: "Foto: Drnoble, tidvattenturbinen TGL DeepGen IV (1 MW) vid Hatston Pier på Orkneyöarna 2014, via Wikimedia Commons (CC BY-SA 4.0). Beskuren till bredformat. Turbinen har vanliga styva blad och ingår inte i studien.",
@@ -2477,7 +2477,7 @@ const NYHETER_ALL = [
     title: "Atomkärnor kan sända ut alfa- och betastrålning i ett enda sönderfall, föreslår fysiker",
     deck: "En instabil atomkärna sönderfaller oftast genom att skjuta ut en alfapartikel, en elektron eller en positron, eller genom att fånga in en av atomens egna elektroner. Två fysiker i Kina och Sverige föreslår nu ett nytt sätt, där en alfapartikel och en positron eller elektron lämnar kärnan i en och samma händelse. Modellen kan förklara formen på de alfatoppar som har uppmätts hos kortlivade kärnor sedan 1970-talet, men för de flesta av kärnorna hamnar den beräknade toppen på fel ställe, och mätningarna kan ännu inte avgöra vilken förklaring som är rätt.",
     category: "Kärnfysik",
-    readingTime: "5 min",
+    readingTime: "5 min",
     image: "nyheter/bilder/2026-11-18-karnan-som-sander-ut-tva-partiklar-pa-en-gang.jpg",
     imageAlt: "En forskare med munskydd och skyddshandskar arbetar med en blank metallkammare inlindad i aluminiumfolie, omgiven av kablar. Bilden är tagen genom ett metallstativ med stora runda hål i förgrunden.",
     imageCredit: "Foto: Julien Marius Ordan, Cern, mätstationen ISOLDE Decay Station, via Wikimedia Commons (CC BY 4.0). Beskuren till bredformat. Studien är teoretisk, och bilden visar ingen mätning ur den.",
@@ -2504,7 +2504,7 @@ const NYHETER_ALL = [
       ],
       fragor: [
         "Cesium-114 (atomnummer 55) är den kärna som enligt studien har störst chans att sönderfalla genom samtidigt alfa- och beta⁺-sönderfall. Skriv reaktionsformeln och bestäm vilken kärna som blir kvar. Kontrollera att antalet nukleoner och laddningen bevaras.",
-        "Cesium-114 har halveringstiden 0,57 s, och 0,19 % av sönderfallen ger både en alfapartikel och en positron. Hur lång skulle halveringstiden vara om kärnan bara kunde sönderfalla på det sättet?",
+        "Cesium-114 har halveringstiden 0,57 s, och 0,19 % av sönderfallen ger både en alfapartikel och en positron. Hur lång skulle halveringstiden vara om kärnan bara kunde sönderfalla på det sättet?",
         "I ett vanligt betasönderfall kan elektronen få alla energier från noll upp till ett största värde. Varför? Förklara med samma resonemang varför alfapartikeln i det föreslagna sönderfallet inte får en bestämd energi, utan en topp med en viss bredd."
       ]
     },
@@ -2626,7 +2626,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Farten kommer av att varje kamerabild gör flera jobb. Medan kameran exponerar en bild visar speglarna fyra randmönster efter varandra, med olika vinklar och olika tätt mellan ränderna, och ränder i olika riktningar kan räknas isär i efterhand. I det snabbaste läget tänds dessutom den blå, den gröna och den röda lysdioden i tur och ordning under varje mönster, och färgkameran håller isär färgerna. En bild rymmer då tolv randmönster från tolv olika ögonblick. Spegelchipet byter mönster 50&nbsp;000 gånger per sekund och kameran tar 12&nbsp;500 bilder per sekund, vilket ger 150&nbsp;000 tredimensionella bilder per sekund. Kameran är en vanlig industrikamera som skickar bilderna vidare hela tiden, så filmen behöver inte rymmas i ett minne." },
       { type: "image", src: "nyheter/bilder/2026-11-16-randerna-som-ser-i-3d-2.jpg", alt: "Fyra bilder i rad. Längst till vänster ett foto av något som ser ut som en lång korridor med tavlor på väggarna. De tre andra visar samma föremål som uppmätt 3D-form från tre håll, och från sidan syns att mitten sticker ut som spetsen på en pyramid.", caption: "Ett av forskarnas tester. Till vänster ett vanligt foto av en modell som ser ut som en lång korridor (skalstrecket är 10&nbsp;mm). Till höger den uppmätta formen sedd från tre håll: det som ser ut att ligga längst bort sticker i själva verket ut mot kameran.", credit: "Figur ur studien: C. Jiang och J. Liang, Nature Communications (2026) (CC BY 4.0). Beskuren." },
       { type: "h2", text: "Fläkten och fröet" },
-      { type: "p", html: "I ett försök sköt forskarna en orange öronpropp mot en snurrande leksaksfläkt med 22 blad och filmade i färg med 25&nbsp;000 bilder per sekund. Bladen passerade en punkt med 1,73&nbsp;millisekunders mellanrum, så ett varv tog 38,1&nbsp;ms och fläkten snurrade omkring 1&nbsp;580 varv per minut. Öronproppen kom med farten 0,54&nbsp;m/s, trycktes ihop mot bladen i 1,72&nbsp;ms och for iväg med 1,03&nbsp;m/s. Fläkten hade alltså gett den rörelseenergi." },
+      { type: "p", html: "I ett försök sköt forskarna en orange öronpropp mot en snurrande leksaksfläkt med 22 blad och filmade i färg med 25&nbsp;000 bilder per sekund. Bladen passerade en punkt med 1,73&nbsp;millisekunders mellanrum, så ett varv tog 38,1&nbsp;ms och fläkten snurrade omkring 1&nbsp;580 varv per minut. Öronproppen kom med farten 0,54&nbsp;m/s, trycktes ihop mot bladen i 1,72&nbsp;ms och for iväg med 1,03&nbsp;m/s. Fläkten hade alltså gett den rörelseenergi." },
       { type: "p", html: "Lönnfröna filmades med 75&nbsp;000 bilder per sekund. Ett frö med en enda vinge släpptes tre gånger, i olika lägen, och varje gång började det snurra som en helikopter. Det kallas autorotation: luften som strömmar förbi det fallande fröet håller själv igång snurrandet. Vingen lutade först allt brantare, upp till mellan 50 och 60&nbsp;grader mot det vågräta, och planade sedan ut när rotationen stabiliserades. I alla tre försöken slutade vingen luta omkring 28&nbsp;grader. Fröna föll allt fortare de första 150&nbsp;millisekunderna, men när snurrandet kommit i gång bromsades de till omkring 1,3&nbsp;m/s. De två fröna där två vingar satt ihop började inte snurra, utan fortsatte att öka farten." },
       { type: "image", src: "nyheter/bilder/2026-11-16-randerna-som-ser-i-3d-3.jpg", alt: "Överst tre foton av lönnfrön: ett med en vinge och två med två vingar. Under dem fem höga lådor där fröets uppmätta form ritats som grå punktmoln var 32:a millisekund på väg nedåt, med streckade banor. I de tre vänstra lådorna vrider sig fröet, i de två högra faller det nästan rakt.", caption: "Lönnfröna i försöket. Överst foton av ett frö med en vinge och två frön med två vingar. Under dem fröets uppmätta form var 32:a millisekund under fallet, med banorna för fröet och vingspetsarna streckade. De tre till vänster börjar snurra, de två till höger gör det inte.", credit: "Figur ur studien: C. Jiang och J. Liang, Nature Communications (2026) (CC BY 4.0). Beskuren." },
       { type: "h2", text: "Högtalare som skälver i ultraljudstakt" },
@@ -3052,7 +3052,7 @@ const NYHETER_ALL = [
       { type: "image", src: "nyheter/bilder/2026-11-09-isjattarnas-vingliga-magnetfalt-2.jpg", alt: "Tre ovala kartor ovanför varandra, var och en med ett rutnät av längd- och breddgrader. Kartorna är färgade i grönt och lila. Den översta är märkt Uranus-Observed, de två nedre Model 6, t = 256 yrs och Model 6, t = 288 yrs. De två övre kartorna har en liknande stor mörkgrön fläck nere till vänster om mitten. I den nedersta har ett lila område växt fram nere till höger.", caption: "Uranus magnetfält vid ytan enligt Voyager 2:s mätningar (överst), en ögonblicksbild ur den simulering som liknade Uranus bäst (i mitten) och samma simulering 32&nbsp;år senare (nederst). Varje karta visar hela planetytan. Grönt betyder att fältet pekar in i planeten, lila att det pekar ut. Talen i kartorna är tiden i simuleringen i år.", credit: "Figur: Yan m.fl., Communications Physics 9, 336 (2026), utsnitt ur figur 3 (CC BY 4.0)" },
       { type: "h2", text: "Kan ha ändrats sedan 1980-talet" },
       { type: "p", html: "Simuleringarna tyder också på att fälten kan ändras snabbt. I en av de modeller som liknade Uranus bäst vreds fältets axel 84&nbsp;grader på 40&nbsp;år. I en annan ändrades lutningen bara 13&nbsp;grader på lika lång tid. Det senare stämmer med att norrskenet på Uranus i senare observationer har setts ungefär där det låg under Voyagers förbiflygning, med en osäkerhet på 10–20&nbsp;grader i latitud. Vid Neptunus tycks norrskenet i söder ha flyttat sig omkring 30&nbsp;grader i latitud mellan 1989 och 2023, men det är oklart om det beror på att magnetfältet ändrats." },
-      { type: "quote", html: "Jordens magnetfält ändrar lutning med bara en grad eller så på 50 år. Våra modeller visar att isjättarna kan bete sig helt annorlunda. Under vissa perioder svänger lutningen tiotals grader på några decennier, under andra ändras den bara lite på lika lång tid.", cite: "Chi Yan, University of Texas at Austin, i universitetets pressmeddelande (översatt)" },
+      { type: "quote", html: "Jordens magnetfält ändrar lutning med bara en grad eller så på 50 år. Våra modeller visar att isjättarna kan bete sig helt annorlunda. Under vissa perioder svänger lutningen tiotals grader på några decennier, under andra ändras den bara lite på lika lång tid.", cite: "Chi Yan, University of Texas at Austin, i universitetets pressmeddelande (översatt)" },
       { type: "p", html: "Hur många år det handlar om beror på hur bra vattnet leder ström, eftersom ledningsförmågan styr hur snabbt ett magnetfält kan förändras i vätskan. Forskarna räknade om tiden i simuleringarna till år med ett antaget värde på 10&nbsp;000&nbsp;siemens per meter. Visar det sig att Uranus fält verkligen är stabilt under lång tid kan ledningsförmågan vara högre än man trott. Med tio gånger högre värde skulle lutningen i den lugnaste modellen hålla sig inom 5&nbsp;grader i ungefär 500&nbsp;år." },
       { type: "p", html: "Simuleringarna kan inte återskapa förhållandena i en verklig planet. Bland annat måste vätskans inre friktion göras mycket större än i verkligheten för att beräkningarna ska gå att genomföra. Forskarna körde därför om en av modellerna med en tredjedel så stor friktion och såg att de isjättelika dragen fanns kvar. Vilken modell som passar bäst beror dessutom på vilken tolkning av Voyagers mätningar man jämför med, och så länge varje planet bara har mätts på plats en gång går det inte att slå fast om fälten verkligen har ändrats." },
       { type: "h2", text: "Norrskenet kan visa svaret" },
@@ -3063,7 +3063,7 @@ const NYHETER_ALL = [
         "Voyager 2 är fortfarande den enda rymdsond som har besökt Uranus och Neptunus.",
         "Neptunus strålar ut nästan dubbelt så mycket energi som den får från solen, medan Uranus knappt avger något överskott alls. Ändå har de två planeterna lika oordnade magnetfält med ungefär samma styrka.",
         "Jupiters magnetfält ändrades mätbart mellan rymdsonden Pioneer&nbsp;10:s besök 1973 och Junos mätningar i vår tid, medan Saturnus fält har varit mycket stabilt.",
-        "Även jordens magnetfält vänder ibland, men med långa mellanrum. Den senaste vändningen skedde för knappt 800&nbsp;000 år sedan."
+        "Även jordens magnetfält vänder ibland, men med långa mellanrum. Den senaste vändningen skedde för knappt 800&nbsp;000 år sedan."
       ] }
     ]
   },
@@ -3367,7 +3367,7 @@ const NYHETER_ALL = [
     id: "2026-11-03-stjarnan-som-kanner-halet-snurra",
     date: "2026-11-03",
     title: "Vintergatans snabbaste kända stjärna kan avslöja hur fort det svarta hålet i centrum snurrar",
-    deck: "Stjärnan S301 går ett varv runt det svarta hålet i Vintergatans centrum på 8,7 år och når 25 000 km/s, över åtta procent av ljusets hastighet. Den kommer så nära hålet att dess bana bör påverkas av hålets rotation, och forskarna hoppas kunna mäta rotationen inom tio år.",
+    deck: "Stjärnan S301 går ett varv runt det svarta hålet i Vintergatans centrum på 8,7 år och når 25 000 km/s, över åtta procent av ljusets hastighet. Den kommer så nära hålet att dess bana bör påverkas av hålets rotation, och forskarna hoppas kunna mäta rotationen inom tio år.",
     category: "Astronomi",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-11-03-stjarnan-som-kanner-halet-snurra.jpg",
@@ -3396,14 +3396,14 @@ const NYHETER_ALL = [
         { label: "Relativitetsteori", href: "katalog.html?id=fy1-8.1" }
       ],
       fragor: [
-        "Keplers tredje lag kan skrivas så att halva storaxeln i astronomiska enheter i kubik är lika med centralmassan i solmassor gånger omloppstiden i år i kvadrat. Hur stor är halva storaxeln i S301:s bana, med massan 4,3 miljoner solmassor och omloppstiden 8,7 år?",
+        "Keplers tredje lag kan skrivas så att halva storaxeln i astronomiska enheter i kubik är lika med centralmassan i solmassor gånger omloppstiden i år i kvadrat. Hur stor är halva storaxeln i S301:s bana, med massan 4,3 miljoner solmassor och omloppstiden 8,7 år?",
         "S301 rör sig mer än hundra gånger fortare närmast hålet än längst ut i banan. Förklara varför med hjälp av Keplers andra lag eller rörelsemängdsmomentet.",
         "Varför går det lättare att mäta ett svart håls rotation med en stjärna som kommer mycket nära än med en som håller sig längre bort, och vad kan störa en sådan mätning?"
       ]
     },
     body: [
       { type: "p", html: "I Vintergatans centrum, omkring 27&nbsp;000&nbsp;ljusår härifrån, finns ett supermassivt svart hål, Sagittarius A*, med en massa på 4,3&nbsp;miljoner solmassor. Astronomer har i årtionden följt stjärnorna som kretsar runt det. Nu har forskarsamarbetet GRAVITY+ hittat en stjärna, S301, som kommer närmare hålet än någon annan stjärna som observerats. När den är som närmast rör den sig med omkring 25&nbsp;000&nbsp;km/s, mer än åtta procent av ljusets hastighet, och är därmed den snabbaste kända stjärnan i Vintergatan. Studien publicerades i <em>Nature</em> i augusti." },
-      { type: "h2", text: "Ett varv på 8,7 år" },
+      { type: "h2", text: "Ett varv på 8,7 år" },
       { type: "p", html: "S301 går ett varv runt hålet på 8,7&nbsp;år. Det är enligt forskarna den kortaste omloppstid som är känd för en stjärna där, och det tidigare rekordet var 12&nbsp;år. En annan forskargrupp har visserligen rapporterat stjärnor med omloppstider ner till fyra år, men i bilder med bara en femtondel av GRAVITY:s skärpa, och GRAVITY-forskarna skriver att de inte hittar de stjärnorna i sina egna bilder." },
       { type: "p", html: "Banan är en extremt utdragen ellips, med excentriciteten $e \\approx 0{,}98$. Längst ut ligger stjärnan omkring 1&nbsp;400&nbsp;gånger avståndet mellan jorden och solen från hålet. Vid den närmaste punkten, som den passerade i början av 2023, är avståndet bara omkring tolv gånger jordens avstånd till solen, knappt 1,8&nbsp;miljarder kilometer. Det är en bit längre än Saturnus avstånd från solen." },
       { type: "p", html: "Farten varierar enormt längs banan. Enligt Keplers andra lag sveper linjen mellan stjärnan och hålet över lika stora ytor på lika långa tider, så stjärnan måste röra sig fortast när linjen är kortast. Med 25&nbsp;000&nbsp;km/s skulle den ta sig från jorden till månen på ungefär 15&nbsp;sekunder. Längst ut i banan går den bara drygt 200&nbsp;km/s, så farten närmast hålet är drygt hundra gånger större." },
@@ -3710,11 +3710,11 @@ const NYHETER_ALL = [
       },
       {
         "type": "p",
-        "html": "Först visade forskarna att vågorna verkligen lämnar ifrån sig energi i plasmats mitt. De slog på och av sändaren 23 gånger per sekund och såg temperaturen i centrum stiga och sjunka i samma takt. Plasmat höll där 3 till 4&nbsp;kiloelektronvolt, vilket motsvarar 35 till 46 miljoner grader."
+        "html": "Först visade forskarna att vågorna verkligen lämnar ifrån sig energi i plasmats mitt. De slog på och av sändaren 23 gånger per sekund och såg temperaturen i centrum stiga och sjunka i samma takt. Plasmat höll där 3 till 4&nbsp;kiloelektronvolt, vilket motsvarar 35 till 46 miljoner grader."
       },
       {
         "type": "p",
-        "html": "Ström är svårare att belägga, eftersom bara värme också kan ändra hur strömmen fördelar sig: ett varmare plasma leder ström bättre. Forskarna körde därför tre sorters försök som var lika i allt annat. I den första sorten skickades 370&nbsp;kilowatt helikonvågor in under en sekund, i den andra inga vågor alls, och i den tredje ersattes vågorna av ungefär lika mycket uppvärmning med mikrovågor, som i den här uppställningen i stort sett bara värmer. Med helikonvågorna steg temperaturen nära centrum med omkring 1&nbsp;kiloelektronvolt, ungefär 12 miljoner grader."
+        "html": "Ström är svårare att belägga, eftersom bara värme också kan ändra hur strömmen fördelar sig: ett varmare plasma leder ström bättre. Forskarna körde därför tre sorters försök som var lika i allt annat. I den första sorten skickades 370&nbsp;kilowatt helikonvågor in under en sekund, i den andra inga vågor alls, och i den tredje ersattes vågorna av ungefär lika mycket uppvärmning med mikrovågor, som i den här uppställningen i stort sett bara värmer. Med helikonvågorna steg temperaturen nära centrum med omkring 1&nbsp;kiloelektronvolt, ungefär 12 miljoner grader."
       },
       {
         "type": "p",
@@ -3977,7 +3977,7 @@ const NYHETER_ALL = [
     id: "2026-10-25-schrodingers-glomda-manuskript",
     date: "2026-10-25",
     title: "Schrödingers bortglömda manuskript visar att dold ordning i kvantvärlden inte gick att utesluta",
-    deck: "I ett arkiv i Wien har tre handskrivna sidor av Erwin Schrödinger legat otryckta i över 80 år. Med en enkel modell för ljus som passerar ett polarisationsfilter visade han att ett påstått bevis för att slumpen i kvantfysiken är äkta inte höll, fast han själv trodde att den var det.",
+    deck: "I ett arkiv i Wien har tre handskrivna sidor av Erwin Schrödinger legat otryckta i över 80 år. Med en enkel modell för ljus som passerar ett polarisationsfilter visade han att ett påstått bevis för att slumpen i kvantfysiken är äkta inte höll, fast han själv trodde att den var det.",
     category: "Fysikhistoria",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-10-25-schrodingers-glomda-manuskript.jpg",
@@ -5281,7 +5281,7 @@ const NYHETER_ALL = [
       ]
     },
     body: [
-      { type: 'p', html: 'Kungliga Vetenskapsakademien har beslutat att ge 2026 års Nobelpris i fysik till Francis Halzen, professor vid University of Wisconsin–Madison i USA. Han får priset ”för avgörande bidrag till IceCube-observatoriet och upptäckten av högenergetiska neutriner av astrofysikaliskt ursprung”. Med andra ord: Halzen fick idén att bygga ett jättelikt teleskop av is på Sydpolen, ledde arbetet med att förverkliga det, och teleskopet har fångat partiklar som har färdats till oss från avlägsna delar av universum, långt utanför vår egen galax. Prissumman är 12&nbsp;miljoner kronor.' },
+      { type: 'p', html: 'Kungliga Vetenskapsakademien har beslutat att ge 2026 års Nobelpris i fysik till Francis Halzen, professor vid University of Wisconsin–Madison i USA. Han får priset ”för avgörande bidrag till IceCube-observatoriet och upptäckten av högenergetiska neutriner av astrofysikaliskt ursprung”. Med andra ord: Halzen fick idén att bygga ett jättelikt teleskop av is på Sydpolen, ledde arbetet med att förverkliga det, och teleskopet har fångat partiklar som har färdats till oss från avlägsna delar av universum, långt utanför vår egen galax. Prissumman är 12&nbsp;miljoner kronor.' },
 
       { type: 'h2', text: 'Universums skyggaste partikel' },
       { type: 'p', html: 'Neutriner är elementarpartiklar, precis som elektroner. Men de saknar elektrisk laddning och väger nästan ingenting, och de påverkas nästan inte av något alls. Från solen strömmar så många neutriner att omkring 65&nbsp;miljarder passerar genom din lillfingernagel varje sekund, dag som natt, eftersom de går rakt genom jordklotet också. Du märker ingenting. Bara en försvinnande liten del av dem krockar någonsin med en atom i din kropp.' },
@@ -5533,7 +5533,7 @@ const NYHETER_ALL = [
     ],
     "sources": [
       {
-        "name": "Nobelstiftelsen: Tillkännagivande av 2026 års Nobelpris",
+        "name": "Nobelstiftelsen: Tillkännagivande av 2026 års Nobelpris",
         "url": "https://www.nobelprize.org/press-release/tillkannagivande-av-2026-ars-nobelpris/"
       },
       {
@@ -6266,7 +6266,7 @@ const NYHETER_ALL = [
     id: "2026-09-25-klockan-pa-nittonde-decimalen",
     date: "2026-09-25",
     title: "Den noggrannaste klockan hittills räknar en enda atom — och fem millimeter i höjd blir en mätbar felkälla",
-    deck: "Ett lag vid Centre for Quantum Technologies i Singapore har byggt två optiska atomur som var för sig mäter tiden med en enda laddad lutetiumatom. Osäkerheten ligger på nittonde decimalen, fem gånger bättre än det tidigare rekordet: ett fel på en hel sekund skulle ta närmare 300 miljarder år att samla ihop. På den nivån räcker fem millimeters höjdskillnad mellan de två klockorna för att tiden ska gå olika fort i dem.",
+    deck: "Ett lag vid Centre for Quantum Technologies i Singapore har byggt två optiska atomur som var för sig mäter tiden med en enda laddad lutetiumatom. Osäkerheten ligger på nittonde decimalen, fem gånger bättre än det tidigare rekordet: ett fel på en hel sekund skulle ta närmare 300 miljarder år att samla ihop. På den nivån räcker fem millimeters höjdskillnad mellan de två klockorna för att tiden ska gå olika fort i dem.",
     category: "Metrologi",
     readingTime: "6 min",
     image: "nyheter/bilder/2026-09-25-klockan-pa-nittonde-decimalen.jpg",
@@ -6360,15 +6360,15 @@ const NYHETER_ALL = [
 
       { type: 'h2', text: 'Innerörat som generator' },
       { type: 'p', html: 'Båggångarna sitter tre i varje öra, ungefär vinkelrätt mot varandra, och är fyllda av endolymfa, en salt vätska som leder ström. Till vardags sköter de balansen: vrider man på huvudet släpar vätskan efter och böjer ett gelémembran som hårcellerna sitter fast i. Men en ledande vätskeslinga som vrids runt i ett magnetfält är också något annat. Den är en generator.' },
-      { type: 'p', html: 'Faradays induktionslag säger att en spänning uppstår så snart det magnetiska flödet genom en slinga ändras, och flödet ändras när slingan vrids i fältet. För en slinga med arean $A$ som vrids med vinkelhastigheten $\omega$ i ett fält med flödestätheten $B$ hamnar den inducerade spänningen i storleksordningen $E = B \cdot A \cdot \omega$. Och varenda faktor i det uttrycket går att sätta en siffra på för en duva.' },
+      { type: 'p', html: 'Faradays induktionslag säger att en spänning uppstår så snart det magnetiska flödet genom en slinga ändras, och flödet ändras när slingan vrids i fältet. För en slinga med arean $A$ som vrids med vinkelhastigheten $\\omega$ i ett fält med flödestätheten $B$ hamnar den inducerade spänningen i storleksordningen $E = B \\cdot A \\cdot \\omega$. Och varenda faktor i det uttrycket går att sätta en siffra på för en duva.' },
 
       { type: 'h2', text: 'Tolv miljarddels volt' },
-      { type: 'p', html: 'Jordens magnetfält är svagt. På europeiska breddgrader är flödestätheten omkring $B = 50\ \mathrm{\mu T}$, alltså ungefär en tusendel av vad man mäter tätt intill en kylskåpsmagnet. En båggång hos en duva är cirka 5&nbsp;mm i diameter, vilket ger arean $A \approx 2{,}0 \cdot 10^{-5}\ \mathrm{m^2}$. En duva kan vrida huvudet anmärkningsvärt snabbt, upp till 700&nbsp;grader i sekunden, alltså $\omega \approx 12\ \mathrm{rad/s}$. Multiplicerar man ihop de tre talen blir resultatet $E \approx 1{,}2 \cdot 10^{-8}\ \mathrm{V}$.' },
+      { type: 'p', html: 'Jordens magnetfält är svagt. På europeiska breddgrader är flödestätheten omkring $B = 50\\ \\mathrm{\\mu T}$, alltså ungefär en tusendel av vad man mäter tätt intill en kylskåpsmagnet. En båggång hos en duva är cirka 5&nbsp;mm i diameter, vilket ger arean $A \\approx 2{,}0 \\cdot 10^{-5}\\ \\mathrm{m^2}$. En duva kan vrida huvudet anmärkningsvärt snabbt, upp till 700&nbsp;grader i sekunden, alltså $\\omega \\approx 12\\ \\mathrm{rad/s}$. Multiplicerar man ihop de tre talen blir resultatet $E \\approx 1{,}2 \\cdot 10^{-8}\\ \\mathrm{V}$.' },
       { type: 'p', html: 'Tolv miljarddels volt. Det är ett överslag på tre faktorer, men Daniel Kattnig vid University of Exeter landar på samma tal i en betydligt mer omsorgsfull modell av geometrin: 12,0&nbsp;nV i det allra gynnsammaste fallet, där gelémembranet antas vara en perfekt isolator. Läcker det ström genom membranet, vilket är det troliga, sjunker spänningen till omkring 1,1&nbsp;nV.' },
 
       { type: 'h2', text: 'Bruset som inte går att konstruera bort' },
       { type: 'p', html: 'Problemet är inte att 12&nbsp;nV är en liten spänning. Elektronik mäter rutinmässigt mindre än så. Problemet är vad som redan finns i samma vätska.' },
-      { type: 'p', html: 'I varje ledare rör sig laddningarna slumpmässigt av ren värme, och den rörelsen ger en fladdrande spänning över ledarens ändar även när ingen kopplat in någonting. Fenomenet kallas termiskt brus, eller Johnson–Nyquist-brus efter de två som mätte upp och förklarade det 1928. Storleken ges av $U = \sqrt{4 k T R \Delta f}$, alltså av temperaturen, resistansen och hur brett frekvensband man lyssnar över. Bruset är inte ett konstruktionsfel som en skickligare ingenjör kan slipa bort. Det är en direkt följd av att materien är varm.' },
+      { type: 'p', html: 'I varje ledare rör sig laddningarna slumpmässigt av ren värme, och den rörelsen ger en fladdrande spänning över ledarens ändar även när ingen kopplat in någonting. Fenomenet kallas termiskt brus, eller Johnson–Nyquist-brus efter de två som mätte upp och förklarade det 1928. Storleken ges av $U = \\sqrt{4 k T R \\Delta f}$, alltså av temperaturen, resistansen och hur brett frekvensband man lyssnar över. Bruset är inte ett konstruktionsfel som en skickligare ingenjör kan slipa bort. Det är en direkt följd av att materien är varm.' },
       { type: 'p', html: 'För båggången räknar Kattnig fram en resistans på omkring 78&nbsp;kΩ vid fågelns kroppstemperatur. Summerat över hela det frekvensband som strukturen själv svarar inom hamnar bruset någonstans mellan 43 och 670&nbsp;µV, beroende på membranets elektriska egenskaper. Det är mellan tre tusen och femtiotusen gånger större än signalen. Spänningen från jordfältet ligger alltså inte nedgrävd i bruset. Den syns över huvud taget inte.' },
 
       { type: 'h2', text: 'Att filtrera kostar tid' },
@@ -6384,7 +6384,7 @@ const NYHETER_ALL = [
       ] },
 
       { type: 'h2', text: 'En bieffekt som kan lösa en annan gåta' },
-      { type: 'p', html: 'Den intressanta vändningen kommer på slutet. Samma räkning som dömer ut jordfältet pekar ut något annat, och nyckeln ligger i att $\omega$ står i uttrycket $E = B \cdot A \cdot \omega$ på samma villkor som $B$. Det spelar alltså ingen roll att ett radiofrekvent fält är svagt, om det bara växlar tillräckligt snabbt. Ett fält på bara 1&nbsp;nT, en femtiotusendel av jordens, som svänger tio miljoner gånger i sekunden ger enligt Kattnigs modell omkring 1,6&nbsp;µV i båggången. Det är mer än hundra gånger signalen från jordfältet.' },
+      { type: 'p', html: 'Den intressanta vändningen kommer på slutet. Samma räkning som dömer ut jordfältet pekar ut något annat, och nyckeln ligger i att $\\omega$ står i uttrycket $E = B \\cdot A \\cdot \\omega$ på samma villkor som $B$. Det spelar alltså ingen roll att ett radiofrekvent fält är svagt, om det bara växlar tillräckligt snabbt. Ett fält på bara 1&nbsp;nT, en femtiotusendel av jordens, som svänger tio miljoner gånger i sekunden ger enligt Kattnigs modell omkring 1,6&nbsp;µV i båggången. Det är mer än hundra gånger signalen från jordfältet.' },
       { type: 'p', html: 'Det kan lösa en helt annan gåta. Sedan länge vet man att mycket svaga radiovågor slår ut fåglarnas kompass, och det är ett av de tyngsta argumenten för att kompassen bygger på kemi, på kortlivade radikalpar i ögat, snarare än på en inbyggd kompassnål av järn. Precis varför störningen biter så hårt har varit oklart. Induktionen i innerörat kan alltså vara högst verklig, fast som störningsväg in, inte som sinne.' },
       { type: 'p', html: 'Kvar står mätningarna. Magnetiska stimuli tänder faktiskt områden i duvans hjärna som hänger ihop med balansorganet, och det resultatet ifrågasätts inte i den nya studien. Det som faller bort är en av förklaringarna till hur det går till. Ett negativt besked av den sorten är ingen återvändsgränd, utan en avgränsning: listan över mekanismer som är värda att undersöka blev precis en punkt kortare, och den ströks inte med ett nytt experiment utan med tre tal och en formel.' }
     ],
@@ -7437,7 +7437,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Sannolikast är fortfarande att skuren har en jordnära förklaring, och att fysiken förblir som den är. Men det är värt att notera vad frågan egentligen handlar om. En enda ljuspartikel, som ingen såg färdas och som förintades i samma ögonblick som den mättes, har fått ett par forskare att räkna på om Einsteins mest grundläggande antagande håller. Det är ungefär så finmaskigt fysiken arbetar.' },
 
       { type: 'fact', title: 'Visste du?', items: [
-        'GRB 221009A låg så nära och lyste så starkt att den störde jordens jonosfär mätbart, trots att strålningen hade färdats i 2,4 miljarder år innan den kom hit.',
+        'GRB 221009A låg så nära och lyste så starkt att den störde jordens jonosfär mätbart, trots att strålningen hade färdats i 2,4 miljarder år innan den kom hit.',
         'Blixtar av den här styrkan väntas träffa oss ungefär en gång på tiotusen år, vilket gjorde händelsen till en av de mest observerade i modern astronomi.',
         'LHAASO registrerade över 5 000 fotoner med mer än 500 GeV från blixten under de första 2 000 sekunderna, varav åtta låg över 10 TeV. Den högsta energin var knappt 18 TeV, alltså bara en sjuttondel av Carpets omtvistade skur.',
         'De ringar av röntgenstrålning som teleskopen såg runt blixten kommer inte från blixten själv. De uppstår när strålningen sprids mot stoftmoln i Vintergatan på vägen, och ringarnas storlek går att räkna om till hur långt bort molnen ligger.'
@@ -7588,8 +7588,8 @@ const NYHETER_ALL = [
     },
     body: [
       { type: 'p', html: 'Bilden togs den 29 augusti 2025. När molnen kring Saturnus sydpol projicerades ner på en karta sedd rakt uppifrån framträdde något som ingen hade sett förut: en tiohörning. Tio nästan raka sidor och tio hörn, ritade av molnbanden själva, och i en skala som är svår att ta in. Varvet runt planeten på den breddgrad figuren följer är drygt 200&nbsp;000&nbsp;km, alltså närmare sexton jorddiametrar.' },
-      { type: 'p', html: 'Att en gasplanet ritar räta linjer låter fel. Sådant hör hemma i kristaller. Ändå har Saturnus haft en välkänd sexhörning kring sin <em>norra</em> pol i minst 45 år, ända sedan Voyagersonderna passerade 1980 och 1981, och forskare har letat efter en motsvarighet i söder i decennier utan att hitta någon.' },
-      { type: 'quote', html: 'Vi har aldrig sett något liknande på Saturnus södra halvklot. Sexhörningen i norr har funnits där varje gång vi tittat, i mer än 40 år. Den här figuren är annorlunda.', cite: 'Amy Simon, NASA Goddard Space Flight Center, huvudansvarig för observationsprogrammet OPAL' },
+      { type: 'p', html: 'Att en gasplanet ritar räta linjer låter fel. Sådant hör hemma i kristaller. Ändå har Saturnus haft en välkänd sexhörning kring sin <em>norra</em> pol i minst 45 år, ända sedan Voyagersonderna passerade 1980 och 1981, och forskare har letat efter en motsvarighet i söder i decennier utan att hitta någon.' },
+      { type: 'quote', html: 'Vi har aldrig sett något liknande på Saturnus södra halvklot. Sexhörningen i norr har funnits där varje gång vi tittat, i mer än 40 år. Den här figuren är annorlunda.', cite: 'Amy Simon, NASA Goddard Space Flight Center, huvudansvarig för observationsprogrammet OPAL' },
       { type: 'p', html: 'Till skillnad från sexhörningen ser tiohörningen dessutom ut att bli starkare med tiden. Enligt Simon ger det ett sällsynt tillfälle att följa hur ett jättemönster i en atmosfär växer fram, i stället för att bara hitta ett som redan är färdigt.' },
 
       { type: 'h2', text: 'Mönstret står stilla medan gasen rusar igenom' },
@@ -7610,7 +7610,7 @@ const NYHETER_ALL = [
       { type: 'p', html: 'Var vågen kommer ifrån är fortfarande öppet. Forskarlaget har prövat sina mätningar mot en förenklad modell av ett tunt vätskeskikt på ett roterande klot, och två förklaringar överlever prövningen. Antingen sattes vågen i gång av en störning som upprepade sig med jämna mellanrum längs jetens snabbaste linje. Eller så drivs den av en mörk antecyklon, en virvel som roterar åt motsatt håll mot ett lågtryck, som ligger strax norr om jeten vid omkring 55° sydlig bredd och mäter några tusen kilometer tvärs över.' },
 
       { type: 'h2', text: 'Varför den inte upptäcktes tidigare' },
-      { type: 'p', html: 'Saturnus lutar sin rotationsaxel ungefär som jorden gör, men ett varv kring solen tar 29,5 år, så varje årstid varar i drygt sju år. Mellan 2012 och 2023 pekade sydpolen bort från oss och gick helt enkelt inte att se härifrån. Cassinisonden, som kretsade kring planeten mellan 2004 och 2017, hittade aldrig någon långlivad figur där, bara kortvariga störningar som varade i dagar.' },
+      { type: 'p', html: 'Saturnus lutar sin rotationsaxel ungefär som jorden gör, men ett varv kring solen tar 29,5 år, så varje årstid varar i drygt sju år. Mellan 2012 och 2023 pekade sydpolen bort från oss och gick helt enkelt inte att se härifrån. Cassinisonden, som kretsade kring planeten mellan 2004 och 2017, hittade aldrig någon långlivad figur där, bara kortvariga störningar som varade i dagar.' },
       { type: 'p', html: 'När polen väl vred sig fram i synfältet igen var det två amatörastronomer som först lade märke till att kanten på det mörka polarområdet inte var rund utan vågig: Trevor Barry vid Broken Hill Observatory i Australien och Jean-Paul Oger i Frankrike. Båda står som medförfattare till studien.' },
       { type: 'p', html: 'I Hubbles arkivbilder från 2023 och 2024 går hörnen sedan att hitta i efterhand, fast svagare mot omgivningen. Figuren har alltså vuxit fram medan den observerats, och det är ovanligt. Sexhörningen i norr var färdig när den upptäcktes och har sett i stort sett likadan ut sedan dess.' },
       { type: 'p', html: 'Nu ska tiohörningen följas vidare, med Hubble och med James Webb-teleskopet. Frågan är om den sätter sig till rätta och blir lika långlivad som sin motsvarighet i norr, eller om den bleknar bort igen innan någon hunnit förklara varför den bildades just nu.' },
@@ -7757,7 +7757,7 @@ const NYHETER_ALL = [
     id: "2026-09-03-fallet-som-aldrig-tar-slut",
     date: "2026-09-03",
     title: "Två sorters rubidium har fallit sida vid sida i 280 dygn — och ingen av dem kom först",
-    deck: "Ombord på den kinesiska rymdstationen har ett 37 kilo tungt laboratorium släppt två isotoper om och om igen. Någon skillnad i deras fall går inte att se, precis som Einstein förutsade.",
+    deck: "Ombord på den kinesiska rymdstationen har ett 37 kilo tungt laboratorium släppt två isotoper om och om igen. Någon skillnad i deras fall går inte att se, precis som Einstein förutsade.",
     category: "Relativitetsteori",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-09-03-fallet-som-aldrig-tar-slut.jpg",
@@ -7790,7 +7790,7 @@ const NYHETER_ALL = [
 
       { type: 'h2', text: 'Atomerna delas i två och läggs ihop igen' },
       { type: 'p', html: 'Det som släpps är inte hammare och fjäder utan två moln av rubidiumatomer: rubidium-85 och rubidium-87, alltså samma grundämne med olika många neutroner i kärnan. Molnen laserkyls till 6,6 respektive 4,5 miljondels grader över den absoluta nollpunkten, vilket får atomerna att röra sig så långsamt att de beter sig som vågor.' },
-      { type: 'p', html: 'Sedan får varje moln, ungefär 300 miljoner atomer, en serie korta laserpulser. Den första delar molnet så att det tar två vägar samtidigt, en andra vänder tillbaka delarna, och en tredje lägger ihop dem igen. Har vägarna varit exakt likvärdiga hamnar atomerna i ett bestämt tillstånd; har den ena accelererat det allra minsta annorlunda syns det som en förskjutning i mönstret. Delningen varar 50 millisekunder, och samma laserstråle betjänar båda isotoperna, så att skakningar och laserbrus stör mätningarna lika mycket och räknas bort när skillnaden tas fram.' },
+      { type: 'p', html: 'Sedan får varje moln, ungefär 300 miljoner atomer, en serie korta laserpulser. Den första delar molnet så att det tar två vägar samtidigt, en andra vänder tillbaka delarna, och en tredje lägger ihop dem igen. Har vägarna varit exakt likvärdiga hamnar atomerna i ett bestämt tillstånd; har den ena accelererat det allra minsta annorlunda syns det som en förskjutning i mönstret. Delningen varar 50 millisekunder, och samma laserstråle betjänar båda isotoperna, så att skakningar och laserbrus stör mätningarna lika mycket och räknas bort när skillnaden tas fram.' },
       { type: 'p', html: 'Under 280 dygn samlades över 9&nbsp;700 par av sådana mönster in. Facit blev $\\eta = (-2{,}7 \\pm 4{,}7) \\cdot 10^{-7}$ — med andra ord noll, inom mätosäkerheten. De två isotoperna föll lika fort så långt instrumentet kan se, och det är tusen gånger noggrannare än vad tidigare atomförsök i tyngdlöshet har mäktat med.' },
 
       { type: 'h2', text: 'Ändå långt kvar till rekordet' },
@@ -7801,7 +7801,7 @@ const NYHETER_ALL = [
 
       { type: 'fact', title: 'Talen bakom försöket', items: [
         'Fallande ämnen: rubidium-85 och rubidium-87, kylda till 6,6 respektive 4,5 miljondels grader över absoluta nollpunkten.',
-        'Antal atomer per försök: omkring 340 respektive 290 miljoner.',
+        'Antal atomer per försök: omkring 340 respektive 290 miljoner.',
         'Tid som varje atommoln går två vägar samtidigt: 50&nbsp;ms.',
         'Mätperiod: 280 dygn, mer än 9&nbsp;700 par av interferensmönster.',
         'Uppmätt kvarvarande acceleration längs mätriktningen under försöket: (2,7 ± 0,6)&nbsp;·&nbsp;10<sup>−4</sup>&nbsp;m/s<sup>2</sup>.',
@@ -8927,7 +8927,7 @@ const NYHETER_ALL = [
       { type: 'quote', html: 'Flytande vatten är tätare än is, vilket gör att isbitar flyter. Jons upptäckt betyder att diamant skulle flyta i flytande kol vid höga tryck.', cite: 'Marius Millot' },
       { type: 'p', html: 'De nya mätningarna bekräftar den slutsatsen. Vätskan är dessutom metallisk — kolatomerna släpper ifrån sig elektroner som kan röra sig fritt, ungefär som i en metall. Det syns i hur väl provet speglar ljus, och just den optiska reflektiviteten var en av storheterna laget mätte under den korta stunden.' },
 
-      { type: 'image', src: 'nyheter/bilder/2026-08-14-diamant-i-flytande-kol-2.jpg', alt: 'Neptunus som en jämnt blå glob mot svart bakgrund, med ljusa slöjformade moln och en mörk oval storm strax söder om ekvatorn.', caption: 'Neptunus fotograferad av rymdsonden Voyager 2 år 1989. Djupt inne i isjättar som denna tros kol kristallisera till diamant och sjunka mot centrum.', credit: 'Foto: NASA/JPL (public domain)' },
+      { type: 'image', src: 'nyheter/bilder/2026-08-14-diamant-i-flytande-kol-2.jpg', alt: 'Neptunus som en jämnt blå glob mot svart bakgrund, med ljusa slöjformade moln och en mörk oval storm strax söder om ekvatorn.', caption: 'Neptunus fotograferad av rymdsonden Voyager 2 år 1989. Djupt inne i isjättar som denna tros kol kristallisera till diamant och sjunka mot centrum.', credit: 'Foto: NASA/JPL (public domain)' },
 
       { type: 'p', html: 'Just isjättarna är ett av skälen till att någon över huvud taget bryr sig om kolets smältkurva. I Neptunus och Uranus inre bryts metan sönder av trycket, och kolet antas klumpa ihop sig till kristaller som faller inåt — ett ”diamantregn”. Att kristallerna sjunker där men flyter på rent flytande kol är ingen motsägelse: inne i planeten faller de genom en mycket lättare blandning av väte, metan och het ”is”, inte genom smält kol.' },
       { type: 'p', html: 'Eftersom försöken nådde förbi trycket i isjättarnas mittpunkter finns det nu ett mätunderlag som modellerna av planeternas inre kan vila på i stället för ren extrapolation.' },
@@ -9089,7 +9089,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Laget vände på steken och räknade fram vridningen ur sina egna mätpunkter, och jämförde den med hur mycket laddning som fanns tillgänglig på samma ställen — uppskattat ur gasens täthet och joniseringsgrad. Punkterna föll på en rät linje, med en statistisk säkerhet på 3,3 standardavvikelser. Linjens lutning ger den storhet som annars är nästan omöjlig att komma åt: hur fort elektronerna glider förbi jonerna. Svaret blev $v = 5{,}9 \\pm 1{,}8\\ \\mathrm{m/s}$ — cykelfart." },
       { type: "p", html: "Det är alltså inte fråga om något dramatiskt strömrytande. Men laddningarna är många, volymen är svindlande, och summan räcker för att hålla uppe fältet. Framför allt öppnar knepet en ny väg: den som kan mäta polarisationen i ett stjärnbildningsområde kan hädanefter också uppskatta strömmarna i det." },
 
-      { type: "quote", html: "”Vi visste att IRAS 4A var ett läroboksfall: för 20 år sedan, i ett arbete publicerat i <em>Science</em> 2006, fann vi att den här regionen följde den teoretiskt väntade magnetiskt drivna kollapsen.”", cite: "Josep Miquel Girart, Institut de Ciències de l’Espai (ICE-CSIC) och IEEC" },
+      { type: "quote", html: "”Vi visste att IRAS 4A var ett läroboksfall: för 20 år sedan, i ett arbete publicerat i <em>Science</em> 2006, fann vi att den här regionen följde den teoretiskt väntade magnetiskt drivna kollapsen.”", cite: "Josep Miquel Girart, Institut de Ciències de l’Espai (ICE-CSIC) och IEEC" },
 
       { type: "h2", text: "Samma knep i det stora och det lilla" },
       { type: "p", html: "Bilden som växer fram är att en stjärna inte kan födas utan att samtidigt kasta ut en del av sig själv, och att magnetfältet är verktyget. Mekanismen som nu mätts kring en nyfödd stjärna är i grunden densamma som astronomer tror ligger bakom de långt större strålarna från materia på väg ner i svarta hål — en snurrande skiva, ett fält som vrids upp av rotationen, och en stråle som skjuts ut längs axeln. Att den håller på skalan några hundra astronomiska enheter runt en stjärna som knappt börjat lysa gör det rimligare att den också håller där ingen kommer att kunna mäta." },
@@ -9325,7 +9325,7 @@ const NYHETER_ALL = [
 
       { type: "fact", title: "Visste du?", items: [
         "Idén är från 1979. Toshiki Tajima och John Dawson skissade då i en kort artikel hur en laserpuls kan väcka en plasmavåg som elektroner surfar på. Det dröjde till 2004 innan tre lag oberoende av varandra kunde visa strålar där elektronerna faktiskt höll ihop i en smal energitopp i stället för att spridas över alla energier.",
-        "En elektronvolt är den energi en elektron får när den passerar en volts spänning. De 396&nbsp;megaelektronvolterna motsvarar alltså en färd genom 396 miljoner volt — hopvikt till sju millimeter.",
+        "En elektronvolt är den energi en elektron får när den passerar en volts spänning. De 396&nbsp;megaelektronvolterna motsvarar alltså en färd genom 396 miljoner volt — hopvikt till sju millimeter.",
         "Ljus i ett plasma är en dubbelnatur: pulsen som helhet kryper fram långsammare än ljushastigheten, medan vågtopparna inuti den glider framåt fortare än ljuset. Det senare är tillåtet eftersom en enskild vågtopp inte bär med sig vare sig energi eller information."
       ] }
     ]
@@ -9546,7 +9546,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Nästa steg är BECCAL, ett tysk-amerikanskt atomlaboratorium som ska sitta permanent på den internationella rymdstationen, och på längre sikt föreslagna satellituppdrag som STE-QUEST. Forskarnas egen slutsats är att det som saknades inte var idéerna, utan atomerna: tillräckligt många, tillräckligt ofta, och släppta utan att någon knuffar dem." },
 
       { type: "fact", title: "Visste du?", items: [
-        "Falltornet Einstein-Elevator i Hannover skjuter i väg en gondol som rymmer utrustning på 1,7&nbsp;meter i diameter och 2&nbsp;meter i höjd, med upp till 1&nbsp;000 kilo last. Bara gondolen töms på luft, inte hela tornet — och det är därför den hinner med hundratals flygningar per dygn i stället för en handfull.",
+        "Falltornet Einstein-Elevator i Hannover skjuter i väg en gondol som rymmer utrustning på 1,7&nbsp;meter i diameter och 2&nbsp;meter i höjd, med upp till 1&nbsp;000 kilo last. Bara gondolen töms på luft, inte hela tornet — och det är därför den hinner med hundratals flygningar per dygn i stället för en handfull.",
         "Zerodur, materialet i optikbänkarna, har en värmeutvidgning nära noll. En meterlång stav växer mindre än en hundradels millimeter om den värms hundra grader — vilket är skälet till att samma glaskeram används i spegelunderlag till stora teleskop.",
         "Både rubidium-87 och kalium-41 är bosoner, alltså partiklar som gärna samsas i samma kvanttillstånd. Det är just den egenskapen som gör att de kan bilda kondensat; en gas av fermioner vägrar och måste kylas på helt andra sätt.",
         "Den mest berömda demonstrationen av att allt faller lika fort gjordes 1971 på månen, där Apollo 15:s befälhavare David Scott släppte en hammare och en falkfjäder framför tv-kameran. Utan luft att bromsa fjädern landade de samtidigt — se filmen här nedanför."
@@ -9914,7 +9914,7 @@ const NYHETER_ALL = [
 
       { type: "fact", title: "Visste du?", items: [
         "En parsec är ungefär 3,26&nbsp;ljusår och en kiloparsec 1&nbsp;000 parsec, alltså drygt 3&nbsp;260&nbsp;ljusår. IC 1101:s 520&nbsp;kiloparsec motsvarar därmed cirka 1,7&nbsp;miljoner ljusår.",
-        "Ljuset behöver 1,7&nbsp;miljoner år på sig för att ta sig tvärs över IC 1101. Samma resa rakt genom Vintergatan klaras av på omkring 100&nbsp;000 år.",
+        "Ljuset behöver 1,7&nbsp;miljoner år på sig för att ta sig tvärs över IC 1101. Samma resa rakt genom Vintergatan klaras av på omkring 100&nbsp;000 år.",
         "Vissa radiogalaxer sprutar ut jetstrålar och lober som sträcker sig över mer än tio miljoner ljusår och är alltså vidare än IC 1101 — men de består av utströmmande plasma, inte av stjärnor. Bland galaxernas stjärnkroppar är IC 1101 rekordhållaren.",
         "Ytljusstyrka mäts i magnituder per kvadratbågsekund. Skalan är omvänd: ju högre tal, desto svagare ljus — och fem steg uppåt motsvarar en hundradel så starkt sken."
       ]}
@@ -10041,8 +10041,8 @@ const NYHETER_ALL = [
   {
     id: "2026-07-29-neutronernas-spegelvarld",
     date: "2026-07-29",
-    title: "Forskare letar efter en dold spegelvärld i 25 miljarder neutroner — och hittar inget spår",
-    deck: "En snart sjuttio år gammal hypotes i partikelfysiken föreslår att varje partikel har en osynlig spegelpartner i en parallell materievärld som bara märks via gravitationen — och som räknas som en kandidat för mörk materia. Vid Paul Scherrer-institutet i Schweiz har forskare med hittills oöverträffad precision letat efter tecken på att neutroner läcker in i denna spegelvärld, genom att studera omkring 25 miljarder neutroner under flera månader — utan att hitta ett enda spår.",
+    title: "Forskare letar efter en dold spegelvärld i 25 miljarder neutroner — och hittar inget spår",
+    deck: "En snart sjuttio år gammal hypotes i partikelfysiken föreslår att varje partikel har en osynlig spegelpartner i en parallell materievärld som bara märks via gravitationen — och som räknas som en kandidat för mörk materia. Vid Paul Scherrer-institutet i Schweiz har forskare med hittills oöverträffad precision letat efter tecken på att neutroner läcker in i denna spegelvärld, genom att studera omkring 25 miljarder neutroner under flera månader — utan att hitta ett enda spår.",
     category: "Partikelfysik",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-07-29-neutronernas-spegelvarld.jpg",
@@ -10080,7 +10080,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Gravitationen är en alldeles för svag kraft för att mäta enskilda partiklar med, så forskarna behövde ett annat sätt att komma åt hypotesen. Lösningen låg i en av kvantmekanikens mer bisarra möjligheter: om en spegelneutron existerar och är nästan identisk med den vanliga neutronen, skulle en neutron i princip kunna oscillera fram och tillbaka mellan de två tillstånden — försvinna in i spegelvärlden ett ögonblick och dyka upp igen i vår värld strax därpå. Ett sådant läckage vore i praktiken mätbart: fångar man en samling neutroner i en behållare skulle några av dem sakta men säkert försvinna in i spegelvärlden och aldrig komma tillbaka, som ett läckage i en tät tank." },
       { type: "quote", html: "”Det går inte att bevisa att spegelpartiklar existerar enbart genom gravitationsväxelverkan. Därför inriktade vi oss i stället på en annan egenskap hos dem — att neutrala partiklar borde kunna oscillera fram och tillbaka mellan vår vanliga materievärld och spegelvärlden.”", cite: "Bernhard Lauss, gruppledare för ultrakall neutronfysik, PSI Center for Neutron and Muon Sciences" },
 
-      { type: "h2", text: "25 miljarder neutroner i en fälla av stål" },
+      { type: "h2", text: "25 miljarder neutroner i en fälla av stål" },
       { type: "p", html: "Tillsammans med ETH Zürich och Jagellonska universitetet i Krakow byggde forskarna en fälla av icke-magnetiskt rostfritt stål vid PSI:s källa för ultrakalla neutroner. Där bromsas neutroner ner så mycket att de rör sig i en takt jämförbar med gångfart och kan studsa mot väggarna i en behållare i stället för att flyga rakt igenom den. Var femte minut fångade forskarna omkring 1,5&nbsp;miljoner ultrakalla neutroner i behållaren, lät dem sitta instängda i cirka 200&nbsp;sekunder och räknade sedan hur många som fanns kvar. Under experimentets gång varierade de systematiskt styrkan hos ett omgivande magnetfält, mellan 5 och 109&nbsp;μT (bara någon procent av jordens eget magnetfält), eftersom teorin förutspår att oscillationen skulle förstärkas vid en viss fältstyrka där energinivåerna i vår värld och spegelvärlden matchar varandra. Proceduren upprepades om och om igen under flera månader, tills forskarna sammanlagt hade studerat omkring 25&nbsp;miljarder neutroner." },
 
       { type: "h2", text: "Inget läckage — ett nej som pekar framåt" },
@@ -10238,7 +10238,7 @@ const NYHETER_ALL = [
       ]
     },
     body: [
-      { type: "p", html: "I mer än hundra år har fysiker delat in magnetiska material i två väletablerade familjer: ferromagneter, som kylskåpsmagneten hemma i köket, och antiferromagneter, som inte drar till sig ett gem men ändå är strikt ordnade på atomnivå. Nu tilldelas tre forskare 2026 års Europhysics-pris — ett av Europas mest ansedda utmärkelser inom kondenserade materiens fysik, utdelat av European Physical Society — för att ha bevisat att det finns en tredje, tidigare dold klass av magnetism. Priset offentliggjordes 24&nbsp;juli 2026 och går till Jairo Sinova vid Johannes Gutenberg-universitetet i Mainz, samt Libor Šmejkal och Tomas Jungwirth vid Fysikinstitutet vid Tjeckiska vetenskapsakademin i Prag." },
+      { type: "p", html: "I mer än hundra år har fysiker delat in magnetiska material i två väletablerade familjer: ferromagneter, som kylskåpsmagneten hemma i köket, och antiferromagneter, som inte drar till sig ett gem men ändå är strikt ordnade på atomnivå. Nu tilldelas tre forskare 2026 års Europhysics-pris — ett av Europas mest ansedda utmärkelser inom kondenserade materiens fysik, utdelat av European Physical Society — för att ha bevisat att det finns en tredje, tidigare dold klass av magnetism. Priset offentliggjordes 24&nbsp;juli 2026 och går till Jairo Sinova vid Johannes Gutenberg-universitetet i Mainz, samt Libor Šmejkal och Tomas Jungwirth vid Fysikinstitutet vid Tjeckiska vetenskapsakademin i Prag." },
 
       { type: "h2", text: "Två kända sorters magnetism" },
       { type: "p", html: "Varje elektron bär på en egen liten magnetisk kompassnål: dess spinn. I ett ferromagnetiskt material, som järn, pekar alla dessa spinn åt samma håll och lägger ihop sig till ett kraftfullt yttre magnetfält. I ett antiferromagnetiskt material pekar spinnen hos grannatomerna i stället åt motsatt håll och släcker ut varandra fullständigt, så att materialet varken drar till sig eller stöts bort av en vanlig magnet. I över hundra år antog fysiker att de här två mönstren — samverkande eller motverkande spinn — var allt som fanns att hitta." },
@@ -10373,7 +10373,7 @@ const NYHETER_ALL = [
     id: "2026-07-23-heliumnova-kulor",
     date: "2026-07-23",
     time: "09:00",
-    title: "Astronomer löser 25 år gammal novagåta — och hittar mystiska ”kulor” av gas ingen sett förut",
+    title: "Astronomer löser 25 år gammal novagåta — och hittar mystiska ”kulor” av gas ingen sett förut",
     deck: "V445 Puppis är den enda kända heliumnovan i Vintergatan — en stjärnexplosion år 2000 som till skillnad från alla andra kända novor helt saknade väte. En doktorand vid University of Warwick har nu, med hjälp av flera av världens största teleskop, bekräftat orsaken — och samtidigt upptäckt snabba klumpar av gas som aldrig setts i någon annan nova.",
     category: "Astronomi",
     readingTime: "4 min",
@@ -10518,8 +10518,8 @@ const NYHETER_ALL = [
   {
     id: "2026-07-20-morka-kometen-1998sh2",
     date: "2026-07-20",
-    title: "En ”asteroid” har i 27 år dolt att den egentligen är en komet med sin egen lilla raketmotor",
-    deck: "Det jordnära objektet 1998 SH2 spårades som en helt vanlig asteroid i 27 år. Men vid ett nära möte med jorden i augusti 2025 hamnade det 19 standardavvikelser fel jämfört med den bana gravitationen ensam förutspår — en gåta som forskare vid NASA och ESO nu har löst med några av världens största teleskop: 1998 SH2 är i själva verket en sällsynt ”mörk komet”, med en osynlig gasutströmning som fungerar som en egen liten raketmotor.",
+    title: "En ”asteroid” har i 27 år dolt att den egentligen är en komet med sin egen lilla raketmotor",
+    deck: "Det jordnära objektet 1998 SH2 spårades som en helt vanlig asteroid i 27 år. Men vid ett nära möte med jorden i augusti 2025 hamnade det 19 standardavvikelser fel jämfört med den bana gravitationen ensam förutspår — en gåta som forskare vid NASA och ESO nu har löst med några av världens största teleskop: 1998 SH2 är i själva verket en sällsynt ”mörk komet”, med en osynlig gasutströmning som fungerar som en egen liten raketmotor.",
     category: "Astronomi",
     readingTime: "4 min",
     image: "nyheter/bilder/2026-07-20-morka-kometen-1998sh2.jpg",
@@ -10639,7 +10639,7 @@ const NYHETER_ALL = [
 
       { type: "fact", title: "Visste du?", items: [
         "Radium upptäcktes av Marie och Pierre Curie 1898 och blev, tillsammans med polonium, ett av de första bevisen för att ett grundämne kan omvandlas till ett annat genom radioaktivt sönderfall.",
-        "Isotopen som användes i studien, radium-226, har en halveringstid på cirka 1&nbsp;600 år och sönderfaller genom alfasönderfall till den radioaktiva ädelgasen radon-222.",
+        "Isotopen som användes i studien, radium-226, har en halveringstid på cirka 1&nbsp;600 år och sönderfaller genom alfasönderfall till den radioaktiva ädelgasen radon-222.",
         "Molekylerna hölls vid 4–7&nbsp;kelvin under experimentet — bara några enstaka grader över absoluta nollpunkten, den lägsta temperatur som är fysikaliskt möjlig (0&nbsp;K = −273,15&nbsp;°C)."
       ]}
     ]
@@ -10663,7 +10663,7 @@ const NYHETER_ALL = [
     ],
     research: { citation: "E. Berti, F. Vollrath, ”Energy costs of Hannibal's alpine crossing”, Proceedings of the National Academy of Sciences 123 (28) (2026)", url: "https://doi.org/10.1073/pnas.2612764123" },
     body: [
-      { type: "p", html: "År 218&nbsp;f.Kr. ledde den karthagiske fältherren Hannibal sin här — tiotusentals soldater, tusentals hästar och 37 krigselefanter — över Alperna för att anfalla Rom norrifrån, en av antikens mest berömda militära bedrifter. Men exakt vilket bergspass han valde har historiker och arkeologer tvistat om i över 2&nbsp;100 år. Nu har Emilio Berti vid Tyska centret för integrativ biodiversitetsforskning (iDiv) och Friedrich Schiller-universitetet i Jena, tillsammans med Fritz Vollrath vid University of Oxford, angripit frågan med ett ovanligt verktyg: fysikens energiräkning. I tidskriften <em>Proceedings of the National Academy of Sciences</em> (PNAS) räknar de ut hur mycket energi arméns 40&nbsp;000 man, 7&nbsp;000 hästar och 37 elefanter skulle ha förbrukat på var och en av fyra tänkbara vägar över bergen." },
+      { type: "p", html: "År 218&nbsp;f.Kr. ledde den karthagiske fältherren Hannibal sin här — tiotusentals soldater, tusentals hästar och 37 krigselefanter — över Alperna för att anfalla Rom norrifrån, en av antikens mest berömda militära bedrifter. Men exakt vilket bergspass han valde har historiker och arkeologer tvistat om i över 2&nbsp;100 år. Nu har Emilio Berti vid Tyska centret för integrativ biodiversitetsforskning (iDiv) och Friedrich Schiller-universitetet i Jena, tillsammans med Fritz Vollrath vid University of Oxford, angripit frågan med ett ovanligt verktyg: fysikens energiräkning. I tidskriften <em>Proceedings of the National Academy of Sciences</em> (PNAS) räknar de ut hur mycket energi arméns 40&nbsp;000 man, 7&nbsp;000 hästar och 37 elefanter skulle ha förbrukat på var och en av fyra tänkbara vägar över bergen." },
 
       { type: "h2", text: "Fyra pass, fyra energinotor" },
       { type: "p", html: "Col du Clapier har länge varit historikernas favorit, men senare års geologiska och filologiska bevis har i stället pekat mot det högre och brantare Col de la Traversette, 2&nbsp;947&nbsp;m över havet. Forskarna räknade ut den totala energikostnaden för hela armén på varje rutt — i praktiken hur mycket <em>arbete</em> som krävs för att flytta varje kropps massa längs terrängens lutning, sträcka för sträcka. Resultatet: Traversette fick den lägsta totalnotan, 5,42&nbsp;TJ (terajoule — 5,42 följt av tolv nollor joule) för hela armén. Col de Montgenèvre kostade 11&nbsp;% mer, Col du Clapier 16&nbsp;% mer och Col du Mont Cenis hela 19&nbsp;% mer. Trots att Traversette är det högsta av de fyra passen var det alltså det mest direkta — och därför billigast i energi, vilket illustrerar att arbetet $W$ beror lika mycket på hur långt man vandrar som på hur högt man klättrar." },
@@ -10681,7 +10681,7 @@ const NYHETER_ALL = [
       { type: "fact", title: "Visste du?", items: [
         "Fördelar man arméns totala energiförbrukning, 5,42&nbsp;TJ, jämnt över de cirka 15 dygn som marschen tros ha tagit blir det en snitteffekt på omkring 4,2&nbsp;MW för hela kolonnen — effekt är energi per tid, $P = \\dfrac{\\Delta E}{\\Delta t}$, här applicerad på en hel antik armé i stället för en glödlampa.",
         "Redan den grekiske historikern Polybios, som skrev om det andra puniska kriget bara några decennier efter att det utspelade sig, diskuterade vilken väg Hannibal tagit — debatten om rutten är alltså nästan lika gammal som händelsen själv.",
-        "Målningen ovan, ”Snow Storm: Hannibal and his Army Crossing the Alps” av J.&nbsp;M.&nbsp;W. Turner (1812), föreställer just denna färd — målad drygt 2&nbsp;000 år efter händelsen och över 200 år innan fysiker till sist räknade ut vilket bergspass som troligen var billigast."
+        "Målningen ovan, ”Snow Storm: Hannibal and his Army Crossing the Alps” av J.&nbsp;M.&nbsp;W. Turner (1812), föreställer just denna färd — målad drygt 2&nbsp;000 år efter händelsen och över 200 år innan fysiker till sist räknade ut vilket bergspass som troligen var billigast."
       ]}
     ]
   },
@@ -10826,7 +10826,7 @@ const NYHETER_ALL = [
     id: "2026-07-13-karnvapen-i-rymden",
     date: "2026-07-13",
     title: "En liten satellit ska kunna avslöja gömda kärnvapen i rymden — med hjälp av jordens egen strålning",
-    deck: "MIT-forskaren Areg Danagoulian har i tidskriften Nature visat hur en detektor, inte större än en tjock uppslagsbok, skulle kunna avslöja om en satellit bär på ett kärnvapen — genom att räkna de neutroner som slås loss när jordens naturliga strålningsbälten träffar tunga atomkärnor som uran och plutonium. Metoden kan ge 1967 års rymdfördrag, som helt saknar kontrollmekanism, sina första verkliga tänder.",
+    deck: "MIT-forskaren Areg Danagoulian har i tidskriften Nature visat hur en detektor, inte större än en tjock uppslagsbok, skulle kunna avslöja om en satellit bär på ett kärnvapen — genom att räkna de neutroner som slås loss när jordens naturliga strålningsbälten träffar tunga atomkärnor som uran och plutonium. Metoden kan ge 1967 års rymdfördrag, som helt saknar kontrollmekanism, sina första verkliga tänder.",
     category: "Kärnfysik",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-07-13-karnvapen-i-rymden.jpg",
@@ -11123,7 +11123,7 @@ const NYHETER_ALL = [
     id: "2026-07-06-aldsta-kvasarerna",
     date: "2026-07-06",
     title: "Euclid hittar de mest avlägsna kvasarerna som någonsin bekräftats",
-    deck: "Det europeiska rymdteleskopet Euclid har hittat 31 tidigare okända kvasarer från universums linda, däribland två nya rekordhållare vars ljus färdats i över 13 miljarder år. Fynden mer än fördubblar på ett enda år antalet kända kvasarer från denna avlägsna epok — och hjälper astronomer förstå hur universums första jättelika svarta hål hann växa så snabbt.",
+    deck: "Det europeiska rymdteleskopet Euclid har hittat 31 tidigare okända kvasarer från universums linda, däribland två nya rekordhållare vars ljus färdats i över 13 miljarder år. Fynden mer än fördubblar på ett enda år antalet kända kvasarer från denna avlägsna epok — och hjälper astronomer förstå hur universums första jättelika svarta hål hann växa så snabbt.",
     category: "Astronomi",
     readingTime: "5 min",
     image: "nyheter/bilder/2026-07-06-aldsta-kvasarerna.jpg",
@@ -11233,7 +11233,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Källan är den aktiva regionen AR4479, en magnetiskt djupt komplicerad solfläcksgrupp som klassas ”beta-gamma-delta” — den mest invecklade kategori en solfläcksgrupp kan få. Under ett dygn sköt den ut ett tiotal kraftiga flammor i M-klass, men klockan 20:50 UTC (22:50 svensk sommartid) small den betydligt starkare X1,1-flamman av. Flammor klassas efter styrkan hos röntgenstrålningen de sänder ut, i bokstavsordningen A, B, C, M och X, där varje steg motsvarar ungefär tio gånger mer energi — en X-flamma tillhör alltså den allra kraftigaste kategorin. Bilden ovan, tagen av NASA:s rymdteleskop Solar Dynamics Observatory i extremt ultraviolett ljus, visar den intensivt vita ljusblixten i samma ögonblick som den briserade." },
 
       { type: "h2", text: "Ett moln av magnetiserad plasma" },
-      { type: "p", html: "Explosionen slungade också ut ett så kallat halo-CME (<em>coronal mass ejection</em>) — ett moln av flera miljarder ton magnetiserad plasma som sprids åt alla håll från solen, i det här fallet rakt mot jorden. Utbrottet syntes första gången i ett rymdteleskops koronografbilder redan klockan 21:45 UTC, och radioekon av den framrusande stötvågen användes för att uppskatta molnets hastighet till omkring 1500&nbsp;km/s — nästan 5,4 miljoner km/h." },
+      { type: "p", html: "Explosionen slungade också ut ett så kallat halo-CME (<em>coronal mass ejection</em>) — ett moln av flera miljarder ton magnetiserad plasma som sprids åt alla håll från solen, i det här fallet rakt mot jorden. Utbrottet syntes första gången i ett rymdteleskops koronografbilder redan klockan 21:45 UTC, och radioekon av den framrusande stötvågen användes för att uppskatta molnets hastighet till omkring 1500&nbsp;km/s — nästan 5,4 miljoner km/h." },
       { type: "p", html: "NOAA:s rymdväderscentral (Space Weather Prediction Center, SWPC) utfärdade snabbt en varning för en måttlig geomagnetisk storm, nivå G2 på myndighetens femgradiga skala från G1 till G5. Stormen mäts med det så kallade Kp-indexet, som anger hur mycket jordens magnetfält rubbas utifrån magnetometrar över hela jordklotet. Enligt SWPC:s senaste prognos väntades Kp-värdet natten mot lördagen nå upp mot 5,67 — i övre delen av G2-intervallet — innan aktiviteten sjunker under dagen. Ytterligare två plasmamoln som slungades ut den 1–2&nbsp;juli väntas nå jorden omkring den 5&nbsp;juli, så himlen kan fortsätta röra på sig ännu några dygn." },
 
       { type: "h2", text: "Så tänds himlen" },
@@ -11290,7 +11290,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Metoden bygger på samma princip som all avståndsmätning med vågor: en känd våghastighet, en uppmätt tidsfördröjning och det enkla sambandet mellan hastighet, tid och sträcka — här tillämpat på röntgenstrålning i stället för synligt ljus, och på tusentals ljusår i stället för meter." },
 
       { type: "fact", title: "Visste du?", items: [
-        "GRB 221009A, ”the BOAT”, var så kraftfull att den mättade instrument på flera rymdteleskop. Den kom från en döende stjärna i en galax cirka 2,4 miljarder ljusår bort — men dess röntgeneko syntes ändå tydligt genom vår egen galaxs stoftmoln, bara några tusen ljusår från solen.",
+        "GRB 221009A, ”the BOAT”, var så kraftfull att den mättade instrument på flera rymdteleskop. Den kom från en döende stjärna i en galax cirka 2,4 miljarder ljusår bort — men dess röntgeneko syntes ändå tydligt genom vår egen galaxs stoftmoln, bara några tusen ljusår från solen.",
         "Röntgenstrålning har våglängder på ungefär 0,01–10 nanometer, medan synligt ljus ligger kring 400–700 nanometer. Därför krävs särskilda rymdteleskop som XMM-Newton och Chandra för att fånga den.",
         "Solen sitter inte i någon av Vintergatans stora spiralarmar utan i en mindre ”sporre” kallad Orionarmen, mellan de större Sagittarius- och Perseusarmarna."
       ]}
@@ -11385,7 +11385,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Lördagen den 27&nbsp;juni klockan 06:00 dumpade operatörerna vid CERN de sista protonstrålarna i Large Hadron Collider (LHC) — världens största partikelaccelerator. Efter arton år av kollisioner, en Higgspartikel och ett Nobelpris går maskinen nu in i sin tredje stora ombyggnadspaus: fyra års renovering innan den vaknar upp 2030 som en kraftfullare version, High-Luminosity LHC (HL-LHC)." },
 
       { type: "h2", text: "En 27 kilometer lång ring under jorden" },
-      { type: "p", html: "LHC är en 27&nbsp;kilometer lång cirkulär tunnel omkring 100&nbsp;meter under gränsen mellan Schweiz och Frankrike. Där drivs protoner runt av fler än 9&nbsp;000 supraledande magneter, kylda till 1,9&nbsp;K (−271&nbsp;°C) — kallare än den kosmiska bakgrundsstrålningen ute i rymden (2,7&nbsp;K). Vid full fart hinner protonerna 11&nbsp;245 varv i sekunden i 99,9999991&nbsp;% av ljusets hastighet, tvingade i sin cirkelbana av de starka magnetfälten." },
+      { type: "p", html: "LHC är en 27&nbsp;kilometer lång cirkulär tunnel omkring 100&nbsp;meter under gränsen mellan Schweiz och Frankrike. Där drivs protoner runt av fler än 9&nbsp;000 supraledande magneter, kylda till 1,9&nbsp;K (−271&nbsp;°C) — kallare än den kosmiska bakgrundsstrålningen ute i rymden (2,7&nbsp;K). Vid full fart hinner protonerna 11&nbsp;245 varv i sekunden i 99,9999991&nbsp;% av ljusets hastighet, tvingade i sin cirkelbana av de starka magnetfälten." },
       { type: "quote", html: "”LHC har överträffat varje förväntan. I nästan två decennier har den omformat vår förståelse av universum.”", cite: "Oliver Brüning, CERN:s direktör för acceleratorer och teknik" },
 
       { type: "h2", text: "Från kollision till Nobelpris" },
@@ -11400,7 +11400,7 @@ const NYHETER_ALL = [
       { type: "p", html: "Att hålla protonerna på sin cirkelbana är ett klassiskt exempel på magnetismens verkan: en laddad partikel som rör sig genom ett magnetfält påverkas av Lorentzkraften, $F = q \\cdot v \\times B$, riktad vinkelrätt mot både rörelsen och fältet — precis den kraft som får en laddad partikel att svänga in i en cirkelbana i stället för att fortsätta rakt fram. Kollisionerna själva, där rörelseenergi omvandlas till nya partiklars massa, bygger på Einsteins samband mellan energi och massa, $E = mc^2$." },
 
       { type: "fact", title: "Visste du?", items: [
-        "Protonerna i LHC hinner 11&nbsp;245 varv runt ringen varje sekund — i 99,9999991&nbsp;% av ljusets hastighet.",
+        "Protonerna i LHC hinner 11&nbsp;245 varv runt ringen varje sekund — i 99,9999991&nbsp;% av ljusets hastighet.",
         "Vid 1,9&nbsp;K (−271&nbsp;°C) är LHC:s magneter kallare än rymden mellan galaxerna, där den kosmiska bakgrundsstrålningen håller 2,7&nbsp;K.",
         "Higgspartikeln, som ger andra partiklar massa, upptäcktes den 4&nbsp;juli 2012 — nästan exakt fjorton år före dagens stängning.",
         "Nästa gång LHC krockar protoner på allvar är 2030. Fram till dess pågår ombyggnaden dygnet runt, med tusentals tekniker och forskare inblandade."
@@ -11670,8 +11670,8 @@ const NYHETER_ALL = [
   {
     id: "2026-06-25-asteroid-1997-nc1",
     date: "2026-06-25",
-    title: "Kilometerstor asteroid sveper förbi jorden i helgen — närmast på 400 år",
-    deck: "Den potentiellt farliga asteroiden 152637 (1997 NC1) passerar jorden lördag den 27 juni på 2,56 miljoner kilometers avstånd. Det är dess närmaste besök sedan före år 1600 — men det är ingen fara: den missar oss med nästan sju gånger avståndet till månen.",
+    title: "Kilometerstor asteroid sveper förbi jorden i helgen — närmast på 400 år",
+    deck: "Den potentiellt farliga asteroiden 152637 (1997 NC1) passerar jorden lördag den 27 juni på 2,56 miljoner kilometers avstånd. Det är dess närmaste besök sedan före år 1600 — men det är ingen fara: den missar oss med nästan sju gånger avståndet till månen.",
     category: "Astronomi",
     readingTime: "4 min",
     image: "nyheter/bilder/2026-06-25-asteroid-1997-nc1.jpg",
@@ -11709,7 +11709,7 @@ const NYHETER_ALL = [
 
       { type: "fact", title: "Asteroiden i siffror", items: [
         "Diameter: ungefär 0,9 km (uppskattningar spänner mellan 0,7 och 1,6 km).",
-        "Närmaste avstånd: 2,56 miljoner km = 6,7 månavstånd, lördag 27 juni 2026.",
+        "Närmaste avstånd: 2,56 miljoner km = 6,7 månavstånd, lördag 27 juni 2026.",
         "Relativ hastighet vid passagen: nästan 9 km/s (ca 32 000 km/h).",
         "Omloppstid runt solen: 294 dygn — kortare än jordens år.",
         "Upptäckt: 5 juli 1997. Nästa lika nära passage: år 2133."
@@ -11720,7 +11720,7 @@ const NYHETER_ALL = [
   {
     id: "2026-06-24-optiska-skyrmioner",
     date: "2026-06-24",
-    title: "200 år gammalt ljusexperiment skapar virvlande mönster som kan revolutionera datorminnen",
+    title: "200 år gammalt ljusexperiment skapar virvlande mönster som kan revolutionera datorminnen",
     deck: "Genom att rikta en laser mot en liten skiva har forskare i Singapore framställt exotiska ljusmönster kallade optiska skyrmioner — med en metod som bygger på samma diffraktionsfenomen som avgjorde striden om ljusets natur på 1800-talet.",
     category: "Optik",
     readingTime: "4 min",
@@ -12013,7 +12013,7 @@ const NYHETER_ALL = [
     id: "2026-06-18-juno-neutrinodetektor",
     date: "2026-06-18",
     title: "Världens skarpaste neutrinoöga öppnas — 700 meter under jorden",
-    deck: "I en jättelik glaskula fylld med 20 000 ton genomskinlig vätska, djupt under södra Kina, har neutrinoobservatoriet JUNO gjort sina första mätningar. På bara 59 dagar slog det alla tidigare experiment tillsammans.",
+    deck: "I en jättelik glaskula fylld med 20 000 ton genomskinlig vätska, djupt under södra Kina, har neutrinoobservatoriet JUNO gjort sina första mätningar. På bara 59 dagar slog det alla tidigare experiment tillsammans.",
     category: "Partikelfysik",
     readingTime: "6 min",
     image: "nyheter/bilder/juno-detektor.jpg",
@@ -12048,7 +12048,7 @@ const NYHETER_ALL = [
       { type: "fact", title: "Visste du?", items: [
         "Cirka 100 biljoner neutriner från solen passerar genom din kropp varje sekund — dygnet runt, året om.",
         "En neutrino kan flyga genom ett ljusår av bly och ändå ha god chans att komma ut på andra sidan.",
-        "Neutrinen föreslogs redan 1930 av Wolfgang Pauli, som kallade den ”en desperat utväg” — men det dröjde 26 år innan någon lyckades fånga en.",
+        "Neutrinen föreslogs redan 1930 av Wolfgang Pauli, som kallade den ”en desperat utväg” — men det dröjde 26 år innan någon lyckades fånga en.",
         "Upptäckten att neutriner oscillerar — och alltså har massa — gav Takaaki Kajita och Arthur McDonald Nobelpriset i fysik 2015."
       ]},
       { type: "p", html: "Neutriner och standardmodellen hör till den moderna fysikens kärna — och energinivåer, fotoner och atomkärnor är samma värld som JUNO utforskar på allra minsta skala." }
@@ -12181,7 +12181,7 @@ const NYHETER_ALL = [
       url: "https://doi.org/10.1093/mnras/stag797"
     },
     body: [
-      { type: "p", html: "Sedan slutet av 1990-talet vet vi något häpnadsväckande: universums expansion bromsar inte in, den <em>accelererar</em>. Den okända kraft som tycks driva på har fått namnet mörk energi, och den utgör enligt mätningarna ungefär 70&nbsp;% av allt som finns. Upptäckten gav 2011 års Nobelpris i fysik." },
+      { type: "p", html: "Sedan slutet av 1990-talet vet vi något häpnadsväckande: universums expansion bromsar inte in, den <em>accelererar</em>. Den okända kraft som tycks driva på har fått namnet mörk energi, och den utgör enligt mätningarna ungefär 70&nbsp;% av allt som finns. Upptäckten gav 2011 års Nobelpris i fysik." },
       { type: "h2", text: "Måttstockar i mörkret" },
       { type: "p", html: "Men hur vet vi över huvud taget att universum accelererar? Nyckeln är en särskild sorts stjärnexplosion: <strong>supernovor av typ Ia</strong>. De uppstår när en vit dvärgstjärna samlar på sig för mycket massa och sprängs — och det fina är att de alltid lyser ungefär lika starkt. De fungerar därför som <em>standardljus</em>, kosmiska måttstockar. Ser en sådan supernova ljussvag ut är den långt borta; jämför man ljusstyrkan med hur mycket ljuset töjts ut (rödförskjutits) på vägen hit kan man räkna ut hur expansionen ändrats över tid. 1998 gjorde två oberoende forskarlag samma omtumlande upptäckt: expansionen ökar." },
       { type: "h2", text: "Den sensationella attacken" },

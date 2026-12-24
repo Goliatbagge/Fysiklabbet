@@ -9,204 +9,298 @@ section: '1.5'
 
 # Multiplikation och division av rationella uttryck
 
-För multiplikation och division av rationella uttryck gäller samma regler
-som för multiplikation och division av bråk — skillnaden är att täljare och
-nämnare nu är polynom. Precis som vid förkortning behöver vi ofta
-**faktorisera** först för att kunna förenkla resultatet så långt som
-möjligt.
+Rationella uttryck multipliceras och divideras på samma sätt som vanliga bråk.
+Skillnaden är att täljarna och nämnarna är polynom, så vi behöver ofta
+**faktorisera** dem för att kunna förkorta resultatet.
+
+## Multiplicera rationella uttryck
 
 ::: formel "Multiplikation av rationella uttryck"
-Vid multiplikation av två rationella uttryck multipliceras täljarna med
-varandra och nämnarna med varandra:
+Multiplicera täljarna med varandra och nämnarna med varandra:
 
 $$
 \frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}
 $$
 
-Faktorisera gärna täljare och nämnare **innan** du multiplicerar ihop dem —
-det gör det lättare att se vilka faktorer som senare kan förkortas bort.
+Nämnarna $b$ och $d$ får inte vara 0.
 :::
 
-::: exempel "Exempel 1 — Multiplikation av rationella uttryck (Mellan)"
+Faktorisera täljarna och nämnarna **innan** du multiplicerar ihop dem. Då syns det
+direkt vilka faktorer som kan förkortas. Multiplicerar du ihop allt först måste du
+faktorisera ett större polynom efteråt.
+
+::: exempel "Exempel 1 — Multiplicera rationella uttryck (Mellan)"
 hjälpmedel: utan
-**Förenkla<br>a)&nbsp;$\dfrac{3}{8-x}\cdot\dfrac{x^2+5}{6}$&emsp;&emsp;b)&nbsp;$\dfrac{3x+6}{x-2}\cdot\dfrac{x^2-4}{3}$**
+**Förenkla så långt som möjligt<br>a)&nbsp;$\dfrac{3}{8 - x} \cdot \dfrac{x^2 + 5}{6}$&emsp;&emsp;b)&nbsp;$\dfrac{3x + 6}{x - 2} \cdot \dfrac{x^2 - 4}{3}$**
 
 ::: handskrift
 typ: multrationella
 :::
 
 ::: textlosning
-**a)** Vi multiplicerar täljare med täljare och nämnare med nämnare:
+**a)** Vi multiplicerar täljarna med varandra och nämnarna med varandra. Täljaren
+$x^2 + 5$ och nämnaren $8 - x$ har två termer, så de får parentes:
 
 $$
-\frac{3}{8-x}\cdot\frac{x^2+5}{6} = \frac{3(x^2+5)}{6(8-x)}
+\frac{3}{8 - x} \cdot \frac{x^2 + 5}{6} = \frac{3(x^2 + 5)}{6(8 - x)}
 $$
 
-Förkortar med 3:
+Vi förkortar med 3:
 
 $$
-\frac{3(x^2+5)}{6(8-x)} = \frac{x^2+5}{2(8-x)} = \frac{x^2+5}{16-2x}
+\frac{3(x^2 + 5)}{6(8 - x)} = \frac{x^2 + 5}{2(8 - x)}
 $$
 
-**Svar:** $\dfrac{x^2+5}{2(8-x)} = \dfrac{x^2+5}{16-2x}$
+Täljaren $x^2 + 5$ går inte att faktorisera, så bråket kan inte förkortas mer.
 
-**b)** Vi faktoriserar täljare och nämnare så långt det går, multiplicerar
-ihop dem och förkortar därefter med likadana faktorer. Täljaren $3x+6$ i
-första bråket bryts ut till $3(x+2)$, och täljaren $x^2-4$ i andra bråket
-faktoriseras med konjugatregeln:
-$x^2-4=(x+2)(x-2)$.
+**Svar:** $\dfrac{x^2 + 5}{2(8 - x)}$
 
-$$
-\frac{3x+6}{x-2}\cdot\frac{x^2-4}{3} = \frac{3(x+2)}{x-2}\cdot\frac{(x+2)(x-2)}{3}
-= \frac{3(x+2)(x+2)(x-2)}{3(x-2)}
-$$
-
-Förkortar med $3(x-2)$:
+**b)** Vi faktoriserar först. I täljaren $3x + 6$ bryter vi ut 3, och täljaren
+$x^2 - 4$ faktoriseras med konjugatregeln:
 
 $$
-\frac{3(x+2)(x+2)(x-2)}{3(x-2)} = (x+2)(x+2) = (x+2)^2 = x^2+4x+4
+\frac{3x + 6}{x - 2} \cdot \frac{x^2 - 4}{3} = \frac{3(x + 2)}{x - 2} \cdot \frac{(x + 2)(x - 2)}{3}
 $$
 
-**Svar:** $(x+2)^2 = x^2+4x+4$
+Vi multiplicerar:
+
+$$
+\frac{3(x + 2)(x + 2)(x - 2)}{3(x - 2)}
+$$
+
+Faktorerna 3 och $(x - 2)$ finns i både täljaren och nämnaren. Vi förkortar med dem:
+
+$$
+\frac{3(x + 2)(x + 2)(x - 2)}{3(x - 2)} = (x + 2)^2
+$$
+
+**Svar:** $(x + 2)^2$
 :::
 :::
 
-## Division av rationella uttryck
+Svaret kan också skrivas i utvecklad form, till exempel $x^2 + 4x + 4$ i stället för
+$(x + 2)^2$. Den faktoriserade formen visar tydligast att det inte går att förkorta
+mer.
+
+## Dividera rationella uttryck
 
 ::: formel "Division av rationella uttryck"
-Vid division med ett rationellt uttryck byter man ut det stora
-divisionstecknet mot multiplikation, samtidigt som man **inverterar**
-(byter plats på täljare och nämnare i) uttrycket i nämnaren. Sedan
-förenklas det som vanligt:
+Byt ut divisionen mot en multiplikation och **invertera** uttrycket i nämnaren, det
+vill säga låt dess täljare och nämnare byta plats:
 
 $$
 \frac{a}{b} \Big/ \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}
 $$
+
+Varken $b$, $c$ eller $d$ får vara 0.
 :::
 
-::: exempel "Exempel 2 — Division av rationella uttryck (Grund)"
+::: exempel "Exempel 2 — Dividera rationella uttryck (Grund)"
 hjälpmedel: utan
-**Förenkla $\dfrac{3x}{x+7} \Big/ \dfrac{5x}{x-2}$.**
+**Förenkla $\dfrac{3x}{x + 7} \Big/ \dfrac{5x}{x - 2}$ så långt som möjligt.**
 
 ::: handskrift
 typ: divrationella
 :::
 
 ::: textlosning
-Vi byter ut divisionstecknet mot multiplikation och inverterar uttrycket i
+Vi byter ut divisionen mot en multiplikation och inverterar uttrycket i nämnaren:
+
+$$
+\frac{3x}{x + 7} \Big/ \frac{5x}{x - 2} = \frac{3x}{x + 7} \cdot \frac{x - 2}{5x}
+$$
+
+Vi multiplicerar:
+
+$$
+\frac{3x}{x + 7} \cdot \frac{x - 2}{5x} = \frac{3x(x - 2)}{5x(x + 7)}
+$$
+
+Vi förkortar med $x$:
+
+$$
+\frac{3x(x - 2)}{5x(x + 7)} = \frac{3(x - 2)}{5(x + 7)}
+$$
+
+**Svar:** $\dfrac{3(x - 2)}{5(x + 7)}$
+:::
+:::
+
+### När är en kvot definierad?
+
+I formeln står det att $c$ inte får vara 0, fast $c$ är en täljare. Det beror på att
+uttrycket $\dfrac{c}{d}$ är 0 när $c = 0$, och det går inte att dividera med 0. Vid
+en division måste vi alltså undersöka tre saker: de båda nämnarna och uttrycket som
+vi dividerar med.
+
+::: exempel "Exempel 3 — Förenkla en kvot (Mellan)"
+hjälpmedel: utan
+**a) Förenkla $\dfrac{x^2 - 9}{4x} \Big/ \dfrac{x + 3}{2}$ så långt som möjligt.<br>b) För vilka $x$ är uttrycket i a) inte definierat?**
+
+::: handskrift
+typ: kvotdefinierad
+:::
+
+::: textlosning
+**a)** Vi byter ut divisionen mot en multiplikation och inverterar uttrycket i
 nämnaren:
 
 $$
-\frac{3x}{x+7}\cdot\frac{x-2}{5x} = \frac{3x(x-2)}{5x(x+7)}
+\frac{x^2 - 9}{4x} \Big/ \frac{x + 3}{2} = \frac{x^2 - 9}{4x} \cdot \frac{2}{x + 3}
 $$
 
-Förkortar med $x$:
+Vi faktoriserar $x^2 - 9$ med konjugatregeln och multiplicerar:
 
 $$
-\frac{3x(x-2)}{5x(x+7)} = \frac{3(x-2)}{5(x+7)} = \frac{3x-6}{5x+35}
+\frac{(x + 3)(x - 3)}{4x} \cdot \frac{2}{x + 3} = \frac{2(x + 3)(x - 3)}{4x(x + 3)}
 $$
 
-**Svar:** $\dfrac{3(x-2)}{5(x+7)} = \dfrac{3x-6}{5x+35}$
+Vi förkortar med 2 och med $(x + 3)$:
+
+$$
+\frac{2(x + 3)(x - 3)}{4x(x + 3)} = \frac{x - 3}{2x}
+$$
+
+**Svar:** $\dfrac{x - 3}{2x}$
+
+**b)** Vi undersöker det ursprungliga uttrycket. Nämnaren $4x$ är 0 när $x = 0$.
+Nämnaren 2 är aldrig 0. Uttrycket $\dfrac{x + 3}{2}$, som vi dividerar med, är 0 när
+$x = -3$.
+
+**Svar:** För $x = -3$ och $x = 0$
 :::
 :::
 
-## Ekvationer med rationella uttryck
+I det förenklade uttrycket $\dfrac{x - 3}{2x}$ syns det inte att $x = -3$ är ett
+problem. Undersök därför alltid det **ursprungliga** uttrycket.
 
-Multiplikations- och divisionsreglerna används också när vi löser
-**ekvationer** som innehåller rationella uttryck. Ett viktigt förbehåll:
-eftersom division med noll inte är definierad måste vi alltid utesluta de
-värden på $x$ som gör någon nämnare i ekvationen lika med noll.
+## Ekvationer med ett bråk i vardera ledet
 
-::: exempel "Exempel 3 — Lös en ekvation med rationella uttryck (Mellan)"
+I förra avsnittet löste vi ekvationer genom att multiplicera båda led med MGN. Har
+ekvationen ett enda bråk i vardera ledet kan vi också multiplicera **korsvis**:
+täljaren i det ena bråket multipliceras med nämnaren i det andra. Ur
+$\dfrac{a}{b} = \dfrac{c}{d}$ får vi $a \cdot d = c \cdot b$. Det är samma sak som att
+multiplicera båda led med båda nämnarna och förkorta.
+
+Som vanligt börjar vi med att ta reda på vilka värden på $x$ som gör en nämnare
+till 0. De kan aldrig vara lösningar.
+
+::: exempel "Exempel 4 — Lös en ekvation på två sätt (Mellan)"
 hjälpmedel: utan
-**Lös ekvationen $\dfrac{x-2}{x-3} = \dfrac{x+7}{x}$.**
+**Lös ekvationen $\dfrac{x - 2}{x - 3} = \dfrac{x + 7}{x}$.**
 
 ::: handskrift
 typ: rationellkorsvis
 :::
 
 ::: textlosning
-Eftersom ingen nämnare får vara noll måste $x \neq 3$ och $x \neq 0$.
+Nämnarna är 0 när $x = 3$ och när $x = 0$, så $x \neq 3$ och $x \neq 0$.
 
-**Alternativ 1: Multiplicera med MGN**
-
-Vi multiplicerar båda leden med minsta gemensamma nämnaren,
-$MGN = x(x-3)$, och förkortar:
+*Alternativ 1: Multiplicera med MGN.* MGN är $x(x - 3)$. Vi multiplicerar båda led
+med den:
 
 $$
-\frac{x(x-3)(x-2)}{x-3} = \frac{x(x-3)(x+7)}{x}
-\qquad \Longrightarrow \qquad
-x(x-2) = (x-3)(x+7)
+\frac{(x - 2) \cdot \boldsymbol{x(x - 3)}}{x - 3} = \frac{(x + 7) \cdot \boldsymbol{x(x - 3)}}{x}
 $$
 
-**Alternativ 2: Korsvis multiplikation**
-
-Eftersom ekvationen har formen $\dfrac{a}{b}=\dfrac{c}{d}$ kan vi
-multiplicera korsvis, $a \cdot d = c \cdot b$, vilket ger samma ekvation
-direkt:
+Till vänster förkortar vi med $(x - 3)$ och till höger med $x$:
 
 $$
-x(x-2) = (x-3)(x+7)
+x(x - 2) = (x + 7)(x - 3)
 $$
 
-Båda alternativen leder alltså till samma andragradsekvation. Vi utvecklar
-högerledet:
+*Alternativ 2: Multiplicera korsvis.* Ekvationen har ett bråk i vardera ledet, så vi
+får samma ekvation direkt:
+
+$$
+x(x - 2) = (x + 7)(x - 3)
+$$
+
+Resten av lösningen är densamma i båda alternativen. Vi multiplicerar in $x$ i
+vänsterledet och multiplicerar ihop parenteserna i högerledet:
+
+$$
+x^2 - 2x = x^2 - 3x + 7x - 21
+$$
 
 $$
 x^2 - 2x = x^2 + 4x - 21
 $$
 
-Vi subtraherar $x^2$ från båda led, samlar $x$-termerna på samma sida och
-löser ut $x$:
+Vi subtraherar $x^2$ från båda led:
 
 $$
-\begin{aligned}
--2x &= 4x - 21 \\
--2x - 4x &= -21 \\
--6x &= -21 \\
-x &= \frac{-21}{-6} = \frac{21}{6} = \frac{7}{2}
-\end{aligned}
+-2x = 4x - 21
 $$
 
-Lösningen $x = \dfrac{7}{2}$ är varken 3 eller 0, så den är giltig.
+Vi adderar $2x$ till båda led:
+
+$$
+0 = 6x - 21
+$$
+
+Vi adderar 21 till båda led:
+
+$$
+21 = 6x
+$$
+
+Vi dividerar båda led med 6 och förkortar med 3:
+
+$$
+x = \frac{21}{6} = \frac{7}{2}
+$$
+
+Värdet är tillåtet, eftersom det varken är 3 eller 0.
+
+Kontroll av $x = \dfrac{7}{2} = 3{,}5$:
+
+$$
+\mathrm{VL} = \frac{3{,}5 - 2}{3{,}5 - 3} = \frac{1{,}5}{0{,}5} = 3
+$$
+
+$$
+\mathrm{HL} = \frac{3{,}5 + 7}{3{,}5} = \frac{10{,}5}{3{,}5} = 3
+$$
+
+Det stämmer.
 
 **Svar:** $x = \dfrac{7}{2}$
 :::
 :::
 
-::: tips "Sammanfattning"
-1. Multiplikation: täljare gånger täljare, nämnare gånger nämnare.
-2. Division: byt ut divisionstecknet mot multiplikation och invertera
-   uttrycket i nämnaren.
-3. Faktorisera täljare och nämnare innan du förenklar — då syns vilka
-   faktorer som kan förkortas bort.
-4. Uteslut alltid de värden på $x$ som gör någon nämnare i ekvationen lika
-   med noll.
-:::
-
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Multiplikation"
-- Täljare gånger täljare, nämnare gånger nämnare: $\dfrac{a}{b} \cdot \dfrac{c}{d} = \dfrac{a \cdot c}{b \cdot d}$.
-- **Faktorisera först**, sedan multiplicera. Då syns direkt vilka faktorer som kan förkortas bort.
+- Täljarna för sig och nämnarna för sig:
+
+$$
+\frac{a}{b} \cdot \frac{c}{d} = \frac{a \cdot c}{b \cdot d}
+$$
+
+- **Faktorisera först**, så syns de gemensamma faktorerna.
 :::
 
 ::: sampunkt "Division"
-- Byt divisionstecknet mot multiplikation och **invertera** uttrycket i nämnaren: $\dfrac{a}{b} \Big/ \dfrac{c}{d} = \dfrac{a}{b} \cdot \dfrac{d}{c}$.
-- Förenkla därefter som vid multiplikation.
-- $\dfrac{3x}{x+7} \Big/ \dfrac{5x}{x-2} = \dfrac{3(x-2)}{5(x+7)}$.
+- Byt till multiplikation och **invertera** uttrycket i nämnaren:
+
+$$
+\frac{a}{b} \Big/ \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c}
+$$
+
+- Förenkla sedan som vid multiplikation.
+:::
+
+::: sampunkt "När är uttrycket definierat?"
+- Ingen nämnare får vara 0.
+- Vid division får uttrycket som vi dividerar med inte heller vara 0.
+- Undersök alltid det **ursprungliga** uttrycket.
 :::
 
 ::: sampunkt "Ekvationer"
-- Uteslut först alla $x$ som gör någon nämnare lika med noll.
-- Multiplicera båda led med MGN och förkorta.
-- Har ekvationen formen $\dfrac{a}{b} = \dfrac{c}{d}$ går det snabbare att **multiplicera korsvis**: $a \cdot d = c \cdot b$.
-- Kontrollera till sist att lösningen inte är ett förbjudet värde.
-:::
-
-::: sampunkt "Svarsform"
-- Svara gärna i både faktoriserad och utvecklad form.
-- Faktoriserad form visar tydligast att inget mer går att förkorta.
+1. Bestäm vilka $x$ som inte är tillåtna.
+2. Multiplicera båda led med MGN. Med ett bråk i vardera ledet går det också att multiplicera **korsvis**: $\dfrac{a}{b} = \dfrac{c}{d}$ ger $a \cdot d = c \cdot b$.
+3. Lös ekvationen och förkasta falska rötter.
 :::
 
 :::

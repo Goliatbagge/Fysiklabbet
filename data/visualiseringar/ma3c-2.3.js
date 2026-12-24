@@ -1,19 +1,16 @@
-/* ma3c-2.3.js — visualisering: "Sekanten blir tangent" (derivatans
- * definition). Hör till ma3c-2.1 (sekantens lutning), ma3c-2.2 (tangentens
- * lutning) och ma3c-2.3 (derivatans definition).
+/* ma3c-2.3.js: visualiseringen "Sekanten blir tangent" i tre lägen.
  *
- * Funktionen är f(x) = x² med startläget a = 5 — samma som Exempel 1 i
- * genomgången (f'(5) = 10), så eleven kan "spela upp" exemplet.
+ *   ma3c-2.1 (LAGE sekant):   sekanten och ändringskvoten, med avsnittets
+ *                             beteckningar x₁ och x₂. Start 3 och 5, samma
+ *                             som Exempel 2.
+ *   ma3c-2.2 (LAGE tangent):  sekanten, och sedan tangenten när punkterna
+ *                             förs ihop. Derivatan nämns inte, den kommer i 2.3.
+ *   ma3c-2.3 (LAGE derivata): fyra steg med a och h fram till derivatan.
+ *                             Start a = 5, samma som Exempel 1.
  *
- * Fyra steg (lager):
- *   1. Sekanten       — kurva + två dragbara punkter + sekant, h-glidare.
- *   2. Ändringskvoten — formeln med aktuella värden, live (grön som sekanten).
- *   3. Gränsvärdet    — knapp "Låt h gå mot 0", tangenten visas (röd),
- *                       lim-formeln med aktuellt a.
- *   4. Derivatan      — undre koordinatsystem: lutningen prickas in för
- *                       varje a man drar till; facit-linjen f'(x) = 2x.
- *
+ * Avsnitten 2.1 och 2.2 läses också i ma3b. Funktionen är f(x) = x².
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som graf.js).
+ * Kortet har klassen vis-stortext (se vis-smal.js).
  * API: window.VISUALISERINGAR['<id>'] = { mount(el) → { destroy() } }.
  */
 (function () {
@@ -74,11 +71,73 @@
 
     var uid = 0;
 
-    function mount(el) {
+    // Stegen i varje läge: k = visa ändringskvoten, t = tangenten, d = derivataplanet
+    var LAGEN = {
+        sekant: {
+            titel: 'Sekantens lutning', a: 3, h: 2, amax: 7,
+            steg: [
+                { label: '1 · Sekanten',
+                  text: 'En sekant är en rät linje genom två punkter på kurvan. Dra i ' +
+                        'punkterna eller i reglagen och se hur sekantens lutning ändras.' },
+                { label: '2 · Ändringskvoten', k: 1,
+                  text: 'Sekantens lutning är lika med ändringskvoten. Talen i formeln ' +
+                        'följer med när du drar i punkterna.' }
+            ]
+        },
+        tangent: {
+            titel: 'Sekanten blir tangent', a: 3, h: 2, amax: 7,
+            steg: [
+                { label: '1 · Sekanten', k: 1,
+                  text: 'Sekanten ger kurvans medellutning mellan två punkter. Dra i ' +
+                        'punkterna och följ lutningen <em>k</em>.' },
+                { label: '2 · Tangenten', k: 1, t: 1,
+                  text: 'Den röda linjen är tangenten i den vänstra punkten. Tryck på ' +
+                        'knappen, eller dra den högra punkten mot den vänstra. Sekanten ' +
+                        'närmar sig då tangenten.' }
+            ]
+        },
+        derivata: {
+            titel: 'Sekanten blir tangent', a: 5, h: 2.5, amax: 5.5, hmax: 3,
+            steg: [
+                { label: '1 · Sekanten',
+                  text: 'En sekant är en rät linje genom två punkter på kurvan. Dra i den ' +
+                        'högra punkten eller i reglaget för <em>h</em> och se hur sekantens ' +
+                        'lutning ändras. Avståndet i sidled mellan punkterna är <em>h</em>.' },
+                { label: '2 · Ändringskvoten', k: 1,
+                  text: 'Sekantens lutning är lika med ändringskvoten. Talen i formeln ' +
+                        'följer med när du drar i punkterna.' },
+                { label: '3 · Gränsvärdet', k: 1, t: 1,
+                  text: 'Låt <em>h</em> gå mot 0. Tryck på knappen eller dra reglaget för ' +
+                        '<em>h</em> långsamt åt vänster. Sekanten närmar sig tangenten, och ' +
+                        'ändringskvoten närmar sig ett gränsvärde: derivatan ' +
+                        '<em>f</em>′(<em>a</em>).' },
+                { label: '4 · Derivatan', k: 1, t: 1, d: 1,
+                  text: 'Derivatan är också en funktion. Gör först <em>h</em> litet och dra ' +
+                        'sedan den vänstra punkten i sidled. Lutningen för varje ' +
+                        '<em>a</em> prickas in i det undre koordinatsystemet. Vilket ' +
+                        'mönster bildar prickarna?' }
+            ]
+        }
+    };
+
+    function mount(el, lage) {
+        var LG = LAGEN[lage] || LAGEN.derivata, DER = lage === 'derivata';
         // ── Tillstånd ─────────────────────────────────────────────────────
-        var A_MIN = 0.5, A_MAX = 5.5, A_STEP = 0.05;
-        var H_MIN = 0.01, H_MAX = 3, H_STEP = 0.01;
-        var state = { a: 5, h: 2.5, step: 1, showFacit: false };
+        var A_MIN = 0.5, A_MAX = LG.amax, A_STEP = 0.05;
+        var H_MIN = 0.01, H_MAX = LG.hmax || 8, H_STEP = 0.01;
+        var X2_MAX = 8.5;                    // högsta x₂ i lägena sekant och tangent
+        var state = { a: LG.a, h: LG.h, step: 1, showFacit: false };
+        function steg() { return LG.steg[state.step - 1]; }
+        // x₁ flyttas och x₂ ligger kvar (lägena sekant och tangent)
+        function sattX1(v) {
+            var x2 = state.a + state.h;
+            state.a = Math.min(Math.round(v / A_STEP) * A_STEP, A_MAX);
+            state.h = Math.max(x2 - state.a, 0.1);
+        }
+        function sattX2(v) {
+            state.h = clampNum(Math.round((v - state.a) / H_STEP) * H_STEP,
+                steg().t ? H_MIN : 0.1, X2_MAX - state.a);
+        }
         var trail = [];            // [{a, k}] — prickar i derivata-planet
         var animId = null;         // rAF-id för "Låt h gå mot 0"
         function f(x) { return x * x; }
@@ -99,11 +158,11 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
-        title.textContent = 'Sekanten blir tangent';
+        title.textContent = LG.titel;
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -123,9 +182,9 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv graf: kurvan f(x) = x-kvadrat med en sekant ' +
-                'genom punkterna (a, f(a)) och (a+h, f(a+h)). Dra i punkterna eller ' +
-                'glidarna för att ändra a och h.'
+            'aria-label': 'Interaktiv graf: kurvan f(x) = x² med en sekant genom ' +
+                'två punkter på kurvan. Dra i punkterna eller i reglagen under ' +
+                'grafen för att flytta punkterna.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -183,35 +242,13 @@
         el.appendChild(card);
 
         // ── Steg-knappar ──────────────────────────────────────────────────
-        var STEPS = [
-            { n: 1, label: '1 · Sekanten' },
-            { n: 2, label: '2 · Ändringskvoten' },
-            { n: 3, label: '3 · Gränsvärdet' },
-            { n: 4, label: '4 · Derivatan' }
-        ];
-        var INSTR = {
-            1: 'En sekant är en rät linje genom två punkter på kurvan. Dra i den ' +
-               'högra punkten (eller <em>h</em>-glidaren) och se hur sekantens ' +
-               'lutning ändras. Avståndet i sidled mellan punkterna är <em>h</em>.',
-            2: 'Sekantens lutning är ändringskvoten. Talen i formeln nedanför ' +
-               'uppdateras live när du drar — följ hur <em>f</em>(<em>a</em>+<em>h</em>), ' +
-               '<em>f</em>(<em>a</em>) och <em>h</em> byts ut mot aktuella värden.',
-            3: 'Låt <em>h</em> gå mot 0: tryck på knappen eller dra ' +
-               '<em>h</em>-glidaren långsamt åt vänster. Sekanten vrider sig mot ' +
-               'tangenten, och ändringskvoten närmar sig ett gränsvärde — ' +
-               'derivatan <em>f</em>′(<em>a</em>).',
-            4: 'Derivatan är en egen funktion! Dra den vänstra punkten i sidled — ' +
-               'lutningen prickas in i det undre koordinatsystemet för varje ' +
-               '<em>a</em>. Gör <em>h</em> liten först. Vilket mönster bildar ' +
-               'prickarna?'
-        };
         var stepBtns = [];
-        STEPS.forEach(function (s) {
+        LG.steg.forEach(function (s, nr) {
             var b = document.createElement('button');
             b.type = 'button';
             b.className = 'lab-vis-step';
             b.textContent = s.label;
-            b.addEventListener('click', function () { state.step = s.n; update(); });
+            b.addEventListener('click', function () { state.step = nr + 1; update(); });
             stepsRow.appendChild(b);
             stepBtns.push(b);
         });
@@ -239,7 +276,7 @@
         var playBtn = document.createElement('button');
         playBtn.type = 'button';
         playBtn.className = 'lab-btn';
-        playBtn.textContent = 'Låt h gå mot 0';
+        playBtn.innerHTML = DER ? '<span>Låt <em>h</em> gå mot 0</span>' : 'För ihop punkterna';
         playBtn.addEventListener('click', function () { startAnim(); });
         actions.appendChild(playBtn);
 
@@ -271,7 +308,13 @@
             var lbl = document.createElement('label');
             lbl.className = 'lab-graf-lbl';
             var em = document.createElement('em');
-            em.textContent = name;
+            em.textContent = name.charAt(0);
+            if (name.length > 1) {                       // indexet står rakt
+                var ix = document.createElement('span');
+                ix.style.fontStyle = 'normal';
+                ix.textContent = name.slice(1);
+                em.appendChild(ix);
+            }
             lbl.appendChild(em);
             var slider = document.createElement('input');
             slider.type = 'range';
@@ -294,6 +337,7 @@
                 if (!isFinite(v)) return;
                 stopAnim();
                 set(clampNum(v, min, max));
+                if (!DER) { slider.value = get(); (rad === rowA ? rowH : rowA).sync(); }
                 if (from !== 'slider') slider.value = get();
                 if (from !== 'field') field.value = fmt(get(), decimals).replace(',', '.');
                 paint();
@@ -309,13 +353,14 @@
             row.appendChild(lbl);
             row.appendChild(field);
             controls.appendChild(row);
-            return {
+            var rad = {
                 sync: function () {
                     slider.value = get();
                     field.value = fmt(get(), decimals).replace(',', '.');
                     paint();
                 }
             };
+            return rad;
         }
         var lastTrailA = null;
         function pushTrail() {
@@ -324,12 +369,16 @@
             trail.push({ a: state.a, k: kNow() });
             if (trail.length > 240) trail.shift();
         }
-        var rowA = makeRow('a', A_MIN, A_MAX, A_STEP,
-            function () { return state.a; },
-            function (v) { state.a = Math.round(v / A_STEP) * A_STEP; pushTrail(); });
-        var rowH = makeRow('h', H_MIN, H_MAX, H_STEP,
-            function () { return state.h; },
-            function (v) { state.h = Math.round(v / H_STEP) * H_STEP; });
+        var rowA = DER
+            ? makeRow('a', A_MIN, A_MAX, A_STEP,
+                function () { return state.a; },
+                function (v) { state.a = Math.round(v / A_STEP) * A_STEP; pushTrail(); })
+            : makeRow('x₁', A_MIN, X2_MAX, 0.1, function () { return state.a; }, sattX1);
+        var rowH = DER
+            ? makeRow('h', H_MIN, H_MAX, H_STEP,
+                function () { return state.h; },
+                function (v) { state.h = Math.round(v / H_STEP) * H_STEP; })
+            : makeRow('x₂', A_MIN, X2_MAX, 0.01, function () { return state.a + state.h; }, sattX2);
 
         // ── Återställ ─────────────────────────────────────────────────────
         var reset = document.createElement('button');
@@ -338,7 +387,7 @@
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
             stopAnim();
-            state.a = 5; state.h = 2.5; state.showFacit = false;
+            state.a = LG.a; state.h = LG.h; state.showFacit = false;
             trail = []; lastTrailA = null;
             facitCb.checked = false;
             rowA.sync(); rowH.sync();
@@ -352,13 +401,13 @@
         }
         function startAnim() {
             stopAnim();
-            var h0 = state.h > 0.2 ? state.h : 2.5;   // om h redan är litet: börja om
+            var h0 = state.h > 0.2 ? state.h : LG.h;   // om h redan är litet: börja om
             state.h = h0;
             var T_MS = 2600, t0 = null;
             function frame(ts) {
                 if (t0 == null) t0 = ts;
                 var p = clampNum((ts - t0) / T_MS, 0, 1);
-                state.h = h0 * Math.pow(H_MIN / h0, p);
+                state.h = Math.max(H_MIN, Math.round(h0 * Math.pow(H_MIN / h0, p) / H_STEP) * H_STEP);
                 rowH.sync();
                 update();
                 if (p < 1) animId = requestAnimationFrame(frame);
@@ -377,7 +426,11 @@
         svg.addEventListener('pointermove', function (e) {
             if (!dragging) return;
             var xw = toWorldX(e.clientX);
-            if (dragging === 'P') {
+            if (!DER) {
+                if (dragging === 'P') sattX1(clampNum(xw, A_MIN, A_MAX));
+                else sattX2(xw);
+                rowA.sync(); rowH.sync();
+            } else if (dragging === 'P') {
                 state.a = clampNum(Math.round(xw / A_STEP) * A_STEP, A_MIN, A_MAX);
                 pushTrail();
                 rowA.sync();
@@ -398,6 +451,7 @@
             var a = state.a, h = state.h;
             var fa = f(a), fah = f(a + h), k = kNow();
             var axisY = Y(0), axisX = X(0);
+            var stor = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, 13) : 1;
 
             // Rutnät
             var i;
@@ -413,20 +467,26 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'data-skala': 'x', 'data-forst': '', 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
+            // går en linje med lutningen m genom punkten P över talet i under axeln?
+            function korsar(i, m) {
+                var yw = YMAX - (axisY + 11 - T) / PH * (YMAX - YMIN);
+                return Math.abs(X(a + (yw - fa) / m) - X(i)) < 8 + 5 * stor;
+            }
             // Tick-etiketter: x-heltal (hoppa över dem som krockar med a/a+h),
             // y var 20:e.
             for (i = 1; i <= 9; i++) {
                 if (Math.abs(i - a) < 0.7 || Math.abs(i - (a + h)) < 0.7) continue;
+                if (korsar(i, k) || (steg().t && korsar(i, 2 * a))) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 16, 'font-size': 12, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick },
                     [String(i)]));
             }
             for (i = 20; i <= 60; i += 20) {
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 12, 'data-skala': 'y', 'text-anchor': 'end', fill: COL.tick },
                     [String(i)]));
             }
 
@@ -446,8 +506,8 @@
                 stroke: COL.secant, 'stroke-width': 2
             }));
 
-            // Tangent (röd, streckad) — steg 3+
-            if (state.step >= 3) {
+            // Tangent (röd, streckad)
+            if (steg().t) {
                 var kt = 2 * a;
                 var tanY1 = fa + kt * (XMIN - a), tanY2 = fa + kt * (XMAX - a);
                 g.appendChild(svgEl('line', {
@@ -483,8 +543,8 @@
             if (h >= 0.35) {
                 // "h" under den vågräta kateten
                 g.appendChild(svgVarText(
-                    { x: (Px + Qx) / 2, y: Py + 15, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
-                    ['*h']));
+                    { x: (Px + Qx) / 2, y: Py + 4 + 11 * stor, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
+                    DER ? ['*h'] : ['Δ', '*x']));
                 // "f(a+h) − f(a)" vid den lodräta kateten. Till höger om
                 // kateten när det ryms (fri yta under kurvan); annars INUTI
                 // triangeln, strax ovanför den vågräta kateten — aldrig på
@@ -498,19 +558,19 @@
                         'text-anchor': right ? 'start' : 'end',
                         fill: COL.axis
                     },
-                    ['*f', '(', '*a', '+', '*h', ') − ', '*f', '(', '*a', ')']));
+                    DER && stor < 1.2 ? ['*f', '(', '*a', '+', '*h', ') − ', '*f', '(', '*a', ')'] : ['Δ', '*y']));
             }
 
             // Lodräta hjälplinjer till x-axeln + etiketterna a och a+h
             g.appendChild(svgEl('line', { x1: Px, y1: Py, x2: Px, y2: axisY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
             svg.appendChild(svgVarText(
-                { x: Px, y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
-                ['*a']));
+                { x: Px, y: axisY + 16, 'font-size': 13, 'data-skala': 'x', 'data-forst': '', 'text-anchor': 'middle', fill: COL.axis },
+                DER ? ['*a'] : ['*x', '₁']));
             if (h >= 0.55) {
                 g.appendChild(svgEl('line', { x1: Qx, y1: Qy, x2: Qx, y2: axisY, stroke: COL.dash, 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }));
                 svg.appendChild(svgVarText(
-                    { x: Qx, y: axisY + 16, 'font-size': 13, 'text-anchor': 'middle', fill: COL.axis },
-                    ['*a', '+', '*h']));
+                    { x: Qx, y: axisY + 16, 'font-size': 13, 'data-skala': 'x', 'data-forst': '', 'text-anchor': 'middle', fill: COL.axis },
+                    DER ? ['*a', '+', '*h'] : ['*x', '₂']));
             }
 
             // Punkterna P (dra a) och Q (dra h) + generösa träffytor
@@ -552,18 +612,18 @@
             svg2.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg2.appendChild(svgEl('line', { x1: axisX, y1: T2 + PH2, x2: axisX, y2: 16, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg2.appendChild(svgEl('polygon', { points: axisX + ',6 ' + (axisX - 4.5) + ',16 ' + (axisX + 4.5) + ',16', fill: COL.axis }));
-            svg2.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg2.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'data-skala': 'x', 'data-forst': '', 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg2.appendChild(svgVarText({ x: axisX + 10, y: 16, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis },
                 ['*k', ' (lutning)']));
 
             for (i = 1; i <= 9; i++) {
                 svg2.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 15, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 16, 'font-size': 12, 'data-skala': 'x', 'text-anchor': 'middle', fill: COL.tick },
                     [String(i)]));
             }
             for (i = 4; i <= 12; i += 4) {
                 svg2.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y2(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y2(i) + 3.5, 'font-size': 12, 'data-skala': 'y', 'text-anchor': 'end', fill: COL.tick },
                     [String(i)]));
             }
 
@@ -597,46 +657,56 @@
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas() {
             var a = state.a, h = state.h;
-            var aT = fmtTex(a, 1), hT = fmtTex(h, 2);
+            var aT = fmtTex(a, 2), hT = fmtTex(h, 2);
             var ahT = fmtTex(a + h, 2);
-            var faT = fmtTex(f(a), 2), fahT = fmtTex(f(a + h), 2);
+            // a och h har högst två decimaler, så kvadraterna har högst fyra.
+            // Alla led är därför exakta.
+            var faT = fmtTex(f(a), 4), fahT = fmtTex(f(a + h), 4);
             var kT = fmtTex(kNow(), 2);
-            if (state.step >= 2) {
-                katexInto(formelA,
-                    'k = \\dfrac{f(a+h)-f(a)}{h}' +
-                    ' = \\dfrac{f(' + ahT + ')-f(' + aT + ')}{' + hT + '}' +
-                    ' = \\dfrac{' + fahT + '-' + faT + '}{' + hT + '}' +
-                    ' = ' + kT);
+            if (steg().k) {
+                katexInto(formelA, DER
+                    ? 'k = \\dfrac{f(a+h)-f(a)}{h}' +
+                      ' = \\dfrac{f(' + ahT + ')-f(' + aT + ')}{' + hT + '}' +
+                      ' = \\dfrac{' + fahT + '-' + faT + '}{' + hT + '}' +
+                      ' = ' + kT
+                    : 'k = \\dfrac{f(x_2)-f(x_1)}{x_2-x_1}' +
+                      ' = \\dfrac{' + fahT + '-' + faT + '}{' + ahT + '-' + aT + '}' +
+                      ' = ' + kT);
             } else formelA.textContent = '';
-            if (state.step >= 3) {
+            formelB.textContent = '';
+            note.textContent = '';
+            if (steg().t && DER) {
                 var dT = fmtTex(2 * a, 1);
                 katexInto(formelB,
                     "f'(" + aT + ') = \\lim\\limits_{h \\to 0} \\dfrac{f(' + aT + '+h)-f(' + aT + ')}{h} = ' + dT);
-                note.innerHTML = (h <= 0.05)
-                    ? 'Nu är sekanten nästan en tangent: ' +
-                      '<span style="white-space:nowrap"><em>k</em> = ' + fmt(kNow(), 2) + '</span> ≈ ' +
-                      '<span style="white-space:nowrap"><em>f</em>′(' + fmt(a, 1) + ') = ' + fmt(2 * a, 1) + '</span>'
-                    : '';
-            } else { formelB.textContent = ''; note.textContent = ''; }
+                if (h <= 0.05) note.innerHTML = 'Nu går sekanten knappt att skilja från tangenten: ' +
+                    hall('<em>k</em> = ' + fmt(kNow(), 2)) + ' och ' +
+                    hall('<em>f</em>′(' + fmt(a, 2) + ') = ' + fmt(2 * a, 1));
+            } else if (steg().t) {
+                note.innerHTML = 'Tangentens lutning: ' + hall('<em>k</em> = ' + fmt(2 * a, 1)) +
+                    (h <= 0.05 ? '. Sekanten går nu knappt att skilja från tangenten.' : '');
+            }
         }
+        function hall(t) { return '<span style="white-space:nowrap">' + t + '</span>'; }
 
         // ── Visa/dölj per steg + omritning ────────────────────────────────
         function update() {
             stepBtns.forEach(function (b, i) {
                 b.classList.toggle('active', state.step === i + 1);
             });
-            instr.innerHTML = INSTR[state.step];
-            legTangent.style.display = state.step >= 3 ? '' : 'none';
-            formelA.style.display = state.step >= 2 ? '' : 'none';
-            formelB.style.display = state.step >= 3 ? '' : 'none';
-            note.style.display = state.step >= 3 ? '' : 'none';
-            playBtn.style.display = state.step >= 3 ? '' : 'none';
-            facitLabel.style.display = state.step === 4 ? '' : 'none';
-            clearBtn.style.display = state.step === 4 ? '' : 'none';
-            actions.style.display = state.step >= 3 ? '' : 'none';
-            scene2.style.display = state.step === 4 ? '' : 'none';
+            var st = steg();
+            instr.innerHTML = st.text;
+            legTangent.style.display = st.t ? '' : 'none';
+            formelA.style.display = st.k ? '' : 'none';
+            formelB.style.display = st.t && DER ? '' : 'none';
+            note.style.display = st.t ? '' : 'none';
+            playBtn.style.display = st.t ? '' : 'none';
+            facitLabel.style.display = st.d ? '' : 'none';
+            clearBtn.style.display = st.d ? '' : 'none';
+            actions.style.display = st.t ? '' : 'none';
+            scene2.style.display = st.d ? '' : 'none';
             drawMain();
-            if (state.step === 4) drawTrace();
+            if (st.d) drawTrace();
             updateFormulas();
         }
 
@@ -651,8 +721,8 @@
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-2.1'] = api;
-    window.VISUALISERINGAR['ma3c-2.2'] = api;
-    window.VISUALISERINGAR['ma3c-2.3'] = api;
+    function api(lage) { return { mount: function (el) { return mount(el, lage); } }; }
+    window.VISUALISERINGAR['ma3c-2.1'] = api('sekant');
+    window.VISUALISERINGAR['ma3c-2.2'] = api('tangent');
+    window.VISUALISERINGAR['ma3c-2.3'] = api('derivata');
 })();

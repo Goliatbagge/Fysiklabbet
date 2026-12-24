@@ -9,52 +9,59 @@ section: '1.7'
 
 # Symbolhanterande hjälpmedel
 
-En räknare som inte bara kan hantera numeriska beräkningar (beräkningar med
-tal), utan också kan hantera algebraiska uttryck (bokstavsuttryck),
-kallas **symbolhanterande hjälpmedel**. Geogebra är ett exempel på ett
-sådant hjälpmedel.
+En vanlig räknare räknar bara med tal. Ett **symbolhanterande hjälpmedel**
+räknar också med bokstavsuttryck. Det kan till exempel förenkla och
+faktorisera uttryck, lösa ekvationer exakt och bestämma gränsvärden.
 
-Symbolhanterande hjälpmedel kan till exempel användas för att förenkla uttryck,
-faktorisera uttryck, lösa ekvationer och bestämma gränsvärden.
+GeoGebra är ett symbolhanterande hjälpmedel. Vi skriver ett kommando i
+inmatningsfältet, till exempel `Faktorisera(x^2-9)`, och trycker på Enter.
+Svaret visas på raden under kommandot.
 
-::: tips "Kommandon i Geogebra"
-| Uppgift | Kommando i Geogebra |
+::: tips "Kommandon i GeoGebra"
+| Uppgift | Kommando |
 | --- | --- |
-| Förenkla uttryck | Förenkla( Funktion ) |
-| Faktorisera uttryck | Faktorisera( Polynom ) |
-| Lösa ekvationer numeriskt (skriver ut decimaler) | NLös( Ekvation ) |
-| Lösa ekvationer exakt (skriver ut symboler) | Lös( Ekvation ) |
-| Bestämma funktionsvärde | Definiera $f(x) = \ldots$ och skriv sedan till exempel $f(3)$ |
-| Beräkna gränsvärde | Gränsvärde( Funktion, Värde ) |
+| Förenkla ett uttryck | **Förenkla**(<wbr>uttryck) |
+| Multiplicera ihop parenteser | **Utveckla**(<wbr>uttryck) |
+| Faktorisera ett polynom | **Faktorisera**(<wbr>polynom) |
+| Lösa en ekvation exakt | **Lös**(<wbr>ekvation) |
+| Lösa en ekvation med decimaler | **NLös**(<wbr>ekvation) |
+| Bestämma ett gränsvärde | **Gränsvärde**(<wbr>uttryck, värde) |
+
+- När du har skrivit de första bokstäverna i ett kommando visar GeoGebra en lista med
+  förslag att välja bland.
+- Skriv **utan mellanslag** runt räknetecken och likhetstecken. GeoGebra kan tolka ett
+  mellanslag som ett gångertecken.
+- Efter en **exponent** eller ett **bråk** trycker du på högerpilen (→) på tangentbordet
+  innan du skriver vidare. Annars hamnar resten i exponenten eller i nämnaren.
 :::
 
-::: exempel "Exempel 1 — Förenkla ett uttryck (Grund)"
+::: exempel "Exempel 1 — Utveckla ett uttryck (Grund)"
 hjälpmedel: geogebra
-**Förenkla $(x + 3)(x - 1)(x + 5)$ med symbolhanterande hjälpmedel.**
+**Utveckla $(x + 3)(x - 1)(x + 5)$ med symbolhanterande hjälpmedel.**
 
 ::: handskrift
 typ: casutveckla
 :::
 
 ::: textlosning
-Kommandot *Utveckla* är nära besläktat med *Förenkla* i tabellen ovan — det
-multiplicerar ut parenteserna och skriver om uttrycket i utvecklad
-(expanderad) form. I Geogebras inmatningsfält skriver vi "utv" och väljer
-*Utveckla( Uttryck )* i menyn *Utveckla*. Vi skriver in uttrycket och slår
-Enter.
+Vi använder kommandot *Utveckla*, skriver uttrycket i parentesen och trycker
+på Enter.
 
 $$
 \begin{aligned}
-&\text{Utveckla}\big((x + 3)(x - 1)(x + 5)\big) \\
-&\rightarrow\ x^3 + 7x^2 + 7x - 15
+&\text{Utveckla}\big((x + 3)(x - 1)(x + 5)\big) \\[2pt]
+&=\ x^3 + 7x^2 + 7x - 15
 \end{aligned}
 $$
+
+Vi kontrollerar konstanttermen för hand. Den är produkten av talen i
+parenteserna: $3 \cdot (-1) \cdot 5 = -15$. Det stämmer.
 
 **Svar:** $x^3 + 7x^2 + 7x - 15$
 :::
 :::
 
-::: exempel "Exempel 2 — Faktorisera ett uttryck (Grund)"
+::: exempel "Exempel 2 — Faktorisera ett polynom (Grund)"
 hjälpmedel: geogebra
 **Faktorisera $x^3 + 7x^2 + 7x - 15$ med symbolhanterande hjälpmedel.**
 
@@ -63,16 +70,17 @@ typ: casfaktorisera
 :::
 
 ::: textlosning
-I Geogebras inmatningsfält skriver vi "fakt" och väljer
-*Faktorisera( Polynom )* i menyn *Faktorisera*. Vi definierar en funktion med
-uttrycket i kommandot och slår Enter.
+Vi använder kommandot *Faktorisera* och skriver polynomet i parentesen.
 
 $$
 \begin{aligned}
-&f(x) = \text{Faktorisera}(x^3 + 7x^2 + 7x - 15) \\
+&\text{Faktorisera}(x^3 + 7x^2 + 7x - 15) \\[2pt]
 &=\ (x - 1)(x + 3)(x + 5)
 \end{aligned}
 $$
+
+Det är samma polynom som i exempel 1. Faktorisera gör alltså tvärtemot vad
+Utveckla gör.
 
 **Svar:** $(x - 1)(x + 3)(x + 5)$
 :::
@@ -81,30 +89,30 @@ $$
 ::: exempel "Exempel 3 — Lös en tredjegradsekvation (Grund)"
 hjälpmedel: geogebra
 **Lös ekvationen $x^3 - x^2 - 3x + 3 = 0$ med symbolhanterande hjälpmedel.
-Svara<br>a) med två decimaler&emsp;&emsp;b) exakt.**
+Svara<br>a)&nbsp;med två decimaler&emsp;&emsp;b)&nbsp;exakt.**
 
 ::: handskrift
 typ: castredjegrad
 :::
 
 ::: textlosning
-**a)** I Geogebras inmatningsfält skriver vi "nlös" och väljer
-*NLös( Ekvation )* i menyn *NLös*. Vi skriver in ekvationen och slår Enter.
+**a)** Svaret ska ha decimaler, så vi använder kommandot *NLös*. Bokstaven N
+står för numerisk, det vill säga med tal i decimalform.
 
 $$
 \begin{aligned}
-&l_1 = \text{NLös}(x^3 - x^2 - 3x + 3 = 0) \\
-&\approx\ \{x = -1{,}73205,\ x = 1,\ x = 1{,}73205\}
+&\text{NLös}(x^3 - x^2 - 3x + 3 = 0) \\[2pt]
+&\approx\ \{x = -1{,}73,\ x = 1,\ x = 1{,}73\}
 \end{aligned}
 $$
 
 **Svar:** $x_1 \approx -1{,}73$, $x_2 = 1$ och $x_3 \approx 1{,}73$
 
-**b)** I stället skriver vi "lös" och väljer *Lös( Ekvation )* i menyn *Lös*.
+**b)** Svaret ska vara exakt, så vi använder kommandot *Lös*.
 
 $$
 \begin{aligned}
-&l_1 = \text{Lös}(x^3 - x^2 - 3x + 3 = 0) \\
+&\text{Lös}(x^3 - x^2 - 3x + 3 = 0) \\[2pt]
 &=\ \{x = -\sqrt{3},\ x = 1,\ x = \sqrt{3}\}
 \end{aligned}
 $$
@@ -113,23 +121,41 @@ $$
 :::
 :::
 
-Observera att man i Geogebra enkelt kan växla mellan exakt och ungefärlig
-form med knapparna "$=$" och "$\approx$" utan att skriva om hela
-kommandot.
+Till höger om lösningarna i GeoGebra finns en knapp med tecknet $\approx$
+eller $=$. Med den växlar vi mellan exakt svar och decimaler, utan att skriva
+om kommandot.
 
-::: exempel "Exempel 4 — Funktionsvärde och ekvationslösning (Grund)"
+::: härledning "Tips om GeoGebra: läsa och skriva"
+**Decimaler**
+
+GeoGebra skriver decimalpunkt i stället för decimalkomma: 1.73 betyder 1,73.
+Även vi måste skriva punkt när vi matar in decimaltal. Från början visas två
+decimaler. Antalet ändras under **Inställningar** i menyn, i rutan **Antal
+decimaler**.
+
+**Namn framför svaren**
+
+GeoGebra sätter ett eget namn framför varje rad, till exempel `l1 =` eller
+`g(x) =`. Namnet hör inte till svaret.
+
+**Bråk och oändligheten**
+
+Bråk skrivs med snedstreck. Oändlighetstecknet $\infty$ får vi
+genom att skriva `infinity`.
+:::
+
+::: exempel "Exempel 4 — Funktionsvärde och ekvation (Grund)"
 hjälpmedel: geogebra
-**Funktionen $f(x) = x^3 - 4x^2$ är given. Med symbolhanterande hjälpmedel,
-bestäm<br>a) $f(7)$&emsp;&emsp;b) lösningen till $f(x) = 7$.**
+**Funktionen $f(x) = x^3 - 4x^2$ är given. Bestäm med symbolhanterande
+hjälpmedel<br>a)&nbsp;$f(7)$<br>b)&nbsp;lösningen till ekvationen $f(x) = 7$ med två decimaler.**
 
 ::: handskrift
 typ: casfunktion
 :::
 
 ::: textlosning
-**a)** Vi definierar funktionen genom att skriva $f(x) = x^3 - 4x^2$ i
-Geogebras inmatningsfält. Därefter skriver vi $f(7)$ på raden under och får
-vårt värde.
+**a)** Först skriver vi in funktionen på en egen rad. Sedan skriver vi $f(7)$
+på nästa rad.
 
 $$
 \begin{aligned}
@@ -139,16 +165,15 @@ $$
 \end{aligned}
 $$
 
-**Svar:** $147$
+**Svar:** $f(7) = 147$
 
-**b)** Vi definierar funktionen precis som i a). På raden under väljer vi
-kommandot *Lös( Ekvation )* och skriver $f(x) = 7$ (eller bara $f = 7$) i
-parentesen.
+**b)** Funktionen är redan inskriven, så ekvationen kan skrivas $f(x) = 7$.
+Svaret ska ha decimaler, och därför använder vi *NLös*.
 
 $$
 \begin{aligned}
-&\text{Lös}(f = 7) \\
-&=\ \{x = 4{,}36705\}
+&\text{NLös}(f(x) = 7) \\[2pt]
+&\approx\ \{x = 4{,}37\}
 \end{aligned}
 $$
 
@@ -156,7 +181,11 @@ $$
 :::
 :::
 
-::: exempel "Exempel 5 — Gränsvärde (Grund)"
+Vissa ekvationer har ingen lösning som går att skriva på ett enkelt sätt med
+rottecken. Då svarar GeoGebra med decimaler även när vi använder kommandot
+*Lös*. Ekvationen i exempel 4b är en sådan.
+
+::: exempel "Exempel 5 — Bestäm ett gränsvärde (Grund)"
 hjälpmedel: geogebra
 **Bestäm $\displaystyle\lim_{x \to \infty} \frac{3x + 2}{x - 1}$ med
 symbolhanterande hjälpmedel.**
@@ -166,48 +195,62 @@ typ: casgransvarde
 :::
 
 ::: textlosning
-I Geogebras inmatningsfält skriver vi "grän" och väljer
-*Gränsvärde( Funktion, Värde )* i menyn *Gränsvärde*. Vi skriver in
-uttrycket och det värde som variabeln går mot, och slår Enter.
+Vi använder kommandot *Gränsvärde*. I parentesen skriver vi först uttrycket,
+sedan ett kommatecken och sist det som $x$ går mot.
 
 $$
 \begin{aligned}
-&\text{Gränsvärde}\!\left(\frac{3x + 2}{x - 1},\ \infty\right) \\
-&\rightarrow\ 3
+&\text{Gränsvärde}\!\left(\frac{3x + 2}{x - 1},\ \infty\right) \\[2pt]
+&=\ 3
 \end{aligned}
 $$
-
-Oändlighetstecknet $\infty$ hittar du bland tangentbordets specialtecken,
-eller genom att skriva "infinity".
 
 **Svar:** $3$
 :::
 :::
 
+::: förklaring "Förklaring — Fler bokstäver än *x*"
+Står det en konstant i uttrycket, till exempel $a$ i
+$\dfrac{ax^2 + 3x}{2x^2 - 5}$, fungerar inte det vanliga inmatningsfältet.
+GeoGebra ger då $a$ ett talvärde och räknar med det talet.
+
+I GeoGebras **CAS-fönster** räknar programmet med $a$ som en bokstav. Klicka på
+menyknappen (de tre strecken uppe till höger), välj **Perspektiv** och sedan
+**CAS**. Kommandona är desamma som förut, men tänk på detta:
+
+- Ska vi lösa ut $x$ ur en ekvation med flera bokstäver anger vi det sist i
+  parentesen: `Lös(x^2=a, x)`.
+- En funktion skrivs in med kolon före likhetstecknet: `f(x):=x^3-4x^2`.
+
+Förkortningen CAS kommer från engelskans *computer algebra system*, ett
+datorprogram som räknar med bokstavsuttryck.
+:::
+
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Vad hjälpmedlet gör"
-- Ett **symbolhanterande hjälpmedel** räknar inte bara med tal utan också med bokstavsuttryck.
-- Geogebra är ett sådant verktyg och klarar förenkling, faktorisering, ekvationer och gränsvärden.
+- Ett **symbolhanterande hjälpmedel** räknar med bokstavsuttryck, inte bara med tal.
+- GeoGebra är ett sådant hjälpmedel.
+- Kommandot skrivs i inmatningsfältet, och svaret visas på raden under.
 :::
 
-::: sampunkt "Kommandon"
-- Utveckla( Uttryck ) och Förenkla( Funktion ) skriver om uttrycket.
-- Faktorisera( Polynom ) ger faktorerna.
-- Gränsvärde( Funktion, Värde ) ger gränsvärdet. Skriv "infinity" för $\infty$.
+::: sampunkt "Uttryck och gränsvärden"
+- **Förenkla**(uttryck) förenklar.
+- **Utveckla**(uttryck) multiplicerar ihop parenteser.
+- **Faktorisera**(polynom) skriver polynomet som en produkt.
+- **Gränsvärde**(uttryck, värde) ger gränsvärdet. Skriv infinity för $\infty$.
 :::
 
-::: sampunkt "Exakt eller närmevärde"
-- **Lös( Ekvation )** ger **exakt** svar med symboler, till exempel $x = \sqrt{3}$.
-- **NLös( Ekvation )** ger ett **numeriskt** svar med decimaler.
-- Knapparna $=$ och $\approx$ växlar mellan formerna utan att kommandot skrivs om.
+::: sampunkt "Ekvationer"
+- **Lös**(ekvation) ger exakta svar, till exempel $x = \sqrt{3}$.
+- **NLös**(ekvation) ger svar med decimaler, till exempel $x \approx 1{,}73$.
+- Knappen $\approx$ eller $=$ växlar mellan de två formerna.
 :::
 
 ::: sampunkt "Funktioner"
-- Definiera funktionen på en egen rad, till exempel $f(x) = x^3 - 4x^2$.
-- Skriv sedan $f(7)$ för funktionsvärdet.
-- Skriv Lös($f = 7$) för att lösa ekvationen $f(x) = 7$.
-- Avrunda själv till lämpligt antal decimaler i svaret.
+- Skriv först in funktionen på en egen rad, till exempel $f(x) = x^3 - 4x^2$.
+- Skriv sedan $f(7)$ för att få funktionsvärdet.
+- Skriv NLös($f(x) = 7$) för att lösa ekvationen $f(x) = 7$.
 :::
 
 :::

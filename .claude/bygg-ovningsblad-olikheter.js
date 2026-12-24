@@ -135,18 +135,18 @@ const NIVAER = [
             los: p(GRANS) + k('x^2 = 9') + k('x = \\pm\\sqrt{9}') + k('x = \\pm 3') +
               p('Vi prövar ett värde mellan gränserna: $x = 0$ ger $0 < 9$, sant. Utanför, till exempel $x = 4$, ger $16 < 9$, falskt. Gränserna ingår inte eftersom tecknet är $<$:') +
               tallinje({ min: -5, max: 5, punkter: [{ x: -3 }, { x: 3 }], delar: [{ fran: -3, till: 3 }] }) + sv('$-3 < x < 3$') },
-          { q: 'x^2 \\geq 16', svar: '$x \\leq -4$ och $x \\geq 4$', test: () => lika(x => x * x >= 16, x => x <= -4 || x >= 4),
+          { q: 'x^2 \\geq 16', svar: '$x \\leq -4$ eller $x \\geq 4$', test: () => lika(x => x * x >= 16, x => x <= -4 || x >= 4),
             los: p(GRANS) + k('x^2 = 16') + k('x = \\pm\\sqrt{16}') + k('x = \\pm 4') +
               p('$x = 0$ ger $0 \\geq 16$, falskt, så mittdelen ingår inte. $x = 5$ ger $25 \\geq 16$ och $x = -5$ ger $25 \\geq 16$, sant på båda sidor. Gränserna ingår eftersom tecknet är $\\geq$:') +
-              tallinje({ min: -6, max: 6, punkter: [{ x: -4, fylld: true }, { x: 4, fylld: true }], delar: [{ fran: -Infinity, till: -4 }, { fran: 4, till: Infinity }] }) + sv('$x \\leq -4$ och $x \\geq 4$') },
+              tallinje({ min: -6, max: 6, punkter: [{ x: -4, fylld: true }, { x: 4, fylld: true }], delar: [{ fran: -Infinity, till: -4 }, { fran: 4, till: Infinity }] }) + sv('$x \\leq -4$ eller $x \\geq 4$') },
           { q: 'x^2 \\leq 25', svar: '$-5 \\leq x \\leq 5$', test: () => lika(x => x * x <= 25, x => -5 <= x && x <= 5),
             los: p(GRANS) + k('x^2 = 25') + k('x = \\pm\\sqrt{25}') + k('x = \\pm 5') +
               p('$x = 0$ ger $0 \\leq 25$, sant. Lösningen ligger mellan gränserna, och gränserna ingår:') +
               tallinje({ min: -6, max: 6, punkter: [{ x: -5, fylld: true }, { x: 5, fylld: true }], delar: [{ fran: -5, till: 5 }] }) + sv('$-5 \\leq x \\leq 5$') },
-          { q: '2x^2 > 50', svar: '$x < -5$ och $x > 5$', test: () => lika(x => 2 * x * x > 50, x => x < -5 || x > 5),
+          { q: '2x^2 > 50', svar: '$x < -5$ eller $x > 5$', test: () => lika(x => 2 * x * x > 50, x => x < -5 || x > 5),
             los: p('Vi dividerar först med 2:') + delat('2x^2', '50', '2', '>') + k('x^2 > 25') + p(GRANS) + k('x^2 = 25') + k('x = \\pm\\sqrt{25}') + k('x = \\pm 5') +
               p('$x = 0$ ger $0 > 25$, falskt. Lösningen ligger utanför gränserna, och gränserna ingår inte:') +
-              tallinje({ min: -7, max: 7, punkter: [{ x: -5 }, { x: 5 }], delar: [{ fran: -Infinity, till: -5 }, { fran: 5, till: Infinity }] }) + sv('$x < -5$ och $x > 5$') },
+              tallinje({ min: -7, max: 7, punkter: [{ x: -5 }, { x: 5 }], delar: [{ fran: -Infinity, till: -5 }, { fran: 5, till: Infinity }] }) + sv('$x < -5$ eller $x > 5$') },
         ],
       },
       {
@@ -187,10 +187,10 @@ const NIVAER = [
               k('-3 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} < 2x + 1 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1} \\leq 7 \\mathbin{\\boldsymbol{-}} \\boldsymbol{1}') + k('-4 < 2x \\leq 6') +
               k('\\frac{-4}{\\boldsymbol{2}} < \\frac{2x}{\\boldsymbol{2}} \\leq \\frac{6}{\\boldsymbol{2}}') + k('-2 < x \\leq 3') +
               tallinje({ min: -4, max: 5, punkter: [{ x: -2 }, { x: 3, fylld: true }], delar: [{ fran: -2, till: 3 }] }) + sv('$-2 < x \\leq 3$') },
-          { q: 'x^2 - 7 > 2', svar: '$x < -3$ och $x > 3$', test: () => lika(x => x * x - 7 > 2, x => x < -3 || x > 3),
+          { q: 'x^2 - 7 > 2', svar: '$x < -3$ eller $x > 3$', test: () => lika(x => x * x - 7 > 2, x => x < -3 || x > 3),
             los: plus('x^2 - 7', '2', '7', '>') + k('x^2 > 9') + p(GRANS) + k('x^2 = 9') + k('x = \\pm\\sqrt{9}') + k('x = \\pm 3') +
               p('$x = 0$ ger $-7 > 2$, falskt. Lösningen ligger utanför gränserna:') +
-              tallinje({ min: -5, max: 5, punkter: [{ x: -3 }, { x: 3 }], delar: [{ fran: -Infinity, till: -3 }, { fran: 3, till: Infinity }] }) + sv('$x < -3$ och $x > 3$') },
+              tallinje({ min: -5, max: 5, punkter: [{ x: -3 }, { x: 3 }], delar: [{ fran: -Infinity, till: -3 }, { fran: 3, till: Infinity }] }) + sv('$x < -3$ eller $x > 3$') },
           { q: '(x - 1)^2 < 16', svar: '$-3 < x < 5$', test: () => lika(x => (x - 1) ** 2 < 16, x => -3 < x && x < 5),
             los: p(GRANS) + k('(x - 1)^2 = 16') + k('x - 1 = \\pm\\sqrt{16}') + k('x - 1 = \\pm 4') +
               p('Två fall: $x - 1 = 4$ ger $x = 5$, och $x - 1 = -4$ ger $x = -3$. Gränserna ligger alltså inte symmetriskt kring noll.') +
@@ -199,10 +199,10 @@ const NIVAER = [
           { q: '3x^2 + 5 \\leq 32', svar: '$-3 \\leq x \\leq 3$', test: () => lika(x => 3 * x * x + 5 <= 32 + 1e-9, x => -3 <= x && x <= 3),
             los: minus('3x^2 + 5', '32', '5', '\\leq') + k('3x^2 \\leq 27') + delat('3x^2', '27', '3', '\\leq') + k('x^2 \\leq 9') + p(GRANS) + k('x^2 = 9') + k('x = \\pm\\sqrt{9}') + k('x = \\pm 3') +
               p('$x = 0$ ger $5 \\leq 32$, sant. Lösningen ligger mellan gränserna, och gränserna ingår.') + sv('$-3 \\leq x \\leq 3$') },
-          { q: '-2x^2 + 8 < 0', svar: '$x < -2$ och $x > 2$', test: () => lika(x => -2 * x * x + 8 < 0, x => x < -2 || x > 2),
+          { q: '-2x^2 + 8 < 0', svar: '$x < -2$ eller $x > 2$', test: () => lika(x => -2 * x * x + 8 < 0, x => x < -2 || x > 2),
             los: minus('-2x^2 + 8', '0', '8', '<') + k('-2x^2 < -8') + delat('-2x^2', '-8', '-2', '>') + obs() + k('x^2 > 4') +
               p(GRANS) + k('x^2 = 4') + k('x = \\pm\\sqrt{4}') + k('x = \\pm 2') +
-              p('$x = 0$ ger $8 < 0$ i den ursprungliga olikheten, falskt. Lösningen ligger utanför gränserna.') + sv('$x < -2$ och $x > 2$') },
+              p('$x = 0$ ger $8 < 0$ i den ursprungliga olikheten, falskt. Lösningen ligger utanför gränserna.') + sv('$x < -2$ eller $x > 2$') },
         ],
       },
       {

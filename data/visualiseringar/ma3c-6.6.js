@@ -1,660 +1,268 @@
-/* ma3c-6.6.js — visualisering: "Sinussatsen på den omskrivna cirkeln".
- * Hör till ma3c-6.6 (Sinussatsen) och ma3c-6.8 (Tillämpningar av
- * triangelsatserna).
+/* ma3c-6.6.js: visualiseringen "Sinussatsen".
  *
- * Kärninsikt: kvoten a/sin A är densamma för alla tre hörnparen i en
- * triangel — och den kvoten är inget mindre än diametern hos den cirkel
- * triangeln är inskriven i (2R). Randvinkelsatsen (ma2c-4.11) ligger bakom:
- * en sida är en korda, dess motstående vinkel är en randvinkel som står på
- * bågen mellan de två andra hörnen, och kordans längd ges av 2R·sin(vinkeln).
- *
- * Beteckningar följer ma3c-6.6.md/ma3c-6.8.md exakt: triangel ABC, sidan a
- * motstående A, b motstående B, c motstående C. Formen som ställs upp är
- * den alternativa (samma som Exempel 1): a/sin A = b/sin B = c/sin C.
- * Startläget (A = 80°, B = 30°, C = 70°, R = 5,0) återger Exempel 1:s
- * vinklar (A = 180° − 30° − 70° = 80°).
- *
- * Tre steg (lager):
- *   1. Tre kvoter, samma tal  — triangel inskriven i cirkeln, hörnen A, B, C
- *                                dragbara på randen. Tre färgkodade
- *                                KaTeX-rader visar att alla tre kvoter är
- *                                lika. Gissa-först i instruktionen.
- *   2. Dra ett hörn           — + färgade bågar på cirkelranden som binder
- *                                varje sida/vinkel-par till sin motstående
- *                                båge (kopplingen till randvinkelsatsen).
- *   3. Konstanten är diametern — + medelpunkten O och en diameterlinje,
- *                                R-glidare, kvotraderna kompletteras med
- *                                "= 2R". Not: utblick bortom genomgången.
- *
- * 2R (den omskrivna cirkelns diameter) nämns INTE i ma3c-6.6.md/ma3c-6.8.md
- * — steg 3 presenteras därför uttryckligen som en utblick, inte som
- * facit-repetition av genomgången.
- *
- * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
- * ma2c-4.11/ma3c-2.3). API: window.VISUALISERINGAR['<id>'] = { mount }.
- */
+ * Läge 1, Lika kvoter: eleven drar i hörnen och ser att sidan delad med
+ * sinus för den motstående vinkeln ger samma värde för alla tre sidorna.
+ * Läge 2, En eller två trianglar: vinkeln B och sidan a = 10 cm ligger fast.
+ * Sidan b går från C ned mot linjen och når den i ingen, en eller två punkter
+ * (samma figur som i genomgången, exempel 2 och 3).
+ * Kortet har klassen vis-stortext (se vis-smal.js). */
 (function () {
     'use strict';
+    var W = 370, H = 250, COL = { ink: '#1f2530', a: '#2563c9', b: '#c8324a', c: '#2d6a34', svag: '#8a8f98' };
+    var SIDA = 10, U = 16, B0 = [32, 206];
 
-    // ── Sifferformatering (svensk: komma, exakt/avrundat noll → "0",
-    //    trimmar överflödiga nollor — samma helper som övriga moduler) ────
-    function fmt(v, decimals) {
-        if (!isFinite(v)) return '–';
-        var d = decimals == null ? 2 : decimals;
+    var NS = 'http://www.w3.org/2000/svg';
+
+    function rad(d) { return d * Math.PI / 180; }
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function tal(v, d) {
         var s = v.toFixed(d);
         if (parseFloat(s) === 0) return '0';
-        if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
-        return s.replace('.', ',');
+        if (s.indexOf('.') > 0) s = s.replace(/\.?0+$/, '');
+        return s;
     }
-    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
-    function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-
-    var SVGNS = 'http://www.w3.org/2000/svg';
-    function svgEl(name, attrs) {
-        var el = document.createElementNS(SVGNS, name);
-        if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
-        return el;
+    function tex(v, d) { return tal(v, d).replace('.', '{,}'); }
+    function eq(v) { return Math.abs(v - Math.round(v * 10) / 10) < 1e-7 ? '=' : '\\approx'; }
+    function farg(col, t) { return '\\textcolor{' + col + '}{' + t + '}'; }
+    function kat(d, t) {
+        if (window.katex) { try { window.katex.render(t, d, { throwOnError: false }); return; } catch (e) { /* som text */ } }
+        d.textContent = t;
     }
-    // Text med kursiva variabler: delar märkta med * i arrayen blir italic.
-    function svgVarText(attrs, parts) {
-        var el = svgEl('text', attrs);
-        for (var i = 0; i < parts.length; i++) {
-            var p = parts[i];
-            var italic = p.charAt(0) === '*';
-            var t = svgEl('tspan', italic ? { 'font-style': 'italic' } : {});
-            t.textContent = italic ? p.slice(1) : p;
-            el.appendChild(t);
-        }
-        return el;
+    function mk(namn, a, text) {
+        var e = document.createElementNS(NS, namn);
+        for (var k in a) e.setAttribute(k, a[k]);
+        if (text != null) e.textContent = text;
+        return e;
     }
-    function katexInto(div, tex) {
-        if (window.katex) {
-            try { window.katex.render(tex, div, { throwOnError: false, displayMode: false }); return; }
-            catch (e) { /* fall igenom */ }
-        }
-        div.textContent = tex.replace(/\{,\}/g, ',');
-    }
-
-    // ── Vinkelgeometri (grader, atan2-konvention: 0°=höger, 90°=ned) ──────
-    function normDeg(a) { a = a % 360; if (a < 0) a += 360; return a; }
-    function shortSignedDiff(a, b) {
-        var d = normDeg(b - a);
-        if (d > 180) d -= 360;
+    function div(cls, parent) {
+        var d = document.createElement('div');
+        d.className = cls;
+        parent.appendChild(d);
         return d;
     }
-    function pt(cx, cy, r, angleDeg) {
-        var rad = angleDeg * Math.PI / 180;
-        return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    function knapp(parent, text, fn, cls) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = cls || 'lab-btn'; b.innerHTML = text;
+        b.addEventListener('click', fn);
+        parent.appendChild(b);
+        return b;
     }
-    // Sweep-/large-arc-flaggor: sidan väljs explicit via goForward (samma
-    // som ma2c-4.11 — behövs för bågar där vilken sida som saknar den tredje
-    // punkten avgör riktningen, t.ex. exakt vid en diameter).
-    function arcSideFlags(a1, a2, goForward) {
-        var d = normDeg(a2 - a1);
-        if (goForward) return { laf: d > 180 ? 1 : 0, sf: 1 };
-        var back = 360 - d;
-        return { laf: back > 180 ? 1 : 0, sf: 0 };
-    }
-    function arcPathSide(cx, cy, r, a1, a2, goForward) {
-        var f = arcSideFlags(a1, a2, goForward);
-        var p1 = pt(cx, cy, r, a1), p2 = pt(cx, cy, r, a2);
-        return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) + ' A ' + r + ' ' + r +
-            ' 0 ' + f.laf + ' ' + f.sf + ' ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
-    }
-    // Korta vägens vinkelbåge (för en triangels inre vinklar, alltid < 180°).
-    function arcFlagsShort(angle1, angle2) {
-        var cw = normDeg(angle2 - angle1);
-        return cw <= 180 ? { laf: 0, sf: 1 } : { laf: 0, sf: 0 };
-    }
-    function arcPathShort(cx, cy, r, a1, a2) {
-        var f = arcFlagsShort(a1, a2);
-        var p1 = pt(cx, cy, r, a1), p2 = pt(cx, cy, r, a2);
-        return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) + ' A ' + r + ' ' + r +
-            ' 0 ' + f.laf + ' ' + f.sf + ' ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
-    }
-    function bisectorShort(a1, a2) { return normDeg(a1 + shortSignedDiff(a1, a2) / 2); }
-    // Anchor/dy för en radiellt placerad etikett i riktningen angleDeg.
-    function radialAnchor(angleDeg) {
-        var rad = angleDeg * Math.PI / 180;
-        var cx = Math.cos(rad), cy = Math.sin(rad);
-        var anchor = cx > 0.35 ? 'start' : (cx < -0.35 ? 'end' : 'middle');
-        var dy = cy > 0.35 ? 13 : (cy < -0.35 ? -8 : 4.5);
-        return { anchor: anchor, dy: dy };
-    }
-    // Vinkeln vid X som ser kordan mellan Y och Z (randvinkelsatsens
-    // grundformel — samma logik som ma2c-4.11:s computeGeometry, generell
-    // för valfritt hörnval).
-    function vertexAngle(aX, aY, aZ) {
-        var d = normDeg(aZ - aY);
-        var isXOnForwardArc = normDeg(aX - aY) < d;
-        var centralUse = isXOnForwardArc ? (360 - d) : d;
-        return centralUse / 2;
-    }
-    // Cirkelbågen YZ som INTE innehåller X ("den gemensamma bågen" för
-    // sidan/vinkelparet vid X).
-    function oppositeArcPath(r, aX, aY, aZ) {
-        var d = normDeg(aZ - aY);
-        var isXOnForwardArc = normDeg(aX - aY) < d;
-        return arcPathSide(O.x, O.y, r, aY, aZ, !isXOnForwardArc);
-    }
-    // Bredaste lediga luckan mellan tre vinklar (för att placera
-    // diametermåttet i fri yta, oavsett hur hörnen är dragna).
-    function widestGapMid(angles) {
-        var arr = angles.slice().sort(function (x, y) { return x - y; });
-        var n = arr.length, bestGap = -1, bestMid = 0;
-        for (var i = 0; i < n; i++) {
-            var a1 = arr[i];
-            var a2 = i + 1 < n ? arr[i + 1] : arr[0] + 360;
-            var gap = a2 - a1;
-            if (gap > bestGap) { bestGap = gap; bestMid = normDeg(a1 + gap / 2); }
+    /* vinkelbåge i hörnet P, från riktningen mot Q till riktningen mot R */
+    function bage(svg, P, Q, R, r, col, w) {
+        var a = Math.atan2(P[1] - Q[1], Q[0] - P[0]), b = Math.atan2(P[1] - R[1], R[0] - P[0]), d = b - a;
+        while (d > Math.PI) d -= 2 * Math.PI;
+        while (d < -Math.PI) d += 2 * Math.PI;
+        if (Math.abs(Math.abs(d) - Math.PI / 2) < 1e-6) {
+            var s = r * 0.62, p = [P[0] + s * Math.cos(a), P[1] - s * Math.sin(a)], q = [P[0] + s * Math.cos(b), P[1] - s * Math.sin(b)];
+            svg.appendChild(mk('path', { d: 'M' + p.join(' ') + ' L' + (p[0] + q[0] - P[0]) + ' ' + (p[1] + q[1] - P[1]) + ' L' + q.join(' '), fill: 'none', stroke: col, 'stroke-width': w || 1.6 }));
+            return;
         }
-        return bestMid;
+        svg.appendChild(mk('path', { d: 'M' + (P[0] + r * Math.cos(a)).toFixed(1) + ' ' + (P[1] - r * Math.sin(a)).toFixed(1) + ' A' + r + ' ' + r + ' 0 0 ' + (d > 0 ? 0 : 1) + ' ' + (P[0] + r * Math.cos(b)).toFixed(1) + ' ' + (P[1] - r * Math.sin(b)).toFixed(1), fill: 'none', stroke: col, 'stroke-width': w || 1.6 }));
     }
-    function arrowHeadPoints(tipX, tipY, dirDeg, len, half) {
-        var rad = dirDeg * Math.PI / 180;
-        var bx = tipX - len * Math.cos(rad), by = tipY - len * Math.sin(rad);
-        var perp = rad + Math.PI / 2;
-        var p1x = bx + half * Math.cos(perp), p1y = by + half * Math.sin(perp);
-        var p2x = bx - half * Math.cos(perp), p2y = by - half * Math.sin(perp);
-        return tipX.toFixed(1) + ',' + tipY.toFixed(1) + ' ' +
-            p1x.toFixed(1) + ',' + p1y.toFixed(1) + ' ' +
-            p2x.toFixed(1) + ',' + p2y.toFixed(1);
+    function linje(svg, p, q, col, w, streck) {
+        var a = { x1: p[0], y1: p[1], x2: q[0], y2: q[1], stroke: col, 'stroke-width': w, 'stroke-linecap': 'round' };
+        if (streck) { a['stroke-dasharray'] = streck; a['stroke-linecap'] = 'butt'; }
+        svg.appendChild(mk('line', a));
     }
-
-    // ── Färger (per hörnpar: sida ↔ motstående vinkel ↔ motstående båge) ──
-    var COL = {
-        ink: '#1f2530',
-        a: '#4a7d3a',      // sida a / vinkel A — grön
-        b: '#c8324a',      // sida b / vinkel B — röd/accent
-        c: '#2563c9',      // sida c / vinkel C — blå
-        dash: 'rgba(31,37,48,0.45)'
-    };
-
-    var MIN_GAP = 25;   // minsta vinkelavstånd (grader) mellan A, B, C
-
-    // ── Scen-geometri (fast pixelradie — R-glidaren skalar bara talen) ────
-    var W = 560, H = 410;
-    var O = { x: 280, y: 200 }, R = 140;
-    var ANG_R = 34, LABEL_R = R + 24, HIT_R = 18, DOT_R = 4.5;
-
-    function mount(el) {
-        // ── Tillstånd ─────────────────────────────────────────────────────
-        // Startläge: A = 80°, B = 30°, C = 70° — samma vinklar som
-        // Exempel 1 i genomgången (A = 180° − 30° − 70°).
-        var state = { aA: 250, aB: 30, aC: 190, Rw: 5.0, step: 1, interacted: false };
-        var dragging = null;   // 'A' | 'B' | 'C' | null
-
-        // ── DOM-skelett ───────────────────────────────────────────────────
-        var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
-
-        var title = document.createElement('div');
-        title.className = 'lab-graf-title';
-        title.textContent = 'Sinussatsen på den omskrivna cirkeln';
-        card.appendChild(title);
-
-        var stepsRow = document.createElement('div');
-        stepsRow.className = 'lab-vis-steps';
-        card.appendChild(stepsRow);
-
-        var instr = document.createElement('div');
-        instr.className = 'lab-vis-instr';
-        card.appendChild(instr);
-
-        var scene = document.createElement('div');
-        scene.className = 'lab-graf-scene lab-vis-scene';
-        card.appendChild(scene);
-
-        var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
-            'font-family': 'DM Sans, system-ui, sans-serif',
-            role: 'img',
-            'aria-label': 'Interaktiv figur: en triangel ABC inskriven i en cirkel. ' +
-                'Dra hörnen A, B och C längs cirkelranden och se sidorna a, b, c samt ' +
-                'vinklarna A, B, C ändras, medan kvoten mellan en sida och sinus för ' +
-                'dess motstående vinkel förblir densamma.'
+    /* delar som börjar med * blir kursiva */
+    function text(svg, x, y, delar, col, ank) {
+        var t = mk('text', { x: x.toFixed(1), y: y.toFixed(1), 'font-size': 16, fill: col, 'text-anchor': ank || 'middle' });
+        delar.forEach(function (d) {
+            t.appendChild(mk('tspan', d.charAt(0) === '*' ? { 'font-style': 'italic' } : {}, d.replace(/^\*/, '')));
         });
+        svg.appendChild(t);
+    }
+    /* sidans namn, utanför triangeln (R är det tredje hörnet) */
+    function sidnamn(svg, P, Q, R, delar, col, avst) {
+        var m = [(P[0] + Q[0]) / 2, (P[1] + Q[1]) / 2], n = [P[1] - Q[1], Q[0] - P[0]], l = Math.hypot(n[0], n[1]);
+        n = [n[0] / l, n[1] / l];
+        if ((R[0] - m[0]) * n[0] + (R[1] - m[1]) * n[1] > 0) n = [-n[0], -n[1]];
+        text(svg, m[0] + n[0] * avst, m[1] + n[1] * avst + 5, delar, col, n[0] > 0.5 ? 'start' : n[0] < -0.5 ? 'end' : 'middle');
+    }
+    /* namnet på hörnet P, bort från triangelns mitt M */
+    function hornnamn(svg, P, M, delar, col) {
+        var l = Math.hypot(P[0] - M[0], P[1] - M[1]);
+        text(svg, P[0] + (P[0] - M[0]) / l * 18, P[1] + (P[1] - M[1]) / l * 18 + 5, delar, col);
+    }
+    function glidare(ctr, o) {
+        var rd = div('lab-graf-row', ctr), lbl = document.createElement('label');
+        lbl.className = 'lab-graf-lbl';
+        var em = document.createElement('em'); em.textContent = o.namn; em.style.color = o.col; lbl.appendChild(em);
+        var sl = document.createElement('input'), falt = document.createElement('input');
+        sl.type = 'range'; sl.className = 'lab-graf-slider';
+        falt.type = 'number'; falt.className = 'lab-graf-num';
+        [sl, falt].forEach(function (x) { x.min = o.min; x.max = o.max; x.step = o.steg; x.setAttribute('aria-label', o.aria); });
+        lbl.appendChild(sl); rd.appendChild(lbl); rd.appendChild(falt);
+        function satt(v, fran) {
+            if (!isFinite(v)) return;
+            o.satt(clamp(Math.round(v / o.steg) * o.steg, o.min, o.max), fran);
+        }
+        sl.addEventListener('input', function () { satt(parseFloat(sl.value)); });
+        falt.addEventListener('input', function () { satt(parseFloat(falt.value), falt); });
+        falt.addEventListener('blur', function () { falt.value = String(o.las()); });
+        return function (fran) {
+            sl.value = o.las();
+            if (fran !== falt) falt.value = String(o.las());
+            var p = (o.las() - o.min) / (o.max - o.min) * 100;
+            sl.style.background = 'linear-gradient(to right, ' + o.col + ' ' + p + '%, rgba(15,22,32,0.22) ' + p + '%)';
+        };
+    }
+    /* scen med dragbara punkter: grepp(P, fn) kallar fn(x, y) under draget */
+    function skapaScen(parent, W, H, aria) {
+        var scen = div('lab-graf-scene lab-vis-scene', parent), dra = null;
+        var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, width: 480, height: Math.round(480 * H / W),
+            'font-family': 'DM Sans, system-ui, sans-serif', role: 'img', 'aria-label': aria });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
-        scene.appendChild(svg);
-
-        var legend = document.createElement('div');
-        legend.className = 'lab-vis-legend';
-        card.appendChild(legend);
-
-        var formelA = document.createElement('div');
-        formelA.className = 'lab-vis-formel';
-        formelA.style.color = COL.a;
-        card.appendChild(formelA);
-
-        var formelB = document.createElement('div');
-        formelB.className = 'lab-vis-formel';
-        formelB.style.color = COL.b;
-        card.appendChild(formelB);
-
-        var formelC = document.createElement('div');
-        formelC.className = 'lab-vis-formel';
-        formelC.style.color = COL.c;
-        card.appendChild(formelC);
-
-        var note = document.createElement('div');
-        note.className = 'lab-vis-note';
-        card.appendChild(note);
-
-        var actions = document.createElement('div');
-        actions.className = 'lab-vis-actions';
-        card.appendChild(actions);
-
-        var controls = document.createElement('div');
-        controls.className = 'lab-graf-controls';
-        card.appendChild(controls);
-
-        var foot = document.createElement('div');
-        foot.className = 'lab-graf-foot';
-        card.appendChild(foot);
-
-        el.innerHTML = '';
-        el.appendChild(card);
-
-        // ── Steg-knappar ──────────────────────────────────────────────────
-        var STEPS = [
-            { n: 1, label: '1 · Tre kvoter, samma tal' },
-            { n: 2, label: '2 · Dra ett hörn' },
-            { n: 3, label: '3 · Konstanten är diametern' }
-        ];
-        var INSTR = {
-            1: 'Tre olika sidor, tre olika vinklar. Gissa först: vilken sida hör ihop ' +
-               'med vilken vinkel, och vad skulle kunna vara lika mellan dem? Dra ' +
-               'hörnen <em>A</em>, <em>B</em> och <em>C</em> längs cirkeln och jämför ' +
-               'raderna nedanför.',
-            2: 'Dra ett hörn (testa <em>C</em>) längs cirkelranden. Triangelns form ' +
-               'ändras hela tiden — sidorna och vinklarna byter värde. Men de tre ' +
-               'kvoterna nedanför står stilla. De färgade bågarna på cirkelranden ' +
-               'visar varför: en sida är en korda, och dess motstående vinkel är en ' +
-               'randvinkel som står på just den bågen.',
-            3: 'Medelpunkten <em>O</em> och diameterlinjen avslöjar vad kvoten faktiskt ' +
-               'är. Dra <em>R</em>-glidaren och se alla tre kvoterna följa 2<em>R</em> ' +
-               'exakt — sambandet gäller för alla trianglar inskrivna i samma cirkel.'
-        };
-        var stepBtns = [];
-        STEPS.forEach(function (s) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'lab-vis-step';
-            b.textContent = s.label;
-            b.addEventListener('click', function () { state.step = s.n; update(); });
-            stepsRow.appendChild(b);
-            stepBtns.push(b);
-        });
-
-        // ── Legend ────────────────────────────────────────────────────────
-        function legendItem(color, html) {
-            var span = document.createElement('span');
-            var sw = document.createElement('span');
-            sw.className = 'swatch';
-            sw.style.borderTopColor = color;
-            span.appendChild(sw);
-            var txt = document.createElement('span');
-            txt.innerHTML = html;
-            span.appendChild(txt);
-            return span;
-        }
-        legend.appendChild(legendItem(COL.a, 'sida <em>a</em> / vinkel <em>A</em>'));
-        legend.appendChild(legendItem(COL.b, 'sida <em>b</em> / vinkel <em>B</em>'));
-        legend.appendChild(legendItem(COL.c, 'sida <em>c</em> / vinkel <em>C</em>'));
-
-        // ── Knapp: slumpa triangel ───────────────────────────────────────
-        var randomBtn = document.createElement('button');
-        randomBtn.type = 'button';
-        randomBtn.className = 'lab-btn';
-        randomBtn.textContent = 'Slumpa triangel';
-        randomBtn.addEventListener('click', function () {
-            var g1 = MIN_GAP + Math.random() * (360 - 3 * MIN_GAP);
-            var g2 = MIN_GAP + Math.random() * (360 - 2 * MIN_GAP - g1);
-            var offset = Math.random() * 360;
-            state.aA = Math.round(normDeg(offset));
-            state.aB = Math.round(normDeg(state.aA + g1));
-            state.aC = Math.round(normDeg(state.aB + g2));
-            state.interacted = true;
-            update();
-        });
-        actions.appendChild(randomBtn);
-
-        // ── R-glidare (endast relevant/synlig i steg 3) ──────────────────
-        var Rw = { min: 3.0, max: 8.0, step: 0.1 };
-        var rowRw = (function () {
-            var row = document.createElement('div');
-            row.className = 'lab-graf-row';
-            var lbl = document.createElement('label');
-            lbl.className = 'lab-graf-lbl';
-            var em = document.createElement('em');
-            em.textContent = 'R';
-            lbl.appendChild(em);
-            var slider = document.createElement('input');
-            slider.type = 'range';
-            slider.className = 'lab-graf-slider';
-            slider.min = Rw.min; slider.max = Rw.max; slider.step = Rw.step; slider.value = state.Rw;
-            slider.setAttribute('aria-label', 'Cirkelns radie R');
-            var field = document.createElement('input');
-            field.type = 'number';
-            field.className = 'lab-graf-num';
-            field.min = Rw.min; field.max = Rw.max; field.step = Rw.step; field.value = state.Rw;
-            field.setAttribute('inputmode', 'decimal');
-            field.setAttribute('aria-label', 'Cirkelns radie R');
-            function paint() {
-                var pct = clampNum((state.Rw - Rw.min) / (Rw.max - Rw.min) * 100, 0, 100);
-                slider.style.background = 'linear-gradient(to right, ' + COL.c + ' 0%, ' +
-                    COL.c + ' ' + pct + '%, rgba(15,22,32,0.22) ' + pct + '%, rgba(15,22,32,0.22) 100%)';
-            }
-            function apply(v, from) {
-                if (!isFinite(v)) return;
-                state.Rw = clampNum(v, Rw.min, Rw.max);
-                if (from !== 'slider') slider.value = state.Rw;
-                if (from !== 'field') field.value = fmt(state.Rw, 1).replace(',', '.');
-                paint();
-                update();
-            }
-            slider.addEventListener('input', function () { apply(parseFloat(slider.value), 'slider'); });
-            field.addEventListener('input', function () { apply(parseFloat(String(field.value).replace(',', '.')), 'field'); });
-            field.addEventListener('blur', function () {
-                field.value = fmt(state.Rw, 1).replace(',', '.');
-            });
-            paint();
-            lbl.appendChild(slider);
-            row.appendChild(lbl);
-            row.appendChild(field);
-            controls.appendChild(row);
-            return {
-                sync: function () {
-                    slider.value = state.Rw;
-                    field.value = fmt(state.Rw, 1).replace(',', '.');
-                    paint();
-                }
-            };
-        })();
-
-        // ── Återställ ─────────────────────────────────────────────────────
-        var reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'lab-graf-reset';
-        reset.textContent = 'Återställ';
-        reset.addEventListener('click', function () {
-            state.aA = 250; state.aB = 30; state.aC = 190;
-            state.Rw = 5.0; state.interacted = false;
-            rowRw.sync();
-            update();
-        });
-        foot.appendChild(reset);
-
-        // ── Drag ──────────────────────────────────────────────────────────
-        function clampAgainst(angle, others) {
-            others.forEach(function (oa) {
-                var diff = shortSignedDiff(oa, angle);
-                if (Math.abs(diff) < MIN_GAP) {
-                    angle = normDeg(oa + (diff >= 0 ? MIN_GAP : -MIN_GAP));
-                }
-            });
-            return angle;
-        }
-        function clientToAngle(clientX, clientY) {
-            var r = svg.getBoundingClientRect();
-            var px = (clientX - r.left) * W / r.width;
-            var py = (clientY - r.top) * H / r.height;
-            return normDeg(Math.atan2(py - O.y, px - O.x) * 180 / Math.PI);
-        }
+        svg.style.touchAction = 'none';
+        scen.appendChild(svg);
         svg.addEventListener('pointermove', function (e) {
-            if (!dragging) return;
-            var raw = Math.round(clientToAngle(e.clientX, e.clientY));
-            if (dragging === 'A') state.aA = clampAgainst(raw, [state.aB, state.aC]);
-            else if (dragging === 'B') state.aB = clampAgainst(raw, [state.aA, state.aC]);
-            else state.aC = clampAgainst(raw, [state.aA, state.aB]);
-            state.interacted = true;
-            update();
+            if (!dra) return;
+            var r = svg.getBoundingClientRect(), v = svg.viewBox.baseVal;
+            dra(v.x + (e.clientX - r.left) * v.width / r.width, v.y + (e.clientY - r.top) * v.height / r.height);
         });
-        function endDrag() { dragging = null; }
-        svg.addEventListener('pointerup', endDrag);
-        svg.addEventListener('pointercancel', endDrag);
-        function makeHit(label, angle) {
-            var p = pt(O.x, O.y, R, angle);
-            var hit = svgEl('circle', {
-                cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: HIT_R, fill: 'rgba(0,0,0,0)'
-            });
-            hit.style.cursor = 'grab';
-            hit.addEventListener('pointerdown', function (e) {
-                dragging = label;
-                try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+        function slapp() { dra = null; }
+        svg.addEventListener('pointerup', slapp);
+        svg.addEventListener('pointercancel', slapp);
+        svg.grepp = function (P, fn, col) {
+            svg.appendChild(mk('circle', { cx: P[0], cy: P[1], r: 7, fill: col }));
+            var g = mk('circle', { cx: P[0], cy: P[1], r: 24, fill: 'rgba(0,0,0,0)' });
+            g.style.cursor = 'grab';
+            g.addEventListener('pointerdown', function (e) {
+                dra = fn;
+                try { svg.setPointerCapture(e.pointerId); } catch (err) { /* äldre webbläsare */ }
                 e.preventDefault();
             });
-            return hit;
-        }
+            svg.appendChild(g);
+        };
+        return svg;
+    }
 
-        // ── Triangelns vinklar/sidor (heltalsgrader; C = 180° − A − B så
-        //    att vinkelsumman alltid blir exakt 180° i det som visas) ─────
-        function triangleGeometry() {
-            var Adisp = Math.round(vertexAngle(state.aA, state.aB, state.aC));
-            var Bdisp = Math.round(vertexAngle(state.aB, state.aA, state.aC));
-            var Cdisp = 180 - Adisp - Bdisp;
-            var Rw2 = state.Rw;
-            return {
-                Adisp: Adisp, Bdisp: Bdisp, Cdisp: Cdisp,
-                aVal: 2 * Rw2 * Math.sin(Adisp * Math.PI / 180),
-                bVal: 2 * Rw2 * Math.sin(Bdisp * Math.PI / 180),
-                cVal: 2 * Rw2 * Math.sin(Cdisp * Math.PI / 180),
-                kvot: 2 * Rw2
+    function mount(el) {
+        var lage = 1, horn, tva;
+        function borja() { horn = { A: [140, 46], B: [40, 206], C: [318, 206] }; tva = { v: 40, b: 7 }; }
+        borja();
+        el.innerHTML = '';
+        var card = div('lab-graf-card lab-vis vis-stortext', el);
+        div('lab-graf-title', card).textContent = 'Sinussatsen';
+        var steg = div('lab-vis-steps', card), instr = div('lab-vis-instr', card);
+        var svg = skapaScen(card, W, H, 'Triangeln ABC. Punkterna med stor prick går att dra.');
+        var f = [div('lab-vis-formel', card), div('lab-vis-formel', card), div('lab-vis-formel', card)];
+        var note = div('lab-vis-note', card), ctr = div('lab-graf-controls', card), foot = div('lab-graf-foot', card);
+        var flik = ['Lika kvoter', 'En eller två trianglar'].map(function (t, i) {
+            return knapp(steg, t, function () { lage = i + 1; allt(); }, 'lab-vis-step');
+        });
+        var rader = [
+            glidare(ctr, { namn: 'B', min: 30, max: 60, steg: 1, col: COL.ink, aria: 'Vinkeln B i grader',
+                las: function () { return tva.v; }, satt: function (v, fr) { tva.v = v; allt(fr); } }),
+            glidare(ctr, { namn: 'b', min: 4, max: 12, steg: 0.5, col: COL.b, aria: 'Sidan b i centimeter',
+                las: function () { return tva.b; }, satt: function (v, fr) { tva.b = v; allt(fr); } })
+        ];
+        knapp(foot, 'Börja om', function () { borja(); allt(); }, 'lab-graf-reset');
+
+        /* ---- läge 1 ---- */
+        function matt(h) {
+            function l(p, q) { return Math.hypot(p[0] - q[0], p[1] - q[1]) / 25; }
+            var a = l(h.B, h.C), b = l(h.A, h.C), c = l(h.A, h.B);
+            function v(x, y, z) { return Math.acos(clamp((y * y + z * z - x * x) / (2 * y * z), -1, 1)) * 180 / Math.PI; }
+            return { a: a, b: b, c: c, A: v(a, b, c), B: v(b, a, c), C: v(c, a, b) };
+        }
+        function flytta(namn) {
+            return function (x, y) {
+                var ny = { A: horn.A, B: horn.B, C: horn.C };
+                ny[namn] = [clamp(x, 28, W - 28), clamp(y, 30, H - 34)];
+                var m = matt(ny);
+                if (Math.min(m.A, m.B, m.C) < 20 || Math.min(m.a, m.b, m.c) < 2.4) return;
+                horn = ny; allt();
             };
         }
+        function rita1() {
+            var A = horn.A, B = horn.B, C = horn.C, M = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], m = matt(horn);
+            linje(svg, B, C, COL.a, 3); linje(svg, A, C, COL.b, 3); linje(svg, A, B, COL.c, 3);
+            bage(svg, A, B, C, 22, COL.a, 2.2); bage(svg, B, A, C, 24, COL.b, 2.2); bage(svg, C, A, B, 26, COL.c, 2.2);
+            sidnamn(svg, B, C, A, ['*a'], COL.a, 12); sidnamn(svg, A, C, B, ['*b'], COL.b, 12); sidnamn(svg, A, B, C, ['*c'], COL.c, 12);
+            [['A', COL.a], ['B', COL.b], ['C', COL.c]].forEach(function (h) {
+                svg.grepp(horn[h[0]], flytta(h[0]), h[1]);
+                hornnamn(svg, horn[h[0]], M, ['*' + h[0]], h[1]);
+            });
+            [['a', 'A'], ['b', 'B'], ['c', 'C']].forEach(function (p, i) {
+                var k = m[p[0]] / Math.sin(rad(m[p[1]]));
+                kat(f[i], farg(COL[p[0]], '\\dfrac{' + p[0] + '}{\\sin ' + p[1] + '}') + ' = \\dfrac{' + tex(m[p[0]], 1) + '\\ \\mathrm{cm}}{\\sin ' + tex(m[p[1]], 1) + '^\\circ} \\approx ' + tex(k, 1) + '\\ \\mathrm{cm}');
+            });
+            note.innerHTML = 'Kvoten är densamma för alla tre sidorna. Den längsta sidan ligger mitt emot den största vinkeln.';
+        }
 
-        // ── Rita en vinkelbåge vid ett hörn (eller rätvinkelsymbol) ───────
-        function drawVertexAngle(Xp, dirXY, dirXZ, angleDeg, color) {
-            var frag = [];
-            if (Math.abs(angleDeg - 90) < 0.5) {
-                var s = 14;
-                var q1 = pt(Xp.x, Xp.y, s, dirXY), q2 = pt(Xp.x, Xp.y, s, dirXZ);
-                var corner = { x: q1.x + q2.x - Xp.x, y: q1.y + q2.y - Xp.y };
-                frag.push(svgEl('polyline', {
-                    points: q1.x.toFixed(1) + ',' + q1.y.toFixed(1) + ' ' +
-                        corner.x.toFixed(1) + ',' + corner.y.toFixed(1) + ' ' +
-                        q2.x.toFixed(1) + ',' + q2.y.toFixed(1),
-                    fill: 'none', stroke: color, 'stroke-width': 2
-                }));
-            } else {
-                frag.push(svgEl('path', {
-                    d: arcPathShort(Xp.x, Xp.y, ANG_R, dirXY, dirXZ),
-                    fill: 'none', stroke: color, 'stroke-width': 2
-                }));
+        /* ---- läge 2 ---- */
+        function langdB(x, y) {
+            var C = hornC();
+            tva.b = clamp(Math.round(Math.hypot(x - C[0], y - C[1]) / U * 2) / 2, 4, 12);
+            allt();
+        }
+        function hornC() { return [B0[0] + SIDA * U * Math.cos(rad(tva.v)), B0[1] - SIDA * U * Math.sin(rad(tva.v))]; }
+        function rita2() {
+            var C = hornC(), h = SIDA * Math.sin(rad(tva.v)), b = tva.b, r = b * U, y = B0[1];
+            var rat = Math.abs(b - h) < 1e-9, ingen = !rat && b < h, d = ingen || rat ? 0 : Math.sqrt(b * b - h * h) * U;
+            var A1 = [C[0] + d, y], A2 = [C[0] - d, y], tvaTri = !ingen && !rat && b < SIDA;
+            linje(svg, B0, [W - 6, y], COL.ink, 1.8);
+            /* bågen som b:s ände följer */
+            var u = ingen || rat ? 24 : Math.acos(d / r) * 180 / Math.PI, fr = ingen || rat ? 270 - u : 180 + u - 8, ti = 540 - fr;
+            function pb(g) { return (C[0] + r * Math.cos(rad(g))).toFixed(1) + ' ' + (C[1] - r * Math.sin(rad(g))).toFixed(1); }
+            /* ryms inte hela bågen ritas bara en bit vid varje ände */
+            (C[1] + r < H - 3 ? [[fr, ti]] : tvaTri ? [[fr, fr + 16], [ti - 16, ti]] : [[ti - 16, ti]]).forEach(function (g) {
+                svg.appendChild(mk('path', { d: 'M' + pb(g[0]) + ' A' + r + ' ' + r + ' 0 0 0 ' + pb(g[1]), fill: 'none', stroke: COL.svag, 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }));
+            });
+            linje(svg, B0, C, COL.a, 3);
+            bage(svg, B0, [W, y], C, 26, COL.ink, 1.6);
+            var ner = [C[0], C[1] + r];
+            if (ingen) linje(svg, C, ner, COL.b, 3);
+            else {
+                if (tvaTri) linje(svg, C, A2, COL.b, 3);
+                linje(svg, C, A1, COL.b, 3);
             }
-            var bis = bisectorShort(dirXY, dirXZ);
-            var lp = pt(Xp.x, Xp.y, ANG_R + 17, bis);
-            var anc = radialAnchor(bis);
-            frag.push(svgVarText(
-                { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1),
-                  'font-size': 14, 'text-anchor': anc.anchor, fill: color },
-                [angleDeg + '°']));
-            return frag;
+            if (rat) bage(svg, A1, C, B0, 20, COL.ink, 1.6);
+            text(svg, 20, y + 20, ['*B'], COL.ink);
+            text(svg, C[0], C[1] - 10, ['*C'], COL.ink);
+            sidnamn(svg, B0, C, [W, y], ['*a'], COL.a, 10);
+            var N = ingen ? ner : A1;
+            text(svg, (C[0] + N[0]) / 2 + 11, (C[1] + N[1]) / 2 + 2, ['*b'], COL.b, 'start');
+            if (ingen) svg.grepp(ner, langdB, COL.b);
+            else {
+                svg.grepp(A1, langdB, COL.b);
+                text(svg, A1[0] + (d < 14 && tvaTri ? 12 : 0), y + 28, tvaTri ? ['*A', '₁'] : ['*A'], COL.ink);
+                if (tvaTri) { svg.grepp(A2, langdB, COL.b); text(svg, A2[0] - (d < 14 ? 12 : 0), y + 28, ['*A', '₂'], COL.ink); }
+            }
+            var s = SIDA * Math.sin(rad(tva.v)) / b;
+            kat(f[0], '\\sin A = \\dfrac{' + farg(COL.a, '10') + ' \\cdot \\sin ' + tva.v + '^\\circ}{' + farg(COL.b, tex(b, 1)) + '} ' + (Math.abs(s - Math.round(s * 1000) / 1000) < 1e-9 ? '=' : '\\approx') + ' ' + tex(s, 3));
+            f[1].style.display = f[2].style.display = ingen ? 'none' : '';
+            if (ingen) { note.innerHTML = 'Sidan <em>b</em> når inte ned till linjen. Sinusvärdet är större än 1, så det finns ingen triangel.'; return; }
+            var v1 = rat ? 90 : Math.asin(Math.min(1, s)) * 180 / Math.PI, v2 = 180 - v1;
+            if (Math.abs(v1 - Math.round(v1)) < 1e-6) { v1 = Math.round(v1); v2 = 180 - v1; }
+            kat(f[1], (rat ? 'A' : 'A_1') + ' ' + eq(v1) + ' ' + tex(v1, 1) + '^\\circ');
+            f[2].style.display = rat ? 'none' : '';
+            kat(f[2], 'A_2 = 180^\\circ - A_1 ' + eq(v2) + ' ' + tex(v2, 1) + '^\\circ');
+            var sum = tva.v + v2, st = tal(sum, 1).replace('.', ',') + '°';
+            if (rat) note.innerHTML = 'Sidan <em>b</em> når precis ned till linjen. Det finns en triangel, och den är rätvinklig.';
+            else if (tvaTri) note.innerHTML = 'Båda vinklarna går bra. <em>B</em> och <em>A</em>₂ är tillsammans ' + st + ', som är mindre än 180°. Det finns två trianglar.';
+            else note.innerHTML = '<em>B</em> och <em>A</em>₂ är tillsammans ' + st + '. Då blir det inget kvar till vinkeln <em>C</em>, så det finns bara en triangel.';
         }
 
-        // ── Rita en sidetikett i fri yta mot cirkelns mitt (aldrig ut mot
-        //    den markerade cirkelbågen på randen). Etiketten visar bara
-        //    BOKSTAVEN (som i genomgångens huvudfigur) — värdet finns redan,
-        //    samma färg, i kvotraden nedanför, så figuren hålls kompakt och
-        //    kolliderar mindre med vinkeletiketterna även i trånga trianglar.
-        function sideLabel(P1, P2, letter, color) {
-            var M = { x: (P1.x + P2.x) / 2, y: (P1.y + P2.y) / 2 };
-            // O→M är alltid vinkelrät mot kordan (cirkelgeometri), så att
-            // flytta längs den linjen — ut mot randen ELLER in mot O — ger
-            // ett offset vinkelrätt bort från sidan, aldrig längs den.
-            var dir = normDeg(Math.atan2(M.y - O.y, M.x - O.x) * 180 / Math.PI);
-            var distFromO = Math.hypot(M.x - O.x, M.y - O.y);
-            var targetDist = distFromO + 16;
-            if (targetDist > R - 14) targetDist = Math.max(distFromO - 16, 8);
-            var lp = pt(O.x, O.y, targetDist, dir);
-            var dy = radialAnchor(dir).dy;
-            return svgVarText(
-                { x: lp.x.toFixed(1), y: (lp.y + dy).toFixed(1),
-                  'font-size': 14, 'text-anchor': 'middle', fill: color },
-                ['*' + letter]);
-        }
-
-        // ── Rita scenen ──────────────────────────────────────────────────
-        function draw() {
+        function allt(fran) {
+            flik.forEach(function (b, i) { b.classList.toggle('active', lage === i + 1); });
             while (svg.firstChild) svg.removeChild(svg.firstChild);
-            var g = triangleGeometry();
-            var A = pt(O.x, O.y, R, state.aA);
-            var B = pt(O.x, O.y, R, state.aB);
-            var C = pt(O.x, O.y, R, state.aC);
-
-            // Cirkeln
-            svg.appendChild(svgEl('circle', {
-                cx: O.x, cy: O.y, r: R, fill: 'none', stroke: COL.ink, 'stroke-width': 1.6
-            }));
-
-            // Motstående cirkelbågar (steg 2+) — binder varje sida/vinkel-
-            // par till bågen mellan de två ANDRA hörnen.
-            if (state.step >= 2) {
-                svg.appendChild(svgEl('path', {
-                    d: oppositeArcPath(R, state.aA, state.aB, state.aC),
-                    fill: 'none', stroke: COL.a, 'stroke-width': 4, 'stroke-dasharray': '8 6', 'stroke-linecap': 'round'
-                }));
-                svg.appendChild(svgEl('path', {
-                    d: oppositeArcPath(R, state.aB, state.aA, state.aC),
-                    fill: 'none', stroke: COL.b, 'stroke-width': 4, 'stroke-dasharray': '8 6', 'stroke-linecap': 'round'
-                }));
-                svg.appendChild(svgEl('path', {
-                    d: oppositeArcPath(R, state.aC, state.aA, state.aB),
-                    fill: 'none', stroke: COL.c, 'stroke-width': 4, 'stroke-dasharray': '8 6', 'stroke-linecap': 'round'
-                }));
-            }
-
-            // Diameterlinjen (steg 3) — placerad i den bredaste lediga
-            // luckan mellan hörnen, så den aldrig korsar triangeln.
-            if (state.step >= 3) {
-                var dirMid = widestGapMid([state.aA, state.aB, state.aC]);
-                var d1 = pt(O.x, O.y, R, dirMid), d2 = pt(O.x, O.y, R, dirMid + 180);
-                svg.appendChild(svgEl('line', {
-                    x1: d1.x.toFixed(1), y1: d1.y.toFixed(1), x2: d2.x.toFixed(1), y2: d2.y.toFixed(1),
-                    stroke: COL.ink, 'stroke-width': 1.4, 'stroke-dasharray': '5 4', 'stroke-linecap': 'butt'
-                }));
-                svg.appendChild(svgEl('polygon', { points: arrowHeadPoints(d1.x, d1.y, dirMid, 8, 4), fill: COL.ink }));
-                svg.appendChild(svgEl('polygon', { points: arrowHeadPoints(d2.x, d2.y, dirMid + 180, 8, 4), fill: COL.ink }));
-                var diamLp = pt(O.x, O.y, R + 18, dirMid);
-                var diamAnc = radialAnchor(dirMid);
-                svg.appendChild(svgVarText(
-                    { x: diamLp.x.toFixed(1), y: (diamLp.y + diamAnc.dy).toFixed(1),
-                      'font-size': 14, 'text-anchor': diamAnc.anchor, fill: COL.ink },
-                    ['2', '*R', ' = ' + fmt(g.kvot, 1) + ' cm']));
-                svg.appendChild(svgEl('circle', { cx: O.x, cy: O.y, r: 3.4, fill: COL.ink }));
-                var oDir = normDeg(dirMid + 90);
-                var oLp = pt(O.x, O.y, 15, oDir);
-                var oAnc = radialAnchor(oDir);
-                svg.appendChild(svgVarText(
-                    { x: oLp.x.toFixed(1), y: (oLp.y + oAnc.dy).toFixed(1),
-                      'font-size': 13, 'text-anchor': oAnc.anchor, fill: COL.ink },
-                    ['O']));
-            }
-
-            // Triangelns sidor, färgkodade per motstående hörn.
-            svg.appendChild(svgEl('line', { x1: B.x.toFixed(2), y1: B.y.toFixed(2), x2: C.x.toFixed(2), y2: C.y.toFixed(2), stroke: COL.a, 'stroke-width': 2.2 }));
-            svg.appendChild(svgEl('line', { x1: A.x.toFixed(2), y1: A.y.toFixed(2), x2: C.x.toFixed(2), y2: C.y.toFixed(2), stroke: COL.b, 'stroke-width': 2.2 }));
-            svg.appendChild(svgEl('line', { x1: A.x.toFixed(2), y1: A.y.toFixed(2), x2: B.x.toFixed(2), y2: B.y.toFixed(2), stroke: COL.c, 'stroke-width': 2.2 }));
-
-            // Sidetiketter
-            svg.appendChild(sideLabel(B, C, 'a', COL.a));
-            svg.appendChild(sideLabel(A, C, 'b', COL.b));
-            svg.appendChild(sideLabel(A, B, 'c', COL.c));
-
-            // Vinkelbågar vid hörnen
-            var dirAB = normDeg(Math.atan2(B.y - A.y, B.x - A.x) * 180 / Math.PI);
-            var dirAC = normDeg(Math.atan2(C.y - A.y, C.x - A.x) * 180 / Math.PI);
-            drawVertexAngle(A, dirAB, dirAC, g.Adisp, COL.a).forEach(function (n) { svg.appendChild(n); });
-            var dirBA = normDeg(Math.atan2(A.y - B.y, A.x - B.x) * 180 / Math.PI);
-            var dirBC = normDeg(Math.atan2(C.y - B.y, C.x - B.x) * 180 / Math.PI);
-            drawVertexAngle(B, dirBA, dirBC, g.Bdisp, COL.b).forEach(function (n) { svg.appendChild(n); });
-            var dirCA = normDeg(Math.atan2(A.y - C.y, A.x - C.x) * 180 / Math.PI);
-            var dirCB = normDeg(Math.atan2(B.y - C.y, B.x - C.x) * 180 / Math.PI);
-            drawVertexAngle(C, dirCA, dirCB, g.Cdisp, COL.c).forEach(function (n) { svg.appendChild(n); });
-
-            // Hörnetiketter A, B, C (upprätt, som i genomgångens figur)
-            [['A', state.aA], ['B', state.aB], ['C', state.aC]].forEach(function (pr) {
-                var lp = pt(O.x, O.y, LABEL_R, pr[1]);
-                var anc = radialAnchor(pr[1]);
-                svg.appendChild(svgVarText(
-                    { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1),
-                      'font-size': 15, 'text-anchor': anc.anchor, fill: COL.ink },
-                    [pr[0]]));
-            });
-
-            // Punktmarkörer
-            [A, B, C].forEach(function (p) {
-                svg.appendChild(svgEl('circle', { cx: p.x.toFixed(2), cy: p.y.toFixed(2), r: DOT_R, fill: COL.ink }));
-            });
-
-            // Dragbara träffytor — sist, överst.
-            svg.appendChild(makeHit('A', state.aA));
-            svg.appendChild(makeHit('B', state.aB));
-            svg.appendChild(makeHit('C', state.aC));
-
-            return g;
+            ctr.style.display = lage === 2 ? '' : 'none';
+            var topp = lage === 2 ? 38 : 0;
+            svg.setAttribute('viewBox', '0 ' + topp + ' ' + W + ' ' + (H - topp));
+            svg.setAttribute('height', Math.round(480 * (H - topp) / W));
+            f[1].style.display = f[2].style.display = '';
+            instr.innerHTML = lage === 1
+                ? 'Dra i hörnen och ändra triangeln. Vad händer med de tre kvoterna?'
+                : 'Vinkeln <em>B</em> och sidan <em>a</em> = 10 cm ligger fast. Dra i änden av sidan <em>b</em>. När finns det två trianglar, en triangel och ingen alls?';
+            if (lage === 1) rita1(); else { rader.forEach(function (r) { r(fran); }); rita2(); }
         }
-
-        // ── Formler ──────────────────────────────────────────────────────
-        function updateFormulas(g) {
-            var kvotT = fmtTex(g.kvot, 1);
-            var tail = state.step >= 3 ? ' = 2R' : '';
-            katexInto(formelA,
-                '\\dfrac{a}{\\sin A} = \\dfrac{' + fmtTex(g.aVal, 1) + '}{\\sin ' + g.Adisp + '^\\circ}' + tail + ' = ' + kvotT);
-            katexInto(formelB,
-                '\\dfrac{b}{\\sin B} = \\dfrac{' + fmtTex(g.bVal, 1) + '}{\\sin ' + g.Bdisp + '^\\circ}' + tail + ' = ' + kvotT);
-            katexInto(formelC,
-                '\\dfrac{c}{\\sin C} = \\dfrac{' + fmtTex(g.cVal, 1) + '}{\\sin ' + g.Cdisp + '^\\circ}' + tail + ' = ' + kvotT);
-        }
-
-        // ── Anteckning ───────────────────────────────────────────────────
-        function updateNote(g) {
-            var html = '';
-            if (state.step === 1) {
-                if (state.interacted) {
-                    html = 'Alla tre kvoterna ovan är exakt lika, ' + fmt(g.kvot, 1) + ' — trots ' +
-                        'att sidorna och vinklarna är helt olika för olika hörn. Det är ' +
-                        'sinussatsen.';
-                }
-            } else if (state.step === 2) {
-                html = 'Just nu ger alla tre kvoter <em>' + fmt(g.kvot, 1) + '</em>, oavsett vilket ' +
-                    'hörn du senast drog. Den färgade bågen på cirkelranden är den båge ' +
-                    'som hör till respektive sida/vinkel-par.';
-            } else if (state.step === 3) {
-                html = 'Här är förklaringen: kvoten <em>a</em>/sin<em>A</em> är alltid lika med ' +
-                    'diametern 2<em>R</em> hos den cirkel som triangeln är inskriven i, oavsett ' +
-                    'triangelns form. Det här är en utblick bortom genomgången, men följer ' +
-                    'direkt av randvinkelsatsen (medelpunktsvinkeln till en cirkelbåge är ' +
-                    'dubbelt så stor som randvinkeln på samma båge).';
-            }
-            note.innerHTML = html;
-        }
-
-        // ── Visa/dölj per steg + omritning ────────────────────────────────
-        function update() {
-            stepBtns.forEach(function (b, i) {
-                b.classList.toggle('active', state.step === i + 1);
-            });
-            instr.innerHTML = INSTR[state.step];
-            controls.style.display = state.step === 3 ? '' : 'none';
-            var g = draw();
-            updateFormulas(g);
-            updateNote(g);
-        }
-
-        update();
-
-        return {
-            destroy: function () {
-                el.innerHTML = '';
-            }
-        };
+        allt();
+        return { destroy: function () { el.innerHTML = ''; } };
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma3c-6.6'] = api;
-    window.VISUALISERINGAR['ma3c-6.8'] = api;
+    window.VISUALISERINGAR['ma3c-6.6'] = { mount: mount };
 })();

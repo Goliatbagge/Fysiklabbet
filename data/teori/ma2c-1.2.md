@@ -9,30 +9,27 @@ section: '1.2'
 
 # Substitutionsmetoden
 
-Förutom att lösa ekvationssystem grafiskt, så kan vi lösa dem
-**algebraiskt** (med algebraiska metoder). En metod för att lösa
-ekvationssystem algebraiskt är **substitutionsmetoden**. (Att utföra en
-substitution innebär att man byter ut något och det är precis det vi
-gör.)
+Vi har löst ekvationssystem grafiskt. De går också att lösa
+**algebraiskt**, alltså genom att räkna. Då får man alltid ett exakt svar,
+även när skärningspunkten är svår att läsa av. En sådan metod är
+**substitutionsmetoden**.
+
+Ordet substitution betyder utbyte. Vi byter ut den ena variabeln mot ett
+uttryck som är lika stort. Då blir det en ekvation med bara **en**
+variabel, och en sådan kan vi lösa.
 
 ::: tips "Lösa ekvationssystem med substitutionsmetoden"
-1. Lös ut en valfri variabel från en valfri ekvation i ekvationssystemet.
-2. **Byt ut** variabeln mot uttrycket du fick i den ekvation som du inte
-   använt.
-3. Lös ekvationen och bestäm värdet för den ena variabeln.
-4. Sätt in värdet på den ena variabeln i någon av de tidigare
-   ekvationerna för att få värdet på den andra variabeln.
+1. Lös ut en av variablerna ur en av ekvationerna.
+2. **Byt ut** variabeln mot uttrycket i den **andra** ekvationen.
+3. Lös ekvationen, som nu bara innehåller en variabel.
+4. Sätt in värdet i någon av de tidigare ekvationerna och beräkna den
+   andra variabeln.
 :::
 
-::: exempel "Exempel 1 — Variabeln redan utlöst (Grund)"
+::: exempel "Exempel 1: Ena variabeln står redan ensam (Grund)"
 hjälpmedel: utan
-**Lös ekvationssystemet**
+**Lös ekvationssystemet med substitutionsmetoden.**
 
-::: handskrift
-typ: substitutionutlost
-:::
-
-::: textlosning
 $$
 \begin{cases}
 y = 2x - 4 \\
@@ -40,9 +37,12 @@ y = -x + 5
 \end{cases}
 $$
 
-Vi börjar med att ge ekvationerna etiketter för att underlätta
-hänvisning till dem. Vi kallar den övre ekvationen för (1) och den undre
-ekvationen för (2).
+::: handskrift
+typ: substitutionutlost
+:::
+
+::: textlosning
+Vi numrerar ekvationerna, så att vi kan hänvisa till dem.
 
 $$
 \begin{cases}
@@ -51,25 +51,35 @@ y = -x + 5 & (2)
 \end{cases}
 $$
 
-Enligt ekvation (1) är $y = 2x - 4$. Vi byter ut (substituerar) $y$ mot
-$2x - 4$ i ekvation (2). Det ger
+I ekvation (1) står $y$ ensamt. Vi byter ut $y$ i ekvation (2) mot
+$2x - 4$. Det ger
 
 $$
 2x - 4 = -x + 5
 $$
 
-Vi samlar alla $x$ på ena sidan genom att addera $x$ till båda led, och
-adderar sedan 4 till båda led:
+Vi adderar $x$ till båda led, så att alla $x$-termer hamnar i
+vänsterledet:
+
+$$
+2x - 4 + x = -x + 5 + x
+$$
 
 $$
 3x - 4 = 5
+$$
+
+Vi adderar 4 till båda led:
+
+$$
+3x - 4 + 4 = 5 + 4
 $$
 
 $$
 3x = 9
 $$
 
-Division med 3 i båda led ger
+Vi dividerar båda led med 3:
 
 $$
 \frac{3x}{3} = \frac{9}{3}
@@ -79,15 +89,16 @@ $$
 x = 3
 $$
 
-Vi har nu bestämt $x$. Vi sätter nu in $x = 3$ i någon av de
-ursprungliga ekvationerna (vilken spelar ingen roll) för att få ut $y$.
-Insättning av $x = 3$ i ekvation (1) ger
+Nu saknas $y$. Vi sätter in $x = 3$ i en av ekvationerna. Vilken vi väljer
+spelar ingen roll, eftersom lösningen passar i båda. Detta i ekvation (1),
+$y = 2x - 4$, ger
 
 $$
 y = 2 \cdot 3 - 4 = 6 - 4 = 2
 $$
 
-Så $y = 2$. Lösningen till ett ekvationssystem brukar anges med klammer.
+Det är samma ekvationssystem som vi löste grafiskt i förra avsnittet, och
+svaret blir detsamma: linjerna skär varandra i punkten $(3, 2)$.
 
 **Svar:**
 
@@ -100,15 +111,10 @@ $$
 :::
 :::
 
-::: exempel "Exempel 2 — Lös ut en variabel först (Mellan)"
+::: exempel "Exempel 2: Lös ut en variabel först (Mellan)"
 hjälpmedel: utan
-**Lös ekvationssystemet**
+**Lös ekvationssystemet med substitutionsmetoden.**
 
-::: handskrift
-typ: substitutionlosut
-:::
-
-::: textlosning
 $$
 \begin{cases}
 2x - y = 7 \\
@@ -116,7 +122,12 @@ x - 3y = 1
 \end{cases}
 $$
 
-Vi skriver av ekvationssystemet och sätter etiketter.
+::: handskrift
+typ: substitutionlosut
+:::
+
+::: textlosning
+Vi numrerar ekvationerna.
 
 $$
 \begin{cases}
@@ -125,17 +136,21 @@ x - 3y = 1 & (2)
 \end{cases}
 $$
 
-Här står inte $x$ eller $y$ ensamt i det ena ledet, så vi börjar med att
-lösa ut $x$ eller $y$ från någon av ekvationerna. Vi löser ut $x$ från
-ekvation (2) eftersom det är enklast (då den saknar koefficienter och
-minustecken framför). Vi adderar $3y$ till båda led:
+Ingen variabel står ensam, så vi måste först lösa ut en. I ekvation (2)
+har $x$ varken ett tal eller ett minustecken framför sig, så $x$ är
+enklast att lösa ut. Vi adderar $3y$ till båda led:
+
+$$
+x - 3y + 3y = 1 + 3y
+$$
 
 $$
 x = 1 + 3y \qquad (3)
 $$
 
-Då sätter vi $x = 1 + 3y$ i ekvation (1) (den ekvation som vi inte
-använt oss av) och löser sedan ut $y$:
+Uttrycket kom ur ekvation (2). Därför sätter vi in det i den **andra**
+ekvationen, alltså (1). Parentesen behövs, eftersom hela uttrycket ska
+multipliceras med 2. Detta i ekvation (1), $2x - y = 7$, ger
 
 $$
 2(1 + 3y) - y = 7
@@ -149,24 +164,32 @@ $$
 2 + 5y = 7
 $$
 
-Vi subtraherar 2 från båda led och dividerar sedan med 5:
+Vi subtraherar 2 från båda led:
+
+$$
+2 + 5y - 2 = 7 - 2
+$$
 
 $$
 5y = 5
+$$
+
+Vi dividerar båda led med 5:
+
+$$
+\frac{5y}{5} = \frac{5}{5}
 $$
 
 $$
 y = 1
 $$
 
-Vi har nu bestämt $y$. Vi sätter nu in $y = 1$ i någon av våra
-ekvationer. Insättning av $y = 1$ i ekvation (3) ger
+Nu saknas $x$. I ekvation (3) står $x$ redan ensamt, så där går det
+snabbast. Detta i ekvation (3), $x = 1 + 3y$, ger
 
 $$
 x = 1 + 3 \cdot 1 = 1 + 3 = 4
 $$
-
-Så $x = 4$.
 
 **Svar:**
 
@@ -185,24 +208,26 @@ $$
 1. Lös ut en variabel ur den ena ekvationen.
 2. **Byt ut** variabeln mot uttrycket i den **andra** ekvationen.
 3. Lös den ekvationen, som nu bara har en variabel.
-4. Sätt in värdet i en tidigare ekvation för att få den andra variabeln.
+4. Sätt in värdet i en tidigare ekvation och beräkna den andra variabeln.
 :::
 
 ::: sampunkt "Välj rätt variabel att lösa ut"
-- Ta den som är **enklast**, alltså den som saknar koefficient och
-  minustecken.
-- Står en variabel redan ensam kan du substituera direkt.
+- Ta den som är **enklast**: den som varken har ett tal eller ett
+  minustecken framför sig.
+- Står en variabel redan ensam kan du byta ut den direkt.
+- Sätt **parentes** runt uttrycket när du sätter in det.
 :::
 
 ::: sampunkt "Numrera ekvationerna"
-- Sätt etiketterna (1), (2) och (3) på ekvationerna.
-- Skriv sedan vilken du använder i varje steg. Det gör lösningen läsbar
-  och lätt att kontrollera.
+- Skriv (1), (2) och (3) efter ekvationerna.
+- Skriv i varje steg vilken du använder, till exempel "Detta i ekvation
+  (1) ger". Då går lösningen lätt att följa.
 :::
 
 ::: sampunkt "Sista steget"
-- Sätt in det första svaret i **vilken som helst** av de tidigare
+- Sätt in det första värdet i **vilken som helst** av de tidigare
   ekvationerna.
-- Kontrollera gärna i den **andra** ekvationen: båda leden ska bli lika.
+- Kontrollera genom att sätta in båda värdena i den ekvation du inte
+  använde sist. Leden ska bli lika.
 :::
 :::

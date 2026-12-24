@@ -16,7 +16,7 @@
  *      grönt (uppfyller) eller rött (uppfyller inte) olikheten. Ingen
  *      lösning ännu, bara utforskning genom insättning.
  *   2. Lös olikheten — operationsknappar (en i taget, som ekvationsvågen).
- *      Vid division/multiplikation med ett negativt tal spelas en
+ *      Vid division eller multiplikation med ett negativt tal spelas en
  *      ~1,2 s speglingsanimation: tallinjens former (band, gränspunkt,
  *      testpunkt) flippas via en scaleX(cos(2πp))-transform kring pixel-
  *      positionen för 0, och olikhetstecknet i formeln byter samtidigt
@@ -150,7 +150,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -600,7 +600,7 @@
                 rowEl.style.cssText = 'display:flex;align-items:center;justify-content:center;' +
                     'gap:8px;font-size:12.5px;color:var(--lab-ink-soft);margin-top:3px;flex-wrap:wrap;';
                 var lblEl = document.createElement('span');
-                lblEl.textContent = h.label + (h.flip ? ' — tecknet vändes!' : '') + ' →';
+                lblEl.textContent = h.label + (h.flip ? ', tecknet vändes!' : '') + ' →';
                 lblEl.style.fontFamily = 'var(--lab-font-mono)';
                 if (h.flip) lblEl.style.color = COL.bad;
                 rowEl.appendChild(lblEl);
@@ -624,7 +624,7 @@
         function updateNote() {
             note.style.color = '';
             if (state.animating) {
-                renderParts(note, [{ text: 'Olikhetstecknet vänds — hela tallinjen speglas kring 0.' }]);
+                renderParts(note, [{ text: 'Olikhetstecknet vänds: hela tallinjen speglas kring 0.' }]);
                 return;
             }
             if (state.step === 1) {
@@ -634,8 +634,9 @@
                 note.style.color = sat1 ? COL.good : COL.bad;
                 renderParts(note, [
                     { math: 'x = ' + fmtTex(state.testX, 1) }, { text: ': ' },
-                    { math: sub1.tex + '\\ ' + cmpTex(state.cmp) + '\\ ' + fmtTex(state.rhs, 2) },
-                    { text: sat1 ? ' — sant, olikheten uppfylls.' : ' — falskt, olikheten uppfylls inte.' }
+                    { math: sub1.tex }, { text: ', och ' },
+                    { math: fmtTex(sub1.val, 2) + ' ' + cmpTex(state.cmp) + ' ' + fmtTex(state.rhs, 2) },
+                    { text: sat1 ? ' är sant.' : ' är falskt.' }
                 ]);
                 return;
             }
@@ -647,18 +648,18 @@
                 renderParts(note, satF ? [
                     { math: 'x = ' + fmtTex(state.testX, 1) }, { text: ' uppfyller både ' },
                     { math: state.origTex }, { text: ' och ' }, { math: finalTex },
-                    { text: ' — omskrivningen ändrade inte lösningarna, bara skrivsättet.' }
+                    { text: '. Omskrivningen ändrade inte lösningarna, bara skrivsättet.' }
                 ] : [
                     { math: 'x = ' + fmtTex(state.testX, 1) }, { text: ' uppfyller varken ' },
                     { math: state.origTex }, { text: ' eller ' }, { math: finalTex },
-                    { text: ' — omskrivningen ändrade inte lösningarna, bara skrivsättet.' }
+                    { text: '. Omskrivningen ändrade inte lösningarna, bara skrivsättet.' }
                 ]);
                 return;
             }
             if (state.history.length) {
                 var last = state.history[state.history.length - 1];
                 renderParts(note, [
-                    { text: 'Vi gjorde ' + last.label + '. Lösningsmängden är fortfarande exakt densamma — bara skrivsättet ändrades.' }
+                    { text: 'Vi gjorde ' + last.label + '. Lösningsmängden är fortfarande exakt densamma, bara skrivsättet ändrades.' }
                 ]);
                 return;
             }
@@ -669,9 +670,9 @@
         var INSTR = {
             1: 'Dra i testpunkten (eller skriv in ett värde) och se om talet uppfyller olikheten. ' +
                'Grönt betyder att det stämmer, rött att det inte gör det. Var går gränsen mellan de gröna och röda talen?',
-            2: 'Lös olikheten steg för steg med knappen nedanför. Håll ett öga på testpunkten — den ' +
+            2: 'Lös olikheten steg för steg med knappen nedanför. Håll ett öga på testpunkten. Den ' +
                'ska förbli likadan (grön eller röd) genom hela lösningen, för lösningsmängden ändras aldrig, ' +
-               'bara hur den skrivs. Vid division/multiplikation med ett negativt tal speglas hela tallinjen ' +
+               'bara hur den skrivs. Vid division eller multiplikation med ett negativt tal speglas hela tallinjen ' +
                'och tecknet vänds.',
             3: 'Testa en ny olikhet på egen hand. Dra testpunkten för att undersöka den, och lös den sedan ' +
                'med knapparna.'

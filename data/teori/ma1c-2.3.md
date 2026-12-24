@@ -10,9 +10,9 @@ section: '2.3'
 # Multiplicera med parenteser
 
 Om vi har ett parentesuttryck med en faktor framför kan vi **multiplicera
-in** faktorn i parentesen. Att skriva om ett uttryck, så att det står utan
+in** faktorn i parentesen. Att skriva om ett uttryck så att det står utan
 parenteser kallas att **utveckla** uttrycket. Faktorn framför parentesen
-ska multipliceras med *varje term* inuti parentesen. Denna regel kallas
+ska multipliceras med *varje term* inuti parentesen. Den regeln kallas
 **distributiva lagen**.
 
 ::: formel "Distributiva lagen"
@@ -41,6 +41,14 @@ Regeln verkar stämma.
 :::
 :::
 
+Att regeln alltid stämmer för positiva tal syns i figuren nedan. Hela
+rektangeln har höjden $a$ och bredden $b + c$, så dess area är $a(b + c)$.
+Samma area får vi genom att addera de två delarnas areor, $ab$ och $ac$.
+
+::: figur
+<svg viewBox="4 4 252 104" width="299" height="124" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En rektangel med höjden a, delad i två rektanglar med bredderna b och c. Den vänstra delen har arean a gånger b och den högra arean a gånger c."><rect x="26" y="26" width="140" height="76" fill="#cfe3f2" stroke="#1f2530" stroke-width="1.3"/><rect x="166" y="26" width="84" height="76" fill="#eef4f9" stroke="#1f2530" stroke-width="1.3"/><text x="96" y="18" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="208" y="18" font-size="16" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="19" y="69" font-size="16" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="96" y="69" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">ab</tspan></text><text x="208" y="69" font-size="16" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">ac</tspan></text></svg>
+:::
+
 ::: exempel "Exempel 1 — Multiplicera in i parentesen (Grund)"
 hjälpmedel: utan
 **Förenkla<br>a)&nbsp;$2(2x - 1)$&emsp;&emsp;b)&nbsp;$8(3x + 4) - 2(5x - 7)$**
@@ -66,7 +74,7 @@ $$
 = 24x + 32 - (10x - 14)
 $$
 
-Tar bort parentesen och *ändrar tecken*:
+Vi tar bort parentesen, *byter tecken* på termerna inuti och förenklar:
 
 $$
 24x + 32 - 10x + 14 = 14x + 46
@@ -100,16 +108,17 @@ Fråga dig alltså alltid: står det plus eller minus inuti parentesen? Bara
 då ska faktorn in i **varje** term.
 :::
 
-När två parentespar multipliceras med varandra ska den **första termen** i
-den **första parentesen** multipliceras med **alla termer i den andra
-parentesen**. Därefter ska den **andra termen** i den **första parentesen**
-multipliceras med **alla termer i den andra parentesen**. Om det är fler än
-två termer i den första parentesen fortsätter man likadant tills man har
-multiplicerat in alla termer i den första parentesen in i den andra.
+## Två parenteser
+
+När två parenteser multipliceras med varandra ska **varje term i den första
+parentesen** multipliceras med **varje term i den andra**. Börja med den
+första termen i den första parentesen och multiplicera den med alla termer i
+den andra. Gör sedan likadant med nästa term i den första parentesen, tills
+alla är använda.
 
 ::: formel "Multiplicera parenteser"
 ::: figur
-<svg viewBox="16 6 336 64" width="426" height="81" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parentesen a plus b gånger parentesen c plus d. Bågar ovanför uttrycket visar att a multipliceras med c och med d, och bågar under uttrycket att b multipliceras med c och med d. Resultatet är a gånger c plus a gånger d plus b gånger c plus b gånger d. Peka eller tryck på en båge så framhävs produkten den ger." style="overflow:visible"><style>.q23-g{cursor:pointer;outline:none}.q23-g .q23-arc{transition:stroke-width .18s ease}.q23-g:hover .q23-arc,.q23-g:focus .q23-arc{stroke-width:2.8}.q23-r:hover .q23-term,.q23-r:focus .q23-term{fill:#c8324a;font-weight:600}.q23-b:hover .q23-term,.q23-b:focus .q23-term{fill:#2563c9;font-weight:600}</style><text x="24" y="46" font-size="15" fill="#1f2530">(</text><text x="31" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="46" y="46" font-size="15" fill="#1f2530">+</text><text x="62" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="72" y="46" font-size="15" fill="#1f2530">)(</text><text x="88" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="102" y="46" font-size="15" fill="#1f2530">+</text><text x="118" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">d</tspan></text><text x="128" y="46" font-size="15" fill="#1f2530">)</text><text x="165.9" y="46" font-size="15" fill="#1f2530">=</text><text x="210.5" y="46" font-size="15" fill="#1f2530">+</text><text x="256.9" y="46" font-size="15" fill="#1f2530">+</text><text x="302.6" y="46" font-size="15" fill="#1f2530">+</text><g class="q23-g q23-r" tabindex="0"><path d="M35,31 C45,12 81,12 91,29" fill="none" stroke="transparent" stroke-width="12"/><path d="M35,31 C45,12 81,12 91,29" fill="none" stroke="#c8324a" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(91,29) rotate(58)" fill="#c8324a"/><text x="180.2" y="46" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">a</tspan> · <tspan font-style="italic">c</tspan></text></g><g class="q23-g q23-r" tabindex="0"><path d="M35,31 C57,2 113,2 123,29" fill="none" stroke="transparent" stroke-width="12"/><path d="M35,31 C57,2 113,2 123,29" fill="none" stroke="#c8324a" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(123,29) rotate(50)" fill="#c8324a"/><text x="224.7" y="46" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">a</tspan> · <tspan font-style="italic">d</tspan></text></g><g class="q23-g q23-b" tabindex="0"><path d="M66,50 C74,63 84,63 91,50" fill="none" stroke="transparent" stroke-width="12"/><path d="M66,50 C74,63 84,63 91,50" fill="none" stroke="#2563c9" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(91,50) rotate(-62)" fill="#2563c9"/><text x="271.2" y="46" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">b</tspan> · <tspan font-style="italic">c</tspan></text></g><g class="q23-g q23-b" tabindex="0"><path d="M66,50 C84,72 112,72 123,50" fill="none" stroke="transparent" stroke-width="12"/><path d="M66,50 C84,72 112,72 123,50" fill="none" stroke="#2563c9" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(123,50) rotate(-63)" fill="#2563c9"/><text x="316.9" y="46" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">b</tspan> · <tspan font-style="italic">d</tspan></text></g></svg>
+<svg viewBox="8 6 200 94" width="253" height="119" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parentesen a plus b gånger parentesen c plus d. Bågar ovanför uttrycket visar att a multipliceras med c och med d, och bågar under uttrycket att b multipliceras med c och med d. Resultatet, som står på raden under, är a gånger c plus a gånger d plus b gånger c plus b gånger d. Peka eller tryck på en båge så framhävs produkten den ger." style="overflow:visible"><style>.q23-g{cursor:pointer;outline:none}.q23-g .q23-arc{transition:stroke-width .18s ease}.q23-g:hover .q23-arc,.q23-g:focus .q23-arc{stroke-width:2.8}.q23-r:hover .q23-term,.q23-r:focus .q23-term{fill:#c8324a;font-weight:600}.q23-b:hover .q23-term,.q23-b:focus .q23-term{fill:#2563c9;font-weight:600}</style><text x="24" y="46" font-size="15" fill="#1f2530">(</text><text x="31" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="46" y="46" font-size="15" fill="#1f2530">+</text><text x="62" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="72" y="46" font-size="15" fill="#1f2530">)(</text><text x="88" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="102" y="46" font-size="15" fill="#1f2530">+</text><text x="118" y="46" font-size="15" fill="#1f2530"><tspan font-style="italic">d</tspan></text><text x="128" y="46" font-size="15" fill="#1f2530">)</text><text x="17.9" y="92" font-size="15" fill="#1f2530">=</text><text x="62.5" y="92" font-size="15" fill="#1f2530">+</text><text x="108.9" y="92" font-size="15" fill="#1f2530">+</text><text x="154.6" y="92" font-size="15" fill="#1f2530">+</text><g class="q23-g q23-r" tabindex="0"><path d="M35,31 C45,12 81,12 91,29" fill="none" stroke="transparent" stroke-width="12"/><path d="M35,31 C45,12 81,12 91,29" fill="none" stroke="#c8324a" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(91,29) rotate(58)" fill="#c8324a"/><text x="32.2" y="92" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">a</tspan> · <tspan font-style="italic">c</tspan></text></g><g class="q23-g q23-r" tabindex="0"><path d="M35,31 C57,2 113,2 123,29" fill="none" stroke="transparent" stroke-width="12"/><path d="M35,31 C57,2 113,2 123,29" fill="none" stroke="#c8324a" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(123,29) rotate(50)" fill="#c8324a"/><text x="76.7" y="92" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">a</tspan> · <tspan font-style="italic">d</tspan></text></g><g class="q23-g q23-b" tabindex="0"><path d="M66,50 C74,63 84,63 91,50" fill="none" stroke="transparent" stroke-width="12"/><path d="M66,50 C74,63 84,63 91,50" fill="none" stroke="#2563c9" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(91,50) rotate(-62)" fill="#2563c9"/><text x="123.2" y="92" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">b</tspan> · <tspan font-style="italic">c</tspan></text></g><g class="q23-g q23-b" tabindex="0"><path d="M66,50 C84,72 112,72 123,50" fill="none" stroke="transparent" stroke-width="12"/><path d="M66,50 C84,72 112,72 123,50" fill="none" stroke="#2563c9" stroke-width="1.3" class="q23-arc"/><polygon points="0,0 -6,3 -6,-3" transform="translate(123,50) rotate(-63)" fill="#2563c9"/><text x="168.9" y="92" font-size="15" fill="#1f2530" class="q23-term"><tspan font-style="italic">b</tspan> · <tspan font-style="italic">d</tspan></text></g></svg>
 
 Peka eller tryck på en båge så framhävs produkten den ger.
 :::
@@ -131,6 +140,10 @@ $$
 (x + 7)(x + 3) = x^2 + 3x + 7x + 21 = x^2 + 10x + 21
 $$
 
+Vi kan kontrollera genom att sätta in ett enkelt värde i båda uttrycken. För
+$x = 1$ är $(1 + 7)(1 + 3) = 8 \cdot 4 = 32$, och $1 + 10 + 21 = 32$. Det
+stämmer.
+
 **Svar:** $x^2 + 10x + 21$
 
 **b)** Samma metod. Håll ordning på tecknen:
@@ -141,22 +154,24 @@ $$
 
 **Svar:** $24x^2 - 13x - 45$
 
-**c)** När vi har ett minustecken framför ett dubbelt parentespar ska vi
-*behålla* en stor parentes runt det utvecklade uttrycket, eftersom vi
+**c)** När det står ett minustecken framför två parenteser som multipliceras
+ska vi *behålla* en stor parentes runt det utvecklade uttrycket, eftersom vi
 efteråt ska byta tecken på alla termer inne i parentesen:
 
 $$
-10 - (x - 2)(x - 3) = 10 - (x^2 - 3x - 2x + 6)
+10 - (x - 2)(x - 3) = 10 - (x^2 - 3x - 2x + 6) = 10 - (x^2 - 5x + 6)
 $$
 
-Byter tecken på alla termer inuti parentesen och förenklar:
+Nu tar vi bort parentesen, byter tecken på alla termer inuti och förenklar:
 
 $$
-10 - x^2 + 3x + 2x - 6 = 4 - x^2 + 5x
+10 - x^2 + 5x - 6 = 4 - x^2 + 5x
 $$
 
-**Svar:** $4 - x^2 + 5x$, alternativt $-x^2 + 5x + 4$ (ofta vill man ha
-termerna med störst exponent först, men inget måste).
+**Svar:** $4 - x^2 + 5x$
+
+Svaret kan också skrivas $-x^2 + 5x + 4$. Termerna får stå i vilken ordning
+som helst, men ofta skriver man den med störst exponent först.
 :::
 :::
 
@@ -172,13 +187,14 @@ termerna med störst exponent först, men inget måste).
 ::: sampunkt "Glöm ingen term"
 - $8(3x + 4) - 2(5x - 7)$: multiplicera in båda faktorerna, och tänk på
   att $-2 \cdot (-7) = +14$.
+- Vanligt fel: att bara multiplicera den första termen. $5(2x + 3)$ är
+  $10x + 15$, inte $10x + 3$.
 :::
 
 ::: sampunkt "Två parenteser"
 - **Varje** term i den första parentesen multipliceras med **varje** term
   i den andra.
-- $(x + 7)(x + 3) = x^2 + 3x + 7x + 21
-  = x^2 + 10x + 21$.
+- $(x + 7)(x + 3)$ $= x^2 + 3x + 7x + 21$ $= x^2 + 10x + 21$.
 - Med två termer i varje parentes blir det alltid **fyra** produkter.
 
 ::: figur

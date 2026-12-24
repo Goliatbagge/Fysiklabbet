@@ -57,6 +57,8 @@
         var mag = Math.floor(Math.log10(p));
         return Math.max(2, -mag + 1);
     }
+    // Är v exakt lika med det värde som skrivs ut med d decimaler? Då "=", annars "≈".
+    function arExakt(v, d) { return Math.abs(v - Number(v.toFixed(d))) < 1e-12; }
     function gcd(a, b) {
         a = Math.abs(a); b = Math.abs(b);
         while (b) { var t = b; b = a % b; a = t; }
@@ -194,16 +196,26 @@
         }
 
         // ── Geometri: utfallsrummet (steg 1) ────────────────────────────────
-        var W1 = 560, H1 = 300, CELL = 34, GT = 40, GL = 200;
+        // Bara rutnätet med etiketter ryms i vyn, så att talen blir läsbara i mobilen.
+        var X1 = 150, W1 = 264, H1 = 296, CELL = 34, GT = 40, GL = 200;
         var gridW = 6 * CELL, gridH = 6 * CELL;   // 204 × 204
 
         // ── Geometri: grafen (steg 2–3) ─────────────────────────────────────
-        var W2 = 560, H2 = 344, L2 = 56, R2 = 18, T2 = 26, B2 = 52;
+        var W2 = 560, H2 = 344, L2 = 46, R2 = 28, T2 = 26, B2 = 52;
         var PW2 = W2 - L2 - R2, PH2 = H2 - T2 - B2;
+        // På en smal skärm ritas grafen i skärmens egen bredd i stället för
+        // att krympas, annars blir axlarnas tal för små att läsa.
+        function anpassaBredd() {
+            var b = scene2.clientWidth || 560;
+            W2 = Math.max(200, Math.min(560, Math.round(b)));
+            PW2 = W2 - L2 - R2;
+            svg2.setAttribute('viewBox', '0 0 ' + W2 + ' ' + H2);
+            svg2.setAttribute('width', W2);
+        }
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -226,7 +238,7 @@
         scene.className = 'lab-graf-scene lab-vis-scene';
         card.appendChild(scene);
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W1 + ' ' + H1, width: W1, height: H1,
+            viewBox: X1 + ' 6 ' + W1 + ' ' + (H1 - 6), width: W1, height: H1,
             'font-family': 'Poppins, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Utfallsrummet för två tärningar: ett rutnät med 36 ' +
@@ -234,6 +246,7 @@
                 'gröna.'
         });
         svg.classList.add('lab-graf-svg');
+        svg.style.cssText = 'max-width:360px;margin:0 auto;cursor:default;touch-action:auto;';
         scene.appendChild(svg);
 
         var scene2 = document.createElement('div');
@@ -247,6 +260,7 @@
                 'klassiska sannolikheten som en streckad röd linje.'
         });
         svg2.classList.add('lab-graf-svg');
+        svg2.style.cssText = 'max-width:640px;margin:0 auto;cursor:default;touch-action:auto;';
         scene2.appendChild(svg2);
 
         var legend = document.createElement('div');
@@ -334,7 +348,7 @@
         }
         var legMatch = legendItem(COL.match, 'gynnsamma utfall');
         var legFreq = legendItem(COL.freq, 'relativ frekvens');
-        var legTarget = legendItem(COL.target, '<em>P</em>(händelse) — klassisk sannolikhet');
+        var legTarget = legendItem(COL.target, 'klassisk sannolikhet');
         legend.appendChild(legMatch);
         legend.appendChild(legFreq);
         legend.appendChild(legTarget);
@@ -372,10 +386,10 @@
 
             // Axeltitlar (hörn-caption, som i teorifiguren)
             svg.appendChild(svgVarText(
-                { x: 158, y: 28, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.tick },
+                { x: 158, y: 28, 'font-size': 15, 'text-anchor': 'start', fill: COL.tick },
                 ['tärning 2']));
             svg.appendChild(svgVarText(
-                { x: GL + gridW / 2, y: GT + gridH + 40, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.tick },
+                { x: GL + gridW / 2, y: GT + gridH + 42, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick },
                 ['tärning 1']));
 
             // Rad- och kolumnhuvuden (tärningsvärden 1–6)
@@ -384,13 +398,13 @@
                 var idx = 6 - r;
                 var ymid = GT + idx * CELL + CELL / 2;
                 svg.appendChild(svgVarText(
-                    { x: GL - 14, y: ymid + 5, 'font-size': 14, 'text-anchor': 'end', fill: COL.axis },
+                    { x: GL - 14, y: ymid + 5, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis },
                     [String(r)]));
             }
             for (c = 1; c <= 6; c++) {
                 var xmid = GL + (c - 1) * CELL + CELL / 2;
                 svg.appendChild(svgVarText(
-                    { x: xmid, y: GT + gridH + 18, 'font-size': 14, 'text-anchor': 'middle', fill: COL.axis },
+                    { x: xmid, y: GT + gridH + 18, 'font-size': 16, 'text-anchor': 'middle', fill: COL.axis },
                     [String(c)]));
             }
 
@@ -409,7 +423,7 @@
                     }));
                     svg.appendChild(svgVarText(
                         {
-                            x: x0 + CELL / 2, y: y0 + CELL / 2 + 5, 'font-size': 13,
+                            x: x0 + CELL / 2, y: y0 + CELL / 2 + 5.5, 'font-size': 16,
                             'text-anchor': 'middle', fill: matched ? COL.axis : COL.tick
                         },
                         [String(r + c)]));
@@ -426,13 +440,14 @@
         // ── Rita grafen (steg 2–3) ────────────────────────────────────────
         var clipId = 'lab-vis-clip-dice-' + Math.random().toString(36).slice(2);
         function drawGraph() {
+            anpassaBredd();
             while (svg2.firstChild) svg2.removeChild(svg2.firstChild);
             var ev = currentEvent();
             var n = state.n, hits = state.hits;
             var freqNow = n > 0 ? hits / n : 0;
 
             var rawXMax = n > 0 ? n * 1.06 : 20;
-            var xt = niceTicks(0, rawXMax, 6);
+            var xt = niceTicks(0, rawXMax, W2 < 420 ? 4 : 6);
             var xMax = xt.max > 0 ? xt.max : 20;
 
             var freqPeak = freqNow;
@@ -462,7 +477,7 @@
             svg2.appendChild(svgEl('polygon', { points: axisX + ',' + (T2 - 16) + ' ' + (axisX - 4.5) + ',' + (T2 - 6) + ' ' + (axisX + 4.5) + ',' + (T2 - 6), fill: COL.axis }));
 
             svg2.appendChild(svgVarText(
-                { x: L2 + PW2, y: T2 + PH2 + 34, 'font-size': 13, 'text-anchor': 'end', fill: COL.axis },
+                { x: L2 + PW2, y: T2 + PH2 + 38 + 6 * ((window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg2, 13) : 1) - 1), 'font-size': 13, 'text-anchor': 'end', fill: COL.axis },
                 ['antal kast']));
             svg2.appendChild(svgVarText(
                 { x: L2 + 8, y: T2 - 4, 'font-size': 13, 'text-anchor': 'start', fill: COL.axis },
@@ -471,13 +486,13 @@
             // Tick-etiketter
             xt.ticks.forEach(function (v) {
                 svg2.appendChild(svgVarText(
-                    { x: X(v), y: T2 + PH2 + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(v), y: T2 + PH2 + 17, 'data-skala': 'x', 'font-size': 13, 'text-anchor': 'middle', fill: COL.tick },
                     [fmtInt(v)]));
             });
             yt.ticks.forEach(function (v) {
                 if (v === yt.max) return;   // undvik krock med y-axelns caption
                 svg2.appendChild(svgVarText(
-                    { x: L2 - 8, y: Y(v) + 4, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: L2 - 8, y: Y(v) + 4, 'data-skala': 'y', 'font-size': 13, 'text-anchor': 'end', fill: COL.tick },
                     [fmt(v, 3)]));
             });
 
@@ -490,7 +505,7 @@
             // yMax, medan kurvan konvergerar mot p, klart under yMax).
             svg2.appendChild(svgVarText(
                 { x: L2 + PW2 - 4, y: T2 + 14, 'font-size': 13, 'text-anchor': 'end', fill: COL.target },
-                ['*P', '(', ev.word, ') ≈ ', fmt(ev.p, sigDecimals(ev.p))]));
+                ['*P', '(', ev.word, arExakt(ev.p, sigDecimals(ev.p)) ? ') = ' : ') ≈ ', fmt(ev.p, sigDecimals(ev.p))]));
 
             // Klippram + kurva (relativ frekvens)
             var defs = svgEl('defs');
@@ -517,24 +532,31 @@
         }
 
         // ── Formler ───────────────────────────────────────────────────────
+        // På en smal skärm får varje led sin egen rad, annars klipps formeln.
+        function smal() { return card.clientWidth > 0 && card.clientWidth < 460; }
+        function radbryt(tex) {
+            var led = tex.replace(/ \\approx /g, ' @\\approx ').replace(/ = /g, ' @= ').split(' @');
+            return '\\def\\arraystretch{2.3}\\begin{array}{l}' + led[0] + ' \\\\ \\quad ' + led.slice(1).join(' \\\\ \\quad ') + '\\end{array}';
+        }
         function updateFormulas() {
             var ev = currentEvent();
             var dP = sigDecimals(ev.p);
             var dPercent = Math.max(0, dP - 2);
             var tex = 'P(\\text{' + ev.word + '}) = \\dfrac{' + ev.gynnsamma + '}{36}';
             if (ev.reducible) tex += ' = \\dfrac{' + ev.num + '}{' + ev.den + '}';
-            tex += ' \\approx ' + fmtTex(ev.p, dP) + ' = ' + fmtTex(ev.p * 100, dPercent) + '\\ \\%';
-            katexInto(formelA, tex);
+            tex += (arExakt(ev.p, dP) ? ' = ' : ' \\approx ') + fmtTex(ev.p, dP) + ' = ' + fmtTex(ev.p * 100, dPercent) + '\\ \\%';
+            katexInto(formelA, smal() ? radbryt(tex) : tex);
 
             if (state.n === 0) {
-                formelB.textContent = 'Inga kast ännu — tryck på en knapp nedan för att börja.';
+                formelB.textContent = 'Inga kast ännu. Tryck på en knapp nedan för att börja.';
             } else {
                 var freq = state.hits / state.n;
                 var dF = sigDecimals(freq);
-                katexInto(formelB,
+                var texB =
                     '\\text{relativ frekvens} = \\dfrac{\\text{antal träffar}}{\\text{antal kast}}' +
                     ' = \\dfrac{' + texInt(state.hits) + '}{' + texInt(state.n) + '}' +
-                    ' \\approx ' + fmtTex(freq, dF));
+                    (arExakt(freq, dF) ? ' = ' : ' \\approx ') + fmtTex(freq, dF);
+                katexInto(formelB, smal() ? radbryt(texB) : texB);
             }
         }
 
@@ -559,11 +581,10 @@
             var ev = currentEvent();
             var streak = state.missStreak;
             note.innerHTML = 'Din aktuella svit utan träff: <strong>' + fmtInt(streak) +
-                (streak === 1 ? ' kast.' : ' kast.') +
-                '</strong> Är en träff "skyldig" att komma nu? Nej — tärningen minns ingenting. ' +
-                'Sannolikheten för nästa kast är fortfarande <em>P</em>(' + ev.word + ') ≈ ' +
-                fmt(ev.p, sigDecimals(ev.p)) + '. Frekvensen stabiliseras på längden, inte genom ' +
-                'att slumpen "kompenserar" en svit.';
+                ' kast.</strong> Måste det komma en träff snart? Nej, tärningarna minns ingenting. ' +
+                'Sannolikheten för nästa kast är fortfarande <em>P</em>(' + ev.word + (arExakt(ev.p, sigDecimals(ev.p)) ? ') = ' : ') ≈ ') +
+                fmt(ev.p, sigDecimals(ev.p)) + '. Den relativa frekvensen stabiliseras för att kasten blir många, inte för ' +
+                'att slumpen jämnar ut en svit.';
         }
 
         // ── Instruktionstexter ───────────────────────────────────────────
@@ -572,16 +593,16 @@
             if (state.step === 1) {
                 instr.innerHTML = 'Gissa först: är summan 7 lika vanlig som summan 2? Varje ruta i ' +
                     'rutnätet nedan är en av 36 lika sannolika kombinationer av två tärningar. Välj en ' +
-                    'händelse — de gynnsamma rutorna markeras gröna, och formeln räknar ut den ' +
+                    'händelse. De gynnsamma rutorna blir gröna, och formeln visar den ' +
                     'klassiska sannolikheten.';
             } else if (state.step === 2) {
-                instr.innerHTML = 'Nu kastar vi <em>' + ev.word + '</em> på riktigt (simulerat slumpmässigt). ' +
-                    'Tryck på en knapp för att slå tärningarna — kurvan visar hur den relativa frekvensen ' +
-                    'rör sig, och den röda hörn-etiketten är den klassiska sannolikheten från steg 1.';
+                instr.innerHTML = 'Nu kastas tärningarna, och vi räknar hur ofta händelsen "' + ev.word +
+                    '" inträffar. Tryck på en knapp för att kasta. Den blå kurvan visar den relativa ' +
+                    'frekvensen, och den streckade röda linjen är den klassiska sannolikheten från steg 1.';
             } else {
                 instr.innerHTML = 'Stora talens lag: ju fler kast, desto närmare den klassiska ' +
-                    'sannolikheten hamnar den relativa frekvensen — inte för att slumpen "kompenserar" en ' +
-                    'sned svit, utan för att varje enskilt kast väger allt mindre av helheten ju fler de blir. ' +
+                    'sannolikheten hamnar oftast den relativa frekvensen. Det beror inte på att slumpen jämnar ' +
+                    'ut en sned svit, utan på att varje enskilt kast betyder allt mindre när kasten blir många. ' +
                     'Kasta tusentals gånger till och se kurvan plana ut.';
             }
         }
@@ -592,6 +613,8 @@
             eventBtns.forEach(function (b, i) { b.classList.toggle('active', EVENTS[i].key === state.eventKey); });
 
             updateInstr();
+            // Fullskärmsknappen ligger i kortets övre hörn: flytta ned rubriken
+            title.style.paddingTop = smal() ? '40px' : '';
 
             scene.style.display = state.step === 1 ? '' : 'none';
             scene2.style.display = state.step >= 2 ? '' : 'none';
@@ -615,9 +638,11 @@
         }
 
         update();
+        function vidStorlek() { update(); }
+        window.addEventListener('resize', vidStorlek);
 
         return {
-            destroy: function () { el.innerHTML = ''; }
+            destroy: function () { window.removeEventListener('resize', vidStorlek); el.innerHTML = ''; }
         };
     }
 

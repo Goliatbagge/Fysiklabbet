@@ -71,7 +71,7 @@ window.REPETITION['fy2-5'] = {
                 { text: 'En protostjärna värms upp av den lägesenergi som frigörs när gasen faller inåt.',
                   sant: true, varfor: 'När gas faller inåt omvandlas lägesenergi till rörelseenergi och värme, precis som luften i en cykelpump.' },
                 { text: 'Fusion i en ny stjärna startar så snart gasmolnet börjar kollapsa.',
-                  sant: false, varfor: 'Fusionen startar först när kärnan efter lång tids kollaps når omkring 10 miljoner kelvin.' },
+                  sant: false, varfor: 'Fusionen startar först när kärnan efter lång tids kollaps når omkring 10 miljoner kelvin.' },
                 { text: 'Tyngre stjärnor lever längre än lätta stjärnor eftersom de har mer bränsle.',
                   sant: false, varfor: 'Tunga stjärnor förbränner sitt bränsle så mycket snabbare att de ändå lever kortare tid trots att de har mer av det.' },
             ],

@@ -290,7 +290,7 @@
             setPanel.appendChild(lbl);
             return { lbl: lbl, cb: cb };
         }
-        var curveCheck = makeCheck('Visa normalfördelningskurva', function (v) { state.showCurve = v; });
+        var curveCheck = makeCheck('Visa normalfördelnings\u00adkurva', function (v) { state.showCurve = v; });
         var zoneCheck = makeCheck('Visa 68–95-regeln', function (v) { state.showZones = v; });
 
         // Glidare: antal rader (ändring nollställer brädan)
@@ -374,23 +374,23 @@
                 dropPanel.style.cssText = 'position:absolute;left:9.4%;z-index:5;' +
                     'top:' + (egenFs ? 'calc(4.1% + clamp(36px,7.6cqw,50px))' : '4.1%') + ';' +
                     'display:flex;flex-direction:column;gap:clamp(2px,0.9cqw,6px);';
-                dropCap.style.cssText = capBase + 'font-size:clamp(9px,2cqw,13px);';
+                dropCap.style.cssText = capBase + 'font-size:clamp(11.5px,2cqw,13px);';
                 dropGrid.style.cssText = 'display:grid;grid-template-columns:auto auto;' +
                     'gap:clamp(3px,1cqw,7px);';
                 dropBtns.forEach(function (b) {
-                    b.style.cssText = btnBase + 'font-size:clamp(9px,2.15cqw,14px);' +
+                    b.style.cssText = btnBase + 'font-size:clamp(11.5px,2.15cqw,14px);' +
                         'width:clamp(38px,12.4cqw,82px);height:clamp(20px,5.6cqw,36px);';
                 });
-                counterSpan.style.cssText = txtBase + 'font-weight:600;font-size:clamp(9px,2cqw,13px);' +
+                counterSpan.style.cssText = txtBase + 'font-weight:600;font-size:clamp(11.5px,2cqw,13px);' +
                     'margin-top:clamp(2px,0.8cqw,6px);';
-                trattSpan.style.cssText = capBase + 'font-weight:500;font-size:clamp(9px,1.9cqw,12.5px);';
+                trattSpan.style.cssText = capBase + 'font-weight:500;font-size:clamp(11.5px,1.9cqw,12.5px);';
                 board.appendChild(dropPanel);
                 setPanel.style.cssText = boxBase + 'position:absolute;top:4.1%;right:8.6%;z-index:5;' +
                     'width:29cqw;display:flex;flex-direction:column;' +
                     'gap:clamp(4px,1.1cqw,8px);padding:clamp(6px,1.4cqw,10px) clamp(7px,1.6cqw,12px);';
                 board.appendChild(setPanel);
             }
-            var fs = f(9.5, 1.95, 13);
+            var fs = f(11.5, 1.95, 13);
             setHead.style.cssText = 'display:flex;align-items:center;justify-content:space-between;';
             sndBtn.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:none;' +
                 'border:none;padding:2px 4px 2px 0;cursor:pointer;color:#1f2530;' +
@@ -407,7 +407,7 @@
             rowsTop.style.cssText = txtBase + 'display:flex;justify-content:space-between;' +
                 'gap:8px;font-size:' + fs + ';';
             rowsSlider.style.cssText = 'width:100%;margin:0;accent-color:#c8324a;cursor:pointer;';
-            reset.style.cssText = btnBase + 'font-size:' + f(9.5, 1.95, 13) + ';' +
+            reset.style.cssText = btnBase + 'font-size:' + f(11.5, 1.95, 13) + ';' +
                 'height:' + f(22, 5, 32) + ';padding:0 12px;align-self:flex-start;' +
                 'border-radius:6px;letter-spacing:0.04em;';
             showBtn.style.cssText = 'position:absolute;top:4.1%;right:8.6%;z-index:6;width:38px;' +
@@ -859,12 +859,14 @@
             c.strokeStyle = 'rgba(60,35,12,0.45)';
             c.strokeRect(g.ix0 - 0.5, g.iy0 - 0.5, g.ix1 - g.ix0 + 1, g.iy1 - g.iy0 + 1);
             // Fackens nummer k under ramen
-            var kFont = Math.round(clampNum(11.5 / cssScale, 15, 24));
+            var kFont = Math.round(clampNum(12 / cssScale, 15, 34));
             c.fillStyle = COL.ink;
             c.textAlign = 'center';
             c.textBaseline = 'alphabetic';
             c.font = '600 ' + kFont + 'px ' + FONT;
-            for (k = 0; k <= ROWS; k++) c.fillText(String(k), binX(k), g.oy1 + 6 + kFont);
+            // Ryms inte tvåsiffriga nummer i facken (mobil) skrivs vartannat ut
+            var kSteg = c.measureText('14').width > g.binW * 0.88 ? 2 : 1;
+            for (k = 0; k <= ROWS; k += kSteg) c.fillText(String(k), binX(k), g.oy1 + 6 + kFont);
             c.font = 'italic 600 ' + kFont + 'px ' + FONT;
             c.textAlign = 'right';
             c.fillText('k', g.binsLeft - 10, g.oy1 + 6 + kFont);
@@ -1235,7 +1237,7 @@
             c.drawImage(frontLayer, 0, 0);
             c.setTransform(px, 0, 0, px, 0, 0);
 
-            var labelFont = Math.round(clampNum(9.5 / cssScale, 12.5, 23));
+            var labelFont = Math.round(clampNum(12 / cssScale, 12.5, 34));
 
             // Zongränser + etiketter (steg 3)
             if (state.showZones) {
@@ -1255,7 +1257,11 @@
                     c.beginPath(); c.moveTo(x, g.binTop - 4); c.lineTo(x, g.base); c.stroke();
                 });
                 c.restore();
-                marks.forEach(function (m) {
+                // Smal skärm: etiketterna får inte plats bredvid varandra, så bara
+                // var annan gräns namnges.
+                var allaEtiketter = SIGMA * g.binW > labelFont * 3.4;
+                marks.forEach(function (m, j) {
+                    if (!allaEtiketter && j % 2) return;
                     drawMixedText(c, m.t, binX(m.v), g.binTop - 10, labelFont, COL.zoneText);
                 });
             }
@@ -1281,9 +1287,13 @@
 
             // Antal kulor i varje fack (under fackens nummer), på bred skärm
             if (cssScale >= 0.68) {
-                var kFont = Math.round(clampNum(11.5 / cssScale, 15, 24));
+                var kFont = Math.round(clampNum(12 / cssScale, 15, 34));
                 var y = g.oy1 + 6 + kFont + 6 + labelFont;
-                c.font = labelFont + 'px ' + FONT;
+                var bredast = 0, antalFont = labelFont;
+                c.font = antalFont + 'px ' + FONT;
+                for (i = 0; i <= ROWS; i++) bredast = Math.max(bredast, c.measureText(fmtInt(counts[i])).width);
+                if (bredast > g.binW * 0.92) antalFont = Math.floor(antalFont * g.binW * 0.92 / bredast);
+                c.font = antalFont + 'px ' + FONT;
                 c.fillStyle = COL.tick;
                 c.textAlign = 'center';
                 c.textBaseline = 'alphabetic';
@@ -1320,10 +1330,8 @@
         // ── Formel (mu, sigma) ────────────────────────────────────────────
         function updateFormula() {
             if (state.showZones) {
-                katexInto(formelMu,
-                    '\\mu = \\dfrac{n}{2} = \\dfrac{' + ROWS + '}{2} = ' + fmtTex(MU, 1));
-                katexInto(formelSigma,
-                    '\\sigma = \\sqrt{n \\cdot 0{,}25} = \\sqrt{' + ROWS + ' \\cdot 0{,}25} \\approx ' + fmtTex(SIGMA, 2));
+                katexInto(formelMu, '\\mu = ' + fmtTex(MU, 1));
+                katexInto(formelSigma, '\\sigma \\approx ' + fmtTex(SIGMA, 2));
             } else { formelMu.textContent = ''; formelSigma.textContent = ''; }
         }
 
@@ -1335,7 +1343,7 @@
             var midShare = sumBins(mids) / total;
             var edgeShare = sumBins([0, ROWS]) / total;
             var midLabel = mids.length === 2 ? (mids[0] + ' och ' + mids[1]) : String(mids[0]);
-            var html = 'De mittersta facken (' + midLabel + ') innehåller <strong>' +
+            var html = (ROWS % 2 ? 'De mittersta facken (' : 'Det mittersta facket (') + midLabel + ') innehåller <strong>' +
                 pct(midShare) + '</strong> av kulorna. De yttersta facken (0 och ' + ROWS +
                 ') innehåller bara <strong>' + pct(edgeShare) + '</strong> tillsammans.';
             if (state.showZones) {

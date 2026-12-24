@@ -262,6 +262,15 @@ konsekvent stylade SVG-diagram (rutnät, axlar med pilar, Poppins, accent-
 röd kurva). Anropas från question-strängen med template-literal; data
 beskrivs via `paths` och `fills`. Se kommentaren ovanför funktionen.
 
+**Diagrammet ritas i två former**, en bred (500 px) och en smal för
+telefon (`dia-bred`/`dia-smal`, växlas vid 600 px i
+`styles-laborans.css`), så att axeltalen går att läsa på mobilen. Du
+skriver bara den breda. Tillägg med `makeDiagram(…).replace('</svg>', …)`
+skrivs i den breda formens koordinater och räknas om till den smala.
+Kontrollera nya diagram, särskilt tilläggen, på 390 px också. Skriv inte
+egna 500 px breda svg-diagram för hand: de får ingen smal form, och
+siffrorna blir 6 px höga på en telefon.
+
 **Markera inte mätpunkter med koordinatetiketter** — eleven får räkna
 rutor själv. Använd naturliga rutnätssteg (vart 2 s, vart 5 m/s, …) och
 placera ändpunkter nära rutnätskorsningar.
@@ -969,6 +978,27 @@ Välj fälttyp efter frågan (formatet står i huvudet på `data/ovningar.js`):
   svar som är rätt avrundat godkänns ändå av sidan. Större marginal än 5 %
   är bara för svar som läses av ur en graf, bestäms ur mätvärden eller
   uppskattas, och uppgiften läggs då i `STOR_MARGINAL` i skriptet.
+- **Exakta svar i matematiken rättas utan marginal** (2026-12-23: 57° ska
+  inte godkännas när svaret är 56°). `exakta-svar.js` avgör det per
+  svarsfält, och både katalogen och Slumpa uppgifter använder den. Ett svar
+  är exakt när facit är ett ändligt decimaltal som står i svarsraden och
+  varken frågan, svarsraden eller lösningen fram till svaret har $\approx$,
+  "cirka", "avrunda", "med en decimal" eller liknande, och talet inte läses
+  av ur en ritad graf eller kommer från en normalfördelning. Årtal, "Avrunda
+  talet …" och "hur många måste minst …" räknas också som exakta. I alla
+  andra fall är marginalen kvar (`tol`, annars 2 %, eller 1 % när facit har
+  minst fyra siffror).
+  - Skriv alltså $\approx$ eller "Cirka" i svarsraden när svaret är
+    avrundat, och bara då.
+  - Blir bedömningen fel: sätt `exakt: true` eller `exakt: false` i `answer`
+    eller i posten i `delsvar`. Det går före regeln.
+  - Ett avrundat eller nästan rätt svar på en exakt fråga får ett eget
+    besked. Kronor får avrundas till hela kronor.
+  - Fysiken rättas alltid med marginal och har inget `exakt`.
+  - Kör `node .claude/verify-tolerans.js` före commit. Den provar facit,
+    svarsradens tal och ±1 i sista siffran mot båda sidornas rättning
+    (`--lista` visar varje exakt svar), och olika skrivsätt av rätta svar:
+    "x = 5", "1 1/2", "25 %" för 0,25, "1 000" och äkta minustecken.
 - **Kör `node .claude/verify-svarsfalt.js` före commit.** Den ger fel när
   frågan ber om par men fälten rättas var för sig, när frågan ber om alla
   lösningar men fältet tar ett enda tal, och när lösningsfälten är

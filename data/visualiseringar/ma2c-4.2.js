@@ -8,13 +8,9 @@
  * hörn faller den inre vinkelsumman ut automatiskt:
  *   n · 180° − 360° = (n − 2) · 180°.
  *
- * Beteckningar/synk med genomgången (ma2c-4.2.md): genomgången visar INGEN
- * generell formel (n−2)·180° eller yttervinkel-argument — den ger bara
- * triangel = 180°, fyrhörning = 360°, och i Exempel 1 en femhörning delad
- * med DIAGONALER från ett hörn i 3 trianglar (3 · 180° = 540°). Denna
- * visualisering bygger samma tal (180°, 360°, 540° för n = 3, 4, 5) men via
- * en KOMPLETTERANDE metod (yttervinkel-promenaden) — steg 3 nämner uttryck-
- * ligen genomgångens diagonal-metod för femhörningen så de två hänger ihop.
+ * Synk med genomgången (ma2c-4.2.md): genomgången delar månghörningen i
+ * n − 2 trianglar från ett hörn och får (n − 2) · 180°. Promenaden är en
+ * annan väg till samma formel; anteckningen i steg 3 säger det.
  * Lokala symboler (definierade i denna visualisering, inte i genomgången):
  * v = inre vinkel, y = yttervinkel (mnemonic: y som i "yttervinkel").
  *
@@ -102,14 +98,6 @@
             ' 0 ' + f.laf + ' ' + f.sf + ' ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
     }
     function bisectorShort(a1, a2) { return normDeg(a1 + shortSignedDiff(a1, a2) / 2); }
-    // Anchor/dy för en radiellt placerad etikett i riktningen angleDeg.
-    function radialAnchor(angleDeg) {
-        var rad = angleDeg * Math.PI / 180;
-        var cx = Math.cos(rad), cy = Math.sin(rad);
-        var anchor = cx > 0.35 ? 'start' : (cx < -0.35 ? 'end' : 'middle');
-        var dy = cy > 0.35 ? 12 : (cy < -0.35 ? -8 : 4.5);
-        return { anchor: anchor, dy: dy };
-    }
     function easeInOut(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
 
     // ── Färger ──────────────────────────────────────────────────────────
@@ -121,9 +109,9 @@
     };
 
     // ── Scen-geometri ───────────────────────────────────────────────────
-    var W = 560, H = 420;
-    var CENTER = { x: 280, y: 200 }, RADIUS = 140;
-    var SAFE = { x0: 70, x1: 490, y0: 55, y1: 365 };
+    var W = 460, H = 430;
+    var CENTER = { x: 230, y: 222 }, RADIUS = 155;
+    var SAFE = { x0: 62, x1: 398, y0: 62, y1: 376 };
     var R_ANG = 26, EXT_LEN = 40, HIT_R = 17, DOT_R = 5;
     var INT_MIN = 25, INT_MAX = 155;   // klampgränser för inre vinkeln (konvex + läsbart)
     var MOVE_MS = 650, TURN_MS = 550, AUTO_PAUSE_MS = 260;
@@ -154,6 +142,17 @@
             interior.push(180 - Math.abs(turn));
         }
         return { exterior: exterior, interior: interior, dirIn: dirIn, dirOut: dirOut };
+    }
+    // Yttervinklarna i hela grader, avrundade så att summan blir 360 (största
+    // resten först). Annars kan de utskrivna talen få summan 359 eller 361.
+    function helaYttervinklar(pts) {
+        var ext = computeAngles(pts).exterior.map(Math.abs);
+        var hel = ext.map(Math.floor);
+        var kvar = 360 - hel.reduce(function (a, b) { return a + b; }, 0);
+        ext.map(function (e, i) { return [e - hel[i], i]; })
+            .sort(function (a, b) { return b[0] - a[0]; })
+            .slice(0, Math.max(0, kvar)).forEach(function (q) { hel[q[1]]++; });
+        return hel;
     }
     // Konvex + läsbar? (alla inre vinklar inom [INT_MIN, INT_MAX] OCH
     // vridriktningen konsekvent åt samma håll runt hela figuren).
@@ -195,7 +194,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -232,8 +231,8 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv figur: en konvex månghörning med dragbara hörn. ' +
-                'En pil promenerar runt kanten och vrider sig med yttervinkeln vid varje ' +
-                'hörn — efter ett helt varv har den vridit sig exakt 360 grader.'
+                'En pil går runt kanten och vrider sig med yttervinkeln vid varje hörn. ' +
+                'Efter ett helt varv har den vridit sig 360 grader.'
         });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
@@ -268,7 +267,7 @@
         tableWrap.style.cssText = 'margin:10px 0;overflow-x:auto;';
         card.appendChild(tableWrap);
         var table = document.createElement('table');
-        table.style.cssText = 'border-collapse:collapse;font-size:13.5px;min-width:280px;';
+        table.style.cssText = 'border-collapse:collapse;font-size:13.5px;';
         var thead = document.createElement('thead');
         var headRow = document.createElement('tr');
         ['<em>n</em>', '(<em>n</em> − 2) · 180°', 'Vinkelsumma'].forEach(function (h) {
@@ -289,7 +288,7 @@
                 var sum = (n - 2) * 180;
                 // OBS: n-VÄRDET i raden är ett mätetal (rakt), inte variabeln
                 // n själv (kursiv) — kursiv hör bara till kolumnrubriken.
-                var cells = [String(n), '(' + n + ' − 2) · 180°', sum + '°'];
+                var cells = [String(n), '(' + n + ' − 2) · 180°', (sum > 999 ? '1\u00a0080' : sum) + '°'];
                 cells.forEach(function (txt, ci) {
                     var td = document.createElement('td');
                     td.textContent = txt;
@@ -320,23 +319,20 @@
         var STEPS = [
             { n: 1, label: '1 · Promenaden' },
             { n: 2, label: '2 · Dra i hörnen' },
-            { n: 3, label: '3 · Inre vinkelsumman' }
+            { n: 3, label: '3 · Vinkelsumman' }
         ];
         var INSTR = {
-            1: 'Pilen står på en sida av månghörningen, redo att gå. <em>Gissa först</em>: ' +
-               'hur mycket har pilen vridit sig totalt när den är tillbaka vid start — och ' +
-               'beror svaret på formen? Tryck <em>Gå ett steg</em> för att flytta pilen till ' +
-               'nästa hörn (den vrider sig samtidigt med yttervinkeln där), eller ' +
-               '<em>Gå hela varvet</em> för att se hela promenaden i ett svep.',
-            2: 'Dra i hörnen — gör månghörningen hur skev du vill (den förblir konvex, du ' +
-               'kan inte "vika in" ett hörn). Kör promenaden igen med knapparna nedan och se ' +
-               'att summan fortfarande blir 360°. Yttervinklarna vid alla hörn listas och ' +
-               'summeras live här under, även utan att du klickar på något.',
-            3: 'Vid varje hörn gäller <em>v</em> + <em>y</em> = 180°, där <em>v</em> är den ' +
-               'inre vinkeln och <em>y</em> är yttervinkeln (båda markerade vid hörn 1). ' +
-               'Eftersom yttervinklarna alltid summerar till 360° (steg 1–2) faller formeln ' +
-               'för den inre vinkelsumman ut av sig själv — byt antal hörn och se tabellen ' +
-               'och figuren följa med.'
+            1: 'Pilen ska gå ett varv längs månghörningens sidor. Vid varje hörn vrider den ' +
+               'sig, så att den pekar längs nästa sida. Så mycket som den vrider sig kallas ' +
+               '<em>yttervinkeln</em>. <strong>Gissa först</strong>: hur många grader har ' +
+               'pilen vridit sig sammanlagt när den är tillbaka? Beror det på antalet hörn?',
+            2: 'Dra i hörnen så att månghörningen får en annan form. Låt sedan pilen gå ' +
+               'varvet igen. Alla yttervinklar står i listan under figuren, och summan ' +
+               'räknas ut direkt.',
+            3: 'I figuren är <em>v</em> vinkeln i ett hörn och <em>y</em> yttervinkeln. ' +
+               'De är sidovinklar, så <span style="white-space:nowrap"><em>v</em> + <em>y</em> = 180°</span>. Yttervinklarna är ' +
+               'tillsammans 360°, och då går det att räkna ut månghörningens vinkelsumma. ' +
+               'Byt antal hörn och jämför med tabellen.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -383,7 +379,7 @@
         var legPoly = legendItem(COL.ink, 'månghörningens sidor');
         var legDash = legendItem(COL.dash, 'förlängning av sidan');
         var legExt = legendItem(COL.ext, 'yttervinkel <em>y</em> (och pilen)');
-        var legInt = legendItem(COL.int, 'inre vinkel <em>v</em>');
+        var legInt = legendItem(COL.int, 'vinkel <em>v</em> i ett hörn');
         legend.appendChild(legPoly);
         legend.appendChild(legDash);
         legend.appendChild(legExt);
@@ -515,6 +511,30 @@
             return hit;
         }
 
+        // Etikett utanför en vinkelbåge, centrerad på vinkelns mittlinje och så
+        // långt ut att rutan går fri från bågen, i den storlek texten får.
+        function bagEtikett(g, cur, bis, delar, col, vinkel, maxAvst) {
+            var fs = 14, f = window.FYSIKVISSMAL ? window.FYSIKVISSMAL.faktor(svg, fs) : 1;
+            var w = delar.join('').replace(/\*/g, '').length * fs * f * 0.29 + 2, h = fs * f * 0.42;
+            var rad = bis * Math.PI / 180, c = Math.abs(Math.cos(rad)), s = Math.abs(Math.sin(rad));
+            var ut = Math.min(w / Math.max(c, 1e-6), h / Math.max(s, 1e-6));
+            // längre ut tills textens hörn ligger innanför vinkelns båda ben
+            var d = R_ANG + 6 + ut, halv = Math.min(vinkel / 2 - 3, 88);
+            function ryms(d) {
+                var m = pt(cur.x, cur.y, d, bis);
+                return [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(function (q) {
+                    var a = polygonAngleDeg(cur, { x: m.x + q[0] * w, y: m.y + q[1] * h });
+                    return Math.abs(shortSignedDiff(bis, a)) < halv;
+                });
+            }
+            while (d < maxAvst && !ryms(d)) d += 2;
+            var lp = pt(cur.x, cur.y, d, bis);
+            lp.x = clampNum(lp.x, w + 2, W - w - 2);
+            lp.y = clampNum(lp.y, h + 2, H - h - 2);
+            g.appendChild(svgVarText(
+                { x: lp.x.toFixed(1), y: (lp.y + fs * 0.35).toFixed(1), 'font-size': fs, 'text-anchor': 'middle', fill: col },
+                delar));
+        }
         // ── Rita en yttervinkel-båge + streckad förlängning vid ett hörn ──
         function drawExtArc(g, vertexIdx, headingOverride) {
             var n = state.n, pts = state.pts;
@@ -536,11 +556,8 @@
                 }));
             }
             var bis = bisectorShort(dirIn, dirOutUsed);
-            var lp = pt(cur.x, cur.y, R_ANG + 17, bis);
-            var anc = radialAnchor(bis);
-            g.appendChild(svgVarText(
-                { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1), 'font-size': 13, 'text-anchor': anc.anchor, fill: COL.ext },
-                ['*y', ' = ' + fmtDeg(Math.abs(turnNow))]));
+            var grad = headingOverride != null ? Math.round(Math.abs(turnNow)) : helaYttervinklar(pts)[vertexIdx];
+            bagEtikett(g, cur, bis, state.step === 3 ? ['*y', ' = ' + grad + '°'] : [grad + '°'], COL.ext, Math.abs(turnNow), 68);
         }
         // ── Rita en inre vinkel-båge vid ett hörn ─────────────────────────
         function drawIntArc(g, vertexIdx) {
@@ -550,17 +567,13 @@
             var dirIn = polygonAngleDeg(pts[idxPrev], cur);
             var dirOut = polygonAngleDeg(cur, pts[idxNext]);
             var a1 = normDeg(dirIn + 180), a2 = dirOut;
-            var interior = 180 - Math.abs(shortSignedDiff(dirIn, dirOut));
             g.appendChild(svgEl('path', {
                 d: arcPathD(cur.x, cur.y, R_ANG, a1, a2),
                 fill: 'none', stroke: COL.int, 'stroke-width': 2
             }));
             var bis = bisectorShort(a1, a2);
-            var lp = pt(cur.x, cur.y, R_ANG + 17, bis);
-            var anc = radialAnchor(bis);
-            g.appendChild(svgVarText(
-                { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1), 'font-size': 13, 'text-anchor': anc.anchor, fill: COL.int },
-                ['*v', ' = ' + fmtDeg(interior)]));
+            var grad = 180 - helaYttervinklar(pts)[vertexIdx];
+            bagEtikett(g, cur, bis, vertexIdx === 0 ? ['*v', ' = ' + grad + '°'] : [grad + '°'], COL.int, grad, 100);
         }
 
         // ── Rita scenen ──────────────────────────────────────────────────
@@ -594,13 +607,12 @@
                 drawExtArc(g, walk.turnVertex, liveHeading);
             }
 
-            // Hörnnummer (radiellt utåt från medelpunkten)
-            for (var k = 0; k < n; k++) {
-                var away = polygonAngleDeg(centroid, pts[k]);
-                var lp = pt(pts[k].x, pts[k].y, 24, away);
-                var anc = radialAnchor(away);
+            // Hörnnummer, innanför hörnet. Listan i steg 2 hänvisar till dem;
+            // i steg 3 står vinkeln där i stället.
+            if (state.step === 2) for (var k = 0; k < n; k++) {
+                var np = pt(pts[k].x, pts[k].y, 24, polygonAngleDeg(pts[k], centroid));
                 svg.appendChild(svgVarText(
-                    { x: lp.x.toFixed(1), y: (lp.y + anc.dy).toFixed(1), 'font-size': 12, 'text-anchor': anc.anchor, fill: 'rgba(31,37,48,0.55)' },
+                    { x: np.x.toFixed(1), y: (np.y + 5).toFixed(1), 'font-size': 14, 'text-anchor': 'middle', fill: '#5b6270' },
                     [String(k + 1)]));
             }
 
@@ -637,12 +649,12 @@
         }
         function updateExtList() {
             extList.innerHTML = '';
-            var ang = computeAngles(state.pts), n = state.n, sum = 0;
+            var hel = helaYttervinklar(state.pts), n = state.n, sum = 0;
             for (var i = 0; i < n; i++) {
-                sum += Math.abs(ang.exterior[i]);
+                sum += hel[i];
                 var chip = document.createElement('span');
                 chip.style.color = COL.ext;
-                chip.innerHTML = 'Hörn ' + (i + 1) + ': ' + fmtDeg(Math.abs(ang.exterior[i]));
+                chip.innerHTML = 'Hörn ' + (i + 1) + ': ' + hel[i] + '°';
                 extList.appendChild(chip);
             }
             var sumChip = document.createElement('span');
@@ -656,7 +668,7 @@
             var n = state.n, sum = (n - 2) * 180;
             katexInto(derivLive,
                 '\\text{För } n = ' + n + ': \\quad (' + n + '-2)\\cdot180° = ' +
-                (n - 2) + '\\cdot180° = ' + sum + '°');
+                (n - 2) + '\\cdot180° = ' + (sum > 999 ? '1\\,080' : sum) + '°');
             for (var k = 3; k <= 8; k++) {
                 var tr = tableRows[k];
                 if (k === n) {
@@ -671,33 +683,15 @@
 
         // ── Anteckning (per steg, live) ────────────────────────────────────
         function noteHtml() {
-            var ang = computeAngles(state.pts);
-            var sumExt = ang.exterior.reduce(function (a, b) { return a + Math.abs(b); }, 0);
-            var sumInt = ang.interior.reduce(function (a, b) { return a + b; }, 0);
             if (state.step === 1) {
-                if (walk.done) {
-                    return 'Ett helt varv! Pilen pekar åt exakt samma håll som i starten — den ' +
-                        'har vridit sig totalt ' + fmtDeg(sumExt) + '. Byt antal hörn eller dra i ' +
-                        'hörnen (steg 2) och kör igen: svaret blir alltid 360°.';
-                }
-                return '';
+                return !walk.done ? '' : 'Pilen är tillbaka och pekar åt samma håll som från ' +
+                    'början. Den har vridit sig ett helt varv, 360°. Prova med fler hörn.';
             }
             if (state.step === 2) {
-                return 'Summan av yttervinklarna är just nu ' + fmtDeg(sumExt) + ', oavsett hur ' +
-                    'skev figuren är. Gör den extremt oregelbunden — summan rör sig inte.';
+                return 'Yttervinklarna är tillsammans 360°, vilken form månghörningen än har.';
             }
-            if (state.step === 3) {
-                var extra = '';
-                if (state.n === 5) {
-                    extra = ' Genomgångens Exempel 1 kommer fram till samma svar för en ' +
-                        'femhörning (540°) på ett annat sätt: genom att dela den i 3 trianglar ' +
-                        'med diagonaler, 3 · 180° = 540°. Yttervinkel-promenaden ovan är en ' +
-                        'annan väg till exakt samma formel.';
-                }
-                return 'Just nu (' + state.n + ' hörn): inre vinkelsumma = ' + fmtDeg(sumInt) +
-                    ', precis som formeln (' + state.n + ' − 2) · 180° ger.' + extra;
-            }
-            return '';
+            return 'I genomgången delas månghörningen i ' + (state.n - 2) + (state.n === 3 ? ' triangel' : ' trianglar') +
+                '. Det ger samma vinkelsumma.';
         }
 
         // ── Visa/dölj per steg + omritning ────────────────────────────────
@@ -716,7 +710,7 @@
             extList.style.display = state.step === 2 ? 'flex' : 'none';
             actions.style.display = state.step <= 2 ? '' : 'none';
             stepBtn.disabled = walk.phase !== 'idle' || walk.done;
-            loopBtn.disabled = walk.phase !== 'idle' || walk.done;
+            loopBtn.disabled = walk.phase !== 'idle';
             derivWrap.style.display = state.step === 3 ? '' : 'none';
             tableWrap.style.display = state.step === 3 ? '' : 'none';
 
@@ -733,7 +727,7 @@
         katexInto(derivRows[1],
             '\\textcolor{' + COL.int + '}{v_1+v_2+\\ldots+v_n} + \\textcolor{' + COL.ext + '}{y_1+y_2+\\ldots+y_n} = n \\cdot 180°');
         katexInto(derivRows[2],
-            '\\textcolor{' + COL.ext + '}{y_1+y_2+\\ldots+y_n} = 360° \\quad \\text{(promenaden, steg 1 och 2)}');
+            '\\textcolor{' + COL.ext + '}{y_1+y_2+\\ldots+y_n} = 360° \\quad \\text{(steg 1 och 2)}');
         katexInto(derivRows[3],
             '\\textcolor{' + COL.int + '}{v_1+v_2+\\ldots+v_n} = n \\cdot 180° - 360° = (n-2)\\cdot 180°');
 

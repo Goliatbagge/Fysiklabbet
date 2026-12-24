@@ -3794,7 +3794,7 @@ I18N.innehall('begrepp', {
   }
  },
  "svart-hal": {
-  "kalla": "153c1a28de",
+  "kalla": "769644422c",
   "data": {
    "term": "Black hole",
    "former": [

@@ -9,21 +9,26 @@ section: '2.10'
 
 # Potensekvationer
 
-En ekvation där variabeln, till exempel $x$, är en potens ("upphöjt till något")
-kallas för **potensekvation**. Dessa kan lösas med två algebraiska metoder:
-med potenslagar eller med rottecken.
+I förra avsnittet löste vi ekvationer med $x^2$ och $x^3$. Samma metod
+fungerar för andra exponenter. En ekvation där variabeln är **basen** i en
+potens, till exempel $x^{14} = 80\,000$, kallas **potensekvation**. Den kan
+lösas på två sätt: med potenslagar eller med rottecken.
 
 ::: formel "Lösa potensekvationer med potenslagar"
-$$
-x^n = a \text{ har lösningen}
-$$
+Ekvationen $x^n = a$ löses genom att båda led upphöjs till $\dfrac{1}{n}$:
 
 $$
 x = a^{1/n}
 $$
 
+Är $n$ ett jämnt heltal och $a > 0$ finns också en negativ lösning:
+
+$$
+x = \pm a^{1/n}
+$$
+
 ::: härledning "Härledning — Lösa potensekvationer med potenslagar"
-Vi utgår från den generella ekvationen
+Vi utgår från ekvationen
 
 $$
 x^n = a
@@ -47,45 +52,56 @@ $$
 x = a^{1/n}
 $$
 
-vsv.
+Vilket skulle visas.
+
+Räkningen gäller när $x$ är positivt. Är $n$ ett jämnt heltal har $x$ och
+$-x$ samma potens, $(-x)^n = x^n$. Därför är också $x = -a^{1/n}$ en lösning.
 :::
 :::
 
 ::: formel "Lösa potensekvationer med rottecken"
-$$
-x^n = a \text{ har lösningen}
-$$
+Ekvationen $x^n = a$ löses genom att vi drar $n$:te roten ur båda led:
 
 $$
 x = \sqrt[n]{a}
 $$
+
+Är $n$ ett jämnt heltal och $a > 0$ finns också en negativ lösning:
+
+$$
+x = \pm\sqrt[n]{a}
+$$
 :::
 
-Att upphöja något till 2 kallas att **kvadrera**. Kvadrerar man $x$ får
-man alltså $x^2$, och kvadrerar man båda led i en ekvation upphöjer man
-båda leden till 2.
+De två metoderna ger samma svar, eftersom $a^{1/n} = \sqrt[n]{a}$.
 
-**OBS!** Om exponenten är ett <u>jämnt</u> heltal, så skriv alltid ut
-$\pm$ framför rottecknet/potensen för att inte missa dubbla lösningar. Om
-exponenten är ett <u>udda</u> heltal ska däremot $\pm$ inte skrivas ut.
-Regeln om $\pm$ gäller bara när exponenten är ett heltal. Är exponenten
-ett bråk eller ett decimaltal måste $x$ vara positivt, och då ska $\pm$
-inte skrivas ut.
+Står det redan ett bråk i exponenten behöver vi ofta **kvadrera** båda led.
+Att kvadrera betyder att upphöja till 2. Kvadrerar vi $x$ får vi alltså $x^2$.
+
+## När ska ± skrivas ut?
+
+- Exponenten är ett **jämnt heltal**: skriv alltid $\pm$, så att du inte
+  missar den negativa lösningen.
+- Exponenten är ett **udda heltal**: skriv inte $\pm$.
+- Exponenten är ett **bråk eller ett decimaltal**: skriv inte $\pm$. Sådana
+  potenser beräknar vi bara för positiva $x$, så en negativ lösning är inte
+  möjlig.
 
 ::: formel "Antal lösningar till en potensekvation"
 En potensekvation $x^n = a$ där exponenten $n$ är ett **jämnt** heltal har
 
-- **två** lösningar om värdet under rottecknet är positivt, $a > 0$
-- **en** lösning om värdet under rottecknet är 0, $a = 0$
-- **ingen** lösning om värdet under rottecknet är negativt, $a < 0$.
+- **två** lösningar om $a > 0$
+- **en** lösning om $a = 0$, nämligen $x = 0$
+- **ingen** reell lösning om $a < 0$, eftersom en jämn potens aldrig kan bli
+  negativ.
 
-Är $n$ ett **udda** heltal har ekvationen alltid **en** lösning, oavsett
-vilket tecken $a$ har.
+Är $n$ ett **udda** heltal har ekvationen alltid **en** reell lösning,
+oavsett vilket tecken $a$ har.
 :::
 
-::: exempel "Exempel 1 — Lös potensekvationerna (Mellan)"
+::: exempel "Exempel 1 — Olika sorters exponenter (Mellan)"
 hjälpmedel: räknare
-**Lös ekvationerna och avrunda svaret till två decimaler.<br>a)&nbsp;$x^{14} = 80\,000$&emsp;&emsp;b)&nbsp;$3x^5 - 21 = 0$&emsp;&emsp;c)&nbsp;$x^{3,4} = 98$&emsp;&emsp;d)&nbsp;$x^{1/2} = 4$&emsp;&emsp;e)&nbsp;$x^{2/5} = 10$**
+**Lös ekvationerna och avrunda svaret till två decimaler.<br>a)&nbsp;$x^{14} = 80\,000$&emsp;&emsp;b)&nbsp;$3x^5 - 21 = 0$&emsp;&emsp;c)&nbsp;$x^{3{,}4} = 98$&emsp;&emsp;d)&nbsp;$x^{1/2} = 4$&emsp;&emsp;e)&nbsp;$x^{2/5} = 10$**
 
 ::: handskrift
 typ: potensekvlos
@@ -98,21 +114,32 @@ $$
 x^{14} = 80\,000
 $$
 
+Vi upphöjer båda led till exponentens invers $\dfrac{1}{14}$:
+
 $$
 \left(x^{14}\right)^{1/14} = 80\,000^{1/14}
+$$
+
+Exponenten 14 är jämn, så det finns både en positiv och en negativ lösning.
+Därför skriver vi $\pm$:
+
+$$
+x = \pm 80\,000^{1/14}
 $$
 
 $$
 x = \pm 2{,}239\ldots \approx \pm 2{,}24
 $$
 
-**Med rottecken:**
+**Med rottecken:** Vi drar fjortonderoten ur båda led:
 
 $$
-x = \pm\sqrt[14]{80\,000} = \pm 2{,}239\ldots \approx \pm 2{,}24
+x = \pm\sqrt[14]{80\,000}
 $$
 
-(± eftersom exponenten 14 är jämn.)
+$$
+x = \pm 2{,}239\ldots \approx \pm 2{,}24
+$$
 
 **Svar:** $x \approx \pm 2{,}24$
 
@@ -122,40 +149,66 @@ $$
 3x^5 - 21 = 0
 $$
 
+Adderar 21 till båda led:
+
+$$
+3x^5 - 21 + 21 = 0 + 21
+$$
+
 $$
 3x^5 = 21
+$$
+
+Dividerar med 3 i båda led:
+
+$$
+\frac{3x^5}{3} = \frac{21}{3}
 $$
 
 $$
 x^5 = 7
 $$
 
-Därefter löser vi ekvationen med potenslagar eller med rottecken:
+Därefter löser vi ekvationen med potenslagar eller med rottecken.
+Exponenten 5 är udda, så vi skriver inget $\pm$:
 
 $$
-x = 7^{1/5} = \sqrt[5]{7} = 1{,}475\ldots \approx 1{,}48
+x = 7^{1/5} = \sqrt[5]{7}
 $$
 
-(Inget ± eftersom exponenten är udda.)
+$$
+x = 1{,}475\ldots \approx 1{,}48
+$$
 
 **Svar:** $x \approx 1{,}48$
 
-**c)** Vi löser ekvationer med decimaltal i exponenten på motsvarande
-sätt:
+**c)** Metoden är densamma när exponenten är ett decimaltal. Vi upphöjer
+båda led till exponentens invers $\dfrac{1}{3{,}4}$:
 
 $$
-x = \sqrt[3,4]{98} = 98^{1/3,4} = 3{,}851\ldots \approx 3{,}85
+\left(x^{3{,}4}\right)^{1/3{,}4} = 98^{1/3{,}4}
 $$
+
+$$
+x = 98^{1/3{,}4}
+$$
+
+$$
+x = 3{,}851\ldots \approx 3{,}85
+$$
+
+Med ett decimaltal i exponenten är $x$ positivt, så vi skriver inget $\pm$.
 
 **Svar:** $x \approx 3{,}85$
 
-**d)** När vi har bråk i exponenten börjar vi med att få bort *nämnaren* i
-exponenten genom att upphöja båda led till den. Här är nämnaren 2, så vi
-kvadrerar båda led:
+**d)** Exponenten är ett bråk. Vi får bort nämnaren i exponenten genom att
+upphöja båda led till den. Här är nämnaren 2, så vi kvadrerar båda led:
 
 $$
 \left(x^{1/2}\right)^2 = 4^2
 $$
+
+Exponenten i vänsterledet blir $\dfrac{1}{2} \cdot 2 = 1$:
 
 $$
 x = 16
@@ -193,7 +246,11 @@ $$
 Den här ekvationen har två lösningar:
 
 $$
-x = \pm\sqrt{100\,000} = \pm 316{,}227\ldots
+x = \pm\sqrt{100\,000}
+$$
+
+$$
+x = \pm 316{,}227\ldots
 $$
 
 Men i den ursprungliga ekvationen står $x$ upphöjt till ett bråk, och då
@@ -209,7 +266,7 @@ $$
 
 ::: exempel "Exempel 2 — Bestäm antalet lösningar (Mellan)"
 hjälpmedel: utan
-**Bestäm antal lösningar till ekvationen<br>a)&nbsp;$x^{12} = 154$&emsp;&emsp;b)&nbsp;$x^4 = 0$&emsp;&emsp;c)&nbsp;$x^{100} = -50$&emsp;&emsp;d)&nbsp;$x^{99} = -5$**
+**Bestäm antalet reella lösningar till ekvationen<br>a)&nbsp;$x^{12} = 154$&emsp;&emsp;b)&nbsp;$x^4 = 0$&emsp;&emsp;c)&nbsp;$x^{100} = -50$&emsp;&emsp;d)&nbsp;$x^{99} = -5$**
 
 ::: handskrift
 typ: antallosningar
@@ -240,9 +297,10 @@ $$
 x = \pm\sqrt[100]{-50}
 $$
 
-Jämn rot och negativt värde under rottecknet ⟹ saknar lösning.
+En jämn potens kan aldrig bli negativ. Jämn rot och negativt värde under
+rottecknet betyder därför att reella lösningar saknas.
 
-**Svar:** Saknar lösningar
+**Svar:** Saknar reella lösningar
 
 **d)** Udda exponent:
 
@@ -250,7 +308,8 @@ $$
 x = \sqrt[99]{-5}
 $$
 
-Udda rot ⟹ alltid en lösning, vilket tecken talet under rottecknet än har.
+En udda potens behåller tecknet. Därför finns det alltid en lösning, vilket
+tecken talet under rottecknet än har. Här är lösningen negativ.
 
 **Svar:** En lösning
 :::

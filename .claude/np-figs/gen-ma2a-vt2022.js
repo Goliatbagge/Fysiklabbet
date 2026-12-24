@@ -80,7 +80,7 @@ const FIG = {};
 /* ---------- uppgift 9 (lösning): parabeln genom (−4, 6) och (7, 6) ----------
  * f(x) = 6(x − 1,5)²/30,25 har ett enda nollställe, x = 1,5. */
 (function () {
-    const s = system({ ux: 27, xmin: -6, xmax: 9, ymin: -1, ymax: 8, xt: [], yt: [] }), { X, Y } = s;
+    const s = system({ ux: 17, uy: 20, xmin: -6, xmax: 9, ymin: -1, ymax: 8, xt: [], yt: [] }), { X, Y } = s;
     const f = x => 6 * (x - 1.5) * (x - 1.5) / 30.25;
     const g = s.g.concat([kurva(f, -4.8, 7.8, X, Y),
         dot(X(-4), Y(6)), dot(X(7), Y(6)),
@@ -98,9 +98,9 @@ const FIG = {};
  * f(x) = x^(ln 3/ln 6,5). */
 (function () {
     const p = Math.log(3) / Math.log(6.5), f = x => Math.pow(x, p);
-    const s = system({ ux: 46, xmin: 0, xmax: 9, ymin: 0, ymax: 4, rutnat: true, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9], yt: [1, 2, 3, 4] }), { X, Y } = s;
+    const s = system({ ux: 30, xmin: 0, xmax: 9, ymin: 0, ymax: 4, rutnat: true, xt: [1, 2, 3, 4, 5, 6, 7, 8, 9], yt: [1, 2, 3, 4] }), { X, Y } = s;
     const graf = kurva(f, 0, 9.4, X, Y, { tat: true }) +
-        txt(X(3.9), Y(2.55), `${it('y')} = ${it('f')}(${it('x')})`, { size: 15, anchor: 'end', fill: BLA });
+        txt(X(8.6), Y(2.32), `${it('y')} = ${it('f')}(${it('x')})`, { size: 15, anchor: 'end', fill: BLA });
     const noll = txt(s.ox - 7, s.oy + 17, '0', { size: 12.5, anchor: 'end' });
     FIG['a10'] = svg(s.W, s.H, s.g.join('') + noll + graf, 1.15);
     const avl = line(X(0), Y(3), X(6.5), Y(3), { c: ACC, w: 1.8, dash: '6 4', anim: fade(1.1) }) +
@@ -112,7 +112,7 @@ const FIG = {};
 
 /* ---------- uppgift 11: lådagrammet ---------- */
 (function () {
-    const U = 9.4, X = v => 24 + v * U, yb = 44, h = 20, ya = 118;
+    const U = 8, X = v => 24 + v * U, yb = 44, h = 20, ya = 118;
     function bas() {
         const g = [];
         [0, 9, 18, 25, 33].forEach(v => {
@@ -121,16 +121,16 @@ const FIG = {};
             g.push(txt(X(v), ya + 19, String(v), { size: 13.5 }));
         });
         g.push(arrow(X(0), ya, X(39), ya));
-        g.push(txt(X(39) + 6, ya + 19, 'Antal poäng', { size: 13.5, anchor: 'middle' }));
+        g.push(txt(X(39), ya + 38, 'Antal poäng', { size: 13.5, anchor: 'end' }));
         g.push(line(X(0), yb - 18, X(0), yb + 18), line(X(33), yb - 18, X(33), yb + 18));
         g.push(line(X(0), yb, X(9), yb), line(X(25), yb, X(33), yb));
         g.push(`<rect x="${A(X(9))}" y="${yb - h}" width="${A(16 * U)}" height="${2 * h}" fill="#d9d4c8" stroke="${INK}" stroke-width="1.5"/>`);
         g.push(line(X(18), yb - h, X(18), yb + h));
         return g.join('');
     }
-    const W = X(39) + 52;
-    FIG['a11'] = svg(W, 146, bas(), 1.25);
-    FIG['a11-storsta'] = svg(W, 146, bas() +
+    const W = X(39) + 20;
+    FIG['a11'] = svg(W, 164, bas(), 1.25);
+    FIG['a11-storsta'] = svg(W, 164, bas() +
         line(X(33), yb, X(34), yb, { c: ACC, w: 2, anim: fade(1.1) }) +
         line(X(34), yb - 18, X(34), yb + 18, { c: ACC, w: 2, anim: fade(1.1) }) +
         txt(X(34) + 7, yb - 8, '34', { c: ACC, fill: ACC, size: 14, anchor: 'start', anim: fade(1.5) }), 1.25);
@@ -148,7 +148,8 @@ const FIG = {};
         txt(X(0) - 8, Y(0) + 18, it('A'), { size: 15, anchor: 'end' }),
         txt(X(8) - 12, Y(0) + 18, it('B'), { size: 15 }),
         txt(X(2) + 9, Y(9) - 6, it('C'), { size: 15, anchor: 'start' })]).join('');
-    FIG['a16'] = svg(s.W, s.H + 6, bas, 1.2);
+    // Frågekortet krymper figuren till en låg höjd, så bokstäverna är större där.
+    FIG['a16'] = svg(s.W, s.H + 10, bas.replace(/font-size="15"/g, 'font-size="21"'), 1.2);
     const yb = Y(0) + 34;
     const matt = line(X(0), yb - 5, X(0), yb + 5, { c: ACC, w: 1.2, anim: fade(1.1) }) + line(X(8), yb - 5, X(8), yb + 5, { c: ACC, w: 1.2, anim: fade(1.1) }) +
         line(X(0), yb, X(8), yb, { c: ACC, w: 1.2, anim: fade(1.1) }) + txt(X(4), yb + 18, '8', { fill: ACC, size: 15, anim: fade(1.1) });
@@ -162,7 +163,7 @@ const FIG = {};
 /* ---------- uppgift 19 och 23 (lösning): kurvan och den vågräta linjen i ett
  * digitalt verktyg ---------- */
 function skarning(o) {
-    const W = 420, H = 270, ox = o.vm || 52, oy = 226, B = 310, T = 180;
+    const ox = o.vm || 40, oy = 226, B = 226, T = 180, W = ox + B + 44, H = 270;
     const X = x => ox + (x - 0) / o.xmax * B, Y = y => oy - y / o.ymax * T;
     const g = [arrow(ox, oy, ox + B + 34, oy), arrow(ox, oy, ox, oy - T - 26),
         txt(ox + B + 28, oy - 8, it(o.xn), { size: 15 }), txt(ox + 10, oy - T - 18, it('y'), { size: 15, anchor: 'start' })];
@@ -178,13 +179,13 @@ function skarning(o) {
     return svg(W, H, g.join(''), 1.2);
 }
 FIG['a19-skarning'] = skarning({ f: x => Math.pow(7, x / 5), c: 1.3, x: 0.6741, xmax: 2, ymax: 2.4, xslut: 2, xn: 'x',
-    xt: [0.5, 1, 1.5, 2], yt: [[1, '1'], [2, '2']], fn: `${it('y')} = 7<tspan font-size="10" dy="-6">${it('x')}/5</tspan>`, gn: `${it('y')} = 1,3`,
-    etF: [1.02, 1.95], etG: 1.62, svar: '0,674…' });
+    xt: [0.5, 1, 1.5, 2], yt: [[1, '1'], [2, '2']], fn: `${it('y')} = 7<tspan font-size="12" dy="-6">${it('x')}/5</tspan>`, gn: `${it('y')} = 1,3`,
+    etF: [0.7, 1.95], etG: 1.6, svar: '0,674…' });
 (function () {
     const a = Math.pow(2967 / 1411, 1 / 12);
     FIG['a23-skarning'] = skarning({ f: t => 1411 * Math.pow(a, t), c: 5000, x: Math.log(5000 / 1411) / Math.log(a), xmax: 25, ymax: 6800, xslut: 25, xn: 'x',
-        xt: [5, 10, 15, 25], yt: [[1411, '1 411'], [5000, '5 000']], fn: `${it('y')} = 1 411 · ${it('a')}<tspan font-size="10" dy="-6">${it('x')}</tspan>`, gn: `${it('y')} = 5 000`,
-        etF: [11.5, 1750], etG: 1, svar: '20,4…', vm: 60 });
+        xt: [5, 10, 15, 25], yt: [[1411, '1 411'], [5000, '5 000']], fn: `${it('y')} = 1 411 · ${it('a')}<tspan font-size="12" dy="-6">${it('x')}</tspan>`, gn: `${it('y')} = 5 000`,
+        etF: [8.5, 1500], etG: 1, svar: '20,4…', vm: 60 });
 })();
 
 /* ---------- uppgift 27 (lösning): linjer genom P(6, 11) ----------

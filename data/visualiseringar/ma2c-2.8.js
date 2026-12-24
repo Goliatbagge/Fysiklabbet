@@ -1,25 +1,19 @@
-/* ma2c-2.8.js — visualisering: "Rotekvationens falska rot" (rotekvationer).
+/* ma2c-2.8.js: visualiseringen "Rotekvationens falska rot".
  * Hör till ma2c-2.8 (Rotekvationer).
  *
- * Exemplet är genomgångens Exempel 1c / Exempel 2: x + 3√x − 4 = 0, omskrivet
- * (steg 1 i "Lösa rotekvationer") till 3√x = 4 − x. Kvadrering ger
- * x² − 17x + 16 = 0 med rötterna x = 1 och x = 16 — där x = 16 visar sig
- * vara en falsk rot (samma exempel och samma falska rot som i md-filen).
+ * Ekvationen är genomgångens Exempel 2 och 3, x + 2√x − 8 = 0, omskriven
+ * till 2√x = 8 − x. Kvadreringen ger x² − 20x + 64 = 0 med rötterna 4 och
+ * 16, där 16 är en falsk rot.
  *
- * Tre steg (lager):
- *   1. Originalet   — VL = 3√x (blå, bara definierad för x ≥ 0) möter
- *                      HL = 4 − x (grön rät linje). Dragbar x-markör med
- *                      live-avläsning. Kryssruta avslöjar den enda äkta
- *                      skärningen (gissa-först).
- *   2. Kvadrera      — knapp visar den kvadrerade jämförelsen (VL² = 9x mot
- *                      HL² = (4−x)²) i ett andra koordinatsystem: nu TVÅ
- *                      skärningar. Algebra-stegen som i genomgången.
- *   3. Prövningen    — två kort: sätt in x = 1 respektive x = 16 i den
- *                      ursprungliga ekvationen. Original-panelen märker ut
- *                      var den falska roten hamnar (VL ≥ 0 men HL negativt)
- *                      och en kort text förklarar varför kvadrering
- *                      "glömmer" tecknet (A = B ger A² = B², vilket även
- *                      tillåter A = −B).
+ *   1. Originalet: VL = 2√x (blå) och HL = 8 − x (grön), dragbar markör med
+ *      avläsning. Kryssrutan visar den enda skärningspunkten.
+ *   2. Kvadrera:   algebran, och VL² = 4x mot HL² = (8 − x)² i ett andra
+ *      koordinatsystem. Nu finns två skärningspunkter.
+ *   3. Prövningen: x = 4 och x = 16 sätts in i den ursprungliga ekvationen.
+ *      I grafen syns att leden är 8 och −8 för x = 16.
+ *
+ * Scenerna är 420 breda, så att texten blir läsbar på mobilen. Talen under
+ * x-axeln är märkta med data-skala (se vis-smal.js).
  *
  * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som ma3c-2.3).
  * API: window.VISUALISERINGAR['ma2c-2.8'] = { mount(el) → { destroy() } }.
@@ -71,9 +65,9 @@
         grid: 'rgba(31,37,48,0.08)',
         axis: '#1f2530',
         tick: '#5b6472',
-        curve: '#2563c9',   // VL = 3√x — blå
-        line: '#4a7d3a',    // HL = 4 − x — grön (äkta/rätt)
-        false: '#c8324a',   // falsk rot — röd
+        curve: '#2563c9',   // VL = 2√x, blå
+        line: '#4a7d3a',    // HL = 8 − x, grön
+        false: '#c8324a',   // falsk rot, röd
         dash: 'rgba(31,37,48,0.45)',
         track: 'rgba(15,22,32,0.22)'
     };
@@ -82,32 +76,32 @@
 
     function mount(el) {
         // ── Tillstånd ─────────────────────────────────────────────────────
-        var X_STEP = 0.1, X_LO = -1, X_HI = 18;
-        var state = { step: 1, x: 6, squared: false, showIntersections: false };
+        var X_STEP = 0.1, X_LO = 0, X_HI = 18;
+        var state = { step: 1, x: 10, showIntersections: false };
         var animId = null;
 
-        function fVL(x) { return x >= 0 ? 3 * Math.sqrt(x) : NaN; }
-        function fHL(x) { return 4 - x; }
-        function fVL2(x) { return x >= 0 ? 9 * x : NaN; }
-        function fHL2(x) { return (4 - x) * (4 - x); }
-        var ROOT_TRUE = 1, ROOT_FALSE = 16;
+        function fVL(x) { return x >= 0 ? 2 * Math.sqrt(x) : NaN; }
+        function fHL(x) { return 8 - x; }
+        function fVL2(x) { return x >= 0 ? 4 * x : NaN; }
+        function fHL2(x) { return (8 - x) * (8 - x); }
+        var ROOT_TRUE = 4, ROOT_FALSE = 16;
 
         // ── Geometri: panel 1 (originalet) ─────────────────────────────────
-        var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
+        var W = 420, H = 336, L = 16, R = 18, T = 14, B = 14;
         var PW = W - L - R, PH = H - T - B;
-        var XMIN = X_LO, XMAX = X_HI, YMIN = -15, YMAX = 15;
+        var XMIN = -1, XMAX = X_HI, YMIN = -11, YMAX = 11.5;
         function X(x) { return L + (x - XMIN) / (XMAX - XMIN) * PW; }
         function Y(y) { return T + (YMAX - y) / (YMAX - YMIN) * PH; }
 
-        // ── Geometri: panel 2 (kvadrerat) — samma x-kolumner ────────────────
-        var H2 = 250, T2 = 14, B2 = 34;
+        // ── Geometri: panel 2 (kvadrerat), samma x-axel ─────────────────────
+        var H2 = 250, T2 = 14, B2 = 30;
         var PH2 = H2 - T2 - B2;
-        var Y2MIN = -15, Y2MAX = 185;
+        var Y2MIN = 0, Y2MAX = 104;
         function Y2(y) { return T2 + (Y2MAX - y) / (Y2MAX - Y2MIN) * PH2; }
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -128,7 +122,7 @@
         eqLine.style.color = 'var(--lab-ink)';
         card.appendChild(eqLine);
         katexInto(eqLine,
-            'x + 3\\sqrt{x} - 4 = 0 \\quad\\Longleftrightarrow\\quad 3\\sqrt{x} = 4-x', true);
+            '2\\sqrt{x} = 8-x', true);
 
         var scene = document.createElement('div');
         scene.className = 'lab-graf-scene lab-vis-scene';
@@ -139,8 +133,8 @@
             width: W, height: H,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
-            'aria-label': 'Interaktiv graf: den blå kurvan VL = 3 roten ur x möter ' +
-                'den gröna linjen HL = 4 minus x. Dra i markören för att flytta x ' +
+            'aria-label': 'Interaktiv graf: den blå kurvan VL = 2 roten ur x möter ' +
+                'den gröna linjen HL = 8 minus x. Dra i markören för att flytta x ' +
                 'och läsa av båda leden.'
         });
         svg.classList.add('lab-graf-svg');
@@ -170,27 +164,27 @@
         card.appendChild(actions);
 
         var algebraWrap = document.createElement('div');
-        algebraWrap.style.marginTop = '4px';
-        card.appendChild(algebraWrap);
+        algebraWrap.style.cssText = 'margin-top:4px; display:grid; gap:8px;';
         var algebraLines = [
-            '(3\\sqrt{x})^2 = (4-x)^2',
-            '9x = 16-8x+x^2',
-            'x^2-17x+16=0',
-            'x = 8{,}5 \\pm \\sqrt{8{,}5^2-16} = 8{,}5\\pm\\sqrt{56{,}25} = 8{,}5\\pm7{,}5',
-            '\\textcolor{#4a7d3a}{x_1 = 1} \\qquad \\textcolor{#c8324a}{x_2 = 16}'
+            '(2\\sqrt{x})^2 = (8-x)^2',
+            '4x = 64-16x+x^2',
+            'x^2-20x+64=0',
+            'x = 10 \\pm \\sqrt{10^2-64}',
+            'x = 10 \\pm 6',
+            '\\textcolor{#4a7d3a}{x_1 = 4} \\qquad \\textcolor{#c8324a}{x_2 = 16}'
         ];
         algebraLines.forEach(function (tex) {
             var d = document.createElement('div');
             d.className = 'lab-vis-formel';
             algebraWrap.appendChild(d);
-            katexInto(d, tex, true);
+            katexInto(d, tex, false);
         });
 
         var scene2Label = document.createElement('div');
         scene2Label.className = 'lab-vis-instr';
         scene2Label.style.marginTop = '10px';
         scene2Label.style.marginBottom = '4px';
-        scene2Label.innerHTML = 'Samma <em>x</em>-axel — men nu jämför vi VL² och HL²:';
+        scene2Label.innerHTML = 'De kvadrerade leden:';
         card.appendChild(scene2Label);
 
         var scene2 = document.createElement('div');
@@ -203,12 +197,13 @@
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Koordinatsystem med de kvadrerade leden: linjen VL i ' +
-                'kvadrat lika med 9x möter parabeln HL i kvadrat lika med ' +
-                'fyra minus x i kvadrat i två punkter, x lika med 1 och x lika med 16.'
+                'kvadrat lika med 4x möter parabeln HL i kvadrat lika med ' +
+                'åtta minus x i kvadrat i två punkter, x lika med 4 och x lika med 16.'
         });
         svg2.classList.add('lab-graf-svg');
         svg2.style.cursor = 'default';
         scene2.appendChild(svg2);
+        card.appendChild(algebraWrap);
 
         var provningWrap = document.createElement('div');
         provningWrap.style.cssText = 'display:flex; flex-wrap:wrap; gap:14px; margin-top:14px;';
@@ -223,7 +218,7 @@
             var h = document.createElement('div');
             h.style.cssText = 'font-family:var(--lab-font-display); font-size:15px; ' +
                 'margin-bottom:6px; color:var(--lab-ink); text-align:center;';
-            h.innerHTML = 'Prövning: <em style="font-style:italic">x</em> = ' + xVal;
+            h.innerHTML = 'Kontroll av <em style="font-style:italic">x</em> = ' + xVal;
             c.appendChild(h);
             var vlDiv = document.createElement('div');
             vlDiv.className = 'lab-vis-formel';
@@ -232,17 +227,17 @@
             var concl = document.createElement('div');
             concl.style.cssText = 'text-align:center; font-size:13.5px; font-weight:600; ' +
                 'margin-top:6px; color:' + (correct ? COL.line : COL.false) + ';';
-            concl.textContent = correct ? 'Stämmer!' : 'Stämmer inte — falsk rot!';
+            concl.textContent = correct ? 'Det stämmer.' : 'Det stämmer inte. Falsk rot.';
             c.appendChild(concl);
             provningWrap.appendChild(c);
             return vlDiv;
         }
         var cardTrueVL = makeProvningCard(ROOT_TRUE, true);
         katexInto(cardTrueVL,
-            '\\mathrm{VL} = x+3\\sqrt{x}-4 = 1+3\\sqrt{1}-4 = 1+3-4 = 0 = \\mathrm{HL}', true);
+            '\\mathrm{VL} = 4+2\\sqrt{4}-8 = 0 = \\mathrm{HL}', true);
         var cardFalseVL = makeProvningCard(ROOT_FALSE, false);
         katexInto(cardFalseVL,
-            '\\mathrm{VL} = x+3\\sqrt{x}-4 = 16+3\\sqrt{16}-4 = 16+12-4 = 24 \\neq \\mathrm{HL} = 0', true);
+            '\\mathrm{VL} = 16+2\\sqrt{16}-8 = 16 \\neq \\mathrm{HL}', true);
 
         var controls = document.createElement('div');
         controls.className = 'lab-graf-controls';
@@ -262,16 +257,12 @@
             { n: 3, label: '3 · Prövningen' }
         ];
         var INSTR = {
-            1: 'Vänsterledet VL = 3√<em>x</em> (blå kurva, bara definierad för ' +
-               '<em>x</em> ≥ 0) och högerledet HL = 4 − <em>x</em> (grön linje). ' +
-               'Dra i markören och läs av båda leden — hur många skärningspunkter ' +
-               'mellan kurvorna ser du?',
-            2: 'Vi kvadrerar båda led för att bli av med rottecknet. Tryck på ' +
-               'knappen och se vad som händer med kurvorna nedanför — och följ ' +
-               'algebran, steg för steg, precis som i genomgången.',
-            3: 'Nu prövar vi båda rötterna i den URSPRUNGLIGA ekvationen (inte ' +
-               'den kvadrerade!). En av dem stämmer. Den andra är en falsk rot ' +
-               'som bara uppstod för att vi kvadrerade.'
+            1: 'Vänstra ledet är den blå grafen och högra ledet den gröna. ' +
+               'Dra i markören och jämför leden. För hur många värden på <em>x</em> är de lika?',
+            2: 'Vi kvadrerar båda led. I det nedre koordinatsystemet står graferna till ' +
+               'VL² och HL². De har två skärningspunkter i stället för en.',
+            3: 'Vi sätter in båda rötterna i den ursprungliga ekvationen, ' +
+               '<em>x</em> + 2√<em>x</em> − 8 = 0.'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -281,7 +272,6 @@
             b.textContent = s.label;
             b.addEventListener('click', function () {
                 state.step = s.n;
-                if (s.n >= 2) state.squared = true;
                 update();
             });
             stepsRow.appendChild(b);
@@ -300,12 +290,10 @@
             span.appendChild(txt);
             return span;
         }
-        var legVL = legendItem(COL.curve, 'VL = 3√<em>x</em>');
-        var legHL = legendItem(COL.line, 'HL = 4 − <em>x</em>');
-        var legFalse = legendItem(COL.false, 'falsk rot');
+        var legVL = legendItem(COL.curve, 'VL = 2√<em>x</em>');
+        var legHL = legendItem(COL.line, 'HL = 8 − <em>x</em>');
         legend.appendChild(legVL);
         legend.appendChild(legHL);
-        legend.appendChild(legFalse);
 
         // ── Knappar/val i actions-raden ───────────────────────────────────
         var checkLabel = document.createElement('label');
@@ -321,16 +309,6 @@
         checkTxt.innerHTML = 'Visa skärningspunkten';
         checkLabel.appendChild(checkTxt);
         actions.appendChild(checkLabel);
-
-        var squareBtn = document.createElement('button');
-        squareBtn.type = 'button';
-        squareBtn.className = 'lab-btn';
-        squareBtn.textContent = 'Kvadrera båda led';
-        squareBtn.addEventListener('click', function () {
-            state.squared = true;
-            update();
-        });
-        actions.appendChild(squareBtn);
 
         // ── Glidare (x) ───────────────────────────────────────────────────
         function makeRow(name, min, max, step, get, set) {
@@ -394,7 +372,7 @@
         reset.className = 'lab-graf-reset';
         reset.textContent = 'Återställ';
         reset.addEventListener('click', function () {
-            state.step = 1; state.x = 6; state.squared = false; state.showIntersections = false;
+            state.step = 1; state.x = 10; state.showIntersections = false;
             checkCb.checked = false;
             rowX.sync();
             update();
@@ -415,6 +393,7 @@
             update();
         }
         svg.addEventListener('pointerdown', function (e) {
+            if (state.step !== 1) return;
             dragging = true;
             try { svg.setPointerCapture(e.pointerId); } catch (err) {}
             dragTo(e.clientX);
@@ -440,41 +419,34 @@
             for (i = 0; i <= 18; i += 2) {
                 svg.appendChild(svgEl('line', { x1: X(i), y1: T, x2: X(i), y2: T + PH, stroke: COL.grid, 'stroke-width': 1 }));
             }
-            for (i = -15; i <= 15; i += 5) {
+            for (i = -10; i <= 10; i += 5) {
                 if (i === 0) continue;
                 svg.appendChild(svgEl('line', { x1: L, y1: Y(i), x2: L + PW, y2: Y(i), stroke: COL.grid, 'stroke-width': 1 }));
             }
-            var falseRootLabelActive = state.step === 3;
 
             // Axlar med pilspetsar
             svg.appendChild(svgEl('line', { x1: L, y1: axisY, x2: L + PW + 6, y2: axisY, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg.appendChild(svgVarText({ x: W - 4, y: axisY - 9, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: axisX + 10, y: 19, 'font-size': 16, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
-            // Tick-etiketter: x jämna 0..16 (hoppa nära markören och nära den
-            // egna "x"-axeletiketten vid högerkanten; 18 hoppas alltid över
-            // eftersom den annars kolliderar med axeletiketten "x" bredvid
-            // pilspetsen), y var 5:e
-            for (i = 0; i <= 16; i += 2) {
-                if (Math.abs(i - x) < 0.9) continue;
-                if (falseRootLabelActive && i === ROOT_FALSE) continue;
+            // Talen på axlarna. Vid markören står värdet på x i stället
+            var drag = state.step === 1, hoger = x > 14.5;
+            for (i = 4; i <= 16; i += 4) {
+                if (drag && (hoger ? i > x - 3.6 && i < x + 0.9 : i > x - 0.9 && i < x + 3.6)) continue;
+                if (state.step === 3 && i === ROOT_FALSE) continue;
                 svg.appendChild(svgVarText(
-                    { x: X(i), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 18, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x1' },
                     [String(i)]));
             }
-            for (i = -15; i <= 15; i += 5) {
+            for (i = -10; i <= 10; i += 5) {
                 if (i === 0) continue;
-                // Hoppa över en y-tick om den nästan sammanfaller med
-                // markörens VL- eller HL-punkt just nu — annars kolliderar
-                // siffran med markörprickarna/handtaget i det läget.
-                if (Math.abs(i - fHL(x)) < 1.6) continue;
-                if (x >= 0 && Math.abs(i - fVL(x)) < 1.6) continue;
+                if (drag && x < 0.6 && Math.abs(i - fHL(x)) < 2.2) continue;
                 svg.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
-                    [String(i)]));
+                    { x: axisX - 6, y: Y(i) + 5.4, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick },
+                    [fmtDisp(i, 0)]));
             }
 
             // Klippram
@@ -486,13 +458,13 @@
             var g = svgEl('g', { 'clip-path': 'url(#' + clipId + ')' });
             svg.appendChild(g);
 
-            // HL = 4 − x (grön, heldragen, hela fönstret)
+            // HL = 8 − x (grön, hela fönstret)
             g.appendChild(svgEl('line', {
                 x1: X(XMIN), y1: Y(fHL(XMIN)), x2: X(XMAX), y2: Y(fHL(XMAX)),
                 stroke: COL.line, 'stroke-width': 2.2
             }));
 
-            // VL = 3√x (blå, bara x ≥ 0)
+            // VL = 2√x (blå, bara x ≥ 0)
             var d = '', N = 220, xi;
             for (i = 0; i <= N; i++) {
                 xi = 0 + (XMAX - 0) * i / N;
@@ -504,61 +476,40 @@
                 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
             }));
 
-            // Kurvetiketter i fri yta
+            // Grafernas namn i fri yta
             svg.appendChild(svgVarText(
-                { x: X(0.4), y: Y(-9.3), 'font-size': 12.5, 'text-anchor': 'start', fill: COL.curve },
-                ['VL = 3', '√', '*x']));
-            // HL-etiketten: linjen har lutning −1 och faller ~2,6 världs-
-            // enheter över etikettens bredd — 16 px vinkelrät marginal
-            // räckte inte (linjen skar genom bokstäverna). Centrerad UNDER
-            // linjen vid x = 14 med 24 px marginal.
+                { x: X(5.8), y: Y(8.4), 'font-size': 16, 'text-anchor': 'start', fill: COL.curve },
+                ['VL = 2√', '*x']));
             svg.appendChild(svgVarText(
-                { x: X(14), y: Y(fHL(14)) + 24, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.line },
-                ['HL = 4 − ', '*x']));
+                { x: X(6), y: Y(-7), 'font-size': 16, 'text-anchor': 'start', fill: COL.line },
+                ['HL = 8 − ', '*x']));
 
-            // Äkta skärningspunkt x = 1 (kryssruta ELLER steg 3)
-            var showTrue = state.showIntersections || state.step === 3;
-            if (showTrue) {
-                var tx = X(ROOT_TRUE), ty = Y(fVL(ROOT_TRUE));
-                g.appendChild(svgEl('circle', { cx: tx, cy: ty, r: 5, fill: COL.line }));
-                // Etiketten lyft till kilen OVANFÖR skärningen — direkt
-                // uppe till höger om punkten kliver den blå kurvan (3√x)
-                // in i glyfboxen, och till vänster korsar den gröna linjen.
+            // Skärningspunkten x = 4
+            if (state.showIntersections || state.step > 1) {
+                g.appendChild(svgEl('circle', { cx: X(ROOT_TRUE), cy: Y(fVL(ROOT_TRUE)), r: 5.5, fill: COL.axis }));
                 svg.appendChild(svgVarText(
-                    { x: X(2.35), y: Y(6.0), 'font-size': 12, 'text-anchor': 'middle', fill: COL.line },
-                    ['äkta rot']));
+                    { x: X(5), y: Y(5.75), 'font-size': 16, 'text-anchor': 'start', fill: COL.axis },
+                    ['*x', ' = 4']));
             }
 
-            // Varför-detalj: falsk rot x = 16 (bara steg 3)
+            // Den falska roten x = 16: leden är 8 och −8
             if (state.step === 3) {
                 var fx = X(ROOT_FALSE), fyVL = Y(fVL(ROOT_FALSE)), fyHL = Y(fHL(ROOT_FALSE));
-                g.appendChild(svgEl('line', { x1: fx, y1: fyVL, x2: fx, y2: fyHL, stroke: COL.false, 'stroke-width': 1.4, 'stroke-dasharray': '4 3' }));
-                g.appendChild(svgEl('circle', { cx: fx, cy: fyVL, r: 5, fill: COL.curve, stroke: COL.false, 'stroke-width': 2 }));
-                g.appendChild(svgEl('circle', { cx: fx, cy: fyHL, r: 5, fill: COL.line, stroke: COL.false, 'stroke-width': 2 }));
-                svg.appendChild(svgEl('line', { x1: fx, y1: axisY, x2: fx, y2: T + PH, stroke: COL.dash, 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+                g.appendChild(svgEl('line', { x1: fx, y1: fyVL, x2: fx, y2: fyHL, stroke: COL.false, 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }));
+                g.appendChild(svgEl('circle', { cx: fx, cy: fyVL, r: 5.5, fill: COL.curve }));
+                g.appendChild(svgEl('circle', { cx: fx, cy: fyHL, r: 5.5, fill: COL.line }));
                 svg.appendChild(svgVarText(
-                    { x: fx, y: axisY + 16, 'font-size': 12, 'text-anchor': 'middle', fill: COL.false },
-                    ['16']));
-
-                // Förklarande text i fri yta (mellan kurvorna, ovanför
-                // x-axeln — hela blocket hålls på ETT håll om axeln så det
-                // aldrig kolliderar med axellinjen/tickraden, och ankras vid
-                // x = 15 så vänsterkanten på de bredaste raderna ändå har
-                // marginal till den stigande VL-kurvan).
-                var tX = X(15);
-                var lines = [
-                    ['Vid ', '*x', ' = 16:'],
-                    ['VL = 3√16 = 12'],
-                    ['HL = 4 − 16 = −12'],
-                    ['12 ≠ −12 → falsk rot!']
-                ];
-                var lineColors = [COL.axis, COL.curve, COL.line, COL.false];
-                lines.forEach(function (parts, idx) {
-                    svg.appendChild(svgVarText(
-                        { x: tX, y: Y(8 - idx * 2.3), 'font-size': 12, 'text-anchor': 'end', fill: lineColors[idx] },
-                        parts));
-                });
+                    { x: fx - 7, y: axisY + 18, 'font-size': 16, 'text-anchor': 'end', fill: COL.false },
+                    ['*x', ' = 16']));
+                svg.appendChild(svgVarText(
+                    { x: fx - 7, y: Y(5.1), 'font-size': 16, 'text-anchor': 'end', fill: COL.curve },
+                    ['VL = 8']));
+                svg.appendChild(svgVarText(
+                    { x: fx - 12, y: Y(-9.9), 'font-size': 16, 'text-anchor': 'end', fill: COL.line },
+                    ['HL = −8']));
             }
+
+            if (!drag) return;
 
             // Dragmarkör vid x
             var mx = X(x);
@@ -569,14 +520,10 @@
                 svg.appendChild(svgEl('circle', { cx: mx, cy: yVLpix, r: 4.5, fill: COL.curve }));
             }
             svg.appendChild(svgEl('circle', { cx: mx, cy: yHLpix, r: 4.5, fill: COL.line }));
-            // "x ="-etiketten under axeln hoppas över nära högerkanten —
-            // annars kolliderar den med den fasta axeletiketten "x" vid
-            // pilspetsen (samma problem som på tick-etiketterna ovan).
-            if (x <= 16.7) {
-                svg.appendChild(svgVarText(
-                    { x: mx, y: axisY + 16, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.axis },
-                    ['*x']));
-            }
+            // Värdet på x bredvid markören, under axeln
+            svg.appendChild(svgVarText(
+                { x: hoger ? mx - 6 : mx + 6, y: axisY + 18, 'font-size': 16, 'text-anchor': hoger ? 'end' : 'start', fill: COL.axis, 'data-skala': 'x1', 'data-forst': '' },
+                ['*x', ' = ' + fmtDisp(x, 1)]));
 
             // Handtag: hänger 14 px ovanför den högst belägna av VL-/HL-
             // punkten (i stället för ett fast tak-läge) så det aldrig
@@ -600,7 +547,7 @@
             for (i = 0; i <= 18; i += 2) {
                 svg2.appendChild(svgEl('line', { x1: X(i), y1: T2, x2: X(i), y2: T2 + PH2, stroke: COL.grid, 'stroke-width': 1 }));
             }
-            for (i = 0; i <= 180; i += 20) {
+            for (i = 0; i <= 100; i += 20) {
                 svg2.appendChild(svgEl('line', { x1: L, y1: Y2(i), x2: L + PW, y2: Y2(i), stroke: COL.grid, 'stroke-width': 1 }));
             }
 
@@ -608,26 +555,17 @@
             svg2.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg2.appendChild(svgEl('line', { x1: axisX, y1: T2 + PH2, x2: axisX, y2: 16, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg2.appendChild(svgEl('polygon', { points: axisX + ',6 ' + (axisX - 4.5) + ',16 ' + (axisX + 4.5) + ',16', fill: COL.axis }));
-            // Axeletiketten "x" sitter nära bottenkanten (axisY ligger långt
-            // ner eftersom nästan alla värden är positiva) — placera den
-            // OVANFÖR axellinjen, vid pilspetsen, där kurvorna redan ligger
-            // långt uppe (fri yta), i stället för i samma rad som tick-
-            // etiketterna nedanför.
-            svg2.appendChild(svgVarText({ x: W - 4, y: axisY - 8, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg2.appendChild(svgVarText({ x: axisX + 10, y: 16, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
+            svg2.appendChild(svgVarText({ x: W - 4, y: axisY - 9, 'font-size': 16, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg2.appendChild(svgVarText({ x: axisX + 10, y: 17, 'font-size': 16, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
-            // x-tick-etiketter i en FAST rad längst ner i marginalen (inte
-            // bunden till axisY, som ligger nära botten här) — 18 hoppas
-            // över eftersom den annars ligger dikt an mot pilspetsen.
-            var xTickRow2 = T2 + PH2 + 13;
-            for (i = 0; i <= 16; i += 2) {
+            for (i = 4; i <= 16; i += 4) {
                 svg2.appendChild(svgVarText(
-                    { x: X(i), y: xTickRow2, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick },
+                    { x: X(i), y: axisY + 18, 'font-size': 15, 'text-anchor': 'middle', fill: COL.tick, 'data-skala': 'x2' },
                     [String(i)]));
             }
-            for (i = 0; i <= 180; i += 40) {
+            for (i = 20; i <= 80; i += 20) {
                 svg2.appendChild(svgVarText(
-                    { x: axisX - 6, y: Y2(i) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick },
+                    { x: axisX - 6, y: Y2(i) + 5.4, 'font-size': 15, 'text-anchor': 'end', fill: COL.tick },
                     [String(i)]));
             }
 
@@ -639,7 +577,7 @@
             var g = svgEl('g', { 'clip-path': 'url(#' + clipId2 + ')' });
             svg2.appendChild(g);
 
-            // HL² = (4 − x)² — grön parabel
+            // HL² = (8 − x)², grön parabel
             var d2 = '', N = 220, xi, i2;
             for (i2 = 0; i2 <= N; i2++) {
                 xi = 0 + (XMAX - 0) * i2 / N;
@@ -650,30 +588,24 @@
                 'stroke-linejoin': 'round', 'stroke-linecap': 'round'
             }));
 
-            // VL² = 9x — blå linje
+            // VL² = 4x, blå linje
             g.appendChild(svgEl('line', {
                 x1: X(0), y1: Y2(fVL2(0)), x2: X(18), y2: Y2(fVL2(18)),
                 stroke: COL.curve, 'stroke-width': 2.2
             }));
 
             svg2.appendChild(svgVarText(
-                { x: X(9.4), y: Y2(fVL2(9.4)) - 8, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.curve },
-                ['VL² = 9', '*x']));
-            // HL²-etiketten flyttad bort från roten x = 1 (annars kolliderar
-            // den med "äkta rot"-etiketten där borta) till en lugn del av
-            // parabeln längre till höger.
+                { x: X(11.6), y: Y2(54), 'font-size': 16, 'text-anchor': 'end', fill: COL.curve },
+                ['VL² = 4', '*x']));
             svg2.appendChild(svgVarText(
-                { x: X(6.3), y: Y2(fHL2(6.3)) - 8, 'font-size': 12.5, 'text-anchor': 'middle', fill: COL.line },
-                ['HL² = (4 − ', '*x', ')²']));
+                { x: X(1.2), y: Y2(69), 'font-size': 16, 'text-anchor': 'start', fill: COL.line },
+                ['HL² = (8 − ', '*x', ')²']));
 
-            // Skärning 1: äkta rot (grön). Ingen textetikett här — linjen och
-            // parabeln ligger för nära varandra runt skärningspunkten för att
-            // rymma text utan att korsa någon av kurvorna; en tunn statisk
-            // ring runt punkten räcker (legend + panel 1 förklarar redan
-            // vad den gröna punkten betyder).
-            var t1x = X(ROOT_TRUE), t1y = Y2(fVL2(ROOT_TRUE));
-            g.appendChild(svgEl('circle', { cx: t1x, cy: t1y, r: 8, fill: 'none', stroke: COL.line, 'stroke-width': 1.6, opacity: 0.55 }));
-            g.appendChild(svgEl('circle', { cx: t1x, cy: t1y, r: 5, fill: COL.line }));
+            // Skärning 1: x = 4, som i originalet
+            g.appendChild(svgEl('circle', { cx: X(ROOT_TRUE), cy: Y2(fVL2(ROOT_TRUE)), r: 5.5, fill: COL.axis }));
+            svg2.appendChild(svgVarText(
+                { x: X(0.35), y: Y2(18), 'font-size': 16, 'text-anchor': 'start', fill: COL.axis },
+                ['*x', ' = 4']));
 
             // Skärning 2: falsk rot (röd, pulserande ring)
             var t2x = X(ROOT_FALSE), t2y = Y2(fVL2(ROOT_FALSE));
@@ -685,22 +617,17 @@
             ring.appendChild(animO);
             g.appendChild(ring);
             svg2.appendChild(svgVarText(
-                { x: t2x - 8, y: t2y - 10, 'font-size': 12, 'text-anchor': 'end', fill: COL.false },
-                ['falsk rot!']));
+                { x: t2x - 12, y: Y2(76), 'font-size': 16, 'text-anchor': 'end', fill: COL.false },
+                ['*x', ' = 16, falsk rot']));
         }
 
         // ── Formler och texter ────────────────────────────────────────────
         function updateFormulas() {
             var x = state.x;
             var xT = fmtTex(x, 1);
-            var xInsertMinus = x < 0 ? '(' + xT + ')' : xT;
             if (state.step === 1) {
-                if (x >= 0) {
-                    katexInto(formelVL, '\\mathrm{VL} = 3\\sqrt{x} = 3\\sqrt{' + xT + '} = ' + fmtTex(fVL(x), 2));
-                } else {
-                    katexInto(formelVL, '\\mathrm{VL} = 3\\sqrt{x}: \\text{inte definierat för } x = ' + xT + ' \\ (x < 0)');
-                }
-                katexInto(formelHL, '\\mathrm{HL} = 4-x = 4-' + xInsertMinus + ' = ' + fmtTex(fHL(x), 2));
+                katexInto(formelVL, '\\mathrm{VL} = 2\\sqrt{x} = 2\\sqrt{' + xT + '} ' + (Number.isInteger(+fVL(x).toFixed(9)) ? '= ' : '\\approx ') + fmtTex(fVL(x), 2));
+                katexInto(formelHL, '\\mathrm{HL} = 8-x = 8-' + xT + ' = ' + fmtTex(fHL(x), 2));
             } else {
                 formelVL.textContent = '';
                 formelHL.textContent = '';
@@ -708,19 +635,14 @@
 
             if (state.step === 1) {
                 note.innerHTML = state.showIntersections
-                    ? 'Originalet har bara EN skärningspunkt: <em>x</em> = 1.'
+                    ? 'Graferna har en enda skärningspunkt. Ekvationen har lösningen <em>x</em> = 4.'
                     : '';
             } else if (state.step === 2) {
-                note.innerHTML = state.squared
-                    ? 'Den kvadrerade ekvationen har TVÅ skärningspunkter: ' +
-                      '<em>x</em> = 1 och <em>x</em> = 16 — men bara en av dem löser originalet.'
-                    : '';
+                note.innerHTML = '';
             } else {
-                note.innerHTML = 'Varför uppstår <em>x</em> = 16? Kvadrering av <em>A</em> = <em>B</em> ' +
-                    'ger <em>A</em>² = <em>B</em>², vilket även tillåter <em>A</em> = −<em>B</em>. Här är ' +
-                    '<em>A</em> = 3√<em>x</em> och <em>B</em> = 4 − <em>x</em>; den falska roten löser i ' +
-                    'stället 3√<em>x</em> = <em>x</em> − 4 — en helt annan ekvation som kvadreringen inte ' +
-                    'kan skilja från den riktiga.';
+                note.innerHTML = 'För <em>x</em> = 16 är leden 8 och −8. De är olika, men de har samma ' +
+                    'kvadrat, 64. Därför är <em>x</em> = 16 en rot till den kvadrerade ekvationen men ' +
+                    'inte till den ursprungliga.';
             }
         }
 
@@ -732,16 +654,15 @@
             instr.innerHTML = INSTR[state.step];
 
             checkLabel.style.display = state.step === 1 ? '' : 'none';
-            squareBtn.style.display = (state.step === 2 && !state.squared) ? '' : 'none';
             formelVL.style.display = state.step === 1 ? '' : 'none';
             formelHL.style.display = state.step === 1 ? '' : 'none';
-            actions.style.display = (state.step === 1 || (state.step === 2 && !state.squared)) ? '' : 'none';
+            actions.style.display = state.step === 1 ? '' : 'none';
+            controls.style.display = state.step === 1 ? '' : 'none';
 
-            var showSquaredStuff = state.step >= 2 && state.squared;
-            algebraWrap.style.display = showSquaredStuff ? '' : 'none';
+            var showSquaredStuff = state.step === 2;
+            algebraWrap.style.display = showSquaredStuff ? 'grid' : 'none';
             scene2Label.style.display = showSquaredStuff ? '' : 'none';
             scene2.style.display = showSquaredStuff ? '' : 'none';
-            legFalse.style.display = showSquaredStuff ? '' : 'none';
 
             provningWrap.style.display = state.step === 3 ? '' : 'none';
 

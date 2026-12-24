@@ -120,11 +120,12 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
         title.textContent = 'Ekvationsvågen';
+        title.style.padding = '0 44px';   // fri från fullskärmsknappen på mobil
         card.appendChild(title);
 
         var stepsRow = document.createElement('div');
@@ -140,8 +141,10 @@
         card.appendChild(scene);
 
         var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
+            // beskuret till vågen (W × H är scenens hela mått), så att den
+            // blir så stor som möjligt på en telefon
+            viewBox: '92 20 376 ' + (H - 20),
+            width: 442, height: 470,
             'font-family': 'DM Sans, system-ui, sans-serif',
             role: 'img',
             'aria-label': 'Interaktiv balansvåg som visar en ekvation. Vänster vågskål ' +
@@ -397,38 +400,37 @@
         function instrFor(op) {
             if (state.cheating) {
                 return 'Vågen tippar! Du ändrade bara <em>vänster</em> sida av likheten. ' +
-                    'Tryck på "Ångra" och testa igen — gör samma sak på <em>båda</em> led.';
+                    'Tryck på ”Ångra” och försök igen. Gör samma sak i <em>båda</em> led.';
             }
             if (state.solved) {
                 return '<em>x</em> är ensam på vänster sida. Kontrollera lösningen genom att ' +
-                    'sätta in den i den ursprungliga ekvationen — se raden nedan.';
+                    'sätta in den i den ursprungliga ekvationen, som på raden nedan.';
             }
             if (!op) return '';
             if (op.kind === 'x') {
                 return '<em>x</em> finns på båda sidor om likhetstecknet. Vi tar bort ' +
-                    'variabeltermen från den sida som har minst koefficient — tryck på ' +
+                    'variabeltermen från den sida som har minst koefficient. Tryck på ' +
                     'knappen för att subtrahera samma term från båda led.';
             }
             if (op.kind === 'const') {
                 return op.label.charAt(0) === '+'
-                    ? 'En term som subtraheras blir vi av med genom att addera den — till båda led.'
-                    : 'En term som adderas blir vi av med genom att subtrahera den — från båda led.';
+                    ? 'En term som subtraheras blir vi av med genom att addera den till båda led.'
+                    : 'En term som adderas blir vi av med genom att subtrahera den från båda led.';
             }
-            return 'En faktor som multiplicerar <em>x</em> blir vi av med genom att dividera med den — i båda led.';
+            return 'En faktor som multiplicerar <em>x</em> blir vi av med genom att dividera båda led med den.';
         }
         function updateNote() {
             if (state.cheating) {
                 note.style.color = '';
-                note.innerHTML = 'Vågen är inte längre i balans — vi rörde bara vänster sida. ' +
+                note.innerHTML = 'Vågen är inte längre i balans. Vi ändrade bara vänster sida. ' +
                     'Ekvationen som nu står stämmer inte längre med den ursprungliga.';
             } else if (state.solved) {
                 var L = LEVELS[state.levelIdx];
                 note.style.color = COL.good;
-                note.innerHTML = '<em>x</em> = ' + fmt0(L.xSol) + ' — och vågen är fortfarande i balans!';
+                note.innerHTML = '<em>x</em> = ' + fmt0(L.xSol) + ', och vågen är fortfarande i balans!';
             } else if (state.history.length > 1) {
-                var last = state.history[state.history.length - 1];
-                note.style.color = '';
-                note.innerHTML = 'Vi gjorde <em>' + last.label + '</em> — samma sak på båda leden, så vågen är fortfarande i balans.';
+                note.style.color = COL.good;
+                note.innerHTML = 'Vi gjorde samma sak i båda led, så vågen är fortfarande i balans.';
             } else {
                 note.style.color = '';
                 note.textContent = '';
@@ -462,9 +464,15 @@
                 var leftVal = L.leftX * L.xSol + L.leftC, rightVal = L.rightX * L.xSol + L.rightC;
                 formelKontroll.style.display = '';
                 formelKontroll.style.fontSize = '15px';
-                katexInto(formelKontroll,
-                    '\\mathrm{VL} = ' + subExpr(L.leftX, L.leftC, L.xSol) + ' = ' + fmtTex(leftVal) +
-                    '\\qquad \\mathrm{HL} = ' + subExpr(L.rightX, L.rightC, L.xSol) + ' = ' + fmtTex(rightVal));
+                // två rutor som radbryts på smal skärm; ett led utan x är redan uträknat
+                formelKontroll.textContent = '';
+                formelKontroll.style.cssText += ';display:flex;flex-wrap:wrap;justify-content:center;gap:2px 28px;';
+                [['VL', L.leftX, L.leftC, leftVal], ['HL', L.rightX, L.rightC, rightVal]].forEach(function (r) {
+                    var del = document.createElement('span');
+                    katexInto(del, '\\mathrm{' + r[0] + '} = ' +
+                        (r[1] ? subExpr(r[1], r[2], L.xSol) + ' = ' : '') + fmtTex(r[3]));
+                    formelKontroll.appendChild(del);
+                });
             } else {
                 formelKontroll.style.display = 'none';
                 formelKontroll.textContent = '';
@@ -594,7 +602,7 @@
             drawBalloonBucket(parent, oldC, newC, panX, panY - 26, e);
 
             parent.appendChild(svgVarText(
-                { x: panX, y: panY + DH + 20, 'font-size': 12, 'text-anchor': 'middle', fill: COL.inkSoft },
+                { x: panX, y: panY + DH + 24, 'font-size': 17, 'text-anchor': 'middle', fill: COL.inkSoft },
                 [side === 'left' ? 'VL' : 'HL']));
         }
 

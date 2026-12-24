@@ -10,46 +10,65 @@ section: '5.6'
 # Produktregeln
 
 ::: kuriosa "Kuriosa — Kortleken"
-När du blandar en kortlek så kan du vara tämligen säker på att ordningen
-som korten hamnar i är fullständigt unik i hela den mänskliga historien.
-Det finns ca $8 \cdot 10^{67}$ sätt att blanda en kortlek eller mer exakt
-$52 \cdot 51 \cdot 50 \cdot 49 \cdot \ldots \cdot 3 \cdot 2 \cdot 1$
-(utläses "52 fakultet" och skrivs "52!") = 80 658 175 170 943 878 571 660
-636 856 403 766 975 289 505 440 883 277 824 000 000 000 000 möjliga
-kombinationer.
+När du blandar en kortlek ordentligt kan du vara tämligen säker på att
+ordningen som korten hamnar i aldrig har funnits tidigare. Antalet sätt
+att ordna 52 kort är
 
-Detta tal är så stort att även om vi blandade kortleken en gång per sekund
-från Big bang så hade universum hunnit gå under innan vi nått en chans på
-miljarden att få upp samma sekvens av kort. Antal möjliga blandningar
-motsvarar lika många atomer som i 600 biljarder jordklot. Eller: Tänk dig
-att vi har en biljon människor. Det är 10 gånger så många människor som
-någonsin har levt på jorden. Ge dem en kortlek var. Sedan ger du dem
-instruktionen att blanda sina kortlekar en biljon gånger i sekunden i en
-biljon år. Sedan låter vi detta utspela sig i en biljon civilisationer i
-vårt universum. Om du nu tar en kortlek och blandar den, så är det bara
-40 % chans att den är likadan som någon av de kombinationer som har
-blandats i detta påhittade universum. Så när du blandar en kortlek kan du
-vara tämligen säker på att den kombinationen, från första till sista
-kortet, aldrig någonsin har uppstått i en tidigare blandning.
+$$
+52 \cdot 51 \cdot 50 \cdot \ldots \cdot 3 \cdot 2 \cdot 1 \approx 8 \cdot 10^{67}
+$$
+
+Produkten skrivs $52!$ och utläses "52 fakultet". Hela talet är
+
+$$
+\begin{array}{l}
+80\,658\,175\,170\,943\,878 \\
+571\,660\,636\,856\,403\,766 \\
+975\,289\,505\,440\,883\,277 \\
+824\,000\,000\,000\,000
+\end{array}
+$$
+
+Talet är ungefär lika stort som antalet atomer i 600 biljarder jordklot.
+
+Ett annat sätt att förstå hur stort talet är: tänk dig en biljon
+människor. Det är mer än åtta gånger så många som någonsin har levt på
+jorden. Ge dem en kortlek var och låt dem blanda sina kortlekar en biljon
+gånger i sekunden i en biljon år. Låt sedan samma sak ske i en biljon
+civilisationer i universum. Om du därefter blandar en kortlek är chansen
+att din ordning finns bland alla dessa blandningar ändå bara ungefär
+1 på 2,6 biljoner.
 :::
 
-När en kombination av händelser sker kan vi beräkna sannolikheten för
-kombinationen genom att multiplicera sannolikheterna för de enskilda
-händelserna genom **produktregeln**.
+Ibland vill man veta sannolikheten att *två eller flera* händelser
+inträffar, till exempel att två tärningskast båda ger en sexa. Då
+multipliceras sannolikheterna för de enskilda händelserna.
 
-Om sannolikheten för en händelse
+::: formel "Produktregeln"
+Sannolikheten att både händelsen $A$ och händelsen $B$ inträffar är
 
-- *inte* påverkas av händelsen innan har vi en **oberoende händelse**.
-  Till exempel sannolikheten att slå en sexa vid ett kast med tärning är
-  $\dfrac{1}{6}$. Sannolikheten för att slå en sexa nästa gång med
-  tärningen är fortfarande $\dfrac{1}{6}$ ("slumpen har inget minne").
-  Kast med tärningar är alltså oberoende händelser.
-- påverkas av händelsen innan har vi en **beroende händelse**. Till exempel
-  sannolikheten att dra ett hjärter ur en kortlek är $\dfrac{13}{52}$. Om
-  jag lägger undan kortet ("utan återläggning"), så är sannolikheten att
-  dra ytterligare ett hjärter ur kortleken $\dfrac{12}{51}$ (12 hjärter är
-  kvar av 51 kort totalt). Sannolikheten att dra ett hjärter har ändrats!
-  Att dra kort utan återläggning är alltså beroende händelser.
+$$
+P(A \text{ och } B) = P(A) \cdot P(B)
+$$
+
+Om $B$ påverkas av $A$ är $P(B)$ sannolikheten för $B$ när $A$ redan har
+inträffat.
+:::
+
+Därför måste man först avgöra om händelserna påverkar varandra.
+
+- **Oberoende händelser** påverkar *inte* varandra. När du kastar en
+  tärning är sannolikheten för en sexa $\dfrac{1}{6}$. Den är fortfarande
+  $\dfrac{1}{6}$ i nästa kast, vad det första kastet än blev. Man brukar
+  säga att slumpen inte har något minne.
+- **Beroende händelser** påverkar varandra. När du drar ett kort ur en
+  kortlek är sannolikheten för ett hjärter $\dfrac{13}{52}$. Lägger du
+  sedan undan kortet finns 12 hjärter kvar av 51 kort. Sannolikheten att
+  även nästa kort är ett hjärter är då $\dfrac{12}{51}$.
+
+Läggs kortet tillbaka innan nästa dras kallas det dragning **med
+återläggning**, och då är dragningarna oberoende. Läggs det inte tillbaka
+är det dragning **utan återläggning**, och då är dragningarna beroende.
 
 ::: exempel "Exempel 1 — Två sexor i rad (Grund)"
 hjälpmedel: utan
@@ -60,7 +79,7 @@ typ: tvasexor
 :::
 
 ::: textlosning
-Kasten är oberoende — multiplicera sannolikheterna:
+Kasten är oberoende händelser. Vi multiplicerar sannolikheterna:
 
 $$
 P(\text{två sexor}) = P(\text{sexa}) \cdot P(\text{sexa})
@@ -81,13 +100,16 @@ typ: yatzy
 :::
 
 ::: textlosning
+Tärningarna påverkar inte varandra, så händelserna är oberoende. Alla fem
+ska visa en sexa:
+
 $$
-P(\text{fem sexor}) = P(\text{sexa}) \cdot P(\text{sexa}) \cdot P(\text{sexa}) \cdot P(\text{sexa}) \cdot P(\text{sexa})
+P(\text{fem sexor}) = \frac{1}{6} \cdot \frac{1}{6} \cdot \frac{1}{6} \cdot \frac{1}{6} \cdot \frac{1}{6}
 = \left(\frac{1}{6}\right)^5 = \frac{1^5}{6^5} = \frac{1}{7\,776}
 \approx 0{,}00013 = 0{,}013\ \%
 $$
 
-**Svar:** 0,013 %
+**Svar:** Cirka 0,013 %
 :::
 :::
 
@@ -101,8 +123,8 @@ typ: aterlaggning
 :::
 
 ::: textlosning
-**a)** Med återläggning påverkas inte sannolikheterna av föregående
-händelser:
+**a)** Den första kulan läggs tillbaka innan nästa dras. Då är 4 av 10
+kulor blå båda gångerna:
 
 $$
 P(\text{två blå}) = P(\text{blå}) \cdot P(\text{blå})
@@ -111,10 +133,9 @@ $$
 
 **Svar:** 16 %
 
-**b)** Utan återläggning påverkas sannolikheterna av föregående
-händelser. Efter att vi har dragit en blå kula (4 på 10) finns bara 3 blå
-kulor kvar av 9 kulor totalt. Så sannolikheten att dra en blå kula andra
-gången är alltså $\dfrac{3}{9}$:
+**b)** Första gången är 4 av 10 kulor blå. Har en blå kula dragits finns 3
+blå kulor kvar av 9 kulor totalt. Sannolikheten att även den andra kulan
+blir blå är därför $\dfrac{3}{9}$:
 
 $$
 P(\text{två blå}) = P(\text{blå}) \cdot P(\text{blå})
@@ -122,37 +143,36 @@ P(\text{två blå}) = P(\text{blå}) \cdot P(\text{blå})
 \approx 0{,}13 = 13\ \%
 $$
 
-**Svar:** 13 %
+**Svar:** Cirka 13 %
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Produktregeln"
-- Sannolikheten för en **kombination** av händelser fås genom att
-  **multiplicera** de enskilda sannolikheterna.
-- Gäller när händelserna sker efter varandra, alltså "och".
+- Sannolikheten att **både** $A$ **och** $B$ inträffar:
+
+$$
+P(A \text{ och } B) = P(A) \cdot P(B)
+$$
 :::
 
 ::: sampunkt "Oberoende händelser"
-- Sannolikheten påverkas **inte** av vad som hänt innan.
-- Tärningskast: alltid $\dfrac{1}{6}$ för en sexa.
-- **Slumpen har inget minne.**
-- Dragning **med** återläggning är oberoende.
+- Händelserna påverkar **inte** varandra.
+- Till exempel tärningskast och dragning **med** återläggning.
+- Sannolikheten är densamma varje gång.
 :::
 
 ::: sampunkt "Beroende händelser"
-- Sannolikheten **ändras** av det som hänt innan.
-- Kort **utan** återläggning: först
-  $\dfrac{13}{52}$ för hjärter, sedan bara
-  $\dfrac{12}{51}$.
-- Både täljare och nämnare minskar.
+- Den första händelsen **ändrar** sannolikheten för nästa.
+- Till exempel dragning **utan** återläggning.
+- Två hjärter: först $\dfrac{13}{52}$, sedan $\dfrac{12}{51}$.
 :::
 
 ::: sampunkt "Så gör du"
 1. Avgör om händelserna är oberoende eller beroende.
-2. Skriv sannolikheten för varje steg, med **uppdaterade** tal om de är
-   beroende.
-3. Multiplicera ihop.
+2. Skriv sannolikheten för varje steg. Räkna med det som är **kvar** om
+   händelserna är beroende.
+3. Multiplicera.
 :::
 :::

@@ -10,8 +10,9 @@ section: '2.4'
 # Faktorisera uttryck
 
 När vi skriver ett uttryck som en multiplikation kallas det att
-**faktorisera uttryck**. Att faktorisera underlättar att lösa vissa
-ekvationer och att förkorta rationella uttryck.
+**faktorisera** uttrycket. Det är motsatsen till att utveckla: då tar vi bort
+en parentes, och nu skapar vi en. Faktorisering gör det lättare att lösa
+vissa ekvationer och att förkorta bråk som innehåller variabler.
 
 ::: formel "Faktorisera"
 Hitta en eller flera **gemensamma faktorer** för alla termer i uttrycket.
@@ -21,7 +22,7 @@ baklänges".
 
 ::: exempel "Exempel 1 — Faktorisera så långt som möjligt (Mellan)"
 hjälpmedel: utan
-**Faktorisera så långt som möjligt<br>a)&nbsp;$27x^2 - 18x$&emsp;&emsp;b)&nbsp;$5x^3 + 20x^5$&emsp;&emsp;c)&nbsp;$21x^2 - 14$&emsp;&emsp;d)&nbsp;$4x^3 - 6x^2 + 10x$&emsp;&emsp;e)&nbsp;$81y - 45x^2y + 27xy^2$**
+**Faktorisera så långt som möjligt<br>a)&nbsp;$27x^2 - 18x$&emsp;&emsp;b)&nbsp;$5x^3 + 20x^5$&emsp;&emsp;c)&nbsp;$21x^2 - 14$<br>d)&nbsp;$4x^3 - 6x^2 + 10x$&emsp;&emsp;e)&nbsp;$81y - 45x^2y + 27xy^2$**
 
 ::: handskrift
 typ: faktoriseraut
@@ -29,7 +30,7 @@ typ: faktoriseraut
 
 ::: textlosning
 **a)** Vi börjar med att titta på koefficienterna. Det största tal som 27
-och 18 båda är delbara med är 9 (de finns i 9:ans gångertabell) och därför
+och 18 båda är delbara med är 9 (båda finns i 9:ans gångertabell) och därför
 är 9 en gemensam faktor. Alltså kan vi bryta ut **9**.
 
 Därefter tittar vi på variablerna. Alla termer innehåller variabeln $x$.
@@ -46,10 +47,10 @@ $$
 9x(\phantom{3x - 2}
 $$
 
-Vi tänker "$9x$ gånger något ska bli $27x^2$". Det måste vara $3x$. Då
+Vi tänker så här: $9x$ gånger något ska bli $27x^2$. Det måste vara $3x$. Då
 fyller vi på med $3x$ i parentesen. Efter $27x^2$ i det ursprungliga
 uttrycket kommer ett minustecken. Då fyller vi på med ett minustecken.
-Till sist tänker vi "$9x$ gånger något ska bli $18x$". Det måste vara 2.
+Till sist ska $9x$ gånger något bli $18x$. Det måste vara 2.
 Då fyller vi på med 2 i parentesen. Eftersom vi sedan är klara avslutar vi
 med en parentes:
 
@@ -64,9 +65,13 @@ utför multiplikationen.)
 
 **b)** Enligt samma resonemang som i a-uppgiften kan vi här bryta ut
 $5x^3$, eftersom den största gemensamma delaren till 5 och 20 är **5** och
-den minsta potensen av variablerna är $x^3$. Vi sätter en parentes efter
-och fyller på den, så att uttrycket vid multiplikation blir detsamma som
-det ursprungliga:
+den minsta potensen av $x$ är $x^3$. Vi öppnar en parentes efteråt och fyller
+på den term för term.
+
+$5x^3$ gånger något ska bli $5x^3$. Det måste vara 1. Hela termen har alltså
+brutits ut, och kvar blir en etta. Den får inte glömmas bort, för då
+försvinner en hel term. Sedan ska $5x^3$ gånger något bli $20x^5$. Det måste
+vara $4x^2$, eftersom $5 \cdot 4 = 20$ och $x^3 \cdot x^2 = x^5$:
 
 $$
 5x^3 + 20x^5 = 5x^3(1 + 4x^2)
@@ -74,9 +79,8 @@ $$
 
 **Svar:** $5x^3(1 + 4x^2)$
 
-**c)** I detta fall kan vi endast bryta ut 7 (gemensam delare till 21 och
-14) och ingen variabel, eftersom vi har en konstantterm med som inte
-innehåller något $x$:
+**c)** I detta fall kan vi bara bryta ut 7 (gemensam delare till 21 och
+14) och ingen variabel, eftersom konstanttermen 14 inte innehåller något $x$:
 
 $$
 21x^2 - 14 = 7(3x^2 - 2)
@@ -177,7 +181,7 @@ färdigfaktoriserat.
 
 **b)** Parentesen $(x + 2)$ finns i båda termerna. Då är hela parentesen
 en gemensam faktor som kan brytas ut, på samma sätt som $9x$ bröts ut i
-exempel 1. Vi skriver $(x + 2)$ först, sätter en tom parentes efter och
+exempel 1. Vi skriver $(x + 2)$ först, öppnar en ny parentes efter och
 fyller på den term för term. $(x + 2)$ gånger något ska bli $3(x + 2)$,
 alltså 3. Och $(x + 2)$ gånger något ska bli $-x(x + 2)$, alltså $-x$:
 
@@ -291,18 +295,18 @@ med 4.
 :::
 
 ::: sampunkt "Bryt ut både tal och variabler"
-- $27x^2 - 18x = 9x(3x - 2)$: både 9 och $x$ är gemensamma.
+- $27x^2 - 18x$ $= 9x(3x - 2)$: både 9 och $x$ är gemensamma.
 - Bryt ut den **lägsta** förekommande potensen:
-  $5x^3 + 20x^5 = 5x^3(1 + 4x^2)$.
+  $5x^3 + 20x^5$ $= 5x^3(1 + 4x^2)$.
 - Ibland finns bara ett tal gemensamt:
   $21x^2 - 14 = 7(3x^2 - 2)$.
 :::
 
 ::: sampunkt "Bryt ut en hel parentes"
 - Återkommer samma parentes i alla termer är den en gemensam faktor:
-  $3(x + 2) - x(x + 2) = (x + 2)(3 - x)$.
+  $3(x + 2) - x(x + 2)$ $= (x + 2)(3 - x)$.
 - **Så långt som möjligt**: titta in i parentesen också, även om en
-  faktor redan är utbruten: $2(3x - 9) = 2 \cdot 3(x - 3) = 6(x - 3)$.
+  faktor redan är utbruten: $2(3x - 9)$ $= 2 \cdot 3(x - 3)$ $= 6(x - 3)$.
 :::
 
 ::: sampunkt "Teckna tal med en variabel"
@@ -315,8 +319,8 @@ med 4.
 ::: sampunkt "Visa delbarhet"
 - Teckna, förenkla och faktorisera. Syns faktorn är summan delbar med
   den.
-- Fyra på varandra följande heltal:
-  $n + (n + 1) + (n + 2) + (n + 3)$ $= 4n + 6 = 2(2n + 3)$.
+- Fyra på varandra följande heltal $n$, $n + 1$, $n + 2$ och $n + 3$ har
+  summan $4n + 6 = 2(2n + 3)$.
   Faktorn 2 visar att summan alltid är jämn.
 :::
 :::

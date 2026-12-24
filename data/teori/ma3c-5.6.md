@@ -9,206 +9,365 @@ section: '5.6'
 
 # Area mellan kurvor
 
-Tidigare har integraler gett oss arean mellan en kurva och *x*-axeln. Vi kan
-även beräkna arean mellan **två kurvor**.
+En integral ger arean mellan en kurva och $x$-axeln. Med integraler kan vi också beräkna
+arean mellan **två kurvor**.
+
+I figuren ligger kurvan $y = f(x)$ över kurvan $y = g(x)$ från $x = a$ till $x = b$. Vi
+söker arean $A$ av det skuggade området:
+
+::: figur
+<svg viewBox="0 0 294 246" width="353" height="295" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två kurvor. Kurvan f(x) ligger över kurvan g(x). Området mellan dem från x = a till x = b är skuggat och har arean A."><polygon points="75.2,82.3 77.5,79.8 79.8,77.4 82,75 84.3,72.8 86.6,70.6 88.9,68.5 91.2,66.4 93.4,64.5 95.7,62.6 98,60.8 100.3,59.1 102.6,57.5 104.8,56 107.1,54.5 109.4,53.1 111.7,51.8 114,50.6 116.2,49.5 118.5,48.4 120.8,47.4 123.1,46.5 125.4,45.7 127.6,45 129.9,44.3 132.2,43.8 134.5,43.3 136.8,42.8 139,42.5 141.3,42.3 143.6,42.1 145.9,42 148.2,42 150.4,42.1 152.7,42.2 155,42.5 157.3,42.8 159.6,43.2 161.8,43.7 164.1,44.2 166.4,44.9 168.7,45.6 171,46.4 173.2,47.3 175.5,48.2 177.8,49.3 180.1,50.4 182.4,51.6 184.6,52.9 186.9,54.3 189.2,55.7 191.5,57.3 193.8,58.9 196,60.6 198.3,62.3 200.6,64.2 202.9,66.1 205.2,68.1 207.4,70.2 209.7,72.4 212,74.7 212,132 209.7,132.5 207.4,133 205.2,133.5 202.9,134 200.6,134.5 198.3,135 196,135.5 193.8,136 191.5,136.5 189.2,137 186.9,137.5 184.6,138 182.4,138.5 180.1,139 177.8,139.5 175.5,140 173.2,140.5 171,141 168.7,141.5 166.4,142 164.1,142.5 161.8,143 159.6,143.5 157.3,144 155,144.5 152.7,145 150.4,145.5 148.2,146 145.9,146.5 143.6,147 141.3,147.5 139,148.1 136.8,148.6 134.5,149.1 132.2,149.6 129.9,150.1 127.6,150.6 125.4,151.1 123.1,151.6 120.8,152.1 118.5,152.6 116.2,153.1 114,153.6 111.7,154.1 109.4,154.6 107.1,155.1 104.8,155.6 102.6,156.1 100.3,156.6 98,157.1 95.7,157.6 93.4,158.1 91.2,158.6 88.9,159.1 86.6,159.6 84.3,160.1 82,160.6 79.8,161.1 77.5,161.6 75.2,162.1" fill="#2563c9" fill-opacity="0.2"/><line x1="75.2" y1="207.6" x2="75.2" y2="162.1" stroke="#1f2530" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.7"/><line x1="212" y1="207.6" x2="212" y2="132" stroke="#1f2530" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.7"/><line x1="75.2" y1="162.1" x2="75.2" y2="82.3" stroke="#2563c9" stroke-width="1.4"/><line x1="212" y1="132" x2="212" y2="74.7" stroke="#2563c9" stroke-width="1.4"/><line x1="14" y1="207.6" x2="276" y2="207.6" stroke="#1f2530" stroke-width="1.4"/><polygon points="284,207.6 276,211.4 276,203.8" fill="#1f2530"/><line x1="32" y1="240" x2="32" y2="14" stroke="#1f2530" stroke-width="1.4"/><polygon points="32,6 35.8,14 28.2,14" fill="#1f2530"/><text x="280" y="228.6" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="22" y="17" text-anchor="end" font-size="17" fill="#1f2530"><tspan font-style="italic">y</tspan></text><polyline points="39.2,132.7 41.7,128.5 44.2,124.5 46.8,120.5 49.3,116.6 51.8,112.8 54.3,109.1 56.8,105.5 59.4,102 61.9,98.6 64.4,95.3 66.9,92.1 69.4,89 72,86 74.5,83.1 77,80.3 79.5,77.6 82,75 84.6,72.5 87.1,70.1 89.6,67.8 92.1,65.6 94.6,63.5 97.2,61.5 99.7,59.6 102.2,57.8 104.7,56 107.2,54.4 109.8,52.9 112.3,51.5 114.8,50.2 117.3,48.9 119.8,47.8 122.4,46.8 124.9,45.9 127.4,45 129.9,44.3 132.4,43.7 135,43.2 137.5,42.7 140,42.4 142.5,42.2 145,42 147.6,42 150.1,42.1 152.6,42.2 155.1,42.5 157.6,42.8 160.2,43.3 162.7,43.9 165.2,44.5 167.7,45.3 170.2,46.1 172.8,47.1 175.3,48.1 177.8,49.3 180.3,50.5 182.8,51.9 185.4,53.3 187.9,54.9 190.4,56.5 192.9,58.3 195.4,60.1 198,62 200.5,64.1 203,66.2 205.5,68.5 208,70.8 210.6,73.2 213.1,75.8 215.6,78.4 218.1,81.1 220.6,83.9 223.2,86.9 225.7,89.9 228.2,93 230.7,96.3 233.2,99.6 235.8,103 238.3,106.5 240.8,110.1" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><polyline points="32,171.6 34.7,171 37.5,170.4 40.2,169.8 43,169.2 45.7,168.6 48.5,168 51.2,167.4 54,166.8 56.7,166.2 59.4,165.6 62.2,165 64.9,164.4 67.7,163.7 70.4,163.1 73.2,162.5 75.9,161.9 78.7,161.3 81.4,160.7 84.2,160.1 86.9,159.5 89.6,158.9 92.4,158.3 95.1,157.7 97.9,157.1 100.6,156.5 103.4,155.9 106.1,155.3 108.9,154.7 111.6,154.1 114.4,153.5 117.1,152.9 119.8,152.3 122.6,151.7 125.3,151.1 128.1,150.5 130.8,149.9 133.6,149.3 136.3,148.7 139.1,148 141.8,147.4 144.5,146.8 147.3,146.2 150,145.6 152.8,145 155.5,144.4 158.3,143.8 161,143.2 163.8,142.6 166.5,142 169.3,141.4 172,140.8 174.7,140.2 177.5,139.6 180.2,139 183,138.4 185.7,137.8 188.5,137.2 191.2,136.6 194,136 196.7,135.4 199.4,134.8 202.2,134.2 204.9,133.6 207.7,133 210.4,132.3 213.2,131.7 215.9,131.1 218.7,130.5 221.4,129.9 224.2,129.3 226.9,128.7 229.6,128.1 232.4,127.5 235.1,126.9 237.9,126.3 240.6,125.7 243.4,125.1 246.1,124.5 248.9,123.9 251.6,123.3" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><text x="226" y="72.7" text-anchor="start" font-size="17" fill="#2563c9"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="243.6" y="114.3" text-anchor="start" font-size="17" fill="#4a7d3a"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text><line x1="75.2" y1="204.6" x2="75.2" y2="210.6" stroke="#1f2530" stroke-width="1.4"/><text x="75.2" y="228.6" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">a</tspan></text><line x1="212" y1="204.6" x2="212" y2="210.6" stroke="#1f2530" stroke-width="1.4"/><text x="212" y="228.6" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="143.6" y="111" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">A</tspan></text></svg>
+:::
+
+Arean under den övre kurvan är $\int_a^b f(x)\, dx$. Den är för stor, eftersom området under
+den undre kurvan också är med. Den delen har arean $\int_a^b g(x)\, dx$. Vi drar bort den:
+
+$$
+A = \int_a^b f(x)\, dx - \int_a^b g(x)\, dx
+$$
+
+Båda integralerna har samma gränser. Då kan vi skriva dem som en enda integral:
 
 ::: formel "Area mellan två kurvor"
 $$
 A = \int_a^b \big(f(x) - g(x)\big)\, dx
 $$
 
-där $f(x)$ är den övre funktionen och $g(x)$ är den undre funktionen i
-intervallet $[a, b]$.
+- $f(x)$ = den övre funktionen
+- $g(x)$ = den undre funktionen
+:::
 
-::: härledning "Härledning — Area mellan kurvor"
-Vi vill beräkna arean mellan kurvorna $f(x)$ och $g(x)$ i figuren nedan, där
-$f(x)$ ligger över $g(x)$ i hela intervallet $[a, b]$.
+Formeln gäller även när området ligger under $x$-axeln. Flyttar vi båda kurvorna lika långt
+uppåt ändras varken området eller skillnaden $f(x) - g(x)$.
+
+::: exempel "Exempel 1 — Gränserna är givna (Grund)"
+hjälpmedel: utan
+**Figuren visar kurvorna $y = x^2$ och $y = x - 2$. Beräkna arean av det skuggade området.**
 
 ::: figur
-<svg viewBox="46 4 274 190" width="372" height="258" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Koordinatsystem med två kurvor, den övre f av x (blå kurva) och den undre g av x (grön rät linje). Kurvorna skär varandra där x = a och x = b. Det röda skuggade området mellan kurvorna från a till b är arean A. Peka eller tryck på en kurva eller det skuggade området så visas vad delen är." style="overflow:visible"><style>.q56s{cursor:pointer;outline:none}.q56s .q56-cv{transition:stroke-width .18s ease}.q56s:hover .q56-cv,.q56s:focus .q56-cv{stroke-width:3.4}.q56s .q56-ar{transition:fill-opacity .18s ease}.q56s:hover .q56-ar,.q56s:focus .q56-ar{fill-opacity:0.32}.q56s .q56-lbl{opacity:0;transition:opacity .18s ease;pointer-events:none}.q56s:hover .q56-lbl,.q56s:focus .q56-lbl{opacity:1}</style><line x1="50" y1="170" x2="306" y2="170" stroke="#1f2530" stroke-width="1.6"/><polygon points="316,170 306,165.5 306,174.5" fill="#1f2530"/><line x1="64" y1="182" x2="64" y2="18" stroke="#1f2530" stroke-width="1.6"/><polygon points="64,8 59.5,18 68.5,18" fill="#1f2530"/><g class="q56s" tabindex="0"><polygon class="q56-ar" points="115.3,95.0 121.7,87.7 128.1,80.9 134.5,74.6 141.0,68.8 147.4,63.4 153.8,58.4 160.2,54.0 166.6,50.0 173.0,46.5 179.4,43.4 185.8,40.9 192.3,38.8 198.7,37.1 205.1,35.9 211.5,35.2 217.9,35.0 224.3,35.2 230.7,35.9 237.2,37.1 243.6,38.8 250.0,40.9 256.4,43.4 262.8,46.5 269.2,50.0 269.2,50.0 262.8,51.9 256.4,53.7 250.0,55.6 243.6,57.5 237.2,59.4 230.7,61.2 224.3,63.1 217.9,65.0 211.5,66.9 205.1,68.8 198.7,70.6 192.3,72.5 185.8,74.4 179.4,76.2 173.0,78.1 166.6,80.0 160.2,81.9 153.8,83.8 147.4,85.6 141.0,87.5 134.5,89.4 128.1,91.2 121.7,93.1 115.3,95.0" fill="#c8324a" fill-opacity="0.16"/><g class="q56-lbl"><text x="192" y="120" font-size="11.5" text-anchor="middle" fill="#c8324a">arean mellan kurvorna</text></g></g><g class="q56s" tabindex="0"><path d="M 64,170 C 64.98,168.3 67.93,163.12 69.9,159.8 C 71.87,156.48 73.83,153.28 75.8,150.1 C 77.77,146.92 79.73,143.75 81.7,140.7 C 83.67,137.65 85.63,134.72 87.6,131.8 C 89.57,128.88 91.53,126 93.5,123.2 C 95.47,120.4 97.43,117.65 99.4,115 C 101.37,112.35 103.33,109.82 105.3,107.3 C 107.27,104.78 109.23,102.3 111.2,99.9 C 113.17,97.5 115.13,95.17 117.1,92.9 C 119.07,90.63 121.03,88.42 123,86.3 C 124.97,84.18 126.93,82.18 128.9,80.2 C 130.87,78.22 132.83,76.27 134.8,74.4 C 136.77,72.53 138.73,70.73 140.7,69 C 142.67,67.27 144.63,65.6 146.6,64 C 148.57,62.4 150.53,60.87 152.5,59.4 C 154.47,57.93 156.43,56.53 158.4,55.2 C 160.37,53.87 162.33,52.6 164.3,51.4 C 166.27,50.2 168.23,49.07 170.2,48 C 172.17,46.93 174.13,45.95 176.1,45 C 178.07,44.05 180.03,43.12 182,42.3 C 183.97,41.48 185.93,40.77 187.9,40.1 C 189.87,39.43 191.83,38.83 193.8,38.3 C 195.77,37.77 197.73,37.3 199.7,36.9 C 201.67,36.5 203.63,36.18 205.6,35.9 C 207.57,35.62 209.53,35.35 211.5,35.2 C 213.47,35.05 215.43,35 217.4,35 C 219.37,35 221.33,35.08 223.3,35.2 C 225.27,35.32 227.23,35.45 229.2,35.7 C 231.17,35.95 233.13,36.32 235.1,36.7 C 237.07,37.08 239.03,37.48 241,38 C 242.97,38.52 244.93,39.15 246.9,39.8 C 248.87,40.45 250.83,41.12 252.8,41.9 C 254.77,42.68 256.73,43.58 258.7,44.5 C 260.67,45.42 262.63,46.35 264.6,47.4 C 266.57,48.45 268.53,49.62 270.5,50.8 C 272.47,51.98 274.43,53.2 276.4,54.5 C 278.37,55.8 280.33,57.15 282.3,58.6 C 284.27,60.05 286.23,61.62 288.2,63.2 C 290.17,64.78 292.13,66.4 294.1,68.1 C 296.07,69.8 299.02,72.52 300,73.4" fill="none" stroke="transparent" stroke-width="14"/><path class="q56-cv" d="M 64,170 C 64.98,168.3 67.93,163.12 69.9,159.8 C 71.87,156.48 73.83,153.28 75.8,150.1 C 77.77,146.92 79.73,143.75 81.7,140.7 C 83.67,137.65 85.63,134.72 87.6,131.8 C 89.57,128.88 91.53,126 93.5,123.2 C 95.47,120.4 97.43,117.65 99.4,115 C 101.37,112.35 103.33,109.82 105.3,107.3 C 107.27,104.78 109.23,102.3 111.2,99.9 C 113.17,97.5 115.13,95.17 117.1,92.9 C 119.07,90.63 121.03,88.42 123,86.3 C 124.97,84.18 126.93,82.18 128.9,80.2 C 130.87,78.22 132.83,76.27 134.8,74.4 C 136.77,72.53 138.73,70.73 140.7,69 C 142.67,67.27 144.63,65.6 146.6,64 C 148.57,62.4 150.53,60.87 152.5,59.4 C 154.47,57.93 156.43,56.53 158.4,55.2 C 160.37,53.87 162.33,52.6 164.3,51.4 C 166.27,50.2 168.23,49.07 170.2,48 C 172.17,46.93 174.13,45.95 176.1,45 C 178.07,44.05 180.03,43.12 182,42.3 C 183.97,41.48 185.93,40.77 187.9,40.1 C 189.87,39.43 191.83,38.83 193.8,38.3 C 195.77,37.77 197.73,37.3 199.7,36.9 C 201.67,36.5 203.63,36.18 205.6,35.9 C 207.57,35.62 209.53,35.35 211.5,35.2 C 213.47,35.05 215.43,35 217.4,35 C 219.37,35 221.33,35.08 223.3,35.2 C 225.27,35.32 227.23,35.45 229.2,35.7 C 231.17,35.95 233.13,36.32 235.1,36.7 C 237.07,37.08 239.03,37.48 241,38 C 242.97,38.52 244.93,39.15 246.9,39.8 C 248.87,40.45 250.83,41.12 252.8,41.9 C 254.77,42.68 256.73,43.58 258.7,44.5 C 260.67,45.42 262.63,46.35 264.6,47.4 C 266.57,48.45 268.53,49.62 270.5,50.8 C 272.47,51.98 274.43,53.2 276.4,54.5 C 278.37,55.8 280.33,57.15 282.3,58.6 C 284.27,60.05 286.23,61.62 288.2,63.2 C 290.17,64.78 292.13,66.4 294.1,68.1 C 296.07,69.8 299.02,72.52 300,73.4" fill="none" stroke="#2563c9" stroke-width="2"/><g class="q56-lbl"><text x="165" y="24" font-size="11.5" text-anchor="middle" fill="#2563c9">övre funktionen</text></g></g><g class="q56s" tabindex="0"><path d="M64.0,110.0 L69.9,108.3 L75.8,106.5 L81.7,104.8 L87.6,103.1 L93.5,101.4 L99.4,99.7 L105.3,97.9 L111.2,96.2 L117.1,94.5 L123.0,92.8 L128.9,91.0 L134.8,89.3 L140.7,87.6 L146.6,85.9 L152.5,84.1 L158.4,82.4 L164.3,80.7 L170.2,78.9 L176.1,77.2 L182.0,75.5 L187.9,73.8 L193.8,72.1 L199.7,70.3 L205.6,68.6 L211.5,66.9 L217.4,65.1 L223.3,63.4 L229.2,61.7 L235.1,60.0 L241.0,58.2 L246.9,56.5 L252.8,54.8 L258.7,53.1 L264.6,51.4 L270.5,49.6 L276.4,47.9 L282.3,46.2 L288.2,44.5 L294.1,42.7 L300.0,41.0" fill="none" stroke="transparent" stroke-width="14"/><path class="q56-cv" d="M64.0,110.0 L69.9,108.3 L75.8,106.5 L81.7,104.8 L87.6,103.1 L93.5,101.4 L99.4,99.7 L105.3,97.9 L111.2,96.2 L117.1,94.5 L123.0,92.8 L128.9,91.0 L134.8,89.3 L140.7,87.6 L146.6,85.9 L152.5,84.1 L158.4,82.4 L164.3,80.7 L170.2,78.9 L176.1,77.2 L182.0,75.5 L187.9,73.8 L193.8,72.1 L199.7,70.3 L205.6,68.6 L211.5,66.9 L217.4,65.1 L223.3,63.4 L229.2,61.7 L235.1,60.0 L241.0,58.2 L246.9,56.5 L252.8,54.8 L258.7,53.1 L264.6,51.4 L270.5,49.6 L276.4,47.9 L282.3,46.2 L288.2,44.5 L294.1,42.7 L300.0,41.0" fill="none" stroke="#4a7d3a" stroke-width="2"/><g class="q56-lbl"><rect x="150" y="92" width="96" height="15" rx="4" fill="#f3eee4"/><text x="244" y="104" font-size="11.5" text-anchor="end" fill="#4a7d3a">undre funktionen</text></g></g><line x1="115.3" y1="170" x2="115.3" y2="95.0" stroke="rgba(31,37,48,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="269.2" y1="170" x2="269.2" y2="50.0" stroke="rgba(31,37,48,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/><circle cx="115.3" cy="95.0" r="3" fill="#c8324a"/><circle cx="269.2" cy="50.0" r="3" fill="#c8324a"/><text x="311" y="187" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="72" y="24" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="115.3" y="184" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="269.2" y="184" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="228" y="22" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="283" y="33" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="192" y="58" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text></svg>
-
-Peka eller tryck på en kurva eller det skuggade området så visas vad delen är.
+<svg viewBox="0 0 249.4 252" width="299" height="302" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = x² och linjen y = x − 2. Parabeln ligger överst. Området mellan dem från x = 0 till x = 2 är skuggat."><polygon points="83,162 84.5,162 86.1,161.9 87.6,161.7 89.1,161.5 90.7,161.2 92.2,160.8 93.7,160.4 95.3,159.9 96.8,159.3 98.3,158.7 99.9,158 101.4,157.2 102.9,156.4 104.5,155.5 106,154.5 107.5,153.5 109.1,152.4 110.6,151.2 112.1,150 113.7,148.7 115.2,147.3 116.7,145.9 118.3,144.4 119.8,142.8 121.3,141.2 122.9,139.5 124.4,137.7 125.9,135.9 127.5,134 129,132 130.5,130 132.1,127.9 133.6,125.7 135.1,123.5 136.7,121.2 138.2,118.8 139.7,116.4 141.3,113.9 142.8,111.3 144.3,108.7 145.9,106 147.4,103.2 148.9,100.4 150.5,97.5 152,94.5 153.5,91.5 155.1,88.4 156.6,85.2 158.1,82 159.7,78.7 161.2,75.3 162.7,71.9 164.3,68.4 165.8,64.8 167.3,61.2 168.9,57.5 170.4,53.7 171.9,49.9 173.5,46 175,42 175,162 173.5,163 171.9,164 170.4,165 168.9,166 167.3,167 165.8,168 164.3,169 162.7,170 161.2,171 159.7,172 158.1,173 156.6,174 155.1,175 153.5,176 152,177 150.5,178 148.9,179 147.4,180 145.9,181 144.3,182 142.8,183 141.3,184 139.7,185 138.2,186 136.7,187 135.1,188 133.6,189 132.1,190 130.5,191 129,192 127.5,193 125.9,194 124.4,195 122.9,196 121.3,197 119.8,198 118.3,199 116.7,200 115.2,201 113.7,202 112.1,203 110.6,204 109.1,205 107.5,206 106,207 104.5,208 102.9,209 101.4,210 99.9,211 98.3,212 96.8,213 95.3,214 93.7,215 92.2,216 90.7,217 89.1,218 87.6,219 86.1,220 84.5,221 83,222" fill="#2563c9" fill-opacity="0.2"/><line x1="175" y1="162" x2="175" y2="42" stroke="#2563c9" stroke-width="1.4"/><line x1="14" y1="162" x2="231.4" y2="162" stroke="#1f2530" stroke-width="1.4"/><polygon points="239.4,162 231.4,165.8 231.4,158.2" fill="#1f2530"/><line x1="83" y1="246" x2="83" y2="14" stroke="#1f2530" stroke-width="1.4"/><polygon points="83,6 86.8,14 79.2,14" fill="#1f2530"/><text x="235.4" y="183" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="73" y="17" text-anchor="end" font-size="17" fill="#1f2530"><tspan font-style="italic">y</tspan></text><polyline points="18.6,103.2 20.6,106.9 22.7,110.4 24.7,113.9 26.8,117.2 28.8,120.4 30.8,123.4 32.9,126.4 34.9,129.2 37,132 39,134.6 41.1,137.1 43.1,139.4 45.1,141.7 47.2,143.8 49.2,145.8 51.3,147.7 53.3,149.5 55.3,151.2 57.4,152.7 59.4,154.1 61.5,155.4 63.5,156.6 65.5,157.7 67.6,158.6 69.6,159.5 71.7,160.2 73.7,160.8 75.8,161.3 77.8,161.6 79.8,161.9 81.9,162 83.9,162 86,161.9 88,161.6 90,161.3 92.1,160.8 94.1,160.2 96.2,159.5 98.2,158.7 100.3,157.8 102.3,156.7 104.3,155.5 106.4,154.3 108.4,152.8 110.5,151.3 112.5,149.7 114.5,147.9 116.6,146 118.6,144 120.7,141.9 122.7,139.7 124.7,137.3 126.8,134.8 128.8,132.2 130.9,129.5 132.9,126.7 135,123.7 137,120.7 139,117.5 141.1,114.2 143.1,110.8 145.2,107.2 147.2,103.6 149.2,99.8 151.3,95.9 153.3,91.9 155.4,87.8 157.4,83.5 159.4,79.1 161.5,74.7 163.5,70.1 165.6,65.3 167.6,60.5 169.7,55.5 171.7,50.5 173.7,45.3 175.8,40 177.8,34.5 179.9,29 181.9,23.3" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><polyline points="50.8,243 53,241.6 55.2,240.1 57.4,238.7 59.5,237.3 61.7,235.9 63.9,234.5 66.1,233 68.3,231.6 70.5,230.2 72.7,228.8 74.8,227.3 77,225.9 79.2,224.5 81.4,223.1 83.6,221.6 85.8,220.2 87.9,218.8 90.1,217.3 92.3,215.9 94.5,214.5 96.7,213.1 98.9,211.7 101.1,210.2 103.2,208.8 105.4,207.4 107.6,205.9 109.8,204.5 112,203.1 114.2,201.7 116.4,200.3 118.5,198.8 120.7,197.4 122.9,196 125.1,194.6 127.3,193.1 129.5,191.7 131.6,190.3 133.8,188.8 136,187.4 138.2,186 140.4,184.6 142.6,183.2 144.8,181.7 146.9,180.3 149.1,178.9 151.3,177.5 153.5,176 155.7,174.6 157.9,173.2 160,171.8 162.2,170.3 164.4,168.9 166.6,167.5 168.8,166.1 171,164.6 173.2,163.2 175.3,161.8 177.5,160.4 179.7,158.9 181.9,157.5 184.1,156.1 186.3,154.7 188.5,153.2 190.6,151.8 192.8,150.4 195,149 197.2,147.5 199.4,146.1 201.6,144.7 203.8,143.3 205.9,141.8 208.1,140.4 210.3,139 212.5,137.6 214.7,136.1 216.9,134.7 219,133.3 221.2,131.9 223.4,130.4 225.6,129" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><line x1="129" y1="159" x2="129" y2="165" stroke="#1f2530" stroke-width="1.4"/><text x="129" y="183" text-anchor="middle" font-size="17" fill="#1f2530">1</text><line x1="175" y1="159" x2="175" y2="165" stroke="#1f2530" stroke-width="1.4"/><text x="184" y="183" text-anchor="start" font-size="17" fill="#1f2530">2</text><line x1="80" y1="102" x2="86" y2="102" stroke="#1f2530" stroke-width="1.4"/><text x="76" y="108" text-anchor="end" font-size="17" fill="#1f2530">2</text><line x1="80" y1="42" x2="86" y2="42" stroke="#1f2530" stroke-width="1.4"/><text x="76" y="48" text-anchor="end" font-size="17" fill="#1f2530">4</text><line x1="80" y1="222" x2="86" y2="222" stroke="#1f2530" stroke-width="1.4"/><text x="76" y="223" text-anchor="end" font-size="17" fill="#1f2530">−2</text><text x="188.9" y="26" text-anchor="start" font-size="17" fill="#2563c9"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>²</text><text x="147.6" y="207" text-anchor="start" font-size="17" fill="#4a7d3a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan> − 2</text></svg>
 :::
-
-Arean under $f(x)$, det vill säga mellan kurvan och *x*-axeln, ges av integralen
-$\int_a^b f(x)\, dx$. Den arean rymmer både den röda arean $A$ i figuren och
-hela området under $g(x)$. Arean under $g(x)$ ges på motsvarande sätt av
-$\int_a^b g(x)\, dx$.
-
-Om vi subtraherar den undre arean (under $g(x)$) från den övre arean (under
-$f(x)$) blir kvar precis den röda arean $A$ mellan kurvorna:
-
-$$
-A = \int_a^b f(x)\, dx - \int_a^b g(x)\, dx = \int_a^b \big(f(x) - g(x)\big)\, dx \qquad \text{vsv.}
-$$
-:::
-:::
-
-## Area mellan kurvor med digitalt hjälpmedel
-
-Precis som för arean mellan en kurva och *x*-axeln kan vi använda Geogebra
-för att beräkna arean mellan två kurvor, både exakt och som närmevärde.
-
-::: tips "Exakt area med Geogebra (CAS-läge)"
-1. Skriv "Integral" i inmatningsfältet och välj kommandot
-   **IntegralMellan( Funktion, Funktion, Från *x*-värde, Till *x*-värde )**
-   ur menyn.
-2. Skriv in funktionsuttrycket för den övre funktionen (utan "$f(x) =$").
-3. Skriv in funktionsuttrycket för den undre funktionen.
-4. Skriv *x*-koordinaten för areans undre gräns.
-5. Skriv *x*-koordinaten för areans övre gräns.
-6. **Enter** ger den exakta arean.
-:::
-
-::: tips "Närmevärde med Geogebra (standardvy)"
-1. Skriv "Integral" i inmatningsfältet och välj kommandot
-   **IntegralMellan( Funktion, Funktion, Från *x*-värde, Till *x*-värde )**
-   ur menyn, precis som i CAS-läge.
-2. Skriv in funktionsuttrycket för den övre funktionen (utan "$f(x) =$").
-3. Skriv in funktionsuttrycket för den undre funktionen.
-4. Skriv *x*-koordinaten för areans undre gräns.
-5. Skriv *x*-koordinaten för areans övre gräns.
-6. **Enter** ger ett närmevärde (ungefärligt värde) på arean.
-:::
-
-::: exempel "Exempel 1 — Area mellan kurvor med integraler och Geogebra (Mellan)"
-hjälpmedel: geogebra
-**Bestäm arean av det skuggade området mellan kurvorna $y = x^2$ och
-$y = x - 2$ då $0 \leq x \leq 2$, dels<br>
-a) med integraler&emsp;&emsp;b) med digitalt hjälpmedel.**
 
 ::: handskrift
 typ: areamellankurvor
 :::
 
 ::: textlosning
-**a)** $y = x^2$ är den övre funktionen och $y = x - 2$ är den undre
-funktionen i intervallet. Arean ges då av
+Området går från $x = 0$ till $x = 2$. Kurvan $y = x^2$ ligger överst.
+
+Vi tar den övre funktionen minus den undre. Den undre har två termer och skrivs därför inom
+**parentes**:
 
 $$
-A = \int_0^2 \big(x^2 - (x - 2)\big)\, dx = \int_0^2 (x^2 - x + 2)\, dx = \left[\frac{x^3}{3} - \frac{x^2}{2} + 2x\right]_0^2
+A = \int_0^2 \big(x^2 - (x - 2)\big)\, dx
+$$
+
+Vi förenklar innan vi integrerar. Minustecknet ändrar tecknet på båda termerna i parentesen:
+
+$$
+A = \int_0^2 (x^2 - x + 2)\, dx
+$$
+
+Vi tar fram en primitiv funktion:
+
+$$
+A = \left[\frac{x^3}{3} - \frac{x^2}{2} + 2x\right]_0^2
+$$
+
+Vi sätter in gränserna. Den undre gränsen 0 ger värdet 0:
+
+$$
+A = \left(\frac{2^3}{3} - \frac{2^2}{2} + 2 \cdot 2\right) - 0
 $$
 
 $$
-= \left(\frac{2^3}{3} - \frac{2^2}{2} + 2 \cdot 2\right) - \left(\frac{0^3}{3} - \frac{0^2}{2} + 2 \cdot 0\right) = \frac{8}{3} - 2 + 4 - 0 = \frac{8}{3} + 2 = \frac{14}{3}
+A = \frac{8}{3} - 2 + 4
 $$
 
-**Svar:** $\dfrac{14}{3}\ \text{a.e.} \approx 4{,}67\ \text{a.e.}$
-
-**b)** I Geogebras CAS-läge skriver vi "Integral" i inmatningsfältet och
-väljer kommandot IntegralMellan ur menyn. Vi skriver först in
-funktionsuttrycket för den övre funktionen, sedan för den undre, och till
-sist undre och övre gräns i *x*-led ($x = 0$ och $x = 2$):
-
 $$
-\text{IntegralMellan}(x^2,\ x - 2,\ 0,\ 2) = \frac{14}{3}
+A = \frac{8}{3} + 2 = \frac{8}{3} + \frac{6}{3} = \frac{14}{3}
 $$
 
-**Svar:** $\dfrac{14}{3}\ \text{a.e.} \approx 4{,}67\ \text{a.e.}$
+**Svar:** $\dfrac{14}{3}$ a.e.
 :::
 :::
 
-::: exempel "Exempel 2 — Skärningspunkter och sammansatt area (Avancerad)"
+## När gränserna inte är givna
+
+Ofta är området helt inneslutet mellan två kurvor. Då börjar och slutar det där kurvorna skär
+varandra, och vi måste först bestämma skärningspunkterna.
+
+::: tips "Arean av ett område mellan två kurvor"
+1. **Gränserna.** Sätt funktionerna lika med varandra och lös ekvationen.
+2. **Överst.** Sätt in ett $x$-värde mellan gränserna i båda funktionerna. Den som ger det
+   största värdet är den övre.
+3. **Integralen.** Integrera den övre funktionen minus den undre.
+:::
+
+::: exempel "Exempel 2 — Bestäm gränserna först (Mellan)"
 hjälpmedel: utan
-**Ett område är markerat mellan kurvorna $y = x$, $y = 6 - x^2$ och
-$y = -3$. Punkt A är skärningen mellan $y = x$ och $y = 6 - x^2$, och punkt B
-är skärningen mellan $y = 6 - x^2$ och $y = -3$ (båda med positiv
-$x$-koordinat). Bestäm<br>
-a) skärningspunkternas $x$-koordinater i punkterna A och B<br>b) det
-markerade områdets area.**
+**Kurvan $y = 4x - x^2$ och linjen $y = x$ innesluter ett område. Beräkna områdets area.**
+
+::: handskrift
+typ: areagranser
+:::
+
+::: textlosning
+**Gränserna.** Vi sätter funktionerna lika med varandra:
+
+$$
+4x - x^2 = x
+$$
+
+Vi subtraherar $x$ från båda led:
+
+$$
+3x - x^2 = 0
+$$
+
+Vi bryter ut $x$:
+
+$$
+x(3 - x) = 0
+$$
+
+Nollproduktmetoden ger $x = 0$ eller $x = 3$. Det är gränserna.
+
+**Överst.** Vi prövar $x = 1$, som ligger mellan gränserna:
+
+- Kurvan: $y = 4 \cdot 1 - 1^2 = 3$
+- Linjen: $y = 1$
+
+Kurvan ligger överst.
+
+**Integralen.** Vi tar kurvan minus linjen och förenklar:
+
+$$
+A = \int_0^3 (4x - x^2 - x)\, dx
+$$
+
+$$
+A = \int_0^3 (3x - x^2)\, dx
+$$
+
+$$
+A = \left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_0^3
+$$
+
+$$
+A = \left(\frac{3 \cdot 3^2}{2} - \frac{3^3}{3}\right) - 0
+$$
+
+$$
+A = \frac{27}{2} - 9 = \frac{27}{2} - \frac{18}{2} = \frac{9}{2}
+$$
+
+**Svar:** $\dfrac{9}{2}$ a.e.
+:::
+:::
+
+## När en ny kurva tar över
+
+Ibland är det inte samma kurva som ligger överst i hela området. Då delar vi området där
+kurvorna byter plats, beräknar varje del för sig och lägger ihop areorna.
+
+::: exempel "Exempel 3 — Dela upp området (Avancerad)"
+hjälpmedel: utan
+**Det skuggade området begränsas av kurvan $y = 6 - x^2$, linjerna $y = x$ och $y = -3$ samt
+$y$-axeln.<br>a) Bestäm $x$-koordinaterna för punkterna A och B.<br>b) Beräkna områdets area.**
+
+::: figur
+<svg viewBox="0 0 281.6 297" width="338" height="356" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Linjen y = x, parabeln y = 6 − x² och den vågräta linjen y = −3. Punkten A är skärningspunkten mellan linjen y = x och parabeln, och punkten B är skärningspunkten mellan parabeln och linjen y = −3. Det skuggade området ligger till höger om y-axeln, ovanför y = −3 och under både y = x och parabeln."><polygon points="78.4,181 79.9,180.2 81.5,179.3 83,178.5 84.5,177.7 86.1,176.8 87.6,176 89.1,175.2 90.7,174.3 92.2,173.5 93.7,172.7 95.3,171.8 96.8,171 98.3,170.2 99.9,169.3 101.4,168.5 102.9,167.7 104.5,166.8 106,166 107.5,165.2 109.1,164.3 110.6,163.5 112.1,162.7 113.7,161.8 115.2,161 116.7,160.2 118.3,159.3 119.8,158.5 121.3,157.7 122.9,156.8 124.4,156 125.9,155.2 127.5,154.3 129,153.5 130.5,152.7 132.1,151.8 133.6,151 135.1,150.2 136.7,149.3 138.2,148.5 139.7,147.7 141.3,146.8 142.8,146 144.3,145.2 145.9,144.3 147.4,143.5 148.9,142.7 150.5,141.8 152,141 153.5,140.2 155.1,139.3 156.6,138.5 158.1,137.7 159.7,136.8 161.2,136 162.7,135.2 164.3,134.3 165.8,133.5 167.3,132.7 168.9,131.8 170.4,131 170.4,256 168.9,256 167.3,256 165.8,256 164.3,256 162.7,256 161.2,256 159.7,256 158.1,256 156.6,256 155.1,256 153.5,256 152,256 150.5,256 148.9,256 147.4,256 145.9,256 144.3,256 142.8,256 141.3,256 139.7,256 138.2,256 136.7,256 135.1,256 133.6,256 132.1,256 130.5,256 129,256 127.5,256 125.9,256 124.4,256 122.9,256 121.3,256 119.8,256 118.3,256 116.7,256 115.2,256 113.7,256 112.1,256 110.6,256 109.1,256 107.5,256 106,256 104.5,256 102.9,256 101.4,256 99.9,256 98.3,256 96.8,256 95.3,256 93.7,256 92.2,256 90.7,256 89.1,256 87.6,256 86.1,256 84.5,256 83,256 81.5,256 79.9,256 78.4,256" fill="#2563c9" fill-opacity="0.2"/><polygon points="170.4,131 171.2,132.7 171.9,134.4 172.7,136.1 173.5,137.8 174.2,139.5 175,141.3 175.8,143 176.5,144.8 177.3,146.6 178.1,148.4 178.8,150.2 179.6,152 180.4,153.8 181.1,155.7 181.9,157.6 182.7,159.4 183.4,161.3 184.2,163.2 185,165.2 185.7,167.1 186.5,169.1 187.3,171 188,173 188.8,175 189.6,177 190.3,179 191.1,181.1 191.9,183.1 192.6,185.2 193.4,187.3 194.2,189.3 194.9,191.4 195.7,193.6 196.5,195.7 197.2,197.8 198,200 198.8,202.2 199.5,204.4 200.3,206.6 201.1,208.8 201.8,211 202.6,213.3 203.4,215.5 204.1,217.8 204.9,220.1 205.7,222.4 206.4,224.7 207.2,227 208,229.3 208.7,231.7 209.5,234.1 210.3,236.4 211,238.8 211.8,241.3 212.6,243.7 213.3,246.1 214.1,248.6 214.9,251 215.6,253.5 216.4,256 216.4,256 215.6,256 214.9,256 214.1,256 213.3,256 212.6,256 211.8,256 211,256 210.3,256 209.5,256 208.7,256 208,256 207.2,256 206.4,256 205.7,256 204.9,256 204.1,256 203.4,256 202.6,256 201.8,256 201.1,256 200.3,256 199.5,256 198.8,256 198,256 197.2,256 196.5,256 195.7,256 194.9,256 194.2,256 193.4,256 192.6,256 191.9,256 191.1,256 190.3,256 189.6,256 188.8,256 188,256 187.3,256 186.5,256 185.7,256 185,256 184.2,256 183.4,256 182.7,256 181.9,256 181.1,256 180.4,256 179.6,256 178.8,256 178.1,256 177.3,256 176.5,256 175.8,256 175,256 174.2,256 173.5,256 172.7,256 171.9,256 171.2,256 170.4,256" fill="#2563c9" fill-opacity="0.2"/><line x1="14" y1="181" x2="263.6" y2="181" stroke="#1f2530" stroke-width="1.4"/><polygon points="271.6,181 263.6,184.8 263.6,177.2" fill="#1f2530"/><line x1="78.4" y1="291" x2="78.4" y2="14" stroke="#1f2530" stroke-width="1.4"/><polygon points="78.4,6 82.2,14 74.6,14" fill="#1f2530"/><text x="267.6" y="202" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="68.4" y="17" text-anchor="end" font-size="17" fill="#1f2530"><tspan font-style="italic">y</tspan></text><polyline points="18.6,73.3 21.2,69.7 23.8,66.3 26.3,63 28.9,59.9 31.5,57 34.1,54.2 36.6,51.6 39.2,49.1 41.8,46.8 44.4,44.7 46.9,42.7 49.5,40.9 52.1,39.2 54.7,37.7 57.2,36.3 59.8,35.1 62.4,34 65,33.1 67.5,32.4 70.1,31.8 72.7,31.4 75.3,31.1 77.8,31 80.4,31 83,31.2 85.6,31.6 88.2,32.1 90.7,32.8 93.3,33.6 95.9,34.6 98.5,35.8 101,37.1 103.6,38.5 106.2,40.1 108.8,41.9 111.3,43.8 113.9,45.9 116.5,48.1 119.1,50.5 121.6,53.1 124.2,55.8 126.8,58.7 129.4,61.7 131.9,64.9 134.5,68.2 137.1,71.7 139.7,75.4 142.2,79.2 144.8,83.1 147.4,87.3 150,91.5 152.6,96 155.1,100.6 157.7,105.3 160.3,110.2 162.9,115.3 165.4,120.5 168,125.9 170.6,131.4 173.2,137.1 175.7,142.9 178.3,148.9 180.9,155.1 183.5,161.4 186,167.9 188.6,174.5 191.2,181.3 193.8,188.3 196.3,195.4 198.9,202.6 201.5,210 204.1,217.6 206.6,225.3 209.2,233.2 211.8,241.3 214.4,249.4 217,257.8 219.5,266.3 222.1,275 224.7,283.8" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><polyline points="18.6,213.5 21.3,212 24,210.6 26.7,209.1 29.4,207.6 32.1,206.2 34.8,204.7 37.5,203.2 40.2,201.8 42.9,200.3 45.6,198.8 48.3,197.3 51,195.9 53.7,194.4 56.4,192.9 59.1,191.5 61.8,190 64.5,188.5 67.2,187.1 69.9,185.6 72.7,184.1 75.4,182.7 78.1,181.2 80.8,179.7 83.5,178.3 86.2,176.8 88.9,175.3 91.6,173.8 94.3,172.4 97,170.9 99.7,169.4 102.4,168 105.1,166.5 107.8,165 110.5,163.6 113.2,162.1 115.9,160.6 118.6,159.2 121.3,157.7 124,156.2 126.7,154.8 129.4,153.3 132.1,151.8 134.8,150.3 137.5,148.9 140.2,147.4 142.9,145.9 145.6,144.5 148.3,143 151,141.5 153.7,140.1 156.4,138.6 159.1,137.1 161.8,135.7 164.5,134.2 167.2,132.7 169.9,131.3 172.6,129.8 175.3,128.3 178,126.8 180.7,125.4 183.5,123.9 186.2,122.4 188.9,121 191.6,119.5 194.3,118 197,116.6 199.7,115.1 202.4,113.6 205.1,112.2 207.8,110.7 210.5,109.2 213.2,107.7 215.9,106.3 218.6,104.8 221.3,103.3 224,101.9 226.7,100.4 229.4,98.9 232.1,97.5 234.8,96" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><line x1="18.6" y1="256" x2="262.4" y2="256" stroke="#a85a12" stroke-width="2.2"/><circle cx="170.4" cy="131" r="3.6" fill="#c8324a"/><circle cx="216.4" cy="256" r="3.6" fill="#c8324a"/><text x="180.4" y="139" text-anchor="start" font-size="17" fill="#c8324a">A</text><text x="226.4" y="248" text-anchor="start" font-size="17" fill="#c8324a">B</text><text x="125.2" y="44" text-anchor="start" font-size="17" fill="#2563c9"><tspan font-style="italic">y</tspan> = 6 − <tspan font-style="italic">x</tspan>²</text><text x="238.8" y="92" text-anchor="end" font-size="17" fill="#4a7d3a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan></text><text x="18.6" y="276" text-anchor="start" font-size="17" fill="#a85a12"><tspan font-style="italic">y</tspan> = −3</text></svg>
+:::
 
 ::: handskrift
 typ: sammansattarea
 :::
 
 ::: textlosning
-**a)** Skärningspunkternas $x$-koordinater bestäms genom att sätta
-funktionerna lika med varandra och lösa ekvationen.
-
-I punkt A skärs $y = x$ och $y = 6 - x^2$. Skärningens $x$-koordinat ges då
-av
+**a)** I punkten A skär linjen $y = x$ kurvan $y = 6 - x^2$:
 
 $$
-x = 6 - x^2 \quad\Leftrightarrow\quad x^2 + x - 6 = 0
+x = 6 - x^2
 $$
 
-$pq$-formeln ger
+Vi flyttar över alla termer till vänsterledet:
 
 $$
-x = -\frac{1}{2} \pm \sqrt{\left(\frac{1}{2}\right)^2 + 6} = -\frac{1}{2} \pm \sqrt{\frac{25}{4}} = -\frac{1}{2} \pm \frac{5}{2}
+x^2 + x - 6 = 0
 $$
 
-vilket ger $x_1 = -3$ och $x_2 = 2$. Eftersom punkt A har en positiv
-$x$-koordinat gäller $x = 2$ i punkt A.
-
-I punkt B skärs $y = 6 - x^2$ och $y = -3$. Skärningens $x$-koordinat ges då
-av
+*pq*-formeln ger
 
 $$
-6 - x^2 = -3 \quad\Leftrightarrow\quad x^2 = 9 \quad\Leftrightarrow\quad x = \pm 3
-$$
-
-Eftersom punkt B har en positiv $x$-koordinat gäller $x = 3$ i punkt B.
-
-**Svar:** $x = 2$ i punkt A och $x = 3$ i punkt B
-
-**b)** Mellan $x = 0$ och $x = 2$ är $y = x$ den övre funktionen och
-$y = -3$ den undre funktionen. Denna del av arean, $A_1$, ges av
-
-$$
-A_1 = \int_0^2 \big(x - (-3)\big)\, dx = \int_0^2 (x + 3)\, dx = \left[\frac{x^2}{2} + 3x\right]_0^2 = \left(\frac{2^2}{2} + 3 \cdot 2\right) - 0 = 2 + 6 = 8\ \text{a.e.}
-$$
-
-Mellan $x = 2$ och $x = 3$ är $y = 6 - x^2$ den övre funktionen och
-$y = -3$ den undre funktionen. Denna del av arean, $A_2$, ges av
-
-$$
-A_2 = \int_2^3 \big((6 - x^2) - (-3)\big)\, dx = \int_2^3 (9 - x^2)\, dx = \left[9x - \frac{x^3}{3}\right]_2^3
+x = -0{,}5 \pm \sqrt{0{,}5^2 + 6}
 $$
 
 $$
-= \left(9 \cdot 3 - \frac{3^3}{3}\right) - \left(9 \cdot 2 - \frac{2^3}{3}\right) = (27 - 9) - \left(18 - \frac{8}{3}\right) = 18 - 18 + \frac{8}{3} = \frac{8}{3}\ \text{a.e.}
+x = -0{,}5 \pm \sqrt{6{,}25}
 $$
 
-Den sammanlagda arean $A$ fås genom att lägga ihop de två delarna:
-
 $$
-A = A_1 + A_2 = 8 + \frac{8}{3} = \frac{24}{3} + \frac{8}{3} = \frac{32}{3}\ \text{a.e.}
+x = -0{,}5 \pm 2{,}5
 $$
 
-**Svar:** $\dfrac{32}{3}\ \text{a.e.}$
+Lösningarna är $x = 2$ och $x = -3$. Punkten A ligger till höger om $y$-axeln, så där är
+$x = 2$.
+
+I punkten B skär kurvan $y = 6 - x^2$ linjen $y = -3$:
+
+$$
+6 - x^2 = -3
+$$
+
+Vi adderar $x^2$ och sedan 3 till båda led:
+
+$$
+6 = x^2 - 3
+$$
+
+$$
+9 = x^2
+$$
+
+$$
+x = \pm\sqrt{9} = \pm 3
+$$
+
+Även B ligger till höger om $y$-axeln, så där är $x = 3$.
+
+**Svar:** $x = 2$ i punkten A och $x = 3$ i punkten B
+
+**b)** Linjen $y = -3$ ligger underst hela vägen. Överst ligger först linjen $y = x$ och sedan,
+från punkten A, kurvan $y = 6 - x^2$. Vi delar därför området vid $x = 2$.
+
+**Från $x = 0$ till $x = 2$** ligger $y = x$ överst:
+
+$$
+A_1 = \int_0^2 \big(x - (-3)\big)\, dx = \int_0^2 (x + 3)\, dx
+$$
+
+$$
+A_1 = \left[\frac{x^2}{2} + 3x\right]_0^2
+$$
+
+$$
+A_1 = \left(\frac{2^2}{2} + 3 \cdot 2\right) - 0 = 2 + 6 = 8
+$$
+
+**Från $x = 2$ till $x = 3$** ligger $y = 6 - x^2$ överst:
+
+$$
+A_2 = \int_2^3 \big(6 - x^2 - (-3)\big)\, dx = \int_2^3 (9 - x^2)\, dx
+$$
+
+$$
+A_2 = \left[9x - \frac{x^3}{3}\right]_2^3
+$$
+
+$$
+A_2 = \left(9 \cdot 3 - \frac{3^3}{3}\right) - \left(9 \cdot 2 - \frac{2^3}{3}\right)
+$$
+
+$$
+A_2 = (27 - 9) - \left(18 - \frac{8}{3}\right)
+$$
+
+$$
+A_2 = 18 - 18 + \frac{8}{3} = \frac{8}{3}
+$$
+
+**Hela området:**
+
+$$
+A = A_1 + A_2 = 8 + \frac{8}{3} = \frac{24}{3} + \frac{8}{3} = \frac{32}{3}
+$$
+
+**Svar:** $\dfrac{32}{3}$ a.e.
+:::
+:::
+
+## Med digitalt hjälpmedel
+
+I GeoGebra finns ett eget kommando för arean mellan två kurvor. Skriv först in
+funktionerna $f$ och $g$.
+
+::: tips "Kommandon i GeoGebra"
+| Vi vill | Vi skriver |
+| --- | --- |
+| Bestämma gränserna | `NLös(`<wbr>`f(x)=g(x))` |
+| Beräkna arean från 0 till 2 | `IntegralMellan(`<wbr>`f, g, 0, 2)` |
+
+- Den **övre** funktionen står först, sedan den undre. Blir svaret negativt står de i fel
+  ordning.
+- Gränserna bestäms i CAS-fönstret. Där ger `IntegralMellan` också ett exakt svar. I
+  standardläget svarar GeoGebra med decimaler.
+:::
+
+::: exempel "Exempel 4 — Area med GeoGebra (Mellan)"
+hjälpmedel: geogebra
+**Kurvorna $y = 4 - x^2$ och $y = e^x$ innesluter ett område. Beräkna områdets area med
+GeoGebra. Svara med tre värdesiffror.**
+
+::: figur
+<svg viewBox="0 0 281.6 236.4" width="338" height="284" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln y = 4 − x² och kurvan y = e upphöjt till x. De skär varandra i två punkter, en strax till höger om x = −2 och en strax till höger om x = 1. Området mellan dem är skuggat."><polygon points="61.6,178 63.9,171.4 66.3,164.9 68.6,158.6 70.9,152.5 73.2,146.5 75.5,140.8 77.8,135.1 80.2,129.7 82.5,124.4 84.8,119.4 87.1,114.4 89.4,109.7 91.8,105.1 94.1,100.7 96.4,96.5 98.7,92.4 101,88.6 103.3,84.8 105.7,81.3 108,77.9 110.3,74.8 112.6,71.7 114.9,68.9 117.2,66.2 119.6,63.7 121.9,61.4 124.2,59.2 126.5,57.2 128.8,55.4 131.1,53.8 133.5,52.3 135.8,51 138.1,49.9 140.4,49 142.7,48.2 145.1,47.6 147.4,47.1 149.7,46.9 152,46.8 154.3,46.9 156.6,47.1 159,47.6 161.3,48.2 163.6,49 165.9,49.9 168.2,51 170.5,52.3 172.9,53.8 175.2,55.4 177.5,57.2 179.8,59.2 182.1,61.4 184.4,63.7 186.8,66.2 189.1,68.9 191.4,71.7 193.7,74.8 196,78 198.4,81.3 200.7,84.9 200.7,84.9 198.4,89.7 196,94.2 193.7,98.6 191.4,102.7 189.1,106.7 186.8,110.4 184.4,114 182.1,117.3 179.8,120.6 177.5,123.6 175.2,126.5 172.9,129.3 170.5,131.9 168.2,134.4 165.9,136.8 163.6,139.1 161.3,141.2 159,143.2 156.6,145.2 154.3,147 152,148.8 149.7,150.5 147.4,152.1 145.1,153.6 142.7,155 140.4,156.4 138.1,157.7 135.8,158.9 133.5,160.1 131.1,161.2 128.8,162.3 126.5,163.3 124.2,164.2 121.9,165.1 119.6,166 117.2,166.8 114.9,167.6 112.6,168.4 110.3,169.1 108,169.7 105.7,170.4 103.3,171 101,171.6 98.7,172.1 96.4,172.7 94.1,173.1 91.8,173.6 89.4,174.1 87.1,174.5 84.8,174.9 82.5,175.3 80.2,175.7 77.8,176 75.5,176.4 73.2,176.7 70.9,177 68.6,177.3 66.3,177.5 63.9,177.8 61.6,178" fill="#2563c9" fill-opacity="0.2"/><line x1="14" y1="182.8" x2="263.6" y2="182.8" stroke="#1f2530" stroke-width="1.4"/><polygon points="271.6,182.8 263.6,186.6 263.6,179" fill="#1f2530"/><line x1="152" y1="230.4" x2="152" y2="14" stroke="#1f2530" stroke-width="1.4"/><polygon points="152,6 155.8,14 148.2,14" fill="#1f2530"/><text x="267.6" y="203.8" text-anchor="middle" font-size="17" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="142" y="17" text-anchor="end" font-size="17" fill="#1f2530"><tspan font-style="italic">y</tspan></text><polyline points="47.1,223.5 49.7,214.8 52.4,206.3 55,198 57.6,190 60.2,182.1 62.9,174.5 65.5,167.1 68.1,159.9 70.7,153 73.3,146.2 76,139.7 78.6,133.4 81.2,127.3 83.8,121.5 86.5,115.8 89.1,110.4 91.7,105.2 94.3,100.3 96.9,95.5 99.6,91 102.2,86.7 104.8,82.6 107.4,78.7 110,75.1 112.7,71.7 115.3,68.5 117.9,65.5 120.5,62.7 123.2,60.2 125.8,57.8 128.4,55.7 131,53.9 133.6,52.2 136.3,50.8 138.9,49.6 141.5,48.6 144.1,47.8 146.8,47.2 149.4,46.9 152,46.8 154.6,46.9 157.2,47.2 159.9,47.8 162.5,48.6 165.1,49.6 167.7,50.8 170.4,52.2 173,53.9 175.6,55.7 178.2,57.8 180.8,60.2 183.5,62.7 186.1,65.5 188.7,68.5 191.3,71.7 194,75.1 196.6,78.7 199.2,82.6 201.8,86.7 204.4,91 207.1,95.5 209.7,100.3 212.3,105.2 214.9,110.4 217.5,115.8 220.2,121.5 222.8,127.3 225.4,133.4 228,139.7 230.7,146.2 233.3,153 235.9,159.9 238.5,167.1 241.1,174.5 243.8,182.1 246.4,190 249,198 251.6,206.3 254.3,214.8 256.9,223.5" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><polyline points="18.6,180.9 21.2,180.8 23.7,180.7 26.3,180.6 28.8,180.5 31.4,180.3 34,180.2 36.5,180 39.1,179.9 41.6,179.7 44.2,179.5 46.7,179.4 49.3,179.2 51.9,178.9 54.4,178.7 57,178.5 59.5,178.2 62.1,178 64.7,177.7 67.2,177.4 69.8,177.1 72.3,176.8 74.9,176.4 77.5,176.1 80,175.7 82.6,175.3 85.1,174.9 87.7,174.4 90.2,173.9 92.8,173.4 95.4,172.9 97.9,172.3 100.5,171.7 103,171.1 105.6,170.4 108.2,169.7 110.7,168.9 113.3,168.1 115.8,167.3 118.4,166.4 121,165.5 123.5,164.5 126.1,163.5 128.6,162.3 131.2,161.2 133.7,159.9 136.3,158.6 138.9,157.2 141.4,155.8 144,154.2 146.5,152.6 149.1,150.9 151.7,149.1 154.2,147.1 156.8,145.1 159.3,142.9 161.9,140.6 164.4,138.2 167,135.7 169.6,133 172.1,130.1 174.7,127.1 177.2,123.9 179.8,120.6 182.4,117 184.9,113.3 187.5,109.3 190,105.1 192.6,100.6 195.2,95.9 197.7,91 200.3,85.7 202.8,80.1 205.4,74.3 207.9,68.1 210.5,61.5 213.1,54.6 215.6,47.2 218.2,39.5 220.7,31.3 223.3,22.6" fill="none" stroke="#4a7d3a" stroke-width="2.2" stroke-linejoin="round"/><line x1="106" y1="179.8" x2="106" y2="185.8" stroke="#1f2530" stroke-width="1.4"/><text x="106" y="203.8" text-anchor="middle" font-size="17" fill="#1f2530">−1</text><line x1="198" y1="179.8" x2="198" y2="185.8" stroke="#1f2530" stroke-width="1.4"/><text x="198" y="203.8" text-anchor="middle" font-size="17" fill="#1f2530">1</text><line x1="60" y1="179.8" x2="60" y2="185.8" stroke="#1f2530" stroke-width="1.4"/><text x="72" y="203.8" text-anchor="middle" font-size="17" fill="#1f2530">−2</text><line x1="244" y1="179.8" x2="244" y2="185.8" stroke="#1f2530" stroke-width="1.4"/><text x="237" y="203.8" text-anchor="middle" font-size="17" fill="#1f2530">2</text><line x1="149" y1="114.8" x2="155" y2="114.8" stroke="#1f2530" stroke-width="1.4"/><text x="145" y="120.8" text-anchor="end" font-size="17" fill="#1f2530">2</text><line x1="149" y1="46.8" x2="155" y2="46.8" stroke="#1f2530" stroke-width="1.4"/><text x="145" y="43.8" text-anchor="end" font-size="17" fill="#1f2530">4</text><text x="88.5" y="90.4" text-anchor="end" font-size="17" fill="#2563c9"><tspan font-style="italic">y</tspan> = 4 − <tspan font-style="italic">x</tspan>²</text><text x="230" y="29.8" text-anchor="start" font-size="17" fill="#4a7d3a"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">e</tspan><tspan font-style="italic" font-size="13" dy="-7">x</tspan></text></svg>
+:::
+
+::: handskrift
+typ: areageogebra
+:::
+
+::: textlosning
+Kurvan $y = 4 - x^2$ ligger överst. Vi skriver in den som $f$ och den undre som $g$:
+
+- `f(x)=4-x^2`
+- `g(x)=e^x`
+
+Gränserna är kurvornas skärningspunkter. Ekvationen $4 - x^2 = e^x$ går inte att lösa för
+hand. I CAS-fönstret skriver vi `NLös(f(x)=g(x))`. GeoGebra svarar
+
+$$
+x_1 \approx -1{,}96 \qquad x_2 \approx 1{,}06
+$$
+
+I standardläget skriver vi `IntegralMellan(`<wbr>`f, g, -1.96, 1.06)`. GeoGebra svarar $6{,}43$.
+
+Vi kontrollerar mot figuren. Området är ungefär 3 brett och som mest ungefär 3 högt. Arean ska
+alltså vara mindre än $3 \cdot 3 = 9$, och det är den.
+
+**Svar:** $6{,}43$ a.e.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Area mellan två kurvor"
-- $A = \int_a^b \big(f(x) - g(x)\big)\, dx$, där $f(x)$ är den **övre** och $g(x)$ den **undre** funktionen.
-- Beviset: dra bort arean under den undre kurvan från arean under den övre.
-- Formeln fungerar även när kurvorna ligger under $x$-axeln, eftersom bara skillnaden räknas.
+- $A = \int_a^b \big(f(x) - g(x)\big)\, dx$
+- $f(x)$ är den **övre** funktionen och $g(x)$ den **undre**.
+- Formeln gäller även under $x$-axeln.
 
 ::: figur
-<svg viewBox="2 0 236 104" width="320" height="141" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln f(x) = 6 minus x i kvadrat ovanfor linjen g(x) = x. Omradet mellan kurvorna ar skuggat fran skarningspunkten dar x = -3 till skarningspunkten dar x = 2."><polygon points="20,79 21.5,76.9 23,74.9 24.5,72.9 26,70.9 27.5,68.9 29,67 30.5,65.2 32,63.3 33.5,61.5 35,59.8 36.5,58 38,56.3 39.5,54.7 41,53 42.5,51.4 44,49.9 45.5,48.4 47,46.9 48.5,45.4 50,44 51.5,42.6 53,41.3 54.5,40 56,38.7 57.5,37.4 59,36.2 60.5,35.1 62,33.9 63.5,32.8 65,31.8 66.5,30.7 68,29.7 69.5,28.8 71,27.8 72.5,26.9 74,26.1 75.5,25.3 77,24.5 78.5,23.7 80,23 81.5,22.3 83,21.7 84.5,21.1 86,20.5 87.5,19.9 89,19.4 90.5,19 92,18.5 93.5,18.1 95,17.8 96.5,17.4 98,17.1 99.5,16.9 101,16.6 102.5,16.4 104,16.3 105.5,16.2 107,16.1 108.5,16 110,16 111.5,16 113,16.1 114.5,16.2 116,16.3 117.5,16.4 119,16.6 120.5,16.9 122,17.1 123.5,17.4 125,17.8 126.5,18.1 128,18.5 129.5,19 131,19.4 132.5,19.9 134,20.5 135.5,21.1 137,21.7 138.5,22.3 140,23 141.5,23.7 143,24.5 144.5,25.3 146,26.1 147.5,26.9 149,27.8 150.5,28.8 152,29.7 153.5,30.7 155,31.8 156.5,32.8 158,33.9 159.5,35.1 161,36.2 162.5,37.4 164,38.7 165.5,40 167,41.3 168.5,42.6 170,44 170,44 95,61.5 20,79" fill="#2563c9" fill-opacity="0.16"/><line x1="6" y1="58" x2="214" y2="58" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="222,58 214,61.6 214,54.4" fill="#1f2530"/><line x1="110" y1="102" x2="110" y2="14" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="110,6 113.6,14 106.4,14" fill="#1f2530"/><text x="216" y="73" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="104" y="13" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="20" y1="79" x2="20" y2="58" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><line x1="170" y1="44" x2="170" y2="58" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><polyline points="8,96.9 9.1,95.2 10.2,93.4 11.3,91.7 12.4,90.1 13.5,88.4 14.6,86.7 15.7,85.1 16.8,83.5 18,81.9 19.1,80.3 20.2,78.8 21.3,77.2 22.4,75.7 23.5,74.2 24.6,72.7 25.7,71.3 26.8,69.8 27.9,68.4 29,67 30.1,65.6 31.2,64.3 32.3,62.9 33.4,61.6 34.6,60.3 35.7,59 36.8,57.7 37.9,56.5 39,55.2 40.1,54 41.2,52.8 42.3,51.7 43.4,50.5 44.5,49.4 45.6,48.2 46.7,47.1 47.8,46.1 48.9,45 50,44 51.1,42.9 52.3,41.9 53.4,41 54.5,40 55.6,39 56.7,38.1 57.8,37.2 58.9,36.3 60,35.4 61.1,34.6 62.2,33.8 63.3,33 64.4,32.2 65.5,31.4 66.6,30.6 67.7,29.9 68.8,29.2 70,28.5 71.1,27.8 72.2,27.1 73.3,26.5 74.4,25.9 75.5,25.3 76.6,24.7 77.7,24.1 78.8,23.6 79.9,23 81,22.5 82.1,22 83.2,21.6 84.3,21.1 85.4,20.7 86.5,20.3 87.7,19.9 88.8,19.5 89.9,19.2 91,18.8 92.1,18.5 93.2,18.2 94.3,17.9 95.4,17.7 96.5,17.4 97.6,17.2 98.7,17 99.8,16.8 100.9,16.6 102,16.5 103.1,16.4 104.2,16.3 105.4,16.2 106.5,16.1 107.6,16 108.7,16 109.8,16 110.9,16 112,16 113.1,16.1 114.2,16.1 115.3,16.2 116.4,16.3 117.5,16.4 118.6,16.6 119.7,16.7 120.8,16.9 121.9,17.1 123.1,17.3 124.2,17.6 125.3,17.8 126.4,18.1 127.5,18.4 128.6,18.7 129.7,19 130.8,19.4 131.9,19.7 133,20.1 134.1,20.5 135.2,20.9 136.3,21.4 137.4,21.9 138.5,22.3 139.6,22.8 140.8,23.4 141.9,23.9 143,24.5 144.1,25 145.2,25.6 146.3,26.2 147.4,26.9 148.5,27.5 149.6,28.2 150.7,28.9 151.8,29.6 152.9,30.3 154,31.1 155.1,31.8 156.2,32.6 157.3,33.4 158.5,34.3 159.6,35.1 160.7,36 161.8,36.8 162.9,37.7 164,38.7 165.1,39.6 166.2,40.6 167.3,41.5 168.4,42.5 169.5,43.5 170.6,44.6 171.7,45.6 172.8,46.7 173.9,47.8 175,48.9 176.2,50 177.3,51.2 178.4,52.3 179.5,53.5 180.6,54.7 181.7,56 182.8,57.2 183.9,58.5 185,59.8" fill="none" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><polyline points="8,81.8 9.2,81.5 10.4,81.2 11.6,81 12.8,80.7 14,80.4 15.2,80.1 16.4,79.8 17.6,79.6 18.8,79.3 20,79 21.2,78.7 22.4,78.4 23.6,78.2 24.8,77.9 26,77.6 27.2,77.3 28.4,77 29.6,76.8 30.8,76.5 32,76.2 33.2,75.9 34.4,75.6 35.6,75.4 36.8,75.1 38,74.8 39.2,74.5 40.4,74.2 41.6,74 42.8,73.7 44,73.4 45.2,73.1 46.4,72.8 47.6,72.6 48.8,72.3 50,72 51.2,71.7 52.4,71.4 53.6,71.2 54.8,70.9 56,70.6 57.2,70.3 58.4,70 59.6,69.8 60.8,69.5 62,69.2 63.2,68.9 64.4,68.6 65.6,68.4 66.8,68.1 68,67.8 69.2,67.5 70.4,67.2 71.6,67 72.8,66.7 74,66.4 75.2,66.1 76.4,65.8 77.6,65.6 78.8,65.3 80,65 81.2,64.7 82.4,64.4 83.6,64.2 84.8,63.9 86,63.6 87.2,63.3 88.4,63 89.6,62.8 90.8,62.5 92,62.2 93.2,61.9 94.4,61.6 95.6,61.4 96.8,61.1 98,60.8 99.2,60.5 100.4,60.2 101.6,60 102.8,59.7 104,59.4 105.2,59.1 106.4,58.8 107.6,58.6 108.8,58.3 110,58 111.2,57.7 112.4,57.4 113.6,57.2 114.8,56.9 116,56.6 117.2,56.3 118.4,56 119.6,55.8 120.8,55.5 122,55.2 123.2,54.9 124.4,54.6 125.6,54.4 126.8,54.1 128,53.8 129.2,53.5 130.4,53.2 131.6,53 132.8,52.7 134,52.4 135.2,52.1 136.4,51.8 137.6,51.6 138.8,51.3 140,51 141.2,50.7 142.4,50.4 143.6,50.2 144.8,49.9 146,49.6 147.2,49.3 148.4,49 149.6,48.8 150.8,48.5 152,48.2 153.2,47.9 154.4,47.6 155.6,47.4 156.8,47.1 158,46.8 159.2,46.5 160.4,46.2 161.6,46 162.8,45.7 164,45.4 165.2,45.1 166.4,44.8 167.6,44.6 168.8,44.3 170,44 171.2,43.7 172.4,43.4 173.6,43.2 174.8,42.9 176,42.6 177.2,42.3 178.4,42 179.6,41.8 180.8,41.5 182,41.2 183.2,40.9 184.4,40.6 185.6,40.4 186.8,40.1 188,39.8 189.2,39.5 190.4,39.2 191.6,39 192.8,38.7 194,38.4 195.2,38.1 196.4,37.8 197.6,37.6 198.8,37.3 200,37" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="79" r="3.4" fill="#c8324a"/><circle cx="170" cy="44" r="3.4" fill="#c8324a"/><text x="20" y="52" text-anchor="middle" font-size="14" fill="#1f2530">−3</text><text x="170" y="73" text-anchor="middle" font-size="14" fill="#1f2530">2</text><text x="139.5" y="15.1" text-anchor="start" font-size="14" fill="#2563c9"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="204" y="41" text-anchor="start" font-size="14" fill="#c8324a"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
+<svg viewBox="2 0 236 104" width="320" height="141" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Parabeln f(x) = 6 − x² ovanför linjen g(x) = x. Området mellan kurvorna är skuggat från skärningspunkten där x = −3 till skärningspunkten där x = 2."><polygon points="20,79 21.5,76.9 23,74.9 24.5,72.9 26,70.9 27.5,68.9 29,67 30.5,65.2 32,63.3 33.5,61.5 35,59.8 36.5,58 38,56.3 39.5,54.7 41,53 42.5,51.4 44,49.9 45.5,48.4 47,46.9 48.5,45.4 50,44 51.5,42.6 53,41.3 54.5,40 56,38.7 57.5,37.4 59,36.2 60.5,35.1 62,33.9 63.5,32.8 65,31.8 66.5,30.7 68,29.7 69.5,28.8 71,27.8 72.5,26.9 74,26.1 75.5,25.3 77,24.5 78.5,23.7 80,23 81.5,22.3 83,21.7 84.5,21.1 86,20.5 87.5,19.9 89,19.4 90.5,19 92,18.5 93.5,18.1 95,17.8 96.5,17.4 98,17.1 99.5,16.9 101,16.6 102.5,16.4 104,16.3 105.5,16.2 107,16.1 108.5,16 110,16 111.5,16 113,16.1 114.5,16.2 116,16.3 117.5,16.4 119,16.6 120.5,16.9 122,17.1 123.5,17.4 125,17.8 126.5,18.1 128,18.5 129.5,19 131,19.4 132.5,19.9 134,20.5 135.5,21.1 137,21.7 138.5,22.3 140,23 141.5,23.7 143,24.5 144.5,25.3 146,26.1 147.5,26.9 149,27.8 150.5,28.8 152,29.7 153.5,30.7 155,31.8 156.5,32.8 158,33.9 159.5,35.1 161,36.2 162.5,37.4 164,38.7 165.5,40 167,41.3 168.5,42.6 170,44 170,44 95,61.5 20,79" fill="#2563c9" fill-opacity="0.16"/><line x1="6" y1="58" x2="214" y2="58" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="222,58 214,61.6 214,54.4" fill="#1f2530"/><line x1="110" y1="102" x2="110" y2="14" stroke="#1f2530" stroke-width="1.4" stroke-linecap="butt"/><polygon points="110,6 113.6,14 106.4,14" fill="#1f2530"/><text x="216" y="73" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="104" y="13" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">y</tspan></text><line x1="20" y1="79" x2="20" y2="58" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><line x1="170" y1="44" x2="170" y2="58" stroke="#1f2530" stroke-width="1" stroke-dasharray="3 3"/><polyline points="8,96.9 9.1,95.2 10.2,93.4 11.3,91.7 12.4,90.1 13.5,88.4 14.6,86.7 15.7,85.1 16.8,83.5 18,81.9 19.1,80.3 20.2,78.8 21.3,77.2 22.4,75.7 23.5,74.2 24.6,72.7 25.7,71.3 26.8,69.8 27.9,68.4 29,67 30.1,65.6 31.2,64.3 32.3,62.9 33.4,61.6 34.6,60.3 35.7,59 36.8,57.7 37.9,56.5 39,55.2 40.1,54 41.2,52.8 42.3,51.7 43.4,50.5 44.5,49.4 45.6,48.2 46.7,47.1 47.8,46.1 48.9,45 50,44 51.1,42.9 52.3,41.9 53.4,41 54.5,40 55.6,39 56.7,38.1 57.8,37.2 58.9,36.3 60,35.4 61.1,34.6 62.2,33.8 63.3,33 64.4,32.2 65.5,31.4 66.6,30.6 67.7,29.9 68.8,29.2 70,28.5 71.1,27.8 72.2,27.1 73.3,26.5 74.4,25.9 75.5,25.3 76.6,24.7 77.7,24.1 78.8,23.6 79.9,23 81,22.5 82.1,22 83.2,21.6 84.3,21.1 85.4,20.7 86.5,20.3 87.7,19.9 88.8,19.5 89.9,19.2 91,18.8 92.1,18.5 93.2,18.2 94.3,17.9 95.4,17.7 96.5,17.4 97.6,17.2 98.7,17 99.8,16.8 100.9,16.6 102,16.5 103.1,16.4 104.2,16.3 105.4,16.2 106.5,16.1 107.6,16 108.7,16 109.8,16 110.9,16 112,16 113.1,16.1 114.2,16.1 115.3,16.2 116.4,16.3 117.5,16.4 118.6,16.6 119.7,16.7 120.8,16.9 121.9,17.1 123.1,17.3 124.2,17.6 125.3,17.8 126.4,18.1 127.5,18.4 128.6,18.7 129.7,19 130.8,19.4 131.9,19.7 133,20.1 134.1,20.5 135.2,20.9 136.3,21.4 137.4,21.9 138.5,22.3 139.6,22.8 140.8,23.4 141.9,23.9 143,24.5 144.1,25 145.2,25.6 146.3,26.2 147.4,26.9 148.5,27.5 149.6,28.2 150.7,28.9 151.8,29.6 152.9,30.3 154,31.1 155.1,31.8 156.2,32.6 157.3,33.4 158.5,34.3 159.6,35.1 160.7,36 161.8,36.8 162.9,37.7 164,38.7 165.1,39.6 166.2,40.6 167.3,41.5 168.4,42.5 169.5,43.5 170.6,44.6 171.7,45.6 172.8,46.7 173.9,47.8 175,48.9 176.2,50 177.3,51.2 178.4,52.3 179.5,53.5 180.6,54.7 181.7,56 182.8,57.2 183.9,58.5 185,59.8" fill="none" stroke="#2563c9" stroke-width="2" stroke-linejoin="round"/><polyline points="8,81.8 9.2,81.5 10.4,81.2 11.6,81 12.8,80.7 14,80.4 15.2,80.1 16.4,79.8 17.6,79.6 18.8,79.3 20,79 21.2,78.7 22.4,78.4 23.6,78.2 24.8,77.9 26,77.6 27.2,77.3 28.4,77 29.6,76.8 30.8,76.5 32,76.2 33.2,75.9 34.4,75.6 35.6,75.4 36.8,75.1 38,74.8 39.2,74.5 40.4,74.2 41.6,74 42.8,73.7 44,73.4 45.2,73.1 46.4,72.8 47.6,72.6 48.8,72.3 50,72 51.2,71.7 52.4,71.4 53.6,71.2 54.8,70.9 56,70.6 57.2,70.3 58.4,70 59.6,69.8 60.8,69.5 62,69.2 63.2,68.9 64.4,68.6 65.6,68.4 66.8,68.1 68,67.8 69.2,67.5 70.4,67.2 71.6,67 72.8,66.7 74,66.4 75.2,66.1 76.4,65.8 77.6,65.6 78.8,65.3 80,65 81.2,64.7 82.4,64.4 83.6,64.2 84.8,63.9 86,63.6 87.2,63.3 88.4,63 89.6,62.8 90.8,62.5 92,62.2 93.2,61.9 94.4,61.6 95.6,61.4 96.8,61.1 98,60.8 99.2,60.5 100.4,60.2 101.6,60 102.8,59.7 104,59.4 105.2,59.1 106.4,58.8 107.6,58.6 108.8,58.3 110,58 111.2,57.7 112.4,57.4 113.6,57.2 114.8,56.9 116,56.6 117.2,56.3 118.4,56 119.6,55.8 120.8,55.5 122,55.2 123.2,54.9 124.4,54.6 125.6,54.4 126.8,54.1 128,53.8 129.2,53.5 130.4,53.2 131.6,53 132.8,52.7 134,52.4 135.2,52.1 136.4,51.8 137.6,51.6 138.8,51.3 140,51 141.2,50.7 142.4,50.4 143.6,50.2 144.8,49.9 146,49.6 147.2,49.3 148.4,49 149.6,48.8 150.8,48.5 152,48.2 153.2,47.9 154.4,47.6 155.6,47.4 156.8,47.1 158,46.8 159.2,46.5 160.4,46.2 161.6,46 162.8,45.7 164,45.4 165.2,45.1 166.4,44.8 167.6,44.6 168.8,44.3 170,44 171.2,43.7 172.4,43.4 173.6,43.2 174.8,42.9 176,42.6 177.2,42.3 178.4,42 179.6,41.8 180.8,41.5 182,41.2 183.2,40.9 184.4,40.6 185.6,40.4 186.8,40.1 188,39.8 189.2,39.5 190.4,39.2 191.6,39 192.8,38.7 194,38.4 195.2,38.1 196.4,37.8 197.6,37.6 198.8,37.3 200,37" fill="none" stroke="#c8324a" stroke-width="2" stroke-linejoin="round"/><circle cx="20" cy="79" r="3.4" fill="#c8324a"/><circle cx="170" cy="44" r="3.4" fill="#c8324a"/><text x="20" y="52" text-anchor="middle" font-size="14" fill="#1f2530">−3</text><text x="170" y="73" text-anchor="middle" font-size="14" fill="#1f2530">2</text><text x="139.5" y="15.1" text-anchor="start" font-size="14" fill="#2563c9"><tspan font-style="italic">f</tspan>(<tspan font-style="italic">x</tspan>)</text><text x="204" y="41" text-anchor="start" font-size="14" fill="#c8324a"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text></svg>
 :::
 :::
 
 ::: sampunkt "Arbetsgång"
-1. Avgör vilken funktion som ligger överst i intervallet.
-2. Bestäm gränserna, ofta kurvornas skärningspunkter.
-3. Integrera skillnaden och sätt in gränserna.
-- Sätt parentes runt den undre funktionen: $x^2 - (x - 2) = x^2 - x + 2$.
+1. **Gränserna:** lös ekvationen $f(x) = g(x)$.
+2. **Överst:** pröva ett $x$-värde mellan gränserna.
+3. **Integralen:** övre minus undre.
+- Sätt parentes runt den undre funktionen: $x^2 - (x - 2) = x^2 - x + 2$
 :::
 
-::: sampunkt "Skärningspunkter"
-- Sätt funktionerna lika med varandra och lös ekvationen.
-- $x = 6 - x^2$ ger $x^2 + x - 6 = 0$, alltså $x = -3$ och $x = 2$.
-- Välj den rot som stämmer med figuren.
+::: sampunkt "Dela upp området"
+- Byter kurvorna plats måste området **delas** där.
+- Beräkna varje area för sig: $A = A_1 + A_2$
+- En enda integral ger fel area, eftersom delar räknas med minus.
 :::
 
-::: sampunkt "Sammansatt område"
-- Byter den övre eller undre funktionen vid en skärningspunkt måste området **delas upp**.
-- Beräkna varje delarea för sig och lägg ihop dem till slut.
-- I Geogebra används **IntegralMellan( övre, undre, från, till )**, i CAS-läget för exakt svar.
+::: sampunkt "Med GeoGebra"
+- Gränserna: `NLös(`<wbr>`f(x)=g(x))` i CAS-fönstret
+- Arean: `IntegralMellan(`<wbr>`f, g, 0, 2)`
+- Den övre funktionen skrivs först.
 :::
 
 :::

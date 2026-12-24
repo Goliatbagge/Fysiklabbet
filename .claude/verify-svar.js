@@ -11,7 +11,7 @@
  * "Svar:", bara en tabell och en bisats om behållningen efter 8 år.
  *
  * Undantag: deluppgifter som inte har något svar att ge, alltså bevis och
- * ritningar ("Visa att", "Bevisa", "Härled", "Rita", "Konstruera") samt
+ * ritningar ("Visa att", "Bevisa", "Härled", "Rita", "Skissa", "Konstruera") samt
  * planeringar av experiment ("Planera"), som slutar med planeringen.
  *
  * UNDANTAG nedan är arvsskulden när verifieraren skrevs. Den ska bara
@@ -28,10 +28,9 @@ const UNDANTAG = new Set([
     'fy2-2.8:Exempel 1 — Två pulser möts på ett snöre',
     'fy2-5.2:Exempel 1 — Avstånd från parallax (C)',
     'fy2-5.3:Exempel — Månens och solens vinkeldiameter (C)',
-    'ma1c-4.1:Exempel 1 — Bilverkstaden',
+    'ma1c-4.1:Exempel 1: Bilverkstaden',
     'ma1c-4.2:Exempel 1: Tanka mopeden',
     'ma2c-2.1:Exempel 1 — Utveckla med kvadreringsreglerna',
-    'ma2c-6.3:Exempel 1 — Släktmiddagen i Geogebra',
     'ma3c-1.6:Exempel 2 — Förkorta uttrycket',
     'ma3c-2.1:Exempel 1 — Sekantens lutning som förändringshastighet',
     'ma3c-2.4:Exempel 2 — Beräkna derivata med Geogebra',
@@ -42,7 +41,7 @@ const UNDANTAG = new Set([
 ]);
 const UNDANTAG_UTAN_NIVA = new Set([...UNDANTAG].map(k => k.replace(/\s*\((Grund|Mellan|Avancerad|E|C|A)\)\s*$/, '')));
 
-const INGET_SVAR = /\b(visa att|bevisa|härled|rita|konstruera|planera)\b/i;
+const INGET_SVAR = /\b(visa att|bevisa|härled|rita|skissa|skugga|konstruera|planera)\b/i;
 const SVAR = /Svar[^:\n]{0,12}:/g;
 
 const ids = process.argv.slice(2);

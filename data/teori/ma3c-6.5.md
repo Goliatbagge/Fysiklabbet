@@ -9,65 +9,78 @@ section: '6.5'
 
 # Areasatsen
 
-Med hjälp av sinusfunktionen kan vi beräkna arean $T$ för en triangel utan
-att känna till höjden. Det enda vi behöver veta är två sidor och vinkeln
-mellan dem — den **mellanliggande vinkeln**.
+Arean av en triangel är basen gånger höjden delat med två. Ofta vet vi inte hur
+hög triangeln är. Med sinus kan vi ändå beräkna arean, om vi känner till två
+sidor och vinkeln mellan dem.
+
+## Den mellanliggande vinkeln
+
+I triangeln $ABC$ ligger sidan $a$ mitt emot hörnet $A$, sidan $b$ mitt emot
+$B$ och sidan $c$ mitt emot $C$.
+
+::: figur
+<svg viewBox="10 2 254 176" width="297" height="206" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC. Sidorna a och b, som möts i hörnet C, är blå, och vinkeln C mellan dem är markerad. Sidan c ligger mitt emot hörnet C."><polygon points="36,150 236,150 128.3,31.8" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="36" y1="150" x2="236" y2="150" stroke="#2563c9" stroke-width="3"/><line x1="36" y1="150" x2="128.3" y2="31.8" stroke="#2563c9" stroke-width="3"/><path d="M70,150 A34,34 0 0 0 56.9,123.2" fill="none" stroke="#2563c9" stroke-width="2"/><text x="24" y="166" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="248" y="166" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="128.3" y="22.8" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="136" y="170" font-size="17" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">a</tspan></text><text x="72" y="84" font-size="17" text-anchor="end" fill="#2563c9"><tspan font-style="italic">b</tspan></text><text x="192" y="84" font-size="17" text-anchor="start" fill="#1f2530"><tspan font-style="italic">c</tspan></text></svg>
+:::
+
+Sidorna $a$ och $b$ möts i hörnet $C$. Vinkeln $C$ kallas därför den
+**mellanliggande vinkeln** till sidorna $a$ och $b$. På samma sätt är $B$
+mellanliggande vinkel till $a$ och $c$, och $A$ till $b$ och $c$.
 
 ::: formel "Areasatsen"
-I en triangel $ABC$ med sidorna $a$, $b$ och $c$ gäller
+Arean $T$ av triangeln $ABC$ är
 
 $$
 T = \frac{ab\sin C}{2} = \frac{ac\sin B}{2} = \frac{bc\sin A}{2}
 $$
 
-där $T$ är triangelns area.
-
 ::: härledning "Bevis — Areasatsen"
-Låt $A$ vara den mellanliggande vinkeln till sidorna $b$ och $c$. Vi drar en
-höjd $h$ från hörn $C$ ner till punkten $P$ på sidan $AB$, enligt figuren
-nedan.
+Vi visar formeln med vinkeln $A$ och börjar med fallet att $A$ är spetsig. Vi
+drar höjden $h$ från hörnet $C$ till punkten $P$ på sidan $AB$.
 
 ::: figur
-<svg viewBox="-4 42 200 134" width="271" height="182" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC med en höjd h dragen från hörn C ner till punkten P på sidan AB, vilket bildar den rätvinkliga triangeln APC."><polygon points="20,150 170,150 77.36,68.08" fill="none" stroke="#1f2530" stroke-width="1.8"/><line x1="77.36" y1="68.08" x2="77.36" y2="150" stroke="#1f2530" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="65.36,150 65.36,138 77.36,138" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="10" y="166" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="180" y="166" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="77.36" y="58.08" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="77.36" y="166" font-size="13" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">P</tspan></text><text x="37.21" y="101.01" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="132.96" y="98.55" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="87.36" y="109.04" font-size="13" text-anchor="start" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+<svg viewBox="10 6 254 180" width="297" height="211" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC där vinkeln A är spetsig. Höjden h går från hörnet C rakt ned till punkten P på sidan AB. Sidan b går från A till C, sidan a från B till C och sidan c från A till B."><polygon points="36,156 236,156 115.5,28.8" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="115.5" y1="28.8" x2="115.5" y2="156" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M126.48788963498073,156 V145 H115.48788963498073" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M62,156 A26,26 0 0 0 49.8,134" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="24" y="172" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="248" y="172" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="115.5" y="19.8" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="115.5" y="175" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">P</tspan></text><text x="66" y="92" font-size="17" text-anchor="end" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="186" y="86" font-size="17" text-anchor="start" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="170" y="175" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="122.5" y="104" font-size="17" text-anchor="start" fill="#2563c9"><tspan font-style="italic">h</tspan></text></svg>
 :::
 
-Triangeln $APC$ är rätvinklig, med den räta vinkeln i $P$. Vi uttrycker
-höjden $h$ med hjälp av sinus för vinkeln $A$:
+I den rätvinkliga triangeln $APC$ är $h$ motstående katet till vinkeln $A$, och
+$b$ är hypotenusan. Det ger
 
 $$
-\sin A = \frac{h}{b} \quad\iff\quad h = b\sin A \qquad (1)
+\sin A = \frac{h}{b}
 $$
 
-Arean $T$ för en triangel ges av basen gånger höjden genom två:
-
 $$
-T = \frac{\text{basen} \cdot \text{höjden}}{2} = \frac{c \cdot h}{2}
+b \cdot \sin A = h
 $$
 
-Insättning av $h = b\sin A$ från (1) ger
+Triangelns area är basen $c$ gånger höjden $h$ delat med två. Vi sätter in
+$h = b\sin A$ och får
 
 $$
-T = \frac{c \cdot b\sin A}{2} = \frac{bc\sin A}{2} \qquad \text{v.s.b.}
+T = \frac{c \cdot h}{2} = \frac{c \cdot b\sin A}{2} = \frac{bc\sin A}{2}
 $$
 
-På motsvarande sätt bevisas de två övriga formlerna, $T = \dfrac{ab\sin C}{2}$
-och $T = \dfrac{ac\sin B}{2}$, genom att i stället dra höjden från hörn $A$
-respektive hörn $B$.
+Är vinkeln $A$ trubbig hamnar $P$ utanför triangeln.
+
+::: figur
+<svg viewBox="6 12 262 174" width="307" height="204" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC där vinkeln A är trubbig. Höjden h går från hörnet C rakt ned till punkten P, som ligger på sidan AB:s förlängning utanför triangeln. Vinkeln mellan förlängningen och sidan b är 180 grader minus A."><polygon points="104,156 244,156 29.8,37.3" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="29.8" y1="156" x2="104" y2="156" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="5 4"/><line x1="29.8" y1="37.3" x2="29.8" y2="156" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M40.81130300735133,156 V145 H29.811303007351327" fill="none" stroke="#1f2530" stroke-width="1.2"/><path d="M124,156 A20,20 0 0 0 93.4,139" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="106" y="175" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="256" y="172" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="29.8" y="28.3" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="27.8" y="175" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">P</tspan></text><text x="76" y="84" font-size="17" text-anchor="start" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="180" y="92" font-size="17" text-anchor="start" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="178" y="175" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="21.8" y="104" font-size="17" text-anchor="end" fill="#2563c9"><tspan font-style="italic">h</tspan></text></svg>
+:::
+
+Då är vinkeln vid $A$ i den rätvinkliga triangeln $180^\circ - A$, och höjden är
+$h = b\sin(180^\circ - A)$. Vi vet från enhetscirkeln att
+$\sin(180^\circ - A) = \sin A$. Höjden är alltså $h = b\sin A$ också här, och
+arean blir densamma. Om $A = 90^\circ$ är $\sin A = 1$, och då är höjden $b$.
+
+De två andra formlerna visas på samma sätt, med höjden från ett annat hörn. Därmed är
+satsen bevisad.
 :::
 :::
-
-Vinkeln $C$ är mellanliggande vinkel till sidorna $a$ och $b$, eftersom det
-är dessa två sidor som möts i hörn $C$. På samma sätt är vinkeln $B$
-mellanliggande till sidorna $a$ och $c$, och vinkeln $A$ mellanliggande till
-sidorna $b$ och $c$. Areasatsen fungerar alltså för trianglar där två sidor
-och den mellanliggande vinkeln är kända.
 
 ::: exempel "Exempel 1 — Beräkna arean av en triangel (Grund)"
 hjälpmedel: räknare
-**Beräkna arean av triangeln nedan.**
+**Beräkna triangelns area. Avrunda till en decimal.**
 
 ::: figur
-<svg viewBox="10 8 190 210" width="258" height="285" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="En triangel ABC där vinkeln A är 80 grader, sidan AC är 11 centimeter och sidan AB är 8 centimeter."><polygon points="60,190 172,190 86.74,38.34" fill="none" stroke="#1f2530" stroke-width="1.8"/><path d="M 82,190 A 22 22 0 0 0 63.82,168.33" fill="none" stroke="#1f2530" stroke-width="1.3"/><text x="88.34" y="166.22" font-size="13" text-anchor="middle" fill="#1f2530">80°</text><text x="116" y="208" font-size="13" text-anchor="middle" fill="#1f2530">8 cm</text><text x="59.58" y="111.74" font-size="13" text-anchor="end" fill="#1f2530">11 cm</text><text x="50" y="206" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="182" y="206" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="86.74" y="26.34" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text></svg>
+<svg viewBox="10 0 218 222" width="255" height="260" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC. Vinkeln A är 80 grader, sidan AC är 11 centimeter och sidan AB är 8 centimeter."><polygon points="74,196 202,196 104.6,22.7" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M100,196 A26,26 0 0 0 78.5,170.4" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="117" y="176" font-size="17" text-anchor="middle" fill="#1f2530">80°</text><text x="138" y="217" font-size="17" text-anchor="middle" fill="#1f2530">8 cm</text><text x="80" y="116" font-size="17" text-anchor="end" fill="#1f2530">11 cm</text><text x="62" y="212" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="214" y="212" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="104.6" y="15.7" font-size="17" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text></svg>
 :::
 
 ::: handskrift
@@ -75,83 +88,105 @@ typ: areasatsen
 :::
 
 ::: textlosning
-Den enda kända vinkeln är $A = 80^\circ$. Den är mellanliggande vinkel till
-sidorna $11$ cm och $8$ cm (sidan mitt emot $A$ behövs inte). Insättning i
-areasatsen ger
+Vinkeln $A = 80^\circ$ ligger mellan de två kända sidorna, $b = 11\ \mathrm{cm}$
+och $c = 8\ \mathrm{cm}$. Areasatsen ger
 
 $$
-T = \frac{bc\sin A}{2} = \frac{11 \cdot 8\sin 80^\circ}{2} \approx 43{,}331\ldots\ \text{cm}^2 \approx 43{,}3\ \text{cm}^2
+T = \frac{bc\sin A}{2} = \frac{11 \cdot 8 \cdot \sin 80^\circ}{2} = 43{,}331\ldots \approx 43{,}3
 $$
 
-**Svar:** $T \approx 43{,}3\ \text{cm}^2$
+Rimligt: med en rät vinkel hade arean blivit
+$\dfrac{11 \cdot 8}{2} = 44\ \mathrm{cm}^2$, och $80^\circ$ är nästan rät.
+
+**Svar:** Cirka $43{,}3\ \mathrm{cm}^2$
 :::
 :::
 
-::: exempel "Exempel 2 — Bestäm en mellanliggande vinkel (Mellan)"
+::: exempel "Exempel 2 — Bestäm vinkeln mellan två sidor (Mellan)"
 hjälpmedel: räknare
-**En triangel har arean $10$ cm². En sida är $4{,}0$ cm och en annan är
-$12{,}0$ cm. Bestäm den mellanliggande vinkeln till dessa sidor.**
+**En triangel har arean $15\ \mathrm{cm}^2$. Två av sidorna är
+$6{,}0\ \mathrm{cm}$ och $8{,}0\ \mathrm{cm}$. Bestäm vinkeln mellan dem.
+Avrunda till hela grader.**
 
 ::: handskrift
 typ: areasatsvinkel
 :::
 
 ::: textlosning
-Vi ställer upp areasatsen $T = \dfrac{ab\sin C}{2}$ med $T = 10$ cm²,
-$a = 4{,}0$ cm och $b = 12{,}0$ cm, och löser sedan ut $\sin C$.
+Vi kallar sidorna $a$ och $b$ och vinkeln mellan dem $C$. Areasatsen ger
 
 $$
-10 = \frac{4{,}0 \cdot 12{,}0 \cdot \sin C}{2} \quad\iff\quad \sin C = \frac{2 \cdot 10}{4{,}0 \cdot 12{,}0} = 0{,}416\ldots
-$$
-
-$$
-C_1 = \sin^{-1}(0{,}416\ldots) \approx 24{,}624\ldots^\circ \approx 25^\circ
+T = \frac{ab\sin C}{2}
 $$
 
 $$
-C_2 = 180^\circ - C_1 \approx 180^\circ - 25^\circ = 155^\circ
+15 = \frac{6{,}0 \cdot 8{,}0 \cdot \sin C}{2}
 $$
 
-**Svar:** $C \approx 25^\circ$ eller $C \approx 155^\circ$
+$$
+15 = 24\sin C
+$$
 
-Observera att **båda** vinklarna ger giltiga trianglar — se figuren nedan.
-Till skillnad från när vi bestämmer vinklar med sinussatsen (nästa avsnitt),
-där vinkelsumman ibland utesluter en av lösningarna, finns här inget sådant
-villkor: arean och två sidor bestämmer inte triangeln entydigt.
+$$
+\frac{15}{\boldsymbol{24}} = \frac{24\sin C}{\boldsymbol{24}}
+$$
+
+$$
+0{,}625 = \sin C
+$$
+
+Räknaren ger den spetsiga vinkeln.
+
+$$
+C_1 = \sin^{-1}(0{,}625) = 38{,}682\ldots^\circ \approx 39^\circ
+$$
+
+En trubbig vinkel kan ha samma sinusvärde.
+
+$$
+C_2 = 180^\circ - 38{,}682\ldots^\circ = 141{,}317\ldots^\circ \approx 141^\circ
+$$
+
+En vinkel i en triangel är mellan $0^\circ$ och $180^\circ$. Det stämmer för
+båda, så det finns två trianglar som passar.
 
 ::: figur
-<svg viewBox="-2 -4 320 94" width="486" height="143" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två trianglar med sidorna 4,0 och 12,0 centimeter. I den vänstra är den mellanliggande vinkeln 25 grader, i den högra 155 grader — båda ger samma area."><polygon points="6,62 46,62 114.76,11.29" fill="none" stroke="#1f2530" stroke-width="1.6"/><path d="M 26,62 A 20 20 0 0 0 24.13,53.55" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="54.82" y="51.18" font-size="12.5" text-anchor="middle" fill="#1f2530">25°</text><text x="26" y="80" font-size="12" text-anchor="middle" fill="#1f2530">4,0 cm</text><text x="51.93" y="18.51" font-size="12" text-anchor="end" fill="#1f2530">12,0 cm</text><polygon points="186,62 306,62 149.75,45.10" fill="none" stroke="#1f2530" stroke-width="1.6"/><path d="M 206,62 A 20 20 0 0 0 167.87,53.55" fill="none" stroke="#1f2530" stroke-width="1.2"/><text x="196.82" y="13.18" font-size="12.5" text-anchor="middle" fill="#1f2530">155°</text><text x="246" y="80" font-size="12" text-anchor="middle" fill="#1f2530">12,0 cm</text><text x="167.87" y="31.55" font-size="12" text-anchor="middle" fill="#1f2530">4,0 cm</text></svg>
+<svg viewBox="4 8 216 206" width="270" height="258" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två trianglar som båda har sidorna 6,0 och 8,0 centimeter och samma höjd. I den övre är vinkeln mellan sidorna 39 grader, i den undre är den 141 grader."><polygon points="88,84 200,84 153.6,31.5" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><polygon points="88,186 200,186 22.4,133.5" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><path d="M112,84 A24,24 0 0 0 106.7,69" fill="none" stroke="#1f2530" stroke-width="1.4"/><path d="M102,186 A14,14 0 0 0 77.1,177.3" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="131" y="79" font-size="15" text-anchor="middle" fill="#1f2530">39°</text><text x="118" y="182" font-size="15" text-anchor="middle" fill="#1f2530">141°</text><text x="144" y="103" font-size="15" text-anchor="middle" fill="#1f2530">8,0 cm</text><text x="112" y="50" font-size="15" text-anchor="end" fill="#1f2530">6,0 cm</text><text x="144" y="205" font-size="15" text-anchor="middle" fill="#1f2530">8,0 cm</text><text x="48" y="180" font-size="15" text-anchor="end" fill="#1f2530">6,0 cm</text></svg>
 :::
+
+Trianglarna har samma bas och samma höjd. Därför har de också samma area.
+
+**Svar:** Vinkeln är cirka $39^\circ$ eller cirka $141^\circ$
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 
 ::: sampunkt "Areasatsen"
-- $T = \dfrac{ab\sin C}{2} = \dfrac{ac\sin B}{2} = \dfrac{bc\sin A}{2}$.
-- Satsen ger triangelns area **utan att höjden behöver vara känd**.
-- Använd den när två sidor och den mellanliggande vinkeln är kända.
+- $T = \dfrac{ab\sin C}{2} = \dfrac{ac\sin B}{2} = \dfrac{bc\sin A}{2}$
+- Använd den när **två sidor och vinkeln mellan dem** är kända.
+- Höjden behöver inte vara känd.
 :::
 
 ::: sampunkt "Mellanliggande vinkel"
-- Den mellanliggande vinkeln är den vinkel där de två sidorna möts.
-- Vinkeln $C$ är mellanliggande till $a$ och $b$, vinkeln $A$ till $b$ och $c$.
-- Sidan mitt emot den kända vinkeln behövs inte.
-:::
-
-::: sampunkt "Beviset"
-- Dra höjden $h$ från ett hörn. Då gäller $\sin A = \dfrac{h}{b}$, alltså $h = b\sin A$.
-- Insättning i $T = \dfrac{\text{basen} \cdot \text{höjden}}{2}$ ger $T = \dfrac{bc\sin A}{2}$.
+- Vinkeln där de två sidorna möts.
+- Vinkeln $C$ ligger mellan sidorna $a$ och $b$.
 
 ::: figur
-<svg viewBox="8 0 240 112" width="326" height="152" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC med hojden h dragen fran hornet C ner mot sidan c. Sidan b gar fran A till C, och vinkeln A ar markerad."><polygon points="26,92 226,92 86,18" fill="none" stroke="#1f2530" stroke-width="2"/><line x1="86" y1="18" x2="86" y2="92" stroke="#1f2530" stroke-width="1.4" stroke-dasharray="4 3"/><path d="M 86 84 L 94 84 L 94 92" fill="none" stroke="#1f2530" stroke-width="1.1"/><path d="M 44 92 A 18 18 0 0 0 37.3 78" fill="none" stroke="#1f2530" stroke-width="1.4"/><text x="20" y="97" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="232" y="97" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="86" y="12" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="46" y="54" text-anchor="end" font-size="14" fill="#1f2530"><tspan font-style="italic">b</tspan></text><text x="162" y="52" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">a</tspan></text><text x="150" y="108" text-anchor="middle" font-size="14" fill="#1f2530"><tspan font-style="italic">c</tspan></text><text x="91" y="64" text-anchor="start" font-size="14" fill="#1f2530"><tspan font-style="italic">h</tspan></text></svg>
+<svg viewBox="4 2 176 114" width="238" height="154" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Triangeln ABC. Sidorna a och b möts i hörnet C, och vinkeln mellan dem är markerad."><polygon points="24,96 164,96 88.3,19.4" fill="none" stroke="#1f2530" stroke-width="1.8" stroke-linejoin="round"/><line x1="24" y1="96" x2="164" y2="96" stroke="#2563c9" stroke-width="2.6"/><line x1="24" y1="96" x2="88.3" y2="19.4" stroke="#2563c9" stroke-width="2.6"/><path d="M48,96 A24,24 0 0 0 39.4,77.6" fill="none" stroke="#2563c9" stroke-width="1.8"/><text x="14" y="110" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">C</tspan></text><text x="173" y="110" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">B</tspan></text><text x="88.3" y="13.4" font-size="15" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">A</tspan></text><text x="96" y="112" font-size="15" text-anchor="middle" fill="#2563c9"><tspan font-style="italic">a</tspan></text><text x="49" y="56" font-size="15" text-anchor="end" fill="#2563c9"><tspan font-style="italic">b</tspan></text></svg>
 :::
 :::
 
-::: sampunkt "Söka vinkeln"
-- Lös ut $\sin C$ ur areasatsen och använd $\sin^{-1}$.
-- Ta även fram den andra lösningen, $C_2 = 180^\circ - C_1$.
-- Här ger **båda** vinklarna giltiga trianglar med samma area, till skillnad från i sinussatsen där vinkelsumman ofta utesluter den ena.
+::: sampunkt "Varför satsen gäller"
+- Höjden mot sidan $c$ är $h = b\sin A$.
+- Den sätts in i $T = \dfrac{c \cdot h}{2}$.
+- Det gäller också när $A$ är trubbig, eftersom $\sin(180^\circ - A) = \sin A$.
+:::
+
+::: sampunkt "Bestämma vinkeln"
+- Sätt in arean och de två sidorna och lös ut $\sin C$.
+- Räknaren ger den spetsiga vinkeln $C_1$.
+- Den trubbiga vinkeln $C_2 = 180^\circ - C_1$ ger **samma area**. Svara med båda.
 :::
 
 :::

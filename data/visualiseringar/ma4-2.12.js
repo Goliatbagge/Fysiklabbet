@@ -1,720 +1,171 @@
-/* ma4-2.12.js — visualisering: "Sneda asymptoter genom utzoomning". Hör
- * till ma4-2.12 (vertikala/horisontella asymptoter), ma4-2.13 (sneda
- * asymptoter) och ma4-2.14 (kurvritning med hjälp av asymptoter).
+/* ma4-2.12.js: visualiseringen "Närmare och närmare".
+ * Används i ma4-2.12 (vertikala och horisontella asymptoter).
  *
- * Kärninsikt: en rationell funktion "beter sig som" sin kvotlinje för stora
- * |x| — polynomdivisionen f(x) = (kx + m) + R(x) visar exakt varför:
- * resttermen R(x) dör ut. Utzoomning gör det till en upplevelse: kurvan
- * smälter ihop med linjen.
- *
- * Tre steg (lager):
- *   1. Vertikal och horisontell — f(x) = 1/(x-2) + 1 (samma exempel som i
- *      genomgången ma4-2.12). Dragbar x-markör: f(x) rusar mot ±oändligheten
- *      nära den lodräta asymptoten x = 2, och närmar sig den vågräta
- *      asymptoten y = 1 långt åt höger.
- *   2. Delningen — byter till en funktion med sned asymptot (radioknappar:
- *      f(x) = (x²+1)/x = x + 1/x ur ma4-2.14 Exempel 1, eller
- *      f(x) = (2x²-4x+3)/x = 2x-4+3/x ur ma4-2.13 Exempel 2b). Knappen
- *      "Dela upp f(x)" visar polynomdivisionen steg för steg (KaTeX) och
- *      ritar kvotlinjen y = kx+m streckad röd. En dragbar x-markör visar
- *      avståndet mellan kurva och linje — resttermen R(x) — som en grön
- *      mätstapel med talet utskrivet.
- *   3. Zooma ut — samma scen, men med ett zoomreglage ×1 → ×50 (symmetrisk
- *      utzoomning kring origo, "nice"-rutnät). Kurvan och linjen smälter
- *      visuellt ihop; mätstapelns värde vid markören krymper mot 0 eftersom
- *      markören följer med utåt i takt med zoomen.
- *
- * Ren vanilla-JS + SVG i Laborans-papperstemat (samma mönster som
- * ma3c-2.3.js). API: window.VISUALISERINGAR['<id>'] = { mount(el) →
- * { destroy() } }.
- */
+ * Eleven väljer en funktion och ett håll, och går sedan närmare ett steg i
+ * taget. Tabellen visar x och f(x), och punkten följer grafen. Tre
+ * funktioner: en med båda sorternas asymptot, en med ett hål där nämnaren är
+ * 0, och en som skär sin horisontella asymptot.
+ * Kortet har klassen vis-stortext (se vis-smal.js). */
 (function () {
     'use strict';
-
-    // ── Sifferformatering (svensk: komma, exakt/avrundat noll → "0") ──────
-    function fmt(v, decimals) {
-        if (!isFinite(v)) return '–';
-        var d = decimals == null ? 2 : decimals;
-        var s = v.toFixed(d);
+    var NS = 'http://www.w3.org/2000/svg';
+    var U = 21, X0 = -6, X1 = 8, Y0 = -5, Y1 = 7, L = 10, T = 18;
+    var W = (X1 - X0) * U + 26, H = (Y1 - Y0) * U + 24;
+    var COL = { axis: '#1f2530', kurva: '#2563c9', asym: '#c8324a', nat: 'rgba(31,37,48,0.10)' };
+    var FUNK = [
+        { tex: 'f(x) = \\dfrac{1}{x - 2} + 1', f: function (x) { return 1 / (x - 2) + 1; }, a: 2, lodr: 2, vagr: 1,
+          slut: ['Funktionen går mot minus oändligheten. Linjen <em>x</em> = 2 är en vertikal asymptot.',
+                 'Funktionen går mot oändligheten. Linjen <em>x</em> = 2 är en vertikal asymptot.',
+                 'Funktionen går mot 1. Linjen <em>y</em> = 1 är en horisontell asymptot.',
+                 'Funktionen går mot 1 även åt det här hållet. Linjen <em>y</em> = 1 är en horisontell asymptot.'] },
+        { tex: 'f(x) = \\dfrac{x^2 - 4}{x - 2}', f: function (x) { return x + 2; }, a: 2, hal: [2, 4],
+          slut: ['Funktionen går mot 4. Täljaren är också 0 när <em>x</em> = 2, så grafen har ett hål och ingen asymptot.',
+                 'Funktionen går mot 4. Täljaren är också 0 när <em>x</em> = 2, så grafen har ett hål och ingen asymptot.',
+                 'Funktionen växer utan gräns. Här finns ingen horisontell asymptot.',
+                 'Funktionen går mot minus oändligheten. Här finns ingen horisontell asymptot.'] },
+        { tex: 'f(x) = \\dfrac{x^2 + 4x + 1}{x^2 + 1}', f: function (x) { return (x * x + 4 * x + 1) / (x * x + 1); }, a: null, vagr: 1,
+          slut: ['', '',
+                 'Funktionen går mot 1. Linjen <em>y</em> = 1 är en horisontell asymptot, fast grafen skär den i punkten (0, 1).',
+                 'Funktionen går mot 1. Linjen <em>y</em> = 1 är en horisontell asymptot, fast grafen skär den i punkten (0, 1).'] }
+    ];
+    var HALL = [
+        { html: '<em>x</em> går mot 2 underifrån', v: [1, 1.9, 1.99, 1.999] },
+        { html: '<em>x</em> går mot 2 ovanifrån', v: [3, 2.1, 2.01, 2.001] },
+        { html: '<em>x</em> går mot ∞', v: [6, 10, 100, 1000] },
+        { html: '<em>x</em> går mot −∞', v: [-4, -10, -100, -1000] }
+    ];
+    function mk(namn, a, text) {
+        var e = document.createElementNS(NS, namn);
+        for (var k in a) e.setAttribute(k, a[k]);
+        if (text != null) e.textContent = text;
+        return e;
+    }
+    function tal(v) {
+        var s = v.toFixed(3);
         if (parseFloat(s) === 0) return '0';
-        if (s.indexOf('.') >= 0) s = s.replace(/0+$/, '').replace(/\.$/, '');
-        return s.replace('.', ',');
+        s = s.replace(/\.?0+$/, '').replace('.', ',').replace('-', '−');
+        return s.replace(/(\d)(?=(\d{3})+(,|$))/g, function (m, d, r, c, i) { return s.indexOf(',') >= 0 && i > s.indexOf(',') ? m : d + '\u00a0'; });
     }
-    function fmtTex(v, decimals) { return fmt(v, decimals).replace(',', '{,}'); }
-    function fmtDisp(v, decimals) { return fmt(v, decimals).replace('-', '−'); }
-    function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    // Väljer ett rimligt antal decimaler efter storleksordning (små
-    // resttermer/långt-borta x-värden behöver olika precision).
-    function decFor(v) {
-        var a = Math.abs(v);
-        if (a < 0.01) return 4;
-        if (a < 0.1) return 3;
-        if (a < 10) return 2;
-        if (a < 100) return 1;
-        return 0;
-    }
-
-    var SVGNS = 'http://www.w3.org/2000/svg';
-    function svgEl(name, attrs) {
-        var el = document.createElementNS(SVGNS, name);
-        if (attrs) for (var k in attrs) el.setAttribute(k, attrs[k]);
-        return el;
-    }
-    // Text med kursiva variabler: delar märkta med * i arrayen blir italic.
-    function svgVarText(attrs, parts) {
-        var el = svgEl('text', attrs);
-        for (var i = 0; i < parts.length; i++) {
-            var p = parts[i];
-            var italic = p.charAt(0) === '*';
-            var t = svgEl('tspan', italic ? { 'font-style': 'italic' } : {});
-            t.textContent = italic ? p.slice(1) : p;
-            el.appendChild(t);
-        }
-        return el;
-    }
-    function katexInto(div, tex) {
-        if (window.katex) {
-            try { window.katex.render(tex, div, { throwOnError: false, displayMode: false }); return; }
-            catch (e) { /* fall igenom */ }
-        }
-        div.textContent = tex.replace(/\{,\}/g, ',');
-    }
-
-    // ── Färger (samma familj som graf.js/teorifigurerna/ma3c-2.3.js) ─────
-    var COL = {
-        grid: 'rgba(31,37,48,0.08)',
-        axis: '#1f2530',
-        tick: '#5b6472',
-        curve: '#2563c9',      // kurvan f(x) — blå
-        secant: '#4a7d3a',     // avståndsstapeln / resttermen R(x) — grön
-        tangent: '#c8324a',    // asymptoter (lodrät/vågrät/sned) — accentröd
-        dash: 'rgba(31,37,48,0.45)',
-        track: 'rgba(15,22,32,0.22)'
-    };
-
-    // ── "Nice"-rutnät: väljer ett snyggt steg (1/2/5 × 10^n) ──────────────
-    function niceStep(span, targetCount) {
-        var raw = span / Math.max(targetCount, 1);
-        if (!isFinite(raw) || raw <= 0) return 1;
-        var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
-        var norm = raw / mag;
-        var step;
-        if (norm < 1.5) step = 1;
-        else if (norm < 3) step = 2;
-        else if (norm < 7) step = 5;
-        else step = 10;
-        return step * mag;
-    }
-    function ticksFor(min, max, targetCount) {
-        var step = niceStep(max - min, targetCount);
-        var start = Math.ceil(min / step) * step;
-        var out = [];
-        for (var v = start; v <= max + step * 1e-6; v += step) {
-            var r = Math.round(v / step) * step;
-            if (Math.abs(r) > step * 1e-6) out.push(r);   // hoppa över 0
-        }
-        return out;
-    }
-
-    // ── De tre exempelfunktionerna ─────────────────────────────────────
-    var FUNCS = {
-        hv: {
-            f: function (x) { return 1 / (x - 2) + 1; },
-            vAsym: 2, hAsym: 1
-        },
-        g: {
-            id: 'g', k: 2, m: -4, restNum: '3', vAsym: 0,
-            f: function (x) { return (2 * x * x - 4 * x + 3) / x; },
-            rest: function (x) { return 3 / x; },
-            unsplitTex: 'f(x) = \\dfrac{2x^2-4x+3}{x}',
-            splitTex: 'f(x) = \\dfrac{2x^2-4x+3}{x} = \\dfrac{2x^2}{x} - \\dfrac{4x}{x} + \\dfrac{3}{x} = 2x - 4 + \\dfrac{3}{x}',
-            radioLabel: 'f(x) = \\dfrac{2x^2-4x+3}{x}'
-        },
-        h: {
-            id: 'h', k: 1, m: 0, restNum: '1', vAsym: 0,
-            f: function (x) { return (x * x + 1) / x; },
-            rest: function (x) { return 1 / x; },
-            unsplitTex: 'f(x) = \\dfrac{x^2+1}{x}',
-            splitTex: 'f(x) = \\dfrac{x^2+1}{x} = \\dfrac{x^2}{x} + \\dfrac{1}{x} = x + \\dfrac{1}{x}',
-            radioLabel: 'f(x) = \\dfrac{x^2+1}{x}'
-        }
-    };
-
-    var uid = 0;
+    function X(x) { return L + (x - X0) * U; }
+    function Y(y) { return T + (Y1 - y) * U; }
 
     function mount(el) {
-        // ── Tillstånd ────────────────────────────────────────────────────
-        var state = {
-            step: 1,
-            mx1: 0,         // x-markör i steg 1 (funktionen med h/v-asymptot)
-            sned: 'h',      // vald funktion i steg 2/3: 'g' eller 'h'
-            mx: 3.5,        // x-markör i steg 2/3
-            zoom: 1,        // zoomfaktor i steg 3 (×1 – ×50)
-            split: false    // har "Dela upp" tryckts / är kvotlinjen synlig?
-        };
-        function defaultMx() { return 3.5; }
-
-        // ── Geometri (fasta pixelmått, rörligt data-fönster) ──────────────
-        var W = 560, H = 400, L = 46, R = 16, T = 14, B = 36;
-        var PW = W - L - R, PH = H - T - B;
-        var lastWin = null;   // senaste ritade fönster (för drag-mappning)
-
-        function boundsFor(step) {
-            if (step === 1) return { min: -2, max: 13, gap: 0.08, asym: 2 };
-            var fn = FUNCS[state.sned];
-            var Z = step === 3 ? state.zoom : 1;
-            var Xh = 8 * Z;
-            var gap = Math.max(Xh * 0.02, 0.05);
-            return { min: -Xh * 0.97, max: Xh * 0.97, gap: gap, asym: 0, Xh: Xh, Z: Z, fn: fn };
+        var s = { f: 0, h: 0, n: 1 };
+        function ny(namn, cls, parent) {
+            var d = document.createElement(namn);
+            if (cls) d.className = cls;
+            parent.appendChild(d);
+            return d;
         }
-        function computeWindow() {
-            if (state.step === 1) {
-                return { XMIN: -2, XMAX: 13, YMIN: -12, YMAX: 14, vAsym: 2, hAsym: 1, kind: 'hv' };
-            }
-            var b = boundsFor(state.step);
-            var Yh = Math.abs(b.fn.k) * b.Xh * 1.05 + 5;
-            return { XMIN: -b.Xh, XMAX: b.Xh, YMIN: -Yh, YMAX: Yh, vAsym: 0, k: b.fn.k, m: b.fn.m, fn: b.fn, Z: b.Z, kind: 'sned' };
-        }
-        function clampAwayFromAsym(v, asym, gap, lo, hi) {
-            v = clampNum(v, lo, hi);
-            if (Math.abs(v - asym) < gap) v = (v >= asym) ? asym + gap : asym - gap;
-            return v;
-        }
-
-        // ── DOM-skelett ───────────────────────────────────────────────────
-        var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
-
-        var title = document.createElement('div');
-        title.className = 'lab-graf-title';
-        title.textContent = 'Sneda asymptoter genom utzoomning';
-        card.appendChild(title);
-
-        var stepsRow = document.createElement('div');
-        stepsRow.className = 'lab-vis-steps';
-        card.appendChild(stepsRow);
-
-        var instr = document.createElement('div');
-        instr.className = 'lab-vis-instr';
-        card.appendChild(instr);
-
-        var funcRow = document.createElement('div');
-        funcRow.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;' +
-            'align-items:center;gap:16px;margin:0 0 12px;font-size:13px;color:var(--lab-ink-soft)';
-        card.appendChild(funcRow);
-        var funcLbl = document.createElement('span');
-        funcLbl.textContent = 'Funktion:';
-        funcRow.appendChild(funcLbl);
-
-        var radioName = 'ma4-212-sned-' + (uid++);
-        function makeFuncRadio(fn, value) {
-            var lab = document.createElement('label');
-            lab.className = 'lab-graf-check';
-            var input = document.createElement('input');
-            input.type = 'radio';
-            input.name = radioName;
-            input.value = value;
-            lab.appendChild(input);
-            var span = document.createElement('span');
-            span.style.fontSize = '14px';
-            katexInto(span, fn.radioLabel);
-            lab.appendChild(span);
-            input.addEventListener('change', function () {
-                if (!input.checked) return;
-                state.sned = value;
-                state.split = (state.step === 3);
-                update();
-            });
-            funcRow.appendChild(lab);
-            return input;
-        }
-        var radioG = makeFuncRadio(FUNCS.g, 'g');
-        var radioH = makeFuncRadio(FUNCS.h, 'h');
-
-        var scene = document.createElement('div');
-        scene.className = 'lab-graf-scene lab-vis-scene';
-        card.appendChild(scene);
-
-        var svg = svgEl('svg', {
-            viewBox: '0 0 ' + W + ' ' + H,
-            width: W, height: H,
-            'font-family': 'DM Sans, system-ui, sans-serif',
-            role: 'img'
+        el.innerHTML = '';
+        var card = ny('div', 'lab-graf-card lab-vis vis-stortext', el);
+        ny('div', 'lab-graf-title', card).textContent = 'Närmare och närmare';
+        ny('div', 'lab-vis-instr', card).innerHTML = 'Välj en funktion och åt vilket håll <em>x</em> ska gå. Gissa vad som händer med <em>f</em>(<em>x</em>). Tryck sedan på Närmare och se om du hade rätt.';
+        var namn = 'asym-' + Math.random().toString(36).slice(2);
+        var val = ny('div', 'lab-graf-row', card);
+        val.style.cssText = 'flex-wrap:wrap;justify-content:center;gap:10px 20px;margin-bottom:12px';
+        var radio = FUNK.map(function (f, i) {
+            var l = ny('label', 'lab-graf-check', val), r = ny('input', '', l), t = ny('span', '', l);
+            r.type = 'radio'; r.name = namn;
+            if (window.katex) { try { window.katex.render(f.tex, t, { throwOnError: false }); } catch (e) { t.textContent = f.tex; } }
+            else t.textContent = f.tex;
+            r.addEventListener('change', function () { s.f = i; if (f.a === null && s.h < 2) s.h = 2; s.n = 1; allt(); });
+            return r;
         });
+        var steg = ny('div', 'lab-vis-steps', card);
+        var hall = HALL.map(function (h, i) {
+            var b = ny('button', 'lab-vis-step', steg);
+            b.type = 'button'; b.innerHTML = h.html;
+            b.addEventListener('click', function () { s.h = i; s.n = 1; allt(); });
+            return b;
+        });
+        var scen = ny('div', 'lab-graf-scene lab-vis-scene', card);
+        var svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, width: 420, height: Math.round(420 * H / W),
+            'font-family': 'DM Sans, system-ui, sans-serif', role: 'img',
+            'aria-label': 'Grafen till den valda funktionen med streckade asymptoter och en punkt som följer grafen.' });
         svg.classList.add('lab-graf-svg');
         svg.style.cursor = 'default';
-        svg.style.touchAction = 'none';
-        scene.appendChild(svg);
+        scen.appendChild(svg);
+        var tab = ny('table', '', card);
+        tab.style.cssText = 'margin:12px auto;border-collapse:collapse;font-size:16px';
+        var note = ny('div', 'lab-vis-note', card);
+        note.setAttribute('aria-live', 'polite');
+        var akt = ny('div', 'lab-vis-actions', card), knapp = ny('button', 'lab-btn', akt);
+        knapp.type = 'button';
+        knapp.addEventListener('click', function () { s.n = s.n < 4 ? s.n + 1 : 1; allt(); });
 
-        var legend = document.createElement('div');
-        legend.className = 'lab-vis-legend';
-        card.appendChild(legend);
-        function legendItem(color, html) {
-            var span = document.createElement('span');
-            var sw = document.createElement('span');
-            sw.className = 'swatch';
-            sw.style.borderTopColor = color;
-            span.appendChild(sw);
-            var txt = document.createElement('span');
-            txt.innerHTML = html;
-            span.appendChild(txt);
-            return span;
+        function text(x, y, del, col, a) {
+            var t = mk('text', { x: x, y: y, 'font-size': 16, fill: col, 'text-anchor': a || 'start' });
+            t.appendChild(mk('tspan', { 'font-style': 'italic' }, del[0]));
+            if (del[1]) t.appendChild(mk('tspan', {}, del[1]));
+            svg.appendChild(t);
         }
-        var legCurve = legendItem(COL.curve, '<em>f</em>(<em>x</em>) — kurvan');
-        var legAsym = legendItem(COL.tangent, 'asymptot');
-        var legRest = legendItem(COL.secant, '<em>R</em>(<em>x</em>) — avstånd till linjen');
-        legend.appendChild(legCurve);
-        legend.appendChild(legAsym);
-        legend.appendChild(legRest);
-
-        var formelA = document.createElement('div');
-        formelA.className = 'lab-vis-formel';
-        card.appendChild(formelA);
-
-        var formelB = document.createElement('div');
-        formelB.className = 'lab-vis-formel';
-        formelB.style.color = COL.secant;
-        formelB.style.fontSize = '15px';
-        card.appendChild(formelB);
-
-        var note = document.createElement('div');
-        note.className = 'lab-vis-note';
-        card.appendChild(note);
-
-        var actions = document.createElement('div');
-        actions.className = 'lab-vis-actions';
-        card.appendChild(actions);
-
-        var delaBtn = document.createElement('button');
-        delaBtn.type = 'button';
-        delaBtn.className = 'lab-btn';
-        delaBtn.addEventListener('click', function () {
-            state.split = !state.split;
-            update();
-        });
-        actions.appendChild(delaBtn);
-
-        var controls = document.createElement('div');
-        controls.className = 'lab-graf-controls';
-        card.appendChild(controls);
-
-        var foot = document.createElement('div');
-        foot.className = 'lab-graf-foot';
-        card.appendChild(foot);
-
-        el.innerHTML = '';
-        el.appendChild(card);
-
-        // ── Konfigurerbara reglage (bunden om till aktuellt steg) ─────────
-        function makeConfigurableRow(name) {
-            var row = document.createElement('div');
-            row.className = 'lab-graf-row';
-            var lbl = document.createElement('label');
-            lbl.className = 'lab-graf-lbl';
-            var em = document.createElement('em');
-            em.textContent = name;
-            lbl.appendChild(em);
-            var slider = document.createElement('input');
-            slider.type = 'range';
-            slider.className = 'lab-graf-slider';
-            slider.setAttribute('aria-label', 'Värdet på ' + name);
-            var field = document.createElement('input');
-            field.type = 'number';
-            field.className = 'lab-graf-num';
-            field.setAttribute('inputmode', 'decimal');
-            field.setAttribute('aria-label', 'Värdet på ' + name);
-            lbl.appendChild(slider);
-            row.appendChild(lbl);
-            row.appendChild(field);
-            var cfg = null;
-            function paint() {
-                if (!cfg) return;
-                var pct = clampNum((cfg.get() - cfg.min) / (cfg.max - cfg.min) * 100, 0, 100);
-                slider.style.background = 'linear-gradient(to right, ' + COL.tangent + ' 0%, ' +
-                    COL.tangent + ' ' + pct + '%, ' + COL.track + ' ' + pct + '%, ' + COL.track + ' 100%)';
+        function gren(f, a, b) {
+            var d = '', nere = false, n = 3000;
+            for (var i = 0; i <= n; i++) {
+                var x = a + (b - a) * i / n, y = f(x);
+                if (y > Y1 || y < Y0 || !isFinite(y)) { nere = false; continue; }
+                d += (nere ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1);
+                nere = true;
             }
-            function sync() {
-                if (!cfg) return;
-                slider.min = cfg.min; slider.max = cfg.max; slider.step = cfg.step;
-                field.min = cfg.min; field.max = cfg.max; field.step = cfg.step;
-                slider.value = cfg.get();
-                field.value = fmt(cfg.get(), cfg.decimals).replace(',', '.');
-                paint();
-            }
-            function apply(v, from) {
-                if (!cfg || !isFinite(v)) return;
-                cfg.set(clampNum(v, cfg.min, cfg.max));
-                if (from !== 'slider') slider.value = cfg.get();
-                if (from !== 'field') field.value = fmt(cfg.get(), cfg.decimals).replace(',', '.');
-                paint();
-                update();
-            }
-            slider.addEventListener('input', function () { apply(parseFloat(slider.value), 'slider'); });
-            field.addEventListener('input', function () { apply(parseFloat(String(field.value).replace(',', '.')), 'field'); });
-            field.addEventListener('blur', function () { if (cfg) field.value = fmt(cfg.get(), cfg.decimals).replace(',', '.'); });
-            return {
-                el: row,
-                configure: function (c) { cfg = c; sync(); },
-                sync: sync
-            };
+            svg.appendChild(mk('path', { d: d, fill: 'none', stroke: COL.kurva, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
         }
-        var xRow = makeConfigurableRow('x');
-        controls.appendChild(xRow.el);
-        var zoomRow = makeConfigurableRow('Z');
-        controls.appendChild(zoomRow.el);
-
-        function refreshControls() {
-            if (state.step === 1) {
-                xRow.configure({
-                    min: -2, max: 13, step: 0.05, decimals: 2,
-                    get: function () { return state.mx1; },
-                    set: function (v) { state.mx1 = clampAwayFromAsym(v, 2, 0.08, -2, 13); }
-                });
-                zoomRow.el.style.display = 'none';
-            } else {
-                var b = boundsFor(state.step);
-                xRow.configure({
-                    min: b.min, max: b.max, step: Math.max(b.Xh / 400, 0.01), decimals: decFor(state.mx),
-                    get: function () { return state.mx; },
-                    set: function (v) { state.mx = (Math.abs(v) < b.gap) ? (v >= 0 ? b.gap : -b.gap) : v; }
-                });
-                if (state.step === 3) {
-                    zoomRow.el.style.display = '';
-                    zoomRow.configure({
-                        min: 1, max: 50, step: 1, decimals: 0,
-                        get: function () { return state.zoom; },
-                        set: function (v) {
-                            var newZ = clampNum(Math.round(v), 1, 50);
-                            if (state.zoom > 0) state.mx = state.mx * (newZ / state.zoom);
-                            state.zoom = newZ;
-                        }
-                    });
-                } else {
-                    zoomRow.el.style.display = 'none';
-                }
-            }
+        function linje(x1, y1, x2, y2, col, w, streck) {
+            var a = { x1: x1, y1: y1, x2: x2, y2: y2, stroke: col, 'stroke-width': w };
+            if (streck) a['stroke-dasharray'] = '6 5';
+            svg.appendChild(mk('line', a));
         }
-
-        // ── Återställ ─────────────────────────────────────────────────────
-        var reset = document.createElement('button');
-        reset.type = 'button';
-        reset.className = 'lab-graf-reset';
-        reset.textContent = 'Återställ';
-        reset.addEventListener('click', function () {
-            state.step = 1; state.mx1 = 0; state.sned = 'h'; state.mx = defaultMx();
-            state.zoom = 1; state.split = false;
-            update();
-        });
-        foot.appendChild(reset);
-
-        // ── Steg-knappar ──────────────────────────────────────────────────
-        var STEPS = [
-            { n: 1, label: '1 · Vertikal och horisontell' },
-            { n: 2, label: '2 · Delningen' },
-            { n: 3, label: '3 · Zooma ut' }
-        ];
-        var INSTR = {
-            1: 'Dra i markören längs kurvan. Vad händer med <em>f</em>(<em>x</em>) när du ' +
-               'närmar dig den lodräta linjen <em>x</em> = 2? Och när du rör dig långt åt ' +
-               'höger, mot den vågräta linjen <em>y</em> = 1?',
-            2: 'Tryck på "Dela upp <em>f</em>(<em>x</em>)" för att se hur funktionen skrivs ' +
-               'om som en rät linje plus en restterm. Dra sedan markören längs kurvan — den ' +
-               'gröna stapeln visar resttermens värde <em>R</em>(<em>x</em>). Vad händer med ' +
-               'stapeln när du drar markören långt ut åt sidorna?',
-            3: 'Fundera först: vad tror du händer med avståndet mellan kurvan och linjen när ' +
-               'du zoomar ut — och varför? Dra sedan i zoomreglaget <em>Z</em> från ×1 till ' +
-               '×50 och se om du hade rätt.'
-        };
-        var stepBtns = [];
-        STEPS.forEach(function (s) {
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'lab-vis-step';
-            b.textContent = s.label;
-            b.addEventListener('click', function () {
-                if (s.n === 2) { state.zoom = 1; state.mx = defaultMx(); state.split = false; }
-                if (s.n === 3) { state.split = true; }
-                state.step = s.n;
-                update();
-            });
-            stepsRow.appendChild(b);
-            stepBtns.push(b);
-        });
-
-        // ── Dragbar x-markör i scenen ──────────────────────────────────────
-        function toWorldX(clientX) {
-            var r = svg.getBoundingClientRect();
-            var px = (clientX - r.left) * W / r.width;
-            return lastWin.XMIN + (px - L) / PW * (lastWin.XMAX - lastWin.XMIN);
-        }
-        var dragging = false;
-        svg.addEventListener('pointermove', function (e) {
-            if (!dragging || !lastWin) return;
-            var xw = toWorldX(e.clientX);
-            if (state.step === 1) {
-                state.mx1 = clampAwayFromAsym(xw, 2, 0.08, -2, 13);
-            } else {
-                var b = boundsFor(state.step);
-                xw = clampNum(xw, b.min, b.max);
-                if (Math.abs(xw) < b.gap) xw = (xw >= 0) ? b.gap : -b.gap;
-                state.mx = xw;
-            }
-            update();
-        });
-        function endDrag() { dragging = false; }
-        svg.addEventListener('pointerup', endDrag);
-        svg.addEventListener('pointercancel', endDrag);
-
-        // ── Kurvsampling: geometrisk fördelning nära asymptoten ────────────
-        function branchPath(fn, asym, sign, dMin, dMax, N, X, Y, yLo, yHi) {
-            var d, x, y, pts = [];
-            for (var i = 0; i <= N; i++) {
-                var t = i / N;
-                d = dMin * Math.pow(dMax / dMin, t);
-                x = asym + sign * d;
-                y = fn(x);
-                pts.push([x, y]);
-            }
-            var dstr = '', penDown = false;
-            for (i = 0; i < pts.length; i++) {
-                x = pts[i][0]; y = pts[i][1];
-                if (y >= yLo - (yHi - yLo) * 0.4 && y <= yHi + (yHi - yLo) * 0.4) {
-                    dstr += (penDown ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1) + ' ';
-                    penDown = true;
-                } else penDown = false;
-            }
-            return dstr;
-        }
-
-        // ── Rita scenen ──────────────────────────────────────────────────
-        var clipId = 'lab-vis-clip-' + (uid++);
-        function draw() {
-            while (svg.firstChild) svg.removeChild(svg.firstChild);
-            var win = computeWindow();
-            lastWin = win;
-            var XMIN = win.XMIN, XMAX = win.XMAX, YMIN = win.YMIN, YMAX = win.YMAX;
-            function X(x) { return L + (x - XMIN) / (XMAX - XMIN) * PW; }
-            function Y(y) { return T + (YMAX - y) / (YMAX - YMIN) * PH; }
-            var axisY = Y(0), axisX = X(0);
-
-            // Rutnät ("nice"-steg)
-            var xt = ticksFor(XMIN, XMAX, 7);
-            var yt = ticksFor(YMIN, YMAX, 6);
+        function rita(f, x) {
             var i;
-            for (i = 0; i < xt.length; i++) {
-                svg.appendChild(svgEl('line', { x1: X(xt[i]), y1: T, x2: X(xt[i]), y2: T + PH, stroke: COL.grid, 'stroke-width': 1 }));
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+            for (i = X0; i <= X1; i++) linje(X(i), Y(Y0), X(i), Y(Y1), COL.nat, 1);
+            for (i = Y0; i <= Y1; i++) linje(X(X0), Y(i), X(X1), Y(i), COL.nat, 1);
+            linje(X(X0), Y(0), X(X1) + 4, Y(0), COL.axis, 1.5);
+            svg.appendChild(mk('polygon', { points: (X(X1) + 12) + ',' + Y(0) + ' ' + (X(X1) + 4) + ',' + (Y(0) - 4) + ' ' + (X(X1) + 4) + ',' + (Y(0) + 4), fill: COL.axis }));
+            linje(X(0), Y(Y0), X(0), Y(Y1) - 4, COL.axis, 1.5);
+            svg.appendChild(mk('polygon', { points: X(0) + ',' + (Y(Y1) - 12) + ' ' + (X(0) - 4) + ',' + (Y(Y1) - 4) + ' ' + (X(0) + 4) + ',' + (Y(Y1) - 4), fill: COL.axis }));
+            text(X(X1) + 2, Y(0) + 19, ['x'], COL.axis, 'middle');
+            text(X(0) + 9, Y(Y1) - 2, ['y'], COL.axis);
+            [-4, 5].forEach(function (v) {
+                linje(X(v), Y(0) - 4, X(v), Y(0) + 4, COL.axis, 1.5);
+                svg.appendChild(mk('text', { x: X(v) - (v < 0 ? 4 : 0), y: Y(0) + 19, 'font-size': 15, 'text-anchor': 'middle', fill: COL.axis }, String(v).replace('-', '−')));
+            });
+            linje(X(0) - 4, Y(5), X(0) + 4, Y(5), COL.axis, 1.5);
+            svg.appendChild(mk('text', { x: X(0) - 8, y: Y(5) + 5, 'font-size': 15, 'text-anchor': 'end', fill: COL.axis }, '5'));
+            if (f.lodr != null) { linje(X(f.lodr), Y(Y0), X(f.lodr), Y(Y1), COL.asym, 1.8, 1); text(X(f.lodr) + 7, Y(Y0 + 0.4), ['x', ' = ' + f.lodr], COL.asym); }
+            if (f.vagr != null) { linje(X(X0), Y(f.vagr), X(X1), Y(f.vagr), COL.asym, 1.8, 1); text(X(X0) + 2, Y(f.vagr) - 7, ['y', ' = ' + f.vagr], COL.asym); }
+            if (f.lodr != null) { gren(f.f, X0, f.lodr - 0.001); gren(f.f, f.lodr + 0.001, X1); } else gren(f.f, X0, X1);
+            if (f.hal) svg.appendChild(mk('circle', { cx: X(f.hal[0]), cy: Y(f.hal[1]), r: 5, fill: '#ffffff', stroke: COL.kurva, 'stroke-width': 2 }));
+            var y = f.f(x);
+            if (x >= X0 && x <= X1 && y >= Y0 && y <= Y1) {
+                svg.appendChild(mk('circle', { cx: X(x), cy: Y(y), r: 5, fill: COL.axis }));
+                return true;
             }
-            for (i = 0; i < yt.length; i++) {
-                svg.appendChild(svgEl('line', { x1: L, y1: Y(yt[i]), x2: L + PW, y2: Y(yt[i]), stroke: COL.grid, 'stroke-width': 1 }));
-            }
-
-            // Axlar med pilspetsar (x-axeln y=0, y-axeln x=0)
-            svg.appendChild(svgEl('line', { x1: L, y1: axisY, x2: L + PW + 6, y2: axisY, stroke: COL.axis, 'stroke-width': 1.6 }));
-            svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
-            svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: 20, stroke: COL.axis, 'stroke-width': 1.6 }));
-            svg.appendChild(svgEl('polygon', { points: axisX + ',10 ' + (axisX - 4.5) + ',20 ' + (axisX + 4.5) + ',20', fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 4, y: axisY - 6, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
-            svg.appendChild(svgVarText({ x: axisX + 10, y: 18, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
-
-            // Tick-etiketter
-            for (i = 0; i < xt.length; i++) {
-                if (win.kind === 'hv' && Math.abs(xt[i] - win.vAsym) < (XMAX - XMIN) * 0.03) continue;
-                svg.appendChild(svgVarText({ x: X(xt[i]), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(xt[i]).replace('-', '−')]));
-            }
-            for (i = 0; i < yt.length; i++) {
-                svg.appendChild(svgVarText({ x: axisX - 6, y: Y(yt[i]) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(yt[i]).replace('-', '−')]));
-            }
-
-            // Klippram
-            var defs = svgEl('defs');
-            var cp = svgEl('clipPath', { id: clipId });
-            cp.appendChild(svgEl('rect', { x: L, y: T, width: PW, height: PH }));
-            defs.appendChild(cp);
-            svg.appendChild(defs);
-            var g = svgEl('g', { 'clip-path': 'url(#' + clipId + ')' });
-            svg.appendChild(g);
-
-            if (win.kind === 'hv') {
-                // ── Steg 1: f(x) = 1/(x-2) + 1 ──────────────────────────
-                var fn = FUNCS.hv.f;
-                // Lodrät asymptot x = 2 (streckad röd)
-                g.appendChild(svgEl('line', { x1: X(2), y1: T, x2: X(2), y2: T + PH, stroke: COL.tangent, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' }));
-                // Vågrät asymptot y = 1 (streckad röd)
-                g.appendChild(svgEl('line', { x1: L, y1: Y(1), x2: L + PW, y2: Y(1), stroke: COL.tangent, 'stroke-width': 1.8, 'stroke-dasharray': '7 5' }));
-
-                // Kurvan, två grenar (geometrisk sampling mot asymptoten)
-                var dL = branchPath(fn, 2, -1, 0.02, 2 - XMIN, 200, X, Y, YMIN, YMAX);
-                var dR = branchPath(fn, 2, 1, 0.02, XMAX - 2, 200, X, Y, YMIN, YMAX);
-                g.appendChild(svgEl('path', { d: dL, fill: 'none', stroke: COL.curve, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-                g.appendChild(svgEl('path', { d: dR, fill: 'none', stroke: COL.curve, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-
-                // Asymptotetiketter samlade i den tomma nedre-vänstra hörnan
-                svg.appendChild(svgVarText({ x: X(-1.8), y: Y(-8.5), 'font-size': 13, 'text-anchor': 'start', fill: COL.tangent }, ['*x', ' = 2']));
-                svg.appendChild(svgVarText({ x: X(-1.8), y: Y(-8.5) + 16, 'font-size': 13, 'text-anchor': 'start', fill: COL.tangent }, ['*y', ' = 1']));
-
-                // Markör på kurvan
-                var x0 = state.mx1, y0 = fn(x0);
-                var mx = X(x0), my = Y(y0);
-                g.appendChild(svgEl('circle', { cx: mx, cy: my, r: 5, fill: COL.curve }));
-                var hit = svgEl('circle', { cx: mx, cy: my, r: 16, fill: 'rgba(0,0,0,0)' });
-                hit.style.cursor = 'grab';
-                hit.addEventListener('pointerdown', function (e) {
-                    dragging = true;
-                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
-                    e.preventDefault();
-                });
-                svg.appendChild(hit);
-            } else {
-                // ── Steg 2/3: sned asymptot ──────────────────────────────
-                var fn2 = win.fn;
-                var k = win.k, m = win.m;
-
-                // Lodrät asymptot x = 0 sammanfaller med y-axeln — märk den
-                svg.appendChild(svgVarText({ x: X(0) + 40, y: T + 16, 'font-size': 12.5, 'text-anchor': 'start', fill: COL.tangent }, ['*x', ' = 0']));
-
-                // Kvotlinjen y = kx + m (streckad röd) — bara när uppdelad
-                if (state.split) {
-                    g.appendChild(svgEl('line', {
-                        x1: X(XMIN), y1: Y(k * XMIN + m), x2: X(XMAX), y2: Y(k * XMAX + m),
-                        stroke: COL.tangent, 'stroke-width': 2, 'stroke-dasharray': '8 5'
-                    }));
-                    var lineLabel = 'y = ' + (k === 1 ? '' : fmtDisp(k, 0)) + 'x' +
-                        (m === 0 ? '' : (m > 0 ? ' + ' + fmtDisp(m, 0) : ' − ' + fmtDisp(-m, 0)));
-                    // Offsetten måste rensa både kurvan (som ligger tätt an
-                    // mot linjen) OCH själva linjens branta stigning över
-                    // etikettens textbredd — annars skär en brant linje
-                    // (stort |k|) rakt igenom texten. Räkna ut hur mycket
-                    // linjen stiger över en uppskattad textbredd och lägg på
-                    // marginal.
-                    var pxPerUnitX = PW / (XMAX - XMIN), pxPerUnitY = PH / (YMAX - YMIN);
-                    var riseData = Math.abs(k) * (95 / pxPerUnitX);
-                    var offPx = riseData * pxPerUnitY + 26;
-                    svg.appendChild(svgVarText(
-                        { x: X(XMAX) - 6, y: Y(k * XMAX + m) + offPx, 'font-size': 12.5, 'text-anchor': 'end', fill: COL.tangent },
-                        [lineLabel]));
-                }
-
-                // Kurvan, två grenar
-                var dL2 = branchPath(fn2.f, 0, -1, boundsFor(state.step).gap, XMAX, 220, X, Y, YMIN, YMAX);
-                var dR2 = branchPath(fn2.f, 0, 1, boundsFor(state.step).gap, XMAX, 220, X, Y, YMIN, YMAX);
-                g.appendChild(svgEl('path', { d: dL2, fill: 'none', stroke: COL.curve, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-                g.appendChild(svgEl('path', { d: dR2, fill: 'none', stroke: COL.curve, 'stroke-width': 2.4, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }));
-
-                // Markör + avståndsstapel
-                var x0b = state.mx, y0b = fn2.f(x0b);
-                var mxp = X(x0b), myp = Y(y0b);
-                if (state.split) {
-                    var lineY = k * x0b + m;
-                    var lyp = Y(lineY);
-                    var top = Math.min(myp, lyp), bot = Math.max(myp, lyp);
-                    if (bot - top > 1.2) {
-                        g.appendChild(svgEl('line', { x1: mxp, y1: top, x2: mxp, y2: bot, stroke: COL.secant, 'stroke-width': 2, 'stroke-linecap': 'butt' }));
-                        g.appendChild(svgEl('line', { x1: mxp - 5, y1: top, x2: mxp + 5, y2: top, stroke: COL.secant, 'stroke-width': 2 }));
-                        g.appendChild(svgEl('line', { x1: mxp - 5, y1: bot, x2: mxp + 5, y2: bot, stroke: COL.secant, 'stroke-width': 2 }));
-                    }
-                    // Talet R(x) visas i formelB under scenen (grönt, matchar
-                    // stapeln) — ingen flytande etikett i scenen, den skulle
-                    // annars ligga an mot kurvan/linjen när R är litet.
-                }
-                g.appendChild(svgEl('circle', { cx: mxp, cy: myp, r: 5, fill: COL.curve }));
-                var hit2 = svgEl('circle', { cx: mxp, cy: myp, r: 16, fill: 'rgba(0,0,0,0)' });
-                hit2.style.cursor = 'grab';
-                hit2.addEventListener('pointerdown', function (e) {
-                    dragging = true;
-                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
-                    e.preventDefault();
-                });
-                svg.appendChild(hit2);
-            }
-
-            svg.setAttribute('aria-label', win.kind === 'hv'
-                ? 'Interaktiv graf: kurvan f(x) = 1 genom (x minus 2) plus 1, med lodrät ' +
-                  'asymptot x = 2 och vågrät asymptot y = 1. Dra markören för att se f(x).'
-                : 'Interaktiv graf: en rationell funktion med sned asymptot. Dra markören ' +
-                  'för att se avståndet mellan kurvan och kvotlinjen.');
+            return false;
         }
-
-        // ── Formler och texter ────────────────────────────────────────────
-        function updateFormulas() {
-            if (state.step === 1) {
-                var x0 = state.mx1, y0 = 1 / (x0 - 2) + 1;
-                var x0T = fmtTex(x0, decFor(x0));
-                formelA.style.color = COL.curve;
-                katexInto(formelA, 'f(' + x0T + ') = \\dfrac{1}{' + x0T + ' - 2} + 1 = ' + fmtTex(y0, decFor(y0)));
-                formelB.textContent = '';
-
-                var noteHtml;
-                if (x0 < 2 && (2 - x0) < 0.6) {
-                    noteHtml = 'Nära <em>x</em> = 2 underifrån: <em>f</em>(<em>x</em>) rusar mot −∞.';
-                } else if (x0 > 2 && (x0 - 2) < 0.6) {
-                    noteHtml = 'Nära <em>x</em> = 2 ovanifrån: <em>f</em>(<em>x</em>) rusar mot +∞.';
-                } else if (x0 > 7) {
-                    noteHtml = '<em>f</em>(<em>x</em>) närmar sig den vågräta linjen <em>y</em> = 1.';
-                } else {
-                    noteHtml = 'Dra markören mot <em>x</em> = 2, eller långt åt höger.';
-                }
-                note.innerHTML = noteHtml;
-            } else {
-                var fn = FUNCS[state.sned];
-                formelA.style.color = state.split ? COL.tangent : COL.curve;
-                katexInto(formelA, state.split ? fn.splitTex : fn.unsplitTex);
-
-                if (state.split) {
-                    var xv = state.mx;
-                    var xvT = fmtTex(xv, decFor(xv));
-                    var Rv = fn.rest(xv);
-                    formelB.style.display = '';
-                    katexInto(formelB, 'R(' + xvT + ') = \\dfrac{' + fn.restNum + '}{' + xvT + '} = ' + fmtTex(Rv, decFor(Rv)));
-
-                    if (state.step === 2) {
-                        note.innerHTML = 'Vid <em>x</em> = ' + fmtDisp(xv, decFor(xv)) +
-                            ' är resttermen <em>R</em>(<em>x</em>) = ' + fmtDisp(Rv, decFor(Rv)) +
-                            ' — dra markören längre ut och se den krympa.';
-                    } else {
-                        note.innerHTML = 'Zoom ×' + fmt(state.zoom, 0) + ': <em>R</em>(<em>x</em>) = ' +
-                            fmtDisp(Rv, decFor(Rv)) +
-                            (state.zoom >= 15 ? ' — nästan omärkbart mot linjen.' : '.');
-                    }
-                } else {
-                    formelB.style.display = 'none';
-                    note.innerHTML = state.step === 2
-                        ? 'Tryck på knappen ovan för att dela upp <em>f</em>(<em>x</em>) i en rät linje plus en restterm.'
-                        : '';
-                }
-            }
+        function allt() {
+            var f = FUNK[s.f], h = HALL[s.h];
+            radio.forEach(function (r, i) { r.checked = i === s.f; });
+            hall.forEach(function (b, i) {
+                b.classList.toggle('active', i === s.h);
+                b.disabled = f.a === null && i < 2;
+                b.style.opacity = b.disabled ? 0.35 : 1;
+            });
+            var syns = rita(f, h.v[s.n - 1]), r = '<tr><th><em>x</em></th><th><em>f</em>(<em>x</em>)</th></tr>';
+            for (var i = 0; i < 4; i++) r += '<tr><td>' + (i < s.n ? tal(h.v[i]) : '&nbsp;') + '</td><td>' + (i < s.n ? rund(f.f(h.v[i])) : '&nbsp;') + '</td></tr>';
+            tab.innerHTML = r;
+            [].forEach.call(tab.querySelectorAll('th,td'), function (c) { c.style.cssText = 'border:1px solid rgba(31,37,48,0.25);padding:4px 16px;text-align:right;min-width:72px'; });
+            knapp.textContent = s.n < 4 ? 'Närmare' : 'Börja om';
+            note.innerHTML = s.n === 4 ? f.slut[s.h] : syns ? 'Punkten på grafen visar det senaste värdet.' : 'Punkten ligger nu utanför bilden.';
         }
-
-        // ── Visa/dölj per steg + omritning ────────────────────────────────
-        function update() {
-            stepBtns.forEach(function (b, i) { b.classList.toggle('active', state.step === i + 1); });
-            instr.innerHTML = INSTR[state.step];
-            funcRow.style.display = state.step === 1 ? 'none' : '';
-            radioG.checked = state.sned === 'g';
-            radioH.checked = state.sned === 'h';
-            legRest.style.display = (state.step !== 1 && state.split) ? '' : 'none';
-            formelB.style.display = (state.step !== 1 && state.split) ? '' : 'none';
-            actions.style.display = state.step === 1 ? 'none' : '';
-            delaBtn.textContent = state.split ? 'Dölj uppdelningen' : 'Dela upp f(x)';
-            delaBtn.style.background = state.split ? COL.tangent : '';
-            delaBtn.style.color = state.split ? '#fff' : '';
-            delaBtn.style.borderColor = state.split ? COL.tangent : '';
-            refreshControls();
-            draw();
-            updateFormulas();
+        function rund(v) {
+            var e = Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-6;
+            return (e ? '' : '≈ ') + tal(v);
         }
-
-        update();
-
-        return {
-            destroy: function () {
-                el.innerHTML = '';
-            }
-        };
+        allt();
+        return { destroy: function () { el.innerHTML = ''; } };
     }
 
     window.VISUALISERINGAR = window.VISUALISERINGAR || {};
-    var api = { mount: mount };
-    window.VISUALISERINGAR['ma4-2.12'] = api;
-    window.VISUALISERINGAR['ma4-2.13'] = api;
-    window.VISUALISERINGAR['ma4-2.14'] = api;
+    window.VISUALISERINGAR['ma4-2.12'] = { mount: mount };
 })();

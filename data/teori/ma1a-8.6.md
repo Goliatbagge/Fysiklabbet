@@ -9,137 +9,114 @@ section: '8.6'
 
 # Korrelation och kausalitet
 
-Säljer kiosken mer glass när det är varmt? Blir verktyget slitet
-fortare vid hög hastighet? För att se om två saker hänger ihop ritar man
-ett diagram över mätvärdena. Men att två saker hänger ihop betyder inte
-alltid att den ena orsakar den andra.
+En äldre bil är oftast billigare än en ny. Åldern och priset hänger alltså ihop. I det
+här avsnittet får du se hur ett sådant samband syns i ett diagram. Du får också lära dig
+varför två saker kan hänga ihop utan att den ena orsakar den andra.
 
-## Spridningsdiagram och korrelation
+## Spridningsdiagram
 
-I ett **spridningsdiagram** är varje punkt ett par av mätvärden, till
-exempel temperaturen och antalet sålda glassar samma dag. Om punkterna
-följer en linje finns ett samband, en **korrelation**.
-
-- **Positiv korrelation**: punkterna följer en linje som lutar uppåt.
-  När det ena ökar, ökar det andra.
-- **Negativ korrelation**: punkterna följer en linje som lutar nedåt.
-  När det ena ökar, minskar det andra.
-- Ligger punkterna tätt längs linjen är korrelationen **stark**. Är de
-  mer spridda är den **svag**. Finns inget mönster alls finns **ingen
-  korrelation**.
+Diagrammet visar sex begagnade bilar av samma modell. Varje punkt är **en** bil. Punkten
+med de streckade linjerna är en bil som är 3 år och kostar 185 tusen kronor.
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram där varje punkt är en månad. På x-axeln antalet sålda glassar och på y-axeln antalet drunkningsolyckor. Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="128" x2="250" y2="128" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="96" x2="250" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="64" x2="250" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="32" x2="250" y2="32" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="62.5" y1="0" x2="62.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="125" y1="0" x2="125" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="187.5" y1="0" x2="187.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="31.3" cy="144" r="3.6" fill="#2b5ca8"/>
-<circle cx="54.7" cy="128" r="3.6" fill="#2b5ca8"/>
-<circle cx="93.8" cy="112" r="3.6" fill="#2b5ca8"/>
-<circle cx="171.9" cy="64" r="3.6" fill="#2b5ca8"/>
-<circle cx="234.4" cy="32" r="3.6" fill="#2b5ca8"/>
-<circle cx="203.1" cy="64" r="3.6" fill="#2b5ca8"/>
-<circle cx="109.4" cy="96" r="3.6" fill="#2b5ca8"/>
-<circle cx="46.9" cy="144" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="62.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">400</text>
-<text x="125" y="177" font-size="13" text-anchor="middle" fill="#1d2733">800</text>
-<text x="187.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 200</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 600</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="132.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="100.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="68.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="36.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Drunkningsolyckor</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Sålda glassar</text>
+<svg viewBox="-76.5 -219 326.5 247" width="440" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter, en för varje bil. Den vågräta axeln visar bilens ålder i år och den lodräta priset i tusen kronor. Streckade linjer går från punkten för bilen som är 3 år och kostar 185 tusen kronor. Punkterna följer en linje som lutar nedåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-30" x2="220" y2="-30" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-60" x2="220" y2="-60" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-120" x2="220" y2="-120" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-150" x2="220" y2="-150" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="24.4" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="73.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="122.2" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="171.1" y="20" font-size="17" text-anchor="middle" fill="#1d2733">7</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="-7" y="-24.5" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-54.5" font-size="17" text-anchor="end" fill="#1d2733">80</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">120</text><text x="-7" y="-114.5" font-size="17" text-anchor="end" fill="#1d2733">160</text><text x="-7" y="-144.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">240</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733">ålder</text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">år</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733">pris</text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">tusen kr</text><line x1="73.3" y1="0" x2="73.3" y2="-138.8" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="0" y1="-138.8" x2="73.3" y2="-138.8" stroke="#1f5fa8" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="24.4" cy="-157.5" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-153.8" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-138.8" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-93.8" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-78.8" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-52.5" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
-En rät linje som går så nära punkterna som möjligt kallas
-**trendlinje**. Med dess formel kan man uppskatta värden som inte har
-mätts. Det fungerar bara inom det område där det finns mätvärden.
+Ett sådant diagram kallas **spridningsdiagram**. Punkterna binds inte ihop, för de hör
+till olika bilar.
 
-## Korrelation och orsak
+## Korrelation
 
-Om den ena saken faktiskt orsakar den andra kallas sambandet
-**kausalitet**, eller orsakssamband. En korrelation räcker inte för att
-visa det. Två saker kan följas åt för att båda beror på något tredje.
-Det kallas ett **skensamband**.
+Följer punkterna en rät linje finns det en **korrelation**. Det betyder att de två sakerna
+hänger ihop.
 
-::: exempel "Exempel 1 — Glass och drunkning"
+::: formel "Beskriv en korrelation"
+**1.** Åt vilket håll lutar punkterna?
+- **Positiv** korrelation: uppåt. När det ena ökar, ökar det andra.
+- **Negativ** korrelation: nedåt. När det ena ökar, minskar det andra.
+
+**2.** Hur nära linjen ligger punkterna?
+- **Stark** korrelation: nära linjen.
+- **Svag** korrelation: spridda kring linjen.
+
+Följer punkterna ingen linje alls finns det **ingen korrelation**.
+:::
+
+::: figur
+<svg viewBox="-8 -94 286 266" width="415" height="386" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Fyra spridningsdiagram. Stark positiv: punkterna ligger nära en linje som lutar uppåt. Svag positiv: punkterna lutar uppåt men är spridda. Stark negativ: punkterna ligger nära en linje som lutar nedåt. Ingen: punkterna ligger utan mönster.">
+<line x1="0" y1="0" x2="109" y2="0" stroke="#1d2733" stroke-width="1.6"/><polygon points="118,0 109,4.5 109,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-79" stroke="#1d2733" stroke-width="1.6"/><polygon points="0,-88 4.5,-79 -4.5,-79" fill="#1d2733"/><circle cx="13" cy="-12.1" r="4" fill="#1f5fa8"/><circle cx="25.9" cy="-17.3" r="4" fill="#1f5fa8"/><circle cx="41" cy="-31.2" r="4" fill="#1f5fa8"/><circle cx="54" cy="-32.9" r="4" fill="#1f5fa8"/><circle cx="67" cy="-48.5" r="4" fill="#1f5fa8"/><circle cx="82.1" cy="-50.3" r="4" fill="#1f5fa8"/><circle cx="97.2" cy="-67.6" r="4" fill="#1f5fa8"/><text x="54" y="24" font-size="17" text-anchor="middle" fill="#1d2733">Stark positiv</text><line x1="150" y1="0" x2="259" y2="0" stroke="#1d2733" stroke-width="1.6"/><polygon points="268,0 259,4.5 259,-4.5" fill="#1d2733"/><line x1="150" y1="0" x2="150" y2="-79" stroke="#1d2733" stroke-width="1.6"/><polygon points="150,-88 154.5,-79 145.5,-79" fill="#1d2733"/><circle cx="160.8" cy="-26" r="4" fill="#1f5fa8"/><circle cx="171.6" cy="-6.9" r="4" fill="#1f5fa8"/><circle cx="184.6" cy="-39.9" r="4" fill="#1f5fa8"/><circle cx="197.5" cy="-17.3" r="4" fill="#1f5fa8"/><circle cx="210.5" cy="-53.7" r="4" fill="#1f5fa8"/><circle cx="223.4" cy="-29.5" r="4" fill="#1f5fa8"/><circle cx="236.4" cy="-67.6" r="4" fill="#1f5fa8"/><circle cx="249.4" cy="-41.6" r="4" fill="#1f5fa8"/><text x="204" y="24" font-size="17" text-anchor="middle" fill="#1d2733">Svag positiv</text><line x1="0" y1="134" x2="109" y2="134" stroke="#1d2733" stroke-width="1.6"/><polygon points="118,134 109,138.5 109,129.5" fill="#1d2733"/><line x1="0" y1="134" x2="0" y2="55" stroke="#1d2733" stroke-width="1.6"/><polygon points="0,46 4.5,55 -4.5,55" fill="#1d2733"/><circle cx="10.8" cy="66.4" r="4" fill="#1f5fa8"/><circle cx="25.9" cy="71.6" r="4" fill="#1f5fa8"/><circle cx="38.9" cy="85.5" r="4" fill="#1f5fa8"/><circle cx="54" cy="88.9" r="4" fill="#1f5fa8"/><circle cx="69.1" cy="104.5" r="4" fill="#1f5fa8"/><circle cx="84.2" cy="108" r="4" fill="#1f5fa8"/><circle cx="99.4" cy="123.6" r="4" fill="#1f5fa8"/><text x="54" y="158" font-size="17" text-anchor="middle" fill="#1d2733">Stark negativ</text><line x1="150" y1="134" x2="259" y2="134" stroke="#1d2733" stroke-width="1.6"/><polygon points="268,134 259,138.5 259,129.5" fill="#1d2733"/><line x1="150" y1="134" x2="150" y2="55" stroke="#1d2733" stroke-width="1.6"/><polygon points="150,46 154.5,55 145.5,55" fill="#1d2733"/><circle cx="163" cy="76.8" r="4" fill="#1f5fa8"/><circle cx="173.8" cy="114.9" r="4" fill="#1f5fa8"/><circle cx="188.9" cy="94.1" r="4" fill="#1f5fa8"/><circle cx="195.4" cy="64.7" r="4" fill="#1f5fa8"/><circle cx="210.5" cy="123.6" r="4" fill="#1f5fa8"/><circle cx="219.1" cy="83.7" r="4" fill="#1f5fa8"/><circle cx="236.4" cy="109.7" r="4" fill="#1f5fa8"/><circle cx="247.2" cy="71.6" r="4" fill="#1f5fa8"/><text x="204" y="158" font-size="17" text-anchor="middle" fill="#1d2733">Ingen</text>
+</svg>
+:::
+
+Bilarnas ålder och pris har en stark negativ korrelation.
+
+::: exempel "Exempel 1 — Positiv, negativ eller ingen? (Grund)"
 hjälpmedel: utan
-**Diagrammet ovan visar för åtta månader antalet sålda glassar i en stad och antalet drunkningsolyckor.<br>a) Vilken sorts korrelation finns?<br>b) Gör glassen att fler drunknar? Förklara sambandet.**
+**Vilken sorts korrelation bör det finnas mellan<br>a) arean av ett hus och tiden det tar att städa det<br>b) temperaturen ute och hur mycket el som går till att värma ett hus<br>c) den sista siffran i en persons telefonnummer och personens längd?**
 
 ::: handskrift
-typ: ma1a-skensamband
+typ: ma1a-korrelation
 :::
 
 ::: textlosning
-**a)** Punkterna ligger ganska tätt längs en linje som lutar uppåt.
+**a)** Ett större hus tar längre tid att städa. När arean ökar, ökar tiden.
 
-**Svar:** Stark positiv korrelation
+**Svar:** Positiv korrelation
 
-**b)** Glassen orsakar inte drunkningsolyckorna. Både glassförsäljningen
-och antalet som badar ökar när det är varmt, och fler som badar ger fler
-olyckor. Värmen är den tredje faktorn.
+**b)** Ju varmare det är ute, desto mindre behöver huset värmas. När temperaturen ökar, minskar elen.
 
-**Svar:** Nej, det är ett skensamband. Båda ökar när det är varmt.
+**Svar:** Negativ korrelation
+
+**c)** Den sista siffran säger ingenting om hur lång personen är.
+
+**Svar:** Ingen korrelation
 :::
 :::
 
-::: exempel "Exempel 2 — Trendlinje och orsak"
-hjälpmedel: räknare
-::: variant standard
-**En kiosk antecknade under sex dagar utetemperaturen och hur många glassar som såldes. Trendlinjen för punkterna har formeln $y = 8 \cdot x - 75$.<br>a) Vilken sorts korrelation finns mellan temperaturen och antalet sålda glassar?<br>b) Använd trendlinjen för att uppskatta antalet sålda glassar vid 25 °C.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+## Trendlinje
+
+Den räta linje som passar bäst till punkterna kallas **trendlinje**. Ett kalkylprogram kan
+rita den och räkna fram dess formel. För bilarna blir formeln $y = 240 - 20x$, där $x$ är
+åldern i år och $y$ är priset i tusen kronor.
 
 ::: figur
-<svg viewBox="-31 -20.4 300 222.2" width="438" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln temperatur (°c) och på y-axeln sålda glassar. Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="133.3" x2="250" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="106.7" x2="250" y2="106.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="80" x2="250" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="53.3" x2="250" y2="53.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="26.7" x2="250" y2="26.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="62.5" y1="0" x2="62.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="125" y1="0" x2="125" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="187.5" y1="0" x2="187.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="50" cy="123.6" r="3.6" fill="#2b5ca8"/>
-<circle cx="100" cy="103.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="125" cy="79.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="162.5" cy="68.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="200" cy="39.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="237.5" cy="22.2" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="62.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">15</text>
-<text x="125" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="187.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">25</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">30</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="137.8" font-size="13" text-anchor="end" fill="#1d2733">30</text>
-<text x="-7" y="111.2" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">90</text>
-<text x="-7" y="57.8" font-size="13" text-anchor="end" fill="#1d2733">120</text>
-<text x="-7" y="31.2" font-size="13" text-anchor="end" fill="#1d2733">150</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">180</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Sålda glassar</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Temperatur (°C)</text>
+<svg viewBox="-76.5 -219 326.5 247" width="440" height="333" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Samma spridningsdiagram över bilarnas ålder och pris. En röd rät linje, trendlinjen, går mitt bland punkterna och lutar nedåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-30" x2="220" y2="-30" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-60" x2="220" y2="-60" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-120" x2="220" y2="-120" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-150" x2="220" y2="-150" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="24.4" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="73.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="122.2" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="171.1" y="20" font-size="17" text-anchor="middle" fill="#1d2733">7</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="-7" y="-24.5" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-54.5" font-size="17" text-anchor="end" fill="#1d2733">80</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">120</text><text x="-7" y="-114.5" font-size="17" text-anchor="end" fill="#1d2733">160</text><text x="-7" y="-144.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">240</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733">ålder</text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">år</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733">pris</text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">tusen kr</text><line x1="9.8" y1="-174" x2="210.2" y2="-51" stroke="#b3372b" stroke-width="2.4"/><circle cx="24.4" cy="-157.5" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-153.8" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-138.8" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-93.8" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-78.8" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-52.5" r="4.6" fill="#1f5fa8"/>
+</svg>
+:::
+
+Med formeln kan vi uppskatta priset på en bil som inte finns i diagrammet.
+
+::: formel "Uppskatta med en trendlinje"
+**1.** Sätt in värdet på $x$ i trendlinjens formel.
+
+**2.** Räkna ut $y$. Svara med ”cirka”, för punkterna ligger inte exakt på linjen.
+
+För en bil som är 5 år:
+
+$$
+y = 240 - 20 \cdot 5 = 140
+$$
+
+Bilen kostar cirka 140 tusen kronor.
+:::
+
+Är det i stället $y$ du vet, sätter du in det och löser ekvationen.
+
+Trendlinjen gäller bara där det finns mätvärden. Bilarna i diagrammet är mellan 1 och 8 år.
+För en bil som är 15 år ger formeln $240 - 20 \cdot 15 = -60$. Priset kan inte vara
+negativt, så där stämmer inte linjen längre.
+
+::: exempel "Exempel 2 — Uppskatta med trendlinjen (Mellan)"
+hjälpmedel: utan
+::: variant standard
+**Sex elever cyklar till skolan. Diagrammet visar hur långt de cyklar, $x$ km, och hur lång tid det tar, $y$ minuter. Trendlinjen är $y = 3x + 2$.<br>a) Vilken sorts korrelation finns mellan sträckan och tiden?<br>b) Uppskatta tiden för en elev som cyklar 4 km.<br>c) Går det att lita på trendlinjen för en elev som cyklar 30 km? Förklara.**
+
+::: figur
+<svg viewBox="-43.5 -219 293.5 247" width="426" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-30" x2="220" y2="-30" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-60" x2="220" y2="-60" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-120" x2="220" y2="-120" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-150" x2="220" y2="-150" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="24.4" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="73.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="122.2" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="171.1" y="20" font-size="17" text-anchor="middle" fill="#1d2733">7</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="-7" y="-24.5" font-size="17" text-anchor="end" fill="#1d2733">5</text><text x="-7" y="-54.5" font-size="17" text-anchor="end" fill="#1d2733">10</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">15</text><text x="-7" y="-114.5" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-144.5" font-size="17" text-anchor="end" fill="#1d2733">25</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">30</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">km</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">min</text><circle cx="24.4" cy="-24" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-42" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-72" r="4.6" fill="#1f5fa8"/><circle cx="122.2" cy="-114" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-126" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-144" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -149,69 +126,38 @@ variant: standard
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
 **Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 25$ i trendlinjens formel:
+**b)** Vi sätter in $x = 4$ i formeln:
 
-$$ y = 8 \cdot 25 - 75 = 125 $$
+$$
+y = 3 \cdot 4 + 2
+$$
 
-**Svar:** Cirka 125 glassar
+$$
+y = 12 + 2
+$$
 
-**c)** När det är varmt vill fler äta något kallt.
+$$
+y = 14
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 14 minuter
+
+**c)** Mätvärdena går från 1 km till 8 km. 30 km ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 30 km ligger utanför mätvärdena
 :::
 :::
 
 ::: variant barn
-**En förskollärare antecknade hur länge barn i olika åldrar orkade lyssna på högläsning. Trendlinjen för punkterna har formeln $y = 3 \cdot x - 1$.<br>a) Vilken sorts korrelation finns mellan barnets ålder och hur länge det orkar lyssna?<br>b) Använd trendlinjen för att uppskatta hur många minuter barnet orkar lyssna när barnet är 5 år.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**På ett fritidshem mättes sex barn. Diagrammet visar barnens ålder, $x$ år, och längd, $y$ cm. Trendlinjen är $y = 6x + 79$.<br>a) Vilken sorts korrelation finns mellan åldern och längden?<br>b) Uppskatta längden på ett barn som är 6 år.<br>c) Går det att lita på trendlinjen för en person som är 25 år? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln ålder (år) och på y-axeln lyssnar (min). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="133.3" x2="250" y2="133.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="106.7" x2="250" y2="106.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="80" x2="250" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="53.3" x2="250" y2="53.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="26.7" x2="250" y2="26.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="31.3" y1="0" x2="31.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="62.5" y1="0" x2="62.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="93.8" y1="0" x2="93.8" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="125" y1="0" x2="125" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="156.3" y1="0" x2="156.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="187.5" y1="0" x2="187.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="218.8" y1="0" x2="218.8" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="62.5" cy="120" r="3.6" fill="#2b5ca8"/>
-<circle cx="93.8" cy="113.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="93.8" cy="100" r="3.6" fill="#2b5ca8"/>
-<circle cx="125" cy="86.7" r="3.6" fill="#2b5ca8"/>
-<circle cx="187.5" cy="40" r="3.6" fill="#2b5ca8"/>
-<circle cx="218.8" cy="33.3" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="31.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1</text>
-<text x="62.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
-<text x="93.8" y="177" font-size="13" text-anchor="middle" fill="#1d2733">3</text>
-<text x="125" y="177" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
-<text x="156.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
-<text x="187.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
-<text x="218.8" y="177" font-size="13" text-anchor="middle" fill="#1d2733">7</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">8</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="137.8" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="111.2" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">12</text>
-<text x="-7" y="57.8" font-size="13" text-anchor="end" fill="#1d2733">16</text>
-<text x="-7" y="31.2" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">24</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Lyssnar (min)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Ålder (år)</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="22" y1="0" x2="22" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-25.7" x2="220" y2="-25.7" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-51.4" x2="220" y2="-51.4" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-77.1" x2="220" y2="-77.1" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-102.9" x2="220" y2="-102.9" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-128.6" x2="220" y2="-128.6" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-154.3" x2="220" y2="-154.3" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="22" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="44" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="66" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="88" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="110" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="132" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="154" y="20" font-size="17" text-anchor="middle" fill="#1d2733">7</text><text x="176" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="198" y="20" font-size="17" text-anchor="middle" fill="#1d2733">9</text><text x="-7" y="-20.2" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-45.9" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-71.6" font-size="17" text-anchor="end" fill="#1d2733">60</text><text x="-7" y="-97.4" font-size="17" text-anchor="end" fill="#1d2733">80</text><text x="-7" y="-123.1" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-148.8" font-size="17" text-anchor="end" fill="#1d2733">120</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">140</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">år</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">cm</text><circle cx="66" cy="-122.1" r="4.6" fill="#1f5fa8"/><circle cx="88" cy="-133.7" r="4.6" fill="#1f5fa8"/><circle cx="110" cy="-141.4" r="4.6" fill="#1f5fa8"/><circle cx="154" cy="-156.9" r="4.6" fill="#1f5fa8"/><circle cx="176" cy="-164.6" r="4.6" fill="#1f5fa8"/><circle cx="198" cy="-168.4" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -221,59 +167,38 @@ variant: barn
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
 **Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 5$ i trendlinjens formel:
+**b)** Vi sätter in $x = 6$ i formeln:
 
-$$ y = 3 \cdot 5 - 1 = 14 $$
+$$
+y = 6 \cdot 6 + 79
+$$
 
-**Svar:** Cirka 14 minuter
+$$
+y = 36 + 79
+$$
 
-**c)** Äldre barn har lättare att koncentrera sig länge.
+$$
+y = 115
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 115 cm
+
+**c)** Mätvärdena går från 3 år till 9 år. 25 år ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 25 år ligger utanför mätvärdena
 :::
 :::
 
 ::: variant bygg
-**Ett byggföretag antecknade vid sex gjutningar medeltemperaturen och hur många dygn det tog innan formen kunde rivas. Trendlinjen för punkterna har formeln $y = -0{,}4 \cdot x + 9$.<br>a) Vilken sorts korrelation finns mellan temperaturen och tiden till formrivning?<br>b) Använd trendlinjen för att uppskatta antalet dygn till formrivning vid 10 °C.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En golvläggare har lagt golv i sex rum. Diagrammet visar rummets area, $x$ m², och hur lång tid arbetet tog, $y$ minuter. Trendlinjen är $y = 12x + 60$.<br>a) Vilken sorts korrelation finns mellan arean och tiden?<br>b) Uppskatta tiden för ett rum som är 20 m².<br>c) Går det att lita på trendlinjen för en sporthall som är 800 m²? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln temperatur (°c) och på y-axeln dygn till formrivning. Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="128" x2="250" y2="128" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="96" x2="250" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="64" x2="250" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="32" x2="250" y2="32" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="62.5" y1="0" x2="62.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="125" y1="0" x2="125" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="187.5" y1="0" x2="187.5" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="25" cy="16" r="3.6" fill="#2b5ca8"/>
-<circle cx="62.5" cy="48" r="3.6" fill="#2b5ca8"/>
-<circle cx="100" cy="64" r="3.6" fill="#2b5ca8"/>
-<circle cx="150" cy="112" r="3.6" fill="#2b5ca8"/>
-<circle cx="187.5" cy="112" r="3.6" fill="#2b5ca8"/>
-<circle cx="250" cy="128" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="62.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
-<text x="125" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="187.5" y="177" font-size="13" text-anchor="middle" fill="#1d2733">15</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="132.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="100.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="68.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="36.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Dygn till formrivning</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Temperatur (°C)</text>
+<svg viewBox="-43.5 -219 293.5 247" width="426" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-30" x2="220" y2="-30" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-60" x2="220" y2="-60" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-120" x2="220" y2="-120" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-150" x2="220" y2="-150" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">10</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">20</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">30</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">40</text><text x="-7" y="-24.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-54.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">300</text><text x="-7" y="-114.5" font-size="17" text-anchor="end" fill="#1d2733">400</text><text x="-7" y="-144.5" font-size="17" text-anchor="end" fill="#1d2733">500</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">600</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">m²</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">min</text><circle cx="48.9" cy="-46.8" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-75.6" r="4.6" fill="#1f5fa8"/><circle cx="122.2" cy="-115.2" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-129.6" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-140.4" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-158.4" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -283,69 +208,38 @@ variant: bygg
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
-**Svar:** Stark negativ korrelation
+**Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 10$ i trendlinjens formel:
+**b)** Vi sätter in $x = 20$ i formeln:
 
-$$ y = -0{,}4 \cdot 10 + 9 = 5 $$
+$$
+y = 12 \cdot 20 + 60
+$$
 
-**Svar:** Cirka 5 dygn
+$$
+y = 240 + 60
+$$
 
-**c)** Betongen härdar snabbare när det är varmt.
+$$
+y = 300
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 300 minuter
+
+**c)** Mätvärdena går från 10 m² till 40 m². 800 m² ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 800 m² ligger utanför mätvärdena
 :::
 :::
 
 ::: variant el
-**En villaägare antecknade sex dygn utetemperaturen och hur mycket el värmepumpen använde. Trendlinjen för punkterna har formeln $y = -2 \cdot x + 41$.<br>a) Vilken sorts korrelation finns mellan utetemperaturen och elanvändningen?<br>b) Använd trendlinjen för att uppskatta elanvändningen i kWh vid −8 °C.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En villa har solceller på taket. Diagrammet visar för sex dagar antalet soltimmar, $x$ h, och hur mycket el solcellerna gav, $y$ kWh. Trendlinjen är $y = 4x + 3$.<br>a) Vilken sorts korrelation finns mellan antalet soltimmar och elen?<br>b) Uppskatta hur mycket el solcellerna ger en dag med 8 soltimmar.<br>c) Går det att lita på trendlinjen för en dag med 20 soltimmar? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln temperatur (°c) och på y-axeln elanvändning (kwh). Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="137.1" x2="250" y2="137.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="114.3" x2="250" y2="114.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="91.4" x2="250" y2="91.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="68.6" x2="250" y2="68.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="45.7" x2="250" y2="45.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="22.9" x2="250" y2="22.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="18.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="41.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="66.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="89.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="109.7" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="134.9" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−15</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−10</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−5</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">15</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="141.6" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="-7" y="118.8" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="95.9" font-size="13" text-anchor="end" fill="#1d2733">30</text>
-<text x="-7" y="73.1" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="50.2" font-size="13" text-anchor="end" fill="#1d2733">50</text>
-<text x="-7" y="27.4" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">70</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Elanvändning (kWh)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Temperatur (°C)</text>
+<svg viewBox="-49.3 -219 299.3 247" width="434" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="18.3" y1="0" x2="18.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="36.7" y1="0" x2="36.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="55" y1="0" x2="55" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="91.7" y1="0" x2="91.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="128.3" y1="0" x2="128.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="165" y1="0" x2="165" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="183.3" y1="0" x2="183.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="201.7" y1="0" x2="201.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-36" x2="220" y2="-36" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-72" x2="220" y2="-72" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-108" x2="220" y2="-108" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-144" x2="220" y2="-144" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="36.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="73.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="110" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="183.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">10</text><text x="-7" y="-30.5" font-size="17" text-anchor="end" fill="#1d2733">10</text><text x="-7" y="-66.5" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-102.5" font-size="17" text-anchor="end" fill="#1d2733">30</text><text x="-7" y="-138.5" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">50</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">h</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">kWh</text><circle cx="18.3" cy="-18" r="4.6" fill="#1f5fa8"/><circle cx="55" cy="-61.2" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-72" r="4.6" fill="#1f5fa8"/><circle cx="110" cy="-93.6" r="4.6" fill="#1f5fa8"/><circle cx="165" cy="-144" r="4.6" fill="#1f5fa8"/><circle cx="201.7" cy="-165.6" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -355,63 +249,38 @@ variant: el
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
-**Svar:** Stark negativ korrelation
+**Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = −8$ i trendlinjens formel:
+**b)** Vi sätter in $x = 8$ i formeln:
 
-$$ y = -2 \cdot (-8) + 41 = 57 $$
+$$
+y = 4 \cdot 8 + 3
+$$
 
-**Svar:** Cirka 57 kWh
+$$
+y = 32 + 3
+$$
 
-**c)** När det är kallt måste pumpen ge mer värme.
+$$
+y = 35
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 35 kWh
+
+**c)** Mätvärdena går från 1 h till 11 h. 20 h ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 20 h ligger utanför mätvärdena
 :::
 :::
 
 ::: variant fordon
-**En förare mätte bilens bränsleförbrukning vid sex olika farter på motorvägen. Trendlinjen för punkterna har formeln $y = 0{,}05 \cdot x + 1{,}5$.<br>a) Vilken sorts korrelation finns mellan farten och bränsleförbrukningen?<br>b) Använd trendlinjen för att uppskatta förbrukningen i liter per 100 km vid 86 km/h.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En mekaniker mätte bromsbeläggen på sex bilar av samma modell. Diagrammet visar hur långt bilen har kört, $x$ tusen mil, och hur tjocka beläggen är, $y$ mm. Trendlinjen är $y = 12 - 2x$.<br>a) Vilken sorts korrelation finns mellan körsträckan och beläggens tjocklek?<br>b) Uppskatta tjockleken när bilen har kört 3 tusen mil.<br>c) Går det att lita på trendlinjen för en bil som har kört 8 tusen mil? Förklara.**
 
 ::: figur
-<svg viewBox="-17 -20.4 286 222.2" width="418" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln fart (km/h) och på y-axeln förbrukning (l/100 km). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="120" x2="250" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="80" x2="250" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="40" x2="250" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="68" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="60" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="50" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="38" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="28" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="16" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">50</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">60</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">70</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">80</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">90</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">100</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">110</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">120</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="44.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Förbrukning (l/100 km)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Fart (km/h)</text>
+<svg viewBox="-44.4 -219 294.4 247" width="427" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar nedåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-30" x2="220" y2="-30" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-60" x2="220" y2="-60" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-120" x2="220" y2="-120" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-150" x2="220" y2="-150" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="-7" y="-24.5" font-size="17" text-anchor="end" fill="#1d2733">2</text><text x="-7" y="-54.5" font-size="17" text-anchor="end" fill="#1d2733">4</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">6</text><text x="-7" y="-114.5" font-size="17" text-anchor="end" fill="#1d2733">8</text><text x="-7" y="-144.5" font-size="17" text-anchor="end" fill="#1d2733">10</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">12</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">tusen mil</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">mm</text><circle cx="24.4" cy="-159" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-153" r="4.6" fill="#1f5fa8"/><circle cx="97.8" cy="-123" r="4.6" fill="#1f5fa8"/><circle cx="122.2" cy="-108" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-78" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-54" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -421,67 +290,38 @@ variant: fordon
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar nedåt.
 
-**Svar:** Stark positiv korrelation
+**Svar:** Stark negativ korrelation
 
-**b)** Sätt in $x = 86$ i trendlinjens formel:
+**b)** Vi sätter in $x = 3$ i formeln:
 
-$$ y = 0{,}05 \cdot 86 + 1{,}5 = 5{,}8 $$
+$$
+y = 12 - 2 \cdot 3
+$$
 
-**Svar:** Cirka 5,8 liter per 100 km
+$$
+y = 12 - 6
+$$
 
-**c)** Luftmotståndet blir större ju fortare bilen kör.
+$$
+y = 6
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 6 mm
+
+**c)** Mätvärdena går från 0,5 till 4 tusen mil. 8 tusen mil ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 8 tusen mil ligger utanför mätvärdena
 :::
 :::
 
 ::: variant frisor
-**En frisör antecknade hårets längd och hur lång tid en färgning tog för sex kunder. Trendlinjen för punkterna har formeln $y = 1{,}5 \cdot x + 45$.<br>a) Vilken sorts korrelation finns mellan hårets längd och tiden för färgningen?<br>b) Använd trendlinjen för att uppskatta tiden för färgningen i minuter när håret är 34 cm.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En frisör antecknade hur mycket färg som gick åt till sex kunder. Diagrammet visar hårets längd, $x$ cm, och mängden färg, $y$ g. Trendlinjen är $y = 2x + 30$.<br>a) Vilken sorts korrelation finns mellan hårets längd och mängden färg?<br>b) Uppskatta hur mycket färg som går åt när håret är 25 cm.<br>c) Går det att lita på trendlinjen för en kund med 110 cm långt hår? Förklara.**
 
 ::: figur
-<svg viewBox="-31 -20.4 300 222.2" width="438" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln hårlängd (cm) och på y-axeln tid (min). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="137.1" x2="250" y2="137.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="114.3" x2="250" y2="114.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="91.4" x2="250" y2="91.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="68.6" x2="250" y2="68.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="45.7" x2="250" y2="45.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="22.9" x2="250" y2="22.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="41.7" y1="0" x2="41.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="83.3" y1="0" x2="83.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="125" y1="0" x2="125" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="166.7" y1="0" x2="166.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="208.3" y1="0" x2="208.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="41.7" cy="91.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="62.5" cy="80" r="3.6" fill="#2b5ca8"/>
-<circle cx="83.3" cy="74.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="125" cy="57.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="166.7" cy="34.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="208.3" cy="22.9" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="41.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="83.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="125" y="177" font-size="13" text-anchor="middle" fill="#1d2733">30</text>
-<text x="166.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">40</text>
-<text x="208.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">50</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">60</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="141.6" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="118.8" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="95.9" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="73.1" font-size="13" text-anchor="end" fill="#1d2733">80</text>
-<text x="-7" y="50.2" font-size="13" text-anchor="end" fill="#1d2733">100</text>
-<text x="-7" y="27.4" font-size="13" text-anchor="end" fill="#1d2733">120</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">140</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Tid (min)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Hårlängd (cm)</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="22" y1="0" x2="22" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-25.7" x2="220" y2="-25.7" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-51.4" x2="220" y2="-51.4" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-77.1" x2="220" y2="-77.1" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-102.9" x2="220" y2="-102.9" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-128.6" x2="220" y2="-128.6" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-154.3" x2="220" y2="-154.3" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="44" y="20" font-size="17" text-anchor="middle" fill="#1d2733">10</text><text x="88" y="20" font-size="17" text-anchor="middle" fill="#1d2733">20</text><text x="132" y="20" font-size="17" text-anchor="middle" fill="#1d2733">30</text><text x="176" y="20" font-size="17" text-anchor="middle" fill="#1d2733">40</text><text x="-7" y="-20.2" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-45.9" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-71.6" font-size="17" text-anchor="end" fill="#1d2733">60</text><text x="-7" y="-97.4" font-size="17" text-anchor="end" fill="#1d2733">80</text><text x="-7" y="-123.1" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-148.8" font-size="17" text-anchor="end" fill="#1d2733">120</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">140</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">cm</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">g</text><circle cx="44" cy="-56.6" r="4.6" fill="#1f5fa8"/><circle cx="66" cy="-81" r="4.6" fill="#1f5fa8"/><circle cx="88" cy="-97.7" r="4.6" fill="#1f5fa8"/><circle cx="132" cy="-111.9" r="4.6" fill="#1f5fa8"/><circle cx="176" cy="-145.3" r="4.6" fill="#1f5fa8"/><circle cx="198" cy="-150.4" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -491,63 +331,38 @@ variant: frisor
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
 **Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 34$ i trendlinjens formel:
+**b)** Vi sätter in $x = 25$ i formeln:
 
-$$ y = 1{,}5 \cdot 34 + 45 = 96 $$
+$$
+y = 2 \cdot 25 + 30
+$$
 
-**Svar:** Cirka 96 minuter
+$$
+y = 50 + 30
+$$
 
-**c)** Mer hår tar längre tid att färga.
+$$
+y = 80
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 80 g
+
+**c)** Mätvärdena går från 10 cm till 45 cm. 110 cm ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 110 cm ligger utanför mätvärdena
 :::
 :::
 
 ::: variant handel
-**En butik antecknade under sex dagar antalet besökare och försäljningen. Trendlinjen för punkterna har formeln $y = 0{,}12 \cdot x + 4$.<br>a) Vilken sorts korrelation finns mellan antalet besökare och försäljningen?<br>b) Använd trendlinjen för att uppskatta försäljningen i tusen kr en dag med 800 besökare.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En butik provade sex olika priser på en vattenflaska. Diagrammet visar priset, $x$ kr, och hur många flaskor som såldes på en vecka, $y$ st. Trendlinjen är $y = 190 - 2x$.<br>a) Vilken sorts korrelation finns mellan priset och antalet sålda flaskor?<br>b) Uppskatta hur många flaskor som säljs när priset är 50 kr.<br>c) Går det att lita på trendlinjen för priset 120 kr? Förklara.**
 
 ::: figur
-<svg viewBox="-31 -20.4 300 222.2" width="438" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln besökare och på y-axeln försäljning (tusen kr). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="120" x2="250" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="80" x2="250" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="40" x2="250" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="71.4" cy="108" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="85" r="3.6" fill="#2b5ca8"/>
-<circle cx="125" cy="68" r="3.6" fill="#2b5ca8"/>
-<circle cx="160.7" cy="50" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="32" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="10" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">200</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">400</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">600</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">800</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 000</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 200</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 400</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">80</text>
-<text x="-7" y="44.5" font-size="13" text-anchor="end" fill="#1d2733">120</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">160</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Försäljning (tusen kr)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Besökare</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar nedåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-25.7" x2="220" y2="-25.7" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-51.4" x2="220" y2="-51.4" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-77.1" x2="220" y2="-77.1" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-102.9" x2="220" y2="-102.9" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-128.6" x2="220" y2="-128.6" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-154.3" x2="220" y2="-154.3" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">20</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">40</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">60</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">80</text><text x="-7" y="-20.2" font-size="17" text-anchor="end" fill="#1d2733">25</text><text x="-7" y="-45.9" font-size="17" text-anchor="end" fill="#1d2733">50</text><text x="-7" y="-71.6" font-size="17" text-anchor="end" fill="#1d2733">75</text><text x="-7" y="-97.4" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-123.1" font-size="17" text-anchor="end" fill="#1d2733">125</text><text x="-7" y="-148.8" font-size="17" text-anchor="end" fill="#1d2733">150</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">175</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">kr</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">st</text><circle cx="48.9" cy="-146.1" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-137.8" r="4.6" fill="#1f5fa8"/><circle cx="97.8" cy="-117.3" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-76.1" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-55.5" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-22.6" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -557,65 +372,38 @@ variant: handel
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar nedåt.
 
-**Svar:** Stark positiv korrelation
+**Svar:** Stark negativ korrelation
 
-**b)** Sätt in $x = 800$ i trendlinjens formel:
+**b)** Vi sätter in $x = 50$ i formeln:
 
-$$ y = 0{,}12 \cdot 800 + 4 = 100 $$
+$$
+y = 190 - 2 \cdot 50
+$$
 
-**Svar:** Cirka 100 tusen kr
+$$
+y = 190 - 100
+$$
 
-**c)** Fler besökare betyder fler som handlar.
+$$
+y = 90
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 90 flaskor
+
+**c)** Mätvärdena går från 20 kr till 80 kr. 120 kr ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 120 kr ligger utanför mätvärdena
 :::
 :::
 
 ::: variant hotell
-**Ett hotell prövade sex olika priser per natt och antecknade hur stor andel av rummen som blev bokade. Trendlinjen för punkterna har formeln $y = -0{,}06 \cdot x + 146$.<br>a) Vilken sorts korrelation finns mellan priset och beläggningen?<br>b) Använd trendlinjen för att uppskatta beläggningen i procent vid 1 150 kr.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**Ett hotell vägde tvätten under sex dagar. Diagrammet visar antalet gäster, $x$ st, och hur mycket tvätt det blev, $y$ kg. Trendlinjen är $y = 4x + 10$.<br>a) Vilken sorts korrelation finns mellan antalet gäster och mängden tvätt?<br>b) Uppskatta hur mycket tvätt det blir en dag med 50 gäster.<br>c) Går det att lita på trendlinjen för ett hotell med 600 gäster? Förklara.**
 
 ::: figur
-<svg viewBox="-31 -20.4 300 222.2" width="438" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln pris per natt (kr) och på y-axeln beläggning (%). Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="128" x2="250" y2="128" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="96" x2="250" y2="96" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="64" x2="250" y2="64" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="32" x2="250" y2="32" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="12.8" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="22.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="32" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="44.8" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="54.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="64" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">800</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">900</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 000</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 100</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 200</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 300</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 400</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">1 500</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="132.5" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="100.5" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="68.5" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="36.5" font-size="13" text-anchor="end" fill="#1d2733">80</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">100</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Beläggning (%)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Pris per natt (kr)</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="22" y1="0" x2="22" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-45" x2="220" y2="-45" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-135" x2="220" y2="-135" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="44" y="20" font-size="17" text-anchor="middle" fill="#1d2733">20</text><text x="88" y="20" font-size="17" text-anchor="middle" fill="#1d2733">40</text><text x="132" y="20" font-size="17" text-anchor="middle" fill="#1d2733">60</text><text x="176" y="20" font-size="17" text-anchor="middle" fill="#1d2733">80</text><text x="-7" y="-39.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-129.5" font-size="17" text-anchor="end" fill="#1d2733">300</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">400</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">st</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">kg</text><circle cx="44" cy="-36" r="4.6" fill="#1f5fa8"/><circle cx="66" cy="-54" r="4.6" fill="#1f5fa8"/><circle cx="88" cy="-81" r="4.6" fill="#1f5fa8"/><circle cx="132" cy="-121.5" r="4.6" fill="#1f5fa8"/><circle cx="154" cy="-135" r="4.6" fill="#1f5fa8"/><circle cx="198" cy="-157.5" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -625,69 +413,38 @@ variant: hotell
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
-**Svar:** Stark negativ korrelation
+**Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 1\,150$ i trendlinjens formel:
+**b)** Vi sätter in $x = 50$ i formeln:
 
-$$ y = -0{,}06 \cdot 1\,150 + 146 = 77 $$
+$$
+y = 4 \cdot 50 + 10
+$$
 
-**Svar:** Cirka 77 %
+$$
+y = 200 + 10
+$$
 
-**c)** Ett högre pris gör att färre gäster bokar.
+$$
+y = 210
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 210 kg
+
+**c)** Mätvärdena går från 20 till 90 gäster. 600 gäster ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 600 gäster ligger utanför mätvärdena
 :::
 :::
 
 ::: variant industri
-**En operatör prövade sex skärhastigheter i en svarv och antecknade hur länge verktyget höll. Trendlinjen för punkterna har formeln $y = -0{,}36 \cdot x + 114$.<br>a) Vilken sorts korrelation finns mellan skärhastigheten och verktygets livslängd?<br>b) Använd trendlinjen för att uppskatta verktygets livslängd i minuter vid 210 m/min.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En operatör antecknade tiden för sex olika serier. Diagrammet visar antalet detaljer i serien, $x$ st, och hur lång tid den tog, $y$ minuter. Trendlinjen är $y = 2x + 40$.<br>a) Vilken sorts korrelation finns mellan antalet detaljer och tiden?<br>b) Uppskatta tiden för en serie med 60 detaljer.<br>c) Går det att lita på trendlinjen för en serie med 5 000 detaljer? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln skärhastighet (m/min) och på y-axeln livslängd (min). Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="137.1" x2="250" y2="137.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="114.3" x2="250" y2="114.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="91.4" x2="250" y2="91.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="68.6" x2="250" y2="68.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="45.7" x2="250" y2="45.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="22.9" x2="250" y2="22.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="22.9" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="50.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="68.6" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="91.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="109.7" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="128" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">125</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">150</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">175</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">200</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">225</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">250</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">275</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">300</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="141.6" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="-7" y="118.8" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="95.9" font-size="13" text-anchor="end" fill="#1d2733">30</text>
-<text x="-7" y="73.1" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="50.2" font-size="13" text-anchor="end" fill="#1d2733">50</text>
-<text x="-7" y="27.4" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">70</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Livslängd (min)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Skärhastighet (m/min)</text>
+<svg viewBox="-43.5 -219 293.5 247" width="426" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-36" x2="220" y2="-36" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-72" x2="220" y2="-72" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-108" x2="220" y2="-108" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-144" x2="220" y2="-144" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">20</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">40</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">60</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">80</text><text x="-7" y="-30.5" font-size="17" text-anchor="end" fill="#1d2733">50</text><text x="-7" y="-66.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-102.5" font-size="17" text-anchor="end" fill="#1d2733">150</text><text x="-7" y="-138.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">250</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">st</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">min</text><circle cx="24.4" cy="-36" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-61.2" r="4.6" fill="#1f5fa8"/><circle cx="97.8" cy="-90" r="4.6" fill="#1f5fa8"/><circle cx="122.2" cy="-104.4" r="4.6" fill="#1f5fa8"/><circle cx="171.1" cy="-133.2" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-136.8" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -697,73 +454,38 @@ variant: industri
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
-**Svar:** Stark negativ korrelation
+**Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 210$ i trendlinjens formel:
+**b)** Vi sätter in $x = 60$ i formeln:
 
-$$ y = -0{,}36 \cdot 210 + 114 = 38{,}4 $$
+$$
+y = 2 \cdot 60 + 40
+$$
 
-**Svar:** Cirka 38,4 minuter
+$$
+y = 120 + 40
+$$
 
-**c)** Högre hastighet ger mer värme och slitage på verktyget.
+$$
+y = 160
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 160 minuter
+
+**c)** Mätvärdena går från 10 till 80 detaljer. 5 000 st ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 5 000 st ligger utanför mätvärdena
 :::
 :::
 
 ::: variant natur
-**En lantbrukare gödslade sex fält med olika mängd kväve och mätte skörden. Trendlinjen för punkterna har formeln $y = 0{,}036 \cdot x + 2{,}8$.<br>a) Vilken sorts korrelation finns mellan mängden kväve och skörden?<br>b) Använd trendlinjen för att uppskatta skörden i ton per hektar vid 75 kg/ha.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En lantbrukare vägde sex kvigkalvar. Diagrammet visar kalvens ålder, $x$ månader, och vikt, $y$ kg. Trendlinjen är $y = 25x + 40$.<br>a) Vilken sorts korrelation finns mellan åldern och vikten?<br>b) Uppskatta vikten på en kalv som är 4 månader.<br>c) Går det att lita på trendlinjen för en ko som är 60 månader? Förklara.**
 
 ::: figur
-<svg viewBox="-17 -20.4 286 222.2" width="418" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln kväve (kg/ha) och på y-axeln skörd (ton/ha). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="142.2" x2="250" y2="142.2" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="124.4" x2="250" y2="124.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="106.7" x2="250" y2="106.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="88.9" x2="250" y2="88.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="71.1" x2="250" y2="71.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="53.3" x2="250" y2="53.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="35.6" x2="250" y2="35.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="17.8" x2="250" y2="17.8" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="85.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="71.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="60.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="44.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="35.6" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="19.6" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">40</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">60</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">80</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">100</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">120</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">140</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">160</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="146.7" font-size="13" text-anchor="end" fill="#1d2733">1</text>
-<text x="-7" y="128.9" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="111.2" font-size="13" text-anchor="end" fill="#1d2733">3</text>
-<text x="-7" y="93.4" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="75.6" font-size="13" text-anchor="end" fill="#1d2733">5</text>
-<text x="-7" y="57.8" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="40.1" font-size="13" text-anchor="end" fill="#1d2733">7</text>
-<text x="-7" y="22.3" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">9</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Skörd (ton/ha)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Kväve (kg/ha)</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="24.4" y1="0" x2="24.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="48.9" y1="0" x2="48.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="73.3" y1="0" x2="73.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="97.8" y1="0" x2="97.8" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="122.2" y1="0" x2="122.2" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="146.7" y1="0" x2="146.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="171.1" y1="0" x2="171.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="195.6" y1="0" x2="195.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-36" x2="220" y2="-36" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-72" x2="220" y2="-72" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-108" x2="220" y2="-108" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-144" x2="220" y2="-144" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="24.4" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="48.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="73.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="97.8" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="122.2" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="146.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="171.1" y="20" font-size="17" text-anchor="middle" fill="#1d2733">7</text><text x="195.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="-7" y="-30.5" font-size="17" text-anchor="end" fill="#1d2733">50</text><text x="-7" y="-66.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-102.5" font-size="17" text-anchor="end" fill="#1d2733">150</text><text x="-7" y="-138.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">250</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">mån</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">kg</text><circle cx="24.4" cy="-43.2" r="4.6" fill="#1f5fa8"/><circle cx="48.9" cy="-61.2" r="4.6" fill="#1f5fa8"/><circle cx="73.3" cy="-86.4" r="4.6" fill="#1f5fa8"/><circle cx="122.2" cy="-126" r="4.6" fill="#1f5fa8"/><circle cx="146.7" cy="-140.4" r="4.6" fill="#1f5fa8"/><circle cx="195.6" cy="-165.6" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -773,73 +495,38 @@ variant: natur
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
 **Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 75$ i trendlinjens formel:
+**b)** Vi sätter in $x = 4$ i formeln:
 
-$$ y = 0{,}036 \cdot 75 + 2{,}8 = 5{,}5 $$
+$$
+y = 25 \cdot 4 + 40
+$$
 
-**Svar:** Cirka 5,5 ton per hektar
+$$
+y = 100 + 40
+$$
 
-**c)** Kväve är näring som växterna behöver för att växa.
+$$
+y = 140
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 140 kg
+
+**c)** Mätvärdena går från 1 till 8 månader. 60 månader ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 60 månader ligger utanför mätvärdena
 :::
 :::
 
 ::: variant restaurang
-**En restaurang antecknade under sex dagar utetemperaturen och hur många portioner soppa som såldes. Trendlinjen för punkterna har formeln $y = -2 \cdot x + 70$.<br>a) Vilken sorts korrelation finns mellan temperaturen och antalet sålda soppor?<br>b) Använd trendlinjen för att uppskatta antalet sålda soppor vid 8 °C.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En restaurang antecknade hur mycket soppa som såldes under sex dagar. Diagrammet visar temperaturen ute, $x$ °C, och antalet portioner soppa, $y$ st. Trendlinjen är $y = 70 - 2x$.<br>a) Vilken sorts korrelation finns mellan temperaturen och antalet portioner?<br>b) Uppskatta hur många portioner som säljs när det är 10 °C.<br>c) Går det att lita på trendlinjen för en dag när det är 40 °C? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln temperatur (°c) och på y-axeln sålda soppor. Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="142.2" x2="250" y2="142.2" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="124.4" x2="250" y2="124.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="106.7" x2="250" y2="106.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="88.9" x2="250" y2="88.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="71.1" x2="250" y2="71.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="53.3" x2="250" y2="53.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="35.6" x2="250" y2="35.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="17.8" x2="250" y2="17.8" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="17.8" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="32" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="53.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="71.1" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="88.9" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="106.7" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−10</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−5</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">15</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">25</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="146.7" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="-7" y="128.9" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="111.2" font-size="13" text-anchor="end" fill="#1d2733">30</text>
-<text x="-7" y="93.4" font-size="13" text-anchor="end" fill="#1d2733">40</text>
-<text x="-7" y="75.6" font-size="13" text-anchor="end" fill="#1d2733">50</text>
-<text x="-7" y="57.8" font-size="13" text-anchor="end" fill="#1d2733">60</text>
-<text x="-7" y="40.1" font-size="13" text-anchor="end" fill="#1d2733">70</text>
-<text x="-7" y="22.3" font-size="13" text-anchor="end" fill="#1d2733">80</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">90</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Sålda soppor</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Temperatur (°C)</text>
+<svg viewBox="-32.3 -219 282.3 247" width="409" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar nedåt.">
+<line x1="22" y1="0" x2="22" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="44" y1="0" x2="44" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="66" y1="0" x2="66" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="88" y1="0" x2="88" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="132" y1="0" x2="132" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="154" y1="0" x2="154" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="176" y1="0" x2="176" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="198" y1="0" x2="198" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-25.7" x2="220" y2="-25.7" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-51.4" x2="220" y2="-51.4" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-77.1" x2="220" y2="-77.1" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-102.9" x2="220" y2="-102.9" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-128.6" x2="220" y2="-128.6" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-154.3" x2="220" y2="-154.3" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="44" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="88" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="132" y="20" font-size="17" text-anchor="middle" fill="#1d2733">12</text><text x="176" y="20" font-size="17" text-anchor="middle" fill="#1d2733">16</text><text x="-7" y="-20.2" font-size="17" text-anchor="end" fill="#1d2733">10</text><text x="-7" y="-45.9" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-71.6" font-size="17" text-anchor="end" fill="#1d2733">30</text><text x="-7" y="-97.4" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-123.1" font-size="17" text-anchor="end" fill="#1d2733">50</text><text x="-7" y="-148.8" font-size="17" text-anchor="end" fill="#1d2733">60</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">70</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">°C</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">st</text><circle cx="22" cy="-159.4" r="4.6" fill="#1f5fa8"/><circle cx="44" cy="-164.6" r="4.6" fill="#1f5fa8"/><circle cx="88" cy="-149.1" r="4.6" fill="#1f5fa8"/><circle cx="132" cy="-113.1" r="4.6" fill="#1f5fa8"/><circle cx="165" cy="-108" r="4.6" fill="#1f5fa8"/><circle cx="209" cy="-77.1" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -849,71 +536,38 @@ variant: restaurang
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar nedåt.
 
 **Svar:** Stark negativ korrelation
 
-**b)** Sätt in $x = 8$ i trendlinjens formel:
+**b)** Vi sätter in $x = 10$ i formeln:
 
-$$ y = -2 \cdot 8 + 70 = 54 $$
+$$
+y = 70 - 2 \cdot 10
+$$
 
-**Svar:** Cirka 54 portioner
+$$
+y = 70 - 20
+$$
 
-**c)** När det är kallt vill fler äta något varmt.
+$$
+y = 50
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 50 portioner
+
+**c)** Mätvärdena går från 2 °C till 19 °C. 40 °C ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 40 °C ligger utanför mätvärdena
 :::
 :::
 
 ::: variant vvs
-**En fastighetsskötare antecknade sex dygn utetemperaturen och hur mycket fjärrvärme ett hyreshus använde. Trendlinjen för punkterna har formeln $y = -0{,}2 \cdot x + 5$.<br>a) Vilken sorts korrelation finns mellan utetemperaturen och fjärrvärmen?<br>b) Använd trendlinjen för att uppskatta fjärrvärmen i MWh vid −8 °C.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En villa värms med fjärrvärme. Diagrammet visar för sex dygn temperaturen ute, $x$ °C, och hur mycket värme huset använde, $y$ kWh. Trendlinjen är $y = 90 - 5x$.<br>a) Vilken sorts korrelation finns mellan temperaturen och värmen?<br>b) Uppskatta hur mycket värme huset använder ett dygn när det är 6 °C.<br>c) Går det att lita på trendlinjen för ett dygn när det är 25 °C? Förklara.**
 
 ::: figur
-<svg viewBox="-17 -20.4 286 222.2" width="418" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln temperatur (°c) och på y-axeln fjärrvärme (mwh). Punkterna ligger nära en linje som lutar nedåt.">
-<line x1="0" y1="140" x2="250" y2="140" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="120" x2="250" y2="120" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="100" x2="250" y2="100" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="80" x2="250" y2="80" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="60" x2="250" y2="60" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="40" x2="250" y2="40" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="20" x2="250" y2="20" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="16" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="38" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="60" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="80" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="100" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="120" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−15</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−10</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">−5</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">5</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">15</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">20</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="144.5" font-size="13" text-anchor="end" fill="#1d2733">1</text>
-<text x="-7" y="124.5" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="104.5" font-size="13" text-anchor="end" fill="#1d2733">3</text>
-<text x="-7" y="84.5" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="64.5" font-size="13" text-anchor="end" fill="#1d2733">5</text>
-<text x="-7" y="44.5" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="24.5" font-size="13" text-anchor="end" fill="#1d2733">7</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Fjärrvärme (MWh)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Temperatur (°C)</text>
+<svg viewBox="-49.3 -219 299.3 247" width="434" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar nedåt.">
+<line x1="31.4" y1="0" x2="31.4" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="62.9" y1="0" x2="62.9" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="94.3" y1="0" x2="94.3" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="125.7" y1="0" x2="125.7" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="157.1" y1="0" x2="157.1" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="188.6" y1="0" x2="188.6" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-36" x2="220" y2="-36" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-72" x2="220" y2="-72" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-108" x2="220" y2="-108" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-144" x2="220" y2="-144" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="31.4" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="62.9" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="94.3" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="125.7" y="20" font-size="17" text-anchor="middle" fill="#1d2733">8</text><text x="157.1" y="20" font-size="17" text-anchor="middle" fill="#1d2733">10</text><text x="188.6" y="20" font-size="17" text-anchor="middle" fill="#1d2733">12</text><text x="-7" y="-30.5" font-size="17" text-anchor="end" fill="#1d2733">20</text><text x="-7" y="-66.5" font-size="17" text-anchor="end" fill="#1d2733">40</text><text x="-7" y="-102.5" font-size="17" text-anchor="end" fill="#1d2733">60</text><text x="-7" y="-138.5" font-size="17" text-anchor="end" fill="#1d2733">80</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">°C</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">kWh</text><circle cx="15.7" cy="-149.4" r="4.6" fill="#1f5fa8"/><circle cx="47.1" cy="-138.6" r="4.6" fill="#1f5fa8"/><circle cx="62.9" cy="-122.4" r="4.6" fill="#1f5fa8"/><circle cx="125.7" cy="-97.2" r="4.6" fill="#1f5fa8"/><circle cx="157.1" cy="-75.6" r="4.6" fill="#1f5fa8"/><circle cx="188.6" cy="-46.8" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -923,77 +577,38 @@ variant: vvs
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar nedåt. När det ena ökar minskar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar nedåt.
 
 **Svar:** Stark negativ korrelation
 
-**b)** Sätt in $x = −8$ i trendlinjens formel:
+**b)** Vi sätter in $x = 6$ i formeln:
 
-$$ y = -0{,}2 \cdot (-8) + 5 = 6{,}6 $$
+$$
+y = 90 - 5 \cdot 6
+$$
 
-**Svar:** Cirka 6,6 MWh
+$$
+y = 90 - 30
+$$
 
-**c)** När det är kallt går det åt mer värme.
+$$
+y = 60
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 60 kWh
+
+**c)** Mätvärdena går från 1 °C till 12 °C. 25 °C ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, 25 °C ligger utanför mätvärdena
 :::
 :::
 
 ::: variant vard
-**En fysioterapeut mätte hur mycket kraften i benmusklerna minskade hos sex patienter som legat olika många dagar i sängen. Trendlinjen för punkterna har formeln $y = 1{,}5 \cdot x$.<br>a) Vilken sorts korrelation finns mellan antalet dagar i sängen och den minskade kraften?<br>b) Använd trendlinjen för att uppskatta hur många procent kraften minskat efter 7 dagar.<br>c) Är det troligt att det finns ett orsakssamband? Motivera.**
+**En fysioterapeut följde en patient som opererat höften. Diagrammet visar antalet dagar efter operationen, $x$ dagar, och hur långt patienten gick, $y$ m. Trendlinjen är $y = 50x + 20$.<br>a) Vilken sorts korrelation finns mellan antalet dagar och sträckan?<br>b) Uppskatta hur långt patienten gick dag 4.<br>c) Går det att lita på trendlinjen för dag 200? Förklara.**
 
 ::: figur
-<svg viewBox="-24 -20.4 293 222.2" width="428" height="325" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. På x-axeln dagar i sängen och på y-axeln minskad kraft (%). Punkterna ligger nära en linje som lutar uppåt.">
-<line x1="0" y1="145.5" x2="250" y2="145.5" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="130.9" x2="250" y2="130.9" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="116.4" x2="250" y2="116.4" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="101.8" x2="250" y2="101.8" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="87.3" x2="250" y2="87.3" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="72.7" x2="250" y2="72.7" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="58.2" x2="250" y2="58.2" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="43.6" x2="250" y2="43.6" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="29.1" x2="250" y2="29.1" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="14.5" x2="250" y2="14.5" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="0" y1="0" x2="250" y2="0" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="35.7" y1="0" x2="35.7" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="71.4" y1="0" x2="71.4" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="107.1" y1="0" x2="107.1" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="142.9" y1="0" x2="142.9" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="178.6" y1="0" x2="178.6" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="214.3" y1="0" x2="214.3" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<line x1="250" y1="0" x2="250" y2="160" stroke="rgba(31,37,48,0.15)" stroke-width="1" stroke-linecap="butt"/>
-<circle cx="35.7" cy="138.2" r="3.6" fill="#2b5ca8"/>
-<circle cx="71.4" cy="116.4" r="3.6" fill="#2b5ca8"/>
-<circle cx="107.1" cy="87.3" r="3.6" fill="#2b5ca8"/>
-<circle cx="142.9" cy="72.7" r="3.6" fill="#2b5ca8"/>
-<circle cx="178.6" cy="50.9" r="3.6" fill="#2b5ca8"/>
-<circle cx="214.3" cy="21.8" r="3.6" fill="#2b5ca8"/>
-<line x1="0" y1="160" x2="256" y2="160" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="266,160 256,155.5 256,164.5" fill="#1f2530"/>
-<line x1="0" y1="160" x2="0" y2="-6" stroke="#1f2530" stroke-width="1.6" stroke-linecap="butt"/>
-<polygon points="0,-16 -4.5,-6 4.5,-6" fill="#1f2530"/>
-<text x="0" y="177" font-size="13" text-anchor="middle" fill="#1d2733">0</text>
-<text x="35.7" y="177" font-size="13" text-anchor="middle" fill="#1d2733">2</text>
-<text x="71.4" y="177" font-size="13" text-anchor="middle" fill="#1d2733">4</text>
-<text x="107.1" y="177" font-size="13" text-anchor="middle" fill="#1d2733">6</text>
-<text x="142.9" y="177" font-size="13" text-anchor="middle" fill="#1d2733">8</text>
-<text x="178.6" y="177" font-size="13" text-anchor="middle" fill="#1d2733">10</text>
-<text x="214.3" y="177" font-size="13" text-anchor="middle" fill="#1d2733">12</text>
-<text x="250" y="177" font-size="13" text-anchor="middle" fill="#1d2733">14</text>
-<text x="-7" y="164.5" font-size="13" text-anchor="end" fill="#1d2733">0</text>
-<text x="-7" y="150" font-size="13" text-anchor="end" fill="#1d2733">2</text>
-<text x="-7" y="135.4" font-size="13" text-anchor="end" fill="#1d2733">4</text>
-<text x="-7" y="120.9" font-size="13" text-anchor="end" fill="#1d2733">6</text>
-<text x="-7" y="106.3" font-size="13" text-anchor="end" fill="#1d2733">8</text>
-<text x="-7" y="91.8" font-size="13" text-anchor="end" fill="#1d2733">10</text>
-<text x="-7" y="77.2" font-size="13" text-anchor="end" fill="#1d2733">12</text>
-<text x="-7" y="62.7" font-size="13" text-anchor="end" fill="#1d2733">14</text>
-<text x="-7" y="48.1" font-size="13" text-anchor="end" fill="#1d2733">16</text>
-<text x="-7" y="33.6" font-size="13" text-anchor="end" fill="#1d2733">18</text>
-<text x="-7" y="19" font-size="13" text-anchor="end" fill="#1d2733">20</text>
-<text x="-7" y="4.5" font-size="13" text-anchor="end" fill="#1d2733">22</text>
-<text x="9" y="-8" font-size="13" text-anchor="start" fill="#1d2733">Minskad kraft (%)</text>
-<text x="266" y="196" font-size="13" text-anchor="end" fill="#1d2733">Dagar i sängen</text>
+<svg viewBox="-41.5 -219 291.5 247" width="423" height="358" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Spridningsdiagram med sex punkter. Punkterna ligger nära en rät linje som lutar uppåt.">
+<line x1="27.5" y1="0" x2="27.5" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="55" y1="0" x2="55" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="82.5" y1="0" x2="82.5" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="110" y1="0" x2="110" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="137.5" y1="0" x2="137.5" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="165" y1="0" x2="165" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="192.5" y1="0" x2="192.5" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="220" y1="0" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-45" x2="220" y2="-45" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-90" x2="220" y2="-90" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-135" x2="220" y2="-135" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-180" x2="220" y2="-180" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="235" y2="0" stroke="#1d2733" stroke-width="2"/><polygon points="244,0 235,4.5 235,-4.5" fill="#1d2733"/><line x1="0" y1="0" x2="0" y2="-195" stroke="#1d2733" stroke-width="2"/><polygon points="0,-204 4.5,-195 -4.5,-195" fill="#1d2733"/><text x="27.5" y="20" font-size="17" text-anchor="middle" fill="#1d2733">1</text><text x="55" y="20" font-size="17" text-anchor="middle" fill="#1d2733">2</text><text x="82.5" y="20" font-size="17" text-anchor="middle" fill="#1d2733">3</text><text x="110" y="20" font-size="17" text-anchor="middle" fill="#1d2733">4</text><text x="137.5" y="20" font-size="17" text-anchor="middle" fill="#1d2733">5</text><text x="165" y="20" font-size="17" text-anchor="middle" fill="#1d2733">6</text><text x="-7" y="-39.5" font-size="17" text-anchor="end" fill="#1d2733">100</text><text x="-7" y="-84.5" font-size="17" text-anchor="end" fill="#1d2733">200</text><text x="-7" y="-129.5" font-size="17" text-anchor="end" fill="#1d2733">300</text><text x="-7" y="-174.5" font-size="17" text-anchor="end" fill="#1d2733">400</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1d2733">0</text><text x="244" y="-10" font-size="17" text-anchor="end" fill="#1d2733"><tspan font-style="italic">x</tspan></text><text x="246" y="20" font-size="17" text-anchor="end" fill="#1d2733">dagar</text><text x="10" y="-200" font-size="17" text-anchor="start" fill="#1d2733"><tspan font-style="italic">y</tspan></text><text x="-9" y="-200" font-size="17" text-anchor="end" fill="#1d2733">m</text><circle cx="27.5" cy="-22.5" r="4.6" fill="#1f5fa8"/><circle cx="55" cy="-58.5" r="4.6" fill="#1f5fa8"/><circle cx="82.5" cy="-81" r="4.6" fill="#1f5fa8"/><circle cx="137.5" cy="-126" r="4.6" fill="#1f5fa8"/><circle cx="165" cy="-148.5" r="4.6" fill="#1f5fa8"/><circle cx="192.5" cy="-157.5" r="4.6" fill="#1f5fa8"/>
 </svg>
 :::
 
@@ -1003,66 +618,104 @@ variant: vard
 :::
 
 ::: textlosning
-**a)** Punkterna ligger nära en rät linje som lutar uppåt. När det ena ökar ökar det andra.
+**a)** Punkterna ligger nära en rät linje som lutar uppåt.
 
 **Svar:** Stark positiv korrelation
 
-**b)** Sätt in $x = 7$ i trendlinjens formel:
+**b)** Vi sätter in $x = 4$ i formeln:
 
-$$ y = 1{,}5 \cdot 7 = 10{,}5 $$
+$$
+y = 50 \cdot 4 + 20
+$$
 
-**Svar:** Cirka 10,5 %
+$$
+y = 200 + 20
+$$
 
-**c)** Muskler som inte används blir svagare.
+$$
+y = 220
+$$
 
-**Svar:** Ja, det är troligt.
+**Svar:** Cirka 220 m
+
+**c)** Mätvärdena går från dag 1 till dag 7. Dag 200 ligger långt utanför, och där vet vi inte om punkterna följer samma linje.
+
+**Svar:** Nej, dag 200 ligger utanför mätvärdena
 :::
 :::
 :::
 
-Ibland är orsaken åt andra hållet än man först tror. Det kallas ett
-**omvänt orsakssamband**.
+## Korrelation och orsak
 
-::: exempel "Exempel 3 — Brandmännen och skadorna"
+En äldre bil är mer sliten, och därför är den billigare. Här är åldern en orsak till
+priset. Det kallas **kausalitet** eller **orsakssamband**.
+
+Men en korrelation visar inte att det finns ett orsakssamband. Månader när det säljs mycket
+glass sker det också många drunkningsolyckor. Det är inte glassen som är farlig. När det är
+varmt köper fler glass, och då är det också fler som badar.
+
+::: figur
+<svg viewBox="-4 -4 304 238" width="440" height="344" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, sans-serif" role="img" aria-label="Pilar visar vad som påverkar vad. Varmt väder gör att mer glass säljs. Varmt väder gör också att fler badar, och då sker fler drunkningsolyckor. Mellan glassen och olyckorna finns ingen pil, för glassen är ingen orsak.">
+<rect x="88" y="0" width="124" height="44" rx="8" fill="#fbe6b8" stroke="#1d2733" stroke-width="1.5"/><text x="150" y="27.5" font-size="15" text-anchor="middle" fill="#1d2733">Varmt väder</text><line x1="263" y1="22" x2="269" y2="22" stroke="#d9961a" stroke-width="2.2"/><line x1="258.6" y1="32.6" x2="262.8" y2="36.8" stroke="#d9961a" stroke-width="2.2"/><line x1="248" y1="37" x2="248" y2="43" stroke="#d9961a" stroke-width="2.2"/><line x1="237.4" y1="32.6" x2="233.2" y2="36.8" stroke="#d9961a" stroke-width="2.2"/><line x1="233" y1="22" x2="227" y2="22" stroke="#d9961a" stroke-width="2.2"/><line x1="237.4" y1="11.4" x2="233.2" y2="7.2" stroke="#d9961a" stroke-width="2.2"/><line x1="248" y1="7" x2="248" y2="1" stroke="#d9961a" stroke-width="2.2"/><line x1="258.6" y1="11.4" x2="262.8" y2="7.2" stroke="#d9961a" stroke-width="2.2"/><circle cx="248" cy="22" r="10.5" fill="#f0b429"/><rect x="0" y="88" width="124" height="44" rx="8" fill="#f8dfe3" stroke="#1d2733" stroke-width="1.5"/><text x="62" y="106" font-size="15" text-anchor="middle" fill="#1d2733">Mer glass</text><text x="62" y="124" font-size="15" text-anchor="middle" fill="#1d2733">säljs</text><rect x="172" y="88" width="124" height="44" rx="8" fill="#d8e8f5" stroke="#1d2733" stroke-width="1.5"/><text x="234" y="115.5" font-size="15" text-anchor="middle" fill="#1d2733">Fler badar</text><rect x="172" y="176" width="124" height="44" rx="8" fill="#d8e8f5" stroke="#1d2733" stroke-width="1.5"/><text x="234" y="194" font-size="15" text-anchor="middle" fill="#1d2733">Fler drunk-</text><text x="234" y="212" font-size="15" text-anchor="middle" fill="#1d2733">ningsolyckor</text><line x1="120" y1="46" x2="88.2" y2="79.5" stroke="#1d2733" stroke-width="2"/><polygon points="82,86 84.9,76.4 91.5,82.6" fill="#1d2733"/><line x1="180" y1="46" x2="210" y2="79.3" stroke="#1d2733" stroke-width="2"/><polygon points="216,86 206.6,82.3 213.3,76.3" fill="#1d2733"/><line x1="234" y1="134" x2="234" y2="165" stroke="#1d2733" stroke-width="2"/><polygon points="234,174 229.5,165 238.5,165" fill="#1d2733"/><line x1="62" y1="134" x2="62" y2="198" stroke="#b3372b" stroke-width="2" stroke-dasharray="6 4"/><line x1="62" y1="198" x2="168" y2="198" stroke="#b3372b" stroke-width="2" stroke-dasharray="6 4"/><line x1="103" y1="190" x2="119" y2="206" stroke="#b3372b" stroke-width="2.6"/><line x1="119" y1="190" x2="103" y2="206" stroke="#b3372b" stroke-width="2.6"/><text x="84" y="226" font-size="15" text-anchor="middle" fill="#b3372b">ingen orsak</text>
+</svg>
+:::
+
+Värmen påverkar alltså båda. Då är sambandet mellan glassen och olyckorna ett **skensamband**.
+
+::: formel "Vad kan en korrelation bero på?"
+- **Orsakssamband**: den ena saken orsakar den andra.
+- **Orsaken går åt andra hållet**: det är den andra saken som orsakar den första.
+- **Skensamband**: något tredje påverkar båda.
+- **Slumpen**: det ser ut som ett samband, ofta för att mätvärdena är få.
+:::
+
+::: exempel "Exempel 3 — Vad är orsaken? (Avancerad)"
 hjälpmedel: utan
-**I en undersökning av bränder såg man att ju fler brandmän som kom till en brand, desto större blev skadorna.<br>a) Är det en positiv eller negativ korrelation?<br>b) Blir skadorna större för att fler brandmän kommer? Förklara.**
+**Det finns en positiv korrelation i alla tre fallen. Vilken är den troligaste förklaringen?<br>a) Ju längre du kör en bil, desto mer bränsle går det åt.<br>b) Ju fler brandmän som skickas till en brand, desto större blir skadorna.<br>c) Vägar med fartkameror har haft fler olyckor än andra vägar.**
 
 ::: handskrift
-typ: ma1a-brandman
+typ: ma1a-orsak
 :::
 
 ::: textlosning
-**a)** När antalet brandmän ökar, ökar också skadorna.
+**a)** Motorn förbrukar bränsle hela tiden som bilen kör. Den längre sträckan är orsaken.
 
-**Svar:** Positiv korrelation
+**Svar:** Ett orsakssamband
 
-**b)** Det är brandens storlek som avgör båda. En stor brand gör stora
-skador, och till en stor brand skickas många brandmän.
+**b)** Brandmännen orsakar inte skadorna. En stor brand ger stora skador, och till en stor brand skickas många brandmän. Brandens storlek påverkar båda.
 
-**Svar:** Nej. En stor brand ger både stora skador och många brandmän.
+**Svar:** Ett skensamband
+
+**c)** Kamerorna sätts upp på vägar där risken för olyckor är hög. Det är alltså olyckorna som är orsak till kamerorna, inte tvärtom.
+
+**Svar:** Orsaken går åt andra hållet
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Spridningsdiagram"
-- Varje punkt är ett par av mätvärden.
-- Punkter längs en linje visar en korrelation.
+- Varje punkt är två mätvärden som hör ihop.
+- **Korrelation**: punkterna följer en rät linje.
+- Följer de ingen linje finns ingen korrelation.
 :::
 
-::: sampunkt "Sorter av korrelation"
-- Positiv: linjen lutar uppåt.
-- Negativ: linjen lutar nedåt.
-- Stark: tätt längs linjen. Svag: spritt.
+::: sampunkt "Beskriv korrelationen"
+- **Positiv**: linjen lutar uppåt.
+- **Negativ**: linjen lutar nedåt.
+- **Stark**: punkterna ligger nära linjen.
+- **Svag**: punkterna är spridda kring linjen.
 :::
 
 ::: sampunkt "Trendlinje"
-- Sätt in $x$ i formeln för att uppskatta $y$.
-- Gäller bara inom mätområdet.
+- Den räta linje som passar bäst till punkterna.
+- Uppskatta: sätt in $x$ i formeln och svara med ”cirka”.
+- Gäller bara där det finns mätvärden.
 :::
 
-::: sampunkt "Kausalitet"
-- Orsakssamband: den ena orsakar den andra.
-- Korrelation är inte alltid kausalitet.
-- Skensamband: båda beror på en tredje faktor.
+::: sampunkt "Samband och orsak"
+- **Kausalitet**: den ena saken orsakar den andra.
+- En korrelation visar inte att det finns en orsak.
+- **Skensamband**: något tredje påverkar båda.
+- Orsaken kan också gå åt andra hållet.
 :::
 :::

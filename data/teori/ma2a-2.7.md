@@ -9,26 +9,51 @@ section: '2.7'
 
 # Problemlösning med ekvationssystem
 
-Många vardagsproblem har två okända tal: hur många av två sorter som
-såldes, vad en fast avgift och ett pris per enhet är, eller hur lång och
-bred en rektangel är. Med två villkor i texten går det att ställa upp ett
-ekvationssystem.
+I ett kafé kostar två smörgåsar och en juice 115 kr. En smörgås och en juice kostar 70 kr.
+Vad kostar en smörgås, och vad kostar en juice?
 
-::: formel "Arbetsgång för textuppgifter"
-1. Bestäm vad $x$ och $y$ står för, och skriv det.
-2. Översätt de två villkoren i texten till två ekvationer.
-3. Lös systemet med substitution eller addition.
-4. Svara på frågan i ord, och pröva att svaret stämmer med texten.
+::: figur
+<svg viewBox="0 0 276 135" width="345" height="169" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två köp. Två smörgåsar och en juice kostar 115 kronor. En smörgås och en juice kostar 70 kronor."><g transform="translate(3 14)"><path d="M5 31 h46 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-4 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/><path d="M0 31 q4 -7 9 -2 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q4 -4 7 2 q-2 5 -7 3 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-6 2 -9 -3 z" fill="#7fb04a" stroke="#4f7a26" stroke-width="1"/><path d="M3 23 h50 l-4 5 h-8 l-5 5 l-6 -5 h-24 z" fill="#f6cf57" stroke="#b98f1b" stroke-width="1"/><rect x="3" y="19" width="50" height="5" rx="2.5" fill="#d9574a" stroke="#97332a" stroke-width="1"/><path d="M5 6 h46 a4 4 0 0 1 4 4 v5 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-5 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/></g><text x="66" y="45" font-size="16" text-anchor="middle" fill="#1f2530">+</text><g transform="translate(73 14)"><path d="M5 31 h46 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-4 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/><path d="M0 31 q4 -7 9 -2 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q4 -4 7 2 q-2 5 -7 3 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-6 2 -9 -3 z" fill="#7fb04a" stroke="#4f7a26" stroke-width="1"/><path d="M3 23 h50 l-4 5 h-8 l-5 5 l-6 -5 h-24 z" fill="#f6cf57" stroke="#b98f1b" stroke-width="1"/><rect x="3" y="19" width="50" height="5" rx="2.5" fill="#d9574a" stroke="#97332a" stroke-width="1"/><path d="M5 6 h46 a4 4 0 0 1 4 4 v5 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-5 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/></g><text x="136" y="45" font-size="16" text-anchor="middle" fill="#1f2530">+</text><g transform="translate(144 14)"><path d="M22 6 L27 -10 L35 -12" fill="none" stroke="#c23b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 0 L30 0 L26.5 43 L7.5 43 Z" fill="#eef4f7" stroke="#1f2530" stroke-width="1.3"/><path d="M5 10 L29.2 10 L26.7 41.5 L7.4 41.5 Z" fill="#f59a2c"/><ellipse cx="17.1" cy="10" rx="12" ry="1.9" fill="#fbb75c"/><path d="M9 15 L11 36" stroke="#ffd79a" stroke-width="2.2" stroke-linecap="round"/></g><text x="190" y="45" font-size="16" text-anchor="middle" fill="#1f2530">=</text><text x="202" y="45" font-size="16" text-anchor="start" fill="#1f2530">115 kr</text><line x1="3" y1="68" x2="273" y2="68" stroke="#1f2530" stroke-opacity="0.18"/><g transform="translate(73 90)"><path d="M5 31 h46 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-4 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/><path d="M0 31 q4 -7 9 -2 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q5 -7 10 0 q4 -4 7 2 q-2 5 -7 3 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-5 4 -10 0 q-6 2 -9 -3 z" fill="#7fb04a" stroke="#4f7a26" stroke-width="1"/><path d="M3 23 h50 l-4 5 h-8 l-5 5 l-6 -5 h-24 z" fill="#f6cf57" stroke="#b98f1b" stroke-width="1"/><rect x="3" y="19" width="50" height="5" rx="2.5" fill="#d9574a" stroke="#97332a" stroke-width="1"/><path d="M5 6 h46 a4 4 0 0 1 4 4 v5 a4 4 0 0 1 -4 4 h-46 a4 4 0 0 1 -4 -4 v-5 a4 4 0 0 1 4 -4 z" fill="#f3dcae" stroke="#a8702f" stroke-width="2"/></g><text x="136" y="122" font-size="16" text-anchor="middle" fill="#1f2530">+</text><g transform="translate(144 90)"><path d="M22 6 L27 -10 L35 -12" fill="none" stroke="#c23b3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 0 L30 0 L26.5 43 L7.5 43 Z" fill="#eef4f7" stroke="#1f2530" stroke-width="1.3"/><path d="M5 10 L29.2 10 L26.7 41.5 L7.4 41.5 Z" fill="#f59a2c"/><ellipse cx="17.1" cy="10" rx="12" ry="1.9" fill="#fbb75c"/><path d="M9 15 L11 36" stroke="#ffd79a" stroke-width="2.2" stroke-linecap="round"/></g><text x="190" y="122" font-size="16" text-anchor="middle" fill="#1f2530">=</text><text x="202" y="122" font-size="16" text-anchor="start" fill="#1f2530">70 kr</text></svg>
 :::
 
-En lösning måste också vara rimlig. Antal personer och föremål är hela
-tal, och längder och priser är positiva. Får man något annat har det ofta
-blivit fel i uppställningen.
+Här är det två priser du inte vet. Då räcker det inte med en ekvation. Du behöver två, och
+texten ger dem. Låt $x$ vara priset för en smörgås och $y$ priset för en juice, i kronor:
 
-::: exempel "Exempel 1 — Två sorter"
+$$
+\begin{cases} 2x + y = 115 & (1) \\ x + y = 70 & (2) \end{cases}
+$$
+
+I det första köpet är det en smörgås mer, och det kostar 45 kr mer. En smörgås kostar alltså
+45 kr, och en juice kostar $70 - 45 = 25$ kr. Ofta går det inte att se svaret så lätt. Då löser
+du systemet med substitutionsmetoden eller additionsmetoden.
+
+::: formel "Lösa ett problem med ett ekvationssystem"
+1. **Bestäm vad $x$ och $y$ står för** och skriv ut enheten.
+2. **Leta upp två saker som texten säger** om $x$ och $y$.
+3. **Skriv en ekvation för varje sak.** Båda leden ska ha samma enhet: antal är lika med antal, kronor är lika med kronor.
+4. **Lös ekvationssystemet.**
+5. **Kontrollera** mot texten och svara med ord och enhet.
+:::
+
+## Från text till ekvation
+
+Så här kan vanliga meningar skrivas som ekvationer:
+
+| Text | Ekvation |
+|---|---|
+| Talen är tillsammans 30. | $x + y = 30$ |
+| $x$ är 4 mer än $y$. | $x = y + 4$ |
+| $x$ är tre gånger så stort som $y$. | $x = 3y$ |
+| $x$ pennor för 5 kr styck och $y$ block för 20 kr styck kostar 90 kr. | $5x + 20y = 90$ |
+| En fast avgift på $x$ kr och 3 timmar för $y$ kr per timme kostar 900 kr. | $x + 3y = 900$ |
+
+Se upp med ”4 mer än”. Det är $y$ som är minst, så det är till $y$ du ska lägga 4. Testa med två
+tal: 10 är 4 mer än 6, och $10 = 6 + 4$.
+
+::: exempel "Exempel 1 — Två sorter (Mellan)"
 hjälpmedel: utan
 ::: variant standard
-**En skolklass säljer biljetter till en konsert. En vuxenbiljett kostar 250 kr och en ungdomsbiljett 150 kr. De säljer 40 biljetter för sammanlagt 7 600 kr. Hur många vuxenbiljetter och hur många ungdomsbiljetter sålde de?**
+**En skolteater säljer vuxenbiljetter för 90 kr och barnbiljetter för 50 kr. En kväll säljs 40 biljetter för sammanlagt 2 480 kr. Hur många biljetter säljs av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -36,40 +61,74 @@ variant: standard
 :::
 
 ::: textlosning
-Låt $x$ vara antalet vuxenbiljetter och $y$ antalet ungdomsbiljetter:
+Låt $x$ vara antalet vuxenbiljetter och $y$ antalet barnbiljetter.
 
-$$ \begin{cases} x + y = 40 & (1) \\ 250x + 150y = 7\,600 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 40, och priset är sammanlagt 2 480 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 40 & (1) \\ 90x + 50y = 2\,480 & (2) \end{cases}
+$$
 
-$$ y = 40 - x \qquad (3) $$
+I ekvation (1), $x + y = 40$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $250x + 150y = 7\,600$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 40 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 250x + 150(40 - x) = 7\,600 $$
+$$
+y = 40 - x \qquad (3)
+$$
 
-$$ 250x + 6\,000 - 150x = 7\,600 $$
+Detta i ekvation (2), $90x + 50y = 2\,480$, ger
 
-$$ 100x + 6\,000 = 7\,600 $$
+$$
+90x + 50(40 - x) = 2\,480
+$$
 
-Vi subtraherar 6 000 i båda led:
+Vi multiplicerar in 50 i parentesen och samlar *x*-termerna:
 
-$$ 100x = 1\,600 $$
+$$
+90x + 2\,000 - 50x = 2\,480
+$$
 
-Vi dividerar båda led med 100:
+$$
+40x + 2\,000 = 2\,480
+$$
 
-$$ x = 16 $$
+Vi subtraherar 2 000 i båda led:
+
+$$
+40x + 2\,000 \mathbin{\mathbf{-}} \mathbf{2\,000} = 2\,480 \mathbin{\mathbf{-}} \mathbf{2\,000}
+$$
+
+$$
+40x = 480
+$$
+
+Vi dividerar båda led med 40:
+
+$$
+\dfrac{40x}{\mathbf{40}} = \dfrac{480}{\mathbf{40}}
+$$
+
+$$
+x = 12
+$$
 
 Detta i ekvation (3), $y = 40 - x$, ger
 
-$$ y = 40 - 16 = 24 $$
+$$
+y = 40 - 12 = 28
+$$
 
-**Svar:** 16 vuxenbiljetter och 24 ungdomsbiljetter.
+Kontroll: $12 + 28 = 40$ och $90 \cdot 12 + 50 \cdot 28 = 1\,080 + 1\,400 = 2\,480$. Båda ekvationerna stämmer.
+
+**Svar:** 12 vuxenbiljetter och 28 barnbiljetter
 :::
 :::
 
 ::: variant barn
-**En förskola köper pussel för 120 kr styck och bilderböcker för 80 kr styck. De köper 25 saker för sammanlagt 2 440 kr. Hur många pussel och hur många bilderböcker köper de?**
+**En förskola köper pussel för 90 kr styck och kritaskar för 40 kr styck. Det blir 20 saker för sammanlagt 1 200 kr. Hur många köper förskolan av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -77,40 +136,74 @@ variant: barn
 :::
 
 ::: textlosning
-Låt $x$ vara antalet pussel och $y$ antalet bilderböcker:
+Låt $x$ vara antalet pussel och $y$ antalet kritaskar.
 
-$$ \begin{cases} x + y = 25 & (1) \\ 120x + 80y = 2\,440 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 20, och priset är sammanlagt 1 200 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 20 & (1) \\ 90x + 40y = 1\,200 & (2) \end{cases}
+$$
 
-$$ y = 25 - x \qquad (3) $$
+I ekvation (1), $x + y = 20$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $120x + 80y = 2\,440$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 20 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 120x + 80(25 - x) = 2\,440 $$
+$$
+y = 20 - x \qquad (3)
+$$
 
-$$ 120x + 2\,000 - 80x = 2\,440 $$
+Detta i ekvation (2), $90x + 40y = 1\,200$, ger
 
-$$ 40x + 2\,000 = 2\,440 $$
+$$
+90x + 40(20 - x) = 1\,200
+$$
 
-Vi subtraherar 2 000 i båda led:
+Vi multiplicerar in 40 i parentesen och samlar *x*-termerna:
 
-$$ 40x = 440 $$
+$$
+90x + 800 - 40x = 1\,200
+$$
 
-Vi dividerar båda led med 40:
+$$
+50x + 800 = 1\,200
+$$
 
-$$ x = 11 $$
+Vi subtraherar 800 i båda led:
 
-Detta i ekvation (3), $y = 25 - x$, ger
+$$
+50x + 800 \mathbin{\mathbf{-}} \mathbf{800} = 1\,200 \mathbin{\mathbf{-}} \mathbf{800}
+$$
 
-$$ y = 25 - 11 = 14 $$
+$$
+50x = 400
+$$
 
-**Svar:** 11 pussel och 14 bilderböcker.
+Vi dividerar båda led med 50:
+
+$$
+\dfrac{50x}{\mathbf{50}} = \dfrac{400}{\mathbf{50}}
+$$
+
+$$
+x = 8
+$$
+
+Detta i ekvation (3), $y = 20 - x$, ger
+
+$$
+y = 20 - 8 = 12
+$$
+
+Kontroll: $8 + 12 = 20$ och $90 \cdot 8 + 40 \cdot 12 = 720 + 480 = 1\,200$. Båda ekvationerna stämmer.
+
+**Svar:** 8 pussel och 12 kritaskar
 :::
 :::
 
 ::: variant bygg
-**En byggfirma köper plankor för 60 kr styck och reglar för 35 kr styck. Firman köper 50 stycken för sammanlagt 2 250 kr. Hur många plankor och hur många reglar köper firman?**
+**Ett bygglag köper trallbrädor för 90 kr styck och reglar för 60 kr styck. Det blir 30 stycken för sammanlagt 2 220 kr. Hur många köper laget av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -118,40 +211,74 @@ variant: bygg
 :::
 
 ::: textlosning
-Låt $x$ vara antalet plankor och $y$ antalet reglar:
+Låt $x$ vara antalet trallbrädor och $y$ antalet reglar.
 
-$$ \begin{cases} x + y = 50 & (1) \\ 60x + 35y = 2\,250 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 30, och priset är sammanlagt 2 220 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 30 & (1) \\ 90x + 60y = 2\,220 & (2) \end{cases}
+$$
 
-$$ y = 50 - x \qquad (3) $$
+I ekvation (1), $x + y = 30$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $60x + 35y = 2\,250$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 30 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 60x + 35(50 - x) = 2\,250 $$
+$$
+y = 30 - x \qquad (3)
+$$
 
-$$ 60x + 1\,750 - 35x = 2\,250 $$
+Detta i ekvation (2), $90x + 60y = 2\,220$, ger
 
-$$ 25x + 1\,750 = 2\,250 $$
+$$
+90x + 60(30 - x) = 2\,220
+$$
 
-Vi subtraherar 1 750 i båda led:
+Vi multiplicerar in 60 i parentesen och samlar *x*-termerna:
 
-$$ 25x = 500 $$
+$$
+90x + 1\,800 - 60x = 2\,220
+$$
 
-Vi dividerar båda led med 25:
+$$
+30x + 1\,800 = 2\,220
+$$
 
-$$ x = 20 $$
+Vi subtraherar 1 800 i båda led:
 
-Detta i ekvation (3), $y = 50 - x$, ger
+$$
+30x + 1\,800 \mathbin{\mathbf{-}} \mathbf{1\,800} = 2\,220 \mathbin{\mathbf{-}} \mathbf{1\,800}
+$$
 
-$$ y = 50 - 20 = 30 $$
+$$
+30x = 420
+$$
 
-**Svar:** 20 plankor och 30 reglar.
+Vi dividerar båda led med 30:
+
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{420}{\mathbf{30}}
+$$
+
+$$
+x = 14
+$$
+
+Detta i ekvation (3), $y = 30 - x$, ger
+
+$$
+y = 30 - 14 = 16
+$$
+
+Kontroll: $14 + 16 = 30$ och $90 \cdot 14 + 60 \cdot 16 = 1\,260 + 960 = 2\,220$. Båda ekvationerna stämmer.
+
+**Svar:** 14 trallbrädor och 16 reglar
 :::
 :::
 
 ::: variant el
-**En elektriker köper dimrar för 250 kr styck och LED-lampor för 90 kr styck. Hon köper 30 stycken för sammanlagt 4 300 kr. Hur många dimrar och hur många LED-lampor köper hon?**
+**En elfirma köper vägguttag för 90 kr styck och kopplingsdosor för 40 kr styck. Det blir 30 stycken för sammanlagt 2 100 kr. Hur många köper firman av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -159,40 +286,74 @@ variant: el
 :::
 
 ::: textlosning
-Låt $x$ vara antalet dimrar och $y$ antalet LED-lampor:
+Låt $x$ vara antalet vägguttag och $y$ antalet kopplingsdosor.
 
-$$ \begin{cases} x + y = 30 & (1) \\ 250x + 90y = 4\,300 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 30, och priset är sammanlagt 2 100 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 30 & (1) \\ 90x + 40y = 2\,100 & (2) \end{cases}
+$$
 
-$$ y = 30 - x \qquad (3) $$
+I ekvation (1), $x + y = 30$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $250x + 90y = 4\,300$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 30 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 250x + 90(30 - x) = 4\,300 $$
+$$
+y = 30 - x \qquad (3)
+$$
 
-$$ 250x + 2\,700 - 90x = 4\,300 $$
+Detta i ekvation (2), $90x + 40y = 2\,100$, ger
 
-$$ 160x + 2\,700 = 4\,300 $$
+$$
+90x + 40(30 - x) = 2\,100
+$$
 
-Vi subtraherar 2 700 i båda led:
+Vi multiplicerar in 40 i parentesen och samlar *x*-termerna:
 
-$$ 160x = 1\,600 $$
+$$
+90x + 1\,200 - 40x = 2\,100
+$$
 
-Vi dividerar båda led med 160:
+$$
+50x + 1\,200 = 2\,100
+$$
 
-$$ x = 10 $$
+Vi subtraherar 1 200 i båda led:
+
+$$
+50x + 1\,200 \mathbin{\mathbf{-}} \mathbf{1\,200} = 2\,100 \mathbin{\mathbf{-}} \mathbf{1\,200}
+$$
+
+$$
+50x = 900
+$$
+
+Vi dividerar båda led med 50:
+
+$$
+\dfrac{50x}{\mathbf{50}} = \dfrac{900}{\mathbf{50}}
+$$
+
+$$
+x = 18
+$$
 
 Detta i ekvation (3), $y = 30 - x$, ger
 
-$$ y = 30 - 10 = 20 $$
+$$
+y = 30 - 18 = 12
+$$
 
-**Svar:** 10 dimrar och 20 LED-lampor.
+Kontroll: $18 + 12 = 30$ och $90 \cdot 18 + 40 \cdot 12 = 1\,620 + 480 = 2\,100$. Båda ekvationerna stämmer.
+
+**Svar:** 18 vägguttag och 12 kopplingsdosor
 :::
 :::
 
 ::: variant fordon
-**En verkstad köper oljefilter för 150 kr styck och luftfilter för 100 kr styck. Verkstaden köper 32 filter för sammanlagt 4 200 kr. Hur många oljefilter och hur många luftfilter köper verkstaden?**
+**En bilverkstad köper oljefilter för 90 kr styck och tändstift för 60 kr styck. Det blir 30 stycken för sammanlagt 2 130 kr. Hur många köper verkstaden av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -200,40 +361,74 @@ variant: fordon
 :::
 
 ::: textlosning
-Låt $x$ vara antalet oljefilter och $y$ antalet luftfilter:
+Låt $x$ vara antalet oljefilter och $y$ antalet tändstift.
 
-$$ \begin{cases} x + y = 32 & (1) \\ 150x + 100y = 4\,200 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 30, och priset är sammanlagt 2 130 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 30 & (1) \\ 90x + 60y = 2\,130 & (2) \end{cases}
+$$
 
-$$ y = 32 - x \qquad (3) $$
+I ekvation (1), $x + y = 30$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $150x + 100y = 4\,200$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 30 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 150x + 100(32 - x) = 4\,200 $$
+$$
+y = 30 - x \qquad (3)
+$$
 
-$$ 150x + 3\,200 - 100x = 4\,200 $$
+Detta i ekvation (2), $90x + 60y = 2\,130$, ger
 
-$$ 50x + 3\,200 = 4\,200 $$
+$$
+90x + 60(30 - x) = 2\,130
+$$
 
-Vi subtraherar 3 200 i båda led:
+Vi multiplicerar in 60 i parentesen och samlar *x*-termerna:
 
-$$ 50x = 1\,000 $$
+$$
+90x + 1\,800 - 60x = 2\,130
+$$
 
-Vi dividerar båda led med 50:
+$$
+30x + 1\,800 = 2\,130
+$$
 
-$$ x = 20 $$
+Vi subtraherar 1 800 i båda led:
 
-Detta i ekvation (3), $y = 32 - x$, ger
+$$
+30x + 1\,800 \mathbin{\mathbf{-}} \mathbf{1\,800} = 2\,130 \mathbin{\mathbf{-}} \mathbf{1\,800}
+$$
 
-$$ y = 32 - 20 = 12 $$
+$$
+30x = 330
+$$
 
-**Svar:** 20 oljefilter och 12 luftfilter.
+Vi dividerar båda led med 30:
+
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{330}{\mathbf{30}}
+$$
+
+$$
+x = 11
+$$
+
+Detta i ekvation (3), $y = 30 - x$, ger
+
+$$
+y = 30 - 11 = 19
+$$
+
+Kontroll: $11 + 19 = 30$ och $90 \cdot 11 + 60 \cdot 19 = 990 + 1\,140 = 2\,130$. Båda ekvationerna stämmer.
+
+**Svar:** 11 oljefilter och 19 tändstift
 :::
 :::
 
 ::: variant frisor
-**En frisör tar 450 kr för en klippning och 200 kr för en skäggtrimning. En dag hade frisören 36 kunder, som fick en behandling var, och tog in 12 200 kr. Hur många klippningar och hur många skäggtrimningar gjorde frisören?**
+**En salong köper flaskor med schampo för 80 kr styck och flaskor med balsam för 60 kr styck. Det blir 40 flaskor för sammanlagt 2 840 kr. Hur många köper salongen av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -241,40 +436,74 @@ variant: frisor
 :::
 
 ::: textlosning
-Låt $x$ vara antalet klippningar och $y$ antalet skäggtrimningar:
+Låt $x$ vara antalet flaskor schampo och $y$ antalet flaskor balsam.
 
-$$ \begin{cases} x + y = 36 & (1) \\ 450x + 200y = 12\,200 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 40, och priset är sammanlagt 2 840 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 40 & (1) \\ 80x + 60y = 2\,840 & (2) \end{cases}
+$$
 
-$$ y = 36 - x \qquad (3) $$
+I ekvation (1), $x + y = 40$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $450x + 200y = 12\,200$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 40 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 450x + 200(36 - x) = 12\,200 $$
+$$
+y = 40 - x \qquad (3)
+$$
 
-$$ 450x + 7\,200 - 200x = 12\,200 $$
+Detta i ekvation (2), $80x + 60y = 2\,840$, ger
 
-$$ 250x + 7\,200 = 12\,200 $$
+$$
+80x + 60(40 - x) = 2\,840
+$$
 
-Vi subtraherar 7 200 i båda led:
+Vi multiplicerar in 60 i parentesen och samlar *x*-termerna:
 
-$$ 250x = 5\,000 $$
+$$
+80x + 2\,400 - 60x = 2\,840
+$$
 
-Vi dividerar båda led med 250:
+$$
+20x + 2\,400 = 2\,840
+$$
 
-$$ x = 20 $$
+Vi subtraherar 2 400 i båda led:
 
-Detta i ekvation (3), $y = 36 - x$, ger
+$$
+20x + 2\,400 \mathbin{\mathbf{-}} \mathbf{2\,400} = 2\,840 \mathbin{\mathbf{-}} \mathbf{2\,400}
+$$
 
-$$ y = 36 - 20 = 16 $$
+$$
+20x = 440
+$$
 
-**Svar:** 20 klippningar och 16 skäggtrimningar.
+Vi dividerar båda led med 20:
+
+$$
+\dfrac{20x}{\mathbf{20}} = \dfrac{440}{\mathbf{20}}
+$$
+
+$$
+x = 22
+$$
+
+Detta i ekvation (3), $y = 40 - x$, ger
+
+$$
+y = 40 - 22 = 18
+$$
+
+Kontroll: $22 + 18 = 40$ och $80 \cdot 22 + 60 \cdot 18 = 1\,760 + 1\,080 = 2\,840$. Båda ekvationerna stämmer.
+
+**Svar:** 22 flaskor schampo och 18 flaskor balsam
 :::
 :::
 
 ::: variant handel
-**En butik säljer tröjor för 300 kr och t-shirts för 150 kr. En dag sålde butiken 45 plagg för sammanlagt 9 450 kr. Hur många tröjor och hur många t-shirts sålde butiken?**
+**En butik säljer paraplyer för 90 kr styck och tygväskor för 60 kr styck. En dag säljs 30 stycken för sammanlagt 2 190 kr. Hur många säljs av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -282,40 +511,74 @@ variant: handel
 :::
 
 ::: textlosning
-Låt $x$ vara antalet tröjor och $y$ antalet t-shirts:
+Låt $x$ vara antalet paraplyer och $y$ antalet tygväskor.
 
-$$ \begin{cases} x + y = 45 & (1) \\ 300x + 150y = 9\,450 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 30, och priset är sammanlagt 2 190 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 30 & (1) \\ 90x + 60y = 2\,190 & (2) \end{cases}
+$$
 
-$$ y = 45 - x \qquad (3) $$
+I ekvation (1), $x + y = 30$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $300x + 150y = 9\,450$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 30 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 300x + 150(45 - x) = 9\,450 $$
+$$
+y = 30 - x \qquad (3)
+$$
 
-$$ 300x + 6\,750 - 150x = 9\,450 $$
+Detta i ekvation (2), $90x + 60y = 2\,190$, ger
 
-$$ 150x + 6\,750 = 9\,450 $$
+$$
+90x + 60(30 - x) = 2\,190
+$$
 
-Vi subtraherar 6 750 i båda led:
+Vi multiplicerar in 60 i parentesen och samlar *x*-termerna:
 
-$$ 150x = 2\,700 $$
+$$
+90x + 1\,800 - 60x = 2\,190
+$$
 
-Vi dividerar båda led med 150:
+$$
+30x + 1\,800 = 2\,190
+$$
 
-$$ x = 18 $$
+Vi subtraherar 1 800 i båda led:
 
-Detta i ekvation (3), $y = 45 - x$, ger
+$$
+30x + 1\,800 \mathbin{\mathbf{-}} \mathbf{1\,800} = 2\,190 \mathbin{\mathbf{-}} \mathbf{1\,800}
+$$
 
-$$ y = 45 - 18 = 27 $$
+$$
+30x = 390
+$$
 
-**Svar:** 18 tröjor och 27 t-shirts.
+Vi dividerar båda led med 30:
+
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{390}{\mathbf{30}}
+$$
+
+$$
+x = 13
+$$
+
+Detta i ekvation (3), $y = 30 - x$, ger
+
+$$
+y = 30 - 13 = 17
+$$
+
+Kontroll: $13 + 17 = 30$ och $90 \cdot 13 + 60 \cdot 17 = 1\,170 + 1\,020 = 2\,190$. Båda ekvationerna stämmer.
+
+**Svar:** 13 paraplyer och 17 tygväskor
 :::
 :::
 
 ::: variant hotell
-**En turistbyrå säljer biljetter till båtturer för 350 kr och till stadsvandringar för 200 kr. En dag sålde byrån 40 biljetter för sammanlagt 10 700 kr. Hur många biljetter till båtturer och hur många till stadsvandringar sålde byrån?**
+**Ett hotell köper badlakan för 90 kr styck och handdukar för 40 kr styck. Det blir 50 stycken för sammanlagt 2 800 kr. Hur många köper hotellet av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -323,40 +586,74 @@ variant: hotell
 :::
 
 ::: textlosning
-Låt $x$ vara antalet båtturer och $y$ antalet stadsvandringar:
+Låt $x$ vara antalet badlakan och $y$ antalet handdukar.
 
-$$ \begin{cases} x + y = 40 & (1) \\ 350x + 200y = 10\,700 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 50, och priset är sammanlagt 2 800 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 50 & (1) \\ 90x + 40y = 2\,800 & (2) \end{cases}
+$$
 
-$$ y = 40 - x \qquad (3) $$
+I ekvation (1), $x + y = 50$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $350x + 200y = 10\,700$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 50 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 350x + 200(40 - x) = 10\,700 $$
+$$
+y = 50 - x \qquad (3)
+$$
 
-$$ 350x + 8\,000 - 200x = 10\,700 $$
+Detta i ekvation (2), $90x + 40y = 2\,800$, ger
 
-$$ 150x + 8\,000 = 10\,700 $$
+$$
+90x + 40(50 - x) = 2\,800
+$$
 
-Vi subtraherar 8 000 i båda led:
+Vi multiplicerar in 40 i parentesen och samlar *x*-termerna:
 
-$$ 150x = 2\,700 $$
+$$
+90x + 2\,000 - 40x = 2\,800
+$$
 
-Vi dividerar båda led med 150:
+$$
+50x + 2\,000 = 2\,800
+$$
 
-$$ x = 18 $$
+Vi subtraherar 2 000 i båda led:
 
-Detta i ekvation (3), $y = 40 - x$, ger
+$$
+50x + 2\,000 \mathbin{\mathbf{-}} \mathbf{2\,000} = 2\,800 \mathbin{\mathbf{-}} \mathbf{2\,000}
+$$
 
-$$ y = 40 - 18 = 22 $$
+$$
+50x = 800
+$$
 
-**Svar:** 18 båtturer och 22 stadsvandringar.
+Vi dividerar båda led med 50:
+
+$$
+\dfrac{50x}{\mathbf{50}} = \dfrac{800}{\mathbf{50}}
+$$
+
+$$
+x = 16
+$$
+
+Detta i ekvation (3), $y = 50 - x$, ger
+
+$$
+y = 50 - 16 = 34
+$$
+
+Kontroll: $16 + 34 = 50$ och $90 \cdot 16 + 40 \cdot 34 = 1\,440 + 1\,360 = 2\,800$. Båda ekvationerna stämmer.
+
+**Svar:** 16 badlakan och 34 handdukar
 :::
 :::
 
 ::: variant industri
-**Ett lager skickar lådor av två storlekar. En stor låda väger 4 kg och en liten låda 2 kg. En leverans med 60 lådor väger sammanlagt 180 kg. Hur många stora och hur många små lådor finns i leveransen?**
+**En verkstad köper kullager för 90 kr styck och packningar för 50 kr styck. Det blir 40 stycken för sammanlagt 2 680 kr. Hur många köper verkstaden av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -364,40 +661,74 @@ variant: industri
 :::
 
 ::: textlosning
-Låt $x$ vara antalet stora lådor och $y$ antalet små lådor:
+Låt $x$ vara antalet kullager och $y$ antalet packningar.
 
-$$ \begin{cases} x + y = 60 & (1) \\ 4x + 2y = 180 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 40, och priset är sammanlagt 2 680 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 40 & (1) \\ 90x + 50y = 2\,680 & (2) \end{cases}
+$$
 
-$$ y = 60 - x \qquad (3) $$
+I ekvation (1), $x + y = 40$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $4x + 2y = 180$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 40 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 4x + 2(60 - x) = 180 $$
+$$
+y = 40 - x \qquad (3)
+$$
 
-$$ 4x + 120 - 2x = 180 $$
+Detta i ekvation (2), $90x + 50y = 2\,680$, ger
 
-$$ 2x + 120 = 180 $$
+$$
+90x + 50(40 - x) = 2\,680
+$$
 
-Vi subtraherar 120 i båda led:
+Vi multiplicerar in 50 i parentesen och samlar *x*-termerna:
 
-$$ 2x = 60 $$
+$$
+90x + 2\,000 - 50x = 2\,680
+$$
 
-Vi dividerar båda led med 2:
+$$
+40x + 2\,000 = 2\,680
+$$
 
-$$ x = 30 $$
+Vi subtraherar 2 000 i båda led:
 
-Detta i ekvation (3), $y = 60 - x$, ger
+$$
+40x + 2\,000 \mathbin{\mathbf{-}} \mathbf{2\,000} = 2\,680 \mathbin{\mathbf{-}} \mathbf{2\,000}
+$$
 
-$$ y = 60 - 30 = 30 $$
+$$
+40x = 680
+$$
 
-**Svar:** 30 stora lådor och 30 små lådor.
+Vi dividerar båda led med 40:
+
+$$
+\dfrac{40x}{\mathbf{40}} = \dfrac{680}{\mathbf{40}}
+$$
+
+$$
+x = 17
+$$
+
+Detta i ekvation (3), $y = 40 - x$, ger
+
+$$
+y = 40 - 17 = 23
+$$
+
+Kontroll: $17 + 23 = 40$ och $90 \cdot 17 + 50 \cdot 23 = 1\,530 + 1\,150 = 2\,680$. Båda ekvationerna stämmer.
+
+**Svar:** 17 kullager och 23 packningar
 :::
 :::
 
 ::: variant natur
-**En plantskola säljer äppelträd för 350 kr och bärbuskar för 120 kr. En kund köper 40 plantor för sammanlagt 8 940 kr. Hur många äppelträd och hur många bärbuskar köper kunden?**
+**En trädgårdsfirma köper buskar för 80 kr styck och blommor för 50 kr styck. Det blir 40 växter för sammanlagt 2 420 kr. Hur många köper firman av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -405,40 +736,74 @@ variant: natur
 :::
 
 ::: textlosning
-Låt $x$ vara antalet äppelträd och $y$ antalet bärbuskar:
+Låt $x$ vara antalet buskar och $y$ antalet blommor.
 
-$$ \begin{cases} x + y = 40 & (1) \\ 350x + 120y = 8\,940 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 40, och priset är sammanlagt 2 420 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 40 & (1) \\ 80x + 50y = 2\,420 & (2) \end{cases}
+$$
 
-$$ y = 40 - x \qquad (3) $$
+I ekvation (1), $x + y = 40$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $350x + 120y = 8\,940$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 40 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 350x + 120(40 - x) = 8\,940 $$
+$$
+y = 40 - x \qquad (3)
+$$
 
-$$ 350x + 4\,800 - 120x = 8\,940 $$
+Detta i ekvation (2), $80x + 50y = 2\,420$, ger
 
-$$ 230x + 4\,800 = 8\,940 $$
+$$
+80x + 50(40 - x) = 2\,420
+$$
 
-Vi subtraherar 4 800 i båda led:
+Vi multiplicerar in 50 i parentesen och samlar *x*-termerna:
 
-$$ 230x = 4\,140 $$
+$$
+80x + 2\,000 - 50x = 2\,420
+$$
 
-Vi dividerar båda led med 230:
+$$
+30x + 2\,000 = 2\,420
+$$
 
-$$ x = 18 $$
+Vi subtraherar 2 000 i båda led:
+
+$$
+30x + 2\,000 \mathbin{\mathbf{-}} \mathbf{2\,000} = 2\,420 \mathbin{\mathbf{-}} \mathbf{2\,000}
+$$
+
+$$
+30x = 420
+$$
+
+Vi dividerar båda led med 30:
+
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{420}{\mathbf{30}}
+$$
+
+$$
+x = 14
+$$
 
 Detta i ekvation (3), $y = 40 - x$, ger
 
-$$ y = 40 - 18 = 22 $$
+$$
+y = 40 - 14 = 26
+$$
 
-**Svar:** 18 äppelträd och 22 bärbuskar.
+Kontroll: $14 + 26 = 40$ och $80 \cdot 14 + 50 \cdot 26 = 1\,120 + 1\,300 = 2\,420$. Båda ekvationerna stämmer.
+
+**Svar:** 14 buskar och 26 blommor
 :::
 :::
 
 ::: variant restaurang
-**En restaurang säljer luncher för 115 kr och barnportioner för 65 kr. En dag såldes 80 portioner för sammanlagt 7 800 kr. Hur många luncher och hur många barnportioner såldes?**
+**En restaurang säljer pajbitar för 90 kr och glassar för 60 kr. En kväll säljs 50 efterrätter för sammanlagt 3 570 kr. Hur många säljs av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -446,40 +811,74 @@ variant: restaurang
 :::
 
 ::: textlosning
-Låt $x$ vara antalet luncher och $y$ antalet barnportioner:
+Låt $x$ vara antalet pajbitar och $y$ antalet glassar.
 
-$$ \begin{cases} x + y = 80 & (1) \\ 115x + 65y = 7\,800 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 50, och priset är sammanlagt 3 570 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 50 & (1) \\ 90x + 60y = 3\,570 & (2) \end{cases}
+$$
 
-$$ y = 80 - x \qquad (3) $$
+I ekvation (1), $x + y = 50$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $115x + 65y = 7\,800$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 50 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 115x + 65(80 - x) = 7\,800 $$
+$$
+y = 50 - x \qquad (3)
+$$
 
-$$ 115x + 5\,200 - 65x = 7\,800 $$
+Detta i ekvation (2), $90x + 60y = 3\,570$, ger
 
-$$ 50x + 5\,200 = 7\,800 $$
+$$
+90x + 60(50 - x) = 3\,570
+$$
 
-Vi subtraherar 5 200 i båda led:
+Vi multiplicerar in 60 i parentesen och samlar *x*-termerna:
 
-$$ 50x = 2\,600 $$
+$$
+90x + 3\,000 - 60x = 3\,570
+$$
 
-Vi dividerar båda led med 50:
+$$
+30x + 3\,000 = 3\,570
+$$
 
-$$ x = 52 $$
+Vi subtraherar 3 000 i båda led:
 
-Detta i ekvation (3), $y = 80 - x$, ger
+$$
+30x + 3\,000 \mathbin{\mathbf{-}} \mathbf{3\,000} = 3\,570 \mathbin{\mathbf{-}} \mathbf{3\,000}
+$$
 
-$$ y = 80 - 52 = 28 $$
+$$
+30x = 570
+$$
 
-**Svar:** 52 luncher och 28 barnportioner.
+Vi dividerar båda led med 30:
+
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{570}{\mathbf{30}}
+$$
+
+$$
+x = 19
+$$
+
+Detta i ekvation (3), $y = 50 - x$, ger
+
+$$
+y = 50 - 19 = 31
+$$
+
+Kontroll: $19 + 31 = 50$ och $90 \cdot 19 + 60 \cdot 31 = 1\,710 + 1\,860 = 3\,570$. Båda ekvationerna stämmer.
+
+**Svar:** 19 pajbitar och 31 glassar
 :::
 :::
 
 ::: variant vvs
-**En rörfirma köper blandare för 1 200 kr styck och packningssatser för 150 kr styck. Firman köper 30 stycken för sammanlagt 12 900 kr. Hur många blandare och hur många packningssatser köper firman?**
+**En vvs-firma köper kranar för 90 kr styck och rördelar för 40 kr styck. Det blir 30 stycken för sammanlagt 1 800 kr. Hur många köper firman av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -487,40 +886,74 @@ variant: vvs
 :::
 
 ::: textlosning
-Låt $x$ vara antalet blandare och $y$ antalet packningssatser:
+Låt $x$ vara antalet kranar och $y$ antalet rördelar.
 
-$$ \begin{cases} x + y = 30 & (1) \\ 1\,200x + 150y = 12\,900 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 30, och priset är sammanlagt 1 800 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 30 & (1) \\ 90x + 40y = 1\,800 & (2) \end{cases}
+$$
 
-$$ y = 30 - x \qquad (3) $$
+I ekvation (1), $x + y = 30$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $1\,200x + 150y = 12\,900$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 30 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 1\,200x + 150(30 - x) = 12\,900 $$
+$$
+y = 30 - x \qquad (3)
+$$
 
-$$ 1\,200x + 4\,500 - 150x = 12\,900 $$
+Detta i ekvation (2), $90x + 40y = 1\,800$, ger
 
-$$ 1\,050x + 4\,500 = 12\,900 $$
+$$
+90x + 40(30 - x) = 1\,800
+$$
 
-Vi subtraherar 4 500 i båda led:
+Vi multiplicerar in 40 i parentesen och samlar *x*-termerna:
 
-$$ 1\,050x = 8\,400 $$
+$$
+90x + 1\,200 - 40x = 1\,800
+$$
 
-Vi dividerar båda led med 1 050:
+$$
+50x + 1\,200 = 1\,800
+$$
 
-$$ x = 8 $$
+Vi subtraherar 1 200 i båda led:
+
+$$
+50x + 1\,200 \mathbin{\mathbf{-}} \mathbf{1\,200} = 1\,800 \mathbin{\mathbf{-}} \mathbf{1\,200}
+$$
+
+$$
+50x = 600
+$$
+
+Vi dividerar båda led med 50:
+
+$$
+\dfrac{50x}{\mathbf{50}} = \dfrac{600}{\mathbf{50}}
+$$
+
+$$
+x = 12
+$$
 
 Detta i ekvation (3), $y = 30 - x$, ger
 
-$$ y = 30 - 8 = 22 $$
+$$
+y = 30 - 12 = 18
+$$
 
-**Svar:** 8 blandare och 22 packningssatser.
+Kontroll: $12 + 18 = 30$ och $90 \cdot 12 + 40 \cdot 18 = 1\,080 + 720 = 1\,800$. Båda ekvationerna stämmer.
+
+**Svar:** 12 kranar och 18 rördelar
 :::
 :::
 
 ::: variant vard
-**Ett äldreboende köper handskar för 80 kr per kartong och munskydd för 50 kr per kartong. De köper 40 kartonger för sammanlagt 2 600 kr. Hur många kartonger handskar och hur många kartonger munskydd köper de?**
+**En vårdcentral köper askar med handskar för 80 kr styck och askar med munskydd för 50 kr styck. Det blir 50 askar för sammanlagt 3 130 kr. Hur många köper vårdcentralen av varje sort?**
 
 ::: handskrift
 typ: ma2a-tvasorter
@@ -528,173 +961,258 @@ variant: vard
 :::
 
 ::: textlosning
-Låt $x$ vara antalet kartonger handskar och $y$ antalet kartonger munskydd:
+Låt $x$ vara antalet askar handskar och $y$ antalet askar munskydd.
 
-$$ \begin{cases} x + y = 40 & (1) \\ 80x + 50y = 2\,600 & (2) \end{cases} $$
+Texten säger två saker. Antalet är sammanlagt 50, och priset är sammanlagt 3 130 kr:
 
-Ur ekvation (1) fås
+$$
+\begin{cases} x + y = 50 & (1) \\ 80x + 50y = 3\,130 & (2) \end{cases}
+$$
 
-$$ y = 40 - x \qquad (3) $$
+I ekvation (1), $x + y = 50$, är $y$ lätt att lösa ut. Vi subtraherar $x$ i båda led:
 
-Detta i ekvation (2), $80x + 50y = 2\,600$, ger
+$$
+x + y \mathbin{\mathbf{-}} \boldsymbol{x} = 50 \mathbin{\mathbf{-}} \boldsymbol{x}
+$$
 
-$$ 80x + 50(40 - x) = 2\,600 $$
+$$
+y = 50 - x \qquad (3)
+$$
 
-$$ 80x + 2\,000 - 50x = 2\,600 $$
+Detta i ekvation (2), $80x + 50y = 3\,130$, ger
 
-$$ 30x + 2\,000 = 2\,600 $$
+$$
+80x + 50(50 - x) = 3\,130
+$$
 
-Vi subtraherar 2 000 i båda led:
+Vi multiplicerar in 50 i parentesen och samlar *x*-termerna:
 
-$$ 30x = 600 $$
+$$
+80x + 2\,500 - 50x = 3\,130
+$$
+
+$$
+30x + 2\,500 = 3\,130
+$$
+
+Vi subtraherar 2 500 i båda led:
+
+$$
+30x + 2\,500 \mathbin{\mathbf{-}} \mathbf{2\,500} = 3\,130 \mathbin{\mathbf{-}} \mathbf{2\,500}
+$$
+
+$$
+30x = 630
+$$
 
 Vi dividerar båda led med 30:
 
-$$ x = 20 $$
+$$
+\dfrac{30x}{\mathbf{30}} = \dfrac{630}{\mathbf{30}}
+$$
 
-Detta i ekvation (3), $y = 40 - x$, ger
+$$
+x = 21
+$$
 
-$$ y = 40 - 20 = 20 $$
+Detta i ekvation (3), $y = 50 - x$, ger
 
-**Svar:** 20 kartonger handskar och 20 kartonger munskydd.
+$$
+y = 50 - 21 = 29
+$$
+
+Kontroll: $21 + 29 = 50$ och $80 \cdot 21 + 50 \cdot 29 = 1\,680 + 1\,450 = 3\,130$. Båda ekvationerna stämmer.
+
+**Svar:** 21 askar handskar och 29 askar munskydd
 :::
 :::
 :::
 
-::: exempel "Exempel 2 — Fast avgift och pris per kilometer"
+Ett antal måste vara ett helt tal, och det kan inte vara negativt. Får du 12,5 biljetter eller
+$-3$ biljetter har något blivit fel. Börja med att kontrollera ekvationerna mot texten.
+
+## Två fakturor
+
+I nästa exempel handlar båda ekvationerna om kronor. Varje faktura ger en ekvation.
+
+::: exempel "Exempel 2 — Montören och lärlingen (Mellan)"
 hjälpmedel: utan
-**Ett taxibolag tar en fast avgift och ett pris per kilometer. En resa på 10 km kostar 290 kr och en resa på 25 km kostar 590 kr. Hur stor är den fasta avgiften och vad kostar en kilometer?**
+**En elfirma skickar två fakturor för arbetstid. På den första står 2 timmar för en montör och 1 timme för en lärling, sammanlagt 1 700 kr. På den andra står 6 timmar för montören och 5 timmar för lärlingen, sammanlagt 5 900 kr. Vad kostar en timme för montören, och vad kostar en timme för lärlingen?**
 
 ::: handskrift
-typ: ma2a-taxisys
+typ: ma2a-fakturor
 :::
 
 ::: textlosning
-Låt den fasta avgiften vara $m$ kr och priset per kilometer $k$ kr:
+Låt $x$ vara priset för en timme med montören och $y$ priset för en timme med lärlingen, i kronor:
 
 $$
-\begin{cases} m + 10k = 290 & (1) \\ m + 25k = 590 & (2) \end{cases}
+\begin{cases} 2x + y = 1\,700 & (1) \\ 6x + 5y = 5\,900 & (2) \end{cases}
 $$
 
-Vi multiplicerar ekvation (1) med $-1$, så att $m$ försvinner när ekvationerna adderas:
+Vi multiplicerar ekvation (1), $2x + y = 1\,700$, med $-3$, så att *x*-termerna tar ut varandra:
 
 $$
--m - 10k = -290 \qquad (3)
-$$
-
-Vi adderar (2) och (3):
-
-$$
-(m + 25k) + (-m - 10k) = 590 + (-290)
+\mathbf{-3} \cdot (2x + y) = \mathbf{-3} \cdot 1\,700
 $$
 
 $$
-15k = 300
+-6x - 3y = -5\,100 \qquad (3)
 $$
 
-Vi dividerar båda led med 15:
+Vi adderar ekvation (2) och (3):
 
 $$
-k = 20
+\begin{array}{rcr} 6x + 5y & = & 5\,900 \\ {} + \quad -6x - 3y & = & -5\,100 \\ \hline 2y & = & 800 \end{array}
 $$
 
-Detta i ekvation (1), $m + 10k = 290$, ger
+Vi dividerar båda led med 2:
 
 $$
-m + 10 \cdot 20 = 290
+\dfrac{2y}{\mathbf{2}} = \dfrac{800}{\mathbf{2}}
 $$
 
 $$
-m + 200 = 290
+y = 400
 $$
 
-Vi subtraherar 200 i båda led:
+Detta i ekvation (1), $2x + y = 1\,700$, ger
 
 $$
-m = 90
+2x + 400 = 1\,700
 $$
 
-**Svar:** Den fasta avgiften är 90 kr och en kilometer kostar 20 kr.
+Vi subtraherar 400 i båda led:
+
+$$
+2x + 400 \mathbin{\mathbf{-}} \mathbf{400} = 1\,700 \mathbin{\mathbf{-}} \mathbf{400}
+$$
+
+$$
+2x = 1\,300
+$$
+
+Vi dividerar båda led med 2:
+
+$$
+\dfrac{2x}{\mathbf{2}} = \dfrac{1\,300}{\mathbf{2}}
+$$
+
+$$
+x = 650
+$$
+
+Kontroll: $2 \cdot 650 + 400 = 1\,700$ och $6 \cdot 650 + 5 \cdot 400 = 3\,900 + 2\,000 = 5\,900$. Båda ekvationerna stämmer.
+
+**Svar:** En timme kostar 650 kr för montören och 400 kr för lärlingen.
 :::
 :::
 
-::: exempel "Exempel 3 — Hagen"
+## Blandningar
+
+När du blandar två sorter är det två saker du kan räkna med: vikten och priset. Vikterna
+läggs ihop, och det gör kostnaderna också. Vad hela blandningen kostar får du genom att
+multiplicera vikten med priset per kilogram.
+
+::: exempel "Exempel 3 — Kaffeblandningen (Avancerad)"
 hjälpmedel: utan
-**En rektangulär hage har omkretsen 140 m. Hagen är 20 m längre än den är bred. Hur stor är hagens area?**
+**Ett rosteri blandar två sorters kaffebönor. Sort A kostar 120 kr per kilogram och sort B kostar 170 kr per kilogram. Blandningen ska väga 20 kg och kosta 140 kr per kilogram. Hur många kilogram behövs av varje sort?**
+
+::: figur
+<svg viewBox="0 0 248 158" width="308" height="196" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två säckar med kaffebönor hälls ihop till en blandning. Sort A: x kilogram för 120 kronor per kilogram. Sort B: y kilogram för 170 kronor per kilogram. Blandningen: 20 kilogram för 140 kronor per kilogram."><g transform="translate(7 12) scale(0.86)"><path d="M10 22 Q-4 60 4 92 Q36 100 68 92 Q76 60 62 22 Z" fill="#e6cfa3" stroke="#6b4a26" stroke-width="1.5"/><path d="M12 22 Q36 28 60 22 L66 8 Q58 12 52 6 Q44 12 36 6 Q28 12 20 6 Q14 12 6 8 Z" fill="#e6cfa3" stroke="#6b4a26" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 22 Q36 29 61 22" fill="none" stroke="#a8322a" stroke-width="3.2"/><path d="M14 34 Q8 60 12 84 M58 34 Q64 60 60 84" fill="none" stroke="#6b4a26" stroke-opacity="0.35" stroke-width="1.3"/></g><g transform="translate(87 12) scale(0.86)"><path d="M10 22 Q-4 60 4 92 Q36 100 68 92 Q76 60 62 22 Z" fill="#c99d63" stroke="#6b4a26" stroke-width="1.5"/><path d="M12 22 Q36 28 60 22 L66 8 Q58 12 52 6 Q44 12 36 6 Q28 12 20 6 Q14 12 6 8 Z" fill="#c99d63" stroke="#6b4a26" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 22 Q36 29 61 22" fill="none" stroke="#a8322a" stroke-width="3.2"/><path d="M14 34 Q8 60 12 84 M58 34 Q64 60 60 84" fill="none" stroke="#6b4a26" stroke-opacity="0.35" stroke-width="1.3"/></g><g transform="translate(178 1) scale(0.97)"><path d="M10 22 Q-4 60 4 92 Q36 100 68 92 Q76 60 62 22 Z" fill="#d8b783" stroke="#6b4a26" stroke-width="1.5"/><path d="M12 22 Q36 28 60 22 L66 8 Q58 12 52 6 Q44 12 36 6 Q28 12 20 6 Q14 12 6 8 Z" fill="#d8b783" stroke="#6b4a26" stroke-width="1.5" stroke-linejoin="round"/><path d="M11 22 Q36 29 61 22" fill="none" stroke="#a8322a" stroke-width="3.2"/><path d="M14 34 Q8 60 12 84 M58 34 Q64 60 60 84" fill="none" stroke="#6b4a26" stroke-opacity="0.35" stroke-width="1.3"/></g><text x="78" y="58" font-size="16" text-anchor="middle" fill="#1f2530">+</text><line x1="152" y1="53" x2="165" y2="53" stroke="#1f2530" stroke-width="2"/><polygon points="174,53 164,47.5 164,58.5" fill="#1f2530"/><g transform="translate(29 52) rotate(20)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(41 46) rotate(-30)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(48 58) rotate(10)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(34 64) rotate(-15)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(109 52) rotate(20)"><ellipse rx="5.6" ry="3.9" fill="#4a2a14" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(121 46) rotate(-30)"><ellipse rx="5.6" ry="3.9" fill="#4a2a14" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(128 58) rotate(10)"><ellipse rx="5.6" ry="3.9" fill="#4a2a14" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(114 64) rotate(-15)"><ellipse rx="5.6" ry="3.9" fill="#4a2a14" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(204 48) rotate(20)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(216 42) rotate(-30)"><ellipse rx="5.6" ry="3.9" fill="#4a2a14" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(223 54) rotate(10)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><g transform="translate(209 60) rotate(-15)"><ellipse rx="5.6" ry="3.9" fill="#8a5a33" stroke="#2e1a0c" stroke-width="0.8"/><path d="M-4.6 0 Q0 -2.2 4.6 0" fill="none" stroke="#2e1a0c" stroke-width="0.9"/></g><text x="38" y="112" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Sort A</text><text x="118" y="112" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Sort B</text><text x="211" y="112" font-size="14" text-anchor="middle" fill="#1f2530" font-weight="600">Blandning</text><text x="38" y="131" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">x</tspan> kg</text><text x="118" y="131" font-size="14" text-anchor="middle" fill="#1f2530"><tspan font-style="italic">y</tspan> kg</text><text x="211" y="131" font-size="14" text-anchor="middle" fill="#1f2530">20 kg</text><text x="38" y="150" font-size="14" text-anchor="middle" fill="#1f2530">120 kr/kg</text><text x="118" y="150" font-size="14" text-anchor="middle" fill="#1f2530">170 kr/kg</text><text x="211" y="150" font-size="14" text-anchor="middle" fill="#1f2530">140 kr/kg</text></svg>
+:::
 
 ::: handskrift
-typ: ma2a-hage
+typ: ma2a-blandning
 :::
 
 ::: textlosning
-Låt längden vara $l$ m och bredden $b$ m:
+Låt $x$ vara antalet kilogram av sort A och $y$ antalet kilogram av sort B.
+
+Hela blandningen väger 20 kg och kostar 140 kr per kilogram. Tillsammans kostar den
 
 $$
-\begin{cases} 2l + 2b = 140 & (1) \\ l = b + 20 & (2) \end{cases}
+20 \cdot 140 = 2\,800\ \mathrm{kr}
 $$
 
-Detta i ekvation (1), $2l + 2b = 140$, ger
+Den första ekvationen handlar om vikten och den andra om kostnaden:
 
 $$
-2(b + 20) + 2b = 140
+\begin{cases} x + y = 20 & (1) \\ 120x + 170y = 2\,800 & (2) \end{cases}
+$$
+
+Vi multiplicerar ekvation (1), $x + y = 20$, med $-120$, så att *x*-termerna tar ut varandra:
+
+$$
+\mathbf{-120} \cdot (x + y) = \mathbf{-120} \cdot 20
 $$
 
 $$
-2b + 40 + 2b = 140
+-120x - 120y = -2\,400 \qquad (3)
+$$
+
+Vi adderar ekvation (2) och (3):
+
+$$
+\begin{array}{rcr} 120x + 170y & = & 2\,800 \\ {} + \quad -120x - 120y & = & -2\,400 \\ \hline 50y & = & 400 \end{array}
+$$
+
+Vi dividerar båda led med 50:
+
+$$
+\dfrac{50y}{\mathbf{50}} = \dfrac{400}{\mathbf{50}}
 $$
 
 $$
-4b + 40 = 140
+y = 8
 $$
 
-Vi subtraherar 40 i båda led:
+Detta i ekvation (1), $x + y = 20$, ger
 
 $$
-4b = 100
+x + 8 = 20
 $$
 
-Vi dividerar båda led med 4:
+Vi subtraherar 8 i båda led:
 
 $$
-b = 25
+x + 8 \mathbin{\mathbf{-}} \mathbf{8} = 20 \mathbin{\mathbf{-}} \mathbf{8}
 $$
 
-Detta i ekvation (2), $l = b + 20$, ger
-
 $$
-l = 25 + 20 = 45
+x = 12
 $$
 
-Arean är längden gånger bredden:
+Kontroll: $12 + 8 = 20$ och $120 \cdot 12 + 170 \cdot 8 = 1\,440 + 1\,360 = 2\,800$. Båda ekvationerna stämmer.
 
-$$
-A = 45 \cdot 25 = 1\,125
-$$
-
-Kontroll: $2 \cdot 45 + 2 \cdot 25 = 140$.
-
-**Svar:** Arean är $1\,125\ \mathrm{m^2}$.
+**Svar:** Det behövs 12 kg av sort A och 8 kg av sort B.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
-::: sampunkt "Ställ upp"
-- Skriv vad $x$ och $y$ står för.
-- Ett villkor i texten ger en ekvation.
+::: sampunkt "Arbetsgång"
+- Bestäm vad $x$ och $y$ står för, med enhet.
+- Två saker i texten ger två ekvationer.
+- Lös systemet och kontrollera mot texten.
+- Svara med ord och enhet.
+:::
+
+::: sampunkt "Från text till ekvation"
+- Tillsammans 30: $x + y = 30$
+- $x$ är 4 mer än $y$: $x = y + 4$
+- $x$ är tre gånger så stort som $y$: $x = 3y$
 :::
 
 ::: sampunkt "Två sorter"
-- Antalet: $x + y = N$.
-- Värdet: pris gånger antal för varje sort.
+- En ekvation för antalet: $x + y = 40$
+- En ekvation för kronorna: $90x + 50y = 2\,480$
+- I en blandning är det vikt och kostnad.
+- Ett antal är ett helt tal och inte negativt.
 :::
 
-::: sampunkt "Fast och rörligt"
-- Pris $= m + k \cdot x$.
-- Två köp ger två ekvationer.
-:::
-
-::: sampunkt "Svara och pröva"
-- Svara i ord med enhet.
-- Är svaret rimligt? Stämmer det med texten?
+::: sampunkt "Två köp eller två fakturor"
+- Varje total kostnad ger en ekvation.
+- 2 timmar med montör och 1 timme med lärling kostar 1 700 kr: $2x + y = 1\,700$
+- En fast avgift och 3 timmar kostar 900 kr: $x + 3y = 900$
 :::
 :::

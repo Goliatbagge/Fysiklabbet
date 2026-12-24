@@ -9,44 +9,70 @@ section: '6.6'
 
 # Exponentialfunktioner
 
-I avsnittet om förändringsfaktor såg du att en ökning med 10 % betyder att
-man multiplicerar med 1,1. Ökar något med 10 % varje år multipliceras det
-med 1,1 år efter år. En sådan förändring kallas **exponentiell**.
+En linjär funktion ändras med lika mycket i varje steg. Men priser, löner och
+antalet följare på ett konto ändras ofta med lika många **procent** varje gång.
+Då ser både formeln och grafen annorlunda ut.
 
 ## Samma procent varje gång
 
-Ett värde är 1 000 och ökar med 10 % per år.
+Ett konto har 1 000 följare, och antalet ökar med 10 % varje månad. I kapitel 4
+såg du att vi då multiplicerar med **förändringsfaktorn**
+$100\ \% + 10\ \% = 110\ \% = 1{,}1$. Det gör vi en gång för varje månad.
 
-| År | $0$ | $1$ | $2$ | $3$ |
+::: stegvis "kolumner"
+| Månader | $0$ | $1$ | $2$ | $3$ |
 |---|---|---|---|---|
-| Värde | $1\,000$ | $1\,100$ | $1\,210$ | $1\,331$ |
+| Följare | $1\,000$ | $1\,100$ | $1\,210$ | $1\,331$ |
+:::
 
-Varje år multipliceras värdet med 1,1. Ökningen blir större för varje år,
-100, 110 och 121, eftersom 10 % räknas på ett allt större värde. Efter
-$x$ år har värdet multiplicerats med 1,1 hela $x$ gånger:
+Ökningen är 100 den första månaden, 110 den andra och 121 den tredje. Den blir
+större och större, eftersom de 10 procenten räknas på ett allt större antal.
 
-$$ y = 1\,000 \cdot 1{,}1^x $$
+Efter 3 månader har vi multiplicerat med 1,1 tre gånger. Det skriver vi som en
+potens:
+
+$$
+1\,000 \cdot 1{,}1 \cdot 1{,}1 \cdot 1{,}1 = 1\,000 \cdot 1{,}1^3
+$$
+
+Exponenten 3 är antalet månader. Efter $x$ månader står det därför $x$ i
+exponenten, och antalet följare $y$ är
+
+$$
+y = 1\,000 \cdot 1{,}1^x
+$$
 
 ::: formel "Exponentialfunktion"
-$$ y = C \cdot a^x $$
+$$
+y = C \cdot a^x
+$$
 
-- $C$ är **startvärdet**, värdet när $x = 0$.
-- $a$ är **förändringsfaktorn** för varje steg i $x$.
+- $C$ är **startvärdet**, alltså $y$ när $x = 0$.
+- $a$ är **förändringsfaktorn** för varje steg, alltså varje gång $x$ ökar med 1.
 - Är $a$ större än 1 ökar $y$. Är $a$ mellan 0 och 1 minskar $y$.
 :::
 
-En ökning med 6 % ger $a = 1{,}06$, och en minskning med 6 % ger
-$a = 0{,}94$. En fördubbling ger $a = 2$.
+Varför är $y = C$ när $x = 0$? Då har ingenting hunnit ändras. Det stämmer med
+formeln, eftersom $a^0 = 1$ och $C \cdot 1 = C$.
+
+## Så ser grafen ut
+
+I figuren har båda funktionerna startvärdet 1 000, så båda graferna börjar i
+1 000 på *y*-axeln.
 
 ::: figur
-<svg viewBox="-39 -32 380 243" width="516" height="330" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två exponentialfunktioner som båda börjar i 1 000. Den blå, med a lika med 1,1, ökar allt snabbare. Den röda, med a lika med 0,8, minskar men blir aldrig noll."><line x1="0.0" y1="0.0" x2="0.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="50.0" y1="0.0" x2="50.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="100.0" y1="0.0" x2="100.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="150.0" y1="0.0" x2="150.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="200.0" y1="0.0" x2="200.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="250.0" y1="0.0" x2="250.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="300.0" y1="0.0" x2="300.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="170.0" x2="300.0" y2="170.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="153.0" x2="300.0" y2="153.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="136.0" x2="300.0" y2="136.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="119.0" x2="300.0" y2="119.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="102.0" x2="300.0" y2="102.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="85.0" x2="300.0" y2="85.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="68.0" x2="300.0" y2="68.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="51.0" x2="300.0" y2="51.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="34.0" x2="300.0" y2="34.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="17.0" x2="300.0" y2="17.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="0.0" x2="300.0" y2="0.0" stroke="rgba(31,37,48,0.15)" stroke-width="1"/><line x1="0.0" y1="170.0" x2="330.0" y2="170.0" stroke="#1f2530" stroke-width="1.6"/><polygon points="338.0,170.0 328.0,165.5 328.0,174.5" fill="#1f2530"/><line x1="0.0" y1="170.0" x2="0.0" y2="-10.2" stroke="#1f2530" stroke-width="1.6"/><polygon points="0.0,-18.2 -4.5,-8.2 4.5,-8.2" fill="#1f2530"/><text x="338.0" y="204.0" font-size="14" text-anchor="end" fill="#1f2530"><tspan font-style="italic">x</tspan></text><text x="9.0" y="-16.2" font-size="14" text-anchor="start" fill="#1f2530"><tspan font-style="italic">y</tspan></text><text x="50.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">1</text><text x="100.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">2</text><text x="150.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">3</text><text x="200.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">4</text><text x="250.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">5</text><text x="300.0" y="186.0" font-size="12" text-anchor="middle" fill="#1f2530">6</text><text x="-6.0" y="140.0" font-size="12" text-anchor="end" fill="#1f2530">400</text><text x="-6.0" y="106.0" font-size="12" text-anchor="end" fill="#1f2530">800</text><text x="-6.0" y="72.0" font-size="12" text-anchor="end" fill="#1f2530">1 200</text><text x="-6.0" y="38.0" font-size="12" text-anchor="end" fill="#1f2530">1 600</text><text x="-6.0" y="4.0" font-size="12" text-anchor="end" fill="#1f2530">2 000</text><path d="M0.0 85.0 L3.0 84.5 L6.0 84.0 L9.0 83.5 L12.0 83.0 L15.0 82.5 L18.0 82.0 L21.0 81.5 L24.0 81.0 L27.0 80.5 L30.0 80.0 L33.0 79.5 L36.0 79.0 L39.0 78.4 L42.0 77.9 L45.0 77.4 L48.0 76.9 L51.0 76.3 L54.0 75.8 L57.0 75.2 L60.0 74.7 L63.0 74.2 L66.0 73.6 L69.0 73.1 L72.0 72.5 L75.0 71.9 L78.0 71.4 L81.0 70.8 L84.0 70.2 L87.0 69.7 L90.0 69.1 L93.0 68.5 L96.0 67.9 L99.0 67.3 L102.0 66.8 L105.0 66.2 L108.0 65.6 L111.0 65.0 L114.0 64.4 L117.0 63.8 L120.0 63.2 L123.0 62.5 L126.0 61.9 L129.0 61.3 L132.0 60.7 L135.0 60.1 L138.0 59.4 L141.0 58.8 L144.0 58.2 L147.0 57.5 L150.0 56.9 L153.0 56.2 L156.0 55.6 L159.0 54.9 L162.0 54.2 L165.0 53.6 L168.0 52.9 L171.0 52.2 L174.0 51.6 L177.0 50.9 L180.0 50.2 L183.0 49.5 L186.0 48.8 L189.0 48.1 L192.0 47.4 L195.0 46.7 L198.0 46.0 L201.0 45.3 L204.0 44.6 L207.0 43.9 L210.0 43.2 L213.0 42.4 L216.0 41.7 L219.0 41.0 L222.0 40.2 L225.0 39.5 L228.0 38.7 L231.0 38.0 L234.0 37.2 L237.0 36.5 L240.0 35.7 L243.0 34.9 L246.0 34.1 L249.0 33.4 L252.0 32.6 L255.0 31.8 L258.0 31.0 L261.0 30.2 L264.0 29.4 L267.0 28.6 L270.0 27.8 L273.0 27.0 L276.0 26.2 L279.0 25.3 L282.0 24.5 L285.0 23.7 L288.0 22.8 L291.0 22.0 L294.0 21.1 L297.0 20.3 L300.0 19.4" fill="none" stroke="#2563c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M0.0 85.0 L3.0 86.1 L6.0 87.2 L9.0 88.3 L12.0 89.4 L15.0 90.5 L18.0 91.6 L21.0 92.6 L24.0 93.6 L27.0 94.6 L30.0 95.7 L33.0 96.6 L36.0 97.6 L39.0 98.6 L42.0 99.5 L45.0 100.5 L48.0 101.4 L51.0 102.3 L54.0 103.2 L57.0 104.1 L60.0 105.0 L63.0 105.8 L66.0 106.7 L69.0 107.5 L72.0 108.4 L75.0 109.2 L78.0 110.0 L81.0 110.8 L84.0 111.6 L87.0 112.4 L90.0 113.1 L93.0 113.9 L96.0 114.6 L99.0 115.4 L102.0 116.1 L105.0 116.8 L108.0 117.5 L111.0 118.2 L114.0 118.9 L117.0 119.6 L120.0 120.2 L123.0 120.9 L126.0 121.6 L129.0 122.2 L132.0 122.8 L135.0 123.5 L138.0 124.1 L141.0 124.7 L144.0 125.3 L147.0 125.9 L150.0 126.5 L153.0 127.1 L156.0 127.6 L159.0 128.2 L162.0 128.7 L165.0 129.3 L168.0 129.8 L171.0 130.4 L174.0 130.9 L177.0 131.4 L180.0 131.9 L183.0 132.4 L186.0 132.9 L189.0 133.4 L192.0 133.9 L195.0 134.4 L198.0 134.9 L201.0 135.3 L204.0 135.8 L207.0 136.3 L210.0 136.7 L213.0 137.1 L216.0 137.6 L219.0 138.0 L222.0 138.4 L225.0 138.9 L228.0 139.3 L231.0 139.7 L234.0 140.1 L237.0 140.5 L240.0 140.9 L243.0 141.3 L246.0 141.6 L249.0 142.0 L252.0 142.4 L255.0 142.8 L258.0 143.1 L261.0 143.5 L264.0 143.8 L267.0 144.2 L270.0 144.5 L273.0 144.9 L276.0 145.2 L279.0 145.5 L282.0 145.9 L285.0 146.2 L288.0 146.5 L291.0 146.8 L294.0 147.1 L297.0 147.4 L300.0 147.7" fill="none" stroke="#c0392b" stroke-width="2.2" stroke-linejoin="round"/><circle cx="300.0" cy="19.4" r="3.6" fill="#2563c9"/><text x="294.0" y="9.4" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan> = 1,1</text><circle cx="300.0" cy="147.7" r="3.6" fill="#c0392b"/><text x="294.0" y="137.7" font-size="13" text-anchor="end" fill="#1f2530"><tspan font-style="italic">a</tspan> = 0,8</text></svg>
+<svg viewBox="-52 -168 274 196" width="384" height="274" xmlns="http://www.w3.org/2000/svg" font-family="Poppins, system-ui, sans-serif" role="img" aria-label="Två grafer som båda börjar i 1 000 på y-axeln. Den blå grafen, y = 1 000 · 1,1 upphöjt till x, blir brantare och når ungefär 2 360 när x är 9. Den orange grafen, y = 1 000 · 0,8 upphöjt till x, sjunker först snabbt och sedan allt långsammare, men når aldrig x-axeln."><line x1="18" y1="0" x2="18" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="36" y1="0" x2="36" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="54" y1="0" x2="54" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="72" y1="0" x2="72" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="90" y1="0" x2="90" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="108" y1="0" x2="108" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="126" y1="0" x2="126" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="144" y1="0" x2="144" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="162" y1="0" x2="162" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="180" y1="0" x2="180" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-26" x2="180" y2="-26" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-52" x2="180" y2="-52" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-78" x2="180" y2="-78" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-104" x2="180" y2="-104" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="-130" x2="180" y2="-130" stroke="rgba(31,37,48,0.18)" stroke-width="1"/><line x1="0" y1="0" x2="204" y2="0" stroke="#1f2933" stroke-width="1.6"/><polygon points="212,0 202,-4.5 202,4.5" fill="#1f2933"/><line x1="0" y1="0" x2="0" y2="-154" stroke="#1f2933" stroke-width="1.6"/><polygon points="0,-162 -4.5,-152 4.5,-152" fill="#1f2933"/><text x="36" y="20" font-size="17" text-anchor="middle" fill="#1f2933">2</text><text x="72" y="20" font-size="17" text-anchor="middle" fill="#1f2933">4</text><text x="108" y="20" font-size="17" text-anchor="middle" fill="#1f2933">6</text><text x="144" y="20" font-size="17" text-anchor="middle" fill="#1f2933">8</text><text x="180" y="20" font-size="17" text-anchor="middle" fill="#1f2933">10</text><text x="-7" y="-20" font-size="17" text-anchor="end" fill="#1f2933">500</text><text x="-7" y="-46" font-size="17" text-anchor="end" fill="#1f2933">1 000</text><text x="-7" y="-72" font-size="17" text-anchor="end" fill="#1f2933">1 500</text><text x="-7" y="-98" font-size="17" text-anchor="end" fill="#1f2933">2 000</text><text x="-7" y="-124" font-size="17" text-anchor="end" fill="#1f2933">2 500</text><text x="-7" y="20" font-size="17" text-anchor="end" fill="#1f2933">0</text><text x="212" y="-10" font-size="17" text-anchor="end" fill="#1f2933" font-style="italic">x</text><text x="10" y="-150" font-size="17" fill="#1f2933" font-style="italic">y</text><path d="M0 -52L2.16 -52.6L4.32 -53.2L6.48 -53.82L8.64 -54.43L10.8 -55.06L12.96 -55.69L15.12 -56.33L17.28 -56.98L19.44 -57.64L21.6 -58.3L23.76 -58.97L25.92 -59.65L28.08 -60.34L30.24 -61.03L32.4 -61.73L34.56 -62.44L36.72 -63.16L38.88 -63.89L41.04 -64.62L43.2 -65.37L45.36 -66.12L47.52 -66.88L49.68 -67.65L51.84 -68.42L54 -69.21L56.16 -70.01L58.32 -70.81L60.48 -71.63L62.64 -72.45L64.8 -73.29L66.96 -74.13L69.12 -74.98L71.28 -75.84L73.44 -76.72L75.6 -77.6L77.76 -78.49L79.92 -79.39L82.08 -80.31L84.24 -81.23L86.4 -82.17L88.56 -83.11L90.72 -84.07L92.88 -85.03L95.04 -86.01L97.2 -87L99.36 -88L101.52 -89.01L103.68 -90.04L105.84 -91.07L108 -92.12L110.16 -93.18L112.32 -94.25L114.48 -95.34L116.64 -96.43L118.8 -97.54L120.96 -98.66L123.12 -99.8L125.28 -100.95L127.44 -102.11L129.6 -103.28L131.76 -104.47L133.92 -105.67L136.08 -106.89L138.24 -108.12L140.4 -109.36L142.56 -110.62L144.72 -111.89L146.88 -113.18L149.04 -114.48L151.2 -115.8L153.36 -117.13L155.52 -118.48L157.68 -119.84L159.84 -121.22L162 -122.61L164.16 -124.02L166.32 -125.45L168.48 -126.89L170.64 -128.35L172.8 -129.83" fill="none" stroke="#2563c9" stroke-width="2.6" stroke-linejoin="round"/><path d="M0 -52L2.25 -50.57L4.5 -49.18L6.75 -47.83L9 -46.51L11.25 -45.23L13.5 -43.99L15.75 -42.78L18 -41.6L20.25 -40.46L22.5 -39.34L24.75 -38.26L27 -37.21L29.25 -36.18L31.5 -35.19L33.75 -34.22L36 -33.28L38.25 -32.36L40.5 -31.47L42.75 -30.61L45 -29.77L47.25 -28.95L49.5 -28.15L51.75 -27.38L54 -26.62L56.25 -25.89L58.5 -25.18L60.75 -24.49L63 -23.81L65.25 -23.16L67.5 -22.52L69.75 -21.9L72 -21.3L74.25 -20.71L76.5 -20.14L78.75 -19.59L81 -19.05L83.25 -18.53L85.5 -18.02L87.75 -17.52L90 -17.04L92.25 -16.57L94.5 -16.11L96.75 -15.67L99 -15.24L101.25 -14.82L103.5 -14.41L105.75 -14.02L108 -13.63L110.25 -13.26L112.5 -12.89L114.75 -12.54L117 -12.19L119.25 -11.86L121.5 -11.53L123.75 -11.21L126 -10.91L128.25 -10.61L130.5 -10.31L132.75 -10.03L135 -9.75L137.25 -9.49L139.5 -9.22L141.75 -8.97L144 -8.72L146.25 -8.48L148.5 -8.25L150.75 -8.02L153 -7.8L155.25 -7.59L157.5 -7.38L159.75 -7.18L162 -6.98L164.25 -6.79L166.5 -6.6L168.75 -6.42L171 -6.24L173.25 -6.07L175.5 -5.9L177.75 -5.74L180 -5.58" fill="none" stroke="#c2570c" stroke-width="2.6" stroke-linejoin="round"/><circle cx="0" cy="-52" r="3.6" fill="#1f2933"/><text x="115.2" y="-118.56" font-size="17" font-weight="600" fill="#2563c9" text-anchor="end"><tspan font-style="italic">a</tspan> = 1,1</text><text x="93.6" y="-29.12" font-size="17" font-weight="600" fill="#c2570c" text-anchor="start"><tspan font-style="italic">a</tspan> = 0,8</text></svg>
 
-Båda graferna börjar i 1 000. Den blå ökar allt snabbare. Den röda
-minskar, men minskningen blir mindre och mindre, och grafen når aldrig
-*x*-axeln.
+Blå graf: $y = 1\,000 \cdot 1{,}1^x$. Orange graf: $y = 1\,000 \cdot 0{,}8^x$.
 :::
 
-Dra i reglagen och se hur $C$ och $a$ ändrar grafen.
+Den blå grafen i figuren går uppåt och blir brantare och brantare. Där ökar $y$
+med 10 % i varje steg. Den orange grafen går nedåt och blir flackare och
+flackare. Där minskar $y$ med 20 % i varje steg. Det finns alltid 80 % kvar av
+det förra värdet, så grafen når aldrig *x*-axeln.
+
+Dra i reglagen och se hur $C$ och $a$ ändrar grafen. Vad händer när $a$ är
+mindre än 1? Vad händer när $a = 1$?
 
 ::: graf
 titel: y = C \cdot a^x
@@ -58,48 +84,71 @@ x: -1, 6
 y: -1, 10
 :::
 
-::: exempel "Exempel 1 — Skriv en formel"
+## Skriva och använda formeln
+
+::: formel "Från procent till formel"
+En båt kostar 90 000 kr. Värdet minskar med 10 % varje år.
+
+1. **Skriv upp startvärdet.** Här är $C = 90\,000$.
+2. **Räkna ut förändringsfaktorn.** Börja med 100 %. Lägg till en ökning eller dra bort en minskning: $a = 100\ \% - 10\ \% = 90\ \% = 0{,}9$
+3. **Sätt in $C$ och $a$** i $y = C \cdot a^x$. Här blir formeln $y = 90\,000 \cdot 0{,}9^x$.
+:::
+
+::: exempel "Exempel 1 — Från procent till formel (Grund)"
 hjälpmedel: utan
-**Skriv en formel för $y$ efter $x$ år.<br>a) Startvärdet är 2 000 och värdet ökar med 5 % per år.<br>b) Startvärdet är 800 och värdet minskar med 20 % per år.**
+**Skriv en formel för $y$ efter $x$ år.<br>a) Startvärdet är 2 000, och värdet ökar med 5 % varje år.<br>b) Startvärdet är 800, och värdet minskar med 20 % varje år.**
 
 ::: handskrift
 typ: ma1a-expformel
 :::
 
 ::: textlosning
-**a)** En ökning med 5 % ger förändringsfaktorn
+**a)** Från början har vi 100 %. En ökning med 5 % ger förändringsfaktorn
 
-$$ a = 1 + 0{,}05 = 1{,}05 $$
+$$
+a = 100\ \% + 5\ \% = 105\ \% = 1{,}05
+$$
 
-Startvärdet är $C = 2\,000$:
-
-$$ y = 2\,000 \cdot 1{,}05^x $$
+Startvärdet är $C = 2\,000$.
 
 **Svar:** $y = 2\,000 \cdot 1{,}05^x$
 
 **b)** En minskning med 20 % ger förändringsfaktorn
 
-$$ a = 1 - 0{,}20 = 0{,}80 $$
+$$
+a = 100\ \% - 20\ \% = 80\ \% = 0{,}8
+$$
 
-Startvärdet är $C = 800$:
-
-$$ y = 800 \cdot 0{,}8^x $$
+Startvärdet är $C = 800$.
 
 **Svar:** $y = 800 \cdot 0{,}8^x$
 :::
 :::
 
-## Exponentiella modeller i arbetet
+Med formeln räknar vi ut värdet efter hur många steg som helst. Potensen skrivs
+med knappen ^ på räknaren. Båten ovan är efter 4 år värd
 
-Många saker förändras med samma procent år efter år: priser, värdet på en
-maskin, antalet djur i en skog eller halten av ett läkemedel i blodet. Med
-räknaren kan du räkna ut värdet efter några år, och genom att pröva dig
-fram kan du ta reda på när ett värde passerar en gräns.
+$$
+90\,000 \cdot 0{,}9^4 = 59\,049
+$$
 
-::: exempel "Exempel 2 — Värdet efter några år"
+alltså 59 049 kr. På räknaren: `90000*0.9^4`
+
+Formeln svarar också på frågan **när** ett värde passerar en gräns. Då prövar vi
+oss fram.
+
+::: formel "När passeras gränsen?"
+När är båten för första gången värd mindre än 50 000 kr?
+
+1. **Pröva ett värde på $x$.** $x = 5$ ger $90\,000 \cdot 0{,}9^5 \approx 53\,144$. Det är för mycket.
+2. **Ta nästa $x$** och fortsätt tills gränsen är passerad. $x = 6$ ger $90\,000 \cdot 0{,}9^6 \approx 47\,830$. Det är mindre än 50 000.
+3. **Svara med det första $x$ som räcker.** Här är det efter 6 år.
+:::
+
+::: exempel "Exempel 2 — Värdet efter en tid (Mellan)"
 hjälpmedel: räknare
 ::: variant standard
-**En kommun har 24 000 invånare. Antalet invånare beräknas öka med 2 % per år. Låt $y$ vara antalet invånare efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur många invånare har kommunen efter 5 år enligt modellen?<br>c) Efter hur många hela år har kommunen fler än 30 000 invånare?**
+**En ny mobiltelefon kostar 8 400 kr. Värdet minskar med 30 % varje år. Låt $y$ kr vara värdet efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad är mobilen värd efter 3 år? Avrunda till hela kronor.<br>c) Efter hur många hela år är mobilen för första gången värd mindre än 2 000 kr?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -107,32 +156,44 @@ variant: standard
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 24\,000$. En ökning med 2 % ger förändringsfaktorn $a = 1 + 0{,}02 = 1{,}02$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 8\,400$. Förändringsfaktorn är
 
-$$ y = 24\,000 \cdot 1{,}02^x $$
+$$
+a = 100\ \% - 30\ \% = 70\ \% = 0{,}7
+$$
 
-**Svar:** $y = 24\,000 \cdot 1{,}02^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 5$ och räknar med räknaren:
+**Svar:** $y = 8\,400 \cdot 0{,}7^x$
 
-$$ y = 24\,000 \cdot 1{,}02^5 \approx 26\,498 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 8\,400 \cdot 0{,}7^x$:
 
-**Svar:** Kommunen har cirka 26 498 invånare.
+$$
+y = 8\,400 \cdot 0{,}7^3 \approx 2\,881
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `8400*0.7^3`
 
-$$ 24\,000 \cdot 1{,}02^{11} \approx 29\,841 $$
+**Svar:** Cirka 2 881 kr
 
-$$ 24\,000 \cdot 1{,}02^{12} \approx 30\,438 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 2 000 kr:
 
-Efter 11 år har värdet inte passerat 30 000. Efter 12 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 4: \quad 8\,400 \cdot 0{,}7^{4} \approx 2\,017
+\\[0.4em]
+x = 5: \quad 8\,400 \cdot 0{,}7^{5} \approx 1\,412
+\end{gathered}
+$$
 
-**Svar:** Efter 12 år.
+Efter 4 år är värdet fortfarande större än 2 000 kr. Efter 5 år är det mindre.
+
+**Svar:** Efter 5 år
 :::
 :::
 
 ::: variant barn
-**Fritidsgården köper en minibuss för 350 000 kr. Bussens värde minskar med 12 % per år. Låt $y$ kr vara bussens värde efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad är bussen värd efter 3 år?<br>c) Efter hur många hela år är bussen värd mindre än 200 000 kr?**
+**I en kommun går 3 200 barn i förskolan. Det föds färre barn, och kommunen räknar med att antalet förskolebarn minskar med 4 % varje år. Låt $y$ vara antalet barn efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur många barn går i förskolan efter 3 år? Avrunda till ett heltal.<br>c) Efter hur många hela år är antalet barn för första gången mindre än 2 600?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -140,32 +201,44 @@ variant: barn
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 350\,000$. En minskning med 12 % ger förändringsfaktorn $a = 1 - 0{,}12 = 0{,}88$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 3\,200$. Förändringsfaktorn är
 
-$$ y = 350\,000 \cdot 0{,}88^x $$
+$$
+a = 100\ \% - 4\ \% = 96\ \% = 0{,}96
+$$
 
-**Svar:** $y = 350\,000 \cdot 0{,}88^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 3$ och räknar med räknaren:
+**Svar:** $y = 3\,200 \cdot 0{,}96^x$
 
-$$ y = 350\,000 \cdot 0{,}88^3 \approx 238\,515 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 3\,200 \cdot 0{,}96^x$:
 
-**Svar:** Bussen är värd cirka 238 515 kr.
+$$
+y = 3\,200 \cdot 0{,}96^3 \approx 2\,831
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `3200*0.96^3`
 
-$$ 350\,000 \cdot 0{,}88^4 \approx 209\,893 $$
+**Svar:** Cirka 2 831 barn
 
-$$ 350\,000 \cdot 0{,}88^5 \approx 184\,706 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 2 600:
 
-Efter 4 år har värdet inte passerat 200 000. Efter 5 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 5: \quad 3\,200 \cdot 0{,}96^{5} \approx 2\,609
+\\[0.4em]
+x = 6: \quad 3\,200 \cdot 0{,}96^{6} \approx 2\,505
+\end{gathered}
+$$
 
-**Svar:** Efter 5 år.
+Efter 5 år är antalet barn fortfarande större än 2 600. Efter 6 år är det mindre.
+
+**Svar:** Efter 6 år
 :::
 :::
 
 ::: variant bygg
-**Det kostar i dag 3 000 000 kr att bygga ett visst småhus. Byggkostnaderna beräknas öka med 5 % per år. Låt $y$ kr vara kostnaden efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad kostar det att bygga huset om 4 år?<br>c) Efter hur många hela år kostar huset mer än 4 000 000 kr?**
+**En byggfirma har 60 ton osorterat avfall per år. Firman sorterar mer och mer, så att det osorterade avfallet minskar med 12 % varje år. Låt $y$ ton vara det osorterade avfallet per år efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur mycket osorterat avfall har firman per år efter 3 år? Avrunda till en decimal.<br>c) Efter hur många hela år är avfallet för första gången mindre än 30 ton per år?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -173,32 +246,44 @@ variant: bygg
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 3\,000\,000$. En ökning med 5 % ger förändringsfaktorn $a = 1 + 0{,}05 = 1{,}05$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 60$. Förändringsfaktorn är
 
-$$ y = 3\,000\,000 \cdot 1{,}05^x $$
+$$
+a = 100\ \% - 12\ \% = 88\ \% = 0{,}88
+$$
 
-**Svar:** $y = 3\,000\,000 \cdot 1{,}05^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 4$ och räknar med räknaren:
+**Svar:** $y = 60 \cdot 0{,}88^x$
 
-$$ y = 3\,000\,000 \cdot 1{,}05^4 \approx 3\,646\,519 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 60 \cdot 0{,}88^x$:
 
-**Svar:** Det kostar cirka 3 646 519 kr.
+$$
+y = 60 \cdot 0{,}88^3 \approx 40{,}9
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `60*0.88^3`
 
-$$ 3\,000\,000 \cdot 1{,}05^5 \approx 3\,828\,845 $$
+**Svar:** Cirka 40,9 ton
 
-$$ 3\,000\,000 \cdot 1{,}05^6 \approx 4\,020\,287 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 30 ton:
 
-Efter 5 år har värdet inte passerat 4 000 000. Efter 6 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 5: \quad 60 \cdot 0{,}88^{5} \approx 31{,}7
+\\[0.4em]
+x = 6: \quad 60 \cdot 0{,}88^{6} \approx 27{,}9
+\end{gathered}
+$$
 
-**Svar:** Efter 6 år.
+Efter 5 år är avfallet fortfarande större än 30 ton. Efter 6 år är det mindre.
+
+**Svar:** Efter 6 år
 :::
 :::
 
 ::: variant el
-**Batteriet i en ny elbil rymmer 75 kWh. Batteriets kapacitet minskar med 2 % per år. Låt $y$ kWh vara kapaciteten efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur mycket rymmer batteriet efter 5 år?<br>c) Efter hur många hela år rymmer batteriet mindre än 60 kWh, alltså mindre än 80 % av kapaciteten som ny?**
+**Batteriet i en elbil rymmer 75 kWh när bilen är ny. Det kallas batteriets kapacitet. Den minskar med ungefär 2 % varje år. Låt $y$ kWh vara kapaciteten efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur stor är kapaciteten efter 3 år? Avrunda till en decimal.<br>c) Efter hur många hela år är kapaciteten för första gången mindre än 65 kWh?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -206,32 +291,44 @@ variant: el
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 75$. En minskning med 2 % ger förändringsfaktorn $a = 1 - 0{,}02 = 0{,}98$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 75$. Förändringsfaktorn är
 
-$$ y = 75 \cdot 0{,}98^x $$
+$$
+a = 100\ \% - 2\ \% = 98\ \% = 0{,}98
+$$
+
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
 **Svar:** $y = 75 \cdot 0{,}98^x$
 
-**b)** Vi sätter in $x = 5$ och räknar med räknaren:
+**b)** Vi sätter in $x = 3$ i formeln $y = 75 \cdot 0{,}98^x$:
 
-$$ y = 75 \cdot 0{,}98^5 \approx 67{,}8 $$
+$$
+y = 75 \cdot 0{,}98^3 \approx 70{,}6
+$$
 
-**Svar:** Batteriet rymmer cirka 67,8 kWh.
+På räknaren: `75*0.98^3`
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+**Svar:** Cirka 70,6 kWh
 
-$$ 75 \cdot 0{,}98^{11} \approx 60{,}1 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 65 kWh:
 
-$$ 75 \cdot 0{,}98^{12} \approx 58{,}9 $$
+$$
+\begin{gathered}
+x = 7: \quad 75 \cdot 0{,}98^{7} \approx 65{,}1
+\\[0.4em]
+x = 8: \quad 75 \cdot 0{,}98^{8} \approx 63{,}8
+\end{gathered}
+$$
 
-Efter 11 år har värdet inte passerat 60. Efter 12 år har det passerat gränsen.
+Efter 7 år är kapaciteten fortfarande större än 65 kWh. Efter 8 år är den mindre.
 
-**Svar:** Efter 12 år.
+**Svar:** Efter 8 år
 :::
 :::
 
 ::: variant fordon
-**En bilhandlare värderar en begagnad bil till 180 000 kr. Bilens värde minskar med 14 % per år. Låt $y$ kr vara bilens värde efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad är bilen värd efter 2 år?<br>c) Efter hur många hela år är bilen värd mindre än 100 000 kr?**
+**En bilverkstad servar 120 elbilar per år. Verkstaden räknar med att antalet ökar med 25 % varje år. Låt $y$ vara antalet elbilar per år efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur många elbilar servar verkstaden per år efter 3 år? Avrunda till ett heltal.<br>c) Efter hur många hela år är antalet elbilar för första gången större än 400?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -239,32 +336,44 @@ variant: fordon
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 180\,000$. En minskning med 14 % ger förändringsfaktorn $a = 1 - 0{,}14 = 0{,}86$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 120$. Förändringsfaktorn är
 
-$$ y = 180\,000 \cdot 0{,}86^x $$
+$$
+a = 100\ \% + 25\ \% = 125\ \% = 1{,}25
+$$
 
-**Svar:** $y = 180\,000 \cdot 0{,}86^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 2$ och räknar med räknaren:
+**Svar:** $y = 120 \cdot 1{,}25^x$
 
-$$ y = 180\,000 \cdot 0{,}86^2 = 133\,128 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 120 \cdot 1{,}25^x$:
 
-**Svar:** Bilen är värd cirka 133 128 kr.
+$$
+y = 120 \cdot 1{,}25^3 \approx 234
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `120*1.25^3`
 
-$$ 180\,000 \cdot 0{,}86^3 \approx 114\,490 $$
+**Svar:** Cirka 234 elbilar
 
-$$ 180\,000 \cdot 0{,}86^4 \approx 98\,461 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 400:
 
-Efter 3 år har värdet inte passerat 100 000. Efter 4 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 5: \quad 120 \cdot 1{,}25^{5} \approx 366
+\\[0.4em]
+x = 6: \quad 120 \cdot 1{,}25^{6} \approx 458
+\end{gathered}
+$$
 
-**Svar:** Efter 4 år.
+Efter 5 år är antalet elbilar fortfarande mindre än 400. Efter 6 år är det större.
+
+**Svar:** Efter 6 år
 :::
 :::
 
 ::: variant frisor
-**Jonna driver en egen salong och köper inventarier för 80 000 kr. I bokföringen minskar inventariernas värde med 30 % per år. Låt $y$ kr vara värdet efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad är inventarierna värda i bokföringen efter 3 år?<br>c) Efter hur många hela år är de värda mindre än 10 000 kr?**
+**En salong har en ny app för bokningar. Första månaden görs 150 bokningar i appen, och antalet ökar med 12 % varje månad. Låt $y$ vara antalet bokningar per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur många bokningar görs per månad efter 3 månader? Avrunda till ett heltal.<br>c) Efter hur många hela månader är antalet bokningar för första gången större än 300?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -272,32 +381,44 @@ variant: frisor
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 80\,000$. En minskning med 30 % ger förändringsfaktorn $a = 1 - 0{,}30 = 0{,}7$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 150$. Förändringsfaktorn är
 
-$$ y = 80\,000 \cdot 0{,}7^x $$
+$$
+a = 100\ \% + 12\ \% = 112\ \% = 1{,}12
+$$
 
-**Svar:** $y = 80\,000 \cdot 0{,}7^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 3$ och räknar med räknaren:
+**Svar:** $y = 150 \cdot 1{,}12^x$
 
-$$ y = 80\,000 \cdot 0{,}7^3 = 27\,440 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 150 \cdot 1{,}12^x$:
 
-**Svar:** De är värda 27 440 kr.
+$$
+y = 150 \cdot 1{,}12^3 \approx 211
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `150*1.12^3`
 
-$$ 80\,000 \cdot 0{,}7^5 \approx 13\,446 $$
+**Svar:** Cirka 211 bokningar
 
-$$ 80\,000 \cdot 0{,}7^6 \approx 9\,412 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 300:
 
-Efter 5 år har värdet inte passerat 10 000. Efter 6 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 6: \quad 150 \cdot 1{,}12^{6} \approx 296
+\\[0.4em]
+x = 7: \quad 150 \cdot 1{,}12^{7} \approx 332
+\end{gathered}
+$$
 
-**Svar:** Efter 6 år.
+Efter 6 månader är antalet bokningar fortfarande mindre än 300. Efter 7 månader är det större.
+
+**Svar:** Efter 7 månader
 :::
 :::
 
 ::: variant handel
-**En butik säljer i dag för 40 000 kr i månaden på nätet. Försäljningen ökar med 10 % per månad. Låt $y$ kr vara försäljningen efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur mycket säljer butiken för efter 6 månader?<br>c) Efter hur många hela månader säljer butiken för mer än 100 000 kr i månaden?**
+**En klädbutik börjar sälja begagnade kläder. Första månaden säljer den för 40 000 kr, och försäljningen ökar med 9 % varje månad. Låt $y$ kr vara försäljningen per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur stor är försäljningen per månad efter 3 månader? Avrunda till hela kronor.<br>c) Efter hur många hela månader är försäljningen för första gången större än 70 000 kr per månad?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -305,32 +426,44 @@ variant: handel
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 40\,000$. En ökning med 10 % ger förändringsfaktorn $a = 1 + 0{,}10 = 1{,}1$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 40\,000$. Förändringsfaktorn är
 
-$$ y = 40\,000 \cdot 1{,}1^x $$
+$$
+a = 100\ \% + 9\ \% = 109\ \% = 1{,}09
+$$
 
-**Svar:** $y = 40\,000 \cdot 1{,}1^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 6$ och räknar med räknaren:
+**Svar:** $y = 40\,000 \cdot 1{,}09^x$
 
-$$ y = 40\,000 \cdot 1{,}1^6 \approx 70\,862 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 40\,000 \cdot 1{,}09^x$:
 
-**Svar:** Butiken säljer för cirka 70 862 kr i månaden.
+$$
+y = 40\,000 \cdot 1{,}09^3 \approx 51\,801
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `40000*1.09^3`
 
-$$ 40\,000 \cdot 1{,}1^9 \approx 94\,318 $$
+**Svar:** Cirka 51 801 kr
 
-$$ 40\,000 \cdot 1{,}1^{10} \approx 103\,750 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 70 000 kr:
 
-Efter 9 månader har värdet inte passerat 100 000. Efter 10 månader har det passerat gränsen.
+$$
+\begin{gathered}
+x = 6: \quad 40\,000 \cdot 1{,}09^{6} \approx 67\,084
+\\[0.4em]
+x = 7: \quad 40\,000 \cdot 1{,}09^{7} \approx 73\,122
+\end{gathered}
+$$
 
-**Svar:** Efter 10 månader.
+Efter 6 månader är försäljningen fortfarande mindre än 70 000 kr. Efter 7 månader är den större.
+
+**Svar:** Efter 7 månader
 :::
 :::
 
 ::: variant hotell
-**Ett hotell har en ny bokningsapp. I dag kommer 200 bokningar per månad via appen, och antalet ökar med 15 % per månad. Låt $y$ vara antalet bokningar per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur många bokningar kommer via appen efter 4 månader?<br>c) Efter hur många hela månader kommer det fler än 600 bokningar per månad?**
+**Ett vandrarhem öppnar en egen webbplats. Första månaden kommer det 200 bokningar genom webbplatsen, och antalet ökar med 8 % varje månad. Låt $y$ vara antalet bokningar per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur många bokningar kommer det per månad efter 3 månader? Avrunda till ett heltal.<br>c) Efter hur många hela månader är antalet bokningar för första gången större än 350?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -338,32 +471,44 @@ variant: hotell
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 200$. En ökning med 15 % ger förändringsfaktorn $a = 1 + 0{,}15 = 1{,}15$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 200$. Förändringsfaktorn är
 
-$$ y = 200 \cdot 1{,}15^x $$
+$$
+a = 100\ \% + 8\ \% = 108\ \% = 1{,}08
+$$
 
-**Svar:** $y = 200 \cdot 1{,}15^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 4$ och räknar med räknaren:
+**Svar:** $y = 200 \cdot 1{,}08^x$
 
-$$ y = 200 \cdot 1{,}15^4 \approx 350 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 200 \cdot 1{,}08^x$:
 
-**Svar:** Det kommer cirka 350 bokningar per månad.
+$$
+y = 200 \cdot 1{,}08^3 \approx 252
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `200*1.08^3`
 
-$$ 200 \cdot 1{,}15^7 \approx 532 $$
+**Svar:** Cirka 252 bokningar
 
-$$ 200 \cdot 1{,}15^8 \approx 612 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 350:
 
-Efter 7 månader har värdet inte passerat 600. Efter 8 månader har det passerat gränsen.
+$$
+\begin{gathered}
+x = 7: \quad 200 \cdot 1{,}08^{7} \approx 343
+\\[0.4em]
+x = 8: \quad 200 \cdot 1{,}08^{8} \approx 370
+\end{gathered}
+$$
 
-**Svar:** Efter 8 månader.
+Efter 7 månader är antalet bokningar fortfarande mindre än 350. Efter 8 månader är det större.
+
+**Svar:** Efter 8 månader
 :::
 :::
 
 ::: variant industri
-**En fabrik köper en robotcell för 2 000 000 kr. Robotcellens värde minskar med 25 % per år. Låt $y$ kr vara värdet efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Vad är robotcellen värd efter 3 år?<br>c) Efter hur många hela år är robotcellen värd mindre än 500 000 kr?**
+**Maskinerna i en fabrik står stilla 120 timmar per år för reparationer. Med bättre underhåll minskar tiden med 10 % varje år. Låt $y$ timmar vara tiden per år efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur länge står maskinerna stilla per år efter 3 år? Avrunda till en decimal.<br>c) Efter hur många hela år är tiden för första gången kortare än 70 timmar per år?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -371,32 +516,44 @@ variant: industri
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 2\,000\,000$. En minskning med 25 % ger förändringsfaktorn $a = 1 - 0{,}25 = 0{,}75$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 120$. Förändringsfaktorn är
 
-$$ y = 2\,000\,000 \cdot 0{,}75^x $$
+$$
+a = 100\ \% - 10\ \% = 90\ \% = 0{,}9
+$$
 
-**Svar:** $y = 2\,000\,000 \cdot 0{,}75^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 3$ och räknar med räknaren:
+**Svar:** $y = 120 \cdot 0{,}9^x$
 
-$$ y = 2\,000\,000 \cdot 0{,}75^3 = 843\,750 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 120 \cdot 0{,}9^x$:
 
-**Svar:** Robotcellen är värd 843 750 kr.
+$$
+y = 120 \cdot 0{,}9^3 \approx 87{,}5
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `120*0.9^3`
 
-$$ 2\,000\,000 \cdot 0{,}75^4 \approx 632\,813 $$
+**Svar:** Cirka 87,5 timmar
 
-$$ 2\,000\,000 \cdot 0{,}75^5 \approx 474\,609 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 70 timmar:
 
-Efter 4 år har värdet inte passerat 500 000. Efter 5 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 5: \quad 120 \cdot 0{,}9^{5} \approx 70{,}9
+\\[0.4em]
+x = 6: \quad 120 \cdot 0{,}9^{6} \approx 63{,}8
+\end{gathered}
+$$
 
-**Svar:** Efter 5 år.
+Efter 5 år är tiden fortfarande längre än 70 timmar. Efter 6 år är den kortare.
+
+**Svar:** Efter 6 år
 :::
 :::
 
 ::: variant natur
-**I ett viltvårdsområde finns 120 vildsvin. Om inga djur skjuts ökar antalet med 30 % per år. Låt $y$ vara antalet vildsvin efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur många vildsvin finns efter 3 år enligt modellen?<br>c) Efter hur många hela år finns det fler än 500 vildsvin?**
+**I ett område finns 120 vildsvin. Antalet ökar med 30 % varje år när det inte jagas. Låt $y$ vara antalet vildsvin efter $x$ år utan jakt.<br>a) Skriv en formel för $y$.<br>b) Hur många vildsvin finns det efter 3 år? Avrunda till ett heltal.<br>c) Efter hur många hela år är antalet vildsvin för första gången större än 500?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -404,32 +561,44 @@ variant: natur
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 120$. En ökning med 30 % ger förändringsfaktorn $a = 1 + 0{,}30 = 1{,}3$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 120$. Förändringsfaktorn är
 
-$$ y = 120 \cdot 1{,}3^x $$
+$$
+a = 100\ \% + 30\ \% = 130\ \% = 1{,}3
+$$
+
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
 **Svar:** $y = 120 \cdot 1{,}3^x$
 
-**b)** Vi sätter in $x = 3$ och räknar med räknaren:
+**b)** Vi sätter in $x = 3$ i formeln $y = 120 \cdot 1{,}3^x$:
 
-$$ y = 120 \cdot 1{,}3^3 \approx 264 $$
+$$
+y = 120 \cdot 1{,}3^3 \approx 264
+$$
 
-**Svar:** Det finns cirka 264 vildsvin.
+På räknaren: `120*1.3^3`
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+**Svar:** Cirka 264 vildsvin
 
-$$ 120 \cdot 1{,}3^5 \approx 446 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 500:
 
-$$ 120 \cdot 1{,}3^6 \approx 579 $$
+$$
+\begin{gathered}
+x = 5: \quad 120 \cdot 1{,}3^{5} \approx 446
+\\[0.4em]
+x = 6: \quad 120 \cdot 1{,}3^{6} \approx 579
+\end{gathered}
+$$
 
-Efter 5 år har värdet inte passerat 500. Efter 6 år har det passerat gränsen.
+Efter 5 år är antalet vildsvin fortfarande mindre än 500. Efter 6 år är det större.
 
-**Svar:** Efter 6 år.
+**Svar:** Efter 6 år
 :::
 :::
 
 ::: variant restaurang
-**En portion kycklingsallad har glömts framme i rumstemperatur. I början finns 200 bakterier i portionen, och antalet fördubblas varje timme. Låt $y$ vara antalet bakterier efter $x$ timmar.<br>a) Skriv en formel för $y$.<br>b) Hur många bakterier finns efter 5 timmar?<br>c) Efter hur många hela timmar finns det fler än 100 000 bakterier?**
+**En restaurang börjar sälja hämtmat. Första månaden kommer det 250 beställningar, och antalet ökar med 10 % varje månad. Låt $y$ vara antalet beställningar per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur många beställningar kommer det per månad efter 3 månader? Avrunda till ett heltal.<br>c) Efter hur många hela månader är antalet beställningar för första gången större än 500?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -437,32 +606,44 @@ variant: restaurang
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 200$. Antalet fördubblas varje timme, så förändringsfaktorn är $a = 2$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 250$. Förändringsfaktorn är
 
-$$ y = 200 \cdot 2^x $$
+$$
+a = 100\ \% + 10\ \% = 110\ \% = 1{,}1
+$$
 
-**Svar:** $y = 200 \cdot 2^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 5$ och räknar med räknaren:
+**Svar:** $y = 250 \cdot 1{,}1^x$
 
-$$ y = 200 \cdot 2^5 = 6\,400 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 250 \cdot 1{,}1^x$:
 
-**Svar:** Det finns 6 400 bakterier.
+$$
+y = 250 \cdot 1{,}1^3 \approx 333
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `250*1.1^3`
 
-$$ 200 \cdot 2^8 = 51\,200 $$
+**Svar:** Cirka 333 beställningar
 
-$$ 200 \cdot 2^9 = 102\,400 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 500:
 
-Efter 8 timmar har värdet inte passerat 100 000. Efter 9 timmar har det passerat gränsen.
+$$
+\begin{gathered}
+x = 7: \quad 250 \cdot 1{,}1^{7} \approx 487
+\\[0.4em]
+x = 8: \quad 250 \cdot 1{,}1^{8} \approx 536
+\end{gathered}
+$$
 
-**Svar:** Efter 9 timmar.
+Efter 7 månader är antalet beställningar fortfarande mindre än 500. Efter 8 månader är det större.
+
+**Svar:** Efter 8 månader
 :::
 :::
 
 ::: variant vvs
-**En villa betalar 20 000 kr per år för fjärrvärme. Priset beräknas öka med 6 % per år. Låt $y$ kr vara kostnaden per år efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur mycket kostar fjärrvärmen per år efter 4 år?<br>c) Efter hur många hela år kostar fjärrvärmen mer än 30 000 kr per år?**
+**Vattenledningarna i en kommun läcker 80 000 m³ vatten per år. Gamla rör byts ut, så att läckaget minskar med 6 % varje år. Låt $y$ m³ vara läckaget per år efter $x$ år.<br>a) Skriv en formel för $y$.<br>b) Hur stort är läckaget per år efter 3 år? Avrunda till hela kubikmeter.<br>c) Efter hur många hela år är läckaget för första gången mindre än 60 000 m³ per år?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -470,32 +651,44 @@ variant: vvs
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 20\,000$. En ökning med 6 % ger förändringsfaktorn $a = 1 + 0{,}06 = 1{,}06$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 80\,000$. Förändringsfaktorn är
 
-$$ y = 20\,000 \cdot 1{,}06^x $$
+$$
+a = 100\ \% - 6\ \% = 94\ \% = 0{,}94
+$$
 
-**Svar:** $y = 20\,000 \cdot 1{,}06^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 4$ och räknar med räknaren:
+**Svar:** $y = 80\,000 \cdot 0{,}94^x$
 
-$$ y = 20\,000 \cdot 1{,}06^4 \approx 25\,250 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 80\,000 \cdot 0{,}94^x$:
 
-**Svar:** Den kostar cirka 25 250 kr per år.
+$$
+y = 80\,000 \cdot 0{,}94^3 \approx 66\,447
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `80000*0.94^3`
 
-$$ 20\,000 \cdot 1{,}06^6 \approx 28\,370 $$
+**Svar:** Cirka 66 447 m³
 
-$$ 20\,000 \cdot 1{,}06^7 \approx 30\,073 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 60 000 m³:
 
-Efter 6 år har värdet inte passerat 30 000. Efter 7 år har det passerat gränsen.
+$$
+\begin{gathered}
+x = 4: \quad 80\,000 \cdot 0{,}94^{4} \approx 62\,460
+\\[0.4em]
+x = 5: \quad 80\,000 \cdot 0{,}94^{5} \approx 58\,712
+\end{gathered}
+$$
 
-**Svar:** Efter 7 år.
+Efter 4 år är läckaget fortfarande större än 60 000 m³. Efter 5 år är det mindre.
+
+**Svar:** Efter 5 år
 :::
 :::
 
 ::: variant vard
-**En patient har fått ett läkemedel. Halten i blodet är 40 mg/l och minskar med 20 % per timme. Låt $y$ mg/l vara halten efter $x$ timmar.<br>a) Skriv en formel för $y$.<br>b) Hur hög är halten efter 3 timmar?<br>c) Efter hur många hela timmar är halten lägre än 10 mg/l?**
+**En vårdcentral börjar med läkarbesök på video. Första månaden görs 600 videobesök, och antalet ökar med 7 % varje månad. Låt $y$ vara antalet videobesök per månad efter $x$ månader.<br>a) Skriv en formel för $y$.<br>b) Hur många videobesök görs per månad efter 3 månader? Avrunda till ett heltal.<br>c) Efter hur många hela månader är antalet videobesök för första gången större än 1 000?**
 
 ::: handskrift
 typ: ma1a-expmodell
@@ -503,39 +696,52 @@ variant: vard
 :::
 
 ::: textlosning
-**a)** Startvärdet är $C = 40$. En minskning med 20 % ger förändringsfaktorn $a = 1 - 0{,}20 = 0{,}8$. Formeln $y = C \cdot a^x$ ger
+**a)** Startvärdet är $C = 600$. Förändringsfaktorn är
 
-$$ y = 40 \cdot 0{,}8^x $$
+$$
+a = 100\ \% + 7\ \% = 107\ \% = 1{,}07
+$$
 
-**Svar:** $y = 40 \cdot 0{,}8^x$
+Vi sätter in $C$ och $a$ i $y = C \cdot a^x$.
 
-**b)** Vi sätter in $x = 3$ och räknar med räknaren:
+**Svar:** $y = 600 \cdot 1{,}07^x$
 
-$$ y = 40 \cdot 0{,}8^3 \approx 20{,}5 $$
+**b)** Vi sätter in $x = 3$ i formeln $y = 600 \cdot 1{,}07^x$:
 
-**Svar:** Halten är cirka 20,5 mg/l.
+$$
+y = 600 \cdot 1{,}07^3 \approx 735
+$$
 
-**c)** Vi prövar olika värden på $x$ med räknaren:
+På räknaren: `600*1.07^3`
 
-$$ 40 \cdot 0{,}8^6 \approx 10{,}5 $$
+**Svar:** Cirka 735 videobesök
 
-$$ 40 \cdot 0{,}8^7 \approx 8{,}4 $$
+**c)** Vi prövar olika värden på $x$ tills vi har kommit förbi 1 000:
 
-Efter 6 timmar har värdet inte passerat 10. Efter 7 timmar har det passerat gränsen.
+$$
+\begin{gathered}
+x = 7: \quad 600 \cdot 1{,}07^{7} \approx 963
+\\[0.4em]
+x = 8: \quad 600 \cdot 1{,}07^{8} \approx 1\,031
+\end{gathered}
+$$
 
-**Svar:** Efter 7 timmar.
+Efter 7 månader är antalet videobesök fortfarande mindre än 1 000. Efter 8 månader är det större.
+
+**Svar:** Efter 8 månader
 :::
 :::
 :::
 
-## Läsa av en exponentialfunktion
+## Läsa av procenten i en formel
 
-Förändringsfaktorn säger direkt med hur många procent $y$ ändras per steg.
-Skriv den i procentform och jämför med 100 %.
+Man kan också gå åt andra hållet, från formeln till procenten. Skriv
+förändringsfaktorn i procent och jämför med 100 %. Talet 1,2 är till exempel
+120 %, alltså 20 % mer än från början.
 
-::: exempel "Exempel 3 — Ökar eller minskar?"
+::: exempel "Exempel 3 — Ökar eller minskar? (Grund)"
 hjälpmedel: utan
-**Ökar eller minskar $y$, och med hur många procent per steg?<br>a)&nbsp;$y = 4\,500 \cdot 0{,}93^x$&emsp;&emsp;b)&nbsp;$y = 12 \cdot 1{,}35^x$&emsp;&emsp;c)&nbsp;$y = 700 \cdot 1{,}004^x$**
+**Ökar eller minskar $y$, och med hur många procent när $x$ ökar med 1?<br>a)&nbsp;$y = 4\,500 \cdot 0{,}93^x$&emsp;&emsp;b)&nbsp;$y = 12 \cdot 1{,}35^x$&emsp;&emsp;c)&nbsp;$y = 700 \cdot 1{,}004^x$**
 
 ::: handskrift
 typ: ma1a-expavlas
@@ -544,44 +750,50 @@ typ: ma1a-expavlas
 ::: textlosning
 **a)** Förändringsfaktorn är $0{,}93 = 93\ \%$. Det är mindre än 100 %, så $y$ minskar:
 
-$$ 100\ \% - 93\ \% = 7\ \% $$
+$$
+100\ \% - 93\ \% = 7\ \%
+$$
 
-**Svar:** $y$ minskar med 7 % per steg.
+**Svar:** $y$ minskar med 7 %.
 
 **b)** Förändringsfaktorn är $1{,}35 = 135\ \%$. Det är mer än 100 %, så $y$ ökar:
 
-$$ 135\ \% - 100\ \% = 35\ \% $$
+$$
+135\ \% - 100\ \% = 35\ \%
+$$
 
-**Svar:** $y$ ökar med 35 % per steg.
+**Svar:** $y$ ökar med 35 %.
 
-**c)** Förändringsfaktorn är $1{,}004 = 100{,}4\ \%$:
+**c)** Förändringsfaktorn är $1{,}004 = 100{,}4\ \%$. Det är lite mer än 100 %, så $y$ ökar:
 
-$$ 100{,}4\ \% - 100\ \% = 0{,}4\ \% $$
+$$
+100{,}4\ \% - 100\ \% = 0{,}4\ \%
+$$
 
-**Svar:** $y$ ökar med 0,4 % per steg.
+**Svar:** $y$ ökar med 0,4 %.
 :::
 :::
 
 ::: sammanfattning "Sammanfattning"
 ::: sampunkt "Exponentialfunktion"
 - $y = C \cdot a^x$
-- $C$ är startvärdet.
-- $a$ är förändringsfaktorn per steg.
+- $C$ är startvärdet, $y$ när $x = 0$.
+- $a$ är förändringsfaktorn för varje steg.
 :::
 
 ::: sampunkt "Förändringsfaktorn"
-- Ökning med 6 %: $a = 1{,}06$
-- Minskning med 6 %: $a = 0{,}94$
-- Fördubbling: $a = 2$
+- Ökning med 6 %: $100\ \% + 6\ \% = 106\ \% = 1{,}06$
+- Minskning med 6 %: $100\ \% - 6\ \% = 94\ \% = 0{,}94$
 :::
 
-::: sampunkt "Ökar eller minskar"
-- $a$ större än 1: $y$ ökar allt snabbare.
-- $a$ mellan 0 och 1: $y$ minskar men blir aldrig 0.
+::: sampunkt "Grafen"
+- Den skär *y*-axeln i $C$.
+- $a$ större än 1: uppåt, brantare och brantare.
+- $a$ mellan 0 och 1: nedåt, men den når aldrig *x*-axeln.
 :::
 
-::: sampunkt "Med räknaren"
-- Sätt in $x$: $24\,000 \cdot 1{,}02^5$
-- När passeras en gräns? Pröva olika $x$.
+::: sampunkt "Räkna med formeln"
+- Värdet efter 4 år: sätt in $x = 4$.
+- När passeras en gräns? Pröva olika $x$ och svara med det första som räcker.
 :::
 :::

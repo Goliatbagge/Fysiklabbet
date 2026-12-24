@@ -209,7 +209,7 @@
 
         // ── DOM-skelett ───────────────────────────────────────────────────
         var card = document.createElement('div');
-        card.className = 'lab-graf-card lab-vis';
+        card.className = 'lab-graf-card lab-vis vis-stortext';
 
         var title = document.createElement('div');
         title.className = 'lab-graf-title';
@@ -322,15 +322,15 @@
         ];
         var INSTR = {
             1: 'Dra i punkterna för att ändra sambandet. Klicka på en tom yta i ' +
-               'diagrammet för att lägga till en punkt (max 20 stycken); dubbelklicka ' +
+               'diagrammet för att lägga till en punkt (högst 20 stycken). Dubbelklicka ' +
                'på en punkt (eller håll in den) för att ta bort den. Mätaren nedanför ' +
-               'visar korrelationskoefficienten <em>r</em> live.',
+               'visar korrelationskoefficienten <em>r</em> direkt.',
             2: 'Samma lekplats som i steg 1. Nu till fällan: <em>r</em> mäter bara ' +
                'raka, linjära samband. Kan du placera punkterna i ett tydligt mönster ' +
-               'som INTE är en rät linje — och ändå få <em>r</em> nära 0?',
+               'som inte är en rät linje och ändå få <em>r</em> nära 0?',
             3: 'Ett exempel från genomgången: tillgång till internet (<em>x</em>) och ' +
                'medellivslängd (<em>y</em>) för 14 länder. Punkterna är låsta. ' +
-               'Korrelationen syns tydligt — men bevisar den ett orsakssamband?'
+               'Korrelationen syns tydligt, men bevisar den ett orsakssamband?'
         };
         var stepBtns = [];
         STEPS.forEach(function (s) {
@@ -499,15 +499,15 @@
             svg.appendChild(svgEl('polygon', { points: (L + PW + 14) + ',' + axisY + ' ' + (L + PW + 4) + ',' + (axisY - 4.5) + ' ' + (L + PW + 4) + ',' + (axisY + 4.5), fill: COL.axis }));
             svg.appendChild(svgEl('line', { x1: axisX, y1: T + PH, x2: axisX, y2: T - 8, stroke: COL.axis, 'stroke-width': 1.6 }));
             svg.appendChild(svgEl('polygon', { points: axisX + ',' + (T - 16) + ' ' + (axisX - 4.5) + ',' + (T - 6) + ' ' + (axisX + 4.5) + ',' + (T - 6), fill: COL.axis }));
-            svg.appendChild(svgVarText({ x: W - 6, y: axisY + 17, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
+            svg.appendChild(svgVarText({ x: W - 6, y: axisY - 9, 'font-size': 14.5, 'text-anchor': 'end', fill: COL.axis }, ['*x']));
             svg.appendChild(svgVarText({ x: axisX + 10, y: T - 4, 'font-size': 14.5, 'text-anchor': 'start', fill: COL.axis }, ['*y']));
 
             // Tick-etiketter
             dom.xTicks.forEach(function (tx) {
-                svg.appendChild(svgVarText({ x: X(dom, tx), y: axisY + 16, 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(tx)]));
+                svg.appendChild(svgVarText({ x: X(dom, tx), y: axisY + 16, 'data-skala': 'x', 'font-size': 11, 'text-anchor': 'middle', fill: COL.tick }, [String(tx)]));
             });
             dom.yTicks.forEach(function (ty) {
-                svg.appendChild(svgVarText({ x: axisX - 8, y: Y(dom, ty) + 3.5, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(ty)]));
+                svg.appendChild(svgVarText({ x: axisX - 8, y: Y(dom, ty) + 3.5, 'data-skala': 'y', 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [String(ty)]));
             });
             svg.appendChild(svgVarText({ x: axisX - 8, y: axisY + 14, 'font-size': 11, 'text-anchor': 'end', fill: COL.tick }, [dom.cornerLabel]));
 
@@ -585,14 +585,14 @@
                 var g1 = (r != null && r >= 0.85);
                 var g2 = (r != null && Math.abs(r) < 0.2);
                 note.innerHTML =
-                    chip('Uppdrag 1 — skapa ett starkt samband: <em>r</em> ≈ 0,9.' + (g1 ? ' Klart!' : ''), g1) +
-                    chip('Uppdrag 2 — förstör sambandet: få ner <em>r</em> under 0,2.' + (g2 ? ' Klart!' : ''), g2);
+                    chip('Uppdrag 1: skapa ett starkt samband: <em>r</em> ≈ 0,9.' + (g1 ? ' Klart!' : ''), g1) +
+                    chip('Uppdrag 2: förstör sambandet, så att <em>r</em> hamnar mellan −0,2 och 0,2.' + (g2 ? ' Klart!' : ''), g2);
             } else if (state.step === 2) {
                 var g = (r != null && Math.abs(r) < 0.15);
                 note.innerHTML =
-                    '<div>Kom ihåg: <em>r</em> mäter bara hur nära punkterna ligger en RÄT linje.</div>' +
-                    chip('Uppdrag — skapa ett tydligt mönster med <em>r</em> ≈ 0.' +
-                        (g ? ' Snyggt! Mönstret är tydligt, men r ≈ 0.' : ''), g);
+                    '<div>Kom ihåg: <em>r</em> mäter bara hur nära punkterna ligger en rät linje.</div>' +
+                    chip('Uppdrag: skapa ett tydligt mönster med <em>r</em> ≈ 0.' +
+                        (g ? ' Snyggt! Mönstret är tydligt, men <em>r</em> ≈ 0.' : ''), g);
             } else {
                 if (!state.revealed3) {
                     note.innerHTML = '<div>Tillgången till internet (<em>x</em>) och medellivslängden ' +
@@ -601,7 +601,7 @@
                 } else {
                     note.innerHTML = chip('Den bakomliggande variabeln är ländernas rikedom (färgen på ' +
                         'punkterna). Rika länder (rött) har ofta både god tillgång till internet och ' +
-                        'bättre sjukvård, som ger längre medellivslängd — internet i sig förlänger inte ' +
+                        'bättre sjukvård, som ger längre medellivslängd. Internet i sig förlänger inte ' +
                         'livet. Detta kallas ett <strong>skensamband</strong>.', true);
                 }
             }

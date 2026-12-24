@@ -69,6 +69,17 @@ matnyttigt att man tar med sig något in i klassrummet.
      av den?* Nej → utanför brevet. Hellre tre punkter som känns angelägna än
      åtta där hälften är fyllnad.
 
+2b. **Sök efter veckans händelser utanför sajten. Hoppa aldrig över steget.**
+   Anslaget ska handla om det som händer medan läsaren har brevet framför
+   sig, alltså från utskicksdagen (söndag) till och med lördagen efter, och
+   inte om veckan som gått. Sök på nätet efter just de datumen:
+   - himlen: "supermåne", "meteorregn", "förmörkelse", "norrsken",
+     "planeter" plus månad och år, på svenska och engelska;
+   - vad svenska medier skriver om rymd, fysik, matematik och natur;
+   - kalendern: högtider, lov, prov, Nobelpris, temadagar i ämnena.
+   Skriv ned kandidaterna med datum och källa i loggposten (steg 8), även de
+   som valdes bort och varför. Hittades inget: skriv det.
+
 3. **Välj och vinkla innehållet.**
    - **Veckans fysiknyheter:** lyft de TRE mest häpnadsväckande av veckans
      artiklar (urvalskriterierna står under "Brevets delar" punkt 5 — det är
@@ -171,7 +182,8 @@ sektionen Veckans fysik, inte direkt under anslaget.
    ett riktigt skådespel, ska det nämnas i anslaget före andra krokar. Det
    kan vara ett stort meteorregn nära sitt maximum (Perseiderna i augusti,
    Geminiderna i december), en sol- eller månförmörkelse som syns från
-   Sverige, norrsken långt söderut efter en kraftig solstorm, en ljusstark
+   Sverige, en supermåne som sticker ut (årets närmaste, den närmaste på
+   flera år eller på en högtid), norrsken långt söderut efter en kraftig solstorm, en ljusstark
    komet eller en tydlig planetkonjunktion. Kontrollera datum, klockslag och
    var på himlen det syns mot en tillförlitlig källa (till exempel
    Astronomisk Ungdom, Populär Astronomi, SMHI eller NASA). Ange gärna när
@@ -179,8 +191,15 @@ sektionen Veckans fysik, inte direkt under anslaget.
    ett meteorregn uppstår när jorden passerar ett stråk av gruskorn som en
    komet lämnat efter sig, inte ett asteroidbälte. Det här gäller BARA när
    något verkligen sticker ut. Brevet är inget astronomibrev, så de flesta
-   veckor har ingen sådan krok, och vanliga fenomen (fullmåne, en svag
-   meteorsvärm, en planet som "syns bra") räcker inte.
+   veckor har ingen sådan krok, och vanliga fenomen (en vanlig fullmåne, en
+   svag meteorsvärm, en planet som "syns bra") räcker inte.
+   **Skriver svenska nyhetsmedier om det, eller infaller det på en högtid,
+   ska det med.** Missen som utlöste regeln (påpekad 2026-12-23): brevet
+   2026-12-20 inleddes med vintersolståndet men nämnde inte supermånen
+   natten till julafton, den närmaste fullmånen sedan januari 2018.
+   Två krokar samma vecka får gärna samsas i
+   anslaget. Överdriv inte: skillnaden mot en vanlig fullmåne är svår att
+   se med blotta ögat, och det får brevet gärna säga.
    Kommer du inte på något: skriv helt enkelt att det är månadens första
    nyhetsbrev ("Det här är oktobers första nyhetsbrev …"). Anslagets sista
    mening leder sedan som vanligt in i sajtnyheterna.

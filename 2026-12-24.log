@@ -1,0 +1,8 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-24) ===
+03:15:04  [idag] Dagens nyhet finns (förberedd i går).
+03:15:04  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:15:10  [idag] You've hit your session limit · resets 4am (Europe/Stockholm)
+03:15:11  [idag] Claude avslutade med kod 1
+03:15:11  [idag] FEL: Claude avslutade utan att skriva någon artikel för 2026-12-25.
+03:15:13  [idag] Claude-gränsen nådd. Nytt försök planerat 04:05.
+03:15:13  [idag] === Nyhetsjobb: slut ===

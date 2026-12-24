@@ -6,3 +6,11 @@
 03:15:11  [idag] FEL: Claude avslutade utan att skriva någon artikel för 2026-12-25.
 03:15:13  [idag] Claude-gränsen nådd. Nytt försök planerat 04:05.
 03:15:13  [idag] === Nyhetsjobb: slut ===
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-24) ===
+03:20:04  [imorgon] Dagens nyhet finns (förberedd i går).
+03:20:04  [imorgon] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:08  [imorgon] You've hit your session limit · resets 4am (Europe/Stockholm)
+03:20:09  [imorgon] Claude avslutade med kod 1
+03:20:09  [imorgon] FEL: Claude avslutade utan att skriva någon artikel för 2026-12-25.
+03:20:10  [imorgon] Claude-gränsen nådd. Nytt försök planerat 04:05.
+03:20:10  [imorgon] === Nyhetsjobb: slut ===

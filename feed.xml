@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Thu, 24 Dec 2026 22:04:09 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 23:37:03 GMT</lastBuildDate>
+    <item>
+      <title>En ensam stöt i sju ton flytande xenon kan vara ett spår av mörk materia, men det räcker inte för en upptäckt</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-25-den-ensamma-stoten-i-xenonet</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-25-den-ensamma-stoten-i-xenonet</guid>
+      <pubDate>Fri, 25 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Partikelfysik</category>
+      <description>Djupt under jord i South Dakota registrerade detektorn LZ i juni 2023 något som ser ut som en kraftig knuff på en atomkärna, och den är svår att förklara med känd strålning. Händelsen passar med en tung partikel av mörk materia, men statistiken är svag: med bara vanlig bakgrund skulle ett lika avvikande utfall uppstå ungefär en gång på 200.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-25-den-ensamma-stoten-i-xenonet.jpg" length="242829" type="image/jpeg"/>
+    </item>
     <item>
       <title>Ungerska forskare har byggt en oktaeder och en ikosaeder som alltid tippar tillbaka till samma sida</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-24-kropparna-som-alltid-reser-sig</link>
@@ -177,15 +186,6 @@
       <category>Optik</category>
       <description>När ett material plötsligt ändrar sina egenskaper kan en del av en ljusvåg i det vända om och gå tillbaka samma väg, utan att träffa någon yta. Det kallas tidsreflektion och har hittills bara setts för vågor med låg frekvens. Nu har forskare vid Technion i Israel visat det för infrarött ljus, genom att ändra ett materials brytningsindex på kortare tid än en enda svängning hos ljusvågen.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-06-ljuset-som-studsar-i-tiden.jpg" length="299692" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Halvledaren som fångar ljuset bra utan att tappa laddningarna lika fort</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna</guid>
-      <pubDate>Sat, 05 Dec 2026 04:00:00 GMT</pubDate>
-      <category>Halvledarfysik</category>
-      <description>Ett material som är bra på att absorbera ljus är också bra på att sända ut det, och i en solcell betyder det att laddningarna som ljuset frigör försvinner snabbt. Forskare i Oxford har visat att halvledaren vismutsulfid delvis tar sig runt den regeln. Den absorberar ljus starkt, men enligt forskarnas beräkningar är takten då elektronerna och hålen återförenas omkring 75 procent lägre än i ett material som absorberar lika bra på det vanliga sättet.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-05-solcellsmaterialet-som-haller-kvar-laddningarna.jpg" length="334452" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

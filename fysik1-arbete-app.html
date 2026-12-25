@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arbete — Fysiklabbet</title>
-    <meta name="description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa som en area som fylls med joulebrickor, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
+    <meta name="description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa fram som arean under grafen, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-arbete-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Arbete — Fysik nivå 1">
-    <meta property="og:description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa som en area som fylls med joulebrickor, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
+    <meta property="og:description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa fram som arean under grafen, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-arbete-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Arbete — Fysik nivå 1">
-    <meta name="twitter:description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa som en area som fylls med joulebrickor, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
+    <meta name="twitter:description" content="Dra en vagn eller en låda med en dynamometer, lyft en vikt eller bär den. Se arbetet W = F · s växa fram som arean under grafen, och följ energin vidare till rörelseenergi, lägesenergi och värme.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -49,9 +49,9 @@
 
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
-                text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+                text-align: center; max-width: 130px; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -66,19 +66,19 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
-        /* Scenen: en svg med egen proportion (1000 × 660). Mobilen (sektion 8 i
+        /* Scenen: en svg med egen proportion (1000 × 674). Mobilen (sektion 8 i
            styles-laborans-sim.css) dockar verktygen under den. */
         .scene-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 1000 / 660;
+            aspect-ratio: 1000 / 674;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
             box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
             user-select: none;
             -webkit-user-select: none;
-            background: #f3eee4;
+            background: linear-gradient(#f7f2e8, #ece3d2);
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
@@ -108,6 +108,13 @@
         }
         .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
             width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
         }
         .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
@@ -161,7 +168,7 @@
         /* Avläsning */
         .avl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
         .avl .v { font-weight: 700; font-size: 16px; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
-        .avl .l { font-size: 11.5px; color: var(--lab-ink-muted, #5a6170); }
+        .avl .l { font-size: 12px; color: var(--lab-ink-muted, #5a6170); }
 
         /* Resultatrutan efter ett försök */
         .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
@@ -447,50 +454,63 @@
         const fmtDeg = (a) => String(Math.round(a));
 
         const COL = {
-            F:     '#d12f2f',   // kraften från handen och dess komposanter (som i teorin)
-            frik:  '#e0701a',   // friktionskraft
-            tyngd: '#7c3aed',   // tyngdkraft
+            F:     '#2563c9',   // kraften från handen och dess komposanter (som i teorin)
+            frik:  '#a85a08',   // friktionskraft
+            tyngd: '#c8324a',   // tyngdkraft
             ink:   '#0f1620',
             brick: '#d4930f',   // joulebrickorna
             brickK:'#8f6206',
-            Ek:    '#2563eb',
+            Ek:    '#0e7490',
             Ep:    '#15803d',
             Q:     '#c2410c',
         };
 
         // ════════════════════════════════════════════════════════
-        //  SCENENS GEOMETRI (viewBox 1000 × 660)
+        //  SCENENS GEOMETRI
+        //  Dator: 1000 × 674, diagrammet bredvid energifacken.
+        //  Mobil: 640 × 900, kortare meter och facken under diagrammet,
+        //  så att texten går att läsa på en 390 px bred skärm.
         // ════════════════════════════════════════════════════════
-        const VB_W = 1000, VB_H = 660;
         const BANK_Y = 360;            // bänkens ovansida
-        const PXM = 200;               // px per meter längs bänken
         const PXM_L = 240;             // px per meter vid lyftet
-        // Föremålets bakkant vid start. Plats bakom för friktionspilen, och
-        // längre in när handen drar bakåt (v > 90°) så att den syns.
-        const xStart = (c) => (c.lage === 'dra' && Math.cos(c.v * DEG) < -0.01) ? 380 : 190;
-        const FSK = 6;                 // kraftpilarnas skala vid dragning, px per newton
-        const FSK_V = 3.5;             // vid lyft och bär (tyngdkraften måste rymmas)
-        const LS = 138, LS_L = 26;     // snörets längd (dra / lyft och bär), längre än F-pilen vid 20 N
-        const DB = 70;                 // dynamometerns hylsa
-        const STR = 1.7;               // dynamometerns utdrag, px per newton
+        const FSK_V = 3.5;             // kraftskalan vid lyft och bär (tyngdkraften måste rymmas)
+        const LS_L = 26;               // snörets längd vid lyft och bär
         const FMAX = 20;               // dynamometerns största värde (N)
-        const LYFT_X = 330;            // viktens mitt när den lyfts
-        const STATIV_X = 250;
-        const BAR_X0 = 230;           // viktens mitt vid start när den bärs
         const BAR_Y = 300;             // viktens underkant när den bärs
-
-        // Arbetsrutan
-        const DX0 = 92, DW = 500, DTOP = 462, DBOT = 612;
-        // Energifacken
-        const FACK = [
-            { k: 'Ek', namn: 'Rörelseenergi', x: 672, col: COL.Ek },
-            { k: 'Ep', namn: 'Lägesenergi',   x: 774, col: COL.Ep },
-            { k: 'Q',  namn: 'Värme',         x: 876, col: COL.Q },
-        ];
-        const FACK_W = 96, FACK_TOP = 470, FACK_BOT = 612;
+        const DATOR = {
+            mobil: false, VB_W: 1000, VB_H: 674, TS: 1,
+            PXM: 200, FS: 1, X0: 190, X0_BAK: 380,
+            FSK: 6, LS: 138, DB: 70, STR: 1.7,
+            LYFT_X: 330, STATIV_X: 250, BAR_X0: 230, LINJ_H: 22, S_Y: 52,
+            DX0: 92, DW: 500, DTOP: 474, DBOT: 624,
+            FACK_X: [672, 774, 876], FACK_W: 96, FACK_TOP: 482, FACK_BOT: 624, RAD: 5,
+        };
+        const MOBIL = {
+            mobil: true, VB_W: 640, VB_H: 912, TS: 1.45,
+            PXM: 150, FS: 0.8, X0: 84, X0_BAK: 262,
+            FSK: 3.4, LS: 72, DB: 58, STR: 1,
+            LYFT_X: 290, STATIV_X: 200, BAR_X0: 130, LINJ_H: 30, S_Y: 64,
+            DX0: 70, DW: 470, DTOP: 494, DBOT: 644,
+            FACK_X: [50, 235, 420], FACK_W: 170, FACK_TOP: 744, FACK_BOT: 844, RAD: 9,
+        };
+        let mobil, VB_W, VB_H, TS, PXM, FS, FSK, LS, DB, STR, LYFT_X, STATIV_X, BAR_X0, LINJ_H, S_Y,
+            DX0, DW, DTOP, DBOT, FACK_W, FACK_TOP, FACK_BOT, RAD, X0, X0_BAK, FACK;
+        const sattLayout = (L) => {
+            ({ mobil, VB_W, VB_H, TS, PXM, FS, FSK, LS, DB, STR, LYFT_X, STATIV_X, BAR_X0, LINJ_H, S_Y,
+               DX0, DW, DTOP, DBOT, FACK_W, FACK_TOP, FACK_BOT, RAD, X0, X0_BAK } = L);
+            FACK = [
+                { k: 'Ek', namn: 'Rörelseenergi', x: L.FACK_X[0], col: COL.Ek },
+                { k: 'Ep', namn: 'Lägesenergi',   x: L.FACK_X[1], col: COL.Ep },
+                { k: 'Q',  namn: 'Värme',         x: L.FACK_X[2], col: COL.Q },
+            ];
+        };
+        sattLayout(DATOR);
+        // Föremålets bakkant vid start. Längre in när handen drar bakåt
+        // (vinkeln över 90°) så att den syns.
+        const xStart = (c) => (c.lage === 'dra' && Math.cos(c.v * DEG) < -0.01) ? X0_BAK : X0;
         const slot = (fx, i) => ({
-            x: fx + 9 + (i % 5) * 16,
-            y: FACK_BOT - 15 - Math.floor(i / 5) * 13.5,
+            x: fx + 9 + (i % RAD) * 16,
+            y: FACK_BOT - 15 - Math.floor(i / RAD) * 13.5,
         });
 
         const foremal = (lage, obj, m) => {
@@ -498,8 +518,8 @@
                 const mm = Math.min(m, 2.5);
                 return { w: 30 + 10 * mm, h: 34 + 8 * mm };
             }
-            if (obj === 'vagn') return { w: 86, h: 62 };
-            return { w: 56 + 7 * Math.min(m, 5), h: 44 + 6 * Math.min(m, 5) };
+            if (obj === 'vagn') return { w: 86 * FS, h: 62 * FS };
+            return { w: (56 + 7 * Math.min(m, 5)) * FS, h: (44 + 6 * Math.min(m, 5)) * FS };
         };
 
         // Var föremålet, angreppspunkten A och handtaget befinner sig.
@@ -510,7 +530,7 @@
                 const x0 = xStart(cfg);
                 const bak = x0 + x * PXM;
                 const fram = bak + f.w;
-                const ay = obj === 'vagn' ? BANK_Y - 40 : BANK_Y - f.h / 2;
+                const ay = obj === 'vagn' ? BANK_Y - 40 * FS : BANK_Y - f.h / 2;
                 const ux = Math.cos(v * DEG), uy = -Math.sin(v * DEG);
                 const L = LS + 4 + STR * F + DB + 10;
                 // Drar handen bakåt sitter snöret i föremålets bakkant.
@@ -553,10 +573,10 @@
 
         // Beteckning med index: F, Fₛ, F₁ … Variabeln kursiv, indexet rakt.
         const Bet = ({ x, y, sym, idx, color, size = 18, anchor = 'start', weight = 600 }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}
+            <text x={x} y={y} textAnchor={anchor} fontSize={size * TS} fontWeight={weight} fill={color}
                   fontFamily="Poppins, sans-serif">
                 <tspan fontStyle="italic">{sym}</tspan>
-                {idx != null && <tspan fontSize={size * 0.68} dy={size * 0.25}>{idx}</tspan>}
+                {idx != null && <tspan fontSize={size * TS * 0.68} dy={size * TS * 0.25}>{idx}</tspan>}
             </text>
         );
 
@@ -601,15 +621,15 @@
                     {ticks}
                     <rect x={xh} y="-10" width={DB} height="20" rx="5" fill="#e5e9ee" stroke="#7b8594" strokeWidth="1.4" />
                     <rect x={xh + DB - 18} y="-10" width="8" height="20" fill="#c8324a" opacity="0.85" />
-                    <text x={xh + 30} y="4.5" fontSize="12" fontWeight="700" fill="#4b5563" fontFamily="Poppins, sans-serif" textAnchor="middle"
-                          transform={uppochner ? `rotate(180 ${xh + 30} 0)` : undefined}>0–20 N</text>
+                    <text x={xh + (mobil ? 21 : 30)} y={mobil ? 4 : 4.5} fontSize={mobil ? 10 : 12} fontWeight="700" fill="#4b5563" fontFamily="Poppins, sans-serif" textAnchor="middle"
+                          transform={uppochner ? `rotate(180 ${xh + (mobil ? 21 : 30)} 0)` : undefined}>0–20 N</text>
                 </g>
             );
         };
 
         // Dynamikvagn eller trälåda på bänken.
-        const Vagn = ({ x, w }) => (
-            <g>
+        const Vagn = ({ x: x0, w: w0 }) => { const x = 0, w = w0 / FS; return (
+            <g transform={`translate(${x0} ${BANK_Y}) scale(${FS}) translate(0 ${-BANK_Y})`}>
                 <rect x={x} y={BANK_Y - 62} width={w} height="40" rx="5" fill="#c4d9f0" stroke="#4f7197" strokeWidth="1.8" />
                 <line x1={x + 6} y1={BANK_Y - 52} x2={x + w - 6} y2={BANK_Y - 52} stroke="rgba(79,113,151,0.5)" strokeWidth="1.4" />
                 <rect x={x + 10} y={BANK_Y - 44} width={w - 20} height="10" rx="3" fill="rgba(79,113,151,0.18)" />
@@ -620,7 +640,7 @@
                     </g>
                 ))}
             </g>
-        );
+        ); };
         const Lada = ({ x, w, h, m }) => (
             <g>
                 <rect x={x} y={BANK_Y - h} width={w} height={h} rx="3" fill="#c98d4f" stroke="#7a4d22" strokeWidth="1.8" />
@@ -629,8 +649,8 @@
                           fill="none" stroke="#9c6430" strokeWidth="1" opacity="0.55" />
                 ))}
                 <rect x={x + 3} y={BANK_Y - h + 3} width={w - 6} height={h - 6} rx="2" fill="none" stroke="#a86a33" strokeWidth="1.2" opacity="0.7" />
-                <text x={x + w / 2} y={BANK_Y - h / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="700"
-                      fill="#4a2c10" fontFamily="Poppins, sans-serif">{fmt(m, 1)} kg</text>
+                <text x={x + w / 2} y={BANK_Y - h / 2 + 5} textAnchor="middle" fontSize={mobil ? 18 : 14} fontWeight="700"
+                      fill="#4a2c10" fontFamily="Poppins, sans-serif">{fmt(m, 1)} kg</text>
             </g>
         );
         // Vikt (lyft och bär): mässingsvikt med krok.
@@ -639,8 +659,8 @@
                 <rect x={cx - w / 2} y={under - h} width={w} height={h} rx="5" fill="#b8913a" stroke="#6d521a" strokeWidth="1.8" />
                 <rect x={cx - w / 2 + 4} y={under - h + 4} width="6" height={h - 8} rx="3" fill="#e6c36a" opacity="0.7" />
                 <ellipse cx={cx} cy={under - h} rx={w / 2} ry="4" fill="#cfa64a" stroke="#6d521a" strokeWidth="1.2" />
-                <text x={cx} y={under - h * 0.6} textAnchor="middle" fontSize="13" fontWeight="700"
-                      fill="#3b2a08" fontFamily="Poppins, sans-serif">{fmt(m, 1)} kg</text>
+                <text x={mobil ? cx - w / 2 - 8 : cx} y={under - h * (mobil ? 0.4 : 0.6)} textAnchor={mobil ? 'end' : 'middle'} fontSize={mobil ? 19 : 13} fontWeight="700"
+                      fill="#3b2a08" fontFamily="Poppins, sans-serif">{fmt(m, 1)} kg</text>
             </g>
         );
 
@@ -654,9 +674,9 @@
                 <g>
                     <Pil x1={x1} y1={y1} x2={x2} y2={y2} color="rgba(15,22,32,0.78)" width={2} head={10} />
                     {lodrat
-                        ? <text x={mx + 10} y={my + 5} fontSize="16" fill={COL.ink} fontFamily="Poppins, sans-serif">
+                        ? <text x={mx + 10} y={my + 5 * TS} fontSize={16 * TS} fill={COL.ink} fontFamily="Poppins, sans-serif">
                               <tspan fontStyle="italic">s</tspan> = {label}</text>
-                        : <text x={x2 + 10} y={y1 + 5} textAnchor="start" fontSize="16" fill={COL.ink}
+                        : <text x={x2 + 10} y={y1 + 5 * TS} textAnchor="start" fontSize={16 * TS} fill={COL.ink}
                                 fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan> = {label}</text>}
                 </g>
             );
@@ -717,7 +737,7 @@
                 xTicks.push(
                     <g key={s}>
                         <line x1={sx(s)} y1={fy(0) - 4} x2={sx(s)} y2={fy(0) + 4} stroke={COL.ink} strokeWidth="1.4" />
-                        {s > 1e-9 && <text x={sx(s)} y={fy(0) + 20} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.75)"
+                        {s > 1e-9 && <text x={sx(s)} y={fy(0) + 6 + 14 * TS} textAnchor="middle" fontSize={14 * TS} fill="rgba(15,22,32,0.75)"
                               fontFamily="Poppins, sans-serif">{fmt(s, 1)}</text>}
                     </g>);
             }
@@ -733,27 +753,26 @@
                 if (lage === 'dra') {
                     // Etiketten vid spetsen, ut i fri yta på den sida som vetter bort från bänken
                     const nx = -g.u.y, ny = g.u.x;      // vinkelrätt, åt höger om pilen
-                    const ox = v < 25 ? 0 : nx * 16, oy = v < 25 ? -14 : ny * 16;
+                    const ox = mobil && v < 90 ? (v < 25 ? 0 : -14 - g.u.x * 8) : v < 25 ? 0 : v > 90 ? 12 : nx * 16, oy = v < 25 ? -14 : mobil && v < 90 ? -14 - g.u.y * 8 : ny * 16;
                     pilar.push(<Bet key="Fl" x={tip.x + g.u.x * 8 + ox} y={tip.y + g.u.y * 8 + oy + 6} sym="F" color={COL.F}
-                                    anchor={v < 25 ? 'middle' : 'start'} />);
+                                    anchor={v < 25 ? 'middle' : mobil && v < 90 ? 'end' : 'start'} />);
                 } else {
                     pilar.push(<Bet key="Fl" x={tip.x - 12} y={tip.y + 16} sym="F" color={COL.F} anchor="end" />);
                 }
             }
             if (visaKrafter && show.komp && lage === 'dra' && F > 0.05 && v > 0.5 && Math.abs(v - 90) > 0.5 && Math.abs(v - 180) > 0.5) {
-                const F1 = F * Math.sin(v * DEG), F2 = F * Math.cos(v * DEG);
+                const F1 = F * Math.sin(v * DEG), F2 = F * Math.cos(v * DEG);   // lodrätt och längs rörelsen
                 const t1 = { x: g.A.x, y: g.A.y - F1 * FK };
                 const t2 = { x: g.A.x + F2 * FK, y: g.A.y };
                 const tip = { x: g.A.x + g.u.x * F * FK, y: g.A.y + g.u.y * F * FK };
                 pilar.push(
                     <g key="komp">
-                        <line x1={t1.x} y1={t1.y} x2={tip.x} y2={tip.y} stroke="rgba(209,47,47,0.35)" strokeWidth="1.3" strokeDasharray="3 4" />
-                        <line x1={t2.x} y1={t2.y} x2={tip.x} y2={tip.y} stroke="rgba(209,47,47,0.35)" strokeWidth="1.3" strokeDasharray="3 4" />
+                        <line x1={t1.x} y1={t1.y} x2={tip.x} y2={tip.y} stroke="rgba(37,99,201,0.4)" strokeWidth="1.3" strokeDasharray="3 4" />
+                        <line x1={t2.x} y1={t2.y} x2={tip.x} y2={tip.y} stroke="rgba(37,99,201,0.4)" strokeWidth="1.3" strokeDasharray="3 4" />
                         <Pil x1={g.A.x} y1={g.A.y} x2={t1.x} y2={t1.y} color={COL.F} width={2.8} head={12} dash />
                         <Pil x1={g.A.x} y1={g.A.y} x2={t2.x} y2={t2.y} color={COL.F} width={2.8} head={12} dash />
-                        {F1 * FK > 14 && <Bet x={t1.x + (F2 >= 0 ? -8 : 8)} y={t1.y + 8} sym="F" idx="1" color={COL.F} size={16} anchor={F2 >= 0 ? 'end' : 'start'} />}
-                        {Math.abs(F2) * FK > 14 && <Bet x={t2.x + (F2 > 0 ? 0 : -4)} y={t2.y + 24} sym="F" idx="2" color={COL.F} size={16}
-                                                         anchor={F2 > 0 ? 'middle' : 'end'} />}
+                        {Math.abs(F2) * FK > 14 && <Bet x={mobil ? t2.x + (F2 > 0 ? 6 : -6) : t2.x + (F2 > 0 ? 0 : -4)} y={mobil ? t2.y + 7 : t2.y + 24} sym="F" idx="s" color={COL.F} size={16}
+                                                         anchor={F2 > 0 ? (mobil ? 'start' : 'middle') : 'end'} />}
                     </g>);
             }
             // vinkelbåge
@@ -764,10 +783,10 @@
                 const bis = (v / 2) * DEG;
                 pilar.push(
                     <g key="vinkel">
-                        <line x1={g.A.x} y1={g.A.y} x2={g.A.x + 78} y2={g.A.y} stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="4 4" />
+                        {!(mobil && show.komp && v < 90) && <line x1={g.A.x} y1={g.A.y} x2={g.A.x + 78 * TS} y2={g.A.y} stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="4 4" />}
                         <path d={`M ${g.A.x + r} ${g.A.y} A ${r} ${r} 0 ${big} 0 ${ex} ${ey}`} fill="none" stroke="rgba(15,22,32,0.7)" strokeWidth="1.4" />
-                        <text x={g.A.x + 58 * Math.cos(bis)} y={g.A.y - 58 * Math.sin(bis) + 6} textAnchor="middle" fontSize="16"
-                              fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">v</tspan></text>
+                        <text x={g.A.x + 58 * TS * Math.cos(bis)} y={g.A.y - 58 * TS * Math.sin(bis) + 6} textAnchor="middle" fontSize={16 * TS}
+                              fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">α</tspan></text>
                     </g>);
             }
             // friktionskraften i bakkanten
@@ -779,7 +798,7 @@
                 pilar.push(
                     <g key="ff">
                         <Pil x1={bx} y1={y} x2={tx} y2={y} color={COL.frik} width={4} edge />
-                        <Bet x={tx + riktning * 6} y={y - 10} sym="F" idx="f" color={COL.frik} size={16} anchor={riktning < 0 ? 'end' : 'start'} />
+                        <Bet x={mobil ? bx + riktning * 22 : tx + riktning * 6} y={mobil ? y - 26 : y - 10} sym="F" idx="f" color={COL.frik} size={16} anchor={riktning < 0 ? 'end' : 'start'} />
                     </g>);
             }
             // normalkraften från bänken när vikten vilar (kraften räcker inte till lyftet)
@@ -788,8 +807,8 @@
                 const nx = g.cx + 9;
                 pilar.push(
                     <g key="fn">
-                        <Pil x1={nx} y1={BANK_Y} x2={nx} y2={ny} color="#0d9488" width={4} edge />
-                        <Bet x={nx + 10} y={ny + 16} sym="F" idx="N" color="#0d9488" size={16} />
+                        <Pil x1={nx} y1={BANK_Y} x2={nx} y2={ny} color="#0b7f75" width={4} edge />
+                        <Bet x={nx + 10} y={ny + 16} sym="F" idx="N" color="#0b7f75" size={16} />
                     </g>);
             }
             // tyngdkraften vid lyft och bär
@@ -809,11 +828,11 @@
             flygande.forEach((t) => { if (t.till in iLuften) iLuften[t.till]++; });
 
             const dragX = lage === 'dra' ? g.x0 + cfg.s * PXM : null;
-            const linjalX = lage === 'bar' ? BAR_X0 : (g.x0 || 190);
+            const linjalX = lage === 'bar' ? BAR_X0 : (g.x0 || X0);
 
             return (
                 <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet"
-                     role="img" aria-label="Labbänk där en hand drar ett föremål med en dynamometer, och under den en ruta där arbetet fylls med joulebrickor">
+                     role="img" aria-label="En hand drar ett föremål på en bänk med en dynamometer. Under bänken visar ett diagram arbetet som arean under grafen.">
                     <defs>
                         <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
@@ -828,21 +847,21 @@
                     <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
 
                     {/* ── Bänken ── */}
-                    <rect x="20" y={BANK_Y} width="960" height="18" fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
-                    {[120, 330, 560, 790].map((x, i) => (
+                    <rect x={mobil ? 8 : 20} y={BANK_Y} width={mobil ? VB_W - 16 : 960} height="18" fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
+                    {(mobil ? [60, 270, 450] : [120, 330, 560, 790]).map((x, i) => (
                         <path key={i} d={`M ${x} ${BANK_Y + 6} q 60 -3 140 1`} fill="none" stroke="#9a7038" strokeWidth="1" opacity="0.5" />
                     ))}
                     {/* metallinjal längs bänkkanten (dra och bär) */}
                     {lage !== 'lyft' && (
                         <g>
-                            <rect x={linjalX - 14} y={BANK_Y + 18} width={1.5 * PXM + 64} height="22" fill="#e2e6ea" stroke="#8a94a3" strokeWidth="1" />
-                            {Array.from({ length: 19 }, (_, i) => i).map((i) => {
+                            <rect x={linjalX - 14} y={BANK_Y + 18} width={1.5 * PXM + 50} height={LINJ_H} fill="#e2e6ea" stroke="#8a94a3" strokeWidth="1" />
+                            {Array.from({ length: 18 }, (_, i) => i).map((i) => {
                                 const x = linjalX + i * 0.1 * PXM;
                                 const halv = i % 5 === 0;
                                 return <line key={i} x1={x} y1={BANK_Y + 18} x2={x} y2={BANK_Y + 18 + (halv ? 10 : 6)} stroke="#4b5563" strokeWidth={halv ? 1.4 : 1} />;
                             })}
                             {[0, 0.5, 1, 1.5].map((s) => (
-                                <text key={s} x={linjalX + s * PXM} y={BANK_Y + 37} textAnchor="middle" fontSize="12"
+                                <text key={s} x={linjalX + s * PXM} y={BANK_Y + 15 + LINJ_H} textAnchor="middle" fontSize={12 * TS}
                                       fill="#374151" fontFamily="Poppins, sans-serif">{s === 1.5 ? '1,5 m' : fmt(s, 1)}</text>
                             ))}
                         </g>
@@ -857,8 +876,8 @@
                             {Array.from({ length: 7 }, (_, i) => i).map((i) => (
                                 <g key={i}>
                                     <line x1={STATIV_X - 6} y1={BANK_Y - i * 0.1 * PXM_L} x2={STATIV_X - 15} y2={BANK_Y - i * 0.1 * PXM_L} stroke="#4b5563" strokeWidth="1.2" />
-                                    {i > 0 && <text x={STATIV_X - 30} y={BANK_Y - i * 0.1 * PXM_L + 5} textAnchor="end" fontSize="13" fill="#374151"
-                                                    fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}{i === 6 ? ' m' : ''}</text>}
+                                    {i > 0 && <text x={STATIV_X - 30} y={BANK_Y - i * 0.1 * PXM_L + 5 * TS} textAnchor="end" fontSize={13 * TS} fill="#374151"
+                                                    fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}{i === 6 ? ' m' : ''}</text>}
                                 </g>
                             ))}
                             {/* visare från viktens underkant till skalan */}
@@ -893,17 +912,17 @@
                         let nx = lage === 'dra' ? -Math.sin(v * DEG) : 1;
                         let ny = lage === 'dra' ? -Math.cos(v * DEG) : 0;
                         if (ny > 0) { nx = -nx; ny = -ny; }
-                        const px = g.A.x + g.u.x * mitt + nx * 24, py = g.A.y + g.u.y * mitt + ny * 24 + 5;
-                        return <text x={px} y={py} textAnchor={lage === 'dra' ? (v > 120 ? 'start' : v > 60 ? 'end' : 'middle') : 'start'} fontSize="16" fontWeight="700"
-                                     fill="#374151" fontFamily="'JetBrains Mono', monospace">{`${fmt(F, 1)} N`}</text>;
+                        const px = g.A.x + g.u.x * mitt + nx * (mobil ? 28 : 26), py = g.A.y + g.u.y * mitt + ny * (mobil ? 28 : 26) + 5;
+                        return <text x={px} y={py} textAnchor={lage === 'dra' ? (v >= 90 && v <= 172 ? 'start' : v > 8 && v < 90 ? 'end' : 'middle') : 'start'} fontSize={16 * TS} fontWeight="700"
+                                     fill="#374151" fontFamily="'JetBrains Mono', monospace">{`${fmt(F, 1)} N`}</text>;
                     })()}
 
                     {pilar}
 
                     {/* förflyttningen s */}
-                    {lage === 'dra' && st.x > 0.004 && <SPil x1={g.x0} y1={BANK_Y + 52} x2={g.bak} y2={BANK_Y + 52} label={`${fmt(st.x, 2)} m`} />}
-                    {lage === 'bar' && st.x > 0.004 && <SPil x1={BAR_X0} y1={BANK_Y + 52} x2={g.cx} y2={BANK_Y + 52} label={`${fmt(st.x, 2)} m`} />}
-                    {lage === 'lyft' && st.x > 0.004 && <SPil x1={g.cx + g.f.w / 2 + 22} y1={BANK_Y} x2={g.cx + g.f.w / 2 + 22} y2={g.under} label={`${fmt(st.x, 2)} m`} />}
+                    {lage === 'dra' && st.x > 0.004 && <SPil x1={g.x0} y1={BANK_Y + S_Y} x2={g.bak} y2={BANK_Y + S_Y} label={`${fmt(st.x, 2)} m`} />}
+                    {lage === 'bar' && st.x > 0.004 && <SPil x1={BAR_X0} y1={BANK_Y + S_Y} x2={g.cx} y2={BANK_Y + S_Y} label={`${fmt(st.x, 2)} m`} />}
+                    {lage === 'lyft' && st.x > 0.004 && <SPil x1={g.cx + g.f.w / 2 + (mobil ? 40 : 22)} y1={BANK_Y} x2={g.cx + g.f.w / 2 + (mobil ? 40 : 22)} y2={g.under} label={`${fmt(st.x, 2)} m`} />}
 
                     {/* handtaget: osynlig träffyta */}
                     {!handtag.last && (
@@ -912,8 +931,8 @@
                     )}
 
                     {/* ════ ARBETSRUTAN ════ */}
-                    <rect x="20" y={DTOP - 40} width="960" height={VB_H - DTOP + 30} fill="rgba(255,255,255,0.28)" />
-                    <line x1="20" y1={DTOP - 40} x2="980" y2={DTOP - 40} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
+                    <rect x={mobil ? 0 : 20} y={DTOP - 40} width={mobil ? VB_W : 960} height={VB_H - DTOP + 30} fill="rgba(255,255,255,0.28)" />
+                    <line x1={mobil ? 0 : 20} y1={DTOP - 40} x2={mobil ? VB_W : 980} y2={DTOP - 40} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
                     {celler}
                     {poly && (
                         <g>
@@ -945,17 +964,17 @@
                     {fRader.map((f) => (
                         <g key={'t' + f}>
                             <line x1={DX0 - 4} y1={fy(f)} x2={DX0 + 4} y2={fy(f)} stroke={COL.ink} strokeWidth="1.4" />
-                            <text x={DX0 - 9} y={fy(f) + 5} textAnchor="end" fontSize="14" fill="rgba(15,22,32,0.75)"
+                            <text x={DX0 - 9} y={fy(f) + 5 * TS} textAnchor="end" fontSize={14 * TS} fill="rgba(15,22,32,0.75)"
                                   fontFamily="Poppins, sans-serif">{fmt(f, 0)}</text>
                         </g>
                     ))}
-                    <text x={DX0 + 12} y={DTOP - 14} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif">
-                        <tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="4">s</tspan><tspan dy="-4"> (N)</tspan>
+                    <text x={DX0 + 12} y={DTOP - 14} fontSize={15 * TS} fill={COL.ink} fontFamily="Poppins, sans-serif">
+                        <tspan fontStyle="italic">F</tspan><tspan fontSize={11 * TS} dy="4">s</tspan><tspan dy="-4"> (N)</tspan>
                     </text>
-                    <text x={DX0 + DW + 30} y={fy(0) + 5} textAnchor="start" fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif">
+                    <text x={DX0 + DW + 30} y={fy(0) + 5 * TS} textAnchor="start" fontSize={15 * TS} fill={COL.ink} fontFamily="Poppins, sans-serif">
                         <tspan fontStyle="italic">s</tspan> (m)
                     </text>
-                    {/* F₂ = Fₛ vid ytans framkant: höjden ÄR komposanten längs rörelsen */}
+                    {/* Fₛ vid ytans framkant: höjden ÄR komposanten längs rörelsen */}
                     {st.x > 0.004 && Math.abs(Fs) * fsk > 12 && (
                         <g>
                             <Pil x1={sx(st.x)} y1={fy(0)} x2={sx(st.x)} y2={fy(Fs)} color={COL.F} width={2.6} head={11} dash />
@@ -963,24 +982,24 @@
                         </g>
                     )}
                     {/* arbetet */}
-                    <text x={DX0 + DW} y={DTOP - 14} textAnchor="end" fontSize="20" fontWeight="700" fill={COL.brickK}
+                    <text x={DX0 + DW} y={DTOP - 14} textAnchor="end" fontSize={20 * TS} fontWeight="700" fill={COL.brickK}
                           fontFamily="Poppins, sans-serif">
-                        <tspan fontStyle="italic">W</tspan> = {gissaDolj ? '?' : `${fmt(en.W, 1)} J`}
+                        <tspan fontStyle="italic">W</tspan> = {gissaDolj ? '?' : `${fmt(en.W, 1)} J`}
                     </text>
                     {show.forra && ghost && (
-                        <text x={DX0 + DW - 150} y={DTOP - 14} textAnchor="end" fontSize="14" fill="rgba(15,22,32,0.6)"
-                              fontFamily="Poppins, sans-serif">förra: {fmt(ghost.W, 1)} J</text>
+                        <text x={DX0 + DW - (mobil ? 185 : 150)} y={DTOP - 14} textAnchor="end" fontSize={14 * TS} fill="rgba(15,22,32,0.6)"
+                              fontFamily="Poppins, sans-serif">förra: {fmt(ghost.W, 1)} J</text>
                     )}
 
                     {/* ════ ENERGIFACKEN ════ */}
-                    <text x={FACK[1].x + FACK_W / 2} y={DTOP - 14} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.7)"
+                    <text x={FACK[1].x + FACK_W / 2} y={FACK_TOP - 10 - 20 * TS} textAnchor="middle" fontSize={14 * TS} fill="rgba(15,22,32,0.7)"
                           fontFamily="Poppins, sans-serif">Energin hamnar som</text>
                     {FACK.map((f) => {
                         const n = Math.max(0, raknare[f.k] - iLuften[f.k]);
                         const varde = f.k === 'Ek' ? en.Ek : f.k === 'Ep' ? en.Ep : en.Q;
                         return (
                             <g key={f.k}>
-                                <text x={f.x + FACK_W / 2} y={FACK_TOP - 6} textAnchor="middle" fontSize="13" fontWeight="600" fill={f.col}
+                                <text x={f.x + FACK_W / 2} y={FACK_TOP - 6} textAnchor="middle" fontSize={13 * TS} fontWeight="600" fill={f.col}
                                       fontFamily="Poppins, sans-serif">{f.namn}</text>
                                 <rect x={f.x} y={FACK_TOP} width={FACK_W} height={FACK_BOT - FACK_TOP} rx="6"
                                       fill={f.col} fillOpacity="0.07" stroke={f.col} strokeWidth="1.4" />
@@ -988,14 +1007,14 @@
                                     const p = slot(f.x, i);
                                     return <rect key={i} x={p.x} y={p.y} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />;
                                 })}
-                                <text x={f.x + FACK_W / 2} y={FACK_BOT + 22} textAnchor="middle" fontSize="15" fontWeight="700"
-                                      fill={COL.ink} fontFamily="'JetBrains Mono', monospace">{gissaDolj ? '?' : `${fmt(varde, 1)} J`}</text>
+                                <text x={f.x + FACK_W / 2} y={FACK_BOT + 8 + 14 * TS} textAnchor="middle" fontSize={15 * TS} fontWeight="700"
+                                      fill={COL.ink} fontFamily="'JetBrains Mono', monospace">{gissaDolj ? '?' : `${fmt(varde, 1)} J`}</text>
                             </g>
                         );
                     })}
                     <g>
-                        <rect x={FACK[0].x} y={FACK_BOT + 34} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />
-                        <text x={FACK[0].x + 17} y={FACK_BOT + 43} fontSize="13" fill="rgba(15,22,32,0.7)" fontFamily="Poppins, sans-serif">= 1 J = en ruta i diagrammet</text>
+                        <rect x={FACK[0].x} y={FACK_BOT + (mobil ? 45 : 31)} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />
+                        <text x={FACK[0].x + 20} y={FACK_BOT + (mobil ? 57 : 41)} fontSize={13 * TS} fill="rgba(15,22,32,0.7)" fontFamily="Poppins, sans-serif">= 1 J = en ruta i diagrammet</text>
                     </g>
 
                     {/* flygande brickor */}
@@ -1069,30 +1088,30 @@
                     <div className="flex items-center gap-x-3">
                     <Vbl label="Arbete"><em>W</em></Vbl>
                     <span className="fnum">=</span>
-                    <Vbl label="Kraften i rörelsens riktning"><em>F</em><sub>s</sub></Vbl>
+                    <Vbl label="Kraft i rörelsens riktning"><em>F</em><sub>s</sub></Vbl>
                     <span className="fnum">·</span>
                     <Vbl label="Sträcka"><em>s</em></Vbl>
                     </div>
                     <div className="flex items-center gap-x-3">
                     <span className="fnum" style={{ color: 'var(--lab-ink-muted)' }}>där</span>
-                    <Vbl label="Kraften i rörelsens riktning"><em>F</em><sub>s</sub></Vbl>
+                    <Vbl label="Kraft i rörelsens riktning"><em>F</em><sub>s</sub></Vbl>
                     <span className="fnum">=</span>
                     <Vbl label="Kraft"><em>F</em></Vbl>
                     <span className="fnum">·</span>
                     <span className="fnum">cos</span>
-                    <Vbl label="Vinkel mot rörelsen"><em>v</em></Vbl>
+                    <Vbl label="Vinkel mot rörelsen"><em>α</em></Vbl>
                     </div>
                 </div>
                 <div className="mt-3 pt-3 flex flex-wrap items-center gap-x-2" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
                     {dolj ? (
-                        <span className="fnum-live" style={{ color: 'var(--lab-ink-soft)' }}>Gissa-läget: räkna ut arbetet själv innan du startar försöket.</span>
+                        <span className="fnum-live" style={{ color: 'var(--lab-ink-soft)' }}>Räkna ut arbetet själv.</span>
                     ) : (
                         <span className="fnum-live">
-                            {lage === 'dra' && <span style={{ display: 'inline-block', marginRight: 28 }}><em>F</em><sub>s</sub> = {fmt(F, 1)} N · cos {fmtDeg(v)}° = {fmt(Fs, 2)} N</span>}
-                            {lage === 'bar' && <span>Kraften är rakt uppåt och rörelsen åt sidan, så <em>F</em><sub>s</sub> = 0&emsp;&emsp;</span>}
+                            {lage === 'dra' && <span style={{ display: 'inline-block', marginRight: 28 }}><em>F</em><sub>s</sub> = {fmt(F, 1)} N · cos {fmtDeg(v)}° = {fmt(Fs, 2)} N</span>}
+                            {lage === 'bar' && <span>Kraften är vinkelrät mot rörelsen: <em>F</em><sub>s</sub> = 0&emsp;&emsp;</span>}
                             {varierat
-                                ? <span style={{ display: 'inline-block' }}>Kraften ändrades under vägen, så <em>W</em> = arean under grafen = {fmt(W, 1)} J</span>
-                                : <span style={{ display: 'inline-block' }}><em>W</em> = {fmt(Fs, 2)} N · {fmt(s, 2)} m = {fmt(W, 1)} Nm = {fmt(W, 1)} J</span>}
+                                ? <span style={{ display: 'inline-block' }}>Kraften ändrades på vägen. Arean under grafen ger <em>W</em> = {fmt(W, 1)} J</span>
+                                : <span style={{ display: 'inline-block' }}><em>W</em> = {fmt(Fs, 2)} N · {fmt(s, 2)} m = {fmt(W, 1)} J</span>}
                         </span>
                     )}
                 </div>
@@ -1103,21 +1122,21 @@
         //  FÄRDIGA FÖRSÖK
         // ════════════════════════════════════════════════════════
         const FORSOK = [
-            { id: 'rakt',  namn: 'Dra rakt', sub: 'vagn, 8 N, v = 0°',
+            { id: 'rakt',  namn: 'Dra rakt', sub: 'vagn, 8 N, α = 0°',
               cfg: { lage: 'dra', obj: 'vagn', m: 2, mu: 0, F: 8, v: 0, s: 1.5, v0: 0 } },
-            { id: 'snett', namn: 'Dra snett', sub: 'vagn, 12 N, v = 30°',
+            { id: 'snett', namn: 'Dra snett', sub: 'vagn, 12 N, α = 30°',
               cfg: { lage: 'dra', obj: 'vagn', m: 2, mu: 0, F: 12, v: 30, s: 1.5, v0: 0 } },
-            { id: 'lada',  namn: 'Dra lådan', sub: 'friktion ger värme',
+            { id: 'lada',  namn: 'Dra lådan', sub: 'friktionen ger värme',
               cfg: { lage: 'dra', obj: 'lada', m: 2, mu: 0.3, F: 10, v: 0, s: 1.5, v0: 0 } },
             { id: 'fast',  namn: 'Lådan sitter fast', sub: '20 N men ingen rörelse',
               cfg: { lage: 'dra', obj: 'lada', m: 5, mu: 0.6, F: 20, v: 0, s: 1.5, v0: 0 } },
-            { id: 'bar',   namn: 'Bära vikten', sub: 'kraften uppåt, rörelsen åt sidan',
+            { id: 'bar',   namn: 'Bära vikten', sub: 'kraften är riktad uppåt',
               cfg: { lage: 'bar', obj: 'lada', m: 2, mu: 0, F: 2 * G, v: 90, s: 1.5, v0: 0 } },
-            { id: 'lyft1', namn: 'Lyft 1 kg 0,6 m', sub: 'med jämn fart',
+            { id: 'lyft1', namn: 'Lyft 1 kg 0,6 m', sub: 'konstant hastighet',
               cfg: { lage: 'lyft', obj: 'lada', m: 1, mu: 0, F: 1 * G, v: 90, s: 0.6, v0: 0.25 }, verkligTid: true },
             { id: 'lyft2', namn: 'Lyft 2 kg 0,3 m', sub: 'samma arbete?',
               cfg: { lage: 'lyft', obj: 'lada', m: 2, mu: 0, F: 2 * G, v: 90, s: 0.3, v0: 0.25 }, verkligTid: true },
-            { id: 'broms', namn: 'Bromsa vagnen', sub: 'Utforska: v = 150°',
+            { id: 'broms', namn: 'Bromsa vagnen', sub: 'kraft bakåt, α = 150°',
               cfg: { lage: 'dra', obj: 'vagn', m: 2, mu: 0, F: 6, v: 150, s: 1.5, v0: 1.2 }, utforska: true },
         ];
 
@@ -1162,6 +1181,13 @@
         //  HUVUDAPP
         // ════════════════════════════════════════════════════════
         const App = () => {
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
+            sattLayout(smal ? MOBIL : DATOR);
             const [lage, setLage] = useState('dra');
             const [obj, setObj] = useState('vagn');
             const [m, setM] = useState(2);
@@ -1410,33 +1436,33 @@
             };
             // Beskrivning av det som hände, i ord.
             function beskriv(st, c, e) {
-                if (c.lage === 'bar') return { rubrik: 'Inget arbete uträttades',
-                    text: `Handen höll uppe vikten med ${fmt(c.F, 1)} N hela vägen, men kraften pekar rakt uppåt och vikten flyttades åt sidan. Ingen förflyttning skedde i kraftens riktning, så W = 0. Det kan kännas tröttsamt att bära, men i fysikens mening är det inget arbete.` };
+                if (c.lage === 'bar') return { rubrik: 'Inget arbete: W = 0',
+                    text: `Kraften på vikten är ${fmt(c.F, 1)} N och riktad rakt uppåt. Vikten rör sig vågrätt. Kraften är alltså vinkelrät mot rörelsen och uträttar inget arbete.` };
                 if (st.orsak === 'fast') {
-                    if (c.lage === 'lyft') return { rubrik: 'Vikten lyftes inte',
-                        text: `Kraften ${fmt(c.F, 1)} N är mindre än tyngdkraften ${fmt(c.m * G, 1)} N, så bänken bär resten av tyngden. Ingen förflyttning, alltså inget arbete: W = 0.` };
+                    if (c.lage === 'lyft') return { rubrik: 'Vikten lyftes inte: W = 0',
+                        text: `Kraften ${fmt(c.F, 1)} N är inte större än tyngdkraften ${fmt(c.m * G, 1)} N. Vikten är kvar i vila. Sträckan är noll, så arbetet är noll.` };
                     const Fs0 = c.F * Math.cos(c.v * DEG);
-                    if (M.krafter(st, c).stopp) return { rubrik: 'Ingen förflyttning, inget arbete',
-                        text: `Kraften drar bakåt, men föremålet står mot stoppklossen och kan inte röra sig. Sträckan är 0, så W = 0. Ge vagnen en startfart framåt för att se kraften bromsa den.` };
-                    return { rubrik: 'Ingen förflyttning, inget arbete',
-                        text: `Dynamometern visar ${fmt(c.F, 1)} N, och komposanten längs bänken är ${fmt(Fs0, 1)} N. Friktionen håller emot lika mycket och föremålet står kvar. Sträckan är 0, så W = ${fmt(Fs0, 1)} N · 0 m = 0. En stor kraft räcker inte: något måste också flyttas.` };
+                    if (M.krafter(st, c).stopp) return { rubrik: 'Ingen rörelse: W = 0',
+                        text: 'Kraften är riktad bakåt, men föremålet står mot klossen. Sträckan är noll, så arbetet är noll. Öka startfarten för att se kraften bromsa.' };
+                    return { rubrik: 'Ingen rörelse: W = 0',
+                        text: `Kraften i bänkens riktning är ${fmt(Fs0, 1)} N. Friktionskraften är lika stor och riktad åt andra hållet, så föremålet är kvar i vila. Sträckan är noll, och då är arbetet noll hur stor kraften än är.` };
                 }
                 const dEk = e.Ek - e.Ek0;
                 const delar = [];
-                if (dEk > 0.05) delar.push(`${fmt(dEk, 1)} J mer rörelseenergi`);
-                if (e.Ep > 0.05) delar.push(`${fmt(e.Ep, 1)} J lägesenergi`);
-                if (e.Q > 0.05) delar.push(`${fmt(e.Q, 1)} J värme`);
+                if (dEk > 0.05) delar.push(`${fmt(dEk, 1)} J rörelseenergi`);
+                if (e.Ep > 0.05) delar.push(`${fmt(e.Ep, 1)} J lägesenergi`);
+                if (e.Q > 0.05) delar.push(`${fmt(e.Q, 1)} J värme`);
                 const lista = (d) => d.join(', ').replace(/, ([^,]*)$/, ' och $1');
                 if (e.W < -0.05) {
-                    const namn = c.obj === 'vagn' ? 'vagnen' : 'lådan';
-                    const slut = st.orsak === 'stannade' ? `stannade efter ${fmt(st.x, 2)} m` : `hade ${fmt(e.Ek, 1)} J kvar när den nådde målet`;
-                    const varme = e.Q > 0.05 ? ` Friktionen gjorde samtidigt om ${fmt(e.Q, 1)} J till värme.` : '';
-                    return { rubrik: `Negativt arbete: W = ${fmt(e.W, 1)} J`,
-                        text: `Kraften pekade snett bakåt, mot rörelsen (v = ${fmtDeg(c.v)}°), så komposanten längs rörelsen var negativ. Kraften tog energi från ${namn} i stället för att ge den: ${namn} hade ${fmt(e.Ek0, 1)} J rörelseenergi från början och ${slut}.${varme}` };
+                    const namn = c.obj === 'vagn' ? 'Vagnen' : 'Lådan';
+                    const slut = st.orsak === 'stannade' ? `stannade efter ${fmt(st.x, 2)} m` : `hade ${fmt(e.Ek, 1)} J kvar i slutet`;
+                    const varme = e.Q > 0.05 ? ` Friktionen gav dessutom ${fmt(e.Q, 1)} J värme.` : '';
+                    return { rubrik: `Negativt arbete: W = ${fmt(e.W, 1)} J`,
+                        text: `Kraften är riktad snett bakåt och bromsar. Den tar rörelseenergi från föremålet, och därför är arbetet negativt. ${namn} hade ${fmt(e.Ek0, 1)} J rörelseenergi från början och ${slut}.${varme}` };
                 }
-                const start = e.Ek0 > 0.05 ? ` Föremålet hade dessutom ${fmt(e.Ek0, 1)} J rörelseenergi redan från starten.` : '';
-                return { rubrik: `W = ${fmt(e.W, 1)} J`,
-                    text: `Kraften uträttade arbetet ${fmt(e.W, 1)} J längs ${fmt(st.x, 2)} m. Arbetet har blivit ${delar.length ? lista(delar) : 'ingen annan form'}.${start}` };
+                const start = e.Ek0 > 0.05 ? ` Föremålet hade också ${fmt(e.Ek0, 1)} J rörelseenergi redan från början.` : '';
+                return { rubrik: `W = ${fmt(e.W, 1)} J`,
+                    text: `Kraften uträttade arbetet ${fmt(e.W, 1)} J på sträckan ${fmt(st.x, 2)} m.${delar.length ? ` Det blev ${lista(delar)}.` : ''}${start}` };
             }
 
             // ── Gissa-läget ──
@@ -1465,12 +1491,12 @@
                 uppgRef.current = null;
                 const nara = (a, b) => Math.abs(a - b) <= Math.max(0.02 * Math.abs(b), 0.05);
                 const ratt = nara(svar, Wfacit);
-                const kalkyl = `W = F · cos v · s = ${fmt(u.F, 0)} N · cos ${u.v}° · ${fmt(u.s, 1)} m = ${fmt(Wfacit, 1)} J`;
+                const kalkyl = `W = F · cos α · s = ${fmt(u.F, 0)} N · cos ${u.v}° · ${fmt(u.s, 1)} m = ${fmt(Wfacit, 1)} J`;
                 let text;
                 if (ratt) text = `Rätt! ${kalkyl}.`;
-                else if (u.v > 0 && nara(svar, u.F * u.s)) text = `Du räknade med hela kraften F. Bara komposanten längs rörelsen, F · cos v, uträttar arbete. ${kalkyl}.`;
-                else if (u.v > 0 && nara(svar, u.F * Math.sin(u.v * DEG) * u.s)) text = `Du använde den lodräta komposanten F · sin v. Det är komposanten längs rörelsen, F · cos v, som räknas. ${kalkyl}.`;
-                else text = `Inte riktigt. ${kalkyl}.`;
+                else if (u.v > 0 && nara(svar, u.F * u.s)) text = `Du räknade med hela kraften. Bara komposanten i rörelsens riktning, F · cos α, uträttar arbete. ${kalkyl}.`;
+                else if (u.v > 0 && nara(svar, u.F * Math.sin(u.v * DEG) * u.s)) text = `Du räknade med den lodräta komposanten, F · sin α. Det är komposanten i rörelsens riktning, F · cos α, som uträttar arbete. ${kalkyl}.`;
+                else text = `Fel. ${kalkyl}.`;
                 setSvarStatus({ ratt, text });
                 setPoang((p) => ({ ratt: p.ratt + (ratt ? 1 : 0), totalt: p.totalt + 1, svit: ratt ? p.svit + 1 : 0 }));
             }
@@ -1563,7 +1589,7 @@
                                 {...(kompakt ? { valueNode: F_(F) } : {})}>{!kompakt && F_(F)}</Sl>
                         )}
                         {lage === 'dra' && (
-                            <Sl label="Vinkel <em>v</em>" value={v} min={0} max={vMax} step={1} onChange={setV} disabled={lastGissa}
+                            <Sl label="Vinkel <em>α</em>" value={v} min={0} max={vMax} step={1} onChange={setV} disabled={lastGissa}
                                 {...(kompakt ? { valueNode: <NumInput value={v} min={0} max={vMax} fmtFn={fmtDeg} unit="°" disabled={lastGissa} onCommit={setV} /> } : {})}>
                                 {!kompakt && <NumInput value={v} min={0} max={vMax} fmtFn={fmtDeg} unit="°" disabled={lastGissa} onCommit={setV} />}
                             </Sl>
@@ -1614,7 +1640,7 @@
                         <label><input type="checkbox" checked={show.krafter} onChange={() => tShow('krafter')} />
                             <span className="st-swatch" style={{ background: COL.F }}></span><span>Krafter</span></label>
                         <label><input type="checkbox" checked={show.komp} onChange={() => tShow('komp')} disabled={!show.krafter || lage !== 'dra'} />
-                            <span>Komposanter <em>F</em><sub>1</sub>, <em>F</em><sub>2</sub></span></label>
+                            <span>Komposanter</span></label>
                         <label><input type="checkbox" checked={show.forra} onChange={() => tShow('forra')} /><span>Förra försöket</span></label>
                         <label><input type="checkbox" checked={show.ultra} onChange={() => tShow('ultra')} /><span>Ultrarapid</span></label>
                         {isFullscreen && (
@@ -1639,21 +1665,19 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Arbete
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-4.1">Fysik nivå 1</a> / Arbete
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Arbete</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            När en kraft flyttar ett föremål uträttar kraften ett <strong>arbete</strong>: energi förs över till
-                            föremålet och byter form. Arbetet är kraften i rörelsens riktning gånger sträckan,
-                            och det syns här som en <strong>area</strong> som fylls med brickor på en joule var.
-                            Ta tag i handen och dra i dynamometern. Avståndet bestämmer kraften och riktningen bestämmer
-                            vinkeln <em>v</em>. Tryck sedan på Starta och se vart energin tar vägen.
+                            Dra i handen: avståndet bestämmer kraften och riktningen bestämmer vinkeln <em>α</em>. Tryck på
+                            Starta och se arbetet växa fram som <strong>arean under grafen</strong>. Varje bricka är en joule.
+                            Vad blir energin till?
                         </p>
 
                         <FormelKort Fs={Fs} s={sVisa} W={st.x > 0 ? en.W : Fs * s} F={effF} v={effV} dolj={doljSvar} lage={lage} varierat={varierat} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scen cfg={cfgRef.current} st={st} k={kNu} en={en} show={show} svgRef={svgRef}
                                           handtag={handtag} drar={drar} gissaDolj={doljSvar} ghost={ghost && ghost.lage === lage ? ghost : null}
@@ -1673,10 +1697,10 @@
                                     </button>
                                 </div>
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    {lage === 'dra' && 'Ta tag i handen och dra: avståndet från föremålet bestämmer kraften, riktningen bestämmer vinkeln v. Det går också att ändra kraften medan föremålet rör sig.'}
-                                    {lage === 'lyft' && 'Dra handen uppåt eller nedåt för att ändra kraften. Från vila lyfts vikten först när kraften är större än tyngdkraften. De färdiga lyftförsöken startar med en liten fart uppåt, och då räcker en kraft lika stor som tyngdkraften för att vikten ska fortsätta uppåt med jämn fart.'}
-                                    {lage === 'bar' && 'Handen bär vikten med jämn fart längs bänken. Kraften är lika stor som tyngdkraften och pekar rakt uppåt.'}
-                                    {' '}Luftmotståndet försummas.
+                                    {lage === 'dra' && 'Du kan ändra kraften också medan föremålet rör sig.'}
+                                    {lage === 'lyft' && 'Dra handen uppåt eller nedåt för att ändra kraften. Vikten börjar röra sig när kraften är större än tyngdkraften. I de färdiga lyften har vikten en liten fart från början, och då räcker en kraft som är lika stor som tyngdkraften.'}
+                                    {lage === 'bar' && 'Handen bär vikten med konstant hastighet. Kraften är lika stor som tyngdkraften och riktad rakt uppåt.'}
+                                    {' '}Vi bortser från luftmotståndet.
                                 </p>
 
                                 {resultat && (
@@ -1688,7 +1712,7 @@
                             </div>
 
                             {/* ── Sidopanelen ── */}
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Försöket</div>
                                     <div className="mode-seg mb-2">
@@ -1709,7 +1733,7 @@
 
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     {!isFullscreen && reglage(Slider, false)}
-                                    {isFullscreen && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger i fullskärm.</p>}
+                                    {isFullscreen && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger.</p>}
                                     <div className="flex gap-2 mt-2">
                                         <button className="btn-start flex-1" onClick={startKlick} disabled={lastGissa}>{startEtikett}</button>
                                         <button className="btn-toggle flex-1" onClick={borjaOm} disabled={lastGissa}>Börja om</button>
@@ -1717,7 +1741,7 @@
                                     <label className="flex items-center gap-2 mt-3 text-sm cursor-pointer" style={{ color: 'var(--lab-ink)' }}>
                                         <input type="checkbox" checked={utforska} disabled={lastReglage}
                                                onChange={() => { if (!utforska && v0 === 0) setV0(1.2); setUtforska((u) => !u); }} style={{ accentColor: 'var(--lab-accent)' }} />
-                                        <span>Utforska: vinklar över 90° och startfart</span>
+                                        <span>Vinklar över 90° och startfart</span>
                                     </label>
                                 </div>
 
@@ -1731,21 +1755,24 @@
                                         ))}
                                     </div>
                                 </div>
+                            </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            {/* ── Avläsning och gissa-läge, under scenen på bred skärm ── */}
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Avläsning</div>
                                     <div className="avl">
-                                        <div><div className="v" style={{ color: COL.F }}>{fmt(effF, 1)} N</div><div className="l">kraft <em>F</em></div></div>
-                                        <div><div className="v" style={{ color: COL.F }}>{fmt(Fs, 1)} N</div><div className="l">längs rörelsen <em>F</em><sub>s</sub></div></div>
-                                        <div><div className="v">{fmt(st.x, 2)} m</div><div className="l">sträcka <em>s</em></div></div>
-                                        <div><div className="v" style={{ color: COL.frik }}>{lage === 'dra' && obj === 'lada' ? `${fmt(kNu.Ff, 1)} N` : '–'}</div><div className="l">friktion <em>F</em><sub>f</sub></div></div>
-                                        <div><div className="v">{fmt(Math.abs(st.vel), 2)} m/s</div><div className="l">fart</div></div>
-                                        <div><div className="v" style={{ color: COL.brickK }}>{doljSvar ? '?' : `${fmt(en.W, 1)} J`}</div><div className="l">arbete <em>W</em></div></div>
+                                        <div><div className="v" style={{ color: COL.F }}>{fmt(effF, 1)} N</div><div className="l">kraft <em>F</em></div></div>
+                                        <div><div className="v" style={{ color: COL.F }}>{doljSvar && v > 0 ? '?' : `${fmt(Fs, 1)} N`}</div><div className="l">framåt <em>F</em><sub>s</sub></div></div>
+                                        <div><div className="v">{fmt(st.x, 2)} m</div><div className="l">sträcka <em>s</em></div></div>
+                                        <div><div className="v" style={{ color: COL.frik }}>{lage === 'dra' && obj === 'lada' ? `${fmt(kNu.Ff, 1)} N` : '–'}</div><div className="l">friktion <em>F</em><sub>f</sub></div></div>
+                                        <div><div className="v">{fmt(Math.abs(st.vel), 2)} m/s</div><div className="l">fart</div></div>
+                                        <div><div className="v" style={{ color: COL.brickK }}>{doljSvar ? '?' : `${fmt(en.W, 1)} J`}</div><div className="l">arbete <em>W</em></div></div>
                                     </div>
                                 </div>
 
                                 {/* Gissa-läget */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>
@@ -1754,15 +1781,15 @@
                                     {!gissa && (
                                         <div className="flex flex-col gap-2">
                                             <button className="btn-toggle" onClick={startaRakna}>Räkna ut arbetet</button>
-                                            <button className="btn-toggle" onClick={startaJamfor}>Vilket försök ger mest arbete?</button>
+                                            <button className="btn-toggle" onClick={startaJamfor}>I vilket försök är arbetet störst?</button>
                                         </div>
                                     )}
                                     {gissa === 'rakna' && uppg && (
                                         <div>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
-                                                En hand drar {uppg.obj === 'vagn' ? 'vagnen' : 'lådan'} med kraften <em>F</em> = {fmt(uppg.F, 0)} N
-                                                i vinkeln <em>v</em> = {uppg.v}° mot bänken, sträckan <em>s</em> = {fmt(uppg.s, 1)} m.
-                                                Hur stort arbete uträttar kraften?
+                                                En hand drar {uppg.obj === 'vagn' ? 'vagnen' : 'lådan'} med kraften <em>F</em> = {fmt(uppg.F, 0)} N
+                                                med vinkeln <em>α</em> = {uppg.v}° mot bänken. Sträckan är <em>s</em> = {fmt(uppg.s, 1)} m.
+                                                Hur stort arbete uträttar handen?
                                             </p>
                                             <div className="flex items-center gap-2 mb-2">
                                                 <span style={{ fontStyle: 'italic' }}>W</span> =
@@ -1773,7 +1800,7 @@
                                                 <span>J</span>
                                                 <button className="btn-start" onClick={kollaSvar} disabled={svarStatus !== null}>Kolla</button>
                                             </div>
-                                            {svarStatus === 'kor' && <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Försöket körs. Räkna brickorna!</p>}
+                                            {svarStatus === 'kor' && <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Försöket körs.</p>}
                                             {svarStatus && svarStatus !== 'kor' && (
                                                 <p className="text-sm mb-2" style={{ color: svarStatus.ratt ? '#15803d' : 'var(--lab-accent)' }}>{svarStatus.text}</p>
                                             )}
@@ -1786,8 +1813,8 @@
                                     {gissa === 'jamfor' && jamfor && (
                                         <div>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
-                                                Föremålet flyttas sträckan <em>s</em> av en kraft <em>F</em> i vinkeln <em>v</em> mot rörelsen.
-                                                I vilket försök uträttar kraften störst arbete?
+                                                Kraften <em>F</em> har vinkeln <em>α</em> mot rörelsen, och föremålet flyttas sträckan <em>s</em>.
+                                                I vilket försök är arbetet störst?
                                             </p>
                                             <div className="kort3 mb-2">
                                                 {jamfor.map((k, i) => {
@@ -1796,8 +1823,8 @@
                                                     return (
                                                         <button key={i} className={`${valt === i ? 'vald' : ''} ${basta ? 'basta' : ''}`} onClick={() => valjKort(i)} disabled={valt != null}>
                                                             <span className="bok">{'ABC'[i]}</span>
-                                                            <em>F</em> = {k.F} N<br /><em>v</em> = {k.v}°<br /><em>s</em> = {fmt(k.s, 1)} m
-                                                            {valt != null && <span style={{ display: 'block', marginTop: 4, fontWeight: 700 }}>{fmt(k.W, 1)} J</span>}
+                                                            <em>F</em> = {k.F} N<br /><em>α</em> = {k.v}°<br /><em>s</em> = {fmt(k.s, 1)} m
+                                                            {valt != null && <span style={{ display: 'block', marginTop: 4, fontWeight: 700 }}>{fmt(k.W, 1)} J</span>}
                                                             {valt != null && <div className="stapel" style={{ width: `${Math.max(4, (k.W / max) * 100)}%` }}></div>}
                                                         </button>
                                                     );
@@ -1807,7 +1834,7 @@
                                                 const max = Math.max(...jamfor.map((q) => q.W));
                                                 const ratt = jamfor[valt].W === max;
                                                 return <p className="text-sm mb-2" style={{ color: ratt ? '#15803d' : 'var(--lab-accent)' }}>
-                                                    {ratt ? 'Rätt! ' : 'Inte riktigt. '}Arbetet är <em>F</em> · cos <em>v</em> · <em>s</em>: en stor kraft i en stor vinkel ger en liten komposant längs rörelsen.
+                                                    {ratt ? 'Rätt! ' : 'Fel. '}Arbetet är <em>F</em> · cos <em>α</em> · <em>s</em>. Är vinkeln stor är bara en liten del av kraften riktad framåt.
                                                 </p>;
                                             })()}
                                             <div className="flex gap-2">
@@ -1823,27 +1850,24 @@
                         {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Arbetet är en area</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Arbetet är arean under grafen</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Ritar man kraften i rörelsens riktning mot sträckan blir arbetet <em>W</em> = <em>F</em><sub>s</sub> · <em>s</em> arean
-                                    under grafen, eftersom en rektangels area är höjd gånger bredd. Varje ruta i diagrammet är 10 N gånger 0,1 m,
-                                    alltså 1 Nm = 1 J. Ändras kraften under vägen blir ytan trappformad, men arbetet är fortfarande arean.
+                                    En ruta i diagrammet är 10 N hög och 0,1 m bred. Den motsvarar arbetet 10 N · 0,1 m = 1 J.
+                                    Ändras kraften på vägen får ytan en annan form, men arbetet är fortfarande arean under grafen.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Bara kraften längs rörelsen räknas</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Bara kraften i rörelsens riktning räknas</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    En sned kraft delas upp i en komposant längs rörelsen, <em>F</em><sub>2</sub> = <em>F</em> · cos <em>v</em>, och en
-                                    vinkelrät, <em>F</em><sub>1</sub> = <em>F</em> · sin <em>v</em>. Bara den första uträttar arbete. Den andra lyfter lite
-                                    i föremålet och minskar normalkraften och därmed friktionen, men flyttar det inte. Vid <em>v</em> = 90° blir arbetet noll.
+                                    Komposanten <em>F</em><sub>s</sub> = <em>F</em> · cos <em>α</em> är riktad åt samma håll som rörelsen och uträttar arbetet.
+                                    Den lodräta komposanten uträttar inget arbete. Den minskar bara normalkraften, och därmed friktionskraften.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Arbete flyttar energi</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Arbetet är energi som omvandlas</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Arbete är ingen energiform utan en process där energi förs över till eller från föremålet och byter form.
-                                    Utan friktion blir allt rörelseenergi, med friktion blir en del värme, och vid ett lyft blir det lägesenergi.
-                                    Brickorna i facken är startenergin plus arbetet, räknat i hela joule.
+                                    När vagnen dras blir hela arbetet rörelseenergi. När lådan dras ger friktionen också värme.
+                                    När vikten lyfts blir arbetet lägesenergi. Får den högre fart blir en del rörelseenergi.
                                 </p>
                             </div>
                         </div>
@@ -1853,17 +1877,14 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Det jag blir trött av är arbete.”</strong> Nej. Att bära en väska rakt fram eller trycka mot en vägg som inte
-                                    rör sig ger inget arbete i fysikens mening, eftersom ingenting flyttas i kraftens riktning. Musklerna blir ändå trötta,
-                                    men energin som musklerna gör av med blir värme i kroppen.</li>
-                                <li><strong>”Större kraft ger alltid större arbete.”</strong> Bara om sträckan och vinkeln är desamma. En stor kraft i
-                                    stor vinkel kan ge mindre arbete än en liten kraft rakt framåt.</li>
-                                <li><strong>”Det tyngre föremålet kräver alltid mer arbete att lyfta.”</strong> Det beror också på höjden. Att lyfta 1 kg 0,6 m uppåt ger
-                                    samma arbete som att lyfta 2 kg 0,3 m, eftersom arbetet är kraft gånger sträcka.</li>
-                                <li><strong>”Tyngdkraften och normalkraften uträttar arbete när lådan dras längs bänken.”</strong> Nej. Båda är
-                                    vinkelräta mot rörelsen, så deras komposant längs rörelsen är noll.</li>
-                                <li><strong>”Arbete kan inte vara negativt.”</strong> Jo. Pekar kraften bakåt mot rörelsen tar den energi från föremålet.
-                                    Prova försöket Bromsa vagnen i Utforska-läget.</li>
+                                <li><strong>”Det är ett arbete att hålla något tungt.”</strong> Nej, inte i fysiken. Föremålet flyttas inte, så sträckan
+                                    är noll. Musklerna blir ändå trötta, eftersom de omvandlar kemisk energi till värmeenergi.</li>
+                                <li><strong>”Större kraft ger alltid större arbete.”</strong> Nej, sträckan och vinkeln spelar också roll. En stor kraft
+                                    med stor vinkel kan uträtta mindre arbete än en liten kraft rakt framåt.</li>
+                                <li><strong>”Tyngre föremål kräver alltid större arbete att lyfta.”</strong> Nej, höjden spelar också roll. Att lyfta
+                                    1 kg 0,6 m kräver lika stort arbete som att lyfta 2 kg 0,3 m.</li>
+                                <li><strong>”Arbete kan inte vara negativt.”</strong> Jo. En kraft som är riktad bakåt tar rörelseenergi från föremålet.
+                                    Prova försöket Bromsa vagnen.</li>
                             </ul>
                         </details>
                     </div>

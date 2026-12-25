@@ -7455,7 +7455,7 @@ const NYHETER_ALL = [
     larare: {
       moment: [
         { label: "Fysik nivå 1 · 5.2 Tryck och tryckkraft", href: "katalog.html?id=fy1-5.2" },
-        { label: "Fysik nivå 1 · 4.1 Energi — intro och arbete", href: "katalog.html?id=fy1-4.1" },
+        { label: "Fysik nivå 1 · 4.1 Energi och arbete", href: "katalog.html?id=fy1-4.1" },
         { label: "Fysik nivå 1 · 3.6 Friktion", href: "katalog.html?id=fy1-3.6" }
       ],
       fragor: [

@@ -1140,7 +1140,7 @@
                   await sleep(600);
               } },
             { namn: 'Kopiera stegen nedåt och hitta landningen',
-              text: 'Vi markerar B3 till E3 och drar i fyllnadshandtaget ned till och med rad 16. Då räknas alla steg på en gång, eftersom varje rad hämtar sina värden från raden ovanför. I kolumn C ser vi att <em>y</em> fortfarande är positivt efter 1,3 s men negativt efter 1,4 s. Bollen landar alltså mellan de två stegen, ungefär 10,5 m från utkastpunkten.',
+              text: 'Vi markerar B3 till E3 och drar i fyllnadshandtaget ned till och med rad 16. Då räknas alla steg på en gång, eftersom varje rad hämtar sina värden från raden ovanför. I kolumn C ser vi att <em>y</em> fortfarande är positivt efter 1,3 s men negativt efter 1,4 s. Bollen landar alltså mellan de två stegen, ungefär 10,6 m från utkastpunkten.',
               kor: async function () {
                   await rulla(1);
                   await draMarkera('B3', 'E3');

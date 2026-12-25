@@ -30,7 +30,7 @@ window.LJUS_EN = {
  "NOT_INFO.Molnband.text": "Jupiter’s light zones and dark belts are clouds at different heights, stretched into bands by the planet’s fast rotation: a day lasts just under ten hours. Winds in neighbouring bands blow in opposite directions at more than 500 km/h.",
  "NOT_INFO.Cassinidelningen.text": "A gap 4,800 km wide between Saturn’s two brightest rings. It is not completely empty, just thinner. Particles in the gap go round Saturn twice for every orbit of the moon Mimas, and the repeated tugs from Mimas clear the orbit. Giovanni Cassini discovered the gap in 1675.",
  "NOT_INFO.Moln av ammoniak.text": "Saturn’s highest clouds are made of frozen ammonia, and further down there are clouds of ammonium hydrosulphide and water. The planet is almost entirely hydrogen and helium, and its average density is as low as 0.7 g/cm³, lower than that of water.",
- "NOT_INFO.Nordpolen.text": "Uranus’s axis is tilted by 98 degrees, so the planet rolls along its orbit almost on its side. Each pole therefore has 42 years of summer and 42 years of darkness. A collision with a large body probably knocked the planet over long ago.",
+ "NOT_INFO.Nordpolen.text": "Uranus’s axis is tilted by 98 degrees, so the planet rolls along its orbit almost on its side. Each pole therefore has 42 years of daylight followed by 42 years of night. A collision with a large body probably knocked the planet over long ago.",
  "NOT_INFO.Snabbaste vindarna.text": "Neptune has the fastest winds in the solar system, over 2,000 km/h, even though the planet receives very little energy from the Sun. Some of the energy comes from heat inside the planet, but exactly how the winds become so strong is not fully understood.",
  "NOT_INFO.Sputnik Planitia.text": "A plain of nitrogen ice over 1,000 km across, forming the western half of Pluto’s bright heart. The ice moves slowly in large cells, rather like boiling water, so there are no craters there: the surface is constantly renewed.",
  "NOT_INFO.Wright Mons.text": "A mountain about 4 km high and 150 km across, with a deep pit at the top. Scientists think it may be an ice volcano, which brought up ice and sluggish water instead of lava.",
@@ -90,7 +90,7 @@ window.LJUS_EN = {
  "PLANETER.1.visste.0": "A day on Mercury, from sunrise to sunrise, is twice as long as its year.",
  "PLANETER.1.visste.1": "With no atmosphere to hold in the heat, the difference between day and night is almost 600 degrees.",
  "PLANETER.1.visste.2": "In craters near the poles, where sunlight never reaches, there is probably ice.",
- "PLANETER.1.visste.3": "The planet has a huge iron core that extends about 85 per cent of the way out towards the surface.",
+ "PLANETER.1.visste.3": "The planet has a huge iron core that extends about 83 per cent of the way out towards the surface.",
  "PLANETER.2.namn": "Venus",
  "PLANETER.2.kicker": "Planet 2 from the Sun",
  "PLANETER.2.kortTop": "Planet 2",
@@ -231,7 +231,7 @@ window.LJUS_EN = {
  "PLANETER.7.fakta.3.0": "Length of day",
  "PLANETER.7.fakta.3.1": "10 h 33 min",
  "PLANETER.7.fakta.4.0": "Length of year",
- "PLANETER.7.fakta.4.1": "29.4 Earth years",
+ "PLANETER.7.fakta.4.1": "29.5 Earth years",
  "PLANETER.7.fakta.5.0": "Distance from the Sun",
  "PLANETER.7.fakta.6.0": "Temperature",
  "PLANETER.7.fakta.7.0": "Moons",
@@ -245,7 +245,7 @@ window.LJUS_EN = {
  "PLANETER.8.namn": "Uranus",
  "PLANETER.8.kicker": "Planet 7 from the Sun",
  "PLANETER.8.kortTop": "Planet 7",
- "PLANETER.8.ingress": "An ice giant lying on its side. Its axis is tilted 98 degrees, so each pole has summer for 42 years and then winter for just as long.",
+ "PLANETER.8.ingress": "An ice giant lying on its side. Its axis is tilted 98 degrees, so each pole has daylight for 42 years and then night for just as long.",
  "PLANETER.8.kort": "The ice giant lying on its side.",
  "PLANETER.8.fakta.0.0": "Diameter",
  "PLANETER.8.fakta.0.1": "51,118 km",
@@ -269,14 +269,14 @@ window.LJUS_EN = {
  "PLANETER.9.namn": "Neptune",
  "PLANETER.9.kicker": "Planet 8 from the Sun",
  "PLANETER.9.kortTop": "Planet 8",
- "PLANETER.9.ingress": "The outermost planet. A dark blue world with the fastest winds in the solar system, which light from the Sun takes just over four hours to reach.",
+ "PLANETER.9.ingress": "The outermost planet. A cold, blue-green world with the fastest winds in the solar system, which light from the Sun takes just over four hours to reach.",
  "PLANETER.9.kort": "The planet that was found with mathematics.",
  "PLANETER.9.fakta.0.0": "Diameter",
  "PLANETER.9.fakta.0.1": "49,528 km",
  "PLANETER.9.fakta.1.0": "Mass",
  "PLANETER.9.fakta.1.1": "1.02 · 10<sup>26</sup> kg",
  "PLANETER.9.fakta.2.0": "Surface gravity",
- "PLANETER.9.fakta.2.1": "11.2 N/kg",
+ "PLANETER.9.fakta.2.1": "11.1 N/kg",
  "PLANETER.9.fakta.3.0": "Length of day",
  "PLANETER.9.fakta.3.1": "16 h 6 min",
  "PLANETER.9.fakta.4.0": "Length of year",
@@ -333,7 +333,7 @@ window.LJUS_EN = {
  "FORDJUPNING.merkurius.avsnitt.1.0": "A scarred landscape",
  "FORDJUPNING.merkurius.avsnitt.1.1": "The surface resembles the Moon's, full of craters from impacts that have gone on for billions of years. The largest, the Caloris Basin, is about 1,550&nbsp;km across. The impact was so powerful that the ground on the opposite side of the planet seems to have been shaken to pieces. The surface is also full of long cliffs, because the whole planet shrank as the core cooled, rather like the skin of an apple as it dries.",
  "FORDJUPNING.merkurius.avsnitt.2.0": "Hard to reach",
- "FORDJUPNING.merkurius.avsnitt.2.1": "Mercury is the closest planet to the Sun, yet it is one of the hardest to visit. A space probe falling inwards towards the Sun keeps gaining speed and has to brake to enter orbit around the planet. Mariner 10 flew past three times in the 1970s, and MESSENGER orbited Mercury between 2011 and 2015. The European-Japanese probe BepiColombo is due to enter orbit around the planet at the end of 2026.",
+ "FORDJUPNING.merkurius.avsnitt.2.1": "Mercury is the closest planet to the Sun, yet it is one of the hardest to visit. A space probe falling inwards towards the Sun keeps gaining speed and has to brake to enter orbit around the planet. Mariner 10 flew past three times in the 1970s, and MESSENGER orbited Mercury between 2011 and 2015. The European-Japanese probe BepiColombo entered orbit around the planet in November 2026.",
  "FORDJUPNING.merkurius.udda.0": "Mercury's orbit slowly turns around the Sun, slightly more than Newton's physics can explain. That small difference became one of the first pieces of evidence for Einstein's general theory of relativity.",
  "FORDJUPNING.merkurius.udda.1": "In some places on Mercury you can see the Sun rise, stop, sink back down a little and then rise again, all on the same morning.",
  "FORDJUPNING.merkurius.udda.2": "The planet has a tail. Sunlight and the solar wind knock sodium atoms loose from the surface, and they form a faintly glowing tail millions of kilometres long.",
@@ -387,11 +387,11 @@ window.LJUS_EN = {
  "FORDJUPNING.jupiter.avsnitt.0.0": "Almost a star?",
  "FORDJUPNING.jupiter.avsnitt.0.1": "Jupiter consists mostly of hydrogen and helium, just like the Sun. But it would need about 80 times as much mass for fusion to start in its core. Jupiter still radiates more heat than it receives from the Sun, because the planet is still slowly contracting and releasing energy.",
  "FORDJUPNING.jupiter.avsnitt.1.0": "Metallic hydrogen",
- "FORDJUPNING.jupiter.avsnitt.1.1": "Deep inside the planet the pressure becomes so high that the hydrogen starts to behave like a metal and conducts electric current. The currents there give Jupiter the strongest planetary magnetic field in the Solar System, about 20,000 times stronger than Earth's. The radiation in the field is so intense that space probes have to be protected by thick walls of titanium.",
+ "FORDJUPNING.jupiter.avsnitt.1.1": "Deep inside the planet the pressure becomes so high that the hydrogen starts to behave like a metal and conducts electric current. The currents there give Jupiter the strongest magnetic field of all the planets. At the cloud tops it is more than ten times as strong as at Earth's surface, and it reaches millions of kilometres out into space. The radiation in the field is so intense that space probes have to be protected by thick walls of titanium.",
  "FORDJUPNING.jupiter.avsnitt.2.0": "Bands and storms",
  "FORDJUPNING.jupiter.avsnitt.2.1": "The light zones and the dark belts are bands of cloud where the winds blow in different directions, at speeds of over 500&nbsp;km/h. The Great Red Spot is a gigantic high-pressure system. It has shrunk over the last hundred years but is still about 1.3 times as wide as Earth.",
  "FORDJUPNING.jupiter.udda.0": "Jupiter has so much mass that it and the Sun orbit a common point that lies just outside the Sun's surface.",
- "FORDJUPNING.jupiter.udda.1": "In 1994 the comet Shoemaker-Levy 9 broke into about twenty pieces that crashed into Jupiter one after another. The largest marks in the clouds were roughly the size of Earth and remained visible for months.",
+ "FORDJUPNING.jupiter.udda.1": "In 1992 Jupiter's tidal forces tore the comet Shoemaker-Levy 9 into about twenty pieces. Two years later they crashed into the planet one after another. The largest marks in the clouds were roughly the size of Earth and remained visible for months.",
  "FORDJUPNING.jupiter.udda.2": "The moon Io is the most volcanic place in the Solar System, with hundreds of active volcanoes. Jupiter's tidal forces knead Io and heat up its interior.",
  "FORDJUPNING.jupiter.udda.3": "The moon Ganymede is larger than the planet Mercury and is the only moon known to have its own magnetic field.",
  "FORDJUPNING.jupiter.udda.4": "Jupiter has rings, but they are thin and dark. They were not discovered until 1979, when Voyager 1 flew past.",
@@ -401,7 +401,7 @@ window.LJUS_EN = {
  "FORDJUPNING.saturnus.avsnitt.1.1": "The rings consist of billions of pieces of water ice with a little rock and dust. Although they are so wide, their total mass is small, less than half the mass of the moon Mimas. Measurements from the Cassini space probe suggest that the rings may be young, perhaps only a few hundred million years old, but the question is still disputed. Material from the rings is constantly raining down into the planet, so they will not last for ever.",
  "FORDJUPNING.saturnus.avsnitt.2.0": "Moons with oceans and lakes",
  "FORDJUPNING.saturnus.avsnitt.2.1": "Titan, the largest moon, is larger than Mercury and the only moon with a thick atmosphere. The Huygens probe landed there in 2005, the most distant landing ever made. The small moon Enceladus sprays out water through cracks near its south pole, from an ocean beneath the ice. NASA plans to send the Dragonfly drone to Titan.",
- "FORDJUPNING.saturnus.udda.0": "Saturn is the most flattened planet. Its diameter is about ten per cent larger at the equator than from pole to pole.",
+ "FORDJUPNING.saturnus.udda.0": "Saturn is the most flattened planet. Its diameter is about eleven per cent larger at the equator than from pole to pole.",
  "FORDJUPNING.saturnus.udda.1": "About every fifteen years we see the rings exactly edge-on, and then they almost disappear completely in a telescope. The last time this happened was in March 2025.",
  "FORDJUPNING.saturnus.udda.2": "Galileo Galilei saw the rings in 1610 but did not understand what they were. He thought Saturn had two large companions and later described them as “ears”.",
  "FORDJUPNING.saturnus.udda.3": "The moon Iapetus is bright on one side and as dark as asphalt on the other.",
@@ -416,7 +416,7 @@ window.LJUS_EN = {
  "FORDJUPNING.uranus.udda.1": "Herschel wanted to call the planet Georgium Sidus, George's star, after King George III of Great Britain.",
  "FORDJUPNING.uranus.udda.2": "The rings were discovered in 1977, when Uranus passed in front of a star and the starlight flickered several times just before and just after the planet.",
  "FORDJUPNING.uranus.udda.3": "Laboratory experiments suggest that it may rain diamonds deep inside the ice giants, where pressure and heat squeeze together the carbon in the methane.",
- "FORDJUPNING.uranus.udda.4": "Voyager 2 happened to pass through during an unusually strong surge in the solar wind. As a result, the measurements gave a misleading picture of Uranus's magnetic field for almost 40 years, until the mistake was discovered in 2024.",
+ "FORDJUPNING.uranus.udda.4": "Voyager 2 happened to pass through during an unusually strong surge in the solar wind. As a result, the measurements gave a misleading picture of the region controlled by Uranus's magnetic field for almost 40 years, until the mistake was discovered in 2024.",
  "FORDJUPNING.neptunus.avsnitt.0.0": "Weather in the dark",
  "FORDJUPNING.neptunus.avsnitt.0.1": "Neptune receives only about one nine-hundredth as much sunlight as Earth. Even so, it has the fastest winds in the Solar System. The planet radiates more than twice as much energy as it receives from the Sun, and it is this internal heat that drives the weather. When Voyager 2 flew past in 1989 a large dark storm was visible, but when the Hubble Space Telescope looked a few years later it had gone.",
  "FORDJUPNING.neptunus.avsnitt.1.0": "Found with pen and paper",
@@ -644,7 +644,7 @@ window.LJUS_EN = {
  "SPEKTRUM.jupiter.text": "Methane and ammonia give bands in the red and infrared. Unknown colouring agents in the clouds remove blue and give the cloud bands their reddish-brown colour.",
  "SPEKTRUM.saturnus.text": "As on Jupiter, the methane bands dominate. There is less of the colouring agents, which is why Saturn is paler in colour.",
  "SPEKTRUM.uranus.text": "Methane removes red light very effectively. What is left is the blue-green light, and that is why Uranus has its colour.",
- "SPEKTRUM.neptunus.text": "The same as on Uranus: the methane eats up the red light, and the blue is left.",
+ "SPEKTRUM.neptunus.text": "The same as on Uranus: the methane absorbs the red light, and the blue-green is left. The map here is bluer than the real planet.",
  "SPEKTRUM.pluto.text": "The ices on the surface show up in the infrared: methane ice, nitrogen ice and carbon monoxide ice all have their own bands. Tholins remove blue light and make the surface reddish brown.",
  "ABS.sol.namn": "The Sun’s own lines",
  "ABS.sol.text": "Fraunhofer lines from hydrogen, sodium, calcium, magnesium and iron in the Sun’s outer layers. They come along in all the light that the planets reflect."
@@ -869,7 +869,7 @@ function voyagerFlikEn(flik) {
     <div class="rubrik">Did you know</div>
     <ol class="visste">
       <li>Voyager 1 was launched 16 days <em>after</em> its twin, Voyager 2. It was still given the number 1, because it took a faster route and reached Jupiter first.</li>
-      <li>Around 18 November 2026, Voyager 1 will become the first object to be a whole light day away from Earth. A radio signal will then need 24 hours each way, so a question sent to the probe gets an answer only after two days.</li>
+      <li>On 18 November 2026, Voyager 1 became the first object to be a whole light day away from Earth. A radio signal therefore needs about 24 hours each way, so a question sent to the probe gets an answer only after two days.</li>
       <li>The computers on board have about 70 kilobytes of memory in total, less than a single photo on a mobile phone. Even so, the engineers have reprogrammed them remotely many times.</li>
       <li>The transmitter has a power of just over 20 watts, about the same as a fridge light. The signal is picked up by NASA's 70-metre antennas in California, Spain and Australia.</li>
       <li>On board is a gold-plated gramophone record with pictures, sounds, music and greetings in 55 languages, including Swedish. It is meant as a message in a bottle for whoever might one day find the probe.</li>
@@ -902,7 +902,7 @@ function voyagerFlikEn(flik) {
         <li><b>How to play the record.</b> A record and a stylus, with how long one revolution takes.</li>
         <li><b>How the sound becomes pictures.</b> How the signal is drawn line by line, and what the first picture should look like.</li>
         <li><b>Where we live.</b> A map of 14 pulsars. Each pulsar flashes at its own rate, so the map points out where the Sun is in the galaxy.</li>
-        <li><b>The unit of time.</b> A hydrogen atom in its two lowest states. The transition between them takes a fixed time, and all times on the cover are measured in that unit.</li>
+        <li><b>The unit of time.</b> A hydrogen atom in its two lowest states. The radiation from the transition between them has a fixed period, 0.70 billionths of a second, and all times on the cover are measured in that unit.</li>
       </ol>
     </div>
     <div class="fordj" style="margin-top:22px">
@@ -916,7 +916,7 @@ function voyagerFlikEn(flik) {
       ['20 August 1977', 'The twin goes first', 'Voyager 2 is launched from Cape Canaveral in Florida.'],
       ['5 September 1977', 'The launch', 'Voyager 1 leaves Earth on a Titan IIIE rocket, on a faster path than its twin.'],
       ['5 March 1979', 'Jupiter', `The probe passes ${nb('349,000 km')} from Jupiter. It discovers active volcanoes on the moon Io, the first ever seen anywhere other than on Earth, and a thin ring around the planet.`],
-      ['12 November 1980', 'Saturn and Titan', `The probe passes ${nb('124,000 km')} from Saturn and flies close to the moon Titan, which has a thick atmosphere made mostly of nitrogen. The flyby bends the probe's path upwards, out of the plane in which the planets move. That is why Voyager 1 visits no more planets.`],
+      ['12 November 1980', 'Saturn and Titan', `The probe passes ${nb('124,000 km')} above Saturn's clouds and flies close to the moon Titan, which has a thick atmosphere made mostly of nitrogen. The flyby bends the probe's path upwards, out of the plane in which the planets move. That is why Voyager 1 visits no more planets.`],
       ['14 February 1990', 'The Pale Blue Dot', `At Carl Sagan's suggestion, the camera is turned back towards home. From about ${nb('6 billion km')} away, Earth is smaller than a single pixel, a pale blue dot in a sunbeam. Shortly afterwards the cameras are switched off to save energy, and they have never been switched on again.`],
       ['17 February 1998', 'Furthest of all', 'Voyager 1 overtakes the space probe Pioneer 10 and becomes the most distant object humans have ever sent into space.'],
       ['15 December 2004', 'The termination shock', `At about 94${NB}AU the solar wind is sharply slowed down by the gas between the stars. The probe crosses the boundary where the solar wind suddenly becomes slower than the speed of sound in the thin gas.`],
@@ -958,7 +958,7 @@ function voyagerFlikEn(flik) {
 
   return `<div class="fordj">
       <h3>The planets in a row</h3>
-      <p>At the end of the 1970s the four gas giants were lined up in a way that only happens about every 175 years. A probe could then fly from planet to planet and gain speed at each flyby. Voyager 2 made use of this all the way to Neptune. Voyager 1 was instead given a shorter and faster path, with Saturn's moon Titan as its last target.</p>
+      <p>At the end of the 1970s the four giant planets were lined up in a way that only happens about every 175 years. A probe could then fly from planet to planet and gain speed at each flyby. Voyager 2 made use of this all the way to Neptune. Voyager 1 was instead given a shorter and faster path, with Saturn's moon Titan as its last target.</p>
       <h3>The gravitational slingshot</h3>
       <p>When the probe passes behind a planet in its orbit, it is pulled along and leaves the planet with a higher speed relative to the Sun. The kinetic energy is taken from the planet, but Jupiter is so massive that its orbit changes by an immeasurably small amount. Without slingshots from Jupiter and Saturn, Voyager 1 would never have reached the speeds needed to leave the Solar System.</p>
       <h3>Has Voyager 1 left the Solar System?</h3>

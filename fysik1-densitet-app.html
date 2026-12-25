@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Densitet — Fysiklabbet</title>
-    <meta name="description" content="Hur tätt packat ett material är — ρ = m / V och vattnets densitet.">
+    <meta name="description" content="Ändra massa och volym för en kub på en våg och se hur densiteten beror av materialet. Räkna ut densiteten och ta reda på vad den hemliga kuben är gjord av.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-densitet-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Densitet — Fysik nivå 1">
-    <meta property="og:description" content="Hur tätt packat ett material är — ρ = m / V och vattnets densitet.">
+    <meta property="og:description" content="Ändra massa och volym för en kub på en våg och se hur densiteten beror av materialet. Räkna ut densiteten och ta reda på vad den hemliga kuben är gjord av.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-densitet-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Densitet — Fysik nivå 1">
-    <meta name="twitter:description" content="Hur tätt packat ett material är — ρ = m / V och vattnets densitet.">
+    <meta name="twitter:description" content="Ändra massa och volym för en kub på en våg och se hur densiteten beror av materialet. Räkna ut densiteten och ta reda på vad den hemliga kuben är gjord av.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -34,90 +34,52 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
-        /* ── Sid-layout ────────────────────────────────────────────── */
-        /* dark-container täcks av styles-laborans-sim.css; lämnar transparent */
-        .dark-container {
-            background: transparent;
+        .dark-container { background: transparent; }
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+
+        /* ── Scenen ── */
+        .scene-wrap { position: relative; user-select: none; border-radius: 10px; overflow: hidden; }
+        .scene-stage { position: relative; width: 100%;
+            background-image: linear-gradient(rgba(37,99,201,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,201,0.10) 1px, transparent 1px);
+            background-size: 20px 20px; }
+        .prick-not { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 14px; color: var(--lab-ink, #0f1620); }
+        body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) { width: 100vw; height: 100vh; border-radius: 0; }
+        @media (min-width: 601px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-stage { width: 100%; height: 100vh; }
+        }
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-stage {
+                position: sticky; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 48vh;
+            }
         }
 
-        /* ── Kortkomponenter ──────────────────────────────────────── */
-        /* glass-card och glass-card-light täcks av styles-laborans-sim.css
-           (cream papper + border). Dessa är platshållardeklarationer
-           för fall där CSS-filen inte laddas. */
-        .glass-card {
-            background: var(--lab-bg, #f3eee4);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-        }
-        .glass-card-light {
-            background: var(--lab-bg, #f3eee4);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-        }
+        /* ── Material ── */
+        .material-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+        body.lab-sim .material-knapp { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 9px; min-height: 44px;
+            background: #ffffff; color: var(--lab-ink, #0f1620); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 7px;
+            font-size: 13.5px; line-height: 1.2; cursor: pointer; }
+        body.lab-sim .material-knapp.vald { border-color: var(--lab-accent, #c8324a); box-shadow: inset 0 0 0 1px var(--lab-accent, #c8324a); }
+        .material-knapp small { display: block; font-size: 12px; color: var(--lab-ink-soft, #3a4151); }
+        .material-knapp .farg { width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid; flex: 0 0 auto; }
 
-        /* ── Material-knappar ─────────────────────────────────────── */
-        /* Grundstil hanteras av styles-laborans-sim.css (.material-btn).
-           Aktiv-variant (vald material) visas med accent-tint + kant. */
-        .material-btn-active {
-            background: rgba(200, 50, 74, 0.10);
-            border: 1px solid var(--lab-accent, #c8324a);
-            color: var(--lab-ink, #0f1620);
-            box-shadow: none;
-        }
+        /* ── Reglage ── */
+        .reglage-topp { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14.5px; color: var(--lab-ink, #0f1620); }
+        .talfalt { width: 76px; text-align: right; padding: 3px 6px; font: inherit; font-weight: 600; background: #ffffff; color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 6px; }
+        .talfalt:disabled { background: transparent; border-color: transparent; opacity: 1; }
 
-        /* ── Fullskärmsläge ── */
-        .scene-wrap { user-select: none; }
-        /* Global CSS sätter display:block !important i fullskärm — återställ
-           flex så kubvyn centreras på den stora ytan. */
-        body.lab-sim .scene-wrap:fullscreen {
-            display: flex !important; align-items: center; justify-content: center;
-        }
-        body.lab-sim .scene-wrap:-webkit-full-screen {
-            display: flex !important; align-items: center; justify-content: center;
-        }
-
-        /* Ruta uppe till höger (lägesval + material) — endast fullskärm */
-        .scene-toggles {
-            position: absolute; top: 14px; right: 14px; z-index: 6;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 11px;
-            display: flex; flex-direction: column; gap: 3px;
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 230px;
-        }
-        .scene-toggles .st-title {
-            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600; margin-bottom: 2px;
-        }
+        /* ── Ruta uppe till höger, bara i fullskärm ── */
+        .scene-toggles { position: absolute; top: 14px; right: 14px; z-index: 6; background: rgba(246,242,234,0.95);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px; padding: 9px 11px;
+            display: flex; flex-direction: column; gap: 3px; box-shadow: 0 2px 8px rgba(15,22,32,0.12); }
+        .scene-toggles .st-title { font-size: 11px; color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px; }
         .scene-toggles .st-title.mt { margin-top: 7px; }
-        .scene-toggles label {
-            display: flex; align-items: center; gap: 7px; cursor: pointer;
-            font-size: 13px; color: var(--lab-ink, #0f1620);
-        }
-        .scene-toggles input[type="radio"] {
-            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
-        }
-        .scene-toggles select {
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            background: var(--lab-bg-panel, #ffffff); color: var(--lab-ink, #0f1620);
-            border-radius: 6px; padding: 4px 6px; font-size: 13px; cursor: pointer;
-        }
-
-        /* Fullskärm: glidarna direkt synliga uppe till vänster */
-        .fs-sliders {
-            position: absolute; top: 64px; left: 14px; z-index: 6;
-            width: 330px; max-width: 44vw; max-height: 70vh; overflow-y: auto;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 11px 13px; color: var(--lab-ink);
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            display: flex; flex-direction: column; gap: 10px;
-        }
-        .fs-sliders .fs-panel-title {
-            font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600;
-        }
+        .scene-toggles select { border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); background: #ffffff; color: var(--lab-ink, #0f1620);
+            border-radius: 6px; padding: 5px 6px; font-size: 14px; }
+        body.lab-sim .btn-toggle { background: #ffffff; color: var(--lab-ink, #0f1620); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 7px; padding: 8px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        body.lab-sim .btn-toggle:hover { border-color: var(--lab-accent, #c8324a); }
     </style>
 </head>
 <body class="lab-sim">
@@ -195,548 +157,336 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useMemo, useRef } = React;
+        const { useState, useEffect, useLayoutEffect, useRef } = React;
 
-        // Formatera tal med komma som decimaltecken och mellanslag som tusentalsavgränsare
-        const formatNum = (num, decimals = 0) => {
-          const parts = num.toFixed(decimals).split('.');
-          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
-          return parts.join(',');
+        const NB = '\u00A0';
+        const T = (s) => (window.I18N ? I18N.t(s) : s);
+        // Tal med decimalkomma och hårt mellanslag mellan tusental
+        const fmt = (x, d = 0) => {
+            const s = x.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            const p = s.split('.');
+            p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+            return p.join(',');
         };
+        // Tre värdesiffror (minst hela tal)
+        const fmt3 = (x) => fmt(x, x >= 100 ? 0 : x >= 10 ? 1 : x >= 1 ? 2 : x >= 0.1 ? 3 : 4);
 
-        // Constants
-        const MATERIALS = [
-          { name: 'Frigolit', density: 50, color: 'bg-slate-100 border-slate-300', dotColor: 'bg-slate-300' },
-          { name: 'Trä (Furu)', density: 500, color: 'bg-amber-200 border-amber-400', dotColor: 'bg-amber-700' },
-          { name: 'Is', density: 917, color: 'bg-cyan-100 border-cyan-300', dotColor: 'bg-cyan-400' },
-          { name: 'Vatten', density: 1000, color: 'bg-blue-300 border-blue-500', dotColor: 'bg-blue-700' },
-          { name: 'Tegel', density: 1900, color: 'bg-orange-700 border-orange-900', dotColor: 'bg-stone-800' },
-          { name: 'Aluminium', density: 2700, color: 'bg-gray-300 border-gray-400', dotColor: 'bg-gray-600' },
-          { name: 'Järn', density: 7870, color: 'bg-gray-500 border-gray-700', dotColor: 'bg-gray-900' },
-          { name: 'Silver', density: 10490, color: 'bg-slate-200 border-slate-400', dotColor: 'bg-slate-500' },
-          { name: 'Bly', density: 11340, color: 'bg-slate-600 border-slate-800', dotColor: 'bg-slate-900' },
-          { name: 'Guld', density: 19300, color: 'bg-yellow-400 border-yellow-600', dotColor: 'bg-yellow-700' },
+        // Densitet i kg/m³. yta = kubens färg, prick = prickarnas färg.
+        const MATERIAL = [
+            { id: 'frigolit', namn: 'Frigolit', rho: 20, yta: '#f7f7f4', kant: '#b9bcc0', prick: '#6b7280' },
+            { id: 'furu', namn: 'Furu', rho: 500, yta: '#e7c48e', kant: '#a87a3d', prick: '#7a4a1c' },
+            { id: 'is', namn: 'Is', rho: 917, yta: '#d3eef7', kant: '#7fb9cf', prick: '#2b7a9b' },
+            { id: 'vatten', namn: 'Vatten', rho: 1000, yta: '#9cc8ee', kant: '#3f7fc0', prick: '#1d4f91' },
+            { id: 'tegel', namn: 'Tegel', rho: 1900, yta: '#c8714c', kant: '#7d3a20', prick: '#4a1d0e' },
+            { id: 'aluminium', namn: 'Aluminium', rho: 2700, yta: '#dfe3e8', kant: '#8b939d', prick: '#4b5563' },
+            { id: 'jarn', namn: 'Järn', rho: 7870, yta: '#9aa1ab', kant: '#4b515b', prick: '#1f2530' },
+            { id: 'silver', namn: 'Silver', rho: 10500, yta: '#eceff3', kant: '#8d96a3', prick: '#556070' },
+            { id: 'bly', namn: 'Bly', rho: 11300, yta: '#717a88', kant: '#333a45', prick: '#12161d' },
+            { id: 'guld', namn: 'Guld', rho: 19300, yta: '#f3cf4b', kant: '#a87f12', prick: '#7a5706' },
         ];
+        const EGEN = { yta: '#d9dde2', kant: '#8a919b', prick: '#4b5563' };
+        const OSMIUM = 22590;
 
-        // Volym i cm³: minsta kuben ~3 cm sida (≈30 cm³, förenklat),
-        // största skalenligt utifrån den. Massa i gram.
-        const MIN_VOLUME_CM3 = 30;
-        const MAX_VOLUME_CM3 = 4700;
-        const MAX_MASS_G = 100000;
-        const MIN_MASS_G = 1;
-        
-        // Pre-generate random positions for atoms (separate sets per face)
-        const MAX_DOTS = 1000;
-        const STATIC_ATOM_POSITIONS = Array.from({ length: MAX_DOTS }).map(() => ({
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-        }));
-        const STATIC_ATOM_POSITIONS_TOP = Array.from({ length: MAX_DOTS }).map(() => ({
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-        }));
-        const STATIC_ATOM_POSITIONS_RIGHT = Array.from({ length: MAX_DOTS }).map(() => ({
-          left: `${Math.random() * 100}%`,
-          top: `${Math.random() * 100}%`,
-        }));
-        // Volymetriska atomer: fördelade i hela kubens volym (x, y, djup)
-        // depth: 0 = bakre väggen, 1 = främre väggen
-        const STATIC_ATOM_3D = Array.from({ length: MAX_DOTS }).map(() => ({
-          x: Math.random(),
-          y: Math.random(),
-          depth: Math.random(),
-        }));
+        // Volym i cm³ och massa i gram. Guld i den största kuben väger 52 kg.
+        const V_MIN = 30, V_MAX = 2700, M_MIN = 1, M_MAX = 60000, RHO_MIN = 10, RHO_MAX = 23000;
+        const PRICK = 50;   // gram per prick
+        const PUNKTER = Array.from({ length: M_MAX / PRICK }, () => ({ x: Math.random(), y: Math.random(), z: Math.random() }));
+        const inom = (x, a, b) => Math.max(a, Math.min(b, x));
 
-        // SliderControl Component
-        const SliderControl = ({ label, value, min, max, step = 1, unit, onChange, colorClass, disabled = false, decimals = 1 }) => {
-          return (
-            <div className={`p-4 glass-card ${disabled ? 'opacity-50' : ''}`} style={{borderRadius: '6px'}}>
-              <div className="flex justify-between items-center mb-2">
-                <label className="text-sm font-semibold uppercase tracking-wide" style={{color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)'}}>{label}</label>
-                <div className="text-lg font-mono font-semibold" style={{color: 'var(--lab-accent, #c8324a)'}}>
-                  {formatNum(value, decimals)} <span className="text-sm" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>{unit}</span>
-                </div>
-              </div>
-              <input
-                type="range"
-                min={min}
-                max={max}
-                step={step}
-                value={value}
-                disabled={disabled}
-                onChange={(e) => onChange(parseFloat(e.target.value))}
-                className={`w-full rounded appearance-none cursor-pointer accent-${colorClass}-600 transition-all`}
-              />
-              <div className="flex justify-between mt-1 text-xs font-mono" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>
-                <span>{formatNum(min, min % 1 !== 0 ? 1 : 0)} {unit}</span>
-                <span>{formatNum(max)} {unit}</span>
-              </div>
-            </div>
-          );
-        };
+        // ── Scenen: en kub på en våg. Kubens sida är proportionell mot den
+        //    verkliga sidan. Ritytan är 400 × 366 och skalas efter ramen. ──
+        const RUTA_B = 400, RUTA_H = 366;
+        const Scen = React.memo(({ volym, massa, farg, hel }) => {
+            const ref = useRef(null);
+            const [k, setK] = useState(1);
+            useLayoutEffect(() => {
+                const el = ref.current;
+                const mat = () => {
+                    const r = el.getBoundingClientRect();
+                    if (r.width > 0) setK(hel ? Math.min(r.width / RUTA_B, r.height / RUTA_H) : Math.min(1.5, r.width / RUTA_B));
+                };
+                mat();
+                const ro = new ResizeObserver(mat);
+                ro.observe(el);
+                return () => ro.disconnect();
+            }, [hel]);
 
-        // CubeVisualizer Component
-        const DEFAULT_CUBE_COLOR = 'bg-slate-300 border-slate-400';
-        const DEFAULT_DOT_COLOR = 'bg-slate-500';
-
-        const CubeVisualizer = React.memo(({ volume, mass, density, selectedMaterialName }) => {
-          // Kubens visuella sida är ÄKTA proportionell mot den fysiska sidan
-          // (∝ ∛V): minsta kuben (MIN_VOLUME_CM3) blir en liten tärning,
-          // största (MAX_VOLUME_CM3) fyller plattan. Volym i cm³.
-          const MIN_SIDE = 32;
-          const sideLength = MIN_SIDE * Math.pow(volume / MIN_VOLUME_CM3, 1/3);
-          // Vågen har FAST storlek, dimensionerad efter den största kuben.
-          const maxSide = MIN_SIDE * Math.pow(MAX_VOLUME_CM3 / MIN_VOLUME_CM3, 1/3);
-          const SCALE_W = maxSide * 1.22;   // plattans bredd – största kuben får precis plats
-          const SCALE_DP = maxSide * 1.16;  // plattans djup
-          const SCALE_HH = 34;              // våghusets höjd
-          const SCALE_TOP = 232;            // fast vertikal placering i scenen
-
-          const selectedMaterial = selectedMaterialName
-            ? MATERIALS.find(m => m.name === selectedMaterialName)
-            : null;
-
-          const cubeColor = selectedMaterial ? selectedMaterial.color : DEFAULT_CUBE_COLOR;
-          const dotColor = selectedMaterial ? selectedMaterial.dotColor : DEFAULT_DOT_COLOR;
-
-          const numDots = Math.min(Math.floor(density * 0.045), 700);
-          const activeDots = STATIC_ATOM_3D.slice(0, numDots);
-          // Inset så att atomerna håller sig en bit innanför kubens väggar
-          const ATOM_INSET = 0.08;
-
-          // Kuben vilar på den fasta vågplattan: underkanten hamnar på samma
-          // nivå oavsett kubstorlek → currentTop härleds ur SCALE_TOP.
-          const exploreTop = SCALE_TOP + 6 - sideLength;
-          const exploreLeft = (400 - sideLength) / 2;
-
-          const currentTop = exploreTop;
-          const currentLeft = exploreLeft;
-
-          return (
-            <div className="relative w-[400px] h-[400px] rounded-xl overflow-hidden shadow-inner"
-                 style={{ background: '#e7ded0', border: '1px solid rgba(200, 50, 74, 0.18)', perspective: '800px', boxShadow: 'inset 0 3px 12px rgba(15,22,32,0.16)' }}>
-
-              {/* Digital våg – kuben vilar på vågplattan */}
-              {(() => {
-                const W = SCALE_W;            // fast plattbredd
-                const Dp = SCALE_DP;          // fast plattdjup
-                const Hh = SCALE_HH;          // våghusets höjd
-                const scaleLeft = (400 - W) / 2;
-                const scaleTop = SCALE_TOP;
-                const grams = mass;
-                return (
-                  <div className="absolute transition-all duration-300 ease-out"
-                       style={{ width: `${W}px`, height: `${Hh}px`,
-                                transform: `translate(${scaleLeft}px, ${scaleTop}px)`,
-                                transformStyle: 'preserve-3d', zIndex: 6 }}>
-                    <div style={{ width: '100%', height: '100%', position: 'relative',
-                                  transformStyle: 'preserve-3d',
-                                  transform: 'rotateX(-20deg) rotateY(-30deg)' }}>
-                      {/* Höger sida (mörk graphite) */}
-                      <div className="absolute" style={{
-                        width: `${Dp}px`, height: `${Hh}px`, left: `${(W - Dp) / 2}px`, top: 0,
-                        transform: `rotateY(90deg) translateZ(${W / 2}px)`,
-                        background: 'linear-gradient(180deg, #2a2f37 0%, #14171c 100%)',
-                        borderRadius: '3px', backfaceVisibility: 'hidden' }} />
-                      {/* Bakkant (svag, för djup) */}
-                      <div className="absolute" style={{
-                        width: `${W}px`, height: `${Hh}px`, left: 0, top: 0,
-                        transform: `translateZ(${-Dp / 2}px)`,
-                        background: '#0e1115', backfaceVisibility: 'hidden' }} />
-                      {/* Vågplatta (borstad metall) – ytan kuben står på */}
-                      <div className="absolute" style={{
-                        width: `${W}px`, height: `${Dp}px`, left: 0, top: `${(Hh - Dp) / 2}px`,
-                        transform: `rotateX(90deg) translateZ(${Hh / 2}px)`,
-                        background: 'linear-gradient(135deg, #e9edf2 0%, #b9c1cc 45%, #d6dce3 60%, #a7b0bc 100%)',
-                        borderRadius: '6px',
-                        boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5), inset 0 0 14px rgba(60,70,85,0.35)',
-                        backfaceVisibility: 'hidden' }}>
-                        {/* borstad-metall-streck */}
-                        <div className="absolute inset-1 opacity-30" style={{ borderRadius: '5px',
-                          backgroundImage: 'repeating-linear-gradient(90deg, rgba(120,130,145,0.4) 0px, rgba(120,130,145,0.4) 1px, transparent 1px, transparent 4px)' }} />
-                      </div>
-                      {/* Framsida (våghus + display) */}
-                      <div className="absolute inset-0" style={{
-                        transform: `translateZ(${Dp / 2}px)`,
-                        background: 'linear-gradient(180deg, #3b414b 0%, #23272e 55%, #1a1d23 100%)',
-                        borderRadius: '4px',
-                        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.12)',
-                        backfaceVisibility: 'hidden',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {/* LCD-display */}
-                        <div style={{
-                          minWidth: '62%', padding: '2px 8px',
-                          background: 'linear-gradient(180deg, #07261c 0%, #04130e 100%)',
-                          border: '1px solid rgba(0,0,0,0.6)',
-                          borderRadius: '4px',
-                          boxShadow: 'inset 0 0 6px rgba(0,0,0,0.7), 0 0 4px rgba(80,255,170,0.15)',
-                          textAlign: 'center', whiteSpace: 'nowrap' }}>
-                          <span style={{
-                            fontFamily: "'Courier New', monospace", fontWeight: 700,
-                            fontSize: `${Math.max(10, Math.min(15, W * 0.11))}px`,
-                            letterSpacing: '0.5px',
-                            color: '#7CFFB2',
-                            textShadow: '0 0 5px rgba(124,255,178,0.8)' }}>
-                            {formatNum(grams)} g
-                          </span>
+            const MINST = 37;
+            const sida = MINST * Math.cbrt(volym / V_MIN);
+            const storst = MINST * Math.cbrt(V_MAX / V_MIN);
+            const W = storst * 1.22, D = storst * 1.16, H = 40, TOPP = 208;
+            const n = Math.round(massa / PRICK);
+            const IN = 0.05;
+            const yta = (extra) => ({ position: 'absolute', left: 0, top: 0, width: sida, height: sida, background: farg.yta,
+                border: '2px solid ' + farg.kant, backfaceVisibility: 'hidden', ...extra });
+            return (
+                <div ref={ref} className="scene-stage" style={hel ? null : { height: RUTA_H * k }}>
+                    <div role="img" aria-label="En kub står på en digital våg. Prickarna i kuben visar massan."
+                         style={{ position: 'absolute', left: '50%', top: '50%', width: RUTA_B, height: RUTA_H,
+                                  transform: `translate(-50%, -50%) scale(${k})`, perspective: '800px' }}>
+                        {/* Vågen har fast storlek och rymmer den största kuben */}
+                        <div style={{ position: 'absolute', width: W, height: H, left: (RUTA_B - W) / 2, top: TOPP, transformStyle: 'preserve-3d', zIndex: 6 }}>
+                            <div style={{ width: '100%', height: '100%', position: 'relative', transformStyle: 'preserve-3d', transform: 'rotateX(-20deg) rotateY(-30deg)' }}>
+                                <div style={{ position: 'absolute', width: D, height: H, left: (W - D) / 2, top: 0, transform: `rotateY(90deg) translateZ(${W / 2}px)`,
+                                    background: 'linear-gradient(180deg, #2a2f37 0%, #14171c 100%)', borderRadius: 3, backfaceVisibility: 'hidden' }} />
+                                <div style={{ position: 'absolute', width: W, height: D, left: 0, top: (H - D) / 2, transform: `rotateX(90deg) translateZ(${H / 2}px)`,
+                                    background: 'linear-gradient(135deg, #e9edf2 0%, #b9c1cc 45%, #d6dce3 60%, #a7b0bc 100%)', borderRadius: 6,
+                                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.5), inset 0 0 14px rgba(60,70,85,0.35)', backfaceVisibility: 'hidden' }} />
+                                <div style={{ position: 'absolute', inset: 0, transform: `translateZ(${D / 2}px)`,
+                                    background: 'linear-gradient(180deg, #3b414b 0%, #23272e 55%, #1a1d23 100%)', borderRadius: 4,
+                                    backfaceVisibility: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                    <div style={{ minWidth: '66%', padding: '3px 8px', background: 'linear-gradient(180deg, #07261c 0%, #04130e 100%)',
+                                        borderRadius: 4, boxShadow: 'inset 0 0 6px rgba(0,0,0,0.7)', textAlign: 'center', whiteSpace: 'nowrap',
+                                        fontFamily: "'Courier New', monospace", fontWeight: 700, fontSize: 20, color: '#7CFFB2' }}>
+                                        {fmt(massa)} g
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </div>
+                        {/* Kuben */}
+                        <div style={{ position: 'absolute', width: sida, height: sida, left: (RUTA_B - sida) / 2, top: TOPP + 6 - sida, transformStyle: 'preserve-3d', zIndex: 10 }}>
+                            <div style={{ width: '100%', height: '100%', position: 'relative', transformStyle: 'preserve-3d', transform: 'rotateX(-20deg) rotateY(-30deg)' }}>
+                                <div style={yta({ transform: `rotateY(180deg) translateZ(${sida / 2}px)`, filter: 'brightness(0.8)' })} />
+                                <div style={yta({ transform: `rotateY(-90deg) translateZ(${sida / 2}px)`, filter: 'brightness(0.9)' })} />
+                                <div style={yta({ transform: `rotateX(-90deg) translateZ(${sida / 2}px)`, filter: 'brightness(0.8)' })} />
+                                {PUNKTER.slice(0, n).map((p, i) => (
+                                    <div key={i} style={{ position: 'absolute', left: `${100 * (IN + p.x * (1 - 2 * IN))}%`, top: `${100 * (IN + p.y * (1 - 2 * IN))}%`,
+                                        width: 5, height: 5, marginLeft: -2.5, marginTop: -2.5, borderRadius: '50%', background: farg.prick, opacity: 0.35 + 0.6 * p.z,
+                                        transform: `translateZ(${(p.z - 0.5) * sida * (1 - 2 * IN)}px)` }} />
+                                ))}
+                                <div style={yta({ transform: `rotateY(90deg) translateZ(${sida / 2}px)`, filter: 'brightness(0.8)', opacity: 0.42 })} />
+                                <div style={yta({ transform: `rotateX(90deg) translateZ(${sida / 2}px)`, opacity: 0.42 })} />
+                                <div style={yta({ transform: `translateZ(${sida / 2}px)`, opacity: 0.32 })} />
+                            </div>
+                        </div>
                     </div>
-                  </div>
-                );
-              })()}
-
-              <div
-                className="absolute"
-                style={{
-                  width: `${sideLength}px`,
-                  height: `${sideLength}px`,
-                  transform: `translate(${currentLeft}px, ${currentTop}px)`,
-                  transformStyle: 'preserve-3d',
-                  zIndex: 10,
-                }}
-              >
-                {/* 3D cube with CSS transforms */}
-                <div style={{ width: '100%', height: '100%', position: 'relative', transformStyle: 'preserve-3d', transform: 'rotateX(-20deg) rotateY(-30deg)' }}>
-                  {/* Bakre/dolda ytor – ogenomskinliga så volymen syns mot dem */}
-                  {/* Back face */}
-                  <div className={`absolute inset-0 ${cubeColor}`}
-                       style={{ transform: `translateZ(${-sideLength/2}px) rotateY(180deg)`, borderWidth: '2px', backfaceVisibility: 'hidden', filter: 'brightness(0.7)' }}>
-                  </div>
-                  {/* Left face */}
-                  <div className={`absolute ${cubeColor}`}
-                       style={{ width: `${sideLength}px`, height: `${sideLength}px`, transform: `rotateY(-90deg) translateZ(${sideLength/2}px)`, borderWidth: '2px', backfaceVisibility: 'hidden', filter: 'brightness(0.85)' }}>
-                  </div>
-                  {/* Bottom face */}
-                  <div className={`absolute ${cubeColor}`}
-                       style={{ width: `${sideLength}px`, height: `${sideLength}px`, transform: `rotateX(-90deg) translateZ(${sideLength/2}px)`, borderWidth: '2px', backfaceVisibility: 'hidden', filter: 'brightness(0.7)' }}>
-                  </div>
-
-                  {/* Volymetriska atomer – fördelade på olika djup i hela kuben.
-                      De bakre tonas ner (djupdimmer) → tydlig 3D-känsla. */}
-                  {activeDots.map((dot, i) => {
-                    const x = ATOM_INSET + dot.x * (1 - 2 * ATOM_INSET);
-                    const y = ATOM_INSET + dot.y * (1 - 2 * ATOM_INSET);
-                    const z = (dot.depth - 0.5) * sideLength * (1 - 2 * ATOM_INSET);
-                    const op = 0.22 + 0.6 * dot.depth;       // främre ljusare
-                    const sc = 0.7 + 0.45 * dot.depth;       // främre lite större
-                    return (
-                      <div key={`v${i}`}
-                           className={`absolute rounded-full ${dotColor}`}
-                           style={{
-                             left: `${x * 100}%`, top: `${y * 100}%`,
-                             width: '6px', height: '6px',
-                             marginLeft: '-3px', marginTop: '-3px',
-                             opacity: op,
-                             transform: `translateZ(${z}px) scale(${sc})`,
-                           }} />
-                    );
-                  })}
-
-                  {/* Främre/sidoytor – translucenta skal så att volymen syns igenom */}
-                  {/* Right face */}
-                  <div className={`absolute ${cubeColor}`}
-                       style={{ width: `${sideLength}px`, height: `${sideLength}px`, transform: `rotateY(90deg) translateZ(${sideLength/2}px)`, borderWidth: '2px', backfaceVisibility: 'hidden', filter: 'brightness(0.8)', opacity: 0.4 }}>
-                  </div>
-                  {/* Top face */}
-                  <div className={`absolute ${cubeColor}`}
-                       style={{ width: `${sideLength}px`, height: `${sideLength}px`, transform: `rotateX(90deg) translateZ(${sideLength/2}px)`, borderWidth: '2px', backfaceVisibility: 'hidden', filter: 'brightness(1.2)', opacity: 0.4 }}>
-                  </div>
-                  {/* Front face */}
-                  <div className={`absolute inset-0 ${cubeColor}`}
-                       style={{ transform: `translateZ(${sideLength/2}px)`, borderWidth: '2px', backfaceVisibility: 'hidden', opacity: 0.32 }}>
-                  </div>
+                    <div className="prick-not">1 prick = 50{NB}g</div>
                 </div>
-              </div>
-
-            </div>
-          );
+            );
         });
 
-        // Main App Component
-        const App = () => {
-          const [mass, setMass] = useState(1000);     // gram
-          const [volume, setVolume] = useState(1000);  // cm³
-          const [selectedMaterialName, setSelectedMaterialName] = useState(null);
-          const [isFullscreen, setIsFullscreen] = useState(false);
-          const sceneWrapRef = useRef(null);
-
-          useEffect(() => {
-            const handler = () => {
-              setIsFullscreen(
-                document.fullscreenElement === sceneWrapRef.current ||
-                document.webkitFullscreenElement === sceneWrapRef.current
-              );
+        // ── Reglage (på toppnivå, så att de inte monteras om) ──
+        // log: glidaren går i lika stora procentsteg, så att även små värden går att ställa in
+        const Reglage = ({ namn, tecken, enhet, value, min, max, log, last, dold, onChange }) => {
+            const till = (x) => (log ? 1000 * Math.log(x / min) / Math.log(max / min) : x);
+            const fran = (g) => {
+                if (!log) return g;
+                const x = min * Math.pow(max / min, g / 1000), p = Math.pow(10, Math.floor(Math.log10(x)) - 1);
+                return inom(Math.round(x / p) * p, min, max);
             };
-            document.addEventListener('fullscreenchange', handler);
-            document.addEventListener('webkitfullscreenchange', handler);
-            return () => {
-              document.removeEventListener('fullscreenchange', handler);
-              document.removeEventListener('webkitfullscreenchange', handler);
+            const [text, setText] = useState(null);
+            const klar = () => {
+                const x = parseFloat(String(text).replace(/\s/g, '').replace(',', '.'));
+                setText(null);
+                if (isFinite(x)) onChange(inom(x, min, max));
             };
-          }, []);
-
-          const toggleFullscreen = () => {
-            const el = sceneWrapRef.current;
-            if (!el) return;
-            const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-            if (isFs) {
-              (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-            } else {
-              (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-            }
-          };
-
-          // mass i g, volume i cm³ → densitet i g/cm³, och i SI (kg/m³).
-          const densityGcm3 = mass / volume;       // g/cm³
-          const density = densityGcm3 * 1000;       // kg/m³ (SI)
-
-          const handleVolumeChange = (newVolume) => {
-            setVolume(newVolume);
-            setSelectedMaterialName(null);
-          };
-
-          const handleMassChange = (newMass) => {
-            setMass(newMass);
-            setSelectedMaterialName(null);
-          };
-
-          const handleDensityChange = (newDensity) => {
-            // newDensity i kg/m³ → massa i g = ρ_kgm3 · V_cm3 / 1000
-            let newMass = newDensity * volume / 1000;
-
-            if (newMass > MAX_MASS_G) {
-              newMass = MAX_MASS_G;
-            } else if (newMass < MIN_MASS_G) {
-              newMass = MIN_MASS_G;
-            }
-
-            setMass(newMass);
-            setSelectedMaterialName(null);
-          };
-
-          const selectMaterial = (material) => {
-            // material.density i kg/m³ → massa i g = ρ_kgm3 · V_cm3 / 1000
-            setSelectedMaterialName(material.name);
-            let newMass = material.density * volume / 1000;
-
-            if (newMass > MAX_MASS_G) {
-                newMass = MAX_MASS_G;
-                const newVolume = newMass * 1000 / material.density;
-                setVolume(Math.max(MIN_VOLUME_CM3, Math.min(newVolume, MAX_VOLUME_CM3)));
-            } else if (newMass < MIN_MASS_G) {
-                newMass = MIN_MASS_G;
-                const newVolume = newMass * 1000 / material.density;
-                setVolume(Math.max(MIN_VOLUME_CM3, Math.min(newVolume, MAX_VOLUME_CM3)));
-            }
-            setMass(newMass);
-          };
-
-          return (
-            <div className="min-h-screen dark-container px-4 md:px-8 pb-8 pt-4 font-sans" style={{ fontFamily: 'Poppins, sans-serif' }}>
-
-              <div className="max-w-6xl mx-auto">
-                <div className="breadcrumb mb-6">
-                  <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Densitet
+            return (
+                <div className="st-slider">
+                    <div className="st-slider-top reglage-topp">
+                        <span>{namn}, <em>{tecken}</em></span>
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                            <input type="text" inputMode="decimal" className="talfalt" aria-label={`${namn} i ${enhet}`} disabled={last}
+                                   value={dold ? '?' : text === null ? fmt(value) : text}
+                                   onFocus={(e) => { setText(String(Math.round(value))); const el = e.target; setTimeout(() => el.select(), 0); }}
+                                   onChange={(e) => setText(e.target.value)} onBlur={() => text !== null && klar()}
+                                   onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} /> {enhet}
+                        </span>
+                    </div>
+                    <input type="range" min={log ? 0 : min} max={log ? 1000 : max} step={log ? 1 : 10} disabled={last}
+                           value={dold ? (log ? 500 : min) : till(inom(value, min, max))} aria-label={namn} aria-valuetext={dold ? 'okänd' : `${fmt(value)} ${enhet}`}
+                           onChange={(e) => onChange(fran(parseFloat(e.target.value)))} style={{ width: '100%' }} />
                 </div>
-              </div>
-
-              <header className="max-w-6xl mx-auto mb-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <div>
-                  <h1 className="text-3xl md:text-4xl font-black text-slate-100 tracking-tight glow-text">
-                    Densitet
-                  </h1>
-                  <div className="mt-3 flex items-center gap-2 flex-wrap" style={{fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)'}}>
-                    <div style={{textAlign: 'center'}}>
-                      <div className="text-xs font-semibold mb-1" style={{color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase'}}>Densitet</div>
-                      <div className="text-2xl font-bold"><em>ρ</em></div>
-                    </div>
-                    <div className="text-xl" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>=</div>
-                    <div className="flex flex-col items-center">
-                      <div className="text-xs font-semibold mb-1" style={{width: 0, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase'}}>Massa</div>
-                      <div className="text-2xl font-bold" style={{padding: '0 3px'}}><em>m</em></div>
-                      <div style={{borderTop: '2px solid var(--lab-ink, #0f1620)', marginTop: '3px', padding: '3px 3px 0', alignSelf: 'stretch', textAlign: 'center'}}>
-                        <div className="text-2xl font-bold"><em>V</em></div>
-                      </div>
-                      <div className="text-xs font-semibold mt-1" style={{width: 0, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap', color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase'}}>Volym</div>
-                    </div>
-                    <div className="text-xl" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>=</div>
-                    <div style={{textAlign: 'center', color: 'var(--lab-ink-soft, #3a4151)'}}>
-                      <div className="text-lg font-mono">{formatNum(mass, 0)} g</div>
-                      <div style={{borderTop: '2px solid var(--lab-ink-soft, #3a4151)', marginTop: '3px', paddingTop: '3px'}}>
-                        <div className="text-lg font-mono">{formatNum(volume, 0)} cm³</div>
-                      </div>
-                    </div>
-                    <div className="text-xl" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>=</div>
-                    <div className="text-2xl font-bold font-mono" style={{color: 'var(--lab-accent, #c8324a)'}}>
-                      {formatNum(densityGcm3, 2)} g/cm³
-                    </div>
-                    <div className="text-xl" style={{color: 'var(--lab-ink-muted, #8a8579)'}}>=</div>
-                    <div className="text-2xl font-bold font-mono" style={{color: 'var(--lab-accent, #c8324a)'}}>
-                      {formatNum(density)} kg/m³
-                    </div>
-                  </div>
-                  <p className="mt-2" style={{color: 'var(--lab-ink-soft, #3a4151)'}}>Utforska sambandet mellan massa, volym och densitet.</p>
-                </div>
-
-              </header>
-
-              <main className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-                <div className="lg:col-span-5 flex flex-col gap-6">
-                  <div className="glass-card rounded-2xl overflow-hidden">
-                     <div className="p-3 flex flex-wrap gap-1.5" style={{ borderBottom: '1px solid rgba(200, 50, 74, 0.1)' }}>
-                       {MATERIALS.map((mat) => (
-                         <button
-                           key={mat.name}
-                           onClick={() => selectMaterial(mat)}
-                           className={`px-2 py-1 rounded-md text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                             selectedMaterialName === mat.name
-                               ? 'material-btn-active'
-                               : 'material-btn'
-                           }`}
-                           title={`${window.I18N ? I18N.t(mat.name) : mat.name} – ${formatNum(mat.density)} kg/m³`}
-                         >
-                           <div className={`w-3 h-3 rounded-full ${mat.dotColor} flex-shrink-0`} style={{ boxShadow: '0 0 0 1px rgba(15,22,32,0.18)' }}></div>
-                           <span>{mat.name}</span>
-                         </button>
-                       ))}
-                     </div>
-                     <div className="scene-wrap p-6 flex justify-center items-center" data-theme="ljusPapper" ref={sceneWrapRef}
-                          style={{ backgroundImage: 'linear-gradient(rgba(200, 50, 74, 0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 50, 74, 0.18) 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
-                       <CubeVisualizer
-                          mass={mass}
-                          volume={volume}
-                          density={density}
-                          selectedMaterialName={selectedMaterialName}
-                       />
-                       <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                               title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                         {isFullscreen ? (
-                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                             <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                           </svg>
-                         ) : (
-                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                             <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                           </svg>
-                         )}
-                       </button>
-                       {isFullscreen && (
-                         <div className="scene-toggles">
-                           <div className="st-title">Material</div>
-                           <select
-                             value={selectedMaterialName || ''}
-                             onChange={(e) => {
-                               const mat = MATERIALS.find(m => m.name === e.target.value);
-                               if (mat) selectMaterial(mat);
-                             }}
-                           >
-                             <option value="">Eget värde</option>
-                             {MATERIALS.map(mat => (
-                               <option key={mat.name} value={mat.name}>{mat.name}</option>
-                             ))}
-                           </select>
-                         </div>
-                       )}
-                       {isFullscreen && (
-                         <div className="fs-sliders">
-                           <div className="fs-panel-title">Reglage</div>
-                           <SliderControl
-                             label="Massa"
-                             value={mass}
-                             min={MIN_MASS_G}
-                             max={MAX_MASS_G}
-                             step={1}
-                             unit="g"
-                             onChange={handleMassChange}
-                             colorClass="emerald"
-                             decimals={0}
-                           />
-                           <SliderControl
-                             label="Volym"
-                             value={volume}
-                             min={MIN_VOLUME_CM3}
-                             max={MAX_VOLUME_CM3}
-                             step={10}
-                             unit="cm³"
-                             onChange={handleVolumeChange}
-                             colorClass="purple"
-                             decimals={0}
-                           />
-                           <SliderControl
-                             label="Densitet (resulterande)"
-                             value={density}
-                             min={50}
-                             max={20000}
-                             step={10}
-                             unit="kg/m³"
-                             onChange={handleDensityChange}
-                             colorClass="orange"
-                             decimals={0}
-                           />
-                         </div>
-                       )}
-                     </div>
-                  </div>
-
-                </div>
-
-                <div className="lg:col-span-7 flex flex-col gap-6">
-
-
-                  <div className="grid gap-4">
-                    <SliderControl
-                      label="Massa"
-                      value={mass}
-                      min={MIN_MASS_G}
-                      max={MAX_MASS_G}
-                      step={1}
-                      unit="g"
-                      onChange={handleMassChange}
-                      colorClass="emerald"
-                      decimals={0}
-                    />
-
-                    <SliderControl
-                      label="Volym"
-                      value={volume}
-                      min={MIN_VOLUME_CM3}
-                      max={MAX_VOLUME_CM3}
-                      step={10}
-                      unit="cm³"
-                      onChange={handleVolumeChange}
-                      colorClass="purple"
-                      decimals={0}
-                    />
-
-                    <SliderControl
-                      label="Densitet (resulterande)"
-                      value={density}
-                      min={50}
-                      max={20000}
-                      step={10}
-                      unit="kg/m³"
-                      onChange={handleDensityChange}
-                      colorClass="orange"
-                      decimals={0}
-                    />
-                  </div>
-
-                  <div className="p-4 text-sm" style={{background: 'var(--lab-bg, #f3eee4)', border: '1px solid var(--lab-line-strong, rgba(15,22,32,0.28))', borderLeft: '3px solid var(--lab-accent, #c8324a)', borderRadius: '0 4px 4px 0'}}>
-                    <strong style={{color: 'var(--lab-accent, #c8324a)'}}>Tips:</strong>
-                    <span style={{color: 'var(--lab-ink-soft, #3a4151)'}}> Observera hur atomerna (prickarna) packas tätare när densiteten ökar. Vill du se vad som händer i vatten? Prova simuleringen <a href="fysik1-flytkraft-app.html" style={{color: 'var(--lab-accent, #c8324a)', textDecoration: 'underline'}}>Flyta eller sjunka</a>.</span>
-                  </div>
-
-                </div>
-              </main>
-            </div>
-          );
+            );
         };
 
-        // Render
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span><span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const Brak = ({ top, bottom, over, under }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.15, fontSize: 19 }}>
+                {over && <span className="flbl brak-etikett">{over}</span>}
+                <span style={{ padding: '0 3px 3px' }}>{top}</span>
+                <span style={{ padding: '3px 3px 0', borderTop: '2px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bottom}</span>
+                {under && <span className="flbl brak-etikett">{under}</span>}
+            </div>
+        );
+        const MaterialKnapp = ({ mat, vald, onClick }) => (
+            <button className={'material-knapp' + (vald ? ' vald' : '')} aria-pressed={vald} onClick={onClick}>
+                <span className="farg" style={{ background: mat.yta, borderColor: mat.kant }}></span>
+                <span>{T(mat.namn)}<small>{fmt(mat.rho)}</small></span>
+            </button>
+        );
+
+        const App = () => {
+            const [matId, setMatId] = useState('vatten');
+            const [m, setM] = useState(1000);    // g
+            const [V, setV] = useState(1000);    // cm³
+            const [hemlig, setHemlig] = useState(null);   // materialet i den hemliga kuben
+            const [svar, setSvar] = useState(null);       // elevens senaste svar
+            const [helskarm, setHelskarm] = useState(false);
+            const [ruta, setRuta] = useState(true);
+            const wrapRef = useRef(null);
+
+            useEffect(() => {
+                const byt = () => setHelskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current && !!wrapRef.current);
+                document.addEventListener('fullscreenchange', byt);
+                document.addEventListener('webkitfullscreenchange', byt);
+                return () => { document.removeEventListener('fullscreenchange', byt); document.removeEventListener('webkitfullscreenchange', byt); };
+            }, []);
+            const vaxlaHelskarm = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+
+            const mat = MATERIAL.find((x) => x.id === matId) || null;
+            const lost = hemlig && svar === hemlig.id;
+            const rho = 1000 * m / V;            // kg/m³
+
+            const valj = (x) => {
+                if (hemlig && !lost) { setSvar(x.id); return; }
+                setHemlig(null); setSvar(null);
+                setMatId(x.id); setM(x.rho * V / 1000);
+            };
+            // Med ett valt material följer massan och volymen varandra: densiteten hör till materialet.
+            const andraV = (x) => { setV(x); if (mat) setM(mat.rho * x / 1000); };
+            const andraM = (x) => {
+                if (!mat) { setM(x); return; }
+                const v = inom(1000 * x / mat.rho, V_MIN, V_MAX);
+                setV(v); setM(mat.rho * v / 1000);
+            };
+            const andraRho = (x) => {
+                const ny = inom(x * V / 1000, M_MIN, M_MAX);
+                setMatId(null); setM(ny);
+            };
+            const egen = () => { setHemlig(null); setSvar(null); setMatId(null); };
+            const nyHemlig = () => {
+                const val = MATERIAL.filter((x) => x.rho >= 500 && (!hemlig || x.id !== hemlig.id));
+                const x = val[Math.floor(Math.random() * val.length)];
+                const v = 10 * Math.round(20 + Math.random() * 130);
+                setHemlig(x); setSvar(null); setMatId(null); setV(v); setM(Math.round(x.rho * v / 1000));
+            };
+            const dold = !!hemlig && !lost;
+            const farg = hemlig ? (lost ? hemlig : EGEN) : (mat || EGEN);
+
+            let text;
+            if (dold) {
+                const s = MATERIAL.find((x) => x.id === svar);
+                text = s ? <span><strong>Nej, inte {T(s.namn).toLowerCase()}.</strong> Dela massan med volymen. Då får du densiteten i g/cm³. Multiplicera sedan med 1{NB}000.</span>
+                    : <span><strong>Vilket material är kuben gjord av?</strong> Läs av massan och volymen, räkna ut densiteten och välj material.</span>;
+            } else if (lost) {
+                text = <span><strong>Rätt! Kuben är av {T(hemlig.namn).toLowerCase()}.</strong> Densiteten är {fmt(hemlig.rho)}{NB}kg/m³.</span>;
+            } else if (mat) {
+                text = <span><strong>{T(mat.namn)} har densiteten {fmt(mat.rho)}{NB}kg/m³, hur stor kuben än är.</strong> Ändra volymen och se att massan ändras i samma takt.</span>;
+            } else if (rho > OSMIUM * 1.01) {
+                text = <span><strong>Så hög densitet har inget ämne på jorden.</strong> Högst densitet har osmium, {fmt(OSMIUM)}{NB}kg/m³.</span>;
+            } else {
+                const lik = MATERIAL.find((x) => Math.abs(rho / x.rho - 1) < 0.03);
+                text = lik ? <span><strong>Kuben har ungefär samma densitet som {T(lik.namn).toLowerCase()}.</strong></span>
+                    : <span><strong>Inget av materialen har den densiteten.</strong> Ändra massan eller volymen tills densiteten stämmer med ett material.</span>;
+            }
+
+            const reglage = () => (
+                <div className="st-sliders" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <Reglage namn="Massa" tecken="m" enhet="g" value={m} min={M_MIN} max={M_MAX} log last={!!hemlig} onChange={andraM} />
+                    <Reglage namn="Volym" tecken="V" enhet="cm³" value={V} min={V_MIN} max={V_MAX} last={!!hemlig} onChange={andraV} />
+                    <Reglage namn="Densitet" tecken="ρ" enhet="kg/m³" value={rho} min={RHO_MIN} max={RHO_MAX} log last={!!hemlig} dold={dold} onChange={andraRho} />
+                </div>
+            );
+            const hemligKnapp = () => (
+                <button className="btn-toggle" onClick={nyHemlig}>{hemlig ? 'Ny hemlig kub' : 'Hemlig kub'}</button>
+            );
+
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.1">Fysik nivå 1</a> / Densitet
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Densitet</h1>
+                        <p className="mt-2 mb-4" style={{ color: 'var(--lab-ink-soft)', maxWidth: 780 }}>
+                            En kub står på en våg. Välj ett material och ändra kubens volym. Densiteten talar om hur stor massa varje kubikmeter av materialet har.
+                        </p>
+                        <div className="glass-card rounded-xl p-4 mb-5 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                            <Vbl label="Densitet"><em>ρ</em></Vbl><span className="fnum">=</span>
+                            <div style={{ padding: '0 14px' }}><Brak over="Massa" under="Volym" top={<em>m</em>} bottom={<em>V</em>} /></div>
+                            <span className="fnum">=</span>
+                            <Brak top={`${fmt(m)}${NB}g`} bottom={`${fmt(V)}${NB}cm³`} />
+                            <span className="fnum">=</span>
+                            <span className="fnum" style={{ whiteSpace: 'nowrap' }}>{dold ? '?' : fmt3(rho / 1000)}{NB}g/cm³</span>
+                            <span className="fnum">=</span>
+                            <span className="fnum" style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{dold ? '?' : fmt(rho)}{NB}kg/m³</span>
+                        </div>
+
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-7/12 order-1">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen volym={V} massa={m} farg={farg} hel={helskarm} />
+                                    {helskarm && (ruta ? (
+                                        <div className="scene-toggles">
+                                            <button className="st-hide" onClick={() => setRuta(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                                            </button>
+                                            <div className="st-title">Material (kg/m³)</div>
+                                            <select aria-label="Material" value={dold ? (svar || '') : lost ? hemlig.id : (matId || '')}
+                                                    onChange={(e) => { const x = MATERIAL.find((y) => y.id === e.target.value); if (x) valj(x); else if (!hemlig) egen(); }}>
+                                                <option value="">{dold ? 'Välj ditt svar' : 'Eget värde'}</option>
+                                                {MATERIAL.map((x) => <option key={x.id} value={x.id}>{T(x.namn)}, {fmt(x.rho)}</option>)}
+                                            </select>
+                                            <div className="st-title mt">Reglage</div>
+                                            {reglage()}
+                                            <div style={{ fontSize: 13, lineHeight: 1.45, margin: '6px 0', color: 'var(--lab-ink)' }} role="status">{text}</div>
+                                            <div className="st-actions">{hemligKnapp()}</div>
+                                        </div>
+                                    ) : (
+                                        <button className="st-show-btn" onClick={() => setRuta(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                                            </svg>
+                                        </button>
+                                    ))}
+                                    <button className="fs-btn" onClick={vaxlaHelskarm} aria-label="Fullskärm" title={helskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {helskarm ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" /></svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" /></svg>
+                                        )}
+                                    </button>
+                                </div>
+                                <p className="mt-3" style={{ fontSize: 14, color: 'var(--lab-ink-soft)' }}>
+                                    Prickarna visar massan. De är inte atomer. Att guld har mycket högre densitet än aluminium beror på att
+                                    varje guldatom har ungefär sju gånger så stor massa. Atomerna sitter nästan lika tätt i båda metallerna.
+                                </p>
+                            </div>
+                            <div className="lg:w-5/12 order-2 flex flex-col gap-4">
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flbl mb-2">Material och densitet i kg/m³</div>
+                                    <div className="material-lista">
+                                        {MATERIAL.map((x) => <MaterialKnapp key={x.id} mat={x} vald={dold ? svar === x.id : lost ? hemlig.id === x.id : matId === x.id} onClick={() => valj(x)} />)}
+                                    </div>
+                                    <div className="flex flex-wrap gap-2 mt-3">
+                                        {hemligKnapp()}
+                                        {hemlig && <button className="btn-toggle" onClick={() => { const x = MATERIAL[3]; setHemlig(null); setSvar(null); setMatId(x.id); setM(x.rho * V / 1000); }}>Avsluta</button>}
+                                    </div>
+                                </div>
+                                {!helskarm && <div className="glass-card rounded-xl p-4">{reglage()}</div>}
+                                <div className="glass-card rounded-xl p-4" role="status" style={{ fontSize: 15, minHeight: 96, color: 'var(--lab-ink)' }}>{text}</div>
+                                <p style={{ fontSize: 14, color: 'var(--lab-ink-soft)' }}>
+                                    Vill du se vad som händer i vatten? Prova simuleringen <a href="fysik1-flytkraft-app.html" style={{ color: 'var(--lab-accent)', textDecoration: 'underline' }}>Flyta eller sjunka</a>.
+                                </p>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

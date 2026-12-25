@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Berg-och-dalbana — Fysiklabbet</title>
-    <meta name="description" content="Berg-och-dalbana utan energiförluster — släpp vagnen från toppen och se lägesenergi och rörelseenergi växla i realtidsdiagram, tillsammans med fart, acceleration och krafterna på personen.">
+    <meta name="description" content="Släpp vagnen från toppen och se lägesenergi bli rörelseenergi och tvärtom. Följ energierna, hastigheten, accelerationen och krafterna på personen i vagnen.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-berg-och-dalbana.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Berg-och-dalbana — Fysik nivå 1">
-    <meta property="og:description" content="Berg-och-dalbana utan energiförluster — släpp vagnen från toppen och se lägesenergi och rörelseenergi växla i realtidsdiagram, tillsammans med fart, acceleration och krafterna på personen.">
+    <meta property="og:description" content="Släpp vagnen från toppen och se lägesenergi bli rörelseenergi och tvärtom. Följ energierna, hastigheten, accelerationen och krafterna på personen i vagnen.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-berg-och-dalbana.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Berg-och-dalbana — Fysik nivå 1">
-    <meta name="twitter:description" content="Berg-och-dalbana utan energiförluster — släpp vagnen från toppen och se lägesenergi och rörelseenergi växla i realtidsdiagram, tillsammans med fart, acceleration och krafterna på personen.">
+    <meta name="twitter:description" content="Släpp vagnen från toppen och se lägesenergi bli rörelseenergi och tvärtom. Följ energierna, hastigheten, accelerationen och krafterna på personen i vagnen.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -72,9 +72,10 @@
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
 
         .scene-hint {
-            position: absolute; bottom: 10px; left: 12px; z-index: 5;
-            font-size: 12px; color: #e9edf3;
-            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
+            position: absolute; top: 20px; left: 66px; z-index: 5;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+            background: rgba(246,242,234,0.94); border: 1px solid rgba(15,22,32,0.22);
+            padding: 4px 11px; border-radius: 7px;
             pointer-events: none; font-weight: 500;
         }
 
@@ -130,6 +131,20 @@
             width: 100%; background: none; border: none; cursor: pointer; padding: 0;
             font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600;
+        }
+        /* Bred helskärm: banan får ytan till vänster om rutorna, så att
+           vagnen aldrig åker in bakom diagrammen. */
+        @media (min-width: 601px) {
+            .scene-wrap:fullscreen > svg.med-rutor { width: calc(100% - 330px); }
+            .scene-wrap:-webkit-full-screen > svg.med-rutor { width: calc(100% - 330px); }
+        }
+        /* Mobil helskärm: Starta och Börja om direkt under scenen. */
+        @media (max-width: 600px) {
+            .fs-right .scene-toggles { order: -1 !important; }
+            .fs-right .scene-toggles .st-actions {
+                order: -1; flex-direction: row; margin: 0 0 8px; padding: 0 0 9px;
+                border-top: 0; border-bottom: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+            }
         }
         .fs-graph-box { margin-top: 7px; }
         .fs-graph-title { font-size: 12px; font-weight: 600; color: var(--lab-ink, #0f1620); margin-bottom: 2px; }
@@ -243,7 +258,8 @@
 
         const fmt = (num, decimals = 1) => {
             if (!isFinite(num)) return '–';
-            return num.toFixed(decimals).replace('.', ',');
+            const s = num.toFixed(decimals);
+            return parseFloat(s) === 0 ? '0' : s.replace('.', ',');
         };
 
         // Scengeometri
@@ -261,17 +277,18 @@
         const EMAX_KJ = 40;           // energiaxelns tak: m·g·20 m ≈ 39,3 kJ
         const VMAX_G = 20;            // hastighetsaxel ±20 m/s
         const AMAX_G = 10;            // accelerationsaxel ±10 m/s²
-        const F_SCALE = 0.07;         // px per N för kraftpilar
-        const F_MAXLEN = 130;         // längsta kraftpil (px)
+        const F_SCALE_MAX = 0.09;     // px per N för kraftpilar, som mest
+        const F_MAXLEN = 290;         // längsta kraftpil (px) på hela banan
 
         const COL = {
-            ek: '#c8324a',   // rörelseenergi (accentröd)
-            ep: '#0284c7',   // lägesenergi (blå)
-            v: '#0d9488',    // hastighet (teal)
-            a: '#e0701a',    // acceleration (orange)
-            fg: '#15803d',   // tyngdkraft (grön)
-            fn: '#8b3a9e',   // normalkraft (lila)
-            fres: '#c8324a', // resulterande kraft (accentröd)
+            ek: '#b4560c',   // rörelseenergi (orange)
+            ep: '#2563c9',   // lägesenergi (blå)
+            v: '#1f7a3a',    // hastighet (grön)
+            a: '#7c3aed',    // acceleration (lila, som den resulterande kraften)
+            fg: '#c8324a',   // tyngdkraft (röd)
+            fn: '#0b7f75',   // normalkraft (blågrön)
+            fb: '#8a4b12',   // kraften från bygeln (brun)
+            fres: '#7c3aed', // resulterande kraft (lila, streckad)
             ink: '#0f1620',
             inkSoft: '#3a4151',
         };
@@ -301,10 +318,11 @@
 
         // ── SVG-pil — ingen vit kontur på den ljusa papperscenen;
         // tunn bläckkant på spetsen ger separation mot bana/vagn. ──
-        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 16, opacity = 1 }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head: hMax = 16, opacity = 1, dashed = false }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
             if (len < 0.5) return null;
+            const head = Math.min(hMax, len * 0.65);   // korta pilar behåller ett skaft
             const hw = 0.42;
             const bx = x2 - head * 0.82 * Math.cos(ang);
             const by = y2 - head * 0.82 * Math.sin(ang);
@@ -313,21 +331,40 @@
             const headPts = `${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`;
             return (
                 <g opacity={opacity}>
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="round" />
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt"
+                          strokeDasharray={dashed ? '8 5' : undefined} />
                     <polygon points={headPts} fill={color} stroke="rgba(15,22,32,0.18)" strokeWidth="1" strokeLinejoin="round" />
                 </g>
             );
         };
 
         // ── SVG-textetikett — mörk/mättad färg räcker på papper.
-        // `halo` = diskret halo i scenens papperston där etiketten
-        // kan korsa bana/fackverk (aldrig vit kontur). ──
-        const Tag = ({ x, y, color, size = 14, anchor = 'middle', weight = 700, halo = false, children }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}
-                  {...(halo ? { style: { paintOrder: 'stroke' }, stroke: '#f3eee4', strokeWidth: '3', strokeLinejoin: 'round' } : {})}>
+        // `k` skalar upp texten när scenen är liten (telefon). ──
+        const Tag = ({ x, y, color, size = 18, anchor = 'middle', weight = 700, children }) => (
+            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>
                 {children}
             </text>
         );
+        const Kraft = ({ sub, children, ...rest }) => (
+            <Tag {...rest}>
+                <tspan fontStyle="italic">F</tspan><tspan dy="0.25em" fontSize="70%">{sub}</tspan><tspan dy="-0.18em"> = {children}</tspan>
+            </Tag>
+        );
+
+        // Den största normalkraften på banan för vagnen som släpps från
+        // topp 1. Den bestämmer pilarnas skala, så att alla pilar är
+        // skalenliga och den längsta ändå får plats.
+        const kraftSkala = (pts) => {
+            const h0 = trackInfo(pts, START_X).y;
+            let max = 0;
+            for (let X = START_X; X < WORLD_W; X += 0.1) {
+                const q = trackInfo(pts, X);
+                if (q.y > h0) break;
+                const c = Math.sqrt(1 + q.dy * q.dy);
+                max = Math.max(max, Math.abs(M_P * (G / c + q.d2y / (c * c * c) * 2 * G * (h0 - q.y))));
+            }
+            return Math.min(F_SCALE_MAX, F_MAXLEN / max);
+        };
 
         // ── Reglage ──────────────────────────────────────────────
         const Slider = ({ label, value, min, max, step, onChange, children }) => (
@@ -371,10 +408,25 @@
             </div>
         );
 
+        // Är sidan smal (telefon)? Då krymper scenen, och texten i den
+        // måste ritas större för att gå att läsa.
+        const useSmal = () => {
+            const [smal, setSmal] = useState(window.innerWidth <= 600);
+            useEffect(() => {
+                const f = () => setSmal(window.innerWidth <= 600);
+                window.addEventListener('resize', f);
+                return () => window.removeEventListener('resize', f);
+            }, []);
+            return smal;
+        };
+
         // ════════════════════════════════════════════════════════
         //  SCEN
         // ════════════════════════════════════════════════════════
-        const CoasterScene = ({ pts, x, v, showForces, forceMode, svgRef, heights, onCartDown, dragging }) => {
+        const CoasterScene = ({ pts, x, v, showForces, forceMode, svgRef, heights, onCartDown, dragging, medRutor }) => {
+            const smal = useSmal();
+            const TS = smal ? 34 : 19;      // etiketternas storlek i scenens enheter
+            const fSkala = useMemo(() => kraftSkala(pts), [pts]);
             const inf = trackInfo(pts, x);
             const sx = x * PXM;
             const sy = GROUND_Y - inf.y * PXM;
@@ -406,22 +458,37 @@
             const cosT = 1 / c;
             const kap = inf.d2y / (c * c * c);                       // signerad krökning (+ = dal)
             const W = M_P * G;                                        // tyngdkraften (N)
-            const Nmag = Math.max(0, M_P * (G * cosT + kap * v * v)); // normalkraften, ej negativ
+            // Kraften från vagnen längs banans normal. Är den negativ räcker
+            // inte tyngdkraften till för att hålla personen kvar på krönet: då
+            // är det säkerhetsbygeln som trycker nedåt.
+            const Nsign = M_P * (G * cosT + kap * v * v);
+            const Nmag = Math.max(0, Nsign);
+            const Bmag = Math.max(0, -Nsign);
             const nHatW = [-inf.dy / c, 1 / c];                       // banans uppåtnormal (värld)
             const nSvg = [nHatW[0], -nHatW[1]];                       // samma i SVG-koordinater
-            const resW = [Nmag * nHatW[0], Nmag * nHatW[1] - W];      // resulterande kraft (värld)
+            const resW = [Nsign * nHatW[0], Nsign * nHatW[1] - W];      // resulterande kraft (värld)
 
             // Angreppspunkter: personens CM resp. kontakten mot sätet
             // (offset i px längs banans normal, matchar vagnens 1,3×-skala)
             const cm = [sx + nSvg[0] * 31, sy + nSvg[1] * 31];
             const seat = [sx + nSvg[0] * 12, sy + nSvg[1] * 12];
 
-            // Pil med längdskala + tak; etiketten visar alltid det sanna värdet
-            const fLen = (f) => Math.min(f * F_SCALE, F_MAXLEN);
+            const axel = [sx + nSvg[0] * 40, sy + nSvg[1] * 40];
+
+            // Alla pilar har samma skala
+            const fLen = (f) => f * fSkala;
             // Håll etiketter inom scenen även när vagnen är nära en kant
-            const clX = (px) => Math.max(70, Math.min(VBW - 70, px));
-            const clY = (py) => Math.max(16, Math.min(VBH - 10, py));
+            const halv = TS * 3.6;
+            const clX = (px) => Math.max(halv, Math.min(VBW - halv, px));
+            const clY = (py) => Math.max(TS, Math.min(VBH - 10, py));
             const kN = (f) => `${fmt(f / 1000, 2)} kN`;
+
+            // Etiketten till tyngdkraften står under banan, på den sida där
+            // banan inte går igenom den.
+            const gy = clY(Math.max(cm[1] + fLen(W) + 6, sy + 0.9 * TS + 6));
+            const gPlats = Math.abs(inf.dy) < 0.25 ? { x: clX(cm[0]), y: clY(gy + (inf.d2y < 0 ? 1.9 : 0.4) * TS), anchor: 'middle' }
+                : inf.dy < 0 ? { x: Math.max(2 * halv, cm[0] - 24), y: gy, anchor: 'end' }
+                : { x: Math.min(VBW - 2 * halv, cm[0] + 24), y: gy, anchor: 'start' };
 
             const resMag = Math.hypot(resW[0], resW[1]);
             const resLen = fLen(resMag);
@@ -430,7 +497,7 @@
             // "meet" (inte "slice"): hela banan måste alltid synas —
             // slice beskär topp 1 och startvagnen vid smala fönster.
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} className={medRutor ? 'med-rutor' : undefined} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
                      style={{ fontFamily: "'DM Sans', sans-serif", overflow: 'visible' }}>
                     <defs>
                         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
@@ -454,13 +521,13 @@
                     {posts}
                     <path d={trackD} fill="none" stroke="#2c2f35" strokeWidth="3" />
 
-                    {/* höjdmarkeringar (streckad linje + mått under marken) */}
+                    {/* höjdmarkeringar (streckad linje, höjden skriven i marken) */}
                     {markers.map(([mx, mh], i) => (
                         <g key={'mk' + i}>
                             <line x1={mx * PXM} y1={GROUND_Y} x2={mx * PXM} y2={GROUND_Y - mh * PXM + 4}
                                   stroke="rgba(15,22,32,0.30)" strokeWidth="1.5" strokeDasharray="5 5" />
-                            <Tag x={mx * PXM + 7} y={GROUND_Y - Math.max(mh, 1.6) * PXM / 2 + 4}
-                                 color={COL.inkSoft} size={13} weight={600} anchor="start">
+                            <Tag x={mx * PXM} y={GROUND_Y + TS + 6}
+                                 color={COL.inkSoft} size={smal ? 32 : 18} weight={600}>
                                 {fmt(mh, 1)}{' '}m
                             </Tag>
                         </g>
@@ -490,47 +557,48 @@
 
                     {/* ── KRAFTER PÅ PERSONEN ── */}
                     {showForces && forceMode === 'comp' && (
-                        <g>
-                            {/* tyngdkraften från CM, rakt nedåt */}
+                        <g pointerEvents="none">
+                            {/* tyngdkraften från tyngdpunkten, rakt nedåt */}
                             <Arrow x1={cm[0]} y1={cm[1]} x2={cm[0]} y2={cm[1] + fLen(W)} color={COL.fg} width={5} />
-                            <circle cx={cm[0]} cy={cm[1]} r="3.5" fill={COL.fg} stroke="#f3eee4" strokeWidth="1.2" />
-                            <Tag x={clX(cm[0])} y={clY(cm[1] + fLen(W) + 18)} color={COL.fg}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">G</tspan><tspan dy="-3"> = {kN(W)}</tspan>
-                            </Tag>
+                            <circle cx={cm[0]} cy={cm[1]} r="3.5" fill={COL.fg} />
+                            <Kraft sub="G" color={COL.fg} size={TS} {...gPlats}>{kN(W)}</Kraft>
                             {/* normalkraften från sätet, längs banans normal */}
                             {Nmag > 2 && (
                                 <g>
                                     <Arrow x1={seat[0]} y1={seat[1]}
                                            x2={seat[0] + nSvg[0] * fLen(Nmag)} y2={seat[1] + nSvg[1] * fLen(Nmag)}
                                            color={COL.fn} width={5} />
-                                    <circle cx={seat[0]} cy={seat[1]} r="3.5" fill={COL.fn} stroke="#f3eee4" strokeWidth="1.2" />
-                                    <Tag x={clX(seat[0] + nSvg[0] * (fLen(Nmag) + 16))}
-                                         y={clY(seat[1] + nSvg[1] * (fLen(Nmag) + 16) - 4)}
-                                         color={COL.fn}>
-                                        <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">N</tspan><tspan dy="-3"> = {kN(Nmag)}</tspan>
-                                    </Tag>
+                                    <Kraft sub="N" size={TS} color={COL.fn}
+                                           x={clX(seat[0] + nSvg[0] * (Math.max(fLen(Nmag), 62) + 14) + nSvg[0] * TS * 2.6)}
+                                           y={clY(seat[1] + nSvg[1] * (Math.max(fLen(Nmag), 62) + 14))}>{kN(Nmag)}</Kraft>
+                                </g>
+                            )}
+                            {/* kraften från bygeln på ett krön med hög fart */}
+                            {Bmag > 2 && (
+                                <g>
+                                    <Arrow x1={axel[0]} y1={axel[1]}
+                                           x2={axel[0] - nSvg[0] * fLen(Bmag)} y2={axel[1] - nSvg[1] * fLen(Bmag)}
+                                           color={COL.fb} width={5} />
+                                    <Tag size={TS} color={COL.fb} x={clX(axel[0])} y={clY(axel[1] - 26)}>bygeln: {kN(Bmag)}</Tag>
                                 </g>
                             )}
                         </g>
                     )}
                     {showForces && forceMode === 'res' && resMag > 2 && (
-                        <g>
+                        <g pointerEvents="none">
                             <Arrow x1={cm[0]} y1={cm[1]}
                                    x2={cm[0] + resDir[0] * resLen} y2={cm[1] + resDir[1] * resLen}
-                                   color={COL.fres} width={5} />
-                            <circle cx={cm[0]} cy={cm[1]} r="3.5" fill={COL.fres} stroke="#f3eee4" strokeWidth="1.2" />
-                            <Tag x={clX(cm[0] + resDir[0] * (resLen + 16))}
-                                 y={clY(cm[1] + resDir[1] * (resLen + 16) - 4)}
-                                 color={COL.fres}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">res</tspan><tspan dy="-3"> = {kN(resMag)}</tspan>
-                            </Tag>
+                                   color={COL.fres} width={5} dashed />
+                            <Kraft sub="R" size={TS} color={COL.fres}
+                                   x={clX(cm[0] + resDir[0] * (Math.max(resLen, 48) + 12) + resDir[0] * TS * 2.8)}
+                                   y={clY(cm[1] + resDir[1] * (Math.max(resLen, 48) + 12) + (resDir[1] > 0 ? TS : 0))}>{kN(resMag)}</Kraft>
                         </g>
                     )}
                 </svg>
             );
         };
 
-        // ── Formelkort: E_p + E_k = E (konstant), med definitioner ──
+        // ── Formelkort: E_p + E_k = E_m (konstant), med definitioner ──
         // Varje logiskt uttryck ligger i en nowrap-grupp så att radbrytning
         // bara sker MELLAN uttryck — aldrig mitt i (t.ex. mellan "E_k =" och
         // bråket). Grupperna linjerar på samma mittlinje via items-center.
@@ -544,7 +612,7 @@
                     <span className="fnum">+</span>
                     <Vbl label="Rörelseenergi"><em>E</em><sub>k</sub></Vbl>
                     <span className="fnum">=</span>
-                    <Vbl label="Konstant"><em>E</em></Vbl>
+                    <Vbl label="Mekanisk energi"><em>E</em><sub>m</sub></Vbl>
                 </FGroup>
                 <FGroup>
                     <span className="fnum">⟹</span>
@@ -574,10 +642,10 @@
 
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
-            const [h1, setH1] = useState(15);
-            const [d1, setD1] = useState(3);
-            const [h2, setH2] = useState(12);
-            const [d2, setD2] = useState(2);
+            const [h1, setH1] = useState(12);
+            const [d1, setD1] = useState(4);
+            const [h2, setH2] = useState(9);
+            const [d2, setD2] = useState(4);
             const [started, setStarted] = useState(false);
             const [running, setRunning] = useState(false);
             const [view, setView] = useState({ x: START_X, v: 0, t: 0 });
@@ -674,13 +742,13 @@
                     ctx.fillText(String(Math.round(tt)), px, yBase);
                 }
             };
-            const xTitle = (ctx, W, y) => {
-                ctx.textAlign = 'right';
-                ctx.font = 'italic 12px "DM Sans", sans-serif'; ctx.fillStyle = COL.ink;
-                ctx.fillText('t', W - 26, y);
+            // storheten ovanför x-axeln, enheten under
+            const xTitle = (ctx, x, y) => {
+                ctx.textAlign = 'right'; ctx.fillStyle = COL.ink;
+                ctx.font = 'italic 13px "DM Sans", sans-serif';
+                ctx.fillText('t', x, y - 6);
                 ctx.font = '12px "DM Sans", sans-serif';
-                ctx.textAlign = 'left';
-                ctx.fillText(' (s)', W - 25, y);
+                ctx.fillText('s', x, y + 15);
             };
 
             const drawEnergyTo = (cv) => {
@@ -703,13 +771,13 @@
                 ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.5;
                 ctx.beginPath(); ctx.moveTo(padL, padT - 6); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
                 // skalstreck + titlar
-                xTicks(ctx, X, t0, t1, H - padB + 15, W - 34);
-                xTitle(ctx, W, H - padB + 15);
+                xTicks(ctx, X, t0, t1, H - padB + 15, W - padR - 14);
+                xTitle(ctx, W - padR, H - padB);
                 ctx.textAlign = 'left';
-                ctx.font = 'italic 12px "DM Sans", sans-serif'; ctx.fillStyle = COL.ink;
-                ctx.fillText('E', padL + 6, padT - 8);
-                ctx.font = '12px "DM Sans", sans-serif';
-                ctx.fillText(' (kJ)', padL + 14, padT - 8);
+                ctx.font = 'italic 13px "DM Sans", sans-serif'; ctx.fillStyle = COL.ink;
+                ctx.fillText('E', padL + 6, padT - 9);
+                ctx.font = '12px "DM Sans", sans-serif'; ctx.textAlign = 'right';
+                ctx.fillText('kJ', padL - 6, padT - 9);
                 // kurvor
                 const samples = samplesRef.current;
                 const sh = showGRef.current;
@@ -735,9 +803,9 @@
                     ctx.strokeStyle = 'rgba(15,22,32,0.08)'; ctx.lineWidth = 1;
                     ctx.beginPath(); ctx.moveTo(padL, Yv(vv)); ctx.lineTo(W - padR, Yv(vv)); ctx.stroke();
                     ctx.textAlign = 'right'; ctx.fillStyle = COL.v;
-                    ctx.fillText(String(vv), padL - 7, Yv(vv));
+                    ctx.fillText(String(vv).replace('-', '−'), padL - 7, Yv(vv));
                     ctx.textAlign = 'left'; ctx.fillStyle = COL.a;
-                    ctx.fillText(String(vv / 2), W - padR + 7, Yv(vv));
+                    ctx.fillText(String(vv / 2).replace('-', '−'), W - padR + 7, Yv(vv));
                 }
                 ctx.textBaseline = 'alphabetic';
                 // axlar: y-axlar + x-axel på v = 0-nivån
@@ -746,19 +814,20 @@
                 ctx.beginPath(); ctx.moveTo(W - padR, padT - 6); ctx.lineTo(W - padR, H - padB); ctx.stroke();
                 ctx.beginPath(); ctx.moveTo(padL, Yv(0)); ctx.lineTo(W - padR, Yv(0)); ctx.stroke();
                 // skalstreck under x-axeln (v = 0-linjen) enligt diagramkonvention
-                xTicks(ctx, X, t0, t1, Yv(0) + 15, W - padR - 12);
-                xTitle(ctx, W, Yv(0) + 15);
-                // axeltitlar
-                ctx.textAlign = 'left';
-                ctx.font = 'italic 12px "DM Sans", sans-serif'; ctx.fillStyle = COL.v;
-                ctx.fillText('v', padL + 6, padT - 8);
-                ctx.font = '12px "DM Sans", sans-serif';
-                ctx.fillText(' (m/s)', padL + 13, padT - 8);
-                ctx.textAlign = 'right';
-                ctx.font = '12px "DM Sans", sans-serif'; ctx.fillStyle = COL.a;
-                ctx.fillText(' (m/s²)', W - padR - 1, padT - 8);
-                ctx.font = 'italic 12px "DM Sans", sans-serif';
-                ctx.fillText('a', W - padR - 38, padT - 8);
+                xTicks(ctx, X, t0, t1, Yv(0) + 15, W - padR - 18);
+                xTitle(ctx, W - padR - 5, Yv(0));
+                // axeltitlar: storheten innanför axeln, enheten utanför
+                const titel = (txt, enh, xa, inat, farg) => {
+                    ctx.fillStyle = farg;
+                    ctx.textAlign = inat > 0 ? 'left' : 'right';
+                    ctx.font = 'italic 13px "DM Sans", sans-serif';
+                    ctx.fillText(txt, xa + 6 * inat, padT - 9);
+                    ctx.textAlign = inat > 0 ? 'right' : 'left';
+                    ctx.font = '12px "DM Sans", sans-serif';
+                    ctx.fillText(enh, xa - 6 * inat, padT - 9);
+                };
+                titel('v', 'm/s', padL, 1, COL.v);
+                titel('a', 'm/s²', W - padR, -1, COL.a);
                 // kurvor
                 const samples = samplesRef.current;
                 const sh = showGRef.current;
@@ -1004,8 +1073,9 @@
             // Banändring under färd gör tillståndet ogiltigt → börja om
             const setHeight = (setter) => (val) => { setter(val); reset(); };
 
-            const primaryLabel = !started ? '▶ Starta' : running ? '⏸ Pausa' : '▶ Fortsätt';
-            const primaryAction = () => { if (!started) start(); else setRunning((r) => !r); };
+            const framme = started && !running && view.x > VBW / PXM + 4;   // vagnen har rullat ut ur bild
+            const primaryLabel = !started ? 'Starta' : running ? 'Pausa' : framme ? 'Kör igen' : 'Fortsätt';
+            const primaryAction = () => { if (!started || framme) start(); else setRunning((r) => !r); };
 
             const tShowG = (k) => setShowG((sh) => ({ ...sh, [k]: !sh[k] }));
 
@@ -1060,7 +1130,7 @@
                                 <label className="st-sub">
                                     <input type="radio" name="kraftvisning" checked={forceMode === 'res'}
                                            onChange={() => setForceMode('res')} />
-                                    <span>Endast resulterande kraft</span>
+                                    <span>Resulterande kraft</span>
                                 </label>
                             </React.Fragment>
                         )}
@@ -1072,7 +1142,7 @@
                                 <div className="st-sliders">{sliderRows(true)}</div>
                                 <div className="st-actions">
                                     <button className="btn-toggle" onClick={primaryAction}>{primaryLabel}</button>
-                                    <button className="btn-toggle" onClick={reset}>↻ Börja om</button>
+                                    <button className="btn-toggle" onClick={reset}>Börja om</button>
                                 </div>
                             </React.Fragment>
                         )}
@@ -1105,7 +1175,7 @@
                             </div>
                             <div className="fs-graph-box">
                                 <div className="fs-graph-title">
-                                    Fart &amp; acceleration&ensp;
+                                    Hastighet och acceleration&ensp;
                                     <span style={{ color: COL.v }}><em>v</em></span>{' '}
                                     <span style={{ color: COL.a }}><em>a</em></span>
                                 </div>
@@ -1118,10 +1188,10 @@
 
             const sliderRows = (compact) => {
                 const defs = [
-                    ['Topp 1 — höjd', h1, 8, 20, setHeight(setH1)],
-                    ['Dal 1 — höjd', d1, 0, 6, setHeight(setD1)],
-                    ['Topp 2 — höjd', h2, 6, 20, setHeight(setH2)],
-                    ['Dal 2 — höjd', d2, 0, 6, setHeight(setD2)],
+                    ['Topp 1, höjd', h1, 8, 20, setHeight(setH1)],
+                    ['Dal 1, höjd', d1, 0, 6, setHeight(setD1)],
+                    ['Topp 2, höjd', h2, 6, 20, setHeight(setH2)],
+                    ['Dal 2, höjd', d2, 0, 6, setHeight(setD2)],
                 ];
                 return defs.map(([label, val, min, max, set]) => compact ? (
                     <StSlider key={label} label={label} value={val} min={min} max={max} step={0.5}
@@ -1140,17 +1210,16 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Berg-och-dalbana
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-4.4">Fysik nivå 1</a> / Berg-och-dalbana
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>
                             Berg-och-dalbana
                         </h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            I en berg-och-dalbana utan energiförluster bevaras den <strong>mekaniska energin</strong>:
-                            på väg ner omvandlas <strong>lägesenergi</strong> till <strong>rörelseenergi</strong>, och på
-                            väg upp sker det omvända. Ställ in banans toppar och dalar, släpp vagnen från topp 1
-                            utan begynnelsefart och följ energierna, farten och accelerationen i realtid.
-                            Vad händer om topp 2 är <em>högre</em> än topp 1?
+                            På väg ned blir vagnens <strong>lägesenergi</strong> till <strong>rörelseenergi</strong>.
+                            På väg upp är det tvärtom. Utan energiförluster är summan, den <strong>mekaniska
+                            energin</strong>, hela tiden lika stor. Ställ in banans toppar och dalar och släpp vagnen
+                            från vila på topp 1. Vad händer om topp 2 är <em>högre</em> än topp 1?
                         </p>
 
                         <FormulaCard ep={epNow} ek={ekNow} />
@@ -1162,10 +1231,11 @@
                                     <CoasterScene pts={pts} x={view.x} v={view.v}
                                                   showForces={showForces} forceMode={forceMode}
                                                   svgRef={svgRef} heights={[h1, d1, h2, d2]}
-                                                  onCartDown={onCartDown} dragging={dragging} />
+                                                  onCartDown={onCartDown} dragging={dragging}
+                                                  medRutor={isFullscreen && (togglesOpen || graphsOpen)} />
 
                                     <div className="scene-hint">
-                                        Energiförluster i lager, glidning och luftmotstånd försummas: den mekaniska energin bevaras.
+                                        Vagnen rullar utan energiförluster.
                                     </div>
 
                                     {/* Uppe till höger: i normalläge bara inställningsrutan
@@ -1252,8 +1322,8 @@
                                         </div>
                                         <canvas ref={motionCvRef} className="graph-canvas" />
                                         <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
-                                            <em>v</em> och <em>a</em> räknas längs banan (positiv riktning åt höger);
-                                            accelerationen är ändringen av farten, <em>a</em> = Δ<em>v</em> / Δ<em>t</em>.
+                                            <em>v</em> och <em>a</em> räknas längs banan, med positiv riktning åt höger.
+                                            Accelerationen visar hur snabbt hastigheten ändras.
                                         </p>
                                     </div>
                                 </div>
@@ -1271,7 +1341,7 @@
                                     <div className="flbl mb-2">Styrning</div>
                                     <div className="flex gap-2">
                                         <button className="btn-toggle flex-1" onClick={primaryAction}>{primaryLabel}</button>
-                                        <button className="btn-toggle flex-1" onClick={reset}>↻ Börja om</button>
+                                        <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
                                     </div>
                                 </div>
 
@@ -1304,22 +1374,17 @@
                                         Så hänger det ihop
                                     </h3>
                                     <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        Vagnen släpps från höjden <em>h</em>₁ utan begynnelsefart, så den totala energin
-                                        är <em>E</em> = <em>m</em> · <em>g</em> · <em>h</em>₁. Vid varje punkt på banan gäller
-                                        därför att farten bara beror på <em>höjdskillnaden</em> — inte på banans form. Når
-                                        vagnen en punkt där hela energin är lägesenergi vänder den och rullar tillbaka.
+                                        Vagnen släpps från vila på topp 1. Där är hela den mekaniska energin lägesenergi.
+                                        Kommer vagnen till en punkt där all energi åter är lägesenergi vänder den och
+                                        rullar tillbaka.
                                     </p>
                                     <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        <strong>Dra vagnen</strong> längs banan för att stega genom förloppet.
-                                        Diagrammen visar exakt hur de sett ut när vagnen rullat dit från starten —
-                                        drar du framåt fylls de på, drar du bakåt suddas de ut från höger.
-                                        Släpp för att frysa läget och klicka <em>Fortsätt</em> för att rulla vidare därifrån.
+                                        <strong>Dra vagnen</strong> längs banan för att titta på ett visst läge.
+                                        Diagrammen följer med. Klicka på <strong>Fortsätt</strong> så rullar vagnen vidare därifrån.
                                     </p>
                                     <p className="text-sm mt-2 pt-2" style={{ color: 'var(--lab-ink-soft)', borderTop: '1px solid var(--lab-line)' }}>
-                                        Vagn med person väger <em>m</em> = 200 kg. Kraftpilarna visar krafterna
-                                        på <em>personen</em> (70 kg): i dalarna trycker sätet uppåt med mer än tyngdkraften
-                                        (kurvtagningen kräver en resulterande kraft mot kurvans centrum) — på krönen kan
-                                        normalkraften nästan försvinna och det känns som tyngdlöshet.
+                                        Vagnen och personen har tillsammans massan 200 kg. Personens massa är 70 kg.
+                                        Kraftpilarna visar krafterna på <strong>personen</strong>.
                                     </p>
                                 </div>
                             </div>
@@ -1330,25 +1395,31 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Energiprincipen</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Energi kan inte skapas eller förstöras, bara omvandlas. Utan energiförluster växlar
-                                    banan ständigt mellan lägesenergi och rörelseenergi — summan är hela tiden
-                                    densamma. Titta i energidiagrammet: när den ena kurvan går upp går den andra ner.
+                                    Energi kan varken skapas eller förstöras, bara omvandlas från en form till en annan.
+                                    Titta i energidiagrammet: när den ena kurvan går upp går den andra ned lika mycket.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Farten beror bara på höjden</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Ur <em>m</em> · <em>g</em> · <em>h</em>₁ = <em>m</em> · <em>g</em> · <em>h</em> + <em>m</em> · <em>v</em>² / 2
-                                    följer att farten på höjden <em>h</em> är samma oavsett banans form — och oberoende
-                                    av massan! Är topp 2 högre än topp 1 räcker energin inte över: vagnen vänder.
+                                    Vagnen startar på höjden <em>h</em>₁. På höjden <em>h</em> ger energiprincipen
+                                </p>
+                                <div className="flex items-center gap-x-1.5 my-2" style={{ color: 'var(--lab-ink)', fontSize: 15, flexWrap: 'wrap' }}>
+                                    <span style={{ whiteSpace: 'nowrap' }}><em>m</em> · <em>g</em> · <em>h</em>₁ =</span>
+                                    <span style={{ whiteSpace: 'nowrap' }}><em>m</em> · <em>g</em> · <em>h</em> +</span>
+                                    <Frac size={15} top={<span style={{ whiteSpace: 'nowrap' }}><em>m</em> · <em>v</em>²</span>} bottom="2" />
+                                </div>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Massan finns i varje term och kan divideras bort. Farten beror därför bara på
+                                    höjderna, inte på massan eller på banans form.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Normalkraften varierar</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Tyngdkraften på personen är konstant, men normalkraften från sätet ändras hela
-                                    tiden: störst i dalbottnarna (där det "trycker i kroppen") och minst på krönen.
-                                    Den resulterande kraften pekar alltid dit accelerationen pekar.
+                                    Tyngdkraften på personen är hela tiden lika stor. Normalkraften från sätet ändras: den är
+                                    störst i dalarna och minst på topparna. Går det fort över en topp blir den noll.
+                                    Då är det säkerhetsbygeln som håller kvar personen.
                                 </p>
                             </div>
                         </div>
@@ -1358,16 +1429,15 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Energin förbrukas under färden.”</strong> Nej — utan energiförluster omvandlas den bara
-                                    mellan läges- och rörelseenergi. Summan <em>E</em><sub>p</sub> + <em>E</em><sub>k</sub> är konstant.</li>
-                                <li><strong>”Vagnen klarar alltid nästa topp om den har fart.”</strong> Nej — den kommer bara
-                                    upp till den höjd där hela energin åter är lägesenergi. Är topp 2 högre än starthöjden vänder vagnen.</li>
-                                <li><strong>”En brantare backe ger högre fart längst ner.”</strong> Nej — utan energiförluster bestäms
-                                    farten bara av höjdskillnaden, inte av hur brant eller lång banan är.</li>
-                                <li><strong>”Banan är friktionsfri.”</strong> Helt utan friktion kan hjulen inte ens rulla: det är
-                                    den statiska friktionen mot rälsen som får dem att snurra. Statisk friktion uträttar dock inget
-                                    arbete, så det rätta idealfallet är en bana <em>utan energiförluster</em>: inga förluster i lager,
-                                    ingen glidning och inget luftmotstånd.</li>
+                                <li><strong>”Energin tar slut under färden.”</strong> Nej, den omvandlas bara
+                                    mellan lägesenergi och rörelseenergi. Summan är hela tiden lika stor.</li>
+                                <li><strong>”Vagnen klarar alltid nästa topp om den har hög fart.”</strong> Nej, den kommer
+                                    bara lika högt som den startade. Är topp 2 högre än topp 1 vänder vagnen.</li>
+                                <li><strong>”En brantare backe ger högre fart längst ned.”</strong> Nej, utan energiförluster
+                                    är det bara höjdskillnaden som bestämmer farten.</li>
+                                <li><strong>”Utan energiförluster finns det ingen friktion.”</strong> Nej, det är vilofriktionen
+                                    mot banan som får hjulen att rulla. Hjulen glider inte mot banan, så
+                                    vilofriktionen ger ingen värme.</li>
                             </ul>
                         </details>
                     </div>

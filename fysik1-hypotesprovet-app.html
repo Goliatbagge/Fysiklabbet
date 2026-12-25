@@ -84,6 +84,26 @@
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* Tabellen eller diagrammet ligger i en egen svg under pendeln på mobilen. */
+        .scen-extra { order: 1; padding: 6px 8px 8px; }
+        .scen-extra > svg { display: block; width: 100%; height: auto; }
+        /* På mobilen rullar verktygen in under scenen, som ligger kvar överst. */
+        @media (max-width: 600px) { body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-toggles { z-index: 0; background: #f6f2ea; } }
+        /* Huvudytan: scenen och de färdiga försöken till vänster, stegen till höger.
+           På smal skärm kommer stegen direkt efter scenen. */
+        .huvudyta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; grid-template-areas: "scen" "panel" "extra"; }
+        .huvudyta > .yta-scen { grid-area: scen; min-width: 0; }
+        .huvudyta > .yta-panel { grid-area: panel; }
+        .huvudyta > .yta-extra { grid-area: extra; }
+        .yta-extra { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 760px) { .yta-extra { grid-template-columns: 3fr 2fr; } }
+        @media (min-width: 1024px) {
+            .huvudyta { grid-template-columns: minmax(0, 1fr) 310px; grid-template-rows: auto 1fr; grid-template-areas: "scen panel" "extra panel"; }
+        }
+        /* Helskärm på bred skärm: scenen får ytan till vänster om verktygsrutan. */
+        @media (min-width: 601px) {
+            .scene-wrap.med-panel:fullscreen > svg, .scene-wrap.med-panel:-webkit-full-screen > svg { width: calc(100vw - 316px); }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -277,10 +297,10 @@
 // En matematisk pendel: en kula i ett lätt snöre med längden l, släppt från
 // vinkeln α₀. Rörelsen räknas med hela ekvationen α'' = −(g/l) · sin α
 // (inte småvinkelapproximationen), så att ett stort utslag ger en lite
-// längre svängningstid, som i verkligheten. Den exakta periodtiden är
+// längre periodtid, som i verkligheten. Den exakta periodtiden är
 //     T = 2π · √(l/g) / AGM(1, cos(α₀/2))
 // (aritmetisk-geometriskt medelvärde). Massan finns inte med: kulans massa
-// påverkar inte svängningstiden.
+// påverkar inte periodtiden.
 //
 // Mätningen: eleven tar tiden för tio svängningar med ett stoppur. Starten
 // och stoppet har var sin reaktionstid, så att en upprepad mätning ger lite
@@ -418,19 +438,37 @@
                 <span style={{ padding: '1px 2px 0', borderTop: '1.5px solid currentColor' }}>{n}</span>
             </span>
         );
+        // Bråk i formelkortet: strecket är lika brett som symbolerna, orden går ut
+        // åt båda håll (.brak-etikett). Med rot ritas ett rottecken runt bråket.
+        const BrakEtikett = ({ over, under, t, n, rot }) => {
+            const osynlig = { visibility: 'hidden' };
+            return (
+                <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.1 }}>
+                    <span className="flbl brak-etikett" aria-hidden={over ? undefined : 'true'} style={over ? undefined : osynlig}>{over || under}</span>
+                    <span className="fnum" style={{ display: 'inline-flex', alignItems: 'stretch', margin: '3px 0' }}>
+                        {rot && <svg width="13" viewBox="0 0 13 50" preserveAspectRatio="none" aria-hidden="true" style={{ display: 'block' }}><path d="M0.5 30 L4 27 L8 49 L13 0.9" fill="none" stroke="currentColor" strokeWidth="1.7" /></svg>}
+                        <span style={{ display: 'inline-flex', flexDirection: 'column', textAlign: 'center', lineHeight: 1.15, ...(rot ? { borderTop: '1.7px solid currentColor', padding: '2px 3px 0' } : {}) }}>
+                            <span style={{ padding: '0 3px' }}>{t}</span>
+                            <span style={{ padding: '0 3px', borderTop: '2px solid currentColor' }}>{n}</span>
+                        </span>
+                    </span>
+                    <span className="flbl brak-etikett" aria-hidden={under ? undefined : 'true'} style={under ? undefined : osynlig}>{under || over}</span>
+                </span>
+            );
+        };
         const Sub = ({ s, i }) => <span><em>{s}</em><sub>{i}</sub></span>;
 
         // ════════════════════════════════════════════════════════
         //  HYPOTESERNA
         // ════════════════════════════════════════════════════════
         const HYP = [
-            { id: 'm', kort: 'Massan', text: 'En tyngre kula ger en längre svängningstid.', var: 'm', namn: 'massan' },
-            { id: 'l', kort: 'Längden', text: 'Ett längre snöre ger en längre svängningstid.', var: 'l', namn: 'längden' },
-            { id: 'a0', kort: 'Utslaget', text: 'Ett större utslag ger en längre svängningstid.', var: 'a0', namn: 'utslaget' },
+            { id: 'm', kort: 'Massan', text: 'En tyngre kula ger en längre periodtid.', var: 'm', namn: 'massan' },
+            { id: 'l', kort: 'Längden', text: 'Ett längre snöre ger en längre periodtid.', var: 'l', namn: 'längden' },
+            { id: 'a0', kort: 'Utslaget', text: 'Ett större utslag ger en längre periodtid.', var: 'a0', namn: 'utslaget' },
             { id: 'vilja', kort: 'Pendelns vilja', text: 'Pendeln svänger för att den vill tillbaka till mitten.', var: null },
         ];
         const VARNAMN = { m: 'massan', l: 'längden', a0: 'utslaget' };
-        const visaVarde = (v, x) => (v === 'm' ? `${fmt(x, 0)} g` : v === 'l' ? `${fmt(x, 2)} m` : `${fmt(x, 0)}°`);
+        const visaVarde = (v, x) => (v === 'm' ? `${fmt(x, 0)} g` : v === 'l' ? `${fmt(x, 2)} m` : `${fmt(x, 0)}°`);
 
         // ════════════════════════════════════════════════════════
         //  SCENEN
@@ -483,13 +521,13 @@
                     {pil(FL.x, 159, FL.x, 187)}
                     {box('forsok', 202, 'Försök')}
                     {pil(FL.x, 217, FL.x, dy - 26)}
-                    <polygon points={`${FL.x},${dy - 26} ${FL.x + 70},${dy} ${FL.x},${dy + 26} ${FL.x - 70},${dy}`}
+                    <polygon points={`${FL.x},${dy - 26} ${FL.x + 84},${dy} ${FL.x},${dy + 26} ${FL.x - 84},${dy}`}
                              fill={fragaAktiv ? '#c8324a' : '#fffdf8'} stroke={fragaAktiv ? '#c8324a' : '#0f1620'} strokeWidth="1.6" />
                     <text x={FL.x} y={dy - 2} textAnchor="middle" fontSize="12.5" fontWeight="600" fill={fragaAktiv ? '#fff' : '#0f1620'} fontFamily="'DM Sans', sans-serif">Stöds</text>
                     <text x={FL.x} y={dy + 12} textAnchor="middle" fontSize="12.5" fontWeight="600" fill={fragaAktiv ? '#fff' : '#0f1620'} fontFamily="'DM Sans', sans-serif">hypotesen?</text>
                     {/* ja: till höger, lag eller teori */}
-                    {pil(FL.x + 70, dy, 910, dy, svar === 'ja' ? '#15803d' : '#0f1620')}
-                    <text x={884} y={dy - 7} textAnchor="middle" fontSize="12" fill="#15803d" fontWeight="700" fontFamily="'DM Sans', sans-serif">Ja</text>
+                    {pil(FL.x + 84, dy, 910, dy, svar === 'ja' ? '#15803d' : '#0f1620')}
+                    <text x={892} y={dy - 7} textAnchor="middle" fontSize="12" fill="#15803d" fontWeight="700" fontFamily="'DM Sans', sans-serif">Ja</text>
                     {ruta('styrks', 912, dy - 24, 80, 48, ['Hypotesen', 'styrks'], '#15803d')}
                     {/* efter flera rättvisa försök som styrker den: en lag */}
                     {pil(952, dy - 24, 952, 190, steg === 'lag' ? '#15803d' : '#0f1620')}
@@ -497,18 +535,18 @@
                     <text x={946} y={239} fontSize="11" textAnchor="end" fill="#5a6170" fontFamily="'DM Sans', sans-serif">försök</text>
                     {ruta('lag', 912, 142, 80, 48, ['Lag eller', 'teori'], '#15803d')}
                     {/* nej: tillbaka till hypoteserna */}
-                    <polyline points={`${FL.x - 70},${dy} ${676},${dy} ${676},${144}`} fill="none" stroke={svar === 'nej' ? '#c8324a' : '#0f1620'} strokeWidth="1.6" />
+                    <polyline points={`${FL.x - 84},${dy} ${676},${dy} ${676},${144}`} fill="none" stroke={svar === 'nej' ? '#c8324a' : '#0f1620'} strokeWidth="1.6" />
                     {pil(676, 144, FL.x - FL.w / 2, 144, svar === 'nej' ? '#c8324a' : '#0f1620')}
-                    <text x={694} y={dy - 7} textAnchor="middle" fontSize="12" fill="#c8324a" fontWeight="700" fontFamily="'DM Sans', sans-serif">Nej</text>
+                    <text x={691} y={dy - 7} textAnchor="middle" fontSize="12" fill="#c8324a" fontWeight="700" fontFamily="'DM Sans', sans-serif">Nej</text>
                 </g>
             );
         };
 
-        const Tabell = ({ rader, markerade, misstankta, stryk }) => {
-            const kol = [TB.x0 + 4, 740, 804, 858, 926, 984];
-            const syns = rader.slice(-7);
+        const Tabell = ({ rader, markerade, misstankta, stryk, antal = 7, bas = 622 }) => {
+            const kol = [TB.x0 + 4, 734, 794, 848, 916, 984];
+            const syns = rader.slice(-antal);
             const forsta = rader.length - syns.length;
-            const rubrik = ['Nr', 'Massa', 'Längd', 'Utslag', 'Tid, 10 sv.', 'Periodtid'];
+            const rubrik = ['Nr', 'Massa', 'Längd', 'Utslag', 'Tid för 10', 'Periodtid'];
             return (
                 <g fontFamily="'DM Sans', sans-serif">
                     <text x={TB.x0} y={TB.y0 - 16} fontSize="12" fontWeight="700" letterSpacing="0.06em" fill="#5a6170">MÄTNINGAR</text>
@@ -524,30 +562,30 @@
                                 {r.struken && <line x1={TB.x0 + 22} y1={y - 5} x2={986} y2={y - 5} stroke="#0f1620" strokeWidth="1.2" />}
                                 {miss && !r.struken && <text x={TB.x0 + 18} y={y} fontSize="13" fill="#c8324a" fontWeight="700">?</text>}
                                 <text x={kol[0]} y={y} fontSize="13.5" fill="#5a6170">{i + 1}</text>
-                                <text x={kol[1]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.m, 0)} g</text>
-                                <text x={kol[2]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.l, 2)} m</text>
+                                <text x={kol[1]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.m, 0)} g</text>
+                                <text x={kol[2]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.l, 2)} m</text>
                                 <text x={kol[3]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.a0, 0)}°</text>
-                                <text x={kol[4]} y={y} fontSize="14" textAnchor="end" fill="#0f1620" fontWeight="600">{fmt(r.t10, 2)} s</text>
-                                <text x={kol[5]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.t10 / 10, 3)} s</text>
+                                <text x={kol[4]} y={y} fontSize="14" textAnchor="end" fill="#0f1620" fontWeight="600">{fmt(r.t10, 2)} s</text>
+                                <text x={kol[5]} y={y} fontSize="14" textAnchor="end" fill="#0f1620">{fmt(r.t10 / 10, 3)} s</text>
                             </g>
                         );
                     })}
                     {rader.length === 0 && <text x={TB.x0} y={TB.y0 + 44} fontSize="14" fill="#5a6170">Inga mätningar än. Släpp pendeln och ta tid.</text>}
-                    {forsta > 0 && <text x={990} y={TB.y0 - 16} fontSize="12" fill="#5a6170" textAnchor="end">De sju senaste av {rader.length}</text>}
-                    {rader.length > 0 && <text x={TB.x0} y={622} fontSize="12" fill="#5a6170">Klicka på en mätning för att stryka den, eller ta tillbaka den.</text>}
+                    {forsta > 0 && <text x={990} y={TB.y0 - 16} fontSize="12" fill="#5a6170" textAnchor="end">De {antal === 7 ? 'sju' : 'fem'} senaste av {rader.length}</text>}
+                    {rader.length > 0 && <text x={TB.x0} y={bas} fontSize="12" fill="#5a6170">Klicka på en mätning för att stryka den, eller ta tillbaka den.</text>}
                 </g>
             );
         };
 
-        const Diagram = ({ rader, modell }) => {
-            const X0 = TB.x0 + 34, X1 = 978, Y0 = 600, Y1 = TB.y0 + 4;
-            const lMax = 1.0, tMax = 2.2;
+        const Diagram = ({ rader, modell, bas = 600 }) => {
+            const X0 = TB.x0 + 34, X1 = 978, Y0 = bas, Y1 = TB.y0 + 4;
+            const lMax = 1.12, tMax = 2.3;
             const px = (l) => X0 + (X1 - X0) * l / lMax, py = (T) => Y0 - (Y0 - Y1) * T / tMax;
             const kurva = [];
-            for (let i = 0; i <= 120; i++) { const l = 0.005 + (lMax - 0.005) * i / 120; kurva.push(`${px(l).toFixed(1)},${py(M.periodLiten(l)).toFixed(1)}`); }
+            for (let i = 0; i <= 120; i++) { const l = 0.005 + 1.045 * i / 120; kurva.push(`${px(l).toFixed(1)},${py(M.periodLiten(l)).toFixed(1)}`); }
             return (
                 <g fontFamily="'DM Sans', sans-serif">
-                    <text x={TB.x0} y={TB.y0 - 16} fontSize="12" fontWeight="700" letterSpacing="0.06em" fill="#5a6170">PERIODEN MOT LÄNGDEN</text>
+                    <text x={TB.x0} y={TB.y0 - 16} fontSize="12" fontWeight="700" letterSpacing="0.06em" fill="#5a6170">PERIODTIDEN MOT LÄNGDEN</text>
                     {[0.2, 0.4, 0.6, 0.8, 1.0].map((l) => (
                         <g key={l}><line x1={px(l)} y1={Y0} x2={px(l)} y2={Y0 + 5} stroke="#0f1620" /><text x={px(l)} y={Y0 + 19} fontSize="12" textAnchor="middle" fill="#0f1620">{fmt(l, 1)}</text></g>
                     ))}
@@ -558,16 +596,39 @@
                     <polygon points={`${X1 + 12},${Y0} ${X1 + 3},${Y0 - 4} ${X1 + 3},${Y0 + 4}`} fill="#0f1620" />
                     <line x1={X0} y1={Y0} x2={X0} y2={Y1 - 4} stroke="#0f1620" strokeWidth="1.6" />
                     <polygon points={`${X0},${Y1 - 10} ${X0 - 4},${Y1 - 1} ${X0 + 4},${Y1 - 1}`} fill="#0f1620" />
-                    <text x={X1 + 10} y={Y0 - 10} fontSize="13" textAnchor="end" fill="#0f1620"><tspan fontStyle="italic">l</tspan> (m)</text>
-                    <text x={X0 + 8} y={Y1 + 6} fontSize="13" fill="#0f1620"><tspan fontStyle="italic">T</tspan> (s)</text>
+                    <text x={X1 + 4} y={Y0 - 10} fontSize="14" textAnchor="middle" fill="#0f1620" fontStyle="italic">l</text>
+                    <text x={X1 + 4} y={Y0 + 19} fontSize="13" textAnchor="middle" fill="#0f1620">m</text>
+                    <text x={X0 + 9} y={Y1 + 3} fontSize="14" fill="#0f1620" fontStyle="italic">T</text>
+                    <text x={X0 - 9} y={Y1 + 3} fontSize="13" textAnchor="end" fill="#0f1620">s</text>
                     {modell && <polyline points={kurva.join(' ')} fill="none" stroke="#2563eb" strokeWidth="2" strokeDasharray="6 4" />}
-                    {modell && <text x={px(0.62)} y={py(M.periodLiten(0.62)) - 12} fontSize="12.5" fill="#2563eb">modellen</text>}
+                    {modell && <text x={px(0.68)} y={py(M.periodLiten(0.68)) + 30} fontSize="13" fill="#2563eb">modellen</text>}
                     {rader.map((r, i) => <circle key={i} cx={px(r.l)} cy={py(r.t10 / 10)} r="4.5" fill="#c8324a" stroke="#0f1620" strokeWidth="1" />)}
                 </g>
             );
         };
 
-        const Scen = ({ par, a, fas, tid, antal, rader, markerade, misstankta, stryk, steg, svar, diagram, modell }) => {
+        // Tabellen eller diagrammet som egen bild under pendeln (smal skärm).
+        const ExtraBild = ({ diagram, modell, rader, markerade, misstankta, stryk }) => (
+            <svg viewBox={diagram ? '656 318 338 232' : '656 324 338 224'} role="img" aria-label={diagram ? 'Diagram: periodtiden mot längden' : 'Tabell med mätningar'}>
+                {diagram ? <Diagram rader={rader.filter((r) => !r.struken)} modell={modell} bas={522} /> : <Tabell rader={rader} markerade={markerade} misstankta={misstankta} stryk={stryk} antal={5} bas={538} />}
+            </svg>
+        );
+
+        const Scen = ({ par, a, fas, tid, antal, rader, markerade, misstankta, stryk, steg, svar, diagram, modell, smal, las, satt }) => {
+            const svgRef = useRef(null);
+            const [drar, setDrar] = useState(false);
+            const k = smal ? 1.55 : 1;               // större text när scenen är smal
+            const bredd = smal ? 640 : VB_W, hojd = smal ? 716 : VB_H;
+            // Kulan går att dra: vinkeln ger utslaget och avståndet ger längden.
+            const dra = (e) => {
+                const svg = svgRef.current;
+                if (!svg || las) return;
+                const q = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+                const dx = Math.max(0, q.x - P.x), dy = Math.max(1, q.y - P.y);
+                const a0 = Math.min(40, Math.max(5, Math.round(Math.atan2(dx, dy) * 180 / Math.PI / 5) * 5));
+                const l = Math.min(1, Math.max(0.1, Math.round(Math.hypot(dx, dy) / S / 0.05) * 0.05));
+                satt({ a0, l: Math.round(l * 100) / 100 });
+            };
             const L = S * par.l;
             const bx = P.x + L * Math.sin(a), by = P.y + L * Math.cos(a);
             const r = kulRadie(par.m);
@@ -581,13 +642,13 @@
                 streck.push(<line key={d} x1={P.x + GR * Math.sin(v)} y1={P.y + GR * Math.cos(v)} x2={P.x + (GR - lang) * Math.sin(v)} y2={P.y + (GR - lang) * Math.cos(v)} stroke="#5a6170" strokeWidth="1.2" />);
             }
             return (
-                <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet">
+                <svg ref={svgRef} viewBox={`0 0 ${bredd} ${hojd}`} preserveAspectRatio="xMidYMid meet">
                     <defs>
                         <linearGradient id="bank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#b98a5a" /><stop offset="1" stopColor="#8f6439" /></linearGradient>
                         <radialGradient id="kula" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stopColor="#d9dde3" /><stop offset="0.55" stopColor="#8b939f" /><stop offset="1" stopColor="#4b525d" /></radialGradient>
                     </defs>
                     {/* bänken och stativet */}
-                    <rect x="0" y={BANK} width={640} height={VB_H - BANK} fill="url(#bank)" />
+                    <rect x="0" y={BANK} width={640} height={hojd - BANK} fill="url(#bank)" />
                     <line x1="0" y1={BANK} x2={640} y2={BANK} stroke="#6b4a2a" strokeWidth="2" />
                     <rect x="12" y={BANK - 14} width="120" height="14" rx="3" fill="#3f4650" />
                     <rect x="34" y="78" width="10" height={BANK - 92} fill="#6b7280" stroke="#3f4650" />
@@ -599,7 +660,7 @@
                     {streck}
                     <line x1={P.x} y1={P.y} x2={P.x} y2={P.y + L + 30} stroke="#5a6170" strokeWidth="1" strokeDasharray="4 4" />
                     {fas !== 'redo' && <line x1={P.x} y1={P.y} x2={sx} y2={sy} stroke="#c8324a" strokeWidth="1" strokeDasharray="3 4" opacity="0.7" />}
-                    <text x={P.x + 78 * Math.sin(a0) + 14} y={P.y + 78 * Math.cos(a0) + 4} fontSize="15" fill="#c8324a" fontFamily="'DM Sans', sans-serif">
+                    <text x={P.x + 78 * Math.sin(a0) + 14} y={P.y + 78 * Math.cos(a0) + 4 * k} fontSize={15 * k} fill="#c8324a" fontFamily="'DM Sans', sans-serif">
                         <tspan fontStyle="italic">α</tspan> = {fmt(par.a0, 0)}°
                     </text>
                     {/* måttlinjen för längden, till vänster om lodlinjen */}
@@ -609,28 +670,38 @@
                         <line x1={66} y1={P.y + 4} x2={78} y2={P.y + 4} />
                         <line x1={66} y1={P.y + L} x2={78} y2={P.y + L} />
                     </g>
-                    <text x={80} y={P.y + L / 2 + 5} fontSize="15" fill="#0f766e" fontFamily="'DM Sans', sans-serif">
-                        <tspan fontStyle="italic">l</tspan> = {fmt(par.l, 2)} m
+                    <text x={80} y={P.y + L / 2 + 5 * k} fontSize={15 * k} fill="#0f766e" fontFamily="'DM Sans', sans-serif">
+                        <tspan fontStyle="italic">l</tspan> = {fmt(par.l, 2)} m
                     </text>
                     {/* pendeln */}
                     <line x1={P.x} y1={P.y} x2={bx} y2={by} stroke="#0f1620" strokeWidth="1.6" />
                     <circle cx={bx} cy={by} r={r} fill="url(#kula)" stroke="#0f1620" strokeWidth="1.4" />
-                    <text x={bx} y={by + r + 17} fontSize="13" textAnchor="middle" fill="#0f1620" fontFamily="'DM Sans', sans-serif">{fmt(par.m, 0)} g</text>
+                    {!las && (
+                        <circle cx={bx} cy={by} r={smal ? 44 : 30} fill="transparent" className={`handtag ${drar ? 'drar' : ''}`}
+                                onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); setDrar(true); }}
+                                onPointerMove={(e) => { if (drar) dra(e); }}
+                                onPointerUp={() => setDrar(false)} onPointerCancel={() => setDrar(false)}>
+                            <title>Dra i kulan för att ändra utslaget och längden</title>
+                        </circle>
+                    )}
+                    <text x={bx} y={by + r + 4 + 13 * k} style={{ pointerEvents: 'none' }} fontSize={13.5 * k} textAnchor="middle" fill="#0f1620" fontFamily="'DM Sans', sans-serif">{fmt(par.m, 0)} g</text>
                     {/* stoppuret */}
-                    <g transform="translate(478 490)">
+                    <g transform={smal ? 'translate(200 596) scale(1.5)' : 'translate(478 490)'}>
                         <rect x="0" y="0" width="150" height="74" rx="12" fill="#1f2937" stroke="#0f1620" strokeWidth="2" />
                         <rect x="62" y="-9" width="26" height="10" rx="3" fill="#374151" />
                         <rect x="10" y="10" width="130" height="34" rx="5" fill="#d9f99d" />
-                        <text x="134" y="36" textAnchor="end" fontSize="24" fontFamily="'JetBrains Mono', monospace" fontWeight="600" fill="#1f2937">{fmt(tid, 2)}</text>
+                        <text x="134" y="36" textAnchor="end" fontSize="24" fontFamily="'JetBrains Mono', monospace" fontWeight="600" fill="#1f2937">{fmt(tid, 2)} s</text>
                         <text x="75" y="63" textAnchor="middle" fontSize="12" fill="#e5e7eb" fontFamily="'DM Sans', sans-serif">
                             {fas === 'mater' ? `svängning ${Math.min(10, antal + 1)} av 10` : fas === 'klar' ? 'tid för 10 svängningar' : 'stoppur'}
                         </text>
                     </g>
                     {/* flödesschemat och mätningarna */}
+                    {!smal && <g>
                     <rect x={650} y={56} width={344} height={246} rx="10" fill="rgba(255,255,255,0.45)" stroke="rgba(15,22,32,0.12)" />
                     <Flode steg={steg} svar={svar} />
                     <rect x={650} y={318} width={344} height={312} rx="10" fill="rgba(255,255,255,0.45)" stroke="rgba(15,22,32,0.12)" />
                     {diagram ? <Diagram rader={rader.filter((r) => !r.struken)} modell={modell} /> : <Tabell rader={rader} markerade={markerade} misstankta={misstankta} stryk={stryk} />}
+                    </g>}
                 </svg>
             );
         };
@@ -727,8 +798,15 @@
             const [bedomning, setBedomning] = useState(null);   // { svar: 'ja'|'nej', ratt, text, markerade }
             const [snabb, setSnabb] = useState(false);
             const [diagram, setDiagram] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
             const [, setFrame] = useState(0);
             const [gissa, setGissa] = useState(null);
             const [gSvar, setGSvar] = useState(null);
@@ -821,21 +899,21 @@
                     const r = rader[i];
                     return !r.struken && [b.liten.p, b.stor.p].some((p) => p.m === r.m && p.l === r.l && p.a0 === r.a0);
                 });
-                const vid = (g) => `${fmt(g.medel, 2)} s vid ${visaVarde(h.var, g.p[h.var])}${g.t.length > 1 ? ` (medelvärdet av ${g.t.length} mätningar)` : ''}`;
+                const vid = (g) => `${fmt(g.medel, 2)} s vid ${visaVarde(h.var, g.p[h.var])}${g.t.length > 1 ? ` (medelvärdet av ${g.t.length} mätningar)` : ''}`;
                 const lang = b.skillnad > 0 ? 'längre' : 'kortare';
-                let text = `Tiden för tio svängningar blev ${vid(b.liten)} och ${vid(b.stor)}. Med ${visaVarde(h.var, b.stor.p[h.var])} blev den ${fmt(Math.abs(b.skillnad), 2)} s ${lang}, och osäkerheten i skillnaden är ungefär ${fmt(3 * b.sigma, 2)} s. `;
+                let text = `Tiden för tio svängningar blev ${vid(b.liten)} och ${vid(b.stor)}. Med ${visaVarde(h.var, b.stor.p[h.var])} blev den ${fmt(Math.abs(b.skillnad), 2)} s ${lang}, och osäkerheten i skillnaden är ungefär ${fmt(3 * b.sigma, 2)} s. `;
                 if (stods) text += 'Skillnaden är större än osäkerheten, så mätningarna styrker hypotesen.';
-                else if (b.tydlig) text += 'Svängningstiden blev tydligt kortare, så mätningarna motbevisar hypotesen.';
+                else if (b.tydlig) text += 'Periodtiden blev tydligt kortare, så mätningarna motbevisar hypotesen.';
                 else text += 'Skillnaden är mindre än osäkerheten och kan inte skiljas från slumpen, så mätningarna styrker inte hypotesen.';
-                if (h.var === 'm' && !b.tydlig) text += ' Det stämmer med fysiken: en tyngre kula dras visserligen nedåt med större kraft, men den är också lika mycket svårare att sätta i rörelse. Därför blir accelerationen densamma.';
+                if (h.var === 'm' && !b.tydlig) text += ' Det stämmer med fysiken: en tyngre kula dras visserligen nedåt med större kraft, men den är också lika mycket svårare att sätta i rörelse. Därför svänger den lika fort som en lätt kula.';
                 if (h.var === 'a0') {
                     const a1 = b.liten.p.a0, a2 = b.stor.p.a0, proc = 100 * (M.period(b.liten.p.l, rad(a2)) / M.period(b.liten.p.l, rad(a1)) - 1);
-                    if (stods) text += ` Men effekten är liten: från ${fmt(a1, 0)}° till ${fmt(a2, 0)}° blir svängningstiden bara ${fmt(proc, 1)} % längre. Vid små utslag märks den knappt, och därför fungerar den enkla modellen bra just där.`;
-                    else text += ` Hypotesen kan ändå vara sann. Med ${fmt(a1, 0)}° och ${fmt(a2, 0)}° blir svängningstiden ${fmt(proc, 1)} % längre, och det är svårt att mäta. Mät flera gånger vid varje vinkel, använd ett långt snöre och jämför ett litet och ett stort utslag.`;
+                    if (stods) text += ` Men effekten är liten: från ${fmt(a1, 0)}° till ${fmt(a2, 0)}° blir periodtiden bara ${fmt(proc, 1)} % längre. Vid små utslag märks den knappt, och därför fungerar den enkla modellen bra just där.`;
+                    else text += ` Hypotesen kan ändå vara sann. Med ${fmt(a1, 0)}° och ${fmt(a2, 0)}° blir periodtiden ${fmt(proc, 1)} % längre, och det är svårt att mäta. Mät flera gånger vid varje vinkel, använd ett långt snöre och jämför ett litet och ett stort utslag.`;
                 }
                 if (h.var === 'l' && stods) {
                     const k = b.stor.p.l / b.liten.p.l;
-                    text += ` Med ${fmt(k, 1)} gånger så långt snöre blev tiden ungefär ${fmt(Math.sqrt(k), 2)} gånger så lång, och √${fmt(k, 1)} ≈ ${fmt(Math.sqrt(k), 2)}: svängningstiden växer med roten ur längden.`;
+                    text += ` Med ${fmt(k, 1)} gånger så långt snöre blev tiden ungefär ${fmt(Math.sqrt(k), 2)} gånger så lång, och √${fmt(k, 1)} ≈ ${fmt(Math.sqrt(k), 2)}: periodtiden växer med roten ur längden.`;
                 }
                 if (b.liten.t.length === 1 || b.stor.t.length === 1) text += ' Upprepa gärna mätningarna, så att du ser hur mycket de sprider sig.';
                 // flera rättvisa par som styrker samma hypotes: då är det en lag
@@ -843,9 +921,9 @@
                 const forra = status[hyp] && status[hyp].res === 'stods' ? status[hyp].par : [];
                 const par = stods ? Array.from(new Set([...forra, nyckel])) : [];
                 const lag = stods && par.length >= 2;
-                if (stods && !lag) text += ' Ett försök räcker inte för att göra hypotesen till en lag. Pröva den igen med andra värden.';
-                if (lag && h.var === 'l') text += ' Hypotesen har nu styrkts i flera försök. Sambandet att svängningstiden växer med roten ur längden är en lag: den beskriver hur pendeln beter sig. Newtons mekanik är teorin som förklarar varför.';
-                else if (lag) text += ' Hypotesen har nu styrkts i flera försök, och sambandet kan kallas en lag. En lag beskriver vad som händer, en teori förklarar varför.';
+                if (stods && !lag) text += ' Ett enda försök räcker inte för att lita på hypotesen. Pröva den igen med andra värden.';
+                if (lag && h.var === 'l') text += ' Hypotesen har nu styrkts i flera av dina försök. Att periodtiden växer med roten ur längden har stämt i väldigt många försök, och därför räknas sambandet som en lag: det beskriver vad som händer. Newtons mekanik är teorin som förklarar varför.';
+                else if (lag) text += ' Hypotesen har nu styrkts i flera av dina försök. Klarar den väldigt många prövningar kan den bli en del av en lag eller teori. En lag beskriver vad som händer, en teori förklarar varför.';
                 setBedomning({ svar: stods ? 'ja' : 'nej', lag, ratt, text: (ratt ? 'Rätt! ' : 'Inte riktigt. ') + text, markerade });
                 setStatus((s) => ({ ...s, [hyp]: { res, par } }));
             };
@@ -874,10 +952,10 @@
                 if (u.typ === 'forutsag') {
                     const T0 = M.period(u.bas.l, rad(u.bas.a0)), T1 = M.period(u.ny.l, rad(u.ny.a0));
                     const ord = { langre: 'längre', kortare: 'kortare', lika: 'ungefär lika lång' }[u.svar];
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Svängningstiden blir ${ord}: ${fmt(T0, 2)} s före och ${fmt(T1, 2)} s efter. `;
-                    if (u.v === 'm') text += 'Massan påverkar inte svängningstiden.';
-                    if (u.v === 'l') text += u.ny.l > u.bas.l ? 'Med dubbla längden blir svängningstiden ungefär 1,4 gånger så lång, eftersom tiden växer med roten ur längden.' : 'Med halva längden blir svängningstiden kortare, men inte hälften så lång. Den blir ungefär 0,7 gånger så lång, eftersom tiden växer med roten ur längden.';
-                    if (u.v === 'a0') text += `Att öka ett så litet utslag ändrar svängningstiden med mindre än en procent, ${fmt(100 * (T1 / T0 - 1), 2)} %.`;
+                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Periodtiden blir ${ord}: ${fmt(T0, 2)} s före och ${fmt(T1, 2)} s efter. `;
+                    if (u.v === 'm') text += 'Massan påverkar inte periodtiden.';
+                    if (u.v === 'l') text += u.ny.l > u.bas.l ? 'Med dubbla längden blir periodtiden ungefär 1,4 gånger så lång, eftersom tiden växer med roten ur längden.' : 'Med halva längden blir periodtiden kortare, men inte hälften så lång. Den blir ungefär 0,7 gånger så lång, eftersom tiden växer med roten ur längden.';
+                    if (u.v === 'a0') text += `Att öka ett så litet utslag ändrar periodtiden med mindre än en procent, ${fmt(100 * (T1 / T0 - 1), 2)} %.`;
                     setRader([]);
                     setKo([u.ny]);
                     setSnabb(true);
@@ -886,7 +964,7 @@
                     const andrade = ['m', 'l', 'a0'].filter((k) => u.bas[k] !== u.ny[k]);
                     text = ratt ? 'Rätt! ' : 'Inte riktigt. ';
                     text += u.fall === 'ratt'
-                        ? `Det är bara ${VARNAMN[u.v]} som skiljer sig, så en eventuell skillnad i svängningstid måste bero på ${VARNAMN[u.v]}.`
+                        ? `Det är bara ${VARNAMN[u.v]} som skiljer sig, så en eventuell skillnad i periodtid måste bero på ${VARNAMN[u.v]}.`
                         : u.fall === 'annan'
                         ? `${VARNAMN[u.v][0].toUpperCase() + VARNAMN[u.v].slice(1)} är densamma i båda pendlarna, och det är ${VARNAMN[andrade[0]]} som skiljer sig. Försöket säger ingenting om hypotesen.`
                         : `Både ${VARNAMN[andrade[0]]} och ${VARNAMN[andrade[1]]} skiljer sig. Då går det inte att veta vilken av dem som orsakade en eventuell skillnad.`;
@@ -922,7 +1000,7 @@
                 return (
                     <React.Fragment>
                         {r('Kulans massa', 'm', 50, 500, 50, 'g', 0)}
-                        {r('Snörets längd', 'l', 0.1, 1, 0.05, 'm', 2)}
+                        {r('Längd, <em>l</em>', 'l', 0.1, 1, 0.05, 'm', 2)}
                         {r('Utslag, <em>α</em>', 'a0', 5, 40, 5, '°', 0)}
                     </React.Fragment>
                 );
@@ -933,7 +1011,31 @@
                     <button className={`btn-toggle ${kl}`} onClick={() => { setRader([]); setBedomning(null); setKo([]); setFas('redo'); }} disabled={fas === 'mater'}>Töm tabellen</button>
                 </React.Fragment>
             );
+            // Steg 3, samma innehåll i sidopanelen och i helskärmens ruta (aldrig båda samtidigt)
+            const bedomRuta = () => {
+                const h = HYP.find((x) => x.id === hyp);
+                return (
+                    <React.Fragment>
+                        {!h || !h.var
+                            ? <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Välj först en hypotes som går att pröva.</p>
+                            : (
+                                <React.Fragment>
+                                    <p className="text-sm mb-1" style={{ color: 'var(--lab-ink)' }}>{h.text}</p>
+                                    <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Jämför skillnaden med hur mycket upprepade mätningar sprider sig. Stryk felmätningar först.</p>
+                                    <div className="flex gap-2">
+                                        <button className="btn-toggle flex-1" disabled={las || rader.length < 2} onClick={() => utvardera('ja')}>Ja</button>
+                                        <button className="btn-toggle flex-1" disabled={las || rader.length < 2} onClick={() => utvardera('nej')}>Nej</button>
+                                    </div>
+                                    {rader.length < 2 && <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-soft)' }}>Gör minst två mätningar först.</p>}
+                                </React.Fragment>
+                            )}
+                        {bedomning && <p className="text-sm mt-2" style={{ color: bedomning.ofullstandig ? 'var(--lab-ink)' : bedomning.ratt ? '#15803d' : 'var(--lab-accent)' }}>{bedomning.text}</p>}
+                    </React.Fragment>
+                );
+            };
+            // Verktygsrutan finns bara i helskärm: annars ligger allt i sidopanelen.
             const sceneToggles = () => {
+                if (!isFullscreen) return null;
                 if (!togglesOpen) return (
                     <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -947,30 +1049,32 @@
                         <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
                         </button>
-                        <div className="st-title">Inställningar</div>
+                        <div className="st-title">Hypotes</div>
+                        {HYP.map((h) => (
+                            <label key={h.id} title={h.text}><input type="radio" name="fs-hyp" checked={hyp === h.id} disabled={las && !gissa} onChange={() => valjHyp(h.id)} /><span>{h.kort}</span></label>
+                        ))}
+                        {info && <p className="text-xs" style={{ color: 'var(--lab-accent)' }}>{info}</p>}
+                        <div className="st-title mt">Reglage</div>
+                        <div className="st-sliders">{reglage(StSlider, true)}</div>
+                        <div className="st-actions">{knappar('')}</div>
+                        <div className="st-title mt">Visa</div>
                         <label><input type="checkbox" checked={diagram} onChange={() => setDiagram((x) => !x)} /><span>Visa diagrammet</span></label>
                         <label><input type="checkbox" checked={snabb} onChange={() => setSnabb((x) => !x)} /><span>Snabbspola</span></label>
-                        {isFullscreen && (
-                            <React.Fragment>
-                                <div className="st-title mt">Reglage</div>
-                                <div className="st-sliders">{reglage(StSlider, true)}</div>
-                                <div className="st-actions">{knappar('')}</div>
-                            </React.Fragment>
-                        )}
+                        <div className="st-title mt">Stöds hypotesen?</div>
+                        {bedomRuta()}
                     </div>
                 );
             };
 
-            const valdHyp = HYP.find((x) => x.id === hyp);
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Pröva en hypotes
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-1.1">Fysik nivå 1</a> / Pröva en hypotes
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Pröva en hypotes</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            En pendel svänger fram och tillbaka. Vad avgör hur lång tid en svängning tar? Välj en hypotes, pröva den med försök
+                            En pendel är en kula i ett snöre som svänger fram och tillbaka. Vad avgör hur lång tid en svängning tar? Välj en hypotes, pröva den med försök
                             och avgör om mätningarna stöder den. Ändra bara en sak åt gången, och upprepa mätningarna: ett stoppur i en människas
                             hand ger sällan exakt samma tid två gånger.
                         </p>
@@ -980,20 +1084,21 @@
                                 <div className="flex items-center gap-x-3">
                                     <Vbl label="Periodtid"><em>T</em></Vbl>
                                     <span className="fnum">=</span>
-                                    <Brak t={<Vbl label="Tid för tio svängningar"><Sub s="t" i="10" /></Vbl>} n={<span className="fnum">10</span>} />
+                                    <BrakEtikett over={<React.Fragment>Tid för tio<br />svängningar</React.Fragment>} t={<Sub s="t" i="10" />} n="10" />
                                 </div>
                                 <div className="text-base" style={{ color: 'var(--lab-ink-soft)', maxWidth: 560 }}>
-                                    Periodtiden <em>T</em> är svängningstiden: tiden för en hel svängning, fram och tillbaka. Ta tiden för tio svängningar och
+                                    Periodtiden <em>T</em> är tiden för en hel svängning, fram och tillbaka. Ta tiden för tio svängningar och
                                     dela med tio. Då delas också osäkerheten från din reaktionstid med tio.
                                 </div>
                             </div>
                         </div>
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                        <main className="huvudyta">
+                            <div className="yta-scen">
+                                <div className={`scene-wrap ${isFullscreen && togglesOpen ? 'med-panel' : ''}`} data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scen par={par} a={fas === 'redo' ? rad(par.a0) : pRef.current.a} fas={fas} tid={tRef.current} antal={Math.floor(pRef.current.t / M.period(par.l, rad(par.a0)))}
-                                          rader={rader} markerade={bedomning && bedomning.markerade} misstankta={misstankta} stryk={stryk} steg={steg} svar={bedomning && bedomning.svar} diagram={diagram} modell={modell} />
+                                          rader={rader} markerade={bedomning && bedomning.markerade} misstankta={misstankta} stryk={stryk} steg={steg} svar={bedomning && bedomning.svar} diagram={diagram} modell={modell} smal={smal} las={las} satt={satt} />
+                                    {smal && <div className="scen-extra"><ExtraBild diagram={diagram} modell={modell} rader={rader} markerade={bedomning && bedomning.markerade} misstankta={misstankta} stryk={stryk} /></div>}
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
@@ -1007,8 +1112,14 @@
                                         )}
                                     </button>
                                 </div>
+                                {smal && (
+                                    <div className="glass-card rounded-xl p-3 mt-3">
+                                        <svg viewBox="664 62 332 242" role="img" aria-label="Flödesschema över den naturvetenskapliga metoden" style={{ display: 'block', width: '100%' }}><Flode steg={steg} svar={bedomning && bedomning.svar} /></svg>
+                                    </div>
+                                )}
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Modellens antaganden: kulan hänger i ett lätt snöre och svänger utan luftmotstånd, och längden räknas till kulans mitt.
+                                    Dra i kulan för att ändra utslaget och längden. Utslaget <em>α</em> är vinkeln mellan snöret och lodlinjen när kulan
+                                    släpps. Modellens antaganden: kulan hänger i ett lätt snöre och svänger utan luftmotstånd, och längden räknas till kulans mitt.
                                     Stoppuret startas och stoppas av en människa, och reaktionstiden gör att varje mätning avviker någon tiondels sekund åt
                                     ena eller andra hållet. Det är mätosäkerhet. Ibland räknar man dessutom fel antal svängningar, och det är en felmätning:
                                     den avviker en hel periodtid och ska strykas.
@@ -1019,11 +1130,11 @@
                                         <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
                                             <div className="flex items-center gap-x-3">
                                                 <Vbl label="Periodtid"><em>T</em></Vbl><span className="fnum">=</span><span className="fnum">2π ·</span>
-                                                <span className="fnum" style={{ display: 'inline-flex', alignItems: 'center' }}>√<span style={{ borderTop: '1.5px solid currentColor', paddingTop: 2 }}><Brak t={<Vbl label="Längd"><em>l</em></Vbl>} n={<Vbl label="Tyngdfaktor"><em>g</em></Vbl>} /></span></span>
+                                                <BrakEtikett rot over="Längd" under="Tyngdfaktor" t={<em>l</em>} n={<em>g</em>} />
                                             </div>
                                             <p className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 520 }}>
-                                                Mätningarna stämmer med en modell där svängningstiden växer med roten ur längden{status.m && status.m.res !== 'stods' ? ' och inte beror på massan' : ''}:
-                                                fyra gånger så långt snöre ger dubbelt så lång tid. <em>g</em> är tyngdfaktorn, 9,82 N/kg. Modellen gäller för små utslag.
+                                                Mätningarna stämmer med en modell där periodtiden växer med roten ur längden{status.m && status.m.res !== 'stods' ? ' och inte beror på massan' : ''}:
+                                                fyra gånger så långt snöre ger dubbelt så lång tid. <em>g</em> är tyngdfaktorn, som anger hur stark tyngdkraften är: 9,82 N/kg. Modellen gäller för små utslag.
                                                 Den streckade kurvan i diagrammet visar modellen.
                                             </p>
                                         </div>
@@ -1031,7 +1142,7 @@
                                 )}
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="yta-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-1" style={{ textAlign: 'left' }}>Problemställning</div>
                                     <p className="text-sm mb-3" style={{ color: 'var(--lab-ink)' }}>Vad avgör hur lång tid en svängning tar för en pendel?</p>
@@ -1051,7 +1162,6 @@
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>2. Gör försöket</div>
                                     {!isFullscreen && reglage(Slider, false)}
-                                    {isFullscreen && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger i fullskärm.</p>}
                                     <div className="flex gap-2 mt-2">{knappar('flex-1')}</div>
                                     <label className="flex items-center gap-2 text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>
                                         <input type="checkbox" checked={snabb} onChange={() => setSnabb((x) => !x)} /> Snabbspola (sex gånger så fort)
@@ -1063,30 +1173,19 @@
 
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>3. Stöds hypotesen?</div>
-                                    {!valdHyp || !valdHyp.var
-                                        ? <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Välj först en hypotes som går att pröva.</p>
-                                        : (
-                                            <React.Fragment>
-                                                <p className="text-sm mb-1" style={{ color: 'var(--lab-ink)' }}>{valdHyp.text}</p>
-                                                <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Jämför skillnaden med hur mycket upprepade mätningar sprider sig. Stryk felmätningar först.</p>
-                                                <div className="flex gap-2">
-                                                    <button className="btn-toggle flex-1" disabled={las || rader.length < 2} onClick={() => utvardera('ja')}>Ja</button>
-                                                    <button className="btn-toggle flex-1" disabled={las || rader.length < 2} onClick={() => utvardera('nej')}>Nej</button>
-                                                </div>
-                                                {rader.length < 2 && <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-soft)' }}>Gör minst två mätningar först.</p>}
-                                            </React.Fragment>
-                                        )}
-                                    {bedomning && <p className="text-sm mt-2" style={{ color: bedomning.ofullstandig ? 'var(--lab-ink)' : bedomning.ratt ? '#15803d' : 'var(--lab-accent)' }}>{bedomning.text}</p>}
+                                    {!isFullscreen && bedomRuta()}
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            </div>
+                            <div className="yta-extra">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
                                     <div className="forsok-lista">
                                         {FORSOK.map((f) => <button key={f.id} className="forsok" disabled={las} onClick={() => korForsok(f)}>{f.namn}<span className="sub">{f.sub}</span></button>)}
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} av {poang.totalt} rätt{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
@@ -1100,8 +1199,8 @@
                                     {gissa && gissa.typ === 'forutsag' && (
                                         <div>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
-                                                En pendel har en kula på {fmt(gissa.bas.m, 0)} g, ett snöre på {fmt(gissa.bas.l, 2)} m och ett utslag på {fmt(gissa.bas.a0, 0)}°.
-                                                Nu {gissa.v === 'm' ? `byts kulan mot en på ${fmt(gissa.ny.m, 0)} g` : gissa.v === 'l' ? `görs snöret ${fmt(gissa.ny.l, 2)} m långt` : `släpps kulan från ${fmt(gissa.ny.a0, 0)}°`}. Hur blir svängningstiden?
+                                                En pendel har en kula på {fmt(gissa.bas.m, 0)} g, ett snöre på {fmt(gissa.bas.l, 2)} m och ett utslag på {fmt(gissa.bas.a0, 0)}°.
+                                                Nu {gissa.v === 'm' ? `byts kulan mot en på ${fmt(gissa.ny.m, 0)} g` : gissa.v === 'l' ? `görs snöret ${fmt(gissa.ny.l, 2)} m långt` : `släpps kulan från ${fmt(gissa.ny.a0, 0)}°`}. Hur blir periodtiden?
                                             </p>
                                             <div className="flex gap-2 mb-2">
                                                 {[['langre', 'Längre'], ['kortare', 'Kortare'], ['lika', 'Ungefär lika']].map(([k, n]) => (
@@ -1118,7 +1217,7 @@
                                             <table className="text-sm mb-2" style={{ color: 'var(--lab-ink)', width: '100%' }}>
                                                 <tbody>
                                                     {[gissa.bas, gissa.ny].map((p, i) => (
-                                                        <tr key={i}><td style={{ color: 'var(--lab-ink-soft)' }}>Pendel {i + 1}</td><td>{fmt(p.m, 0)} g</td><td>{fmt(p.l, 2)} m</td><td>{fmt(p.a0, 0)}°</td></tr>
+                                                        <tr key={i}><td style={{ color: 'var(--lab-ink-soft)' }}>Pendel {i + 1}</td><td>{fmt(p.m, 0)} g</td><td>{fmt(p.l, 2)} m</td><td>{fmt(p.a0, 0)}°</td></tr>
                                                     ))}
                                                 </tbody>
                                             </table>
@@ -1145,7 +1244,7 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>En hypotes ska gå att motbevisa</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    ”En tyngre kula ger en längre svängningstid” är en bra hypotes, eftersom ett försök kan visa att den är fel. Den är
+                                    ”En tyngre kula ger en längre periodtid” är en bra hypotes, eftersom ett försök kan visa att den är fel. Den är
                                     falsifierbar. En hypotes som ingen mätning kan motbevisa, som att pendeln vill tillbaka till mitten, går inte att pröva
                                     och hör inte hemma i naturvetenskapen.
                                 </p>
@@ -1171,14 +1270,14 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”En tyngre kula svänger långsammare.”</strong> Nej. Massan påverkar inte svängningstiden, så länge snöret är lätt och luftmotståndet litet.</li>
+                                <li><strong>”En tyngre kula svänger långsammare.”</strong> Nej. Massan påverkar inte periodtiden, så länge snöret är lätt och luftmotståndet litet.</li>
                                 <li><strong>”Ett försök som stöder hypotesen bevisar den.”</strong> Nej. Ett försök kan stödja en hypotes, men ett enda försök
-                                    kan räcka för att motbevisa den. Därför prövas en hypotes många gånger innan den blir en lag.</li>
+                                    kan räcka för att motbevisa den. Därför prövas en hypotes många gånger, på olika sätt.</li>
                                 <li><strong>”Olika värden betyder att någon har mätt fel.”</strong> Nej. Varje mätning har en osäkerhet. Upprepade mätningar
                                     ger värden som skiljer sig lite åt, och medelvärdet är säkrare än en enskild mätning. En felmätning är något annat: en miss,
                                     som att räkna elva svängningar i stället för tio.</li>
                                 <li><strong>”En teori är bara en gissning.”</strong> Så kan ordet användas i vardagsspråket, men inte i naturvetenskapen. Där är
-                                    en teori noggrant prövad och har inte motbevisats.</li>
+                                    en teori en förklaring som har prövats noggrant många gånger.</li>
                             </ul>
                         </details>
                     </div>

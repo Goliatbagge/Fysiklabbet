@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Svängningstid i fjäder — Fysiklabbet</title>
-    <meta name="description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen — och jämför med en vikt med halva amplituden för att se att periodtiden inte beror på amplituden.">
+    <meta name="description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen. Jämför med en vikt med halva amplituden och se att periodtiden inte beror på amplituden.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-svangningstid-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Svängningstid i fjäder — Fysik nivå 2">
-    <meta property="og:description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen — och jämför med en vikt med halva amplituden för att se att periodtiden inte beror på amplituden.">
+    <meta property="og:description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen. Jämför med en vikt med halva amplituden och se att periodtiden inte beror på amplituden.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-svangningstid-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Svängningstid i fjäder — Fysik nivå 2">
-    <meta name="twitter:description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen — och jämför med en vikt med halva amplituden för att se att periodtiden inte beror på amplituden.">
+    <meta name="twitter:description" content="En vikt som svänger i en spiralfjäder, med en y–t-graf där periodtiden markeras direkt i kurvan. Ändra massa, fjäderkonstant och amplitud och se hur T = 2π · √(m/k) styr svängningen. Jämför med en vikt med halva amplituden och se att periodtiden inte beror på amplituden.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -53,7 +53,14 @@
         /* Mobil: formeln får aldrig radbrytas — behåll EN rad och skrolla
            kortet i sidled i stället. Hint-chippen får inte täcka
            avläsningsrutan nere till höger. */
+        .fk-omega { display: contents; }
         @media (max-width: 600px) {
+            .fk-omega { display: none; }
+            /* helskärm: scenen överst och verktygen under, så att grafen syns
+               medan man drar i reglagen */
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) > svg {
+                height: 56vh !important; flex: 0 0 auto;
+            }
             .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
                             justify-content: flex-start;
                             -webkit-overflow-scrolling: touch; }
@@ -79,7 +86,8 @@
         .scene-wrap {
             position: relative;
             width: 100%;
-            height: 560px;
+            height: auto;
+            aspect-ratio: 820 / 540;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
@@ -88,7 +96,7 @@
             background: #f3eee4;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
-            width: 100vw; height: 100vh; border-radius: 0;
+            width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
 
@@ -235,21 +243,28 @@
         const AMIN = 0.02, AMAX = 0.25;      // amplitud A (m)
 
         // ── Scen-geometri (viewBox-koordinater) ──
-        const VBW = 820, VBH = 540;
+        // Två former: BRED (dator) med grafen till höger om fjädern, och SMAL
+        // (mobil) med grafen under, så att texten går att läsa på 390 px.
         const CEIL = 46;                     // takets y
-        const SX  = 190;                     // huvudfjäderns lodräta axel
-        const SX2 = 330;                     // jämförelsefjäderns axel
-        const PXM = 220;                     // pixlar per meter
         const L0 = 0.35;                     // fjäderns olastade längd (m)
-
-        // y–t-grafen
-        const GX0 = 445;                     // y-axelns läge
-        const GXEND = 792;                   // t-axelns pilspets
-        const PXS = 80;                      // pixlar per sekund
-        const TCURVE = (750 - GX0) / PXS;    // hur många sekunder kurvan ritas
-        const GCY = 330;                     // t-axelns y (elongation 0)
-        const GAMP = 62;                     // y-axelns halva höjd (px)
-        const DIMY = 418;                    // måttlinjen för periodtiden T
+        const PXS = 80;                      // pixlar per sekund i grafen
+        const BRED = {
+            VBW: 820, VBH: 540, PXM: 220,    // PXM = pixlar per meter
+            SX: 190, SX2: 330,               // fjädrarnas lodräta axlar
+            TAK0: 118, TAK1: 262, TAK2: 396, // takets kanter (TAK2 med två vikter)
+            EQX: 46, EQEND: 428,             // jämviktslinjens ändar
+            GX0: 445, GXEND: 792, GKURVA: 750,  // y-axeln, pilspetsen, kurvans slut
+            GCY: 330, GAMP: 62, DIMY: 418, FS: 14,
+        };
+        const SMAL = {
+            VBW: 380, VBH: 560, PXM: 190,
+            SX: 160, SX2: 290,
+            TAK0: 88, TAK1: 232, TAK2: 356,
+            EQX: 6, EQEND: 374,
+            GX0: 34, GXEND: 368, GKURVA: 338,
+            GCY: 444, GAMP: 58, DIMY: 522, FS: 16,
+        };
+        const smalSkarm = window.matchMedia('(max-width: 600px)');
 
         const fmt = (num, decimals = 1) => {
             if (!isFinite(num)) return '–';
@@ -381,10 +396,12 @@
                 <span className="fnum">2<em>π</em></span>
                 <span className="fnum">·</span>
                 <RotBrak topLbl="Massa" top={<em>m</em>} botLbl="Fjäderkonstant" bot={<em>k</em>} />
-                <span className="fnum" style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>|</span>
-                <Vbl label="Vinkelhastighet"><em>ω</em></Vbl>
-                <span className="fnum">=</span>
-                <RotBrak topLbl="Fjäderkonstant" top={<em>k</em>} botLbl="Massa" bot={<em>m</em>} />
+                <div className="fk-omega">
+                    <span className="fnum" style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>|</span>
+                    <Vbl label="Vinkelhastighet"><em>ω</em></Vbl>
+                    <span className="fnum">=</span>
+                    <RotBrak topLbl="Fjäderkonstant" top={<em>k</em>} botLbl="Massa" bot={<em>m</em>} />
+                </div>
             </div>
         );
 
@@ -400,6 +417,15 @@
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [, setTick] = useState(0);
+            const [smal, setSmal] = useState(smalSkarm.matches);
+            useEffect(() => {
+                const byt = () => setSmal(smalSkarm.matches);
+                smalSkarm.addEventListener('change', byt);
+                return () => smalSkarm.removeEventListener('change', byt);
+            }, []);
+            const { VBW, VBH, PXM, SX, SX2, TAK0, TAK1, TAK2, EQX, EQEND,
+                    GX0, GXEND, GKURVA, GCY, GAMP, DIMY, FS } = smal ? SMAL : BRED;
+            const TCURVE = (GKURVA - GX0) / PXS;     // hur många sekunder kurvan ritas
 
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
@@ -472,7 +498,7 @@
                     window.removeEventListener('pointermove', move);
                     window.removeEventListener('pointerup', up);
                 };
-            }, [eqHook, A]);
+            }, [eqHook, A, PXM]);
 
             // ── Fullskärm ──
             useEffect(() => {
@@ -522,7 +548,7 @@
             const coilW = 14 + 11 * (k - KMIN) / (KMAX - KMIN);
             const springW = 1.8 + 1.4 * (k - KMIN) / (KMAX - KMIN);
             const primaryLabel = running ? 'Pausa' : 'Fortsätt';
-            const ceilR = show.jmf ? 396 : 262;      // takets högerkant
+            const ceilR = show.jmf ? TAK2 : TAK1;      // takets högerkant
 
             // ── Inställningsrutan uppe till höger på scenen — hopfällbar, och
             // i fullskärm bor reglagen och styrknapparna här i stället för i
@@ -591,7 +617,7 @@
             // ── Scenen ──
             const scene = () => {
                 const ceilHatch = [];
-                for (let x = 126; x <= ceilR; x += 12) {
+                for (let x = TAK0 + 8; x <= ceilR; x += 12) {
                     ceilHatch.push(<line key={x} x1={x} y1={CEIL} x2={x - 8} y2={CEIL - 8}
                                          stroke={COL.ink} strokeWidth="1" strokeLinecap="round" />);
                 }
@@ -623,24 +649,24 @@
                         <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
 
                         {/* Tak med snedstreck */}
-                        <line x1="118" y1={CEIL} x2={ceilR + 3} y2={CEIL} stroke={COL.ink} strokeWidth="2.2" />
+                        <line x1={TAK0} y1={CEIL} x2={ceilR + 3} y2={CEIL} stroke={COL.ink} strokeWidth="2.2" />
                         {ceilHatch}
 
                         {/* Jämviktsläget */}
                         {show.eq && (
                             <g>
-                                <line x1="60" y1={eqCY} x2="428" y2={eqCY}
+                                <line x1={EQX} y1={eqCY} x2={EQEND} y2={eqCY}
                                       stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="6 5" />
                                 {/* etiketten staplad i två rader i fri yta till vänster,
                                     så att den aldrig hamnar bakom den svängande vikten */}
-                                <text x="60" y={eqCY - 23} fontSize="13" fill="var(--lab-ink-muted, #5a6170)">Jämviktsläge</text>
-                                <text x="60" y={eqCY - 7} fontSize="13" fill="var(--lab-ink-muted, #5a6170)">(<tspan fontStyle="italic">y</tspan> = 0)</text>
+                                <text x={EQX} y={eqCY - 9 - FS} fontSize={FS} fill={COL.ink}>{smal ? 'Jämvikt' : 'Jämviktsläge'}</text>
+                                <text x={EQX} y={eqCY - 7} fontSize={FS} fill={COL.ink}>(<tspan fontStyle="italic">y</tspan> = 0)</text>
                             </g>
                         )}
 
                         {/* Etiketter ovanför taket när jämförelsevikten visas */}
                         {show.jmf && (
-                            <g fontSize="12.5" fill="var(--lab-ink-muted, #5a6170)">
+                            <g fontSize={FS} fill={COL.ink}>
                                 <text x={SX} y="28" textAnchor="middle">Amplitud <tspan fontStyle="italic">A</tspan></text>
                                 <text x={SX2} y="28" textAnchor="middle">Amplitud <tspan fontStyle="italic">A</tspan>/2</text>
                             </g>
@@ -671,7 +697,7 @@
                                   fill={COL.vikt} stroke={COL.viktK} strokeWidth="2" />
                             <line x1={SX - WW / 2 + 8} y1={hookY + 8} x2={SX + WW / 2 - 8} y2={hookY + 8}
                                   stroke="rgba(255,255,255,0.45)" strokeWidth="2" strokeLinecap="round" />
-                            <text x={SX} y={hookY + WH / 2 + 5} textAnchor="middle" fontSize="13"
+                            <text x={SX} y={hookY + WH / 2 + 5} textAnchor="middle" fontSize={FS}
                                   fill="#12365c" style={{ pointerEvents: 'none' }}>
                                 {fmt(m * 1000, 0)} g
                             </text>
@@ -692,12 +718,18 @@
                                 <polygon points={`${GXEND},${GCY} ${GXEND - 9},${GCY - 3.6} ${GXEND - 9},${GCY + 3.6}`} fill={COL.axel} />
                                 <line x1={GX0} y1={GCY + GAMP} x2={GX0} y2={GCY - GAMP} stroke={COL.axel} strokeWidth="1.6" />
                                 <polygon points={`${GX0},${GCY - GAMP} ${GX0 - 3.6},${GCY - GAMP + 9} ${GX0 + 3.6},${GCY - GAMP + 9}`} fill={COL.axel} />
-                                <text x={GX0} y={GCY - GAMP - 11} textAnchor="middle" fontSize="13" fill={COL.ink}>
-                                    <tspan fontStyle="italic">y</tspan> (m)
-                                </text>
-                                <text x={GXEND - 2} y={GCY + 20} textAnchor="end" fontSize="13" fill={COL.ink}>
-                                    <tspan fontStyle="italic">t</tspan> (s)
-                                </text>
+                                {/* storheten på ena sidan om axeln, enheten på den andra */}
+                                <text x={GX0 + 9} y={GCY - GAMP + 5} fontSize={FS} fontStyle="italic" fill={COL.ink}>y</text>
+                                <text x={GX0 - 9} y={GCY - GAMP + 5} textAnchor="end" fontSize={FS} fill={COL.ink}>m</text>
+                                <text x={GXEND - 2} y={GCY - 9} textAnchor="end" fontSize={FS} fontStyle="italic" fill={COL.ink}>t</text>
+                                <text x={GXEND - 2} y={GCY + 6 + FS} textAnchor="end" fontSize={FS} fill={COL.ink}>s</text>
+                                {[1, 2, 3].map(t => (
+                                    <g key={t}>
+                                        <line x1={GX0 + t * PXS} y1={GCY - 4} x2={GX0 + t * PXS} y2={GCY + 4} stroke={COL.ink} strokeWidth="1.3" />
+                                        <text x={GX0 + t * PXS} y={GCY - GAMP + 5} textAnchor="middle" fontSize={FS} fill={COL.ink}>{t}</text>
+                                        <line x1={GX0 + t * PXS} y1={GCY - GAMP + 11} x2={GX0 + t * PXS} y2={GCY - 4} stroke="rgba(15,22,32,0.16)" strokeWidth="1" />
+                                    </g>
+                                ))}
 
                                 {/* punkterna som följer svängningen (döljs medan man
                                     drar i vikten — kurvan uppdateras först vid släpp) */}
@@ -723,12 +755,12 @@
                                         <polygon points={`${dimX2},${DIMY} ${dimX2 - 8},${DIMY - 3.4} ${dimX2 - 8},${DIMY + 3.4}`} fill={COL.period} />
                                         {dimLabelMid ? (
                                             <text x={(GX0 + dimX2) / 2} y={DIMY + 20} textAnchor="middle"
-                                                  fontSize="14" fill={COL.period}>
+                                                  fontSize={FS + 1} fill={COL.period}>
                                                 <tspan fontStyle="italic">T</tspan> = {fmt(T, 2)}{' '}s
                                             </text>
                                         ) : (
                                             <text x={dimX2 + 10} y={DIMY + 5} textAnchor="start"
-                                                  fontSize="14" fill={COL.period}>
+                                                  fontSize={FS + 1} fill={COL.period}>
                                                 <tspan fontStyle="italic">T</tspan> = {fmt(T, 2)}{' '}s
                                             </text>
                                         )}
@@ -753,15 +785,14 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Svängningstid i fjäder
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.4">Fysik nivå 2</a> / Svängningstid i fjäder
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Svängningstid i fjäder</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
                             Hur lång tid tar en svängning för en vikt som hänger i en fjäder? Periodtiden beror
-                            <strong> enbart</strong> på viktens massa <em>m</em> och på fjäderkonstanten <em>k</em> —
-                            den beror <strong>inte</strong> på svängningens amplitud. Ändra <em>m</em>, <em>k</em> och
-                            amplituden <em>A</em> med reglagen (eller dra i vikten och släpp) och läs av periodtiden
-                            <em> T</em> i grafen.
+                            <strong> bara</strong> på viktens massa <em>m</em> och fjäderkonstanten <em>k</em>. Den
+                            beror <strong>inte</strong> på amplituden <em>A</em>. Pröva själv: ändra ett reglage i
+                            taget, eller dra i vikten och släpp den. Läs av periodtiden <em>T</em> i grafen.
                         </p>
 
                         <FormulaCard />
@@ -779,7 +810,7 @@
                                         <span className="si-val">{fmt(f, 2)} Hz</span>
                                     </div>
 
-                                    <div className="scene-hint">Ta tag i vikten, dra och släpp — eller styr amplituden med reglaget</div>
+                                    <div className="scene-hint">Dra i vikten och släpp den</div>
                                     {sceneToggles()}
 
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -801,13 +832,13 @@
                             <div className="lg:w-2/5 order-2">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <Slider label="Massa (<em>m</em>)"
-                                            sub="Tyngre vikt svänger långsammare — och fjädern töjs mer i jämviktsläget."
+                                            sub="Större massa ger längre periodtid. Jämviktsläget hamnar längre ner."
                                             value={m} min={MMIN} max={MMAX} step={0.01} unit="kg" onChange={setM} decimals={2} />
                                     <Slider label="Fjäderkonstant (<em>k</em>)"
-                                            sub="Ju styvare fjäder (större <em>k</em>), desto kortare periodtid."
+                                            sub="Styvare fjäder (större <em>k</em>) ger kortare periodtid."
                                             value={k} min={KMIN} max={KMAX} step={1} unit="N/m" onChange={setK} decimals={0} />
                                     <Slider label="Amplitud (<em>A</em>)"
-                                            sub="Hur långt från jämviktsläget vikten släpps. Påverkar <strong>inte</strong> periodtiden!"
+                                            sub="Hur långt från jämviktsläget vikten släpps. Påverkar <strong>inte</strong> periodtiden."
                                             value={A} min={AMIN} max={AMAX} step={0.01} unit="m" onChange={setA} decimals={2} />
                                     <div className="flex gap-2 mt-1">
                                         <button className="btn-toggle flex-1" onClick={() => setRunning(r => !r)}>{primaryLabel}</button>
@@ -848,9 +879,8 @@
                                         <Readout label="Förlängning i jämvikt Δ<em>l</em>" value={fmt(dl0, 2)} unit="m" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Periodtiden beror bara på <em>m</em> och <em>k</em> — inte på amplituden <em>A</em>.
-                                        Slå på <span style={{ color: COL.jmf, fontWeight: 600 }}>jämförelsevikten</span> uppe
-                                        till höger och se att båda vikterna svänger i takt, fast utslagen är olika stora.
+                                        Slå på <span style={{ color: COL.jmf, fontWeight: 600 }}>jämförelsevikten</span>. De två
+                                        vikterna svänger i takt, fast amplituderna är olika stora.
                                     </div>
                                 </div>
                             </div>
@@ -859,27 +889,27 @@
                         {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Tyngre vikt — längre periodtid</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Större massa ger längre periodtid</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Periodtiden växer med roten ur massan, <em>T</em> ∝ √<em>m</em>. En fyra gånger så
-                                    tung vikt ger alltså dubbelt så lång periodtid — inte fyra gånger så lång. Dra i
-                                    massareglaget och se hur kurvan i grafen sträcks ut.
+                                    Massan står under ett rottecken. Fyra gånger så stor massa ger därför dubbelt så
+                                    lång periodtid, inte fyra gånger så lång. Ändra massan från 0,10&nbsp;kg till
+                                    0,40&nbsp;kg och se hur kurvan i grafen dras ut.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Styvare fjäder — kortare periodtid</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Styvare fjäder ger kortare periodtid</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Fjäderkonstanten står under bråkstrecket: <em>T</em> ∝ 1/√<em>k</em>. En styvare
-                                    fjäder drar tillbaka vikten med större kraft, så svängningen går snabbare — en
-                                    fyra gånger så styv fjäder halverar periodtiden.
+                                    En styvare fjäder drar tillbaka vikten med större kraft, så svängningen går
+                                    fortare. Fjäderkonstanten står i nämnaren under rottecknet. En fyra gånger så
+                                    styv fjäder ger därför hälften så lång periodtid.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Amplituden spelar ingen roll</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Större amplitud betyder längre väg per svängning — men också större återförande
-                                    kraft och högre fart. Effekterna tar ut varandra exakt, så periodtiden blir
-                                    densamma. Testa med jämförelsevikten som svänger med halva amplituden!
+                                    Med dubbelt så stor amplitud blir vägen dubbelt så lång. Men kraften mot
+                                    jämviktsläget blir också dubbelt så stor, och vikten får dubbelt så stor fart.
+                                    Därför tar svängningen lika lång tid.
                                 </p>
                             </div>
                         </div>
@@ -889,21 +919,15 @@
                                 <span>Var kommer formeln ifrån?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                Från avsnitt 1.3 vet vi redan att periodtiden och vinkelhastigheten hänger ihop:
-                                <span style={{ whiteSpace: 'nowrap' }}> <em>T</em> = 2<em>π</em>/<em>ω</em></span>. Det
-                                som behövs är alltså ett uttryck för <em>ω</em>. Den resulterande kraften i en
-                                fjädersvängning ger en acceleration enligt Newtons
-                                andra lag, <span style={{ whiteSpace: 'nowrap' }}><em>F</em><sub>R</sub> = <em>m</em>&thinsp;·&thinsp;<em>a</em></span>.
-                                I en harmonisk svängning är accelerationen i varje läge
-                                <span style={{ whiteSpace: 'nowrap' }}> <em>a</em> = −<em>ω</em>²&thinsp;·&thinsp;<em>y</em></span>, och
-                                sedan tidigare vet vi att den resulterande kraften i varje läge är
-                                <span style={{ whiteSpace: 'nowrap' }}> <em>F</em><sub>R</sub> = −<em>k</em>&thinsp;·&thinsp;<em>y</em></span>.
-                                Sätter vi de två uttrycken lika och dividerar med −<em>y</em> får vi
-                                <span style={{ whiteSpace: 'nowrap' }}> <em>m</em>&thinsp;·&thinsp;<em>ω</em>² = <em>k</em></span>, det
-                                vill säga <span style={{ whiteSpace: 'nowrap' }}><em>ω</em> = √(<em>k</em>/<em>m</em>)</span>. Insatt
-                                i <span style={{ whiteSpace: 'nowrap' }}><em>T</em> = 2<em>π</em>/<em>ω</em></span> ger det
-                                formeln <span style={{ whiteSpace: 'nowrap' }}><em>T</em> = 2<em>π</em>&thinsp;·&thinsp;√(<em>m</em>/<em>k</em>)</span>.
-                                Hela härledningen finns steg för steg i teorigenomgången för avsnitt 2.4.
+                                Vi räknar uppåt som positiv riktning. I varje läge är den resulterande kraften
+                                <span style={{ whiteSpace: 'nowrap' }}><em>F</em><sub>R</sub> = −<em>k</em>&thinsp;·&thinsp;<em>y</em></span> och accelerationen
+                                <span style={{ whiteSpace: 'nowrap' }}><em>a</em> = −<em>ω</em>²&thinsp;·&thinsp;<em>y</em></span>. Vi sätter in dem i Newtons andra
+                                lag, <span style={{ whiteSpace: 'nowrap' }}><em>F</em><sub>R</sub> = <em>m</em>&thinsp;·&thinsp;<em>a</em></span>, och dividerar båda
+                                led med −<em>y</em>. Då får vi
+                                <span style={{ whiteSpace: 'nowrap' }}><em>k</em> = <em>m</em>&thinsp;·&thinsp;<em>ω</em>²</span>. Elongationen <em>y</em> har
+                                försvunnit, så amplituden spelar ingen roll. Med sambandet
+                                <span style={{ whiteSpace: 'nowrap' }}><em>ω</em> = 2π/<em>T</em></span> ger det formeln för periodtiden. Hela härledningen
+                                finns steg för steg i <a href="katalog.html?id=fy2-2.4" style={{ textDecoration: 'underline' }}>teorigenomgången</a>.
                             </p>
                         </details>
 
@@ -912,9 +936,9 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Större amplitud ger längre periodtid."</strong> Nej — amplituden finns inte med i formeln. Vikten hinner den längre vägen exakt lika fort eftersom kraften (och farten) också blir större. Jämförelsevikten visar det direkt.</li>
-                                <li><strong>"Tyngdkraften ingår i formeln."</strong> Nej — tyngdfaktorn <em>g</em> påverkar bara <em>var</em> jämviktsläget hamnar, inte periodtiden. Samma vikt i samma fjäder svänger lika fort på månen som på jorden. (Jämför med den plana pendeln i avsnitt 2.5, där <em>g</em> faktiskt ingår.)</li>
-                                <li><strong>"Dubbel massa ger dubbel periodtid."</strong> Nej — periodtiden växer med <strong>roten ur</strong> massan: dubbel massa ger √2 ≈ 1,4 gånger så lång periodtid. Först fyrdubblad massa dubblar periodtiden.</li>
+                                <li><strong>”Större amplitud ger längre periodtid.”</strong> Nej, amplituden finns inte med i formeln. Vikten har längre väg att svänga men får också större fart. Jämförelsevikten visar det.</li>
+                                <li><strong>”Tyngdkraften ingår i formeln.”</strong> Nej, tyngdkraften bestämmer bara var jämviktsläget hamnar. Samma vikt i samma fjäder har samma periodtid på månen som på jorden. För en pendel är det annorlunda. Där ingår tyngdaccelerationen <em>g</em>.</li>
+                                <li><strong>”Dubbelt så stor massa ger dubbelt så lång periodtid.”</strong> Nej, massan står under ett rottecken. Dubbelt så stor massa ger bara √2&nbsp;≈&nbsp;1,4 gånger så lång periodtid. Massan måste bli fyra gånger så stor för att periodtiden ska fördubblas.</li>
                             </ul>
                         </details>
                     </div>

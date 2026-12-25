@@ -50,8 +50,18 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
                 text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        /* På mobilen visas bara försöket i scenen, med större text. Diagrammen ligger under. */
+        .scen-smal text[font-size="10"] { font-size: 15px; }
+        .scen-smal text[font-size="11"], .scen-smal text[font-size="12"] { font-size: 21px; }
+        .scen-smal text[font-size="13"], .scen-smal text[font-size="14"], .scen-smal text[font-size="15"] { font-size: 23px; }
+        .scen-smal text[font-size="18"] { font-size: 27px; }
+        .scen-smal tspan[font-size="11"], .scen-smal tspan[font-size="10"] { font-size: 16px; }
+        .scen-smal tspan[font-size="12.24"] { font-size: 18px; }
+        .scen-smal .dia, .diagram-smal > g > :not(.dia) { display: none; }
+        .diagram-smal { display: block; width: 100%; max-height: 380px; margin-top: 10px;
+                        background: #f3ecdf; border: 1px solid var(--lab-line, rgba(15,22,32,0.14)); border-radius: 4px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -87,6 +97,13 @@
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
@@ -198,6 +215,10 @@
         .remsor button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
         .remsor button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); border-color: var(--lab-ink, #0f1620); }
         .remsor button:disabled { opacity: 0.5; cursor: not-allowed; }
+        /* Bred skärm utanför helskärm: visningsvalen på en rad, så att de inte skymmer manometerns skala */
+        @media (min-width: 1024px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) .scene-toggles { flex-direction: row; align-items: center; gap: 12px; max-width: none; padding-top: 6px; padding-bottom: 6px; }
+        }
     </style>
 </head>
 <body class="lab-sim">
@@ -437,7 +458,7 @@
         const COL = {
             ink:   '#0f1620',
             soft:  'rgba(15,22,32,0.7)',
-            tyngd: '#7c3aed',
+            tyngd: '#c8324a',
             kraft: '#2563c9',
             olja:  '#2563c9',
             grans: '#c8324a',
@@ -562,7 +583,7 @@
         // ════════════════════════════════════════════════════════
         //  SCENEN: TRYCKSONDEN
         // ════════════════════════════════════════════════════════
-        const SondScen = ({ k, vatska, h, sx, rikt, show, dolj, setH, setSx, svgRef }) => {
+        const SondScen = ({ smal, k, vatska, h, sx, rikt, show, dolj, setH, setSx, svgRef }) => {
             const rho = M.VATSKOR[vatska].rho;
             const p = M.tryck(rho, h);
             const yta = ytaY(k);
@@ -646,25 +667,25 @@
 
                     {/* djupskalan och djupet */}
                     {skala}
-                    <text x={k.x0 - 20} y={yta - 10} textAnchor="end" fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">{k === KAR.akvarium ? 'cm' : 'm'}</text>
+                    <text x={k.x0 - 20} y={yta - (smal ? 20 : 10)} textAnchor="end" fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">{k === KAR.akvarium ? 'cm' : 'm'}</text>
                     <line x1={k.x0 - 4} y1={cy} x2={k.x0 + 2} y2={cy} stroke={COL.pelare} strokeWidth="2" />
                     <polygon points={`${k.x0 - 4},${cy} ${k.x0 - 12},${cy - 5} ${k.x0 - 12},${cy + 5}`} fill={COL.pelare} />
-                    <text x={k.x0 - 46} y={cy + 4} textAnchor="end" fontSize="14" fontWeight="600" fill={COL.pelare} fontFamily="Poppins, sans-serif">
+                    <text x={!smal ? k.x0 - 46 : k === KAR.akvarium ? k.x0 + 16 : k.x0 - 56} y={smal && k === KAR.akvarium ? k.botten - 14 : cy + (smal ? 8 : 4)} textAnchor={smal && k === KAR.akvarium ? 'start' : 'end'} fontSize="14" fontWeight="600" fill={COL.pelare} fontFamily="Poppins, sans-serif">
                         <tspan fontStyle="italic">h</tspan> = {k === KAR.akvarium ? `${fmt(h * 100, 0)} cm` : `${fmt(h, 1)} m`}
                     </text>
 
                     {/* manometern eller tryckmätaren */}
                     {k === KAR.akvarium ? (
                         <g>
-                            <rect x="602" y="100" width="172" height="468" rx="4" fill="#f4efe4" stroke="#b8a888" strokeWidth="1.2" />
+                            <rect x="602" y="100" width={smal ? 186 : 172} height="468" rx="4" fill="#f4efe4" stroke="#b8a888" strokeWidth="1.2" />
                             {Array.from({ length: 61 }, (_, i) => {
                                 const cm = i - 30, y = MAN.vila - cm * 0.01 * k.S / 2 * 2;
                                 if (y < 112 || y > MAN.botten) return null;
                                 const lang = cm % 10 === 0, mellan = cm % 5 === 0;
                                 return (
                                     <g key={i}>
-                                        <line x1="742" y1={y} x2={lang ? 758 : mellan ? 753 : 749} y2={y} stroke="#6b7280" strokeWidth="1" />
-                                        {lang && <text x="762" y={y + 4} fontSize="11" fill={COL.soft} fontFamily="Poppins, sans-serif">{fmt(Math.abs(cm), 0)}</text>}
+                                        <line x1="740" y1={y} x2={lang ? 754 : mellan ? 750 : 746} y2={y} stroke="#6b7280" strokeWidth="1" />
+                                        {lang && <text x="757" y={y + 4} fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">{fmt(Math.abs(cm), 0)}</text>}
                                     </g>
                                 );
                             })}
@@ -682,7 +703,7 @@
                             )}
                             {dolj && <text x="688" y="330" textAnchor="middle" fontSize="40" fontWeight="700" fill={COL.grans} fontFamily="Poppins, sans-serif">?</text>}
                             <text x="688" y="94" textAnchor="middle" fontSize="13" fill={COL.soft} fontFamily="Poppins, sans-serif">U-rörsmanometer</text>
-                            <text x="688" y="561" textAnchor="middle" fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">färgat vatten, skala i cm</text>
+                            <text x="688" y="561" textAnchor="middle" display={smal ? 'none' : undefined} fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">färgat vatten, skala i cm</text>
                         </g>
                     ) : (
                         <g>
@@ -692,7 +713,7 @@
                                 const a = (-130 + 260 * kp / 140) * Math.PI / 180;
                                 return <text key={kp} x={680 + Math.sin(a) * 40} y={330 - Math.cos(a) * 40 + 4} textAnchor="middle" fontSize="10" fill={COL.soft} fontFamily="Poppins, sans-serif">{kp}</text>;
                             })}
-                            <text x="680" y="358" textAnchor="middle" fontSize="11" fill={COL.soft} fontFamily="Poppins, sans-serif">kPa</text>
+                            <text x="680" y="358" textAnchor="middle" display={smal ? 'none' : undefined} fontSize="11" fill={COL.soft} fontFamily="Poppins, sans-serif">kPa</text>
                             <text x="680" y="412" textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.ink} fontFamily="Poppins, sans-serif">{dolj ? '?' : fmtP(p)}</text>
                             <text x="680" y="434" textAnchor="middle" fontSize="12" fill={COL.soft} fontFamily="Poppins, sans-serif">vätsketryck</text>
                         </g>
@@ -715,20 +736,22 @@
                     )}
 
                     {/* p–h-diagrammet: trycket växer linjärt med djupet */}
-                    <g fontFamily="Poppins, sans-serif">
+                    <g className="dia" fontFamily="Poppins, sans-serif">
                         <text x={D.x0} y={D.y1 - 22} fontSize="13" fontWeight="600" fill={COL.ink}>Vätsketrycket och djupet</text>
                         <line x1={D.x0} y1={D.y0} x2={D.x1 + 6} y2={D.y0} stroke={COL.ink} strokeWidth="1.3" />
                         <polygon points={`${D.x1 + 10},${D.y0} ${D.x1 + 2},${D.y0 - 4} ${D.x1 + 2},${D.y0 + 4}`} fill={COL.ink} />
                         <line x1={D.x0} y1={D.y0} x2={D.x0} y2={D.y1 - 6} stroke={COL.ink} strokeWidth="1.3" />
                         <polygon points={`${D.x0},${D.y1 - 10} ${D.x0 - 4},${D.y1 - 2} ${D.x0 + 4},${D.y1 - 2}`} fill={COL.ink} />
-                        <text x={D.x0 + 8} y={D.y1 - 2} fontSize="12" fill={COL.soft}><tspan fontStyle="italic">p</tspan> ({k === KAR.akvarium ? 'Pa' : 'kPa'})</text>
-                        <text x={D.x1} y={D.y0 + 32} textAnchor="end" fontSize="12" fill={COL.soft}><tspan fontStyle="italic">h</tspan> ({k === KAR.akvarium ? 'cm' : 'm'})</text>
+                        <text x={D.x0 + 8} y={D.y1 - 3} fontSize="14" fontStyle="italic" fill={COL.ink}>p</text>
+                        <text x={D.x0 - 7} y={D.y1 - 11} textAnchor="end" fontSize="12" fill={COL.soft}>kPa</text>
+                        <text x={D.x1 + 8} y={D.y0 - 9} textAnchor="middle" fontSize="14" fontStyle="italic" fill={COL.ink}>h</text>
+                        <text x={D.x1 + 10} y={D.y0 + 31} textAnchor="end" fontSize="12" fill={COL.soft}>{k === KAR.akvarium ? 'cm' : 'm'}</text>
                         {[0.5, 1].map((fr) => (
                             <g key={fr}>
                                 <line x1={D.x0 - 4} y1={dy(pMaxD * fr)} x2={D.x0} y2={dy(pMaxD * fr)} stroke={COL.ink} strokeWidth="1" />
-                                <text x={D.x0 - 6} y={dy(pMaxD * fr) + 4} textAnchor="end" fontSize="10" fill={COL.soft}>{k === KAR.akvarium ? fmt(pMaxD * fr, 0) : fmt(pMaxD * fr / 1000, 0)}</text>
+                                <text x={D.x0 - 6} y={dy(pMaxD * fr) + 4} textAnchor="end" fontSize="12" fill={COL.soft}>{fmt(pMaxD * fr / 1000, k === KAR.akvarium && fr < 1 ? 1 : 0)}</text>
                                 <line x1={dx(hMaxD * fr)} y1={D.y0} x2={dx(hMaxD * fr)} y2={D.y0 + 4} stroke={COL.ink} strokeWidth="1" />
-                                <text x={dx(hMaxD * fr)} y={D.y0 + 15} textAnchor="middle" fontSize="10" fill={COL.soft}>{k === KAR.akvarium ? fmt(hMaxD * fr * 100, 0) : fmt(hMaxD * fr, 1)}</text>
+                                <text x={dx(hMaxD * fr)} y={D.y0 + 16} textAnchor="middle" fontSize="12" fill={COL.soft}>{k === KAR.akvarium ? fmt(hMaxD * fr * 100, 0) : fmt(hMaxD * fr, fr < 1 ? 1 : 0)}</text>
                             </g>
                         ))}
                         {Object.entries(M.VATSKOR).map(([key, v]) => {
@@ -748,7 +771,7 @@
         // ════════════════════════════════════════════════════════
         //  SCENEN: KÄRLENS FORM
         // ════════════════════════════════════════════════════════
-        const KarlScen = ({ V, vatska, oppen, flode, dolj, svarat, svgRef, setNiva, vaxlaKran }) => {
+        const KarlScen = ({ smal, V, vatska, oppen, flode, dolj, svarat, svgRef, setNiva, vaxlaKran }) => {
             const rho = M.VATSKOR[vatska].rho;
             const f = FARG[vatska];
             const hh = V.map((v, i) => M.niva(M.KARL[i], v));
@@ -780,11 +803,11 @@
             const instr = dolj ? [] : !oppen
                 ? ['1. Dra i vattenytorna och ställ in olika nivåer i kärlen.', '2. Öppna kranarna: tryck på en kran eller på knappen.']
                 : !lika || !stilla
-                    ? ['Vattnet rinner från kärl med högre nivå till kärl med lägre nivå.', 'Det slutar rinna när nivåerna är lika och trycket i botten är lika stort.']
+                    ? ['Vattnet rinner från kärl med högre nivå till kärl med lägre nivå.', 'Det slutar rinna när nivåerna är lika och trycket i botten är lika högt.']
                     : [`Nivåerna är lika, så trycket i botten är ${fmtP(pp[0])} i alla kärl.`, 'Stäng kranarna för att ställa in nya nivåer.'];
             return (
                 <g fontFamily="Poppins, sans-serif">
-                    {instr.map((s, j) => (
+                    {!smal && instr.map((s, j) => (
                         <text key={j} x="76" y={44 + j * 22} fontSize="15" fontWeight={j === 0 ? 600 : 400} fill={j === 0 ? COL.ink : COL.soft}>{s}</text>
                     ))}
                     {/* röret i botten med kranarna */}
@@ -824,7 +847,7 @@
                                     </g>
                                 )}
                                 <path d={`M ${x - wt} ${kantY} L ${x - wb} ${K_BOTTEN} L ${x + wb} ${K_BOTTEN} L ${x + wt} ${kantY}`} fill="none" stroke="#5b7083" strokeWidth="3" strokeLinejoin="round" />
-                                <text x={x} y={kantY - 34} textAnchor="middle" fontSize="14" fontWeight="600" fill={COL.ink}>Kärl {i + 1}</text>
+                                <text x={x} y={kantY - (smal ? 40 : 34)} textAnchor="middle" fontSize="14" fontWeight="600" fill={COL.ink}>Kärl {i + 1}</text>
                                 <text x={x} y={kantY - 16} textAnchor="middle" fontSize="12" fill={COL.soft}>{k.namn.toLowerCase()}</text>
                                 {/* tryckmätaren i botten */}
                                 <text x={x} y="572" textAnchor="middle" fontSize="13" fill={COL.ink}><tspan fontStyle="italic">h</tspan> = {fmt(hh[i] * 100, 1)} cm</text>
@@ -835,13 +858,13 @@
                     {oppen && lika && stilla && (
                         <g>
                             <line x1={K_X[0] - 70} y1={K_BOTTEN - hh[0] * KS} x2={K_X[3] + 90} y2={K_BOTTEN - hh[0] * KS} stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" strokeDasharray="6 4" />
-                            <text x={(K_X[0] + K_X[1]) / 2 + 22} y={K_BOTTEN - hh[0] * KS - 8} textAnchor="middle" fontSize="13" fill={COL.ink}>samma nivå</text>
+                            <text display={smal ? 'none' : undefined} x={(K_X[0] + K_X[1]) / 2 + 22} y={K_BOTTEN - hh[0] * KS - 8} textAnchor="middle" fontSize="13" fill={COL.ink}>samma nivå</text>
                         </g>
                     )}
 
                     {/* staplarna: tryck i botten och vätskans massa */}
                     {[['Tryck i botten', pp, pMax, (v) => fmt(v / 1000, 2), 'kPa', 150], ['Vätskans massa', mm, mMax, (v) => fmt(v, 2), 'kg', 400]].map(([rub, vals, max, fm, enh, y0]) => (
-                        <g key={rub}>
+                        <g key={rub} className="dia">
                             <text x="808" y={y0 - 14} fontSize="13" fontWeight="600" fill={COL.ink}>{rub} ({enh})</text>
                             <line x1="806" y1={y0 + 170} x2="990" y2={y0 + 170} stroke={COL.ink} strokeWidth="1.2" />
                             {vals.map((v, i) => {
@@ -866,7 +889,7 @@
         const Last = ({ typ, x, y }) => {
             if (typ === 'bil') return (
                 <g transform={`translate(${x - 150} ${y - 74}) scale(2.75)`}>
-                    <path d="M 0 25 L 0 18 C 0 16 2 15 5 14 L 21 13 C 29 2 42 0 53 0 L 66 0 C 77 1 85 6 91 14 L 105 16 C 108 16 109 18 109 20 L 109 25 Z" fill="#c8324a" stroke="#7f1d1d" strokeWidth="0.6" strokeLinejoin="round" />
+                    <path d="M 0 25 L 0 18 C 0 16 2 15 5 14 L 21 13 C 29 2 42 0 53 0 L 66 0 C 77 1 85 6 91 14 L 105 16 C 108 16 109 18 109 20 L 109 25 Z" fill="#5d86a8" stroke="#26415a" strokeWidth="0.6" strokeLinejoin="round" />
                     <path d="M 28 14 L 35 4 L 51 4 L 51 14 Z" fill="#dbeafe" />
                     <path d="M 55 14 L 55 4 L 68 4 L 75 14 Z" fill="#dbeafe" />
                     <circle cx="24" cy="23.5" r="5" fill="#1f2937" /><circle cx="24" cy="23.5" r="2" fill="#9ca3af" />
@@ -889,7 +912,25 @@
             );
         };
 
-        const PressScen = ({ cfg, last, st, show, dolj, forsokt }) => {
+        // arbetet som text under scenen på mobilen
+        const PressText = ({ cfg, st, show, forsokt }) => {
+            const d = M.press(cfg), s1 = M.s1av(st, cfg);
+            return (
+                <div className="text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>
+                    {forsokt && !d.lyfter && <p>Kraften räcker inte: oljan trycker med {fmt(d.F2, 0)} N, men lastens tyngd är {fmt(d.FG, 0)} N.</p>}
+                    {show.arbete && (
+                        <React.Fragment>
+                            <p style={{ fontWeight: 600 }}>Arbetet</p>
+                            <p><em>F</em><sub>1</sub> · <em>s</em><sub>1</sub> = {fmt(cfg.F1, 0)} N · {fmt(s1, 3)} m = {fmt(cfg.F1 * s1, 1)} J</p>
+                            <p><em>F</em><sub>2</sub> · <em>s</em><sub>2</sub> = {fmt(d.F2, 0)} N · {fmt(st.s2, 5)} m = {fmt(d.F2 * st.s2, 1)} J</p>
+                            {st.s2 > 0 && <p><em>F</em><sub>G</sub> · <em>s</em><sub>2</sub> = {fmt(d.FG * st.s2, 1)} J lyfter lasten, resten blir rörelseenergi</p>}
+                        </React.Fragment>
+                    )}
+                </div>
+            );
+        };
+
+        const PressScen = ({ smal, cfg, last, st, show, dolj, forsokt }) => {
             const d = M.press(cfg);
             const s1 = M.s1av(st, cfg);
             const w1 = Math.max(14, diam(cfg.A1) * PS), w2 = diam(cfg.A2) * PS;
@@ -918,7 +959,7 @@
                     <rect x={P_X1 - 30} y={yk1 - 102} width="60" height="12" rx="5" fill="#374151" />
                     <Pil x1={P_X1} y1={yk1 - 168} x2={P_X1} y2={yk1 - 104} color={COL.kraft} width={4} />
                     <Bet x={P_X1 + 12} y={yk1 - 140} sym="F" idx="1" color={COL.kraft} size={18} />
-                    <text x={P_X1 + 40} y={yk1 - 120} fontSize="13" fill={COL.soft}><tspan fontStyle="italic">A</tspan><tspan fontSize="9" dy="3">1</tspan><tspan dy="-3"> = {fmt(cfg.A1 * 100, 2)} dm²</tspan></text>
+                    <text x={P_X1 + 40} y={yk1 - 120} fontSize="13" fill={COL.soft}><tspan fontStyle="italic">A</tspan><tspan fontSize="11" dy="3">1</tspan><tspan dy="-3"> = {fmt(cfg.A1 * 100, 2)} dm²</tspan></text>
                     {/* stor cylinder */}
                     <line x1={P_X2} y1={P_BOTTEN} x2={P_X2} y2={P_ROR} stroke="#4b5563" strokeWidth="14" />
                     <line x1={P_X2} y1={P_BOTTEN - 2} x2={P_X2} y2={P_ROR} stroke="#efd27a" strokeWidth="9" />
@@ -936,13 +977,13 @@
                     <Bet x={P_X2} y={plattY - 92} sym="F" idx="G" color={COL.tyngd} size={18} anchor="middle" />
                     <Pil x1={P_X2 - 62} y1={yk2} x2={P_X2 - 62} y2={yk2 - LF2} color={COL.kraft} width={4} edge />
                     <Bet x={400} y={yk2 - 16} sym="F" idx="2" color={COL.kraft} size={18} anchor="end" />
-                    <text x={400} y={yk2 + 66} textAnchor="end" fontSize="13" fill={COL.soft}><tspan fontStyle="italic">A</tspan><tspan fontSize="9" dy="3">2</tspan><tspan dy="-3"> = {fmt(cfg.A2 * 100, 0)} dm²</tspan></text>
+                    <text x={smal ? P_X2 : 400} y={yk2 + 66} textAnchor={smal ? 'middle' : 'end'} fontSize="13" fill={COL.soft}><tspan fontStyle="italic">A</tspan><tspan fontSize="11" dy="3">2</tspan><tspan dy="-3"> = {fmt(cfg.A2 * 100, 0)} dm²</tspan></text>
                     {/* mäturet som mäter lyfthöjden */}
                     <rect x={P_X2 + 185} y={plattY - 2} width="6" height={BANK - plattY + 2} fill="#9ca3af" />
                     <line x1={P_X2 + 165} y1={plattY - 24} x2={P_X2 + 185} y2={plattY - 24} stroke="#4b5563" strokeWidth="2" />
                     <line x1={P_X2 + 160} y1={plattY - 24} x2={P_X2 + 160} y2={plattY} stroke="#4b5563" strokeWidth="2" />
                     <Matur x={P_X2 + 210} y={plattY - 50} r={26} varv={st.s2 * 1000} />
-                    <text x={P_X2 + 236} y={plattY - 96} textAnchor="end" fontSize="14" fontWeight="600" fill={COL.ink}>mätur: <tspan fontStyle="italic">s</tspan><tspan fontSize="10" dy="3">2</tspan><tspan dy="-3"> = {fmt(st.s2 * 1000, 2)} mm</tspan></text>
+                    <text x={P_X2 + 236} y={plattY - 96} textAnchor="end" fontSize="14" fontWeight="600" fill={COL.ink}>{smal ? '' : 'mätur: '}<tspan fontStyle="italic">s</tspan><tspan fontSize="10" dy="3">2</tspan><tspan dy="-3"> = {fmt(st.s2 * 1000, 2)} mm</tspan></text>
 
                     {/* tryckmätarna: samma tryck överallt */}
                     {[[P_X1 - 78, 470], [262, 470], [790, 470]].map(([gx, gy], i) => (
@@ -959,9 +1000,9 @@
                     {show.arbete && !dolj && (
                         <g fontSize="13" fill={COL.soft}>
                             <text x="80" y="40" fontWeight="600">Arbetet</text>
-                            <text x="80" y="60"><tspan fontStyle="italic">F</tspan><tspan fontSize="9" dy="3">1</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="9" dy="3">1</tspan><tspan dy="-3"> = {fmt(cfg.F1, 0)} N · {fmt(s1, 3)} m = {fmt(W1, 1)} J</tspan></text>
-                            <text x="80" y="80"><tspan fontStyle="italic">F</tspan><tspan fontSize="9" dy="3">2</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="9" dy="3">2</tspan><tspan dy="-3"> = {fmt(d.F2, 0)} N · {fmt(st.s2, 5)} m = {fmt(W2, 1)} J</tspan></text>
-                            {st.s2 > 0 && <text x="80" y="100"><tspan fontStyle="italic">F</tspan><tspan fontSize="9" dy="3">G</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="9" dy="3">2</tspan><tspan dy="-3"> = {fmt(d.FG * st.s2, 1)} J lyfter lasten, resten blir rörelseenergi</tspan></text>}
+                            <text x="80" y="60"><tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="3">1</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="11" dy="3">1</tspan><tspan dy="-3"> = {fmt(cfg.F1, 0)} N · {fmt(s1, 3)} m = {fmt(W1, 1)} J</tspan></text>
+                            <text x="80" y="80"><tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="3">2</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="11" dy="3">2</tspan><tspan dy="-3"> = {fmt(d.F2, 0)} N · {fmt(st.s2, 5)} m = {fmt(W2, 1)} J</tspan></text>
+                            {st.s2 > 0 && <text x="80" y="100"><tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="3">G</tspan><tspan dy="-3"> · </tspan><tspan fontStyle="italic">s</tspan><tspan fontSize="11" dy="3">2</tspan><tspan dy="-3"> = {fmt(d.FG * st.s2, 1)} J lyfter lasten, resten blir rörelseenergi</tspan></text>}
                         </g>
                     )}
                     {lyftLabel && !dolj && (
@@ -971,6 +1012,7 @@
                     )}
 
                     {/* staplarna */}
+                    <g className="dia">
                     <text x="822" y="250" fontSize="13" fontWeight="600" fill={COL.ink}>Krafterna (N)</text>
                     <line x1="818" y1="520" x2="990" y2="520" stroke={COL.ink} strokeWidth="1.2" />
                     {staplar.map(([sym, idx, v, c], i) => {
@@ -983,20 +1025,28 @@
                             </g>
                         );
                     })}
+                    </g>
                 </g>
             );
         };
 
+        // på mobilen: försöket och diagrammen i var sin bild
+        const SMAL_VB = {
+            sond:  { scen: '20 66 776 548', diagram: '768 150 230 332' },
+            karl:  { scen: '36 26 744 626', diagram: '798 120 200 480' },
+            press: { scen: '62 146 786 468', diagram: '808 224 190 332' },
+        };
         const Scen = (props) => (
-            <svg ref={props.svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+            <svg ref={props.svgRef} className={props.diagram ? 'diagram-smal' : props.smal ? 'scen-smal' : ''}
+                 viewBox={props.smal ? SMAL_VB[props.lage][props.diagram ? 'diagram' : 'scen'] : `0 0 ${props.panel && props.lage === 'press' ? 1200 : VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
                  aria-label="En labbänk med försök om tryck i vätskor: en trycksond i ett akvarium med en U-rörsmanometer, fyra kärl med olika form som kan kopplas ihop i botten, eller en hydraulpress med en liten och en stor kolv.">
                 <defs>
                     <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
                     </linearGradient>
                 </defs>
-                <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
-                <rect x="20" y={BANK} width="960" height="12" fill="#cbb48c" stroke="#8a6230" strokeWidth="1" />
+                {!props.diagram && <rect x="-1000" y="0" width={VB_W + 2000} height={VB_H} fill="url(#vagg)" />}
+                {!props.diagram && <rect x="20" y={BANK} width="960" height="12" fill="#cbb48c" stroke="#8a6230" strokeWidth="1" />}
                 {props.lage === 'sond' && <SondScen {...props} />}
                 {props.lage === 'karl' && <KarlScen {...props} />}
                 {props.lage === 'press' && <PressScen {...props} />}
@@ -1067,11 +1117,11 @@
         // bråk med ordetikett ovanför täljaren och under nämnaren
         const BrakL = ({ tl, t, n, nl }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                <span className="flbl">{tl}</span>
-                <span className="fnum" style={{ padding: '0 4px' }}>{t}</span>
+                <span className="flbl brak-etikett">{tl}</span>
+                <span className="fnum" style={{ padding: '0 3px' }}>{t}</span>
                 <span style={{ alignSelf: 'stretch', borderTop: '2px solid currentColor', margin: '2px 0' }} />
-                <span className="fnum" style={{ padding: '0 4px' }}>{n}</span>
-                <span className="flbl">{nl}</span>
+                <span className="fnum" style={{ padding: '0 3px' }}>{n}</span>
+                <span className="flbl brak-etikett">{nl}</span>
             </div>
         );
         const FormelKort = ({ lage, vatska, h, p0, kar, V, cfg, st, dolj }) => {
@@ -1079,13 +1129,13 @@
             if (lage === 'press') {
                 const d = M.press(cfg);
                 formel = (
-                    <div className="flex items-center gap-x-3">
-                        <BrakL tl="Kraft på lilla kolven" t={<Sub s="F" i="1" />} n={<Sub s="A" i="1" />} nl="Lilla kolvens area" />
-                        <span className="fnum">=</span>
-                        <BrakL tl="Kraft på stora kolven" t={<Sub s="F" i="2" />} n={<Sub s="A" i="2" />} nl="Stora kolvens area" />
+                    <div className="flex items-center gap-x-2" style={{ padding: '0 48px' }}>
+                        <BrakL tl={<React.Fragment>Kraft på<br />lilla kolven</React.Fragment>} t={<Sub s="F" i="1" />} n={<Sub s="A" i="1" />} nl={<React.Fragment>Lilla<br />kolvens area</React.Fragment>} />
+                        <span className="fnum" style={{ padding: '0 26px' }}>=</span>
+                        <BrakL tl={<React.Fragment>Kraft på<br />stora kolven</React.Fragment>} t={<Sub s="F" i="2" />} n={<Sub s="A" i="2" />} nl={<React.Fragment>Stora<br />kolvens area</React.Fragment>} />
                     </div>
                 );
-                rad1 = <span>Trycket fortplantas i hela oljan, så <Sub s="p" i="1" /> = <Sub s="p" i="2" />:{'  '}
+                rad1 = <span>Trycket är lika högt i hela oljan, så <Sub s="p" i="1" /> = <Sub s="p" i="2" />:{'  '}
                     <em>p</em> = <Brak t={<Sub s="F" i="1" />} n={<Sub s="A" i="1" />} /> = <Brak t={`${fmt(cfg.F1, 0)} N`} n={`${fmt(cfg.A1 * 100, 2)} dm²`} /> = {fmt(cfg.F1 / (cfg.A1 * 100), 1)} N/dm² = {fmt(d.p, 0)} Pa</span>;
                 rad2 = dolj ? <span>Räkna själv innan du trycker ned kolven.</span>
                     : <span><Sub s="F" i="2" /> = <Brak t={<span><Sub s="F" i="1" /> · <Sub s="A" i="2" /></span>} n={<Sub s="A" i="1" />} /> = <Brak t={`${fmt(cfg.F1, 0)} · ${fmt(cfg.A2 * 100, 0)}`} n={fmt(cfg.A1 * 100, 2)} /> = {fmt(d.F2, 0)} N
@@ -1093,7 +1143,7 @@
             } else {
                 const rho = M.VATSKOR[vatska].rho;
                 formel = (
-                    <div className="flex items-center gap-x-3">
+                    <div className="flex items-center gap-x-2">
                         <Vbl label={p0 && lage === 'sond' ? 'Totalt tryck' : 'Vätsketryck'}><em>p</em></Vbl>
                         <span className="fnum">=</span>
                         {p0 && lage === 'sond' && <React.Fragment><Vbl label="Lufttryck"><Sub s="p" i="0" /></Vbl><span className="fnum">+</span></React.Fragment>}
@@ -1112,11 +1162,11 @@
                     rad2 = dolj ? <span>Räkna själv innan du tittar på manometern.</span>
                         : <span><em>p</em> = {p0 ? '101 300 + ' : ''}{fmt(rho, 0)} · 9,82 · {hs} = {fmt(p0 ? M.P0 + p : p, 0)} Pa{p0 ? ' (totalt tryck)' : ''}
                             {kar === KAR.cistern && !p0 ? `   (${fmt(100 * p / M.P0, 0)} % av lufttrycket)` : ''}
-                            {kar === KAR.akvarium && <span>{'   '}Manometern: Δ<em>h</em> = {fmt(100 * p / (MAN.rho * G), 1)} cm, och <em>ρ</em><sub>vatten</sub> · <em>g</em> · Δ<em>h</em> = 998 · 9,82 · {fmt(p / (MAN.rho * G), 3)} = {fmt(p, 0)} Pa</span>}</span>;
+                            {kar === KAR.akvarium && <span style={{ display: 'block' }}>Manometern: Δ<em>h</em> = {fmt(100 * p / (MAN.rho * G), 1)} cm, och <em>ρ</em><sub>vatten</sub> · <em>g</em> · Δ<em>h</em> = 998 · 9,82 · {fmt(p / (MAN.rho * G), 3)} = {fmt(p, 0)} Pa</span>}</span>;
                 } else {
                     const hh = V.map((v, i) => M.niva(M.KARL[i], v));
                     rad1 = <span>Trycket i botten beror bara på vätskedjupet <em>h</em>, inte på kärlets form eller på hur mycket {M.VATSKOR[vatska].namn.toLowerCase()} det innehåller.</span>;
-                    rad2 = dolj ? <span>Välj det kärl du tror har störst tryck i botten.</span>
+                    rad2 = dolj ? <span>Välj det kärl du tror har högst tryck i botten.</span>
                         : Math.max(...hh) - Math.min(...hh) < 0.002
                             ? <span>I alla fyra kärlen: <em>p</em> = {fmt(rho, 0)} · 9,82 · {fmt(hh[0], 3)} = {fmt(M.tryck(rho, hh[0]), 0)} Pa</span>
                             : <span className="flex flex-wrap gap-x-6">{hh.map((x, i) => <span key={i} style={{ whiteSpace: 'nowrap' }}>kärl {i + 1}: <em>p</em> = {fmt(rho, 0)} · 9,82 · {fmt(x, 3)} = {fmt(M.tryck(rho, x), 0)} Pa</span>)}</span>;
@@ -1128,8 +1178,8 @@
                         {formel}
                         <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 520 }}>
                             {lage === 'press'
-                                ? 'Pascals princip: en tryckökning fortplantas lika stor i hela vätskan. En liten kraft på en liten kolv ger en stor kraft på en stor kolv.'
-                                : 'Vätsketrycket ökar med djupet. På ett visst djup är det lika stort åt alla håll, och tryckkraften verkar vinkelrätt mot ytan.'}
+                                ? 'Pascals princip: när trycket ökar på ett ställe i en vätska ökar det lika mycket överallt. En liten kraft på en liten kolv ger en stor kraft på en stor kolv.'
+                                : 'Vätsketrycket ökar med djupet. På ett visst djup är det lika högt åt alla håll. Tryckkraften är alltid vinkelrät mot ytan.'}
                         </div>
                     </div>
                     <div className="pt-3 fnum-live" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
@@ -1145,7 +1195,7 @@
         // ════════════════════════════════════════════════════════
         const FORSOK = [
             { id: 'sond',  namn: '35 cm vatten', sub: 'sonden i akvariet', cfg: { lage: 'sond', kar: 'akvarium', vatska: 'vatten', h: 0.35, rikt: 'upp' } },
-            { id: 'glyc',  namn: 'Glycerol', sub: 'samma djup, tätare vätska', cfg: { lage: 'sond', kar: 'akvarium', vatska: 'glycerol', h: 0.35, rikt: 'upp' } },
+            { id: 'glyc',  namn: 'Glycerol', sub: 'samma djup, högre densitet', cfg: { lage: 'sond', kar: 'akvarium', vatska: 'glycerol', h: 0.35, rikt: 'upp' } },
             { id: 'vrid',  namn: 'Vrid sonden', sub: 'membranet åt sidan', cfg: { lage: 'sond', kar: 'akvarium', vatska: 'vatten', h: 0.30, rikt: 'sida' } },
             { id: 'tio',   namn: 'Tio meter vatten', sub: 'ungefär ett lufttryck', cfg: { lage: 'sond', kar: 'cistern', vatska: 'vatten', h: 10, rikt: 'upp' } },
             { id: 'form',  namn: 'Fyra kärl, samma nivå', sub: 'olika mycket vatten', cfg: { lage: 'karl', nivaer: [0.25, 0.25, 0.25, 0.25], oppen: false } },
@@ -1193,6 +1243,13 @@
             const [show, setShow] = useState({ pelare: true, p0: false, arbete: true, ultra: false });
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const byt = () => setSmal(mq.matches);
+                mq.addEventListener('change', byt);
+                return () => mq.removeEventListener('change', byt);
+            }, []);
             const [kor, setKor] = useState(false);
             const [forsokt, setForsokt] = useState(false);
             const [, setFrame] = useState(0);
@@ -1325,7 +1382,7 @@
                     const max = t.nivaer.indexOf(Math.max(...t.nivaer));
                     const massor = t.nivaer.map((x, i) => M.volym(M.KARL[i], x));
                     ratt = svar === max;
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Kärl ${max + 1} har den högsta nivån, ${fmt(t.nivaer[max] * 100, 0)} cm, och därför störst tryck i botten.`;
+                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Kärl ${max + 1} har den högsta nivån, ${fmt(t.nivaer[max] * 100, 0)} cm, och därför högst tryck i botten.`;
                     if (!ratt && svar === massor.indexOf(Math.max(...massor))) text += ` Kärl ${svar + 1} innehåller mest vatten, men det är bara djupet som avgör trycket. Mängden vatten och kärlets form spelar ingen roll.`;
                     else if (!ratt) text += ` Kärl ${svar + 1} har bara ${fmt(t.nivaer[svar] * 100, 0)} cm vatten.`;
                 } else {
@@ -1434,21 +1491,21 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Tryck i vätskor
+                            <a href="index.html">Hem</a> / <a href={lage === 'press' ? 'katalog.html?id=fy1-5.8' : 'katalog.html?id=fy1-5.3'}>Fysik nivå 1</a> / Tryck i vätskor
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Tryck i vätskor</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            Ju djupare du kommer i en vätska, desto större blir trycket, eftersom vätskan ovanför väger mer. Sänk ned trycksonden
+                            Ju djupare du kommer i en vätska, desto högre blir trycket, eftersom du har mer vätska ovanför dig. Sänk ned trycksonden
                             och läs av U-rörsmanometern, jämför fyra kärl med olika form och koppla ihop dem i botten, eller lyft en bil med en
                             hydraulpress. Vätskepelaren ovanför sonden visar <strong>varför</strong> bara djupet spelar roll.
                         </p>
 
                         <FormelKort lage={lage} vatska={vatska} h={h} p0={show.p0} kar={kar} V={VRef.current} cfg={cfg} st={st} dolj={dolj} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scen lage={lage} svgRef={svgRef} k={kar} vatska={vatska} h={h} sx={sx} setSx={setSx} rikt={rikt} show={show} dolj={dolj} setH={setH}
+                                    <Scen lage={lage} smal={smal} panel={isFullscreen && togglesOpen} svgRef={svgRef} k={kar} vatska={vatska} h={h} sx={sx} setSx={setSx} rikt={rikt} show={show} dolj={dolj} setH={setH}
                                           V={VRef.current} oppen={oppen} flode={flodeRef.current} cfg={cfg} last={last} st={st} forsokt={forsokt}
                                           setNiva={(i, x) => satNiva(i)(x)} vaxlaKran={vaxlaKran} />
                                     {sceneToggles()}
@@ -1464,6 +1521,12 @@
                                         )}
                                     </button>
                                 </div>
+                                {smal && (
+                                    <Scen smal diagram lage={lage} k={kar} vatska={vatska} h={h} sx={sx} setSx={setSx} rikt={rikt} show={show} dolj={dolj} setH={setH}
+                                          V={VRef.current} oppen={oppen} flode={flodeRef.current} cfg={cfg} last={last} st={st} forsokt={forsokt}
+                                          setNiva={() => {}} vaxlaKran={() => {}} />
+                                )}
+                                {smal && lage === 'press' && !dolj && <PressText cfg={cfg} st={st} show={show} forsokt={forsokt} />}
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     {lage === 'sond' && karNamn === 'cistern' && 'Sonden och vätskepelaren är inte ritade i cisternens skala. '}
                                     {lage === 'sond' && 'Dra i sonden för att ändra djupet. Manometern är fylld med färgat vatten: nivåskillnaden Δh är lika stor som vattendjupet över sonden när karet också innehåller vatten.'}
@@ -1472,7 +1535,7 @@
                                 </p>
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Uppställning</div>
                                     {knappar(Object.entries(LAGEN).map(([k, v]) => [k, v.namn]), lage, (k) => { korRef.current = false; setKor(false); setLage(k); }, !!gissa || kor)}
@@ -1532,8 +1595,11 @@
                                         ))}
                                     </div>
                                 </div>
+                            </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            {/* ── Under scenen på bred skärm ── */}
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} av {poang.totalt} rätt{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
@@ -1541,7 +1607,7 @@
                                     {!gissa && (
                                         <div className="flex flex-col gap-2">
                                             <button className="btn-toggle" onClick={() => startaGissa('sond')}>Vad visar manometern?</button>
-                                            <button className="btn-toggle" onClick={() => startaGissa('karl')}>Vilket kärl har störst tryck?</button>
+                                            <button className="btn-toggle" onClick={() => startaGissa('karl')}>Vilket kärl har högst tryck?</button>
                                             <button className="btn-toggle" onClick={() => startaGissa('press')}>Hur stor kraft lyfter lasten?</button>
                                         </div>
                                     )}
@@ -1549,7 +1615,7 @@
                                         <div>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
                                                 {gissa.typ === 'sond' && <span>Sonden sitter {fmt(gissa.h * 100, 0)} cm under ytan i {M.VATSKOR[gissa.vatska].namn.toLowerCase()} (<em>ρ</em> = {fmt(M.VATSKOR[gissa.vatska].rho, 0)} kg/m³). Hur stort är vätsketrycket där, i pascal?</span>}
-                                                {gissa.typ === 'karl' && <span>Nivåerna står under kärlen. Vilket kärl har störst tryck i botten?</span>}
+                                                {gissa.typ === 'karl' && <span>Nivåerna står under kärlen. Vilket kärl har högst tryck i botten?</span>}
                                                 {gissa.typ === 'press' && <span>{LASTER[gissa.last].namn} har massan {fmt(LASTER[gissa.last].m, 0)} kg. Den lilla kolven har arean {fmt(gissa.A1, 1)} dm² och den stora {fmt(gissa.A2, 0)} dm². Hur stor kraft <em>F</em><sub>1</sub> behövs minst på den lilla kolven för att lyfta lasten?</span>}
                                             </p>
                                             {gissa.typ === 'karl' ? (
@@ -1581,21 +1647,21 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Bara djupet räknas</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Trycket på ett visst djup kommer av tyngden hos vätskepelaren ovanför. Pelaren har massan <em>m</em> = <em>ρ</em> · <em>A</em> · <em>h</em>
+                                    Vätsketrycket kommer av tyngden hos vätskan ovanför. Tänk dig en lodrät pelare av vätska med arean <em>A</em>. Den har massan <em>m</em> = <em>ρ</em> · <em>A</em> · <em>h</em>{" "}
                                     och tyngden <em>m</em> · <em>g</em>. När tyngden delas med arean <em>A</em> förkortas arean bort. Kvar blir <em>p</em> = <em>ρ</em> · <em>g</em> · <em>h</em>, oavsett hur brett kärlet är.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kommunicerande kärl</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Är kärlen sammankopplade i botten strömmar vätskan från högre till lägre tryck. Strömningen upphör först när trycket
-                                    i botten är lika stort överallt, det vill säga när nivåerna är lika höga.
+                                    Är kärlen sammankopplade i botten strömmar vätskan dit trycket är lägre. Strömningen upphör när trycket
+                                    i botten är lika högt överallt, det vill säga när nivåerna är lika höga.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kraften förstärks, inte arbetet</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    I hydraulpressen är trycket lika stort i hela oljan. Är den stora kolvens area 200 gånger så stor som den lillas,
+                                    I hydraulpressen är trycket lika högt i hela oljan. Är den stora kolvens area 200 gånger så stor som den lillas,
                                     blir också kraften på den 200 gånger så stor. Men oljan som trycks ut ur den smala cylindern sprids ut under den breda
                                     kolven, som därför bara rör sig en liten del av den lilla kolvens sträcka: <em>s</em><sub>2</sub> = <em>s</em><sub>1</sub> · <Brak t={<span><em>A</em><sub>1</sub></span>} n={<span><em>A</em><sub>2</sub></span>} />.
                                     Arbetet <em>F</em> · <em>s</em> blir detsamma på båda sidorna. Är kraften på den stora kolven större än lastens tyngd
@@ -1609,10 +1675,10 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Ett brett kärl med mycket vatten ger större tryck på botten.”</strong> Nej. Trycket beror bara på djupet.
+                                <li><strong>”Ett brett kärl med mycket vatten ger högre tryck på botten.”</strong> Nej. Trycket beror bara på djupet.
                                     Är väggarna sneda bär de en del av vattnets tyngd (kärl 3), eller trycker själva ned på vattnet (kärl 4). Därför är kraften
                                     på botten inte lika med vattnets tyngd.</li>
-                                <li><strong>”Vätsketrycket trycker bara nedåt.”</strong> Nej. På ett visst djup är trycket lika stort åt alla håll,
+                                <li><strong>”Vätsketrycket trycker bara nedåt.”</strong> Nej. På ett visst djup är trycket lika högt åt alla håll,
                                     och tryckkraften verkar vinkelrätt mot varje yta, även underifrån. Vrid sonden och se att manometern står still.</li>
                                 <li><strong>”Hydraulpressen ger energi gratis.”</strong> Nej. Den stora kraften får man på bekostnad av sträckan: den
                                     lilla kolven måste tryckas ned mycket längre än den stora lyfts.</li>

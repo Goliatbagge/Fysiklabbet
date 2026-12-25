@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bandgeneratorn — Fysiklabbet</title>
-    <meta name="description" content="Ladda klotet i 3D — gnistor mot jordad kula, flygande aluminiumformar och hår som reser sig.">
+    <meta name="description" content="Ladda klotet i 3D och se gnistor mot en jordad kula, flygande aluminiumformar och hår som reser sig.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-bandgenerator-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Bandgeneratorn — Fysik nivå 1">
-    <meta property="og:description" content="Ladda klotet i 3D — gnistor mot jordad kula, flygande aluminiumformar och hår som reser sig.">
+    <meta property="og:description" content="Ladda klotet i 3D och se gnistor mot en jordad kula, flygande aluminiumformar och hår som reser sig.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-bandgenerator-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Bandgeneratorn — Fysik nivå 1">
-    <meta name="twitter:description" content="Ladda klotet i 3D — gnistor mot jordad kula, flygande aluminiumformar och hår som reser sig.">
+    <meta name="twitter:description" content="Ladda klotet i 3D och se gnistor mot en jordad kula, flygande aluminiumformar och hår som reser sig.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
@@ -264,7 +264,7 @@
 
     <main class="container" style="max-width:1300px; margin:0 auto; padding: 1.5rem 1rem 3rem;">
         <div class="breadcrumb" style="margin-bottom:1rem;">
-            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / <span>Bandgeneratorn</span>
+            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.1">Fysik nivå 1</a> / <span>Bandgeneratorn</span>
         </div>
 
         <section class="intro-section" style="margin-bottom:1.25rem;">
@@ -272,10 +272,9 @@
                 <div>
                     <h1 class="section-title text-3xl md:text-4xl" style="color:var(--lab-ink); margin-bottom:0.5rem;">Bandgeneratorn</h1>
                     <p style="color:var(--lab-ink-soft); max-width:820px; line-height:1.7;">
-                        Starta motorn och se hur gummibandet bär elektroner upp till metallklotet, som
-                        laddas mer och mer negativt. Dra den jordade kulan mot klotet och se gnistan
-                        när urladdningen sker, lägg aluminiumformar på klotet, titta in i klotet i
-                        genomskärning — eller låt en modig figur hålla i klotet medan det laddas upp.
+                        Starta motorn och se hur gummibandet bär upp elektroner till metallklotet, som blir mer
+                        och mer negativt. Dra den jordade kulan mot klotet tills det slår en gnista. Lägg
+                        aluminiumformar på klotet, eller låt en modig figur hålla i det.
                     </p>
                 </div>
                 <div class="sim-switch-wrap">
@@ -456,6 +455,10 @@
 
             this._onResize = this._onResize.bind(this);
             window.addEventListener('resize', this._onResize);
+            // Följ behållaren, inte bara fönstret: i helskärm på mobil ändras höjden
+            // först när verktygen har dockats, och då blev bilden utdragen.
+            this._ro = new ResizeObserver(this._onResize);
+            this._ro.observe(this.container);
         }
 
         _initRenderer() {
@@ -589,19 +592,22 @@
             this.envMap.needsUpdate = true;
         }
 
-        _label(text, position, color = '#5a6170', size = 26, italic = false) {
+        _label(text, position, color = '#3a4151', size = 30, italic = false) {
             if (window.I18N) text = I18N.t(text);
             const canvas = document.createElement('canvas');
             const pad = 8;
             const mctx = canvas.getContext('2d');
             mctx.font = `${italic ? 'italic ' : ''}600 ${size}px Poppins, sans-serif`;
             const w = Math.ceil(mctx.measureText(text).width) + pad * 2;
-            canvas.width = w; canvas.height = size + pad * 2;
+            const q = 3;   // tre gånger så hög upplösning, så att texten blir skarp
+            const h = size + pad * 2;
+            canvas.width = w * q; canvas.height = h * q;
             const ctx = canvas.getContext('2d');
+            ctx.scale(q, q);
             ctx.font = `${italic ? 'italic ' : ''}600 ${size}px Poppins, sans-serif`;
             ctx.fillStyle = color;
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+            ctx.fillText(text, w / 2, h / 2);
             const tex = new THREE.CanvasTexture(canvas);
             const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
             const sprite = new THREE.Sprite(mat);
@@ -609,6 +615,7 @@
             sprite.scale.set(scale * canvas.width / canvas.height, scale, 1);
             sprite.position.copy(position);
             this.scene.add(sprite);
+            (this._etiketter = this._etiketter || []).push({ sprite, b: sprite.scale.x, h: sprite.scale.y });
             return sprite;
         }
 
@@ -1493,7 +1500,7 @@
             ]);
             this.scene.add(new THREE.Line(gndPtr,
                 new THREE.LineBasicMaterial({ color: 0x5a6170, transparent: true, opacity: 0.7 })));
-            this.ballLabel = this._label('Jordad kula — dra mig!', new THREE.Vector3(0, 0, 0), '#2f7a4d', 24);
+            this.ballLabel = this._label('Jordad kula', new THREE.Vector3(0, 0, 0), '#2f7a4d', 30);
             this.combLabel = this._label('Metallkam', new THREE.Vector3(1.85, 4.52, 0));
             this.combLabel.visible = false;
             // Tunn pekarlinje från etiketten ner till kammen
@@ -1515,14 +1522,14 @@
             const w = this.container.clientWidth || 800;
             const h = this.container.clientHeight || 560;
             const aspect = w / Math.max(h, 1);
-            return 9.2 * Math.max(1, Math.min(1.35, 1.45 / Math.max(aspect, 0.4)));
+            return 9.2 * Math.max(1, Math.min(2.6, 1.3 / Math.max(aspect, 0.4)));
         }
 
         _applyResponsiveZoom() {
             const nb = this._baseRadius();
             if (this._base) {
                 // Behåll användarens egen zoom som förhållande till basen
-                this._radius = Math.max(4.5, Math.min(17, this._radius * nb / this._base));
+                this._radius = Math.max(4.5, Math.min(26, this._radius * nb / this._base));
             } else {
                 this._radius = nb;
             }
@@ -1613,7 +1620,7 @@
                         e.touches[0].clientX - e.touches[1].clientX,
                         e.touches[0].clientY - e.touches[1].clientY
                     );
-                    this._radius = Math.max(4.5, Math.min(17, this._radius * this._pinchDist / Math.max(d, 1)));
+                    this._radius = Math.max(4.5, Math.min(26, this._radius * this._pinchDist / Math.max(d, 1)));
                     this._pinchDist = d;
                     this._updateCamera();
                 } else if (e.touches.length === 1) {
@@ -1623,7 +1630,7 @@
             el.addEventListener('touchend', end);
 
             el.addEventListener('wheel', e => {
-                this._radius = Math.max(4.5, Math.min(17, this._radius + e.deltaY * 0.015));
+                this._radius = Math.max(4.5, Math.min(26, this._radius + e.deltaY * 0.015));
                 this._updateCamera();
             }, { passive: true });
 
@@ -1641,6 +1648,17 @@
             this.camera.lookAt(this._target);
         }
 
+        // På en smal skärm dras kameran ut, och då blir etiketterna för små att läsa.
+        _skalaEtiketter(w) {
+            const k = w < 600 ? 1.7 : 1;
+            // Den kant som vetter mot föremålet ligger kvar, så att texten växer utåt.
+            const c = 0.5 / k;
+            (this._etiketter || []).forEach(e => {
+                e.sprite.scale.set(e.b * k, e.h * k, 1);
+                e.sprite.center.set(e.sprite === this.ballLabel ? 0.5 : e.sprite.position.x < 0 ? 1 - c : c, c);
+            });
+        }
+
         _onResize() {
             const w = this.container.clientWidth;
             const h = this.container.clientHeight;
@@ -1649,7 +1667,10 @@
             this.camera.updateProjectionMatrix();
             this.renderer.setSize(w, h);
             this._applyResponsiveZoom();
+            this._skalaEtiketter(w);
             this._updateCamera();
+            // setSize tömmer bilden: rita om direkt, så att den aldrig blir svart
+            this.renderer.render(this.scene, this.camera);
         }
 
         reset() {
@@ -1709,8 +1730,8 @@
                     sp.position.copy(this.flowCurve.getPoint(u));
                     sp.visible = ui.showElectrons && flowing;
                 });
-                status = flowing ? 'Jordad — elektronerna leds bort'
-                    : (ui.running ? 'Jordad — elektronerna leds bort' : 'Jordad');
+                status = flowing ? 'Jordad: elektronerna leds bort'
+                    : (ui.running ? 'Jordad: elektronerna leds bort' : 'Jordad');
             } else if (this.spark.active) {
                 this.spark.t += dt;
                 this.spark.regen += dt;
@@ -1976,6 +1997,7 @@
 
         dispose() {
             window.removeEventListener('resize', this._onResize);
+            this._ro.disconnect();
             this.renderer.dispose();
             if (this.renderer.domElement.parentNode) {
                 this.renderer.domElement.parentNode.removeChild(this.renderer.domElement);
@@ -2213,7 +2235,7 @@
                     {/* Vänster: 3D-scenen */}
                     <div>
                         <div className="vdg-card" style={{ overflow: 'hidden', padding: 0 }}>
-                            <div className="scene-wrap" ref={sceneWrapRef} style={{ userSelect: 'none' }}>
+                            <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef} style={{ userSelect: 'none' }}>
                                 <div ref={containerRef} id="three-canvas-container" />
 
                                 <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -2314,11 +2336,12 @@
                                 Prova själv
                             </h3>
                             <ul style={{ fontSize: '0.83rem', color: 'var(--lab-ink-muted)', lineHeight: 1.65, paddingLeft: '1.1rem', listStyle: 'disc', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                                <li>Dra urladdningsstaven i handtaget mot klotet — när kulan kommer tillräckligt nära hoppar en gnista och elektronerna leds bort till jorden. Lyssna: håller du kulan på kort avstånd knäpper det tätare än på långt.</li>
-                                <li>Lägg kulan dikt an mot klotytan — då leds alla elektroner bort direkt genom sladden och klotet kan inte laddas upp alls.</li>
-                                <li>Slå på genomskärningen och titta in i klotet: bandet glider mot en vass metallkam som sliter loss elektronerna.</li>
-                                <li>Lägg på aluminiumformar och ladda klotet — formarna blir negativa och repellerar.</li>
-                                <li>Låt figuren hålla i klotet medan du laddar. Dra i scenen för att vrida kameran, rulla för att zooma.</li>
+                                <li>Ta tag i kulan och dra den mot klotet. När den kommer nära hoppar en gnista, och elektronerna leds bort till jorden. Lyssna: slår gnistorna tätare när kulan är nära eller långt bort?</li>
+                                <li>Lägg kulan mot klotet. Då leds elektronerna bort genom sladden hela tiden, och klotet kan inte laddas.</li>
+                                <li>Bocka i Genomskärning och titta in i klotet. Bandet glider mot en kam av metall, som tar emot elektronerna.</li>
+                                <li>Bocka i Aluminiumformar och ladda klotet. Vad händer med formarna?</li>
+                                <li>Låt figuren hålla i klotet medan du laddar det. Vad händer med håret?</li>
+                                <li>Dra i bilden för att vrida den. Rulla för att zooma.</li>
                             </ul>
                         </div>
                     </aside>
@@ -2335,22 +2358,19 @@
                                 Gnidning laddar bandet
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: 1.7 }}>
-                                När gummibandet glider över den nedre rullen gnids elektroner loss och
-                                fastnar på bandet — precis som när en ballong gnids mot hår. Bandet är en
-                                isolator, så elektronerna kan inte rinna tillbaka utan följer med bandet
-                                upp mot klotet.
+                                Gummibandet går över en rulle längst ned. Där flyttar elektroner till bandet,
+                                precis som när en ballong gnids mot hår. Bandet är en isolator. Därför sitter
+                                elektronerna kvar och följer med bandet upp till klotet.
                             </p>
                         </div>
                         <div>
                             <h3 style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--lab-accent, #c8324a)', marginBottom: '0.4rem' }}>
-                                Den vassa kanten samlar in elektronerna
+                                Kammen tar emot elektronerna
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: 1.7 }}>
-                                Inuti klotet glider bandet mot en vass metallkam. Där slits elektronerna
-                                loss från bandet och leds ut till klotet, som är en ledare. Eftersom lika
-                                laddningar repellerar varandra strävar överskottselektronerna efter att
-                                komma så långt ifrån varandra som möjligt — de fördelar sig därför jämnt
-                                över klotets utsida.
+                                Inuti klotet glider bandet mot en vass kam av metall. Kammen sitter ihop med
+                                klotet, som är en ledare. Elektronerna repellerar varandra och vill så långt
+                                ifrån varandra som möjligt. Därför sprider de sig jämnt över klotets utsida.
                             </p>
                         </div>
                         <div>
@@ -2358,16 +2378,13 @@
                                 Urladdning mot den jordade kulan
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: 1.7 }}>
-                                Runt det laddade klotet finns ett elektriskt fält som blir starkare ju mer
-                                laddning klotet har. Kommer den jordade kulan tillräckligt nära blir fältet
-                                så starkt att luften mellan dem börjar leda ström — det syns som en gnista
-                                och hörs som ett knäpp. Ju närmare kulan hålls, desto mindre laddning krävs
-                                för nästa gnista — därför knäpper det tätare på kort avstånd. Läggs kulan
-                                dikt an mot klotet leds elektronerna i stället bort direkt genom sladden,
-                                utan gnista, och klotet kan aldrig laddas upp. Kulan sitter fast på ett
-                                isolerande handtag, och sladden från handtaget är kopplad till generatorns
-                                fot, som i sin tur är jordad — därför kan man hålla i staven utan att
-                                strömmen går genom kroppen.
+                                Att kulan är jordad betyder att den är kopplad till marken med en sladd.
+                                Klotets elektroner repellerar elektronerna i kulan, som då får en positiv yta
+                                närmast klotet. När kraften på laddningarna i luften blir tillräckligt stor
+                                börjar luften leda ström. Det syns som en gnista och hörs som ett knäpp.
+                                Ju närmare kulan är, desto mindre laddning behövs. Därför slår gnistorna
+                                tätare på kort avstånd. Handtaget är en isolator, så ingen ström går genom
+                                den som håller i det.
                             </p>
                         </div>
                         <div>
@@ -2375,12 +2392,11 @@
                                 Formar som flyger och hår som reser sig
                             </h3>
                             <p style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)', lineHeight: 1.7 }}>
-                                Aluminiumformar är goda ledare: de tar emot elektroner från klotet, blir
-                                negativa precis som klotet — och repellerar så starkt att de flyger iväg.
-                                Samma sak händer med håret på den som håller i klotet: varje hårstrå blir
-                                negativt laddat och stöts bort från de andra, så håret ställer sig åt alla
-                                håll. Figuren står på en isolerande pall — annars skulle laddningen ledas
-                                ner i golvet.
+                                Aluminium är en ledare. Elektroner från klotet sprider sig till formarna, som
+                                blir negativa precis som klotet. De repellerar varandra, och formarna flyger
+                                iväg. Samma sak händer med håret på den som håller i klotet. Hårstråna blir
+                                negativa och repellerar varandra. Figuren står på en isolerande pall. Annars
+                                skulle elektronerna gå genom kroppen till golvet.
                             </p>
                         </div>
                     </div>

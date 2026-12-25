@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Friktion — Fysiklabbet</title>
-    <meta name="description" content="Statisk och dynamisk friktion mellan ytor.">
+    <meta name="description" content="Dra i en låda och se hur friktionskraften ökar tills lådan börjar glida. Byt material och massa och jämför friktionskraften med dragkraften.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-friktion-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Friktion — Fysik nivå 1">
-    <meta property="og:description" content="Statisk och dynamisk friktion mellan ytor.">
+    <meta property="og:description" content="Dra i en låda och se hur friktionskraften ökar tills lådan börjar glida. Byt material och massa och jämför friktionskraften med dragkraften.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-friktion-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Friktion — Fysik nivå 1">
-    <meta name="twitter:description" content="Statisk och dynamisk friktion mellan ytor.">
+    <meta name="twitter:description" content="Dra i en låda och se hur friktionskraften ökar tills lådan börjar glida. Byt material och massa och jämför friktionskraften med dragkraften.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -66,7 +66,14 @@
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; border-radius: 0;
         }
-        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; }
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) > svg { height: auto !important; aspect-ratio: 380 / 350; }
+        }
+        .forsok { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok .btn-toggle { font-size: 13px; padding: 7px 6px; line-height: 1.25; }
+        .scene-toggles .forsok { margin-top: 5px; }
+        .scene-toggles .forsok .btn-toggle { font-size: 12px; padding: 6px 4px; }
 
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
@@ -87,7 +94,7 @@
             max-width: 240px;
         }
         .scene-wrap:fullscreen .scene-toggles,
-        .scene-wrap:-webkit-full-screen .scene-toggles { width: 260px; max-width: 260px; }
+        .scene-wrap:-webkit-full-screen .scene-toggles { width: 270px; max-width: 270px; max-height: calc(100vh - 28px); overflow-y: auto; }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
@@ -98,6 +105,14 @@
             font-size: 13px; color: var(--lab-ink, #0f1620);
         }
         .scene-toggles input { width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0; }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-graf { grid-area: 2 / 1; } .rn-panel { grid-area: 1 / 2 / span 2; }
+            .rn-graf { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 20px; align-items: center; }
+            .rn-graf > .flbl { grid-column: 1 / -1; }
+        }
         .scene-toggles .st-slider { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
         .scene-toggles .st-slider-top {
             display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
@@ -108,7 +123,7 @@
             font-family: 'JetBrains Mono', monospace; white-space: nowrap;
         }
         .scene-toggles .st-slider input[type="range"] {
-            width: 100%; height: auto; accent-color: var(--lab-accent, #c8324a); cursor: pointer; flex-shrink: 1;
+            width: 100%; height: 4px; margin: 8px 0 7px; accent-color: var(--lab-accent, #c8324a); cursor: pointer; flex-shrink: 1;
         }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
@@ -240,69 +255,77 @@
         const { useState, useEffect, useRef } = React;
 
         const G = 9.82;                 // tyngdfaktorn (N/kg)
-        const FDRAG_MAX = 300;          // reglagets maxvärde (N)
+        const V_STOPP = 30;             // här pausas simuleringen (m/s)
 
         const fmt = (num, decimals = 1) => {
             if (!isFinite(num)) return '–';
             const s = num.toFixed(decimals);
             if (parseFloat(s) === 0) return '0';     // exakt/avrundat noll → "0"
-            return s.replace('.', ',');
+            return s.replace('.', ',').replace('-', '−');
         };
 
-        // Materialpar → friktionstal μ. Värdena följer teorins tabell (avsnitt
-        // 3.6) plus ett par vardagsnära exempel. Alla är ungefärliga (ca).
+        // Materialpar → friktionstal μ. Värdena följer teorins tabell (avsnitt 3.6).
+        // max = dragreglagets största värde, ungefär dubbelt så stort som den
+        // största friktionen vid 10 kg. Samma tal sätter pilarnas skala, så att
+        // skalan är fast så länge man inte byter material.
         const MATERIALS = [
-            { id: 'gummi', label: 'Gummi mot asfalt (torr)', mu: 0.80, floor: '#3b3a3c', floor2: '#2a292b', deck: '#8a8d92' },
-            { id: 'tra',   label: 'Trä mot trä',       mu: 0.25, floor: '#caa66a', floor2: '#b48d4f', deck: '#c79a55' },
-            { id: 'is',    label: 'Is mot is',         mu: 0.05, floor: '#cfe7f2', floor2: '#aed4e8', deck: '#bcdcec' },
-            { id: 'stalIs',label: 'Stål mot is',       mu: 0.01, floor: '#cfe7f2', floor2: '#aed4e8', deck: '#c3c7cd' },
-            { id: 'kardborre', label: 'Kardborreband', mu: 1.30, floor: '#7a8a5c', floor2: '#62734a', deck: '#8a9a6a' },
+            { id: 'gummi', label: 'Gummi mot torr asfalt', mu: 0.80, max: 160, steg: 1, dec: 1,
+              floor: '#8f9298', floor2: '#74777d', box: ['#5a5d63', '#3f4247', '#26282c'] },
+            { id: 'tra', label: 'Trä mot trä', mu: 0.25, max: 50, steg: 0.5, dec: 1,
+              floor: '#caa66a', floor2: '#b48d4f', box: ['#d2a25c', '#b9863f', '#8a5f24'] },
+            { id: 'is', label: 'Is mot is', mu: 0.05, max: 10, steg: 0.1, dec: 1,
+              floor: '#cfe7f2', floor2: '#aed4e8', box: ['#d9eef7', '#a9d3e8', '#5f97b3'] },
+            { id: 'stalIs', label: 'Stål mot is', mu: 0.01, max: 2, steg: 0.02, dec: 2,
+              floor: '#cfe7f2', floor2: '#aed4e8', box: ['#b9bfc8', '#8a919c', '#565c66'] },
+            { id: 'kardborre', label: 'Kardborreband', mu: 1.30, max: 260, steg: 1, dec: 1,
+              floor: '#7a8a5c', floor2: '#62734a', box: ['#a3b17f', '#7f8f5d', '#4c5a30'] },
         ];
 
         const COL = {
-            drag: '#0284c7',   // blå — pålagd (dragande) kraft
-            frik: '#e0701a',   // orange — friktionskraft
-            norm: '#0d9488',   // teal — normalkraft
-            tyngd: '#c8324a',  // crimson — tyngdkraft
-            res: '#7c3aed',    // violett — resulterande kraft
+            drag: '#0369a1',   // blå: dragkraft
+            frik: '#b45309',   // orange: friktionskraft
+            norm: '#0d7a70',   // turkos: normalkraft
+            tyngd: '#c8324a',  // röd: tyngdkraft
+            res: '#7c3aed',    // violett: resulterande kraft (streckad)
             ink: '#0f1620',
         };
 
-        // ── SVG-pil — mot ljus papperscen behövs ingen vit kontur. ──
-        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1 }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, dashed = false }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
-            if (len < 0.5) return null;
+            if (len < 1) return null;
+            head = Math.min(head, Math.max(5, len * 0.6));   // kort pil: mindre huvud, skaftet syns
             const hw = 0.42;
-            const bx = x2 - head * 0.82 * Math.cos(ang);
-            const by = y2 - head * 0.82 * Math.sin(ang);
-            const pL = [x2 - head * Math.cos(ang - hw), y2 - head * Math.sin(ang - hw)];
-            const pR = [x2 - head * Math.cos(ang + hw), y2 - head * Math.sin(ang + hw)];
-            const headPts = `${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`;
+            const bx = x2 - head * 0.82 * Math.cos(ang), by = y2 - head * 0.82 * Math.sin(ang);
+            const p = (s) => `${x2 - head * Math.cos(ang + s * hw)},${y2 - head * Math.sin(ang + s * hw)}`;
             return (
-                <g opacity={opacity}>
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="round" />
-                    <polygon points={headPts} fill={color} stroke="rgba(15,22,32,0.18)" strokeWidth="1" strokeLinejoin="round" />
+                <g>
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt"
+                          strokeDasharray={dashed ? '9 5' : undefined} />
+                    <polygon points={`${x2},${y2} ${p(-1)} ${p(1)}`} fill={color} />
                 </g>
             );
         };
 
-        // ── SVG-textetikett — mörk färg räcker mot ljus botten, ingen halo. ──
-        const Tag = ({ x, y, color, size = 15, anchor = 'middle', weight = 700, children }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>
-                {children}
-            </text>
+        // F med index, i SVG
+        const FS = ({ i }) => (
+            <React.Fragment>
+                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="0.74em">{i}</tspan><tspan dy="-3">{'\u200B'}</tspan>
+            </React.Fragment>
+        );
+        const Tag = ({ x, y, color, size = 16, anchor = 'middle', weight = 700, children }) => (
+            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>{children}</text>
         );
 
-        // ── Reglage (sidopanel) ──
-        const Slider = ({ label, value, min, max, step, onChange, children }) => (
+        const Slider = ({ label, value, min, max, step, onChange, display, color }) => (
             <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs flex-shrink-0" style={{ minWidth: 110, color: 'var(--lab-ink-soft)' }}
+                <span className="text-sm flex-shrink-0" style={{ minWidth: 104, color: 'var(--lab-ink-soft)' }}
                       dangerouslySetInnerHTML={{ __html: label }} />
                 <input type="range" min={min} max={max} step={step} value={value}
                        onChange={(e) => onChange(parseFloat(e.target.value))}
-                       className="flex-1 cursor-pointer" />
-                {children}
+                       className="flex-1 cursor-pointer" style={{ minWidth: 0 }} />
+                <span className="font-mono font-semibold text-sm flex-shrink-0"
+                      style={{ minWidth: 68, textAlign: 'right', color }}>{display}</span>
             </div>
         );
 
@@ -319,185 +342,147 @@
         );
 
         // ════════════════════════════════════════════════════════
-        //  SCEN — låda på golv
+        //  SCEN: låda på golv
         // ════════════════════════════════════════════════════════
-        const VBW = 900, VBH = 560;
-        const BX = 350;                 // lådans mitt (x)
-        const FLOOR_Y = 412;            // golvets ovankant
+        const BoxScene = ({ scroll, v, m, mat, Fdrag, Ff, Fmax, FN, sliding, show, setFdrag, smal }) => {
+            const svgRef = useRef(null);
+            const W = smal ? 380 : 720, H = smal ? 350 : 520;
+            const BX = smal ? 160 : 300, FLOOR = smal ? 238 : 392;
+            const BS = smal ? 44 + 3 * m : 58 + 4 * m;      // lådans sida växer med massan
+            const LMAX = smal ? 168 : 330;                   // dragpilens längd vid största dragkraften
+            const K = LMAX / mat.max;                        // px per N, samma för alla vågräta krafter
+            const ts = smal ? 16 : 18;
+            const topp = FLOOR - BS, mid = FLOOR - BS / 2;
+            const x1 = BX + BS / 2, x0 = BX - BS / 2;
+            const Fres = Fdrag - Ff;
+            const dir = Fres >= 0 ? 1 : -1;
+            const BAND = 24;
 
-        const BoxScene = ({ scroll, v, m, mat, Fdrag, Ff, Fmax, FN, sliding, atLimit, show, svgRef }) => {
-            const mu = mat.mu;
-            const Fres = Fdrag - Ff;                // signerad (höger +); negativ = retardation
-            const a = Fres / m;
-            const resDir = Fres >= 0 ? 1 : -1;      // pilens riktning
-
-            // lådans storlek växer med massan
-            const BS = 60 + (m - 1) * 3.0;          // m 1..20 → 60..117
-            const objTop = FLOOR_Y - BS;
-            const midY = objTop + BS / 2;
-
-            // kraftpilars längd (px) — horisontell skala
-            const hLen = (f) => (f <= 0.05 ? 0 : Math.max(15, Math.min(f * 0.78, 232)));
-
-            // golvmarkeringar som skrollar på materialbandet (visar glidningen)
-            const FLOOR_BAND = 26;          // tjocklek på det färgade golvbandet
             const gap = 76;
             const marks = [];
-            for (let i = -1; i < VBW / gap + 2; i++) {
+            for (let i = -5; i < W / gap + 6; i++) {
                 const x = i * gap - (((scroll % gap) + gap) % gap);
-                marks.push(<rect key={'m' + i} x={x} y={FLOOR_Y + 9} width="34" height="6" rx="3" fill="rgba(15,22,32,0.22)" />);
+                marks.push(<rect key={i} x={x} y={FLOOR + 9} width="34" height="6" rx="3" fill="rgba(15,22,32,0.26)" />);
             }
-
-            // Kardborre-ytor: en rad små krokar längs en yta. dir = -1 (upp, golvet),
-            // +1 (ned, lådans undersida). scrollPx skrollar krokarna med rörelsen.
-            const velcro = (x0, x1, baseY, dir, scrollPx, keyPrefix) => {
-                const step = 8, H = 7, out = [];
+            const krokar = (a, b, y, d, sk, nyckel) => {
+                const steg = 8, ut = [];
                 let i = 0;
-                for (let x = x0; x <= x1; x += step, i++) {
-                    const sx = x - (((scrollPx % step) + step) % step);
-                    const hk = (i % 2 === 0) ? 2.6 : -2.6;          // krokar växlar håll
-                    const tipY = baseY + dir * H;
-                    const d = `M ${sx} ${baseY} L ${sx} ${tipY} q 0 ${dir * 2.4} ${hk} ${dir * 2.4}`;
-                    out.push(<path key={keyPrefix + i} d={d} fill="none" stroke="#39431f"
-                                   strokeWidth="1.4" strokeLinecap="round" opacity="0.85" />);
+                for (let x = a; x <= b; x += steg, i++) {
+                    const sx = x - (((sk % steg) + steg) % steg);
+                    ut.push(<path key={nyckel + i} d={`M ${sx} ${y} v ${d * 6} q 0 ${d * 2.4} ${i % 2 ? -2.6 : 2.6} ${d * 2.4}`}
+                                  fill="none" stroke="#39431f" strokeWidth="1.4" strokeLinecap="round" opacity="0.85" />);
                 }
-                return out;
+                return ut;
             };
-            const isVelcro = mat.id === 'kardborre';
 
-            // Horisontella krafter ritas i navhöjd (midY) så att drag och friktion
-            // tydligt blir lika långa och motriktade. Drag vid höger kant, friktion
-            // vid vänster kant.
-            const dragX0 = BX + BS / 2;
-            const dragTip = dragX0 + hLen(Fdrag);
-            // Friktion verkar i KONTAKTYTAN — angreppspunkt i lådans nedre vänstra
-            // hörn (vid golvlinjen), pekar åt vänster.
-            const frikX0 = BX - BS / 2;
-            const frikY = FLOOR_Y - 4;
-            const frikTip = frikX0 - hLen(Ff);
+            // Dra i dragpilens spets
+            const dra = (e) => {
+                const svg = svgRef.current, ctm = svg && svg.getScreenCTM();
+                if (!ctm) return;
+                const x = (e.clientX - ctm.e) / ctm.a;
+                const F = Math.max(0, Math.min(mat.max, (x - x1) / K));
+                setFdrag(Math.round(F / mat.steg) * mat.steg);
+            };
+            const tip = x1 + Fdrag * K;
 
-            // Vertikala krafter (N upp, G ned) — lika långa (F_N = F_G på vågrätt
-            // golv). Längden väljs så att pilarna alltid sträcker sig UTANFÖR lådan:
-            // N ovanför lådans tak, G nedanför golvlinjen — så att etiketterna hamnar
-            // på lugn pappersyta, aldrig på lådan eller golvbandet.
-            const Lv = Math.min(Math.max(FN * 0.5, BS + 22), 156);
-            const normX = BX - BS * 0.30;
+            // F_N och F_G är lika stora. De ritas lika långa, med skaften intill
+            // varandra på samma verkningslinje.
+            const Lv = BS + (smal ? 34 : 44);
+            const resY = topp - (smal ? 18 : 24);
 
-            // Resulterande kraft (vid glidning), högt ovanför lådan (klart över
-            // normalkraftens spets och etikett).
-            const resL = hLen(Math.abs(Fres));
-            const resY = objTop - 78;
+            const lage = !sliding
+                ? (Fdrag <= 0 ? 0 : Fdrag >= Fmax - 1e-9 ? 2 : 1)
+                : Math.abs(Fres) < 1e-9 ? 3 : Fres > 0 ? 4 : 5;
+            const rubrik = ['Lådan är i vila', 'Lådan är i vila', 'På gränsen till att glida',
+                            'Konstant hastighet', 'Lådan accelererar', 'Lådan bromsas'][lage];
+            const tecken = ['=', '=', '=', '=', '<', '>'][lage];
+            const tx = smal ? 54 : 70;
 
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet"
                      style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <defs>
-                        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#f7f2e8" />
-                            <stop offset="100%" stopColor="#ece3d2" />
-                        </linearGradient>
                         <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor={mat.floor} />
-                            <stop offset="100%" stopColor={mat.floor2} />
+                            <stop offset="0%" stopColor={mat.floor} /><stop offset="100%" stopColor={mat.floor2} />
                         </linearGradient>
                         <linearGradient id="boxG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#d2a25c" />
-                            <stop offset="100%" stopColor="#b9863f" />
+                            <stop offset="0%" stopColor={mat.box[0]} /><stop offset="100%" stopColor={mat.box[1]} />
                         </linearGradient>
                     </defs>
 
-                    {/* bakgrund: vägg (paper) — fyller hela scenen, även under golvet */}
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#wall)" />
-                    {/* golv: tunt materialband + kraftig linje. Under bandet är paper,
-                        så tyngdkraftspilen och dess etikett får plats på lugn yta. */}
-                    <rect x="0" y={FLOOR_Y} width={VBW} height={FLOOR_BAND} fill="url(#floorG)" />
-                    <rect x="0" y={FLOOR_Y} width={VBW} height="3" fill="rgba(15,22,32,0.42)" />
+                    <rect x={-W} y={FLOOR} width={3 * W} height={BAND} fill="url(#floorG)" />
+                    <rect x={-W} y={FLOOR} width={3 * W} height="3" fill="rgba(15,22,32,0.42)" />
                     {marks}
-                    {/* kardborre: krokar som sticker upp ur golvet (skrollar med rörelsen) */}
-                    {isVelcro && <g>{velcro(-8, VBW + 8, FLOOR_Y, -1, scroll, 'vf')}</g>}
+                    {mat.id === 'kardborre' && krokar(-W * 0.5, W * 1.5, FLOOR, -1, scroll, 'g')}
 
-                    {/* materialetikett (lugn yta nere till vänster, ej på figurdelar) */}
-                    <Tag x={20} y={FLOOR_Y + FLOOR_BAND + 26} color="rgba(15,22,32,0.66)" size={14} anchor="start" weight={600}>
-                        {mat.label} · <tspan fontStyle="italic">μ</tspan> = {fmt(mu, 2)}
+                    <Tag x={tx} y={smal ? 26 : 36} color={COL.ink} size={smal ? 17 : 21} anchor="start">{rubrik}</Tag>
+                    <Tag x={tx} y={smal ? 48 : 62} color="#3a4151" size={ts} anchor="start" weight={600}>
+                        <FS i="f" /> {tecken} <FS i="drag" />
+                    </Tag>
+                    <Tag x={tx} y={smal ? 70 : 88} color="#3a4151" size={ts} anchor="start" weight={600}>
+                        <tspan fontStyle="italic">v</tspan> = {fmt(v)} m/s
                     </Tag>
 
-                    {/* tillståndstext överst */}
-                    <Tag x={BX} y={52} color={sliding ? COL.res : (atLimit ? COL.frik : 'rgba(15,22,32,0.7)')} size={17}>
-                        {sliding ? 'Lådan glider — glidfriktion'
-                                 : (atLimit ? 'På gränsen — maximal friktion' : 'I vila — statisk friktion')}
+                    <Tag x={14} y={FLOOR + BAND + 24} color="#3a4151" size={smal ? 14 : 17} anchor="start" weight={600}>{mat.label}</Tag>
+                    <Tag x={14} y={FLOOR + BAND + (smal ? 45 : 50)} color="#3a4151" size={smal ? 14 : 17} anchor="start" weight={600}>
+                        <tspan fontStyle="italic">μ</tspan> = {fmt(mat.mu, 2)}
+                    </Tag>
+                    <Tag x={14} y={FLOOR + BAND + (smal ? 66 : 76)} color="#3a4151" size={smal ? 14 : 17} anchor="start" weight={600}>
+                        <tspan fontStyle="italic">m</tspan> = {fmt(m)} kg
                     </Tag>
 
-                    {/* ── LÅDAN ── */}
-                    <g>
-                        {/* skugga */}
-                        <ellipse cx={BX} cy={FLOOR_Y + 5} rx={BS * 0.62} ry="8" fill="rgba(15,22,32,0.16)" />
-                        {/* kropp */}
-                        <rect x={BX - BS / 2} y={objTop} width={BS} height={BS} rx="6"
-                              fill="url(#boxG)" stroke="#8a5f24" strokeWidth="2.5" />
-                        {/* träribbor */}
-                        <line x1={BX - BS / 2 + 5} y1={objTop + 9} x2={BX + BS / 2 - 5} y2={objTop + 9}
-                              stroke="#8a5f24" strokeWidth="1.5" opacity="0.45" />
-                        <line x1={BX - BS / 2 + 5} y1={objTop + BS - 9} x2={BX + BS / 2 - 5} y2={objTop + BS - 9}
-                              stroke="#8a5f24" strokeWidth="1.5" opacity="0.45" />
-                        {/* kardborre: krokar på lådans undersida (griper ned i golvet) */}
-                        {isVelcro && velcro(BX - BS / 2 + 4, BX + BS / 2 - 4, FLOOR_Y, 1, 0, 'vb')}
-                        <Tag x={BX + BS / 2 - 7} y={objTop + 19} color="#3a2a10" size={BS > 86 ? 16 : 13} anchor="end">
-                            <tspan fontStyle="italic">m</tspan> = {fmt(m, 1)} kg
-                        </Tag>
-                    </g>
+                    {/* lådan */}
+                    <rect x={x0} y={topp} width={BS} height={BS} rx="5" fill="url(#boxG)" stroke={mat.box[2]} strokeWidth="2.5" />
+                    {mat.id === 'tra' && [0.27, 0.5, 0.73].map((q) => (
+                        <line key={q} x1={x0 + 4} y1={topp + BS * q} x2={x1 - 4} y2={topp + BS * q} stroke={mat.box[2]} strokeWidth="1.4" opacity="0.5" />
+                    ))}
+                    {(mat.id === 'is' || mat.id === 'stalIs') && (
+                        <path d={`M ${x0 + 9} ${topp + BS * 0.42} L ${x0 + BS * 0.42} ${topp + 9} M ${x0 + 9} ${topp + BS * 0.62} L ${x0 + BS * 0.62} ${topp + 9}`}
+                              stroke="#e8f4fa" strokeWidth="2.4" strokeLinecap="round" opacity="0.6" />
+                    )}
+                    {mat.id === 'kardborre' && krokar(x0 + 4, x1 - 4, FLOOR, 1, 0, 'l')}
 
-                    {/* ── NORMALKRAFT & TYNGDKRAFT (valbara) ── lika långa (balanserar) */}
                     {show.vertical && (
                         <g>
-                            {/* normalkraft uppåt från kontaktytan, spets ovanför lådan */}
-                            <Arrow x1={normX} y1={FLOOR_Y} x2={normX} y2={FLOOR_Y - Lv} color={COL.norm} width={5} head={15} />
-                            <circle cx={normX} cy={FLOOR_Y} r="4" fill={COL.norm} />
-                            <Tag x={normX} y={FLOOR_Y - Lv - 8} color={COL.norm} size={13}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">N</tspan>
-                                <tspan dy="-3"> = {fmt(FN)} N</tspan>
+                            <Arrow x1={BX - 3} y1={FLOOR} x2={BX - 3} y2={FLOOR - Lv} color={COL.norm} width={5} head={15} />
+                            <Tag x={BX - 3 - dir * 12} y={FLOOR - Lv + 12} color={COL.norm} size={ts} anchor={dir > 0 ? 'end' : 'start'}>
+                                <FS i="N" /> = {fmt(FN)} N
                             </Tag>
-                            {/* tyngdkraft nedåt från tyngdpunkten, spets nedanför golvlinjen */}
-                            <Arrow x1={BX} y1={midY} x2={BX} y2={midY + Lv} color={COL.tyngd} width={5} head={15} />
-                            <circle cx={BX} cy={midY} r="3" fill={COL.tyngd} />
-                            <Tag x={BX + 11} y={midY + Lv + 1} color={COL.tyngd} size={13} anchor="start">
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">G</tspan>
-                                <tspan dy="-3"> = {fmt(FN)} N</tspan>
+                            <Arrow x1={BX + 3} y1={mid} x2={BX + 3} y2={mid + Lv} color={COL.tyngd} width={5} head={15} />
+                            <circle cx={BX + 3} cy={mid} r="4" fill={COL.tyngd} />
+                            <Tag x={BX + 16} y={mid + Lv} color={COL.tyngd} size={ts} anchor="start">
+                                <FS i="G" /> = {fmt(FN)} N
                             </Tag>
                         </g>
                     )}
 
-                    {/* ── FRIKTIONSKRAFT (åt vänster, i kontaktytan — nedre vänstra hörnet) ── */}
-                    {Ff > 0.05 && (
+                    {Ff > 1e-6 && (
                         <g>
-                            <Arrow x1={frikX0} y1={frikY} x2={frikTip} y2={frikY} color={COL.frik} width={6} head={18} />
-                            <circle cx={frikX0} cy={frikY} r="4.5" fill={COL.frik} />
-                            <Tag x={frikTip - 12} y={frikY - 9} color={COL.frik} size={14} anchor="end">
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">f</tspan>
-                                <tspan dy="-3"> = {fmt(Ff)} N</tspan>
+                            <Arrow x1={x0} y1={FLOOR - 4} x2={x0 - Ff * K} y2={FLOOR - 4} color={COL.frik} />
+                            <Tag x={x0 - 8} y={FLOOR - 19} color={COL.frik} size={ts} anchor="end">
+                                <FS i="f" /> = {fmt(Ff, mat.dec)} N
                             </Tag>
                         </g>
                     )}
 
-                    {/* ── DRIVKRAFT (åt höger, från lådans kant) ── */}
-                    {Fdrag > 0.05 && (
-                        <g>
-                            <Arrow x1={dragX0} y1={midY} x2={dragTip} y2={midY} color={COL.drag} width={6} head={18} />
-                            <circle cx={dragX0} cy={midY} r="4.5" fill={COL.drag} />
-                            <Tag x={dragTip + 12} y={midY - 10} color={COL.drag} size={14} anchor="start">
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">drag</tspan>
-                                <tspan dy="-3"> = {fmt(Fdrag)} N</tspan>
-                            </Tag>
-                        </g>
-                    )}
+                    <Arrow x1={x1} y1={mid} x2={tip} y2={mid} color={COL.drag} />
+                    <Tag x={x1 + 10} y={mid - 16} color={COL.drag} size={ts} anchor="start">
+                        <FS i="drag" /> = {fmt(Fdrag, mat.dec)} N
+                    </Tag>
+                    {/* handtag i pilspetsen */}
+                    <g onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); dra(e); }}
+                       onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) dra(e); }}
+                       style={{ cursor: 'ew-resize', touchAction: 'none' }}>
+                        <circle cx={tip + 13} cy={mid} r="26" fill="transparent" />
+                        <circle cx={tip + 13} cy={mid} r="9" fill="#ffffff" stroke={COL.drag} strokeWidth="2.5" />
+                        <path d={`M ${tip + 11} ${mid - 3.5} v 7 M ${tip + 15} ${mid - 3.5} v 7`} stroke={COL.drag} strokeWidth="1.6" strokeLinecap="round" />
+                    </g>
 
-                    {/* ── RESULTERANDE KRAFT ── riktad pil (åt höger = accelererar,
-                        åt vänster = retarderar när dragkraften sänkts under glidning) */}
-                    {show.resultant && Math.abs(Fres) > 0.05 && (
+                    {show.resultant && Math.abs(Fres) > 1e-6 && (
                         <g>
-                            <Arrow x1={BX} y1={resY} x2={BX + resDir * resL} y2={resY} color={COL.res} width={6} head={18} />
-                            <Tag x={BX + resDir * (resL + 12)} y={resY - 9} color={COL.res} size={14} anchor={resDir > 0 ? 'start' : 'end'}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">R</tspan>
-                                <tspan dy="-3"> = {fmt(Math.abs(Fres))} N {resDir > 0 ? '(åt höger)' : '(åt vänster)'}</tspan>
+                            <Arrow x1={BX + dir * 12} y1={resY} x2={BX + dir * (12 + Math.abs(Fres) * K)} y2={resY} color={COL.res} dashed />
+                            <Tag x={BX + dir * 14} y={resY - 15} color={COL.res} size={ts} anchor={dir > 0 ? 'start' : 'end'}>
+                                <FS i="R" /> = {fmt(Math.abs(Fres), mat.dec)} N
                             </Tag>
                         </g>
                     )}
@@ -505,58 +490,43 @@
             );
         };
 
-        // ── Live-diagram: friktionskraft mot pålagd kraft ──
-        // Visar att friktionen växer (F_f = F_drag) tills den når maxvärdet
-        // μ·F_N, sedan börjar lådan glida och friktionen är konstant.
-        const FrictionGraph = ({ Fdrag, Ff, Fmax }) => {
-            const W = 320, H = 212, padL = 44, padR = 14, padT = 14, padB = 34;
-            const gw = W - padL - padR, gh = H - padT - padB;
-            const xMax = FDRAG_MAX;
-            const yMax = Math.max(Fmax * 1.35, 12);
-            const px = (fx) => padL + (fx / xMax) * gw;
-            const py = (fy) => padT + gh - (fy / yMax) * gh;
-
-            // kurvan: y = x upp till Fmax, sedan vågrät vid Fmax
-            const kneeX = Math.min(Fmax, xMax);
+        // ── Diagram: friktionskraften mot dragkraften ──
+        const FrictionGraph = ({ Fdrag, Ff, Fmax, mat }) => {
+            const W = 340, H = 250, L = 34, R = 20, T = 34, B = 40;
+            const gw = W - L - R - 16, gh = H - T - B - 10;
+            const yMax = mat.max * 0.55;
+            const px = (f) => L + (f / mat.max) * gw, py = (f) => H - B - (f / yMax) * gh;
+            const ax = '#38bdf8', txt = 'var(--lab-ink-soft)';
             return (
-                <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', fontFamily: "'DM Sans', sans-serif" }}>
-                    {/* axlar */}
-                    <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="#38bdf8" strokeWidth="1.6" />
-                    <line x1={padL} y1={py(0)} x2={padL} y2={padT} stroke="#38bdf8" strokeWidth="1.6" />
-                    {/* gränslinje μ·F_N */}
-                    <line x1={padL} y1={py(Fmax)} x2={W - padR} y2={py(Fmax)}
-                          stroke="rgba(224,112,26,0.5)" strokeWidth="1.4" strokeDasharray="5 4" />
-                    <text x={W - padR} y={py(Fmax) - 5} textAnchor="end" fontSize="11" fill={COL.frik} fontWeight="600">
-                        μ·<tspan fontStyle="italic">F</tspan><tspan dy="2" fontSize="9">N</tspan>
-                        <tspan dy="-2"> = {fmt(Fmax)} N</tspan>
-                    </text>
-                    {/* kurvan */}
-                    <line x1={px(0)} y1={py(0)} x2={px(kneeX)} y2={py(kneeX)} stroke={COL.frik} strokeWidth="2.6" strokeLinecap="round" />
-                    {kneeX < xMax && (
-                        <line x1={px(kneeX)} y1={py(Fmax)} x2={px(xMax)} y2={py(Fmax)} stroke={COL.frik} strokeWidth="2.6" strokeLinecap="round" />
-                    )}
-                    {/* knät — punkten där lådan börjar glida */}
-                    {kneeX < xMax && (
-                        <g>
-                            <circle cx={px(kneeX)} cy={py(Fmax)} r="4" fill="none" stroke={COL.frik} strokeWidth="1.6" />
-                            <text x={px(kneeX) + 6} y={py(Fmax) + 14} fontSize="10.5" fill={COL.frik} fontWeight="600">börjar glida</text>
+                <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', fontFamily: "'DM Sans', sans-serif" }}
+                     role="img" aria-label="Diagram över friktionskraften som funktion av dragkraften">
+                    <line x1={L} y1={H - B} x2={W - R + 4} y2={H - B} stroke={ax} strokeWidth="1.8" />
+                    <polygon points={`${W - R + 11},${H - B} ${W - R + 2},${H - B - 4.5} ${W - R + 2},${H - B + 4.5}`} fill={ax} />
+                    <line x1={L} y1={H - B} x2={L} y2={T - 8} stroke={ax} strokeWidth="1.8" />
+                    <polygon points={`${L},${T - 16} ${L - 4.5},${T - 7} ${L + 4.5},${T - 7}`} fill={ax} />
+                    {[0.5, 1].map((q) => (
+                        <g key={q}>
+                            <line x1={px(mat.max * q)} y1={H - B - 3} x2={px(mat.max * q)} y2={H - B + 3} stroke={ax} strokeWidth="1.5" />
+                            <text x={px(mat.max * q)} y={H - B + 18} textAnchor="middle" fontSize="13" fill={txt}>{fmt(mat.max * q, 0)}</text>
                         </g>
-                    )}
-                    {/* aktuell punkt */}
-                    <line x1={px(Fdrag)} y1={py(0)} x2={px(Fdrag)} y2={py(Ff)} stroke="rgba(15,22,32,0.28)" strokeWidth="1" strokeDasharray="3 3" />
-                    <circle cx={px(Fdrag)} cy={py(Ff)} r="5.5" fill={COL.drag} stroke="rgba(15,22,32,0.35)" strokeWidth="1.2" />
-                    {/* axeletiketter (inom ramen) */}
-                    <text x={padL + gw / 2} y={H - 7} textAnchor="middle" fontSize="11.5" fill="var(--lab-ink-soft)">
-                        pålagd kraft <tspan fontStyle="italic">F</tspan><tspan dy="2" fontSize="9">drag</tspan><tspan dy="-2"> (N)</tspan>
+                    ))}
+                    <text x={L} y={H - B + 18} textAnchor="middle" fontSize="13" fill={txt}>0</text>
+                    <polyline points={`${px(0)},${py(0)} ${px(Fmax)},${py(Fmax)} ${px(mat.max)},${py(Fmax)}`} fill="none"
+                              stroke={COL.frik} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+                    <text x={px(mat.max)} y={py(Fmax) - 9} textAnchor="end" fontSize="14" fontWeight="700" fill={COL.frik}>
+                        <tspan fontStyle="italic">μ</tspan> · <FS i="N" /> = {fmt(Fmax, mat.dec)} N
                     </text>
-                    <text x={padL - 6} y={padT + 2} textAnchor="end" fontSize="11.5" fill="var(--lab-ink-soft)">
-                        <tspan fontStyle="italic">F</tspan><tspan dy="2" fontSize="9">f</tspan><tspan dy="-2"> (N)</tspan>
-                    </text>
+                    <line x1={px(Fdrag)} y1={py(0)} x2={px(Fdrag)} y2={py(Ff)} stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="4 3" />
+                    <circle cx={px(Fdrag)} cy={py(Ff)} r="6.5" fill={COL.drag} />
+                    <text x={W - 4} y={H - B - 11} textAnchor="end" fontSize="15" fill={txt}><FS i="drag" /></text>
+                    <text x={W - 6} y={H - B + 36} textAnchor="end" fontSize="14" fill={txt}>N</text>
+                    <text x={L + 10} y={T - 6} fontSize="15" fill={txt}><FS i="f" /></text>
+                    <text x={L - 10} y={T - 6} textAnchor="end" fontSize="14" fill={txt}>N</text>
                 </svg>
             );
         };
 
-        // ── Formelkort: F_f = μ · F_N = värden ──
+        // ── Formelkort: F_f,max = μ · F_N = värden ──
         const Vbl = ({ label, children }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
                 <span className="flbl">{label}</span>
@@ -564,17 +534,24 @@
                 <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
             </div>
         );
-        const FormulaCard = ({ mu, FN, Fmax }) => (
+        const FormulaCard = ({ mat, FN, Fmax }) => (
             <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2" style={{ color: 'var(--lab-ink)' }}>
-                <Vbl label="Maximal friktion"><em>F</em><sub>f,max</sub></Vbl>
+                <Vbl label="Största friktion"><em>F</em><sub>f,max</sub></Vbl>
                 <span className="fnum">=</span>
                 <Vbl label="Friktionstal"><em>μ</em></Vbl>
                 <span className="fnum">·</span>
                 <Vbl label="Normalkraft"><em>F</em><sub>N</sub></Vbl>
                 <span className="fnum">=</span>
-                <span className="fnum">{fmt(mu, 2)} · {fmt(FN)} N</span>
+                <span className="fnum">{fmt(mat.mu, 2)} · {fmt(FN)} N</span>
                 <span className="fnum">=</span>
-                <span className="fnum" style={{ fontWeight: 700 }}>{fmt(Fmax)} N</span>
+                <span className="fnum" style={{ fontWeight: 700 }}>{fmt(Fmax, mat.dec)} N</span>
+            </div>
+        );
+
+        const Matvarde = ({ color, varde, children }) => (
+            <div>
+                <div style={{ color, fontWeight: 700, fontSize: 17 }}>{varde}</div>
+                <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{children}</div>
             </div>
         );
 
@@ -582,69 +559,52 @@
         const App = () => {
             const [m, setM] = useState(5);              // lådans massa (kg)
             const [matId, setMatId] = useState('tra');  // materialpar
-            const [Fdrag, setFdrag] = useState(8);      // pålagd dragkraft (N) — liten start visar statisk friktion
+            const [Fdrag, setFdrag] = useState(8);      // dragkraft (N), liten i början så att lådan är i vila
             const [running, setRunning] = useState(true);
             const [v, setV] = useState(0);              // fart (m/s)
             const [scroll, setScroll] = useState(0);
             const [show, setShow] = useState({ vertical: false, resultant: true });
+            const [open, setOpen] = useState(true);
+            const [smal, setSmal] = useState(() => window.innerWidth <= 600);
 
             const [isFullscreen, setIsFullscreen] = useState(false);
             const sceneWrapRef = useRef(null);
-            const svgRef = useRef(null);
-            const rafRef = useRef(null);
-            const lastRef = useRef(null);
             const vRef = useRef(0);
 
-            const mat = MATERIALS.find((x) => x.id === matId) || MATERIALS[1];
+            const mat = MATERIALS.find((x) => x.id === matId);
             const FN = m * G;                  // normalkraft = tyngdkraft på vågrätt golv
-            const Fmax = mat.mu * FN;          // maximal statisk friktion = glidfriktion
-            const sliding = v > 0.001;
-            // Aktuell friktionskraft: vid glidning = Fmax (dynamisk), annars motverkar
-            // den dragkraften exakt (statisk), upp till Fmax.
+            const Fmax = mat.mu * FN;          // största friktion i vila = friktion vid glidning
+            const sliding = v > 0;
             const Ff = sliding ? Fmax : Math.min(Fdrag, Fmax);
-            const atLimit = !sliding && Fdrag > 0 && Fdrag >= Fmax - 0.05;
-            // Resulterande kraft (rörelseriktningen = höger positiv). Vid glidning
-            // med F_drag < μ·F_N blir den NEGATIV → lådan retarderar. I vila är den 0
-            // (friktionen balanserar dragkraften exakt).
             const Fres = Fdrag - Ff;
-            const aMag = Fres / m;
 
-            // animationsloop — integrerar farten enligt Newtons andra lag.
             useEffect(() => {
-                if (!running) { lastRef.current = null; return; }
-                const step = (ts) => {
-                    if (lastRef.current == null) lastRef.current = ts;
-                    const dt = Math.min((ts - lastRef.current) / 1000, 0.05);
-                    lastRef.current = ts;
+                const h = () => setSmal(window.innerWidth <= 600);
+                window.addEventListener('resize', h);
+                return () => window.removeEventListener('resize', h);
+            }, []);
 
-                    const fn = m * G;
-                    const fmax = mat.mu * fn;
-                    let nv = vRef.current;
-                    if (nv <= 0.001) {
-                        // i vila: börjar glida först när dragkraften överstiger Fmax
-                        if (Fdrag > fmax + 0.001) {
-                            const a = (Fdrag - fmax) / m;
-                            nv = a * dt;
-                        } else {
-                            nv = 0;
-                        }
-                    } else {
-                        // glider: dynamisk friktion (= fmax) motverkar rörelsen
-                        const a = (Fdrag - fmax) / m;
-                        nv = nv + a * dt;
-                        if (nv < 0) nv = 0;     // stannar (kan inte friktionsdrivas bakåt)
-                    }
-                    if (nv > 60) nv = 60;       // rimlig animationsgräns
+            // Rörelsen enligt Newtons andra lag. Körs bara när något rör sig.
+            const ror = running && (sliding || Fdrag > Fmax + 1e-9);
+            useEffect(() => {
+                if (!ror) return;
+                let raf, last = null;
+                const step = (ts) => {
+                    if (last == null) last = ts;
+                    const dt = Math.min((ts - last) / 1000, 0.05);
+                    last = ts;
+                    const a = (Fdrag - Fmax) / m;
+                    let nv = Math.max(0, vRef.current + a * dt);
+                    if (nv >= V_STOPP) { nv = V_STOPP; setRunning(false); }
                     vRef.current = nv;
                     setV(nv);
-                    setScroll((sc) => sc + nv * 26 * dt);
-                    rafRef.current = requestAnimationFrame(step);
+                    setScroll((sc) => sc + nv * 40 * dt);
+                    raf = requestAnimationFrame(step);
                 };
-                rafRef.current = requestAnimationFrame(step);
-                return () => cancelAnimationFrame(rafRef.current);
-            }, [running, Fdrag, m, matId]);
+                raf = requestAnimationFrame(step);
+                return () => cancelAnimationFrame(raf);
+            }, [ror, Fdrag, m, matId]);
 
-            // fullskärm
             useEffect(() => {
                 const handler = () => setIsFullscreen(
                     document.fullscreenElement === sceneWrapRef.current ||
@@ -665,44 +625,64 @@
                 else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
 
-            const tShow = (k) => setShow((sh) => ({ ...sh, [k]: !sh[k] }));
-            const reset = () => { vRef.current = 0; setV(0); setScroll(0); setFdrag(0); setRunning(true); };
+            const starta = (F, v0) => { vRef.current = v0; setV(v0); setFdrag(F); setRunning(true); };
+            const reset = () => { starta(0, 0); setScroll(0); };
+            const byt = (id) => { setMatId(id); reset(); };
+            const pausad = !running;
+            const iTak = pausad && v >= V_STOPP;
 
-            const primaryLabel = running ? 'Pausa' : 'Fortsätt';
-            const primaryAction = () => setRunning((r) => !r);
+            const forsok = () => (
+                <div className="forsok">
+                    <button className="btn-toggle" onClick={() => starta(0.5 * Fmax, 0)}>1. Dra lite</button>
+                    <button className="btn-toggle" onClick={() => starta(Fmax, 1.5)}>2. Konstant hastighet</button>
+                    <button className="btn-toggle" onClick={() => starta(1.5 * Fmax, 0)}>3. Accelerera</button>
+                    <button className="btn-toggle" onClick={() => starta(0, 5)}>4. Sluta dra</button>
+                </div>
+            );
+            const styrning = () => (
+                <React.Fragment>
+                    <button className="btn-toggle flex-1" onClick={() => iTak ? reset() : setRunning((r) => !r)}>{pausad ? 'Fortsätt' : 'Pausa'}</button>
+                    <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
+                </React.Fragment>
+            );
 
-            // Visningsval + materialväljare + styrning uppe till höger.
-            const sceneToggles = () => (
+            const sceneToggles = () => !open ? (
+                <button className="st-show-btn" onClick={() => setOpen(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setOpen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label>
-                        <input type="checkbox" checked={show.vertical} onChange={() => tShow('vertical')} />
-                        <span>Normalkraft &amp; tyngdkraft</span>
+                        <input type="checkbox" checked={show.resultant} onChange={() => setShow((s) => ({ ...s, resultant: !s.resultant }))} />
+                        <span>Resulterande kraft</span>
                     </label>
                     <label>
-                        <input type="checkbox" checked={show.resultant} onChange={() => tShow('resultant')} />
-                        <span>Resulterande kraft</span>
+                        <input type="checkbox" checked={show.vertical} onChange={() => setShow((s) => ({ ...s, vertical: !s.vertical }))} />
+                        <span>Normalkraft och tyngdkraft</span>
                     </label>
                     {isFullscreen && (
                         <React.Fragment>
-                            <div className="st-title mt">Material (μ)</div>
+                            <div className="st-title mt">Material</div>
                             <div className="st-mat">
                                 {MATERIALS.map((x) => (
-                                    <button key={x.id} className={matId === x.id ? 'active' : ''}
-                                            onClick={() => { setMatId(x.id); reset(); }}>
-                                        {x.label}
-                                    </button>
+                                    <button key={x.id} className={matId === x.id ? 'active' : ''} onClick={() => byt(x.id)}>{x.label}</button>
                                 ))}
                             </div>
                             <div className="st-title mt">Reglage</div>
-                            <StSlider label="Lådans massa" value={m} min={1} max={20} step={0.5}
-                                      onChange={setM} display={`${fmt(m, 1)} kg`} />
-                            <StSlider label="Dragkraft <em>F</em><sub>drag</sub>" value={Fdrag} min={0} max={FDRAG_MAX} step={1}
-                                      onChange={setFdrag} display={`${fmt(Fdrag)} N`} />
-                            <div className="st-actions">
-                                <button className="btn-toggle" onClick={primaryAction}>{primaryLabel}</button>
-                                <button className="btn-toggle" onClick={reset}>Börja om</button>
-                            </div>
+                            <StSlider label="Lådans massa <em>m</em>" value={m} min={2} max={10} step={0.5}
+                                      onChange={setM} display={`${fmt(m)} kg`} />
+                            <StSlider label="Dragkraft <em>F</em><sub>drag</sub>" value={Fdrag} min={0} max={mat.max} step={mat.steg}
+                                      onChange={setFdrag} display={`${fmt(Fdrag, mat.dec)} N`} />
+                            <div className="st-title mt">Färdiga försök</div>
+                            {forsok()}
+                            <div className="st-actions">{styrning()}</div>
                         </React.Fragment>
                     )}
                 </div>
@@ -712,30 +692,27 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Friktion
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.6">Fysik nivå 1</a> / Friktion
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Friktion</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            <strong>Friktionskraften</strong> <em>F</em><sub>f</sub> motverkar rörelse mellan två ytor i kontakt.
-                            När du drar i lådan svarar friktionen med en <strong>lika stor, motriktad</strong> kraft — lådan
-                            står still (<strong>statisk friktion</strong>). Friktionen kan dock bara växa upp till ett maxvärde,
-                            <em> F</em><sub>f,max</sub> = <em>μ</em> · <em>F</em><sub>N</sub>. När dragkraften överstiger det
-                            börjar lådan <strong>glida</strong>, och den resulterande kraften ger en acceleration enligt
-                            Newtons andra lag. Byt material för att se hur friktionstalet <em>μ</em> ändrar allt.
+                            Dra i en låda på ett golv. Så länge lådan är i vila är <strong>friktionskraften</strong> <em>F</em><sub>f</sub> lika
+                            stor som dragkraften <em>F</em><sub>drag</sub>. Men friktionskraften kan inte bli hur stor som helst. Blir
+                            dragkraften större än <em>μ</em> · <em>F</em><sub>N</sub> börjar lådan glida.
                         </p>
 
-                        <FormulaCard mu={mat.mu} FN={FN} Fmax={Fmax} />
+                        <FormulaCard mat={mat} FN={FN} Fmax={Fmax} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            {/* Scen */}
-                            <div className="lg:w-3/5 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <BoxScene scroll={scroll} v={v} m={m} mat={mat} Fdrag={Fdrag} Ff={Ff}
-                                              Fmax={Fmax} FN={FN} sliding={sliding} atLimit={atLimit}
-                                              show={show} svgRef={svgRef} />
+                                    <BoxScene scroll={scroll} v={v} m={m} mat={mat} Fdrag={Fdrag} Ff={Ff} Fmax={Fmax} FN={FN}
+                                              sliding={sliding} show={show} setFdrag={setFdrag} smal={smal} />
 
                                     <div className="scene-hint">
-                                        Dra i reglaget <em>F</em><sub>drag</sub> och se när lådan släpper. Luftmotstånd försummas.
+                                        {iTak ? 'Lådan har nått 30 m/s. Tryck på Börja om.'
+                                            : show.vertical ? 'Normalkraften och tyngdkraften ritas i en egen skala.'
+                                            : 'Dra i den runda knappen vid den blå pilens spets.'}
                                     </div>
 
                                     {sceneToggles()}
@@ -755,103 +732,77 @@
                                 </div>
                             </div>
 
-                            {/* Kontroller */}
-                            <div className="lg:w-2/5 order-2">
-                                {/* Material */}
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Material — friktionstal <em>μ</em></div>
+                                    <Slider label="Dragkraft <em>F</em><sub>drag</sub>" value={Fdrag} min={0} max={mat.max} step={mat.steg}
+                                            onChange={setFdrag} display={`${fmt(Fdrag, mat.dec)} N`} color={COL.drag} />
+                                    <Slider label="Lådans massa <em>m</em>" value={m} min={2} max={10} step={0.5}
+                                            onChange={setM} display={`${fmt(m)} kg`} color="var(--lab-accent)" />
+                                    <div className="flbl mt-3 mb-2">Färdiga försök</div>
+                                    {forsok()}
+                                    <div className="flex gap-2 mt-3">{styrning()}</div>
+                                </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Material</div>
                                     <div className="grid grid-cols-2 gap-2">
                                         {MATERIALS.map((x) => (
-                                            <button key={x.id} className={`mat-btn ${matId === x.id ? 'active' : ''}`}
-                                                    onClick={() => { setMatId(x.id); reset(); }}>
+                                            <button key={x.id} className={`mat-btn ${matId === x.id ? 'active' : ''}`} onClick={() => byt(x.id)}>
                                                 <span style={{ fontSize: 13, fontWeight: 600 }}>{x.label}</span>
                                                 <span className="mu"><em>μ</em> = {fmt(x.mu, 2)}</span>
                                             </button>
                                         ))}
                                     </div>
-                                </div>
-
-                                {/* Reglage */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <Slider label="Lådans massa <em>m</em>" value={m} min={1} max={20} step={0.5} onChange={setM}>
-                                        <span className="font-mono font-semibold text-sm flex-shrink-0"
-                                              style={{ minWidth: 64, textAlign: 'right', color: 'var(--lab-accent)' }}>
-                                            {fmt(m, 1)} kg
-                                        </span>
-                                    </Slider>
-                                    <Slider label="Dragkraft <em>F</em><sub>drag</sub>" value={Fdrag} min={0} max={FDRAG_MAX} step={1} onChange={setFdrag}>
-                                        <span className="font-mono font-semibold text-sm flex-shrink-0"
-                                              style={{ minWidth: 64, textAlign: 'right', color: COL.drag }}>
-                                            {fmt(Fdrag)} N
-                                        </span>
-                                    </Slider>
-                                    <div className="flex gap-2 mt-2">
-                                        <button className="btn-toggle flex-1" onClick={primaryAction}>{primaryLabel}</button>
-                                        <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
-                                    </div>
-                                </div>
-
-                                {/* Avläsning */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Avläsning</div>
-                                    <div className="grid grid-cols-4 gap-2 text-center">
-                                        <div>
-                                            <div style={{ color: COL.norm, fontWeight: 700, fontSize: 17 }}>{fmt(FN)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>normalkraft <em>F</em><sub>N</sub></div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.frik, fontWeight: 700, fontSize: 17 }}>{fmt(Fmax)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>max friktion <em>μ</em>·<em>F</em><sub>N</sub></div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.frik, fontWeight: 700, fontSize: 17 }}>{fmt(Ff)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>friktion <em>F</em><sub>f</sub> nu</div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.res, fontWeight: 700, fontSize: 17 }}>{fmt(Fres)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>resulterande <em>F</em><sub>R</sub></div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Diagram */}
-                                <div className="glass-card rounded-xl p-3">
-                                    <div className="flbl mb-1">Friktion mot pålagd kraft</div>
-                                    <FrictionGraph Fdrag={Fdrag} Ff={Ff} Fmax={Fmax} />
-                                    <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        Friktionen följer dragkraften (<em>F</em><sub>f</sub> = <em>F</em><sub>drag</sub>) tills den
-                                        når <em>μ</em>·<em>F</em><sub>N</sub>. Därefter glider lådan och friktionen är konstant.
+                                    <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        Pilarnas skala byts när du byter material, eftersom krafterna är så olika stora.
                                     </p>
                                 </div>
+
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Avläsning</div>
+                                    <div className="grid grid-cols-3 gap-x-2 gap-y-3 text-center">
+                                        <Matvarde color={COL.drag} varde={`${fmt(Fdrag, mat.dec)} N`}>dragkraft <em>F</em><sub>drag</sub></Matvarde>
+                                        <Matvarde color={COL.frik} varde={`${fmt(Ff, mat.dec)} N`}>friktionskraft <em>F</em><sub>f</sub></Matvarde>
+                                        <Matvarde color={COL.res} varde={`${fmt(Fres, mat.dec)} N`}>resulterande kraft <em>F</em><sub>R</sub></Matvarde>
+                                        <Matvarde color={COL.norm} varde={`${fmt(FN)} N`}>normalkraft <em>F</em><sub>N</sub></Matvarde>
+                                        <Matvarde color={COL.ink} varde={`${fmt(Fres / m, 2)} m/s²`}>acceleration <em>a</em></Matvarde>
+                                        <Matvarde color={COL.ink} varde={`${fmt(v)} m/s`}>hastighet <em>v</em></Matvarde>
+                                    </div>
+                                </div>
                             </div>
+
+                            <div className="glass-card rounded-xl p-3 rn-graf">
+                                    <div className="flbl mb-1">Friktionskraften när dragkraften ökar</div>
+                                    <FrictionGraph Fdrag={Fdrag} Ff={Ff} Fmax={Fmax} mat={mat} />
+                                    <p className="text-sm mt-1" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        I vila är friktionskraften lika stor som dragkraften, så grafen stiger. När lådan glider
+                                        är friktionskraften konstant, <em>μ</em> · <em>F</em><sub>N</sub>.
+                                    </p>
+                                </div>
                         </main>
 
-                        {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Statisk friktion</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vilofriktion</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Så länge lådan står still ställer friktionen in sig precis lika stor som dragkraften, fast
-                                    motriktad — den resulterande kraften är noll. Friktionen är alltså inte ett fast värde, utan
-                                    växer med dragkraften upp till sitt maximum.
+                                    Så länge lådan är i vila är friktionskraften precis lika stor som dragkraften, men motriktad. Den
+                                    resulterande kraften är noll. Friktionskraften ökar alltså när du drar hårdare, tills den når sitt
+                                    största värde.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Glidfriktion</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    När dragkraften överstiger <em>μ</em>·<em>F</em><sub>N</sub> släpper lådan och glider. Då är
-                                    friktionen konstant (<em>F</em><sub>f</sub> = <em>μ</em>·<em>F</em><sub>N</sub>), och överskottet
-                                    <em> F</em><sub>R</sub> = <em>F</em><sub>drag</sub> − <em>F</em><sub>f</sub> ger accelerationen
-                                    <em> a</em> = <em>F</em><sub>R</sub> / <em>m</em>. I verkligheten är glidfriktionen oftast något
-                                    mindre än den maximala statiska friktionen. Det är därför det rycker till när något lossnar.
+                                    När lådan glider är friktionskraften <em>μ</em> · <em>F</em><sub>N</sub>, oavsett hur hårt du drar och hur
+                                    fort lådan glider. Är dragkraften lika stor är hastigheten konstant. Är dragkraften större
+                                    accelererar lådan.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Friktionstalet <em>μ</em></h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    <em>μ</em> beror på vilka material som glider mot varandra och saknar enhet. Stål mot is har
-                                    mycket lågt <em>μ</em> (skridskor!), medan kardborreband har <em>μ</em> &gt; 1. Större <em>μ</em>
-                                    betyder att det krävs större kraft för att få lådan att glida.
+                                    Friktionstalet beror på vilka ytor som är i kontakt med varandra och saknar enhet. En skridsko av stål
+                                    mot is har mycket litet friktionstal. Kardborreband har större friktionstal än 1.
                                 </p>
                             </div>
                         </div>
@@ -861,23 +812,28 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Friktionen är alltid <em>μ</em>·<em>F</em><sub>N</sub>.”</strong> Nej — det är
-                                    <em> maxvärdet</em>. När lådan står still är friktionen precis lika stor som dragkraften och
-                                    kan vara mycket mindre än maxvärdet.</li>
-                                <li><strong>”Tyngre föremål har större friktionstal.”</strong> Nej — <em>μ</em> beror bara på
-                                    materialen. Däremot ökar den maximala friktionen med massan, eftersom normalkraften
-                                    <em> F</em><sub>N</sub> = <em>m</em>·<em>g</em> blir större.</li>
-                                <li><strong>”Friktion finns bara när något rör sig.”</strong> Nej — den statiska friktionen
-                                    verkar även på föremål i vila och är just det som hindrar dem från att börja glida.</li>
-                                <li><strong>”Statisk friktion och glidfriktion har samma friktionstal.”</strong> I verkligheten
-                                    har de flesta materialpar två olika friktionstal, ett statiskt för vila och ett dynamiskt
-                                    för glidning, och det statiska är oftast störst. Därför krävs det mer kraft att få i gång
-                                    en glidning än att hålla den i gång. I Fysik nivå 1 förenklas det till ett gemensamt
-                                    friktionstal <em>μ</em>, och det är så simuleringen räknar.</li>
-                                <li><strong>”Större kontaktyta ger mer friktion.”</strong> Nej — i modellen <em>F</em><sub>f</sub> =
-                                    <em> μ</em>·<em>F</em><sub>N</sub> ingår bara normalkraften och friktionstalet, inte kontaktytans
-                                    storlek. En låda ger lika stor friktion oavsett vilken sida den ligger på.</li>
+                                <li><strong>”Friktionskraften är alltid <em>μ</em> · <em>F</em><sub>N</sub>.”</strong> Nej, det är det
+                                    största värdet. När lådan är i vila är friktionskraften lika stor som dragkraften, och den kan vara
+                                    mycket mindre.</li>
+                                <li><strong>”Friktion finns bara när något rör sig.”</strong> Nej, det är friktionen som håller
+                                    kvar lådan när du drar i den utan att den rör sig.</li>
+                                <li><strong>”Tyngre föremål har större friktionstal.”</strong> Nej, friktionstalet beror på ytorna.
+                                    Däremot blir friktionskraften större när massan ökar, eftersom normalkraften blir större.</li>
+                                <li><strong>”Större kontaktyta ger större friktion.”</strong> Nej, i modellen <em>F</em><sub>f</sub> =
+                                    <em> μ</em> · <em>F</em><sub>N</sub> har ytans storlek ingen betydelse. En låda ger lika stor friktionskraft
+                                    vilken sida den än ligger på, om sidorna är av samma material.</li>
                             </ul>
+                        </details>
+
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Vad är förenklat i modellen?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Simuleringen räknar med samma friktionstal i vila och vid glidning. I verkligheten är den största
+                                friktionskraften i vila ofta lite större än friktionskraften när föremålet glider. Därför kan det rycka till när en låda
+                                lossnar. Luftmotståndet är inte med.
+                            </p>
                         </details>
                     </div>
                 </div>

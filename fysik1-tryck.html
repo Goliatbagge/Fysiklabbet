@@ -4,95 +4,204 @@
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tryck - Ideala gaslagen — Fysiklabbet</title>
-    <meta name="description" content="Sambandet mellan tryck, volym och temperatur i en gas.">
+    <title>Ideala gaslagen — Fysiklabbet</title>
+    <meta name="description" content="Dra i kolven och värm gasen. Se hur molekylernas krockar mot väggarna ger trycket, och pröva ideala gaslagen med volym, tryck och temperatur i kelvin.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-tryck.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
-    <meta property="og:title" content="Tryck - Ideala gaslagen — Fysik nivå 1">
-    <meta property="og:description" content="Sambandet mellan tryck, volym och temperatur i en gas.">
+    <meta property="og:title" content="Ideala gaslagen — Fysik nivå 1">
+    <meta property="og:description" content="Dra i kolven och värm gasen. Se hur molekylernas krockar mot väggarna ger trycket, och pröva ideala gaslagen med volym, tryck och temperatur i kelvin.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-tryck.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Tryck - Ideala gaslagen — Fysik nivå 1">
-    <meta name="twitter:description" content="Sambandet mellan tryck, volym och temperatur i en gas.">
+    <meta name="twitter:title" content="Ideala gaslagen — Fysik nivå 1">
+    <meta name="twitter:description" content="Dra i kolven och värm gasen. Se hur molekylernas krockar mot väggarna ger trycket, och pröva ideala gaslagen med volym, tryck och temperatur i kelvin.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
     <style>
-        /* ── Fullskärmsläge ── */
-        .scene-wrap { user-select: none; }
-        /* Global CSS sätter display:block !important i fullskärm — centrera
-           i stället simuleringsytan vertikalt på den stora ytan. */
-        body.lab-sim .scene-wrap:fullscreen {
-            display: flex !important; flex-direction: column; justify-content: center;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        body.lab-sim .scene-wrap:-webkit-full-screen {
-            display: flex !important; flex-direction: column; justify-content: center;
-        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* Ruta uppe till höger (tryckavläsning + styrknapp) */
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
+                text-align: center; max-width: 130px; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
+
+        .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
+                    flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
+        .num-in { width: 50px; padding: 2px 6px; border-radius: 6px;
+                  border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                  background: var(--lab-bg, #f3eee4);
+                  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+                  font-size: 13px; text-align: right; }
+        .num-in:disabled { opacity: 0.55; }
+        .num-in:focus { outline: none; border-color: var(--lab-accent, #c8324a);
+                        box-shadow: 0 0 0 2px rgba(200,50,74,0.15); }
+        .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
+                    font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
+        /* Scenen: en svg med egen proportion (900 × 540). Mobilen (sektion 8 i
+           styles-laborans-sim.css) dockar verktygen under den. */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 900 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(#f7f2e8, #ece3d2);
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
+        }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+        .handtag { cursor: grab; }
+        .handtag.drar { cursor: grabbing; }
+
         .scene-toggles {
-            position: absolute; top: 14px; right: 14px; z-index: 21;
+            position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 11px;
+            border-radius: 10px; padding: 9px 34px 9px 13px;
             display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
             max-width: 230px;
         }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600; margin-bottom: 2px;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
-        .scene-toggles .st-value {
-            font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620);
-            font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
         }
-        .scene-toggles .st-warn {
-            font-size: 12px; font-weight: 700; color: #ef4444;
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
         }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
-        .scene-toggles .st-btn {
+
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            background: var(--lab-bg-panel, #ffffff); color: var(--lab-ink, #0f1620);
-            border-radius: 7px; padding: 5px 12px; font-size: 13px; font-weight: 600;
-            cursor: pointer;
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .scene-toggles .st-btn:hover { border-color: var(--lab-accent, #c8324a); color: var(--lab-accent, #c8324a); }
+        .btn-toggle:hover:not(.active):not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-start {
+            background: var(--lab-accent, #c8324a); color: #fff; border: 1px solid var(--lab-accent, #c8324a);
+            border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer;
+        }
+        .btn-start:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
 
-        /* Inställningsrutan är hopfällbar (.st-hide/.st-show-btn) och rymmer
-           reglagen i fullskärm (.st-sliders) — centrala klasser i
-           styles-laborans-sim.css, se placeringsregeln i CLAUDE.md
-           (omskriven 2026-08-31; bottenpanelen .fs-controls skymde
-           gasbehållarens nederdel, där molekylerna studsar, medan man
-           drog i reglagen). */
+        .mode-seg { display: flex; gap: 0; border-radius: 9px; overflow: hidden;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); }
+        .mode-seg button {
+            flex: 1; padding: 8px 8px; font-weight: 600; cursor: pointer; font-size: 13.5px;
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620); border: none;
+            border-right: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+        .mode-seg button:last-child { border-right: none; }
+        .mode-seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .mode-seg button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .mode-seg button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
 
-        /* scene-wrap klipper overflow — ge simuleringsytan sidoluft så att
-           volym-handtaget (sticker ut 13 px till höger om gasbehållaren)
-           inte klipps vid maximal volym */
-        .scene-wrap .simulation-area-responsive { padding-left: 14px; padding-right: 14px; }
+        /* Färdiga försök */
+        .forsok-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok {
+            text-align: left; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
+        }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .forsok.vald, .forsok.vald .sub { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .formelkort { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; color: var(--lab-ink); }
+
+        /* Avläsning */
+        .avl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+        .avl .v { font-weight: 700; font-size: 16px; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+        .avl .l { font-size: 12px; color: var(--lab-ink-muted, #5a6170); }
+
+        /* Resultatrutan efter ett försök */
+        .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
+        .resultat.ratt { border-left-color: #15803d; }
+
+        /* Gissa-läget */
+        .gissa-in { width: 90px; padding: 6px 8px; border-radius: 7px; font-size: 15px;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                    background: #fff; font-family: 'JetBrains Mono', monospace; text-align: right; }
+        .gissa-in:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
+        .kort3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .kort3 button {
+            padding: 8px 6px; border-radius: 8px; cursor: pointer; text-align: center;
+            background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            font-size: 13px; line-height: 1.45; color: var(--lab-ink, #0f1620);
+        }
+        .kort3 button:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .kort3 button.vald { border-color: var(--lab-ink, #0f1620); box-shadow: 0 0 0 2px rgba(15,22,32,0.15); }
+        .kort3 button.basta { background: rgba(21,128,61,0.10); border-color: #15803d; }
+        .kort3 .bok { font-weight: 700; font-size: 15px; display: block; margin-bottom: 2px; }
+        .kort3 .stapel { height: 6px; border-radius: 3px; background: #d4930f; margin-top: 5px; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
 <body class="lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -163,1143 +272,601 @@
         </div>
     </div>
 
-    <main class="container">
-        <div class="breadcrumb">
-            <a href="index.html">Hem</a> / <a href="fysik1.html">Fysik nivå 1</a> / <span>Tryck</span>
-        </div>
-
-        <section class="intro-section">
-            <h1 class="section-title">Ideala gaslagen</h1>
-            <p class="intro-text">
-                Utforska sambandet mellan tryck, volym, temperatur och antal molekyler i en gas.
-                Experimentera med olika värden och se hur gasen beter sig!
-            </p>
-        </section>
-
-        <div class="simulation-container">
-            <div id="root"></div>
-        </div>
-    </main>
-
-    <footer class="footer">
-        <p>&copy; 2025 Fysiklabbet. Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever.</p>
-    </footer>
+    <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useRef, useCallback } = React;
+        const { useState, useEffect, useRef } = React;
 
-        // Hjälpfunktion för att formatera tal med komma istället för punkt
-        const formatNumber = (num, decimals = 1) => {
-            return num.toFixed(decimals).replace('.', ',');
+        // ── Talformat: decimalkomma, äkta minustecken, exakt noll som "0" ──
+        const fmt = (num, d = 1) => {
+            if (!isFinite(num)) return '–';
+            const s = num.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',').replace('-', '−');
         };
+        const COL = { ink: '#0f1620', p: '#c8324a', V: '#2563c9', T: '#c2410c', gas: '#2f6f9f' };
 
-        // Konstanter för simuleringen
-        const R = 0.0821; // Ideala gaskonstanten (L·atm)/(mol·K)
-        const MAX_PRESSURE = 40; // Max tryck innan explosion
-        const MIN_TEMP = 0; // Kelvin (absoluta nollpunkten)
-        const MAX_TEMP = 600; // Kelvin
-        const MIN_MOLECULES = 10;
-        const MAX_MOLECULES = 200;
-        const MIN_VOLUME = 5; // Liter
-        const MAX_VOLUME = 20; // Liter
-        const MOLECULE_SIZE = 8; // px
+        // ════════════════════════════════════════════════════════
+        //  GASEN
+        //  Startläget är 60 molekyler, 10 liter och 300 K, och då är trycket
+        //  100 kPa. Därifrån följer allt av ideala gaslagen: p ~ N · T / V.
+        //  Molekylernas fart är proportionell mot roten ur T.
+        // ════════════════════════════════════════════════════════
+        const START = { V: 10, T: 300, N: 60 };
+        const VMIN = 4, VMAX = 20, TMIN = 10, TMAX = 600, NMIN = 20, NMAX = 120, SPRANG = 700;
+        const tryck = (N, V, T) => 100 * (N / START.N) * (START.V / V) * (T / START.T);
+        const klamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
+        // Scenens mått. Mobilen har en egen, smalare bild så att texten går att läsa.
+        const DATOR = { mobil: false, W: 900, H: 540, FS: 17, cx: 300, cw: 260, bot: 470, pl: 16, tx: 170, dx: 735, dy: 300, dr: 82, R: 6.5 };
+        const MOBIL = { mobil: true, W: 400, H: 560, FS: 15, cx: 104, cw: 142, bot: 498, pl: 16.5, tx: 40, dx: 332, dy: 330, dr: 54, R: 5 };
 
-        // Termometerkomponent
-        const Thermometer = ({ temperature, minTemp, maxTemp, onTemperatureChange, isExploded }) => {
-            const tempPercentage = (temperature - minTemp) / (maxTemp - minTemp);
-            const mercuryHeight = Math.max(0, Math.min(100, tempPercentage * 100));
-            const thermometerRef = useRef(null);
+        const FORSOK = [
+            { k: 'fri', namn: 'Fritt', sub: 'du ändrar allt' },
+            { k: 'V', namn: 'Samma volym', sub: 'värm gasen' },
+            { k: 'T', namn: 'Samma temperatur', sub: 'dra i kolven' },
+            { k: 'p', namn: 'Samma tryck', sub: 'kolven rör sig själv' },
+        ];
 
-            const mercuryColor = `rgb(
-                ${255 * tempPercentage},
-                80,
-                ${255 * (1 - tempPercentage)}
-            )`;
-
-            const handleMouseDown = useCallback((e) => {
-                if (isExploded) return;
-                e.preventDefault();
-
-                const thermometer = thermometerRef.current;
-                if (!thermometer) return;
-
-                const tube = thermometer.querySelector('.thermometer-tube-responsive');
-                if (!tube) return;
-
-                const rect = tube.getBoundingClientRect();
-
-                const updateTemperature = (clientY) => {
-                    const relativeY = clientY - rect.top;
-                    let percentage = 1 - (relativeY / rect.height);
-                    percentage = Math.max(0, Math.min(1, percentage));
-                    const newTemp = Math.round(minTemp + percentage * (maxTemp - minTemp));
-                    onTemperatureChange(newTemp);
-                };
-
-                updateTemperature(e.clientY);
-
-                const handleMouseMove = (moveEvent) => {
-                    updateTemperature(moveEvent.clientY);
-                };
-
-                const handleMouseUp = () => {
-                    window.removeEventListener('mousemove', handleMouseMove);
-                    window.removeEventListener('mouseup', handleMouseUp);
-                };
-
-                window.addEventListener('mousemove', handleMouseMove);
-                window.addEventListener('mouseup', handleMouseUp);
-            }, [isExploded, minTemp, maxTemp, onTemperatureChange]);
-
-
+        // ── Scenen ──
+        const Matare = ({ L, p }) => {
+            const v = (x) => (135 + 270 * klamp(x, 0, 800) / 800) * Math.PI / 180;
+            const { dx, dy, dr } = L, streck = [];
+            for (let a = 0; a <= 800; a += 100) {
+                const c = Math.cos(v(a)), s = Math.sin(v(a)), lang = a % 200 === 0;
+                streck.push(<line key={a} x1={dx + c * (dr - 4)} y1={dy + s * (dr - 4)} x2={dx + c * (dr - (lang ? 14 : 9))} y2={dy + s * (dr - (lang ? 14 : 9))}
+                                  stroke={COL.ink} strokeWidth={lang ? 2 : 1.2} />);
+                if (lang && !L.mobil) streck.push(<text key={'t' + a} x={dx + c * (dr - 27)} y={dy + s * (dr - 27) + 5} textAnchor="middle" fontSize="14" fill={COL.ink}>{a}</text>);
+            }
+            const b0 = v(SPRANG), b1 = v(800), rb = dr - 4;
             return (
-                <div ref={thermometerRef} style={{ ...styles.thermometer, pointerEvents: isExploded ? 'none' : 'auto' }} className="thermometer-responsive">
-                    <div onMouseDown={handleMouseDown} style={{...styles.thermometerInteractiveArea, cursor: isExploded ? 'default' : 'pointer'}}>
-                        <div style={styles.thermometerTube} className="thermometer-tube-responsive thermometer-tube">
-                            <div style={{ ...styles.thermometerMercury, height: `${mercuryHeight}%`, backgroundColor: mercuryColor }} />
-                        </div>
-                        <div style={{ ...styles.thermometerBulb, backgroundColor: mercuryColor }} className="thermometer-bulb-responsive" />
-                    </div>
-                    <span style={styles.thermometerReading} className="thermometer-reading-responsive">{temperature} K / {formatNumber(temperature - 273.15)}°C</span>
-                </div>
+                <g>
+                    <path d={`M ${L.cx + L.cw} ${L.bot - 22} H ${dx} V ${dy + dr - 2}`} fill="none" stroke="#5b6472" strokeWidth="8" strokeLinejoin="round" />
+                    <circle cx={dx} cy={dy} r={dr} fill="#ffffff" stroke={COL.ink} strokeWidth="3" />
+                    <path d={`M ${dx + rb * Math.cos(b0)} ${dy + rb * Math.sin(b0)} A ${rb} ${rb} 0 0 1 ${dx + rb * Math.cos(b1)} ${dy + rb * Math.sin(b1)}`}
+                          fill="none" stroke={COL.p} strokeWidth="6" />
+                    {streck}
+                    {<line x1={dx} y1={dy} x2={dx + Math.cos(v(p)) * (dr - 20)} y2={dy + Math.sin(v(p)) * (dr - 20)} stroke={COL.p} strokeWidth="4" strokeLinecap="round" />}
+                    <circle cx={dx} cy={dy} r="6" fill={COL.ink} />
+                    <text x={dx} y={dy - dr - 14} textAnchor="middle" fontSize={L.FS + 5} fontWeight="700" fill={COL.p}>{fmt(p, 0) + ' kPa'}</text>
+                    <text x={dx} y={dy - dr - 38} textAnchor="middle" fontSize={L.FS} fill={COL.ink}>Tryck</text>
+                </g>
             );
         };
 
-        // Kompakt reglage-rad för inställningsrutan uppe till höger i
-        // fullskärm: etikett + värde på en rad, glidaren under.
-        const StSlider = ({ label, value, min, max, step, unit, onChange, decimals = 1, disabled = false }) => (
-            <div className="st-slider">
-                <div className="st-slider-top">
-                    <span dangerouslySetInnerHTML={{ __html: label }} />
-                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>
-                        {formatNumber(value, decimals)}{unit ? ` ${unit}` : ''}
-                    </span>
-                </div>
-                <input type="range" min={min} max={max} step={step} value={value}
-                       onChange={(e) => onChange(parseFloat(e.target.value))} disabled={disabled} />
+        const Termometer = ({ L, T, last, down }) => {
+            const topp = L.bot - 330, ned = L.bot - 30, y = ned - (ned - topp) * T / TMAX;
+            const s = [];
+            for (let k = 0; k <= TMAX; k += 100) {
+                const yy = ned - (ned - topp) * k / TMAX;
+                s.push(<g key={k}><line x1={L.tx + 9} y1={yy} x2={L.tx + 17} y2={yy} stroke={COL.ink} strokeWidth="1.4" />
+                    {!(L.mobil && k % 200) && <text x={L.tx + 21} y={yy + 5} fontSize={L.FS - 3} fill="#3a4151">{k}</text>}</g>);
+            }
+            return (
+                <g onPointerDown={last ? undefined : (e) => down(e, 'T', topp, ned)} style={{ cursor: last ? 'default' : 'ns-resize', touchAction: last ? 'auto' : 'none' }}>
+                    <rect x={L.tx - 26} y={topp - 20} width="80" height={ned - topp + 60} fill="transparent" />
+                    <path d={`M ${L.tx - 8} ${topp - 6} a 8 8 0 0 1 16 0 V ${ned + 6} a 14 14 0 1 1 -16 0 Z`} fill="#fff" stroke={COL.ink} strokeWidth="2" />
+                    <circle cx={L.tx} cy={ned + 17} r="10" fill={COL.p} />
+                    <rect x={L.tx - 4} y={y} width="8" height={ned + 14 - y} fill={COL.p} />
+                    {!last && <circle cx={L.tx} cy={y} r="8" fill="#fff" stroke={COL.p} strokeWidth="3" />}
+                    <text x={L.tx + (L.mobil ? 4 : 10)} y={topp - (L.mobil ? 46 : 48)} textAnchor="middle" fontSize={L.FS + 3} fontWeight="700" fill={COL.p}>{fmt(T, 0)} K</text>
+                    <text x={L.tx + (L.mobil ? 4 : 10)} y={topp - (L.mobil ? 26 : 26)} textAnchor="middle" fontSize={L.FS} fill="#3a4151">{fmt(T - 273, 0)} °C</text>
+                </g>
+            );
+        };
+
+        const Scen = ({ L, vb, V, T, N, p, forsok, sprangd, visaKrockar, svgRef, down }) => {
+            const gRef = useRef(null), kRef = useRef(null), mol = useRef([]);
+            const live = useRef({});
+            const kolv = L.bot - V * L.pl;
+            live.current = { L, T, kolv, sprangd, visaKrockar };
+
+            // Lika många molekyler som N, slumpade i gasen
+            useEffect(() => {
+                const m = mol.current;
+                while (m.length < N) {
+                    const v = Math.random() * 2 * Math.PI, f = 0.55 + Math.random() * 0.9;
+                    m.push({ x: L.cx + 12 + Math.random() * (L.cw - 24), y: kolv + 12 + Math.random() * (L.bot - kolv - 24), vx: Math.cos(v) * f, vy: Math.sin(v) * f });
+                }
+                m.length = N;
+                const g = gRef.current;
+                while (g.childNodes.length < N) {
+                    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c.setAttribute('fill', COL.gas); g.appendChild(c);
+                }
+                while (g.childNodes.length > N) g.removeChild(g.lastChild);
+                g.childNodes.forEach((c) => c.setAttribute('r', L.R));
+            }, [N, L]);
+            useEffect(() => {
+                mol.current.forEach((m) => {
+                    m.x = L.cx + 12 + Math.random() * (L.cw - 24);
+                    m.y = live.current.kolv + 12 + Math.random() * (L.bot - live.current.kolv - 24);
+                });
+            }, [L, sprangd]);
+
+            useEffect(() => {
+                let raf, forra = null;
+                const loop = (ts) => {
+                    const dt = forra == null ? 0 : Math.min(0.04, (ts - forra) / 1000);
+                    forra = ts;
+                    const { L, T, kolv, sprangd, visaKrockar } = live.current;
+                    const fart = (L.mobil ? 130 : 190) * Math.sqrt(T / 300), r = L.R;
+                    const x0 = L.cx + r + 2, x1 = L.cx + L.cw - r - 2, y1 = L.bot - r - 2, y0 = sprangd ? -400 : kolv + r;
+                    const barn = gRef.current ? gRef.current.childNodes : [];
+                    const blink = [];
+                    mol.current.forEach((m, i) => {
+                        m.x += m.vx * fart * dt; m.y += m.vy * fart * dt;
+                        const over = sprangd && m.y < L.bot - 20 * L.pl;
+                        if (!over && m.x < x0) { m.x = x0; m.vx = Math.abs(m.vx); blink.push([L.cx, m.y, 0]); }
+                        if (!over && m.x > x1) { m.x = x1; m.vx = -Math.abs(m.vx); blink.push([L.cx + L.cw, m.y, 0]); }
+                        if (m.y > y1) { m.y = y1; m.vy = -Math.abs(m.vy); blink.push([m.x, L.bot, 1]); }
+                        if (m.y < y0) { if (sprangd) { m.y = y0; } else { m.y = y0; m.vy = Math.abs(m.vy); blink.push([m.x, kolv, 1]); } }
+                        if (barn[i]) { barn[i].setAttribute('cx', m.x.toFixed(1)); barn[i].setAttribute('cy', m.y.toFixed(1)); }
+                    });
+                    const k = kRef.current;
+                    if (k) {
+                        if (visaKrockar) blink.forEach(([x, y, vag]) => {
+                            const e = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+                            e.setAttribute('cx', x); e.setAttribute('cy', y);
+                            e.setAttribute('rx', vag ? 11 : 4); e.setAttribute('ry', vag ? 4 : 11);
+                            e.setAttribute('fill', '#f2a33a'); e._t = ts; k.appendChild(e);
+                        });
+                        [...k.childNodes].forEach((e) => {
+                            const u = (ts - e._t) / 260;
+                            if (u >= 1 || !visaKrockar) k.removeChild(e); else e.setAttribute('opacity', (1 - u).toFixed(2));
+                        });
+                    }
+                    raf = requestAnimationFrame(loop);
+                };
+                raf = requestAnimationFrame(loop);
+                return () => cancelAnimationFrame(raf);
+            }, []);
+
+            const varm = klamp((T - 300) / 300, 0, 1), kall = klamp((300 - T) / 300, 0, 1);
+            const gasfarg = varm > 0 ? `rgba(240,140,60,${0.10 + 0.25 * varm})` : `rgba(70,140,200,${0.10 + 0.22 * kall})`;
+            const platta = varm > 0 ? `rgb(${120 + 110 * varm},${70 + 10 * varm},${60 - 20 * varm})` : '#5b6472';
+            const topp = L.bot - 20 * L.pl - 14, mitt = L.cx + L.cw / 2;
+            const kanDra = !sprangd && (forsok === 'fri' || forsok === 'T');
+            const skala = [];
+            for (let v = 0; v <= 20; v += 5) {
+                const y = L.bot - v * L.pl;
+                skala.push(<g key={v}><line x1={L.cx + L.cw + 3} y1={y} x2={L.cx + L.cw + 12} y2={y} stroke={COL.ink} strokeWidth="1.4" />
+                    <text x={L.cx + L.cw + 16} y={y + 5} fontSize={L.FS - 3} fill="#3a4151">{v}</text></g>);
+            }
+            return (
+                <svg ref={svgRef} viewBox={`0 0 ${vb || L.W} ${L.H}`} fontFamily="Poppins, sans-serif" role="img"
+                     aria-label="En cylinder med gas. En kolv stänger cylindern upptill. En termometer visar temperaturen och en mätare visar trycket.">
+                    <rect x="-1500" y={L.bot + 34} width="5000" height="2000" fill="#d9bd92" />
+                    <line x1="-1500" y1={L.bot + 34} x2="3500" y2={L.bot + 34} stroke="#8a6a3c" strokeWidth="2.5" />
+                    <rect x={L.cx - 16} y={L.bot + 4} width={L.cw + 32} height="12" rx="3" fill={platta} stroke={COL.ink} strokeWidth="1.5" />
+                    <rect x={L.cx - 6} y={L.bot + 16} width={L.cw + 12} height="18" fill="#7b8592" stroke={COL.ink} strokeWidth="1.5" />
+                    <rect x={L.cx} y={sprangd ? topp : kolv} width={L.cw} height={L.bot - (sprangd ? topp : kolv)} fill={gasfarg} />
+                    <Matare L={L} p={sprangd ? 100 : p} />
+                    <g ref={kRef} />
+                    <g ref={gRef} />
+                    <path d={`M ${L.cx} ${topp} V ${L.bot + 2} H ${L.cx + L.cw} V ${topp}`} fill="none" stroke={COL.ink} strokeWidth="4" strokeLinejoin="round" />
+                    {skala}
+                    <text x={L.cx + L.cw + (L.mobil ? 40 : 44)} y={L.bot - 20 * L.pl + 5} fontSize={L.FS - 3} fill="#3a4151">liter</text>
+                    {!sprangd && (
+                        <g onPointerDown={kanDra ? (e) => down(e, 'V') : undefined} style={{ cursor: kanDra ? 'ns-resize' : 'default', touchAction: kanDra ? 'none' : 'auto' }}>
+                            <rect x={L.cx} y={kolv - 84} width={L.cw} height="90" fill="transparent" />
+                            <rect x={mitt - 7} y={kolv - 62} width="14" height="48" fill="#aab3bd" stroke={COL.ink} strokeWidth="1.5" />
+                            <rect x={mitt - 44} y={kolv - 76} width="88" height="16" rx="8" fill={kanDra ? COL.V : '#7b8592'} stroke={COL.ink} strokeWidth="1.5" />
+                            <rect x={L.cx + 2} y={kolv - 16} width={L.cw - 4} height="16" fill="#8d97a3" stroke={COL.ink} strokeWidth="1.5" />
+                            <text x={L.mobil ? mitt : mitt + 16} y={L.mobil ? kolv - 86 : kolv - 28} textAnchor={L.mobil ? 'middle' : 'start'} fontSize={L.FS + 2} fontWeight="700" fill={COL.V}>{fmt(V, 1) + ' liter'}</text>
+                        </g>
+                    )}
+                    {sprangd && (
+                        <g>
+                            <g transform={`translate(${mitt + (L.mobil ? 60 : 120)} ${L.mobil ? 74 : 72}) rotate(28)`}>
+                                <rect x="-7" y="-46" width="14" height="48" fill="#aab3bd" stroke={COL.ink} strokeWidth="1.5" />
+                                <rect x="-44" y="-60" width="88" height="16" rx="8" fill="#7b8592" stroke={COL.ink} strokeWidth="1.5" />
+                                <rect x={-L.cw / 2 + 2} y="0" width={L.cw - 4} height="16" fill="#8d97a3" stroke={COL.ink} strokeWidth="1.5" />
+                            </g>
+                        </g>
+                    )}
+                    <Termometer L={L} T={T} last={forsok === 'T' || forsok === 'last' || sprangd} down={down} />
+                </svg>
+            );
+        };
+
+        // ── Diagrammet: det som ändras mot det som blir resultatet ──
+        const Diagram = ({ forsok, V, T, p, spar }) => {
+            const typ = { fri: ['V', 'p'], V: ['T', 'p'], T: ['V', 'p'], p: ['T', 'V'] }[forsok];
+            const max = { V: 20, T: 600, p: Math.max(250, Math.ceil(Math.max(p, ...spar.map((q) => q.p)) / 250) * 250) };
+            const steg = { V: 5, T: 100, p: max.p / 5 }, enhet = { V: 'liter', T: 'K', p: 'kPa' };
+            const X0 = 52, X1 = 330, Y0 = 214, Y1 = 34;
+            const X = (v) => X0 + (X1 - X0) * v / max[typ[0]], Y = (v) => Y0 - (Y0 - Y1) * v / max[typ[1]];
+            const nu = { V, T, p }, rutor = [], q = nu;
+            for (let v = 0; v <= max[typ[0]] + 1e-9; v += steg[typ[0]]) rutor.push(
+                <g key={'x' + v}><line x1={X(v)} y1={Y0} x2={X(v)} y2={Y1} stroke="rgba(15,22,32,0.10)" />
+                    <text x={X(v)} y={Y0 + 18} textAnchor="middle" fontSize="13" fill="#3a4151">{v}</text></g>);
+            for (let v = steg[typ[1]]; v <= max[typ[1]] + 1e-9; v += steg[typ[1]]) rutor.push(
+                <g key={'y' + v}><line x1={X0} y1={Y(v)} x2={X1} y2={Y(v)} stroke="rgba(15,22,32,0.10)" />
+                    <text x={X0 - 7} y={Y(v) + 4.5} textAnchor="end" fontSize="13" fill="#3a4151">{v}</text></g>);
+            return (
+                <svg viewBox="0 0 372 252" style={{ width: '100%', display: 'block' }} fontFamily="Poppins, sans-serif" role="img"
+                     aria-label={`Diagram med ${enhet[typ[0]]} på den vågräta axeln och ${enhet[typ[1]]} på den lodräta axeln. Punkterna visar lägen du har provat.`}>
+                    {rutor}
+                    <line x1={X0} y1={Y0} x2={X1 + 14} y2={Y0} stroke="#38bdf8" strokeWidth="2" /><polygon points={`${X1 + 24},${Y0} ${X1 + 13},${Y0 - 5} ${X1 + 13},${Y0 + 5}`} fill="#38bdf8" />
+                    <line x1={X0} y1={Y0} x2={X0} y2={Y1 - 12} stroke="#38bdf8" strokeWidth="2" /><polygon points={`${X0},${Y1 - 23} ${X0 - 5},${Y1 - 12} ${X0 + 5},${Y1 - 12}`} fill="#38bdf8" />
+                    <text x={X1 + 20} y={Y0 - 10} textAnchor="middle" fontSize="15" fontStyle="italic" fill={COL.ink}>{typ[0]}</text>
+                    <text x={X1 + 30} y={Y0 + 34} textAnchor="end" fontSize="13" fill={COL.ink}>{enhet[typ[0]]}</text>
+                    <text x={X0 + 10} y={Y1 - 14} fontSize="15" fontStyle="italic" fill={COL.ink}>{typ[1]}</text>
+                    <text x={X0 - 9} y={Y1 - 14} textAnchor="end" fontSize="13" fill={COL.ink}>{enhet[typ[1]]}</text>
+                    {spar.map((s, i) => <circle key={i} cx={X(s[typ[0]])} cy={Y(s[typ[1]])} r="3" fill={COL.V} opacity="0.45" />)}
+                    {<circle cx={X(q[typ[0]])} cy={Y(q[typ[1]])} r="6" fill={COL.p} />}
+                </svg>
+            );
+        };
+
+        // ── Formelkortet: ett ord per bråk, värdena bredvid ──
+        const Brak = ({ ord, num, den, liten }) => (
+            <div className="flex flex-col items-center">
+                <span className="flbl brak-etikett">{ord}</span>
+                <span className={liten ? 'fnum-live' : 'fnum'} style={{ padding: '0 3px', whiteSpace: 'nowrap' }}>{num}</span>
+                <span style={{ alignSelf: 'stretch', borderTop: '2px solid currentColor', margin: '2px 0' }} />
+                <span className={liten ? 'fnum-live' : 'fnum'} style={{ padding: '0 3px', whiteSpace: 'nowrap' }}>{den}</span>
+                <span className="flbl brak-etikett" aria-hidden="true" style={{ visibility: 'hidden' }}>{ord}</span>
             </div>
         );
-
-        // GasPump component
-        const GasPump = ({ onPump, disabled }) => {
-            const [isPumping, setIsPumping] = useState(false);
-
-            const handlePumpClick = () => {
-                if (disabled) return;
-                setIsPumping(true);
-                onPump();
-                setTimeout(() => setIsPumping(false), 300); // Animation duration
-            };
-
+        const FormelKort = ({ fore, efter, dold }) => {
+            const tal = (l, d) => d ? <span>?</span> : <span>{fmt(l.p, 0)} kPa · {fmt(l.V, 1)} liter</span>;
             return (
-                <div
-                    onClick={handlePumpClick}
-                    style={{ ...styles.pumpContainer, opacity: disabled ? 0.5 : 1, cursor: disabled ? 'not-allowed' : 'pointer' }}
-                    title={disabled ? "Max antal molekyler uppnått" : "Pumpa in fler molekyler"}
-                >
-                    <div style={styles.pumpBody}>
-                        <div style={styles.pumpNozzle}></div>
+                <div className="glass-card rounded-xl px-4 py-3 mb-5 formelkort">
+                    <div className="flex items-center gap-x-2">
+                        <Brak ord="Före" num={<span><em>p</em><sub>1</sub> · <em>V</em><sub>1</sub></span>} den={<span><em>T</em><sub>1</sub></span>} />
+                        <span className="fnum">=</span>
+                        <Brak ord="Efter" num={<span><em>p</em><sub>2</sub> · <em>V</em><sub>2</sub></span>} den={<span><em>T</em><sub>2</sub></span>} />
                     </div>
-                    <div style={{...styles.pumpHandle, ...(isPumping ? styles.pumpHandlePumping : {})}}></div>
+                    <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.5 }}>
+                        <em>p</em> = tryck<br /><em>V</em> = volym<br /><em>T</em> = temperatur (K)
+                    </div>
+                    <div className="flex items-center gap-x-2">
+                        <Brak liten ord="Före" num={tal(fore)} den={<span>{fmt(fore.T, 0)} K</span>} />
+                        <span className="fnum-live">=</span>
+                        <Brak liten ord="Efter" num={tal(efter, dold)} den={<span>{dold ? '?' : fmt(efter.T, 0) + ' K'}</span>} />
+                    </div>
                 </div>
             );
         };
 
-
-        // Huvudappen
-        const GasSim = () => {
-            const [numMolecules, setNumMolecules] = useState(50);
-            const [temperature, setTemperature] = useState(300); // Kelvin
-            const [volume, setVolume] = useState(10); // Liter
-            const [pressure, setPressure] = useState(0);
-            const [isExploded, setIsExploded] = useState(false);
-            const [isExplanationVisible, setIsExplanationVisible] = useState(false);
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(true);
-
-            const containerRef = useRef(null);
-            const simulationAreaRef = useRef(null);
-            const sceneWrapRef = useRef(null);
-
-            useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
-            }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
+        const Reglage = ({ namn, sym, enhet, value, min, max, step, onChange, disabled, d }) => {
+            const [txt, setTxt] = useState(null);
+            const spara = () => {
+                const n = parseFloat(String(txt).replace(',', '.'));
+                if (isFinite(n)) onChange(klamp(n, min, max));
+                setTxt(null);
             };
-            const moleculesRef = useRef([]);
-            const moleculeElementsRef = useRef([]);
-            const animationFrameId = useRef();
+            return (
+                <div className="st-slider mb-2">
+                    <div className="st-slider-top" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                        <span className="text-sm">{namn} <em>{sym}</em></span>
+                        <span className="num-wrap">
+                            <input className="num-in" type="text" inputMode="decimal" aria-label={`${namn} i ${enhet}`} disabled={disabled}
+                                   value={txt != null ? txt : fmt(value, d)} onFocus={(e) => { setTxt(fmt(value, d)); e.target.select(); }}
+                                   onChange={(e) => setTxt(e.target.value)} onBlur={spara} onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />
+                            <span className="num-unit">{enhet}</span>
+                        </span>
+                    </div>
+                    <input type="range" style={{ width: '100%' }} aria-label={namn} min={min} max={max} step={step} value={value} disabled={disabled}
+                           onChange={(e) => onChange(parseFloat(e.target.value))} />
+                </div>
+            );
+        };
 
-            // Ref to hold latest temperature to avoid re-running animation effect
-            const tempRef = useRef(temperature);
+        // ── Gissa-läget: temperaturen ges i °C, så den måste räknas om ──
+        const slump = (a) => a[Math.floor(Math.random() * a.length)];
+        const nyUppgift = () => {
+            const t = slump(['V', 'T', 'p', 'fri']);
+            const C1 = slump([7, 17, 27]), C2 = slump([57, 77, 127, 177, 227]), V1 = slump([8, 10, 12]);
+            const a = { V: V1, T: C1 + 273 };
+            const p1 = slump([100, 110, 120, 150]);
+            const N = 60 * (p1 / 100) * (a.V / 10) * (300 / a.T);   // så mycket gas att trycket är p1 från början
+            let b, fraga, svar, enhet = 'kPa';
+            if (t === 'V') { b = { V: a.V, T: C2 + 273 }; fraga = `Gasen värms från ${C1} °C till ${C2} °C. Kolven sitter fast.`; }
+            else if (t === 'T') { b = { V: slump([5, 6, 16]), T: a.T }; fraga = `Volymen ändras från ${a.V} liter till ${b.V} liter. Temperaturen är densamma.`; }
+            else if (t === 'fri') { b = { V: slump([5, 6, 15]), T: C2 + 273 }; fraga = `Volymen ändras från ${a.V} liter till ${b.V} liter. Samtidigt värms gasen från ${C1} °C till ${C2} °C.`; }
+            else { const T2 = Math.min(C2 + 273, a.T * 19 / a.V); b = { T: Math.floor(T2) }; b.V = a.V * b.T / a.T; fraga = `Gasen värms från ${C1} °C till ${b.T - 273} °C. Kolven rör sig lätt, så trycket är detsamma. Volymen är ${a.V} liter från början.`; enhet = 'liter'; }
+            svar = enhet === 'kPa' ? tryck(N, b.V, b.T) : b.V;
+            const c1 = a.T - 273, c2 = b.T - 273;
+            const celsius = enhet === 'kPa' ? p1 * (a.V / b.V) * (c2 / c1) : a.V * c2 / c1;
+            return { t, a, b, p1, N, fraga, svar, enhet, celsius };
+        };
+
+        const App = () => {
+            const [V, setVr] = useState(START.V), [T, setTr] = useState(START.T), [N, setN] = useState(START.N);
+            const [forsok, setForsok] = useState('fri');
+            const [fore, setFore] = useState({ p: 100, V: START.V, T: START.T });
+            const [spar, setSpar] = useState([]);
+            const [sprangd, setSprangd] = useState(false);
+            const [krockar, setKrockar] = useState(true);
+            const [isFullscreen, setIsFullscreen] = useState(false), [togglesOpen, setTogglesOpen] = useState(true);
+            const [uppg, setUppg] = useState(null), [svarTxt, setSvarTxt] = useState(''), [svar, setSvar] = useState(null);
+            const [poang, setPoang] = useState({ ratt: 0, totalt: 0 });
+            const [L, setL] = useState(() => window.matchMedia('(max-width: 600px)').matches ? MOBIL : DATOR);
+            const wrapRef = useRef(null), svgRef = useRef(null), dragRef = useRef(null), animRef = useRef(null);
+            const p = tryck(N, V, T);
+            const dold = !!uppg && !svar;                    // svaret visas inte förrän eleven har svarat
+            const last = !!uppg;
+            // Samma tryck: volymen följer temperaturen och måste rymmas i cylindern
+            const kvot = fore.V / fore.T;
+            const Tmin = forsok === 'p' ? Math.ceil(VMIN / kvot) : TMIN, Tmax = forsok === 'p' ? Math.min(TMAX, Math.floor(VMAX / kvot)) : TMAX;
+
             useEffect(() => {
-                tempRef.current = temperature;
-            }, [temperature]);
-
-            // Inject responsive styles once on mount
-            useEffect(() => {
-                const responsiveStyles = `
-                    @media (max-width: 900px) {
-                        body { padding: 0.5rem; }
-                        /* !important krävs: layouten sätts med inline-stilar */
-                        .main-layout-responsive {
-                            grid-template-columns: 1fr !important;
-                            gap: 1rem !important;
-                        }
-                        .simulation-area-responsive {
-                            min-height: 350px !important;
-                        }
-                        .gas-container-responsive {
-                            height: 300px !important;
-                        }
-                        .thermometer-responsive {
-                            height: 120px !important;
-                            width: 30px !important;
-                            top: 0.5rem !important;
-                            left: 0.5rem !important;
-                            align-items: flex-start !important;
-                        }
-                        .thermometer-tube-responsive {
-                            height: 80px !important;
-                            width: 12px !important;
-                        }
-                        .thermometer-bulb-responsive {
-                            width: 20px !important;
-                            height: 20px !important;
-                        }
-                        /* Avläsningen växer åt höger in i scenen i stället för
-                           att klippas mot vänsterkanten */
-                        .thermometer-reading-responsive {
-                            font-size: 0.7rem !important;
-                            margin-top: 4px !important;
-                            align-self: flex-start;
-                        }
-                    }
-                `;
-                const styleSheet = document.createElement("style");
-                styleSheet.innerText = responsiveStyles;
-                document.head.appendChild(styleSheet);
-
-                return () => {
-                    document.head.removeChild(styleSheet);
-                };
+                const m = window.matchMedia('(max-width: 600px)'), h = () => setL(m.matches ? MOBIL : DATOR);
+                m.addEventListener('change', h); return () => m.removeEventListener('change', h);
             }, []);
-
-            // Funktion för att spela explosionsljud
-            const playExplosionSound = useCallback(() => {
-                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-
-                // Skapa oscillatorer för explosionsljudet
-                const oscillator1 = audioContext.createOscillator();
-                const oscillator2 = audioContext.createOscillator();
-
-                // Skapa gain nodes för volymkontroll
-                const gainNode1 = audioContext.createGain();
-                const gainNode2 = audioContext.createGain();
-                const masterGain = audioContext.createGain();
-
-                // Konfigurera första oscillatorn (djup bas)
-                oscillator1.type = 'sine';
-                oscillator1.frequency.setValueAtTime(100, audioContext.currentTime);
-                oscillator1.frequency.exponentialRampToValueAtTime(20, audioContext.currentTime + 0.5);
-
-                // Konfigurera andra oscillatorn (distorsion)
-                oscillator2.type = 'sawtooth';
-                oscillator2.frequency.setValueAtTime(80, audioContext.currentTime);
-                oscillator2.frequency.exponentialRampToValueAtTime(15, audioContext.currentTime + 0.5);
-
-                // Volymkurva för explosionseffekt
-                gainNode1.gain.setValueAtTime(0.8, audioContext.currentTime);
-                gainNode1.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-
-                gainNode2.gain.setValueAtTime(0.4, audioContext.currentTime);
-                gainNode2.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
-
-                masterGain.gain.setValueAtTime(0.5, audioContext.currentTime);
-
-                // Koppla samman noderna
-                oscillator1.connect(gainNode1);
-                oscillator2.connect(gainNode2);
-                gainNode1.connect(masterGain);
-                gainNode2.connect(masterGain);
-                masterGain.connect(audioContext.destination);
-
-                // Starta och stoppa ljudet
-                oscillator1.start(audioContext.currentTime);
-                oscillator2.start(audioContext.currentTime);
-                oscillator1.stop(audioContext.currentTime + 0.5);
-                oscillator2.stop(audioContext.currentTime + 0.5);
-            }, []);
-
-            // Beräkna trycket när variabler ändras
+            // Mätpunkter i diagrammet, och kolven som flyger av när trycket blir för högt
             useEffect(() => {
-                const p = (numMolecules * 0.1 * R * temperature) / volume;
-                setPressure(p);
-                if (p > MAX_PRESSURE && !isExploded) {
-                    setIsExploded(true);
-                    playExplosionSound();
-                }
-            }, [numMolecules, temperature, volume, isExploded, playExplosionSound]);
-
-            const resetSimulation = useCallback(() => {
-                setIsExploded(false);
-                setNumMolecules(50);
-                setTemperature(300);
-                setVolume(10);
-            }, []);
-
-            // Initialize or update molecules when their number changes or simulation resets
-            useEffect(() => {
-                const container = containerRef.current;
-                if (!container || isExploded) return;
-
-                const currentMolecules = moleculesRef.current;
-                const previousMoleculeCount = currentMolecules.length;
-
-                // Ensure existing molecules are within bounds (for resizing)
-                currentMolecules.forEach(mol => {
-                    mol.x = Math.max(0, Math.min(mol.x, container.offsetWidth - MOLECULE_SIZE));
-                    mol.y = Math.max(0, Math.min(mol.y, container.offsetHeight - MOLECULE_SIZE));
+                if (sprangd) return;
+                if (p > SPRANG) { setSprangd(true); return; }
+                setSpar((s) => {
+                    const q = s[s.length - 1];
+                    if (q && Math.abs(q.V - V) < 0.35 && Math.abs(q.T - T) < 12 && Math.abs(q.p - p) < 12) return s;
+                    return [...s.slice(-120), { V, T, p }];
                 });
+            }, [V, T, N]);
 
-                // Add new molecules if count has increased
-                if (numMolecules > previousMoleculeCount) {
-                    const newMoleculeCount = numMolecules - previousMoleculeCount;
-                    // Add molecules near pump nozzle if it's a small increase (likely pump)
-                    // or randomly if it's a large increase (likely slider)
-                    const fromPump = newMoleculeCount <= 10;
-                    const pumpX = container.offsetWidth / 2;
-                    const pumpY = MOLECULE_SIZE;
+            const andraV = (v) => setVr(klamp(v, VMIN, VMAX));
+            const andraT = (t) => {
+                const n = klamp(t, Tmin, Tmax);
+                setTr(n);
+                if (forsok === 'p') setVr(kvot * n);
+            };
+            const nyttForsok = (k, a = START, n = START.N) => {
+                cancelAnimationFrame(animRef.current);
+                setForsok(k); setN(n); setVr(a.V); setTr(a.T); setSprangd(false);
+                setFore({ p: tryck(n, a.V, a.T), V: a.V, T: a.T });
+                setSpar([]); setUppg(null); setSvar(null);
+            };
+            // Mer eller mindre gas: gaslagen gäller en bestämd mängd, så jämförelsen börjar om
+            const pumpa = (d) => {
+                const n = klamp(N + d, NMIN, NMAX);
+                if (n === N) return;
+                // Lätt rörlig kolv: gasen tar mer eller mindre plats i stället för att trycket ändras
+                const v = forsok === 'p' ? V * n / N : V;
+                if (v < VMIN || v > VMAX) return;
+                setN(n); setVr(v); setSpar([]); setFore({ p: tryck(n, v, T), V: v, T });
+            };
+            const harifran = () => { setFore({ p, V, T }); setSpar([{ V, T, p }]); };
 
-                    for (let i = 0; i < newMoleculeCount; i++) {
-                        if (fromPump) {
-                             const angle = Math.PI * 0.25 + Math.random() * Math.PI * 0.5; // Downward cone
-                             currentMolecules.push({
-                                x: pumpX + (Math.random() - 0.5) * 20,
-                                y: pumpY,
-                                vx: Math.cos(angle),
-                                vy: Math.sin(angle),
-                            });
-                        } else {
-                            const angle = Math.random() * 2 * Math.PI;
-                            currentMolecules.push({
-                                x: Math.random() * (container.offsetWidth - MOLECULE_SIZE),
-                                y: Math.random() * (container.offsetHeight - MOLECULE_SIZE),
-                                vx: Math.cos(angle),
-                                vy: Math.sin(angle),
-                            });
-                        }
-                    }
-                }
-                // Remove molecules if count has decreased
-                else if (numMolecules < previousMoleculeCount) {
-                    currentMolecules.length = numMolecules;
-                }
-
-                moleculesRef.current = currentMolecules;
-                moleculeElementsRef.current = moleculeElementsRef.current.slice(0, numMolecules);
-            }, [numMolecules, isExploded, volume]);
-
-
-            // Main animation loop
-            useEffect(() => {
-                const animate = () => {
-                    const container = containerRef.current;
-                    if (!container || isExploded) {
-                        if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
-                        return;
-                    }
-
-                    const containerWidth = container.offsetWidth;
-                    const containerHeight = container.offsetHeight;
-                    const speed = tempRef.current === 0 ? 0 : (tempRef.current / 200) * 2;
-                    const molecules = moleculesRef.current;
-
-                    // 1. Update positions based on velocity
-                    molecules.forEach(mol => {
-                        mol.x += mol.vx * speed;
-                        mol.y += mol.vy * speed;
-                    });
-
-                    // 2. Handle inter-molecule collisions
-                    for (let i = 0; i < molecules.length; i++) {
-                        for (let j = i + 1; j < molecules.length; j++) {
-                            const mol1 = molecules[i];
-                            const mol2 = molecules[j];
-
-                            const dx = mol2.x - mol1.x;
-                            const dy = mol2.y - mol1.y;
-                            const distance = Math.sqrt(dx * dx + dy * dy);
-
-                            if (distance < MOLECULE_SIZE) {
-                                // Normal vector
-                                const nx = dx / distance;
-                                const ny = dy / distance;
-
-                                // Tangent vector
-                                const tx = -ny;
-                                const ty = nx;
-
-                                // Project velocities
-                                const dpTan1 = mol1.vx * tx + mol1.vy * ty;
-                                const dpTan2 = mol2.vx * tx + mol2.vy * ty;
-                                const dpNorm1 = mol1.vx * nx + mol1.vy * ny;
-                                const dpNorm2 = mol2.vx * nx + mol2.vy * ny;
-
-                                // Conservation of momentum (for equal mass particles)
-                                const m1 = dpNorm2;
-                                const m2 = dpNorm1;
-
-                                // Update velocities
-                                mol1.vx = tx * dpTan1 + nx * m1;
-                                mol1.vy = ty * dpTan1 + ny * m1;
-                                mol2.vx = tx * dpTan2 + nx * m2;
-                                mol2.vy = ty * dpTan2 + ny * m2;
-
-                                // Prevent overlap
-                                const overlap = 0.5 * (MOLECULE_SIZE - distance);
-                                mol1.x -= overlap * nx;
-                                mol1.y -= overlap * ny;
-                                mol2.x += overlap * nx;
-                                mol2.y += overlap * ny;
-                            }
-                        }
-                    }
-
-                    // 3. Handle wall collisions
-                    molecules.forEach(mol => {
-                        if (mol.x <= 0 || mol.x >= containerWidth - MOLECULE_SIZE) {
-                            mol.vx *= -1;
-                            mol.x = Math.max(0, Math.min(mol.x, containerWidth - MOLECULE_SIZE));
-                        }
-                        if (mol.y <= 0 || mol.y >= containerHeight - MOLECULE_SIZE) {
-                            mol.vy *= -1;
-                            mol.y = Math.max(0, Math.min(mol.y, containerHeight - MOLECULE_SIZE));
-                        }
-                    });
-
-                    // 4. Update DOM
-                    molecules.forEach((mol, i) => {
-                        const el = moleculeElementsRef.current[i];
-                        if (el) {
-                            el.style.transform = `translate(${mol.x}px, ${mol.y}px)`;
-                        }
-                    });
-
-                    animationFrameId.current = requestAnimationFrame(animate);
-                };
-
-                if (!isExploded) {
-                    animationFrameId.current = requestAnimationFrame(animate);
-                } else {
-                     if(animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
-                }
-
-                return () => {
-                    if (animationFrameId.current) {
-                        cancelAnimationFrame(animationFrameId.current);
-                    }
-                };
-            }, [isExploded]);
-
-            const handleContainerResize = useCallback((e) => {
-                if (isExploded) return;
+            // ── Dra i kolven och termometern ──
+            const punkt = (e) => {
+                const m = svgRef.current.getScreenCTM(); if (!m) return null;
+                const q = svgRef.current.createSVGPoint(); q.x = e.clientX; q.y = e.clientY;
+                return q.matrixTransform(m.inverse());
+            };
+            const down = (e, vad, topp, ned) => {
+                if (last) return;
                 e.preventDefault();
+                const q = punkt(e); if (!q) return;
+                dragRef.current = { vad, topp, ned, off: vad === 'V' ? q.y - (L.bot - V * L.pl) : 0 };
+                if (vad === 'T') andraT(Math.round((ned - q.y) / (ned - topp) * TMAX));
+            };
+            const flytta = useRef(null);
+            flytta.current = (e) => {
+                const g = dragRef.current; if (!g) return;
+                const q = punkt(e); if (!q) return;
+                if (g.vad === 'V') andraV(Math.round((L.bot - (q.y - g.off)) / L.pl * 10) / 10);
+                else andraT(Math.round((g.ned - q.y) / (g.ned - g.topp) * TMAX));
+            };
+            useEffect(() => {
+                const m = (e) => flytta.current(e), u = () => { dragRef.current = null; };
+                window.addEventListener('pointermove', m); window.addEventListener('pointerup', u); window.addEventListener('pointercancel', u);
+                return () => { window.removeEventListener('pointermove', m); window.removeEventListener('pointerup', u); window.removeEventListener('pointercancel', u); };
+            }, []);
 
-                const container = containerRef.current;
-                const simulationArea = simulationAreaRef.current;
-                if (!container || !simulationArea) return;
-
-                const startX = e.clientX;
-                const startWidth = container.offsetWidth;
-                const parentWidth = simulationArea.offsetWidth;
-                const minPixelWidth = parentWidth * (50 / 100);
-                const maxPixelWidth = parentWidth;
-                const volumeStep = 0.5;
-
-                const handleMouseMove = (moveEvent) => {
-                    const dx = moveEvent.clientX - startX;
-                    let newWidth = startWidth + dx;
-
-                    // Clamp width to boundaries
-                    newWidth = Math.max(minPixelWidth, Math.min(newWidth, maxPixelWidth));
-
-                    // Convert pixel width back to volume
-                    const widthRatio = (newWidth - minPixelWidth) / (maxPixelWidth - minPixelWidth);
-                    const newVolume = MIN_VOLUME + widthRatio * (MAX_VOLUME - MIN_VOLUME);
-
-                    // Snap to the same step as the slider for consistency
-                    const steppedVolume = Math.round(newVolume / volumeStep) * volumeStep;
-
-                    setVolume(steppedVolume);
+            // ── Gissa ──
+            const startaGissa = () => {
+                const u = nyUppgift();
+                nyttForsok(u.t, u.a, u.N);
+                setUppg(u); setSvar(null); setSvarTxt('');
+            };
+            const testa = () => {
+                const n = parseFloat(svarTxt.replace(',', '.'));
+                if (!isFinite(n)) return;
+                const u = uppg, ratt = Math.abs(n - u.svar) <= 0.03 * u.svar;
+                const rakt = u.enhet === 'kPa'
+                    ? [`${fmt(u.p1, 0)} · ${fmt(u.a.V, 0)} · ${u.b.T}`, `${u.a.T} · ${fmt(u.b.V, 0)}`, `${fmt(u.svar, 0)} kPa`, 'p']
+                    : [`${fmt(u.a.V, 0)} · ${u.b.T}`, `${u.a.T}`, `${fmt(u.svar, 1)} liter`, 'V'];
+                const cels = !ratt && Math.abs(n - u.celsius) <= 0.03 * Math.abs(u.celsius);
+                setSvar({ ratt, text: (ratt ? 'Rätt! ' : cels ? 'Du räknade med grader Celsius. Temperaturen måste vara i kelvin. ' : 'Inte riktigt. ') + 'Så här räknar du:', rakt });
+                setPoang((q) => ({ ratt: q.ratt + (ratt ? 1 : 0), totalt: q.totalt + 1 }));
+                const t0 = performance.now();
+                const anim = (ts) => {
+                    const x = klamp((ts - t0) / 1800, 0, 1), e = x * x * (3 - 2 * x);
+                    setVr(u.a.V + (u.b.V - u.a.V) * e); setTr(u.a.T + (u.b.T - u.a.T) * e);
+                    if (x < 1) animRef.current = requestAnimationFrame(anim);
                 };
+                animRef.current = requestAnimationFrame(anim);
+            };
 
-                const handleMouseUp = () => {
-                    window.removeEventListener('mousemove', handleMouseMove);
-                    window.removeEventListener('mouseup', handleMouseUp);
-                };
+            // ── Fullskärm ──
+            useEffect(() => {
+                const h = () => setIsFullscreen(document.fullscreenElement === wrapRef.current || document.webkitFullscreenElement === wrapRef.current);
+                document.addEventListener('fullscreenchange', h); document.addEventListener('webkitfullscreenchange', h);
+                return () => { document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
+            }, []);
+            const toggleFullscreen = () => {
+                const el = wrapRef.current; if (!el) return;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
 
-                window.addEventListener('mousemove', handleMouseMove);
-                window.addEventListener('mouseup', handleMouseUp);
-            }, [isExploded]);
+            const forsokKnappar = () => (
+                <div className="forsok-lista">
+                    {FORSOK.map((f) => (
+                        <button key={f.k} className={'forsok' + (forsok === f.k && !uppg ? ' vald' : '')} onClick={() => nyttForsok(f.k)}>
+                            {f.namn}<span className="sub">{f.sub}</span>
+                        </button>
+                    ))}
+                </div>
+            );
+            const reglage = () => (
+                <React.Fragment>
+                    <Reglage namn="Volym" sym="V" enhet="liter" d={1} value={V} min={VMIN} max={VMAX} step={0.1} onChange={andraV}
+                             disabled={last || sprangd || forsok === 'V' || forsok === 'p'} />
+                    <Reglage namn="Temperatur" sym="T" enhet="K" d={0} value={T} min={Tmin} max={Tmax} step={1} onChange={andraT}
+                             disabled={last || sprangd || forsok === 'T'} />
+                </React.Fragment>
+            );
+            const gasKnappar = () => (
+                <div className="flex gap-2">
+                    <button className="btn-toggle flex-1 text-sm" onClick={() => pumpa(10)} disabled={last || sprangd || N >= NMAX}>Pumpa in gas</button>
+                    <button className="btn-toggle flex-1 text-sm" onClick={() => pumpa(-10)} disabled={last || sprangd || N <= NMIN}>Släpp ut gas</button>
+                </div>
+            );
+            const borjaOm = () => nyttForsok(forsok);
 
-            const handlePump = useCallback(() => {
-                if (isExploded || numMolecules >= MAX_MOLECULES) return;
-                setNumMolecules(prev => Math.min(prev + 10, MAX_MOLECULES));
-            }, [isExploded, numMolecules]);
+            const sceneToggles = () => {
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className="scene-toggles">
+                        <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        <div className="st-title">Visa</div>
+                        <label><input type="checkbox" checked={krockar} onChange={() => setKrockar(!krockar)} /><span>Krockar mot väggarna</span></label>
+                        {isFullscreen && (
+                            <React.Fragment>
+                                {!uppg && <div className="st-title mt">Försök</div>}
+                                {!uppg && forsokKnappar()}
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders">{reglage()}</div>
+                                <div className="st-actions">{gasKnappar()}<button className="btn-toggle text-sm" onClick={borjaOm}>Börja om</button></div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
+            };
 
-
-            // Visuell representation av temperatur (färg)
-            const tempColor = `rgb(
-                ${255 * ((temperature - MIN_TEMP) / (MAX_TEMP - MIN_TEMP))},
-                80,
-                ${255 * (1 - (temperature - MIN_TEMP) / (MAX_TEMP - MIN_TEMP))}
-            )`;
-
-            // Visuell representation av tryck
-            const pressurePercentage = Math.min((pressure / MAX_PRESSURE) * 100, 100);
-            const pressureColor = pressurePercentage > 85 ? '#ef4444' : pressurePercentage > 60 ? '#f59e0b' : '#10b981';
+            const text = sprangd ? 'Trycket blev för högt, och kolven flög av! Tryck på Börja om.'
+                : uppg && svar ? 'Så här blev det. Jämför med din uträkning.'
+                : uppg ? 'Räkna ut svaret innan du testar.'
+                : forsok === 'V' ? 'Kolven sitter fast. Dra i termometern: molekylerna rör sig snabbare och trycket ökar.'
+                : forsok === 'T' ? 'Dra i kolven. Mindre volym ger fler krockar, och trycket ökar.'
+                : forsok === 'p' ? 'Kolven rör sig lätt. Dra i termometern: gasen tar större plats, men trycket är detsamma.'
+                : 'Dra i kolven och i termometern. Vad händer med trycket?';
 
             return (
-                <div style={styles.appContainer}>
-                    <style>
-                        {`
-                        @keyframes explode {
-                            0% { transform: scale(1); opacity: 1; }
-                            100% { transform: scale(1.5); opacity: 0; }
-                        }
-                        @keyframes fly-top {
-                            to { transform: translateY(-150px) rotate(-20deg); opacity: 0; }
-                        }
-                        @keyframes fly-bottom {
-                            to { transform: translateY(150px) rotate(20deg); opacity: 0; }
-                        }
-                        @keyframes fly-left {
-                            to { transform: translateX(-150px) rotate(-20deg); opacity: 0; }
-                        }
-                        @keyframes fly-right {
-                            to { transform: translateX(150px) rotate(20deg); opacity: 0; }
-                        }
-
-                        input[type=range] {
-                            -webkit-appearance: none;
-                            appearance: none;
-                            width: 100%;
-                            height: 6px;
-                            background: rgba(15, 23, 42, 0.8);
-                            border-radius: 3px;
-                            outline: none;
-                            border: 1px solid rgba(200, 50, 74, 0.2);
-                            cursor: pointer;
-                        }
-                        input[type=range]::-webkit-slider-thumb {
-                            -webkit-appearance: none;
-                            appearance: none;
-                            width: 18px;
-                            height: 18px;
-                            border-radius: 50%;
-                            background: #38bdf8;
-                            box-shadow: 0 0 8px rgba(200, 50, 74, 0.5);
-                            cursor: pointer;
-                            border: 2px solid #0ea5e9;
-                            transition: box-shadow 0.2s ease;
-                        }
-                        input[type=range]::-webkit-slider-thumb:hover {
-                            box-shadow: 0 0 14px rgba(200, 50, 74, 0.8);
-                        }
-                        input[type=range]::-moz-range-thumb {
-                            width: 18px;
-                            height: 18px;
-                            border-radius: 50%;
-                            background: #38bdf8;
-                            box-shadow: 0 0 8px rgba(200, 50, 74, 0.5);
-                            cursor: pointer;
-                            border: 2px solid #0ea5e9;
-                        }
-                        input[type=range]:disabled {
-                            opacity: 0.4;
-                            cursor: not-allowed;
-                        }
-
-                        .wall {
-                            position: absolute;
-                            background-color: var(--border-color);
-                        }
-                        .top-wall { top: -2px; left: -2px; right: -2px; height: 2px; }
-                        .bottom-wall { bottom: -2px; left: -2px; right: -2px; height: 2px; }
-                        .left-wall { top: -2px; bottom: -2px; left: -2px; width: 2px; }
-                        .right-wall { top: -2px; bottom: -2px; right: -2px; width: 2px; }
-
-                        .wall.exploded {
-                            background-color: #ef4444; /* Flash red */
-                        }
-                        .top-wall.exploded    { animation: fly-top 0.7s ease-out forwards; }
-                        .bottom-wall.exploded { animation: fly-bottom 0.7s ease-out forwards; }
-                        .left-wall.exploded   { animation: fly-left 0.7s ease-out forwards; }
-                        .right-wall.exploded  { animation: fly-right 0.7s ease-out forwards; }
-
-                        `}
-                    </style>
-                    <h1 style={styles.title}>Ideala gaslagen</h1>
-                    <p style={styles.formula}><span style={{letterSpacing: '-0.2em'}}>p · V = n · R · T</span></p>
-                    <p style={styles.subFormula}>För en given mängd gas:</p>
-                    <p style={styles.subFormula}>
-                        <span style={{display: 'inline-flex', alignItems: 'center', margin: '0 0.5rem'}}>
-                            <span style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                                <span style={{fontWeight: 'bold', borderBottom: '2px solid #94a3b8', paddingBottom: '2px', letterSpacing: '-0.2em'}}>p · V</span>
-                                <span style={{fontWeight: 'bold', paddingTop: '2px', letterSpacing: '-0.2em'}}>T</span>
-                            </span>
-                            <span style={{margin: '0 0.3rem', fontWeight: 'bold'}}>=</span>
-                            <span style={{fontWeight: 'bold'}}>konstant</span>
-                        </span>
-                    </p>
-                    <p style={styles.subFormula}>eller</p>
-                    <p style={styles.subFormula}>
-                        <span style={{display: 'inline-flex', alignItems: 'center', margin: '0 0.5rem'}}>
-                            <span style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                                <span style={{fontWeight: 'bold', borderBottom: '2px solid #94a3b8', paddingBottom: '2px', letterSpacing: '-0.2em'}}>p₁ · V₁</span>
-                                <span style={{fontWeight: 'bold', paddingTop: '2px', letterSpacing: '-0.2em'}}>T₁</span>
-                            </span>
-                            <span style={{margin: '0 0.3rem', fontWeight: 'bold'}}>=</span>
-                            <span style={{display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-                                <span style={{fontWeight: 'bold', borderBottom: '2px solid #94a3b8', paddingBottom: '2px', letterSpacing: '-0.2em'}}>p₂ · V₂</span>
-                                <span style={{fontWeight: 'bold', paddingTop: '2px', letterSpacing: '-0.2em'}}>T₂</span>
-                            </span>
-                        </span>
-                    </p>
-
-                    <div style={styles.explanationContainer}>
-                        <div
-                            style={styles.explanationHeader}
-                            onClick={() => setIsExplanationVisible(!isExplanationVisible)}
-                            role="button"
-                            aria-expanded={isExplanationVisible}
-                            aria-controls="explanation-content"
-                            tabIndex={0}
-                            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setIsExplanationVisible(!isExplanationVisible)}}
-                        >
-                            <span>Vad betyder formeln?</span>
-                            <span style={{...styles.explanationIcon, transform: isExplanationVisible ? 'rotate(180deg)' : 'rotate(0deg)'}}>
-                                ▾
-                            </span>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-7xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.7">Fysik nivå 1</a> / Ideala gaslagen
                         </div>
-                        <div id="explanation-content" style={{
-                            ...styles.explanationContent,
-                            maxHeight: isExplanationVisible ? '350px' : '0px',
-                            paddingTop: isExplanationVisible ? '1rem' : '0',
-                            paddingBottom: isExplanationVisible ? '1rem' : '0',
-                            paddingLeft: '1rem',
-                            paddingRight: '1rem',
-                            borderTop: isExplanationVisible ? '1px solid var(--border-color)' : 'none',
-                        }}>
-                            <p>Den ideala gaslagen beskriver sambandet mellan tryck, volym, temperatur och mängden gas. Den andra formeln ovan är användbar för att jämföra ett gastillstånd med ett annat när mängden gas är konstant.</p>
-                            <p>Här är vad variablerna i grundformeln betyder:</p>
-                            <ul style={styles.explanationList}>
-                                <li style={styles.explanationListItem}><strong>p (Tryck):</strong> Kraften som gaspartiklarna utövar på behållarens väggar. Mäts i atmosfärer (atm) och kilopascal (kPa).</li>
-                                <li style={styles.explanationListItem}><strong>V (Volym):</strong> Utrymmet som gasen upptar. Mäts i liter (L).</li>
-                                <li style={styles.explanationListItem}><strong>n (Antal molekyler):</strong> Ett mått på mängden gas. I simuleringen är detta antalet partiklar.</li>
-                                <li style={styles.explanationListItem}><strong>R (Gaskonstanten):</strong> En proportionalitetskonstant. I denna simulering är värdet 0.0821 (L·atm)/(mol·K).</li>
-                                <li style={styles.explanationListItem}><strong>T (Temperatur):</strong> Ett mått på gaspartiklarnas genomsnittliga rörelseenergi. Mäts i Kelvin (K).</li>
-                            </ul>
-                        </div>
-                    </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Ideala gaslagen</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
+                            Gasens tryck kommer av att molekylerna krockar med väggarna. Dra i kolven, värm gasen och se vad som händer med
+                            trycket. Ideala gaslagen stämmer så länge ingen gas läcker ut eller fylls på.
+                        </p>
 
-                    <div style={styles.mainLayout} className="main-layout-responsive">
-                        <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                        <div ref={simulationAreaRef} style={styles.simulationArea} className="simulation-area-responsive">
-                             <GasPump onPump={handlePump} disabled={isExploded || numMolecules >= MAX_MOLECULES} />
-                            <div
-                                ref={containerRef}
-                                className="gas-container-responsive"
-                                style={{
-                                    ...styles.gasContainer,
-                                    width: `${50 + (volume - MIN_VOLUME) / (MAX_VOLUME - MIN_VOLUME) * 50}%`,
-                                    backgroundColor: `rgba(${parseInt(tempColor.slice(4, -1).split(',')[0])}, ${parseInt(tempColor.slice(4, -1).split(',')[1])}, ${parseInt(tempColor.slice(4, -1).split(',')[2])}, 0.1)`,
-                                    border: '2px solid var(--border-color)',
-                                    borderColor: isExploded ? 'transparent' : 'var(--border-color)',
-                                }}
-                            >
-                                 <div className={`wall top-wall ${isExploded ? 'exploded' : ''}`}></div>
-                                 <div className={`wall bottom-wall ${isExploded ? 'exploded' : ''}`}></div>
-                                 <div className={`wall left-wall ${isExploded ? 'exploded' : ''}`}></div>
-                                 <div className={`wall right-wall ${isExploded ? 'exploded' : ''}`}></div>
-                                 {!isExploded ? (
-                                    <>
-                                        <Thermometer
-                                            temperature={temperature}
-                                            minTemp={MIN_TEMP}
-                                            maxTemp={MAX_TEMP}
-                                            onTemperatureChange={setTemperature}
-                                            isExploded={isExploded}
-                                        />
-                                        {Array.from({ length: numMolecules }).map((_, i) => (
-                                            <div
-                                                key={i}
-                                                ref={el => (moleculeElementsRef.current[i] = el)}
-                                                style={{
-                                                    width: `${MOLECULE_SIZE}px`,
-                                                    height: `${MOLECULE_SIZE}px`,
-                                                    backgroundColor: 'rgba(200, 50, 74, 0.8)',
-                                                    borderRadius: '50%',
-                                                    position: 'absolute',
-                                                    top: 0,
-                                                    left: 0,
-                                                    willChange: 'transform', // Performance optimization
-                                                }}
-                                            />
-                                        ))}
-                                        <div onMouseDown={handleContainerResize} style={styles.resizeHandle}>
-                                            <div style={styles.handleDot}></div>
-                                            <div style={styles.handleDot}></div>
-                                            <div style={styles.handleDot}></div>
-                                            <div style={styles.handleDot}></div>
-                                            <div style={styles.handleDot}></div>
-                                        </div>
-                                    </>
-                                ) : <div style={styles.explosionText}>💥 EXPLOSION! 💥</div>}
-                            </div>
-                        </div>
+                        <FormelKort fore={fore} efter={{ p, V, T }} dold={dold || sprangd} />
 
-                        <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                            {isFullscreen ? (
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                                </svg>
-                            ) : (
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                                </svg>
-                            )}
-                        </button>
-
-                        {/* Inställningsrutan uppe till höger — hopfällbar, och i
-                            fullskärm bor reglagen här (placeringsregeln 2026-08-31:
-                            bottenpanelen skymde gasbehållarens nederdel, där
-                            molekylerna studsar, medan man drog i reglagen). */}
-                        {!togglesOpen ? (
-                            <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                    aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                    <line x1="4" y1="8" x2="20" y2="8" />
-                                    <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                    <line x1="4" y1="16" x2="20" y2="16" />
-                                    <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
-                                </svg>
-                            </button>
-                        ) : (
-                        <div className="scene-toggles">
-                            <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                    aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                    <path d="M6 12h12" />
-                                </svg>
-                            </button>
-                            <div className="st-title">Tryck</div>
-                            <div className="st-value">{formatNumber(pressure, 2)} atm · {Math.round(pressure * 101.325)} kPa</div>
-                            {pressure > MAX_PRESSURE && <div className="st-warn">FÖR HÖGT TRYCK!</div>}
-                            {isFullscreen && (
-                                <React.Fragment>
-                                    <div className="st-title" style={{ marginTop: 7 }}>Reglage</div>
-                                    <div className="st-sliders">
-                                        <StSlider label="Antal molekyler (<em>n</em>)" value={numMolecules}
-                                                  min={MIN_MOLECULES} max={MAX_MOLECULES} step={1} unit=""
-                                                  decimals={0} disabled={isExploded}
-                                                  onChange={(v) => setNumMolecules(Math.round(v))} />
-                                        <StSlider label="Temperatur (<em>T</em>)" value={temperature}
-                                                  min={MIN_TEMP} max={MAX_TEMP} step={1} unit="K"
-                                                  decimals={0} disabled={isExploded}
-                                                  onChange={(v) => setTemperature(Math.round(v))} />
-                                        <StSlider label="Volym (<em>V</em>)" value={volume}
-                                                  min={MIN_VOLUME} max={MAX_VOLUME} step={0.5} unit="L"
-                                                  decimals={1} disabled={isExploded}
-                                                  onChange={setVolume} />
-                                    </div>
-                                </React.Fragment>
-                            )}
-                            <div className="st-actions">
-                                <button className="st-btn" onClick={resetSimulation}>Återställ</button>
-                            </div>
-                        </div>
-                        )}
-                        </div>
-
-                        <div style={styles.controlsArea}>
-                            <div style={styles.pressureGauge}>
-                                <h2 style={styles.gaugeTitle}>Tryck</h2>
-                                <div style={styles.gaugeBarContainer}>
-                                     <div style={{ ...styles.gaugeBar, width: `${pressurePercentage}%`, backgroundColor: pressureColor }}></div>
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen L={L} V={V} T={T} N={Math.round(N)} p={p} forsok={last ? 'last' : forsok} sprangd={sprangd}
+                                          vb={isFullscreen && togglesOpen && !L.mobil ? 1150 : 0}
+                                          visaKrockar={krockar && !sprangd} svgRef={svgRef} down={down} />
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
                                 </div>
-                                <p style={styles.gaugeValue}>{formatNumber(pressure, 2)} atm / {Math.round(pressure * 101.325)} kPa</p>
-                                 {pressure > MAX_PRESSURE && <p style={{color: '#ef4444', fontWeight: 'bold'}}>FÖR HÖGT TRYCK!</p>}
+                                <p className="text-sm mt-2" style={{ color: sprangd ? '#b3261e' : 'var(--lab-ink-soft)', minHeight: '2.6em', fontWeight: sprangd ? 700 : 400 }}>{text}</p>
                             </div>
 
-                            <div style={styles.controlGroup}>
-                                <label htmlFor="molecules" style={styles.label}>Antal molekyler (n): {numMolecules}</label>
-                                 <input
-                                    type="range"
-                                    id="molecules"
-                                    min={MIN_MOLECULES}
-                                    max={MAX_MOLECULES}
-                                    value={numMolecules}
-                                    onChange={(e) => setNumMolecules(Number(e.target.value))}
-                                    disabled={isExploded}
-                                    style={styles.slider}
-                                />
+                            <div className="rn-panel">
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Försök</div>
+                                    {forsokKnappar()}
+                                </div>
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Reglage</div>
+                                    {!isFullscreen && reglage()}
+                                    {!isFullscreen && gasKnappar()}
+                                    <div className="flex gap-2 mt-2">
+                                        <button className="btn-toggle flex-1 text-sm" onClick={harifran} disabled={last || sprangd}>Jämför härifrån</button>
+                                        <button className="btn-toggle flex-1 text-sm" onClick={borjaOm}>Börja om</button>
+                                    </div>
+                                    <p className="mt-2" style={{ fontSize: 12.5, color: 'var(--lab-ink-soft)' }}>
+                                        Jämför härifrån gör läget just nu till värdena före i formeln.
+                                    </p>
+                                </div>
                             </div>
 
-                            <div style={styles.controlGroup}>
-                                <label htmlFor="temperature" style={styles.label}>Temperatur (T): {temperature} K / {formatNumber(temperature - 273.15)}°C</label>
-                                <input
-                                    type="range"
-                                    id="temperature"
-                                    min={MIN_TEMP}
-                                    max={MAX_TEMP}
-                                    value={temperature}
-                                    onChange={(e) => setTemperature(Number(e.target.value))}
-                                    disabled={isExploded}
-                                    style={{ ...styles.slider, '--thumb-color': tempColor }}
-                                />
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
+                                    <div className="flbl mb-1" style={{ textAlign: 'left' }}>Diagram</div>
+                                    <Diagram forsok={forsok} V={V} T={T} p={p} spar={spar} />
+                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        {forsok === 'V' && 'Punkterna ligger på en rät linje genom origo. Dubbel temperatur i kelvin ger dubbelt tryck.'}
+                                        {forsok === 'T' && 'Punkterna ligger på en krökt kurva. Halva volymen ger dubbelt tryck.'}
+                                        {forsok === 'p' && 'Punkterna ligger på en rät linje genom origo. Dubbel temperatur i kelvin ger dubbel volym.'}
+                                        {forsok === 'fri' && 'Varje punkt är ett läge du har provat.'}
+                                    </p>
+                                </div>
+                                <div className="glass-card rounded-xl p-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Räkna och testa</div>
+                                    {!uppg && <p className="text-sm mb-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        Du får en uppgift. Räkna ut svaret med ideala gaslagen och testa sedan om det stämmer.</p>}
+                                    {uppg && <div className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
+                                        <p className="mb-2">Trycket är {fmt(uppg.p1, 0)} kPa från början. {uppg.fraga}</p>
+                                        <p className="font-semibold">{uppg.enhet === 'kPa' ? 'Vilket blir trycket?' : 'Vilken blir volymen?'}</p>
+                                    </div>}
+                                    {uppg && !svar && <div className="flex items-center gap-2 mb-2">
+                                        <input className="gissa-in" type="text" inputMode="decimal" aria-label="Ditt svar" value={svarTxt}
+                                               onChange={(e) => setSvarTxt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') testa(); }} />
+                                        <span className="text-sm">{uppg.enhet}</span>
+                                        <button className="btn-start text-sm" onClick={testa}>Testa</button>
+                                    </div>}
+                                    {svar && <div className={'resultat pl-3 mb-3 text-sm' + (svar.ratt ? ' ratt' : '')} style={{ color: 'var(--lab-ink)' }}>{svar.text}
+                                        <div className="flex items-center gap-x-2 mt-2" style={{ fontSize: 15 }}>
+                                            <span><em>{svar.rakt[3]}</em><sub>2</sub> =</span>
+                                            <span className="flex flex-col items-center"><span style={{ padding: '0 3px' }}>{svar.rakt[0]}</span>
+                                                <span style={{ alignSelf: 'stretch', borderTop: '2px solid currentColor', margin: '2px 0' }} /><span>{svar.rakt[1]}</span></span>
+                                            <span>= {svar.rakt[2]}</span>
+                                        </div></div>}
+                                    {(!uppg || svar) && <button className="btn-start text-sm" onClick={startaGissa}>{uppg ? 'Ny uppgift' : 'Ge mig en uppgift'}</button>}
+                                    {uppg && <button className="btn-toggle text-sm ml-2" onClick={() => nyttForsok('fri')}>Avsluta</button>}
+                                    {poang.totalt > 0 && <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} rätt av {poang.totalt}</p>}
+                                </div>
                             </div>
+                        </main>
 
-                            <div style={styles.controlGroup}>
-                                <label htmlFor="volume" style={styles.label}>Volym (V): {formatNumber(volume)} L</label>
-                                <input
-                                    type="range"
-                                    id="volume"
-                                    min={MIN_VOLUME}
-                                    max={MAX_VOLUME}
-                                    step="0.5"
-                                    value={volume}
-                                    onChange={(e) => setVolume(Number(e.target.value))}
-                                    disabled={isExploded}
-                                    style={styles.slider}
-                                />
-                            </div>
-
-                            <button onClick={resetSimulation} style={styles.resetButton}>
-                                Återställ simulering
-                            </button>
-                        </div>
+                        <details className="glass-card rounded-xl p-4 mt-6">
+                            <summary className="accordion-head"><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”Trycket kommer av att molekylerna krockar med varandra.”</strong> Nej, det är krockarna mot väggarna som ger trycket.</li>
+                                <li><strong>”20 °C är dubbelt så varmt som 10 °C.”</strong> Nej. I kelvin är det 293 K och 283 K, så skillnaden är liten.</li>
+                                <li><strong>”Molekylerna blir större när gasen värms.”</strong> Nej, de är lika stora. De rör sig snabbare, och avståndet mellan dem kan öka.</li>
+                            </ul>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Simuleringen visar en ideal gas. En verklig gas blir vätska innan temperaturen når den absoluta nollpunkten, 0 K.
+                            </p>
+                        </details>
                     </div>
                 </div>
             );
         };
 
-        // CSS-in-JS stilar
-        const styles = {
-            appContainer: {
-                backgroundColor: 'var(--lab-bg)',
-                borderRadius: '16px',
-                padding: '2rem',
-                boxShadow: '0 10px 25px -5px var(--shadow-color), 0 10px 10px -5px var(--shadow-color)',
-                width: '100%',
-            },
-            title: {
-                textAlign: 'center',
-                color: 'var(--lab-ink)',
-                marginBottom: '0.5rem',
-                fontSize: '2rem',
-                fontWeight: '600',
-            },
-            formula: {
-                textAlign: 'center',
-                fontSize: '1.5rem',
-                fontFamily: `'Menlo', 'Monaco', 'Courier New', monospace`,
-                color: 'var(--lab-accent)',
-                fontWeight: 'bold',
-                margin: '0 0 0.5rem 0',
-            },
-            subFormula: {
-                textAlign: 'center',
-                fontSize: '1rem',
-                fontFamily: `'Menlo', 'Monaco', 'Courier New', monospace`,
-                color: 'var(--lab-ink-muted)',
-                margin: '-0.25rem 0 1.5rem 0',
-            },
-            mainLayout: {
-                display: 'grid',
-                gridTemplateColumns: '2fr 1fr',
-                gap: '2rem',
-                alignItems: 'center',
-            },
-            simulationArea: {
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                minHeight: '400px',
-                position: 'relative',
-                marginTop: '50px',
-            },
-            gasContainer: {
-                position: 'relative',
-                height: '400px',
-                borderRadius: '8px',
-                transition: 'background-color 0.3s ease, border-color 0.3s ease',
-                overflow: 'visible',
-            },
-            resizeHandle: {
-                position: 'absolute',
-                right: '-13px',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                width: '26px',
-                height: '100px',
-                backgroundColor: 'var(--lab-bg)',
-                border: '1px solid var(--lab-line-strong)',
-                borderRadius: '6px',
-                cursor: 'col-resize',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignItems: 'center',
-                gap: '6px',
-                boxShadow: 'none',
-                zIndex: 10,
-            },
-            handleDot: {
-                width: '4px',
-                height: '4px',
-                backgroundColor: '#38bdf8',
-                borderRadius: '50%',
-            },
-            explosionText: {
-                display: 'flex',
-                justifyContent: 'center',
-                alignItems: 'center',
-                height: '100%',
-                fontSize: '2.5rem',
-                fontWeight: 'bold',
-                color: '#ef4444',
-                animation: 'explode 0.5s 0.2s ease-out forwards',
-                overflow: 'hidden',
-            },
-            controlsArea: {
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '1.5rem',
-                padding: '1.5rem',
-                backgroundColor: 'var(--lab-bg)',
-                border: '1px solid var(--lab-line)',
-                borderRadius: '12px',
-            },
-            pressureGauge: {
-              textAlign: 'center',
-              padding: '1rem',
-              backgroundColor: 'var(--lab-bg-panel)',
-              border: '1px solid var(--lab-line-strong)',
-              borderRadius: '8px',
-              boxShadow: 'none',
-            },
-            gaugeTitle: {
-              margin: '0 0 0.5rem 0',
-              fontSize: '1.2rem',
-              fontWeight: '600',
-              color: 'var(--lab-ink)',
-            },
-            gaugeBarContainer: {
-              width: '100%',
-              height: '20px',
-              backgroundColor: 'var(--lab-bg)',
-              borderRadius: '10px',
-              overflow: 'hidden',
-              border: '1px solid var(--lab-line)',
-            },
-            gaugeBar: {
-              height: '100%',
-              borderRadius: '10px',
-              transition: 'width 0.2s ease, background-color 0.2s ease',
-            },
-            gaugeValue: {
-              marginTop: '0.5rem',
-              fontSize: '1rem',
-              fontWeight: '600',
-              color: 'var(--lab-ink)',
-            },
-            controlGroup: {
-                display: 'flex',
-                flexDirection: 'column',
-            },
-            label: {
-                marginBottom: '0.5rem',
-                fontSize: '0.9rem',
-                color: 'var(--lab-ink-soft)',
-                fontWeight: '500',
-            },
-            slider: {
-                width: '100%',
-                cursor: 'pointer',
-            },
-            resetButton: {
-                padding: '0.75rem 1rem',
-                fontSize: '1rem',
-                fontWeight: '600',
-                color: '#0a1628',
-                background: 'linear-gradient(135deg, #38bdf8, #0ea5e9)',
-                border: 'none',
-                borderRadius: '8px',
-                cursor: 'pointer',
-                transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-                marginTop: '1rem',
-                boxShadow: '0 0 16px rgba(200, 50, 74, 0.35)',
-            },
-            thermometer: {
-                position: 'absolute',
-                top: '1rem',
-                left: '1rem',
-                width: '40px',
-                height: '150px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                zIndex: 5,
-            },
-            thermometerInteractiveArea: {
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-            },
-            thermometerTube: {
-                width: '14px',
-                height: '100px',
-                border: '2px solid rgba(200, 50, 74, 0.5)',
-                borderRadius: '10px 10px 0 0',
-                backgroundColor: 'var(--lab-bg)',
-                position: 'relative',
-                overflow: 'hidden',
-            },
-            thermometerMercury: {
-                position: 'absolute',
-                bottom: 0,
-                left: 0,
-                width: '100%',
-            },
-            thermometerBulb: {
-                width: '24px',
-                height: '24px',
-                border: '2px solid rgba(200, 50, 74, 0.5)',
-                borderRadius: '50%',
-                position: 'relative',
-                top: '-2px',
-            },
-            thermometerReading: {
-                marginTop: '8px',
-                padding: '2px 6px',
-                backgroundColor: 'var(--lab-bg)',
-                border: '1px solid var(--lab-line-strong)',
-                borderRadius: '4px',
-                fontSize: '0.8rem',
-                fontWeight: '600',
-                color: 'var(--lab-ink)',
-                whiteSpace: 'nowrap',
-            },
-            pumpContainer: {
-                position: 'absolute',
-                top: '-50px', // Position above the container
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '80px',
-                height: '80px',
-                zIndex: 20,
-            },
-            pumpBody: {
-                position: 'absolute',
-                bottom: '20px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '20px',
-                height: '60px',
-                backgroundColor: 'var(--lab-bg)',
-                border: '2px solid rgba(200, 50, 74, 0.4)',
-                borderRadius: '4px 4px 0 0',
-            },
-            pumpNozzle: {
-                position: 'absolute',
-                bottom: '-10px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '30px',
-                height: '10px',
-                backgroundColor: 'var(--lab-bg)',
-                borderRadius: '3px',
-            },
-            pumpHandle: {
-                position: 'absolute',
-                top: '0',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                width: '80px',
-                height: '20px',
-                backgroundColor: '#ef4444',
-                border: '2px solid #7f1d1d',
-                borderRadius: '5px',
-                transition: 'top 0.15s ease-in-out',
-            },
-            pumpHandlePumping: {
-                top: '40px',
-            },
-            explanationContainer: {
-                backgroundColor: 'var(--lab-bg)',
-                borderRadius: '8px',
-                marginBottom: '2rem',
-                border: '1px solid var(--lab-line-strong)',
-                overflow: 'hidden',
-                transition: 'box-shadow 0.3s ease',
-            },
-            explanationHeader: {
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '1rem',
-                cursor: 'pointer',
-                fontWeight: 500,
-                userSelect: 'none',
-            },
-            explanationIcon: {
-                transition: 'transform 0.3s ease',
-                fontSize: '1.2rem',
-            },
-            explanationContent: {
-                overflow: 'hidden',
-                transition: 'max-height 0.3s ease-out, padding 0.3s ease-out, border-top 0.3s ease-out',
-                color: 'var(--lab-ink-muted)',
-            },
-            explanationList: {
-                paddingLeft: '20px',
-                lineHeight: 1.6,
-                margin: 0,
-            },
-            explanationListItem: {
-                marginBottom: '0.5rem',
-            },
-        };
-
-        const container = document.getElementById('root');
-        const root = ReactDOM.createRoot(container);
-        root.render(<GasSim />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

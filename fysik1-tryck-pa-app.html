@@ -4,28 +4,78 @@
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tryck p = F/A — Fysiklabbet</title>
-    <meta name="description" content="Tryck p = F / A — håller isen?">
+    <title>Tryck och tryckkraft — Fysiklabbet</title>
+    <meta name="description" content="Varför sjunker du i lös snö, men inte när du har skidor? Jämför skor, snöskor, skidor, en snöskoter och en älg, och se hur trycket beror av tryckkraften och arean.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-tryck-pa-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
-    <meta property="og:title" content="Tryck p = F/A — Fysik nivå 1">
-    <meta property="og:description" content="Tryck p = F / A — håller isen?">
+    <meta property="og:title" content="Tryck och tryckkraft — Fysik nivå 1">
+    <meta property="og:description" content="Varför sjunker du i lös snö, men inte när du har skidor? Jämför skor, snöskor, skidor, en snöskoter och en älg, och se hur trycket beror av tryckkraften och arean.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-tryck-pa-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Tryck p = F/A — Fysik nivå 1">
-    <meta name="twitter:description" content="Tryck p = F / A — håller isen?">
+    <meta name="twitter:title" content="Tryck och tryckkraft — Fysik nivå 1">
+    <meta name="twitter:description" content="Varför sjunker du i lös snö, men inte när du har skidor? Jämför skor, snöskor, skidor, en snöskoter och en älg, och se hur trycket beror av tryckkraften och arean.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <style>
+        .dark-container { background: transparent; }
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+
+        /* ── Scenen ── */
+        .scene-wrap { position: relative; user-select: none; border-radius: 10px; overflow: hidden; }
+        .scene-stage { position: relative; width: 100%;
+            background-image: linear-gradient(rgba(37,99,201,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,201,0.10) 1px, transparent 1px);
+            background-size: 20px 20px; }
+        body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) { width: 100vw; height: 100vh; border-radius: 0; }
+        @media (min-width: 601px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-stage { width: 100%; height: 100vh; }
+        }
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-stage {
+                position: sticky; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 48vh;
+            }
+        }
+
+        /* ── Val av föremål och snö ── */
+        .material-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
+        body.lab-sim .material-knapp { display: flex; align-items: center; gap: 8px; text-align: left; padding: 6px 9px; min-height: 44px;
+            background: #ffffff; color: var(--lab-ink, #0f1620); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 7px;
+            font-size: 13.5px; line-height: 1.2; cursor: pointer; }
+        body.lab-sim .material-knapp.vald { border-color: var(--lab-accent, #c8324a); box-shadow: inset 0 0 0 1px var(--lab-accent, #c8324a); }
+        .material-knapp small { display: block; font-size: 12px; color: var(--lab-ink-soft, #3a4151); }
+
+        /* ── Reglage ── */
+        .reglage-topp { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14.5px; color: var(--lab-ink, #0f1620); }
+        .talfalt { width: 76px; text-align: right; padding: 3px 6px; font: inherit; font-weight: 600; background: #ffffff; color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 6px; }
+        
+
+        /* ── Ruta uppe till höger, bara i fullskärm ── */
+        .scene-toggles { position: absolute; top: 14px; right: 14px; z-index: 6; background: rgba(246,242,234,0.95);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px; padding: 9px 11px;
+            display: flex; flex-direction: column; gap: 3px; box-shadow: 0 2px 8px rgba(15,22,32,0.12); }
+        .scene-toggles .st-title { font-size: 11px; color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px; }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles select { border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); background: #ffffff; color: var(--lab-ink, #0f1620);
+            border-radius: 6px; padding: 5px 6px; font-size: 14px; }
+    </style>
 </head>
 <body class="lab-sim">
         <div class="lab-topbar lab-topbar--on-sim">
@@ -99,89 +149,346 @@
         </div>
     </div>
 
-    <main class="container">
-        <div class="breadcrumb">
-            <a href="index.html">Hem</a> / <a href="fysik1.html">Fysik nivå 1</a> / <span>Tryck p = F/A</span>
-        </div>
+    <div id="root"></div>
 
-        <section class="intro-section">
-            <h1 class="section-title">Tryck: p = F / A</h1>
-            <p class="intro-text">
-                Utforska sambandet mellan tryck, kraft och area. Justera föremålets tyngd och area
-                för att se om isen håller eller spricker under trycket!
-            </p>
-        </section>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
 
-        <div class="simulation-container" id="sim-fs-wrap">
-            <style>
-                /* Mobil: inre sidan staplas och blir högre — annars klipps
-                   resultatrutan ("Isen håller") vid iframens nederkant */
-                @media (max-width: 600px) {
-                    .simulation-container iframe { height: 1560px !important; }
-                }
-                /* Fullskärm på wrapper-nivå: containern fullskärmas och
-                   iframen fyller hela skärmen */
-                .simulation-container { position: relative; }
-                .simulation-container:fullscreen,
-                .simulation-container:-webkit-full-screen {
-                    width: 100vw;
-                    height: 100vh;
-                    background: var(--lab-bg, #f7f2e8);
-                }
-                .simulation-container:fullscreen iframe,
-                .simulation-container:-webkit-full-screen iframe {
-                    width: 100vw !important;
-                    height: 100vh !important;
-                    border-radius: 0 !important;
-                }
-            </style>
-            <button class="fs-btn" id="fs-btn" aria-label="Fullskärm" title="Fullskärm">
-                <svg id="fs-icon-expand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                </svg>
-                <svg id="fs-icon-compress" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-                    <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                </svg>
-            </button>
-            <iframe
-                src="fysik1-tryck-pa/standalone.html"
-                style="width: 100%; height: 1000px; border: none; border-radius: 12px;"
-                title="Trycksimulering p = F/A"
-                allowfullscreen allow="fullscreen"
-            ></iframe>
-            <script>
-                (function () {
-                    var wrap = document.getElementById('sim-fs-wrap');
-                    var btn = document.getElementById('fs-btn');
-                    var iconExpand = document.getElementById('fs-icon-expand');
-                    var iconCompress = document.getElementById('fs-icon-compress');
-                    function isFs() {
-                        return !!(document.fullscreenElement || document.webkitFullscreenElement);
-                    }
-                    btn.addEventListener('click', function () {
-                        if (isFs()) {
-                            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                        } else {
-                            (wrap.requestFullscreen || wrap.webkitRequestFullscreen).call(wrap);
-                        }
-                    });
-                    function onChange() {
-                        var fs = isFs();
-                        iconExpand.style.display = fs ? 'none' : '';
-                        iconCompress.style.display = fs ? '' : 'none';
-                        btn.title = fs ? 'Lämna fullskärm' : 'Fullskärm';
-                    }
-                    document.addEventListener('fullscreenchange', onChange);
-                    document.addEventListener('webkitfullscreenchange', onChange);
-                })();
-            </script>
-        </div>
-    </main>
+        const NB = '\u00A0';
+        const g = 9.82;
+        // Tal med decimalkomma och hårt mellanslag mellan tusental
+        const fmt = (x, d = 0) => {
+            const s = x.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            const p = s.split('.');
+            p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, NB);
+            return p.join(',');
+        };
+        const inom = (x, a, b) => Math.max(a, Math.min(b, x));
+        const kPa = (p) => fmt(p / 1000, p < 9950 ? 1 : 0) + NB + 'kPa';
 
-    <footer class="footer">
-        <p>&copy; 2025 Fysiklabbet. Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever.</p>
-    </footer>
+        // ── Figurerna. Måtten är i centimeter, fotsulan ligger på y = 0 och alla är ritade i samma skala. ──
+        const BLK = '#26303c';
+        const manniska = (steg, stavar) => {
+            const b = -steg, f = steg, ben = (x, farg) => `<path d="M ${x * 0.35 - 8} -90 L ${x * 0.35 + 9} -90 Q ${x * 0.8 + 9} -50 ${x + 5} -14 L ${x - 9} -14 Q ${x * 0.8 - 9} -52 ${x * 0.35 - 8} -90 Z" fill="${farg}" stroke="${BLK}" stroke-width="1.2" stroke-linejoin="round"/>`
+                + `<path d="M ${x - 11} -17 H ${x + 6} L ${x + 7} -9 Q ${x + 18} -8 ${x + 18} -2 V 0 H ${x - 12} V -8 Z" fill="#6b4a2f" stroke="${BLK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M ${x - 12} -1.500 H ${x + 18}" stroke="#1f2530" stroke-width="3"/>`;
+            return ben(b, '#33475f') + ben(f, '#3f5673')
+                + `<path d="M -14 -84 Q -18 -112 -14 -137 Q -10 -148 2 -148 Q 14 -146 15 -132 Q 18 -108 14 -84 Z" fill="#c8453a" stroke="${BLK}" stroke-width="1.3" stroke-linejoin="round"/>`
+                + `<path d="M -15 -96 Q 0 -92 15 -96" fill="none" stroke="#8f2b22" stroke-width="1.6"/>`
+                + `<path d="M -3 -147 L -3 -153 L 7 -153 L 8 -146 Z" fill="#e7b48f"/>`
+                + `<circle cx="3" cy="-162" r="10.500" fill="#f0c3a0" stroke="${BLK}" stroke-width="1.1"/><path d="M 13 -163 q 3.500 2.500 0 4.500" fill="#f0c3a0" stroke="${BLK}" stroke-width="1"/><circle cx="8.500" cy="-163.500" r="1.200" fill="${BLK}"/>`
+                + `<path d="M -8.500 -164 Q -8 -176 3 -176 Q 13 -176 14 -165 Z" fill="#2f6ba8" stroke="${BLK}" stroke-width="1.1"/><path d="M -9 -166 H 14.500" stroke="#e9eef4" stroke-width="3.500" stroke-linecap="round"/><circle cx="2" cy="-178" r="3.200" fill="#e9eef4" stroke="${BLK}" stroke-width="0.8"/>`
+                + `<path d="M -7 -150 Q 2 -145 11 -149 L 10 -143 Q 1 -140 -8 -144 Z" fill="#e2a33a" stroke="${BLK}" stroke-width="0.9"/>`
+                + (stavar ? `<path d="M 33 -106 L 20 0" stroke="#4a525e" stroke-width="2" stroke-linecap="round"/>` : '')
+                + (stavar ? `<path d="M -2 -138 Q 4 -118 14 -110 L 32 -106" fill="none" stroke="${BLK}" stroke-width="11.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M -2 -138 Q 4 -118 14 -110 L 32 -106" fill="none" stroke="#d9564a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="33" cy="-106" r="5" fill="${BLK}"/>`
+                    : `<path d="M -1 -138 Q -4 -114 3 -93" fill="none" stroke="${BLK}" stroke-width="11.500" stroke-linecap="round"/><path d="M -1 -138 Q -4 -114 3 -93" fill="none" stroke="#d9564a" stroke-width="9" stroke-linecap="round"/><circle cx="4" cy="-88" r="5" fill="${BLK}"/>`);
+        };
+        const snosko = (x) => `<path d="M ${x - 32} -2 H ${x + 24} Q ${x + 32} -2.500 ${x + 36} -9" fill="none" stroke="#b5521b" stroke-width="4" stroke-linecap="round"/>`;
+        const KONST = {
+            skor: () => manniska(17, false),
+            snoskor: () => snosko(-14) + `<g transform="translate(0 -4)">${manniska(14, false)}</g>` + snosko(14),
+            skidor: () => `<path d="M -88 -1.500 H 76 Q 88 -2 95 -12" fill="none" stroke="#1d4f91" stroke-width="3" stroke-linecap="round"/><g transform="translate(0 -3)">${manniska(5, true)}</g>`,
+            skoter: () =>
+                `<rect x="-112" y="-32" width="142" height="32" rx="16" fill="#1f2530"/><rect x="-105" y="-26" width="128" height="20" rx="10" fill="#4a525e"/>`
+                + [-94, -68, -41, -14, 11].map((x) => `<circle cx="${x}" cy="-14" r="8.500" fill="#8b95a3" stroke="#1f2530" stroke-width="2"/>`).join('')
+                + `<path d="M 58 -2 H 142 Q 156 -3 162 -16" fill="none" stroke="#1f2530" stroke-width="5" stroke-linecap="round"/><path d="M 92 -5 L 84 -42 M 92 -5 L 104 -42" stroke="#5b6270" stroke-width="5"/>`
+                + `<path d="M -128 -40 L -118 -56 L -20 -58 L 18 -70 Q 60 -92 92 -80 Q 132 -64 138 -38 L 120 -30 L 20 -32 L -110 -34 Z" fill="#2f6ba8" stroke="${BLK}" stroke-width="1.6" stroke-linejoin="round"/>`
+                + `<path d="M -112 -56 Q -112 -70 -92 -70 L -30 -70 Q -14 -70 -12 -58 Z" fill="${BLK}"/><path d="M 44 -84 L 26 -118 Q 24 -122 30 -121 Q 54 -110 66 -86 Z" fill="#bfe0f2" stroke="${BLK}" stroke-width="1.4" opacity="0.9"/><path d="M 28 -82 L 16 -100" stroke="${BLK}" stroke-width="4" stroke-linecap="round"/>`
+                + `<path d="M -48 -78 Q -24 -86 -6 -76 L 2 -42 L 16 -40" fill="none" stroke="${BLK}" stroke-width="17" stroke-linejoin="round" stroke-linecap="round"/><path d="M -48 -78 Q -24 -86 -6 -76 L 2 -44" fill="none" stroke="#33475f" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>`
+                + `<path d="M -62 -70 Q -64 -102 -48 -126 Q -34 -134 -26 -122 Q -26 -96 -34 -70 Z" fill="#c8453a" stroke="${BLK}" stroke-width="1.4"/><path d="M -38 -120 Q -20 -104 14 -101" fill="none" stroke="${BLK}" stroke-width="11.500" stroke-linecap="round"/><path d="M -38 -120 Q -20 -104 14 -101" fill="none" stroke="#d9564a" stroke-width="9" stroke-linecap="round"/>`
+                + `<path d="M -48 -138 Q -48 -157 -30 -157 Q -14 -156 -14 -140 L -16 -128 L -38 -126 Z" fill="#e9eef4" stroke="${BLK}" stroke-width="1.4"/><path d="M -28 -146 H -14 L -15 -136 H -27 Z" fill="${BLK}"/>`,
+            alg: () => {
+                const ben = (x, x2, farg) => `<path d="M ${x - 11} -112 Q ${x - 9} -80 ${x2 - 6} -58 L ${x2 - 5} -12 L ${x2 - 7} 0 H ${x2 + 9} L ${x2 + 5} -12 L ${x2 + 5} -58 Q ${x + 12} -84 ${x + 14} -112 Z" fill="${farg}" stroke="${BLK}" stroke-width="1.2" stroke-linejoin="round"/><path d="M ${x2 - 6} -8 L ${x2 - 8} 0 H ${x2 + 9} L ${x2 + 5.500} -8 Z" fill="#1f1a16"/>`;
+                return ben(-62, -52, '#8f8172') + ben(42, 40, '#8f8172')
+                    + `<path d="M -92 -150 Q -100 -138 -94 -126" fill="none" stroke="#4a3526" stroke-width="7" stroke-linecap="round"/>`
+                    + `<path d="M -92 -156 Q -60 -168 -20 -166 Q 8 -186 40 -186 Q 62 -184 72 -176 L 92 -190 L 104 -170 L 80 -136 Q 72 -104 48 -98 Q 0 -90 -40 -100 Q -70 -98 -84 -112 Q -98 -132 -92 -156 Z" fill="#5a4231" stroke="${BLK}" stroke-width="1.5" stroke-linejoin="round"/>`
+                    + ben(-76, -78, '#a59787') + ben(52, 60, '#a59787')
+                    + `<path d="M -92 -150 Q -84 -108 -62 -104 Q -52 -120 -60 -150 Z M 30 -150 Q 34 -104 58 -102 Q 74 -112 74 -140 Z" fill="#5a4231"/>`
+                    + `<path d="M 86 -192 Q 92 -204 106 -204 L 138 -188 Q 152 -180 150 -168 Q 146 -160 134 -164 L 106 -170 L 94 -166 Z" fill="#4f3929" stroke="${BLK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M 100 -168 Q 98 -148 104 -142 Q 110 -154 110 -168 Z" fill="#3b2a1e"/>`
+                    + `<circle cx="110" cy="-192" r="1.900" fill="#0f1620"/><circle cx="144" cy="-172" r="1.600" fill="#0f1620"/><path d="M 92 -200 Q 80 -212 76 -204 Q 80 -196 90 -194 Z" fill="#6b5140" stroke="${BLK}" stroke-width="1"/>`
+                    + `<path d="M 98 -203 Q 92 -214 78 -216 Q 66 -218 62 -230 Q 72 -224 76 -226 Q 72 -232 74 -238 Q 82 -228 88 -228 Q 86 -234 90 -240 Q 96 -228 100 -222 Q 104 -214 104 -204 Z" fill="#c9b28f" stroke="${BLK}" stroke-width="1.1" stroke-linejoin="round"/>`;
+            },
+        };
+        // Var föremålet vilar mot snön: [från, till] i centimeter
+        const SPANN = { skor: [[-29, 1], [5, 35]], snoskor: [[-46, 42]], skidor: [[-88, 80]], skoter: [[-104, 24], [58, 146]], alg: [[-86, -69], [-60, -43], [32, 49], [52, 69]] };
+
+        // m = massa i kg (min, start, max). A = hela kontaktarean i m². fot = kontaktytorna uppifrån, i cm: [från, till, bredd, sidled]
+        const FOREMAL = [
+            { id: 'skor', namn: 'Skor', vem: 'Personen', m: [40, 75, 130], A: 0.045, fot: [[-29, 1, 7.5, -11], [5, 35, 7.5, 11]] },
+            { id: 'snoskor', namn: 'Snöskor', vem: 'Personen', m: [40, 75, 130], A: 0.20, fot: [[-46, 10, 17.9, -14], [-18, 38, 17.9, 14]] },
+            { id: 'skidor', namn: 'Skidor', vem: 'Personen', m: [40, 75, 130], A: 0.25, fot: [[-88, 80, 7.4, -11], [-88, 80, 7.4, 11]] },
+            { id: 'skiva', namn: 'Skiva', vem: 'Personen', m: [40, 75, 130], A: null },
+            { id: 'skoter', namn: 'Snöskoter', vem: 'Skotern', m: [250, 375, 500], A: 0.85, fot: [[-104, 24, 50, 0], [58, 146, 12, -44], [58, 146, 12, 44]] },
+            { id: 'alg', namn: 'Älg', vem: 'Älgen', m: [200, 400, 600], A: 0.060, fot: [[-86, -69, 8.8, 15], [-60, -43, 8.8, -15], [32, 49, 8.8, -15], [52, 69, 8.8, 15]] },
+        ];
+        // bar = det tryck som ytan bär. Ett högre tryck packar snön tills den orkar bära.
+        const LOS = 3000, PACK = 6, DJUP = 100;
+        const SNO = [
+            { id: 'los', namn: 'Lössnö', bar: LOS },
+            { id: 'packad', namn: 'Packad snö', bar: 20000 },
+            { id: 'skare', namn: 'Skare', bar: 30000 },
+        ];
+        const nedsjunkning = (p, sno) => {
+            if (p <= sno.bar) return 0;
+            return Math.min(DJUP, PACK * (p / (sno.id === 'skare' ? LOS : sno.bar) - 1));
+        };
+
+        // Prickarna fördelas jämnt över kontaktytan
+        const PRICK = 20;   // newton per prick
+        const prickar = (fot, antal) => {
+            const yta = fot.map((f) => (f[1] - f[0]) * f[2]), summa = yta.reduce((a, b) => a + b, 0), ut = [];
+            fot.forEach((f, i) => {
+                const n = Math.round(antal * yta[i] / summa);
+                for (let k = 0; k < n; k++) ut.push([f[0] + (f[1] - f[0]) * (0.04 + 0.92 * ((k + 0.5) / n)), f[3] + f[2] * 0.84 * (((k * 0.618034 + 0.3) % 1) - 0.5)]);
+            });
+            return ut;
+        };
+
+        const Scen = ({ f, fot, sida, F, d, sno, trasig, hel }) => {
+            const ref = useRef(null);
+            const [bredd, setBredd] = useState(700);
+            useEffect(() => {
+                const el = ref.current, mat = () => setBredd(el.getBoundingClientRect().width || 700);
+                mat();
+                const ro = new ResizeObserver(mat);
+                ro.observe(el);
+                return () => ro.disconnect();
+            }, []);
+            const smal = bredd < 500;
+            const X0 = smal ? -178 : -262, B = smal ? 356 : 524, X1 = X0 + B;
+            const spann = f.id === 'skiva' ? [[-sida / 2, sida / 2]] : SPANN[f.id];
+            const pr = prickar(fot, F / PRICK), YF = 190;
+            const t = { fontSize: 14, fill: '#0f1620' };
+            const konst = f.id === 'skiva'
+                ? `<rect x="${-sida / 2}" y="-4" width="${sida}" height="4" fill="#c58a4a" stroke="${BLK}" stroke-width="1"/><g transform="translate(-2 -4)">${manniska(5, false)}</g>`
+                : KONST[f.id]();
+            return (
+                <div ref={ref} className="scene-stage" style={hel ? null : { aspectRatio: `${B} / 500` }}>
+                    <svg viewBox={`${X0} -250 ${B} 500`} width="100%" height="100%" role="img"
+                         aria-label={`${f.namn} på snö. Nedsjunkning ${fmt(d)} centimeter. Under snön visas kontaktytan uppifrån.`} style={{ display: 'block', overflow: 'visible' }}>
+                        <rect x={X0 - 900} y="0" width={B + 1800} height={DJUP} fill="#fbfdff" />
+                        {sno.id !== 'los' && <rect x={X0 - 900} y="0" width={B + 1800} height={sno.id === 'skare' ? 5 : DJUP} fill={sno.id === 'skare' ? '#a9cbe0' : '#e6eef5'} />}
+                        {d > 0.3 && spann.map(([a, b], i) => (
+                            <g key={i}>
+                                <rect x={a} y={d} width={b - a} height={Math.min(DJUP - d, 2 + d * 0.3)} fill="#b9cfe0" />
+                                <path d={`M ${a - 1.5} -0.5 V ${d} H ${b + 1.5} V -0.5 Z`} fill="#f1eadb" />
+                                <path d={`M ${a - 1.5} 0 V ${d} H ${b + 1.5} V 0`} fill="none" stroke="#8fa9be" strokeWidth="1.2" />
+                            </g>
+                        ))}
+                        <path d={(() => { const s = [...spann].sort((p, q) => p[0] - q[0]); let u = `M ${X0 - 900} 0`; if (d > 0.3) s.forEach(([a, b]) => { u += ` H ${a - 1.5} M ${b + 1.5} 0`; }); return u + ` H ${X1 + 900}`; })()} stroke="#7d98ae" strokeWidth="1.6" fill="none" />
+                        <rect x={X0 - 900} y={DJUP} width={B + 1800} height="9" fill="#8a6f52" />
+                        <g transform={`translate(0 ${d})`} dangerouslySetInnerHTML={{ __html: konst }} />
+                        {trasig && d > 0.3 && spann.map(([a, b], i) => (
+                            <path key={i} d={`M ${a - 2} 0 l -7 3 l 2 2 M ${b + 2} 0 l 7 3 l -2 2`} stroke="#3f6f8e" strokeWidth="1.6" fill="none" />
+                        ))}
+                        <path d={`M ${X0 + 14} 0 V ${DJUP}`} stroke="#0f1620" strokeWidth="1.2" />
+                        {[0, 50, 100].map((y) => (
+                            <g key={y}><path d={`M ${X0 + 9} ${y} H ${X0 + 19}`} stroke="#0f1620" strokeWidth="1.2" />
+                                <text x={X0 + 23} y={y === 0 ? 14 : y === 100 ? 96 : y + 5} style={t}>{y === 0 ? '0' : y + NB + 'cm'}</text></g>
+                        ))}
+                        <text x={X0 + 10} y="128" style={t}>Kontaktytan uppifrån</text>
+                        <text x={X1 - 10} y="128" textAnchor="end" style={t}>1 prick = 20{NB}N</text>
+                        {fot.map(([a, b, w, s], i) => <rect key={i} x={a} y={YF + s - w / 2} width={b - a} height={w} rx={f.id === 'skiva' ? 1 : Math.min(w / 2.5, 5)} fill="#f4d9b0" stroke="#8a5a1c" strokeWidth="0.9" />)}
+                        {pr.map(([x, y], i) => <circle key={i} cx={x} cy={YF + y} r="1.15" fill="#8f1d2c" />)}
+                    </svg>
+                </div>
+            );
+        };
+
+        // Låter snön ge efter på en halv sekund i stället för med ett hopp
+        const useMjuk = (mal) => {
+            const [v, setV] = useState(mal), nu = useRef(mal);
+            useEffect(() => {
+                const fran = nu.current, t0 = performance.now(); let id;
+                const steg = (t) => {
+                    const u = inom((t - t0) / 450, 0, 1);
+                    nu.current = fran + (mal - fran) * u * (2 - u);
+                    setV(nu.current);
+                    if (u < 1) id = requestAnimationFrame(steg);
+                };
+                if (fran !== mal) id = requestAnimationFrame(steg);
+                return () => cancelAnimationFrame(id);
+            }, [mal]);
+            return v;
+        };
+
+        // ── Reglage (på toppnivå, så att de inte monteras om) ──
+        const Reglage = ({ namn, tecken, enhet, value, min, max, step, dec, onChange }) => {
+            const [text, setText] = useState(null);
+            const klar = () => {
+                const x = parseFloat(String(text).replace(/\s/g, '').replace(',', '.'));
+                setText(null);
+                if (isFinite(x)) onChange(inom(x, min, max));
+            };
+            return (
+                <div className="st-slider">
+                    <div className="st-slider-top reglage-topp">
+                        <span>{namn}, <em>{tecken}</em></span>
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                            <input type="text" inputMode="decimal" className="talfalt" aria-label={`${namn} i ${enhet}`} value={text === null ? fmt(value, dec) : text}
+                                   onFocus={(e) => { setText(fmt(value, dec)); const el = e.target; setTimeout(() => el.select(), 0); }}
+                                   onChange={(e) => setText(e.target.value)} onBlur={() => text !== null && klar()}
+                                   onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} /> {enhet}
+                        </span>
+                    </div>
+                    <input type="range" min={min} max={max} step={step} value={value} aria-label={namn} aria-valuetext={`${fmt(value, dec)} ${enhet}`}
+                           onChange={(e) => onChange(parseFloat(e.target.value))} style={{ width: '100%' }} />
+                </div>
+            );
+        };
+
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span><span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const Brak = ({ top, bottom, over, under }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.15, fontSize: 19 }}>
+                {over && <span className="flbl brak-etikett">{over}</span>}
+                <span style={{ padding: '0 3px 3px' }}>{top}</span>
+                <span style={{ padding: '3px 3px 0', borderTop: '2px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bottom}</span>
+                {under && <span className="flbl brak-etikett">{under}</span>}
+            </div>
+        );
+        const Val = ({ lista, vald, onVal, under }) => (
+            <div className="material-lista">
+                {lista.map((x) => (
+                    <button key={x.id} className={'material-knapp' + (vald === x.id ? ' vald' : '')} aria-pressed={vald === x.id} onClick={() => onVal(x)}>
+                        <span>{x.namn}<small>{under(x)}</small></span>
+                    </button>
+                ))}
+            </div>
+        );
+
+        const App = () => {
+            const [id, setId] = useState('skor');
+            const [m, setM] = useState(75);
+            const [Ask, setAsk] = useState(0.16);     // skivans area i m²
+            const [snoId, setSnoId] = useState('los');
+            const [helskarm, setHelskarm] = useState(false);
+            const [ruta, setRuta] = useState(true);
+            const wrapRef = useRef(null);
+
+            useEffect(() => {
+                const byt = () => setHelskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current && !!wrapRef.current);
+                document.addEventListener('fullscreenchange', byt);
+                document.addEventListener('webkitfullscreenchange', byt);
+                return () => { document.removeEventListener('fullscreenchange', byt); document.removeEventListener('webkitfullscreenchange', byt); };
+            }, []);
+            const vaxlaHelskarm = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+
+            const f = FOREMAL.find((x) => x.id === id), sno = SNO.find((x) => x.id === snoId);
+            const A = f.A || Ask, sida = 100 * Math.sqrt(Ask);
+            const fot = f.fot || [[-sida / 2, sida / 2, sida, 0]];
+            const F = m * g, p = F / A;
+            const mal = nedsjunkning(p, sno), d = useMjuk(mal);
+            // Massan följer med när en person byter skor, men inte till skotern eller älgen
+            const valj = (x) => { if (x.m[0] !== f.m[0]) setM(x.m[1]); setId(x.id); };
+
+            const bar = sno.id === 'skare' ? 'Skaren' : sno.id === 'packad' ? 'Den packade snön' : 'Snön';
+            const text = mal === 0
+                ? <span><strong>{bar} håller.</strong> Trycket är {kPa(p)}, och {bar.toLowerCase()} bär {fmt(sno.bar / 1000)}{NB}kPa.</span>
+                : sno.id === 'skare'
+                    ? <span><strong>Skaren brister!</strong> Trycket är {kPa(p)}, men skaren bär bara {fmt(sno.bar / 1000)}{NB}kPa. {f.vem} sjunker {mal >= DJUP ? 'ända ned till marken' : `${fmt(Math.max(1, mal))}${NB}cm i lössnön under`}.</span>
+                    : <span><strong>{f.vem} sjunker {mal >= DJUP ? 'ända ned till marken' : mal < 1 ? `mindre än 1${NB}cm` : `${fmt(mal)}${NB}cm`}.</strong> Trycket är {kPa(p)}, men {bar.toLowerCase()} bär bara {fmt(sno.bar / 1000)}{NB}kPa innan ytan ger efter.</span>;
+
+            const reglage = () => (
+                <div className="st-sliders" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                    <Reglage namn={id === 'skoter' ? 'Massa med förare' : id === 'alg' ? 'Massa' : 'Massa med packning'} tecken="m" enhet="kg" dec={0} step={1} value={m} min={f.m[0]} max={f.m[2]} onChange={(x) => setM(Math.round(x))} />
+                    {id === 'skiva' && <Reglage namn="Skivans area" tecken="A" enhet="m²" dec={2} step={0.01} value={Ask} min={0.02} max={1} onChange={setAsk} />}
+                </div>
+            );
+            const under = (x) => (x.A ? fmt(x.A, x.A < 0.1 ? 3 : 2) + NB + 'm²' : 'välj arean själv');
+            const sunder = (x) => `bär ${fmt(x.bar / 1000)}${NB}kPa`;
+
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.2">Fysik nivå 1</a> / Tryck och tryckkraft
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Tryck och tryckkraft</h1>
+                        <p className="mt-2 mb-4" style={{ color: 'var(--lab-ink-soft)', maxWidth: 780 }}>
+                            Varför sjunker du i lös snö, men inte när du har skidor? Byt skor mot skidor och se hur trycket ändras när samma tryckkraft fördelas på en större area.
+                        </p>
+                        <div className="glass-card rounded-xl p-4 mb-5 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                            <Vbl label="Tryck"><em>p</em></Vbl><span className="fnum">=</span>
+                            <div style={{ padding: '0 22px' }}><Brak over="Tryckkraft" under="Area" top={<em>F</em>} bottom={<em>A</em>} /></div>
+                            <span className="fnum">=</span>
+                            <Brak top={`${fmt(F)}${NB}N`} bottom={`${fmt(A, A < 0.1 ? 3 : 2)}${NB}m²`} />
+                            <span className="fnum">=</span>
+                            <span className="fnum" style={{ whiteSpace: 'nowrap', fontWeight: 600 }}>{kPa(p)}</span>
+                        </div>
+
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-7/12 order-1">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen f={f} fot={fot} sida={sida} F={F} d={d} sno={sno} trasig={sno.id === 'skare' && mal > 0} hel={helskarm} />
+                                    {helskarm && (ruta ? (
+                                        <div className="scene-toggles">
+                                            <button className="st-hide" onClick={() => setRuta(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                                            </button>
+                                            <div className="st-title">På snön</div>
+                                            <select aria-label="På snön" value={id} onChange={(e) => valj(FOREMAL.find((x) => x.id === e.target.value))}>
+                                                {FOREMAL.map((x) => <option key={x.id} value={x.id}>{x.namn}, {under(x)}</option>)}
+                                            </select>
+                                            <div className="st-title mt">Snö</div>
+                                            <select aria-label="Snö" value={snoId} onChange={(e) => setSnoId(e.target.value)}>
+                                                {SNO.map((x) => <option key={x.id} value={x.id}>{x.namn}, {sunder(x)}</option>)}
+                                            </select>
+                                            <div className="st-title mt">Reglage</div>
+                                            {reglage()}
+                                            <div style={{ fontSize: 13, lineHeight: 1.45, margin: '6px 0', color: 'var(--lab-ink)' }} role="status">{text}</div>
+                                        </div>
+                                    ) : (
+                                        <button className="st-show-btn" onClick={() => setRuta(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                                            </svg>
+                                        </button>
+                                    ))}
+                                    <button className="fs-btn" onClick={vaxlaHelskarm} aria-label="Fullskärm" title={helskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {helskarm ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" /></svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" /></svg>
+                                        )}
+                                    </button>
+                                </div>
+                                <p className="mt-3" style={{ fontSize: 14, color: 'var(--lab-ink-soft)' }}>
+                                    Prickarna visar hur tryckkraften fördelas på kontaktytan. Tätt mellan prickarna betyder högt tryck. Allt är ritat i skala.
+                                    Hur mycket snö bär varierar mycket i verkligheten. Värdena här är valda för att ge en rimlig bild.
+                                </p>
+                            </div>
+                            <div className="lg:w-5/12 order-2 flex flex-col gap-4">
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flbl mb-2">På snön, med kontaktarea</div>
+                                    <Val lista={FOREMAL} vald={id} onVal={valj} under={under} />
+                                </div>
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flbl mb-2">Snö</div>
+                                    <Val lista={SNO} vald={snoId} onVal={(x) => setSnoId(x.id)} under={sunder} />
+                                </div>
+                                {!helskarm && <div className="glass-card rounded-xl p-4">{reglage()}</div>}
+                                <div className="glass-card rounded-xl p-4" role="status" style={{ fontSize: 15, minHeight: 96, color: 'var(--lab-ink)' }}>{text}</div>
+                            </div>
+                        </main>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
     <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>
     <script src="section-nav.js"></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flugan i bägaren — Fysiklabbet</title>
-    <meta name="description" content="En fluga lyfter inne i en bägare som står på en känslig våg — ändras utslaget? Följ luftens nedsvep, vågens utslag och rörelsemängden, i realtid och ultrarapid.">
+    <meta name="description" content="En fluga lyfter inne i en bägare som står på en känslig våg. Ändras utslaget? Se hur flugan trycker luften nedåt, och följ vågen i realtid och ultrarapid.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-flugan-i-bagaren-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Flugan i bägaren — Fysik nivå 1">
-    <meta property="og:description" content="En fluga lyfter inne i en bägare som står på en känslig våg — ändras utslaget? Följ luftens nedsvep, vågens utslag och rörelsemängden, i realtid och ultrarapid.">
+    <meta property="og:description" content="En fluga lyfter inne i en bägare som står på en känslig våg. Ändras utslaget? Se hur flugan trycker luften nedåt, och följ vågen i realtid och ultrarapid.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-flugan-i-bagaren-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Flugan i bägaren — Fysik nivå 1">
-    <meta name="twitter:description" content="En fluga lyfter inne i en bägare som står på en känslig våg — ändras utslaget? Följ luftens nedsvep, vågens utslag och rörelsemängden, i realtid och ultrarapid.">
+    <meta name="twitter:description" content="En fluga lyfter inne i en bägare som står på en känslig våg. Ändras utslaget? Se hur flugan trycker luften nedåt, och följ vågen i realtid och ultrarapid.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -120,6 +120,15 @@
             transition: transform 0.15s ease, background 0.15s ease;
         }
         .snd-btn:hover { transform: scale(1.08); background: var(--lab-bg, #f3eee4); }
+        /* Enkelt läge utan helskärm: knapparna ligger i sidopanelen på dator, men
+           direkt under scenen på telefon (sidopanelen hamnar långt ned där) */
+        @media (min-width: 601px) { body.lab-sim .scene-toggles.bara-telefon { display: none; } }
+        @media (max-width: 600px) { .bara-dator { display: none !important; } }
+        body.lab-sim .st-show-btn { top: 66px; }   /* under ljudknappen */
+        @media (max-width: 600px) {
+            /* helskärm på telefon: scenen fyller skärmen, verktygen i ett ark */
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) > canvas { height: 100vh !important; }
+        }
         @media (max-width: 600px) { .snd-btn { width: 32px; height: 32px; top: 10px; right: 10px; } }
 
         .scene-toggles {
@@ -355,31 +364,31 @@
         const SCENARIOS = [
             { id: 'sitter', name: 'Sitter still på botten', svar: 'Oförändrat',
               desc: 'Flugan står kvar på bägarens botten.',
-              explain: 'Flugans tyngd går som vanlig kontaktkraft genom benen till botten. Vågen bär hela systemet: bägare, luft och fluga.' },
+              explain: 'Flugan trycker på botten med en kraft som är lika stor som dess tyngdkraft. Vågen bär bägaren, luften och flugan.' },
             { id: 'fullt', name: 'Lyfter, hovrar och landar', svar: 'Oförändrat',
               desc: 'Hela förloppet: avstamp, hovring och landning.',
-              explain: 'Avstampet ger en kort spik uppåt, sedan kommer en lika stor dipp medan luftströmmen byggs upp (0,1–0,2 s) — och under hovringen är utslaget oförändrat. Landningen ger en ny spik. Impulsöverskottet, ytan under avvikelsekurvan, summerar till noll över hela förloppet.' },
+              explain: 'När flugan trycker ifrån ökar utslaget en kort stund. Sedan minskar det i 0,1 till 0,2 s medan luftströmmen byggs upp. Under hovringen är utslaget oförändrat, och vid landningen ökar det kort igen. Över hela förloppet tar ökningarna och minskningarna ut varandra.' },
             { id: 'hovrar', name: 'Hovrar stilla i bägaren', svar: 'Oförändrat',
-              desc: 'Stationär hovring mitt i den slutna bägaren.',
-              explain: 'Flugan accelererar luft nedåt med ett rörelsemängdsflöde som exakt motsvarar dess tyngd. I en sluten bägare tas hela flödet upp av botten och väggarna — vågen visar samma som när flugan satt still.' },
+              desc: 'Flugan hovrar på samma höjd i bägaren.',
+              explain: 'Flugan hålls uppe av luftens kraft, som är lika stor som tyngdkraften. Enligt Newtons tredje lag trycker flugan luften nedåt lika hårt. I bägaren trycker luften vidare på botten och väggarna. Därför visar vågen samma värde som när flugan satt still.' },
             { id: 'stiger', name: 'Stiger med konstant fart', svar: 'Oförändrat',
-              desc: 'Flugan klättrar uppåt med jämn hastighet.',
-              explain: 'Konstant fart betyder acceleration noll — flugans rörelsemängd ändras inte, så vingarna bär exakt tyngden precis som vid hovring. Utslaget är i princip oförändrat. (Den lilla dippen som syns är vakens eftersläpning: luftpelaren under flugan blir längre och hinner lagra lite mer rörelsemängd under klättringen.)' },
+              desc: 'Flugan flyger uppåt med konstant hastighet.',
+              explain: 'Konstant hastighet betyder att accelerationen är noll. Då är luftens kraft på flugan lika stor som tyngdkraften, precis som vid hovring, och utslaget är nästan oförändrat. Den lilla minskningen beror på att luftströmmen under flugan blir längre medan den stiger.' },
             { id: 'accelererar', name: 'Accelererar uppåt', svar: 'Ökar',
-              desc: 'Flugan drar på och ökar farten uppåt.',
-              explain: 'För att accelerera uppåt med a måste vingarna trycka ner luften hårdare än flugans tyngd — utslaget ökar medan accelerationen pågår, med upp till m·a. En del av ökningen når botten med strålens fördröjning och kommer som en efterpuckel när flugan bromsar in där uppe. Impulserna tar ut varandra.' },
+              desc: 'Flugan ökar farten uppåt.',
+              explain: 'För att accelerera uppåt måste flugan trycka luften nedåt med en kraft som är större än tyngdkraften. Därför ökar utslaget medan accelerationen pågår, som mest med m·a. Luften behöver en stund på sig för att nå botten, så en del av ökningen kommer lite senare. När flugan bromsar in högre upp minskar utslaget.' },
             { id: 'dyker', name: 'Dyker mot botten', svar: 'Minskar',
               desc: 'Flugan accelererar nedåt i en dykning.',
-              explain: 'I dykningen bär vingarna mindre än tyngden — utslaget minskar med m·a. Lägg märke till inbromsningen strax ovanför botten: där ökar utslaget i stället, och impulserna tar ut varandra.' },
-            { id: 'dod', name: 'Spelar död — fritt fall', svar: 'Minskar',
+              explain: 'När flugan accelererar nedåt är luftens kraft på den mindre än tyngdkraften. Utslaget minskar med m·a. Strax ovanför botten bromsar flugan in, och då ökar utslaget i stället.' },
+            { id: 'dod', name: 'Spelar död, fritt fall', svar: 'Minskar',
               desc: 'Vingarna stannar och flugan faller fritt.',
-              explain: 'Utan lyftkraft överförs nästan ingenting av flugans tyngd till bägaren — utslaget faller mot −m·g. Dippen växer under fallet: nedsvepet som redan är på väg fortsätter trycka på botten en kort stund (vakens eftersläpning). Vid gränsfarten hade luftmotståndet gjort utslaget oförändrat igen, men dit hinner flugan inte i en kort bägare. Nedslaget ger en kraftig spik som återställer impulsbalansen.' },
+              explain: 'När vingarna står stilla bär luften nästan inte flugan. Utslaget minskar med nästan hela flugans tyngdkraft, m·g. Minskningen kommer inte direkt, eftersom luften som redan är på väg nedåt trycker på botten en kort stund till. När flugan slår i botten ökar utslaget kraftigt en kort stund.' },
             { id: 'mynning', name: 'Hovrar i mynningen (utan lock)', svar: 'Minskar',
-              desc: 'Öppen bägare — flugan hovrar precis vid kanten.',
-              explain: 'Vid mynningen sprider sig nedsvepet ut i rummet i stället för ner i bägaren — rörelsemängden hamnar på bordet runt omkring. Infångningen f går mot noll och utslaget minskar med nästan hela m·g.' },
+              desc: 'Bägaren är öppen och flugan hovrar precis vid kanten.',
+              explain: 'Vid mynningen strömmar luften ut i rummet i stället för ned i bägaren, och trycker på bordet runt omkring. Då minskar utslaget med nästan hela flugans tyngdkraft, m·g.' },
             { id: 'vakuum', name: 'Vakuum i bägaren', svar: 'Minskar',
-              desc: 'Luften pumpas ut — flugan försöker lyfta.',
-              explain: 'Utan luft finns inget att trycka ner — vingarna ger ingen kraft alls. Flugan kan bara hoppa med benen och faller sedan fritt: under hoppet minskar utslaget med m·g (ingen luft kan föra över tyngden), och avstamp plus nedslag ger spikar som tar ut varandra.' },
+              desc: 'Luften pumpas ut och flugan försöker lyfta.',
+              explain: 'Utan luft finns inget att trycka nedåt, så vingarna ger ingen kraft. Flugan kan bara hoppa med benen och faller sedan fritt. Under hoppet minskar utslaget med m·g. Avstampet och landningen gör att det ökar kort.' },
         ];
         const GUESS_POOL = ['hovrar', 'stiger', 'accelererar', 'dyker', 'dod', 'mynning', 'vakuum', 'fullt'];
 
@@ -1170,13 +1179,36 @@
                 if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) {
                     c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
                 }
-                const S = Math.min(c.width / VB_W, c.height / VB_H);
-                const ox = (c.width - VB_W * S) / 2, oy = (c.height - VB_H * S) / 2;
+                // Smal skärm: beskuren vy runt bägaren, med avläsningen (och
+                // grafen) i läsbar storlek ovanför i stället för bredvid.
+                const enkelt = this.cfg.enkel;
+                this.smal = w < 600 && h > 0;
+                this.grafH = this.smal ? 190 : 252;
+                let S, ox, oy, topH = 0, vy = 0;
+                if (this.smal) {
+                    vy = BOT_Y - this.H * PX - 72;
+                    const ram = !enkelt && this.cfg.boundary !== 'ingen';
+                    topH = enkelt ? 296 : (ram ? 542 : 434);
+                    const vh = Math.round(topH + BENCH_Y + 42 - vy);
+                    const prop = document.fullscreenElement ? '' : '400 / ' + vh;
+                    if (this._prop !== prop) { this._prop = prop; c.style.aspectRatio = prop; }
+                    S = Math.min(c.width / 400, c.height / vh);
+                    ox = (c.width - 400 * S) / 2; oy = 0;   // överst: knapparna ligger nederst i helskärm
+                    this._topp = { S: 1.2 * S, ox: ox - 10 * S, oy: oy + (52 - 92 * 1.2) * S };
+                    this._klipp = [ox, oy + topH * S, 400 * S, (vh - topH) * S];
+                    ox -= 270 * S; oy += (topH - vy) * S;
+                } else {
+                    if (this._prop) { this._prop = ''; c.style.aspectRatio = ''; }
+                    S = Math.min(c.width / VB_W, c.height / VB_H);
+                    ox = (c.width - VB_W * S) / 2; oy = (c.height - VB_H * S) / 2;
+                }
                 this._view = { S, ox, oy, dpr };
                 ctx.setTransform(1, 0, 0, 1, 0, 0);
                 // papperston över hela ytan (även ev. letterbox)
                 ctx.fillStyle = '#f4efe3';
                 ctx.fillRect(0, 0, c.width, c.height);
+                ctx.save();
+                if (this.smal) { ctx.beginPath(); ctx.rect(...this._klipp); ctx.clip(); }
                 ctx.setTransform(S, 0, 0, S, ox, oy);
 
                 // Enkelt läge skalar av instrumenteringen: ingen graf,
@@ -1195,12 +1227,19 @@
                 if (enkel || this.cfg.showAir) this.drawOutParticles(ctx);
                 this.drawLeakArrows(ctx);
                 this.drawLCD(ctx);
+                if (!enkel) this.drawBoundary(ctx);
+                ctx.restore();
+                const tt = this.smal ? this._topp : this._view;
+                ctx.setTransform(tt.S, 0, 0, tt.S, tt.ox, tt.oy);
                 if (enkel) {
                     this.drawSimplePanel(ctx);
                 } else {
                     this.drawGraph(ctx);
+                    ctx.save();
+                    ctx.translate(0, this.grafH - 252);
                     this.drawStatus(ctx);
-                    this.drawBoundary(ctx);
+                    if (this._ramtext) this.drawRamtext(ctx, this._ramtext);
+                    ctx.restore();
                 }
             }
 
@@ -1259,7 +1298,7 @@
                 ctx.beginPath(); ctx.moveTo(CX - 100, PLAT_Y + 3); ctx.lineTo(CX + 60, PLAT_Y + 3); ctx.stroke();
                 // märkning
                 ctx.fillStyle = INK_MUTED;
-                ctx.font = '600 10px "JetBrains Mono", monospace';
+                ctx.font = '600 8.5px "JetBrains Mono", monospace';
                 ctx.textAlign = 'left';
                 ctx.fillText('FYSIKLABBET FX-120', 334, 570);
                 // knappar (klickbara — se scaleButtonAt)
@@ -1406,7 +1445,7 @@
                 ctx.font = '400 10.5px Poppins, sans-serif';
                 ctx.textAlign = 'center';
                 const pTxt = p0 < 0.001 ? '< 0,001' : fmtSmart(p0, p0 < 0.01 ? 3 : 2);
-                ctx.fillText(oversatt('övertryck max {p} Pa', { p: pTxt }), CX, g.botY - 13);
+                if (this.cfg.boundary === 'ingen') ctx.fillText(oversatt('övertryck max {p} Pa', { p: pTxt }), CX, g.botY - 13);
             }
 
             drawParticles(ctx) {
@@ -1605,7 +1644,7 @@
 
             // ── Grafpanel: vågens utslag mot tid ──
             drawGraph(ctx) {
-                const gx = 20, gy = 92, gw = 310, gh = 252;
+                const gx = 20, gy = 92, gw = 310, gh = this.grafH;
                 ctx.fillStyle = 'rgba(246,242,234,0.9)';
                 ctx.strokeStyle = 'rgba(15,22,32,0.28)';
                 ctx.lineWidth = 1.2;
@@ -1613,15 +1652,15 @@
                 ctx.fill(); ctx.stroke();
 
                 ctx.fillStyle = INK_SOFT;
-                ctx.font = '600 11px Poppins, sans-serif';
+                ctx.font = '600 13px Poppins, sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(oversatt('VÅGENS UTSLAG'), gx + 12, gy + 18);
+                ctx.fillText(oversatt('VÅGENS UTSLAG'), gx + 12, gy + 20);
                 ctx.fillStyle = INK_MUTED;
-                ctx.font = '400 9.5px Poppins, sans-serif';
-                ctx.fillText(oversatt('avvikelse från vilovärdet, i µN'), gx + 12, gy + 31);
+                ctx.font = '400 11.5px Poppins, sans-serif';
+                ctx.fillText(oversatt('avvikelse från vilovärdet, i µN'), gx + 12, gy + 35);
 
                 const px0 = gx + 40, px1 = gx + gw - 10;
-                const py0 = gy + 44, py1 = gy + gh - 22;
+                const py0 = gy + 48, py1 = gy + gh - 22;
                 const midY = (py0 + py1) / 2;
                 const speed = SPEEDS[this.cfg.speedIdx];
                 const W = clamp(4 * speed, 0.08, 5);          // fönster i simulerad tid
@@ -1650,13 +1689,13 @@
                 ctx.beginPath(); ctx.moveTo(px0, yOf(-mg)); ctx.lineTo(px1, yOf(-mg)); ctx.stroke();
                 ctx.setLineDash([]);
                 ctx.fillStyle = INK_MUTED;
-                ctx.font = '400 9px Poppins, sans-serif';
+                ctx.font = '400 11.5px Poppins, sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText('0', px0 - 10, midY + 3);
-                ctx.fillText('+mg', px0 - 34, yOf(mg) + 3);
-                ctx.fillText('−mg', px0 - 34, yOf(-mg) + 3);
+                ctx.fillText('0', px0 - 12, midY + 4);
+                ctx.fillText('+mg', px0 - 36, yOf(mg) + 4);
+                ctx.fillText('−mg', px0 - 36, yOf(-mg) + 4);
                 // y-max (bara när den inte krockar med +mg-etiketten)
-                if (yOf(mg) - py0 > 14) ctx.fillText('+' + formatNum(maxDev, 0), px0 - 36, py0 + 3);
+                if (yOf(mg) - py0 > 14) ctx.fillText('+' + formatNum(maxDev, 0), px0 - 38, py0 + 4);
 
                 // kurvor: den verkliga momentana kraften (tunn, ink) + vad
                 // den dämpade vågen faktiskt visar (accent) — kontrasten
@@ -1691,7 +1730,7 @@
                 }
 
                 // teckenförklaring + tidsfönster
-                ctx.font = '400 9.5px Poppins, sans-serif';
+                ctx.font = '400 11.5px Poppins, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.strokeStyle = 'rgba(15,22,32,0.4)';
                 ctx.lineWidth = 1.6;
@@ -1699,8 +1738,8 @@
                 ctx.fillStyle = INK_MUTED;
                 ctx.fillText(oversatt('verklig kraft'), px0 + 18, gy + gh - 5);
                 ctx.strokeStyle = COL_ACCENT;
-                ctx.beginPath(); ctx.moveTo(px0 + 82, gy + gh - 8); ctx.lineTo(px0 + 96, gy + gh - 8); ctx.stroke();
-                ctx.fillText(oversatt(!this.scaleOn ? 'vågen avstängd' : 'vågen visar'), px0 + 100, gy + gh - 5);
+                ctx.beginPath(); ctx.moveTo(px0 + 100, gy + gh - 8); ctx.lineTo(px0 + 114, gy + gh - 8); ctx.stroke();
+                ctx.fillText(oversatt(!this.scaleOn ? 'vågen avstängd' : 'vågen visar'), px0 + 118, gy + gh - 5);
                 ctx.textAlign = 'right';
                 ctx.fillText(oversatt('fönster {w} s', { w: fmtSmart(W, 2) }), px1, gy + gh - 5);
             }
@@ -1728,63 +1767,66 @@
                     body: 'Släpp den där du vill att den ska hovra: inne i bägaren, ovanför kanten eller utanför.', ok: true };
                 if (grounded) {
                     if (!this.onScale(this.x)) return { head: 'Flugan sitter på bänken.',
-                        body: 'Utanför vågen: utslaget har sjunkit med hela flugans tyngd.', ok: false };
+                        body: 'Den står utanför vågen. Utslaget har minskat till noll.', ok: false };
                     if (inside) return { head: 'Flugan sitter på botten.',
-                        body: 'Vågen visar flugans tyngd.', ok: true };
+                        body: 'Vågen visar flugans massa.', ok: true };
                     return { head: 'Flugan sitter på vågen.',
-                        body: 'Samma utslag som nere i bägaren: den står fortfarande på vågen.', ok: true };
+                        body: 'Utslaget är detsamma som när den sitter i bägaren.', ok: true };
                 }
                 if (flying) {
-                    if (this.f > 0.85) return { head: 'Flyger. Ingen skillnad i utslag!',
-                        body: 'Vingarna trycker ner luften, och luften för tyngden vidare ner i bägaren.', ok: true };
+                    if (this.f > 0.85) return { head: Math.abs(this.lcdG - this.cfg.tareG - this.m * 1000) < 0.0004
+                        ? 'Flyger. Samma utslag som förut!' : 'Flyger. Vänta tills vågen står still.',
+                        body: 'Vingarna trycker luften nedåt, och luften trycker på bägarens botten.', ok: true };
                     if (this.f > 0.15) return { head: 'På väg ut ur bägaren.',
-                        body: 'En del av luftströmmen missar nu bägaren, och utslaget sjunker.', ok: false };
+                        body: 'En del av luften strömmar utanför bägaren. Utslaget minskar.', ok: false };
                     return { head: 'Utanför bägaren.',
-                        body: 'Nedsvepet hamnar på bänken i stället. Vågen känner inte flugan längre.', ok: false };
+                        body: 'Nu trycker luften på bänken i stället för på vågen.', ok: false };
                 }
                 return { head: 'Flugan faller.',
-                    body: 'Utan lyftkraft når ingen tyngd vågen förrän den landar.', ok: false };
+                    body: 'Då trycker den varken på luften eller på botten.', ok: false };
             }
 
             drawSimplePanel(ctx) {
                 const px = 20, py = 96, pw = 310;
+                const q = this.smal ? 1 : 1.2;   // på dator är bredden given men höjden fri: större text
+                const typ = (vikt, px, fam) => vikt + ' ' + (px * q).toFixed(1) + 'px ' + (fam || 'Poppins, sans-serif');
                 ctx.textAlign = 'left';
                 const st0 = this.simpleStatus();
                 const st = { ...st0, head: oversatt(st0.head), body: oversatt(st0.body) };
-                ctx.font = '400 12.5px Poppins, sans-serif';
+                ctx.font = typ(400, 12.5);
                 const bodyLines = Math.max(1, Math.ceil(ctx.measureText(st.body).width / (pw - 28)));
-                const ph = 118 + 20 + bodyLines * 17 + 26;
+                const ph = (118 + 20 + bodyLines * 17 + 26) * q;
                 ctx.fillStyle = 'rgba(246,242,234,0.9)';
                 ctx.strokeStyle = 'rgba(15,22,32,0.28)';
                 ctx.lineWidth = 1.2;
                 this.roundRect(ctx, px, py, pw, ph, 6);
                 ctx.fill(); ctx.stroke();
                 ctx.fillStyle = INK_SOFT;
-                ctx.font = '600 11px Poppins, sans-serif';
-                ctx.fillText(oversatt('VÅGEN VISAR'), px + 14, py + 24);
-                let big = '— —';
+                ctx.font = typ(600, 11);
+                ctx.fillText(oversatt('VÅGEN VISAR'), px + 14, py + 24 * q);
+                let big = '– –';
                 if (this.scaleOn) {
                     const mgv = (this.lcdG - this.cfg.tareG) * 1000;
                     big = mgv.toFixed(1).replace('.', ',').replace('-', '−');
                     if (parseFloat(mgv.toFixed(1)) === 0) big = '0,0';
                 }
-                ctx.font = '500 38px "JetBrains Mono", monospace';
+                ctx.font = typ(500, 38, '"JetBrains Mono", monospace');
                 ctx.fillStyle = INK;
-                ctx.fillText(big, px + 14, py + 64);
+                ctx.fillText(big, px + 14, py + 64 * q);
                 const bw = ctx.measureText(big).width;
-                ctx.font = '500 17px "JetBrains Mono", monospace';
+                ctx.font = typ(500, 17, '"JetBrains Mono", monospace');
                 ctx.fillStyle = INK_SOFT;
-                if (this.scaleOn) ctx.fillText('mg', px + 22 + bw, py + 64);
-                ctx.font = '400 11px Poppins, sans-serif';
+                if (this.scaleOn) ctx.fillText('mg', px + 22 + bw, py + 64 * q);
+                ctx.font = typ(400, 11);
                 ctx.fillStyle = INK_MUTED;
-                ctx.fillText(oversatt('nollställd våg: bara flugans bidrag syns'), px + 14, py + 82);
-                ctx.font = '600 14.5px Poppins, sans-serif';
+                ctx.fillText(oversatt('vågen är nollställd med tom bägare'), px + 14, py + 82 * q);
+                ctx.font = typ(600, 14.5);
                 ctx.fillStyle = st.ok ? '#2d6a3e' : COL_ACCENT;
-                let yy = this.wrapText(ctx, st.head, px + 14, py + 108, pw - 28, 19);
-                ctx.font = '400 12.5px Poppins, sans-serif';
+                let yy = this.wrapText(ctx, st.head, px + 14, py + 108 * q, pw - 28, 19 * q);
+                ctx.font = typ(400, 12.5);
                 ctx.fillStyle = INK_SOFT;
-                yy = this.wrapText(ctx, st.body, px + 14, yy + 4, pw - 28, 17);
-                ctx.font = '400 11px Poppins, sans-serif';
+                yy = this.wrapText(ctx, st.body, px + 14, yy + 4, pw - 28, 17 * q);
+                ctx.font = typ(400, 11);
                 ctx.fillStyle = INK_MUTED;
                 ctx.fillText(oversatt('Dra i flugan eller använd knapparna.'), px + 14, py + ph - 12);
             }
@@ -1792,37 +1834,38 @@
             drawStatus(ctx) {
                 // förloppsstatus under grafpanelen
                 const PHASE_TXT = {
-                    sitter: 'Sitter på botten', avstamp: 'Avstamp — benen trycker ifrån',
+                    sitter: 'Sitter på botten', avstamp: 'Avstamp, benen trycker ifrån',
                     hopp: 'Hoppar (inga fungerande vingar)', faller: 'Faller fritt',
-                    stig: 'Lyfter', hovrar: 'Hovrar — stationärt', klattra: 'Stiger med konstant fart',
+                    stig: 'Lyfter', hovrar: 'Hovrar stilla', klattra: 'Stiger med konstant fart',
                     lagHovring: 'Hovrar lågt', acc: 'Accelererar uppåt',
                     hogHovring: 'Hovrar högt', dyk: 'Dyker', broms: 'Bromsar in',
-                    lagHovring2: 'Hovrar lågt', dodFaller: 'Fritt fall — vingarna står stilla',
+                    lagHovring2: 'Hovrar lågt', dodFaller: 'Fritt fall, vingarna står stilla',
                     mynningHovring: 'Hovrar i mynningen', topphovring: 'Hovrar högt',
                     landa: 'Landar', klar: 'Förloppet klart',
                 };
                 ctx.fillStyle = INK_SOFT;
-                ctx.font = '600 12px Poppins, sans-serif';
+                ctx.font = '600 14px Poppins, sans-serif';
                 ctx.textAlign = 'left';
                 ctx.fillText(oversatt(this.scenario.name), 22, 372);
                 ctx.fillStyle = INK_MUTED;
-                ctx.font = '400 11px Poppins, sans-serif';
+                ctx.font = '400 13px Poppins, sans-serif';
                 const ph = this.dragTarget !== null ? 'Du styr flugan' : (PHASE_TXT[this.phase] || '');
-                ctx.fillText(oversatt(ph) + (this.cfg.paused ? oversatt(' — pausad') : ''), 22, 389);
+                ctx.fillText(oversatt(ph) + (this.cfg.paused ? oversatt(', pausad') : ''), 22, 391);
                 // uppspelningshastighet
                 const speed = SPEEDS[this.cfg.speedIdx];
                 const sTxt = speed === 1 ? oversatt('realtid') : oversatt('ultrarapid 1/{n}', { n: formatNum(1 / speed, 0) });
-                ctx.fillText(oversatt('Uppspelning: {s}', { s: sTxt }), 22, 406);
+                ctx.fillText(oversatt('Uppspelning: {s}', { s: sTxt }), 22, 410);
 
                 // avvikelse-läsning (i vänstra friytan, klar från overlay-rutorna)
                 const dev = this.ema.dev;
-                ctx.font = '500 15px "JetBrains Mono", monospace';
+                ctx.font = '500 16px "JetBrains Mono", monospace';
                 ctx.fillStyle = Math.abs(dev) < 6 ? '#2d6a3e' : COL_ACCENT;
                 const devTxt = (dev > 0 ? '+' : dev < 0 ? '−' : '') + fmtSmart(Math.abs(dev), 1) + ' µN';
-                ctx.fillText(oversatt('Avvikelse: {v}', { v: (Math.abs(dev) < 1.5 ? '≈ 0 µN' : devTxt) }), 22, 427);
+                ctx.fillText(oversatt('Avvikelse: {v}', { v: (Math.abs(dev) < 1.5 ? '≈ 0 µN' : devTxt) }), 22, 433);
                 ctx.fillStyle = INK_MUTED;
-                ctx.font = '400 10.5px Poppins, sans-serif';
-                ctx.fillText(oversatt('flugans tyngd {a} µN — infångning f = {b} %', { a: fmtSmart(this.m * G_ACC * 1e6, 0), b: formatNum(this.f * 100, 0) }), 22, 443);
+                ctx.font = '400 12px Poppins, sans-serif';
+                ctx.fillText(oversatt('flugans tyngdkraft: {a} µN', { a: fmtSmart(this.m * G_ACC * 1e6, 0) }), 22, 452);
+                ctx.fillText(oversatt('andel luft som stannar i bägaren: {b} %', { b: formatNum(this.f * 100, 0) }), 22, 469);
             }
 
             // ── Systemgränser (frilagd kropp) ──
@@ -1843,8 +1886,30 @@
                 ctx.fill();
             }
 
+            // Förklaringen till vald systemgräns, i vänsterspalten under status
+            drawRamtext(ctx, lines) {
+                ctx.fillStyle = 'rgba(246,242,234,0.92)';
+                ctx.strokeStyle = 'rgba(94,69,118,0.5)';
+                ctx.lineWidth = 1;
+                // egen radbrytning, så att texten kan vara så stor som spalten tillåter
+                ctx.font = '400 12px Poppins, sans-serif';
+                const rader = [];
+                let rad = '';
+                lines.map(ln => oversatt(ln)).join(' ').split(' ').forEach(ord => {
+                    const ny = rad ? rad + ' ' + ord : ord;
+                    if (ctx.measureText(ny).width > 280) { rader.push(rad); rad = ord; } else rad = ny;
+                });
+                rader.push(rad);
+                this.roundRect(ctx, 16, 481, 296, 13 + rader.length * 16, 5);
+                ctx.fill(); ctx.stroke();
+                ctx.fillStyle = INK_SOFT;
+                ctx.textAlign = 'left';
+                rader.forEach((ln, i) => ctx.fillText(ln, 24, 498 + i * 16));
+            }
+
             drawBoundary(ctx) {
                 const b = this.cfg.boundary;
+                this._ramtext = null;
                 if (b === 'ingen') return;
                 const g = this.beakerGeom();
                 const fx = CX + (this.x + this.wander) * PX;
@@ -1854,19 +1919,7 @@
                 ctx.strokeStyle = 'rgba(94,69,118,0.85)';
                 ctx.lineWidth = 1.6;
 
-                const capW = 292;
-                const caption = (lines) => {
-                    ctx.setLineDash([]);
-                    ctx.fillStyle = 'rgba(246,242,234,0.92)';
-                    ctx.strokeStyle = 'rgba(94,69,118,0.5)';
-                    ctx.lineWidth = 1;
-                    this.roundRect(ctx, 16, 462, capW + 10, 15 + lines.length * 14, 5);
-                    ctx.fill(); ctx.stroke();
-                    ctx.fillStyle = INK_SOFT;
-                    ctx.font = '400 10.5px Poppins, sans-serif';
-                    ctx.textAlign = 'left';
-                    lines.forEach((ln, i) => ctx.fillText(oversatt(ln), 24, 478 + i * 14));
-                };
+                const caption = (lines) => { this._ramtext = lines; };   // ritas av drawRamtext()
 
                 if (b === 'fluga') {
                     ctx.beginPath(); ctx.arc(fx, fy, 26, 0, Math.PI * 2); ctx.stroke();
@@ -1891,9 +1944,9 @@
                     ctx.font = '9px Poppins, sans-serif';
                     ctx.fillText('G', fx - 17, fy + 23 + mg * sc);
                     caption([
-                        'Systemgräns: bara flugan. Tyngden m·g nedåt och',
-                        'lyftkraften T från luften uppåt. Vid hovring är T = m·g',
-                        '— luften bär flugan, och flugan trycker ner luften.',
+                        'Systemgräns: bara flugan. Tyngdkraften är riktad nedåt',
+                        'och luftens kraft T uppåt. Vid hovring är de lika stora.',
+                        'Luften bär flugan, och flugan trycker luften nedåt.',
                     ]);
                 } else if (b === 'luft') {
                     ctx.strokeRect(g.innerL + 2, g.rimY + 2, g.innerR - g.innerL - 4, g.botY - g.rimY - 4);
@@ -1905,33 +1958,39 @@
                     }
                     const Fb = this.pAir / this.tau;
                     if (Fb > 0.03 * mg) {
-                        this.arrow(ctx, CX + 34, g.botY - 8 - Math.min(Fb, 2 * mg) * sc, g.botY - 8, COL_TEAL, 2.6);
+                        this.arrow(ctx, CX + 34, g.botY - 8, g.botY - 8 - Math.min(Fb, 2 * mg) * sc, COL_TEAL, 2.6);
                     }
                     caption([
-                        'Systemgräns: luften i bägaren. Flugan trycker ner luften',
-                        'med T (blå), och luften trycker mot botten och väggarna',
-                        'med rörelsemängdsflödet p/τ (turkos). Stationärt är de lika.',
+                        'Systemgräns: luften i bägaren. Flugan trycker luften',
+                        'nedåt med kraften T (blå). Bägaren trycker luften uppåt',
+                        '(turkos). Vid hovring är krafterna lika stora.',
                     ]);
                 } else if (b === 'hela') {
-                    ctx.strokeRect(324, Math.min(g.rimY, fy - 30) - 24, 330, BENCH_Y - 8 - (Math.min(g.rimY, fy - 30) - 24));
+                    // gränsen går mellan bägaren och vågplattan: vågen hör inte till systemet
+                    const x0 = Math.min(CX - 128, fx - 24), x1 = Math.max(CX + 128, fx + 24);
+                    const y0 = Math.min(g.rimY, fy - 30) - 14;
+                    ctx.strokeRect(x0, y0, x1 - x0, PLAT_Y - y0);
                     ctx.setLineDash([]);
-                    // tyngd och normalkraft är (nästan exakt) lika stora — rita lika långa
-                    const L = 62;
-                    this.arrow(ctx, CX - 40, (g.rimY + g.botY) / 2, (g.rimY + g.botY) / 2 + L, COL_ACCENT, 3.2);
-                    this.arrow(ctx, CX + 168, BENCH_Y - 10, BENCH_Y - 10 - L, COL_TEAL, 3.2);
-                    ctx.fillStyle = COL_TEAL;
-                    ctx.font = 'italic 13px Poppins, sans-serif';
+                    // krafterna är (nästan exakt) lika stora: lika långa pilar på samma linje
+                    const midY = (g.rimY + g.botY) / 2;
+                    const L = Math.min(62, (PLAT_Y - midY) / 2 - 2);
+                    const ax = CX + 44;
+                    this.arrow(ctx, ax, midY, midY + L, COL_ACCENT, 3.2);
+                    this.arrow(ctx, ax, PLAT_Y, PLAT_Y - L, COL_TEAL, 3.2);
                     ctx.textAlign = 'left';
-                    ctx.fillText('N', CX + 176, BENCH_Y - 16 - L);
+                    ctx.fillStyle = COL_TEAL;
+                    ctx.font = 'italic 14px Poppins, sans-serif';
+                    ctx.fillText('F', ax + 9, PLAT_Y - L / 2);
+                    ctx.font = '10px Poppins, sans-serif';
+                    ctx.fillText('N', ax + 18, PLAT_Y - L / 2 + 4);
                     ctx.fillStyle = COL_ACCENT;
-                    ctx.fillText('M', CX - 76, (g.rimY + g.botY) / 2 + L + 14);
-                    ctx.font = '11px Poppins, sans-serif';
-                    ctx.fillText('·g', CX - 63, (g.rimY + g.botY) / 2 + L + 14);
+                    ctx.font = 'italic 12px Poppins, sans-serif';
+                    ctx.fillText('M · g', ax + 7, midY + L / 2);
                     caption([
-                        'Systemgräns: hela systemet — bägare, luft och fluga.',
-                        'Bara två yttre krafter: tyngden M·g och normalkraften N',
-                        'från vågen. Så länge ingen rörelsemängd ändras där inne',
-                        'är N = M·g, oavsett vad flugan har för sig.',
+                        'Systemgräns: bägare, luft och fluga tillsammans.',
+                        'Två krafter utifrån: tyngdkraften M·g och normalkraften',
+                        'från vågen. De är lika stora så länge varken flugan',
+                        'eller luften accelererar.',
                     ]);
                 }
                 ctx.setLineDash([]);
@@ -2006,7 +2065,7 @@
                     const flyInside = Math.abs(this.x) < R;
                     const targetInside = Math.abs(xT) < R;
                     if (flyInside !== targetInside && zT < this.H + 0.006) zT = this.H + 0.008;
-                    zT = clamp(zT, this.floorZof(xT) + 0.002, this.H + 0.055);
+                    zT = clamp(zT, this.floorZof(xT) + 0.002, this.H + (this.smal ? 0.03 : 0.055));
                 }
                 this.dragTarget = zT;
                 this.xT = xT;
@@ -2062,6 +2121,13 @@
         };
 
         // ── Huvudapp ──────────────────────────────────────────────
+        const Brak = ({ t, n }) => (
+            <span className="inline-flex flex-col items-center" style={{ verticalAlign: 'middle', lineHeight: 1.15 }}>
+                <span style={{ padding: '0 3px' }}>{t}</span>
+                <span style={{ borderTop: '1.4px solid currentColor', padding: '0 3px' }}>{n}</span>
+            </span>
+        );
+
         const App = () => {
             const [enkel, setEnkel] = useState(true);               // enkelt eller avancerat läge
             const [mode, setMode] = useState('utforska');           // 'utforska' | 'gissa'
@@ -2080,6 +2146,7 @@
             const [readout, setReadout] = useState(null);
             const [gissa, setGissa] = useState({ ch: null, phase: 'gissa', guess: null, streak: 0, right: 0, total: 0 });
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(true);
 
             const sceneWrapRef = useRef(null);
             const canvasRef = useRef(null);
@@ -2313,14 +2380,14 @@
                             )}
                             {gissa.phase === 'kor' && (
                                 <div className="text-sm font-semibold" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
-                                    Du gissade "{gissa.guess}" — titta på grafen …
+                                    Du gissade ”{gissa.guess}”. Titta på grafen …
                                 </div>
                             )}
                             {gissa.phase === 'svar' && (
                                 <React.Fragment>
                                     <div className="text-sm font-semibold" style={{ color: gissaOk ? '#2d6a3e' : 'var(--lab-accent, #c8324a)' }}>
-                                        {gissaOk ? 'Rätt! Utslaget ' + gissaSc.svar.toLowerCase() + (gissaSc.svar === 'Oförändrat' ? ' — det är oförändrat.' : '.')
-                                            : 'Inte riktigt — rätt svar är "' + gissaSc.svar + '".'}
+                                        {gissaOk ? (gissaSc.svar === 'Oförändrat' ? 'Rätt! Utslaget är oförändrat.' : 'Rätt! Utslaget ' + gissaSc.svar.toLowerCase()) + (gissaSc.svar === 'Oförändrat' ? '' : '.')
+                                            : 'Inte riktigt. Rätt svar är ”' + gissaSc.svar + '”.'}
                                     </div>
                                     <div className="text-sm" style={{ color: 'var(--lab-ink-soft, #3a4151)', lineHeight: 1.55 }}>
                                         {gissaSc.explain}
@@ -2329,7 +2396,7 @@
                                 </React.Fragment>
                             )}
                             <div className="text-xs" style={{ color: 'var(--lab-ink-muted, #8a8579)' }}>
-                                Rätt: {gissa.right} av {gissa.total}{gissa.streak >= 2 ? oversatt(' — svit: {n}', { n: gissa.streak }) : ''}
+                                Rätt: {gissa.right} av {gissa.total}{gissa.streak >= 2 ? oversatt(', {n} i rad', { n: gissa.streak }) : ''}
                             </div>
                         </React.Fragment>
                     )}
@@ -2342,7 +2409,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-8 pt-4 font-sans" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto">
                         <div className="breadcrumb mb-6">
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Flugan i bägaren
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.3">Fysik nivå 1</a> / Flugan i bägaren
                         </div>
                     </div>
 
@@ -2351,11 +2418,12 @@
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight glow-text">
                                 Flugan i bägaren
                             </h1>
-                            {/* Formelkort: N = M·g + Δp/Δt med ord-etiketter, allt på en mittlinje */}
-                            <div className="mt-3 flex items-center gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
+                            {/* Formelkortet hör till det avancerade läget: rörelsemängd kommer senare i kursen */}
+                            {!enkel && (
+<div className="mt-3 flex items-center gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
                                 <div className="flex flex-col items-center">
                                     <span className="text-xs font-semibold" style={{ color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Vågens kraft</span>
-                                    <span className="text-2xl font-bold"><em>N</em></span>
+                                    <span className="text-2xl font-bold"><em>F</em><sub>N</sub></span>
                                     <span className="text-xs font-semibold" aria-hidden="true" style={{ visibility: 'hidden' }}>Vågens kraft</span>
                                 </div>
                                 <div className="flex flex-col items-center">
@@ -2382,11 +2450,11 @@
                                     <span className="text-xs font-semibold" aria-hidden="true" style={{ visibility: 'hidden' }}>Rörelsemängdsändring per tid</span>
                                 </div>
                             </div>
+                            )}
                             <p className="mt-2" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 En bägare står på en känslig våg, och en fluga sitter på botten. Vad händer med
-                                utslaget när flugan lyfter? Vågen i simuleringen får aldrig veta svaret på förhand: den
-                                känner bara kontaktkrafter och luftens tryck mot glaset. Kör förloppen, sakta ner till
-                                ultrarapid och se hur flugans tyngd tar vägen genom luften ner i bägaren.
+                                utslaget när flugan lyfter? Gissa först och prova sedan. Du kan också dra i flugan
+                                och flytta den ut ur bägaren.
                             </p>
                         </div>
 
@@ -2468,13 +2536,38 @@
                                         )}
                                     </button>
 
+                                    {/* Telefon i helskärm: de viktigaste knapparna utan att öppna verktygen */}
+                                    <div className="fs-quick">
+                                        <div className="fq-rows">
+                                            <div className="st-actions" style={{ display: 'flex', gap: 6 }}>
+                                                <button type="button" className="guess-btn" onClick={() => runScenario(enkel ? 'hovrar' : scenarioId === 'sitter' ? 'fullt' : scenarioId)}>{enkel ? 'Flyg' : 'Kör förloppet'}</button>
+                                                {enkel && <button type="button" className="guess-btn" onClick={() => { simRef.current?.landNow(); simRef.current?.resumeAudio(); }}>Landa</button>}
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     {/* Visningsval + styrknappar — uppe till höger.
                                         I FULLSKÄRM ligger även förloppsvalet och
                                         glidarna här, så att scenen aldrig skyms av
                                         någon panel (se kommentaren vid .scene-toggles
                                         i sidans <style>). */}
-                                    {(!enkel || isFullscreen) && (
-                                    <div className="scene-toggles">
+                                    {(!enkel || isFullscreen) && !togglesOpen && (
+                                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                        aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+                                )}
+                                {togglesOpen && (
+                                    <div className={'scene-toggles' + (enkel && !isFullscreen ? ' bara-telefon' : '')}>
+                                        <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                                         {isFullscreen && (
                                             <React.Fragment>
                                                 <div className="st-title">Läge</div>
@@ -2522,12 +2615,12 @@
                                                             </div>
                                                         )}
                                                         {gissa.phase === 'kor' && (
-                                                            <div className="st-txt">Du gissade ”{gissa.guess}” — titta på grafen …</div>
+                                                            <div className="st-txt">Du gissade ”{gissa.guess}”. Titta på grafen …</div>
                                                         )}
                                                         {gissa.phase === 'svar' && (
                                                             <React.Fragment>
                                                                 <div className="st-txt" style={{ color: gissaOk ? '#2d6a3e' : 'var(--lab-accent, #c8324a)', fontWeight: 600 }}>
-                                                                    {gissaOk ? 'Rätt! ' + gissaSc.svar : 'Fel — rätt svar: ' + gissaSc.svar}
+                                                                    {gissaOk ? 'Rätt! ' + gissaSc.svar : 'Fel. Rätt svar: ' + gissaSc.svar}
                                                                 </div>
                                                                 <div className="st-stack">
                                                                     <button type="button" className="st-btn" onClick={nextChallenge}>Nästa förlopp</button>
@@ -2610,65 +2703,64 @@
                             <div className="mt-6 p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 <div className="font-semibold mb-2" style={{ color: 'var(--lab-ink, #0f1620)' }}>Så hänger det ihop</div>
                                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                                    <li><strong>"Flugan rör ju inte botten — då försvinner väl dess tyngd?"</strong> Nej.
-                                        Kraftöverföring kräver inte kontakt med benen: flugans vingar accelererar luft nedåt
-                                        (Newtons tredje lag — luften trycker upp flugan, flugan trycker ner luften), och i en
-                                        sluten bägare måste hela det rörelsemängdsflödet till slut tas upp av botten och
-                                        väggarna. Flugans tyngd går via luften i stället för via benen.</li>
-                                    <li>Vågen visar systemets tyngd <em>plus</em> den totala rörelsemängdsändringen där inne:
-                                        {' '}<em>N</em> = <em>M</em> · <em>g</em> + Δ<em>p</em>{' '}/{' '}Δ<em>t</em>. Hovrar flugan
-                                        stationärt ändras ingen rörelsemängd — utslaget är exakt oförändrat. Accelererar
-                                        flugan uppåt ökar utslaget med <em>m</em> · <em>a</em>; faller den fritt minskar det
-                                        med <em>m</em> · <em>g</em>.</li>
-                                    <li><strong>Öppen eller sluten bägare är hela skillnaden.</strong> Sitter flugan djupt ner
-                                        fångas nedsvepet in även utan lock. Hovrar den vid mynningen sprider sig luftstrålen ut
-                                        i rummet — rörelsemängden hamnar på bordet i stället, och vågen tappar flugans tyngd.
-                                        Infångningsfaktorn <em>f</em> i avläsningarna visar exakt hur stor andel som stannar kvar.</li>
-                                    <li>Trycket som bär flugan är löjligt litet — några hundradels pascal utspritt över botten.
-                                        Det är inte trycket som "känns", utan rörelsemängdsräkningen som bär hela beviset.</li>
-                                    <li><strong>Energi och rörelsemängd är olika saker:</strong> flugan uträttar hela tiden
-                                        arbete mot luften och luften värms en aning — men det påverkar inte kraftbalansen.
-                                        Vågen mäter kraft, inte energi.</li>
-                                    <li>Jämför grafens två kurvor: den grå visar den <strong>verkliga kraften</strong> mot
-                                        vågen — med vingslagens 200 Hz-rippel och de korta start- och landningsspikarna —
-                                        medan den röda visar vad den dämpade <strong>laboratorievågen</strong> hinner uppfatta.
-                                        Vågen filtrerar bort alltihop, och det är därför man aldrig ser något hända i ett
-                                        verkligt klassrumsförsök.</li>
+                                    <li><strong>”Flugan rör ju inte botten. Borde inte vågen visa mindre?”</strong> Nej.
+                                        Flugan hålls uppe av att luften trycker den uppåt. Enligt Newtons tredje lag trycker
+                                        flugan då luften nedåt med en lika stor kraft. Luften trycker i sin tur på bägarens
+                                        botten. När flugan hovrar är kraften på vågen därför lika stor som när den sitter still.</li>
+                                    <li><strong>Det är skillnad på inne i och utanför bägaren.</strong> Långt ned i bägaren
+                                        stannar luftströmmen där, även utan lock. Vid mynningen strömmar en del av luften ut i
+                                        rummet och trycker på bordet i stället för på vågen. Då minskar utslaget.</li>
+                                    <li><strong>Faller flugan fritt</strong> trycker den varken på luften eller på botten.
+                                        Då visar vågen mindre tills den landar.</li>
+                                    {!enkel && (
+                                        <React.Fragment>
+                                            <li>Normalkraften från vågen är systemets tyngdkraft <em>plus</em> ändringen av
+                                                rörelsemängden per tid inne i bägaren:{' '}
+                                                <span style={{ whiteSpace: 'nowrap' }}><em>F</em><sub>N</sub> = <em>M</em> · <em>g</em> + <Brak t={<span>Δ<em>p</em></span>} n={<span>Δ<em>t</em></span>} /></span>.
+                                                Accelererar flugan uppåt ökar utslaget med <em>m</em> · <em>a</em>. Faller den fritt
+                                                minskar det med <em>m</em> · <em>g</em>.</li>
+                                            <li>Flugan tillför hela tiden energi till luften, som blir lite varmare. Det påverkar
+                                                inte utslaget, eftersom vågen mäter kraft och inte energi.</li>
+                                            <li>Den grå kurvan i grafen visar den <strong>verkliga kraften</strong> på vågen, med
+                                                200 vingslag per sekund och korta toppar vid start och landning. Den röda visar vad
+                                                <strong> vågen</strong> hinner visa. Vågen är för långsam för de korta ändringarna, och
+                                                därför syns de inte i ett verkligt försök.</li>
+                                        </React.Fragment>
+                                    )}
                                 </ul>
                             </div>
 
                             {/* Analogier */}
                             <div className="mt-4 p-4 glass-card analogi" style={{ borderRadius: '6px' }}>
-                                <div className="font-semibold mb-2 text-sm" style={{ color: 'var(--lab-ink, #0f1620)' }}>Samma fysik i andra kläder</div>
+                                <div className="font-semibold mb-2 text-sm" style={{ color: 'var(--lab-ink, #0f1620)' }}>Samma fysik i andra situationer</div>
                                 <details>
                                     <summary>Svävande magnet på en våg</summary>
-                                    <p>Låt en magnet sväva över en platta som står på vågen. Ingen kontakt — men vågen visar
-                                    ändå bådas tyngd. Kraften överförs genom magnetfältet precis som flugans tyngd överförs
-                                    genom luften.</p>
+                                    <p>En magnet svävar ovanför en annan magnet som ligger på vågen. De rör inte varandra, men
+                                        vågen visar ändå bådas massa. Den undre magneten trycker den övre uppåt, och den övre
+                                        trycker den undre nedåt lika hårt.</p>
                                 </details>
                                 <details>
                                     <summary>Fåglar i en sluten lastbil</summary>
-                                    <p>Den klassiska varianten: blir lastbilen lättare när alla fåglar i skåpet lyfter?
-                                    Nej — så länge fåglarna hovrar trycker deras vingslag ner luften, som trycker mot golvet.
-                                    Öppna flaket, så åker en del av nedsvepet ut och lastbilen blir faktiskt lite lättare.</p>
+                                    <p>Alla fåglar i ett stängt skåp på en lastbil lyfter. Behöver vägen bära en mindre kraft?
+                                        Nej, så länge fåglarna hovrar trycker de luften nedåt, och luften trycker på golvet.
+                                        Är skåpet öppet strömmar en del av luften ut, och då minskar kraften lite.</p>
                                 </details>
                                 <details>
                                     <summary>Helikopter i en silo</summary>
-                                    <p>Samma problem uppskalat: en helikopter som hovrar inne i en jättesilo på en våg ändrar
-                                    inte utslaget. Hovrar den precis ovanför den öppna siloöppningen går rotorvinden ut över
-                                    kanterna och utslaget sjunker. Öppet kontra slutet är hela skillnaden.</p>
+                                    <p>En helikopter hovrar inne i en jättestor silo som står på en våg. Utslaget ändras inte.
+                                        Hovrar den precis ovanför den öppna silon strömmar luften ut över kanterna, och
+                                        utslaget minskar.</p>
                                 </details>
                                 <details>
                                     <summary>Timglaset på vågen</summary>
-                                    <p>Nära släkting med motsatt intuition: ett rinnande timglas väger inte mindre — under den
-                                    stationära rinningen väger det till och med aningen <em>mer</em>, eftersom sandpelarens
-                                    masscentrum bromsas in mot högen där nere. Räkna gärna på det som fortsättningsfråga.</p>
+                                    <p>Man kan tro att ett timglas ger mindre utslag medan sanden faller. Så är det inte. Medan
+                                        sanden rinner jämnt är utslaget nästan oförändrat, till och med en aning större. Sanden som
+                                        landar bromsas in, och till det krävs en kraft uppåt.</p>
                                 </details>
                                 <details>
                                     <summary>Fisken i akvariet</summary>
-                                    <p>En fisk som simmar mitt i vattnet ändrar inte akvariets vikt. Där gör dessutom
-                                    Arkimedes princip jobbet: fisken väger lika mycket som vattnet den tränger undan, så
-                                    inte ens djupet spelar någon roll.</p>
+                                    <p>En fisk som simmar mitt i ett akvarium ändrar inte utslaget. Vattnet trycker fisken uppåt,
+                                        och fisken trycker vattnet nedåt lika hårt. Vattnet trycker i sin tur på botten.</p>
                                 </details>
                             </div>
 
@@ -2676,14 +2768,11 @@
                             <div className="mt-4 p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 <div className="font-semibold mb-2" style={{ color: 'var(--lab-ink, #0f1620)' }}>Modellens begränsningar</div>
                                 <p style={{ lineHeight: 1.6 }}>
-                                    Det här är en fysikaliskt korrekt men förenklad modell — ingen strömningsberäkning (CFD).
-                                    Lyftkraften kommer ur aktuatorskiveteori (luft accelereras nedåt genom vingarnas svepta
-                                    yta), luftstrålens väg ner till botten beskrivs med en enda transporttid i stället för ett
-                                    verkligt hastighetsfält, infångningsfaktorn <em>f</em> är en fenomenologisk parameter, och
-                                    turbulens saknas helt. Det som däremot är exakt är själva rörelsemängdsbokföringen:
-                                    identiteten <em>N</em> − <em>M</em> · <em>g</em> = Δ<em>p</em>{' '}/{' '}Δ<em>t</em> uppfylls i
-                                    varje tidssteg, och det är den som bär slutsatserna. Att diskutera var en modell gäller —
-                                    och var den slutar gälla — är i sig fysik.
+                                    Simuleringen är en förenklad modell. Den räknar inte ut hur luften strömmar i varje punkt.
+                                    I stället antar den att vingarna trycker ned luften jämnt över den yta de sveper över, och
+                                    att luften når botten efter en viss tid. Andelen av luften som stannar i bägaren är också
+                                    en uppskattning, och virvlar saknas. Sambandet mellan kraften på vågen och rörelsen inne i
+                                    bägaren räknas däremot ut utan förenklingar, och det är det som slutsatserna bygger på.
                                 </p>
                             </div>
                         </div>
@@ -2694,29 +2783,27 @@
                                 <div className="p-4 glass-card flex flex-col gap-3" style={{ borderRadius: '6px' }}>
                                     <div className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Prova själv</div>
                                     <div className="text-sm" style={{ color: 'var(--lab-ink, #0f1620)', lineHeight: 1.55 }}>
-                                        Vågen är nollställd med bägare och luft, så displayen
-                                        visar bara flugans bidrag, i milligram. Låt flugan lyfta och håll
-                                        ögonen på siffran.
+                                        Vågen är nollställd med den tomma bägaren. Den visar alltså bara flugans massa, i
+                                        milligram. Låt flugan lyfta och titta på siffrorna.
                                     </div>
-                                    <div className="flex gap-2">
+                                    <div className="flex gap-2 bara-dator">
                                         <button type="button" className="guess-btn" onClick={() => runScenario('hovrar')}>Flyg</button>
                                         <button type="button" className="guess-btn" onClick={() => { simRef.current?.landNow(); simRef.current?.resumeAudio(); }}>Landa</button>
                                         <button type="button" className="guess-btn" onClick={() => runScenario('sitter')}>Börja om</button>
                                     </div>
-                                    <label className="flex items-center gap-2 cursor-pointer text-sm" style={{ color: 'var(--lab-ink, #0f1620)' }}>
+                                    <label className="bara-dator flex items-center gap-2 cursor-pointer text-sm" style={{ color: 'var(--lab-ink, #0f1620)' }}>
                                         <input type="checkbox" checked={lid} onChange={(e) => setLid(e.target.checked)}
                                             style={{ width: 15, height: 15, accentColor: 'var(--lab-accent, #c8324a)' }} />
                                         <span>Lock på bägaren</span>
                                     </label>
                                     <div className="text-sm" style={{ color: 'var(--lab-ink-soft, #3a4151)', lineHeight: 1.55 }}>
-                                        Du kan också ta tag i flugan och dra den vart du vill:
-                                        högre upp, ut över kanten och bort till bänken. Så länge den
-                                        flyger kvar i bägaren står vågen still på flugans tyngd.
-                                        Först när den lämnar bägaren sjunker utslaget.
+                                        Du kan också dra flugan dit du vill: högre upp, ut över kanten eller bort till bänken.
+                                        Så länge den flyger långt ned i bägaren ändras inte utslaget. När den lämnar bägaren
+                                        minskar det.
                                     </div>
                                     <div className="text-xs" style={{ color: 'var(--lab-ink-muted, #8a8579)', lineHeight: 1.5 }}>
-                                        Byt till Avancerat läge för graf, förlopp, reglage,
-                                        Förutsäg-utmaningar och hela rörelsemängdsbokföringen.
+                                        I läget Avancerat finns en graf, fler förlopp och reglage. Där används också
+                                        begreppet rörelsemängd, som kommer senare i kursen.
                                     </div>
                                 </div>
                             ) : (mode === 'gissa' ? gissaCard : scenarioButtons('panel'))}
@@ -2725,52 +2812,50 @@
                             {/* Rörelsemängdsbokföring / avläsningar (avancerat läge) */}
                             {!enkel && (
                             <div className="p-4 glass-card" style={{ borderRadius: '6px' }}>
-                                <div className="text-sm font-semibold uppercase tracking-wide mb-2" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Bokföring</div>
+                                <div className="text-sm font-semibold uppercase tracking-wide mb-2" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Avläsningar</div>
                                 <table className="readout-table">
                                     <tbody>
                                         <tr>
                                             <td>Vågen visar</td>
-                                            <td>{readout && readout.grams != null ? formatNum(readout.grams, 4) + ' g' : '—'}</td>
+                                            <td>{readout && readout.grams != null ? formatNum(readout.grams, 4) + ' g' : '–'}</td>
                                         </tr>
                                         <tr>
-                                            <td>Flugans tyngd <em>m</em> · <em>g</em></td>
+                                            <td>Flugans tyngdkraft <em>m</em> · <em>g</em></td>
                                             <td>{fmtuN(mg_uN)}</td>
                                         </tr>
                                         <tr>
-                                            <td>Kontaktkraft mot vågen</td>
-                                            <td>{readout ? fmtuN(readout.FcuN) : '—'}</td>
+                                            <td>Flugans kraft på bägare eller våg</td>
+                                            <td>{readout ? fmtuN(readout.FcuN) : '–'}</td>
                                         </tr>
                                         <tr>
                                             <td>Luftens kraft mot botten och väggar</td>
-                                            <td>{readout ? fmtuN(readout.airuN) : '—'}</td>
+                                            <td>{readout ? fmtuN(readout.airuN) : '–'}</td>
                                         </tr>
                                         <tr>
-                                            <td>Läckage förbi mynningen</td>
-                                            <td>{readout ? fmtuN(readout.leakuN) : '—'}</td>
+                                            <td>Luftens kraft utanför bägaren</td>
+                                            <td>{readout ? fmtuN(readout.leakuN) : '–'}</td>
                                         </tr>
                                         <tr>
-                                            <td>Infångningsfaktor <em>f</em></td>
-                                            <td>{readout ? formatNum(readout.f * 100, 0) + ' %' : '—'}</td>
+                                            <td>Andel luft som stannar i bägaren</td>
+                                            <td>{readout ? formatNum(readout.f * 100, 0) + ' %' : '–'}</td>
                                         </tr>
                                         <tr>
-                                            <td>Avvikelse <em>N</em> − <em>M</em> · <em>g</em></td>
+                                            <td>Avvikelse <em>F</em><sub>N</sub> − <em>M</em> · <em>g</em></td>
                                             <td style={{ fontWeight: 600, color: readout && Math.abs(readout.devuN) > 6 ? 'var(--lab-accent, #c8324a)' : '#2d6a3e' }}>
-                                                {readout ? fmtuN(readout.devuN) : '—'}
+                                                {readout ? fmtuN(readout.devuN) : '–'}
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Impulsöverskott sedan start</td>
-                                            <td>{readout ? fmtuN(readout.impulse) + '·s' : '—'}</td>
+                                            <td>Impuls sedan start</td>
+                                            <td>{readout ? fmtuN(readout.impulse) + '·s' : '–'}</td>
                                         </tr>
                                     </tbody>
                                 </table>
                                 <div className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted, #8a8579)', lineHeight: 1.5 }}>
-                                    Avvikelsen är alltid summan av flugans och luftens rörelsemängdsändring
-                                    plus läckaget — masscentrumsatsen, uppfylld i varje tidssteg. Impulsöverskottet
-                                    går mot noll över ett helt förlopp: ytorna över och under nollinjen tar ut varandra.
-                                    Dra gärna i flugan direkt i scenen — i både höjd- och sidled: lyft den över
-                                    kanten, ut ur bägaren och bort till bänken. Hovrar den utanför vågen, eller
-                                    sätter sig på bordet, tappar vågen hela dess tyngd.
+                                    Avvikelsen är skillnaden mellan normalkraften från vågen och hela systemets tyngdkraft.
+                                    Impulsen sedan start är arean mellan grafens grå kurva och nollinjen. Den går mot noll över
+                                    ett helt förlopp, eftersom ökningar och minskningar tar ut varandra. Du kan dra flugan
+                                    både i höjdled och i sidled, ut ur bägaren och bort till bänken.
                                 </div>
                             </div>
                             )}

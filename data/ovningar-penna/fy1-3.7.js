@@ -463,7 +463,7 @@
     y += adv + 1.4 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Jag kontrollerar med ytterlig-']],
-      [['heterna: plant golv och en']],
+      [['heterna: vågrätt golv och en']],
       [['lodrät vägg.']]
     ]));
     T.str('Kontroll', padL, y, null, 0.62);
@@ -476,7 +476,7 @@
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['På plant golv drar inget lådan']],
+      [['På vågrätt golv drar inget lådan']],
       [['nedför, och mot en lodrät vägg']],
       [['trycker den inte alls. Det']],
       [['stämmer med alternativ D.']]
@@ -714,7 +714,7 @@
 
     T.tanke(T.figurBubble(292, [
       [['Precis när lådan ska börja glida']],
-      [['har vilofriktionen sitt största']],
+      [['har friktionskraften sitt största']],
       [['värde, lika stort som delen nedför.']]
     ], 384));
     normal(T, G, 76 * Math.cos(G.a));
@@ -820,6 +820,8 @@
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
 
+    T.str('a)', padL, 48);
+
     T.tanke(T.figurBubble(292, [
       [['Ritar backen med åkaren som en']],
       [['låda. Vinkeln är 12°.']]
@@ -849,7 +851,7 @@
       [['resulterande kraften längs']],
       [['backen.']]
     ]));
-    T.str('a) Newtons andra lag längs backen', padL, y, null, 0.62);
+    T.str('Newtons andra lag längs backen', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     T.str('F_R=m·a', padL, y);
@@ -926,13 +928,15 @@
     T.stepEnd();
 
     /* ---- b) farten efter 80 m ---- */
-    y += adv + 2.0 * F;
+    y += adv + 1.6 * F;
+    T.str('b)', padL, y);
+    y += 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Accelerationen är konstant, så']],
       [['Torricellis ekvation kopplar ihop']],
       [['farten med sträckan.']]
     ]));
-    T.str('b) Torricellis ekvation', padL, y, null, 0.62);
+    T.str('Torricellis ekvation', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     T.str('v^2-v_0^2=2·a·s', padL, y);
@@ -990,94 +994,87 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 10: Elviras låda, a) glider den? b) accelerationen ---- */
+  /* ---- Uppgift 10: säcken i rännan, a) glider den? b) tiden ---- */
   reg(10, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
 
-    var G;   /* planet med lådan är uppgiftens figur: färdigt från början */
-    forritad(T, function () { G = plan(T, F, 31); });
+    T.str('a)', padL, 48);
+    T.tanke(T.figurBubble(292, [
+      [['Ritar rännan som ett lutande']],
+      [['plan och säcken som en låda.']]
+    ], 356));
+    var G = plan(T, F, 35);
+    T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
-      [['Tyngdkraften delas upp. Friktionen']],
-      [['pekar uppför och är kortare än']],
-      [['delen nedför planet.']]
+      [['Tyngdkraften delas upp. Friktions-']],
+      [['kraften är riktad uppför och är']],
+      [['kortare än delen nedför rännan.']]
     ], 356));
     var L = 90;
     tyngd(T, G, L);
     T.pause(150);
     normal(T, G, L * Math.cos(G.a));
     T.pause(150);
-    friktion(T, G, 0.35 * L * Math.cos(G.a), 1);
+    friktion(T, G, 0.45 * L * Math.cos(G.a), 1, -12, -20);
     T.pause(150);
-    T.lbl('m=6,0 kg', G.cx - 200, G.cy - 74, BLUE);
-    T.lbl('µ=0,35', G.cx - 200, G.cy - 46, BLUE);
+    T.lbl('m=20 kg', G.cx - 200, G.cy - 74, BLUE);
+    T.lbl('µ=0,45', G.cx - 200, G.cy - 46, BLUE);
     T.stepEnd();
 
-    /* ---- a) glider lådan? ---- */
+    /* ---- a) glider säcken? ---- */
     var y = 470;
     T.tanke(T.bubble(120, T.bubbleTop(356 + 114), bw, [
-      [['Lådan glider om delen nedför']],
-      [['planet är större än friktionens']],
-      [['största värde. Jag räknar båda.']]
+      [['Säcken glider om delen nedför']],
+      [['rännan är större än friktions-']],
+      [['kraftens största värde. Jag']],
+      [['räknar ut båda.']]
     ]));
-    T.str('a) Kraften nedför planet', padL, y, null, 0.62);
+    T.str('Kraften nedför och friktionskraftens största värde', padL, y, null, 0.6);
     T.pause(300);
     y += 2.1 * F;
-    T.str('F_1=m·g·sin α=6,0·9,82·sin 31°', padL, y);
+    T.str('F_1=m·g·sin α', padL, y);
+    y += adv + 0.4 * F;
+    T.str('F_f_,_m_a_x=µ·F_N=µ·m·g·cos α', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    var klam = valueBracket(T.acts, ['m=20 kg', 'g=9,82 N/kg', 'α=35°', 'µ=0,45'],
+                            padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 1.7 * F;
+    klammerBubbla(T, y, adv, bw);
+    T.str('F_1=20·9,82·sin 35°=112,65... N', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.1 * F;
+    T.str('F_f_,_m_a_x=0,45·20·9,82·cos 35°', padL, y);
     T.stepEnd();
 
     y += adv + 0.9 * F;
-    var x1 = T.str('=30,346... N', padL, y);
+    T.str('=72,39... N', padL, y);
     T.stepEnd();
 
     y += adv + 1.4 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Friktionens största värde är']],
-      [['friktionstalet gånger normal-']],
-      [['kraften, och normalkraften är']],
-      [['delen vinkelrätt mot planet.']]
-    ]));
-    T.str('Friktionens största värde', padL, y, null, 0.62);
-    T.pause(300);
-    y += 2.1 * F;
-    T.str('F_f_,_m_a_x=µ·m·g·cos α', padL, y);
-    T.stepEnd();
-
-    y += adv + 0.9 * F;
-    T.str('=0,35·6,0·9,82·cos 31°', padL, y);
-    T.stepEnd();
-
-    y += adv + 0.9 * F;
-    T.str('=17,676... N', padL, y);
-    T.stepEnd();
-
-    y += adv + 1.4 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Ungefär 30 N nedför mot högst']],
-      [['18 N uppför. Kraften nedför']],
-      [['vinner.']]
-    ]));
-    T.str('F_1>F_f_,_m_a_x', padL, y);
-    T.stepEnd();
-
-    y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Kontroll: tan 31° är ungefär 0,60,']],
-      [['större än friktionstalet 0,35.']],
-      [['Samma slutsats. Rimligt!']]
+      [['Ungefär 113 N nedför mot högst']],
+      [['72 N uppför. Det skulle visas.']]
     ]));
-    T.underline(T.str('Svar: F_1>F_f_,_m_a_x, så lådan accelererar', padL, y), y);
+    T.str('F_1>F_f_,_m_a_x, så säcken glider', padL, y);
     T.stepEnd();
 
-    /* ---- b) accelerationen ---- */
-    y += adv + 2.0 * F;
+    /* ---- b) tiden ---- */
+    y += adv + 1.6 * F;
+    T.str('b)', padL, y);
+    y += 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Accelerationen beror på den']],
-      [['resulterande kraften längs']],
-      [['planet.']]
+      [['För att få tiden behöver jag']],
+      [['först accelerationen.']]
     ]));
-    T.str('b) Newtons andra lag längs planet', padL, y, null, 0.62);
+    T.str('Newtons andra lag längs rännan', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     var xa = T.str('F_R=m·a⟺a=', padL, y);
@@ -1087,39 +1084,83 @@
     y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
       [['Den resulterande kraften är']],
-      [['delen nedför minus friktionen.']],
-      [['Båda tar jag oavrundade från a).']]
+      [['delen nedför minus friktions-']],
+      [['kraften. Båda tar jag']],
+      [['oavrundade från a).']]
     ]));
-    var klam = valueBracket(T.acts, [
-      'F_R=F_1-F_f=30,346... N-17,676... N',
-      '    =12,669... N',
-      'm=6,0 kg'
+    klam = valueBracket(T.acts, [
+      'F_R=F_1-F_f=112,65... N-72,39... N',
+      '    =40,25... N',
+      'm=20 kg'
     ], padL, y, T.s, F, { rs: 0.75 });
     T.stepEnd();
     y = klam.yEnd;
 
     y += adv + 2.2 * F;
-    klammerBubbla(T, y, adv, bw);
-    var xIns = T.str('=2,111... m/s^2',
-          T.fracH('12,669...', '6,0', T.str('a=', padL, y), y) + 0.15 * F, y);
+    T.str('=2,012... m/s^2',
+          T.fracH('40,25...', '20', T.str('a=', padL, y), y) + 0.15 * F, y);
     T.stepEnd();
 
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
+    y += adv + 2.0 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+      [['Säcken startar från vila och har']],
+      [['konstant acceleration.']]
+    ]));
+    T.str('Sträckan vid konstant acceleration från vila', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.5 * F;
+    T.fracH('a·t^2', '2', T.str('s=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.4 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Multiplicerar båda leden med 2']],
+      [['och dividerar sedan med ', 0], ['a', 1], ['.', 0]]
+    ]));
+    T.str('2·s=a·t^2', padL, y);
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.fracH('2·s', 'a', T.str('t^2=', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    klam = valueBracket(T.acts, ['s=5,0 m', 'a=2,012... m/s^2'],
+                        padL, y, T.s, F);
+    T.stepEnd();
+    y = klam.yEnd;
+
+    y += adv + 2.2 * F;
+    klammerBubbla(T, y, adv, bw);
+    T.str('=4,968... s^2',
+          T.fracH('2·5,0', '2,012...', T.str('t^2=', padL, y), y) + 0.15 * F, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Drar roten ur båda leden. Tiden']],
+      [['är positiv, så bara plusroten']],
+      [['gäller.']]
+    ]));
+    var xr = T.rot('4,968...', T.str('t=', padL, y) + 0.15 * F, y);
+    var xIns = T.str('=2,229... s', xr + 0.1 * F, y);
+    T.stepEnd();
+
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
       [['Först nu avrundar jag. Alla']],
       [['mätvärden har två']],
       [['värdesiffror.']]
     ]));
-    y = avr(T, F, xIns, y, '≈2,1 m/s^2');
+    y = avr(T, F, xIns, y, '≈2,2 s');
     T.stepEnd();
 
-    y += adv + 1.9 * F;
+    y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Mycket mindre än 9,82 m/s². Bara']],
-      [['en del av tyngden drar nedför,']],
-      [['och friktionen tar en del av den.']],
-      [['Rimligt!']]
+      [['Ett fritt fall på 5 m tar cirka']],
+      [['1 s. Säcken bromsas och ska ta']],
+      [['längre tid. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 2,1 m/s^2', padL, y), y);
+    T.underline(T.str('Svar: 2,2 s', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -1131,6 +1172,8 @@
   reg(11, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
+
+    T.str('a)', padL, 48);
 
     T.tanke(T.figurBubble(292, [
       [['Klossen glider uppför planet.']],
@@ -1166,7 +1209,7 @@
       [['kopplar ihop farten med']],
       [['sträckan.']]
     ]));
-    T.str('a) Torricellis ekvation', padL, y, null, 0.62);
+    T.str('Torricellis ekvation', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     var xb = T.str('v^2-v_0^2=2·a·s⟺s=', padL, y);
@@ -1217,14 +1260,16 @@
     T.stepEnd();
 
     /* ---- b) glider klossen ner igen? ---- */
-    y += adv + 2.0 * F;
+    y += adv + 1.6 * F;
+    T.str('b)', padL, y);
+    y += 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['I vändpunkten står klossen still']],
-      [['ett ögonblick. Den glider ner om']],
-      [['delen nedför är större än vilo-']],
-      [['friktionens största värde.']]
+      [['ett ögonblick. Den glider ned om']],
+      [['delen nedför är större än']],
+      [['friktionskraftens största värde.']]
     ]));
-    T.str('b) Glider klossen ner igen?', padL, y, null, 0.62);
+    T.str('Glider klossen ned igen?', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     T.str('F_1>µ·F_N', padL, y);
@@ -1284,7 +1329,7 @@
       [['liten, så klossen kan inte bli']],
       [['liggande. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: Ja, den glider ner igen', padL, y), y);
+    T.underline(T.str('Svar: Klossen glider ned igen', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);

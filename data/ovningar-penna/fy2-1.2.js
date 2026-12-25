@@ -54,14 +54,16 @@
     T.line([x0, yG], [x1, yG]);
     T.hatch([x1, yG], [x0, yG], Math.round((x1 - x0) / 26));
   }
-  /* streckgubbe som står med fötterna på yF */
-  function gubbe(T, x, yF) {
-    T.circle(x, yF - 50, 10);
-    T.line([x, yF - 40], [x, yF - 18]);
-    T.line([x, yF - 18], [x - 8, yF]);
-    T.line([x, yF - 18], [x + 8, yF]);
-    T.line([x, yF - 34], [x - 10, yF - 22]);
-    T.line([x, yF - 34], [x + 10, yF - 22]);
+  /* streckgubbe som står med fötterna på yF. h är längden i px: 1,7 m i
+   * figurens skala, så att personen och brädan är i proportion */
+  function gubbe(T, x, yF, h) {
+    var r = 0.07 * h, a = yF - h + 2 * r;
+    T.circle(x, a - r, r);
+    T.line([x, a], [x, yF - 0.47 * h]);
+    T.line([x, yF - 0.47 * h], [x - 0.09 * h, yF]);
+    T.line([x, yF - 0.47 * h], [x + 0.09 * h, yF]);
+    T.line([x, a + 0.05 * h], [x - 0.11 * h, yF - 0.48 * h]);
+    T.line([x, a + 0.05 * h], [x + 0.11 * h, yF - 0.48 * h]);
   }
   /* vridningspunkten ringas in med blåpennan */
   function ring(T, x, y) {
@@ -90,11 +92,6 @@
     T.stepEnd();
     acts.push({ kind: 'hide', obj: noteMot });
     acts.push({ kind: 'hide', obj: noteMed });
-  }
-  /* dividera bort en gemensam faktor: snett blått streck genom tecknet */
-  function stryk(T, F, x0, w, yb) {
-    T.line([x0 - 0.16 * F, yb + 0.32 * F],
-           [x0 + w + 0.16 * F, yb - 0.68 * F], BLUE);
   }
   /* avrundningen fortsätter på insättningsraden så långt arket räcker,
    * annars på en ny rad som börjar med ≈ (pilzonen, se handskrift.js) */
@@ -553,7 +550,7 @@
   reg(5, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var yT = 150, yB = 160, gY = 230;
+    var yT = 220, yB = 230, gY = 290;
     var xV = 80, xP = 160, xG = 240, xH = 400;
 
     var givna;
@@ -563,17 +560,17 @@
       bock(T, xV, yB, gY);
       bock(T, xH, yB, gY);
       mark(T, 40, 440, gY);
-      gubbe(T, xP, yT);
-      T.lbl('m_p_e_r_s_o_n=60 kg', 100, 78, BLUE);
-      T.lbl('m_b_r_ä_d_a=15 kg', 190, 140, BLUE);
+      gubbe(T, xP, yT, 136);
+      T.lbl('m_p_e_r_s_o_n=60 kg', xP + 18, 100, BLUE);
+      T.lbl('m_b_r_ä_d_a=15 kg', 250, 210, BLUE);
       var i0 = T.acts.length;
-      T.dash([xV, gY + 12], [xV, 294]);
-      T.dash([xP, gY + 12], [xP, 260]);
-      T.dash([xH, gY + 12], [xH, 294]);
-      T.dblArrow([xV, 256], [xP, 256], BLUE);
-      T.lbl('1,0 m', xP + 8, 261, BLUE);
-      T.dblArrow([xV, 290], [xH, 290], BLUE);
-      T.lbl('4,0 m', 222, 310, BLUE);
+      T.dash([xV, gY + 12], [xV, 354]);
+      T.dash([xP, gY + 12], [xP, 320]);
+      T.dash([xH, gY + 12], [xH, 354]);
+      T.dblArrow([xV, 316], [xP, 316], BLUE);
+      T.lbl('1,0 m', xP + 8, 321, BLUE);
+      T.dblArrow([xV, 350], [xH, 350], BLUE);
+      T.lbl('4,0 m', 222, 370, BLUE);
       givna = strokesSince(T, i0);
     });
 
@@ -581,20 +578,20 @@
       [['Två tyngdkrafter nedåt och en']],
       [['kraft uppåt från varje bock.']],
       [['Pilarna är skalenliga.']]
-    ], 450));
-    T.dot(xP, yT - 22);
-    T.arrow([xP, yT - 22], [xP, yT - 22 + 88.4], BLUE);
-    T.lbl('F_p_e_r_s_o_n', xP + 8, 214, BLUE);
+    ], 500));
+    T.dot(xP, yT - 76);
+    T.arrow([xP, yT - 76], [xP, yT - 76 + 88.4], BLUE);
+    T.lbl('F_p_e_r_s_o_n', xP + 8, 190, BLUE);
     T.pause(150);
-    T.dot(xG, 155);
-    T.arrow([xG, 155], [xG, 177.1], BLUE);
-    T.lbl('F_G', xG + 8, 182, BLUE);
+    T.dot(xG, 225);
+    T.arrow([xG, 225], [xG, 247.1], BLUE);
+    T.lbl('F_G', xG + 8, 254, BLUE);
     T.pause(150);
     T.arrow([xV, yT], [xV, yT - 77.3], BLUE);
     T.lbl('F_V', xV - 38, yT - 64, BLUE);
     T.pause(150);
     T.arrow([xH, yT], [xH, yT - 33.1], BLUE);
-    T.lbl('F_H', xH - 40, yT - 20, BLUE);
+    T.lbl('F_H', xH + 10, yT - 20, BLUE);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
@@ -602,31 +599,31 @@
       [['Väljer vridningspunkten i H, så']],
       [['att den andra okända kraften']],
       [['får hävarmen 0.']]
-    ], 450));
-    ring(T, xH, 155);
+    ], 500));
+    ring(T, xH, 225);
     V.fadeRings(T.acts, givna);
     T.pause(300);
-    T.lbl('Tyngdpunkten mitt på, 2,0 m in. Avstånd från H:', padL, 352, null, 0.62);
-    T.lbl('l_p_e_r_s_o_n=4,0-1,0=3,0 m', padL, 378, null, 0.62);
-    T.lbl('l_G=4,0-2,0=2,0 m', padL, 404, null, 0.62);
-    T.lbl('l_V=4,0 m', padL + 260, 404, null, 0.62);
+    T.lbl('Tyngdpunkten mitt på, 2,0 m in. Avstånd från H:', padL, 412, null, 0.62);
+    T.lbl('l_p_e_r_s_o_n=4,0-1,0=3,0 m', padL, 438, null, 0.62);
+    T.lbl('l_G=4,0-2,0=2,0 m', padL, 464, null, 0.62);
+    T.lbl('l_V=4,0 m', padL + 320, 464, null, 0.62);
     T.pause(300);
-    T.dash([xP, gY + 12], [xP, 260]);
-    T.dash([xG, gY + 12], [xG, 284]);
-    T.dash([xV, gY + 12], [xV, 308]);
-    T.dash([xH, gY + 12], [xH, 308]);
+    T.dash([xP, gY + 12], [xP, 320]);
+    T.dash([xG, gY + 12], [xG, 344]);
+    T.dash([xV, gY + 12], [xV, 368]);
+    T.dash([xH, gY + 12], [xH, 368]);
     T.pause(150);
-    T.dblArrow([xP, 256], [xH, 256], BLUE);
-    T.lbl('l_p_e_r_s_o_n', xP - 8 - T.lblW('l_p_e_r_s_o_n'), 261, BLUE);
+    T.dblArrow([xP, 316], [xH, 316], BLUE);
+    T.lbl('l_p_e_r_s_o_n', xP - 8 - T.lblW('l_p_e_r_s_o_n'), 321, BLUE);
     T.pause(150);
-    T.dblArrow([xG, 280], [xH, 280], BLUE);
-    T.lbl('l_G', xG - 8 - T.lblW('l_G'), 285, BLUE);
+    T.dblArrow([xG, 340], [xH, 340], BLUE);
+    T.lbl('l_G', xG - 8 - T.lblW('l_G'), 345, BLUE);
     T.pause(150);
-    T.dblArrow([xV, 304], [xH, 304], BLUE);
-    T.lbl('l_V', 232, 326, BLUE);
+    T.dblArrow([xV, 364], [xH, 364], BLUE);
+    T.lbl('l_V', 232, 386, BLUE);
     T.stepEnd();
 
-    var y = 580;
+    var y = 640;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv - 0.4 * F), bw, [
       [['Brädan ligger stilla. Momenten']],
       [['kring H tar ut varandra.']]
@@ -702,16 +699,16 @@
   });
 
   /* ---- Uppgift 6: hur långt förbi Q innan brädan tippar? ----
-   * 80 px/m: brädan 40–520, P 160, tyngdpunkten 280, Q 360, personen
-   * d = 1/3 m förbi Q (386,7). I tippögonblicket är F_P = 0.
-   * Skala 0,11 px/N: personen 64,8 px, brädan 21,6 px, F_Q 86,4 px
-   * (momenten kring Q: 196,4·1,0 = 589,2·0,333…). */
+   * 60 px/m: brädan 40–400, P 130, tyngdpunkten 220, Q 280, personen
+   * d = 1/3 m förbi Q (300) och 1,7 m lång (102 px). I tippögonblicket är
+   * F_P = 0. Skala 0,11 px/N: personen 64,8 px, brädan 21,6 px, F_Q
+   * 86,4 px (momenten kring Q: 196,4·1,0 = 589,2·0,333…). */
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
+    var ekvOp = V.mkEkvOp(T, !!cfg.vagg);
     var adv = 1.7 * F, bw = 292;
-    var yT = 150, yB = 160, gY = 240;
-    var xL = 40, xP = 160, xG = 280, xQ = 360, xR = 520;
-    var xD = xQ + 80 / 3;
+    var yT = 236, yB = 246, gY = 291;
+    var xL = 40, xP = 130, xG = 220, xQ = 280, xR = 400, xD = 300;
 
     var givna;
     /* uppgiftens figur: står färdig från början, pennan ritar krafter och hävarmar */
@@ -719,23 +716,20 @@
       brada(T, xL, xR, yT, yB);
       bock(T, xP, yB, gY);
       bock(T, xQ, yB, gY);
-      mark(T, 30, 530, gY);
-      T.lbl('P', xP - 26, 140);
-      T.lbl('Q', xQ - 18, 140);
-      gubbe(T, xD, yT);
-      T.lbl('m_b_r_ä_d_a=20 kg', 184, 140, BLUE);
-      T.lbl('m_p_e_r_s_o_n=60 kg', 404, 222, BLUE);
+      mark(T, 30, 412, gY);
+      T.lbl('P', xP - 26, 226);
+      T.lbl('Q', xQ - 26, 226);
+      gubbe(T, xD, yT, 102);
+      T.lbl('m_b_r_ä_d_a=20 kg', 126, 198, BLUE);
+      T.lbl('m_p_e_r_s_o_n=60 kg', 322, 226, BLUE);
       var i0 = T.acts.length;
-      T.dash([xL, gY + 12], [xL, 270]);
-      T.dash([xP, gY + 12], [xP, 270]);
-      T.dash([xQ, gY + 12], [xQ, 270]);
-      T.dash([xR, gY + 12], [xR, 270]);
-      T.dblArrow([xL, 266], [xP, 266], BLUE);
-      T.lbl('1,5 m', 82, 288, BLUE);
-      T.dblArrow([xP, 266], [xQ, 266], BLUE);
-      T.lbl('2,5 m', 242, 288, BLUE);
-      T.dblArrow([xQ, 266], [xR, 266], BLUE);
-      T.lbl('2,0 m', 422, 288, BLUE);
+      [xL, xP, xQ, xR].forEach(function (x) { T.dash([x, gY + 14], [x, 321]); });
+      T.dblArrow([xL, 317], [xP, 317], BLUE);
+      T.lbl('1,5 m', 67, 339, BLUE);
+      T.dblArrow([xP, 317], [xQ, 317], BLUE);
+      T.lbl('2,5 m', 187, 339, BLUE);
+      T.dblArrow([xQ, 317], [xR, 317], BLUE);
+      T.lbl('2,0 m', 322, 339, BLUE);
       givna = strokesSince(T, i0);
     });
 
@@ -744,18 +738,18 @@
       [['den från P. Kraften där är då 0,']],
       [['och allt vilar på Q.']]
     ], 380));
-    T.lbl('F_P=0', 66, 202, BLUE);
+    T.lbl('F_P=0', 52, 272, BLUE);
     T.pause(150);
-    T.dot(xD, yT - 22);
-    T.arrow([xD, yT - 22], [xD, yT - 22 + 64.8], BLUE);
-    T.lbl('F_p_e_r_s_o_n', xD + 9, 186, BLUE);
+    T.dot(xD, yT - 57);
+    T.arrow([xD, yT - 57], [xD, yT - 57 + 64.8], BLUE);
+    T.lbl('F_p_e_r_s_o_n', xD + 18, 196, BLUE);
     T.pause(150);
-    T.dot(xG, 155);
-    T.arrow([xG, 155], [xG, 176.6], BLUE);
-    T.lbl('F_G', xG + 8, 184, BLUE);
+    T.dot(xG, 241);
+    T.arrow([xG, 241], [xG, 262.6], BLUE);
+    T.lbl('F_G', xG - 34, 272, BLUE);
     T.pause(150);
     T.arrow([xQ, yT], [xQ, yT - 86.4], BLUE);
-    T.lbl('F_Q', xQ - 40, yT - 70, BLUE);
+    T.lbl('F_Q', xQ - 40, 166, BLUE);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
@@ -763,24 +757,24 @@
       [['väljer Q som vridningspunkt, så']],
       [['försvinner kraften där också.']]
     ], 380));
-    ring(T, xQ, 155);
+    ring(T, xQ, 241);
     V.fadeRings(T.acts, givna);
     T.pause(300);
-    T.lbl('Q: 1,5+2,5=4,0 m in, tyngdpunkten 3,0 m in', padL, 330, null, 0.62);
-    T.lbl('l_G=4,0-3,0=1,0 m', padL, 356, null, 0.62);
+    T.lbl('Q: 1,5+2,5=4,0 m in, tyngdpunkten 3,0 m in', padL, 384, null, 0.62);
+    T.lbl('l_G=4,0-3,0=1,0 m', padL, 410, null, 0.62);
     T.pause(300);
-    T.dash([xG, gY + 12], [xG, 270]);
-    T.dash([xQ, gY + 12], [xQ, 270]);
-    T.dash([xD, gY + 12], [xD, 270]);
+    T.dash([xG, gY + 14], [xG, 321]);
+    T.dash([xQ, gY + 14], [xQ, 321]);
+    T.dash([xD, gY + 14], [xD, 321]);
     T.pause(150);
-    T.dblArrow([xG, 266], [xQ, 266], BLUE);
-    T.lbl('l_G=1,0 m', 278, 288, BLUE);
+    T.dblArrow([xG, 317], [xQ, 317], BLUE);
+    T.lbl('l_G=1,0 m', 206, 341, BLUE);
     T.pause(150);
-    T.dblArrow([xQ, 266], [xD, 266], BLUE);
-    T.lbl('d', xD + 8, 271, BLUE);
+    T.dblArrow([xQ, 317], [xD, 317], BLUE);
+    T.lbl('d', xD + 8, 322, BLUE);
     T.stepEnd();
 
-    var y = 510;
+    var y = 540;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv - 0.4 * F), bw, [
       [['Precis när brädan börjar tippa']],
       [['är den fortfarande i jämvikt.']]
@@ -805,29 +799,24 @@
       [['F', 1], [' = ', 0], ['m', 1], [' · ', 0], ['g', 1],
        [' i båda leden.', 0]]
     ]));
-    T.str('m_b_r_ä_d_a·g·l_G=m_p_e_r_s_o_n·g·d', padL, y);
+    var xg = T.str('m_b_r_ä_d_a·g·l_G=m_p_e_r_s_o_n·g·d', padL, y);
     T.stepEnd();
 
-    var yM = y;
-    var gw = T.adv('g') - 1.5;
-    T.tanke(T.bubble(140, T.bubbleTop(yM), bw, [
-      [['g', 1], [' finns som faktor i båda leden,', 0]],
-      [['så den kan divideras bort.']]
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['Tyngdfaktorn ', 0], ['g', 1], [' finns som faktor', 0]],
+      [['i båda leden. Jag dividerar med']],
+      [['den, så försvinner den.']]
     ]));
-    stryk(T, F, padL + T.adv('m_b_r_ä_d_a·'), gw, yM);
-    T.pause(260);
-    stryk(T, F, padL + T.adv('m_b_r_ä_d_a·g·l_G=m_p_e_r_s_o_n·'), gw, yM);
-    T.stepEnd();
-
-    y += adv + 0.55 * F;
+    y = ekvOp(y, '/g', xg + 0.9 * F, 'm_b_r_ä_d_a·g·l_G=m_p_e_r_s_o_n·g·d');
     var xRen = T.str('m_b_r_ä_d_a·l_G=m_p_e_r_s_o_n·d', padL, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
-      [['Delar med personens massa så att']],
-      [['d', 1], [' blir ensamt kvar.', 0]]
+      [['Dividerar med personens massa, så']],
+      [['blir ', 0], ['d', 1], [' ensamt kvar.', 0]]
     ]));
-    T.fracH('m_b_r_ä_d_a·l_G', 'm_p_e_r_s_o_n', T.str('⟺d=', xRen, y), y);
+    y = ekvOp(y, '/m_p_e_r_s_o_n', xRen + 0.9 * F, 'm_b_r_ä_d_a·l_G=m_p_e_r_s_o_n·d', { dyVagg: 2.6 });
+    T.fracH('m_b_r_ä_d_a·l_G', 'm_p_e_r_s_o_n', T.str('d=', padL, y), y);
     T.stepEnd();
 
     y += adv + 1.7 * F;
@@ -866,6 +855,8 @@
     T.underline(T.str('Svar: 0,33 m', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    var ut = slut(T, y);
+    ut.ekvval = 1;
+    return ut;
   });
 })();

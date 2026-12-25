@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Neutronstjärnan i skala — Fysiklabbet</title>
-    <meta name="description" content="Hur stor är en neutronstjärna? Rotera en 3D-jord och flyg in till en skalenlig neutronstjärna — liten som en stad, men tyngre än solen.">
+    <meta name="description" content="Vrid på en 3D-jord och flyg in till en neutronstjärna i samma skala. Den är liten som en stad men väger mer än solen.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-neutronstjarna.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Neutronstjärnan i skala — Fysik nivå 2">
-    <meta property="og:description" content="Hur stor är en neutronstjärna? Rotera en 3D-jord och flyg in till en skalenlig neutronstjärna — liten som en stad, men tyngre än solen.">
+    <meta property="og:description" content="Vrid på en 3D-jord och flyg in till en neutronstjärna i samma skala. Den är liten som en stad men väger mer än solen.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-neutronstjarna.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Neutronstjärnan i skala — Fysik nivå 2">
-    <meta name="twitter:description" content="Hur stor är en neutronstjärna? Rotera en 3D-jord och flyg in till en skalenlig neutronstjärna — liten som en stad, men tyngre än solen.">
+    <meta name="twitter:description" content="Vrid på en 3D-jord och flyg in till en neutronstjärna i samma skala. Den är liten som en stad men väger mer än solen.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -57,6 +57,9 @@
             user-select: none;
             overflow: hidden;
         }
+
+        .tre-mount { position: absolute; inset: 0; overflow: hidden; }
+        .tre-mount > canvas { display: block; }
 
         #rymd-container:fullscreen,
         #rymd-container:-webkit-full-screen {
@@ -256,7 +259,7 @@
             pointer-events: none;
             transform: translate(-50%, -100%);
             color: #e8e2d4;
-            font-size: 0.8rem;
+            font-size: 0.95rem;
             font-weight: 500;
             text-align: center;
             text-shadow: 0 1px 4px rgba(4,6,14,0.9);
@@ -275,34 +278,22 @@
         .obj-tag small {
             display: block;
             font-weight: 400;
-            font-size: 0.7rem;
-            color: rgba(232,226,212,0.7);
+            font-size: 0.8rem;
+            color: rgba(232,226,212,0.85);
         }
 
-        /* Mobil: kompakta overlays så de inte täcker scenen */
+        /* Mobil: scenen överst, avläsningen och verktygen under */
         @media (max-width: 600px) {
-            .legend {
-                bottom: 0.5rem;
-                left: 0.5rem;
-                padding: 0.5rem 0.6rem;
-                max-width: 220px;
+            #rymd-container { flex: none; min-height: 0; }
+            body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 440px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .tre-mount {
+                position: sticky; inset: auto; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 55vh;
             }
-            .legend-row { font-size: 0.68rem; margin-bottom: 0.2rem; }
-            .scene-title {
-                top: 0.5rem;
-                left: 3rem;   /* fs-btn är 32 px på mobil */
-            }
-            .scene-title h1 { font-size: 1.2rem; }
-            .scene-title p { font-size: 0.75rem; }
-            .scene-toggles {
-                top: 8px; right: 8px;
-                padding: 6px 9px;
-                max-width: 180px;
-            }
-            .scene-toggles label { font-size: 11.5px; }
-            .scene-toggles .st-actions button { font-size: 11.5px; padding: 5px 8px; }
-            .obj-tag { font-size: 0.7rem; }
-            .obj-tag small { font-size: 0.62rem; }
+            .legend { position: static; margin: 8px; max-width: none; padding: 0.6rem 0.8rem; }
+            .legend-row { font-size: 0.85rem; }
+            .scene-title { top: 0.7rem; left: 3.4rem; right: 0.8rem; }
+            .scene-title h1 { font-size: 1.25rem; }
+            .scene-title p { display: none; }
         }
     </style>
 </head>
@@ -379,7 +370,7 @@
     </div>
 
     <main class="sim-container">
-        <div id="rymd-container">
+        <div id="rymd-container" class="scene-wrap">
             <button class="fs-btn" id="fsBtn" aria-label="Fullskärm" title="Fullskärm">
                 <svg id="fsIconExpand" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -390,9 +381,13 @@
                     <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
                 </svg>
             </button>
+            <div class="tre-mount" id="scen">
+                <div class="obj-tag" id="tagEarth" style="display:none">Jorden<small>diameter 12&nbsp;742&nbsp;km</small></div>
+                <div class="obj-tag" id="tagStar" style="display:none">Neutronstjärna<small>diameter 22&nbsp;km</small></div>
+            </div>
             <div class="scene-title">
                 <h1>Neutronstjärnan i skala</h1>
-                <p>Dra för att rotera — scrolla för att zooma</p>
+                <p>Dra för att vrida, rulla eller nyp för att zooma</p>
             </div>
             <div class="scene-toggles">
                 <div class="st-title">Visa</div>
@@ -405,80 +400,68 @@
             </div>
             <div class="legend" id="legend">
                 <div class="legend-row"><span class="lg-label">Jordens diameter</span><span class="lg-value">12&nbsp;742&nbsp;km</span></div>
-                <div class="legend-row"><span class="lg-label">Neutronstjärnans diameter</span><span class="lg-value">ca 22&nbsp;km</span></div>
+                <div class="legend-row"><span class="lg-label">Neutronstjärnans diameter</span><span class="lg-value">22&nbsp;km</span></div>
                 <div class="legend-row"><span class="lg-label">Neutronstjärnans massa</span><span class="lg-value">1,4 solmassor</span></div>
                 <div class="legend-row legend-dist"><span class="lg-label">Avstånd till stjärnan</span><span class="lg-value" id="distReadout">–</span></div>
             </div>
-            <div class="obj-tag" id="tagEarth" style="display:none">Jorden<small>diameter 12&nbsp;742&nbsp;km</small></div>
-            <div class="obj-tag" id="tagStar" style="display:none">Neutronstjärna<small>diameter ca 22&nbsp;km</small></div>
         </div>
 
         <div class="controls-panel">
             <h2 class="panel-title">Om simuleringen</h2>
 
             <div class="info-box">
-                <h3>Allt är i rätt skala</h3>
+                <h3>Allt är i samma skala</h3>
                 <p>
-                    Jorden och neutronstjärnan visas i <span class="highlight">exakt samma skala</span>.
-                    Den lysande punkten ovanför jordklotet är hela stjärnan — ett klot med
-                    en diameter på ungefär 22&nbsp;km, ungefär som en storstad. På det här
-                    avståndet är själva stjärnkroppen mindre än en bildpunkt; det du ser är
-                    dess ljus.
+                    Den lysande punkten ovanför jorden är hela neutronstjärnan. Den är ett klot
+                    med diametern 22&nbsp;km, ungefär som en stor stad. Härifrån är
+                    klotet mindre än en bildpunkt. Det du ser är ljuset från det.
                 </p>
                 <p>
-                    Tryck på <span class="highlight">Flyg till neutronstjärnan</span> så tar
-                    kameran dig hela vägen in. Först då syns hur ofattbart liten den är —
-                    det skulle få plats nästan 580 neutronstjärnor på rad tvärs över jorden.
+                    Tryck på <span class="highlight">Flyg till neutronstjärnan</span> för att se
+                    klotet på nära håll. Nästan 580 sådana klot får plats på rad tvärs igenom
+                    jorden.
                 </p>
             </div>
 
             <div class="info-box">
-                <h3>Liten men ofattbart tung</h3>
+                <h3>Liten men mycket tung</h3>
                 <table class="cmp-table">
                     <tr><th></th><th>Jorden</th><th>Neutronstjärnan</th></tr>
-                    <tr><td>Diameter</td><td>12&nbsp;742&nbsp;km</td><td>ca 22&nbsp;km</td></tr>
-                    <tr><td>Massa</td><td>5,97&nbsp;·&nbsp;10<sup>24</sup>&nbsp;kg</td><td>ca 2,8&nbsp;·&nbsp;10<sup>30</sup>&nbsp;kg</td></tr>
-                    <tr><td>Densitet</td><td>5,5&nbsp;g/cm³</td><td>ca 4&nbsp;·&nbsp;10<sup>14</sup>&nbsp;g/cm³</td></tr>
+                    <tr><td>Diameter</td><td>12&nbsp;742&nbsp;km</td><td>22&nbsp;km</td></tr>
+                    <tr><td>Massa</td><td>5,97&nbsp;·&nbsp;10<sup>24</sup>&nbsp;kg</td><td>2,8&nbsp;·&nbsp;10<sup>30</sup>&nbsp;kg</td></tr>
+                    <tr><td>Densitet</td><td>5&nbsp;500&nbsp;kg/m³</td><td>5&nbsp;·&nbsp;10<sup>17</sup>&nbsp;kg/m³</td></tr>
                 </table>
                 <p style="margin-top:0.75rem">
-                    I det lilla klotet ryms alltså <span class="highlight">1,4 solmassor</span> —
-                    nästan en halv miljon jordmassor. En enda kubikcentimeter neutronstjärna
-                    väger omkring <span class="highlight">400 miljoner ton</span>, lika mycket
-                    som ett helt berg.
+                    Neutronstjärnan väger <span class="highlight">1,4 solmassor</span>. Det är
+                    nästan en halv miljon gånger så mycket som jorden. En enda kubikcentimeter
+                    väger omkring <span class="highlight">500 miljoner ton</span>, lika mycket
+                    som ett berg.
                 </p>
             </div>
 
             <div class="info-box">
-                <h3>Var kommer den ifrån?</h3>
+                <h3>Så nära kan de inte vara</h3>
                 <p>
-                    En neutronstjärna är resten efter en <span class="highlight">supernova</span> —
-                    kärnan i en tung stjärna som kollapsat när bränslet tagit slut.
-                    Gravitationen pressar ihop materien så hårt att atomernas tomrum
-                    försvinner och nästan allt blir neutroner. Är resten ännu tyngre
-                    fortsätter kollapsen hela vägen till ett svart hål.
-                </p>
-                <p>
-                    Många neutronstjärnor roterar blixtsnabbt och sveper runt två strålar
-                    av strålning — en <span class="highlight">pulsar</span>. Strålarna i
-                    modellen är illustrativa, och rotationen visas kraftigt nedsaktad:
-                    en riktig pulsar kan hinna rotera hundratals varv per sekund.
+                    Jorden finns med bara för att visa skalan. Neutronstjärnans gravitation är så
+                    stark att jorden skulle slitas sönder redan på ungefär en miljon kilometers
+                    avstånd.
                 </p>
             </div>
 
             <div class="info-box">
-                <h3>Interaktion</h3>
+                <h3>Hur bildas den?</h3>
                 <p>
-                    <span class="highlight">Vänsterklick + dra</span> — rotera vyn
+                    När bränslet tar slut i en tung stjärna faller kärnan ihop på mindre än en
+                    sekund. Resten av stjärnan slungas ut i en
+                    <span class="highlight">supernova</span>. I kärnan pressas elektroner och
+                    protoner ihop till neutroner. Är kärnan för tung fortsätter den att falla
+                    ihop och blir ett svart hål.
                 </p>
                 <p>
-                    <span class="highlight">Scrollhjul / nyp</span> — zooma in och ut
-                </p>
-                <p>
-                    <span class="highlight">Flyg till neutronstjärnan</span> — kameran flyger
-                    ända fram till stjärnan, och tillbaka igen med samma knapp
-                </p>
-                <p>
-                    <span class="highlight">Fullskärm</span> — knappen uppe till vänster i scenen
+                    Många neutronstjärnor roterar snabbt och sänder ut strålning i två smala
+                    strålar. Om en stråle träffar jorden för varje varv ser vi stjärnan blinka.
+                    Då kallas den <span class="highlight">pulsar</span>. Här visas rotationen
+                    långsamt. De snabbaste pulsarerna roterar flera hundra varv per sekund.
                 </p>
             </div>
         </div>
@@ -500,7 +483,8 @@
         const NS_POS = NS_DIR.clone().multiplyScalar((EARTH_RADIUS_KM + NS_ALTITUDE_KM) * KM_TO_UNITS);
 
         // ---------- Scen ----------
-        const container = document.getElementById('rymd-container');
+        const ram = document.getElementById('rymd-container');
+        const container = document.getElementById('scen');
         const scene = new THREE.Scene();
 
         const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.001, 200);
@@ -952,10 +936,14 @@
         // ---------- Storleksändring ----------
         function handleResize() {
             camera.aspect = container.clientWidth / container.clientHeight;
+            // smal skärm: flytta ned jorden så att etiketten går fri från rubriken
+            const w = container.clientWidth, h = container.clientHeight;
+            if (w < 600) camera.setViewOffset(w, h, 0, -h * 0.07, w, h); else camera.clearViewOffset();
             camera.updateProjectionMatrix();
             renderer.setSize(container.clientWidth, container.clientHeight);
         }
         window.addEventListener('resize', handleResize);
+        new ResizeObserver(handleResize).observe(container);
 
         // ---------- Fullskärm ----------
         const fsBtn = document.getElementById('fsBtn');
@@ -966,7 +954,7 @@
             if (document.fullscreenElement || document.webkitFullscreenElement) {
                 (document.exitFullscreen || document.webkitExitFullscreen).call(document);
             } else {
-                (container.requestFullscreen || container.webkitRequestFullscreen).call(container);
+                (ram.requestFullscreen || ram.webkitRequestFullscreen).call(ram);
             }
         });
 
@@ -981,6 +969,7 @@
         document.addEventListener('webkitfullscreenchange', onFullscreenChange);
     </script>
     <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>
     <script src="section-nav.js"></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->

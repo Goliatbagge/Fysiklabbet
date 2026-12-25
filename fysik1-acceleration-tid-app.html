@@ -5,24 +5,25 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceleration-tid-diagram — Fysiklabbet</title>
-    <meta name="description" content="Att läsa hastighetsändring ur ett a-t-diagram — arean mellan grafen och tidsaxeln ger Δv.">
+    <meta name="description" content="Bestäm en bils acceleration genom att dra i grafen. Se hur arean i a-t-diagrammet blir hastighetsändringen och beräkna hastigheten själv.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-acceleration-tid-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Acceleration-tid-diagram — Fysik nivå 1">
-    <meta property="og:description" content="Att läsa hastighetsändring ur ett a-t-diagram — arean mellan grafen och tidsaxeln ger Δv.">
+    <meta property="og:description" content="Bestäm en bils acceleration genom att dra i grafen. Se hur arean i a-t-diagrammet blir hastighetsändringen och beräkna hastigheten själv.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-acceleration-tid-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Acceleration-tid-diagram — Fysik nivå 1">
-    <meta name="twitter:description" content="Att läsa hastighetsändring ur ett a-t-diagram — arean mellan grafen och tidsaxeln ger Δv.">
+    <meta name="twitter:description" content="Bestäm en bils acceleration genom att dra i grafen. Se hur arean i a-t-diagrammet blir hastighetsändringen och beräkna hastigheten själv.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -31,41 +32,53 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
-        .formula-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
-            text-align: center;
-            margin: 0.5rem 0;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .calc-step {
-            background: #f0f9ff;
-            border-left: 4px solid #3b82f6;
-            padding: 0.75rem;
-            margin: 0.5rem 0;
-            border-radius: 0.25rem;
-        }
-        .highlight-value {
-            background: #fef3c7;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-            font-weight: bold;
-            color: #92400e;
-        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
 
-        /* ── Scen-wrapper + fullskärm (grafen) ── */
-        .scene-wrap { aspect-ratio: 7 / 5; user-select: none; }
-        /* Mobil: skjut ned scen-svg:n så fullskärmsknappen inte täcker vägremsan */
-        @media (max-width: 600px) {
-            .scene-wrap:not(:fullscreen) { padding-top: 48px; }
+        /* Formel-etiketter */
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+        .fden { border-top: 2px solid var(--lab-ink); margin-top: 3px; padding-top: 3px;
+                color: var(--lab-ink); font-size: 17px; }
+
+        /* Scen-wrapper + fullskärm */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 700 / 640;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(200, 50, 74, 0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.10);
+            user-select: none;
+            background: #f6f2ea;
         }
-        /* Bara den DIREKTA scen-svg:n ska fylla wrappern (inte ikon-svg:n i .fs-btn). */
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            aspect-ratio: auto;
+            width: 100vw; height: 100vh; border-radius: 0;
+        }
+        /* OBS: bara den DIREKTA scen-svg:n ska fylla wrappern. Utan '>' träffar
+           regeln även ikon-svg:n inne i .fs-btn och blåser upp den till 40 px
+           (kanterna spiller utanför cirkeln). */
         .scene-wrap > svg { display: block; width: 100%; height: 100%; }
 
-        /* Visningsval-ruta uppe till höger på scenytan (typ av rörelse + area) */
+        .scene-hint {
+            position: absolute; bottom: 8px; left: 10px; z-index: 5;
+            font-size: 11px; color: var(--lab-ink-muted, #5a6170);
+            background: rgba(246,242,234,0.78); padding: 3px 8px; border-radius: 6px;
+            pointer-events: none;
+        }
+
+        /* On-scene rutor (uppe till höger): metodval + visningsval */
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
@@ -86,6 +99,44 @@
             font-size: 13px; color: var(--lab-ink, #0f1620);
         }
         .scene-toggles input { width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0; }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+
+        /* Återställ/Spela om i scen-rutan (endast fullskärm) */
+        .scene-toggles .st-actions {
+            display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
+        .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
+
+        /* Knappar */
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-toggle:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+
+        /* Sifferfält */
+        .num-input {
+            width: 64px; padding: 5px 8px; border-radius: 7px;
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            font-family: var(--lab-font-mono, monospace); font-size: 14px; font-weight: 600;
+            text-align: right;
+        }
+        .num-input:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
+
+        .accordion-head {
+            cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600;
+        }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body class="bg-gray-50 lab-sim">
@@ -163,924 +214,448 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useRef, useMemo } = React;
+        const { useState, useEffect, useRef } = React;
 
-        const AccelerationTimeSimulation = () => {
-            // 'constant' = konstant acceleration (horisontell linje)
-            // 'linear'   = linjärt föränderlig acceleration (lutande linje, kan korsa noll)
-            // 'two-phase'= två faser: acceleration följt av inbromsning
-            const [accelType, setAccelType] = useState('constant');
-            const [aStart, setAStart] = useState(3);   // acceleration (konstant) / startvärde (linjär) / fas 1 (två faser)
-            const [aSecond, setASecond] = useState(-3); // slutvärde (linjär) / fas 2 (två faser)
-            const [phaseTime, setPhaseTime] = useState(5); // brytpunkt (två faser)
-            const [v0, setV0] = useState(0);           // starthastighet
-            const [showArea, setShowArea] = useState(true);
-            const [areaStart, setAreaStart] = useState(0);
-            const [areaEnd, setAreaEnd] = useState(10);
+        const fmt = (n, d = 1) => {
+            const s = n.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',').replace('-', '−');
+        };
+        // en decimal, eller två när den andra behövs
+        const tal = (n) => fmt(n, Math.abs(n * 10 - Math.round(n * 10)) < 1e-6 ? 1 : 2);
+        const klam = (x, a, b) => Math.max(a, Math.min(b, x));
 
-            // Fullskärm
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(true);
-            const sceneWrapRef = useRef(null);
+        // ── Rörelsen ─────────────────────────────────────────────
+        // Tiden går från 0 till 10 s. Accelerationen är antingen konstant i
+        // fem intervall på 2 s var (a = [a1 … a5]) eller en rät linje mellan
+        // värdena vid 0 och 10 s (a = [a0, a10]).
+        const TMAX = 10, DT = 2, AMAX = 3;
+        const FORVAL = {
+            konstant: { namn: 'Konstant acceleration', v0: 4, a: [1.5, 1.5, 1.5, 1.5, 1.5] },
+            tur: { namn: 'Starta och bromsa', v0: 0, a: [2, 1.5, 0, -1, -2.5] },
+            noll: { namn: 'Ingen acceleration', v0: 6, a: [0, 0, 0, 0, 0] },
+            linje: { namn: 'Accelerationen ändras jämnt', v0: 2, a: [2.5, -1] },
+        };
+        const acc = (a, t) => a.length === 2 ? a[0] + (a[1] - a[0]) * t / TMAX : a[Math.min(4, Math.floor(t / DT + 1e-9))];
+        const fart = (a, v0, t) => {
+            if (a.length === 2) return v0 + a[0] * t + (a[1] - a[0]) * t * t / (2 * TMAX);
+            let v = v0; a.forEach((x, i) => { v += x * klam(t - i * DT, 0, DT); }); return v;
+        };
+        const lage = (a, v0, t) => {
+            if (a.length === 2) return v0 * t + a[0] * t * t / 2 + (a[1] - a[0]) * t ** 3 / (6 * TMAX);
+            let s = 0, v = v0;
+            a.forEach((x, i) => { const d = klam(t - i * DT, 0, DT); s += v * d + x * d * d / 2; v += x * d; });
+            return s;
+        };
+        // skalan på v-axeln: hela rörelsen ska rymmas, och skalstegen är jämna
+        const vSkala = (a, v0) => {
+            let lo = 0, hi = 4;
+            for (let i = 0; i <= 50; i++) { const v = fart(a, v0, i / 5); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+            const steg = [2, 4, 5, 10, 20].find((s) => (Math.ceil(hi / s - 1e-9) - Math.floor(lo / s + 1e-9)) <= 5) || 20;
+            return { min: Math.floor(lo / steg + 1e-9) * steg, max: Math.ceil(hi / steg - 1e-9) * steg, steg };
+        };
+
+        const FARG = { graf: '#c0392b', v: '#2563c9', ink: '#0f1620', dov: '#4a5260', axel: '#38bdf8', plus: 'rgba(192,57,43,0.20)', minus: 'rgba(37,99,201,0.22)' };
+
+        // ── Bilen: hjulen står på vägen i (x, y) ─────────────────
+        const Bil = ({ x, y, vridning }) => {
+            const hjul = (cx) => (
+                <g transform={`translate(${cx} -8)`}>
+                    <circle r="8" fill="#1c2530" /><circle r="4.4" fill="#c9ced2" />
+                    <g transform={`rotate(${vridning})`} stroke="#5a6170" strokeWidth="1.2"><line x1="-4.2" x2="4.2" /><line y1="-4.2" y2="4.2" /></g>
+                </g>
+            );
+            return (
+                <g transform={`translate(${x} ${y})`}>
+                    <ellipse cx="0" cy="1" rx="38" ry="2.6" fill="rgba(15,22,32,0.18)" />
+                    <path d="M -36 -9 Q -38 -20 -31 -21 L -22 -22.5 Q -14 -34 -3 -34.5 L 6 -34 Q 14 -33 20 -22.5 L 31 -20 Q 37 -18 36 -9 Z" fill="#c8324a" stroke="#7d1c2c" strokeWidth="1.2" strokeLinejoin="round" />
+                    <path d="M -17 -22.5 Q -11 -31 -3.5 -31.5 L -1.5 -31.5 L -1.5 -22.5 Z M 1.5 -22.5 L 1.5 -31.5 L 6 -31 Q 11 -30 15.5 -22.5 Z" fill="#cfe3ee" stroke="#7d1c2c" strokeWidth="0.8" />
+                    <path d="M -34 -15 L 34 -15" stroke="#a3263b" strokeWidth="1.4" />
+                    <rect x="32" y="-18" width="4" height="4" rx="1.5" fill="#ffe9a8" /><rect x="-37" y="-19" width="3.5" height="5" rx="1.2" fill="#7d1c2c" />
+                    <path d="M -3 -18.5 L 2 -18.5" stroke="#7d1c2c" strokeWidth="1.5" strokeLinecap="round" />
+                    {hjul(-22)}{hjul(22)}
+                </g>
+            );
+        };
+
+        // ── Scenen: vägen överst, a-t-diagrammet och under det v-t-diagrammet ──
+        const Scen = ({ smal, fullskarm, a, v0, t, dold, last, tMal, svgRef, onDrag, onTangent }) => {
+            const W = smal ? 400 : 700, H = 640, fs = smal ? 16 : 15;
+            const vagY = 104, bx = smal ? 130 : 240, M = 14;
+            const s = lage(a, v0, t), v = fart(a, v0, t);
+            const gx0 = smal ? 50 : 60, gx1 = W - (smal ? 30 : 42);
+            const ay0 = 172, ay1 = 356, vy0 = 432, vy1 = 612;
+            const sk = vSkala(a, v0);
+            const GX = (q) => gx0 + q / TMAX * (gx1 - gx0);
+            const AY = (x) => (ay0 + ay1) / 2 - x / AMAX * (ay1 - ay0) / 2;
+            const VY = (x) => vy1 - (x - sk.min) / (sk.max - sk.min) * (vy1 - vy0);
+            const text = (x, y, inn, o = {}) => <text x={x} y={y} fontSize={o.fs || fs} textAnchor={o.a || 'middle'} fill={o.c || FARG.dov} fontWeight={o.b || 400}>{inn}</text>;
+            const pil = (x1, y1, x2, y2, farg = FARG.axel, br = 2, h = 10) => {
+                const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, w = (y2 - y1) / L, px = x2 - u * h, py = y2 - w * h, k = h * 0.45;
+                return <g><line x1={x1} y1={y1} x2={px} y2={py} stroke={farg} strokeWidth={br} /><polygon points={`${px - w * k},${py + u * k} ${x2},${y2} ${px + w * k},${py - u * k}`} fill={farg} /></g>;
+            };
+            const kursiv = (x) => <tspan fontStyle="italic">{x}</tspan>;
+            const rutnat = (y0, y1, varden, Y) => (
+                <g stroke="rgba(15,22,32,0.13)" strokeWidth="1">
+                    {varden.map((x) => <line key={'h' + x} x1={gx0} y1={Y(x)} x2={gx1} y2={Y(x)} />)}
+                    {Array.from({ length: TMAX }, (_, i) => <line key={'v' + i} x1={GX(i + 1)} y1={y0} x2={GX(i + 1)} y2={y1} />)}
+                </g>
+            );
+            const axlar = (y0, y1, noll, storhet, enhet, varden, Y) => (
+                <g>
+                    {pil(gx0, y1, gx0, y0 - 24)}{pil(gx0, noll, gx1 + 20, noll)}
+                    {varden.map((x) => <React.Fragment key={x}>{text(gx0 - 8, Y(x) + 5, fmt(x, 0), { a: 'end' })}</React.Fragment>)}
+                    {[2, 4, 6, 8, 10].map((q) => <React.Fragment key={q}>{text(GX(q), y1 + fs + 4, q)}</React.Fragment>)}
+                    {text(gx0 + 10, y0 - 12, kursiv(storhet), { a: 'start', c: FARG.ink })}{text(gx0 - 8, y0 - 12, enhet, { a: 'end', c: FARG.ink })}
+                    {text(gx1 + 14, noll - 9, kursiv('t'), { c: FARG.ink })}{text(gx1 + 14 + (noll === y1 ? 4 : 0), noll + fs + 4, 's', { c: FARG.ink })}
+                </g>
+            );
+            // areorna fram till tiden t
+            const ytor = [];
+            if (a.length === 2) {
+                const noll = a[0] * a[1] < 0 ? TMAX * a[0] / (a[0] - a[1]) : null;
+                const bitar = noll !== null && noll < t ? [[0, noll], [noll, t]] : [[0, t]];
+                bitar.forEach(([p, q], i) => ytor.push(<polygon key={i} points={`${GX(p)},${AY(0)} ${GX(p)},${AY(acc(a, p))} ${GX(q)},${AY(acc(a, q))} ${GX(q)},${AY(0)}`} fill={acc(a, (p + q) / 2) >= 0 ? FARG.plus : FARG.minus} />));
+            } else a.forEach((x, i) => {
+                const p = i * DT, q = Math.min(t, p + DT);
+                if (q > p && x) ytor.push(<rect key={i} x={GX(p)} y={Math.min(AY(0), AY(x))} width={GX(q) - GX(p)} height={Math.abs(AY(x) - AY(0))} fill={x > 0 ? FARG.plus : FARG.minus} />);
+            });
+            const vkurva = (slut) => Array.from({ length: 101 }, (_, i) => { const q = slut * i / 100; return `${GX(q).toFixed(1)},${VY(fart(a, v0, q)).toFixed(1)}`; }).join(' ');
+            const tag = (i) => a.length === 2 ? (i ? TMAX : 0) : i * DT + 1;
+            const vt = []; for (let x = sk.min; x <= sk.max + 0.01; x += sk.steg) vt.push(x);
+            const stolpar = []; for (let p = Math.ceil((s - bx / M - 3) / 10) * 10; p < s + (W - bx) / M + 3; p += 10) stolpar.push(p);
+            const trad = []; for (let k = Math.floor((s - bx / M - 4) / 23); k * 23 < s + (W - bx) / M + 4; k++) trad.push(k);
+            const vk = smal ? 3 : 6, px = bx + (v >= 0 ? 38 : -39), py = vagY - 14;
+            return (
+                <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={fullskarm && !smal ? 'xMinYMid meet' : 'xMidYMid meet'}
+                     fontFamily="Poppins, sans-serif" role="img" aria-label="En bil på en rak väg, ett acceleration-tid-diagram och ett hastighet-tid-diagram över bilens rörelse">
+                    {/* vägen, avskuren vid scenens kanter */}
+                    <defs><clipPath id="vagKlipp"><rect x="0" y="0" width={W} height={vagY + 40} /></clipPath></defs>
+                    <g clipPath="url(#vagKlipp)">
+                    {trad.map((k) => { const x = bx + (k * 23 + 6 - s) * M, h = 13 + (((k * 7) % 5) + 5) % 5 * 3; return <g key={k}><line x1={x} y1={vagY - 6} x2={x} y2={vagY - 6 - h} stroke="#7a5a3c" strokeWidth="4" /><circle cx={x} cy={vagY - 12 - h} r="15" fill="#a9c29b" /><circle cx={x + 10} cy={vagY - 5 - h} r="10" fill="#9ab88b" /></g>; })}
+                    <rect x="0" y={vagY - 7} width={W} height="7" fill="#c9d6b8" />
+                    <rect x="0" y={vagY} width={W} height="10" fill="#b9bdbf" /><line x1="0" y1={vagY} x2={W} y2={vagY} stroke={FARG.dov} strokeWidth="1.4" />
+                    {stolpar.map((p) => { const x = bx + (p - s) * M; return <g key={p}><rect x={x - 2} y={vagY - 20} width="4" height="20" fill="#f6f2ea" stroke={FARG.dov} strokeWidth="0.9" /><rect x={x - 2} y={vagY - 17} width="4" height="5" fill={FARG.ink} />{x > 20 && x < W - 26 && text(x, vagY + 26, `${fmt(p, 0)} m`)}</g>; })}
+                    </g>
+                    <Bil x={bx} y={vagY + 4} vridning={s * M / 8 * 180 / Math.PI} />
+                    {!dold && Math.abs(v) > 0.3 && pil(px, py, px + v * vk + Math.sign(v) * 10, py, FARG.v, 3.4, 12)}
+                    {!dold && <text x={bx} y={34} fontSize={fs + 1} fontWeight="600" textAnchor="middle" fill={FARG.v}>{kursiv('v')} = {fmt(v)}{Math.abs(v) < 0.05 ? '' : ' m/s'}</text>}
+
+                    {/* a-t-diagrammet */}
+                    {rutnat(ay0, ay1, [-3, -2, -1, 1, 2, 3], AY)}{ytor}
+                    {axlar(ay0, ay1, AY(0), 'a', 'm/s²', [-3, -2, -1, 0, 1, 2, 3], AY)}
+                    {a.length === 2 ? <line x1={GX(0)} y1={AY(a[0])} x2={GX(TMAX)} y2={AY(a[1])} stroke={FARG.graf} strokeWidth="3.2" />
+                        : a.map((x, i) => <g key={i}><line x1={GX(i * DT)} y1={AY(x)} x2={GX(i * DT + DT)} y2={AY(x)} stroke={FARG.graf} strokeWidth="3.4" />
+                            {i > 0 && a[i - 1] !== x && <line x1={GX(i * DT)} y1={AY(a[i - 1])} x2={GX(i * DT)} y2={AY(x)} stroke={FARG.graf} strokeWidth="1.4" strokeDasharray="4 4" />}</g>)}
+
+                    {/* v-t-diagrammet */}
+                    {rutnat(vy0, vy1, vt.filter((x) => x), VY)}
+                    {axlar(vy0, vy1, VY(0), 'v', 'm/s', vt, VY)}
+                    {dold ? <text x={(gx0 + gx1) / 2} y={(vy0 + vy1) / 2 + 6} textAnchor="middle" fontSize={fs + 1} fill={FARG.dov}>Visas när du har svarat</text> : <g>
+                        <polyline points={vkurva(TMAX)} fill="none" stroke={FARG.v} strokeWidth="2.4" opacity="0.28" />
+                        <polyline points={vkurva(Math.max(t, 0.02))} fill="none" stroke={FARG.v} strokeWidth="3.2" strokeLinejoin="round" />
+                    </g>}
+
+                    {/* tidpunkten t i båda diagrammen */}
+                    <line x1={GX(t)} y1={ay0} x2={GX(t)} y2={ay1} stroke={FARG.ink} strokeWidth="1.3" strokeDasharray="4 4" opacity="0.7" />
+                    {!dold && <line x1={GX(t)} y1={vy0} x2={GX(t)} y2={vy1} stroke={FARG.ink} strokeWidth="1.3" strokeDasharray="4 4" opacity="0.7" />}
+                    {!dold && <g style={{ cursor: last ? 'default' : 'ew-resize', touchAction: 'none' }} onPointerDown={(e) => !last && onDrag(e, 't', (x) => (x - gx0) / (gx1 - gx0) * TMAX)}>
+                        <circle cx={GX(t)} cy={VY(v)} r="22" fill="transparent" style={{ touchAction: 'none' }} /><circle cx={GX(t)} cy={VY(v)} r="7" fill={FARG.ink} stroke="#f6f2ea" strokeWidth="1.5" />
+                    </g>}
+                    {!last && a.map((x, i) => (
+                        <g key={i} tabIndex="0" role="slider" aria-label={a.length === 2 ? `Acceleration vid ${tag(i)} s` : `Acceleration mellan ${i * DT} och ${i * DT + DT} s`} aria-valuemin={-AMAX} aria-valuemax={AMAX} aria-valuenow={x}
+                           aria-valuetext={`${fmt(x)} m/s²`} style={{ cursor: 'ns-resize', touchAction: 'none' }} onKeyDown={(e) => onTangent(e, i)}
+                           onPointerDown={(e) => onDrag(e, i, (_, y) => ((ay0 + ay1) / 2 - y) / ((ay1 - ay0) / 2) * AMAX)}>
+                            <circle cx={GX(tag(i))} cy={AY(x)} r="21" fill="transparent" style={{ touchAction: 'none' }} />
+                            <circle cx={GX(tag(i))} cy={AY(x)} r="8" fill={FARG.graf} stroke="#f6f2ea" strokeWidth="1.5" />
+                            <path d={`M ${GX(tag(i)) - 2.6} ${AY(x) - 1.6} l 2.6 -2.8 l 2.6 2.8 M ${GX(tag(i)) - 2.6} ${AY(x) + 1.6} l 2.6 2.8 l 2.6 -2.8`} stroke="#f6f2ea" strokeWidth="1.3" fill="none" />
+                        </g>
+                    ))}
+                </svg>
+            );
+        };
+
+        // ── Reglage (på toppnivå, så att de inte monteras om) ────
+        const Reglage = ({ label, value, min, max, step, unit, onChange }) => (
+            <div className="st-slider">
+                <div className="st-slider-top" style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink)' }}>{fmt(value)} {unit}</span>
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value} aria-label={label.replace(/<[^>]+>/g, '')}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} style={{ width: '100%' }} />
+            </div>
+        );
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span><span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const Varde = ({ label, children }) => (
+            <div style={{ border: '1px solid var(--lab-line, rgba(15,22,32,0.14))', borderRadius: 8, padding: '7px 10px' }}>
+                <div className="flbl" style={{ textTransform: 'none', letterSpacing: 0, fontSize: 12 }}>{label}</div>
+                <div style={{ fontWeight: 600, fontSize: 17, color: 'var(--lab-ink)' }}>{children}</div>
+            </div>
+        );
+
+        // ── Uträkningen av arean fram till t ─────────────────────
+        const Utrakning = ({ a, v0, t }) => {
+            const dv = fart(a, v0, t) - v0, rader = [];
+            if (a.length === 2) rader.push(<span>Δ<em>v</em> = <span style={{ display: 'inline-flex', flexDirection: 'column', verticalAlign: 'middle', textAlign: 'center', lineHeight: 1.25 }}><span style={{ padding: '0 3px 2px' }}>({fmt(a[0], 2)} + {acc(a, t) < -0.004 ? `(${fmt(acc(a, t), 2)})` : fmt(acc(a, t), 2)}) · {fmt(t)}</span><span style={{ borderTop: '2px solid currentColor', paddingTop: 2 }}>2</span></span> {Math.abs(dv * 10 - Math.round(dv * 10)) < 1e-6 ? '=' : '≈'} {tal(dv)} m/s</span>);
+            else {
+                const bitar = [];
+                a.forEach((x, i) => { const d = klam(t - i * DT, 0, DT); if (d < 0.01) return; const f = bitar[bitar.length - 1]; if (f && f.x === x) f.d += d; else bitar.push({ x, d }); });
+                bitar.forEach((b, i) => rader.push(<span>Δ<em>v</em>{bitar.length > 1 && <sub>{i + 1}</sub>} = {fmt(b.x)} · {fmt(b.d)} = {tal(b.x * b.d)} m/s</span>));
+                if (bitar.length > 1) rader.push(<span>Δ<em>v</em> = {bitar.map((b, i) => (i ? ' + ' : '') + (b.x * b.d < 0 ? `(${tal(b.x * b.d)})` : tal(b.x * b.d))).join('')} = {tal(dv)} m/s</span>);
+            }
+            rader.push(<strong><em>v</em> = <em>v</em>₀ + Δ<em>v</em> = {fmt(v0)} + {dv < -0.004 ? `(${tal(dv)})` : tal(dv)} = {tal(v0 + dv)} m/s</strong>);
+            return <div className="mt-3" style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 15, color: 'var(--lab-ink)' }}>{rader.map((r, i) => <div key={i}>{r}</div>)}</div>;
+        };
+
+        // en ny uppgift: hela tal, och bilen backar aldrig
+        const nyUppgift = () => {
+            for (;;) {
+                const a = Array.from({ length: 5 }, () => Math.floor(Math.random() * 6) - 2), v0 = 2 + Math.floor(Math.random() * 8), t = 4 + 2 * Math.floor(Math.random() * 3);
+                const n = t / DT, del = a.slice(0, n);
+                if (new Set(del).size < 2 || !del.some((x) => x < 0) || !del.some((x) => x > 0)) continue;
+                if (Array.from({ length: 6 }, (_, i) => fart(a, v0, i * DT)).some((v) => v < 0 || v > 25)) continue;
+                return { a, v0, t };
+            }
+        };
+
+        const App = () => {
+            const [lageVal, setLageVal] = useState('utforska');
+            const [val, setVal] = useState('tur');
+            const [a, setA] = useState(FORVAL.tur.a);
+            const [v0, setV0] = useState(FORVAL.tur.v0);
+            const [t, setT] = useState(4);
+            const [rakna, setRakna] = useState(false);
+            const [svar, setSvar] = useState('');
+            const [dom, setDom] = useState(null);
+            const [facit, setFacit] = useState(false);
+            const [poang, setPoang] = useState({ ratt: 0, av: 0 });
+            const [spelar, setSpelar] = useState(false);
+            const [smal, setSmal] = useState(() => window.innerWidth <= 600);
+            const [fullskarm, setFullskarm] = useState(false);
+            const [ruta, setRuta] = useState(true);
+            const wrapRef = useRef(null), svgRef = useRef(null), dragRef = useRef(null);
+            const uppgift = lageVal === 'uppgift', dold = uppgift && !facit;
+            const v = fart(a, v0, t);
+
             useEffect(() => {
-                const handler = () => setIsFullscreen(
-                    document.fullscreenElement === sceneWrapRef.current ||
-                    document.webkitFullscreenElement === sceneWrapRef.current
-                );
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
+                const h = () => setSmal(window.innerWidth <= 600);
+                const fsH = () => setFullskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current && !!wrapRef.current);
+                window.addEventListener('resize', h);
+                document.addEventListener('fullscreenchange', fsH); document.addEventListener('webkitfullscreenchange', fsH);
+                return () => { window.removeEventListener('resize', h); document.removeEventListener('fullscreenchange', fsH); document.removeEventListener('webkitfullscreenchange', fsH); };
             }, []);
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                if (document.fullscreenElement || document.webkitFullscreenElement)
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            const vaxlaFullskarm = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
                 else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
 
-            // Helper function to format numbers with comma as decimal separator (Swedish standard)
-            const formatNumber = (num, decimals = 1) => {
-                return num.toFixed(decimals).replace('.', ',');
+            // uppspelning i verklig tid
+            useEffect(() => {
+                if (!spelar) return;
+                let id, forr = null, tid = t >= TMAX - 0.01 ? 0 : t;
+                const steg = (nu) => {
+                    if (forr !== null) tid += Math.min(0.1, (nu - forr) / 1000);
+                    forr = nu;
+                    if (tid >= TMAX) { setT(TMAX); setSpelar(false); return; }
+                    setT(tid);
+                    id = requestAnimationFrame(steg);
+                };
+                id = requestAnimationFrame(steg);
+                return () => cancelAnimationFrame(id);
+            }, [spelar]);
+
+            // dra i a-t-grafen eller i tidpunkten
+            const andraA = (i, x) => { setVal('egen'); setA((g) => g.map((y, k) => k === i ? klam(Math.round(x * 2) / 2, -AMAX, AMAX) : y)); };
+            useEffect(() => {
+                const flytta = (e) => {
+                    const d = dragRef.current; if (!d || !svgRef.current) return;
+                    const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                    const q = p.matrixTransform(svgRef.current.getScreenCTM().inverse()), x = d.varde(q.x, q.y);
+                    if (d.id === 't') setT(klam(Math.round(x * 2) / 2, 0, TMAX)); else andraA(d.id, x);
+                };
+                const slapp = () => { dragRef.current = null; };
+                window.addEventListener('pointermove', flytta); window.addEventListener('pointerup', slapp); window.addEventListener('pointercancel', slapp);
+                return () => { window.removeEventListener('pointermove', flytta); window.removeEventListener('pointerup', slapp); window.removeEventListener('pointercancel', slapp); };
+            }, []);
+            const stanna = () => { setSpelar(false); setT((x) => Math.round(x * 2) / 2); };
+            const borjaDra = (e, id, varde) => { e.preventDefault(); e.currentTarget.focus && e.currentTarget.focus({ preventScroll: true }); stanna(); dragRef.current = { id, varde }; };
+            const tangent = (e, i) => { const d = { ArrowUp: 0.5, ArrowRight: 0.5, ArrowDown: -0.5, ArrowLeft: -0.5 }[e.key]; if (d) { e.preventDefault(); stanna(); andraA(i, a[i] + d); } };
+
+            const valj = (k) => { setSpelar(false); setRakna(false); setVal(k); setA(FORVAL[k].a); setV0(FORVAL[k].v0); setT(k === 'linje' ? 6 : 4); };
+            const ny = () => { const u = nyUppgift(); setSpelar(false); setA(u.a); setV0(u.v0); setT(u.t); setSvar(''); setDom(null); setFacit(false); };
+            const bytLage = (k) => { if (k === lageVal) return; setLageVal(k); if (k === 'uppgift') ny(); else valj('tur'); };
+            const ratta = () => {
+                const x = parseFloat(svar.replace(',', '.').replace('−', '-')); if (isNaN(x)) { setDom({ text: 'Skriv ett tal i rutan.' }); return; }
+                const lika = (y) => Math.abs(x - y) < 0.05, dv = v - v0, abs = a.slice(0, t / DT).reduce((s, y) => s + Math.abs(y) * DT, 0);
+                if (lika(v)) { if (!facit) setPoang((p) => ({ ratt: p.ratt + 1, av: p.av + 1 })); setFacit(true); setDom({ ratt: true, text: `Rätt! Hastigheten är ${fmt(v)} m/s.` }); return; }
+                setDom({ text: lika(dv) ? 'Det är hastighetsändringen. Lägg till begynnelsehastigheten.'
+                    : lika(v0 + abs) || lika(abs) ? 'Tänk på att arean under tidsaxeln är negativ.'
+                    : lika(acc(a, t - 0.1)) || lika(acc(a, t)) ? 'Det är accelerationen. Hastighetsändringen är arean fram till tidpunkten.'
+                    : 'Inte riktigt. Räkna ut arean fram till den streckade linjen och lägg till begynnelsehastigheten.' });
             };
-            // en decimal för värden — men exakt 0 skrivs utan decimal ("0")
-            const fmt = (num) => {
-                const s = formatNumber(num, 1);
-                return (s === '0,0' || s === '-0,0') ? '0' : s;
+            const visaFacit = () => { setPoang((p) => ({ ...p, av: p.av + 1 })); setFacit(true); setDom({ text: `Hastigheten är ${fmt(v)} m/s.` }); };
+            const spelText = spelar ? 'Pausa' : t >= TMAX - 0.01 ? 'Spela igen' : 'Spela';
+
+            const beskrivning = () => {
+                const x = acc(a, Math.max(0, t - 0.01)), nu = fmt(x);
+                if (Math.abs(x) < 0.05) return Math.abs(v) < 0.05 ? 'Accelerationen är noll och bilen står still.' : 'Accelerationen är noll. Hastigheten ändras inte, men bilen rör sig fortfarande.';
+                if (x > 0) return v < -0.05 ? `Accelerationen är ${nu} m/s². Bilen backar, men allt långsammare.` : `Accelerationen är ${nu} m/s². Den är positiv, så hastigheten ökar.`;
+                return v > 0.05 ? `Accelerationen är ${nu} m/s². Den är negativ, så hastigheten minskar. Bilen bromsar.` : `Accelerationen är ${nu} m/s². Hastigheten är negativ: bilen backar allt fortare.`;
             };
 
-            // Kursiv variabel (HTML)
-            const V = ({ children }) => <em>{children}</em>;
-            // Bråk med rakt divisionsstreck (HTML) – täljare över nämnare
-            const Frac = ({ num, den }) => (
-                <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', verticalAlign: 'middle', margin: '0 0.3em' }}>
-                    <span style={{ padding: '0 0.45em', lineHeight: 1.15 }}>{num}</span>
-                    <span style={{ borderTop: '1.6px solid currentColor', padding: '0 0.45em', lineHeight: 1.25, width: '100%', textAlign: 'center' }}>{den}</span>
-                </span>
+            const reglage = () => (
+                <div className="st-sliders" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <Reglage label="Begynnelsehastighet, <em>v</em>₀" value={v0} min={0} max={10} step={1} unit="m/s" onChange={(x) => { stanna(); setVal('egen'); setV0(x); }} />
+                    <Reglage label="Tid, <em>t</em>" value={t} min={0} max={TMAX} step={0.5} unit="s" onChange={(x) => { setSpelar(false); setT(x); }} />
+                </div>
             );
-
-            // SVG parameters
-            const svgWidth = 700;
-            const svgHeight = 400;
-            const padding = 60;
-            const topBand = 100; // band ovanför diagrammet där bilen rör sig
-            const graphWidth = svgWidth - 2 * padding;
-            const graphHeight = svgHeight - 2 * padding;
-
-            // Fast skala för pedagogisk tydlighet
-            const FIXED_MAX_TIME = 10;     // alltid 0–10 s
-            const FIXED_MAX_A = 10;        // alltid −10 … +10 m/s²
-            const FIXED_MIN_A = -10;
-
-            const minA = FIXED_MIN_A;
-            const maxA = FIXED_MAX_A;
-
-            // Acceleration vid tid t (m/s²)
-            const getAcceleration = (t) => {
-                switch (accelType) {
-                    case 'constant':
-                        return aStart;
-                    case 'linear':
-                        return aStart + (aSecond - aStart) * (t / FIXED_MAX_TIME);
-                    case 'two-phase':
-                        return t < phaseTime ? aStart : aSecond;
-                    default:
-                        return aStart;
-                }
-            };
-
-            // Y-axel: jämna 2-steg (−10 … 0 … 10)
-            const aStep = 2;
-            const yAxisValues = [];
-            for (let a = minA; a <= maxA; a += aStep) {
-                yAxisValues.push(a);
-            }
-            // X-axel: rutnät och etiketter var sekund (0 … 10)
-            const tStep = 1;
-            const xAxisValues = [];
-            for (let t = 0; t <= FIXED_MAX_TIME; t += tStep) {
-                xAxisValues.push(t);
-            }
-
-            // Skalfunktioner
-            const scaleX = (t) => padding + (t / FIXED_MAX_TIME) * graphWidth;
-            const scaleY = (a) => svgHeight - padding - ((a - minA) / (maxA - minA)) * graphHeight;
-
-            // Graf-path
-            const generatePath = () => {
-                if (accelType === 'two-phase') {
-                    // Två horisontella segment med ett vertikalt hopp vid brytpunkten
-                    const x0 = scaleX(0), xb = scaleX(phaseTime), xe = scaleX(FIXED_MAX_TIME);
-                    const y1 = scaleY(aStart), y2 = scaleY(aSecond);
-                    return `M ${x0},${y1} L ${xb},${y1} L ${xb},${y2} L ${xe},${y2}`;
-                }
-                const points = [];
-                const steps = 100;
-                for (let i = 0; i <= steps; i++) {
-                    const t = (i / steps) * FIXED_MAX_TIME;
-                    points.push(`${scaleX(t)},${scaleY(getAcceleration(t))}`);
-                }
-                return `M ${points.join(' L ')}`;
-            };
-
-            // Integrera acceleration över [t0, t1] — EXAKT för de tre graftyperna.
-            // net  = hastighetsändring Δv (positiv area − negativ area)
-            // pos  = sammanlagd area ovanför t-axeln (magnitud)
-            // neg  = sammanlagd area under t-axeln (magnitud)
-            const integrate = (t0, t1) => {
-                let net = 0, pos = 0, neg = 0;
-                const addConst = (c, w) => {
-                    net += c * w;
-                    if (c >= 0) pos += c * w; else neg += -c * w;
-                };
-                // En linjär bit a1→a2 över bredden w; delas exakt vid ev. nollställe.
-                const addLinear = (a1, a2, w) => {
-                    const seg = (a1 + a2) / 2 * w;
-                    net += seg;
-                    if (a1 >= 0 && a2 >= 0) pos += seg;
-                    else if (a1 <= 0 && a2 <= 0) neg += -seg;
-                    else {
-                        const wc = w * Math.abs(a1) / (Math.abs(a1) + Math.abs(a2)); // bredd till nollstället
-                        const s1 = a1 / 2 * wc;
-                        const s2 = a2 / 2 * (w - wc);
-                        if (a1 > 0) { pos += s1; neg += -s2; }
-                        else { neg += -s1; pos += s2; }
-                    }
-                };
-                if (accelType === 'constant') {
-                    addConst(aStart, t1 - t0);
-                } else if (accelType === 'linear') {
-                    addLinear(getAcceleration(t0), getAcceleration(t1), t1 - t0);
-                } else { // two-phase: styckvis konstant, dela exakt vid brytpunkten
-                    const b = phaseTime;
-                    if (t1 <= b) addConst(aStart, t1 - t0);
-                    else if (t0 >= b) addConst(aSecond, t1 - t0);
-                    else { addConst(aStart, b - t0); addConst(aSecond, t1 - b); }
-                }
-                return { net, pos, neg };
-            };
-
-            // Area-polygoner (delade i positiv/negativ del, med korrekt klippning vid t-axeln)
-            const generateAreaPolygons = () => {
-                const steps = 240;
-                const positiveSegments = [];
-                const negativeSegments = [];
-                const y0 = scaleY(0);
-                const pushSeg = (arr, x1, yy1, x2, yy2) =>
-                    arr.push(`${x1},${y0} ${x1},${yy1} ${x2},${yy2} ${x2},${y0}`);
-                for (let i = 0; i < steps; i++) {
-                    const ta = areaStart + (i / steps) * (areaEnd - areaStart);
-                    const tb = areaStart + ((i + 1) / steps) * (areaEnd - areaStart);
-                    const a1 = getAcceleration(ta);
-                    const a2 = getAcceleration(tb);
-                    if (a1 >= 0 && a2 >= 0) {
-                        pushSeg(positiveSegments, scaleX(ta), scaleY(a1), scaleX(tb), scaleY(a2));
-                    } else if (a1 <= 0 && a2 <= 0) {
-                        pushSeg(negativeSegments, scaleX(ta), scaleY(a1), scaleX(tb), scaleY(a2));
-                    } else {
-                        const tc = ta + (tb - ta) * Math.abs(a1) / (Math.abs(a1) + Math.abs(a2));
-                        const xc = scaleX(tc);
-                        if (a1 > 0) {
-                            pushSeg(positiveSegments, scaleX(ta), scaleY(a1), xc, y0);
-                            pushSeg(negativeSegments, xc, y0, scaleX(tb), scaleY(a2));
-                        } else {
-                            pushSeg(negativeSegments, scaleX(ta), scaleY(a1), xc, y0);
-                            pushSeg(positiveSegments, xc, y0, scaleX(tb), scaleY(a2));
-                        }
-                    }
-                }
-                return { positiveSegments, negativeSegments };
-            };
-
-            // Dra area-gränserna (start/slut) med musen/fingret
-            const svgRef = useRef(null);
-            const draggingRef = useRef(null); // 'start' | 'end' | null
-            const [dragging, setDragging] = useState(null);
-
-            const clientToTime = (clientX) => {
-                const svg = svgRef.current;
-                if (!svg || !svg.getScreenCTM) return null;
-                const ctm = svg.getScreenCTM();
-                if (!ctm) return null;
-                const pt = svg.createSVGPoint();
-                pt.x = clientX; pt.y = 0;
-                const loc = pt.matrixTransform(ctm.inverse());
-                let t = ((loc.x - padding) / graphWidth) * FIXED_MAX_TIME;
-                t = Math.round(t * 2) / 2; // halvsekundssteg
-                return Math.max(0, Math.min(FIXED_MAX_TIME, t));
-            };
-            const startBoundaryDrag = (which) => (e) => {
-                draggingRef.current = which;
-                setDragging(which);
-                e.preventDefault();
-                e.stopPropagation();
-            };
-            useEffect(() => {
-                const move = (e) => {
-                    if (!draggingRef.current) return;
-                    const t = clientToTime(e.clientX);
-                    if (t === null) return;
-                    if (draggingRef.current === 'start') {
-                        setAreaStart(Math.min(t, areaEnd - 0.5));
-                    } else {
-                        setAreaEnd(Math.max(t, areaStart + 0.5));
-                    }
-                };
-                const up = () => {
-                    if (!draggingRef.current) return;
-                    draggingRef.current = null;
-                    setDragging(null);
-                };
-                window.addEventListener('pointermove', move);
-                window.addEventListener('pointerup', up);
-                return () => {
-                    window.removeEventListener('pointermove', move);
-                    window.removeEventListener('pointerup', up);
-                };
-            }, [areaStart, areaEnd]);
-
-            // ── Rörelsesimulering: ett objekt som rör sig som grafen beskriver ──
-            // Hastigheten är v(t) = v₀ + arean under a-t-grafen fram till t,
-            // och läget x(t) = integralen av hastigheten. Vi förberäknar en
-            // tabell över (t, v, x) och interpolerar under uppspelningen.
-            const [isPlaying, setIsPlaying] = useState(false);
-            const [simTime, setSimTime] = useState(0);
-            const simTimeRef = useRef(0);
-            const rafRef = useRef(null);
-            const lastTsRef = useRef(null);
-
-            const motion = useMemo(() => {
-                const N = 400;
-                const dt = FIXED_MAX_TIME / N;
-                const arr = [{ t: 0, v: v0, x: 0 }];
-                let x = 0, vPrev = v0;
-                for (let i = 1; i <= N; i++) {
-                    const tb = i * dt;
-                    const v = v0 + integrate(0, tb).net; // exakt hastighet (area upp till tb)
-                    x += (vPrev + v) / 2 * dt;            // läge via trapets av hastigheten
-                    vPrev = v;
-                    arr.push({ t: tb, v, x });
-                }
-                let xMin = Infinity, xMax = -Infinity;
-                for (const p of arr) { if (p.x < xMin) xMin = p.x; if (p.x > xMax) xMax = p.x; }
-                return { arr, xMin: Math.min(xMin, 0), xMax: Math.max(xMax, 0) };
-            }, [accelType, aStart, aSecond, phaseTime, v0]);
-
-            const sampleAt = (t) => {
-                const arr = motion.arr;
-                const N = arr.length - 1;
-                const f = Math.max(0, Math.min(N, (t / FIXED_MAX_TIME) * N));
-                const i = Math.floor(f);
-                if (i >= N) return arr[N];
-                const frac = f - i, a = arr[i], b = arr[i + 1];
-                return { t, v: a.v + (b.v - a.v) * frac, x: a.x + (b.x - a.x) * frac };
-            };
-
-            useEffect(() => {
-                if (!isPlaying) return;
-                const SIM_PER_SEC = 1.0; // sim-sekunder per realsekund (realtid: 1 s ≈ 1 s)
-                const tick = (ts) => {
-                    if (lastTsRef.current == null) lastTsRef.current = ts;
-                    const dts = (ts - lastTsRef.current) / 1000;
-                    lastTsRef.current = ts;
-                    const next = simTimeRef.current + dts * SIM_PER_SEC;
-                    if (next >= FIXED_MAX_TIME) {
-                        simTimeRef.current = FIXED_MAX_TIME;
-                        setSimTime(FIXED_MAX_TIME);
-                        setIsPlaying(false);
-                        return;
-                    }
-                    simTimeRef.current = next;
-                    setSimTime(next);
-                    rafRef.current = requestAnimationFrame(tick);
-                };
-                rafRef.current = requestAnimationFrame(tick);
-                return () => { cancelAnimationFrame(rafRef.current); lastTsRef.current = null; };
-            }, [isPlaying]);
-
-            const togglePlay = () => {
-                if (isPlaying) { setIsPlaying(false); return; }
-                if (simTimeRef.current >= FIXED_MAX_TIME - 0.001) { simTimeRef.current = 0; setSimTime(0); }
-                setIsPlaying(true);
-            };
-            const resetSim = () => { setIsPlaying(false); simTimeRef.current = 0; setSimTime(0); };
-            const scrub = (t) => { setIsPlaying(false); simTimeRef.current = t; setSimTime(t); };
-
-            // Beräkningar
-            const area = integrate(areaStart, areaEnd);          // över valt intervall
-            const deltaV = area.net;                              // hastighetsändring Δv
-            const vAtStart = v0 + integrate(0, areaStart).net;    // hastighet vid intervallets start
-            const vAtEnd = v0 + integrate(0, areaEnd).net;        // hastighet vid intervallets slut
-            const areaPolygons = generateAreaPolygons();
-
-            // Aktuell tidpunkt i rörelsen (driver bilen + punkten på grafen)
-            const cur = sampleAt(simTime);
-            const curA = getAcceleration(simTime);
-            // FAST skala för rörelsebanan (meter → pixlar). Viktigt: en auto-skalning
-            // som anpassar banan efter rörelsens storlek skulle dölja accelerationen —
-            // x(t)/x_max blir t²/T², oberoende av a, så alla rörelser ser likadana ut.
-            // Med fast skala rör sig bilen synligt längre/snabbare vid högre acceleration.
-            // x = 0 ligger i mitten; vid hög acceleration åker bilen ur bild (den
-            // stannar INTE vid kanten — det skulle se ut som a = 0). Halva banan
-            // motsvarar FULL_SCALE_M så att vanliga accelerationer ändå ryms.
-            const trackPad = padding;
-            const trackW = svgWidth - 2 * padding;
-            const FULL_SCALE_M = 250;     // halva banans bredd motsvarar 250 m
-            const CENTER_FRAC = 0.5;      // x = 0 i mitten
-            const PPM = (trackW * (1 - CENTER_FRAC)) / FULL_SCALE_M; // pixlar per meter
-            const worldToScreen = (xm) => trackPad + CENTER_FRAC * trackW + xm * PPM;
-            const startX = worldToScreen(0);
-            const carX = worldToScreen(cur.x); // ingen klampning — bilen får åka ur bild
-            const carVisible = carX >= trackPad - 20 && carX <= trackPad + trackW + 20;
-
-            // Geometriskt "snyggt" uttryck för konstant acceleration (rektangel)
-            const widthT = areaEnd - areaStart;
-            const aConst = aStart; // gäller vid 'constant'
-
-            const x0px = scaleX(0);
-            const y0px = scaleY(0);
+            const fragan = (id) => (
+                <div style={{ color: 'var(--lab-ink)' }}>
+                    <p style={{ fontSize: 15, lineHeight: 1.5 }}>Bilen har hastigheten <span style={{ whiteSpace: 'nowrap' }}><em>v</em>₀ = {fmt(v0)} m/s</span> vid <span style={{ whiteSpace: 'nowrap' }}><em>t</em> = 0</span>. Vilken hastighet har den vid <span style={{ whiteSpace: 'nowrap' }}><em>t</em> = {fmt(t)} s</span>?</p>
+                    {!facit && <form className="flex flex-wrap items-center gap-2 mt-2" onSubmit={(e) => { e.preventDefault(); ratta(); }}>
+                        <input id={id} className="num-input" style={{ width: 64, height: 'auto' }} inputMode="text" autoComplete="off" aria-label="Hastigheten i m/s" value={svar} onChange={(e) => { setSvar(e.target.value); setDom(null); }} /><span>m/s</span>
+                        <button type="submit" className="btn-toggle" style={{ padding: '6px 12px', fontSize: 14 }}>Rätta</button>
+                        <button type="button" className="btn-toggle" style={{ padding: '6px 12px', fontSize: 14 }} onClick={visaFacit}>Visa svaret</button>
+                    </form>}
+                    {dom && <p className="mt-2" role="status" style={{ fontSize: 14, fontWeight: 600, color: dom.ratt ? '#1e7a45' : 'var(--lab-ink)' }}>{dom.text}</p>}
+                    {facit && <React.Fragment><Utrakning a={a} v0={v0} t={t} /><button className="btn-toggle mt-3" style={{ padding: '7px 14px', fontSize: 14 }} onClick={ny}>Ny uppgift</button></React.Fragment>}
+                    {poang.av > 0 && <p className="mt-2" style={{ fontSize: 13, color: 'var(--lab-ink-soft)' }}>Rätt: {poang.ratt} av {poang.av}</p>}
+                </div>
+            );
+            const LAGEN = [['utforska', 'Utforska'], ['uppgift', 'Bestäm hastigheten']];
 
             return (
-                <div className="min-h-screen bg-gray-50 py-8 px-4">
-                    <div className="max-w-7xl mx-auto">
-                        {/* Header */}
-                        <div className="text-center mb-8">
-                            <h1 className="text-5xl font-bold text-gray-900 mb-4">Acceleration-tid-diagram</h1>
-                            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                                Utforska hur accelerationen förändras över tid. Lär dig att <strong>arean mellan grafen och tidsaxeln ger hastighetsändringen</strong> — area under axeln räknas som negativ.
-                            </p>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.6">Fysik nivå 1</a> / Acceleration-tid-diagram
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Acceleration-tid-diagram</h1>
+                        <p className="mt-2 mb-4" style={{ color: 'var(--lab-ink-soft)', maxWidth: 780 }}>
+                            Dra i de röda punkterna och bestäm bilens acceleration. Arean mellan grafen och tidsaxeln är hastighetsändringen.
+                            Tryck på <strong>Spela</strong> och se hur hastigheten ändras när arean växer.
+                        </p>
+                        <div className="glass-card rounded-xl p-4 mb-5 flex flex-wrap items-center gap-x-3 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                            <div className="flex items-center gap-x-3"><Vbl label="Hastighetsändring">Δ<em>v</em></Vbl><span className="fnum">=</span>
+                            <Vbl label="Acceleration"><em>a</em></Vbl><span className="fnum">·</span><Vbl label="Tid">Δ<em>t</em></Vbl></div>
+                            <span style={{ marginLeft: 6, color: 'var(--lab-ink-soft)' }}>= arean i <em>a-t</em>-diagrammet</span>
+                            <span className="hidden md:inline-block" style={{ width: 1, height: 36, background: 'var(--lab-line-strong)', margin: '0 10px' }} />
+                            <div className="flex items-center gap-x-3"><Vbl label="Hastighet"><em>v</em></Vbl><span className="fnum">=</span><Vbl label="Från början"><em>v</em>₀</Vbl><span className="fnum">+</span><Vbl label="Ändring">Δ<em>v</em></Vbl></div>
                         </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            {/* Main Graph Area */}
-                            <div className="lg:col-span-2 space-y-6">
-                                {/* Graph */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h2 className="text-2xl font-bold mb-4 text-gray-800">Acceleration-tid-graf</h2>
-                                    <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <svg ref={svgRef} viewBox={`0 ${-topBand} ${svgWidth} ${svgHeight + topBand}`} preserveAspectRatio="xMidYMid meet" className="bg-white">
-                                        <defs>
-                                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                                                <polygon points="0 0, 10 3, 0 6" fill="#38bdf8" />
-                                            </marker>
-                                        </defs>
-
-                                        {/* ── Rörelsebana ovanför diagrammet (syns även i fullskärm) ── */}
-                                        <g>
-                                            <rect x={trackPad - 16} y={-54} width={trackW + 32} height="32" rx="6" fill="#374151" />
-                                            <line x1={trackPad - 16} y1={-38} x2={trackPad + trackW + 16} y2={-38} stroke="#fbbf24" strokeWidth="2.5" strokeDasharray="14,12" />
-                                            {/* avståndslinjal (m) — fast skala gör accelerationen synlig */}
-                                            {[-250, -200, -150, -100, -50, 50, 100, 150, 200, 250].map((m) => {
-                                                const x = worldToScreen(m);
-                                                if (x < trackPad - 2 || x > trackPad + trackW + 2) return null;
-                                                return (
-                                                    <g key={`tick-${m}`}>
-                                                        <line x1={x} y1={-22} x2={x} y2={-16} stroke="#9aa6b2" strokeWidth="1" />
-                                                        <text x={x} y={-5} textAnchor="middle" fontSize="9" fill="#9aa6b2">{m < 0 ? '−' + Math.abs(m) : m} m</text>
-                                                    </g>
-                                                );
-                                            })}
-                                            {/* startmarkering (x = 0) */}
-                                            <line x1={startX} y1={-70} x2={startX} y2={-14} stroke="#10b981" strokeWidth="2" strokeDasharray="4,3" />
-                                            <text x={startX} y={-76} textAnchor="middle" fontSize="12" fill="#059669" fontWeight="bold">start (<tspan fontStyle="italic">x</tspan> = 0)</text>
-                                            {/* bil + riktningspil — döljs när bilen åkt ur bild */}
-                                            {carVisible && (
-                                                <>
-                                                    {Math.abs(cur.v) > 0.05 && (
-                                                        <text x={carX + (cur.v >= 0 ? 32 : -32)} y={-60} textAnchor="middle" fontSize="18" fill="#1d4ed8" fontWeight="bold">{cur.v >= 0 ? '→' : '←'}</text>
-                                                    )}
-                                                    {/* 🚗 pekar vänster i typsnittet → spegelvänd när den kör åt höger */}
-                                                    <g transform={`translate(${carX}, 0)`}>
-                                                        <text x="0" y={-24} textAnchor="middle" fontSize="36"
-                                                              transform={cur.v >= 0 ? 'scale(-1,1)' : undefined}
-                                                              style={{ userSelect: 'none' }}>🚗</text>
-                                                    </g>
-                                                </>
-                                            )}
-                                        </g>
-
-                                        {/* Grid lines */}
-                                        {xAxisValues.map((t, i) => (
-                                            <line key={`grid-x-${i}`} x1={scaleX(t)} y1={padding} x2={scaleX(t)} y2={svgHeight - padding} stroke="#a7b0bd" strokeWidth="1" />
-                                        ))}
-                                        {yAxisValues.map((a, i) => (
-                                            <line key={`grid-y-${i}`} x1={padding} y1={scaleY(a)} x2={svgWidth - padding} y2={scaleY(a)} stroke="#a7b0bd" strokeWidth="1" />
-                                        ))}
-
-                                        {/* Area under/over curve — visas under linjen */}
-                                        {showArea && (
-                                            <>
-                                                {areaPolygons.positiveSegments.map((points, i) => (
-                                                    <polygon key={`pos-${i}`} points={points} fill="rgba(34, 197, 94, 0.32)" stroke="none" />
-                                                ))}
-                                                {areaPolygons.negativeSegments.map((points, i) => (
-                                                    <polygon key={`neg-${i}`} points={points} fill="rgba(239, 68, 68, 0.32)" stroke="none" />
-                                                ))}
-                                                {/* Lodräta gränslinjer för intervallet */}
-                                                {[areaStart, areaEnd].map((t, i) => (
-                                                    <line key={`bound-${i}`} x1={scaleX(t)} y1={padding} x2={scaleX(t)} y2={svgHeight - padding}
-                                                          stroke="#1d4ed8" strokeWidth="1.5" strokeDasharray="4,4" />
-                                                ))}
-                                            </>
-                                        )}
-
-                                        {/* Axes with arrows (cyan, svensk diagramkonvention) */}
-                                        <line x1={padding} y1={scaleY(0)} x2={svgWidth - padding + 10} y2={scaleY(0)} stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrowhead)" />
-                                        <line x1={padding} y1={svgHeight - padding} x2={padding} y2={padding - 10} stroke="#38bdf8" strokeWidth="2" markerEnd="url(#arrowhead)" />
-
-                                        {/* Axis labels */}
-                                        {xAxisValues.map((t, i) => (
-                                            <text key={`label-x-${i}`} x={scaleX(t)} y={scaleY(0) + 20} textAnchor="middle" fontSize="12" fill="#666">{t}</text>
-                                        ))}
-                                        {yAxisValues.map((a, i) => (
-                                            a !== 0 && <text key={`label-y-${i}`} x={padding - 10} y={scaleY(a) + 5} textAnchor="end" fontSize="12" fill="#666">{a}</text>
-                                        ))}
-
-                                        {/* Axis titles */}
-                                        <text x={svgWidth / 2} y={svgHeight - 10} textAnchor="middle" fontSize="16" fontWeight="bold" fill="#334155">
-                                            Tid (s)
-                                        </text>
-                                        <text x={20} y={svgHeight / 2} textAnchor="middle" fontSize="16" fontWeight="bold" fill="#334155"
-                                              transform={`rotate(-90, 20, ${svgHeight / 2})`}>
-                                            Acceleration (m/s²)
-                                        </text>
-
-                                        {/* Δv-etikett i den dominerande arean */}
-                                        {showArea && Math.abs(deltaV) > 0.05 && (
-                                            <text x={(scaleX(areaStart) + scaleX(areaEnd)) / 2}
-                                                  y={scaleY(0) + (deltaV >= 0 ? -10 : 22)}
-                                                  textAnchor="middle" fontSize="15" fontWeight="bold"
-                                                  fill={deltaV >= 0 ? '#15803d' : '#b91c1c'}
-                                                  style={{ pointerEvents: 'none' }}>
-                                                Δ<tspan fontStyle="italic">v</tspan> = {fmt(deltaV)} m/s
-                                            </text>
-                                        )}
-
-                                        {/* Main graph line */}
-                                        <path d={generatePath()} fill="none" stroke="#ef4444" strokeWidth="3" />
-
-                                        {/* Playhead — markerar bilens aktuella tidpunkt på grafen */}
-                                        <line x1={scaleX(simTime)} y1={padding} x2={scaleX(simTime)} y2={svgHeight - padding}
-                                              stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3,3" />
-                                        <circle cx={scaleX(simTime)} cy={scaleY(curA)} r="6.5" fill="#f59e0b" />
-
-                                        {/* Dragbara gränshandtag (på t-axeln) */}
-                                        {showArea && [['start', areaStart], ['end', areaEnd]].map(([which, t]) => (
-                                            <g key={`handle-${which}`}>
-                                                <circle cx={scaleX(t)} cy={y0px} r="16" fill="transparent"
-                                                        style={{ cursor: dragging ? 'grabbing' : 'ew-resize' }}
-                                                        onPointerDown={startBoundaryDrag(which)} />
-                                                <circle cx={scaleX(t)} cy={y0px} r={dragging === which ? 8 : 6}
-                                                        fill="#1d4ed8"
-                                                        style={{ cursor: dragging ? 'grabbing' : 'ew-resize' }}
-                                                        onPointerDown={startBoundaryDrag(which)} />
-                                            </g>
-                                        ))}
-                                    </svg>
-
-                                    {/* Inställningsruta uppe till höger (endast fullskärm), hopfällbar.
-                                        Glidarna flyttades hit från bottenpanelen (.fs-controls) —
-                                        panelen låg ovanpå grafens nedre/negativa område och gömde
-                                        inbromsningsläget bakom sig (placeringsregeln 2026-08-31). */}
-                                    {isFullscreen && (togglesOpen ? (
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-3/5 order-1">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen smal={smal} fullskarm={fullskarm} a={a} v0={v0} t={t} dold={dold} last={uppgift} svgRef={svgRef} onDrag={borjaDra} onTangent={tangent} />
+                                    {fullskarm && (ruta ? (
                                         <div className="scene-toggles">
-                                            <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                                    aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                                    <path d="M6 12h12" />
-                                                </svg>
+                                            <button className="st-hide" onClick={() => setRuta(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
                                             </button>
-                                            <div className="st-title">Typ av acceleration</div>
-                                            {[['constant', 'Konstant acceleration'], ['linear', 'Linjärt föränderlig'], ['two-phase', 'Acceleration + inbromsning']].map(([m, lbl]) => (
-                                                <label key={m}>
-                                                    <input type="radio" name="accelTypeFs" checked={accelType === m} onChange={() => setAccelType(m)} />
-                                                    <span>{lbl}</span>
-                                                </label>
-                                            ))}
-                                            <div className="st-title mt">Visa</div>
-                                            <label>
-                                                <input type="checkbox" checked={showArea} onChange={(e) => setShowArea(e.target.checked)} />
-                                                <span>Area (hastighetsändring)</span>
-                                            </label>
-                                            {isFullscreen && (
-                                                <React.Fragment>
-                                                    <div className="st-title mt">Reglage</div>
-                                                    <div className="st-sliders">
-                                                        <div className="st-slider">
-                                                            <div className="st-slider-top">
-                                                                <span>Tid (<em>t</em>)</span>
-                                                                <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>
-                                                                    <em>t</em> = {fmt(simTime)} s · <em>v</em> = {fmt(cur.v)} m/s
-                                                                </span>
-                                                            </div>
-                                                            <input type="range" min="0" max={FIXED_MAX_TIME} step="0.1" value={simTime}
-                                                                   onChange={(e) => scrub(parseFloat(e.target.value))} />
-                                                        </div>
-                                                        <div className="st-slider">
-                                                            <div className="st-slider-top">
-                                                                <span>{accelType === 'linear' ? <>Start-acceleration (<em>a</em>₀)</> : accelType === 'two-phase' ? <>Acceleration fas 1 (<em>a</em>₁)</> : <>Acceleration (<em>a</em>)</>}</span>
-                                                                <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{fmt(aStart)} m/s²</span>
-                                                            </div>
-                                                            <input type="range" min="-8" max="8" step="0.5" value={aStart}
-                                                                   onChange={(e) => setAStart(parseFloat(e.target.value))} />
-                                                        </div>
-                                                        {accelType !== 'constant' && (
-                                                            <div className="st-slider">
-                                                                <div className="st-slider-top">
-                                                                    <span>{accelType === 'linear' ? <>Slut-acceleration (<em>a</em>₁)</> : <>Acceleration fas 2 (<em>a</em>₂)</>}</span>
-                                                                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{fmt(aSecond)} m/s²</span>
-                                                                </div>
-                                                                <input type="range" min="-8" max="8" step="0.5" value={aSecond}
-                                                                       onChange={(e) => setASecond(parseFloat(e.target.value))} />
-                                                            </div>
-                                                        )}
-                                                        {accelType === 'two-phase' && (
-                                                            <div className="st-slider">
-                                                                <div className="st-slider-top">
-                                                                    <span>Brytpunkt (<em>t</em>)</span>
-                                                                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{fmt(phaseTime)} s</span>
-                                                                </div>
-                                                                <input type="range" min="1" max="9" step="0.5" value={phaseTime}
-                                                                       onChange={(e) => setPhaseTime(parseFloat(e.target.value))} />
-                                                            </div>
-                                                        )}
-                                                        <div className="st-slider">
-                                                            <div className="st-slider-top">
-                                                                <span>Intervall: start</span>
-                                                                <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{fmt(areaStart)} s</span>
-                                                            </div>
-                                                            <input type="range" min="0" max={FIXED_MAX_TIME - 0.5} step="0.5" value={areaStart}
-                                                                   onChange={(e) => { const val = parseFloat(e.target.value); setAreaStart(Math.min(val, areaEnd - 0.5)); }} />
-                                                        </div>
-                                                        <div className="st-slider">
-                                                            <div className="st-slider-top">
-                                                                <span>Intervall: slut</span>
-                                                                <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{fmt(areaEnd)} s</span>
-                                                            </div>
-                                                            <input type="range" min="0.5" max={FIXED_MAX_TIME} step="0.5" value={areaEnd}
-                                                                   onChange={(e) => { const val = parseFloat(e.target.value); setAreaEnd(Math.max(val, areaStart + 0.5)); }} />
-                                                        </div>
-                                                    </div>
-                                                </React.Fragment>
-                                            )}
-                                            <div className="st-title mt">Rörelse</div>
-                                            <div style={{ display: 'flex', gap: '6px', marginTop: '2px' }}>
-                                                <button onClick={togglePlay}
-                                                        style={{ padding: '5px 10px', borderRadius: '6px', fontWeight: 600, color: '#fff', background: isPlaying ? '#f59e0b' : '#16a34a', border: 'none', cursor: 'pointer', flex: 1 }}>
-                                                    {isPlaying ? '⏸ Pausa' : '▶ Spela'}
-                                                </button>
-                                                <button onClick={resetSim}
-                                                        style={{ padding: '5px 10px', borderRadius: '6px', fontWeight: 600, color: '#0f1620', background: 'rgba(15,22,32,0.10)', border: 'none', cursor: 'pointer', flex: 1 }}>
-                                                    ↺ Återställ
-                                                </button>
-                                            </div>
+                                            <div className="st-title">Läge</div>
+                                            {LAGEN.map(([k, n]) => <label key={k}><input type="radio" name="lageFs" checked={lageVal === k} onChange={() => bytLage(k)} /><span>{n}</span></label>)}
+                                            {uppgift ? <div style={{ marginTop: 8 }}>{fragan('svarFs')}</div> : <React.Fragment>
+                                                <div className="st-title mt">Rörelse</div>
+                                                {Object.entries(FORVAL).map(([k, r]) => <label key={k}><input type="radio" name="valFs" checked={val === k} onChange={() => valj(k)} /><span>{r.namn}</span></label>)}
+                                                <div className="st-title mt">Reglage</div>
+                                                {reglage()}
+                                                <div className="st-actions">
+                                                    <button className="btn-toggle" onClick={() => spelar ? stanna() : setSpelar(true)}>{spelText}</button>
+                                                    <button className="btn-toggle" onClick={() => { setSpelar(false); setT(0); }}>Börja om</button>
+                                                </div>
+                                            </React.Fragment>}
                                         </div>
                                     ) : (
-                                        <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                                aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                 strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                                <line x1="4" y1="8" x2="20" y2="8" />
-                                                <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                                <line x1="4" y1="16" x2="20" y2="16" />
-                                                <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                                        <button className="st-show-btn" onClick={() => setRuta(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
                                             </svg>
                                         </button>
                                     ))}
-
-                                    {/* Fullskärmsknapp (kanonisk ikon, uppe till vänster) */}
-                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                            title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                                        {isFullscreen ? (
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
-                                            </svg>
+                                    <button className="fs-btn" onClick={vaxlaFullskarm} aria-label="Fullskärm" title={fullskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {fullskarm ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" /></svg>
                                         ) : (
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
-                                            </svg>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" /></svg>
                                         )}
                                     </button>
-                                    </div>
-
-                                    {/* Status display */}
-                                    <div className="mt-4 p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
-                                        <h3 className="font-bold text-lg mb-2 text-blue-900">📊 Resultat över intervallet <em>t</em> = {fmt(areaStart)} s till {fmt(areaEnd)} s:</h3>
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4">
-                                            <div>
-                                                <span className="text-gray-600">Hastighetsändring:</span>
-                                                <span className="ml-2 font-bold text-xl text-blue-600">Δ<em>v</em> = {fmt(deltaV)} m/s</span>
-                                            </div>
-                                            <div>
-                                                <span className="text-gray-600">Sluthastighet:</span>
-                                                <span className="ml-2 font-bold text-xl text-green-600"><em>v</em> = {fmt(vAtEnd)} m/s</span>
-                                            </div>
-                                        </div>
-                                        <p className="mt-2 text-sm text-gray-700">
-                                            {deltaV > 0.05 && "🚀 Sammanlagt ökar hastigheten (mer area ovanför axeln)"}
-                                            {deltaV < -0.05 && "🛑 Sammanlagt minskar hastigheten (mer area under axeln)"}
-                                            {Math.abs(deltaV) <= 0.05 && "⚖️ Lika mycket area ovanför och under axeln — hastigheten är oförändrad"}
-                                        </p>
-                                    </div>
                                 </div>
-
-                                {/* Rörelsekontroller (bilen visas ovanför diagrammet) */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-                                        <h2 className="text-2xl font-bold text-gray-800">🚗 Rörelse</h2>
-                                        <div className="flex items-center gap-2">
-                                            <button onClick={togglePlay}
-                                                    className={`px-4 py-2 rounded-lg font-semibold text-white shadow transition ${isPlaying ? 'bg-amber-500 hover:bg-amber-600' : 'bg-green-600 hover:bg-green-700'}`}>
-                                                {isPlaying ? '⏸ Pausa' : '▶ Spela upp'}
-                                            </button>
-                                            <button onClick={resetSim}
-                                                    className="px-4 py-2 rounded-lg font-semibold bg-gray-200 hover:bg-gray-300 text-gray-700 shadow transition">
-                                                ↺ Återställ
-                                            </button>
-                                        </div>
-                                    </div>
-
-                                    {/* live-avläsning */}
-                                    <div className="grid grid-cols-3 gap-2 mt-3 text-center">
-                                        <div className="bg-amber-50 rounded-lg p-2 border border-amber-200">
-                                            <div className="text-xs text-gray-500">Tid</div>
-                                            <div className="font-bold text-amber-700"><em>t</em> = {fmt(simTime)} s</div>
-                                        </div>
-                                        <div className="bg-green-50 rounded-lg p-2 border border-green-200">
-                                            <div className="text-xs text-gray-500">Hastighet</div>
-                                            <div className="font-bold text-green-700"><em>v</em> = {fmt(cur.v)} m/s</div>
-                                        </div>
-                                        <div className="bg-blue-50 rounded-lg p-2 border border-blue-200">
-                                            <div className="text-xs text-gray-500">Läge</div>
-                                            <div className="font-bold text-blue-700"><em>x</em> = {fmt(cur.x)} m</div>
-                                        </div>
-                                    </div>
-
-                                    {/* tidsreglage (scrubber) */}
-                                    <div className="mt-4">
-                                        <input type="range" min="0" max={FIXED_MAX_TIME} step="0.1" value={simTime}
-                                               onChange={(e) => scrub(parseFloat(e.target.value))}
-                                               className="w-full h-2 bg-amber-200 rounded-lg appearance-none cursor-pointer" />
-                                        <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                            <span>0 s</span><span>{FIXED_MAX_TIME} s</span>
-                                        </div>
-                                    </div>
-
-                                    <p className="text-sm text-gray-600 mt-3">
-                                        Bilen ovanför diagrammet kör så som grafen beskriver. Den <span className="font-semibold" style={{ color: '#f59e0b' }}>orangea punkten</span> markerar bilens aktuella tidpunkt på grafen — arean upp till den punkten är hastighetsändringen, och därför ändrar bilen sin fart precis så.
-                                    </p>
-                                </div>
-
-                                {/* Area Analysis */}
-                                {showArea && (
-                                    <div className="bg-blue-50 rounded-xl shadow-lg p-6 border-2 border-blue-200">
-                                        <h2 className="text-2xl font-bold mb-4 text-blue-900">📏 Areaanalys: hastighetsändring</h2>
-
-                                        {/* Färgkodning */}
-                                        <div className="mb-4 p-3 bg-white rounded-lg border border-gray-200">
-                                            <p className="font-semibold mb-2 text-sm">Färgkodning:</p>
-                                            <div className="flex gap-4 text-sm flex-wrap">
-                                                <div className="flex items-center gap-2">
-                                                    <div className="w-6 h-4 bg-green-500 bg-opacity-30 border border-green-500"></div>
-                                                    <span>Positiv area (<em>a</em> &gt; 0) → ökar <em>v</em></span>
-                                                </div>
-                                                <div className="flex items-center gap-2">
-                                                    <div className="w-6 h-4 bg-red-500 bg-opacity-30 border border-red-500"></div>
-                                                    <span>Negativ area (<em>a</em> &lt; 0) → minskar <em>v</em></span>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div className="formula-box bg-gradient-to-r from-blue-500 to-cyan-600" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4em', flexWrap: 'wrap' }}>
-                                            Δ<em>v</em> <span>=</span> positiv area <span>−</span> negativ area
-                                        </div>
-
-                                        {/* Beräkningar */}
-                                        <div className="calc-step">
-                                            <p className="font-semibold mb-3 text-lg">📊 Beräkningar (<em>t</em> = {fmt(areaStart)} s till {fmt(areaEnd)} s):</p>
-
-                                            {area.pos > 0.05 && (
-                                                <p className="mb-1">🟢 Positiv area: <span className="font-mono font-bold text-green-700">+{fmt(area.pos)} m/s</span></p>
-                                            )}
-                                            {area.neg > 0.05 && (
-                                                <p className="mb-1">🔴 Negativ area: <span className="font-mono font-bold text-red-700">−{fmt(area.neg)} m/s</span></p>
-                                            )}
-
-                                            {accelType === 'constant' && Math.abs(aConst) > 0.001 && (
-                                                <div className="mt-3 mb-1">
-                                                    <p className="text-sm text-gray-600 mb-1">Rektangelarea (höjd × bredd):</p>
-                                                    <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                        Δ<em>v</em> = <em>a</em> ⋅ Δ<em>t</em> = {fmt(aConst)} m/s² ⋅ {fmt(widthT)} s = <span className="font-bold">{fmt(deltaV)} m/s</span>
-                                                    </p>
-                                                </div>
-                                            )}
-
-                                            <div className="mt-4 pt-4 border-t-2 border-blue-300">
-                                                <p className="text-lg mb-2"><strong>Hastighetsändring:</strong></p>
-                                                <p className="text-2xl mb-1">
-                                                    <span className="highlight-value bg-blue-100">Δ<em>v</em> = {fmt(deltaV)} m/s</span>
-                                                </p>
-                                                <p className="text-sm text-gray-600 mb-4">
-                                                    {deltaV > 0.05 && "→ Hastigheten har ökat över intervallet"}
-                                                    {deltaV < -0.05 && "← Hastigheten har minskat över intervallet"}
-                                                    {Math.abs(deltaV) <= 0.05 && "○ Hastigheten är oförändrad — positiv och negativ area tar ut varandra"}
-                                                </p>
-
-                                                <p className="text-lg mb-2"><strong>Hastighet före och efter:</strong></p>
-                                                <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                    <em>v</em>(start) = {fmt(vAtStart)} m/s &nbsp;→&nbsp; <em>v</em>(slut) = <em>v</em>(start) + Δ<em>v</em> = <span className="highlight-value bg-green-100">{fmt(vAtEnd)} m/s</span>
-                                                </p>
-                                                <p className="text-xs text-gray-500 mt-1">(med starthastighet <em>v</em>₀ = {fmt(v0)} m/s vid <em>t</em> = 0)</p>
-                                            </div>
-                                        </div>
-
-                                        <div className="mt-4 p-4 bg-white rounded border-l-4 border-blue-500">
-                                            <p className="font-semibold text-blue-900 mb-2">💡 Viktigt att förstå:</p>
-                                            <ul className="text-sm text-gray-700 space-y-1 list-disc pl-5">
-                                                <li>Arean mellan <em>a</em>-<em>t</em>-grafen och tidsaxeln ger <strong>hastighetsändringen</strong> Δ<em>v</em>.</li>
-                                                <li>Area <strong>ovanför</strong> tidsaxeln (<em>a</em> &gt; 0) räknas <strong>positiv</strong> — hastigheten ökar.</li>
-                                                <li>Area <strong>under</strong> tidsaxeln (<em>a</em> &lt; 0) räknas <strong>negativ</strong> — hastigheten minskar.</li>
-                                                <li>Δ<em>v</em> är skillnaden mellan dem, inte den totala arean.</li>
-                                                {area.pos > 0.05 && area.neg > 0.05 && (
-                                                    <li className="font-bold text-blue-800">⚠️ Här finns både positiv och negativ area — de delvis tar ut varandra.</li>
-                                                )}
-                                            </ul>
-                                        </div>
-                                    </div>
-                                )}
                             </div>
 
-                            {/* Controls */}
-                            <div className="space-y-6">
-                                {/* Accel Type */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">Typ av acceleration</h3>
-                                    <div className="space-y-3">
-                                        {[['constant', 'Konstant acceleration'], ['linear', 'Linjärt föränderlig'], ['two-phase', 'Acceleration + inbromsning']].map(([m, lbl]) => (
-                                            <label key={m} className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition ${accelType === m ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                                                <input type="radio" name="accelType" value={m} checked={accelType === m}
-                                                       onChange={(e) => setAccelType(e.target.value)} className="w-5 h-5" />
-                                                <span className="ml-3 font-medium">{lbl}</span>
-                                            </label>
-                                        ))}
+                            <div className="lg:w-2/5 order-2">
+                                {!fullskarm && <React.Fragment>
+                                    <div className="grid grid-cols-2 gap-2 mb-4">
+                                        {LAGEN.map(([k, n]) => <button key={k} className={`btn-toggle ${lageVal === k ? 'active' : ''}`} aria-pressed={lageVal === k} style={{ padding: '8px 8px', fontSize: 14 }} onClick={() => bytLage(k)}>{n}</button>)}
                                     </div>
-                                </div>
-
-                                {/* Parameters */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">⚙️ Parametrar</h3>
-
-                                    {/* aStart */}
-                                    <div className="mb-6">
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="font-semibold text-gray-700">
-                                                {accelType === 'linear' ? <>Start-acceleration (<em>a</em>₀)</> : accelType === 'two-phase' ? <>Acceleration fas 1 (<em>a</em>₁)</> : <>Acceleration (<em>a</em>)</>}
-                                            </label>
-                                            <span className="text-lg font-bold text-blue-600">{fmt(aStart)} m/s²</span>
+                                    {uppgift ? <div className="glass-card rounded-xl p-4">{fragan('svar')}</div> : <React.Fragment>
+                                        <div className="flex gap-2 mb-4">
+                                            <button className="btn-toggle flex-1" style={{ borderColor: 'var(--lab-accent)', color: 'var(--lab-accent)' }} onClick={() => spelar ? stanna() : setSpelar(true)}>{spelText}</button>
+                                            <button className="btn-toggle" onClick={() => { setSpelar(false); setT(0); }}>Börja om</button>
                                         </div>
-                                        <input type="range" min="-8" max="8" step="0.5" value={aStart}
-                                               onChange={(e) => setAStart(parseFloat(e.target.value))}
-                                               className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" />
-                                        <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                            <span>−8,0 m/s²</span><span>8,0 m/s²</span>
+                                        <div className="flbl mb-2">Rörelse</div>
+                                        <div className="grid grid-cols-2 gap-2 mb-4">
+                                            {Object.entries(FORVAL).map(([k, r]) => <button key={k} className={`btn-toggle ${val === k ? 'active' : ''}`} aria-pressed={val === k} style={{ padding: '8px 8px', fontSize: 14 }} onClick={() => valj(k)}>{r.namn}</button>)}
                                         </div>
+                                        <div className="glass-card rounded-xl p-3 mb-4">{reglage()}</div>
+                                    </React.Fragment>}
+                                </React.Fragment>}
+
+                                {!uppgift && <div className="glass-card rounded-xl p-3" style={{ color: 'var(--lab-ink)' }}>
+                                    <h3 className="font-bold text-sm mb-2">Vid <em>t</em> = {fmt(t)} s</h3>
+                                    <div className="grid grid-cols-3 gap-2">
+                                        <Varde label={<span>Från början, <em>v</em>₀</span>}>{fmt(v0)} m/s</Varde>
+                                        <Varde label={<span>Arean, Δ<em>v</em></span>}>{fmt(v - v0)} m/s</Varde>
+                                        <Varde label={<span>Hastighet, <em>v</em></span>}>{fmt(v)} m/s</Varde>
                                     </div>
+                                    <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>{beskrivning()}</p>
+                                    {!spelar && t > 0 && <button className="btn-toggle mt-3" style={{ padding: '7px 14px', fontSize: 14 }} aria-expanded={rakna} onClick={() => setRakna(!rakna)}>{rakna ? 'Dölj uträkningen' : 'Visa uträkningen'}</button>}
+                                    {rakna && !spelar && t > 0 && <Utrakning a={a} v0={v0} t={t} />}
+                                </div>}
+                            </div>
+                        </main>
 
-                                    {/* aSecond */}
-                                    {accelType !== 'constant' && (
-                                        <div className="mb-6">
-                                            <div className="flex justify-between items-center mb-2">
-                                                <label className="font-semibold text-gray-700">
-                                                    {accelType === 'linear' ? <>Slut-acceleration (<em>a</em>₁)</> : <>Acceleration fas 2 (<em>a</em>₂)</>}
-                                                </label>
-                                                <span className="text-lg font-bold text-blue-600">{fmt(aSecond)} m/s²</span>
-                                            </div>
-                                            <input type="range" min="-8" max="8" step="0.5" value={aSecond}
-                                                   onChange={(e) => setASecond(parseFloat(e.target.value))}
-                                                   className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" />
-                                            <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                                <span>−8,0 m/s²</span><span>8,0 m/s²</span>
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* phaseTime */}
-                                    {accelType === 'two-phase' && (
-                                        <div className="mb-6">
-                                            <div className="flex justify-between items-center mb-2">
-                                                <label className="font-semibold text-gray-700">Brytpunkt (<em>t</em>)</label>
-                                                <span className="text-lg font-bold text-purple-600">{fmt(phaseTime)} s</span>
-                                            </div>
-                                            <input type="range" min="1" max="9" step="0.5" value={phaseTime}
-                                                   onChange={(e) => setPhaseTime(parseFloat(e.target.value))}
-                                                   className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" />
-                                            <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                                <span>1,0 s</span><span>9,0 s</span>
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* v0 */}
-                                    <div className="mb-2">
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="font-semibold text-gray-700">Starthastighet (<em>v</em>₀)</label>
-                                            <span className="text-lg font-bold text-green-600">{fmt(v0)} m/s</span>
-                                        </div>
-                                        <input type="range" min="-10" max="20" step="1" value={v0}
-                                               onChange={(e) => setV0(parseFloat(e.target.value))}
-                                               className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer" />
-                                        <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                            <span>−10,0 m/s</span><span>20,0 m/s</span>
-                                        </div>
-                                        <p className="text-xs text-gray-500 mt-1">Påverkar bara sluthastigheten, inte arean.</p>
-                                    </div>
-                                </div>
-
-                                {/* Display options */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">👁️ Visningsalternativ</h3>
-
-                                    <label className="flex items-center mb-4 cursor-pointer">
-                                        <input type="checkbox" checked={showArea} onChange={(e) => setShowArea(e.target.checked)} className="w-5 h-5 text-blue-600" />
-                                        <span className="ml-3 font-medium">Visa area (hastighetsändring)</span>
-                                    </label>
-
-                                    {showArea && (
-                                        <div className="mt-4 p-4 bg-blue-50 rounded-lg">
-                                            <p className="font-semibold mb-3 text-blue-900">Tidsintervall för area:</p>
-                                            <p className="text-xs text-gray-600 mb-3">Tips: du kan också dra de blå punkterna på tidsaxeln.</p>
-
-                                            <div className="mb-4">
-                                                <div className="flex justify-between items-center mb-2">
-                                                    <label className="text-sm font-medium">Starttid</label>
-                                                    <span className="font-bold text-blue-600">{fmt(areaStart)} s</span>
-                                                </div>
-                                                <input type="range" min="0" max={FIXED_MAX_TIME - 0.5} step="0.5" value={areaStart}
-                                                       onChange={(e) => { const val = parseFloat(e.target.value); setAreaStart(Math.min(val, areaEnd - 0.5)); }}
-                                                       className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer" />
-                                            </div>
-
-                                            <div>
-                                                <div className="flex justify-between items-center mb-2">
-                                                    <label className="text-sm font-medium">Sluttid</label>
-                                                    <span className="font-bold text-blue-600">{fmt(areaEnd)} s</span>
-                                                </div>
-                                                <input type="range" min="0.5" max={FIXED_MAX_TIME} step="0.5" value={areaEnd}
-                                                       onChange={(e) => { const val = parseFloat(e.target.value); setAreaEnd(Math.max(val, areaStart + 0.5)); }}
-                                                       className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer" />
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Formulas */}
-                                <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg p-6 border-2 border-purple-200">
-                                    <h3 className="text-xl font-bold mb-4 text-purple-900">📚 Formelsamling</h3>
-                                    <div className="space-y-3 text-sm">
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Hastighetsändring från area:</p>
-                                            <p className="font-mono mt-1">Δ<em>v</em> = area mellan <em>a</em>-<em>t</em>-grafen och <em>t</em>-axeln</p>
-                                            <p className="text-xs text-gray-600 mt-1">area under axeln räknas negativ</p>
-                                        </div>
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Vid konstant acceleration:</p>
-                                            <p className="font-mono mt-1">Δ<em>v</em> = <em>a</em>⋅Δ<em>t</em></p>
-                                        </div>
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Sluthastighet:</p>
-                                            <p className="font-mono mt-1"><em>v</em> = <em>v</em>₀ + Δ<em>v</em></p>
-                                        </div>
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Allmänt (integral):</p>
-                                            <p className="font-mono mt-1">Δ<em>v</em> = ∫ <em>a</em>(<em>t</em>) d<em>t</em></p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Info box */}
-                                <div className="bg-amber-50 rounded-xl shadow-lg p-6 border-2 border-amber-200">
-                                    <h3 className="text-xl font-bold mb-3 text-amber-900">💡 Kom ihåg!</h3>
-                                    <ul className="space-y-2 text-sm text-amber-900">
-                                        <li>✓ <strong>Area</strong> under <em>a</em>-<em>t</em>-graf = <strong>Hastighetsändring</strong> Δ<em>v</em></li>
-                                        <li>✓ Area <strong>ovanför</strong> tidsaxeln är positiv (<em>v</em> ökar)</li>
-                                        <li>✓ Area <strong>under</strong> tidsaxeln är negativ (<em>v</em> minskar)</li>
-                                        <li>✓ Δ<em>v</em> = positiv area − negativ area</li>
-                                        <li>✓ Horisontell linje = konstant acceleration → rektangelarea</li>
-                                        <li>✓ <em>v</em> = <em>v</em>₀ + Δ<em>v</em></li>
-                                    </ul>
-                                </div>
+                        <div className="grid md:grid-cols-2 gap-4 mt-6">
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Så läser du diagrammet</h3>
+                                <ul className="text-sm space-y-1" style={{ color: 'var(--lab-ink-soft)', listStyle: 'disc', paddingLeft: 18 }}>
+                                    <li>Röd area ligger över tidsaxeln och är positiv. Hastigheten ökar.</li>
+                                    <li>Blå area ligger under tidsaxeln och är negativ. Hastigheten minskar.</li>
+                                    <li>Grafen på tidsaxeln: accelerationen är noll och hastigheten är konstant.</li>
+                                    <li>Lutningen i <em>v-t</em>-diagrammet är accelerationen.</li>
+                                </ul>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Att pröva</h3>
+                                <ul className="text-sm space-y-1" style={{ color: 'var(--lab-ink-soft)', listStyle: 'disc', paddingLeft: 18 }}>
+                                    <li>Välj Starta och bromsa. När är hastigheten störst, och vad är accelerationen då?</li>
+                                    <li>Ställ in accelerationen så att bilen startar från vila och står still igen vid 10 s. Jämför den röda och den blå arean.</li>
+                                    <li>Välj Accelerationen ändras jämnt. Vad händer med hastigheten där grafen skär tidsaxeln?</li>
+                                    <li>Ändra bara <em>v</em>₀. Vad händer med arean, och vad händer med <em>v-t</em>-grafen?</li>
+                                </ul>
                             </div>
                         </div>
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”När accelerationen är noll står bilen still.”</strong> Nej, hastigheten är konstant. Välj Ingen acceleration och tryck på Spela.</li>
+                                <li><strong>”När grafen går nedåt minskar hastigheten.”</strong> Nej, hastigheten ökar så länge grafen ligger över tidsaxeln. Den ökar bara långsammare.</li>
+                                <li><strong>”Arean är hastigheten.”</strong> Nej, arean är hastighetsändringen. Begynnelsehastigheten måste läggas till.</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
             );
         };
 
-        ReactDOM.render(<AccelerationTimeSimulation />, document.getElementById('root'));
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

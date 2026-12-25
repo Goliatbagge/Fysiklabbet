@@ -655,7 +655,7 @@ const PLANETER = [
       'Ett dygn på Merkurius, från soluppgång till soluppgång, är dubbelt så långt som dess år.',
       'Utan en atmosfär som håller kvar värmen skiljer det nästan 600 grader mellan dag och natt.',
       'I kratrar vid polerna, dit solljuset aldrig når, finns troligen is.',
-      'Planeten har en enorm järnkärna som sträcker sig cirka 85 procent av vägen ut mot ytan.',
+      'Planeten har en enorm järnkärna som sträcker sig cirka 83 procent av vägen ut mot ytan.',
     ],
   },
   {
@@ -770,7 +770,7 @@ const PLANETER = [
     diameter: 120536, radie: 60268, massa: 5.683e26, g: 10.4, a: 9.537, period: 10759.22, L0: 49.94,
     fakta: [
       ['Diameter', '120 536 km'], ['Massa', '5,68 · 10<sup>26</sup> kg'], ['Tyngdfaktor', '10,4 N/kg'],
-      ['Ett dygn', '10 h 33 min'], ['Ett år', '29,4 jordår'], ['Avstånd till solen', 'AVST'],
+      ['Ett dygn', '10 h 33 min'], ['Ett år', '29,5 jordår'], ['Avstånd till solen', 'AVST'],
       ['Temperatur', '−140 °C'], ['Månar', 'över 270'], ['Flykthastighet', 'FLYKT'], ['Ljuset från solen tar', 'LJUS'],
     ],
     visste: [
@@ -782,10 +782,10 @@ const PLANETER = [
   },
   {
     id: 'uranus', namn: 'Uranus', kicker: 'Planet 7 från solen', kortTop: 'Planet 7',
-    ingress: 'En isjätte som ligger på sidan. Axeln lutar 98 grader, så varje pol har sommar i 42 år och sedan vinter lika länge.',
+    ingress: 'En isjätte som ligger på sidan. Axeln lutar 98 grader, så varje pol har dag i 42 år och sedan natt lika länge.',
     kort: 'Isjätten som ligger på sidan.',
     acc: '#8fe0e6', farg: '#9fd8df', gas: true,
-    tex: { karta: 'uranus.jpg' }, tilt: 97.77, spin: -0.026, hero: -0.9, sat: 1.1,
+    tex: { karta: 'uranus.jpg' }, tilt: 97.77, spin: 0.026, hero: -0.9, sat: 1.1,
     atmo: { farg: '#a6ecf3', sol: '#7fc8d8', tjock: 0.03, str: 0.9, inre: 0.5 },
     diameter: 51118, radie: 25559, massa: 8.681e25, g: 8.87, a: 19.19, period: 30688.5, L0: 313.23,
     fakta: [
@@ -802,14 +802,14 @@ const PLANETER = [
   },
   {
     id: 'neptunus', namn: 'Neptunus', kicker: 'Planet 8 från solen', kortTop: 'Planet 8',
-    ingress: 'Den yttersta planeten. En mörkblå värld med solsystemets snabbaste vindar, dit ljuset från solen behöver drygt fyra timmar.',
+    ingress: 'Den yttersta planeten. En kall, blågrön värld med solsystemets snabbaste vindar, dit ljuset från solen behöver drygt fyra timmar.',
     kort: 'Planeten som hittades med matematik.',
     acc: '#7d9dff', farg: '#4a6fd0', gas: true,
     tex: { karta: 'neptunus.jpg' }, tilt: 28.32, spin: 0.028, flow: 0.004, hero: -1.3, sat: 1.15,
     atmo: { farg: '#7aa6ff', sol: '#6f86d8', tjock: 0.03, str: 1.0, inre: 0.55 },
-    diameter: 49528, radie: 24764, massa: 1.024e26, g: 11.2, a: 30.07, period: 60182, L0: 304.88,
+    diameter: 49528, radie: 24764, massa: 1.024e26, g: 11.1, a: 30.07, period: 60182, L0: 304.88,
     fakta: [
-      ['Diameter', '49 528 km'], ['Massa', '1,02 · 10<sup>26</sup> kg'], ['Tyngdfaktor', '11,2 N/kg'],
+      ['Diameter', '49 528 km'], ['Massa', '1,02 · 10<sup>26</sup> kg'], ['Tyngdfaktor', '11,1 N/kg'],
       ['Ett dygn', '16 h 6 min'], ['Ett år', '164,8 jordår'], ['Avstånd till solen', 'AVST'],
       ['Temperatur', '−200 °C'], ['Månar', '16'], ['Flykthastighet', 'FLYKT'], ['Ljuset från solen tar', 'LJUS'],
     ],
@@ -864,7 +864,7 @@ const FORDJUPNING = {
     avsnitt: [
       ['En järnklump med tunt skal', 'Merkurius är den minsta planeten, något större än jordens måne. Ändå är den tät: bara jorden har högre medeldensitet. Det beror på att en ovanligt stor del av planeten är en järnkärna. En förklaring som många forskare tror på är att en jättekollision tidigt i solsystemets historia slet bort en stor del av den steniga manteln.'],
       ['Ett landskap av ärr', 'Ytan påminner om månens, full av kratrar från nedslag som pågått i miljarder år. Den största, Calorisbassängen, är cirka 1&nbsp;550&nbsp;km bred. Nedslaget var så kraftigt att marken på andra sidan planeten tycks ha skakats sönder. Ytan är dessutom full av långa branter, eftersom hela planeten har krympt när kärnan svalnat, ungefär som skalet på ett äpple som torkar.'],
-      ['Svår att nå', 'Merkurius ligger närmast solen men är ändå en av de svåraste planeterna att besöka. En rymdsond som faller inåt mot solen får hela tiden högre fart och måste bromsa för att kunna gå in i bana runt planeten. Mariner 10 flög förbi tre gånger på 1970-talet, och MESSENGER kretsade runt Merkurius mellan 2011 och 2015. Den europeisk-japanska rymdsonden BepiColombo ska gå in i bana runt planeten i slutet av 2026.'],
+      ['Svår att nå', 'Merkurius ligger närmast solen men är ändå en av de svåraste planeterna att besöka. En rymdsond som faller inåt mot solen får hela tiden högre fart och måste bromsa för att kunna gå in i bana runt planeten. Mariner 10 flög förbi tre gånger på 1970-talet, och MESSENGER kretsade runt Merkurius mellan 2011 och 2015. Den europeisk-japanska rymdsonden BepiColombo gick in i bana runt planeten i november 2026.'],
     ],
     udda: [
       'Merkurius bana vrider sig långsamt runt solen, lite mer än Newtons fysik kan förklara. Den lilla skillnaden blev ett av de första beläggen för Einsteins allmänna relativitetsteori.',
@@ -934,12 +934,12 @@ const FORDJUPNING = {
   jupiter: {
     avsnitt: [
       ['Nästan en stjärna?', 'Jupiter består mest av väte och helium, precis som solen. Men den skulle behöva ungefär 80 gånger så stor massa för att fusion ska kunna starta i kärnan. Jupiter strålar ändå ut mer värme än den får från solen, eftersom planeten fortfarande långsamt drar ihop sig och frigör energi.'],
-      ['Metalliskt väte', 'Djupt nere i planeten blir trycket så högt att vätet börjar uppföra sig som en metall och leder elektrisk ström. Strömmarna där ger Jupiter solsystemets kraftigaste planetära magnetfält, ungefär 20&nbsp;000 gånger kraftfullare än jordens. Strålningen i fältet är så intensiv att rymdsonder måste skyddas med tjocka väggar av titan.'],
+      ['Metalliskt väte', 'Djupt nere i planeten blir trycket så högt att vätet börjar uppföra sig som en metall och leder elektrisk ström. Strömmarna där ger Jupiter det kraftigaste magnetfältet av alla planeter. Vid molntopparna är det mer än tio gånger så starkt som vid jordens yta, och det når miljontals kilometer ut i rymden. Strålningen i fältet är så intensiv att rymdsonder måste skyddas med tjocka väggar av titan.'],
       ['Band och stormar', 'De ljusa zonerna och de mörka bältena är molnband där vindarna blåser åt olika håll, med hastigheter på över 500&nbsp;km/h. Den stora röda fläcken är ett gigantiskt högtryck. Den har krympt under de senaste hundra åren men är fortfarande ungefär 1,3 gånger så bred som jorden.'],
     ],
     udda: [
       'Jupiter har så stor massa att den och solen kretsar kring en gemensam punkt som ligger strax utanför solens yta.',
-      'År 1994 bröts kometen Shoemaker-Levy 9 i ett tjugotal bitar som störtade in i Jupiter en efter en. De största märkena i molnen var ungefär lika stora som jorden och syntes i månader.',
+      'År 1992 slet Jupiters tidvattenkrafter sönder kometen Shoemaker-Levy 9 i ett tjugotal bitar. Två år senare störtade de in i planeten en efter en. De största märkena i molnen var ungefär lika stora som jorden och syntes i månader.',
       'Månen Io är den mest vulkaniska platsen i solsystemet, med hundratals aktiva vulkaner. Det är Jupiters tidvattenkrafter som knådar Io och värmer upp dess inre.',
       'Månen Ganymedes är större än planeten Merkurius och är den enda månen man känner till som har ett eget magnetfält.',
       'Jupiter har ringar, men de är tunna och mörka. De upptäcktes först 1979, när Voyager 1 flög förbi.',
@@ -952,7 +952,7 @@ const FORDJUPNING = {
       ['Månar med hav och sjöar', 'Titan, den största månen, är större än Merkurius och den enda månen med en tjock atmosfär. Sonden Huygens landade där 2005, den mest avlägsna landning som gjorts. Den lilla månen Enceladus sprutar ut vatten ur sprickor vid sydpolen, från ett hav under isen. NASA planerar att skicka drönaren Dragonfly till Titan.'],
     ],
     udda: [
-      'Saturnus är den mest tillplattade planeten. Diametern är ungefär tio procent större vid ekvatorn än mellan polerna.',
+      'Saturnus är den mest tillplattade planeten. Diametern är ungefär elva procent större vid ekvatorn än mellan polerna.',
       'Ungefär vart femtonde år ser vi ringarna precis från kanten, och då försvinner de nästan helt i ett teleskop. Senast hände det i mars 2025.',
       'Galileo Galilei såg ringarna 1610 men förstod inte vad de var. Han trodde att Saturnus hade två stora följeslagare och beskrev dem senare som ”öron”.',
       'Månen Iapetus är ljus på ena sidan och mörk som asfalt på den andra.',
@@ -970,7 +970,7 @@ const FORDJUPNING = {
       'Herschel ville kalla planeten Georgium Sidus, Georges stjärna, efter kung Georg III av Storbritannien.',
       'Ringarna upptäcktes 1977, när Uranus passerade framför en stjärna och stjärnans ljus blinkade till flera gånger strax före och strax efter planeten.',
       'Laboratorieförsök tyder på att det kan regna diamanter djupt inne i isjättarna, där tryck och värme pressar ihop kolet i metanet.',
-      'Voyager 2 råkade passera under en ovanligt kraftig stöt i solvinden. Därför gav mätningarna en missvisande bild av Uranus magnetfält i nästan 40 år, tills misstaget upptäcktes 2024.',
+      'Voyager 2 råkade passera under en ovanligt kraftig stöt i solvinden. Därför gav mätningarna en missvisande bild av området där Uranus magnetfält styr i nästan 40 år, tills misstaget upptäcktes 2024.',
     ],
   },
   neptunus: {
@@ -1119,7 +1119,7 @@ FORDJUPNING.pluto = {
     ['Ett enda besök', 'Rymdsonden New Horizons sköts upp 2006 och flög förbi Pluto den 14 juli 2015, efter en resa på nio och ett halvt år. Ombord fanns en liten del av Clyde Tombaughs aska. Eftersom sändaren var svag och avståndet enormt tog det över ett år att skicka hem alla mätdata.'],
   ],
   udda: [
-    'Plutos och Neptunus banor korsar varandra, men de kan aldrig krocka. Pluto går två varv runt solen på samma tid som Neptunus går tre, och den takten håller dem alltid långt ifrån varandra.',
+    'Sedda uppifrån korsar Plutos och Neptunus banor varandra, men de kan aldrig krocka. Pluto går två varv runt solen på samma tid som Neptunus går tre, och den takten håller dem alltid långt ifrån varandra.',
     'Månen Charon är ungefär halva Plutos diameter. De kretsar kring en punkt mellan sig, och båda vänder alltid samma sida mot varandra.',
     'Himlen på Pluto har blått dis. Atmosfären innehåller lager av små partiklar som sprider blått ljus, precis som luften på jorden.',
     'Pluto har snötäckta berg, men snön består av metanis i stället för vattenis.',
@@ -2437,7 +2437,7 @@ const NOT_INFO = {
   'Molnband': { text: 'Jupiters ljusa zoner och mörka bälten är moln på olika höjd, som dras ut till band av planetens snabba rotation: ett dygn är knappt tio timmar. Vindarna i angränsande band blåser åt motsatta håll, med över 500 km/h.' },
   'Cassinidelningen': { text: 'Ett 4 800 km brett glapp mellan Saturnus två ljusaste ringar. Det är inte helt tomt, bara glesare. Partiklar i glappet går runt Saturnus två gånger för varje varv som månen Mimas gör, och de upprepade dragen från Mimas rensar banan. Giovanni Cassini upptäckte glappet år 1675.' },
   'Moln av ammoniak': { text: 'De översta molnen på Saturnus består av frusen ammoniak, och längre ned finns moln av ammoniumvätesulfid och vatten. Planeten består nästan bara av väte och helium, och medeldensiteten är så låg som 0,7 g/cm³, lägre än vattnets.' },
-  'Nordpolen': { text: 'Uranus rotationsaxel lutar 98 grader, så planeten rullar fram längs sin bana nästan liggande på sidan. Varje pol har därför sommar i 42 år och mörker i 42 år. Troligen välte en kollision med en stor kropp planeten för länge sedan.' },
+  'Nordpolen': { text: 'Uranus rotationsaxel lutar 98 grader, så planeten rullar fram längs sin bana nästan liggande på sidan. Varje pol har därför dag i 42 år och sedan natt i 42 år. Troligen välte en kollision med en stor kropp planeten för länge sedan.' },
   'Snabbaste vindarna': { text: 'Neptunus har solsystemets snabbaste vindar, över 2 000 km/h, trots att planeten får mycket lite energi från solen. En del av energin kommer från värme inifrån planeten, men exakt hur vindarna kan bli så starka är inte helt utrett.' },
   'Sputnik Planitia': { text: 'En slätt av kväveis, över 1 000 km bred, som utgör den västra halvan av Plutos ljusa hjärta. Isen rör sig långsamt i stora celler, ungefär som vatten som kokar, och därför finns inga kratrar där: ytan förnyas hela tiden.' },
   'Wright Mons': { text: 'Ett berg som är omkring 4 km högt och 150 km brett, med en djup grop i toppen. Forskarna tror att det kan vara en isvulkan, som har fått ut is och trögflytande vatten i stället för lava.' },
@@ -2884,7 +2884,7 @@ function fyllStopptext(i) {
       : (dagar > 1 ? `Ljuset behöver nästan ett helt dygn för att nå den, och om ${dagar} dagar, den 18 november 2026, blir den det första föremål som är ett helt ljusdygn från jorden.`
         : dagar === 1 ? 'Ljuset behöver nästan ett helt dygn för att nå den, och i morgon, den 18 november 2026, blir den det första föremål som är ett helt ljusdygn från jorden.'
         : dagar === 0 ? 'I dag, den 18 november 2026, blir Voyager 1 det första föremål som är ett helt ljusdygn från jorden.'
-        : 'Ljuset behöver mer än ett dygn för att nå den. Den 18 november 2026 blev den det första föremål som är ett helt ljusdygn från jorden.');
+        : 'Ljuset från jorden behöver ungefär ett dygn för att nå den. Den 18 november 2026 blev den det första föremål som är ett helt ljusdygn från jorden.');
     // ingressen byggs här i båda språken: den ändras med datumet och kan inte slås upp i ordlistan
     const ingress = EN
       ? `The space probe in front of you is Voyager 1, the most distant object people have ever sent. It was launched in 1977 and is now about 170 times as far from the Sun as Earth is. ${ljusMening} From here the Sun is just a bright star. On the journey the worlds stood in a row and the distances were squeezed together, but the light clock showed the real times.`
@@ -3156,7 +3156,7 @@ const SPEKTRUM = {
   jupiter: { mix: { sol: 0.3, farg: 1, ch4: 0.9, nh3: 1 }, text: 'Metan och ammoniak ger band i rött och infrarött. Okända färgämnen i molnen tar bort blått och ger molnbanden deras rödbruna färg.' },
   saturnus: { mix: { sol: 0.3, farg: 0.5, ch4: 0.9, nh3: 0.6 }, text: 'Som hos Jupiter dominerar metanets band. Det finns mindre av färgämnena, och därför är Saturnus blekare i färgen.' },
   uranus: { mix: { sol: 0.3, ch4: 1.25, h2: 1 }, text: 'Metanet tar bort rött ljus mycket effektivt. Kvar blir det blågröna ljuset, och därför har Uranus sin färg.' },
-  neptunus: { mix: { sol: 0.3, ch4: 1.3, h2: 1 }, text: 'Samma sak som hos Uranus: metanet äter upp det röda ljuset, och det blå blir kvar.' },
+  neptunus: { mix: { sol: 0.3, ch4: 1.3, h2: 1 }, text: 'Samma sak som hos Uranus: metanet absorberar det röda ljuset, och det blågröna blir kvar. Kartan här är blåare än i verkligheten.' },
   pluto: { mix: { sol: 0.3, toliner: 1, ch4is: 1, n2is: 1, cois: 1 }, text: 'Isarna på ytan syns i infrarött: metanis, kväveis och kolmonoxidis har alla egna band. Toliner tar bort blått ljus och gör ytan rödbrun.' },
 };
 laggEngelska(ABS, 'ABS'); laggEngelska(SPEKTRUM, 'SPEKTRUM');
@@ -3444,10 +3444,11 @@ function uppdateraBanor(dt, w, h) {
    Källor: NASA/JPL (voyager.jpl.nasa.gov, science.nasa.gov/mission/voyager),
    uppgifterna om skivans innehåll efter NASA:s förteckning över guldskivan.
    ===================================================================== */
-// Voyager 1 är ett ljusdygn (173,1 AE) från jorden den 18 november 2026 och fjärmar sig 3,565 AE per år
+// Avståndet från SOLEN: ett ljusdygn (173,1 AE) den 4 februari 2027, och det växer 3,565 AE per år.
+// (Från jorden nåddes ett ljusdygn redan den 18 november 2026, eftersom jorden då stod längre bort från sonden än solen.)
 // Förankringen är exakt ett ljusdygn i sidans egna konstanter, så att ljusklockan slår om till 24:00:00 just den dagen.
 // (Funktionsdeklarationer: rutten längre upp anropar dem innan den här raden har körts.)
-function voyagerAE() { return 86400 * C_KM / AE_KM + 3.565 * (Date.now() - Date.UTC(2026, 10, 18)) / (365.25 * 864e5); }
+function voyagerAE() { return 86400 * C_KM / AE_KM + 3.565 * (Date.now() - Date.UTC(2027, 1, 4)) / (365.25 * 864e5); }
 function voyagerLjusText() {
   const sek = ljusTid(voyagerAE()), h = Math.floor(sek / 3600), m = Math.floor((sek % 3600) / 60), s = Math.floor(sek % 60);
   return `${h}${NB}h ${m}${NB}min ${s}${NB}s`;
@@ -3514,7 +3515,7 @@ function voyagerFlik(flik) {
     <div class="rubrik">Visste du att</div>
     <ol class="visste">
       <li>Voyager 1 sköts upp 16 dagar <em>efter</em> sin tvilling Voyager 2. Den fick ändå nummer 1, eftersom den tog en snabbare väg och kom fram till Jupiter först.</li>
-      <li>Runt den 18 november 2026 blir Voyager 1 det första föremål som är ett helt ljusdygn från jorden. En radiosignal behöver då 24 timmar åt varje håll, så en fråga till sonden ger svar först efter två dygn.</li>
+      <li>Den 18 november 2026 blev Voyager 1 det första föremål som är ett helt ljusdygn från jorden. En radiosignal behöver alltså ungefär 24 timmar åt varje håll, så en fråga till sonden ger svar först efter två dygn.</li>
       <li>Datorerna ombord har tillsammans ungefär 70 kilobyte minne, mindre än en enda bild i en mobiltelefon. Ändå har teknikerna programmerat om dem på distans många gånger.</li>
       <li>Sändaren har en effekt på drygt 20 watt, ungefär som en kylskåpslampa. Signalen fångas upp av NASA:s 70 meter stora antenner i Kalifornien, Spanien och Australien.</li>
       <li>Ombord finns en guldpläterad grammofonskiva med bilder, ljud, musik och hälsningar på 55 språk, bland annat svenska. Den är tänkt som en flaskpost till den som en dag kanske hittar sonden.</li>
@@ -3547,7 +3548,7 @@ function voyagerFlik(flik) {
         <li><b>Så spelas skivan.</b> En skiva och en pickup, med hur lång tid ett varv tar.</li>
         <li><b>Så blir ljudet bilder.</b> Hur signalen ritas ut linje för linje, och hur den första bilden ska se ut.</li>
         <li><b>Var vi bor.</b> En karta med 14 pulsarer. Varje pulsar blinkar i sin egen takt, så kartan pekar ut solens läge i galaxen.</li>
-        <li><b>Tidens enhet.</b> En väteatom i sina två lägsta tillstånd. Övergången mellan dem tar en bestämd tid, och alla tider på omslaget mäts i den enheten.</li>
+        <li><b>Tidens enhet.</b> En väteatom i sina två lägsta tillstånd. Strålningen från övergången mellan dem har en bestämd periodtid, 0,70 miljarddels sekund, och alla tider på omslaget mäts i den enheten.</li>
       </ol>
     </div>
     <div class="fordj" style="margin-top:22px">
@@ -3561,7 +3562,7 @@ function voyagerFlik(flik) {
       ['20 augusti 1977', 'Tvillingen startar först', 'Voyager 2 skjuts upp från Cape Canaveral i Florida.'],
       ['5 september 1977', 'Uppskjutningen', 'Voyager 1 lämnar jorden med en Titan IIIE-raket, på en snabbare bana än tvillingen.'],
       ['5 mars 1979', 'Jupiter', `Sonden passerar ${nb('349 000 km')} från Jupiter. Den upptäcker aktiva vulkaner på månen Io, de första som har setts någon annanstans än på jorden, och en tunn ring runt planeten.`],
-      ['12 november 1980', 'Saturnus och Titan', `Sonden passerar ${nb('124 000 km')} från Saturnus och flyger nära månen Titan, som har en tät atmosfär av mest kväve. Förbiflygningen böjer av banan uppåt, ut ur det plan där planeterna rör sig. Därför besöker Voyager 1 inga fler planeter.`],
+      ['12 november 1980', 'Saturnus och Titan', `Sonden passerar ${nb('124 000 km')} ovanför Saturnus moln och flyger nära månen Titan, som har en tät atmosfär av mest kväve. Förbiflygningen böjer av banan uppåt, ut ur det plan där planeterna rör sig. Därför besöker Voyager 1 inga fler planeter.`],
       ['14 februari 1990', 'Den blekblå pricken', `På Carl Sagans initiativ vänds kameran mot hemmet. Från ungefär ${nb('6 miljarder km')} är jorden mindre än en bildpunkt, en blekblå prick i en solstråle. Strax efteråt stängs kamerorna av för att spara energi, och de har aldrig startats igen.`],
       ['17 februari 1998', 'Längst bort av allt', 'Voyager 1 går förbi rymdsonden Pioneer 10 och blir det föremål som människor har skickat längst bort.'],
       ['15 december 2004', 'Termineringschocken', `Vid ungefär 94${NB}AE bromsas solvinden tvärt in av gasen mellan stjärnorna. Sonden passerar gränsen där solvinden plötsligt går långsammare än ljudet i den tunna gasen.`],
@@ -3603,7 +3604,7 @@ function voyagerFlik(flik) {
 
   return `<div class="fordj">
       <h3>Planeterna på rad</h3>
-      <p>I slutet av 1970-talet stod de fyra gasjättarna i ett läge som bara återkommer ungefär vart 175:e år. En sond kunde då flyga från planet till planet och få fartökning vid varje förbiflygning. Voyager 2 utnyttjade det hela vägen till Neptunus. Voyager 1 fick i stället en kortare och snabbare bana, med Saturnus måne Titan som sista mål.</p>
+      <p>I slutet av 1970-talet stod de fyra jätteplaneterna i ett läge som bara återkommer ungefär vart 175:e år. En sond kunde då flyga från planet till planet och få fartökning vid varje förbiflygning. Voyager 2 utnyttjade det hela vägen till Neptunus. Voyager 1 fick i stället en kortare och snabbare bana, med Saturnus måne Titan som sista mål.</p>
       <h3>Gravitationsslungan</h3>
       <p>När sonden passerar bakom en planet i dess bana dras den med och lämnar planeten med högre fart i förhållande till solen. Rörelseenergin tas från planeten, men Jupiter är så tung att dess bana ändras omätbart lite. Utan slungor från Jupiter och Saturnus hade Voyager 1 aldrig nått de farter som behövs för att lämna solsystemet.</p>
       <h3>Har Voyager 1 lämnat solsystemet?</h3>

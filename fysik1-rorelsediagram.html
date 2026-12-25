@@ -88,6 +88,7 @@
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
         .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles .st-diagramrad { display: flex; gap: 12px; }
         .scene-toggles label {
             display: flex; align-items: center; gap: 7px; cursor: pointer;
             font-size: 13px; color: var(--lab-ink, #0f1620);
@@ -355,16 +356,16 @@
               text: 'Bilen kör i 18 m/s och accelererar med 2,0 m/s² i 3,0 s. Arean i <em>v-t</em>-diagrammet delar sig i rektangeln <em>v</em>₀ · <em>t</em> = 54 m och triangeln ovanpå, 9 m. Tillsammans blir det 63 m, och sluthastigheten blir 24 m/s.' },
             { id: 'inbromsning', namn: 'Inbromsningen (exempel 1 c)', scen: 'vag', obj: 'bil',
               s0: 63, v0: 24, a: -4, T: 2, speed: 1, visa: { area: true },
-              text: 'Bilen fortsätter från 63 m och bromsar från 24 m/s med retardationen 4,0 m/s², alltså <em>a</em> = −4,0 m/s². Efter 2,0 s är hastigheten 16 m/s. Triangeln ligger nu inne i rektangeln och räknas negativ: 48 m − 8 m = 40 m.' },
+              text: 'Bilen fortsätter från 63 m och bromsar från 24 m/s med retardationen 4,0 m/s², alltså <em>a</em> = −4,0 m/s². Efter 2,0 s är hastigheten 16 m/s. Triangeln räknas nu negativ, och förflyttningen är 48 m − 8 m = 40 m.' },
             { id: 'vila', namn: 'Start från stillastående', scen: 'vag', obj: 'bil',
               s0: 0, v0: 0, a: 2.5, T: 6, speed: 1, visa: { area: true, strobo: true },
-              text: 'Med <em>v</em>₀ = 0 blir formlerna <em>v</em> = <em>a</em> · <em>t</em> och <em>s</em> = <em>a</em> · <em>t</em>²/2. Hela arean är en triangel, och <em>s-t</em>-grafen är en parabel som börjar vågrätt. Stroboskopbilderna hamnar allt längre isär.' },
+              text: 'Med <em>v</em>₀ = 0 blir formlerna <em>v</em> = <em>a</em> · <em>t</em> och <em>s</em> = <span class="ifr"><span><em>a</em> · <em>t</em>²</span><span>2</span></span>. Hela arean är en triangel, och <em>s-t</em>-grafen är en parabel som börjar vågrätt. Stroboskopbilderna hamnar allt längre isär.' },
             { id: 'konstant', namn: 'Konstant hastighet', scen: 'vag', obj: 'bil',
               s0: 0, v0: 12, a: 0, T: 6, speed: 1, visa: { area: true, strobo: true },
               text: 'Med <em>a</em> = 0 försvinner triangeln. <em>v-t</em>-grafen blir vågrät och <em>s-t</em>-grafen en rät linje, och bilen kör lika långt varje sekund.' },
-            { id: 'kast', namn: 'Kast rakt uppåt', scen: 'lod', obj: 'boll',
+            { id: 'kast', namn: 'Kast rakt uppåt (exempel 3)', scen: 'lod', obj: 'boll',
               s0: 0, v0: 15, a: -G, T: 2 * 15 / G, speed: 1, visa: { area: true, strobo: true },
-              text: 'Bollen kastas upp med 15 m/s. Med uppåt som positiv riktning är <em>a</em> = −<em>g</em> = −9,82 m/s² hela tiden, även i vändläget där <em>v</em> = 0. Bollen når 11,5 m efter 1,53 s och är tillbaka efter dubbla tiden.' },
+              text: 'Bollen kastas upp med 15 m/s. Med uppåt som positiv riktning är <em>a</em> = −<em>g</em> = −9,82 m/s² hela tiden, även i högsta punkten där <em>v</em> = 0. Bollen når 11,5 m efter 1,53 s och är tillbaka efter dubbla tiden.' },
             { id: 'reaktion', namn: 'Reaktionstid med linjal (exempel 2)', scen: 'lod', obj: 'linjal',
               s0: 0, v0: 0, a: -G, T: 0.1563, speed: 0.1, visa: { area: false, strobo: false },
               text: 'Linjalen släpps och faller fritt tills du nyper ihop fingrarna. Fångar du den vid 12,0 cm har den fallit i 0,156 s, och det är din reaktionstid. Uppspelningen går i ultrarapid.' },
@@ -434,6 +435,9 @@
 
         // ── Testa dig själv ──
         const slump = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        // Två värdesiffror: 8 m/s skrivs 8,0 m/s och 12 m/s skrivs 12 m/s
+        const tv = (x) => (Number.isInteger(x) && Math.abs(x) >= 10) || x === 0 ? fmtk(x) : fmt(x, 1);
+        const tvaSiffror = (x) => x >= 100 ? String(Math.round(x / 10) * 10) : fmt(x, x >= 9.95 ? 0 : x >= 0.995 ? 1 : 2);
         const nyUppgift = (forra) => {
             let typ;
             do { typ = slump(['v', 's', 'medel', 'stopp', 'broms', 'fall', 'hojd']); } while (forra && typ === forra);
@@ -447,8 +451,8 @@
                     t = slump([2, 3, 4, 5, 6, 8]);
                 } while (!rimlig({ scen: 'vag', v0, a, T: t }));
                 const start = v0 === 0
-                    ? `En bil startar från stillastående och accelererar med ${fmtk(a, 1)} m/s².`
-                    : `En bil kör med hastigheten ${fmtk(v0)} m/s och ökar farten med den konstanta accelerationen ${fmtk(a, 1)} m/s².`;
+                    ? `En bil startar från stillastående och accelererar med ${fmt(a, 1)} m/s².`
+                    : `En bil kör med hastigheten ${tv(v0)} m/s och ökar farten med den konstanta accelerationen ${fmt(a, 1)} m/s².`;
                 const v = v0 + a * t, s = v0 * t + a * t * t / 2;
                 const f = { typ, scen: 'vag', obj: 'bil', s0: 0, v0, a, T: t, t };
                 if (typ === 'v') return { ...f, svar: v, enhet: 'm/s', text: `${start} Vilken hastighet har bilen efter ${fmt(t, 1)} s?` };
@@ -460,7 +464,7 @@
                 const ts = slump([3, 4, 5, 6]);
                 const v0 = r * ts;
                 const f = { typ, scen: 'vag', obj: 'bil', s0: 0, v0, a: -r, T: ts, t: ts };
-                const start = `En bil som kör med hastigheten ${fmtk(v0)} m/s bromsar med retardationen ${fmt(r, 1)} m/s².`;
+                const start = `En bil som kör med hastigheten ${tv(v0)} m/s bromsar med retardationen ${fmt(r, 1)} m/s².`;
                 if (typ === 'stopp') return { ...f, svar: ts, enhet: 's', text: `${start} Hur lång tid tar det innan bilen står still?` };
                 return { ...f, svar: v0 * ts - r * ts * ts / 2, enhet: 'm', text: `${start} Hur lång blir bromssträckan?` };
             }
@@ -471,21 +475,22 @@
             }
             const v0 = slump([6, 8, 10, 12, 15, 20]);
             return { typ: 'hojd', scen: 'lod', obj: 'boll', s0: 0, v0, a: -G, T: 2 * v0 / G, t: v0 / G, svar: v0 * v0 / (2 * G), enhet: 'm',
-                     text: `En boll kastas rakt uppåt med hastigheten ${fmtk(v0)} m/s. Hur högt över utkastpunkten når bollen? Räkna med g = 9,82 m/s².` };
+                     text: `En boll kastas rakt uppåt med hastigheten ${tv(v0)} m/s. Hur högt över utkastpunkten når bollen? Räkna med g = 9,82 m/s².` };
         };
         // Inline-bråk med rakt bråkstreck i lösningstexten
         const fr = (t, n) => `<span class="ifr"><span>${t}</span><span>${n}</span></span>`;
         const losning = (q) => {
             const e = (x) => `<em>${x}</em>`;
-            const r = (x) => fmtk(x, q.enhet === 's' ? 2 : 2);
-            const svar = fmt(q.svar, Math.abs(q.svar) >= 100 ? 0 : Math.abs(q.svar) >= 10 ? 1 : 2);
-            if (q.typ === 'v') return `${e('v')} = ${e('v')}₀ + ${e('a')} · ${e('t')} = ${fmtk(q.v0)} + ${fmtk(q.a, 1)} · ${fmtk(q.t)} = ${svar} m/s.`;
-            if (q.typ === 's') return `${e('s')} = ${e('v')}₀ · ${e('t')} + ${fr(e('a') + ' · ' + e('t') + '²', '2')} = ${fmtk(q.v0)} · ${fmtk(q.t)} + ${fr(fmtk(q.a, 1) + ' · ' + fmtk(q.t) + '²', '2')} = ${svar} m.`;
-            if (q.typ === 'medel') { const v = q.v0 + q.a * q.t; return `Först ${e('v')} = ${fmtk(q.v0)} + ${fmtk(q.a, 1)} · ${fmtk(q.t)} = ${fmtk(v)} m/s. Sedan ${e('v')}<sub>m</sub> = ${fr(e('v') + '₀ + ' + e('v'), '2')} = ${fr(fmtk(q.v0) + ' + ' + fmtk(v), '2')} = ${svar} m/s.`; }
-            if (q.typ === 'stopp') return `Bilen står still när ${e('v')} = 0. Ur ${e('v')} = ${e('v')}₀ + ${e('a')} · ${e('t')} får vi ${e('t')} = ${fr('0 − ' + e('v') + '₀', e('a'))} = ${fr('0 − ' + fmtk(q.v0), '(' + fmtk(q.a, 1) + ')')} = ${svar} s.`;
-            if (q.typ === 'broms') return `Bilen står still efter ${e('t')} = ${fr(fmtk(q.v0), fmtk(-q.a, 1))} = ${fmtk(q.T)} s. Då är ${e('s')} = ${fmtk(q.v0)} · ${fmtk(q.T)} + ${fr('(' + fmtk(q.a, 1) + ') · ' + fmtk(q.T) + '²', '2')} = ${svar} m.`;
-            if (q.typ === 'fall') return `Med ${e('v')}₀ = 0 blir fallsträckan ${e('s')} = ${fr(e('g') + ' · ' + e('t') + '²', '2')} = ${fr('9,82 · ' + fmtk(q.t) + '²', '2')} = ${svar} m.`;
-            return `I högsta punkten är ${e('v')} = 0, så ${e('t')} = ${fr(e('v') + '₀', e('g'))} = ${fr(fmtk(q.v0), '9,82')} = ${fmt(q.t, 3)}… s. Höjden blir ${e('s')} = ${fmtk(q.v0)} · ${fmt(q.t, 3)}… − ${fr('9,82 · (' + fmt(q.t, 3) + '…)²', '2')} = ${svar} m. Tiden är inte avrundad i uträkningen.`;
+            // Exakt värde först, sedan avrundat till två värdesiffror
+            const rund = tvaSiffror(q.svar), exakt = fmtk(q.svar, 2);
+            const svar = parseFloat(exakt.replace(',', '.')) === parseFloat(rund.replace(',', '.')) ? rund : exakt + ' ' + q.enhet + ' ≈ ' + rund;
+            if (q.typ === 'v') return `${e('v')} = ${e('v')}₀ + ${e('a')} · ${e('t')} = ${tv(q.v0)} + ${fmt(q.a, 1)} · ${fmt(q.t, 1)} = ${svar} m/s.`;
+            if (q.typ === 's') return `${e('s')} = ${e('v')}₀ · ${e('t')} + ${fr(e('a') + ' · ' + e('t') + '²', '2')} = ${tv(q.v0)} · ${fmt(q.t, 1)} + ${fr(fmt(q.a, 1) + ' · ' + fmt(q.t, 1) + '²', '2')} = ${svar} m.`;
+            if (q.typ === 'medel') { const v = q.v0 + q.a * q.t; return `Först ${e('v')} = ${tv(q.v0)} + ${fmt(q.a, 1)} · ${fmt(q.t, 1)} = ${tv(v)} m/s. Sedan ${e('v')}<sub>m</sub> = ${fr(e('v') + '₀ + ' + e('v'), '2')} = ${fr(tv(q.v0) + ' + ' + tv(v), '2')} = ${svar} m/s.`; }
+            if (q.typ === 'stopp') return `Bilen står still när ${e('v')} = 0. Ur ${e('v')} = ${e('v')}₀ + ${e('a')} · ${e('t')} får vi ${e('t')} = ${fr('0 − ' + e('v') + '₀', e('a'))} = ${fr('0 − ' + tv(q.v0), '(' + fmt(q.a, 1) + ')')} = ${svar} s.`;
+            if (q.typ === 'broms') return `Bilen står still efter ${e('t')} = ${fr(tv(q.v0), fmt(-q.a, 1))} = ${fmt(q.T, 1)} s. Då är ${e('s')} = ${tv(q.v0)} · ${fmt(q.T, 1)} + ${fr('(' + fmt(q.a, 1) + ') · ' + fmt(q.T, 1) + '²', '2')} = ${svar} m.`;
+            if (q.typ === 'fall') return `Med ${e('v')}₀ = 0 blir fallsträckan ${e('s')} = ${fr(e('g') + ' · ' + e('t') + '²', '2')} = ${fr('9,82 · ' + fmt(q.t, 1) + '²', '2')} = ${svar} m.`;
+            return `I högsta punkten är ${e('v')} = 0, så ${e('t')} = ${fr(e('v') + '₀', e('g'))} = ${fr(tv(q.v0), '9,82')} = ${fmt(q.t, 3)}… s. Höjden blir ${e('s')} = ${tv(q.v0)} · ${fmt(q.t, 3)}… − ${fr('9,82 · (' + fmt(q.t, 3) + '…)²', '2')} = ${svar} m. Tiden är inte avrundad i uträkningen.`;
         };
 
         // ═══════════════════════════════════════════════
@@ -494,9 +499,9 @@
         // diag = vilka diagram som visas ({ s, v, a }). Färre diagram blir
         // högre, men aldrig högre än phMax; då krymper hela scenen i höjd.
         const layout = (scen, narrow, diag = { s: true, v: true, a: true }) => {
-            const W = narrow ? 440 : 860, H0 = narrow ? 780 : 700;
+            const W = narrow ? 440 : 860, H0 = narrow ? 780 : 760;
             const lod = scen === 'lod';
-            const pTop = narrow ? (lod ? 30 : 192) : 214;
+            const pTop = narrow ? (lod ? 30 : 192) : (lod ? 268 : 274);
             const gap = 30;
             const keys = ['s', 'v', 'a'].filter((k) => diag[k]);
             const n = Math.max(1, keys.length);
@@ -511,7 +516,7 @@
             const panels = keys.map((k, i) => ({ k, x0: gx0, x1: gx1, y0: pTop + i * (ph + gap), y1: pTop + i * (ph + gap) + ph }));
             const fs = narrow ? 14 : 13;
             if (!lod) return { W, H, narrow, fs, panels, lod,
-                road: narrow ? { x0: 12, x1: 428, y: 112 } : { x0: 20, x1: 540, y: 128 }, vpx: narrow ? 2.4 : 3, apx: narrow ? 7 : 9 };
+                road: narrow ? { x0: 12, x1: 428, y: 112 } : { x0: 20, x1: 540, y: 160 }, vpx: narrow ? 2.4 : 3, apx: narrow ? 7 : 9 };
             return { W, H, narrow, fs, panels, lod,
                 col: narrow ? { x0: 8, x1: 182, y0: 64, y1: H - 36, pole: 52, boll: 100, spok: 128, aX: 164 }
                             : { x0: 20, x1: 262, y0: 80, y1: H - 36, pole: 78, boll: 136, spok: 172, aX: 226 },
@@ -636,7 +641,7 @@
                     <g>
                         {/* Träd bakom vägen */}
                         {(L.narrow ? [70, 230, 380] : [96, 262, 420, 520]).map((x, i) => (
-                            <g key={i} opacity="0.85">
+                            <g key={i} opacity="0.5">
                                 <rect x={x - 2.5} y={R.y - 26 - (i % 2) * 6} width="5" height={26 + (i % 2) * 6} fill="#8a6a48" />
                                 <ellipse cx={x} cy={R.y - 38 - (i % 2) * 6} rx={15 + (i % 2) * 3} ry={19 + (i % 2) * 3} fill="#7fa36b" />
                                 <ellipse cx={x - 5} cy={R.y - 43 - (i % 2) * 6} rx="7" ry="8" fill="#93b77e" />
@@ -1091,10 +1096,10 @@
             let status;
             if (Math.abs(v) < 0.005 && Math.abs(M.a) < E) status = `${vem} står still.`;
             else if (Math.abs(v) < 0.005 && obj === 'bil') status = tq < M.T / 2 ? 'Bilen startar från stillastående.' : 'Bilen har stannat.';
-            else if (Math.abs(v) < 0.005) status = `${vem} har hastigheten 0 just nu och vänder eller startar.`;
+            else if (Math.abs(v) < 0.005) status = `${vem} har hastigheten 0 just nu.`;
             else if (Math.abs(M.a) < E) status = `${vem} rör sig ${v > 0 ? fram : bak} med konstant hastighet.`;
             else if (v * M.a > 0) status = `${vem} rör sig ${v > 0 ? fram : bak} och farten ökar.`;
-            else status = `${vem} rör sig ${v > 0 ? fram : bak} och bromsar in.`;
+            else status = `${vem} rör sig ${v > 0 ? fram : bak} och farten minskar.`;
             const rd = (varde, namn) => <div className="rd"><b>{varde}</b><span>{namn}</span></div>;
             return (
                 <div className="glass-card rounded-xl p-3">
@@ -1102,12 +1107,12 @@
                     {dolt ? <p className="anm">Visas när du har svarat.</p> : (
                         <React.Fragment>
                             <div className="rd-grid">
-                                {rd(fmt(tq, d.t) + ' s', 'tid t')}
-                                {rd(fmt(s, d.s) + ' m', 'läge s')}
-                                {rd(fmt(s - M.s0, d.s) + ' m', 'förflyttning Δs')}
+                                {rd(fmt(tq, d.t) + ' s', <React.Fragment>tid <em>t</em></React.Fragment>)}
+                                {rd(fmt(s, d.s) + ' m', <React.Fragment>läge <em>s</em></React.Fragment>)}
+                                {rd(fmt(s - M.s0, d.s) + ' m', <React.Fragment>förflyttning Δ<em>s</em></React.Fragment>)}
                                 {rd(fmt(M.stracka(tq), d.s) + ' m', 'sträcka')}
-                                {rd(fmt(v, d.v) + ' m/s', 'hastighet v')}
-                                {rd(fmtk(M.a, 2) + ' m/s²', 'acceleration a')}
+                                {rd(fmt(v, d.v) + ' m/s', <React.Fragment>hastighet <em>v</em></React.Fragment>)}
+                                {rd(fmtk(M.a, 2) + ' m/s²', <React.Fragment>acceleration <em>a</em></React.Fragment>)}
                             </div>
                             <p className="anm mt-2" style={{ fontWeight: 600 }}>{status}</p>
                         </React.Fragment>
@@ -1378,7 +1383,7 @@
                 const raw = String(gst.input).replace(',', '.').replace('−', '-').trim();
                 const v = parseFloat(raw);
                 if (!isFinite(v)) { setGst({ ...gst, fb: { ok: false, html: `Skriv in ett tal, i ${q.enhet}.` } }); return; }
-                const tol = Math.max(0.02 * Math.abs(q.svar), 0.05);
+                const tol = Math.max(0.05 * Math.abs(q.svar), 0.05);
                 const ratt = Math.abs(Math.abs(v) - Math.abs(q.svar)) <= tol && (v >= 0 || q.typ === 'fall');
                 const los = losning(q);
                 const visa = () => { setShow((s) => ({ ...s, area: true, pilar: true, medel: q.typ === 'medel' })); setTc(0); setRunning(true); };
@@ -1390,12 +1395,12 @@
                 }
                 if (gst.forsok === 0) {
                     let tips = 'Det stämmer inte riktigt. ';
-                    if (q.typ === 'v') tips += 'Hastigheten ökar med a varje sekund: v = v₀ + a · t. ';
-                    else if (q.typ === 's' || q.typ === 'broms') tips += 'Glöm inte termen v₀ · t, och dela a · t² med 2. ';
+                    if (q.typ === 'v') tips += 'Använd <em>v</em> = <em>v</em>₀ + <em>a</em> · <em>t</em>. ';
+                    else if (q.typ === 's' || q.typ === 'broms') tips += 'Glöm inte termen <em>v</em>₀ · <em>t</em>, och dela <em>a</em> · <em>t</em>² med 2. ';
                     else if (q.typ === 'medel') tips += 'Räkna först sluthastigheten och ta sedan medelvärdet av start- och sluthastigheten. ';
-                    else if (q.typ === 'stopp') tips += 'Bilen står still när v = 0. Sätt in det i v = v₀ + a · t, med a negativ. ';
-                    else if (q.typ === 'fall') tips += 'Med v₀ = 0 är fallsträckan g · t² delat med 2. ';
-                    else tips += 'I högsta punkten är v = 0. Räkna först ut när det händer. ';
+                    else if (q.typ === 'stopp') tips += 'Bilen står still när <em>v</em> = 0. Sätt in det i <em>v</em> = <em>v</em>₀ + <em>a</em> · <em>t</em>, med negativt <em>a</em>. ';
+                    else if (q.typ === 'fall') tips += 'Med <em>v</em>₀ = 0 är fallsträckan <em>g</em> · <em>t</em>² delat med 2. ';
+                    else tips += 'I högsta punkten är <em>v</em> = 0. Räkna först ut när det händer. ';
                     setGst({ ...gst, forsok: 1, fb: { ok: false, html: tips + 'Försök en gång till.' } });
                 } else {
                     setGst({ ...gst, klar: true, svit: 0, fb: { ok: false, html: 'Det stämmer inte. ' + los } });
@@ -1468,23 +1473,23 @@
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
                         </button>
                         <div className="st-title">Diagram</div>
-                        {[['s', COL.s], ['v', COL.v], ['a', COL.a]].map(([k, farg]) => {
+                        <div className={isFullscreen || narrow ? undefined : 'st-diagramrad'}>{[['s', COL.s], ['v', COL.v], ['a', COL.a]].map(([k, farg]) => {
                             const sista = diag[k] && Object.values(diag).filter(Boolean).length === 1;
                             return (
                                 <label key={k} className={sista ? 'av' : ''} title={sista ? 'Minst ett diagram visas alltid' : undefined}>
                                     <input type="checkbox" checked={diag[k]} disabled={sista}
                                            onChange={() => setDiag((dg) => ({ ...dg, [k]: !dg[k] }))} />
                                     <span className="st-swatch" style={{ background: farg }}></span>
-                                    <span><em>{k}</em>-<em>t</em>-diagram</span>
+                                    <span><em>{k}</em>-<em>t</em>{isFullscreen || narrow ? '-diagram' : ''}</span>
                                 </label>
                             );
-                        })}
+                        })}</div>
                         <div className="st-title mt">Visa</div>
-                        {visaRad('area', 'Areor och Δv', COL.triKant)}
-                        {visaRad('tangent', 'Tangent i s-t', COL.v, !diag.s)}
+                        {visaRad('area', <React.Fragment>Areor och Δ<em>v</em></React.Fragment>, COL.triKant)}
+                        {visaRad('tangent', <React.Fragment>Tangent i <em>s-t</em></React.Fragment>, COL.v, !diag.s)}
                         {visaRad('medel', 'Medelhastighet', COL.medel)}
                         {visaRad('strobo', 'Stroboskopbilder', COL.mark)}
-                        {visaRad('pilar', 'Pilar för v och a', COL.a)}
+                        {visaRad('pilar', <React.Fragment>Pilar för <em>v</em> och <em>a</em></React.Fragment>, COL.a)}
                         {isFullscreen && (
                             <React.Fragment>
                                 <div className="st-title mt">Läge</div>
@@ -1520,15 +1525,15 @@
                 <div className="min-h-screen px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1">Fysik nivå 1</a> / Rörelsediagram
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.7">Fysik nivå 1</a> / Rörelsediagram
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Rörelsediagram</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            En rörelse med konstant acceleration, tre diagram. Kör bilen från genomgångens exempel eller kasta en boll rakt uppåt,
+                            Kör en bil eller kasta en boll rakt uppåt med konstant acceleration,
                             och se <em>s-t</em>-, <em>v-t</em>- och <em>a-t</em>-diagrammet ritas med samma tidsaxel. Dra i vilket diagram som helst:
                             startläget i <em>s-t</em>, starthastigheten och sluthastigheten i <em>v-t</em> eller accelerationen i <em>a-t</em>,
-                            så följer de andra med. Arean under <em>v-t</em>-grafen delar sig i rektangeln <em>v</em>₀ · <em>t</em> och triangeln
-                            ovanpå, precis som termerna i formeln.
+                            så ändras de andra också. Arean under <em>v-t</em>-grafen delar sig i rektangeln <em>v</em>₀ · <em>t</em> och triangeln
+                            ovanpå, en för varje term i formeln.
                         </p>
 
                         <FormelKort M={M} tq={tq} d={d} dolt={dolt} medel={show.medel} />
@@ -1559,8 +1564,8 @@
                                     {gissa
                                         ? 'Räkna med formlerna och svara. Diagrammen och rörelsen visas när du har svarat.'
                                         : (lod
-                                            ? 'Dra i punkterna i s-t- och v-t-diagrammet, eller i den streckade ringen vid pilen när t = 0, och i diagrammen för att flytta tidslinjen. Klicka på bollen för att starta.'
-                                            : 'Dra i punkterna i diagrammen, i a-t-linjen eller i de streckade ringarna vid pilarna när t = 0. Dra i diagrammen för att flytta tidslinjen. Klicka på bilen för att starta.')}
+                                            ? 'Dra i punkterna i diagrammen eller i den streckade ringen vid pilen. Dra i diagrammen för att flytta tidslinjen. Klicka på bollen för att starta.'
+                                            : 'Dra i punkterna i diagrammen eller i de streckade ringarna vid pilarna. Dra i diagrammen för att flytta tidslinjen. Klicka på bilen för att starta.')}
                                 </p>
                                 <div className="hidden lg:flex flex-col gap-3 mt-3">{paneler}</div>
                             </div>
@@ -1624,11 +1629,11 @@
                             <ul className="mt-3 space-y-2" style={{ color: 'var(--lab-ink-soft)', fontSize: 14.5, lineHeight: 1.55, paddingLeft: 18, listStyle: 'disc' }}>
                                 <li>Vid konstant acceleration är <em>a-t</em>-grafen en vågrät linje, <em>v-t</em>-grafen en rät linje och <em>s-t</em>-grafen en parabel. Det är samma rörelse sedd på tre sätt.</li>
                                 <li>Lutningen i ett diagram är värdet i diagrammet under. Tangentens lutning i <em>s-t</em>-diagrammet är hastigheten <em>v</em>, och lutningen i <em>v-t</em>-diagrammet är accelerationen <em>a</em>.</li>
-                                <li>Arean i ett diagram är ändringen i diagrammet ovanför. Arean under <em>a-t</em>-grafen är hastighetsändringen Δ<em>v</em> = <em>a</em> · <em>t</em>, och arean under <em>v-t</em>-grafen är förflyttningen Δ<em>s</em>.</li>
-                                <li>Arean under <em>v-t</em>-grafen är rektangeln <em>v</em>₀ · <em>t</em> plus triangeln <em>a</em> · <em>t</em>²/2. Därför ser formeln ut som den gör: <em>s</em> = <em>s</em>₀ + <em>v</em>₀ · <em>t</em> + <em>a</em> · <em>t</em>²/2.</li>
+                                <li>Arean i ett diagram är ändringen i diagrammet ovanför. Arean mellan <em>a-t</em>-grafen och tidsaxeln är hastighetsändringen Δ<em>v</em> = <em>a</em> · <em>t</em>, och arean mellan <em>v-t</em>-grafen och tidsaxeln är förflyttningen Δ<em>s</em>.</li>
+                                <li>Arean under <em>v-t</em>-grafen är rektangeln <em>v</em>₀ · <em>t</em> plus triangeln <span class="ifr"><span><em>a</em> · <em>t</em>²</span><span>2</span></span>. Därför ser formeln ut som den gör: <em>s</em> = <em>s</em>₀ + <em>v</em>₀ · <em>t</em> + <span class="ifr"><span><em>a</em> · <em>t</em>²</span><span>2</span></span>.</li>
                                 <li>Vid en inbromsning har <em>v</em> och <em>a</em> olika tecken. Triangeln blir då negativ och dras bort från rektangeln. Byter hastigheten tecken vänder rörelsen, och då blir förflyttningen mindre än sträckan.</li>
                                 <li>Vid fritt fall och kast rakt uppåt är <em>a</em> = −<em>g</em> = −9,82 m/s² när uppåt räknas positivt, hela tiden, även i högsta punkten där <em>v</em> = 0.</li>
-                                <li>Medelhastigheten vid konstant acceleration är medelvärdet av start- och sluthastigheten, <em>v</em><sub>m</sub> = (<em>v</em>₀ + <em>v</em>)/2. Det är lutningen hos sekanten i <em>s-t</em>-diagrammet.</li>
+                                <li>Medelhastigheten vid konstant acceleration är medelvärdet av start- och sluthastigheten, <em>v</em><sub>m</sub> = <span class="ifr"><span><em>v</em>₀ + <em>v</em></span><span>2</span></span>. Det är lutningen hos sekanten i <em>s-t</em>-diagrammet.</li>
                                 <li>Stroboskopbilderna tas med jämna tidsmellanrum. Ökar farten hamnar de allt längre isär, och samma punkter syns på <em>s-t</em>-grafen.</li>
                             </ul>
                         </details>

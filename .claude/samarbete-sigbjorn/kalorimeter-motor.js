@@ -21,7 +21,7 @@
     const VATTEN = { c_fast: 2200, c_flyt: 4180, ls: 334000 };
     const METALLER = {
         aluminium: { namn: 'Aluminium', c: 900 },
-        jarn:      { namn: 'Järn',      c: 460 },
+        jarn:      { namn: 'Järn',      c: 450 },
         koppar:    { namn: 'Koppar',    c: 390 },
         tenn:      { namn: 'Tenn',      c: 230 },
         bly:       { namn: 'Bly',       c: 130 },
@@ -119,11 +119,11 @@
     // Sista biten: kropparna får exakt samma temperatur, med samma totala energi.
     function utjamna(st) {
         const A = st.A, B = st.B, H = A.H + B.H;
-        const Hfast = 0, Hflyt = A.L + B.L;               // summan vid 0 °C, före och efter smältningen
+        const Hfast = 0, Hflyt = A.L + B.L;               // summan vid 0 °C, före och efter smältningen
         let T;
         if (H < Hfast) T = H / (A.Cs + B.Cs);
         else if (H > Hflyt) T = (H - Hflyt) / (A.Cl + B.Cl);
-        else {                                            // smältningen pågår: båda vid exakt 0 °C
+        else {                                            // smältningen pågår: båda vid exakt 0 °C
             B.H = Math.min(B.L, H);
             A.H = H - B.H;
             return;

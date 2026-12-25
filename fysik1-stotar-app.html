@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elastisk och oelastisk stöt — Fysiklabbet</title>
-    <meta name="description" content="Låt två vagnar krocka på en luftkuddebana eller två puckar på ett airhockeybord. Välj om de studsar isär eller hakar i varandra och se att den totala rörelsemängden är lika stor före och efter stöten, medan rörelseenergin bara bevaras när de studsar.">
+    <meta name="description" content="Låt två vagnar krocka på en luftkuddebana eller två puckar på ett airhockeybord. Välj om de studsar isär eller hakar i varandra och se att den totala rörelsemängden är lika stor före och efter stöten, medan rörelseenergin bara bevaras i den elastiska stöten.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-stotar-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
@@ -268,7 +268,7 @@
         // Decimalkomma, äkta minustecken, exakt noll utan decimaler
         const fmt = (num, d = 2) => {
             if (num === null || num === undefined || !isFinite(num)) return '–';
-            const s = (Math.round(num * 1e9) / 1e9).toFixed(d);
+            const s = (Math.round(num * 1e9) / 1e9 + Math.sign(num) * 1e-9).toFixed(d);
             if (parseFloat(s) === 0) return '0';
             return s.replace('.', ',').replace('-', '−');
         };
@@ -425,11 +425,11 @@
             { id: 'latttung', namn: 'Lätt mot tung', typ: 'elastisk', mA: 0.20, mB: 0.80, vA0: 0.50, vB0: 0, xA0: 0.55, xB0: 1.15,
               text: 'Den lätta vagnen studsar tillbaka, så dess hastighet byter tecken. Därför får B större rörelsemängd än A hade från början, och summan stämmer ändå.' },
             { id: 'hakar', namn: 'Hakar i en vagn som står still', typ: 'oelastisk', mA: 0.40, mB: 0.20, vA0: 0.60, vB0: 0, xA0: 0.40, xB0: 1.00,
-              text: 'Vagnarna fortsätter tillsammans med <em>v</em> = 0,24 / 0,60 = 0,40 m/s. Rörelsemängden bevaras, men en tredjedel av rörelseenergin blir värme och deformation.' },
+              text: 'Vagnarna fortsätter tillsammans med <em>v</em> = 0,24 / 0,60 = 0,40 m/s. Rörelsemängden bevaras, men en tredjedel av rörelseenergin blir andra energiformer.' },
             { id: 'frontal', namn: 'Frontalkrock som hakar i', typ: 'oelastisk', mA: 0.40, mB: 0.40, vA0: 0.40, vB0: -0.40, xA0: 0.45, xB0: 1.55,
-              text: 'Rörelsemängderna är lika stora och motriktade, så summan är noll. Efter stöten står vagnarna helt still, och all rörelseenergi har blivit värme och deformation.' },
-            { id: 'isar', namn: 'Knuffa isär', typ: 'isar', mA: 0.60, mB: 0.85, E: 0.13, xc: 1.0, vA0: 0, vB0: 0, xA0: 0.45, xB0: 1.10,
-              text: 'Som Agnes och Boel i genomgångens exempel 1. Före knuffen står vagnarna still, så den totala rörelsemängden är noll, och det är den efteråt också. Den tyngre vagnen får lägre fart.' },
+              text: 'Rörelsemängderna är lika stora och motriktade, så summan är noll. Efter stöten står vagnarna helt still, och all rörelseenergi har blivit andra energiformer.' },
+            { id: 'isar', namn: 'Från vila med en fjäder', typ: 'isar', mA: 0.60, mB: 0.85, E: 0.13, xc: 1.0, vA0: 0, vB0: 0, xA0: 0.45, xB0: 1.10,
+              text: 'Före knuffen står vagnarna still. Den totala rörelsemängden är noll, både före och efter. Den tyngre vagnen får lägre fart.' },
         ];
         const FORSOK_2D = [
             { id: 'snett', namn: 'Snett träff, lika massor', typ: 'elastisk', mA: 0.30, mB: 0.30,
@@ -486,7 +486,7 @@
         );
         // Beteckningar för hastigheten före och efter, som i genomgången
         const vNamn = (typ, vem, efter) => {
-            if (typ === 'oelastisk') return efter ? { s: 'v', i: null } : { s: 'v', i: vem };
+            if (typ === 'oelastisk') return efter ? { s: 'v', i: null } : { s: 'v', i: vem + '0' };
             return efter ? { s: 'v', i: vem } : { s: 'v', i: vem + '0' };
         };
         const htmlV = (typ, vem, efter) => {
@@ -501,7 +501,7 @@
         let W, H, H1, DY1, X0, X1, S1, VS1, TX0, TY0, S2, VS2, LAY;
         const BRED = {
             W: 960, H: 560, H1: 640, DY1: 80, X0: 70, X1: 890, VS1: 120, TX0: 30, TY0: 30, S2: 400, VS2: 170,
-            F: 1, infoX: 84, pX0: 24, pXZ: 330, pHW: 270, e1: { x: 668, y: 362 }, eBW: 168,
+            F: 1, infoX: 84, pX0: 24, pXZ: 330, pHW: 270, e1: { x: 692, y: 362 }, eBW: 152,
             box2: { x: 624, y: 210, w: 316, h: 168 }, e2: { x: 622, y: 426 },
         };
         const SMAL = {
@@ -587,7 +587,7 @@
             const xEnd = (s) => x0 + s / max * BW + 6;
             return (
                 <g>
-                    <Txt x={x} y={y} size={12} c={COL.muted} w={700}>RÖRELSEENERGI (J)</Txt>
+                    <Txt x={x} y={y} size={12} c={COL.muted} w={700}>{M.typ === 'isar' ? 'ENERGI (J)' : 'RÖRELSEENERGI (J)'}</Txt>
                     <Txt x={x} y={y + 37} size={13} w={600}>Före</Txt>
                     <rect x={x0} y={y + 24} width={BW} height={18} fill="rgba(15,22,32,0.04)" />
                     {stapel(y + 24, foreDelar)}
@@ -609,13 +609,13 @@
                         ) : M.typ === 'oelastisk' ? (
                             <React.Fragment>
                                 <rect x={76 * F} y="-9" width="12" height="10" fill="url(#hatch-varme)" stroke={COL.varme} strokeWidth="1" />
-                                <Txt x={93 * F} y={0} size={12}>värme och deformation</Txt>
+                                <Txt x={93 * F} y={0} size={12}>andra energiformer</Txt>
                             </React.Fragment>
                         ) : null}
                     </g>
                     <Txt x={x} y={y + 128 * F} size={12} c={COL.muted}>
                         {M.typ === 'elastisk' ? 'Elastisk stöt: rörelseenergin bevaras.'
-                            : M.typ === 'oelastisk' ? (S.efter ? 'Oelastisk stöt: en del har blivit värme.' : 'Oelastisk stöt: en del blir värme vid stöten.')
+                            : M.typ === 'oelastisk' ? (S.efter ? 'Oelastisk stöt: en del har omvandlats.' : 'Oelastisk stöt: en del omvandlas.')
                             : 'Fjädern ger vagnarna rörelseenergi.'}
                     </Txt>
                 </g>
@@ -667,7 +667,7 @@
             const totF = pf.A + pf.B;
             return (
                 <g>
-                    <Txt x={X0} y={362} size={12} c={COL.muted} w={700}>RÖRELSEMÄNGD (KG · M/S)</Txt>
+                    <Txt x={X0} y={362} size={12} c={COL.muted} w={700}>RÖRELSEMÄNGD (kg · m/s)</Txt>
                     <line x1={XZ} y1={378} x2={XZ} y2={516} stroke="rgba(15,22,32,0.35)" strokeWidth="1.2" />
                     <line x1={XZ - HW - 6} y1={516} x2={XZ + HW + 6} y2={516} stroke={COL.ink} strokeWidth="1.3" />
                     {ticks}
@@ -717,7 +717,7 @@
             const tomt = len(tot) * k < 1 && len(pf.A) * k < 1;
             return (
                 <g>
-                    <Txt x={box.x - 4} y={box.y - 10} size={12} c={COL.muted} w={700}>RÖRELSEMÄNGD (KG · M/S)</Txt>
+                    <Txt x={box.x - 4} y={box.y - 10} size={12} c={COL.muted} w={700}>RÖRELSEMÄNGD (kg · m/s)</Txt>
                     <rect x={box.x} y={box.y} width={box.w} height={box.h} rx="8" fill="rgba(255,255,255,0.35)" stroke="rgba(15,22,32,0.14)" />
                     {tomt ? <Txt x={box.x + box.w / 2} y={box.y + box.h / 2} a="middle" c={COL.muted}>Ingen rörelsemängd</Txt> : (
                         <React.Fragment>
@@ -929,13 +929,13 @@
                         const doljTal = gom && efter;
                         let hoger = p.v >= 0;
                         const est = (doljTal ? 6 : 14) * 7.4 * LAY.F;
-                        if (hoger && Math.max(p.tip, p.start) + 8 + est > W - 4) hoger = false;
-                        else if (!hoger && Math.min(p.tip, p.start) - 8 - est < 4) hoger = true;
+                        if (hoger && Math.max(p.tip, p.start) + 15 + est > W - 4) hoger = false;
+                        else if (!hoger && Math.min(p.tip, p.start) - 15 - est < 4) hoger = true;
                         return (
                             <g key={p.vem}>
                                 <line x1={p.start} y1={p.y + 6} x2={p.start} y2={Y_GLID - 2} stroke={c} strokeWidth="1" strokeDasharray="2 3" opacity="0.6" />
                                 <Pil x1={p.start} y1={p.y} x2={p.tip} y2={p.y} c={c} w={3.6} head={12} />
-                                <Txt x={hoger ? Math.max(p.tip, p.start) + 8 : Math.min(p.tip, p.start) - 8} y={p.y + 5} a={hoger ? 'start' : 'end'} size={14} c={c} w={600}>
+                                <Txt x={hoger ? Math.max(p.tip, p.start) + 15 : Math.min(p.tip, p.start) - 15} y={p.y + 5} a={hoger ? 'start' : 'end'} size={14} c={c} w={600}>
                                     <Sb s={p.namn.s} i={p.namn.i} /> = {doljTal ? '?' : fmt(p.v, 2) + ' m/s'}
                                 </Txt>
                                 {vid0 && p.vem !== 'AB' && (
@@ -1067,8 +1067,10 @@
                         const s = { x: bx(p.s.x), y: by(p.s.y) }, e = { x: bx(p.e.x), y: by(p.e.y) };
                         const dx = e.x - s.x, dy = e.y - s.y, L = Math.hypot(dx, dy) || 1;
                         const est = 30 * LAY.F;
-                        let lx = e.x + dx / L * 12;
-                        const ly = clamp(e.y + dy / L * 12, 16, H - 8);
+                        let lx = e.x + dx / L * 17;
+                        const ly = clamp(e.y + dy / L * 17, 16, H - 8);
+                        // Rutans knapp ligger i övre högra hörnet på en smal skärm
+                        const horn = LAY.F > 1 && ly < 62 && lx > W - 100;
                         if (dx >= 0 && lx + est > W - 6) lx = W - 6 - est;
                         if (dx < 0 && lx - est < 6) lx = 6 + est;
                         const doljTal = gom && efter;
@@ -1076,7 +1078,7 @@
                             <g key={p.vem}>
                                 {!p.noll && <Pil x1={s.x} y1={s.y} x2={e.x} y2={e.y} c={c} w={3.6} head={12} />}
                                 {!p.noll && (
-                                    <Txt x={lx} y={ly + 5} a={dx >= 0 ? 'start' : 'end'} size={14} c={c} w={600}>
+                                    <Txt x={horn ? e.x - 16 : lx} y={horn ? e.y + 2 : ly + 5} a={dx >= 0 && !horn ? 'start' : 'end'} size={14} c={c} w={600}>
                                         <Sb s={p.namn.s} i={p.namn.i} />{doljTal ? ' = ?' : ''}
                                     </Txt>
                                 )}
@@ -1131,8 +1133,8 @@
                 <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
                     {oel ? (
                         <span className="fk-grupp">
-                            <Term label="A före">{m_('A')} · {v_('A')}</Term><Op>+</Op>
-                            <Term label="B före">{m_('B')} · {v_('B')}</Term><Op>=</Op>
+                            <Term label="A före">{m_('A')} · {v_('A0')}</Term><Op>+</Op>
+                            <Term label="B före">{m_('B')} · {v_('B0')}</Term><Op>=</Op>
                             <Term label="Tillsammans efter">({m_('A')} + {m_('B')}) · {v_()}</Term>
                         </span>
                     ) : (
@@ -1669,14 +1671,14 @@
                 <div className="min-h-screen px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1">Fysik nivå 1</a> / Elastisk och oelastisk stöt
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-4.8">Fysik nivå 1</a> / Elastisk och oelastisk stöt
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Elastisk och oelastisk stöt</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
                             Två vagnar krockar på en luftkuddebana, eller två puckar på ett airhockeybord. Välj om de ska studsa isär
-                            (elastisk stöt) eller haka i varandra (oelastisk stöt) och starta. Diagrammet under visar rörelsemängden:
+                            (elastisk stöt) eller haka i varandra (fullkomligt oelastisk stöt) och starta. Diagrammet under visar rörelsemängden:
                             pilarna för A och B läggs efter varandra, och den streckade summapilen är exakt lika lång före och efter
-                            stöten. Rörelseenergin bevaras däremot bara när föremålen studsar. Dra i vagnarna och puckarna för att flytta
+                            stöten. Rörelseenergin bevaras däremot bara i den elastiska stöten. Dra i vagnarna och puckarna för att flytta
                             dem och i pilspetsarna för att ändra hastigheten.
                         </p>
 
@@ -1737,7 +1739,7 @@
                                                 ))}
                                             </div>
                                             <p className="anm mt-2">
-                                                {typ === 'elastisk' ? 'Fjädrande stötfångare: föremålen studsar isär och har varsin hastighet efteråt.'
+                                                {typ === 'elastisk' ? 'Fjädrande stötfångare: föremålen studsar isär och rörelseenergin bevaras.'
                                                     : typ === 'oelastisk' ? 'Kardborreband: föremålen hakar i varandra och fortsätter med en gemensam hastighet.'
                                                     : 'En hoptryckt fjäder hålls ihop av en tråd. När tråden går av knuffas vagnarna isär.'}
                                             </p>
@@ -1791,8 +1793,8 @@
                             <ul className="mt-3 space-y-2" style={{ color: 'var(--lab-ink-soft)', fontSize: 14.5, lineHeight: 1.55, paddingLeft: 18, listStyle: 'disc' }}>
                                 <li>Rörelsemängden är massa gånger hastighet, <em>p</em> = <em>m</em> · <em>v</em>, med enheten kg · m/s. Den är en vektor och pekar åt samma håll som hastigheten. Därför räknas en hastighet åt vänster med minustecken.</li>
                                 <li>Under stöten verkar vagnarna på varandra med lika stora och motriktade krafter under samma tid. Impulserna är alltså lika stora och motriktade, och det A förlorar i rörelsemängd får B. Summan ändras inte, och det är rörelsemängdslagen.</li>
-                                <li>I en <b>elastisk stöt</b> studsar föremålen isär. Med en perfekt fjädrande stötfångare bevaras även rörelseenergin, som i simuleringen. Riktiga stötar förlorar alltid lite energi.</li>
-                                <li>I en <b>oelastisk stöt</b> hakar föremålen i varandra och fortsätter tillsammans: <em>m</em><sub>A</sub> · <em>v</em><sub>A</sub> + <em>m</em><sub>B</sub> · <em>v</em><sub>B</sub> = (<em>m</em><sub>A</sub> + <em>m</em><sub>B</sub>) · <em>v</em>. Rörelsemängden bevaras, men en del av rörelseenergin blir värme och deformation.</li>
+                                <li>I en <b>elastisk stöt</b> bevaras även rörelseenergin. Föremålen studsar isär. I verkligheten blir alltid lite av rörelseenergin till andra energiformer när vagnar studsar.</li>
+                                <li>I en <b>oelastisk stöt</b> blir en del av rörelseenergin till andra energiformer, till exempel värme. Här hakar föremålen i varandra och får en gemensam hastighet: <em>m</em><sub>A</sub> · <em>v</em><sub>A0</sub> + <em>m</em><sub>B</sub> · <em>v</em><sub>B0</sub> = (<em>m</em><sub>A</sub> + <em>m</em><sub>B</sub>) · <em>v</em>. En sådan stöt kallas fullkomligt oelastisk. Rörelsemängden bevaras ändå.</li>
                                 <li>När två vagnar knuffas isär från stillastående är den totala rörelsemängden noll både före och efter. Rörelsemängderna blir lika stora och motriktade, så den tyngre vagnen får lägre fart.</li>
                                 <li>I två dimensioner gäller rörelsemängdslagen i <em>x</em>-led och i <em>y</em>-led var för sig. I diagrammet läggs vektorerna efter varandra, och summan pekar åt samma håll och är lika lång före och efter stöten.</li>
                                 <li>Masscentrum är den punkt där massan i genomsnitt finns. Det rör sig med konstant hastighet hela tiden, även genom stöten, eftersom inga yttre krafter verkar på vagnarna.</li>

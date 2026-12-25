@@ -2,8 +2,11 @@
 
 Varje fysikkapitel avslutas med ett avsnitt **Sammanfattning** (teori-md)
 och ett **repetitionsspel** (innehållspaket till `fysik-repetition.html`).
-Denna brief styr både format och kvalitet. Referensexempel för spelpaket:
-`data/repetition/fy1-2.js`.
+Denna brief styr både format och kvalitet. Den beskriver mallen efter
+korrekturläsningen i december 2026. Referensexempel: `data/teori/fy2-5.S.md`
+(sammanfattning) och `data/repetition/fy2-5.js` (spelpaket). Kapitlet har
+också en enhetskoll (`fysik-enhetskoll.html`): ändras beteckningar, enheter
+eller formler i kapitlet ska alla tre följa med.
 
 ## Källmaterial
 
@@ -31,47 +34,67 @@ Struktur (rubrikerna ska vara dessa, i denna ordning; hoppa över en rubrik
 bara om kapitlet saknar sådant innehåll):
 
 ```
-# Sammanfattning — <Kapitelnamn>
+# Sammanfattning: <Kapitelnamn>
 
 2–3 meningars ingress: vad kapitlet handlade om och vad man ska kunna.
 
 ## Begrepp att kunna
 
-Punktlista: **begrepp** — en rads förklaring. 6–12 st, de viktigaste.
+Grupperade per avsnitt eller område, med en fet mellanrubrik per grupp:
 
-## Formler
+**Avstånd i rymden**
 
-::: formel-block som samlar KAPITLETS ALLA formler, grupperade per delområde
-med $$...$$ och "där"-lista där varje symbol namnges med enhet. Kopiera
-gärna formelblocken ur avsnittsfilerna (utan att ändra beteckningar).
+- **begrepp**: förklaring på en rad (kolon, aldrig tankstreck).
 
-## Viktiga samband och metoder
+## Formler och tabeller
 
-Punktlista med samband som inte är rena formler (diagramtolkningar,
-teckenkonventioner, metodval, vanliga fällor).
+Ett ::: formel-block per formel, med formelns namn som titel. Beteckningarna
+i en lista direkt under ("- *r* = avståndet (m)"), i formelns ordning och
+utan "där" före. Bara formler som genomgången har som formelruta.
+
+Sedan tabellerna, var och en med fet mellanrubrik, de som kapitlet behöver:
+"Samband som du härleder själv" (Börja med | Då får du),
+"Samma bokstav, olika betydelse", "Räkna om enheter" och kapitlets egna
+tabeller.
+
+## Samband och metoder
+
+Fet mellanrubrik per område, punktlista med det som inte är rena formler:
+metoder steg för steg, diagramtolkning, teckenkonventioner, vanliga fällor.
+Avsluta området med "Prova i simuleringen <a class="artikel-lank"
+href="…">Namnet</a>." när det finns en simulering.
 
 ## Figurer värda att minnas   (valfri)
 
-1–3 st ::: figur-block KOPIERADE ORDAGRANT ur kapitlets avsnittsfiler
-(de är redan granskade). Rita INTE nya SVG:er. Även ett befintligt
-::: graf-block får kopieras ordagrant om det är centralt för kapitlet.
-Sätt en kort ledtext före varje figur.
+::: figur-block, var och en med en ledtext före. En figur som är kopierad ur
+ett avsnitt hålls identisk med originalet: ändras den ena, ändra den andra.
+Rita en egen figur när avsnittets är för detaljerad. Texten ska vara minst
+10,5 px på en 390 px bred skärm; annars behövs större text eller en egen
+mobilform (dia-bred/dia-smal, se fy2-3.11.md).
 
 ## Inför provet
 
-Checklista "Kan du …?" — 6–10 punkter som täcker kapitlets kärna.
+Checklista "Kan du …?" som täcker hela kapitlet, 10–20 punkter
+efter kapitlets storlek.
 ```
+
+Avancerade exempel (avsnitt K.A) hör aldrig till sammanfattningen, spelet
+eller enhetskollen.
 
 Typografiregler (från CLAUDE.md — gäller fullt ut):
 - md-filer: ENKLA backslash i KaTeX (`\frac`), inline-math `$…$` på EN källrad.
 - Variabel + värde + enhet alltid i math-block: `$g = 9{,}82\ \mathrm{m/s^2}$`.
 - `F_G` med stort G; decimalkomma; NBSP i värde+enhet i löptext; inga emojis;
-  aldrig title case; exakt noll skrivs `0`.
+  aldrig title case; exakt noll skrivs `0`; inga tankstreck.
+- Samma ord som genomgången: protontal och nukleontal, periodtid, nordända
+  och sydända.
 - Skriv `F_G`, `F_\text{drag}` — build-skriptet gör subscripts upright.
 
 ## Del 2: Spelpaketet — `data/repetition/fyN-K.js`
 
 ```js
+// Repetitionsspel för Fysik nivå 1, kapitel 2: Rörelse.
+// Format och regler: .claude/repetition-brief.md
 window.REPETITION = window.REPETITION || {};
 window.REPETITION['fy1-2'] = {
     course: 'Fysik nivå 1',      // eller 'Fysik nivå 2'
@@ -79,7 +102,7 @@ window.REPETITION['fy1-2'] = {
     chapter: 'Rörelse',          // exakt kapitelnamn ur data/katalog.js
     chapterNumber: 2,
     intro: 'En mening om vad spelet repeterar.',
-    stations: [ /* 4–5 stationer, se typerna nedan */ ],
+    stations: [ /* 6–12 stationer, se typerna nedan */ ],
 };
 ```
 
@@ -89,8 +112,11 @@ Decimalkomma i KaTeX: `9{,}82`.
 
 ### Stationstyper
 
-Välj 4–5 stationer med MINST 3 OLIKA typer. Ordna pedagogiskt:
-begrepp → formler → tillämpning/sant-falskt sist.
+6–12 stationer beroende på kapitlets storlek, så att varje avsnitt finns
+med. Använd helst alla fem typerna. Ordna pedagogiskt: begreppen först
+(oftast en `lucka` med titeln "Vilket ord menas?"), sedan formler och
+tillämpningar med `par`, `sortera`, `ordna` och `lucka` blandat, och alltid
+`blixt` ("Sant eller falskt?") sist.
 
 **par** — para ihop vänsterkort med brickor (dra eller klicka):
 ```js
@@ -98,7 +124,7 @@ begrepp → formler → tillämpning/sant-falskt sist.
   instruktion: 'Dra rätt beskrivning till varje formel.',
   pairs: [ { a: '$v_m = \\dfrac{\\Delta s}{\\Delta t}$', b: 'Medelhastighet' }, … ] }
 ```
-5–8 par. `a` = det fasta kortet (gärna formel), `b` = brickan.
+4–8 par. `a` = det fasta kortet (gärna formel), `b` = brickan.
 
 **sortera** — dra brickor till rätt låda:
 ```js
@@ -107,7 +133,7 @@ begrepp → formler → tillämpning/sant-falskt sist.
   bins: [ { name: 'Vektor', items: ['hastighet', …] },
           { name: 'Skalär', items: ['tid', …] } ] }
 ```
-2–3 lådor, totalt 6–10 brickor.
+2–4 lådor, totalt 6–8 brickor.
 
 **ordna** — ordna brickor i rätt följd (position 1 överst):
 ```js
@@ -116,7 +142,10 @@ begrepp → formler → tillämpning/sant-falskt sist.
   etikettStart: 'långsammast', etikettSlut: 'snabbast',
   items: ['18 km/h', '10 m/s', …] }   // i KORREKT ordning — blandas av motorn
 ```
-4–7 brickor. Bra för storleksordning, processteg, spektrum, energikedjor.
+4–7 brickor. Bra för storleksordning, processteg, spektrum, energikedjor och
+leden i en härledning. Instruktionen slutar alltid: "Dra brickorna till rätt
+plats (eller klicka på två för att byta plats) och tryck sedan på Kontrollera
+ordningen."
 
 **lucka** — fyll luckan i påståenden/formler med rätt bricka:
 ```js
@@ -125,7 +154,7 @@ begrepp → formler → tillämpning/sant-falskt sist.
   formler: [ { fore: 'Lutningen i ett $s$-$t$-diagram ger', efter: '.', svar: 'hastigheten' }, … ],
   distraktorer: ['tiden', 'medelfarten'] }
 ```
-4–6 rader + 1–3 distraktorer. `fore`/`efter` får vara tomma strängar.
+4–7 rader + 1–3 distraktorer. `fore`/`efter` får vara tomma strängar.
 
 **blixt** — sant eller falskt, ett påstående i taget:
 ```js
@@ -134,7 +163,7 @@ begrepp → formler → tillämpning/sant-falskt sist.
   pastaenden: [ { text: 'Vid fritt fall i vakuum faller alla föremål lika fort.',
                  sant: true, varfor: 'Utan luftmotstånd får alla föremål accelerationen $g$.' }, … ] }
 ```
-6–8 påståenden, blanda sanna/falska. `varfor` = 1 menings förklaring
+8–13 påståenden, blanda sanna/falska. `varfor` = 1 menings förklaring
 (börja INTE med "Rätt!"/"Fel!" — motorn sätter etiketten).
 
 ### Kvalitetsregler för spelinnehållet

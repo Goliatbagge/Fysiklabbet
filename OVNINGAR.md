@@ -544,7 +544,7 @@ intuition som blir bortrationaliserad om uppgiften bara är text.
 
 | Helper | Scen | Avsnitt |
 | --- | --- | --- |
-| `makeProjectile` | kaströrelse: parabel, vinkel, mur/torn (`kind: 'angle'`/`'horizontal'`) | 1.6 |
+| `makeProjectile` | kaströrelse: parabel, vinkel, mur/torn (`kind: 'angle'`/`'horizontal'`) | fy2-1.8 |
 | `makeConicalPendulum` | konisk pendel: tråd, vinkel, banradie, höjd, krafter | 1.5, 1.8 |
 | `makeLever` | hävstång/gungbräda/överhäng på kil eller kant, laster + mått | 1.1, 1.2 |
 | `makeTippingBox` | tippande/vältande rätblock med tyngd, tryckkraft, friktion | 1.2 |

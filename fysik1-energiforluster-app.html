@@ -50,8 +50,8 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
                 text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -66,12 +66,12 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
-        /* Scenen: en svg med egen proportion (1000 × 660). Mobilen (sektion 8 i
+        /* Scenen: en svg med egen proportion (1000 × 662, på mobil 480 × 700). Mobilen (sektion 8 i
            styles-laborans-sim.css) dockar verktygen under den. */
         .scene-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 1000 / 660;
+            aspect-ratio: 1000 / 662;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
@@ -81,9 +81,25 @@
             background: #f3eee4;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
-            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; background: #f3ecdf !important;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* I helskärm på bred skärm får inställningsrutan en egen spalt, så att
+           den inte skymmer högra rampen. */
+        @media (min-width: 601px) {
+            .scene-wrap.med-ruta:fullscreen > svg { width: calc(100% - 300px); }
+            .scene-wrap.med-ruta:fullscreen .scene-toggles { max-width: 280px; }
+        }
+        .st-val { display: grid; grid-template-columns: 74px 1fr; gap: 5px 8px; align-items: center; font-size: 12.5px; color: var(--lab-ink, #0f1620); }
+        .st-val select { width: 100%; min-width: 0; padding: 4px 6px; border-radius: 6px; font-size: 13px; color: var(--lab-ink, #0f1620);
+            background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -473,14 +489,14 @@
         const fmtDeg = (a) => String(Math.round(a));
 
         const COL = {
-            F:     '#d12f2f',   // kraften från handen
-            frik:  '#e0701a',   // friktionskraft
-            tyngd: '#7c3aed',   // tyngdkraft
-            norm:  '#0d9488',   // normalkraft
+            F:     '#2563c9',   // kraften från handen (samma färger som i teorin)
+            frik:  '#a85a08',   // friktionskraft
+            tyngd: '#c8324a',   // tyngdkraft
+            norm:  '#0d7a70',   // normalkraft
             ink:   '#0f1620',
             brick: '#d4930f',
             brickK:'#8f6206',
-            Ek:    '#2563eb',
+            Ek:    '#0e7490',
             Ep:    '#15803d',
             Q:     '#c2410c',
         };
@@ -530,34 +546,43 @@
         };
 
         // ════════════════════════════════════════════════════════
-        //  SCENENS GEOMETRI (viewBox 1000 × 660)
+        //  SCENENS GEOMETRI
+        //  Dator: 1000 × 662, diagrammet bredvid energifacken.
+        //  Mobil: 480 × 700, facken under diagrammet, så att texten går att
+        //  läsa på en 390 px bred skärm. BAS är banans plana del.
         // ════════════════════════════════════════════════════════
-        const VB_W = 1000, VB_H = 660;
-        const BAS = 392;               // banans plana del
         const HMAX = 0.6;              // rampernas höjd (m)
         const LP = 1.2;                // plana sträckans längd (m)
-        const KL_W = 46, KL_H = 30;    // klossen (ritas inte skalenligt)
-        const FSK = 4;                 // kraftpilarnas skala, px per newton
-        const LS = 40;                 // snöret vid Dra uppför
-        const DB = 70, STR = 1.7;      // dynamometerns hylsa och utdrag
-
-        const DX0 = 92, DW = 500, DTOP = 462, DBOT = 612;
-        const FACK = [
-            { k: 'Ek', namn: 'Rörelseenergi', x: 672, col: COL.Ek },
-            { k: 'Ep', namn: 'Lägesenergi',   x: 774, col: COL.Ep },
-            { k: 'Q',  namn: 'Värme',         x: 876, col: COL.Q },
-        ];
-        const FACK_W = 96, FACK_TOP = 470, FACK_BOT = 612;
+        const DATOR = { mobil: false, VB_W: 1000, VB_H: 662, BAS: 334, SMAX: 230, BREDD: 760, CX: 530, X0DRA: 220,
+            KL_W: 50, KL_H: 32, FSK: 5, LS: 40, DB: 70, STR: 1.7, LINJ_H: 15, LINJ_N: 2,
+            DX0: 92, DW: 500, DTOP: 460, DBOT: 610, FY: 7.5, FACK_X: [672, 774, 876], FACK_W: 96, FACK_TOP: 478, FACK_BOT: 610, RAD: 5, TOT_Y: 446 };
+        const MOBIL = { mobil: true, VB_W: 480, VB_H: 700, BAS: 225, SMAX: 140, BREDD: 370, CX: 266, X0DRA: 205,
+            KL_W: 38, KL_H: 24, FSK: 3.6, LS: 24, DB: 58, STR: 1.3, LINJ_H: 21, LINJ_N: 4,
+            DX0: 48, DW: 380, DTOP: 356, DBOT: 488, FY: 6.6, FACK_X: [12, 172, 332], FACK_W: 136, FACK_TOP: 576, FACK_BOT: 648, RAD: 7, TOT_Y: 544 };
+        let mobil, VB_W, VB_H, BAS, SMAX, BREDD, CX, X0DRA, KL_W, KL_H, FSK, LS, DB, STR, LINJ_H, LINJ_N,
+            DX0, DW, DTOP, DBOT, FY, FACK_W, FACK_TOP, FACK_BOT, RAD, TOT_Y, FACK;
+        const sattLayout = (L) => {
+            ({ mobil, VB_W, VB_H, BAS, SMAX, BREDD, CX, X0DRA, KL_W, KL_H, FSK, LS, DB, STR, LINJ_H, LINJ_N,
+               DX0, DW, DTOP, DBOT, FY, FACK_W, FACK_TOP, FACK_BOT, RAD, TOT_Y } = L);
+            FACK = [
+                { k: 'Ek', namn: 'Rörelseenergi', x: L.FACK_X[0], col: COL.Ek },
+                { k: 'Ep', namn: 'Lägesenergi',   x: L.FACK_X[1], col: COL.Ep },
+                { k: 'Q',  namn: 'Värme',         x: L.FACK_X[2], col: COL.Q },
+            ];
+        };
+        sattLayout(DATOR);
+        const ts = (n) => mobil ? Math.max(16.5, n) : Math.max(13.5, n);     // textstorlek
         const slot = (fx, i) => ({
-            x: fx + 9 + (i % 5) * 16,
-            y: FACK_BOT - 15 - Math.floor(i / 5) * 13.5,
+            x: fx + 9 + (i % RAD) * 17,
+            y: FACK_BOT - 15 - Math.floor(i / RAD) * 13.5,
         });
 
         function banGeo(cfg) {
             const wL = HMAX / Math.tan(cfg.a1 * DEG), wR = HMAX / Math.tan(cfg.a2 * DEG);
             const tot = wL + LP + wR;
-            const S = Math.min(230, 760 / tot);
-            const x0 = 530 - (tot * S) / 2;
+            const S = Math.min(SMAX, BREDD / tot);
+            // Vid Dra uppför behövs plats för handen till vänster om rampen.
+            const x0 = cfg.lage === 'dra' ? X0DRA : CX - (tot * S) / 2;
             const xa = x0 + wL * S, xb = xa + LP * S, xc = xb + wR * S;
             return { S, x0, xa, xb, xc, ytop: BAS - HMAX * S };
         }
@@ -626,13 +651,13 @@
         };
 
         // Beteckning med index: F, Fₛ, F₁ … Variabeln kursiv, indexet rakt.
-        const Bet = ({ x, y, sym, idx, color, size = 18, anchor = 'start', weight = 600 }) => (
+        const Bet = ({ x, y, sym, idx, color, size: s0 = 18, anchor = 'start', weight = 600 }) => { const size = mobil ? Math.max(20, s0) : s0; return (
             <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}
                   fontFamily="Poppins, sans-serif">
                 <tspan fontStyle="italic">{sym}</tspan>
-                {idx != null && <tspan fontSize={size * 0.68} dy={size * 0.25}>{idx}</tspan>}
+                {idx != null && <tspan fontSize={size * (mobil ? 0.78 : 0.7)} dy={size * 0.25}>{idx}</tspan>}
             </text>
-        );
+        ); };
 
         // Handen som håller i dynamometerns ring. Lokalt: ringen i origo,
         // armen ut längs +x (bort från föremålet).
@@ -675,8 +700,8 @@
                     {ticks}
                     <rect x={xh} y="-10" width={DB} height="20" rx="5" fill="#e5e9ee" stroke="#7b8594" strokeWidth="1.4" />
                     <rect x={xh + DB - 18} y="-10" width="8" height="20" fill="#c8324a" opacity="0.85" />
-                    <text x={xh + 30} y="4.5" fontSize="12" fontWeight="700" fill="#4b5563" fontFamily="Poppins, sans-serif" textAnchor="middle"
-                          transform={uppochner ? `rotate(180 ${xh + 30} 0)` : undefined}>0–20 N</text>
+                    <text x={xh + (mobil ? 21 : 27)} y={mobil ? 5.5 : 4.5} fontSize={mobil ? 16 : 13} fontWeight="700" fill="#4b5563" fontFamily="Poppins, sans-serif" textAnchor="middle"
+                          transform={uppochner ? `rotate(180 ${xh + (mobil ? 21 : 27)} 0)` : undefined}>{mobil ? '20 N' : '0–20 N'}</text>
                 </g>
             );
         };
@@ -687,7 +712,7 @@
                 <rect x={-KL_W / 2} y={-KL_H / 2} width={KL_W} height={KL_H} rx="3"
                       fill={ir ? '#3b3550' : '#c98d4f'} stroke={ir ? '#8b84a8' : '#7a4d22'} strokeWidth="1.6" />
                 {!ir && <path d={`M ${-KL_W / 2 + 4} -3 q ${KL_W * 0.3} -3 ${KL_W - 8} 1`} fill="none" stroke="#9c6430" strokeWidth="1" opacity="0.55" />}
-                {!ir && !utanText && <text x="0" y="5" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#4a2c10"
+                {!ir && !utanText && <text x="0" y={-KL_H / 2 - 7} textAnchor="middle" fontSize={ts(15)} fontWeight="600" fill={COL.ink}
                               fontFamily="Poppins, sans-serif">{fmt(m, 1)} kg</text>}
             </g>
         );
@@ -743,7 +768,7 @@
                 const ox = -2.2 * Math.cos(kl.ang * DEG), oy = -2.2 * Math.sin(kl.ang * DEG);
                 pilar.push(<g key="fg"><Pil x1={kl.x + ox} y1={kl.y + oy} x2={kl.x + ox} y2={kl.y + oy + k.FG * FSK} color={COL.tyngd} width={4} />
                     <circle cx={kl.x} cy={kl.y} r="2.6" fill={COL.ink} />
-                    <Bet x={kl.x - 10} y={kl.y + k.FG * FSK + 2} sym="F" idx="G" color={COL.tyngd} size={16} anchor="end" /></g>);
+                    <Bet x={kl.x - 10} y={Math.max(kl.y + k.FG * FSK + 2, kl.ang === 0 ? BAS + LINJ_H + 31 : 0)} sym="F" idx="G" color={COL.tyngd} size={16} anchor="end" /></g>);
                 // normalkraften från kontaktytan
                 const ytx = kl.yta.x, yty = kl.yta.y;
                 pilar.push(<g key="fn"><Pil x1={ytx - ox} y1={yty - oy} x2={ytx - ox + kl.nx * k.FN * FSK} y2={yty - oy + kl.ny * k.FN * FSK} color={COL.norm} width={4} />
@@ -774,15 +799,17 @@
                             <g transform={`translate(${L} 0)`}><Hand /></g>
                         </g>
                         <text x={A.x + ux * (LS + 4 + STR * k.F + DB / 2) - uy * 26} y={A.y + uy * (LS + 4 + STR * k.F + DB / 2) + ux * 26 + 5}
-                              textAnchor="middle" fontSize="15" fontWeight="700" fill="#374151" fontFamily="'JetBrains Mono', monospace">{fmt(k.F, 1)} N</text>
+                              textAnchor="middle" fontSize={ts(15)} fontWeight="700" fill="#374151" fontFamily="'JetBrains Mono', monospace">{fmt(k.F, 1)} N</text>
                         {show.krafter && <Pil x1={A.x} y1={A.y} x2={A.x + ux * k.F * FSK} y2={A.y + uy * k.F * FSK} color={COL.F} width={4.5} edge />}
-                        {show.krafter && <Bet x={A.x + ux * k.F * FSK - 4} y={A.y + uy * k.F * FSK - 10} sym="F" color={COL.F} anchor="end" />}
+                        {show.krafter && <Bet x={A.x + ux * k.F * FSK * 0.45 + 3} y={A.y + uy * k.F * FSK * 0.45 - 14} sym="F" color={COL.F} anchor="start" />}
                     </g>
                 );
             }
 
             // ── Höjdskalan på stativet ──
             const skalaX = geo.x0 - 34;
+            // höjdvärdet står ovanför skalan; vid Dra uppför till vänster, där handen inte är
+            const hText = dra ? { x: skalaX - 14, y: BAS - 5, a: 'end' } : mobil ? { x: 6, y: yt - (M.hojd(cfg, st.u) > 0.45 ? 40 : 14), a: 'start' } : { x: skalaX + 4, y: yt - (M.hojd(cfg, st.u) > 0.45 ? 46 : 16), a: 'middle' };
             const hNu = M.hojd(cfg, st.u);
             const hMal = cfg.h;
 
@@ -833,19 +860,21 @@
                         <polygon points={`${DX0 + DW + 24},${DBOT} ${DX0 + DW + 13},${DBOT - 5} ${DX0 + DW + 13},${DBOT + 5}`} fill={COL.ink} />
                         <line x1={DX0} y1={DBOT} x2={DX0} y2={DTOP - 14} stroke={COL.ink} strokeWidth="1.6" />
                         <polygon points={`${DX0},${DTOP - 22} ${DX0 - 5},${DTOP - 11} ${DX0 + 5},${DTOP - 11}`} fill={COL.ink} />
-                        {ticksS.filter((s) => s > 0).map((s) => <text key={'ts' + s} x={sx(s)} y={DBOT + 20} textAnchor="middle" fontSize="14"
+                        {ticksS.filter((s) => s > 0 && sx(s) < DX0 + DW - 24).map((s) => <text key={'ts' + s} x={sx(s)} y={DBOT + 20} textAnchor="middle" fontSize={ts(14)}
                               fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(s, sSteg < 1 ? 1 : 0)}</text>)}
-                        {ticksE.map((e) => <text key={'te' + e} x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize="14"
+                        {ticksE.map((e) => <text key={'te' + e} x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize={ts(14)}
                               fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(e, 0)}</text>)}
-                        <text x={DX0 + 12} y={DTOP - 14} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">E</tspan> (J)</text>
-                        <text x={DX0 + DW + 30} y={DBOT + 5} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan> (m)</text>
+                        <text x={DX0 + 12} y={DTOP - 14} fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">E</tspan></text>
+                        <text x={DX0 - 9} y={DTOP - 14} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif">J</text>
+                        <text x={DX0 + DW + 24} y={DBOT - 11} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan></text>
+                        <text x={DX0 + DW + 26} y={DBOT + 20} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif">m</text>
                         {/* teckenförklaring */}
-                        <g transform={`translate(${DX0 + 92} ${DTOP - 18})`}>
+                        <g transform={`translate(${mobil ? 14 : DX0 + 92} ${DTOP - (mobil ? 40 : 18)})`}>
                             <line x1="0" y1="-5" x2="20" y2="-5" stroke="rgba(15,22,32,0.55)" strokeWidth="1.6" strokeDasharray="7 5" />
-                            <text x="25" y="0" fontSize="14" fill="rgba(15,22,32,0.8)" fontFamily="Poppins, sans-serif">total</text>
+                            <text x="25" y="0" fontSize={ts(14)} fill="rgba(15,22,32,0.8)" fontFamily="Poppins, sans-serif">total</text>
                         </g>
                         {[['E', 'mek', COL.ink, 'mekanisk'], ['E', 'p', COL.Ep, null], ['E', 'k', COL.Ek, null], ['E', 'v', COL.Q, null]].map(([sym, idx, col, ord], i) => (
-                            <g key={idx} transform={`translate(${DX0 + 172 + i * 82} ${DTOP - 18})`}>
+                            <g key={idx} transform={`translate(${mobil ? [98, 208, 286, 364][i] : DX0 + 172 + i * 82} ${DTOP - (mobil ? 40 : 18)})`}>
                                 <line x1="0" y1="-5" x2="18" y2="-5" stroke={col} strokeWidth={idx === 'mek' ? 3.2 : 2.2} />
                                 <Bet x={22} y={0} sym={sym} idx={idx} color={col} size={15} />
                             </g>
@@ -857,7 +886,7 @@
                 const sMal = cfg.h / Math.sin(cfg.a1 * DEG);
                 const smax = Math.max(0.6, Math.ceil(sMal * 10 + 1e-9) / 10);
                 const sx = (s) => DX0 + (s / smax) * DW;
-                const fy = (f) => DBOT - f * 7.5;
+                const fy = (f) => DBOT - f * FY;
                 const dp = st.dragProv;
                 const sist = dp[dp.length - 1];
                 const poly = st.sTot > 1e-6 ? `${sx(0)},${fy(0)} ${sx(0)},${fy(sist[1])} ${sx(sist[0])},${fy(sist[1])} ${sx(sist[0])},${fy(0)}` : null;
@@ -885,12 +914,14 @@
                         <polygon points={`${DX0 + DW + 24},${DBOT} ${DX0 + DW + 13},${DBOT - 5} ${DX0 + DW + 13},${DBOT + 5}`} fill={COL.ink} />
                         <line x1={DX0} y1={DBOT} x2={DX0} y2={DTOP - 14} stroke={COL.ink} strokeWidth="1.6" />
                         <polygon points={`${DX0},${DTOP - 22} ${DX0 - 5},${DTOP - 11} ${DX0 + 5},${DTOP - 11}`} fill={COL.ink} />
-                        {Array.from({ length: Math.round(smax / 0.1) }, (_, i) => i + 1).filter((i) => i % (smax > 1 ? 2 : 1) === 0).map((i) => (
-                            <text key={'x' + i} x={sx(i * 0.1)} y={DBOT + 20} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}</text>))}
-                        {[0, 10, 20].map((f) => <text key={'f' + f} x={DX0 - 9} y={fy(f) + 5} textAnchor="end" fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{f}</text>)}
-                        <text x={DX0 + 12} y={DTOP - 14} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">F</tspan> (N)</text>
-                        <text x={DX0 + DW + 30} y={DBOT + 5} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan> (m)</text>
-                        <text x={DX0 + DW} y={DTOP - 14} textAnchor="end" fontSize="20" fontWeight="700" fill={COL.brickK} fontFamily="Poppins, sans-serif">
+                        {Array.from({ length: Math.round(smax / 0.1) }, (_, i) => i + 1).filter((i) => i % (smax > 1 || mobil ? 2 : 1) === 0 && sx(i * 0.1) < DX0 + DW - 24).map((i) => (
+                            <text key={'x' + i} x={sx(i * 0.1)} y={DBOT + 20} textAnchor="middle" fontSize={ts(14)} fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}</text>))}
+                        {[0, 10, 20].map((f) => <text key={'f' + f} x={DX0 - 9} y={fy(f) + 5} textAnchor="end" fontSize={ts(14)} fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{f}</text>)}
+                        <text x={DX0 + 12} y={DTOP - 14} fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">F</tspan></text>
+                        <text x={DX0 - 9} y={DTOP - 14} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif">N</text>
+                        <text x={DX0 + DW + 24} y={DBOT - 11} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan></text>
+                        <text x={DX0 + DW + 26} y={DBOT + 20} textAnchor="end" fontSize={ts(15)} fill={COL.ink} fontFamily="Poppins, sans-serif">m</text>
+                        <text x={DX0 + DW} y={DTOP - 14} textAnchor="end" fontSize={ts(20)} fontWeight="700" fill={COL.brickK} fontFamily="Poppins, sans-serif">
                             <tspan fontStyle="italic">W</tspan> = {fmt(en.W, 1)} J</text>
                     </g>
                 );
@@ -905,7 +936,7 @@
 
             return (
                 <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
-                     aria-label="En träkloss glider i en låg U-bana med två ramper och en plan sträcka i mitten. Under banan visas energin i ett diagram och i tre fack med joulebrickor.">
+                     aria-label="En träkloss glider i en bana med två ramper och en plan sträcka i mitten. Under banan visas energin i ett diagram och i tre fack med joulebrickor.">
                     <defs>
                         <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
@@ -920,23 +951,38 @@
                     <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
 
                     {/* bänken och banan */}
-                    <rect x="20" y={BAS + 12} width="960" height="16" fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
+                    <rect x="10" y={BAS + 12} width={VB_W - 20} height={LINJ_H + 2} fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
                     <polygon points={`${geo.x0},${yt} ${geo.xa},${BAS} ${geo.x0},${BAS}`} fill="url(#kil)" stroke="#8a6230" strokeWidth="1.2" />
                     <polygon points={`${geo.xc},${yt} ${geo.xb},${BAS} ${geo.xc},${BAS}`} fill="url(#kil)" stroke="#8a6230" strokeWidth="1.2" />
                     <rect x={geo.x0 - 6} y={BAS} width={geo.xc - geo.x0 + 12} height="12" fill="#c99c5c" stroke="#8a6230" strokeWidth="1.2" />
                     <path d={banaYta} fill="none" stroke={ramp === 'ingen' ? '#7f9bb0' : '#9c6430'} strokeWidth="4" strokeLinejoin="round" />
                     <Remsa x1={geo.xa + 6} x2={geo.xb - 6} typ={remsa} />
-                    {/* linjal längs planen: avståndet från vänstra backens fot */}
-                    <g>
-                        <rect x={geo.xa - 6} y={BAS + 13} width={LP * geo.S + 12} height="14" fill="#e2e6ea" stroke="#8a94a3" strokeWidth="0.8" />
+                    {/* värmekameran */}
+                    {ir && (
+                        <g>
+                            <rect x="0" y="0" width={VB_W} height={BAS + 13 + LINJ_H} fill="rgba(14,12,26,0.93)" />
+                            <path d={banaYta} fill="none" stroke="#3a3550" strokeWidth="9" strokeLinejoin="round" />
+                            {irSeg}
+                            <text x="70" y="40" fontSize={ts(14)} fontWeight="600" fill="#e5e1f0" fontFamily="Poppins, sans-serif">VÄRMEKAMERA</text>
+                            <g transform="translate(70 54)">
+                                {Array.from({ length: 40 }, (_, i) => <rect key={i} x={i * 8} y="0" width="8.2" height="10" fill={irFarg(i / 39)} />)}
+                                <text x="0" y="27" fontSize={ts(13)} fill="#cfc9e0" fontFamily="Poppins, sans-serif">ingen värme</text>
+                                <text x="320" y="27" textAnchor="end" fontSize={ts(13)} fill="#cfc9e0" fontFamily="Poppins, sans-serif">mycket värme per meter</text>
+                            </g>
+                        </g>
+                    )}
+
+                    {/* linjal längs den plana sträckan: avståndet från vänstra backens fot */}
+                    {!dra && <g>
+                        <rect x={geo.xa - 6} y={BAS + 13} width={LP * geo.S + (mobil ? 42 : 34)} height={LINJ_H - 1} fill="#e2e6ea" stroke="#8a94a3" strokeWidth="0.8" />
                         {Array.from({ length: 13 }, (_, i) => i).map((i) => (
                             <g key={i}>
-                                <line x1={geo.xa + i * 0.1 * geo.S} y1={BAS + 13} x2={geo.xa + i * 0.1 * geo.S} y2={BAS + 13 + (i % 2 === 0 ? 6 : 3)} stroke="#4b5563" strokeWidth="1" />
-                                {i % 2 === 0 && <text x={geo.xa + i * 0.1 * geo.S + (i === 0 ? 3 : 0)} y={BAS + 26} textAnchor={i === 0 ? 'start' : 'middle'} fontSize="11"
+                                <line x1={geo.xa + i * 0.1 * geo.S} y1={BAS + 13} x2={geo.xa + i * 0.1 * geo.S} y2={BAS + 13 + (i % 2 === 0 ? 5 : 3)} stroke="#4b5563" strokeWidth="1" />
+                                {i % LINJ_N === 0 && <text x={geo.xa + i * 0.1 * geo.S + (i === 0 ? 3 : i === 12 ? -10 : 0)} y={BAS + LINJ_H + 11} textAnchor={i === 0 || i === 12 ? 'start' : 'middle'} fontSize={mobil ? 16.5 : 13}
                                                       fill="#374151" fontFamily="Poppins, sans-serif">{i === 12 ? '1,2 m' : fmt(i * 0.1, 1)}</text>}
                             </g>
                         ))}
-                    </g>
+                    </g>}
 
                     {/* höjdskalan */}
                     <g>
@@ -944,39 +990,24 @@
                         {Array.from({ length: 7 }, (_, i) => i).map((i) => (
                             <g key={i}>
                                 <line x1={skalaX - 4} y1={BAS - i * 0.1 * geo.S} x2={skalaX + 6} y2={BAS - i * 0.1 * geo.S} stroke="#4b5563" strokeWidth="1.2" />
-                                {i > 0 && <text x={skalaX - 9} y={BAS - i * 0.1 * geo.S + 5} textAnchor="end" fontSize="13" fill="#374151"
-                                                fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}{i === 6 ? ' m' : ''}</text>}
+                                {i > 0 && (!mobil || i % 2 === 0) && <text x={skalaX - 9} y={BAS - i * 0.1 * geo.S + 5} textAnchor="end" fontSize={ts(13)} fill={ir ? '#e5e1f0' : '#374151'}
+                                                fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}{i === 6 && !mobil ? ' m' : ''}</text>}
                             </g>
                         ))}
                         {/* visare för klossens höjd */}
-                        <line x1={skalaX + 12} y1={BAS - hNu * geo.S} x2={kl.yta.x} y2={BAS - hNu * geo.S} stroke="rgba(15,22,32,0.4)" strokeWidth="1" strokeDasharray="3 3" />
+                        <line x1={skalaX + 12} y1={BAS - hNu * geo.S} x2={kl.yta.x} y2={BAS - hNu * geo.S} stroke={ir ? 'rgba(229,225,240,0.6)' : 'rgba(15,22,32,0.4)'} strokeWidth="1" strokeDasharray="3 3" />
                         {dra && <line x1={skalaX + 12} y1={BAS - hMal * geo.S} x2={ytpunkt(cfg, geo, M.uFranHojd(cfg, hMal)).x} y2={BAS - hMal * geo.S}
                                       stroke="#c8324a" strokeWidth="1.2" strokeDasharray="5 4" />}
-                        <text x={skalaX + 4} y={yt - 16} textAnchor="middle" fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif">
+                        <text x={hText.x} y={hText.y} textAnchor={hText.a} fontSize={ts(15)} fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">
                             <tspan fontStyle="italic">h</tspan> = {fmt(hNu, 2)} m</text>
                     </g>
-
-                    {/* värmekameran */}
-                    {ir && (
-                        <g>
-                            <rect x="0" y="0" width={VB_W} height={BAS + 30} fill="rgba(14,12,26,0.93)" />
-                            <path d={banaYta} fill="none" stroke="#3a3550" strokeWidth="9" strokeLinejoin="round" />
-                            {irSeg}
-                            <text x="70" y="40" fontSize="14" fontWeight="600" fill="#e5e1f0" fontFamily="Poppins, sans-serif">VÄRMEKAMERA</text>
-                            <g transform="translate(70 54)">
-                                {Array.from({ length: 40 }, (_, i) => <rect key={i} x={i * 8} y="0" width="8.2" height="10" fill={irFarg(i / 39)} />)}
-                                <text x="0" y="27" fontSize="13" fill="#cfc9e0" fontFamily="Poppins, sans-serif">ingen värme</text>
-                                <text x="320" y="27" textAnchor="end" fontSize="13" fill="#cfc9e0" fontFamily="Poppins, sans-serif">mycket friktionsvärme per meter</text>
-                            </g>
-                        </g>
-                    )}
 
                     {/* förra försökets stopp */}
                     {ghostKl && <g opacity="0.45">
                         <rect x={-KL_W / 2} y={-KL_H / 2} width={KL_W} height={KL_H} rx="3" fill="none" stroke={ir ? '#cfc9e0' : COL.ink}
                               strokeWidth="1.4" strokeDasharray="5 4" transform={`translate(${ghostKl.x} ${ghostKl.y}) rotate(${ghostKl.ang})`} />
                         <line x1={ghostKl.x} y1={ghostKl.y - KL_H / 2 - 4} x2={ghostKl.x} y2={ghostKl.y - KL_H / 2 - 26} stroke={ir ? '#cfc9e0' : COL.ink} strokeWidth="1.2" />
-                        <text x={ghostKl.x} y={ghostKl.y - KL_H / 2 - 32} textAnchor="middle" fontSize="13" fill={ir ? '#cfc9e0' : COL.ink}
+                        <text x={ghostKl.x} y={ghostKl.y - KL_H / 2 - 32} textAnchor="middle" fontSize={ts(13)} fill={ir ? '#cfc9e0' : COL.ink}
                               fontFamily="Poppins, sans-serif">förra stoppet</text>
                     </g>}
 
@@ -986,7 +1017,7 @@
                            onPointerDown={flaggDrag.down} onPointerMove={flaggDrag.move} onPointerUp={flaggDrag.up} onPointerCancel={flaggDrag.up}>
                             <line x1={fl.x} y1={fl.y} x2={fl.x} y2={fl.y - 58} stroke={ir ? '#e5e1f0' : '#374151'} strokeWidth="2" />
                             <polygon points={`${fl.x},${fl.y - 58} ${fl.x + 24},${fl.y - 50} ${fl.x},${fl.y - 42}`} fill="#c8324a" />
-                            <text x={fl.x} y={fl.y - 66} textAnchor="middle" fontSize="15" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink}
+                            <text x={fl.x} y={fl.y - 66} textAnchor="middle" fontSize={ts(15)} fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink}
                                   fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">s</tspan> = {fmt(flagga, 2)} m</text>
                             <rect x={fl.x - 18} y={fl.y - 64} width="48" height="70" fill="transparent" />
                         </g>
@@ -1003,18 +1034,18 @@
                     )}
 
                     {/* ════ DIAGRAM OCH ENERGIFACK ════ */}
-                    <rect x="20" y={DTOP - 40} width="960" height={VB_H - DTOP + 30} fill="rgba(255,255,255,0.28)" />
-                    <line x1="20" y1={DTOP - 40} x2="980" y2={DTOP - 40} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
+                    <rect x="10" y={DTOP - (mobil ? 66 : 42)} width={VB_W - 20} height={VB_H - DTOP + (mobil ? 58 : 34)} fill="rgba(255,255,255,0.28)" />
+                    <line x1="10" y1={DTOP - (mobil ? 66 : 42)} x2={VB_W - 10} y2={DTOP - (mobil ? 66 : 42)} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
                     {diagram}
 
-                    <text x={FACK[1].x + FACK_W / 2} y={DTOP - 14} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.7)"
+                    <text x={FACK[1].x + FACK_W / 2} y={TOT_Y} textAnchor="middle" fontSize={ts(14)} fill="rgba(15,22,32,0.8)"
                           fontFamily="Poppins, sans-serif">{dra ? 'Arbetet blir' : `Totalt ${fmt(en.E0, 1)} J, hela tiden`}</text>
                     {FACK.map((f) => {
                         const n = Math.max(0, raknare[f.k] - iLuften[f.k]);
                         const varde = f.k === 'Ek' ? en.Ek : f.k === 'Ep' ? en.Ep : en.Ev;
                         return (
                             <g key={f.k}>
-                                <text x={f.x + FACK_W / 2} y={FACK_TOP - 6} textAnchor="middle" fontSize="13" fontWeight="600" fill={f.col}
+                                <text x={f.x + FACK_W / 2} y={FACK_TOP - 7} textAnchor="middle" fontSize={ts(13)} fontWeight="600" fill={f.col}
                                       fontFamily="Poppins, sans-serif">{f.namn}</text>
                                 <rect x={f.x} y={FACK_TOP} width={FACK_W} height={FACK_BOT - FACK_TOP} rx="6"
                                       fill={f.col} fillOpacity="0.07" stroke={f.col} strokeWidth="1.4" />
@@ -1022,14 +1053,14 @@
                                     const p = slot(f.x, i);
                                     return <rect key={i} x={p.x} y={p.y} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />;
                                 })}
-                                <text x={f.x + FACK_W / 2} y={FACK_BOT + 22} textAnchor="middle" fontSize="15" fontWeight="700"
+                                <text x={f.x + FACK_W / 2} y={FACK_BOT + 22} textAnchor="middle" fontSize={ts(15)} fontWeight="700"
                                       fill={COL.ink} fontFamily="'JetBrains Mono', monospace">{dolj ? '?' : `${fmt(varde, 1)} J`}</text>
                             </g>
                         );
                     })}
                     <g>
                         <rect x={FACK[0].x} y={FACK_BOT + 34} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />
-                        <text x={FACK[0].x + 20} y={FACK_BOT + 44} fontSize="13" fill="rgba(15,22,32,0.7)" fontFamily="Poppins, sans-serif">= 1 J</text>
+                        <text x={FACK[0].x + 20} y={FACK_BOT + 44} fontSize={ts(13)} fill="rgba(15,22,32,0.7)" fontFamily="Poppins, sans-serif">= 1 J</text>
                     </g>
                     {flygande.map((t) => (
                         <rect key={t.id} x={t.x} y={t.y} width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" opacity={t.op} />
@@ -1112,6 +1143,7 @@
                         <span className="fnum">+</span>
                         <Vbl label="Friktionsvärme"><em>E</em><sub>v</sub></Vbl>
                     </div>
+                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)', flex: '1 1 190px' }}>Formeln för <em>W</em> gäller när klossen dras med jämn fart.</p>
                 </div>
                 <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
                     {dolj ? (
@@ -1123,8 +1155,8 @@
                         </span>
                     ) : (
                         <span className="fnum-live">
-                            <span style={{ display: 'inline-block', marginRight: 28 }}><em>E</em><sub>p</sub> + <em>E</em><sub>k</sub> = {fmt(en.Ep, 2)} J + {fmt(en.Ek, 2)} J = {fmt(en.Ep + en.Ek, 2)} J</span>
-                            <span style={{ display: 'inline-block' }}>+ <em>E</em><sub>v</sub> = {fmt(en.Ev, 2)} J ger totalt {fmt(en.Ep + en.Ek + en.Ev, 2)} J</span>
+                            <span style={{ display: 'inline-block', marginRight: 14 }}>Hela tiden: <em>E</em><sub>p</sub> + <em>E</em><sub>k</sub> + <em>E</em><sub>v</sub></span>
+                            <span style={{ display: 'inline-block' }}>= {fmt(en.Ep, 2)} J + {fmt(en.Ek, 2)} J + {fmt(en.Ev, 2)} J = {fmt(en.Ep + en.Ek + en.Ev, 2)} J</span>
                         </span>
                     )}
                 </div>
@@ -1137,13 +1169,13 @@
         const BAS_CFG = { lage: 'slapp', a: 30, m: 1, h: 0.4, ramp: 'ingen', remsa: 'tra' };
         const FORSOK = [
             { id: 'utan',  namn: 'Utan friktion', sub: 'samma höjd varje gång', cfg: { ...BAS_CFG, remsa: 'ingen', h: 0.4 }, verkligTid: true },
-            { id: 'sand',  namn: 'Sandpapper', sub: 'klossen stannar på planen', cfg: { ...BAS_CFG, remsa: 'sand', h: 0.4 } },
+            { id: 'sand',  namn: 'Sandpapper', sub: 'stannar på den plana sträckan', cfg: { ...BAS_CFG, remsa: 'sand', h: 0.4 } },
             { id: 'fram',  namn: 'Fram och tillbaka', sub: 'plast: höjden minskar', cfg: { ...BAS_CFG, remsa: 'plast', h: 0.5 }, verkligTid: true },
-            { id: 'latt',  namn: 'Lätt kloss, 0,5 kg', sub: 'trä i backen, filt på planen', cfg: { ...BAS_CFG, ramp: 'tra', remsa: 'filt', m: 0.5, h: 0.5 } },
+            { id: 'latt',  namn: 'Lätt kloss, 0,5 kg', sub: 'trä i backen, sedan filt', cfg: { ...BAS_CFG, ramp: 'tra', remsa: 'filt', m: 0.5, h: 0.5 } },
             { id: 'tung',  namn: 'Tung kloss, 2 kg', sub: 'samma höjd: var stannar den?', cfg: { ...BAS_CFG, ramp: 'tra', remsa: 'filt', m: 2, h: 0.5 } },
             { id: 'flack', namn: 'Flack ramp, 20°', sub: 'längre väg i backen', cfg: { ...BAS_CFG, ramp: 'tra', remsa: 'tra', a: 20, h: 0.4 } },
             { id: 'brant', namn: 'Brant ramp, 45°', sub: 'samma höjd, kortare väg', cfg: { ...BAS_CFG, ramp: 'tra', remsa: 'tra', a: 45, h: 0.4 } },
-            { id: 'ligger', namn: 'Filt i backen, 20°', sub: 'tan α < μ: ligger kvar', cfg: { ...BAS_CFG, ramp: 'filt', remsa: 'tra', a: 20, h: 0.4 } },
+            { id: 'ligger', namn: 'Filt i backen, 20°', sub: 'för flackt: ligger kvar', cfg: { ...BAS_CFG, ramp: 'filt', remsa: 'tra', a: 20, h: 0.4 } },
             { id: 'dramed', namn: 'Dra uppför', sub: 'trä: friktion i backen', cfg: { ...BAS_CFG, lage: 'dra', ramp: 'tra', m: 2, h: 0.5 } },
             { id: 'drautan', namn: 'Dra uppför', sub: 'ingen friktion', cfg: { ...BAS_CFG, lage: 'dra', ramp: 'ingen', m: 2, h: 0.5 } },
         ];
@@ -1172,9 +1204,18 @@
         //  HUVUDAPP
         // ════════════════════════════════════════════════════════
         const App = () => {
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
+            sattLayout(smal ? MOBIL : DATOR);
             const [lage, setLage] = useState('slapp');
             const [a, setA] = useState(30);
             const [m, setM] = useState(1);
+            // klossarna är av samma trä: dubbel massa ger dubbel volym
+            KL_W *= Math.cbrt(m); KL_H *= Math.cbrt(m);
             const [h, setH] = useState(0.4);
             const [ramp, setRamp] = useState('ingen');
             const [remsa, setRemsa] = useState('filt');
@@ -1242,7 +1283,7 @@
                     const sMal = c.h / Math.sin(c.a1 * DEG);
                     const smax = Math.max(0.6, Math.ceil(sMal * 10 + 1e-9) / 10);
                     const F = st.dragProv[st.dragProv.length - 1][1];
-                    for (let i = 0; i < ny.Wp - gm.Wp; i++) kallor.push({ typ: 'rekt', pos: { x: DX0 + (st.sTot / smax) * DW - 6, y: DBOT - F * 7.5 / 2 } });
+                    for (let i = 0; i < ny.Wp - gm.Wp; i++) kallor.push({ typ: 'rekt', pos: { x: DX0 + (st.sTot / smax) * DW - 6, y: DBOT - F * FY / 2 } });
                 }
                 ['Ep', 'Ek', 'Q'].forEach((k) => {
                     const d = ny[k] - gm[k];
@@ -1253,7 +1294,7 @@
                 mal.forEach((mm, i) => {
                     const kl = kallor[i];
                     const fx = FACK.find((f) => f.k === mm.k).x;
-                    const fran = kl ? kl.pos : { x: 640, y: DTOP };
+                    const fran = kl ? kl.pos : { x: FACK[1].x, y: DTOP };
                     flygTill(fran, { k: mm.k, pos: slot(fx, mm.idx) }, nu);
                 });
                 rakRef.current = ny;
@@ -1329,10 +1370,12 @@
                             : `Utan friktion blir allt arbete lägesenergi: arbetet är lika stort som ökningen av lägesenergin, ${fmt(dEp, 1)} J. Prova samma lyft med trä i backen och jämför arbetsrutan med förra försöket.` };
                 }
                 if (st.sTot < 1e-6) return { rubrik: 'Klossen glider inte',
-                    text: `Friktionen i backen är så stor att klossen ligger kvar. Den glider bara om tyngdens komposant längs rampen, m · g · sin α, är större än den största friktionen μ · m · g · cos α, alltså om tan α > μ. Här är tan ${fmtDeg(c.a1)}° = ${fmt(Math.tan(c.a1 * DEG), 2)} och μ = ${fmt(c.muRamp, 2)}. Modellen räknar, som kursen, med samma friktionstal i vila och i glidning.` };
-                const var_ = st.u < 0 ? 'i vänstra backen' : st.u <= LP ? `på planen, ${fmt(st.u, 2)} m från vänstra backen` : 'i högra backen';
+                    text: `Friktionen i backen är så stor att klossen ligger kvar. Den glider bara om tyngdkraftens del längs rampen, m · g · sin α, är större än friktionskraften μ · m · g · cos α, alltså om tan α > μ. Här är tan ${fmtDeg(c.a1)}° = ${fmt(Math.tan(c.a1 * DEG), 2)} och μ = ${fmt(c.muRamp, 2)}. Här räknar vi med samma friktionstal i vila och i rörelse.` };
+                // när friktionen till slut stannar klossen räknas det inte som en vändning
+                const vandor = st.vandor - (st.orsak === 'stannade' && st.vandor > 0 ? 1 : 0);
+                const var_ = st.u < 0 ? 'i vänstra backen' : st.u <= LP ? `på den plana sträckan, ${fmt(st.u, 2)} m från vänstra backen` : 'i högra backen';
                 return { rubrik: `Klossen stannade ${var_}`,
-                    text: `Klossen gled ${fmt(st.sTot, 2)} m${st.vandor > 0 ? ` och vände ${st.vandor} ${st.vandor === 1 ? 'gång' : 'gånger'}` : ''}. Av startenergin ${fmt(e.E0, 2)} J har ${fmt(e.Ev, 2)} J blivit värme${e.Ep > 0.005 ? ` och ${fmt(e.Ep, 2)} J finns kvar som lägesenergi` : ''}. Ingen energi har försvunnit: värmen och lägesenergin är tillsammans lika mycket som klossen hade från början.` };
+                    text: `Klossen gled ${fmt(st.sTot, 2)} m${vandor > 0 ? ` och vände ${vandor} ${vandor === 1 ? 'gång' : 'gånger'}` : ''}. Av startenergin ${fmt(e.E0, 2)} J har ${fmt(e.Ev, 2)} J blivit värme${e.Ep > 0.005 ? ` och ${fmt(e.Ep, 2)} J finns kvar som lägesenergi` : ''}. Ingen energi har försvunnit: värmen och lägesenergin är tillsammans lika mycket som klossen hade från början.` };
             }
 
             // ── Gissa-läget ──
@@ -1356,10 +1399,13 @@
                 gissaRef.current = null;
                 const fel = Math.abs(st.u - fl) * 100;   // cm
                 const bra = fel <= 5;
-                const kalkyl = u.niva === 1
-                    ? `Rampen är utan friktion, så hela lägesenergin m · g · h finns kvar vid planen. Friktionen μ · m · g gör om den till värme på sträckan s = h / μ = ${fmt(u.h, 2)} / ${fmt(muAv(REMSOR, u.remsa), 2)} = ${fmt(st.u, 2)} m.`
-                    : `Kalla friktionstalet i backen μ₁ och på planen μ₂. I backen gör friktionen om μ₁ · m · g · cos α · L till värme, där L = h / sin α är backens längd. Kvar vid planen är m · g · (h − μ₁ · h / tan α), och på planen stannar klossen efter s = (h − μ₁ · h / tan α) / μ₂ = ${fmt(st.u, 2)} m.`;
-                const text = `${fel <= 2 ? 'Mitt i prick!' : bra ? 'Nära!' : 'Inte riktigt.'} Flaggan stod ${fmt(fel, 0)} cm från stället där klossen stannade. ${kalkyl} Massan påverkar inte svaret.`;
+                const muP = muAv(REMSOR, u.remsa), muR = muAv(RAMPER, u.ramp);
+                const Ep0 = u.m * G * u.h, Qb = muR * u.m * G * u.h / Math.tan(u.a * DEG), Ffp = muP * u.m * G;
+                const kalkyl = `Lägesenergin är ${fmt(Ep0, 2)} J från början. ` + (muR > 0
+                    ? `I backen blir ${fmt(Qb, 2)} J friktionsvärme, så ${fmt(Ep0 - Qb, 2)} J finns kvar när klossen når den plana sträckan. `
+                    : 'Rampen har ingen friktion, så all den energin finns kvar när klossen når den plana sträckan. ')
+                    + `Där är friktionskraften ${fmt(Ffp, 2)} N. Klossen stannar när F_f · s = ${fmt(Ep0 - Qb, 2)} J, alltså efter s = ${fmt(st.u, 2)} m.`;
+                const text = `${fel <= 2 ? 'Mitt i prick!' : bra ? 'Nära!' : 'Inte riktigt.'} Flaggan stod ${fmt(fel, 0)} cm från stället där klossen stannade. ${kalkyl} Med en annan massa hade den stannat på samma ställe.`;
                 setGStatus({ bra, text });
                 setPoang((p) => ({ traffar: p.traffar + (bra ? 1 : 0), totalt: p.totalt + 1, svit: bra ? p.svit + 1 : 0 }));
             }
@@ -1461,6 +1507,26 @@
                         <label><input type="checkbox" checked={show.ultra} onChange={() => tShow('ultra')} /><span>Ultrarapid</span></label>
                         {isFullscreen && (
                             <React.Fragment>
+                                <div className="st-title mt">Försöket</div>
+                                <div className="st-val">
+                                    <span>Färdigt</span>
+                                    <select aria-label="Färdigt försök" value="" disabled={!!gissa} onChange={(e) => { const f = FORSOK.find((x) => x.id === e.target.value); if (f) korForsok(f); }}>
+                                        <option value="">Välj försök</option>
+                                        {FORSOK.map((f) => <option key={f.id} value={f.id}>{f.namn}, {f.sub}</option>)}
+                                    </select>
+                                    <span>Klossen</span>
+                                    <select aria-label="Klossen" value={lage} disabled={lastReglage} onChange={(e) => setLage(e.target.value)}>
+                                        <option value="slapp">Släpps</option><option value="dra">Dras uppför</option>
+                                    </select>
+                                    <span>Ramperna</span>
+                                    <select aria-label="Rampernas yta" value={ramp} disabled={lastReglage} onChange={(e) => setRamp(e.target.value)}>
+                                        {RAMPER.map((r) => <option key={r.k} value={r.k}>{r.namn}</option>)}
+                                    </select>
+                                    {lage === 'slapp' && <React.Fragment><span>Plan sträcka</span>
+                                        <select aria-label="Remsa på den plana sträckan" value={remsa} disabled={lastReglage} onChange={(e) => setRemsa(e.target.value)}>
+                                            {REMSOR.map((r) => <option key={r.k} value={r.k}>{r.namn}</option>)}
+                                        </select></React.Fragment>}
+                                </div>
                                 <div className="st-title mt">Reglage</div>
                                 <div className="st-sliders">{reglage(StSlider, true)}</div>
                                 <div className="st-actions">
@@ -1478,7 +1544,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Förlust av mekanisk energi
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-4.9">Fysik nivå 1</a> / Förlust av mekanisk energi
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Förlust av mekanisk energi</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1491,9 +1557,9 @@
 
                         <FormelKort lage={lage} en={en} Ff={kNu.Ff} s={st.sTot} dolj={doljGissa} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className={`scene-wrap ${togglesOpen ? 'med-ruta' : ''}`} data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scen cfg={cfg} st={st} k={kNu} en={en} show={show} svgRef={svgRef} drag={drag} drar={drar}
                                           flagga={flagga} flaggDrag={flaggDrag} visaFlagga={!!gissa} ghost={ghost}
                                           flygande={flygRef.current} raknare={rakRef.current} dolj={doljGissa} remsa={remsa} ramp={ramp} />
@@ -1514,7 +1580,7 @@
                                     {lage === 'dra'
                                         ? 'Handen drar klossen uppför den vänstra rampen med jämn fart, till den röda höjdlinjen. Kraften är parallell med rampen. Den lilla rörelseenergin när klossen sätts i gång försummas.'
                                         : 'Dra klossen uppför den vänstra rampen för att välja släpphöjden. Värmekameran visar hur mycket friktionsvärme som har uppstått per meter längs banan. En riktig värmekamera visar i stället temperaturökningen som värmen ger.'}
-                                    {' '}Luftmotståndet försummas. I en verklig rundning mellan ramp och plan trycker klossen extra hårt mot underlaget, så där blir friktionen och värmen lite större. Modellen bortser från det och låter klossen behålla farten genom hörnet.
+                                    {' '}Luftmotståndet försummas. Klossen behåller farten när den passerar hörnen.
                                 </p>
                                 {resultat && (
                                     <div className="glass-card rounded-xl p-4 mt-3 resultat">
@@ -1524,7 +1590,7 @@
                                 )}
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Försöket</div>
                                     <div className="mode-seg mb-3">
@@ -1533,7 +1599,7 @@
                                     </div>
                                     {lage === 'slapp' && (
                                         <React.Fragment>
-                                            <div className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Remsa på planen</div>
+                                            <div className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Remsa på den plana sträckan</div>
                                             <div className="remsor mb-3">
                                                 {REMSOR.map((r) => (
                                                     <button key={r.k} className={remsa === r.k ? 'active' : ''} disabled={lastReglage} onClick={() => setRemsa(r.k)}>
@@ -1561,6 +1627,40 @@
                                 </div>
 
                                 <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge: var stannar klossen?</div>
+                                        {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.traffar} av {poang.totalt} nära{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
+                                    </div>
+                                    {!gissa && (
+                                        <div className="flex flex-col gap-2">
+                                            <button className="btn-toggle" onClick={() => startaGissa(1)}>Friktion bara på den plana sträckan</button>
+                                            <button className="btn-toggle" onClick={() => startaGissa(2)}>Friktion också i backen</button>
+                                        </div>
+                                    )}
+                                    {gissa && (
+                                        <div>
+                                            <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
+                                                Klossen ({fmt(gissa.m, 1)} kg) släpps från höjden <span style={{ whiteSpace: 'nowrap' }}><em>h</em> = {fmt(gissa.h, 2)} m</span>.
+                                                {gissa.niva === 1
+                                                    ? <span> Rampen är utan friktion och lutar {gissa.a}°.</span>
+                                                    : <span> Rampen är av trä (<em>μ</em> = 0,25) och lutar {gissa.a}°.</span>}
+                                                {' '}Remsan på den plana sträckan är {REMSOR.find((r) => r.k === gissa.remsa).namn.toLowerCase()} med <span style={{ whiteSpace: 'nowrap' }}><em>μ</em> = {fmt(remsaMu, 2)}</span>.
+                                                Dra flaggan till stället där du tror att klossen stannar.
+                                            </p>
+                                            {gStatus === null && <button className="btn-start w-full mb-2" onClick={slappGissning}>Släpp klossen</button>}
+                                            {gStatus === 'kor' && <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Klossen glider …</p>}
+                                            {gStatus && gStatus !== 'kor' && <p className="text-sm mb-2" style={{ color: gStatus.bra ? '#15803d' : 'var(--lab-accent)' }}><Fx text={gStatus.text} /></p>}
+                                            <div className="flex gap-2">
+                                                {gStatus && gStatus !== 'kor' && <button className="btn-toggle flex-1" onClick={() => startaGissa(gissa.niva)}>Ny uppgift</button>}
+                                                <button className="btn-toggle flex-1" onClick={avslutaGissa} disabled={gStatus === 'kor'}>Avsluta</button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
                                     <div className="forsok-lista">
                                         {FORSOK.map((f) => (
@@ -1571,7 +1671,7 @@
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Avläsning</div>
                                     <div className="avl">
                                         <div><div className="v">{fmt(M.hojd(cfg, st.u), 2)} m</div><div className="l">höjd <em>h</em></div></div>
@@ -1584,38 +1684,6 @@
                                         <div><div className="v">{fmt(kNu.FN, 2)} N</div><div className="l">normalkraft <em>F</em><sub>N</sub></div></div>
                                         <div><div className="v" style={{ color: COL.brickK }}>{lage === 'dra' ? `${fmt(en.W, 2)} J` : '–'}</div><div className="l">arbete <em>W</em></div></div>
                                     </div>
-                                </div>
-
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flex items-center justify-between mb-2">
-                                        <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge: var stannar klossen?</div>
-                                        {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.traffar} av {poang.totalt} nära{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
-                                    </div>
-                                    {!gissa && (
-                                        <div className="flex flex-col gap-2">
-                                            <button className="btn-toggle" onClick={() => startaGissa(1)}>Nivå 1: friktion bara på planen</button>
-                                            <button className="btn-toggle" onClick={() => startaGissa(2)}>Nivå 2: friktion även i backen</button>
-                                        </div>
-                                    )}
-                                    {gissa && (
-                                        <div>
-                                            <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
-                                                Klossen ({fmt(gissa.m, 1)} kg) släpps från höjden <em>h</em> = {fmt(gissa.h, 2)} m.
-                                                {gissa.niva === 1
-                                                    ? <span> Rampen är utan friktion och lutar {gissa.a}°.</span>
-                                                    : <span> Rampen är av trä (<em>μ</em> = 0,25) och lutar {gissa.a}°.</span>}
-                                                {' '}Remsan på planen är {REMSOR.find((r) => r.k === gissa.remsa).namn.toLowerCase()} med <em>μ</em> = {fmt(remsaMu, 2)}.
-                                                Dra flaggan till stället där du tror att klossen stannar.
-                                            </p>
-                                            {gStatus === null && <button className="btn-start w-full mb-2" onClick={slappGissning}>Släpp klossen</button>}
-                                            {gStatus === 'kor' && <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Klossen glider …</p>}
-                                            {gStatus && gStatus !== 'kor' && <p className="text-sm mb-2" style={{ color: gStatus.bra ? '#15803d' : 'var(--lab-accent)' }}><Fx text={gStatus.text} /></p>}
-                                            <div className="flex gap-2">
-                                                {gStatus && gStatus !== 'kor' && <button className="btn-toggle flex-1" onClick={() => startaGissa(gissa.niva)}>Ny uppgift</button>}
-                                                <button className="btn-toggle flex-1" onClick={avslutaGissa} disabled={gStatus === 'kor'}>Avsluta</button>
-                                            </div>
-                                        </div>
-                                    )}
                                 </div>
                             </div>
                         </main>
@@ -1632,16 +1700,16 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Värmen beror på sträckan</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Friktionsvärmen är <em>E</em><sub>v</sub> = <em>F</em><sub>f</sub> · <em>s</em>, där <em>s</em> är sträckan längs
+                                    Friktionskraften är riktad mot rörelsen, så dess arbete är negativt och den mekaniska energin minskar. Friktionsvärmen är <em>E</em><sub>v</sub> = <em>F</em><sub>f</sub> · <em>s</em>, där <em>s</em> är sträckan längs
                                     underlaget, inte höjdskillnaden. Friktionskraften är <em>F</em><sub>f</sub> = <em>μ</em> · <em>F</em><sub>N</sub>,
                                     och i en backe är normalkraften bara <em>m</em> · <em>g</em> · cos <em>α</em>. I värmekameran glöder spåret därför
-                                    svagare i backen än på planen, om underlaget är detsamma.
+                                    svagare i backen än på den plana sträckan, om underlaget är detsamma.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Mer arbete med friktion</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Drar man klossen uppför går arbetet till två saker: lägesenergi och värme,
+                                    Dras klossen uppför med jämn fart blir arbetet två saker: lägesenergi och värme,
                                     <em> W</em> = Δ<em>E</em><sub>p</sub> + <em>E</em><sub>v</sub>. För samma höjd krävs därför mer arbete när
                                     det finns friktion. Jämför de två försöken Dra uppför: arbetsrutan blir större med trä i backen.
                                 </p>
@@ -1659,7 +1727,7 @@
                                     friktionskraften är proportionella mot massan, så massan förkortas bort. Prova den lätta och den tunga klossen.</li>
                                 <li><strong>”Friktionsvärmen beror på höjden klossen faller.”</strong> Nej, den beror på sträckan längs underlaget.
                                     En flack ramp ger längre väg och mer värme i backen för samma höjd.</li>
-                                <li><strong>”Friktionen är lika stor i backen som på planen.”</strong> Inte med samma underlag. I backen trycker klossen mindre mot
+                                <li><strong>”Friktionen är lika stor i backen som på den plana sträckan.”</strong> Inte med samma underlag. I backen trycker klossen mindre mot
                                     underlaget, så normalkraften och därmed friktionen är mindre där.</li>
                                 <li><strong>”Utan friktion skulle klossen till slut stanna ändå.”</strong> Inte i den här modellen. Utan friktion och
                                     luftmotstånd når klossen samma höjd varje gång, eftersom ingen mekanisk energi blir värme.</li>

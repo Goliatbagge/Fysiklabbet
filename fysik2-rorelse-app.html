@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Snett kast — Fysiklabbet</title>
-    <meta name="description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra utkastvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
+    <meta name="description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra elevationsvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-rorelse-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Snett kast — Fysik nivå 2">
-    <meta property="og:description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra utkastvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
+    <meta property="og:description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra elevationsvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-rorelse-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Snett kast — Fysik nivå 2">
-    <meta name="twitter:description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra utkastvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
+    <meta name="twitter:description" content="Kasta en tennisboll i ett snett kast och följ hastighetsvektorerna: hastigheten i x-led är konstant, hastigheten i y-led ändras av tyngdaccelerationen. Ändra elevationsvinkel, utgångshastighet och utkasthöjd, stega bildruta för bildruta, slå på luftmotstånd eller kasta på månen.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -59,8 +59,8 @@
         html.mini-mode .max-w-6xl > :not(main) { display: none !important; }
         html.mini-mode main > .order-2 { display: none !important; }
         html.mini-mode main .order-1 > :not(.scene-wrap) { display: none !important; }
-        html.mini-mode .scene-wrap { height: 100vh; border-radius: 6px; border: none; }
-        html.mini-mode .scene-wrap > canvas { height: 100%; aspect-ratio: auto; }
+        html.mini-mode .scene-wrap { height: 100vh !important; border-radius: 6px; border: none; }
+        html.mini-mode .scene-wrap > canvas { height: 100vh !important; aspect-ratio: auto !important; }
         html.mini-mode .scene-wrap:not(.is-fs) .scene-toggles,
         html.mini-mode .scene-wrap:not(.is-fs) .st-show-btn,
         html.mini-mode .scene-wrap:not(.is-fs) .scene-hint { display: none; }
@@ -76,14 +76,13 @@
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
         .fnum { color: var(--lab-ink); font-size: 19px; }
 
-        /* Mobil: formeln får aldrig radbrytas — behåll EN rad och skrolla
-           kortet i sidled i stället */
+        /* Varje formel hålls på en rad; på mobil läggs de under varandra */
+        .formula-row { display: flex; align-items: center; gap: 12px; }
+        .formula-row .flbl { text-align: center; white-space: nowrap; }
         @media (max-width: 600px) {
-            .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
-                            justify-content: flex-start;
-                            -webkit-overflow-scrolling: touch; }
-            .formula-card > * { flex-shrink: 0; }
-            .formula-card .fnum { font-size: 16px; }
+            .formula-card { padding: 12px 8px !important; }
+            .formula-row { gap: 6px; }
+            .formula-row .flbl { font-size: 9px; letter-spacing: 0; }
         }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
@@ -279,9 +278,9 @@
 
         // ── Konstanter ────────────────────────────────────────────────
         const TIME_STEP = 1 / 60;          // fysiksteg (s)
-        const DRAG_DEFAULT = 0.17;         // luftmotstånd a = −k·v·|v|: startar högt (ballongnivå) så att
+        const DRAG_DEFAULT = 0.17;         // luftmotstånd a = −k·v·|v|: startar högt (nära en badmintonbolls 0,22) så att
                                            // asymmetrin syns direkt; k ≈ 0,01 1/m motsvarar en tennisboll
-        const DRAG_MAX = 0.2;              // k för något lätt och stort, som en ballong
+        const DRAG_MAX = 0.2;              // k/m för något lätt, nära en badmintonboll
         const ULTRA = 0.15;                // tidsfaktor i ultrarapid
         const PAD_L = 58, PAD_R = 26, PAD_T = 22, GROUND_H = 68;   // markremsan rymmer x-värdena och scen-tipset
         const BALL_R = 8;
@@ -488,30 +487,38 @@
         };
 
         // ── Formelkort (ord-etikett över/under varje variabel) ─────────
-        const Vbl = ({ label, children }) => (
-            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                <span className="flbl">{label}</span>
-                <span className="fnum">{children}</span>
-                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
-            </div>
-        );
+        // Orden får två rader, så att formeln ryms på en telefon.
+        const Vbl = ({ label, children }) => {
+            const ord = label.map((r, i) => <React.Fragment key={i}>{i > 0 && <br />}{r}</React.Fragment>);
+            const h = { minHeight: '2.2em', display: 'flex', alignItems: 'flex-end' };
+            return (
+                <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                    <span className="flbl" style={h}><span>{ord}</span></span>
+                    <span className="fnum">{children}</span>
+                    <span className="flbl" aria-hidden="true" style={{ ...h, visibility: 'hidden' }}><span>{ord}</span></span>
+                </div>
+            );
+        };
         const FormulaCard = () => (
-            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-4 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
-                <Vbl label="Hastighet i x-led"><em>v</em><sub>x</sub></Vbl>
-                <span className="fnum">=</span>
-                <Vbl label="Utgångshastighet"><em>v</em><sub>0</sub></Vbl>
-                <span className="fnum">·</span>
-                <Vbl label="Vinkel">cos&thinsp;<em>α</em></Vbl>
-                <span className="fnum" style={{ margin: '0 14px', color: 'var(--lab-ink-muted)' }}>|</span>
-                <Vbl label="Hastighet i y-led"><em>v</em><sub>y</sub></Vbl>
-                <span className="fnum">=</span>
-                <Vbl label="Utgångshastighet"><em>v</em><sub>0</sub></Vbl>
-                <span className="fnum">·</span>
-                <Vbl label="Vinkel">sin&thinsp;<em>α</em></Vbl>
-                <span className="fnum">−</span>
-                <Vbl label="Tyngdacceleration"><em>g</em></Vbl>
-                <span className="fnum">·</span>
-                <Vbl label="Tid"><em>t</em></Vbl>
+            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-12 gap-y-1" style={{ color: 'var(--lab-ink)' }}>
+                <div className="formula-row">
+                    <Vbl label={['Hastighet', <>i <em style={{ textTransform: 'none' }}>x</em>-led</>]}><em>v</em><sub>x</sub></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label={['Utgångs-', 'hastighet']}><em>v</em><sub>0</sub></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label={['Vinkel']}>cos&thinsp;<em>α</em></Vbl>
+                </div>
+                <div className="formula-row">
+                    <Vbl label={['Hastighet', <>i <em style={{ textTransform: 'none' }}>y</em>-led</>]}><em>v</em><sub>y</sub></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label={['Utgångs-', 'hastighet']}><em>v</em><sub>0</sub></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label={['Vinkel']}>sin&thinsp;<em>α</em></Vbl>
+                    <span className="fnum">−</span>
+                    <Vbl label={['Tyngd-', 'acceleration']}><em>g</em></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label={['Tid']}><em>t</em></Vbl>
+                </div>
             </div>
         );
 
@@ -740,7 +747,9 @@
                     s = Math.max(s, s0 * 0.5);
                 }
                 const refPx = Math.max(pr.xm * s, pr.ym * s, 90);
-                const vec = Math.min(0.24 * refPx / params.v0, 0.3 * W / params.v0);   // px per m/s
+                // px per m/s; minst 58 px lång v-pil, så att komposanternas
+                // beteckningar inte krockar i en smal scen
+                const vec = Math.max(58, Math.min(0.24 * refPx, 0.3 * W)) / params.v0;
                 return { s, vec, ...pr };
             }, [params.angle, params.v0, params.h, params.g, params.air, params.drag, size.w, size.h, panelRect]);
 
@@ -825,16 +834,17 @@
                         ctx.beginPath(); ctx.moveTo(PAD_L - 4, y); ctx.lineTo(PAD_L, y); ctx.stroke();
                         ctx.fillText(tickText(m, step), PAD_L - 7, y);
                     }
-                    // axelnamn: kursiv variabel + upprätt enhet
-                    ctx.fillStyle = COL.soft; ctx.textBaseline = 'top';
-                    ctx.font = "11px 'Poppins', sans-serif";
-                    const wm = ctx.measureText('(m)').width;
-                    ctx.textAlign = 'right'; ctx.fillText('(m)', W - 4, gTop + 18);
-                    ctx.font = "italic 13px 'Poppins', sans-serif"; ctx.fillText('x', W - 4 - wm - 4, gTop + 16);
-                    ctx.textAlign = 'left';
-                    ctx.fillText('y', PAD_L + 9, 3);
-                    const wy = ctx.measureText('y').width;
-                    ctx.font = "11px 'Poppins', sans-serif"; ctx.fillText('(m)', PAD_L + 9 + wy + 4, 5);
+                    // axelnamn: storheten ovanför x-axeln och till höger om
+                    // y-axeln, enheten på axelns andra sida
+                    ctx.fillStyle = COL.ink;
+                    ctx.font = "13px 'Poppins', sans-serif";
+                    ctx.textAlign = 'right'; ctx.textBaseline = 'top';
+                    ctx.fillText('m', W - 6, gTop + 18);
+                    ctx.fillText('m', PAD_L - 8, 1);
+                    ctx.font = "italic 15px 'Poppins', sans-serif";
+                    ctx.textBaseline = 'bottom'; ctx.fillText('x', W - 6, groundY - 7);
+                    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+                    ctx.fillText('y', PAD_L + 9, 1);
                     ctx.restore();
                 }
 
@@ -848,12 +858,12 @@
                     ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + L * Math.cos(a), sy - L * Math.sin(a)); ctx.stroke();
                     ctx.setLineDash([]);
                     if (params.angle > 0.5) {
-                        const r = Math.min(30, L * 0.6);
+                        const r = Math.min(30, L * 0.42);
                         ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.2;
                         ctx.beginPath(); ctx.arc(sx, sy, r, 0, -a, true); ctx.stroke();
                         ctx.fillStyle = COL.ink; ctx.font = "italic 14px 'Poppins', sans-serif";
                         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                        ctx.fillText('α', sx + (r + 12) * Math.cos(a / 2), sy - (r + 12) * Math.sin(a / 2));
+                        ctx.fillText('α', sx + (r + 11) * Math.cos(a / 2), sy - (r + 11) * Math.sin(a / 2));
                     }
                     ctx.restore();
                 }
@@ -912,9 +922,10 @@
                 if (show.vx && Math.abs(vx) > 1e-6) {
                     const x0 = bx + Math.sign(vx) * BALL_R, x1 = bx + vx * vec;
                     arrow(ctx, x0, by, x1, by, COL.comp, 2.6, 9);
-                    // under pilen — men ovanför den när bollen ligger på marken,
-                    // annars hamnar etiketten på axelns värden
-                    const paMarken = by > groundY - 16;
+                    // under pilen på väg upp; ovanför den på väg ned, där v-pilen
+                    // ligger under, och när bollen ligger på marken, annars
+                    // hamnar etiketten på axelns värden
+                    const paMarken = by > groundY - 16 || vy < 0;
                     vLabel(ctx, 'x', x1 + (vx > 0 ? 6 : -6), paMarken ? by - 4 : by + 14,
                            vx > 0 ? 'left' : 'right', paMarken ? 'bottom' : 'middle', COL.comp);
                 }
@@ -922,7 +933,8 @@
                     const y0 = by - Math.sign(vy) * BALL_R, y1 = by - vy * vec;
                     arrow(ctx, bx, y0, bx, y1, COL.comp, 2.6, 9);
                     const vidAxeln = bx - PAD_L < 40;
-                    vLabel(ctx, 'y', vidAxeln ? bx + 8 : bx - 8, y1 + (vy > 0 ? 6 : -6),
+                    // nära högsta punkten är pilen gömd av bollen: ingen beteckning
+                    if (Math.abs(vy) * vec > BALL_R + 4) vLabel(ctx, 'y', vidAxeln ? bx + 8 : bx - 8, y1 + (vy > 0 ? 6 : -6),
                            vidAxeln ? 'left' : 'right', vy > 0 ? 'bottom' : 'top', COL.comp);
                 }
                 if (show.v && sp > 1e-6) {
@@ -983,11 +995,11 @@
                         <label><input type="checkbox" checked={params.air} onChange={(e) => setP('air', e.target.checked)} /><span>Luftmotstånd</span></label>
                         {/* Luftmotståndets storlek hör ihop med sin kryssruta och bor
                             därför här i båda lägena (aldrig i sidopanelen). Startvärdet
-                            0,17 ligger nära ballongnivå, så att den osymmetriska banan
+                            0,17 ligger nära en badmintonbolls 0,22, så att den osymmetriska banan
                             syns redan vid första kastet; k ≈ 0,01 1/m är en tennisboll. */}
                         {params.air && (
                             <div className="st-sliders" style={{ marginTop: 2 }}>
-                                <StSlider label="Luftmotståndets storlek (<em>k</em>)" value={params.drag} min={0.002} max={DRAG_MAX} step={0.002}
+                                <StSlider label="Luftmotståndets storlek (<em>k</em>/<em>m</em>)" value={params.drag} min={0.002} max={DRAG_MAX} step={0.002}
                                           onChange={(v) => setP('drag', v)}
                                           valueNode={<NumInput value={params.drag} min={0.001} max={1} fmtFn={(x) => fmt(x, 3)} unit="1/m" onCommit={(v) => setP('drag', v)} />} />
                             </div>
@@ -999,7 +1011,7 @@
                             <React.Fragment>
                                 <div className="st-title mt">Reglage</div>
                                 <div className="st-sliders">
-                                    <StSlider label="Utkastvinkel (<em>α</em>)" value={params.angle} min={0} max={90} step={1}
+                                    <StSlider label="Elevationsvinkel (<em>α</em>)" value={params.angle} min={0} max={90} step={1}
                                               onChange={(v) => setP('angle', v)}
                                               valueNode={<NumInput value={params.angle} min={0} max={90} fmtFn={(x) => fmt(x, 0)} unit="°" onCommit={(v) => setP('angle', v)} />} />
                                     <StSlider label="Utgångshastighet (<em>v</em>₀)" value={params.v0} min={1} max={30} step={0.5}
@@ -1033,7 +1045,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Snett kast
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.8">Fysik nivå 2</a> / Snett kast
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Snett kast</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
@@ -1041,7 +1053,7 @@
                             marken och följer en <strong>kastparabel</strong>. Rörelsen delas upp i två oberoende delar:
                             i <em>x</em>-led är hastigheten <strong>konstant</strong>, i <em>y</em>-led ändras den hela tiden
                             av tyngdaccelerationen <em>g</em>. Kasta, pausa och stega bildruta för bildruta, visa
-                            hastighetsvektorerna en led i taget, slå på luftmotstånd eller ta med bollen till månen.
+                            hastighetsvektorerna för en riktning i taget, slå på luftmotstånd eller ta med bollen till månen.
                         </p>
 
                         <FormulaCard />
@@ -1077,7 +1089,7 @@
                             <div className="lg:w-2/5 order-2">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2">Kastet</div>
-                                    <Slider label="Utkastvinkel <em>α</em>" value={params.angle} min={0} max={90} step={1} onChange={(v) => setP('angle', v)}>
+                                    <Slider label="Elevationsvinkel <em>α</em>" value={params.angle} min={0} max={90} step={1} onChange={(v) => setP('angle', v)}>
                                         <NumInput value={params.angle} min={0} max={90} fmtFn={(x) => fmt(x, 0)} unit="°" onCommit={(v) => setP('angle', v)} />
                                     </Slider>
                                     <Slider label="Utgångshastighet <em>v</em>₀" value={params.v0} min={1} max={30} step={0.5} onChange={(v) => setP('v0', v)}>
@@ -1150,7 +1162,7 @@
                                     Ingen kraft verkar i <em>x</em>-led när luftmotståndet försummas, så
                                     <em> v</em><sub>x</sub> = <em>v</em><sub>0</sub>&thinsp;·&thinsp;cos&thinsp;<em>α</em> är
                                     lika stor hela vägen. I <em>y</em>-led verkar bara tyngdkraften: bollen bromsas
-                                    på väg upp, står stilla i höjdled i högsta punkten och accelererar sedan nedåt,
+                                    på väg upp, har hastigheten noll i <em>y</em>-led i högsta punkten och får sedan större och större fart nedåt,
                                     precis som vid fritt fall. Pausa kastet och stega fram bildruta för bildruta,
                                     så ser du att den röda pilen i <em>x</em>-led aldrig ändrar längd.
                                 </p>
@@ -1162,17 +1174,19 @@
                                     punkt: tiden upp är lika lång som tiden ned, och bollen slår i marken med samma
                                     fart som den kastades med, fast riktad snett nedåt. Kryssa i symmetrilinjen efter
                                     nedslaget. Med luftmotstånd bryts symmetrin: bollen faller brantare än den steg.
-                                    Luftmotståndet startar på ballongnivå; dra ned det mot en tennisbolls (0,01)
+                                    Luftmotståndet startar nära en badmintonbolls; dra ned det till en tennisbolls (0,02)
                                     och se skillnaden krympa.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkeln avgör kastvidden</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Kastvidden <em>x</em><sub>max</sub> = <em>v</em><sub>0</sub>²&thinsp;·&thinsp;sin&thinsp;(2<em>α</em>)&thinsp;/&thinsp;<em>g</em>
-                                    är störst vid 45°, och två vinklar som ligger lika långt från 45° ger samma vidd:
-                                    prova 30° och 60°. Dubblar du utgångshastigheten blir kastet fyra gånger så
-                                    långt, och på månen, där <em>g</em> är en sjättedel av jordens, sex gånger så långt.
+                                    Kastvidden är hastigheten i <em>x</em>-led gånger tiden i luften. En liten vinkel ger stor
+                                    hastighet i <em>x</em>-led men kort tid i luften, och en stor vinkel ger tvärtom. När kastet
+                                    startar och slutar i samma höjd är den bästa avvägningen 45°, och två vinklar som ligger lika
+                                    långt från 45° ger samma kastvidd: prova 30° och 60°. Dubblar du utgångshastigheten blir kastet
+                                    fyra gånger så långt, och på månen, där <em>g</em> är ungefär en sjättedel av jordens, blir det
+                                    ungefär sex gånger så långt. Allt detta gäller utan luftmotstånd.
                                 </p>
                             </div>
                         </div>
@@ -1192,9 +1206,9 @@
                                 <li><strong>”Ett tyngre föremål landar tidigare.”</strong> Utan luftmotstånd följer alla
                                     föremål samma bana oavsett massa, eftersom accelerationen <em>g</em> är densamma. Det är
                                     luftmotståndet som gör att en ballong och en tennisboll får olika banor.</li>
-                                <li><strong>”Formeln för kastvidd gäller alltid.”</strong> Den gäller bara när kastet startar
-                                    och slutar i samma höjd. Ställ in en utkasthöjd och jämför: bollen landar längre bort
-                                    än formeln säger, och då måste tiden lösas ut ur <em>y</em>-ekvationen först.</li>
+                                <li><strong>”45° ger alltid det längsta kastet.”</strong> Det gäller bara när kastet startar och slutar
+                                    i samma höjd och luftmotståndet är försumbart. Ställ in en utkasthöjd och jämför 45° med en
+                                    något mindre vinkel: då når bollen längre med den mindre vinkeln.</li>
                             </ul>
                         </details>
                     </div>

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Newtons andra lag — Fysiklabbet</title>
-    <meta name="description" content="F = m · a — lägg en kraft på en kärra och se accelerationen. Ändra objektets massa och kraftens storlek.">
+    <meta name="description" content="Ställ in krafterna på en kärra och se vilken acceleration den får. Ändra massan och jämför: dubbel kraft ger dubbel acceleration, dubbel massa ger halva.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-newtons-andra-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Newtons andra lag — Fysik nivå 1">
-    <meta property="og:description" content="F = m · a — lägg en kraft på en kärra och se accelerationen. Ändra objektets massa och kraftens storlek.">
+    <meta property="og:description" content="Ställ in krafterna på en kärra och se vilken acceleration den får. Ändra massan och jämför: dubbel kraft ger dubbel acceleration, dubbel massa ger halva.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-newtons-andra-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Newtons andra lag — Fysik nivå 1">
-    <meta name="twitter:description" content="F = m · a — lägg en kraft på en kärra och se accelerationen. Ändra objektets massa och kraftens storlek.">
+    <meta name="twitter:description" content="Ställ in krafterna på en kärra och se vilken acceleration den får. Ändra massan och jämför: dubbel kraft ger dubbel acceleration, dubbel massa ger halva.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -69,6 +69,12 @@
         /* Bara den DIREKTA scen-svg:n ska fylla wrappern (inte ikon-svg i .fs-btn). */
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
 
+        /* Mobil: högre scen, beskuren i sidorna, så att kärran och etiketterna går att läsa. */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) > svg { height: 380px !important; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen):not(.dock-collapsed) > svg { height: 320px !important; }
+        }
+
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
             font-size: 12px; color: #e9edf3;
@@ -110,7 +116,7 @@
             font-family: 'JetBrains Mono', monospace; white-space: nowrap;
         }
         .scene-toggles .st-slider input[type="range"] {
-            width: 100%; height: auto; accent-color: var(--lab-accent, #c8324a); cursor: pointer; flex-shrink: 1;
+            width: 100%; height: 4px; margin: 8px 0 7px; accent-color: var(--lab-accent, #c8324a); cursor: pointer; flex-shrink: 1;
         }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
@@ -134,6 +140,11 @@
             background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
             border-color: var(--lab-ink, #0f1620);
         }
+
+        .forsok { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok .btn-toggle { font-size: 13px; padding: 7px 8px; line-height: 1.25; }
+        .scene-toggles .forsok { margin-top: 5px; }
+        .scene-toggles .forsok .btn-toggle { font-size: 12px; padding: 6px; }
 
         /* ── Lägesflikar (Utan / Med luftmotstånd) ───────────────── */
         .tab-button {
@@ -244,7 +255,7 @@
             if (!isFinite(num)) return '–';
             const s = num.toFixed(decimals);
             if (parseFloat(s) === 0) return '0';     // exakt/avrundat noll → "0"
-            return s.replace('.', ',');
+            return s.replace('.', ',').replace('-', '−');
         };
         // Signerad term till resultant-uttrycket: negativa krafter i parentes.
         const fmtTerm = (n) => n < 0 ? `(−${fmt(Math.abs(n), 1)} N)` : `${fmt(n, 1)} N`;
@@ -308,11 +319,11 @@
         const COL = {
             f: '#0284c7',  // blå — drivkraft F₁ (vänstra motorn)
             f2: '#0d9488', // teal — drivkraft F₂ (högra motorn)
-            res: '#c8324a', // crimson — resulterande kraft F_R
+            res: '#7c3aed', // violett, streckad: resulterande kraft F_R (som i genomgångarna)
             a: '#e0701a',  // orange — acceleration
             v: '#16a34a',  // grön — hastighet
-            air: '#8b3a9e', // lila — luftmotstånd
-            chock: '#9333ea', // lila — kraft från bromsklossen
+            air: '#c8324a', // röd: luftmotstånd
+            chock: '#c8324a', // röd: kraft från bromsklossen
             ink: '#0f1620',
         };
 
@@ -333,7 +344,7 @@
         // ── SVG-pil — mot den ljusa papperscenen behövs ingen vit
         // kontur; färgen syns gott mot vägg/golv. En tunn bläckfärgad
         // kantlinje ger ändå lite separation där pilen korsar kärran/hjulen.
-        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1 }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1, dashed = false }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
             if (len < 0.5) return null;
@@ -346,7 +357,8 @@
             const headPts = `${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`;
             return (
                 <g opacity={opacity}>
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="round" />
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt"
+                          strokeDasharray={dashed ? '9 5' : undefined} />
                     <polygon points={headPts} fill={color} stroke="rgba(15,22,32,0.18)" strokeWidth="1" strokeLinejoin="round" />
                 </g>
             );
@@ -403,7 +415,8 @@
         // ════════════════════════════════════════════════════════
         //  SCEN
         // ════════════════════════════════════════════════════════
-        const CartScene = ({ scroll, cartOff, v, massObj, f1, f2, fair, airMode, show, svgRef, ruta, vis }) => {
+        const CartScene = ({ scroll, cartOff, v, massObj, f1, f2, fair, airMode, show, svgRef, ruta, vis, tf }) => {
+            const trång = tf > 1.05;                    // smal skärm: etiketterna läggs över eller under pilarna
             const mTot = M_CART + massObj;
             const Fres = f1 + f2 + fair;                // resulterande kraft (F₁ + F₂ + luftmotstånd)
             const forceDir = Math.sign(Fres);           // -1 vänster, 0, +1 höger
@@ -455,7 +468,7 @@
             const sk = (() => {
                 if (!vis) return 1;
                 const visL = vis.l + 6, visR = vis.r - 6;
-                const bredd = (tecken, storlek) => tecken * 0.6 * storlek;
+                const bredd = (tecken, storlek) => tecken * 0.6 * storlek * tf;
                 const iRuta = (y) => ruta && y - 26 < ruta.y2 + 4 && y + 12 > ruta.y1;
                 const hö = (y) => iRuta(y) ? Math.min(ruta.x - 10, visR) : visR;   // högra gränsen på rad y
                 const krav = [1];
@@ -464,8 +477,9 @@
                 krav.push((hö(A_Y) - CXe) / LA, (hö(A_Y) - CXe - wA / 2) / (LA / 2),
                           (CXe - visL) / LA, (CXe - visL - wA / 2) / (LA / 2));
                 // F_R och F_luft: pil från CXe, etikett efter spetsen.
+                // (på smal skärm står etiketten i stället över eller under pilen)
                 const rad = (y, tecken) => {
-                    const w = 14 + bredd(tecken, 14);
+                    const w = trång ? 6 : 14 + bredd(tecken, 14);
                     krav.push((hö(y) - CXe - w) / (40 * K_F), (CXe - w - visL) / (40 * K_F));
                 };
                 rad(FR_Y, 11);
@@ -473,7 +487,7 @@
                 // F₁ och F₂: pil från hjulparet, etikett efter spetsen men
                 // aldrig närmare kärrans mitt än 88 (clearCart).
                 for (const [x0, y] of [[CXe + DRIVE_X, F1_Y], [CXe - DRIVE_X, F2_Y]]) {
-                    const w = 14 + bredd(10, 14);
+                    const w = trång ? 6 : 14 + bredd(10, 14);
                     krav.push((hö(y) - x0 - w) / (20 * K_F), (x0 - w - visL) / (20 * K_F));
                 }
                 return Math.max(0.3, Math.min(...krav));
@@ -501,19 +515,21 @@
             // (i pilens riktning), i nivå med pilen, så att den hör tydligt ihop med
             // sin vektor. `clearCart` håller etiketten utanför kärran/hjulen för de
             // krafter vars pilspets kan hamna under vagnen (F₁, F₂).
-            const forceArrow = (fi, y, color, sub, { x0 = cartCX, labelDY = -9, clearCart = false } = {}) => {
+            const forceArrow = (fi, y, color, sub, { x0 = cartCX, labelDY = -9, clearCart = false, dashed = false } = {}) => {
                 if (!(Math.abs(fi) > 0.05)) return null;
                 const dir = Math.sign(fi);
                 const L = Math.min(Math.abs(fi) * K_F, 40 * K_F) * sk;   // taket är bara ett skydd, 40 N är största kraften
                 const tipX = x0 + dir * L;
                 let labelX = tipX + dir * 14;
                 if (clearCart) labelX = dir > 0 ? Math.max(labelX, cartCX + 88) : Math.min(labelX, cartCX - 88);
+                if (trång) labelX = x0 + dir * L / 2;
+                const labelY = trång ? (clearCart ? y + 9 + 12 * tf : y - 14) : y + labelDY;
                 return (
                     <g>
-                        <Arrow x1={x0} y1={y} x2={tipX} y2={y} color={color} width={6} head={18} />
-                        <circle cx={x0} cy={y} r="4.5" fill={color} stroke="#f3eee4" strokeWidth="1.5" />
-                        <Tag x={labelX} y={y + labelDY} color={color} size={14} anchor={dir > 0 ? 'start' : 'end'}>
-                            <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">{sub}</tspan><tspan dy="-3"> = {fmt(Math.abs(fi), 1)} N</tspan>
+                        <Arrow x1={x0} y1={y} x2={tipX} y2={y} color={color} width={6} head={18} dashed={dashed} />
+                        <circle cx={x0} cy={y} r="4.5" fill={color} />
+                        <Tag x={labelX} y={labelY} color={color} size={14 * tf} anchor={trång ? 'middle' : dir > 0 ? 'start' : 'end'}>
+                            <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="0.72em">{sub}</tspan><tspan dy="-3"> = {fmt(Math.abs(fi), 1)} N</tspan>
                         </Tag>
                     </g>
                 );
@@ -546,14 +562,14 @@
                 const yc = objTop + s / 2;            // lådans vertikala mitt
                 const x0 = cartCX + dir * (s / 2);    // lådans kant i rörelseriktningen
                 let Lv = Math.max(14, Math.min(Math.abs(v) * 4.5, 140));
-                if (ruta && dir > 0 && yc - 26 < ruta.y2 + 4 && x0 + Lv + 10 + 80 > ruta.x - 10)
-                    Lv = Math.max(14, ruta.x - 10 - 80 - 10 - x0);   // farten står ändå i etiketten
-                if (vis) Lv = Math.max(14, Math.min(Lv, dir > 0 ? vis.r - 6 - 80 - 10 - x0 : x0 - 80 - 10 - (vis.l + 6)));
+                if (ruta && dir > 0 && yc - 26 < ruta.y2 + 4 && x0 + Lv + 10 + 80 * tf > ruta.x - 10)
+                    Lv = Math.max(14, ruta.x - 10 - 80 * tf - 10 - x0);   // farten står ändå i etiketten
+                if (vis) Lv = Math.max(14, Math.min(Lv, dir > 0 ? vis.r - 6 - 80 * tf - 10 - x0 : x0 - 80 * tf - 10 - (vis.l + 6)));
                 const labelX = x0 + dir * (Lv + 10);
                 return (
                     <g>
                         <Arrow x1={x0} y1={yc} x2={x0 + dir * Lv} y2={yc} color={COL.v} width={6} head={18} />
-                        <Tag x={labelX} y={yc - 11} color={COL.v} size={14} anchor={dir > 0 ? 'start' : 'end'}>
+                        <Tag x={labelX} y={yc - 11} color={COL.v} size={14 * tf} anchor={dir > 0 ? 'start' : 'end'}>
                             <tspan fontStyle="italic">v</tspan> = {fmt(Math.abs(v), 1)} m/s
                         </Tag>
                     </g>
@@ -637,8 +653,8 @@
                     )}
 
                     {/* Resulterande kraft — utskriven ovanför vagnen */}
-                    <Tag x={cartCX} y={72} color={COL.ink} size={19}>
-                        <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">R</tspan><tspan dy="-4"> = {fmt(appliedF, 1)} N</tspan>
+                    <Tag x={cartCX} y={72} color={COL.ink} size={19 * tf}>
+                        <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="0.7em">R</tspan><tspan dy="-4"> = {fmt(appliedF, 1)} N</tspan>
                     </Tag>
 
                     {/* ── KÄRRAN (golvet skrollar; vid hög fart drar vagnen ifrån via cartOff) ── */}
@@ -655,8 +671,8 @@
                             {/* Massan står OVANFÖR lådan: på lådans trästruktur blev den svårläst,
                                 och den var bredare än en lätt låda så att hastighetspilen började
                                 ovanpå texten. m är hela ekipagets massa, därav (kärra + låda). */}
-                            <Tag x="0" y={objTop - 9} color="#3a2a10" size={15}>
-                                <tspan fontStyle="italic">m</tspan> = {fmt(massObj, 1)} kg<tspan fontSize="12" fontWeight="500" fill="#5b4a2a"> (kärra + låda)</tspan>
+                            <Tag x="0" y={objTop - 9} color="#3a2a10" size={15 * tf}>
+                                <tspan fontStyle="italic">m</tspan> = {fmt(massObj, 1)} kg<tspan fontSize="0.8em" fontWeight="500" fill="#5b4a2a"> (kärra + låda)</tspan>
                             </Tag>
                         </g>
 
@@ -700,19 +716,19 @@
                     )}
 
                     {/* ── RESULTERANDE KRAFT F_R (summan av krafterna) ── */}
-                    {show.resultant && forceArrow(Fres, FR_Y, COL.res, 'R')}
+                    {show.resultant && forceArrow(Fres, FR_Y, COL.res, 'R', { dashed: true })}
 
                     {/* ── ACCELERATION ── */}
                     {show.accel && (
                         aMag > 0.001 ? (
                             <g>
                                 <Arrow x1={cartCX} y1={A_Y} x2={cartCX + forceDir * La} y2={A_Y} color={COL.a} width={6} head={18} />
-                                <Tag x={cartCX + forceDir * (La / 2)} y={A_Y - 14} color={COL.a} size={15}>
+                                <Tag x={cartCX + forceDir * (La / 2)} y={A_Y - 14} color={COL.a} size={15 * tf}>
                                     <tspan fontStyle="italic">a</tspan> = {fmt(aMag)} m/s²
                                 </Tag>
                             </g>
                         ) : (
-                            <Tag x={cartCX} y={A_Y} color="var(--lab-ink-muted)" size={14}>
+                            <Tag x={cartCX} y={A_Y} color="var(--lab-ink-muted)" size={14 * tf}>
                                 <tspan fontStyle="italic">a</tspan> = 0 ⟺ konstant hastighet
                             </Tag>
                         )
@@ -797,6 +813,7 @@
             const [cartOff, setCartOff] = useState(0);     // vagnens offset när den drar ifrån kameran
             const [show, setShow] = useState({ forces: true, resultant: true, accel: true, velocity: true, airParticles: true });
 
+            const [togglesOpen, setTogglesOpen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
@@ -820,7 +837,7 @@
             const Fres = Fapplied + Fair;                       // resulterande kraft (signerad)
             const forceDir = Math.sign(Fres);                   // -1 vänster, 0, +1 höger
             const appliedF = Math.abs(Fres);                    // resulterande kraftens storlek
-            const aMag = appliedF / mTot;
+            const aRes = Fres / mTot;                           // accelerationen med tecken (positiv åt höger)
 
             // animationsloop — kraften driver rörelsen direkt (a → v → golvskroll)
             useEffect(() => {
@@ -868,16 +885,16 @@
             }, []);
             // Visningsrutans läge i scenens viewBox-koordinater (null när den
             // inte ligger över scenen, till exempel dockad under den på mobil).
-            const [geo, setGeo] = useState({ ruta: null, vis: null });
+            const [geo, setGeo] = useState({ ruta: null, vis: null, tf: 1 });
             useEffect(() => {
                 const mät = () => {
                     const svg = svgRef.current, wrap = sceneWrapRef.current;
                     const box = wrap && wrap.querySelector('.scene-toggles');
                     const ctm = svg && svg.getScreenCTM();
-                    if (!svg || !box || !ctm) return;
+                    if (!svg || !ctm) return;
                     const inv = ctm.inverse();
                     const tillSvg = (x, y) => new DOMPoint(x, y).matrixTransform(inv);
-                    const r = box.getBoundingClientRect();
+                    const r = box ? box.getBoundingClientRect() : { width: 0, height: 0 };
                     let ruta = null;
                     if (r.width > 0 && r.height > 0) {
                         const a = tillSvg(r.left, r.top), b = tillSvg(r.right, r.bottom);
@@ -888,7 +905,10 @@
                     const sr = svg.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
                     const vl = tillSvg(Math.max(sr.left, wr.left), 0).x, vr = tillSvg(Math.min(sr.right, wr.right), 0).x;
                     const vis = { l: Math.round(Math.max(0, vl)), r: Math.round(Math.min(VBW, vr)) };
-                    const ny = { ruta, vis };
+                    // På en smal skärm visas scenen förminskad. Texten förstoras då så
+                    // att etiketterna blir cirka 13 px på skärmen.
+                    const tf = Math.round(100 * Math.min(1.75, Math.max(1, 13 / (14 * ctm.a)))) / 100;
+                    const ny = { ruta, vis, tf };
                     setGeo((f) => JSON.stringify(f) === JSON.stringify(ny) ? f : ny);
                 };
                 mät();
@@ -899,7 +919,7 @@
                 window.addEventListener('resize', mät);
                 const t1 = setTimeout(mät, 300), t2 = setTimeout(mät, 1200);
                 return () => { ro.disconnect(); window.removeEventListener('resize', mät); clearTimeout(t1); clearTimeout(t2); };
-            }, [isFullscreen, airMode]);
+            }, [isFullscreen, airMode, togglesOpen]);
 
             const toggleFullscreen = () => {
                 const el = sceneWrapRef.current;
@@ -918,6 +938,18 @@
             // så att jämförelsen blir ren. Kraftreglaget behålls.
             const switchMode = (air) => { if (air === airMode) return; setAirMode(air); resetMotion(); };
 
+            // Färdiga försök: samma kärra med dubbel kraft, dubbel massa och krafter åt
+            // var sitt håll, alla från vila. Försök 1 är jämförelsen (8 N, 4 kg, 2,0 m/s²).
+            const FORSOK = [
+                ['1. Utgångsläge', 4, 4, 4], ['2. Dubbel kraft', 4, 8, 8],
+                ['3. Dubbel massa', 8, 4, 4], ['4. Motriktade krafter', 4, 12, -4],
+            ];
+            const startaForsok = (m, a, b) => { setAirMode(false); setMassObj(m); setForce1(a); setForce2(b); resetMotion(); };
+            const forsokKnappar = () => FORSOK.map(([namn, m, a, b]) => (
+                <button key={namn} className={'btn-toggle' + (!airMode && massObj === m && force1 === a && force2 === b ? ' active' : '')}
+                        onClick={() => startaForsok(m, a, b)}>{namn}</button>
+            ));
+
             // Primärknapp: pausar/fortsätter rörelsen (kraften driver den direkt).
             const primaryLabel = running ? 'Pausa' : 'Fortsätt';
             const primaryAction = () => setRunning((r) => !r);
@@ -925,29 +957,43 @@
             // Visningsval (kryssrutor) uppe till höger — i BÅDE normalt läge och
             // fullskärm. Anropas som funktion {sceneToggles()} (inte <SceneToggles/>)
             // så att noderna inte monteras om varje bildruta (≈60 fps).
-            const sceneToggles = () => (
+            const sceneToggles = () => !togglesOpen ? (
+                <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                        aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label>
                         <input type="checkbox" checked={show.forces} onChange={() => tShow('forces')} />
-                        <span>Visa krafter</span>
+                        <span>{airMode ? 'Drivkrafter och luftmotstånd' : 'Drivkrafter'}</span>
                     </label>
                     <label>
                         <input type="checkbox" checked={show.resultant} onChange={() => tShow('resultant')} />
-                        <span>Visa resulterande kraft</span>
+                        <span>Resulterande kraft</span>
                     </label>
                     <label>
                         <input type="checkbox" checked={show.accel} onChange={() => tShow('accel')} />
-                        <span>Visa acceleration</span>
+                        <span>Acceleration</span>
                     </label>
                     <label>
                         <input type="checkbox" checked={show.velocity} onChange={() => tShow('velocity')} />
-                        <span>Visa hastighet</span>
+                        <span>Hastighet</span>
                     </label>
                     {airMode && (
                         <label>
                             <input type="checkbox" checked={show.airParticles} onChange={() => tShow('airParticles')} />
-                            <span>Visa luftpartiklar</span>
+                            <span>Luftpartiklar</span>
                         </label>
                     )}
                     {/* I fullskärm bor glidarna i verktygsrutan (sidopanelen syns inte då). */}
@@ -956,17 +1002,19 @@
                             <div className="st-title mt">Reglage</div>
                             <StSlider label="Massa (kärra + låda)" value={massObj} min={1} max={10} step={0.5}
                                       onChange={setMass} display={`${fmt(massObj, 1)} kg`} />
-                            <StSlider label="Drivkraft <em>F</em>&#8321;" value={force1} min={-fMax} max={fMax} step={F_STEG}
+                            <StSlider label="Drivkraft <em>F</em><sub>1</sub>" value={force1} min={-fMax} max={fMax} step={F_STEG}
                                       onChange={(x) => setForce1(rund1(x))}
                                       display={force1 === 0 ? '0 N' : (force1 < 0 ? '◀ ' : '▶ ') + fmt(Math.abs(force1), 1) + ' N'} />
-                            <StSlider label="Drivkraft <em>F</em>&#8322;" value={force2} min={-fMax} max={fMax} step={F_STEG}
+                            <StSlider label="Drivkraft <em>F</em><sub>2</sub>" value={force2} min={-fMax} max={fMax} step={F_STEG}
                                       onChange={(x) => setForce2(rund1(x))}
                                       display={force2 === 0 ? '0 N' : (force2 < 0 ? '◀ ' : '▶ ') + fmt(Math.abs(force2), 1) + ' N'} />
                             {fMax < F_MOTOR && (
                                 <div style={{ fontSize: 11, lineHeight: 1.35, color: 'var(--lab-ink-muted)', margin: '2px 0 6px' }}>
-                                    Greppets tak: {fmt(fMax, 1)}&nbsp;N per hjulpar (<em>μ</em>&nbsp;=&nbsp;0,8).
+                                    Större kraft än {fmt(fMax, 1)}&nbsp;N per motor får hjulen att slira.
                                 </div>
                             )}
+                            <div className="st-title mt">Färdiga försök</div>
+                            <div className="forsok">{forsokKnappar()}</div>
                             <div className="st-actions">
                                 <button className="btn-toggle" onClick={primaryAction}>{primaryLabel}</button>
                                 <button className="btn-toggle" onClick={reset}>Börja om</button>
@@ -980,7 +1028,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Newtons andra lag
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.2">Fysik nivå 1</a> / Newtons andra lag
                         </div>
                         <div className="flex flex-wrap items-start justify-between gap-4">
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Newtons andra lag</h1>
@@ -997,18 +1045,17 @@
                             </div>
                         </div>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            Den <strong>resulterande kraften</strong> på en kropp ger kroppen en <strong>acceleration</strong> i kraftens riktning. Ju större
-                            massa, desto svårare är det att ändra kroppens hastighet. Kärran har fyra hjul och drivs av <strong>två motorer</strong>:
+                            Den <strong>resulterande kraften</strong> på ett föremål ger föremålet en <strong>acceleration</strong> i kraftens riktning. Ju större
+                            massan är, desto mindre blir accelerationen. Kärran har fyra hjul och drivs av <strong>två motorer</strong>:
                             en driver det vänstra hjulparet i bilden (drivkraft <em>F</em><sub>1</sub>) och en det högra (drivkraft <em>F</em><sub>2</sub>).
-                            Ställ in varje kraft åt vänster eller höger och se hur de <strong>adderas</strong> (eller tar ut varandra)
-                            till en <strong>resulterande kraft</strong> <em>F</em><sub>R</sub> som bestämmer accelerationen, och därmed hur farten ändras.
+                            Ställ in varje kraft åt vänster eller höger och se hur de tillsammans ger en <strong>resulterande kraft</strong> <em>F</em><sub>R</sub> som bestämmer accelerationen.
                             {airMode
                                 ? <span> I läget <strong>med luftmotstånd</strong> tillkommer en bromsande kraft <em>F</em><sub>luft</sub> som
-                                    växer med kvadraten på farten. Farten närmar sig då en <strong>toppfart</strong>, där luftmotståndet tar ut den pålagda kraften.</span>
-                                : <span> Slå på <strong>luftmotstånd</strong> för att se hur farten i stället planar ut mot en toppfart.</span>}
+                                    växer med kvadraten på farten. Farten närmar sig då en <strong>toppfart</strong>, där luftmotståndet är lika stort som drivkrafterna tillsammans.</span>
+                                : <span> Slå på <strong>luftmotstånd</strong> för att se hur farten i stället närmar sig en toppfart.</span>}
                         </p>
 
-                        <FormulaCard Fres={Fres} m={mTot} a={aMag} />
+                        <FormulaCard Fres={Fres} m={mTot} a={aRes} />
 
                         <main className="flex flex-col lg:flex-row gap-6">
                             {/* Scen */}
@@ -1016,10 +1063,11 @@
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <CartScene scroll={scroll} cartOff={cartOff} v={v} massObj={massObj}
                                                f1={force1} f2={force2} fair={Fair} airMode={airMode}
-                                               show={show} svgRef={svgRef} ruta={geo.ruta} vis={geo.vis} />
+                                               show={show} svgRef={svgRef} ruta={geo.ruta} vis={geo.vis} tf={geo.tf} />
 
                                     <div className="scene-hint">
-                                        {airMode ? 'Luftmotståndet växer med kvadraten på farten.' : 'Luftmotstånd försummas.'}
+                                        {force1 === 0 && force2 === 0 && v === 0 ? 'Ställ in en drivkraft så att kärran får fart.'
+                                            : airMode ? 'Luftmotståndet växer med kvadraten på farten.' : 'Utan luftmotstånd'}
                                     </div>
 
                                     {/* Visningsval + glidare uppe till höger (glidarna bara i fullskärm) */}
@@ -1050,13 +1098,13 @@
                                             {fmt(massObj, 1)} kg
                                         </span>
                                     </Slider>
-                                    <Slider label="Drivkraft <em>F</em>&#8321; (◀ vänster / höger ▶)" value={force1} min={-fMax} max={fMax} step={F_STEG} onChange={(x) => setForce1(rund1(x))}>
+                                    <Slider label="Drivkraft <em>F</em><sub>1</sub> (◀ vänster / höger ▶)" value={force1} min={-fMax} max={fMax} step={F_STEG} onChange={(x) => setForce1(rund1(x))}>
                                         <span className="font-mono font-semibold text-sm flex-shrink-0"
                                               style={{ minWidth: 70, textAlign: 'right', color: COL.f }}>
                                             {force1 === 0 ? '0 N' : (force1 < 0 ? '◀ ' : '▶ ') + fmt(Math.abs(force1), 1) + ' N'}
                                         </span>
                                     </Slider>
-                                    <Slider label="Drivkraft <em>F</em>&#8322; (◀ vänster / höger ▶)" value={force2} min={-fMax} max={fMax} step={F_STEG} onChange={(x) => setForce2(rund1(x))}>
+                                    <Slider label="Drivkraft <em>F</em><sub>2</sub> (◀ vänster / höger ▶)" value={force2} min={-fMax} max={fMax} step={F_STEG} onChange={(x) => setForce2(rund1(x))}>
                                         <span className="font-mono font-semibold text-sm flex-shrink-0"
                                               style={{ minWidth: 70, textAlign: 'right', color: COL.f2 }}>
                                             {force2 === 0 ? '0 N' : (force2 < 0 ? '◀ ' : '▶ ') + fmt(Math.abs(force2), 1) + ' N'}
@@ -1064,10 +1112,17 @@
                                     </Slider>
                                     <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
                                         {fMax < F_MOTOR
-                                            ? <span>Greppet sätter taket: varje hjulpar kan som mest ge {fmt(fMax, 1)}&nbsp;N innan hjulen slirar
-                                                (friktionstal <em>μ</em>&nbsp;=&nbsp;0,8). Öka massan för att få större grepp.</span>
-                                            : <span>Motorerna orkar högst {F_MOTOR}&nbsp;N var. Greppet räcker till {fmt(greppKraft(massObj), 1)}&nbsp;N per hjulpar
-                                                (friktionstal <em>μ</em>&nbsp;=&nbsp;0,8).</span>}
+                                            ? <span>Större kraft än {fmt(fMax, 1)}&nbsp;N per motor får hjulen att slira. Med större massa får hjulen bättre grepp.</span>
+                                            : <span>Motorerna orkar högst {F_MOTOR}&nbsp;N var.</span>}
+                                    </p>
+                                </div>
+
+                                {/* Färdiga försök */}
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2">Färdiga försök</div>
+                                    <div className="forsok">{forsokKnappar()}</div>
+                                    <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>
+                                        Gissa accelerationen innan du trycker. Försök 1 ger 2,0&nbsp;m/s². Vad ger de andra?
                                     </p>
                                 </div>
 
@@ -1082,7 +1137,7 @@
 
                                 {/* Avläsning */}
                                 <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Avläsning</div>
+                                    <div className="flbl mb-2">Avläsning (positiv riktning åt höger)</div>
                                     <div className="text-center text-sm mb-3 pb-3"
                                          style={{ borderBottom: '1px solid var(--lab-line)', color: 'var(--lab-ink-soft)' }}>
                                         <em>F</em><sub>R</sub> = <em>F</em><sub>1</sub> + <em>F</em><sub>2</sub>
@@ -1094,16 +1149,16 @@
                                     </div>
                                     <div className="grid grid-cols-3 gap-2 text-center">
                                         <div>
-                                            <div style={{ color: COL.f, fontWeight: 700, fontSize: 18 }}>{fmt(Fres, 1)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>resulterande <em>F</em><sub>R</sub></div>
+                                            <div style={{ color: COL.res, fontWeight: 700, fontSize: 18 }}>{fmt(Fres, 1)} N</div>
+                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>resulterande kraft <em>F</em><sub>R</sub></div>
                                         </div>
                                         <div>
-                                            <div style={{ color: COL.a, fontWeight: 700, fontSize: 18 }}>{fmt(aMag)} m/s²</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>accel. <em>a</em></div>
+                                            <div style={{ color: COL.a, fontWeight: 700, fontSize: 18 }}>{fmt(aRes)} m/s²</div>
+                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>acceleration <em>a</em></div>
                                         </div>
                                         <div>
-                                            <div style={{ color: 'var(--lab-ink)', fontWeight: 700, fontSize: 18 }}>{fmt(Math.abs(v))} m/s</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>fart <em>v</em></div>
+                                            <div style={{ color: 'var(--lab-ink)', fontWeight: 700, fontSize: 18 }}>{fmt(v)} m/s</div>
+                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>hastighet <em>v</em></div>
                                         </div>
                                     </div>
                                 </div>
@@ -1118,7 +1173,7 @@
                                             Luftmotståndet <em>F</em><sub>luft</sub> = <em>k</em> · <em>v</em>² växer med kvadraten på
                                             farten och är riktat mot rörelsen. Allteftersom farten ökar minskar den resulterande
                                             kraften, och farten närmar sig en <strong>toppfart</strong>. Vid toppfarten tar
-                                            luftmotståndet ut den pålagda kraften (<em>F</em><sub>R</sub> = 0), och accelerationen är noll.
+                                            luftmotståndet ut drivkrafterna (<em>F</em><sub>R</sub> = 0), och accelerationen är noll.
                                         </p>
                                     ) : (
                                         <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
@@ -1133,34 +1188,11 @@
                                             ? <span>Proportionalitetskonstanten är <em>k</em> = 0,032 N per (m/s)². Vid 25 m/s ger
                                                 luftmotståndet 0,032 · 25² N = 20 N, lika mycket som en motor som mest orkar
                                                 ge. I övrigt bortser modellen från rullmotstånd och friktion i hjullagren.</span>
-                                            : <span>Modellen bortser från luftmotstånd, rullmotstånd och friktion i hjullagren, så drivkrafterna
-                                                {' '}<em>F</em><sub>1</sub> och <em>F</em><sub>2</sub> är de enda horisontella krafterna på ekipaget. Massan <em>m</em> är hela
-                                                ekipagets, kärra och låda tillsammans. Drivkrafterna är
-                                                själva greppet: de statiska friktionskrafterna mellan hjulen och
-                                                marken. En kraft motriktad rörelsen betyder att motorn bromsar; hjulen
-                                                fortsätter då rulla åt samma håll medan farten sjunker. Den bromsande motorn
-                                                tar emot energi, som blir värme, eller elenergi om motorn går som generator.
-                                                Så bromsar en elbil med motorn. Pekar{' '}
-                                                <em>F</em><sub>1</sub> och <em>F</em><sub>2</sub> åt var sitt håll drar
-                                                motorerna dragkamp, som att gasa och bromsa samtidigt. Är summan
-                                                {' '}<em>F</em><sub>1</sub>&nbsp;+&nbsp;<em>F</em><sub>2</sub> noll ändras inte hastigheten. Står
-                                                kärran stilla förblir den stilla, och hjulen med den: de sitter i samma vagn
-                                                och rullar utan att slira, så de snurrar alltid lika fort och åt samma håll.
-                                                Greppet har en gräns. Kärran har fyra hjul, två i varje hjulpar, och varje
-                                                motor driver ett hjulpar. Friktionskraften på ett hjulpar kan aldrig bli
-                                                större än <em>μ</em>&nbsp;·&nbsp;<em>F</em><sub>N</sub>, där <em>F</em><sub>N</sub> är
-                                                normalkraften från marken på hjulparet. Ekipagets tyngdpunkt ligger mitt
-                                                emellan hjulparen, så normalkraften på varje hjulpar är hälften av
-                                                tyngden. Med friktionstalet <em>μ</em>&nbsp;=&nbsp;0,8, ett typiskt värde för
-                                                gummihjul mot torrt underlag, kan en motor därför ge högst
-                                                {' '}<em>μ</em>&nbsp;·&nbsp;<em>F</em><sub>N</sub>&nbsp;=&nbsp;0,4&nbsp;·&nbsp;<em>m</em>&nbsp;·&nbsp;<em>g</em>, både när den driver och när
-                                                den bromsar. Mer kraft än så får hjulen att slira, så reglagen går inte
-                                                längre. I verkligheten omfördelas normalkrafterna när kärran accelererar:
-                                                det hjulpar som ligger bakom tyngdpunkten, sett i accelerationens
-                                                riktning, pressas hårdare mot marken och det andra lättare. Modellen
-                                                bortser från det. Normalkrafterna är ändå tillsammans alltid
-                                                {' '}<em>m</em>&nbsp;·&nbsp;<em>g</em>, så accelerationen kan aldrig bli
-                                                större än <em>μ</em>&nbsp;·&nbsp;<em>g</em>&nbsp;≈&nbsp;7,9&nbsp;m/s², hur lätt ekipaget än är.</span>}
+                                            : <span>Modellen bortser från luftmotstånd och annat som bromsar kärran, så drivkrafterna
+                                                {' '}<em>F</em><sub>1</sub> och <em>F</em><sub>2</sub> är de enda horisontella krafterna. Massan <em>m</em> är
+                                                kärrans och lådans tillsammans. En drivkraft mot rörelsen betyder att motorn bromsar. Hjulen
+                                                fortsätter då att rulla åt samma håll medan farten sjunker, precis som när en elbil bromsar
+                                                med motorn.</span>}
                                     </p>
                                 </div>
                             </div>
@@ -1172,23 +1204,23 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kraft och massa</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Dubbelt så stor kraft ger dubbelt så stor acceleration. Dubbelt så stor massa ger
-                                    hälften så stor acceleration. Sambandet är <em>a</em> = <em>F</em><sub>R</sub> / <em>m</em>,
-                                    där <em>F</em><sub>R</sub> är den resulterande kraften.
+                                    hälften så stor acceleration. Accelerationen är proportionell
+                                    mot den resulterande kraften och omvänt proportionell mot massan.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Riktning</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Accelerationen pekar alltid åt samma håll som den resulterande kraften. Pekar den
-                                    resulterande kraften mot rörelsen bromsas kroppen in. Ligger kraften kvar byter kroppen
-                                    sedan riktning och accelererar åt andra hållet.
+                                    Accelerationen är alltid riktad åt samma håll som den resulterande kraften. Är den
+                                    resulterande kraften riktad mot rörelsen minskar farten. Fortsätter kraften att verka stannar
+                                    föremålet, vänder och får allt högre fart åt andra hållet.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Enheten newton</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     1 N är den resulterande kraft som ger massan 1 kg accelerationen 1 m/s². Alltså
-                                    är 1 N = 1 kg·m/s², vilket följer direkt ur <em>F</em><sub>R</sub> = <em>m</em> · <em>a</em>.
+                                    är 1 N = 1 kg · m/s². Det följer av <em>F</em><sub>R</sub> = <em>m</em> · <em>a</em>.
                                 </p>
                             </div>
                         </div>
@@ -1201,12 +1233,32 @@
                                 <li><strong>”Kraft ger fart.”</strong> Nej, en resulterande kraft ger <em>acceleration</em>, alltså en
                                     <em> ändring</em> av hastigheten. En konstant resulterande kraft får hastigheten att ändras hela
                                     tiden, inte att vara konstant.</li>
-                                <li><strong>”Ingen kraft betyder att kroppen stannar.”</strong> Nej, utan resulterande kraft
-                                    fortsätter kroppen med konstant hastighet (Newtons första lag). I läget utan luftmotstånd rullar
+                                <li><strong>”Ett föremål stannar om ingen kraft verkar på det.”</strong> Nej, utan resulterande kraft
+                                    fortsätter föremålet med konstant hastighet (Newtons första lag). I läget utan luftmotstånd rullar
                                     kärran vidare när den resulterande kraften är noll.</li>
-                                <li><strong>”Tunga föremål accelererar lika lätt som lätta.”</strong> Nej, vid samma resulterande kraft får
-                                    det tyngre föremålet mindre acceleration, eftersom <em>a</em> = <em>F</em><sub>R</sub> / <em>m</em>.</li>
+                                <li><strong>”Samma kraft ger alltid samma acceleration.”</strong> Nej, det beror på massan. Vid samma resulterande kraft får
+                                    ett föremål med större massa mindre acceleration.</li>
                             </ul>
+                        </details>
+
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Fördjupning: vad är drivkraften, och varför har den en gräns?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <div className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <p>Motorn snurrar hjulen, men det är marken som driver kärran framåt. Hjulen skjuter marken bakåt, och
+                                    marken skjuter kärran framåt. Kraften från marken är en friktionskraft, och på ett helt glatt underlag hade hjulen
+                                    bara slirat. Friktion och normalkraft förklaras närmare i avsnitten 3.4 och 3.6.</p>
+                                <p>Friktionskraften på ett hjulpar kan inte bli större än <em>μ</em>&nbsp;·&nbsp;<em>F</em><sub>N</sub>,
+                                    där <em>F</em><sub>N</sub> är normalkraften från marken på hjulparet och <em>μ</em> är friktionstalet.
+                                    Här är <em>μ</em>&nbsp;=&nbsp;0,8, ett typiskt värde för gummihjul mot torrt underlag. Varje hjulpar bär
+                                    hälften av tyngden, så en motor kan ge
+                                    högst hälften av 0,8&nbsp;·&nbsp;<em>m</em>&nbsp;·&nbsp;<em>g</em>. Därför går reglagen inte längre när massan är liten.</p>
+                                <p>Båda motorerna tillsammans kan ge högst 0,8&nbsp;·&nbsp;<em>m</em>&nbsp;·&nbsp;<em>g</em>. Då är
+                                    accelerationen 0,8&nbsp;·&nbsp;<em>g</em>&nbsp;≈&nbsp;7,9&nbsp;m/s², hur liten massan än är. I verkligheten
+                                    trycks det bakre hjulparet hårdare mot marken när kärran accelererar, och det främre lättare.
+                                    Modellen bortser från det.</p>
+                            </div>
                         </details>
                     </div>
                 </div>

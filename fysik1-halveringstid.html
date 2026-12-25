@@ -5,24 +5,24 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Halveringstid — Fysiklabbet</title>
-    <meta name="description" content="Exponentiellt sönderfall genom fem halveringstider.">
+    <meta name="description" content="Slumpen avgör när varje kärna sönderfaller. Följ 10, 100 eller 400 kärnor, jämför med sönderfallslagen och mät halveringstiden hos ett okänt preparat.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-halveringstid.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Halveringstid — Fysik nivå 1">
-    <meta property="og:description" content="Exponentiellt sönderfall genom fem halveringstider.">
+    <meta property="og:description" content="Slumpen avgör när varje kärna sönderfaller. Följ 10, 100 eller 400 kärnor, jämför med sönderfallslagen och mät halveringstiden hos ett okänt preparat.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-halveringstid.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Halveringstid — Fysik nivå 1">
-    <meta name="twitter:description" content="Exponentiellt sönderfall genom fem halveringstider.">
+    <meta name="twitter:description" content="Slumpen avgör när varje kärna sönderfaller. Följ 10, 100 eller 400 kärnor, jämför med sönderfallslagen och mät halveringstiden hos ett okänt preparat.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -33,104 +33,146 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
     <style>
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
         .glass-card {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(200, 50, 74, 0.15);
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .glass-card-light {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(15, 22, 32, 0.28);
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
+                text-align: center; max-width: 130px; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+
+
+        /* Scenen: en svg med egen proportion (900 × 540). Mobilen (sektion 8 i
+           styles-laborans-sim.css) dockar verktygen under den. */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 900 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(#f7f2e8, #ece3d2);
         }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(200, 50, 74, 0.5);
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
-        .btn-primary {
-            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-            color: #0a0a1a;
-            font-weight: 700;
-            box-shadow: 0 0 20px rgba(200, 50, 74, 0.35);
-            transition: all 0.25s ease;
-        }
-        .btn-primary:hover {
-            box-shadow: 0 0 35px rgba(200, 50, 74, 0.6);
-            transform: translateY(-1px);
-        }
-        .btn-primary:active {
-            transform: translateY(0px);
-        }
-        .btn-secondary {
-            background: rgba(30, 41, 59, 0.8);
-            border: 1px solid rgba(15, 22, 32, 0.42);
-            color: #94a3b8;
-            font-weight: 600;
-            transition: all 0.25s ease;
-        }
-        .btn-secondary:hover {
-            border-color: rgba(200, 50, 74, 0.4);
-            color: #38bdf8;
-            box-shadow: 0 0 15px rgba(200, 50, 74, 0.15);
-        }
-        canvas {
-            display: block;
-            border-radius: 0.75rem;
-        }
-        .breadcrumb { color: #64748b; font-size: 0.8rem; }
-        .breadcrumb a { color: #38bdf8; text-decoration: none; }
-        .breadcrumb a:hover { text-decoration: underline; }
-        .explanation-box {
-            background: rgba(15, 23, 42, 0.75);
-            border-left: 3px solid rgba(200, 50, 74, 0.5);
-            border-radius: 0 0.5rem 0.5rem 0;
-            padding: 0.85rem 1.1rem;
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            line-height: 1.65;
-        }
-        .legend-dot {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-        }
-        /* Mobil: stapla visualisering över kontrollpanelen */
-        @media (max-width: 600px) {
-            .hv-layout { flex-direction: column; }
-            .hv-side { width: 100% !important; }
-        }
-        /* On-scene ruta uppe till höger i fullskärm (papper-stil) */
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 13px;
+            border-radius: 10px; padding: 9px 34px 9px 13px;
             display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 240px;
+            max-width: 230px;
         }
+        .scene-toggles > * { flex-shrink: 0; }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
-            display: flex; flex-direction: column; gap: 7px; margin-top: 7px;
+            display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
-        .btn-mini {
+
+        .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 8px; padding: 7px 10px; font-weight: 600; font-size: 13px;
-            cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .btn-mini:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
-        .btn-mini:disabled { opacity: 0.4; cursor: default; }
+        .btn-toggle:hover:not(.active):not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-start {
+            background: var(--lab-accent, #c8324a); color: #fff; border: 1px solid var(--lab-accent, #c8324a);
+            border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer;
+        }
+        .btn-start:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .mode-seg { display: flex; gap: 0; border-radius: 9px; overflow: hidden;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); }
+        .mode-seg button {
+            flex: 1; padding: 8px 8px; font-weight: 600; cursor: pointer; font-size: 13.5px;
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620); border: none;
+            border-right: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+        .mode-seg button:last-child { border-right: none; }
+        .mode-seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .mode-seg button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .mode-seg button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
+
+        /* Färdiga försök */
+        .forsok-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok {
+            text-align: left; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
+        }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .forsok.vald, .forsok.vald .sub { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .formelkort { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; color: var(--lab-ink); }
+
+
+        /* Resultatrutan efter ett försök */
+        .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
+        .resultat.ratt { border-left-color: #15803d; }
+
+        /* Gissa-läget */
+        .gissa-in { width: 90px; padding: 6px 8px; border-radius: 7px; font-size: 15px;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                    background: #fff; font-family: 'JetBrains Mono', monospace; text-align: right; }
+        .gissa-in:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
 <body class="lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -204,533 +246,471 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useRef, useEffect, useCallback, useMemo } = React;
+        const { useState, useEffect, useRef, useMemo } = React;
 
-        const formatNumber = (num, decimals = 2) => {
-            return num.toFixed(decimals).replace('.', ',');
+        // ── Talformat: decimalkomma, mellanrum i tusental, exakt noll som "0" ──
+        const fmt = (num, d = 1) => {
+            if (!isFinite(num)) return '–';
+            const s = num.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            const [h, b] = s.split('.');
+            return h.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (b ? ',' + b : '');
         };
+        const klamp = (x, a, b) => Math.max(a, Math.min(b, x));
+        const COL = { ink: '#0f1620', gra: '#5a6170', kvar: '#e8590c', kant: '#9c3a06', bla: '#2563c9', las: '#7b3fa0' };
 
-        const formatPercent = (num) => {
-            return Number.isInteger(num) ? String(num) : formatNumber(num, 1);
-        };
+        // ════════════════════════════════════════════════════════
+        //  SÖNDERFALLET
+        //  Varje kärna får en egen slumpad livslängd, räknad i halveringstider.
+        //  Chansen att klara en halveringstid är alltid 50 %, oavsett hur länge
+        //  kärnan har funnits: livslängd = −log₂(slumptal mellan 0 och 1).
+        //  Ingen kurva styr kärnorna. Kurvan jämförs bara med dem.
+        // ════════════════════════════════════════════════════════
+        const HMAX = 5;                        // försöket pågår i fem halveringstider
+        const nyaTider = (N) => Array.from({ length: N }, () => -Math.log2(1 - Math.random()));
 
-        // Seeded PRNG for reproducible randomness
-        function seededRng(seed) {
-            let s = seed >>> 0;
-            return function () {
-                s |= 0; s = s + 0x6D2B79F5 | 0;
-                let t = Math.imul(s ^ s >>> 15, 1 | s);
-                t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-                return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        const NUKLIDER = [
+            { k: 'tc', namn: 'Teknetium\u201199m', T: 6.0, enhet: 'h', d: 1, blir: 'teknetium\u201199', sub: 'används på sjukhus' },
+            { k: 'rn', namn: 'Radon\u2011222', T: 3.8, enhet: 'dygn', d: 1, blir: 'polonium\u2011218', sub: 'gas ur berggrunden' },
+            { k: 'cs', namn: 'Cesium\u2011137', T: 30, enhet: 'år', d: 0, blir: 'barium\u2011137', sub: 'från kärnkraftsolyckor' },
+            { k: 'c', namn: 'Kol\u201114', T: 5730, enhet: 'år', d: 0, blir: 'kväve\u201114', sub: 'finns i allt levande' },
+        ];
+        const ANTAL = [10, 100, 400];
+
+        // Scenens mått. Mobilen har en egen, smalare bild så att texten går att läsa.
+        const DATOR = { mobil: false, W: 900, H: 540, FS: 17, rx: 34, ry: 92, rs: 320, ox: 460, oy: 452, gw: 400, gh: 352, bank: 478 };
+        const MOBIL = { mobil: true, W: 400, H: 660, FS: 16, rx: 62, ry: 74, rs: 276, ox: 58, oy: 616, gw: 316, gh: 186, bank: 0 };
+
+        // ── Kärnorna: ritas bara om när någon har sönderfallit ──
+        const Karnor = React.memo(({ L, tider, tau, antalBorta, markerad, onMark }) => {
+            const N = tider.length, sida = N === 10 ? 4 : Math.ceil(Math.sqrt(N)), a = L.rs / sida, r = Math.min(a * 0.38, 26);
+            const lagen = N === 10 ? [[1, 0], [2, 0], [0.5, 1], [1.5, 1], [2.5, 1], [0, 2], [1, 2], [2, 2], [3, 2], [1.5, 3]] : null;
+            return (
+                <g>
+                    {tider.map((t, i) => {
+                        const [kx, ky] = lagen ? lagen[i] : [i % sida, Math.floor(i / sida)];
+                        const x = L.rx + (kx + 0.5) * a, y = L.ry + (ky + 0.5) * a, kvar = t > tau;
+                        return (
+                            <g key={i} onClick={() => onMark(i)} style={{ cursor: 'pointer' }}>
+                                <rect x={x - a / 2} y={y - a / 2} width={a} height={a} fill="transparent" />
+                                <circle cx={x} cy={y} r={r} fill={kvar ? COL.kvar : '#cfd5dc'} stroke={kvar ? COL.kant : '#8f98a3'} strokeWidth={N > 100 ? 0.8 : 1.4} />
+                                {markerad === i && <circle cx={x} cy={y} r={r + Math.max(3, r * 0.22)} fill="none" stroke={COL.ink} strokeWidth="3" />}
+                            </g>
+                        );
+                    })}
+                </g>
+            );
+        }, (p, q) => p.L === q.L && p.tider === q.tider && p.antalBorta === q.antalBorta && p.markerad === q.markerad);
+
+        const Scen = ({ L, vb, tider, tau, nuk, okand, visaKurva, forra, visaForra, graf, markerad, onMark, las, svgRef, down }) => {
+            const N = tider.length;
+            const ordnad = useMemo(() => tider.slice().sort((a, b) => a - b), [tider]);
+            let borta = 0;
+            while (borta < N && ordnad[borta] <= tau) borta++;
+            // Okänt preparat: axeln går till 40 minuter. Annars fem halveringstider.
+            const hSlut = okand ? okand.slut / nuk.T : HMAX;
+            const X = (h) => L.ox + L.gw * h / hSlut * 0.95;
+            const steg = 0.5;                                  // staplarna: en halv halveringstid breda
+            const fack = useMemo(() => {
+                const f = new Array(Math.round(HMAX / steg)).fill(0);
+                tider.forEach((t) => { const j = Math.floor(t / steg); if (j < f.length) f[j]++; });
+                return f;
+            }, [tider]);
+            const yMax = graf === 'N' ? N : Math.max(N * 0.4, ...fack);
+            const Y = (n) => L.oy - (L.gh - 34) * n / yMax;
+
+            const trappa = (lista, slut) => {
+                let s = `M ${X(0)} ${Y(N)}`, n = N;
+                for (const t of lista) {
+                    if (t > slut) break;
+                    s += ` H ${X(t).toFixed(1)}`; n--; s += ` V ${Y(n).toFixed(1)}`;
+                }
+                return s + ` H ${X(slut).toFixed(1)}`;
             };
-        }
+            const ber = (h) => graf === 'N' ? N * Math.pow(0.5, h) : N * (Math.pow(0.5, h - steg / 2) - Math.pow(0.5, h + steg / 2));
+            let kurva = '';
+            if (!okand || okand.klar) for (let h = graf === 'N' ? 0 : steg / 2; h <= hSlut + 1e-9; h += 0.05) kurva += (kurva ? ' L ' : 'M ') + X(h).toFixed(1) + ' ' + Y(ber(h)).toFixed(1);
 
-        const GRID_COLS = 40;
-        const GRID_ROWS = 25;
+            const xt = [];
+            if (okand) for (let m = 0; m <= okand.slut; m += 10) xt.push([m / nuk.T, fmt(m, 0)]);
+            else for (let h = 0; h <= HMAX; h++) xt.push([h, fmt(h * nuk.T, nuk.d)]);
+            const yt = graf === 'N' ? [N, N / 2, N / 4].map((v) => [v, fmt(v, v % 1 ? 1 : 0)]) : [N / 4, N / 8].map((v) => [v, fmt(v, v % 1 ? 1 : 0)]);
+            const hjalp = graf === 'N' && (!okand || okand.klar);
 
-        // Generate initial nuclei grid
-        function generateNuclei(seed = 42) {
-            const nuclei = [];
-            for (let row = 0; row < GRID_ROWS; row++) {
-                for (let col = 0; col < GRID_COLS; col++) {
-                    nuclei.push({
-                        id: row * GRID_COLS + col,
-                        row,
-                        col,
-                        decayedAtStep: -1,
-                    });
-                }
-            }
-            return nuclei;
-        }
-
-        // Pre-compute decay order: at each half-life step, which nuclei decay?
-        function computeDecaySchedule(nuclei, seed = 123) {
-            const rng = seededRng(seed);
-            const schedule = [[], [], [], [], []]; // 5 half-life steps
-            let remaining = nuclei.map(n => n.id);
-
-            for (let step = 0; step < 5; step++) {
-                // Shuffle remaining
-                for (let i = remaining.length - 1; i > 0; i--) {
-                    const j = Math.floor(rng() * (i + 1));
-                    [remaining[i], remaining[j]] = [remaining[j], remaining[i]];
-                }
-                // Half of remaining decay
-                const halfCount = Math.round(remaining.length / 2);
-                const decaying = remaining.slice(0, halfCount);
-                const surviving = remaining.slice(halfCount);
-                schedule[step] = decaying;
-                remaining = surviving;
-            }
-            return schedule;
-        }
-
-        const TOTAL_NUCLEI = 1000;
-        const HALF_LIFE_STEPS = 5;
-
-        function HalveringstidSimulation() {
-            const canvasRef = useRef(null);
-            const sceneWrapRef = useRef(null);
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [currentStep, setCurrentStep] = useState(0); // 0 = start (all active), 1-5 = after each half-life
-            const [nuclei] = useState(() => generateNuclei(42));
-            const [decaySchedule] = useState(() => computeDecaySchedule(nuclei, 123));
-
-            // Compute which nuclei are decayed at current step
-            const decayedSet = useMemo(() => {
-                const set = new Set();
-                for (let s = 0; s < currentStep; s++) {
-                    decaySchedule[s].forEach(id => set.add(id));
-                }
-                return set;
-            }, [currentStep, decaySchedule]);
-
-            const remainingCount = TOTAL_NUCLEI - decayedSet.size;
-            const remainingPercent = (remainingCount / TOTAL_NUCLEI) * 100;
-
-            // Data points for graph
-            const dataPoints = useMemo(() => {
-                const points = [{ step: 0, percent: 100 }];
-                let count = TOTAL_NUCLEI;
-                for (let s = 0; s < HALF_LIFE_STEPS; s++) {
-                    count -= decaySchedule[s].length;
-                    points.push({ step: s + 1, percent: (count / TOTAL_NUCLEI) * 100 });
-                }
-                return points;
-            }, [decaySchedule]);
-
-            const nextStep = () => {
-                if (currentStep < HALF_LIFE_STEPS) {
-                    setCurrentStep(prev => prev + 1);
-                }
-            };
-
-            const prevStep = () => {
-                if (currentStep > 0) {
-                    setCurrentStep(prev => prev - 1);
-                }
-            };
-
-            const reset = () => {
-                setCurrentStep(0);
-            };
-
-            // Fullskärm
-            useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
-            }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
-            };
-
-            // Draw canvas
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                const W = canvas.width;
-                const H = canvas.height;
-
-                ctx.clearRect(0, 0, W, H);
-
-                // Background
-                ctx.fillStyle = '#f3eee4';
-                ctx.fillRect(0, 0, W, H);
-
-                // ─── Nuclei grid (top area) ─────────────────────
-                // Vänsterkant 70 px (samma som grafen) så att fullskärmsknappen
-                // uppe till vänster inte täcker några kärnor
-                const gridPadX = 70;
-                const gridPadY = 15;
-                const gridW = (W - 30) - gridPadX;
-                const gridH = 180;
-                const cellW = gridW / GRID_COLS;
-                const cellH = gridH / GRID_ROWS;
-                const nucleusRadius = Math.min(cellW, cellH) * 0.40;
-
-                nuclei.forEach(n => {
-                    const cx = gridPadX + n.col * cellW + cellW / 2;
-                    const cy = gridPadY + n.row * cellH + cellH / 2;
-                    const isDecayed = decayedSet.has(n.id);
-
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, nucleusRadius, 0, Math.PI * 2);
-
-                    if (isDecayed) {
-                        ctx.fillStyle = '#4b5563';
-                    } else {
-                        ctx.fillStyle = '#3b82f6';
-                    }
-                    ctx.fill();
-                });
-
-                // Grid label
-                ctx.font = '600 13px Poppins, sans-serif';
-                ctx.fillStyle = '#0f1620';
-                ctx.textAlign = 'center';
-                ctx.fillText(window.I18N ? I18N.t('{n} av {tot} kärnor kvar ({p} %)', {n: remainingCount, tot: TOTAL_NUCLEI, p: formatPercent(remainingPercent)}) : `${remainingCount} av ${TOTAL_NUCLEI} kärnor kvar (${formatPercent(remainingPercent)} %)`, W / 2, gridPadY + gridH + 20);
-
-                // ─── Graph ─────────────────────────────
-                const graphLeft = 70;
-                const graphRight = W - 30;
-                const graphTop = gridPadY + gridH + 45;
-                const graphBottom = H - 35;
-                const graphWidth = graphRight - graphLeft;
-                const graphHeight = graphBottom - graphTop;
-
-                // Axes
-                ctx.strokeStyle = '#0f1620';
-                ctx.lineWidth = 2;
-
-                // Y-axis
-                ctx.beginPath();
-                ctx.moveTo(graphLeft, graphTop - 10);
-                ctx.lineTo(graphLeft, graphBottom);
-                ctx.stroke();
-
-                // X-axis
-                ctx.beginPath();
-                ctx.moveTo(graphLeft, graphBottom);
-                ctx.lineTo(graphRight + 10, graphBottom);
-                ctx.stroke();
-
-                // Y-axis arrow
-                ctx.beginPath();
-                ctx.moveTo(graphLeft - 5, graphTop - 2);
-                ctx.lineTo(graphLeft, graphTop - 12);
-                ctx.lineTo(graphLeft + 5, graphTop - 2);
-                ctx.fillStyle = '#0f1620';
-                ctx.fill();
-
-                // X-axis arrow
-                ctx.beginPath();
-                ctx.moveTo(graphRight + 2, graphBottom - 5);
-                ctx.lineTo(graphRight + 12, graphBottom);
-                ctx.lineTo(graphRight + 2, graphBottom + 5);
-                ctx.fillStyle = '#0f1620';
-                ctx.fill();
-
-                // Y-axis labels & grid lines
-                const yValues = [100, 50, 25, 12.5, 6.25];
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-
-                yValues.forEach(val => {
-                    const y = graphBottom - (val / 100) * graphHeight;
-
-                    ctx.setLineDash([4, 4]);
-                    ctx.strokeStyle = 'rgba(15, 22, 32, 0.21)';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.moveTo(graphLeft + 1, y);
-                    ctx.lineTo(graphRight, y);
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-
-                    ctx.strokeStyle = '#0f1620';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(graphLeft - 5, y);
-                    ctx.lineTo(graphLeft, y);
-                    ctx.stroke();
-
-                    ctx.font = '12px Poppins, sans-serif';
-                    ctx.fillStyle = '#0f1620';
-                    ctx.fillText(formatPercent(val), graphLeft - 10, y);
-                });
-
-                ctx.fillText('0', graphLeft - 10, graphBottom);
-
-                // Y-axis title
-                ctx.save();
-                ctx.translate(16, graphTop + graphHeight / 2);
-                ctx.rotate(-Math.PI / 2);
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.font = 'italic 13px Poppins, sans-serif';
-                ctx.fillStyle = '#0f1620';
-                ctx.fillText(window.I18N ? I18N.t('Återstående mängd (%)') : 'Återstående mängd (%)', 0, 0);
-                ctx.restore();
-
-                // X-axis labels
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'top';
-                for (let i = 0; i <= HALF_LIFE_STEPS; i++) {
-                    const x = graphLeft + (i / HALF_LIFE_STEPS) * graphWidth;
-
-                    if (i > 0) {
-                        ctx.strokeStyle = '#0f1620';
-                        ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.moveTo(x, graphBottom);
-                        ctx.lineTo(x, graphBottom + 5);
-                        ctx.stroke();
-
-                        ctx.setLineDash([4, 4]);
-                        ctx.strokeStyle = 'rgba(15, 22, 32, 0.21)';
-                        ctx.lineWidth = 1;
-                        ctx.beginPath();
-                        ctx.moveTo(x, graphTop);
-                        ctx.lineTo(x, graphBottom - 1);
-                        ctx.stroke();
-                        ctx.setLineDash([]);
-                    }
-
-                    ctx.font = '12px Poppins, sans-serif';
-                    ctx.fillStyle = '#0f1620';
-                    ctx.fillText(String(i), x, graphBottom + 8);
-                }
-
-                // X-axis title
-                ctx.font = 'italic 13px Poppins, sans-serif';
-                ctx.fillStyle = '#0f1620';
-                ctx.textAlign = 'center';
-                ctx.fillText(window.I18N ? I18N.t('Antal halveringstider') : 'Antal halveringstider', graphLeft + graphWidth / 2, graphBottom + 26);
-
-                // ─── Smooth exponential curve (faded, full range) ───
-                ctx.strokeStyle = 'rgba(239, 68, 68, 0.3)';
-                ctx.lineWidth = 2;
-                ctx.beginPath();
-                for (let i = 0; i <= 200; i++) {
-                    const t = (i / 200) * HALF_LIFE_STEPS;
-                    const percent = 100 * Math.pow(0.5, t);
-                    const x = graphLeft + (t / HALF_LIFE_STEPS) * graphWidth;
-                    const y = graphBottom - (percent / 100) * graphHeight;
-                    if (i === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.stroke();
-
-                // ─── Revealed portion of curve ───
-                if (currentStep > 0) {
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.lineWidth = 3;
-                    ctx.beginPath();
-                    for (let i = 0; i <= 200; i++) {
-                        const t = (i / 200) * currentStep;
-                        const percent = 100 * Math.pow(0.5, t);
-                        const x = graphLeft + (t / HALF_LIFE_STEPS) * graphWidth;
-                        const y = graphBottom - (percent / 100) * graphHeight;
-                        if (i === 0) ctx.moveTo(x, y);
-                        else ctx.lineTo(x, y);
-                    }
-                    ctx.stroke();
-                }
-
-                // ─── Data points and dashed lines ───
-                for (let i = 0; i <= currentStep; i++) {
-                    const pt = dataPoints[i];
-                    const x = graphLeft + (pt.step / HALF_LIFE_STEPS) * graphWidth;
-                    const y = graphBottom - (pt.percent / 100) * graphHeight;
-
-                    if (i > 0) {
-                        ctx.setLineDash([5, 5]);
-                        ctx.strokeStyle = 'rgba(15, 22, 32, 0.42)';
-                        ctx.lineWidth = 1;
-
-                        ctx.beginPath();
-                        ctx.moveTo(x, y);
-                        ctx.lineTo(graphLeft, y);
-                        ctx.stroke();
-
-                        ctx.beginPath();
-                        ctx.moveTo(x, y);
-                        ctx.lineTo(x, graphBottom);
-                        ctx.stroke();
-
-                        ctx.setLineDash([]);
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(x, y, 6, 0, Math.PI * 2);
-                    ctx.fillStyle = '#0f1620';
-                    ctx.fill();
-                    ctx.strokeStyle = '#0f1620';
-                    ctx.lineWidth = 2.5;
-                    ctx.stroke();
-
-                    ctx.beginPath();
-                    ctx.arc(x, y, 3, 0, Math.PI * 2);
-                    ctx.fillStyle = '#0f1620';
-                    ctx.fill();
-                }
-
-            }, [currentStep, nuclei, decayedSet, dataPoints, remainingCount, remainingPercent]);
+            // Var tog försöket slut, och vad visar läslinjen?
+            const lh = las == null ? null : klamp(las, 0, Math.min(tau, hSlut));
+            let ln = N; if (lh != null) for (const t of ordnad) { if (t > lh) break; ln--; }
+            const nyss = tau > 0 ? tider.map((t, i) => [t, i]).filter(([t]) => t <= tau && tau - t < 0.06) : [];
+            const sida = N === 10 ? 0 : Math.ceil(Math.sqrt(N)), a = sida ? L.rs / sida : 0;
 
             return (
-                <div className="max-w-6xl mx-auto px-4 py-6" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    <div className="breadcrumb mb-4">
-                        <a href="index.html">Hem</a> / <a href="fysik1.html">Fysik nivå 1</a> / Halveringstid
-                    </div>
+                <svg ref={svgRef} viewBox={`0 0 ${vb || L.W} ${L.H}`} fontFamily="Poppins, sans-serif" role="img"
+                     aria-label="Radioaktiva kärnor i ett preparat och ett diagram som visar hur många som är kvar.">
+                    {/* labbänken med preparatet, och förstoringen ovanför */}
+                    {!L.mobil && <g>
+                        <rect x="-1500" y={L.bank + 26} width="5000" height="2000" fill="#d9bd92" />
+                        <line x1="-1500" y1={L.bank + 26} x2="3500" y2={L.bank + 26} stroke="#8a6a3c" strokeWidth="2.5" />
+                        <path d={`M ${L.rx + 6} ${L.ry + L.rs + 10} L ${L.rx + L.rs / 2 - 6} ${L.bank} H ${L.rx + L.rs / 2 + 6} L ${L.rx + L.rs - 6} ${L.ry + L.rs + 10} Z`} fill="rgba(232,89,12,0.10)" />
+                        <rect x={L.rx + L.rs / 2 - 46} y={L.bank + 6} width="92" height="20" rx="4" fill="#7b8592" stroke={COL.ink} strokeWidth="1.6" />
+                        <rect x={L.rx + L.rs / 2 - 30} y={L.bank - 2} width="60" height="9" rx="2" fill="#aeb6c0" stroke={COL.ink} strokeWidth="1.4" />
+                        <circle cx={L.rx + L.rs / 2} cy={L.bank - 2} r="4.5" fill={COL.kvar} stroke={COL.kant} />
+                        <text x={L.rx + L.rs / 2 + 58} y={L.bank + 21} fontSize="15" fill={COL.ink}>Preparat</text>
+                    </g>}
+                    <rect x={L.rx - 12} y={L.ry - 12} width={L.rs + 24} height={L.rs + 24} rx="16" fill="#fffdf8" stroke={COL.ink} strokeWidth="2.4" />
+                    <Karnor L={L} tider={tider} tau={tau} antalBorta={borta} markerad={markerad} onMark={onMark} />
+                    {sida > 0 && nyss.map(([t, i]) => {
+                        const u = (tau - t) / 0.06;
+                        return <circle key={i} cx={L.rx + (i % sida + 0.5) * a} cy={L.ry + (Math.floor(i / sida) + 0.5) * a} r={a * (0.4 + 0.7 * u)}
+                                       fill="none" stroke={COL.kvar} strokeWidth="2" opacity={1 - u} pointerEvents="none" />;
+                    })}
+                    <text x={L.mobil ? L.W / 2 : L.rx + L.rs / 2} y={L.ry - (L.mobil ? 24 : 26)} textAnchor="middle" fontSize={L.FS + 2} fontWeight="700" fill={COL.kant}>
+                        Kvar: {N - borta} av {N}
+                    </text>
 
-                    <h1 className="text-3xl font-bold text-white mb-2 glow-text">Halveringstid</h1>
-                    <p className="text-slate-400 mb-6 text-sm leading-relaxed max-w-2xl">
-                        Utforska hur radioaktiva kärnor sönderfaller exponentiellt.
-                        Stega dig genom fem halveringstider och se hur antalet aktiva kärnor minskar.
-                    </p>
+                    {/* diagrammet */}
+                    <g onPointerDown={graf === 'N' ? (e) => down(e, X, hSlut) : undefined} style={graf === 'N' ? { cursor: 'ew-resize', touchAction: 'none' } : undefined}>
+                        <rect x={L.ox} y={L.oy - L.gh + 30} width={L.gw} height={L.gh - 30} fill="transparent" />
+                        {hjalp && [1, 2].map((h) => (
+                            <path key={h} d={`M ${X(0)} ${Y(N / Math.pow(2, h))} H ${X(h)} V ${L.oy}`} fill="none" stroke="#8a93a0" strokeWidth="1.4" strokeDasharray="5 4" />
+                        ))}
+                        {graf === 'N' && visaForra && forra.map((o, i) => <path key={i} d={trappa(o, hSlut)} fill="none" stroke="#9aa3ad" strokeWidth="1.4" opacity="0.75" />)}
+                        {graf === 'S' && fack.map((f, j) => {
+                            const nu = tau >= (j + 1) * steg ? f : tider.filter((t) => t >= j * steg && t <= tau && t < (j + 1) * steg).length;
+                            return <rect key={j} x={X(j * steg) + 2} y={Y(nu)} width={X(steg) - X(0) - 4} height={Math.max(0, L.oy - Y(nu))} fill="#f3a978" stroke={COL.kant} strokeWidth="1.2" />;
+                        })}
+                        {visaKurva && kurva && <path d={kurva} fill="none" stroke={COL.bla} strokeWidth="2.4" strokeDasharray="8 5" />}
+                        {graf === 'N' && <path d={trappa(ordnad, Math.min(tau, hSlut))} fill="none" stroke={COL.kvar} strokeWidth="3" strokeLinejoin="round" />}
+                        <line x1={L.ox} y1={L.oy} x2={L.ox} y2={L.oy - L.gh + 9} stroke={COL.ink} strokeWidth="2" />
+                        <polygon points={`${L.ox},${L.oy - L.gh} ${L.ox - 5},${L.oy - L.gh + 10} ${L.ox + 5},${L.oy - L.gh + 10}`} fill={COL.ink} />
+                        <line x1={L.ox} y1={L.oy} x2={L.ox + L.gw + 6} y2={L.oy} stroke={COL.ink} strokeWidth="2" />
+                        <polygon points={`${L.ox + L.gw + 15},${L.oy} ${L.ox + L.gw + 5},${L.oy - 5} ${L.ox + L.gw + 5},${L.oy + 5}`} fill={COL.ink} />
+                        {yt.map(([v, s]) => <g key={s}><line x1={L.ox - 5} y1={Y(v)} x2={L.ox} y2={Y(v)} stroke={COL.ink} strokeWidth="1.6" />
+                            <text x={L.ox - 9} y={Y(v) + 5} textAnchor="end" fontSize={L.FS - 2} fill={COL.ink}>{s}</text></g>)}
+                        {xt.map(([h, s], i) => <g key={i}><line x1={X(h)} y1={L.oy} x2={X(h)} y2={L.oy + 5} stroke={COL.ink} strokeWidth="1.6" />
+                            <text x={X(h)} y={L.oy + 21} textAnchor="middle" fontSize={L.FS - 2} fill={COL.ink}>{s}</text></g>)}
+                        <text x={L.ox + 12} y={L.oy - L.gh + 12} fontSize={L.FS} fill={COL.ink}>{graf === 'N' ? <tspan fontStyle="italic">N</tspan> : `sönderfall på ${fmt(nuk.T / 2, nuk.d === 1 ? 1 : 0)} ${nuk.enhet}`}</text>
+                        <text x={L.ox + L.gw + 12} y={L.oy - 12} textAnchor="end" fontSize={L.FS} fontStyle="italic" fill={COL.ink}>t</text>
+                        <text x={L.ox + L.gw + 14} y={L.oy + (L.mobil ? 40 : 42)} textAnchor="end" fontSize={L.FS - 1} fill={COL.ink}>{nuk.enhet}</text>
+                        {graf === 'N' && lh != null && <g>
+                            <line x1={X(lh)} y1={L.oy} x2={X(lh)} y2={L.oy - L.gh + 44} stroke={COL.las} strokeWidth="2" />
+                            <circle cx={X(lh)} cy={Y(ln)} r="6" fill={COL.las} />
+                            <text x={X(lh) + (lh > hSlut * 0.62 ? -10 : 12)} y={L.oy - L.gh + (L.mobil ? 52 : 150)} textAnchor={lh > hSlut * 0.62 ? 'end' : 'start'} fontSize={L.FS - 1} fontWeight="600" fill={COL.las}>
+                                <tspan fontStyle="italic">t</tspan> = {fmt(lh * nuk.T, nuk.d)} {nuk.enhet}</text>
+                            <text x={X(lh) + (lh > hSlut * 0.62 ? -10 : 12)} y={L.oy - L.gh + (L.mobil ? 72 : 172)} textAnchor={lh > hSlut * 0.62 ? 'end' : 'start'} fontSize={L.FS - 1} fontWeight="600" fill={COL.las}>
+                                <tspan fontStyle="italic">N</tspan> = {ln}</text>
+                        </g>}
+                    </g>
+                </svg>
+            );
+        };
 
-                    <div className="flex gap-5 hv-layout" style={{ alignItems: 'flex-start' }}>
-                        {/* Canvas */}
-                        <div className="glass-card rounded-xl p-4" style={{ flex: '1 1 0' }}>
-                            <div className="scene-wrap" ref={sceneWrapRef} data-theme="ljusPapper" style={{ userSelect: 'none' }}>
-                                <canvas
-                                    ref={canvasRef}
-                                    width={700}
-                                    height={520}
-                                    className="w-full"
-                                    style={{
-                                        background: 'transparent',
-                                        display: 'block',
-                                        width: '100%',
-                                        height: isFullscreen ? '100%' : 'auto',
-                                        objectFit: 'contain'
-                                    }}
-                                />
-                                <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                        title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                                    {isFullscreen ? (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                                        </svg>
-                                    ) : (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                                        </svg>
-                                    )}
-                                </button>
-                                {/* Fullskärm: stegkontroller uppe till höger */}
-                                {isFullscreen && (
-                                    <div className="scene-toggles">
-                                        <div className="st-title">Halveringstid {currentStep} / {HALF_LIFE_STEPS}</div>
-                                        <div className="st-actions">
-                                            <button className="btn-mini" onClick={nextStep} disabled={currentStep >= HALF_LIFE_STEPS}>Nästa halveringstid →</button>
-                                            <button className="btn-mini" onClick={prevStep} disabled={currentStep === 0}>← Föregående</button>
-                                            <button className="btn-mini" onClick={reset}>Återställ</button>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+        // ── Formelkortet: sönderfallslagen med försökets tal ──
+        const Vbl = ({ ord, children }) => (
+            <span className="flex flex-col items-center">
+                <span className="flbl">{ord}</span><span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{ord}</span>
+            </span>
+        );
+        const FormelKort = ({ N, t, nuk, okand, raknat }) => (
+            <div className="glass-card rounded-xl px-4 py-3 mb-5 formelkort">
+                <div className="flex items-center gap-x-2">
+                    <Vbl ord="Kärnor kvar"><em>N</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl ord="Från början"><em>N</em><sub>0</sub></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl ord="Antal halveringstider">0,5<sup style={{ fontSize: '0.8em' }}><em>t</em>/<em>T</em><sub>1/2</sub></sup></Vbl>
+                </div>
+                <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>
+                    <em>t</em> = tid{okand ? '' : <span> = {fmt(t, nuk.d)} {nuk.enhet}</span>}<br />
+                    <em>T</em><sub>1/2</sub> = halveringstid{okand ? <span> = ?</span> : <span> = {fmt(nuk.T, nuk.d)} {nuk.enhet}</span>}
+                </div>
+                {!okand && <div className="text-sm" style={{ color: 'var(--lab-ink)', lineHeight: 1.6 }}>
+                    Formeln ger <strong>{fmt(N * Math.pow(0.5, t / nuk.T), 1)}</strong> kärnor.<br />
+                    I försöket är <strong>{raknat}</strong> kvar.
+                </div>}
+            </div>
+        );
 
-                        {/* Sidebar: controls + info */}
-                        <div className="hv-side" style={{ width: 240, flexShrink: 0 }}>
-                            {/* Step controls */}
-                            <div className="glass-card rounded-xl p-4 mb-4">
-                                <div className="text-center mb-4">
-                                    <span className="text-slate-400 text-xs">Halveringstid</span>
-                                    <div className="text-3xl font-bold text-sky-400">{currentStep} / {HALF_LIFE_STEPS}</div>
-                                </div>
+        const Reglage = ({ value, onChange }) => (
+            <label className="st-slider" style={{ display: 'block' }}>
+                <span className="text-sm">Tempo</span>
+                <input type="range" style={{ width: '100%' }} aria-label="Tempo" min={0.25} max={3} step={0.25} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </label>
+        );
 
-                                <div className="flex flex-col gap-2">
-                                    <button
-                                        onClick={nextStep}
-                                        disabled={currentStep >= HALF_LIFE_STEPS}
-                                        className="btn-primary px-4 py-2.5 rounded-lg text-sm w-full"
-                                        style={{ opacity: currentStep >= HALF_LIFE_STEPS ? 0.4 : 1, cursor: currentStep >= HALF_LIFE_STEPS ? 'default' : 'pointer' }}
-                                    >
-                                        Nästa halveringstid →
-                                    </button>
+        const slump = (a) => a[Math.floor(Math.random() * a.length)];
+        const OKANDA = [4, 5, 6, 7, 8, 9, 10, 12, 14];
 
-                                    <button
-                                        onClick={prevStep}
-                                        disabled={currentStep === 0}
-                                        className="btn-secondary px-4 py-2 rounded-lg text-sm w-full"
-                                        style={{ opacity: currentStep === 0 ? 0.4 : 1, cursor: currentStep === 0 ? 'default' : 'pointer' }}
-                                    >
-                                        ← Föregående
-                                    </button>
+        const App = () => {
+            const [nk, setNk] = useState('tc'), [N, setN] = useState(100);
+            const [tider, setTider] = useState(() => nyaTider(100));
+            const [forra, setForra] = useState([]);
+            const [tau, setTau] = useState(0);                    // tiden, räknad i halveringstider
+            const [igang, setIgang] = useState(false), [tempo, setTempo] = useState(1);
+            const [graf, setGraf] = useState('N');
+            const [visaKurva, setVisaKurva] = useState(true), [visaForra, setVisaForra] = useState(true);
+            const [markerad, setMarkerad] = useState(null), [las, setLas] = useState(null);
+            const [uppg, setUppg] = useState(null), [svarTxt, setSvarTxt] = useState(''), [svar, setSvar] = useState(null);
+            const [poang, setPoang] = useState({ ratt: 0, totalt: 0 });
+            const [isFullscreen, setIsFullscreen] = useState(false), [togglesOpen, setTogglesOpen] = useState(true);
+            const [L, setL] = useState(() => window.matchMedia('(max-width: 600px)').matches ? MOBIL : DATOR);
+            const wrapRef = useRef(null), svgRef = useRef(null), dragRef = useRef(null);
 
-                                    <button
-                                        onClick={reset}
-                                        className="btn-secondary px-4 py-2 rounded-lg text-sm w-full"
-                                    >
-                                        Återställ
-                                    </button>
-                                </div>
-                            </div>
+            const nuk = uppg ? { T: uppg.T, enhet: 'min', d: 1, namn: 'Okänt preparat' } : NUKLIDER.find((n) => n.k === nk);
+            const okand = uppg ? { slut: 40, klar: !!svar } : null;
+            const hSlut = uppg ? 40 / uppg.T : HMAX;
+            const kvar = tider.reduce((s, t) => s + (t > tau ? 1 : 0), 0);
+            const slut = tau >= hSlut;
 
-                            {/* Stats */}
-                            <div className="glass-card rounded-xl p-4 mb-4">
-                                <div className="mb-3 text-center">
-                                    <div className="text-slate-400 text-xs mb-1">Aktiva kärnor</div>
-                                    <div className="text-2xl font-bold text-emerald-400">{remainingCount}</div>
-                                </div>
-                                <div className="mb-3 text-center">
-                                    <div className="text-slate-400 text-xs mb-1">Sönderfallna</div>
-                                    <div className="text-2xl font-bold text-red-400">{TOTAL_NUCLEI - remainingCount}</div>
-                                </div>
-                                <div className="text-center">
-                                    <div className="text-slate-400 text-xs mb-1">Återstående</div>
-                                    <div className="text-2xl font-bold text-sky-400">{formatPercent(remainingPercent)} %</div>
-                                </div>
-                            </div>
+            useEffect(() => {
+                const m = window.matchMedia('(max-width: 600px)'), h = () => setL(m.matches ? MOBIL : DATOR);
+                m.addEventListener('change', h); return () => m.removeEventListener('change', h);
+            }, []);
 
-                            {/* Legend */}
-                            <div className="glass-card rounded-xl p-4">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <span className="legend-dot" style={{ background: '#3b82f6' }}></span>
-                                    <span className="text-slate-300 text-xs">Aktiva kärnor</span>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    <span className="legend-dot" style={{ background: '#4b5563' }}></span>
-                                    <span className="text-slate-300 text-xs">Sönderfallna kärnor</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+            // Klockan: en halveringstid tar fem sekunder. Ett okänt preparat går
+            // lika fort i minuter, så att tempot inte avslöjar halveringstiden.
+            useEffect(() => {
+                if (!igang) return;
+                let raf, f = null;
+                const fart = tempo * (uppg ? 1.6 / uppg.T : 0.2);
+                const loop = (ts) => {
+                    const dt = f == null ? 0 : Math.min(0.05, (ts - f) / 1000); f = ts;
+                    setTau((x) => Math.min(hSlut, x + dt * fart));
+                    raf = requestAnimationFrame(loop);
+                };
+                raf = requestAnimationFrame(loop);
+                return () => cancelAnimationFrame(raf);
+            }, [igang, tempo, uppg]);
+            useEffect(() => { if (slut && igang) setIgang(false); }, [slut, igang]);
 
-                    {/* Explanation */}
-                    <div className="glass-card rounded-xl p-5 mt-5">
-                        <h3 className="text-white font-semibold mb-3">Vad är halveringstid?</h3>
-                        <div className="explanation-box mb-3">
-                            <strong>Halveringstid</strong> (<em>t</em><sub>½</sub>) är den tid det tar
-                            för hälften av de radioaktiva kärnorna i ett prov att sönderfalla.
-                            Efter varje halveringstid halveras antalet aktiva kärnor.
-                        </div>
-                        <div className="explanation-box mb-3">
-                            <strong>Exponentiellt avtagande:</strong> Mängden kvarvarande kärnor följer formeln
-                            <em> N</em>(<em>t</em>) = <em>N</em>₀ &middot; (½)<sup><em>t</em>/<em>t</em><sub>½</sub></sup>,
-                            där <em>N</em>₀ är ursprungliga antalet kärnor.
-                        </div>
-                        <div className="explanation-box">
-                            <strong>Exempel:</strong> Om vi börjar med 1 000 kärnor:
-                            efter 1 halveringstid finns ca 500 kvar,
-                            efter 2 ca 250,
-                            efter 3 ca 125,
-                            efter 4 ca 63,
-                            efter 5 ca 31.
-                            Sönderfallet är slumpmässigt, så exakta antal varierar.
-                        </div>
-                    </div>
+            const nyttForsok = (n = N, behall = true, starta = false) => {
+                setForra(behall && tau > 0.5 ? (f) => [...f.slice(-4), tider.slice().sort((a, b) => a - b)] : behall ? forra : []);
+                setTider(nyaTider(n)); setTau(0); setMarkerad(null); setLas(null); setIgang(starta);
+            };
+            const valjNuklid = (k) => { setNk(k); nyttForsok(N, false); };
+            const valjAntal = (n) => { setN(n); nyttForsok(n, false); };
+            const spela = () => { if (slut) nyttForsok(N, true, true); else setIgang(!igang); };
 
-                    <footer className="text-center text-slate-600 text-xs mt-8 mb-4">
-                        &copy; 2025 Fysiklabbet. Skapad av <a className="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever.
-                    </footer>
+            // ── Läslinjen i diagrammet ──
+            const flytta = (e) => {
+                const g = dragRef.current; if (!g) return;
+                const m = svgRef.current.getScreenCTM(); if (!m) return;
+                const q = svgRef.current.createSVGPoint(); q.x = e.clientX; q.y = e.clientY;
+                const p = q.matrixTransform(m.inverse());
+                setLas(klamp((p.x - g.x0) / g.bredd, 0, 1) * g.h);
+            };
+            const down = (e, X, h) => { e.preventDefault(); dragRef.current = { x0: X(0), bredd: X(h) - X(0), h }; flytta(e); };
+            useEffect(() => {
+                const u = () => { dragRef.current = null; };
+                window.addEventListener('pointermove', flytta); window.addEventListener('pointerup', u); window.addEventListener('pointercancel', u);
+                return () => { window.removeEventListener('pointermove', flytta); window.removeEventListener('pointerup', u); window.removeEventListener('pointercancel', u); };
+            }, []);
+
+            // ── Okänt preparat ──
+            const startaGissa = () => {
+                setUppg((f) => ({ T: slump(OKANDA.filter((t) => !f || t !== f.T)) }));
+                setSvar(null); setSvarTxt(''); setGraf('N'); setN(400); setForra([]);
+                setTider(nyaTider(400)); setTau(0); setMarkerad(null); setLas(null); setIgang(true);
+            };
+            const avsluta = () => { setUppg(null); setSvar(null); setForra([]); setTider(nyaTider(N)); setTau(0); setLas(null); setIgang(false); };
+            const testa = () => {
+                const n = parseFloat(svarTxt.replace(',', '.'));
+                if (!isFinite(n)) return;
+                const T = uppg.T;
+                // Slumpen gör att just detta försök kan ge en lite annan halveringstid.
+                // Den som läser av sitt eget diagram rätt ska också få rätt.
+                const s = tider.slice().sort((a, b) => a - b), Tm = T * (s[199] + s[200]) / 2;
+                const ratt = Math.abs(n - T) <= 0.1 * T || Math.abs(n - Tm) <= 0.1 * T;
+                const kvart = !ratt && Math.abs(n - 2 * T) <= 0.2 * T;
+                setSvar({ ratt, text: (ratt ? 'Rätt! ' : kvart ? 'Så lång tid tar det tills en fjärdedel är kvar. ' : 'Inte riktigt. ') + `Halveringstiden är ${T} min. Då är ungefär 200 av 400 kärnor kvar, och efter ${2 * T} min är ungefär 100 kvar. Slumpen gör att ditt försök kan ge ett lite annat värde.` });
+                setPoang((q) => ({ ratt: q.ratt + (ratt ? 1 : 0), totalt: q.totalt + 1 }));
+                setLas(1);
+            };
+
+            // ── Fullskärm ──
+            useEffect(() => {
+                const h = () => setIsFullscreen(document.fullscreenElement === wrapRef.current || document.webkitFullscreenElement === wrapRef.current);
+                document.addEventListener('fullscreenchange', h); document.addEventListener('webkitfullscreenchange', h);
+                return () => { document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
+            }, []);
+            const toggleFullscreen = () => {
+                const el = wrapRef.current; if (!el) return;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+
+            const nuklidKnappar = () => (
+                <div className="forsok-lista">
+                    {NUKLIDER.map((n) => (
+                        <button key={n.k} className={'forsok' + (nk === n.k ? ' vald' : '')} onClick={() => valjNuklid(n.k)}>
+                            {n.namn}<span className="sub">{fmt(n.T, n.d)}{'\u00a0'}{n.enhet}</span>
+                        </button>
+                    ))}
                 </div>
             );
-        }
+            const antalKnappar = () => (
+                <div className="mode-seg">
+                    {ANTAL.map((n) => <button key={n} className={N === n ? 'active' : ''} onClick={() => valjAntal(n)}>{n}</button>)}
+                </div>
+            );
+            const grafKnappar = () => (
+                <div className="mode-seg">
+                    <button className={graf === 'N' ? 'active' : ''} onClick={() => setGraf('N')}>Kärnor kvar</button>
+                    <button className={graf === 'S' ? 'active' : ''} onClick={() => setGraf('S')}>Sönderfall</button>
+                </div>
+            );
+            const styr = () => (
+                <div className="flex gap-2">
+                    <button className="btn-start flex-1 text-sm" onClick={spela}>{igang ? 'Pausa' : slut ? 'Ett försök till' : tau > 0 ? 'Fortsätt' : 'Starta'}</button>
+                    {!uppg && <button className="btn-toggle flex-1 text-sm" onClick={() => nyttForsok(N, false)}>Börja om</button>}
+                </div>
+            );
+            const kryss = () => (
+                <React.Fragment>
+                    <label><input type="checkbox" checked={visaKurva} onChange={() => setVisaKurva(!visaKurva)} /><span className="st-swatch" style={{ background: COL.bla }} /><span>Formelns kurva</span></label>
+                    <label><input type="checkbox" checked={visaForra} onChange={() => setVisaForra(!visaForra)} /><span className="st-swatch" style={{ background: '#9aa3ad' }} /><span>Tidigare försök</span></label>
+                </React.Fragment>
+            );
 
-        ReactDOM.createRoot(document.getElementById('root')).render(<HalveringstidSimulation />);
+            const sceneToggles = () => {
+                if (uppg && !isFullscreen) return null;
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className="scene-toggles">
+                        <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        {!uppg && <div className="st-title">Visa</div>}
+                        {!uppg && kryss()}
+                        {isFullscreen && (
+                            <React.Fragment>
+                                {!uppg && <div className="st-title mt">Nuklid</div>}
+                                {!uppg && nuklidKnappar()}
+                                {!uppg && <div className="st-title mt">Antal kärnor</div>}
+                                {!uppg && antalKnappar()}
+                                {!uppg && <div className="st-title mt">Diagram</div>}
+                                {!uppg && grafKnappar()}
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders"><Reglage value={tempo} onChange={setTempo} /></div>
+                                <div className="st-actions">{styr()}</div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
+            };
+
+            const egen = markerad == null ? null : tider[markerad];
+            const text = uppg ? (svar ? 'Läslinjen visar halveringstiden.' : 'Hur lång tid tar det tills hälften är kvar? Dra i diagrammet för att läsa av.')
+                : egen != null ? (egen > tau ? 'Din kärna är kvar. Ingen vet när den sönderfaller.' : `Din kärna sönderföll efter ${fmt(egen * nuk.T, nuk.d)} ${nuk.enhet}. Det är ${fmt(egen, 1)} halveringstider.`)
+                : tau === 0 ? 'Klicka på en kärna och gissa hur länge den blir kvar. Tryck sedan på Starta.'
+                : slut ? (N === 10 ? 'Gör ett försök till. Blir det likadant?' : 'Dra i diagrammet för att läsa av hur många som var kvar vid en viss tid.')
+                : 'De orange kärnorna är kvar. De grå har omvandlats till ' + nuk.blir + '.';
+
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-7xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-9.4">Fysik nivå 1</a> / Halveringstid
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Halveringstid</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
+                            Slumpen avgör när varje kärna sönderfaller. Ändå följer många kärnor tillsammans en tydlig kurva.
+                            Pröva med 10, 100 och 400 kärnor och se skillnaden.
+                        </p>
+
+                        <FormelKort N={tider.length} t={tau * nuk.T} nuk={nuk} okand={!!uppg && !svar} raknat={kvar} />
+
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen L={L} vb={isFullscreen && togglesOpen && !L.mobil ? 1190 : 0} tider={tider} tau={tau} nuk={nuk} okand={okand}
+                                          visaKurva={visaKurva} forra={forra} visaForra={visaForra} graf={graf} markerad={markerad} onMark={(i) => setMarkerad((m) => m === i ? null : i)}
+                                          las={las} svgRef={svgRef} down={down} />
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+                                <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)', minHeight: '2.6em' }}>{text}</p>
+                            </div>
+
+                            <div className="rn-panel">
+                                {!isFullscreen && <div className="glass-card rounded-xl p-3 mb-3">
+                                    {styr()}
+                                    <div className="mt-3"><Reglage value={tempo} onChange={setTempo} /></div>
+                                </div>}
+                                {!uppg && !isFullscreen && <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Nuklid</div>
+                                    {nuklidKnappar()}
+                                    <div className="flbl mt-3 mb-2" style={{ textAlign: 'left' }}>Antal kärnor från början</div>
+                                    {antalKnappar()}
+                                    <div className="flbl mt-3 mb-2" style={{ textAlign: 'left' }}>Diagram</div>
+                                    {grafKnappar()}
+                                </div>}
+                            </div>
+
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="font-semibold mb-1" style={{ color: 'var(--lab-ink)' }}>Ett okänt preparat</div>
+                                    <p className="text-sm mb-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        {uppg ? 'Preparatet har 400 kärnor från början. Tiden är i minuter.' : 'Bestäm halveringstiden med hjälp av diagrammet.'}
+                                    </p>
+                                    {uppg && !svar && <div className="flex items-center gap-2 mb-3 flex-wrap">
+                                        <span className="text-sm">Halveringstid</span>
+                                        <input className="gissa-in" type="text" inputMode="decimal" aria-label="Halveringstid i minuter" value={svarTxt}
+                                               onChange={(e) => setSvarTxt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') testa(); }} />
+                                        <span className="text-sm">min</span>
+                                        <button className="btn-start text-sm" onClick={testa}>Testa</button>
+                                    </div>}
+                                    {svar && <div className={'resultat pl-3 mb-3 text-sm' + (svar.ratt ? ' ratt' : '')} style={{ color: 'var(--lab-ink)' }}>{svar.text}</div>}
+                                    {(!uppg || svar) && <button className="btn-start text-sm" onClick={startaGissa}>{uppg ? 'Nytt preparat' : 'Ge mig ett preparat'}</button>}
+                                    {uppg && <button className={'btn-toggle text-sm' + (svar ? ' ml-2' : '')} onClick={avsluta}>Avsluta</button>}
+                                    {poang.totalt > 0 && <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} rätt av {poang.totalt}</p>}
+                                </div>
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="font-semibold mb-1" style={{ color: 'var(--lab-ink)' }}>Aktivitet</div>
+                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        Aktiviteten är antalet sönderfall per sekund. Den är proportionell mot antalet kärnor som är kvar.
+                                        Välj diagrammet Sönderfall och se att staplarna blir lägre och lägre.
+                                    </p>
+                                    <p className="text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>Nu är aktiviteten ungefär <strong>{fmt(100 * kvar / tider.length, 0)}{'\u00a0'}%</strong> av den från början.</p>
+                                </div>
+                            </div>
+                        </main>
+
+                        <details className="glass-card rounded-xl p-4 mt-6">
+                            <summary className="accordion-head"><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”Efter två halveringstider är alla kärnor borta.”</strong> Nej, då är en fjärdedel kvar. Varje halveringstid sönderfaller hälften av dem som är kvar.</li>
+                                <li><strong>”En gammal kärna sönderfaller snart.”</strong> Nej, kärnor åldras inte. Chansen att klara nästa halveringstid är alltid 50 %.</li>
+                                <li><strong>”När kärnan sönderfaller försvinner den.”</strong> Nej, den omvandlas till en annan kärna.</li>
+                            </ul>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Ett verkligt preparat har många miljarder kärnor. Då syns inga trappsteg i kurvan.
+                                Radon‑222 och cesium‑137 blir först kärnor som också är radioaktiva. Simuleringen visar bara det första steget.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

@@ -52,7 +52,7 @@ const summa = (e) => e.A.fast + e.A.fas + e.A.flyt + e.B.fast + e.B.fas + e.B.fl
     sant(max <= st.ideal.T + 0.03, 'vattnet värms aldrig över sluttemperaturen');
 }
 
-// 5. Teorins exempel 2 i fy1-6.3: 1,0 kg 56-gradigt vatten och 2,0 kg is vid −8 °C.
+// 5. Teorins exempel 3 i fy1-6.3: 1,0 kg 56-gradigt vatten och 2,0 kg is vid −8 °C.
 {
     const st = M.nyttForsok({ A: { typ: 'vatten', m: 2.0, T: -8, fas: 'fast' }, B: { typ: 'vatten', m: 1.0, T: 56 } });
     nara(st.ideal.T, 0, 1e-12, 'isen och vattnet: sluttemperaturen 0 °C');

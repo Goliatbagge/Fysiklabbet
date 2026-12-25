@@ -227,11 +227,11 @@ module.exports = function (md) {
          'Dags att ta av högervanten! Kraftens riktning bestäms med **högerhandsregeln**. Om man håller upp'],
 
         // Exempel 1
-        ['::: exempel "Exempel 1 — Magnetisk kraft på en elektron (Grund)"\n' +
+        ['::: exempel "Exempel 1: Magnetisk kraft på en elektron (Grund)"\n' +
          '**Bestäm den magnetiska kraftens storlek och riktning på elektronen i\n' +
          'figuren. Elektronen rör sig med hastigheten 2,4 Mm/s och den magnetiska\n' +
          'flödestätheten är 0,080 T.**',
-         '::: exempel "Exempel 1 — Rudolfs röda mule (Grund)"\n' +
+         '::: exempel "Exempel 1: Rudolfs röda mule (Grund)"\n' +
          '**Rudolfs mule har slocknat, så nissarna har satt dit en röd neonlampa.\n' +
          'I lampan rör sig elektroner. En nisse håller en stark magnet nära mulen.\n' +
          'Figuren visar en av elektronerna i lampan. Den har hastigheten 2,4 Mm/s,\n' +
@@ -263,10 +263,10 @@ module.exports = function (md) {
          'sväng.'],
 
         // Exempel 2
-        ['::: exempel "Exempel 2 — Protonens bana (Grund)"\n' +
+        ['::: exempel "Exempel 2: Protonens bana (Grund)"\n' +
          '**En proton rör sig åt höger med farten $3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ i ett\n' +
          'magnetfält som är riktat ut ur papperet. Flödestätheten är 0,25 T.<br>',
-         '::: exempel "Exempel 2 — Protonens julkrans (Grund)"\n' +
+         '::: exempel "Exempel 2: Protonens julkrans (Grund)"\n' +
          '**Nissarna har byggt en partikelaccelerator i verkstaden. De vill att en\n' +
          'proton ska gå runt i en cirkel, lika rund som en julkrans. Protonen rör sig\n' +
          'åt höger med farten $3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ i ett magnetfält som är\n' +
@@ -278,10 +278,10 @@ module.exports = function (md) {
          'Cirkeln blir ungefär lika stor som en liten julkrans.\n\n'],
 
         // Exempel 3
-        ['::: exempel "Exempel 3 — Elektronen accelereras först (Mellan)"\n' +
+        ['::: exempel "Exempel 3: Elektronen accelereras först (Mellan)"\n' +
          '**En elektron accelereras från vila genom spänningen 0,50 kV. Sedan kommer\n' +
          'den in vinkelrätt i ett homogent magnetfält med flödestätheten 1,5 mT.<br>a) Hur stor fart har elektronen?<br>b) Bestäm radien i elektronens bana.**\n',
-         '::: exempel "Exempel 3 — Den lysande julkulan (Mellan)"\n' +
+         '::: exempel "Exempel 3: Den lysande julkulan (Mellan)"\n' +
          '**Nissarna gör en julkula som lyser som norrsken. Kulan är av glas och\n' +
          'innehåller lite gas, som lyser där elektronerna rör sig. En elektron\n' +
          'accelereras från vila genom spänningen 0,50 kV. Sedan kommer den in\n' +

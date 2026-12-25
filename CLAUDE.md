@@ -376,6 +376,14 @@ node .claude/test-fluga-fysik.js
 # har eget namn och egna nyckelord i data/simuleringar.js.
 node .claude/verify-sim-vaxlare.js
 
+# Verifiera att BRICKORNA SOM SKA DRAS alltid syns i repetitionsspelen (KÖR
+# FÖRE COMMIT vid ändringar i fysik-repetition.html eller data/repetition/!)
+# — bläddrar fram varje mål i varje station på stående och liggande mobil
+# och dator, och kräver att alla brickor och målet syns samtidigt. Se "Det
+# som ska dras syns alltid" nedan. Kräver dev-servern på port 8000 +
+# playwright-core i %TEMP%\pptr-test.
+node .claude/verify-dra-brickor.js [paket-id …]
+
 # Verifiera sökindexet efter nya simuleringar eller ändringar i
 # data/simuleringar.js (KÖR FÖRE COMMIT!) — varje länkad simulering (även
 # href2 och djuplänkar) ska finnas som egen rad i sökrutan, med eget namn
@@ -3517,6 +3525,33 @@ i sekunden).
   före commit när du skrivit eller ändrat reglage i en simulering, och dra
   i varje glidare i fullskärm innan simuleringen räknas som klar.
 
+### ⛔ Det som ska dras syns alltid, hur långt ner man än bläddrar
+
+**Ska eleven dra något till ett mål (brickor, ord, kort) ska både det som
+dras och målet synas samtidigt, på varje skärm** (användarkrav 2026-12-24:
+i repetitionsspelen låg orden överst och rullade ur bild på mobilen, så att
+de nedersta meningarna inte gick att fylla i utan att bläddra fram och
+tillbaka). Felet syns inte på datorn, där allt oftast ryms på en skärm.
+
+- **Brickorna ligger i en hylla som följer med** (`position: sticky`) i
+  överkanten när man bläddrar. På stående mobil ligger hyllan överst och
+  inte till vänster: en vänsterkolumn halverar bredden för både brickor och
+  meningar. På liggande mobil, där höjden är knapp, står den till vänster.
+- **I `fysik-repetition.html` sköts det av `<Brickhylla>`.** En ny
+  stationstyp med brickor lägger dem där, aldrig direkt i en `.rep-pool`.
+- **Hyllan ska lämna plats för målen**: tätare brickor på mobil och korta
+  svarstexter i `data/repetition/`.
+- **`overflow` på en förälder stänger av sticky** utan att något ser
+  trasigt ut i koden. Mät i stället för att läsa.
+- **Pekskärm:** man ska kunna bläddra med fingret på allt som inte går att
+  dra (`touch-action: none` bara på det som dras), och tryck på brickan
+  följt av tryck på målet ska alltid fungera som alternativ till att dra.
+- Regeln gäller också annat som eleven behöver ha framme medan de arbetar
+  längre ner på sidan: en ordbank, en teckenförklaring eller en
+  värdetabell som frågorna bygger på.
+- Prova på 390 × 744 med det SISTA målet framme, och kör
+  `node .claude/verify-dra-brickor.js`.
+
 ### ⛔ Kryss stänger, streck fäller ihop
 
 **En knapp som fäller ihop eller minimerar en ruta (verktygsrutan i en
@@ -4120,6 +4155,14 @@ de ska inte behöva påpekas av användaren:
    värdig en modern, inspirerande sida — inte som grova klumpar. Bygg t.ex.
    en hand av handflata + separata fingrar + tumme + en subtil veck-linje,
    inte två rundade rektanglar. Vid minsta tvekan: använd `grafik`-agenten.
+6b. **Personer och föremål ritas i rätt proportion till varandra**
+   (användarkrav 2026-12-23: två personer som puttade en bil i `fy1-3.6`
+   var jättar bredvid bilen). Välj en skala i px per meter för hela figuren
+   och räkna ut storlekarna: en vuxen är cirka 1,7–2,0 m, en personbil
+   4,5 m lång och 1,5 m hög, en lyktstolpe 8 m, en roddbåt 4 m. Har figuren
+   ett utsatt mått ska föremålen följa samma skala. Gäller teori, övningar,
+   pennscener, simuleringar och prov. Undantag: figurer där skalan är omöjlig
+   (äpplet och jorden, planeter), och en liten symbol på en karta.
 7. **Kraftvektorns etikett (beteckning + värde) STARTAR vid pilens SPETS
    och löper utåt i fri yta — aldrig ovanpå objektet pilen verkar på.**
    Lägg etiketten en bit bortom pilspetsen i pilens riktning (med

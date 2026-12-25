@@ -70,6 +70,18 @@ const INB = /^:::\s*(minisim|graf|video)\b/m;
           const vis = [];
           const ok = els.map((e, k) => {
             if (!e.closest('.is-current')) return null;
+            // I en hopfälld ruta (kuriosa, förklaring) syns inbäddningen först
+            // när läraren fäller ut den. Kräv då att den ryms på duken.
+            const stangda = [];
+            for (let d = e.closest('details:not([open])'); d; d = d.parentElement.closest('details:not([open])')) stangda.push(d);
+            if (stangda.length) {
+              stangda.forEach(d => { d.open = true; });
+              const h = e.getBoundingClientRect().height;
+              stangda.forEach(d => { d.open = false; });
+              if (h < 2) return null;
+              vis.push(k);
+              return h <= avail - 4 ? k : null;
+            }
             const b = e.getBoundingClientRect();
             if (b.height < 2) return null;
             vis.push(k);

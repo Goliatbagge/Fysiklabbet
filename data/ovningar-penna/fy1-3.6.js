@@ -418,37 +418,44 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 6: friktionstalet för bokhyllan ---- */
+  /* ---- Uppgift 6: friktionstalet mellan pulka och snö ---- */
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var by = 200, K = 0.5;
+    var yG = 240, K = 0.9;
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar bokhyllan som dras åt']],
-      [['höger, med friktionen som']],
-      [['motverkar.']]
+      [['Ritar pulkan på snön. Den dras']],
+      [['åt höger och ökar farten.']]
     ], 300));
-    T.line([110, by + 40], [410, by + 40]);
-    T.hatch([410, by + 40], [110, by + 40], 12);
-    T.rect(200, by - 60, 290, by + 40);
-    T.line([200, by - 20], [290, by - 20]);
-    T.line([200, by + 10], [290, by + 10]);
+    T.line([90, yG], [420, yG]);
+    T.hatch([420, yG], [90, yG], 13);
+    T.line([180, yG], [272, yG]);                         /* pulkans botten */
+    T.line([272, yG], [292, yG - 26]);
+    T.line([180, yG], [174, yG - 26]);
+    T.line([174, yG - 26], [292, yG - 26]);
+    T.pause(120);
+    T.circle(206, yG - 62, 10);                           /* två barn */
+    T.line([206, yG - 52], [204, yG - 26]);
+    T.line([206, yG - 45], [224, yG - 36]);
+    T.circle(246, yG - 62, 10);
+    T.line([246, yG - 52], [244, yG - 26]);
+    T.line([246, yG - 45], [266, yG - 34]);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
-      [['Skriver in massan, dragkraften']],
-      [['och accelerationen. Pilarna']],
-      [['ritas skalenligt.']]
+      [['Skriver in värdena. Friktions-']],
+      [['kraften verkar bakåt. Pilarna']],
+      [['ritas i skala.']]
     ], 300));
-    T.arrow([290, by - 30], [290 + 325 * K * 0.28, by - 30], BLUE);
-    T.lbl('F_d_r_a_g=325 N', 290 + 325 * K * 0.28 + 8, by - 24, BLUE);
+    T.arrow([288, yG - 20], [288 + 80 * K, yG - 20], BLUE);
+    T.lbl('F_d_r_a_g=80 N', 288 + 80 * K + 8, yG - 14, BLUE);
     T.pause(150);
-    T.arrow([200, by + 37], [200 - 125 * K * 0.28, by + 37], BLUE);
-    T.lbl('F_f', 150, by + 30, BLUE);
+    T.arrow([180, yG - 3], [180 - 46.25 * K, yG - 3], BLUE);
+    T.lbl('F_f', 106, yG - 10, BLUE);
     T.pause(150);
-    T.lbl('m=50 kg', 84, by - 34, BLUE);
-    T.lbl('a=4,0 m/s^2', 300, by + 74, BLUE);
+    T.lbl('m=45 kg', 96, yG - 92, BLUE);
+    T.lbl('0 till 1,5 m/s på 2,0 s', 200, yG + 36, BLUE);
     T.stepEnd();
 
     var y = 410;
@@ -464,19 +471,30 @@
     T.fracH('F_f', 'F_N', xb, y);
     T.stepEnd();
 
-    y += adv + 2.2 * F;
+    y += adv + 1.6 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Friktionskraften är inte given.']],
+      [['Den får jag ur den resulterande']],
+      [['kraften, som är m·a.']]
+    ]));
+    T.str('Friktionskraft ur den resulterande kraften', padL, y, null, 0.62);
+    T.pause(300);
+    y += 2.1 * F;
+    T.str('F_R=F_d_r_a_g-F_f⟺F_f=F_d_r_a_g-m·a', padL, y);
+    T.stepEnd();
+
+    y += adv + 2.0 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
-      [['Ingen av krafterna är given. Den']],
-      [['resulterande kraften är drag-']],
-      [['kraften minus friktionen, och']],
-      [['den är m·a. Normalkraften är']],
-      [['hyllans tyngd.']]
+      [['Accelerationen räknar jag ut ur']],
+      [['fartökningen. Snön är vågrät, så']],
+      [['normalkraften är lika stor som']],
+      [['tyngdkraften.']]
     ]));
     var klam = valueBracket(T.acts, [
-      'F_R=F_d_r_a_g-F_f⟺F_f=F_d_r_a_g-F_R=F_d_r_a_g-m·a',
-      '    =325 N-50 kg·4,0 m/s^2=125 N',
-      'F_N=F_G=m·g=50 kg·9,82 N/kg=491 N'
-    ], padL, y, T.s, F);
+      ['a=', { frac: ['1,5 m/s', '2,0 s'] }, '=0,75 m/s^2'],
+      'F_f=80 N-45 kg·0,75 m/s^2=46,25 N',
+      'F_N=F_G=m·g=45 kg·9,82 N/kg=441,9 N'
+    ], padL, y, T.s, F, { rs: 0.75 });
     T.stepEnd();
     y = klam.yEnd;
 
@@ -485,25 +503,23 @@
       [['Nu sätter jag in värdena ur']],
       [['klammern i formeln.']]
     ]));
-    var xIns = T.str('=0,2545...',
-          T.fracH('125', '491', T.str('µ=', padL, y), y) + 0.15 * F, y);
+    var xIns = T.str('=0,1046...',
+          T.fracH('46,25', '441,9', T.str('µ=', padL, y), y) + 0.15 * F, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
-      [['Först nu avrundar jag. Massan']],
-      [['och accelerationen har två']],
+      [['Först nu avrundar jag, till två']],
       [['värdesiffror.']]
     ]));
-    y = avr(T, F, xIns, y, '≈0,25');
+    y = avr(T, F, xIns, y, '≈0,10');
     T.stepEnd();
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Friktionen är en fjärdedel av']],
-      [['normalkraften. Ett vanligt värde']],
-      [['för trä mot golv. Rimligt!']]
+      [['Ett litet friktionstal. Det är']],
+      [['rimligt för en pulka på snö.']]
     ]));
-    T.underline(T.str('Svar: 0,25', padL, y), y);
+    T.underline(T.str('Svar: 0,10', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -984,6 +1000,8 @@
     var adv = 1.7 * F, bw = 292;
     var vy = 210;
 
+    T.str('a)', padL, 48);
+
     T.tanke(T.figurBubble(292, [
       [['Ritar bilen. Den startar åt']],
       [['höger och drivs av framhjulen.']]
@@ -1006,8 +1024,8 @@
     T.arrow([284, vy + 29], [284, vy - 50], BLUE);
     T.lbl('F_N', 292, vy - 42, BLUE);
     T.pause(150);
-    T.arrow([290, vy + 27], [344, vy + 27], BLUE);
-    T.lbl('F_f', 352, vy + 20, BLUE);
+    T.arrow([290, vy + 27], [361, vy + 27], BLUE);
+    T.lbl('F_f', 368, vy + 20, BLUE);
     T.pause(150);
     T.lbl('m=1 400 kg', 96, vy - 54, BLUE);
     T.lbl('µ=0,90', 300, vy + 64, BLUE);
@@ -1021,7 +1039,7 @@
       [['högst µ gånger framhjulens']],
       [['normalkraft, halva tyngden.']]
     ]));
-    T.str('a) Friktionen ger hela bilen dess acceleration', padL, y, null, 0.62);
+    T.str('Friktionen på framhjulen accelererar hela bilen', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     var x0 = T.str('m·a=µ·', padL, y);
@@ -1085,7 +1103,10 @@
       [['med konstant acceleration, så']],
       [['farten växer som a·t.']]
     ]));
-    T.str('b) Konstant acceleration från stillastående', padL, y, null, 0.62);
+    T.str('b)', padL, y);
+    T.pause(200);
+    y += 1.6 * F;
+    T.str('Konstant acceleration från stillastående', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     var xb = T.str('v=a·t⟺t=', padL, y);
@@ -1100,7 +1121,7 @@
     ]));
     klam = valueBracket(T.acts, [
       'v=100 km/h=27,777... m/s',
-      'a=4,419 m/s^2 (från a)'
+      'a=4,419 m/s^2'
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;

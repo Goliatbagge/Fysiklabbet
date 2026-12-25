@@ -1,28 +1,28 @@
 <!DOCTYPE html>
 <html lang="sv">
-  <head>
-    <meta charset="UTF-8" />
+<head>
+    <meta charset="UTF-8">
     <script src="i18n.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Värmeflöde — Fysiklabbet</title>
-    <meta name="description" content="Kroppen alstrar ca 100 W som måste bort. Se hur värmeflödet från huden beror på lufttemperaturen — och varför 22 °C känns lagom men 36 °C känns hett.">
+    <meta name="description" content="När du är i vila frigör kroppen ungefär 100 W ur maten. Ändra temperaturen i rummet och se hur mycket värme som går från huden, och varför 21 °C känns lagom men 36 °C känns hett.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-varme-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Värmeflöde — Fysik nivå 1">
-    <meta property="og:description" content="Kroppen alstrar ca 100 W som måste bort. Se hur värmeflödet från huden beror på lufttemperaturen — och varför 22 °C känns lagom men 36 °C känns hett.">
+    <meta property="og:description" content="När du är i vila frigör kroppen ungefär 100 W ur maten. Ändra temperaturen i rummet och se hur mycket värme som går från huden, och varför 21 °C känns lagom men 36 °C känns hett.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-varme-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Värmeflöde — Fysik nivå 1">
-    <meta name="twitter:description" content="Kroppen alstrar ca 100 W som måste bort. Se hur värmeflödet från huden beror på lufttemperaturen — och varför 22 °C känns lagom men 36 °C känns hett.">
+    <meta name="twitter:description" content="När du är i vila frigör kroppen ungefär 100 W ur maten. Ändra temperaturen i rummet och se hur mycket värme som går från huden, och varför 21 °C känns lagom men 36 °C känns hett.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -30,1183 +30,132 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Poppins', 'Google Sans', 'Segoe UI', 'Roboto', 'sans-serif'],
-            }
-          }
-        }
-      }
-    </script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
     <style>
-      body {
-        background: var(--lab-bg);
-        font-family: 'Poppins', sans-serif;
-      }
-
-      /* Papperskort (kontrollpanel m.m.) — cream med ram, enligt
-         Laborans-designsystemet */
-      .glass-card {
-        background: var(--lab-bg);
-        border: 1px solid var(--lab-line-strong);
-        border-radius: 12px;
-      }
-
-      /* Simulation container – papper med tunn ram */
-      .sim-wrapper {
-        background: var(--lab-bg);
-        border: 1px solid var(--lab-line-strong);
-        border-radius: 4px;
-        overflow: hidden;
-      }
-
-      /* Overlay-labels ovanpå SVG — vita kort på papper */
-      .overlay-label {
-        background: rgba(255, 255, 255, 0.92);
-        border: 1px solid var(--lab-line-strong);
-        border-radius: 8px;
-        color: var(--lab-ink);
-        box-shadow: 0 2px 8px rgba(15, 22, 32, 0.08);
-      }
-      .overlay-label .ol-title {
-        display: block;
-        font-size: 10px;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        font-weight: 600;
-        color: var(--lab-ink-muted);
-        margin-bottom: 2px;
-      }
-      .overlay-label .ol-value {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 22px;
-        font-weight: 600;
-        line-height: 1.25;
-        color: var(--lab-ink);
-      }
-      .overlay-label .ol-sub {
-        font-size: 11px;
-        color: var(--lab-ink-muted);
-      }
-
-      /* Statusrad / värmebalansmätare — papperskort */
-      .status-bar {
-        background: var(--lab-bg);
-        border: 1px solid var(--lab-line-strong);
-        border-radius: 12px;
-        color: var(--lab-ink);
-      }
-
-      .meter-track {
-        position: relative;
-        height: 10px;
-        border-radius: 5px;
-        background: rgba(15, 22, 32, 0.10);
-        overflow: hidden;
-      }
-      .meter-fill {
-        height: 100%;
-        border-radius: 5px;
-        transition: width 0.18s ease-out;
-      }
-      .meter-mark {
-        position: absolute;
-        top: -3px;
-        bottom: -3px;
-        width: 0;
-        border-left: 2px dashed rgba(180, 83, 9, 0.9);
-      }
-      .meter-label {
-        font-size: 11.5px;
-        letter-spacing: 0.02em;
-        color: var(--lab-ink-soft);
-      }
-      .meter-value {
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 12.5px;
-        font-weight: 600;
-        white-space: nowrap;
-      }
-
-      /* Formelkort i headern: P_netto = P_ut − P_in med ord-etiketter */
-      .formel-kort {
-        display: inline-flex;
-        align-items: flex-end;
-        gap: 12px;
-        background: rgba(255, 255, 255, 0.75);
-        border: 1px solid var(--lab-line-strong);
-        border-radius: 10px;
-        padding: 12px 22px 14px;
-        color: var(--lab-ink);
-      }
-      .formel-kort .fvar {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1px;
-      }
-      .formel-kort .flbl {
-        font-size: 9.5px;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        font-weight: 600;
-        color: var(--lab-ink-muted);
-        white-space: nowrap;
-      }
-      .formel-kort .fsym {
-        font-size: 21px;
-        line-height: 1.15;
-      }
-      .formel-kort .fsym sub {
-        font-size: 12px;
-        font-style: normal;
-      }
-      .formel-kort .fop {
-        font-size: 21px;
-        line-height: 1.15;
-        padding-bottom: 1px;
-      }
-
-      /* Textfärgs-hjälpklasser (svart text är grundprincipen på papper) */
-      .t-ink   { color: var(--lab-ink); }
-      .t-soft  { color: var(--lab-ink-soft); }
-      .t-muted { color: var(--lab-ink-muted); }
-
-      /* Mobil: scenen är bara ~195 px hög — kompakta overlay-korten så de
-         inte täcker rummet */
-      @media (max-width: 600px) {
-        .overlay-label {
-          font-size: 10px !important;
-          padding: 5px 7px !important;
-          min-width: 0 !important;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .overlay-label .ol-value {
-          font-size: 14px !important;
-          line-height: 1.2 !important;
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
+                text-align: center; max-width: 150px; }
+        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+
+        .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
+                    flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
+        .num-in { width: 50px; padding: 2px 6px; border-radius: 6px;
+                  border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                  background: var(--lab-bg, #f3eee4);
+                  font-family: 'JetBrains Mono', monospace; font-weight: 600;
+                  font-size: 13px; text-align: right; }
+        .num-in:disabled { opacity: 0.55; }
+        .num-in:focus { outline: none; border-color: var(--lab-accent, #c8324a);
+                        box-shadow: 0 0 0 2px rgba(200,50,74,0.15); }
+        .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
+                    font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
+        /* Scen och panel sida vid sida; försöken och gissa-läget under scenen */
+        .sim-rutnat { display: flex; flex-direction: column; gap: 20px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
         }
-        .overlay-label .ol-title { font-size: 8.5px !important; }
-        .overlay-label .ol-sub   { font-size: 8.5px !important; }
-        .overlay-label.top-4 { top: 6px !important; }
-        .overlay-label.left-4 { left: 6px !important; }
-        .overlay-label.right-4 { right: 6px !important; }
-        .overlay-label.left-1\/2 {
-          top: auto !important;
-          bottom: 6px !important;
+
+        /* Scenen: en svg med egen proportion (900 × 520). Mobilen (sektion 8 i
+           styles-laborans-sim.css) dockar verktygen under den. */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 900 / 520;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: #f3eee4;
         }
-        /* Scenens sifferetiketter blir bara ~7 px höga på en 390 px-skärm.
-           Samma siffror står i värmebalansmätaren direkt under scenen,
-           så de döljs här. */
-        .scene-flow-label { display: none !important; }
-      }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
+        }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; }
 
-      /* Info-ruta — cream med accentkant vänster (explanation-box-mönstret) */
-      .info-box {
-        background: var(--lab-bg);
-        border: 1px solid var(--lab-line);
-        border-left: 3px solid var(--lab-accent);
-        border-radius: 10px;
-      }
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 34px 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
+            max-width: 230px;
+        }
+        .scene-toggles .st-title {
+            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
+        }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles .st-actions {
+            display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
 
-      /* Radioknapps-kort: papper inaktiv, accent-markerad aktiv */
-      .radio-option {
-        display: flex;
-        align-items: center;
-        padding: 0.75rem;
-        border-radius: 10px;
-        border: 2px solid;
-        cursor: pointer;
-        transition: all 0.2s;
-        color: var(--lab-ink);
-      }
-      .radio-option-active {
-        border-color: rgba(200, 50, 74, 0.55);
-        background: rgba(200, 50, 74, 0.07);
-      }
-      .radio-option-inactive {
-        border-color: var(--lab-line-strong);
-        background: rgba(255, 255, 255, 0.55);
-      }
-      .radio-option-inactive:hover {
-        border-color: rgba(15, 22, 32, 0.4);
-      }
+        /* Färdiga försök */
+        .forsok-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok {
+            text-align: left; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
+        }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; opacity: 0.85; }
+        .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
 
-      input[type="radio"] {
-        accent-color: var(--lab-accent);
-        width: 18px;
-        height: 18px;
-        cursor: pointer;
-        flex-shrink: 0;
-      }
-      input[type="checkbox"].lab-checkbox {
-        accent-color: var(--lab-accent);
-        width: 17px;
-        height: 17px;
-        cursor: pointer;
-        flex-shrink: 0;
-      }
+        .rn-panel .st-slider-top { display: flex; justify-content: space-between; align-items: center; color: var(--lab-ink); }
+        .rn-panel .st-slider input[type="range"] { width: 100%; margin-top: 8px; }
+        .forsok.vald { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
 
-      /* Fullskärm: visningsval uppe till höger och temperaturglidaren
-         uppe till vänster */
-      .scene-toggles {
-        position: absolute; top: 132px; right: 14px; z-index: 6;
-        background: rgba(246,242,234,0.94);
-        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-        border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-        border-radius: 10px; padding: 9px 13px;
-        display: flex; flex-direction: column; gap: 3px;
-        box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-        max-width: 250px;
-      }
-      .scene-toggles .st-title {
-        font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-        color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
-      }
-      .scene-toggles .st-title.mt { margin-top: 7px; }
-      .scene-toggles label {
-        display: flex; align-items: center; gap: 7px; cursor: pointer;
-        font-size: 13px; color: var(--lab-ink, #0f1620);
-      }
-      .scene-toggles input {
-        width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
-      }
-      /* Omgivningsetiketten flyttad under fullskärmsknappen (krockar annars
-         med knappen uppe till vänster) */
-      .overlay-label.ol-env { top: 60px; left: 14px; }
-      @media (max-width: 600px) {
-        .overlay-label.ol-env { top: 6px !important; left: 46px !important; }
-      }
+        /* Energistaplarna: skalan går till 500 W, strecket är vid 100 W */
+        .stapel-rad { position: relative; height: 12px; border-radius: 4px; background: rgba(15,22,32,0.10); }
+        .stapel-rad > div { height: 100%; border-radius: 4px; }
+        .stapel-mark { position: absolute; left: 20%; top: -3px; bottom: -3px; border-left: 2px dashed rgba(15,22,32,0.55); }
 
-      .fs-sliders {
-        position: absolute; top: 168px; left: 14px; z-index: 6;
-        width: 300px; max-width: 44vw;
-        background: rgba(246,242,234,0.94);
-        -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-        border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-        border-radius: 10px; padding: 11px 13px; color: var(--lab-ink, #0f1620);
-        box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-      }
-      .fs-sliders .fs-sliders-title {
-        font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase;
-        color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 8px;
-      }
-      .fs-sliders .fs-sliders-value {
-        font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600;
-        white-space: nowrap; color: var(--lab-ink, #0f1620);
-      }
-
-      @keyframes flowPulse {
-        0%, 100% { opacity: 1; }
-        50%      { opacity: 0.78; }
-      }
-      .flow-anim { animation: flowPulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
+        /* Formelkortet ryms på en telefon: tätare rad och mindre etiketter */
+        @media (max-width: 480px) {
+            .fk-rader > div { column-gap: 6px !important; }
+            .fk-rader .flbl { font-size: 9px; letter-spacing: 0.02em; }
+        }
     </style>
-    <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
-  }
-}
-</script>
-    <script type="module">
-      import React, { useState, useEffect, useRef } from 'react';
-      import ReactDOM from 'react-dom/client';
-      import { Thermometer, MoveHorizontal, Info } from 'lucide-react';
-
-      // =====================================================================
-      // FYSIKALISK MODELL — kroppens värmebalans i vila
-      // ---------------------------------------------------------------------
-      // 1. Ämnesomsättningen alstrar hela tiden värme. En vuxen i vila
-      //    motsvarar ett element på ca 100 W (80–100 W). Termodynamikens
-      //    första huvudsats kräver att exakt lika mycket värme lämnar kroppen,
-      //    annars ändras kroppstemperaturen.
-      //
-      // 2. Det är HUDENS YTA som växlar värme med rummet, inte kärnan.
-      //    Huden håller ca 33 °C medan kärnan håller 37 °C.
-      //
-      // 3. Värmeutbytet med rummet är DUBBELRIKTAT. Allt som är varmare än
-      //    absoluta nollpunkten strålar värme, så rummet strålar hela tiden
-      //    in värme mot kroppen — samtidigt som huden strålar ut. Båda
-      //    bruttoflödena modelleras Stefan–Boltzmann-mässigt som C · T⁴
-      //    (T i kelvin), med konstanten C kalibrerad så att NETTOT
-      //
-      //        P_netto = C · (T_hud⁴ − T_luft⁴)
-      //
-      //    blir precis 100 W vid 22 °C — då råder termisk komfort.
-      //    (Konvektionen bakas in i samma konstant; en klädd person i
-      //    stillastående luft. Bruttoflödena hamnar då på realistiska
-      //    ~700 W ut och ~600 W in.)
-      //
-      // 4. Räcker inte den passiva avgivningen måste resten bort genom
-      //    AVDUNSTNING (svettning). Är luften varmare än huden vänder
-      //    nettoflödet helt: värme strömmar IN i kroppen och bara
-      //    avdunstning kyler.
-      //
-      // 5. Upplevelsen styrs av balansen P_netto − P_metabol, inte av om
-      //    luften är kallare än kroppens 37 °C. Därför känns 36 °C hett.
-      // =====================================================================
-
-      const T_HUD = 33;                        // °C — hudens yttemperatur i vila
-      const T_KARNA = 37;                      // °C — kroppens kärntemperatur
-      const P_METABOL = 100;                   // W  — värmeeffekt i vila
-      const T_KOMFORT = 22;                    // °C — lufttemperatur för komfort
-
-      const K4 = (c) => Math.pow(c + 273.15, 4);           // (T i kelvin)⁴
-      const C_STR = P_METABOL / (K4(T_HUD) - K4(T_KOMFORT)); // ≈ 8,4·10⁻⁸ W/K⁴
-
-      const P_UT_STRAL = C_STR * K4(T_HUD);    // ≈ 730 W — konstant (huden 33 °C)
-      const stralIn = (tAir) => C_STR * K4(tAir);
-
-      const T_MIN = -20;                       // °C — glidarens ändlägen
-      const T_MAX = 50;
-
-      // ===== UTILS =====
-      const NB = ' ';                     // hårt mellanslag
-      const MINUS = '−';                  // äkta minustecken
-      // Översättning (i18n.js): tr('Text {x}', {x}) — svenska utan I18N
-      const tr = (s, v) => window.I18N ? I18N.t(s, v)
-        : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m));
-
-      const kelvin = (c) => Math.round(c + 273.15);
-
-      const fmtC = (c) => {
-        const r = Math.round(c);
-        return (r < 0 ? MINUS : '') + Math.abs(r) + NB + '°C';
-      };
-
-      const fmtW = (w) => {
-        const r = Math.round(w);
-        if (r === 0) return '0' + NB + 'W';
-        return (r < 0 ? MINUS : '') + Math.abs(r) + NB + 'W';
-      };
-
-      // Bruttoflödena är modellvärden — avrunda till tiotal W
-      const fmtW10 = (w) => {
-        const r = Math.round(w / 10) * 10;
-        if (r === 0) return '0' + NB + 'W';
-        return (r < 0 ? MINUS : '') + Math.abs(r) + NB + 'W';
-      };
-
-      // Nettoflöde ut från huden (positivt = ut, negativt = in i kroppen)
-      const heatOut = (tAir) => P_UT_STRAL - stralIn(tAir);
-
-      // Pillängder. Bruttopilarna ("alla"-läget) är STRIKT proportionella
-      // mot effekten så att ut- och in-pilen kan jämföras med ögat.
-      const lenGross = (p) => 0.19 * Math.abs(p);
-      // Nettopilarna ("balans"-läget) är proportionella i det normala
-      // spannet och mättas mjukt först vid extremkyla.
-      const lenNet = (p) => 260 * Math.tanh(Math.abs(p) * 0.9 / 260);
-
-      // Upplevelsen bestäms av balansen mellan avgiven och alstrad värme.
-      const sensation = (balans) => {
-        if (balans > 100) return {
-          text: 'MYCKET KALLT', tone: '#1e3a8a',
-          why: 'Du förlorar långt mer värme än kroppen hinner alstra.'
-        };
-        if (balans > 39) return {
-          text: 'KALLT', tone: '#1d4ed8',
-          why: 'Värmeförlusten är mycket större än värmeproduktionen.'
-        };
-        if (balans > 9) return {
-          text: 'SVALT', tone: '#2563eb',
-          why: 'Du gör dig av med lite mer värme än du alstrar.'
-        };
-        if (balans >= -9) return {
-          text: 'BEHAGLIGT', tone: '#15803d',
-          why: 'Du gör dig av med precis så mycket värme som du alstrar.'
-        };
-        if (balans >= -39) return {
-          text: 'VARMT', tone: '#c2410c',
-          why: 'Du blir inte av med all värme — resten måste svettas bort.'
-        };
-        if (balans >= -94) return {
-          text: 'MYCKET VARMT', tone: '#c8324a',
-          why: 'Nästan ingen värme lämnar huden passivt. Du svettas mycket.'
-        };
-        return {
-          text: 'HETT', tone: '#991b1b',
-          why: 'Luften är varmare än huden, så värme strömmar in i kroppen. Bara avdunstning kyler.'
-        };
-      };
-
-      // ===== FÄRGER (mörka nog för ljus pappersbakgrund) =====
-      const COL = {
-        ut: '#c8324a',       // värme som strålar ut från huden
-        in: '#c2410c',       // värme som strålar in från rummet
-        metabol: '#b45309',  // kroppens egen värmeproduktion
-        metabolGlow: '#f59e0b',
-        referens: '#b45309', // streckad referenspil = det som måste bort
-        svett: '#0e7490',    // avdunstning
-        overskott: '#2563eb' // överskottet som kyler ner dig
-      };
-
-      // ===== COMPONENT: FLOW ARROW (vågrät) =====
-      // Pekar från (xTail, y) till (xTip, y). Skaftet slutar vid huvudets
-      // bas; fast huvudstorlek — det är LÄNGDEN som bär informationen.
-      const FlowArrow = ({ xTail, xTip, y, color, dashed = false, animate = true }) => {
-        const len = Math.abs(xTip - xTail);
-        if (len < 14) return null;
-        const dir = xTip > xTail ? 1 : -1;
-        const headL = Math.min(20, Math.max(13, len * 0.35));
-        const headW = 11;
-        const baseX = xTip - dir * headL;
-        return React.createElement('g', {
-          className: animate && !dashed ? 'flow-anim' : undefined
-        },
-          React.createElement('line', {
-            x1: xTail, y1: y, x2: baseX, y2: y,
-            stroke: color,
-            strokeWidth: dashed ? 3 : 12,
-            strokeLinecap: 'butt',
-            strokeDasharray: dashed ? '8 6' : undefined
-          }),
-          React.createElement('polygon', {
-            points: `${baseX},${y - headW} ${xTip},${y} ${baseX},${y + headW}`,
-            fill: dashed ? 'none' : color,
-            stroke: dashed ? color : 'none',
-            strokeWidth: dashed ? 2.4 : 0,
-            strokeLinejoin: 'round'
-          })
-        );
-      };
-
-      // ===== COMPONENT: EVAPORATION ARROW (uppåt) =====
-      const EvapArrow = ({ x, yBase, len, color }) => {
-        if (len < 14) return null;
-        const tipY = yBase - len;
-        const headY = tipY + 11;
-        return React.createElement('g', { className: 'flow-anim' },
-          React.createElement('line', {
-            x1: x, y1: yBase, x2: x, y2: headY,
-            stroke: color, strokeWidth: 5, strokeLinecap: 'butt'
-          }),
-          React.createElement('polygon', {
-            points: `${x - 7.5},${headY} ${x},${tipY} ${x + 7.5},${headY}`,
-            fill: color
-          })
-        );
-      };
-
-      // ===== SCENENS REKVISITA =====
-      const el = React.createElement;
-
-      // Människa: klädd figur (t-shirt + byxor), ritad med omsorg.
-      // Fötterna står på golvet (lokal y = 100 ⇒ global y = 350).
-      // Siluetten håller sig inom |x| ≲ 31 så att flödespilarna
-      // (fäste vid ±40) aldrig ligger på armarna.
-      const Person = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
-        // Skugga på golvet
-        el('ellipse', { cx: 0, cy: 101, rx: 46, ry: 6, fill: 'rgba(15,22,32,0.10)' }),
-        // Byxor
-        el('path', {
-          d: 'M -19 12 L -21.5 86 Q -21.5 91 -17 91 L -7.5 91 Q -4.5 91 -4.3 87 L -1.5 38 L 1.5 38 L 4.3 87 Q 4.5 91 7.5 91 L 17 91 Q 21.5 91 21.5 86 L 19 12 Z',
-          fill: '#3f4a5c'
-        }),
-        // Skor
-        el('path', { d: 'M -22 91 L -5 91 L -5 98 Q -5 100 -8 100 L -20 100 Q -24 100 -24 96 Q -24 92 -22 91 Z', fill: '#2a2f3a' }),
-        el('path', { d: 'M 22 91 L 5 91 L 5 98 Q 5 100 8 100 L 20 100 Q 24 100 24 96 Q 24 92 22 91 Z', fill: '#2a2f3a' }),
-        // Armar (hud) — från ärmslut ner till händerna
-        el('path', { d: 'M -25 -12 Q -28 10 -26.5 30', fill: 'none', stroke: '#d4a37c', strokeWidth: 9, strokeLinecap: 'round' }),
-        el('path', { d: 'M 25 -12 Q 28 10 26.5 30', fill: 'none', stroke: '#d4a37c', strokeWidth: 9, strokeLinecap: 'round' }),
-        el('circle', { cx: -26.5, cy: 34, r: 5.2, fill: '#d4a37c' }),
-        el('circle', { cx: 26.5, cy: 34, r: 5.2, fill: '#d4a37c' }),
-        // Hals
-        el('rect', { x: -6.5, y: -58, width: 13, height: 10, fill: '#c99a70' }),
-        // T-shirt (axlar, korta ärmar, midja)
-        el('path', {
-          d: 'M 0 -52 C -13 -52 -23 -48 -25.5 -40 L -30 -14 Q -30.5 -9 -26 -8.5 L -20.5 -8 L -20.5 8 Q -20.5 15 -13 15 L 13 15 Q 20.5 15 20.5 8 L 20.5 -8 L 26 -8.5 Q 30.5 -9 30 -14 L 25.5 -40 C 23 -48 13 -52 0 -52 Z',
-          fill: '#6b7a8f'
-        }),
-        // Halsringning
-        el('path', { d: 'M -8 -51 Q 0 -45 8 -51', fill: 'none', stroke: '#59687c', strokeWidth: 2.5, strokeLinecap: 'round' }),
-        // Huvud
-        el('circle', { cx: 0, cy: -74, r: 20, fill: '#d4a37c', stroke: 'rgba(90,60,35,0.35)', strokeWidth: 1.4 }),
-        // Hår
-        el('path', {
-          d: 'M -20 -74 A 20 20 0 0 1 20 -74 L 20 -71 Q 12 -82 0 -81.5 Q -13 -81 -20 -68 Z',
-          fill: '#4a3426'
-        })
-      );
-
-      // Krukväxt i terrakottakruka
-      const Plant = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
-        el('ellipse', { cx: 0, cy: 93, rx: 27, ry: 5, fill: 'rgba(15,22,32,0.10)' }),
-        // Stjälkar
-        el('path', { d: 'M 0 40 C -6 10 -16 -8 -28 -22', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
-        el('path', { d: 'M 0 40 C 2 8 1 -14 0 -34', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
-        el('path', { d: 'M 0 40 C 6 14 15 -2 26 -14', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
-        // Blad (två gröna toner + tunn nerv)
-        el('g', { transform: 'rotate(-38 -28 -22)' },
-          el('ellipse', { cx: -28, cy: -22, rx: 15, ry: 8.5, fill: '#4c8f57' }),
-          el('line', { x1: -41, y1: -22, x2: -15, y2: -22, stroke: '#3c7847', strokeWidth: 1.2 })
-        ),
-        el('g', { transform: 'rotate(-90 0 -36)' },
-          el('ellipse', { cx: 0, cy: -36, rx: 14, ry: 8, fill: '#3c7847' }),
-          el('line', { x1: -12, y1: -36, x2: 12, y2: -36, stroke: '#2f5f39', strokeWidth: 1.2 })
-        ),
-        el('g', { transform: 'rotate(30 26 -14)' },
-          el('ellipse', { cx: 26, cy: -14, rx: 14, ry: 8, fill: '#4c8f57' }),
-          el('line', { x1: 14, y1: -14, x2: 38, y2: -14, stroke: '#3c7847', strokeWidth: 1.2 })
-        ),
-        el('g', { transform: 'rotate(-15 -14 6)' },
-          el('ellipse', { cx: -14, cy: 6, rx: 10, ry: 6, fill: '#5a9e64' }),
-          el('line', { x1: -23, y1: 6, x2: -5, y2: 6, stroke: '#3c7847', strokeWidth: 1 })
-        ),
-        el('g', { transform: 'rotate(18 12 2)' },
-          el('ellipse', { cx: 12, cy: 2, rx: 10, ry: 6, fill: '#5a9e64' }),
-          el('line', { x1: 3, y1: 2, x2: 21, y2: 2, stroke: '#3c7847', strokeWidth: 1 })
-        ),
-        // Kruka med fat och rand
-        el('path', { d: 'M -21 44 L 21 44 L 16 88 Q 15.4 92 11 92 L -11 92 Q -15.4 92 -16 88 Z', fill: '#b06a3e', stroke: 'rgba(80,45,20,0.35)', strokeWidth: 1.2 }),
-        el('rect', { x: -25, y: 36, width: 50, height: 10, rx: 3.5, fill: '#9a5a34', stroke: 'rgba(80,45,20,0.35)', strokeWidth: 1.2 }),
-        el('line', { x1: -18.5, y1: 62, x2: 18.5, y2: 62, stroke: 'rgba(80,45,20,0.22)', strokeWidth: 2 })
-      );
-
-      // Trästol
-      const Chair = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
-        el('ellipse', { cx: 0, cy: 71, rx: 42, ry: 6, fill: 'rgba(15,22,32,0.10)' }),
-        // Ben
-        el('rect', { x: -33, y: 0, width: 6.5, height: 70, rx: 2.5, fill: '#7c4e2c' }),
-        el('rect', { x: 26.5, y: 0, width: 6.5, height: 70, rx: 2.5, fill: '#7c4e2c' }),
-        // Tvärslå mellan benen
-        el('rect', { x: -30, y: 38, width: 60, height: 5, rx: 2, fill: '#6f4527' }),
-        // Ryggstöd: två stolpar, överliggare och mittslat
-        el('rect', { x: -33, y: -56, width: 6.5, height: 52, rx: 2.5, fill: '#8a5a36' }),
-        el('rect', { x: 26.5, y: -56, width: 6.5, height: 52, rx: 2.5, fill: '#8a5a36' }),
-        el('rect', { x: -35, y: -62, width: 70, height: 9.5, rx: 4.5, fill: '#8a5a36', stroke: 'rgba(60,35,15,0.3)', strokeWidth: 1 }),
-        el('rect', { x: -29, y: -37, width: 58, height: 6.5, rx: 3, fill: '#8a5a36' }),
-        // Sits
-        el('rect', { x: -39, y: -7, width: 78, height: 9, rx: 4, fill: '#9a6a40', stroke: 'rgba(60,35,15,0.3)', strokeWidth: 1 })
-      );
-
-      // ===== COMPONENT: SIMULATION CANVAS =====
-      const SimulationCanvas = ({ tAir, mode, showSensation,
-                                  sceneRef, isFullscreen, onToggleFullscreen,
-                                  onTempChange, onModeChange, onToggleSensation }) => {
-
-        const pIn = stralIn(tAir);                               // W brutto in
-        const pOut = heatOut(tAir);                              // W netto, + = ut
-        const pSvett = Math.max(0, P_METABOL - pOut);            // W som måste avdunsta
-        const balans = pOut - P_METABOL;                         // + = du kyls ner
-        const sens = sensation(balans);
-
-        const CENTER_X = 400;
-        const CENTER_Y = 250;
-        // Flödespilarnas fästpunkter: strax utanför kroppens siluett
-        const EDGE_R = 440;
-        const EDGE_L = 360;
-        const Y_UT = 208;    // utpilarnas höjd (bröstkorg)
-        const Y_IN = 268;    // inpilarnas höjd (höft)
-
-        const flowColor = pOut >= 0 ? COL.ut : COL.in;
-        const lUt = lenGross(P_UT_STRAL);
-        const lIn = lenGross(pIn);
-        const lNet = lenNet(pOut);
-        const lRef = lenNet(P_METABOL);
-
-        // Avdunstningens pillängd. Taket är satt så att pilspetsarna alltid
-        // stannar UNDER upplevelse-kortet i scenens överkant (tips ≥ y 128).
-        const evapLen = pSvett > 0 ? Math.min(66, 14 + 40 * pSvett / P_METABOL) : 0;
-
-        // Rummets ton: svalt blått under 22 °C, varm ton över — subtil på papper
-        const tint = tAir < T_KOMFORT
-          ? { color: '#3b82f6', op: Math.min(0.11, (T_KOMFORT - tAir) * 0.0026) }
-          : { color: '#ef4444', op: Math.min(0.10, (tAir - T_KOMFORT) * 0.0036) };
-
-        // Fullskärmsknapp (kanonisk ikon, global .fs-btn-stil)
-        const fsIconPaths = isFullscreen
-          ? ["M9 3v6H3", "M15 21v-6h6", "M21 9h-6V3", "M3 15h6v6"]
-          : ["M3 9V3h6", "M21 9V3h-6", "M3 15v6h6", "M21 15v6h-6"];
-
-        const fsBtn = React.createElement('button', {
-          className: 'fs-btn',
-          onClick: onToggleFullscreen,
-          'aria-label': 'Fullskärm',
-          title: isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'
-        },
-          React.createElement('svg', {
-            width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none',
-            stroke: 'currentColor', strokeWidth: 2.2,
-            strokeLinecap: 'round', strokeLinejoin: 'round'
-          }, fsIconPaths.map((d, i) => React.createElement('path', { key: i, d: d })))
-        );
-
-        // Fullskärm: kryssruta + radioknappar uppe till höger
-        const fsToggles = isFullscreen && React.createElement('div', { className: 'scene-toggles' },
-          React.createElement('div', { className: 'st-title' }, 'Visa'),
-          React.createElement('label', null,
-            React.createElement('input', {
-              type: 'checkbox', checked: showSensation,
-              onChange: (e) => onToggleSensation(e.target.checked)
-            }),
-            React.createElement('span', null, 'Visa upplevelse')
-          ),
-          React.createElement('div', { className: 'st-title mt' }, 'Visningsläge'),
-          React.createElement('label', null,
-            React.createElement('input', {
-              type: 'radio', name: 'mode-fs', checked: mode === 'alla',
-              onChange: () => onModeChange('alla')
-            }),
-            React.createElement('span', null, 'Alla värmeflöden')
-          ),
-          React.createElement('label', null,
-            React.createElement('input', {
-              type: 'radio', name: 'mode-fs', checked: mode === 'balans',
-              onChange: () => onModeChange('balans')
-            }),
-            React.createElement('span', null, 'Alstrat mot avgivet')
-          )
-        );
-
-        // Fullskärm: temperaturglidaren direkt synlig uppe till vänster
-        const fsSliders = isFullscreen && React.createElement('div', { className: 'fs-sliders' },
-          React.createElement('div', { className: 'fs-sliders-title' }, 'Luftens temperatur'),
-          React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: 10 } },
-            React.createElement('input', {
-              type: 'range', min: String(T_MIN), max: String(T_MAX), step: '1',
-              value: tAir, onChange: onTempChange,
-              style: { flex: 1 },
-              'aria-label': 'Luftens temperatur'
-            }),
-            React.createElement('span', { className: 'fs-sliders-value' },
-              fmtC(tAir) + ' (' + kelvin(tAir) + NB + 'K)'
-            )
-          )
-        );
-
-        return React.createElement('div', {
-          className: "sim-wrapper scene-wrap w-full relative",
-          style: { aspectRatio: '2 / 1', userSelect: 'none' },
-          'data-theme': 'ljusPapper',
-          ref: sceneRef
-        },
-          // SVG
-          React.createElement('svg', {
-            className: "w-full h-full",
-            viewBox: "0 0 800 400",
-            xmlns: "http://www.w3.org/2000/svg"
-          },
-            React.createElement('defs', null,
-              React.createElement('linearGradient', { id: "paperGrad", x1: "0", y1: "0", x2: "0", y2: "1" },
-                React.createElement('stop', { offset: "0%", stopColor: "#f7f2e8" }),
-                React.createElement('stop', { offset: "100%", stopColor: "#efe8d8" })
-              ),
-              React.createElement('linearGradient', { id: "floorGrad", x1: "0", y1: "0", x2: "0", y2: "1" },
-                React.createElement('stop', { offset: "0%", stopColor: "#e2d8c2" }),
-                React.createElement('stop', { offset: "100%", stopColor: "#d5c9ae" })
-              ),
-              React.createElement('radialGradient', { id: "metabolGlow" },
-                React.createElement('stop', { offset: "0%", stopColor: COL.metabolGlow, stopOpacity: "0.45" }),
-                React.createElement('stop', { offset: "55%", stopColor: COL.metabolGlow, stopOpacity: "0.16" }),
-                React.createElement('stop', { offset: "100%", stopColor: COL.metabolGlow, stopOpacity: "0" })
-              )
-            ),
-
-            // Papper + golv
-            React.createElement('rect', { x: "0", y: "0", width: "800", height: "400", fill: "url(#paperGrad)" }),
-            React.createElement('rect', { x: "0", y: "350", width: "800", height: "50", fill: "url(#floorGrad)" }),
-            React.createElement('line', {
-              x1: "0", y1: "350", x2: "800", y2: "350",
-              stroke: "rgba(15, 22, 32, 0.25)", strokeWidth: "1.2"
-            }),
-            // Golvbrädor – subtila (ingen i x = 400, där metabolism-etiketten står)
-            React.createElement('line', { x1: "110", y1: "350", x2: "70", y2: "400", stroke: "rgba(15, 22, 32, 0.08)", strokeWidth: "1" }),
-            React.createElement('line', { x1: "255", y1: "350", x2: "230", y2: "400", stroke: "rgba(15, 22, 32, 0.08)", strokeWidth: "1" }),
-            React.createElement('line', { x1: "545", y1: "350", x2: "570", y2: "400", stroke: "rgba(15, 22, 32, 0.08)", strokeWidth: "1" }),
-            React.createElement('line', { x1: "690", y1: "350", x2: "730", y2: "400", stroke: "rgba(15, 22, 32, 0.08)", strokeWidth: "1" }),
-            // Golvsockel
-            React.createElement('line', {
-              x1: "0", y1: "336", x2: "800", y2: "336",
-              stroke: "rgba(15, 22, 32, 0.10)", strokeWidth: "1"
-            }),
-
-            // Rummets temperaturton
-            React.createElement('rect', {
-              x: "0", y: "0", width: "800", height: "400",
-              fill: tint.color, opacity: tint.op, style: { pointerEvents: 'none' }
-            }),
-
-            // Rekvisita
-            React.createElement(Plant, { cx: 85, cy: 260 }),
-            React.createElement(Chair, { cx: 705, cy: 280 }),
-
-            // Kroppens egen värmeproduktion – glöd i bålen (alltid närvarande)
-            React.createElement('ellipse', {
-              cx: CENTER_X, cy: CENTER_Y - 5, rx: "78", ry: "96",
-              fill: "url(#metabolGlow)", style: { pointerEvents: 'none' }
-            }),
-
-            React.createElement(Person, { cx: CENTER_X, cy: CENTER_Y }),
-
-            // ---------- LÄGE: ALLA VÄRMEFLÖDEN ----------
-            mode === 'alla' && React.createElement(React.Fragment, null,
-              // Strålning UT från huden (konstant ~730 W) — båda sidor
-              React.createElement(FlowArrow, { xTail: EDGE_R, xTip: EDGE_R + lUt, y: Y_UT, color: COL.ut }),
-              React.createElement(FlowArrow, { xTail: EDGE_L, xTip: EDGE_L - lUt, y: Y_UT, color: COL.ut }),
-
-              // Strålning IN från rummet (växer med T⁴) — båda sidor
-              React.createElement(FlowArrow, { xTail: EDGE_R + lIn, xTip: EDGE_R, y: Y_IN, color: COL.in }),
-              React.createElement(FlowArrow, { xTail: EDGE_L - lIn, xTip: EDGE_L, y: Y_IN, color: COL.in }),
-
-              // Avdunstning (svett) – uppåt, vid sidan om huvudet. Foten ligger
-              // i axelhöjd (y = 194) så pilarna aldrig nuddar utpilarna (y ≥ 202).
-              React.createElement(EvapArrow, { x: 336, yBase: 194, len: evapLen, color: COL.svett }),
-              React.createElement(EvapArrow, { x: 464, yBase: 194, len: evapLen, color: COL.svett }),
-
-              // Etiketter — i fri yta till vänster om pilarna (växten är låg).
-              // Ut-etiketten ligger UNDER sin pil: ytan ovanför täcks av
-              // "Luften i rummet"-kortet (HTML-overlay uppe till vänster).
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "345", y: "236", textAnchor: "end", fill: COL.ut, fontSize: "15",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, tr('Huden strålar ut ≈ {p}', { p: fmtW10(P_UT_STRAL) })),
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "345", y: "298", textAnchor: "end", fill: COL.in, fontSize: "15",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, tr('Rummet strålar in ≈ {p}', { p: fmtW10(pIn) })),
-              pSvett > 0.5 && React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "482", y: "150", fill: COL.svett, fontSize: "15",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, tr('Avdunstning {p}', { p: fmtW(pSvett) })),
-              // Nettot, i fri yta till höger ovanför stolen
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "482", y: "190", fill: "#0f1620", fontSize: "14",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, pOut >= 0.5
-                  ? tr('Netto: {p} ut', { p: fmtW(pOut) })
-                  : (pOut <= -0.5 ? tr('Netto: {p} in', { p: fmtW(-pOut) }) : tr('Netto: {p}', { p: '0' + NB + 'W' }))),
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: CENTER_X, y: "376", textAnchor: "middle", fill: "#7a5410",
-                fontSize: "14", fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, tr('Ämnesomsättningen alstrar {p}', { p: fmtW(P_METABOL) }))
-            ),
-
-            // ---------- LÄGE: ALSTRAT MOT AVGIVET ----------
-            mode === 'balans' && React.createElement(React.Fragment, null,
-              // Ifylld pil = NETTOT som faktiskt avges (eller tas upp)
-              pOut >= 0
-                ? React.createElement(React.Fragment, null,
-                    React.createElement(FlowArrow, { xTail: EDGE_R, xTip: EDGE_R + lNet, y: CENTER_Y, color: flowColor }),
-                    React.createElement(FlowArrow, { xTail: EDGE_L, xTip: EDGE_L - lNet, y: CENTER_Y, color: flowColor })
-                  )
-                : React.createElement(React.Fragment, null,
-                    React.createElement(FlowArrow, { xTail: EDGE_R + lNet, xTip: EDGE_R, y: CENTER_Y, color: flowColor }),
-                    React.createElement(FlowArrow, { xTail: EDGE_L - lNet, xTip: EDGE_L, y: CENTER_Y, color: flowColor })
-                  ),
-
-              // Streckad referenspil = det som MÅSTE bort (100 W), ovanpå
-              React.createElement(FlowArrow, { xTail: EDGE_R, xTip: EDGE_R + lRef, y: CENTER_Y, color: COL.referens, dashed: true }),
-              React.createElement(FlowArrow, { xTail: EDGE_L, xTip: EDGE_L - lRef, y: CENTER_Y, color: COL.referens, dashed: true }),
-
-              // Etiketterna ligger i fri yta ovanför respektive under pilarna
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "470", y: "196", fill: COL.referens, fontSize: "15",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, tr('Måste bort: {p}', { p: fmtW(P_METABOL) })),
-              React.createElement('text', {
-                className: 'scene-flow-label',
-                x: "470", y: "322", fill: flowColor, fontSize: "15",
-                fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, pOut >= 0
-                  ? tr('Avges netto: {p}', { p: fmtW(pOut) })
-                  : tr('Tas upp netto: {p}', { p: fmtW(-pOut) })),
-
-              Math.abs(balans) <= 9 && React.createElement('text', {
-                className: 'scene-flow-label',
-                x: CENTER_X, y: "376", textAnchor: "middle", fill: "#155e2b",
-                fontSize: "14", fontFamily: "Poppins, sans-serif", fontWeight: "600"
-              }, 'Termisk jämvikt — allt du alstrar hinner bort')
-            )
-          ),
-
-          // ---------- Overlay-etiketter ----------
-          React.createElement('div', {
-            className: "overlay-label ol-env absolute p-3 text-sm",
-            style: { minWidth: '150px' }
-          },
-            React.createElement('span', { className: "ol-title" }, "Luften i rummet"),
-            React.createElement('div', { className: "ol-value" }, fmtC(tAir)),
-            React.createElement('div', { className: "ol-sub" }, "(" + kelvin(tAir) + NB + "K)")
-          ),
-
-          React.createElement('div', {
-            className: "overlay-label absolute top-4 right-4 p-3 text-sm text-right",
-            style: { minWidth: '130px' }
-          },
-            React.createElement('span', { className: "ol-title" }, "Din hud"),
-            React.createElement('div', { className: "ol-value" }, fmtC(T_HUD)),
-            React.createElement('div', { className: "ol-sub" },
-              tr('({k}' + NB + 'K) · kärna {t}', { k: kelvin(T_HUD), t: fmtC(T_KARNA) }))
-          ),
-
-          // Upplevelse-kortet hålls medvetet kompakt (ingen motiveringsrad) —
-          // annars växer det ner över avdunstningspilarna. Motiveringen står
-          // i värmebalansmätaren under scenen.
-          showSensation && React.createElement('div', {
-            className: "overlay-label absolute top-4 left-1/2 p-3 text-sm text-center",
-            style: {
-              transform: 'translateX(-50%)',
-              minWidth: '150px',
-              background: '#ffffff',
-              border: '1px solid ' + sens.tone + '66'
-            }
-          },
-            React.createElement('span', { className: "ol-title" }, "Du upplever det"),
-            React.createElement('div', { className: 'text-2xl font-bold', style: { color: sens.tone } }, sens.text)
-          ),
-
-          fsBtn,
-          fsToggles,
-          fsSliders
-        );
-      };
-
-      // ===== COMPONENT: VÄRMEBALANSMÄTARE =====
-      const BalanceMeter = ({ tAir }) => {
-        const BAR_MAX = 250;   // W som motsvarar full stapel
-        const pOut = heatOut(tAir);
-        const pInBrutto = stralIn(tAir);
-        const pAvges = Math.max(0, pOut);
-        const pInNetto = Math.max(0, -pOut);
-        const pSvett = Math.max(0, P_METABOL - pOut);
-        const balans = pOut - P_METABOL;
-        const sens = sensation(balans);
-
-        const row = (key, label, value, watts, color, mark) => React.createElement('div', { key },
-          React.createElement('div', { className: "flex justify-between items-baseline gap-3 mb-1" },
-            React.createElement('span', { className: "meter-label" }, label),
-            React.createElement('span', { className: "meter-value", style: { color } }, value)
-          ),
-          React.createElement('div', { className: "meter-track" },
-            React.createElement('div', {
-              className: "meter-fill",
-              style: { width: Math.min(100, (watts / BAR_MAX) * 100) + '%', background: color }
-            }),
-            mark && React.createElement('div', {
-              className: "meter-mark",
-              style: { left: (P_METABOL / BAR_MAX) * 100 + '%' },
-              title: 'Så mycket måste bort'
-            })
-          )
-        );
-
-        const tredje = balans > 0.5
-          ? row('3', 'Överskott — mer värme lämnar dig än du alstrar', fmtW(balans), balans, COL.overskott, false)
-          : (pSvett > 0.5
-            ? row('3', 'Måste bort genom avdunstning (svettning)', fmtW(pSvett), pSvett, COL.svett, false)
-            : row('3', 'Kvar att bli av med på annat sätt', fmtW(0), 0, '#15803d', false));
-
-        return React.createElement('div', { className: "status-bar p-4" },
-          React.createElement('div', { className: "flex items-start gap-3 mb-4" },
-            React.createElement('div', {
-              className: "w-3 h-3 rounded-full flex-shrink-0",
-              style: { background: sens.tone, marginTop: '6px' }
-            }),
-            React.createElement('span', { className: "font-medium t-ink" },
-              window.I18N ? tr('{tillstand} — {varfor}', { tillstand: tr(sens.text.charAt(0) + sens.text.slice(1).toLowerCase()), varfor: tr(sens.why) })
-                : sens.text.charAt(0) + sens.text.slice(1).toLowerCase() + ' — ' + sens.why
-            )
-          ),
-          React.createElement('div', { className: "space-y-3" },
-            row('1', 'Kroppen alstrar (ämnesomsättningen)', fmtW(P_METABOL), P_METABOL, COL.metabol, false),
-            row('2', 'Nettoflöde ut till luften', fmtW(pAvges), pAvges, COL.ut, true),
-            tredje
-          ),
-          pInNetto > 0.5 && React.createElement('p', { className: "text-xs mt-3", style: { color: COL.in } },
-            tr('Luften är varmare än huden — nettoflödet går i stället in i kroppen: {p}.', { p: fmtW(pInNetto) })
-          ),
-          React.createElement('p', { className: "text-xs t-muted mt-3" },
-            tr('Utbytet går åt båda hållen: huden strålar ut ≈ {ut} och rummet strålar in ≈ {in} — skillnaden är nettoflödet. Streckad markering visar de {p} som måste bort för att kroppstemperaturen ska hållas konstant.',
-              { ut: fmtW10(P_UT_STRAL), in: fmtW10(pInBrutto), p: fmtW(P_METABOL) })
-          )
-        );
-      };
-
-      // ===== COMPONENT: APP =====
-      // Startvärden kan sättas via URL (?t=12&mode=balans) — används av
-      // skärmdumpstesterna; utan parametrar gäller 22 °C och "alla".
-      const qs = new URLSearchParams(window.location.search);
-      const T_START = qs.has('t') && Number.isFinite(Number(qs.get('t')))
-        ? Math.min(T_MAX, Math.max(T_MIN, Math.round(Number(qs.get('t')))))
-        : 22;
-
-      const App = () => {
-        const [tAir, setTAir] = useState(T_START);
-        const [mode, setMode] = useState(qs.get('mode') === 'balans' ? 'balans' : 'alla');
-        const [showSensation, setShowSensation] = useState(true);
-        const [isFullscreen, setIsFullscreen] = useState(false);
-        const sceneRef = useRef(null);
-
-        useEffect(() => {
-          const handler = () => {
-            setIsFullscreen(
-              document.fullscreenElement === sceneRef.current ||
-              document.webkitFullscreenElement === sceneRef.current
-            );
-          };
-          document.addEventListener('fullscreenchange', handler);
-          document.addEventListener('webkitfullscreenchange', handler);
-          return () => {
-            document.removeEventListener('fullscreenchange', handler);
-            document.removeEventListener('webkitfullscreenchange', handler);
-          };
-        }, []);
-
-        const toggleFullscreen = () => {
-          const el = sceneRef.current;
-          if (!el) return;
-          const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-          if (isFs) {
-            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-          } else {
-            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-          }
-        };
-
-        const handleTempChange = (e) => setTAir(Number(e.target.value));
-
-        return React.createElement('div', {
-          className: "min-h-screen font-sans",
-          style: { fontFamily: 'Poppins, sans-serif' }
-        },
-          React.createElement('div', { className: "max-w-5xl mx-auto px-4 md:px-8 py-8" },
-
-            // Breadcrumb
-            React.createElement('div', { className: "breadcrumb mb-6" },
-              React.createElement('a', { href: "index.html" }, "Hem"),
-              " / ",
-              React.createElement('a', { href: "fysik1.html" }, "Fysik nivå 1"),
-              " / Värmeflöde"
-            ),
-
-            // Header
-            React.createElement('header', { className: "mb-8 text-center" },
-              React.createElement('h1', {
-                className: "text-4xl md:text-5xl font-bold mb-4 tracking-tight t-ink"
-              }, "Värmeflöde"),
-              React.createElement('p', { className: "text-lg t-soft max-w-2xl mx-auto mb-5" },
-                "Kroppen alstrar hela tiden ungefär 100" + NB + "W värme som måste bort. " +
-                "Värmeutbytet med rummet går åt båda hållen — huden strålar ut och rummet strålar in — " +
-                "och det är nettot av de två flödena du känner som kallt eller varmt."
-              ),
-              // Formelkort: nettoflödet = ut − in, med ord-etiketter
-              React.createElement('div', { className: "formel-kort" },
-                React.createElement('div', { className: "fvar" },
-                  React.createElement('span', { className: "flbl" }, "Nettoflöde"),
-                  React.createElement('span', { className: "fsym" },
-                    React.createElement('em', null, "P"), React.createElement('sub', null, "netto"))
-                ),
-                React.createElement('span', { className: "fop" }, "="),
-                React.createElement('div', { className: "fvar" },
-                  React.createElement('span', { className: "flbl" }, "Ut från huden"),
-                  React.createElement('span', { className: "fsym" },
-                    React.createElement('em', null, "P"), React.createElement('sub', null, "ut"))
-                ),
-                React.createElement('span', { className: "fop" }, MINUS),
-                React.createElement('div', { className: "fvar" },
-                  React.createElement('span', { className: "flbl" }, "In från rummet"),
-                  React.createElement('span', { className: "fsym" },
-                    React.createElement('em', null, "P"), React.createElement('sub', null, "in"))
-                )
-              )
-            ),
-
-            // Main Content Grid
-            React.createElement('div', { className: "grid grid-cols-1 lg:grid-cols-3 gap-8" },
-
-              // Simulation Area
-              React.createElement('div', { className: "lg:col-span-2 space-y-4" },
-                React.createElement(SimulationCanvas, {
-                  tAir: tAir,
-                  mode: mode,
-                  showSensation: showSensation,
-                  sceneRef: sceneRef,
-                  isFullscreen: isFullscreen,
-                  onToggleFullscreen: toggleFullscreen,
-                  onTempChange: handleTempChange,
-                  onModeChange: setMode,
-                  onToggleSensation: setShowSensation
-                }),
-                React.createElement(BalanceMeter, { tAir: tAir })
-              ),
-
-              // Controls Area
-              React.createElement('div', {
-                className: "glass-card p-6 h-fit sticky top-8"
-              },
-                React.createElement('h2', {
-                  className: "text-xl font-bold mb-6 flex items-center gap-2 t-ink",
-                  style: { borderBottom: '1px solid var(--lab-line-strong)', paddingBottom: '0.75rem' }
-                },
-                  React.createElement(MoveHorizontal, { className: "w-5 h-5", style: { flexShrink: 0, color: 'var(--lab-accent)' } }),
-                  "Inställningar"
-                ),
-
-                // Temperature Slider
-                React.createElement('div', { className: "mb-8" },
-                  React.createElement('div', { className: "flex justify-between items-end mb-3 gap-2 flex-wrap" },
-                    React.createElement('label', {
-                      className: "flex items-center gap-2 text-xs font-bold t-muted uppercase tracking-wide"
-                    },
-                      React.createElement(Thermometer, {
-                        className: "w-4 h-4 flex-shrink-0", style: { color: 'var(--lab-accent)' }
-                      }),
-                      React.createElement('span', null, "Luftens temperatur")
-                    ),
-                    React.createElement('span', { className: "text-2xl font-bold t-ink font-mono whitespace-nowrap" },
-                      fmtC(tAir),
-                      React.createElement('span', { className: "text-sm t-muted font-normal ml-2" },
-                        "(" + kelvin(tAir) + NB + "K)"
-                      )
-                    )
-                  ),
-                  React.createElement('input', {
-                    type: "range",
-                    min: String(T_MIN),
-                    max: String(T_MAX),
-                    step: "1",
-                    value: tAir,
-                    onChange: handleTempChange,
-                    className: "w-full rounded-lg appearance-none cursor-pointer",
-                    'aria-label': "Luftens temperatur",
-                    'aria-valuemin': String(T_MIN),
-                    'aria-valuemax': String(T_MAX),
-                    'aria-valuenow': tAir
-                  }),
-                  React.createElement('div', { className: "flex justify-between text-xs t-muted mt-2 font-mono" },
-                    React.createElement('span', null, fmtC(T_MIN) + " (" + kelvin(T_MIN) + NB + "K)"),
-                    React.createElement('span', null, fmtC(T_MAX) + " (" + kelvin(T_MAX) + NB + "K)")
-                  ),
-                  React.createElement('p', { className: "text-xs t-muted mt-3" },
-                    tr('Hudens temperatur ligger fast på {t} — kroppen håller den konstant.', { t: fmtC(T_HUD) })
-                  )
-                ),
-
-                // Show Sensation checkbox
-                React.createElement('div', { className: "mb-6" },
-                  React.createElement('label', {
-                    className: "flex items-center gap-3 cursor-pointer",
-                    style: { minHeight: '44px' }
-                  },
-                    React.createElement('input', {
-                      type: "checkbox",
-                      checked: showSensation,
-                      onChange: (e) => setShowSensation(e.target.checked),
-                      className: "lab-checkbox",
-                      'aria-label': "Visa upplevelse"
-                    }),
-                    React.createElement('span', {
-                      className: "font-bold t-ink uppercase text-xs tracking-wide"
-                    }, "Visa upplevelse")
-                  )
-                ),
-
-                // Mode radio
-                React.createElement('div', { className: "mb-8" },
-                  React.createElement('label', {
-                    className: "block text-xs font-bold t-muted mb-3 uppercase tracking-wide"
-                  }, "Visningsläge"),
-                  React.createElement('div', { className: "flex flex-col gap-3" },
-
-                    React.createElement('label', {
-                      className: `radio-option ${mode === 'alla' ? 'radio-option-active' : 'radio-option-inactive'}`,
-                      style: { minHeight: '44px' }
-                    },
-                      React.createElement('input', {
-                        type: "radio",
-                        name: "mode",
-                        value: "alla",
-                        checked: mode === 'alla',
-                        onChange: () => setMode('alla'),
-                        'aria-label': "Visa alla värmeflöden"
-                      }),
-                      React.createElement('span', {
-                        className: "ml-3 font-medium text-sm t-ink"
-                      }, "Alla värmeflöden")
-                    ),
-
-                    React.createElement('label', {
-                      className: `radio-option ${mode === 'balans' ? 'radio-option-active' : 'radio-option-inactive'}`,
-                      style: { minHeight: '44px' }
-                    },
-                      React.createElement('input', {
-                        type: "radio",
-                        name: "mode",
-                        value: "balans",
-                        checked: mode === 'balans',
-                        onChange: () => setMode('balans'),
-                        'aria-label': "Jämför alstrad och avgiven värme"
-                      }),
-                      React.createElement('span', {
-                        className: "ml-3 font-medium text-sm t-ink"
-                      }, "Alstrat mot avgivet")
-                    )
-                  ),
-                  React.createElement('p', { className: "text-xs t-muted mt-2 px-1" },
-                    mode === 'alla'
-                      ? 'Visar utbytet åt båda hållen: värmen huden strålar ut, värmen rummet strålar in mot dig och den som måste avdunsta.'
-                      : 'Jämför den streckade pilen (värmen som måste bort) med den ifyllda (nettot som luften faktiskt tar emot).'
-                  )
-                ),
-
-                // Info
-                React.createElement('div', { className: "info-box p-4 text-sm" },
-                  React.createElement('h3', {
-                    className: "font-bold flex items-center gap-2 mb-2 t-ink"
-                  },
-                    React.createElement(Info, { className: "w-4 h-4 flex-shrink-0", style: { color: 'var(--lab-accent)' } }),
-                    "Hur fungerar det?"
-                  ),
-                  React.createElement('ul', { className: "space-y-1.5 list-disc pl-4 t-soft" },
-                    React.createElement('li', null,
-                      "Ämnesomsättningen alstrar ca 100" + NB + "W i vila. Exakt lika mycket måste lämna kroppen, annars ändras kroppstemperaturen."),
-                    React.createElement('li', null,
-                      "Allt som är varmare än absoluta nollpunkten strålar värme. Rummet strålar därför hela tiden in värme mot dig — men huden (ca 33" + NB + "°C) strålar ut ännu mer, så nettoflödet går ut."),
-                    React.createElement('li', null,
-                      "Vid 22" + NB + "°C blir nettoflödet precis 100" + NB + "W — därför känns 22" + NB + "°C lagom."),
-                    React.createElement('li', null,
-                      "Blir luften varmare strålar rummet in mer, nettot krymper och resten måste svettas ut. Det känns varmt."),
-                    React.createElement('li', null,
-                      "Är luften varmare än 33" + NB + "°C strålar rummet in mer än huden strålar ut — nettoflödet vänder in i kroppen och bara avdunstning kyler.")
-                  ),
-                  React.createElement('p', { className: "text-xs t-muted mt-3" },
-                    "Modellen gäller en vilande person med vanliga inomhuskläder. Kläder, blåst och rörelse ändrar hur snabbt värmen lämnar huden."
-                  )
-                )
-              )
-            )
-          ),
-
-          // Footer
-          React.createElement('footer', { className: "footer" },
-            React.createElement('p', null, "© 2025 Fysiklabbet. Skapad av Sam Skoglund.")
-          )
-        );
-      };
-
-      // ===== MOUNT APP =====
-      const rootElement = document.getElementById('root');
-      if (!rootElement) {
-        throw new Error("Could not find root element to mount to");
-      }
-
-      const root = ReactDOM.createRoot(rootElement);
-      root.render(React.createElement(React.StrictMode, null, React.createElement(App)));
-    </script>
-  </head>
-  <body class="antialiased lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+</head>
+<body class="lab-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -1278,8 +227,480 @@
     </div>
 
     <div id="root"></div>
-      <script src="feedback.js" defer></script>
-      <script src="sim-dock.js" defer></script>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+        const el = React.createElement;
+
+        // ════════════════════════════════════════════════════════
+        //  MODELLEN: kroppens energibalans i vila
+        //  I en vuxen i vila frigörs ungefär 100 W ur maten. Huden
+        //  håller 30 °C, samma värde som i genomgången. Allt utbyte med rummet räknas
+        //  som strålning, σ · 0,97 · A · T⁴ med T i kelvin, åt båda hållen, från arean
+        //  A = 1,9 m². Skillnaden (värmen från huden till rummet) blir då 100 W när
+        //  rummet håller 21 °C. Det som huden inte blir av med så måste svetten ta
+        //  när den avdunstar.
+        // ════════════════════════════════════════════════════════
+        const T_HUD = 30, T_LAGOM = 21, P_KROPP = 100, T_MIN = -20, T_MAX = 50;
+        const K4 = (c) => Math.pow(c + 273.15, 4);
+        const C = 5.67e-8 * 0.97 * 1.9;
+        const P_UT = C * K4(T_HUD);
+        const stralIn = (T) => C * K4(T);
+
+        const NB = '\u00a0';
+        const hel = (x) => { const r = Math.round(x); return (r < 0 ? '−' : '') + String(Math.abs(r)).replace(/\B(?=(\d{3})+(?!\d))/g, NB); };
+        const fC = (x) => hel(x) + NB + '°C';
+        const fW = (x) => hel(x) + NB + 'W';
+        const tio = (x) => Math.round(x / 10) * 10;
+
+        // Hur det känns avgörs av överskottet P_netto − 100 W, inte av om rummet är kallare än kroppen.
+        const kansla = (over) => (
+            over > 100 ? { ord: 'mycket kallt', farg: '#1e3a8a', varfor: 'Kroppen förlorar mycket mer energi än den frigör. Du svalnar om du inte klär på dig eller rör på dig.' }
+            : over > 39 ? { ord: 'kallt', farg: '#1d4ed8', varfor: 'Kroppen förlorar mer energi än den frigör. Du behöver en tröja.' }
+            : over > 9 ? { ord: 'svalt', farg: '#2563eb', varfor: 'Kroppen förlorar lite mer energi än den frigör.' }
+            : over >= -9 ? { ord: 'lagom', farg: '#15803d', varfor: 'Huden avger precis så mycket energi som kroppen frigör.' }
+            : over >= -69 ? { ord: 'varmt', farg: '#c2410c', varfor: 'Huden avger mindre energi än kroppen frigör. Resten måste svetten ta.' }
+            : over >= -94 ? { ord: 'mycket varmt', farg: '#c8324a', varfor: 'Huden avger nästan ingen energi till rummet. Du måste svettas mycket.' }
+            : over >= -106 ? { ord: 'mycket varmt', farg: '#c8324a', varfor: 'Rummet och huden har samma temperatur. Då går det ingen värme alls, och svetten måste ta allt.' }
+            : { ord: 'hett', farg: '#991b1b', varfor: 'Rummet är varmare än huden. Nu går värmen in i kroppen, och bara svetten kyler dig.' }
+        );
+
+        const COL = { ink: '#0f1620', soft: '#3a4151', ut: '#c8324a', in: '#c2410c', kropp: '#8a5a00', kroppBar: '#d4930f', svett: '#0e7490' };
+
+        // ════════════════════════════════════════════════════════
+        //  SCENEN
+        // ════════════════════════════════════════════════════════
+        // Vågrät pil: längden är proportionell mot effekten.
+        const Pil = ({ x0, x1, y, farg, streckad, sw = 12 }) => {
+            const len = Math.abs(x1 - x0);
+            if (len < 3) return null;
+            const d = x1 > x0 ? 1 : -1, h = Math.min(18, len), b = x1 - d * h, w = Math.min(sw, h * 0.62);
+            return (
+                <g>
+                    {len > h && <line x1={x0} y1={y} x2={b} y2={y} stroke={farg} strokeWidth={streckad ? 4 : sw} strokeDasharray={streckad ? '9 6' : undefined} />}
+                    <polygon points={`${b},${y - w} ${x1},${y} ${b},${y + w}`} fill={farg} />
+                </g>
+            );
+        };
+        // Svetten avdunstar uppåt.
+        const SvettPil = ({ x, y, len }) => {
+            if (len < 3) return null;
+            const h = Math.min(13, len);
+            return (
+                <g>
+                    {len > h && <line x1={x} y1={y} x2={x} y2={y - len + h} stroke={COL.svett} strokeWidth="6" />}
+                    <polygon points={`${x - h * 0.62},${y - len + h} ${x},${y - len} ${x + h * 0.62},${y - len + h}`} fill={COL.svett} />
+                </g>
+            );
+        };
+        const Person = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
+          // Skugga på golvet
+          el('ellipse', { cx: 0, cy: 101, rx: 46, ry: 6, fill: 'rgba(15,22,32,0.10)' }),
+          // Byxor
+          el('path', {
+            d: 'M -19 12 L -21.5 86 Q -21.5 91 -17 91 L -7.5 91 Q -4.5 91 -4.3 87 L -1.5 38 L 1.5 38 L 4.3 87 Q 4.5 91 7.5 91 L 17 91 Q 21.5 91 21.5 86 L 19 12 Z',
+            fill: '#3f4a5c'
+          }),
+          // Skor
+          el('path', { d: 'M -22 91 L -5 91 L -5 98 Q -5 100 -8 100 L -20 100 Q -24 100 -24 96 Q -24 92 -22 91 Z', fill: '#2a2f3a' }),
+          el('path', { d: 'M 22 91 L 5 91 L 5 98 Q 5 100 8 100 L 20 100 Q 24 100 24 96 Q 24 92 22 91 Z', fill: '#2a2f3a' }),
+          // Armar (hud) — från ärmslut ner till händerna
+          el('path', { d: 'M -25 -12 Q -28 10 -26.5 30', fill: 'none', stroke: '#d4a37c', strokeWidth: 9, strokeLinecap: 'round' }),
+          el('path', { d: 'M 25 -12 Q 28 10 26.5 30', fill: 'none', stroke: '#d4a37c', strokeWidth: 9, strokeLinecap: 'round' }),
+          el('circle', { cx: -26.5, cy: 34, r: 5.2, fill: '#d4a37c' }),
+          el('circle', { cx: 26.5, cy: 34, r: 5.2, fill: '#d4a37c' }),
+          // Hals
+          el('rect', { x: -6.5, y: -58, width: 13, height: 10, fill: '#c99a70' }),
+          // T-shirt (axlar, korta ärmar, midja)
+          el('path', {
+            d: 'M 0 -52 C -13 -52 -23 -48 -25.5 -40 L -30 -14 Q -30.5 -9 -26 -8.5 L -20.5 -8 L -20.5 8 Q -20.5 15 -13 15 L 13 15 Q 20.5 15 20.5 8 L 20.5 -8 L 26 -8.5 Q 30.5 -9 30 -14 L 25.5 -40 C 23 -48 13 -52 0 -52 Z',
+            fill: '#6b7a8f'
+          }),
+          // Halsringning
+          el('path', { d: 'M -8 -51 Q 0 -45 8 -51', fill: 'none', stroke: '#59687c', strokeWidth: 2.5, strokeLinecap: 'round' }),
+          // Huvud
+          el('circle', { cx: 0, cy: -74, r: 20, fill: '#d4a37c', stroke: 'rgba(90,60,35,0.35)', strokeWidth: 1.4 }),
+          // Hår
+          el('path', {
+            d: 'M -20 -74 A 20 20 0 0 1 20 -74 L 20 -71 Q 12 -82 0 -81.5 Q -13 -81 -20 -68 Z',
+            fill: '#4a3426'
+          })
+        );
+
+        // Krukväxt i terrakottakruka
+        const Plant = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
+          el('ellipse', { cx: 0, cy: 93, rx: 27, ry: 5, fill: 'rgba(15,22,32,0.10)' }),
+          // Stjälkar
+          el('path', { d: 'M 0 40 C -6 10 -16 -8 -28 -22', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
+          el('path', { d: 'M 0 40 C 2 8 1 -14 0 -34', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
+          el('path', { d: 'M 0 40 C 6 14 15 -2 26 -14', fill: 'none', stroke: '#3f7a49', strokeWidth: 3 }),
+          // Blad (två gröna toner + tunn nerv)
+          el('g', { transform: 'rotate(-38 -28 -22)' },
+            el('ellipse', { cx: -28, cy: -22, rx: 15, ry: 8.5, fill: '#4c8f57' }),
+            el('line', { x1: -41, y1: -22, x2: -15, y2: -22, stroke: '#3c7847', strokeWidth: 1.2 })
+          ),
+          el('g', { transform: 'rotate(-90 0 -36)' },
+            el('ellipse', { cx: 0, cy: -36, rx: 14, ry: 8, fill: '#3c7847' }),
+            el('line', { x1: -12, y1: -36, x2: 12, y2: -36, stroke: '#2f5f39', strokeWidth: 1.2 })
+          ),
+          el('g', { transform: 'rotate(30 26 -14)' },
+            el('ellipse', { cx: 26, cy: -14, rx: 14, ry: 8, fill: '#4c8f57' }),
+            el('line', { x1: 14, y1: -14, x2: 38, y2: -14, stroke: '#3c7847', strokeWidth: 1.2 })
+          ),
+          el('g', { transform: 'rotate(-15 -14 6)' },
+            el('ellipse', { cx: -14, cy: 6, rx: 10, ry: 6, fill: '#5a9e64' }),
+            el('line', { x1: -23, y1: 6, x2: -5, y2: 6, stroke: '#3c7847', strokeWidth: 1 })
+          ),
+          el('g', { transform: 'rotate(18 12 2)' },
+            el('ellipse', { cx: 12, cy: 2, rx: 10, ry: 6, fill: '#5a9e64' }),
+            el('line', { x1: 3, y1: 2, x2: 21, y2: 2, stroke: '#3c7847', strokeWidth: 1 })
+          ),
+          // Kruka med fat och rand
+          el('path', { d: 'M -21 44 L 21 44 L 16 88 Q 15.4 92 11 92 L -11 92 Q -15.4 92 -16 88 Z', fill: '#b06a3e', stroke: 'rgba(80,45,20,0.35)', strokeWidth: 1.2 }),
+          el('rect', { x: -25, y: 36, width: 50, height: 10, rx: 3.5, fill: '#9a5a34', stroke: 'rgba(80,45,20,0.35)', strokeWidth: 1.2 }),
+          el('line', { x1: -18.5, y1: 62, x2: 18.5, y2: 62, stroke: 'rgba(80,45,20,0.22)', strokeWidth: 2 })
+        );
+
+        // Trästol
+        const Chair = ({ cx, cy }) => el('g', { transform: `translate(${cx}, ${cy})` },
+          el('ellipse', { cx: 0, cy: 71, rx: 42, ry: 6, fill: 'rgba(15,22,32,0.10)' }),
+          // Ben
+          el('rect', { x: -33, y: 0, width: 6.5, height: 70, rx: 2.5, fill: '#7c4e2c' }),
+          el('rect', { x: 26.5, y: 0, width: 6.5, height: 70, rx: 2.5, fill: '#7c4e2c' }),
+          // Tvärslå mellan benen
+          el('rect', { x: -30, y: 38, width: 60, height: 5, rx: 2, fill: '#6f4527' }),
+          // Ryggstöd: två stolpar, överliggare och mittslat
+          el('rect', { x: -33, y: -56, width: 6.5, height: 52, rx: 2.5, fill: '#8a5a36' }),
+          el('rect', { x: 26.5, y: -56, width: 6.5, height: 52, rx: 2.5, fill: '#8a5a36' }),
+          el('rect', { x: -35, y: -62, width: 70, height: 9.5, rx: 4.5, fill: '#8a5a36', stroke: 'rgba(60,35,15,0.3)', strokeWidth: 1 }),
+          el('rect', { x: -29, y: -37, width: 58, height: 6.5, rx: 3, fill: '#8a5a36' }),
+          // Sits
+          el('rect', { x: -39, y: -7, width: 78, height: 9, rx: 4, fill: '#9a6a40', stroke: 'rgba(60,35,15,0.3)', strokeWidth: 1 })
+        );
+
+
+        // Termometern på väggen
+        const Vaggtermometer = ({ x, y, T }) => {
+            const h = 130, f = (T - T_MIN) / (T_MAX - T_MIN);
+            return (
+                <g>
+                    <rect x={x - 22} y={y} width="44" height={h + 46} rx="10" fill="#fffdf8" stroke="#b49a72" strokeWidth="2" />
+                    {[-20, 0, 20, 40].map((t) => {
+                        const yy = y + 14 + h * (1 - (t - T_MIN) / (T_MAX - T_MIN));
+                        return <line key={t} x1={x + 7} y1={yy} x2={x + 15} y2={yy} stroke={COL.soft} strokeWidth="1.4" />;
+                    })}
+                    <rect x={x - 4} y={y + 10} width="8" height={h + 10} rx="4" fill="#e7e2d6" />
+                    <rect x={x - 4} y={y + 14 + h * (1 - f)} width="8" height={h * f + 14} rx="3" fill={COL.ut} />
+                    <circle cx={x} cy={y + h + 28} r="10" fill={COL.ut} />
+                </g>
+            );
+        };
+
+        const Scen = ({ smal, T, vy, visaKansla }) => {
+            const pIn = stralIn(T), netto = P_UT - pIn, svett = Math.max(0, P_KROPP - netto), k = kansla(netto - P_KROPP);
+            const W = smal ? 400 : 900, H = smal ? 440 : 520, golv = smal ? 380 : 440;
+            const sk = smal ? 1.25 : 1.5, cx = W / 2, cy = golv - 100 * sk;
+            const kant = 38 * sk;                              // pilarna börjar strax utanför armarna
+            const g = smal ? 0.115 : 0.17, n = smal ? 0.22 : 0.34;  // px per watt i de två vyerna
+            const y1 = cy - 26 * sk, y2 = cy + 26 * sk;
+            const f = smal ? 16 : 17;
+            const ton = T < T_LAGOM ? ['#3b82f6', (T_LAGOM - T) * 0.0045] : ['#ef4444', (T - T_LAGOM) * 0.0055];
+            const lx = smal ? 10 : 285, rx = smal ? W - 10 : W - 285;
+            const ankL = smal ? 'start' : 'end', ankR = smal ? 'end' : 'start';
+            // två textrader intill pilarna på var sida om kroppen
+            const text = (x, y, ank, farg, a, b) => (
+                <text x={x} y={y} textAnchor={ank} fontSize={f} fontWeight="600" fill={farg}>
+                    <tspan x={x}>{a}</tspan><tspan x={x} dy={f * 1.2}>{b}</tspan>
+                </text>
+            );
+            const besk = vy === 'stralning'
+                ? `En person i ett rum som håller ${fC(T)}. Huden strålar ut ${fW(tio(P_UT))} och tar emot ${fW(tio(pIn))} från rummet.`
+                : `En person i ett rum som håller ${fC(T)}. Värme ${netto >= 0 ? 'från huden till rummet' : 'från rummet till huden'}: ${fW(Math.abs(netto))}. Svetten tar ${fW(svett)}.`;
+            return (
+                <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label={besk}>
+                    <defs>
+                        <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#efe7d8" /></linearGradient>
+                        <radialGradient id="glod"><stop offset="0" stopColor="#f59e0b" stopOpacity="0.5" /><stop offset="1" stopColor="#f59e0b" stopOpacity="0" /></radialGradient>
+                    </defs>
+                    <rect x="-600" y="-600" width={W + 1200} height={golv + 600} fill="url(#vagg)" />
+                    <rect x="-600" y={golv - 12} width={W + 1200} height="700" fill="#ddccac" />
+                    <line x1="-600" y1={golv - 12} x2={W + 600} y2={golv - 12} stroke="#b49a72" strokeWidth="2" />
+                    <rect x="-600" y="-600" width={W + 1200} height="2000" fill={ton[0]} opacity={ton[1]} />
+                    <g fontFamily="Poppins, sans-serif">
+                        {!smal && <Vaggtermometer x={150} y={76} T={T} />}
+                        <text x={smal ? W - 12 : 184} y={smal ? 34 : 140} textAnchor={smal ? 'end' : 'start'} fontSize={f} fill={COL.ink}>
+                            {smal ? <React.Fragment>rummet <tspan fontWeight="700">{fC(T)}</tspan></React.Fragment>
+                                : <React.Fragment><tspan x="184">rummet</tspan><tspan x="184" dy="28" fontSize="24" fontWeight="700">{fC(T)}</tspan></React.Fragment>}
+                        </text>
+                        {!smal && <Plant cx={110} cy={golv - 92} />}
+                        {!smal && <g transform={`translate(790 ${golv - 84}) scale(1.2)`}><Chair cx={0} cy={0} /></g>}
+
+                        {visaKansla && (
+                            <text x={cx} y={smal ? 70 : 52} textAnchor="middle" fill={k.farg}>
+                                <tspan x={cx} fontSize={f} fontWeight="400" fill={COL.soft}>det känns</tspan>
+                                <tspan x={cx} dy={smal ? 28 : 34} fontSize={smal ? 26 : 32} fontWeight="700">{k.ord}</tspan>
+                            </text>
+                        )}
+
+                        <ellipse cx={cx} cy={cy - 5} rx={70 * sk} ry={105 * sk} fill="url(#glod)" />
+                        <g transform={`translate(${cx} ${cy}) scale(${sk})`}><Person cx={0} cy={0} />
+                            <circle cx="-6.5" cy="-71" r="1.9" fill="#2a2f3a" /><circle cx="6.5" cy="-71" r="1.9" fill="#2a2f3a" />
+                            <path d={netto - P_KROPP > 39 || svett > 39 ? 'M -5 -61 Q 0 -64 5 -61' : 'M -5.5 -63 Q 0 -59 5.5 -63'} fill="none" stroke="#7a4a2c" strokeWidth="1.8" strokeLinecap="round" /></g>
+                        {svett > 15 && [[-15, -72], [14, -77], [16, -66]].map(([x, y], i) => (
+                            <path key={i} transform={`translate(${cx + x * sk} ${cy + y * sk})`} d="M 0 -5 Q 4.5 1 0 4 Q -4.5 1 0 -5 Z" fill="#7cc4e4" stroke={COL.svett} strokeWidth="1" />
+                        ))}
+
+                        {vy === 'stralning' ? (
+                            <g>
+                                <Pil x0={cx - kant} x1={cx - kant - g * P_UT} y={y1} farg={COL.ut} />
+                                <Pil x0={cx + kant} x1={cx + kant + g * P_UT} y={y1} farg={COL.ut} />
+                                <Pil x0={cx - kant - g * pIn} x1={cx - kant} y={y2} farg={COL.in} />
+                                <Pil x0={cx + kant + g * pIn} x1={cx + kant} y={y2} farg={COL.in} />
+                                {text(smal ? lx : cx - kant - 10, y1 - f * 1.2 - 18, ankL, COL.ut, 'strålning ut', fW(tio(P_UT)))}
+                                {text(smal ? lx : cx - kant - 10, y2 + f + 18, ankL, COL.in, 'strålning in', fW(tio(pIn)))}
+                            </g>
+                        ) : (
+                            <g>
+                                {netto >= 0 ? <React.Fragment>
+                                    <Pil x0={cx - kant} x1={cx - kant - n * netto} y={y1} farg={COL.ut} />
+                                    <Pil x0={cx + kant} x1={cx + kant + n * netto} y={y1} farg={COL.ut} />
+                                </React.Fragment> : <React.Fragment>
+                                    <Pil x0={cx - kant + n * netto} x1={cx - kant} y={y1} farg={COL.in} />
+                                    <Pil x0={cx + kant - n * netto} x1={cx + kant} y={y1} farg={COL.in} />
+                                </React.Fragment>}
+                                {text(smal ? lx : cx - kant - 10, y1 - f * 1.2 - 18, ankL, netto >= -0.5 ? COL.ut : COL.in, netto >= -0.5 ? 'värme ut' : 'värme in', fW(Math.abs(netto)))}
+                                <SvettPil x={cx - 27 * sk} y={cy - 50 * sk} len={n * svett} />
+                                <SvettPil x={cx + 27 * sk} y={cy - 50 * sk} len={n * svett} />
+                                {svett >= 0.5 && text(smal ? rx : cx + kant + 10, y1 - f * 1.2 - 18, ankR, COL.svett, 'svetten tar', fW(svett))}
+                            </g>
+                        )}
+                        <text x={smal ? rx : cx + kant + 10} y={cy + (smal ? 66 : 70) * sk} textAnchor={ankR} fontSize={f} fill={COL.ink}>huden {fC(T_HUD)}</text>
+                        <text x={cx} y={golv + (smal ? 34 : 42)} textAnchor="middle" fontSize={f} fontWeight="600" fill="#6b4300">kroppen frigör {fW(P_KROPP)} ur maten</text>
+                    </g>
+                </svg>
+            );
+        };
+
+        // ════════════════════════════════════════════════════════
+        //  REGLAGE
+        // ════════════════════════════════════════════════════════
+        const NumInput = ({ value, min, max, onCommit, fmtFn, unit, disabled, color = 'var(--lab-accent, #c8324a)' }) => {
+            const [txt, setTxt] = useState(() => fmtFn(value));
+            const [editing, setEditing] = useState(false);
+            useEffect(() => { if (!editing) setTxt(fmtFn(value)); }, [value, editing]);
+            const commit = (raw) => {
+                const norm = raw.replace(',', '.').replace('−', '-').trim();
+                if (norm === '' || norm === '-' || norm === '.') return;
+                let n = parseFloat(norm);
+                if (!isFinite(n)) return;
+                if (min != null && n < min) n = min;
+                if (max != null && n > max) n = max;
+                onCommit(n);
+            };
+            return (
+                <span className="num-wrap">
+                    <input className="num-in" type="text" inputMode="decimal" value={txt} disabled={disabled}
+                           style={{ color }} aria-label="Skriv in värde"
+                           onFocus={() => setEditing(true)}
+                           onChange={(e) => { setTxt(e.target.value); commit(e.target.value); }}
+                           onBlur={() => { setEditing(false); setTxt(fmtFn(value)); }}
+                           onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
+                    {unit && <span className="num-unit">{unit}</span>}
+                </span>
+            );
+        };
+        const StSlider = ({ label, value, min, max, step, onChange, disabled, valueNode }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    {valueNode}
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+
+        // Formelkortet: varje storhet har sitt namn ovanför.
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span>
+                <span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+
+        const Sub = ({ i }) => <span style={{ whiteSpace: 'nowrap' }}><em>P</em><sub style={{ fontStyle: 'normal' }}>{i}</sub></span>;
+
+
+        // Staplarna under scenen: vart de 100 W tar vägen
+        const Stapel = ({ namn, W, farg }) => (
+            <div className="mb-3">
+                <div className="flex justify-between text-sm mb-1" style={{ color: 'var(--lab-ink)' }}><span>{namn}</span><strong style={{ whiteSpace: 'nowrap' }}>{fW(W)}</strong></div>
+                <div className="stapel-rad"><div style={{ width: `${Math.min(100, W / 5)}%`, background: farg }} /><span className="stapel-mark" /></div>
+            </div>
+        );
+        const Balans = ({ T }) => {
+            const netto = P_UT - stralIn(T), svett = Math.max(0, P_KROPP - netto), over = netto - P_KROPP;
+            return (
+                <div className="glass-card rounded-xl p-4">
+                    <h3 className="font-bold mb-3" style={{ color: 'var(--lab-ink)' }}>Kroppens energibalans</h3>
+                    <Stapel namn="Kroppen frigör ur maten" W={P_KROPP} farg={COL.kroppBar} />
+                    {netto < -0.5 && <Stapel namn="Värme från rummet till huden" W={-netto} farg={COL.in} />}
+                    {netto >= -0.5 && <Stapel namn="Värme från huden till rummet" W={netto} farg={COL.ut} />}
+                    <Stapel namn="Svetten tar när den avdunstar" W={svett} farg={COL.svett} />
+                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>{kansla(over).varfor}</p>
+                </div>
+            );
+        };
+
+        const FORSOK = [['Vinterdag', -10], ['Svalt rum', 18], ['Lagom', 21], ['Sommardag', 27], ['Som huden', 30], ['Öknen', 45]];
+        const VYER = [['stralning', 'Strålning åt båda hållen'], ['balans', 'Värme och svett']];
+
+        const App = () => {
+            const [T, setT] = useState(21);
+            const [vy, setVy] = useState('stralning');
+            const [visaKansla, setVisaKansla] = useState(true);
+            const [oppen, setOppen] = useState(true);
+            const [helskarm, setHelskarm] = useState(false);
+            const wrap = useRef(null);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
+            useEffect(() => {
+                const h = () => setHelskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrap.current);
+                document.addEventListener('fullscreenchange', h); document.addEventListener('webkitfullscreenchange', h);
+                return () => { document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
+            }, []);
+            const vaxla = () => {
+                const e = wrap.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (e.requestFullscreen || e.webkitRequestFullscreen).call(e);
+            };
+            const netto = P_UT - stralIn(T);
+            const falt = <NumInput value={T} min={T_MIN} max={T_MAX} fmtFn={hel} unit="°C" onCommit={(x) => setT(Math.round(x))} />;
+
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-7xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-6.4">Fysik nivå 1</a> / Värmeflöde
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Värmeflöde</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
+                            När du är i vila frigör kroppen ungefär 100 W ur maten du har ätit. Lika mycket energi måste lämna kroppen,
+                            annars ändras din temperatur. Ändra temperaturen i rummet och se varför 21 °C känns lagom men 36 °C känns hett,
+                            fast kroppen är 37 °C inuti.
+                        </p>
+
+                        <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-10 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                            <div className="flex items-center gap-x-3">
+                                <Vbl label={<span>Värme från<br />huden</span>}><Sub i="netto" /></Vbl><span className="fnum">=</span>
+                                <Vbl label={<span>Strålning<br />ut</span>}><Sub i="ut" /></Vbl><span className="fnum">−</span>
+                                <Vbl label={<span>Strålning<br />in</span>}><Sub i="in" /></Vbl>
+                            </div>
+                            <div className="fnum-live"><Sub i="netto" /> = {fW(P_UT)} − {fW(Math.round(P_UT) - Math.round(netto))} = {fW(netto)}</div>
+                        </div>
+
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrap}>
+                                    <Scen smal={smal} T={T} vy={vy} visaKansla={visaKansla} />
+                                    {oppen ? (
+                                        <div className="scene-toggles">
+                                            <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                                            </button>
+                                            <div className="st-title">Pilarna visar</div>
+                                            {VYER.map(([id, n]) => <label key={id}><input type="radio" name="vy" checked={vy === id} onChange={() => setVy(id)} /><span>{n}</span></label>)}
+                                            <label><input type="checkbox" checked={visaKansla} onChange={() => setVisaKansla((x) => !x)} /><span>Visa hur det känns</span></label>
+                                            {helskarm && <React.Fragment>
+                                                <div className="st-title mt">Reglage</div>
+                                                <div className="st-sliders"><StSlider label="Rummets temperatur" value={T} min={T_MIN} max={T_MAX} step={1} onChange={setT} valueNode={falt} /></div>
+                                            </React.Fragment>}
+                                        </div>
+                                    ) : (
+                                        <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                                            </svg>
+                                        </button>
+                                    )}
+                                    <button className="fs-btn" onClick={vaxla} aria-label="Fullskärm" title={helskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {helskarm ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+                                <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Ju längre pil, desto större effekt. Skalan är inte densamma i de två vyerna. Pilarna till höger och till vänster visar samma sak: energin går åt alla håll.
+                                </p>
+                            </div>
+
+                            <div className="rn-panel">
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    {!helskarm && <StSlider label="Rummets temperatur" value={T} min={T_MIN} max={T_MAX} step={1} onChange={setT} valueNode={falt} />}
+                                    <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>I kelvin: {hel(T + 273)}{NB}K. Hudens temperatur är hela tiden {fC(T_HUD)}.</p>
+                                </div>
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
+                                    <div className="forsok-lista">
+                                        {FORSOK.map(([n, t]) => (
+                                            <button key={n} className={'forsok' + (T === t ? ' vald' : '')} onClick={() => setT(t)}>{n}<span className="sub">{fC(t)}</span></button>
+                                        ))}
+                                    </div>
+                                </div>
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Prova själv</div>
+                                    <ul className="text-sm list-disc pl-5 space-y-1" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        <li>Vid vilken temperatur börjar du svettas?</li>
+                                        <li>När är strålningen in lika stor som strålningen ut?</li>
+                                        <li>Hur kan 36 °C kännas hett, fast kroppen är 37 °C inuti?</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div className="rn-under">
+                                <Balans T={T} />
+                                <div className="glass-card rounded-xl p-4">
+                                    <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Så fungerar det</h3>
+                                    <div className="text-sm space-y-2" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        <p>Alla föremål sänder ut strålning. Din hud strålar mot väggarna, och väggarna strålar mot dig. Ju varmare en yta är, desto mer strålar den.</p>
+                                        <p>Skillnaden mellan strålningen ut och strålningen in är värmen. Den går alltid från det varmare till det kallare.</p>
+                                        <p>I ett varmt rum blir skillnaden liten. Då svettas du. När svetten avdunstar tar den energi från huden.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+
+                        <details className="glass-card rounded-xl p-4 mt-6">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Så är modellen gjord</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Modellen gäller en vuxen i vila med lätta kläder i ett rum utan drag, där väggarna har samma temperatur som luften.
+                                Den räknar som om all värme lämnade huden som strålning. I verkligheten går en del med luften som strömmar förbi huden.
+                                Hudens temperatur är alltid 30 °C i modellen. I verkligheten blir huden kallare när rummet är kallt och varmare när det är hett.
+                                Kläder, blåst och rörelse ändrar värdena mycket.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            );
+        };
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+    <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>
     <script src="section-nav.js"></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->

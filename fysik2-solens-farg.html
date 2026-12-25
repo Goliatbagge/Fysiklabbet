@@ -5,24 +5,24 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solens färg — Fysiklabbet</title>
-    <meta name="description" content="Rayleighspridning — varför solen skiftar färg över dagen.">
+    <meta name="description" content="Låt solen gå över himlen och se hur färgen ändras. Diagrammet visar vilka färger som finns kvar i solljuset när det har passerat luften, och varför solen är vit mitt på dagen men röd när den går ned.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-solens-farg.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Solens färg — Fysik nivå 2">
-    <meta property="og:description" content="Rayleighspridning — varför solen skiftar färg över dagen.">
+    <meta property="og:description" content="Låt solen gå över himlen och se hur färgen ändras. Diagrammet visar vilka färger som finns kvar i solljuset när det har passerat luften, och varför solen är vit mitt på dagen men röd när den går ned.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-solens-farg.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Solens färg — Fysik nivå 2">
-    <meta name="twitter:description" content="Rayleighspridning — varför solen skiftar färg över dagen.">
+    <meta name="twitter:description" content="Låt solen gå över himlen och se hur färgen ändras. Diagrammet visar vilka färger som finns kvar i solljuset när det har passerat luften, och varför solen är vit mitt på dagen men röd när den går ned.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -33,244 +33,129 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>(function () { var q = new URLSearchParams(location.search); if (q.has('embed')) document.documentElement.classList.add('embed-mode'); if (q.has('embed') && q.has('mini')) document.documentElement.classList.add('mini-mode'); })();</script>
     <style>
-        .page-wrapper {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-            min-height: 100vh;
-        }
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        /* Mini-läge (?embed=1&mini=1): teorin i fy2-5.4 visar bara scenen med reglagen under */
+        html.mini-mode .min-h-screen { padding: 0 !important; }
+        html.mini-mode .max-w-6xl { max-width: none; padding-top: 0 !important; }
+        html.mini-mode .max-w-6xl > :not(main) { display: none !important; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) { height: auto; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 430px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-info { position: static; flex-wrap: wrap; gap: 6px 22px; padding: 4px 14px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-toggles { position: static; width: auto; max-width: none; margin: 8px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .st-hide { display: none; }
+        html.mini-mode main > .order-2, html.mini-mode .lab-lang-rad { display: none !important; }
+        .dark-container { background: transparent; }
         .glass-card {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 16px;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
 
         .scene-wrap {
             position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255,255,255,0.05);
-        }
-        .scene-canvas {
-            display: block;
             width: 100%;
-            height: 460px;
-            background: #0a0a1a;
-        }
-        .scene-wrap:fullscreen,
-        .scene-wrap:-webkit-full-screen {
-            background: #0a0a1a;
-            border-radius: 0;
-        }
-        .scene-wrap:fullscreen .scene-canvas,
-        .scene-wrap:-webkit-full-screen .scene-canvas {
-            height: 100vh;
-            width: 100vw;
-        }
-
-        .fs-time-bar {
-            position: absolute;
-            left: 50%;
-            bottom: 28px;
-            transform: translateX(-50%);
-            width: min(720px, 92vw);
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            padding: 12px 18px;
-            border-radius: 14px;
-            background: rgba(10, 15, 30, 0.72);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
-            z-index: 5;
-        }
-
-.value-card {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 10px;
-            padding: 12px 16px;
-            min-width: 0;
-        }
-        .value-label {
-            font-size: 0.7rem;
-            color: #94a3b8;
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 4px;
-        }
-        .value-number {
-            font-size: 1.3rem;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            color: #e2e8f0;
-            white-space: nowrap;
-        }
-        .value-number span.unit {
-            font-size: 0.85rem;
-            font-weight: 400;
-            color: #94a3b8;
-            margin-left: 3px;
-        }
-
-        .formula-box {
-            background: rgba(56, 189, 248, 0.06);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 10px;
-            padding: 12px 16px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Time slider */
-        .time-slider {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 100%;
-            height: 14px;
-            border-radius: 7px;
-            background: linear-gradient(to right,
-                #0a0f1e 0%,
-                #1a1930 6%,
-                #382c54 13%,
-                #7a3a4a 22%,
-                #d08442 30%,
-                #f3c775 45%,
-                #fff5d9 50%,
-                #f3c775 55%,
-                #d08442 70%,
-                #7a3a4a 78%,
-                #382c54 87%,
-                #1a1930 94%,
-                #0a0f1e 100%);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            outline: none;
-            cursor: pointer;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
-        }
-        .time-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fef9e7 0%, #fbbf24 40%, #d97706 100%);
-            border: 2.5px solid #0a0a1a;
-            cursor: grab;
-            box-shadow: 0 0 16px rgba(251, 191, 36, 0.8),
-                        0 2px 6px rgba(0, 0, 0, 0.5);
-            transition: transform 0.1s;
-        }
-        .time-slider::-webkit-slider-thumb:hover { transform: scale(1.08); }
-        .time-slider::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.15); }
-        .time-slider::-moz-range-thumb {
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fef9e7 0%, #fbbf24 40%, #d97706 100%);
-            border: 2.5px solid #0a0a1a;
-            cursor: grab;
-            box-shadow: 0 0 16px rgba(251, 191, 36, 0.8);
-        }
-
-        /* Play button */
-        .play-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1.5px solid rgba(56, 189, 248, 0.4);
-            background: rgba(15, 23, 42, 0.8);
-            cursor: pointer;
-            transition: all 0.2s;
-            flex-shrink: 0;
-        }
-        .play-btn:hover {
-            border-color: #38bdf8;
-            background: rgba(56, 189, 248, 0.15);
-            transform: scale(1.05);
-        }
-        .play-btn.active {
-            border-color: #38bdf8;
-            background: rgba(56, 189, 248, 0.2);
-            box-shadow: 0 0 14px rgba(56, 189, 248, 0.5);
-        }
-
-        /* Preset buttons */
-        .preset-btn {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 14px;
-            border-radius: 9px;
-            border: 1.5px solid rgba(56, 189, 248, 0.2);
-            background: rgba(15, 23, 42, 0.55);
-            cursor: pointer;
-            transition: all 0.18s ease;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
-            color: #cbd5e1;
-        }
-        .preset-btn:hover {
-            border-color: rgba(56, 189, 248, 0.5);
-            background: rgba(15, 23, 42, 0.8);
-        }
-        .preset-btn.active {
-            border-color: #38bdf8;
-            background: rgba(56, 189, 248, 0.12);
-        }
-
-        /* Speed selector */
-        .speed-selector {
-            display: flex;
-            gap: 4px;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 10px;
-            padding: 3px;
-        }
-        .speed-btn {
-            padding: 5px 12px;
-            border: none;
-            border-radius: 7px;
-            background: transparent;
-            color: #94a3b8;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 600;
-            transition: all 0.15s;
-        }
-        .speed-btn:hover { color: #e2e8f0; }
-        .speed-btn.active {
-            background: rgba(56, 189, 248, 0.2);
-            color: #e0f2fe;
-        }
-
-        /* Color swatch in info */
-        .sun-swatch {
-            width: 44px;
-            height: 44px;
+            height: 620px;
             border-radius: 12px;
-            border: 1.5px solid rgba(255, 255, 255, 0.15);
-            flex-shrink: 0;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: radial-gradient(ellipse at 50% 38%, #fbf7ef 0%, #f1e9da 60%, #e6dcc9 100%);
+            
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0;
+        }
+        .tre-mount { position: absolute; inset: 0; }
+        .tre-mount > canvas { display: block; width: 100%; height: 100%; outline: none; }
+        /* Mobil: scenen ligger i flödet med egen höjd, både i normalläge och
+           i fullskärm, så att sim-dock.js kan docka verktygen UNDER den
+           (CLAUDE.md, fälla 5 under "Mobil (≤600px)"). */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 480px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .tre-mount {
+                position: sticky; inset: auto; top: 0; z-index: 2;
+                flex: 0 0 auto; width: 100%; height: 52vh;
+            }
         }
 
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.15); }
-        ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.25); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.45); }
+        .scene-info {
+            position: absolute; top: 14px; left: 66px; z-index: 5; display: flex; gap: 22px; pointer-events: none;
+        }
+        .scene-info > div { display: flex; flex-direction: column; }
+        @media (max-width: 600px) {
+            .scene-info { gap: 8px 18px; flex-wrap: wrap; padding: 4px 14px !important; }
+        }
+        .scene-info .si-lbl { font-size: 10px; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .scene-info .si-val { font-size: 16px; font-weight: 700;
+            color: var(--lab-ink, #0f1620); }
+
+
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
+            max-width: 236px;
+        }
+        .scene-toggles .st-title {
+            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
+        }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles input[type="checkbox"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles .st-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin: 0 3px; }
+        .scene-toggles .st-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease; font-size: 14px;
+        }
+        .btn-toggle:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .ex-rad { display: flex; flex-wrap: wrap; gap: 5px; }
+        .ex-knapp { background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 7px;
+                    padding: 5px 9px; font-size: 13px; font-weight: 600; color: var(--lab-ink); cursor: pointer; }
+        .ex-knapp:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .ex-knapp.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .scene-toggles.stor { width: 250px; max-width: 250px; }
+        .scene-toggles.stor .ex-knapp { font-size: 12px; padding: 4px 7px; }
+
+
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
-<body class="bg-slate-950 lab-sim">
-
+<body class="lab-sim">
     <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
@@ -342,39 +227,21 @@
         </div>
     </div>
 
-<div class="page-wrapper">
-    <div style="max-width:1100px;margin:0 auto;padding:28px 20px 60px;">
+    <div id="root"></div>
 
-        <nav style="margin-bottom:20px;font-family:'Poppins',sans-serif;font-size:0.82rem;color:#64748b;">
-            <a href="index.html" style="color:#38bdf8;text-decoration:none;">Hem</a>
-            <span style="margin:0 7px;">/</span>
-            <a href="fysik2.html" style="color:#38bdf8;text-decoration:none;">Fysik nivå 2</a>
-            <span style="margin:0 7px;">/</span>
-            <span style="color:#94a3b8;">Solens färg</span>
-        </nav>
+    <script type="text/babel">
+const { useState, useEffect, useRef } = React;
 
-        <div style="margin-bottom:28px;">
-            <h1 class="glow-text" style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:#e2e8f0;margin-bottom:8px;">
-                Solens färg
-            </h1>
-            <p style="font-family:'Poppins',sans-serif;font-size:0.97rem;color:#94a3b8;max-width:720px;line-height:1.65;">
-                Varför är solen vit mitt på dagen men glödande röd vid solnedgång? Dra reglaget eller tryck på play och låt solen vandra över himlen — solens färg beräknas i realtid utifrån Rayleigh-spridning genom atmosfären.
-            </p>
-        </div>
+// ─────────────────────────────────────────────────────────────────
+// Solens färg (fy2-5.4), omgjord 2026-12-24.
+//
+// Överst himlen med solen, som går att dra. Under himlen ljusets väg
+// genom atmosfären (inte skalenlig) och ett diagram över vilka färger som
+// finns kvar i solstrålen. Färgen räknas ur solens spektrum (svart kropp,
+// 5 778 K) och luftens spridning, som är proportionell mot 1/λ⁴.
+// Luftmassan M följer Kasten och Young, ungefär 38 vid horisonten.
+// ─────────────────────────────────────────────────────────────────
 
-        <div id="root"></div>
-
-    </div>
-</div>
-
-<footer class="footer">
-    <p>&copy; 2025 Fysiklabbet. Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever.</p>
-</footer>
-
-<script type="text/babel">
-const { useState, useRef, useEffect, useMemo } = React;
-
-// ── Konstanter ──────────────────────────────────────────────────────────────
 const H_PLANCK = 6.62607015e-34;   // J·s
 const C_LIGHT  = 2.99792458e8;     // m/s
 const K_B      = 1.380649e-23;     // J/K
@@ -435,11 +302,12 @@ function srgbGamma(c) {
 }
 
 // ── Beräkna solens färg vid en given solhöjd ────────────────────────────────
-// Principen: blackbody(5778 K) × exp(-τ(λ)·M) integrerat mot CIE XYZ,
+// Principen: svart kropp (5 778 K) × exp(−τ(λ)·M), vägt med ögats känslighet (CIE XYZ),
 // konverterat till sRGB, normaliserat så max-kanal = 1 (bibehåller kulör).
-function sunColorAt(altitude_deg) {
+let VIT = null;
+function sunColorAt(altitude_deg, utanfor) {
     const alt = Math.max(altitude_deg, 0.02); // undvik division med noll
-    const M = airmass(alt);
+    const M = utanfor ? 0 : airmass(alt);
     let X = 0, Y = 0, Z = 0;
     for (let lam = 380; lam <= 720; lam += 5) {
         const tau = rayleighTau(lam);
@@ -454,6 +322,8 @@ function sunColorAt(altitude_deg) {
     let R =  3.2406 * X - 1.5372 * Y - 0.4986 * Z;
     let G = -0.9689 * X + 1.8758 * Y + 0.0415 * Z;
     let B =  0.0557 * X - 0.2040 * Y + 1.0570 * Z;
+    // Ögat anpassar sig till solljuset: solen utanför atmosfären räknas som vit
+    if (VIT) { R /= VIT[0]; G /= VIT[1]; B /= VIT[2]; } else if (utanfor) return [R, G, B];
     R = Math.max(0, R); G = Math.max(0, G); B = Math.max(0, B);
     const maxC = Math.max(R, G, B, 1e-12);
     R /= maxC; G /= maxC; B /= maxC;
@@ -539,7 +409,7 @@ const STARS = (() => {
 
 // ── Ritar hela scenen ───────────────────────────────────────────────────────
 function drawScene(ctx, W, H, time_hours, altitude, sunCol, sky, waveT) {
-    const horizonY = Math.round(H * 0.58);
+    const horizonY = Math.round(H * 0.76);
 
     // Solens position på duken
     const dayFrac = (time_hours - 6) / 12;       // 0 vid soluppgång, 1 vid solnedgång
@@ -660,7 +530,7 @@ function drawScene(ctx, W, H, time_hours, altitude, sunCol, sky, waveT) {
             const wobble = 6 * Math.sin(y * 0.12 + phase) + 3 * Math.sin(y * 0.28 + phase * 1.7);
             // Alfa fadar mot botten + flimrar subtilt med tiden
             const flicker = 0.85 + 0.15 * Math.sin(y * 0.5 + waveT * 3 + i);
-            const baseAlpha = (1 - t1) * 0.42 * flicker;
+            const baseAlpha = (1 - t1) * 0.24 * flicker;
             // Extra glitter-modulering
             const bandMod = 0.35 + 0.65 * Math.abs(Math.sin(y * 0.18 + waveT * 1.1));
             const alpha = baseAlpha * bandMod;
@@ -703,395 +573,427 @@ function drawScene(ctx, W, H, time_hours, altitude, sunCol, sky, waveT) {
     ctx.stroke();
 }
 
-// ── Formaterare ─────────────────────────────────────────────────────────────
-const fmt = (v, d = 1) => v.toFixed(d).replace('.', ',');
-function formatTime(h) {
-    h = ((h % 24) + 24) % 24;
-    const hh = Math.floor(h);
-    const mm = Math.round((h - hh) * 60);
-    const m = mm === 60 ? 0 : mm;
-    const extra = mm === 60 ? 1 : 0;
-    return `${String((hh + extra) % 24).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+
+VIT = sunColorAt(90, true);
+
+// andelen av ljuset som finns kvar i strålen efter luftmassan M
+const andel = (nm, M) => Math.exp(-rayleighTau(nm) * M);
+
+const COL = { ink: '#0f1620', muted: '#5a6170' };
+const FARGER = [['blått', 450, '#1f55b5'], ['grönt', 550, '#1e7a37'], ['rött', 650, '#b3261e']];
+const nmFarg = (nm) => {
+    let r = 0, g = 0, b = 0;
+    if (nm < 440) { r = (440 - nm) / 60; b = 1; }
+    else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+    else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+    else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+    else if (nm < 645) { r = 1; g = (645 - nm) / 65; }
+    else r = 1;
+    const s = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 645 ? 0.62 + 0.38 * (700 - nm) / 55 : 1;
+    return `rgb(${[r, g, b].map(v => Math.round(255 * Math.pow(Math.max(0, v * s), 1.2))).join(',')})`;
+};
+const tal = (x, d) => { const s = x.toFixed(d || 0); return parseFloat(s) === 0 ? '0' : s.replace('.', ',').replace('-', '−'); };
+const procent = (a) => { const p = a * 100; return (p >= 9.5 ? tal(p) : p >= 0.95 ? tal(p, 1) : p >= 0.01 ? tal(p, 2) : '0') + '\u00a0%'; };
+const klocka = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const fargord = (alt) => (alt < -0.8 ? 'har gått ned' : alt < 4 ? 'ser orangeröd ut' : alt < 9 ? 'ser orange ut' : alt < 18 ? 'ser gul ut' : alt < 32 ? 'ser gulvit ut' : 'ser vit ut');
+
+const LAGEN = [['Soluppgång', 6], ['Förmiddag', 9], ['Mitt på dagen', 12], ['Kväll', 17], ['Solnedgång', 18]];
+const FARTER = [['Långsamt', 0.35], ['Normalt', 0.9], ['Snabbt', 2.5]];
+
+const SIM = { tid: 12, reserv: 0, satt: null, vag: 0, rita: null };
+
+function layout(W, H) {
+    const smal = W < 600, w = W - SIM.reserv;
+    const hh = Math.round(H * (smal ? 0.42 : 0.5));
+    const y = hh + (smal ? 50 : 56), bh = H - y - 12;
+    return { smal, w, himmel: { w, h: hh },
+             rad: hh + (smal ? 20 : 24),
+             vag: smal ? null : { x: 14, y, w: Math.round(w * 0.42), h: bh },
+             dia: smal ? { x: 30, y: y + 26, w: w - 30 - 44, h: bh - 26 - 26 } : { x: Math.round(w * 0.42) + 60, y: y + 34, w: w - Math.round(w * 0.42) - 60 - 50, h: bh - 34 - 24 } };
 }
 
-// Kort beskrivning av solens hue
-function colorDescription(altitude, sunCol) {
-    if (altitude < -1) return 'Under horisonten';
-    if (altitude < 2)  return 'Djupt röd';
-    if (altitude < 5)  return 'Glödande röd-orange';
-    if (altitude < 10) return 'Varm orange';
-    if (altitude < 20) return 'Gulorange';
-    if (altitude < 35) return 'Gulvit';
-    if (altitude < 55) return 'Varm vit';
-    return 'Nära vit';
-}
+function Scen() {
+    const ref = useRef(null);
+    useEffect(() => {
+        const el = ref.current;
+        const cv = document.createElement('canvas');
+        cv.setAttribute('role', 'img');
+        cv.setAttribute('aria-label', 'Solen över havet, ljusets väg genom atmosfären och ett diagram över vilka färger som finns kvar i solljuset.');
+        el.appendChild(cv);
+        const ctx = cv.getContext('2d');
+        let W = 10, H = 10, dpr = 1, drar = false, raf = 0, senast = performance.now(), synlig = true;
+        const passa = () => {
+            dpr = Math.min(2, window.devicePixelRatio || 1);
+            W = Math.max(50, el.clientWidth); H = Math.max(50, el.clientHeight);
+            cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+            cv.style.width = '100%'; cv.style.height = '100%';
+            rita();
+        };
+        const text = (t, x, y, o) => {
+            o = o || {};
+            ctx.font = `${o.it ? 'italic ' : ''}${o.v || 500} ${o.px || 14}px Poppins, sans-serif`;
+            ctx.fillStyle = o.c || COL.ink; ctx.textAlign = o.a || 'left'; ctx.textBaseline = 'alphabetic';
+            ctx.fillText(t, x, y);
+            return ctx.measureText(t).width;
+        };
 
-// ── Tidspreset-knappar ──────────────────────────────────────────────────────
-const PRESETS = [
-    { name: 'Soluppgång',   icon: '🌅', t: 6.0  },
-    { name: 'Förmiddag',    icon: '☀️', t: 9.0  },
-    { name: 'Middag',       icon: '🔆', t: 12.0 },
-    { name: 'Solnedgång',   icon: '🌇', t: 18.0 },
-];
-
-const SPEEDS = [1, 2, 5, 15];
-
-// ── Huvudkomponent ─────────────────────────────────────────────────────────
-function SolensFarg() {
-    const [time, setTime]       = useState(12.0);
-    const [playing, setPlaying] = useState(false);
-    const [speed, setSpeed]     = useState(2);
-
-    // Refs för animationsloopen
-    const timeRef    = useRef(time);
-    const playingRef = useRef(playing);
-    const speedRef   = useRef(speed);
-    useEffect(() => { timeRef.current    = time;    }, [time]);
-    useEffect(() => { playingRef.current = playing; }, [playing]);
-    useEffect(() => { speedRef.current   = speed;   }, [speed]);
-
-    const canvasRef  = useRef(null);
-    const sceneRef   = useRef(null);
-    const waveTRef   = useRef(0);
-    const [size, setSize] = useState({ W: 1000, H: 460 });
-    const [isFullscreen, setIsFullscreen] = useState(false);
-
-    // Fullskärm
-    const toggleFullscreen = () => {
-        const el = sceneRef.current;
-        if (!el) return;
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        } else {
-            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        // ── Ljusets väg genom luften ──
+        function vagen(P, alt, farg) {
+            ctx.save();
+            ctx.beginPath(); ctx.roundRect(P.x, P.y, P.w, P.h, 10); ctx.clip();
+            ctx.fillStyle = '#12151b'; ctx.fillRect(P.x, P.y, P.w, P.h);
+            const cx = P.x + P.w / 2, mark = P.y + P.h - 40;
+            const hojd = P.h * 0.27, L = P.w * 0.44, R = (L * L - hojd * hojd) / (2 * hojd), cy = mark + R;
+            const q = ctx.createRadialGradient(cx, cy, R, cx, cy, R + hojd);
+            q.addColorStop(0, '#8fc3ea'); q.addColorStop(1, '#4b83b6');
+            ctx.beginPath(); ctx.arc(cx, cy, R + hojd, 0, 7); ctx.fillStyle = q; ctx.fill();
+            ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = '#7f9468'; ctx.fill();
+            // strålen
+            const hoger = SIM.tid > 12 ? 1 : -1, a = Math.max(0, alt) * Math.PI / 180, oy = mark - 11;
+            if (alt > -0.8) {
+                const b = oy - cy, s = Math.sin(a), rr = R + hojd;
+                const l = b * s + Math.sqrt(b * b * s * s - b * b + rr * rr);
+                const px = cx + hoger * l * Math.cos(a), py = oy - l * s;
+                const ux = cx + hoger * (l + 400) * Math.cos(a), uy = oy - (l + 400) * s;
+                ctx.lineCap = 'butt'; ctx.lineWidth = 4;
+                ctx.strokeStyle = '#fdfcf6'; ctx.beginPath(); ctx.moveTo(ux, uy); ctx.lineTo(px, py); ctx.stroke();
+                const gr = ctx.createLinearGradient(px, py, cx, oy);
+                gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, rgbStr(farg));
+                ctx.strokeStyle = 'rgba(15,22,32,0.45)'; ctx.lineWidth = 6.5; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx + hoger * 7 * Math.cos(a), oy - 7 * s); ctx.stroke();
+                ctx.strokeStyle = gr; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(cx + hoger * 7 * Math.cos(a), oy - 7 * s); ctx.stroke();
+                // spritt blått ljus: små pilar åt sidorna, svagare längs strålen när det blå tar slut
+                const antal = Math.max(1, Math.round(l / 34));
+                for (let i = 0; i < antal; i++) {
+                    const t = (i + 0.5) / antal, x = px + (cx - px) * t, y = py + (oy - py) * t;
+                    // andelen blått som är kvar här, med 80 % genom varje luftmassa
+                    ctx.globalAlpha = Math.max(0, Math.min(1, 1.15 * Math.pow(0.8, airmass(Math.max(0, alt)) * t)));
+                    if (ctx.globalAlpha < 0.08) continue;
+                    [1, -1].forEach((sida) => {
+                        const v = Math.atan2(oy - py, cx - px) + sida * (1.15 + 0.35 * (i % 2)), d0 = 6, d1 = 19;
+                        const X0 = x + d0 * Math.cos(v), Y0 = y + d0 * Math.sin(v), X1 = x + d1 * Math.cos(v), Y1 = y + d1 * Math.sin(v);
+                        ctx.strokeStyle = ctx.fillStyle = '#143f96'; ctx.lineWidth = 1.8;
+                        ctx.beginPath(); ctx.moveTo(X0, Y0); ctx.lineTo(X1 - 4 * Math.cos(v), Y1 - 4 * Math.sin(v)); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(X1, Y1); ctx.lineTo(X1 - 7 * Math.cos(v - 0.5), Y1 - 7 * Math.sin(v - 0.5)); ctx.lineTo(X1 - 7 * Math.cos(v + 0.5), Y1 - 7 * Math.sin(v + 0.5)); ctx.closePath(); ctx.fill();
+                    });
+                }
+                ctx.globalAlpha = 1;
+            }
+            // betraktaren
+            ctx.strokeStyle = ctx.fillStyle = COL.ink; ctx.lineWidth = 2; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.arc(cx, oy, 3.6, 0, 7); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(cx, oy + 3); ctx.lineTo(cx, oy + 9); ctx.moveTo(cx - 4, oy + 14); ctx.lineTo(cx, oy + 9); ctx.lineTo(cx + 4, oy + 14); ctx.stroke();
+            text('Ljusets väg genom luften', hoger > 0 ? P.x + 12 : P.x + P.w - 12, P.y + 21, { px: 14, v: 600, c: '#f3eee4', a: hoger > 0 ? 'left' : 'right' });
+            text('jorden', cx, P.y + P.h - 10, { px: 13, a: 'center' });
+            ctx.restore();
         }
-    };
 
-    useEffect(() => {
-        const onChange = () => {
-            setIsFullscreen(!!(document.fullscreenElement || document.webkitFullscreenElement));
-            window.dispatchEvent(new Event('resize'));
-        };
-        document.addEventListener('fullscreenchange', onChange);
-        document.addEventListener('webkitfullscreenchange', onChange);
-        return () => {
-            document.removeEventListener('fullscreenchange', onChange);
-            document.removeEventListener('webkitfullscreenchange', onChange);
-        };
-    }, []);
-
-    // Resize observer
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const update = () => {
-            const rect = canvas.getBoundingClientRect();
-            if (rect.width > 0 && rect.height > 0) {
-                setSize({ W: rect.width, H: rect.height });
+        // ── Diagrammet ──
+        function diagram(D, M, smal, nere) {
+            const x = (nm) => D.x + (nm - 400) / 300 * D.w, y0 = D.y + D.h, topp = planck(501.5, T_SUN) * 1.04;
+            const Y = (v) => y0 - v / topp * (D.h - 20);
+            const px = smal ? 12.5 : 14;
+            if (!nere) for (let X = 0; X < D.w; X++) {
+                const nm = 400 + (X + 0.5) / D.w * 300, yk = Y(planck(nm, T_SUN) * andel(nm, M));
+                ctx.fillStyle = nmFarg(nm); ctx.fillRect(D.x + X, yk, 1.4, y0 - yk);
             }
-        };
-        update();
-        const obs = new ResizeObserver(update);
-        obs.observe(canvas);
-        window.addEventListener('resize', update);
-        return () => { obs.disconnect(); window.removeEventListener('resize', update); };
-    }, []);
+            ctx.beginPath();
+            for (let nm = 400; nm <= 700; nm += 2) { const yk = Y(planck(nm, T_SUN)); if (nm === 400) ctx.moveTo(x(nm), yk); else ctx.lineTo(x(nm), yk); }
+            ctx.setLineDash([6, 4]); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.8; ctx.stroke(); ctx.setLineDash([]);
+            // axlarna
+            ctx.strokeStyle = ctx.fillStyle = COL.ink; ctx.lineWidth = 1.5; ctx.lineCap = 'butt';
+            ctx.beginPath(); ctx.moveTo(D.x, D.y - 6); ctx.lineTo(D.x, y0); ctx.lineTo(D.x + D.w + 14, y0); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(D.x + D.w + 23, y0); ctx.lineTo(D.x + D.w + 13, y0 - 5); ctx.lineTo(D.x + D.w + 13, y0 + 5); ctx.fill();
+            ctx.beginPath(); ctx.moveTo(D.x, D.y - 15); ctx.lineTo(D.x - 5, D.y - 5); ctx.lineTo(D.x + 5, D.y - 5); ctx.fill();
+            text('λ', D.x + D.w + 17, y0 - 10, { px: px + 2, it: true, a: 'center' });
+            text('nm', D.x + D.w + 19, y0 + 19, { px, a: 'center' });
+            [400, 500, 600, 700].forEach((nm) => { if (nm < 700 || !smal) { ctx.fillStyle = COL.ink; ctx.fillRect(x(nm) - 0.7, y0, 1.4, 5); text(String(nm), x(nm) - (nm === 700 ? 13 : 0), y0 + 19, { px, a: 'center' }); } });
+            text(smal ? (D.w < 250 ? 'streckat: ute i rymden' : 'Kvar i solljuset (streckat: ute i rymden)') : 'Färgerna i solljuset (streckat: ute i rymden)', D.x + 11, D.y - 9, { px: smal ? 12.5 : 14, v: 600 });
+            // andelen kvar
+            FARGER.forEach(([namn, nm, col]) => {
+                const a = nere ? 0 : andel(nm, M), t = procent(a), xx = x(nm);
+                const yk = Y(planck(nm, T_SUN) * a), upp = Y(planck(nm, T_SUN));
+                const plats = y0 - yk > 46, ty = plats ? Math.max(yk + 24, upp + 24) : yk - 24;
+                ctx.font = `600 ${px + 1}px Poppins, sans-serif`;
+                const bw = Math.max(ctx.measureText(t).width, ctx.measureText(namn).width) + 14;
+                ctx.fillStyle = 'rgba(251,247,239,0.94)'; ctx.beginPath(); ctx.roundRect(xx - bw / 2, ty - 16, bw, 37, 6); ctx.fill();
+                text(namn, xx, ty - 1, { px, a: 'center', c: col, v: 600 });
+                text(t, xx, ty + 16, { px: px + 1, v: 600, a: 'center' });
+            });
+        }
 
-    // Sätt canvas pixel-storlek när size ändras
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width  = Math.round(size.W * dpr);
-        canvas.height = Math.round(size.H * dpr);
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }, [size]);
-
-    // Animationsloop
-    useEffect(() => {
-        let raf;
-        let lastT = performance.now();
-
-        const tick = (now) => {
-            const dt = Math.min(0.05, (now - lastT) / 1000); // cap för att undvika stora hopp
-            lastT = now;
-
-            // Tiden för vågor flyter alltid
-            waveTRef.current  += dt;
-
-            // Solens tid avancerar bara när playing är true
-            if (playingRef.current) {
-                const dThours = dt * speedRef.current * 0.5; // 0,5 h per sekund vid hastighet 1×
-                let nt = timeRef.current + dThours;
-                if (nt > TIME_MAX) nt = TIME_MIN + (nt - TIME_MAX);
-                timeRef.current = nt;
-                setTime(nt);
+        function rita() {
+            if (W < 200 || H < 200) return;
+            const L = layout(W, H), alt = altitudeFromTime(SIM.tid), M = airmass(Math.max(0, alt)), nere = alt < -0.8;
+            const farg = sunColorAt(alt);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, W, H);
+            ctx.save();
+            ctx.beginPath(); ctx.rect(0, 0, L.himmel.w, L.himmel.h); ctx.clip();
+            drawScene(ctx, L.himmel.w, L.himmel.h, SIM.tid, alt, farg, skyColorsAt(alt), SIM.vag);
+            ctx.restore();
+            // raden med värden
+            const px = L.smal ? 13 : 16, y = L.rad;
+            const skriv = (delar, x0, a) => {
+                const bredd = delar.reduce((s, [t, it]) => { ctx.font = `${it ? 'italic ' : ''}600 ${px}px Poppins, sans-serif`; return s + ctx.measureText(t).width; }, 0);
+                let xx = a === 'right' ? x0 - bredd : a === 'center' ? x0 - bredd / 2 : x0;
+                delar.forEach(([t, it]) => { xx += text(t, xx, y, { px, v: 600, it }); });
+            };
+            if (L.smal) {
+                skriv([[`Solhöjd ${tal(alt)}°`]], 12);
+                skriv([['Luftmassa '], ['M', true], [nere ? ' saknas' : ` = ${tal(M, M < 10 ? 1 : 0)}`]], L.w - 12, 'right');
+                text(`Solen ${fargord(alt)}`, 12, y + 19, { px, v: 600, c: '#8a2a12' });
+            } else {
+                skriv([[`Solens höjd: ${tal(alt)}°`]], 16);
+                skriv([['Luftmassa: '], ['M', true], [nere ? ' saknas' : ` = ${tal(M, M < 10 ? 1 : 0)}`]], L.w / 2, 'center');
+                skriv([[`Solen ${fargord(alt)}`]], L.w - 16, 'right');
             }
+            if (L.vag) vagen(L.vag, alt, farg);
+            diagram(L.dia, M, L.smal, nere);
+        }
+        SIM.rita = rita;
 
-            // Rita scen
-            const canvas = canvasRef.current;
-            if (canvas) {
-                const ctx = canvas.getContext('2d');
-                const t   = timeRef.current;
-                const alt = altitudeFromTime(t);
-                const sunCol = sunColorAt(alt);
-                const sky = skyColorsAt(alt);
-                drawScene(ctx, size.W, size.H, t, alt, sunCol, sky, waveTRef.current);
-            }
-
+        const tick = (nu) => {
             raf = requestAnimationFrame(tick);
+            const dt = Math.min(0.05, (nu - senast) / 1000);
+            if (!synlig || nu - senast < 30) return;
+            senast = nu; SIM.vag += dt;
+            if (SIM.spelar && !drar && SIM.satt) SIM.satt(SIM.tid + dt * SIM.fart > TIME_MAX ? TIME_MIN : SIM.tid + dt * SIM.fart);
+            rita();
         };
         raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
-    }, [size]);
+        const io = new IntersectionObserver((e) => { synlig = e[0].isIntersecting; }); io.observe(el);
 
-    // Härledningar för paneler
-    const altitude = altitudeFromTime(time);
-    const sunCol   = sunColorAt(altitude);
-    const M = airmass(altitude);
+        const las = (e) => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, L: layout(W, H) }; };
+        const iHimlen = ({ x, y, L }) => x < L.himmel.w && y < L.himmel.h && !(x < 62 && y < 62);
+        const satt = (p) => { const t = 6 + 12 * (p.x / p.L.himmel.w - 0.08) / 0.84; if (SIM.satt) SIM.satt(Math.max(TIME_MIN, Math.min(TIME_MAX, t))); };
+        const ned = (e) => { const p = las(e); if (!iHimlen(p)) return; drar = true; try { cv.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); if (SIM.stopp) SIM.stopp(); satt(p); };
+        const flytt = (e) => { const p = las(e); if (drar) satt(p); cv.style.cursor = drar ? 'grabbing' : iHimlen(p) ? 'grab' : 'default'; };
+        const upp = () => { drar = false; };
+        const tstart = (e) => { const t = e.touches[0]; if (t && iHimlen(las(t))) e.preventDefault(); };
+        cv.addEventListener('pointerdown', ned); cv.addEventListener('pointermove', flytt);
+        cv.addEventListener('pointerup', upp); cv.addEventListener('pointercancel', upp);
+        cv.addEventListener('touchstart', tstart, { passive: false });
+        const ro = new ResizeObserver(passa); ro.observe(el);
+        // canvas laddar inte typsnittet av sig självt
+        if (document.fonts && document.fonts.load) ['500 14px Poppins', '600 14px Poppins', 'italic 500 14px Poppins', 'italic 600 14px Poppins'].forEach((f) => document.fonts.load(f));
+        passa();
+        return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); SIM.rita = null; };
+    }, []);
+    return <div className="tre-mount" ref={ref}></div>;
+}
+
+const Slider = ({ label, value, min, max, step, onChange, valueText, sub }) => (
+    <div className="mb-3">
+        <div className="flex justify-between items-baseline mb-1">
+            <span className="text-sm font-bold" style={{ color: 'var(--lab-ink)' }}>{label}</span>
+            <div className="font-mono font-semibold text-sm" style={{ color: 'var(--lab-accent)' }}>{valueText}</div>
+        </div>
+        <input type="range" min={min} max={max} step={step} value={value} aria-label={label}
+               onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full cursor-pointer" />
+        {sub && <div className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>{sub}</div>}
+    </div>
+);
+const StSlider = ({ label, value, min, max, step, onChange, valueText }) => (
+    <div className="st-slider">
+        <div className="st-slider-top">
+            <span>{label}</span>
+            <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{valueText}</span>
+        </div>
+        <input type="range" min={min} max={max} step={step} value={value} aria-label={label}
+               onChange={(e) => onChange(parseFloat(e.target.value))} />
+    </div>
+);
+const Knappar = ({ val, aktiv, valj }) => (
+    <div className="ex-rad">
+        {val.map(([n, v]) => <button key={n} className={'ex-knapp' + (Math.abs(aktiv - v) < 0.01 ? ' active' : '')} onClick={() => valj(v)}>{n}</button>)}
+    </div>
+);
+const Sym = ({ ord, children }) => (
+    <span className="flex flex-col items-center">
+        <span className="flbl">{ord}</span>
+        <span className="fnum" style={{ whiteSpace: 'nowrap' }}>{children}</span>
+        <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{ord}</span>
+    </span>
+);
+const FormulaCard = () => (
+    <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-8 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+        <div className="flex items-center gap-x-2">
+            <Sym ord="Spridning"><em>S</em></Sym><span className="fnum">∝</span>
+            <span className="flex flex-col items-center">
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>Våglängd</span>
+                <span className="fnum" style={{ lineHeight: 1.15 }}>1</span>
+                <span className="fnum" style={{ borderTop: '2px solid currentColor', padding: '0 3px', lineHeight: 1.25 }}><em>λ</em><sup>4</sup></span>
+                <span className="flbl">Våglängd</span>
+            </span>
+        </div>
+        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 520 }}>
+            Ju kortare våglängd, desto mer sprids ljuset i luften. Blått ljus sprids ungefär fyra gånger så mycket som rött.
+        </p>
+    </div>
+);
+
+const App = () => {
+    const q = parseFloat(new URLSearchParams(location.search).get('tid'));
+    const [tid, setTid] = useState(q >= TIME_MIN && q <= TIME_MAX ? q : 16);
+    const [spelar, setSpelar] = useState(false);
+    const [fart, setFart] = useState(0.9);
+    const [isFullscreen, setIsFullscreen] = useState(false);
+    const [oppen, setOppen] = useState(true);
+    const [bredd, setBredd] = useState(800);
+    const wrapRef = useRef(null);
+    const MINI = document.documentElement.classList.contains('mini-mode');
+    const iRuta = isFullscreen || MINI;
+
+    SIM.tid = tid; SIM.satt = setTid; SIM.spelar = spelar; SIM.fart = fart; SIM.stopp = () => setSpelar(false);
+    // scenen slutar före inställningsrutan i helskärm
+    SIM.reserv = isFullscreen && oppen && bredd > 600 ? 278 : 0;
+
+    useEffect(() => {
+        const el = wrapRef.current;
+        const handler = () => setIsFullscreen((document.fullscreenElement || document.webkitFullscreenElement) === el);
+        document.addEventListener('fullscreenchange', handler);
+        document.addEventListener('webkitfullscreenchange', handler);
+        const ro = new ResizeObserver(() => setBredd(el.clientWidth)); ro.observe(el);
+        return () => { document.removeEventListener('fullscreenchange', handler); document.removeEventListener('webkitfullscreenchange', handler); ro.disconnect(); };
+    }, []);
+    const toggleFullscreen = () => {
+        const el = wrapRef.current;
+        if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    };
+    const valj = (t) => { setSpelar(false); setTid(t); };
+    const reglage = (S) => (
+        <S label="Klockan" value={tid} min={TIME_MIN} max={TIME_MAX} step={0.02} onChange={valj} valueText={klocka(tid)}
+           sub="Du kan också dra solen över himlen." />
+    );
+    const spelknapp = () => (
+        <button className="btn-toggle" onClick={() => setSpelar(!spelar)}>{spelar ? 'Pausa' : 'Låt solen gå'}</button>
+    );
+
+    const sceneToggles = () => {
+        if (!iRuta) return null;
+        if (!oppen) return (
+            <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                    <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                    <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                </svg>
+            </button>
+        );
+        return (
+            <div className="scene-toggles stor">
+                <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                </button>
+                {!MINI && <div className="st-title">Reglage</div>}
+                <div className="st-sliders">{reglage(StSlider)}</div>
+                <Knappar val={LAGEN} aktiv={tid} valj={valj} />
+                {!MINI && <div className="st-title mt">Hastighet</div>}
+                {!MINI && <Knappar val={FARTER} aktiv={fart} valj={setFart} />}
+                <div className="st-actions">{spelknapp()}</div>
+            </div>
+        );
+    };
 
     return (
-        <div style={{fontFamily:"'Poppins',sans-serif"}}>
-
-            {/* ── Scen ── */}
-            <div className="glass-card" style={{padding:'16px',marginBottom:'18px'}}>
-                <div className="scene-wrap" ref={sceneRef}>
-                    <canvas ref={canvasRef} className="scene-canvas" />
-                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
-
-                    {isFullscreen && (
-                        <div className="fs-time-bar">
-                            <button
-                                className={`play-btn${playing ? ' active' : ''}`}
-                                onClick={() => setPlaying(p => !p)}
-                                aria-label={playing ? 'Pausa' : 'Spela'}
-                                style={{flexShrink:0}}
-                            >
-                                {playing ? (
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
-                                        <rect x="6" y="5" width="4" height="14" rx="1"/>
-                                        <rect x="14" y="5" width="4" height="14" rx="1"/>
+        <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+            <div className="max-w-6xl mx-auto pt-6">
+                <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                    <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-5.4">Fysik nivå 2</a> / Solens färg
+                </div>
+                <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Solens färg</h1>
+                <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
+                    Varför är solen vit mitt på dagen men röd när den går ned? Dra solen över himlen och se vilka färger
+                    som finns kvar i solljuset när det har passerat luften.
+                </p>
+                <FormulaCard />
+                <main className="flex flex-col lg:flex-row gap-6">
+                    <div className="lg:w-2/3 order-1">
+                        <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                            <Scen />
+                            {sceneToggles()}
+                            <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                {isFullscreen ? (
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
                                     </svg>
                                 ) : (
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
-                                        <path d="M8 5v14l11-7z"/>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                        <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
                                     </svg>
                                 )}
                             </button>
-                            <div style={{flex:1,minWidth:0}}>
-                                <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:'4px'}}>
-                                    <div style={{fontSize:'0.68rem',fontWeight:600,color:'#94a3b8',textTransform:'uppercase',letterSpacing:'0.07em'}}>
-                                        Tid på dygnet
-                                    </div>
-                                    <div style={{fontSize:'1rem',fontWeight:700,color:'#e2e8f0',fontVariantNumeric:'tabular-nums'}}>
-                                        {formatTime(time)}
-                                    </div>
-                                </div>
-                                <input
-                                    type="range"
-                                    className="time-slider"
-                                    min={TIME_MIN}
-                                    max={TIME_MAX}
-                                    step={0.01}
-                                    value={time}
-                                    onChange={e => {
-                                        const v = +e.target.value;
-                                        timeRef.current = v;
-                                        setTime(v);
-                                    }}
-                                />
-                            </div>
                         </div>
-                    )}
+                    </div>
+                    <div className="lg:w-1/3 order-2">
+                        <div className="glass-card rounded-xl p-4 mb-3">
+                            {reglage(Slider)}
+                            <Knappar val={LAGEN} aktiv={tid} valj={valj} />
+                            <div className="flbl mt-4 mb-2">Hastighet</div>
+                            <Knappar val={FARTER} aktiv={fart} valj={setFart} />
+                            <div className="mt-3">{spelknapp()}</div>
+                        </div>
+                        <div className="glass-card rounded-xl p-4">
+                            <div className="flbl mb-1">Prova själv</div>
+                            <ol className="text-sm list-decimal pl-5 space-y-1" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li>Välj Mitt på dagen. Vilken färg har minskat mest?</li>
+                                <li>Dra solen ned mot havet. Vad händer med luftmassan?</li>
+                                <li>Vilka färger är kvar vid solnedgången?</li>
+                            </ol>
+                        </div>
+                    </div>
+                </main>
+
+                <div className="grid md:grid-cols-3 gap-4 mt-6">
+                    <div className="glass-card rounded-xl p-4">
+                        <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Solen blir röd</h3>
+                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                            När solen står högt passerar ljuset ungefär en luftmassa, och det mesta av alla färger når fram.
+                            Vid horisonten passerar det 38 luftmassor. Då har nästan allt blått och grönt ljus spridits åt sidorna,
+                            men en del av det röda är kvar.
+                        </p>
+                    </div>
+                    <div className="glass-card rounded-xl p-4">
+                        <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Himlen blir blå</h3>
+                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                            Det blå ljuset försvinner inte. Luftens molekyler sprider det åt alla håll, och en del av det når
+                            ögat från hela himlen. Därför är himlen blå på dagen.
+                        </p>
+                    </div>
+                    <div className="glass-card rounded-xl p-4">
+                        <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vad är en luftmassa?</h3>
+                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                            Luftmassan <em>M</em> säger hur mycket luft ljuset passerar, jämfört med när solen står rakt ovanför oss.
+                            Då är <span style={{ whiteSpace: "nowrap" }}><em>M</em> = 1</span>. Är <span style={{ whiteSpace: "nowrap" }}><em>M</em> = 2</span> passerar ljuset dubbelt så mycket luft.
+                        </p>
+                    </div>
                 </div>
+
+                <details className="glass-card rounded-xl p-4 mt-4">
+                    <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Så är simuleringen gjord</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                    <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                        Solens färg är beräknad. Utgångspunkten är ljuset från en svart kropp med temperaturen 5&nbsp;778&nbsp;K. För varje våglängd
+                        beräknas hur mycket ljus som sprids bort i ren luft, och resten vägs samman med ögats känslighet för olika färger.
+                        Himlens färger är däremot valda för hand. Bilden av ljusets väg är inte skalenlig: den verkliga atmosfären är mycket tunnare
+                        jämfört med jorden. Damm, dis och moln är inte med. De kan göra en riktig solnedgång rödare eller blekare. I verkligheten blir solen också
+                        mycket svagare när den står lågt. Titta ändå aldrig rakt mot solen.
+                    </p>
+                </details>
+                <details className="glass-card rounded-xl p-4 mt-4">
+                    <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                    <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                        <li><strong>"Solen är gul."</strong> Nej. Sedd från rymden är solen vit. Den kan se gul ut när den står ganska lågt.</li>
+                        <li><strong>"Solen är kallare på kvällen."</strong> Nej. Solen är likadan hela dagen. Det är ljusets väg genom luften som blir längre.</li>
+                        <li><strong>"Himlen är blå eftersom den speglar havet."</strong> Nej. Himlen är blå även mitt över en kontinent. Det blå ljuset har spridits av luften.</li>
+                    </ul>
+                </details>
             </div>
-
-            {/* ── Kontroller ── */}
-            <div className="glass-card" style={{padding:'20px 24px',marginBottom:'18px'}}>
-                <div style={{display:'flex',alignItems:'center',gap:'14px',marginBottom:'14px',flexWrap:'wrap'}}>
-                    <button
-                        className={`play-btn${playing ? ' active' : ''}`}
-                        onClick={() => setPlaying(p => !p)}
-                        aria-label={playing ? 'Pausa' : 'Spela'}
-                    >
-                        {playing ? (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
-                                <rect x="6" y="5" width="4" height="14" rx="1"/>
-                                <rect x="14" y="5" width="4" height="14" rx="1"/>
-                            </svg>
-                        ) : (
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="#38bdf8">
-                                <path d="M8 5v14l11-7z"/>
-                            </svg>
-                        )}
-                    </button>
-
-                    <div style={{flex:1,minWidth:'200px'}}>
-                        <div style={{display:'flex',justifyContent:'space-between',alignItems:'baseline',marginBottom:'6px'}}>
-                            <div style={{fontSize:'0.72rem',fontWeight:600,color:'#64748b',textTransform:'uppercase',letterSpacing:'0.07em'}}>
-                                Tid på dygnet
-                            </div>
-                            <div style={{fontSize:'1.15rem',fontWeight:700,color:'var(--lab-ink, #0f1620)',fontVariantNumeric:'tabular-nums'}}>
-                                {formatTime(time)}
-                            </div>
-                        </div>
-                        <input
-                            type="range"
-                            className="time-slider"
-                            min={TIME_MIN}
-                            max={TIME_MAX}
-                            step={0.01}
-                            value={time}
-                            onChange={e => {
-                                const v = +e.target.value;
-                                timeRef.current = v;
-                                setTime(v);
-                            }}
-                        />
-                        <div style={{display:'flex',justifyContent:'space-between',fontSize:'0.68rem',color:'#475569',marginTop:'4px'}}>
-                            <span>05:00</span><span>09:00</span><span>12:00</span><span>15:00</span><span>19:00</span>
-                        </div>
-                    </div>
-
-                    <div className="speed-selector">
-                        {SPEEDS.map(s => (
-                            <button
-                                key={s}
-                                className={`speed-btn${speed === s ? ' active' : ''}`}
-                                onClick={() => setSpeed(s)}
-                            >
-                                {s}×
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                <div style={{display:'flex',gap:'8px',flexWrap:'wrap'}}>
-                    {PRESETS.map(p => (
-                        <button
-                            key={p.name}
-                            className={`preset-btn${Math.abs(time - p.t) < 0.01 ? ' active' : ''}`}
-                            onClick={() => { setPlaying(false); timeRef.current = p.t; setTime(p.t); }}
-                        >
-                            <span style={{fontSize:'1.05rem'}}>{p.icon}</span>
-                            <span>{p.name}</span>
-                        </button>
-                    ))}
-                </div>
-            </div>
-
-            {/* ── Värden ── */}
-            <div className="glass-card" style={{padding:'18px 24px',marginBottom:'18px'}}>
-                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(180px,1fr))',gap:'10px'}}>
-                    <div className="value-card">
-                        <div className="value-label">Solhöjd</div>
-                        <div className="value-number">
-                            <em>h</em> = {fmt(altitude, 1)}
-                            <span className="unit">°</span>
-                        </div>
-                    </div>
-                    <div className="value-card">
-                        <div className="value-label">Luftmassa</div>
-                        <div className="value-number" title="Kasten-Young airmass">
-                            <em>M</em> = {altitude > -0.5 ? fmt(M, 2) : '—'}
-                        </div>
-                    </div>
-                    <div className="value-card">
-                        <div className="value-label">Solens färg</div>
-                        <div style={{display:'flex',alignItems:'center',gap:'12px',marginTop:'2px'}}>
-                            <div className="sun-swatch" style={{
-                                background: rgbStr(sunCol),
-                                boxShadow: altitude > 0 ? `0 0 18px ${rgbStr(sunCol)}` : 'none',
-                            }}/>
-                            <div style={{fontSize:'0.82rem',color:'#cbd5e1',lineHeight:1.35}}>
-                                {colorDescription(altitude, sunCol)}
-                                <div style={{fontSize:'0.68rem',color:'#64748b',marginTop:'2px'}}>
-                                    RGB ({sunCol.r}, {sunCol.g}, {sunCol.b})
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* ── Teori ── */}
-            <div className="glass-card" style={{padding:'26px 30px'}}>
-                <h2 style={{fontSize:'1.05rem',fontWeight:700,color:'#e2e8f0',marginBottom:'16px'}}>
-                    Fysiken bakom
-                </h2>
-
-                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',gap:'14px',marginBottom:'20px'}}>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.72rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Rayleigh-spridning
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#38bdf8',fontWeight:600}}>
-                            σ<sub>R</sub> ∝ 1⁄<em>λ</em><sup>4</sup>
-                        </div>
-                        <div style={{fontSize:'0.74rem',color:'#64748b',marginTop:'5px'}}>
-                            Blått ljus (440 nm) sprids ≈ 6× mer än rött (650 nm).
-                        </div>
-                    </div>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.72rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Transmission genom atmosfären
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#a855f7',fontWeight:600}}>
-                            <em>I</em>(<em>λ</em>) = <em>I</em><sub>0</sub>(<em>λ</em>) · e<sup>−τ(<em>λ</em>)·<em>M</em></sup>
-                        </div>
-                        <div style={{fontSize:'0.74rem',color:'#64748b',marginTop:'5px'}}>
-                            τ är atmosfärens optiska tjocklek vid våglängden λ.
-                        </div>
-                    </div>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.72rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Luftmassa
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#22c55e',fontWeight:600}}>
-                            <em>M</em>(<em>h</em>) ≈ 1 ⁄ sin <em>h</em>
-                        </div>
-                        <div style={{fontSize:'0.74rem',color:'#64748b',marginTop:'5px'}}>
-                            Vid zenit: M = 1. Vid horisonten: M ≈ 38 (Kasten-Young).
-                        </div>
-                    </div>
-                </div>
-
-                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'18px',
-                    fontSize:'0.88rem',color:'#94a3b8',lineHeight:1.7}}>
-                    <div>
-                        <strong style={{color:'#cbd5e1',display:'block',marginBottom:'4px'}}>
-                            Varför blir solen röd vid horisonten?
-                        </strong>
-                        När solen står högt passerar dess strålar genom ungefär en luftmassa atmosfär — då sprids ett måttligt antal blå fotoner ur den direkta strålen och det räcker inte för att förändra färgen nämnvärt. När solen närmar sig horisonten måste ljuset däremot korsa <em>mycket</em> mer luft — upp till cirka 38 luftmassor. Eftersom Rayleigh-spridningen är starkt våglängdsberoende (∝ 1/λ⁴) försvinner då nästan allt blått och mycket av det gröna, medan det röda ljuset slipper igenom.
-                    </div>
-                    <div>
-                        <strong style={{color:'#cbd5e1',display:'block',marginBottom:'4px'}}>
-                            Varför är himlen blå?
-                        </strong>
-                        Samma spridningsfenomen som förskjuter solen mot rött gör himlen blå. Det blå ljuset som sprids ur den direkta solstrålen behöver ta vägen någonstans — och det når oss från hela himlen istället för från solen. Vid solnedgången blir himlen nära horisonten orange och rosa av samma anledning, medan zenit förblir ganska mörkblå.
-                    </div>
-                    <div>
-                        <strong style={{color:'#cbd5e1',display:'block',marginBottom:'4px'}}>
-                            Hur färgen beräknas
-                        </strong>
-                        Simuleringen startar med solens spektrum approximerat som svartkroppsstrålning vid 5778 K. För varje våglängd i intervallet 380–720 nm beräknas transmissionen <em>e</em><sup>−τ·M</sup>, där τ(λ) följer Rayleighs lag. Det filtrerade spektrumet integreras mot CIE 1931-färgmatchningsfunktionerna för att få XYZ, som sedan omvandlas till sRGB. Resultatet är solens verkliga färg — inte en artistisk tolkning.
-                    </div>
-                </div>
-            </div>
-
         </div>
     );
-}
+};
 
-const container = document.getElementById('root');
-const rootEl = ReactDOM.createRoot(container);
-rootEl.render(<SolensFarg />);
-</script>
-
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>

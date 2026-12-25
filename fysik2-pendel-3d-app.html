@@ -54,7 +54,7 @@
            och går ihop med strecket ovanför. Ordetiketterna står utanför
            roten, över täljaren och under nämnaren. */
         .rb { display: inline-grid; grid-template-columns: auto auto; align-items: stretch; }
-        .rb-lbl { grid-column: 2; text-align: center; }
+        .rb-lbl { grid-column: 2; justify-self: center; width: 0; display: flex; justify-content: center; white-space: nowrap; }
         .rb-lbl.topp { grid-row: 1; margin-bottom: 4px; }
         .rb-lbl.botten { grid-row: 3; margin-top: 4px; }
         .rb-cell { grid-column: 1; grid-row: 2; position: relative; width: 17px; }
@@ -562,7 +562,8 @@
                     } else {
                         const l = st.len, ty = BEAM_H - l * 0.5, d = 3.8 + 0.9 * l;
                         if (which === 'snett') { pos = [-d * 0.72, ty + 0.9, d * 0.66]; tgt = [0, ty, 0]; }
-                        else { pos = [-d, ty + 0.1, 1.2]; tgt = [0, ty, 0]; }
+                        // kameran snett från vänster: stativet hamnar till vänster om pendeln, fritt från etiketterna
+                        else { pos = [-d, ty + 0.1, -0.8]; tgt = [0, ty, 0.45]; }
                     }
                     controls.enableDamping = false;
                     camera.position.set(...pos);
@@ -731,7 +732,7 @@
                                 segs[k].visible = st.show.vag;
                             }
                         }
-                        const narrow = width / height < 1.2;
+                        const narrow = true; // båda etiketterna under pendlarna: till höger hamnade den ena bakom inställningsrutan
                         if (key + narrow !== lastWaveKey) {
                             lastWaveKey = key + narrow;
                             const l0 = pendLen(0, st.gamma), l1 = pendLen(NP - 1, st.gamma);
@@ -1105,7 +1106,7 @@
             const sliderSet = (Comp) => (
                 <React.Fragment>
                     {mode === 'wave' ? (
-                        <Comp label="Mönstrets periodtid (<em>T</em><sub>mönster</sub>)" sub="Tiden på Jorden. Längderna är valda så att pendel nummer <em>k</em> gör 12 + <em>k</em> hela svängningar på den. Ändrar du tiden byts längderna."
+                        <Comp label="Mönstrets periodtid (<em>T</em><sub>mönster</sub>)" sub="Tiden på Jorden. Längderna är valda så att pendel nummer <em>k</em> gör 11 + <em>k</em> hela svängningar på den. Ändrar du tiden byts längderna."
                               value={gamma} min={20} max={40} step={1} unit="s" onChange={setGamma} decimals={0} />
                     ) : (
                         <React.Fragment>
@@ -1197,16 +1198,16 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Pendelvågen i 3D
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.5">Fysik nivå 2</a> / Pendelvågen i 3D
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Pendelvågen i 3D</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
                             Femton pendlar hänger bredvid varandra, och varje pendel är en aning kortare än grannen.
                             Eftersom <strong>kortare pendel ger kortare periodtid</strong> hamnar de snabbt ur takt:
                             kulorna bildar ormar, vågor och till synes kaos. Längderna är räknade så att pendel nummer <em>k</em>{' '}
-                            hinner göra precis 12 + <em>k</em> hela svängningar på samma tid <em>T</em><sub>mönster</sub>, och då står alla
+                            hinner göra precis 11 + <em>k</em> hela svängningar på samma tid <em>T</em><sub>mönster</sub>, och då står alla
                             kulor i rad igen. Välj <strong>Rakt ovanifrån</strong> för att se vågformen, byt himlakropp
-                            och se hur tiden förlängs, eller undersök <strong>en enda pendel</strong> och dess krafter.
+                            och se hur tiden ändras, eller undersök <strong>en enda pendel</strong> och dess krafter.
                         </p>
 
                         {/* Formelkort med ord-etiketter */}
@@ -1384,10 +1385,10 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Varför står de i rad igen?</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Pendel nummer <em>k</em> har periodtiden <em>T</em> = <em>T</em><sub>mönster</sub>/(12 + <em>k</em>), så den hinner göra ett helt antal
+                                    Pendel nummer <em>k</em> har periodtiden <em>T</em> = <em>T</em><sub>mönster</sub>/(11 + <em>k</em>), så den hinner göra ett helt antal
                                     svängningar på <em>T</em><sub>mönster</sub>. Alla pendlar är då tillbaka i sitt startläge samtidigt, även om de
-                                    mitt i förloppet svänger åt helt olika håll. Efter halva tiden bildar kulorna två vågor, och
-                                    vid andra bråkdelar av <em>T</em><sub>mönster</sub> syns fler och fler små vågor tills det ser slumpmässigt ut.
+                                    mitt i förloppet svänger åt helt olika håll. Efter halva tiden står varannan kula i startläget och
+                                    varannan i det motsatta vändläget, så kulorna bildar två rader. Däremellan syns vågor som blir kortare och kortare tills det ser slumpmässigt ut.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
@@ -1403,10 +1404,10 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Prova själv</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Släpp pendlarna och välj <strong>Rakt ovanifrån</strong>: den svarta linjen på bänken är vågformen.
-                                    Välj sedan <strong>Månen</strong>. Samma pendlar svänger långsammare, eftersom <em>g</em> är mindre, men mönstret
+                                    Välj sedan knappen <strong>Månen</strong>. Samma pendlar svänger långsammare, eftersom <em>g</em> är mindre, men mönstret
                                     återkommer ändå, bara senare. Byt till <strong>En pendel med krafter</strong>, ge den ett stort utslag och följ
                                     spännkraften <em>F</em><sub>S</sub>: den är större i lägsta punkten än när pendeln står stilla. Tyngdkraften <em>F</em><sub>G</sub> delas i en
-                                    komposant längs snöret och en tangentiell komposant <em>F</em><sub>1</sub>, som är den kraft som driver pendeln mot jämviktsläget.
+                                    komposant längs snöret och en komposant vinkelrätt mot snöret, <em>F</em><sub>1</sub>, som är den kraft som driver pendeln mot jämviktsläget.
                                     Teorin finns i genomgången{' '}
                                     <a className="underline" href="katalog.html?id=fy2-2.5">Plan matematisk pendel</a>.
                                 </p>

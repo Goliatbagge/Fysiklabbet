@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Newtons första lag — Fysiklabbet</title>
-    <meta name="description" content="Tröghet — en kropp förblir i vila eller likformig rörelse om resulterande kraft är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
+    <meta name="description" content="Tröghet: en kropp förblir i vila eller i likformig rörelse när den resulterande kraften är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-newtons-forsta-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Newtons första lag — Fysik nivå 1">
-    <meta property="og:description" content="Tröghet — en kropp förblir i vila eller likformig rörelse om resulterande kraft är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
+    <meta property="og:description" content="Tröghet: en kropp förblir i vila eller i likformig rörelse när den resulterande kraften är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-newtons-forsta-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Newtons första lag — Fysik nivå 1">
-    <meta name="twitter:description" content="Tröghet — en kropp förblir i vila eller likformig rörelse om resulterande kraft är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
+    <meta name="twitter:description" content="Tröghet: en kropp förblir i vila eller i likformig rörelse när den resulterande kraften är noll. Tre scenarier: rymden, en bil och en fallskärmshoppare.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -85,6 +85,9 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
         .sf-badge em { font-style: italic; }
+        @media (max-width: 600px) {
+            .sf-badge { left: 58px; right: 10px; transform: none; text-align: center; font-size: 13px; padding: 6px 10px; }
+        }
 
         /* On-scene ruta uppe till höger: scenval + visningsval */
         .scene-toggles {
@@ -113,9 +116,6 @@
         }
         .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
 
-        /* Reglage-rad inom fullskärms-dropdown */
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
 
         /* Knappar */
         .btn-toggle {
@@ -219,7 +219,9 @@
             if (!isFinite(num)) return '–';
             const s = num.toFixed(decimals);
             if (parseFloat(s) === 0) return '0';   // exakt noll skrivs utan decimaler (0, inte 0,0)
-            return s.replace('.', ',');
+            const [hel, dec] = s.split('.');
+            const h = hel.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+            return dec === undefined ? h : h + ',' + dec;
         };
 
         // Scengeometri
@@ -255,12 +257,14 @@
 
         // Färger för krafter
         const COL = {
-            v:      '#16a34a', // grön — hastighet
+            v:      '#11803a', // grön — hastighet
+            vMork:  '#4ade80', // hastighet mot mörk rymd
+            drivMork: '#5cc8ff', // drivande kraft mot mörk rymd och mörk väg
             driv:   '#0284c7', // blå — drivande/friktion framåt
-            luft:   '#dc2626', // röd — luftmotstånd
-            tyngd:  '#9333ea', // lila — tyngdkraft
-            res:    '#ea580c', // orange — resulterande kraft
-            span:   '#0284c7', // blå — spännkraft (snöret, hängande läge)
+            luft:   '#b45309', // orange: luftmotstånd
+            tyngd:  '#c8324a', // röd: tyngdkraft (samma färger som i genomgångarna)
+            res:    '#7c3aed', // violett, streckad: resulterande kraft
+            span:   '#0369a1', // blå — spännkraft (snöret, hängande läge)
         };
 
         // ── Seedad RNG (för stjärnor/moln, beräknas en gång) ──────
@@ -272,7 +276,7 @@
         };
 
         // ── SVG-pil ───────────────────────────────────────────────
-        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1 }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1, dash = false }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
             if (len < 0.5) return null;
@@ -286,39 +290,34 @@
                 <g opacity={opacity}>
                     {/* pilens egen mättade färg räcker mot scenens ljusa himmel/kullar —
                         ingen vit kontur (ger bara en suddig vit gloria) */}
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="round" />
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt"
+                          strokeDasharray={dash ? '9 6' : undefined} />
                     <polygon points={headPts} fill={color} />
                 </g>
             );
         };
 
         // Etikett i mättad färg — ingen vit kontur (suddig gloria mot ljus himmel/kullar)
-        const Tag = ({ x, y, color, size = 15, anchor = 'middle', weight = 700, children }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>
-                {children}
-            </text>
-        );
+        // På en smal skärm visas en beskuren scen (se Scene) och etiketterna ritas större.
+        const Smal = React.createContext(false);
+        const Tag = ({ x, y, color, size = 15, anchor = 'middle', weight = 700, children }) => {
+            const smal = React.useContext(Smal);
+            return (
+                <text x={x} y={y} textAnchor={anchor} fontSize={smal ? size * 1.3 : size} fontWeight={weight} fill={color}>
+                    {children}
+                </text>
+            );
+        };
 
         // ── Reglage ──────────────────────────────────────────────
-        const Slider = ({ label, value, min, max, step, onChange, children }) => (
-            <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs flex-shrink-0" style={{ minWidth: 56, color: 'var(--lab-ink-soft)' }}
-                      dangerouslySetInnerHTML={{ __html: label }} />
-                <input type="range" min={min} max={max} step={step} value={value}
-                       onChange={(e) => onChange(parseFloat(e.target.value))}
-                       className="flex-1 cursor-pointer" />
-                {children}
-            </div>
-        );
-
-        const FsSlider = ({ label, value, min, max, step, unit, onChange, decimals = 1 }) => (
-            <div className="fs-row">
-                <span className="fs-label" style={{ minWidth: 110 }} dangerouslySetInnerHTML={{ __html: label }} />
-                <input type="range" min={min} max={max} step={step} value={value}
-                       onChange={(e) => onChange(parseFloat(e.target.value))} />
-                <span className="fs-value" style={{ minWidth: 70, textAlign: 'right' }}>
-                    {fmt(value, decimals)} {unit}
-                </span>
+        const DrivReglage = ({ value, faktisk, max, onChange, kompakt }) => (
+            <div className={kompakt ? 'st-slider' : 'mb-2'}>
+                <div className={kompakt ? 'st-slider-top' : 'flex items-center justify-between text-sm'} style={{ color: 'var(--lab-ink)' }}>
+                    <span>Drivkraft</span>
+                    <span className="font-mono font-semibold" style={{ color: '#0284c7' }}>{fmt(faktisk, 0)} N</span>
+                </div>
+                <input type="range" min={0} max={max} step={100} value={value} aria-label="Drivkraft"
+                       onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full cursor-pointer" />
             </div>
         );
 
@@ -393,10 +392,10 @@
                     )}
 
                     {/* motorlåga bakom sonden (åt vänster) medan boosten är på */}
-                    {boosting && (() => {
+                    {boosting !== 0 && (() => {
                         const fl = 30 + Math.sin(clock * 40) * 8;   // fladdrar
                         return (
-                            <g transform={`translate(${ox - 44}, ${oy})`}>
+                            <g transform={boosting > 0 ? `translate(${ox - 44}, ${oy})` : `translate(${ox + 46}, ${oy}) scale(-1, 1)`}>
                                 <polygon points={`0,-11 ${-fl - 14},0 0,11`} fill="#ff7a1a" opacity="0.85" />
                                 <polygon points={`0,-7 ${-fl},0 0,7`} fill="#ffb43d" />
                                 <polygon points={`0,-3.5 ${-fl * 0.6},0 0,3.5`} fill="#fff0b8" />
@@ -429,31 +428,29 @@
                     {/* hastighetsvektor från nosen — visas först när sonden rör sig */}
                     {show.velocity && v > 0.3 && (
                         <g>
-                            <Arrow x1={ox + 50} y1={oy} x2={ox + 50 + Math.max(14, v * 2.4)} y2={oy} color={COL.v}
+                            <Arrow x1={ox + 4} y1={oy - 62} x2={ox + 4 + Math.min(200, Math.max(14, v * 2))} y2={oy - 62} color={COL.vMork}
                                    width={6} head={18} />
-                            <Tag x={ox + 60 + Math.max(14, v * 2.4)} y={oy - 14} anchor="start" color={COL.v} size={16}>
+                            <Tag x={ox + 4} y={oy - 80} anchor="start" color={COL.vMork} size={16}>
                                 <tspan fontStyle="italic">v</tspan> = {fmt(v)} m/s
                             </Tag>
                         </g>
                     )}
 
                     {/* drivkraft framåt — bara medan motorn brinner (boost) */}
-                    {show.forces && boosting && (
+                    {show.forces && boosting !== 0 && (
                         <g>
-                            <Arrow x1={ox - 52} y1={oy + 48} x2={ox + 28} y2={oy + 48} color={COL.driv}
+                            <Arrow x1={ox} y1={oy + 48} x2={ox + 90 * boosting} y2={oy + 48} color={COL.drivMork}
                                    width={6} head={16} />
-                            <Tag x={ox - 12} y={oy + 76} color={COL.driv} size={15}>
-                                <tspan fontStyle="italic">F</tspan> (motorn)
+                            <Tag x={ox + 45 * boosting} y={oy + 76} color={COL.drivMork} size={15}>
+                                Kraft från motorn
                             </Tag>
                         </g>
                     )}
 
                     {/* krafttext — ljus text mot den mörka rymdbakgrunden */}
-                    {show.forces && (boosting ? (
-                        <Tag x={CX} y={500} color="#e8edf6" size={16}>Motorn ger en kraft framåt — sonden accelererar</Tag>
-                    ) : (
-                        <Tag x={CX} y={500} color="#e8edf6" size={16}>Inga krafter verkar — <tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="3">R</tspan><tspan dy="-3"> = 0</tspan></Tag>
-                    ))}
+                    {show.forces && boosting === 0 && (
+                        <Tag x={CX} y={500} color="#e8edf6" size={16}>Inga krafter verkar på sonden</Tag>
+                    )}
                 </g>
             );
         };
@@ -486,7 +483,7 @@
             const dashes = [];
             for (let i = -1; i < VBW / dashGap + 2; i++) {
                 const x = i * dashGap - (scroll % dashGap);
-                dashes.push(<rect key={'dl' + i} x={x} y={roadTop + 58} width="38" height="7" rx="3" fill="#f4d35e" opacity="0.95" />);
+                dashes.push(<rect key={'dl' + i} x={x} y={roadTop + 96} width="38" height="7" rx="3" fill="#f4d35e" opacity="0.95" />);
             }
             // fartstrimmor nära marken
             const streaks = useMemo(() => {
@@ -617,23 +614,23 @@
                         const fLen = (F) => Math.min(165, F * 0.072);
                         const driveL = fLen(fDrive), airL = fLen(fAir);
                         const driveX = CX + drivenWX;     // drivhjulets kontaktpunkt (x)
-                        const yDrive = wheelY + wheelR - 6; // strax ovanför kontaktytan
+                        const yDrive = wheelY + wheelR; // i kontaktytan mot vägen
                         const yAir = wheelY - 60;           // vindrutans framkant (där överdelen börjar)
                         const airTip = CX + 42;             // pilspetsen där bilens överdel börjar (vindrutans framkant)
                         return (
                             <g>
                                 {/* drivkraft framåt från drivhjulet */}
-                                {driveL > 1 && <Arrow x1={driveX} y1={yDrive} x2={driveX + driveL} y2={yDrive} color={COL.driv} width={7} head={20} />}
-                                <circle cx={driveX} cy={yDrive} r="4.5" fill={COL.driv} stroke="#ffffff" strokeWidth="1.5" />
+                                {driveL > 1 && <Arrow x1={driveX} y1={yDrive} x2={driveX + driveL} y2={yDrive} color={COL.drivMork} width={7} head={20} />}
+                                <circle cx={driveX} cy={yDrive} r="4.5" fill={COL.drivMork} />
                                 {/* etikett under pilen, på vägen — undviker kollision med karossen ovanför */}
-                                <Tag x={driveX + Math.max(driveL, 60) / 2} y={yDrive + 17} color={COL.driv} size={15}>Drivkraft {fmt(fDrive, 0)} N</Tag>
+                                <Tag x={driveX + Math.max(driveL, 60) / 2} y={yDrive + 27} color={COL.drivMork} size={15}>Drivkraft {fmt(fDrive, 0)} N</Tag>
                                 {/* luftmotstånd: bakåtriktad pil med spetsen vid vindrutans framkant */}
                                 {airL > 1 && <Arrow x1={airTip + airL} y1={yAir} x2={airTip} y2={yAir} color={COL.luft} width={7} head={20} />}
                                 {/* etikett centrerad ovanför luftmotståndspilen (som de andra),
                                     men i gapet UNDER resultantpilen (F_R) så de inte krockar. Vid
                                     låg fart (kort pil) hålls den ändå en bit ut åt höger så att
                                     texten inte hamnar på bilen. */}
-                                <Tag x={airTip + Math.max(airL, 168) / 2} y={yAir - 12} color={COL.luft} size={15}>Luftmotstånd {fmt(fAir, 0)} N</Tag>
+                                <Tag x={airTip + Math.max(airL, 200) / 2} y={yAir - 12} color={COL.luft} size={15}>Luftmotstånd {fmt(fAir, 0)} N</Tag>
                             </g>
                         );
                     })()}
@@ -644,10 +641,10 @@
                         const net = fDrive - fAir;
                         const L = Math.min(165, Math.abs(net) * 0.072);
                         const dir = net >= 0 ? 1 : -1;
-                        const yR = wheelY - 95;
+                        const yR = wheelY - 108;
                         return (
                             <g>
-                                {L > 1 && <Arrow x1={CX} y1={yR} x2={CX + dir * L} y2={yR} color={COL.res} width={7} head={20} />}
+                                {L > 1 && <Arrow x1={CX} y1={yR} x2={CX + dir * L} y2={yR} color={COL.res} width={7} head={20} dash />}
                                 <Tag x={L > 1 ? CX + dir * L / 2 : CX} y={yR - 12} color={COL.res} size={15}>
                                     <tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="3">R</tspan><tspan dy="-3"> = {fmt(Math.abs(net), 0)} N</tspan>
                                 </Tag>
@@ -660,8 +657,8 @@
                         const vLen = Math.min(150, v * 3.2);
                         return (
                             <g>
-                                <Arrow x1={CX} y1={wheelY - 132} x2={CX + vLen} y2={wheelY - 132} color={COL.v} width={6} head={17} />
-                                <Tag x={CX + vLen / 2} y={wheelY - 142} color={COL.v} size={16}>
+                                <Arrow x1={CX} y1={wheelY - 152} x2={CX + vLen} y2={wheelY - 152} color={COL.v} width={6} head={17} />
+                                <Tag x={CX + vLen / 2} y={wheelY - 162} color={COL.v} size={16}>
                                     <tspan fontStyle="italic">v</tspan> = {fmt(v)} m/s
                                 </Tag>
                             </g>
@@ -757,9 +754,9 @@
                 <g>
                     <defs>
                         <linearGradient id="diverSky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#3a78c9" />
-                            <stop offset="55%" stopColor="#71a8e0" />
-                            <stop offset="100%" stopColor="#bfe0f5" />
+                            <stop offset="0%" stopColor="#a3cbec" />
+                            <stop offset="55%" stopColor="#c6e1f5" />
+                            <stop offset="100%" stopColor="#e4f3fc" />
                         </linearGradient>
                     </defs>
                     <rect x="0" y="0" width={VBW} height={VBH} fill="url(#diverSky)" />
@@ -907,7 +904,7 @@
                                 {show.luft && airLen > 1 && (
                                     <g>
                                         <Arrow x1={cmX} y1={cmY} x2={cmX} y2={cmY - airLen} color={COL.luft} width={7} head={20} />
-                                        <Tag x={cmX} y={cmY - airLen - 12} color={COL.luft} size={14}>Luftmotstånd {fmt(fAir, 0)} N</Tag>
+                                        <Tag x={cmX} y={cmY - Math.max(airLen, 40) - 12} color={COL.luft} size={14}>Luftmotstånd {fmt(fAir, 0)} N</Tag>
                                     </g>
                                 )}
                                 {show.tyngd && (
@@ -918,7 +915,7 @@
                                 )}
                                 {show.res && (
                                     <g>
-                                        {resLen > 1 && <Arrow x1={rx} y1={cmY} x2={rx} y2={cmY + resLen} color={COL.res} width={7} head={20} />}
+                                        {resLen > 1 && <Arrow x1={rx} y1={cmY} x2={rx} y2={cmY + resLen} color={COL.res} width={7} head={20} dash />}
                                         <Tag x={rx + 20} y={cmY - 12} anchor="end" color={COL.res} size={14}>
                                             <tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">R</tspan><tspan dy="-3"> = {fmt(fRes, 0)} N</tspan>
                                         </Tag>
@@ -944,20 +941,22 @@
         };
 
         // ── Scen-väljare ─────────────────────────────────────────
-        const Scene = ({ scenario, scroll, v, drive, show, cut, fAir, fGrav, onCut, clock, stringUp, carFdrive, carFAir, boosting, svgRef }) => (
-            <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid slice"
+        const Scene = ({ scenario, scroll, v, drive, show, cut, fAir, fGrav, onCut, clock, stringUp, carFdrive, carFAir, boosting, smal, svgRef }) => (
+            <Smal.Provider value={smal}>
+            <svg ref={svgRef} viewBox={smal ? '170 0 560 560' : `0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid slice"
                  style={{ fontFamily: 'Poppins, sans-serif' }}>
                 {scenario === 'space' && <SpaceScene scroll={scroll} v={v} show={show} boosting={boosting} clock={clock} />}
                 {scenario === 'car' && <CarScene scroll={scroll} v={v} drive={drive} show={show} fDrive={carFdrive} fAir={carFAir} />}
                 {scenario === 'diver' && <DiverScene scroll={scroll} v={v} cut={cut} fAir={fAir} fGrav={fGrav} show={show} onCut={onCut} clock={clock} stringUp={stringUp} />}
             </svg>
+            </Smal.Provider>
         );
 
         // ── Huvudapp ─────────────────────────────────────────────
         const SCENARIOS = [
-            ['space', '🛰️ Rymden'],
-            ['car', '🚗 Bil på väg'],
-            ['diver', '🪂 Fallskärmshoppare'],
+            ['space', 'Rymdsond'],
+            ['car', 'Bil på väg'],
+            ['diver', 'Fallskärmshoppare'],
         ];
 
         const App = () => {
@@ -975,7 +974,8 @@
             // Rymden: sonden startar i vila. Boost-knappen tänder motorn en kort
             // stund (BOOST_DUR) → sonden accelererar; därefter konstant fart.
             const [spaceV, setSpaceV] = useState(0);
-            const [boosting, setBoosting] = useState(false);
+            const [boosting, setBoosting] = useState(0);   // 1 = motorn driver framåt, −1 = bromsraketen
+            const boostDirRef = useRef(1);
             const spaceVRef = useRef(0);
             const boostTimeRef = useRef(0);   // återstående brinntid (s)
             const [show, setShow] = useState({ forces: true, tyngd: true, luft: true, res: false, velocity: true, path: true });
@@ -997,7 +997,14 @@
             const carFtargetRef = useRef(0); carFtargetRef.current = carFtarget;
 
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [controlsOpen, setControlsOpen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(true);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
             const rafRef = useRef(null);
@@ -1045,9 +1052,9 @@
                         // noll och farten konstant (Newtons första lag).
                         let vv = spaceVRef.current;
                         if (boostTimeRef.current > 0) {
-                            vv = vv + BOOST_A * dt;
-                            boostTimeRef.current = Math.max(0, boostTimeRef.current - dt);
-                            if (boostTimeRef.current === 0) setBoosting(false);
+                            vv = Math.max(0, vv + boostDirRef.current * BOOST_A * dt);
+                            boostTimeRef.current = vv === 0 ? 0 : Math.max(0, boostTimeRef.current - dt);
+                            if (boostTimeRef.current === 0) setBoosting(0);
                         }
                         spaceVRef.current = vv;
                         setSpaceV(vv);
@@ -1064,7 +1071,7 @@
                 setScroll(0);
                 if (scenario === 'diver') { setCut(false); setDiverV(0); diverVRef.current = 0; }
                 if (scenario === 'car') { setCarV(0); carVRef.current = 0; setCarFdrive(0); setCarFtarget(0); }
-                if (scenario === 'space') { setSpaceV(0); spaceVRef.current = 0; boostTimeRef.current = 0; setBoosting(false); }
+                if (scenario === 'space') { setSpaceV(0); spaceVRef.current = 0; boostTimeRef.current = 0; setBoosting(0); }
             }, [scenario]);
 
             // fullskärm
@@ -1096,25 +1103,26 @@
                 // återställ bilen till vila
                 setCarV(0); carVRef.current = 0; setCarFdrive(0); setCarFtarget(0);
                 // återställ sonden till vila
-                setSpaceV(0); spaceVRef.current = 0; boostTimeRef.current = 0; setBoosting(false);
+                setSpaceV(0); spaceVRef.current = 0; boostTimeRef.current = 0; setBoosting(0);
             };
             // rymden: tänd motorn en kort stund → sonden accelererar, sedan konstant fart
-            const boost = () => { setRunning(true); boostTimeRef.current = BOOST_DUR; setBoosting(true); };
+            // (riktning 1) eller bromsar (riktning −1)
+            const boost = (dir) => { setRunning(true); boostDirRef.current = dir; boostTimeRef.current = BOOST_DUR; setBoosting(dir); };
             // klipp av snöret → hopparen börjar falla
             const cutString = () => { diverVRef.current = 0; setDiverV(0); setCut(true); setRunning(true); };
-            // bilen: öka/minska MÅL-drivkraften (faktisk kraft glider dit i loopen)
-            // bilen: en enda Starta-knapp drar upp drivkraften till full kraft (3000 N).
-            // Bilen accelererar tills luftmotståndet vuxit ikapp → konstant fart.
-            const carStart = () => { setRunning(true); setCarFtarget(F_MAX_CAR); };
+            // bilen: gaspådraget sätter MÅL-drivkraften (den faktiska kraften glider dit i
+            // loopen). Bilen ändrar fart tills luftmotståndet är lika stort som drivkraften.
+            const gasa = (F) => { setRunning(true); setCarFtarget(F); };
+            const carNet = carFdrive - fAirCar(carV);
 
             // scenens fart: hopparen + bilen har fysikfart, rymden glidaren
             const sceneV = scenario === 'diver' ? diverV : scenario === 'car' ? carV : spaceV;
             const diverFAir = fAirOf(diverV);
 
             // Primärknappen: när hopparen hänger i snöret startar den fallet
-            // (klipper snöret) och visar "✂ Starta"; annars Pausa/Starta.
+            // (klipper snöret); annars Pausa/Fortsätt.
             const diverHanging = scenario === 'diver' && !cut;
-            const playLabel = diverHanging ? '✂ Starta' : (running ? '⏸ Pausa' : '▶ Starta');
+            const playLabel = diverHanging ? 'Klipp av snöret' : (running ? 'Pausa' : 'Fortsätt');
             const playAction = diverHanging ? cutString : () => setRunning((r) => !r);
 
             // SceneToggles (uppe till höger, både normalt och fullskärm).
@@ -1123,8 +1131,22 @@
             // <SceneToggles/> får ny identitet varje render och monteras om varje bildruta,
             // vilket gör radioknappar/kryssrutor omöjliga att klicka (klicket hamnar mellan
             // ommonteringar). Som funktionsanrop blir noderna kvar och reconcilieras på plats.
-            const sceneToggles = () => (
+            const sceneToggles = () => !togglesOpen ? (
+                <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                        aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Scenario</div>
                     {SCENARIOS.map(([id, lbl]) => (
                         <label key={id}>
@@ -1180,25 +1202,30 @@
                         </React.Fragment>
                     )}
                     {scenario === 'car' && (
-                        <div className="st-actions">
-                            <div style={{ fontSize: 13, textAlign: 'center', color: 'var(--lab-ink)' }}>
-                                Drivkraft <strong>{fmt(carFdrive, 0)} N</strong>
+                        <React.Fragment>
+                            <div className="st-title mt">Reglage</div>
+                            <div className="st-sliders">
+                                <DrivReglage value={carFtarget} faktisk={carFdrive} max={F_MAX_CAR} onChange={gasa} kompakt />
                             </div>
-                            <button className="btn-toggle" onClick={carStart}>▶ Starta</button>
-                        </div>
+                            <div className="st-actions">
+                                <button className="btn-toggle" onClick={() => gasa(F_MAX_CAR)}>Full gas</button>
+                                <button className="btn-toggle" onClick={() => gasa(0)}>Släpp gasen</button>
+                            </div>
+                        </React.Fragment>
                     )}
                     {scenario === 'space' && (
                         <div className="st-actions">
                             <div style={{ fontSize: 13, textAlign: 'center', color: 'var(--lab-ink)' }}>
                                 Fart <strong>{fmt(spaceV, 1)} m/s</strong>
                             </div>
-                            <button className="btn-toggle" onClick={boost} disabled={boosting}>🚀 Boost</button>
+                            <button className="btn-toggle" onClick={() => boost(1)} disabled={boosting !== 0}>Starta motorn</button>
+                            <button className="btn-toggle" onClick={() => boost(-1)} disabled={boosting !== 0 || spaceV === 0}>Bromsa med motorn</button>
                         </div>
                     )}
                     {isFullscreen && (
                         <div className="st-actions">
                             <button className="btn-toggle" onClick={playAction}>{playLabel}</button>
-                            <button className="btn-toggle" onClick={reset}>↻ Börja om</button>
+                            <button className="btn-toggle" onClick={reset}>Börja om</button>
                         </div>
                     )}
                 </div>
@@ -1206,18 +1233,19 @@
 
             const scenInfo = {
                 space: {
-                    title: 'I rymden — inga krafter alls',
-                    text: 'Sonden börjar i vila. Tryck på Boost så tänder motorn en kort stund — då verkar en kraft framåt och sonden accelererar. Så fort motorn slocknar är den resulterande kraften noll igen, och sonden fortsätter rakt fram med oförändrad fart, helt av sig själv. Inget behövs för att hålla rörelsen igång — bara för att ändra den.',
+                    title: 'I rymden: inga krafter alls',
+                    text: 'Sonden börjar i vila, långt från alla planeter och stjärnor. När motorn är igång verkar en kraft framåt och sonden accelererar. Så fort motorn stängs av är den resulterande kraften noll igen, och sonden fortsätter rakt fram med oförändrad fart. Ingenting behövs för att hålla rörelsen igång.',
+                    note: 'Sonden stannar inte av sig själv. För att bromsa den behövs också en kraft, nu bakåt.',
                 },
                 car: {
-                    title: 'Bilen — krafterna tar ut varandra',
-                    text: 'Drivkraften är friktionen som vägen utövar på drivhjulet, medan luftmotståndet bromsar bakåt och växer med farten (∝ v²). Öka drivkraften: en stund är den större än luftmotståndet och bilen accelererar — tills luftmotståndet vuxit ikapp. Då är resultanten noll igen och bilen håller en ny, högre konstant fart. Högre fart kräver alltså större drivkraft. Bilen står stilla i bild — det är världen som rusar förbi.',
-                    note: 'Drivkraften angriper vid drivhjulet (fram eller bak) men pekar FRAMÅT i båda fallen — bakhjulsdrift "skjuter" alltså inte mer än framhjulsdrift "drar". Motorn vrider hjulet bakåt mot vägen, och vägen svarar med att skjuta hjulet framåt (Newtons tredje lag).',
+                    title: 'Bilen: krafterna tar ut varandra',
+                    text: 'Drivkraften är kraften som vägen utövar framåt på drivhjulen. Luftmotståndet är riktat bakåt och växer med farten. När drivkraften är större än luftmotståndet accelererar bilen, tills luftmotståndet har blivit lika stort. Då är den resulterande kraften noll och bilen håller en konstant fart. En större drivkraft ger alltså en högre konstant fart.',
+                    note: 'Drivkraften är riktad framåt både vid framhjulsdrift och vid bakhjulsdrift. I höjdled verkar också tyngdkraften nedåt och en lika stor kraft uppåt från vägen. De tar ut varandra och visas därför inte. Alla bromsande krafter utom luftmotståndet är försummade.',
                 },
                 diver: {
-                    title: 'Fallskärmshopparen — gränshastighet',
-                    text: 'Klipp av snöret så börjar hopparen falla. Allra först är farten noll och luftmotståndet noll — bara tyngdkraften verkar, så hon accelererar. Ju fortare hon faller, desto större blir luftmotståndet (det växer med farten i kvadrat). Till slut, vid gränshastigheten 53 m/s, är luftmotståndet precis lika stort som tyngdkraften: resultanten blir noll och farten konstant.',
-                    note: 'Accelerationen avtar hela tiden under fallet — den är störst i början (då bara tyngdkraften verkar) och går mot noll när farten närmar sig gränshastigheten. Farten ökar alltså snabbt först och planar sedan ut.',
+                    title: 'Fallskärmshopparen: gränshastighet',
+                    text: 'Klipp av snöret så börjar hopparen falla. Allra först är farten noll och luftmotståndet noll. Då verkar bara tyngdkraften, och hopparen accelererar. Ju högre farten blir, desto större blir luftmotståndet. Till slut är luftmotståndet precis lika stort som tyngdkraften. Då är den resulterande kraften noll och farten konstant, 53 m/s. Den farten kallas gränshastigheten.',
+                    note: 'Fallskärmen är inte utfälld. Accelerationen är störst i början och går mot noll när farten närmar sig gränshastigheten.',
                 },
             };
 
@@ -1225,13 +1253,13 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Newtons första lag
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.1">Fysik nivå 1</a> / Newtons första lag
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Newtons första lag</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 800 }}>
-                            <strong>Tröghetslagen:</strong> ett föremål förblir i vila eller i likformig rörelse i en rät linje
+                            <strong>Tröghetslagen:</strong> ett föremål förblir i vila eller i likformig rörelse längs en rät linje
                             så länge den <em>resulterande</em> kraften är noll. Det krävs alltså ingen kraft för att{' '}
-                            <em>hålla</em> en rörelse igång — bara för att <em>ändra</em> den. Välj ett scenario nedan och se hur föremålet rör sig
+                            <em>hålla</em> en rörelse igång, bara för att <em>ändra</em> den. Välj ett scenario och se hur föremålet rör sig
                             med konstant fart när krafterna tar ut varandra.
                         </p>
 
@@ -1240,10 +1268,10 @@
                             <div className="fnum">
                                 <em>F</em><sub>R</sub> = 0
                                 <span style={{ color: 'var(--lab-ink-muted)', margin: '0 14px' }}>⟺</span>
-                                <em>v</em> = konstant
+                                hastigheten är konstant
                             </div>
                             <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 460 }}>
-                                Resulterande kraft noll betyder ingen acceleration (<em>a</em> = 0): farten och riktningen ändras inte.
+                                När den resulterande kraften är noll ändras varken farten eller rörelsens riktning. Föremålet kan stå still eller vara i rörelse.
                             </div>
                         </div>
 
@@ -1254,25 +1282,23 @@
                                     <Scene scenario={scenario} scroll={scroll} v={sceneV} drive={drive} show={show}
                                            cut={cut} fAir={diverFAir} fGrav={F_G_DIVER} onCut={cutString}
                                            clock={clock} stringUp={cut ? scroll : 0}
-                                           carFdrive={carFdrive} carFAir={fAirCar(carV)} boosting={boosting} svgRef={svgRef} />
+                                           carFdrive={carFdrive} carFAir={fAirCar(carV)} boosting={boosting} smal={smal} svgRef={svgRef} />
 
                                     <div className="sf-badge">
                                         {scenario === 'diver'
-                                            ? (!cut ? '✂ Klicka på snöret för att släppa hopparen'
+                                            ? (!cut ? <span><em>F</em><sub>R</sub> = 0. Klicka på snöret för att klippa av det.</span>
                                                     : diverV >= V_T - 0.5
-                                                        ? <span>Gränshastighet — <em>F</em><sub>R</sub> = 0 → konstant fart</span>
-                                                        : 'Luftmotståndet växer med farten …')
+                                                        ? <span><em>F</em><sub>R</sub> = 0. Farten är konstant.</span>
+                                                        : 'Tyngdkraften är störst. Farten ökar.')
                                             : scenario === 'car'
-                                                ? (Math.abs(carFdrive - fAirCar(carV)) < 12
-                                                    ? <span><em>F</em><sub>R</sub> = 0 → konstant fart</span>
-                                                    : carFdrive > fAirCar(carV)
-                                                        ? 'Drivkraft > luftmotstånd → bilen accelererar'
-                                                        : 'Luftmotstånd > drivkraft → bilen bromsar in')
-                                                : boosting
-                                                    ? 'Motorn driver → sonden accelererar'
-                                                    : spaceV < 0.3
-                                                        ? '🚀 Tryck på Boost för att tända motorn'
-                                                        : <span><em>F</em><sub>R</sub> = 0 → konstant fart</span>}
+                                                ? (Math.abs(carNet) < 1
+                                                    ? <span><em>F</em><sub>R</sub> = 0. {carV < 0.1 ? 'Bilen står still.' : 'Farten är konstant.'}</span>
+                                                    : carNet > 0
+                                                        ? 'Drivkraften är störst. Farten ökar.'
+                                                        : 'Luftmotståndet är störst. Farten minskar.')
+                                                : boosting !== 0
+                                                    ? (boosting > 0 ? 'Kraft framåt. Farten ökar.' : 'Kraft bakåt. Farten minskar.')
+                                                    : <span><em>F</em><sub>R</sub> = 0. {spaceV < 0.1 ? 'Sonden är i vila.' : 'Farten är konstant.'}</span>}
                                     </div>
 
                                     {/* On-scene-panelen (scenario + visa) behövs bara i fullskärm —
@@ -1316,9 +1342,8 @@
                                     {scenario === 'diver' ? (
                                         <React.Fragment>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                                ✂ Klicka på <strong>snöret</strong> i scenen för att klippa av det — hopparen
-                                                faller med ökande fart tills luftmotståndet är lika stort som tyngdkraften
-                                                vid gränshastigheten {fmt(V_T, 0)} m/s.
+                                                Klicka på <strong>snöret</strong> i scenen för att klippa av det. Jämför sedan
+                                                luftmotståndet med tyngdkraften medan farten ökar.
                                             </p>
                                             <div className="flex items-center justify-between mb-2 text-sm" style={{ color: 'var(--lab-ink)' }}>
                                                 <span>Fart <em>v</em></span>
@@ -1328,37 +1353,38 @@
                                     ) : scenario === 'car' ? (
                                         <React.Fragment>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                                Tryck på <strong>Starta</strong> så ökar <strong>drivkraften</strong> till 3000 N.
-                                                Drivkraften är då större än luftmotståndet en stund (bilen accelererar) tills
-                                                luftmotståndet vuxit ikapp — då är resultanten noll och bilen håller en konstant fart.
+                                                Ändra <strong>drivkraften</strong> och jämför den med luftmotståndet. Vad händer
+                                                med farten när krafterna är lika stora?
                                             </p>
-                                            <div className="flex items-center justify-between text-sm" style={{ color: 'var(--lab-ink)' }}>
-                                                <span>Drivkraft</span>
-                                                <span className="font-mono font-semibold" style={{ color: COL.driv }}>{fmt(carFdrive, 0)} N</span>
-                                            </div>
+                                            <DrivReglage value={carFtarget} faktisk={carFdrive} max={F_MAX_CAR} onChange={gasa} />
                                             <div className="flex items-center justify-between mb-2 text-sm" style={{ color: 'var(--lab-ink)' }}>
                                                 <span>Fart <em>v</em></span>
                                                 <span className="font-mono font-semibold" style={{ color: 'var(--lab-accent)' }}>{fmt(carV, 1)} m/s</span>
                                             </div>
-                                            <button className="btn-toggle w-full" onClick={carStart}>▶ Starta</button>
+                                            <div className="flex gap-2">
+                                                <button className="btn-toggle flex-1" onClick={() => gasa(F_MAX_CAR)}>Full gas</button>
+                                                <button className="btn-toggle flex-1" onClick={() => gasa(0)}>Släpp gasen</button>
+                                            </div>
                                         </React.Fragment>
                                     ) : (
                                         <React.Fragment>
                                             <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                                Sonden startar i <strong>vila</strong>. Tryck på <strong>Boost</strong> så tänder
-                                                motorn en kort stund — sonden accelererar medan den brinner och fortsätter
-                                                sedan med <strong>konstant fart</strong>, helt utan kraft.
+                                                Sonden startar i <strong>vila</strong>. Motorn är igång en kort stund varje gång.
+                                                Vad händer med farten när motorn har stängts av?
                                             </p>
                                             <div className="flex items-center justify-between mb-2 text-sm" style={{ color: 'var(--lab-ink)' }}>
                                                 <span>Fart <em>v</em></span>
                                                 <span className="font-mono font-semibold" style={{ color: 'var(--lab-accent)' }}>{fmt(spaceV, 1)} m/s</span>
                                             </div>
-                                            <button className="btn-toggle w-full" onClick={boost} disabled={boosting}>🚀 Boost</button>
+                                            <div className="flex gap-2">
+                                                <button className="btn-toggle flex-1" onClick={() => boost(1)} disabled={boosting !== 0}>Starta motorn</button>
+                                                <button className="btn-toggle flex-1" onClick={() => boost(-1)} disabled={boosting !== 0 || spaceV === 0}>Bromsa med motorn</button>
+                                            </div>
                                         </React.Fragment>
                                     )}
                                     <div className="flex gap-2 mt-2">
                                         <button className="btn-toggle flex-1" onClick={playAction}>{playLabel}</button>
-                                        <button className="btn-toggle flex-1" onClick={reset}>↻ Börja om</button>
+                                        <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
                                     </div>
                                 </div>
 
@@ -1402,7 +1428,7 @@
                                     <label className="flex items-center gap-2 mb-1 cursor-pointer text-sm" style={{ color: 'var(--lab-ink)' }}>
                                         <input type="checkbox" checked={show.velocity} onChange={() => tShow('velocity')}
                                                style={{ width: 16, height: 16, accentColor: 'var(--lab-accent)' }} />
-                                        Hastighetsvektor <em>v</em>
+                                        Hastighet <em>v</em>
                                     </label>
                                 </div>
 
@@ -1429,7 +1455,7 @@
                                     </p>
                                     {scenInfo[scenario].note && (
                                         <p className="text-sm mt-2 pt-2" style={{ color: 'var(--lab-ink-soft)', borderTop: '1px solid var(--lab-line)' }}>
-                                            💡 {scenInfo[scenario].note}
+                                            {scenInfo[scenario].note}
                                         </p>
                                     )}
                                 </div>
@@ -1439,42 +1465,42 @@
                         {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>🛰️ Inga krafter</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Inga krafter</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Det enklaste fallet: när <em>inga</em> krafter verkar är resultanten självklart noll. I rymden,
-                                    långt från friktion och luft, fortsätter ett föremål rakt fram för evigt. På jorden gömmer
-                                    friktionen detta — därför trodde man länge att kraft behövs för att hålla rörelse igång.
+                                    Det enklaste fallet: när <em>inga</em> krafter verkar är den resulterande kraften noll. Långt ute
+                                    i rymden skulle ett föremål fortsätta rakt fram med samma fart för alltid. På jorden finns nästan
+                                    alltid bromsande krafter, och därför trodde man länge att det behövs en kraft för att hålla en rörelse igång.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>⚖️ Balanserade krafter</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Krafter som tar ut varandra</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vanligare på jorden: flera krafter verkar men <em>tar ut varandra</em>. Bilens drivkraft = luftmotståndet,
-                                    hopparens tyngdkraft = luftmotståndet. Summan blir noll, precis som om inga krafter alls fanns —
-                                    och farten hålls konstant.
+                                    På jorden är det vanligare att flera krafter verkar men <em>tar ut varandra</em>. Vid konstant fart är
+                                    bilens drivkraft lika stor som luftmotståndet, och hopparens tyngdkraft lika stor som luftmotståndet.
+                                    Rörelsen fortsätter då precis som om inga krafter alls verkade.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>🎥 Referenspunkten</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Bilden följer med föremålet</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    I bil- och hoppar-scenen sitter ”kameran” fast vid föremålet, som därför står stilla i bild medan
-                                    omgivningen rusar förbi. Det är samma rörelse — bara sedd från föremålets eget vilosystem.
+                                    I alla tre scenarierna följer kameran med föremålet. Därför är föremålet hela tiden mitt i bilden
+                                    medan omgivningen rusar förbi. Rörelsen är densamma, men den ses av någon som åker med.
                                 </p>
                             </div>
                         </div>
 
                         <details className="glass-card rounded-xl p-4 mt-4">
                             <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>⚠️ Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Det krävs en kraft för att hålla rörelsen igång.”</strong> Nej — en kraft krävs bara
-                                    för att <em>ändra</em> rörelsen. Med resultant noll fortsätter föremålet av sig självt. Att saker
-                                    ändå stannar på jorden beror på friktion och luftmotstånd, alltså krafter som bromsar.</li>
-                                <li><strong>”Konstant fart betyder att kraften är konstant och framåtriktad.”</strong> Nej — konstant
-                                    fart betyder att den <em>resulterande</em> kraften är noll. De enskilda krafterna kan vara stora,
+                                <li><strong>”Det krävs en kraft för att hålla rörelsen igång.”</strong> Nej, en kraft krävs bara
+                                    för att <em>ändra</em> rörelsen. När den resulterande kraften är noll fortsätter föremålet av sig självt. Att saker
+                                    ändå stannar på jorden beror på bromsande krafter, till exempel luftmotstånd.</li>
+                                <li><strong>”Konstant hastighet betyder att kraften är konstant och framåtriktad.”</strong> Nej, konstant
+                                    hastighet betyder att den <em>resulterande</em> kraften är noll. De enskilda krafterna kan vara stora,
                                     men de tar ut varandra.</li>
-                                <li><strong>”Föremålet rör sig, alltså finns en nettokraft framåt.”</strong> Rörelse i sig kräver ingen
+                                <li><strong>”Föremålet rör sig, alltså finns en resulterande kraft framåt.”</strong> Rörelse i sig kräver ingen
                                     kraft. Bara <em>acceleration</em> (ändring av fart eller riktning) gör det.</li>
                             </ul>
                         </details>

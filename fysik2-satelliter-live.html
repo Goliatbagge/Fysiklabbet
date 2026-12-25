@@ -55,17 +55,15 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
         .fnum { color: var(--lab-ink); font-size: 19px; }
-        .rot { display: flex; align-items: stretch; }
-        .rot-tecken { font-size: 46px; line-height: 1; font-weight: 300; color: var(--lab-ink);
-                      transform: scaleX(0.8); margin-right: -4px; align-self: center; }
-        .rot-under { border-top: 2px solid var(--lab-ink); padding: 0 6px; }
-
-        @media (max-width: 600px) {
-            .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
-                            justify-content: flex-start; -webkit-overflow-scrolling: touch; }
-            .formula-card > * { flex-shrink: 0; }
-            .formula-card .fnum { font-size: 16px; }
-        }
+        .fcap { font-size: 12.5px; color: var(--lab-ink-muted, #5a6170); margin-bottom: 6px; }
+        .frad { display: flex; align-items: center; gap: 7px; }
+        .fforkl { font-size: 13px; color: var(--lab-ink-soft, #3a4151); margin-top: 12px;
+                  display: flex; flex-wrap: wrap; gap: 3px 20px; }
+        .brak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle;
+                line-height: 1.2; margin: 2px 3px; white-space: nowrap; }
+        .brak > span { padding: 0 3px; }
+        .brak > span + span { border-top: 1.4px solid currentColor; align-self: stretch; text-align: center; }
+        .rad-ihop { white-space: nowrap; }
 
         /* Scenen: mörk rymd (fysiken motiverar det: stjärnhimmel, natt-
            sidan med städernas ljus). Canvasen ligger i flödet i .sat-stage,
@@ -219,7 +217,7 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
-        .avl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; text-align: center; }
+        .avl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
         .avl-val { font-weight: 700; font-size: 15px; color: var(--lab-ink); white-space: nowrap; }
         .avl-lbl { font-size: 12px; color: var(--lab-ink-muted); }
         .diagram-ruta canvas { display: block; width: 100%; }
@@ -326,7 +324,7 @@
        ════════════════════════════════════════════════════════════════ */
     (function () {
         'use strict';
-        var RJ = 6371;                       // jordens medelradie (km)
+        var RJ = 6378;                       // jordens radie vid ekvatorn (km), samma som i genomgången
         var MU = 6.67e-11 * 5.972e24;        // G · m_j (m³/s²)
         var MU_KM = MU / 1e9;                // km³/s²
         var TEX = 'media/solsystemet/';
@@ -1071,6 +1069,11 @@
                         etValt.style.left = (s0.x + dx * 26).toFixed(1) + 'px';
                         etValt.style.top = (s0.y + dy * 26).toFixed(1) + 'px';
                         etValt.style.transform = 'translate(' + (-50 + 50 * dx).toFixed(0) + '%, ' + (-50 + 50 * dy).toFixed(0) + '%)';
+                        var eb = etValt.offsetWidth, eh = etValt.offsetHeight;
+                        var ex = s0.x + dx * 26 + eb * (-0.5 + 0.5 * dx), ey = s0.y + dy * 26 + eh * (-0.5 + 0.5 * dy);
+                        var nx = Math.max(6, Math.min(W - eb - 6, ex));
+                        if (ey < 58 && nx < 60) nx = 60;      // helskärmsknappen
+                        if (nx !== ex && eb < W - 70) etValt.style.left = (s0.x + dx * 26 + nx - ex).toFixed(1) + 'px';
                     } else etValt.style.display = 'none';
                     valdPrick.visible = valdRing.visible = synV && !nara.pa;
                 } else etValt.style.display = 'none';
@@ -1193,50 +1196,60 @@
         const vCirk = (rKm) => Math.sqrt(MU / (rKm * 1000));   // m/s
 
         // ── Formelkort ──
-        const Vbl = ({ label, children }) => (
-            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                <span className="flbl">{label}</span>
-                <span className="fnum">{children}</span>
-                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
-            </div>
-        );
-        const Frac = ({ topLabel, top, bottomLabel, bottom }) => (
-            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                <span className="flbl">{topLabel}</span>
-                <span className="fnum" style={{ padding: '0 3px' }}>{top}</span>
-                <span className="fnum" style={{ alignSelf: 'stretch', textAlign: 'center',
-                    borderTop: '2px solid currentColor', padding: '3px 3px 0', marginTop: 3 }}>{bottom}</span>
-                <span className="flbl">{bottomLabel}</span>
-            </div>
+        const Frac = ({ top, bottom }) => (
+            <span className="flex flex-col items-center fnum" style={{ lineHeight: 1.15 }}>
+                <span style={{ padding: '0 3px 3px' }}>{top}</span>
+                <span style={{ alignSelf: 'stretch', textAlign: 'center', padding: '3px 3px 0',
+                               borderTop: '2px solid currentColor' }}>{bottom}</span>
+            </span>
         );
         const FormulaCard = () => (
-            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
-                <Vbl label="Gravitationskraft"><em>F</em><sub>G</sub></Vbl>
-                <span className="fnum">=</span>
-                <Vbl label="Centripetalkraft"><em>F</em><sub>C</sub></Vbl>
-                <span className="fnum">⟹</span>
-                <Vbl label="Fart"><em>v</em></Vbl>
-                <span className="fnum">=</span>
-                {/* Orden står utanför roten, så att rottecknet och bråkstrecket bara
-                    blir så breda som symbolerna (CLAUDE.md, Formelpresentation punkt 9). */}
-                <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                    <span className="flbl brak-etikett" style={{ marginBottom: 5 }}>Grav.konst. · jordens massa</span>
-                    <div className="rot">
-                        <span className="rot-tecken">√</span>
-                        <div className="rot-under">
-                            <Frac top={<span><em>G</em>&thinsp;·&thinsp;<em>m</em><sub>j</sub></span>} bottom={<em>r</em>} />
+            <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
+                <div className="flex flex-wrap gap-x-12 gap-y-4">
+                    <div>
+                        <div className="fcap">Gravitationskraften på satelliten</div>
+                        <div className="frad">
+                            <span className="fnum"><em>F</em><sub>G</sub></span><span className="fnum">=</span>
+                            <span className="fnum"><em>G</em> ·</span>
+                            <Frac top={<span><em>m</em> · <em>m</em><sub>j</sub></span>} bottom={<span><em>r</em><sup>2</sup></span>} />
                         </div>
                     </div>
-                    <span className="flbl brak-etikett" style={{ marginTop: 3 }}>Avstånd till jordens medelpunkt</span>
+                    <div>
+                        <div className="fcap">Centripetalkraften i en cirkelbana</div>
+                        <div className="frad">
+                            <span className="fnum"><em>F</em><sub>C</sub></span><span className="fnum">=</span>
+                            <Frac top={<span><em>m</em> · <em>v</em><sup>2</sup></span>} bottom={<em>r</em>} />
+                        </div>
+                    </div>
+                    <div>
+                        <div className="fcap">Farten i en cirkelbana (<em>F</em><sub>C</sub> = <em>F</em><sub>G</sub>)</div>
+                        <div className="frad">
+                            <span className="fnum"><em>v</em><sup>2</sup></span><span className="fnum">=</span>
+                            <Frac top={<span><em>G</em> · <em>m</em><sub>j</sub></span>} bottom={<em>r</em>} />
+                        </div>
+                    </div>
+                    <div>
+                        <div className="fcap">Avståndet till jordens medelpunkt</div>
+                        <div className="frad" style={{ minHeight: 44 }}>
+                            <span className="fnum"><em>r</em></span><span className="fnum">=</span>
+                            <span className="fnum"><em>r</em><sub>j</sub> + <em>h</em></span>
+                        </div>
+                    </div>
                 </div>
-                <span className="fnum" style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>|</span>
-                <Vbl label="Avstånd"><em>r</em></Vbl>
-                <span className="fnum">=</span>
-                <Vbl label="Jordens radie"><em>r</em><sub>j</sub></Vbl>
-                <span className="fnum">+</span>
-                <Vbl label="Höjd"><em>h</em></Vbl>
+                <div className="fforkl">
+                    <span><em>G</em> = gravitationskonstanten</span>
+                    <span><em>m</em> = satellitens massa</span>
+                    <span><em>m</em><sub>j</sub> = jordens massa</span>
+                    <span><em>r</em> = avstånd till jordens medelpunkt</span>
+                    <span><em>v</em> = fart</span>
+                    <span><em>r</em><sub>j</sub> = jordens radie</span>
+                    <span><em>h</em> = höjd över jordytan</span>
+                </div>
             </div>
         );
+
+        // Bråk i löptext
+        const Brak = ({ t, n }) => <span className="brak"><span>{t}</span><span>{n}</span></span>;
 
         // ── Diagrammet: fart mot avstånd, med teorins kurva ──
         const DIAG_RMAX = 46000, DIAG_VMAX = 10;
@@ -1251,7 +1264,7 @@
                 const c = cv.getContext('2d');
                 c.setTransform(dpr, 0, 0, dpr, 0, 0);
                 c.clearRect(0, 0, W, H);
-                const pL = 38, pR = 14, pT = 24, pB = 34;
+                const pL = 42, pR = 14, pT = 28, pB = 36;
                 const X = (r) => pL + (r / DIAG_RMAX) * (W - pL - pR);
                 const Y = (v) => H - pB - (v / DIAG_VMAX) * (H - pT - pB);
                 const ink = '#1f2530', mut = '#5a6170';
@@ -1275,12 +1288,14 @@
                 for (let r = 0; r <= 40000; r += 10000) c.fillText(fmtNum(r / 1000), X(r), Y(0) + 5);
                 c.textAlign = 'right'; c.textBaseline = 'middle';
                 for (let v = 0; v <= DIAG_VMAX; v += 2) c.fillText(String(v), X(0) - 6, Y(v));
-                c.fillStyle = ink; c.textAlign = 'right'; c.textBaseline = 'top';
-                c.font = 'italic 13px Poppins, sans-serif';
-                const xl = T('r (1 000 km)');
-                c.fillText(xl, W - 4, Y(0) + 18);
-                c.textAlign = 'left'; c.textBaseline = 'middle';
-                c.fillText(T('v (km/s)'), X(0) + 9, 10);
+                // storheten och enheten på var sin sida om axeln, vid pilspetsen
+                c.fillStyle = ink;
+                c.font = 'italic 14px Poppins, sans-serif';
+                c.textAlign = 'right'; c.textBaseline = 'bottom'; c.fillText('r', W - 5, Y(0) - 6);
+                c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('v', X(0) + 9, 10);
+                c.font = '12px Poppins, sans-serif';
+                c.textAlign = 'right'; c.textBaseline = 'top'; c.fillText(T('1 000 km'), W - 2, Y(0) + 19);
+                c.textBaseline = 'middle'; c.fillText('km/s', X(0) - 7, 8);
                 c.font = '12px Poppins, sans-serif';
                 // teorins kurva, samplad tätt ur funktionen
                 c.strokeStyle = '#2563c9'; c.lineWidth = 2.2; c.beginPath();
@@ -1332,13 +1347,13 @@
             { id: 'iss', kort: 'ISS', namn: 'Rymdstationen ISS', grupp: 'stationer', hitta: (s) => s.id === 25544, avst: 4.4,
               text: 'Rymdstationen ISS på drygt 400 km höjd, ett varv på drygt 90 minuter. Följ den över dag- och nattsidan.' },
             { id: 'hubble', kort: 'Hubble', namn: 'Hubble', grupp: 'vetenskap', hitta: (s) => s.id === 20580, avst: 4.4,
-              text: 'Rymdteleskopet Hubble, exemplet i genomgången. Kontrollera själv att farten stämmer med gravitationslagen för höjden just nu.' },
+              text: 'Rymdteleskopet Hubble. Beräkna farten ur höjden just nu och jämför med den verkliga farten.' },
             { id: 'gps', kort: 'GPS', namn: 'GPS-satellit', grupp: 'navigering', hitta: [(s) => /^GPS BIII/.test(s.namn), (s) => /^GPS /.test(s.namn)], avst: 9.5,
-              text: 'GPS-satelliterna går på drygt 20 000 km höjd, två varv per stjärndygn. Högre upp är farten lägre.' },
+              text: 'GPS-satelliterna går på drygt 20 000 km höjd, två varv på 23 timmar och 56 minuter. Högre upp är farten lägre.' },
             { id: 'meteosat', kort: 'Geostationär', namn: 'Geostationär', grupp: 'vader', hitta: [(s) => /^METEOSAT-11/.test(s.namn), (s) => /^METEOSAT/.test(s.namn)], avst: 15,
-              text: 'Vädersatelliten Meteosat på 35 786 km höjd: ett varv tar lika lång tid som jordens rotation, så den står stilla över Afrika och tar bilderna i väderprognosen.' },
+              text: 'Vädersatelliten Meteosat på 35 786 km höjd: ett varv tar lika lång tid som jordens rotation. Sett från marken står den därför stilla, och den tar bilder till väderprognoserna.' },
             { id: 'starlink', kort: 'Starlink', namn: 'Starlink', grupp: 'starlink', hitta: (s) => /^STARLINK/.test(s.namn), avst: 4.4,
-              text: 'Tiotusen Starlink-satelliter på 340–570 km höjd. Alla i samma höjd har samma fart, oavsett massa.' },
+              text: 'Tusentals Starlink-satelliter går på 340–570 km höjd. Alla på samma höjd har samma fart, oavsett massa.' },
         ];
 
         const NumSvar = ({ onSvar, disabled }) => {
@@ -1606,15 +1621,16 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Satelliter just nu
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.6">Fysik nivå 2</a> / Satelliter just nu
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Satelliter just nu</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
                             Här är de riktiga satelliterna, där de befinner sig i denna sekund. Positionerna räknas fram ur
                             de senaste banelementen och uppdateras hela tiden, och jorden har dag och natt efter solens läge just nu.
-                            Varje satellit hålls kvar i sin bana av <strong>gravitationskraften</strong>, som är den
-                            <strong> centripetalkraft</strong> som krävs. Därför har varje höjd sin bestämda fart: välj en satellit
-                            och jämför dess fart med vad gravitationslagen säger, eller räkna ut farten själv.
+                            Varje satellit hålls kvar i sin bana av <strong>gravitationskraften</strong>, som är{' '}
+                            <strong>centripetalkraften</strong>. Därför hör en bestämd fart till varje höjd. Välj en satellit
+                            och jämför dess fart med vad gravitationslagen säger, eller räkna ut farten själv. Allt förklaras i{' '}
+                            <a className="artikel-lank" href="katalog.html?id=fy2-1.6">genomgången om energi och gravitation i cirkelbanor</a>.
                         </p>
 
                         <FormulaCard />
@@ -1701,9 +1717,9 @@
                                     <Diagram motorRef={motorRef} tick={tick} valdInfo={info} dolj={doljFart} />
                                     <p className="text-sm mt-1" style={{ color: 'var(--lab-ink-soft)' }}>
                                         Varje prick är en satellit. Den blå kurvan är farten i en cirkelbana enligt
-                                        gravitationslagen, <em>v</em> = √(<em>G</em> · <em>m</em><sub>j</sub> / <em>r</em>).
+                                        gravitationslagen, <span className="rad-ihop"><em>v</em><sup>2</sup> = <Brak t={<React.Fragment><em>G</em> · <em>m</em><sub>j</sub></React.Fragment>} n={<em>r</em>} /></span>.
                                         Nästan alla satelliter ligger på kurvan: lågt nere går de fort, långt ut går de långsamt.
-                                        De få som hamnar bredvid kurvan går i tydliga ellipsbanor, där farten ändras under varvet.
+                                        De få som hamnar bredvid kurvan går i tydligt avlånga banor (ellipser), där farten ändras under varvet.
                                     </p>
                                 </div>
                             </div>
@@ -1752,21 +1768,21 @@
                                             </div>
                                             <div className="avl-grid">
                                                 <Avl val={fmtNum(info.r - RJ) + ' km'} lbl="höjd över jordytan <em>h</em>" />
-                                                <Avl val={fmtNum(info.r) + ' km'} lbl="avstånd till medelpunkten <em>r</em>" />
+                                                <Avl val={fmtNum(info.r) + ' km'} lbl="avstånd till jordens medelpunkt <em>r</em>" />
                                                 <Avl val={doljFart ? dolt : fmtNum(info.v * 1000) + ' m/s'} lbl="fart just nu <em>v</em>" col="#2563c9" />
                                                 <Avl val={doljFart ? dolt : fmtNum(vCirk(info.r)) + ' m/s'} lbl="cirkelfart enligt teorin" col="#16804c" />
                                                 <Avl val={doljFart ? dolt : fmtMin(info.T)} lbl="omloppstid <em>T</em>" />
                                                 <Avl val={doljFart ? dolt : fmt(1440 / info.T, 2)} lbl="varv per dygn" />
                                                 <Avl val={fmtGrad(info.lat, T('N'), T('S'))} lbl="latitud under satelliten" />
                                                 <Avl val={fmtGrad(info.lon, T('Ö'), T('V'))} lbl="longitud under satelliten" />
-                                                <Avl val={fmtNum(info.rp - RJ) + '–' + fmtNum(info.ra - RJ) + ' km'} lbl="lägsta och högsta höjd" />
-                                                <Avl val={fmt(info.e, 4)} lbl="excentricitet <em>e</em>" />
+                                                <Avl val={fmtNum(Math.round((info.rp - RJ) / 10) * 10) + '–' + fmtNum(Math.round((info.ra - RJ) / 10) * 10) + ' km'} lbl="lägsta och högsta höjd, ungefär" />
+                                                <Avl val={fmt(info.e, 4)} lbl="excentricitet (0 för en cirkel)" />
                                             </div>
                                             {!doljFart && (
                                                 <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
                                                     {info.e < 0.05
-                                                        ? T('Banan är nästan en cirkel, och farten skiljer sig {p} % från cirkelfarten. Skillnaden kommer av att banan inte är en perfekt cirkel och att jorden är lite tillplattad.', { p: fmt(Math.abs(info.v * 1000 - vCirk(info.r)) / vCirk(info.r) * 100, 2) })
-                                                        : T('Banan är en tydlig ellips. Farten är högst närmast jorden och lägst längst ut, så den ligger bara tillfälligt på cirkelfarten.')}
+                                                        ? T('Banan är nästan en cirkel, och farten skiljer sig {p} % från cirkelfarten. Skillnaden beror på att banan inte är en perfekt cirkel och att jorden är lite tillplattad.', { p: fmt(Math.abs(info.v * 1000 - vCirk(info.r)) / vCirk(info.r) * 100, 2) })
+                                                        : T('Banan är tydligt avlång, en ellips. Farten är högst närmast jorden och lägst längst ut.')}
                                                 </p>
                                             )}
                                         </React.Fragment>
@@ -1783,30 +1799,32 @@
                                     </div>
                                     {!gissa && (
                                         <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                            En slumpvald satellit i en nästan cirkelformad bana väljs, och farten döljs. Beräkna farten ur höjden.
+                                            En slumpvald satellit i en nästan cirkelformad bana väljs, och farten döljs. Beräkna farten med hjälp av höjden.
                                         </p>
                                     )}
                                     {gissa && gissa.r && (
                                         <div className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                             <p>{T('Satelliten {n} går i en nästan cirkelformad bana på höjden', { n: T(gissa.namn) })}{' '}
                                                 <strong style={{ color: 'var(--lab-ink)' }}><em>h</em> = {fmtNum(gissa.h)}&nbsp;km</strong>.{' '}
-                                                Beräkna farten <em>v</em>. Använd <em>G</em> = 6,67&nbsp;·&nbsp;10<sup>−11</sup>&nbsp;N&nbsp;m²/kg²,
-                                                <em> m</em><sub>j</sub> = 5,972&nbsp;·&nbsp;10<sup>24</sup>&nbsp;kg och <em>r</em><sub>j</sub> = 6&nbsp;371&nbsp;km.</p>
+                                                Beräkna farten <em>v</em>. Använd <em>G</em> = 6,67&nbsp;·&nbsp;10<sup>−11</sup>&nbsp;Nm<sup>2</sup>/kg<sup>2</sup>,
+                                                <em> m</em><sub>j</sub> = 5,972&nbsp;·&nbsp;10<sup>24</sup>&nbsp;kg och <em>r</em><sub>j</sub> = 6&nbsp;378&nbsp;km.</p>
                                             <NumSvar key={gissa.key.g + gissa.key.i} onSvar={svara} disabled={gissa.status === 'ratt'} />
                                             {gissa.status === 'ratt' && (
-                                                <p className="mt-2 svar-ok">
-                                                    <strong>Rätt!</strong> <em>r</em> = 6&nbsp;371 + {fmtNum(gissa.h)} = {fmtNum(gissa.r)}&nbsp;km, så
-                                                    {' '}<em>v</em> = √(<em>G</em> · <em>m</em><sub>j</sub> / <em>r</em>) = {fmtNum(gissa.teori)}&nbsp;m/s.
+                                                <p className="mt-2" style={{ color: gissa.visadFacit ? 'var(--lab-ink)' : '#1f7a45' }}>
+                                                    {!gissa.visadFacit && <strong>Rätt! </strong>}Avståndet till jordens medelpunkt är{' '}
+                                                    <span className="rad-ihop"><em>r</em> = 6&nbsp;378 + {fmtNum(gissa.h)} = {fmtNum(gissa.r)}&nbsp;km.</span> Då är
+                                                    {' '}<span className="rad-ihop"><em>v</em><sup>2</sup> = <Brak t={<React.Fragment><em>G</em> · <em>m</em><sub>j</sub></React.Fragment>} n={<em>r</em>} />,</span>{' '}
+                                                    och roten ur ger <span className="rad-ihop"><em>v</em> = {fmtNum(gissa.teori)}&nbsp;m/s.</span>
                                                     {' '}{T('Satellitens fart just nu är {v} m/s.', { v: fmtNum(gissa.v) })}
                                                 </p>
                                             )}
                                             {gissa.status === 'fel' && (
                                                 <p className="mt-2 svar-fel" dangerouslySetInnerHTML={{ __html: {
                                                     h: T('Nästan: avståndet <em>r</em> räknas från jordens medelpunkt, inte från jordytan. Lägg till jordens radie, <em>r</em> = <em>r</em><sub>j</sub> + <em>h</em>.'),
-                                                    rot: T('Du har räknat ut <em>v</em>². Dra roten ur för att få farten.'),
+                                                    rot: T('Du har räknat ut <em>v</em><sup>2</sup>. Dra roten ur för att få farten.'),
                                                     enhet: T('Kontrollera enheten: svaret ska vara i m/s.'),
                                                     km: T('Räkna med avståndet i meter, inte i kilometer: 1&nbsp;km = 1&nbsp;000&nbsp;m.'),
-                                                }[gissa.tips] || T('Inte riktigt. Börja med <em>r</em> = <em>r</em><sub>j</sub> + <em>h</em> i meter och sätt in i <em>v</em> = √(<em>G</em> · <em>m</em><sub>j</sub> / <em>r</em>).') }} />
+                                                }[gissa.tips] || T('Inte riktigt. Börja med <em>r</em> = <em>r</em><sub>j</sub> + <em>h</em> i meter och sätt in i <span class="rad-ihop"><em>v</em><sup>2</sup> = <span class="brak"><span><em>G</em> · <em>m</em><sub>j</sub></span><span><em>r</em></span></span></span>. Dra sedan roten ur.') }} />
                                             )}
                                         </div>
                                     )}
@@ -1826,17 +1844,17 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Samma höjd, samma fart</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Sätter man gravitationskraften lika med centripetalkraften, <em>G</em> · <em>m</em> · <em>m</em><sub>j</sub> / <em>r</em>²
-                                    = <em>m</em> · <em>v</em>² / <em>r</em>, försvinner satellitens massa <em>m</em>. Rymdstationen ISS väger
-                                    420 ton och en liten forskningssatellit några kilo, men på samma höjd har de samma fart. Därför hamnar
-                                    alla satelliter i diagrammet på samma kurva.
+                                    Gravitationskraften är centripetalkraften:{' '}
+                                    <span className="rad-ihop"><Brak t={<React.Fragment><em>m</em> · <em>v</em><sup>2</sup></React.Fragment>} n={<em>r</em>} /> = <em>G</em> · <Brak t={<React.Fragment><em>m</em> · <em>m</em><sub>j</sub></React.Fragment>} n={<React.Fragment><em>r</em><sup>2</sup></React.Fragment>} />.</span>{' '}
+                                    Satellitens massa <em>m</em> finns i båda led och kan divideras bort. Rymdstationen ISS väger
+                                    ungefär 420&nbsp;ton och en liten forskningssatellit några kilo, men på samma höjd har de samma fart.
+                                    Därför hamnar nästan alla satelliter i diagrammet på samma kurva.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Högre upp, långsammare och längre varv</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Längre ut är gravitationskraften svagare, så det behövs mindre fart för att hålla kvar satelliten i
-                                    banan. Samtidigt blir banan längre. ISS går ett varv på drygt 90 minuter, en GPS-satellit på knappt
+                                    Längre ut är gravitationskraften svagare, och då är farten i en cirkelbana lägre. Samtidigt blir banan längre. ISS går ett varv på drygt 90 minuter, en GPS-satellit på knappt
                                     12 timmar och en geostationär satellit på 23 timmar och 56 minuter, lika länge som det tar för jorden
                                     att rotera ett varv. Den står därför stilla över samma punkt på ekvatorn.
                                 </p>
@@ -1858,16 +1876,15 @@
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                 <li><strong>”Satelliterna är långt ute i rymden.”</strong> De flesta går mindre än 600 km över jordytan,
-                                    ungefär avståndet mellan Stockholm och Malmö. Zooma in och se hur tätt intill jorden molnet av prickar ligger.</li>
+                                    ungefär avståndet mellan Stockholm och Malmö. Zooma in och se hur nära jorden prickarna ligger.</li>
                                 <li><strong>”I rymden finns ingen gravitation.”</strong> På ISS höjd är gravitationskraften ungefär
-                                    90 procent av den vid jordytan. Det är just den kraften som håller stationen i banan. Astronauterna svävar
+                                    90 procent så stor som vid jordytan. Det är den kraften som håller stationen kvar i banan. Astronauterna svävar
                                     eftersom de och stationen faller fritt tillsammans.</li>
                                 <li><strong>”En geostationär satellit står still.”</strong> Den rör sig med drygt 3 000 m/s, men jorden
-                                    roterar lika fort under den. Sett från marken står den stilla, sett från rymden går den ett helt varv per dygn.</li>
-                                <li><strong>”En satellit behöver motorer för att hålla farten.”</strong> Ingen kraft verkar framåt eller
-                                    bakåt, bara gravitationskraften mot jordens medelpunkt, vinkelrätt mot hastigheten. Den ändrar riktningen
-                                    men inte farten. Motorerna behövs bara för att justera banan, till exempel när luftmotståndet längst ner
-                                    har bromsat satelliten lite.</li>
+                                    vrider sig ett varv på samma tid. Sett från marken står den stilla. Sett från rymden går den ett varv på ett dygn.</li>
+                                <li><strong>”En satellit behöver motorer för att hålla farten.”</strong> I en cirkelbana är gravitationskraften
+                                    vinkelrät mot hastigheten. Den ändrar riktningen men inte farten. Motorerna används bara för att
+                                    justera banan, till exempel när den tunna luften på låg höjd har bromsat satelliten lite.</li>
                             </ul>
                         </details>
                         <p className="text-xs mt-4" style={{ color: 'var(--lab-ink-muted)' }}>

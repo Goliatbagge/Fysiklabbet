@@ -190,9 +190,9 @@
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['12 N är ungefär tyngden av en']],
-      [['liter mjölk. En lagom knuff för']],
-      [['ett föremål på 1,5 kg. Rimligt!']]
+      [['1 kg skulle behöva 8 N. Med']],
+      [['en och en halv gång så stor']],
+      [['massa blir det 12 N. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 12 N', padL, y), y);
     T.stepEnd();
@@ -373,12 +373,12 @@
 
     y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Racketens kraft är så mycket']],
-      [['större än bollens tyngd att den']],
-      [['är den resulterande kraften.']],
+      [['Racketens kraft är mycket större']],
+      [['än tyngdkraften på bollen, så jag']],
+      [['räknar den som resulterande.']],
       [['Gram görs om till kilogram.']]
     ]));
-    var klam = valueBracket(T.acts, ['F_R=F=130 N', 'm=58 g=0,058 kg'],
+    var klam = valueBracket(T.acts, ['F_R=130 N', 'm=58 g=0,058 kg'],
                             padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
@@ -409,7 +409,7 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 6 (flerval): dubbelt så tung vagn, samma kraft ---- */
+  /* ---- Uppgift 6 (flerval): dubbelt så stor massa, samma kraft ---- */
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
@@ -417,7 +417,7 @@
 
     T.tanke(T.figurBubble(292, [
       [['Ritar de två vagnarna. Den']],
-      [['andra är dubbelt så tung.']]
+      [['fulla har dubbelt så stor massa.']]
     ], 320));
     T.line([90, yG], [410, yG]);
     T.hatch([410, yG], [90, yG], 13);
@@ -459,11 +459,11 @@
 
     y += adv + 2.6 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Den tunga vagnen har massan 2·m']],
+      [['Den fulla vagnen har massan 2·m']],
       [['men samma kraft. Tvåan i nämnaren']],
       [['bryter jag ut som en halv.']]
     ]));
-    T.str('Newtons andra lag för den tunga vagnen', padL, y, null, 0.62);
+    T.str('Newtons andra lag för den fulla vagnen', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     var x = T.fracH('F', '2·m', T.str('a_2=', padL, y), y);
@@ -485,9 +485,9 @@
     y += adv + 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Dubbel massa ger halva accele-']],
-      [['rationen. Den tunga vagnen är']],
-      [['trögare. Rimligt! Det är det']],
-      [['tredje alternativet, C.']]
+      [['rationen. Den fulla vagnen är']],
+      [['trögare. Det stämmer med']],
+      [['alternativ C.']]
     ]));
     T.underline(T.str('Svar: Alternativ C', padL, y), y);
     T.stepEnd();
@@ -495,34 +495,39 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 7: lådan som dras mot friktion ---- */
+  /* ---- Uppgift 7: vattenskidåkaren ---- */
   reg(7, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
-    var yG = 250, bx0 = 210, bx1 = 280, h = 54;
+    var x = 230, y0 = 236;
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar lådan på golvet. Den dras']],
-      [['åt höger.']]
+      [['Ritar åkaren på vattnet. Linan']],
+      [['går framåt, åt höger.']]
     ], 300));
-    T.line([100, yG], [410, yG]);
-    T.hatch([410, yG], [100, yG], 12);
-    T.rect(bx0, yG - h, bx1, yG);
+    T.line([90, y0], [410, y0]);
+    T.line([x - 36, y0 - 4], [x + 26, y0 - 4]);          /* skidan */
+    T.line([x + 26, y0 - 4], [x + 36, y0 - 12]);
+    T.line([x - 4, y0 - 4], [x + 8, y0 - 26]);           /* benen */
+    T.line([x + 8, y0 - 26], [x - 6, y0 - 44]);
+    T.line([x - 6, y0 - 44], [x - 16, y0 - 80]);         /* bålen */
+    T.circle(x - 19, y0 - 92, 11);
+    T.line([x - 15, y0 - 74], [x + 24, y0 - 64]);        /* armen */
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
-      [['Dragkraften verkar framåt och']],
-      [['friktionen bakåt. Pilarna ritas']],
+      [['Linan drar framåt. Vattnet och']],
+      [['luften bromsar. Pilarna ritas']],
       [['skalenligt.']]
     ], 300));
-    /* 2 px/N → 100 px och 36 px */
-    T.arrow([bx1, yG - h / 2], [bx1 + 100, yG - h / 2], BLUE);
-    T.lbl('F_d_r_a_g=50 N', bx1 + 8, yG - h / 2 - 14, BLUE);
+    /* 0,35 px/N: 84 px och 50 px */
+    T.arrow([x + 24, y0 - 64], [x + 108, y0 - 64], BLUE);
+    T.lbl('F_1=240 N', x + 30, y0 - 80, BLUE);
     T.pause(150);
-    T.arrow([bx0, yG - 3], [bx0 - 36, yG - 3], BLUE);
-    T.lbl('F_f=18 N', bx0 - 36 - 104, yG - 9, BLUE);
+    T.arrow([x - 36, y0 - 8], [x - 86, y0 - 8], BLUE);
+    T.lbl('F_2=144 N', x - 136, y0 - 24, BLUE);
     T.pause(150);
-    T.lbl('m=8,0 kg', bx0, yG - h - 16, BLUE);
+    T.lbl('m=64 kg', x - 148, y0 - 84, BLUE);
     T.stepEnd();
 
     var y = 400;
@@ -535,51 +540,51 @@
     y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Den resulterande kraften är inte']],
-      [['given. Den är dragkraften minus']],
-      [['friktionen.']]
+      [['given. Den är linans kraft minus']],
+      [['den bromsande kraften.']]
     ]));
     var klam = valueBracket(T.acts, [
-      'F_R=F_d_r_a_g-F_f=50 N-18 N=32 N', 'm=8,0 kg'
+      'F_R=F_1-F_2=(240-144) N=96 N', 'm=64 kg'
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
 
     y += adv + 2.2 * F;
     nuSatter(T, F, y, bw);
-    T.str('=4,0 m/s^2',
-          T.fracH('32', '8,0', T.str('a=', padL, y), y) + 0.15 * F, y);
+    T.str('=1,5 m/s^2',
+          T.fracH('96', '64', T.str('a=', padL, y), y) + 0.15 * F, y);
     T.stepEnd();
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Utan friktion hade den blivit']],
-      [['drygt 6 m/s². Friktionen tar en']],
-      [['bit av den. Rimligt!']]
+      [['På 6 s når åkaren då 9 m/s,']],
+      [['drygt 30 km/h. Rimligt för']],
+      [['vattenskidor!']]
     ]));
-    T.underline(T.str('Svar: 4,0 m/s^2', padL, y), y);
+    T.underline(T.str('Svar: 1,5 m/s^2 framåt', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
   });
 
-  /* ---- Uppgift 8: genomsnittliga resulterande kraften på bilen ---- */
+  /* ---- Uppgift 8: flygplanet som startar ---- */
   reg(8, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
     var vy = 200;
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar bilen som accelererar från']],
-      [['stillastående åt höger.']]
+      [['Ritar planet på startbanan.']]
     ], 300));
-    T.line([100, vy + 30], [410, vy + 30]);
-    T.hatch([410, vy + 30], [100, vy + 30], 13);
-    T.rect(170, vy - 10, 270, vy + 16);
-    T.line([192, vy - 10], [208, vy - 32]);
-    T.line([248, vy - 10], [234, vy - 32]);
-    T.line([208, vy - 32], [234, vy - 32]);
-    T.circle(192, vy + 21, 9);
-    T.circle(248, vy + 21, 9);
+    T.line([90, vy + 30], [420, vy + 30]);
+    kurva(T, [[120, vy - 14], [150, vy + 12], [270, vy + 14], [292, vy + 6],
+              [298, vy - 2], [284, vy - 12], [262, vy - 18], [156, vy - 14],
+              [134, vy - 48], [118, vy - 48], [120, vy - 14]]);
+    T.line([198, vy + 4], [172, vy + 22]);               /* vingen */
+    T.line([172, vy + 22], [188, vy + 22]);
+    T.line([188, vy + 22], [232, vy + 4]);
+    T.circle(206, vy + 23, 7);
+    T.circle(272, vy + 23, 7);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
@@ -587,14 +592,14 @@
       [['tiden. Den resulterande kraften']],
       [['är det jag söker.']]
     ], 300));
-    T.dashArrow([270, vy + 3], [330, vy + 3], BLUE);
-    T.lbl('F_R', 338, vy + 9, BLUE);
+    T.dashArrow([298, vy - 2], [366, vy - 2], BLUE);
+    T.lbl('F_R', 374, vy + 4, BLUE);
     T.pause(150);
-    T.lbl('m=1 200 kg', 100, vy - 50, BLUE);
+    T.lbl('m=64 ton', 160, vy - 38, BLUE);
     T.pause(150);
-    T.lbl('v_0=0', 104, vy - 8, BLUE);
-    T.lbl('v=90 km/h', 290, vy - 22, BLUE);
-    T.lbl('Δt=12 s', 170, vy + 62, BLUE);
+    T.lbl('v_0=0', 100, vy + 62, BLUE);
+    T.lbl('v=270 km/h', 176, vy + 62, BLUE);
+    T.lbl('Δt=30 s', 320, vy + 62, BLUE);
     T.stepEnd();
 
     var y = 400;
@@ -611,33 +616,32 @@
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Accelerationen är inte given. Jag']],
-      [['räknar ut den i klammern. 90 km/h']],
-      [['delat med 3,6 blir 25 m/s.']]
+      [['räknar ut den i klammern. 270 km/h']],
+      [['delat med 3,6 blir 75 m/s.']]
     ]));
     var klam = valueBracket(T.acts, [
-      'm=1 200 kg',
-      ['a=', { frac: ['Δv', 'Δt'] }, '=', { frac: ['25 m/s', '12 s'] },
-       '=2,083... m/s^2']
+      'm=64 ton=64 000 kg',
+      'Δv=270 km/h=75 m/s',
+      ['a=', { frac: ['Δv', 'Δt'] }, '=', { frac: ['75 m/s', '30 s'] },
+       '=2,5 m/s^2']
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
 
     y += adv + 2.2 * F;
     nuSatter(T, F, y, bw);
-    T.str('F_R=1 200·2,083...=2 500 N', padL, y);
-    T.stepEnd();
-
+    T.str('F_R=64 000·2,5=160 000 N', padL, y);
     y += 2.1 * F;
-    T.str('=2,5 kN', padL, y);
+    T.str('=160 kN', padL, y);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['2,5 kN är ungefär tyngden av']],
-      [['250 kg. Rimligt för en bil som']],
-      [['ska upp i 90 km/h på 12 s!']]
+      [['Accelerationen är en fjärdedel']],
+      [['av g. Man trycks tydligt bakåt']],
+      [['i sätet. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 2,5 kN', padL, y), y);
+    T.underline(T.str('Svar: 160 kN', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -659,8 +663,10 @@
         T.line([ox + i * sx, oy - 3], [ox + i * sx, oy + 3]);
         T.line([ox - 3, oy - i * sy], [ox + 3, oy - i * sy]);
       }
-      T.lbl('t (s)', ox + 13 * sx - 10, oy - 10);
-      T.lbl('v (m/s)', ox + 8, oy - 13.2 * sy + 6);
+      T.lbl('t', ox + 13 * sx - 8, oy - 10);
+      T.lbl('s', ox + 13 * sx + 8, oy + 22);
+      T.lbl('v', ox + 10, oy - 13.2 * sy + 6);
+      T.lbl('m/s', ox - 46, oy - 13.2 * sy + 6);
       for (i = 0; i <= 12; i += 4) {
         T.lbl(String(i), ox + i * sx - (i < 10 ? 4 : 8), oy + 22, null, 0.45);
       }
@@ -767,7 +773,7 @@
     T.tanke(T.figurBubble(292, [
       [['Skriver in farterna, tiden och']],
       [['massan. Den resulterande kraften']],
-      [['bromsar, så den pekar bakåt.']]
+      [['bromsar, så den är riktad bakåt.']]
     ], 320));
     T.arrow([332, cy], [380, cy], BLUE);
     T.lbl('v_0=12 m/s', 340, cy - 14, BLUE);
@@ -793,37 +799,40 @@
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['Accelerationen är fartminskningen']],
-      [['delad med tiden. Jag räknar med']],
-      [['beloppet, riktningen är bakåt.']]
+      [['Framåt är positiv riktning. Då är']],
+      [['hastighetsändringen negativ när']],
+      [['delfinen bromsar.']]
     ]));
     var klam = valueBracket(T.acts, [
       'm=150 kg',
+      'Δv=7,5 m/s-12 m/s=-4,5 m/s',
       ['a=', { frac: ['Δv', 'Δt'] }, '=',
-       { frac: ['12 m/s-7,5 m/s', '2,3 s'] }, '=1,956... m/s^2']
+       { frac: ['-4,5 m/s', '2,3 s'] }, '=-1,956... m/s^2']
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
 
     y += adv + 2.2 * F;
     nuSatter(T, F, y, bw);
-    var xIns = T.str('F_R=150·1,956...=293,478... N', padL, y);
+    T.str('F_R=150·(-1,956...)', padL, y);
+    y += 2.1 * F;
+    var xIns = T.str('=-293,478... N', padL, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
       [['Först nu avrundar jag. Tiden']],
       [['2,3 s har två värdesiffror.']]
     ]));
-    y = avr(T, F, xIns, y, '≈290 N');
+    y = avr(T, F, xIns, y, '≈-290 N');
     T.stepEnd();
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Ungefär tyngden av 30 kg. Vattnet']],
-      [['bromsar en stor delfin lagom']],
-      [['mjukt. Rimligt!']]
+      [['Minustecknet visar att kraften']],
+      [['är riktad bakåt, mot rörelsen.']],
+      [['Vattnet bromsar delfinen.']]
     ]));
-    T.underline(T.str('Svar: 290 N', padL, y), y);
+    T.underline(T.str('Svar: 290 N bakåt', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -835,8 +844,11 @@
     var adv = 1.7 * F, bw = 292;
     var yG = 250, b0 = 130, b1 = 186, a0 = 250, a1 = 320, ys = yG - 22;
 
+    T.str('a)', padL, 60);
+    T.stepEnd();
+
     T.tanke(T.figurBubble(292, [
-      [['Ritar lådorna på bordet. Snöret']],
+      [['Ritar lådorna på isen. Snöret']],
       [['går från B till A, och A dras']],
       [['åt höger.']]
     ], 320));
@@ -869,11 +881,11 @@
     var y = 420;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv - 0.4 * F), bw, [
       [['Lådorna rör sig tillsammans.']],
-      [['Snörets kraft verkar inom']],
-      [['systemet, så bara F drar hela']],
-      [['massan framåt.']]
+      [['Jag räknar på dem som ett enda']],
+      [['föremål. Då är F den resul-']],
+      [['terande kraften.']]
     ]));
-    T.str('a) Newtons andra lag för båda lådorna tillsammans',
+    T.str('Newtons andra lag för båda lådorna tillsammans',
           padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
@@ -899,21 +911,24 @@
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['15 N på 5 kg ger 3 m/s². Bordet']],
-      [['saknar friktion, så inget bromsar.']],
+      [['15 N på 5 kg blir 3 N per']],
+      [['kilogram. Det ger 3 m/s².']],
       [['Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 3,0 m/s^2', padL, y), y);
+    T.underline(T.str('Svar: 3,0 m/s^2 åt höger', padL, y), y);
     T.stepEnd();
 
     /* ---- b) spännkraften ---- */
-    y += adv + 2.0 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+    y += 2.6 * F;
+    T.str('b)', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - 0.4 * F), bw, [
       [['Låda B dras bara av snöret.']],
       [['Spännkraften är alltså den']],
       [['resulterande kraften på B.']]
     ]));
-    T.str('b) Newtons andra lag för låda B ensam', padL, y, null, 0.62);
+    T.str('Newtons andra lag för låda B ensam', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     T.str('F_S=m_B·a', padL, y);
@@ -922,9 +937,9 @@
     y += adv + 1.7 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Accelerationen är densamma som']],
-      [['för hela systemet, från a).']]
+      [['för båda lådorna, från a).']]
     ]));
-    klam = valueBracket(T.acts, ['m_B=2,0 kg', 'a=3,0 m/s^2 (från a)'],
+    klam = valueBracket(T.acts, ['m_B=2,0 kg', 'a=3,0 m/s^2'],
                         padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
@@ -968,10 +983,13 @@
       T.line([h1, yl], [c0, yl]);                         /* linan */
     });
 
+    T.str('a)', padL, 60);
+    T.stepEnd();
+
     T.tanke(T.figurBubble(292, [
       [['Linan drar husvagnen framåt med']],
-      [['spännkraften. Bilens drivkraft']],
-      [['drar hela ekipaget.']]
+      [['kraften F_S. Bilens drivkraft']],
+      [['drar bilen och husvagnen.']]
     ], 320));
     /* 0,03 px/N → 81 px och 33 px */
     T.arrow([c1, yG - 30], [c1 + 81, yG - 30], BLUE);
@@ -980,8 +998,8 @@
     T.arrow([h1, yl], [h1 + 33, yl], BLUE);
     T.lbl('F_S', h1 + 4, yl - 10, BLUE);
     T.pause(150);
-    T.lbl('m_h_u_s_v_a_g_n=900 kg', h0 - 20, yG - 80, BLUE);
-    T.lbl('m_b_i_l=1 300 kg', c0 + 30, yG - 98, BLUE);
+    T.lbl('m_1=900 kg', h0 - 20, yG - 80, BLUE);
+    T.lbl('m_2=1 300 kg', c0 + 30, yG - 98, BLUE);
     T.stepEnd();
 
     /* ---- a) största accelerationen ---- */
@@ -991,11 +1009,11 @@
       [['drar husvagnen framåt. Den ger']],
       [['husvagnen dess acceleration.']]
     ]));
-    T.str('a) Newtons andra lag för husvagnen', padL, y, null, 0.62);
+    T.str('Newtons andra lag för husvagnen', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
-    T.fracH('F_S', 'm_h_u_s_v_a_g_n',
-            T.str('F_S=m_h_u_s_v_a_g_n·a⟺a=', padL, y), y);
+    T.fracH('F_S', 'm_1',
+            T.str('F_S=m_1·a⟺a=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -1003,7 +1021,7 @@
       [['Accelerationen blir störst när']],
       [['linan drar så hårt den tål.']]
     ]));
-    var klam = valueBracket(T.acts, ['F_S=1 100 N', 'm_h_u_s_v_a_g_n=900 kg'],
+    var klam = valueBracket(T.acts, ['F_S=1 100 N', 'm_1=900 kg'],
                             padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
@@ -1031,16 +1049,19 @@
     T.stepEnd();
 
     /* ---- b) drivkraften ---- */
-    y += adv + 2.0 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
+    y += 2.6 * F;
+    T.str('b)', padL, y);
+    T.stepEnd();
+    y += 2.2 * F;
+    T.tanke(T.bubble(120, T.bubbleTop(y - 0.4 * F), bw, [
       [['Drivkraften accelererar både bilen']],
-      [['och husvagnen. Linans kraft verkar']],
-      [['inom ekipaget.']]
+      [['och husvagnen. Jag räknar på dem']],
+      [['som ett enda föremål.']]
     ]));
-    T.str('b) Newtons andra lag för hela ekipaget', padL, y, null, 0.62);
+    T.str('Newtons andra lag för bil och husvagn', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
-    T.str('F=(m_b_i_l+m_h_u_s_v_a_g_n)·a', padL, y);
+    T.str('F=(m_1+m_2)·a', padL, y);
     T.stepEnd();
 
     y += adv + 2.0 * F;
@@ -1049,14 +1070,14 @@
       [['oavrundad från a).']]
     ]));
     klam = valueBracket(T.acts, [
-      'm_b_i_l=1 300 kg', 'm_h_u_s_v_a_g_n=900 kg', 'a=1,222... m/s^2 (från a)'
+      'm_1=900 kg', 'm_2=1 300 kg', 'a=1,222... m/s^2'
     ], padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
 
     y += adv + 1.7 * F;
     nuSatter(T, F, y, bw);
-    T.str('F=(1 300+900)·1,222...', padL, y);
+    T.str('F=(900+1 300)·1,222...', padL, y);
     y += 2.1 * F;
     xIns = T.str('=2 688,8... N', padL, y);
     T.stepEnd();

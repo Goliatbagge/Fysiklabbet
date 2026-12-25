@@ -14,7 +14,8 @@
  *   - insättningsraden utan ringar (klammern är gesten),
  *   - aldrig avrundning i mellanled, först i sista steget med ≈,
  *   - en rimlighetsbedömning i en bubbla FÖRE svarsraden,
- *   - svarsraden utan beteckning: "Svar: 4,5 Nm".
+ *   - svarsraden utan beteckning: "Svar: 4,5 Nm",
+ *   - operationer i båda led i elevens läge (mkEkvOp: Båda led/Väggen).
  * Momentlagen skrivs som i teorins pennscener (gungbrada, brada):
  * M↺ = M↻ med moturstermerna i vänster led, och hävarmen bär kraftens
  * index (F_B ↔ l_B, F_G ↔ l_G). Hävarmarna ritas som måttlinjer i fri
@@ -35,11 +36,6 @@
 
   function reg(nr, fn) { HK.registrera('ov-fy2-1.1-u' + nr, fn); }
 
-  /* dividera bort en gemensam faktor: snett blått streck genom tecknet */
-  function stryk(T, F, x0, w, yb) {
-    T.line([x0 - 0.16 * F, yb + 0.32 * F],
-           [x0 + w + 0.16 * F, yb - 0.68 * F], BLUE);
-  }
   /* avrundningen fortsätter på insättningsraden så långt arket räcker,
    * annars på en ny rad som börjar med ≈ (pilzonen, se handskrift.js) */
   function avr(T, F, xIns, y, txt) {
@@ -48,8 +44,10 @@
     T.str(txt, T.padL, y);
     return y;
   }
-  function slut(T, y) {
-    return { acts: T.acts, contentW: 660, lastBase: y + 40, padL: T.padL };
+  function slut(T, y, ekvval) {
+    var r = { acts: T.acts, contentW: 660, lastBase: y + 40, padL: T.padL };
+    if (ekvval) r.ekvval = 1;
+    return r;
   }
   /* momentlagen M↺ = M↻ med orden moturs/medurs som tonar in under
    * pilarna (samma mönster som teorins gungbräda) */
@@ -261,6 +259,7 @@
    * Pilarna 1,2 px/kg (30 och 90 px), så 25·150 = 75·50 i figuren. */
   reg(3, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
+    var ekvOp = V.mkEkvOp(T, !!cfg.vagg);
     var adv = 1.7 * F, bw = 292;
     var pY = 150, pB = 158, pivX = 260, bX = 110, vX = 310, dimY = 266;
 
@@ -278,13 +277,13 @@
       T.line([bX + 14, 147], [bX + 15, 163]);
       var wB = T.lblW('m_B=25 kg');
       T.lbl('m_B=25 kg', bX - wB / 2, 88, BLUE);
-      T.circle(vX, 96, 13);                                  /* den vuxne */
-      T.line([vX, 109], [vX, 148]);
-      T.line([vX, 118], [vX - 15, 146]);
+      T.circle(vX, 101, 11);                                  /* den vuxne */
+      T.line([vX, 112], [vX, 148]);
+      T.line([vX, 120], [vX - 15, 146]);
       T.line([vX, 147], [vX - 18, 147]);
       T.line([vX - 18, 147], [vX - 19, 168]);
       var wV = T.lblW('m_V=75 kg');
-      T.lbl('m_V=75 kg', vX - wV / 2, 72, BLUE);
+      T.lbl('m_V=75 kg', vX - wV / 2, 78, BLUE);
     });
 
     T.tanke(T.figurBubble(272, [
@@ -346,29 +345,24 @@
       [['F', 1], [' = ', 0], ['m', 1], [' · ', 0], ['g', 1],
        [' i båda leden.', 0]]
     ]));
-    T.str('m_B·g·l_B=m_V·g·l_V', padL, y);
+    var xg = T.str('m_B·g·l_B=m_V·g·l_V', padL, y);
     T.stepEnd();
 
-    var yG = y;
-    T.tanke(T.bubble(140, T.bubbleTop(yG), bw, [
-      [['g', 1], [' finns som faktor i båda leden,', 0]],
-      [['så den kan divideras bort.']]
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['g', 1], [' finns som faktor i båda leden.', 0]],
+      [['Jag dividerar med den, så']],
+      [['försvinner den.']]
     ]));
-    var gw = T.adv('g') - 1.5;
-    stryk(T, F, padL + T.adv('m_B·'), gw, yG);
-    T.pause(260);
-    stryk(T, F, padL + T.adv('m_B·g·l_B=m_V·'), gw, yG);
+    y = ekvOp(y, '/g', xg + 0.9 * F, 'm_B·g·l_B=m_V·g·l_V');
+    var xm = T.str('m_B·l_B=m_V·l_V', padL, y);
     T.stepEnd();
 
-    y += adv + 0.55 * F;
-    var xRen = T.str('m_B·l_B=m_V·l_V', padL, y);
-    T.stepEnd();
-
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
-      [['Delar med den vuxnes massa så']],
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['Dividerar med den vuxnes massa så']],
       [['att hävarmen blir ensam kvar.']]
     ]));
-    T.fracH('m_B·l_B', 'm_V', T.str('⟺l_V=', xRen, y), y);
+    y = ekvOp(y, '/m_V', xm + 0.9 * F, 'm_B·l_B=m_V·l_V', { dyVagg: 2.6 });
+    T.fracH('m_B·l_B', 'm_V', T.str('l_V=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -395,7 +389,7 @@
     T.underline(T.str('Svar: 0,80 m', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    return slut(T, y, 1);
   });
 
   /* ---- Uppgift 4: sned arm och lodrät kraft, hävarmen med cosinus ----
@@ -508,6 +502,7 @@
    * Momenten: 8,0·60 = 12·40 i figuren. */
   reg(5, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
+    var ekvOp = V.mkEkvOp(T, !!cfg.vagg);
     var adv = 1.7 * F, bw = 292;
     var pT = 150, pB = 160, xL = 90, xR = 410;
     var sX = 210, gX = 250, vX = 150;
@@ -594,29 +589,24 @@
       [['Tyngdkrafterna skriver jag som']],
       [['m', 1], [' · ', 0], ['g', 1], [' i båda leden.', 0]]
     ]));
-    T.str('m_V·g·l_V=m_P·g·l_G', padL, y);
+    var xg = T.str('m_V·g·l_V=m_P·g·l_G', padL, y);
     T.stepEnd();
 
-    var yG = y;
-    T.tanke(T.bubble(140, T.bubbleTop(yG), bw, [
-      [['g', 1], [' finns som faktor i båda leden,', 0]],
-      [['så den kan divideras bort.']]
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['g', 1], [' finns som faktor i båda leden.', 0]],
+      [['Jag dividerar med den, så']],
+      [['försvinner den.']]
     ]));
-    var gw = T.adv('g') - 1.5;
-    stryk(T, F, padL + T.adv('m_V·'), gw, yG);
-    T.pause(260);
-    stryk(T, F, padL + T.adv('m_V·g·l_V=m_P·'), gw, yG);
+    y = ekvOp(y, '/g', xg + 0.9 * F, 'm_V·g·l_V=m_P·g·l_G');
+    var xm = T.str('m_V·l_V=m_P·l_G', padL, y);
     T.stepEnd();
 
-    y += adv + 0.55 * F;
-    var xRen = T.str('m_V·l_V=m_P·l_G', padL, y);
-    T.stepEnd();
-
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
-      [['Delar med viktens massa så att']],
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['Dividerar med viktens massa så att']],
       [['hävarmen blir ensam kvar.']]
     ]));
-    T.fracH('m_P·l_G', 'm_V', T.str('⟺l_V=', xRen, y), y);
+    y = ekvOp(y, '/m_V', xm + 0.9 * F, 'm_V·l_V=m_P·l_G', { dyVagg: 2.6 });
+    T.fracH('m_P·l_G', 'm_V', T.str('l_V=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -649,7 +639,7 @@
     T.underline(T.str('Svar: 0,75 m', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    return slut(T, y, 1);
   });
 
   /* ---- Uppgift 6: stegen mot väggen ----
@@ -657,6 +647,7 @@
    * F_G = F_N = 147,3 N → 73,7 px, F_f = F_V = 34,34 N → 17,2 px. */
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
+    var ekvOp = V.mkEkvOp(T, !!cfg.vagg);
     var adv = 1.7 * F, bw = 292;
     var a = 65 * Math.PI / 180;
     var fX = 210, gY = 300, Lp = 260;
@@ -677,7 +668,7 @@
       T.lbl('65°', mX + 9, gY - 7, BLUE);
       var wLs = T.lblW('L=5,0 m');
       T.lbl('L=5,0 m', mX - Math.sin(a) * 22 - wLs, mY - Math.cos(a) * 22, BLUE);
-      T.lbl('m=15 kg', tX + 22, mY, BLUE);
+      T.lbl('m=15 kg', tX + 22, 240, BLUE);
     });
 
     T.tanke(T.figurBubble(292, [
@@ -740,11 +731,12 @@
     var xMom = T.str('F_V·l_V=F_G·l_G', padL, y);
     T.stepEnd();
 
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
-      [['Delar med väggkraftens hävarm']],
+    T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
+      [['Dividerar med väggkraftens hävarm']],
       [['så att kraften blir ensam kvar.']]
     ]));
-    T.fracH('F_G·l_G', 'l_V', T.str('⟺F_V=', xMom, y), y);
+    y = ekvOp(y, '/l_V', xMom + 0.9 * F, 'F_V·l_V=F_G·l_G', { dyVagg: 2.6 });
+    T.fracH('F_G·l_G', 'l_V', T.str('F_V=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -803,6 +795,6 @@
     T.underline(T.str('Svar: 34 N', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    return slut(T, y, 1);
   });
 })();

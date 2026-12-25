@@ -159,6 +159,8 @@
         details > summary::-webkit-details-marker { display: none; }
         .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
             align-items: center; font-weight: 600; }
+        .brak { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 2px; white-space: nowrap; }
+        .brak > span + span { border-top: 1.3px solid currentColor; }
     </style>
 </head>
 <body class="lab-sim">
@@ -380,17 +382,20 @@
             return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
         };
 
+        // Bråk med vågrätt streck i löpande text
+        const brak = (t, n) => '<span class="brak"><span>' + t + '</span><span>' + n + '</span></span>';
+
         // ── Färdiga försök ──
         const FORSOK = [
             { id: 'konstant-v', namn: 'Konstant hastighet', knots: [[0, 8], [20, 8]],
               text: 'Grafen är vågrät, så lutningen och accelerationen är 0. Arean är en rektangel: 8 m/s · 20 s = 160 m. Prickarna på banan ligger på lika stort avstånd, eftersom vagnen rullar lika långt varje sekund.' },
             { id: 'konstant-a', namn: 'Konstant acceleration från stillastående', knots: [[0, 0], [10, 20]],
-              text: 'Grafen är en rät linje, så accelerationen är konstant: <em>a</em> = 20 m/s / 10 s = 2 m/s². Arean är en triangel, 10 s · 20 m/s / 2 = 100 m. Avståndet mellan prickarna växer för varje sekund.' },
+              text: 'Grafen är en rät linje, så accelerationen är konstant: <em>a</em> = ' + brak('20', '10') + ' = 2 m/s². Arean är en triangel: ' + brak('10 · 20', '2') + ' = 100 m. Avståndet mellan prickarna växer för varje sekund.' },
             { id: 'parkering', namn: 'Bilen på parkeringen (Exempel 1)', knots: [[0, 16], [5, 16], [13, 6], [17, 6], [21, 0]], sekant: [5, 13],
-              text: 'Exemplet i genomgången. Den gröna sekanten ligger på linjen mellan 5 s och 13 s, där bilen bromsar med <em>a</em> = (6 − 16)/(13 − 5) = −1,25 m/s². Kör hela förloppet: arean och förflyttningen blir 204 m.' },
+              text: 'Exemplet i genomgången. Den gröna sekanten ligger på linjen mellan 5 s och 13 s, där bilen bromsar med <em>a</em> = ' + brak('6 − 16', '13 − 5') + ' = −1,25 m/s². Kör hela förloppet: arean och förflyttningen blir 204 m.' },
             { id: 'fram-tillbaka', namn: 'Fram och tillbaka (Exempel 2)', knots: [[0, 10], [10, -10]], visa: { area: true },
               text: 'Exemplet i genomgången. Hastigheten byter tecken vid 5 s och vagnen rullar tillbaka. Arean ovanför och under <em>t</em>-axeln är lika stora, så förflyttningen blir 0 men sträckan 50 m.' },
-            { id: 'backa', namn: 'Bromsa, stanna och backa', knots: [[0, 12], [6, 0], [9, 0], [13, -8], [17, -8], [20, 0]],
+            { id: 'backa', namn: 'Bromsa, stanna och backa', knots: [[0, 12], [6, 0], [9, 0], [13, -8], [17, -8], [20, 0]], sekant: [0, 4],
               text: 'Vagnen bromsar in, står still i tre sekunder och backar sedan. Under <em>t</em>-axeln räknas arean negativ: förflyttningen blir 36 − 60 = −24 m, alltså 24 m bakom starten, medan sträckan blir 96 m.' },
             { id: 'kurva', namn: 'Varierande acceleration', knots: [[0, 0], [4, 9], [8, 14], [12, 16], [16, 17]], mjuk: true, sekant: [2, 10], visa: { sekant: true, tangent: true },
               text: 'Grafen är en kurva, så accelerationen ändras hela tiden. Medelaccelerationen mellan två tidpunkter är sekantens lutning (grön), och momentanaccelerationen är tangentens lutning (orange). Dra i tidslinjen och se tangenten bli flackare.' },
@@ -400,7 +405,7 @@
         // ── Gissa-läget: slumpade grafer och frågor ──
         const slump = (a) => a[Math.floor(Math.random() * a.length)];
         const slumpaGraf = () => {
-            for (let forsok = 0; forsok < 200; forsok++) {
+            for (let forsok = 0; forsok < 2000; forsok++) {
                 const nSeg = slump([2, 3, 3, 4]);
                 const knots = [{ t: 0, v: slump([0, 2, 4, 6, 8, 10, 12]) }];
                 let t = 0;
@@ -412,6 +417,13 @@
                 let lutande = 0;
                 for (let k = 0; k < nSeg; k++) if (knots[k].v !== knots[k + 1].v) lutande++;
                 if (lutande < 1) continue;
+                // Grafen skär t-axeln på en hel eller halv sekund, så att areorna blir jämna tal
+                const jamn = knots.every((b, k) => {
+                    if (k === 0 || knots[k - 1].v * b.v >= 0) return true;
+                    const a = knots[k - 1], tc2 = 2 * (a.t - a.v * (b.t - a.t) / (b.v - a.v));
+                    return Math.abs(tc2 - Math.round(tc2)) < 1e-9;
+                });
+                if (!jamn) continue;
                 return knots;
             }
             return tillKnots([[0, 4], [4, 12], [10, 12], [14, 0]]);
@@ -469,15 +481,19 @@
                 const forst = q.typ === 'a'
                     ? tr('Mellan t = {a} s och t = {b} s är grafen en rät linje, så accelerationen är konstant och lika med linjens lutning.', { a: fmtk(a.t), b: fmtk(b.t) })
                     : tr('Medelaccelerationen är sekantens lutning mellan punkterna ({a}, {va}) och ({b}, {vb}).', { a: fmtk(a.t), va: fmtk(a.v), b: fmtk(b.t), vb: fmtk(b.v) });
-                return forst + ' ' + tr('<em>a</em> = (<em>v</em>₂ − <em>v</em>₁)/(<em>t</em>₂ − <em>t</em>₁) = ({vb} − {va})/({b} − {a}) = <b>{s} m/s²</b>.',
+                return forst + ' ' + tr('<em>a</em> = ' + brak('<em>v</em>₂ − <em>v</em>₁', '<em>t</em>₂ − <em>t</em>₁') + ' = ' + brak('{vb} − {va}', '{b} − {a}') + ' = <b>{s} m/s²</b>.',
                     { va: par(fmtk(a.v)), vb: fmtk(b.v), a: fmtk(a.t), b: fmtk(b.t), s: fmtk(q.svar) });
             }
             if (q.typ === 'v') return tr('Läs av grafen vid t = {X} s: <em>v</em> = <b>{v} m/s</b>.', { X: fmtk(q.X), v: fmtk(q.svar) })
                 + (q.svar < 0 ? ' ' + tr('Minustecknet betyder att vagnen rullar bakåt.') : '');
-            const delar = q.bitar.map((b) => (b.A >= 0 ? '+' : '−') + fmtk(Math.abs(b.A)) + ' m');
-            const intro = tr('Dela in arean mellan grafen och t-axeln i rektanglar och trianglar. Bitarna blir {d}', { d: delar.join(', ') });
-            if (q.typ === 'ds') return intro + ' ' + tr('(arean under t-axeln räknas negativ). Förflyttningen blir Δ<em>s</em> = <b>{s} m</b>.', { s: fmtk(q.svar) });
-            return intro + '. ' + tr('För sträckan räknas alla bitar positiva: <em>s</em> = {sum} = <b>{s} m</b>.',
+            const delar = q.bitar.map((b) => (b.A < 0 ? '−' : '') + fmtk(Math.abs(b.A)) + '\u00a0m');
+            const under = q.bitar.some((b) => b.A < 0);
+            const intro = delar.length > 1
+                ? tr('Dela in arean mellan grafen och <em>t</em>-axeln i rektanglar, trianglar och parallelltrapets. Delarnas areor är {d}', { d: delar.slice(0, -1).join(', ') + ' och ' + delar[delar.length - 1] })
+                : tr('Arean mellan grafen och <em>t</em>-axeln är {d}', { d: delar[0] || '0' });
+            if (q.typ === 'ds') return intro + (under ? ', ' + tr('eftersom en area under <em>t</em>-axeln räknas negativ') : '') + '. '
+                + tr('Förflyttningen blir Δ<em>s</em> = <b>{s} m</b>.', { s: fmtk(q.svar) });
+            return intro + '. ' + tr('För sträckan räknas alla delar positiva: <em>s</em> = {sum} = <b>{s} m</b>.',
                 { sum: q.bitar.map((b) => fmtk(Math.abs(b.A))).join(' + '), s: fmtk(q.svar) });
         };
 
@@ -485,8 +501,8 @@
         //  Scenen: labbänken med vagnen och v-t-diagrammet
         // ═══════════════════════════════════════════════
         const layout = (narrow) => narrow
-            ? { W: 440, H: 620, rx0: 18, rx1: 422, railY: 104, dsY: 44, gx0: 52, gx1: 410, gy0: 200, gy1: 580, tick: 4, fs: 14, vpx: 3.6 }
-            : { W: 860, H: 610, rx0: 36, rx1: 596, railY: 120, dsY: 54, gx0: 64, gx1: 828, gy0: 214, gy1: 570, tick: 2, fs: 13, vpx: 5 };
+            ? { W: 440, H: 620, rx0: 18, rx1: 422, railY: 104, dsY: 44, gx0: 52, gx1: 410, gy0: 200, gy1: 580, tick: 4, fs: 14, vpx: 2.2 }
+            : { W: 860, H: 610, rx0: 36, rx1: 596, railY: 120, dsY: 54, gx0: 64, gx1: 828, gy0: 214, gy1: 570, tick: 2, fs: 13, vpx: 3.2 };
 
         const Pil = ({ x1, y1, x2, y2, color, w = 3, head = 11 }) => {
             const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
@@ -541,7 +557,7 @@
             const lo0 = Math.min(0, M.xmin), hi0 = Math.max(M.xmax, lo0 + 10);
             const steg = snyggtSteg(hi0 - lo0);
             const lo = Math.floor(lo0 / steg + 1e-9) * steg, hi = Math.ceil(hi0 / steg - 1e-9) * steg;
-            const cx0 = rx0 + 42, cx1 = rx1 - 42;
+            const cx0 = rx0 + 70, cx1 = rx1 - 85;   // plats åt vagnen och hastighetspilen
             const P = (x) => cx0 + (x - lo) / (hi - lo) * (cx1 - cx0);
             const xNu = M.xAt(tc);
             const cx = P(xNu);
@@ -549,7 +565,7 @@
             for (let x = lo; x <= hi + 1e-9; x += steg) ticks.push(x);
 
             const xTicks = [];
-            for (let t = L.tick; t <= TAX; t += L.tick) xTicks.push(t);
+            for (let t = L.tick; t < TAX; t += L.tick) xTicks.push(t);   // sista talet lämnar plats åt enheten
             const yTicks = [];
             for (let v = VMIN; v <= VMAX; v += 5) if (v !== 0) yTicks.push(v);
 
@@ -784,8 +800,8 @@
                         {!dolt && <circle cx={X(tc)} cy={Y(vc)} r="5" fill={COL.ink} pointerEvents="none" />}
                         {show.tangent && !dolt && <circle cx={X(tc)} cy={Y(vc)} r="5" fill={COL.tangent} pointerEvents="none" />}
                         <g style={{ cursor: 'ew-resize' }} onPointerDown={(e) => onDown(e, 'tid')}>
-                            <rect x={clamp(X(tc) - 40, 4, W - 84)} y={gy1 + 6} width="80" height="24" rx="12" fill={COL.ink} />
-                            <text x={clamp(X(tc) - 40, 4, W - 84) + 40} y={gy1 + 22.5} textAnchor="middle" fontSize={fs} fill="#f3eee4" fontWeight="600">
+                            <rect x={clamp(X(tc) - 40, 4, W - 84)} y={gy1 + 11} width="80" height="24" rx="12" fill={COL.ink} />
+                            <text x={clamp(X(tc) - 40, 4, W - 84) + 40} y={gy1 + 27.5} textAnchor="middle" fontSize={fs} fill="#f3eee4" fontWeight="600">
                                 <tspan fontStyle="italic">t</tspan> = {fmt(tc, 1)} s
                             </text>
                         </g>
@@ -844,6 +860,7 @@
             const E = 0.02;
             let status;
             if (Math.abs(v) < E && Math.abs(a) < E) status = 'Vagnen står still.';
+            else if (Math.abs(v) < E && tc >= M.tEnd - 1e-6) status = 'Vagnen har stannat.';
             else if (Math.abs(v) < E) status = a > 0 ? 'Vagnen vänder eller startar framåt.' : 'Vagnen vänder eller startar bakåt.';
             else if (Math.abs(a) < E) status = v > 0 ? 'Vagnen rullar framåt med konstant hastighet.' : 'Vagnen rullar bakåt med konstant hastighet.';
             else if (v * a > 0) status = v > 0 ? 'Vagnen rullar framåt och farten ökar.' : 'Vagnen rullar bakåt och farten ökar.';
@@ -1224,7 +1241,7 @@
                 <div className="min-h-screen px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1">Fysik nivå 1</a> / Hastighet-tid-diagram
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.5">Fysik nivå 1</a> / Hastighet-tid-diagram
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Hastighet-tid-diagram</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
@@ -1327,9 +1344,9 @@
                                 <span aria-hidden="true">+</span>
                             </summary>
                             <ul className="mt-3 space-y-2" style={{ color: 'var(--lab-ink-soft)', fontSize: 14.5, lineHeight: 1.55, paddingLeft: 18, listStyle: 'disc' }}>
-                                <li>I ett <em>v-t</em>-diagram står hastigheten <em>v</em> på <em>y</em>-axeln och tiden <em>t</em> på <em>x</em>-axeln. Vid konstant acceleration blir grafen en rät linje, och ju brantare linjen är, desto större är accelerationen.</li>
-                                <li>Lutningen räknas som <em>a</em> = Δ<em>v</em>/Δ<em>t</em> = (<em>v</em><sub>2</sub> − <em>v</em><sub>1</sub>)/(<em>t</em><sub>2</sub> − <em>t</em><sub>1</sub>). Mellan två tidpunkter ger sekantens lutning medelaccelerationen, och i en enda tidpunkt ger tangentens lutning momentanaccelerationen.</li>
-                                <li>Arean mellan grafen och <em>t</em>-axeln är förflyttningen Δ<em>s</em>. Arean motsvarar en hastighet gånger en tid, och Δ<em>s</em> = <em>v</em> · Δ<em>t</em>. Därför får arean enheten m när axlarna har m/s och s.</li>
+                                <li>I ett <em>v-t</em>-diagram står hastigheten <em>v</em> på <em>y</em>-axeln och tiden <em>t</em> på <em>x</em>-axeln. Vid konstant acceleration är grafen en rät linje, och ju brantare den lutar, desto snabbare ändras hastigheten. Föremålet vänder när grafen går från den ena sidan av <em>t</em>-axeln till den andra.</li>
+                                <li>Lutningen räknas som <em>a</em> = <span className="brak"><span>Δ<em>v</em></span><span>Δ<em>t</em></span></span> = <span className="brak"><span><em>v</em><sub>2</sub> − <em>v</em><sub>1</sub></span><span><em>t</em><sub>2</sub> − <em>t</em><sub>1</sub></span></span>. Mellan två tidpunkter ger sekantens lutning medelaccelerationen, och i en enda tidpunkt ger tangentens lutning momentanaccelerationen.</li>
+                                <li>Arean mellan grafen och <em>t</em>-axeln är förflyttningen Δ<em>s</em>. Vid konstant hastighet är den en rektangel, och Δ<em>s</em> = <em>v</em> · Δ<em>t</em>. Därför får arean enheten m när axlarna har m/s och s.</li>
                                 <li>Area ovanför <em>t</em>-axeln räknas positiv och area under negativ. Sträckan <em>s</em> räknas likadant, men då räknas även arean under axeln positiv. När vagnen rullar fram och sedan tillbaka blir förflyttningen mindre än sträckan.</li>
                                 <li>Prickarna på skenan sätts en gång i sekunden. Vid konstant hastighet ligger de på lika avstånd, och när farten ökar blir avstånden större för varje sekund.</li>
                                 <li>Ett negativt värde på <em>a</em> betyder inte alltid att vagnen bromsar. Rullar den bakåt (<em>v</em> &lt; 0) och <em>a</em> &lt; 0 ökar farten bakåt. Vagnen bromsar när <em>v</em> och <em>a</em> har olika tecken.</li>

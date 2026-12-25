@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pulser, vågor och utbredningshastighet — Fysiklabbet</title>
-    <meta name="description" content="En hand skakar änden på ett rep — en enstaka svängning blir en puls och upprepade svängningar en fortskridande våg. Växla mellan transversell våg (rep) och longitudinell våg (fjäder), ändra frekvens, utbredningshastighet och amplitud, och se hur våglängden λ = v/f ändras. Den markerade delen av mediet visar att vågen transporterar energi, inte materia.">
+    <meta name="description" content="Skaka ett rep eller en fjäder och skicka en puls eller en våg genom mediet. Ändra frekvens, utbredningshastighet och amplitud, och se vad som händer med våglängden. En markerad punkt visar hur mediets delar rör sig när vågen går förbi.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-pulser-vagor-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Pulser, vågor och utbredningshastighet — Fysik nivå 2">
-    <meta property="og:description" content="En hand skakar änden på ett rep — en enstaka svängning blir en puls och upprepade svängningar en fortskridande våg. Växla mellan transversell våg (rep) och longitudinell våg (fjäder), ändra frekvens, utbredningshastighet och amplitud, och se hur våglängden λ = v/f ändras. Den markerade delen av mediet visar att vågen transporterar energi, inte materia.">
+    <meta property="og:description" content="Skaka ett rep eller en fjäder och skicka en puls eller en våg genom mediet. Ändra frekvens, utbredningshastighet och amplitud, och se vad som händer med våglängden. En markerad punkt visar hur mediets delar rör sig när vågen går förbi.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-pulser-vagor-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Pulser, vågor och utbredningshastighet — Fysik nivå 2">
-    <meta name="twitter:description" content="En hand skakar änden på ett rep — en enstaka svängning blir en puls och upprepade svängningar en fortskridande våg. Växla mellan transversell våg (rep) och longitudinell våg (fjäder), ändra frekvens, utbredningshastighet och amplitud, och se hur våglängden λ = v/f ändras. Den markerade delen av mediet visar att vågen transporterar energi, inte materia.">
+    <meta name="twitter:description" content="Skaka ett rep eller en fjäder och skicka en puls eller en våg genom mediet. Ändra frekvens, utbredningshastighet och amplitud, och se vad som händer med våglängden. En markerad punkt visar hur mediets delar rör sig när vågen går förbi.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -61,13 +61,13 @@
         }
 
         .scene-info {
-            position: absolute; bottom: 12px; right: 14px; z-index: 5;
+            position: absolute; top: 14px; left: 66px; z-index: 5;
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
             border-radius: 10px; padding: 7px 12px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            display: flex; flex-direction: column; gap: 1px; pointer-events: none;
+            display: grid; grid-auto-flow: column; grid-template-rows: auto auto; column-gap: 18px; pointer-events: none;
         }
         .scene-info .si-lbl { font-size: 10px; letter-spacing: 0.05em;
             text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
@@ -89,13 +89,6 @@
             width: 100vw; height: 100vh; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
-
-        .scene-hint {
-            position: absolute; bottom: 10px; left: 12px; z-index: 5;
-            font-size: 12px; color: #e9edf3;
-            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
-            pointer-events: none; font-weight: 500;
-        }
 
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
@@ -229,16 +222,18 @@
         const AMIN = 0.10, AMAX = 0.55;      // amplitud A (m)
 
         // ── Scen-geometri (viewBox-koordinater) ──
-        const VBW = 820, VBH = 540;
-        const CY = 300;                      // repets jämviktslinje (px)
-        const X0 = 130;                      // repets vänsterände (px)
-        const PPM = 83;                      // pixlar per meter
-        const ROPE_M = 8.2;                  // repets längd (m) — löper ut ur bild
-        const X1 = X0 + ROPE_M * PPM;
+        // CY = repets jämviktslinje, X0 = repets vänstra ände, PPM = px per meter
+        // längs repet, PPY = px per meter i utslagets led, REP = synlig längd (m),
+        // VPILMAX och DIMMAX = högergränser (m) för v-pilen och våglängdsmåttet,
+        // FS = teckenstorlek. BRED: repet ligger lågt, under inställningsrutan.
+        // HEL (helskärm på dator): rutan får en egen kolumn, extraBredd.
+        // SMAL (telefon): kortare rep, så att texten går att läsa.
+        const BRED = { VBW: 820, VBH: 680, CY: 500, X0: 130, PPM: 83, PPY: 83, REP: 8.2, NC: 100, VPILMAX: 7.4, DIMMAX: 7.9, FS: 17 };
+        const HEL  = { ...BRED, VBH: 520, CY: 270 };
+        const SMAL = { VBW: 380, VBH: 258, CY: 122, X0: 44, PPM: 46, PPY: 70, REP: 7.2, NC: 62, VPILMAX: 6.4, DIMMAX: 6.9, FS: 15 };
+        const ROPE_M = 8.2;                  // längsta repet (m), för rensning av toppar
         const LSCALE = 28;                   // longitudinell förskjutning (px per m, förminskad)
         const XPOINT = 3.5;                  // markerad del av repet (m)
-        const VPILMAX = 4.2;                 // v-pilens högergräns (m) — fri från toggles-rutan
-        const DIMMAX = 7.9;                  // våglängdsmåttets högergräns (m) — måttet ligger under repet
 
         // Källsignalen lagras i en ringbuffert: repet visar en fördröjd kopia
         // av handens rörelse, y(x, t) = s(t − x/v)
@@ -257,7 +252,7 @@
             ink:   '#0f1620',
             rope:  '#1f2530',
             coil:  '#6b7178',
-            point: '#c0392b',   // markerad punkt (röd, som teorifigurerna)
+            point: '#e8590c',   // markerad punkt (orange, som i genomgångens simuleringar)
             vpil:  '#c0392b',   // hastighetspilen v (röd, som teorifigurerna)
             dim:   '#1f2530',   // våglängdsmåttet
             eq:    'rgba(15,22,32,0.40)',
@@ -347,7 +342,7 @@
 
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
-            const [f, setF] = useState(0.50);        // frekvens (Hz)
+            const [f, setF] = useState(0.80);        // frekvens (Hz)
             const [v, setV] = useState(2.0);         // utbredningshastighet (m/s)
             const [A, setA] = useState(0.35);        // amplitud (m)
             const [waveType, setWaveType] = useState(
@@ -361,6 +356,15 @@
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [, setTick] = useState(0);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
+            const { VBW, VBH, CY, X0, PPM, PPY, REP, NC, VPILMAX, DIMMAX, FS } = smal ? SMAL : (isFullscreen ? HEL : BRED);
+            const extraBredd = isFullscreen && togglesOpen && !smal ? 180 : 0;
 
             const sceneWrapRef = useRef(null);
             const pRef = useRef({});
@@ -503,7 +507,7 @@
             // toppositioner på repet (m): x = v · (t − t_emission)
             const marksOf = (list) => list
                 .map(tp => v * (t - tp))
-                .filter(x => x >= 0.15 && x <= ROPE_M)
+                .filter(x => x >= 0.15 && x <= REP)
                 .sort((a, b) => a - b);
             const marks = marksOf(waveType === 'long' ? sim.comps : sim.peaks);
 
@@ -521,14 +525,10 @@
                 if (inZone.length) vpilX = inZone[inZone.length - 1];
             }
 
-            const ampPx = A * PPM;                   // max-utslag (px), transversellt
+            const ampPx = A * PPY;                   // max-utslag (px), transversellt
             const xPx = (xm) => X0 + xm * PPM;
 
-            // ── Kryssrutor, lägen och (i fullskärm) reglage — uppe till höger
-            // på scenen, hopfällbar. Reglagen bodde tidigare i en fristående
-            // bottenpanel (.fs-controls), men den låg ovanpå meterskalan
-            // 0–8 m som våglängden λ läses av mot — placeringsregeln
-            // 2026-08-31 samlar dem i stället här. ──
+            // ── Kryssrutor, lägen och (i helskärm) reglage uppe till höger, hopfällbar ──
             const sceneToggles = () => (
                 !togglesOpen ? (
                     <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
@@ -570,10 +570,10 @@
                     )}
                     <label><input type="checkbox" checked={show.point} onChange={() => tShow('point')} />
                         <span className="st-swatch" style={{ background: COL.point }}></span>
-                        <span>Markerad del av mediet</span></label>
+                        <span>Markerad punkt</span></label>
                     <label><input type="checkbox" checked={show.vpil} onChange={() => tShow('vpil')} />
                         <span className="st-swatch" style={{ background: COL.vpil }}></span>
-                        <span>Hastighetspil <em>v</em></span></label>
+                        <span>Vågens hastighet <em>v</em></span></label>
                     {waveType === 'trans' && (
                         <label><input type="checkbox" checked={show.eq} onChange={() => tShow('eq')} />
                             <span className="st-swatch" style={{ background: COL.eq }}></span>
@@ -610,17 +610,18 @@
                 const els = [];
 
                 // meterskala under repet
-                const SCY = CY + 104;
+                const SCY = CY + 108;
                 const ticks = [];
-                for (let mtr = 0; mtr <= 8; mtr++) {
+                const MMAX = 2 * Math.floor(REP / 2);
+                for (let mtr = 0; mtr <= MMAX; mtr++) {
                     ticks.push(<line key={'t' + mtr} x1={xPx(mtr)} y1={SCY} x2={xPx(mtr)} y2={SCY + 7}
                                      stroke="rgba(15,22,32,0.35)" strokeWidth="1.2" />);
                     if (mtr % 2 === 0) ticks.push(
-                        <text key={'tl' + mtr} x={xPx(mtr)} y={SCY + 23} textAnchor="middle" fontSize="11"
-                              fill="var(--lab-ink-muted, #5a6170)">{mtr === 8 ? '8 m' : mtr}</text>
+                        <text key={'tl' + mtr} x={xPx(mtr)} y={SCY + 9 + FS} textAnchor="middle" fontSize={FS}
+                              fill="var(--lab-ink-muted, #5a6170)">{mtr === MMAX ? mtr + '\u00a0m' : mtr}</text>
                     );
                 }
-                els.push(<line key="tick0" x1={X0} y1={SCY + 3.5} x2={xPx(8)} y2={SCY + 3.5}
+                els.push(<line key="tick0" x1={X0} y1={SCY + 3.5} x2={xPx(MMAX)} y2={SCY + 3.5}
                                stroke="rgba(15,22,32,0.25)" strokeWidth="1" />);
                 els.push(<g key="ticks">{ticks}</g>);
 
@@ -629,8 +630,8 @@
                     const pts = [];
                     const NSEG = 170;
                     for (let i = 0; i <= NSEG; i++) {
-                        const xm = ROPE_M * i / NSEG;
-                        const yy = CY - sAt(t - xm / v) * PPM;
+                        const xm = REP * i / NSEG;
+                        const yy = CY - sAt(t - xm / v) * PPY;
                         pts.push(`${xPx(xm).toFixed(1)},${yy.toFixed(1)}`);
                     }
                     els.push(<polyline key="rope" points={pts.join(' ')} fill="none"
@@ -638,7 +639,7 @@
 
                     // markerad repbit: rör sig BARA upp/ned (vinkelrätt mot utbredningen)
                     if (show.point) {
-                        const yp = CY - sAt(t - XPOINT / v) * PPM;
+                        const yp = CY - sAt(t - XPOINT / v) * PPY;
                         const xp = xPx(XPOINT);
                         els.push(
                             <g key="pt">
@@ -652,16 +653,15 @@
                             </g>
                         );
                     }
-                    els.push(<Hand key="hand" x={X0} y={CY - handS * PPM} />);
+                    els.push(<Hand key="hand" x={X0} y={CY - handS * PPY} />);
                 } else {
                     // fjädern som ellips-spolar; varje spole förskjuts i längdled.
                     // Skalan dämpas vid kort våglängd/stor amplitud så att spolarna
                     // aldrig korsar varandra (visualiseringen är förminskad).
-                    const NC = 100;
-                    const lsEff = Math.min(LSCALE, 7.6 * (v / f) / A);
+                    const lsEff = Math.min(LSCALE, 7.6 * (v / f) / A) * PPM / 83;
                     const coils = [];
                     for (let i = 0; i < NC; i++) {
-                        const xm = ROPE_M * i / (NC - 1);
+                        const xm = REP * i / (NC - 1);
                         const u = sAt(t - xm / v) * lsEff;
                         coils.push(<ellipse key={i} cx={xPx(xm) + u} cy={CY} rx="3" ry="16"
                                             fill="none" stroke={COL.coil} strokeWidth="1.3" />);
@@ -707,8 +707,8 @@
                                   stroke={COL.dim} strokeWidth="1.5" strokeLinecap="butt" />
                             <polygon points={`${xA},${dy} ${xA + 8},${dy - 3.3} ${xA + 8},${dy + 3.3}`} fill={COL.dim} />
                             <polygon points={`${xB},${dy} ${xB - 8},${dy - 3.3} ${xB - 8},${dy + 3.3}`} fill={COL.dim} />
-                            <text x={mid} y={dy + 19} textAnchor="middle" fontSize="14" fill={COL.dim}>
-                                <tspan fontStyle="italic">λ</tspan> = {fmtLam(lam)} m
+                            <text x={mid} y={dy + FS + 3} textAnchor="middle" fontSize={FS} fill={COL.dim}>
+                                <tspan fontStyle="italic">λ</tspan> = {fmtLam(lam)}{'\u00a0'}m
                             </text>
                         </g>
                     );
@@ -723,7 +723,7 @@
                             <line x1={xp - 20} y1={dy} x2={xp + 15} y2={dy}
                                   stroke={COL.vpil} strokeWidth="2.6" strokeLinecap="butt" />
                             <polygon points={`${xp + 15},${dy - 4.2} ${xp + 24},${dy} ${xp + 15},${dy + 4.2}`} fill={COL.vpil} />
-                            <text x={xp + 1} y={dy - 7} textAnchor="middle" fontSize="14" fill={COL.vpil}>
+                            <text x={xp + 1} y={dy - 7} textAnchor="middle" fontSize={FS + 2} fill={COL.vpil}>
                                 <tspan fontStyle="italic">v</tspan>
                             </text>
                         </g>
@@ -731,7 +731,7 @@
                 }
 
                 return (
-                    <svg viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                    <svg viewBox={`0 0 ${VBW + extraBredd} ${VBH}`} preserveAspectRatio="xMidYMid meet"
                          fontFamily="Poppins, sans-serif">
                         <defs>
                             <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
@@ -739,13 +739,13 @@
                                 <stop offset="1" stopColor="#ece3d2" />
                             </linearGradient>
                         </defs>
-                        <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
+                        <rect x={-600} y={isFullscreen ? -400 : 0} width={VBW + extraBredd + 1200} height={isFullscreen ? VBH + 800 : VBH} fill="url(#paperG)" />
                         {show.eq && waveType === 'trans' && (
                             <g>
                                 <line x1={X0 - 6} y1={CY} x2={VBW - 8} y2={CY}
                                       stroke={COL.eq} strokeWidth="1.2" strokeDasharray="6 5" />
-                                <text x={10} y={CY - 8} fontSize="11.5" fill="var(--lab-ink-muted, #5a6170)">Jämvikts-</text>
-                                <text x={10} y={CY + 8} fontSize="11.5" fill="var(--lab-ink-muted, #5a6170)">läge</text>
+                                {!smal && <text x={10} y={CY - 4} fontSize={FS - 1} fill="var(--lab-ink-muted, #5a6170)">jämvikts-</text>}
+                                {!smal && <text x={10} y={CY + 15} fontSize={FS - 1} fill="var(--lab-ink-muted, #5a6170)">läge</text>}
                             </g>
                         )}
                         {els}
@@ -766,16 +766,14 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Pulser, vågor och utbredningshastighet
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.7">Fysik nivå 2</a> / Pulser, vågor och utbredningshastighet
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Pulser, vågor och utbredningshastighet</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            En hand skakar änden på ett rep — en enstaka svängning blir en <strong>puls</strong>, och
-                            upprepade svängningar med en viss frekvens blir en <strong>fortskridande våg</strong>. Växla
-                            mellan transversell våg (rep) och longitudinell våg (fjäder), ändra frekvensen <em>f</em>,
-                            utbredningshastigheten <em>v</em> och amplituden <em>A</em>, och se hur
-                            våglängden <em>λ</em> = <em>v</em>/<em>f</em> ändras. Den markerade delen av mediet visar
-                            att vågen inte för med sig någon materia — bara energi.
+                            Skaka ett rep eller en fjäder. Rör handen en gång och skicka en <strong>puls</strong>, eller
+                            skaka hela tiden så att det blir en <strong>våg</strong>. Ändra frekvensen <em>f</em>,
+                            utbredningshastigheten <em>v</em> och amplituden <em>A</em>, och se vad som händer med
+                            våglängden <em>λ</em>. Den orange punkten visar hur mediets delar rör sig.
                         </p>
 
                         <FormulaCard />
@@ -791,23 +789,19 @@
                                             <React.Fragment>
                                                 <span className="si-lbl">Våglängd <em style={{ textTransform: 'none' }}>λ</em></span>
                                                 <span className="si-val">{fmtLam(lam)} m</span>
-                                                <span className="si-lbl" style={{ marginTop: 4 }}>Periodtid <em style={{ textTransform: 'none' }}>T</em></span>
+                                                <span className="si-lbl">Periodtid <em style={{ textTransform: 'none' }}>T</em></span>
                                                 <span className="si-val">{fmt(T, 2)} s</span>
                                             </React.Fragment>
                                         ) : (
                                             <React.Fragment>
                                                 <span className="si-lbl">Hastighet <em style={{ textTransform: 'none' }}>v</em></span>
                                                 <span className="si-val">{fmt(v, 1)} m/s</span>
-                                                <span className="si-lbl" style={{ marginTop: 4 }}>Pulsens bredd</span>
+                                                <span className="si-lbl">Pulsens bredd</span>
                                                 <span className="si-val">{fmt(pulseW, 1)} m</span>
                                             </React.Fragment>
                                         )}
                                     </div>
 
-                                    <div className="scene-hint">
-                                        {mode === 'puls' ? 'Tryck på Skicka puls och följ pulsen längs repet'
-                                                         : 'Följ den röda markerade delen — den rör sig, men följer inte med vågen'}
-                                    </div>
                                     {sceneToggles()}
 
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -831,13 +825,13 @@
                                     <Slider label="Frekvens (<em>f</em>)"
                                             sub={mode === 'vag'
                                                 ? 'Hur många svängningar handen gör per sekund. Högre frekvens ger kortare våglängd.'
-                                                : 'Styr pulsens bredd — pulsen är en halv svängning.'}
+                                                : 'Styr hur snabbt handen rör sig. Högre frekvens ger en smalare puls.'}
                                             value={f} min={FMIN} max={FMAX} step={0.05} unit="Hz" onChange={setF} decimals={2} />
                                     <Slider label="Utbredningshastighet (<em>v</em>)"
-                                            sub="En egenskap hos mediet (repets spänning och massa) — inte hos handen."
+                                            sub="Bestäms av mediet: hur tungt repet är och hur hårt det är spänt."
                                             value={v} min={VMIN} max={VMAX} step={0.1} unit="m/s" onChange={setV} decimals={1} />
                                     <Slider label="Amplitud (<em>A</em>)"
-                                            sub="Svängningens största utslag från jämviktsläget. Påverkar varken <em>v</em> eller <em>λ</em>."
+                                            sub="Största avståndet från jämviktsläget. Påverkar varken <em>v</em> eller <em>λ</em>."
                                             value={A} min={AMIN} max={AMAX} step={0.01} unit="m" onChange={setA} decimals={2} />
                                     <div className="flex gap-2 mt-1">
                                         {mode === 'puls' && (
@@ -866,7 +860,7 @@
                                         </React.Fragment>
                                     ) : (
                                         <React.Fragment>
-                                            <div className="flbl mb-2">Pulsens bredd (en halv svängning)</div>
+                                            <div className="flbl mb-2">Beräkning av pulsens bredd</div>
                                             <div className="flex flex-wrap items-center gap-x-2 gap-y-2"
                                                  style={{ color: 'var(--lab-ink)', fontSize: 15 }}>
                                                 <span><em>v</em></span>
@@ -895,40 +889,37 @@
                                         <Readout label="Utbredningshastighet <em>v</em>" value={fmt(v, 1)} unit="m/s" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Testa: dubbla frekvensen och se att våglängden halveras — hastigheten <em>v</em> ändras
-                                        inte, för den bestäms av mediet. Ändra sedan <em>v</em> och se att våglängden följer med.
+                                        Testa själv: Dubbla frekvensen. Hur ändras våglängden, och går vågen fortare?
+                                        Dubbla sedan amplituden. Vad händer med våglängden då?
                                     </div>
                                 </div>
                             </div>
                         </main>
 
-                        {/* Pedagogiska sektioner */}
+                        {/* Förklaringar */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vågen flyttar energi — inte materia</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vågen flyttar energi, inte materia</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Slå på den markerade delen av mediet och följ den röda punkten: den svänger bara kring
-                                    sitt jämviktsläge och följer aldrig med vågen. Det som färdas längs repet är
-                                    rörelsen — en energitransport. Ljudvågor transporterar energi som ljud och ljusvågor
-                                    som strålning.
+                                    Följ den orange punkten. Den svänger runt sitt jämviktsläge och följer inte med vågen.
+                                    Det som går längs repet är energi.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Transversell eller longitudinell</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    I en <strong>transversell</strong> våg rör sig varje del av mediet vinkelrätt mot
-                                    utbredningsriktningen — som i ett rep eller en sträng. I en <strong>longitudinell</strong> våg
-                                    rör sig delarna i samma längdriktning som vågen, och pulsen fortplantas som en
-                                    förtätning följd av en förtunning — som ljudvågor i luft.
+                                    I en <strong>transversell</strong> våg rör sig mediets delar vinkelrätt mot vågens
+                                    riktning, som i ett rep. I en <strong>longitudinell</strong> våg rör de sig fram och
+                                    tillbaka längs med vågens riktning. Då bildas förtätningar och förtunningar, som när
+                                    ljud går genom luft.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Hastigheten bestäms av mediet</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Mediet bestämmer farten</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Hur fort vågen rör sig beror på mediet — inte på hur handen skakar. Skakar du
-                                    snabbare (högre <em>f</em>) packas vågbergen tätare så att <em>λ</em> minskar,
-                                    men varje vågberg färdas precis lika fort. Sambandet <em>v</em> = <em>f</em> · <em>λ</em> håller
-                                    alltid ihop de tre storheterna.
+                                    Skakar du snabbare går vågen ändå lika fort. Vågbergen hamnar tätare, så våglängden
+                                    blir kortare. Större utslag gör inte heller att vågen går fortare. Vill du ändra farten
+                                    behöver du ett annat rep, eller spänna repet hårdare.
                                 </p>
                             </div>
                         </div>
@@ -938,26 +929,12 @@
                                 <span>Var kommer formeln ifrån?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                Utgå från hastighetsformeln <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = <em>s</em>/<em>t</em></span>.
-                                Under en periodtid <em>T</em> (tiden för en hel svängning) hinner vågen röra sig exakt
-                                en våglängd <em>λ</em>. Sätter vi in <span style={{ whiteSpace: 'nowrap' }}><em>s</em> = <em>λ</em></span> och
-                                <span style={{ whiteSpace: 'nowrap' }}> <em>t</em> = <em>T</em></span> får
-                                vi <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = <em>λ</em>/<em>T</em></span>. Eftersom
-                                frekvensen är <span style={{ whiteSpace: 'nowrap' }}><em>f</em> = 1/<em>T</em></span> kan
-                                formeln också skrivas <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = <em>f</em> · <em>λ</em></span>.
-                                Hela härledningen finns steg för steg i teorigenomgången för avsnitt 2.7.
+                                En våg går med konstant hastighet. Hastigheten är sträckan delad med tiden. På en
+                                periodtid <em>T</em> går vågen precis en våglängd <em>λ</em>. Hastigheten är därför
+                                våglängden delad med periodtiden. Att dela med periodtiden är samma sak som att multiplicera
+                                med frekvensen <em>f</em>. Hela härledningen finns
+                                i <a href="katalog.html?id=fy2-2.7&amp;block=utbredningshastighet" style={{ textDecoration: 'underline' }}>genomgången</a>.
                             </p>
-                        </details>
-
-                        <details className="glass-card rounded-xl p-4 mt-4">
-                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
-                            </summary>
-                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Materian följer med vågen."</strong> Nej — varje del av repet svänger bara kring sitt jämviktsläge. En kork som flyter på vattenvågor guppar upp och ned men driver inte iväg med vågen. Det är energi som transporteras, inte materia.</li>
-                                <li><strong>"Skakar man snabbare går vågen fortare."</strong> Nej — utbredningshastigheten är en egenskap hos mediet. Högre frekvens ger i stället kortare våglängd, så att <em>v</em> = <em>f</em> · <em>λ</em> fortfarande ger samma <em>v</em>.</li>
-                                <li><strong>"Större amplitud ger högre hastighet."</strong> Nej — amplituden beskriver svängningens styrka (och vågens energi), men vågberget färdas precis lika fort oavsett hur högt det är.</li>
-                            </ul>
                         </details>
                     </div>
                 </div>

@@ -339,7 +339,7 @@ function figBasket() {
   }
   s += `<polyline points="${pts.join(' ')}" fill="none" stroke="${C.force}" stroke-width="1.3" stroke-dasharray="5 4"/>`;
   s += `<circle cx="${R[0]}" cy="${r1(R[1])}" r="4.6" fill="${C.orange}" stroke="${C.ink}" stroke-width="0.8"/>`;
-  // utkastvinkel
+  // elevationsvinkel
   s += dash([R[0] + 5, R[1]], [R[0] + 58, R[1]]);
   s += arc(R, 28, 0, -S.u.a);
   const lb = [R[0] + 42 * Math.cos(-26 * D), R[1] + 42 * Math.sin(-26 * D)];
@@ -917,7 +917,7 @@ const LOS = [
   del('a') + p(String.raw`Utan luftmotstånd rör sig bollen med konstant hastighet i $x$-led och med accelerationen $g$ nedåt i $y$-led:`) +
   ekv(String.raw`x = v_0 \cdot \cos\alpha \cdot t`, 1) +
   ekv(String.raw`y = v_0 \cdot \sin\alpha \cdot t - \dfrac{g \cdot t^2}{2}`, 2) +
-  p(String.raw`Kastvidden i formelsamlingen gäller inte, eftersom bollen landar högre än den kastas. Vi känner inte tiden $t$, så vi löser ut den ur (1) genom att dividera båda led med $v_0 \cdot \cos\alpha$:`) +
+  p(String.raw`Formeln för kastvidden gäller inte här, eftersom bollen landar högre än den kastas. Vi känner inte tiden $t$, så vi löser ut den ur (1) genom att dividera båda led med $v_0 \cdot \cos\alpha$:`) +
   k(String.raw`\dfrac{x}{\boldsymbol{v_0 \cdot \cos\alpha}} = \dfrac{v_0 \cdot \cos\alpha \cdot t}{\boldsymbol{v_0 \cdot \cos\alpha}}`) +
   ekv(String.raw`t = \dfrac{x}{v_0 \cdot \cos\alpha}`, 3) +
   p(String.raw`$t = \dfrac{x}{v_0 \cdot \cos\alpha}$ från (3) insatt i (2) ger`) +

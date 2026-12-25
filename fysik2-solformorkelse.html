@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solförmörkelse — Fysiklabbet</title>
-    <meta name="description" content="Upplev en total solförmörkelse sedd från jorden — partiell fas, Bailys pärlor, diamantring, kromosfär, protuberanser och koronan, med fysikaliskt korrekt geometri.">
+    <meta name="description" content="Se en solförmörkelse från jorden. Dra i tiden och flytta månen närmare eller längre bort, och se när förmörkelsen blir total, ringformig eller partiell.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-solformorkelse.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Solförmörkelse — Fysik nivå 2">
-    <meta property="og:description" content="Upplev en total solförmörkelse sedd från jorden — partiell fas, Bailys pärlor, diamantring, kromosfär, protuberanser och koronan, med fysikaliskt korrekt geometri.">
+    <meta property="og:description" content="Se en solförmörkelse från jorden. Dra i tiden och flytta månen närmare eller längre bort, och se när förmörkelsen blir total, ringformig eller partiell.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-solformorkelse.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Solförmörkelse — Fysik nivå 2">
-    <meta name="twitter:description" content="Upplev en total solförmörkelse sedd från jorden — partiell fas, Bailys pärlor, diamantring, kromosfär, protuberanser och koronan, med fysikaliskt korrekt geometri.">
+    <meta name="twitter:description" content="Se en solförmörkelse från jorden. Dra i tiden och flytta månen närmare eller längre bort, och se när förmörkelsen blir total, ringformig eller partiell.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -39,35 +39,6 @@
             display: flex; justify-content: space-between; align-items: flex-start;
             gap: 18px; flex-wrap: wrap; margin-bottom: 8px;
         }
-        .sim-switch-wrap { flex-shrink: 0; }
-        .sim-switch-label {
-            display: block; text-align: right; margin-bottom: 4px;
-            font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600;
-            font-family: var(--lab-font-mono, monospace);
-        }
-        .sim-switch {
-            display: inline-flex; gap: 4px; padding: 4px;
-            background: var(--lab-bg, #f3eee4);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 6px;
-        }
-        .sim-switch a, .sim-switch .sim-switch-active {
-            padding: 8px 16px; border-radius: 4px; border: 1px solid transparent;
-            font-size: 14px; font-weight: 600; text-decoration: none;
-            color: var(--lab-ink-soft, #3a4151);
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-        .sim-switch .sim-switch-active {
-            background: var(--lab-ink, #0f1620);
-            border-color: var(--lab-ink, #0f1620);
-            color: var(--lab-bg, #f3eee4);
-        }
-        .sim-switch a:hover {
-            color: var(--lab-ink, #0f1620);
-            border-color: var(--lab-line-strong, rgba(15,22,32,0.28));
-            background: var(--lab-bg-panel, #ffffff);
-        }
 
         /* Scen-wrapper: mörk himmel motiveras av fysiken (förmörkelsen).
            Fast höjd på desktop — mobilsektionen i styles-laborans-sim.css
@@ -84,21 +55,6 @@
         @media (max-width: 600px) {
             .scene-wrap { height: auto; }
             .scene-wrap > canvas { height: auto; aspect-ratio: 3 / 4; }
-            /* Docka reglagepanelen under scenen även i NORMALLÄGE (sektion 8
-               i styles-laborans-sim.css gör det bara i fullskärm) — annars
-               lägger den bottenankrade panelen sig över knapprutan. */
-            body.lab-sim .scene-wrap .fs-controls {
-                position: static; transform: none; left: auto; bottom: auto;
-                width: auto; max-height: none; margin: 6px 8px;
-            }
-            body.lab-sim .scene-wrap .fs-toggle-handle {
-                position: static; transform: none; margin: 4px auto 6px;
-            }
-            /* Smal skärm: etikett + värde på en rad, reglaget under */
-            .fs-controls .fs-row { flex-wrap: wrap; row-gap: 2px; }
-            .fs-controls .fs-label { min-width: 0; flex: 1 1 auto; }
-            .fs-controls .fs-value { min-width: 0; }
-            .fs-controls .fs-row input[type="range"] { flex: 1 1 100%; order: 3; }
 
             /* Ark-läget (mobil fullskärm): avläsningen ritas som diskret
                text uppe till vänster (si-diskret, sektion 8 i
@@ -171,11 +127,13 @@
             border-color: var(--lab-ink, #0f1620);
         }
 
-        /* Reglage-rad i fullskärms-dropdownen */
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
-        .fs-controls .fs-label { min-width: 172px; font-size: 12.5px; }
-        .fs-controls .fs-value { min-width: 96px; text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+        .scene-toggles .st-group { margin-top: 7px; }
+
+        /* Reglagen under scenen (i helskärm ligger de i verktygsrutan) */
+        .reglage { background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 12px; padding: 16px 20px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 28px; }
+        .reglage .rad-topp { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; font-weight: 500; }
+        .reglage input[type="range"] { width: 100%; margin-top: 7px; accent-color: var(--lab-accent, #c8324a); }
 
         /* Värdekort */
         .value-card {
@@ -291,7 +249,7 @@
         <nav style="margin-bottom:20px;font-family:'Poppins',sans-serif;font-size:0.82rem;color:#64748b;">
             <a href="index.html" style="color:#38bdf8;text-decoration:none;">Hem</a>
             <span style="margin:0 7px;">/</span>
-            <a href="fysik2.html" style="color:#38bdf8;text-decoration:none;">Fysik nivå 2</a>
+            <a href="katalog.html?id=fy2-5.3" style="color:#38bdf8;text-decoration:none;">Fysik nivå 2</a>
             <span style="margin:0 7px;">/</span>
             <span style="color:var(--lab-ink-muted);">Solförmörkelse</span>
         </nav>
@@ -301,25 +259,12 @@
                 <h1 class="glow-text" style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:var(--lab-ink);margin-bottom:8px;">
                     Solförmörkelse
                 </h1>
-                <!-- Växlare till avsnittets andra simulering -->
-                <div class="sim-switch-wrap">
-                    <span class="sim-switch-label">Simulering</span>
-                    <div class="sim-switch">
-                        <a href="fysik2-manens-faser.html">Månens faser</a>
-                        <span class="sim-switch-active">Solförmörkelse</span>
-                    </div>
-                </div>
             </div>
             <p style="font-family:'Poppins',sans-serif;font-size:0.97rem;color:var(--lab-ink-muted);max-width:780px;line-height:1.65;margin-bottom:16px;">
-                Följ en solförmörkelse precis som den ser ut från jorden. Månen glider långsamt in
-                framför solen västerifrån, dagsljuset blir stålgrått och månskuggan sveper in — och i
-                totalitetens ögonblick tänds koronan, solens yttre atmosfär, kring den svarta månskivan.
-                Precis vid kontakterna blixtrar Bailys pärlor och diamantringen till där solljuset silar
-                genom månens dalar. Himlen visas som för blotta ögat — solen är bara en halv grad bred —
-                men med förstoringsreglaget zoomar du in som genom ett teleskop och ser korona, pärlor
-                och protuberanser i detalj. Dra i tidsreglaget eller tryck på start, flytta månen
-                närmare eller längre bort för att växla mellan total och ringformig förmörkelse, och
-                ställ dig vid sidan av centrallinjen för att se en partiell förmörkelse i stället.
+                Se en solförmörkelse från jorden. Månen glider in framför solen, dagsljuset bleknar, och när hela
+                solskivan är täckt syns koronan, solens yttre atmosfär. Dra i tidsreglaget eller tryck på Start, och
+                förstora bilden för att se detaljerna. Flytta sedan månen längre bort: vad händer när månskivan är för liten
+                för att täcka solen?
             </p>
             <div class="formula-box">
                 <div style="display:flex;flex-direction:column;align-items:center;">
@@ -327,16 +272,17 @@
                     <span class="fnum"><em>α</em></span>
                     <span class="flbl" aria-hidden="true" style="visibility:hidden;">Vinkeldiameter</span>
                 </div>
-                <span class="fnum">=</span>
+                <span class="fnum">≈</span>
                 <div style="display:flex;flex-direction:column;align-items:center;">
-                    <span class="flbl brak-etikett">Kroppens radie</span>
+                    <span class="flbl brak-etikett">Diameter</span>
                     <span class="fnum" style="padding:0 3px;">2 · <em>R</em></span>
                     <span class="fnum" style="border-top:2px solid currentColor;padding:0 3px;align-self:stretch;text-align:center;"><em>d</em></span>
-                    <span class="flbl brak-etikett">Avstånd till kroppen</span>
+                    <span class="flbl brak-etikett">Avstånd</span>
                 </div>
                 <span style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:var(--lab-ink-soft);line-height:1.5;margin-left:14px;">
                     Solen:&nbsp;<em>α</em> ≈ 0,53°<br>
-                    Månen:&nbsp;<em>α</em> ≈ 0,50°–0,56°
+                    Månen:&nbsp;<em>α</em> ≈ 0,49° till 0,56°<br>
+                    Formeln ger vinkeln i radianer.
                 </span>
             </div>
         </div>
@@ -362,8 +308,8 @@ const RAD_TILL_BAGMIN = 180 / Math.PI * 60;   // radianer → bågminuter
 // Solens vinkelRADIE sedd från jorden (bågminuter) ≈ 16,0′
 const THETA_S = R_SUN / D_SUN * RAD_TILL_BAGMIN;
 
-// Månens rörelse relativt solen på himlen ≈ 30,5′/h (månen rör sig österut
-// i sin bana ~0,55°/h medan solen själv driver österut ~0,04°/min mindre).
+// Månens rörelse relativt solen på himlen ≈ 30,5′/h: månen rör sig österut
+// ~0,55°/h mot stjärnorna och solen ~0,04°/h åt samma håll.
 const OMEGA = 30.5 / 60;    // bågminuter per minut
 
 // Månavstånd: perigeum–apogeum (km, center till center)
@@ -857,8 +803,8 @@ function drawScene(ctx, W, H, state, nowSec) {
         const bloomA = Math.pow(f, 0.55);
         let ex = 1, ey = 0;
         if (d > 1e-6) { ex = (sx - mx) / (d * scale); ey = (sy - my) / (d * scale); }
-        const pcx = sx + ex * rsPx * 0.5 * obsc;
-        const pcy = sy + ey * rsPx * 0.5 * obsc;
+        const pcx = sx + ex * rsPx * 0.5 * obsc * Math.min(1, d / (0.2 * THETA_S));
+        const pcy = sy + ey * rsPx * 0.5 * obsc * Math.min(1, d / (0.2 * THETA_S));
         // + H-term: även en liten (oförstorad) sol ska blända som den gör
         // för blotta ögat — glorian krymper inte linjärt med skivan.
         const rB = rsPx * (1.3 + 2.4 * f) + H * 0.05 * bloomA;
@@ -942,6 +888,20 @@ function phaseInfo(t, g) {
     return { fas: 'Partiell fas (avtagande)', next: T('Förmörkelsen slutar om {t}', { t: fmtDur(tC1 - t) }) };
 }
 
+// Ett reglage: under scenen respektive kompakt i helskärmens verktygsruta
+const Reglage = ({ namn, visat, ...rest }) => (
+    <label>
+        <span className="rad-topp"><span>{namn}</span><strong>{visat}</strong></span>
+        <input type="range" aria-label={namn} {...rest} />
+    </label>
+);
+const StSlider = ({ namn, visat, ...rest }) => (
+    <div className="st-slider">
+        <div className="st-slider-top"><span>{namn}</span><strong>{visat}</strong></div>
+        <input type="range" aria-label={namn} {...rest} />
+    </div>
+);
+
 // ── React-appen ─────────────────────────────────────────────────────────────
 function App() {
     // Startvärden (kan styras med ?t=&dm=&b= för test/delning)
@@ -961,7 +921,7 @@ function App() {
     const [slowmo, setSlowmo] = useState(true);
     const [visaInfo, setVisaInfo] = useState(true);
     const [isFullscreen, setIsFullscreen] = useState(false);
-    const [controlsOpen, setControlsOpen] = useState(true);
+    const [oppen, setOppen] = useState(true);
     const [readout, setReadout] = useState({ fas: '', next: '', obsc: 0 });
 
     const wrapRef = useRef(null);
@@ -1092,6 +1052,17 @@ function App() {
         setPlaying(true);
     };
 
+    const tal = (f) => (e) => f(parseFloat(e.target.value));
+    /* avståndet på marken: vinkelavståndet gånger avståndet till månen */
+    const bKm = Math.round(bSep / RAD_TILL_BAGMIN * dm / 10) * 10;
+    const reglage = [
+        { namn: 'Tid från maximum', visat: fmtTid(tUi), min: -80, max: 80, step: 0.05, value: tUi, onChange: tal(setTid) },
+        { namn: 'Månens avstånd', visat: fmtInt(dm) + NBSP + 'km', min: DM_MIN, max: DM_MAX, step: 100, value: dm, onChange: tal(setDm) },
+        { namn: 'Din plats, avstånd från skuggans mitt', visat: fmtInt(bKm) + NBSP + 'km', min: 0, max: 40, step: 0.5, value: bSep, onChange: tal(setBSep) },
+        { namn: 'Förstoring', visat: fmt(zoom, 0) + '×', min: 1, max: 32, step: 1, value: zoom, onChange: tal(setZoom) },
+        { namn: 'Uppspelningsfart', visat: fmt(speed, 0) + '×', min: 1, max: 240, step: 1, value: speed, onChange: tal(setSpeed) },
+    ];
+
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
 
@@ -1116,13 +1087,21 @@ function App() {
                         <span className="si-lbl">Fas</span>
                         <span className={'si-val' + (readout.central ? ' si-tot' : '')}>{readout.fas}</span>
                         <span className="si-lbl" style={{ marginTop: 4 }}>Täckningsgrad</span>
-                        <span className="si-val">{fmt(readout.obsc * 100, 1)}{NBSP}%</span>
+                        <span className="si-val">{fmt(readout.obsc * 100, readout.obsc >= 1 ? 0 : 1)}{NBSP}%</span>
                         <span className="si-lbl" style={{ marginTop: 4 }}>Nästa händelse</span>
                         <span className="si-val" style={{ fontSize: 12 }}>{readout.next}</span>
                     </div>
                 )}
 
-                <div className="scene-toggles">
+                {!oppen && (
+                    <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                    </button>
+                )}
+                {oppen && <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label>
                         <input type="checkbox" checked={stars} onChange={e => setStars(e.target.checked)} />
@@ -1130,53 +1109,27 @@ function App() {
                     </label>
                     <label>
                         <input type="checkbox" checked={slowmo} onChange={e => setSlowmo(e.target.checked)} />
-                        <span>Sakta ner vid kontakterna</span>
+                        <span>Saktare när solen täcks</span>
                     </label>
                     <label>
                         <input type="checkbox" checked={visaInfo} onChange={e => setVisaInfo(e.target.checked)} />
                         <span>Avläsning</span>
                     </label>
+                    {isFullscreen && (
+                        <React.Fragment>
+                            <div className="st-title st-group">Reglage</div>
+                            <div className="st-sliders">{reglage.map(o => <StSlider key={o.namn} {...o} />)}</div>
+                        </React.Fragment>
+                    )}
                     <div className="st-actions">
                         <button className={playing ? 'active' : ''} onClick={() => setPlaying(p => !p)}>
                             {playing ? 'Paus' : 'Start'}
                         </button>
-                        <button onClick={hoppaTillMax}>Strax före totaliteten</button>
+                        <button onClick={hoppaTillMax}>Strax före maximum</button>
                         <button onClick={borjaOm}>Börja om</button>
                     </div>
-                </div>
+                </div>}
 
-                <div className={`fs-controls ${controlsOpen ? '' : 'collapsed'}`}>
-                    <div className="fs-row">
-                        <span className="fs-label">Tid (relativt max)</span>
-                        <input type="range" min={-80} max={80} step={0.05} value={tUi}
-                               onChange={e => setTid(parseFloat(e.target.value))} />
-                        <span className="fs-value">{fmtTid(tUi)}</span>
-                    </div>
-                    <div className="fs-row">
-                        <span className="fs-label">Månens avstånd</span>
-                        <input type="range" min={DM_MIN} max={DM_MAX} step={100} value={dm}
-                               onChange={e => setDm(parseFloat(e.target.value))} />
-                        <span className="fs-value">{fmtInt(dm)}{NBSP}km</span>
-                    </div>
-                    <div className="fs-row">
-                        <span className="fs-label">Avstånd från centrallinjen</span>
-                        <input type="range" min={0} max={40} step={0.5} value={bSep}
-                               onChange={e => setBSep(parseFloat(e.target.value))} />
-                        <span className="fs-value">{fmt(bSep, 1)}′</span>
-                    </div>
-                    <div className="fs-row">
-                        <span className="fs-label">Förstoring</span>
-                        <input type="range" min={1} max={32} step={1} value={zoom}
-                               onChange={e => setZoom(parseFloat(e.target.value))} />
-                        <span className="fs-value">{fmt(zoom, 0)}×</span>
-                    </div>
-                    <div className="fs-row">
-                        <span className="fs-label">Uppspelningsfart</span>
-                        <input type="range" min={1} max={240} step={1} value={speed}
-                               onChange={e => setSpeed(parseFloat(e.target.value))} />
-                        <span className="fs-value">{fmt(speed, 0)}×</span>
-                    </div>
-                </div>
                 {/* Snabbverktyg i mobil-fullskärmens ark-läge (hopfälld
                     dock): de viktigaste reglagen utan att öppna hela
                     verktygsarket. Syns bara där — styrs av sektion 8 i
@@ -1200,7 +1153,7 @@ function App() {
                             <span className="fq-lbl">Tid</span>
                             <input type="range" min={-80} max={80} step={0.05} value={tUi}
                                    onChange={e => setTid(parseFloat(e.target.value))}
-                                   aria-label="Tid (relativt max)" />
+                                   aria-label="Tid från maximum" />
                         </div>
                         <div className="fq-row">
                             <span className="fq-lbl">Förstoring</span>
@@ -1211,34 +1164,25 @@ function App() {
                     </div>
                 </div>
 
-                <button
-                    className="fs-toggle-handle"
-                    onClick={() => setControlsOpen(o => !o)}
-                    title={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                    aria-label={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                    aria-expanded={controlsOpen}>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                         style={{ transform: controlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                        <path d="M6 9l6 6 6-6"/>
-                    </svg>
-                    <span>{controlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                </button>
+            </div>
+
+            <div className="reglage">
+                {reglage.map(o => <Reglage key={o.namn} {...o} />)}
             </div>
 
             {/* Värdekort */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 12 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 12 }}>
                 <div className="value-card">
                     <div className="value-label">Solens vinkeldiameter</div>
-                    <div className="value-number"><em className="italic-var">α</em><sub style={{ fontSize: '0.7em' }}>S</sub> = {fmt(2 * THETA_S, 1)}′</div>
+                    <div className="value-number"><em className="italic-var">α</em><sub style={{ fontSize: '0.7em' }}>S</sub> = {fmt(2 * THETA_S / 60, 3)}°</div>
                 </div>
                 <div className="value-card">
                     <div className="value-label">Månens vinkeldiameter</div>
-                    <div className="value-number"><em className="italic-var">α</em><sub style={{ fontSize: '0.7em' }}>M</sub> = {fmt(2 * thetaM(dm), 1)}′</div>
+                    <div className="value-number"><em className="italic-var">α</em><sub style={{ fontSize: '0.7em' }}>M</sub> = {fmt(2 * thetaM(dm) / 60, 3)}°</div>
                 </div>
                 <div className="value-card">
-                    <div className="value-label">Storleksförhållande</div>
-                    <div className="value-number"><em className="italic-var">k</em> = {fmt(thetaM(dm) / THETA_S, 3)}</div>
+                    <div className="value-label">Månens vinkeldiameter delad med solens</div>
+                    <div className="value-number">{fmt(thetaM(dm) / THETA_S, 3)}</div>
                 </div>
                 <div className="value-card">
                     <div className="value-label">Typ av förmörkelse</div>
@@ -1246,11 +1190,11 @@ function App() {
                 </div>
                 <div className="value-card">
                     <div className="value-label">Största täckningsgrad</div>
-                    <div className="value-number">{fmt(maxObsc * 100, 1)}<span className="unit">%</span></div>
+                    <div className="value-number">{fmt(maxObsc * 100, maxObsc >= 1 ? 0 : 1)}<span className="unit">%</span></div>
                 </div>
                 <div className="value-card">
                     <div className="value-label">{gNow.typ === 'ringformig' ? 'Ringfasens längd' : 'Totalitetens längd'}</div>
-                    <div className="value-number">{centralLen !== null ? fmtDur(centralLen) : '—'}</div>
+                    <div className="value-number">{centralLen !== null ? fmtDur(centralLen) : 'Ingen'}</div>
                 </div>
             </div>
 
@@ -1261,13 +1205,11 @@ function App() {
                         En kosmisk slump
                     </h3>
                     <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.65, fontSize: '0.92rem' }}>
-                        Solens diameter är ungefär 400 gånger större än månens — men solen ligger
-                        också ungefär 400 gånger längre bort. Därför får båda nästan exakt samma
-                        vinkeldiameter på himlen, omkring en halv grad, och månen kan täcka solskivan
-                        precis. Ingen annan känd planet har en måne där det stämmer så väl.
-                        Eftersom månens bana är en ellips varierar månens vinkeldiameter mellan
-                        cirka 0,49° och 0,57° — ibland räcker den till en total förmörkelse,
-                        ibland inte.
+                        Solens diameter är ungefär 400 gånger så stor som månens, och solen är också ungefär
+                        400 gånger så långt bort. Därför har båda nästan samma vinkeldiameter, omkring en halv
+                        grad, och månen kan precis täcka solskivan. Månens bana är en ellips, så månens
+                        vinkeldiameter varierar mellan cirka 0,49° och 0,56°. Ibland räcker den till en total
+                        förmörkelse, ibland inte.
                     </p>
                 </div>
                 <div className="glass-card" style={{ padding: 22 }}>
@@ -1275,14 +1217,10 @@ function App() {
                         Varför syns inte månen bredvid solen?
                     </h3>
                     <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.65, fontSize: '0.92rem' }}>
-                        Vid en solförmörkelse är månen alltid i nymånefas — den solbelysta sidan är
-                        vänd bort från jorden, och sidan som pekar mot oss är mörk. Dagshimlen
-                        framför månen är många tusen gånger ljusare än den mörka månytan, så månen
-                        är helt osynlig mot himlen: den varken syns innan den når solranden eller
-                        efter att den passerat. Förmörkelsen märks först när en bit av solskivan
-                        saknas — precis som i simuleringen. Först när himlen mörknar nära
-                        totaliteten framträder månen som ett svart hål, och under totaliteten kan
-                        månhaven skymta svagt i ljus som studsat via jorden, så kallat jordsken.
+                        En solförmörkelse sker alltid vid nymåne. Då är månens belysta sida vänd bort från jorden,
+                        och den mörka sidan mot oss. Himlen är så ljus på dagen att den mörka månen inte syns
+                        alls. Förmörkelsen märks först när en bit av solskivan saknas. Under totaliteten kan
+                        månens yta anas svagt i ljus som har studsat mot jorden. Det kallas jordsken.
                     </p>
                 </div>
                 <div className="glass-card" style={{ padding: 22 }}>
@@ -1290,15 +1228,11 @@ function App() {
                         Koronan lyser en miljondel så starkt som solskivan
                     </h3>
                     <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.65, fontSize: '0.92rem' }}>
-                        Koronan är solens yttersta atmosfär: ett glest plasma med en temperatur på
-                        över en miljon grader, format av solens magnetfält till strålar och plymer.
-                        Dess ljus är bara ungefär en miljondel av fotosfärens — så länge minsta
-                        strimma av solskivan är fri dränks koronan helt i bländningen. Det är därför
-                        den blir synlig först i samma ögonblick som totaliteten börjar, och försvinner
-                        lika tvärt när den slutar. Den tunna röda randen som blixtrar förbi vid
-                        kontakterna är kromosfären, och de rosa lågorna utanför månranden är
-                        protuberanser — bågar av vätgas som kan resa sig tiotusentals kilometer
-                        över solytan.
+                        Koronan är solens yttersta atmosfär: gles, joniserad gas med en temperatur på över en miljon
+                        grader. Den lyser bara ungefär en miljondel så starkt som solskivan. Så länge en smal
+                        strimma av solskivan syns är himlen för ljus för att koronan ska synas. Den röda randen som
+                        syns några sekunder i början och slutet av totaliteten är kromosfären. De rosa bågarna
+                        utanför månens rand är protuberanser, gas som kan nå tiotusentals kilometer ut från solytan.
                     </p>
                 </div>
                 <div className="glass-card" style={{ padding: 22 }}>
@@ -1306,12 +1240,11 @@ function App() {
                         Bailys pärlor och diamantringen
                     </h3>
                     <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.65, fontSize: '0.92rem' }}>
-                        Månens rand är inte slät — den kantas av berg och dalar. Sekunderna före och
-                        efter totaliteten silar de sista solstrålarna genom dalarna, och solranden
-                        bryts upp i en rad lysande punkter: Bailys pärlor. När bara en enda pärla
-                        återstår, samtidigt som den inre koronan börjat framträda runt månskivan,
-                        ser det ut som en gnistrande ring med en diamant — diamantringen. Slå på
-                        "Sakta ner vid kontakterna" för att hinna se förloppet.
+                        Månens rand är inte slät, för där finns berg och dalar. Sekunderna före och efter
+                        totaliteten når det sista solljuset fram genom dalarna, och solranden delas upp i en rad
+                        lysande punkter: Bailys pärlor. När bara en punkt är kvar och den inre koronan har börjat
+                        synas ser det ut som en ring med en diamant, diamantringen. Välj
+                        ”Saktare när solen täcks” och en stor förstoring för att hinna se det.
                     </p>
                 </div>
                 <div className="glass-card" style={{ padding: 22 }}>
@@ -1319,28 +1252,26 @@ function App() {
                         Total, ringformig eller partiell?
                     </h3>
                     <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.65, fontSize: '0.92rem' }}>
-                        Månens avstånd till jorden varierar mellan cirka 356{NBSP}500 och
-                        406{NBSP}700{NBSP}km. Står månen nära (perigeum) är dess skiva större än
-                        solens och förmörkelsen kan bli total. Står den långt bort (apogeum) räcker
-                        skivan inte till — en ring av fotosfär blir kvar runt månen och förmörkelsen
-                        blir ringformig. Då förblir himlen för ljus för både korona och stjärnor.
-                        Och bara den som står nära centrallinjen, i månens smala kärnskugga
-                        (umbran), ser den centrala fasen — flytta reglaget "Avstånd från
-                        centrallinjen" så ser du hur förmörkelsen blir partiell en bit vid sidan av.
+                        Avståndet till månen varierar mellan cirka 356{NBSP}500 och 406{NBSP}700{NBSP}km. När månen är
+                        nära är månskivan större än solskivan, och förmörkelsen kan bli total. När månen är långt
+                        bort räcker månskivan inte till. En lysande ring av solskivan syns då runt månen, och
+                        förmörkelsen är ringformig. Himlen blir aldrig mörk nog för att koronan ska synas. Bara den som står
+                        nära skuggans mitt ser en total eller ringformig förmörkelse. Ändra din plats och se hur
+                        förmörkelsen blir partiell.
                     </p>
                 </div>
             </div>
 
             <div className="glass-card" style={{ padding: '16px 22px' }}>
                 <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.6, fontSize: '0.85rem' }}>
-                    <strong>Om skalorna:</strong> solens och månens vinkeldiametrar, deras inbördes
-                    rörelse (cirka 0,5° per timme), kontakttiderna och täckningsgraden beräknas ur
-                    verklig geometri. Vid förstoring 1× motsvarar himlen ungefär synintrycket för
-                    blotta ögat — dra upp reglaget Förstoring för att se detaljerna som genom ett
-                    teleskop. Uppspelningen är snabbare än verkligheten (ställbar med
-                    reglaget). <strong>I verkligheten:</strong> titta aldrig mot solen utan godkänt
-                    solfilter — vanliga solglasögon räcker inte. Bara under totalitetens minuter är
-                    det säkert att titta utan skydd.
+                    <strong>Titta aldrig mot solen utan godkända förmörkelseglasögon.</strong> Vanliga solglasögon räcker inte.
+                    Bara under de minuter då hela solskivan är täckt är det säkert att titta utan skydd.
+                </p>
+                <p style={{ fontFamily: 'Poppins,sans-serif', color: 'var(--lab-ink-soft)', lineHeight: 1.6, fontSize: '0.92rem', marginTop: 10 }}>
+                    Solens och månens vinkeldiametrar, månens rörelse framför solen (cirka 0,5° per timme), tiderna och
+                    täckningsgraden är beräknade med verkliga mått. Månens avstånd räknas från den som tittar. Från jordens
+                    medelpunkt är det upp till en jordradie längre. Avståndet från skuggans mitt mäts vinkelrätt mot
+                    solljuset. Jordens rotation räknas inte med. Den gör att totaliteten i verkligheten kan vara längre, som mest 7,5{NBSP}minuter.
                 </p>
             </div>
 

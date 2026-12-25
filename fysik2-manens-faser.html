@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Månens faser — Fysiklabbet</title>
-    <meta name="description" content="Månens position i banan ger de olika månfaserna.">
+    <meta name="description" content="Dra månen runt jorden och se hur månen ser ut från jorden i varje fas, från nymåne till fullmåne.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-manens-faser.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Månens faser — Fysik nivå 2">
-    <meta property="og:description" content="Månens position i banan ger de olika månfaserna.">
+    <meta property="og:description" content="Dra månen runt jorden och se hur månen ser ut från jorden i varje fas, från nymåne till fullmåne.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-manens-faser.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Månens faser — Fysik nivå 2">
-    <meta name="twitter:description" content="Månens position i banan ger de olika månfaserna.">
+    <meta name="twitter:description" content="Dra månen runt jorden och se hur månen ser ut från jorden i varje fas, från nymåne till fullmåne.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,91 +34,83 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script>(function () { var q = new URLSearchParams(location.search); if (q.has('embed')) document.documentElement.classList.add('embed-mode'); if (q.has('embed') && q.has('mini')) document.documentElement.classList.add('mini-mode'); })();</script>
     <style>
-        /* ── Växlare mellan avsnittets två simuleringar ── */
-        .intro-head {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            gap: 18px; flex-wrap: wrap;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb, html.embed-mode #fb-feedback-widget, html.embed-mode .footer, html.embed-mode .lab-lang-rad { display: none !important; }
+        /* Mini-läget (?embed=1&mini=1): inbäddad i fy2-5.3 (minisim typ: simsida) */
+        html.mini-mode main { max-width: none; padding: 0 !important; }
+        html.mini-mode main > :not(#root), html.mini-mode .bara-sidan { display: none !important; }
+        html.mini-mode .scene-wrap:not(:fullscreen) { height: 500px; }
+        .breadcrumb { font-size: 13px; }
+        .scene-wrap {
+            position: relative; width: 100%; height: 560px; border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.28); background: #070b16;
+            user-select: none; -webkit-user-select: none;
         }
-        .sim-switch-wrap { flex-shrink: 0; }
-        .sim-switch-label {
-            display: block; text-align: right; margin-bottom: 4px;
-            font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600;
-            font-family: var(--lab-font-mono, monospace);
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen { width: 100vw; height: 100vh; border-radius: 0; background: #070b16; }
+        /* Scenen: en canvas med två vyer. Till vänster månen sedd från jorden,
+           till höger banan. På mobil ligger banan överst och månen under. */
+        .faser-scen { position: absolute; inset: 0; }
+        .faser-scen > canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+        .faser-scen.grab > canvas { cursor: grab; }
+        .faser-scen.drar > canvas { cursor: grabbing; }
+        .vy-jord { position: absolute; left: 0; top: 0; bottom: 0; width: 34%; border-right: 1px solid rgba(233,237,243,0.22); pointer-events: none; }
+        .vy-rubrik { position: absolute; top: 20px; left: 64px; right: 10px; font-size: 16px; font-weight: 600; color: #e9edf3; }
+        .vy-text { position: absolute; left: 18px; right: 14px; bottom: 16px; color: #d5dbe4; font-size: 15px; line-height: 1.45; }
+        .vy-text strong { display: block; font-size: 22px; color: #ffd98a; line-height: 1.25; }
+        .vy-text .belyst { color: #e9edf3; font-weight: 600; }
+        .vy-dold { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; background: #070b16; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 0 20px; pointer-events: auto; }
+        .vy-dold p { color: #e9edf3; font-size: 17px; font-weight: 600; margin: 0 0 4px; line-height: 1.35; }
+        .vy-dold button, .vy-nasta { pointer-events: auto; text-align: left; font-size: 15px; font-weight: 600; padding: 9px 13px; border-radius: 8px; cursor: pointer;
+            color: #0f1620; background: #f3eee4; border: 1px solid #f3eee4; }
+        .vy-dold button:hover, .vy-nasta:hover { background: #ffffff; }
+        .vy-nasta { display: inline-block; margin: 9px 8px 0 0; }
+        .scen-etikett { position: absolute; transform: translate(-50%, -50%); color: #dfe5ee; font-size: 14.5px; font-weight: 500; line-height: 1.15; text-align: center;
+            background: none; border: 0; padding: 2px 4px; pointer-events: none; white-space: nowrap; }
+        button.scen-etikett { pointer-events: auto; cursor: pointer; }
+        button.scen-etikett:hover { color: #ffffff; }
+        button.scen-etikett.vald { color: #ffd98a; font-weight: 700; }
+        .scen-etikett.sol { color: #ffd98a; font-weight: 600; }
+        .scen-etikett.skugga { color: #b9c8ea; }
+
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6; max-width: 226px;
+            background: rgba(246,242,234,0.95); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 13px; display: flex; flex-direction: column; gap: 4px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
         }
-        .sim-switch {
-            display: inline-flex; gap: 4px; padding: 4px;
-            background: var(--lab-bg, #f3eee4);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 6px;
-        }
-        .sim-switch a, .sim-switch .sim-switch-active {
-            padding: 8px 16px; border-radius: 4px; border: 1px solid transparent;
-            font-size: 14px; font-weight: 600; text-decoration: none;
-            color: var(--lab-ink-soft, #3a4151);
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-        .sim-switch .sim-switch-active {
-            background: var(--lab-ink, #0f1620);
-            border-color: var(--lab-ink, #0f1620);
-            color: var(--lab-bg, #f3eee4);
-        }
-        .sim-switch a:hover {
-            color: var(--lab-ink, #0f1620);
-            border-color: var(--lab-line-strong, rgba(15,22,32,0.28));
-            background: var(--lab-bg-panel, #ffffff);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 16px;
-        }
-        .phase-label-active {
-            background: rgba(56, 189, 248, 0.15);
-            border-color: rgba(56, 189, 248, 0.4);
-            color: #38bdf8;
-        }
-        .phase-label-inactive {
-            background: rgba(100, 116, 139, 0.08);
-            border-color: rgba(100, 116, 139, 0.15);
-            color: #64748b;
-        }
-        .control-btn {
-            font-family: 'Poppins', sans-serif;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-weight: 600;
-        }
-        .control-btn:hover {
-            transform: translateY(-1px);
-        }
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            height: 6px;
-            border-radius: 3px;
-            background: rgba(100, 116, 139, 0.3);
-            outline: none;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #38bdf8;
-            cursor: pointer;
-            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
-        }
-        /* Mobil: stapla omloppsvyn över "Vy från jorden"-panelen */
+        .scene-toggles .st-title { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px; }
+        .scene-toggles .st-group { margin-top: 7px; }
+        .scene-toggles label { display: flex; align-items: center; gap: 7px; cursor: pointer; font-size: 13.5px; color: var(--lab-ink, #0f1620); }
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] { width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0; }
+        .scene-toggles .st-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+
+        .btn-toggle { background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+        .btn-toggle:hover { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); border-color: var(--lab-ink, #0f1620); }
+
+        .panel { background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 12px; padding: 16px 18px; }
+        .rad-reglage { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .rad-reglage input[type="range"] { flex: 1 1 260px; accent-color: var(--lab-accent, #c8324a); }
+        .fasknappar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 14px; }
+        .fasknappar button { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 4px; border-radius: 9px; cursor: pointer; font-size: 13px; font-weight: 600; line-height: 1.2;
+            background: transparent; border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); color: var(--lab-ink, #0f1620); }
+        .fasknappar button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        @media (max-width: 900px) { .fasknappar { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 280px) { .scen-etikett.snett:not(.vald) { display: none !important; } .scen-etikett { font-size: 11px !important; } .vy-text { font-size: 12.5px !important; } .vy-text strong { font-size: 15px !important; } }
         @media (max-width: 600px) {
-            .sim-row { flex-direction: column; }
-            .sim-row .sim-side { width: 100% !important; }
+            .fasknappar { grid-template-columns: repeat(2, 1fr); }
+            body.lab-sim .scene-wrap:not(:fullscreen) .faser-scen { position: relative; inset: auto; height: 600px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .faser-scen { position: sticky; inset: auto; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 76vh; }
+            .vy-jord { top: 52%; width: 100%; border-right: 0; border-top: 1px solid rgba(233,237,243,0.22); }
+            .vy-rubrik { top: 8px; left: 14px; font-size: 15px; }
+            .vy-text { left: 52%; right: 8px; bottom: auto; top: 50%; transform: translateY(-42%); font-size: 13.5px; }
+            .vy-text strong { font-size: 17px; }
+            .vy-dold { top: 30px; gap: 6px; padding: 0 14px; }
+            .vy-dold p { font-size: 15px; margin: 0; }
+            .vy-dold button, .vy-nasta { font-size: 14px; padding: 6px 11px; }
+            .scen-etikett { font-size: 12.5px; }
         }
     </style>
 </head>
@@ -194,32 +186,16 @@
         </div>
     </div>
 
-    <main class="container">
-        <div class="breadcrumb">
-            <a href="index.html">Hem</a> / <a href="fysik2.html">Fysik nivå 2</a> / <span>Månens faser</span>
+    <main class="max-w-6xl mx-auto px-4 md:px-8 pt-6 pb-12">
+        <div class="breadcrumb mb-4">
+            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-5.3">Fysik nivå 2</a> / Månens faser
         </div>
-
-        <section class="intro-section">
-            <div class="intro-head">
-                <div>
-                    <h1 class="section-title">Månens faser</h1>
-                    <p class="intro-text">
-                        Månen lyser inte med eget ljus utan reflekterar solens strålar. Beroende på var månen befinner sig
-                        i sin bana runt jorden ser vi olika stor del av den belysta sidan. Det tar cirka 29,5 dygn
-                        för månen att fullborda en hel cykel av faser.
-                    </p>
-                </div>
-                <!-- Växlare till avsnittets andra simulering -->
-                <div class="sim-switch-wrap">
-                    <span class="sim-switch-label">Simulering</span>
-                    <div class="sim-switch">
-                        <span class="sim-switch-active">Månens faser</span>
-                        <a href="fysik2-solformorkelse.html">Solförmörkelse</a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color:var(--lab-ink)">Månens faser</h1>
+        <p class="mt-2 mb-5" style="color:var(--lab-ink-soft);max-width:840px">
+            Solen lyser alltid upp halva månen. Dra månen runt jorden och jämför de två vyerna: till höger ser
+            du månen i sin bana, och till vänster ser du samma måne från jorden. På en telefon ligger
+            vyerna under varandra. Prova sedan att gissa fasen själv.
+        </p>
         <div id="root"></div>
     </main>
 
@@ -228,1534 +204,393 @@
     </footer>
 
     <script type="text/babel">
-        const { useState, useEffect, useRef, useCallback } = React;
+        const { useState, useEffect, useRef } = React;
 
-        const PHASES = [
-            { name: 'Nymåne',               angle: 0,   desc: 'Månen är mellan jorden och solen. Den belysta sidan är vänd bort från oss.' },
-            { name: 'Vaxande skära',         angle: 45,  desc: 'En tunn skära av ljus syns på månens högra sida.' },
-            { name: 'Första kvarteret',      angle: 90,  desc: 'Halva månens skiva är belyst, den högra halvan sedd från norra halvklotet.' },
-            { name: 'Vaxande halvmåne',      angle: 135, desc: 'Mer än hälften av månen är belyst och den växer mot fullmåne.' },
-            { name: 'Fullmåne',              angle: 180, desc: 'Hela den synliga sidan av månen är belyst av solen.' },
-            { name: 'Avtagande halvmåne',    angle: 225, desc: 'Mer än hälften är fortfarande belyst, men ljuset minskar.' },
-            { name: 'Sista kvarteret',       angle: 270, desc: 'Halva månens skiva är belyst, den vänstra halvan sedd från norra halvklotet.' },
-            { name: 'Avtagande skära',       angle: 315, desc: 'Bara en tunn skära av ljus syns på månens vänstra sida.' },
+        /* φ är månens vinkel från nymåne, moturs sett från norr. Solen ligger
+         * långt bort åt vänster. Dygnet räknas ur den synodiska månaden. */
+        const MANAD = 29.53;
+        const FASER = [
+            { namn: 'Nymåne', rader: ['Nymåne'], vad: 'Den belysta sidan är vänd bort från jorden.' },
+            { namn: 'Tilltagande månskära', rader: ['Tilltagande', 'månskära'], vad: 'En smal skära är belyst och växer.' },
+            { namn: 'Första kvarteret', rader: ['Första', 'kvarteret'], vad: 'Halva skivan är belyst.' },
+            { namn: 'Tilltagande måne', rader: ['Tilltagande', 'måne'], vad: 'Mer än halva skivan är belyst, och den belysta delen växer.' },
+            { namn: 'Fullmåne', rader: ['Fullmåne'], vad: 'Hela skivan är belyst.' },
+            { namn: 'Avtagande måne', rader: ['Avtagande', 'måne'], vad: 'Mer än halva skivan är belyst, men den belysta delen minskar.' },
+            { namn: 'Tredje kvarteret', rader: ['Tredje', 'kvarteret'], vad: 'Halva skivan är belyst.' },
+            { namn: 'Avtagande månskära', rader: ['Avtagande', 'månskära'], vad: 'En smal skära är belyst och minskar.' },
         ];
+        const fasNr = (dygn) => Math.round(dygn / MANAD * 8) % 8;
+        const talet = (v, d) => { const s = v.toFixed(d); return parseFloat(s) === 0 ? '0' : s.replace('.', ','); };
+        const BANA = 5, R_JORD = 1.0, R_MANE = 0.5, LUTNING = 20 * Math.PI / 180;
+
+        /* Liten bild av fasen till knapparna */
+        const FasIkon = ({ nr }) => {
+            const phi = nr * Math.PI / 4, r = 15, k = Math.cos(phi) * r;
+            /* belyst halva till höger när månen tilltar, till vänster när den avtar */
+            const hoger = nr > 0 && nr < 4, vanster = nr > 4;
+            const d = nr === 4 ? 'M 0 -15 A 15 15 0 1 1 0 15 A 15 15 0 1 1 0 -15'
+                : hoger ? `M 0 -15 A 15 15 0 0 1 0 15 A ${Math.abs(k)} 15 0 0 ${k > 0 ? 0 : 1} 0 -15`
+                : vanster ? `M 0 -15 A 15 15 0 0 0 0 15 A ${Math.abs(k)} 15 0 0 ${k > 0 ? 1 : 0} 0 -15` : '';
+            return (
+                <svg width="34" height="34" viewBox="-17 -17 34 34" aria-hidden="true">
+                    <circle r="15.5" fill="#1b2438" stroke="#7c828c" strokeWidth="1" />
+                    {d && <path d={d} fill="#f4eed8" />}
+                </svg>
+            );
+        };
+
+        const DygnRad = ({ dygn, setDygn, kompakt }) => kompakt ? (
+            <div className="st-slider">
+                <div className="st-slider-top"><span>Dygn efter nymåne</span><strong>{talet(dygn, 1)}</strong></div>
+                <input type="range" min="0" max="29.5" step="0.1" value={dygn} aria-label="Dygn efter nymåne"
+                    onChange={(e) => setDygn(parseFloat(e.target.value))} />
+            </div>
+        ) : (
+            <React.Fragment>
+                <span style={{ fontWeight: 600 }}>Dygn efter nymåne</span>
+                <input type="range" min="0" max="29.5" step="0.1" value={dygn} aria-label="Dygn efter nymåne"
+                    onChange={(e) => setDygn(parseFloat(e.target.value))} />
+                <strong style={{ minWidth: 44, textAlign: 'right' }}>{talet(dygn, 1)}</strong>
+            </React.Fragment>
+        );
 
         const App = () => {
-            const canvasRef = useRef(null);
-            const moonViewRef = useRef(null);
-            const moonViewFsRef = useRef(null);
-            const animRef = useRef(null);
-            const [playing, setPlaying] = useState(false);
-            const [angleDeg, setAngleDeg] = useState(0);
-            const [speed, setSpeed] = useState(1);
-            const [viewMode, setViewMode] = useState('2d');
-            const playingRef = useRef(false);
-            const angleRef = useRef(0);
-            const speedRef = useRef(1);
-            const [showPhaseLabels, setShowPhaseLabels] = useState(true);
-            const showPhaseLabelsRef = useRef(true);
-            const threeContainerRef = useRef(null);
-            const threeRef = useRef(null);
-            const isDraggingRef = useRef(false);
-            const simContainerRef = useRef(null);
-            const [isFullscreen, setIsFullscreen] = useState(false);
+            const [dygn, setDygn] = useState(3.7);
+            const [gar, setGar] = useState(false);
+            const [visa, setVisa] = useState({ namn: true, sida: true, skugga: false });
+            const [soder, setSoder] = useState(false);
+            const [oppen, setOppen] = useState(!document.documentElement.classList.contains('mini-mode'));
+            const [helskarm, setHelskarm] = useState(false);
+            const [prov, setProv] = useState(null);       /* { ratt, val: [nr], svar } */
+            const [poang, setPoang] = useState({ ratt: 0, av: 0 });
+            const [webgl, setWebgl] = useState(true);
+            const wrap = useRef(null), scen = useRef(null), etik = useRef({});
+            const S = useRef({ dygn: 3.7, pol: 0, azi: 0, malPol: null, malAzi: null, lut: 0 });
+            S.current.visa = visa; S.current.soder = soder; S.current.gar = gar; S.current.oppen = oppen; S.current.prov = prov;
+            if (!gar) S.current.dygn = dygn;
 
-            useEffect(() => { playingRef.current = playing; }, [playing]);
-            useEffect(() => { angleRef.current = angleDeg; }, [angleDeg]);
-            useEffect(() => { speedRef.current = speed; }, [speed]);
-            useEffect(() => { showPhaseLabelsRef.current = showPhaseLabels; }, [showPhaseLabels]);
+            const flytta = (d) => { setGar(false); S.current.dygn = d; setDygn(d); };
+            const vy = (pol) => { S.current.malPol = pol; S.current.malAzi = 0; };
 
-            // Find current phase
-            const currentPhase = (() => {
-                let a = ((angleDeg % 360) + 360) % 360;
-                // Find closest phase
-                let best = 0, bestDist = 999;
-                PHASES.forEach((p, i) => {
-                    let dist = Math.abs(a - p.angle);
-                    if (dist > 180) dist = 360 - dist;
-                    if (dist < bestDist) { bestDist = dist; best = i; }
-                });
-                return PHASES[best];
-            })();
-
-            // Draw moon as seen from earth
-            const drawMoonView = useCallback((ctx, cx, cy, r, angleDeg) => {
-                // angleDeg: 0 = new moon (completely dark), 180 = full moon (completely lit)
-                const a = ((angleDeg % 360) + 360) % 360;
-                const rad = a * Math.PI / 180;
-                const cosA = Math.cos(rad);
-                // illumination: 0 at new moon, 0.5 at quarters, 1 at full moon
-                const illumination = (1 - cosA) / 2;
-
-                // Dark background circle (moon body)
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.fillStyle = '#1a1a2e';
-                ctx.fill();
-
-                // Clip to moon circle
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.clip();
-
-                const craters = [
-                    { x: -0.3, y: -0.25, r: 0.18 },
-                    { x: 0.2, y: -0.4, r: 0.12 },
-                    { x: -0.1, y: 0.3, r: 0.15 },
-                    { x: 0.35, y: 0.15, r: 0.1 },
-                    { x: -0.4, y: 0.1, r: 0.08 },
-                    { x: 0.1, y: -0.1, r: 0.2 },
-                    { x: -0.15, y: -0.5, r: 0.09 },
-                    { x: 0.3, y: -0.15, r: 0.07 },
-                    { x: -0.25, y: 0.45, r: 0.11 },
-                    { x: 0.0, y: 0.5, r: 0.08 },
-                ];
-
-                // Gradient for lit surface
-                const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-                grad.addColorStop(0, '#e8e0d0');
-                grad.addColorStop(0.6, '#d4caba');
-                grad.addColorStop(1, '#bab0a0');
-
-                const N = 80;
-
-                if (illumination > 0.999) {
-                    // Full moon - entire disk lit
-                    ctx.beginPath();
-                    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                } else if (illumination > 0.001) {
-                    // Partial phase - draw lit area using limb arc + terminator curve
-                    ctx.beginPath();
-
-                    if (a <= 180) {
-                        // Waxing: right side lit
-                        // Right limb arc: top -> right -> bottom
-                        ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, false);
-                        // Terminator: bottom -> top (y-parametrized for clean curve)
-                        for (let i = 0; i <= N; i++) {
-                            const y = cy + r - (2 * r * i / N);
-                            const dy = y - cy;
-                            const halfW = Math.sqrt(Math.max(0, r * r - dy * dy));
-                            ctx.lineTo(cx + cosA * halfW, y);
-                        }
-                    } else {
-                        // Waning: left side lit
-                        // Left limb arc: top -> left -> bottom (counterclockwise)
-                        ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2, true);
-                        // Terminator: bottom -> top (y-parametrized)
-                        for (let i = 0; i <= N; i++) {
-                            const y = cy + r - (2 * r * i / N);
-                            const dy = y - cy;
-                            const halfW = Math.sqrt(Math.max(0, r * r - dy * dy));
-                            ctx.lineTo(cx - cosA * halfW, y);
-                        }
-                    }
-
-                    ctx.closePath();
-                    ctx.fillStyle = grad;
-                    ctx.fill();
-                }
-                // else: new moon - leave entirely dark
-
-                // Crater lit check helper
-                const isCraterLit = (relX) => {
-                    if (a <= 180) return relX > cosA;
-                    return relX < -cosA;
-                };
-
-                // Draw craters on lit side
-                craters.forEach(c => {
-                    const crX = cx + c.x * r;
-                    const crY = cy + c.y * r;
-                    const crR = c.r * r;
-
-                    if (isCraterLit(c.x)) {
-                        ctx.beginPath();
-                        ctx.arc(crX, crY, crR, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(160, 150, 135, 0.6)';
-                        ctx.fill();
-                        ctx.beginPath();
-                        ctx.arc(crX - crR * 0.15, crY - crR * 0.15, crR * 0.85, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(130, 120, 105, 0.3)';
-                        ctx.fill();
-                    }
-                });
-
-                // Dark side craters (subtle)
-                craters.forEach(c => {
-                    const crX = cx + c.x * r;
-                    const crY = cy + c.y * r;
-                    const crR = c.r * r;
-                    if (!isCraterLit(c.x)) {
-                        ctx.beginPath();
-                        ctx.arc(crX, crY, crR, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(10, 10, 25, 0.3)';
-                        ctx.fill();
-                    }
-                });
-
-                ctx.restore();
-
-                // Subtle rim glow
-                ctx.beginPath();
-                ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(200, 200, 220, 0.15)';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-            }, []);
-
-            // Förrenderad jordglob (2x-supersamplad offscreen-canvas).
-            // Solljuset kommer från höger i scenen, så dagsidan ligger åt
-            // höger och nattsidan tonas mörk åt vänster. Ritas om bara när
-            // radien ändras (t.ex. vid resize/fullskärm).
-            const earthSpriteRef = useRef({ r: 0, canvas: null });
-            const getEarthSprite = (earthRIn) => {
-                const R = Math.max(8, Math.round(earthRIn));
-                const cache = earthSpriteRef.current;
-                if (cache.canvas && cache.r === R) return cache.canvas;
-
-                const S = 2;                              // supersampling
-                const glow = Math.ceil(R * 0.45);
-                const size = (R + glow) * 2 * S;
-                const c = document.createElement('canvas');
-                c.width = c.height = size;
-                const g = c.getContext('2d');
-                const ox = size / 2, oy = size / 2, r = R * S;
-
-                // Atmosfärsglöd utanför skivan
-                const atm = g.createRadialGradient(ox, oy, r * 0.85, ox, oy, r + glow * S);
-                atm.addColorStop(0, 'rgba(96, 165, 250, 0.18)');
-                atm.addColorStop(0.45, 'rgba(96, 165, 250, 0.06)');
-                atm.addColorStop(1, 'rgba(96, 165, 250, 0)');
-                g.fillStyle = atm;
-                g.fillRect(0, 0, size, size);
-
-                // Tona ut glöden mot nattsidan (vänster) — bara halon finns
-                // på canvasen här, så destination-out raderar enbart den
-                g.globalCompositeOperation = 'destination-out';
-                const atmFade = g.createLinearGradient(ox - r - glow * S, 0, ox + r * 0.3, 0);
-                atmFade.addColorStop(0, 'rgba(0, 0, 0, 0.9)');
-                atmFade.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                g.fillStyle = atmFade;
-                g.fillRect(0, 0, size, size);
-                g.globalCompositeOperation = 'source-over';
-
-                g.save();
-                g.beginPath();
-                g.arc(ox, oy, r, 0, Math.PI * 2);
-                g.clip();
-
-                // Hav — ljusast mot solen (höger)
-                const ocean = g.createRadialGradient(ox + r * 0.5, oy - r * 0.2, r * 0.1, ox, oy, r * 1.3);
-                ocean.addColorStop(0, '#4f8fdf');
-                ocean.addColorStop(0.35, '#2e63c0');
-                ocean.addColorStop(0.7, '#1d418f');
-                ocean.addColorStop(1, '#132b5e');
-                g.fillStyle = ocean;
-                g.fillRect(0, 0, size, size);
-
-                // Kontinenter — mjuka kvadratiska kurvor genom punktlistor
-                // i enhetskoordinater (andel av radien)
-                const land = (pts, fill) => {
-                    const P = pts.map(([x, y]) => [ox + x * r, oy + y * r]);
-                    const last = P[P.length - 1];
-                    g.beginPath();
-                    g.moveTo((P[0][0] + last[0]) / 2, (P[0][1] + last[1]) / 2);
-                    for (let i = 0; i < P.length; i++) {
-                        const a = P[i], b = P[(i + 1) % P.length];
-                        g.quadraticCurveTo(a[0], a[1], (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
-                    }
-                    g.closePath();
-                    g.fillStyle = fill;
-                    g.fill();
-                };
-
-                // "Nordamerika"
-                land([[-0.62,-0.52],[-0.42,-0.62],[-0.24,-0.55],[-0.20,-0.40],[-0.33,-0.30],[-0.28,-0.16],[-0.44,-0.10],[-0.60,-0.18],[-0.70,-0.34]], '#3f8a4f');
-                // "Sydamerika"
-                land([[-0.36,0.02],[-0.26,0.06],[-0.20,0.20],[-0.24,0.38],[-0.32,0.54],[-0.42,0.55],[-0.47,0.40],[-0.46,0.22],[-0.42,0.08]], '#357a43');
-                // "Europa"
-                land([[0.08,-0.52],[0.24,-0.57],[0.36,-0.49],[0.28,-0.40],[0.14,-0.37],[0.03,-0.44]], '#43904f');
-                // "Afrika"
-                land([[0.14,-0.32],[0.32,-0.35],[0.46,-0.21],[0.49,-0.03],[0.42,0.17],[0.31,0.37],[0.19,0.42],[0.11,0.28],[0.06,0.06],[0.06,-0.16]], '#3f8a4f');
-                // "Asien" (skymtar vid högerranden)
-                land([[0.42,-0.46],[0.62,-0.44],[0.76,-0.28],[0.70,-0.14],[0.55,-0.18],[0.44,-0.32]], '#357a43');
-
-                // Polarisar — klipps mot skivans kant så bara en kalott syns
-                g.fillStyle = 'rgba(226, 236, 248, 0.75)';
-                g.beginPath();
-                g.ellipse(ox - r * 0.03, oy - r * 0.98, r * 0.44, r * 0.16, -0.08, 0, Math.PI * 2);
-                g.fill();
-                g.fillStyle = 'rgba(220, 232, 246, 0.6)';
-                g.beginPath();
-                g.ellipse(ox + r * 0.03, oy + r * 1.0, r * 0.38, r * 0.13, 0.06, 0, Math.PI * 2);
-                g.fill();
-
-                // Molnslöjor (deterministiska — gyllene vinkeln sprider dem)
-                g.globalAlpha = 0.11;
-                g.fillStyle = '#ffffff';
-                for (let i = 0; i < 8; i++) {
-                    const a = i * 2.399;
-                    const rr = r * (0.3 + ((i * 37) % 50) / 100);
-                    const x = ox + Math.cos(a) * rr * 0.85;
-                    const y = oy + Math.sin(a) * rr * 0.7;
-                    const w = r * (0.16 + ((i * 53) % 40) / 250);
-                    g.beginPath();
-                    g.ellipse(x, y, w, w * 0.22, a * 0.4, 0, Math.PI * 2);
-                    g.fill();
-                }
-                g.globalAlpha = 1;
-
-                // Nattsida — solen ligger åt höger, vänstra halvan i skugga.
-                // Inte helt svart: skivan ska fortfarande gå att läsa som en
-                // hel glob mot rymden (jämför månens mörka halva).
-                const night = g.createLinearGradient(ox - r, 0, ox + r * 0.1, 0);
-                night.addColorStop(0, 'rgba(11, 15, 36, 0.87)');
-                night.addColorStop(0.6, 'rgba(11, 15, 36, 0.8)');
-                night.addColorStop(1, 'rgba(11, 15, 36, 0)');
-                g.fillStyle = night;
-                g.fillRect(0, 0, size, size);
-
-                // Randmörkning mot skivans kant
-                const limb = g.createRadialGradient(ox, oy, r * 0.75, ox, oy, r);
-                limb.addColorStop(0, 'rgba(0, 0, 0, 0)');
-                limb.addColorStop(1, 'rgba(2, 4, 14, 0.4)');
-                g.fillStyle = limb;
-                g.fillRect(0, 0, size, size);
-                g.restore();
-
-                // Diskret silhuett runt hela skivan (så nattsidan inte
-                // försvinner i rymden) + tydlig atmosfärsrand på dagsidan
-                g.lineWidth = 1.2 * S;
-                g.strokeStyle = 'rgba(170, 190, 230, 0.16)';
-                g.beginPath();
-                g.arc(ox, oy, r + S, 0, Math.PI * 2);
-                g.stroke();
-                g.lineWidth = 2.2 * S;
-                g.strokeStyle = 'rgba(160, 210, 255, 0.5)';
-                g.beginPath();
-                g.arc(ox, oy, r + S, -Math.PI * 0.44, Math.PI * 0.44);
-                g.stroke();
-
-                earthSpriteRef.current = { r: R, canvas: c };
-                return c;
-            };
-
-            // Main canvas drawing
-            const draw = useCallback(() => {
-                const canvas = canvasRef.current;
-                const mvCanvas = moonViewRef.current;
-                if (!canvas || !mvCanvas) return;
-
-                const ctx = canvas.getContext('2d');
-                const mvCtx = mvCanvas.getContext('2d');
-                const W = canvas.width;
-                const H = canvas.height;
-                const cx = W * 0.42;
-                const cy = H * 0.5;
-
-                const angle = angleRef.current;
-                const rad = (angle * Math.PI / 180);
-
-                ctx.clearRect(0, 0, W, H);
-
-                // Starfield background
-                ctx.fillStyle = '#050510';
-                ctx.fillRect(0, 0, W, H);
-
-                // Draw fixed stars
-                const starSeed = 42;
-                for (let i = 0; i < 120; i++) {
-                    const sx = ((i * 7919 + starSeed * 31) % W);
-                    const sy = ((i * 6271 + starSeed * 17) % H);
-                    const brightness = 0.2 + ((i * 3571) % 100) / 130;
-                    const size = 0.5 + ((i * 2311) % 100) / 120;
-                    ctx.beginPath();
-                    ctx.arc(sx, sy, size, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(200, 210, 255, ${brightness})`;
-                    ctx.fill();
-                }
-
-                // Orbit parameters
-                const orbitA = Math.min(W, H) * 0.35; // semi-major
-                const orbitB = orbitA * 0.92;
-
-                // Draw sun glow on right side
-                const sunX = W + 60;
-                const sunY = cy;
-                const sunGrad = ctx.createRadialGradient(sunX, sunY, 20, sunX, sunY, 400);
-                sunGrad.addColorStop(0, 'rgba(255, 230, 100, 0.9)');
-                sunGrad.addColorStop(0.15, 'rgba(255, 200, 50, 0.5)');
-                sunGrad.addColorStop(0.4, 'rgba(255, 170, 30, 0.15)');
-                sunGrad.addColorStop(0.7, 'rgba(255, 150, 20, 0.03)');
-                sunGrad.addColorStop(1, 'transparent');
-                ctx.fillStyle = sunGrad;
-                ctx.fillRect(0, 0, W, H);
-
-                // Sun label
-                ctx.font = '600 14px Poppins, sans-serif';
-                ctx.fillStyle = '#fde68a';
-                ctx.textAlign = 'center';
-                ctx.fillText((window.I18N ? I18N.t('Solljus') : 'Solljus'), W - 30, 30);
-
-                // Sun rays arrows
-                ctx.strokeStyle = 'rgba(253, 230, 138, 0.4)';
-                ctx.lineWidth = 1.5;
-                for (let i = 0; i < 8; i++) {
-                    const rayY = cy - 140 + i * 40;
-                    const startRayX = W - 10;
-                    const endRayX = W - 65;
-                    ctx.beginPath();
-                    ctx.moveTo(startRayX, rayY);
-                    ctx.lineTo(endRayX, rayY);
-                    ctx.stroke();
-                    // Arrowhead
-                    ctx.beginPath();
-                    ctx.moveTo(endRayX, rayY);
-                    ctx.lineTo(endRayX + 8, rayY - 4);
-                    ctx.lineTo(endRayX + 8, rayY + 4);
-                    ctx.closePath();
-                    ctx.fillStyle = 'rgba(253, 230, 138, 0.4)';
-                    ctx.fill();
-                }
-
-                // Draw orbit path
-                ctx.beginPath();
-                ctx.ellipse(cx, cy, orbitA, orbitB, 0, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
-                ctx.lineWidth = 1;
-                ctx.setLineDash([4, 6]);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                // Orbit direction arrow
-                const arrowAngle = Math.PI * 0.15;
-                const arrowX = cx + orbitA * Math.cos(arrowAngle);
-                const arrowY = cy - orbitB * Math.sin(arrowAngle);
-                const tangentAngle = Math.atan2(-orbitB * Math.cos(arrowAngle), -orbitA * Math.sin(arrowAngle));
-                ctx.save();
-                ctx.translate(arrowX, arrowY);
-                ctx.rotate(tangentAngle);
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(-8, -5);
-                ctx.lineTo(-8, 5);
-                ctx.closePath();
-                ctx.fillStyle = 'rgba(148, 163, 184, 0.35)';
-                ctx.fill();
-                ctx.restore();
-
-                // Draw Earth at center (förrenderad glob, se getEarthSprite)
-                const earthR = Math.min(W, H) * 0.065;
-                const earthSprite = getEarthSprite(earthR);
-                const earthDrawSize = earthSprite.width / 2;
-                ctx.drawImage(earthSprite, cx - earthDrawSize / 2, cy - earthDrawSize / 2, earthDrawSize, earthDrawSize);
-
-                // Earth label
-                ctx.font = '600 14px Poppins, sans-serif';
-                ctx.fillStyle = '#94a3b8';
-                ctx.textAlign = 'center';
-                ctx.fillText((window.I18N ? I18N.t('Jorden') : 'Jorden'), cx, cy + earthR + 22);
-
-                // Draw moon at orbital position
-                // angle 0 = between earth and sun (right side / new moon)
-                // Positive angle = counterclockwise (as seen from north pole)
-                const moonX = cx + orbitA * Math.cos(rad);
-                const moonY = cy - orbitB * Math.sin(rad);
-                const moonR = Math.min(W, H) * 0.035;
-
-                // Moon shadow side - the side away from the sun
-                // Sun is to the right, so the right side of the moon is always lit
-                // We draw moon as a circle with half lit, half dark
-                const moonToSunAngle = Math.atan2(sunY - moonY, sunX - moonX);
-
-                // Dark base
-                ctx.beginPath();
-                ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-                ctx.fillStyle = '#2a2a3e';
-                ctx.fill();
-
-                // Lit half (facing the sun = right side always)
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-                ctx.clip();
-
-                // The lit half is always facing the sun (to the right)
-                ctx.beginPath();
-                ctx.arc(moonX, moonY, moonR + 1, -Math.PI/2, Math.PI/2, false);
-                ctx.closePath();
-                const moonLitGrad = ctx.createRadialGradient(moonX + moonR * 0.3, moonY, 0, moonX, moonY, moonR);
-                moonLitGrad.addColorStop(0, '#e8e0d0');
-                moonLitGrad.addColorStop(0.8, '#c8bfaf');
-                moonLitGrad.addColorStop(1, '#a89f8f');
-                ctx.fillStyle = moonLitGrad;
-                ctx.fill();
-                ctx.restore();
-
-                // Moon rim
-                ctx.beginPath();
-                ctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-                ctx.strokeStyle = 'rgba(200, 200, 220, 0.2)';
-                ctx.lineWidth = 1;
-                ctx.stroke();
-
-                // Phase labels around orbit
-                if (showPhaseLabelsRef.current) PHASES.forEach((p, i) => {
-                    const pRad = p.angle * Math.PI / 180;
-                    const labelDist = orbitA + 30;
-                    const labelDistB = orbitB + 30;
-                    const lx = cx + labelDist * Math.cos(pRad);
-                    const ly = cy - labelDistB * Math.sin(pRad);
-
-                    const isActive = p.name === currentPhase.name;
-                    ctx.font = isActive ? '600 12px Poppins, sans-serif' : '400 11px Poppins, sans-serif';
-                    ctx.fillStyle = isActive ? '#38bdf8' : 'rgba(148, 163, 184, 0.5)';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText((window.I18N ? I18N.t(p.name) : p.name), lx, ly);
-
-                    // Small dot on orbit for this phase
-                    const dotX = cx + orbitA * Math.cos(pRad);
-                    const dotY = cy - orbitB * Math.sin(pRad);
-                    ctx.beginPath();
-                    ctx.arc(dotX, dotY, isActive ? 3 : 2, 0, Math.PI * 2);
-                    ctx.fillStyle = isActive ? '#38bdf8' : 'rgba(148, 163, 184, 0.3)';
-                    ctx.fill();
-                });
-
-                // Dashed line from earth to moon
-                ctx.beginPath();
-                ctx.moveTo(cx, cy);
-                ctx.lineTo(moonX, moonY);
-                ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
-                ctx.lineWidth = 1;
-                ctx.setLineDash([3, 5]);
-                ctx.stroke();
-                ctx.setLineDash([]);
-
-                // Draw moon view (how it looks from earth) — both canvases
-                const renderMV = (c) => {
-                    if (!c) return;
-                    const mctx = c.getContext('2d');
-                    const mW = c.width;
-                    const mH = c.height;
-                    mctx.clearRect(0, 0, mW, mH);
-                    mctx.fillStyle = '#050510';
-                    mctx.fillRect(0, 0, mW, mH);
-                    for (let i = 0; i < 40; i++) {
-                        const sx = ((i * 4919 + 13) % mW);
-                        const sy = ((i * 3271 + 7) % mH);
-                        const br = 0.15 + ((i * 2571) % 100) / 200;
-                        mctx.beginPath();
-                        mctx.arc(sx, sy, 0.5, 0, Math.PI * 2);
-                        mctx.fillStyle = `rgba(200, 210, 255, ${br})`;
-                        mctx.fill();
-                    }
-                    const mCx = mW / 2;
-                    const mCy = mH / 2;
-                    const mR = Math.min(mW, mH) * 0.35;
-                    drawMoonView(mctx, mCx, mCy, mR, angle);
-                };
-                renderMV(mvCanvas);
-                renderMV(moonViewFsRef.current);
-
-                // Day count
-                const dayInCycle = ((angle % 360 + 360) % 360) / 360 * 29.53;
-                ctx.font = '400 13px Poppins, sans-serif';
-                ctx.fillStyle = '#64748b';
-                ctx.textAlign = 'left';
-                ctx.fillText((window.I18N ? I18N.t('Dag {d} av 29,5', { d: dayInCycle.toFixed(1).replace('.', ',') }) : `Dag ${dayInCycle.toFixed(1).replace('.', ',')} av 29,5`), 15, H - 15);
-
-            }, [drawMoonView, currentPhase]);
-
-            // Animation loop
             useEffect(() => {
-                const canvas = canvasRef.current;
-                const mvCanvas = moonViewRef.current;
-                if (!canvas || !mvCanvas) return;
+                const mount = scen.current, st = S.current;
+                let renderer;
+                try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+                catch (e) { setWebgl(false); return; }
+                renderer.outputEncoding = THREE.sRGBEncoding;
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setScissorTest(true);
+                mount.insertBefore(renderer.domElement, mount.firstChild);
+                const duk = renderer.domElement;
+                const ladda = (fil) => { const x = new THREE.TextureLoader().load('media/solsystemet/' + fil); x.encoding = THREE.sRGBEncoding; x.anisotropy = 4; return x; };
+                const manTex = ladda('manen.jpg'), jordTex = ladda('jorden-dag.jpg');
 
-                const resize = () => {
-                    const container = canvas.parentElement;
-                    const fs = !!document.fullscreenElement;
-                    let w, h;
-                    if (fs) {
-                        const maxH = container.clientHeight - 24;
-                        const maxW = container.clientWidth - 24;
-                        if (maxW / maxH > 5 / 3) {
-                            h = maxH;
-                            w = Math.min(maxW, h * 5 / 3);
-                        } else {
-                            w = maxW;
-                            h = Math.min(maxH, w * 3 / 5);
-                        }
-                    } else {
-                        w = container.clientWidth;
-                        h = Math.min(w * 0.6, 550);
+                /* Månytan sprider ljuset ungefär lika mycket över hela den belysta
+                   delen (ingen mörkning mot kanten), så skäran blir ljus. */
+                const manMaterial = (riktning) => new THREE.ShaderMaterial({
+                    uniforms: { bild: { value: manTex }, sol: { value: riktning } },
+                    vertexShader: 'varying vec3 n; varying vec2 t; void main() { n = normalize(mat3(modelMatrix) * normal); t = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+                    fragmentShader: 'uniform sampler2D bild; uniform vec3 sol; varying vec3 n; varying vec2 t; void main() { float c = dot(normalize(n), sol); float l = 0.10 + 1.05 * smoothstep(-0.02, 0.10, c) * (0.72 + 0.28 * max(c, 0.0)); gl_FragColor = vec4(texture2D(bild, t).rgb * l, 1.0); }',
+                });
+
+                /* ── vyn över banan ── */
+                const bana = new THREE.Scene(); bana.background = new THREE.Color(0x070b16);
+                const kam = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+                const sol = new THREE.DirectionalLight(0xfff6e2, 1.55); sol.position.set(-50, 0, 0); bana.add(sol);
+                bana.add(new THREE.AmbientLight(0x8fa3c8, 0.16));
+                const jord = new THREE.Mesh(new THREE.SphereGeometry(R_JORD, 48, 32), new THREE.MeshLambertMaterial({ map: jordTex }));
+                jord.rotation.y = -1.9; bana.add(jord);
+                const mane = new THREE.Mesh(new THREE.SphereGeometry(R_MANE, 40, 28), manMaterial(new THREE.Vector3(-1, 0, 0))); bana.add(mane);
+                const linje = (pkt, farg, op) => {
+                    const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pkt), new THREE.LineBasicMaterial({ color: farg, transparent: true, opacity: op }));
+                    bana.add(l); return l;
+                };
+                const banPunkter = (lut) => { const p = []; for (let i = 0; i <= 180; i++) p.push(lage(i * 2 * Math.PI / 180, lut)); return p; };
+                /* φ = 0 (nymåne) åt vänster, moturs uppifrån. Lutningen är störst vid ny- och fullmåne. */
+                const lage = (phi, lut) => new THREE.Vector3(-BANA * Math.cos(phi) * Math.cos(lut), -BANA * Math.cos(phi) * Math.sin(lut), BANA * Math.sin(phi));
+                const ring = linje(banPunkter(0), 0xaebbd0, 0.55);
+                /* sidan vi ser: cirkeln mellan månens två halvor och siktlinjerna från jorden */
+                const sidRing = new THREE.Mesh(new THREE.TorusGeometry(R_MANE * 1.07, 0.035, 8, 60), new THREE.MeshBasicMaterial({ color: 0x5cc8f2 })); bana.add(sidRing);
+                const sikt = [linje([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], 0x5cc8f2, 0.6), linje([new THREE.Vector3(), new THREE.Vector3(1, 0, 0)], 0x5cc8f2, 0.6)];
+                /* jordens skugga, smalnar av till 0,72 jordradier på månens avstånd */
+                const skL = 7.6, skugga = new THREE.Mesh(new THREE.CylinderGeometry(R_JORD * (1 - 0.28 * skL / BANA), R_JORD * 0.98, skL, 40, 1, true),
+                    new THREE.MeshBasicMaterial({ color: 0x7e93c6, transparent: true, opacity: 0.38, depthWrite: false, side: THREE.DoubleSide }));
+                skugga.rotation.z = -Math.PI / 2; skugga.position.x = skL / 2; bana.add(skugga);
+                /* solljuset: gula pilar från vänster */
+                [-4.6, -3.4, 3.4, 4.6].forEach((z) => {
+                    const a = new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(-8.3, 0, z), 1.6, 0xffd35c, 0.5, 0.28);
+                    bana.add(a);
+                });
+                const slump = ((a) => () => { a = (a * 16807) % 2147483647; return a / 2147483647; })(4711);
+                const stj = [];
+                for (let i = 0; i < 500; i++) { const u = slump() * 2 - 1, v = slump() * 6.283, q = Math.sqrt(1 - u * u); stj.push(120 * q * Math.cos(v), 120 * u, 120 * q * Math.sin(v)); }
+                const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(stj, 3));
+                bana.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: 0x9fb0cc, size: 1.6, sizeAttenuation: false })));
+
+                /* ── månen sedd från jorden ── */
+                const himmel = new THREE.Scene(); himmel.background = new THREE.Color(0x070b16);
+                const kam2 = new THREE.PerspectiveCamera(20, 1, 0.1, 50); kam2.position.set(0, 0, 8);
+                const sol2 = new THREE.Vector3(0, 0, -1);
+                const stor = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 48), manMaterial(sol2)); stor.rotation.y = -Math.PI / 2; himmel.add(stor);
+
+                let W = 0, H = 0, smal = false, ruta = {};
+                const storlek = () => {
+                    const w = mount.clientWidth, h = mount.clientHeight; if (!w || !h) return;
+                    W = w; H = h; smal = window.innerWidth <= 600;
+                    renderer.setSize(w, h, false);
+                    ruta = smal ? { x: 0, y: H * 0.48, w: W, h: H * 0.52, pad: 0 } : { x: W * 0.34, y: 0, w: W * 0.66, h: H, pad: 0 };
+                };
+                const ro = new ResizeObserver(storlek); ro.observe(mount); storlek();
+
+                /* projicera en punkt till etikettens plats i mounten */
+                const v3 = new THREE.Vector3();
+                const plats = (p) => { v3.copy(p).project(kam); return [ruta.x + (v3.x + 1) / 2 * ruta.w, H - ruta.y - ruta.h + (1 - v3.y) / 2 * ruta.h]; };
+                const satt = (id, p, syns, dx) => {
+                    const el = etik.current[id]; if (!el) return;
+                    el.style.display = syns ? '' : 'none'; if (!syns) return;
+                    const q = plats(p); el.style.left = (q[0] + (dx || 0)) + 'px'; el.style.top = q[1] + 'px';
+                };
+
+                const rita = () => {
+                    if (!W) return;
+                    const phi = st.dygn / MANAD * 2 * Math.PI, lut = st.lut;
+                    const m = lage(phi, lut); mane.position.copy(m);
+                    mane.rotation.y = Math.atan2(m.z, -m.x);      /* samma sida mot jorden */
+                    ring.geometry.setFromPoints(banPunkter(lut));
+                    const mot = m.clone().multiplyScalar(-1).normalize();
+                    sidRing.visible = sikt[0].visible = sikt[1].visible = st.visa.sida;
+                    sidRing.position.copy(m); sidRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), mot);
+                    const tv = new THREE.Vector3(-mot.z, 0, mot.x).normalize();
+                    [1, -1].forEach((s, i) => sikt[i].geometry.setFromPoints([mot.clone().multiplyScalar(-R_JORD), m.clone().addScaledVector(tv, s * R_MANE * 1.07)]));
+                    skugga.visible = st.visa.skugga;
+
+                    /* kameran: inpassad så att banan och etiketterna ryms bredvid inställningsrutan */
+                    const pad = !smal && st.oppen ? 232 : 0, fri = Math.max(200, ruta.w - pad);
+                    const tan = Math.tan(kam.fov * Math.PI / 360);
+                    const avst = Math.max((smal ? 7.4 : 6.9) / tan, (smal ? (window.innerWidth <= 280 ? 9.6 : 8.4) : 8.3) / (tan * fri / ruta.h));
+                    const p = st.pol, a = st.azi;
+                    kam.position.set(avst * Math.sin(p) * Math.sin(a), avst * Math.cos(p), avst * Math.sin(p) * Math.cos(a));
+                    kam.up.set(-Math.cos(p) * Math.sin(a), Math.sin(p), -Math.cos(p) * Math.cos(a));
+                    kam.lookAt(0, 0, 0); kam.aspect = ruta.w / ruta.h;
+                    kam.setViewOffset(ruta.w, ruta.h, pad / 2, 0, ruta.w, ruta.h);
+                    kam.updateProjectionMatrix(); kam.updateMatrixWorld();
+                    renderer.setViewport(ruta.x, ruta.y, ruta.w, ruta.h); renderer.setScissor(ruta.x, ruta.y, ruta.w, ruta.h);
+                    renderer.render(bana, kam);
+
+                    /* solen står bakom månen vid nymåne och till höger vid första kvarteret */
+                    sol2.set(Math.sin(phi), 0, -Math.cos(phi));
+                    kam2.up.set(0, st.soder ? -1 : 1, 0); kam2.lookAt(0, 0, 0);
+                    const v = smal ? { x: 0, y: 0, w: W * 0.5, h: H * 0.48 - 1 } : { x: 0, y: 0, w: W * 0.34 - 1, h: H };
+                    kam2.aspect = v.w / v.h;
+                    const radie = Math.min(v.w * 0.42, smal ? v.h * 0.36 : v.h * 0.3);       /* månens radie i px */
+                    kam2.fov = 2 * Math.atan(Math.tan(Math.asin(1 / 8)) * (v.h / 2) / radie) * 180 / Math.PI;
+                    kam2.setViewOffset(v.w, v.h, 0, smal ? -v.h * 0.04 : v.h * 0.09, v.w, v.h);
+                    kam2.updateProjectionMatrix();
+                    if (smal) { renderer.setViewport(0, 0, W, v.h); renderer.setScissor(0, 0, W, v.h); renderer.setClearColor(0x070b16); renderer.clear(); }
+                    renderer.setViewport(v.x, v.y, v.w, v.h); renderer.setScissor(v.x, v.y, v.w, v.h);
+                    renderer.render(himmel, kam2);
+
+                    const dolt = st.prov && st.prov.svar == null;
+                    FASER.forEach((f, i) => {
+                        const q = lage(i * Math.PI / 4, lut).multiplyScalar(i % 4 === 0 ? 1.23 : i % 2 ? 1.3 : 1.25);
+                        satt('f' + i, q, st.visa.namn && !dolt && (p < 0.95 || i % 4 === 0), i === 0 ? -8 : i === 4 ? 14 : 0);
+                    });
+                    satt('jord', new THREE.Vector3(0, 0, 0).addScaledVector(kam.up, -1.42), true);
+                    satt('sol', new THREE.Vector3(-7.5, 0, 0).addScaledVector(kam.up, p < 0.95 ? -(4 * Math.cos(p) + (smal ? 2.6 : 1.6)) : 2.3), true, smal ? 8 : 4);
+                    satt('skugga', new THREE.Vector3(3.2, 0, 0).addScaledVector(kam.up, -1.3), st.visa.skugga);
+                };
+
+                let id = 0, sist = 0, uppd = 0, synlig = true;
+                const loop = (ts) => {
+                    id = requestAnimationFrame(loop);
+                    const dt = Math.min(0.05, (ts - sist) / 1000 || 0); sist = ts;
+                    if (!synlig) return;
+                    if (st.gar) { st.dygn = (st.dygn + dt * 2) % MANAD; if (ts - uppd > 90) { uppd = ts; setDygn(st.dygn); } }
+                    const mal = st.visa.skugga ? LUTNING : 0; st.lut += (mal - st.lut) * Math.min(1, dt * 5);
+                    if (st.malPol != null) {
+                        st.pol += (st.malPol - st.pol) * Math.min(1, dt * 5); st.azi += (st.malAzi - st.azi) * Math.min(1, dt * 5);
+                        if (Math.abs(st.malPol - st.pol) < 0.003) { st.pol = st.malPol; st.azi = st.malAzi; st.malPol = null; }
                     }
-                    canvas.width = w;
-                    canvas.height = h;
-                    canvas.style.width = w + 'px';
-                    canvas.style.height = h + 'px';
-
-                    // Moon view canvas
-                    const mvContainer = mvCanvas.parentElement;
-                    const mvSize = mvContainer.clientWidth || 180;
-                    mvCanvas.width = mvSize;
-                    mvCanvas.height = mvSize;
-
-                    // Fullscreen moon view canvas
-                    const mvFs = moonViewFsRef.current;
-                    if (mvFs) {
-                        const fsContainer = mvFs.parentElement;
-                        const fsSize = (fsContainer && fsContainer.clientWidth) || 180;
-                        mvFs.width = fsSize;
-                        mvFs.height = fsSize;
-                    }
+                    rita();
                 };
-                resize();
-                window.addEventListener('resize', resize);
+                id = requestAnimationFrame(loop);
+                const io = new IntersectionObserver((e) => { synlig = e[0].isIntersecting; }); io.observe(mount);
 
-                let lastTime = performance.now();
-
-                const animate = (now) => {
-                    const dt = (now - lastTime) / 1000;
-                    lastTime = now;
-
-                    if (playingRef.current) {
-                        const newAngle = (angleRef.current + speedRef.current * 30 * dt) % 360;
-                        angleRef.current = newAngle;
-                        // Update React state less frequently to reduce re-renders
-                        setAngleDeg(newAngle);
-                    }
-
-                    draw();
-                    animRef.current = requestAnimationFrame(animate);
+                /* dra månen längs banan, eller dra i bakgrunden för att vrida vyn */
+                let drag = null; const stral = new THREE.Raycaster(), ndc = new THREE.Vector2();
+                const punkt = (e) => { const r = duk.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+                const iBanan = (q) => q[0] >= ruta.x && q[1] >= H - ruta.y - ruta.h && q[1] <= H - ruta.y;
+                const naraMane = (q) => { const m = plats(mane.position); return Math.hypot(q[0] - m[0], q[1] - m[1]) < 34; };
+                const tillPhi = (q) => {
+                    /* den punkt på banan som ligger närmast pekaren på skärmen */
+                    let b = 0, bd = 1e9;
+                    for (let i = 0; i < 360; i++) { const w = plats(lage(i * Math.PI / 180, st.lut)), d = Math.hypot(w[0] - q[0], w[1] - q[1]); if (d < bd) { bd = d; b = i; } }
+                    return b;
                 };
-
-                animRef.current = requestAnimationFrame(animate);
-
-                return () => {
-                    window.removeEventListener('resize', resize);
-                    if (animRef.current) cancelAnimationFrame(animRef.current);
-                };
-            }, [draw]);
-
-            // Drag moon along orbit (2D)
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-
-                const getCanvasPos = (e) => {
-                    const rect = canvas.getBoundingClientRect();
-                    const scaleX = canvas.width / rect.width;
-                    const scaleY = canvas.height / rect.height;
-                    return {
-                        x: (e.clientX - rect.left) * scaleX,
-                        y: (e.clientY - rect.top) * scaleY,
-                    };
-                };
-
-                const getOrbitParams = () => {
-                    const W = canvas.width;
-                    const H = canvas.height;
-                    const cx = W * 0.42;
-                    const cy = H * 0.5;
-                    const orbitA = Math.min(W, H) * 0.35;
-                    const orbitB = orbitA * 0.92;
-                    const moonR = Math.min(W, H) * 0.035;
-                    return { cx, cy, orbitA, orbitB, moonR };
-                };
-
-                const isOverMoon = (x, y) => {
-                    const { cx, cy, orbitA, orbitB, moonR } = getOrbitParams();
-                    const rad = angleRef.current * Math.PI / 180;
-                    const moonX = cx + orbitA * Math.cos(rad);
-                    const moonY = cy - orbitB * Math.sin(rad);
-                    const hit = moonR + 6;
-                    const dx = x - moonX, dy = y - moonY;
-                    return dx * dx + dy * dy <= hit * hit;
-                };
-
-                const posToAngle = (x, y) => {
-                    const { cx, cy, orbitA, orbitB } = getOrbitParams();
-                    const nx = (x - cx) / orbitA;
-                    const ny = (cy - y) / orbitB;
-                    let angle = Math.atan2(ny, nx) * 180 / Math.PI;
-                    if (angle < 0) angle += 360;
-                    return angle;
-                };
-
-                const onPointerDown = (e) => {
-                    const pos = getCanvasPos(e);
-                    if (!isOverMoon(pos.x, pos.y)) return;
-                    isDraggingRef.current = true;
-                    if (playingRef.current) {
-                        playingRef.current = false;
-                        setPlaying(false);
-                    }
-                    canvas.style.cursor = 'grabbing';
-                    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+                const ned = (e) => {
+                    const q = punkt(e); if (!iBanan(q)) return;
+                    if (naraMane(q) && !(st.prov && st.prov.svar == null)) { drag = { typ: 'mane' }; setGar(false); }
+                    else drag = { typ: 'vy', x: q[0], y: q[1] };
+                    mount.classList.add('drar'); try { duk.setPointerCapture(e.pointerId); } catch (_) {}
                     e.preventDefault();
                 };
-
-                const onPointerMove = (e) => {
-                    const pos = getCanvasPos(e);
-                    if (isDraggingRef.current) {
-                        const angle = posToAngle(pos.x, pos.y);
-                        angleRef.current = angle;
-                        setAngleDeg(angle);
-                        e.preventDefault();
-                    } else {
-                        canvas.style.cursor = isOverMoon(pos.x, pos.y) ? 'grab' : 'default';
+                const ror = (e) => {
+                    const q = punkt(e);
+                    if (!drag) { mount.classList.toggle('grab', iBanan(q)); return; }
+                    if (drag.typ === 'mane') { const d = tillPhi(q) / 360 * MANAD; st.dygn = d; setDygn(d); }
+                    else {
+                        st.malPol = null;
+                        st.azi -= (q[0] - drag.x) * 0.006; st.pol = Math.max(0, Math.min(1.5, st.pol - (q[1] - drag.y) * 0.006));
+                        drag.x = q[0]; drag.y = q[1];
                     }
                 };
-
-                const onPointerUp = (e) => {
-                    if (!isDraggingRef.current) return;
-                    isDraggingRef.current = false;
-                    try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
-                    const pos = getCanvasPos(e);
-                    canvas.style.cursor = isOverMoon(pos.x, pos.y) ? 'grab' : 'default';
-                };
-
-                canvas.style.touchAction = 'none';
-                canvas.addEventListener('pointerdown', onPointerDown);
-                canvas.addEventListener('pointermove', onPointerMove);
-                canvas.addEventListener('pointerup', onPointerUp);
-                canvas.addEventListener('pointercancel', onPointerUp);
-                canvas.addEventListener('pointerleave', () => {
-                    if (!isDraggingRef.current) canvas.style.cursor = 'default';
-                });
-
-                return () => {
-                    canvas.removeEventListener('pointerdown', onPointerDown);
-                    canvas.removeEventListener('pointermove', onPointerMove);
-                    canvas.removeEventListener('pointerup', onPointerUp);
-                    canvas.removeEventListener('pointercancel', onPointerUp);
-                };
+                const upp = () => { drag = null; mount.classList.remove('drar'); };
+                duk.addEventListener('pointerdown', ned); duk.addEventListener('pointermove', ror);
+                duk.addEventListener('pointerup', upp); duk.addEventListener('pointercancel', upp);
+                return () => { cancelAnimationFrame(id); ro.disconnect(); io.disconnect(); renderer.dispose(); if (duk.parentNode) duk.parentNode.removeChild(duk); };
             }, []);
 
-            // --- 3D Mode ---
-            const createEarthTexture = () => {
-                const c = document.createElement('canvas');
-                c.width = 2048; c.height = 1024;
-                const ctx = c.getContext('2d');
-
-                // Ocean
-                const grad = ctx.createLinearGradient(0, 0, 0, 1024);
-                grad.addColorStop(0, '#0e2a50');
-                grad.addColorStop(0.15, '#153a6a');
-                grad.addColorStop(0.4, '#1a5090');
-                grad.addColorStop(0.5, '#1e5898');
-                grad.addColorStop(0.6, '#1a5090');
-                grad.addColorStop(0.85, '#153a6a');
-                grad.addColorStop(1, '#0e2a50');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 2048, 1024);
-
-                // Ocean variation
-                for (let i = 0; i < 200; i++) {
-                    const x = Math.random() * 2048;
-                    const y = Math.random() * 1024;
-                    const r = 20 + Math.random() * 80;
-                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-                    g.addColorStop(0, `rgba(${20+Math.random()*20}, ${60+Math.random()*30}, ${120+Math.random()*40}, 0.3)`);
-                    g.addColorStop(1, 'transparent');
-                    ctx.fillStyle = g;
-                    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-                }
-
-                // Continent drawing helper
-                const drawLand = (points, color) => {
-                    ctx.fillStyle = color || '#2a7a40';
-                    ctx.beginPath();
-                    ctx.moveTo(points[0][0], points[0][1]);
-                    for (let i = 1; i < points.length; i++) {
-                        const prev = points[i - 1];
-                        const curr = points[i];
-                        const mx = (prev[0] + curr[0]) / 2;
-                        const my = (prev[1] + curr[1]) / 2;
-                        ctx.quadraticCurveTo(prev[0], prev[1], mx, my);
-                    }
-                    ctx.closePath();
-                    ctx.fill();
-                };
-
-                // Africa
-                drawLand([[1100,310],[1140,290],[1180,310],[1200,360],[1210,420],[1200,500],[1210,560],[1190,640],[1150,690],[1120,680],[1090,620],[1070,550],[1060,470],[1070,400],[1080,350]], '#2d7a3e');
-                drawLand([[1100,310],[1140,290],[1180,310],[1200,360],[1210,420],[1200,500],[1210,560],[1190,640],[1150,690],[1120,680],[1090,620],[1070,550],[1060,470],[1070,400],[1080,350]], 'rgba(60,130,55,0.5)');
-
-                // Europe
-                drawLand([[1060,240],[1100,220],[1150,230],[1130,260],[1140,290],[1100,310],[1060,300],[1030,280],[1040,260]], '#3a8a4a');
-
-                // Asia
-                drawLand([[1150,230],[1220,200],[1320,190],[1420,210],[1500,240],[1560,280],[1540,340],[1480,380],[1500,320],[1440,300],[1380,330],[1320,360],[1260,380],[1220,350],[1200,300],[1180,310],[1140,290],[1130,260]], '#2d7a3e');
-                // India
-                drawLand([[1320,360],[1340,380],[1360,440],[1340,490],[1310,470],[1300,420],[1310,380]], '#3a9050');
-                // Southeast Asia
-                drawLand([[1480,380],[1520,400],[1540,430],[1560,400],[1580,430],[1560,460],[1520,450],[1490,420]], '#2d7a3e');
-
-                // North America
-                drawLand([[600,200],[680,180],[740,200],[780,250],[760,300],[800,320],[780,380],[720,400],[660,420],[620,400],[580,380],[560,340],[540,300],[560,260],[580,230]], '#3a8a4a');
-
-                // South America
-                drawLand([[700,460],[740,440],[760,480],[770,540],[760,600],[740,660],[710,720],[680,740],[660,700],[650,640],[660,580],[670,520],[680,480]], '#2d7a3e');
-
-                // Australia
-                drawLand([[1560,560],[1620,540],[1680,560],[1700,600],[1680,650],[1640,670],[1580,650],[1560,610]], '#4a8a3a');
-
-                // Antarctica
-                drawLand([[200,920],[400,900],[600,910],[800,900],[1000,910],[1200,900],[1400,910],[1600,900],[1800,920],[1800,1024],[200,1024]], '#c8d8e8');
-
-                // Greenland
-                drawLand([[720,160],[760,150],[790,170],[780,210],[750,220],[720,200]], '#3a9050');
-
-                // Land texture noise
-                for (let i = 0; i < 500; i++) {
-                    const x = Math.random() * 2048;
-                    const y = Math.random() * 1024;
-                    const r = 5 + Math.random() * 30;
-                    ctx.fillStyle = `rgba(${30+Math.random()*40}, ${80+Math.random()*60}, ${30+Math.random()*30}, 0.15)`;
-                    ctx.beginPath();
-                    ctx.arc(x, y, r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Ice caps
-                const iceGrad1 = ctx.createLinearGradient(0, 0, 0, 70);
-                iceGrad1.addColorStop(0, 'rgba(220,230,245,0.9)');
-                iceGrad1.addColorStop(1, 'rgba(220,230,245,0)');
-                ctx.fillStyle = iceGrad1;
-                ctx.fillRect(0, 0, 2048, 70);
-
-                // Cloud wisps
-                ctx.globalAlpha = 0.12;
-                for (let i = 0; i < 40; i++) {
-                    const x = Math.random() * 2048;
-                    const y = 100 + Math.random() * 824;
-                    const w = 60 + Math.random() * 200;
-                    const h = 10 + Math.random() * 30;
-                    ctx.fillStyle = '#ffffff';
-                    ctx.beginPath();
-                    ctx.ellipse(x, y, w, h, Math.random() * Math.PI, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-                ctx.globalAlpha = 1;
-
-                return new THREE.CanvasTexture(c);
-            };
-
-            const createMoonTexture = () => {
-                const c = document.createElement('canvas');
-                c.width = 1024; c.height = 512;
-                const ctx = c.getContext('2d');
-
-                // Base gray
-                const grad = ctx.createLinearGradient(0, 0, 0, 512);
-                grad.addColorStop(0, '#8a8a8a');
-                grad.addColorStop(0.5, '#9a9590');
-                grad.addColorStop(1, '#8a8a8a');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, 1024, 512);
-
-                // Surface noise
-                for (let i = 0; i < 2000; i++) {
-                    const x = Math.random() * 1024;
-                    const y = Math.random() * 512;
-                    const r = 1 + Math.random() * 6;
-                    const brightness = 100 + Math.random() * 80;
-                    ctx.fillStyle = `rgba(${brightness}, ${brightness-5}, ${brightness-10}, 0.3)`;
-                    ctx.beginPath();
-                    ctx.arc(x, y, r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Maria (dark "seas")
-                const maria = [
-                    { x: 350, y: 200, rx: 100, ry: 80 },   // Mare Imbrium
-                    { x: 500, y: 240, rx: 70, ry: 60 },    // Mare Serenitatis
-                    { x: 550, y: 300, rx: 80, ry: 50 },    // Mare Tranquillitatis
-                    { x: 450, y: 320, rx: 60, ry: 50 },    // Mare Nubium
-                    { x: 380, y: 280, rx: 50, ry: 45 },    // Oceanus Procellarum part
-                    { x: 280, y: 250, rx: 90, ry: 70 },    // Oceanus Procellarum
-                    { x: 600, y: 200, rx: 40, ry: 35 },    // Mare Crisium
-                    { x: 480, y: 180, rx: 50, ry: 40 },    // Mare Frigoris
-                ];
-                maria.forEach(m => {
-                    const g = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, Math.max(m.rx, m.ry));
-                    g.addColorStop(0, 'rgba(60, 58, 55, 0.6)');
-                    g.addColorStop(0.7, 'rgba(70, 68, 65, 0.4)');
-                    g.addColorStop(1, 'transparent');
-                    ctx.fillStyle = g;
-                    ctx.beginPath();
-                    ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-
-                // Craters
-                for (let i = 0; i < 120; i++) {
-                    const x = Math.random() * 1024;
-                    const y = Math.random() * 512;
-                    const r = 3 + Math.random() * 15;
-                    // Crater rim (bright)
-                    ctx.strokeStyle = `rgba(180, 175, 170, ${0.2 + Math.random() * 0.3})`;
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    ctx.arc(x, y, r, 0, Math.PI * 2);
-                    ctx.stroke();
-                    // Crater floor (darker)
-                    ctx.fillStyle = `rgba(70, 68, 65, ${0.1 + Math.random() * 0.2})`;
-                    ctx.beginPath();
-                    ctx.arc(x, y, r * 0.7, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                // Highland bright spots
-                for (let i = 0; i < 30; i++) {
-                    const x = Math.random() * 1024;
-                    const y = Math.random() * 512;
-                    const r = 10 + Math.random() * 40;
-                    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-                    g.addColorStop(0, 'rgba(190, 185, 175, 0.3)');
-                    g.addColorStop(1, 'transparent');
-                    ctx.fillStyle = g;
-                    ctx.fillRect(x - r, y - r, r * 2, r * 2);
-                }
-
-                return new THREE.CanvasTexture(c);
-            };
-
-            // 3D scene setup and animation
             useEffect(() => {
-                if (viewMode !== '3d') {
-                    if (threeRef.current) {
-                        const { renderer, frameId, onResize } = threeRef.current;
-                        cancelAnimationFrame(frameId);
-                        window.removeEventListener('resize', onResize);
-                        renderer.dispose();
-                        const el = renderer.domElement;
-                        if (el.parentElement) el.parentElement.removeChild(el);
-                        threeRef.current = null;
-                    }
-                    return;
-                }
-
-                const container = threeContainerRef.current;
-                if (!container) return;
-
-                // Wait one frame for layout to settle after display change
-                let cancelled = false;
-                const initTimeout = requestAnimationFrame(() => {
-                if (cancelled) return;
-
-                const w = container.clientWidth || 800;
-                const h = Math.min(w * 0.6, 550);
-
-                // Scene
-                const scene = new THREE.Scene();
-                const camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 2000);
-                camera.position.set(0, 10, 16);
-
-                const renderer = new THREE.WebGLRenderer({ antialias: true });
-                renderer.setSize(w, h);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                renderer.setClearColor(0x030308);
-                renderer.domElement.style.borderRadius = '12px';
-                renderer.domElement.style.display = 'block';
-                container.appendChild(renderer.domElement);
-
-                // Controls
-                const controls = new THREE.OrbitControls(camera, renderer.domElement);
-                controls.enableDamping = true;
-                controls.dampingFactor = 0.07;
-                controls.minDistance = 5;
-                controls.maxDistance = 40;
-                controls.target.set(0, 0, 0);
-
-                // Lighting
-                const sunLight = new THREE.DirectionalLight(0xfff8e8, 2.8);
-                sunLight.position.set(100, 5, 0);
-                scene.add(sunLight);
-
-                const fillLight = new THREE.DirectionalLight(0x4488cc, 0.15);
-                fillLight.position.set(-50, 10, 30);
-                scene.add(fillLight);
-
-                const ambientLight = new THREE.AmbientLight(0x080818, 0.5);
-                scene.add(ambientLight);
-
-                // Stars
-                const starGeom = new THREE.BufferGeometry();
-                const starCount = 4000;
-                const starPos = new Float32Array(starCount * 3);
-                const starSizes = new Float32Array(starCount);
-                for (let i = 0; i < starCount; i++) {
-                    const theta = Math.random() * Math.PI * 2;
-                    const phi = Math.acos(2 * Math.random() - 1);
-                    const dist = 300 + Math.random() * 500;
-                    starPos[i*3] = dist * Math.sin(phi) * Math.cos(theta);
-                    starPos[i*3+1] = dist * Math.sin(phi) * Math.sin(theta);
-                    starPos[i*3+2] = dist * Math.cos(phi);
-                    starSizes[i] = 0.3 + Math.random() * 1.2;
-                }
-                starGeom.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-                starGeom.setAttribute('size', new THREE.BufferAttribute(starSizes, 1));
-                const starMat = new THREE.PointsMaterial({ color: 0xccd0ff, size: 0.8, sizeAttenuation: true });
-                scene.add(new THREE.Points(starGeom, starMat));
-
-                // Earth
-                const earthTex = createEarthTexture();
-                const earthGeom = new THREE.SphereGeometry(1.5, 64, 64);
-                const earthMat = new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.65, metalness: 0.05 });
-                const earth = new THREE.Mesh(earthGeom, earthMat);
-                scene.add(earth);
-
-                // Atmosphere glow (two layers)
-                const atmosGeom = new THREE.SphereGeometry(1.62, 64, 64);
-                const atmosMat = new THREE.MeshBasicMaterial({ color: 0x4a9eff, transparent: true, opacity: 0.06, side: THREE.BackSide });
-                scene.add(new THREE.Mesh(atmosGeom, atmosMat));
-
-                const atmosGeom2 = new THREE.SphereGeometry(1.75, 64, 64);
-                const atmosMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.03, side: THREE.BackSide });
-                scene.add(new THREE.Mesh(atmosGeom2, atmosMat2));
-
-                // Moon
-                const moonTex = createMoonTexture();
-                const moonGeom = new THREE.SphereGeometry(0.42, 48, 48);
-                const moonMat = new THREE.MeshStandardMaterial({ map: moonTex, roughness: 0.95, metalness: 0.0 });
-                const moon = new THREE.Mesh(moonGeom, moonMat);
-                scene.add(moon);
-
-                // Moon orbit ring
-                const orbitPts = [];
-                for (let i = 0; i <= 256; i++) {
-                    const t = (i / 256) * Math.PI * 2;
-                    orbitPts.push(new THREE.Vector3(5.5 * Math.cos(t), 0, -5.5 * Math.sin(t)));
-                }
-                const orbitLineGeom = new THREE.BufferGeometry().setFromPoints(orbitPts);
-                const orbitLineMat = new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.12 });
-                scene.add(new THREE.LineLoop(orbitLineGeom, orbitLineMat));
-
-                // Sun glow (billboard sprite)
-                const sunCanvas = document.createElement('canvas');
-                sunCanvas.width = 256; sunCanvas.height = 256;
-                const sCtx = sunCanvas.getContext('2d');
-                const sg = sCtx.createRadialGradient(128, 128, 0, 128, 128, 128);
-                sg.addColorStop(0, 'rgba(255, 240, 180, 1)');
-                sg.addColorStop(0.1, 'rgba(255, 220, 100, 0.8)');
-                sg.addColorStop(0.3, 'rgba(255, 180, 50, 0.3)');
-                sg.addColorStop(0.6, 'rgba(255, 150, 30, 0.08)');
-                sg.addColorStop(1, 'rgba(255, 130, 20, 0)');
-                sCtx.fillStyle = sg;
-                sCtx.fillRect(0, 0, 256, 256);
-                const sunSpriteMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sunCanvas), transparent: true, depthWrite: false });
-                const sunSprite = new THREE.Sprite(sunSpriteMat);
-                sunSprite.position.set(45, 0, 0);
-                sunSprite.scale.set(25, 25, 1);
-                scene.add(sunSprite);
-
-                // Sun label
-                const sunLabelCanvas = document.createElement('canvas');
-                sunLabelCanvas.width = 256; sunLabelCanvas.height = 64;
-                const slCtx = sunLabelCanvas.getContext('2d');
-                slCtx.font = '600 32px Poppins, sans-serif';
-                slCtx.fillStyle = '#fde68a';
-                slCtx.textAlign = 'center';
-                slCtx.fillText((window.I18N ? I18N.t('Solen') : 'Solen'), 128, 40);
-                const sunLabelMat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(sunLabelCanvas), transparent: true, depthWrite: false });
-                const sunLabel = new THREE.Sprite(sunLabelMat);
-                sunLabel.position.set(30, 4, 0);
-                sunLabel.scale.set(6, 1.5, 1);
-                scene.add(sunLabel);
-
-                // Phase label sprites around orbit
-                const phaseLabelSprites = [];
-                PHASES.forEach(p => {
-                    const pRad = p.angle * Math.PI / 180;
-                    const labelCanvas = document.createElement('canvas');
-                    labelCanvas.width = 256; labelCanvas.height = 48;
-                    const lCtx = labelCanvas.getContext('2d');
-                    lCtx.font = '400 22px Poppins, sans-serif';
-                    lCtx.fillStyle = 'rgba(148, 163, 184, 0.7)';
-                    lCtx.textAlign = 'center';
-                    lCtx.fillText((window.I18N ? I18N.t(p.name) : p.name), 128, 32);
-                    const mat = new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(labelCanvas), transparent: true, depthWrite: false });
-                    const sprite = new THREE.Sprite(mat);
-                    sprite.position.set(7.5 * Math.cos(pRad), 0.8, -7.5 * Math.sin(pRad));
-                    sprite.scale.set(4, 0.75, 1);
-                    scene.add(sprite);
-                    phaseLabelSprites.push(sprite);
-                });
-
-                // Drag moon along orbit (3D)
-                const raycaster = new THREE.Raycaster();
-                const pointerNDC = new THREE.Vector2();
-                const orbitPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-                const dom = renderer.domElement;
-                dom.style.touchAction = 'none';
-
-                const updatePointerNDC = (e) => {
-                    const rect = dom.getBoundingClientRect();
-                    pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-                    pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
-                };
-
-                const isOverMoon3D = () => {
-                    raycaster.setFromCamera(pointerNDC, camera);
-                    return raycaster.intersectObject(moon).length > 0;
-                };
-
-                const angleFromOrbitPlane = () => {
-                    raycaster.setFromCamera(pointerNDC, camera);
-                    const hit = new THREE.Vector3();
-                    if (!raycaster.ray.intersectPlane(orbitPlane, hit)) return null;
-                    let a = Math.atan2(-hit.z, hit.x) * 180 / Math.PI;
-                    if (a < 0) a += 360;
-                    return a;
-                };
-
-                const onDomPointerDown = (e) => {
-                    updatePointerNDC(e);
-                    if (!isOverMoon3D()) return;
-                    isDraggingRef.current = true;
-                    controls.enabled = false;
-                    if (playingRef.current) {
-                        playingRef.current = false;
-                        setPlaying(false);
-                    }
-                    dom.style.cursor = 'grabbing';
-                    try { dom.setPointerCapture(e.pointerId); } catch (_) {}
-                    e.preventDefault();
-                };
-
-                const onDomPointerMove = (e) => {
-                    updatePointerNDC(e);
-                    if (isDraggingRef.current) {
-                        const a = angleFromOrbitPlane();
-                        if (a !== null) {
-                            angleRef.current = a;
-                            setAngleDeg(a);
-                        }
-                        e.preventDefault();
-                    } else {
-                        dom.style.cursor = isOverMoon3D() ? 'grab' : '';
-                    }
-                };
-
-                const onDomPointerUp = (e) => {
-                    if (!isDraggingRef.current) return;
-                    isDraggingRef.current = false;
-                    controls.enabled = true;
-                    try { dom.releasePointerCapture(e.pointerId); } catch (_) {}
-                    dom.style.cursor = isOverMoon3D() ? 'grab' : '';
-                };
-
-                dom.addEventListener('pointerdown', onDomPointerDown);
-                dom.addEventListener('pointermove', onDomPointerMove);
-                dom.addEventListener('pointerup', onDomPointerUp);
-                dom.addEventListener('pointercancel', onDomPointerUp);
-
-                // Animation
-                let frameId;
-                const animate3d = () => {
-                    frameId = requestAnimationFrame(animate3d);
-
-                    const angle = angleRef.current * Math.PI / 180;
-
-                    // Toggle phase labels visibility
-                    const labelsVisible = showPhaseLabelsRef.current;
-                    phaseLabelSprites.forEach(s => { s.visible = labelsVisible; });
-                    moon.position.set(5.5 * Math.cos(angle), 0, -5.5 * Math.sin(angle));
-                    // Tidally locked: same face (texture center at +X) toward Earth
-                    moon.rotation.y = angle + Math.PI;
-
-                    earth.rotation.y += 0.002;
-
-                    controls.update();
-                    renderer.render(scene, camera);
-                };
-                animate3d();
-
-                // Resize handler
-                const onResize = () => {
-                    const fs = !!document.fullscreenElement;
-                    const parent = container.parentElement;
-                    let w2, h2;
-                    if (fs && parent) {
-                        const maxH = parent.clientHeight - 24;
-                        const maxW = parent.clientWidth - 24;
-                        if (maxW / maxH > 5 / 3) {
-                            h2 = maxH; w2 = Math.min(maxW, h2 * 5 / 3);
-                        } else {
-                            w2 = maxW; h2 = Math.min(maxH, w2 * 3 / 5);
-                        }
-                    } else {
-                        w2 = container.clientWidth;
-                        h2 = Math.min(w2 * 0.6, 550);
-                    }
-                    camera.aspect = w2 / h2;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(w2, h2);
-                };
-                window.addEventListener('resize', onResize);
-
-                threeRef.current = { renderer, frameId, onResize };
-
-                }); // end requestAnimationFrame init
-
-                return () => {
-                    cancelled = true;
-                    if (threeRef.current) {
-                        cancelAnimationFrame(threeRef.current.frameId);
-                        window.removeEventListener('resize', threeRef.current.onResize);
-                        threeRef.current.renderer.dispose();
-                        const el = threeRef.current.renderer.domElement;
-                        if (el.parentElement) el.parentElement.removeChild(el);
-                    }
-                    threeRef.current = null;
-                };
-            }, [viewMode]);
-
-            // Update angleRef when slider changes
-            const handleAngleChange = (val) => {
-                angleRef.current = val;
-                setAngleDeg(val);
-            };
-
-            // Fullscreen toggle
-            const toggleFullscreen = () => {
-                const el = simContainerRef.current;
-                if (!el) return;
-                if (document.fullscreenElement) {
-                    document.exitFullscreen();
-                } else if (el.requestFullscreen) {
-                    el.requestFullscreen();
-                } else if (el.webkitRequestFullscreen) {
-                    el.webkitRequestFullscreen();
-                }
-            };
-
-            useEffect(() => {
-                const onChange = () => {
-                    setIsFullscreen(!!document.fullscreenElement);
-                    // Trigger resize so canvases rescale
-                    window.dispatchEvent(new Event('resize'));
-                };
-                document.addEventListener('fullscreenchange', onChange);
-                document.addEventListener('webkitfullscreenchange', onChange);
-                return () => {
-                    document.removeEventListener('fullscreenchange', onChange);
-                    document.removeEventListener('webkitfullscreenchange', onChange);
-                };
+                const f = () => setHelskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrap.current);
+                document.addEventListener('fullscreenchange', f); document.addEventListener('webkitfullscreenchange', f);
+                return () => { document.removeEventListener('fullscreenchange', f); document.removeEventListener('webkitfullscreenchange', f); };
             }, []);
-
-            // Resize canvases after fullscreen overlay is mounted/unmounted
-            useEffect(() => {
-                const id = requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-                return () => cancelAnimationFrame(id);
-            }, [isFullscreen]);
-
-            // Jump to phase
-            const jumpToPhase = (phase) => {
-                setPlaying(false);
-                playingRef.current = false;
-                handleAngleChange(phase.angle);
+            const vaxlaHelskarm = () => {
+                const el = wrap.current;
+                if (!helskarm) (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+                else (document.exitFullscreen || document.webkitExitFullscreen).call(document);
             };
+
+            /* Gissa fasen: månen ställs i ett slumpat läge och vyn från jorden döljs */
+            const nyGissning = () => {
+                let nr; do { nr = Math.floor(Math.random() * 8); } while (prov && nr === prov.ratt);
+                const spegel = (8 - nr) % 8;
+                const val = [nr]; if (spegel !== nr) val.push(spegel);
+                while (val.length < 4) { const k = Math.floor(Math.random() * 8); if (!val.includes(k)) val.push(k); }
+                for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [val[i], val[j]] = [val[j], val[i]]; }
+                flytta(nr / 8 * MANAD); setSoder(false); setProv({ ratt: nr, val, svar: null });
+            };
+            const svara = (nr) => { setProv({ ...prov, svar: nr }); setPoang((p) => ({ ratt: p.ratt + (nr === prov.ratt ? 1 : 0), av: p.av + 1 })); };
+            const slutaGissa = () => { setProv(null); setPoang({ ratt: 0, av: 0 }); };
+
+            const nr = fasNr(dygn), belyst = Math.round((1 - Math.cos(dygn / MANAD * 2 * Math.PI)) * 50);
+            const dolt = prov && prov.svar == null;
+            const kryss = (n) => setVisa((v) => ({ ...v, [n]: !v[n] }));
+            const vaxlaSkugga = () => { if (!visa.skugga) vy(1.36); kryss('skugga'); };
+            const spelKnapp = (
+                <button className={'btn-toggle' + (gar ? ' active' : '')} disabled={!!dolt} onClick={() => setGar((g) => !g)}>{gar ? 'Paus' : 'Spela'}</button>
+            );
+            const gissaKnapp = (
+                <button className="btn-toggle" onClick={prov ? slutaGissa : nyGissning}>{prov ? 'Avsluta gissningen' : 'Gissa fasen'}</button>
+            );
 
             return (
-                <div>
-                    {/* Mode toggle */}
-                    <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '16px' }}>
-                        <div style={{
-                            display: 'inline-flex',
-                            background: 'var(--lab-bg)',
-                            border: '1px solid var(--lab-line-strong)',
-                            borderRadius: '4px',
-                            padding: '4px',
-                            gap: '4px'
-                        }}>
-                            {['2d', '3d'].map(mode => (
-                                <button
-                                    key={mode}
-                                    className="control-btn"
-                                    onClick={() => setViewMode(mode)}
-                                    style={{
-                                        padding: '8px 24px',
-                                        fontSize: '0.95rem',
-                                        fontWeight: 600,
-                                        background: viewMode === mode ? 'var(--lab-ink)' : 'transparent',
-                                        color: viewMode === mode ? 'var(--lab-bg)' : 'var(--lab-ink)',
-                                        border: '1px solid transparent',
-                                        borderRadius: '3px',
-                                        cursor: 'pointer',
-                                    }}
-                                >
-                                    {mode.toUpperCase()}
+                <div style={{ color: 'var(--lab-ink)' }}>
+                    <div className="scene-wrap" ref={wrap}>
+                        <div className="faser-scen" ref={scen}>
+                            <button className="scen-etikett" style={{ display: 'none' }} />
+                            {FASER.map((f, i) => (
+                                <button key={i} ref={(el) => { etik.current['f' + i] = el; }} className={'scen-etikett' + (i % 2 ? ' snett' : '') + (i === nr ? ' vald' : '')} onClick={() => flytta(i / 8 * MANAD)}>
+                                    {f.rader.map((r, j) => <span key={j} style={{ display: 'block' }}>{r}</span>)}
                                 </button>
                             ))}
-                        </div>
-                    </div>
-
-                    {/* Main simulation + right control panel */}
-                    <div className="sim-row" style={{ display: 'flex', gap: '16px', marginBottom: '16px', alignItems: 'flex-start' }}>
-                        <div
-                            ref={simContainerRef}
-                            className="glass-card p-3"
-                            style={{
-                                flex: 1,
-                                minWidth: 0,
-                                position: 'relative',
-                                background: isFullscreen ? '#030308' : undefined,
-                                display: isFullscreen ? 'flex' : undefined,
-                                alignItems: isFullscreen ? 'center' : undefined,
-                                justifyContent: isFullscreen ? 'center' : undefined,
-                            }}
-                        >
-                            <canvas ref={canvasRef} style={{ display: viewMode === '2d' ? 'block' : 'none', borderRadius: '12px', maxWidth: '100%' }} />
-                            <div ref={threeContainerRef} style={{ display: viewMode === '3d' ? 'block' : 'none', borderRadius: '12px', overflow: 'hidden', maxWidth: '100%' }} />
-
-                            <button
-                                onClick={() => setPlaying(p => !p)}
-                                aria-label={playing ? 'Pausa' : 'Spela'}
-                                title={playing ? 'Pausa' : 'Spela'}
-                                style={{
-                                    // Till höger om .fs-btn (40 px vid 14,14)
-                                    // — samma hörn, aldrig samma yta
-                                    position: 'absolute',
-                                    top: '14px',
-                                    left: '66px',
-                                    width: '40px',
-                                    height: '40px',
-                                    borderRadius: '50%',
-                                    background: playing ? 'var(--lab-accent)' : 'var(--lab-bg)',
-                                    border: `1px solid ${playing ? 'var(--lab-accent)' : 'var(--lab-line-strong)'}`,
-                                    color: playing ? 'var(--lab-bg)' : 'var(--lab-ink)',
-                                    cursor: 'pointer',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    transition: 'all 0.2s',
-                                    boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
-                                    zIndex: 5
-                                }}
-                                onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.08)'; }}
-                                onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; }}
-                            >
-                                {playing ? (
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
-                                ) : (
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: '2px' }}><path d="M8 5v14l11-7z"/></svg>
-                                )}
-                            </button>
-
-                            <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
-
-                            <label style={{
-                                position: 'absolute',
-                                top: '66px',
-                                left: '14px',
-                                display: 'flex',
-                                alignItems: 'center',
-                                gap: '8px',
-                                padding: '8px 14px',
-                                borderRadius: '999px',
-                                background: showPhaseLabels ? 'var(--lab-ink)' : 'var(--lab-bg)',
-                                border: `1px solid ${showPhaseLabels ? 'var(--lab-ink)' : 'var(--lab-line-strong)'}`,
-                                color: showPhaseLabels ? 'var(--lab-bg)' : 'var(--lab-ink)',
-                                fontFamily: 'Poppins, sans-serif',
-                                fontSize: '0.8rem',
-                                fontWeight: 600,
-                                cursor: 'pointer',
-                                userSelect: 'none',
-                                boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
-                                transition: 'all 0.2s',
-                                zIndex: 5
-                            }}>
-                                <input
-                                    type="checkbox"
-                                    checked={showPhaseLabels}
-                                    onChange={(e) => setShowPhaseLabels(e.target.checked)}
-                                    style={{ width: '14px', height: '14px', accentColor: 'var(--lab-accent)', cursor: 'pointer', margin: 0 }}
-                                />
-                                Visa fasnamn
-                            </label>
-
-                            {isFullscreen && (
-                                <div style={{
-                                    position: 'absolute',
-                                    top: '24px',
-                                    right: '24px',
-                                    width: '220px',
-                                    padding: '14px',
-                                    borderRadius: '14px',
-                                    background: 'rgba(15, 23, 42, 0.75)',
-                                    backdropFilter: 'blur(8px)',
-                                    WebkitBackdropFilter: 'blur(8px)',
-                                    border: '1px solid rgba(56, 189, 248, 0.25)',
-                                    boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
-                                    display: 'flex',
-                                    flexDirection: 'column',
-                                    alignItems: 'center',
-                                    zIndex: 5
-                                }}>
-                                    <p style={{ fontFamily: 'Poppins, sans-serif', color: '#94a3b8', fontSize: '0.85rem', fontWeight: 600, marginBottom: '8px' }}>
-                                        Vy från jorden
-                                    </p>
-                                    <div style={{ width: '180px', aspectRatio: '1', position: 'relative' }}>
-                                        <canvas ref={moonViewFsRef} style={{ width: '100%', height: '100%', borderRadius: '12px' }} />
+                            <div ref={(el) => { etik.current.jord = el; }} className="scen-etikett">Jorden</div>
+                            <div ref={(el) => { etik.current.sol = el; }} className="scen-etikett sol">Solljus</div>
+                            <div ref={(el) => { etik.current.skugga = el; }} className="scen-etikett skugga">Jordens skugga</div>
+                            <div className="vy-jord">
+                                <div className="vy-rubrik">{soder ? 'Från Australien' : 'Från Sverige'}</div>
+                                {dolt ? (
+                                    <div className="vy-dold">
+                                        <p>Vilken fas har månen, sedd från Sverige?</p>
+                                        {prov.val.map((k) => <button key={k} onClick={() => svara(k)}>{FASER[k].namn}</button>)}
                                     </div>
-                                    <p style={{
-                                        fontFamily: 'Poppins, sans-serif',
-                                        color: '#38bdf8',
-                                        fontSize: '1rem',
-                                        fontWeight: 700,
-                                        marginTop: '10px',
-                                        textAlign: 'center'
-                                    }}>
-                                        {currentPhase.name}
-                                    </p>
-                                    <p style={{
-                                        fontFamily: 'Poppins, sans-serif',
-                                        color: '#94a3b8',
-                                        fontSize: '0.72rem',
-                                        textAlign: 'center',
-                                        marginTop: '4px',
-                                        lineHeight: 1.4
-                                    }}>
-                                        {currentPhase.desc}
-                                    </p>
-                                </div>
+                                ) : (
+                                    <div className="vy-text">
+                                        {prov && <span className="belyst">{prov.svar === prov.ratt ? 'Rätt! ' : 'Nej, det är: '}{poang.ratt} av {poang.av} rätt</span>}
+                                        <strong>{FASER[nr].namn}</strong>
+                                        <span>{FASER[nr].vad} </span>
+                                        <span className="belyst" style={{ whiteSpace: 'nowrap' }}>{belyst}&nbsp;% belyst</span>
+                                        {prov && <div><button className="vy-nasta" onClick={nyGissning}>Nästa</button></div>}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                        {!webgl && <p style={{ color: '#fff', padding: 80 }}>Simuleringen kräver WebGL, som inte är påslaget i den här webbläsaren.</p>}
+                        <button className="fs-btn" onClick={vaxlaHelskarm} aria-label="Fullskärm" title={helskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                            {helskarm ? (
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
+                                </svg>
+                            ) : (
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
+                                </svg>
                             )}
-                        </div>
-
-                        <div className="glass-card p-4 sim-side" style={{ width: '280px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                            {/* Vy från jorden */}
-                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-                                <p style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink-soft)', fontSize: '0.9rem', fontWeight: 600, marginBottom: '8px' }}>
-                                    Vy från jorden
-                                </p>
-                                <div style={{ width: '180px', aspectRatio: '1', position: 'relative' }}>
-                                    <canvas ref={moonViewRef} style={{ width: '100%', height: '100%', borderRadius: '12px' }} />
-                                </div>
-                                <p style={{
-                                    fontFamily: 'Poppins, sans-serif',
-                                    color: 'var(--lab-accent-2)',
-                                    fontSize: '1.05rem',
-                                    fontWeight: 700,
-                                    marginTop: '10px',
-                                    textAlign: 'center'
-                                }}>
-                                    {currentPhase.name}
-                                </p>
-                                <p style={{
-                                    fontFamily: 'Poppins, sans-serif',
-                                    color: 'var(--lab-ink-soft)',
-                                    fontSize: '0.75rem',
-                                    textAlign: 'center',
-                                    marginTop: '4px',
-                                    lineHeight: 1.4
-                                }}>
-                                    {currentPhase.desc}
-                                </p>
-                            </div>
-
-                            {/* Hastighet */}
-                            <div style={{ borderTop: '1px solid rgba(100, 116, 139, 0.15)', paddingTop: '12px' }}>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                                    <span style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink-soft)', fontSize: '0.8rem' }}>Hastighet</span>
-                                    <span style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink)', fontSize: '0.8rem', fontWeight: 600 }}>{speed.toFixed(1).replace('.', ',')}×</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0.2"
-                                    max="5"
-                                    step="0.1"
-                                    value={speed}
-                                    onChange={(e) => setSpeed(parseFloat(e.target.value))}
-                                    style={{ width: '100%', accentColor: '#38bdf8' }}
-                                />
-                            </div>
-
-                            {/* Månens position */}
-                            <div>
-                                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                                    <span style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink-soft)', fontSize: '0.8rem' }}>Månens position</span>
-                                    <span style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink)', fontSize: '0.8rem', fontWeight: 600 }}>{Math.round(((angleDeg % 360) + 360) % 360)}°</span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0"
-                                    max="359"
-                                    step="1"
-                                    value={Math.round(((angleDeg % 360) + 360) % 360)}
-                                    onChange={(e) => handleAngleChange(parseFloat(e.target.value))}
-                                    style={{ width: '100%', accentColor: '#38bdf8' }}
-                                />
-                            </div>
-
-                            {/* Hoppa till fas */}
-                            <div>
-                                <p style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink-soft)', fontSize: '0.8rem', marginBottom: '6px' }}>
-                                    Hoppa till fas
-                                </p>
-                                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px', width: '100%' }}>
-                                    {PHASES.map((p) => (
-                                        <button
-                                            key={p.name}
-                                            className="control-btn"
-                                            onClick={() => jumpToPhase(p)}
-                                            style={{
-                                                padding: '5px 6px',
-                                                fontSize: '0.7rem',
-                                                background: currentPhase.name === p.name ? 'rgba(56, 189, 248, 0.15)' : 'rgba(100, 116, 139, 0.08)',
-                                                color: currentPhase.name === p.name ? 'var(--lab-accent-2)' : 'var(--lab-ink-soft)',
-                                                border: `1px solid ${currentPhase.name === p.name ? 'rgba(56, 189, 248, 0.3)' : 'rgba(100, 116, 139, 0.15)'}`,
-                                            }}
-                                        >
-                                            {p.name}
-                                        </button>
-                                    ))}
+                        </button>
+                        {!oppen && (
+                            <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+                            </button>
+                        )}
+                        {oppen && (
+                            <div className="scene-toggles">
+                                <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+                                </button>
+                                <div className="st-title">Visa</div>
+                                <label><input type="checkbox" checked={visa.namn} onChange={() => kryss('namn')} /><span>Fasernas namn</span></label>
+                                <label><input type="checkbox" checked={visa.sida} onChange={() => kryss('sida')} /><span>Halvan vi ser (blå ring)</span></label>
+                                <label><input type="checkbox" checked={visa.skugga} onChange={vaxlaSkugga} /><span>Jordens skugga</span></label>
+                                <div className="st-title st-group">Månen sedd från</div>
+                                <label><input type="radio" name="plats" checked={!soder} onChange={() => setSoder(false)} /><span>Sverige</span></label>
+                                <label><input type="radio" name="plats" checked={soder} onChange={() => setSoder(true)} /><span>Australien</span></label>
+                                <div className="st-actions">
+                                    <button className="btn-toggle" onClick={() => vy(0)}>Banan uppifrån</button>
+                                    <button className="btn-toggle" onClick={() => vy(1.36)}>Banan från sidan</button>
+                                    {helskarm && !dolt && <div className="st-sliders"><DygnRad dygn={dygn} setDygn={flytta} kompakt /></div>}
+                                    {helskarm && spelKnapp}
+                                    {helskarm && gissaKnapp}
                                 </div>
                             </div>
-                        </div>
+                        )}
                     </div>
 
-                    {/* Explanation */}
-                    <div className="glass-card p-6" style={{ marginTop: '16px' }}>
-                        <h3 style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink)', fontSize: '1.2rem', fontWeight: 600, marginBottom: '12px' }}>
-                            Hur uppstår månens faser?
-                        </h3>
-                        <div style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink-soft)', fontSize: '0.95rem', lineHeight: 1.7 }}>
-                            <p style={{ marginBottom: '10px' }}>
-                                Månen kretsar runt jorden med en periodtid på cirka <strong style={{ color: 'var(--lab-accent-2)' }}>29,5 dygn</strong> (en synodisk månad).
-                                Eftersom månen inte har eget ljus ser vi bara den del som belyses av solen.
-                            </p>
-                            <p style={{ marginBottom: '10px' }}>
-                                Vid <strong style={{ color: 'var(--lab-accent-2)' }}>nymåne</strong> befinner sig månen mellan jorden och solen, och den belysta sidan är vänd
-                                bort från oss. Vid <strong style={{ color: 'var(--lab-accent-2)' }}>fullmåne</strong> är jorden mellan solen och månen, och hela den synliga sidan
-                                är upplyst.
-                            </p>
-                            <p>
-                                Under den <strong style={{ color: 'var(--lab-accent-2)' }}>vaxande</strong> fasen (nymåne till fullmåne) växer den belysta delen från höger.
-                                Under den <strong style={{ color: 'var(--lab-accent-2)' }}>avtagande</strong> fasen (fullmåne till nymåne) minskar ljuset från höger.
-                                Detta gäller sett från norra halvklotet.
-                            </p>
+                    <div className="panel mt-4">
+                        <div className="rad-reglage">
+                            {spelKnapp}
+                            {!dolt && <DygnRad dygn={dygn} setDygn={flytta} />}
+                            {gissaKnapp}
                         </div>
+                        {!dolt && (
+                            <div className="fasknappar bara-sidan">
+                                {FASER.map((f, i) => (
+                                    <button key={i} className={i === nr ? 'active' : ''} onClick={() => flytta(i / 8 * MANAD)}><FasIkon nr={i} />{f.namn}</button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="panel mt-4 bara-sidan" style={{ lineHeight: 1.65 }}>
+                        <h2 style={{ fontSize: 20, fontWeight: 700, marginBottom: 8 }}>Varför har månen faser?</h2>
+                        <p>Månen har inget eget ljus. Solen lyser upp den halva som är vänd mot solen, och från jorden ser vi den
+                            halva som är vänd mot oss. Den blå ringen visar gränsen för den halva vi ser. Hur mycket av den som är
+                            belyst beror på var i banan månen är.</p>
+                        <p className="mt-3"><strong>Faserna beror inte på jordens skugga.</strong> Visa skuggan och flytta månen till fullmåne. För det
+                            mesta passerar månen ovanför eller under skuggan, eftersom månens bana lutar mot jordens bana. Bara
+                            en eller ett par gånger om året, och vissa år inte alls, hamnar månen i skuggan. Då blir det månförmörkelse. I simuleringen är
+                            lutningen 20° när skuggan visas. I verkligheten är den ungefär 5°, men då ligger månen också mycket
+                            längre bort.</p>
+                        <p className="mt-3">Storlekarna och avstånden är inte skalenliga. I rätt skala skulle det rymmas 30 jordklot i rad
+                            mellan jorden och månen. Läs mer i genomgången <a className="artikel-lank" href="katalog.html?id=fy2-5.3">Månens faser och förmörkelser</a>.</p>
                     </div>
                 </div>
             );
         };
 
-        const container = document.getElementById('root');
-        const root = ReactDOM.createRoot(container);
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>
     <script src="section-nav.js"></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->

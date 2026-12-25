@@ -98,7 +98,7 @@
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Minustecknet betyder motsatt']],
       [['riktning. Krafterna verkar på']],
-      [['två OLIKA föremål.']]
+      [['två olika föremål.']]
     ]));
     T.str('C) A på B och B på A: lika stora, motriktade',
           padL, y, null, 0.62);
@@ -270,7 +270,7 @@
 
     var y = 430;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Bara en kraft som verkar PÅ']],
+      [['Bara en kraft som verkar på']],
       [['simmaren kan driva henne framåt.']]
     ]));
     T.str('Newtons tredje lag', padL, y, null, 0.62);
@@ -367,7 +367,7 @@
 
     y += 1.5 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - 0.6 * F), bw, [
-      [['Det som skiljer är verkan.']],
+      [['Det som skiljer är vad som händer.']],
       [['Accelerationen beror på massan.']]
     ]));
     T.str('Newtons andra lag', padL, y, null, 0.62);
@@ -400,9 +400,9 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 5: dragkampen avgörs av friktionen ----
+  /* ---- Uppgift 5: dragkampen avgörs av kraften från marken ----
    * Lag A drar lag B mot sig (åt vänster). Spännkraften är lika stor vid
-   * båda lagen; F_fA är större än F_S och F_fB mindre, så båda lagen
+   * båda lagen; F_A från marken är större än F_S och F_B mindre, så båda lagen
    * accelererar åt vänster. */
   reg(5, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
@@ -418,21 +418,16 @@
       T.line([X(113), yG - 78], [m ? hB : hA, yR]);      /* armarna */
     }
 
-    T.tanke(T.figurBubble(292, [
-      [['Ritar dragkampen. Lag A till']],
-      [['vänster vinner och drar lag B']],
-      [['mot sig.']]
-    ], 330));
+    /* uppgiftens figur står färdig från början */
+    V.forritad(T, function () {
     T.line([60, yG], [450, yG]);
     T.hatch([450, yG], [60, yG], 16);
     T.line([hA, yR], [hB, yR]);                           /* repet */
-    T.pause(150);
     lag(false);
     T.lbl('lag A', 110, yG + 34);
-    T.pause(150);
     lag(true);
     T.lbl('lag B', 370, yG + 34);
-    T.stepEnd();
+    });
 
     T.tanke(T.figurBubble(292, [
       [['Repet drar lika hårt i båda']],
@@ -446,20 +441,22 @@
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
-      [['Marken håller emot med friktion.']],
-      [['Mot lag A är den större.']]
+      [['Lagen trycker mot marken, och']],
+      [['marken trycker tillbaka. Kraften']],
+      [['på lag A är större.']]
     ], 330));
     T.arrow([143, yG - 3], [73, yG - 3], BLUE);
-    T.lbl('F_f_A', 67 - T.lblW('F_f_A'), yG - 8, BLUE);
+    T.lbl('F_A', 67 - T.lblW('F_A'), yG - 8, BLUE);
     T.pause(150);
     T.arrow([387, yG - 3], [417, yG - 3], BLUE);
-    T.lbl('F_f_B', 423, yG - 8, BLUE);
+    T.lbl('F_B', 423, yG - 8, BLUE);
     T.stepEnd();
 
     var y = 440;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Drog repet hårdare åt ena hållet']],
-      [['skulle repet självt accelerera.']]
+      [['Repets massa är nästan noll. Då']],
+      [['är den resulterande kraften på']],
+      [['repet också nästan noll.']]
     ]));
     T.str('Spännkraften i repet', padL, y, null, 0.62);
     T.pause(300);
@@ -470,16 +467,16 @@
     y += 1.5 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - 0.6 * F), bw, [
       [['Den enda andra kraften i sidled']],
-      [['är friktionen mot marken. Den']],
+      [['är kraften från marken. Den']],
       [['avgör.']]
     ]));
-    T.str('F_f_A>F_f_B ⇒ lag A vinner', padL, y, null, 0.62);
+    T.str('F_A>F_B ⇒ lag A vinner', padL, y, null, 0.62);
     T.stepEnd();
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Tunga lag med bra skor brukar']],
-      [['vinna dragkamper. Rimligt!']]
+      [['Skor med bra grepp hjälper i en']],
+      [['dragkamp. Rimligt!']]
     ]));
     T.underline(T.str('Svar: Alternativ B', padL, y), y);
     T.stepEnd();
@@ -580,11 +577,13 @@
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Astrid är lättare än Bo och får']],
-      [['större acceleration, åt andra']],
+      [['Astrid har mindre massa än Bo och']],
+      [['får större acceleration, åt andra']],
       [['hållet. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 1,6 m/s^2', padL, y), y);
+    T.str('Svar: 1,6 m/s^2 åt motsatt håll', padL, y);
+    y += 1.6 * F;
+    T.underline(T.str('mot Bos acceleration', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -598,6 +597,8 @@
     var adv = 1.7 * F, bw = 292;
     var xS = 150, xA = 320, yA = 250, L = 54;
 
+    T.str('a)', padL, 60);
+    T.stepEnd();
     T.tanke(T.figurBubble(292, [
       [['Ritar stationen med luftslussen,']],
       [['astronauten och verktygslådan.']]
@@ -642,7 +643,7 @@
       [['från vila. Farten efteråt är']],
       [['accelerationen gånger tiden.']]
     ]));
-    T.str('a) Hon accelererar under kastet', padL, y, null, 0.62);
+    T.str('Hon accelererar från vila under kastet', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     T.str('v=a·Δt', padL, y);
@@ -651,7 +652,7 @@
     y += adv + 2.0 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
       [['Accelerationen ger Newtons andra']],
-      [['lag: lådans motkraft delat med']],
+      [['lag: kraften från lådan delat med']],
       [['hennes massa.']]
     ]));
     var klam = valueBracket(T.acts, [
@@ -680,13 +681,16 @@
     T.stepEnd();
 
     /* ---- b) tiden tillbaka ---- */
-    y += adv + 2.0 * F;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Efter kastet verkar inga krafter.']],
+    y += 2.8 * F;
+    T.str('b)', padL, y);
+    T.stepEnd();
+    y += 2.0 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - 0.5 * F), bw, [
+      [['Nu påverkar lådan henne inte mer.']],
       [['Enligt Newtons första lag glider']],
       [['hon med konstant fart.']]
     ]));
-    T.str('b) Konstant fart tillbaka till slussen', padL, y, null, 0.62);
+    T.str('Konstant fart tillbaka till slussen', padL, y, null, 0.62);
     T.pause(300);
     y += 2.5 * F;
     T.fracH('s', 'v', T.str('s=v·t⟺t=', padL, y), y);
@@ -696,7 +700,7 @@
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Farten tar jag från a).']]
     ]));
-    klam = valueBracket(T.acts, ['s=15 m', 'v=0,24 m/s (från a)'],
+    klam = valueBracket(T.acts, ['s=15 m', 'v=0,24 m/s'],
                         padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;

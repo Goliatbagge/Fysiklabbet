@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elektromagnetisk strålning — Fysiklabbet</title>
-    <meta name="description" content="Spektrumet från radiovågor till gammastrålning.">
+    <title>Det elektromagnetiska spektrumet — Fysiklabbet</title>
+    <meta name="description" content="Dra i det elektromagnetiska spektrumet från radiovågor till gammastrålning och se vågen ändras: det elektriska och det magnetiska fältet, våglängden, frekvensen och färgen som ögat ser. Ändra amplituden och se intensiteten.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-em-stralning.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
-    <meta property="og:title" content="Elektromagnetisk strålning — Fysik nivå 2">
-    <meta property="og:description" content="Spektrumet från radiovågor till gammastrålning.">
+    <meta property="og:title" content="Det elektromagnetiska spektrumet — Fysik nivå 2">
+    <meta property="og:description" content="Dra i det elektromagnetiska spektrumet från radiovågor till gammastrålning och se vågen ändras: det elektriska och det magnetiska fältet, våglängden, frekvensen och färgen som ögat ser. Ändra amplituden och se intensiteten.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-em-stralning.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Elektromagnetisk strålning — Fysik nivå 2">
-    <meta name="twitter:description" content="Spektrumet från radiovågor till gammastrålning.">
+    <meta name="twitter:title" content="Det elektromagnetiska spektrumet — Fysik nivå 2">
+    <meta name="twitter:description" content="Dra i det elektromagnetiska spektrumet från radiovågor till gammastrålning och se vågen ändras: det elektriska och det magnetiska fältet, våglängden, frekvensen och färgen som ögat ser. Ändra amplituden och se intensiteten.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -33,250 +33,125 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>(function () { var q = new URLSearchParams(location.search); if (q.has('embed')) document.documentElement.classList.add('embed-mode'); if (q.has('embed') && q.has('mini')) document.documentElement.classList.add('mini-mode'); })();</script>
     <style>
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        /* Mini-läge (?embed=1&mini=1): teorin i fy2-4.1 visar bara scenen med reglagen i rutan */
+        html.mini-mode .min-h-screen { padding: 0 !important; }
+        html.mini-mode .max-w-6xl { max-width: none; padding-top: 0 !important; }
+        html.mini-mode .max-w-6xl > :not(main) { display: none !important; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) { height: 620px; }
+        html.mini-mode main > .order-2, html.mini-mode .lab-lang-rad { display: none !important; }
+        .dark-container { background: transparent; }
         .glass-card {
-            background: rgba(15, 23, 42, 0.85);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 16px;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .glass-card-inner {
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(56, 189, 248, 0.1);
-            border-radius: 12px;
-        }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
-        }
-        .page-wrapper {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-            min-height: 100vh;
-        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
 
-        /* Knob styles */
-        .knob-container {
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            user-select: none;
-        }
-        .knob-svg {
-            cursor: grab;
-            filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.4));
-            transition: filter 0.2s;
-        }
-        .knob-svg:active {
-            cursor: grabbing;
-            filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.7));
-        }
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
 
-        /* Spectrum bar */
-        .spectrum-bar-wrapper {
+        .scene-wrap {
             position: relative;
             width: 100%;
-        }
-        .spectrum-indicator {
-            position: absolute;
-            top: -8px;
-            width: 3px;
-            height: calc(100% + 16px);
-            background: white;
-            border-radius: 2px;
-            box-shadow: 0 0 8px rgba(255,255,255,0.9);
-            transform: translateX(-50%);
-            pointer-events: none;
-            z-index: 2;
-        }
-        .spectrum-bar-interactive {
-            cursor: pointer;
-        }
-        .spectrum-bar-interactive:active {
-            cursor: grabbing;
-        }
-        .spectrum-indicator::before {
-            content: '';
-            position: absolute;
-            top: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 0;
-            border-left: 6px solid transparent;
-            border-right: 6px solid transparent;
-            border-top: 8px solid white;
-        }
-
-        /* Wave canvas */
-        .wave-canvas-wrap {
+            height: 560px;
             border-radius: 12px;
             overflow: hidden;
-            border: 1px solid rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: radial-gradient(ellipse at 50% 38%, #fbf7ef 0%, #f1e9da 60%, #e6dcc9 100%);
+            
         }
-
-        /* Ionizing warning */
-        @keyframes pulse-warning {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.75; transform: scale(1.04); }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0;
         }
-        .ionizing-warning {
-            animation: pulse-warning 1.8s ease-in-out infinite;
-        }
-
-        /* Radiation hazard symbol */
-        .hazard-symbol {
-            display: inline-block;
-        }
-
-        /* Display value cards */
-        .value-card {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 10px;
-            padding: 14px 18px;
-            min-width: 0;
-        }
-        .value-label {
-            font-size: 0.72rem;
-            color: #94a3b8;
-            font-family: 'Poppins', sans-serif;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 2px;
-        }
-        .value-number {
-            font-size: 1.35rem;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            color: #e2e8f0;
-            white-space: nowrap;
-        }
-        .value-number span.unit {
-            font-size: 0.95rem;
-            font-weight: 400;
-            color: #94a3b8;
-            margin-left: 3px;
-        }
-
-        /* Region badge */
-        .region-badge {
-            display: inline-block;
-            padding: 6px 18px;
-            border-radius: 99px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            border: 2px solid transparent;
-            transition: all 0.3s ease;
-        }
-
-        /* Explanation */
-        .formula-box {
-            background: rgba(56, 189, 248, 0.07);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 8px;
-            padding: 10px 16px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.95rem;
-        }
-
-        /* Visible light zoom button */
-        .visible-zoom-btn {
-            position: absolute;
-            transform: translateX(-50%);
-            top: -36px;
-            padding: 3px 12px;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 600;
-            color: #e2e8f0;
-            background: linear-gradient(to right, #6d28d9, #2563eb, #16a34a, #ca8a04, #dc2626);
-            border: 1px solid rgba(255,255,255,0.3);
-            cursor: pointer;
-            white-space: nowrap;
-            transition: all 0.2s;
-            z-index: 5;
-        }
-        .visible-zoom-btn:hover {
-            transform: translateX(-50%) scale(1.05);
-            box-shadow: 0 0 16px rgba(255,255,255,0.3);
-        }
-
-        /* Back button */
-        .back-to-full-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 16px;
-            border-radius: 8px;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 600;
-            color: #94a3b8;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .back-to-full-btn:hover {
-            color: #e2e8f0;
-            border-color: rgba(56, 189, 248, 0.5);
-            background: rgba(15, 23, 42, 0.8);
-        }
-
-        /* Visible color labels */
-        .visible-color-label {
-            position: absolute;
-            bottom: -22px;
-            transform: translateX(-50%);
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.62rem;
-            white-space: nowrap;
-            pointer-events: none;
-        }
-
-        /* Mobil (≤600 px): stapla spalterna, ge chipen egen rad, gles ut bandetiketter */
+        .tre-mount { position: absolute; inset: 0; }
+        .tre-mount > canvas { display: block; width: 100%; height: 100%; outline: none; }
+        /* Mobil: scenen ligger i flödet med egen höjd, både i normalläge och
+           i fullskärm, så att sim-dock.js kan docka verktygen UNDER den
+           (CLAUDE.md, fälla 5 under "Mobil (≤600px)"). */
         @media (max-width: 600px) {
-            .em-main-grid { grid-template-columns: 1fr !important; }
-            .em-values { grid-template-columns: 1fr !important; }
-            /* "Synligt ljus"-chipen sitter 36 px ovanför spektrumbalken —
-               ge rubriken extra marginal så chipen inte hamnar på den */
-            .em-spectrum-card h2 { margin-bottom: 52px !important; }
-            /* Bandetiketter under spektrumet: rotera snett nedåt så de inte mosas */
-            .region-ticks { height: 64px !important; }
-            .region-tick {
-                transform: rotate(55deg) !important;
-                transform-origin: left top;
-                font-size: 0.58rem !important;
+            body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 440px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .tre-mount {
+                position: sticky; inset: auto; top: 0; z-index: 2;
+                flex: 0 0 auto; width: 100%; height: 52vh;
             }
         }
 
-        /* Fullskärmsscen: transparent wrapper i normalläge (sidans utseende
-           behålls), mörk yta + vertikal skroll i fullskärm */
-        body.lab-sim .scene-wrap.em-scen {
-            background: transparent;
-            box-shadow: none;
-            overflow: visible;
+        .scene-info {
+            position: absolute; top: 14px; left: 66px; z-index: 5; display: flex; gap: 22px; pointer-events: none;
         }
-        body.lab-sim .scene-wrap.em-scen:fullscreen,
-        body.lab-sim .scene-wrap.em-scen:-webkit-full-screen {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-            overflow-y: auto;
-            padding: 20px 20px 28px;
+        .scene-info > div { display: flex; flex-direction: column; }
+        @media (max-width: 600px) {
+            .scene-info { gap: 8px 18px; flex-wrap: wrap; padding: 4px 14px !important; }
         }
+        .scene-info .si-lbl { font-size: 10px; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .scene-info .si-val { font-size: 16px; font-weight: 700;
+            color: var(--lab-ink, #0f1620); }
 
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 7px; }
-        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.15); }
-        ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.25); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.45); }
+
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
+            max-width: 236px;
+        }
+        .scene-toggles .st-title {
+            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
+        }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles input[type="checkbox"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles .st-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin: 0 3px; }
+        .scene-toggles .st-actions { display: flex; flex-direction: column; gap: 7px; margin-top: 9px; }
+
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease; font-size: 14px;
+        }
+        .btn-toggle:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .ex-rad { display: flex; flex-wrap: wrap; gap: 5px; }
+        .ex-knapp { background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 7px;
+                    padding: 5px 9px; font-size: 13px; font-weight: 600; color: var(--lab-ink); cursor: pointer; }
+        .ex-knapp:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .ex-knapp.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .scene-toggles.stor { width: 250px; max-width: 250px; }
+        .scene-toggles.stor .ex-knapp { font-size: 12px; padding: 4px 7px; }
+
+
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
-<body class="bg-slate-950 lab-sim">
-
+<body class="lab-sim">
     <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
@@ -348,1069 +223,606 @@
         </div>
     </div>
 
-<div class="page-wrapper">
-    <div style="max-width:1100px;margin:0 auto;padding:28px 20px 60px;">
+    <div id="root"></div>
 
-        <!-- Breadcrumb -->
-        <nav style="margin-bottom:20px;font-family:'Poppins',sans-serif;font-size:0.82rem;color:#64748b;">
-            <a href="index.html" style="color:#38bdf8;text-decoration:none;">Hem</a>
-            <span style="margin:0 7px;">/</span>
-            <a href="fysik2.html" style="color:#38bdf8;text-decoration:none;">Fysik nivå 2</a>
-            <span style="margin:0 7px;">/</span>
-            <span style="color:#94a3b8;">Elektromagnetisk strålning</span>
-        </nav>
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
 
-        <!-- Title -->
-        <div style="margin-bottom:30px;">
-            <h1 class="glow-text" style="font-family:'Poppins',sans-serif;font-size:2rem;font-weight:700;color:#e2e8f0;margin-bottom:8px;">
-                Elektromagnetisk strålning
-            </h1>
-            <p style="font-family:'Poppins',sans-serif;font-size:0.97rem;color:#94a3b8;max-width:680px;line-height:1.65;">
-                Vrid ratten för att utforska det elektromagnetiska spektrumet — från kilometerlånga radiovågor till de kortaste gammastrålarna. Se hur våglängd, frekvens och fotonenergi hänger samman.
-            </p>
-        </div>
+        // ─────────────────────────────────────────────────────────────────
+        // Det elektromagnetiska spektrumet (fy2-4.1), omgjord 2026-12-24.
+        //
+        // En svängande laddning sänder ut en elektromagnetisk våg. Det
+        // elektriska fältet svänger lodrätt och det magnetiska vågrätt,
+        // vinkelrätt mot varandra och i fas. Under vågen ligger hela
+        // spektrumet på en logaritmisk skala, där eleven drar en markör,
+        // och ovanför det en förstoring av det synliga ljuset.
+        //
+        // Beteckningar som i genomgången: f = c/λ, c = 2,998 · 10⁸ m/s.
+        // Gränserna mellan områdena är samma som i genomgångens tabeller.
+        //
+        // Riktningarna: vågen går åt höger (x), E uppåt (y), och då är
+        // B = k × E riktat mot betraktaren (z), i bilden snett nedåt vänster.
+        // Fältet vid laddningen följer laddningens läge (positiv laddning:
+        // E är motriktat accelerationen, som i en harmonisk svängning är
+        // motriktad läget).
+        //
+        // Vågen ritas inte i skala: våglängden på skärmen krymper jämnt
+        // längs hela spektrumet. Farten på skärmen är densamma hela tiden,
+        // så en kortare våg svänger fler gånger per sekund.
+        // ─────────────────────────────────────────────────────────────────
 
-        <div id="root"></div>
+        const C = 2.998e8;
+        const LOGMAX = 3, LOGMIN = -14;          // 1 km till 0,01 pm
+        const AMIN = 0.5, AMAX = 2;
+        const COL = {
+            ink: '#0f1620', muted: '#5a6170',
+            E: '#2563c9', B: '#a8328f', laddning: '#c0392b',
+        };
+        const OMR = [
+            { id: 'radio', namn: 'Radiovågor', kort: 'Radio', till: 3, fran: 0, farg: '#cfdbe6' },
+            { id: 'mikro', namn: 'Mikrovågor', kort: 'Mikro', till: 0, fran: -3, farg: '#dcd6e8' },
+            { id: 'ir', namn: 'Infrarött', kort: 'Infrarött', till: -3, fran: Math.log10(7e-7), farg: '#edd0c6' },
+            { id: 'synligt', namn: 'Synligt ljus', kort: '', till: Math.log10(7e-7), fran: Math.log10(4e-7) },
+            { id: 'uv', namn: 'Ultraviolett', kort: 'UV', till: Math.log10(4e-7), fran: -8, farg: '#d9cbe9' },
+            { id: 'rontgen', namn: 'Röntgen', kort: 'Röntgen', till: -8, fran: -11, farg: '#cde0d8' },
+            { id: 'gamma', namn: 'Gamma', kort: 'Gamma', till: -11, fran: LOGMIN, farg: '#e6dfb8' },
+        ];
+        const LANGNAMN = { radio: 'radiovågor', mikro: 'mikrovågor', ir: 'infraröd strålning', synligt: 'synligt ljus',
+                           uv: 'ultraviolett strålning', rontgen: 'röntgenstrålning', gamma: 'gammastrålning' };
+        const omrade = (lam) => {
+            const l = Math.log10(lam);
+            return OMR.find(o => l >= o.fran - 1e-9) || OMR[OMR.length - 1];
+        };
+        const FARGNAMN = [[625, 'rött'], [590, 'orange'], [565, 'gult'], [520, 'grönt'], [480, 'blågrönt'], [435, 'blått'], [0, 'violett']];
+        const fargnamn = (nm) => FARGNAMN.find(([g]) => nm >= g)[1];
 
-    </div>
-</div>
+        // Ungefärlig skärmfärg för en våglängd (Brutons styckvis linjära modell)
+        const nmFarg = (nm) => {
+            let r = 0, g = 0, b = 0;
+            if (nm < 440) { r = (440 - nm) / 60; b = 1; }
+            else if (nm < 490) { g = (nm - 440) / 50; b = 1; }
+            else if (nm < 510) { g = 1; b = (510 - nm) / 20; }
+            else if (nm < 580) { r = (nm - 510) / 70; g = 1; }
+            else if (nm < 645) { r = 1; g = (645 - nm) / 65; }
+            else r = 1;
+            const s = nm < 420 ? 0.45 + 0.55 * (nm - 380) / 40 : nm > 645 ? 0.62 + 0.38 * (700 - nm) / 55 : 1;
+            return [r, g, b].map(v => Math.round(255 * Math.pow(Math.max(0, v * s), 1.2)));
+        };
+        const rgb = (a, al) => `rgba(${a[0]},${a[1]},${a[2]},${al == null ? 1 : al})`;
 
-<footer class="footer">
-    <p>&copy; 2025 Fysiklabbet. Skapad av <a class="lab-skapare" href="om.html">Sam Skoglund</a> för gymnasieelever.</p>
-</footer>
+        // ── Talformatering ──
+        const komma = (s) => (parseFloat(s) === 0 ? '0' : s.replace('.', ',').replace('-', '−'));
+        const v3 = (x) => { const s = Number(x.toPrecision(3)); return komma(s >= 100 ? s.toFixed(0) : s >= 10 ? s.toFixed(1) : s.toFixed(2)); };
+        const fmtLam = (lam) => {
+            const l = parseFloat(lam.toPrecision(3));
+            const u = l >= 1000 ? [1e3, 'km'] : l >= 1 ? [1, 'm'] : l >= 0.01 ? [1e-2, 'cm'] : l >= 1e-3 ? [1e-3, 'mm'] : l >= 1e-6 ? [1e-6, 'µm'] : l >= 1e-9 ? [1e-9, 'nm'] : [1e-12, 'pm'];
+            return `${v3(l / u[0])} ${u[1]}`;
+        };
+        const Tio = ({ x, enhet }) => {
+            let e = Math.floor(Math.log10(x)), m = Number((x / Math.pow(10, e)).toPrecision(3));
+            if (m >= 10) { m /= 10; e += 1; }
+            return <span style={{ whiteSpace: 'nowrap' }}>{komma(m.toFixed(2))} · 10<sup>{String(e).replace('-', '−')}</sup>{enhet ? ' ' + enhet : ''}</span>;
+        };
+        const Frek = ({ f }) => {
+            if (f >= 1e12) return <Tio x={f} enhet="Hz" />;
+            const u = f >= 1e9 ? [1e9, 'GHz'] : f >= 1e6 ? [1e6, 'MHz'] : [1e3, 'kHz'];
+            return <span style={{ whiteSpace: 'nowrap' }}>{v3(f / u[0])} {u[1]}</span>;
+        };
 
-<script type="text/babel">
-const { useState, useRef, useEffect, useCallback, useMemo } = React;
+        // Något som är ungefär lika långt som våglängden
+        const JAMFOR = [[1000, 'tio fotbollsplaner'], [330, 'Eiffeltornet'], [100, 'en fotbollsplan'], [30, 'en blåval'], [12, 'en buss'], [4.5, 'en bil'],
+            [1.7, 'en vuxen människa'], [0.7, 'ett skrivbord'], [0.2, 'en hand'], [0.07, 'ett tändstickplån'], [0.015, 'en hasselnöt'], [0.004, 'en myra'], [0.0005, 'ett sandkorn'],
+            [7e-5, 'ett hårstrås tjocklek'], [7e-6, 'en röd blodkropp'], [1.5e-6, 'en bakterie'], [1e-7, 'ett virus'],
+            [8e-9, 'tjockleken på en cells yttre hinna'], [2e-9, 'bredden på en DNA-molekyl'], [2e-10, 'en atom'], [1e-14, 'en atomkärna']];
+        const jamfor = (lam) => {
+            const l = Math.log10(lam);
+            if (l < -10.4 && l > -13.4) return 'mycket mindre än en atom, men större än en atomkärna';
+            let b = JAMFOR[0], d = 99;
+            JAMFOR.forEach((j) => { const e = Math.abs(Math.log10(j[0]) - l); if (e < d) { d = e; b = j; } });
+            return b[1];
+        };
 
-// ── Physics constants ──────────────────────────────────────────────────────────
-const C_LIGHT   = 2.998e8;   // m/s
-const H_PLANCK  = 6.626e-34; // J·s
-const EV        = 1.602e-19; // J per eV
+        const EXEMPEL = [
+            ['FM-radio', 3.0], ['Mikrovågsugn', 0.122], ['Värme från kroppen', 9.4e-6], ['Röd laser', 650e-9],
+            ['Grön laser', 532e-9], ['Solens UV', 310e-9], ['Röntgenbild', 3.0e-11], ['Gamma från kobolt', 1.0e-12],
+        ];
 
-// ── Spectrum regions ───────────────────────────────────────────────────────────
-const REGIONS = [
-    { id: 'radio',   name: 'Radiovågor',             minLam: 1e-1,    maxLam: 1e6,    color: '#6366f1', textColor: '#4338ca' },
-    { id: 'micro',   name: 'Mikrovågor',              minLam: 1e-3,    maxLam: 1e-1,   color: '#8b5cf6', textColor: '#6d28d9' },
-    { id: 'ir',      name: 'Infraröd strålning',      minLam: 7e-7,    maxLam: 1e-3,   color: '#dc2626', textColor: '#b91c1c' },
-    { id: 'vis',     name: 'Synligt ljus',             minLam: 3.8e-7,  maxLam: 7e-7,   color: '#ffffff', textColor: '#0f1620' },
-    { id: 'uv',      name: 'Ultraviolett strålning',   minLam: 1e-8,    maxLam: 3.8e-7, color: '#7c3aed', textColor: '#7e22ce' },
-    { id: 'xray',    name: 'Röntgenstrålning',         minLam: 1e-11,   maxLam: 1e-8,   color: '#0ea5e9', textColor: '#0369a1' },
-    { id: 'gamma',   name: 'Gammastrålning',           minLam: 1e-16,   maxLam: 1e-11,  color: '#22c55e', textColor: '#15803d' },
-];
+        // ─────────────────────────────────────────────────────────────────
+        // Scenen (canvas)
+        // ─────────────────────────────────────────────────────────────────
+        const SIM = { lam: 532e-9, amp: 1, E: true, B: true, gar: true, reserv: 0, sattLam: null };
 
-// Log scale boundaries (metres)
-const LAM_MIN = 1e-16;  // 0.0001 pm (hard gamma)
-const LAM_MAX = 1e6;    // 1000 km (long radio)
-
-// Ionizing threshold
-const IONIZING_THRESHOLD = 1.25e-7; // ~125 nm (UV-C)
-
-// ── Helper: wavelength → normalised position [0,1] left = long λ, right = short λ ──
-// Bar goes left=radio (long λ) → right=gamma (short λ), i.e. increasing energy left→right
-function lamToPos(lam) {
-    const logMin = Math.log10(LAM_MIN);
-    const logMax = Math.log10(LAM_MAX);
-    // Invert: long λ (logMax) → 0 (left), short λ (logMin) → 1 (right)
-    return (logMax - Math.log10(lam)) / (logMax - logMin);
-}
-
-// ── Helper: format wavelength with best unit ─────────────────────────────────
-function formatWavelength(lamM) {
-    const fmt = (v, d = 2) => v.toFixed(d).replace('.', ',');
-    if (lamM >= 1000)        return { val: fmt(lamM / 1000),    unit: 'km' };
-    if (lamM >= 1)           return { val: fmt(lamM),           unit: 'm' };
-    if (lamM >= 1e-3)        return { val: fmt(lamM * 1e3),     unit: 'mm' };
-    if (lamM >= 1e-6)        return { val: fmt(lamM * 1e6),     unit: 'μm' };
-    if (lamM >= 1e-9)        return { val: fmt(lamM * 1e9),     unit: 'nm' };
-    if (lamM >= 1e-12)       return { val: fmt(lamM * 1e12),    unit: 'pm' };
-    return                        { val: fmt(lamM * 1e15, 1),   unit: 'fm' };
-}
-
-// ── Helper: format frequency ─────────────────────────────────────────────────
-function formatFrequency(freqHz) {
-    const fmt = (v, d = 3) => {
-        if (v >= 100) return v.toFixed(1).replace('.', ',');
-        if (v >= 10)  return v.toFixed(2).replace('.', ',');
-        return v.toFixed(d).replace('.', ',');
-    };
-    if (freqHz >= 1e18)  return { val: fmt(freqHz / 1e18), unit: 'EHz' };
-    if (freqHz >= 1e15)  return { val: fmt(freqHz / 1e15), unit: 'PHz' };
-    if (freqHz >= 1e12)  return { val: fmt(freqHz / 1e12), unit: 'THz' };
-    if (freqHz >= 1e9)   return { val: fmt(freqHz / 1e9),  unit: 'GHz' };
-    if (freqHz >= 1e6)   return { val: fmt(freqHz / 1e6),  unit: 'MHz' };
-    if (freqHz >= 1e3)   return { val: fmt(freqHz / 1e3),  unit: 'kHz' };
-    return                    { val: fmt(freqHz),           unit: 'Hz'  };
-}
-
-// ── Helper: format energy in eV ──────────────────────────────────────────────
-function formatEnergy(joules) {
-    const eV = joules / EV;
-    const fmt = (v, d = 3) => {
-        if (v >= 1000)  return v.toFixed(0).replace('.', ',');
-        if (v >= 10)    return v.toFixed(1).replace('.', ',');
-        return v.toFixed(d).replace('.', ',');
-    };
-    if (eV >= 1e6)   return { val: fmt(eV / 1e6), unit: 'MeV' };
-    if (eV >= 1e3)   return { val: fmt(eV / 1e3), unit: 'keV' };
-    if (eV >= 1)     return { val: fmt(eV),        unit: 'eV'  };
-    if (eV >= 1e-3)  return { val: fmt(eV * 1e3),  unit: 'meV' };
-    return                { val: fmt(eV * 1e6, 2), unit: 'μeV' };
-}
-
-// ── Helper: visible wavelength (nm) → RGB ────────────────────────────────────
-function visibleToRgb(lamM) {
-    const nm = lamM * 1e9;
-    let r = 0, g = 0, b = 0;
-    if      (nm >= 380 && nm < 440) { r = -(nm - 440)/(440-380); g = 0; b = 1; }
-    else if (nm >= 440 && nm < 490) { r = 0; g = (nm - 440)/(490-440); b = 1; }
-    else if (nm >= 490 && nm < 510) { r = 0; g = 1; b = -(nm - 510)/(510-490); }
-    else if (nm >= 510 && nm < 580) { r = (nm - 510)/(580-510); g = 1; b = 0; }
-    else if (nm >= 580 && nm < 645) { r = 1; g = -(nm - 645)/(645-580); b = 0; }
-    else if (nm >= 645 && nm <= 700){ r = 1; g = 0; b = 0; }
-    let factor = 1;
-    if      (nm >= 380 && nm < 420) factor = 0.3 + 0.7*(nm-380)/(420-380);
-    else if (nm >= 700 && nm <= 780) factor = 0.3 + 0.7*(780-nm)/(780-700);
-    r = Math.round(255 * Math.pow(r * factor, 0.8));
-    g = Math.round(255 * Math.pow(g * factor, 0.8));
-    b = Math.round(255 * Math.pow(b * factor, 0.8));
-    return `rgb(${r},${g},${b})`;
-}
-
-// ── Helper: get region for a wavelength ──────────────────────────────────────
-function getRegion(lamM) {
-    for (const r of REGIONS) {
-        if (lamM >= r.minLam && lamM <= r.maxLam) return r;
-    }
-    return REGIONS[REGIONS.length - 1];
-}
-
-// ── Radiation hazard SVG ──────────────────────────────────────────────────────
-function HazardSymbol({ size = 56 }) {
-    // Classic trefoil radiation hazard symbol
-    const r = size / 2;
-    return (
-        <svg width={size} height={size} viewBox="0 0 100 100" aria-label="Varningssymbol för joniserande strålning">
-            {/* Yellow background circle */}
-            <circle cx="50" cy="50" r="48" fill="#facc15" stroke="#1a1a1a" strokeWidth="3"/>
-            {/* Inner black circle */}
-            <circle cx="50" cy="50" r="13" fill="#1a1a1a"/>
-            {/* Three blades */}
-            {[0, 120, 240].map(deg => {
-                const rad = (deg - 90) * Math.PI / 180;
-                // blade as a path: inner radius 15, outer radius 40, sweep 60deg
-                const innerR = 15, outerR = 42;
-                const sweepStart = rad - (60 * Math.PI / 180) / 2;
-                const sweepEnd   = rad + (60 * Math.PI / 180) / 2;
-                const x1 = 50 + innerR * Math.cos(sweepStart);
-                const y1 = 50 + innerR * Math.sin(sweepStart);
-                const x2 = 50 + outerR * Math.cos(sweepStart);
-                const y2 = 50 + outerR * Math.sin(sweepStart);
-                const x3 = 50 + outerR * Math.cos(sweepEnd);
-                const y3 = 50 + outerR * Math.sin(sweepEnd);
-                const x4 = 50 + innerR * Math.cos(sweepEnd);
-                const y4 = 50 + innerR * Math.sin(sweepEnd);
-                const d = `M${x1},${y1} L${x2},${y2} A${outerR},${outerR} 0 0,1 ${x3},${y3} L${x4},${y4} A${innerR},${innerR} 0 0,0 ${x1},${y1} Z`;
-                return <path key={deg} d={d} fill="#1a1a1a"/>;
-            })}
-        </svg>
-    );
-}
-
-// ── Bar drag hook ────────────────────────────────────────────────────────────
-function useBarDrag(barRef, posToLam, onLamChange) {
-    const dragging = useRef(false);
-    const rafId = useRef(null);
-    const pendingLam = useRef(null);
-    const callbackRef = useRef(onLamChange);
-    const posToLamRef = useRef(posToLam);
-    callbackRef.current = onLamChange;
-    posToLamRef.current = posToLam;
-
-    const getPos = useCallback((e) => {
-        const bar = barRef.current;
-        if (!bar) return null;
-        const rect = bar.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-    }, [barRef]);
-
-    // Move the indicator element directly via DOM for instant feedback
-    const moveIndicator = useCallback((pos) => {
-        const bar = barRef.current;
-        if (!bar) return;
-        const indicator = bar.querySelector('.spectrum-indicator');
-        if (indicator) indicator.style.left = `${pos * 100}%`;
-    }, [barRef]);
-
-    const flush = useCallback(() => {
-        if (pendingLam.current !== null && callbackRef.current) {
-            callbackRef.current(pendingLam.current);
-            pendingLam.current = null;
+        function layout(W, H) {
+            const smal = W < 560;
+            const m = smal ? 12 : 26;
+            const barH = smal ? 30 : 34;
+            const yBar = H - 29 - barH;
+            const zoomH = smal ? 20 : 24;
+            const yZoom = yBar - (smal ? 34 : 40) - zoomH;
+            const x = (logl) => m + (LOGMAX - logl) / (LOGMAX - LOGMIN) * (W - 2 * m);
+            const xv = (x(Math.log10(7e-7)) + x(Math.log10(4e-7))) / 2;
+            const zw = smal ? W - 2 * m - 60 : 380;
+            const zx = Math.max(m + 4, Math.min(W - m - zw, xv - zw / 2));
+            return { smal, m, barH, yBar, zoomH, yZoom, x, zw, zx,
+                     invX: (px) => LOGMAX - (px - m) / (W - 2 * m) * (LOGMAX - LOGMIN),
+                     nmX: (nm) => zx + (700 - nm) / 300 * zw,
+                     invNm: (px) => 700 - (px - zx) / zw * 300 };
         }
-        rafId.current = null;
-    }, []);
 
-    const onMove = useCallback((e) => {
-        if (!dragging.current) return;
-        e.preventDefault();
-        const pos = getPos(e);
-        if (pos !== null) {
-            // Instant DOM update for the indicator
-            moveIndicator(pos);
-            pendingLam.current = posToLamRef.current(pos);
-            if (!rafId.current) {
-                rafId.current = requestAnimationFrame(flush);
-            }
+        function Scen() {
+            const ref = useRef(null);
+            useEffect(() => {
+                const el = ref.current;
+                const cv = document.createElement('canvas');
+                el.appendChild(cv);
+                const ctx = cv.getContext('2d');
+                let W = 10, H = 10, dpr = 1, raf = 0, senast = 0, fas = 0.9, regn = null, synlig = true, drar = null, hov = false;
+                const passa = () => {
+                    dpr = Math.min(2.5, window.devicePixelRatio || 1);
+                    W = Math.max(50, el.clientWidth); H = Math.max(50, el.clientHeight);
+                    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+                    cv.style.width = '100%'; cv.style.height = '100%';
+                    regn = null;
+                    rita();
+                };
+                const F = (px, v, it) => `${it ? 'italic ' : ''}${v || 500} ${px}px Poppins, sans-serif`;
+                const text = (t, x, y, o) => {
+                    o = o || {};
+                    ctx.font = F(o.px || 14, o.v, o.it); ctx.fillStyle = o.c || COL.ink;
+                    ctx.textAlign = o.a || 'left'; ctx.textBaseline = 'alphabetic';
+                    ctx.fillText(t, x, y);
+                };
+                const pilspets = (x, y, ang, s, c) => {
+                    ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(x, y);
+                    ctx.lineTo(x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42));
+                    ctx.lineTo(x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42));
+                    ctx.closePath(); ctx.fill();
+                };
+                const linje = (x0, y0, x1, y1, c, w) => { ctx.strokeStyle = c; ctx.lineWidth = w || 1; ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); };
+
+                function rita() {
+                    if (W < 200 || H < 200) return;
+                    const L = layout(W, H);
+                    const px = L.smal ? 13 : 15;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    ctx.clearRect(0, 0, W, H);
+                    const lam = SIM.lam, logl = Math.log10(lam);
+                    const andel = (LOGMAX - logl) / (LOGMAX - LOGMIN);
+
+                    // ── Vågen ──
+                    const topp = L.smal ? 30 : 84, bott = L.yZoom - (L.smal ? 36 : 42);   // λ-måttets text överst, fältens namn nederst
+                    const hR = bott - topp - 18, yc = topp + 18 + (hR - 14) / 2;
+                    const A1 = Math.min(82, ((hR - 14) / 2 - 14) / AMAX);
+                    const A = A1 * SIM.amp;
+                    const x0 = L.smal ? 24 : 52, x1 = W - (L.smal ? 16 : 34) - SIM.reserv;
+                    const xl = x1 - (L.smal ? 58 : 110);                 // här slutar vågen, sedan kommer färgrutan
+                    const langst = Math.max(40, Math.min(340, (xl - x0) * 0.72));
+                    const lpx = langst * Math.pow(24 / langst, andel);    // våglängden på skärmen
+                    const varde = (x) => Math.sin(fas - 2 * Math.PI * (x - x0) / lpx);
+                    const bx = -0.26, by = 0.46;                          // B:s riktning (mot betraktaren)
+
+                    // axeln
+                    linje(x0, yc, xl + 12, yc, COL.ink, 1.4);
+                    pilspets(xl + 20, yc, 0, 11, COL.ink);
+
+                    const steg = Math.max(5, Math.min(16, lpx / 12));
+                    const lob = (dx, dy, c, fyll, tecken) => {
+                        ctx.beginPath(); ctx.moveTo(x0, yc);
+                        for (let x = x0; x <= xl; x += 1) {
+                            let v = varde(x); if (tecken && v * tecken < 0) v = 0;
+                            ctx.lineTo(x + dx * A * v, yc + dy * A * v);
+                        }
+                        ctx.lineTo(xl, yc); ctx.closePath();
+                        ctx.fillStyle = fyll; ctx.fill();
+                        ctx.strokeStyle = c; ctx.lineWidth = 1; ctx.globalAlpha = 0.45;
+                        for (let x = x0; x <= xl; x += steg) {
+                            const v = varde(x); if (tecken && v * tecken < 0) continue;
+                            ctx.beginPath(); ctx.moveTo(x, yc); ctx.lineTo(x + dx * A * v, yc + dy * A * v); ctx.stroke();
+                        }
+                        ctx.globalAlpha = 1;
+                        ctx.lineWidth = lpx < 34 ? 1.6 : 2.4; ctx.lineJoin = 'round'; ctx.beginPath();
+                        let ner = false;
+                        for (let x = x0; x <= xl; x += 0.8) {
+                            const v = varde(x);
+                            if (tecken && v * tecken < 0) { ner = false; continue; }
+                            const X = x + dx * A * v, Y = yc + dy * A * v;
+                            if (ner) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+                            ner = true;
+                        }
+                        ctx.stroke();
+                    };
+                    if (SIM.B) lob(bx, by, COL.B, 'rgba(168,50,143,0.13)', -1);
+                    if (SIM.E) lob(0, -1, COL.E, 'rgba(37,99,201,0.13)', 0);
+                    if (SIM.B) lob(bx, by, COL.B, 'rgba(168,50,143,0.13)', 1);
+
+                    // laddningen som svänger
+                    const amp0 = Math.min(26, A1 * 0.5) * (0.6 + 0.4 * SIM.amp);
+                    const yq = yc - amp0 * Math.sin(fas), r = L.smal ? 8 : 10;
+                    linje(x0, yc - amp0 - r - 5, x0, yc + amp0 + r + 5, 'rgba(15,22,32,0.35)', 1.4);
+                    ctx.beginPath(); ctx.arc(x0, yq, r, 0, 7); ctx.fillStyle = COL.laddning; ctx.fill();
+                    linje(x0 - r * 0.5, yq, x0 + r * 0.5, yq, '#fff', 2); linje(x0, yq - r * 0.5, x0, yq + r * 0.5, '#fff', 2);
+
+                    // våglängden, mellan två toppar
+                    let xt = x0 + lpx * ((fas - Math.PI / 2) / (2 * Math.PI));
+                    xt = x0 + (((xt - x0) % lpx) + lpx) % lpx;
+                    if (xt + lpx > xl) xt = Math.max(x0, xl - lpx - 2);
+                    // måttet ligger still över vågens mitt, så att det går att läsa
+                    const ym = yc - A1 * AMAX - 8, mitt = (x0 + xl) / 2, ma = mitt - lpx / 2, mb = mitt + lpx / 2;
+                    linje(ma, ym - 6, ma, ym + 6, COL.ink, 1.2); linje(mb, ym - 6, mb, ym + 6, COL.ink, 1.2);
+                    if (lpx > 40) {
+                        linje(ma + 8, ym, mb - 8, ym, COL.ink, 1.3);
+                        pilspets(ma, ym, Math.PI, 9, COL.ink); pilspets(mb, ym, 0, 9, COL.ink);
+                    } else linje(ma, ym, mb, ym, COL.ink, 1.3);
+                    ctx.font = F(px + 1, 600, true); const wl = ctx.measureText('λ').width;
+                    const lt = ' = ' + fmtLam(lam); ctx.font = F(px + 1, 600); const wt = ctx.measureText(lt).width;
+                    const xs = mitt - (wl + wt) / 2;
+                    text('λ', xs, ym - 11, { px: px + 1, v: 600, it: true }); text(lt, xs + wl, ym - 11, { px: px + 1, v: 600 });
+
+                    // etiketter till fälten
+                    const yf = Math.min(bott, yc + A1 * AMAX + 26);
+                    if (SIM.E) text('elektriskt fält', L.m, yf, { px, v: 600, c: COL.E });
+                    if (SIM.B) { ctx.font = F(px, 600); const we = SIM.E ? ctx.measureText('elektriskt fält').width + 18 : 0;
+                        text('magnetiskt fält', L.m + we, yf, { px, v: 600, c: COL.B }); }
+
+                    // vad ögat ser
+                    const o = omrade(lam), nm = lam * 1e9;
+                    const rr = L.smal ? 19 : 32, cx = x1 - rr, cy = yc;
+                    text(L.smal ? 'Ögat ser' : 'Ögat ser', cx, cy - rr - (L.smal ? 12 : 17), { px: px - 1, a: 'center', c: COL.muted });
+                    if (o.id === 'synligt') {                             // skenet runt om växer med intensiteten
+                        const g = ctx.createRadialGradient(cx, cy, rr, cx, cy, rr * 1.45);
+                        const s = Math.min(1, 0.22 * SIM.amp * SIM.amp);
+                        g.addColorStop(0, rgb(nmFarg(nm), s)); g.addColorStop(1, rgb(nmFarg(nm), 0));
+                        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rr * 1.45, 0, 7); ctx.fill();
+                    }
+                    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7);
+                    ctx.fillStyle = o.id === 'synligt' ? '#1b2029' : '#e4dccb'; ctx.fill(); ctx.clip();
+                    if (o.id === 'synligt') {
+                        ctx.fillStyle = rgb(nmFarg(nm), Math.min(1, 0.22 + 0.62 * Math.pow(SIM.amp, 1.3))); ctx.fillRect(cx - rr, cy - rr, 2 * rr, 2 * rr);
+                    }
+                    ctx.restore();
+                    ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.5; ctx.stroke();
+                    text(o.id === 'synligt' ? fargnamn(nm) : 'inget', cx, cy + rr + (L.smal ? 20 : 28), { px, v: 600, a: 'center' });
+
+                    // ── Spektrumet ──
+                    const xr = L.x(OMR[3].till), xb = L.x(OMR[3].fran);
+                    // förstoringens sidor
+                    ctx.fillStyle = 'rgba(15,22,32,0.07)'; ctx.beginPath();
+                    ctx.moveTo(L.zx, L.yZoom + L.zoomH); ctx.lineTo(L.zx + L.zw, L.yZoom + L.zoomH); ctx.lineTo(xb, L.yBar); ctx.lineTo(xr, L.yBar); ctx.closePath(); ctx.fill();
+                    if (!regn) {
+                        regn = ctx.createLinearGradient(L.zx, 0, L.zx + L.zw, 0);
+                        for (let i = 0; i <= 60; i++) regn.addColorStop(i / 60, rgb(nmFarg(700 - 5 * i)));
+                    }
+                    ctx.fillStyle = regn; ctx.fillRect(L.zx, L.yZoom, L.zw, L.zoomH);
+                    ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.2; ctx.strokeRect(L.zx, L.yZoom, L.zw, L.zoomH);
+                    [700, 600, 500, 400].forEach((n) => {
+                        const X = L.nmX(n);
+                        linje(X, L.yZoom, X, L.yZoom - 5, COL.ink, 1.2);
+                        text(n + (n === 700 || n === 400 ? ' nm' : ''), X, L.yZoom - 9, { px: px - 1, a: 'center' });
+                    });
+                    OMR.forEach((q) => {
+                        const a = L.x(q.till), b = L.x(q.fran);
+                        if (q.farg) { ctx.fillStyle = q.farg; ctx.fillRect(a, L.yBar, b - a, L.barH); }
+                        else for (let X = a; X < b; X += 0.5) { ctx.fillStyle = rgb(nmFarg(Math.min(700, Math.max(400, Math.pow(10, L.invX(X)) * 1e9)))); ctx.fillRect(X, L.yBar, 1, L.barH); }
+                        if (q.kort) {
+                            let t = q.namn; ctx.font = F(px, 600);
+                            if (ctx.measureText(t).width > b - a - 6) t = q.id === 'ir' && b - a < 50 ? 'IR' : q.kort;
+                            let p2 = px; ctx.font = F(p2, 600);
+                            while (ctx.measureText(t).width > b - a - 2 && p2 > 8.5) { p2 -= 0.5; ctx.font = F(p2, 600); }
+                            text(t, (a + b) / 2, L.yBar + L.barH / 2 + p2 * 0.36, { px: p2, v: q.id === o.id ? 700 : 500, a: 'center' });
+                        }
+                        if (q.till < LOGMAX) linje(a, L.yBar, a, L.yBar + L.barH, 'rgba(15,22,32,0.5)', 1);
+                    });
+                    ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.2; ctx.strokeRect(L.m, L.yBar, W - 2 * L.m, L.barH);
+                    const tick = L.smal ? [[3, '1 km'], [0, '1 m'], [-3, '1 mm'], [-6, '1 µm'], [-9, '1 nm'], [-12, '1 pm']]
+                                        : [[3, '1 km'], [0, '1 m'], [-3, '1 mm'], [-6, '1 µm'], [-9, '1 nm'], [-12, '1 pm']];
+                    for (let e = LOGMIN; e <= LOGMAX; e++) { const X = L.x(e); linje(X, L.yBar + L.barH, X, L.yBar + L.barH + 4, COL.ink, 1); }
+                    tick.forEach(([e, t], i) => (W < 270 && i === 1) || text(t, L.x(e) + (i === 0 ? -2 : 0), L.yBar + L.barH + 19, { px: px - 1, a: i === 0 ? 'left' : 'center' }));
+
+                    // markören
+                    const mark = (X, y, h) => {
+                        ctx.lineWidth = 5; ctx.strokeStyle = COL.ink; ctx.strokeRect(X - 5, y - 5, 10, h + 10);
+                        ctx.lineWidth = 2; ctx.strokeStyle = '#f3eee4'; ctx.strokeRect(X - 5, y - 5, 10, h + 10);
+                    };
+                    if (o.id === 'synligt') mark(L.nmX(Math.max(400, Math.min(700, nm))), L.yZoom, L.zoomH);
+                    mark(L.x(logl), L.yBar, L.barH);
+                }
+
+                const las = (e) => {
+                    const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, L = layout(W, H);
+                    return { x, y, L };
+                };
+                const traff = ({ x, y, L }) => {
+                    if (y > L.yBar - 12) return 'bar';
+                    if (y > L.yZoom - 24 && y < L.yZoom + L.zoomH + 10 && x > L.zx - 12 && x < L.zx + L.zw + 12) return 'zoom';
+                    return null;
+                };
+                const satt = (p) => {
+                    let lam;
+                    if (drar === 'zoom') lam = Math.max(400, Math.min(700, Math.round(p.L.invNm(p.x)))) * 1e-9;
+                    else lam = Math.pow(10, Math.max(LOGMIN, Math.min(LOGMAX, p.L.invX(p.x))));
+                    if (SIM.sattLam) SIM.sattLam(lam);
+                };
+                const ned = (e) => { const p = las(e); drar = traff(p); if (!drar) return; try { cv.setPointerCapture(e.pointerId); } catch (err) {} e.preventDefault(); satt(p); };
+                const flytt = (e) => { const p = las(e); if (drar) satt(p); cv.style.cursor = drar || traff(p) ? 'ew-resize' : 'default'; };
+                const upp = () => { drar = null; };
+                const tstart = (e) => { const t = e.touches[0]; if (t && traff(las(t))) e.preventDefault(); };
+                cv.addEventListener('pointerdown', ned); cv.addEventListener('pointermove', flytt);
+                cv.addEventListener('pointerup', upp); cv.addEventListener('pointercancel', upp);
+                cv.addEventListener('touchstart', tstart, { passive: false });
+
+                const tick = (t) => {
+                    raf = requestAnimationFrame(tick);
+                    const dt = Math.min(0.05, (t - senast) / 1000); senast = t;
+                    if (!synlig) return;
+                    if (SIM.gar) {
+                        const L = layout(W, H), xl = W - (L.smal ? 74 : 144) - SIM.reserv, x0 = L.smal ? 24 : 52;
+                        const langst = Math.max(40, Math.min(340, (xl - x0) * 0.72));
+                        const lpx = langst * Math.pow(24 / langst, (LOGMAX - Math.log10(SIM.lam)) / (LOGMAX - LOGMIN));
+                        fas += 2 * Math.PI * 55 / lpx * dt;      // samma fart på skärmen för alla våglängder
+                    }
+                    rita();
+                };
+                const ro = new ResizeObserver(passa); ro.observe(el);
+                const io = new IntersectionObserver((es) => { synlig = es[0].isIntersecting; }); io.observe(el);
+                passa(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(passa);
+                raf = requestAnimationFrame(tick);
+                return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); };
+            }, []);
+            return <div className="tre-mount" ref={ref}></div>;
         }
-    }, [getPos, moveIndicator, flush]);
 
-    const onUp = useCallback(() => {
-        dragging.current = false;
-        if (rafId.current) { cancelAnimationFrame(rafId.current); rafId.current = null; }
-        if (pendingLam.current !== null && callbackRef.current) {
-            callbackRef.current(pendingLam.current);
-            pendingLam.current = null;
-        }
-        window.removeEventListener('mousemove', onMove);
-        window.removeEventListener('mouseup', onUp);
-        window.removeEventListener('touchmove', onMove);
-        window.removeEventListener('touchend', onUp);
-    }, [onMove, flush]);
-
-    const onDown = useCallback((e) => {
-        e.preventDefault();
-        dragging.current = true;
-        const pos = getPos(e);
-        if (pos !== null) {
-            moveIndicator(pos);
-            if (callbackRef.current) callbackRef.current(posToLamRef.current(pos));
-        }
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onUp);
-        window.addEventListener('touchmove', onMove, { passive: false });
-        window.addEventListener('touchend', onUp);
-    }, [getPos, onMove, onUp, moveIndicator]);
-
-    return onDown;
-}
-
-// ── Visible spectrum bar (zoomed) ─────────────────────────────────────────────
-const VIS_MIN = 380; // nm
-const VIS_MAX = 700; // nm
-
-const VISIBLE_COLORS = [
-    { nm: 380, name: 'Violett',    color: '#7c3aed' },
-    { nm: 420, name: 'Blåviolett', color: '#4338ca' },
-    { nm: 450, name: 'Blå',        color: '#2563eb' },
-    { nm: 490, name: 'Cyan',       color: '#06b6d4' },
-    { nm: 510, name: 'Grön',       color: '#16a34a' },
-    { nm: 560, name: 'Gulgrön',    color: '#84cc16' },
-    { nm: 580, name: 'Gul',        color: '#eab308' },
-    { nm: 600, name: 'Orange',     color: '#ea580c' },
-    { nm: 640, name: 'Röd',        color: '#dc2626' },
-    { nm: 700, name: 'Mörkröd',    color: '#991b1b' },
-];
-
-function VisibleSpectrumBar({ currentLam, onBack, onLamChange }) {
-    const nm = currentLam * 1e9;
-    const clampedNm = Math.max(VIS_MIN, Math.min(VIS_MAX, nm));
-    // Inverted: long λ (red, 700nm) at left (pos=0), short λ (violet, 380nm) at right (pos=1)
-    const pos = (VIS_MAX - clampedNm) / (VIS_MAX - VIS_MIN);
-
-    // Build a detailed visible gradient: red (left) → violet (right)
-    const gradientStops = [];
-    for (let wl = VIS_MAX; wl >= VIS_MIN; wl -= 2) {
-        const pct = ((VIS_MAX - wl) / (VIS_MAX - VIS_MIN)) * 100;
-        gradientStops.push(`${visibleToRgb(wl * 1e-9)} ${pct.toFixed(1)}%`);
-    }
-
-    // Drag support: pos (0=left=red 700nm, 1=right=violet 380nm) → wavelength
-    const barRef = useRef(null);
-    const posToLam = useCallback((p) => {
-        const nmVal = VIS_MAX - p * (VIS_MAX - VIS_MIN);
-        return nmVal * 1e-9;
-    }, []);
-    const onBarDown = useBarDrag(barRef, posToLam, onLamChange);
-
-    return (
-        <div style={{width:'100%'}}>
-            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'14px'}}>
-                <button className="back-to-full-btn" onClick={onBack}>
-                    ← Hela spektrumet
-                </button>
-                <span style={{fontSize:'0.78rem',color:'#94a3b8',fontFamily:"'Poppins',sans-serif"}}>
-                    Synligt ljus: {VIS_MIN} – {VIS_MAX} nm
-                </span>
-            </div>
-
-            {/* Visible spectrum bar */}
-            <div className="spectrum-bar-wrapper" style={{marginBottom:'34px'}}>
-                <div
-                    ref={barRef}
-                    className="spectrum-bar-interactive"
-                    onMouseDown={onBarDown}
-                    onTouchStart={onBarDown}
-                    style={{
-                    background: `linear-gradient(to right, ${gradientStops.join(', ')})`,
-                    width: '100%',
-                    height: '48px',
-                    borderRadius: '10px',
-                    boxShadow: '0 0 24px rgba(255,255,255,0.1)',
-                    position: 'relative',
-                }}>
-                    {/* Indicator */}
-                    <div className="spectrum-indicator" style={{left: `${pos * 100}%`}}/>
-
-                    {/* Color labels below the bar */}
-                    {VISIBLE_COLORS.map((c, i) => {
-                        const p = ((VIS_MAX - c.nm) / (VIS_MAX - VIS_MIN)) * 100;
-                        return (
-                            <span key={i} className="visible-color-label" style={{
-                                left: `${p}%`,
-                                color: c.color,
-                            }}>
-                                {c.name}
-                            </span>
-                        );
-                    })}
+        // ─────────────────────────────────────────────────────────────────
+        // Delar av sidan
+        // ─────────────────────────────────────────────────────────────────
+        const Brak = ({ top, bot }) => (
+            <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.25, verticalAlign: 'middle' }}>
+                <span style={{ padding: '0 3px 2px' }}>{top}</span>
+                <span style={{ padding: '2px 3px 0', borderTop: '1.5px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bot}</span>
+            </span>
+        );
+        const FormulaCard = () => (
+            <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-8 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                <div className="flex items-center gap-x-2">
+                    <div className="flex flex-col items-center">
+                        <span className="flbl">Frekvens</span>
+                        <span className="fnum"><em>f</em></span>
+                        <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>Frekvens</span>
+                    </div>
+                    <span className="fnum">=</span>
+                    <div className="flex flex-col items-center" style={{ margin: '0 34px 0 4px' }}>
+                        <span className="flbl brak-etikett">Ljusets hastighet</span>
+                        <span className="fnum" style={{ padding: '0 3px' }}><em>c</em></span>
+                        <span className="fnum" style={{ padding: '0 3px', borderTop: '2px solid currentColor' }}><em>λ</em></span>
+                        <span className="flbl brak-etikett">Våglängd</span>
+                    </div>
                 </div>
-
-                {/* Wavelength ticks */}
-                <div style={{position:'relative',height:'20px',marginTop:'28px'}}>
-                    {[700, 660, 620, 580, 540, 500, 460, 420, 380].map((wl, i) => {
-                        const p = ((VIS_MAX - wl) / (VIS_MAX - VIS_MIN)) * 100;
-                        return (
-                            <span key={i} style={{
-                                position:'absolute',
-                                left: `${p}%`,
-                                transform: 'translateX(-50%)',
-                                fontSize:'0.65rem',
-                                color:'#64748b',
-                                fontFamily:"'Poppins',sans-serif",
-                            }}>
-                                {wl} nm
-                            </span>
-                        );
-                    })}
-                </div>
-            </div>
-        </div>
-    );
-}
-
-// ── Spectrum bar ──────────────────────────────────────────────────────────────
-function SpectrumBar({ currentLam, onZoomVisible, onLamChange }) {
-    const pos = lamToPos(currentLam); // 0 = radio (left), 1 = gamma (right)
-
-    // Gradient segments: left = long wavelength (radio) → right = short wavelength (gamma)
-    const gradientStyle = {
-        background: 'linear-gradient(to right, ' +
-            '#1e3a5f 0%,' +       // long radio
-            '#3730a3 14%,' +      // radio
-            '#4c1d95 24%,' +      // micro
-            '#5b21b6 34%,' +      // micro
-            '#6b21a8 42%,' +      // far IR / micro boundary
-            '#b91c1c 56%,' +      // mid IR
-            '#991b1b 64%,' +      // near-IR
-            '#7f1d1d 68%,' +      // deep red ~700nm
-            '#dc2626 70%,' +      // red   ~650nm
-            '#ea580c 71.5%,' +    // orange ~610nm
-            '#ca8a04 72.5%,' +    // yellow ~580nm
-            '#84cc16 73.5%,' +    // yellow-green ~560nm
-            '#16a34a 75%,' +      // green ~530nm
-            '#0284c7 76.5%,' +    // cyan  ~490nm
-            '#2563eb 77.5%,' +    // blue  ~450nm
-            '#4338ca 77.8%,' +
-            '#7c3aed 78%,' +      // 380nm
-            '#6d28d9 78.5%,' +    // violet
-            '#4f46e5 79%,' +      // violet
-            '#3b0764 79.5%,' +    // near UV edge
-            '#c026d3 80.5%,' +    // UV-near
-            '#9333ea 83%,' +      // UV
-            '#7c3aed 86%,' +      // UV-far
-            '#0ea5e9 92%,' +      // x-ray
-            '#22c55e 100%' +      // gamma
-        ')',
-    };
-
-    const leftPercent = pos * 100;
-
-    // Drag support: pos (0=left=radio long λ, 1=right=gamma short λ) → wavelength
-    const barRef = useRef(null);
-    const posToLam = useCallback((p) => {
-        // p=0 → LAM_MAX (radio), p=1 → LAM_MIN (gamma)
-        const logLam = Math.log10(LAM_MAX) - p * (Math.log10(LAM_MAX) - Math.log10(LAM_MIN));
-        return Math.pow(10, logLam);
-    }, []);
-    const onBarDown = useBarDrag(barRef, posToLam, onLamChange);
-
-    // Region label ticks
-    const regionTicks = [
-        { label: 'Gamma',       pos: lamToPos(1e-13) },
-        { label: 'Röntgen',     pos: lamToPos(1e-10) },
-        { label: 'UV',          pos: lamToPos(1e-7)  },
-        { label: 'Synligt',     pos: lamToPos(5.5e-7)},
-        { label: 'IR',          pos: lamToPos(1e-5)  },
-        { label: 'Mikro',       pos: lamToPos(3e-3)  },
-        { label: 'Radio',       pos: lamToPos(1)     },
-    ];
-
-    return (
-        <div style={{width:'100%'}}>
-            {/* Bar */}
-            <div className="spectrum-bar-wrapper" style={{marginBottom:'28px'}}>
-                <div
-                    ref={barRef}
-                    className="spectrum-bar-interactive"
-                    onMouseDown={onBarDown}
-                    onTouchStart={onBarDown}
-                    style={{
-                    ...gradientStyle,
-                    width: '100%',
-                    height: '36px',
-                    borderRadius: '8px',
-                    boxShadow: '0 0 18px rgba(56,189,248,0.15)',
-                    position: 'relative',
-                }}>
-                    {/* Synligt ljus zoom button */}
-                    <button
-                        className="visible-zoom-btn"
-                        style={{left: `${lamToPos(5.5e-7) * 100}%`}}
-                        onClick={onZoomVisible}
-                        onMouseDown={(e) => e.stopPropagation()}
-                        onTouchStart={(e) => e.stopPropagation()}
-                        title="Zooma in på synligt ljus"
-                    >
-                        Synligt ljus
-                    </button>
-
-                    {/* Indicator line */}
-                    <div className="spectrum-indicator" style={{left: `${leftPercent}%`}}/>
-                </div>
-
-                {/* Region labels below bar */}
-                <div className="region-ticks" style={{position:'relative',height:'24px',marginTop:'8px'}}>
-                    {regionTicks.map((t,i) => (
-                        <span key={i} className="region-tick" style={{
-                            position: 'absolute',
-                            left: `${t.pos * 100}%`,
-                            transform: 'translateX(-50%)',
-                            fontSize: '0.67rem',
-                            color: '#64748b',
-                            fontFamily: "'Poppins',sans-serif",
-                            whiteSpace: 'nowrap',
-                        }}>
-                            {t.label}
-                        </span>
-                    ))}
+                <div style={{ color: 'var(--lab-ink-muted)', fontSize: 14 }}>
+                    <em>c</em> = 2,998 · 10<sup>8</sup>&nbsp;m/s i vakuum, för alla våglängder
                 </div>
             </div>
-
-            {/* Wavelength scale labels */}
-            <div style={{display:'flex',justifyContent:'space-between',marginTop:'-18px',marginBottom:'6px'}}>
-                {['1 km','1 m','1 mm','1 μm','100 nm','1 nm','0,01 nm','0,001 pm'].map((l,i) => (
-                    <span key={i} style={{
-                        fontSize:'0.6rem',
-                        color:'#334155',
-                        fontFamily:"'Poppins',sans-serif",
-                        userSelect:'none',
-                    }}>{l}</span>
+        );
+        const Slider = ({ label, sub, value, min, max, step, onChange, valueText }) => (
+            <div className="mb-3">
+                <div className="flex justify-between items-baseline mb-1">
+                    <span className="text-sm font-bold" style={{ color: 'var(--lab-ink)' }} dangerouslySetInnerHTML={{ __html: label }} />
+                    <div className="font-mono font-semibold text-sm" style={{ color: 'var(--lab-accent)' }}>{valueText}</div>
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value} aria-label={label.replace(/<[^>]+>/g, '')}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full cursor-pointer" />
+                {sub && <div className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>{sub}</div>}
+            </div>
+        );
+        const StSlider = ({ label, value, min, max, step, onChange, valueText }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>{valueText}</span>
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value} aria-label={label.replace(/<[^>]+>/g, '')}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+        const Exempelknappar = ({ lam, valj }) => (
+            <div className="ex-rad">
+                {EXEMPEL.map(([n, l]) => (
+                    <button key={n} className={'ex-knapp' + (Math.abs(lam / l - 1) < 1e-6 ? ' active' : '')} onClick={() => valj(l)}>{n}</button>
                 ))}
             </div>
-        </div>
-    );
-}
+        );
 
-// ── Rotary knob ───────────────────────────────────────────────────────────────
-// knobAngle: rotation angle in radians.
-// We map full rotation range -2.35 to +2.35 rad (about 270 degrees)
-// to the full log wavelength range.
-const KNOB_ANGLE_MIN = -2.35;
-const KNOB_ANGLE_MAX =  2.35;
+        // ─────────────────────────────────────────────────────────────────
+        // Huvudapp
+        // ─────────────────────────────────────────────────────────────────
+        const App = () => {
+            const q = new URLSearchParams(location.search);
+            const start = parseFloat(q.get('lam'));
+            const [lam, setLam] = useState(start >= 1e-14 && start <= 1000 ? start : 532e-9);
+            const [amp, setAmp] = useState(1);
+            const [show, setShow] = useState({ E: true, B: true });
+            const [gar, setGar] = useState(true);
+            const [isFullscreen, setIsFullscreen] = useState(false);
+            const [oppen, setOppen] = useState(true);
+            const [bredd, setBredd] = useState(800);
+            const wrapRef = useRef(null);
+            const MINI = document.documentElement.classList.contains('mini-mode');
+            const iRuta = isFullscreen || MINI;
 
-function RotaryKnob({ angle, onAngleChange, color }) {
-    const svgRef   = useRef(null);
-    const dragging = useRef(false);
-    const lastAngle= useRef(null);
+            const f = C / lam, o = omrade(lam), intens = amp * amp;
+            SIM.lam = lam; SIM.amp = amp; SIM.E = show.E; SIM.B = show.B; SIM.gar = gar; SIM.sattLam = setLam;
+            // vågen ritas bredvid inställningsrutan när den är hög
+            SIM.reserv = iRuta && oppen && bredd > 600 ? 262 : 0;
 
-    // Get angle from mouse/touch position relative to knob center
-    const getAngleFromEvent = useCallback((e) => {
-        const svg = svgRef.current;
-        if (!svg) return null;
-        const rect = svg.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top  + rect.height / 2;
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return Math.atan2(clientY - cy, clientX - cx);
-    }, []);
+            useEffect(() => {
+                const el = wrapRef.current;
+                const handler = () => setIsFullscreen((document.fullscreenElement || document.webkitFullscreenElement) === el);
+                document.addEventListener('fullscreenchange', handler);
+                document.addEventListener('webkitfullscreenchange', handler);
+                const ro = new ResizeObserver(() => setBredd(el.clientWidth)); ro.observe(el);
+                return () => { document.removeEventListener('fullscreenchange', handler); document.removeEventListener('webkitfullscreenchange', handler); ro.disconnect(); };
+            }, []);
+            const toggleFullscreen = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+            const lp = -Math.log10(lam);
+            const fmtAmp = komma(amp.toFixed(1));
+            const reglage = (S) => (
+                <React.Fragment>
+                    <S label="Våglängd (<em>λ</em>)" value={lp} min={-LOGMAX} max={-LOGMIN} step={0.01}
+                       onChange={(v) => setLam(Math.pow(10, -v))} valueText={fmtLam(lam)}
+                       sub="Kortare våglängd åt höger, som i spektrumet." />
+                    <S label="Amplitud" value={amp} min={AMIN} max={AMAX} step={0.1} onChange={setAmp} valueText={fmtAmp + ' gånger'}
+                       sub="Jämfört med amplituden från början." />
+                </React.Fragment>
+            );
+            const spelknapp = () => (
+                <button className="btn-toggle" onClick={() => setGar(!gar)}>{gar ? 'Pausa vågen' : 'Starta vågen'}</button>
+            );
 
-    const onPointerDown = useCallback((e) => {
-        e.preventDefault();
-        dragging.current = true;
-        lastAngle.current = getAngleFromEvent(e);
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup',   onPointerUp);
-        window.addEventListener('touchmove', onPointerMove, { passive: false });
-        window.addEventListener('touchend',  onPointerUp);
-    }, []);
+            const sceneToggles = () => {
+                if (!oppen) return (
+                    <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className={'scene-toggles' + (iRuta ? ' stor' : '')}>
+                        <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        <div className="st-title">Visa</div>
+                        <label><input type="checkbox" checked={show.E} onChange={() => setShow(s => ({ ...s, E: !s.E }))} />
+                            <span className="st-swatch" style={{ background: COL.E }}></span><span>Elektriskt fält</span></label>
+                        <label><input type="checkbox" checked={show.B} onChange={() => setShow(s => ({ ...s, B: !s.B }))} />
+                            <span className="st-swatch" style={{ background: COL.B }}></span><span>Magnetiskt fält</span></label>
+                        {iRuta && (
+                            <React.Fragment>
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders">{reglage(StSlider)}</div>
+                                <div className="st-title mt">Exempel</div>
+                                <Exempelknappar lam={lam} valj={setLam} />
+                                <div className="st-actions">{spelknapp()}</div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
+            };
 
-    const onPointerMove = useCallback((e) => {
-        if (!dragging.current) return;
-        e.preventDefault();
-        const newMouseAngle = getAngleFromEvent(e);
-        if (newMouseAngle === null || lastAngle.current === null) return;
-        let delta = newMouseAngle - lastAngle.current;
-        // Wrap delta to [-π, π]
-        if (delta >  Math.PI) delta -= 2 * Math.PI;
-        if (delta < -Math.PI) delta += 2 * Math.PI;
-        lastAngle.current = newMouseAngle;
-        onAngleChange(prev => {
-            const next = Math.max(KNOB_ANGLE_MIN, Math.min(KNOB_ANGLE_MAX, prev + delta));
-            return next;
-        });
-    }, [onAngleChange]);
+            return (
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-4.1">Fysik nivå 2</a> / Det elektromagnetiska spektrumet
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Det elektromagnetiska spektrumet</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
+                            Radiovågor, ljus och röntgenstrålning är samma sorts våg. Det är bara våglängden som skiljer dem åt.
+                            Dra i spektrumet och se hur vågen ändras från 1&nbsp;km långa radiovågor till gammastrålning med
+                            en våglängd som är ungefär lika kort som en atomkärna är bred.
+                        </p>
+                        <FormulaCard />
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-2/3 order-1">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen />
+                                    <div className="scene-info">
+                                        <div><span className="si-lbl">Frekvens <em style={{ textTransform: 'none' }}>f</em></span><span className="si-val"><Frek f={f} /></span></div>
+                                        <div><span className="si-lbl">Typ</span><span className="si-val">{LANGNAMN[o.id]}</span></div>
+                                        <div><span className="si-lbl">Intensitet</span><span className="si-val">{komma(intens.toFixed(intens < 1 ? 2 : 1))} gånger</span></div>
+                                    </div>
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="lg:w-1/3 order-2">
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    {reglage(Slider)}
+                                    <div className="flbl mb-2">Exempel</div>
+                                    <Exempelknappar lam={lam} valj={setLam} />
+                                    <div className="mt-3">{spelknapp()}</div>
+                                </div>
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-1">Så lång är våglängden</div>
+                                    <div style={{ color: 'var(--lab-ink)', fontSize: 16 }}>
+                                        <b>{fmtLam(lam)}</b>, ungefär som {jamfor(lam)}.
+                                    </div>
+                                </div>
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flbl mb-2">Beräkning med värdena just nu</div>
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2" style={{ color: 'var(--lab-ink)', fontSize: 16 }}>
+                                        <em>f</em><span>=</span><Brak top={<em>c</em>} bot={<em>λ</em>} /><span>=</span>
+                                        <Brak top={<span>2,998 · 10<sup>8</sup>&nbsp;m/s</span>} bot={lam >= 0.1 ? <span>{v3(lam)}&nbsp;m</span> : <Tio x={lam} enhet="m" />} />
+                                        <span>=</span><b style={{ color: 'var(--lab-accent)' }}><Frek f={f} /></b>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
 
-    const onPointerUp = useCallback(() => {
-        dragging.current = false;
-        lastAngle.current = null;
-        window.removeEventListener('mousemove', onPointerMove);
-        window.removeEventListener('mouseup',   onPointerUp);
-        window.removeEventListener('touchmove', onPointerMove);
-        window.removeEventListener('touchend',  onPointerUp);
-    }, []);
+                        <div className="grid md:grid-cols-3 gap-4 mt-6">
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Samma fart för alla</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    I vakuum rör sig alla elektromagnetiska vågor med ljusets hastighet. En kort våg hinner därför
+                                    svänga fler gånger varje sekund än en lång. Kort våglängd ger hög frekvens.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Våglängden bestämmer sorten</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Ögat uppfattar bara våglängder mellan ungefär 400&nbsp;nm och 700&nbsp;nm. Inom det området
+                                    bestämmer våglängden färgen. Gränserna mellan de olika områdena är ungefärliga.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Amplituden bestämmer styrkan</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Dra i reglaget för amplituden. Färgen är densamma, men ljuset blir starkare eller svagare.
+                                    Dubbelt så stor amplitud ger fyra gånger så stor intensitet.
+                                </p>
+                            </div>
+                        </div>
 
-    // Tick marks
-    const N_TICKS = 36;
-    const ticks = [];
-    for (let i = 0; i < N_TICKS; i++) {
-        const a = (i / N_TICKS) * 2 * Math.PI;
-        const major = i % 4 === 0;
-        const r1 = 86, r2 = major ? 72 : 78;
-        ticks.push({
-            x1: 100 + r1 * Math.cos(a), y1: 100 + r1 * Math.sin(a),
-            x2: 100 + r2 * Math.cos(a), y2: 100 + r2 * Math.sin(a),
-            major,
-        });
-    }
-
-    // Indicator dot position
-    const indR = 60;
-    const indX = 100 + indR * Math.cos(angle - Math.PI / 2);
-    const indY = 100 + indR * Math.sin(angle - Math.PI / 2);
-
-    return (
-        <svg
-            ref={svgRef}
-            className="knob-svg"
-            width="200" height="200"
-            viewBox="0 0 200 200"
-            onMouseDown={onPointerDown}
-            onTouchStart={onPointerDown}
-        >
-            {/* Outer glow ring */}
-            <circle cx="100" cy="100" r="90" fill="none" stroke={color} strokeWidth="1.5" strokeOpacity="0.25"/>
-
-            {/* Tick marks */}
-            {ticks.map((t, i) => (
-                <line key={i}
-                    x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2}
-                    stroke={t.major ? '#94a3b8' : '#334155'}
-                    strokeWidth={t.major ? 2 : 1}
-                    strokeLinecap="round"
-                />
-            ))}
-
-            {/* Knob body gradient */}
-            <defs>
-                <radialGradient id="knobGrad" cx="40%" cy="30%" r="70%">
-                    <stop offset="0%"   stopColor="#1e3a5f"/>
-                    <stop offset="60%"  stopColor="#0f1f38"/>
-                    <stop offset="100%" stopColor="#070d1a"/>
-                </radialGradient>
-                <filter id="knobShadow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="3" stdDeviation="6" floodColor={color} floodOpacity="0.5"/>
-                </filter>
-            </defs>
-            <circle cx="100" cy="100" r="76" fill="url(#knobGrad)" filter="url(#knobShadow)"
-                stroke={color} strokeWidth="1.5" strokeOpacity="0.5"/>
-
-            {/* Concentric ring detail */}
-            <circle cx="100" cy="100" r="56" fill="none" stroke={color} strokeWidth="0.75" strokeOpacity="0.2"/>
-            <circle cx="100" cy="100" r="40" fill="none" stroke={color} strokeWidth="0.5"  strokeOpacity="0.12"/>
-
-            {/* Indicator line */}
-            <line
-                x1="100" y1="100"
-                x2={indX} y2={indY}
-                stroke={color} strokeWidth="3" strokeLinecap="round"
-                style={{filter: `drop-shadow(0 0 5px ${color})`}}
-            />
-
-            {/* Indicator dot */}
-            <circle cx={indX} cy={indY} r="7" fill={color}
-                style={{filter: `drop-shadow(0 0 8px ${color})`}}/>
-
-            {/* Center cap */}
-            <circle cx="100" cy="100" r="14" fill="#0d1a2d" stroke={color} strokeWidth="1.5" strokeOpacity="0.5"/>
-            <circle cx="100" cy="100" r="5"  fill={color} fillOpacity="0.8"/>
-        </svg>
-    );
-}
-
-// ── Wave canvas ───────────────────────────────────────────────────────────────
-function WaveCanvas({ wavelengthM, color, isIonizing, isVisible, visibleColor }) {
-    const canvasRef = useRef(null);
-    const animRef   = useRef(null);
-    const timeRef   = useRef(0);
-    const lastTsRef = useRef(null);
-
-    useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const W = canvas.width;
-        const H = canvas.height;
-
-        // Visual wavelength mapped to screen pixels
-        // We compress the range so it's always visible
-        const logRange = Math.log10(LAM_MAX) - Math.log10(LAM_MIN);
-        const logVal   = Math.log10(wavelengthM) - Math.log10(LAM_MIN);
-        const t        = logVal / logRange; // 0..1
-
-        // Screen wavelength: from 6px (very short) to 220px (very long)
-        const screenLam = 6 + t * 214;
-        const amplitude = H * 0.33;
-
-        let waveColor = color;
-        if (isVisible) waveColor = visibleColor;
-
-        const draw = (ts) => {
-            if (lastTsRef.current !== null) {
-                timeRef.current += (ts - lastTsRef.current) / 1000;
-            }
-            lastTsRef.current = ts;
-
-            ctx.clearRect(0, 0, W, H);
-
-            // Background
-            ctx.fillStyle = 'rgba(7, 13, 26, 0.0)';
-            ctx.fillRect(0, 0, W, H);
-
-            // Center line
-            ctx.strokeStyle = 'rgba(56,189,248,0.08)';
-            ctx.lineWidth = 1;
-            ctx.setLineDash([4, 6]);
-            ctx.beginPath();
-            ctx.moveTo(0, H / 2);
-            ctx.lineTo(W, H / 2);
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // Wave
-            ctx.beginPath();
-            ctx.lineWidth = 2.5;
-
-            // Glow pass
-            ctx.shadowColor = waveColor;
-            ctx.shadowBlur  = 12;
-
-            const phase = timeRef.current * 1.4;
-            const k     = (2 * Math.PI) / screenLam;
-
-            for (let x = 0; x <= W; x += 1) {
-                const y = H / 2 + amplitude * Math.sin(k * x - phase);
-                if (x === 0) ctx.moveTo(x, y);
-                else         ctx.lineTo(x, y);
-            }
-
-            // Gradient stroke
-            const grad = ctx.createLinearGradient(0, 0, W, 0);
-            grad.addColorStop(0,   'transparent');
-            grad.addColorStop(0.1, waveColor);
-            grad.addColorStop(0.9, waveColor);
-            grad.addColorStop(1,   'transparent');
-            ctx.strokeStyle = grad;
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-
-            animRef.current = requestAnimationFrame(draw);
-        };
-
-        animRef.current = requestAnimationFrame(draw);
-        return () => {
-            cancelAnimationFrame(animRef.current);
-            lastTsRef.current = null;
-        };
-    }, [wavelengthM, color, isIonizing, isVisible, visibleColor]);
-
-    return (
-        <div className="wave-canvas-wrap" style={{background:'rgba(7,13,26,0.6)'}}>
-            <canvas
-                ref={canvasRef}
-                width={640}
-                height={120}
-                style={{width:'100%',height:'120px',display:'block'}}
-            />
-        </div>
-    );
-}
-
-// ── Main app ──────────────────────────────────────────────────────────────────
-function EMSpectrum() {
-    // knobAngle: maps from KNOB_ANGLE_MIN (= radio) to KNOB_ANGLE_MAX (= gamma)
-    // Start near middle-ish (visible light range)
-    const [knobAngle, setKnobAngle] = useState(0.45);
-
-    // View mode: 'full' or 'visible'
-    const [viewMode, setViewMode] = useState('full');
-
-    // Fullskärm
-    const [isFullscreen, setIsFullscreen] = useState(false);
-    const sceneWrapRef = useRef(null);
-
-    useEffect(() => {
-        const handler = () => {
-            setIsFullscreen(
-                document.fullscreenElement === sceneWrapRef.current ||
-                document.webkitFullscreenElement === sceneWrapRef.current
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Så är vågen ritad</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Den längsta vågen i spektrumet är hundratusen biljoner gånger så lång som den kortaste. Så stora
+                                skillnader går inte att rita i skala. I bilden krymper våglängden därför mycket mindre än i verkligheten.
+                                Vågens fart i bilden är däremot densamma för alla våglängder, precis som i verkligheten, och därför
+                                ser du att den röda laddningen svänger snabbare när våglängden är kort. Linjerna från axeln till de två
+                                kurvorna visar fältens storlek och riktning. De två fälten är vinkelräta mot varandra: det elektriska
+                                är lodrätt och det magnetiska pekar mot dig eller från dig.
+                            </p>
+                        </details>
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>"Radiovågor är ett slags ljud."</strong> Nej. Radiovågor är elektromagnetiska vågor och går genom vakuum med ljusets hastighet. Radion gör om dem till ljud.</li>
+                                <li><strong>"Gammastrålning går fortare än ljus."</strong> Nej. I vakuum har alla elektromagnetiska vågor samma hastighet.</li>
+                                <li><strong>"Rött ljus är svagare än blått."</strong> Inte alls säkert. Färgen beror på våglängden och styrkan på amplituden. En röd lampa kan vara starkare än en blå.</li>
+                                <li><strong>"Vågen går upp och ned genom rummet."</strong> Nej. Kurvorna visar hur starka fälten är i punkterna längs den svarta linjen. Ingenting rör sig upp och ned i rummet där vågen går fram.</li>
+                            </ul>
+                        </details>
+                    </div>
+                </div>
             );
         };
-        document.addEventListener('fullscreenchange', handler);
-        document.addEventListener('webkitfullscreenchange', handler);
-        return () => {
-            document.removeEventListener('fullscreenchange', handler);
-            document.removeEventListener('webkitfullscreenchange', handler);
-        };
-    }, []);
 
-    const toggleFullscreen = () => {
-        const el = sceneWrapRef.current;
-        if (!el) return;
-        const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-        if (isFs) {
-            (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        } else {
-            (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-        }
-    };
-
-    // Map knob angle → wavelength (log scale)
-    // In visible mode, clamp to 380-700nm range
-    const wavelengthM = useMemo(() => {
-        const t = (knobAngle - KNOB_ANGLE_MIN) / (KNOB_ANGLE_MAX - KNOB_ANGLE_MIN);
-        if (viewMode === 'visible') {
-            // Map full knob range to visible spectrum only
-            const visLamMin = 3.8e-7; // 380nm
-            const visLamMax = 7.0e-7; // 700nm
-            const logLam = Math.log10(visLamMax) + t * (Math.log10(visLamMin) - Math.log10(visLamMax));
-            return Math.pow(10, logLam);
-        }
-        // t=0 → LAM_MAX (radio), t=1 → LAM_MIN (gamma)  — knob to the left = short λ
-        const logLam = Math.log10(LAM_MAX) + t * (Math.log10(LAM_MIN) - Math.log10(LAM_MAX));
-        return Math.pow(10, logLam);
-    }, [knobAngle, viewMode]);
-
-    // Convert a wavelength (m) to knob angle — used by bar drag
-    const lamToKnobAngle = useCallback((lam) => {
-        let t;
-        if (viewMode === 'visible') {
-            const visLamMin = 3.8e-7;
-            const visLamMax = 7.0e-7;
-            t = (Math.log10(lam) - Math.log10(visLamMax)) / (Math.log10(visLamMin) - Math.log10(visLamMax));
-        } else {
-            t = (Math.log10(lam) - Math.log10(LAM_MAX)) / (Math.log10(LAM_MIN) - Math.log10(LAM_MAX));
-        }
-        t = Math.max(0, Math.min(1, t));
-        setKnobAngle(KNOB_ANGLE_MIN + t * (KNOB_ANGLE_MAX - KNOB_ANGLE_MIN));
-    }, [viewMode]);
-
-    const freqHz  = C_LIGHT / wavelengthM;
-    const energyJ = H_PLANCK * freqHz;
-
-    const lamFmt  = formatWavelength(wavelengthM);
-    const freqFmt = formatFrequency(freqHz);
-    const eFmt    = formatEnergy(energyJ);
-
-    const region    = getRegion(wavelengthM);
-    const isVisible = wavelengthM >= 3.8e-7 && wavelengthM <= 7e-7;
-    const isIonizing= wavelengthM < IONIZING_THRESHOLD;
-
-    const visibleColor = isVisible ? visibleToRgb(wavelengthM) : '#ffffff';
-
-    // Knob indicator color based on region
-    let knobColor = region.color;
-    if (isVisible) knobColor = visibleColor;
-
-    // Region badge colors
-    const badgeStyle = {
-        backgroundColor: isVisible ? visibleColor + '22' : region.color + '22',
-        borderColor:     isVisible ? visibleColor        : region.color,
-        color:           isVisible ? visibleColor        : region.textColor,
-    };
-
-    return (
-        <div style={{fontFamily:"'Poppins',sans-serif"}}>
-
-            {/* ── Fullskärmsscen: spektrumkort + ratt/avläsningar ── */}
-            <div className="scene-wrap em-scen" ref={sceneWrapRef} style={{userSelect:'none'}}>
-
-            <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                    title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                {isFullscreen ? (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                    </svg>
-                ) : (
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                    </svg>
-                )}
-            </button>
-
-            {/* ── Spectrum bar ── */}
-            <div className="glass-card em-spectrum-card" style={{padding:'28px 28px 20px',marginBottom:'22px'}}>
-                <h2 style={{fontSize:'0.8rem',fontWeight:600,color:'#64748b',
-                    textTransform:'uppercase',letterSpacing:'0.08em',marginBottom:'18px',
-                    paddingLeft:'44px'}}>
-                    {viewMode === 'full' ? 'Det elektromagnetiska spektrumet' : 'Synligt ljus — detaljvy'}
-                </h2>
-                {viewMode === 'full' ? (
-                    <SpectrumBar currentLam={wavelengthM} onLamChange={lamToKnobAngle} onZoomVisible={() => {
-                        setViewMode('visible');
-                        // Set knob to middle of visible range (~540nm)
-                        const targetLam = 5.4e-7;
-                        const logLam = Math.log10(targetLam);
-                        const logMin = Math.log10(LAM_MIN);
-                        const logMax = Math.log10(LAM_MAX);
-                        const t = (logLam - logMax) / (logMin - logMax);
-                        const newAngle = KNOB_ANGLE_MIN + t * (KNOB_ANGLE_MAX - KNOB_ANGLE_MIN);
-                        setKnobAngle(newAngle);
-                    }}/>
-                ) : (
-                    <VisibleSpectrumBar currentLam={wavelengthM} onLamChange={lamToKnobAngle} onBack={() => setViewMode('full')}/>
-                )}
-            </div>
-
-            {/* ── Knob + displays ── */}
-            <div className="em-main-grid" style={{display:'grid',gridTemplateColumns:'auto 1fr',gap:'22px',
-                alignItems:'start',marginBottom:'22px'}}>
-
-                {/* Knob */}
-                <div className="glass-card" style={{padding:'28px 24px',
-                    display:'flex',flexDirection:'column',alignItems:'center',gap:'12px'}}>
-                    <div style={{fontSize:'0.75rem',fontWeight:600,color:'#64748b',
-                        textTransform:'uppercase',letterSpacing:'0.07em'}}>
-                        Vrid ratten
-                    </div>
-                    <div className="knob-container">
-                        <RotaryKnob
-                            angle={knobAngle}
-                            onAngleChange={setKnobAngle}
-                            color={knobColor}
-                        />
-                    </div>
-                    <div style={{fontSize:'0.72rem',color:'#475569',textAlign:'center',
-                        lineHeight:1.5,maxWidth:'140px'}}>
-                        {viewMode === 'visible'
-                            ? <>← Röd (lång λ)<br/>Violett (kort λ) →</>
-                            : <>← Längre våglängd<br/>Kortare våglängd →</>
-                        }
-                    </div>
-                </div>
-
-                {/* Right panel: region badge + values + wave */}
-                <div style={{display:'flex',flexDirection:'column',gap:'16px'}}>
-
-                    {/* Region + ionizing warning */}
-                    <div className="glass-card" style={{padding:'20px 24px'}}>
-                        <div style={{marginBottom:'14px'}}>
-                            <div style={{fontSize:'0.72rem',fontWeight:600,color:'#64748b',
-                                textTransform:'uppercase',letterSpacing:'0.07em',marginBottom:'8px'}}>
-                                Typ av strålning
-                            </div>
-                            <span className="region-badge" style={badgeStyle}>
-                                {region.name}
-                            </span>
-                        </div>
-
-                        {/* Ionizing warning */}
-                        {isIonizing && (
-                            <div className="ionizing-warning" style={{
-                                display:'flex',alignItems:'center',gap:'14px',
-                                background:'rgba(250,204,21,0.08)',
-                                border:'1.5px solid rgba(250,204,21,0.4)',
-                                borderRadius:'10px',
-                                padding:'12px 16px',
-                                marginTop:'8px',
-                            }}>
-                                <HazardSymbol size={48}/>
-                                <div>
-                                    <div style={{fontWeight:700,fontSize:'1rem',color:'#a16207',
-                                        letterSpacing:'0.02em'}}>
-                                        Joniserande strålning!
-                                    </div>
-                                    <div style={{fontSize:'0.78rem',color:'#854d0e',lineHeight:1.5,
-                                        marginTop:'3px'}}>
-                                        Denna strålning har tillräcklig energi för att slå loss elektroner från atomer och molekyler, vilket kan skada levande vävnad.
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-
-                    {/* Value displays */}
-                    <div className="glass-card" style={{padding:'20px 24px'}}>
-                        <div className="em-values" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'12px'}}>
-
-                            {/* Wavelength */}
-                            <div className="value-card">
-                                <div className="value-label">Våglängd</div>
-                                <div className="value-number" style={{color: isVisible ? visibleColor : region.textColor}}>
-                                    <em>λ</em> = {lamFmt.val}
-                                    <span className="unit">{lamFmt.unit}</span>
-                                </div>
-                            </div>
-
-                            {/* Frequency */}
-                            <div className="value-card">
-                                <div className="value-label">Frekvens</div>
-                                <div className="value-number">
-                                    <em>f</em> = {freqFmt.val}
-                                    <span className="unit">{freqFmt.unit}</span>
-                                </div>
-                            </div>
-
-                            {/* Energy */}
-                            <div className="value-card">
-                                <div className="value-label">Fotonenergi</div>
-                                <div className="value-number">
-                                    <em>E</em> = {eFmt.val}
-                                    <span className="unit">{eFmt.unit}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Wave animation */}
-                    <div className="glass-card" style={{padding:'16px 20px'}}>
-                        <div style={{fontSize:'0.72rem',fontWeight:600,color:'#64748b',
-                            textTransform:'uppercase',letterSpacing:'0.07em',marginBottom:'10px'}}>
-                            Våganimation (illustrativ skala)
-                        </div>
-                        <WaveCanvas
-                            wavelengthM={wavelengthM}
-                            color={region.color}
-                            isIonizing={isIonizing}
-                            isVisible={isVisible}
-                            visibleColor={visibleColor}
-                        />
-                        {isVisible && (
-                            <div style={{
-                                marginTop:'10px',
-                                display:'flex',
-                                alignItems:'center',
-                                gap:'8px',
-                                fontSize:'0.78rem',
-                                color: visibleColor,
-                            }}>
-                                <span style={{
-                                    display:'inline-block',
-                                    width:'14px',height:'14px',
-                                    borderRadius:'50%',
-                                    background: visibleColor,
-                                    boxShadow: `0 0 8px ${visibleColor}`,
-                                    flexShrink:0,
-                                }}/>
-                                Synlig färg: {Math.round(wavelengthM * 1e9)} nm
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </div>
-
-            </div>{/* /scene-wrap em-scen */}
-
-            {/* ── Explanation ── */}
-            <div className="glass-card" style={{padding:'28px 32px'}}>
-                <h2 style={{fontSize:'1rem',fontWeight:700,color:'#e2e8f0',
-                    marginBottom:'20px',letterSpacing:'0.01em'}}>
-                    Sambanden i det elektromagnetiska spektrumet
-                </h2>
-
-                <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(240px,1fr))',
-                    gap:'16px',marginBottom:'20px'}}>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.75rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Ljusets hastighet
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#38bdf8',fontWeight:600}}>
-                            <em>c</em> = <em>λ</em> · <em>f</em>
-                        </div>
-                        <div style={{fontSize:'0.78rem',color:'#64748b',marginTop:'4px'}}>
-                            c = 3,00 × 10⁸ m/s i vakuum
-                        </div>
-                    </div>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.75rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Fotonens energi
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#a855f7',fontWeight:600}}>
-                            <em>E</em> = <em>h</em> · <em>f</em>
-                        </div>
-                        <div style={{fontSize:'0.78rem',color:'#64748b',marginTop:'4px'}}>
-                            h = 6,63 × 10⁻³⁴ J·s (Plancks konstant)
-                        </div>
-                    </div>
-
-                    <div className="formula-box">
-                        <div style={{fontSize:'0.75rem',color:'#94a3b8',marginBottom:'6px',fontWeight:600}}>
-                            Sambandet λ och E
-                        </div>
-                        <div style={{fontSize:'1.05rem',color:'#22c55e',fontWeight:600}}>
-                            <em>E</em> = <em>h</em> · <em>c</em> / <em>λ</em>
-                        </div>
-                        <div style={{fontSize:'0.78rem',color:'#64748b',marginTop:'4px'}}>
-                            Kortare våglängd → högre energi
-                        </div>
-                    </div>
-                </div>
-
-                <div style={{
-                    display:'grid',
-                    gridTemplateColumns:'repeat(auto-fit,minmax(260px,1fr))',
-                    gap:'16px',
-                    fontSize:'0.85rem',
-                    color:'#94a3b8',
-                    lineHeight:1.7,
-                }}>
-                    <div>
-                        <strong style={{color:'#cbd5e1',display:'block',marginBottom:'4px'}}>
-                            Varför kortare våglängd ger mer energi
-                        </strong>
-                        Eftersom ljusets hastighet <em>c</em> är konstant gäller att en kortare våglängd <em>λ</em> innebär en högre frekvens <em>f</em>. Fotonens energi är proportionell mot frekvensen (<em>E = h·f</em>), och därför bär fotoner med kort våglängd — som röntgen och gammastrålning — mycket mer energi än till exempel radiovågor.
-                    </div>
-                    <div>
-                        <strong style={{color:'#cbd5e1',display:'block',marginBottom:'4px'}}>
-                            Joniserande strålning
-                        </strong>
-                        Strålning med våglängd kortare än ungefär 125 nm (UV-C, röntgen, gamma) kallas joniserande. Fotonerna har tillräcklig energi för att slå loss elektroner från atomer. Detta kan bryta kemiska bindningar i DNA och orsaka cellskador. Strålning med längre våglängd — som synligt ljus, IR och radiovågor — saknar denna förmåga och kallas icke-joniserande.
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    );
-}
-
-// Mount
-const container = document.getElementById('root');
-const rootEl = ReactDOM.createRoot(container);
-rootEl.render(<EMSpectrum/>);
-</script>
-
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>

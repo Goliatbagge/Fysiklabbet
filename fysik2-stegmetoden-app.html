@@ -66,19 +66,19 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
-        /* Scenen: en svg med egen proportion (1000 × 660). Mobilen (sektion 8 i
+        /* Scenen: en svg med egen proportion (1000 × 580). Mobilen (sektion 8 i
            styles-laborans-sim.css) dockar verktygen under den. */
         .scene-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 1000 / 660;
+            aspect-ratio: 1000 / 580;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
             box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
             user-select: none;
             -webkit-user-select: none;
-            background: #f3eee4;
+            background: linear-gradient(#f7f2e8, #ece3d2) !important;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
@@ -154,7 +154,7 @@
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
             font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
         }
-        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: inherit; opacity: 0.85; }
         .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
         .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -202,7 +202,7 @@
         .kalk td.kalk-rub { font-weight: 600; text-align: center; background: #f6f2e8; }
         .kalk thead tr:nth-child(2) td { position: sticky; top: 22px; z-index: 1; }
         .kalk tr.vald td { background: #e8f0fd; }
-        .kalk td.ref { outline: 2px solid #e0701a; outline-offset: -2px; }
+        .kalk td.ref { outline: 2px solid #b45309; outline-offset: -2px; }
         .kalk td.akt { outline: 2px solid #2563c9; outline-offset: -2px; background: #dbe7fb; }
         .kalk-konst { flex: 0 0 auto; }
         .steg-tab { border-collapse: collapse; font-size: 13.5px; width: 100%; font-variant-numeric: tabular-nums; }
@@ -474,10 +474,10 @@
             soft:  'rgba(15,22,32,0.7)',
             steg:  '#2563c9',
             exakt: '#7c828c',
-            fart:  '#15803d',
-            acc:   '#c8324a',
-            luft:  '#e0701a',
-            tyngd: '#2563c9',
+            fart:  '#2563c9',
+            acc:   '#c0392b',
+            luft:  '#b45309',
+            tyngd: '#c0392b',
         };
         const DT_VAL = [0.2, 0.1, 0.05, 0.02, 0.01];
         const DT_JAMFOR = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.001];
@@ -486,8 +486,17 @@
         // ════════════════════════════════════════════════════════
         //  SCENENS GEOMETRI (viewBox 1000 × 560)
         // ════════════════════════════════════════════════════════
-        const VB_W = 1000, VB_H = 580;
-        const PL = { x0: 78, x1: 960, y0: 70, y1: 440 };   // banans ritruta, marken vid y1 (plats under för steget under marken)
+        // På en telefon (högst 600 px) ritas en smal, hög scen i stället, så att
+        // texten går att läsa. App väljer geometri med sattGeo() i varje render.
+        const GEO = {
+            bred: { smal: false, W: 1000, H: () => 580, PL: { x0: 78, x1: 960, y0: 106, y1: 440 }, banaX: 620, leg: 250,
+                    felkarta: { x0: 720, x1: 955, y0: 172, y1: 352 }, torn: { x0: 78, x1: 400, y0: 96, y1: 440, boll: 170 }, vt: { x0: 460, x1: 950, y0: 122, y1: 440 } },
+            smal: { smal: true, W: 440, H: (lage) => ({ 1: 432, 2: 650, 3: 690 })[lage], PL: { x0: 44, x1: 405, y0: 140, y1: 360 }, banaX: 390, leg: 78,
+                    felkarta: { x0: 72, x1: 410, y0: 456, y1: 596 }, torn: { x0: 50, x1: 425, y0: 88, y1: 290, boll: 160 }, vt: { x0: 50, x1: 415, y0: 420, y1: 590 } },
+        };
+        let GE = GEO.bred, PL = GE.PL;      // banans ritruta, marken vid y1 (plats under för steget under marken)
+        const sattGeo = (smal) => { GE = smal ? GEO.smal : GEO.bred; PL = GE.PL; };
+        const FZ = (n) => (GE.smal ? Math.max(14, n + 1) : n + 2);   // teckenstorlek i scenen
 
         // skala med lika enheter i x- och y-led
         function skala(xmax, ymax, x1) {
@@ -543,10 +552,14 @@
                     <line x1={PL.x0 - 30} y1={PL.y1} x2={PL.x1 + 20} y2={PL.y1} stroke="#4f7d47" strokeWidth="1.6" />
                     <line x1={PL.x0} y1={PL.y1} x2={PL.x0} y2={PL.y0 - 34} stroke={COL.ink} strokeWidth="1.2" />
                     <polygon points={`${PL.x0},${PL.y0 - 40} ${PL.x0 - 4},${PL.y0 - 31} ${PL.x0 + 4},${PL.y0 - 31}`} fill={COL.ink} />
-                    <text x={PL.x0 + 8} y={PL.y0 - 32} fontSize="13" fill={COL.ink}><tspan fontStyle="italic">y</tspan> (m)</text>
-                    <text x={PL.x1 + 18} y={PL.y1 + 36} textAnchor="end" fontSize="13" fill={COL.ink}><tspan fontStyle="italic">x</tspan> (m)</text>
-                    {ticks.map((x) => <g key={x}><line x1={S.X(x)} y1={PL.y1} x2={S.X(x)} y2={PL.y1 + 5} stroke={COL.ink} /><text x={S.X(x)} y={PL.y1 + 30} textAnchor="middle" fontSize="11" fill={COL.soft}>{fmt(x, d)}</text></g>)}
-                    {yt.map((y) => <g key={y}><line x1={PL.x0 - 5} y1={S.Y(y)} x2={PL.x0} y2={S.Y(y)} stroke={COL.ink} /><text x={PL.x0 - 8} y={S.Y(y) + 4} textAnchor="end" fontSize="11" fill={COL.soft}>{fmt(y, dy < 1 ? 1 : 0)}</text></g>)}
+                    <line x1={PL.x0} y1={PL.y1} x2={PL.x1 + 20} y2={PL.y1} stroke={COL.ink} strokeWidth="1.2" />
+                    <polygon points={`${PL.x1 + 28},${PL.y1} ${PL.x1 + 19},${PL.y1 - 4} ${PL.x1 + 19},${PL.y1 + 4}`} fill={COL.ink} />
+                    <text x={PL.x0 + 9} y={PL.y0 - 28} fontSize={FZ(14)} fontStyle="italic" fill={COL.ink}>y</text>
+                    <text x={PL.x0 - 9} y={PL.y0 - 28} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>m</text>
+                    <text x={PL.x1 + 26} y={PL.y1 - 10} textAnchor="end" fontSize={FZ(14)} fontStyle="italic" fill={COL.ink}>x</text>
+                    <text x={PL.x1 + 26} y={PL.y1 + 32} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>m</text>
+                    {ticks.filter((x) => S.X(x) < PL.x1 - 8).map((x) => <g key={x}><line x1={S.X(x)} y1={PL.y1} x2={S.X(x)} y2={PL.y1 + 5} stroke={COL.ink} /><text x={S.X(x)} y={PL.y1 + 32} textAnchor="middle" fontSize={FZ(11)} fill={COL.soft}>{fmt(x, d)}</text></g>)}
+                    {yt.filter((y) => S.Y(y) > PL.y0 - 12).map((y) => <g key={y}><line x1={PL.x0 - 5} y1={S.Y(y)} x2={PL.x0} y2={S.Y(y)} stroke={COL.ink} /><text x={PL.x0 - 8} y={S.Y(y) + 4} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>{fmt(y, dy < 1 ? 1 : 0)}</text></g>)}
                 </g>
             );
         };
@@ -569,7 +582,11 @@
             const rader = k.rader.slice(0, antal);
             const sista = rader[rader.length - 1];
             const r = rader[Math.min(vald, rader.length - 1)];
-            const VS = 3.2, AS = 3.2;      // px per m/s och per m/s²
+            // px per m/s och per m/s²: samma skala under hela kastet, kortare när värdena är stora
+            const LM = GE.smal ? 56 : 90, STD = GE.smal ? 3.5 : 5;
+            const VS = Math.min(STD, LM / Math.max(...k.rader.map((q) => Math.hypot(q.vx, q.vy))));
+            const AS = Math.min(STD, LM / Math.max(...k.rader.map((q) => Math.hypot(q.ax, q.ay))));
+            const fartKant = r ? 8 / Math.max(Math.hypot(r.vx, r.vy), 0.01) : 0;      // hastighetspilen börjar vid bollens kant
             return (
                 <g>
                     <Axlar S={S} xmax={(PL.x1 - PL.x0) / S.s * 0.98} ymax={(PL.y1 - PL.y0) / S.s * 0.98} />
@@ -583,18 +600,18 @@
                     {sista && <circle cx={S.X(sista.x)} cy={S.Y(sista.y)} r="8" fill={BOLLFARG[objId][0]} stroke={BOLLFARG[objId][1]} strokeWidth="1.4" />}
                     {r && !dolj && (
                         <g>
-                            <Pil x1={S.X(r.x)} y1={S.Y(r.y)} x2={S.X(r.x) + r.vx * VS} y2={S.Y(r.y) - r.vy * VS} color={COL.fart} width={3.5} head={12} />
+                            <Pil x1={S.X(r.x) + r.vx * fartKant} y1={S.Y(r.y) - r.vy * fartKant} x2={S.X(r.x) + r.vx * (VS + fartKant)} y2={S.Y(r.y) - r.vy * (VS + fartKant)} color={COL.fart} width={3.5} head={12} />
                             <Pil x1={S.X(r.x)} y1={S.Y(r.y)} x2={S.X(r.x) + r.ax * AS} y2={S.Y(r.y) - r.ay * AS} color={COL.acc} width={3.5} head={12} />
-                            <Bet x={S.X(r.x) + r.vx * VS + 8} y={S.Y(r.y) - r.vy * VS - 4} sym="v" color={COL.fart} size={16} />
-                            <Bet x={S.X(r.x) + r.ax * AS + (r.ax < 0 ? -10 : 10)} y={S.Y(r.y) - r.ay * AS + 4} sym="a" color={COL.acc} size={16} anchor={r.ax < 0 ? 'end' : 'start'} />
+                            <Bet x={S.X(r.x) + r.vx * (VS + fartKant) + 8} y={S.Y(r.y) - r.vy * (VS + fartKant) + 5} sym="v" color={COL.fart} size={18} />
+                            <Bet x={S.X(r.x) + r.ax * AS * 0.7 - 10} y={S.Y(r.y) - r.ay * AS * 0.7 + 6} sym="a" color={COL.acc} size={18} anchor="end" />
                         </g>
                     )}
-                    <g fontSize="13" fill={COL.ink}>
-                        <line x1="250" y1="22" x2="274" y2="22" stroke={COL.steg} strokeWidth="2.4" /><circle cx="262" cy="22" r="3.6" fill={COL.steg} />
-                        <text x="280" y="26">stegmetoden, Δ<tspan fontStyle="italic">t</tspan> = {dtText(p.dt)}{NB}s</text>
-                        {visaParabel && <g><line x1="250" y1="44" x2="274" y2="44" stroke={COL.exakt} strokeWidth="1.8" strokeDasharray="6 4" /><text x="280" y="48">{p.k ? 'samma kast utan luftmotstånd' : 'exakt kastparabel'}</text></g>}
-                        <text x="250" y={visaParabel ? 70 : 48} fill={COL.soft}>steg {rader.length - 1} av {k.rader.length - 1}</text>
-                        {antal >= k.rader.length && !dolj && <text x="250" y={visaParabel ? 92 : 70} fill={COL.ink}>kastvidd {fmt(k.kastvidd, 1)}{NB}m, stighöjd {fmt(k.stighojd, 1)}{NB}m</text>}
+                    <g fontSize={FZ(13)} fill={COL.ink} transform={`translate(${GE.leg}, 0)`}>
+                        <line x1="0" y1="22" x2="24" y2="22" stroke={COL.steg} strokeWidth="2.4" /><circle cx="12" cy="22" r="3.6" fill={COL.steg} />
+                        <text x="30" y="27">stegmetoden, Δ<tspan fontStyle="italic">t</tspan> = {dtText(p.dt)}{NB}s</text>
+                        {visaParabel && <g><line x1="0" y1="44" x2="24" y2="44" stroke={COL.exakt} strokeWidth="1.8" strokeDasharray="6 4" /><text x="30" y="49">{p.k ? 'samma kast utan luftmotstånd' : 'exakt kastparabel'}</text></g>}
+                        <text x="0" y={visaParabel ? 71 : 49} fill={COL.soft}>steg {rader.length - 1} av {k.rader.length - 1}</text>
+                        {antal >= k.rader.length && !dolj && <text x="0" y={visaParabel ? 93 : 71} fill={COL.ink}>kastvidd {fmt(k.kastvidd, 1)}{NB}m, stighöjd {fmt(k.stighojd, 1)}{NB}m</text>}
                     </g>
                 </g>
             );
@@ -651,7 +668,7 @@ const RUBRIK_JSX = [
                             <tbody>
                                 <tr><td className="kalk-rub">Konstant</td><td className="kalk-rub">Värde</td></tr>
                                 {M.KONST.map(([namnK, id], i) => (
-                                    <tr key={id}><td>{namnK}</td>
+                                    <tr key={id}><td>{namnK.split(/^(Δ?)([a-z])/).map((d, q) => (q === 2 ? <em key={q}>{d}</em> : d))}</td>
                                         <td className={(cell && cell[0] === 7 + i ? 'akt ' : '') + (hamtar.includes(id) ? 'ref' : '')} onClick={() => setCell([7 + i, 0])}>
                                             {M.komma([p.dt, M.G, p.k, p.m][i])}</td></tr>
                                 ))}
@@ -659,8 +676,8 @@ const RUBRIK_JSX = [
                         </table>
                     </div>
                     <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                        Cellerna som formeln hämtar sina värden från markeras. Raderna 2–{rader.length + 1} motsvarar stegen
-                        <em> n</em> = 0–{rader.length - 1}.
+                        Cellerna som formeln hämtar sina värden från markeras. {rader.length > 1 && <span>Raderna 2–{rader.length + 1} motsvarar stegen
+                        <em> n</em> = 0–{rader.length - 1}.</span>}
                     </p>
                 </div>
             );
@@ -677,13 +694,14 @@ const RUBRIK_JSX = [
         const Lage2 = ({ p, J, dolj, valda }) => {
             const xm = Math.max(...J.korningar.map((r) => r.k.rader[r.k.rader.length - 1].x), J.ref.kastvidd) * 1.03;
             const ym = Math.max(...J.korningar.map((r) => r.k.stighojd), J.ref.stighojd) * 1.18;
-            const S = skala(xm, ym, 620);
+            const S = skala(xm, ym, GE.banaX);
             const ref = J.ref;
             // felkartan
-            const F = { x0: 720, x1: 955, y0: 120, y1: 330 };
+            const F = GE.felkarta;
             const fel = J.korningar.map((r) => ({ dt: r.dt, f: Math.abs(r.k.kastvidd - ref.kastvidd) }));
             const fmax = Math.max(...fel.map((q) => Math.abs(q.f))) * 1.15 || 1;
             const FX = (dt) => F.x0 + (F.x1 - F.x0) * dt / 0.2, FY = (f) => F.y1 - (F.y1 - F.y0) * f / fmax;
+            const felTal = []; { const d = steg125(fmax) * 2; for (let f = d; FY(f) > F.y0 + 8; f += d) felTal.push(f); }
             const lutning = fel.find((q) => q.dt === 0.01).f / 0.01;
             return (
                 <g>
@@ -695,20 +713,26 @@ const RUBRIK_JSX = [
                                   fill="none" stroke={FARGER[i]} strokeWidth={r.dt >= 0.05 ? 2.2 : 1.6} strokeLinejoin="round" />
                     ))}
                     {/* felkartan */}
-                    <rect x={F.x0 - 60} y={F.y0 - 34} width={F.x1 - F.x0 + 80} height={F.y1 - F.y0 + 82} rx="8" fill="#f7f2e8" stroke="rgba(15,22,32,0.2)" />
-                    <text x={F.x0 - 48} y={F.y0 - 14} fontSize="13" fontWeight="600" fill={COL.ink}>Felet i kastvidden (belopp)</text>
+                    <rect x={F.x0 - 62} y={F.y0 - 52} width={F.x1 - F.x0 + 82} height={F.y1 - F.y0 + 92} rx="8" fill="#f7f2e8" stroke="rgba(15,22,32,0.2)" />
+                    <text x={F.x0 - 50} y={F.y0 - 30} fontSize={FZ(13)} fontWeight="600" fill={COL.ink}>Felet i kastvidden (belopp)</text>
                     <line x1={F.x0} y1={F.y1} x2={F.x1 + 6} y2={F.y1} stroke={COL.ink} strokeWidth="1.1" />
                     <line x1={F.x0} y1={F.y1} x2={F.x0} y2={F.y0 - 6} stroke={COL.ink} strokeWidth="1.1" />
-                    {[0.05, 0.1, 0.15, 0.2].map((dt) => <text key={dt} x={FX(dt)} y={F.y1 + 15} textAnchor="middle" fontSize="10" fill={COL.soft}>{fmt(dt, 2)}</text>)}
-                    <text x={F.x1 + 6} y={F.y1 + 32} textAnchor="end" fontSize="11" fill={COL.soft}>tidssteg Δ<tspan fontStyle="italic">t</tspan> (s)</text>
-                    <text x={F.x0 - 6} y={F.y0 + 4} textAnchor="end" fontSize="10" fill={COL.soft}>{fmt(fmax, fmax < 1 ? 2 : 1)} m</text>
-                    <text x={F.x0 - 6} y={F.y1 + 4} textAnchor="end" fontSize="10" fill={COL.soft}>0</text>
+                    <polygon points={`${F.x1 + 13},${F.y1} ${F.x1 + 5},${F.y1 - 3.5} ${F.x1 + 5},${F.y1 + 3.5}`} fill={COL.ink} />
+                    <polygon points={`${F.x0},${F.y0 - 13} ${F.x0 - 3.5},${F.y0 - 5} ${F.x0 + 3.5},${F.y0 - 5}`} fill={COL.ink} />
+                    {[0.05, 0.1, 0.15].map((dt) => <text key={dt} x={FX(dt)} y={F.y1 + 19} textAnchor="middle" fontSize={FZ(11)} fill={COL.soft}>{fmt(dt, 2)}</text>)}
+                    <text x={F.x1 - 4} y={F.y1 + 19} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>0,20</text>
+                    <text x={F.x1 + 13} y={F.y1 + 19} textAnchor="end" fontSize={FZ(11)} fill={COL.ink}>s</text>
+                    <text x={F.x1 + 13} y={F.y1 - 9} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>Δ<tspan fontStyle="italic">t</tspan></text>
+                    <text x={F.x0 - 7} y={F.y0 - 4} textAnchor="end" fontSize={FZ(11)} fill={COL.ink}>m</text>
+                    <text x={F.x0 - 7} y={F.y1 + 5} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>0</text>
+                    {felTal.map((f) => <g key={f}><line x1={F.x0 - 4} y1={FY(f)} x2={F.x0} y2={FY(f)} stroke={COL.ink} /><text x={F.x0 - 7} y={FY(f) + 5} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>{M.komma(+f.toFixed(3))}</text></g>)}
                     {!dolj && <line x1={FX(0)} y1={FY(0)} x2={FX(0.2)} y2={FY(lutning * 0.2)} stroke={COL.soft} strokeWidth="1" strokeDasharray="4 4" />}
                     {fel.map((q, i) => (dolj && i > 0 ? null : <circle key={q.dt} cx={FX(q.dt)} cy={FY(q.f)} r="4.2" fill={FARGER[i]} stroke={COL.ink} strokeWidth="0.8" />))}
-                    <g fontSize="13" fill={COL.ink}>
-                        <line x1="250" y1="22" x2="274" y2="22" stroke={COL.exakt} strokeWidth="1.8" strokeDasharray="6 4" />
-                        <text x="280" y="26">{p.k ? <tspan>referens med Δ<tspan fontStyle="italic">t</tspan> = 0,0001{NB}s</tspan> : 'exakt kastparabel'}</text>
-                        <text x="250" y="48" fill={COL.soft}>Blått: stegmetoden, mörkare för kortare tidssteg.</text>
+                    <g fontSize={FZ(13)} fill={COL.ink} transform={`translate(${GE.leg}, 0)`}>
+                        <line x1="0" y1="22" x2="24" y2="22" stroke={COL.exakt} strokeWidth="1.8" strokeDasharray="6 4" />
+                        <text x="30" y="27">{p.k ? <tspan>nästan exakt, Δ<tspan fontStyle="italic">t</tspan> = 0,0001{NB}s</tspan> : 'exakt kastparabel'}</text>
+                        <text x="0" y="49" fill={COL.soft}>Blått: stegmetoden, mörkare{GE.smal ? '' : ' för kortare tidssteg.'}</text>
+                        {GE.smal && <text x="0" y="69" fill={COL.soft}>för kortare tidssteg.</text>}
                     </g>
                 </g>
             );
@@ -719,9 +743,9 @@ const RUBRIK_JSX = [
         // ════════════════════════════════════════════════════════
         const BOLLAR = [['tennis', '#d4e157', '#7c8b1f'], ['badminton', '#ffffff', '#6b7280']];
         const Lage3 = ({ H, falls, t, dolj }) => {
-            const T = { x0: 70, y0: 60, y1: 440 };
+            const T = GE.torn;
             const Ys = (s) => T.y0 + (T.y1 - T.y0) * s / H;
-            const G = { x0: 450, x1: 950, y0: 70, y1: 440 };
+            const G = GE.vt;
             const tMax = Math.max(...falls.map((f) => f.rader[f.rader.length - 1].t)) * 1.05;
             const vMax = Math.max(...falls.map((f) => Math.max(f.vGrans, f.rader[f.rader.length - 1].v))) * 1.12;
             const GX = (tt) => G.x0 + (G.x1 - G.x0) * tt / tMax, GY = (v) => G.y1 - (G.y1 - G.y0) * v / vMax;
@@ -732,32 +756,35 @@ const RUBRIK_JSX = [
             return (
                 <g>
                     {/* höjdskala och mark */}
-                    <rect x="40" y={T.y1} width="360" height="16" fill="#cfe3c2" />
-                    <line x1="40" y1={T.y1} x2="400" y2={T.y1} stroke="#4f7d47" strokeWidth="1.6" />
+                    <rect x={T.x0 - 30} y={T.y1} width={T.x1 - T.x0 + 30} height="16" fill="#cfe3c2" />
+                    <line x1={T.x0 - 30} y1={T.y1} x2={T.x1} y2={T.y1} stroke="#4f7d47" strokeWidth="1.6" />
                     <line x1={T.x0} y1={T.y0} x2={T.x0} y2={T.y1} stroke={COL.ink} strokeWidth="1.2" />
-                    {(() => { const d = steg125(H), ut = []; for (let h = 0; h <= H + 1e-9; h += d) ut.push(h); return ut; })().map((h) => <g key={h}><line x1={T.x0 - 5} y1={Ys(H - h)} x2={T.x0} y2={Ys(H - h)} stroke={COL.ink} /><text x={T.x0 - 8} y={Ys(H - h) + 4} textAnchor="end" fontSize="11" fill={COL.soft}>{fmt(h, 0)}</text></g>)}
-                    <text x={T.x0 + 6} y={T.y0 - 14} fontSize="13" fill={COL.ink}>höjd (m)</text>
+                    <polygon points={`${T.x0},${T.y0 - 22} ${T.x0 - 4},${T.y0 - 13} ${T.x0 + 4},${T.y0 - 13}`} fill={COL.ink} />
+                    <line x1={T.x0} y1={T.y0} x2={T.x0} y2={T.y0 - 14} stroke={COL.ink} strokeWidth="1.2" />
+                    {(() => { const d = steg125(H), ut = []; for (let h = 0; h <= H + 1e-9; h += d) ut.push(h); return ut; })().map((h) => <g key={h}><line x1={T.x0 - 5} y1={Ys(H - h)} x2={T.x0} y2={Ys(H - h)} stroke={COL.ink} /><text x={T.x0 - 8} y={Ys(H - h) + 4} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>{fmt(h, 0)}</text></g>)}
+                    <text x={T.x0 + 9} y={T.y0 - 13} fontSize={FZ(13)} fill={COL.ink}>höjd</text>
+                    <text x={T.x0 - 9} y={T.y0 - 13} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>m</text>
                     {falls.map((f, i) => {
                         const s = Math.min(H, M.vid(f.rader, t, 's')), v = M.vid(f.rader, t, 'v');
-                        const x = 170 + i * 140, badm = f.obj === M.FOREMAL.badminton;
+                        const x = T.boll + i * (GE.smal ? 165 : 140), badm = f.obj === M.FOREMAL.badminton;
                         const y = Ys(s) - (badm ? 14 : 10);         // bollens tyngdpunkt (korken på badmintonbollen)
                         const FG = f.obj.m * M.G, Fl = f.obj.k * v * v, L = 56;
                         const nere = s >= H - 1e-9;      // landat: inga krafter ritas (marken tar emot)
                         
                         return (
                             <g key={i}>
-                                <text x={x} y={T.y1 + 34} textAnchor="middle" fontSize="13" fontWeight="600" fill={COL.ink}>{f.obj.namn}</text>
+                                <text x={x} y={T.y1 + 34} textAnchor="middle" fontSize={FZ(13)} fontWeight="600" fill={COL.ink}>{f.obj.namn}</text>
                                 {badm
                                     ? <g><path d={`M ${x - 9} ${y - 22} L ${x + 9} ${y - 22} L ${x + 5} ${y - 6} L ${x - 5} ${y - 6} Z`} fill="#fff" stroke="#6b7280" strokeWidth="1.2" /><circle cx={x} cy={y + 1} r="6" fill="#f3f4f6" stroke="#6b7280" strokeWidth="1.2" /></g>
                                     : <circle cx={x} cy={y} r="10" fill="#d4e157" stroke="#7c8b1f" strokeWidth="1.4" />}
                                 {!nere && <circle cx={x} cy={y} r="2.6" fill={COL.ink} />}
                                 {!nere && <Pil x1={x} y1={y} x2={x} y2={y + L} color={COL.tyngd} width={3.5} head={11} edge />}
                                 {!nere && Fl / FG * L > 3 && <Pil x1={x} y1={y} x2={x} y2={y - Fl / FG * L} color={COL.luft} width={3.5} head={11} edge />}
-                                {!nere && <Bet x={x + 12} y={y + L - 2} sym="F" idx="G" color={COL.tyngd} size={14} />}
-                                {!nere && Fl / FG * L > 3 && <Bet x={x + 12} y={y - Fl / FG * L + 10} sym="F" idx="luft" color={COL.luft} size={14} />}
-                                <text x={x} y={T.y1 + 54} textAnchor="middle" fontSize="13" fill={COL.ink}>{nere ? 'nedslagsfart' : <tspan><tspan fontStyle="italic">v</tspan> = {fmt(v, 1)}{NB}m/s</tspan>}</text>
-                                {nere && <text x={x} y={T.y1 + 72} textAnchor="middle" fontSize="13" fill={COL.ink}>{fmt(v, 1)}{NB}m/s</text>}
-                                {!nere && v > 0.99 * f.vGrans && <text x={x + 14} y={y + 4} fontSize="12" fill={COL.soft}>jämvikt</text>}
+                                {!nere && <Bet x={x + 12} y={y + L - 2} sym="F" idx="G" color={COL.tyngd} size={16} />}
+                                {!nere && Fl / FG * L > 3 && <Bet x={x + 12} y={y - Fl / FG * L + 10} sym="F" idx="luft" color={COL.luft} size={16} />}
+                                <text x={x} y={T.y1 + 54} textAnchor="middle" fontSize={FZ(13)} fill={COL.ink}>{nere ? 'nedslagsfart' : <tspan><tspan fontStyle="italic">v</tspan> = {fmt(v, 1)}{NB}m/s</tspan>}</text>
+                                {nere && <text x={x} y={T.y1 + 72} textAnchor="middle" fontSize={FZ(13)} fill={COL.ink}>{fmt(v, 1)}{NB}m/s</text>}
+                                {!nere && v > 0.99 * f.vGrans && <text x={x + 14} y={y + 4} fontSize={FZ(12)} fill={COL.soft}>jämvikt</text>}
                             </g>
                         );
                     })}
@@ -766,26 +793,39 @@ const RUBRIK_JSX = [
                     <polygon points={`${G.x1 + 14},${G.y1} ${G.x1 + 5},${G.y1 - 4} ${G.x1 + 5},${G.y1 + 4}`} fill={COL.ink} />
                     <line x1={G.x0} y1={G.y1} x2={G.x0} y2={G.y0 - 22} stroke={COL.ink} strokeWidth="1.2" />
                     <polygon points={`${G.x0},${G.y0 - 28} ${G.x0 - 4},${G.y0 - 19} ${G.x0 + 4},${G.y0 - 19}`} fill={COL.ink} />
-                    <text x={G.x0 + 8} y={G.y0 - 18} fontSize="13" fill={COL.ink}><tspan fontStyle="italic">v</tspan> (m/s)</text>
-                    <text x={G.x1 + 14} y={G.y1 + 32} textAnchor="end" fontSize="13" fill={COL.ink}><tspan fontStyle="italic">t</tspan> (s)</text>
-                    {tt.map((q) => <g key={q}><line x1={GX(q)} y1={G.y1} x2={GX(q)} y2={G.y1 + 5} stroke={COL.ink} /><text x={GX(q)} y={G.y1 + 18} textAnchor="middle" fontSize="11" fill={COL.soft}>{fmt(q, dtt < 1 ? 1 : 0)}</text></g>)}
-                    {vv.map((q) => <g key={q}><line x1={G.x0 - 5} y1={GY(q)} x2={G.x0} y2={GY(q)} stroke={COL.ink} /><text x={G.x0 - 8} y={GY(q) + 4} textAnchor="end" fontSize="11" fill={COL.soft}>{fmt(q, 0)}</text></g>)}
+                    <text x={G.x0 + 9} y={G.y0 - 17} fontSize={FZ(14)} fontStyle="italic" fill={COL.ink}>v</text>
+                    <text x={G.x0 - 9} y={G.y0 - 17} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>m/s</text>
+                    <text x={G.x1 + 14} y={G.y1 - 9} textAnchor="end" fontSize={FZ(14)} fontStyle="italic" fill={COL.ink}>t</text>
+                    <text x={G.x1 + 14} y={G.y1 + 20} textAnchor="end" fontSize={FZ(12)} fill={COL.ink}>s</text>
+                    {tt.filter((q) => GX(q) < G.x1 - 14).map((q) => <g key={q}><line x1={GX(q)} y1={G.y1} x2={GX(q)} y2={G.y1 + 5} stroke={COL.ink} /><text x={GX(q)} y={G.y1 + 20} textAnchor="middle" fontSize={FZ(11)} fill={COL.soft}>{fmt(q, dtt < 1 ? 1 : 0)}</text></g>)}
+                    {vv.map((q) => <g key={q}><line x1={G.x0 - 5} y1={GY(q)} x2={G.x0} y2={GY(q)} stroke={COL.ink} /><text x={G.x0 - 8} y={GY(q) + 4} textAnchor="end" fontSize={FZ(11)} fill={COL.soft}>{fmt(q, 0)}</text></g>)}
                     {falls.map((f, i) => {
                         const pts = f.rader.filter((q, j) => q.t <= t && (j % 5 === 0)).map((q) => `${GX(q.t).toFixed(1)},${GY(q.v).toFixed(1)}`);
                         const farg = i === 0 ? '#7c8b1f' : '#4b5563';
                         return (
                             <g key={i}>
                                 {!dolj && f.vGrans < vMax && <line x1={G.x0} y1={GY(f.vGrans)} x2={G.x1} y2={GY(f.vGrans)} stroke={farg} strokeWidth="1.1" strokeDasharray="5 4" />}
-                                {!dolj && f.vGrans < vMax && <text x={G.x1} y={GY(f.vGrans) - 6} textAnchor="end" fontSize="12" fill={farg}>gränshastighet {fmt(f.vGrans, 1)}{NB}m/s</text>}
+                                {!dolj && f.vGrans < vMax && <text x={G.x1} y={GY(f.vGrans) - 6} textAnchor="end" fontSize={FZ(12)} fill={farg}>gränshastighet {fmt(f.vGrans, 1)}{NB}m/s</text>}
                                 {pts.length > 1 && <polyline points={pts.join(' ')} fill="none" stroke={farg} strokeWidth="2.4" strokeLinejoin="round" />}
                             </g>
                         );
                     })}
-                    <text x={G.x0 + 10} y={G.y1 + 46} fontSize="12" fill={COL.soft}>Räknat med stegmetoden, Δ<tspan fontStyle="italic">t</tspan> = 0,01{NB}s.</text>
-                    <text x="40" y={T.y1 + 100} fontSize="12" fill={COL.soft}>Pilarna är ritade i varje bolls egen skala:</text>
-                    <text x="40" y={T.y1 + 116} fontSize="12" fill={COL.soft}>tennisbollens tyngdkraft är elva gånger större.</text>
-                    {(() => { const tb = falls.find((f) => f.obj === M.FOREMAL.tennis); if (!tb || dolj) return null; const vs = tb.rader[tb.rader.length - 1].v;
-                        return vs < 0.97 * tb.vGrans ? <text x={G.x0 + 10} y={G.y1 + 64} fontSize="12" fill={COL.soft}>Tennisbollen hinner inte nå sin gränshastighet på {fmt(H, 0)}{NB}m ({fmt(vs, 1)} av {fmt(tb.vGrans, 1)}{NB}m/s).</text> : null; })()}
+                    {(() => {
+                        const tb = falls.find((f) => f.obj === M.FOREMAL.tennis), vs = tb && tb.rader[tb.rader.length - 1].v;
+                        const hinner = tb && !dolj && vs < 0.97 * tb.vGrans;
+                        const x = GE.smal ? 14 : G.x0 + 10, y = G.y1 + 46;
+                        return (
+                            <g fontSize={FZ(12)} fill={COL.soft}>
+                                <text x={x} y={y}>Räknat med stegmetoden, Δ<tspan fontStyle="italic">t</tspan> = 0,01{NB}s.</text>
+                                {hinner && <text x={x} y={y + 19}>Tennisbollen når {fmt(vs, 1)}{NB}m/s, men dess gräns-</text>}
+                                {hinner && <text x={x} y={y + 38}>hastighet är {fmt(tb.vGrans, 1)}{NB}m/s.</text>}
+                            </g>
+                        );
+                    })()}
+                    {falls.length > 1 && !GE.smal && <g fontSize={FZ(12)} fill={COL.soft}>
+                        <text x="40" y={T.y1 + 100}>Pilarna är ritade i varje bolls egen skala:</text>
+                        <text x="40" y={T.y1 + 119}>tennisbollens tyngdkraft är drygt elva gånger så stor.</text>
+                    </g>}
                 </g>
             );
         };
@@ -819,12 +859,13 @@ const RUBRIK_JSX = [
             );
         };
         const Slider = ({ label, value, min, max, step, onChange, disabled, children }) => (
-            <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs flex-shrink-0" style={{ minWidth: 112, color: 'var(--lab-ink-soft)' }}
-                      dangerouslySetInnerHTML={{ __html: label }} />
+            <div className="mb-2">
+                <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs" style={{ color: 'var(--lab-ink-soft)' }} dangerouslySetInnerHTML={{ __html: label }} />
+                    {children}
+                </div>
                 <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
-                       onChange={(e) => onChange(parseFloat(e.target.value))} className="flex-1 cursor-pointer" />
-                {children}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full cursor-pointer" />
             </div>
         );
         const StSlider = ({ label, value, min, max, step, onChange, disabled, valueNode }) => (
@@ -864,10 +905,10 @@ const RUBRIK_JSX = [
                     </div>
                     <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 500 }}>
                         Nytt värde = gammalt värde + ändringen under tidssteget. Detsamma gäller för <em>y</em> och för hastigheterna:
-                        {' '}<Vi s="v" a="x" b="n+1" /> = <Vi s="v" a="x" b="n" /> + <Vi s="a" a="x" b="n" /> · Δ<em>t</em>. Luftmotståndet
+                        {' '}<span style={{ whiteSpace: 'nowrap' }}><Vi s="v" a="x" b="n+1" /> = <Vi s="v" a="x" b="n" /> + <Vi s="a" a="x" b="n" /> · Δ<em>t</em>.</span> Luftmotståndet
                         {' '}<Sub s="F" i="luft" /> = <em>k</em> · <em>v</em>² är motriktat hastigheten och ger
-                        {' '}<Sub s="a" i="x" /> = −<Brak t={<em>k</em>} n={<em>m</em>} /> · <em>v</em> · <Sub s="v" i="x" /> och
-                        {' '}<Sub s="a" i="y" /> = −<em>g</em> − <Brak t={<em>k</em>} n={<em>m</em>} /> · <em>v</em> · <Sub s="v" i="y" />.
+                        {' '}<span style={{ whiteSpace: 'nowrap' }}><Vi s="a" a="x" /> = −<Brak t={<em>k</em>} n={<em>m</em>} /> · <em>v</em> · <Vi s="v" a="x" /></span> och
+                        {' '}<span style={{ whiteSpace: 'nowrap' }}><Vi s="a" a="y" /> = −<em>g</em> − <Brak t={<em>k</em>} n={<em>m</em>} /> · <em>v</em> · <Vi s="v" a="y" />.</span>
                     </div>
                 </div>
             </div>
@@ -880,7 +921,7 @@ const RUBRIK_JSX = [
             { id: 'ex1',  namn: 'Exempel 1 från teorin', sub: '8,0 m/s och 6,0 m/s, Δt = 0,1 s', cfg: { lage: 1, obj: 'tennis', luft: false, v0x: 8, v0y: 6, dt: 0.1, kor: true } },
             { id: 'dt',   namn: 'Långt och kort tidssteg', sub: '0,2 s mot 0,001 s', cfg: { lage: 2, obj: 'tennis', luft: false, v0x: 8, v0y: 6, valda: [0.2, 0.001] } },
             { id: 'luft', namn: 'Tennisboll och badmintonboll', sub: 'släpps från 30 m', cfg: { lage: 3, H: 30 } },
-            { id: 'basta', namn: 'Bästa utkastvinkeln', sub: 'tennisboll, 30 m/s, 39°', cfg: { lage: 1, obj: 'tennis', luft: true, v0x: 23.3, v0y: 18.9, dt: 0.05, kor: true } },
+            { id: 'basta', namn: 'Bästa elevationsvinkeln', sub: 'tennisboll, 30 m/s, 39°', cfg: { lage: 1, obj: 'tennis', luft: true, v0x: 23.3, v0y: 18.9, dt: 0.05, kor: true } },
             { id: 'v45',  namn: 'Samma kast vid 45°', sub: 'tennisboll, 30 m/s, kortare', cfg: { lage: 1, obj: 'tennis', luft: true, v0x: 21.2, v0y: 21.2, dt: 0.05, kor: true } },
             { id: 'grans', namn: 'Gränshastigheten', sub: 'badmintonbollen nära gränshastigheten efter knappt 9 m', cfg: { lage: 3, H: 10 } },
         ];
@@ -917,6 +958,13 @@ const RUBRIK_JSX = [
             const [svarStatus, setSvarStatus] = useState(null);
             const [poang, setPoang] = useState({ ratt: 0, totalt: 0, svit: 0 });
 
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
+            sattGeo(smal);
             const O = M.FOREMAL[obj];
             const p = gissa && gissa.typ === 'fel'
                 ? { v0x: gissa.v0x, v0y: gissa.v0y, k: 0, m: 1, dt }
@@ -1002,7 +1050,7 @@ const RUBRIK_JSX = [
                 } else {
                     const o = M.FOREMAL[u.obj], v = Math.sqrt(o.m * M.G / o.k);
                     ratt = Math.abs(n - v) <= 0.03 * v;
-                    text = <span>{ratt ? 'Rätt!' : 'Inte riktigt.'} Vid gränshastigheten är luftmotståndet lika stort som tyngdkraften, <em>k</em> · <em>v</em>² = <em>m</em> · <em>g</em>. Det ger <em>v</em> = √<Brak t={<span><em>m</em> · <em>g</em></span>} n={<em>k</em>} /> = √<Brak t={`${M.komma(o.m)}${NB}kg · 9,82${NB}N/kg`} n={`${M.komma(o.k)}${NB}kg/m`} /> ≈ {fmt(v, 1)}{NB}m/s.</span>;
+                    text = <span>{ratt ? 'Rätt!' : 'Inte riktigt.'} Vid gränshastigheten är luftmotståndet lika stort som tyngdkraften, <em>k</em> · <em>v</em>² = <em>m</em> · <em>g</em>. Det ger <em>v</em>² = <Brak t={<span><em>m</em> · <em>g</em></span>} n={<em>k</em>} /> = <Brak t={`${M.komma(o.m)} · 9,82`} n={M.komma(o.k)} /> ≈ {fmt(v * v, 0)}{NB}m²/s², och <em>v</em> ≈ {fmt(v, 1)}{NB}m/s.</span>;
                     setTimeout(() => setFallKor(true), 300);
                 }
                 setSvarStatus({ ratt, text });
@@ -1112,13 +1160,13 @@ const RUBRIK_JSX = [
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Stegmetoden
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.9">Fysik nivå 2</a> / Stegmetoden
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Stegmetoden</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
                             Räkna ett kast steg för steg, precis som i ett kalkylblad: varje rad är ett tidssteg och varje punkt i banan en rad.
-                            Se hur felet beror på tidssteget och lägg till luftmotstånd. Släpp sedan en tennisboll och en badmintonboll och se hur
-                            de når sin gränshastighet.
+                            Se hur felet beror på tidssteget och lägg till luftmotstånd. Släpp sedan en tennisboll och en badmintonboll och se
+                            vilken av dem som hinner nå sin gränshastighet.
                         </p>
 
                         <FormelKort />
@@ -1126,14 +1174,8 @@ const RUBRIK_JSX = [
                         <main className="flex flex-col lg:flex-row gap-6">
                             <div className="lg:w-2/3 xl:w-3/4 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+                                    <svg viewBox={`0 0 ${GE.W} ${GE.H(lage)}`} preserveAspectRatio="xMidYMid meet" role="img"
                                          aria-label="Ett kast räknat med stegmetoden: blå punkter för varje tidssteg, den exakta kastparabeln streckad, och pilar för hastighet och acceleration.">
-                                        <defs>
-                                            <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
-                                            </linearGradient>
-                                        </defs>
-                                        <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
                                         <g fontFamily="Poppins, sans-serif">
                                             {lage === 1 && <Lage1 p={p} k={k} antal={antal} vald={vald} setVald={(i) => { setVald(i); setCell(null); }} dolj={dolj} objId={obj} visaUtan={visaUtan} />}
                                             {lage === 2 && <Lage2 p={p} J={J} dolj={dolj} valda={valda} />}
@@ -1156,15 +1198,15 @@ const RUBRIK_JSX = [
                                 {lage === 1 && <Kalkylblad p={p} k={k} antal={antal} vald={vald} setVald={setVald} cell={cell} setCell={setCell} dolj={dolj} />}
                                 {lage === 1 && kopierat && <p className="text-sm mt-2" style={{ color: '#15803d' }}>{kopierat}</p>}
                                 {lage === 1 && dt > 0.5 * bromstid && <p className="text-sm mt-2" style={{ color: 'var(--lab-accent)' }}>
-                                    Tidssteget är för långt för den här bollen. Luftmotståndet bromsar den på ungefär {fmt(bromstid, 2)}{NB}s, och under ett så långt
-                                    steg hinner stegmetoden bromsa bollen mer än den har fart, så att den kan fara bakåt. Välj ett kortare tidssteg.</p>}
+                                    Tidssteget är för långt för den här bollen. Luftmotståndet ändrar farten mycket redan på {fmt(bromstid, 2)}{NB}s. Under ett så långt
+                                    steg minskar hastigheten för mycket, och bollen kan till och med vända bakåt. Välj ett kortare tidssteg.</p>}
                                 {lage === 2 && tabell}
                                 {lage === 2 && p.k > 0 && !dolj && <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Med luftmotstånd gäller ”halva tidssteget, halva felet” bara när tidssteget är kort jämfört med bromstiden <em>m</em>/(<em>k</em> · <em>v</em>),
+                                    Med luftmotstånd gäller ”halva tidssteget, halva felet” bara när tidssteget är kort jämfört med bromstiden <Brak t={<em>m</em>} n={<span><em>k</em> · <em>v</em></span>} />,
                                     här {fmt(bromstid, 2)}{NB}s. Med längre tidssteg hamnar prickarna långt från linjen, och felet kan till och med bli mindre för ett längre
                                     steg när två fel råkar ta ut varandra. Felkartan visar felets belopp; tabellen visar det med tecken.</p>}
                                 {lage === 1 && <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Hastigheten (grön) och accelerationen (röd) ritas för den markerade raden. Klicka på en punkt i banan eller en rad i bladet.</p>}
+                                    Hastigheten (blå) och accelerationen (röd) ritas för den markerade raden. Klicka på en punkt i banan eller en rad i bladet.</p>}
                             </div>
 
                             <div className="lg:w-1/3 xl:w-1/4 order-2">
@@ -1195,7 +1237,7 @@ const RUBRIK_JSX = [
 
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     {!isFullscreen && reglage(Slider, false)}
-                                    {lage !== 3 && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Fart {fmt(fart, 1)}{NB}m/s, utkastvinkel {fmt(vinkel, 0)}°</p>}
+                                    {lage !== 3 && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Fart {fmt(fart, 1)}{NB}m/s, elevationsvinkel {fmt(vinkel, 0)}°</p>}
                                     {lage === 1 && (
                                         <div className="mb-2">
                                             <div className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Tidssteg Δ<em>t</em></div>
@@ -1269,7 +1311,7 @@ const RUBRIK_JSX = [
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Gränshastigheten</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Luftmotståndet växer med kvadraten på farten. När det blivit lika stort som tyngdkraften, <em>k</em> · <em>v</em>² = <em>m</em> · <em>g</em>,
+                                    Luftmotståndet växer med kvadraten på farten. När det blivit lika stort som tyngdkraften, <span style={{ whiteSpace: 'nowrap' }}><em>k</em> · <em>v</em>² = <em>m</em> · <em>g</em>,</span>
                                     är den resulterande kraften noll och farten ökar inte längre. En lätt badmintonboll har nått 95 % av sin
                                     gränshastighet efter drygt 5 meter.
                                 </p>
@@ -1296,7 +1338,7 @@ const RUBRIK_JSX = [
                                 <li><strong>”Med luftmotstånd är 45° fortfarande bästa vinkeln.”</strong> Nej. För en tennisboll som kastas med 30{NB}m/s är det ungefär 39°.</li>
                                 <li><strong>”Luftmotståndet är större på en lätt boll.”</strong> Nej. Luftmotståndet <em>k</em> · <em>v</em>² beror inte på massan,
                                     och tennisbollen och badmintonbollen har ungefär samma <em>k</em>. Men samma kraft ger en lätt boll en mycket större
-                                    acceleration, <em>a</em> = <em>F</em>/<em>m</em>, så den bromsas mer. Utan luftmotstånd faller alla föremål lika fort.</li>
+                                    acceleration, <em>a</em> = <Brak t={<em>F</em>} n={<em>m</em>} />, så den bromsas mer. Utan luftmotstånd faller alla föremål lika fort.</li>
                             </ul>
                         </details>
                     </div>

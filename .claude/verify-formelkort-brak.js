@@ -39,7 +39,7 @@ const CHROME = [process.env.PW_CHROMIUM, 'C:/Program Files/Google/Chrome/Applica
   for (const f of files) {
     const page = await browser.newPage({ viewport: { width: 1400, height: 1000 } });
     try {
-      await page.goto(`http://localhost:${PORT}/${f}`, { waitUntil: 'load', timeout: 30000 });
+      await page.goto(`${(process.env.BAS || `http://localhost:${PORT}`).replace(/\/$/, "")}/${f}`, { waitUntil: 'load', timeout: 30000 });
       await page.waitForTimeout(2500);
       const res = await page.evaluate(() => {
         const isLabel = n => {

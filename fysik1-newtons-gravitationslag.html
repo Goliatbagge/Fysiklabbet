@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Newtons gravitationslag — Fysiklabbet</title>
-    <meta name="description" content="Kraften mellan två massor — F = G · m₁ · m₂ / r².">
+    <meta name="description" content="Dra himlakropparna närmare eller längre isär, ändra massorna och se hur gravitationskraften ändras. Lyft en astronaut från jordytan och följ tyngdfaktorn.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-newtons-gravitationslag.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Newtons gravitationslag — Fysik nivå 1">
-    <meta property="og:description" content="Kraften mellan två massor — F = G · m₁ · m₂ / r².">
+    <meta property="og:description" content="Dra himlakropparna närmare eller längre isär, ändra massorna och se hur gravitationskraften ändras. Lyft en astronaut från jordytan och följ tyngdfaktorn.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-newtons-gravitationslag.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Newtons gravitationslag — Fysik nivå 1">
-    <meta name="twitter:description" content="Kraften mellan två massor — F = G · m₁ · m₂ / r².">
+    <meta name="twitter:description" content="Dra himlakropparna närmare eller längre isär, ändra massorna och se hur gravitationskraften ändras. Lyft en astronaut från jordytan och följ tyngdfaktorn.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -33,6 +33,132 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">')</script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+
+        /* Formelkortet: variablerna i sidans vanliga typsnitt (Formelpresentation
+           punkt 10), etiketter i versaler över och under symbolerna. */
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 19px; white-space: nowrap; }
+        /* Etikett i ett bråk: bredden 0, så att ordet går ut lika långt åt
+           båda håll och bråkstrecket bara blir så brett som symbolerna. */
+        .flbl.brak-etikett { width: 0; display: flex; justify-content: center; white-space: nowrap; }
+        .fk-grupp { display: inline-flex; align-items: center; column-gap: 8px; flex-wrap: nowrap; }
+        @media (max-width: 600px) {
+            .formula-card { justify-content: flex-start; }
+            .formula-card .fnum { font-size: 15px; }
+            .fk-grupp { column-gap: 5px; }
+            .formula-card .flbl { font-size: 8px; letter-spacing: 0; }
+            .scene-wrap:not(:fullscreen) > canvas { aspect-ratio: 460 / 560; }
+        }
+
+        /* Scenen: en canvas med rymdbakgrund. Mörk scen är motiverad här
+           (stjärnor i rymden), precis som tomteblosset. */
+        .scene-wrap {
+            position: relative; width: 100%;
+            border-radius: 12px; overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.35);
+            user-select: none; -webkit-user-select: none; background: #05060d;
+        }
+        .scene-wrap > canvas { display: block; width: 100%; aspect-ratio: 880 / 540; touch-action: none; }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0; border: none;
+        }
+        .scene-wrap:fullscreen > canvas, .scene-wrap:-webkit-full-screen > canvas { height: 100%; aspect-ratio: auto; }
+
+        .scene-toggles {
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+            max-width: 252px;
+        }
+        .scene-toggles .st-title {
+            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
+        }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles label.av { opacity: 0.45; cursor: not-allowed; }
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles select {
+            font-size: 13px; padding: 4px 6px; border-radius: 6px; width: 100%;
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+        }
+        .scene-toggles .st-actions {
+            display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
+        .scene-toggles .st-panels { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .scene-toggles .st-panels .glass-card { background: rgba(255,255,255,0.55); }
+
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease; font-size: 14px;
+        }
+        .btn-toggle:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-prim { background: var(--lab-accent, #c8324a); color: #fff; border-color: var(--lab-accent, #c8324a); }
+        .btn-prim:hover:not(:disabled) { filter: brightness(1.08); }
+        .styr { display: flex; flex-wrap: wrap; gap: 8px; }
+        .styr .btn-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+        .styr .btn-spela { flex: 1 1 140px; }
+        .styr .btn-om { flex: 1 1 100px; }
+
+        .seg { display: grid; gap: 1px; border-radius: 9px; overflow: hidden;
+               border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+               background: var(--lab-line-strong, rgba(15,22,32,0.28)); }
+        .seg button {
+            padding: 8px 6px; font-weight: 600; cursor: pointer; font-size: 13px;
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620); border: none;
+        }
+        .seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+
+        .forsok { display: flex; flex-direction: column; gap: 6px; }
+        .forsok button {
+            text-align: left; padding: 7px 11px; border-radius: 8px; cursor: pointer;
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            font-weight: 600; font-size: 13.5px; transition: all 0.15s ease;
+        }
+        .forsok button:hover { border-color: var(--lab-accent, #c8324a); }
+        .forsok button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); border-color: var(--lab-ink, #0f1620); }
+        .anm { font-size: 12.5px; line-height: 1.45; color: var(--lab-ink-soft, #3a4151); }
+
+        .sl-rad { display: flex; flex-direction: column; gap: 3px; }
+        .sl-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--lab-ink); }
+        .sl-top b { font-size: 13.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); width: 100%; }
+
+        .val { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+        .val button { padding: 5px 9px; border-radius: 999px; border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); background: var(--lab-bg, #f3eee4); font-size: 12.5px; font-weight: 600; color: var(--lab-ink); cursor: pointer; }
+        .val button:hover { border-color: var(--lab-accent, #c8324a); }
+        .val button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); border-color: var(--lab-ink, #0f1620); }
+        .formula-card { display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 12px; }
+        .formula-card sup, .formula-card sub, .sl-top sup, .sl-top sub, .scene-toggles sup, .scene-toggles sub { font-size: 0.7em; line-height: 0; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
+    </style>
 </head>
 <body class="lab-sim">
         <div class="lab-topbar lab-topbar--on-sim">
@@ -106,171 +232,84 @@
         </div>
     </div>
 
-    <div class="page-wrapper">
-        <div id="root"></div>
-    </div>
+    <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useEffect, useRef, useCallback, useMemo } = React;
+        const { useState, useEffect, useRef, useCallback } = React;
 
         // ======================================================================
         // KONSTANTER
         // ======================================================================
-        const G = 6.6743e-11;          // N·m²/kg² — gravitationskonstanten
-        const M_EARTH = 5.972e24;      // kg
-        const R_EARTH = 6.371e6;       // m
-        const M_HUMAN = 70;            // kg
-        const M_SUN   = 1.989e30;      // kg
-        const M_MOON  = 7.342e22;      // kg
-        const M_JUPITER = 1.898e27;    // kg
-
-        // Logiska canvas-mått (rita-koordinatsystem)
-        const CANVAS_W = 880;
-        const CANVAS_H = 540;
-
-        // Pixel→meter-skala för statiskt läge: 1 px = 1e8 m (= 100 000 km)
-        // Det gör t.ex. 800 px ≈ 8·10¹⁰ m (drygt halva Jorden–Sol-avståndet)
-        const M_PER_PX = 1e8;
-
-        // Mass-slider-enhet: 10²⁴ kg (dvs ungefär Jordens massa-storlek)
-        const MASS_UNIT = 1e24;
+        const G = 6.67e-11;            // Nm²/kg², samma värde som i genomgången
+        const M_JORD = 5.972e24;       // kg
+        const R_JORD = 6.371e6;        // m
+        const M_ASTRONAUT = 70;        // kg
+        const AE = 1.496e11;           // m, avståndet mellan jorden och solen
+        const ENHET = 1e24;            // massreglagets enhet, kg
 
         // ======================================================================
-        // HJÄLPFUNKTIONER
+        // TAL OCH TEXT
         // ======================================================================
-        const formatNum = (v, d = 2) => {
-            if (!isFinite(v)) return '∞';
-            return v.toFixed(d).replace('.', ',');
+        const fmt = (v, d) => {
+            const s = v.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            const [hel, dec] = s.split('.');
+            const h = hel.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+            return dec ? h + ',' + dec : h;
+        };
+        const potens = (v, d = 1) => {
+            let e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e);
+            if (parseFloat(m.toFixed(d)) >= 10) { m /= 10; e += 1; }
+            return { m: fmt(m, d), e: String(e).replace('-', '−') };
+        };
+        /* Talet i grundpotensform, som JSX */
+        const Pot = ({ v, d = 1, enhet }) => {
+            const p = potens(v, d);
+            return <span style={{ whiteSpace: 'nowrap' }}>{p.m} · 10<sup>{p.e}</sup>{enhet ? '\u00a0' + enhet : ''}</span>;
+        };
+        /* Samma sak som bitar till canvasen */
+        const potBitar = (v, d, enhet, farg) => {
+            const p = potens(v, d);
+            return [{ t: `${p.m} · 10`, c: farg }, { t: p.e, upp: true, c: farg }, { t: ' ' + enhet, c: farg }];
         };
 
-        // Vetenskaplig notation med svenskt komma och Unicode-superscript
-        const SUPER = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³',
-                        '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
-        const sup = (n) => String(n).split('').map(c => SUPER[c] || c).join('');
-
-        const formatSci = (v, d = 2) => {
-            if (!isFinite(v) || v === 0) return '0';
-            const exp = Math.floor(Math.log10(Math.abs(v)));
-            const mant = v / Math.pow(10, exp);
-            return `${formatNum(mant, d)}·10${sup(exp)}`;
-        };
-
-        // Smart formattering för krafter
-        const formatForce = (F) => {
-            if (!isFinite(F) || F === 0) return '0 N';
-            const abs = Math.abs(F);
-            if (abs < 1e-3) return `${formatSci(F, 2)} N`;
-            if (abs < 1)    return `${formatNum(F, 3)} N`;
-            if (abs < 1e3)  return `${formatNum(F, 1)} N`;
-            if (abs < 1e6)  return `${formatNum(F / 1e3, 2)} kN`;
-            if (abs < 1e9)  return `${formatNum(F / 1e6, 2)} MN`;
-            return `${formatSci(F, 2)} N`;
-        };
-
-        const formatMass = (m_kg) => {
-            return `${formatSci(m_kg, 1)} kg`;
-        };
-
-        const formatDistance = (r_m) => {
-            if (r_m < 1e3)  return `${formatNum(r_m, 1)} m`;
-            if (r_m < 1e6)  return `${formatNum(r_m / 1e3, 1)} km`;
-            if (r_m < 1e9)  return `${formatNum(r_m / 1e6, 1)} Mm`;
-            return `${formatSci(r_m, 1)} m`;
-        };
-
-        // HiDPI-canvas
-        function setupCanvasHiDPI(canvas, logicalW, logicalH) {
-            const dpr = window.devicePixelRatio || 1;
-            const displayW = canvas.clientWidth || logicalW;
-            const targetW = Math.max(logicalW, Math.round(displayW * dpr));
-            const targetH = Math.round(targetW * (logicalH / logicalW));
-            if (canvas.width !== targetW || canvas.height !== targetH) {
-                canvas.width = targetW;
-                canvas.height = targetH;
-            }
-            return targetW / logicalW;
-        }
-
-        // Blandad text (kursiva variabler + raka enheter, valfritt nedsänkt) på canvas
-        function drawMixedText(ctx, parts, x, y, fontSize, weight = '400', align = 'left') {
-            const subFontSize = Math.round(fontSize * 0.72);
-            const subYOffset = fontSize * 0.28;
-            const widths = parts.map(p => {
-                const fs = p.subscript ? subFontSize : fontSize;
-                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fs}px Poppins, sans-serif`;
-                return ctx.measureText(p.text).width;
+        /* Text på canvas med kursiva variabler, index och exponenter. */
+        const skriv = (ctx, bitar, x, y, px, align = 'left', vikt = 600) => {
+            const font = (b) => `${b.i ? 'italic ' : ''}${vikt} ${Math.round((b.ned || b.upp) ? px * 0.72 : px)}px Poppins, sans-serif`;
+            const bredd = bitar.map((b) => { ctx.font = font(b); return ctx.measureText(b.t).width; });
+            const tot = bredd.reduce((a, b) => a + b, 0);
+            let cx = align === 'center' ? x - tot / 2 : align === 'right' ? x - tot : x;
+            ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+            bitar.forEach((b, k) => {
+                ctx.font = font(b); ctx.fillStyle = b.c;
+                ctx.fillText(b.t, cx, y + (b.ned ? px * 0.26 : b.upp ? -px * 0.34 : 0));
+                cx += bredd[k];
             });
-            const total = widths.reduce((a, b) => a + b, 0);
-            let startX = x;
-            if (align === 'right') startX = x - total;
-            else if (align === 'center') startX = x - total / 2;
-            ctx.textAlign = 'left';
-            let cursor = startX;
-            for (let i = 0; i < parts.length; i++) {
-                const p = parts[i];
-                const fs = p.subscript ? subFontSize : fontSize;
-                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fs}px Poppins, sans-serif`;
-                ctx.fillStyle = p.color || ctx.fillStyle;
-                ctx.fillText(p.text, cursor, p.subscript ? y + subYOffset : y);
-                cursor += widths[i];
-            }
-            return total;
-        }
-
-        // Visuell radie för en kropp baserad på massa (logaritmisk för stora skillnader)
-        const bodyRadius = (m_units) => {
-            // m_units i 10²⁴ kg, mellan ca 0.1 och 2000
-            const log = Math.log10(Math.max(0.1, m_units));   // -1 till 3.3
-            return 14 + (log + 1) * 8;                          // ca 14 till 48 px
+            return tot;
         };
+        const breddAv = (ctx, bitar, px, vikt = 600) => bitar.reduce((s, b) => {
+            ctx.font = `${b.i ? 'italic ' : ''}${vikt} ${Math.round((b.ned || b.upp) ? px * 0.72 : px)}px Poppins, sans-serif`;
+            return s + ctx.measureText(b.t).width;
+        }, 0);
+        const FARG_F = '#ffd34d', FARG_R = '#c3ccff', FARG_TXT = '#eef2fb';
+        const FG = (c) => [{ t: 'F', i: true, c }, { t: 'G', ned: true, c }];
 
-        // ======================================================================
-        // STJÄRNFÄLT (statisk bakgrund)
-        // ======================================================================
-        const STARS = (() => {
-            const arr = [];
-            for (let i = 0; i < 220; i++) {
-                arr.push({
-                    x: Math.random() * CANVAS_W,
-                    y: Math.random() * CANVAS_H,
-                    r: Math.random() * 1.2 + 0.2,
-                    a: Math.random() * 0.6 + 0.2,
-                });
-            }
-            return arr;
-        })();
+        /* Himlakropparnas storlek på skärmen följer massan, men är inte skalenlig. */
+        const bodyRadius = (m) => 12 + (Math.log10(Math.max(0.05, m)) + 1.3) * 3.5;
 
-        // Canvas-bakgrund: mörk rymd (stjärnfält + svag nebulosa).
-        const CANVAS_THEMES = {
-            morkRymd: {
-                label: 'Mörk rymd',
-                bg: '#020308',
-                nebula: 'rgba(56, 189, 248, 0.05)',
-                starColor: '226, 232, 240',
-                showStars: true,
-                showNebula: true,
-            },
+        const STARS = Array.from({ length: 220 }, () => ({
+            x: Math.random(), y: Math.random(), r: Math.random() * 1.2 + 0.2, a: Math.random() * 0.6 + 0.2,
+        }));
+        const drawStarfield = (ctx, W, H) => {
+            ctx.fillStyle = '#020308'; ctx.fillRect(0, 0, W, H);
+            const g = ctx.createRadialGradient(W * 0.6, H * 0.4, 20, W * 0.6, H * 0.4, W * 0.55);
+            g.addColorStop(0, 'rgba(56, 189, 248, 0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+            STARS.forEach((s) => {
+                ctx.fillStyle = `rgba(226, 232, 240, ${s.a})`;
+                ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2); ctx.fill();
+            });
         };
-
-        function drawStarfield(ctx, W, H, theme = CANVAS_THEMES.morkRymd) {
-            ctx.fillStyle = theme.bg;
-            ctx.fillRect(0, 0, W, H);
-            if (theme.showNebula && theme.nebula) {
-                const g = ctx.createRadialGradient(W * 0.6, H * 0.4, 20, W * 0.6, H * 0.4, W * 0.55);
-                g.addColorStop(0, theme.nebula);
-                g.addColorStop(1, 'rgba(0, 0, 0, 0)');
-                ctx.fillStyle = g;
-                ctx.fillRect(0, 0, W, H);
-            }
-            if (theme.showStars && theme.starColor) {
-                for (const s of STARS) {
-                    ctx.fillStyle = `rgba(${theme.starColor}, ${s.a})`;
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-            }
-        }
 
         // ======================================================================
         // RITHJÄLPARE
@@ -546,1163 +585,554 @@
             ctx.restore();
         }
 
-        function drawArrow(ctx, fromX, fromY, toX, toY, color, lineWidth = 3, headSize = 12) {
-            const dx = toX - fromX;
-            const dy = toY - fromY;
-            const len = Math.sqrt(dx * dx + dy * dy);
-            if (len < 4) return;
-            const angle = Math.atan2(dy, dx);
-
-            const lineEndX = toX - Math.cos(angle) * (headSize - 1);
-            const lineEndY = toY - Math.sin(angle) * (headSize - 1);
-            const headLeftX = toX - headSize * Math.cos(angle - Math.PI / 6);
-            const headLeftY = toY - headSize * Math.sin(angle - Math.PI / 6);
-            const headRightX = toX - headSize * Math.cos(angle + Math.PI / 6);
-            const headRightY = toY - headSize * Math.sin(angle + Math.PI / 6);
-
-            ctx.save();
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-
-            // 1. Svart kontur underst — bredare linje runt linjen
-            ctx.shadowBlur = 0;
-            ctx.strokeStyle = 'rgba(0, 0, 0, 0.85)';
-            ctx.lineWidth = lineWidth + 2.5;
-            ctx.beginPath();
-            ctx.moveTo(fromX, fromY);
-            ctx.lineTo(lineEndX, lineEndY);
-            ctx.stroke();
-
-            // Pilspetskontur — svart fylld + svart stroke runt
-            ctx.fillStyle = 'rgba(0, 0, 0, 0.85)';
-            ctx.lineWidth = 2.5;
-            ctx.beginPath();
-            ctx.moveTo(toX, toY);
-            ctx.lineTo(headLeftX, headLeftY);
-            ctx.lineTo(headRightX, headRightY);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-
-            // 2. Färgad pil ovanpå (med glöd)
-            ctx.shadowBlur = 8;
-            ctx.shadowColor = color;
-            ctx.strokeStyle = color;
-            ctx.fillStyle = color;
-            ctx.lineWidth = lineWidth;
-            ctx.beginPath();
-            ctx.moveTo(fromX, fromY);
-            ctx.lineTo(lineEndX, lineEndY);
-            ctx.stroke();
-
-            ctx.shadowBlur = 0;  // skarp pilspets utan blur
-            ctx.beginPath();
-            ctx.moveTo(toX, toY);
-            ctx.lineTo(headLeftX, headLeftY);
-            ctx.lineTo(headRightX, headRightY);
-            ctx.closePath();
-            ctx.fill();
-
-            ctx.restore();
-        }
-
-        // Rita streckad avståndslinje med "r = ..." i mitten
-        function drawDistanceLine(ctx, x1, y1, x2, y2, distLabel) {
-            ctx.save();
-            ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
-            ctx.lineWidth = 1;
-            ctx.setLineDash([5, 5]);
-            ctx.beginPath();
-            ctx.moveTo(x1, y1);
-            ctx.lineTo(x2, y2);
-            ctx.stroke();
-            ctx.restore();
-
-            const mx = (x1 + x2) / 2;
-            const my = (y1 + y2) / 2;
-
-            // Bakgrund så texten är läsbar mot stjärnorna
-            ctx.font = '600 17px Poppins, sans-serif';
-            const totalW = ctx.measureText(distLabel).width + 28;
-            ctx.fillStyle = 'rgba(2, 6, 16, 0.78)';
-            ctx.beginPath();
-            ctx.roundRect(mx - totalW / 2, my - 15, totalW, 30, 8);
-            ctx.fill();
-
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            const labelW = ctx.measureText(distLabel).width;
-            const startX = mx - labelW / 2 - 7;
-            // "r" kursivt
-            ctx.fillStyle = '#a5b4fc';
-            ctx.font = 'italic 18px Poppins, sans-serif';
-            ctx.fillText('r', startX, my);
-            // " = ..." normal — lägg till luft mellan r och =
-            ctx.fillStyle = '#e2e8f0';
-            const rWidth = ctx.measureText('r').width;
-            ctx.font = '600 17px Poppins, sans-serif';
-            ctx.fillText(' = ' + distLabel, startX + rWidth + 4, my);
-        }
-
-        // ======================================================================
-        // KROPPSPRESETER
-        // ======================================================================
-        // Standardfärger när inget preset är aktivt
-        const DEFAULT_BODY_COLORS_1 = {
-            glow: 'rgba(251, 146, 60, 0.55)',
-            bright: '#fde68a', mid: '#f59e0b', dark: '#b45309', edge: '#fed7aa',
-        };
-        const DEFAULT_BODY_COLORS_2 = {
-            glow: 'rgba(56, 189, 248, 0.55)',
-            bright: '#bae6fd', mid: '#38bdf8', dark: '#0369a1', edge: '#bae6fd',
+        /* Kraftpil: skaft med rak ände, mörk kant så att den syns mot solen. */
+        const drawArrow = (ctx, x0, y0, x1, y1, farg) => {
+            const L = Math.hypot(x1 - x0, y1 - y0);
+            if (L < 1) return;
+            const ux = (x1 - x0) / L, uy = (y1 - y0) / L;
+            const h = Math.min(14, Math.max(6, L * 0.6)), b = h * 0.55;
+            const bx = x1 - ux * h, by = y1 - uy * h;
+            const huvud = () => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(bx - uy * b, by + ux * b); ctx.lineTo(bx + uy * b, by - ux * b); ctx.closePath(); };
+            ctx.lineCap = 'butt'; ctx.lineJoin = 'miter';
+            ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 7;
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx, by); ctx.stroke();
+            ctx.lineWidth = 3; huvud(); ctx.stroke();
+            ctx.strokeStyle = farg; ctx.fillStyle = farg; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(bx + ux, by + uy); ctx.stroke();
+            huvud(); ctx.fill();
         };
 
+        /* Lägger en etikett (en eller två rader) på den första plats där den inte
+           krockar med en pil, en himlakropp eller en annan etikett. */
+        const nyttLager = (ctx, W, H, upptaget) => {
+            const rutor = upptaget.slice(), punkter = [];
+            return {
+                linje: (x0, y0, x1, y1) => { for (let k = 0; k <= 40; k++) punkter.push([x0 + (x1 - x0) * k / 40, y0 + (y1 - y0) * k / 40]); },
+                ruta: (x0, y0, x1, y1) => rutor.push([x0, y0, x1, y1]),
+                lagg: (rader, platser, px, maste = true) => {
+                    const lh = px * 1.5, w = Math.max(...rader.map((q) => breddAv(ctx, q, px))) + 16, h = rader.length * lh + 4;
+                    let bast = null;
+                    platser.forEach(([cx, cy, ax = 0.5, ay = 0.5], nr) => {
+                        const x0 = Math.max(5, Math.min(W - w - 5, cx - w * ax)), y0 = Math.max(5, Math.min(H - h - 5, cy - h * ay));
+                        let kostnad = nr * 0.01 + (Math.abs(x0 - (cx - w * ax)) + Math.abs(y0 - (cy - h * ay))) * 0.02;
+                        rutor.forEach((q) => { if (x0 < q[2] && x0 + w > q[0] && y0 < q[3] && y0 + h > q[1]) kostnad += 10; });
+                        punkter.forEach((q) => { if (q[0] > x0 - 5 && q[0] < x0 + w + 5 && q[1] > y0 - 5 && q[1] < y0 + h + 5) kostnad += 1; });
+                        if (!bast || kostnad < bast.kostnad) bast = { x0, y0, kostnad };
+                    });
+                    if (!maste && bast.kostnad >= 1) return;
+                    rutor.push([bast.x0, bast.y0, bast.x0 + w, bast.y0 + h]);
+                    ctx.fillStyle = 'rgba(2, 6, 16, 0.82)';
+                    ctx.beginPath(); ctx.roundRect(bast.x0, bast.y0, w, h, 7); ctx.fill();
+                    rader.forEach((q, k) => skriv(ctx, q, bast.x0 + w / 2, bast.y0 + 2 + lh * (k + 0.5), px, 'center'));
+                },
+            };
+        };
+        /* Platser runt en cirkel: under, över, höger, vänster och snett. */
+        const runt = (x, y, R) => [[x, y + R, 0.5, 0], [x, y - R, 0.5, 1], [x + R, y, 0, 0.5], [x - R, y, 1, 0.5],
+            [x + R * 0.8, y + R * 0.8, 0, 0], [x - R * 0.8, y + R * 0.8, 1, 0], [x + R * 0.8, y - R * 0.8, 0, 1], [x - R * 0.8, y - R * 0.8, 1, 1]];
+        const ringText = (txt) => [[{ t: 'Kraft × ' + txt, c: '#c3ccff' }]];
+        const pa = (x, y, R, mal) => Array.from({ length: 60 }, (_, k) => mal + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.105)
+            .map((v) => [x + R * Math.cos(v), y + R * Math.sin(v)]);
+
+        const drawAstronaut = (ctx, x, y, vinkel) => {
+            ctx.save(); ctx.translate(x, y); ctx.rotate(vinkel);
+            const rund = (a, b, w, h, r, f) => { ctx.fillStyle = f; ctx.beginPath(); ctx.roundRect(a, b, w, h, r); ctx.fill(); };
+            rund(-11, -9, 22, 19, 4, '#8f9aac');                             // ryggsäcken
+            rund(-8, 9, 7, 16, 3, '#e6eaf1'); rund(1, 9, 7, 16, 3, '#dfe4ec');
+            rund(-9, 22, 9, 5, 2, '#6b7688'); rund(0, 22, 9, 5, 2, '#6b7688');
+            ctx.strokeStyle = '#e6eaf1'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(-8, -6); ctx.lineTo(-15, 6); ctx.moveTo(8, -6); ctx.lineTo(15, 6); ctx.stroke();
+            rund(-8, -9, 16, 21, 5, '#f4f6fa');
+            rund(-4, -3, 8, 6, 1.5, '#4a7fc1');
+            ctx.fillStyle = '#f4f6fa'; ctx.beginPath(); ctx.arc(0, -17, 9.5, 0, Math.PI * 2); ctx.fill();
+            rund(-6, -21.5, 12, 8.5, 4, '#d9a441');
+            ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.beginPath(); ctx.ellipse(-2.5, -19, 2.4, 1.2, -0.4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+        };
+
+        // ======================================================================
+        // HIMLAKROPPARNA
+        // ======================================================================
         const PRESETS = [
-            { name: 'Måne',     m_units: 0.073, texture: 'moon', colors: {
-                // Bonewhite/regolit — varmgrå med subtil glöd
-                glow: 'rgba(226, 232, 240, 0.28)',
-                bright: '#e2e8f0', mid: '#a8a29e', dark: '#44403c', edge: '#d6d3d1',
-            }},
-            { name: 'Mars',     m_units: 0.642, texture: 'mars', colors: {
-                // Dammig rost/sienna — inte knallröd, varm jordton
-                glow: 'rgba(160, 82, 45, 0.42)',
-                bright: '#deb887', mid: '#a0522d', dark: '#5c2710', edge: '#cd853f',
-            }},
-            { name: 'Jorden',   m_units: 5.972, texture: 'earth', colors: {
-                // Hav i blått, kontinenterna ritas i texturen
-                glow: 'rgba(56, 189, 248, 0.40)',
-                bright: '#7dd3fc', mid: '#0284c7', dark: '#0c4a6e', edge: '#bae6fd',
-            }},
-            { name: 'Jupiter',  m_units: 1898, texture: 'jupiter', colors: {
-                // Cremebas — banden ger den slutliga karaktären
-                glow: 'rgba(202, 138, 4, 0.40)',
-                bright: '#fef3c7', mid: '#d97706', dark: '#78350f', edge: '#fbbf24',
-            }},
-            { name: 'Solen',    m_units: 1.989e6, texture: 'sun', colors: {
-                // Stark fotosfärsglöd, vitgul kärna mot orange limb
-                glow: 'rgba(251, 191, 36, 0.75)',
-                bright: '#fffbeb', mid: '#fbbf24', dark: '#c2410c', edge: '#fde047',
-            }},
+            { name: 'Månen',   m: 0.0735, texture: 'moon', colors: { glow: 'rgba(226, 232, 240, 0.28)', bright: '#e2e8f0', mid: '#a8a29e', dark: '#44403c' } },
+            { name: 'Mars',    m: 0.642, texture: 'mars', colors: { glow: 'rgba(160, 82, 45, 0.42)', bright: '#deb887', mid: '#a0522d', dark: '#5c2710' } },
+            { name: 'Jorden',  m: 5.972, texture: 'earth', colors: { glow: 'rgba(56, 189, 248, 0.40)', bright: '#7dd3fc', mid: '#0284c7', dark: '#0c4a6e' } },
+            { name: 'Jupiter', m: 1898, texture: 'jupiter', colors: { glow: 'rgba(202, 138, 4, 0.40)', bright: '#fef3c7', mid: '#d97706', dark: '#78350f' } },
+            { name: 'Solen',   m: 1.989e6, texture: 'sun', colors: { glow: 'rgba(251, 191, 36, 0.75)', bright: '#fffbeb', mid: '#fbbf24', dark: '#c2410c' } },
         ];
+        const EGEN = { glow: 'rgba(148, 163, 184, 0.35)', bright: '#e2e8f0', mid: '#7c93b8', dark: '#334155' };
+        const LOG_MIN = -1.3, LOG_MAX = 7;
+        const START = { m1: 1.989e6, m2: 5.972 };
 
-        // Logaritmisk slider eftersom massor spänner 8 storleksordningar
-        const SLIDER_LOG_MIN = -1.3;   // ≈ 5·10²² kg (mindre än månen)
-        const SLIDER_LOG_MAX = 6.5;    // ≈ 3·10³⁰ kg (lite tyngre än solen)
+        // ======================================================================
+        // FORMELKORTET
+        // ======================================================================
+        const Symbol_ = ({ namn, children }) => (
+            <div className="flex flex-col items-center">
+                <span className="flbl">{namn}</span>
+                <span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{namn}</span>
+            </div>
+        );
+        const Brak = ({ over, t, n, under, bred }) => (
+            <div className="flex flex-col items-center">
+                {over && <span className="flbl brak-etikett">{over}</span>}
+                <span className="fnum">{t}</span>
+                <span style={{ borderTop: '2px solid currentColor', padding: '1px 3px 0', alignSelf: 'stretch', textAlign: 'center' }} className="fnum">{n}</span>
+                {under && <span className="flbl brak-etikett">{under}</span>}
+            </div>
+        );
+        const FormelKort = ({ m1, m2, r, F }) => (
+            <div className="glass-card formula-card rounded-xl p-4 mb-5">
+                <div className="fk-grupp">
+                    <Symbol_ namn="Gravitationskraft"><em>F</em><sub>G</sub></Symbol_>
+                    <span className="fnum">=</span>
+                    <Symbol_ namn="Gravitationskonstanten"><em>G</em></Symbol_>
+                    <span className="fnum">·</span>
+                    <Brak over="Massorna" t={<React.Fragment><em>m</em><sub>1</sub> · <em>m</em><sub>2</sub></React.Fragment>} n={<React.Fragment><em>r</em><sup>2</sup></React.Fragment>} under="Avståndet" />
+                </div>
+                <div className="fk-grupp">
+                    <span className="fnum">=</span>
+                    <span className="fnum">6,67 · 10<sup>−11</sup>{'\u00a0'}Nm<sup>2</sup>/kg<sup>2</sup></span>
+                    <span className="fnum">·</span>
+                    <Brak t={<React.Fragment><Pot v={m1} enhet="kg" /> · {m2 < 1000 ? fmt(m2, 0) + '\u00a0kg' : <Pot v={m2} enhet="kg" />}</React.Fragment>}
+                          n={<React.Fragment>(<Pot v={r} d={2} enhet="m" />)<sup>2</sup></React.Fragment>} />
+                </div>
+                <div className="fk-grupp">
+                    <span className="fnum">≈</span>
+                    <span className="fnum" style={{ fontWeight: 700 }}>{F < 10000 ? fmt(F, 0) + '\u00a0N' : <Pot v={F} enhet="N" />}</span>
+                </div>
+            </div>
+        );
+
+        // ======================================================================
+        // REGLAGE
+        // ======================================================================
+        const MassaReglage = ({ nr, m, satt, valj }) => (
+            <div className="sl-rad">
+                <div className="sl-top"><span>Massan <em>m</em><sub>{nr}</sub></span><b><Pot v={m * ENHET} enhet="kg" /></b></div>
+                <input type="range" min={LOG_MIN} max={LOG_MAX} step="0.01" value={Math.log10(m)}
+                       onChange={(e) => satt(Math.pow(10, +e.target.value))} aria-label={`Massan m${nr}`} />
+                <div className="val">
+                    {PRESETS.map((p) => <button key={p.name} className={p.m === m ? 'active' : ''} onClick={() => valj(p.m)}>{p.name}</button>)}
+                </div>
+                <div className="val">
+                    <button onClick={() => satt(Math.min(Math.pow(10, LOG_MAX), m * 2))}>Dubbla massan</button>
+                    <button onClick={() => satt(Math.max(Math.pow(10, LOG_MIN), m / 2))}>Halvera massan</button>
+                </div>
+            </div>
+        );
 
         // ======================================================================
         // HUVUDKOMPONENT
         // ======================================================================
         const App = () => {
-            const [mode, setMode] = useState('statisk'); // 'statisk' | 'manniska'
-            // Startinställning: solen till vänster, jorden till höger
-            const [m1Units, setM1Units] = useState(1.989e6);  // Solen (i 10²⁴ kg)
-            const [m2Units, setM2Units] = useState(5.972);    // Jorden
-            const [pos1, setPos1] = useState({ x: 270, y: 270 });
-            const [pos2, setPos2] = useState({ x: 610, y: 270 });
-            const [showForces, setShowForces] = useState(true);
-            const [showDistance, setShowDistance] = useState(false);
-            const [showMasses, setShowMasses] = useState(false);
-            const [humanAngle, setHumanAngle] = useState(-Math.PI / 2);
-            const [highlight, setHighlight] = useState({ m1: false, m2: false, r: false });
-
-            const canvasRef = useRef(null);
-            const fullscreenRef = useRef(null);
+            const [mode, setMode] = useState('tva');                 // 'tva' | 'astronaut'
+            const [m1, setM1] = useState(START.m1);
+            const [m2, setM2] = useState(START.m2);
+            const [ref, setRef] = useState(START);                   // massorna som pilskalan gäller för
+            const [vy, setVy] = useState({ W: 880, H: 540 });        // ritytans mått i logiska enheter
+            const smal = vy.W < 600;
+            const D0 = smal ? 200 : 340;                             // så många enheter är 1 AE
+            const startPos = useCallback((v) => v.W < 600
+                ? [{ x: v.W / 2, y: 130 }, { x: v.W / 2, y: 330 }]
+                : [{ x: 150, y: v.H / 2 }, { x: 490, y: v.H / 2 }], []);
+            const [pos, setPos] = useState(() => startPos({ W: 880, H: 540 }));
+            const [astro, setAstro] = useState({ v: -Math.PI / 2, r: 1 });   // riktning och avstånd i jordradier
+            const [hopp, setHopp] = useState(0);
+            const [visa, setVisa] = useState({ krafter: true, avstand: true, massor: true, ringar: true });
+            const [oppen, setOppen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [controlsOpen, setControlsOpen] = useState(false);
-            const [dragging, setDragging] = useState(null); // null | 1 | 2 | 'human'
-            // Påskägg: flygande tefat. null när inaktivt; objekt med x, y, dir vid svisch
             const [ufo, setUfo] = useState(null);
-            // Människa-hopp: starttidpunkt (ms) för pågående hopp, eller null
-            const [humanJumpStart, setHumanJumpStart] = useState(null);
-            const [humanJumpHeight, setHumanJumpHeight] = useState(0);
-            // Klick-kandidat för människa-hopp: { startTime, startX, startY }
-            // Sätts vid pointerdown, invaliderar vid rörelse, triggar hopp vid snabb release
-            const humanClickRef = useRef(null);
+            const canvasRef = useRef(null), wrapRef = useRef(null), drag = useRef(null);
 
-            // Härled massor i kg
-            const m1_kg = m1Units * MASS_UNIT;
-            const m2_kg = m2Units * MASS_UNIT;
+            // ── Fysiken ──
+            const R1 = bodyRadius(m1), R2 = bodyRadius(m2);
+            const dPx = Math.hypot(pos[1].x - pos[0].x, pos[1].y - pos[0].y);
+            const r = dPx / D0 * AE;
+            const kraft = (a, b, avst) => G * a * b / (avst * avst);
+            const F = kraft(m1 * ENHET, m2 * ENHET, r);
+            const rA = astro.r * R_JORD;
+            const FA = kraft(M_JORD, M_ASTRONAUT, rA);
+            const astroLage = mode === 'astronaut';
 
-            // Härled radie (för kollisions/visuell skala)
-            const r1_px = bodyRadius(m1Units);
-            const r2_px = bodyRadius(m2Units);
-
-            // Aktuellt avstånd och kraft
-            const dx = pos2.x - pos1.x;
-            const dy = pos2.y - pos1.y;
-            const dist_px = Math.sqrt(dx * dx + dy * dy);
-            const r_m = dist_px * M_PER_PX;
-            const F_static = (r_m > 0) ? G * m1_kg * m2_kg / (r_m * r_m) : 0;
-
-            // ----------------------------------------------------------
-            // Highlight-effekter när variabler ändras
-            // ----------------------------------------------------------
+            // ── Ritytans storlek ──
             useEffect(() => {
-                setHighlight(h => ({ ...h, m1: true }));
-                const t = setTimeout(() => setHighlight(h => ({ ...h, m1: false })), 1000);
-                return () => clearTimeout(t);
-            }, [m1Units]);
-            useEffect(() => {
-                setHighlight(h => ({ ...h, m2: true }));
-                const t = setTimeout(() => setHighlight(h => ({ ...h, m2: false })), 1000);
-                return () => clearTimeout(t);
-            }, [m2Units]);
-            useEffect(() => {
-                setHighlight(h => ({ ...h, r: true }));
-                const t = setTimeout(() => setHighlight(h => ({ ...h, r: false })), 700);
-                return () => clearTimeout(t);
-            }, [Math.round(dist_px)]);
-
-            // ----------------------------------------------------------
-            // Påskägg — flygande tefat svischar förbi ca en gång per minut
-            // (endast i statisk-läget — inte i människa-på-jorden)
-            // ----------------------------------------------------------
-            useEffect(() => {
-                if (mode === 'manniska') {
-                    setUfo(null);
-                    return;
-                }
-                let timeoutId, rafId;
-                const scheduleNext = () => {
-                    const delay = 45000 + Math.random() * 30000; // 45–75 sekunder
-                    timeoutId = setTimeout(triggerFlyby, delay);
+                const c = canvasRef.current;
+                const mat = () => {
+                    const b = c.clientWidth, h = c.clientHeight;
+                    if (!b || !h) return;
+                    const W = b < 600 ? 460 : 880, H = Math.round(h * W / b);
+                    setVy((v) => (v.W === W && v.H === H ? v : { W, H }));
                 };
-                const triggerFlyby = () => {
-                    const dir = Math.random() > 0.5 ? 1 : -1;
-                    const y = 30 + Math.random() * 130;     // övre delen av canvasen
-                    const speed = 1500;                     // px/sek — snabbt!
-                    const startX = dir === 1 ? -100 : CANVAS_W + 100;
-                    const startTime = performance.now();
-                    const animate = (now) => {
-                        const x = startX + dir * speed * (now - startTime) / 1000;
-                        if ((dir === 1 && x > CANVAS_W + 120) || (dir === -1 && x < -120)) {
-                            setUfo(null);
-                            scheduleNext();
-                            return;
-                        }
-                        setUfo({ x, y, dir });
-                        rafId = requestAnimationFrame(animate);
-                    };
-                    rafId = requestAnimationFrame(animate);
-                };
-                scheduleNext();
-                return () => {
-                    clearTimeout(timeoutId);
-                    cancelAnimationFrame(rafId);
-                };
-            }, [mode]);
-
-            // ----------------------------------------------------------
-            // Människa-hopp — parabolisk höjdkurva, 600 ms, peak ~50 px
-            // ----------------------------------------------------------
-            useEffect(() => {
-                if (humanJumpStart === null) return;
-                const duration = 600;
-                const peakHeight = 50;
-                let rafId;
-                const animate = (now) => {
-                    const elapsed = now - humanJumpStart;
-                    if (elapsed >= duration) {
-                        setHumanJumpHeight(0);
-                        setHumanJumpStart(null);
-                        return;
-                    }
-                    const t = elapsed / duration;
-                    setHumanJumpHeight(peakHeight * 4 * t * (1 - t));
-                    rafId = requestAnimationFrame(animate);
-                };
-                rafId = requestAnimationFrame(animate);
-                return () => cancelAnimationFrame(rafId);
-            }, [humanJumpStart]);
-
-            // ----------------------------------------------------------
-            // Fullskärm
-            // ----------------------------------------------------------
-            const toggleFullscreen = useCallback(() => {
-                const el = fullscreenRef.current;
-                if (!el) return;
-                if (!document.fullscreenElement) el.requestFullscreen?.();
-                else document.exitFullscreen?.();
+                mat();
+                const ro = new ResizeObserver(mat); ro.observe(c);
+                return () => ro.disconnect();
             }, []);
+            useEffect(() => { setPos(startPos(vy)); }, [vy]);
+
+            // ── Helskärm ──
+            const toggleFullscreen = () => {
+                if (!document.fullscreenElement) wrapRef.current.requestFullscreen?.();
+                else document.exitFullscreen?.();
+            };
             useEffect(() => {
                 const h = () => setIsFullscreen(!!document.fullscreenElement);
                 document.addEventListener('fullscreenchange', h);
                 return () => document.removeEventListener('fullscreenchange', h);
             }, []);
 
-            // ----------------------------------------------------------
-            // Interaktion (dra kroppar / människa)
-            // ----------------------------------------------------------
-            const getCanvasCoord = useCallback((clientX, clientY) => {
-                const canvas = canvasRef.current;
-                if (!canvas) return null;
-                const rect = canvas.getBoundingClientRect();
-                const sx = CANVAS_W / rect.width;
-                const sy = CANVAS_H / rect.height;
-                return { x: (clientX - rect.left) * sx, y: (clientY - rect.top) * sy };
-            }, []);
-
-            const earthCenter = { x: CANVAS_W / 2, y: CANVAS_H / 2 + 30 };
-            const earthVisualR = 150;
-            const humanVisualR = 26;
-
-            const onPointerDown = useCallback((e) => {
-                const c = getCanvasCoord(e.clientX, e.clientY);
-                if (!c) return;
-                if (mode === 'manniska') {
-                    // Klick på människan → hoppa. Klick på jordens yta nära men
-                    // utanför människan → dra människan dit.
-                    const hx = earthCenter.x + Math.cos(humanAngle) * (earthVisualR + humanVisualR);
-                    const hy = earthCenter.y + Math.sin(humanAngle) * (earthVisualR + humanVisualR);
-                    const dHuman = Math.hypot(c.x - hx, c.y - hy);
-                    const dEarth = Math.hypot(c.x - earthCenter.x, c.y - earthCenter.y);
-                    const onRing = Math.abs(dEarth - earthVisualR) < humanVisualR + 30;
-
-                    if (dHuman < humanVisualR + 10) {
-                        // Direkt på människan: spara klick-kandidat (hopp triggas
-                        // vid pointerup om det var en snabb tap utan rörelse).
-                        humanClickRef.current = { startTime: performance.now(), startX: c.x, startY: c.y };
-                        setDragging('human');
-                        e.currentTarget.setPointerCapture?.(e.pointerId);
-                    } else if (onRing) {
-                        setDragging('human');
-                        e.currentTarget.setPointerCapture?.(e.pointerId);
-                    }
-                    return;
-                }
-                const d1 = Math.hypot(c.x - pos1.x, c.y - pos1.y);
-                const d2 = Math.hypot(c.x - pos2.x, c.y - pos2.y);
-                // Statisk: båda kroppar dragbara
-                if (d1 < r1_px + 12 && d1 < d2) {
-                    setDragging(1);
-                    e.currentTarget.setPointerCapture?.(e.pointerId);
-                } else if (d2 < r2_px + 12) {
-                    setDragging(2);
-                    e.currentTarget.setPointerCapture?.(e.pointerId);
-                }
-            }, [getCanvasCoord, mode, pos1, pos2, r1_px, r2_px, humanAngle]);
-
-            const onPointerMove = useCallback((e) => {
-                if (!dragging) return;
-                const c = getCanvasCoord(e.clientX, e.clientY);
-                if (!c) return;
-                if (dragging === 'human') {
-                    // Invalidera klick-kandidat om användaren rört sig märkbart
-                    if (humanClickRef.current) {
-                        const dx = c.x - humanClickRef.current.startX;
-                        const dy = c.y - humanClickRef.current.startY;
-                        if (Math.hypot(dx, dy) > 5) {
-                            humanClickRef.current = null;
-                        }
-                    }
-                    const ang = Math.atan2(c.y - earthCenter.y, c.x - earthCenter.x);
-                    setHumanAngle(ang);
-                    return;
-                }
-                // Statisk: håll innanför canvas och förhindra överlappning
-                const myR  = dragging === 1 ? r1_px : r2_px;
-                const otherR = dragging === 1 ? r2_px : r1_px;
-                const otherPos = dragging === 1 ? pos2 : pos1;
-                let nx = Math.max(myR + 4, Math.min(CANVAS_W - myR - 4, c.x));
-                let ny = Math.max(myR + 4, Math.min(CANVAS_H - myR - 4, c.y));
-                const ddx = nx - otherPos.x;
-                const ddy = ny - otherPos.y;
-                const d = Math.hypot(ddx, ddy);
-                const minD = myR + otherR + 6;
-                if (d < minD && d > 0) {
-                    nx = otherPos.x + (ddx / d) * minD;
-                    ny = otherPos.y + (ddy / d) * minD;
-                    nx = Math.max(myR + 4, Math.min(CANVAS_W - myR - 4, nx));
-                    ny = Math.max(myR + 4, Math.min(CANVAS_H - myR - 4, ny));
-                }
-                if (dragging === 1) {
-                    setPos1({ x: nx, y: ny });
-                } else {
-                    setPos2({ x: nx, y: ny });
-                }
-            }, [dragging, getCanvasCoord, pos1, pos2, r1_px, r2_px, mode]);
-
-            const onPointerUp = useCallback(() => {
-                // Snabb tap på människan (utan rörelse, inom 300 ms) → trigga hopp
-                if (humanClickRef.current) {
-                    const elapsed = performance.now() - humanClickRef.current.startTime;
-                    if (elapsed < 300) {
-                        setHumanJumpStart(performance.now());
-                    }
-                    humanClickRef.current = null;
-                }
-                setDragging(null);
-            }, []);
-
-            // ----------------------------------------------------------
-            // RITNING
-            // ----------------------------------------------------------
+            // ── Ett tefat flyger förbi då och då ──
             useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                const scale = setupCanvasHiDPI(canvas, CANVAS_W, CANVAS_H);
-                const ctx = canvas.getContext('2d');
-                ctx.setTransform(scale, 0, 0, scale, 0, 0);
+                if (astroLage) { setUfo(null); return; }
+                let tid, raf;
+                const nasta = () => { tid = setTimeout(flyg, 45000 + Math.random() * 30000); };
+                const flyg = () => {
+                    const dir = Math.random() > 0.5 ? 1 : -1, y = 40 + Math.random() * 90, t0 = performance.now();
+                    const steg = (nu) => {
+                        const x = (dir === 1 ? -100 : vy.W + 100) + dir * 700 * (nu - t0) / 1000;
+                        if (x < -120 || x > vy.W + 120) { setUfo(null); nasta(); return; }
+                        setUfo({ x, y, dir }); raf = requestAnimationFrame(steg);
+                    };
+                    raf = requestAnimationFrame(steg);
+                };
+                nasta();
+                return () => { clearTimeout(tid); cancelAnimationFrame(raf); };
+            }, [astroLage, vy.W]);
 
-                drawStarfield(ctx, CANVAS_W, CANVAS_H, CANVAS_THEMES.morkRymd);
+            // ── Astronautens hopp ──
+            const hoppRaf = useRef(0);
+            const hoppa = () => {
+                cancelAnimationFrame(hoppRaf.current);
+                const t0 = performance.now();
+                const steg = (nu) => {
+                    const t = (nu - t0) / 600;
+                    if (t >= 1) { setHopp(0); return; }
+                    setHopp(26 * 4 * t * (1 - t)); hoppRaf.current = requestAnimationFrame(steg);
+                };
+                hoppRaf.current = requestAnimationFrame(steg);
+            };
+            useEffect(() => () => cancelAnimationFrame(hoppRaf.current), []);
 
-                if (mode === 'manniska') {
-                    drawHumanScene(ctx);
+            // ── Jorden i astronautläget ──
+            const JR = smal ? 78 : 95, FOT = 26;                      // jordradien på skärmen, fot till tyngdpunkt
+            const J = { x: smal ? vy.W / 2 : vy.W * 0.44, y: smal ? vy.H * 0.6 : vy.H / 2 + 20 };
+            const astroPos = (extra = 0) => {
+                const d = JR * astro.r + FOT + extra;
+                return { x: J.x + Math.cos(astro.v) * d, y: J.y + Math.sin(astro.v) * d };
+            };
+
+            // ── Dra ──
+            const punkt = (e) => {
+                const b = canvasRef.current.getBoundingClientRect();
+                return { x: (e.clientX - b.left) * vy.W / b.width, y: (e.clientY - b.top) * vy.H / b.height };
+            };
+            const onDown = (e) => {
+                const c = punkt(e);
+                if (astroLage) {
+                    const a = astroPos();
+                    if (Math.hypot(c.x - a.x, c.y - a.y) < 44) drag.current = { vad: 'astro', x: c.x, y: c.y, rort: false };
                 } else {
-                    drawTwoBodyScene(ctx);
+                    const d = pos.map((p) => Math.hypot(c.x - p.x, c.y - p.y));
+                    const k = d[0] - R1 < d[1] - R2 ? 0 : 1;
+                    if (d[k] < Math.max(k ? R2 : R1, 24) + 12) drag.current = { vad: k, dx: pos[k].x - c.x, dy: pos[k].y - c.y };
                 }
+                if (drag.current) { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); }
+            };
+            const onMove = (e) => {
+                const d = drag.current, c = punkt(e);
+                if (!d) {
+                    const over = astroLage ? Math.hypot(c.x - astroPos().x, c.y - astroPos().y) < 44
+                        : pos.some((p, k) => Math.hypot(c.x - p.x, c.y - p.y) < (k ? R2 : R1) + 14);
+                    canvasRef.current.style.cursor = over ? 'grab' : 'default';
+                    return;
+                }
+                canvasRef.current.style.cursor = 'grabbing';
+                if (d.vad === 'astro') {
+                    if (Math.hypot(c.x - d.x, c.y - d.y) > 5) d.rort = true;
+                    if (!d.rort) return;
+                    const x = Math.max(24, Math.min(vy.W - 24, c.x)), y = Math.max(30, Math.min(vy.H - 30, c.y));
+                    const px = Math.hypot(x - J.x, y - J.y);
+                    let nr = Math.max(1, (px - FOT) / JR);
+                    if (nr < 1.06) nr = 1;                            // fastnar på marken
+                    setAstro({ v: Math.atan2(y - J.y, x - J.x), r: nr });
+                    return;
+                }
+                const k = d.vad, min = R1 + R2 + 8, annan = pos[1 - k], rad = k ? R2 : R1;
+                const inne = (p) => ({ x: Math.max(rad, Math.min(vy.W - rad, p.x)), y: Math.max(rad, Math.min(vy.H - rad, p.y)) });
+                let p = inne({ x: c.x + d.dx, y: c.y + d.dy });
+                const av = Math.hypot(p.x - annan.x, p.y - annan.y) || 1;
+                if (av < min) p = inne({ x: annan.x + (p.x - annan.x) / av * min, y: annan.y + (p.y - annan.y) / av * min });
+                setPos((g) => (k ? [g[0], p] : [p, g[1]]));
+            };
+            const onUp = () => {
+                if (drag.current && drag.current.vad === 'astro' && !drag.current.rort) hoppa();
+                drag.current = null;
+            };
 
-                // Påskägg — flygande tefat ovanpå allt
-                if (ufo) {
-                    drawUFO(ctx, ufo.x, ufo.y, ufo.dir);
+            const valj = (nr, v) => {
+                (nr === 1 ? setM1 : setM2)(v);
+                setRef(nr === 1 ? { m1: v, m2 } : { m1, m2: v });     // ny himlakropp ger ny pilskala
+            };
+            const borjaOm = () => {
+                setM1(START.m1); setM2(START.m2); setRef(START); setPos(startPos(vy)); setAstro({ v: -Math.PI / 2, r: 1 });
+            };
+
+            // ── Rita ──
+            const px = smal ? 18 : 17;
+            const massText = (nr, v, farg) => [{ t: 'm', i: true, c: farg }, { t: String(nr), ned: true, c: farg }, { t: ' = ', c: farg }, ...potBitar(v, 1, 'kg', farg)];
+
+            const upptaget = () => (smal && !isFullscreen ? [[0, 0, 62, 62]]
+                : [[0, 0, 62, 62], ...(oppen ? [[vy.W - (isFullscreen ? 150 : 180), 0, vy.W, isFullscreen ? vy.H : 185]] : [[vy.W - 62, 0, vy.W, 62]])]);
+
+            const ritaTva = (ctx) => {
+                const lager = nyttLager(ctx, vy.W, vy.H, upptaget());
+                const [a, b] = pos, ux = (b.x - a.x) / dPx, uy = (b.y - a.y) / dPx;
+                if (visa.ringar) {
+                    [0.5, 1, 2, 3].forEach((f) => {
+                        const R = f * D0;
+                        ctx.setLineDash([3, 6]); ctx.lineWidth = 1.4;
+                        ctx.strokeStyle = f === 1 ? 'rgba(195,204,255,0.75)' : 'rgba(195,204,255,0.45)';
+                        ctx.beginPath(); ctx.arc(a.x, a.y, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                    });
                 }
+                const p1 = PRESETS.find((p) => p.m === m1), p2 = PRESETS.find((p) => p.m === m2);
+                if (visa.avstand) {
+                    ctx.strokeStyle = 'rgba(195,204,255,0.8)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 5]);
+                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
+                }
+                drawBody(ctx, a.x, a.y, R1, p1 ? p1.colors : EGEN, null, p1 && p1.texture);
+                drawBody(ctx, b.x, b.y, R2, p2 ? p2.colors : EGEN, null, p2 && p2.texture);
+                lager.ruta(a.x - R1, a.y - R1, a.x + R1, a.y + R1); lager.ruta(b.x - R2, b.y - R2, b.x + R2, b.y + R2);
+                lager.linje(a.x, a.y, b.x, b.y);
+                const L = F / kraft(ref.m1 * ENHET, ref.m2 * ENHET, AE) * (smal ? 40 : 56), Lr = Math.min(L, 1500);
+                if (visa.krafter) {
+                    // Fast, linjär skala: samma himlakroppar har alltid samma skala.
+                    const o = 2 * L > dPx - 10 ? 5 : 0, nx = -uy, ny = ux;
+                    [[a, 1], [b, -1]].forEach(([p, s]) => {
+                        const q = [p.x + s * nx * o, p.y + s * ny * o, p.x + s * (ux * Lr + nx * o), p.y + s * (uy * Lr + ny * o)];
+                        drawArrow(ctx, ...q, FARG_F); lager.linje(...q);
+                    });
+                }
+                [[a, R1, p1, 1, m1], [b, R2, p2, 2, m2]].forEach(([p, R, kropp, nr, v]) => {
+                    const rader = [];
+                    if (kropp) rader.push([{ t: kropp.name, c: FARG_TXT }]);
+                    if (visa.massor) rader.push(massText(nr, v * ENHET, FARG_TXT));
+                    if (rader.length) lager.lagg(rader, runt(p.x, p.y, R + 8), px - 1);
+                });
+                if (visa.krafter) [[a, 1, R1], [b, -1, R2]].forEach(([p, s, R]) => {
+                    const pl = [];
+                    [Math.max(Lr * 0.8, R + 16), R + 16, R + 40, R + 70, Lr + 16].forEach((t) => [1, -1].forEach((sid) => [20, 28, 38].forEach((n) =>
+                        pl.push([p.x + s * ux * t + uy * sid * n, p.y + s * uy * t - ux * sid * n]))));
+                    lager.lagg([FG(FARG_F)], pl, px);
+                });
+                if (visa.avstand && dPx > R1 + R2 + 40) {
+                    const pl = [];
+                    [0.5, 0.4, 0.6, 0.3, 0.7].forEach((t) => [-1, 1].forEach((sid) => {
+                        const x = a.x + ux * (R1 + (dPx - R1 - R2) * t), y = a.y + uy * (R1 + (dPx - R1 - R2) * t);
+                        if (Math.abs(ux) > 0.75) pl.push([x, y - sid * 13, 0.5, sid > 0 ? 1 : 0]);
+                        else pl.push([x - sid * 13, y, sid > 0 ? 1 : 0, 0.5]);
+                    }));
+                    if (Math.abs(ux) > 0.75) pl.sort((p, q) => q[1] - p[1]);
+                    lager.lagg([[{ t: 'r', i: true, c: FARG_R }, { t: ' = ', c: FARG_R }, ...potBitar(r, 2, 'm', FARG_R)]], pl, px);
+                }
+                if (visa.ringar) [[0.5, '4'], [1, '1'], [2, '1/4'], [3, '1/9']].forEach(([f, txt]) =>
+                    lager.lagg(ringText(txt), pa(a.x, a.y, f * D0, smal ? 0.35 : -0.75).filter(([x, y]) => x > 58 && x < vy.W - 58 && y > 16 && y < vy.H - 16).concat([[-999, -999]]), px - 2, false));
+            };
+
+            const ritaAstro = (ctx) => {
+                const lager = nyttLager(ctx, vy.W, vy.H, upptaget());
+                if (visa.ringar) {
+                    [2, 3, 4].forEach((f) => {
+                        const R = JR * f + FOT;
+                        ctx.strokeStyle = 'rgba(195,204,255,0.5)'; ctx.setLineDash([3, 6]); ctx.lineWidth = 1.4;
+                        ctx.beginPath(); ctx.arc(J.x, J.y, R, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+                    });
+                }
+                drawBody(ctx, J.x, J.y, JR, PRESETS[2].colors, null, 'earth');
+                const A = astroPos(hopp), ux = Math.cos(astro.v), uy = Math.sin(astro.v);
+                const h = Math.abs(ux) > 0.5;
+                if (visa.avstand) {
+                    ctx.strokeStyle = 'rgba(238,242,251,0.95)'; ctx.lineWidth = 1.6; ctx.setLineDash([6, 5]);
+                    ctx.beginPath(); ctx.moveTo(J.x, J.y); ctx.lineTo(A.x, A.y); ctx.stroke(); ctx.setLineDash([]);
+                }
+                drawAstronaut(ctx, A.x, A.y, astro.v + Math.PI / 2);
+                ctx.fillStyle = '#eef2fb'; ctx.beginPath(); ctx.arc(J.x, J.y, 3.5, 0, Math.PI * 2); ctx.fill();
+                if (visa.krafter) {
+                    const L = (smal ? 60 : 72) / (astro.r * astro.r);
+                    drawArrow(ctx, A.x, A.y, A.x - ux * L, A.y - uy * L, FARG_F);
+                    drawArrow(ctx, J.x, J.y, J.x + ux * L, J.y + uy * L, FARG_F);
+                    lager.linje(A.x, A.y, A.x - ux * L, A.y - uy * L); lager.linje(J.x, J.y, J.x + ux * L, J.y + uy * L);
+                }
+                lager.linje(J.x, J.y, A.x, A.y);
+                lager.ruta(A.x - 18, A.y - 24, A.x + 18, A.y + 24); lager.ruta(J.x - 8, J.y - 8, J.x + 8, J.y + 8);
+                const rader = [];
+                if (visa.massor) rader.push([{ t: 'm', i: true, c: FARG_TXT }, { t: '2', ned: true, c: FARG_TXT }, { t: ' = 70 kg', c: FARG_TXT }]);
+                if (visa.avstand) rader.push([{ t: 'r', i: true, c: FARG_R }, { t: ` = ${fmt(rA / 1000, 0)} km`, c: FARG_R }]);
+                if (rader.length) lager.lagg(rader, [2, 3, 0, 1, 4, 5, 6, 7].map((k) => runt(A.x, A.y, 32)[k]), px - 1);
+                const jord = [[{ t: 'Jorden', c: FARG_TXT }]];
+                if (visa.massor) jord.push(massText(1, M_JORD, FARG_TXT));
+                lager.lagg(jord, runt(J.x, J.y, JR + 6), px - 1);
+                if (visa.krafter) {
+                    lager.lagg([FG(FARG_F)], runt(A.x - ux * 10, A.y - uy * 10, 26), px);
+                    lager.lagg([FG(FARG_F)], [2, 3, 1, 0, 4, 5, 6, 7].map((k) => runt(J.x + ux * 14, J.y + uy * 14, 16)[k]), px);
+                }
+                if (visa.ringar) [[2, '1/4'], [3, '1/9'], [4, '1/16']].forEach(([f, txt]) =>
+                    lager.lagg(ringText(txt), pa(J.x, J.y, JR * f + FOT, smal ? 2.2 : 2.6).filter(([x, y]) => x > 58 && x < vy.W - 58 && y > 16 && y < vy.H - 16).concat([[-999, -999]]), px - 2, false));
+            };
+
+            useEffect(() => {
+                const c = canvasRef.current, dpr = Math.min(3, window.devicePixelRatio || 1);
+                const bw = Math.round(c.clientWidth * dpr), bh = Math.round(c.clientHeight * dpr);
+                if (c.width !== bw || c.height !== bh) { c.width = bw; c.height = bh; }
+                const ctx = c.getContext('2d');
+                ctx.setTransform(bw / vy.W, 0, 0, bh / vy.H, 0, 0);
+                drawStarfield(ctx, vy.W, vy.H);
+                if (astroLage) ritaAstro(ctx); else ritaTva(ctx);
+                if (ufo) drawUFO(ctx, ufo.x, ufo.y, ufo.dir);
             });
 
-            const drawTwoBodyScene = (ctx) => {
-                // Avståndslinje (kan döljas via kryssruta)
-                if (showDistance && dist_px > r1_px + r2_px + 8) {
-                    drawDistanceLine(ctx, pos1.x, pos1.y, pos2.x, pos2.y, formatDistance(r_m));
-                }
+            // ── Reglage och avläsning ──
+            const visaRad = (k, text) => (
+                <label><input type="checkbox" checked={visa[k]} onChange={() => setVisa((s) => ({ ...s, [k]: !s[k] }))} /><span>{text}</span></label>
+            );
+            const reglage = () => astroLage ? (
+                <div className="sl-rad">
+                    <div className="sl-top"><span>Höjd över jordytan</span><b>{fmt((astro.r - 1) * R_JORD / 1000, 0)} km</b></div>
+                    <input type="range" min="0" max="19000" step="100" value={(astro.r - 1) * R_JORD / 1000}
+                           onChange={(e) => setAstro((s) => {
+                               const onskad = 1 + (+e.target.value) * 1000 / R_JORD;
+                               return { ...s, r: onskad };
+                           })} aria-label="Höjd över jordytan" />
+                </div>
+            ) : (
+                <React.Fragment>
+                    <MassaReglage nr={1} m={m1} satt={setM1} valj={(v) => valj(1, v)} />
+                    <MassaReglage nr={2} m={m2} satt={setM2} valj={(v) => valj(2, v)} />
+                </React.Fragment>
+            );
+            const lagen = [['tva', 'Två himlakroppar'], ['astronaut', 'Astronaut vid jorden']];
 
-                // Rita kropparna FÖRST så att kraftpilarna kan ritas ovanpå (utgår
-                // från tyngdpunkten — alltså kroppens centrum)
-                const m1Label = showMasses ? [
-                    { text: 'm', italic: true, color: '#fde68a' },
-                    { text: '₁', italic: false, color: '#fde68a' },
-                    { text: ` = ${formatSci(m1_kg, 1)} kg`, italic: false, color: '#fcd34d' },
-                ] : null;
-                const m2Label = showMasses ? [
-                    { text: 'm', italic: true, color: '#bae6fd' },
-                    { text: '₂', italic: false, color: '#bae6fd' },
-                    { text: ` = ${formatSci(m2_kg, 1)} kg`, italic: false, color: '#a5f3fc' },
-                ] : null;
-                const preset1 = PRESETS.find(p => p.m_units === m1Units);
-                const preset2 = PRESETS.find(p => p.m_units === m2Units);
-                const colors1 = preset1?.colors ?? DEFAULT_BODY_COLORS_1;
-                const colors2 = preset2?.colors ?? DEFAULT_BODY_COLORS_2;
-
-                drawBody(ctx, pos1.x, pos1.y, r1_px, colors1, m1Label, preset1?.texture);
-                drawBody(ctx, pos2.x, pos2.y, r2_px, colors2, m2Label, preset2?.texture);
-
-                // Kraftvektorer (bara om användaren vill se dem och kroppar inte överlappar)
-                const minSep = r1_px + r2_px + 8;
-                if (showForces && dist_px > minSep && F_static > 0) {
-                    // STRIKT LINJÄR pilskala — pillängden är exakt proportionell
-                    // mot kraften: 2× kraft ⇒ 2× pillängd, alltid.
-                    //
-                    // Eftersom gravitationskrafter spänner över ~14 storleks-
-                    // ordningar mellan olika kombinationer av kroppar (måne–måne
-                    // ≈ 10¹³ N upp till sol–jupiter ≈ 10²⁷ N) auto-kalibreras
-                    // skalan per kombination: pilen blir ~600 px när kropparna
-                    // är som närmast (maximal kraft för det aktuella paret).
-                    // Inom varje par är förhållandet pillängd/kraft konstant.
-                    const r_min_m = (r1_px + r2_px) * M_PER_PX;
-                    const F_MAX_pair = G * m1_kg * m2_kg / (r_min_m * r_min_m);
-                    const TARGET_MAX_PX = 600;
-                    const arrowLen = F_static * TARGET_MAX_PX / F_MAX_pair;
-                    const ux = dx / dist_px;
-                    const uy = dy / dist_px;
-                    // Pilarna utgår från tyngdpunkten (centrum) av respektive
-                    // kropp och pekar mot motparten. BÅDA pilarna har exakt
-                    // samma längd = arrowLen, vilket återspeglar Newtons tredje
-                    // lag: krafterna är alltid lika stora oavsett massförhållande.
-                    const arrow1TipX = pos1.x + ux * arrowLen;
-                    const arrow1TipY = pos1.y + uy * arrowLen;
-                    drawArrow(ctx,
-                        pos1.x, pos1.y,
-                        arrow1TipX, arrow1TipY,
-                        '#fbbf24', 3, 12);
-                    const arrow2TipX = pos2.x - ux * arrowLen;
-                    const arrow2TipY = pos2.y - uy * arrowLen;
-                    drawArrow(ctx,
-                        pos2.x, pos2.y,
-                        arrow2TipX, arrow2TipY,
-                        '#fbbf24', 3, 12);
-
-                    // Skriv ut kraften strax bortom varje pilspets, med vinkelrät
-                    // förskjutning på motstående sidor så etiketterna aldrig överlappar
-                    // varandra eller kropparna
-                    ctx.textBaseline = 'middle';
-                    const forceParts = [
-                        { text: 'F', italic: true, color: '#fbbf24' },
-                        { text: ` = ${formatForce(F_static)}`, italic: false, color: '#fde68a' },
-                    ];
-                    const tipPad = 8;        // kort förskjutning bortom spetsen i pilens riktning
-                    const perpOffset = 18;   // vinkelrät förskjutning (motsatt tecken för pil 1/2)
-                    // Pil 1 — etikett bortom spetsen, vinkelrätt åt ena sidan
-                    drawMixedText(ctx, forceParts,
-                        arrow1TipX + ux * tipPad + uy * perpOffset,
-                        arrow1TipY + uy * tipPad - ux * perpOffset,
-                        17, '600', ux >= 0 ? 'left' : 'right');
-                    // Pil 2 — etikett bortom spetsen, vinkelrätt åt motsatt sida
-                    drawMixedText(ctx, forceParts,
-                        arrow2TipX - ux * tipPad - uy * perpOffset,
-                        arrow2TipY - uy * tipPad + ux * perpOffset,
-                        17, '600', ux >= 0 ? 'right' : 'left');
-                }
+            const sceneToggles = () => {
+                if (!oppen) return (
+                    <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className="scene-toggles">
+                        <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        <div className="st-title">Visa</div>
+                        {visaRad('krafter', 'Krafter')}
+                        {visaRad('avstand', <React.Fragment>Avståndet <em>r</em></React.Fragment>)}
+                        {visaRad('massor', 'Massor')}
+                        {visaRad('ringar', 'Avståndsringar')}
+                        {isFullscreen && (
+                            <React.Fragment>
+                                <div className="st-title mt">Läge</div>
+                                {lagen.map(([id, namn]) => (
+                                    <label key={id}><input type="radio" name="lage-fs" checked={mode === id} onChange={() => setMode(id)} /><span>{namn}</span></label>
+                                ))}
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders">{reglage()}</div>
+                                <div className="st-title mt">Gravitationskraften</div>
+                                <div style={{ fontSize: 15, fontWeight: 700 }}><em>F</em><sub>G</sub> = {astroLage ? fmt(FA, 0) + '\u00a0N' : <Pot v={F} enhet="N" />}</div>
+                                <div className="st-actions"><button className="btn-toggle" onClick={borjaOm}>Börja om</button></div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
             };
 
-            const drawHumanScene = (ctx) => {
-                // Stor jord, centrerad
-                const ex = earthCenter.x;
-                const ey = earthCenter.y;
-                const er = earthVisualR;
-
-                // Jorden — stor planet med kontinent-anstrykning
-                drawBody(ctx, ex, ey, er, {
-                    glow:   'rgba(56, 189, 248, 0.4)',
-                    bright: '#7dd3fc',
-                    mid:    '#0ea5e9',
-                    dark:   '#075985',
-                    edge:   '#bae6fd',
-                });
-                // Naturtrogna kontinenter — stiliserade silhuetter med polygonpath
-                ctx.save();
-                ctx.beginPath();
-                ctx.arc(ex, ey, er - 2, 0, Math.PI * 2);
-                ctx.clip();
-
-                const drawLand = (points, color) => {
-                    ctx.fillStyle = color;
-                    ctx.beginPath();
-                    ctx.moveTo(ex + points[0][0], ey + points[0][1]);
-                    for (let i = 1; i < points.length; i++) {
-                        ctx.lineTo(ex + points[i][0], ey + points[i][1]);
-                    }
-                    ctx.closePath();
-                    ctx.fill();
-                };
-
-                const landDark = 'rgba(22, 101, 52, 0.92)';   // mörkgrön (skog)
-                const landLight = 'rgba(74, 124, 60, 0.85)';  // ljusgrön
-                const sand = 'rgba(180, 142, 78, 0.7)';       // ökensand
-
-                // Nordamerika
-                drawLand([
-                    [-95, -55], [-90, -75], [-72, -92], [-50, -100], [-28, -95],
-                    [-14, -78], [-10, -55], [-22, -38], [-30, -22], [-44, -10],
-                    [-58, -16], [-72, -28], [-88, -38]
-                ], landDark);
-                // Mexiko/Centralamerika smal förbindelse
-                drawLand([
-                    [-44, -10], [-32, -5], [-28, 5], [-38, 0], [-44, -4]
-                ], landDark);
-
-                // Sydamerika
-                drawLand([
-                    [-38, 5], [-22, 0], [-10, 18], [-12, 42], [-22, 65],
-                    [-36, 82], [-46, 70], [-50, 42], [-48, 18]
-                ], landDark);
-
-                // Eurasien (Europa + Asien som en enhet)
-                drawLand([
-                    [-8, -78], [12, -85], [38, -92], [70, -94], [105, -82],
-                    [118, -65], [115, -45], [95, -38], [70, -42], [45, -48],
-                    [22, -55], [5, -62], [-5, -68]
-                ], landDark);
-                // Indiska halvön
-                drawLand([
-                    [55, -42], [70, -38], [72, -22], [60, -10], [52, -22]
-                ], landDark);
-                // Sahara/öknar — sandfärgad accent över norra Afrika
-                drawLand([
-                    [12, -32], [35, -36], [48, -28], [42, -16], [22, -14], [10, -22]
-                ], sand);
-
-                // Afrika
-                drawLand([
-                    [8, -38], [30, -42], [48, -32], [55, -12], [48, 12],
-                    [38, 32], [25, 50], [14, 38], [4, 14], [2, -10]
-                ], landDark);
-
-                // Australien
-                drawLand([
-                    [62, 38], [80, 32], [96, 38], [100, 52], [85, 60], [68, 56]
-                ], landDark);
-
-                // Polarisar — vita kalotter
-                ctx.fillStyle = 'rgba(241, 245, 249, 0.85)';
-                ctx.beginPath();
-                ctx.ellipse(ex, ey - er * 0.95, er * 0.55, er * 0.13, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.beginPath();
-                ctx.ellipse(ex, ey + er * 0.95, er * 0.45, er * 0.10, 0, 0, Math.PI * 2);
-                ctx.fill();
-                // Subtila ljusare landområden för djupkänsla
-                drawLand([
-                    [-70, -60], [-50, -65], [-45, -50], [-60, -45]
-                ], landLight);
-                drawLand([
-                    [85, -65], [105, -60], [100, -50], [80, -52]
-                ], landLight);
-
-                ctx.restore();
-                // Etikett — vit text för läsbarhet mot blå hav
-                const earthLabelColor = '#f1f5f9';
-                ctx.fillStyle = earthLabelColor;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.font = '600 14px Poppins, sans-serif';
-                ctx.fillText(window.I18N ? I18N.t('Jorden') : 'Jorden', ex, ey);
-                drawMixedText(ctx, [
-                    { text: 'm', italic: true, color: earthLabelColor },
-                    { text: 'J', subscript: true, color: earthLabelColor },
-                    { text: ` = ${formatSci(M_EARTH, 1)} kg`, color: earthLabelColor },
-                ], ex, ey + 18, 11, '500', 'center');
-
-                // Människa — överdimensionerad så hen syns. Hopphöjden adderas
-                // radiellt utåt (bort från jordens centrum).
-                const hx = ex + Math.cos(humanAngle) * (er + humanVisualR + humanJumpHeight);
-                const hy = ey + Math.sin(humanAngle) * (er + humanVisualR + humanJumpHeight);
-                // Rita en stiliserad människa stående på jorden (rotera så att hen står upp radiellt)
-                const humanColor = '#e8d5b7';  // ljusbeige
-                ctx.save();
-                ctx.translate(hx, hy);
-                ctx.rotate(humanAngle + Math.PI / 2);
-                // Huvud
-                ctx.fillStyle = humanColor;
-                ctx.beginPath();
-                ctx.arc(0, -16, 7, 0, Math.PI * 2);
-                ctx.fill();
-                // Kropp
-                ctx.strokeStyle = humanColor;
-                ctx.lineWidth = 4;
-                ctx.lineCap = 'round';
-                ctx.beginPath();
-                ctx.moveTo(0, -8);
-                ctx.lineTo(0, 10);
-                ctx.stroke();
-                // Armar
-                ctx.beginPath();
-                ctx.moveTo(-9, 0);
-                ctx.lineTo(9, 0);
-                ctx.stroke();
-                // Ben
-                ctx.beginPath();
-                ctx.moveTo(0, 10);
-                ctx.lineTo(-7, 22);
-                ctx.moveTo(0, 10);
-                ctx.lineTo(7, 22);
-                ctx.stroke();
-                ctx.restore();
-
-                // Etikett bredvid människan — riktningsbaserad textjustering så att
-                // texten alltid sträcker sig utåt bort från figuren och aldrig hamnar
-                // ovanpå den, oavsett var på jordytan människan befinner sig
-                const cosA = Math.cos(humanAngle);
-                const sinA = Math.sin(humanAngle);
-                let labelAlign = 'center';
-                let labelOffset = 38;
-                if (Math.abs(cosA) > 0.3) {
-                    // Människan står huvudsakligen på höger/vänster sida — låt texten
-                    // sträcka sig utåt från figuren istället för att centreras över den
-                    labelAlign = cosA > 0 ? 'left' : 'right';
-                    labelOffset = 32;
-                }
-                const lx = ex + cosA * (er + humanVisualR + labelOffset);
-                const ly = ey + sinA * (er + humanVisualR + labelOffset);
-                const humanLabelColor = '#f1f5f9';  // vit, motsvarande Jorden
-                ctx.fillStyle = humanLabelColor;
-                ctx.textAlign = labelAlign;
-                ctx.textBaseline = 'middle';
-                ctx.font = '600 12px Poppins, sans-serif';
-                ctx.fillText(window.I18N ? I18N.t('Människa') : 'Människa', lx, ly - 8);
-                drawMixedText(ctx, [
-                    { text: 'm', italic: true, color: humanLabelColor },
-                    { text: 'p', subscript: true, color: humanLabelColor },
-                    { text: ` = ${M_HUMAN} kg`, color: humanLabelColor },
-                ], lx, ly + 7, 11, '500', labelAlign);
-
-                // Beräkna kraften (samma åt båda håll!)
-                const F_human = G * M_EARTH * M_HUMAN / (R_EARTH * R_EARTH);
-
-                // Pil 1: kraft PÅ människan, riktad mot jordens centrum
-                const ux = (ex - hx) / Math.hypot(ex - hx, ey - hy);
-                const uy = (ey - hy) / Math.hypot(ex - hx, ey - hy);
-                drawArrow(ctx,
-                    hx, hy,
-                    hx + ux * 60, hy + uy * 60,
-                    '#fbbf24', 3.5, 14);
-                // Etikett "F" intill pilen på människan
-                ctx.font = '600 12px Poppins, sans-serif';
-                ctx.fillStyle = '#fbbf24';
-                ctx.textBaseline = 'middle';
-                const labelX1 = hx + ux * 35 - uy * 16;
-                const labelY1 = hy + uy * 35 + ux * 16;
-                drawMixedText(ctx, [
-                    { text: 'F', italic: true, color: '#fbbf24' },
-                ], labelX1, labelY1, 11, '600', 'center');
-
-                // Pil 2: kraft PÅ jorden från människan — startar i jordens centrum
-                // och pekar radiellt mot människan (det är riktningen kraften verkar i)
-                const arrow2Len = 60;
-                const arrow2EndX = ex + Math.cos(humanAngle) * arrow2Len;
-                const arrow2EndY = ey + Math.sin(humanAngle) * arrow2Len;
-                drawArrow(ctx,
-                    ex, ey,
-                    arrow2EndX, arrow2EndY,
-                    '#fbbf24', 3.5, 14);
-                // Etikett "F" placerad bredvid pilens mitt på jorden
-                const arrow2MidX = ex + Math.cos(humanAngle) * (arrow2Len * 0.55);
-                const arrow2MidY = ey + Math.sin(humanAngle) * (arrow2Len * 0.55);
-                const labelX2 = arrow2MidX - Math.sin(humanAngle) * 18;
-                const labelY2 = arrow2MidY + Math.cos(humanAngle) * 18;
-                drawMixedText(ctx, [
-                    { text: 'F', italic: true, color: '#fbbf24' },
-                ], labelX2, labelY2, 11, '600', 'center');
-
-                // Stort kraftvärde i hörnet — förskjuten åt höger så fullskärms-
-                // knappen i övre vänstra hörnet inte hamnar framför rutan
-                const boxX = 60;
-                const textX = boxX + 10;
-                ctx.fillStyle = 'rgba(2, 6, 16, 0.78)';
-                ctx.beginPath();
-                ctx.roundRect(boxX, 14, 280, 70, 10);
-                ctx.fill();
-                ctx.strokeStyle = 'rgba(251, 191, 36, 0.4)';
-                ctx.lineWidth = 1;
-                ctx.stroke();
-                ctx.fillStyle = '#fcd34d';
-                ctx.textAlign = 'left';
-                ctx.textBaseline = 'top';
-                ctx.font = '600 12px Poppins, sans-serif';
-                ctx.fillText(window.I18N ? I18N.t('Gravitationskraften (samma åt båda håll)') : 'Gravitationskraften (samma åt båda håll)', textX, 22);
-                ctx.font = '700 22px Poppins, sans-serif';
-                ctx.fillStyle = '#fbbf24';
-                drawMixedText(ctx, [
-                    { text: 'F', italic: true, color: '#fbbf24' },
-                    { text: ` = ${formatNum(F_human, 0)} N`, italic: false, color: '#fde68a' },
-                ], textX, 44, 22, '700', 'left');
-                ctx.font = '500 11px Poppins, sans-serif';
-                ctx.fillStyle = '#cbd5e1';
-                ctx.fillText(window.I18N ? I18N.t('≈ tyngden av en 70 kg-person på jordytan') : '≈ tyngden av en 70 kg-person på jordytan', textX, 70);
-            };
-
-            // ----------------------------------------------------------
-            // JSX
-            // ----------------------------------------------------------
             return (
-                <div className="p-4 md:p-8" style={{fontFamily:'Poppins, sans-serif'}}>
-                    <div className="max-w-7xl mx-auto">
-                        <div className="breadcrumb mb-6">
-                            <a href="index.html">Hem</a> / <a href="fysik1.html">Fysik nivå 1</a> / Newtons gravitationslag
+                <div className="min-h-screen px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.5">Fysik nivå 1</a> / Newtons gravitationslag
                         </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Newtons gravitationslag</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
+                            Alla föremål med massa drar i varandra. Dra himlakropparna närmare varandra eller längre isär, byt ut dem mot andra
+                            och se hur gravitationskraften ändras. Lyft sedan en astronaut från jordytan och se hur långt ut jordens
+                            dragningskraft når.
+                        </p>
 
-                        <header className="mb-6">
-                            <h1 className="text-3xl md:text-4xl font-bold text-slate-100 tracking-tight glow-text mb-3">
-                                Newtons gravitationslag
-                            </h1>
-                            <p className="text-slate-400 max-w-3xl mb-5">
-                                Två kroppar drar i varandra med en gravitationskraft som beror på deras massor och avståndet
-                                mellan dem. Dra i kropparna, ändra massorna med reglagen, och se hur kraften förändras
-                                enligt Newtons gravitationslag:
-                            </p>
+                        {astroLage ? <FormelKort m1={M_JORD} m2={M_ASTRONAUT} r={rA} F={FA} /> : <FormelKort m1={m1 * ENHET} m2={m2 * ENHET} r={r} F={F} />}
 
-                            {/* Introduktionsformel — raka divisionsstreck och definierade beteckningar */}
-                            <div className="inline-flex items-stretch gap-2 px-6 py-4 rounded-xl border border-cyan-500/20 bg-slate-900/50 max-w-full overflow-x-auto">
-                                {/* F = */}
-                                <div className="flex flex-col items-center justify-center">
-                                    <div className="text-xs text-cyan-400/70 font-semibold mb-1">Gravitations­kraft</div>
-                                    <div className="text-2xl font-bold text-amber-300"><em>F</em></div>
-                                    <div className="text-xs text-transparent mt-1">·</div>
-                                </div>
-                                <div className="flex items-center text-2xl text-slate-400">=</div>
-                                {/* G */}
-                                <div className="flex flex-col items-center justify-center">
-                                    <div className="text-xs text-cyan-400/70 font-semibold mb-1">Gravitations­konstant</div>
-                                    <div className="text-2xl font-bold text-cyan-300"><em>G</em></div>
-                                    <div className="text-[0.65rem] text-slate-500 mt-1">6,674·10⁻¹¹ N·m²/kg²</div>
-                                </div>
-                                <div className="flex items-center text-2xl text-slate-500">·</div>
-                                {/* (m1·m2) / r² som riktigt bråk */}
-                                <div className="flex flex-col items-center justify-center text-center">
-                                    {/* Täljare: m1·m2 med ett ord ovanför hela täljaren, så att
-                                        bråkstrecket bara blir så brett som symbolerna (CLAUDE.md,
-                                        Formelpresentation punkt 8). Etiketten har bredden 0 och får
-                                        gå ut över kanterna. */}
-                                    <div className="text-xs text-cyan-400/70 font-semibold mb-1" style={{ width: 0, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>Massorna</div>
-                                    <div className="flex items-end gap-1 mb-1" style={{ padding: '0 3px' }}>
-                                        <div className="text-2xl font-bold text-amber-300"><em>m</em>₁</div>
-                                        <div className="text-2xl text-slate-500 mb-[2px]">·</div>
-                                        <div className="text-2xl font-bold text-sky-300"><em>m</em>₂</div>
-                                    </div>
-                                    {/* Bråkstreck */}
-                                    <div className="border-t-2 border-slate-300 w-full"></div>
-                                    {/* Nämnare: r² med etikett under */}
-                                    <div className="flex flex-col items-center mt-1">
-                                        <div className="text-2xl font-bold text-indigo-300"><em>r</em>²</div>
-                                        <div className="text-xs text-indigo-300/70 font-semibold mt-1" style={{ width: 0, display: 'flex', justifyContent: 'center', whiteSpace: 'nowrap' }}>Avstånd²</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </header>
-
-                        {/* Lägesväxlare */}
-                        <div className="mb-4 flex flex-wrap items-center gap-3">
-                            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Läge</span>
-                            <div className="mode-toggle">
-                                <button onClick={() => setMode('statisk')} className={mode === 'statisk' ? 'active' : ''}>📍 Statisk</button>
-                                <button onClick={() => setMode('manniska')} className={mode === 'manniska' ? 'active' : ''}>🧍 Människa på jorden</button>
-                            </div>
-                        </div>
-
-                        {/* Visualisering + sidopanel (huvudlayout) */}
-                        <main className="flex flex-col lg:flex-row gap-6 mb-6">
-                            <div className="flex-grow lg:w-2/3 xl:w-3/4 min-w-0">
-                                <div
-                                    ref={fullscreenRef}
-                                    className={`glass-card p-4 md:p-5 ${isFullscreen ? 'bg-slate-950' : ''}`}
-                                >
-                                    <div className="flex items-center justify-between mb-3">
-                                        <h2 className="text-lg font-semibold text-slate-200">
-                                            {mode === 'statisk' && 'Två kroppar i rymden'}
-                                            {mode === 'manniska' && 'Människa på jordytan'}
-                                        </h2>
-                                        <span className="text-xs text-slate-500 hidden md:inline">
-                                            {mode === 'manniska'
-                                                ? 'Klicka och dra människan runt jorden'
-                                                : 'Klicka och dra kropparna för att flytta dem'}
-                                        </span>
-                                    </div>
-                                    <div className="canvas-wrap" style={isFullscreen ? {
-                                        height: 'calc(100vh - 120px)',
-                                        display: 'flex',
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                    } : undefined}>
-                                        <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
-
-                                        <canvas
-                                            ref={canvasRef}
-                                            width={CANVAS_W}
-                                            height={CANVAS_H}
-                                            onPointerDown={onPointerDown}
-                                            onPointerMove={onPointerMove}
-                                            onPointerUp={onPointerUp}
-                                            onPointerCancel={onPointerUp}
-                                            style={{
-                                                cursor: dragging ? 'grabbing' : 'grab',
-                                                ...(isFullscreen && {
-                                                    maxHeight: '100%',
-                                                    maxWidth: '100%',
-                                                    width: 'auto',
-                                                    height: '100%',
-                                                    display: 'block',
-                                                }),
-                                            }}
-                                        />
-
-                                        {/* Flytande kontrollpanel — visas ENDAST i fullskärm */}
-                                        {isFullscreen && mode !== 'manniska' && (
-                                            <div className={`fs-controls ${controlsOpen ? '' : 'collapsed'}`}>
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                                    <div>
-                                                        <div className="flex items-center justify-between mb-1.5 gap-2">
-                                                            <label className="text-xs font-semibold text-amber-300 whitespace-nowrap">
-                                                                <em>m</em>₁
-                                                            </label>
-                                                            <span className="text-[0.68rem] text-amber-200/80 font-mono">{formatSci(m1_kg, 1)} kg</span>
-                                                        </div>
-                                                        <input
-                                                            type="range"
-                                                            className="mass-slider"
-                                                            min={SLIDER_LOG_MIN} max={SLIDER_LOG_MAX} step={0.02}
-                                                            value={Math.log10(Math.max(m1Units, Math.pow(10, SLIDER_LOG_MIN)))}
-                                                            onChange={e => setM1Units(Math.pow(10, parseFloat(e.target.value)))}
-                                                        />
-                                                        <div className="flex flex-wrap gap-1 mt-1.5">
-                                                            {PRESETS.map(p => (
-                                                                <button key={'fs1-'+p.name} onClick={() => setM1Units(p.m_units)} className="preset-btn" style={{padding:'0.2rem 0.55rem',fontSize:'0.7rem'}}>
-                                                                    {p.name}
-                                                                </button>
-                                                            ))}
-                                                        </div>
-                                                    </div>
-                                                    <div>
-                                                        <div className="flex items-center justify-between mb-1.5 gap-2">
-                                                            <label className="text-xs font-semibold text-sky-300 whitespace-nowrap">
-                                                                <em>m</em>₂
-                                                            </label>
-                                                            <span className="text-[0.68rem] text-sky-200/80 font-mono">{formatSci(m2_kg, 1)} kg</span>
-                                                        </div>
-                                                        <input
-                                                            type="range"
-                                                            className="mass-slider"
-                                                            min={SLIDER_LOG_MIN} max={SLIDER_LOG_MAX} step={0.02}
-                                                            value={Math.log10(Math.max(m2Units, Math.pow(10, SLIDER_LOG_MIN)))}
-                                                            onChange={e => setM2Units(Math.pow(10, parseFloat(e.target.value)))}
-                                                        />
-                                                        <div className="flex flex-wrap gap-1 mt-1.5">
-                                                            {PRESETS.map(p => (
-                                                                <button key={'fs2-'+p.name} onClick={() => setM2Units(p.m_units)} className="preset-btn" style={{padding:'0.2rem 0.55rem',fontSize:'0.7rem'}}>
-                                                                    {p.name}
-                                                                </button>
-                                                            ))}
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div className="flex flex-wrap gap-4 justify-center pt-1">
-                                                    <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showForces} onChange={e => setShowForces(e.target.checked)} className="w-3.5 h-3.5 accent-amber-500" />
-                                                        Visa krafter
-                                                    </label>
-                                                    <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showDistance} onChange={e => setShowDistance(e.target.checked)} className="w-3.5 h-3.5 accent-indigo-500" />
-                                                        Visa avstånd
-                                                    </label>
-                                                    <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showMasses} onChange={e => setShowMasses(e.target.checked)} className="w-3.5 h-3.5 accent-orange-500" />
-                                                        Visa massor
-                                                    </label>
-                                                </div>
-                                            </div>
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-2/3 order-1">
+                                <div className={'scene-wrap' + (isFullscreen ? ' is-fs' : '')} ref={wrapRef}>
+                                    <canvas ref={canvasRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+                                            aria-label={astroLage ? 'En astronaut vid jorden. Dra astronauten för att ändra avståndet.' : 'Två himlakroppar som drar i varandra. Dra dem för att ändra avståndet.'} />
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
                                         )}
-
-                                        {/* Toggle-handtag för flytande panel */}
-                                        {isFullscreen && mode !== 'manniska' && (
-                                            <button
-                                                className="fs-toggle-handle"
-                                                onClick={() => setControlsOpen(o => !o)}
-                                                title={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                                aria-label={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                                aria-expanded={controlsOpen}>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                     stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                                                     style={{ transform: controlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                                                    <path d="M6 9l6 6 6-6"/>
-                                                </svg>
-                                                <span>{controlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                                            </button>
-                                        )}
-                                    </div>
+                                    </button>
                                 </div>
+                                <p className="anm mt-2">
+                                    {astroLage
+                                        ? 'Dra astronauten runt jorden eller ut i rymden. Klicka på astronauten för att få den att hoppa. Astronauten är ritad mycket för stor. Avståndet är skalenligt.'
+                                        : 'Dra himlakropparna dit du vill. Avståndet är skalenligt och från början lika stort som mellan jorden och solen. Himlakropparna är ritade mycket för stora.'}
+                                </p>
                             </div>
 
-                            {/* Sidopanel med reglage (icke-fullskärm) */}
-                            <aside className="lg:w-1/3 xl:w-1/4 flex-shrink-0">
-                                <div className="glass-card p-5 lg:p-6 h-full flex flex-col gap-5">
-                                    <div>
-                                        <h2 className="text-lg font-semibold text-cyan-300">Inställningar</h2>
-                                        <p className="text-xs text-slate-400 mt-1">
-                                            {mode === 'manniska'
-                                                ? 'Dra människan runt jorden för att se gravitationen.'
-                                                : 'Justera massorna eller välj en planet/stjärna.'}
-                                        </p>
+                            <div className="lg:w-1/3 order-2 flex flex-col gap-3">
+                                <div className="glass-card rounded-xl p-3">
+                                    <div className="flbl mb-2">Läge</div>
+                                    <div className="seg" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                                        {lagen.map(([id, namn]) => <button key={id} className={mode === id ? 'active' : ''} onClick={() => setMode(id)}>{namn}</button>)}
                                     </div>
-
-                                    {mode !== 'manniska' && (
-                                        <>
-                                            {/* Visningsalternativ */}
-                                            <div>
-                                                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wide block mb-2">Visning</span>
-                                                <div className="flex flex-col gap-2">
-                                                    <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showForces} onChange={e => setShowForces(e.target.checked)} className="w-4 h-4 accent-amber-500" />
-                                                        Visa krafter
-                                                    </label>
-                                                    <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showDistance} onChange={e => setShowDistance(e.target.checked)} className="w-4 h-4 accent-indigo-500" />
-                                                        Visa avstånd
-                                                    </label>
-                                                    <label className="flex items-center gap-2 text-sm text-slate-200 cursor-pointer select-none">
-                                                        <input type="checkbox" checked={showMasses} onChange={e => setShowMasses(e.target.checked)} className="w-4 h-4 accent-orange-500" />
-                                                        Visa massor
-                                                    </label>
-                                                </div>
-                                            </div>
-
-                                            {/* Massa 1 */}
-                                            <div>
-                                                <div className="flex items-center justify-between mb-2">
-                                                    <label className="text-sm font-semibold text-amber-300">
-                                                        <em>m</em>₁ (Massa 1)
-                                                    </label>
-                                                    <span className="text-xs text-amber-200/80 font-mono">{formatSci(m1_kg, 1)} kg</span>
-                                                </div>
-                                                <input
-                                                    type="range"
-                                                    className="mass-slider"
-                                                    min={SLIDER_LOG_MIN} max={SLIDER_LOG_MAX} step={0.02}
-                                                    value={Math.log10(Math.max(m1Units, Math.pow(10, SLIDER_LOG_MIN)))}
-                                                    onChange={e => setM1Units(Math.pow(10, parseFloat(e.target.value)))}
-                                                />
-                                                <div className="flex flex-wrap gap-1.5 mt-2">
-                                                    {PRESETS.map(p => (
-                                                        <button key={'side1-'+p.name} onClick={() => setM1Units(p.m_units)} className="preset-btn">
-                                                            {p.name}
-                                                        </button>
-                                                    ))}
-                                                </div>
-                                            </div>
-
-                                            {/* Massa 2 */}
-                                            <div>
-                                                <div className="flex items-center justify-between mb-2">
-                                                    <label className="text-sm font-semibold text-sky-300">
-                                                        <em>m</em>₂ (Massa 2)
-                                                    </label>
-                                                    <span className="text-xs text-sky-200/80 font-mono">{formatSci(m2_kg, 1)} kg</span>
-                                                </div>
-                                                <input
-                                                    type="range"
-                                                    className="mass-slider"
-                                                    min={SLIDER_LOG_MIN} max={SLIDER_LOG_MAX} step={0.02}
-                                                    value={Math.log10(Math.max(m2Units, Math.pow(10, SLIDER_LOG_MIN)))}
-                                                    onChange={e => setM2Units(Math.pow(10, parseFloat(e.target.value)))}
-                                                />
-                                                <div className="flex flex-wrap gap-1.5 mt-2">
-                                                    {PRESETS.map(p => (
-                                                        <button key={'side2-'+p.name} onClick={() => setM2Units(p.m_units)} className="preset-btn">
-                                                            {p.name}
-                                                        </button>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        </>
-                                    )}
-
-                                    {mode === 'manniska' && (
-                                        <div className="text-sm text-slate-300 leading-relaxed space-y-3">
-                                            <p>
-                                                I detta läge är massorna fixerade: jorden ({formatSci(M_EARTH, 1)} kg)
-                                                och en människa (70 kg).
-                                            </p>
-                                            <p className="text-slate-400">
-                                                Klicka och dra människan runt jordens yta för att se hur
-                                                gravitationskraften alltid pekar mot jordens centrum.
-                                            </p>
-                                        </div>
-                                    )}
                                 </div>
-                            </aside>
+                                {!isFullscreen && (
+                                    <div className="glass-card rounded-xl p-3 flex flex-col gap-4">
+                                        {reglage()}
+                                        <button className="btn-toggle" onClick={borjaOm}>Börja om</button>
+                                    </div>
+                                )}
+                                {astroLage ? (
+                                    <div className="glass-card rounded-xl p-3">
+                                        <div className="flbl mb-2">Tyngdfaktorn där astronauten är</div>
+                                        <div style={{ fontSize: 20, fontWeight: 700 }}><em>g</em> = {fmt(FA / M_ASTRONAUT, 1)} N/kg</div>
+                                        <p className="anm mt-1">Tyngdfaktorn är kraften på varje kilogram, här {fmt(FA, 0)} N delat med 70 kg.</p>
+                                    </div>
+                                ) : (
+                                    <div className="glass-card rounded-xl p-3">
+                                        <div className="flbl mb-2">Avståndsringarna</div>
+                                        <p className="anm">Ringen märkt Kraft × 1 ligger på jordens avstånd från solen. På halva avståndet är kraften fyra gånger så stor, och på dubbla avståndet är den en fjärdedel.</p>
+                                    </div>
+                                )}
+                            </div>
                         </main>
 
-                        {/* Formel + data */}
-                        {mode !== 'manniska' && (
-                            <div className="glass-card p-5 mb-6">
-                                <h2 className="text-lg font-semibold text-slate-200 mb-3">Newtons gravitationslag</h2>
-                                <div className="bg-slate-900/60 rounded-xl p-5 mb-4">
-                                    <div className="flex items-center justify-center gap-3 text-2xl flex-wrap">
-                                        <span className="text-amber-300"><em>F</em></span>
-                                        <span className="text-slate-500">=</span>
-                                        <span className="text-cyan-300"><em>G</em></span>
-                                        <span className="text-slate-500">·</span>
-                                        <div className="inline-flex flex-col items-center text-center">
-                                            <div className="px-2 pb-1">
-                                                <span className={`formula-highlight ${highlight.m1 ? 'changed' : ''}`} style={{color:'#fde68a'}}>
-                                                    <em>m</em>₁
-                                                </span>
-                                                <span className="mx-1 text-slate-500">·</span>
-                                                <span className={`formula-highlight ${highlight.m2 ? 'changed' : ''}`} style={{color:'#bae6fd'}}>
-                                                    <em>m</em>₂
-                                                </span>
-                                            </div>
-                                            <div className="border-t-2 border-slate-300 px-2 pt-1 text-center">
-                                                <span className={`formula-highlight ${highlight.r ? 'changed' : ''}`} style={{color:'#a5b4fc'}}>
-                                                    <em>r</em>²
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="mt-4 text-center text-sm text-slate-400">
-                                        <em>G</em> = 6,674·10⁻¹¹ N·m²/kg²
-                                    </div>
-                                </div>
-
-                                <div className="space-y-1">
-                                    <div className="data-row">
-                                        <span className="data-label">Massa 1</span>
-                                        <span className="data-value text-amber-300">
-                                            <em>m</em>₁ = {formatSci(m1_kg, 1)} kg
-                                        </span>
-                                    </div>
-                                    <div className="data-row">
-                                        <span className="data-label">Massa 2</span>
-                                        <span className="data-value text-sky-300">
-                                            <em>m</em>₂ = {formatSci(m2_kg, 1)} kg
-                                        </span>
-                                    </div>
-                                    <div className="data-row">
-                                        <span className="data-label">Avstånd</span>
-                                        <span className="data-value text-indigo-300">
-                                            <em>r</em> = {formatDistance(r_m)}
-                                        </span>
-                                    </div>
-                                    <div className="data-row">
-                                        <span className="data-label">Gravitationskraft</span>
-                                        <span className="data-value text-amber-400 text-lg">
-                                            <em>F</em> = {formatForce(F_static)}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Människa på jorden — egen sektion */}
-                        {mode === 'manniska' && (
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-                                <div className="glass-card p-5">
-                                    <h3 className="text-cyan-300 font-semibold mb-2">Lika stora krafter</h3>
-                                    <p className="text-sm text-slate-400 leading-relaxed">
-                                        Människan dras mot jordens centrum med en kraft <em>F</em> ≈ 686 N — och samtidigt
-                                        drar människan jorden mot sig med exakt samma kraft. Det är vad Newtons tredje lag säger.
-                                    </p>
-                                </div>
-                                <div className="glass-card p-5">
-                                    <h3 className="text-amber-300 font-semibold mb-2">Varför märks det inte?</h3>
-                                    <p className="text-sm text-slate-400 leading-relaxed">
-                                        Jordens acceleration är <em>a</em> = <em>F</em>/<em>m</em>_J ≈ 1,15·10⁻²² m/s² —
-                                        helt omätbart. Men <em>kraften</em> är fortfarande lika stor, oavsett massa.
-                                    </p>
-                                </div>
-                                <div className="glass-card p-5">
-                                    <h3 className="text-violet-300 font-semibold mb-2">Insättning</h3>
-                                    <p className="text-sm text-slate-300 leading-relaxed font-mono">
-                                        F = G · m_J · m_p / R_J²<br/>
-                                        F = 6,67·10⁻¹¹ · 5,97·10²⁴ · 70 / (6,37·10⁶)²<br/>
-                                        F ≈ <span className="text-amber-300 font-semibold">686 N</span>
-                                    </p>
-                                </div>
-                            </div>
-                        )}
-
-                        {/* Förklaring */}
-                        <div className="glass-card p-6">
-                            <h2 className="text-lg font-semibold text-slate-100 mb-4">Så funkar det</h2>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-300">
-                                <div>
-                                    <h3 className="font-semibold text-amber-300 mb-2">Massornas roll</h3>
-                                    <p>
-                                        Kraften växer linjärt med båda massorna: dubblar du <em>m</em>₁ blir kraften
-                                        dubbelt så stor. Dubblar du både <em>m</em>₁ och <em>m</em>₂ blir kraften
-                                        fyra gånger så stor.
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-cyan-300 mb-2">Avståndets roll</h3>
-                                    <p>
-                                        Kraften avtar med kvadraten på avståndet — det är "invers kvadratlagen". Just därför
-                                        är gravitationen så mycket starkare nära en kropp än långt bort, och det är
-                                        anledningen till att månen håller sin bana men inte rusar in i jorden.
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-violet-300 mb-2">Newtons tredje lag</h3>
-                                    <p>
-                                        De två gravitationspilarna är alltid lika långa — kropparna drar i varandra med
-                                        exakt samma kraft, oavsett om den ena är en planet och den andra ett dammkorn.
-                                        Bara <em>accelerationen</em> blir olika.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+                        <details className="glass-card rounded-xl p-4 mt-6">
+                            <summary className="accordion-head"><span>Så hänger det ihop</span><span aria-hidden="true">+</span></summary>
+                            <ul className="mt-3 space-y-2" style={{ color: 'var(--lab-ink-soft)', fontSize: 14.5, lineHeight: 1.55, paddingLeft: 18, listStyle: 'disc' }}>
+                                <li>Dubblas den ena massan blir kraften dubbelt så stor. Dubblas båda massorna blir kraften fyra gånger så stor.</li>
+                                <li>Avståndet står i kvadrat i nämnaren. Dubblas avståndet blir kraften en fjärdedel så stor, och på tre gånger så stort avstånd blir den en niondel.</li>
+                                <li>Avståndet <em>r</em> räknas mellan föremålens tyngdpunkter. En astronaut som står på jordytan är alltså 6 371 km från jorden, inte noll.</li>
+                                <li>Pilarna är alltid lika långa. Solen drar i jorden med lika stor kraft som jorden drar i solen, enligt Newtons tredje lag. Eftersom solen har så stor massa får den ändå nästan ingen acceleration.</li>
+                                <li>Pilarna är skalenliga så länge du inte byter himlakropp. Skalan väljs om när du byter, eftersom kraften mellan solen och Jupiter är många miljarder gånger större än kraften mellan månen och Mars.</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

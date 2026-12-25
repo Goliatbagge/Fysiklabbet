@@ -50,8 +50,9 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
                 text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum sup { line-height: 0; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -84,9 +85,31 @@
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        .ry-ruta { position: relative; width: 100%; height: 100%; }
+        .bara-smal { display: none; }
+        /* På mobilen hugger ramen scenen, så Reynoldsscenen (absolut svg + canvas)
+           behöver en egen höjd. Texterna i scenerna görs större. */
+        @media (max-width: 600px) {
+            .ry-ruta { height: auto; aspect-ratio: 1000 / 640; flex: 0 0 auto; }
+            .bara-smal { display: block; }
+            /* tryckvärdena står under staplarna, strax nedanför bilden */
+            .scene-wrap > svg { overflow: visible; margin-bottom: 14px; }
+            .scene-wrap .ej-smal { display: none; }
+            .scene-wrap .ned-smal { transform: translateY(8px); }
+            .scene-wrap svg text { font-size: 27px; }
+            .scene-wrap svg text[font-size="17"], .scene-wrap svg text[font-size="16"] { font-size: 31px; }
+            .scene-wrap svg text tspan[font-size="9"] { font-size: 17px; }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
@@ -360,7 +383,7 @@
             const s = num.toFixed(d);
             if (parseFloat(s) === 0) return '0';
             const [hel, dec] = s.replace('-', '').split('.');
-            const grupper = hel.length > 3 ? hel.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : hel;
+            const grupper = hel.length > 3 ? hel.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') : hel;
             return (num < 0 ? '−' : '') + grupper + (dec !== undefined ? ',' + dec : '');
         };
         // Re med två värdesiffror, som indata (7 480 blir 7 500)
@@ -419,7 +442,10 @@
                     </defs>
                     {/* den stillastående nivån */}
                     <line x1={B.x0} y1={yE} x2={B.x1} y2={yE} stroke="#5a6170" strokeWidth="1.3" strokeDasharray="7 5" />
-                    <text x={Xs(B.L * M.PUNKTER.B) + 24} y={yE - 8} fontSize="13" fill="#5a6170" fontFamily="'DM Sans', sans-serif">energinivån: så högt når vattnet i ett rör som vänds mot strömmen</text>
+                    <text x={Xs(B.L * M.PUNKTER.B) + 24} y={yE - 25} className="ej-smal" fontSize="14" fill="#5a6170" fontFamily="'DM Sans', sans-serif">
+                        energinivån: så högt når vattnet
+                        <tspan x={Xs(B.L * M.PUNKTER.B) + 24} dy="17">i ett rör som vänds mot strömmen</tspan>
+                    </text>
                     {/* standrören */}
                     {pts.map((P) => {
                         const x = Xs(P.x), top = Yc(P.x) - R(P.x);
@@ -438,7 +464,7 @@
                                     </g>
                                 )}
                                 {!dolj && !under && yE < nivå - 30 && (
-                                    <g fill={FARG.dyn} fontFamily="'STIX Two Text', 'Cambria Math', serif" fontSize="14">
+                                    <g className="ej-smal" fill={FARG.dyn} fontFamily="'STIX Two Text', 'Cambria Math', serif" fontSize="14">
                                         <text x={x + 34} y={(yE + nivå) / 2 - 3} textAnchor="middle"><tspan fontStyle="italic">v</tspan><tspan fontSize="9" dy="-6">2</tspan></text>
                                         <line x1={x + 24} y1={(yE + nivå) / 2} x2={x + 44} y2={(yE + nivå) / 2} stroke={FARG.dyn} strokeWidth="1.1" />
                                         <text x={x + 34} y={(yE + nivå) / 2 + 13} textAnchor="middle">2<tspan fontStyle="italic">g</tspan></text>
@@ -462,7 +488,7 @@
                     <polyline points={undre.join(' ')} fill="none" stroke={FARG.glas} strokeWidth="2.4" />
                     {/* farten i varje mätpunkt */}
                     {pts.map((P) => (
-                        <text key={P.n} x={Xs(P.x)} y={Yc(P.x) + R(P.x) + 20} fontSize="14" textAnchor="middle" fill="#0f1620" fontFamily="'DM Sans', sans-serif">
+                        <text key={P.n} x={Xs(P.x)} y={Yc(P.x) + R(P.x) + 20} className="ned-smal" fontSize="14" textAnchor="middle" fill="#0f1620" fontFamily="'DM Sans', sans-serif">
                             <tspan fontStyle="italic">v</tspan> = {dolj ? '?' : `${fmt(P.v, 2)} m/s`}
                         </text>
                     ))}
@@ -470,7 +496,7 @@
                     {visaStaplar && !dolj && (
                         <g fontFamily="'DM Sans', sans-serif">
                             <line x1={B.x0} y1={NOLL} x2={B.x1} y2={NOLL} stroke="#0f1620" strokeWidth="1" />
-                            <text x={B.x0} y={NOLL - 4} fontSize="11" fill="#5a6170">lufttrycket</text>
+                            <text x={B.x0} y={NOLL - 4} className="ej-smal" fontSize="11" fill="#5a6170">lufttrycket</text>
                             <line x1={B.x0} y1={NOLL - kPa * maxTot} x2={B.x1} y2={NOLL - kPa * maxTot} stroke="#5a6170" strokeDasharray="4 4" strokeWidth="1" />
                             {pts.map((P) => {
                                 const x = Xs(P.x) - 22, w = 14;
@@ -483,11 +509,11 @@
                                         <rect x={x + 2 * w + 2} y={Math.min(y2, y3)} width={w} height={Math.max(1, Math.abs(y3 - y2))} fill={FARG.lage} />
                                         <line x1={x} y1={y1} x2={x + 2 * w + 1} y2={y1} stroke="#0f1620" strokeWidth="0.8" strokeDasharray="2 2" />
                                         <line x1={x + w + 1} y1={y2} x2={x + 3 * w + 2} y2={y2} stroke="#0f1620" strokeWidth="0.8" strokeDasharray="2 2" />
-                                        <text x={x + 3 * w + 8} y={pg >= 0 ? Math.min(y0, y1) + 12 : y1 + 2} fontSize="12" fill={FARG.tryck}>{fmt(pg / 1000, 2)} kPa</text>
+                                        <text x={x + 3 * w + 8} y={pg >= 0 ? Math.min(y0, y1) + 12 : y1 + 2} className="ej-smal" fontSize="12" fill={FARG.tryck}>{fmt(pg / 1000, 2)} kPa</text><text x={x + 1.5 * w + 1} y={Math.max(y0, y1) + 28} className="bara-smal" textAnchor="middle" fontSize="12" fill={FARG.tryck}>{fmt(pg / 1000, 2)} kPa</text>
                                     </g>
                                 );
                             })}
-                            <text x={B.x0 + 80} y={634} fontSize="12" fill="#5a6170">
+                            <text x={B.x0 + 80} y={634} className="ej-smal" fontSize="12" fill="#5a6170">
                                 <tspan fill={FARG.tryck} fontWeight="700">■</tspan> övertryck <tspan fontStyle="italic">p</tspan>
                                 <tspan dx="14" fill={FARG.dyn} fontWeight="700">■</tspan> ½ · <tspan fontStyle="italic">ρ</tspan> · <tspan fontStyle="italic">v</tspan><tspan fontSize="8" dy="-5">2</tspan><tspan dy="5"> </tspan>
                                 <tspan dx="14" fill={FARG.lage} fontWeight="700">■</tspan> <tspan fontStyle="italic">ρ</tspan> · <tspan fontStyle="italic">g</tspan> · <tspan fontStyle="italic">h</tspan>
@@ -600,7 +626,7 @@
                         <line x1={RY.x0 + 26} y1={top} x2={RY.x0 + 26} y2={bot} />
                         <line x1={RY.x0 + 20} y1={top} x2={RY.x0 + 32} y2={top} /><line x1={RY.x0 + 20} y1={bot} x2={RY.x0 + 32} y2={bot} />
                     </g>
-                    <text x={RY.x0 + 20} y={bot + 22} fontSize="14" textAnchor="start" fill="#0f766e" fontFamily="'DM Sans', sans-serif"><tspan fontStyle="italic">d</tspan> = {fmt(par.d, 0)} mm</text>
+                    <text x={RY.x0 + 20} y={bot + 22} className="ned-smal" fontSize="14" textAnchor="start" fill="#0f766e" fontFamily="'DM Sans', sans-serif"><tspan fontStyle="italic">d</tspan> = {fmt(par.d, 0)} mm</text>
                     {/* Reynolds tal på en skala */}
                     <g fontFamily="'DM Sans', sans-serif">
                         <rect x={logX(10)} y={548} width={logX(M.RE_LAM) - logX(10)} height="16" fill="rgba(21,128,61,0.35)" />
@@ -610,13 +636,13 @@
                         <text x={(logX(M.RE_LAM) + logX(M.RE_TURB)) / 2} y={541} fontSize="13" textAnchor="middle" fill="#b45309" fontWeight="700">övergång</text>
                         <text x={(logX(M.RE_TURB) + logX(1e5)) / 2} y={541} fontSize="13" textAnchor="middle" fill="#c8324a" fontWeight="700">turbulent</text>
                         {[10, 100, 1000, 10000, 100000].map((v) => <g key={v}><line x1={logX(v)} y1={564} x2={logX(v)} y2={571} stroke="#0f1620" /><text x={logX(v)} y={588} fontSize="12" textAnchor="middle" fill="#0f1620">{fmt(v, 0)}</text></g>)}
-                        {[2300, 4000].map((v) => <text key={v} x={logX(v)} y={604} fontSize="11.5" textAnchor="middle" fill="#5a6170">{fmt(v, 0)}</text>)}
-                        <text x={80} y={524} fontSize="12" fontWeight="700" letterSpacing="0.06em" fill="#5a6170">REYNOLDS TAL</text>
+                        {[2300, 4000].map((v) => <text key={v} className="ej-smal" x={logX(v)} y={604} fontSize="11.5" textAnchor="middle" fill="#5a6170">{fmt(v, 0)}</text>)}
+                        <text x={80} y={524} className="ej-smal" fontSize="12" fontWeight="700" letterSpacing="0.06em" fill="#5a6170">REYNOLDS TAL</text>
                         {!dolj && <polygon points={`${logX(Re)},546 ${logX(Re) - 8},532 ${logX(Re) + 8},532`} fill="#0f1620" />}
                         {!dolj && <text x={Math.min(870, Math.max(130, logX(Re)))} y={512} fontSize="16" textAnchor="middle" fill="#0f1620" fontWeight="700">Re = {fmtRe(Re)}</text>}
                     </g>
                     {!dolj && (
-                        <text x={RY.x0} y={bot + 48} fontSize="17" fontWeight="700" fill={REGIMFARG[reg]} fontFamily="'DM Sans', sans-serif">{REGIMTEXT[reg]}</text>
+                        <text x={RY.x0} y={bot + 48} className="ned-smal" fontSize="17" fontWeight="700" fill={REGIMFARG[reg]} fontFamily="'DM Sans', sans-serif">{REGIMTEXT[reg]}</text>
                     )}
                 </svg>
             );
@@ -778,13 +804,13 @@
 
         const FORSOK = [
             { id: 'smal', namn: 'Smalare rör, högre fart', sub: 'halva diametern i 2', lage: 'bernoulli', p: { Q: 0.30, d2: 15, h: 0, p1: 5 } },
-            { id: 'sug', namn: 'Mycket smalt: undertryck', sub: 'luft sugs in i 2', lage: 'bernoulli', p: { Q: 0.45, d2: 11, h: 0, p1: 3 } },
+            { id: 'sug', namn: 'Mycket smalt: undertryck', sub: 'lufttrycket trycker in luft i 2', lage: 'bernoulli', p: { Q: 0.45, d2: 11, h: 0, p1: 3 } },
             { id: 'upp', namn: 'Röret går uppför', sub: 'samma diameter, 0,30 m högre', lage: 'bernoulli', p: { Q: 0.30, d2: 30, h: 0.3, p1: 5 } },
             { id: 'rakt', namn: 'Samma diameter hela vägen', sub: 'trycket är lika överallt', lage: 'bernoulli', p: { Q: 0.30, d2: 30, h: 0, p1: 5 } },
             { id: 'droppar', namn: 'Kranen nästan stängd', sub: 'vatten, 5 cm/s i 10 mm', lage: 'reynolds', r: { vatska: 'vatten', v: 0.05, d: 10 } },
             { id: 'oppen', namn: 'Kranen öppen', sub: 'vatten, 0,5 m/s i 15 mm', lage: 'reynolds', r: { vatska: 'vatten', v: 0.5, d: 15 } },
             { id: 'olja', namn: 'Matolja i samma rör', sub: 'samma fart, mycket mer trögflytande', lage: 'reynolds', r: { vatska: 'olja', v: 0.5, d: 15 } },
-            { id: 'grans', namn: 'Precis vid gränsen', sub: 'vatten, Re ungefär 2 300', lage: 'reynolds', r: { vatska: 'vatten', v: 0.15, d: 15 } },
+            { id: 'grans', namn: 'Precis vid gränsen', sub: 'vatten, Re ungefär 2 300', lage: 'reynolds', r: { vatska: 'vatten', v: 0.15, d: 15 } },
         ];
         const slump = (a) => a[Math.floor(Math.random() * a.length)];
         function nyLagst() {
@@ -1010,7 +1036,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Strömning i rör
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.3">Fysik nivå 1</a> / Strömning i rör
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Strömning i rör</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1031,7 +1057,7 @@
                                         <Vbl label="Tryck"><em>p</em></Vbl><span className="fnum">+</span>
                                         <Brak t={<span className="flex items-center gap-x-1"><Vbl label="Densitet"><em>ρ</em></Vbl><span className="fnum">·</span><Vbl label="Fart"><span><em>v</em><sup>2</sup></span></Vbl></span>} n={<span className="fnum">2</span>} />
                                         <span className="fnum">+</span>
-                                        <Vbl label="Densitet"><em>ρ</em></Vbl><span className="fnum">·</span><Vbl label="Tyngdfaktor"><em>g</em></Vbl><span className="fnum">·</span><Vbl label="Höjd"><em>h</em></Vbl>
+                                        <span className="flex items-center gap-x-1"><Vbl label="Densitet"><em>ρ</em></Vbl><span className="fnum">·</span><Vbl label="Tyngdfaktor"><em>g</em></Vbl><span className="fnum">·</span><Vbl label="Höjd"><em>h</em></Vbl></span>
                                         <span className="fnum">=</span><span className="fnum">konstant</span>
                                     </div>
                                 </div>
@@ -1044,7 +1070,7 @@
                                               n={<Vbl label="Viskositet" ned><em>η</em></Vbl>} />
                                     </div>
                                     <div className="text-base" style={{ color: 'var(--lab-ink-soft)', maxWidth: 520 }}>
-                                        Re saknar enhet. Under 2 300 är strömningen i ett rör laminär och över 4 000 turbulent. Gränserna är riktvärden: med ett
+                                        Re saknar enhet. Under 2 300 är strömningen i ett rör laminär och över 4 000 turbulent. Gränserna är riktvärden: med ett
                                         mycket lugnt inlopp kan strömningen hållas laminär till betydligt högre Re. Viskositeten <em>η</em> mäts i Pa · s och säger
                                         hur trögflytande vätskan är.
                                     </div>
@@ -1059,13 +1085,13 @@
                             </div>
                         </div>
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     {lage === 'bernoulli'
                                         ? <BernoulliLive par={bp} visaSkivor={visaSkivor} visaDots={visaDots} visaStaplar={visaStaplar} dolj={doljB} />
                                         : (
-                                            <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+                                            <div className="ry-ruta">
                                                 <ReynoldsScen par={rp} Re={Re} visaProfil={visaProfil} dolj={doljR} />
                                                 <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
                                             </div>
@@ -1083,14 +1109,20 @@
                                         )}
                                     </button>
                                 </div>
+                                {lage === 'bernoulli' && (
+                                    <p className="bara-smal text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>
+                                        Översta streckade linjen är energinivån: så högt når vattnet i ett rör som vänds mot strömmen.
+                                        {visaStaplar && <span> Staplarna: <strong style={{ color: FARG.tryck }}>övertryck <em>p</em></strong>, <strong style={{ color: FARG.dyn }}>½ · <em>ρ</em> · <em>v</em><sup>2</sup></strong> och <strong style={{ color: FARG.lage }}><em>ρ</em> · <em>g</em> · <em>h</em></strong>. Tillsammans når de lika högt i 1, 2 och 3. Den heldragna linjen är lufttrycket.</span>}
+                                    </p>
+                                )}
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     {lage === 'bernoulli'
-                                        ? 'Röret är ritat mycket tjockare än det egentligen är, så att förträngningen syns. Vattnet rör sig med en fjärdedel av den verkliga farten. Standrören visar övertrycket, alltså hur mycket trycket överstiger lufttrycket, som höjden på en vattenpelare. Modellens förenklingar: strömningen är stationär, vattnet går nästan inte att trycka ihop, det har ingen inre friktion och farten är medelfarten v = Q/A över hela tvärsnittet. I verkligheten strömmar vatten i ett så här grovt rör turbulent, lite energi går förlorad, och trycket i 3 blir därför något lägre än i 1.'
+                                        ? 'Röret är ritat mycket tjockare än det egentligen är, så att förträngningen syns. Vattnet rör sig med en fjärdedel av den verkliga farten. Standrören visar övertrycket, alltså hur mycket trycket överstiger lufttrycket, som höjden på en vattenpelare. Modellens förenklingar: strömningen är stationär, vattnet går nästan inte att trycka ihop, det har ingen inre friktion och farten är medelfarten (volymflödet dividerat med arean) över hela tvärsnittet. I verkligheten strömmar vatten i ett så här grovt rör turbulent, lite energi går förlorad, och trycket i 3 blir därför något lägre än i 1.'
                                         : 'Färgen släpps ut mitt i röret. Vid laminär strömning glider vätskan i lager och färgen blir en rak tråd. Mitt i röret går vätskan dubbelt så fort som medelfarten, och vid väggen står den nästan still. Vid turbulent strömning virvlar vätskan och färgen blandas ut över hela röret. Rörelsen i bilden är inte i skala.'}
                                 </p>
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="mode-seg mb-3" style={{ flexDirection: 'column' }}>
                                         <button className={lage === 'bernoulli' ? 'active' : ''} disabled={las} onClick={() => valjLage('bernoulli')}>Röret med förträngning<span className="sub">kontinuitet och Bernoulli</span></button>
@@ -1113,8 +1145,18 @@
                                     {isFullscreen && <p className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger i fullskärm.</p>}
                                 </div>
 
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
+                                    <div className="forsok-lista">
+                                        {FORSOK.map((f) => <button key={f.id} className="forsok" disabled={las} onClick={() => korForsok(f)}>{f.namn}<span className="sub">{f.sub}</span></button>)}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* ── Under scenen på bred skärm ── */}
+                            <div className="rn-under">
                                 {lage === 'bernoulli' && (
-                                    <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="glass-card rounded-xl p-3">
                                         <div className="flbl mb-2" style={{ textAlign: 'left' }}>Avläsning</div>
                                         <table className="text-sm w-full" style={{ color: 'var(--lab-ink)' }}>
                                             <thead><tr style={{ color: 'var(--lab-ink-muted)', fontSize: 12 }}><th className="text-left">Punkt</th><th className="text-right"><em>d</em></th><th className="text-right"><em>v</em></th><th className="text-right">övertryck</th></tr></thead>
@@ -1131,7 +1173,7 @@
                                     </div>
                                 )}
                                 {lage === 'reynolds' && (
-                                    <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="glass-card rounded-xl p-3">
                                         <div className="flbl mb-2" style={{ textAlign: 'left' }}>Avläsning</div>
                                         <div className="text-sm" style={{ color: 'var(--lab-ink)' }}>
                                             <div>Reynolds tal: <strong>{doljR ? '?' : fmtRe(Re)}</strong></div>
@@ -1141,15 +1183,7 @@
                                         </div>
                                     </div>
                                 )}
-
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
-                                    <div className="forsok-lista">
-                                        {FORSOK.map((f) => <button key={f.id} className="forsok" disabled={las} onClick={() => korForsok(f)}>{f.namn}<span className="sub">{f.sub}</span></button>)}
-                                    </div>
-                                </div>
-
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} av {poang.totalt} rätt{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
@@ -1219,7 +1253,7 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Högre fart, lägre tryck</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vattnet ökar farten in i förträngningen, och det kan det bara göra om trycket bakom är större än trycket framför. Bernoullis
+                                    Vattnet ökar farten in i förträngningen, och det kan det bara göra om trycket bakom är högre än trycket framför. Bernoullis
                                     ekvation säger samma sak med energi per volym: trycket gånger en volym är det arbete trycket gör på vattnet, och summan av tryck,
                                     rörelseenergi per volym och lägesenergi per volym är lika stor i hela röret. Där farten är hög är trycket lågt.
                                 </p>

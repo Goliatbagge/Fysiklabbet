@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kirchhoffs första lag — Fysiklabbet</title>
-    <meta name="description" content="Hur strömmar fördelas i en förgreningspunkt — Kirchhoffs lagar.">
+    <meta name="description" content="Se hur strömmen delar sig i en knutpunkt och i en hel krets. Ändra resistanserna, förenkla kretsen steg för steg och räkna ut okända strömmar.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-kirchhoffs-lag.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Kirchhoffs första lag — Fysik nivå 1">
-    <meta property="og:description" content="Hur strömmar fördelas i en förgreningspunkt — Kirchhoffs lagar.">
+    <meta property="og:description" content="Se hur strömmen delar sig i en knutpunkt och i en hel krets. Ändra resistanserna, förenkla kretsen steg för steg och räkna ut okända strömmar.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-kirchhoffs-lag.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Kirchhoffs första lag — Fysik nivå 1">
-    <meta name="twitter:description" content="Hur strömmar fördelas i en förgreningspunkt — Kirchhoffs lagar.">
+    <meta name="twitter:description" content="Se hur strömmen delar sig i en knutpunkt och i en hel krets. Ändra resistanserna, förenkla kretsen steg för steg och räkna ut okända strömmar.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -28,121 +28,53 @@
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
-        .dark-container {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(200, 50, 74, 0.15);
-        }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(200, 50, 74, 0.5);
-        }
-        .btn-glow {
-            box-shadow: 0 0 20px rgba(200, 50, 74, 0.3);
-            transition: all 0.3s ease;
-        }
-        .btn-glow:hover {
-            box-shadow: 0 0 30px rgba(200, 50, 74, 0.5);
-        }
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: linear-gradient(to right, #0ea5e9 0%, #0ea5e9 var(--progress, 50%), #1e293b var(--progress, 50%), #1e293b 100%);
-            border-radius: 8px;
-            height: 8px;
-            touch-action: none;
-            cursor: grab;
-        }
-        input[type="range"]:active {
-            cursor: grabbing;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(200, 50, 74, 0.6);
-        }
-        input[type="range"]::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 0 12px rgba(200, 50, 74, 0.6);
-        }
-        @keyframes flowForward {
-            0% { stroke-dashoffset: 40; }
-            100% { stroke-dashoffset: 0; }
-        }
-        .flow-animate {
-            stroke-dasharray: 10 30;
-            animation: flowForward var(--flow-duration, 1s) linear infinite;
-        }
-        @keyframes confetti-fall {
-            0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-        }
-        .confetti {
-            position: fixed;
-            top: 0;
-            width: 10px;
-            height: 10px;
-            animation: confetti-fall 3s ease-out forwards;
-            z-index: 1000;
-        }
-        @keyframes pulse-success {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
-            50% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
-        }
-        .pulse-success {
-            animation: pulse-success 1s ease-out;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-5px); }
-            75% { transform: translateX(5px); }
-        }
-        .shake {
-            animation: shake 0.3s ease-out;
-        }
-        /* Fullskärmsläge: scenens svg skalar med wrappern (scopad till
-           direkta barn så fs-btn-ikonen inte blåses upp) */
+        .kl-app { max-width: 1120px; margin: 0 auto; padding: 24px 16px 40px; display: flex; flex-direction: column; align-items: center; gap: 20px; color: var(--lab-ink, #0f1620); }
+        .kl-app header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .kl-app h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; line-height: 1.1; }
+        .kl-app header p { max-width: 40em; line-height: 1.6; }
+        .kl-app h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+        .kl-app p { line-height: 1.55; }
+        .kl-app sub { font-size: 0.72em; }
+        .kl-brod { font-size: 13px; color: var(--lab-ink-muted, #5a6170); }
+        .kl-kort { display: flex; align-items: flex-end; gap: 14px; padding: 10px 22px 12px; border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px; background: #fffdf8; }
+        .kl-kort > div { display: flex; flex-direction: column; align-items: center; }
+        .flbl { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .fnum { font-size: 20px; }
+        .kl-rad { width: 100%; display: flex; gap: 20px; align-items: flex-start; }
+        .kl-scen { flex: 1 1 auto; min-width: 0; }
+        .kl-panel { flex: 0 0 300px; display: flex; flex-direction: column; gap: 14px; }
+        .kl-not { font-size: 14px; margin-top: 8px; color: var(--lab-ink-muted, #5a6170); }
+        .kl-text p + h2 { margin-top: 16px; }
+        .kl-text { width: 100%; }
+        .kl-formel { font-size: 18px; }
+        .kl-val { display: flex; flex-wrap: wrap; gap: 6px; }
+        .kl-app button:not(.fs-btn):not(.st-hide):not(.st-show-btn) { border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); background: #fffdf8; color: #0f1620; border-radius: 8px; padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+        .kl-app .kl-val button.vald, .kl-app button.huvud:not(.fs-btn) { background: #0f1620 !important; color: #fffdf8 !important; }
+        .kl-knappar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .kl-svar { display: flex; align-items: center; gap: 8px; }
+        .kl-svar input { width: 110px; border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 8px; padding: 9px 12px; font-size: 18px; background: #fff; color: #0f1620; }
+        .kl-poang { font-size: 13px; margin-top: 10px; color: var(--lab-ink-muted, #5a6170); }
+        .kl-glidare { display: flex; flex-direction: column; gap: 5px; }
+        .kl-glidare + .kl-glidare { margin-top: 12px; }
+        .kl-glidare .st-slider-top { display: flex; justify-content: space-between; font-size: 15px; }
+        .kl-glidare input[type="range"] { width: 100%; accent-color: #c0392b; cursor: pointer; }
+        body.lab-sim .scene-wrap { user-select: none; -webkit-user-select: none; }
         body.lab-sim .scene-wrap > svg { display: block; width: 100%; height: auto; }
-        body.lab-sim .scene-wrap:fullscreen > svg { width: 100%; height: 100%; }
-        body.lab-sim .scene-wrap:-webkit-full-screen > svg { width: 100%; height: 100%; }
-        .scene-toggles {
-            position: absolute; top: 14px; right: 14px; z-index: 6;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 13px;
-            display: flex; flex-direction: column; gap: 3px;
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 230px;
+        @media (min-width: 601px) {
+            /* Kretsen ligger bredvid verktygsrutan i helskärm, aldrig under den */
+            body.lab-sim .scene-wrap:fullscreen > svg { width: calc(100% - 300px); height: 100%; margin-right: auto; }
+            body.lab-sim .scene-wrap:-webkit-full-screen > svg { width: calc(100% - 300px); height: 100%; margin-right: auto; }
         }
-        .scene-toggles .st-title {
-            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
-        }
-        .scene-toggles label {
-            display: flex; align-items: center; gap: 7px; cursor: pointer;
-            font-size: 13px; color: var(--lab-ink, #0f1620);
-        }
-        .scene-toggles input[type="radio"] {
-            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        .scene-toggles { position: absolute; top: 14px; right: 14px; z-index: 6; background: rgba(246,242,234,0.96); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px; padding: 10px 13px; display: flex; flex-direction: column; gap: 5px; width: 270px; }
+        .scene-toggles .st-title { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        @media (max-width: 860px) {
+            .kl-rad { flex-direction: column; }
+            .kl-scen, .kl-panel { width: 100%; flex: 0 0 auto; }
         }
     </style>
 </head>
@@ -225,1151 +157,411 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        // Formatera nummer med svenskt decimalkomma
-        const formatNumber = (num, decimals = 2) => {
-            return num.toFixed(decimals).replace('.', ',');
+        // Tal med decimalkomma. Noll skrivs utan decimaler.
+        const tal = (n, d = 1) => {
+            const s = n.toFixed(d);
+            return parseFloat(s) === 0 ? '0' : s.replace('.', ',');
         };
-
-        // Olika konfigurationer för förgreningspunkten
-        const CONFIGURATIONS = {
-            '1in2out': {
-                name: '1 in, 2 ut',
-                description: 'En ledning in till förgreningspunkten och två ledningar ut',
-                inWires: 1,
-                outWires: 2
-            },
-            '2in2out': {
-                name: '2 in, 2 ut',
-                description: 'Två ledningar in till förgreningspunkten och två ledningar ut',
-                inWires: 2,
-                outWires: 2
-            },
-            '2in1out': {
-                name: '2 in, 1 ut',
-                description: 'Två ledningar in till förgreningspunkten och en ledning ut',
-                inWires: 2,
-                outWires: 1
-            }
+        // Två värdesiffror, för beräknade strömmar och spänningar.
+        const tvaSiffror = (n) => {
+            if (n < 0.0005) return '0';
+            const d = Math.max(0, 1 - Math.floor(Math.log10(n)));
+            const s = Number(n.toPrecision(2));
+            return s.toFixed(Math.max(0, 1 - Math.floor(Math.log10(s) + 1e-9))).replace('.', ',') || tal(n, d);
         };
+        const runda = (n) => Math.round(n * 10) / 10;
 
-        // Komponent för SVG kopplingsschema
-        const CircuitDiagram = ({ config, currents, totalIn, totalOut, sceneWrapRef, overlay }) => {
-            const centerX = 250;
-            const centerY = 180;
-            const wireLength = 120;
+        const ROD = '#c0392b', BAND = '#ecc3b9', INK = '#0f1620', BLA = '#2563c9', LILA = '#7b3fa0', GRA = '#5a6170';
 
-            const { inWires, outWires } = CONFIGURATIONS[config];
+        // Knutpunktens tre fall. Index 1, 2, 3 … räknas först på strömmarna in, sedan ut.
+        const FALL = {
+            '1in2ut': { namn: 'En in, två ut', in: 1, ut: 2 },
+            '2in2ut': { namn: 'Två in, två ut', in: 2, ut: 2 },
+            '2in1ut': { namn: 'Två in, en ut', in: 2, ut: 1 },
+        };
+        const INDEX = ['₁', '₂', '₃', '₄'];
+        const summa = (l) => runda(l.reduce((a, b) => a + b, 0));
 
-            // Beräkna animationshastighet baserat på strömstyrka (snabbare = högre ström)
-            const getFlowDuration = (current) => {
-                const maxCurrent = 5;
-                const minDuration = 0.3;
-                const maxDuration = 2;
-                const normalized = Math.min(current / maxCurrent, 1);
-                return maxDuration - normalized * (maxDuration - minDuration);
-            };
+        const Var = ({ s, i }) => <><em>{s}</em>{i && (/^[₁-₄]$/.test(i) ? i : <sub>{i}</sub>)}</>;
 
-            // Rita inkommande ledningar (vänster sida)
-            const renderInWires = () => {
-                const wires = [];
-                if (inWires === 1) {
-                    // En ledning rakt in från vänster
-                    const startX = centerX - wireLength;
-                    const flowDuration = getFlowDuration(currents.in1);
-                    wires.push(
-                        <g key="in1">
-                            {/* Bakgrundsledning */}
-                            <line
-                                x1={startX} y1={centerY}
-                                x2={centerX} y2={centerY}
-                                stroke="#0ea5e9"
-                                strokeWidth="6"
-                                strokeLinecap="round"
-                                opacity="0.4"
-                            />
-                            {/* Animerad strömindikator */}
-                            <line
-                                x1={startX} y1={centerY}
-                                x2={centerX} y2={centerY}
-                                stroke="#0f1620"
-                                strokeWidth="6"
-                                strokeLinecap="round"
-                                className="flow-animate"
-                                style={{ '--flow-duration': `${flowDuration}s` }}
-                            />
-                            {/* Strömvärde */}
-                            <text x={startX - 10} y={centerY - 15} fill="#22c55e" fontSize="16" fontWeight="bold" textAnchor="end" fontFamily="Poppins">
-                                <tspan fontStyle="italic">I</tspan>₁ = {formatNumber(currents.in1)} A
-                            </text>
-                            {/* Pilspets */}
-                            <polygon
-                                points={`${centerX - 30},${centerY - 8} ${centerX - 15},${centerY} ${centerX - 30},${centerY + 8}`}
-                                fill="#22c55e"
-                            />
-                        </g>
-                    );
-                } else {
-                    // Två ledningar in - snett uppifrån och nedifrån vänster
-                    const angles = [-35, 35];
-                    const currentKeys = ['in1', 'in2'];
-                    const labels = ['₁', '₂'];
-
-                    angles.forEach((angle, i) => {
-                        const rad = (angle * Math.PI) / 180;
-                        const startX = centerX - wireLength * Math.cos(rad);
-                        const startY = centerY - wireLength * Math.sin(rad);
-                        const flowDuration = getFlowDuration(currents[currentKeys[i]]);
-
-                        // Pilspets position (nära centrum, längs ledningen)
-                        const arrowDist = 30;
-                        const arrowX = centerX - arrowDist * Math.cos(rad);
-                        const arrowY = centerY - arrowDist * Math.sin(rad);
-                        // Rotation för pilen (pekar mot centrum)
-                        // angle är definierat från centrum, så vi behöver bara angle (inte -angle)
-                        const arrowRotation = angle;
-
-                        wires.push(
-                            <g key={`in${i + 1}`}>
-                                <line
-                                    x1={startX} y1={startY}
-                                    x2={centerX} y2={centerY}
-                                    stroke="#0ea5e9"
-                                    strokeWidth="6"
-                                    strokeLinecap="round"
-                                    opacity="0.4"
-                                />
-                                <line
-                                    x1={startX} y1={startY}
-                                    x2={centerX} y2={centerY}
-                                    stroke="#0f1620"
-                                    strokeWidth="6"
-                                    strokeLinecap="round"
-                                    className="flow-animate"
-                                    style={{ '--flow-duration': `${flowDuration}s` }}
-                                />
-                                <text
-                                    x={startX - 15}
-                                    y={angle < 0 ? startY - 10 : startY + 25}
-                                    fill="#22c55e"
-                                    fontSize="16"
-                                    fontWeight="bold"
-                                    textAnchor="end"
-                                    fontFamily="Poppins"
-                                >
-                                    <tspan fontStyle="italic">I</tspan>{labels[i]} = {formatNumber(currents[currentKeys[i]])} A
-                                </text>
-                                <polygon
-                                    points="-12,-8 0,0 -12,8"
-                                    fill="#22c55e"
-                                    transform={`translate(${arrowX}, ${arrowY}) rotate(${arrowRotation})`}
-                                />
-                            </g>
-                        );
+        // ---------------------------------------------------------------
+        // Strömmen ritas som ett band. Bandets bredd är proportionell mot
+        // strömmen och pilarna rör sig lika fort överallt, så det syns att
+        // lika mycket ström går in i en knutpunkt som ut ur den.
+        // ---------------------------------------------------------------
+        const Band = ({ banor }) => {
+            const ref = useRef(null);
+            useEffect(() => {
+                let id, fore = performance.now(), s = 0;
+                const steg = (nu) => {
+                    s = (s + Math.min(0.05, (nu - fore) / 1000) * 34) % 34;
+                    fore = nu;
+                    if (ref.current) ref.current.querySelectorAll('g[data-band]').forEach((g) => {
+                        const p = g.querySelector('path'), L = p.getTotalLength();
+                        g.querySelectorAll('.strompil').forEach((q, i) => {
+                            const l = i * 34 + s;
+                            if (l > L - 5 || l < 5) { q.setAttribute('visibility', 'hidden'); return; }
+                            const a = p.getPointAtLength(l - 2), b = p.getPointAtLength(l + 2);
+                            q.setAttribute('visibility', 'visible');
+                            q.setAttribute('transform', `translate(${(a.x + b.x) / 2} ${(a.y + b.y) / 2}) rotate(${Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI})`);
+                        });
                     });
-                }
-                return wires;
-            };
-
-            // Rita utgående ledningar (höger sida)
-            const renderOutWires = () => {
-                const wires = [];
-                if (outWires === 1) {
-                    // En ledning rakt ut till höger
-                    const endX = centerX + wireLength;
-                    const flowDuration = getFlowDuration(currents.out1);
-                    wires.push(
-                        <g key="out1">
-                            <line
-                                x1={centerX} y1={centerY}
-                                x2={endX} y2={centerY}
-                                stroke="#0ea5e9"
-                                strokeWidth="6"
-                                strokeLinecap="round"
-                                opacity="0.4"
-                            />
-                            <line
-                                x1={centerX} y1={centerY}
-                                x2={endX} y2={centerY}
-                                stroke="#0f1620"
-                                strokeWidth="6"
-                                strokeLinecap="round"
-                                className="flow-animate"
-                                style={{ '--flow-duration': `${flowDuration}s` }}
-                            />
-                            <text x={endX + 10} y={centerY - 15} fill="#f97316" fontSize="16" fontWeight="bold" fontFamily="Poppins">
-                                <tspan fontStyle="italic">I</tspan>₃ = {formatNumber(currents.out1)} A
-                            </text>
-                            <polygon
-                                points={`${endX - 15},${centerY - 8} ${endX},${centerY} ${endX - 15},${centerY + 8}`}
-                                fill="#f97316"
-                            />
-                        </g>
-                    );
-                } else {
-                    // Två ledningar ut - snett uppåt och nedåt till höger
-                    const angles = [-35, 35];
-                    const currentKeys = ['out1', 'out2'];
-                    const labels = config === '1in2out' ? ['₂', '₃'] : ['₃', '₄'];
-
-                    angles.forEach((angle, i) => {
-                        const rad = (angle * Math.PI) / 180;
-                        const endX = centerX + wireLength * Math.cos(rad);
-                        const endY = centerY - wireLength * Math.sin(rad);
-                        const flowDuration = getFlowDuration(currents[currentKeys[i]]);
-
-                        // Pilspets position (lite innan slutet av linjen)
-                        const arrowDist = 20;
-                        const arrowX = endX - arrowDist * Math.cos(rad);
-                        const arrowY = endY + arrowDist * Math.sin(rad);
-                        // Rotation för pilen (negativ vinkel eftersom y-axeln är inverterad i SVG)
-                        const arrowRotation = -angle;
-
-                        wires.push(
-                            <g key={`out${i + 1}`}>
-                                <line
-                                    x1={centerX} y1={centerY}
-                                    x2={endX} y2={endY}
-                                    stroke="#0ea5e9"
-                                    strokeWidth="6"
-                                    strokeLinecap="round"
-                                    opacity="0.4"
-                                />
-                                <line
-                                    x1={centerX} y1={centerY}
-                                    x2={endX} y2={endY}
-                                    stroke="#0f1620"
-                                    strokeWidth="6"
-                                    strokeLinecap="round"
-                                    className="flow-animate"
-                                    style={{ '--flow-duration': `${flowDuration}s` }}
-                                />
-                                <text
-                                    x={endX + 10}
-                                    y={angle < 0 ? endY - 10 : endY + 25}
-                                    fill="#f97316"
-                                    fontSize="16"
-                                    fontWeight="bold"
-                                    fontFamily="Poppins"
-                                >
-                                    <tspan fontStyle="italic">I</tspan>{labels[i]} = {formatNumber(currents[currentKeys[i]])} A
-                                </text>
-                                <polygon
-                                    points="-12,-8 0,0 -12,8"
-                                    fill="#f97316"
-                                    transform={`translate(${arrowX}, ${arrowY}) rotate(${arrowRotation})`}
-                                />
-                            </g>
-                        );
-                    });
-                }
-                return wires;
-            };
-
+                    id = requestAnimationFrame(steg);
+                };
+                id = requestAnimationFrame(steg);
+                return () => cancelAnimationFrame(id);
+            }, []);
             return (
-                <div className="glass-card rounded-2xl p-6 w-full">
-                    <h3 className="text-lg font-semibold text-slate-300 mb-4 flex items-center gap-2">
-                        <span className="text-cyan-400">⚡</span> Kopplingsschema
-                    </h3>
-                    <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef} style={{ userSelect: 'none' }}>
-                    <svg viewBox="0 0 500 360" className="w-full h-auto">
-                        {/* Bakgrund */}
-                        <rect x="0" y="0" width="500" height="360" fill="#f3eee4" rx="8" />
-
-                        {/* Rita ledningar */}
-                        {renderInWires()}
-                        {renderOutWires()}
-
-                        {/* Förgreningspunkt (nod) */}
-                        <circle
-                            cx={centerX}
-                            cy={centerY}
-                            r="12"
-                            fill="#0f1620"
-                            stroke="#0ea5e9"
-                            strokeWidth="3"
-                            style={{ filter: 'drop-shadow(0 0 10px rgba(200, 50, 74, 0.8))' }}
-                        />
-
-                        {/* Etikett för förgreningspunkt */}
-                        <text x={centerX} y={centerY + 40} fill="#5a6170" fontSize="14" textAnchor="middle" fontFamily="Poppins">
-                            Förgreningspunkt
-                        </text>
-
-                        {/* Legend */}
-                        <g transform="translate(20, 310)">
-                            <rect x="0" y="0" width="200" height="40" fill="#f3eee4" stroke="rgba(15, 22, 32, 0.3)" rx="6" />
-                            <circle cx="20" cy="20" r="6" fill="#22c55e" />
-                            <text x="35" y="25" fill="#5a6170" fontSize="12" fontFamily="Poppins">Ström in</text>
-                            <circle cx="110" cy="20" r="6" fill="#f97316" />
-                            <text x="125" y="25" fill="#5a6170" fontSize="12" fontFamily="Poppins">Ström ut</text>
+                <g ref={ref}>
+                    {banor.map((b, n) => <path key={'u' + n} d={b.d} fill="none" stroke={b.farg || BAND} strokeWidth={Math.max(2, b.w)} />)}
+                    {banor.map((b, n) => (
+                        <g key={n} data-band="">
+                            <path d={b.d} fill="none" stroke="none" />
+                            {b.i > 0 && Array.from({ length: 32 }, (_, i) => (
+                                <path key={i} className="strompil" visibility="hidden" d="M-4 -4.5 L5 0 L-4 4.5 Z" fill={b.pil || ROD} />
+                            ))}
                         </g>
-
-                        {/* Summeringsruta */}
-                        <g transform="translate(280, 300)">
-                            <rect x="0" y="0" width="200" height="50" fill="#f3eee4" rx="8" stroke="rgba(15, 22, 32, 0.3)" />
-                            <text x="100" y="20" fill="#22c55e" fontSize="14" textAnchor="middle" fontFamily="Poppins" fontWeight="600">
-                                Σ<tspan fontStyle="italic">I</tspan><tspan baselineShift="sub" fontSize="10">in</tspan> = {formatNumber(totalIn)} A
-                            </text>
-                            <text x="100" y="40" fill="#f97316" fontSize="14" textAnchor="middle" fontFamily="Poppins" fontWeight="600">
-                                Σ<tspan fontStyle="italic">I</tspan><tspan baselineShift="sub" fontSize="10">ut</tspan> = {formatNumber(totalOut)} A
-                            </text>
-                        </g>
-                    </svg>
-                    {overlay}
-                    </div>
-                </div>
-            );
-        };
-
-        // Confetti-effekt för rätt svar
-        const Confetti = ({ active }) => {
-            if (!active) return null;
-
-            const colors = ['#22c55e', '#38bdf8', '#f97316', '#eab308', '#ec4899'];
-            const confettiPieces = Array.from({ length: 50 }, (_, i) => ({
-                id: i,
-                left: Math.random() * 100,
-                delay: Math.random() * 0.5,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                size: 8 + Math.random() * 8
-            }));
-
-            return (
-                <>
-                    {confettiPieces.map(piece => (
-                        <div
-                            key={piece.id}
-                            className="confetti"
-                            style={{
-                                left: `${piece.left}%`,
-                                animationDelay: `${piece.delay}s`,
-                                backgroundColor: piece.color,
-                                width: piece.size,
-                                height: piece.size,
-                                borderRadius: Math.random() > 0.5 ? '50%' : '0'
-                            }}
-                        />
                     ))}
-                </>
+                </g>
             );
         };
 
-        // Övningsdiagram (liknande CircuitDiagram men med okänd ström)
-        const ExerciseDiagram = ({ config, currents, unknownKey }) => {
-            const centerX = 250;
-            const centerY = 180;
-            const wireLength = 120;
+        const Etikett = ({ x, y, ankare = 'middle', farg = INK, children }) => (
+            <text x={x} y={y} fontSize="16" fontWeight="600" textAnchor={ankare} fill={farg}>{children}</text>
+        );
+        const Kursiv = ({ children }) => <tspan fontStyle="italic">{children}</tspan>;
 
-            const { inWires, outWires } = CONFIGURATIONS[config];
-
-            // Visa värde eller frågetecken
-            const displayValue = (key, value) => {
-                if (key === unknownKey) {
-                    return '?';
-                }
-                return formatNumber(value) + ' A';
+        // En knutpunkt. okand = index på den ström som visas som ett frågetecken.
+        const Knutpunkt = ({ fall, inn, ut, okand = -1 }) => {
+            const SK = 4, X = 220, Y = 165;
+            const tot = Math.max(summa(inn), summa(ut)) * SK;
+            const sida = (l, at) => {
+                const y0 = l.length === 1 ? [Y] : [85, 245];
+                let topp = Y - tot / 2;
+                return l.map((i, n) => {
+                    const w = i * SK, yk = topp + w / 2; topp += w;
+                    const nr = at === 'in' ? n : inn.length + n, fragan = nr === okand;
+                    const d = at === 'in'
+                        ? `M14 ${y0[n]} C110 ${y0[n]} 110 ${yk} ${X} ${yk}`
+                        : `M${X} ${yk} C330 ${yk} 330 ${y0[n]} 426 ${y0[n]}`;
+                    const under = l.length === 2 && n === 1;
+                    const bw = fragan ? 12 : w;
+                    return { d, w: bw, i, nr, fragan, x: at === 'in' ? (l.length === 1 ? 20 : 62) : 420, ankare: at === 'in' ? 'start' : 'end',
+                        y: under ? y0[n] + bw / 2 + 22 : y0[n] - bw / 2 - 11 };
+                });
             };
-
-            // Rita inkommande ledningar
-            const renderInWires = () => {
-                const wires = [];
-                if (inWires === 1) {
-                    const startX = centerX - wireLength;
-                    wires.push(
-                        <g key="in1">
-                            <line x1={startX} y1={centerY} x2={centerX} y2={centerY}
-                                stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" opacity="0.4" />
-                            <line x1={startX} y1={centerY} x2={centerX} y2={centerY}
-                                stroke="#0f1620" strokeWidth="6" strokeLinecap="round" className="flow-animate"
-                                style={{ '--flow-duration': '1s' }} />
-                            <text x={startX - 10} y={centerY - 15} fill="#22c55e" fontSize="16" fontWeight="bold" textAnchor="end" fontFamily="Poppins">
-                                <tspan fontStyle="italic">I</tspan>₁ = {displayValue('in1', currents.in1)}
-                            </text>
-                            <polygon points={`${centerX - 30},${centerY - 8} ${centerX - 15},${centerY} ${centerX - 30},${centerY + 8}`} fill="#22c55e" />
-                        </g>
-                    );
-                } else {
-                    const angles = [-35, 35];
-                    const keys = ['in1', 'in2'];
-                    const labels = ['₁', '₂'];
-                    angles.forEach((angle, i) => {
-                        const rad = (angle * Math.PI) / 180;
-                        const startX = centerX - wireLength * Math.cos(rad);
-                        const startY = centerY - wireLength * Math.sin(rad);
-                        const arrowDist = 30;
-                        const arrowX = centerX - arrowDist * Math.cos(rad);
-                        const arrowY = centerY - arrowDist * Math.sin(rad);
-                        wires.push(
-                            <g key={`in${i + 1}`}>
-                                <line x1={startX} y1={startY} x2={centerX} y2={centerY}
-                                    stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" opacity="0.4" />
-                                <line x1={startX} y1={startY} x2={centerX} y2={centerY}
-                                    stroke="#0f1620" strokeWidth="6" strokeLinecap="round" className="flow-animate"
-                                    style={{ '--flow-duration': '1s' }} />
-                                <text x={startX - 15} y={angle < 0 ? startY - 10 : startY + 25}
-                                    fill={keys[i] === unknownKey ? '#eab308' : '#22c55e'} fontSize="16" fontWeight="bold" textAnchor="end" fontFamily="Poppins">
-                                    <tspan fontStyle="italic">I</tspan>{labels[i]} = {displayValue(keys[i], currents[keys[i]])}
-                                </text>
-                                <polygon points="-12,-8 0,0 -12,8" fill="#22c55e" transform={`translate(${arrowX}, ${arrowY}) rotate(${angle})`} />
-                            </g>
-                        );
-                    });
-                }
-                return wires;
-            };
-
-            // Rita utgående ledningar
-            const renderOutWires = () => {
-                const wires = [];
-                if (outWires === 1) {
-                    const endX = centerX + wireLength;
-                    const label = config === '2in1out' ? '₃' : '₂';
-                    const key = 'out1';
-                    wires.push(
-                        <g key="out1">
-                            <line x1={centerX} y1={centerY} x2={endX} y2={centerY}
-                                stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" opacity="0.4" />
-                            <line x1={centerX} y1={centerY} x2={endX} y2={centerY}
-                                stroke="#0f1620" strokeWidth="6" strokeLinecap="round" className="flow-animate"
-                                style={{ '--flow-duration': '1s' }} />
-                            <text x={endX + 10} y={centerY - 15} fill={key === unknownKey ? '#eab308' : '#f97316'} fontSize="16" fontWeight="bold" fontFamily="Poppins">
-                                <tspan fontStyle="italic">I</tspan>{label} = {displayValue(key, currents[key])}
-                            </text>
-                            <polygon points={`${endX - 15},${centerY - 8} ${endX},${centerY} ${endX - 15},${centerY + 8}`} fill="#f97316" />
-                        </g>
-                    );
-                } else {
-                    const angles = [-35, 35];
-                    const keys = ['out1', 'out2'];
-                    const labels = config === '1in2out' ? ['₂', '₃'] : ['₃', '₄'];
-                    angles.forEach((angle, i) => {
-                        const rad = (angle * Math.PI) / 180;
-                        const endX = centerX + wireLength * Math.cos(rad);
-                        const endY = centerY - wireLength * Math.sin(rad);
-                        const arrowDist = 20;
-                        const arrowX = endX - arrowDist * Math.cos(rad);
-                        const arrowY = endY + arrowDist * Math.sin(rad);
-                        wires.push(
-                            <g key={`out${i + 1}`}>
-                                <line x1={centerX} y1={centerY} x2={endX} y2={endY}
-                                    stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" opacity="0.4" />
-                                <line x1={centerX} y1={centerY} x2={endX} y2={endY}
-                                    stroke="#0f1620" strokeWidth="6" strokeLinecap="round" className="flow-animate"
-                                    style={{ '--flow-duration': '1s' }} />
-                                <text x={endX + 10} y={angle < 0 ? endY - 10 : endY + 25}
-                                    fill={keys[i] === unknownKey ? '#eab308' : '#f97316'} fontSize="16" fontWeight="bold" fontFamily="Poppins">
-                                    <tspan fontStyle="italic">I</tspan>{labels[i]} = {displayValue(keys[i], currents[keys[i]])}
-                                </text>
-                                <polygon points="-12,-8 0,0 -12,8" fill="#f97316" transform={`translate(${arrowX}, ${arrowY}) rotate(${-angle})`} />
-                            </g>
-                        );
-                    });
-                }
-                return wires;
-            };
-
+            const alla = [...sida(inn, 'in'), ...sida(ut, 'ut')];
+            const beskr = alla.map((b) => `I${INDEX[b.nr]} ${b.nr < inn.length ? 'in' : 'ut'} ${b.fragan ? 'okänd' : tal(b.i) + ' A'}`).join(', ');
             return (
-                <div className="glass-card rounded-2xl p-6 w-full">
-                    <h3 className="text-lg font-semibold text-slate-300 mb-4 flex items-center gap-2">
-                        <span className="text-yellow-400">❓</span> Beräkna den okända strömmen
-                    </h3>
-                    <svg viewBox="0 0 500 320" className="w-full h-auto">
-                        <rect x="0" y="0" width="500" height="320" fill="#f3eee4" rx="8" />
-                        {renderInWires()}
-                        {renderOutWires()}
-                        <circle cx={centerX} cy={centerY} r="12" fill="#0f1620" stroke="#0ea5e9" strokeWidth="3"
-                            style={{ filter: 'drop-shadow(0 0 10px rgba(200, 50, 74, 0.8))' }} />
-                        <text x={centerX} y={centerY + 40} fill="#5a6170" fontSize="14" textAnchor="middle" fontFamily="Poppins">
-                            Förgreningspunkt
-                        </text>
-                    </svg>
-                </div>
+                <svg viewBox="0 0 440 330" role="img" aria-label={`Knutpunkt. ${beskr}.`} fontFamily="'DM Sans', system-ui, sans-serif">
+                    <Band banor={alla.map((b) => ({ d: b.d, w: b.w, i: b.i, farg: b.fragan ? '#d9c9e4' : BAND, pil: b.fragan ? LILA : ROD }))} />
+                    <circle cx={X} cy={Y} r="6.5" fill={INK} />
+                    <text x={X} y={Y + tot / 2 + 26} fontSize="15" textAnchor="middle" fill={GRA}>knutpunkt</text>
+                    {alla.map((b) => (
+                        <Etikett key={b.nr} x={b.x} y={b.y} ankare={b.ankare} farg={b.fragan ? LILA : ROD}>
+                            <Kursiv>I</Kursiv>{INDEX[b.nr]} = {b.fragan ? '?' : tal(b.i) + ' A'}
+                        </Etikett>
+                    ))}
+                </svg>
             );
         };
 
-        // Övningsläge
-        const ExerciseMode = () => {
-            const [exercise, setExercise] = useState(null);
-            const [userAnswer, setUserAnswer] = useState('');
-            const [feedback, setFeedback] = useState(null);
-            const [showConfetti, setShowConfetti] = useState(false);
-            const [score, setScore] = useState({ correct: 0, total: 0 });
-            const [shake, setShake] = useState(false);
-
-            // Generera ny övning
-            const generateExercise = () => {
-                const configs = ['1in2out', '2in2out', '2in1out'];
-                const config = configs[Math.floor(Math.random() * configs.length)];
-                const { inWires, outWires } = CONFIGURATIONS[config];
-
-                // Generera slumpmässiga strömmar (hela eller halva tal för enklare räkning)
-                const randomCurrent = () => {
-                    const val = 0.5 + Math.floor(Math.random() * 9) * 0.5;
-                    return Math.round(val * 10) / 10;
-                };
-
-                let currents = {};
-                let unknownKey;
-
-                if (config === '1in2out') {
-                    // 1 in, 2 ut: I1 = I2 + I3
-                    const i2 = randomCurrent();
-                    const i3 = randomCurrent();
-                    const i1 = i2 + i3;
-                    currents = { in1: i1, out1: i2, out2: i3 };
-                    const keys = ['in1', 'out1', 'out2'];
-                    unknownKey = keys[Math.floor(Math.random() * keys.length)];
-                } else if (config === '2in1out') {
-                    // 2 in, 1 ut: I1 + I2 = I3
-                    const i1 = randomCurrent();
-                    const i2 = randomCurrent();
-                    const i3 = i1 + i2;
-                    currents = { in1: i1, in2: i2, out1: i3 };
-                    const keys = ['in1', 'in2', 'out1'];
-                    unknownKey = keys[Math.floor(Math.random() * keys.length)];
-                } else {
-                    // 2 in, 2 ut: I1 + I2 = I3 + I4
-                    const i1 = randomCurrent();
-                    const i2 = randomCurrent();
-                    const total = i1 + i2;
-                    const i3 = Math.round((0.3 + Math.random() * 0.4) * total * 10) / 10;
-                    const i4 = Math.round((total - i3) * 10) / 10;
-                    currents = { in1: i1, in2: i2, out1: i3, out2: i4 };
-                    const keys = ['in1', 'in2', 'out1', 'out2'];
-                    unknownKey = keys[Math.floor(Math.random() * keys.length)];
-                }
-
-                setExercise({ config, currents, unknownKey });
-                setUserAnswer('');
-                setFeedback(null);
+        // En hel krets: R₁ i serie med parallellkopplingen av R₂ och R₃.
+        const STEG = ['Alla tre resistorerna', 'R₂ och R₃ ihopslagna', 'Bara en resistor'];
+        const rakna = ({ U, R1, R2, R3 }) => {
+            const Rp = 1 / (1 / R2 + 1 / R3), Rt = R1 + Rp, I = U / Rt, Up = Rp * I;
+            return { Rp, Rt, I, U1: R1 * I, Up, I2: Up / R2, I3: Up / R3 };
+        };
+        const Krets = ({ v, steg, satt }) => {
+            const k = rakna(v), SK = 9;
+            const svgRef = useRef(null), drag = useRef(null);
+            const V = 34, H = 406, T = 82, M = 178, B = 282, N1 = 178, C2 = 292;
+            const w = k.I * SK, w2 = k.I2 * SK, w3 = k.I3 * SK;
+            const banor = steg === 0 ? [
+                { d: `M213 ${B} H${V} V${T} H${N1}`, w, i: k.I },
+                { d: `M${N1} ${T} H${H} V${M}`, w: w2, i: k.I2 },
+                { d: `M${N1} ${T} V${M} H${H}`, w: w3, i: k.I3 },
+                { d: `M${H} ${M} V${B} H227`, w, i: k.I },
+            ] : [{ d: `M213 ${B} H${V} V${T} H${H} V${B} H227`, w, i: k.I }];
+            // Dra i sidled i en resistor: 4 enheter i figuren är 1 ohm.
+            const ned = (namn) => (e) => {
+                e.preventDefault();
+                e.currentTarget.setPointerCapture(e.pointerId);
+                drag.current = { namn, x: e.clientX, R: v[namn], px: 440 / svgRef.current.getBoundingClientRect().width };
             };
-
-            // Starta första övningen
-            useEffect(() => {
-                generateExercise();
-            }, []);
-
-            // Kontrollera svar
-            const checkAnswer = () => {
-                if (!exercise || !userAnswer) return;
-
-                const correctAnswer = exercise.currents[exercise.unknownKey];
-                const userNum = parseFloat(userAnswer.replace(',', '.'));
-
-                if (Math.abs(userNum - correctAnswer) < 0.01) {
-                    // Rätt svar!
-                    setFeedback({
-                        correct: true,
-                        message: getSuccessMessage()
-                    });
-                    setShowConfetti(true);
-                    setScore(prev => ({ correct: prev.correct + 1, total: prev.total + 1 }));
-                    setTimeout(() => setShowConfetti(false), 3000);
-                } else {
-                    // Fel svar
-                    setShake(true);
-                    setTimeout(() => setShake(false), 300);
-                    setFeedback({
-                        correct: false,
-                        message: getHintMessage(exercise)
-                    });
-                    setScore(prev => ({ ...prev, total: prev.total + 1 }));
-                }
+            const flytta = (e) => {
+                const d = drag.current;
+                if (d) satt(d.namn, Math.max(5, Math.min(60, Math.round(d.R + (e.clientX - d.x) * d.px / 4))));
             };
-
-            const getSuccessMessage = () => {
-                const messages = [
-                    'Fantastiskt! Du behärskar Kirchhoffs lag!',
-                    'Helt rätt! Du är en riktig elexpert!',
-                    'Bravo! Strömmen flödar rätt i dina beräkningar!',
-                    'Utmärkt! Kirchhoff skulle vara stolt!',
-                    'Perfekt! Du har koll på strömbalansen!'
-                ];
-                return messages[Math.floor(Math.random() * messages.length)];
-            };
-
-            const getHintMessage = (ex) => {
-                const { config, currents, unknownKey } = ex;
-                const { inWires, outWires } = CONFIGURATIONS[config];
-
-                const totalIn = inWires === 1 ? currents.in1 : currents.in1 + currents.in2;
-                const totalOut = outWires === 1 ? currents.out1 : currents.out1 + currents.out2;
-
-                if (unknownKey.startsWith('in')) {
-                    return window.I18N ? I18N.t('Tänk på att summan av strömmarna IN måste vara lika med summan av strömmarna UT. Strömmarna ut är totalt {n} A.', { n: formatNumber(totalOut) }) : `Tänk på att summan av strömmarna IN måste vara lika med summan av strömmarna UT. Strömmarna ut är totalt ${formatNumber(totalOut)} A.`;
-                } else {
-                    return window.I18N ? I18N.t('Tänk på att summan av strömmarna UT måste vara lika med summan av strömmarna IN. Strömmarna in är totalt {n} A.', { n: formatNumber(totalIn) }) : `Tänk på att summan av strömmarna UT måste vara lika med summan av strömmarna IN. Strömmarna in är totalt ${formatNumber(totalIn)} A.`;
-                }
-            };
-
-            if (!exercise) return null;
-
+            const slapp = () => { drag.current = null; };
+            const res = (x, y, namn, idx, R, U, I, bandw) => (
+                <g key={idx}>
+                    <g onPointerDown={namn ? ned(namn) : undefined} onPointerMove={flytta} onPointerUp={slapp} onPointerCancel={slapp}
+                       style={namn ? { cursor: 'ew-resize', touchAction: 'none' } : undefined}>
+                        <rect x={x - 34} y={y - 24} width="68" height="48" fill="transparent" />
+                        <rect x={x - 32} y={y - 15} width="64" height="30" fill="#fffdf8" stroke={INK} strokeWidth="2" />
+                        <text x={x} y={y + 5.5} fontSize="16" fontWeight="600" textAnchor="middle" fill={BLA}>{tvaSiffror(U)} V</text>
+                    </g>
+                    <Etikett x={x} y={y - 23}><Kursiv>R</Kursiv>{/^[₁-₄]$/.test(idx) ? idx : <tspan fontSize="12" dy="4">{idx}</tspan>}<tspan dy={/^[₁-₄]$/.test(idx) ? 0 : -4}> = {tvaSiffror(R)} Ω</tspan></Etikett>
+                    <Etikett x={x} y={y + 34} farg={ROD}>{tvaSiffror(I)} A</Etikett>
+                </g>
+            );
             return (
-                <div className="w-full flex flex-col lg:flex-row gap-6">
-                    <Confetti active={showConfetti} />
+                <svg ref={svgRef} viewBox="0 0 440 330" role="img" fontFamily="'DM Sans', system-ui, sans-serif"
+                     aria-label={`Krets med batteri ${v.U} V. ${STEG[steg]}. Strömmen från batteriet är ${tvaSiffror(k.I)} A.`}>
+                    <Band key={steg} banor={banor} />
+                    <line x1="213" x2="213" y1={B - 20} y2={B + 20} stroke={INK} strokeWidth="2.4" />
+                    <line x1="226" x2="226" y1={B - 10} y2={B + 10} stroke={INK} strokeWidth="6" />
+                    <text x="199" y={B - 14} fontSize="17" textAnchor="middle" fill={INK}>+</text>
+                    <text x="241" y={B - 14} fontSize="17" textAnchor="middle" fill={INK}>−</text>
+                    <Etikett x={220} y={B + 40} farg={BLA}><Kursiv>U</Kursiv> = {v.U} V</Etikett>
+                    <Etikett x={92} y={B - 18} farg={ROD}><Kursiv>I</Kursiv> = {tvaSiffror(k.I)} A</Etikett>
+                    {steg === 0 && <>
+                        <circle cx={N1} cy={T} r="5.5" fill={INK} /><circle cx={H} cy={M} r="5.5" fill={INK} />
+                        {res(104, T, 'R1', '₁', v.R1, k.U1, k.I)}
+                        {res(C2, T, 'R2', '₂', v.R2, k.Up, k.I2)}
+                        {res(C2, M, 'R3', '₃', v.R3, k.Up, k.I3)}
+                    </>}
+                    {steg === 1 && <>
+                        {res(104, T, 'R1', '₁', v.R1, k.U1, k.I)}
+                        {res(C2, T, null, '2,3', k.Rp, k.Up, k.I)}
+                    </>}
+                    {steg === 2 && res(220, T, null, 'tot', k.Rt, v.U, k.I)}
+                </svg>
+            );
+        };
 
-                    {/* Vänster: Diagram */}
-                    <div className="flex-1">
-                        <ExerciseDiagram
-                            config={exercise.config}
-                            currents={exercise.currents}
-                            unknownKey={exercise.unknownKey}
-                        />
+        // En glidare. Ligger på toppnivån så att den inte byts ut medan man drar.
+        const Glidare = ({ etikett, varde, min, max, steg, enhet, d = 1, onChange }) => (
+            <div className="st-slider kl-glidare">
+                <div className="st-slider-top"><span>{etikett}</span><strong>{tal(varde, d)}{' '}{enhet}</strong></div>
+                <input type="range" min={min} max={max} step={steg} value={varde} aria-valuetext={`${tal(varde, d)} ${enhet}`}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+
+        const Valknappar = ({ lista, vald, onChange }) => (
+            <div className="kl-val">
+                {lista.map(([id, namn]) => (
+                    <button key={id} type="button" className={vald === id ? 'vald' : ''} aria-pressed={vald === id} onClick={() => onChange(id)}>{namn}</button>
+                ))}
+            </div>
+        );
+
+        // Slumpad uppgift: allt är hela eller halva ampere.
+        const nyUppgift = () => {
+            const slump = (a, b) => a + Math.floor(Math.random() * (2 * (b - a) + 1)) / 2;
+            const fall = Object.keys(FALL)[Math.floor(Math.random() * 3)], f = FALL[fall];
+            const inn = f.in === 1 ? [slump(2, 6)] : [slump(1, 4), slump(1, 4)];
+            const t = summa(inn);
+            const a = f.ut === 1 ? t : slump(0.5, t - 0.5);
+            const ut = f.ut === 1 ? [t] : [a, runda(t - a)];
+            return { fall, inn, ut, okand: Math.floor(Math.random() * (f.in + f.ut)) };
+        };
+
+        const RaknaSjalv = () => {
+            const [u, setU] = useState(nyUppgift);
+            const [svar, setSvar] = useState('');
+            const [res, setRes] = useState(null);          // null | 'ratt' | 'fel' | 'visat' | 'tom'
+            const [poang, setPoang] = useState({ ratt: 0, antal: 0 });
+            const [raknad, setRaknad] = useState(false);
+            const alla = [...u.inn, ...u.ut], facit = alla[u.okand], arIn = u.okand < u.inn.length;
+            const kontrollera = () => {
+                const t = svar.replace(',', '.').replace(/\s*A$/i, '').trim();
+                if (!t || isNaN(Number(t))) { setRes('tom'); return; }
+                const ok = Math.abs(Number(t) - facit) < 0.01;
+                if (!raknad) { setPoang((p) => ({ ratt: p.ratt + (ok ? 1 : 0), antal: p.antal + 1 })); setRaknad(true); }
+                setRes(ok ? 'ratt' : 'fel');
+            };
+            const nasta = () => { setU(nyUppgift()); setSvar(''); setRes(null); setRaknad(false); };
+            const visa = () => { if (!raknad) { setPoang((p) => ({ ...p, antal: p.antal + 1 })); setRaknad(true); } setRes('visat'); };
+            const klar = res === 'ratt' || res === 'visat';
+            // Lösningen: summan på den kända sidan minus de kända strömmarna på den andra
+            const sidaMed = arIn ? u.inn : u.ut, andra = arIn ? u.ut : u.inn;
+            const kvar = sidaMed.filter((_, n) => (arIn ? n : n + u.inn.length) !== u.okand);
+            const losning = `${andra.map((x) => tal(x)).join(' + ')}${kvar.map((x) => ' − ' + tal(x)).join('')}`;
+            return (
+                <div className="kl-rad">
+                    <div className="kl-scen">
+                        <div className="scene-wrap" data-theme="ljusPapper">
+                            <Knutpunkt fall={u.fall} inn={u.inn} ut={u.ut} okand={klar ? -1 : u.okand} />
+                        </div>
                     </div>
-
-                    {/* Höger: Svarsfält */}
-                    <div className="flex flex-col gap-4 lg:w-80">
-                        {/* Poängräknare */}
+                    <div className="kl-panel">
                         <div className="glass-card p-4 rounded-xl">
-                            <div className="flex justify-between items-center">
-                                <span className="text-slate-400">Poäng</span>
-                                <span className="text-2xl font-bold text-cyan-400">
-                                    {score.correct} / {score.total}
-                                </span>
+                            <h2>Hur stor är <Var s="I" i={INDEX[u.okand]} />?</h2>
+                            <div className="kl-svar">
+                                <input type="text" inputMode="decimal" value={svar} aria-label="Ditt svar i ampere" disabled={klar}
+                                       onChange={(e) => setSvar(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' && !klar) kontrollera(); }} />
+                                <span>A</span>
                             </div>
-                        </div>
-
-                        {/* Svarsfält */}
-                        <div className={`glass-card p-4 rounded-xl ${shake ? 'shake' : ''}`}>
-                            <h3 className="text-sm font-medium text-yellow-400 mb-3">
-                                Vad är den okända strömmen?
-                            </h3>
-                            <div className="flex gap-2">
-                                <input
-                                    type="text"
-                                    value={userAnswer}
-                                    onChange={(e) => setUserAnswer(e.target.value)}
-                                    onKeyPress={(e) => e.key === 'Enter' && checkAnswer()}
-                                    placeholder="2,5"
-                                    className="flex-1 bg-slate-800 border border-slate-600 rounded-lg px-4 py-3 text-white text-lg font-mono focus:outline-none focus:border-cyan-400"
-                                />
-                                <span className="flex items-center text-slate-400 text-lg">A</span>
+                            {!klar && <div className="kl-knappar">
+                                <button type="button" className="huvud" onClick={kontrollera}>Kontrollera</button>
+                                <button type="button" onClick={visa}>Visa lösning</button>
+                            </div>}
+                            <div aria-live="polite">
+                                {res === 'tom' && <p>Skriv ett tal, till exempel 2,5.</p>}
+                                {res === 'fel' && <p>Det stämmer inte än. Strömmarna {arIn ? 'ut ur' : 'in i'} knutpunkten är tillsammans {tal(summa(andra))}{' '}A. Strömmarna {arIn ? 'in' : 'ut'} måste bli lika mycket.</p>}
+                                {klar && <>
+                                    <p>{res === 'ratt' ? <strong>Rätt! </strong> : null}Lika mycket ström går in som ut:</p>
+                                    <p className="kl-formel"><Var s="I" i={INDEX[u.okand]} /> = {losning}{(andra.length + kvar.length > 1) && <> = {tal(facit)}</>}{' '}A</p>
+                                </>}
                             </div>
-                            <button
-                                onClick={feedback?.correct ? generateExercise : checkAnswer}
-                                className={`w-full mt-3 px-4 py-3 text-white font-semibold rounded-xl transition-all flex items-center justify-center gap-2 ${
-                                    feedback?.correct
-                                        ? 'bg-green-600 hover:bg-green-500'
-                                        : 'bg-cyan-600 hover:bg-cyan-500'
-                                }`}
-                            >
-                                {feedback?.correct ? '🔄 Ny uppgift' : 'Kontrollera'}
-                            </button>
-                        </div>
-
-                        {/* Feedback */}
-                        {feedback && (
-                            <div className={`glass-card p-4 rounded-xl border-2 ${
-                                feedback.correct
-                                    ? 'border-green-500/50 bg-green-500/10 pulse-success'
-                                    : 'border-orange-500/50 bg-orange-500/10'
-                            }`}>
-                                <div className={`text-lg font-semibold mb-2 ${
-                                    feedback.correct ? 'text-green-400' : 'text-orange-400'
-                                }`}>
-                                    {feedback.correct ? '🎉 Rätt!' : '💡 Nästan!'}
-                                </div>
-                                <p className="text-slate-300 text-sm">{feedback.message}</p>
-                                {feedback.correct && (
-                                    <p className="text-slate-400 text-sm mt-2">
-                                        Rätt svar: <span className="text-cyan-400 font-mono">{formatNumber(exercise.currents[exercise.unknownKey])} A</span>
-                                    </p>
-                                )}
-                            </div>
-                        )}
-
-                        {/* Ledtråd */}
-                        <div className="glass-card p-4 rounded-xl">
-                            <h4 className="text-sm font-medium text-slate-400 mb-2">Kom ihåg:</h4>
-                            <div className="bg-slate-800/50 p-3 rounded-lg text-center">
-                                <div className="text-lg font-mono text-cyan-400">
-                                    Σ<em>I</em><sub>in</sub> = Σ<em>I</em><sub>ut</sub>
-                                </div>
-                            </div>
+                            {klar && <div className="kl-knappar"><button type="button" className="huvud" onClick={nasta}>Ny uppgift</button></div>}
+                            <p className="kl-poang">Rätt på första försöket: {poang.ratt} av {poang.antal}</p>
                         </div>
                     </div>
                 </div>
             );
         };
 
-        // Huvudapp
+        const FsIkon = ({ pa }) => (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                {pa ? <><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></>
+                    : <><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></>}
+            </svg>
+        );
+
         const App = () => {
-            const [activeTab, setActiveTab] = useState('simulation');
-            const [config, setConfig] = useState('1in2out');
-            const [currents, setCurrents] = useState({
-                in1: 3.0,
-                in2: 2.0,
-                out1: 1.5,
-                out2: 1.5
-            });
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            // Inställningsrutan uppe till höger (.scene-toggles) är hopfällbar.
-            // Ersätter den gamla bottenpanelen (.fs-controls), som låg ovanpå
-            // summakorten ΣI in/ΣI ut medan man drog i reglagen
-            // (placeringsregeln 2026-08-31).
-            const [togglesOpen, setTogglesOpen] = useState(true);
-            const sceneWrapRef = useRef(null);
+            const start = new URLSearchParams(window.location.search).get('lage');
+            const [lage, setLage] = useState(['krets', 'rakna'].includes(start) ? start : 'punkt');
+            const [fall, setFall] = useState('1in2ut');
+            const [inn, setInn] = useState([3, 2]);
+            const [ut1, setUt1] = useState(2);
+            const [krets, setKrets] = useState({ U: 12, R1: 9, R2: 10, R3: 15 });
+            const [steg, setSteg] = useState(0);
+            const [fs, setFs] = useState(false);
+            const [oppen, setOppen] = useState(true);
+            const wrap = useRef(null);
 
             useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
+                const h = () => setFs(!!wrap.current && (document.fullscreenElement === wrap.current || document.webkitFullscreenElement === wrap.current));
+                document.addEventListener('fullscreenchange', h);
+                document.addEventListener('webkitfullscreenchange', h);
+                return () => { document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
             }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
+            const vaxlaFs = () => {
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (wrap.current.requestFullscreen || wrap.current.webkitRequestFullscreen).call(wrap.current);
             };
 
-            const { inWires, outWires } = CONFIGURATIONS[config];
-
-            // Beräkna totala strömmar in och ut
-            const totalIn = inWires === 1 ? currents.in1 : currents.in1 + currents.in2;
-            const totalOut = outWires === 1 ? currents.out1 : currents.out1 + currents.out2;
-
-            // Balansera strömmarna när konfigurationen ändras
-            useEffect(() => {
-                setCurrents(prev => {
-                    const newCurrents = { ...prev };
-                    const currentTotalIn = prev.in1 + prev.in2;
-
-                    // Justera utgående strömmar baserat på inkommande
-                    if (outWires === 1) {
-                        newCurrents.out1 = inWires === 1 ? prev.in1 : currentTotalIn;
-                    } else {
-                        const targetTotal = inWires === 1 ? prev.in1 : currentTotalIn;
-                        newCurrents.out1 = targetTotal / 2;
-                        newCurrents.out2 = targetTotal / 2;
-                    }
-
-                    return newCurrents;
-                });
-            }, [config, inWires, outWires]);
-
-            // Uppdatera ström med automatisk balansering
-            const handleCurrentChange = (key, value) => {
-                setCurrents(prev => {
-                    const newCurrents = { ...prev, [key]: value };
-
-                    // Bestäm om det är en inkommande eller utgående ström som ändrades
-                    const isIncoming = key.startsWith('in');
-
-                    if (isIncoming) {
-                        // Beräkna nya totalIn
-                        const newTotalIn = inWires === 1
-                            ? newCurrents.in1
-                            : newCurrents.in1 + newCurrents.in2;
-
-                        // Justera utgående strömmar proportionellt
-                        if (outWires === 1) {
-                            newCurrents.out1 = newTotalIn;
-                        } else {
-                            // Behåll proportionerna mellan out1 och out2
-                            const currentTotalOut = prev.out1 + prev.out2;
-                            if (currentTotalOut > 0) {
-                                const ratio1 = prev.out1 / currentTotalOut;
-                                const ratio2 = prev.out2 / currentTotalOut;
-                                newCurrents.out1 = newTotalIn * ratio1;
-                                newCurrents.out2 = newTotalIn * ratio2;
-                            } else {
-                                newCurrents.out1 = newTotalIn / 2;
-                                newCurrents.out2 = newTotalIn / 2;
-                            }
-                        }
-                    } else {
-                        // Beräkna nya totalOut
-                        const newTotalOut = outWires === 1
-                            ? newCurrents.out1
-                            : newCurrents.out1 + newCurrents.out2;
-
-                        // Justera inkommande strömmar proportionellt
-                        if (inWires === 1) {
-                            newCurrents.in1 = newTotalOut;
-                        } else {
-                            // Behåll proportionerna mellan in1 och in2
-                            const currentTotalIn = prev.in1 + prev.in2;
-                            if (currentTotalIn > 0) {
-                                const ratio1 = prev.in1 / currentTotalIn;
-                                const ratio2 = prev.in2 / currentTotalIn;
-                                newCurrents.in1 = newTotalOut * ratio1;
-                                newCurrents.in2 = newTotalOut * ratio2;
-                            } else {
-                                newCurrents.in1 = newTotalOut / 2;
-                                newCurrents.in2 = newTotalOut / 2;
-                            }
-                        }
-                    }
-
-                    return newCurrents;
-                });
+            const f = FALL[fall];
+            const innL = inn.slice(0, f.in), tot = summa(innL);
+            const a = Math.min(ut1, tot);
+            const utL = f.ut === 1 ? [tot] : [a, runda(tot - a)];
+            // Ändras strömmen in behåller strömmarna ut sina andelar.
+            const sattIn = (n, x) => {
+                const ny = inn.map((v, i) => i === n ? x : v);
+                const nyTot = summa(ny.slice(0, f.in));
+                setUt1(runda(tot > 0 ? a / tot * nyTot : nyTot / 2));
+                setInn(ny);
             };
-
-            const handleSliderStyle = (value, min, max) => {
-                const progress = ((value - min) / (max - min)) * 100;
-                return { '--progress': `${progress}%` };
+            const bytFall = (id) => {
+                const nyTot = summa(inn.slice(0, FALL[id].in));
+                setUt1(runda(a / tot * nyTot));
+                setFall(id);
             };
+            const sattKrets = (namn, x) => setKrets((v) => ({ ...v, [namn]: x }));
+            const k = rakna(krets);
 
-            // Kompakt reglage-rad för inställningsrutan uppe till höger i
-            // fullskärm: etikett + värde på en rad, glidaren under.
-            const stSlider = (key, label) => (
-                <div className="st-slider">
-                    <div className="st-slider-top">
-                        <span>{label}</span>
-                        <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>
-                            {formatNumber(currents[key])} A
-                        </span>
-                    </div>
-                    <input type="range" min="0.5" max="5" step="0.1" value={currents[key]}
-                           onChange={(e) => handleCurrentChange(key, parseFloat(e.target.value))} />
+            const reglage = () => lage === 'punkt' ? (
+                <div className="st-sliders">
+                    {innL.map((x, n) => <Glidare key={'in' + n} etikett={<><Var s="I" i={INDEX[n]} /> in</>} varde={x} min={0.5} max={5} steg={0.1} enhet="A" onChange={(y) => sattIn(n, y)} />)}
+                    {f.ut === 2 && utL.map((x, n) => <Glidare key={'ut' + n} etikett={<><Var s="I" i={INDEX[f.in + n]} /> ut</>} varde={x} min={0} max={tot} steg={0.1} enhet="A"
+                        onChange={(y) => setUt1(n === 0 ? y : runda(tot - y))} />)}
+                </div>
+            ) : (
+                <div className="st-sliders">
+                    <Glidare etikett={<><Var s="U" /> batteri</>} varde={krets.U} min={6} max={24} steg={1} enhet="V" d={0} onChange={(y) => sattKrets('U', y)} />
+                    {[1, 2, 3].map((n) => <Glidare key={n} etikett={<Var s="R" i={INDEX[n - 1]} />} varde={krets['R' + n]} min={5} max={60} steg={1} enhet="Ω" d={0} onChange={(y) => sattKrets('R' + n, y)} />)}
                 </div>
             );
+            const val = () => lage === 'punkt'
+                ? <Valknappar lista={Object.entries(FALL).map(([id, x]) => [id, x.namn])} vald={fall} onChange={bytFall} />
+                : <Valknappar lista={STEG.map((s, i) => [i, s])} vald={steg} onChange={setSteg} />;
 
-            const sceneOverlay = (
-                <>
-                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                            title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                        {isFullscreen ? (
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                            </svg>
-                        ) : (
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                            </svg>
-                        )}
-                    </button>
-                    {/* Inställningsrutan uppe till höger — hopfällbar, och i
-                        fullskärm bor reglagen här i stället för i bottenpanelen
-                        (.fs-controls), som låg ovanpå summakorten ΣI in/ΣI ut
-                        medan man drog i reglagen (placeringsregeln 2026-08-31). */}
-                    {isFullscreen && (
-                        togglesOpen ? (
-                            <div className="scene-toggles">
-                                <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                        aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                         strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                        <path d="M6 12h12" />
-                                    </svg>
-                                </button>
-                                <div className="st-title">Konfiguration</div>
-                                {Object.entries(CONFIGURATIONS).map(([key, value]) => (
-                                    <label key={key}>
-                                        <input type="radio" name="fs-config" checked={config === key}
-                                               onChange={() => setConfig(key)} />
-                                        {value.name}
-                                    </label>
-                                ))}
-                                <div className="st-title" style={{ marginTop: 7 }}>Reglage</div>
-                                <div className="st-sliders">
-                                    {stSlider('in1', <><em>I</em>₁ (in)</>)}
-                                    {inWires === 2 && stSlider('in2', <><em>I</em>₂ (in)</>)}
-                                    {stSlider('out1', <><em>I</em>{config === '1in2out' ? '₂' : '₃'} (ut)</>)}
-                                    {outWires === 2 && stSlider('out2', <><em>I</em>{config === '1in2out' ? '₃' : '₄'} (ut)</>)}
-                                </div>
-                            </div>
-                        ) : (
-                            <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                    aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                     strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                    <line x1="4" y1="8" x2="20" y2="8" />
-                                    <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                    <line x1="4" y1="16" x2="20" y2="16" />
-                                    <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
-                                </svg>
-                            </button>
-                        )
-                    )}
-                </>
-            );
+            const plus = (l) => l.map((x, n) => <React.Fragment key={n}>{n > 0 && ' + '}{x}</React.Fragment>);
 
             return (
-                <div className="min-h-screen flex flex-col items-center py-8 px-4 gap-6 max-w-6xl mx-auto">
-
-                    {/* Header */}
-                    <header className="text-center space-y-3">
-                        <nav className="text-sm text-slate-500 mb-2">
-                            <a href="index.html" className="hover:text-cyan-400">Hem</a>
-                            <span className="mx-2">/</span>
-                            <a href="fysik1.html" className="hover:text-cyan-400">Fysik nivå 1</a>
-                            <span className="mx-2">/</span>
-                            <span className="text-slate-400">Kirchhoffs första lag</span>
-                        </nav>
-                        <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 tracking-tight glow-text">
-                            Kirchhoffs första lag
-                        </h1>
-                        <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                            Summan av alla strömmar som går in i en förgreningspunkt är lika med summan av alla strömmar som lämnar punkten.
-                        </p>
+                <div className="kl-app">
+                    <header>
+                        <nav className="kl-brod" aria-label="Brödsmulor"><a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.8">Fysik nivå 1</a> / <span>Kirchhoffs första lag</span></nav>
+                        <h1>Kirchhoffs första lag</h1>
+                        <p>Strömmen kan delas upp i en krets, men den försvinner aldrig. Lika mycket ström går in i en knutpunkt som ut ur den.</p>
+                        <div className="kl-kort">
+                            <div><span className="flbl">Ström in</span><span className="fnum"><em>I</em><sub>in</sub></span></div>
+                            <span className="fnum">=</span>
+                            <div><span className="flbl">Ström ut</span><span className="fnum"><em>I</em><sub>ut</sub></span></div>
+                        </div>
                     </header>
 
-                    {/* Tabs */}
-                    <div className="flex gap-2 bg-slate-800/50 p-1 rounded-xl">
-                        <button
-                            onClick={() => setActiveTab('simulation')}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                                activeTab === 'simulation'
-                                    ? 'bg-cyan-500 text-white'
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-700'
-                            }`}
-                        >
-                            Simulering
-                        </button>
-                        <button
-                            onClick={() => setActiveTab('exercises')}
-                            className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                                activeTab === 'exercises'
-                                    ? 'bg-cyan-500 text-white'
-                                    : 'text-slate-400 hover:text-white hover:bg-slate-700'
-                            }`}
-                        >
-                            Övningar
-                        </button>
-                    </div>
+                    <Valknappar lista={[['punkt', 'En knutpunkt'], ['krets', 'En hel krets'], ['rakna', 'Räkna själv']]} vald={lage} onChange={setLage} />
 
-                    {/* Övningar */}
-                    {activeTab === 'exercises' && <ExerciseMode />}
-
-                    {/* Simulering - Huvudinnehåll */}
-                    {activeTab === 'simulation' && (
-                    <>
-                    <div className="w-full flex flex-col lg:flex-row gap-6">
-
-                        {/* Vänster: Simulation */}
-                        <div className="flex-1">
-                            <CircuitDiagram
-                                config={config}
-                                currents={currents}
-                                totalIn={totalIn}
-                                totalOut={totalOut}
-                                sceneWrapRef={sceneWrapRef}
-                                overlay={sceneOverlay}
-                            />
-                        </div>
-
-                        {/* Höger: Kontroller */}
-                        <div className="flex flex-col gap-4 lg:w-80">
-
-                            {/* Konfigurationsval */}
-                            <div className="glass-card p-4 rounded-xl">
-                                <h3 className="text-sm font-medium text-slate-400 mb-3">Konfiguration</h3>
-                                <div className="flex flex-col gap-2">
-                                    {Object.entries(CONFIGURATIONS).map(([key, value]) => (
-                                        <button
-                                            key={key}
-                                            onClick={() => setConfig(key)}
-                                            className={`px-4 py-2 rounded-lg font-medium transition-all text-left ${
-                                                config === key
-                                                    ? 'bg-cyan-500/30 text-cyan-300 border-2 border-cyan-400 btn-glow'
-                                                    : 'bg-slate-800/50 text-slate-400 border border-slate-700 hover:border-slate-500'
-                                            }`}
-                                        >
-                                            {value.name}
+                    {lage === 'rakna' ? <RaknaSjalv /> : (
+                        <div className="kl-rad">
+                            <div className="kl-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrap}>
+                                    {lage === 'punkt' ? <Knutpunkt fall={fall} inn={innL} ut={utL} /> : <Krets v={krets} steg={steg} satt={sattKrets} />}
+                                    <button className="fs-btn" onClick={vaxlaFs} aria-label="Fullskärm" title={fs ? 'Lämna fullskärm' : 'Fullskärm'}><FsIkon pa={fs} /></button>
+                                    {fs && oppen && (
+                                        <div className="scene-toggles">
+                                            <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12"/></svg>
+                                            </button>
+                                            <div className="st-title">{lage === 'punkt' ? 'Ledningar' : 'Visa kretsen med'}</div>
+                                            {val()}
+                                            <div className="st-title" style={{ marginTop: 7 }}>Reglage</div>
+                                            {reglage()}
+                                        </div>
+                                    )}
+                                    {fs && !oppen && (
+                                        <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8"/><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none"/>
+                                            </svg>
                                         </button>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* Strömkontroller - Inkommande */}
-                            <div className="glass-card p-4 rounded-xl">
-                                <h3 className="text-sm font-medium text-green-400 mb-4">Strömmar in (grön)</h3>
-
-                                <div className="space-y-4">
-                                    <div>
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="text-slate-300"><em>I</em>₁ (in)</label>
-                                            <span className="font-mono text-green-400 bg-slate-800 px-2 py-1 rounded">
-                                                {formatNumber(currents.in1)} A
-                                            </span>
-                                        </div>
-                                        <input
-                                            type="range"
-                                            min="0.5"
-                                            max="5"
-                                            step="0.1"
-                                            value={currents.in1}
-                                            onChange={(e) => handleCurrentChange('in1', parseFloat(e.target.value))}
-                                            className="w-full cursor-pointer"
-                                            style={handleSliderStyle(currents.in1, 0.5, 5)}
-                                        />
-                                    </div>
-
-                                    {inWires === 2 && (
-                                        <div>
-                                            <div className="flex justify-between items-center mb-2">
-                                                <label className="text-slate-300"><em>I</em>₂ (in)</label>
-                                                <span className="font-mono text-green-400 bg-slate-800 px-2 py-1 rounded">
-                                                    {formatNumber(currents.in2)} A
-                                                </span>
-                                            </div>
-                                            <input
-                                                type="range"
-                                                min="0.5"
-                                                max="5"
-                                                step="0.1"
-                                                value={currents.in2}
-                                                onChange={(e) => handleCurrentChange('in2', parseFloat(e.target.value))}
-                                                className="w-full cursor-pointer"
-                                                style={handleSliderStyle(currents.in2, 0.5, 5)}
-                                            />
-                                        </div>
                                     )}
                                 </div>
+                                <p className="kl-not">Ju bredare rött band, desto större ström. {lage === 'krets' && steg < 2 && 'Dra en resistor åt sidan i figuren för att ändra resistansen.'}</p>
                             </div>
-
-                            {/* Strömkontroller - Utgående */}
-                            <div className="glass-card p-4 rounded-xl">
-                                <h3 className="text-sm font-medium text-orange-400 mb-4">Strömmar ut (orange)</h3>
-
-                                <div className="space-y-4">
-                                    <div>
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="text-slate-300"><em>I</em>{config === '1in2out' ? '₂' : '₃'} (ut)</label>
-                                            <span className="font-mono text-orange-400 bg-slate-800 px-2 py-1 rounded">
-                                                {formatNumber(currents.out1)} A
-                                            </span>
-                                        </div>
-                                        <input
-                                            type="range"
-                                            min="0.5"
-                                            max="5"
-                                            step="0.1"
-                                            value={currents.out1}
-                                            onChange={(e) => handleCurrentChange('out1', parseFloat(e.target.value))}
-                                            className="w-full cursor-pointer"
-                                            style={handleSliderStyle(currents.out1, 0.5, 5)}
-                                        />
-                                    </div>
-
-                                    {outWires === 2 && (
-                                        <div>
-                                            <div className="flex justify-between items-center mb-2">
-                                                <label className="text-slate-300"><em>I</em>{config === '1in2out' ? '₃' : '₄'} (ut)</label>
-                                                <span className="font-mono text-orange-400 bg-slate-800 px-2 py-1 rounded">
-                                                    {formatNumber(currents.out2)} A
-                                                </span>
-                                            </div>
-                                            <input
-                                                type="range"
-                                                min="0.5"
-                                                max="5"
-                                                step="0.1"
-                                                value={currents.out2}
-                                                onChange={(e) => handleCurrentChange('out2', parseFloat(e.target.value))}
-                                                className="w-full cursor-pointer"
-                                                style={handleSliderStyle(currents.out2, 0.5, 5)}
-                                            />
-                                        </div>
-                                    )}
+                            <div className="kl-panel">
+                                <div className="glass-card p-4 rounded-xl">
+                                    <h2>{lage === 'punkt' ? 'Ledningar' : 'Visa kretsen med'}</h2>
+                                    {val()}
                                 </div>
-                            </div>
-
-                            {/* Resultat */}
-                            <div className="glass-card p-4 rounded-xl border-2 border-green-500/50">
-                                <h3 className="text-sm font-medium text-slate-400 mb-3">Kirchhoffs första lag</h3>
-                                <div className="grid grid-cols-3 gap-2 items-center">
-                                    <div className="text-center p-3 bg-green-500/10 rounded-lg">
-                                        <div className="text-slate-400 text-xs">Σ<em>I</em><sub>in</sub></div>
-                                        <div className="text-xl font-mono font-bold text-green-400">
-                                            {formatNumber(totalIn)} A
-                                        </div>
-                                    </div>
-                                    <div className="text-center text-2xl text-cyan-400 font-bold">
-                                        =
-                                    </div>
-                                    <div className="text-center p-3 bg-orange-500/10 rounded-lg">
-                                        <div className="text-slate-400 text-xs">Σ<em>I</em><sub>ut</sub></div>
-                                        <div className="text-xl font-mono font-bold text-orange-400">
-                                            {formatNumber(totalOut)} A
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="mt-4 p-3 rounded-lg text-center font-semibold bg-green-500/20 text-green-400">
-                                    ✓ Lagen är alltid uppfylld - strömmarna balanseras automatiskt!
+                                {!fs && <div className="glass-card p-4 rounded-xl"><h2>Reglage</h2>{reglage()}</div>}
+                                <div className="glass-card p-4 rounded-xl">
+                                    {lage === 'punkt' ? <>
+                                        <h2>Ström in = ström ut</h2>
+                                        <p className="kl-formel">{plus(innL.map((_, n) => <Var s="I" i={INDEX[n]} />))} = {plus(utL.map((_, n) => <Var s="I" i={INDEX[f.in + n]} />))}</p>
+                                        <p className="kl-formel">{innL.map((x) => tal(x)).join(' + ')} = {utL.map((x) => tal(x)).join(' + ')}</p>
+                                    </> : steg === 0 ? <>
+                                        <h2>Strömmen delar sig</h2>
+                                        <p className="kl-formel"><Var s="I" /> = <Var s="I" i="₂" /> + <Var s="I" i="₃" /></p>
+                                        <p>Över <Var s="R" i="₂" /> och <Var s="R" i="₃" /> ligger samma spänning. {krets.R2 === krets.R3 ? 'De har lika stor resistans, så strömmen delas lika.' : <>Mest ström går genom <Var s="R" i={krets.R2 < krets.R3 ? '₂' : '₃'} />, som har minst resistans.</>}</p>
+                                    </> : steg === 1 ? <>
+                                        <h2>En enda resistor i stället för två</h2>
+                                        <p><Var s="R" i="₂" /> och <Var s="R" i="₃" /> har bytts ut mot sin ersättningsresistans, {tvaSiffror(k.Rp)}{' '}Ω. Strömmen från batteriet är lika stor som förut.</p>
+                                    </> : <>
+                                        <h2>Kretsens totala resistans</h2>
+                                        <p>Nu återstår en resistor på {tvaSiffror(k.Rt)}{' '}Ω. Ohms lag ger strömmen från batteriet. Den är lika stor som i den första kretsen.</p>
+                                    </>}
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    {/* Förklaring */}
-                    <div className="w-full glass-card p-5 rounded-xl">
-                        <h3 className="text-lg font-semibold text-slate-200 mb-3">
-                            Om Kirchhoffs första lag
-                        </h3>
-                        <p className="text-slate-400 text-sm leading-relaxed mb-4">
-                            Kirchhoffs första lag, även kallad <strong className="text-cyan-400">strömlagen</strong> eller <strong className="text-cyan-400">nodlagen</strong>,
-                            säger att den totala strömmen som flödar in i en förgreningspunkt måste vara lika med den totala strömmen som flödar ut.
-                        </p>
-                        <div className="bg-slate-800/50 p-4 rounded-lg text-center">
-                            <div className="text-2xl font-mono text-cyan-400 mb-2">
-                                Σ<em>I</em><sub>in</sub> = Σ<em>I</em><sub>ut</sub>
-                            </div>
-                            <div className="text-slate-500 text-sm">
-                                Summan av strömmar in = Summan av strömmar ut
-                            </div>
-                        </div>
-                        <p className="text-slate-400 text-sm leading-relaxed mt-4">
-                            Detta är en konsekvens av <strong className="text-cyan-400">laddningsbevarande</strong> –
-                            elektrisk laddning kan varken skapas eller förstöras. Om mer ström flödade in än ut skulle laddning
-                            ackumuleras i förgreningspunkten, vilket inte sker i verkligheten.
-                        </p>
-                    </div>
-
-                    {/* Exempel och tillämpningar */}
-                    <div className="w-full glass-card p-6 rounded-2xl">
-                        <h2 className="text-xl font-bold text-slate-200 mb-4">Praktiska tillämpningar</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="p-4 bg-slate-800/50 rounded-xl">
-                                <div className="text-3xl mb-2">🏠</div>
-                                <h4 className="text-cyan-400 font-semibold mb-2">Hemkretsar</h4>
-                                <p className="text-slate-400 text-sm">
-                                    I ett hushåll delas strömmen upp till olika uttag och lampor. Strömmen som går in i säkringsskåpet
-                                    är summan av alla strömmar som används i hemmet.
-                                </p>
-                            </div>
-                            <div className="p-4 bg-slate-800/50 rounded-xl">
-                                <div className="text-3xl mb-2">🔌</div>
-                                <h4 className="text-cyan-400 font-semibold mb-2">Parallellkoppling</h4>
-                                <p className="text-slate-400 text-sm">
-                                    I en parallellkoppling delas strömmen upp mellan grenarna. Kirchhoffs lag hjälper oss
-                                    beräkna hur stor ström som går genom varje gren.
-                                </p>
-                            </div>
-                            <div className="p-4 bg-slate-800/50 rounded-xl">
-                                <div className="text-3xl mb-2">🔋</div>
-                                <h4 className="text-cyan-400 font-semibold mb-2">Felsökning</h4>
-                                <p className="text-slate-400 text-sm">
-                                    Elektriker använder Kirchhoffs lag för att hitta fel i kretsar. Om strömmarna inte balanserar
-                                    finns det ett läckage eller kortslutning någonstans.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    </>
                     )}
 
+                    <section className="glass-card p-5 rounded-xl kl-text">
+                        <h2>Varför blir det lika mycket in som ut?</h2>
+                        <p>Ström är laddning i rörelse. Laddning kan inte försvinna, och den samlas inte i en knutpunkt. Därför lämnar lika mycket laddning punkten varje sekund som det kommer in.</p>
+                        <h2>I ett hus</h2>
+                        <p>Strömmen till ett hus delar sig till lampor och eluttag. Lägger man ihop strömmarna genom alla apparater får man strömmen som kommer in till huset. Därför kan en säkring lösa ut när många apparater är på samtidigt, fast ingen av dem behöver en stor ström.</p>
+                    </section>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vektoraddition — Fysiklabbet</title>
-    <meta name="description" content="Addera två hastighetsvektorer geometriskt — med triangel- eller parallellogrammetoden. Dra i pilspetsarna.">
+    <meta name="description" content="Dra i två hastighetsvektorer och se hur resultanten ändras. Lägg pilarna efter varandra och jämför samma riktning, motsatt riktning och vinkelräta vektorer.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-vektoraddition-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Vektoraddition — Fysik nivå 1">
-    <meta property="og:description" content="Addera två hastighetsvektorer geometriskt — med triangel- eller parallellogrammetoden. Dra i pilspetsarna.">
+    <meta property="og:description" content="Dra i två hastighetsvektorer och se hur resultanten ändras. Lägg pilarna efter varandra och jämför samma riktning, motsatt riktning och vinkelräta vektorer.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-vektoraddition-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vektoraddition — Fysik nivå 1">
-    <meta name="twitter:description" content="Addera två hastighetsvektorer geometriskt — med triangel- eller parallellogrammetoden. Dra i pilspetsarna.">
+    <meta name="twitter:description" content="Dra i två hastighetsvektorer och se hur resultanten ändras. Lägg pilarna efter varandra och jämför samma riktning, motsatt riktning och vinkelräta vektorer.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -220,7 +220,9 @@
 
         const fmt = (num, decimals = 1) => {
             if (!isFinite(num)) return '–';
-            return num.toFixed(decimals).replace('.', ',');
+            const s = num.toFixed(decimals);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',');
         };
 
         // Färger
@@ -228,15 +230,15 @@
             v1:   '#c8324a', // accent-röd
             v2:   '#0e7490', // teal
             res:  '#7c3aed', // lila — resultant
-            comp: '#b45309', // bränd amber — komposanter
             ghost:'#94a3b8'  // grå — hjälplinjer / parallellförflyttning
         };
 
-        // Scengeometri (velocitetsplan)
-        const VBW = 760, VBH = 640;
-        const ORG = { x: 360, y: 335 };
-        const SCALE = 15;           // px per (m/s)
-        const MAG_MIN = 0.5, MAG_MAX = 12;
+        // Scengeometri (hastighetsplan, 1 ruta = 1 m/s)
+        const VBW = 760, VBH = 660;
+        const ORG = { x: 330, y: 335 };
+        const SCALE = 26;           // px per (m/s)
+        const MAG_MIN = 0.5, MAG_MAX = 6;
+        const NARROW = '(max-width: 600px)';
 
         const toSvg = (vx, vy) => ({ x: ORG.x + vx * SCALE, y: ORG.y - vy * SCALE });
         const comp = (v) => ({
@@ -245,7 +247,7 @@
         });
 
         // ── SVG-pil (linje + pilspets) ───────────────────────────
-        const Arrow = ({ x1, y1, x2, y2, color, width = 4, dashed = false, opacity = 1, head = 15 }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 4, dashed = false, opacity = 1, head = 19 }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
             if (len < 0.5) return null;
@@ -258,7 +260,7 @@
             return (
                 <g opacity={opacity}>
                     <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width}
-                          strokeLinecap="round" strokeDasharray={dashed ? '8 7' : 'none'} />
+                          strokeLinecap="butt" strokeDasharray={dashed ? '11 7' : 'none'} />
                     <polygon points={`${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`} fill={color} />
                 </g>
             );
@@ -313,7 +315,7 @@
         };
 
         // ── Scen ─────────────────────────────────────────────────
-        const Scene = ({ v1, v2, method, p, show, onDrag, svgRef, dragId }) => {
+        const Scene = ({ v1, v2, method, p, show, onDrag, svgRef, dragId, fs }) => {
             const c1 = comp(v1), c2 = comp(v2);
             const cr = { x: c1.x + c2.x, y: c1.y + c2.y };
             const resMag = Math.hypot(cr.x, cr.y);
@@ -331,15 +333,15 @@
             // rutnät
             const gridLines = [];
             if (show.grid) {
-                for (let k = -26; k <= 50; k++) {
+                for (let k = -20; k <= 20; k++) {
                     const x = ORG.x + k * SCALE;
                     if (x >= 6 && x <= VBW - 6)
                         gridLines.push(<line key={'gx' + k} x1={x} y1={6} x2={x} y2={VBH - 6}
-                            stroke="rgba(15,22,32,0.06)" strokeWidth="1" />);
+                            stroke="rgba(15,22,32,0.10)" strokeWidth="1" />);
                     const y = ORG.y + k * SCALE;
                     if (y >= 6 && y <= VBH - 6)
                         gridLines.push(<line key={'gy' + k} x1={6} y1={y} x2={VBW - 6} y2={y}
-                            stroke="rgba(15,22,32,0.06)" strokeWidth="1" />);
+                            stroke="rgba(15,22,32,0.10)" strokeWidth="1" />);
                 }
             }
 
@@ -352,17 +354,15 @@
                 }
                 return d;
             };
-            const angLabelPos = (r, a) => {
-                const t = (a / 2) * Math.PI / 180;
-                return { x: ORG.x + (r + 16) * Math.cos(t), y: ORG.y - (r + 16) * Math.sin(t) };
-            };
-
-            // etikett en bit längs en pil, vinkelrätt offset åt en bestämd sida (sign ±1)
-            const perpLabel = (Pa, Pb, frac, dist, sign) => {
+            // etikett bredvid en pil: avståndet anpassas efter textens bredd, så att
+            // texten går fri från pilen oavsett åt vilket håll pilen pekar
+            const perpLabel = (Pa, Pb, frac, sign, text, extra = 0) => {
                 const mx = Pa.x + (Pb.x - Pa.x) * frac, my = Pa.y + (Pb.y - Pa.y) * frac;
                 const dx = Pb.x - Pa.x, dy = Pb.y - Pa.y;
                 const len = Math.hypot(dx, dy) || 1;
-                return { x: mx + (-dy / len) * dist * sign, y: my + (dx / len) * dist * sign };
+                const nx = -dy / len * sign, ny = dx / len * sign;
+                const dist = 11 + extra + Math.abs(nx) * text.length * fs * 0.27 + Math.abs(ny) * fs * 0.42;
+                return { x: mx + nx * dist, y: my + ny * dist + fs * 0.35 };
             };
 
             // triangelmetoden: en vektor parallellförflyttas till den andras spets.
@@ -378,21 +378,54 @@
             // vektorn inte hänga med — lossa den tillbaka till origo så den står still.
             const triBaseId = method === 'triangle2' ? 'v2' : 'v1';
             const glideF = (isTri && dragId === triBaseId) ? 0 : ph1;
-            const triBase = { x: O.x + (triGlideTo.x - O.x) * glideF, y: O.y + (triGlideTo.y - O.y) * glideF };
+            // Ligger vektorerna längs samma linje hamnar de på varandra. Då ritas den
+            // flyttade vektorn och resultanten strax bredvid linjen, så att alla syns.
+            const kryss = c1.x * c2.y - c1.y * c2.x;
+            const paLinje = Math.abs(kryss) < 0.02 * v1.mag * v2.mag;
+            const bv = method === 'triangle2' ? c2 : c1;
+            const bl = Math.hypot(bv.x, bv.y);
+            let N = { x: bv.y / bl, y: bv.x / bl };             // normal till linjen (svg)
+            if (N.y < -0.01 || (Math.abs(N.y) <= 0.01 && N.x < 0)) N = { x: -N.x, y: -N.y };
+            const vag = Math.abs(N.y) > 0.98;                    // linjen är nästan vågrät
+            const offM = paLinje && isTri ? 16 * glideF : 0;
+            const offR = paLinje ? (vag ? -(fs * 1.25 + 26) : 34) : 0;
+            const triBase = { x: O.x + (triGlideTo.x - O.x) * glideF + N.x * offM, y: O.y + (triGlideTo.y - O.y) * glideF + N.y * offM };
             const triTip = { x: triBase.x + triMoved.x, y: triBase.y + triMoved.y };
+            const RO = { x: O.x + N.x * offR, y: O.y + N.y * offR };
+            const RT = { x: TR.x + N.x * offR, y: TR.y + N.y * offR };
 
             // resultant under animation
-            const growTo = (P, ph) => ({ x: O.x + (P.x - O.x) * ph, y: O.y + (P.y - O.y) * ph });
+            const growTo = (P, ph) => ({ x: RO.x + (P.x - RO.x) * ph, y: RO.y + (P.y - RO.y) * ph });
 
-            // v1-etiketten under pilen, v2-etiketten åt sidan (höger i triangelläget,
-            // annars vänster), resultantens etikett ovanför diagonalen.
-            const lblV1 = method === 'triangle2'
-                ? perpLabel(triBase, triTip, 0.5, 24, 1)
-                : perpLabel(O, T1, 0.5, 24, 1);
-            const lblV2 = method === 'triangle'
-                ? perpLabel(triBase, triTip, 0.5, 24, 1)
-                : perpLabel(O, T2, 0.5, 24, -1);
-            const lblRes = perpLabel(O, TR, 0.66, 26, -1);
+            // Etiketterna: v1 och v2 på utsidan av figuren (bort från den andra
+            // vektorn), resultantens etikett på insidan av triangeln.
+            const varde = (m) => ' = ' + fmt(m) + ' m/s';
+            const grad = (w) => (show.angles ? ', ' + Math.round(w.angle) + '°' : '');
+            const t1 = 'v₁' + varde(v1.mag) + grad(v1), t2 = 'v₂' + varde(v2.mag) + grad(v2), tr = 'v' + varde(resMag);
+            const sida = kryss >= 0 ? 1 : -1;
+            const flyttad = isTri && glideF > 0;
+            // Tecknet 1 i perpLabel är höger om en vektor sedd i dess riktning.
+            const linS = (c, ut) => {              // sidan N (ut = 1) eller −N för en vektor c på linjen
+                const L = Math.hypot(c.x, c.y);
+                return ((c.y / L) * N.x + (c.x / L) * N.y) * ut >= 0 ? 1 : -1;
+            };
+            const s1 = paLinje ? linS(c1, method === 'triangle2' ? 1 : -1) : (flyttad && method === 'triangle2' ? -sida : sida);
+            const s2 = paLinje ? linS(c2, method === 'triangle2' ? -1 : 1) : (flyttad && method === 'triangle' ? sida : -sida);
+            // snett eller lodrätt på linjen: den flyttades etikett ut förbi resultanten
+            const ut = paLinje && isTri && !vag ? 20 * glideF : 0;
+            const lblV1 = method === 'triangle2' ? perpLabel(triBase, triTip, 0.5, s1, t1, ut) : perpLabel(O, T1, 0.5, s1, t1);
+            const lblV2 = method === 'triangle' ? perpLabel(triBase, triTip, 0.5, s2, t2, ut) : perpLabel(O, T2, 0.5, s2, t2);
+            // Resultanten: på den sida där det inte ligger någon vektor.
+            const sr = paLinje ? (resMag > 0.05 ? linS(cr, vag ? -1 : 1) : 1)
+                : (method === 'triangle' ? -sida : method === 'triangle2' ? sida : (sida));
+// I parallellogrammet är båda sidor upptagna, så där står den bortom spetsen.
+            const bortom = () => {
+                const ux = (RT.x - RO.x) / (resMag * SCALE), uy = (RT.y - RO.y) / (resMag * SCALE);
+                const g = 12 + Math.abs(ux) * tr.length * fs * 0.27 + Math.abs(uy) * fs * 0.5;
+                return { x: RT.x + ux * g, y: RT.y + uy * g + fs * 0.35 };
+            };
+            const lblRes = method === 'parallelogram' && !paLinje && resMag > 0.05
+                ? bortom() : perpLabel(RO, RT, 0.5, sr, tr);
 
             return (
                 <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
@@ -408,39 +441,32 @@
                             {/* pilspetsar: x-axeln åt höger, y-axeln uppåt */}
                             <path d={`M${VBW - 6},${ORG.y} L${VBW - 16},${ORG.y - 5} L${VBW - 16},${ORG.y + 5} Z`} fill="#38bdf8" />
                             <path d={`M${ORG.x},6 L${ORG.x - 5},16 L${ORG.x + 5},16 Z`} fill="#38bdf8" />
-                            <text x={VBW - 10} y={ORG.y - 8} textAnchor="end" fontSize="13" fill="#0e7490">
-                                <tspan fontStyle="italic">v</tspan><tspan fontSize="9" dy="3">x</tspan><tspan dy="-3"> (m/s)</tspan>
-                            </text>
-                            <text x={ORG.x + 8} y={18} fontSize="13" fill="#0e7490">
-                                <tspan fontStyle="italic">v</tspan><tspan fontSize="9" dy="3">y</tspan><tspan dy="-3"> (m/s)</tspan>
-                            </text>
-                            {/* skalmarkering: 5 m/s ut längs vardera axeln */}
-                            <text x={ORG.x + SCALE * 5} y={ORG.y + 17} textAnchor="middle" fontSize="10" fill="var(--lab-ink-muted)">5</text>
-                            <text x={ORG.x - 10} y={ORG.y - SCALE * 5 + 4} textAnchor="end" fontSize="10" fill="var(--lab-ink-muted)">5</text>
+                            <text x={VBW - 10} y={ORG.y + fs + 6} textAnchor="end" fontSize={fs * 0.8} fill="#0e7490">m/s</text>
+                            <text x={ORG.x - 10} y={fs} textAnchor="end" fontSize={fs * 0.8} fill="#0e7490">m/s</text>
+                            {[5, 10].map((k) => (
+                                <g key={k} fontSize={fs * 0.72} fill="var(--lab-ink-muted)">
+                                    <line x1={ORG.x + SCALE * k} y1={ORG.y - 4} x2={ORG.x + SCALE * k} y2={ORG.y + 4} stroke="#38bdf8" strokeWidth="1.5" />
+                                    <line x1={ORG.x - 4} y1={ORG.y - SCALE * k} x2={ORG.x + 4} y2={ORG.y - SCALE * k} stroke="#38bdf8" strokeWidth="1.5" />
+                                    <text x={ORG.x + SCALE * k} y={ORG.y - 9} textAnchor="middle">{k}</text>
+                                    <text x={ORG.x + 9} y={ORG.y - SCALE * k + fs * 0.26}>{k}</text>
+                                </g>
+                            ))}
                         </g>
                     )}
 
                     {/* vinklar (hoppa över ~0° så ingen etikett klistras på axeln) */}
                     {show.angles && (
                         <g>
-                            {v1.angle > 3 && v1.angle < 357 && <React.Fragment>
-                                <path d={arcPath(40, v1.angle)} fill="none" stroke={COL.v1} strokeWidth="1.5" opacity="0.7" />
-                                <text {...angLabelPos(40, v1.angle)} textAnchor="middle" fontSize="12" fill={COL.v1}>{Math.round(v1.angle)}°</text>
-                            </React.Fragment>}
-                            {v2.angle > 3 && v2.angle < 357 && <React.Fragment>
-                                <path d={arcPath(58, v2.angle)} fill="none" stroke={COL.v2} strokeWidth="1.5" opacity="0.7" />
-                                <text {...angLabelPos(62, v2.angle)} textAnchor="middle" fontSize="12" fill={COL.v2}>{Math.round(v2.angle)}°</text>
-                            </React.Fragment>}
-                        </g>
-                    )}
-
-                    {/* komposanter av resultanten — streckad rätvinklad triangel
-                        till resultantens spets (värdena står i sidopanelen) */}
-                    {show.comps && (
-                        <g opacity="0.92">
-                            <line x1={O.x} y1={O.y} x2={TR.x} y2={O.y} stroke={COL.comp} strokeWidth="2.5" strokeDasharray="6 5" />
-                            <line x1={TR.x} y1={O.y} x2={TR.x} y2={TR.y} stroke={COL.comp} strokeWidth="2.5" strokeDasharray="6 5" />
-                            <circle cx={TR.x} cy={TR.y} r="3.5" fill="none" stroke={COL.comp} strokeWidth="2" />
+                            {[[v1, COL.v1, 28, method === 'triangle2'], [v2, COL.v2, 38, method === 'triangle']].map(([w, col, r, flytt], k) => {
+                                if (w.angle <= 3 || w.angle >= 357) return null;
+                                const B = flytt ? triBase : O;      // vinkeln ritas där vektorn börjar
+                                return (
+                                    <g key={k} transform={`translate(${B.x - ORG.x} ${B.y - ORG.y})`}>
+                                        {flytt && glideF > 0 && <line x1={ORG.x} y1={ORG.y} x2={ORG.x + r + 16} y2={ORG.y} stroke={COL.ghost} strokeWidth="1.5" strokeDasharray="4 4" />}
+                                        <path d={arcPath(r, w.angle)} fill="none" stroke={col} strokeWidth="2" opacity="0.8" />
+                                    </g>
+                                );
+                            })}
                         </g>
                     )}
 
@@ -470,8 +496,8 @@
                         <Arrow x1={O.x} y1={O.y} x2={T1.x} y2={T1.y} color={COL.v1} width={5} />
                     )}
                     {show.values && (
-                        <text x={lblV1.x} y={lblV1.y} textAnchor="middle" fontSize="14" fontWeight="700" fill={COL.v1}>
-                            <tspan fontStyle="italic">v</tspan>₁ = {fmt(v1.mag)} m/s
+                        <text x={lblV1.x} y={lblV1.y} textAnchor="middle" fontSize={fs} fontWeight="700" fill={COL.v1}>
+                            <tspan fontStyle="italic">v</tspan>₁{varde(v1.mag) + grad(v1)}
                         </text>
                     )}
 
@@ -483,20 +509,22 @@
                     )}
                     {show.values && (
                         <text x={lblV2.x} y={lblV2.y}
-                              textAnchor="middle" fontSize="14" fontWeight="700" fill={COL.v2}>
-                            <tspan fontStyle="italic">v</tspan>₂ = {fmt(v2.mag)} m/s
+                              textAnchor="middle" fontSize={fs} fontWeight="700" fill={COL.v2}>
+                            <tspan fontStyle="italic">v</tspan>₂{varde(v2.mag) + grad(v2)}
                         </text>
                     )}
 
                     {/* resultant (växer fram i fas 2) */}
                     {method !== 'none' && ph2 > 0 && (() => {
-                        const tip = growTo(TR, ph2);
+                        const tip = growTo(RT, ph2);
                         return (
                             <g>
-                                <Arrow x1={O.x} y1={O.y} x2={tip.x} y2={tip.y} color={COL.res} width={5.5} head={17} />
+                                {resMag < 0.05
+                                    ? <circle cx={RO.x} cy={RO.y} r="7" fill="none" stroke={COL.res} strokeWidth="3" />
+                                    : <Arrow x1={RO.x} y1={RO.y} x2={tip.x} y2={tip.y} color={COL.res} width={5.5} head={21} dashed />}
                                 {ph2 > 0.55 && show.values && (
-                                    <text x={lblRes.x} y={lblRes.y} textAnchor="middle" fontSize="14" fontWeight="700" fill={COL.res}>
-                                        <tspan fontStyle="italic">v</tspan><tspan fontSize="9" dy="3">res</tspan><tspan dy="-3"> = {fmt(resMag)} m/s</tspan>
+                                    <text x={lblRes.x} y={lblRes.y} textAnchor="middle" fontSize={fs} fontWeight="700" fill={COL.res}>
+                                        <tspan fontStyle="italic">v</tspan> = {fmt(resMag)} m/s
                                     </text>
                                 )}
                             </g>
@@ -516,9 +544,9 @@
                         const h2 = method === 'triangle' ? triTip : T2;   // v2:s synliga spets
                         return (
                             <g>
-                                <circle cx={h1.x} cy={h1.y} r="14" fill="transparent" stroke="none"
+                                <circle cx={h1.x} cy={h1.y} r={fs} fill="transparent" stroke="none"
                                         style={{ cursor: 'grab' }} onPointerDown={(e) => onDrag.start(e, 'v1')} />
-                                <circle cx={h2.x} cy={h2.y} r="14" fill="transparent" stroke="none"
+                                <circle cx={h2.x} cy={h2.y} r={fs} fill="transparent" stroke="none"
                                         style={{ cursor: 'grab' }} onPointerDown={(e) => onDrag.start(e, 'v2')} />
                             </g>
                         );
@@ -529,11 +557,18 @@
 
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
-            const [v1, setV1] = useState({ mag: 5.0, angle: 0 });
-            const [v2, setV2] = useState({ mag: 4.0, angle: 90 });
+            const [v1, setV1] = useState({ mag: 4.0, angle: 0 });
+            const [v2, setV2] = useState({ mag: 3.0, angle: 90 });
             const [method, setMethod] = useState('triangle');
             const [p, setP] = useState(0);
-            const [show, setShow] = useState({ grid: true, angles: false, comps: false, axes: true, values: true });
+            const [show, setShow] = useState({ grid: true, angles: false, axes: true, values: true });
+
+            const [smal, setSmal] = useState(() => window.matchMedia(NARROW).matches);
+            useEffect(() => {
+                const mq = window.matchMedia(NARROW), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
 
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
@@ -567,7 +602,6 @@
             // Att välja en metod ARMERAR scenen (visar startläget, p=0) men spelar
             // inte animeringen — den startas med "Starta"-knappen.
             useEffect(() => {
-                if (method === 'none') { setP(1); return; }
                 setP(0);
                 return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
             }, [method]);
@@ -630,17 +664,39 @@
             };
 
             const tShow = (k) => setShow((s) => ({ ...s, [k]: !s[k] }));
-            const chooseMethod = (m) => setMethod((cur) => (cur === m ? m : m)); // alltid sätt (effekten kör om)
-            const replay = () => { if (method !== 'none') runAnim(); };
 
-            // Starta/Återställ-knappen: armerad metod → "Starta" (spelar), klar
-            // animering → "Återställ" (nollställer till «visa båda vektorerna»).
-            const animDone = method !== 'none' && p >= 1;
-            const startResetLabel = animDone ? 'Återställ' : 'Starta';
-            const startResetDisabled = method === 'none';
-            const onStartReset = () => {
-                if (animDone) setMethod('none');
-                else if (method !== 'none') runAnim();
+            // Starta spelar additionen (igen om den redan är klar). Börja om visar
+            // båda vektorerna från samma startpunkt.
+            const borjaOm = () => {
+                if (rafRef.current) cancelAnimationFrame(rafRef.current);
+                setP(0);
+            };
+            const startLabel = p >= 1 ? 'Spela igen' : 'Lägg ihop vektorerna';
+
+            // Färdiga försök: ställer in vektorerna och visar dem från samma punkt.
+            const FORSOK = [
+                ['Samma riktning', [4, 0], [3, 0]],
+                ['Motsatt riktning', [4, 0], [3, 180]],
+                ['Vinkelräta', [4, 0], [3, 90]],
+                ['David över forsen', [4, 0], [1.5, 90]]
+            ];
+            const valjForsok = (a, b) => {
+                setV1({ mag: a[0], angle: a[1] });
+                setV2({ mag: b[0], angle: b[1] });
+                borjaOm();
+            };
+
+            // Vad som gäller för just de här riktningarna
+            const vinkel = (() => { const x = Math.abs(v1.angle - v2.angle) % 360; return x > 180 ? 360 - x : x; })();
+            const forklaring = () => {
+                const a = fmt(v1.mag), b = fmt(v2.mag), r = fmt(d.mag);
+                if (vinkel === 0) return <React.Fragment>Samma riktning: storlekarna läggs ihop.<br /><em>v</em> = {a} + {b} = {r} m/s</React.Fragment>;
+                if (vinkel === 180) {
+                    const [st, mi] = v1.mag >= v2.mag ? [a, b] : [b, a];
+                    return <React.Fragment>Motsatt riktning: den ena vektorn är negativ.<br /><em>v</em> = {st} + (−{mi}) = {r} m/s{d.mag > 0.05 ? ', åt samma håll som den längre vektorn' : ''}</React.Fragment>;
+                }
+                if (vinkel === 90) return <React.Fragment>Vinkelräta vektorer: Pythagoras sats gäller.<br /><em>v</em> = <span style={{ whiteSpace: 'nowrap' }}>√<span style={{ borderTop: '1.5px solid currentColor', paddingTop: 1 }}>{a}<sup>2</sup> + {b}<sup>2</sup></span></span> {Math.abs(d.mag * 10 - Math.round(d.mag * 10)) < 1e-6 ? '=' : '≈'} {r} m/s</React.Fragment>;
+                return <React.Fragment>Vektorerna är varken vinkelräta eller längs samma linje. Då räcker det inte med Pythagoras sats, men resultanten går att mäta i figuren: 1 ruta är 1 m/s.</React.Fragment>;
             };
 
             const Readout = ({ label, value, unit, accent }) => (
@@ -656,6 +712,7 @@
             // fullskärm) reglagen + styrknapparna. Hopfällbar (.st-hide/.st-show-btn):
             // bottenpanelen .fs-controls skymde nedåtriktade vektorer i koordinat-
             // planets nedre del (placeringsregeln 2026-08-31).
+            const METODER = [['triangle', <span>Flytta <em>v</em>₂ till spetsen av <em>v</em>₁</span>], ['triangle2', <span>Flytta <em>v</em>₁ till spetsen av <em>v</em>₂</span>], ['parallelogram', 'Rita en parallellogram']];
             const sceneToggles = () => togglesOpen ? (
                 <div className="scene-toggles">
                     <button className="st-hide" onClick={() => setTogglesOpen(false)}
@@ -665,14 +722,19 @@
                             <path d="M6 12h12" />
                         </svg>
                     </button>
-                    <div className="st-title">Metod</div>
-                    {[['triangle', 'Triangelmetoden 2 → 1'], ['triangle2', 'Triangelmetoden 1 → 2'], ['parallelogram', 'Parallellogrammetoden']].map(([m, lbl]) => (
-                        <label key={m}>
-                            <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} />
-                            <span>{lbl}</span>
-                        </label>
-                    ))}
-                    <div className="st-title mt">Visa</div>
+                    {/* Metoden väljs i sidopanelen i normalläget och här i fullskärm. */}
+                    {isFullscreen && (
+                        <React.Fragment>
+                            <div className="st-title">Metod</div>
+                            {METODER.map(([m, lbl]) => (
+                                <label key={m}>
+                                    <input type="radio" name="method" checked={method === m} onChange={() => setMethod(m)} />
+                                    <span>{lbl}</span>
+                                </label>
+                            ))}
+                        </React.Fragment>
+                    )}
+                    <div className={isFullscreen ? 'st-title mt' : 'st-title'}>Visa</div>
                     <label>
                         <input type="checkbox" checked={show.grid} onChange={() => tShow('grid')} />
                         <span>Rutnät</span>
@@ -695,27 +757,21 @@
                         <React.Fragment>
                             <div className="st-title mt">Reglage</div>
                             <div className="st-sliders">
-                                <StSlider label="Vektor 1 — fart" value={v1.mag} min={MAG_MIN} max={MAG_MAX} step={0.1}
+                                <StSlider label="<em>v</em>₁, fart" value={v1.mag} min={MAG_MIN} max={MAG_MAX} step={0.1}
                                           unit="m/s" onChange={(x) => setV1((s) => ({ ...s, mag: x }))} />
-                                <StSlider label="Vektor 1 — riktning" value={v1.angle} min={0} max={360} step={1}
+                                <StSlider label="<em>v</em>₁, riktning" value={v1.angle} min={0} max={360} step={1}
                                           unit="°" decimals={0} onChange={(x) => setV1((s) => ({ ...s, angle: x }))} />
-                                <StSlider label="Vektor 2 — fart" value={v2.mag} min={MAG_MIN} max={MAG_MAX} step={0.1}
+                                <StSlider label="<em>v</em>₂, fart" value={v2.mag} min={MAG_MIN} max={MAG_MAX} step={0.1}
                                           unit="m/s" onChange={(x) => setV2((s) => ({ ...s, mag: x }))} />
-                                <StSlider label="Vektor 2 — riktning" value={v2.angle} min={0} max={360} step={1}
+                                <StSlider label="<em>v</em>₂, riktning" value={v2.angle} min={0} max={360} step={1}
                                           unit="°" decimals={0} onChange={(x) => setV2((s) => ({ ...s, angle: x }))} />
                             </div>
                         </React.Fragment>
                     )}
                     {isFullscreen && (
                         <div className="st-actions">
-                            <button className="btn-toggle" onClick={onStartReset} disabled={startResetDisabled}
-                                    style={{ opacity: startResetDisabled ? 0.45 : 1 }}>
-                                {startResetLabel}
-                            </button>
-                            <button className="btn-toggle" onClick={replay} disabled={method === 'none'}
-                                    style={{ opacity: method === 'none' ? 0.45 : 1 }}>
-                                ↻ Spela om
-                            </button>
+                            <button className="btn-toggle" onClick={runAnim}>{startLabel}</button>
+                            <button className="btn-toggle" onClick={borjaOm}>Börja om</button>
                         </div>
                     )}
                 </div>
@@ -736,49 +792,20 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Vektoraddition
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.2">Fysik nivå 1</a> / Vektoraddition
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Vektoraddition</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 780 }}>
-                            Lägg ihop två hastighetsvektorer på en yta. Ställ in varje vektors fart och riktning — med
-                            reglage, sifferfält eller genom att dra i pilspetsen — och addera dem geometriskt på två sätt:
-                            med <strong>triangelmetoden</strong> eller <strong>parallellogrammetoden</strong>. Båda ger samma
-                            resulterande vektor <em>v</em><sub>res</sub>.
+                            Lägg ihop två hastighetsvektorer. Dra i pilspetsarna eller använd reglagen, och tryck
+                            sedan på knappen <strong>Lägg ihop vektorerna</strong>. Då <strong>parallellförflyttas</strong> den
+                            ena vektorn, så att den börjar där den andra slutar. Den streckade pilen <em>v</em> är resultanten.
                         </p>
-
-                        {/* formelkort: komponentvis addition */}
-                        <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-end gap-x-10 gap-y-4">
-                            <div className="flex items-end gap-3">
-                                <div style={{ textAlign: 'center' }}>
-                                    <div className="flbl mb-1">Resultantens x-led</div>
-                                    <div className="fnum"><em>v</em><sub>res,x</sub></div>
-                                </div>
-                                <span style={{ color: 'var(--lab-ink-muted)', fontSize: 17 }}>=</span>
-                                <div className="fnum"><em>v</em><sub>1x</sub> + <em>v</em><sub>2x</sub></div>
-                            </div>
-                            <div className="flex items-end gap-3">
-                                <div style={{ textAlign: 'center' }}>
-                                    <div className="flbl mb-1">Resultantens y-led</div>
-                                    <div className="fnum"><em>v</em><sub>res,y</sub></div>
-                                </div>
-                                <span style={{ color: 'var(--lab-ink-muted)', fontSize: 17 }}>=</span>
-                                <div className="fnum"><em>v</em><sub>1y</sub> + <em>v</em><sub>2y</sub></div>
-                            </div>
-                            <div className="flex items-end gap-3">
-                                <div style={{ textAlign: 'center' }}>
-                                    <div className="flbl mb-1">Resultantens belopp</div>
-                                    <div className="fnum">|<em>v</em><sub>res</sub>|</div>
-                                </div>
-                                <span style={{ color: 'var(--lab-ink-muted)', fontSize: 17 }}>=</span>
-                                <div className="fnum">√(<em>v</em><sub>res,x</sub>² + <em>v</em><sub>res,y</sub>²)</div>
-                            </div>
-                        </div>
 
                         <main className="flex flex-col lg:flex-row gap-6">
                             {/* Scen */}
                             <div className="lg:w-3/5 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scene v1={v1} v2={v2} method={method} p={p} show={show} onDrag={drag} svgRef={svgRef} dragId={dragId} />
+                                    <Scene v1={v1} v2={v2} method={method} p={p} show={show} onDrag={drag} svgRef={svgRef} dragId={dragId} fs={smal ? 27 : 19} />
 
                                     {sceneToggles()}
 
@@ -794,12 +821,22 @@
                                             </svg>
                                         )}
                                     </button>
-                                    <div className="scene-hint">Dra i en pilspets för att ändra fart och riktning</div>
+                                    <div className="scene-hint">Dra i en pilspets för att ändra vektorn. 1 ruta = 1 m/s</div>
                                 </div>
                             </div>
 
                             {/* Kontroller */}
                             <div className="lg:w-2/5 order-2">
+                                <div className="mb-3">
+                                    <div className="flbl mb-2">Färdiga försök</div>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        {FORSOK.map(([namn, a, b]) => {
+                                            const vald = v1.mag === a[0] && v1.angle === a[1] && v2.mag === b[0] && v2.angle === b[1];
+                                            return <button key={namn} className={`btn-toggle ${vald ? 'active' : ''}`} aria-pressed={vald} onClick={() => valjForsok(a, b)}>{namn}</button>;
+                                        })}
+                                    </div>
+                                </div>
+
                                 {/* Vektor 1 */}
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flex items-center gap-2 mb-2">
@@ -828,41 +865,35 @@
                                     </Slider>
                                 </div>
 
-                                {/* Metodknappar */}
+                                {/* Metod och uppspelning */}
                                 <div className="mb-3">
-                                    <div className="flbl mb-2">Simulera additionen</div>
+                                    <div className="flbl mb-2">Metod</div>
                                     <div className="flex flex-col gap-2">
-                                        <button className={`btn-toggle ${method === 'triangle' ? 'active' : ''}`} onClick={() => setMethod('triangle')}>
-                                            Triangelmetoden 2 → 1
-                                        </button>
-                                        <button className={`btn-toggle ${method === 'triangle2' ? 'active' : ''}`} onClick={() => setMethod('triangle2')}>
-                                            Triangelmetoden 1 → 2
-                                        </button>
-                                        <button className={`btn-toggle ${method === 'parallelogram' ? 'active' : ''}`} onClick={() => setMethod('parallelogram')}>
-                                            Parallellogrammetoden
-                                        </button>
+                                        {METODER.map(([m, lbl]) => (
+                                            <button key={m} className={`btn-toggle ${method === m ? 'active' : ''}`} aria-pressed={method === m} onClick={() => setMethod(m)}>
+                                                {lbl}
+                                            </button>
+                                        ))}
                                         <div className="flex gap-2">
-                                            <button className="btn-toggle flex-1" onClick={onStartReset} disabled={startResetDisabled}
-                                                    style={{ opacity: startResetDisabled ? 0.45 : 1 }}>
-                                                {startResetLabel}
-                                            </button>
-                                            <button className="btn-toggle flex-1" onClick={replay} disabled={method === 'none'}
-                                                    style={{ opacity: method === 'none' ? 0.45 : 1 }}>
-                                                ↻ Spela om
-                                            </button>
+                                            {!isFullscreen && <button className="btn-toggle flex-1" style={{ borderColor: 'var(--lab-accent)', color: 'var(--lab-accent)' }} onClick={runAnim}>{startLabel}</button>}
+                                            {!isFullscreen && <button className="btn-toggle" onClick={borjaOm}>Börja om</button>}
                                         </div>
                                     </div>
                                 </div>
 
                                 {/* Resultat */}
                                 <div className="glass-card rounded-xl p-3">
-                                    <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>Resulterande vektor</h3>
+                                    <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>Resultanten</h3>
+                                    {p < 1 ? (
+                                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>Hur lång blir resultanten, och åt vilket håll pekar den? Gissa först och lägg sedan ihop vektorerna.</p>
+                                    ) : (<React.Fragment>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Belopp |<em>v</em><sub>res</sub>|" value={fmt(d.mag)} unit="m/s" accent />
-                                        <Readout label="Riktning" value={fmt(d.ang, 0)} unit="°" accent />
-                                        <Readout label="<em>v</em><sub>res,x</sub>" value={fmt(d.x)} unit="m/s" />
-                                        <Readout label="<em>v</em><sub>res,y</sub>" value={fmt(d.y)} unit="m/s" />
+                                        <Readout label="Storlek, <em>v</em>" value={fmt(d.mag)} unit="m/s" accent />
+                                        <Readout label="Riktning" value={d.mag > 0.05 ? fmt(d.ang, 0) + '°' : '–'} unit="" accent />
                                     </div>
+                                    <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>{forklaring()}</p>
+                                    <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>Riktningen räknas moturs från höger: 0° är åt höger, 90° uppåt och 180° åt vänster.</p>
+                                    </React.Fragment>)}
                                 </div>
                             </div>
                         </main>
@@ -870,31 +901,31 @@
                         {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-2 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>📐 Triangelmetoden</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Flytta den ena vektorn</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Parallellförflytta den ena vektorn så att dess <strong>start</strong> hamnar i den andras
-                                    <strong> spets</strong> (svans-mot-spets). Den resulterande vektorn går då från den första
-                                    vektorns start till den förflyttades spets — den <em>sluter triangeln</em>.
+                                    Parallellförflytta den ena vektorn så att den börjar i den andras spets. Pilen behåller
+                                    sin längd och sin riktning. Resultanten går från startpunkten till den flyttade
+                                    vektorns spets. Det spelar ingen roll vilken av vektorerna du flyttar.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>▱ Parallellogrammetoden</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Rita en parallellogram</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Låt båda vektorerna utgå från <strong>samma startpunkt</strong> och rita en parallellogram
-                                    med dem som sidor. Resultanten är då <strong>diagonalen</strong> från den gemensamma
-                                    startpunkten. Samma svar som triangelmetoden — bara ett annat sätt att rita.
+                                    Låt båda vektorerna utgå från samma startpunkt och rita en parallellogram med dem som
+                                    sidor. Resultanten är diagonalen från startpunkten. Det blir samma resultant, för
+                                    parallellogrammens övriga två sidor är just de parallellförflyttade vektorerna.
                                 </p>
                             </div>
                         </div>
 
                         <details className="glass-card rounded-xl p-4 mt-4">
                             <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>⚠️ Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Beloppen adderas: |<em>v</em><sub>res</sub>| = <em>v</em>₁ + <em>v</em>₂."</strong> Bara om vektorerna pekar åt exakt samma håll. Pekar de åt olika håll blir resultanten kortare — testa två motriktade vektorer.</li>
-                                <li><strong>"Det spelar roll vilken vektor man flyttar."</strong> Nej — <em>v</em>₁ + <em>v</em>₂ = <em>v</em>₂ + <em>v</em>₁. Triangel- och parallellogrammetoden ger alltid samma resultant.</li>
-                                <li><strong>"Vinkeln för resultanten är medelvärdet av de två vinklarna."</strong> Nej — riktningen beror på <em>båda</em> vektorernas längd. En lång och en kort vektor ger en resultant nära den långas riktning.</li>
+                                <li><strong>”3 m/s och 4 m/s blir alltid 7 m/s.”</strong> Bara när vektorerna har samma riktning. Annars blir resultanten mindre. Pröva att vrida den ena vektorn ett helt varv: storleken varierar mellan 1 m/s och 7 m/s.</li>
+                                <li><strong>”Det spelar roll vilken vektor man flyttar.”</strong> Nej, resultanten blir densamma. Jämför de två första metoderna.</li>
+                                <li><strong>”Resultanten pekar alltid mitt emellan vektorerna.”</strong> Bara när vektorerna är lika långa. Annars ligger den närmare den längre vektorns riktning.</li>
                             </ul>
                         </details>
                     </div>

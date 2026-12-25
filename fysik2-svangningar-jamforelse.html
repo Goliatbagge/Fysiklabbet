@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jämförelse av svängningar — Fysiklabbet</title>
-    <meta name="description" content="Sinusrörelse, amplitud, periodtid och frekvens.">
+    <meta name="description" content="En vikt i en fjäder, en plan pendel och en konisk pendel svänger med samma periodtid. Se att utslaget följer samma sinuskurva för alla tre.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-svangningar-jamforelse.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Jämförelse av svängningar — Fysik nivå 2">
-    <meta property="og:description" content="Sinusrörelse, amplitud, periodtid och frekvens.">
+    <meta property="og:description" content="En vikt i en fjäder, en plan pendel och en konisk pendel svänger med samma periodtid. Se att utslaget följer samma sinuskurva för alla tre.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-svangningar-jamforelse.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Jämförelse av svängningar — Fysik nivå 2">
-    <meta name="twitter:description" content="Sinusrörelse, amplitud, periodtid och frekvens.">
+    <meta name="twitter:description" content="En vikt i en fjäder, en plan pendel och en konisk pendel svänger med samma periodtid. Se att utslaget följer samma sinuskurva för alla tre.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -28,110 +28,30 @@
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
     <style>
         html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
         html.embed-mode #fb-feedback-widget { display: none !important; }
-        html.embed-mode .min-h-screen { min-height: 0 !important; }
-        .dark-container {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(200, 50, 74, 0.15);
-        }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(200, 50, 74, 0.5);
-        }
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: linear-gradient(to right, #0ea5e9 0%, #0ea5e9 var(--progress, 50%), #1e293b var(--progress, 50%), #1e293b 100%);
-            border-radius: 8px;
-            height: 8px;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(200, 50, 74, 0.6);
-        }
-        input[type="range"]::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
-            cursor: pointer;
-            border: none;
-            box-shadow: 0 0 12px rgba(200, 50, 74, 0.6);
-        }
-
-        /* Fullskärm: centrera scenen och begränsa panelernas höjd */
-        body.lab-sim .scene-wrap.sv-scene:fullscreen {
-            display: flex !important; align-items: center; justify-content: center;
-        }
-        body.lab-sim .scene-wrap.sv-scene:-webkit-full-screen {
-            display: flex !important; align-items: center; justify-content: center;
-        }
-        body.lab-sim .sv-scene:fullscreen .sv-panel svg { max-height: calc(100vh - 80px); }
-        body.lab-sim .sv-scene:-webkit-full-screen .sv-panel svg { max-height: calc(100vh - 80px); }
-
-        /* Scen-overlay-kontroller (visas endast i fullskärm) */
-        .scene-toggles {
-            position: absolute; top: 14px; right: 14px; z-index: 12;
-            background: rgba(243,238,228,0.92);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 8px 12px;
-            display: flex; flex-direction: column; gap: 3px;
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-        }
-        .scene-toggles .st-title {
-            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
-        }
-        .scene-toggles .st-actions { display: flex; flex-direction: column; gap: 7px; }
-        .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
-        .btn-toggle {
-            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .btn-toggle.active {
-            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
-            border-color: var(--lab-ink, #0f1620);
-        }
-
-        /* Direkt synlig glidare uppe till vänster i fullskärm */
-        .fs-sliders {
-            position: absolute; top: 64px; left: 14px; z-index: 6;
-            width: 300px; max-width: 44vw;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 11px 13px; color: var(--lab-ink, #0f1620);
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-        }
-        .fs-sliders .fs-sl-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-        .fs-sliders .fs-sl-row input[type="range"] { flex: 1; }
-        .fs-sliders .fs-sl-value { font-family: var(--lab-font-mono, monospace); white-space: nowrap; }
+        /* Simuleringen är samma motor som i genomgången (minisim.js), här
+           i full bredd. */
+        .stor-sim .minisim-card.ms-bred { max-width: 880px; margin: 0 auto; }
+        /* Sidans generella reglagestil (styles-laborans-sim.css) ska inte ta
+           över simuleringens egna glidare. */
+        body.lab-sim .stor-sim input.minisim-slider { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: #d8cdb8; }
+        body.lab-sim .stor-sim input.minisim-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #c95f26; border: 2px solid #f9f5ec; box-shadow: 0 0 0 1px #c95f26; cursor: pointer; }
+        body.lab-sim .stor-sim input.minisim-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #c95f26; border: 2px solid #f9f5ec; cursor: pointer; }
+        .stor-sim .minisim-card:not(:fullscreen) .ms-kv-svg { max-width: none !important; width: 100%; }
+        .stor-sim .minisim-controls, .stor-sim .minisim-slider-row { font-size: 15px; }
+        .sim-forklaring { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 880px; margin: 28px auto 0; }
+        .sim-forklaring section { background: #fdfaf3; border: 1px solid #ddd3c0; border-radius: 6px; padding: 14px 16px; }
+        .sim-forklaring h2 { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 16px; color: var(--lab-ink); margin: 0 0 6px; }
+        .sim-forklaring p { color: var(--lab-ink-soft); font-size: 15px; line-height: 1.55; margin: 0; }
     </style>
 </head>
 <body class="lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -201,541 +121,28 @@
             </nav>
         </div>
     </div>
-
-    <main class="dark-container min-h-screen">
-        <div id="root"></div>
+    <main class="min-h-screen dark-container px-4 md:px-8 pb-12" style="font-family: 'DM Sans', sans-serif;">
+        <div class="max-w-7xl mx-auto pt-6">
+            <div class="breadcrumb mb-4" style="font-size: 13px;">
+                <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.3">Fysik nivå 2</a> / Jämförelse av svängningar
+            </div>
+            <h1 class="text-3xl md:text-4xl font-black tracking-tight" style="color: var(--lab-ink);">Jämförelse av svängningar</h1>
+            <p class="mt-2 mb-5" style="color: var(--lab-ink-soft); max-width: 860px;">En vikt svänger upp och ned i en fjäder. En kula svänger fram och tillbaka i ett snöre (plan pendel), och en annan kula går runt i en vågrät cirkel (konisk pendel). Alla tre har samma periodtid <em>T</em>. Grafen visar utslaget: hur långt från mitten vikten eller kulan är, med tecken. För den koniska pendeln räknas bara avståndet i sidled. De tre kurvorna ligger på varandra. Kryssa i rutan och se den koniska pendeln rakt från sidan: då ser den ut precis som den plana pendeln.</p>
+            <div class="stor-sim">
+                <div class="lab-minisim" data-minisim-src="dHlwOiBzdmFuZ25pbmdzamFtZm9yZWxzZQ=="></div>
+            </div>
+            <div class="sim-forklaring">
+                <section><h2>Vikten i fjädern</h2><p>Den resulterande kraften på vikten är proportionell mot utslaget och riktad mot jämviktsläget. Därför är svängningen <a class="underline" href="katalog.html?id=fy2-2.3">harmonisk</a>, och utslaget följer en sinuskurva.</p></section>
+                <section><h2>Den plana pendeln</h2><p>Här svänger kulan bara 12° åt vardera hållet. Då är svängningen nästan harmonisk. Är utslagen stora stämmer det inte längre. Mer om det i <a class="underline" href="katalog.html?id=fy2-2.5">Plan matematisk pendel</a>.</p></section>
+                <section><h2>Den koniska pendeln</h2><p>Kulan i en <a class="underline" href="katalog.html?id=fy2-1.7">konisk pendel</a> svänger inte. Den går runt i en cirkel med konstant fart. Men sedd rakt från sidan rör den sig fram och tillbaka som i en harmonisk svängning. En harmonisk svängning är alltså en cirkelrörelse sedd från sidan.</p></section>
+            </div>
+            <p class="mt-6" style="color: var(--lab-ink-soft); max-width: 860px; font-size: 15px;">
+                Teorin finns i genomgången <a class="underline" href="katalog.html?id=fy2-2.3">Harmonisk svängning</a>.
+            </p>
+        </div>
     </main>
-
-    <script type="text/babel">
-        const { useState, useEffect, useRef } = React;
-
-        // KaTeX-komponent för att rendera matematiska formler
-        const Katex = ({ math, displayMode = true }) => {
-            const containerRef = useRef(null);
-
-            useEffect(() => {
-                if (containerRef.current && window.katex) {
-                    try {
-                        window.katex.render(math, containerRef.current, {
-                            displayMode: displayMode,
-                            throwOnError: false
-                        });
-                    } catch (e) {
-                        containerRef.current.textContent = math;
-                    }
-                }
-            }, [math, displayMode]);
-
-            return <span ref={containerRef} />;
-        };
-
-        const formatNumber = (num, decimals = 2) => {
-            return num.toFixed(decimals).replace('.', ',');
-        };
-
-        // Harmonisk svängning (fjäderpendel)
-        const HarmonicOscillation = ({ time, period, amplitude }) => {
-            const omega = (2 * Math.PI) / period;
-            const y = amplitude * Math.cos(omega * time);
-
-            const centerY = 150;
-            const bobY = centerY + y * 100;
-
-            // Fjäder-zigzag
-            const springCoils = 8;
-            const springTop = 30;
-            const springBottom = bobY - 15;
-            const springHeight = springBottom - springTop;
-            const coilHeight = springHeight / springCoils;
-
-            let springPath = `M 100 ${springTop}`;
-            for (let i = 0; i < springCoils; i++) {
-                const yPos = springTop + i * coilHeight;
-                const xOffset = (i % 2 === 0) ? 15 : -15;
-                springPath += ` L ${100 + xOffset} ${yPos + coilHeight / 2}`;
-            }
-            springPath += ` L 100 ${springBottom}`;
-
-            return (
-                <svg viewBox="0 0 200 300" className="w-full h-full">
-                    {/* Bakgrund */}
-                    <rect x="0" y="0" width="200" height="300" fill="#f3eee4" rx="8" />
-
-                    {/* Tak */}
-                    <rect x="60" y="20" width="80" height="10" fill="#475569" rx="2" />
-
-                    {/* Fjäder */}
-                    <path
-                        d={springPath}
-                        fill="none"
-                        stroke="#0f1620"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    />
-
-                    {/* Kula */}
-                    <circle
-                        cx="100"
-                        cy={bobY}
-                        r="20"
-                        fill="#f59e0b"
-                        style={{ filter: 'drop-shadow(0 0 10px rgba(245, 158, 11, 0.5))' }}
-                    />
-
-                    {/* Jämviktsläge */}
-                    <line x1="60" y1={centerY} x2="140" y2={centerY} stroke="#22c55e" strokeWidth="1" strokeDasharray="5 5" opacity="0.5" />
-
-                    {/* Etikett */}
-                    <text x="100" y="285" fill="#5a6170" fontSize="12" textAnchor="middle" fontFamily="Poppins">
-                        Harmonisk svängning
-                    </text>
-                </svg>
-            );
-        };
-
-        // Plan pendel (matematisk pendel)
-        const PlanePendulum = ({ time, period, amplitude }) => {
-            const omega = (2 * Math.PI) / period;
-            // Negativ cos så pendeln startar längst till vänster
-            const theta = -amplitude * Math.cos(omega * time);
-
-            const pivotX = 100;
-            const pivotY = 30;
-            const length = 150;
-
-            const bobX = pivotX + length * Math.sin(theta);
-            const bobY = pivotY + length * Math.cos(theta);
-
-            return (
-                <svg viewBox="0 0 200 300" className="w-full h-full">
-                    {/* Bakgrund */}
-                    <rect x="0" y="0" width="200" height="300" fill="#f3eee4" rx="8" />
-
-                    {/* Tak */}
-                    <rect x="60" y="20" width="80" height="10" fill="#475569" rx="2" />
-
-                    {/* Upphängningspunkt */}
-                    <circle cx={pivotX} cy={pivotY} r="5" fill="#64748b" />
-
-                    {/* Snöre */}
-                    <line
-                        x1={pivotX}
-                        y1={pivotY}
-                        x2={bobX}
-                        y2={bobY}
-                        stroke="#0f1620"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                    />
-
-                    {/* Kula */}
-                    <circle
-                        cx={bobX}
-                        cy={bobY}
-                        r="20"
-                        fill="#ec4899"
-                        style={{ filter: 'drop-shadow(0 0 10px rgba(236, 72, 153, 0.5))' }}
-                    />
-
-                    {/* Jämviktsläge (vertikal linje) */}
-                    <line x1={pivotX} y1={pivotY} x2={pivotX} y2={pivotY + length} stroke="#22c55e" strokeWidth="1" strokeDasharray="5 5" opacity="0.5" />
-
-                    {/* Etikett */}
-                    <text x="100" y="285" fill="#5a6170" fontSize="12" textAnchor="middle" fontFamily="Poppins">
-                        Plan pendel
-                    </text>
-                </svg>
-            );
-        };
-
-        // Konisk pendel (3D)
-        const ConicalPendulum = ({ time, period, amplitude }) => {
-            const omega = (2 * Math.PI) / period;
-            // Fasförskjutning så pendeln startar längst till vänster (synkad med plan pendel)
-            const phi = omega * time - Math.PI / 2;
-            const theta = amplitude; // Konstant vinkel från vertikalen
-
-            const pivotX = 100;
-            const pivotY = 30;
-            const length = 130;
-
-            // 3D till 2D projektion (isometrisk-liknande)
-            const bobX = pivotX + length * Math.sin(theta) * Math.sin(phi);
-            const bobY = pivotY + length * Math.cos(theta);
-            const bobZ = length * Math.sin(theta) * Math.cos(phi); // Djup
-
-            // Skala kulan baserat på djup för 3D-effekt
-            const scale = 1 + bobZ / 400;
-            const bobRadius = 18 * scale;
-
-            // Ellips för banan (projicerad cirkel)
-            const ellipseRx = length * Math.sin(theta);
-            const ellipseRy = ellipseRx * 0.3; // Komprimerad för 3D-effekt
-            const ellipseCy = pivotY + length * Math.cos(theta);
-
-            // Bestäm om kulan är framför eller bakom (för rendering order)
-            const isFront = bobZ > 0;
-
-            return (
-                <svg viewBox="0 0 200 300" className="w-full h-full">
-                    {/* Bakgrund */}
-                    <rect x="0" y="0" width="200" height="300" fill="#f3eee4" rx="8" />
-
-                    {/* Tak */}
-                    <rect x="60" y="20" width="80" height="10" fill="#475569" rx="2" />
-
-                    {/* Upphängningspunkt */}
-                    <circle cx={pivotX} cy={pivotY} r="5" fill="#64748b" />
-
-                    {/* Cirkulär bana (ellips i perspektiv) - bakre del */}
-                    <ellipse
-                        cx={pivotX}
-                        cy={ellipseCy}
-                        rx={ellipseRx}
-                        ry={ellipseRy}
-                        fill="none"
-                        stroke="#22c55e"
-                        strokeWidth="1"
-                        strokeDasharray="5 5"
-                        opacity="0.3"
-                    />
-
-                    {/* Snöre och kula - renderingsordning beror på djup */}
-                    {!isFront && (
-                        <>
-                            {/* Kula (bakom) */}
-                            <circle
-                                cx={bobX}
-                                cy={bobY}
-                                r={bobRadius}
-                                fill="#8b5cf6"
-                                opacity="0.7"
-                                style={{ filter: 'drop-shadow(0 0 8px rgba(139, 92, 246, 0.3))' }}
-                            />
-                            {/* Snöre */}
-                            <line
-                                x1={pivotX}
-                                y1={pivotY}
-                                x2={bobX}
-                                y2={bobY}
-                                stroke="#0f1620"
-                                strokeWidth="2"
-                                strokeLinecap="round"
-                                opacity="0.7"
-                            />
-                        </>
-                    )}
-
-                    {isFront && (
-                        <>
-                            {/* Snöre */}
-                            <line
-                                x1={pivotX}
-                                y1={pivotY}
-                                x2={bobX}
-                                y2={bobY}
-                                stroke="#0f1620"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                            />
-                            {/* Kula (framför) */}
-                            <circle
-                                cx={bobX}
-                                cy={bobY}
-                                r={bobRadius}
-                                fill="#8b5cf6"
-                                style={{ filter: 'drop-shadow(0 0 10px rgba(139, 92, 246, 0.5))' }}
-                            />
-                        </>
-                    )}
-
-                    {/* Vertikal referenslinje */}
-                    <line x1={pivotX} y1={pivotY} x2={pivotX} y2={pivotY + length} stroke="#22c55e" strokeWidth="1" strokeDasharray="3 3" opacity="0.3" />
-
-                    {/* Etikett */}
-                    <text x="100" y="285" fill="#5a6170" fontSize="12" textAnchor="middle" fontFamily="Poppins">
-                        Konisk pendel
-                    </text>
-                </svg>
-            );
-        };
-
-        const App = () => {
-            const [time, setTime] = useState(0);
-            const [period, setPeriod] = useState(2.0);
-            const [isPaused, setIsPaused] = useState(false);
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const animationRef = useRef(null);
-            const lastTimeRef = useRef(performance.now());
-            const sceneWrapRef = useRef(null);
-
-            // Fullskärm
-            useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
-            }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
-            };
-
-            useEffect(() => {
-                const animate = (currentTime) => {
-                    if (!isPaused) {
-                        const deltaTime = (currentTime - lastTimeRef.current) / 1000;
-                        lastTimeRef.current = currentTime;
-                        setTime(prev => prev + deltaTime);
-                    } else {
-                        lastTimeRef.current = currentTime;
-                    }
-                    animationRef.current = requestAnimationFrame(animate);
-                };
-
-                animationRef.current = requestAnimationFrame(animate);
-
-                return () => {
-                    if (animationRef.current) {
-                        cancelAnimationFrame(animationRef.current);
-                    }
-                };
-            }, [isPaused]);
-
-            const handleSliderStyle = (value, min, max) => {
-                const progress = ((value - min) / (max - min)) * 100;
-                return { '--progress': `${progress}%` };
-            };
-
-            const resetSimulation = () => {
-                setTime(0);
-                lastTimeRef.current = performance.now();
-            };
-
-            // Amplitud för varje typ
-            const harmonicAmplitude = 0.8; // Normaliserad
-            const pendulumAmplitude = 0.4; // Radianer (~23 grader)
-            const conicalAmplitude = 0.35; // Radianer (~20 grader från vertikalen)
-
-            return (
-                <div className="min-h-screen flex flex-col items-center py-8 px-4 gap-6 max-w-6xl mx-auto">
-
-                    {/* Header */}
-                    <header className="text-center space-y-3">
-                        <nav className="text-sm text-slate-500 mb-2">
-                            <a href="index.html" className="hover:text-cyan-400">Hem</a>
-                            <span className="mx-2">/</span>
-                            <a href="fysik2.html" className="hover:text-cyan-400">Fysik nivå 2</a>
-                            <span className="mx-2">/</span>
-                            <span className="text-slate-400">Jämförelse av svängningar</span>
-                        </nav>
-                        <h1 className="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 tracking-tight glow-text">
-                            Jämförelse av svängningar
-                        </h1>
-                        <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                            Tre typer av svängningsrörelse med samma periodtid. Observera likheterna och skillnaderna!
-                        </p>
-                    </header>
-
-                    {/* Tre simuleringar bredvid varandra (fullskärmsscen) */}
-                    <div className="scene-wrap sv-scene w-full" data-theme="ljusPapper" ref={sceneWrapRef}
-                         style={{ userSelect: 'none' }}>
-                        <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                            {isFullscreen ? (
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                                </svg>
-                            ) : (
-                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                                </svg>
-                            )}
-                        </button>
-                        {isFullscreen && (
-                            <div className="scene-toggles">
-                                <div className="st-title">Styrning</div>
-                                <div className="st-actions">
-                                    <button className={isPaused ? 'btn-toggle active' : 'btn-toggle'}
-                                            onClick={() => setIsPaused(prev => !prev)}>
-                                        {isPaused ? 'Starta' : 'Pausa'}
-                                    </button>
-                                    <button className="btn-toggle" onClick={resetSimulation}>Återställ</button>
-                                </div>
-                            </div>
-                        )}
-                        {isFullscreen && (
-                            <div className="fs-sliders">
-                                <div className="fs-sl-row">
-                                    <span>Periodtid (<em>T</em>)</span>
-                                    <input
-                                        type="range"
-                                        min="0.5"
-                                        max="4"
-                                        step="0.1"
-                                        value={period}
-                                        onChange={(e) => setPeriod(parseFloat(e.target.value))}
-                                        style={handleSliderStyle(period, 0.5, 4)}
-                                    />
-                                    <span className="fs-sl-value">{formatNumber(period)} s</span>
-                                </div>
-                            </div>
-                        )}
-                        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-4 p-3">
-                            <div className="glass-card rounded-2xl p-4 sv-panel">
-                                <HarmonicOscillation
-                                    time={time}
-                                    period={period}
-                                    amplitude={harmonicAmplitude}
-                                />
-                            </div>
-                            <div className="glass-card rounded-2xl p-4 sv-panel">
-                                <PlanePendulum
-                                    time={time}
-                                    period={period}
-                                    amplitude={pendulumAmplitude}
-                                />
-                            </div>
-                            <div className="glass-card rounded-2xl p-4 sv-panel">
-                                <ConicalPendulum
-                                    time={time}
-                                    period={period}
-                                    amplitude={conicalAmplitude}
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Kontroller */}
-                    <div className="w-full max-w-xl glass-card rounded-2xl p-6">
-                        <div className="space-y-6">
-                            {/* Periodtid */}
-                            <div>
-                                <div className="flex justify-between items-center mb-2">
-                                    <label className="text-slate-300">Periodtid (<em>T</em>)</label>
-                                    <span className="font-mono text-cyan-400 bg-slate-800 px-3 py-1 rounded">
-                                        {formatNumber(period)} s
-                                    </span>
-                                </div>
-                                <input
-                                    type="range"
-                                    min="0.5"
-                                    max="4"
-                                    step="0.1"
-                                    value={period}
-                                    onChange={(e) => setPeriod(parseFloat(e.target.value))}
-                                    className="w-full cursor-pointer"
-                                    style={handleSliderStyle(period, 0.5, 4)}
-                                />
-                            </div>
-
-                            {/* Knappar */}
-                            <div className="flex gap-4">
-                                <button
-                                    onClick={() => setIsPaused(prev => !prev)}
-                                    className={`flex-1 px-6 py-3 rounded-xl font-bold transition-all ${
-                                        isPaused
-                                            ? 'bg-green-500 text-white hover:bg-green-600'
-                                            : 'bg-orange-500 text-white hover:bg-orange-600'
-                                    }`}
-                                >
-                                    {isPaused ? '▶ Starta' : '⏸ Pausa'}
-                                </button>
-                                <button
-                                    onClick={resetSimulation}
-                                    className="flex-1 px-6 py-3 rounded-xl font-bold bg-slate-700 text-white hover:bg-slate-600 transition-all"
-                                >
-                                    ↺ Återställ
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Förklaring */}
-                    <div className="w-full glass-card p-6 rounded-2xl">
-                        <h2 className="text-xl font-bold text-slate-200 mb-4">Om svängningstyperna</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div className="p-4 bg-slate-800/50 rounded-xl border-l-4 border-amber-500">
-                                <h3 className="text-amber-400 font-semibold mb-2">Harmonisk svängning</h3>
-                                <p className="text-slate-400 text-sm">
-                                    En massa fäst i en fjäder oscillerar upp och ned. Rörelsen beskrivs av
-                                    <em> y</em> = <em>A</em> cos(<em>ωt</em>). Kraften är proportionell mot
-                                    utslaget från jämviktsläget.
-                                </p>
-                            </div>
-                            <div className="p-4 bg-slate-800/50 rounded-xl border-l-4 border-pink-500">
-                                <h3 className="text-pink-400 font-semibold mb-2">Plan pendel</h3>
-                                <p className="text-slate-400 text-sm">
-                                    En matematisk pendel svänger i ett vertikalt plan. För små utslag är
-                                    rörelsen approximativt harmonisk. Periodtiden beror på längden och
-                                    tyngdaccelerationen.
-                                </p>
-                            </div>
-                            <div className="p-4 bg-slate-800/50 rounded-xl border-l-4 border-violet-500">
-                                <h3 className="text-violet-400 font-semibold mb-2">Konisk pendel</h3>
-                                <p className="text-slate-400 text-sm">
-                                    Pendelkulan rör sig i en horisontell cirkel medan snöret bildar en kon.
-                                    Detta är <strong>inte</strong> en harmonisk svängning, utan en likformig
-                                    cirkelrörelse i horisontalplanet.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Formler */}
-                    <div className="w-full glass-card p-6 rounded-2xl">
-                        <h2 className="text-xl font-bold text-slate-200 mb-4">Periodtidsformler</h2>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                            <div className="p-5 bg-slate-800/50 rounded-xl">
-                                <div className="text-amber-400 text-sm mb-3">Fjäderpendel</div>
-                                <div className="text-slate-200">
-                                    <Katex math="T = 2\pi\sqrt{\frac{m}{k}}" />
-                                </div>
-                            </div>
-                            <div className="p-5 bg-slate-800/50 rounded-xl">
-                                <div className="text-pink-400 text-sm mb-3">Plan pendel</div>
-                                <div className="text-slate-200">
-                                    <Katex math="T = 2\pi\sqrt{\frac{l}{g}}" />
-                                </div>
-                            </div>
-                            <div className="p-5 bg-slate-800/50 rounded-xl">
-                                <div className="text-violet-400 text-sm mb-3">Konisk pendel</div>
-                                <div className="text-slate-200">
-                                    <Katex math="T = 2\pi\sqrt{\frac{l \cdot \cos\alpha}{g}}" />
-                                </div>
-                            </div>
-                        </div>
-                        <p className="text-slate-500 text-sm mt-4 text-center">
-                            där <Katex math="m" displayMode={false} /> = massa,{' '}
-                            <Katex math="k" displayMode={false} /> = fjäderkonstant,{' '}
-                            <Katex math="l" displayMode={false} /> = pendellängd,{' '}
-                            <Katex math="g" displayMode={false} /> = tyngdacceleration,{' '}
-                            <Katex math="\alpha" displayMode={false} /> = vinkel från vertikalen
-                        </p>
-                    </div>
-                </div>
-            );
-        };
-
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
-    </script>
+    <script src="minisim.js"></script>
+    <script>window.FYSIKMINISIM && window.FYSIKMINISIM.mountAll(document.querySelector('.stor-sim'));</script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>
     <script src="data/katalog.js"></script>

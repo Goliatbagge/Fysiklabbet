@@ -513,11 +513,11 @@
             { id: 'treBukar', namn: 'Tre bukar', lage: 'sinus', slut: 'fast', f: 3.0, fart: 1,
               text: 'Tre gånger grundtonens frekvens ger tre bukar. Våglängden blir en tredjedel av 2l, så tre halva våglängder ryms precis på snöret.' },
             { id: 'mellan', namn: 'Mellan två resonanser', lage: 'sinus', slut: 'fast', f: 1.5, fart: 0.25,
-              text: 'Tur och retur tar 1,5 periodtider. Ekot kommer tillbaka som en dal precis när vågmaskinen gör en topp, och de tar nästan ut varandra. Snöret rör sig knappt.' },
+              text: 'Tur och retur tar 1,5 periodtider. När ekot av en topp har kommit tillbaka och vänts vid vågmaskinen gör vågmaskinen en dal, och de tar nästan ut varandra. Snöret rör sig knappt.' },
             { id: 'enPuls', namn: 'En puls studsar', lage: 'puls', slut: 'fast', f: 1.0, fart: 0.25, skicka: true,
               text: 'Ett enda vågberg går mot klämman och kommer tillbaka som en vågdal. Vågmaskinen står still och fungerar som en fast ände, så pulsen vänds igen och studsar fram och tillbaka.' },
             { id: 'losAnde', namn: 'Grundton med lös ände', lage: 'sinus', slut: 'los', f: 0.5, fart: 0.25,
-              text: 'Med lös ände vänds ekot bara vid vågmaskinen. Då behövs en halv periodtid extra, och i grundtonen ryms bara en fjärdedels våglängd på snöret: halva frekvensen jämfört med fast ände.' },
+              text: 'Med lös ände vänds ekot bara vid vågmaskinen. I grundtonen tar en tur och retur därför en halv periodtid i stället för en hel, och bara en fjärdedels våglängd ryms på snöret. Frekvensen blir hälften så hög som med fast ände.' },
         ];
 
         // Testa dig själv
@@ -1127,7 +1127,7 @@
 
             // ── Scenen ──────────────────────────────────────────────────
             const vbExtra = isFullscreen && togglesOpen && window.innerWidth > 600 ? 300 : 0;
-            const XS = X(l);
+            const XS = X(l), smal = window.innerWidth <= 600;
             const Scen = () => (
                 <svg ref={svgRef} viewBox={`0 0 ${VBW + vbExtra} ${VBH}`} xmlns="http://www.w3.org/2000/svg"
                      fontFamily="Poppins, system-ui, sans-serif" role="img"
@@ -1165,8 +1165,8 @@
                         <g>
                             <line x1={X0} y1={YUPP} x2={XS} y2={YUPP} stroke="#b9b0a0" strokeWidth="1" strokeDasharray="2 5" />
                             <line x1={X0} y1={YNED} x2={XS} y2={YNED} stroke="#b9b0a0" strokeWidth="1" strokeDasharray="2 5" />
-                            <text x={X0 + 22} y={YUPP - 20} fontSize="15" fill="#5a6170">{tr('vågberg följs här')}</text>
-                            <text x={X0 + 22} y={YNED + 28} fontSize="15" fill="#5a6170">{tr('vågdal följs här')}</text>
+                            <text x={X0 + 22} y={YUPP - 20} fontSize={smal ? 28 : 15} fill="#5a6170">{tr('vågberg följs här')}</text>
+                            <text x={X0 + 22} y={YNED + (smal ? -10 : 28)} fontSize={smal ? 28 : 15} fill="#5a6170">{tr('vågdal följs här')}</text>
                         </g>
                     )}
 
@@ -1183,8 +1183,8 @@
                         <line x1={X0 + 9} y1={MY} x2={XS - 9} y2={MY} stroke="#5a6170" strokeWidth="1.1" />
                         <polygon points={`${X0 + 1},${MY} ${X0 + 10},${MY - 4} ${X0 + 10},${MY + 4}`} fill="#5a6170" />
                         <polygon points={`${XS - 1},${MY} ${XS - 10},${MY - 4} ${XS - 10},${MY + 4}`} fill="#5a6170" />
-                        <rect x={(X0 + XS) / 2 - 58} y={MY - 10} width="116" height="20" fill="#ece3d2" />
-                        <text x={(X0 + XS) / 2} y={MY + 5.5} textAnchor="middle" fontSize="16" fill="#2c3440">
+                        <rect x={(X0 + XS) / 2 - (smal ? 95 : 58)} y={MY - (smal ? 16 : 10)} width={smal ? 190 : 116} height={smal ? 28 : 20} fill="#ece3d2" />
+                        <text x={(X0 + XS) / 2} y={MY + (smal ? 8 : 5.5)} textAnchor="middle" fontSize={smal ? 28 : 16} fill="#2c3440">
                             <tspan fontStyle="italic">l</tspan> = {fmt(l, 2)} m
                         </text>
                     </g>
@@ -1295,7 +1295,7 @@
                             {k === 0 ? '0' : <React.Fragment>{k > 1 ? k : ''}<tspan fontStyle="italic">T</tspan></React.Fragment>}
                         </text>}
                     </g>);
-                    if (slut === 'los' && (k + 0.5) * T <= tMax) {
+                    if (slut === 'los' && lage === 'sinus' && (k + 0.5) * T <= tMax) {
                         const xd = tx((k + 0.5) * T);
                         ticks.push(<g key={'d' + k}>
                             <line x1={xd} y1={66} x2={xd} y2={84} stroke={COL.vanster} strokeWidth="2" />
@@ -1415,7 +1415,12 @@
                 if (iTakt && slut === 'fast') return <span>
                     Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong>, lika lång tid som <strong>{nBukar} {nBukar === 1 ? 'periodtid' : 'periodtider'}</strong>.
                     När ekot från {ord} 1 kommer tillbaka skickar vågmaskinen ut {ord} {nBukar + 1}, och de lägger sig
-                    ovanpå varandra. Så blir det varje varv: vågen växer till en <strong>stående våg med {nBukar} {nBukar === 1 ? 'buk' : 'bukar'}</strong>.</span>;
+                    ovanpå varandra. {lage === 'pulser'
+                        ? <span>Så blir det varje varv, och pulserna växer. När vågmaskinen i stället svänger hela tiden med samma frekvens blir det en <strong>stående våg med {nBukar} {nBukar === 1 ? 'buk' : 'bukar'}</strong>.</span>
+                        : <span>Så blir det varje varv: vågen växer till en <strong>stående våg med {nBukar} {nBukar === 1 ? 'buk' : 'bukar'}</strong>.</span>}</span>;
+                if (iTakt && lage === 'pulser') return <span>
+                    Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong> = {fmt(kvot, 2)} periodtider. Med lös ände vänds pulsen bara en gång per varv.
+                    Efter ett varv är den en vågdal mitt emellan två nya pulser. Efter två varv är den ett vågberg igen och lägger sig ovanpå en ny puls.</span>;
                 if (iTakt) return <span>
                     Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong> = {fmt(kvot, 2)} periodtider. Med lös ände vänds ekot bara en gång per varv,
                     så det kommer tillbaka som en vågdal precis när vågmaskinen gör en dal. De förstärker varandra:
@@ -1424,14 +1429,15 @@
                 const felTxt = Math.abs(dTakt) > 0.45 ? 'en halv periodtid fel' : proc + ' % av en periodtid' + (dTakt > 0 ? ' för sent' : ' för tidigt');
                 return <span>
                     Tur och retur tar <IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <strong>{fmt(tRT, 2)} s</strong> = {fmt(kvot, 2)} periodtider. Ekot kommer {felTxt}, så de nya vågorna hamnar {Math.abs(dTakt) > 0.35 ? 'nästan mitt emot' : 'en bit ifrån'} de gamla
-                    och {Math.abs(dTakt) > 0.35 ? 'tar ut dem' : 'förstärker dem bara delvis'}. Ingen stående våg byggs upp.</span>;
+                    och {Math.abs(dTakt) > 0.35 ? 'tar ut dem' : 'förstärker dem bara delvis'}. {lage === 'pulser' ? 'Pulserna växer inte lika mycket som när ekot kommer i takt.'
+                        : Math.abs(dTakt) < 0.1 ? 'Den stående vågen blir mindre än när ekot kommer exakt i takt.' : 'Ingen kraftig stående våg byggs upp.'}</span>;
             };
 
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Så uppstår en stående våg
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.9">Fysik nivå 2</a> / Så uppstår en stående våg
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Så uppstår en stående våg</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
@@ -1512,7 +1518,7 @@
                                         <TaktPanel />
                                         <div className="flex gap-3 text-xs mb-2" style={{ color: 'var(--lab-ink-muted)' }}>
                                             <span><span style={{ color: '#c0392b', fontWeight: 700 }}>▼</span> vågmaskinen skickar ut en {lage === 'pulser' ? 'puls' : 'topp'}</span>
-                                            {slut === 'los' && <span><span style={{ color: COL.vanster, fontWeight: 700 }}>▲</span> vågmaskinen gör en dal</span>}
+                                            {slut === 'los' && lage === 'sinus' && <span><span style={{ color: COL.vanster, fontWeight: 700 }}>▲</span> vågmaskinen gör en dal</span>}
                                         </div>
                                         <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>{taktText()}</p>
                                 </div>
@@ -1541,7 +1547,7 @@
                                         </svg>
                                         <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>
                                             Det största utslaget på snöret under den senaste periodtiden. I takt växer det varv för varv tills dämpningen tar
-                                            lika mycket energi som vågmaskinen tillför. Ur takt blir det aldrig mycket större än vågmaskinens eget utslag.
+                                            lika mycket energi som vågmaskinen tillför. Långt från takt blir det aldrig mycket större än vågmaskinens eget utslag.
                                         </p>
                                     </div>
                                 </div>
@@ -1720,7 +1726,7 @@
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Från takt till <em>l</em> = <em>n</em> · <em>λ</em>/2</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Från takt till halva våglängder</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     I takt betyder att tur och retur tar <em>n</em> periodtider:
                                     {' '}<IFrac t={<span>2<em>l</em></span>} n={<em>v</em>} /> = <em>n</em> · <em>T</em>.
@@ -1734,9 +1740,9 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Varför står noderna still?</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     På snöret finns hela tiden vågor som går åt höger och vågor som går åt vänster. Vid en resonans är de
-                                    lika starka. I en <strong>nod</strong> är den ena alltid en topp när den andra är en dal, så de tar ut
+                                    nästan lika starka. I en <strong>nod</strong> är den ena alltid en topp när den andra är en dal, så de tar nästan ut
                                     varandra hela tiden. I en <strong>buk</strong> kommer topparna samtidigt, och snöret svänger med stor
-                                    amplitud. Avståndet mellan två noder är en halv våglängd.
+                                    amplitud. Avståndet mellan två närliggande noder är en halv våglängd.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">

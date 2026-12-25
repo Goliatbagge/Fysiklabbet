@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resonans — Fysiklabbet</title>
-    <meta name="description" content="Skaka en fjäder med en motor och leta upp frekvensen där utslaget växer sig störst. Ändra drivfrekvens, dämpning, massa och fjäderkonstant, se insvängningen i utslag–tid-grafen och bygg själv upp resonanskurvan punkt för punkt.">
+    <meta name="description" content="Driv en vikt i en fjäder med en motor och hitta drivfrekvensen som ger störst amplitud. Ändra dämpning, massa och fjäderkonstant, se hur svängningen växer och mät upp resonanskurvan punkt för punkt.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-resonans-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Resonans — Fysik nivå 2">
-    <meta property="og:description" content="Skaka en fjäder med en motor och leta upp frekvensen där utslaget växer sig störst. Ändra drivfrekvens, dämpning, massa och fjäderkonstant, se insvängningen i utslag–tid-grafen och bygg själv upp resonanskurvan punkt för punkt.">
+    <meta property="og:description" content="Driv en vikt i en fjäder med en motor och hitta drivfrekvensen som ger störst amplitud. Ändra dämpning, massa och fjäderkonstant, se hur svängningen växer och mät upp resonanskurvan punkt för punkt.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-resonans-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Resonans — Fysik nivå 2">
-    <meta name="twitter:description" content="Skaka en fjäder med en motor och leta upp frekvensen där utslaget växer sig störst. Ändra drivfrekvens, dämpning, massa och fjäderkonstant, se insvängningen i utslag–tid-grafen och bygg själv upp resonanskurvan punkt för punkt.">
+    <meta name="twitter:description" content="Driv en vikt i en fjäder med en motor och hitta drivfrekvensen som ger störst amplitud. Ändra dämpning, massa och fjäderkonstant, se hur svängningen växer och mät upp resonanskurvan punkt för punkt.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -59,7 +59,8 @@
                             -webkit-overflow-scrolling: touch; }
             .formula-card > * { flex-shrink: 0; }
             .formula-card .fnum { font-size: 16px; }
-            .scene-hint { max-width: calc(100% - 185px); }
+            /* den smala scenen fyller bredden och får plats i fullskärm */
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) > svg { height: 60vh !important; flex: 0 0 auto; }
         }
 
         .scene-info {
@@ -81,7 +82,7 @@
         .scene-wrap {
             position: relative;
             width: 100%;
-            height: 600px;
+            height: auto; aspect-ratio: 860 / 604;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
@@ -90,16 +91,10 @@
             background: #f3eee4;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
-            width: 100vw; height: 100vh; border-radius: 0;
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
 
-        .scene-hint {
-            position: absolute; bottom: 10px; left: 12px; z-index: 5;
-            font-size: 12px; color: #e9edf3;
-            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
-            pointer-events: none; font-weight: 500;
-        }
 
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
@@ -232,35 +227,27 @@
 
         // ── Glidarintervall ──
         const FMIN = 0.05, FMAX = 1.50;      // drivfrekvens f (Hz)
-        const BMIN = 0.3,  BMAX = 3.0;       // dämpningskoefficient b (kg/s)
+        const BMIN = 0.3,  BMAX = 1.0;       // dämpningskoefficient b (kg/s)
         const MMIN = 0.5,  MMAX = 2.0;       // massa m (kg)
         const KMIN = 5,    KMAX = 20;        // fjäderkonstant k (N/m)
         const DAMP = 0.08;                   // upphängningens amplitud D (m)
 
         // ── Scen-geometri (viewBox-koordinater) ──
-        const VBW = 860, VBH = 640;
-        const CEIL = 110;                    // takets y
-        const SX = 170;                      // fjäderns lodräta axel
-        const PXM = 200;                     // pixlar per meter (scenen)
-        const SUPY = 190;                    // upphängningsstångens mittläge
-        const EQY = 400;                     // viktens mittpunkt i jämviktsläget
-        const FLOOR = 548;                   // bordets överkant
-
-        // Utslag–tid-grafen (uppe till höger)
-        const GX0 = 340, GXEND = 842;        // y-axelns läge / t-axelns pilspets
-        const GCY = 300;                     // t-axelns y (utslag 0)
-        const GAMP = 96;                     // y-axelns halva höjd (px)
-        const PYT = 110;                     // px per meter i grafen
-        const PXS = 40;                      // px per sekund
-        const TWIN = 12;                     // sekunder som visas
-        const GNOW = 800;                    // "nu"-punktens x — slutar före t-etiketten
-
-        // Resonanskurvan A–f (nere till höger, slutar före avläsningsrutan)
-        const AFX0 = 340, AFXEND = 660;      // A-axelns läge / f-axelns pilspets
-        const AFY = 585;                     // f-axelns y (A = 0)
-        const AFTOP = 417;                   // A-axelns pilspets
-        const PXF = 187.5;                   // px per Hz
-        const PYA = 210;                     // px per meter amplitud
+        // Två layouter: BRED har graferna till höger om fjädern, SMAL (telefon)
+        // har läge–tid-grafen bredvid fjädern och resonanskurvan under, så att
+        // texten går att läsa på en smal skärm.
+        // CEIL tak, SX fjäderns axel, PXM px/m, SUPY fästets mittläge, EQY
+        // jämviktsläget, FLOOR bordet. G…: läge–tid-grafen (GX0 y-axeln,
+        // GXEND t-axelns spets, GCY y = 0, GAMP halva höjden, PYT px/m,
+        // PXS px/s, TWIN sekunder, GNOW "nu"-punkten). AF…: resonanskurvan
+        // (AFX0 A-axeln, AFXEND f-axelns spets, AFY A = 0, AFTOP A-axelns
+        // spets, PXF px/Hz, PYA px/m).
+        const BRED = { VBW: 860, VBH: 604, CEIL: 62, SX: 170, TAK: 104, PXM: 200, SUPY: 146, EQY: 386, FLOOR: 534, VS: 1,
+                       GX0: 350, GXEND: 846, GCY: 306, GAMP: 88, PYT: 108, PXS: 38, TWIN: 12, GNOW: 806, TSTEG: 2,
+                       AFX0: 350, AFXEND: 664, AFY: 566, AFTOP: 414, PXF: 187, PYA: 195, FS: 16 };
+        const SMAL = { VBW: 380, VBH: 590, CEIL: 56, SX: 82, TAK: 62, PXM: 130, SUPY: 122, EQY: 246, FLOOR: 346, VS: 0.8,
+                       GX0: 196, GXEND: 372, GCY: 210, GAMP: 104, PYT: 125, PXS: 18, TWIN: 8, GNOW: 344, TSTEG: 4,
+                       AFX0: 50, AFXEND: 370, AFY: 556, AFTOP: 392, PXF: 196, PYA: 205, FS: 15 };
         const AMAXG = 0.76;                  // största A som ritas (m)
 
         const fmt = (num, decimals = 1) => {
@@ -398,7 +385,7 @@
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
             const [fd, setFdRaw] = useState(0.25);   // drivfrekvens (Hz)
-            const [b, setBRaw] = useState(0.8);      // dämpning (kg/s)
+            const [b, setBRaw] = useState(0.6);      // dämpning (kg/s)
             const [m, setMRaw] = useState(1.0);      // massa (kg)
             const [k, setKRaw] = useState(10);       // fjäderkonstant (N/m)
             const [running, setRunning] = useState(true);
@@ -406,13 +393,22 @@
                 driv: true, f0: true, teori: false, snabb: false,
             });
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const q = window.matchMedia('(max-width: 600px)');
+                const h = () => setSmal(q.matches);
+                q.addEventListener('change', h);
+                return () => q.removeEventListener('change', h);
+            }, []);
+            const { VBW, VBH, CEIL, SX, TAK, PXM, SUPY, EQY, FLOOR, VS, GX0, GXEND, GCY, GAMP, PYT, PXS, TWIN, GNOW,
+                    TSTEG, AFX0, AFXEND, AFY, AFTOP, PXF, PYA, FS } = smal ? SMAL : BRED;
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [, setTick] = useState(0);
 
             const sceneWrapRef = useRef(null);
             const simRef = useRef({ y: 0, v: 0, t: 0, acc: 0 });
             const histRef = useRef([]);              // { t, y, s } för utslag–tid-grafen
-            const measRef = useRef({ cur: 0, last: null, prev: null, idx: 0, stat: false });
+            const measRef = useRef({ cur: 0, last: null, prev: null, idx: 0, stat: false, start: 0, antal: 0 });
             const pointsRef = useRef({});            // fKey → uppmätt amplitud (m)
             const pRef = useRef({});
 
@@ -422,7 +418,7 @@
             const f0 = 1 / T0;                       // egenfrekvens f₀ = 1/T₀ (Hz)
 
             const sc = (m - MMIN) / (MMAX - MMIN);
-            const WW = 52 + 20 * sc, WH = 42 + 14 * sc;   // viktens bredd/höjd (px)
+            const WW = (60 + 16 * sc) * (smal ? 0.95 : 1), WH = (42 + 14 * sc) * VS;   // viktens bredd/höjd (px)
             const ylim = (FLOOR - EQY - WH / 2) / PXM;    // utslag där vikten når bordet (m)
             const nearRes = Math.abs(fd - f0) <= 0.02;
 
@@ -446,8 +442,8 @@
                         s.y = -p.ylim;
                         if (s.v < 0) s.v = -0.35 * s.v;
                     }
-                    // amplitudmätning: toppvärde per drivperiod; två lika toppar
-                    // i rad ⟹ stationär svängning ⟹ mätpunkt i resonanskurvan
+                    // amplitudmätning: toppvärde per drivperiod; flera lika toppar
+                    // i rad ⟹ jämn svängning ⟹ mätpunkt i resonanskurvan
                     const mm = measRef.current;
                     mm.cur = Math.max(mm.cur, Math.abs(s.y));
                     const idx = Math.floor(s.t * p.fd);
@@ -457,7 +453,11 @@
                         mm.last = mm.cur;
                         mm.cur = 0;
                         if (mm.prev !== null && mm.last !== null) {
-                            mm.stat = Math.abs(mm.last - mm.prev) < Math.max(0.02 * mm.last, 0.003);
+                            // den fria svängningen från starten måste också ha hunnit dö ut:
+                            // den avtar med tidskonstanten 2m/b
+                            const lika = Math.abs(mm.last - mm.prev) < Math.max(0.02 * mm.last, 0.002);
+                            mm.antal = lika ? (mm.antal || 0) + 1 : 0;
+                            mm.stat = mm.antal >= 2 && s.t - mm.start > 2.5 * 2 * p.m / p.b;
                             if (mm.stat) pointsRef.current[p.fd.toFixed(2)] = mm.last;
                         }
                     }
@@ -477,7 +477,7 @@
                         const s = simRef.current;
                         const omD = TAU * p.fd;
                         histRef.current.push({ t: s.t, y: s.y, s: DAMP * Math.sin(omD * s.t) });
-                        while (histRef.current.length && histRef.current[0].t < s.t - TWIN - 0.5) {
+                        while (histRef.current.length && histRef.current[0].t < s.t - 12.5) {
                             histRef.current.shift();
                         }
                     }
@@ -493,6 +493,7 @@
                 measRef.current = {
                     cur: 0, last: null, prev: null,
                     idx: Math.floor(simRef.current.t * newFd), stat: false,
+                    start: simRef.current.t, antal: 0,
                 };
             };
             const setFd = (v) => { setFdRaw(v); resetMeas(v); };
@@ -539,8 +540,10 @@
 
             const barY = SUPY - sup * PXM;           // upphängningsstångens y
             const wTop = EQY - st.y * PXM - WH / 2;  // viktens överkant
-            const coilW = 14 + 9 * (k - KMIN) / (KMAX - KMIN);
+            const coilW = (14 + 9 * (k - KMIN) / (KMAX - KMIN)) * VS;
             const springW = 1.8 + 1.2 * (k - KMIN) / (KMAX - KMIN);
+            // öppen inställningsruta i helskärm: scenen får en fri kolumn till höger
+            const extraBredd = isFullscreen && togglesOpen && !smal ? 205 : 0;
             const primaryLabel = running ? 'Pausa' : 'Fortsätt';
             const crank = TAU * fd * st.t;           // vevens fasvinkel
 
@@ -571,13 +574,13 @@
                     <div className="st-title">Visa</div>
                     <label><input type="checkbox" checked={show.driv} onChange={() => tShow('driv')} />
                         <span className="st-swatch" style={{ background: COL.driv }}></span>
-                        <span>Drivningens rörelse i grafen</span></label>
+                        <span>Fjäderns övre ände i grafen</span></label>
                     <label><input type="checkbox" checked={show.f0} onChange={() => tShow('f0')} />
                         <span className="st-swatch" style={{ background: COL.f0 }}></span>
                         <span>Markera egenfrekvensen <em>f</em>₀</span></label>
                     <label><input type="checkbox" checked={show.teori} onChange={() => tShow('teori')} />
                         <span className="st-swatch" style={{ background: COL.teori }}></span>
-                        <span>Hela resonanskurvan (facit)</span></label>
+                        <span>Beräknad resonanskurva</span></label>
                     <label><input type="checkbox" checked={show.snabb} onChange={() => tShow('snabb')} />
                         <span className="st-swatch" style={{ background: 'rgba(15,22,32,0.35)' }}></span>
                         <span>Snabbare tid (2×)</span></label>
@@ -589,7 +592,7 @@
                             <div className="st-sliders">
                                 <StSlider label="Drivfrekvens (<em>f</em>)" value={fd}
                                           min={FMIN} max={FMAX} step={0.01} unit="Hz" onChange={setFd} decimals={2} />
-                                <StSlider label="Dämpning (<em>b</em>)" value={b}
+                                <StSlider label="Dämpning" value={b}
                                           min={BMIN} max={BMAX} step={0.1} unit="kg/s" onChange={setB} decimals={1} />
                                 <StSlider label="Massa (<em>m</em>)" value={m}
                                           min={MMIN} max={MMAX} step={0.05} unit="kg" onChange={setM} decimals={2} />
@@ -608,17 +611,17 @@
             // ── Scenen ──
             const scene = () => {
                 const ceilHatch = [];
-                for (let x = 82; x <= 290; x += 12) {
+                for (let x = SX - TAK + 8; x <= SX + TAK; x += 12) {
                     ceilHatch.push(<line key={'c' + x} x1={x} y1={CEIL} x2={x - 8} y2={CEIL - 8}
                                          stroke={COL.ink} strokeWidth="1" strokeLinecap="round" />);
                 }
                 const floorHatch = [];
-                for (let x = 74; x <= 298; x += 12) {
+                for (let x = SX - TAK + 8; x <= SX + TAK; x += 12) {
                     floorHatch.push(<line key={'f' + x} x1={x} y1={FLOOR} x2={x - 8} y2={FLOOR + 8}
                                           stroke={COL.ink} strokeWidth="1" strokeLinecap="round" />);
                 }
 
-                // Utslag–tid-kurvorna ur historiken (nyaste punkten längst till höger)
+                // Läge–tid-kurvorna ur historiken (nyaste punkten längst till höger)
                 const ptsY = [], ptsS = [];
                 for (const h of histRef.current) {
                     const x = GNOW - (st.t - h.t) * PXS;
@@ -650,27 +653,27 @@
                 const bordY = AFY - ylim * PYA;
 
                 return (
-                    <svg viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                    <svg viewBox={`0 0 ${VBW + extraBredd} ${VBH}`} preserveAspectRatio="xMidYMid meet"
                          fontFamily="Poppins, sans-serif">
                         <defs>
-                            <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
+                            <linearGradient id="paperG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={VBH}>
                                 <stop offset="0" stopColor="#f7f2e8" />
                                 <stop offset="1" stopColor="#ece3d2" />
                             </linearGradient>
                         </defs>
-                        <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
+                        <rect x={-VBW} y={-VBH} width={3 * VBW} height={3 * VBH} fill="url(#paperG)" />
 
                         {/* Tak med snedstreck */}
-                        <line x1="74" y1={CEIL} x2="298" y2={CEIL} stroke={COL.ink} strokeWidth="2.2" />
+                        <line x1={SX - TAK} y1={CEIL} x2={SX + TAK} y2={CEIL} stroke={COL.ink} strokeWidth="2.2" />
                         {ceilHatch}
 
                         {/* Motorn (drivningen) med roterande vev */}
-                        <rect x="140" y={CEIL + 2} width="60" height="38" rx="5"
+                        <rect x={SX - 30} y={CEIL + 2} width="60" height="38" rx="5"
                               fill="#e7dfcf" stroke={COL.ink} strokeWidth="1.6" />
                         <circle cx={SX} cy={CEIL + 21} r="9.5" fill="none" stroke={COL.ink} strokeWidth="1.4" />
-                        <circle cx={SX + 6 * Math.cos(crank)} cy={CEIL + 21 + 6 * Math.sin(crank)}
+                        <circle cx={SX + 6 * Math.cos(crank)} cy={CEIL + 21 - 6 * Math.sin(crank)}
                                 r="2.6" fill="var(--lab-accent, #c8324a)" />
-                        <text x="208" y={CEIL + 26} fontSize="12.5" fill="var(--lab-ink-muted, #5a6170)">Drivning</text>
+                        <text x={SX + 38} y={CEIL + 27} fontSize={FS} fill="var(--lab-ink-muted, #5a6170)">Motor</text>
 
                         {/* Vevstake + vibrerande fäste */}
                         <line x1={SX} y1={CEIL + 40} x2={SX} y2={barY - 3} stroke={COL.ink}
@@ -678,10 +681,10 @@
                         <rect x={SX - 28} y={barY - 3} width="56" height="6" rx="2.5" fill={COL.ink} />
 
                         {/* Jämviktsläget */}
-                        <line x1="40" y1={EQY} x2="320" y2={EQY}
+                        <line x1={smal ? 14 : 30} y1={EQY} x2={smal ? 156 : 300} y2={EQY}
                               stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="6 5" />
-                        <text x="40" y={EQY - 23} fontSize="12" fill="var(--lab-ink-muted, #5a6170)">Jämviktsläge</text>
-                        <text x="40" y={EQY - 8} fontSize="12" fill="var(--lab-ink-muted, #5a6170)">(<tspan fontStyle="italic">y</tspan> = 0)</text>
+                        {!smal && <text x="30" y={EQY - 9} fontSize={FS} fill="var(--lab-ink-muted, #5a6170)">jämviktsläge</text>}
+                        <text x={smal ? 160 : 304} y={EQY + 5} fontSize={FS} fill="var(--lab-ink-muted, #5a6170)">0</text>
 
                         {/* Fjäder + vikt */}
                         <polyline points={springPoints(SX, barY + 3, wTop, coilW)} fill="none"
@@ -690,17 +693,32 @@
                               fill={COL.vikt} stroke={COL.viktK} strokeWidth="2" />
                         <line x1={SX - WW / 2 + 8} y1={wTop + 8} x2={SX + WW / 2 - 8} y2={wTop + 8}
                               stroke="rgba(18,54,92,0.35)" strokeWidth="2" strokeLinecap="round" />
-                        <text x={SX} y={wTop + WH / 2 + 5} textAnchor="middle" fontSize="13"
+                        <text x={SX} y={wTop + WH / 2 + 5} textAnchor="middle" fontSize={FS - 1}
                               fill="#12365c">{fmt(m, 2)} kg</text>
 
                         {/* Bordet som sätter den fysikaliska gränsen */}
-                        <line x1="74" y1={FLOOR} x2="298" y2={FLOOR} stroke={COL.ink} strokeWidth="2.2" />
+                        <line x1={SX - TAK} y1={FLOOR} x2={SX + TAK} y2={FLOOR} stroke={COL.ink} strokeWidth="2.2" />
                         {floorHatch}
-                        <text x="298" y={FLOOR + 24} fontSize="12" textAnchor="end"
-                              fill="var(--lab-ink-muted, #5a6170)">Bord</text>
+                        <text x={SX + TAK} y={FLOOR + 26} fontSize={FS} textAnchor="end"
+                              fill="var(--lab-ink-muted, #5a6170)">bord</text>
 
-                        {/* ── Utslag–tid-grafen ── */}
+                        {/* ── Läge–tid-grafen: tidslinjerna följer med kurvan ── */}
                         <g>
+                            {Array.from({ length: Math.floor(TWIN / TSTEG) + 2 }, (_, i) => (Math.floor(st.t / TSTEG) - i) * TSTEG)
+                                .map(tk => ({ tk, x: GNOW - (st.t - tk) * PXS }))
+                                .filter(q => q.tk >= 0 && q.x > GX0 + 12)
+                                .map(q => (
+                                    <g key={'tt' + q.tk}>
+                                        <line x1={q.x} y1={GCY - GAMP + 14} x2={q.x} y2={GCY + GAMP - 4} stroke="rgba(15,22,32,0.13)" strokeWidth="1" />
+                                        <text x={q.x} y={GCY + GAMP + 12} textAnchor="middle" fontSize={FS - 1} fill="var(--lab-ink-muted, #5a6170)">{q.tk}</text>
+                                    </g>
+                                ))}
+                            {[0.5, -0.5].map(v => (
+                                <g key={'yt' + v}>
+                                    <line x1={GX0 - 5} y1={GCY - v * PYT} x2={GX0} y2={GCY - v * PYT} stroke={COL.axel} strokeWidth="1.4" />
+                                    <text x={GX0 - 8} y={GCY - v * PYT + 5} textAnchor="end" fontSize={FS - 1} fill="var(--lab-ink-muted, #5a6170)">{fmt(v, 1)}</text>
+                                </g>
+                            ))}
                             {show.driv && ptsS.length > 1 && (
                                 <polyline points={ptsS.join(' ')} fill="none" stroke={COL.driv}
                                           strokeWidth="1.6" strokeDasharray="6 5" />
@@ -714,12 +732,10 @@
                             <polygon points={`${GXEND},${GCY} ${GXEND - 9},${GCY - 3.6} ${GXEND - 9},${GCY + 3.6}`} fill={COL.axel} />
                             <line x1={GX0} y1={GCY + GAMP} x2={GX0} y2={GCY - GAMP + 9} stroke={COL.axel} strokeWidth="1.6" />
                             <polygon points={`${GX0},${GCY - GAMP} ${GX0 - 3.6},${GCY - GAMP + 9} ${GX0 + 3.6},${GCY - GAMP + 9}`} fill={COL.axel} />
-                            <text x={GX0} y={GCY - GAMP - 11} textAnchor="middle" fontSize="13" fill={COL.ink}>
-                                <tspan fontStyle="italic">y</tspan> (m)
-                            </text>
-                            <text x={GXEND - 4} y={GCY + 20} textAnchor="end" fontSize="13" fill={COL.ink}>
-                                <tspan fontStyle="italic">t</tspan> (s)
-                            </text>
+                            <text x={GX0 + 9} y={GCY - GAMP + 9} fontSize={FS + 1} fontStyle="italic" fill={COL.ink}>y</text>
+                            <text x={GX0 - 9} y={GCY - GAMP + 9} textAnchor="end" fontSize={FS} fill={COL.ink}>m</text>
+                            <text x={GXEND} y={GCY - 10} textAnchor="end" fontSize={FS + 1} fontStyle="italic" fill={COL.ink}>t</text>
+                            <text x={GXEND} y={GCY + 20} textAnchor="end" fontSize={FS} fill={COL.ink}>s</text>
 
                             {/* punkten som följer svängningen */}
                             {ptsY.length > 0 && (
@@ -733,8 +749,8 @@
                             {/* bordets gräns — högre amplitud än så här går inte */}
                             <line x1={AFX0 + 4} y1={bordY} x2={AFXEND - 16} y2={bordY}
                                   stroke="rgba(15,22,32,0.30)" strokeWidth="1" strokeDasharray="4 4" />
-                            <text x={AFX0 + 8} y={bordY - 5} fontSize="11"
-                                  fill="var(--lab-ink-muted, #5a6170)">bordet stoppar</text>
+                            <text x={AFXEND - 14} y={bordY - 6} fontSize={FS - 1} textAnchor="end"
+                                  fill="var(--lab-ink-muted, #5a6170)">vikten når bordet</text>
 
                             {/* markering av aktuell drivfrekvens */}
                             <line x1={fdx} y1={AFY - 2} x2={fdx} y2={AFTOP + 14}
@@ -747,7 +763,7 @@
                                 <g>
                                     <line x1={f0x} y1={AFY - 2} x2={f0x} y2={AFTOP + 14}
                                           stroke={COL.f0} strokeWidth="1.3" strokeDasharray="6 5" />
-                                    <text x={f0x} y={AFTOP + 6} textAnchor="middle" fontSize="13" fill={COL.f0}>
+                                    <text x={f0x} y={AFTOP + 6} textAnchor="middle" fontSize={FS} fill={COL.f0}>
                                         <tspan fontStyle="italic">f</tspan>₀
                                     </text>
                                 </g>
@@ -771,19 +787,17 @@
                             <polygon points={`${AFXEND},${AFY} ${AFXEND - 9},${AFY - 3.6} ${AFXEND - 9},${AFY + 3.6}`} fill={COL.axel} />
                             <line x1={AFX0} y1={AFY} x2={AFX0} y2={AFTOP + 9} stroke={COL.axel} strokeWidth="1.6" />
                             <polygon points={`${AFX0},${AFTOP} ${AFX0 - 3.6},${AFTOP + 9} ${AFX0 + 3.6},${AFTOP + 9}`} fill={COL.axel} />
-                            <text x={AFX0} y={AFTOP - 10} textAnchor="middle" fontSize="13" fill={COL.ink}>
-                                <tspan fontStyle="italic">A</tspan> (m)
-                            </text>
-                            <text x={AFXEND - 4} y={AFY + 20} textAnchor="end" fontSize="13" fill={COL.ink}>
-                                <tspan fontStyle="italic">f</tspan> (Hz)
-                            </text>
+                            <text x={AFX0 + 9} y={AFTOP + 9} fontSize={FS + 1} fontStyle="italic" fill={COL.ink}>A</text>
+                            <text x={AFX0 - 9} y={AFTOP + 9} textAnchor="end" fontSize={FS} fill={COL.ink}>m</text>
+                            <text x={AFXEND} y={AFY - 10} textAnchor="end" fontSize={FS + 1} fontStyle="italic" fill={COL.ink}>f</text>
+                            <text x={AFXEND} y={AFY + 21} textAnchor="end" fontSize={FS} fill={COL.ink}>Hz</text>
 
                             {/* skalstreck */}
                             {[0.5, 1.0].map(f => (
                                 <g key={'ft' + f}>
                                     <line x1={AFX0 + f * PXF} y1={AFY} x2={AFX0 + f * PXF} y2={AFY + 5}
                                           stroke={COL.axel} strokeWidth="1.4" />
-                                    <text x={AFX0 + f * PXF} y={AFY + 20} textAnchor="middle" fontSize="11.5"
+                                    <text x={AFX0 + f * PXF} y={AFY + 21} textAnchor="middle" fontSize={FS - 1}
                                           fill="var(--lab-ink-muted, #5a6170)">{fmt(f, 1)}</text>
                                 </g>
                             ))}
@@ -791,7 +805,7 @@
                                 <g key={'at' + A}>
                                     <line x1={AFX0 - 5} y1={AFY - A * PYA} x2={AFX0} y2={AFY - A * PYA}
                                           stroke={COL.axel} strokeWidth="1.4" />
-                                    <text x={AFX0 - 9} y={AFY - A * PYA + 4} textAnchor="end" fontSize="11.5"
+                                    <text x={AFX0 - 9} y={AFY - A * PYA + 5} textAnchor="end" fontSize={FS - 1}
                                           fill="var(--lab-ink-muted, #5a6170)">{fmt(A, 1)}</text>
                                 </g>
                             ))}
@@ -813,16 +827,16 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Resonans
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.6">Fysik nivå 2</a> / Resonans
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Resonans</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            Ett system som svänger fritt gör det med sin <strong>egenfrekvens</strong>. Tvingar
-                            man det i stället att svänga i takt med en yttre kraft kallas det en
-                            <strong> tvungen svängning</strong> — här skakar en motor fjäderns fäste med
-                            drivfrekvensen <em>f</em>. Träffar drivfrekvensen egenfrekvensen <em>f</em>₀
-                            växer utslaget kraftigt: det är <strong>resonans</strong>. Svep med reglaget och
-                            bygg själv upp resonanskurvan, punkt för punkt.
+                            Ett system som svänger fritt svänger med sin <strong>egenfrekvens</strong>. Drivs
+                            svängningen av en yttre periodisk kraft kallas den en
+                            <strong> tvungen svängning</strong>. Här rör en motor fjäderns övre ände med
+                            <strong> drivfrekvensen</strong> <em>f</em>. När drivfrekvensen är nästan lika med
+                            egenfrekvensen <em>f</em>₀ blir amplituden stor. Det kallas <strong>resonans</strong>.
+                            Ändra drivfrekvensen och mät upp resonanskurvan, punkt för punkt.
                         </p>
 
                         <FormulaCard />
@@ -834,9 +848,7 @@
                                     {scene()}
 
                                     <div className={`scene-info${nearRes ? ' res-active' : ''}`}>
-                                        <span className="si-lbl">Drivfrekvens <em style={{ textTransform: 'none' }}>f</em></span>
-                                        <span className="si-val">{fmt(fd, 2)} Hz</span>
-                                        <span className="si-lbl" style={{ marginTop: 4 }}>Egenfrekvens <em style={{ textTransform: 'none' }}>f</em>₀</span>
+                                        <span className="si-lbl">Egenfrekvens <em style={{ textTransform: 'none' }}>f</em>₀</span>
                                         <span className="si-val">{fmt(f0, 2)} Hz</span>
                                         <span className="si-lbl" style={{ marginTop: 4 }}>Amplitud <em style={{ textTransform: 'none' }}>A</em></span>
                                         <span className="si-val">{ampNow > 0 ? `${fmt(ampNow, 2)} m` : '–'}</span>
@@ -845,7 +857,6 @@
                                         )}
                                     </div>
 
-                                    <div className="scene-hint">Dra i reglaget Drivfrekvens och leta upp frekvensen som ger störst utslag</div>
                                     {sceneToggles()}
 
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -867,16 +878,16 @@
                             <div className="lg:w-2/5 order-2">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <Slider label="Drivfrekvens (<em>f</em>)"
-                                            sub="Frekvensen som motorn skakar fjäderns fäste med — den tvungna svängningens frekvens."
+                                            sub="Så många gånger per sekund rör motorn fjäderns övre ände upp och ned."
                                             value={fd} min={FMIN} max={FMAX} step={0.01} unit="Hz" onChange={setFd} decimals={2} />
-                                    <Slider label="Dämpning (<em>b</em>)"
-                                            sub="Friktion och luftmotstånd. Liten dämpning ger en hög och smal resonanstopp."
+                                    <Slider label="Dämpning"
+                                            sub="Luftmotstånd och annan friktion. Stor dämpning gör att mer energi blir till värme."
                                             value={b} min={BMIN} max={BMAX} step={0.1} unit="kg/s" onChange={setB} decimals={1} />
                                     <Slider label="Massa (<em>m</em>)"
-                                            sub="Tyngre vikt ger lägre egenfrekvens — resonanstoppen flyttar åt vänster."
+                                            sub="Större massa ger lägre egenfrekvens."
                                             value={m} min={MMIN} max={MMAX} step={0.05} unit="kg" onChange={setM} decimals={2} />
                                     <Slider label="Fjäderkonstant (<em>k</em>)"
-                                            sub="Styvare fjäder ger högre egenfrekvens — toppen flyttar åt höger."
+                                            sub="En styvare fjäder ger högre egenfrekvens."
                                             value={k} min={KMIN} max={KMAX} step={0.5} unit="N/m" onChange={setK} decimals={1} />
                                     <div className="flex gap-2 mt-1">
                                         <button className="btn-toggle flex-1" onClick={() => setRunning(r => !r)}>{primaryLabel}</button>
@@ -913,13 +924,12 @@
                                         <Readout label="Egenfrekvens <em>f</em>₀" value={fmt(f0, 2)} unit="Hz" color="var(--lab-accent)" />
                                         <Readout label="Uppmätt amplitud <em>A</em>" value={ampNow > 0 ? fmt(ampNow, 2) : '–'} unit="m" />
                                         <Readout label="Svängningen är"
-                                                 value={meas.stat ? 'stationär' : 'på väg in'} unit="" />
+                                                 value={meas.stat ? 'jämn' : 'inte jämn än'} unit="" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        En mätpunkt sätts i resonanskurvan först när svängningen hunnit bli
-                                        stationär — håll drivfrekvensen stilla några svängningar, så dyker
-                                        punkten upp. Byter du <em>m</em>, <em>k</em> eller dämpning blir det
-                                        ett nytt system, och kurvan rensas.
+                                        En mätpunkt sätts i resonanskurvan när amplituden har blivit lika stor hela
+                                        tiden. Vänta några svängningar efter att du ändrat drivfrekvensen. Ändrar du
+                                        massa, fjäderkonstant eller dämpning börjar kurvan om.
                                     </div>
                                 </div>
 
@@ -927,11 +937,11 @@
                                 <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2">Prova detta</div>
                                     <ol className="text-sm space-y-2 list-decimal list-inside" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        <li>Dra drivfrekvensen sakta från lågt till högt. Vad händer med utslaget på vägen?</li>
-                                        <li>Hitta frekvensen där utslaget blir som störst. Jämför med egenfrekvensen <em>f</em>₀.</li>
-                                        <li>Ändra massan eller fjäderkonstanten. Åt vilket håll flyttar sig toppen — och varför, om du tänker på <em>f</em>₀ = 1/<em>T</em>₀?</li>
-                                        <li>Öka dämpningen och svep igen. Vad händer med toppens höjd och bredd?</li>
-                                        <li>Sänk dämpningen till minsta möjliga och ställ drivfrekvensen på <em>f</em>₀. Vad sätter till slut gränsen för utslaget?</li>
+                                        <li>Öka drivfrekvensen lite i taget, från låg till hög. Vad händer med amplituden?</li>
+                                        <li>Hitta drivfrekvensen som ger störst amplitud. Jämför med egenfrekvensen <em>f</em>₀.</li>
+                                        <li>Ändra massan eller fjäderkonstanten. Åt vilket håll flyttar sig toppen? Förklara med formlerna ovanför simuleringen.</li>
+                                        <li>Öka dämpningen och mät igen. Vad händer med toppens höjd och bredd?</li>
+                                        <li>Sänk dämpningen till minsta möjliga och ställ drivfrekvensen på <em>f</em>₀. Vad hindrar till slut amplituden från att växa mer?</li>
                                     </ol>
                                 </div>
                             </div>
@@ -942,28 +952,26 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Egenfrekvensen är systemets egen</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Egenfrekvensen <em>f</em>₀ bestäms av systemet självt — här av massan och
-                                    fjäderkonstanten. Drivfrekvensen <em>f</em> väljer du fritt utifrån. Resonans
-                                    uppstår när de två <strong>råkar stämma överens</strong> — det är alltså två
-                                    olika storheter, som blir lika just vid resonans.
+                                    Egenfrekvensen <em>f</em>₀ beror på systemet självt, här på massan och
+                                    fjäderkonstanten. Drivfrekvensen <em>f</em> bestäms av den som driver svängningen.
+                                    Vikten svänger alltid till slut med drivfrekvensen. Vid resonans är de två
+                                    frekvenserna lika. I simuleringen kan fjädern både dra och trycka på vikten.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Energi i rätt takt</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vid resonans ger drivningen vikten en liten knuff i rätt riktning i varje
-                                    svängning — precis som när man puttar på en gunga när den vänt och är på väg
-                                    ner. Varje tillskott är litet, men de samlas på hög: amplituden växer tills
-                                    dämpningens förluster (eller bordet!) sätter stopp.
+                                    Vid resonans tillför motorn lite energi i varje svängning. Det är som när man
+                                    puttar en gunga som just har vänt och är på väg bort. Amplituden växer tills lika
+                                    mycket energi blir till värme som motorn tillför, eller tills vikten slår i bordet.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Dämpningen styr toppen</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Dämpningen bestämmer hur hög toppen blir</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Liten dämpning ger en hög och smal resonanstopp — systemet hinner samla mycket
-                                    energi innan förlusterna balanserar tillskottet. Stor dämpning ger en låg, bred
-                                    puckel. Därför bygger man in dämpare i broar och höga hus: inte för att flytta
-                                    egenfrekvensen, utan för att kapa toppen.
+                                    Liten dämpning ger en hög och smal topp. Stor dämpning ger en låg och bred topp,
+                                    eftersom mer energi blir till värme i varje svängning. Därför bygger man in dämpare
+                                    i broar och höga hus.
                                 </p>
                             </div>
                         </div>
@@ -973,13 +981,11 @@
                                 <span>Resonans i verkligheten</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>Gungan</strong> — puttas i takt med sin egenfrekvens, så att varje putt tillför energi. Puttar i fel takt bromsar i stället.</li>
-                                <li><strong>Gitarrens resonanslåda</strong> — förstärker strängens svängning till en hörbar ton.</li>
-                                <li><strong>Basljud genom väggen</strong> — väggens egenfrekvens är låg, så det är bastonerna som får den att svänga med (till grannarnas förtret).</li>
-                                <li><strong>Vinglaset som spricker</strong> — ett starkt ljud med glasets egenfrekvens kan få utslaget att växa tills glaset brister.</li>
-                                <li><strong>Lösa delar i en bil</strong> — börjar skaka vid just den fart där motorns vibrationer träffar delens egenfrekvens.</li>
-                                <li><strong>Tacoma Bridge (1940)</strong> — vinden satte bron i svängning nära dess egenfrekvens, utslaget växte och bron slets sönder. Simuleringens bord spelar samma roll som brons hållfasthet: i verkligheten växer inget utslag i det oändliga — något går sönder först.</li>
-                                <li><strong>Markresonans</strong> — kan få en helikopter på marken att slitas itu; undviks genom att lyfta.</li>
+                                <li><strong>Gungan:</strong> puttar i takt med egenfrekvensen tillför energi varje gång. Puttar i otakt bromsar ibland.</li>
+                                <li><strong>Gitarrens låda:</strong> trät och luften i lådan svänger med strängen, så att tonen hörs starkare.</li>
+                                <li><strong>Vinglaset som spricker:</strong> en stark ton med glasets egenfrekvens kan ge så stor amplitud att glaset spricker.</li>
+                                <li><strong>Lösa delar i en bil:</strong> de skallrar vid den fart där motorns eller hjulens frekvens är lika med delens egenfrekvens.</li>
+                                <li><strong>Bron vid Tacoma Narrows (1940):</strong> raset beskrivs ofta som resonans, men vinden knuffade inte på bron med dess egenfrekvens. Brons egen rörelse ändrade luftströmmen, så att svängningen förstärkte sig själv. Det kallas fladder.</li>
                             </ul>
                         </details>
 
@@ -988,10 +994,10 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Resonans handlar om ljud."</strong> Nej — resonans gäller alla slags svängningar. Vinglaset och resonanslådan är ljudexempel, men gungan, bron och helikoptern är helt tysta mekaniska svängningar. Ljud är bara ett av sätten vi märker resonans på.</li>
-                                <li><strong>"Vid resonans blir utslaget jättestort direkt."</strong> Nej — titta på utslag–tid-grafen: amplituden byggs upp lite i taget under många svängningar, eftersom varje svängning bara tillför en liten energiknuff. Därför sätts mätpunkten i kurvan först när insvängningen är klar.</li>
-                                <li><strong>"Högre drivfrekvens ger alltid större utslag."</strong> Nej — resonanskurvan är en topp, inte en backe. Både för låg <em>och</em> för hög drivfrekvens ger litet utslag; bara nära <em>f</em>₀ blir det stort.</li>
-                                <li><strong>"Drivfrekvens och egenfrekvens är samma sak."</strong> Nej — drivfrekvensen väljer du med reglaget, egenfrekvensen är inbyggd i systemet (<em>m</em> och <em>k</em>). Resonans är just det speciella fallet när de två är lika.</li>
+                                <li><strong>”Resonans handlar om ljud.”</strong> Nej, alla slags svängningar kan komma i resonans, till exempel en gunga eller en bro.</li>
+                                <li><strong>”Vid resonans blir amplituden stor direkt.”</strong> Nej. Grafen visar att amplituden växer lite i taget, eftersom varje svängning bara tillför lite energi.</li>
+                                <li><strong>”Högre drivfrekvens ger alltid större amplitud.”</strong> Nej, amplituden är störst nära egenfrekvensen. Är drivfrekvensen mycket högre blir amplituden liten igen.</li>
+                                <li><strong>”Vikten svänger alltid med sin egenfrekvens.”</strong> Nej, det gör den bara när den svänger fritt. När motorn driver den svänger den till slut med drivfrekvensen.</li>
                             </ul>
                         </details>
                     </div>

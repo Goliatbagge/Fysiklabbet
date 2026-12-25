@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Energinivåer — Fysiklabbet</title>
-    <meta name="description" content="Bohrs atommodell — animera elektronhopp och se fotoner emitteras.">
+    <meta name="description" content="Flytta elektronen mellan energinivåerna i en väteatom och se vilket ljus atomen sänder ut eller absorberar.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-energinivaer.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Energinivåer — Fysik nivå 2">
-    <meta property="og:description" content="Bohrs atommodell — animera elektronhopp och se fotoner emitteras.">
+    <meta property="og:description" content="Flytta elektronen mellan energinivåerna i en väteatom och se vilket ljus atomen sänder ut eller absorberar.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-energinivaer.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Energinivåer — Fysik nivå 2">
-    <meta name="twitter:description" content="Bohrs atommodell — animera elektronhopp och se fotoner emitteras.">
+    <meta name="twitter:description" content="Flytta elektronen mellan energinivåerna i en väteatom och se vilket ljus atomen sänder ut eller absorberar.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -33,179 +33,73 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>
+        (function () {
+            var q = new URLSearchParams(location.search);
+            if (q.has('embed')) document.documentElement.classList.add('embed-mode');
+            if (q.has('embed') && q.has('mini')) document.documentElement.classList.add('mini-mode');
+        })();
+    </script>
     <style>
-        body { font-family: 'Poppins', -apple-system, sans-serif; }
-        .page-wrapper {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-            min-height: 100vh;
-        }
-        .glass-card {
-            background: rgba(15, 23, 42, 0.82);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.15);
-            border-radius: 16px;
-        }
-        .glass-card-inner {
-            background: rgba(15, 23, 42, 0.55);
-            border: 1px solid rgba(56, 189, 248, 0.1);
-            border-radius: 12px;
-        }
-        .glow-text { text-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+        .kort { background: #fff; border: 1px solid var(--lab-line-strong); border-radius: 6px; padding: 1.1rem 1.25rem; }
+        .kort h2 { font-size: 1.15rem; font-weight: 600; margin: 0 0 0.6rem; color: var(--lab-ink); }
+        .kort p, .kort li { color: var(--lab-ink); line-height: 1.65; }
 
-        .canvas-wrap {
-            position: relative;
-            border-radius: 14px;
-            overflow: hidden;
-            background: #050a18;
-            box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.12), 0 12px 40px rgba(0, 0, 0, 0.5);
+        /* Scenen: kontrollrad överst, sedan atomen och diagrammet bredvid varandra.
+           Inget ligger ovanpå atomen, varken i normalläge eller helskärm. */
+        .niva-scen { position: relative; display: grid; grid-template-columns: 7fr 5fr; gap: 1rem; margin-bottom: 1.25rem; align-items: start; }
+        .niva-scen > .styr { grid-column: 1 / -1; padding-left: 66px; display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; align-items: flex-end; min-height: 68px; }
+        .niva-scen canvas { display: block; width: 100%; height: auto; border-radius: 4px; touch-action: manipulation; }
+        .niva-scen:fullscreen { background: var(--lab-bg, #f4f5f0); padding: 16px; overflow-y: auto; align-content: start; user-select: none; }
+        @media (max-width: 760px) {
+            body.lab-sim .niva-scen:fullscreen { display: block !important; }
+            body.lab-sim .niva-scen:fullscreen > .kort { position: relative !important; margin-bottom: 12px; }
         }
-        .canvas-wrap canvas { display: block; width: 100%; height: auto; }
+        @media (min-width: 901px) {
+            .niva-scen:fullscreen .atom-canvas { width: min(100%, calc((100vh - 215px) / 0.875)); margin: 0 auto; }
+        }
+        @media (max-width: 760px) { .niva-scen { grid-template-columns: 1fr; } .kort { padding: 0.9rem; } .niva-scen > .styr { padding: 58px 0.9rem 0.9rem; } }
 
-        .level-btn {
-            padding: 0.45rem 0.7rem;
-            border-radius: 8px;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(15, 22, 32, 0.29);
-            color: #cbd5e1;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            min-width: 42px;
+        .etikett { display: block; font-size: 0.9rem; color: var(--lab-ink); margin-bottom: 0.3rem; }
+        .etikett i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+        .knapprad { display: flex; flex-wrap: wrap; gap: 5px; }
+        body.lab-sim .level-btn, body.lab-sim .preset-btn, body.lab-sim .action-btn {
+            border: 1px solid var(--lab-line-strong); border-radius: 5px; background: #fff; color: var(--lab-ink);
+            font-size: 1rem; font-weight: 500; cursor: pointer; min-height: 40px; padding: 0.35rem 0.8rem;
         }
-        .level-btn:hover:not(:disabled) {
-            border-color: rgba(56, 189, 248, 0.5);
-            background: rgba(56, 189, 248, 0.08);
-            color: #e2e8f0;
-        }
-        .level-btn:disabled { opacity: 0.3; cursor: not-allowed; }
-        .level-btn.active-initial {
-            background: linear-gradient(135deg, #7c3aed, #a855f7);
-            border-color: rgba(168, 85, 247, 0.7);
-            color: #fff;
-            box-shadow: 0 4px 14px rgba(168, 85, 247, 0.35);
-        }
-        .level-btn.active-final {
-            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-            border-color: rgba(56, 189, 248, 0.7);
-            color: #0a1628;
-            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
-        }
+        body.lab-sim .level-btn { min-width: 0; padding: 0.35rem 0; }
+        body.lab-sim .level-btn:disabled, body.lab-sim .preset-btn:disabled, body.lab-sim .action-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+        body.lab-sim .level-btn.active-initial { background: #7e22ce; border-color: #7e22ce; color: #fff; opacity: 1; }
+        body.lab-sim .level-btn.active-final { background: #0369a1; border-color: #0369a1; color: #fff; opacity: 1; }
+        body.lab-sim .action-btn-primary { background: var(--lab-accent); border-color: var(--lab-accent); color: #fff; }
 
-        .action-btn {
-            padding: 0.6rem 1.1rem;
-            border-radius: 10px;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(14, 165, 233, 0.16));
-            color: #7dd3fc;
-            font-weight: 600;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-        .action-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(14, 165, 233, 0.3));
-            border-color: rgba(56, 189, 248, 0.55);
-            color: #e2e8f0;
-            transform: translateY(-1px);
-        }
-        .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-        .action-btn-primary {
-            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
-            color: #0a1628;
-            border-color: transparent;
-        }
-        .action-btn-primary:hover:not(:disabled) {
-            box-shadow: 0 8px 22px rgba(56, 189, 248, 0.45);
-            color: #0a1628;
-        }
-
-        .preset-btn {
-            padding: 0.4rem 0.85rem;
-            border-radius: 999px;
-            background: rgba(30, 41, 59, 0.55);
-            border: 1px solid rgba(15, 22, 32, 0.26);
-            color: #cbd5e1;
-            font-size: 0.8rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            font-family: 'Poppins', sans-serif;
-        }
-        .preset-btn:hover:not(:disabled) {
-            border-color: rgba(56, 189, 248, 0.45);
-            color: #e2e8f0;
-            background: rgba(56, 189, 248, 0.06);
-        }
-        .preset-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-        .mode-toggle {
-            display: inline-flex;
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            border-radius: 999px;
-            padding: 3px;
-            gap: 2px;
-        }
-        .mode-toggle button {
-            padding: 0.4rem 1rem;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #94a3b8;
-            cursor: pointer;
-            border: none;
-            background: transparent;
-            font-family: 'Poppins', sans-serif;
-            transition: all 0.15s ease;
-        }
-        .mode-toggle button:hover:not(.active-emission):not(.active-absorption) { color: #e2e8f0; }
-        .mode-toggle button.active-emission {
-            background: linear-gradient(135deg, #f59e0b, #f97316);
-            color: #0a1628;
-        }
-        .mode-toggle button.active-absorption {
-            background: linear-gradient(135deg, #06b6d4, #38bdf8);
-            color: #0a1628;
-        }
-
-        .data-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            padding: 0.5rem 0;
-            border-bottom: 1px solid rgba(15, 22, 32, 0.13);
-        }
+        .data-row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid rgba(15, 22, 32, 0.13); color: var(--lab-ink); }
         .data-row:last-child { border-bottom: none; }
-        .data-label { color: #94a3b8; font-size: 0.9rem; }
-        .data-value { color: #e2e8f0; font-family: 'Poppins', sans-serif; font-weight: 600; }
+        .niva-knappar { display: grid; grid-template-columns: repeat(6, minmax(0, 42px)); gap: 5px; }
+        body.lab-sim .data-value { font-family: inherit; font-variant-numeric: normal; letter-spacing: 0; font-weight: 600; text-align: right; }
+        .tva { display: grid; grid-template-columns: 5fr 7fr; gap: 1rem; margin-bottom: 1.25rem; align-items: start; }
+        @media (max-width: 760px) { .tva { grid-template-columns: 1fr; } }
 
-        @keyframes photon-pulse {
-            0%, 100% { box-shadow: 0 0 0 0 var(--pulse-color), 0 0 15px var(--pulse-color); }
-            50%      { box-shadow: 0 0 0 6px transparent, 0 0 25px var(--pulse-color); }
-        }
+        .fkort { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0.9rem 1.6rem; background: #fff;
+            border: 1px solid var(--lab-line-strong); border-radius: 6px; font-size: 20px; color: var(--lab-ink); }
+        .fkort .flbl { font-size: 0.8rem; }
+        .fkol { display: flex; flex-direction: column; align-items: center; line-height: 1.3; }
+        .fkol .brak-etikett { display: flex; justify-content: center; }
+        .fkol .str { border-bottom: 2px solid currentColor; padding: 0 3px; }
 
-        /* Mobil: nivåväljarpanelerna täcker annars hela atomscenen —
-           flöda dem ovanför canvasen i normalläge (overlay bara i fullskärm) */
-        @media (max-width: 600px) {
-            .canvas-wrap .nivo-panels {
-                position: static;
-                margin: 8px;
-            }
-            .canvas-wrap:fullscreen .nivo-panels,
-            .canvas-wrap:-webkit-full-screen .nivo-panels {
-                position: absolute;
-                top: 0.75rem;
-                left: 4rem;
-                right: 0.75rem;
-                margin: 0;
-            }
-        }
+        /* Inbäddad i teorin (?embed=1&mini=1): bara scenen */
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .footer, html.embed-mode #fb-feedback-widget,
+        html.embed-mode .lab-lang-rad, html.mini-mode .mini-dolj { display: none !important; }
+        html.mini-mode, html.mini-mode body { background: transparent; min-height: 0; }
+        html.mini-mode .sida { padding: 0 !important; }
+        html.mini-mode .niva-scen { margin: 0; gap: 0.6rem; }
+        @media (min-width: 480px) { html.mini-mode .niva-scen:not(:fullscreen) { grid-template-columns: 1fr 1fr; } }
+        html.mini-mode .niva-scen > .kort { padding: 0.6rem; }
+        html.mini-mode .niva-scen > .styr { padding-left: 62px; gap: 0.6rem 1rem; }
+        @media (max-width: 479px) { html.mini-mode .niva-scen > .styr { padding: 52px 0.6rem 0.6rem; } }
     </style>
 </head>
-<body class="bg-slate-950 lab-sim">
+<body class="lab-sim">
         <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
@@ -291,28 +185,32 @@
         const GREEK = ['α', 'β', 'γ', 'δ', 'ε', 'ζ'];
 
         const SERIES = {
-            1: { name: 'Lyman',    region: 'Ultraviolett (UV)',  sym: 'Ly', accent: '#a78bfa' },
-            2: { name: 'Balmer',   region: 'Synligt ljus',       sym: 'H',  accent: '#38bdf8' },
-            3: { name: 'Paschen',  region: 'Infrarött (IR)',     sym: 'Pa', accent: '#fb923c' },
-            4: { name: 'Brackett', region: 'Infrarött (IR)',     sym: 'Br', accent: '#f87171' },
-            5: { name: 'Pfund',    region: 'Infrarött långt (IR)', sym: 'Pf', accent: '#ef4444' },
+            1: { name: 'Lyman',    region: 'Ultraviolett (UV)',  sym: 'Ly', accent: '#7e22ce' },
+            2: { name: 'Balmer',   region: 'Synligt ljus',       sym: 'H',  accent: '#0369a1' },
+            3: { name: 'Paschen',  region: 'Infrarött (IR)',     sym: 'Pa', accent: '#b45309' },
+            4: { name: 'Brackett', region: 'Infrarött (IR)',     sym: 'Br', accent: '#b91c1c' },
+            5: { name: 'Pfund',    region: 'Infrarött långt (IR)', sym: 'Pf', accent: '#b91c1c' },
         };
 
         const energyOf = (n) => n === Infinity ? 0 : E_RYD / (n * n);
-        const radiusOf = (n) => 32 + n * 33; // för atomritningen
+        // Banornas radier i ritningen. De är INTE skalenliga: i Bohrs modell är
+        // radien proportionell mot n², men då skulle de inre banorna bli för små.
+        let atomK = 1;
+        const radiusOf = (n) => (32 + n * 33) * atomK;
 
         // Logiska canvasdimensioner (ritkoordinatsystem)
-        const ATOM_LOGICAL_W = 640;
-        const ATOM_LOGICAL_H = 560;
-        const DIAG_LOGICAL_W = 440;
-        const DIAG_LOGICAL_H = 560;
+        // En logisk enhet är en pixel på skärmen, så texten blir lika stor i alla bredder.
+        let ATOM_LOGICAL_W = 640, ATOM_LOGICAL_H = 560;
+        let DIAG_LOGICAL_W = 440, DIAG_LOGICAL_H = 500;
+        const bredd = (canvas, std) => Math.max(200, canvas.clientWidth || std);
+        const MINI = document.documentElement.classList.contains('mini-mode');
 
         // Säkerställer att canvasens bitmap matchar visuell storlek × DPR
         // så att text och linjer förblir skarpa även i fullskärmsläge.
         function setupCanvasHiDPI(canvas, logicalW, logicalH) {
             const dpr = window.devicePixelRatio || 1;
             const displayW = canvas.clientWidth || logicalW;
-            const targetW = Math.max(logicalW, Math.round(displayW * dpr));
+            const targetW = Math.round(displayW * dpr);
             const targetH = Math.round(targetW * (logicalH / logicalW));
             if (canvas.width !== targetW || canvas.height !== targetH) {
                 canvas.width = targetW;
@@ -323,7 +221,7 @@
 
         const formatNum = (v, d = 2) => {
             if (!isFinite(v)) return '∞';
-            return v.toFixed(d).replace('.', ',');
+            return v.toFixed(d).replace('.', ',').replace('-', '−');
         };
 
         const formatSci = (v, d = 2) => {
@@ -389,9 +287,9 @@
         };
 
         const colorNameSwedish = (wl) => {
-            if (wl < 430) return 'violett';
+            if (wl < 440) return 'violett';
             if (wl < 480) return 'blått';
-            if (wl < 510) return 'cyan';
+            if (wl < 510) return 'blågrönt';
             if (wl < 565) return 'grönt';
             if (wl < 590) return 'gult';
             if (wl < 625) return 'orange';
@@ -404,7 +302,7 @@
         // parts = [{ text, italic }]. Använder nuvarande textBaseline, sätter textAlign internt.
         function drawMixedText(ctx, parts, x, y, fontSize, weight = '400', align = 'left') {
             const widths = parts.map(p => {
-                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fontSize}px Poppins, sans-serif`;
+                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fontSize}px "DM Sans", sans-serif`;
                 return ctx.measureText(p.text).width;
             });
             const totalWidth = widths.reduce((a, b) => a + b, 0);
@@ -415,7 +313,7 @@
             let cursor = startX;
             for (let i = 0; i < parts.length; i++) {
                 const p = parts[i];
-                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fontSize}px Poppins, sans-serif`;
+                ctx.font = `${weight} ${p.italic ? 'italic ' : ''}${fontSize}px "DM Sans", sans-serif`;
                 ctx.fillText(p.text, cursor, y);
                 cursor += widths[i];
             }
@@ -423,6 +321,9 @@
         }
 
         function drawAtom(ctx, state, hoverN, displayInfo) {
+            ATOM_LOGICAL_W = bredd(ctx.canvas, 640);
+            ATOM_LOGICAL_H = Math.round(ATOM_LOGICAL_W * 0.875);
+            atomK = (ATOM_LOGICAL_H / 2 - 12) / 230;
             const scale = setupCanvasHiDPI(ctx.canvas, ATOM_LOGICAL_W, ATOM_LOGICAL_H);
             ctx.setTransform(scale, 0, 0, scale, 0, 0);
             const W = ATOM_LOGICAL_W;
@@ -481,27 +382,26 @@
                 ctx.setLineDash([]);
 
                 // Etikett n= på övre höger ("n" kursivt)
-                const la = -Math.PI / 3;
-                const lx = cx + Math.cos(la) * r;
-                const ly = cy + Math.sin(la) * r;
-                ctx.fillStyle = isCurrent ? '#c084fc'
-                               : isTo ? '#38bdf8'
-                               : 'rgba(15, 22, 32, 1.00)';
+                // Etiketten ligger i ett avbrott i banan rakt upp
+                const kort = W < 420, lw = kort ? 14 : 44;
+                ctx.fillStyle = '#f3eee4';
+                ctx.fillRect(cx - lw / 2, cy - r - 8, lw, 16);
+                ctx.fillStyle = isCurrent ? '#7e22ce' : isTo ? '#0369a1' : '#0f1620';
                 ctx.textBaseline = 'middle';
-                drawMixedText(ctx, [
+                drawMixedText(ctx, kort ? [{ text: String(n), italic: false }] : [
                     { text: 'n', italic: true },
-                    { text: `=${n}`, italic: false }
-                ], lx + 4, ly - 8, 12, isCurrent || isTo ? '600' : '400', 'left');
+                    { text: ` = ${n}`, italic: false }
+                ], cx, cy - r + 1, kort ? 13 : 15, isCurrent || isTo ? '700' : '500', 'center');
             }
 
             // Kärna — glow
-            const nucGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 32);
+            const nucGlow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 24);
             nucGlow.addColorStop(0, 'rgba(251, 146, 60, 0.9)');
             nucGlow.addColorStop(0.4, 'rgba(249, 115, 22, 0.4)');
             nucGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
             ctx.fillStyle = nucGlow;
             ctx.beginPath();
-            ctx.arc(cx, cy, 32, 0, 2 * Math.PI);
+            ctx.arc(cx, cy, 24, 0, 2 * Math.PI);
             ctx.fill();
 
             // Kärna — kropp
@@ -515,7 +415,7 @@
             ctx.fill();
 
             ctx.fillStyle = '#7c2d12';
-            ctx.font = 'bold 17px Poppins, sans-serif';
+            ctx.font = 'bold 17px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('+', cx, cy);
@@ -540,7 +440,7 @@
             const ey = cy + Math.sin(ea) * eR;
 
             // Pil för planerat kvanthopp (idle-läge, start ≠ slut, ej jonisation)
-            if (phase === 'idle' && displayInfo && displayInfo.ni !== displayInfo.nf
+            if (phase === 'idle' && displayInfo && currentN === displayInfo.ni && displayInfo.ni !== displayInfo.nf
                 && isFinite(displayInfo.nf) && displayInfo.ni >= 1 && displayInfo.nf >= 1) {
                 const fromR = radiusOf(displayInfo.ni);
                 const toR = radiusOf(displayInfo.nf);
@@ -617,6 +517,8 @@
                 ctx.stroke();
             }
 
+            const fri = !isFinite(eR);
+            if (!fri) {
             // Elektron-glow
             const eGlow = ctx.createRadialGradient(ex, ey, 0, ex, ey, 20);
             eGlow.addColorStop(0, 'rgba(56, 189, 248, 1)');
@@ -628,15 +530,17 @@
             ctx.fill();
 
             // Elektron-kropp
-            ctx.fillStyle = '#0ea5e9';
+            ctx.fillStyle = '#0369a1';
             ctx.beginPath();
-            ctx.arc(ex, ey, 7, 0, 2 * Math.PI);
+            ctx.arc(ex, ey, 8, 0, 2 * Math.PI);
             ctx.fill();
-            ctx.fillStyle = '#1e3a8a';
-            ctx.font = 'bold 11px Poppins, sans-serif';
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 13px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('−', ex, ey);
+
+            }
 
             // Foton
             if (phase === 'photonOut' || phase === 'photonIn') {
@@ -647,39 +551,37 @@
             ctx.textBaseline = 'alphabetic';
             const displayN = phase === 'idle' ? currentN : (phase === 'transitioning' ? state.transitionTo : state.currentN);
             const e = energyOf(displayN);
-            ctx.fillStyle = 'rgba(15, 22, 32, 0.90)';
-            drawMixedText(ctx, [
-                { text: (window.I18N ? I18N.t('Elektron i ') : 'Elektron i '), italic: false },
-                { text: 'n', italic: true },
-                { text: `=${displayN}`, italic: false }
-            ], 14, H - 28, 11, '600', 'left');
-            ctx.fillStyle = 'rgba(15, 22, 32, 0.91)';
-            drawMixedText(ctx, [
-                { text: 'E', italic: true },
-                { text: ` = ${formatNum(e, 2)} eV`, italic: false }
-            ], 14, H - 12, 11, '500', 'left');
+            ctx.fillStyle = '#0f1620';
+            const joniserad = !isFinite(displayN) || phase === 'ionizing';
+            if (joniserad) {
+                drawMixedText(ctx, [{ text: (window.I18N ? I18N.t('Elektronen är fri') : 'Elektronen är fri'), italic: false }], 10, H - 11, 14, '600', 'left');
+            } else {
+                drawMixedText(ctx, [
+                    { text: 'E', italic: true },
+                    { text: ` = ${formatNum(e, e < -13 ? 1 : 2)}\u00a0eV`, italic: false }
+                ], 10, H - 11, 14, '600', 'left');
+            }
         }
 
         function drawPhoton(ctx, cx, cy, state) {
+            const W0 = ATOM_LOGICAL_W;
             const isIonizationApproach = state.phase === 'photonIn' && state.pendingMode === 'ionization';
             const isEmission = state.phase === 'photonOut';
             // Foton färdas alltid längs samma riktning (uppåt-höger).
             const ang = -Math.PI / 5;
             const dx = Math.cos(ang);
             const dy = Math.sin(ang);
-            const maxDist = 300;
-            const packetLen = 160;
+            const maxDist = cx - 6;
+            const packetLen = 160 * Math.min(1, atomK);
             const wl = state.wavelength;
             // Färgen härleds alltid från våglängden så fotonen matchar emissionsspektrumets färg
             const col = wavelengthToColor(wl);
             // Inre gräns: var fotonen "möter" atomen.
-            // - Vid jonisation: skalet elektronen befinner sig på (foton stannar där).
+            // - Vid absorption och jonisation: skalet elektronen befinner sig på (fotonen stannar där).
             // - Vid emission: skalet elektronen just fallit ned till (foton lämnar därifrån).
-            // - Vid vanlig absorption: kärnan (18 px).
             let stopR;
-            if (isIonizationApproach) stopR = radiusOf(state.transitionFrom);
-            else if (isEmission) stopR = radiusOf(state.currentN);
-            else stopR = 18;
+            if (!isEmission) stopR = radiusOf(state.transitionFrom);
+            else stopR = radiusOf(state.currentN);
 
             // Skala våglängd → pixlar (visuell komprimering så både UV och IR ser olika ut)
             let pxWL;
@@ -695,7 +597,7 @@
                 // Foton lämnar från skalet elektronen landat på och färdas utåt
                 centerDist = stopR + state.photonProgress * (maxDist - stopR);
             } else {
-                // PhotonIn: färdas inåt och stannar vid stopR (kärna eller skal)
+                // PhotonIn: färdas inåt och stannar vid stopR (elektronens skal)
                 centerDist = maxDist - state.photonProgress * (maxDist - stopR);
             }
 
@@ -725,22 +627,22 @@
             ctx.restore();
 
             // γ-etikett bakom paketets centrum (längre ut från atomen)
-            const labelDist = centerDist + packetLen * 0.55;
+            const labelDist = centerDist + packetLen * 0.3;
             const lpx = cx + labelDist * dx;
             const lpy = cy + labelDist * dy;
             if (labelDist > stopR + 20 && labelDist < maxDist - 10) {
                 ctx.fillStyle = col.hex;
-                ctx.font = 'bold 14px Poppins, sans-serif';
+                ctx.fillStyle = '#0f1620';
+                ctx.font = '600 14px "DM Sans", sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('γ', lpx, lpy - 14);
+                ctx.fillText((window.I18N ? I18N.t('foton') : 'foton'), Math.min(lpx, W0 - 24), lpy - 18);
             }
         }
 
-        // Kontinuerlig skala utan brott. Använder y ∝ √|E| för de bundna tillstånden
-        // — ger god läsbarhet för övre nivåerna utan att tappa pedagogiken i att
-        // n=1 är djupt under. Ett smalt kontinuum-band ligger överst.
-        const DIAGRAM_PAD = { top: 28, bottom: 40, left: 54, right: 84 };
+        // Höjden är proportionell mot √|E|. Då syns de övre nivåerna var för sig, men
+        // avstånden i diagrammet är inte proportionella mot energin (skrivs ut i texten).
+        const DIAGRAM_PAD = { top: 26, bottom: 18, left: 58, right: 58 };
         const DIAGRAM_LAYOUT = {
             contBand: 30,  // px shaded continuum region at top (for E > 0 visual)
             eMin: -14,     // lowest E shown (n=1 is at -13.6 eV)
@@ -768,6 +670,10 @@
         }
 
         function drawDiagram(ctx, displayInfo, hoverN, showAllSeries) {
+            DIAG_LOGICAL_W = bredd(ctx.canvas, 440);
+            DIAG_LOGICAL_H = document.fullscreenElement && window.innerWidth > 900 ? Math.max(380, window.innerHeight - 215)
+                : MINI ? Math.round(Math.max(400, Math.min(460, DIAG_LOGICAL_W * 0.875)))   // inbäddad: lika hög som atomen
+                : DIAG_LOGICAL_W < 340 ? 400 : 500;
             const scale = setupCanvasHiDPI(ctx.canvas, DIAG_LOGICAL_W, DIAG_LOGICAL_H);
             ctx.setTransform(scale, 0, 0, scale, 0, 0);
             const W = DIAG_LOGICAL_W;
@@ -788,54 +694,20 @@
             ctx.fillStyle = contGrad;
             ctx.fillRect(pad.left, pad.top, plotW, y0 - pad.top);
 
-            ctx.fillStyle = 'rgba(126, 34, 206, 0.85)';
-            ctx.font = 'italic 11px Poppins, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'top';
-            ctx.fillText((window.I18N ? I18N.t('Kontinuum (joniserad)') : 'Kontinuum (joniserad)'), pad.left + 8, pad.top + 6);
-
-            // Y-axel (bruten)
-            ctx.strokeStyle = 'rgba(15, 22, 32, 0.33)';
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(pad.left, g.upperY0);
-            ctx.lineTo(pad.left, g.upperY1);
-            ctx.moveTo(pad.left, g.lowerY0);
-            ctx.lineTo(pad.left, g.lowerY1);
-            ctx.stroke();
-
-            // "Energi (eV)" etikett
-            ctx.save();
-            ctx.translate(16, pad.top + g.plotH / 2);
-            ctx.rotate(-Math.PI / 2);
-            ctx.fillStyle = 'rgba(15, 22, 32, 0.98)';
-            ctx.font = '500 11px Poppins, sans-serif';
+            ctx.fillStyle = '#6b21a8';
+            ctx.font = '14px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText((window.I18N ? I18N.t('Energi (eV)') : 'Energi (eV)'), 0, 0);
-            ctx.restore();
+            ctx.fillText((window.I18N ? I18N.t('fri elektron') : 'fri elektron'), pad.left + plotW / 2, pad.top + 15);
 
-            // Brott-indikator (zigzag) mellan övre och nedre regionen
-            const breakMid = (g.upperY1 + g.lowerY0) / 2;
-            ctx.strokeStyle = 'rgba(15, 22, 32, 0.59)';
-            ctx.lineWidth = 1.2;
-            const zzSteps = 14;
-            for (const zyBase of [breakMid - 5, breakMid + 4]) {
-                ctx.beginPath();
-                for (let i = 0; i <= zzSteps; i++) {
-                    const x = pad.left + (plotW * i) / zzSteps;
-                    const y = zyBase + (i % 2 === 0 ? 0 : 3.5);
-                    if (i === 0) ctx.moveTo(x, y);
-                    else ctx.lineTo(x, y);
-                }
-                ctx.stroke();
-            }
-            // Brott-etikett
-            ctx.fillStyle = 'rgba(15, 22, 32, 0.78)';
-            ctx.font = 'italic 9px Poppins, sans-serif';
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            ctx.fillText((window.I18N ? I18N.t('bruten skala') : 'bruten skala'), pad.left + plotW - 72, breakMid);
+            // Energiaxel med pil uppåt, storheten till höger och enheten till vänster
+            ctx.strokeStyle = '#0f1620';
+            ctx.fillStyle = '#0f1620';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.moveTo(pad.left, H - 6); ctx.lineTo(pad.left, 12); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(pad.left, 3); ctx.lineTo(pad.left - 5, 14); ctx.lineTo(pad.left + 5, 14); ctx.closePath(); ctx.fill();
+            drawMixedText(ctx, [{ text: 'E', italic: true }], pad.left + 10, 10, 15, '600', 'left');
+            drawMixedText(ctx, [{ text: 'eV', italic: false }], pad.left - 10, 10, 15, '500', 'right');
 
             // Alla nivåer (linjer ritas på sina korrekta positioner — inga staggade etiketter)
             const levelDefs = [
@@ -843,6 +715,9 @@
                 ...SHELLS.map(n => ({ n, e: energyOf(n), isInfinity: false }))
             ];
             for (const l of levelDefs) { l.y = mapE(l.e); }
+            // Etiketterna till nivå 5 och 6 hålls isär när diagrammet är lågt
+            const y6 = levelDefs[6].y, y5 = levelDefs[5].y;
+            const etY = (n, y) => n === 6 ? Math.min(y6, y5 - 15) : y;
 
             // Om "visa alla Balmer" är på — rita alla möjliga Balmer-övergångar som skuggade pilar
             if (showAllSeries) {
@@ -851,9 +726,9 @@
                     const yLower = mapE(energyOf(2));
                     const wl = HC_EV_NM / Math.abs(energyOf(2) - energyOf(upper));
                     const c = wavelengthToColor(wl);
-                    const xPos = pad.left + plotW * (0.25 + (upper - 3) * 0.12);
+                    const xPos = pad.left + plotW * (0.5 + (upper - 3) * 0.14);
                     ctx.strokeStyle = c.hex;
-                    ctx.globalAlpha = 0.35;
+                    ctx.globalAlpha = 0.75;
                     ctx.lineWidth = 1.5;
                     ctx.beginPath();
                     ctx.moveTo(xPos, yUpper);
@@ -903,31 +778,28 @@
                 ctx.setLineDash([]);
 
                 // n-etikett (vänster): "n" kursivt, "=X" rakt
-                const nLabelColor = isFrom ? '#c084fc'
-                                  : isTo ? '#38bdf8'
-                                  : isInfinity ? 'rgba(126, 34, 206, 0.9)'
-                                  : 'rgba(15, 22, 32, 1.00)';
+                const nLabelColor = isFrom ? '#7e22ce' : isTo ? '#0369a1' : '#0f1620';
                 ctx.fillStyle = nLabelColor;
                 ctx.textBaseline = 'middle';
                 const nWeight = (isFrom || isTo) ? '600' : '400';
                 drawMixedText(ctx, [
                     { text: 'n', italic: true },
-                    { text: `=${isInfinity ? '∞' : n}`, italic: false }
-                ], pad.left - 6, y, 12, nWeight, 'right');
+                    { text: ` = ${n}`, italic: false }
+                ].slice(isInfinity ? 2 : 0), pad.left - 8, etY(n, y), 14, nWeight, 'right');
 
                 // Energi-etikett (höger)
-                const eLabel = isInfinity ? '0 eV' : `${formatNum(e, 2)} eV`;
+                const eLabel = isInfinity ? '0' : formatNum(e, n === 1 ? 1 : 2);
                 ctx.fillStyle = 'rgba(15, 22, 32, 1.00)';
-                ctx.font = '500 11px Poppins, sans-serif';
+                ctx.font = '500 14px "DM Sans", sans-serif';
                 ctx.textAlign = 'left';
-                ctx.fillText(eLabel, pad.left + plotW + 6, y);
+                ctx.fillText(eLabel, pad.left + plotW + 8, etY(n, y));
             }
 
             // Pil för aktuell övergång
             if (displayInfo.ni !== displayInfo.nf) {
                 const yFrom = mapE(energyOf(displayInfo.ni));
                 const yTo = mapE(energyOf(displayInfo.nf));
-                const ax = pad.left + plotW * 0.62;
+                const ax = pad.left + plotW * 0.3;
                 const isEmission = displayInfo.ni > displayInfo.nf;
                 const deltaE = Math.abs(energyOf(displayInfo.ni) - energyOf(displayInfo.nf));
                 const wl = HC_EV_NM / deltaE;
@@ -935,8 +807,6 @@
                 const color = col.hex;
 
                 ctx.save();
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = color;
                 ctx.strokeStyle = color;
                 ctx.fillStyle = color;
                 ctx.lineWidth = 3;
@@ -955,39 +825,30 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // ΔE-etikett ("E" kursivt)
-                const midY = (yFrom + yTo) / 2;
+                // Energi och våglängd i den tomma ytan mellan nivå 1 och 2
+                const midY = (mapE(energyOf(1)) + mapE(energyOf(2))) / 2;
+                const tx = ax + 14;
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#0f1620';
                 drawMixedText(ctx, [
-                    { text: 'Δ', italic: false },
                     { text: 'E', italic: true },
-                    { text: ` = ${formatNum(deltaE, 2)} eV`, italic: false }
-                ], ax + 14, midY - 10, 12, '600', 'left');
-
-                // λ-etikett ("λ" kursivt)
-                ctx.fillStyle = color;
+                    { text: ` = ${formatNum(deltaE, 2)}\u00a0eV`, italic: false }
+                ], tx, midY - 10, 15, '600', 'left');
                 drawMixedText(ctx, [
                     { text: 'λ', italic: true },
-                    { text: ` = ${formatNum(wl, 0)} nm`, italic: false }
-                ], ax + 14, midY + 8, 11, '500', 'left');
-
-                // Emission/absorption-tag
-                ctx.fillStyle = isEmission ? '#fbbf24' : '#22d3ee';
-                ctx.font = '600 10px Poppins, sans-serif';
-                ctx.textAlign = 'right';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(isEmission ? (window.I18N ? I18N.t('emission ↓') : 'emission ↓') : (window.I18N ? I18N.t('absorption ↑') : 'absorption ↑'), ax - 10, midY);
+                    { text: ` = ${formatNum(wl, 0)}\u00a0nm`, italic: false }
+                ], tx, midY + 11, 15, '600', 'left');
             }
         }
 
         function drawSpectrumStrip(ctx, currentWL, showAllSeries) {
-            const W = ctx.canvas.width;
-            const H = ctx.canvas.height;
+            const W = bredd(ctx.canvas, 640), H = 120;
+            const sk = setupCanvasHiDPI(ctx.canvas, W, H);
+            ctx.setTransform(sk, 0, 0, sk, 0, 0);
             ctx.fillStyle = '#f3eee4';
             ctx.fillRect(0, 0, W, H);
 
-            const pad = { left: 38, right: 38, top: 10, bottom: 26 };
+            const pad = { left: 16, right: 16, top: 22, bottom: 28 };
             const stripY = pad.top;
             const stripH = H - pad.top - pad.bottom;
 
@@ -1010,31 +871,17 @@
 
             // Våglängds-etiketter
             ctx.fillStyle = 'rgba(15, 22, 32, 1.00)';
-            ctx.font = '500 10px Poppins, sans-serif';
+            ctx.font = '500 14px "DM Sans", sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'top';
-            for (const wl of [400, 450, 500, 550, 600, 650, 700, 750]) {
+            for (const wl of [400, 500, 600, 700]) {
                 const x = mapWL(wl);
                 ctx.beginPath();
                 ctx.moveTo(x, stripY + stripH);
                 ctx.lineTo(x, stripY + stripH + 4);
                 ctx.stroke();
-                ctx.fillText(`${wl}`, x, stripY + stripH + 6);
+                ctx.fillText(`${wl}\u00a0nm`, x, stripY + stripH + 7);
             }
-
-            // "nm"-etikett
-            ctx.textAlign = 'right';
-            ctx.fillStyle = 'rgba(15, 22, 32, 0.85)';
-            ctx.font = 'italic 10px Poppins, sans-serif';
-            ctx.fillText('nm', W - 4, stripY + stripH + 6);
-
-            // UV/IR-ändar
-            ctx.fillStyle = 'rgba(126, 34, 206, 0.85)';
-            ctx.font = '600 10px Poppins, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('◄ UV', 18, stripY + stripH / 2 + 3);
-            ctx.fillStyle = 'rgba(185, 28, 28, 0.85)';
-            ctx.fillText('IR ►', W - 18, stripY + stripH / 2 + 3);
 
             // Balmer-linjer som referensmarkörer
             if (showAllSeries) {
@@ -1048,13 +895,6 @@
                     ctx.moveTo(x, stripY);
                     ctx.lineTo(x, stripY + stripH);
                     ctx.stroke();
-                    if (upper <= 6) {
-                        ctx.fillStyle = '#0f1620';
-                        ctx.font = '600 9px Poppins, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'bottom';
-                        ctx.fillText(`H-${GREEK[upper - 3]}`, x, stripY - 2);
-                    }
                 }
             }
 
@@ -1070,22 +910,20 @@
                 // Liten pil högst upp
                 ctx.fillStyle = '#0f1620';
                 ctx.beginPath();
-                ctx.moveTo(x, stripY - 6);
+                ctx.moveTo(x, stripY - 4);
                 ctx.lineTo(x - 4, stripY - 12);
                 ctx.lineTo(x + 4, stripY - 12);
                 ctx.closePath();
                 ctx.fill();
             } else if (isFinite(currentWL)) {
-                // Utanför synligt — visa i marginalen
-                const side = currentWL < wlMin ? 'left' : 'right';
+                // Utanför det synliga området
+                const vanster = currentWL < wlMin;
                 ctx.fillStyle = '#0f1620';
-                ctx.font = '600 10px Poppins, sans-serif';
-                ctx.textAlign = 'center';
-                const tx = side === 'left' ? pad.left - 8 : W - pad.right + 8;
-                ctx.save();
-                ctx.translate(tx, stripY + stripH / 2);
-                ctx.fillText('● ' + (side === 'left' ? 'UV' : 'IR'), 0, 0);
-                ctx.restore();
+                ctx.font = '500 14px "DM Sans", sans-serif';
+                ctx.textAlign = vanster ? 'left' : 'right';
+                ctx.textBaseline = 'middle';
+                const T = (t) => window.I18N ? I18N.t(t) : t;
+                ctx.fillText(vanster ? T('← ultraviolett linje') : T('infraröd linje →'), vanster ? pad.left : W - pad.right, 11);
             }
         }
 
@@ -1106,6 +944,7 @@
             const diagramCanvasRef = useRef(null);
             const spectrumCanvasRef = useRef(null);
             const fullscreenRef = useRef(null);
+            const ritadRef = useRef('');
             const [isFullscreen, setIsFullscreen] = useState(false);
 
             const toggleFullscreen = useCallback(() => {
@@ -1207,7 +1046,7 @@
                             s.ionProgress = Math.min(1, elapsed / 1300);
                             if (elapsed >= 1300) {
                                 s.phase = 'idle';
-                                s.currentN = 1; // återställ till grundtillstånd
+                                s.currentN = Infinity; // elektronen är fri
                                 setIsAnimating(false);
                                 setCanReset(true);
                             }
@@ -1217,10 +1056,14 @@
                     if (atomCanvasRef.current) {
                         drawAtom(atomCanvasRef.current.getContext('2d'), s, atomHoverN, displayInfo);
                     }
-                    if (diagramCanvasRef.current) {
+                    const nyckel = [displayInfo.ni, displayInfo.nf, diagramHoverN, showAllSeries, window.innerWidth, window.innerHeight,
+                        !!document.fullscreenElement, diagramCanvasRef.current?.clientWidth, spectrumCanvasRef.current?.clientWidth, document.fonts?.status].join();
+                    const andrad = nyckel !== ritadRef.current;
+                    ritadRef.current = nyckel;
+                    if (andrad && diagramCanvasRef.current) {
                         drawDiagram(diagramCanvasRef.current.getContext('2d'), displayInfo, diagramHoverN, showAllSeries);
                     }
-                    if (spectrumCanvasRef.current) {
+                    if (andrad && spectrumCanvasRef.current) {
                         drawSpectrumStrip(spectrumCanvasRef.current.getContext('2d'), wavelength, showAllSeries);
                     }
 
@@ -1298,18 +1141,11 @@
 
             const handleInitialSelect = (n) => {
                 if (isAnimating) return;
+                const nf = n !== finalN ? finalN : n === 1 ? 2 : n - 1;
                 setInitialN(n);
-                if (mode === 'emission' && n <= finalN) {
-                    const newFinal = Math.max(1, n - 1);
-                    setFinalN(newFinal);
-                    setDisplayInfo({ ni: n, nf: newFinal });
-                } else if (mode === 'absorption' && n >= finalN) {
-                    const newFinal = Math.min(6, n + 1);
-                    setFinalN(newFinal);
-                    setDisplayInfo({ ni: n, nf: newFinal });
-                } else {
-                    setDisplayInfo({ ni: n, nf: finalN });
-                }
+                setFinalN(nf);
+                setMode(n > nf ? 'emission' : 'absorption');
+                setDisplayInfo({ ni: n, nf });
                 stateRef.current.currentN = n;
                 setCanReset(false);
             };
@@ -1325,6 +1161,7 @@
                 }
                 setFinalN(n);
                 setDisplayInfo({ ni: initialN, nf: n });
+                stateRef.current.currentN = initialN;
                 setCanReset(false);
             };
 
@@ -1337,34 +1174,6 @@
                 setDisplayInfo({ ni, nf });
                 stateRef.current.currentN = ni;
                 setCanReset(false);
-            };
-
-            const setModeSafe = (m) => {
-                if (isAnimating) return;
-                setMode(m);
-                // Swappa om nuvarande val strider mot mode
-                if (m === 'emission' && initialN <= finalN) {
-                    const ni = Math.max(2, finalN);
-                    const nf = Math.max(1, ni - 1);
-                    setInitialN(ni);
-                    setFinalN(nf);
-                    setDisplayInfo({ ni, nf });
-                    stateRef.current.currentN = ni;
-                } else if (m === 'absorption' && initialN >= finalN) {
-                    const ni = Math.min(5, finalN);
-                    const nf = Math.min(6, ni + 1);
-                    setInitialN(ni);
-                    setFinalN(nf);
-                    setDisplayInfo({ ni, nf });
-                    stateRef.current.currentN = ni;
-                }
-                setCanReset(false);
-            };
-
-            const isFinalDisabled = (n) => {
-                if (n === initialN) return true;
-                if (mode === 'emission') return n >= initialN;
-                return n <= initialN;
             };
 
             // Klick på atom-canvas → välj skal
@@ -1447,464 +1256,202 @@
                 setDiagramHoverN(minDist < 14 ? closest : null);
             };
 
-            // Presets
-            const PRESETS_EMISSION = [
-                { label: 'H-α (röd)', ni: 3, nf: 2 },
-                { label: 'H-β (cyan)', ni: 4, nf: 2 },
-                { label: 'H-γ (violett)', ni: 5, nf: 2 },
-                { label: 'Ly-α (UV)', ni: 2, nf: 1 },
-                { label: 'Pa-α (IR)', ni: 4, nf: 3 },
+            // Vätets mest kända linjer
+            const LINJER = [
+                { label: 'Röd linje, 3 → 2', ni: 3, nf: 2 },
+                { label: 'Blågrön linje, 4 → 2', ni: 4, nf: 2 },
+                { label: 'Violett linje, 5 → 2', ni: 5, nf: 2 },
+                { label: 'Ultraviolett, 2 → 1', ni: 2, nf: 1 },
+                { label: 'Infrarött, 4 → 3', ni: 4, nf: 3 },
             ];
+            const jon = displayInfo.nf === Infinity;
+            const omrade = color.visible ? color.label + ' ljus' : color.label === 'UV' ? 'ultraviolett' : 'infrarött';
+            const potens = frequency > 0 ? Math.floor(Math.log10(frequency)) : 0;
+
+            const nivaknappar = (vald, klass, sparr, valj, pre) => (
+                <div className="niva-knappar">
+                    {SHELLS.map(n => (
+                        <button key={pre + n} onClick={() => valj(n)} disabled={isAnimating || sparr(n)}
+                                aria-pressed={vald === n} className={`level-btn ${vald === n ? klass : ''}`}>{n}</button>
+                    ))}
+                </div>
+            );
 
             return (
-                <div className="p-4 md:p-8" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                    <div className="max-w-7xl mx-auto">
-                        <div className="breadcrumb mb-6">
-                            <a href="index.html">Hem</a> / <a href="fysik2.html">Fysik nivå 2</a> / Energinivåer
+                <div className="sida p-4 md:p-8">
+                    <div className="max-w-6xl mx-auto">
+                        <div className="breadcrumb mb-6 mini-dolj">
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-4.8">Fysik nivå 2</a> / Energinivåer
                         </div>
 
-                        <header className="mb-8">
-                            <h1 className="text-3xl md:text-4xl font-bold text-slate-100 tracking-tight glow-text mb-3">
-                                Energinivåer i väteatomen
-                            </h1>
-                            <p className="text-slate-400 max-w-3xl">
-                                Bohrs atommodell visar att elektronen bara kan befinna sig i vissa bestämda
-                                skal med bestämda energier. När den hoppar mellan skal absorberas eller
-                                emitteras en foton med exakt den energi som motsvarar energidifferensen.
+                        <header className="mb-6 mini-dolj">
+                            <h1 className="text-3xl md:text-4xl font-bold mb-3">Energinivåer i väteatomen</h1>
+                            <p className="max-w-3xl" style={{ fontSize: '1.05rem', lineHeight: 1.6 }}>
+                                Elektronen i en väteatom kan bara ha vissa bestämda energier. Välj två nivåer och låt
+                                elektronen byta nivå. Vilka hopp ger synligt ljus, och vilka ger ljus som ögat inte ser?
                             </p>
-                            <div className="mt-6 flex flex-row flex-wrap items-stretch gap-6" style={{fontFamily: 'Poppins, sans-serif'}}>
-                                {/* Formel 1: E_n = -13,6 eV / n² */}
-                                <div className="flex items-center gap-2 flex-wrap px-6 py-4 rounded-xl border border-cyan-500/20 bg-slate-900/40">
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1">Energinivå</div>
-                                        <div className="text-2xl font-bold"><em>E</em><sub>n</sub></div>
+                            <div className="mt-5 flex flex-wrap gap-4">
+                                <div className="fkort">
+                                    <div className="fkol">
+                                        <span className="flbl">Energi på nivå <em>n</em></span>
+                                        <span><em>E</em><sub>n</sub></span>
+                                        <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>Energi</span>
                                     </div>
-                                    <div className="text-xl text-slate-500">=</div>
-                                    <div className="flex flex-col items-center">
-                                        <div className="text-xs font-semibold mb-1" style={{width:0, display:'flex', justifyContent:'center', whiteSpace:'nowrap'}}>Rydbergs energi</div>
-                                        <div className="text-2xl font-bold" style={{padding:'0 3px'}}>−13,6 eV</div>
-                                        <div style={{borderTop:'2px solid currentColor', marginTop:'3px', paddingTop:'3px', alignSelf:'stretch', textAlign:'center'}}>
-                                            <div className="text-2xl font-bold"><em>n</em>²</div>
-                                        </div>
-                                        <div className="text-xs font-semibold mt-1" style={{width:0, display:'flex', justifyContent:'center', whiteSpace:'nowrap'}}>Kvanttal</div>
+                                    <span>=</span>
+                                    <span>−</span>
+                                    <div className="fkol">
+                                        <span className="flbl brak-etikett" aria-hidden="true" style={{ visibility: 'hidden' }}>n</span>
+                                        <span className="str">13,6{'\u00a0'}eV</span>
+                                        <span><em>n</em><sup style={{ fontSize: '0.65em' }}>2</sup></span>
+                                        <span className="flbl brak-etikett">Nivå</span>
                                     </div>
                                 </div>
-
-                                {/* Formel 2: ΔE = h·f = hc/λ */}
-                                <div className="flex items-center gap-2 flex-wrap px-6 py-4 rounded-xl border border-cyan-500/20 bg-slate-900/40">
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1">Fotonenergi</div>
-                                        <div className="text-2xl font-bold">Δ<em>E</em></div>
+                                <div className="fkort">
+                                    <div className="fkol">
+                                        <span className="flbl brak-etikett" style={{ textAlign: 'center' }}>Fotonens<br />energi</span>
+                                        <span className="str"><em>h</em> · <em>c</em></span>
+                                        <span><em>λ</em></span>
+                                        <span className="flbl brak-etikett" style={{ textAlign: 'center' }}>Våglängd<br />{'\u00a0'}</span>
                                     </div>
-                                    <div className="text-xl text-slate-500">=</div>
-                                    <div className="flex items-center gap-2">
-                                        <div style={{textAlign:'center'}}>
-                                            <div className="text-xs font-semibold mb-1">Plancks konstant</div>
-                                            <div className="text-2xl font-bold"><em>h</em></div>
-                                        </div>
-                                        <div className="text-2xl font-bold text-slate-400">⋅</div>
-                                        <div style={{textAlign:'center'}}>
-                                            <div className="text-xs font-semibold mb-1">Frekvens</div>
-                                            <div className="text-2xl font-bold"><em>f</em></div>
-                                        </div>
+                                    <span>=</span>
+                                    <div className="fkol">
+                                        <span className="flbl">Övre nivå</span>
+                                        <span><em>E</em><sub>n</sub></span>
+                                        <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>nivå</span>
                                     </div>
-                                    <div className="text-xl text-slate-500">=</div>
-                                    <div className="flex flex-col items-center" style={{marginRight: 22}}>
-                                        <div className="flex items-end justify-center gap-2" style={{padding:'0 3px'}}>
-                                            <div className="text-2xl font-bold leading-none"><em>h</em></div>
-                                            <div className="text-2xl font-bold text-slate-400 leading-none">⋅</div>
-                                            <div className="flex flex-col items-center">
-                                                <div className="text-xs font-semibold mb-1" style={{width:0, display:'flex', justifyContent:'center', whiteSpace:'nowrap'}}>Ljushastighet</div>
-                                                <div className="text-2xl font-bold leading-none"><em>c</em></div>
-                                            </div>
-                                        </div>
-                                        <div style={{borderTop:'2px solid currentColor', marginTop:'3px', paddingTop:'3px', alignSelf:'stretch', textAlign:'center'}}>
-                                            <div className="text-2xl font-bold"><em>λ</em></div>
-                                        </div>
-                                        <div className="text-xs font-semibold mt-1" style={{width:0, display:'flex', justifyContent:'center', whiteSpace:'nowrap'}}>Våglängd</div>
+                                    <span>−</span>
+                                    <div className="fkol">
+                                        <span className="flbl">Undre nivå</span>
+                                        <span><em>E</em><sub>m</sub></span>
+                                        <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>nivå</span>
                                     </div>
                                 </div>
                             </div>
                         </header>
 
-                        {/* Huvudvisning: Atom + Diagram sida vid sida med integrerade kontroller */}
-                        <div
-                            ref={fullscreenRef}
-                            className={`grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6 ${isFullscreen ? 'p-6 bg-slate-950 overflow-auto' : ''}`}
-                        >
-                            {/* Flytande kontrollpanel i fullskärm: läge + actionknappar */}
-                            {isFullscreen && (
-                                <div
-                                    className="flex flex-wrap items-center gap-3 bg-slate-900/90 backdrop-blur-md border border-cyan-500/40 rounded-xl px-4 py-3 shadow-2xl"
-                                    style={{
-                                        position: 'fixed',
-                                        bottom: '24px',
-                                        left: '50%',
-                                        transform: 'translateX(-50%)',
-                                        zIndex: 50,
-                                    }}
-                                >
-                                    <div className="flex items-center gap-2">
-                                        <label className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Läge</label>
-                                        <div className="mode-toggle">
-                                            <button
-                                                onClick={() => setModeSafe('emission')}
-                                                disabled={isAnimating}
-                                                className={mode === 'emission' ? 'active-emission' : ''}
-                                            >
-                                                ↓ Emission
-                                            </button>
-                                            <button
-                                                onClick={() => setModeSafe('absorption')}
-                                                disabled={isAnimating}
-                                                className={mode === 'absorption' ? 'active-absorption' : ''}
-                                            >
-                                                ↑ Absorption
-                                            </button>
-                                        </div>
-                                    </div>
-                                    <div className="w-px h-8 bg-slate-700"></div>
+                        <div ref={fullscreenRef} className="niva-scen">
+                            <div className="kort styr">
+                                <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
+                                <div>
+                                    <span className="etikett"><i style={{ background: '#7e22ce' }}></i>Från nivå</span>
+                                    {nivaknappar(initialN, 'active-initial', () => false, handleInitialSelect, 'i')}
+                                </div>
+                                <div>
+                                    <span className="etikett"><i style={{ background: '#0369a1' }}></i>Till nivå</span>
+                                    {nivaknappar(displayInfo.nf === Infinity ? null : finalN, 'active-final', (n) => n === initialN, handleFinalSelect, 'f')}
+                                </div>
+                                <div className="knapprad">
                                     {canReset ? (
-                                        <button
-                                            onClick={handleReset}
-                                            disabled={isAnimating}
-                                            className="action-btn action-btn-primary"
-                                            title="Återställ elektronen till startnivån"
-                                        >
-                                            ↺ Återställ
-                                        </button>
+                                        <button onClick={handleReset} disabled={isAnimating} className="action-btn action-btn-primary">Börja om</button>
                                     ) : (
-                                        <>
-                                            <button
-                                                onClick={startTransition}
-                                                disabled={isAnimating || initialN === finalN}
-                                                className="action-btn action-btn-primary"
-                                            >
-                                                {mode === 'emission' ? '▶ Deexcitera' : '▶ Excitera'}
-                                            </button>
-                                            <button
-                                                onClick={startIonization}
-                                                disabled={isAnimating}
-                                                className="action-btn"
-                                                title="Flytta elektronen till n=∞"
-                                            >
-                                                ⚡ Jonisera
-                                            </button>
-                                        </>
+                                        <button onClick={startTransition} disabled={isAnimating || initialN === finalN} className="action-btn action-btn-primary">
+                                            {mode === 'emission' ? 'Sänd ut foton' : 'Absorbera foton'}
+                                        </button>
                                     )}
-                                </div>
-                            )}
-
-                            <div className="lg:col-span-7 glass-card p-5">
-                                <div className="flex items-center justify-between mb-3 flex-wrap gap-x-3 gap-y-1">
-                                    <h2 className="text-lg font-semibold text-slate-200">Bohrs atommodell</h2>
-                                    <span className="text-xs text-slate-500">Klicka på ett skal i atomen</span>
-                                </div>
-                                {!isFullscreen && (
-                                    <div className="mb-3 flex flex-wrap items-center gap-3 justify-between">
-                                        <div className="flex items-center gap-3 flex-wrap">
-                                            <label className="text-xs font-semibold text-slate-400 uppercase tracking-wide">Läge</label>
-                                            <div className="mode-toggle">
-                                                <button
-                                                    onClick={() => setModeSafe('emission')}
-                                                    disabled={isAnimating}
-                                                    className={mode === 'emission' ? 'active-emission' : ''}
-                                                >
-                                                    ↓ Emission
-                                                </button>
-                                                <button
-                                                    onClick={() => setModeSafe('absorption')}
-                                                    disabled={isAnimating}
-                                                    className={mode === 'absorption' ? 'active-absorption' : ''}
-                                                >
-                                                    ↑ Absorption
-                                                </button>
-                                            </div>
-                                        </div>
-                                        <div className="flex flex-wrap gap-2">
-                                            {canReset ? (
-                                                <button
-                                                    onClick={handleReset}
-                                                    disabled={isAnimating}
-                                                    className="action-btn action-btn-primary"
-                                                    title="Återställ elektronen till startnivån"
-                                                >
-                                                    ↺ Återställ
-                                                </button>
-                                            ) : (
-                                                <>
-                                                    <button
-                                                        onClick={startTransition}
-                                                        disabled={isAnimating || initialN === finalN}
-                                                        className="action-btn action-btn-primary"
-                                                    >
-                                                        {mode === 'emission' ? '▶ Deexcitera' : '▶ Excitera'}
-                                                    </button>
-                                                    <button
-                                                        onClick={startIonization}
-                                                        disabled={isAnimating}
-                                                        className="action-btn"
-                                                        title="Flytta elektronen till n=∞"
-                                                    >
-                                                        ⚡ Jonisera
-                                                    </button>
-                                                </>
-                                            )}
-                                        </div>
-                                    </div>
-                                )}
-                                <div className="canvas-wrap">
-                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
-                                    <div className="nivo-panels absolute top-3 left-16 right-3 z-10 flex flex-wrap gap-2 pointer-events-none">
-                                        <div className="flex-1 min-w-[230px] rounded-lg border border-purple-500/40 bg-slate-900/85 backdrop-blur-sm p-2 pointer-events-auto">
-                                            <div className="flex items-center gap-2 mb-1.5">
-                                                <span className="w-2 h-2 rounded-full bg-purple-500 inline-block"></span>
-                                                <label className="text-xs font-semibold text-purple-300">Startnivå (<em>n</em><sub>i</sub>)</label>
-                                            </div>
-                                            <div className="flex flex-wrap gap-1">
-                                                {SHELLS.map(n => (
-                                                    <button
-                                                        key={`i-${n}`}
-                                                        onClick={() => handleInitialSelect(n)}
-                                                        disabled={isAnimating}
-                                                        className={`level-btn ${initialN === n ? 'active-initial' : ''}`}
-                                                        style={{padding: '0.3rem 0.55rem', fontSize: '0.78rem', minWidth: '34px'}}
-                                                    >
-                                                        <em>n</em>={n}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                        <div className="flex-1 min-w-[230px] rounded-lg border border-sky-500/40 bg-slate-900/85 backdrop-blur-sm p-2 pointer-events-auto">
-                                            <div className="flex items-center gap-2 mb-1.5">
-                                                <span className="w-2 h-2 rounded-full bg-sky-500 inline-block"></span>
-                                                <label className="text-xs font-semibold text-sky-300">Slutnivå (<em>n</em><sub>f</sub>)</label>
-                                            </div>
-                                            <div className="flex flex-wrap gap-1">
-                                                {SHELLS.map(n => (
-                                                    <button
-                                                        key={`f-${n}`}
-                                                        onClick={() => handleFinalSelect(n)}
-                                                        disabled={isAnimating || isFinalDisabled(n)}
-                                                        className={`level-btn ${finalN === n ? 'active-final' : ''}`}
-                                                        style={{padding: '0.3rem 0.55rem', fontSize: '0.78rem', minWidth: '34px'}}
-                                                    >
-                                                        <em>n</em>={n}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <canvas
-                                        ref={atomCanvasRef}
-                                        width={640}
-                                        height={560}
-                                        onClick={handleAtomClick}
-                                        onMouseMove={handleAtomHover}
-                                        onMouseLeave={() => setAtomHoverN(null)}
-                                        style={{ cursor: isAnimating ? 'default' : 'pointer' }}
-                                    />
+                                    <button onClick={startIonization} disabled={isAnimating || canReset} className="action-btn">Jonisera</button>
                                 </div>
                             </div>
 
-                            <div className="lg:col-span-5 glass-card p-5">
-                                <div className="flex items-center justify-between mb-3">
-                                    <h2 className="text-lg font-semibold text-slate-200">Energinivådiagram</h2>
-                                    <span className="text-xs text-slate-500">Klicka på en nivå för att välja slutnivå</span>
-                                </div>
-                                <div className="canvas-wrap">
-                                    <canvas
-                                        ref={diagramCanvasRef}
-                                        width={440}
-                                        height={560}
-                                        onClick={handleDiagramClick}
-                                        onMouseMove={handleDiagramHover}
-                                        onMouseLeave={() => setDiagramHoverN(null)}
-                                        style={{ cursor: isAnimating ? 'default' : 'pointer' }}
-                                    />
-                                </div>
+                            <div className="kort">
+                                <h2>Atomen</h2>
+                                <canvas ref={atomCanvasRef} className="atom-canvas" width={640} height={560}
+                                        role="img" aria-label="Väteatomen med kärnan i mitten och elektronen i en av sex banor"
+                                        onClick={handleAtomClick} onMouseMove={handleAtomHover} onMouseLeave={() => setAtomHoverN(null)}
+                                        style={{ cursor: isAnimating ? 'default' : 'pointer' }} />
+                            </div>
+
+                            <div className="kort">
+                                <h2>Energinivåer</h2>
+                                <canvas ref={diagramCanvasRef} width={440} height={500}
+                                        role="img" aria-label="Energinivådiagram för väte med nivåerna 1 till 6"
+                                        onClick={handleDiagramClick} onMouseMove={handleDiagramHover} onMouseLeave={() => setDiagramHoverN(null)}
+                                        style={{ cursor: isAnimating ? 'default' : 'pointer' }} />
                             </div>
                         </div>
 
-                        {/* Snabbval och visningsalternativ */}
-                        <div className="glass-card p-5 mb-6">
-                            <div className="flex flex-wrap items-start gap-6 justify-between">
-                                <div className="flex-1 min-w-[280px]">
-                                    <label className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 block">
-                                        Kända spektrallinjer (snabbval)
-                                    </label>
-                                    <div className="flex flex-wrap gap-2">
-                                        {PRESETS_EMISSION.map(p => (
-                                            <button
-                                                key={p.label}
-                                                onClick={() => applyPreset(p.ni, p.nf)}
-                                                disabled={isAnimating}
-                                                className="preset-btn"
-                                                title={`n=${p.ni} → n=${p.nf}`}
-                                            >
-                                                {p.label}
-                                            </button>
-                                        ))}
-                                    </div>
+                        <div className="mini-dolj">
+                            <div className="kort" style={{ marginBottom: '1.25rem' }}>
+                                <span className="etikett">Några av vätets linjer</span>
+                                <div className="knapprad">
+                                    {LINJER.map(p => (
+                                        <button key={p.label} onClick={() => applyPreset(p.ni, p.nf)} disabled={isAnimating} className="preset-btn">{p.label}</button>
+                                    ))}
                                 </div>
-                                <div>
-                                    <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-                                        <input
-                                            type="checkbox"
-                                            checked={showAllSeries}
-                                            onChange={(e) => setShowAllSeries(e.target.checked)}
-                                            className="w-4 h-4 accent-cyan-500"
-                                        />
-                                        Visa alla synliga Balmer-linjer på spektrumet
-                                    </label>
-                                </div>
+                                <label className="flex items-center gap-2 mt-3" style={{ cursor: 'pointer' }}>
+                                    <input type="checkbox" checked={showAllSeries} onChange={(e) => setShowAllSeries(e.target.checked)} className="w-5 h-5" />
+                                    Visa alla synliga linjer
+                                </label>
                             </div>
-                        </div>
 
-                        {/* Resultat + Spektrumstrip */}
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-                            <div className="lg:col-span-5 glass-card p-5">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <div
-                                        className="w-5 h-5 rounded-full"
-                                        style={{
-                                            background: color.hex,
-                                            boxShadow: color.visible ? `0 0 20px ${color.hex}` : 'none',
-                                        }}
-                                    />
-                                    <h2 className="text-lg font-semibold text-slate-100">
-                                        {displayInfo.nf === Infinity
-                                            ? 'Jonisation'
-                                            : `${label}${series.name !== 'Okänd' ? ` (${series.name})` : ''}`}
-                                    </h2>
-                                </div>
-
-                                <div className="space-y-1">
+                            <div className="tva">
+                                <div className="kort">
+                                    <h2>{jon ? 'Jonisering' : 'Fotonen'}</h2>
                                     <div className="data-row">
-                                        <span className="data-label">Övergång</span>
-                                        <span className="data-value">
-                                            <em>n</em><sub>i</sub> = {displayInfo.ni} &nbsp;→&nbsp;
-                                            <em>n</em><sub>f</sub> = {displayInfo.nf === Infinity ? '∞' : displayInfo.nf}
-                                        </span>
+                                        <span>Elektronen</span>
+                                        <span className="data-value">{jon ? `nivå ${displayInfo.ni} → fri` : `nivå ${displayInfo.ni} → nivå ${displayInfo.nf}`}</span>
                                     </div>
                                     <div className="data-row">
-                                        <span className="data-label">Energidifferens</span>
-                                        <span className="data-value text-yellow-300">
-                                            Δ<em>E</em> = {formatNum(deltaE, 2)} eV
-                                        </span>
+                                        <span>{jon ? 'Minsta energi' : 'Energi'}</span>
+                                        <span className="data-value">{formatNum(deltaE, 2)}{'\u00a0'}eV</span>
                                     </div>
                                     <div className="data-row">
-                                        <span className="data-label">Våglängd</span>
-                                        <span className="data-value" style={{ color: color.hex, textShadow: color.visible ? `0 0 10px ${color.hex}` : 'none' }}>
-                                            <em>λ</em> = {formatNum(wavelength, 1)} nm
-                                        </span>
+                                        <span>{jon ? 'Längsta våglängd' : 'Våglängd'}</span>
+                                        <span className="data-value"><em>λ</em> = {formatNum(wavelength, 0)}{'\u00a0'}nm</span>
                                     </div>
                                     <div className="data-row">
-                                        <span className="data-label">Frekvens</span>
-                                        <span className="data-value text-cyan-300">
-                                            <em>f</em> = {formatSci(frequency, 2)} Hz
-                                        </span>
+                                        <span>Frekvens</span>
+                                        <span className="data-value"><em>f</em> = {formatNum(frequency / Math.pow(10, potens), 2)} · 10<sup>{potens}</sup>{'\u00a0'}Hz</span>
                                     </div>
                                     <div className="data-row">
-                                        <span className="data-label">Spektralområde</span>
-                                        <span className="data-value">
-                                            {color.visible ? (
-                                                <span>Synligt — <span style={{ color: color.hex }}>{color.label}</span></span>
-                                            ) : (
-                                                <span className={color.label === 'UV' ? 'text-violet-300' : 'text-red-300'}>
-                                                    {color.label === 'UV' ? 'Ultraviolett' : 'Infrarött'}
-                                                </span>
-                                            )}
-                                        </span>
+                                        <span>Sorts ljus</span>
+                                        <span className="data-value">{omrade}</span>
                                     </div>
-                                    {displayInfo.nf !== Infinity && (
+                                    {!jon && (
                                         <div className="data-row">
-                                            <span className="data-label">Serie</span>
-                                            <span className="data-value" style={{ color: series.accent }}>
-                                                {series.name}-serien
-                                            </span>
+                                            <span>Serie</span>
+                                            <span className="data-value">{series.name}serien</span>
                                         </div>
                                     )}
                                 </div>
+
+                                <div className="kort">
+                                    <h2>Synligt ljus</h2>
+                                    <canvas ref={spectrumCanvasRef} width={640} height={120} style={{ display: 'block', width: '100%', height: 'auto' }}
+                                            role="img" aria-label="Det synliga spektrumet med fotonens våglängd markerad" />
+                                    <p style={{ marginTop: '0.7rem' }}>
+                                        Det svarta strecket visar fotonens våglängd. Väte har fyra tydliga synliga linjer: 656, 486, 434
+                                        och 410{'\u00a0'}nm. Alla fyra kommer från hopp till nivå 2.
+                                    </p>
+                                </div>
                             </div>
 
-                            <div className="lg:col-span-7 glass-card p-5">
-                                <div className="flex items-center justify-between mb-3">
-                                    <h2 className="text-lg font-semibold text-slate-200">Synligt spektrum</h2>
-                                    <span className="text-xs text-slate-500">
-                                        {color.visible ? (window.I18N ? I18N.t('Aktuell linje: {wl} nm ({farg})', { wl: formatNum(wavelength, 0), farg: I18N.t(color.label) }) : `Aktuell linje: ${formatNum(wavelength, 0)} nm (${color.label})`) : 'Utanför synligt område'}
-                                    </span>
+                            <div className="kort">
+                                <h2>Så fungerar det</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                    <div>
+                                        <h3 className="font-semibold mb-1">Energinivåerna</h3>
+                                        <p>Elektronen kan bara ha vissa energier. En fri elektron i vila har energin 0. Därför är energin
+                                        negativ så länge elektronen sitter fast i atomen.</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold mb-1">Emission</h3>
+                                        <p>När elektronen faller till en lägre nivå sänder atomen ut en foton. Fotonens energi är lika stor som
+                                        skillnaden mellan nivåerna. Ett stort hopp ger kort våglängd.</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="font-semibold mb-1">Absorption</h3>
+                                        <p>Atomen kan bara absorbera en foton vars energi passar precis till ett hopp uppåt. Är energin
+                                        minst lika stor som jonisationsenergin blir elektronen i stället fri.</p>
+                                    </div>
                                 </div>
-                                <div className="canvas-wrap" style={{ padding: 0 }}>
-                                    <canvas
-                                        ref={spectrumCanvasRef}
-                                        width={720}
-                                        height={140}
-                                    />
-                                </div>
-                                <p className="text-xs text-slate-500 mt-3">
-                                    Väteatomens Balmer-serie ger de synliga linjerna <em>H-α</em> (656 nm, röd),
-                                    <em> H-β</em> (486 nm, cyan), <em>H-γ</em> (434 nm, violett), <em>H-δ</em> (410 nm, violett)…
-                                    De är fingeravtrycket för väte i stjärnors spektrum.
+                                <p style={{ marginTop: '1rem' }}>
+                                    <strong>Serierna:</strong> Hopp till nivå 1 ger ultraviolett ljus (Lymanserien). Hopp till nivå 2 ger synligt
+                                    ljus och lite ultraviolett (Balmerserien). Hopp till nivå 3 ger infrarött ljus (Paschenserien).
                                 </p>
-                            </div>
-                        </div>
-
-                        {/* Förklaring */}
-                        <div className="glass-card p-6">
-                            <h2 className="text-lg font-semibold text-slate-100 mb-3">Så funkar det</h2>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-sm text-slate-300">
-                                <div>
-                                    <h3 className="font-semibold text-cyan-300 mb-2">Kvantiserade nivåer</h3>
-                                    <p>
-                                        Elektronen kan bara befinna sig i vissa bestämda skal med energierna
-                                        <em> E</em><sub>n</sub> = −13,6&nbsp;eV / <em>n</em>². Avståndet mellan
-                                        nivåerna krymper när <em>n</em> växer — över <em>E</em>=0 blir spektrat
-                                        kontinuerligt och elektronen är fri.
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-amber-300 mb-2">Emission (↓)</h3>
-                                    <p>
-                                        När elektronen hoppar ner från ett högre till ett lägre skal
-                                        skickas överskottsenergin iväg som en foton. Fotonens energi är
-                                        exakt <em>hf</em> = |<em>E</em><sub>i</sub> − <em>E</em><sub>f</sub>|,
-                                        vilket bestämmer våglängden och färgen.
-                                    </p>
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-sky-300 mb-2">Absorption (↑)</h3>
-                                    <p>
-                                        För att hoppa uppåt måste elektronen absorbera en foton med
-                                        <em> precis</em> rätt energi. Det är därför vi ser mörka
-                                        absorptionslinjer i solens spektrum — de våglängder som saknas
-                                        motsvarar hopp i vätet i solens atmosfär.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="mt-6 pt-5 border-t border-slate-700/50 grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                                <div className="glass-card-inner p-3">
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: SERIES[1].accent }}></span>
-                                        <strong className="text-slate-200">Lyman-serien</strong>
-                                    </div>
-                                    <p className="text-slate-400 text-xs">Alla hopp till <em>n</em>=1. Ligger i ultraviolett (91–122 nm).</p>
-                                </div>
-                                <div className="glass-card-inner p-3">
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: SERIES[2].accent }}></span>
-                                        <strong className="text-slate-200">Balmer-serien</strong>
-                                    </div>
-                                    <p className="text-slate-400 text-xs">Alla hopp till <em>n</em>=2. Ligger i synligt ljus + nära UV (365–656 nm).</p>
-                                </div>
-                                <div className="glass-card-inner p-3">
-                                    <div className="flex items-center gap-2 mb-1">
-                                        <span className="w-2.5 h-2.5 rounded-full" style={{ background: SERIES[3].accent }}></span>
-                                        <strong className="text-slate-200">Paschen-serien</strong>
-                                    </div>
-                                    <p className="text-slate-400 text-xs">Alla hopp till <em>n</em>=3. Ligger i infrarött (820 nm och längre).</p>
-                                </div>
+                                <p style={{ marginTop: '0.8rem' }}>
+                                    <strong>Bilden är en modell.</strong> Elektronen går egentligen inte i cirklar runt kärnan. Banorna är inte
+                                    ritade i skala, och avstånden mellan de övre energinivåerna är uppförstorade så att nivåerna syns var för sig.
+                                </p>
                             </div>
                         </div>
                     </div>

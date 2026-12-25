@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceleration och fritt fall — Fysiklabbet</title>
-    <meta name="description" content="Vänd två glasrör med ett rosenblad och ett mynt — och se hur luftmotståndet försvinner i vakuum. Växla även till tyngdfaktorn g på jorden.">
+    <meta name="description" content="Vänd två glasrör med ett rosenblad och ett mynt, pumpa ut luften och se dem falla lika fort. Mät också tyngdaccelerationen g på olika platser på jorden.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-tyngdfaktor-jorden.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Acceleration och fritt fall — Fysik nivå 1">
-    <meta property="og:description" content="Vänd två glasrör med ett rosenblad och ett mynt — och se hur luftmotståndet försvinner i vakuum. Växla även till tyngdfaktorn g på jorden.">
+    <meta property="og:description" content="Vänd två glasrör med ett rosenblad och ett mynt, pumpa ut luften och se dem falla lika fort. Mät också tyngdaccelerationen g på olika platser på jorden.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-tyngdfaktor-jorden.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Acceleration och fritt fall — Fysik nivå 1">
-    <meta name="twitter:description" content="Vänd två glasrör med ett rosenblad och ett mynt — och se hur luftmotståndet försvinner i vakuum. Växla även till tyngdfaktorn g på jorden.">
+    <meta name="twitter:description" content="Vänd två glasrör med ett rosenblad och ett mynt, pumpa ut luften och se dem falla lika fort. Mät också tyngdaccelerationen g på olika platser på jorden.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -49,7 +49,7 @@
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
 
-        /* ── Lägesflikar (Fritt fall i vakuum / Tyngdfaktorn på jorden) ── */
+        /* ── Lägesflikar (Fritt fall i vakuum / Tyngdaccelerationen på jorden) ── */
         .tab-button {
             transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
             background: transparent;
@@ -120,8 +120,6 @@
         }
         .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
 
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
 
         /* Knappar */
         .btn-toggle {
@@ -149,61 +147,28 @@
         details > summary::-webkit-details-marker { display: none; }
         .accordion-head { cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
 
-        /* ── Globsimuleringen (Tyngdfaktorn på jorden) ── */
-        #canvas-container {
-            width: 100%;
-            height: 560px;
-            position: relative;
-            background: linear-gradient(to bottom, #000428, #004e92);
-            border-radius: 12px;
-            overflow: hidden;
+        /* ── Globsimuleringen (Tyngdaccelerationen på jorden) ── */
+        .glob-wrap { height: 560px; background: #05070d; }
+        .glob-mount { position: absolute; inset: 0; }
+        .glob-mount canvas { display: block; cursor: grab; touch-action: pan-y; }
+        .glob-mount canvas:active { cursor: grabbing; }
+        .glob-info {
+            position: absolute; left: 14px; bottom: 48px; z-index: 5; font-size: 14px; line-height: 1.5;
+            background: rgba(246,242,234,0.94); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px; padding: 9px 13px;
         }
-        .info-panel {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--lab-bg);
-            border: 1px solid var(--lab-line-strong);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-            min-width: 210px;
-            color: var(--lab-ink);
+        .glob-info .glob-g { font-size: 20px; font-weight: 700; color: #a3203a; }
+        .glob-wrap .scene-hint { background: rgba(246,242,234,0.9); color: #3a4151; }
+        .scene-hint { font-size: 13px !important; }
+        @media (min-width: 601px) {
+            /* rutan ligger under textraden överst i scenen, aldrig över den */
+            .ror-scen:not(:fullscreen) > .scene-toggles, body.lab-sim .ror-scen:not(:fullscreen) > .st-show-btn { top: 74px; }
         }
-        .instruction-panel {
-            position: absolute;
-            bottom: 20px;
-            left: 20px;
-            background: var(--lab-bg);
-            border: 1px solid var(--lab-line-strong);
-            padding: 15px 18px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
-            max-width: 300px;
-            color: var(--lab-ink);
-        }
-        .panel-divider { border: none; border-top: 1px solid var(--lab-line-strong); margin: 12px 0; }
-        .dark-checkbox {
-            appearance: none; -webkit-appearance: none;
-            width: 16px; height: 16px;
-            border: 1.5px solid var(--lab-line-strong);
-            border-radius: 3px; background: #fff; cursor: pointer;
-            position: relative; flex-shrink: 0; transition: all 0.15s;
-        }
-        .dark-checkbox:checked { background: var(--lab-ink); border-color: var(--lab-ink); }
-        .dark-checkbox:checked::after {
-            content: ''; position: absolute; left: 4px; top: 1px;
-            width: 5px; height: 9px; border: 2px solid var(--lab-bg);
-            border-top: none; border-left: none; transform: rotate(45deg);
-        }
-        .dark-checkbox:hover { border-color: var(--lab-ink); }
-        #canvas-container canvas { cursor: grab; }
-        #canvas-container canvas:active { cursor: grabbing; }
-
-        @media (max-width: 768px) {
-            #canvas-container { height: 420px; }
-            .info-panel { top: 10px; right: 10px; min-width: 170px; padding: 14px; }
-            .instruction-panel { bottom: 10px; left: 10px; max-width: 220px; padding: 12px; }
+        @media (max-width: 600px) {
+            body.lab-sim .glob-wrap:not(:fullscreen) .glob-mount { position: relative; inset: auto; height: 360px; }
+            body.lab-sim .glob-wrap:is(:fullscreen, :-webkit-full-screen) .glob-mount {
+                position: sticky; inset: auto; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 52vh;
+            }
         }
 
         /* Vakuumpumpens kolv pumpar när luft sugs ut */
@@ -232,7 +197,7 @@
 <body class="lab-sim">
     <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
-            <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
+            <span>FYSIKLABBET: TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
     </div>
 
@@ -322,10 +287,14 @@
         const Y_BOT = 467;                    // föremålets vilo-/landningsläge (mitt), liggande på proppen
         const Y_TOP = 2 * CY - Y_BOT;         // toppläge efter vändning (speglat → inget hopp)
 
-        // Fysik (px, sekunder)
-        const G = 980;                        // tyngdacceleration i px/s²
-        const K_PETAL = 13.0;                 // luftmotståndskonstant, rosenblad (stor)
-        const K_COIN = 0.7;                   // luftmotståndskonstant, mynt (liten)
+        // Fysik (px, sekunder på skärmen). Fallet visas i HALV fart: en sekund på
+        // skärmen är 0,5 s i verkligheten. g = 980 px per skärmsekund² blir då
+        // 3 920 px/s², och 9,82 m/s² ger skalan 399 px/m. Fallsträckan 390 px är
+        // alltså 0,98 m, och fritt fall tar √(2 · 0,98/9,82) = 0,45 s.
+        const G = 980;                        // tyngdacceleration, px per skärmsekund²
+        const FART = 0.5;                     // verklig tid per skärmsekund
+        const K_PETAL = 4.0;                  // luftmotstånd, rosenblad (gränsfart cirka 1,2 m/s)
+        const K_COIN = 0.15;                  // luftmotstånd, mynt (märks knappt)
         const FLIP_DUR = 900;                 // vändningens längd (ms)
 
         const initMotion = () => ({
@@ -408,16 +377,16 @@
             }
             return (
                 <g style={{ fontFamily: 'Poppins, sans-serif' }}>
-                    <rect x={cx - R - 10} y={cy - R - 12} width={2 * R + 20} height={R + 40} rx="10"
+                    <rect x={cx - R - 14} y={cy - R - 32} width={2 * R + 28} height={R + 58} rx="10"
                           fill="rgba(246,242,234,0.92)" stroke="var(--lab-line-strong)" />
                     <path d={`M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`}
                           fill="none" stroke="#cdbfa8" strokeWidth="6" strokeLinecap="round" />
                     {ticks}
                     <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#c8324a" strokeWidth="3" strokeLinecap="round" />
                     <circle cx={cx} cy={cy} r="4.5" fill="#0f1620" />
-                    <text x={cx - R + 2} y={cy + 16} fontSize="9" fill="#5a6170">vakuum</text>
-                    <text x={cx + R - 2} y={cy + 16} fontSize="9" textAnchor="end" fill="#5a6170">1 atm</text>
-                    <text x={cx} y={cy - R - 1} textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f1620">
+                    <text x={cx - R - 8} y={cy + 18} fontSize="12" fill="#3a4151">vakuum</text>
+                    <text x={cx + R + 8} y={cy + 18} fontSize="12" textAnchor="end" fill="#3a4151">1 atm</text>
+                    <text x={cx} y={cy - R - 12} textAnchor="middle" fontSize="15" fontWeight="700" fill="#0f1620">
                         {Math.round(air * 100)} % luft
                     </text>
                 </g>
@@ -460,9 +429,9 @@
             const oy = obj.y;
 
             // hastighetspil (under fall) — startar vid föremålets nederkant, pekar nedåt
-            const objR = 10;
-            const vLen = Math.min(72, obj.v * 0.085);
-            const showVel = show.vel && falling && !obj.landed && vLen > 4;
+            const objR = kind === 'coin' ? 19 : 12;
+            const vLen = obj.v * 0.045;
+            const showVel = show.vel && falling && !obj.landed && vLen > 3;
 
             const visMols = Math.round(air * mols.length);
 
@@ -534,24 +503,25 @@
                     {showVel && (
                         <g>
                             <line x1={cx} y1={oy + objR} x2={cx} y2={oy + objR + vLen}
-                                  stroke="#c8324a" strokeWidth="3.5" strokeLinecap="round" />
+                                  stroke="#2563c9" strokeWidth="3.5" strokeLinecap="butt" />
                             <path d={`M ${cx} ${oy + objR + vLen + 6} L ${cx - 5} ${oy + objR + vLen - 4} L ${cx + 5} ${oy + objR + vLen - 4} Z`}
-                                  fill="#c8324a" />
+                                  fill="#2563c9" />
+                            <text x={cx + 9} y={oy + objR + vLen} fontSize="17" fontStyle="italic" fontWeight="600" fill="#2563c9">v</text>
                         </g>
                     )}
 
                     {/* etikett under stativplattan */}
-                    <text x={cx} y={TUBE_BOT + 42} textAnchor="middle" fontSize="15" fontWeight="700"
+                    <text x={cx} y={TUBE_BOT + 42} textAnchor="middle" fontSize="18" fontWeight="700"
                           fill="var(--lab-ink)" style={{ fontFamily: 'Poppins, sans-serif' }}>
                         {kind === 'petal' ? 'Rosenblad' : 'Mynt'}
                     </text>
 
                     {/* stoppur under etiketten */}
                     {show.timer && (
-                        <text x={cx} y={TUBE_BOT + 64} textAnchor="middle" fontSize="14" fontWeight="600"
+                        <text x={cx} y={TUBE_BOT + 66} textAnchor="middle" fontSize="18" fontWeight="600"
                               fill={obj.landed ? '#c8324a' : 'var(--lab-ink-muted)'}
                               style={{ fontFamily: 'var(--lab-font-mono, monospace)' }}>
-                            {fmt2(obj.landed ? obj.tLand : (falling ? t : 0))} s
+                            {fmt2(obj.landed ? obj.tLand : (falling ? t * FART : 0))} s
                         </text>
                     )}
                 </g>
@@ -568,10 +538,10 @@
             let verdict = null;
             if (landed) {
                 verdict = vacuum
-                    ? 'I vakuum föll de lika fort — samma tyngdacceleration g!'
+                    ? 'I vakuum föll de lika fort. Accelerationen är g för båda.'
                     : (air > 0.4
                         ? 'Luftmotståndet bromsar det lätta rosenbladet kraftigt.'
-                        : 'Mindre luft → mindre skillnad. Pumpa ut allt!');
+                        : 'Mindre luft gav mindre skillnad. Pumpa ut allt!');
             }
 
             return (
@@ -628,7 +598,7 @@
                                     <rect x="346" y="424" width="28" height="8" rx="3" fill="#374151" />
                                 </g>
                                 <rect className="pump-kropp" x="332" y="456" width="56" height="30" rx="5" fill="#9aa3af" stroke="#6b7280" strokeWidth="1.5" />
-                                <text x="360" y="476" textAnchor="middle" fontSize="9" fontWeight="700" fill="#1f2937">PUMP</text>
+                                <text x="360" y="476" textAnchor="middle" fontSize="13" fontWeight="700" fill="#1f2937">Pump</text>
                                 {/* osynlig träffyta över kolv och kropp */}
                                 <rect x="326" y="416" width="68" height="74" fill="transparent" />
                             </g>
@@ -661,7 +631,7 @@
                         <rect x="128" y="6" width="464" height="28" rx="8"
                               fill={landed && vacuum ? 'rgba(200,50,74,0.10)' : 'rgba(246,242,234,0.88)'}
                               stroke={landed ? '#c8324a' : 'var(--lab-line-strong)'} strokeWidth="1.2" />
-                        <text x="360" y="25" textAnchor="middle" fontSize="13.5"
+                        <text x="360" y="25" textAnchor="middle" fontSize="15"
                               fontWeight={landed ? 700 : 600}
                               fill={landed ? '#c8324a' : 'var(--lab-ink-muted)'}>
                             {verdict ? verdict : (vacuum ? 'Rören är tömda på luft' : 'Rören innehåller luft')}
@@ -681,11 +651,10 @@
             const [show, setShow] = useState({ timer: true, vel: false, particles: true });
 
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [controlsOpen, setControlsOpen] = useState(false);
+            const [verktyg, setVerktyg] = useState(true);   // rutan utfälld
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
             const flipStartRef = useRef(0);
-            const fallStartRef = useRef(0);
             const airRafRef = useRef(null);
 
             const apply = (next) => { mRef.current = next; setMotion(next); };
@@ -704,7 +673,6 @@
                     if (cur.phase === 'flip') {
                         const k = Math.min((now - flipStartRef.current) / FLIP_DUR, 1);
                         if (k >= 1) {
-                            fallStartRef.current = now;
                             apply({
                                 phase: 'fall', sY: 1, t: 0,
                                 petal: { y: Y_TOP, v: 0, landed: false, tLand: null },
@@ -721,16 +689,18 @@
                     const a = airRef.current;
                     const stepObj = (o, K) => {
                         if (o.landed) return o;
-                        let v = o.v, y = o.y;
-                        const acc = G - K * a * v;
-                        v += acc * dt; y += v * dt;
-                        if (y >= Y_BOT)
-                            return { y: Y_BOT, v: 0, landed: true, tLand: (now - fallStartRef.current) / 1000 };
+                        const acc = G - K * a * o.v;
+                        const y = o.y + o.v * dt + 0.5 * acc * dt * dt;   // exakt när a är konstant
+                        const v = o.v + acc * dt;
+                        if (y >= Y_BOT) {
+                            const del = (Y_BOT - o.y) / (y - o.y);       // landningen inom tidssteget
+                            return { y: Y_BOT, v: 0, landed: true, tLand: (cur.t + del * dt) * FART };
+                        }
                         return { y, v, landed: false, tLand: null };
                     };
                     const petal = stepObj(cur.petal, K_PETAL);
                     const coin = stepObj(cur.coin, K_COIN);
-                    const t = (now - fallStartRef.current) / 1000;
+                    const t = cur.t + dt;                                 // skärmtid
                     const phase = petal.landed && coin.landed ? 'landed' : 'fall';
                     apply({ phase, sY: 1, t, petal, coin });
                     if (phase === 'fall') raf = requestAnimationFrame(tick);
@@ -817,20 +787,38 @@
                 if (slagMalRef.current !== null && Math.abs(air - slagMalRef.current) < 1e-6) slagMalRef.current = null;
             }, [air]);
             const letAirIn = () => animateAir(1, 1500);
+            const sattLuft = (v) => {
+                if (airRafRef.current) cancelAnimationFrame(airRafRef.current);
+                slagMalRef.current = null; setPumping(false); setVenting(false);
+                setAirBoth(parseFloat(v) / 100);
+            };
             const tShow = (k) => setShow((s) => ({ ...s, [k]: !s[k] }));
 
             const sceneToggles = () => (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setVerktyg(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label><input type="checkbox" checked={show.timer} onChange={() => tShow('timer')} /><span>Stoppur</span></label>
                     <label><input type="checkbox" checked={show.particles} onChange={() => tShow('particles')} /><span>Luftpartiklar</span></label>
                     <label><input type="checkbox" checked={show.vel} onChange={() => tShow('vel')} /><span>Hastighetspilar</span></label>
                     {isFullscreen && (
+                        <div className="st-sliders" style={{ marginTop: 8 }}>
+                            <div className="st-title">Reglage</div>
+                            <div className="st-slider">
+                                <div className="st-slider-top"><span>Mängd luft</span><strong>{Math.round(air * 100)} %</strong></div>
+                                <input type="range" min="0" max="100" step="1" value={Math.round(air * 100)} aria-label="Mängd luft i rören"
+                                       onChange={(e) => sattLuft(e.target.value)} />
+                            </div>
+                        </div>
+                    )}
+                    {isFullscreen && (
                         <div className="st-actions">
-                            <button className="btn-primary" onClick={doFlip} disabled={busy}>Vänd rören &amp; släpp</button>
+                            <button className="btn-primary" onClick={doFlip} disabled={busy}>Vänd rören</button>
                             <button className="btn-toggle" onClick={pumpOut} disabled={pumping}>Pumpa ut luften</button>
                             <button className="btn-toggle" onClick={letAirIn} disabled={pumping}>Släpp in luft</button>
-                            <button className="btn-toggle" onClick={reset} disabled={busy}>↻ Återställ</button>
+                            <button className="btn-toggle" onClick={reset} disabled={busy}>Återställ</button>
                         </div>
                     )}
                 </div>
@@ -843,58 +831,35 @@
                 </div>
             );
 
-            const pT = motion.petal.landed ? motion.petal.tLand : (motion.phase === 'fall' ? motion.t : 0);
-            const cT = motion.coin.landed ? motion.coin.tLand : (motion.phase === 'fall' ? motion.t : 0);
+            const pT = motion.petal.landed ? motion.petal.tLand : (motion.phase === 'fall' ? motion.t * FART : 0);
+            const cT = motion.coin.landed ? motion.coin.tLand : (motion.phase === 'fall' ? motion.t * FART : 0);
 
             return (
                 <React.Fragment>
-                    {/* formelkort */}
-                    <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-10 gap-y-3">
-                        <div className="flex items-center gap-3">
-                            <span style={{ fontSize: 18, color: 'var(--lab-ink)' }}>
-                                I vakuum: <em>a</em> = <em>g</em>
-                            </span>
-                            <span className="text-sm" style={{ color: 'var(--lab-ink-muted)' }}>
-                                — samma acceleration för alla föremål, oavsett massa
-                            </span>
+                    {/* de två fallen */}
+                    <div className="glass-card rounded-xl p-4 mb-6 grid md:grid-cols-2 gap-x-10 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                        <div>
+                            <div style={{ fontSize: 19 }}>I vakuum: <span style={{ whiteSpace: 'nowrap' }}><em>a</em> = <em>g</em></span></div>
+                            <div className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Alla föremål har samma acceleration, oavsett massa och form.</div>
                         </div>
-                        <div className="flex items-center gap-3">
-                            <span style={{ fontSize: 18, color: 'var(--lab-ink)' }}>
-                                Med luft: <em>a</em> = <em>g</em> − <em>F</em><sub>luft</sub>∕<em>m</em>
-                            </span>
-                            <span className="text-sm" style={{ color: 'var(--lab-ink-muted)' }}>
-                                — luftmotståndet bromsar lätta, stora föremål mest
-                            </span>
+                        <div>
+                            <div style={{ fontSize: 19 }}>Med luft: <span style={{ whiteSpace: 'nowrap' }}><em>a</em> &lt; <em>g</em></span></div>
+                            <div className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Luftmotståndet gör accelerationen mindre, mest för ett lätt föremål med stor yta.</div>
+                        </div>
+                        <div className="text-sm md:col-span-2" style={{ color: 'var(--lab-ink-soft)' }}>
+                            <em>a</em> = föremålets acceleration (m/s²)<br /><em>g</em> = tyngdaccelerationen, 9,82 m/s² i Sverige
                         </div>
                     </div>
 
                     <main className="flex flex-col lg:flex-row gap-6">
                         {/* Scen */}
                         <div className="lg:w-3/5 order-1">
-                            <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                            <div className="scene-wrap ror-scen" data-theme="ljusPapper" ref={sceneWrapRef}>
                                 <VacuumScene motion={motion} air={air} show={show} pumping={pumping} svgRef={svgRef} onPumpSlag={pumpSlag} slag={slag} onVand={doFlip} venting={venting} onVentil={letAirIn} />
-                                {sceneToggles()}
-
-                                {isFullscreen && (
-                                    <React.Fragment>
-                                        <div className={`fs-controls ${controlsOpen ? '' : 'collapsed'}`}>
-                                            <div className="fs-row">
-                                                <span className="fs-label" style={{ minWidth: 150 }}>Mängd luft i rören</span>
-                                                <input type="range" min="0" max="100" step="1" value={Math.round(air * 100)}
-                                                       onChange={(e) => { if (airRafRef.current) cancelAnimationFrame(airRafRef.current); slagMalRef.current = null; setAirBoth(parseFloat(e.target.value) / 100); }} />
-                                                <span className="fs-value" style={{ minWidth: 70, textAlign: 'right' }}>{Math.round(air * 100)} %</span>
-                                            </div>
-                                        </div>
-                                        <button className="fs-toggle-handle" onClick={() => setControlsOpen((o) => !o)}
-                                                title={controlsOpen ? 'Dölj reglage' : 'Visa reglage'} aria-expanded={controlsOpen}>
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                 strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                                                 style={{ transform: controlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                                                <path d="M6 9l6 6 6-6" />
-                                            </svg>
-                                            <span>{controlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                                        </button>
-                                    </React.Fragment>
+                                {verktyg ? sceneToggles() : (
+                                    <button className="st-show-btn" onClick={() => setVerktyg(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                                    </button>
                                 )}
 
                                 <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -909,7 +874,7 @@
                                         </svg>
                                     )}
                                 </button>
-                                <div className="scene-hint">Vänd rören och jämför fallen. Klicka sedan på pumpen tills luften är ute och vänd igen</div>
+                                <div className="scene-hint">Vänd rören och jämför fallen. Pumpa sedan ut luften och vänd igen. Fallet visas i halv fart.</div>
                             </div>
                         </div>
 
@@ -918,9 +883,9 @@
                             <div className="glass-card rounded-xl p-4 mb-3">
                                 <h3 className="font-bold text-sm mb-3" style={{ color: 'var(--lab-ink)' }}>1. Vänd rören</h3>
                                 <button className="btn-primary w-full mb-2" onClick={doFlip} disabled={busy}>
-                                    Vänd rören &amp; släpp
+                                    Vänd rören
                                 </button>
-                                <button className="btn-toggle w-full" onClick={reset} disabled={busy}>↻ Återställ</button>
+                                <button className="btn-toggle w-full" onClick={reset} disabled={busy}>Återställ</button>
                                 <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>
                                     Du kan också klicka på rören i bilden för att vända dem.
                                 </p>
@@ -931,7 +896,7 @@
                                 <div className="flex items-center gap-2 mb-3">
                                     <span className="text-xs flex-shrink-0" style={{ minWidth: 92, color: 'var(--lab-ink-soft)' }}>Mängd luft</span>
                                     <input type="range" min="0" max="100" step="1" value={Math.round(air * 100)}
-                                           onChange={(e) => { if (airRafRef.current) cancelAnimationFrame(airRafRef.current); slagMalRef.current = null; setAirBoth(parseFloat(e.target.value) / 100); }}
+                                           onChange={(e) => sattLuft(e.target.value)}
                                            className="flex-1 cursor-pointer" />
                                     <span className="font-mono font-semibold text-sm flex-shrink-0" style={{ minWidth: 44, textAlign: 'right', color: 'var(--lab-accent)' }}>{Math.round(air * 100)} %</span>
                                 </div>
@@ -948,7 +913,10 @@
                             </div>
 
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>Falltid</h3>
+                                <h3 className="font-bold text-sm mb-1" style={{ color: 'var(--lab-ink)' }}>Falltid</h3>
+                                <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Föremålen faller 0,98 m. Stoppuret visar den verkliga tiden, men fallet visas i halv fart.
+                                </p>
                                 <div className="grid grid-cols-2 gap-2">
                                     <Readout label="Rosenblad" value={fmt2(pT) + ' s'} accent={motion.petal.landed} />
                                     <Readout label="Mynt" value={fmt2(cT) + ' s'} accent={motion.coin.landed} />
@@ -956,8 +924,8 @@
                                 {motion.phase === 'landed' && (
                                     <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
                                         {air < 0.06
-                                            ? <span><strong>Lika falltid!</strong> Utan luftmotstånd har båda accelerationen <em>a</em> = <em>g</em>.</span>
-                                            : <span>Skillnad i falltid beror på <strong>luftmotståndet</strong> — det märks mest på det lätta rosenbladet.</span>}
+                                            ? <span><strong>Lika falltid!</strong> Utan luftmotstånd har båda accelerationen <span style={{ whiteSpace: 'nowrap' }}><em>a</em> = <em>g</em></span>.</span>
+                                            : <span>Skillnaden i falltid beror på <strong>luftmotståndet</strong>. Det märks mest på det lätta rosenbladet.</span>}
                                     </p>
                                 )}
                             </div>
@@ -967,21 +935,22 @@
                     {/* Pedagogiska sektioner */}
                     <div className="grid md:grid-cols-2 gap-4 mt-6">
                         <div className="glass-card rounded-xl p-4">
-                            <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>🍃 Varför faller de olika fort i luft?</h3>
+                            <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Varför faller de olika fort i luft?</h3>
                             <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                Luften bromsar ett fallande föremål med en kraft (<em>luftmotstånd</em>) som ökar
-                                med farten och med föremålets yta. Rosenbladet är lätt och har stor yta — luftmotståndet
-                                blir snabbt lika stort som tyngdkraften, och bladet faller med nästan konstant, låg fart.
-                                Myntet är tungt och litet, så luftmotståndet betyder nästan ingenting.
+                                Luften bromsar ett fallande föremål. Luftmotståndet blir större ju fortare föremålet
+                                faller och ju större yta det har. Rosenbladet är lätt och har stor yta. Det slutar
+                                därför snart att öka sin fart och faller sedan med nästan konstant, låg fart. Myntet är
+                                tyngre och har liten yta, så här märks luftmotståndet knappt.
                             </p>
                         </div>
                         <div className="glass-card rounded-xl p-4">
-                            <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>🌑 Utan luft faller allt lika fort</h3>
+                            <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Utan luft faller allt lika fort</h3>
                             <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                 Tar man bort luften försvinner luftmotståndet. Då verkar bara tyngdkraften, och
-                                accelerationen blir <em>a</em> = <em>g</em> ≈ 9,82 m/s² för <strong>alla</strong> föremål, oavsett
-                                massa och form. Astronauten David Scott visade detta på månen 1971 genom att släppa
-                                en hammare och en fjäder samtidigt — de landade samtidigt. Titta själv:
+                                accelerationen blir <em>a</em> = <em>g</em> = 9,82 m/s² för <strong>alla</strong> föremål, oavsett
+                                massa och form. Astronauten David Scott visade det på månen 1971, där det inte finns
+                                någon luft. Han släppte en hammare och en fjäder samtidigt, och de landade samtidigt.
+                                (På månen är <em>g</em> bara 1,62 m/s², så där faller allt långsammare.)
                             </p>
                             <div className="mt-3" style={{ position: 'relative', aspectRatio: '4 / 3',
                                  background: '#0f1620', borderRadius: 8, overflow: 'hidden',
@@ -1003,12 +972,13 @@
 
                     <details className="glass-card rounded-xl p-4 mt-4">
                         <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                            <span>⚠️ Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                         </summary>
                         <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                            <li><strong>"Tunga föremål faller snabbare än lätta."</strong> Nej — i vakuum faller de lika fort. I vardagen ser det olika ut bara på grund av luftmotståndet.</li>
-                            <li><strong>"Luftmotståndet beror bara på massan."</strong> Nej — det beror på fart, yta och form. Ett lätt föremål med stor yta (blad, fjäder) bromsas mest.</li>
-                            <li><strong>"I vakuum är föremålet tyngdlöst."</strong> Nej — tyngdkraften finns kvar (det är därför de faller). Det är bara luftmotståndet som är borta.</li>
+                            <li><strong>”Tunga föremål faller snabbare än lätta.”</strong> Nej, i vakuum faller de lika fort. I vardagen ser det olika ut bara på grund av luftmotståndet.</li>
+                            <li><strong>”Luftmotståndet beror bara på massan.”</strong> Nej, det beror på fart, yta och form. Men ett lätt föremål påverkas mer av samma luftmotstånd än ett tungt. Därför bromsas ett blad eller en fjäder mest.</li>
+                            <li><strong>”Accelerationen är större när föremålet faller fortare.”</strong> Nej, i vakuum är accelerationen hela tiden <em>g</em>. Det är hastigheten som ökar, med 9,82 m/s varje sekund.</li>
+                            <li><strong>”I vakuum är föremålet tyngdlöst.”</strong> Nej, tyngdkraften finns kvar. Det är därför de faller. Det är bara luftmotståndet som är borta.</li>
                         </ul>
                     </details>
                 </React.Fragment>
@@ -1016,10 +986,20 @@
         };
 
         /* ════════════════════════════════════════════════════════════
-           SIMULERING 2 — Tyngdfaktorn på jorden (interaktiv jordglob)
+           SIMULERING 2 — Tyngdaccelerationen på jorden (interaktiv jordglob)
            ════════════════════════════════════════════════════════════ */
+        // 59,34 → "59,3° nord", −8,2 → "8,2° syd"
+        const grad = (v, plus, minus) => {
+            const s = Math.abs(v).toFixed(1);
+            if (parseFloat(s) === 0) return '0°';
+            return s.replace('.', ',') + '° ' + (v > 0 ? plus : minus);
+        };
+
         function GlobeBody() {
             const containerRef = useRef(null);
+            const wrapRef = useRef(null);
+            const [isFullscreen, setIsFullscreen] = useState(false);
+            const [verktyg, setVerktyg] = useState(true);
             const [clickedPoint, setClickedPoint] = useState(null);
             const [gravity, setGravity] = useState(null);
             const [showEquator, setShowEquator] = useState(true);
@@ -1029,9 +1009,10 @@
             const polesRef = useRef(null);
 
             useEffect(() => {
-                if (!containerRef.current) return;
-                requestAnimationFrame(() => {
-                    if (!containerRef.current) return;
+                const mount = containerRef.current;
+                if (!mount) return;
+                let stada = null;
+                const start = requestAnimationFrame(() => {
 
                     const scene = new THREE.Scene();
                     sceneRef.current = scene;
@@ -1052,7 +1033,8 @@
                     const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.02 });
                     const starsVertices = [];
                     for (let i = 0; i < 1000; i++) {
-                        starsVertices.push((Math.random() - 0.5) * 50, (Math.random() - 0.5) * 50, (Math.random() - 0.5) * 50);
+                        const st = [0, 1, 2].map(() => (Math.random() - 0.5) * 50);
+                        if (Math.hypot(...st) > 8) starsVertices.push(...st);   // aldrig framför jorden
                     }
                     starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
                     scene.add(new THREE.Points(starsGeometry, starsMaterial));
@@ -1066,7 +1048,9 @@
                     const material = new THREE.MeshPhongMaterial({ map: earthTexture, shininess: 5 });
                     const earth = new THREE.Mesh(geometry, material);
                     earth.position.set(0, 0, 0);
-                    earth.rotation.y = Math.PI;
+                    // Europa mot betraktaren (longitud 15° öst), lutad så att Sverige syns bra
+                    earth.rotation.y = -Math.PI / 2 - 15 * Math.PI / 180;
+                    earth.rotation.x = 0.7;
 
                     const equatorPoints = [];
                     const equatorSegments = 128;
@@ -1113,7 +1097,7 @@
                             const deltaY = e.clientY - previousMousePosition.y;
                             if (Math.abs(deltaX) > 2 || Math.abs(deltaY) > 2) hasDragged = true;
                             earth.rotation.y += deltaX * 0.005;
-                            earth.rotation.x += deltaY * 0.005;
+                            earth.rotation.x = Math.max(-1.57, Math.min(1.57, earth.rotation.x + deltaY * 0.005));
                             previousMousePosition = { x: e.clientX, y: e.clientY };
                         }
                     };
@@ -1141,8 +1125,9 @@
                             const g = 9.78 + 0.05 * Math.pow(Math.sin(latRad), 2);
                             setGravity(g.toFixed(2).replace('.', ','));
                             setClickedPoint({
-                                latitude: latitude.toFixed(1).replace('.', ','),
-                                longitude: (Math.atan2(localPoint.x, localPoint.z) * (180 / Math.PI)).toFixed(1).replace('.', ','),
+                                latitude: grad(latitude, 'nord', 'syd'),
+                                // SphereGeometry: longitud 0 ligger på +x och 90° öst på −z
+                                longitude: grad(Math.atan2(-localPoint.z, localPoint.x) * (180 / Math.PI), 'öst', 'väst'),
                             });
                             if (marker) earth.remove(marker);
                             const markerGroup = new THREE.Group();
@@ -1161,34 +1146,59 @@
                         }
                     };
 
-                    renderer.domElement.addEventListener('mousedown', onMouseDown);
-                    renderer.domElement.addEventListener('mousemove', onMouseMove);
-                    renderer.domElement.addEventListener('mouseup', onMouseUp);
+                    // pointer-händelser: samma kod för mus, penna och finger
+                    renderer.domElement.addEventListener('pointerdown', onMouseDown);
+                    window.addEventListener('pointermove', onMouseMove);
+                    window.addEventListener('pointerup', onMouseUp);
+                    window.addEventListener('pointercancel', onMouseUp);
                     renderer.domElement.addEventListener('click', onClick);
                     renderer.domElement.addEventListener('wheel', onWheel);
 
-                    const animate = () => { requestAnimationFrame(animate); renderer.render(scene, camera); };
+                    let raf = 0;
+                    const animate = () => { raf = requestAnimationFrame(animate); renderer.render(scene, camera); };
                     animate();
 
                     const handleResize = () => {
-                        if (!containerRef.current) return;
-                        camera.aspect = containerRef.current.clientWidth / containerRef.current.clientHeight;
+                        const w = mount.clientWidth, h = mount.clientHeight;
+                        if (!w || !h) return;
+                        camera.aspect = w / h;
+                        // stående yta: vidga synfältet i höjdled så att hela jorden ryms i bredd
+                        camera.fov = w >= h ? 75 : 2 * Math.atan(Math.tan(37.5 * Math.PI / 180) * h / w) * 180 / Math.PI;
                         camera.updateProjectionMatrix();
-                        renderer.setSize(containerRef.current.clientWidth, containerRef.current.clientHeight);
+                        renderer.setSize(w, h);
                     };
-                    window.addEventListener('resize', handleResize);
+                    const ro = new ResizeObserver(handleResize);
+                    ro.observe(mount);
+                    handleResize();
 
-                    return () => {
-                        window.removeEventListener('resize', handleResize);
-                        renderer.domElement.removeEventListener('mousedown', onMouseDown);
-                        renderer.domElement.removeEventListener('mousemove', onMouseMove);
-                        renderer.domElement.removeEventListener('mouseup', onMouseUp);
-                        renderer.domElement.removeEventListener('click', onClick);
-                        renderer.domElement.removeEventListener('wheel', onWheel);
-                        containerRef.current?.removeChild(renderer.domElement);
+                    stada = () => {
+                        cancelAnimationFrame(raf);
+                        ro.disconnect();
+                        window.removeEventListener('pointermove', onMouseMove);
+                        window.removeEventListener('pointerup', onMouseUp);
+                        window.removeEventListener('pointercancel', onMouseUp);
+                        renderer.domElement.remove();
+                        renderer.dispose();
                     };
                 });
+                return () => { cancelAnimationFrame(start); if (stada) stada(); };
             }, []);
+
+            useEffect(() => {
+                const h = () => setIsFullscreen((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current);
+                document.addEventListener('fullscreenchange', h);
+                document.addEventListener('webkitfullscreenchange', h);
+                return () => {
+                    document.removeEventListener('fullscreenchange', h);
+                    document.removeEventListener('webkitfullscreenchange', h);
+                };
+            }, []);
+            const toggleFullscreen = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement)
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
 
             useEffect(() => { if (equatorLineRef.current) equatorLineRef.current.visible = showEquator; }, [showEquator]);
             useEffect(() => { if (polesRef.current) polesRef.current.visible = showPoles; }, [showPoles]);
@@ -1197,59 +1207,52 @@
                 <React.Fragment>
                     <div className="rounded-2xl p-6 md:p-8 mb-6 glass-card">
                         <p style={{ color: 'var(--lab-ink-soft)', fontSize: '1.02rem', lineHeight: '1.7' }}>
-                            Tyngdaccelerationen (<em>g</em>) är inte exakt samma överallt på jorden. Vid ekvatorn är den
-                            lägst (cirka 9,78 m/s²) och vid polerna högst (cirka 9,83 m/s²). Det beror på jordens
-                            rotation och att jorden är något tillplattad vid polerna. Klicka på jordklotet för att
-                            mäta <em>g</em> där.
+                            Tyngdaccelerationen <em>g</em> är inte exakt lika stor överallt på jorden. Vid havsytan är den
+                            minst vid ekvatorn (9,78 m/s²) och störst vid polerna (9,83 m/s²). Klicka på jordklotet för
+                            att mäta <em>g</em> där. Hittar du 9,82 m/s²?
                         </p>
                     </div>
 
-                    <div className="rounded-2xl p-6 md:p-8 mb-6 glass-card">
-                        <div ref={containerRef} id="canvas-container">
-                            <div className="info-panel">
-                                <h3 className="font-bold mb-3" style={{ color: 'var(--lab-ink)', fontSize: '1rem', letterSpacing: '0.02em' }}>Mätning</h3>
-                                {gravity ? (
-                                    <React.Fragment>
-                                        <div className="mb-3">
-                                            <p style={{ fontSize: '0.75rem', color: 'var(--lab-ink-muted)', marginBottom: '2px' }}>Latitud</p>
-                                            <p style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--lab-ink)' }}>{clickedPoint.latitude}°</p>
-                                        </div>
-                                        <div className="mb-3">
-                                            <p style={{ fontSize: '0.75rem', color: 'var(--lab-ink-muted)', marginBottom: '2px' }}>Longitud</p>
-                                            <p style={{ fontSize: '1.25rem', fontWeight: '700', color: 'var(--lab-ink)' }}>{clickedPoint.longitude}°</p>
-                                        </div>
-                                        <hr className="panel-divider" />
-                                        <div>
-                                            <p style={{ fontSize: '0.75rem', color: 'var(--lab-ink-muted)', marginBottom: '4px' }}>Tyngdfaktor (<em>g</em>)</p>
-                                            <p style={{ fontSize: '1.4rem', fontWeight: '700', color: 'var(--lab-accent)' }}><em>g</em> = {gravity} m/s²</p>
-                                        </div>
-                                    </React.Fragment>
+                    <div className="scene-wrap glob-wrap mb-6" ref={wrapRef}>
+                                <div ref={containerRef} className="glob-mount" />
+                                {verktyg ? (
+                                    <div className="scene-toggles">
+                                        <button className="st-hide" onClick={() => setVerktyg(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
+                                        </button>
+                                        <div className="st-title">Visa</div>
+                                        <label><input type="checkbox" checked={showEquator} onChange={(e) => setShowEquator(e.target.checked)} /><span>Ekvatorn</span></label>
+                                        <label><input type="checkbox" checked={showPoles} onChange={(e) => setShowPoles(e.target.checked)} /><span>Polerna</span></label>
+                                    </div>
                                 ) : (
-                                    <p style={{ color: 'var(--lab-ink-muted)', fontSize: '0.85rem' }}>Klicka på jordklotet för att mäta <em>g</em>-värdet</p>
+                                    <button className="st-show-btn" onClick={() => setVerktyg(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                                    </button>
                                 )}
-                                <hr className="panel-divider" />
-                                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                                        <input type="checkbox" checked={showEquator} onChange={(e) => setShowEquator(e.target.checked)} className="dark-checkbox" aria-label="Visa ekvatorn" />
-                                        <span style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)' }}>Visa ekvatorn</span>
-                                    </label>
-                                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                                        <input type="checkbox" checked={showPoles} onChange={(e) => setShowPoles(e.target.checked)} className="dark-checkbox" aria-label="Visa polerna" />
-                                        <span style={{ fontSize: '0.85rem', color: 'var(--lab-ink-muted)' }}>Visa polerna</span>
-                                    </label>
+                                <div className="scene-info glob-info">
+                                    {gravity ? (
+                                        <React.Fragment>
+                                            <div className="glob-g"><em>g</em> = {gravity} m/s²</div>
+                                            <div>Latitud: {clickedPoint.latitude}</div>
+                                            <div>Longitud: {clickedPoint.longitude}</div>
+                                        </React.Fragment>
+                                    ) : (
+                                        <div>Klicka på jordklotet för att mäta <em>g</em>.</div>
+                                    )}
                                 </div>
-                            </div>
-
-                            <div className="instruction-panel">
-                                <h3 className="font-bold mb-2" style={{ fontSize: '0.85rem', color: 'var(--lab-ink)' }}>Instruktioner</h3>
-                                <ul style={{ fontSize: '0.82rem', color: 'var(--lab-ink-muted)', display: 'flex', flexDirection: 'column', gap: '4px', listStyle: 'none', padding: 0, margin: 0 }}>
-                                    <li style={{ display: 'flex', gap: '6px' }}><span style={{ color: 'var(--lab-accent)' }}>•</span> Dra för att rotera jorden</li>
-                                    <li style={{ display: 'flex', gap: '6px' }}><span style={{ color: 'var(--lab-accent)' }}>•</span> Scrolla för att zooma in/ut</li>
-                                    <li style={{ display: 'flex', gap: '6px' }}><span style={{ color: 'var(--lab-accent)' }}>•</span> Klicka för att mäta <em>g</em>-värdet</li>
-                                    <li style={{ display: 'flex', gap: '6px' }}><span style={{ color: 'var(--lab-accent)' }}>•</span> Rosa kryss visar vald plats</li>
-                                </ul>
-                            </div>
-                        </div>
+                                <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
+                                        title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                    {isFullscreen ? (
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                        </svg>
+                                    ) : (
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                        </svg>
+                                    )}
+                                </button>
+                                <div className="scene-hint">Dra för att vrida jorden. Klicka på en plats, så visar ett rosa kryss var du mäter.</div>
                     </div>
 
                     <div className="rounded-2xl p-6 md:p-8 glass-card">
@@ -1258,22 +1261,25 @@
                             <div>
                                 <h4 className="font-bold mb-2" style={{ fontSize: '1.05rem', color: 'var(--lab-ink)' }}>1. Jordens rotation</h4>
                                 <p style={{ color: 'var(--lab-ink-soft)', lineHeight: '1.7' }}>
-                                    Vid ekvatorn roterar jorden snabbast, vilket skapar en centrifugaleffekt som motverkar
-                                    gravitationen. Det gör att <em>g</em> blir lägre där.
+                                    Jorden snurrar ett varv per dygn. En plats vid ekvatorn rör sig då i en stor cirkel, med
+                                    farten 465 m/s, medan polerna bara vrider sig på stället. En del av gravitationen går åt
+                                    till att hålla kvar föremålen i cirkeln, och därför faller de med lite mindre
+                                    acceleration vid ekvatorn. Det här är den största orsaken till skillnaden.
                                 </p>
                             </div>
                             <div>
                                 <h4 className="font-bold mb-2" style={{ fontSize: '1.05rem', color: 'var(--lab-ink)' }}>2. Jordens form</h4>
                                 <p style={{ color: 'var(--lab-ink-soft)', lineHeight: '1.7' }}>
-                                    Jorden är inte perfekt sfärisk utan något tillplattad vid polerna. Vid ekvatorn är
-                                    du längre från jordens centrum, vilket också bidrar till ett lägre <em>g</em>-värde.
+                                    Jorden är inte ett perfekt klot, utan lite tillplattad vid polerna. Vid ekvatorn är du
+                                    21 km längre från jordens centrum än vid polerna. Det gör också <em>g</em> mindre där.
                                 </p>
                             </div>
                             <div className="rounded-xl p-5" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)', borderLeft: '4px solid var(--lab-accent)' }}>
-                                <h4 className="font-bold mb-2" style={{ fontSize: '1.05rem', color: 'var(--lab-ink)' }}>Intressant fakta</h4>
+                                <h4 className="font-bold mb-2" style={{ fontSize: '1.05rem', color: 'var(--lab-ink)' }}>Märks det på vågen?</h4>
                                 <p style={{ color: 'var(--lab-ink-soft)', lineHeight: '1.7' }}>
-                                    Om du väger 70 kg i Stockholm (<em>g</em> ≈ 9,82 m/s²) skulle du väga cirka 250 gram mindre
-                                    vid ekvatorn (<em>g</em> ≈ 9,78 m/s²)!
+                                    Ställ dig på en badrumsvåg som visar 70,0 kg i Stockholm och ta med den till ekvatorn. Där
+                                    visar den ungefär 69,7 kg, fast din massa är lika stor som förut. Vågen känner nämligen av hur
+                                    hårt du trycker på den, och det beror på <em>g</em>.
                                 </p>
                             </div>
                         </div>
@@ -1294,16 +1300,16 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Acceleration och fritt fall
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.4">Fysik nivå 1</a> / Acceleration och fritt fall
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>
                             Acceleration och fritt fall
                         </h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 800 }}>
-                            Acceleration är hur snabbt farten ändras. Vid fritt fall är accelerationen tyngdfaktorn
-                            <em> g</em>. Utforska två sidor av samma sak: hur luftmotståndet får olika föremål att
-                            falla olika fort — och att alla föremål faller lika fort utan luft — samt hur
-                            tyngdfaktorn <em>g</em> varierar över jordklotet.
+                            Acceleration är hur snabbt hastigheten ändras. Ett föremål i fritt fall har accelerationen
+                            <em> g</em>, tyngdaccelerationen. Undersök varför ett rosenblad faller långsammare än ett
+                            mynt, och vad som händer när luften pumpas ut. I den andra fliken kan du mäta <em>g</em> på
+                            olika platser på jorden.
                         </p>
 
                         {/* Lägesflikar */}
@@ -1321,7 +1327,7 @@
 
                     <footer className="footer">
                         <p style={{ color: '#64748b', fontSize: '0.9rem' }}>
-                            Fysiklabbet &mdash; Interaktiva simuleringar för gymnasiefysik
+                            Fysiklabbet: interaktiva simuleringar för gymnasiefysik
                         </p>
                     </footer>
                 </div>

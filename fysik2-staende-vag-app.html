@@ -5,81 +5,180 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stående våg i sträng — Fysiklabbet</title>
-    <meta name="description" content="Vad som händer när en våg möter en gräns.">
+    <meta name="description" content="En vibrator får ett snöre att svänga. Ändra frekvensen, snörets längd och viktens massa, leta upp grundtonen och övertonerna och se noder och bukar i stroboskopljus.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-staende-vag-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Stående våg i sträng — Fysik nivå 2">
-    <meta property="og:description" content="Vad som händer när en våg möter en gräns.">
+    <meta property="og:description" content="En vibrator får ett snöre att svänga. Ändra frekvensen, snörets längd och viktens massa, leta upp grundtonen och övertonerna och se noder och bukar i stroboskopljus.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-staende-vag-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Stående våg i sträng — Fysik nivå 2">
-    <meta name="twitter:description" content="Vad som händer när en våg möter en gräns.">
+    <meta name="twitter:description" content="En vibrator får ett snöre att svänga. Ändra frekvensen, snörets längd och viktens massa, leta upp grundtonen och övertonerna och se noder och bukar i stroboskopljus.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
+    <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
-    <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
+    <script>
+        var __q = new URLSearchParams(location.search);
+        if (__q.has('embed')) document.documentElement.classList.add('embed-mode');
+    </script>
     <style>
-        /* Fullskärm: wave-stage är fullskärmselementet */
-        .wave-stage { position: relative; user-select: none; }
-        .wave-stage:fullscreen { display: flex; flex-direction: column; justify-content: center; }
-        .wave-stage:-webkit-full-screen { display: flex; flex-direction: column; justify-content: center; }
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* Scen-overlay-kontroller (visas endast i fullskärm) */
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+        @media (max-width: 600px) {
+            .formula-card .fnum { font-size: 17px; }
+            .formula-card .fk-sep { display: none; }
+        }
+
+        /* Litet stående bråk i löptext (raka bråkstreck, aldrig snedstreck) */
+        .ifrac { display: inline-flex; flex-direction: column; align-items: center;
+                 vertical-align: middle; line-height: 1.05; font-size: 0.92em; margin: 0 2px; }
+        .ifrac > span:first-child { padding: 0 2px; }
+        .ifrac > span:last-child { border-top: 1.5px solid currentColor; padding: 1px 2px 0; align-self: stretch; text-align: center; }
+
+        .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
+                    font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1000 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: #f3eee4;
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
+        }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        @media (min-width: 601px) {
+            .scene-wrap:fullscreen > svg, .scene-wrap:-webkit-full-screen > svg { overflow: visible; }
+        }
+        .scene-wrap .drag-x { cursor: ew-resize; }
+        .scene-wrap .klick { cursor: pointer; }
+
+        .scene-hint {
+            position: absolute; bottom: 10px; left: 12px; z-index: 5;
+            font-size: 12px; color: #e9edf3;
+            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
+            pointer-events: none; font-weight: 500;
+        }
+
         .scene-toggles {
-            position: absolute; top: 14px; right: 14px; z-index: 12;
-            background: rgba(243,238,228,0.92);
+            position: absolute; top: 14px; right: 14px; z-index: 6;
+            background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 8px 12px;
-            display: flex; flex-direction: column; gap: 5px;
+            border-radius: 10px; padding: 9px 13px;
+            display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
             max-width: 250px;
-            color: var(--lab-ink, #0f1620);
         }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
-        .scene-toggles .st-status { font-size: 12px; color: var(--lab-ink-soft, #3d4451); }
-        .scene-toggles .st-presets { display: flex; flex-wrap: wrap; gap: 5px; }
-        .scene-toggles .st-presets .btn-toggle { font-size: 12px; padding: 4px 8px; }
-        .scene-toggles .st-actions {
-            display: flex; gap: 7px; margin-top: 7px;
-            padding-top: 8px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        .scene-toggles .st-title.mt { margin-top: 7px; }
+        .scene-toggles label {
+            display: flex; align-items: center; gap: 7px; cursor: pointer;
+            font-size: 13px; color: var(--lab-ink, #0f1620);
         }
-        .scene-toggles .st-actions .btn-toggle { flex: 1; font-size: 13px; padding: 7px 10px; }
+        .scene-toggles input[type="checkbox"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+        .scene-toggles .st-actions {
+            display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
+        .scene-toggles .st-actions button { padding: 5px 10px; font-size: 12.5px; }
+        .scene-toggles .seg { margin-bottom: 4px; }
+
+        /* Inställningsrutan är hopfällbar (.st-hide/.st-show-btn) och rymmer
+           glidarna i fullskärm (.st-sliders). Klasserna är centrala och bor i
+           styles-laborans-sim.css (se placeringsregeln i CLAUDE.md). */
+
         .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
             border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
             transition: all 0.15s ease;
         }
+        .btn-toggle:hover:not(.active):not(:disabled) { border-color: var(--lab-accent, #c8324a); }
         .btn-toggle.active {
             background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
             border-color: var(--lab-ink, #0f1620);
         }
         .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-small { padding: 5px 10px; font-size: 12.5px; }
+        .btn-puls { background: #c0392b; color: #fff; border-color: #8e2a1f; }
+        .btn-puls:hover { background: #a93226; }
+        .preset-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+        .seg { display: flex; gap: 4px; flex-wrap: wrap; }
+        .seg .btn-toggle { flex: 1 1 auto; padding: 6px 8px; font-size: 12.5px; }
+        .ton-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .btn-toggle.ton { display: flex; flex-direction: column; align-items: flex-start; padding: 6px 10px; font-size: 13px; line-height: 1.25; text-align: left; }
+        .btn-toggle.ton .ton-f { font-size: 12px; font-weight: 400; }
+        .fin-btn { width: 30px; padding: 4px 0; font-size: 14px; line-height: 1; }
 
-        /* Reglage-rader i fullskärmspanelen */
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
-        .fs-controls .fs-label { min-width: 110px; }
+        .svar-in { width: 84px; padding: 5px 8px; border-radius: 7px;
+                   border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                   background: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 600;
+                   font-size: 14px; text-align: right; }
+        .svar-in:focus { outline: none; border-color: var(--lab-accent, #c8324a);
+                         box-shadow: 0 0 0 2px rgba(200,50,74,0.15); }
+        .aterkoppling { border-radius: 8px; padding: 8px 10px; font-size: 13.5px; margin-top: 8px; }
+        .aterkoppling.ratt { background: rgba(63,143,74,0.12); border: 1px solid rgba(63,143,74,0.45); }
+        .aterkoppling.fel  { background: rgba(192,57,43,0.10); border: 1px solid rgba(192,57,43,0.40); }
+
+        .takt-chip { display: inline-block; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700;
+                     letter-spacing: 0.03em; }
+        .takt-chip.ok { background: rgba(63,143,74,0.14); color: #2b6b35; border: 1px solid rgba(63,143,74,0.45); }
+        .takt-chip.nej { background: rgba(184,100,30,0.12); color: #8a4a12; border: 1px solid rgba(184,100,30,0.40); }
+
+        .panel-svg { display: block; width: 100%; height: auto; }
+        .kurva-klick { cursor: crosshair; touch-action: none; }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
 <body class="lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -153,611 +252,636 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useCallback, useRef, useEffect, useId } = React;
+        const { useState, useEffect, useRef } = React;
+        const tr = (s, v) => {
+            if (window.I18N) return I18N.t(s, v);
+            return v ? s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s;
+        };
 
-        const Slider = ({ label, min, max, step, value, onChange, unit }) => {
-            const displayValue = (step < 1 ? value.toFixed(1) : value.toFixed(0)).replace('.', ',');
+        // ── Fysiken ─────────────────────────────────────────────────────
+        // Beteckningarna följer genomgången Stående vågor i strängar (fy2-2.9):
+        // snörets längd l, våglängd λ, frekvens f, utbredningshastighet v = f · λ,
+        // och stående våg när l = n · λ/2 (n bukar).
+        //
+        // Vibratorn styr snörets början, y(0, t) = A · cos(ωt), och vid trissan
+        // sitter snöret fast, y(l, t) = 0. Vågen räknas som den faktiskt går:
+        // F(t) är vågen som lämnar vibratorn. Den når trissan, vänds upp och ned
+        // och kommer tillbaka efter tiden T = 2l/v, lite svagare:
+        //   F(t) = A · cos(ωt) + r · F(t − T),   r = e^(−2g).
+        // Snörets läge är summan av vågen på väg ut och vågen på väg tillbaka:
+        //   y(x, t) = F(t − x/v) − F(t − (2l − x)/v)   (med samma dämpning).
+        // Tre saker följer utan att läggas till för hand:
+        // 1. Fel frekvens: varven släcker ut varandra och snöret är nästan stilla.
+        // 2. l = n · λ/2: varje varv förstärker det förra och svängningen växer.
+        // 3. Nästan rätt frekvens: snörets egen svängning (n · f1) och vibratorns
+        //    (f) går i och ur takt. Utslaget växer och krymper |f − n · f1| gånger
+        //    per sekund: svävning. Den dör ut när den egna svängningen dämpats.
+        const MU = 0.00256;              // snörets massa per meter (kg/m)
+        const G = 9.82;                  // N/kg
+        // Dämpningen g per snörlängd. Luftmotståndet ökar med farten, så stora
+        // utslag dämpas mer än små. Vid resonans blir bukarna 40 gånger så
+        // stora som vibratorns amplitud (A = 0,6 mm).
+        const G0 = 0.018, GK = 0.29;
+        const bukVidResonans = (A) => (-G0 + Math.sqrt(G0 * G0 + 4 * GK * A)) / (2 * GK);
+        const LMIN = 0.8, LMAX = 2.0, FMIN = 2, FMAX = 100, MMIN = 50, MMAX = 300;
+        // Stroboskopet blixtrar nästan i takt med svängningen. Då ser den ut att
+        // gå med en tjugondel av farten, medan utslaget växer och krymper i verklig tid.
+        const LANGSAM = 20;
+        const NP = 200;
+        const vAv = (m) => Math.sqrt(m / 1000 * G / MU);
 
-            return (
-                <div className="space-y-2">
-                    <div className="flex justify-between items-center">
-                        <label className="text-sm font-medium text-gray-300">{label}</label>
-                        <span className="text-sm font-mono bg-gray-700 text-cyan-300 px-2 py-1 rounded">
-                            {displayValue} {unit}
-                        </span>
+        // ── Scenens geometri ────────────────────────────────────────────
+        // 350 px per meter i sidled. Utslaget är förstorat i höjdled.
+        const VBW = 1000, VBH = 540, BANK = 492;
+        const X0 = 150, Y0 = 262, SCX = 350, SCY = 3300, RT = 26;
+        const XL = (l) => X0 + l * SCX;
+        const COL = { rep: '#9c3d22', ink: '#1f2530', grå: '#5a6170', nod: '#1f2530', buk: '#2563c9', env: '#c9733f', matt: '#2563c9' };
+        // Kurvan över utslaget: 10 sekunder, överst i scenen
+        const TID = 10, TX0 = 118, TX1 = 600, TY = 66, TH = 25;
+        const TONER = ['Grundtonen', 'Första övertonen', 'Andra övertonen', 'Tredje övertonen', 'Fjärde övertonen', 'Femte övertonen'];
+        const bukar = (n) => n + (n === 1 ? ' buk' : ' bukar');
+
+        const fmt = (num, d = 1) => {
+            const s = num.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',');
+        };
+        const tolkaTal = (s) => parseFloat(String(s).trim().replace(',', '.'));
+
+        // Snöret: vågen F sparas 4000 gånger per sekund, som amplitud och fas
+        const HZ = 4000, NBUF = 4096;
+        function skapaSnore() {
+            const er = new Float64Array(NBUF), ei = new Float64Array(NBUF), ph = new Float64Array(NBUF);
+            const re = new Float64Array(NP + 1), im = new Float64Array(NP + 1), ut = [0, 0];
+            let k = 0, rest = 0, amp = 0, buk = 0;
+            // F(t − s) uttryckt i förhållande till fasen just nu
+            const forr = (s, damp) => {
+                const j = k - s * HZ, j0 = Math.floor(j), w = j - j0, a = (j0 + 2 * NBUF) % NBUF, b = (a + 1) % NBUF;
+                const fi = ph[a] + (ph[b] - ph[a]) * w - ph[k % NBUF], R = er[a] + (er[b] - er[a]) * w, I = ei[a] + (ei[b] - ei[a]) * w;
+                ut[0] = damp * (R * Math.cos(fi) - I * Math.sin(fi)); ut[1] = damp * (R * Math.sin(fi) + I * Math.cos(fi));
+            };
+            return {
+                re, im,
+                buk: () => buk,
+                fas: () => ph[k % NBUF],
+                nolla() { er.fill(0); ei.fill(0); amp = 0; },
+                stega(dt, f, A, v, l) {
+                    const g = G0 + GK * buk, r = Math.exp(-2 * g), T = 2 * l / v;
+                    for (rest += dt * HZ; rest >= 1; rest--) {
+                        const fas = ph[k % NBUF] + 2 * Math.PI * f / HZ;
+                        k++;
+                        if (k > 1e8) k -= NBUF * Math.floor(k / NBUF - 2);
+                        ph[k % NBUF] = fas;
+                        amp += (A - amp) * 0.01;
+                        forr(T, r);
+                        er[k % NBUF] = amp + ut[0]; ei[k % NBUF] = ut[1];
+                    }
+                    buk = 0;
+                    for (let i = 0; i <= NP; i++) {
+                        const u = i / NP;
+                        forr(u * l / v, Math.exp(-g * u)); const a = ut[0], b = ut[1];
+                        forr((2 - u) * l / v, Math.exp(-g * (2 - u)));
+                        re[i] = a - ut[0]; im[i] = b - ut[1];
+                        buk = Math.max(buk, Math.hypot(re[i], im[i]));
+                    }
+                },
+            };
+        }
+
+        // ── Ljudet ──────────────────────────────────────────────────────
+        // Räknas fram ur samma svängning som ritas, i verklig fart:
+        // 1. Vibratorn. En ton med svängningens egen frekvens f plus de
+        //    övertoner som en mekanisk vibrator alltid ger. Den hörs svagt
+        //    vid låga frekvenser, eftersom ljudet följer accelerationen.
+        // 2. Snöret. Ett tunt snöre som far genom luften svischar. Virvlarna
+        //    bakom det har frekvensen 0,2 · fart/tjocklek (Strouhals samband),
+        //    och ljudet blir starkare två gånger per svängning, när snöret är
+        //    som snabbast. Därför hörs resonansen: där är bukarna stora.
+        const TJOCK = 0.002;             // snörets tjocklek (m)
+        function skapaLjud() {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return null;
+            const c = new C(), ut = c.createGain(); ut.gain.value = 0;
+            const tak = c.createDynamicsCompressor(); ut.connect(tak); tak.connect(c.destination);
+            const N = 24, re = new Float32Array(N + 1), im = new Float32Array(N + 1);
+            for (let k = 1; k <= N; k++) im[k] = 1 / Math.pow(k, 1.25);
+            const vib = c.createOscillator(), vg = c.createGain(); vg.gain.value = 0;
+            vib.setPeriodicWave(c.createPeriodicWave(re, im)); vib.connect(vg); vg.connect(ut);
+            const buf = c.createBuffer(1, 3 * c.sampleRate, c.sampleRate), d = buf.getChannelData(0);
+            for (let i = 0; i < d.length; i++) d[i] = 2 * Math.random() - 1;
+            const brus = c.createBufferSource(); brus.buffer = buf; brus.loop = true;
+            const filter = c.createBiquadFilter(); filter.type = 'bandpass'; filter.Q.value = 1.1;
+            const puls = c.createGain(); puls.gain.value = 0.5;
+            const takt = c.createOscillator(), tg = c.createGain(); tg.gain.value = 0.5; takt.connect(tg); tg.connect(puls.gain);
+            const sg = c.createGain(); sg.gain.value = 0;
+            brus.connect(filter); filter.connect(puls); puls.connect(sg); sg.connect(ut);
+            vib.start(); brus.start(); takt.start();
+            return {
+                c,
+                satt(f, A, buk, pa) {
+                    const t = c.currentTime, till = (p, x, tau) => p.setTargetAtTime(x, t, tau);
+                    const fart = 2 * Math.PI * f * buk;      // bukens största fart (m/s)
+                    till(ut.gain, pa ? 0.8 : 0, 0.03);
+                    till(vib.frequency, f, 0.02); till(takt.frequency, 2 * f, 0.02);
+                    till(vg.gain, 0.22 * Math.min(1, Math.pow(f / 60, 1.3)) * Math.sqrt(A / 0.0012), 0.05);
+                    till(filter.frequency, Math.max(60, Math.min(4000, 0.2 * fart / TJOCK)), 0.05);
+                    till(sg.gain, 0.9 * Math.min(1, Math.pow(fart / 9, 2)), 0.05);
+                },
+            };
+        }
+
+        // ── Formelkortet ────────────────────────────────────────────────
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span>
+                <span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const IFrac = ({ t, n }) => <span className="ifrac"><span>{t}</span><span>{n}</span></span>;
+        const FormulaCard = () => (
+            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-y-4" style={{ color: 'var(--lab-ink)', columnGap: 56 }}>
+                <div className="flex items-center gap-x-2">
+                    <Vbl label="Snörets längd"><em>l</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label="Antal bukar"><em>n</em></Vbl>
+                    <span className="fnum" style={{ margin: '0 6px' }}>·</span>
+                    <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                        <span className="flbl brak-etikett">Våglängd</span>
+                        <span className="fnum" style={{ padding: '0 3px' }}><em>λ</em></span>
+                        <span className="fnum" style={{ alignSelf: 'stretch', textAlign: 'center', borderTop: '2px solid currentColor', padding: '3px 3px 0', marginTop: 3 }}>2</span>
                     </div>
-                    <input
-                        type="range"
-                        min={min}
-                        max={max}
-                        step={step}
-                        value={value}
-                        onChange={onChange}
-                        className="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer
-                                   [&::-webkit-slider-thumb]:appearance-none
-                                   [&::-webkit-slider-thumb]:w-5
-                                   [&::-webkit-slider-thumb]:h-5
-                                   [&::-webkit-slider-thumb]:rounded-full
-                                   [&::-webkit-slider-thumb]:bg-cyan-400
-                                   [&::-webkit-slider-thumb]:transition-shadow
-                                   [&::-webkit-slider-thumb]:shadow-md
-                                   [&::-webkit-slider-thumb]:shadow-cyan-500/30
-                                   [&::-webkit-slider-thumb]:hover:shadow-lg
-                                   [&::-webkit-slider-thumb]:hover:shadow-cyan-500/50
-                                   [&::-moz-range-thumb]:w-5
-                                   [&::-moz-range-thumb]:h-5
-                                   [&::-moz-range-thumb]:rounded-full
-                                   [&::-moz-range-thumb]:border-none
-                                   [&::-moz-range-thumb]:bg-cyan-400"
-                    />
                 </div>
-            );
-        };
-
-        const WaveDisplay = ({ length, frequency, waveSpeed, mass, amplitudeScale }) => {
-            const SVG_WIDTH = 1000;
-            const SVG_HEIGHT = 400;
-            const MAX_AMPLITUDE_PX = 180;
-            const NUM_POINTS = 200;
-
-            const pathRef = useRef(null);
-            const vibratorRodRef = useRef(null);
-            const [nodes, setNodes] = useState([]);
-            const animationFrameId = useRef(0);
-            const startTime = useRef(performance.now());
-
-            const fundamentalFrequency = waveSpeed / (2 * length);
-            const harmonicMatch = frequency > 0 && isFinite(fundamentalFrequency) ? frequency / fundamentalFrequency : 0;
-            const harmonic = Math.round(harmonicMatch);
-
-            const isResonant = Math.abs(harmonicMatch - harmonic) < 0.05 && harmonic > 0;
-
-            useEffect(() => {
-                const nodePositions = [];
-                if (harmonic > 0 && isResonant) {
-                    for (let i = 0; i <= harmonic; i++) {
-                        nodePositions.push({
-                            x: (i / harmonic) * SVG_WIDTH,
-                            y: SVG_HEIGHT / 2
-                        });
-                    }
-                }
-                setNodes(nodePositions);
-            }, [isResonant, harmonic]);
-
-            useEffect(() => {
-                startTime.current = performance.now();
-
-                const animate = (timestamp) => {
-                    if (!pathRef.current || !vibratorRodRef.current) {
-                        animationFrameId.current = requestAnimationFrame(animate);
-                        return;
-                    }
-
-                    const elapsedTime = (timestamp - startTime.current) / 1000;
-                    const y_driver_offset = (8 * amplitudeScale) * Math.cos(2 * Math.PI * frequency * elapsedTime);
-
-                    const resonanceFactor = Math.max(0, 1 - 20 * Math.abs(harmonicMatch - harmonic));
-                    const effectiveAmplitude = (MAX_AMPLITUDE_PX * amplitudeScale) * resonanceFactor;
-
-                    let pathData = `M 0,${(SVG_HEIGHT / 2) - y_driver_offset}`;
-
-                    if (frequency > 0.05) {
-                        for (let i = 1; i <= NUM_POINTS; i++) {
-                            const x_ratio = i / NUM_POINTS;
-                            const x_physics = x_ratio * length;
-                            const x_svg = x_ratio * SVG_WIDTH;
-
-                            const sin_term = Math.sin((harmonic * Math.PI / length) * x_physics);
-                            const cos_term = Math.cos(2 * Math.PI * frequency * elapsedTime);
-                            const y_standing_wave_px = sin_term * cos_term * effectiveAmplitude;
-
-                            const flutterAmplitudePx = 4.0;
-                            const pinFactor = Math.sin(x_ratio * Math.PI);
-                            const flutter_wave1 = Math.sin(elapsedTime * 15 + x_ratio * 10);
-                            const flutter_wave2 = Math.cos(elapsedTime * 27 - x_ratio * 5);
-                            const y_irregular_flutter_px = (flutter_wave1 * 0.6 + flutter_wave2 * 0.4) * pinFactor * flutterAmplitudePx * (1 - resonanceFactor);
-
-                            const total_y_offset_from_centerline = y_standing_wave_px + y_irregular_flutter_px;
-                            const driver_influence = y_driver_offset * (1 - x_ratio);
-                            const total_y_offset_px = total_y_offset_from_centerline + driver_influence;
-
-                            const y_svg = (SVG_HEIGHT / 2) - total_y_offset_px;
-                            pathData += ` L ${x_svg.toFixed(2)},${y_svg.toFixed(2)}`;
-                        }
-                    } else {
-                        pathData += ` L ${SVG_WIDTH},${SVG_HEIGHT / 2}`;
-                    }
-
-                    pathRef.current.setAttribute('d', pathData);
-
-                    const rodY2 = (SVG_HEIGHT / 2) - y_driver_offset;
-                    vibratorRodRef.current.setAttribute('y2', rodY2.toString());
-
-                    animationFrameId.current = requestAnimationFrame(animate);
-                };
-
-                animationFrameId.current = requestAnimationFrame(animate);
-
-                return () => {
-                    cancelAnimationFrame(animationFrameId.current);
-                };
-            }, [length, frequency, waveSpeed, harmonic, harmonicMatch, amplitudeScale]);
-
-            const waveColor = isResonant ? 'stroke-cyan-400' : 'stroke-cyan-600';
-            const waveGlowId = 'wave-glow';
-
-            const MIN_MASS_KG = 0.01;
-            const MAX_MASS_KG = 0.3;
-            const MIN_WEIGHT_SIDE = 20;
-            const MAX_WEIGHT_SIDE = 50;
-            const massRatio = Math.max(0, Math.min(1, (mass - MIN_MASS_KG) / (MAX_MASS_KG - MIN_MASS_KG)));
-            const weightSide = MIN_WEIGHT_SIDE + massRatio * (MAX_WEIGHT_SIDE - MIN_WEIGHT_SIDE);
-
-            const PULLEY_RADIUS = 25;
-            const PULLEY_CENTER_X = SVG_WIDTH;
-            const PULLEY_CENTER_Y = SVG_HEIGHT / 2 + PULLEY_RADIUS;
-            const STRING_HANG_LENGTH = 80;
-            const WEIGHT_TOP_Y = PULLEY_CENTER_Y + STRING_HANG_LENGTH;
-            const WEIGHT_WIDTH = weightSide;
-            const WEIGHT_HEIGHT = weightSide;
-
-            return (
-                <div className="relative">
-                    <svg viewBox={`-60 0 ${SVG_WIDTH + 120} ${SVG_HEIGHT}`} className="w-full h-auto" aria-hidden="true">
-                        <defs>
-                            <filter id={waveGlowId} x="-50%" y="-50%" width="200%" height="200%">
-                                <feGaussianBlur stdDeviation="4" result="coloredBlur"></feGaussianBlur>
-                                <feMerge>
-                                    <feMergeNode in="coloredBlur"></feMergeNode>
-                                    <feMergeNode in="SourceGraphic"></feMergeNode>
-                                </feMerge>
-                            </filter>
-                        </defs>
-
-                        <line x1="0" y1={SVG_HEIGHT / 2} x2={SVG_WIDTH} y2={SVG_HEIGHT / 2} className="stroke-gray-600" strokeDasharray="5,5" />
-
-                        <path
-                            ref={pathRef}
-                            d={`M 0,${SVG_HEIGHT / 2} L ${SVG_WIDTH},${SVG_HEIGHT / 2}`}
-                            className={`${waveColor} transition-colors duration-300`}
-                            strokeWidth="3"
-                            fill="none"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            style={{ filter: isResonant ? `url(#${waveGlowId})` : 'none' }}
-                        />
-
-                        {nodes.map((node, index) => (
-                            <circle
-                                key={index}
-                                cx={node.x}
-                                cy={node.y}
-                                r="6"
-                                className="fill-red-500"
-                            />
-                        ))}
-
-                        <g id="vibrator">
-                            <rect x="-25" y={SVG_HEIGHT / 2 + 10} width="50" height="50" rx="5" className="fill-gray-600" stroke="#f3eee4" strokeWidth="2" />
-                            <rect x="-10" y={SVG_HEIGHT / 2 - 20} width="20" height="35" rx="3" className="fill-gray-700" />
-                            <line ref={vibratorRodRef} x1="0" y1={SVG_HEIGHT / 2 + 15} x2="0" y2={SVG_HEIGHT / 2} className="stroke-gray-400" strokeWidth="8" strokeLinecap="round" />
-                        </g>
-
-                        <g id="pulley-system">
-                            <path
-                                d={`M ${SVG_WIDTH}, ${SVG_HEIGHT / 2}
-                                    A ${PULLEY_RADIUS} ${PULLEY_RADIUS} 0 0 1 ${SVG_WIDTH + PULLEY_RADIUS} ${PULLEY_CENTER_Y}
-                                    L ${SVG_WIDTH + PULLEY_RADIUS} ${WEIGHT_TOP_Y}`}
-                                className={`${waveColor} transition-colors duration-300`}
-                                strokeWidth="3"
-                                fill="none"
-                                strokeLinecap="round"
-                            />
-
-                            <g>
-                                <circle cx={PULLEY_CENTER_X} cy={PULLEY_CENTER_Y} r={PULLEY_RADIUS} className="fill-gray-600" stroke="#f3eee4" strokeWidth="2" />
-                                <circle cx={PULLEY_CENTER_X} cy={PULLEY_CENTER_Y} r={PULLEY_RADIUS-5} className="fill-none" stroke="#f3eee4" strokeWidth="1.5" strokeDasharray="3 3"/>
-                                <circle cx={PULLEY_CENTER_X} cy={PULLEY_CENTER_Y} r="4" className="fill-gray-800" />
-                            </g>
-
-                            <rect
-                                x={SVG_WIDTH + PULLEY_RADIUS - (WEIGHT_WIDTH / 2)}
-                                y={WEIGHT_TOP_Y}
-                                width={WEIGHT_WIDTH}
-                                height={WEIGHT_HEIGHT}
-                                rx="4"
-                                className="fill-gray-500 transition-all duration-200"
-                                stroke="#f3eee4"
-                                strokeWidth="2"
-                            />
-                        </g>
-                    </svg>
+                <div className="flex items-center gap-x-2">
+                    <Vbl label="Utbredningshastighet"><em>v</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label="Frekvens"><em>f</em></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label="Våglängd"><em>λ</em></Vbl>
                 </div>
-            );
-        };
+            </div>
+        );
+
+        // ── Reglage ─────────────────────────────────────────────────────
+        const Slider = ({ label, value, min, max, step, onChange, varde }) => (
+            <label className="block mb-3">
+                <span className="flex justify-between text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                    <span dangerouslySetInnerHTML={{ __html: label }} /><span className="num-unit" style={{ fontSize: 13 }}>{varde}</span>
+                </span>
+                <input type="range" min={min} max={max} step={step} value={value}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} className="w-full cursor-pointer" />
+            </label>
+        );
+        const StSlider = ({ label, value, min, max, step, onChange, varde }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} /><span className="num-unit">{varde}</span>
+                </div>
+                <input type="range" min={min} max={max} step={step} value={value}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+
+        const slumpa = (a) => a[Math.floor(Math.random() * a.length)];
 
         const App = () => {
-            const [frequency, setFrequency] = useState(5.0);
-            const [amplitudeScale, setAmplitudeScale] = useState(1.0);
-            const [length, setLength] = useState(5.0);
-            const [mass, setMass] = useState(0.15);
-            const [isAudioOn, setIsAudioOn] = useState(false);
+            const [f, setF] = useState(5.0);
+            const [A, setA] = useState(0.6);        // mm
+            const [l, setL] = useState(1.5);
+            const [m, setM] = useState(150);        // g
+            const [ultra, setUltra] = useState(true);
+            const [running, setRunning] = useState(true);
+            const [ljud, setLjud] = useState(false);
+            const [show, setShow] = useState({ env: true, nb: true, tid: true });
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [fsControlsOpen, setFsControlsOpen] = useState(false);
-            const stageRef = useRef(null);
+            const [togglesOpen, setTogglesOpen] = useState(true);
+            const [smal, setSmal] = useState(window.innerWidth <= 600);
+            const [quiz, setQuiz] = useState(null);
+            const [svarTxt, setSvarTxt] = useState('');
+            const [poang, setPoang] = useState({ ratt: 0, antal: 0 });
 
-            const LINEAR_DENSITY = 0.002;
-            const GRAVITY = 9.81;
+            const v = vAv(m), f1 = v / (2 * l), lambda = v / f;
+            const kvot = f / f1, n = Math.round(kvot);
+            const resonans = n > 0 && Math.abs(kvot - n) < 0.008;
+            const nara = n > 0 && !resonans && Math.abs(kvot - n) < 0.1;
 
-            const tension = mass * GRAVITY;
-            const waveSpeed = Math.sqrt(tension / LINEAR_DENSITY);
+            const wrapRef = useRef(null), svgRef = useRef(null), repRef = useRef(null), skuggaRef = useRef(null), envRef = useRef(null), armRef = useRef(null), tidRef = useRef(null);
+            const snoret = useRef(null), fas = useRef(0), spar = useRef([]), skala = useRef(0.008), ljudRef = useRef(null);
+            const p = useRef({});
+            p.current = { f, A: A / 1000, l, v, ultra, running, ljud, env: show.env };
 
-            const audioContextRef = useRef(null);
-            const oscillatorRef = useRef(null);
-            const gainNodeRef = useRef(null);
-            const humOscillatorRef = useRef(null);
-            const humGainNodeRef = useRef(null);
-
-            const fundamentalFrequency = waveSpeed / (2 * length);
-            const harmonicMatch = frequency / fundamentalFrequency;
-            const harmonic = Math.round(harmonicMatch);
-            const isResonant = Math.abs(harmonicMatch - harmonic) < 0.05 && harmonic > 0 && isFinite(fundamentalFrequency);
-
-            const handleFrequencyChange = useCallback((e) => {
-                setFrequency(parseFloat(e.target.value));
-            }, []);
-
-            const handleAmplitudeScaleChange = useCallback((e) => {
-                setAmplitudeScale(parseFloat(e.target.value));
-            }, []);
-
-            const handleLengthChange = useCallback((e) => {
-                setLength(parseFloat(e.target.value));
-            }, []);
-
-            const handleMassChange = useCallback((e) => {
-                setMass(parseFloat(e.target.value) / 1000);
-            }, []);
-
-            const handlePresetClick = (harmonicNumber) => {
-                if (!isFinite(fundamentalFrequency)) return;
-                const newFrequency = fundamentalFrequency * harmonicNumber;
-                const maxFrequency = 50;
-                const clampedFrequency = Math.max(0.1, Math.min(maxFrequency, newFrequency));
-                setFrequency(clampedFrequency);
-            };
-
-            const handleToggleAudio = () => {
-                if (!audioContextRef.current) {
-                    try {
-                        const context = new (window.AudioContext || window.webkitAudioContext)();
-
-                        const oscillator = context.createOscillator();
-                        const gainNode = context.createGain();
-                        oscillator.type = 'sine';
-                        oscillator.frequency.setValueAtTime(frequency, context.currentTime);
-                        gainNode.gain.setValueAtTime(0, context.currentTime);
-                        oscillator.connect(gainNode);
-                        gainNode.connect(context.destination);
-                        oscillator.start();
-
-                        const humOscillator = context.createOscillator();
-                        const humGainNode = context.createGain();
-                        humOscillator.type = 'sine';
-                        humOscillator.frequency.setValueAtTime(60, context.currentTime);
-                        humGainNode.gain.setValueAtTime(0, context.currentTime);
-                        humOscillator.connect(humGainNode);
-                        humGainNode.connect(context.destination);
-                        humOscillator.start();
-
-                        audioContextRef.current = context;
-                        oscillatorRef.current = oscillator;
-                        gainNodeRef.current = gainNode;
-                        humOscillatorRef.current = humOscillator;
-                        humGainNodeRef.current = humGainNode;
-
-                    } catch (e) {
-                        console.error("Web Audio API is not supported in this browser", e);
-                        return;
+            useEffect(() => {
+                let id, forra = null;
+                const steg = (nu) => {
+                    const q = p.current;
+                    const dt = forra == null ? 0 : Math.min(0.05, (nu - forra) / 1000);
+                    forra = nu;
+                    if (!snoret.current) snoret.current = skapaSnore();
+                    const a = snoret.current;
+                    if (q.running) {
+                        a.stega(dt, q.f, q.A, q.v, q.l);
+                        fas.current = q.ultra ? fas.current + 2 * Math.PI * q.f * dt / LANGSAM : a.fas();
+                        spar.current.push([dt, a.buk()]);
+                        if (spar.current.length > 1500) spar.current.splice(0, 300);
                     }
-                }
-
-                if (audioContextRef.current.state === 'suspended') {
-                    audioContextRef.current.resume();
-                }
-
-                setIsAudioOn(current => !current);
-            };
-
-            useEffect(() => {
-                const audioCtx = audioContextRef.current;
-                const gainNode = gainNodeRef.current;
-                const oscillator = oscillatorRef.current;
-                const humGainNode = humGainNodeRef.current;
-
-                if (!audioCtx || !gainNode || !oscillator || !humGainNode) return;
-
-                if (isAudioOn) {
-                    oscillator.frequency.setValueAtTime(frequency, audioCtx.currentTime);
-                    gainNode.gain.exponentialRampToValueAtTime(0.1, audioCtx.currentTime + 0.1);
-
-                    const baseHumVolume = 0.02;
-                    const resonantHumVolume = 0.04;
-                    const targetHumVolume = isResonant ? resonantHumVolume : baseHumVolume;
-                    humGainNode.gain.exponentialRampToValueAtTime(targetHumVolume, audioCtx.currentTime + 0.1);
-
-                } else {
-                    gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
-                    humGainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.1);
-                }
-            }, [isAudioOn, frequency, isResonant]);
-
-            useEffect(() => {
-                return () => {
-                    if (audioContextRef.current) {
-                        audioContextRef.current.close().catch(console.error);
+                    if (ljudRef.current) ljudRef.current.satt(q.f, q.A, a.buk(), q.ljud && q.running);
+                    if (tidRef.current) {
+                        // Bukarnas utslag de senaste sekunderna, nyast till höger
+                        let t = 0, storst = 0.008; const upp = [], ned = [];
+                        for (let i = spar.current.length - 1; i >= 0 && t < TID; i--) {
+                            const x = (TX1 - (TX1 - TX0) * t / TID).toFixed(1), e = spar.current[i][1];
+                            storst = Math.max(storst, e);
+                            upp.push(x + ',' + (TY - TH * e / skala.current).toFixed(1)); ned.unshift(x + ',' + (TY + TH * e / skala.current).toFixed(1));
+                            t += spar.current[i][0];
+                        }
+                        skala.current = Math.max(skala.current + (storst - skala.current) * 0.08, storst);
+                        tidRef.current.setAttribute('points', upp.concat(ned).join(' '));
                     }
+                    if (repRef.current) {
+                        const linje = (th) => {
+                            const c = Math.cos(th), s = Math.sin(th), ut = [];
+                            for (let i = 0; i <= NP; i++) ut.push((X0 + q.l * SCX * i / NP).toFixed(1) + ',' + (Y0 - SCY * (a.re[i] * c - a.im[i] * s)).toFixed(1));
+                            return ut.join(' ');
+                        };
+                        repRef.current.setAttribute('points', linje(fas.current));
+                        // Utan ultrarapid ser ögat ett suddigt band: snörets läge under en trettiondels sekund
+                        let d = '';
+                        if (!q.ultra) for (let k = 0; k < 9; k++) d += 'M' + linje(fas.current + 2 * Math.PI * Math.min(1, q.f / 30) * k / 9).split(' ').join('L');
+                        skuggaRef.current.setAttribute('d', d);
+                        const upp = [], ned = [];
+                        for (let i = 0; i <= NP; i++) {
+                            const x = (X0 + q.l * SCX * i / NP).toFixed(1), e = SCY * Math.hypot(a.re[i], a.im[i]);
+                            upp.push(x + ',' + (Y0 - e).toFixed(1)); ned.unshift(x + ',' + (Y0 + e).toFixed(1));
+                        }
+                        envRef.current.setAttribute('points', upp.concat(ned).join(' '));
+                        const y = -SCY * (a.re[0] * Math.cos(fas.current) - a.im[0] * Math.sin(fas.current));
+                        armRef.current.setAttribute('transform', 'translate(0 ' + y.toFixed(1) + ')');
+                    }
+                    id = requestAnimationFrame(steg);
                 };
+                id = requestAnimationFrame(steg);
+                return () => cancelAnimationFrame(id);
             }, []);
 
-            // Fullskärm
             useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === stageRef.current ||
-                        document.webkitFullscreenElement === stageRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
+                const h = () => setIsFullscreen((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current);
+                const r = () => setSmal(window.innerWidth <= 600);
+                document.addEventListener('fullscreenchange', h);
+                document.addEventListener('webkitfullscreenchange', h);
+                window.addEventListener('resize', r);
                 return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
+                    document.removeEventListener('fullscreenchange', h);
+                    document.removeEventListener('webkitfullscreenchange', h);
+                    window.removeEventListener('resize', r);
                 };
             }, []);
-
+            // Ljudet hör till verklig fart. Därför stängs ultrarapiden av när
+            // ljudet slås på, och ljudet stängs av när ultrarapiden väljs.
+            const vaxlaLjud = () => {
+                if (!ljud) {
+                    if (!ljudRef.current) ljudRef.current = skapaLjud();
+                    if (ljudRef.current) ljudRef.current.c.resume();
+                    setUltra(false); setRunning(true);
+                }
+                setLjud(!ljud);
+            };
+            useEffect(() => {
+                // Fliken göms: pausa ljudet, eftersom animeringen då står still
+                const h = () => { const L = ljudRef.current; if (L) document.hidden ? L.c.suspend() : L.c.resume(); };
+                document.addEventListener('visibilitychange', h);
+                return () => { document.removeEventListener('visibilitychange', h); if (ljudRef.current) ljudRef.current.c.close(); };
+            }, []);
             const toggleFullscreen = () => {
-                const el = stageRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
+
+            // Dra trissans stativ: snörets längd
+            const draStativ = (e) => {
+                if (quiz) return;
+                e.preventDefault();
+                const svg = svgRef.current, mat = svg.getScreenCTM().inverse();
+                const px = (ev) => new DOMPoint(ev.clientX, ev.clientY).matrixTransform(mat).x;
+                const off = px(e) - XL(l);
+                const flytta = (ev) => andraL(Math.round(Math.max(LMIN, Math.min(LMAX, (px(ev) - off - X0) / SCX)) * 100) / 100);
+                const slut = () => { window.removeEventListener('pointermove', flytta); window.removeEventListener('pointerup', slut); window.removeEventListener('pointercancel', slut); };
+                window.addEventListener('pointermove', flytta);
+                window.addEventListener('pointerup', slut);
+                window.addEventListener('pointercancel', slut);
+            };
+
+            // ── Testa dig själv ─────────────────────────────────────────
+            const nyUppgift = () => {
+                // Dras om när avrundningen av fa skulle göra det rätta svaret till en frekvens utanför resonansen
+                let nl, nm, a, b, fa, grund;
+                do {
+                    nl = slumpa([1.0, 1.2, 1.5, 1.8, 2.0]); nm = slumpa([60, 100, 150, 200, 280]);
+                    a = slumpa([1, 2, 3, 4]); b = slumpa([1, 2, 3, 4, 5]);
+                    grund = vAv(nm) / (2 * nl);
+                    fa = Math.round(a * grund * 10) / 10;
+                } while (b === a || Math.abs(fa / a * b - b * grund) > 0.05);
+                setL(nl); setM(nm); setF(a * grund); setSvarTxt('');
+                setQuiz({ a, b, fa, svar: fa / a * b, klar: false });
+            };
+            const svara = () => {
+                const s = tolkaTal(svarTxt);
+                if (!isFinite(s)) return;
+                const ratt = Math.abs(s - quiz.svar) <= 0.02 * quiz.svar + 0.05;
+                if (ratt) setF(quiz.b * f1); else andraF(s);
+                setQuiz({ ...quiz, klar: true, ratt });
+                setPoang((q) => ({ ratt: q.ratt + (ratt ? 1 : 0), antal: q.antal + 1 }));
+            };
+
+            // Topparna är smala. Glidarnas steg får därför inte hoppa över dem: ligger
+            // resonansen inom ett halvt steg används dess exakta värde.
+            const snapp = (x, topp, steg) => (Math.abs(x - topp) <= steg / 2 + 1e-9 ? topp : x);
+            const andraF = (x) => {
+                const r = Math.round(Math.max(FMIN, Math.min(FMAX, x)) * 10) / 10;
+                setF(snapp(r, Math.max(1, Math.round(r / f1)) * f1, 0.1));
+            };
+            const andraL = (x) => setL(snapp(x, Math.max(1, Math.round(2 * f * x / v)) * v / (2 * f), 0.01));
+            const andraM = (x) => {
+                const k = Math.max(1, Math.round(2 * f * l / vAv(x)));
+                setM(snapp(x, Math.pow(2 * f * l / k, 2) * MU / G * 1000, 1));
+            };
+            // Svävning: vila, och sedan en frekvens strax över den närmaste resonansen
+            const visaSvavning = () => {
+                const k = Math.max(1, Math.min(6, n));
+                if (snoret.current) snoret.current.nolla();
+                spar.current = []; setRunning(true);
+                setF(Math.round(f1 * (k + 0.05) * 10) / 10);
+            };
+            const reglage = (S) => (
+                <React.Fragment>
+                    <S label={tr('Frekvens') + ', <em>f</em>'} min={FMIN} max={FMAX} step={0.1} value={f} onChange={andraF} varde={fmt(f, 1) + ' Hz'} />
+                    {!quiz && <S label={tr('Snörets längd') + ', <em>l</em>'} min={LMIN} max={LMAX} step={0.01} value={l} onChange={andraL} varde={fmt(l, 2) + ' m'} />}
+                    {!quiz && <S label={tr('Viktens massa') + ', <em>m</em>'} min={MMIN} max={MMAX} step={1} value={m} onChange={andraM} varde={fmt(m, 0) + ' g'} />}
+                    <S label={tr('Vibratorns amplitud')} min={0.2} max={1.2} step={0.1} value={A} onChange={setA} varde={fmt(A, 1) + ' mm'} />
+                </React.Fragment>
+            );
+            const tonKnappar = (
+                <div className="ton-grid">
+                    {TONER.map((namn, i) => {
+                        const fn = f1 * (i + 1), av = fn > FMAX;
+                        return (
+                            <button key={namn} className={'btn-toggle ton' + (resonans && n === i + 1 ? ' active' : '')} disabled={av} onClick={() => setF(fn)}>
+                                <span>{tr(namn)}</span><span className="ton-f">{av ? tr('över 100 Hz') : fmt(fn, 1) + ' Hz'}</span>
+                            </button>
+                        );
+                    })}
+                </div>
+            );
+            const svavKnapp = <button className="btn-toggle btn-small w-full mt-2" onClick={visaSvavning}>Visa svävning</button>;
+            const tidKnappar = (
+                <div className="seg">
+                    <button className={'btn-toggle' + (ultra ? ' active' : '')} onClick={() => { setUltra(true); setLjud(false); }}>Stroboskop</button>
+                    <button className={'btn-toggle' + (ultra ? '' : ' active')} onClick={() => setUltra(false)}>Som ögat ser det</button>
+                </div>
+            );
+            const ljudKnapp = (
+                <button className={'btn-toggle btn-small w-full mt-2' + (ljud ? ' active' : '')} onClick={vaxlaLjud} aria-pressed={ljud}>{ljud ? 'Stäng av ljudet' : 'Slå på ljudet'}</button>
+            );
+
+            const sceneToggles = () => {
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className="scene-toggles">
+                        <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningarna" title="Fäll ihop" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        <div className="st-title">Visa</div>
+                        <label><input type="checkbox" checked={show.nb} onChange={() => setShow((s) => ({ ...s, nb: !s.nb }))} /><span>Noder (N) och bukar (B)</span></label>
+                        <label><input type="checkbox" checked={show.env} onChange={() => setShow((s) => ({ ...s, env: !s.env }))} /><span>Snörets ytterlägen</span></label>
+                        <label><input type="checkbox" checked={show.tid} onChange={() => setShow((s) => ({ ...s, tid: !s.tid }))} /><span>Utslaget över tid</span></label>
+                        {isFullscreen && (
+                            <React.Fragment>
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders">{reglage(StSlider)}</div>
+                                {!quiz && <div className="st-title mt">Välj ton</div>}
+                                {!quiz && tonKnappar}
+                                {!quiz && svavKnapp}
+                                <div className="st-title mt">Tiden</div>
+                                {tidKnappar}
+                                {ljudKnapp}
+                                <div className="st-actions"><button className="btn-toggle" onClick={() => setRunning((r) => !r)}>{running ? 'Pausa' : 'Spela'}</button></div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
+            };
+
+            // ── Scenen ──────────────────────────────────────────────────
+            const XS = XL(l), FS = smal ? 30 : 17, MY = BANK - 20, LY = MY - (smal ? 40 : 32);
+            const vbExtra = isFullscreen && togglesOpen && !smal ? 300 : 0;
+            const viktH = 26 + 44 * (m - MMIN) / (MMAX - MMIN), viktB = 30 + 14 * (m - MMIN) / (MMAX - MMIN), VY = Y0 + 96;
+            const matt = (a, b, y, bredd, inre, col) => (
+                <g>
+                    <line x1={a + 8} y1={y} x2={b - 8} y2={y} stroke={col} strokeWidth="1.4" />
+                    <polygon points={`${a},${y} ${a + 10},${y - 5} ${a + 10},${y + 5}`} fill={col} />
+                    <polygon points={`${b},${y} ${b - 10},${y - 5} ${b - 10},${y + 5}`} fill={col} />
+                    <rect x={(a + b) / 2 - bredd / 2} y={y - FS * 0.6} width={bredd} height={FS * 1.2} fill="#ece3d2" />
+                    <text x={(a + b) / 2} y={y + FS * 0.35} textAnchor="middle" fontSize={FS} fill={col}>{inre}</text>
+                </g>
+            );
+            const amp = SCY * bukVidResonans(A / 1000);
+            const Scen = (
+                <svg ref={svgRef} viewBox={`0 0 ${VBW + vbExtra} ${VBH}`} xmlns="http://www.w3.org/2000/svg" fontFamily="Poppins, system-ui, sans-serif" role="img"
+                     aria-label="Ett snöre går från en vibrator över en trissa till en hängande vikt. Vid vissa frekvenser svänger snöret kraftigt i en stående våg.">
+                    <defs>
+                        <pattern id="rutor" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#9fb9d6" strokeWidth="0.7" opacity="0.45" /></pattern>
+                        <linearGradient id="papper" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2={BANK}><stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" /></linearGradient>
+                        <linearGradient id="tra" gradientUnits="userSpaceOnUse" x1="0" y1={BANK} x2="0" y2={VBH}><stop offset="0" stopColor="#c99a5e" /><stop offset="1" stopColor="#a97a43" /></linearGradient>
+                        <linearGradient id="metall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#aab1bb" /><stop offset="0.45" stopColor="#eef1f4" /><stop offset="1" stopColor="#8d96a3" /></linearGradient>
+                        <linearGradient id="vikt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#8a6a2c" /><stop offset="0.4" stopColor="#e3c579" /><stop offset="1" stopColor="#8a6a2c" /></linearGradient>
+                        <linearGradient id="lada" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5b6676" /><stop offset="1" stopColor="#39424f" /></linearGradient>
+                    </defs>
+                    <rect x={-VBW} y={-600} width={3 * VBW} height={BANK + 600} fill="url(#papper)" />
+                    <rect x={-VBW} y={-600} width={3 * VBW} height={BANK + 600} fill="url(#rutor)" />
+                    <rect x={-VBW} y={BANK} width={3 * VBW} height={VBH - BANK + 600} fill="url(#tra)" />
+                    <rect x={-VBW} y={BANK} width={3 * VBW} height="7" fill="#dcb37a" />
+                    {[510, 521, 532].map((yy) => <path key={yy} d={`M0 ${yy} C 220 ${yy - 4}, 420 ${yy + 5}, 640 ${yy} S 900 ${yy - 3}, 1000 ${yy + 1}`} fill="none" stroke="#8f6331" strokeWidth="0.9" opacity="0.45" />)}
+
+                    {/* Bukarnas utslag över tid: visar hur svängningen växer, svävar och dör ut */}
+                    {show.tid && (
+                        <g>
+                            <text x={TX0} y={TY - TH - 9} fontSize={smal ? 26 : 15} fill={COL.grå}>{tr('Utslaget de senaste 10 sekunderna')}</text>
+                            <rect x={TX0} y={TY - TH - 2} width={TX1 - TX0} height={2 * TH + 4} rx="4" fill="#fffdf8" stroke="#8a8f98" strokeWidth="1" />
+                            <polygon ref={tidRef} fill={COL.buk} fillOpacity="0.35" stroke={COL.buk} strokeWidth="1.4" strokeLinejoin="round" />
+                        </g>
+                    )}
+
+                    {/* Vibratorn */}
+                    <rect x="52" y="352" width="78" height="10" rx="2" fill="#2c3440" />
+                    <rect x="40" y="362" width="102" height={BANK - 362} rx="8" fill="url(#lada)" stroke="#2c3440" strokeWidth="1.5" />
+                    <circle cx="66" cy="462" r="7" fill="#c9ced6" /><circle cx="116" cy="462" r="7" fill="#c9ced6" />
+                    <rect x="50" y="376" width="82" height="34" rx="4" fill="#c9d6b4" stroke="#1f2a18" />
+                    <text x="91" y="399" textAnchor="middle" fontSize="17" fontWeight="600" fill="#1f2a18" fontFamily="'JetBrains Mono', monospace">{fmt(f, 1) + ' Hz'}</text>
+                    <text x="91" y="435" textAnchor="middle" fontSize="16" fontWeight="600" fill="#eef1f4">{tr('vibrator')}</text>
+                    <rect x="80" y="318" width="22" height="34" rx="3" fill="url(#metall)" stroke="#5a6170" />
+                    <g ref={armRef}>
+                        <path d={`M 91 330 V ${Y0} H ${X0}`} fill="none" stroke="#5a6170" strokeWidth="7" strokeLinejoin="round" />
+                        <circle cx={X0} cy={Y0} r="6" fill="#eef1f4" stroke="#2c3440" strokeWidth="2.2" />
+                    </g>
+
+                    {/* Stativet med trissan */}
+                    <g className={quiz ? '' : 'drag-x'} onPointerDown={draStativ}>
+                        <title>Dra stativet för att ändra snörets längd</title>
+                        <rect x={XS - 36} y={BANK - 9} width="72" height="9" rx="2" fill="#5a6170" />
+                        <rect x={XS - 4} y={Y0 + RT} width="8" height={BANK - Y0 - RT - 8} fill="url(#metall)" stroke="#6b7380" strokeWidth="0.8" />
+                        <circle cx={XS} cy={Y0 + RT} r={RT - 1} fill="#cfd5dd" stroke="#4a515c" strokeWidth="3" />
+                        <circle cx={XS} cy={Y0 + RT} r="5" fill="#4a515c" />
+                        <rect x={XS - 40} y={Y0 - 10} width="90" height={BANK - Y0 + 10} fill="transparent" />
+                    </g>
+                    <path d={`M ${XS} ${Y0} A ${RT} ${RT} 0 0 1 ${XS + RT} ${Y0 + RT} V ${VY}`} fill="none" stroke={COL.rep} strokeWidth="3" pointerEvents="none" />
+                    <rect x={XS + RT - viktB / 2} y={VY} width={viktB} height={viktH} rx="3" fill="url(#vikt)" stroke="#5c4418" strokeWidth="1.3" />
+                    <text x={XS + RT + viktB / 2 + 8} y={VY + viktH / 2 + FS * 0.35} fontSize={FS} fill={COL.ink}>{fmt(m, 0)} g</text>
+
+                    <line x1={X0} y1={Y0} x2={XS} y2={Y0} stroke="#8a8f98" strokeWidth="1.2" strokeDasharray="7 5" />
+                    <polygon ref={envRef} fill={COL.env} fillOpacity="0.15" stroke={COL.env} strokeOpacity="0.6" strokeWidth="1.2" strokeDasharray="5 4" style={{ display: show.env ? '' : 'none' }} />
+                    <path ref={skuggaRef} fill="none" stroke={COL.rep} strokeWidth="3" opacity="0.32" />
+                    <polyline ref={repRef} fill="none" stroke={COL.rep} strokeWidth="4" strokeLinejoin="round" opacity={ultra ? 1 : 0.32} />
+
+                    {show.nb && resonans && Array.from({ length: n + 1 }, (_, i) => {
+                        const x = X0 + (XS - X0) * i / n, dx = (XS - X0) / n;
+                        const vis = n * FS < (XS - X0) / 1.4;
+                        return (
+                            <g key={i}>
+                                <circle cx={x} cy={Y0} r="6" fill={COL.nod} />
+                                {vis && <text x={i === 0 ? x + FS * 0.5 : x} y={i === n ? Y0 - FS * 0.6 : Y0 + FS * 1.25} textAnchor="middle" fontSize={FS} fontWeight="700" fill={COL.nod}>N</text>}
+                                {vis && i < n && <text x={x + dx / 2} y={Y0 - Math.min(amp, 170) - 10} textAnchor="middle" fontSize={FS} fontWeight="700" fill={COL.buk}>B</text>}
+                            </g>
+                        );
+                    })}
+                    {resonans && n > 1 && n < 7 && matt(X0, X0 + (XS - X0) / n, LY, 0, '', COL.matt)}
+                    {resonans && n > 1 && n < 7 && (
+                        <text x={X0 + (XS - X0) / n + 12} y={LY + FS * 0.35} fontSize={FS} fill={COL.matt}>{tr('en halv våglängd')}</text>
+                    )}
+                    {matt(X0, XS, MY, smal ? 180 : 108, <React.Fragment><tspan fontStyle="italic">l</tspan> = {fmt(l, 2)} m</React.Fragment>, COL.ink)}
+                </svg>
+            );
+
+            const status = resonans
+                ? <span><strong>{n <= 6 ? tr(TONER[n - 1]) : tr('Stående våg')}:</strong> {bukar(n)}. Snörets längd är {n === 1 ? 'en halv våglängd' : n + ' halva våglängder'}.</span>
+                : nara
+                ? <span><strong>Nästan rätt frekvens.</strong> Snörets egen svängning har frekvensen {fmt(n * f1, 1)} Hz och vibratorn {fmt(f, 1)} Hz. De går i takt och ur takt om vartannat, och därför växer och krymper utslaget. Det kallas svävning. Efter en stund dör den ut.</span>
+                : <span><strong>Snöret rör sig knappt.</strong> Det är {fmt(kvot, 2)} halva våglängder långt. Vågorna som reflekteras fram och tillbaka släcker ut varandra.</span>;
+            const Avl = (val, lbl) => (
+                <div><div className="font-semibold" style={{ color: 'var(--lab-ink)' }}>{val}</div>
+                    <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }} dangerouslySetInnerHTML={{ __html: lbl }} /></div>
+            );
+            const kort = (rubrik, text) => (
+                <div className="glass-card rounded-xl p-4">
+                    <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>{rubrik}</h3>
+                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>{text}</p>
+                </div>
+            );
 
             return (
-                <div className="min-h-screen bg-gray-900 flex flex-col items-center justify-center p-4 font-sans antialiased">
-                    <div className="w-full max-w-4xl bg-gray-800 rounded-xl shadow-2xl p-6 md:p-8 space-y-6 border border-gray-700">
-                        <header className="text-center">
-                            <h1 className="text-3xl md:text-4xl font-bold text-cyan-400">Stående våg i sträng</h1>
-                            <p className="text-gray-400 mt-2">Utforska resonans genom att justera frekvens, amplitud, stränglängd och spännkraft (via massan).</p>
-                        </header>
-
-                        <main className="space-y-8">
-                            <div className="wave-stage" data-theme="ljusPapper" ref={stageRef}>
-                                <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                        title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                                    {isFullscreen ? (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                                        </svg>
-                                    ) : (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                                        </svg>
-                                    )}
-                                </button>
-                                {isFullscreen && (
-                                    <div className="scene-toggles">
-                                        <div className="st-title">Snabbval</div>
-                                        <div className="st-presets">
-                                            {[1, 2, 3, 4, 5, 6].map((n) => {
-                                                const isActive = isResonant && harmonic === n;
-                                                const calculatedFreq = fundamentalFrequency * n;
-                                                const isDisabled = !isFinite(fundamentalFrequency) || calculatedFreq > 50;
-                                                return (
-                                                    <button
-                                                        key={n}
-                                                        className={isActive ? 'btn-toggle active' : 'btn-toggle'}
-                                                        onClick={() => handlePresetClick(n)}
-                                                        disabled={isDisabled}>
-                                                        {n === 1 ? 'Grundton' : n === 2 ? '1:a' : n === 3 ? '2:a' : (window.I18N ? I18N.t('{n}:e', {n: n - 1}) : `${n - 1}:e`)}
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                        <div className="st-status">
-                                            {isResonant ? (
-                                                harmonic === 1 ? 'Grundtonen' :
-                                                harmonic === 2 ? '1:a övertonen' :
-                                                harmonic === 3 ? '2:a övertonen' :
-                                                (window.I18N ? I18N.t('{n}:e övertonen', {n: harmonic - 1}) : `${harmonic - 1}:e övertonen`)
-                                            ) : 'Ingen resonans'}
-                                            {' — grundfrekvens '}
-                                            {isFinite(fundamentalFrequency) ? fundamentalFrequency.toFixed(2).replace('.', ',') : '...'} Hz
-                                        </div>
-                                        <div className="st-actions">
-                                            <button
-                                                className={isAudioOn ? 'btn-toggle active' : 'btn-toggle'}
-                                                onClick={handleToggleAudio}
-                                                aria-pressed={isAudioOn}>
-                                                {isAudioOn ? 'Ljud på' : 'Ljud av'}
-                                            </button>
-                                        </div>
-                                    </div>
-                                )}
-                                {isFullscreen && (
-                                    <React.Fragment>
-                                        <div className={`fs-controls ${fsControlsOpen ? '' : 'collapsed'}`}>
-                                            <div className="fs-row">
-                                                <span className="fs-label">Frekvens</span>
-                                                <input type="range" min={0.1} max={50} step={0.1}
-                                                       value={frequency} onChange={handleFrequencyChange} />
-                                                <span className="fs-value">{frequency.toFixed(1).replace('.', ',')} Hz</span>
-                                            </div>
-                                            <div className="fs-row">
-                                                <span className="fs-label">Amplitud</span>
-                                                <input type="range" min={0.1} max={1.5} step={0.1}
-                                                       value={amplitudeScale} onChange={handleAmplitudeScaleChange} />
-                                                <span className="fs-value">{amplitudeScale.toFixed(1).replace('.', ',')} x</span>
-                                            </div>
-                                            <div className="fs-row">
-                                                <span className="fs-label">Stränglängd</span>
-                                                <input type="range" min={1} max={10} step={0.1}
-                                                       value={length} onChange={handleLengthChange} />
-                                                <span className="fs-value">{length.toFixed(1).replace('.', ',')} m</span>
-                                            </div>
-                                            <div className="fs-row">
-                                                <span className="fs-label">Massa</span>
-                                                <input type="range" min={10} max={300} step={1}
-                                                       value={mass * 1000} onChange={handleMassChange} />
-                                                <span className="fs-value">{(mass * 1000).toFixed(0)} g</span>
-                                            </div>
-                                        </div>
-                                        <button
-                                            className="fs-toggle-handle"
-                                            onClick={() => setFsControlsOpen(o => !o)}
-                                            title={fsControlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                            aria-label={fsControlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                            aria-expanded={fsControlsOpen}>
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
-                                                 stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                                                 style={{ transform: fsControlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                                                <path d="M6 9l6 6 6-6"/>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.9">Fysik nivå 2</a> / Stående våg i sträng
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Stående våg i sträng</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
+                            En vibrator får ett snöre att svänga. Ändra frekvensen och leta upp grundtonen och övertonerna.
+                            Vad händer med dem när snöret blir kortare eller när vikten blir tyngre?
+                        </p>
+                        <FormulaCard />
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-2/3 order-1 min-w-0">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    {Scen}
+                                    <div className="scene-hint">{ultra ? tr('Stroboskopljus: svängningen ser ut att gå med en tjugondel av den verkliga farten.') : tr('Snöret svänger så fort att ögat ser ett suddigt band.')}{quiz ? '' : ' ' + tr('Dra i trissan för att ändra snörets längd.')}</div>
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
                                             </svg>
-                                            <span>{fsControlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                                        </button>
-                                    </React.Fragment>
-                                )}
-                                <WaveDisplay
-                                    length={length}
-                                    frequency={frequency}
-                                    waveSpeed={waveSpeed}
-                                    mass={mass}
-                                    amplitudeScale={amplitudeScale}
-                                />
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
+                                    </button>
+                                </div>
+                                <div className="glass-card rounded-xl p-4 mt-4">
+                                    <p className="text-sm mb-3" style={{ color: 'var(--lab-ink)' }} aria-live="polite">{status}</p>
+                                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+                                        {Avl(fmt(f, 1) + ' Hz', tr('frekvens') + ' <em>f</em>')}
+                                        {Avl(fmt(lambda, 2) + ' m', tr('våglängd') + ' <em>λ</em>')}
+                                        {Avl(fmt(v, 1) + ' m/s', tr('utbredningshastighet') + ' <em>v</em>')}
+                                        {Avl(fmt(l, 2) + ' m', tr('snörets längd') + ' <em>l</em>')}
+                                    </div>
+                                </div>
                             </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-                                <div className="bg-gray-900/50 rounded-lg p-6 space-y-6 h-full flex flex-col justify-center">
-                                    <div>
-                                        <Slider
-                                            label="Frekvens"
-                                            min={0.1}
-                                            max={50}
-                                            step={0.1}
-                                            value={frequency}
-                                            onChange={handleFrequencyChange}
-                                            unit="Hz"
-                                        />
-                                        <div className="mt-3">
-                                            <label className="text-xs font-medium text-gray-400 mb-2 block">Snabbval:</label>
-                                            <div className="flex flex-wrap gap-2">
-                                                {[1, 2, 3, 4, 5, 6].map((n) => {
-                                                    const isActive = isResonant && harmonic === n;
-                                                    const calculatedFreq = fundamentalFrequency * n;
-                                                    const isBeyondMax = calculatedFreq > 50;
-                                                    const isDisabled = !isFinite(fundamentalFrequency) || isBeyondMax;
-
-                                                    return (
-                                                        <button
-                                                            key={n}
-                                                            onClick={() => handlePresetClick(n)}
-                                                            disabled={isDisabled}
-                                                            title={isDisabled ? (isBeyondMax ? (window.I18N ? I18N.t('Kräver {f} Hz', {f: calculatedFreq.toFixed(1)}) : `Kräver ${calculatedFreq.toFixed(1)} Hz`) : `Beräkna grundfrekvens först`) : `${calculatedFreq.toFixed(2).replace('.',',')} Hz`}
-                                                            className={`px-3 py-1 text-xs rounded-md transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-gray-900 ${
-                                                                isActive
-                                                                    ? 'bg-cyan-500 text-white font-semibold shadow-md shadow-cyan-500/30'
-                                                                    : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-                                                            } ${
-                                                                isDisabled ? 'opacity-50 cursor-not-allowed' : ''
-                                                            }`}
-                                                        >
-                                                            {n === 1 ? 'Grundton' : n === 2 ? '1:a' : n === 3 ? '2:a' : (window.I18N ? I18N.t('{n}:e', {n: n - 1}) : `${n - 1}:e`)}
-                                                        </button>
-                                                    );
-                                                })}
+                            <div className="lg:w-1/3 order-2">
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-3">Reglage</div>
+                                    {reglage(Slider)}
+                                    {!quiz && <div className="flbl mt-4 mb-2">Välj ton</div>}
+                                    {!quiz && tonKnappar}
+                                    {!quiz && svavKnapp}
+                                    <div className="flbl mt-4 mb-2">Tiden</div>
+                                    {tidKnappar}
+                                    {ljudKnapp}
+                                    <button className="btn-toggle btn-small w-full mt-2" onClick={() => setRunning((r) => !r)}>{running ? 'Pausa' : 'Spela'}</button>
+                                </div>
+                                <div className="glass-card rounded-xl p-4">
+                                    <div className="flex justify-between items-baseline mb-2">
+                                        <div className="flbl">Testa dig själv</div>
+                                        {poang.antal > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>{poang.ratt} av {poang.antal} rätt</div>}
+                                    </div>
+                                    {!quiz && <button className="btn-toggle btn-small w-full" onClick={nyUppgift}>Förutsäg en frekvens</button>}
+                                    {quiz && (
+                                        <div className="text-sm" style={{ color: 'var(--lab-ink)' }}>
+                                            <p>Snöret svänger med <strong>{bukar(quiz.a)}</strong> när frekvensen är <strong>{fmt(quiz.fa, 1)} Hz</strong>. Vid vilken frekvens svänger det med <strong>{bukar(quiz.b)}</strong>?</p>
+                                            {!quiz.klar && (
+                                                <div className="flex items-center gap-2 mt-2">
+                                                    <span><em>f</em> =</span>
+                                                    <input className="svar-in" value={svarTxt} inputMode="decimal" aria-label="Ditt svar i hertz" onChange={(e) => setSvarTxt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') svara(); }} />
+                                                    <span>Hz</span>
+                                                    <button className="btn-toggle btn-small" onClick={svara}>Testa</button>
+                                                </div>
+                                            )}
+                                            {quiz.klar && (
+                                                <div className={'aterkoppling ' + (quiz.ratt ? 'ratt' : 'fel')}>
+                                                    <strong>{quiz.ratt ? 'Rätt.' : 'Inte riktigt.'}</strong> {quiz.ratt ? 'Vibratorn svänger nu med ' + fmt(f, 1) + ' Hz.' : 'Vibratorn svänger nu med din frekvens.'}
+                                                    {' '}{quiz.a === 1 ? 'Grundtonens frekvens är ' + fmt(quiz.fa, 1) + ' Hz' : <span>Grundtonens frekvens är <IFrac t={fmt(quiz.fa, 1)} n={quiz.a} /> Hz = {fmt(quiz.fa / quiz.a, 2)} Hz</span>}.
+                                                    {quiz.b > 1 && <span> Med {bukar(quiz.b)} är frekvensen {quiz.b} gånger så hög: {fmt(quiz.svar, 1)} Hz.</span>}
+                                                </div>
+                                            )}
+                                            <div className="flex gap-2 mt-3">
+                                                {quiz.klar && <button className="btn-toggle btn-small flex-1" onClick={nyUppgift}>Ny uppgift</button>}
+                                                <button className="btn-toggle btn-small flex-1" onClick={() => setQuiz(null)}>Avsluta</button>
                                             </div>
                                         </div>
-                                    </div>
-                                    <Slider
-                                        label="Amplitud"
-                                        min={0.1}
-                                        max={1.5}
-                                        step={0.1}
-                                        value={amplitudeScale}
-                                        onChange={handleAmplitudeScaleChange}
-                                        unit="x"
-                                    />
-                                    <Slider
-                                        label="Stränglängd"
-                                        min={1}
-                                        max={10}
-                                        step={0.1}
-                                        value={length}
-                                        onChange={handleLengthChange}
-                                        unit="m"
-                                    />
-                                    <Slider
-                                        label="Massa"
-                                        min={10}
-                                        max={300}
-                                        step={1}
-                                        value={mass * 1000}
-                                        onChange={handleMassChange}
-                                        unit="g"
-                                    />
-                                </div>
-                                <div className="bg-gray-900/50 rounded-lg p-6 text-center h-full flex flex-col justify-center">
-                                    <div className="flex items-center justify-center gap-3 mb-2">
-                                        <h3 className="text-lg font-semibold text-gray-300">Systemstatus</h3>
-                                        <button
-                                            onClick={handleToggleAudio}
-                                            className="p-2 rounded-full bg-gray-700 hover:bg-gray-600 transition-colors focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-gray-900"
-                                            aria-label={isAudioOn ? "Stäng av ljudet" : "Sätt på ljudet"}
-                                            aria-pressed={isAudioOn}
-                                        >
-                                            {isAudioOn ? (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-cyan-400" viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clipRule="evenodd" />
-                                                </svg>
-                                            ) : (
-                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                                                    <path fillRule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM12.293 7.293a1 1 0 011.414 0L15 8.586l1.293-1.293a1 1 0 111.414 1.414L16.414 10l1.293 1.293a1 1 0 01-1.414 1.414L15 11.414l-1.293 1.293a1 1 0 01-1.414-1.414L13.586 10l-1.293-1.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                                                </svg>
-                                            )}
-                                        </button>
-                                    </div>
-                                    <p className="text-2xl font-mono text-white mt-0 h-8">
-                                        {isResonant ? (
-                                            harmonic === 1 ? 'Grundtonen' :
-                                            harmonic === 2 ? '1:a övertonen' :
-                                            harmonic === 3 ? '2:a övertonen' :
-                                            (window.I18N ? I18N.t('{n}:e övertonen', {n: harmonic - 1}) : `${harmonic - 1}:e övertonen`)
-                                        ) : 'Ingen resonans'}
-                                    </p>
-                                    <p className={`mt-2 text-sm ${isResonant ? 'text-cyan-400' : 'text-gray-500'} transition-colors duration-300`}>
-                                        {isResonant ? 'Perfekt stående våg!' : 'Justera för att hitta en resonansfrekvens.'}
-                                    </p>
-                                    <p className="text-xs text-gray-500 mt-4">
-                                        Grundfrekvens: {isFinite(fundamentalFrequency) ? fundamentalFrequency.toFixed(2).replace('.', ',') : '...'} Hz
-                                    </p>
+                                    )}
                                 </div>
                             </div>
                         </main>
+                        <div className="grid md:grid-cols-2 gap-4 mt-6">
+                            {kort('Bara vissa frekvenser', <span>Vibratorns våg reflekteras vid trissan. Den går fram och tillbaka många gånger. När ett helt antal halva våglängder ryms på snöret förstärker varje varv det förra, och då växer en stor stående våg fram. Vid andra frekvenser släcker vågorna ut varandra. Därför blir övertonernas frekvenser 2, 3, 4, … gånger grundtonens frekvens.</span>)}
+                            {kort('Kortare snöre', <span>Ett kortare snöre ger kortare våglängd. Utbredningshastigheten ändras inte. Enligt <em>v</em> = <em>f</em> · <em>λ</em> måste frekvensen då bli högre. Det är så gitarristen får en ljusare ton.</span>)}
+                            {kort('Tyngre vikt', <span>En tyngre vikt spänner snöret hårdare. Då ökar utbredningshastigheten, och alla toner får högre frekvens. Prova med fyra gånger så stor massa: hastigheten blir dubbelt så stor.</span>)}
+                            {kort('Svävning', <span>Välj en frekvens som ligger strax intill en ton. Då växer och krymper utslaget om vartannat. Skillnaden mellan frekvenserna avgör hur ofta: skiljer de sig med 0,5 Hz växer utslaget 0,5 gånger per sekund, alltså en gång varannan sekund. Ju närmare tonen man kommer, desto långsammare går det.</span>)}
+                            {kort('Vad hör man?', <span>Slå på ljudet och ändra frekvensen. Tonen kommer mest från vibratorn och har samma frekvens som svängningen. Under cirka 20 Hz är grundtonen för låg för örat. När en stående våg växer fram far snöret snabbt genom luften, och då hörs det svischa. Ljudet är uträknat, inte inspelat.</span>)}
+                        </div>
                     </div>
-                    <footer className="text-center text-gray-600 mt-8 text-sm">
-                        Skapad med React, TypeScript, och Tailwind CSS.
-                    </footer>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

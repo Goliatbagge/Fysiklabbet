@@ -91,6 +91,8 @@
             background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
             pointer-events: none; font-weight: 500;
         }
+        /* På mobilen dockas ledtexten i flödet: ingen förskjutning i sidled. */
+        @media (max-width: 600px) { .scene-info, .scene-hint { transform: none; } }
 
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
@@ -287,7 +289,7 @@ const fmt = (x, d) => {
 // grönare, som när botten skiner igenom.
 const PAL_DJUP = [[14, 58, 92], [40, 112, 156], [206, 236, 247]];
 const PAL_GRUNT = [[30, 92, 98], [82, 152, 152], [224, 245, 236]];
-const BLAECK = '#0f1620', ROD = '#c0392b', GRON = '#1d7a46';
+const BLAECK = '#0f1620', ROD = '#c0392b';   // samma färger som i teorin: maximilinjer röda och heldragna, nodlinjer svarta och streckade
 
 // ── Fältet: S och C i varje punkt ──────────────────────────────────────
 function huygensKallor(mode, b, d) {
@@ -438,10 +440,13 @@ function bricka(ctx, x, yTop, w, h, kant) {
     if (kant && kant !== '#f6f2ea' && kant !== '#f3eee4') { ctx.strokeStyle = kant === '#ffe9a8' ? '#d9a521' : kant; ctx.lineWidth = 2.5; ctx.stroke(); }
     ctx.restore();
 }
+// Etiketterna ritas i scenens mått. På en telefon krymper scenen till mindre än
+// halva storleken, så där görs de större (sätts i ritloopen).
+let TEXTSKALA = 1;
 // Kursiv beteckning med index, till exempel λ₁: (ctx, 'λ', '1', x, y)
 function beteckning(ctx, bokstav, index, x, y, farg, storlek, ankare) {
     ctx.save(); ctx.textBaseline = 'alphabetic';
-    storlek = Math.round(storlek * 0.88);
+    storlek = Math.round(storlek * 0.88 * TEXTSKALA);
     ctx.font = 'italic 600 ' + storlek + 'px Poppins, sans-serif';
     const w1 = ctx.measureText(bokstav).width;
     ctx.font = '600 ' + Math.round(storlek * 0.66) + 'px Poppins, sans-serif';
@@ -456,7 +461,7 @@ function beteckning(ctx, bokstav, index, x, y, farg, storlek, ankare) {
     ctx.restore();
 }
 function etikett(ctx, text, x, y, farg, storlek, ankare) {
-    ctx.save(); storlek = Math.round(storlek * 0.86);
+    ctx.save(); storlek = Math.round(storlek * 0.86 * TEXTSKALA);
     ctx.font = '600 ' + storlek + 'px Poppins, sans-serif';
     const w = ctx.measureText(text).width;
     const x0 = ankare === 'right' ? x - w : ankare === 'center' ? x - w / 2 : x;
@@ -575,6 +580,7 @@ const WaveSimulator = () => {
                 }
             }
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            TEXTSKALA = ctx.canvas.clientWidth && ctx.canvas.clientWidth < 520 ? 1.5 : 1;
             if (p.vy === '3D') rita3D(ctx, p);
             else rita2D(ctx, p);
             if (++iTimer % 6 === 0) rendera((x) => x + 1);   // avläsningen
@@ -716,9 +722,9 @@ const WaveSimulator = () => {
         function ritaInterferens(p, F1, F2, lam, barabakom) {
             ctx.save();
             if (barabakom) { ctx.beginPath(); ctx.rect(0, YB_SPALT, W, H - YB_SPALT); ctx.clip(); }
-            for (const [typ, pa, farg] of [['nod', p.visa.nod, ROD], ['max', p.visa.max, GRON]]) {
+            for (const [typ, pa, farg] of [['nod', p.visa.nod, BLAECK], ['max', p.visa.max, ROD]]) {
                 if (!pa) continue;
-                ctx.strokeStyle = farg; ctx.lineWidth = 3; ctx.setLineDash([9, 7]);
+                ctx.strokeStyle = farg; ctx.lineWidth = 3; ctx.setLineDash(typ === 'max' ? [] : [9, 7]);
                 for (const pts of interferensLinjer(F1, F2, lam, typ)) {
                     ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
                 }
@@ -942,9 +948,9 @@ const WaveSimulator = () => {
             const inne = (x, y) => x > RAM && x < W - RAM && y > y0 && y < H - RAM;
             const BRED = 2.6, STRECK = 16, LUCKA = 11;
             // ett band per streck: följ polylinjen och lägg fyrhörningar
-            const band = (bit, farg) => {
+            const band = (bit, farg, hel) => {
                 const pos = [];
-                let kvar = STRECK, rit = true;
+                let kvar = hel ? Infinity : STRECK, rit = true;
                 for (let i = 1; i < bit.length; i++) {
                     let [ax, ay] = bit[i - 1]; const [bx, by] = bit[i];
                     let L = Math.hypot(bx - ax, by - ay); if (L < 1e-6) continue;
@@ -963,11 +969,11 @@ const WaveSimulator = () => {
                 const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: farg, depthTest: false, side: THREE.DoubleSide }));
                 m.renderOrder = 10; g.add(m);
             };
-            for (const [typ, pa, farg] of [['nod', p.visa.nod, ROD], ['max', p.visa.max, GRON]]) {
+            for (const [typ, pa, farg] of [['nod', p.visa.nod, BLAECK], ['max', p.visa.max, ROD]]) {
                 if (!pa) continue;
                 for (const pts of interferensLinjer(F1, F2, lam, typ)) {
                     let bit = [];
-                    const slut = () => { if (bit.length > 1) band(bit, farg); bit = []; };
+                    const slut = () => { if (bit.length > 1) band(bit, farg, typ === 'max'); bit = []; };
                     for (const [x, y] of pts) {
                         if (inne(x, y)) bit.push([x - W / 2, y - H / 2]); else slut();
                     }
@@ -1083,16 +1089,26 @@ const WaveSimulator = () => {
     const onUp = () => { drag.current = null; };
 
     // Avståndsreglaget flyttar källorna symmetriskt kring deras mittpunkt
-    const sattD = (nd) => {
-        setD(nd);
-        if (mode === 'double') setKallor((k) => {
+    const flyttaKallor = (nd) => setKallor((k) => {
             const mx = (k.k1.x + k.k2.x) / 2, my = (k.k1.y + k.k2.y) / 2;
             let ux = k.k2.x - k.k1.x, uy = k.k2.y - k.k1.y; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
             return { k1: { x: mx - ux * nd / 2, y: my - uy * nd / 2 }, k2: { x: mx + ux * nd / 2, y: my + uy * nd / 2 } };
         });
+    // Med två öppningar måste minst 2 cm av väggen finnas kvar mellan dem,
+    // annars blir de en enda bred öppning
+    const maxB = (nd) => Math.min(120, nd - 20);
+    const sattD = (nd) => {
+        setD(nd);
+        if (mode === 'double') flyttaKallor(nd);
+        if (mode === 'diffraction-double') setB((x) => Math.min(x, maxB(nd)));
     };
     const tVisa = (n) => setVisa((s) => ({ ...s, [n]: !s[n] }));
-    const byt = (m) => setMode(m);
+    const byt = (m) => {
+        const nd = Math.max(40, Math.min(m === 'double' ? 360 : 320, d));
+        if (m === 'double' && mode !== 'double') { setD(nd); flyttaKallor(nd); }
+        if (m === 'diffraction-double') { setD(nd); setB((x) => Math.min(x, maxB(nd))); }
+        setMode(m);
+    };
     // Byter vågen håll blir den gamla brytningsvinkeln ny infallsvinkel, så
     // att strålen går samma väg tillbaka.
     const bytRiktning = (ny) => {
@@ -1114,7 +1130,7 @@ const WaveSimulator = () => {
             rader.push(['<em>i</em>', fmt(I.i * 180 / Math.PI, 0) + '°'],
                        I.tot ? ['<em>r</em>', fmt(I.i * 180 / Math.PI, 0) + '°'] : ['<em>b</em>', fmt(I.b * 180 / Math.PI, 0) + '°']);
         } else if (mode === 'doppler') {
-            rader.push(['<em>f</em> hos källan', fmt(f, 1) + ' Hz'], ['<em>v</em>', ms(V)], ['källans fart', ms(u * V)],
+            rader.push(['<em>f</em> hos källan', fmt(f, 1) + ' Hz'], ['vågornas fart', ms(V)], ['källans fart', ms(u * V)],
                        ['<em>f</em> framför', u < 1 ? fmt(f / (1 - u), 1) + ' Hz' : 'ingen våg'], ['<em>f</em> bakom', fmt(f / (1 + u), 1) + ' Hz']);
         } else {
             rader.push(['<em>f</em>', fmt(f, 1) + ' Hz'], ['<em>v</em>', ms(V)], ['<em>λ</em>', cm(V / f)]);
@@ -1164,10 +1180,10 @@ const WaveSimulator = () => {
             ut.push(rad('d', mode === 'double' ? 'Avstånd mellan källorna <em>d</em>' : 'Avstånd mellan öppningarna <em>d</em>',
                 d, 40, mode === 'double' ? 360 : 320, 2, sattD, fmt(d / 10, 1) + ' cm'));
         if (mode === 'diffraction' || mode === 'diffraction-double')
-            ut.push(rad('b', 'Öppningens bredd', b, 20, mode === 'diffraction' ? 300 : 120, 2, setB, fmt(b / 10, 1) + ' cm'));
+            ut.push(rad('b', 'Öppningens bredd', b, 20, mode === 'diffraction' ? 300 : maxB(d), 2, setB, fmt(b / 10, 1) + ' cm'));
         if (mode === 'doppler')
             ut.push(rad('u', 'Källans fart', u, 0, 1.5, 0.05, setU, fmt(u * V / 1000, 2) + ' m/s',
-                u >= 1 ? 'Källan går lika fort som eller fortare än vågorna. Fronterna hopar sig till en kil, som en ljudbang.'
+                u >= 1 ? 'Källan går minst lika fort som vågorna. Vågfronterna hinner inte före källan.'
                        : 'Vågorna går med <em>v</em> = 0,20&nbsp;m/s.'));
         return ut;
     };
@@ -1181,8 +1197,8 @@ const WaveSimulator = () => {
         if (vy !== '3D' && (mode === 'single' || mode === 'planar' || mode === 'refraction' || mode === 'doppler')) r.push(cb('lambda', 'Våglängd <em>λ</em>'));
         if (vy !== '3D' && mode === 'refraction') r.push(cb('stralen', 'Stråle, normal och vinklar'));
         if (mode === 'double' || mode === 'diffraction-double') {
-            r.push(cb('max', 'Visa maximilinjer', <span className="st-swatch streck" style={{ borderColor: GRON }}></span>));
-            r.push(cb('nod', 'Visa nodlinjer', <span className="st-swatch streck" style={{ borderColor: ROD }}></span>));
+            r.push(cb('max', 'Visa maximilinjer', <span className="st-swatch streck" style={{ borderColor: ROD, borderTopStyle: 'solid' }}></span>));
+            r.push(cb('nod', 'Visa nodlinjer', <span className="st-swatch streck" style={{ borderColor: BLAECK }}></span>));
         }
         return r;
     };
@@ -1252,22 +1268,32 @@ const WaveSimulator = () => {
         </div>
     );
     const Op = ({ children }) => <span className="fnum">{children}</span>;
+    // Två formler: titeln ovanför var och en, så att båda ryms på en telefon.
+    const Formel = (titel, rad) => (
+        <div>
+            <div style={{ marginBottom: 10, fontWeight: 700, fontSize: 14 }}>{titel}</div>
+            <div className="flex items-center gap-x-2">{rad}</div>
+        </div>
+    );
     const formel = lage === 'interferens' ? (
-        <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
-            <span className="flbl" style={{ marginRight: 6 }}>Maximilinje</span>
-            <Vbl label="Vägskillnad">Δ<em>s</em></Vbl><Op>=</Op>
-            <Vbl label="Ordningsnummer"><em>n</em></Vbl><Op>·</Op>
-            <Vbl label="Våglängd"><em>λ</em></Vbl>
-            <span className="fnum" style={{ margin: '0 14px', color: 'var(--lab-ink-muted)' }}>|</span>
-            <span className="flbl" style={{ marginRight: 6 }}>Nodlinje</span>
-            <Vbl label="Vägskillnad">Δ<em>s</em></Vbl><Op>=</Op>
-            <Op>(</Op><Vbl label="Ordningsnummer"><em>n</em></Vbl><Op>+</Op>
-            <div className="flex flex-col items-center" style={{ lineHeight: 1.05, margin: '0 1px' }}>
-                <span className="fnum" style={{ fontSize: 15, padding: '0 2px' }}>1</span>
-                <span className="fnum" style={{ fontSize: 15, borderTop: '1.6px solid currentColor', padding: '0 2px' }}>2</span>
+        <div className="formula-card glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
+            <div className="flex flex-wrap justify-center gap-x-16 gap-y-4">
+                {Formel('Maximilinje', <React.Fragment>
+                    <Vbl label="Vägskillnad">Δ<em>s</em></Vbl><Op>=</Op>
+                    <Vbl label="Nummer"><em>n</em></Vbl><Op>·</Op>
+                    <Vbl label="Våglängd"><em>λ</em></Vbl>
+                </React.Fragment>)}
+                {Formel('Nodlinje', <React.Fragment>
+                    <Vbl label="Vägskillnad">Δ<em>s</em></Vbl><Op>=</Op>
+                    <Op>(</Op><Vbl label="Nummer"><em>n</em></Vbl><Op>+</Op>
+                    <div className="flex flex-col items-center" style={{ lineHeight: 1.05, margin: '0 1px' }}>
+                        <span className="fnum" style={{ fontSize: 15, padding: '0 2px' }}>1</span>
+                        <span className="fnum" style={{ fontSize: 15, borderTop: '1.6px solid currentColor', padding: '0 2px' }}>2</span>
+                    </div>
+                    <Op>)</Op><Op>·</Op>
+                    <Vbl label="Våglängd"><em>λ</em></Vbl>
+                </React.Fragment>)}
             </div>
-            <Op>)</Op><Op>·</Op>
-            <Vbl label="Våglängd"><em>λ</em></Vbl>
         </div>
     ) : (
         <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
@@ -1280,20 +1306,23 @@ const WaveSimulator = () => {
         vatten: {
             titel: 'Vågtanken: vattenvågor och brytning',
             krumelur: ['Hem', 'Fysik nivå 2', 'Vattenvågor och brytningslagen'],
+            avsnitt: 'fy2-2.13',
             ingress: <React.Fragment>En vågtank sedd uppifrån. En <strong>punktformig vågkälla</strong> ger cirkulära vågor, och en rak <strong>vågalstrare</strong> ger plana vågor med raka vågfronter. Där en glasskiva gör vattnet <strong>grundare</strong> går vågorna långsammare. Frekvensen är densamma, så våglängden blir kortare, och en våg som kommer snett in <strong>bryts mot normalen</strong>. Går vågen åt andra hållet, från grunt till djupt vatten, ökar farten och vågen <strong>bryts från normalen</strong>.</React.Fragment>,
             prova: ['Dra i punktkällan och se att vågfronterna alltid är cirklar runt den.', 'Öka frekvensen. Vad händer med våglängden när farten är densamma?', 'Brytning: gör det grunda området grundare. Hur ändras <em>λ</em><sub>2</sub> och brytningsvinkeln <em>b</em>?', 'Låt vågen gå från grunt till djupt vatten. Åt vilket håll bryts den då, och vad händer med våglängden?', 'Sätt infallsvinkeln till 0°. Ändrar vågen riktning nu?'],
         },
         interferens: {
             titel: 'Vågtanken: interferens och diffraktion',
             krumelur: ['Hem', 'Fysik nivå 2', 'Diffraktion och interferens'],
+            avsnitt: 'fy2-2.14',
             ingress: <React.Fragment>Två vågkällor som svänger <strong>i fas</strong> ger ett mönster av stråk där vattnet nästan står stilla, <strong>nodlinjer</strong>, och stråk där vågorna förstärker varandra, <strong>maximilinjer</strong>. En plan våg som går genom en öppning <strong>böjs av vid kanterna</strong> (diffraktion), och två öppningar fungerar som två källor i fas.</React.Fragment>,
             prova: ['Slå på nodlinjerna och dra isär källorna. Blir nodlinjerna fler eller färre?', 'Öka frekvensen så att våglängden blir kortare. Hur ändras mönstret?', 'En öppning: gör öppningen smal jämfört med våglängden, och sedan bred. När böjs vågen mest?', 'Två öppningar: jämför mönstret med två punktkällor.'],
         },
         doppler: {
             titel: 'Vågtanken: dopplereffekt',
             krumelur: ['Hem', 'Fysik nivå 2', 'Ljudfrekvens och dopplereffekt'],
-            ingress: <React.Fragment>En vågkälla som rör sig genom vattnet. Varje vågfront sprids som en cirkel från den plats där källan var när fronten skickades ut. <strong>Framför</strong> källan kommer fronterna tätare, så en observatör där uppfattar en <strong>högre frekvens</strong>. <strong>Bakom</strong> källan blir våglängden längre och frekvensen <strong>lägre</strong>.</React.Fragment>,
-            prova: ['Jämför våglängden framför och bakom källan.', 'Sätt källans fart till 0. Hur ser fronterna ut då?', 'Öka källans fart till samma som vågornas fart, 0,20 m/s. Vad händer framför källan?', 'Gå över vågornas fart. Fronterna bildar en kil, precis som ljudet bakom ett flygplan som flyger fortare än ljudet.'],
+            avsnitt: 'fy2-2.12',
+            ingress: <React.Fragment>En vågkälla som rör sig genom vattnet. Varje vågfront sprids som en cirkel från den plats där källan var när vågfronten sändes ut. <strong>Framför</strong> källan ligger vågfronterna tätare. Den som står där uppfattar därför en <strong>högre frekvens</strong>. <strong>Bakom</strong> källan blir våglängden längre och frekvensen <strong>lägre</strong>.</React.Fragment>,
+            prova: ['Jämför våglängden framför och bakom källan.', 'Sätt källans fart till 0. Hur ser vågfronterna ut då?', 'Öka källans fart till samma som vågornas fart, 0,20 m/s. Vad händer framför källan?', 'Låt källan gå fortare än vågorna. Vågfronterna bildar då en kil. På samma sätt bildar ljudet en kon bakom ett flygplan som flyger fortare än ljudet.'],
         },
     }[lage];
 
@@ -1305,7 +1334,7 @@ const WaveSimulator = () => {
         <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
             <div className="max-w-6xl mx-auto pt-6">
                 <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                    <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / {TEXT.krumelur[2]}
+                    <a href="index.html">Hem</a> / <a href={'katalog.html?id=' + TEXT.avsnitt}>Fysik nivå 2</a> / {TEXT.krumelur[2]}
                 </div>
                 <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>{TEXT.titel}</h1>
                 <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>{TEXT.ingress}</p>

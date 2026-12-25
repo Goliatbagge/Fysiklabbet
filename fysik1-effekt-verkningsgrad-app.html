@@ -50,8 +50,20 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
                 text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
+
+        /* Bred skärm: scenen och panelen sida vid sida, försöken och gissa-läget
+           under scenen. Mobil: scen, panel, försök. */
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-scen, .rn-panel, .rn-under { min-width: 0; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 3fr 2fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+            .rn-under .forsok-lista { grid-template-columns: 1fr 1fr 1fr; }
+        }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -82,6 +94,11 @@
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
+        }
+        /* Helskärm på bred skärm: verktygsrutan får en egen spalt till höger om scenen */
+        @media (min-width: 641px) {
+            .scene-wrap:fullscreen > svg { width: calc(100% - 258px); }
+            body.lab-sim .scene-wrap:fullscreen .scene-toggles { width: 230px; max-width: 230px; }
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
         .handtag { cursor: grab; }
@@ -144,7 +161,7 @@
         .mode-seg button:last-child { border-right: none; }
         .mode-seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
         .mode-seg button:disabled { opacity: 0.5; cursor: not-allowed; }
-        .mode-seg button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
+        .mode-seg button .sub { display: block; font-size: 12px; font-weight: 400; opacity: 0.8; }
 
         /* Färdiga försök */
         .forsok-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -154,14 +171,14 @@
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
             font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
         }
-        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok .sub { display: block; font-size: 12.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
         .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
         .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
 
         /* Avläsning */
         .avl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .avl .v { font-weight: 700; font-size: 16px; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
-        .avl .l { font-size: 11.5px; color: var(--lab-ink-muted, #5a6170); }
+        .avl .v { font-weight: 700; font-size: 15px; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+        .avl .l { font-size: 12px; color: var(--lab-ink-soft, #3a4151); }
 
         /* Resultatrutan efter ett försök */
         .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
@@ -366,27 +383,10 @@
         const fmtA = (x) => Math.abs(x) >= 100 ? fmt(x, 0) : Math.abs(x) >= 10 ? fmt(x, 1) : fmt(x, 2);
         const fmtTid = (h) => {
             // h i timmar → "2 dygn 3 h", "5 h 20 min" eller "12 min"
-            if (h >= 24) { const d = Math.floor(h / 24), r = Math.round(h - d * 24); return `${d} ${d === 1 ? 'dygn' : 'dygn'}${r ? ` ${r} h` : ''}`; }
-            if (h >= 1) { const t = Math.floor(h), mi = Math.round((h - t) * 60); return `${t} h${mi ? ` ${mi} min` : ''}`; }
+            // (räknat i hela timmar eller minuter först, så att det aldrig står 60 min)
+            if (h >= 24) { const n = Math.floor(h + 1e-6), d = Math.floor(n / 24), r = n % 24; return `${d} dygn${r ? ` ${r} h` : ''}`; }
+            if (h >= 1) { const n = Math.floor(h * 60 + 1e-6), mi = n % 60; return `${Math.floor(n / 60)} h${mi ? ` ${mi} min` : ''}`; }
             return `${fmt(h * 60, 0)} min`;
-        };
-
-        // Ren text med variabler i kursiv: P_n blir P med index n, ΔE och Δt får
-        // kursiv bokstav, och ensamma storhetsbokstäver (m, g, h, η) kursiveras.
-        // En bokstav direkt efter ett tal är en enhet och står rakt.
-        const Fx = ({ text }) => {
-            const delar = [];
-            const re = /(?<![\p{L}\d])(P|E)_(\p{L}+)|Δ(E|t)(?![\p{L}])|(?<![\p{L}\d])(?<!\d )([mghη])(?![\p{L}\d])/gu;
-            let sist = 0, mm, n = 0;
-            while ((mm = re.exec(text))) {
-                if (mm.index > sist) delar.push(text.slice(sist, mm.index));
-                if (mm[1]) delar.push(<span key={n++}><em>{mm[1]}</em><sub>{mm[2]}</sub></span>);
-                else if (mm[3]) delar.push(<span key={n++}>Δ<em>{mm[3]}</em></span>);
-                else delar.push(<em key={n++}>{mm[4]}</em>);
-                sist = re.lastIndex;
-            }
-            delar.push(text.slice(sist));
-            return <React.Fragment>{delar}</React.Fragment>;
         };
 
         // Bråk med rakt bråkstreck mitt i löptexten
@@ -406,6 +406,7 @@
             nytt:  '#15803d',   // nyttig energi
             varme: '#c2410c',   // värme (förlust)
             ljus:  '#d4a106',
+            ljusT: '#7d5f00',   // samma, mörkare: text på papperet
         };
 
         // ════════════════════════════════════════════════════════
@@ -419,12 +420,10 @@
         // synligt ljus, som en vanlig 60 W-glödlampa). Ungefärliga värden.
         const APPARATER = [
             { k: 'glod',  namn: 'Glödlampa 60 W',  P: 60,   eta: 0.05, nytta: 'Ljus',  forlust: 'Värme', typ: 'lampa' },
-            { k: 'led',   namn: 'LED-lampa 8 W',   P: 8,    eta: 0.38, nytta: 'Ljus',  forlust: 'Värme', typ: 'led' },
-            { k: 'glod85',namn: 'Glödlampa 8,5 W', P: 8.5,  eta: 0.05, nytta: 'Ljus',  forlust: 'Värme', typ: 'lampa' },
-            { k: 'led1',  namn: 'LED-lampa 1,1 W (samma ljus)', P: 1.1, eta: 0.38, nytta: 'Ljus', forlust: 'Värme', typ: 'led' },
-            { k: 'kok',   namn: 'Vattenkokare 2 000 W, 6 min per dygn', P: 2000, eta: 0.90, paPerDygn: 0.1, nytta: 'Varmt vatten', forlust: 'Värme i rummet', typ: 'kok' },
+            { k: 'led',   namn: 'LED-lampa 8,5 W', P: 8.5,  eta: 0.40, nytta: 'Ljus',  forlust: 'Värme', typ: 'led' },
+            { k: 'kok',   namn: 'Vattenkokare 2 000 W, 6 min per dygn', kort: 'Vattenkokare, 6 min per dygn', P: 2000, eta: 0.90, paPerDygn: 0.1, nytta: 'Varmt vatten', forlust: 'Värme', typ: 'kok' },
             { k: 'akv',   namn: 'Akvarievärmare 25 W', P: 25, eta: 1.0, nytta: 'Varmt vatten', forlust: 'Ingen förlust', typ: 'akv' },
-            { k: 'lad',   namn: 'Mobilladdare 10 W, 2 h per dygn', P: 10, eta: 0.85, paPerDygn: 2, nytta: 'Kemisk energi', forlust: 'Värme', typ: 'lad' },
+            { k: 'lad',   namn: 'Mobilladdare 10 W, 2 h per dygn', kort: 'Mobilladdare, 2 h per dygn', P: 10, eta: 0.85, paPerDygn: 2, nytta: 'Kemisk energi', forlust: 'Värme', typ: 'lad' },
             { k: 'tv',    namn: 'Äldre tv i viloläge 1 W', P: 1, eta: 0, nytta: 'Ingen nytta', forlust: 'Värme', typ: 'tv' },
         ];
         const app = (k) => APPARATER.find((a) => a.k === k);
@@ -443,14 +442,14 @@
         const S_LYFT = 250;                     // px per meter vid lyftet
         const S_TRAPPA = 58;                    // px per meter i trappan
         const STATIV_X = 724, VIKT_X = 696;
-        const DX0 = 92, DW = 500, DTOP = 462, DBOT = 612;
+        const DX0 = 92, DW = 440, DTOP = 462, DBOT = 612;
 
         // ── Sankeydiagrammet ──
         // Ett band från källan till apparaten, som sedan delar sig i nytta och
         // förlust. Bandets bredd är effekten.
         function sankeyGeo(y0, bredd, eta, kompakt) {
             const wN = bredd * eta, wF = bredd - wN;
-            const sx0 = 110, dx0 = 270, dx1 = 310, ux = 470;
+            const sx0 = 36, dx0 = 232, dx1 = 276, ux = 432;
             const yTop = y0 - bredd / 2;
             const sprid = kompakt ? 52 : 92;
             const nyY = y0 - sprid, fY = y0 + sprid;
@@ -475,7 +474,7 @@
         }
 
         const Sankey = ({ g, kalla, apparat, nytta, forlust, Pt, Pn, flygande, nyttFarg, kompakt }) => {
-            const fs = kompakt ? 13 : 14;
+            const fs = 17, textFarg = nyttFarg === COL.ljus ? COL.ljusT : nyttFarg;
             return (
                 <g>
                     {/* källan till apparaten */}
@@ -491,15 +490,17 @@
                     {/* brickorna */}
                     {flygande.map((t) => <rect key={t.id} x={t.x - 6} y={t.y - 5} width="12" height="10" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" opacity={t.op} />)}
                     {/* etiketter */}
-                    <text x={g.sx0 - 22} y={g.y0 - 4} textAnchor="end" fontSize={fs} fontWeight="600" fill={COL.tillf} fontFamily="Poppins, sans-serif">{kalla}</text>
-                    <text x={g.sx0 - 22} y={g.y0 + 14} textAnchor="end" fontSize={fs} fill={COL.tillf} fontFamily="Poppins, sans-serif">
-                        <tspan fontStyle="italic">P</tspan><tspan fontSize={fs * 0.7} dy="3">t</tspan><tspan dy="-3"> = {fmtA(Pt)} W</tspan></text>
-                    <text x={(g.dx0 + g.dx1) / 2} y={g.yTop - 16} textAnchor="middle" fontSize={fs} fontWeight="600" fill={COL.ink} fontFamily="Poppins, sans-serif">{apparat}</text>
-                    <text x={g.ux + 16} y={g.nyY - 3} fontSize={fs} fontWeight="600" fill={nyttFarg} fontFamily="Poppins, sans-serif">{nytta}</text>
-                    <text x={g.ux + 16} y={g.nyY + 14} fontSize={fs} fill={nyttFarg} fontFamily="Poppins, sans-serif">
-                        <tspan fontStyle="italic">P</tspan><tspan fontSize={fs * 0.7} dy="3">n</tspan><tspan dy="-3"> = {fmtA(Pn)} W</tspan></text>
-                    <text x={g.ux + 16} y={g.fY - 3} fontSize={fs} fontWeight="600" fill={COL.varme} fontFamily="Poppins, sans-serif">{forlust}</text>
-                    <text x={g.ux + 16} y={g.fY + 14} fontSize={fs} fill={COL.varme} fontFamily="Poppins, sans-serif">{fmtA(Pt - Pn)} W</text>
+                    <g fontFamily="Poppins, sans-serif" fontSize={fs}>
+                        <text x={g.sx0 - 16} y={g.yTop - 38} fontWeight="600" fill={COL.tillf}>{kalla}</text>
+                        <text x={g.sx0 - 16} y={g.yTop - 17} fill={COL.tillf}>
+                            <tspan fontStyle="italic">P</tspan><tspan fontSize={fs * 0.7} dy="4">t</tspan><tspan dy="-4"> = {fmtA(Pt)} W</tspan></text>
+                        <text x={(g.dx0 + g.dx1) / 2} y={g.yTop - 17} textAnchor="middle" fontWeight="600" fill={COL.ink}>{apparat}</text>
+                        <text x={g.ux + 18} y={g.nyY - 4} fontWeight="600" fill={textFarg}>{nytta}</text>
+                        <text x={g.ux + 18} y={g.nyY + 17} fill={textFarg}>
+                            <tspan fontStyle="italic">P</tspan><tspan fontSize={fs * 0.7} dy="4">n</tspan><tspan dy="-4"> = {fmtA(Pn)} W</tspan></text>
+                        <text x={g.ux + 18} y={g.fY - 4} fontWeight="600" fill={COL.varme}>{forlust}</text>
+                        {Pt - Pn > 0 && <text x={g.ux + 18} y={g.fY + 17} fill={COL.varme}>{fmtA(Pt - Pn)} W</text>}
+                    </g>
                 </g>
             );
         };
@@ -538,64 +539,17 @@
             </text>
         );
 
-        // Handen som håller i dynamometerns ring. Lokalt: ringen i origo,
-        // armen ut längs +x (bort från föremålet).
-        const Hand = () => (
-            <g>
-                <path d="M 30 -14 L 82 -15 L 82 15 L 30 14 Z" fill="#3d5a80" stroke="#2b4160" strokeWidth="1.4" strokeLinejoin="round" />
-                <rect x="26" y="-16" width="9" height="32" rx="3" fill="#2b4160" />
-                <path d="M 3 -11 Q 8 -16 20 -15 Q 28 -14 29 -8 L 29 8 Q 28 14 20 15 Q 8 16 3 11 Z"
-                      fill="#ebbf9b" stroke="#a8724c" strokeWidth="1.3" />
-                <circle cx="0" cy="0" r="8" fill="none" stroke="#6b7280" strokeWidth="3" />
-                {[-12, -6, 0, 6].map((y, i) => (
-                    <rect key={i} x="-7" y={y} width="15" height="6.2" rx="3.1"
-                          fill="#ebbf9b" stroke="#a8724c" strokeWidth="1.1" />
-                ))}
-                <path d="M 16 -13 Q 7 -20 -3 -14" fill="none" stroke="#a8724c" strokeWidth="8.4" strokeLinecap="round" />
-                <path d="M 16 -13 Q 7 -20 -3 -14" fill="none" stroke="#ebbf9b" strokeWidth="6" strokeLinecap="round" />
-                <path d="M 19 -6 Q 22 0 19 6" fill="none" stroke="#a8724c" strokeWidth="1" opacity="0.6" />
-            </g>
-        );
-
-        // Dynamometern lokalt: snöre från A (origo) ut längs +x, krok, den
-        // utdragna skalstången (längd ∝ F), hylsan och ringen.
-        // rot = vridningen (grader, SVG) som dynamometern ritas med. Pekar den
-        // åt vänster vänds texten ett halvt varv, så att den aldrig står upp och ner.
-        const Dynamometer = ({ F, ls, rot = 0 }) => {
-            const uppochner = Math.cos(rot * Math.PI / 180) < -0.01;
-            const ut = STR * F;
-            const xr = ls + 4;               // skalstången börjar efter kroken
-            const xh = xr + ut;              // hylsan
-            const ticks = [];
-            for (let n = 0; n <= F + 1e-9; n += 5) {
-                const tx = xh - STR * n;
-                ticks.push(<line key={n} x1={tx} y1={-4} x2={tx} y2={4} stroke="#8f6206" strokeWidth="1.2" />);
-            }
-            return (
-                <g>
-                    <line x1="0" y1="0" x2={ls} y2="0" stroke="#5b4a3a" strokeWidth="1.8" />
-                    <path d={`M ${ls - 1} 0 q 3 -5 6 0 q 0 3 -2 4`} fill="none" stroke="#4b5563" strokeWidth="1.8" />
-                    <rect x={xr} y="-4.5" width={Math.max(0.5, ut)} height="9" fill="#fde68a" stroke="#a16207" strokeWidth="1" />
-                    {ticks}
-                    <rect x={xh} y="-10" width={DB} height="20" rx="5" fill="#e5e9ee" stroke="#7b8594" strokeWidth="1.4" />
-                    <rect x={xh + DB - 18} y="-10" width="8" height="20" fill="#c8324a" opacity="0.85" />
-                    <text x={xh + 30} y="4.5" fontSize="12" fontWeight="700" fill="#4b5563" fontFamily="Poppins, sans-serif" textAnchor="middle"
-                          transform={uppochner ? `rotate(180 ${xh + 30} 0)` : undefined}>0–20 N</text>
-                </g>
-            );
-        };
-
         // ── Labbföremålen ──
         const Energimatare = ({ x, y, P, E, enhet }) => (
             <g>
                 <rect x={x} y={y} width="118" height="78" rx="9" fill="#f4f5f7" stroke="#6b7280" strokeWidth="1.6" />
                 <rect x={x + 8} y={y + 8} width="102" height="42" rx="4" fill="#1f2a1f" />
-                <text x={x + 104} y={y + 26} textAnchor="end" fontSize="15" fill="#9ef0a8" fontFamily="'JetBrains Mono', monospace">{fmtA(P)} W</text>
-                <text x={x + 104} y={y + 44} textAnchor="end" fontSize="13" fill="#9ef0a8" fontFamily="'JetBrains Mono', monospace">{E}</text>
-                <text x={x + 59} y={y + 66} textAnchor="middle" fontSize="11" fill="#4b5563" fontFamily="Poppins, sans-serif">energimätare</text>
+                <text x={x + 104} y={y + 26} textAnchor="end" fontSize="17" fill="#9ef0a8" fontFamily="'JetBrains Mono', monospace">{fmtA(P)} W</text>
+                <text x={x + 104} y={y + 44} textAnchor="end" fontSize="16" fill="#9ef0a8" fontFamily="'JetBrains Mono', monospace">{E}</text>
+                <text x={x + 59} y={y + 66} textAnchor="middle" fontSize="15" fill="#374151" fontFamily="Poppins, sans-serif">energimätare</text>
             </g>
         );
-        const Stoppur = ({ x, y, t }) => (
+        const Stoppur = ({ x, y, t, ir }) => (
             <g>
                 <circle cx={x} cy={y} r="30" fill="#f4f5f7" stroke="#374151" strokeWidth="2.4" />
                 <rect x={x - 5} y={y - 40} width="10" height="9" rx="2" fill="#374151" />
@@ -605,22 +559,43 @@
                 })}
                 <line x1={x} y1={y} x2={x + 22 * Math.sin((t % 60) / 60 * 2 * Math.PI)} y2={y - 22 * Math.cos((t % 60) / 60 * 2 * Math.PI)} stroke="#c8324a" strokeWidth="2" />
                 <circle cx={x} cy={y} r="2.5" fill="#374151" />
-                <text x={x} y={y + 50} textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.ink} fontFamily="'JetBrains Mono', monospace">{fmt(t, 1)} s</text>
+                <text x={x} y={y + 54} textAnchor="middle" fontSize="19" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="'JetBrains Mono', monospace">{fmt(t, 1)} s</text>
             </g>
         );
-        // Emilia: en enkel figur som går eller springer uppför trappan.
+        // Emilia på väg uppför trappan, i 58 px per meter (1,65 m lång). Kroppen
+        // ritas vänd åt höger och speglas. Benen och armarna svänger med fasen.
         const Emilia = ({ x, y, fas, springer }) => {
-            const sv = Math.sin(fas) * (springer ? 0.9 : 0.55);
-            const ben = (s) => `M 0 -34 L ${-8 * s} -16 L ${-4 * s} 0`;
+            const A = springer ? 0.75 : 0.5;
+            const led = (x0, y0, a, l1, b, l2) => {
+                const kx = x0 + l1 * Math.sin(a), ky = y0 + l1 * Math.cos(a);
+                return [[x0, y0], [kx, ky], [kx + l2 * Math.sin(b), ky + l2 * Math.cos(b)]];
+            };
+            const d = (p) => 'M' + p.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L');
+            const ben = (f) => {
+                const a = 0.38 + A * Math.sin(f);
+                return led(3, -54, a, 27, a - 0.3 - (springer ? 0.9 : 0.6) * (1 + Math.cos(f)) / 2, 27);
+            };
+            const arm = (f) => { const a = -A * 1.1 * Math.sin(f); return led(9, -90, a, 20, a + (springer ? 1.5 : 0.7), 18); };
+            const Lem = ({ p, c, w, hand }) => (
+                <g><path d={d(p)} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+                    {hand ? <circle cx={p[2][0]} cy={p[2][1]} r="4.6" fill="#e9bd98" />
+                        : <path d={`M ${p[2][0] - 3} ${p[2][1]} l 13 1`} stroke="#5a3d28" strokeWidth="7" strokeLinecap="round" />}</g>
+            );
             return (
-                <g transform={`translate(${x} ${y}) scale(1.15)`}>
-                    <path d={ben(sv)} fill="none" stroke="#2b4160" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d={ben(-sv)} fill="none" stroke="#3d5a80" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M 0 -60 L 0 -34" stroke="#c8324a" strokeWidth="11" strokeLinecap="round" />
-                    <path d={`M 0 -56 L ${7 * sv - 4} -44 L ${7 * sv - 8} -34`} fill="none" stroke="#ebbf9b" strokeWidth="4" strokeLinecap="round" />
-                    <path d={`M 0 -56 L ${-7 * sv - 4} -44 L ${-7 * sv - 8} -34`} fill="none" stroke="#d9a982" strokeWidth="4" strokeLinecap="round" />
-                    <circle cx="-1" cy="-70" r="8" fill="#ebbf9b" stroke="#a8724c" strokeWidth="1.2" />
-                    <path d="M -9 -72 Q -3 -82 7 -74 Q 2 -78 -9 -72" fill="#5b3a1e" />
+                <g transform={`translate(${x} ${y - 3}) scale(-0.77 0.77)`}>
+                    <Lem p={arm(fas + Math.PI)} c="#9d3553" w={8} hand />
+                    <Lem p={ben(fas + Math.PI)} c="#263649" w={12} />
+                    <Lem p={ben(fas)} c="#33465f" w={12} />
+                    <path d="M 9 -90 L 3 -56" stroke="#c0476a" strokeWidth="20" strokeLinecap="round" />
+                    <Lem p={arm(fas)} c="#cc5b7c" w={8} hand />
+                    <g transform="translate(9 -5)">
+                        <path d="M 3 -96 l 1 -8" stroke="#e9bd98" strokeWidth="7" />
+                        <circle cx="6" cy="-112" r="12" fill="#e9bd98" />
+                        <path d="M 17 -114 l 4.5 4.5 -5 1.5 z" fill="#e9bd98" />
+                        <circle cx="12.5" cy="-114" r="1.4" fill="#17202c" />
+                        <path d="M-3,-104 C-15,-122 2,-131 17,-121 C11,-117 4,-119 2,-111 C1,-103 -2,-100 -5,-101 Z" fill="#a8552a" />
+                        <path d="M-3,-116 C-12,-116 -17,-108 -15,-98" fill="none" stroke="#a8552a" strokeWidth="5" strokeLinecap="round" />
+                    </g>
                 </g>
             );
         };
@@ -700,7 +675,7 @@
         // ════════════════════════════════════════════════════════
         //  SCENEN
         // ════════════════════════════════════════════════════════
-        const Scen = ({ lage, lyft, sim, appA, appB, appSim, show, flygA, flygB, ghost, svgRef, emilia, dolj, kalla, brick }) => {
+        const Scen = ({ lage, lyft, sim, appA, appB, appSim, show, flygA, flygB, ghost, svgRef, emilia, dolj, kalla, brick, smal }) => {
             const ir = show.ir;
             let topp, sankey, graf, tavla;
 
@@ -725,21 +700,21 @@
                     topp = (
                         <g>
                             {trappa}
-                            <Pil x1={x0 - steg * stegB - 18} y1={BANK} x2={x0 - steg * stegB - 18} y2={BANK - H * S_TRAPPA} color="rgba(15,22,32,0.7)" width={1.6} head={9} />
-                            <Pil x1={x0 - steg * stegB - 18} y1={BANK - H * S_TRAPPA} x2={x0 - steg * stegB - 18} y2={BANK} color="rgba(15,22,32,0.7)" width={1.6} head={9} />
-                            <text x={x0 - steg * stegB - 18} y={BANK - H * S_TRAPPA - 12} textAnchor="middle" fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif">
+                            <Pil x1={x0 - steg * stegB - 18} y1={BANK} x2={x0 - steg * stegB - 18} y2={BANK - H * S_TRAPPA} color={ir ? '#e5e1f0' : 'rgba(15,22,32,0.7)'} width={1.6} head={9} />
+                            <Pil x1={x0 - steg * stegB - 18} y1={BANK - H * S_TRAPPA} x2={x0 - steg * stegB - 18} y2={BANK} color={ir ? '#e5e1f0' : 'rgba(15,22,32,0.7)'} width={1.6} head={9} />
+                            <text x={x0 - steg * stegB - 18} y={BANK - H * S_TRAPPA - 12} textAnchor="middle" fontSize="18" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">
                                 <tspan fontStyle="italic">h</tspan> = 4,0 m</text>
                             <Emilia x={xP} y={(() => {
                                 // fötterna på steget hon står på
                                 const i = Math.floor((x0 - xP) / stegB);
                                 return i < 0 ? BANK : BANK - Math.min(steg, i + 1) * stegH;
                             })()} fas={sim.t * (emilia === 'spring' ? 14 : 7)} springer={emilia === 'spring'} />
-                            <Stoppur x={905} y={210} t={sim.t} />
+                            <Stoppur x={948} y={176} t={sim.t} ir={ir} />
                         </g>
                     );
                 } else {
                     const yUnder = BANK - sim.y * S_LYFT;
-                    const vW = 28 + 9 * Math.min(lyft.m, 2), vH = 26 + 10 * Math.min(lyft.m, 2);
+                    const vW = 48, vH = 26 + 12 * Math.min(lyft.m, 2);
                     const trissY = 112, trissR = 14;
                     const trumX = STATIV_X + 14, trumY = BANK - 52;
                     const pa = sim.t > 0 && !sim.klar;
@@ -759,22 +734,23 @@
                             <rect x={trumX - 4} y={BANK - 40} width="56" height="40" rx="6" fill={lyft.eta > 0.5 ? '#1e3a8a' : '#b45309'} stroke="#1f2937" strokeWidth="1.4" />
                             <circle cx={trumX + 8} cy={trumY + 8} r="11" fill="#d1d5db" stroke="#4b5563" strokeWidth="1.6" />
                             <text x={trumX + 34} y={BANK - 14} textAnchor="middle" fontSize="11" fontWeight="700" fill="#f3f4f6" fontFamily="Poppins, sans-serif">M</text>
+                            {/* målhöjden */}
+                            <line x1={VIKT_X - 38} y1={BANK - lyft.h * S_LYFT} x2={VIKT_X + 34} y2={BANK - lyft.h * S_LYFT} stroke="#c8324a" strokeWidth="1.2" strokeDasharray="5 4" />
                             {/* vikten */}
                             <rect x={VIKT_X - vW / 2} y={yUnder - vH} width={vW} height={vH} rx="5" fill="#b8913a" stroke="#6d521a" strokeWidth="1.6" />
-                            <text x={VIKT_X} y={yUnder - vH / 2 + 5} textAnchor="middle" fontSize="12" fontWeight="700" fill="#3b2a08" fontFamily="Poppins, sans-serif">{fmt(lyft.m, 1)} kg</text>
+                            <text x={VIKT_X} y={yUnder - vH / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill="#3b2a08" fontFamily="Poppins, sans-serif">{fmt(lyft.m, 1)} kg</text>
                             {/* höjdskalan till vänster om vikten */}
                             <rect x={VIKT_X - 52} y={BANK - 1.0 * S_LYFT - 6} width="14" height={1.0 * S_LYFT + 6} fill="#f1f3f5" stroke="#8a94a3" strokeWidth="1" />
                             {Array.from({ length: 11 }, (_, i) => i).map((i) => (
                                 <g key={i}>
                                     <line x1={VIKT_X - 38} y1={BANK - i * 0.1 * S_LYFT} x2={VIKT_X - (i % 5 === 0 ? 50 : 45)} y2={BANK - i * 0.1 * S_LYFT} stroke="#4b5563" strokeWidth="1.1" />
-                                    {i % 2 === 0 && i > 0 && <text x={VIKT_X - 56} y={BANK - i * 0.1 * S_LYFT + 5} textAnchor="end" fontSize="13" fill="#374151" fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}{i === 10 ? ' m' : ''}</text>}
+                                    {i % 2 === 0 && i > 0 && <text x={VIKT_X - 56} y={BANK - i * 0.1 * S_LYFT + 5} textAnchor="end" fontSize="16" fill={ir ? '#e5e1f0' : '#374151'} fontFamily="Poppins, sans-serif">{fmt(i * 0.1, 1)}</text>}
                                 </g>
                             ))}
-                            {/* målhöjden */}
-                            <line x1={VIKT_X - 38} y1={BANK - lyft.h * S_LYFT} x2={VIKT_X + 34} y2={BANK - lyft.h * S_LYFT} stroke="#c8324a" strokeWidth="1.2" strokeDasharray="5 4" />
+                            <text x={VIKT_X - 45} y={BANK - 1.0 * S_LYFT - 16} textAnchor="middle" fontSize="16" fill={ir ? '#e5e1f0' : '#374151'} fontFamily="Poppins, sans-serif">m</text>
                             <Energimatare x={850} y={BANK - 92} P={pa ? lyft.Pt : 0} E={`${fmtA(sim.Et)} J`} />
                             <path d={`M 850 ${BANK - 40} C 830 ${BANK - 40}, 830 ${BANK - 20}, ${trumX + 52} ${BANK - 20}`} fill="none" stroke="#1f2937" strokeWidth="2" />
-                            <Stoppur x={905} y={205} t={sim.t} />
+                            <Stoppur x={905} y={205} t={sim.t} ir={ir} />
                         </g>
                     );
                 }
@@ -796,13 +772,13 @@
                         {Array.from({ length: Math.floor(tMax / tSteg) + 1 }, (_, i) => i * tSteg).map((t) => (
                             <g key={'t' + t}>
                                 <line x1={sx(t)} y1={DTOP} x2={sx(t)} y2={DBOT} stroke="rgba(15,22,32,0.10)" />
-                                {t > 0 && <text x={sx(t)} y={DBOT + 20} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{t}</text>}
+                                {t > 0 && <text x={sx(t)} y={DBOT + 21} textAnchor="middle" fontSize="16" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{t}</text>}
                             </g>
                         ))}
                         {Array.from({ length: 6 }, (_, i) => i * eStegV).map((e) => (
                             <g key={'e' + e}>
                                 <line x1={DX0} y1={ey(e)} x2={DX0 + DW} y2={ey(e)} stroke="rgba(15,22,32,0.10)" />
-                                <text x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize="13" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(e, 0)}</text>
+                                <text x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize="16" fill="rgba(15,22,32,0.8)" fontFamily="Poppins, sans-serif">{fmt(e, 0)}</text>
                             </g>
                         ))}
                         {show.forra && ghost && [linje(ghost.Pt, ghost.T, 'rgba(75,85,99,0.45)', 2, '6 4', 'g1'), linje(ghost.Pn, ghost.T, 'rgba(21,128,61,0.45)', 2, '6 4', 'g2')]}
@@ -811,13 +787,15 @@
                         <polygon points={`${DX0 + DW + 24},${DBOT} ${DX0 + DW + 13},${DBOT - 5} ${DX0 + DW + 13},${DBOT + 5}`} fill={COL.ink} />
                         <line x1={DX0} y1={DBOT} x2={DX0} y2={DTOP - 14} stroke={COL.ink} strokeWidth="1.6" />
                         <polygon points={`${DX0},${DTOP - 22} ${DX0 - 5},${DTOP - 11} ${DX0 + 5},${DTOP - 11}`} fill={COL.ink} />
-                        <text x={DX0 + 12} y={DTOP - 14} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">E</tspan> (J)</text>
-                        <text x={DX0 + DW + 30} y={DBOT + 5} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">t</tspan> (s)</text>
+                        <text x={DX0 + 12} y={DTOP - 11} fontSize="18" fontStyle="italic" fill={COL.ink} fontFamily="Poppins, sans-serif">E</text>
+                        <text x={DX0 - 9} y={DTOP - 15} textAnchor="end" fontSize="16" fill={COL.ink} fontFamily="Poppins, sans-serif">J</text>
+                        <text x={DX0 + DW + 18} y={DBOT - 11} textAnchor="middle" fontSize="18" fontStyle="italic" fill={COL.ink} fontFamily="Poppins, sans-serif">t</text>
+                        <text x={DX0 + DW + 26} y={DBOT + 21} textAnchor="middle" fontSize="16" fill={COL.ink} fontFamily="Poppins, sans-serif">s</text>
                         {sim.t > 0 && <g>
-                            <Bet x={sx(sim.t) + 8} y={ey(lyft.Pt * sim.t) + 5} sym="E" idx="t" color={COL.tillf} size={15} />
-                            <Bet x={sx(sim.t) + 8} y={ey(d.Pn * sim.t) + 5} sym="E" idx="n" color={COL.nytt} size={15} />
+                            <Bet x={sx(sim.t) + 8} y={ey(lyft.Pt * sim.t) + 5} sym="E" idx="t" color={COL.tillf} size={17} />
+                            <Bet x={sx(sim.t) + 8} y={Math.min(ey(d.Pn * sim.t) + 5, DBOT - 7)} sym="E" idx="n" color={COL.nytt} size={17} />
                         </g>}
-                        <text x={DX0 + 120} y={DTOP - 14} fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">lutningen är effekten</text>
+                        <text x={DX0 + 120} y={DTOP - 12} fontSize="16" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">lutningen är effekten</text>
                     </g>
                 );
                 const Et = sim.Et, En = sim.En;
@@ -831,11 +809,11 @@
                             ['E', 't', `${fmtA(Et)} J`, COL.tillf, 'tillförd energi'],
                             ['E', 'n', dolj ? '?' : `${fmtA(En)} J`, COL.nytt, 'nyttig energi'],
                         ].map(([sym, idx, v, col, ord], i) => (
-                            <g key={i} transform={`translate(${650 + (i % 2) * 165} ${DTOP - 6 + Math.floor(i / 2) * 60})`}>
-                                <text x="0" y="0" fontSize="12" fill="rgba(15,22,32,0.6)">{ord}</text>
-                                <text x="0" y="24" fontSize="19" fontWeight="700" fill={col}>
+                            <g key={i} transform={`translate(${628 + (i % 2) * 190} ${DTOP - 12 + Math.floor(i / 2) * 62})`}>
+                                <text x="0" y="0" fontSize="16" fill="rgba(15,22,32,0.75)">{ord}</text>
+                                <text x="0" y="25" fontSize="20" fontWeight="700" fill={col}>
                                     {sym === 'Δt' ? <tspan>Δ<tspan fontStyle="italic">t</tspan></tspan> : <tspan fontStyle="italic">{sym}</tspan>}
-                                    {idx && <tspan fontSize="13" dy="4">{idx}</tspan>}
+                                    {idx && <tspan fontSize="14" dy="4">{idx}</tspan>}
                                     <tspan dy={idx ? -4 : 0}> = {v}</tspan>
                                 </text>
                             </g>
@@ -848,8 +826,8 @@
                 const skala = 70 / Math.max(A.P, B.P);
                 const eA = M.apparatVid(A, appSim.t), eB = M.apparatVid(B, appSim.t);
                 // bandets bredd är effekten just nu: en avstängd apparat har inget flöde
-                const gA = sankeyGeo(150, Math.max(1, (eA.paNu ? A.P : 0) * skala), A.eta, true);
-                const gB = sankeyGeo(320, Math.max(1, (eB.paNu ? B.P : 0) * skala), B.eta, true);
+                const gA = sankeyGeo(164, Math.max(1, (eA.paNu ? A.P : 0) * skala), A.eta, true);
+                const gB = sankeyGeo(328, Math.max(1, (eB.paNu ? B.P : 0) * skala), B.eta, true);
                 const nyF = (a) => a.nytta === 'Ljus' ? COL.ljus : COL.nytt;
                 sankey = (
                     <g>
@@ -865,9 +843,9 @@
                     <g>
                         <Apparat typ={A.typ} x={720} ljus={A.nytta === 'Ljus' ? (A.P * A.eta) / ljusMax : 0} varm={(A.P * (1 - A.eta)) / varmMax} ir={ir} pa={appSim.t > 0 && eA.paNu} />
                         <Apparat typ={B.typ} x={880} ljus={B.nytta === 'Ljus' ? (B.P * B.eta) / ljusMax : 0} varm={(B.P * (1 - B.eta)) / varmMax} ir={ir} pa={appSim.t > 0 && eB.paNu} />
-                        <text x={720} y={BANK + 24} textAnchor="middle" fontSize="14" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">A</text>
-                        <text x={880} y={BANK + 24} textAnchor="middle" fontSize="14" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">B</text>
-                        <text x={800} y={186} textAnchor="middle" fontSize="18" fontWeight="700" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="'JetBrains Mono', monospace">{fmtTid(appSim.t)}</text>
+                        <text x={720} y={BANK + 24} textAnchor="middle" fontSize="18" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">A</text>
+                        <text x={880} y={BANK + 24} textAnchor="middle" fontSize="18" fontWeight="600" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="Poppins, sans-serif">B</text>
+                        <text x={800} y={176} textAnchor="middle" fontSize="21" fontWeight="700" fill={ir ? '#e5e1f0' : COL.ink} fontFamily="'JetBrains Mono', monospace">{fmtTid(appSim.t)}</text>
                     </g>
                 );
                 const tMax = Math.max(1, appSim.tMax);
@@ -887,20 +865,21 @@
                     }
                     return <polyline key={key} points={pts.join(' ')} fill="none" stroke={col} strokeWidth="3" />;
                 };
-                const tickT = tMax <= 1 ? 0.25 : tMax <= 6 ? 1 : tMax <= 24 ? 4 : tMax <= 72 ? 12 : 24;
+                const tDygn = tMax > 72;          // långa tider räknas i dygn på axeln
+                const tickT = tDygn ? 24 * (tMax > 2400 ? 100 : 5) : tMax <= 1 ? 0.25 : tMax <= 6 ? 1 : tMax <= 24 ? 4 : 12;
                 const decE = eSteg >= 1 ? 0 : eSteg >= 0.1 ? 1 : eSteg >= 0.01 ? 2 : 3;
                 graf = (
                     <g>
                         {Array.from({ length: Math.floor(tMax / tickT + 1e-9) + 1 }, (_, i) => i * tickT).map((t) => (
                             <g key={'t' + t}>
                                 <line x1={sx(t)} y1={DTOP} x2={sx(t)} y2={DBOT} stroke="rgba(15,22,32,0.10)" />
-                                {t > 0 && <text x={sx(t)} y={DBOT + 20} textAnchor="middle" fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(t, tickT < 1 ? 2 : 0)}</text>}
+                                {t > 0 && <text x={sx(t)} y={DBOT + 21} textAnchor="middle" fontSize="16" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(tDygn ? t / 24 : t, tickT < 1 ? 2 : 0)}</text>}
                             </g>
                         ))}
                         {Array.from({ length: Math.round(eMax / eSteg) + 1 }, (_, i) => i * eSteg).map((e) => (
                             <g key={'e' + e}>
                                 <line x1={DX0} y1={ey(e)} x2={DX0 + DW} y2={ey(e)} stroke="rgba(15,22,32,0.10)" />
-                                <text x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize="13" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">{fmt(e, decE)}</text>
+                                <text x={DX0 - 9} y={ey(e) + 5} textAnchor="end" fontSize="16" fill="rgba(15,22,32,0.8)" fontFamily="Poppins, sans-serif">{fmt(e, decE)}</text>
                             </g>
                         ))}
                         {appSim.t > 0 && [kurva(A, '#1d4ed8', 'a'), kurva(B, '#be185d', 'b')]}
@@ -908,34 +887,40 @@
                         <polygon points={`${DX0 + DW + 24},${DBOT} ${DX0 + DW + 13},${DBOT - 5} ${DX0 + DW + 13},${DBOT + 5}`} fill={COL.ink} />
                         <line x1={DX0} y1={DBOT} x2={DX0} y2={DTOP - 14} stroke={COL.ink} strokeWidth="1.6" />
                         <polygon points={`${DX0},${DTOP - 22} ${DX0 - 5},${DTOP - 11} ${DX0 + 5},${DTOP - 11}`} fill={COL.ink} />
-                        <text x={DX0 + 12} y={DTOP - 14} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">E</tspan> (kWh)</text>
-                        <text x={DX0 + DW + 30} y={DBOT + 5} fontSize="15" fill={COL.ink} fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">t</tspan> (h)</text>
+                        <text x={DX0 + 12} y={DTOP - 11} fontSize="18" fontStyle="italic" fill={COL.ink} fontFamily="Poppins, sans-serif">E</text>
+                        <text x={DX0 - 9} y={DTOP - 15} textAnchor="end" fontSize="16" fill={COL.ink} fontFamily="Poppins, sans-serif">kWh</text>
+                        <text x={DX0 + DW + 18} y={DBOT - 11} textAnchor="middle" fontSize="18" fontStyle="italic" fill={COL.ink} fontFamily="Poppins, sans-serif">t</text>
+                        <text x={DX0 + DW + 26} y={DBOT + 21} textAnchor="middle" fontSize="16" fill={COL.ink} fontFamily="Poppins, sans-serif">{tDygn ? 'dygn' : 'h'}</text>
                         <g transform={`translate(${DX0 + 150} ${DTOP - 18})`} fontFamily="Poppins, sans-serif">
-                            <line x1="0" y1="-5" x2="20" y2="-5" stroke="#1d4ed8" strokeWidth="3" /><text x="25" y="0" fontSize="14" fill={COL.ink}>A</text>
-                            <line x1="60" y1="-5" x2="80" y2="-5" stroke="#be185d" strokeWidth="3" /><text x="85" y="0" fontSize="14" fill={COL.ink}>B</text>
+                            <line x1="0" y1="-5" x2="20" y2="-5" stroke="#1d4ed8" strokeWidth="3" /><text x="25" y="0" fontSize="16" fill={COL.ink}>A</text>
+                            <line x1="60" y1="-5" x2="80" y2="-5" stroke="#be185d" strokeWidth="3" /><text x="85" y="0" fontSize="16" fill={COL.ink}>B</text>
                         </g>
                     </g>
                 );
                 const rad = (a, e, col, bok, i) => (
-                    <g key={bok} transform={`translate(650 ${DTOP + i * 78})`} fontFamily="Poppins, sans-serif">
-                        <text x="0" y="0" fontSize="14" fontWeight="700" fill={col}>{bok}: {a.namn}</text>
-                        <text x="0" y="24" fontSize="17" fontWeight="700" fill={COL.ink}>{fmt(e.Et / 1000, e.Et < 1000 ? 3 : 2)} kWh</text>
-                        <text x="150" y="24" fontSize="17" fontWeight="700" fill={COL.ink}>{fmt(M.kostnad(e.Et, appSim.pris), 2)} kr</text>
-                        <text x="0" y="44" fontSize="12.5" fill="rgba(15,22,32,0.65)">{a.eta > 0 ? `varav ${a.nytta.toLowerCase()} ${fmt(e.En / 1000, e.En < 100 ? 3 : 2)} kWh` : 'allt blir värme'}</text>
+                    <g key={bok} transform={`translate(628 ${DTOP - 8 + i * 84})`} fontFamily="Poppins, sans-serif">
+                        <text x="0" y="0" fontSize="16" fontWeight="700" fill={col}>{bok}: {a.kort || a.namn}</text>
+                        <text x="0" y="25" fontSize="19" fontWeight="700" fill={COL.ink}>{fmt(e.Et / 1000, e.Et < 1000 ? 3 : 2)} kWh</text>
+                        <text x="150" y="25" fontSize="19" fontWeight="700" fill={COL.ink}>{fmt(M.kostnad(e.Et, appSim.pris), 2)} kr</text>
+                        <text x="0" y="47" fontSize="16" fill="rgba(15,22,32,0.75)">{a.eta > 0 ? `${a.nytta}: ${fmt(e.En / 1000, e.En < 100 ? 3 : 2)} kWh` : 'Allt blir värme'}</text>
                     </g>
                 );
                 tavla = (
                     <g>
                         {rad(A, eA, '#1d4ed8', 'A', 0)}
                         {rad(B, eB, '#be185d', 'B', 1)}
-                        <text x="800" y={DTOP + 172} fontSize="12.5" fill="rgba(15,22,32,0.65)" fontFamily="Poppins, sans-serif">elpris {fmt(appSim.pris, 2)} kr/kWh</text>
+                        <text x="628" y={DTOP + 168} fontSize="16" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">Elpris: {fmt(appSim.pris, 2)} kr/kWh</text>
                     </g>
                 );
             }
 
+            // Smal skärm: energiflödet, labbet och diagrammet under varandra.
+            // Avläsningen visas då som text under scenen.
+            const yLabb = smal ? (lage === 'lyft' ? 280 : 340) : 0, yGraf = smal ? yLabb - 2 : 0;
+            const vbW = smal ? 590 : VB_W, vbH = smal ? yGraf + 646 : VB_H;
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
-                     aria-label="Ett energiflödesdiagram där brickor på en joule strömmar från källan genom apparaten och delar sig i nyttig energi och värme, bredvid en motor som lyfter en vikt eller två apparater på en bänk.">
+                <svg ref={svgRef} viewBox={`0 0 ${vbW} ${vbH}`} preserveAspectRatio="xMidYMid meet" role="img"
+                     aria-label="Ett energiflödesdiagram där energin går från källan till apparaten och delar sig i nyttig energi och värme. Bredvid lyfter en motor en vikt, eller så står två apparater på en bänk.">
                     <defs>
                         <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
@@ -944,22 +929,25 @@
                             <stop offset="0" stopColor="#d6b17a" /><stop offset="1" stopColor="#b98d51" />
                         </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
-                    {/* bänken under den fysiska scenen */}
-                    <rect x="620" y={BANK} width="360" height="16" fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
-                    {ir && <rect x="612" y="0" width="388" height={BANK + 16} fill="rgba(14,12,26,0.93)" />}
-                    {ir && <text x="640" y="40" fontSize="14" fontWeight="600" fill="#e5e1f0" fontFamily="Poppins, sans-serif">VÄRMEKAMERA</text>}
-                    {/* skiljelinje mellan diagrammet och labbet */}
-                    <line x1="606" y1="40" x2="606" y2={BANK + 10} stroke="rgba(15,22,32,0.12)" strokeWidth="1" />
+                    <rect x="0" y="0" width={vbW} height={vbH} fill="url(#vagg)" />
+                    {!smal && <line x1="590" y1="40" x2="590" y2={BANK + 10} stroke="rgba(15,22,32,0.12)" strokeWidth="1" />}
+                    {/* bänken och den fysiska scenen */}
+                    <g transform={smal ? `translate(-500 ${yLabb})` : undefined}>
+                        <rect x="610" y={BANK} width="376" height="32" fill="url(#bank)" stroke="#8a6230" strokeWidth="1.2" />
+                        {ir && <rect x="596" y={smal ? 72 : 0} width="404" height={BANK + 32 - (smal ? 72 : 0)} fill="rgba(14,12,26,0.93)" />}
+                        {ir && <text x="622" y={smal ? 98 : 40} fontSize="17" fontWeight="600" fill="#e5e1f0" fontFamily="Poppins, sans-serif">Värmekamera</text>}
+                        {topp}
+                    </g>
                     {sankey}
-                    {topp}
-                    <rect x="20" y={DTOP - 40} width="960" height={VB_H - DTOP + 30} fill="rgba(255,255,255,0.28)" />
-                    <line x1="20" y1={DTOP - 40} x2="980" y2={DTOP - 40} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
-                    {graf}
-                    {tavla}
+                    <g transform={smal ? `translate(0 ${yGraf})` : undefined}>
+                        <rect x="0" y={DTOP - 36} width={vbW} height={VB_H - DTOP + 36} fill="rgba(255,255,255,0.28)" />
+                        <line x1="0" y1={DTOP - 36} x2={vbW} y2={DTOP - 36} stroke="rgba(15,22,32,0.15)" strokeWidth="1" />
+                        {graf}
+                        {!smal && tavla}
+                    </g>
                     <g>
-                        <rect x="120" y="40" width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />
-                        <text x="140" y="50" fontSize="14" fill="rgba(15,22,32,0.75)" fontFamily="Poppins, sans-serif">= {lage === 'lyft' ? `${fmt(brick, 0)} J` : `${fmt(brick, brick < 1 ? (brick < 0.1 ? 2 : 1) : 0)} Wh`}, och bandets bredd visar effekten</text>
+                        <rect x={smal ? 86 : 70} y="24" width="14" height="11" rx="2" fill={COL.brick} stroke={COL.brickK} strokeWidth="0.8" />
+                        <text x={smal ? 107 : 91} y="35" fontSize="16" fill="rgba(15,22,32,0.8)" fontFamily="Poppins, sans-serif">= {lage === 'lyft' ? `${fmt(brick, 0)} J` : `${fmt(brick, brick < 1 ? (brick < 0.1 ? 2 : 1) : 0)} Wh`}. Bandets bredd visar effekten.</text>
                     </g>
                 </svg>
             );
@@ -1055,10 +1043,10 @@
                 </div>
                 <div className="mt-3 pt-3" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
                     {dolj ? (
-                        <span className="fnum-live" style={{ color: 'var(--lab-ink-soft)' }}>Gissa-läget: räkna själv innan du kör.</span>
+                        <span className="fnum-live" style={{ color: 'var(--lab-ink-soft)' }}>Gissa-läget: räkna själv först.</span>
                     ) : lage === 'lyft' ? (
                         <span className="fnum-live">
-                            <span style={{ display: 'inline-block', marginRight: 28 }}><em>P</em><sub>n</sub> = {fmtA(dE)} J / {fmt(dt, 2)} s = {fmtA(P)} W</span>
+                            <span style={{ display: 'inline-block', marginRight: 28 }}><em>P</em><sub>n</sub> = {dt > 0 && <React.Fragment><Brak t={`${fmtA(dE)} J`} n={`${fmt(dt, 2)} s`} /> = </React.Fragment>}{fmtA(P)} W</span>
                             <span style={{ display: 'inline-block' }}><em>η</em> = {fmt(eta, 2)} = {fmt(eta * 100, 0)} %</span>
                         </span>
                     ) : (
@@ -1074,12 +1062,11 @@
         const FORSOK = [
             { id: 'p5',  namn: 'Lyft med 5 W', sub: 'elmotor, 1 kg, 0,8 m', cfg: { lage: 'lyft', motor: 'el', Pt: 5, m: 1, h: 0.8 } },
             { id: 'p10', namn: 'Samma lyft med 10 W', sub: 'dubbel effekt', cfg: { lage: 'lyft', motor: 'el', Pt: 10, m: 1, h: 0.8 } },
-            { id: 'gam', namn: 'Leksaksmotor', sub: '10 W, η = 25 %', cfg: { lage: 'lyft', motor: 'leksak', Pt: 10, m: 1, h: 0.8 } },
-            { id: 'ny',  namn: 'Elmotor', sub: '10 W, η = 70 %', cfg: { lage: 'lyft', motor: 'el', Pt: 10, m: 1, h: 0.8 } },
+            { id: 'gam', namn: 'Leksaksmotor', sub: '10 W, verkningsgrad 25 %', cfg: { lage: 'lyft', motor: 'leksak', Pt: 10, m: 1, h: 0.8 } },
             { id: 'gar', namn: 'Emilia går', sub: '60 kg, 4,0 m på 10 s', cfg: { lage: 'lyft', emilia: 'ga' } },
             { id: 'spr', namn: 'Emilia springer', sub: 'samma trappa på 2,5 s', cfg: { lage: 'lyft', emilia: 'spring' } },
-            { id: 'lam', namn: 'Glödlampa och LED-lampa', sub: 'lika mycket ljus, ett dygn', cfg: { lage: 'app', A: 'glod', B: 'led', takt: 'h', tMax: 24 } },
-            { id: 'glom', namn: 'Den glömda glödlampan', sub: '8,5 W i två dygn, mot en LED-lampa', cfg: { lage: 'app', A: 'glod85', B: 'led1', takt: 'dygn', tMax: 48 } },
+            { id: 'lam', namn: 'Glödlampa och LED-lampa', sub: 'nästan lika mycket ljus, ett dygn', cfg: { lage: 'app', A: 'glod', B: 'led', takt: 'h', tMax: 24 } },
+            { id: 'glom', namn: 'Den glömda lampan', sub: '8,5 W i två dygn, mot en vattenkokare', cfg: { lage: 'app', A: 'led', B: 'kok', takt: 'h', tMax: 48 } },
             { id: 'kok', namn: 'Vattenkokare och akvarium', sub: 'stor effekt under kort tid', cfg: { lage: 'app', A: 'kok', B: 'akv', takt: 'h', tMax: 24 } },
             { id: 'tv',  namn: 'Tv i viloläge', sub: 'mot laddaren, under ett år', cfg: { lage: 'app', A: 'tv', B: 'lad', takt: 'vecka', tMax: 365 * 24 } },
         ];
@@ -1134,6 +1121,13 @@
             const [svarTxt, setSvarTxt] = useState('');
             const [svarStatus, setSvarStatus] = useState(null);
             const [poang, setPoang] = useState({ ratt: 0, totalt: 0, svit: 0 });
+
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 640px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 640px)'), f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
 
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
@@ -1211,8 +1205,8 @@
                             const a = appRef.current;
                             tRef.current = Math.min(a.tMax, tRef.current + dt * a.taktH);
                             const skala = 70 / Math.max(a.A.P, a.B.P);
-                            spawn(flygA, raknA, M.apparatVid(a.A, tRef.current).Et, a.A.eta, sankeyGeo(150, Math.max(2, a.A.P * skala), a.A.eta, true));
-                            spawn(flygB, raknB, M.apparatVid(a.B, tRef.current).Et, a.B.eta, sankeyGeo(320, Math.max(2, a.B.P * skala), a.B.eta, true));
+                            spawn(flygA, raknA, M.apparatVid(a.A, tRef.current).Et, a.A.eta, sankeyGeo(164, Math.max(2, a.A.P * skala), a.A.eta, true));
+                            spawn(flygB, raknB, M.apparatVid(a.B, tRef.current).Et, a.B.eta, sankeyGeo(328, Math.max(2, a.B.P * skala), a.B.eta, true));
                             if (tRef.current >= a.tMax) avsluta();
                         }
                     }
@@ -1278,14 +1272,16 @@
                 const d = M.lyftData({ m: u.m, h: u.h, Pt: u.Pt, eta: u.eta });
                 const facit = u.typ === 'tid' ? d.T : d.Pn;
                 const ratt = Math.abs(svar - facit) <= Math.max(0.03 * Math.abs(facit), 0.05);
-                let text;
-                if (u.typ === 'tid') {
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Nyttig effekt P_n = η · P_t = ${fmt(u.eta, 2)} · ${u.Pt} W = ${fmt(d.Pn, 2)} W. Den nyttiga energin är lägesenergin E_n = m · g · h = ${fmt(u.m, 1)} · 9,82 · ${fmt(u.h, 1)} = ${fmt(d.En, 2)} J, så Δt = E_n / P_n = ${fmt(d.En, 2)} / ${fmt(d.Pn, 2)} = ${fmt(d.T, 2)} s.`;
-                    if (!ratt && Math.abs(svar - d.En / u.Pt) < 0.03 * d.En / u.Pt) text += ' Du räknade med hela den tillförda effekten. Bara den nyttiga delen lyfter vikten.';
-                } else {
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Den nyttiga energin är lägesenergin E_n = m · g · h = ${fmt(d.En, 2)} J, och den omvandlades på ${fmt(d.T, 2)} s. P_n = E_n / Δt = ${fmt(d.En, 2)} / ${fmt(d.T, 2)} = ${fmt(d.Pn, 2)} W. Verkningsgraden blir η = P_n / P_t = ${fmt(d.Pn, 2)} / ${u.Pt} = ${fmt(u.eta, 2)}.`;
-                    if (!ratt && Math.abs(svar - u.Pt) < 0.03 * u.Pt) text += ' Det är den tillförda effekten. Den nyttiga är mindre, eftersom en del blir värme.';
-                }
+                const Pn = <span><em>P</em><sub>n</sub></span>, Pt = <span><em>P</em><sub>t</sub></span>, En = <span><em>E</em><sub>n</sub></span>;
+                const lage = <span>Den nyttiga energin är ökningen av lägesenergi: {En} = <em>m</em> · <em>g</em> · <em>h</em> = {fmt(u.m, 1)} · 9,82 · {fmt(u.h, 1)} J = {fmt(d.En, 2)} J.</span>;
+                const text = u.typ === 'tid' ? (
+                    <span>{ratt ? 'Rätt!' : 'Inte riktigt.'} Den nyttiga effekten är {Pn} = <em>η</em> · {Pt} = {fmt(u.eta, 2)} · {u.Pt} W = {fmt(d.Pn, 2)} W. {lage} Tiden
+                        blir Δ<em>t</em> = <Brak t={En} n={Pn} /> = <Brak t={fmt(d.En, 2)} n={fmt(d.Pn, 2)} /> s = {fmt(d.T, 2)} s.
+                        {!ratt && Math.abs(svar - d.En / u.Pt) < 0.03 * d.En / u.Pt && ' Du räknade med hela den tillförda effekten. Bara den nyttiga delen lyfter vikten.'}</span>
+                ) : (
+                    <span>{ratt ? 'Rätt!' : 'Inte riktigt.'} {lage} Den nyttiga effekten är {Pn} = <Brak t={En} n={<span>Δ<em>t</em></span>} /> = <Brak t={fmt(d.En, 2)} n={fmt(d.T, 2)} /> W = {fmt(d.Pn, 2)} W.
+                        {!ratt && Math.abs(svar - u.Pt) < 0.03 * u.Pt && ' Du svarade med den tillförda effekten. Den nyttiga är mindre, eftersom en del blir värme.'}</span>
+                );
                 setSvarStatus({ ratt, text });
                 setPoang((p) => ({ ratt: p.ratt + (ratt ? 1 : 0), totalt: p.totalt + 1, svit: ratt ? p.svit + 1 : 0 }));
             }
@@ -1325,7 +1321,7 @@
                     </Sl>
                 );
                 if (lage === 'lyft') {
-                    if (emilia) return <p className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Emilia väger 60 kg och trappan är 4,0 m hög. Välj ett annat försök eller läget Lyft för att ställa in egna värden.</p>;
+                    if (emilia) return <p className="text-xs mb-1" style={{ color: 'var(--lab-ink-soft)' }}>Emilia har massan 60 kg och trappan är 4,0 m hög. Välj Lyft för att ställa in egna värden.</p>;
                     return (
                         <React.Fragment>
                             {rad('Tillförd effekt <em>P</em><sub>t</sub>', Pt, 2, 20, 0.5, setPt, (x) => fmt(x, 1), 'W')}
@@ -1335,6 +1331,33 @@
                     );
                 }
                 return rad('Elpris', pris, 0.5, 4, 0.05, setPris, (x) => fmt(x, 2), 'kr/kWh');
+            };
+
+            // Avläsningen som text under scenen, bara på smal skärm (annars står den i scenen).
+            const avlasning = () => {
+                const Ruta = (v, l, c) => <div key={l}><div className="v" style={{ color: c }}>{v}</div><div className="l">{l}</div></div>;
+                if (lage === 'lyft') return (
+                    <div className="glass-card rounded-xl p-3 mt-3 avl">
+                        {Ruta(`${fmtA(lyft.Pt)} W`, 'tillförd effekt', COL.tillf)}
+                        {Ruta(dolj && gissa.typ === 'effekt' ? '?' : `${fmtA(d.Pn)} W`, 'nyttig effekt', COL.nytt)}
+                        {Ruta(dolj ? '?' : `${fmt(lyft.eta * 100, 0)} %`, 'verkningsgrad', COL.ink)}
+                        {Ruta(`${fmtA(sim.Et)} J`, 'tillförd energi', COL.tillf)}
+                        {Ruta(dolj ? '?' : `${fmtA(sim.En)} J`, 'nyttig energi', COL.nytt)}
+                        {Ruta(`${fmt(sim.t, 2)} s`, 'tid', COL.ink)}
+                    </div>
+                );
+                return (
+                    <div className="glass-card rounded-xl p-3 mt-3 avl">
+                        {[['A', A, '#1d4ed8'], ['B', B, '#be185d']].map(([bok, a, c]) => {
+                            const e = M.apparatVid(a, tRef.current);
+                            return [
+                                Ruta(`${fmt(e.Et / 1000, e.Et < 1000 ? 3 : 2)} kWh`, `${bok}: tillförd energi`, c),
+                                Ruta(`${fmt(e.En / 1000, e.En < 100 ? 3 : 2)} kWh`, `${bok}: nyttig energi`, c),
+                                Ruta(`${fmt(M.kostnad(e.Et, pris), 2)} kr`, `${bok}: kostnad`, c),
+                            ];
+                        })}
+                    </div>
+                );
             };
 
             const sceneToggles = () => {
@@ -1353,7 +1376,7 @@
                         </button>
                         <div className="st-title">Visa</div>
                         <label><input type="checkbox" checked={show.ir} onChange={() => tShow('ir')} /><span>Värmekamera</span></label>
-                        <label><input type="checkbox" checked={show.forra} onChange={() => tShow('forra')} disabled={lage !== 'lyft'} /><span>Förra lyftet</span></label>
+                        {lage === 'lyft' && <label><input type="checkbox" checked={show.forra} onChange={() => tShow('forra')} /><span>Förra lyftet</span></label>}
                         {isFullscreen && (
                             <React.Fragment>
                                 <div className="st-title mt">Reglage</div>
@@ -1372,25 +1395,23 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Effekt och verkningsgrad
+                            <a href="index.html">Hem</a> / <a href={lage === 'app' ? 'katalog.html?id=fy1-4.6' : 'katalog.html?id=fy1-4.5'}>Fysik nivå 1</a> / Effekt och verkningsgrad
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Effekt och verkningsgrad</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            <strong>Energi</strong> är hur mycket som omvandlas, <strong>effekt</strong> är hur snabbt det går. Här strömmar
-                            energin som brickor genom ett energiflödesdiagram: antalet brickor är energin och hur många brickor som
-                            strömmar per sekund är effekten. Vid apparaten delar sig flödet. En del blir det apparaten är till för, resten
-                            blir värme, och andelen som blir nytta är <strong>verkningsgraden</strong>. Lyft en vikt med en motor, låt Emilia
-                            springa uppför en trappa, eller jämför vad lampor och andra apparater kostar att ha på.
+                            <strong>Effekt</strong> är hur mycket energi som omvandlas per sekund. <strong>Verkningsgrad</strong> är hur
+                            stor del av den tillförda energin som blir nyttig. Lyft en vikt med en motor, låt Emilia ta trappan
+                            olika fort eller jämför två apparater. Brickorna visar vart energin tar vägen.
                         </p>
 
                         <FormelKort lage={lage} P={d.Pn} dE={sim ? sim.En : 0} dt={sim ? sim.t : 0} eta={lyft.eta} dolj={dolj} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scen lage={lage} lyft={lyft} sim={sim || { t: 0, y: 0, Et: 0, En: 0, klar: false }} appA={appA} appB={appB} appSim={appSim}
                                           show={show} flygA={flygA.current} flygB={flygB.current} ghost={ghost} svgRef={svgRef}
-                                          emilia={emilia} dolj={dolj} kalla={kalla} brick={brickJ} />
+                                          emilia={emilia} dolj={dolj} kalla={kalla} brick={brickJ} smal={smal} />
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
@@ -1404,16 +1425,17 @@
                                         )}
                                     </button>
                                 </div>
+                                {smal && avlasning()}
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     {lage === 'lyft' && emilia
-                                        ? 'Exempel 1 i genomgången söker den nyttiga effekten, den som ökar Emilias lägesenergi: 0,24 kW när hon går och 0,94 kW när hon springer. Kroppen har en verkningsgrad på ungefär 20 %, så den tillförda effekten från maten är omkring fem gånger så stor, och resten blir värme.'
+                                        ? 'Den nyttiga effekten ökar Emilias lägesenergi. Den är 240 W när hon går och 940 W när hon springer. Kroppens verkningsgrad är ungefär 20 %. Därför är den tillförda effekten från maten fem gånger så stor.'
                                         : lage === 'lyft'
-                                        ? 'Motorn lyfter vikten med jämn fart till den röda linjen. Energimätaren visar den tillförda effekten och energin, och stoppuret tiden. Igångsättningen försummas.'
-                                        : 'Tiden snabbspolas. Energin räknas i kilowattimmar, och kostnaden räknas ut med elpriset. Effekterna och verkningsgraderna är ungefärliga.'}
+                                        ? 'Motorn lyfter vikten med konstant fart till den röda linjen. Vi bortser från starten, när vikten ökar farten.'
+                                        : 'Tiden är snabbspolad. Effekterna och verkningsgraderna är ungefärliga.'}
                                 </p>
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Försöket</div>
                                     <div className="mode-seg mb-3">
@@ -1433,7 +1455,7 @@
                                             {[['A', appA, setAppA], ['B', appB, setAppB]].map(([bok, v, set]) => (
                                                 <label key={bok} className="text-sm flex items-center gap-2" style={{ color: 'var(--lab-ink)' }}>
                                                     <span style={{ fontWeight: 700, width: 14 }}>{bok}</span>
-                                                    <select className="flex-1 num-in" style={{ width: 'auto', textAlign: 'left', fontFamily: 'inherit' }} value={v} disabled={lastReglage} onChange={(e) => set(e.target.value)}>
+                                                    <select className="flex-1 num-in" style={{ width: 'auto', minWidth: 0, textAlign: 'left', fontFamily: 'inherit' }} value={v} disabled={lastReglage} onChange={(e) => set(e.target.value)}>
                                                         {APPARATER.map((x) => <option key={x.k} value={x.k}>{x.namn}</option>)}
                                                     </select>
                                                 </label>
@@ -1461,7 +1483,11 @@
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            </div>
+
+                            {/* ── Färdiga försök och gissa-läge, under scenen på bred skärm ── */}
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
                                     <div className="forsok-lista">
                                         {FORSOK.map((f) => (
@@ -1472,7 +1498,7 @@
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} av {poang.totalt} rätt{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
@@ -1488,12 +1514,12 @@
                                             {gissa.typ === 'tid' ? (
                                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
                                                     En {MOTORER.find((x) => x.k === gissa.motor).namn.toLowerCase()} med verkningsgraden <em>η</em> = {fmt(gissa.eta * 100, 0)} %
-                                                    får den tillförda effekten <em>P</em><sub>t</sub> = {gissa.Pt} W och lyfter {fmt(gissa.m, 1)} kg till höjden {fmt(gissa.h, 1)} m.
+                                                    får den tillförda effekten <em>P</em><sub>t</sub> = {gissa.Pt} W och lyfter {fmt(gissa.m, 1)} kg till höjden {fmt(gissa.h, 1)} m.
                                                     Hur lång tid tar lyftet?
                                                 </p>
                                             ) : (
                                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>
-                                                    En motor får den tillförda effekten <em>P</em><sub>t</sub> = {gissa.Pt} W och lyfter {fmt(gissa.m, 1)} kg till höjden {fmt(gissa.h, 1)} m.
+                                                    En motor får den tillförda effekten <em>P</em><sub>t</sub> = {gissa.Pt} W och lyfter {fmt(gissa.m, 1)} kg till höjden {fmt(gissa.h, 1)} m.
                                                     Stoppuret visar att lyftet tar {fmt(gissa.T, 2)} s. Hur stor är den nyttiga effekten?
                                                 </p>
                                             )}
@@ -1505,7 +1531,7 @@
                                                 <button className="btn-start" onClick={kolla} disabled={svarStatus !== null}>Kolla</button>
                                             </div>
                                             {svarStatus === 'kor' && <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>Lyftet körs …</p>}
-                                            {svarStatus && svarStatus !== 'kor' && <p className="text-sm mb-2" style={{ color: svarStatus.ratt ? '#15803d' : 'var(--lab-accent)' }}><Fx text={svarStatus.text} /></p>}
+                                            {svarStatus && svarStatus !== 'kor' && <p className="text-sm mb-2" style={{ color: svarStatus.ratt ? '#15803d' : 'var(--lab-accent)' }}>{svarStatus.text}</p>}
                                             <div className="flex gap-2">
                                                 {svarStatus && svarStatus !== 'kor' && <button className="btn-toggle flex-1" onClick={() => startaGissa(gissa.typ)}>Ny uppgift</button>}
                                                 <button className="btn-toggle flex-1" onClick={avslutaGissa} disabled={svarStatus === 'kor'}>Avsluta</button>
@@ -1520,24 +1546,24 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Energi och effekt</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Energin är hur mycket som omvandlas och mäts i joule. Effekten är hur snabbt det sker, <em>P</em> = <Brak t={<span>Δ<em>E</em></span>} n={<span>Δ<em>t</em></span>} />,
-                                    och mäts i watt: 1 W = 1 J/s. I diagrammet över energin mot tiden är effekten lutningen. Samma lyft med dubbel effekt
-                                    kräver samma energi men tar halva tiden.
+                                    Effekten är omvandlad energi per tidsenhet, <em>P</em> = <Brak t={<span>Δ<em>E</em></span>} n={<span>Δ<em>t</em></span>} />.
+                                    Enheten är watt: 1 W = 1 J/s. I diagrammet är effekten grafens lutning. Samma lyft med dubbelt så stor
+                                    effekt tar halva tiden, men energin är densamma.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Verkningsgrad</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Verkningsgraden är andelen av den tillförda energin som blir nyttig, <em>η</em> = <Brak t={<span><em>E</em><sub>n</sub></span>} n={<span><em>E</em><sub>t</sub></span>} /> = <Brak t={<span><em>P</em><sub>n</sub></span>} n={<span><em>P</em><sub>t</sub></span>} />.
-                                    Den ligger alltid mellan 0 och 1. Resten blir oftast värme, och den försvinner inte: i energiflödesdiagrammet
-                                    är nytta plus värme alltid lika många brickor som det tillförda.
+                                    Verkningsgraden är hur stor andel av den tillförda energin som blir nyttig, <em>η</em> = <Brak t={<span><em>E</em><sub>n</sub></span>} n={<span><em>E</em><sub>t</sub></span>} /> = <Brak t={<span><em>P</em><sub>n</sub></span>} n={<span><em>P</em><sub>t</sub></span>} />.
+                                    Den är alltid mellan 0 och 1. Resten blir oftast värme. Ingen energi försvinner, så lika många brickor
+                                    går ut från apparaten som in till den.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kilowattimmar</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    På elräkningen betalar man för energi, inte effekt. 1 kWh är energin som omvandlas på en timme med effekten 1 000 W:
-                                    1 kWh = 1 000 W · 3 600 s = 3,6 · 10<sup>6</sup> J. En apparat med liten effekt kan därför kosta mer än en med stor
+                                    På elräkningen betalar vi för energi. 1 kWh är energin som omvandlas när effekten är 1 000 W i en timme:
+                                    1 kWh = 1 000 W · 3 600 s = 3,6 · 10<sup>6</sup> J. En apparat med liten effekt kan kosta mer än en med stor
                                     effekt, om den är på mycket längre.
                                 </p>
                             </div>
@@ -1548,14 +1574,14 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Effekt och energi är samma sak.”</strong> Nej. Energi är hur mycket, effekt är hur snabbt. Emilias lägesenergi
-                                    ökar lika mycket när hon går som när hon springer, men den nyttiga effekten blir fyra gånger så stor när det tar en fjärdedel av tiden.</li>
+                                <li><strong>”Effekt och energi är samma sak.”</strong> Nej. Effekten är hur mycket energi som omvandlas per sekund.
+                                    Emilias lägesenergi ökar lika mycket när hon går som när hon springer. Men när hon springer tar det en
+                                    fjärdedel så lång tid, och då är effekten fyra gånger så stor.</li>
                                 <li><strong>”En apparat med stor effekt kostar alltid mest.”</strong> Nej, det beror också på hur länge den är på.
-                                    Jämför vattenkokaren och laddaren under ett dygn.</li>
-                                <li><strong>”Energi försvinner i en dålig motor.”</strong> Nej, den blir värme. Verkningsgraden säger hur stor andel
-                                    som blir det man vill ha.</li>
-                                <li><strong>”Verkningsgraden kan bli större än 100 %.”</strong> Aldrig. Då skulle apparaten ge ut mer energi än den får.</li>
-                                <li><strong>”kW och kWh är samma enhet.”</strong> Nej. kW är effekt (hur snabbt), kWh är energi (hur mycket).</li>
+                                    Akvarievärmaren på 25 W tillförs 0,60 kWh på ett dygn. Vattenkokaren på 2 000 W tillförs bara 0,20 kWh på 6 minuter.</li>
+                                <li><strong>”Energi försvinner i en dålig motor.”</strong> Nej, den blir värme.</li>
+                                <li><strong>”Verkningsgraden kan bli större än 100 %.”</strong> Nej. Då skulle apparaten avge mer energi än den tar emot.</li>
+                                <li><strong>”kW och kWh är samma enhet.”</strong> Nej. kW är en enhet för effekt och kWh en enhet för energi.</li>
                             </ul>
                         </details>
                     </div>

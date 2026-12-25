@@ -137,7 +137,7 @@
   }
  ],
  "fysik1-tryck.html": "The ideal gas law",
- "fysik1-varme-app.html": "Heating and cooling",
+ "fysik1-varme-app.html": "Heat flow",
  "fysik1-influens.html": [
   {
    "name": "Electrostatic induction",

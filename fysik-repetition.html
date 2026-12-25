@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repetition inför provet - Fysiklabbet</title>
+    <title>Repetition inför provet | Fysiklabbet</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
@@ -79,6 +79,7 @@
         .rep-step.active { border-color: var(--lab-accent, #c8324a); border-width: 2.2px; }
         .rep-step:disabled { opacity: 0.45; cursor: not-allowed; }
         .rep-step-line { width: 20px; height: 0; border-top: 1.6px dashed rgba(15,22,32,0.3); }
+        @media (max-width: 600px) { .rep-steps { gap: 5px; } .rep-step-line { width: 10px; } }
 
         /* Brickor (chips) */
         .rep-chip {
@@ -126,7 +127,49 @@
                        box-shadow: inset 0 0 0 1px rgba(200,50,74,0.60); }
         }
 
-        .rep-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 16px auto 20px; max-width: 860px; }
+        .rep-chip.locked, .rep-chip.rightpos { touch-action: auto; }
+
+        /* ── Brickhyllan ──
+           REGEL: brickorna som ska dras syns ALLTID, hur långt ner i listan
+           man än bläddrar. Hyllan ligger därför fast i överkanten (sticky)
+           så länge stationens mål syns. På en liggande mobil, där höjden
+           är knapp men bredden räcker, står den i stället till vänster.
+           Kontrolleras av .claude/verify-dra-brickor.js. Sätt aldrig
+           overflow på .rep-main, .rep-spel eller .rep-stage (utom i
+           fullskärm): då slutar sticky att fungera. */
+        .rep-hylla-vakt { height: 1px; margin-bottom: -1px; }
+        .rep-hylla {
+            position: sticky; top: 0; z-index: 5;
+            margin: 10px -26px 14px; padding: 10px 26px 12px;
+            border-bottom: 1px solid transparent;
+            transition: box-shadow 150ms, background 150ms;
+        }
+        /* I fullskärm är .rep-stage den yta som rullar, och sticky räknas från
+           innanför dess padding (56 px). Utan detta skymtar text ovanför. */
+        .rep-stage:fullscreen .rep-hylla { top: -56px; }
+        .rep-stage:-webkit-full-screen .rep-hylla { top: -56px; }
+        .rep-hylla.fast {
+            background: #f3ecdf; border-bottom-color: rgba(15,22,32,0.22);
+            box-shadow: 0 8px 14px -8px rgba(15,22,32,0.30);
+        }
+        .rep-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 auto; max-width: 860px; }
+        @media (max-width: 640px) {
+            .rep-hylla { margin: 8px -12px 12px; padding: 8px 10px 10px; }
+            /* Tätare brickor, så att hyllan lämnar plats för målen. */
+            .rep-hylla .rep-pool { gap: 7px; }
+            .rep-hylla .rep-chip { font-size: 14px; padding: 7px 10px; line-height: 1.25; }
+        }
+        @media (orientation: landscape) and (max-height: 520px) {
+            .rep-spel { display: grid; grid-template-columns: minmax(0, 43%) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+            .rep-hylla-vakt { display: none; }
+            .rep-hylla {
+                grid-column: 1; grid-row: 1 / span 3; margin: 0; padding: 8px 0;
+                max-height: 100vh; overflow-y: auto; border: 0;
+            }
+            .rep-hylla .rep-pool { gap: 6px; }
+            .rep-hylla .rep-chip { font-size: 13.5px; padding: 5px 9px; line-height: 1.2; }
+            .rep-spel > .rep-pairs, .rep-spel > .rep-bins, .rep-spel > .rep-gaps, .rep-spel > .rep-meta { grid-column: 2; width: 100%; }
+        }
 
         /* Släppytor */
         .rep-drop {
@@ -572,7 +615,14 @@
                         const marg = 74, fart = 13;
                         const h = window.innerHeight;
                         let d = 0;
-                        if (st.y < marg) d = -fart * (1 - st.y / marg);
+                        // Ligger hyllan fast i överkanten börjar varje drag där
+                        // uppe. Då rullar sidan uppåt först när fingret varit
+                        // nere bland målen och kommer tillbaka mot hyllan.
+                        const hylla = document.querySelector('.rep-hylla.fast');
+                        const kant = hylla ? hylla.getBoundingClientRect().bottom : 0;
+                        if (hylla && st.y > kant + 60) st.nere = true;
+                        if (hylla && st.y < kant + 26) d = st.nere ? -fart * 0.7 : 0;
+                        else if (st.y < marg) d = -fart * (1 - st.y / marg);
                         else if (st.y > h - marg) d = fart * (1 - (h - st.y) / marg);
                         if (d) {
                             const host = scrollHost();
@@ -649,6 +699,30 @@
             return { chipHandlers, ghost };
         }
 
+        // Hyllan med brickorna som ska dras. Den följer med i överkanten när
+        // man bläddrar, så att brickorna alltid syns (se CSS:en ovan). Vakten
+        // är en osynlig rad ovanför: när den rullat förbi överkanten ligger
+        // hyllan fast och får botten och skugga. VARJE station med brickor
+        // att dra ska lägga dem här, inte direkt i en .rep-pool.
+        function Brickhylla({ children }) {
+            const vakt = useRef(null);
+            const [fast, setFast] = useState(false);
+            useEffect(() => {
+                const io = new IntersectionObserver(([e]) =>
+                    setFast(!e.isIntersecting && e.boundingClientRect.height > 0 && e.boundingClientRect.top < 1));
+                io.observe(vakt.current);
+                return () => io.disconnect();
+            }, []);
+            return (
+                <React.Fragment>
+                    <div className="rep-hylla-vakt" ref={vakt} aria-hidden="true" />
+                    <div className={'rep-hylla' + (fast ? ' fast' : '')}>
+                        <div className="rep-pool">{children}</div>
+                    </div>
+                </React.Fragment>
+            );
+        }
+
         // Blinka "fel" på ett element via klass
         function flashWrong(el) {
             if (!el) return;
@@ -698,8 +772,8 @@
             };
 
             return (
-                <div>
-                    <div className="rep-pool">
+                <div className="rep-spel">
+                    <Brickhylla>
                         {chips.map(ci => {
                             const used = Object.values(placed).includes(ci);
                             if (used) return null;
@@ -711,7 +785,7 @@
                                 </button>
                             );
                         })}
-                    </div>
+                    </Brickhylla>
                     <div className="rep-pairs">
                         {pairs.map((p, li) => (
                             <React.Fragment key={li}>
@@ -773,8 +847,8 @@
             );
 
             return (
-                <div>
-                    <div className="rep-pool">
+                <div className="rep-spel">
+                    <Brickhylla>
                         {allItems.map((it, ii) => placed[ii] === undefined && (
                             <button key={ii} type="button"
                                 className={'rep-chip' + (String(selected) === String(ii) ? ' selected' : '')}
@@ -782,7 +856,7 @@
                                 <Rich text={it.text} />
                             </button>
                         ))}
-                    </div>
+                    </Brickhylla>
                     <div className="rep-bins" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
                         {bins.map((b, bi) => (
                             <div key={bi} className="rep-bin" data-drop={'B' + bi}
@@ -999,8 +1073,8 @@
             );
 
             return (
-                <div>
-                    <div className="rep-pool">
+                <div className="rep-spel">
+                    <Brickhylla>
                         {chipList.map((c, ci) => {
                             const used = Object.values(placed).includes(ci);
                             if (used) return null;
@@ -1012,11 +1086,15 @@
                                 </button>
                             );
                         })}
-                    </div>
+                    </Brickhylla>
                     <div className="rep-gaps">
                         {rows.map((r, ri) => (
                             <div key={ri} className="rep-gap-row">
                                 {r.fore ? <span><Rich text={r.fore} /></span> : null}
+                                {/* En ensam punkt efter luckan får aldrig hamna på egen rad. */}
+                                <span style={/^[.,?!]$/.test(r.efter || '')
+                                    ? { display: 'inline-flex', alignItems: 'center', gap: 5, maxWidth: '100%' }
+                                    : { display: 'contents' }}>
                                 <div className={'rep-drop' + (placed[ri] !== undefined ? ' filled' : '')}
                                      data-drop={'G' + ri}
                                      onClick={() => { if (selected !== null) tryPlace(parseInt(selected, 10), ri); }}>
@@ -1025,6 +1103,7 @@
                                         : <span style={{ fontSize: 12, color: 'var(--lab-ink-muted)' }}>?</span>}
                                 </div>
                                 {r.efter ? <span><Rich text={r.efter} /></span> : null}
+                                </span>
                             </div>
                         ))}
                     </div>
@@ -1073,7 +1152,7 @@
                     </div>
                     {answered !== null && (
                         <div className={'rep-tf-why ' + (answered ? 'ok' : 'fel')}>
-                            <span className="rw-verdict">{answered ? 'Rätt' : 'Fel'} — påståendet är {cur.sant ? 'sant' : 'falskt'}</span>
+                            <span className="rw-verdict">{answered ? 'Rätt' : 'Fel'}: påståendet är {cur.sant ? 'sant' : 'falskt'}</span>
                             <Rich text={cur.varfor} />
                         </div>
                     )}
@@ -1142,7 +1221,7 @@
                         <span className="lab-mono-label">SPELA OCH REPETERA</span>
                         <h1>Repetition inför provet</h1>
                         <p className="rep-intro">
-                            Välj ett kapitel och träna det viktigaste i spelform — para ihop formler,
+                            Välj ett kapitel och träna det viktigaste i spelform: para ihop formler,
                             sortera begrepp, ordna i rätt följd och avgör vad som är sant eller falskt.
                             Varje kapitel har också en sammanfattning i teorikatalogen.
                         </p>
@@ -1226,7 +1305,7 @@
                     <div className="rep-head">
                         <span className="lab-mono-label">KAPITEL {pack.chapterNumber} · {pack.chapter.toUpperCase()} · SPELA OCH REPETERA</span>
                         <h1>Repetition inför provet</h1>
-                        <p className="rep-intro">{pack.intro} Läs gärna <a href={catalogHref}>kapitlets sammanfattning</a> först — spela sedan igenom stationerna.</p>
+                        <p className="rep-intro">{pack.intro} Läs gärna <a className="artikel-lank" href={catalogHref}>kapitlets sammanfattning</a> först och spela sedan igenom stationerna.</p>
                     </div>
 
                     <div className="rep-stage" ref={wrapRef} data-theme="ljusPapper">
@@ -1264,7 +1343,7 @@
                                 <h3>Station {stationIdx + 1} klar</h3>
                                 <p>
                                     {results[stationIdx].mistakes === 0
-                                        ? 'Felfritt — mycket bra.'
+                                        ? 'Felfritt, mycket bra.'
                                         : results[stationIdx].mistakes + ' fel på ' + results[stationIdx].items + ' moment.'}
                                 </p>
                                 <div className="rep-actions">
@@ -1309,8 +1388,8 @@
             // Hooken måste ligga före den villkorliga returen nedan.
             useEffect(() => {
                 document.title = pack
-                    ? `Repetition: ${pack.chapter} — ${pack.course} — Fysiklabbet`
-                    : 'Repetition inför provet — Fysiklabbet';
+                    ? `Repetition: ${pack.chapter}, ${pack.course} | Fysiklabbet`
+                    : 'Repetition inför provet | Fysiklabbet';
 
                 // Kanonisk adress = paketets ?id=-adress, samma som i
                 // sitemap.xml (se kanonisk.js).

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ljudvågor och stående vågor i pipor — Fysiklabbet</title>
-    <meta name="description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj piptyp, ändra pipans längd och tonens ordningsnummer, se noderna och bukarna flytta sig — och spela tonen! Med luftpartiklarna framme syns att ljudvågen egentligen är longitudinell fast den ritas som transversell (l = n · λ/2 respektive l = (2n − 1) · λ/4).">
+    <meta name="description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj pipa, ändra längden och tonen, se noderna och bukarna flytta sig och lyssna på tonen. Luftpartiklarna visar att ljudvågen är longitudinell, fast den ritas som transversell.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-pipor-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Ljudvågor och stående vågor i pipor — Fysik nivå 2">
-    <meta property="og:description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj piptyp, ändra pipans längd och tonens ordningsnummer, se noderna och bukarna flytta sig — och spela tonen! Med luftpartiklarna framme syns att ljudvågen egentligen är longitudinell fast den ritas som transversell (l = n · λ/2 respektive l = (2n − 1) · λ/4).">
+    <meta property="og:description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj pipa, ändra längden och tonen, se noderna och bukarna flytta sig och lyssna på tonen. Luftpartiklarna visar att ljudvågen är longitudinell, fast den ritas som transversell.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-pipor-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Ljudvågor och stående vågor i pipor — Fysik nivå 2">
-    <meta name="twitter:description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj piptyp, ändra pipans längd och tonens ordningsnummer, se noderna och bukarna flytta sig — och spela tonen! Med luftpartiklarna framme syns att ljudvågen egentligen är longitudinell fast den ritas som transversell (l = n · λ/2 respektive l = (2n − 1) · λ/4).">
+    <meta name="twitter:description" content="Stående vågor i öppna, halvöppna och slutna pipor. Välj pipa, ändra längden och tonen, se noderna och bukarna flytta sig och lyssna på tonen. Luftpartiklarna visar att ljudvågen är longitudinell, fast den ritas som transversell.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -67,13 +67,13 @@
         .scene-wrap {
             position: relative;
             width: 100%;
-            height: 560px;
+            height: 520px;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
             box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
             user-select: none;
-            background: #f3eee4;
+            background: linear-gradient(180deg, #f7f2e8, #ece3d2) !important;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; border-radius: 0;
@@ -219,13 +219,16 @@
         const NMIN = 1, NMAX = 4;            // tonens ordningsnummer n
 
         // ── Scen-geometri (viewBox-koordinater) ──
-        const VBW = 820, VBH = 540;
-        const CY = 320;                      // pipans mittlinje (px)
-        const PX0 = 116;                     // pipans vänsterände (px)
-        const PPM = 640;                     // pixlar per meter
-        const HH = 74;                       // pipans halva höjd (px)
-        const EAMP = 48;                     // envelopens maxutslag (px)
+        const SMAL = window.matchMedia('(max-width: 600px)').matches;   // telefon: egen, smal scen
+        const VBW = SMAL ? 400 : 820, VBH = SMAL ? 360 : 540;
+        const CY = SMAL ? 158 : 345;                      // pipans mittlinje (px)
+        const PX0 = SMAL ? 32 : 70;                     // pipans vänsterände (px)
+        const PPM = SMAL ? 336 : 620;                     // pixlar per meter
+        const HH = SMAL ? 58 : 74;                       // pipans halva höjd (px)
+        const EAMP = SMAL ? 38 : 48;                     // envelopens maxutslag (px)
         const ANIMF = 0.6;                   // visuell svängningsfrekvens (Hz), kraftigt fördröjd
+
+        const FT = 18;           // textstorlek i scenen
 
         const TONE_NAMES = ['grundtonen', 'första övertonen', 'andra övertonen', 'tredje övertonen'];
         // Översättning (i18n.js): svensk text som nyckel.
@@ -260,11 +263,11 @@
         const lRelation = (type, n) => {
             if (type === 'halvoppen') {
                 const k = 2 * n - 1;
-                return (k === 1 ? '' : k) + 'λ/4';
+                return (k === 1 ? '' : k + ' · ') + 'λ/4';
             }
             if (n === 2) return 'λ';
-            if (n === 4) return '2λ';
-            return (n === 1 ? '' : n) + 'λ/2';
+            if (n === 4) return '2 · λ';
+            return (n === 1 ? '' : n + ' · ') + 'λ/2';
         };
 
         const Slider = ({ label, sub, value, min, max, step, unit, onChange, decimals = 1, valueText }) => (
@@ -359,7 +362,7 @@
             const [running, setRunning] = useState(true);
             const [playing, setPlaying] = useState(false);
             const [show, setShow] = useState({
-                labels: true, particles: false, dim: true,
+                labels: true, particles: true, dim: true,
             });
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
@@ -444,8 +447,8 @@
             };
 
             const tShow = (key) => setShow(sh => ({ ...sh, [key]: !sh[key] }));
-            const setExample1 = () => { setType('halvoppen'); setL(0.24); setN(2); };
-            const setExample2 = () => { setType('oppen'); setL(0.39); setN(1); };
+            const setExample2 = () => { setType('halvoppen'); setL(0.24); setN(2); };
+            const setExample1 = () => { setType('oppen'); setL(0.39); setN(1); };
 
             // ── Stående vågens form ──
             // Utslaget (normerat 0–1) som funktion av positionen x (m) i pipan.
@@ -588,10 +591,10 @@
                 if (show.particles) {
                     const dots = [];
                     const NCOL = Math.max(14, Math.round(lenPx / 12));
-                    const rows = [-55, -33, -11, 11, 33, 55];
+                    const rows = [-0.78, -0.47, -0.16, 0.16, 0.47, 0.78].map(k => k * HH);
                     for (let i = 0; i <= NCOL; i++) {
                         const xm = l * (i + 0.5) / (NCOL + 1);
-                        const u = xi(xm) * osc * 10;
+                        const u = xi(xm) * osc * Math.min(10, 0.1 * lam * PPM);   // aldrig så stort att partiklar byter plats
                         for (const r of rows) {
                             dots.push(<circle key={i + '_' + r} cx={xPx(xm) + u} cy={CY + r} r="1.7" fill={COL.part} />);
                         }
@@ -601,17 +604,19 @@
 
                 // noder (prickar på mittlinjen, som teorifigurerna) + etiketter
                 if (show.labels) {
-                    // etiketterna kläms in innanför pipans ändar (annars hamnar de
-                    // på den slutna väggens snedstreck)
-                    const lblX = (xm) => Math.min(Math.max(xPx(xm), PX0 + 15), xEnd - 15);
+                    // etiketterna står under pipan
+                    const lblX = (xm) => kort ? xPx(xm) : Math.min(Math.max(xPx(xm), PX0 + 8), xEnd - 8);
+                    // trångt mellan noder och bukar: skriv bara N och B
+                    const kort = lenPx / (nodes.length + antinodes.length - 1) < 48;
+                    const plats = lenPx / (nodes.length + antinodes.length - 1) > 17;
                     nodes.forEach((xm, i) => {
                         els.push(<circle key={'nd' + i} cx={xPx(xm)} cy={CY} r="3" fill={COL.nod} />);
-                        els.push(<text key={'ndl' + i} x={lblX(xm)} y={CY + HH - 8} textAnchor="middle"
-                                       fontSize="11.5" fill="var(--lab-ink-muted, #5a6170)">nod</text>);
+                        if (plats) els.push(<text key={'ndl' + i} x={lblX(xm)} y={CY + HH + 21} textAnchor="middle"
+                                       fontSize={FT} fontWeight="600" fill="#c0392b">{kort ? 'N' : tr('nod')}</text>);
                     });
                     antinodes.forEach((xm, i) => {
-                        els.push(<text key={'anl' + i} x={lblX(xm)} y={CY + HH - 8} textAnchor="middle"
-                                       fontSize="11.5" fill="var(--lab-ink-muted, #5a6170)">buk</text>);
+                        if (plats) els.push(<text key={'anl' + i} x={lblX(xm)} y={CY + HH + 21} textAnchor="middle"
+                                       fontSize={FT} fontWeight="600" fill={COL.curve}>{kort ? 'B' : tr('buk')}</text>);
                     });
                 }
 
@@ -627,13 +632,13 @@
                         </g>
                     );
                     // l-måttet under pipan
-                    const LY = CY + HH + 36;
-                    els.push(<line key="pl1" x1={PX0} y1={CY + HH + 6} x2={PX0} y2={LY + 6}
+                    const LY = CY + HH + 40;
+                    els.push(<line key="pl1" x1={PX0} y1={CY + HH + 26} x2={PX0} y2={LY + 6}
                                    stroke="rgba(15,22,32,0.35)" strokeWidth="1" strokeDasharray="4 4" />);
-                    els.push(<line key="pl2" x1={xEnd} y1={CY + HH + 6} x2={xEnd} y2={LY + 6}
+                    els.push(<line key="pl2" x1={xEnd} y1={CY + HH + 26} x2={xEnd} y2={LY + 6}
                                    stroke="rgba(15,22,32,0.35)" strokeWidth="1" strokeDasharray="4 4" />);
                     els.push(dimRow(PX0, xEnd, LY,
-                        <text x={(PX0 + xEnd) / 2} y={LY + 19} textAnchor="middle" fontSize="13.5" fill={COL.dim}>
+                        <text x={(PX0 + xEnd) / 2} y={LY + 20} textAnchor="middle" fontSize={FT} fill={COL.dim}>
                             <tspan fontStyle="italic">l</tspan> = {fmt(l, 2)} m
                         </text>, 'ldim'));
 
@@ -650,14 +655,14 @@
                         mLbl = 'λ/2';
                     }
                     if (mA !== null && mB !== null && mB > mA) {
-                        const WY = LY + 44;
-                        els.push(<line key="wl1" x1={xPx(mA)} y1={LY + 24} x2={xPx(mA)} y2={WY + 6}
+                        const WY = LY + 42;
+                        els.push(<line key="wl1" x1={xPx(mA)} y1={WY - 8} x2={xPx(mA)} y2={WY + 6}
                                        stroke="rgba(15,22,32,0.35)" strokeWidth="1" strokeDasharray="4 4" />);
-                        els.push(<line key="wl2" x1={xPx(mB)} y1={LY + 24} x2={xPx(mB)} y2={WY + 6}
+                        els.push(<line key="wl2" x1={xPx(mB)} y1={WY - 8} x2={xPx(mB)} y2={WY + 6}
                                        stroke="rgba(15,22,32,0.35)" strokeWidth="1" strokeDasharray="4 4" />);
                         els.push(dimRow(xPx(mA), xPx(mB), WY,
-                            <text x={(xPx(mA) + xPx(mB)) / 2} y={WY + 19} textAnchor="middle" fontSize="13.5" fill={COL.dim}>
-                                {mLbl} = {fmt(lam / (mLbl === 'λ/4' ? 4 : 2), 2)} m
+                            <text x={Math.max(PX0 + 50, Math.min(xEnd - 50, (xPx(mA) + xPx(mB)) / 2))} y={WY + 21} textAnchor="middle" fontSize={FT} fill={COL.dim}>
+                                <tspan fontStyle="italic">λ</tspan>{mLbl.slice(1)} = {fmt(lam / (mLbl === 'λ/4' ? 4 : 2), 2)} m
                             </text>, 'wdim'));
                     }
                 }
@@ -665,11 +670,11 @@
                 // tonens namn + längdrelation i fri yta uppe till vänster
                 els.push(
                     <g key="tone">
-                        <text x={PX0} y={120} fontSize="16" fontWeight="600" fill={COL.ink}>
+                        <text x={SMAL ? 66 : PX0} y={SMAL ? 34 : 175} fontSize={SMAL ? 19 : 21} fontWeight="600" fill={COL.ink}>
                             {toneName.charAt(0).toUpperCase() + toneName.slice(1)} (<tspan fontStyle="italic">n</tspan> = {n})
                         </text>
-                        <text x={PX0} y={144} fontSize="13.5" fill="var(--lab-ink-muted, #5a6170)">
-                            <tspan fontStyle="italic">l</tspan> = {lRelation(type, n)}
+                        <text x={SMAL ? 66 : PX0} y={SMAL ? 60 : 203} fontSize={FT} fill="var(--lab-ink-muted, #5a6170)">
+                            <tspan fontStyle="italic">l</tspan> = {lRelation(type, n).split('λ')[0]}<tspan fontStyle="italic">λ</tspan>{lRelation(type, n).split('λ')[1]}
                         </text>
                     </g>
                 );
@@ -677,43 +682,22 @@
                 return (
                     <svg viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
                          fontFamily="Poppins, sans-serif">
-                        <defs>
-                            <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0" stopColor="#f7f2e8" />
-                                <stop offset="1" stopColor="#ece3d2" />
-                            </linearGradient>
-                        </defs>
-                        <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
                         {els}
                     </svg>
                 );
             };
 
-            const Readout = ({ label, value, unit, color }) => (
-                <div className="p-2 rounded-lg" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)' }}>
-                    <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }} dangerouslySetInnerHTML={{ __html: label }} />
-                    <div className="font-mono font-bold text-sm" style={{ color: color || 'var(--lab-ink)' }}>
-                        {value} <span className="font-normal text-xs" style={{ color: 'var(--lab-ink-muted)' }}>{unit}</span>
-                    </div>
-                </div>
-            );
-
-            const nValueText = (nv) => `n = ${nv}`;
-
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Ljudvågor och stående vågor i pipor
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.10">Fysik nivå 2</a> / Ljudvågor och stående vågor i pipor
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Ljudvågor och stående vågor i pipor</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            När luft sätts i rörelse i en pipa uppstår en stående våg. Vid <strong>öppna ändar</strong> bildas
-                            alltid <strong>bukar</strong> (luften kan svänga maximalt) och vid <strong>slutna
-                            ändar</strong> <strong>noder</strong> (luften kan inte svänga). Välj piptyp, ändra
-                            pipans längd <em>l</em> och tonens ordningsnummer <em>n</em>, läs av
-                            våglängden <em>λ</em> och frekvensen <em>f</em> — och lyssna på tonen! Ljudvågen är
-                            longitudinell men ritas som transversell, för det är enklare och tydligare.
+                            En ljudvåg reflekteras i pipans ändar, och för vissa frekvenser bildas en stående våg. Vid en <strong>öppen ände</strong> blir
+                            det en <strong>buk</strong> och vid en <strong>sluten ände</strong> en <strong>nod</strong>. Välj pipa, ändra
+                            längden <em>l</em> och ordningsnumret <em>n</em> och lyssna på tonen.
                         </p>
 
                         <FormulaCard />
@@ -728,10 +712,10 @@
                                         <span className="si-lbl">Våglängd <em style={{ textTransform: 'none' }}>λ</em></span>
                                         <span className="si-val">{fmt(lam, 2)} m</span>
                                         <span className="si-lbl" style={{ marginTop: 4 }}>Frekvens <em style={{ textTransform: 'none' }}>f</em></span>
-                                        <span className="si-val">{fmtNum(f, f < 1000 ? 1 : 0)} Hz</span>
+                                        <span className="si-val">{fmtNum(f, 0)} Hz</span>
                                     </div>
 
-                                    <div className="scene-hint">Svängningen visas kraftigt fördröjd — den verkliga frekvensen är {fmtNum(f, 0)} Hz</div>
+                                    <div className="scene-hint">{SMAL ? 'Svängningen visas i ultrarapid.' : 'Svängningen visas i ultrarapid. I verkligheten svänger luften ' + fmtNum(f, 0) + ' gånger per sekund.'}</div>
                                     {sceneToggles()}
 
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
@@ -753,10 +737,10 @@
                             <div className="lg:w-2/5 order-2">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <Slider label="Pipans längd (<em>l</em>)"
-                                            sub="Längre pipa ger längre våglängd — och därmed lägre frekvens (mörkare ton)."
+                                            sub="En längre pipa ger längre våglängd och lägre frekvens. Tonen blir mörkare."
                                             value={l} min={LMIN} max={LMAX} step={0.01} unit="m" onChange={setL} decimals={2} />
                                     <Slider label="Ton (<em>n</em>)"
-                                            sub="<em>n</em> = 1 är grundtonen. Varje överton lägger till en buk inuti pipan."
+                                            sub="<em>n</em> = 1 är grundtonen. För varje överton får en halv våglängd till plats."
                                             value={n} min={NMIN} max={NMAX} step={1} decimals={0}
                                             onChange={(x) => setN(Math.round(x))}
                                             valueText={`${tr(TONE_NAMES[n - 1])} (n = ${n})`} />
@@ -802,61 +786,36 @@
                                         <span className="font-bold" style={{ color: 'var(--lab-accent)' }}>{fmtNum(f, 0)}{' '}Hz</span>
                                     </div>
                                     <div className="grid grid-cols-1 gap-2 mt-3">
-                                        <button className="btn-toggle w-full text-sm" onClick={setExample1}
-                                                title="Halvöppen pipa, 24 cm, första övertonen">
-                                            Exempel 1 ur teorin (halvöppen pipa, 24 cm, första övertonen)
+                                        <button className="btn-toggle w-full text-sm" onClick={setExample1}>
+                                            Exempel 1 i genomgången: öppen pipa, 39 cm
                                         </button>
-                                        <button className="btn-toggle w-full text-sm" onClick={setExample2}
-                                                title="Öppen pipa, 39 cm, grundtonen 440 Hz">
-                                            Exempel 2 ur teorin (öppen pipa för 440 Hz)
+                                        <button className="btn-toggle w-full text-sm" onClick={setExample2}>
+                                            Exempel 2 i genomgången: halvöppen pipa, 24 cm
                                         </button>
                                     </div>
                                 </div>
 
-                                {/* Avläsning */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Avläsning</div>
-                                    <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Våglängd <em>λ</em>" value={fmt(lam, 2)} unit="m" color="var(--lab-accent)" />
-                                        <Readout label="Frekvens <em>f</em> = <em>v</em>/<em>λ</em>" value={fmtNum(f, f < 1000 ? 1 : 0)} unit="Hz" />
-                                        <Readout label="Pipans längd <em>l</em>" value={fmt(l, 2)} unit="m" />
-                                        <Readout label="Längd i våglängder" value={`l = ${lRelation(type, n)}`} unit="" />
-                                    </div>
-                                    <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(13,148,136,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Ljudets hastighet i luft räknas som <em>v</em> ≈ 340 m/s. Spela tonen och dra
-                                        i längd-reglaget — så hör du hur en kortare pipa ger en högre ton.
-                                    </div>
-                                </div>
                             </div>
                         </main>
 
-                        {/* Pedagogiska sektioner */}
+                        {/* Förklaringar */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Buk vid öppen ände, nod vid sluten</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Testa själv</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vid en öppen ände kan luften svänga fritt — där blir det alltid en <strong>buk</strong>.
-                                    Vid en sluten ände kan luften inte röra sig alls — där blir det alltid
-                                    en <strong>nod</strong>. Dessa randvillkor avgör vilka våglängder som får plats i
-                                    pipan, och därmed vilka toner den kan ge.
+                                    Välj den öppna pipan och grundtonen. Spela tonen och byt sedan till en halvöppen pipa med samma längd. Blir tonen ljusare eller mörkare? Jämför våglängderna.
+                                </p>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Luften svänger längs pipan</h3>
+                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                    Prickarna visar luftens rörelse. Luften svänger fram och tillbaka <em>längs</em> pipan, mest vid bukarna och inte alls vid noderna. Kurvan visar hur stor svängningen är på varje ställe. Luften rör sig alltså inte upp och ned.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Grundton och övertoner</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Den längsta stående våg som ryms ger <strong>grundtonen</strong> (<em>n</em> = 1).
-                                    När fler bukar uppstår inuti pipan uppkommer <strong>övertoner</strong> med högre
-                                    frekvens (<em>n</em> = 2, 3, …). Att blåsa hårdare i en flöjt, eller svinga ett
-                                    plaströr fortare, hoppar upp till nästa överton.
-                                </p>
-                            </div>
-                            <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Longitudinell — men ritas transversell</h3>
-                                <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Ljud är en longitudinell våg: luften svänger fram och tillbaka <em>längs</em> pipan,
-                                    inte upp och ned. Kurvan i figuren visar hur stort utslaget är i varje punkt.
-                                    Slå på <strong>luftpartiklarna</strong> och se den verkliga rörelsen — störst vid
-                                    bukarna, stilla vid noderna.
+                                    I en öppen eller sluten pipa är frekvenserna 1, 2, 3 … gånger grundtonens. I en halvöppen pipa är de bara 1, 3, 5 … gånger grundtonens. Ordningsnumret <em>n</em> är tonens nummer i ordningen.
                                 </p>
                             </div>
                         </div>
@@ -866,27 +825,20 @@
                                 <span>Var kommer formlerna ifrån?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                Avståndet mellan två närliggande bukar (eller två närliggande noder) är alltid en
-                                halv våglängd, och avståndet mellan en buk och närmaste nod är en fjärdedels våglängd.
-                                I en öppen pipa sitter bukar i båda ändarna och i en sluten pipa noder i båda
-                                ändarna — i båda fallen ryms då ett helt antal halva våglängder i
-                                pipan: <span style={{ whiteSpace: 'nowrap' }}><em>l</em> = <em>n</em> · <em>λ</em>/2</span>.
-                                I en halvöppen pipa sitter en buk i ena änden och en nod i den andra, så där ryms ett
-                                udda antal fjärdedels
-                                våglängder: <span style={{ whiteSpace: 'nowrap' }}><em>l</em> = (2<em>n</em> − 1) · <em>λ</em>/4</span>.
-                                Frekvensen fås sedan ur <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = <em>f</em> · <em>λ</em></span> med <span style={{ whiteSpace: 'nowrap' }}><em>v</em> ≈ 340 m/s</span>.
+                                Avståndet mellan två närliggande bukar är en halv våglängd, och lika långt är det mellan två närliggande noder.
+                                En öppen pipa har en buk i varje ände och en sluten pipa har en nod i varje ände. I båda fallen
+                                får ett helt antal halva våglängder plats: <span style={{ whiteSpace: 'nowrap' }}><em>l</em> = <em>n</em> · <em>λ</em>/2</span>.
                             </p>
-                        </details>
-
-                        <details className="glass-card rounded-xl p-4 mt-4">
-                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
-                            </summary>
-                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Kurvan visar att luften rör sig upp och ned."</strong> Nej — ljudvågen är longitudinell. Kurvan är bara ett bekvämt sätt att rita hur stort utslaget är på olika ställen; luften själv svänger i pipans längdriktning.</li>
-                                <li><strong>"Längre pipa ger högre ton."</strong> Tvärtom — längre pipa rymmer en längre våglängd, och längre våglängd betyder lägre frekvens. Det är därför en kontrabas är större än en fiol och orgelns baspipor är flera meter långa.</li>
-                                <li><strong>"Ljud kan färdas genom vakuum."</strong> Nej — ljud består av täthetsvariationer i ett material och kräver partiklar att sätta i rörelse. I rymden är det knäpptyst.</li>
-                            </ul>
+                            <p className="mt-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Avståndet mellan en buk och närmaste nod är en fjärdedels våglängd. En halvöppen pipa har en buk i ena
+                                änden och en nod i den andra. Där får ett udda antal fjärdedels våglängder
+                                plats: <span style={{ whiteSpace: 'nowrap' }}><em>l</em> = (2<em>n</em> − 1) · <em>λ</em>/4</span>.
+                            </p>
+                            <p className="mt-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Frekvensen fås ur <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = <em>f</em> · <em>λ</em></span>. Simuleringen räknar
+                                med ljudets hastighet <span style={{ whiteSpace: 'nowrap' }}><em>v</em> = 340 m/s</span>. I en verklig pipa ligger buken en liten bit
+                                utanför öppningen, och då blir tonen lite mörkare än här.
+                            </p>
                         </details>
                     </div>
                 </div>

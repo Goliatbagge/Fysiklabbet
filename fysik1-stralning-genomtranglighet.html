@@ -4,25 +4,25 @@
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Strålnings genomtränglighet — Fysiklabbet</title>
-    <meta name="description" content="Alfa, beta och gamma genom textil, aluminium och bly.">
+    <title>Strålningens genomtränglighet — Fysiklabbet</title>
+    <meta name="description" content="Skicka alfa-, beta- och gammastrålning mot papper, aluminium och bly. Mät med ett GM-rör hur mycket som går igenom, och ta reda på vilken strålning ett okänt preparat har.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-stralning-genomtranglighet.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
-    <meta property="og:title" content="Strålnings genomtränglighet — Fysik nivå 1">
-    <meta property="og:description" content="Alfa, beta och gamma genom textil, aluminium och bly.">
+    <meta property="og:title" content="Strålningens genomtränglighet — Fysik nivå 1">
+    <meta property="og:description" content="Skicka alfa-, beta- och gammastrålning mot papper, aluminium och bly. Mät med ett GM-rör hur mycket som går igenom, och ta reda på vilken strålning ett okänt preparat har.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-stralning-genomtranglighet.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Strålnings genomtränglighet — Fysik nivå 1">
-    <meta name="twitter:description" content="Alfa, beta och gamma genom textil, aluminium och bly.">
+    <meta name="twitter:title" content="Strålningens genomtränglighet — Fysik nivå 1">
+    <meta name="twitter:description" content="Skicka alfa-, beta- och gammastrålning mot papper, aluminium och bly. Mät med ett GM-rör hur mycket som går igenom, och ta reda på vilken strålning ett okänt preparat har.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -33,140 +33,146 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
     <style>
-        /* Laborans-temat: färger på kort, knappar, flikar, brödsmulor och
-           förklaringsrutor styrs centralt av styles-laborans-sim.css
-           (.glass-card, .glass-card-light, .btn-secondary, .tab-btn,
-           .breadcrumb, .explanation-box). Här ligger bara sidans egna
-           layoutdetaljer, utan färger från det gamla mörka temat. */
-        .tab-btn {
-            padding: 0.5rem 1.2rem;
-            border-radius: 0.6rem;
-            font-family: 'Poppins', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: border-color 0.15s ease, color 0.15s ease;
-            white-space: nowrap;
-            display: inline-flex; align-items: center; gap: 0.5rem;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        /* Färgpricken i strålkälleknapparna får en tunn bläckkant, så att
-           den syns även på den mörka aktiva knappen */
-        .tab-btn .legend-dot { border: 1px solid rgba(15,22,32,0.35); }
-        canvas {
-            display: block;
-            border-radius: 0.75rem;
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+        input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
+                text-align: center; max-width: 130px; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+
+
+        /* Scenen: en svg med egen proportion (900 × 540). Mobilen (sektion 8 i
+           styles-laborans-sim.css) dockar verktygen under den. */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 900 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(#f7f2e8, #ece3d2);
         }
-        .legend-dot {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            flex-shrink: 0;
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
-        .breadcrumb { font-size: 0.8rem; }
-        .explanation-box {
-            border-radius: 0 0.5rem 0.5rem 0;
-            padding: 0.85rem 1.1rem;
-            font-size: 0.9rem;
-            line-height: 1.65;
-        }
-        /* GM-räknarens instrumentpanel: ett mörkt displayfönster med gröna
-           siffror, som på en riktig räknare. Den mörka ytan är instrumentets
-           egen front, inte sidans bakgrund, och de gröna sifforna är därför
-           det legitima undantaget (LED-display på mörk yta). */
-        .gm-panel {
-            display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.1rem;
-            background: #232a35;
-            border: 1px solid #0f1620;
-            border-radius: 8px;
-            padding: 0.7rem 1rem;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
-        }
-        .gm-panel .gm-name {
-            color: #d9dde4; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-            font-weight: 600; font-family: 'Poppins', sans-serif; margin-right: 0.2rem;
-        }
-        .gm-panel .gm-field { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-        .gm-panel .gm-lbl {
-            color: #b3bac6; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
-            font-family: 'Poppins', sans-serif; font-weight: 600;
-        }
-        .gm-display {
-            font-family: var(--lab-font-mono, 'JetBrains Mono', monospace);
-            background: #0b1510;
-            border: 1px solid #1f3a2a;
-            border-radius: 4px;
-            color: #7cf29b;
-            text-shadow: 0 0 6px rgba(124, 242, 155, 0.55);
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.6);
-            letter-spacing: 0.1em;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.2;
-        }
-        .gm-panel .gm-reset {
-            margin-left: auto;
-            background: #f3eee4; color: #0f1620;
-            border: 1px solid rgba(15,22,32,0.28); border-radius: 6px;
-            padding: 0.4rem 0.9rem; font-family: 'Poppins', sans-serif;
-            font-size: 0.82rem; font-weight: 600; cursor: pointer;
-            transition: background 0.15s ease;
-        }
-        .gm-panel .gm-reset:hover { background: #ffffff; }
-        /* Genomtränglighetens statusceller i översikten */
-        .perm-cell { text-align: center; padding: 5px 8px; border-radius: 6px; font-weight: 600; }
-        .perm-pass { background: rgba(46, 125, 79, 0.14); color: #2e7d4f; }
-        .perm-part { background: rgba(168, 90, 26, 0.14); color: #a85a1a; }
-        .perm-stop { background: rgba(200, 50, 74, 0.12); color: #c8324a; }
-        /* On-scene-ruta uppe till höger: visningsval (+ källa, hinder och
-           reglage i fullskärm). Hopfällbar med krysset/runda knappen. */
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 13px;
+            border-radius: 10px; padding: 9px 34px 9px 13px;
             display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 240px;
+            max-width: 230px;
         }
+        .scene-toggles > * { flex-shrink: 0; }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
-            padding-right: 22px;
         }
+        .scene-toggles .st-title.mt { margin-top: 7px; }
         .scene-toggles label {
             display: flex; align-items: center; gap: 7px; cursor: pointer;
             font-size: 13px; color: var(--lab-ink, #0f1620);
-            font-family: 'Poppins', sans-serif;
         }
-        .scene-toggles input { width: 14px; height: 14px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0; }
+        .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
-        .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
+
         .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 8px; font-weight: 600; cursor: pointer;
-            font-family: 'Poppins', sans-serif; transition: all 0.15s ease;
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
         }
-        .btn-toggle:hover { border-color: var(--lab-accent, #c8324a); }
-        /* GM-avläsningen i fullskärm (inne i inställningsrutan) */
-        .st-readout { font-size: 0.8rem; line-height: 1.6; color: var(--lab-ink, #0f1620); }
-        .st-readout > div { display: flex; justify-content: space-between; gap: 10px; }
-        .st-readout .st-val { font-weight: 600; font-variant-numeric: tabular-nums; }
-        /* Mobil: stapla scen + GM-räknare över kontrollpanelen */
-        @media (max-width: 600px) {
-            .str-layout { flex-direction: column; }
-            .str-side { width: 100% !important; }
-            .perm-table { font-size: 0.7rem !important; border-spacing: 2px !important; }
+        .btn-toggle:hover:not(.active):not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
         }
+        .btn-toggle:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-start {
+            background: var(--lab-accent, #c8324a); color: #fff; border: 1px solid var(--lab-accent, #c8324a);
+            border-radius: 8px; padding: 9px 14px; font-weight: 700; cursor: pointer;
+        }
+        .btn-start:hover:not(:disabled) { filter: brightness(1.06); }
+        .btn-start:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .mode-seg { display: flex; gap: 0; border-radius: 9px; overflow: hidden;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); }
+        .mode-seg button {
+            flex: 1; padding: 8px 8px; font-weight: 600; cursor: pointer; font-size: 13.5px;
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620); border: none;
+            border-right: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+        }
+        .mode-seg button:last-child { border-right: none; }
+        .mode-seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .mode-seg button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .mode-seg button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
+
+        /* Färdiga försök */
+        .forsok-lista { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok {
+            text-align: left; padding: 7px 9px; border-radius: 8px; cursor: pointer;
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
+        }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
+        .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
+
+        .forsok.vald, .forsok.vald .sub { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
+        .formelkort { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 34px; color: var(--lab-ink); }
+
+
+        /* Resultatrutan efter ett försök */
+        .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
+        .resultat.ratt { border-left-color: #15803d; }
+
+        /* Gissa-läget */
+        .gissa-in { width: 90px; padding: 6px 8px; border-radius: 7px; font-size: 15px;
+                    border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+                    background: #fff; font-family: 'JetBrains Mono', monospace; text-align: right; }
+        .gissa-in:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
+
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
     </style>
 </head>
 <body class="lab-sim">
-        <div class="lab-topbar lab-topbar--on-sim">
+    <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
             <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
@@ -240,1134 +246,447 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useRef, useEffect, useCallback } = React;
+        const { useState, useEffect, useRef } = React;
 
-        // ─── Fysikaliska genomtränglighetsdata ────────────────────────────────
-        // transmissionRate: andel partiklar som passerar igenom (0–1)
-        const TRANSMISSION = {
-            // [strålkälla][hinder]
-            alpha: {
-                none:      1.00,
-                textile:   0.00,
-                aluminum:  0.00,
-                thinlead:  0.00,
-                thicklead: 0.00,
-            },
-            beta: {
-                none:      1.00,
-                textile:   0.95,
-                aluminum:  0.50,
-                thinlead:  0.00,
-                thicklead: 0.00,
-            },
-            gamma: {
-                none:      1.00,
-                textile:   1.00,
-                aluminum:  0.95,
-                thinlead:  0.90,
-                thicklead: 0.20,
-            },
+        // ── Talformat: decimalkomma, exakt noll som "0" ──
+        const fmt = (num, d = 1) => {
+            if (!isFinite(num)) return '–';
+            const s = num.toFixed(d);
+            return parseFloat(s) === 0 ? '0' : s.replace('.', ',');
+        };
+        const klamp = (x, a, b) => Math.max(a, Math.min(b, x));
+        const INK = '#0f1620';
+
+        // ════════════════════════════════════════════════════════
+        //  STRÅLNINGEN
+        //  Varje partikel får ett slumpat djup där den stannar i skivan.
+        //  Alfa (americium-241, 5,5 MeV): räckvidd, alla stannar på samma djup.
+        //  Beta (strontium-90, högst 2,3 MeV): färre och färre når djupare, och
+        //    ingen når längre än räckvidden (1,1 g/cm²).
+        //  Gamma (cesium-137, 0,66 MeV): halveras för varje halveringstjocklek,
+        //    5,5 mm i bly och 34 mm i aluminium.
+        //  Längder i mm. my = försvagning per mm, R = räckvidd i mm.
+        // ════════════════════════════════════════════════════════
+        const MATERIAL = {
+            papper: { namn: 'Papper', enhet: 'ark', max: 10, steg: 1, mm: 0.1, px: 3, xt: [0, 2, 4, 6, 8, 10], farg: '#fbf7ea', kant: '#8a7f66' },
+            al: { namn: 'Aluminium', enhet: 'mm', max: 6, steg: 0.5, mm: 1, px: 9, xt: [0, 1, 2, 3, 4, 5, 6], farg: '#c9d0d8', kant: '#5b6472' },
+            bly: { namn: 'Bly', enhet: 'mm', max: 30, steg: 1, mm: 1, px: 2.4, xt: [0, 5, 10, 15, 20, 25, 30], farg: '#5d6773', kant: '#262d36' },
+        };
+        const KALLOR = {
+            alfa: { namn: 'Alfa', tecken: 'α', farg: '#c0392b', r: 4.6, my: { papper: 0, al: 0, bly: 0 }, R: { papper: 0.05, al: 0.025, bly: 0.01 }, luft: 4.1 },
+            beta: { namn: 'Beta', tecken: 'β', farg: '#1d4ed8', r: 3.2, my: { papper: 0.53, al: 1.8, bly: 7.5 }, R: { papper: 13.6, al: 4.0, bly: 0.96 }, luft: 900 },
+            gamma: { namn: 'Gamma', tecken: 'γ', farg: '#3f7d1c', r: 2.4, my: { papper: 0.006, al: 0.0204, bly: 0.126 }, R: null, luft: 9999 },
+        };
+        const djup = (k, m) => {
+            const s = KALLOR[k], x = s.my[m] ? -Math.log(1 - Math.random()) / s.my[m] : Infinity;
+            return s.R ? Math.min(x, s.R[m]) : x;
+        };
+        const andel = (k, m, mm) => {
+            const s = KALLOR[k];
+            if (s.R && mm >= s.R[m]) return 0;
+            return Math.exp(-s.my[m] * mm);
         };
 
-        // Antal partiklar som skapas per sekund för varje strålkälla
-        const EMISSION_RATE = {
-            none:  0,
-            alpha: 40,
-            beta:  45,
-            gamma: 50,
+        // Källan sitter i ett blyrör och strålar i en kon (22°). GM-rörets fönster
+        // har radien 30 px, och 40 px är 1 cm.
+        const KON = 1 - Math.cos(22 * Math.PI / 180), EMISSION = 110, BAKGRUND = 0.5, CM = 40, FONSTER = 30, MATTID = 5;
+        const traffandel = (r) => (1 - Math.cos(Math.atan(FONSTER / r))) / KON;
+
+        const DATOR = { mobil: false, W: 900, H: 540, FS: 16, kx: 170, ky: 398, rmin: 116, rmax: 440, bank: 470, ox: 96, oy: 262, gw: 440, gh: 226, dx: 0 };
+        const MOBIL = { mobil: true, W: 400, H: 556, FS: 15, kx: 66, ky: 428, rmin: 116, rmax: 236, bank: 500, ox: 62, oy: 256, gw: 306, gh: 216, dx: 0 };
+
+        // ── Diagrammet: mätpunkterna och modellens kurva ──
+        const Diagram = ({ L, mat, punkter, R0, kalla, visaKurva, d }) => {
+            const M = MATERIAL[mat], topp = Math.max(R0 * 1.15, 5, ...punkter.map((p) => p.y * 1.1));
+            const steg = topp > 60 ? 20 : topp > 24 ? 10 : topp > 10 ? 5 : 2;
+            const X = (v) => L.ox + (L.gw - 34) * v / M.max, Y = (v) => L.oy - (L.gh - 34) * v / topp;
+            let kurva = '';
+            if (visaKurva && kalla) for (let i = 0; i <= 240; i++) {
+                const v = M.max * i / 240;
+                kurva += (i ? ' L ' : 'M ') + X(v).toFixed(1) + ' ' + Y(R0 * andel(kalla, mat, v * M.mm) + BAKGRUND).toFixed(1);
+            }
+            const yt = []; for (let v = 0; v <= topp; v += steg) yt.push(v);
+            return (
+                <g>
+                    {yt.map((v) => <g key={v}><line x1={L.ox - 5} y1={Y(v)} x2={L.ox} y2={Y(v)} stroke={INK} strokeWidth="1.5" />
+                        <text x={L.ox - 9} y={Y(v) + 5} textAnchor="end" fontSize={L.FS - 2} fill={INK}>{v}</text></g>)}
+                    {M.xt.map((v) => <g key={v}><line x1={X(v)} y1={L.oy} x2={X(v)} y2={L.oy + 5} stroke={INK} strokeWidth="1.5" />
+                        <text x={X(v)} y={L.oy + 20} textAnchor="middle" fontSize={L.FS - 2} fill={INK}>{v}</text></g>)}
+                    <line x1={X(d)} y1={L.oy} x2={X(d)} y2={L.oy - L.gh + 40} stroke="#8a93a0" strokeWidth="1.4" strokeDasharray="4 4" />
+                    {kurva && <path d={kurva} fill="none" stroke="#2563c9" strokeWidth="2.4" strokeDasharray="8 5" />}
+                    <line x1={L.ox} y1={L.oy} x2={L.ox} y2={L.oy - L.gh + 9} stroke={INK} strokeWidth="2" />
+                    <polygon points={`${L.ox},${L.oy - L.gh} ${L.ox - 5},${L.oy - L.gh + 10} ${L.ox + 5},${L.oy - L.gh + 10}`} fill={INK} />
+                    <line x1={L.ox} y1={L.oy} x2={L.ox + L.gw - 9} y2={L.oy} stroke={INK} strokeWidth="2" />
+                    <polygon points={`${L.ox + L.gw},${L.oy} ${L.ox + L.gw - 10},${L.oy - 5} ${L.ox + L.gw - 10},${L.oy + 5}`} fill={INK} />
+                    {punkter.map((p, i) => <circle key={i} cx={X(p.x)} cy={Y(p.y)} r="5.5" fill="#e8590c" stroke="#9c3a06" strokeWidth="1.2" />)}
+                    <text x={L.ox + 12} y={L.oy - L.gh + 12} fontSize={L.FS} fill={INK}>registreringar per sekund</text>
+                    <text x={L.ox + L.gw} y={L.oy - 12} textAnchor="end" fontSize={L.FS} fill={INK}>tjocklek</text>
+                    <text x={L.ox + L.gw + (L.mobil ? 6 : 10)} y={L.oy + (L.mobil ? 38 : 20)} textAnchor={L.mobil ? 'end' : 'start'} fontSize={L.FS - 1} fill={INK}>{M.enhet}</text>
+                </g>
+            );
         };
 
-        // Partikelns färg per stråltyp (ritas på pappersbotten: mättade toner,
-        // de ljusa varianterna från det mörka temat försvann mot papperet)
-        const PARTICLE_COLOR = {
-            alpha: '#ef4444',  // röd
-            beta:  '#3b82f6',  // blå (minusfärgen)
-            gamma: '#65a30d',  // gul-grön
-        };
-        // Textfärger för samma tre: ännu mörkare, så att etiketter och
-        // tabellrader håller kontrasten mot papperet
-        const LABEL_COLOR = {
-            alpha: '#c0392b',
-            beta:  '#1d4ed8',
-            gamma: '#4d7c0f',
-        };
-
-        // Hindrets utseende
-        const BARRIER_STYLE = {
-            none:      { label: 'Inget hinder',    color: null,      width: 0 },
-            textile:   { label: 'Textil',           color: '#78716c', width: 14 },
-            aluminum:  { label: 'Tunn aluminium',   color: '#a3a3a3', width: 20 },
-            thinlead:  { label: 'Tunn bly',         color: '#475569', width: 26 },
-            thicklead: { label: 'Tjock bly',        color: '#334155', width: 100 },
-        };
-
-        // ─── Web Audio pip ────────────────────────────────────────────────────
-        let audioCtx = null;
-        function playPip() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.frequency.setValueAtTime(900, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.055);
-            osc.start(audioCtx.currentTime);
-            osc.stop(audioCtx.currentTime + 0.055);
-        }
-
-        // ─── Hjälpfunktioner ──────────────────────────────────────────────────
-        function formatNum(n, dec = 1) {
-            return n.toFixed(dec).replace('.', ',');
-        }
-
-        // ─── Canvas-renderare ─────────────────────────────────────────────────
-        function drawScene(ctx, W, H, particles, source, barrier, flashAlpha, srcXPos, srcYPos, gmLeftPos, gmYPos, barrierCXPos, barrierCYPos) {
-            // Bakgrund
-            ctx.clearRect(0, 0, W, H);
-            const bg = ctx.createLinearGradient(0, 0, 0, H);
-            bg.addColorStop(0, '#f3eee4');
-            bg.addColorStop(1, '#f3eee4');
-            ctx.fillStyle = bg;
-            ctx.roundRect(0, 0, W, H, 12);
-            ctx.fill();
-
-            // Zone-koordinater
-            const srcX = srcXPos;
-            const srcY = srcYPos;
-            const gmY = gmYPos;
-            const gmW = W * 0.28;
-            const gmLeft = gmLeftPos;
-            const gmRight = gmLeft + gmW;
-            const gmMid = (gmLeft + gmRight) / 2;
-
-            // Hindrets position
-            const barrierCX = barrierCXPos;
-            const barrierCY = barrierCYPos;
-            const bs = BARRIER_STYLE[barrier];
-            const bw = bs.width * (W / 600);  // skala med canvas-bredd
-
-            // ── Rita hinder ────────────────────────────────────────────────────
-            if (barrier !== 'none') {
-                const bH = H * 0.68;
-                const bTop = barrierCY - bH / 2;
-
-                // Kant-highlight
-                ctx.fillStyle = bs.color;
-                ctx.globalAlpha = 0.9;
-                ctx.beginPath();
-                ctx.roundRect(barrierCX - bw / 2, bTop, bw, bH, 4);
-                ctx.fill();
-
-                // Textur-indikation
-                if (barrier === 'textile') {
-                    ctx.globalAlpha = 0.25;
-                    ctx.strokeStyle = '#a8a29e';
-                    ctx.lineWidth = 1.2;
-                    for (let y = bTop + 4; y < bTop + bH; y += 5) {
-                        ctx.beginPath();
-                        ctx.moveTo(barrierCX - bw / 2, y);
-                        ctx.lineTo(barrierCX + bw / 2, y);
-                        ctx.stroke();
-                    }
-                }
-
-                ctx.globalAlpha = 1;
-
-                // Etikett ovanför hindret
-                ctx.font = `bold ${Math.max(10, W * 0.022)}px Poppins, sans-serif`;
-                ctx.fillStyle = '#0f1620';
-                ctx.textAlign = 'center';
-                ctx.fillText(window.I18N ? I18N.t(bs.label) : bs.label, barrierCX, bTop - 10);
-            }
-
-            // ── Rita preparat (glasstav med preparat i spetsen) ─────────────
-            const stavLen = Math.max(60, W * 0.14);
-            const stavH = Math.max(8, W * 0.016);
-            const tipR = Math.max(8, W * 0.018);
-            const stavLeft = srcX - stavLen * 0.6;
-            const tipX = srcX + stavLen * 0.4;
-
-            // Glasstav - kropp (halvtransparent glas-look, med bläckkant så
-            // att den syns mot papperet)
-            const stavGrad = ctx.createLinearGradient(stavLeft, srcY - stavH, stavLeft, srcY + stavH);
-            stavGrad.addColorStop(0, 'rgba(120, 170, 205, 0.45)');
-            stavGrad.addColorStop(0.3, 'rgba(200, 225, 240, 0.6)');
-            stavGrad.addColorStop(0.7, 'rgba(120, 170, 205, 0.45)');
-            stavGrad.addColorStop(1, 'rgba(80, 130, 165, 0.4)');
-            ctx.beginPath();
-            ctx.roundRect(stavLeft, srcY - stavH, tipX - stavLeft, stavH * 2, [stavH, 2, 2, stavH]);
-            ctx.fillStyle = stavGrad;
-            ctx.fill();
-            ctx.strokeStyle = 'rgba(15, 22, 32, 0.35)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            // Glasreflex (ljusstrimma längs staven)
-            ctx.beginPath();
-            ctx.moveTo(stavLeft + stavH, srcY - stavH * 0.45);
-            ctx.lineTo(tipX - tipR, srcY - stavH * 0.45);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-
-            // Handtag/grepp (mörkare ände till vänster)
-            const gripW = stavLen * 0.15;
-            ctx.beginPath();
-            ctx.roundRect(stavLeft, srcY - stavH * 1.15, gripW, stavH * 2.3, [stavH, 0, 0, stavH]);
-            ctx.fillStyle = '#374151';
-            ctx.fill();
-            ctx.strokeStyle = '#4b5563';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            // Preparatspets (aktiv ände till höger)
-            if (source !== 'none') {
-                const col = PARTICLE_COLOR[source];
-                // Glöd runt spetsen
-                const grd = ctx.createRadialGradient(tipX, srcY, tipR * 0.2, tipX, srcY, tipR * 3);
-                grd.addColorStop(0, col + '66');
-                grd.addColorStop(1, 'transparent');
-                ctx.beginPath();
-                ctx.arc(tipX, srcY, tipR * 3, 0, Math.PI * 2);
-                ctx.fillStyle = grd;
-                ctx.fill();
-
-                // Preparatklump
-                ctx.beginPath();
-                ctx.arc(tipX, srcY, tipR, 0, Math.PI * 2);
-                ctx.fillStyle = col;
-                ctx.globalAlpha = 0.9;
-                ctx.fill();
-                ctx.globalAlpha = 1;
-                ctx.strokeStyle = col;
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-            } else {
-                // Tom spets (inget preparat)
-                ctx.beginPath();
-                ctx.arc(tipX, srcY, tipR, 0, Math.PI * 2);
-                ctx.fillStyle = '#0f1620';
-                ctx.fill();
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-            }
-
-            // Stråltyp ovanför staven
-            if (source !== 'none') {
-                const srcLabels = { alpha: 'Alfa (α)', beta: 'Beta (β)', gamma: 'Gamma (γ)' };
-                ctx.font = `bold ${Math.max(11, W * 0.022)}px Poppins, sans-serif`;
-                ctx.fillStyle = LABEL_COLOR[source];
-                ctx.textAlign = 'center';
-                ctx.fillText(srcLabels[source], (stavLeft + tipX) / 2, srcY - stavH - 12);
-            }
-
-            // Etikett under staven
-            ctx.font = `${Math.max(9, W * 0.02)}px Poppins, sans-serif`;
-            ctx.fillStyle = '#0f1620';
-            ctx.textAlign = 'center';
-            ctx.fillText('Preparat', (stavLeft + tipX) / 2, srcY + stavH + 20);
-
-            // ── Rita GM-rör ────────────────────────────────────────────────────
-            const gmH = H * 0.18;
-            const gmTop = gmY - gmH / 2;
-            // gmW redan definierad ovan
-
-            // Cylinder-kropp: metall med skuggning uppifrån och ned, så att
-            // röret läses som en rund cylinder (och inte tonar bort i papperet)
-            const gmGrad = ctx.createLinearGradient(0, gmTop, 0, gmTop + gmH);
-            gmGrad.addColorStop(0, '#8f98a6');
-            gmGrad.addColorStop(0.3, '#d3d8df');
-            gmGrad.addColorStop(0.65, '#9aa3b0');
-            gmGrad.addColorStop(1, '#4f5a68');
-            ctx.beginPath();
-            ctx.roundRect(gmLeft, gmTop, gmW, gmH, 6);
-            ctx.fillStyle = gmGrad;
-            ctx.fill();
-            ctx.strokeStyle = '#3f4a5c';
-            ctx.lineWidth = 1.5;
-            ctx.stroke();
-            // Ändlock till höger (anslutningen)
-            ctx.beginPath();
-            ctx.roundRect(gmRight - 8, gmTop + gmH * 0.15, 8, gmH * 0.7, [0, 3, 3, 0]);
-            ctx.fillStyle = '#3f4a5c';
-            ctx.fill();
-
-            // Fönster (känslig yta mot strålningen)
-            ctx.beginPath();
-            ctx.rect(gmLeft, gmTop + gmH * 0.2, 5, gmH * 0.6);
-            ctx.fillStyle = '#0f1620';
-            ctx.fill();
-
-            // Flash-effekt vid registrering
-            if (flashAlpha > 0) {
-                const fl = ctx.createRadialGradient(gmLeft + 3, gmY, 0, gmLeft + 3, gmY, gmH * 0.4);
-                fl.addColorStop(0, `rgba(34,197,94,${flashAlpha * 0.8})`);
-                fl.addColorStop(1, 'transparent');
-                ctx.beginPath();
-                ctx.arc(gmLeft + 3, gmY, gmH * 0.4, 0, Math.PI * 2);
-                ctx.fillStyle = fl;
-                ctx.fill();
-            }
-
-            // GM-etikett
-            ctx.font = `bold ${Math.max(9, W * 0.02)}px Poppins, sans-serif`;
-            ctx.fillStyle = '#0f1620';
-            ctx.textAlign = 'center';
-            ctx.fillText(window.I18N ? I18N.t('GM-rör') : 'GM-rör', gmMid, gmTop - 10);
-
-            // ── Rita partiklar ─────────────────────────────────────────────────
-            for (const p of particles) {
-                ctx.globalAlpha = p.alpha;
-
-                if (p.type === 'alpha') {
-                    // Alfa: 4 bollar (2 röda protoner + 2 grå neutroner) i kluster
-                    const br = 3.2; // boll-radie
-                    const off = 3.0; // offset från centrum
-                    const positions = [
-                        { dx: -off, dy: -off, color: '#ef4444' }, // proton
-                        { dx:  off, dy: -off, color: '#6b7280' }, // neutron (grå, inte minusfärgen blå)
-                        { dx: -off, dy:  off, color: '#6b7280' }, // neutron
-                        { dx:  off, dy:  off, color: '#ef4444' }, // proton
-                    ];
-                    // Glöd runt hela klustret
-                    const ag = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 14);
-                    ag.addColorStop(0, 'rgba(239, 68, 68, 0.25)');
-                    ag.addColorStop(1, 'transparent');
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, 14, 0, Math.PI * 2);
-                    ctx.fillStyle = ag;
-                    ctx.fill();
-                    // Rita de fyra bollarna
-                    for (const bp of positions) {
-                        ctx.beginPath();
-                        ctx.arc(p.x + bp.dx, p.y + bp.dy, br, 0, Math.PI * 2);
-                        ctx.fillStyle = bp.color;
-                        ctx.fill();
-                        ctx.strokeStyle = 'rgba(0,0,0,0.3)';
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                        // Highlight
-                        ctx.beginPath();
-                        ctx.arc(p.x + bp.dx - br * 0.25, p.y + bp.dy - br * 0.25, br * 0.35, 0, Math.PI * 2);
-                        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-                        ctx.fill();
-                    }
-                } else if (p.type === 'beta') {
-                    // Beta: en blå glödande boll, mindre än alfa
-                    const br = 2.5;
-                    // Yttre glöd
-                    const bg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, br * 4);
-                    bg.addColorStop(0, 'rgba(59, 130, 246, 0.5)');
-                    bg.addColorStop(0.5, 'rgba(59, 130, 246, 0.15)');
-                    bg.addColorStop(1, 'transparent');
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, br * 4, 0, Math.PI * 2);
-                    ctx.fillStyle = bg;
-                    ctx.fill();
-                    // Kärna
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, br, 0, Math.PI * 2);
-                    ctx.fillStyle = '#3b82f6';
-                    ctx.fill();
-                    // Ljus mitt
-                    ctx.beginPath();
-                    ctx.arc(p.x - br * 0.2, p.y - br * 0.2, br * 0.5, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(255,255,255,0.6)';
-                    ctx.fill();
-                } else {
-                    // Gamma: pyttesmå punkter med en gulgrön gloria (en vit
-                    // gloria syns inte mot papperet)
-                    const gr = 1.2;
-                    // Yttre glöd
-                    const gg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, gr * 5);
-                    gg.addColorStop(0, 'rgba(163, 230, 53, 0.75)');
-                    gg.addColorStop(0.3, 'rgba(101, 163, 13, 0.25)');
-                    gg.addColorStop(1, 'transparent');
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, gr * 5, 0, Math.PI * 2);
-                    ctx.fillStyle = gg;
-                    ctx.fill();
-                    // Mörk kärna
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, gr, 0, Math.PI * 2);
-                    ctx.fillStyle = '#365314';
-                    ctx.fill();
-                }
-            }
-            ctx.globalAlpha = 1;
-
-
-            // ── Bakgrundsstrålnings-pil (diskret) ─────────────────────────────
-            // (ingen visuell – bara räknaren tickar)
-        }
-
-        // ─── Huvud-komponent ──────────────────────────────────────────────────
-        function App() {
-            const canvasRef = useRef(null);
-            const stateRef  = useRef({
-                particles: [],
-                count: 0,
-                totalCounts: 0,
-                lastEmit: 0,
-                lastBg: 0,
-                startTime: performance.now(),
-                flashAlpha: 0,
-                soundOn: false,
-                showParticles: true,
-                activity: 80,
-                source: 'none',
-                barrier: 'none',
-                animId: null,
-                // Drag-state
-                srcXFrac: 0.12,    // preparat x-position som andel av W
-                srcYFrac: 0.50,    // preparat y-position som andel av H
-                barrierXFrac: 0.50, // hinder x-centrum som andel av W
-                barrierYFrac: 0.50, // hinder y-centrum som andel av H
-                gmLeftFrac: 0.68,  // GM-rör x-position som andel av W
-                gmYFrac: 0.50,     // GM-rör y-centrum som andel av H
-                dragging: null,    // 'source' | 'gm' | null
-                dragOffsetX: 0,
-                dragOffsetY: 0,
-            });
-
-            const [source,       setSourceState]  = useState('none');
-            const [barrier,      setBarrierState]  = useState('none');
-            const [totalCounts,  setTotalCounts]   = useState(0);
-            const [cpm,          setCpm]           = useState(0);
-            const [soundOn,      setSoundOnState]  = useState(false);
-            const [elapsed,      setElapsed]       = useState(0);
-            const [showParticles, setShowParticles] = useState(true);
-            const [activity, setActivity] = useState(80);
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(true);
-            const sceneWrapRef = useRef(null);
+        const Scen = ({ L, vb, kalla, dold, mat, d, r, px, matning, visa, takt, punkter, R0, visaKurva, onTraff, svgRef, down }) => {
+            const gRef = useRef(null), delar = useRef([]), live = useRef({});
+            const M = MATERIAL[mat], w = d * M.px, gx = L.kx + r, K = kalla ? KALLOR[kalla] : null;
+            const x0 = L.kx + px - w / 2;                       // skivans framkant
+            live.current = { L, kalla, mat, mm: d * M.mm, w, x0, gx, r, visa, dold, onTraff };
+            useEffect(() => { delar.current = []; }, [kalla, L]);
 
             useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
+                let raf, forra = null, rest = 0;
+                const loop = (ts) => {
+                    const dt = forra == null ? 0 : Math.min(0.05, (ts - forra) / 1000); forra = ts;
+                    const s = live.current, L = s.L, lista = delar.current;
+                    if (Math.random() < BAKGRUND * dt) s.onTraff();
+                    if (s.kalla) {
+                        rest += EMISSION * dt;
+                        while (rest >= 1) {
+                            rest--;
+                            const c = 1 - Math.random() * KON, t = Math.sqrt(1 - c * c) / c, f = Math.random() * 2 * Math.PI;
+                            lista.push({ x: 0, t, y: t * Math.sin(f), dj: djup(s.kalla, s.mat), las: false });
+                        }
+                    }
+                    const luft = s.kalla ? KALLOR[s.kalla].luft * CM : 0;
+                    for (let i = lista.length - 1; i >= 0; i--) {
+                        const p = lista[i], fx = L.kx + p.x;
+                        p.x += 330 * dt;
+                        const nx = L.kx + p.x;
+                        if (p.slut) { p.slut -= dt; if (p.slut <= 0) lista.splice(i, 1); else p.x -= 330 * dt; continue; }
+                        // i skivan: stannar på sitt slumpade djup
+                        if (s.w > 0 && nx > s.x0 && fx <= s.x0 + s.w && !p.las) {
+                            const stopp = s.mm > 0 ? s.x0 + s.w * Math.min(1, p.dj / s.mm) : Infinity;
+                            if (p.dj < s.mm && nx >= stopp) { p.x = stopp - L.kx; p.slut = 0.25; continue; }
+                            if (nx > s.x0 + s.w) p.las = true;
+                        }
+                        if (p.x * Math.sqrt(1 + p.t * p.t) > luft) { p.slut = 0.2; continue; }
+                        if (fx < s.gx && nx >= s.gx && p.t * s.r < FONSTER) { s.onTraff(); lista.splice(i, 1); continue; }
+                        if (nx > L.W + (L.mobil ? 0 : 300)) lista.splice(i, 1);
+                    }
+                    const g = gRef.current;
+                    if (g) {
+                        const syns = s.visa ? lista : [];
+                        while (g.childNodes.length < syns.length) g.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'circle'));
+                        while (g.childNodes.length > syns.length) g.removeChild(g.lastChild);
+                        const k = s.kalla ? KALLOR[s.kalla] : null;
+                        syns.forEach((p, i) => {
+                            const c = g.childNodes[i];
+                            c.setAttribute('cx', (L.kx + p.x).toFixed(1)); c.setAttribute('cy', (L.ky + p.y * p.x).toFixed(1));
+                            c.setAttribute('r', s.dold ? 3.2 : k.r); c.setAttribute('fill', s.dold ? '#5a6170' : k.farg);
+                            c.setAttribute('opacity', p.slut ? (p.slut / 0.25).toFixed(2) : 1);
+                        });
+                    }
+                    raf = requestAnimationFrame(loop);
                 };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
+                raf = requestAnimationFrame(loop);
+                return () => cancelAnimationFrame(raf);
             }, []);
 
+            const cm = [];
+            for (let c = 0; c <= (L.mobil ? 6 : 11); c++) cm.push(<g key={c}><line x1={L.kx + c * CM} y1={L.bank + 7} x2={L.kx + c * CM} y2={L.bank + (c % 2 ? 12 : 16)} stroke={INK} strokeWidth="1.3" />
+                {c % 2 === 0 && <text x={L.kx + c * CM} y={L.bank + 31} textAnchor="middle" fontSize="13" fill={INK}>{c}</text>}</g>);
+            const hh = 62, rorL = L.mobil ? 84 : 120;
+            return (
+                <svg ref={svgRef} viewBox={`0 0 ${vb || L.W} ${L.H}`} fontFamily="Poppins, sans-serif" role="img"
+                     aria-label="En strålkälla, en skiva och ett GM-rör på en bänk. Ett diagram visar antalet registreringar per sekund för olika tjocklek.">
+                    <Diagram L={L} mat={mat} punkter={punkter} R0={R0} kalla={dold ? null : kalla} visaKurva={visaKurva} d={d} />
+                    <rect x="-1500" y={L.bank} width="5000" height="2000" fill="#d9bd92" />
+                    <line x1="-1500" y1={L.bank} x2="3500" y2={L.bank} stroke="#8a6a3c" strokeWidth="2.5" />
+                    <rect x={L.kx - 10} y={L.bank + 6} width={(L.mobil ? 6 : 11) * CM + 56} height="30" rx="3" fill="#f3e3bd" stroke="#8a6a3c" />
+                    {cm}<text x={L.kx + (L.mobil ? 6 : 11) * CM + 12} y={L.bank + 26} textAnchor={L.mobil ? 'middle' : 'start'} fontSize="13" fill={INK} dx={L.mobil ? 14 : -4}>cm</text>
+
+                    {/* källan i sitt blyrör */}
+                    <rect x={L.kx - 34} y={L.ky + 20} width="14" height={L.bank - L.ky - 20} fill="#7b8592" stroke={INK} strokeWidth="1.4" />
+                    <rect x={L.kx - 48} y={L.ky - 22} width="50" height="44" rx="4" fill="#5d6773" stroke={INK} strokeWidth="1.8" />
+                    <path d={`M ${L.kx - 14} ${L.ky} L ${L.kx + 2} ${L.ky - 9} V ${L.ky + 9} Z`} fill="#f3eee4" />
+                    <circle cx={L.kx - 12} cy={L.ky} r="6" fill={dold ? '#5a6170' : K ? K.farg : '#cfd5dc'} stroke={INK} strokeWidth="1.2" />
+                    <text x={L.kx - 23} y={L.ky - 32} textAnchor="middle" fontSize={L.FS} fontWeight="700" fill={dold ? INK : K ? K.farg : INK}>{dold ? '?' : K ? K.namn + ' ' + K.tecken : 'Tom'}</text>
+
+                    {/* skivan */}
+                    {w > 0 && <g onPointerDown={(e) => down(e, 'skiva')} style={{ cursor: 'grab', touchAction: 'none' }}>
+                        <rect x={x0 - 12} y={L.ky - hh} width={w + 24} height={L.bank - L.ky + hh} fill="transparent" />
+                        <rect x={x0 + w / 2 - Math.max(16, w / 2 + 6)} y={L.bank - 8} width={2 * Math.max(16, w / 2 + 6)} height="8" fill="#7b8592" stroke={INK} strokeWidth="1.2" />
+                        <rect x={x0} y={L.ky - hh} width={w} height={L.bank - 8 - L.ky + hh} fill={M.farg} fillOpacity="0.82" stroke={M.kant} strokeWidth="1.5" />
+                        {Array.from({ length: Math.max(0, Math.round(mat === 'papper' ? d : 0) - 1) }, (_, i) => (
+                            <line key={i} x1={x0 + (i + 1) * M.px} y1={L.ky - hh} x2={x0 + (i + 1) * M.px} y2={L.bank - 8} stroke={M.kant} strokeWidth="0.8" />))}
+                        <text x={x0 + w / 2} y={L.ky - hh - 9} textAnchor="middle" fontSize={L.FS - 1} fill={INK}>{fmt(d, M.steg < 1 ? 1 : 0)} {M.enhet}</text>
+                    </g>}
+
+                    {/* GM-röret */}
+                    <g onPointerDown={(e) => down(e, 'gm')} style={{ cursor: 'grab', touchAction: 'none' }}>
+                        <rect x={gx + rorL / 2 - 6} y={L.ky + 30} width="12" height={L.bank - L.ky - 30} fill="#7b8592" stroke={INK} strokeWidth="1.4" />
+                        <rect x={gx + rorL / 2 - 26} y={L.bank - 8} width="52" height="8" fill="#7b8592" stroke={INK} strokeWidth="1.2" />
+                        <rect x={gx} y={L.ky - 34} width={rorL} height="68" rx="8" fill="#aeb6c0" stroke={INK} strokeWidth="1.8" />
+                        <rect x={gx + 6} y={L.ky - 28} width={rorL - 14} height="14" rx="6" fill="#d8dde3" />
+                        <rect x={gx - 1} y={L.ky - FONSTER} width="6" height={2 * FONSTER} fill={INK} />
+                        <text x={gx + rorL / 2 + 4} y={L.ky + 8} textAnchor="middle" fontSize={L.FS} fontWeight="700" fill={INK}>GM-rör</text>
+                    </g>
+                    <clipPath id="overBank"><rect x="-500" y="-500" width="4000" height={L.bank + 499} /></clipPath>
+                    <g clipPath="url(#overBank)" pointerEvents="none"><g ref={gRef} /></g>
+
+                    {/* räknaren */}
+                    <g>
+                        <rect x={L.mobil ? 222 : 738} y={L.mobil ? 308 : L.bank - 176} width={L.mobil ? 168 : 148} height={L.mobil ? 40 : 74} rx="7" fill="#26303b" stroke={INK} strokeWidth="1.8" />
+                        <text x={L.mobil ? 262 : 812} y={L.mobil ? 336 : L.bank - 136} textAnchor="middle" fontSize={L.mobil ? 23 : 28} fontWeight="700" fill="#b9f28a">{matning ? matning.n : fmt(takt, 0)}</text>
+                        <text x={L.mobil ? 340 : 812} y={L.mobil ? 333 : L.bank - 114} textAnchor="middle" fontSize="14" fill="#f3eee4">{matning ? `${fmt(Math.min(MATTID, matning.t), 0)} av ${MATTID} s` : 'per sekund'}</text>
+                    </g>
+                </svg>
+            );
+        };
+
+        const Reglage = ({ namn, enhet, value, min, max, step, onChange, disabled, d }) => (
+            <label className="st-slider mb-2" style={{ display: 'block' }}>
+                <span className="text-sm" style={{ display: 'flex', justifyContent: 'space-between' }}><span>{namn}</span><strong>{fmt(value, d)} {enhet}</strong></span>
+                <input type="range" style={{ width: '100%' }} aria-label={namn} min={min} max={max} step={step} value={value} disabled={disabled} onChange={(e) => onChange(parseFloat(e.target.value))} />
+            </label>
+        );
+
+        // Ett kort pip för varje registrering
+        let ljudCtx = null;
+        const pip = () => {
+            if (!ljudCtx) ljudCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const o = ljudCtx.createOscillator(), g = ljudCtx.createGain(), t = ljudCtx.currentTime;
+            o.connect(g); g.connect(ljudCtx.destination); o.frequency.value = 900;
+            g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+            o.start(t); o.stop(t + 0.045);
+        };
+        const slump = (a) => a[Math.floor(Math.random() * a.length)];
+
+        const App = () => {
+            const [L, setL] = useState(() => window.matchMedia('(max-width: 600px)').matches ? MOBIL : DATOR);
+            const [kalla, setKalla] = useState('beta'), [mat, setMat] = useState('al'), [d, setD] = useState(1);
+            const [r, setR] = useState(150), [px, setPx] = useState(76);     // GM-rörets avstånd och skivans mitt, i px från källan
+            const [punkter, setPunkter] = useState([]), [matning, setMatning] = useState(null), [takt, setTakt] = useState(0);
+            const [visa, setVisa] = useState(true), [visaKurva, setVisaKurva] = useState(false), [ljud, setLjud] = useState(false);
+            const [uppg, setUppg] = useState(null), [svar, setSvar] = useState(null), [poang, setPoang] = useState({ ratt: 0, totalt: 0 });
+            const [isFullscreen, setIsFullscreen] = useState(false), [togglesOpen, setTogglesOpen] = useState(true);
+            const wrapRef = useRef(null), svgRef = useRef(null), dragRef = useRef(null), rakna = useRef({ n: 0, tider: [] }), live = useRef({});
+            const M = MATERIAL[mat], dold = !!uppg && !svar;
+            const R0 = kalla ? EMISSION * traffandel(r) * (r / CM < KALLOR[kalla].luft ? 1 : 0) : 0;
+            live.current = { ljud };
+
+            useEffect(() => {
+                const m = window.matchMedia('(max-width: 600px)'), h = () => { setL(m.matches ? MOBIL : DATOR); setR(150); setPx(76); };
+                m.addEventListener('change', h); return () => m.removeEventListener('change', h);
+            }, []);
+
+            const traff = useRef(() => {
+                rakna.current.n++; rakna.current.tider.push(performance.now());
+                if (live.current.ljud) pip();
+            }).current;
+            // Räknaren visar medelvärdet under de senaste två sekunderna
+            useEffect(() => {
+                const id = setInterval(() => {
+                    const nu = performance.now(), t = rakna.current.tider = rakna.current.tider.filter((x) => nu - x < 2000);
+                    setTakt(t.length / 2);
+                }, 400);
+                return () => clearInterval(id);
+            }, []);
+
+            // ── Mätningen: räkna i fem sekunder och lägg in en punkt ──
+            useEffect(() => {
+                if (!matning) return;
+                const id = setInterval(() => {
+                    const t = (performance.now() - matning.start) / 1000, n = rakna.current.n - matning.n0;
+                    if (t >= MATTID) { setPunkter((p) => [...p, { x: matning.d, y: n / t }]); setMatning(null); }
+                    else setMatning((m) => m && { ...m, t, n });
+                }, 100);
+                return () => clearInterval(id);
+            }, [matning && matning.start]);
+            const mat5 = () => setMatning({ start: performance.now(), n0: rakna.current.n, n: 0, t: 0, d });
+
+            // Nya villkor: mätpunkterna hör inte längre ihop
+            const nytt = () => { setPunkter([]); setMatning(null); rakna.current.tider = []; };
+            const valjKalla = (k) => { setKalla(k); nytt(); };
+            const valjMat = (m) => { setMat(m); setD(m === 'papper' ? 1 : m === 'al' ? 1 : 5); nytt(); };
+            const andraD = (v) => { setD(v); setMatning(null); setPx((p) => klamp(p, v * M.px / 2 + 8, r - v * M.px / 2 - 8)); };
+
+            // ── Dra i GM-röret och skivan ──
+            const flytta = useRef(null);
+            const punkt = (e) => {
+                const m = svgRef.current.getScreenCTM(); if (!m) return null;
+                const q = svgRef.current.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; return q.matrixTransform(m.inverse());
+            };
+            const down = (e, vad) => {
+                e.preventDefault(); const q = punkt(e); if (!q) return;
+                dragRef.current = { vad, off: q.x - L.kx - (vad === 'gm' ? r : px) };
+            };
+            flytta.current = (e) => {
+                const g = dragRef.current; if (!g) return;
+                const q = punkt(e); if (!q) return;
+                const x = q.x - L.kx - g.off, h = d * M.px / 2 + 8;
+                if (g.vad === 'gm') { const n = klamp(Math.round(x / 4) * 4, Math.max(L.rmin, px + h), L.rmax); if (n !== r) { setR(n); nytt(); } }
+                else setPx(klamp(x, h, r - h));
+            };
+            useEffect(() => {
+                const m = (e) => flytta.current(e), u = () => { dragRef.current = null; };
+                window.addEventListener('pointermove', m); window.addEventListener('pointerup', u); window.addEventListener('pointercancel', u);
+                return () => { window.removeEventListener('pointermove', m); window.removeEventListener('pointerup', u); window.removeEventListener('pointercancel', u); };
+            }, []);
+
+            // ── Okänt preparat ──
+            const startaGissa = () => { const k = slump(Object.keys(KALLOR)); setUppg({ k }); setSvar(null); setKalla(k); setMat('papper'); setD(0); setR(150); setPx(76); setVisaKurva(false); nytt(); };
+            const avsluta = () => { setUppg(null); setSvar(null); nytt(); };
+            const svara = (k) => {
+                const ratt = k === uppg.k;
+                setSvar({ ratt, text: (ratt ? 'Rätt! ' : 'Nej, det var ' + KALLOR[uppg.k].namn.toLowerCase() + 'strålning. ') + {
+                    alfa: 'Ett enda pappersark stoppar all alfastrålning.',
+                    beta: 'Betastrålning går igenom papper, men några millimeter aluminium stoppar den.',
+                    gamma: 'Gammastrålning går nästan opåverkad genom papper och tunn aluminium. Först tjockt bly gör stor skillnad.' }[uppg.k] });
+                setPoang((q) => ({ ratt: q.ratt + (ratt ? 1 : 0), totalt: q.totalt + 1 }));
+            };
+
+            // ── Fullskärm ──
+            useEffect(() => {
+                const h = () => setIsFullscreen(document.fullscreenElement === wrapRef.current || document.webkitFullscreenElement === wrapRef.current);
+                document.addEventListener('fullscreenchange', h); document.addEventListener('webkitfullscreenchange', h);
+                return () => { document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
+            }, []);
             const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
+                const el = wrapRef.current; if (!el) return;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
 
-            // Synkronisera state-ref med React-state
-            useEffect(() => { stateRef.current.source  = source;  }, [source]);
-            useEffect(() => { stateRef.current.barrier = barrier; }, [barrier]);
-            useEffect(() => { stateRef.current.soundOn = soundOn; }, [soundOn]);
-            useEffect(() => { stateRef.current.showParticles = showParticles; }, [showParticles]);
-            useEffect(() => { stateRef.current.activity = activity; }, [activity]);
+            const kallKnappar = () => (
+                <div className="mode-seg">
+                    {Object.keys(KALLOR).map((k) => <button key={k} className={kalla === k ? 'active' : ''} onClick={() => valjKalla(k)}>{KALLOR[k].namn}</button>)}
+                </div>
+            );
+            const matKnappar = () => (
+                <div className="mode-seg">
+                    {Object.keys(MATERIAL).map((m) => <button key={m} className={mat === m ? 'active' : ''} onClick={() => valjMat(m)}>{MATERIAL[m].namn}</button>)}
+                </div>
+            );
+            const tjocklek = () => <Reglage namn="Tjocklek" enhet={M.enhet} d={M.steg < 1 ? 1 : 0} value={d} min={0} max={M.max} step={M.steg} onChange={andraD} />;
+            const styr = () => (
+                <div className="flex gap-2">
+                    <button className="btn-start flex-1 text-sm" onClick={mat5} disabled={!!matning}>{matning ? 'Mäter …' : `Mät i ${MATTID} s`}</button>
+                    <button className="btn-toggle flex-1 text-sm" onClick={nytt} disabled={!punkter.length}>Rensa</button>
+                </div>
+            );
+            const kryss = () => (
+                <React.Fragment>
+                    <label><input type="checkbox" checked={visa} onChange={() => setVisa(!visa)} /><span>Strålning</span></label>
+                    {!dold && <label><input type="checkbox" checked={visaKurva} onChange={() => setVisaKurva(!visaKurva)} /><span>Beräknad kurva</span></label>}
+                    <label><input type="checkbox" checked={ljud} onChange={() => setLjud(!ljud)} /><span>Ljud</span></label>
+                </React.Fragment>
+            );
 
-            // Huvudloop
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-
-                const st = stateRef.current;
-                st.startTime = performance.now();
-
-                function resize() {
-                    const parent = canvas.parentElement;
-                    const isFs = document.fullscreenElement === parent ||
-                                 document.webkitFullscreenElement === parent;
-                    canvas.width  = parent.clientWidth;
-                    // Fullskärm: fyll hela skärmhöjden i stället för 0,42 × bredden
-                    canvas.height = isFs ? parent.clientHeight
-                                         : Math.round(parent.clientWidth * 0.42);
-                }
-                resize();
-                const ro = new ResizeObserver(resize);
-                ro.observe(canvas.parentElement);
-                document.addEventListener('fullscreenchange', resize);
-                document.addEventListener('webkitfullscreenchange', resize);
-
-                let lastFrame = performance.now();
-
-                function loop(now) {
-                    st.animId = requestAnimationFrame(loop);
-                    const dt = Math.min((now - lastFrame) / 1000, 0.05);
-                    lastFrame = now;
-                    const W = canvas.width;
-                    const H = canvas.height;
-
-                    // ── Geometri ────────────────────────────────────────────────
-                    const srcX     = W * st.srcXFrac;
-                    const srcY     = H * st.srcYFrac;
-                    const stavLen  = Math.max(60, W * 0.14);
-                    const tipX     = srcX + stavLen * 0.4;
-                    const tipR     = Math.max(8, W * 0.018);
-                    const barrierCX = W * st.barrierXFrac;
-                    const barrierY  = H * st.barrierYFrac;
-                    const bs       = BARRIER_STYLE[st.barrier];
-                    const bw       = bs.width * (W / 600);
-                    const barrierL = barrierCX - bw / 2;
-                    const barrierR = barrierCX + bw / 2;
-                    const gmLeft   = W * st.gmLeftFrac;
-                    const gmY      = H * st.gmYFrac;
-
-                    // ── Emittera nya partiklar ──────────────────────────────────
-                    const rate = st.source !== 'none' ? st.activity : 0;
-                    if (rate > 0) {
-                        const interval = 1000 / rate;
-                        const elapsed = now - st.lastEmit;
-                        const count = Math.min(Math.floor(elapsed / interval), 8);
-                        if (count > 0) {
-                            st.lastEmit = now;
-                            for (let i = 0; i < count; i++) {
-                                const angle = (Math.random() - 0.5) * 1.2;
-                                const speed = W * (0.28 + Math.random() * 0.06);
-                                const trans = TRANSMISSION[st.source]?.[st.barrier] ?? 0;
-                                const passRoll = Math.random() < trans;
-                                st.particles.push({
-                                    type: st.source,
-                                    x: tipX,
-                                    y: srcY + (Math.random() - 0.5) * 12,
-                                    vx: Math.cos(angle) * speed,
-                                    vy: Math.sin(angle) * speed,
-                                    alpha: 1,
-                                    passRoll,
-                                    barrierChecked: false,
-                                    absorbed: false,
-                                    registered: false,
-                                });
-                            }
-                        }
-                    }
-
-                    // ── Bakgrundsstrålning (1–3 per 10 sek) ────────────────────
-                    const bgInterval = 3500 + Math.random() * 3000; // varierar lite
-                    if (now - st.lastBg > bgInterval) {
-                        st.lastBg = now + Math.random() * 2000;
-                        // Registrera direkt (bakgrundsstrålning syns ej visuellt)
-                        st.totalCounts++;
-                        setTotalCounts(st.totalCounts);
-                        if (st.soundOn) playPip();
-                        st.flashAlpha = 1;
-                    }
-
-                    // ── Uppdatera partiklar ─────────────────────────────────────
-                    const bH_coll = H * 0.68;
-                    const barrierTop = barrierY - bH_coll / 2;
-                    const barrierBot = barrierY + bH_coll / 2;
-                    const gmH_coll = H * 0.18;
-                    const gmTop_coll = gmY - gmH_coll / 2;
-                    const gmBot_coll = gmY + gmH_coll / 2;
-                    // Hindret blockerar bara om det är mellan preparatet och GM-röret
-                    const barrierActive = st.barrier !== 'none' && barrierCX > tipX && barrierCX < gmLeft;
-                    const remaining = [];
-                    for (const p of st.particles) {
-                        p.x += p.vx * dt;
-                        p.y += p.vy * dt;
-
-                        const inBarrierY = p.y >= barrierTop && p.y <= barrierBot;
-
-                        // Bromsning i hindret (visuell effekt, bara för absorberade)
-                        if (!p.passRoll && p.x >= barrierL && p.x <= barrierR && barrierActive && inBarrierY) {
-                            p.vx *= (1 - dt * 5);
-                        }
-
-                        // Absorberas i hindret?
-                        if (!p.passRoll && !p.absorbed && p.x >= barrierL && barrierActive && inBarrierY) {
-                            p.absorbed = true;
-                            p.alpha = 0.6;
-                        }
-                        if (p.absorbed) {
-                            p.alpha -= dt * 3;
-                            if (p.alpha <= 0) continue; // ta bort
-                        }
-
-                        // Registreras av GM-röret
-                        const inGmY = p.y >= gmTop_coll && p.y <= gmBot_coll;
-                        if (!p.registered && !p.absorbed && p.x >= gmLeft && inGmY) {
-                            p.registered = true;
-                            st.totalCounts++;
-                            setTotalCounts(st.totalCounts);
-                            if (st.soundOn) playPip();
-                            st.flashAlpha = 1;
-                        }
-
-                        // Fade ut utanför skärm
-                        if (p.registered || p.x > W + 20) {
-                            p.alpha -= dt * 4;
-                            if (p.alpha <= 0) continue;
-                        }
-
-                        // Ta bort partiklar som lämnar canvas
-                        if (p.y < -10 || p.y > H + 10) continue;
-
-                        remaining.push(p);
-                    }
-                    st.particles = remaining;
-
-                    // ── Flash-decay ─────────────────────────────────────────────
-                    if (st.flashAlpha > 0) {
-                        st.flashAlpha = Math.max(0, st.flashAlpha - dt * 5);
-                    }
-
-                    // ── CPM beräkning ───────────────────────────────────────────
-                    const elapsedSec = (now - st.startTime) / 1000;
-                    const minutes = elapsedSec / 60;
-                    setElapsed(Math.floor(elapsedSec));
-                    if (minutes > 0) setCpm(Math.round(st.totalCounts / minutes));
-
-                    // ── Rita ────────────────────────────────────────────────────
-                    const ctx2d = canvas.getContext('2d');
-                    drawScene(ctx2d, W, H, st.showParticles ? st.particles : [], st.source, st.barrier, st.flashAlpha, W * st.srcXFrac, H * st.srcYFrac, W * st.gmLeftFrac, H * st.gmYFrac, W * st.barrierXFrac, H * st.barrierYFrac);
-                }
-
-                st.animId = requestAnimationFrame(loop);
-                return () => {
-                    cancelAnimationFrame(st.animId);
-                    ro.disconnect();
-                    document.removeEventListener('fullscreenchange', resize);
-                    document.removeEventListener('webkitfullscreenchange', resize);
-                };
-            }, []);
-
-            // ── Drag-hantering för preparat och GM-rör ──────────────────
-            const getCanvasPos = (e) => {
-                const canvas = canvasRef.current;
-                if (!canvas) return { x: 0, y: 0 };
-                const rect = canvas.getBoundingClientRect();
-                const scaleX = canvas.width / rect.width;
-                return {
-                    x: (e.clientX - rect.left) * scaleX,
-                    y: (e.clientY - rect.top) * (canvas.height / rect.height),
-                };
+            const sceneToggles = () => {
+                if (!togglesOpen) return (
+                    <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                            <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                            <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                        </svg>
+                    </button>
+                );
+                return (
+                    <div className="scene-toggles">
+                        <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                        <div className="st-title">Visa</div>
+                        {kryss()}
+                        {isFullscreen && (
+                            <React.Fragment>
+                                {!uppg && <div className="st-title mt">Strålning</div>}
+                                {!uppg && kallKnappar()}
+                                <div className="st-title mt">Skiva</div>
+                                {matKnappar()}
+                                <div className="st-title mt">Reglage</div>
+                                <div className="st-sliders">{tjocklek()}</div>
+                                <div className="st-actions">{styr()}</div>
+                            </React.Fragment>
+                        )}
+                    </div>
+                );
             };
 
-            const handlePointerDown = (e) => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                const pos = getCanvasPos(e);
-                const st = stateRef.current;
-                const W = canvas.width;
-                const H = canvas.height;
-                const srcX = W * st.srcXFrac;
-                const srcY = H * st.srcYFrac;
-
-                // Preparat-område
-                const stavLen = Math.max(60, W * 0.14);
-                const stavLeft = srcX - stavLen * 0.6;
-                const tipX = srcX + stavLen * 0.4;
-                const stavH = Math.max(8, W * 0.016);
-                if (pos.x >= stavLeft - 10 && pos.x <= tipX + 15 && pos.y >= srcY - stavH * 2 && pos.y <= srcY + stavH * 2) {
-                    st.dragging = 'source';
-                    st.dragOffsetX = pos.x - srcX;
-                    st.dragOffsetY = pos.y - srcY;
-                    canvas.setPointerCapture(e.pointerId);
-                    return;
-                }
-
-                // Hinder-område
-                const barrierCX = W * st.barrierXFrac;
-                const barrierCY = H * st.barrierYFrac;
-                const bs = BARRIER_STYLE[st.barrier];
-                const bw = bs.width * (W / 600);
-                const bH = H * 0.68;
-                if (st.barrier !== 'none' && pos.x >= barrierCX - bw / 2 - 10 && pos.x <= barrierCX + bw / 2 + 10 && pos.y >= barrierCY - bH / 2 - 5 && pos.y <= barrierCY + bH / 2 + 5) {
-                    st.dragging = 'barrier';
-                    st.dragOffsetX = pos.x - barrierCX;
-                    st.dragOffsetY = pos.y - barrierCY;
-                    canvas.setPointerCapture(e.pointerId);
-                    return;
-                }
-
-                // GM-rör-område
-                const gmLeft = W * st.gmLeftFrac;
-                const gmY = H * st.gmYFrac;
-                const gmW = W * 0.28;
-                const gmH = H * 0.18;
-                const gmTop = gmY - gmH / 2;
-                if (pos.x >= gmLeft - 5 && pos.x <= gmLeft + gmW + 5 && pos.y >= gmTop - 5 && pos.y <= gmTop + gmH + 5) {
-                    st.dragging = 'gm';
-                    st.dragOffsetX = pos.x - gmLeft;
-                    st.dragOffsetY = pos.y - gmY;
-                    canvas.setPointerCapture(e.pointerId);
-                    return;
-                }
-            };
-
-            const handlePointerMove = (e) => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                const st = stateRef.current;
-                if (!st.dragging) {
-                    // Ändra cursor om man hovrar över draggbara objekt
-                    const pos = getCanvasPos(e);
-                    const W = canvas.width;
-                    const H = canvas.height;
-                    const srcX = W * st.srcXFrac;
-                    const srcY = H * st.srcYFrac;
-                    const stavLen = Math.max(60, W * 0.14);
-                    const stavLeft = srcX - stavLen * 0.6;
-                    const tipX = srcX + stavLen * 0.4;
-                    const stavH = Math.max(8, W * 0.016);
-                    const gmLeft = W * st.gmLeftFrac;
-                    const gmY = H * st.gmYFrac;
-                    const gmW = W * 0.28;
-                    const gmH = H * 0.18;
-                    const gmTop = gmY - gmH / 2;
-                    const barrierCX = W * st.barrierXFrac;
-                    const barrierCY = H * st.barrierYFrac;
-                    const bs = BARRIER_STYLE[st.barrier];
-                    const bw = bs.width * (W / 600);
-                    const bH = H * 0.68;
-                    const overSource = pos.x >= stavLeft - 10 && pos.x <= tipX + 15 && pos.y >= srcY - stavH * 2 && pos.y <= srcY + stavH * 2;
-                    const overGm = pos.x >= gmLeft - 5 && pos.x <= gmLeft + gmW + 5 && pos.y >= gmTop - 5 && pos.y <= gmTop + gmH + 5;
-                    const overBarrier = st.barrier !== 'none' && pos.x >= barrierCX - bw / 2 - 10 && pos.x <= barrierCX + bw / 2 + 10 && pos.y >= barrierCY - bH / 2 - 5 && pos.y <= barrierCY + bH / 2 + 5;
-                    canvas.style.cursor = (overSource || overGm || overBarrier) ? 'grab' : 'default';
-                    return;
-                }
-                canvas.style.cursor = 'grabbing';
-                const pos = getCanvasPos(e);
-                const W = canvas.width;
-                const H = canvas.height;
-                if (st.dragging === 'source') {
-                    let newX = (pos.x - st.dragOffsetX) / W;
-                    let newY = (pos.y - st.dragOffsetY) / H;
-                    st.srcXFrac = Math.max(0.02, Math.min(0.98, newX));
-                    st.srcYFrac = Math.max(0.05, Math.min(0.95, newY));
-                } else if (st.dragging === 'barrier') {
-                    let newX = (pos.x - st.dragOffsetX) / W;
-                    let newY = (pos.y - st.dragOffsetY) / H;
-                    st.barrierXFrac = Math.max(0.02, Math.min(0.98, newX));
-                    st.barrierYFrac = Math.max(0.05, Math.min(0.95, newY));
-                } else if (st.dragging === 'gm') {
-                    let newX = (pos.x - st.dragOffsetX) / W;
-                    let newY = (pos.y - st.dragOffsetY) / H;
-                    st.gmLeftFrac = Math.max(0.02, Math.min(0.98, newX));
-                    st.gmYFrac = Math.max(0.05, Math.min(0.95, newY));
-                }
-            };
-
-            const handlePointerUp = (e) => {
-                const st = stateRef.current;
-                st.dragging = null;
-                if (canvasRef.current) canvasRef.current.style.cursor = 'default';
-            };
-
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                canvas.addEventListener('pointerdown', handlePointerDown);
-                canvas.addEventListener('pointermove', handlePointerMove);
-                canvas.addEventListener('pointerup', handlePointerUp);
-                return () => {
-                    canvas.removeEventListener('pointerdown', handlePointerDown);
-                    canvas.removeEventListener('pointermove', handlePointerMove);
-                    canvas.removeEventListener('pointerup', handlePointerUp);
-                };
-            }, []);
-
-            const resetCounter = () => {
-                const st = stateRef.current;
-                st.totalCounts = 0;
-                st.startTime = performance.now();
-                setTotalCounts(0);
-                setCpm(0);
-                setElapsed(0);
-            };
-
-            const handleSource = (s) => setSourceState(s);
-            const handleBarrier = (b) => setBarrierState(b);
-            const toggleSound = () => setSoundOnState(v => !v);
-
-            // Etiketter
-            const sourceLabels = {
-                none:  'Ingen källa',
-                alpha: 'Alfastrålare (α)',
-                beta:  'Betastrålare (β)',
-                gamma: 'Gammastrålare (γ)',
-            };
-            const barrierLabels = {
-                none:      'Inget hinder',
-                textile:   'Textil',
-                aluminum:  'Tunn aluminium',
-                thinlead:  'Tunn bly',
-                thicklead: 'Tjock bly',
-            };
-
-            // Förklaringstext baserad på val
-            const getExplanation = () => {
-                if (source === 'none') return 'Välj en strålkälla för att starta simuleringen. Bakgrundsstrålning registreras alltid av GM-röret.';
-                const trans = TRANSMISSION[source]?.[barrier] ?? 0;
-                const pct = Math.round(trans * 100);
-                if (source === 'alpha') {
-                    if (barrier === 'none') return 'Alfapartiklar (heliumkärnor, laddning +2) är tunga och joniserande. Utan hinder når nästan alla GM-röret. Räckvidd i luft: bara några centimeter.';
-                    if (window.I18N && I18N.nb) return I18N.t('Alfapartiklar stoppas effektivt av {hinder}. Alfastrålning kan stoppas av ett papper eller av huden. Det är intern exponering som är farlig. Genomtränglighet: {pct} %.', { hinder: I18N.t(barrierLabels[barrier]).toLowerCase(), pct });
-                    return `Alfapartiklar stoppas effektivt av ${barrierLabels[barrier].toLowerCase()}. Alfastrålning kan stoppas av ett papper eller av huden. Det är intern exponering som är farlig. Genomtränglighet: ${pct} %.`;
-                }
-                if (source === 'beta') {
-                    if (barrier === 'none') return 'Betapartiklar (elektroner, laddning −1) är lättare och snabbare än alfapartiklar. Räckvidd i luft: upp till några meter.';
-                    if (barrier === 'textile') return window.I18N ? I18N.t('Betastrålning passerar nästan obehindrat genom textil ({pct} % transmission). Klädsel skyddar knappt mot beta.', { pct }) : `Betastrålning passerar nästan obehindrat genom textil (${pct} % transmission). Klädsel skyddar knappt mot beta.`;
-                    if (window.I18N && I18N.nb) return I18N.t('Betapartiklar absorberas helt i {hinder}. Aluminium på några millimeter räcker för att stoppa de flesta betapartiklar. Genomtränglighet: {pct} %.', { hinder: I18N.t(barrierLabels[barrier]).toLowerCase(), pct });
-                    return `Betapartiklar absorberas helt i ${barrierLabels[barrier].toLowerCase()}. Aluminium på några millimeter räcker för att stoppa de flesta betapartiklar. Genomtränglighet: ${pct} %.`;
-                }
-                if (source === 'gamma') {
-                    if (barrier === 'none') return 'Gammastrålning är elektromagnetisk strålning (fotoner) med mycket hög energi. Den har ingen elektrisk laddning och är svår att stoppa.';
-                    if ((barrier === 'textile' || barrier === 'aluminum') && window.I18N && I18N.nb) return I18N.t('Gammastrålning passerar nästan opåverkat genom {hinder} ({pct} % transmission). Det krävs täta, tunga material som bly eller betong.', { hinder: I18N.t(barrierLabels[barrier]).toLowerCase(), pct });
-                    if (barrier === 'textile' || barrier === 'aluminum') return `Gammastrålning passerar nästan opåverkat genom ${barrierLabels[barrier].toLowerCase()} (${pct} % transmission). Det krävs täta, tunga material som bly eller betong.`;
-                    if (barrier === 'thinlead') return window.I18N ? I18N.t('Tunn bly minskar gammastrålningen kraftigt, till {pct} % transmission. Bly är effektivt på grund av sin höga atomvikt och densitet: elektronerna i blyatomerna växelverkar med fotonerna.', { pct }) : `Tunn bly minskar gammastrålningen kraftigt, till ${pct} % transmission. Bly är effektivt på grund av sin höga atomvikt och densitet: elektronerna i blyatomerna växelverkar med fotonerna.`;
-                    return window.I18N ? I18N.t('Tjock bly absorberar nästan all gammastrålning ({pct} % transmission kvarstår). Tjockt bly eller betong används som strålskärm runt reaktorer och röntgenrum.', { pct }) : `Tjock bly absorberar nästan all gammastrålning (${pct} % transmission kvarstår). Tjockt bly eller betong används som strålskärm runt reaktorer och röntgenrum.`;
-                }
-                return '';
-            };
+            const T = kalla ? andel(kalla, mat, d * M.mm) : 1;
+            const text = dold ? 'Pröva papper, aluminium och bly. Vilken strålning är det?'
+                : svar ? svar.text
+                : r / CM >= KALLOR[kalla].luft ? 'Alfastrålning når bara några centimeter i luft. Dra GM-röret närmare källan.'
+                : kalla === 'alfa' && d > 0 ? 'All alfastrålning stannar i skivan. Räknaren visar bara bakgrundsstrålning.'
+                : kalla === 'beta' && T === 0 ? 'Skivan är tjockare än betastrålningens räckvidd. Räknaren visar bara bakgrundsstrålning.'
+                : kalla === 'gamma' && mat === 'bly' ? 'Varje gång blyet blir 5,5 mm tjockare halveras strålningen som går igenom. Den blir aldrig helt noll.'
+                : 'Ändra tjockleken och mät igen. Du kan också dra i skivan och i GM-röret.';
 
             return (
-                <div className="min-h-screen" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                    <div className="mx-auto px-4 py-8" style={{ maxWidth: '1100px' }}>
-
-                        {/* Breadcrumb */}
-                        <div className="breadcrumb mb-4">
-                            <a href="index.html">Hem</a> / <a href="fysik1.html">Fysik nivå 1</a> / Strålnings genomtränglighet
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-7xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-9.5">Fysik nivå 1</a> / Strålningens genomtränglighet
                         </div>
-
-                        {/* Rubrik */}
-                        <h1 className="text-3xl md:text-4xl font-bold mb-1 glow-text">
-                            Strålnings genomtränglighet
-                        </h1>
-                        <p className="mb-6 text-sm md:text-base max-w-3xl leading-relaxed" style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>
-                            Undersök hur alfa-, beta- och gammastrålning passerar genom olika material. Dra preparatet,
-                            hindret och GM-röret i scenen; räknaren registrerar de partiklar som tar sig igenom.
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Strålningens genomtränglighet</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
+                            Hur mycket papper, aluminium eller bly behövs för att stoppa strålningen? Välj strålning och skiva.
+                            Mät sedan med GM-röret för olika tjocklek och se punkterna i diagrammet.
                         </p>
 
-                        {/* Canvas + sidopanel */}
-                        <div className="str-layout" style={{ display: 'flex', gap: '1rem', marginBottom: '1rem', alignItems: 'flex-start' }}>
-                            {/* Canvas-kort + GM-räknare */}
-                            <div style={{ flex: '1 1 0', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                            <div className="glass-card rounded-2xl p-4">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}
-                                     style={{ width: '100%', userSelect: 'none', boxShadow: 'none' }}>
-                                    <canvas ref={canvasRef} style={{ width: '100%' }} />
-                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                            title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen L={L} vb={isFullscreen && togglesOpen && !L.mobil ? 1190 : 0} kalla={kalla} dold={dold} mat={mat} d={d} r={r} px={px} matning={matning}
+                                          visa={visa} takt={takt} punkter={punkter} R0={R0} visaKurva={visaKurva && !dold} onTraff={traff} svgRef={svgRef} down={down} />
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
                                             </svg>
                                         ) : (
                                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
                                             </svg>
                                         )}
                                     </button>
-                                    {/* Inställningsrutan uppe till höger: visningsval alltid, och i
-                                        fullskärm dessutom strålkälla, hinder, aktivitetsreglaget och
-                                        GM-avläsningen (placeringsregeln: allt i EN hopfällbar ruta,
-                                        ingenting ovanpå scenen). I normalläget bor de i sidopanelen. */}
-                                    {!togglesOpen ? (
-                                        <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                                aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                 strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                                <line x1="4" y1="8" x2="20" y2="8" />
-                                                <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                                <line x1="4" y1="16" x2="20" y2="16" />
-                                                <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
-                                            </svg>
-                                        </button>
-                                    ) : (
-                                    <div className="scene-toggles">
-                                        <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                                aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                 strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                                <path d="M6 12h12" />
-                                            </svg>
-                                        </button>
-                                        <div className="st-title">Visning</div>
-                                        <label>
-                                            <input
-                                                type="checkbox"
-                                                checked={showParticles}
-                                                onChange={() => setShowParticles(v => !v)}
-                                            />
-                                            <span>Visa partiklar</span>
-                                        </label>
-                                        <label>
-                                            <input
-                                                type="checkbox"
-                                                checked={soundOn}
-                                                onChange={toggleSound}
-                                            />
-                                            <span>Ljud</span>
-                                        </label>
-                                        {isFullscreen && (
-                                            <React.Fragment>
-                                                <div className="st-title" style={{ marginTop: 8 }}>Strålkälla</div>
-                                                {Object.entries(sourceLabels).map(([key, label]) => (
-                                                    <label key={key}>
-                                                        <input type="radio" name="fsSource" checked={source === key}
-                                                               onChange={() => handleSource(key)} />
-                                                        <span>{label}</span>
-                                                    </label>
-                                                ))}
-                                                <div className="st-title" style={{ marginTop: 8 }}>Hinder</div>
-                                                {Object.entries(barrierLabels).map(([key, label]) => (
-                                                    <label key={key}>
-                                                        <input type="radio" name="fsBarrier" checked={barrier === key}
-                                                               onChange={() => handleBarrier(key)} />
-                                                        <span>{label}</span>
-                                                    </label>
-                                                ))}
-                                                <div className="st-title" style={{ marginTop: 8 }}>Reglage</div>
-                                                <div className="st-sliders">
-                                                    <div className="st-slider">
-                                                        <div className="st-slider-top">
-                                                            <span>Aktivitet</span>
-                                                            <span style={{ fontWeight: 600 }}>{activity} Bq</span>
-                                                        </div>
-                                                        <input
-                                                            type="range"
-                                                            min="5"
-                                                            max="300"
-                                                            step="5"
-                                                            value={activity}
-                                                            onChange={(e) => setActivity(parseInt(e.target.value))}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="st-title" style={{ marginTop: 8 }}>GM-räknare</div>
-                                                <div className="st-readout">
-                                                    <div>
-                                                        <span>Registreringar</span>
-                                                        <span className="st-val">{String(totalCounts).padStart(5, '0')}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span>Räkningar/min</span>
-                                                        <span className="st-val">{String(cpm).padStart(4, '0')}</span>
-                                                    </div>
-                                                    <div>
-                                                        <span>Tid</span>
-                                                        <span className="st-val">{elapsed} s</span>
-                                                    </div>
-                                                </div>
-                                                <div className="st-actions">
-                                                    <button className="btn-toggle" onClick={resetCounter}>Nollställ räknaren</button>
-                                                </div>
-                                            </React.Fragment>
-                                        )}
-                                    </div>
-                                    )}
                                 </div>
+                                <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)', minHeight: '2.6em' }}>{text}</p>
                             </div>
 
-                            {/* GM-räknare: instrumentpanel med mörkt displayfönster */}
-                            <div className="gm-panel">
-                                <span className="gm-name">GM-räknare</span>
-                                <div className="gm-field">
-                                    <span className="gm-lbl">Registreringar</span>
-                                    <div className="gm-display text-2xl font-bold px-4 py-1 min-w-[96px] text-center">
-                                        {String(totalCounts).padStart(5, '0')}
-                                    </div>
+                            <div className="rn-panel">
+                                {!isFullscreen && <div className="glass-card rounded-xl p-3 mb-3">
+                                    {!uppg && <div className="flbl mb-2" style={{ textAlign: 'left' }}>Strålning</div>}
+                                    {!uppg && kallKnappar()}
+                                    <div className={'flbl mb-2' + (uppg ? '' : ' mt-3')} style={{ textAlign: 'left' }}>Skiva</div>
+                                    {matKnappar()}
+                                    <div className="mt-3">{tjocklek()}</div>
+                                    <div className="mt-2">{styr()}</div>
+                                </div>}
+                                <div className="glass-card rounded-xl p-3 mb-3">
+                                    <div className="font-semibold mb-1" style={{ color: 'var(--lab-ink)' }}>Vilken strålning är det?</div>
+                                    <p className="text-sm mb-3" style={{ color: 'var(--lab-ink-soft)' }}>Undersök ett okänt preparat med de tre materialen.</p>
+                                    {dold && <div className="flex gap-2 mb-3">
+                                        {Object.keys(KALLOR).map((k) => <button key={k} className="btn-toggle flex-1 text-sm" onClick={() => svara(k)}>{KALLOR[k].namn}</button>)}
+                                    </div>}
+                                    {svar && <div className={'resultat pl-3 mb-3 text-sm' + (svar.ratt ? ' ratt' : '')} style={{ color: 'var(--lab-ink)' }}>{svar.text}</div>}
+                                    {(!uppg || svar) && <button className="btn-start text-sm" onClick={startaGissa}>{uppg ? 'Nytt preparat' : 'Ge mig ett preparat'}</button>}
+                                    {uppg && <button className={'btn-toggle text-sm' + (svar ? ' ml-2' : '')} onClick={avsluta}>Avsluta</button>}
+                                    {poang.totalt > 0 && <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} rätt av {poang.totalt}</p>}
                                 </div>
-                                <div className="gm-field">
-                                    <span className="gm-lbl">Räkningar/min</span>
-                                    <div className="gm-display text-xl font-bold px-3 py-1 min-w-[76px] text-center">
-                                        {String(cpm).padStart(4, '0')}
-                                    </div>
-                                </div>
-                                <div className="gm-field">
-                                    <span className="gm-lbl">Tid (s)</span>
-                                    <div className="gm-display text-xl font-bold px-3 py-1 min-w-[60px] text-center">
-                                        {elapsed}
-                                    </div>
-                                </div>
-                                <button className="gm-reset" onClick={resetCounter}>Nollställ</button>
                             </div>
-                            </div>
+                        </main>
 
-                            {/* Kontrollpanel till höger */}
-                            <div className="str-side" style={{ width: '220px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                                {/* Strålkälla */}
-                                <div className="glass-card-light rounded-xl p-3" style={{ flex: '0 0 auto' }}>
-                                    <h2 className="text-sm font-semibold mb-2">Strålkälla</h2>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                                        {Object.entries(sourceLabels).map(([key, label]) => (
-                                            <button
-                                                key={key}
-                                                className={`tab-btn${source === key ? ' active' : ''}`}
-                                                onClick={() => handleSource(key)}
-                                                style={{ width: '100%', textAlign: 'left', fontSize: '0.8rem', padding: '0.4rem 0.7rem' }}
-                                            >
-                                                {key !== 'none' && (
-                                                    <span className="legend-dot" style={{ background: PARTICLE_COLOR[key], width: 10, height: 10 }} />
-                                                )}
-                                                {label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    {source !== 'none' && (
-                                        <div className="mt-2 text-xs" style={{ color: 'var(--lab-ink-soft, #3f4a5c)', lineHeight: 1.3 }}>
-                                            {source === 'alpha' && 'Heliumkärna, laddning +2'}
-                                            {source === 'beta'  && 'Elektron, laddning −1'}
-                                            {source === 'gamma' && 'Foton, oladdad'}
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Hinder */}
-                                <div className="glass-card-light rounded-xl p-3" style={{ flex: '0 0 auto' }}>
-                                    <h2 className="text-sm font-semibold mb-2">Hinder</h2>
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
-                                        {Object.entries(barrierLabels).map(([key, label]) => (
-                                            <button
-                                                key={key}
-                                                className={`tab-btn${barrier === key ? ' active' : ''}`}
-                                                onClick={() => handleBarrier(key)}
-                                                style={{ width: '100%', textAlign: 'left', fontSize: '0.8rem', padding: '0.4rem 0.7rem' }}
-                                            >
-                                                {label}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    {source !== 'none' && (
-                                        <div className="mt-2">
-                                            <div className="flex justify-between text-xs mb-1" style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>
-                                                <span>Genomtränglighet</span>
-                                                <span className="font-semibold" style={{
-                                                    color: TRANSMISSION[source]?.[barrier] > 0.5 ? '#2e7d4f' :
-                                                           TRANSMISSION[source]?.[barrier] > 0.05 ? '#a85a1a' : '#c8324a'
-                                                }}>
-                                                    {Math.round((TRANSMISSION[source]?.[barrier] ?? 0) * 100)}&nbsp;%
-                                                </span>
-                                            </div>
-                                            <div className="w-full rounded-full h-2" style={{ background: 'var(--lab-bg-panel, #ffffff)', border: '1px solid var(--lab-line-strong, rgba(15,22,32,0.28))', boxSizing: 'content-box' }}>
-                                                <div
-                                                    className="h-2 rounded-full"
-                                                    style={{
-                                                        width: `${(TRANSMISSION[source]?.[barrier] ?? 0) * 100}%`,
-                                                        background: TRANSMISSION[source]?.[barrier] > 0.5 ? '#2e7d4f' :
-                                                                    TRANSMISSION[source]?.[barrier] > 0.05 ? '#a85a1a' : '#c8324a',
-                                                        transition: 'width 0.5s ease',
-                                                    }}
-                                                />
-                                            </div>
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Aktivitet */}
-                                <div className="glass-card-light rounded-xl p-3" style={{ flex: '0 0 auto' }}>
-                                    <h2 className="text-sm font-semibold mb-2">Aktivitet</h2>
-                                    <input
-                                        type="range"
-                                        min="5"
-                                        max="300"
-                                        step="5"
-                                        value={activity}
-                                        onChange={(e) => setActivity(parseInt(e.target.value))}
-                                        style={{ width: '100%', accentColor: 'var(--lab-accent, #c8324a)', cursor: 'pointer' }}
-                                    />
-                                    <div className="text-xs text-center mt-1" style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>
-                                        {activity} Bq
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Genomtränglighets-matris */}
-                        <div className="glass-card rounded-2xl p-4 mb-4">
-                            <h2 className="text-sm font-semibold mb-3">Genomtränglighet: översikt</h2>
-                            <div className="overflow-x-auto">
-                                <table className="perm-table" style={{ width: '100%', borderCollapse: 'separate', borderSpacing: '4px', fontSize: '0.82rem', fontFamily: 'Poppins, sans-serif' }}>
-                                    <thead>
-                                        <tr>
-                                            <th style={{ textAlign: 'left', color: 'var(--lab-ink-muted)', padding: '4px 8px', fontWeight: 600 }}>Strålning</th>
-                                            {Object.entries(barrierLabels).filter(([k]) => k !== 'none').map(([k, l]) => (
-                                                <th key={k} style={{ color: 'var(--lab-ink-muted)', padding: '4px 8px', fontWeight: 600, textAlign: 'center' }}>{l}</th>
-                                            ))}
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        {[
-                                            { key: 'alpha', label: 'Alfa (α)' },
-                                            { key: 'beta',  label: 'Beta (β)' },
-                                            { key: 'gamma', label: 'Gamma (γ)' },
-                                        ].map(row => (
-                                            <tr key={row.key}>
-                                                <td style={{ color: LABEL_COLOR[row.key], padding: '5px 8px', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                                                    <span className="legend-dot" style={{ background: PARTICLE_COLOR[row.key], width: 10, height: 10, marginRight: 6, verticalAlign: 'middle' }} />
-                                                    {row.label}
-                                                </td>
-                                                {['textile','aluminum','thinlead','thicklead'].map(b => {
-                                                    const t = TRANSMISSION[row.key][b];
-                                                    const cls = t > 0.5 ? 'perm-pass' : t > 0.05 ? 'perm-part' : 'perm-stop';
-                                                    const sym = t > 0.5 ? 'Passerar' : t > 0.05 ? 'Delvis' : 'Stoppas';
-                                                    return (
-                                                        <td key={b} className={`perm-cell ${cls}`}>
-                                                            {sym}
-                                                        </td>
-                                                    );
-                                                })}
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        {/* Förklaringsruta */}
-                        <div className="glass-card rounded-2xl p-5 mb-6">
-                            <h2 className="text-base font-semibold mb-3">Fysiken bakom genomtränglighet</h2>
-                            <div className="explanation-box mb-3">
-                                {getExplanation()}
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                                <div className="glass-card-light rounded-xl p-3">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="legend-dot" style={{ background: PARTICLE_COLOR.alpha }} />
-                                        <span className="font-semibold" style={{ color: LABEL_COLOR.alpha }}>Alfastrålning (α)</span>
-                                    </div>
-                                    <p style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>Helium-4-kärna (2 protoner och 2 neutroner). Stor massa, hög jonisationsförmåga, kort räckvidd. Stoppas av några centimeter luft eller ett papper.</p>
-                                </div>
-                                <div className="glass-card-light rounded-xl p-3">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="legend-dot" style={{ background: PARTICLE_COLOR.beta }} />
-                                        <span className="font-semibold" style={{ color: LABEL_COLOR.beta }}>Betastrålning (β)</span>
-                                    </div>
-                                    <p style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>Elektron eller positron med hög hastighet. Större räckvidd än alfa, men stoppas av några millimeter aluminium eller plast.</p>
-                                </div>
-                                <div className="glass-card-light rounded-xl p-3">
-                                    <div className="flex items-center gap-2 mb-2">
-                                        <span className="legend-dot" style={{ background: PARTICLE_COLOR.gamma }} />
-                                        <span className="font-semibold" style={{ color: LABEL_COLOR.gamma }}>Gammastrålning (γ)</span>
-                                    </div>
-                                    <p style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>Elektromagnetisk strålning (fotoner). Ingen massa och ingen laddning, och därför extremt genomträngande. Kräver tjockt bly eller betong för avskärmning.</p>
-                                </div>
-                            </div>
-                            <div className="explanation-box mt-3">
-                                <strong>Bakgrundsstrålning:</strong> Det finns alltid en liten mängd naturlig joniserande strålning från marken, byggnadsmaterial och kosmisk strålning. GM-röret registrerar cirka 1–3 impulser per 10 sekunder oavsett hinder. Det syns i räknaren även utan strålkälla.
-                            </div>
-                        </div>
-
+                        <details className="glass-card rounded-xl p-4 mt-6">
+                            <summary className="accordion-head"><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”Skivan blir radioaktiv av strålningen.”</strong> Nej. Strålningen lämnar sin energi i skivan, men skivans atomkärnor ändras inte.</li>
+                                <li><strong>”Tjockt bly stoppar all gammastrålning.”</strong> Nej, men för varje halveringstjocklek går bara hälften så mycket igenom. Efter tio är det en tusendel.</li>
+                                <li><strong>”Alfastrålning är ofarlig, eftersom papper stoppar den.”</strong> Bara så länge preparatet är utanför kroppen. Inne i kroppen är den mycket skadlig.</li>
+                            </ul>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Simuleringen räknar med alfastrålning från americium‑241, betastrålning från strontium‑90 och gammastrålning från cesium‑137.
+                                Ett verkligt GM-rör registrerar bara en liten del av gammastrålningen som träffar det. Det bortser simuleringen från.
+                            </p>
+                        </details>
                     </div>
                 </div>
             );
-        }
+        };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

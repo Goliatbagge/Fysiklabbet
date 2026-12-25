@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Arkimedes princip — Fysiklabbet</title>
-    <meta name="description" content="Sänk en sten med dynamometer i ett bräddkärl — tyngdminskningen är exakt lika stor som det undanträngda vattnets tyngd. Arkimedes princip som labbförsök.">
+    <meta name="description" content="Sänk ned en sten i vatten och mät lyftkraften med en dynamometer. Jämför med tyngden av vattnet som stenen tränger undan.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-arkimedes.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Arkimedes princip — Fysik nivå 1">
-    <meta property="og:description" content="Sänk en sten med dynamometer i ett bräddkärl — tyngdminskningen är exakt lika stor som det undanträngda vattnets tyngd.">
+    <meta property="og:description" content="Sänk ned en sten i vatten och mät lyftkraften med en dynamometer. Jämför med tyngden av vattnet som stenen tränger undan.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-arkimedes.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Arkimedes princip — Fysik nivå 1">
-    <meta name="twitter:description" content="Sänk en sten med dynamometer i ett bräddkärl — tyngdminskningen är exakt lika stor som det undanträngda vattnets tyngd.">
+    <meta name="twitter:description" content="Sänk ned en sten i vatten och mät lyftkraften med en dynamometer. Jämför med tyngden av vattnet som stenen tränger undan.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -35,6 +35,11 @@
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
         .dark-container { background: transparent; }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .glass-card {
             background: var(--lab-bg, #f3eee4);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
@@ -74,7 +79,16 @@
 
         /* ── Scen ── */
         .scene-wrap { user-select: none; -webkit-user-select: none; }
-        .scene-wrap > svg { width: 100%; height: auto; display: block; touch-action: none; }
+        .scene-wrap > svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+        .diagram-smal { display: block; width: 100%; max-height: 360px; margin-top: 10px;
+            background: rgba(246,242,234,0.7); border: 1px solid var(--lab-line, rgba(15,22,32,0.14)); border-radius: 6px; }
+        /* I mobil helskärm: aldrig högre än ytan under den fastnålade scenen */
+        .scene-toggles .diagram-smal { max-height: max(230px, min(300px, calc(100vh - 540px))); margin-top: 0; }
+        /* Mobil: formeln står alltid på en rad */
+        @media (max-width: 600px) {
+            .fkort { flex-wrap: nowrap !important; gap: 6px !important; }
+            .fkort .text-xs { font-size: 10px !important; letter-spacing: 0.02em !important; line-height: 1.25; max-width: 86px; }
+        }
         body.lab-sim .scene-wrap:fullscreen {
             display: flex !important; align-items: center; justify-content: center;
         }
@@ -255,9 +269,9 @@
         const BK_MAXH = 56;                 // px vattenhöjd vid 1 000 cm³
         const STREAM_X = 574;               // var strålen landar i bägaren
 
-        // Kraftfärger — samma som teorigenomgångens figurer (fy1-5.5/5.6)
-        const COL_FL = '#d12f2f';   // lyftkraft
-        const COL_FG = '#6d4ca8';   // tyngdkraft
+        // Kraftfärger — samma som i genomgångarnas figurer
+        const COL_FL = '#7c3aed';   // lyftkraft
+        const COL_FG = '#c0392b';   // tyngdkraft
         const COL_FS = '#2563c9';   // spännkraft (dynamometern)
         const WATER_FILL = 'rgba(127,180,212,0.45)';
         const WATER_LINE = '#5b86a8';
@@ -294,21 +308,23 @@
 
         // Skalenlig kraftpil: skaftet slutar vid pilhuvudets BAS, butt-ändar.
         // labelSide −1 lägger etiketten till vänster om pilen (fri yta).
-        function ForceArrow({ xPx, fromPy, lenPy, dir, color, sub, value, showValue, dot, labelSide = 1 }) {
+        function ForceArrow({ xPx, fromPy, lenPy, dir, color, sub, value, showValue, dot, labelSide = 1, fs = 14.5, fsSub = 10.5, paBanken }) {
             if (lenPy < 3) return null;
             const HEAD = Math.max(9, Math.min(13, lenPy * 0.5));
             const HALF = HEAD * 0.62;
             const tipPy = fromPy + dir * lenPy;
             const basePy = tipPy - dir * HEAD;
-            const labelPy = tipPy + dir * 14 + (dir > 0 ? 4 : 0);
+            const labelPy0 = tipPy + dir * 14 + (dir > 0 ? 4 : 0);
+            // På mobilen flyttas etiketten till bänkskivan i stället för att ligga på glasbotten
+            const labelPy = paBanken && labelPy0 > 500 && labelPy0 < 540 ? 540 : labelPy0;
             return (
                 <g>
                     {dot && <circle cx={xPx} cy={fromPy} r="2.6" fill={color} />}
                     <line x1={xPx} y1={fromPy} x2={xPx} y2={basePy} stroke={color} strokeWidth="3.4" strokeLinecap="butt" />
                     <polygon points={`${xPx - HALF},${basePy} ${xPx},${tipPy} ${xPx + HALF},${basePy}`} fill={color} />
-                    <text x={xPx + labelSide * 8} y={labelPy} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize="14.5" fill={color}>
+                    <text x={xPx + labelSide * 8} y={labelPy} textAnchor={labelSide > 0 ? 'start' : 'end'} fontSize={fs} fill={color}>
                         <tspan fontStyle="italic">F</tspan>
-                        <tspan fontSize="10.5" dy="3">{sub}</tspan>
+                        <tspan fontSize={fsSub} dy="3">{sub}</tspan>
                         {showValue && <tspan dy="-3">{' = ' + fmtN(value) + ' N'}</tspan>}
                     </text>
                 </g>
@@ -352,6 +368,15 @@
             const [showFS, setShowFS] = useState(false);
             const [showValues, setShowValues] = useState(false);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            // Mobil: scenen beskärs till det viktiga och texten görs större
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
+            const fz = (bred, mobil) => (smal ? mobil : bred);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [, setTick] = useState(0);
 
@@ -555,6 +580,8 @@
             // ── Dynamometerns skala ──
             // Skalan ligger HELT INUTI kroppen (x 402–438): siffror t.o.m. x 412,
             // streck 413,5–420, mätfönster från 421.
+            // På mobilen står siffrorna till vänster om kroppen, så att de blir läsbara.
+            const stangX = smal ? 274 : 150;
             const dynTicks = [];
             for (let f = 0; f <= DYN_MAX; f += 5) {
                 const y = slotTop + (f / DYN_MAX) * 94;
@@ -562,7 +589,7 @@
                 dynTicks.push(
                     <g key={'dt' + f}>
                         <line x1={major ? 413.5 : 416} y1={y} x2={420} y2={y} stroke="rgba(15,22,32,0.5)" strokeWidth={major ? 1.1 : 0.7} />
-                        {major && <text x={412} y={y + 2.5} textAnchor="end" fontSize="6.8" fill={INK_SOFT}>{f}</text>}
+                        {major && <text x={fz(412, 398)} y={y + fz(2.5, 4.6)} textAnchor="end" fontSize={fz(6.8, 13)} fill={INK_SOFT}>{f}</text>}
                     </g>
                 );
             }
@@ -581,44 +608,25 @@
             const hFGb = FG * bs, hFLb = FL * bs;
             const b1x = 718, b1w = 44, b2x = 812, b2w = 44;
 
-            const renderScene = () => (
-                <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet"
-                    role="img" aria-label="Ett bräddkärl med vatten på en labbänk. En sten hänger i en dynamometer på ett stativ och kan sänkas ner i vattnet; undanträngt vatten rinner genom pipen ner i en bägare som står på en digital våg. Till höger jämför två staplar kraften på stenen med det undanträngda vattnets tyngd.">
-                    <defs>
-                        <clipPath id="tankClip">
-                            <rect x={TANK_IL} y={TANK_TOP} width={TANK_IR - TANK_IL} height={TANK_FLOOR - TANK_TOP} />
-                        </clipPath>
-                        <clipPath id="beakerClip">
-                            <rect x={BK_IL} y={BK_RIM} width={BK_IR - BK_IL} height={BK_FLOOR - BK_RIM} />
-                        </clipPath>
-                    </defs>
-
-                    {/* Labbänk: skiva + ben */}
-                    <g pointerEvents="none">
-                        <rect x="20" y={BENCH_Y} width="860" height="28" fill="#dbc79e" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
-                        <line x1="20" y1={BENCH_Y + 7} x2="880" y2={BENCH_Y + 7} stroke="rgba(15,22,32,0.16)" strokeWidth="1" />
-                        <rect x="70" y="548" width="26" height="74" fill="#cdb890" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
-                        <rect x="804" y="548" width="26" height="74" fill="#cdb890" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
-                    </g>
-
-                    {/* Kraftbalansen (bakgrundspanel till höger) */}
+            // Kraftbalansen: till höger i scenen, på mobilen i en egen bild under
+            const kraftbalans = () => (
                     <g pointerEvents="none">
                         {/* Rubriken ligger under visningsrutans overlay-zon (uppe till
                             höger) — flytta den inte över y ≈ 240 utan att prova smala
                             desktopbredder. I fullskärm är rutan högre (reglagen bor i
                             den) och når ned hit — då göms rubriken medan rutan är
                             öppen, i stället för att två saker ligger på varandra. */}
-                        {!(isFullscreen && togglesOpen) && (
+                        {(smal || !(isFullscreen && togglesOpen)) && (
                             <React.Fragment>
                                 <text x="787" y="248" textAnchor="middle" fontSize="11" fontWeight="600"
                                     letterSpacing="0.08em" fill={INK_SOFT}>KRAFTBALANSEN</text>
-                                <text x="787" y="262" textAnchor="middle" fontSize="9.5" fill={INK_MUTED}>tyngd i newton — samma skala</text>
+                                <text x="787" y="263" textAnchor="middle" fontSize="11" fill={INK_SOFT}>i newton, samma skala</text>
                             </React.Fragment>
                         )}
                         {/* Stapel 1: krafterna på stenen (F_L nederst, F_S överst) */}
                         {hFLb > 1 && (
                             <rect x={b1x} y={balBase - hFLb} width={b1w} height={hFLb}
-                                fill="rgba(209,47,47,0.18)" stroke={COL_FL} strokeWidth="1.6" />
+                                fill="rgba(124,58,237,0.18)" stroke={COL_FL} strokeWidth="1.6" />
                         )}
                         {hFGb - hFLb > 1 && (
                             <rect x={b1x} y={balBase - hFGb} width={b1w} height={hFGb - hFLb}
@@ -642,14 +650,14 @@
                         <text x="698" y={balBase - hFGb / 2} textAnchor="end" fontSize="12.5" fill={COL_FG}>
                             <tspan fontStyle="italic">F</tspan><tspan fontSize="9.5" dy="2.5">G</tspan>
                         </text>
-                        <text x="698" y={balBase - hFGb / 2 + 13} textAnchor="end" fontSize="9.5" fill={INK_SOFT}>{fmtN(FG)} N</text>
+                        <text x="698" y={balBase - hFGb / 2 + 16} textAnchor="end" fontSize="12" fill={INK_SOFT}>{fmtN(FG)} N</text>
                         {/* Stapel 2: undanträngda vattnets tyngd */}
                         {hFLb > 1 && (
                             <rect x={b2x} y={balBase - hFLb} width={b2w} height={hFLb}
                                 fill={WATER_FILL} stroke={WATER_LINE} strokeWidth="1.6" />
                         )}
                         {hFLb > 2 && (
-                            <text x={b2x + b2w / 2} y={balBase - hFLb - 6} textAnchor="middle" fontSize="10" fill={INK_SOFT}>{fmtN(FL)} N</text>
+                            <text x={b2x + b2w / 2} y={balBase - hFLb - 6} textAnchor="middle" fontSize="12" fill={INK_SOFT}>{fmtN(FL)} N</text>
                         )}
                         {/* Streckad linje: lyftkraften och vattnets tyngd är lika höga */}
                         {hFLb > 2 && (
@@ -657,24 +665,47 @@
                                 stroke="rgba(15,22,32,0.5)" strokeWidth="1.1" strokeDasharray="3 3" />
                         )}
                         <line x1="700" y1={balBase} x2="872" y2={balBase} stroke="rgba(15,22,32,0.55)" strokeWidth="1.6" strokeLinecap="butt" />
-                        <text x={b1x + b1w / 2} y={balBase + 15} textAnchor="middle" fontSize="9.5" fill={INK_MUTED}>stenen</text>
-                        <text x={b2x + b2w / 2} y={balBase + 15} textAnchor="middle" fontSize="9.5" fill={INK_MUTED}>undanträngt vatten</text>
+                        <text x={b1x + b1w / 2} y={balBase + 15} textAnchor="middle" fontSize="12" fill={INK_SOFT}>stenen</text>
+                        <text x={b2x + b2w / 2} y={balBase + 15} textAnchor="middle" fontSize="12" fill={INK_SOFT}>vattnet</text>
                     </g>
+            );
+
+            const renderScene = () => (
+                <svg ref={svgRef} viewBox={smal ? '250 -8 424 564' : `0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet"
+                    role="img" aria-label="Ett bräddkärl med vatten på en labbänk. En sten hänger i en dynamometer på ett stativ och kan sänkas ner i vattnet; undanträngt vatten rinner genom pipen ner i en bägare som står på en digital våg. Till höger jämför två staplar kraften på stenen med det undanträngda vattnets tyngd.">
+                    <defs>
+                        <clipPath id="tankClip">
+                            <rect x={TANK_IL} y={TANK_TOP} width={TANK_IR - TANK_IL} height={TANK_FLOOR - TANK_TOP} />
+                        </clipPath>
+                        <clipPath id="beakerClip">
+                            <rect x={BK_IL} y={BK_RIM} width={BK_IR - BK_IL} height={BK_FLOOR - BK_RIM} />
+                        </clipPath>
+                    </defs>
+
+                    {/* Labbänk: skiva + ben */}
+                    <g pointerEvents="none">
+                        <rect x="20" y={BENCH_Y} width="860" height="28" fill="#dbc79e" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
+                        <line x1="20" y1={BENCH_Y + 7} x2="880" y2={BENCH_Y + 7} stroke="rgba(15,22,32,0.16)" strokeWidth="1" />
+                        <rect x="70" y="548" width="26" height="74" fill="#cdb890" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
+                        <rect x="804" y="548" width="26" height="74" fill="#cdb890" stroke="rgba(15,22,32,0.5)" strokeWidth="1.4" />
+                    </g>
+
+                    {!smal && kraftbalans()}
 
                     {/* Labbstativ: fotplatta och stång */}
                     <g pointerEvents="none">
-                        <rect x="60" y="508" width="200" height="12" rx="2" fill="#b8bfc7" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
-                        <rect x="146" y="44" width="8" height="464" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                        <rect x={smal ? 240 : 60} y="508" width={smal ? 54 : 200} height="12" rx="2" fill="#b8bfc7" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                        <rect x={stangX - 4} y="44" width="8" height="464" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
                     </g>
                     {/* Klämma + arm — dras upp/ner för att höja/sänka stenen */}
                     <g onPointerDown={onArmDown} onPointerMove={onArmMove}
                         onPointerUp={onArmUp} onPointerCancel={onArmUp}
-                        style={{ cursor: w.grabbed ? 'grabbing' : 'grab' }}>
-                        <rect x="150" y={armY} width="294" height="8" rx="3" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
-                        <rect x="139" y={armY - 4} width="22" height="16" rx="2" fill="#6a7076" stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
-                        <circle cx="134" cy={armY + 4} r="4" fill="#6a7076" stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
+                        style={{ cursor: w.grabbed ? 'grabbing' : 'grab', touchAction: 'none' }}>
+                        <rect x={stangX} y={armY} width={444 - stangX} height="8" rx="3" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                        <rect x={stangX - 11} y={armY - 4} width="22" height="16" rx="2" fill="#6a7076" stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
+                        <circle cx={stangX - 16} cy={armY + 4} r="4" fill="#6a7076" stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
                         {/* osynlig, bredare träffyta så armen är lätt att ta tag i */}
-                        <rect x="132" y={armY - 10} width="312" height="28" fill="transparent" />
+                        <rect x={stangX - 18} y={armY - 10} width={462 - stangX} height="28" fill="transparent" />
                     </g>
 
                     {/* Dynamometer */}
@@ -687,7 +718,7 @@
                         <rect x="421" y={slotTop - 6} width="8" height="106" rx="3" fill="#f2efe6" stroke="rgba(15,22,32,0.4)" strokeWidth="0.9" />
                         <polyline points={springPts.join(' ')} fill="none" stroke="#8a93a0" strokeWidth="1.1" />
                         {dynTicks}
-                        <rect x="418.5" y={markerY - 1.2} width="13" height="2.6" fill={COL_FL} />
+                        <rect x="418.5" y={markerY - 1.2} width="13" height="2.6" fill="#c0392b" />
                         {/* kolv + krok */}
                         <rect x="418.5" y={bodyBot - 2} width="3" height={14 + ext} fill="#6a7076" />
                         <path d={`M ${STONE_X} ${bodyBot + 12 + ext} C ${STONE_X - 7} ${bodyBot + 14 + ext}, ${STONE_X - 7} ${bodyBot + 20 + ext}, ${STONE_X} ${bodyBot + 22 + ext} C ${STONE_X + 5} ${bodyBot + 20 + ext}, ${STONE_X + 5} ${bodyBot + 16 + ext}, ${STONE_X + 1} ${bodyBot + 15 + ext}`}
@@ -696,8 +727,8 @@
 
                     {/* Avläsningschip vid dynamometern */}
                     <g pointerEvents="none">
-                        <text x="489" y={bodyTop + 12} textAnchor="middle" fontSize="9" fill={INK_MUTED}>dynamometern visar</text>
-                        <Chip xPx={489} yPy={bodyTop + 28} text={fmtN(FS) + ' N'} size={12.5} bold color={COL_FS} />
+                        <text x={fz(489, 499)} y={bodyTop + 12} textAnchor="middle" fontSize={fz(11, 13.5)} fill={INK_SOFT}>dynamometern</text>
+                        <Chip xPx={fz(489, 499)} yPy={bodyTop + fz(28, 31)} text={fmtN(FS) + ' N'} size={fz(12.5, 14.5)} bold color={COL_FS} />
                     </g>
 
                     {/* Tråd + sten (före vattenöverlägget så att nedsänkt del tonas) */}
@@ -705,7 +736,7 @@
                     <circle cx={STONE_X} cy={stoneTop - 3} r="3.4" fill="none" stroke="#6a7076" strokeWidth="2" pointerEvents="none" />
                     <g onPointerDown={onStoneDown} onPointerMove={onStoneMove}
                         onPointerUp={onStoneUp} onPointerCancel={onStoneUp}
-                        style={{ cursor: w.grabbed ? 'grabbing' : 'grab' }}>
+                        style={{ cursor: w.grabbed ? 'grabbing' : 'grab', touchAction: 'none' }}>
                         <polygon points={stonePts} fill={sc.fill} stroke={sc.edge} strokeWidth="2" strokeLinejoin="round" />
                         <polyline points={`${STONE_X - sw * 0.22},${cy - sh * 0.3} ${STONE_X - sw * 0.05},${cy - sh * 0.12} ${STONE_X + sw * 0.18},${cy - sh * 0.2}`}
                             fill="none" stroke={sc.edge} strokeWidth="1" opacity="0.45" pointerEvents="none" />
@@ -789,28 +820,34 @@
                         <rect x="558" y="514" width="12" height="6" fill="#8f99a4" />
                         <rect x="634" y="514" width="12" height="6" fill="#8f99a4" />
                         <rect x="566" y="484" width="72" height="24" rx="3" fill="#232830" stroke="rgba(15,22,32,0.6)" strokeWidth="1" />
-                        <text x="602" y="493.5" textAnchor="middle" fontSize="7.5" fill="#9fb3a8"
+                        <text x="602" y="493.5" display={smal ? 'none' : undefined} textAnchor="middle" fontSize="7.5" fill="#9fb3a8"
                             fontFamily="var(--lab-font-mono, monospace)">{formatNum(Vsub, 0)} cm³</text>
-                        <text x="602" y="504.5" textAnchor="middle" fontSize="11" fontWeight="600" fill="#d8ecdd"
+                        <text x="602" y={fz(504.5, 501.5)} textAnchor="middle" fontSize={fz(11, 15)} fontWeight="600" fill="#d8ecdd"
                             fontFamily="var(--lab-font-mono, monospace)">{fmtN(FL)} N</text>
                     </g>
 
                     {/* Etikett över bägaren */}
-                    <Chip xPx={622} yPy={362} text={window.I18N ? I18N.t('Undanträngt vatten') : 'Undanträngt vatten'} size={11} />
+                    {smal ? (
+                        <g pointerEvents="none">
+                            <text x="552" y="338" fontSize="13.5" fill={INK_SOFT}>undanträngt</text>
+                            <text x="552" y="355" fontSize="13.5" fill={INK_SOFT}>vatten:</text>
+                            <text x="603" y="355" fontSize="13.5" fontWeight="600" fill={INK}>{formatNum(Vsub, 0)}{'\u00a0'}cm³</text>
+                        </g>
+                    ) : <Chip xPx={622} yPy={362} text={window.I18N ? I18N.t('Undanträngt vatten') : 'Undanträngt vatten'} size={11} />}
 
                     {/* Kraftpilar på stenen (överst) */}
                     <g pointerEvents="none">
                         {showFL && FL > 0.15 && (
                             <ForceArrow xPx={STONE_X} fromPy={cy} lenPy={FL * w.forceScale} dir={-1}
-                                color={COL_FL} sub="L" value={FL} showValue={showValues} labelSide={-1} />
+                                color={COL_FL} sub="L" value={FL} showValue={showValues} labelSide={-1} fs={fz(14.5, 15)} fsSub={fz(10.5, 13)} />
                         )}
                         {showFG && (
                             <ForceArrow xPx={STONE_X} fromPy={cy} lenPy={FG * w.forceScale} dir={1}
-                                color={COL_FG} sub="G" value={FG} showValue={showValues} dot />
+                                color={COL_FG} sub="G" value={FG} showValue={showValues} dot paBanken={smal} fs={fz(14.5, 15)} fsSub={fz(10.5, 13)} />
                         )}
                         {showFS && FS > 0.15 && (
                             <ForceArrow xPx={STONE_X + 12} fromPy={stoneTop} lenPy={FS * w.forceScale} dir={-1}
-                                color={COL_FS} sub="S" value={FS} showValue={showValues} />
+                                color={COL_FS} sub="S" value={FS} showValue={showValues} fs={fz(14.5, 15)} fsSub={fz(10.5, 13)} />
                         )}
                     </g>
                 </svg>
@@ -829,19 +866,28 @@
             );
 
             const PRESETS = [
-                { name: 'Sänk stenen helt', desc: 'hela volymen under ytan — full lyftkraft',
+                { name: 'Sänk stenen helt', desc: 'hela volymen är under ytan',
                   apply: () => setSub(1) },
-                { name: 'Dubbelt så stor sten', desc: '800 cm³ i stället för 400 — lyftkraften fördubblas',
+                { name: 'Dubbelt så stor sten', desc: '800 cm³ i stället för 400 cm³',
                   apply: () => { setStone({ V: 800, rho: 2700 }); setSub(1); } },
-                { name: 'Tyngre sten, samma volym', desc: 'högre densitet — men lyftkraften ändras inte',
+                { name: 'Tyngre sten, samma volym', desc: 'högre densitet, 400 cm³',
                   apply: () => { setStone({ V: 400, rho: 5000 }); setSub(1); } },
             ];
+
+            // På mobilen står diagrammet i en egen bild under scenen. I helskärm
+            // ligger det överst i verktygen, som dockas under scenen.
+            const diagramSmal = smal && (
+                <svg className="diagram-smal" viewBox="640 228 240 266" preserveAspectRatio="xMidYMid meet"
+                    role="img" aria-label="Kraftbalansen: staplar för krafterna på stenen och för tyngdkraften på det undanträngda vattnet.">
+                    {kraftbalans()}
+                </svg>
+            );
 
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-8 pt-4 font-sans" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto">
                         <div className="breadcrumb mb-6">
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Arkimedes princip
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.5">Fysik nivå 1</a> / Arkimedes princip
                         </div>
                     </div>
 
@@ -851,7 +897,7 @@
                                 Arkimedes princip
                             </h1>
                             {/* Formelkort: F_L = ρ · g · V med ord-etiketter */}
-                            <div className="mt-3 flex items-end gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
+                            <div className="fkort mt-3 flex items-end gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
                                 <div style={{ textAlign: 'center' }}>
                                     <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Lyftkraft</div>
                                     <div className="text-2xl font-bold"><em>F</em><sub className="text-base">L</sub></div>
@@ -873,9 +919,9 @@
                                 </div>
                             </div>
                             <p className="mt-2" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
-                                Sänk stenen i bräddkärlet — dra den i scenen eller använd reglaget. Dynamometern
-                                visar mindre, det undanträngda vattnet rinner ner i bägaren på vågen, och
-                                kraftbalansen avslöjar sambandet: tyngdminskningen är exakt vattnets tyngd.
+                                Dra ned stenen i vattnet eller använd reglaget. Vad händer med det som dynamometern visar?
+                                Vattnet som stenen tränger undan rinner ned i bägaren på vågen. Jämför
+                                lyftkraften på stenen med det undanträngda vattnets tyngd.
                             </p>
                         </div>
 
@@ -896,9 +942,9 @@
                         </div>
                     </header>
 
-                    <main className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-6">
+                    <main className="max-w-6xl mx-auto sim-rutnat">
                         {/* Scen */}
-                        <div className="flex-grow lg:w-2/3 order-1">
+                        <div className="rn-scen">
                             <div className="glass-card rounded-2xl overflow-hidden">
                                 <div className="scene-wrap relative" data-theme="ljusPapper" ref={sceneWrapRef}
                                     style={{ backgroundImage: 'linear-gradient(rgba(200, 50, 74, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 50, 74, 0.13) 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
@@ -940,6 +986,7 @@
                                                 <path d="M6 12h12" />
                                             </svg>
                                         </button>
+                                        {smal && isFullscreen && diagramSmal}
                                         <div className="st-title">Visa</div>
                                         <label>
                                             <input type="checkbox" checked={showFG} onChange={(e) => setShowFG(e.target.checked)} />
@@ -972,39 +1019,39 @@
                                     )}
                                 </div>
                             </div>
+                            {smal && !isFullscreen && diagramSmal}
+                        </div>
 
-                            {/* Förklaring under scenen */}
-                            <div className="mt-6 p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
+                        {/* Förklaring under scenen (efter panelen på smal skärm) */}
+                        <div className="rn-under" style={{ order: 3 }}>
+                            <div className="p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 <div className="font-semibold mb-2" style={{ color: 'var(--lab-ink, #0f1620)' }}>Så hänger det ihop</div>
                                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                                    <li>Dynamometern mäter spännkraften <em>F</em><sub>S</sub> i tråden. I luft bär den
-                                        hela tyngden: <em>F</em><sub>S</sub>{' '}={' '}<em>F</em><sub>G</sub>.</li>
-                                    <li>När stenen sänks ner trycker vattnet upp med lyftkraften
-                                        {' '}<em>F</em><sub>L</sub>{' '}={' '}<em>ρ</em>{' '}·{' '}<em>g</em>{' '}·{' '}<em>V</em> — dynamometern
-                                        visar då bara <em>F</em><sub>S</sub>{' '}={' '}<em>F</em><sub>G</sub>{' '}−{' '}<em>F</em><sub>L</sub>.
-                                        Skillnaden är "tyngdminskningen".</li>
-                                    <li>Bräddkärlet är fyllt exakt till pipen, så det vatten stenen tränger undan
-                                        rinner ner i bägaren. Vågen visar det undanträngda vattnets tyngd — och den är
-                                        <strong> alltid exakt lika stor som lyftkraften</strong>. Det är Arkimedes princip.</li>
-                                    <li><strong>Kraftbalansen</strong> till höger visar samma sak som staplar: stenens
-                                        tyngd <em>F</em><sub>G</sub> bärs av tråden (<em>F</em><sub>S</sub>) och vattnet
-                                        (<em>F</em><sub>L</sub>) tillsammans — och vattenstapeln bredvid är alltid precis
-                                        lika hög som <em>F</em><sub>L</sub>-delen.</li>
-                                    <li>Testa: gör stenen dubbelt så stor och lyftkraften fördubblas — men gör den
-                                        tyngre (högre densitet) och lyftkraften ändras inte alls. Lyftkraften beror bara
-                                        på den undanträngda volymen.</li>
+                                    <li>Dynamometern mäter spännkraften <em>F</em><sub>S</sub> i tråden. I luften håller tråden ensam
+                                        emot tyngdkraften: <em>F</em><sub>S</sub>{' = '}<em>F</em><sub>G</sub>.</li>
+                                    <li>I vattnet hjälper lyftkraften <em>F</em><sub>L</sub> till. Då visar dynamometern
+                                        bara <em>F</em><sub>S</sub>{' = '}<em>F</em><sub>G</sub>{' − '}<em>F</em><sub>L</sub>. Stenens massa
+                                        och tyngdkraften på stenen ändras inte.</li>
+                                    <li>Kärlet är fyllt ända upp till pipen. Vattnet som stenen tränger undan rinner därför ned
+                                        i bägaren. Vågen visar hur stor tyngdkraften på det vattnet är. Den är <strong>alltid lika stor
+                                        som lyftkraften</strong>. Det är Arkimedes princip.</li>
+                                    <li><strong>Kraftbalansen</strong> visar samma sak med staplar. Tråden (<em>F</em><sub>S</sub>) och
+                                        vattnet (<em>F</em><sub>L</sub>) håller tillsammans emot tyngdkraften <em>F</em><sub>G</sub>.
+                                        Vattnets stapel är alltid lika hög som <em>F</em><sub>L</sub>.</li>
+                                    <li>Testa: vad händer med lyftkraften när stenen blir dubbelt så stor? Och när den
+                                        får högre densitet men samma volym?</li>
                                 </ul>
                             </div>
                         </div>
 
                         {/* Sidopanel */}
-                        <div className="lg:w-1/3 flex-shrink-0 order-2 flex flex-col gap-4">
+                        <div className="rn-panel flex flex-col gap-4">
                             <div className="p-4 glass-card flex flex-col gap-4" style={{ borderRadius: '6px' }}>
                                 <div className="text-sm font-semibold uppercase tracking-wide" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Reglage</div>
                                 {sliders}
                                 <div className="text-xs" style={{ color: 'var(--lab-ink-muted, #8a8579)' }}>
                                     Du kan också dra stenen eller stativarmen uppåt och nedåt
-                                    direkt i scenen — armen går att hissa ända upp till stångens topp.
+                                    direkt i scenen.
                                 </div>
                             </div>
 
@@ -1027,7 +1074,7 @@
                                             <td>{fmtSmart(mass, 2)}{' '}kg</td>
                                         </tr>
                                         <tr>
-                                            <td>Tyngd i luft <em>F</em><sub>G</sub></td>
+                                            <td>Tyngdkraft <em>F</em><sub>G</sub></td>
                                             <td>{fmtN(FG)}{' '}N</td>
                                         </tr>
                                         <tr>
@@ -1035,7 +1082,7 @@
                                             <td>{fmtN(FS)}{' '}N</td>
                                         </tr>
                                         <tr>
-                                            <td>Tyngdminskning (lyftkraft <em>F</em><sub>L</sub>)</td>
+                                            <td>Lyftkraft <em>F</em><sub>L</sub></td>
                                             <td style={{ color: COL_FL, fontWeight: 600 }}>{fmtN(FL)}{' '}N</td>
                                         </tr>
                                         <tr>
@@ -1049,8 +1096,8 @@
                                     </tbody>
                                 </table>
                                 <p className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted, #8a8579)' }}>
-                                    Tyngdminskningen och det undanträngda vattnets tyngd är alltid exakt lika
-                                    stora — det är Arkimedes princip.
+                                    Lyftkraften och det undanträngda vattnets tyngd är alltid lika stora. Det är
+                                    Arkimedes princip.
                                 </p>
                             </div>
                         </div>

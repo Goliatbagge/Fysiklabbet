@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Massdefekt och bindningsenergi — Fysiklabbet</title>
-    <meta name="description" content="Massa omvandlas till energi när kärnor slås ihop — E = Δm · c².">
+    <meta name="description" content="Bilda en atomkärna av protoner och neutroner och se hur massan minskar när energi lämnar kärnan. Dela den igen och se hur mycket energi som krävs.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-massdefekt.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Massdefekt och bindningsenergi — Fysik nivå 1">
-    <meta property="og:description" content="Massa omvandlas till energi när kärnor slås ihop — E = Δm · c².">
+    <meta property="og:description" content="Bilda en atomkärna av protoner och neutroner och se hur massan minskar när energi lämnar kärnan. Dela den igen och se hur mycket energi som krävs.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-massdefekt.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Massdefekt och bindningsenergi — Fysik nivå 1">
-    <meta name="twitter:description" content="Massa omvandlas till energi när kärnor slås ihop — E = Δm · c².">
+    <meta name="twitter:description" content="Bilda en atomkärna av protoner och neutroner och se hur massan minskar när energi lämnar kärnan. Dela den igen och se hur mycket energi som krävs.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -59,19 +59,19 @@
         }
         /* Formelkortet i sidhuvudet: ord-etikett ovanför varje beteckning */
         .flbl {
-            display: block; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
+            display: block; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
             color: var(--lab-ink-muted, #69655c); font-weight: 600; margin-bottom: 2px; text-align: center;
             white-space: nowrap;
         }
-        .fsym { font-size: 1.6rem; font-weight: 700; line-height: 1.1; text-align: center; }
+        .fnum { font-size: 20px; line-height: 1.2; text-align: center; }
         /* Index och exponenter: Tailwinds grundregler flyttar redan sup/sub med
            position: relative, så vertical-align lämnas på baslinjen (annars
            adderas de två förskjutningarna och tvåan i c² svävar iväg) */
-        .fsym sub, .fsym sup, .mass-row sub, .formula-box sup, .formula-box sub, .rakne sup, .rakne sub {
+        .fnum sub, .fnum sup, .mass-row sub, .formula-box sup, .formula-box sub, .rakne sup, .rakne sub {
             font-size: 0.68em; line-height: 0; position: relative; vertical-align: baseline;
         }
-        .fsym sup, .formula-box sup, .rakne sup { top: -0.55em; }
-        .fsym sub, .mass-row sub, .formula-box sub, .rakne sub { bottom: -0.2em; }
+        .fnum sup, .formula-box sup, .rakne sup { top: -0.55em; }
+        .fnum sub, .mass-row sub, .formula-box sub, .rakne sub { bottom: -0.2em; }
         /* Massbalansen: avläsningsrader i sidopanelen */
         .mass-row {
             display: flex;
@@ -81,7 +81,7 @@
             padding: 0.3rem 0;
             font-size: 0.86rem;
             color: var(--lab-ink, #0f1620);
-            font-variant-numeric: tabular-nums;
+            
         }
         .mass-row .mr-lbl { color: var(--lab-ink-soft, #3f4a5c); }
         .mass-row .mr-val { font-weight: 600; white-space: nowrap; text-align: right; }
@@ -116,8 +116,8 @@
             font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase;
             color: var(--lab-ink-muted, #69655c); font-weight: 600; margin-bottom: 4px; text-align: center;
         }
-        /* Räkneexemplet: rader i sans med tabellsiffror, aldrig monospace */
-        .rakne { font-size: 0.9rem; line-height: 1.75; font-variant-numeric: tabular-nums; }
+        /* Räkneexemplet: rader i sans. Inga tabellsiffror, de gör kommatecknet för brett */
+        .rakne { font-size: 0.9rem; line-height: 1.75; }
         .rakne .r-lbl {
             color: var(--lab-ink-muted, #69655c); font-size: 0.76rem; text-transform: uppercase;
             letter-spacing: 0.05em; font-weight: 600; margin-bottom: 0.1rem;
@@ -151,7 +151,7 @@
 <body class="lab-sim">
     <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
-            <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
+            <span>FYSIKLABBET: TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
     </div>
 
@@ -253,53 +253,49 @@
     }
     function eio(t) { return t < 0.5 ? 2*t*t : -1 + (4-2*t)*t; }
     function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-    // Decimalkomma, och decimalerna grupperade tre och tre med hårt
-    // mellanslag (1,007 276 u) som i räkneexemplet nedanför scenen.
+    // Decimalkomma, alla decimaler i en följd som i genomgången (1,007276 u).
     // Översättning (?lang=nb): I18N.t med platshållare; utan I18N svenska.
     const T = (s, v) => window.I18N ? I18N.t(s, v)
         : (v ? s.replace(/\{(\w+)\}/g, (m, k) => (v[k] != null ? v[k] : m)) : s);
     function fmt(n, d = 6) {
-        const [intp, frac] = n.toFixed(d).split('.');
-        if (!frac) return intp;
-        return intp + ',' + frac.replace(/(\d{3})(?=\d)/g, '$1 ');
+        return n.toFixed(d).replace('.', ',');
     }
 
     // ─── Fysikdata ────────────────────────────────────────────────────────────
-    // Massor i atomära massenheter (u), kärnmassor (utan elektroner)
+    // Kärnmassor i u (utan elektroner). E = Δm · 931,49 MeV.
+    // Kärnan byggs alltid av fria protoner och neutroner, så att Δm är
+    // kärnans massdefekt och E dess bindningsenergi.
     const EXAMPLES = {
         deuteron: {
-            label: 'Proton + neutron → deuterium',
-            shortLabel: 'p + n',
-            p1: { name: 'Proton', sym: 'p', protons: 1, neutrons: 0, mass: 1.007276 },
-            p2: { name: 'Neutron', sym: 'n', protons: 0, neutrons: 1, mass: 1.008665 },
-            prod: { name: 'Deuterium', sym: '²H', protons: 1, neutrons: 1, mass: 2.013553 },
+            label: 'En proton och en neutron bildar väte-2',
+            shortLabel: 'Väte-2',
+            p1: { name: 'Proton', rad: '1 proton', protons: 1, neutrons: 0, mass: 1.007276 },
+            p2: { name: 'Neutron', rad: '1 neutron', protons: 0, neutrons: 1, mass: 1.008665 },
+            prod: { name: 'Väte-2', litet: 'väte-2', protons: 1, neutrons: 1, mass: 2.013553 },
             deltaM: 0.002388,
             Eb: 2.224,
             EbPerA: 1.112,
-            nucleons: 2,
         },
         helium: {
-            label: 'Deuterium + deuterium → helium-4',
-            shortLabel: '²H + ²H',
-            p1: { name: 'Deuterium', sym: '²H', protons: 1, neutrons: 1, mass: 2.013553 },
-            p2: { name: 'Deuterium', sym: '²H', protons: 1, neutrons: 1, mass: 2.013553 },
-            prod: { name: 'Helium-4', sym: '⁴He', protons: 2, neutrons: 2, mass: 4.001506 },
-            deltaM: 0.025600,
-            Eb: 23.85,
-            EbPerA: 5.96,
-            nucleons: 4,
+            label: 'Två protoner och två neutroner bildar helium-4',
+            shortLabel: 'Helium-4',
+            p1: { name: '2 protoner', rad: '2 protoner', protons: 2, neutrons: 0, mass: 2.014552 },
+            p2: { name: '2 neutroner', rad: '2 neutroner', protons: 0, neutrons: 2, mass: 2.017330 },
+            prod: { name: 'Helium-4', litet: 'helium-4', protons: 2, neutrons: 2, mass: 4.001506 },
+            deltaM: 0.030376,
+            Eb: 28.295,
+            EbPerA: 7.074,
         },
     };
 
     // ─── Klusterpositioner (gx, gy i nukleonsteg-enheter) ────────────────────
-    function getLayout(protons, neutrons) {
+    function getLayout(protons, neutrons, fria = false) {
         const total = protons + neutrons;
-        if (total === 1) return protons ? [{gx:0, gy:0, t:'p'}] : [{gx:0, gy:0, t:'n'}];
-        if (total === 2) {
-            const items = [];
-            for (let i = 0; i < protons; i++) items.push({ gx: -0.55 + i*1.1, gy: 0, t: 'p' });
-            for (let i = 0; i < neutrons; i++) items.push({ gx: (protons-1)*0.55 + 0.55 + i*1.1, gy: 0, t: 'n' });
-            return items;
+        if (total <= 2) {
+            return Array.from({ length: total }, (_, i) => ({
+                gx: (i - (total - 1) / 2) * (fria ? 1.9 : 1.1),   // fria partiklar nuddar inte varandra
+                 gy: 0, t: i < protons ? 'p' : 'n',
+            }));
         }
         // 4 nukleoner: 2p övre, 2n nedre
         return [
@@ -311,7 +307,7 @@
     }
 
     // ─── Ritfunktioner ────────────────────────────────────────────────────────
-    function drawNucleon(ctx, x, y, r, color, glow = 0) {
+    function drawNucleon(ctx, x, y, r, color, glow = 0, plus = false) {
         ctx.save();
         if (glow > 0) { ctx.shadowColor = color; ctx.shadowBlur = glow; }
         const g = ctx.createRadialGradient(x - r*0.3, y - r*0.3, r*0.05, x, y, r);
@@ -322,6 +318,13 @@
         ctx.arc(x, y, r, 0, Math.PI*2);
         ctx.fillStyle = g;
         ctx.fill();
+        ctx.shadowBlur = 0;
+        if (plus) {
+            const b = Math.max(1.6, r * 0.18), l = r * 0.42;   // plustecknet
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x - l, y - b / 2, 2 * l, b);
+            ctx.fillRect(x - b / 2, y - l, b, 2 * l);
+        }
         ctx.restore();
     }
 
@@ -329,7 +332,7 @@
         const sp = r * 1.55;
         lay.forEach(n => {
             drawNucleon(ctx, cx + n.gx * sp, cy + n.gy * sp, r,
-                n.t === 'p' ? C_PROTON : C_NEUTRON, glow);
+                n.t === 'p' ? C_PROTON : C_NEUTRON, glow, n.t === 'p');
         });
     }
 
@@ -370,7 +373,7 @@
         ctx.restore();
         // Energitext bredvid
         if (label) {
-            txt(ctx, label, x + dotR + 8, y, `bold ${Math.max(10, r * 1.1) | 0}px Poppins, sans-serif`, C_ENERGY_TEXT, alpha, 'left');
+            txt(ctx, label, x + dotR + 8, y, `bold ${Math.max(13, r * 1.1) | 0}px Poppins, sans-serif`, C_ENERGY_TEXT, alpha, 'left');
         }
     }
 
@@ -402,8 +405,8 @@
             { color: C_PROTON,  label: 'Proton'  },
             { color: C_NEUTRON, label: 'Neutron' },
         ];
-        const lineH = dotR * 3;
-        const fontSize = Math.max(10, dotR*1.8)|0;
+        const lineH = Math.max(18, dotR * 2.6);
+        const fontSize = Math.max(12, dotR*1.6)|0;
         ctx.save();
         ctx.font = `${fontSize}px Poppins, sans-serif`;
         ctx.textAlign = 'left';
@@ -455,10 +458,12 @@
                 const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
                 if (fsEl && fsEl.contains(containerRef.current)) {
                     // Fullskärm: fyll bredden och lämna plats för knappraden under
-                    setSize({ w: Math.round(rect.width), h: Math.max(240, window.innerHeight - 96) });
+                    // På mobil hålls scenen lägre, så att verktygen får plats under den
+                    const fw = Math.round(rect.width), fh = Math.max(240, window.innerHeight - 96);
+                    setSize({ w: fw, h: fw <= 600 ? Math.min(fh, Math.round(fw * 1.02)) : fh });
                 } else {
                     const w = Math.min(rect.width, 750);
-                    setSize({ w, h: Math.round(w * 450 / 750) });
+                    setSize({ w, h: Math.round(w < 560 ? w * 0.96 : w * 0.6) });
                 }
             }
             upd();
@@ -477,31 +482,33 @@
             const canvas = canvasRef.current;
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const W = canvas.width;
-            const H = canvas.height;
+            const dpr = window.devicePixelRatio || 1;
+            const W = canvas.width / dpr;
+            const H = canvas.height / dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             drawBackground(ctx, W, H);
 
             const cx   = W / 2;
             const cy   = H * 0.42;
-            const nr   = W * 0.034;
-            const dotR = Math.max(4, nr * 0.42);
+            const nr   = Math.max(15, Math.min(W * 0.034, H * 0.058));
+            const dotR = Math.max(6, nr * 0.38);
 
-            const lay1    = getLayout(cfg.p1.protons,   cfg.p1.neutrons);
-            const lay2    = getLayout(cfg.p2.protons,   cfg.p2.neutrons);
+            const lay1    = getLayout(cfg.p1.protons,   cfg.p1.neutrons, true);
+            const lay2    = getLayout(cfg.p2.protons,   cfg.p2.neutrons, true);
             const layProd = getLayout(cfg.prod.protons, cfg.prod.neutrons);
 
             const lx0 = cx - W * 0.26;
             const rx0 = cx + W * 0.26;
 
-            const fs  = `${Math.max(10, W*0.018)|0}px Poppins, sans-serif`;
-            const fsB = `bold ${Math.max(11, W*0.02)|0}px Poppins, sans-serif`;
-            const fsH = `bold ${Math.max(13, W*0.024)|0}px Poppins, sans-serif`;
+            const fs  = `${Math.max(12, Math.min(20, W*0.02))|0}px Poppins, sans-serif`;
+            const fsB = `bold ${Math.max(13, Math.min(22, W*0.022))|0}px Poppins, sans-serif`;
+            const fsH = `bold ${Math.max(14, Math.min(26, W*0.026))|0}px Poppins, sans-serif`;
 
             // ── Gemensamma massruta-variabler ─────────────────────────────
             const sumMass = cfg.p1.mass + cfg.p2.mass;
-            const fsBig = `bold ${Math.max(18, W*0.038)|0}px Poppins, sans-serif`;
-            const fsBigLabel = `${Math.max(11, W*0.016)|0}px Poppins, sans-serif`;
+            const fsBig = `bold ${Math.max(18, Math.min(34, W*0.036))|0}px Poppins, sans-serif`;
+            const fsBigLabel = `${Math.max(12, Math.min(18, W*0.018))|0}px Poppins, sans-serif`;
             const massBoxY = H * 0.14;
 
             function drawMassBox(currentMass, alpha, highlight) {
@@ -511,8 +518,8 @@
                     // Minimimått så etikett och värde inte kolliderar på smal skärm.
                     // På en smal canvas skjuts rutan åt höger, annars ligger den
                     // ovanpå teckenförklaringen uppe till vänster.
-                    const bw = Math.max(W * 0.38, 168);
-                    const bh = Math.max(H * 0.14, 48);
+                    const bw = Math.max(Math.min(W * 0.36, 380), 168);
+                    const bh = Math.max(Math.min(H * 0.14, 84), 52);
                     const bcx = W < 560 ? W - bw/2 - 10 : cx;
                     const bx = bcx - bw/2;
                     const by = massBoxY - bh/2;
@@ -537,7 +544,7 @@
                 }
 
             if (mode === 'bind') {
-                // ── FUSION-läge ──────────────────────────────────────────────
+                // ── BILDA-läge ──────────────────────────────────────────────
                 if (ph === 'idle') {
                     drawCluster(ctx, lx0, cy, nr, lay1);
                     drawCluster(ctx, rx0, cy, nr, lay2);
@@ -550,7 +557,7 @@
                     // Total massa (stor ruta)
                     drawMassBox(sumMass, 1, false);
                     // Tiptext
-                    txt(ctx, 'Tryck "Starta fusion" för att se reaktionen',
+                    txt(ctx, 'Tryck på Bilda kärnan',
                         cx, H * 0.87, fs, INK_MUTED);
                 } else {
                     const APPROACH_END = 0.35;
@@ -588,7 +595,7 @@
                         const rte = eio(rt);
                         drawCluster(ctx, cx, cy, nr, layProd, rte * 12);
 
-                        txt(ctx, cfg.prod.name + ' (' + cfg.prod.sym + ')',
+                        txt(ctx, cfg.prod.name,
                             cx, cy + nr*3.4, fsB, '#0f1620', rte);
 
                         // Energifotonen skjuts ut från kärnan snett uppåt höger
@@ -596,7 +603,7 @@
                         const py = cy - H*0.12 * rte;
                         const photonAlpha = Math.min(1, rte * 3);
                         drawEnergyPhoton(ctx, px, py, nr*0.88, photonAlpha,
-                            rte > 0.5 ? fmt(cfg.Eb, 2) + ' MeV' : null);
+                            rte > 0.5 ? fmt(cfg.Eb, 3) + ' MeV' : null);
 
                         // Massa-rasslet: räkna ner från summa till produktmassa
                         const rattleT = clamp((prog - RATTLE_START) / (RATTLE_END - RATTLE_START), 0, 1);
@@ -614,28 +621,28 @@
                         // Massdefektinfo – visa efter rasslet
                         if (rattleT >= 0.8) {
                             const ea = clamp((rattleT - 0.8) / 0.2, 0, 1);
-                            txt(ctx, T('Δm = {dm} u  (massa som blev energi)', { dm: fmt(cfg.deltaM) }),
+                            txt(ctx, T('Massan minskade med {dm} u', { dm: fmt(cfg.deltaM) }),
                                 cx, H*0.79, fs, INK, ea);
-                            txt(ctx, 'E = Δm · c² = ' + fmt(cfg.Eb, 3) + ' MeV',
+                            txt(ctx, T('{e} MeV lämnade kärnan', { e: fmt(cfg.Eb, 3) }),
                                 cx, H*0.86, fsH, C_ENERGY_TEXT, ea);
                         }
                     }
                 }
 
             } else {
-                // ── SEPARATIONS-läge ─────────────────────────────────────────
+                // ── DELA-läge ─────────────────────────────────────────
                 if (ph === 'idle') {
                     drawCluster(ctx, cx, cy, nr, layProd);
-                    txt(ctx, cfg.prod.name + ' (' + cfg.prod.sym + ')',
+                    txt(ctx, cfg.prod.name,
                         cx, cy + nr*3.4, fsB, '#0f1620');
                     txt(ctx, fmt(cfg.prod.mass) + ' u',
                         cx, cy + nr*5.1, fs, INK_SOFT);
                     // Massruta visar bundna kärnans massa
                     drawMassBox(cfg.prod.mass, 1, false);
                     // Energiindikator (hur mycket som krävs)
-                    txt(ctx, T('Krävs: {e} MeV för att bryta bindningen', { e: fmt(cfg.Eb, 2) }),
-                        cx, H*0.87, fs, C_ENERGY_TEXT, 0.9);
-                    txt(ctx, 'Tryck "Bryt bindningen" för att se separationen',
+                    txt(ctx, T('Det krävs {e} MeV för att dela kärnan', { e: fmt(cfg.Eb, 3) }),
+                        cx, H*0.84, fsB, C_ENERGY_TEXT);
+                    txt(ctx, 'Tryck på Dela kärnan',
                         cx, H*0.93, fs, INK_MUTED);
                 } else {
                     const ENERGY_END   = 0.32;
@@ -644,17 +651,17 @@
                     const RATTLE_S_END   = 0.80;
 
                     if (prog < ENERGY_END) {
-                        // Fas 1: Energifotonen kommer in uppifrån, kärnan glöder
+                        // Fas 1: Fotonen kommer in från vänster (rutan med massan ligger ovanför)
                         const et  = eio(prog / ENERGY_END);
-                        const py  = cy - H*0.28 + H*0.28*et;
-                        const px  = cx;
+                        const py  = cy;
+                        const px  = cx - W*0.4 * (1 - et);
                         drawCluster(ctx, cx, cy, nr, layProd, et * 28);
                         drawEnergyPhoton(ctx, px, py, nr*0.88, 1, null);
-                        txt(ctx, cfg.prod.name + ' (' + cfg.prod.sym + ')',
+                        txt(ctx, cfg.prod.name,
                             cx, cy + nr*3.4, fsB, '#0f1620', 1 - et*0.5);
                         // Massruta visar bundna massan
                         drawMassBox(cfg.prod.mass, 1, false);
-                        txt(ctx, T('Tillförd energi: {e} MeV', { e: fmt(cfg.Eb, 2) }),
+                        txt(ctx, T('Tillförd energi: {e} MeV', { e: fmt(cfg.Eb, 3) }),
                             cx, H*0.84, fsB, C_ENERGY_TEXT, et);
 
                     } else if (prog < FLASH_END) {
@@ -673,10 +680,10 @@
                         const rx  = cx + W*0.26*ste;
                         drawCluster(ctx, lx, cy, nr, lay1);
                         drawCluster(ctx, rx, cy, nr, lay2);
-                        txt(ctx, cfg.p1.name,             lx, cy + nr*3.4, fsB, '#0f1620', ste);
-                        txt(ctx, fmt(cfg.p1.mass) + ' u', lx, cy + nr*5.1, fs,  INK_SOFT, ste);
-                        txt(ctx, cfg.p2.name,             rx, cy + nr*3.4, fsB, '#0f1620', ste);
-                        txt(ctx, fmt(cfg.p2.mass) + ' u', rx, cy + nr*5.1, fs,  INK_SOFT, ste);
+                        txt(ctx, cfg.p1.name,             lx, cy + nr*3.4, fsB, '#0f1620', ste * ste);
+                        txt(ctx, fmt(cfg.p1.mass) + ' u', lx, cy + nr*5.1, fs,  INK_SOFT, ste * ste);
+                        txt(ctx, cfg.p2.name,             rx, cy + nr*3.4, fsB, '#0f1620', ste * ste);
+                        txt(ctx, fmt(cfg.p2.mass) + ' u', rx, cy + nr*5.1, fs,  INK_SOFT, ste * ste);
 
                         // Massa-rasslet uppåt: från produktmassa till summa
                         const rattleT = clamp((prog - RATTLE_S_START) / (RATTLE_S_END - RATTLE_S_START), 0, 1);
@@ -688,9 +695,9 @@
                         // Massdefektinfo – visa efter rasslet
                         if (rattleT >= 0.8) {
                             const ea = clamp((rattleT - 0.8) / 0.2, 0, 1);
-                            txt(ctx, T('Ökade med Δm = {dm} u  (energi blev massa)', { dm: fmt(cfg.deltaM) }),
+                            txt(ctx, T('Massan ökade med {dm} u', { dm: fmt(cfg.deltaM) }),
                                 cx, H*0.79, fs, INK, ea);
-                            txt(ctx, T('Tillförd energi: {e} MeV → massa', { e: fmt(cfg.Eb, 3) }),
+                            txt(ctx, T('{e} MeV tillfördes', { e: fmt(cfg.Eb, 3) }),
                                 cx, H*0.86, fsH, C_ENERGY_TEXT, ea);
                         }
                     }
@@ -735,12 +742,14 @@
         }, []);
 
         const btnLabel = phase === 'idle'
-            ? (mode === 'bind' ? 'Starta fusion' : 'Bryt bindningen')
+            ? (mode === 'bind' ? 'Bilda kärnan' : 'Dela kärnan')
             : 'Kör igen';
 
         return (
             <div ref={containerRef} className="w-full">
-                <canvas ref={canvasRef} width={size.w} height={size.h} className="w-full" />
+                <canvas ref={canvasRef} style={{ width: size.w, height: size.h, margin: '0 auto' }}
+                    width={Math.round(size.w * (window.devicePixelRatio || 1))}
+                    height={Math.round(size.h * (window.devicePixelRatio || 1))} />
                 <div className="flex justify-center gap-3 mt-5">
                     {phase !== 'animating' ? (
                         <>
@@ -773,19 +782,19 @@
                 <h3 className="font-bold mb-3 text-base">Massbalans</h3>
 
                 <div className="mass-row">
-                    <span className="mr-lbl">{cfg.p1.name} ({cfg.p1.sym})</span>
+                    <span className="mr-lbl">{cfg.p1.rad}</span>
                     <span className="mr-val">{fmt(cfg.p1.mass)} u</span>
                 </div>
                 <div className="mass-row">
-                    <span className="mr-lbl">+ {cfg.p2.name} ({cfg.p2.sym})</span>
+                    <span className="mr-lbl">+ {cfg.p2.rad}</span>
                     <span className="mr-val">{fmt(cfg.p2.mass)} u</span>
                 </div>
                 <div className="mass-row divider">
-                    <span className="mr-lbl">= Summa (fria)</span>
+                    <span className="mr-lbl">= Fria partiklar</span>
                     <span className="mr-val">{fmt(sum)} u</span>
                 </div>
                 <div className="mass-row">
-                    <span className="mr-lbl">− {cfg.prod.sym} (bunden)</span>
+                    <span className="mr-lbl">− Kärnan i {cfg.prod.litet}</span>
                     <span className="mr-val">{fmt(cfg.prod.mass)} u</span>
                 </div>
 
@@ -795,29 +804,29 @@
                 </div>
 
                 <div className="mass-row divider energy">
-                    <span className="mr-lbl">Bindningsenergi <em>E</em><sub>b</sub></span>
+                    <span className="mr-lbl">Bindningsenergi <em>E</em></span>
                     <span className="mr-val">{fmt(cfg.Eb, 3)} MeV</span>
                 </div>
                 <div className="mass-row">
-                    <span className="mr-lbl">Per nukleon <em>E</em><sub>b</sub>/<em>A</em></span>
-                    <span className="mr-val">{fmt(cfg.EbPerA, 3)} MeV/nukleon</span>
+                    <span className="mr-lbl">Per nukleon <em>E</em>/<em>A</em></span>
+                    <span className="mr-val">{fmt(cfg.EbPerA, 3)} MeV</span>
                 </div>
 
                 <div className="formula-box mt-4">
-                    <em>E</em><sub>b</sub> = Δ<em>m</em> · <em>c</em><sup>2</sup><br/>
-                    = {fmt(cfg.deltaM)} u · 931,5 MeV/u<br/>
-                    <span className="fb-res">= {fmt(cfg.Eb, 3)} MeV</span>
+                    Massan 1&nbsp;u motsvarar<br/>931,49&nbsp;MeV.<br/>
+                    <em>E</em> = {fmt(cfg.deltaM)} · 931,49<br/>
+                    <span className="fb-res"><em>E</em> = {fmt(cfg.Eb, 3)} MeV</span>
                 </div>
 
-                <div className="mt-4">
-                    <div className="panel-kicker">Reaktion ({mode === 'bind' ? 'fusion' : 'separation'})</div>
-                    <div className="formula-box">
-                        {mode === 'bind'
-                            ? <>{cfg.p1.sym} + {cfg.p2.sym} → {cfg.prod.sym} + γ</>
-                            : <>{cfg.prod.sym} + γ → {cfg.p1.sym} + {cfg.p2.sym}</>
-                        }
-                    </div>
-                </div>
+            </div>
+        );
+    }
+
+    function Storhet({ namn, children }) {
+        return (
+            <div className="flex flex-col items-center">
+                <span className="flbl">{namn}</span>
+                <span className="fnum">{children}</span>
             </div>
         );
     }
@@ -867,7 +876,7 @@
                     {/* Brödsmulor */}
                     <p className="breadcrumb mb-4">
                         <a href="index.html">Hem</a> /{' '}
-                        <a href="fysik1.html">Fysik nivå 1</a> /{' '}
+                        <a href="katalog.html?id=fy1-9.2">Fysik nivå 1</a> /{' '}
                         Massdefekt och bindningsenergi
                     </p>
 
@@ -877,18 +886,17 @@
                             Massdefekt och bindningsenergi
                         </h1>
                         <p className="text-sm md:text-base max-w-2xl leading-relaxed" style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>
-                            När nukleoner (protoner och neutroner) bildar en kärna minskar den totala
-                            massan, eftersom energi strålar ut i form av en foton (γ). Den förlorade
-                            energin motsvarar kärnans bindningsenergi, det vill säga den energi man
-                            måste tillföra för att bryta upp kärnan igen.
+                            När fria protoner och neutroner bildar en kärna lämnar energi kärnan, och
+                            då minskar massan. Bindningsenergin är den energi som krävs för att dela
+                            kärnan igen.
                         </p>
-                        {/* Formelkort: E_b = Δm · c² med ord-etikett ovanför varje beteckning */}
-                        <div className="mt-4 flex items-end gap-3 flex-wrap" style={{ color: 'var(--lab-ink, #0f1620)' }}>
-                            <div><span className="flbl">Bindningsenergi</span><div className="fsym"><em>E</em><sub>b</sub></div></div>
-                            <div className="text-xl pb-1" style={{ color: 'var(--lab-ink-muted, #69655c)' }}>=</div>
-                            <div><span className="flbl">Massdefekt</span><div className="fsym">Δ<em>m</em></div></div>
-                            <div className="text-xl pb-1" style={{ color: 'var(--lab-ink-muted, #69655c)' }}>·</div>
-                            <div><span className="flbl">Ljusets hastighet</span><div className="fsym"><em>c</em><sup>2</sup></div></div>
+                        {/* Formelkort: E = Δm · c², symbolerna på samma baslinje */}
+                        <div className="mt-4 flex items-end gap-x-2 sm:gap-x-3" style={{ color: 'var(--lab-ink, #0f1620)' }}>
+                            <Storhet namn="Bindningsenergi"><em>E</em></Storhet>
+                            <span className="fnum">=</span>
+                            <Storhet namn="Massdefekt">Δ<em>m</em></Storhet>
+                            <span className="fnum">·</span>
+                            <Storhet namn={<>Ljusets<br />hastighet<br />i kvadrat</>}><em>c</em><sup>2</sup></Storhet>
                         </div>
                     </div>
 
@@ -898,12 +906,12 @@
                             <button
                                 className={`mode-btn${mode === 'bind'  ? ' active' : ''}`}
                                 onClick={() => switchMode('bind')}>
-                                Fusion
+                                Bilda
                             </button>
                             <button
                                 className={`mode-btn${mode === 'break' ? ' active' : ''}`}
                                 onClick={() => switchMode('break')}>
-                                Separation
+                                Dela
                             </button>
                         </div>
                         <div className="flex gap-2">
@@ -945,7 +953,7 @@
                                 </button>
                                 {/* Inställningsrutan uppe till höger visas bara i fullskärm:
                                     i normalläget bor lägesvalet i knappraden ovanför scenen
-                                    (aldrig dubblerat). Hopfällbar med krysset/runda knappen. */}
+                                    (aldrig dubblerat). Hopfällbar med strecket/runda knappen. */}
                                 {isFullscreen && !togglesOpen && (
                                     <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
                                             aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
@@ -971,14 +979,14 @@
                                         <label>
                                             <input type="radio" name="fsMode" checked={mode === 'bind'}
                                                    onChange={() => switchMode('bind')} />
-                                            <span>Fusion</span>
+                                            <span>Bilda kärnan</span>
                                         </label>
                                         <label>
                                             <input type="radio" name="fsMode" checked={mode === 'break'}
                                                    onChange={() => switchMode('break')} />
-                                            <span>Separation</span>
+                                            <span>Dela kärnan</span>
                                         </label>
-                                        <div className="st-title" style={{ marginTop: 8 }}>Exempel</div>
+                                        <div className="st-title" style={{ marginTop: 8 }}>Kärna</div>
                                         {Object.entries(EXAMPLES).map(([k, ex]) => (
                                             <label key={k}>
                                                 <input type="radio" name="fsEx" checked={exKey === k}
@@ -998,58 +1006,62 @@
                     {/* Förklaringssektion */}
                     <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
-                            <h2 className="font-bold text-lg mb-3">Vad är massdefekt?</h2>
+                            <h2 className="font-bold text-lg mb-3">Vart tar massan vägen?</h2>
                             <div className="explanation-box">
-                                En fri proton väger <strong>1,007&nbsp;276 u</strong> och
-                                en fri neutron väger <strong>1,008&nbsp;665 u</strong>.
-                                Deras summa är 2,015&nbsp;941 u. Men en deuteronkärna (²H) väger bara{' '}
-                                <strong>2,013&nbsp;553 u</strong>, alltså{' '}
-                                <em>mindre</em> än de fria partiklarna.
+                                Den starka kärnkraften drar ihop nukleonerna. När de bildar en kärna lämnar
+                                energi kärnan, till exempel som en foton. Energi och massa hör ihop
+                                genom <em>E</em> = <em>m</em> · <em>c</em><sup>2</sup>. Därför minskar massan när energin lämnar kärnan.
                                 <br/><br/>
-                                Massdifferensen kallas <strong>massdefekt</strong> (Δ<em>m</em>).
-                                Enligt Einsteins formel <em>E</em> = Δ<em>m</em> · <em>c</em><sup>2</sup> har
-                                denna massa omvandlats till den <strong>bindningsenergi</strong> som håller
-                                kärnan samman.
+                                Minskningen kallas <strong>massdefekt</strong>. Kärnan i väte-2 väger
+                                0,002388&nbsp;u mindre än en fri proton och en fri neutron tillsammans.
                             </div>
                         </div>
 
                         <div>
-                            <h2 className="font-bold text-lg mb-3">Fusion och separation</h2>
+                            <h2 className="font-bold text-lg mb-3">Vad är bindningsenergi?</h2>
                             <div className="explanation-box">
-                                Vid <strong>fusion</strong> slås kärnor ihop och
-                                bindningsenergin <em>frigörs</em>, ofta som gammastrålning (γ). Det är
-                                denna process som driver solen och stjärnorna.
+                                <strong>Bindningsenergin</strong> är den energi som krävs för att dela kärnan i
+                                fria protoner och neutroner. Lika mycket energi lämnar kärnan när den
+                                bildas av samma partiklar.
                                 <br/><br/>
-                                Vid <strong>separation</strong> bryts kärnan isär.
-                                Då måste <em>exakt lika mycket</em> energi <em>tillföras</em> som frigörs
-                                vid fusionen. Bindningsenergin är det ”lim” som håller kärnan samman:
-                                ju mer per nukleon, desto stabilare kärna.
+                                Ju större bindningsenergi per nukleon, desto hårdare är kärnan bunden.
+                                Helium-4 är mycket hårdare bunden än väte-2.
                             </div>
                         </div>
 
                         <div className="md:col-span-2">
-                            <h2 className="font-bold text-lg mb-3">Räkneexempel: p + n → ²H</h2>
+                            <h2 className="font-bold text-lg mb-3">Så är simuleringen förenklad</h2>
+                            <div className="explanation-box">
+                                Fyra fria partiklar möts i praktiken aldrig samtidigt. I stjärnor bildas helium
+                                i flera steg, och energin fördelas på flera partiklar. Den
+                                sammanlagda energin beror ändå bara på partiklarna före och efter.
+                                Partiklarna är inte ritade i skala.
+                            </div>
+                        </div>
+
+                        <div className="md:col-span-2">
+                            <h2 className="font-bold text-lg mb-3">Räkneexempel: kärnan i väte-2</h2>
                             <div className="explanation-box">
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 rakne">
                                     <div>
                                         <div className="r-lbl">Massor av fria partiklar</div>
-                                        <div><em>m</em>(p) = 1,007&nbsp;276 u</div>
-                                        <div><em>m</em>(n) = 1,008&nbsp;665 u</div>
-                                        <div className="r-sum">Summa = <strong>2,015&nbsp;941 u</strong></div>
-                                        <div className="r-lbl mt-3">Massa hos den bundna kärnan (²H)</div>
-                                        <div><strong>2,013&nbsp;553 u</strong></div>
+                                        <div><em>m</em>(p) = 1,007276 u</div>
+                                        <div><em>m</em>(n) = 1,008665 u</div>
+                                        <div className="r-sum">Summa = <strong>2,015941 u</strong></div>
+                                        <div className="r-lbl mt-3">Massan hos kärnan i väte-2</div>
+                                        <div><strong>2,013553 u</strong></div>
                                         <div className="r-lbl mt-3">Massdefekt</div>
-                                        <div>Δ<em>m</em> = 2,015&nbsp;941 u − 2,013&nbsp;553 u = <strong>0,002&nbsp;388 u</strong></div>
+                                        <div>Δ<em>m</em> = 2,015941 u − 2,013553 u = <strong>0,002388 u</strong></div>
                                     </div>
                                     <div>
                                         <div className="r-lbl">Bindningsenergi</div>
-                                        <div>1 u · <em>c</em><sup>2</sup> = 931,5 MeV</div>
-                                        <div><em>E</em><sub>b</sub> = 0,002&nbsp;388 u · 931,5 MeV/u</div>
-                                        <div className="r-res"><em>E</em><sub>b</sub> = 2,224 MeV</div>
+                                        <div>Massan 1&nbsp;u motsvarar 931,49&nbsp;MeV</div>
+                                        <div><em>E</em> = 0,002388 · 931,49</div>
+                                        <div className="r-res"><em>E</em> = 2,224&nbsp;MeV</div>
                                         <div className="r-lbl mt-3">Per nukleon (<em>A</em> = 2)</div>
-                                        <div className="r-res"><em>E</em><sub>b</sub>/<em>A</em> = 1,112 MeV/nukleon</div>
+                                        <div className="r-res"><em>E</em>/<em>A</em> = 1,112&nbsp;MeV</div>
                                         <div className="mt-3" style={{ color: 'var(--lab-ink-soft, #3f4a5c)', fontSize: '0.85rem' }}>
-                                            Helium-4 har 7,07 MeV per nukleon och är därför en mycket stabilare kärna.
+                                            Helium-4 har 7,074&nbsp;MeV per nukleon och är alltså mycket hårdare bunden.
                                         </div>
                                     </div>
                                 </div>

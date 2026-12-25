@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brytningslagen — Fysiklabbet</title>
-    <meta name="description" content="Snells lag — ljus som bryts vid gränsytan mellan medier.">
+    <meta name="description" content="Dra i en laserpenna och se hur ljuset bryts mellan luft, vatten, glas och diamant. Undersök brytningslagen, gränsvinkeln och totalreflexion.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-brytning-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Brytningslagen — Fysik nivå 2">
-    <meta property="og:description" content="Snells lag — ljus som bryts vid gränsytan mellan medier.">
+    <meta property="og:description" content="Dra i en laserpenna och se hur ljuset bryts mellan luft, vatten, glas och diamant. Undersök brytningslagen, gränsvinkeln och totalreflexion.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-brytning-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Brytningslagen — Fysik nivå 2">
-    <meta name="twitter:description" content="Snells lag — ljus som bryts vid gränsytan mellan medier.">
+    <meta name="twitter:description" content="Dra i en laserpenna och se hur ljuset bryts mellan luft, vatten, glas och diamant. Undersök brytningslagen, gränsvinkeln och totalreflexion.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -33,103 +33,93 @@
     <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
+    <script>
+        var __q = new URLSearchParams(location.search);
+        if (__q.has('embed')) document.documentElement.classList.add('embed-mode');
+        if (__q.has('embed') && __q.has('mini')) document.documentElement.classList.add('mini-mode');
+    </script>
     <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-        }
-        /* Kort, reglage och rubriker stylas centralt av styles-laborans-sim.css
-           (papperstemat). Scenen ritas helt i laboranstemat: pappersbotten
-           med rutnät, glas i kall blå ton och en laser med mörk kärna som
-           håller kontrast mot papperet (omdesign 2026-09-14). */
-        .scene-wrap {
-            position: relative;
-            border-radius: 4px;
-            overflow: hidden;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            user-select: none;
-            -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
-        }
-        .scene-wrap svg text { user-select: none; -webkit-user-select: none; }
-        .scene-wrap:fullscreen,
-        .scene-wrap:-webkit-full-screen {
-            background: var(--lab-bg);
-            border-radius: 0;
-            width: 100vw !important;
-            height: 100vh !important;
-        }
-        .scene-wrap > svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        body, body.lab-sim h1, body.lab-sim h2, body.lab-sim button { font-family: 'Poppins', sans-serif; }
+        /* Inbäddad i teorin (?embed=1&mini=1): bara scenen och de viktigaste reglagen */
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb,
+        html.embed-mode footer, html.embed-mode #fb-feedback-widget, html.embed-mode .lab-lang-rad { display: none !important; }
+        .mini-reglage { padding: 12px 14px 14px; }
+        .mini-reglage .reglage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+        .mini-reglage .reglage > .st-slider { grid-column: 1 / -1; }
+        .mini-reglage .byt-knapp { justify-self: start; }
+        @media (max-width: 600px) { .mini-reglage .reglage { grid-template-columns: 1fr; } }
 
-        /* Inställningsrutan uppe till höger (bara i fullskärm — i normal-
-           läget bor reglagen i sidopanelen). Hopfällbarheten
-           (.st-hide/.st-show-btn) och reglageraderna (.st-slider) är
-           centrala klasser i styles-laborans-sim.css. Se placeringsregeln
-           i CLAUDE.md (omskriven 2026-08-31; bottenpanelen .fs-controls
-           skymde den brutna strålen i det undre mediet medan man drog i
-           infallsvinkeln). */
+        /* Scenen ritas i laboranstemat: pappersbotten med rutnät, glas i
+           kall blå ton och en laser med mörk kärna som håller kontrast. */
+        .scene-wrap {
+            position: relative; border-radius: 4px; overflow: hidden;
+            width: 100%; aspect-ratio: 16 / 9;
+            user-select: none; -webkit-user-select: none;
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            background: var(--lab-bg); border-radius: 0;
+            width: 100vw !important; height: 100vh !important;
+        }
+        .scene-wrap > svg { width: 100%; height: 100%; display: block; }
+        /* Sidan går att rulla med fingret över scenen; laserpennan går alltid att dra */
+        .scen-svg { cursor: pointer; touch-action: pan-y; }
+        .laserpenna { cursor: grab; touch-action: none; }
+
+        /* Verktygsrutan i helskärm. Hopfällning och glidare är centrala klasser. */
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            background: rgba(246,242,234,0.95);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 9px 13px;
-            display: flex; flex-direction: column; gap: 6px;
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            width: 252px;
-            font-family: 'Poppins', sans-serif;
+            border-radius: 10px; padding: 10px 14px; width: 272px;
         }
-        .scene-toggles .st-title {
-            font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #5a6170); font-weight: 600;
-        }
-        .scene-toggles .st-rad-topp {
-            display: flex; align-items: center; justify-content: space-between;
-            gap: 8px; font-size: 12.5px; color: var(--lab-ink-soft, #3a4151);
-        }
-        .scene-toggles .st-val { font-weight: 600; color: var(--lab-ink, #0f1620); white-space: nowrap; }
-        .scene-toggles label {
-            display: flex; align-items: center; gap: 6px; cursor: pointer;
-            font-size: 12.5px; color: var(--lab-ink, #0f1620);
-        }
-        .scene-toggles input[type="radio"], .scene-toggles input[type="checkbox"] { cursor: pointer; }
-        .scene-toggles .st-radgrupp { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+        .reglage { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: var(--lab-ink, #0f1620); }
+        .reglage-del { display: flex; flex-direction: column; gap: 6px; }
+        .reglage .st-slider-top { display: flex; justify-content: space-between; gap: 8px; }
+        .reglage .st-slider input { width: 100%; }
+        .reglage .st-val { font-weight: 600; white-space: nowrap; }
+        .reglage em, .rakning em, .formelkort em { font-style: italic; }
+        .reglage label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+        .reglage input { accent-color: #c8324a; }
+        .reglage .st-radgrupp { display: flex; flex-wrap: wrap; gap: 5px 16px; }
+        .st-title { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .reglage .st-title { margin-top: 5px; }
         .fs-materials { display: flex; gap: 5px; flex-wrap: wrap; }
         .fs-mat-btn {
-            padding: 4px 10px;
-            font-size: 0.75rem;
-            border-radius: 6px;
-            background: var(--lab-bg-panel, #ffffff);
+            padding: 5px 10px; font-size: 12.5px; border-radius: 6px; cursor: pointer;
+            background: var(--lab-bg-panel, #ffffff); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            color: var(--lab-ink, #0f1620);
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            transition: background 0.15s ease, border-color 0.15s ease;
         }
-        .fs-mat-btn.active {
-            background: var(--lab-ink, #0f1620);
-            border-color: var(--lab-ink, #0f1620);
-            color: var(--lab-bg, #f3eee4);
-        }
+        .fs-mat-btn.active { background: var(--lab-ink, #0f1620); border-color: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
         .fs-mat-btn:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .byt-knapp { align-self: flex-start; }
 
-        /* Mobil: formeln får aldrig radbrytas — behåll EN rad och skrolla
-           kortet i sidled i stället. Scenetiketten "Luft (n1 = ...)" flyttas
-           åt höger så att den inte hamnar under fullskärmsknappen. */
+        .sidopanel h2, .rakning h2 { font-size: 17px; font-weight: 600; margin-bottom: 10px; color: var(--lab-ink, #0f1620); }
+        .under-scen { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+        /* Dator: reglagen bredvid scenen. Telefon: reglagen direkt under scenen. */
+        .sim-rutnat { display: grid; gap: 16px 24px; align-items: start; grid-template-columns: minmax(0, 1fr) 300px; grid-template-areas: "scen panel" "under panel"; grid-template-rows: auto 1fr; }
+        .yta-scen { grid-area: scen; min-width: 0; } .yta-panel { grid-area: panel; } .yta-under { grid-area: under; }
+        @media (max-width: 1023px) { .sim-rutnat { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scen" "panel" "under"; grid-template-rows: none; } }
+        @media (max-width: 900px) { .under-scen { grid-template-columns: 1fr; } }
+        .rakning { font-size: 15px; line-height: 1.55; color: var(--lab-ink, #0f1620); }
+        .rakning .rad { margin-bottom: 4px; }
+        .rakning .rad > span { white-space: nowrap; }
+        .rakning sub { font-size: 0.7em; }
+        .rakning .slutsats { margin: 6px 0 10px; }
+        .rakning ul, .rakning ol { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+        .rakning ul { list-style: disc; } .rakning ol { list-style: decimal; }
+
+        .formelkort {
+            display: inline-flex; align-items: flex-end; gap: 9px; margin-top: 16px; padding: 12px 20px; max-width: 100%;
+            background: var(--lab-bg-panel, #ffffff); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28)); border-radius: 10px;
+        }
+        .fkol { display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .flbl { font-size: 10px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.2; margin-bottom: 4px; }
+        .fnum { font-size: 20px; white-space: nowrap; color: var(--lab-ink, #0f1620); }
+        .fnum sub { font-size: 12px; }
         @media (max-width: 600px) {
-            .formula-scroll { flex-wrap: nowrap !important; overflow-x: auto;
-                              justify-content: flex-start;
-                              -webkit-overflow-scrolling: touch; }
-            .formula-scroll > * { flex-shrink: 0; }
-            .formula-scroll .text-2xl { font-size: 1.15rem; }
-            .formula-scroll .text-xl { font-size: 1rem; }
-            .formula-scroll .text-xs { font-size: 0.62rem; }
-            .medium1-label { transform: translate(120px, 0); }
+            .formelkort { gap: 5px; padding: 10px 10px; }
+            .flbl { font-size: 9px; letter-spacing: 0; }
+            .fnum { font-size: 18px; }
         }
     </style>
 </head>
@@ -208,1089 +198,415 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useRef, useCallback, useMemo, useEffect } = React;
+        const { useState, useRef, useEffect } = React;
 
-        const Slider = ({ id, label, value, min, max, step, onChange, displayPrecision = 2, suffix = '' }) => {
-            return (
-                <div className="flex flex-col gap-2">
-                    <div className="flex justify-between text-sm">
-                        <label htmlFor={id} className="text-slate-400">{label}</label>
-                        <span className="font-mono text-cyan-400">{value.toFixed(displayPrecision).replace('.', ',')}{suffix}</span>
-                    </div>
-                    <input
-                        id={id}
-                        type="range"
-                        min={min}
-                        max={max}
-                        step={step}
-                        value={value}
-                        onChange={onChange}
-                        className="w-full appearance-none cursor-pointer"
-                    />
-                </div>
-            );
-        };
+        const MINI = document.documentElement.classList.contains('mini-mode');
 
-        const MATERIALS = [
-            { name: 'Luft', n: 1.00 },
-            { name: 'Vatten', n: 1.33 },
-            { name: 'Glas', n: 1.52 },
-            { name: 'Diamant', n: 2.42 }
+        const AMNEN = [
+            { namn: 'Luft', n: 1.00 },
+            { namn: 'Vatten', n: 1.33 },
+            { namn: 'Glas', n: 1.52 },
+            { namn: 'Diamant', n: 2.42 }
         ];
+        const amne = (n) => { const m = AMNEN.find(a => Math.abs(n - a.n) < 0.005); return m ? m.namn : null; };
+        const RAD = Math.PI / 180;
+        const tal = (x, d) => { const s = x.toFixed(d); return parseFloat(s) === 0 ? '0' : s.replace('.', ','); };
+        const grad = (x) => tal(Math.abs(x), 1) + '°';
 
-        const MaterialButtons = ({ value, onSelect }) => (
-            <div className="flex gap-1.5 flex-wrap">
-                {MATERIALS.map(m => {
-                    const active = Math.abs(value - m.n) < 0.005;
-                    return (
-                        <button
-                            key={m.name}
-                            type="button"
-                            onClick={() => onSelect(m.n)}
-                            className="px-2.5 py-1 text-xs rounded-md transition"
-                            style={active ? {
-                                background: 'var(--lab-ink, #0f1620)',
-                                border: '1px solid var(--lab-ink, #0f1620)',
-                                color: 'var(--lab-bg, #f3eee4)'
-                            } : {
-                                background: 'var(--lab-bg-panel, #ffffff)',
-                                border: '1px solid var(--lab-line-strong, rgba(15,22,32,0.28))',
-                                color: 'var(--lab-ink, #0f1620)'
-                            }}
-                        >
-                            {m.name}
-                        </button>
-                    );
-                })}
+        // Allt som räknas fram ur infallsvinkeln (grader, 0–89,9) och de två brytningsindexen.
+        // R är andelen ljus som reflekteras vid ytan (Fresnels formler, opolariserat ljus).
+        function berakna(iGrad, n1, n2) {
+            const si = Math.sin(iGrad * RAD), sb = n1 * si / n2;
+            const grans = n1 > n2 + 0.0005 ? Math.asin(n2 / n1) / RAD : null;
+            const total = sb >= 1;
+            const b = total ? null : Math.asin(sb) / RAD;
+            let R = 1;
+            if (!total) {
+                const c1 = Math.cos(iGrad * RAD), c2 = Math.cos(b * RAD);
+                const rs = (n1 * c1 - n2 * c2) / (n1 * c1 + n2 * c2);
+                const rp = (n1 * c2 - n2 * c1) / (n1 * c2 + n2 * c1);
+                R = (rs * rs + rp * rp) / 2;
+            }
+            return { i: iGrad, b, total, grans, R, vl: n1 * si };
+        }
+
+        const Storhet = ({ b, i }) => <><em>{b}</em>{i && <sub>{i}</sub>}</>;
+
+        // Reglagen. Samma innehåll i sidopanelen och i rutan i helskärm, men aldrig på två ställen samtidigt.
+        const Glidare = ({ etikett, varde, text, min, max, step, onChange, namn }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span>{etikett}</span>
+                    <span className="st-val">{text}</span>
+                </div>
+                <input type="range" min={min} max={max} step={step} value={varde} aria-label={namn}
+                       onChange={e => onChange(parseFloat(e.target.value))} />
+            </div>
+        );
+        const Amnesknappar = ({ varde, satt, namn }) => (
+            <div className="fs-materials" role="group" aria-label={namn}>
+                {AMNEN.map(m => (
+                    <button key={m.namn} type="button" aria-pressed={Math.abs(varde - m.n) < 0.005}
+                            className={'fs-mat-btn' + (Math.abs(varde - m.n) < 0.005 ? ' active' : '')}
+                            onClick={() => satt(m.n)}>{m.namn}</button>
+                ))}
+            </div>
+        );
+        const Radio = ({ grupp, val, varde, satt, children }) => (
+            <label><input type="radio" name={grupp} checked={val === varde} onChange={() => satt(varde)} /> {children}</label>
+        );
+        const Kryss = ({ pa, satt, children }) => (
+            <label><input type="checkbox" checked={pa} onChange={e => satt(e.target.checked)} /> {children}</label>
+        );
+        const Reglage = ({ s, prefix, kort }) => (
+            <div className="reglage">
+                <Glidare namn="Infallsvinkel" etikett={<>Infallsvinkel <Storhet b="i" i={s.tre ? '1' : ''} /></>}
+                         varde={Math.abs(s.vinkel)} text={grad(s.vinkel)} min={0} max={89.9} step={0.1} onChange={s.sattI} />
+                <div className="reglage-del">
+                    <Glidare namn="Brytningsindex för medium 1" etikett={<>Medium 1, <Storhet b="n" i="1" /></>}
+                             varde={s.n1} text={tal(s.n1, 2)} min={1} max={2.5} step={0.01} onChange={s.setN1} />
+                    <Amnesknappar varde={s.n1} satt={s.setN1} namn="Ämne i medium 1" />
+                </div>
+                <div className="reglage-del">
+                    <Glidare namn="Brytningsindex för medium 2" etikett={<>Medium 2, <Storhet b="n" i="2" /></>}
+                             varde={s.n2} text={tal(s.n2, 2)} min={1} max={2.5} step={0.01} onChange={s.setN2} />
+                    <Amnesknappar varde={s.n2} satt={s.setN2} namn="Ämne i medium 2" />
+                </div>
+                <button type="button" className="fs-mat-btn byt-knapp"
+                        onClick={() => { s.setN1(s.n2); s.setN2(s.n1); }}>Byt plats på ämnena</button>
+                {!kort && <>
+                    <div className="st-title">Visa</div>
+                    <Kryss pa={s.visaR} satt={s.setVisaR}>Reflekterat ljus</Kryss>
+                    <Kryss pa={s.visaV} satt={s.setVisaV}>Vinklar</Kryss>
+                    {s.visaV && <div className="st-radgrupp" style={{ marginLeft: 20 }}>
+                        <Radio grupp={prefix + 'vinkel'} val={s.varden} varde={true} satt={s.setVarden}>Värden</Radio>
+                        <Radio grupp={prefix + 'vinkel'} val={s.varden} varde={false} satt={s.setVarden}>Beteckningar</Radio>
+                    </div>}
+                    <div className="st-title">Skikt</div>
+                    <div className="st-radgrupp">
+                        <Radio grupp={prefix + 'skikt'} val={s.tre} varde={false} satt={s.setTre}>Två</Radio>
+                        <Radio grupp={prefix + 'skikt'} val={s.tre} varde={true} satt={s.setTre}>Tre (en skiva av medium 2)</Radio>
+                    </div>
+                    <div className="st-title">Laserns färg</div>
+                    <div className="st-radgrupp">
+                        <Radio grupp={prefix + 'farg'} val={s.rod} varde={false} satt={s.setRod}>Grön</Radio>
+                        <Radio grupp={prefix + 'farg'} val={s.rod} varde={true} satt={s.setRod}>Röd</Radio>
+                    </div>
+                </>}
             </div>
         );
 
-        const ControlsView = ({ n1, setN1, n2, setN2, incidentAngle, setIncidentAngle, showReflected, setShowReflected, showAngles, setShowAngles, angleDisplay, setAngleDisplay, laserColor, setLaserColor, layerMode, setLayerMode }) => {
-            const theta1Rad = incidentAngle * (Math.PI / 180);
-            const sinTheta2 = (n1 / n2) * Math.sin(theta1Rad);
-            const isTIR = Math.abs(sinTheta2) > 1;
-            const theta2 = isTIR ? 0 : -Math.asin(sinTheta2) * (180 / Math.PI);
+        // ---------------------------------------------------------------- scenen
+        const Scen = ({ s, r }) => {
+            const svgRef = useRef(null), wrapRef = useRef(null), drar = useRef(false);
+            const [fs, setFs] = useState(false);
+            const [oppen, setOppen] = useState(true);
+            const [smal, setSmal] = useState(window.matchMedia('(max-width: 600px)').matches);
+
+            useEffect(() => {
+                const h = () => setFs((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current);
+                const mq = window.matchMedia('(max-width: 600px)'), m = () => setSmal(mq.matches);
+                document.addEventListener('fullscreenchange', h);
+                document.addEventListener('webkitfullscreenchange', h);
+                mq.addEventListener('change', m);
+                return () => {
+                    document.removeEventListener('fullscreenchange', h);
+                    document.removeEventListener('webkitfullscreenchange', h);
+                    mq.removeEventListener('change', m);
+                };
+            }, []);
+            const vaxlaFs = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement)
+                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+            };
+
+            // Mått. På telefon är scenen smalare, så att text och vinklar blir läsbara.
+            const W = smal ? 460 : 800, H = smal ? 430 : 450;
+            const Y1 = s.tre ? (smal ? 180 : 188) : H / 2;       // övre gränsytan
+            const TJ = s.tre ? 130 : H - Y1;                       // tjockleken hos medium 2
+            const Y2 = Y1 + TJ, X = W / 2;
+            const PEN = 92, PL = 80, PH = 15;
+            const FARG = s.rod
+                ? { core: '#b91c1c', hot: '#fecaca', glow: '#f87171' }
+                : { core: '#15803d', hot: '#bbf7d0', glow: '#4ade80' };
+            const BLA = '#1c3d6b', LILA = '#6d28d9';
+
+            // sg = −1 när lasern är till vänster om normalen, +1 till höger
+            const sg = s.vinkel > 0 ? 1 : -1;
+            const i = r.i * RAD, b = r.total ? 0 : r.b * RAD;
+            const p = (x, y) => ({ x, y });
+            // punkten där en stråle från q i riktningen (dx, dy) når scenens kant eller y = stopp
+            const tillKant = (q, dx, dy, stopp) => {
+                let t = 2000;
+                if (dx > 1e-6) t = Math.min(t, (W - q.x) / dx);
+                if (dx < -1e-6) t = Math.min(t, -q.x / dx);
+                const yk = dy > 0 ? (stopp == null ? H : stopp) : (stopp == null ? 0 : stopp);
+                if (Math.abs(dy) > 1e-6) t = Math.min(t, (yk - q.y) / dy);
+                return p(q.x + dx * t, q.y + dy * t);
+            };
+            const spets = p(X + sg * PEN * Math.sin(i), Y1 - PEN * Math.cos(i));
+            const T1 = p(X, Y1);
+            const bryts = r.total ? null : tillKant(T1, -sg * Math.sin(b), Math.cos(b), s.tre ? Y2 : null);
+            const T2 = s.tre && bryts && Math.abs(bryts.y - Y2) < 0.5 ? bryts : null;
+            const upp = tillKant(T1, -sg * Math.sin(i), -Math.cos(i));
+            const ut = T2 ? tillKant(T2, -sg * Math.sin(i), Math.cos(i)) : null;
+            const upp2 = T2 ? tillKant(T2, -sg * Math.sin(b), -Math.cos(b), Y1) : null;
+            const reflex = r.total || (s.visaR && r.R > 0.0005);
+
+            const Stral = ({ a, e, styrka = 1 }) => {
+                const dx = e.x - a.x, dy = e.y - a.y, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
+                const mx = a.x + dx * 0.55, my = a.y + dy * 0.55;
+                return <g opacity={styrka}>
+                    <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={FARG.glow} strokeWidth="10" opacity="0.35" />
+                    <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={FARG.core} strokeWidth="3.8" />
+                    <line x1={a.x} y1={a.y} x2={e.x} y2={e.y} stroke={FARG.hot} strokeWidth="1.2" />
+                    {l > 34 && <polygon fill={FARG.core} points={
+                        `${mx + ux * 9},${my + uy * 9} ${mx - ux * 6 - uy * 7},${my - uy * 6 + ux * 7} ${mx - ux * 6 + uy * 7},${my - uy * 6 - ux * 7}`} />}
+                </g>;
+            };
+            // hur starkt en reflekterad stråle ritas: svagast 0,3 så att den alltid syns
+            const styrkaR = r.total ? 1 : 0.3 + 0.7 * r.R;
+
+            // Vinkelbåge från normalen med etikett. ned = under ytan, sida = −1 vänster, +1 höger.
+            const Vinkel = ({ q, v, sida, ned, radie, farg, tecken, index }) => {
+                if (v < 1) return null;
+                const a = v * RAD, my = ned ? 1 : -1;
+                const pk = (rr, w) => p(q.x + sida * rr * Math.sin(w), q.y + my * rr * Math.cos(w));
+                const e = pk(radie, a);
+                // små vinklar: etiketten står utanför strålen i stället för i den trånga kilen
+                const trang = v < (s.varden ? 44 : 24);
+                const t = trang ? pk(radie + 26, a + (s.varden ? 27 : 17) * RAD) : pk(radie + (s.varden ? 27 : 18), a / 2);
+                return <g>
+                    <path d={`M ${q.x} ${q.y + my * radie} A ${radie} ${radie} 0 0 ${(sida > 0) === !ned ? 1 : 0} ${e.x} ${e.y}`}
+                          fill="none" stroke={farg} strokeWidth="2.2" />
+                    <text x={t.x} y={t.y + 6} fill={farg} fontSize="17" fontWeight="600" textAnchor="middle">
+                        {s.varden ? grad(v) : <><tspan fontStyle="italic">{tecken}</tspan>{index && <tspan fontSize="12" dy="4">{index}</tspan>}</>}
+                    </text>
+                </g>;
+            };
+
+            // Dra var som helst i scenen
+            const folj = (e) => {
+                const svg = svgRef.current, m = svg && svg.getScreenCTM();
+                if (!m) return;
+                const pt = svg.createSVGPoint();
+                pt.x = e.clientX; pt.y = e.clientY;
+                const q = pt.matrixTransform(m.inverse());
+                const v = Math.atan2(q.x - X, Math.max(0.01, Y1 - q.y)) / RAD;
+                s.setVinkel(Math.max(-89.9, Math.min(89.9, v)));
+            };
+            const ned = (e) => { drar.current = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} folj(e); };
+            const flytt = (e) => { if (drar.current) folj(e); };
+            const slapp = () => { drar.current = false; };
+
+            const op1 = Math.min(1, Math.max(0, (s.n1 - 1) * 1.1));
+            const op2 = Math.min(1, Math.max(0, (s.n2 - 1) * 1.1));
+            // Ämnenas namn står på laserns sida, där den brutna strålen aldrig går
+            const lx = sg < 0 ? (smal && r.i > 30 ? 84 : 18) : W - 18, ank = sg < 0 ? 'start' : 'end';
+            const hogt = smal && r.i > 30;
+            const Etikett = ({ y, x, n, nr, farg }) => (
+                <text x={x == null ? lx : x} y={y} textAnchor={x == null ? ank : 'start'} fill={farg} fontSize="19" fontWeight="500">
+                    {(amne(n) || 'Medium ' + nr) + ', '}<tspan fontStyle="italic">n</tspan><tspan fontSize="13" dy="4">{nr}</tspan><tspan dy="-4">{' = ' + tal(n, 2)}</tspan>
+                </text>
+            );
+            const Yta = ({ y }) => <line x1="0" y1={y} x2={W} y2={y} stroke="rgba(28,61,107,0.75)" strokeWidth="2.2" />;
+            const Normal = ({ x, y0, y1 }) => <line x1={x} y1={y0} x2={x} y2={y1} stroke="rgba(15,22,32,0.55)" strokeWidth="1.8" strokeDasharray="7 6" />;
 
             return (
-                <div className="glass-card p-6 h-full flex flex-col gap-6">
-                    <div>
-                        <h2 className="text-xl font-semibold text-cyan-400 mb-2">Inställningar</h2>
-                        <p className="text-sm text-slate-400">
-                            Justera parametrarna med reglagen nedan, eller dra i ljusstrålen för att ändra infallsvinkeln.
-                        </p>
-                    </div>
+                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet" className="scen-svg"
+                         fontFamily="Poppins, sans-serif" role="img"
+                         aria-label="En laserstråle träffar gränsen mellan två ämnen. En del av ljuset bryts och en del reflekteras. Dra i laserpennan för att ändra infallsvinkeln."
+                         onPointerDown={ned} onPointerMove={flytt} onPointerUp={slapp} onPointerCancel={slapp}>
+                        <defs>
+                            <linearGradient id="papper" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="#f7f2e8" /><stop offset="100%" stopColor="#ece3d2" />
+                            </linearGradient>
+                            <pattern id="rutor" width="25" height="25" patternUnits="userSpaceOnUse">
+                                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(96,130,175,0.20)" strokeWidth="0.8" />
+                            </pattern>
+                            <linearGradient id="kropp" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="rgba(44,112,186,0.52)" /><stop offset="14%" stopColor="rgba(84,150,212,0.34)" />
+                                <stop offset="50%" stopColor="rgba(128,186,232,0.28)" />
+                                <stop offset="86%" stopColor="rgba(84,150,212,0.34)" /><stop offset="100%" stopColor="rgba(44,112,186,0.52)" />
+                            </linearGradient>
+                            <linearGradient id="over" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="rgba(128,186,232,0.24)" /><stop offset="100%" stopColor="rgba(44,112,186,0.48)" />
+                            </linearGradient>
+                            <linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="rgba(44,112,186,0.48)" /><stop offset="100%" stopColor="rgba(128,186,232,0.24)" />
+                            </linearGradient>
+                            <linearGradient id="penna" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor="#64748b" /><stop offset="35%" stopColor="#334155" /><stop offset="100%" stopColor="#020617" />
+                            </linearGradient>
+                            <radialGradient id="traff"><stop offset="0%" stopColor={FARG.hot} /><stop offset="30%" stopColor={FARG.glow} stopOpacity="0.75" /><stop offset="100%" stopColor={FARG.glow} stopOpacity="0" /></radialGradient>
+                        </defs>
+                        <rect width={W} height={H} fill="url(#papper)" />
+                        <rect width={W} height={H} fill="url(#rutor)" />
+                        <g opacity={op1}>
+                            <rect width={W} height={Y1} fill="url(#over)" />
+                            {s.tre && <rect y={Y2} width={W} height={H - Y2} fill="url(#under)" />}
+                        </g>
+                        <rect y={Y1} width={W} height={TJ} fill="url(#kropp)" opacity={op2} />
+                        <Yta y={Y1} />{s.tre && <Yta y={Y2} />}
 
-                    <div className="space-y-6">
-                        <Slider
-                            id="incident-angle"
-                            label={<>Infallsvinkel (<i>i</i><sub>1</sub>)</>}
-                            min={-89.9}
-                            max={89.9}
-                            step={0.1}
-                            value={incidentAngle}
-                            onChange={(e) => setIncidentAngle(parseFloat(e.target.value))}
-                            displayPrecision={1}
-                            suffix="°"
-                        />
-                        <div className="flex flex-col gap-2">
-                            <Slider
-                                id="n1-slider"
-                                label={<>Brytningsindex medium 1 (<i>n</i>₁)</>}
-                                min={1.00}
-                                max={2.50}
-                                step={0.01}
-                                value={n1}
-                                onChange={(e) => setN1(parseFloat(e.target.value))}
-                            />
-                            <MaterialButtons value={n1} onSelect={setN1} />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <Slider
-                                id="n2-slider"
-                                label={<>Brytningsindex block (<i>n</i>₂)</>}
-                                min={1.00}
-                                max={2.50}
-                                step={0.01}
-                                value={n2}
-                                onChange={(e) => setN2(parseFloat(e.target.value))}
-                            />
-                            <MaterialButtons value={n2} onSelect={setN2} />
-                        </div>
+                        <Normal x={X} y0={0} y1={r.total ? Y1 + 48 : s.tre ? Y2 : H} />
+                        {T2 && <Normal x={T2.x} y0={Y1} y1={H} />}
 
-                        <div className="pt-1">
-                            <span className="text-sm text-slate-400 block mb-2">Antal skikt</span>
-                            <div className="flex flex-col gap-1.5">
-                                <label className="flex items-center gap-2 cursor-pointer select-none">
-                                    <input
-                                        type="radio"
-                                        name="layer-mode"
-                                        value="three"
-                                        checked={layerMode === 'three'}
-                                        onChange={() => setLayerMode('three')}
-                                        className="w-4 h-4 cursor-pointer"
-                                        style={{ accentColor: '#c8324a' }}
-                                    />
-                                    <span className="text-sm text-slate-300">Tre skikt (medium 1 + 2 + 1)</span>
-                                </label>
-                                <label className="flex items-center gap-2 cursor-pointer select-none">
-                                    <input
-                                        type="radio"
-                                        name="layer-mode"
-                                        value="two"
-                                        checked={layerMode === 'two'}
-                                        onChange={() => setLayerMode('two')}
-                                        className="w-4 h-4 cursor-pointer"
-                                        style={{ accentColor: '#c8324a' }}
-                                    />
-                                    <span className="text-sm text-slate-300">Två skikt (medium 1 + 2)</span>
-                                </label>
-                            </div>
-                        </div>
+                        {reflex && <Stral a={T1} e={upp} styrka={styrkaR} />}
+                        {s.visaR && T2 && r.R > 0.0005 && <Stral a={T2} e={upp2} styrka={styrkaR} />}
+                        {bryts && <Stral a={T1} e={bryts} />}
+                        {ut && <Stral a={T2} e={ut} />}
+                        <Stral a={spets} e={T1} />
+                        <circle cx={X} cy={Y1} r="15" fill="url(#traff)" />
+                        {T2 && <circle cx={T2.x} cy={T2.y} r="15" fill="url(#traff)" />}
 
-                        <label htmlFor="show-reflected" className="flex items-center gap-3 cursor-pointer select-none pt-1">
-                            <input
-                                id="show-reflected"
-                                type="checkbox"
-                                checked={showReflected}
-                                onChange={(e) => setShowReflected(e.target.checked)}
-                                className="w-4 h-4 cursor-pointer"
-                                style={{ accentColor: '#c8324a' }}
-                            />
-                            <span className="text-sm text-slate-300">Visa reflekterade strålar</span>
-                        </label>
+                        {/* laserpennan, med en osynlig yta runt om som gör den lätt att ta tag i */}
+                        <g transform={`translate(${spets.x} ${spets.y}) rotate(${90 + s.vinkel})`} className="laserpenna">
+                            <rect x={-PL - 14} y="-28" width={PL + 34} height="56" fill="transparent" />
+                            <rect x={-PL} y={-PH / 2} width={PL - 6} height={PH} rx="3.5" fill="url(#penna)" stroke="rgba(15,22,32,0.7)" />
+                            <rect x="-7" y={-PH / 2 - 1.5} width="7" height={PH + 3} rx="1.6" fill="#d7dde6" stroke="rgba(15,22,32,0.7)" />
+                            <circle cx={-PL + 16} cy="0" r="4" fill={FARG.glow} stroke="#cfd6df" strokeWidth="1.4" />
+                        </g>
 
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="show-angles" className="flex items-center gap-3 cursor-pointer select-none">
-                                <input
-                                    id="show-angles"
-                                    type="checkbox"
-                                    checked={showAngles}
-                                    onChange={(e) => setShowAngles(e.target.checked)}
-                                    className="w-4 h-4 cursor-pointer"
-                                    style={{ accentColor: '#c8324a' }}
-                                />
-                                <span className="text-sm text-slate-300">Visa vinklar</span>
-                            </label>
-                            {showAngles && (
-                                <div className="flex flex-col gap-1.5 ml-7">
-                                    <label className="flex items-center gap-2 cursor-pointer select-none">
-                                        <input
-                                            type="radio"
-                                            name="angle-display"
-                                            value="labels"
-                                            checked={angleDisplay === 'labels'}
-                                            onChange={() => setAngleDisplay('labels')}
-                                            className="w-4 h-4 cursor-pointer"
-                                            style={{ accentColor: '#c8324a' }}
-                                        />
-                                        <span className="text-sm text-slate-300">Beteckningar</span>
-                                    </label>
-                                    <label className="flex items-center gap-2 cursor-pointer select-none">
-                                        <input
-                                            type="radio"
-                                            name="angle-display"
-                                            value="values"
-                                            checked={angleDisplay === 'values'}
-                                            onChange={() => setAngleDisplay('values')}
-                                            className="w-4 h-4 cursor-pointer"
-                                            style={{ accentColor: '#c8324a' }}
-                                        />
-                                        <span className="text-sm text-slate-300">Värden</span>
-                                    </label>
-                                </div>
-                            )}
-                        </div>
+                        <Etikett y={hogt ? 34 : Y1 - 13} x={hogt ? (sg < 0 ? (MINI ? 98 : 66) : null) : null} n={s.n1} nr="1" farg="#3f4a5c" />
+                        <Etikett y={Y1 + 29} n={s.n2} nr="2" farg={BLA} />
 
-                        <div className="pt-1">
-                            <span className="text-sm text-slate-400 block mb-2">Laserfärg</span>
-                            <div className="flex gap-4">
-                                <label className="flex items-center gap-2 cursor-pointer select-none">
-                                    <input
-                                        type="radio"
-                                        name="laser-color"
-                                        value="green"
-                                        checked={laserColor === 'green'}
-                                        onChange={() => setLaserColor('green')}
-                                        className="w-4 h-4 cursor-pointer"
-                                        style={{ accentColor: '#22c55e' }}
-                                    />
-                                    <span className="text-sm text-slate-300">Grön</span>
-                                </label>
-                                <label className="flex items-center gap-2 cursor-pointer select-none">
-                                    <input
-                                        type="radio"
-                                        name="laser-color"
-                                        value="red"
-                                        checked={laserColor === 'red'}
-                                        onChange={() => setLaserColor('red')}
-                                        className="w-4 h-4 cursor-pointer"
-                                        style={{ accentColor: '#ef4444' }}
-                                    />
-                                    <span className="text-sm text-slate-300">Röd</span>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
+                        {s.visaV && <g>
+                            <Vinkel q={T1} v={r.i} sida={sg} radie={44} farg={BLA} tecken="i" index={s.tre ? '1' : ''} />
+                            {reflex && <Vinkel q={T1} v={r.i} sida={-sg} radie={44} farg={BLA} tecken="r" index={s.tre ? '1' : ''} />}
+                            {!r.total && <Vinkel q={T1} v={r.b} sida={-sg} ned radie={44} farg={LILA} tecken="b" index={s.tre ? '1' : ''} />}
+                            {T2 && <Vinkel q={T2} v={r.b} sida={sg} radie={38} farg={LILA} tecken="i" index="2" />}
+                            {T2 && <Vinkel q={T2} v={r.i} sida={-sg} ned radie={38} farg={BLA} tecken="b" index="2" />}
+                        </g>}
 
-                    <div className="mt-4 pt-6 space-y-3" style={{ borderTop: '1px solid var(--lab-line-strong, rgba(15,22,32,0.28))' }}>
-                        <div className="flex justify-between items-center p-3 rounded-lg"
-                             style={{ background: 'var(--lab-bg-panel, #ffffff)', border: '1px solid var(--lab-line, rgba(15,22,32,0.12))' }}>
-                            <span className="text-slate-300">Infallsvinkel (<i>i</i><sub>1</sub>):</span>
-                            <span className="font-mono text-lg text-cyan-300">{incidentAngle.toFixed(1).replace('.', ',')}°</span>
+                        {r.total && <text x={X} y={Y1 + 76} textAnchor="middle" fill="#a11d33" fontSize="21" fontWeight="600">Totalreflexion</text>}
+                        {r.total && <text x={X} y={Y1 + 101} textAnchor="middle" fill="#a11d33" fontSize="16">Inget ljus går in i medium 2.</text>}
+                    </svg>
+
+                    {fs && !oppen && (
+                        <button className="st-show-btn" onClick={() => setOppen(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                            </svg>
+                        </button>
+                    )}
+                    {fs && oppen && (
+                        <div className="scene-toggles">
+                            <button className="st-hide" onClick={() => setOppen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                            </button>
+                            <div className="st-title">Reglage</div>
+                            <Reglage s={s} prefix="fs-" />
                         </div>
-                        <div className="flex justify-between items-center p-3 rounded-lg"
-                             style={{ background: 'var(--lab-bg-panel, #ffffff)', border: '1px solid var(--lab-line, rgba(15,22,32,0.12))' }}>
-                            <span className="text-slate-300">Brytningsvinkel (<i>b</i><sub>1</sub>):</span>
-                            {isTIR ? (
-                                <span className="font-semibold text-sm text-right" style={{ color: 'var(--lab-accent, #c8324a)' }}>Totalreflexion</span>
-                            ) : (
-                                <span className="font-mono text-lg text-cyan-300">{theta2.toFixed(1).replace('.', ',')}°</span>
-                            )}
-                        </div>
-                    </div>
+                    )}
+                    <button className="fs-btn" onClick={vaxlaFs} aria-label="Fullskärm" title={fs ? 'Lämna fullskärm' : 'Fullskärm'}>{fs ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
                 </div>
             );
         };
 
-        const SimulationView = ({ n1, setN1, n2, setN2, incidentAngle, setIncidentAngle, showReflected, setShowReflected, showAngles, setShowAngles, angleDisplay, setAngleDisplay, laserColor, setLaserColor, layerMode, setLayerMode }) => {
-            const svgRef = useRef(null);
-            const sceneWrapRef = useRef(null);
-            const [isDragging, setIsDragging] = useState(false);
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(true);
-
-            const isRedLaser = laserColor === 'red';
-            // Laserfärger för den ljusa pappersscenen: en mörk, mättad kärna
-            // som håller kontrast mot papperet, en tunn ljus mittlinje (den
-            // "heta" kärnan) och ett mjukt sken i en ljusare ton runt om.
-            // Neongrönt (#39ff14) mot papper gav en stråle som knappt syntes
-            // (påpekat 2026-09-14).
-            const LASER = isRedLaser
-                ? { core: '#b91c1c', hot: '#fecaca', glow: '#f87171', aperture: '#fecaca' }
-                : { core: '#15803d', hot: '#bbf7d0', glow: '#4ade80', aperture: '#bbf7d0' };
-            const rayColor = LASER.core;
-            const apertureCenterColor = LASER.aperture;
-            const glowEdgeColor = LASER.glow;
-
-            useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
-            }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
-            };
-
-            const isTwoLayer = layerMode === 'two';
-
-            const VIEWBOX_WIDTH = 800;
-            const VIEWBOX_HEIGHT = 450;
-            const BLOCK_Y = isTwoLayer ? VIEWBOX_HEIGHT / 2 : 125;
-            const BLOCK_HEIGHT = 200;
-            const ENTRY_X = VIEWBOX_WIDTH / 2;
-            const RAY_LENGTH = 175;
-            const PEN_DIST = 95;
-            const PEN_BODY_LEN = 84;
-            const PEN_BODY_H = 14;
-
-            const effectiveBlockHeight = isTwoLayer ? VIEWBOX_HEIGHT - BLOCK_Y : BLOCK_HEIGHT;
-
-            const calculations = useMemo(() => {
-                const theta1Rad = incidentAngle * (Math.PI / 180);
-                const sinTheta2 = (n1 / n2) * Math.sin(theta1Rad);
-                const isTIR = n1 > n2 && Math.abs(sinTheta2) > 1;
-                const theta2Rad = isTIR ? 0 : -Math.asin(sinTheta2);
-
-                const penTip = {
-                    x: ENTRY_X + PEN_DIST * Math.sin(theta1Rad),
-                    y: BLOCK_Y - PEN_DIST * Math.cos(theta1Rad)
-                };
-                const p2 = { x: ENTRY_X, y: BLOCK_Y };
-
-                let p3, p4;
-
-                if (isTIR) {
-                    p3 = {
-                        x: ENTRY_X - RAY_LENGTH * Math.sin(theta1Rad),
-                        y: BLOCK_Y - RAY_LENGTH * Math.cos(theta1Rad)
-                    };
-                    p4 = p3;
-                } else if (isTwoLayer) {
-                    const dy = VIEWBOX_HEIGHT - BLOCK_Y;
-                    const internalDx = dy * Math.tan(theta2Rad);
-                    p3 = { x: ENTRY_X + internalDx, y: VIEWBOX_HEIGHT };
-                    p4 = p3;
-                } else {
-                    const internalDx = BLOCK_HEIGHT * Math.tan(theta2Rad);
-                    p3 = { x: ENTRY_X + internalDx, y: BLOCK_Y + BLOCK_HEIGHT };
-
-                    p4 = {
-                        x: p3.x - RAY_LENGTH * Math.sin(theta1Rad),
-                        y: p3.y + RAY_LENGTH * Math.cos(theta1Rad)
-                    };
-                }
-
-                // Reflekterad stråle vid övre gränsytan (partiell reflexion, tillbaka in i medium 1)
-                const pR = {
-                    x: ENTRY_X - RAY_LENGTH * Math.sin(theta1Rad),
-                    y: BLOCK_Y - RAY_LENGTH * Math.cos(theta1Rad)
-                };
-
-                // Reflekterad stråle vid undre gränsytan (partiell reflexion, tillbaka in i medium 2)
-                let pR2 = null;
-                if (!isTIR && !isTwoLayer) {
-                    pR2 = {
-                        x: p3.x + RAY_LENGTH * Math.sin(theta2Rad),
-                        y: p3.y - RAY_LENGTH * Math.cos(theta2Rad)
-                    };
-                }
-
-                return { penTip, p2, p3, p4, pR, pR2, theta1Rad, theta2Rad, isTIR };
-            }, [incidentAngle, n1, n2, isTwoLayer]);
-
-            const { penTip, p2, p3, p4, pR, pR2, theta1Rad, theta2Rad, isTIR } = calculations;
-
-            // Materialberoende opacitet: luft (n=1) → nästan osynlig medium-effekt,
-            // glas/diamant → tydlig och briljant. Skalar specular och kropp gemensamt.
-            const glassOpacity = Math.min(1.0, Math.max(0.16, (n2 - 1) * 1.05 + 0.16));
-            const medium1Opacity = Math.min(1.0, Math.max(0, (n1 - 1) * 1.05));
-
-            // Strålens delsträckor: huvudstrålen (heldragen) och de partiellt
-            // reflekterade strålarna (streckade). Ritas i tre lager: sken,
-            // kärna och het mittlinje (se LASER ovan).
-            const beam = [[penTip, p2], [p2, p3]];
-            if (!isTIR && !isTwoLayer) beam.push([p3, p4]);
-            const reflected = [];
-            if (showReflected && !isTIR) {
-                reflected.push([p2, pR]);
-                if (pR2) reflected.push([p3, pR2]);
-            }
-            const segLines = (segs, props) => segs.map(([a, b], k) =>
-                <line key={k} x1={a.x} y1={a.y} x2={b.x} y2={b.y} {...props} />);
-            // Riktningspil mitt på en delsträcka (markören ritar själva spetsen)
-            const midArrow = ([a, b], k, w, op) => {
-                const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
-                const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
-                return <line key={k} x1={mx} y1={my} x2={mx + dx / len} y2={my + dy / len}
-                             stroke={rayColor} strokeWidth={w} opacity={op} markerEnd="url(#arrow)" />;
-            };
-
-            const theta1Deg = Math.abs(incidentAngle);
-            const theta2Deg = isTIR ? 0 : Math.abs(theta2Rad * 180 / Math.PI);
-            const showAngleValues = angleDisplay === 'values';
-            const fmtDeg = (d) => d.toFixed(1).replace('.', ',');
-            const getMediumLabel = (n, fallback) => {
-                const mat = MATERIALS.find(m => Math.abs(n - m.n) < 0.005);
-                return mat ? mat.name : fallback;
-            };
-
-            const handleInteraction = useCallback((e) => {
-                if (!svgRef.current) return;
-
-                let clientX, clientY;
-                if (e.touches) {
-                    clientX = e.touches[0].clientX;
-                    clientY = e.touches[0].clientY;
-                } else {
-                    clientX = e.clientX;
-                    clientY = e.clientY;
-                }
-
-                const svg = svgRef.current;
-                const ctm = svg.getScreenCTM();
-                if (!ctm) return;
-                const pt = svg.createSVGPoint();
-                pt.x = clientX;
-                pt.y = clientY;
-                const svgP = pt.matrixTransform(ctm.inverse());
-
-                const dx = svgP.x - p2.x;
-                let dy = svgP.y - p2.y;
-                if (dy >= 0) dy = -0.01;
-
-                const angleRad = Math.atan2(dx, -dy);
-                const angleDeg = angleRad * (180 / Math.PI);
-
-                const clampedAngle = Math.max(-89.9, Math.min(89.9, angleDeg));
-                setIncidentAngle(clampedAngle);
-
-            }, [p2.x, p2.y, setIncidentAngle]);
-
-            const handleMouseDown = (e) => {
-                setIsDragging(true);
-                handleInteraction(e);
-            };
-
-            const handleMouseUp = () => setIsDragging(false);
-
-            const handleMouseMove = (e) => {
-                if (isDragging) {
-                    handleInteraction(e);
-                }
-            };
-
-            const handleTouchStart = (e) => {
-                setIsDragging(true);
-                handleInteraction(e);
-            };
-
-            const handleTouchMove = (e) => {
-                if (isDragging) {
-                    e.preventDefault();
-                    handleInteraction(e);
-                }
-            };
-
-            const getArcPath = (cx, cy, radius, angle1Rad, angle2Rad) => {
-                const startAngleRad = Math.min(angle1Rad, angle2Rad);
-                const endAngleRad = Math.max(angle1Rad, angle2Rad);
-
-                const startX = cx + radius * Math.sin(startAngleRad);
-                const startY = cy - radius * Math.cos(startAngleRad);
-                const endX = cx + radius * Math.sin(endAngleRad);
-                const endY = cy - radius * Math.cos(endAngleRad);
-
-                return `M ${startX} ${startY} A ${radius} ${radius} 0 0 1 ${endX} ${endY}`;
-            };
-
-            const getDownwardArcPath = (cx, cy, radius, angle1Rad, angle2Rad) => {
-                const startAngleRad = Math.min(angle1Rad, angle2Rad);
-                const endAngleRad = Math.max(angle1Rad, angle2Rad);
-
-                const startX = cx + radius * Math.sin(startAngleRad);
-                const startY = cy + radius * Math.cos(startAngleRad);
-                const endX = cx + radius * Math.sin(endAngleRad);
-                const endY = cy + radius * Math.cos(endAngleRad);
-
-                return `M ${startX} ${startY} A ${radius} ${radius} 0 0 0 ${endX} ${endY}`;
-            };
-
+        // ---------------------------------------------------------------- räkningen under scenen
+        const Rakning = ({ s, r }) => {
+            const i1 = s.tre ? '1' : '';
             return (
-                <div className="scene-wrap" data-theme="ljusPapper"
-                    ref={sceneWrapRef}
-                    onMouseUp={handleMouseUp}
-                    onMouseLeave={handleMouseUp}
-                    onMouseMove={handleMouseMove}
-                    onTouchEnd={handleMouseUp}
-                    onTouchCancel={handleMouseUp}
-                    onTouchMove={handleTouchMove}
-                >
-                    <svg
-                        ref={svgRef}
-                        viewBox={`0 0 ${VIEWBOX_WIDTH} ${VIEWBOX_HEIGHT}`}
-                        preserveAspectRatio="xMidYMid meet"
-                        className="cursor-pointer"
-                        onMouseDown={handleMouseDown}
-                        onTouchStart={handleTouchStart}
-                    >
-                        <defs>
-                            <marker
-                                id="arrow"
-                                viewBox="0 0 10 10"
-                                refX="8"
-                                refY="5"
-                                markerWidth="4"
-                                markerHeight="4"
-                                orient="auto"
-                            >
-                                <path d="M 0 0 L 10 5 L 0 10 z" fill={rayColor} />
-                            </marker>
-                            {/* Pappersbotten med kollegieblocksrutnät (laboranstemat) */}
-                            <linearGradient id="paperBg" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="#f7f2e8"/>
-                                <stop offset="100%" stopColor="#ece3d2"/>
-                            </linearGradient>
-                            <pattern id="paperGrid" width="25" height="25" patternUnits="userSpaceOnUse">
-                                <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(96,130,175,0.20)" strokeWidth="0.8"/>
-                            </pattern>
-                            {/* Glaskropp: kall blå ton, tätast vid ytorna (Fresnel-känsla) */}
-                            <linearGradient id="glassBody" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(44,112,186,0.52)"/>
-                                <stop offset="12%" stopColor="rgba(84,150,212,0.32)"/>
-                                <stop offset="50%" stopColor="rgba(128,186,232,0.26)"/>
-                                <stop offset="88%" stopColor="rgba(84,150,212,0.32)"/>
-                                <stop offset="100%" stopColor="rgba(44,112,186,0.52)"/>
-                            </linearGradient>
-                            {/* Glasreflex: ett snett ljusstråk (brett mjukt + smalt skarpt band)
-                                som löper genom blocket i cirka 60 graders lutning. Ritas i
-                                användarkoordinater så att stråket blir snett även i det breda
-                                blocket (med objectBoundingBox blev det vågräta dimband). */}
-                            <linearGradient id="glassSheen" gradientUnits="userSpaceOnUse"
-                                            x1="150" y1={BLOCK_Y} x2={150 + effectiveBlockHeight * 1.9} y2={BLOCK_Y + effectiveBlockHeight}>
-                                <stop offset="0%" stopColor="rgba(255,255,255,0)"/>
-                                <stop offset="28%" stopColor="rgba(255,255,255,0)"/>
-                                <stop offset="40%" stopColor="rgba(255,255,255,0.55)"/>
-                                <stop offset="47%" stopColor="rgba(255,255,255,0.06)"/>
-                                <stop offset="52%" stopColor="rgba(255,255,255,0.40)"/>
-                                <stop offset="64%" stopColor="rgba(255,255,255,0)"/>
-                                <stop offset="100%" stopColor="rgba(255,255,255,0)"/>
-                            </linearGradient>
-                            {/* Ljus kant precis innanför en polerad yta (tonar bort inåt) */}
-                            <linearGradient id="faceGlowDown" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(255,255,255,0.80)"/>
-                                <stop offset="100%" stopColor="rgba(255,255,255,0)"/>
-                            </linearGradient>
-                            <linearGradient id="faceGlowUp" x1="0" y1="1" x2="0" y2="0">
-                                <stop offset="0%" stopColor="rgba(255,255,255,0.80)"/>
-                                <stop offset="100%" stopColor="rgba(255,255,255,0)"/>
-                            </linearGradient>
-                            {/* Medium 1 när det är vatten eller glas: tonas mot gränsytan */}
-                            <linearGradient id="medium1Upper" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(128,186,232,0.22)"/>
-                                <stop offset="100%" stopColor="rgba(44,112,186,0.48)"/>
-                            </linearGradient>
-                            <linearGradient id="medium1Lower" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(44,112,186,0.48)"/>
-                                <stop offset="100%" stopColor="rgba(128,186,232,0.22)"/>
-                            </linearGradient>
-                            {/* Ljusfläck där strålen träffar en yta (spritt ljus i laserns färg) */}
-                            <radialGradient id="hitGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stopColor={LASER.hot} stopOpacity="1"/>
-                                <stop offset="30%" stopColor={LASER.glow} stopOpacity="0.75"/>
-                                <stop offset="100%" stopColor={LASER.glow} stopOpacity="0"/>
-                            </radialGradient>
-                            <linearGradient id="penBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stopColor="#64748b"/>
-                                <stop offset="35%" stopColor="#334155"/>
-                                <stop offset="55%" stopColor="#1e293b"/>
-                                <stop offset="100%" stopColor="#020617"/>
-                            </linearGradient>
-                            <radialGradient id="penTipGlow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stopColor={apertureCenterColor} stopOpacity="1"/>
-                                <stop offset="60%" stopColor={glowEdgeColor} stopOpacity="0.9"/>
-                                <stop offset="100%" stopColor={glowEdgeColor} stopOpacity="0"/>
-                            </radialGradient>
-                            <filter id="laserGlow" x="-20%" y="-20%" width="140%" height="140%">
-                                <feGaussianBlur stdDeviation="3.4"/>
-                            </filter>
-                        </defs>
+                <section className="glass-card p-5 rakning">
+                    <h2>Stämmer brytningslagen?</h2>
+                    <p className="rad"><span><Storhet b="n" i="1" /> · sin <Storhet b="i" i={i1} /></span> = {tal(s.n1, 2)} · sin {grad(r.i)} = <strong>{tal(r.vl, 3)}</strong></p>
+                    {r.total
+                        ? <p className="rad"><span><Storhet b="n" i="2" /> · sin <Storhet b="b" i={i1} /></span> är högst {tal(s.n2, 2)} · sin 90° = <strong>{tal(s.n2, 2)}</strong></p>
+                        : <p className="rad"><span><Storhet b="n" i="2" /> · sin <Storhet b="b" i={i1} /></span> = {tal(s.n2, 2)} · sin {grad(r.b)} = <strong>{tal(s.n2 * Math.sin(r.b * RAD), 3)}</strong></p>}
+                    <p className="slutsats">{r.total
+                        ? 'Ingen brytningsvinkel är stor nog. Därför reflekteras allt ljus.'
+                        : 'Båda leden är lika stora.'}</p>
+                    <ul>
+                        <li>{r.grans == null
+                            ? (Math.abs(s.n1 - s.n2) < 0.0005
+                                ? 'Medierna har samma brytningsindex. Ljuset går rakt fram, och inget reflekteras.'
+                                : 'Medium 2 är optiskt tätare. Då kan det inte bli totalreflexion.')
+                            : <>Medium 2 är optiskt tunnare. Gränsvinkeln är <strong>{grad(r.grans)}</strong>.</>}</li>
+                        <li>Reflekterat ljus vid ytan: <strong>{r.total ? '100' : r.R * 100 < 0.05 ? '0' : tal(r.R * 100, 1)} %</strong></li>
+                        {s.tre && !r.total && <li>Skivans ytor är parallella. Därför är <Storhet b="i" i="2" /> = <Storhet b="b" i="1" />, och strålen kommer ut i samma riktning som den gick in.</li>}
+                    </ul>
+                </section>
+            );
+        };
+        const ProvaSjalv = () => (
+            <section className="glass-card p-5 rakning">
+                <h2>Prova själv</h2>
+                <ol>
+                    <li>Låt ljuset gå från luft till glas. Vilken vinkel är störst, infallsvinkeln eller brytningsvinkeln? Byt plats på ämnena och jämför.</li>
+                    <li>Låt ljuset gå från vatten till luft. Öka infallsvinkeln sakta. Vad händer med det reflekterade ljuset, och när slutar ljuset gå ut?</li>
+                    <li>Vilken gränsvinkel har diamant mot luft? Varför glittrar en diamant mer än en glasbit?</li>
+                    <li>Välj tre skikt. Jämför riktningen på strålen före och efter skivan.</li>
+                </ol>
+            </section>
+        );
 
-                        {/* Pappersbotten med rutnät */}
-                        <rect x="0" y="0" width={VIEWBOX_WIDTH} height={VIEWBOX_HEIGHT} fill="url(#paperBg)"/>
-                        <rect x="0" y="0" width={VIEWBOX_WIDTH} height={VIEWBOX_HEIGHT} fill="url(#paperGrid)"/>
-
-                        {/* === MEDIUM 1: genomskinligt när det är luft, blåtonat när det är
-                            vatten eller glas (opaciteten följer n1) === */}
-                        {medium1Opacity > 0 && <g opacity={medium1Opacity}>
-                            <rect x="0" y="0" width={VIEWBOX_WIDTH} height={BLOCK_Y} fill="url(#medium1Upper)"/>
-                            <rect x="0" y={BLOCK_Y - 16} width={VIEWBOX_WIDTH} height="16" fill="url(#faceGlowUp)" opacity="0.7"/>
-                            {!isTwoLayer && <>
-                                <rect x="0" y={BLOCK_Y + BLOCK_HEIGHT} width={VIEWBOX_WIDTH} height={VIEWBOX_HEIGHT - BLOCK_Y - BLOCK_HEIGHT} fill="url(#medium1Lower)"/>
-                                <rect x="0" y={BLOCK_Y + BLOCK_HEIGHT} width={VIEWBOX_WIDTH} height="16" fill="url(#faceGlowDown)" opacity="0.7"/>
-                            </>}
-                        </g>}
-
-                        {/* === GLASBLOCKET: skiktat för glaskänsla på papper: kall blå
-                            kropp som är tätast vid ytorna, diagonal glans, ljus kant
-                            innanför varje polerad yta och en tunn mörkblå ytlinje === */}
-                        <g opacity={glassOpacity}>
-                            <rect x="0" y={BLOCK_Y} width={VIEWBOX_WIDTH} height={effectiveBlockHeight} fill="url(#glassBody)"/>
-                            <rect x="0" y={BLOCK_Y} width={VIEWBOX_WIDTH} height={effectiveBlockHeight} fill="url(#glassSheen)"/>
-                            <rect x="0" y={BLOCK_Y} width={VIEWBOX_WIDTH} height="22" fill="url(#faceGlowDown)"/>
-                            {!isTwoLayer && <rect x="0" y={BLOCK_Y + BLOCK_HEIGHT - 22} width={VIEWBOX_WIDTH} height="22" fill="url(#faceGlowUp)"/>}
-                            {/* Övre yta: mörkblå kantlinje med en vit speglingslinje strax under */}
-                            <line x1="0" y1={BLOCK_Y} x2={VIEWBOX_WIDTH} y2={BLOCK_Y} stroke="rgba(28,61,107,0.65)" strokeWidth="1.8"/>
-                            <line x1="0" y1={BLOCK_Y + 2.4} x2={VIEWBOX_WIDTH} y2={BLOCK_Y + 2.4} stroke="rgba(255,255,255,0.85)" strokeWidth="1"/>
-                            {/* Undre yta (tre skikt) */}
-                            {!isTwoLayer && <>
-                                <line x1="0" y1={BLOCK_Y + BLOCK_HEIGHT} x2={VIEWBOX_WIDTH} y2={BLOCK_Y + BLOCK_HEIGHT} stroke="rgba(28,61,107,0.65)" strokeWidth="1.8"/>
-                                <line x1="0" y1={BLOCK_Y + BLOCK_HEIGHT - 2.4} x2={VIEWBOX_WIDTH} y2={BLOCK_Y + BLOCK_HEIGHT - 2.4} stroke="rgba(255,255,255,0.85)" strokeWidth="1"/>
-                            </>}
-                        </g>
-
-                        {/* Medium-texter */}
-                        <text className="medium1-label" x="20" y="85" fill="#3f4a5c" fontSize="22" fontWeight="500" fontFamily="Poppins, sans-serif">
-                            {getMediumLabel(n1, 'Medium 1')} (<tspan fontStyle="italic">n</tspan>
-                            <tspan fontSize="16" dy="4">1</tspan>
-                            <tspan dy="-4"> = {n1.toFixed(2).replace('.', ',')}</tspan>)
-                        </text>
-                        <text x="20" y={BLOCK_Y + 40} fill="#1c3d6b" fontSize="22" fontWeight="500" fontFamily="Poppins, sans-serif">
-                            {getMediumLabel(n2, 'Medium 2')} (<tspan fontStyle="italic">n</tspan>
-                            <tspan fontSize="16" dy="4">2</tspan>
-                            <tspan dy="-4"> = {n2.toFixed(2).replace('.', ',')}</tspan>)
-                        </text>
-
-                        {/* Normallinjer (streckade) */}
-                        {showAngles && <line x1={p2.x} y1="0" x2={p2.x} y2={VIEWBOX_HEIGHT} stroke="rgba(15,22,32,0.5)" strokeWidth="1.8" strokeDasharray="6,5" />}
-                        {showAngles && !isTIR && !isTwoLayer && <line x1={p3.x} y1={BLOCK_Y} x2={p3.x} y2={VIEWBOX_HEIGHT} stroke="rgba(15,22,32,0.5)" strokeWidth="1.8" strokeDasharray="6,5" />}
-
-                        {/* Ljusstrålar i tre lager: mjukt sken, mörk kärna, het mittlinje */}
-                        <g filter="url(#laserGlow)" fill="none" strokeLinecap="round" stroke={LASER.glow}>
-                            {segLines(beam, { strokeWidth: 10, opacity: 0.55 })}
-                            {segLines(reflected, { strokeWidth: 6, opacity: 0.28 })}
-                        </g>
-                        <g fill="none" strokeLinecap="round">
-                            {segLines(beam, { stroke: LASER.core, strokeWidth: 3.6 })}
-                            {segLines(beam, { stroke: LASER.hot, strokeWidth: 1.2, opacity: 0.9 })}
-                        </g>
-                        {/* Partiellt reflekterade strålar (streckade) */}
-                        <g fill="none" strokeLinecap="round" strokeDasharray="8,5" opacity="0.6">
-                            {segLines(reflected, { stroke: LASER.core, strokeWidth: 2.6 })}
-                        </g>
-
-                        {/* Ljusfläckar där strålen träffar och lämnar en yta */}
-                        <g style={{ pointerEvents: 'none' }}>
-                            <circle cx={p2.x} cy={p2.y} r={18} fill="url(#hitGlow)" opacity="0.85"/>
-                            <circle cx={p2.x} cy={p2.y} r={3.6} fill={LASER.hot}/>
-                            {!isTIR && !isTwoLayer && <>
-                                <circle cx={p3.x} cy={p3.y} r={18} fill="url(#hitGlow)" opacity="0.85"/>
-                                <circle cx={p3.x} cy={p3.y} r={3.6} fill={LASER.hot}/>
-                            </>}
-                        </g>
-
-                        {/* Riktningspilar mitt på varje delsträcka */}
-                        <g>
-                            {beam.map((seg, k) => midArrow(seg, k, 3, 1))}
-                            {reflected.map((seg, k) => midArrow(seg, 'r' + k, 2.5, 0.6))}
-                        </g>
-
-                        {/* Laserpenna - sitter vid penTip och pekar mot p2 */}
-                        {(() => {
-                            const angleDeg = 90 + incidentAngle;
-                            const L = PEN_BODY_LEN;
-                            const H = PEN_BODY_H;
-                            const capLen = 6;
-                            const bodyLen = L - capLen;
-                            return (
-                                <g transform={`translate(${penTip.x} ${penTip.y}) rotate(${angleDeg})`}>
-                                    {/* Visuella element - klick passerar igenom till SVG-drag */}
-                                    <g style={{ pointerEvents: 'none' }}>
-                                        {/* Mjukt halo runt aperturen (laserkällan) */}
-                                        <circle cx={0} cy={0} r={9} fill="url(#penTipGlow)"/>
-                                        {/* Pennans huvudkropp */}
-                                        <rect x={-L} y={-H/2} width={bodyLen} height={H}
-                                              fill="url(#penBodyGrad)" stroke="rgba(15,22,32,0.7)" strokeWidth="0.8" rx="3" ry="3"/>
-                                        {/* Främre kapsel (där lasern kommer ut) */}
-                                        <rect x={-capLen} y={-H/2 - 1.2} width={capLen} height={H + 2.4}
-                                              fill="#d7dde6" stroke="rgba(15,22,32,0.7)" strokeWidth="0.8" rx="1.6" ry="1.6"/>
-                                        {/* Aperturen (källan) */}
-                                        <circle cx={-1.5} cy={0} r={2.4} fill={apertureCenterColor}/>
-                                        <circle cx={-1.5} cy={0} r={1.4} fill="#ffffff"/>
-                                        {/* Subtil ljusstrimma längs ovansidan för metallisk känsla */}
-                                        <line x1={-L + 4} y1={-H/2 + 2} x2={-capLen - 3} y2={-H/2 + 2}
-                                              stroke="rgba(15, 22, 32, 0.3)" strokeWidth="0.8" strokeLinecap="round"/>
-                                    </g>
-                                    {/* Grön laserknapp på baksidan av pennan */}
-                                    {(() => {
-                                        const cx = -L + 7;
-                                        const cy = 0;
-                                        const r = 2.5;
-                                        const active = !isRedLaser;
-                                        return (
-                                            <g style={{ cursor: 'pointer' }}
-                                               onClick={(e) => { e.stopPropagation(); setLaserColor('green'); }}
-                                               onMouseDown={(e) => e.stopPropagation()}
-                                               onTouchStart={(e) => e.stopPropagation()}>
-                                                {/* Träffyta */}
-                                                <circle cx={cx} cy={cy} r={6} fill="#cfd6df"/>
-                                                {/* Bas/kant */}
-                                                <circle cx={cx} cy={cy} r={r + 0.7} fill="#cfd6df"/>
-                                                {/* Knappens framsida */}
-                                                <circle cx={cx} cy={cy} r={r} fill={active ? '#22c55e' : '#14532d'}/>
-                                                {/* Glow när aktiv */}
-                                                {active && <circle cx={cx} cy={cy} r={r + 1.4} fill="none" stroke="#22c55e" strokeWidth="0.4" opacity="0.7"/>}
-                                                {/* Inre skugga */}
-                                                <circle cx={cx} cy={cy} r={r} fill="none"
-                                                        stroke={active ? '#166534' : '#022c22'} strokeWidth="0.4"/>
-                                                {/* Ljusstrimma */}
-                                                <ellipse cx={cx - 0.7} cy={cy - 0.7} rx={0.8} ry={0.5}
-                                                         fill={active ? 'rgba(220,255,220,0.8)' : 'rgba(160,200,160,0.35)'}/>
-                                            </g>
-                                        );
-                                    })()}
-                                    {/* Röd laserknapp på baksidan av pennan */}
-                                    {(() => {
-                                        const cx = -L + 14;
-                                        const cy = 0;
-                                        const r = 2.5;
-                                        const active = isRedLaser;
-                                        return (
-                                            <g style={{ cursor: 'pointer' }}
-                                               onClick={(e) => { e.stopPropagation(); setLaserColor('red'); }}
-                                               onMouseDown={(e) => e.stopPropagation()}
-                                               onTouchStart={(e) => e.stopPropagation()}>
-                                                {/* Träffyta */}
-                                                <circle cx={cx} cy={cy} r={6} fill="#cfd6df"/>
-                                                {/* Bas/kant */}
-                                                <circle cx={cx} cy={cy} r={r + 0.7} fill="#cfd6df"/>
-                                                {/* Knappens framsida */}
-                                                <circle cx={cx} cy={cy} r={r} fill={active ? '#ef4444' : '#450a0a'}/>
-                                                {/* Glow när aktiv */}
-                                                {active && <circle cx={cx} cy={cy} r={r + 1.4} fill="none" stroke="#ef4444" strokeWidth="0.4" opacity="0.7"/>}
-                                                {/* Inre skugga */}
-                                                <circle cx={cx} cy={cy} r={r} fill="none"
-                                                        stroke={active ? '#7f1d1d' : '#1c0606'} strokeWidth="0.4"/>
-                                                {/* Ljusstrimma */}
-                                                <ellipse cx={cx - 0.7} cy={cy - 0.7} rx={0.8} ry={0.5}
-                                                         fill={active ? 'rgba(255,220,220,0.8)' : 'rgba(200,160,160,0.35)'}/>
-                                            </g>
-                                        );
-                                    })()}
-                                </g>
-                            );
-                        })()}
-
-                        {/* TIR-etikett */}
-                        {isTIR && <text x={p2.x + 15} y={p2.y - 40} fill="#c8324a" fontSize="18" fontWeight="bold" fontFamily="Poppins, sans-serif">Totalreflexion</text>}
-
-                        {/* Vinkelbågar - övre gränsyta */}
-                        {showAngles && <g>
-                            <path d={getArcPath(p2.x, p2.y, 40, 0, theta1Rad)} stroke="#1c3d6b" strokeWidth="2" fill="none"/>
-                            <text x={p2.x + 55 * Math.sin(theta1Rad/2)} y={p2.y - 55 * Math.cos(theta1Rad/2)} fill="#1c3d6b" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                {showAngleValues
-                                    ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta1Deg)}°</tspan>
-                                    : <><tspan>i</tspan><tspan fontSize="12" dy="4">1</tspan></>
-                                }
-                            </text>
-
-                            {isTIR ? (
-                                <g>
-                                    <path d={getArcPath(p2.x, p2.y, 60, 0, -theta1Rad)} stroke="#1c3d6b" strokeWidth="2" fill="none"/>
-                                    <text x={p2.x + 75 * Math.sin(-theta1Rad/2)} y={p2.y - 75 * Math.cos(-theta1Rad/2)} fill="#1c3d6b" fontSize="18" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                        {showAngleValues
-                                            ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta1Deg)}°</tspan>
-                                            : <><tspan>r</tspan><tspan fontSize="13" dy="4">1</tspan></>
-                                        }
-                                    </text>
-                                </g>
-                            ) : (
-                                <g>
-                                    <path d={getDownwardArcPath(p2.x, p2.y, 40, 0, theta2Rad)} stroke="#6d28d9" strokeWidth="2" fill="none" />
-                                    <text x={p2.x + 60 * Math.sin(theta2Rad/2)} y={p2.y + 60 * Math.cos(theta2Rad/2)} fill="#6d28d9" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                        {showAngleValues
-                                            ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta2Deg)}°</tspan>
-                                            : <><tspan>b</tspan><tspan fontSize="12" dy="4">1</tspan></>
-                                        }
-                                    </text>
-                                </g>
-                            )}
-                        </g>}
-
-                        {/* Vinkelbågar - nedre gränsyta */}
-                        {showAngles && !isTIR && !isTwoLayer && (
-                            <g>
-                                <path d={getArcPath(p3.x, p3.y, 40, 0, -theta2Rad)} stroke="#6d28d9" strokeWidth="2" fill="none"/>
-                                <text x={p3.x - 55 * Math.sin(theta2Rad/2)} y={p3.y - 55 * Math.cos(theta2Rad/2)} fill="#6d28d9" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                    {showAngleValues
-                                        ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta2Deg)}°</tspan>
-                                        : <><tspan>i</tspan><tspan fontSize="12" dy="4">2</tspan></>
-                                    }
-                                </text>
-
-                                <path d={getDownwardArcPath(p3.x, p3.y, 40, 0, -theta1Rad)} stroke="#1c3d6b" strokeWidth="2" fill="none" />
-                                <text x={p3.x - 60 * Math.sin(theta1Rad/2)} y={p3.y + 60 * Math.cos(theta1Rad/2)} fill="#1c3d6b" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                    {showAngleValues
-                                        ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta1Deg)}°</tspan>
-                                        : <><tspan>b</tspan><tspan fontSize="12" dy="4">2</tspan></>
-                                    }
-                                </text>
-                            </g>
-                        )}
-
-                        {/* Reflexionsvinklar - visas när reflekterade strålar och vinklar båda är på */}
-                        {showAngles && showReflected && !isTIR && (
-                            <g>
-                                {/* Reflexion vid övre gränsytan (spegelvänd kring normalen från i₁) */}
-                                <path d={getArcPath(p2.x, p2.y, 60, 0, -theta1Rad)} stroke="#1c3d6b" strokeWidth="2" fill="none" strokeDasharray="4,3" opacity="0.7"/>
-                                <text x={p2.x + 75 * Math.sin(-theta1Rad/2)} y={p2.y - 75 * Math.cos(-theta1Rad/2)} fill="#1c3d6b" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif" opacity="0.85">
-                                    {showAngleValues
-                                        ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta1Deg)}°</tspan>
-                                        : <><tspan>r</tspan><tspan fontSize="12" dy="4">1</tspan></>
-                                    }
-                                </text>
-
-                                {/* Reflexion vid undre gränsytan (endast tre-skiktsläge) */}
-                                {!isTwoLayer && pR2 && (
-                                    <g>
-                                        <path d={getArcPath(p3.x, p3.y, 60, 0, theta2Rad)} stroke="#6d28d9" strokeWidth="2" fill="none" strokeDasharray="4,3" opacity="0.7"/>
-                                        <text x={p3.x + 75 * Math.sin(theta2Rad/2)} y={p3.y - 75 * Math.cos(theta2Rad/2)} fill="#6d28d9" fontSize="16" fontStyle="italic" textAnchor="middle" fontFamily="Poppins, sans-serif" opacity="0.85">
-                                            {showAngleValues
-                                                ? <tspan fontSize="14" fontStyle="normal">{fmtDeg(theta2Deg)}°</tspan>
-                                                : <><tspan>r</tspan><tspan fontSize="12" dy="4">2</tspan></>
-                                            }
-                                        </text>
-                                    </g>
-                                )}
-                            </g>
-                        )}
-
-                        {/* Vinkelsamband-rutan — göms medan inställningsrutan är
-                            öppen i fullskärm (de delar hörnet uppe till höger,
-                            och två rutor på varandra är förbjudet) */}
-                        {showAngles && !isTIR && !isTwoLayer && !(isFullscreen && togglesOpen) && (
-                            <g>
-                                <rect x={VIEWBOX_WIDTH - 170} y="15" width="155" height="70"
-                                      fill="rgba(255,255,255,0.92)"
-                                      stroke="rgba(15,22,32,0.28)"
-                                      strokeWidth="1.2"
-                                      rx="6"/>
-                                <text x={VIEWBOX_WIDTH - 92.5} y="38" fill="#3f4a5c" fontSize="16" fontWeight="bold" textAnchor="middle" fontFamily="Poppins, sans-serif">Vinkelsamband:</text>
-                                <text x={VIEWBOX_WIDTH - 92.5} y="58" fill="#1c3d6b" fontSize="15" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                    <tspan fontStyle="italic">i</tspan><tspan fontSize="11" dy="3">1</tspan><tspan dy="-3"> = </tspan>
-                                    <tspan fontStyle="italic">b</tspan><tspan fontSize="11" dy="3">2</tspan>
-                                </text>
-                                <text x={VIEWBOX_WIDTH - 92.5} y="76" fill="#6d28d9" fontSize="15" textAnchor="middle" fontFamily="Poppins, sans-serif">
-                                    <tspan fontStyle="italic">b</tspan><tspan fontSize="11" dy="3">1</tspan><tspan dy="-3"> = </tspan>
-                                    <tspan fontStyle="italic">i</tspan><tspan fontSize="11" dy="3">2</tspan>
-                                </text>
-                            </g>
-                        )}
-
-                    </svg>
-
-                    {/* Inställningsrutan uppe till höger — bara i fullskärm; i
-                        normalläget bor reglagen i sidopanelen (aldrig
-                        dubblerade). Hopfällbar (placeringsregeln 2026-08-31). */}
-                    {isFullscreen && (!togglesOpen ? (
-                        <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                 strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                <line x1="4" y1="8" x2="20" y2="8" />
-                                <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                <line x1="4" y1="16" x2="20" y2="16" />
-                                <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
-                            </svg>
-                        </button>
-                    ) : (
-                    <div className="scene-toggles">
-                        <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                 strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                <path d="M6 12h12" />
-                            </svg>
-                        </button>
-                        <div className="st-title">Reglage</div>
-                        <div className="st-slider">
-                            <div className="st-slider-top">
-                                <span>Infallsvinkel <em style={{fontStyle: 'italic'}}>i</em><sub>1</sub></span>
-                                <span className="st-val">{incidentAngle.toFixed(1).replace('.', ',')}°</span>
-                            </div>
-                            <input
-                                type="range"
-                                min={-89.9}
-                                max={89.9}
-                                step={0.1}
-                                value={incidentAngle}
-                                onChange={e => setIncidentAngle(parseFloat(e.target.value))}
-                            />
-                        </div>
-                        <div className="st-rad-topp" style={{ marginTop: 3 }}>
-                            <span>Medium 1 <em style={{fontStyle: 'italic'}}>n</em><sub>1</sub></span>
-                            <span className="st-val">{n1.toFixed(2).replace('.', ',')}</span>
-                        </div>
-                        <div className="fs-materials">
-                            {MATERIALS.map(m => (
-                                <button key={m.name}
-                                    type="button"
-                                    className={`fs-mat-btn ${Math.abs(n1 - m.n) < 0.005 ? 'active' : ''}`}
-                                    onClick={() => setN1(m.n)}>
-                                    {m.name}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="st-rad-topp" style={{ marginTop: 3 }}>
-                            <span>Medium 2 <em style={{fontStyle: 'italic'}}>n</em><sub>2</sub></span>
-                            <span className="st-val">{n2.toFixed(2).replace('.', ',')}</span>
-                        </div>
-                        <div className="fs-materials">
-                            {MATERIALS.map(m => (
-                                <button key={m.name}
-                                    type="button"
-                                    className={`fs-mat-btn ${Math.abs(n2 - m.n) < 0.005 ? 'active' : ''}`}
-                                    onClick={() => setN2(m.n)}>
-                                    {m.name}
-                                </button>
-                            ))}
-                        </div>
-                        <div className="st-title" style={{ marginTop: 4 }}>Laserfärg</div>
-                        <div className="st-radgrupp">
-                            <label>
-                                <input type="radio" name="fs-laser-color" value="green"
-                                    checked={laserColor === 'green'}
-                                    onChange={() => setLaserColor('green')}
-                                    style={{ accentColor: '#22c55e' }}/>
-                                Grön
-                            </label>
-                            <label>
-                                <input type="radio" name="fs-laser-color" value="red"
-                                    checked={laserColor === 'red'}
-                                    onChange={() => setLaserColor('red')}
-                                    style={{ accentColor: '#ef4444' }}/>
-                                Röd
-                            </label>
-                        </div>
-                        <div className="st-title" style={{ marginTop: 4 }}>Visa</div>
-                        <label>
-                            <input type="checkbox"
-                                checked={showReflected}
-                                onChange={(e) => setShowReflected(e.target.checked)}
-                                style={{ accentColor: '#c8324a', width: 14, height: 14 }}/>
-                            Reflekterade strålar
-                        </label>
-                        <label>
-                            <input type="checkbox"
-                                checked={showAngles}
-                                onChange={(e) => setShowAngles(e.target.checked)}
-                                style={{ accentColor: '#c8324a', width: 14, height: 14 }}/>
-                            Visa vinklar
-                        </label>
-                        {showAngles && (
-                            <div className="st-radgrupp">
-                                <label>
-                                    <input type="radio" name="fs-angle-display" value="labels"
-                                        checked={angleDisplay === 'labels'}
-                                        onChange={() => setAngleDisplay('labels')}
-                                        style={{ accentColor: '#c8324a' }}/>
-                                    Beteckningar
-                                </label>
-                                <label>
-                                    <input type="radio" name="fs-angle-display" value="values"
-                                        checked={angleDisplay === 'values'}
-                                        onChange={() => setAngleDisplay('values')}
-                                        style={{ accentColor: '#c8324a' }}/>
-                                    Värden
-                                </label>
-                            </div>
-                        )}
-                        <div className="st-title" style={{ marginTop: 4 }}>Antal skikt</div>
-                        <div className="st-radgrupp">
-                            <label>
-                                <input type="radio" name="fs-layer-mode" value="three"
-                                    checked={layerMode === 'three'}
-                                    onChange={() => setLayerMode('three')}
-                                    style={{ accentColor: '#c8324a' }}/>
-                                Tre (1+2+1)
-                            </label>
-                            <label>
-                                <input type="radio" name="fs-layer-mode" value="two"
-                                    checked={layerMode === 'two'}
-                                    onChange={() => setLayerMode('two')}
-                                    style={{ accentColor: '#c8324a' }}/>
-                                Två (1+2)
-                            </label>
-                        </div>
-                    </div>
-                    ))}
-
-                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>{isFullscreen ? (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/></svg>) : (<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/></svg>)}</button>
+        const Formelkort = () => {
+            const Vbl = ({ ord, children }) => (
+                <div className="fkol"><span className="flbl">{ord[0]}<br />{ord[1]}</span><span className="fnum">{children}</span></div>
+            );
+            return (
+                <div className="formelkort">
+                    <Vbl ord={['Brytnings-', 'index 1']}><Storhet b="n" i="1" /></Vbl>
+                    <span className="fnum">· sin</span>
+                    <Vbl ord={['Infalls-', 'vinkel']}><em>i</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl ord={['Brytnings-', 'index 2']}><Storhet b="n" i="2" /></Vbl>
+                    <span className="fnum">· sin</span>
+                    <Vbl ord={['Brytnings-', 'vinkel']}><em>b</em></Vbl>
                 </div>
             );
         };
 
         const App = () => {
-            const [n1, setN1] = useState(1.0);
+            const [vinkel, setVinkel] = useState(-40);      // grader, negativ när lasern är till vänster
+            const [n1, setN1] = useState(1.00);
             const [n2, setN2] = useState(1.52);
-            const [incidentAngle, setIncidentAngle] = useState(-40);
-            const [showReflected, setShowReflected] = useState(false);
-            const [showAngles, setShowAngles] = useState(false);
-            const [angleDisplay, setAngleDisplay] = useState('labels');
-            const [laserColor, setLaserColor] = useState('green');
-            const [layerMode, setLayerMode] = useState('three');
+            const [visaR, setVisaR] = useState(true);
+            const [visaV, setVisaV] = useState(true);
+            const [varden, setVarden] = useState(true);
+            const [rod, setRod] = useState(false);
+            const [tre, setTre] = useState(false);
+            // Reglaget visar vinkeln utan tecken och behåller laserns sida
+            const sattI = (v) => setVinkel(old => (old > 0 ? 1 : -1) * v);
+            const s = { vinkel, setVinkel, sattI, n1, setN1, n2, setN2, visaR, setVisaR, visaV, setVisaV, varden, setVarden, rod, setRod, tre, setTre };
+            const r = berakna(Math.abs(vinkel), n1, n2);
 
+            if (MINI) return (
+                <div className="mini-sida">
+                    <Scen s={s} r={r} />
+                    <div className="mini-reglage"><Reglage s={s} prefix="mini-" kort /></div>
+                </div>
+            );
             return (
-                <div className="min-h-screen dark-container flex flex-col" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                <div className="min-h-screen dark-container flex flex-col">
                     <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 pt-6">
                         <div className="breadcrumb mb-4">
-                            <a href="index.html">Hem</a> / <a href="fysik2.html">Fysik nivå 2</a> / Brytningslagen
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-4.4">Fysik nivå 2</a> / Brytningslagen
                         </div>
                         <header className="mb-6">
-                            <h1 className="text-2xl sm:text-3xl font-bold text-slate-100 glow-text">Brytningslagen</h1>
-                            <p className="text-slate-400 mt-1 text-sm sm:text-base">Utforska ljusets brytning vid gränsytan mellan två medier.</p>
-                            <div className="mt-6 flex flex-row flex-wrap items-stretch gap-6 text-cyan-300" style={{fontFamily: 'Poppins, sans-serif'}}>
-                                <div className="formula-scroll flex items-end gap-3 flex-wrap px-6 py-4 rounded-xl border border-cyan-500/20 bg-slate-900/40">
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #69655c)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Brytningsindex medium 1</div>
-                                        <div className="text-2xl font-bold"><em>n</em><sub>1</sub></div>
-                                    </div>
-                                    <div className="text-2xl font-bold text-slate-400">⋅</div>
-                                    <div className="text-2xl font-bold text-slate-300">sin</div>
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #69655c)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Infallsvinkel</div>
-                                        <div className="text-2xl font-bold"><em>i</em></div>
-                                    </div>
-                                    <div className="text-xl text-slate-500">=</div>
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #69655c)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Brytningsindex medium 2</div>
-                                        <div className="text-2xl font-bold"><em>n</em><sub>2</sub></div>
-                                    </div>
-                                    <div className="text-2xl font-bold text-slate-400">⋅</div>
-                                    <div className="text-2xl font-bold text-slate-300">sin</div>
-                                    <div style={{textAlign:'center'}}>
-                                        <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #69655c)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Brytningsvinkel</div>
-                                        <div className="text-2xl font-bold"><em>b</em></div>
-                                    </div>
-                                </div>
-                            </div>
+                            <h1 className="text-2xl sm:text-3xl font-bold">Brytningslagen</h1>
+                            <p className="mt-1 text-sm sm:text-base">Dra i laserpennan och se hur ljuset bryts när det går från ett ämne till ett annat. Byt ämnen och hitta vinkeln där allt ljus reflekteras.</p>
+                            <Formelkort />
                         </header>
                     </div>
-
-                    <main className="flex-grow flex flex-col lg:flex-row px-4 sm:px-6 pb-6 gap-6 max-w-7xl mx-auto w-full">
-                        <div className="flex-grow lg:w-2/3 xl:w-3/4 min-h-0 order-1 lg:order-1">
-                            <SimulationView
-                                n1={n1}
-                                setN1={setN1}
-                                n2={n2}
-                                setN2={setN2}
-                                incidentAngle={incidentAngle}
-                                setIncidentAngle={setIncidentAngle}
-                                showReflected={showReflected}
-                                setShowReflected={setShowReflected}
-                                showAngles={showAngles}
-                                setShowAngles={setShowAngles}
-                                angleDisplay={angleDisplay}
-                                setAngleDisplay={setAngleDisplay}
-                                laserColor={laserColor}
-                                setLaserColor={setLaserColor}
-                                layerMode={layerMode}
-                                setLayerMode={setLayerMode}
-                            />
+                    <main className="sim-rutnat flex-grow px-4 sm:px-6 pb-6 max-w-7xl mx-auto w-full">
+                        <div className="yta-scen"><Scen s={s} r={r} /></div>
+                        <div className="yta-panel glass-card p-5 sidopanel">
+                            <h2>Reglage</h2>
+                            <Reglage s={s} prefix="sido-" />
                         </div>
-                        <div className="lg:w-1/3 xl:w-1/4 flex-shrink-0 order-2 lg:order-2">
-                            <ControlsView
-                                n1={n1}
-                                setN1={setN1}
-                                n2={n2}
-                                setN2={setN2}
-                                incidentAngle={incidentAngle}
-                                setIncidentAngle={setIncidentAngle}
-                                showReflected={showReflected}
-                                setShowReflected={setShowReflected}
-                                showAngles={showAngles}
-                                setShowAngles={setShowAngles}
-                                angleDisplay={angleDisplay}
-                                setAngleDisplay={setAngleDisplay}
-                                laserColor={laserColor}
-                                setLaserColor={setLaserColor}
-                                layerMode={layerMode}
-                                setLayerMode={setLayerMode}
-                            />
-                        </div>
+                        <div className="yta-under under-scen"><Rakning s={s} r={r} /><ProvaSjalv /></div>
                     </main>
                 </div>
             );
         };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
 
     <footer class="footer">

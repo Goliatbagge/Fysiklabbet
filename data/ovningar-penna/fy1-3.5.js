@@ -32,19 +32,6 @@
 
   function reg(nr, fn) { HK.registrera('ov-fy1-3.5-u' + nr, fn); }
 
-  /* dividera bort en gemensam faktor: snett blått streck genom tecknet */
-  function stryk(T, F, x0, w, yb) {
-    T.line([x0 - 0.16 * F, yb + 0.32 * F],
-           [x0 + w + 0.16 * F, yb - 0.68 * F], BLUE);
-  }
-  /* täljarens vänsterkant och baslinje i ett fracH-bråk (se physTools) */
-  function taljX(T, F, numS, denS, x0) {
-    var nw = T.adv(numS), dw = T.adv(denS);
-    return x0 + (Math.max(nw, dw) + 0.3 * F - nw) / 2;
-  }
-  function taljY(F, numS, yb) {
-    return yb - 0.34 * F + (/[gyjp]/.test(numS) ? -0.36 : -0.14) * F;
-  }
   /* avrundningen fortsätter på insättningsraden så långt arket räcker,
    * annars på en ny rad som börjar med ≈ (pilzonen, se handskrift.js) */
   function avr(T, F, xIns, y, txt) {
@@ -120,9 +107,8 @@
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['G står i formelsamlingen.']],
-      [['Massorna och avståndet är']],
-      [['givna.']]
+      [['G, massorna och avståndet']],
+      [['är givna i uppgiften.']]
     ]));
     var klam = valueBracket(T.acts, [GVAL, 'm_1=5,0 kg', 'm_2=8,0 kg',
                                      'r=0,50 m'], padL, y, T.s, F);
@@ -215,9 +201,8 @@
 
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['G står i formelsamlingen.']],
-      [['Massorna och avståndet är']],
-      [['givna.']]
+      [['G, massorna och avståndet']],
+      [['är givna i uppgiften.']]
     ]));
     var klam = valueBracket(T.acts, [GVAL, 'm_1=500 kg', 'm_2=500 kg',
                                      'r=100 m'], padL, y, T.s, F);
@@ -463,7 +448,7 @@
     y += adv + 1.9 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Fartygen har samma massa.']],
-      [['G står i formelsamlingen.']]
+      [['Jag samlar de givna värdena.']]
     ]));
     var klam = valueBracket(T.acts, [GVAL, 'm_1=m_2=1,5·10^8 kg',
                                      'r=100 m'], padL, y, T.s, F);
@@ -627,11 +612,25 @@
 
     y += adv + 2.4 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
-      [['Löser ut m i kvadrat. Jag']],
-      [['multiplicerar med r i kvadrat']],
-      [['och delar med G.']]
+      [['Jag ska lösa ut m i kvadrat.']],
+      [['Först multiplicerar jag båda']],
+      [['led med r i kvadrat.']]
     ]));
-    T.fracH('F_G·r^2', 'G', T.str('⟺m^2=', padL, y), y);
+    var x7 = T.fracH('m^2', 'r^2', T.str('F_G=G·', padL, y), y);
+    T.vaggOp('·r^2', x7 + 0.9 * F, y, { h0: 1.25, h1: 1.15 });
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Sedan dividerar jag båda led']],
+      [['med G.']]
+    ]));
+    x7 = T.str('F_G·r^2=G·m^2', padL, y);
+    T.vaggOp('/G', x7 + 0.9 * F, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    T.fracH('F_G·r^2', 'G', T.str('m^2=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.6 * F;
@@ -639,7 +638,7 @@
       [['Massan är roten ur m i kvadrat.']],
       [['En massa är alltid positiv.']]
     ]));
-    rotFrac(T, F, 'F_G·r^2', 'G', T.str('⟺m=', padL, y), y);
+    rotFrac(T, F, 'F_G·r^2', 'G', T.str('m=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -735,11 +734,25 @@
 
     y += adv + 2.4 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
-      [['Löser ut r i kvadrat. Jag']],
-      [['multiplicerar med r i kvadrat']],
-      [['och delar med F_G.']]
+      [['Avståndet står i nämnaren.']],
+      [['Först multiplicerar jag båda']],
+      [['led med r i kvadrat.']]
     ]));
-    T.fracH('G·m·m_j', 'F_G', T.str('⟺r^2=', padL, y), y);
+    var x8 = T.fracH('m·m_j', 'r^2', T.str('F_G=G·', padL, y), y);
+    T.vaggOp('·r^2', x8 + 0.9 * F, y, { h0: 1.25, h1: 1.15 });
+    T.stepEnd();
+
+    y += adv + 1.7 * F;
+    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+      [['Sedan dividerar jag båda led']],
+      [['med F_G.']]
+    ]));
+    x8 = T.str('F_G·r^2=G·m·m_j', padL, y);
+    T.vaggOp('/F_G', x8 + 0.9 * F, y);
+    T.stepEnd();
+
+    y += adv + 2.2 * F;
+    T.fracH('G·m·m_j', 'F_G', T.str('r^2=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.6 * F;
@@ -747,7 +760,7 @@
       [['Avståndet är roten ur r i']],
       [['kvadrat.']]
     ]));
-    rotFrac(T, F, 'G·m·m_j', 'F_G', T.str('⟺r=', padL, y), y);
+    rotFrac(T, F, 'G·m·m_j', 'F_G', T.str('r=', padL, y), y);
     T.stepEnd();
 
     y += adv + 2.2 * F;
@@ -778,7 +791,7 @@
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Vid jordytan väger personen']],
+      [['Vid jordytan är tyngdkraften']],
       [['nästan 690 N. Kraften 100 N']],
       [['kräver alltså ett större avstånd,']],
       [['cirka 2,6 jordradier. Rimligt!']]
@@ -795,9 +808,11 @@
     var adv = 1.7 * F, bw = 292;
     var gy = 250;
 
+    T.str('a)', padL, 60);
+    T.pause(200);
     T.tanke(T.figurBubble(292, [
       [['Ritar föräldern som står vid']],
-      [['barnet i förlossningsrummet.']]
+      [['barnet.']]
     ], 330));
     T.line([110, gy], [410, gy]);
     T.hatch([410, gy], [110, gy], 12);
@@ -834,7 +849,7 @@
       [['Gravitationslagen ger kraften']],
       [['mellan föräldern och barnet.']]
     ]));
-    y = gravLag(T, F, y, 'a) Gravitationslagen för föräldern och barnet');
+    y = gravLag(T, F, y, 'Newtons gravitationslag');
     T.stepEnd();
 
     y += adv + 1.9 * F;
@@ -878,9 +893,16 @@
       [['Samma lag, men nu är m_1 Mars']],
       [['massa och r avståndet till Mars.']]
     ]));
-    T.str('b) Samma lag för Mars och barnet', padL, y, null, 0.62);
+    T.str('b)', padL, y);
+    T.pause(200);
+    y += 1.7 * F;
+    T.str('Samma lag för Mars och barnet', padL, y, null, 0.62);
     T.pause(300);
-    y += 2.1 * F;
+    y += 2.35 * F;
+    T.fracH('m_1·m_2', 'r^2', T.str('F_G=G·', padL, y), y);
+    T.stepEnd();
+
+    y += adv + 1.9 * F;
     klam = valueBracket(T.acts, [GVAL, 'm_1=6,42·10^2^3 kg (Mars)',
                                  'm_2=3,5 kg', 'r=5,6·10^1^0 m'],
                         padL, y, T.s, F);
@@ -922,11 +944,11 @@
 
     y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Mars är enormt tung, men så']],
+      [['Mars massa är enorm, men så']],
       [['långt bort att avståndet i']],
       [['kvadrat vinner. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: Föräldern drar hårdare än Mars', padL, y), y);
+    T.underline(T.str('Svar: Kraften från föräldern', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -987,30 +1009,20 @@
           0.62);
     T.pause(300);
     y += 2.35 * F;
-    var xG1 = padL;
     var xF1 = T.str('G·', padL, y);
     var xa = T.fracH('m_j', '(R+h)^2', xF1, y);
     xa = T.fracH('1', '2', T.str('=', xa + 0.15 * F, y), y);
-    var xG2 = xa + 0.1 * F + T.adv('·');
     var xF2 = T.str('·G·', xa + 0.1 * F, y);
-    T.fracH('m_j', 'R^2', xF2, y);
+    var x10 = T.fracH('m_j', 'R^2', xF2, y);
     T.stepEnd();
 
     var yM = y;
     T.tanke(T.bubble(140, T.bubbleTop(yM + 1.2 * F, 1.2), bw, [
-      [['G och m_j finns som faktorer i']],
-      [['båda leden, så de kan divideras']],
-      [['bort.']]
+      [['Båda led innehåller faktorerna']],
+      [['G och m_j. Jag dividerar båda']],
+      [['led med dem.']]
     ]));
-    stryk(T, F, xG1, T.adv('G') - 1.5, yM);
-    T.pause(200);
-    stryk(T, F, xG2, T.adv('G') - 1.5, yM);
-    T.pause(200);
-    stryk(T, F, taljX(T, F, 'm_j', '(R+h)^2', xF1), T.adv('m_j') - 1.5,
-          taljY(F, 'm_j', yM));
-    T.pause(200);
-    stryk(T, F, taljX(T, F, 'm_j', 'R^2', xF2), T.adv('m_j') - 1.5,
-          taljY(F, 'm_j', yM));
+    T.vaggOp('/(G·m_j)', x10 + 0.7 * F, yM, { h0: 1.25, h1: 1.15 });
     T.stepEnd();
 
     y += adv + 2.6 * F;
@@ -1140,19 +1152,15 @@
     T.pause(300);
     y += 2.35 * F;
     var xg = T.str('m·g_M_a_r_s=G·', padL, y);
-    T.fracH('m·m_M_a_r_s', 'r^2', xg, y);
+    var x11 = T.fracH('m·m_M_a_r_s', 'r^2', xg, y);
     T.stepEnd();
 
     var yM = y;
     T.tanke(T.bubble(140, T.bubbleTop(yM + 1.2 * F, 1.2), bw, [
-      [['Massan m finns som faktor i']],
-      [['båda leden, så den kan']],
-      [['divideras bort.']]
+      [['Båda led innehåller faktorn m.']],
+      [['Jag dividerar båda led med m.']]
     ]));
-    stryk(T, F, padL, T.adv('m') - 1.5, yM);
-    T.pause(260);
-    stryk(T, F, taljX(T, F, 'm·m_M_a_r_s', 'r^2', xg), T.adv('m') - 1.5,
-          taljY(F, 'm·m_M_a_r_s', yM));
+    T.vaggOp('/m', x11 + 0.9 * F, yM, { h0: 1.25, h1: 1.15 });
     T.stepEnd();
 
     y += adv + 2.4 * F;
@@ -1191,8 +1199,8 @@
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Knappt 40 procent av jordens']],
-      [['9,82 N/kg. Mars är mindre och']],
-      [['lättare än jorden. Rimligt!']]
+      [['9,82 N/kg. Mars har mycket']],
+      [['mindre massa. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 3,71 N/kg', padL, y), y);
     T.stepEnd();

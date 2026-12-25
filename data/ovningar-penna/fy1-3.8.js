@@ -71,18 +71,6 @@
     else vinkelBage(T, c, -deg * RAD, 0, r);
   }
   /* bråk där streck och nämnare skrivs i BLÅTT: division i båda led */
-  function fracB(T, F, numS, denS, x0, yb) {
-    var ybar = yb - 0.34 * F;
-    var nw = T.adv(numS), dw = T.adv(denS);
-    var w = Math.max(nw, dw) + 0.3 * F;
-    T.str(numS, x0 + (w - nw) / 2, ybar - 0.14 * F);
-    T.pause(130);
-    T.line([x0, ybar], [x0 + w, ybar], BLUE);
-    T.pause(130);
-    T.str(denS, x0 + (w - dw) / 2, ybar + 1.04 * F, BLUE);
-    return x0 + w + 1.5;
-  }
-
   /* ---- Uppgift 1: lampan i två rep, 30° ---- */
   reg(1, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
@@ -230,8 +218,8 @@
     var yT = 180, Kt = [190, 230];
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar tavlan i de korta, branta']],
-      [['snörena. De längre snörena']],
+      [['Ritar tavlan i de branta']],
+      [['snörena. De flackare snörena']],
       [['ritar jag streckade.']]
     ], 320));
     tak(T, 50, 330, yT);
@@ -693,6 +681,7 @@
    * textlösningen. F_S2 räknas fram först och sätts sedan in i F_S1. */
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
+    var ekvOp = V.mkEkvOp(T, !!cfg.vagg);
     var adv = 1.7 * F, bw = 292;
     var K = [190, 250], yT = 180;
     var xA = K[0] - 70 / Math.tan(60 * RAD), xB = K[0] + 70 / Math.tan(30 * RAD);
@@ -700,6 +689,7 @@
     /* lådan i repen, vinklarna och massan står i uppgiftens figur: de
      * står färdiga från början, kraftfiguren ritar pennan */
     forritad(T, function () {
+      T.str('a)', padL, 60);
       tak(T, 60, 340, yT);
       T.line([xA, yT], K);
       T.line([xB, yT], K);
@@ -841,16 +831,11 @@
     ]);
     T.stepEnd();
 
-    y += adv + 2.2 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
       [['Delar båda led med 2,0, så att']],
       [['F_S_2 blir ensamt.']]
     ]));
-    var xd = fracB(T, F, '2,0·F_S_2', '2,0', padL, y);
-    fracB(T, F, '98,2', '2,0', T.str('=', xd + 0.1 * F, y) + 0.1 * F, y);
-    T.stepEnd();
-
-    y += adv + 1.9 * F;
+    y = ekvOp(y, '/2,0', padL + T.adv('2,0·F_S_2=98,2') + 0.9 * F, '2,0·F_S_2=98,2');
     var y9 = y;
     var x9a = padL + T.adv('F_S_2=');
     var x9b = T.str('F_S_2=49,1 N', padL, y);
@@ -862,7 +847,7 @@
       [['Nu sätter jag in F_S_2 i uttrycket']],
       [['för F_S_1.']]
     ]));
-    T.str('a) Spännkraften i rep 1', padL, y, null, 0.62);
+    T.str('Spännkraften i rep 1', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     ringar = substRings(T.acts, [[x9a, x9b, y9, F], [x1m, x1b, y1, F]]);
@@ -908,6 +893,8 @@
     T.underline(T.str('Svar: 49 N', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    var ut = slut(T, y);
+    ut.ekvval = 1;
+    return ut;
   });
 })();

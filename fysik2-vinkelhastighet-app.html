@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Periodtid, frekvens och vinkelhastighet — Fysiklabbet</title>
-    <meta name="description" content="En punkt i cirkelbana kopplad till en svängande punkt och en y–t-graf. Dra i de sammanlänkade reglagen för T, f och ω och se hur de hänger ihop (T = 1/f, ω = 2π/T), visa vinkeln i radianer, cirkelbågen och farten v = ω · r.">
+    <meta name="description" content="Dra en punkt runt en cirkel och läs av vinkeln i radianer. Ändra periodtiden, frekvensen eller vinkelhastigheten och se hur de hänger ihop och hur farten beror på banradien.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-vinkelhastighet-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Periodtid, frekvens och vinkelhastighet — Fysik nivå 2">
-    <meta property="og:description" content="En punkt i cirkelbana kopplad till en svängande punkt och en y–t-graf. Dra i de sammanlänkade reglagen för T, f och ω och se hur de hänger ihop (T = 1/f, ω = 2π/T), visa vinkeln i radianer, cirkelbågen och farten v = ω · r.">
+    <meta property="og:description" content="Dra en punkt runt en cirkel och läs av vinkeln i radianer. Ändra periodtiden, frekvensen eller vinkelhastigheten och se hur de hänger ihop och hur farten beror på banradien.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-vinkelhastighet-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Periodtid, frekvens och vinkelhastighet — Fysik nivå 2">
-    <meta name="twitter:description" content="En punkt i cirkelbana kopplad till en svängande punkt och en y–t-graf. Dra i de sammanlänkade reglagen för T, f och ω och se hur de hänger ihop (T = 1/f, ω = 2π/T), visa vinkeln i radianer, cirkelbågen och farten v = ω · r.">
+    <meta name="twitter:description" content="Dra en punkt runt en cirkel och läs av vinkeln i radianer. Ändra periodtiden, frekvensen eller vinkelhastigheten och se hur de hänger ihop och hur farten beror på banradien.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -50,18 +50,15 @@
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
         .fnum { color: var(--lab-ink); font-size: 19px; }
 
-        /* Mobil: formeln får aldrig radbrytas — behåll EN rad och skrolla
-           kortet i sidled i stället */
+        .formula-card { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 44px; }
+        .formula-card .formel { display: flex; align-items: center; gap: 8px; }
+        .formula-card .flbl { text-align: center; }
         @media (max-width: 600px) {
-            .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
-                            justify-content: flex-start;
-                            -webkit-overflow-scrolling: touch; }
-            .formula-card > * { flex-shrink: 0; }
-            .formula-card .fnum { font-size: 16px; }
+            .formula-card { flex-direction: column; align-items: flex-start; gap: 16px; }
         }
 
         .scene-info {
-            position: absolute; bottom: 12px; right: 14px; z-index: 5;
+            position: absolute; bottom: 14px; left: 14px; z-index: 5;
             background: rgba(246,242,234,0.94);
             backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
@@ -88,11 +85,13 @@
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; border-radius: 0;
         }
-        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
-        /* I fullskärm: lyft scenen så innehållet inte hamnar bakom den
-           nedre reglagepanelen (som dessutom startar hopfälld). */
-        .scene-wrap:fullscreen > svg,
-        .scene-wrap:-webkit-full-screen > svg { height: calc(100% - 150px); }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; }
+        /* Scenen mäts och ritas i egna pixlar, så på telefonen behöver den
+           en bestämd höjd (ramen är höjd: auto där). */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap > svg { height: 350px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) > svg { height: 52vh; }
+        }
 
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
@@ -122,15 +121,10 @@
         .scene-toggles input[type="checkbox"] {
             width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
         }
-        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
-
-        /* Reglage-rad inom fullskärms-dropdownen (underkant) */
-        .fs-controls .fs-row { display: flex; align-items: center; gap: 10px; }
-        .fs-controls .fs-row input[type="range"] { flex: 1; accent-color: var(--lab-accent, #c8324a); }
 
         .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
@@ -144,10 +138,6 @@
             border-color: var(--lab-ink, #0f1620);
         }
 
-        details > summary { list-style: none; cursor: pointer; }
-        details > summary::-webkit-details-marker { display: none; }
-        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
-            align-items: center; font-weight: 600; }
     </style>
 </head>
 <body class="lab-sim">
@@ -229,60 +219,62 @@
 
         const TAU = 2 * Math.PI;
 
-        // ── Glidarintervall (T är den kanoniska storheten; f och ω följer) ──
-        const TMIN = 1.0, TMAX = 10.0;       // periodtid (s)
+        // T är den kanoniska storheten; f och ω räknas fram ur den.
+        const TMIN = 2.0, TMAX = 10.0;       // periodtid (s)
         const RMIN = 0.6, RMAX = 1.5;        // banradie (m)
-
-        // ── Scen-geometri (viewBox-koordinater) ──
-        const VBW = 820, VBH = 540;
-        const CX = 195, CY = 300;            // cirkelns medelpunkt
-        const PXM = 78;                      // pixlar per meter
-        const SV = 12;                       // pixlar per m/s (fartpilen, skalenlig)
-        const BALLX = 385;                   // den svängande punktens lodräta bana
-        const GX0 = 445;                     // y-axelns läge (grafen)
-        const PXS = 27;                      // pixlar per sekund i grafen
-        const GXEND = 792;                   // t-axelns pilspets
-        const TCURVE = (750 - GX0) / PXS;    // hur många sekunder kurvan ritas
-        const GAXTOP = 168, GAXBOT = 435;    // y-axelns ändar
-        const DIMY = 444;                    // måttlinjen för T
+        const VMAX = TAU / TMIN * RMAX;      // största farten (m/s), för pilens skala
+        const TFON = 10;                     // grafens fönster (s)
 
         const fmt = (num, decimals = 1) => {
-            if (!isFinite(num)) return '–';
+            if (!isFinite(num)) return '';
             const s = num.toFixed(decimals);
             if (parseFloat(s) === 0) return '0';
             return s.replace('.', ',').replace('-', '−');
         };
 
         const COL = {
-            punkt:  '#d13b2e',  // röd — punkten i cirkelbanan (samma som teorifigurerna)
-            fart:   '#2563c9',  // blå — fart v (samma som teorifigurerna)
-            vinkel: '#3f9d5a',  // grön — vinkelsektorn (samma som radian-figuren)
-            vinkelT:'#2f7d49',  // mörkare grön för α-etiketten
-            bage:   '#d13b2e',  // röd — cirkelbågen (båglängden α · r)
-            ink:    '#0f1620',
-            muted:  '#7c828c',
-            boll:   '#6ba3d6',  // den svängande punkten (samma blå som vikterna)
-            bollK:  '#2f6db0',
-            axel:   '#38bdf8',  // diagramaxlar (svensk standard)
+            punkt:   '#d13b2e',  // punkten och cirkelbågen (som i teorifigurerna)
+            fart:    '#2563c9',
+            vinkel:  '#3f9d5a',
+            vinkelT: '#2f7d49',
+            ink:     '#0f1620',
+            muted:   '#5a6170',
+            axel:    '#38bdf8',
         };
 
-        // ── SVG-pil — mot ljus papperscen behövs ingen vit kontur ──
-        const Arrow = ({ x1, y1, x2, y2, color, width = 5, head = 14, opacity = 1 }) => {
-            const ang = Math.atan2(y2 - y1, x2 - x1);
+        // Scenen ritas i skärmens egna pixlar (viewBox = svg:ns uppmätta
+        // storlek), så att texten är lika stor på telefonen som på datorn.
+        // Rutan uppe till höger och pilens längd räknas in, så att inget
+        // hamnar bakom rutan eller utanför kanten.
+        function plan(w, h, graf, fs, ruta) {
+            const smal = w < 560;
+            const wU = fs && ruta && !smal ? w - 300 : w;
+            const UT = 1.36;                 // punkt + längsta fartpil når 1,36 radier ut
+            let R, cx, cy, g = null;
+            if (!graf) {
+                R = Math.min(wU / 2 / UT - 8, h / 2 / UT - 8, fs ? 1e4 : 172);
+                cx = smal || fs ? wU / 2 : 262;
+                cy = smal || fs ? h / 2 : h / 2 + 24;
+            } else {
+                R = Math.min(wU * 0.155, h / 2 / UT - 24);
+                cx = R * UT + 8;
+                cy = smal || fs ? h / 2 - 8 : h / 2 + 62;
+                const x0 = cx + R * UT + (smal ? 30 : 46), x1 = wU - (smal ? 22 : 34);
+                g = { x0, x1, pxs: (x1 - x0 - 10) / TFON };
+            }
+            return { smal, R, cx, cy, g, pxm: R / RMAX, sv: 0.92 * R / VMAX };
+        }
+
+        const Arrow = ({ x1, y1, x2, y2, color, width = 5, head = 14 }) => {
             const len = Math.hypot(x2 - x1, y2 - y1);
             if (len < 3) return null;
-            const hw = 0.42;
-            const hd = Math.max(8, Math.min(head, len * 0.9));
-            const bx = x2 - hd * 0.82 * Math.cos(ang);
-            const by = y2 - hd * 0.82 * Math.sin(ang);
-            const pL = [x2 - hd * Math.cos(ang - hw), y2 - hd * Math.sin(ang - hw)];
-            const pR = [x2 - hd * Math.cos(ang + hw), y2 - hd * Math.sin(ang + hw)];
+            const u = (x2 - x1) / len, v = (y2 - y1) / len;
+            const hd = Math.min(head, len * 0.8), hb = hd * 0.5;
+            const bx = x2 - hd * u, by = y2 - hd * v;
             return (
-                <g opacity={opacity}>
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width}
-                          strokeLinecap="butt" />
-                    <polygon points={`${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`} fill={color}
-                             stroke="rgba(15,22,32,0.18)" strokeWidth="1" strokeLinejoin="round" />
+                <g pointerEvents="none">
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt" />
+                    <polygon points={`${x2},${y2} ${bx - v * hb},${by + u * hb} ${bx + v * hb},${by - u * hb}`} fill={color} />
                 </g>
             );
         };
@@ -290,38 +282,33 @@
         const Slider = ({ label, sub, value, min, max, step, unit, onChange, decimals = 1 }) => (
             <div className="mb-3">
                 <div className="flex justify-between items-baseline mb-1">
-                    <label className="text-sm font-bold" style={{ color: 'var(--lab-ink)' }}
-                           dangerouslySetInnerHTML={{ __html: label }} />
-                    <div className="font-mono font-semibold text-sm" style={{ color: 'var(--lab-accent)' }}>
+                    <span className="text-sm font-bold" style={{ color: 'var(--lab-ink)' }}
+                          dangerouslySetInnerHTML={{ __html: label }} />
+                    <span className="font-mono font-semibold text-sm" style={{ color: 'var(--lab-accent)', whiteSpace: 'nowrap' }}>
                         {fmt(value, decimals)} <span style={{ color: 'var(--lab-ink-muted)' }}>{unit}</span>
-                    </div>
+                    </span>
                 </div>
                 <input type="range" min={min} max={max} step={step} value={value}
+                       aria-label={label.replace(/<[^>]+>/g, '')}
                        onChange={(e) => onChange(parseFloat(e.target.value))}
                        className="w-full cursor-pointer" />
-                <div className="flex justify-between mt-1 text-xs font-mono" style={{ color: 'var(--lab-ink-muted)' }}>
-                    <span>{fmt(min, decimals)} {unit}</span>
-                    <span>{fmt(max, decimals)} {unit}</span>
+                {sub && <div className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}>{sub}</div>}
+            </div>
+        );
+
+        const StSlider = ({ label, value, min, max, step, unit, onChange, decimals = 1 }) => (
+            <div className="st-slider">
+                <div className="st-slider-top">
+                    <span dangerouslySetInnerHTML={{ __html: label }} />
+                    <span className="font-mono font-semibold" style={{ color: 'var(--lab-accent)', whiteSpace: 'nowrap' }}>{fmt(value, decimals)} {unit}</span>
                 </div>
-                {sub && <div className="text-xs mt-1" style={{ color: 'var(--lab-ink-muted)' }}
-                             dangerouslySetInnerHTML={{ __html: sub }} />}
-            </div>
-        );
-
-        // Kompakt reglage-rad för fullskärms-dropdownen i underkant
-        const FsSlider = ({ label, value, min, max, step, unit, onChange, decimals = 1 }) => (
-            <div className="fs-row">
-                <span className="fs-label" style={{ minWidth: 150 }} dangerouslySetInnerHTML={{ __html: label }} />
                 <input type="range" min={min} max={max} step={step} value={value}
+                       aria-label={label.replace(/<[^>]+>/g, '')}
                        onChange={(e) => onChange(parseFloat(e.target.value))} />
-                <span className="fs-value" style={{ minWidth: 90, textAlign: 'right' }}>
-                    {fmt(value, decimals)} {unit}
-                </span>
             </div>
         );
 
-        // Formelkort-hjälpare: variabel med ord-etikett ovanför (+ osynlig
-        // spacer under så symbolen centreras på radens mittlinje)
+        // Formelkortet: ord ovanför och under symbolerna, allt på en mittlinje
         const Vbl = ({ label, children }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
                 <span className="flbl">{label}</span>
@@ -329,67 +316,73 @@
                 <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
             </div>
         );
-        // Bråk med rakt divisionsstreck och ord-etiketter över täljaren/under
-        // nämnaren. Osynliga spacer-etiketter håller strecket på radens mittlinje.
-        const FracL = ({ topLbl, top, botLbl, bot }) => (
+        const FracL = ({ top, botLbl, bot }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.15 }}>
-                <span className="flbl brak-etikett" style={topLbl ? {} : { visibility: 'hidden' }}>{topLbl || '·'}</span>
+                <span className="flbl brak-etikett" style={{ visibility: 'hidden' }}>·</span>
                 <span className="fnum" style={{ padding: '0 3px 3px' }}>{top}</span>
                 <span className="fnum" style={{ padding: '3px 3px 0', borderTop: '2px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bot}</span>
-                <span className="flbl brak-etikett" style={botLbl ? {} : { visibility: 'hidden' }}>{botLbl || '·'}</span>
+                <span className="flbl brak-etikett">{botLbl}</span>
             </div>
         );
-
         const FormulaCard = () => (
-            <div className="formula-card glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
-                <Vbl label="Periodtid"><em>T</em></Vbl>
-                <span className="fnum">=</span>
-                <FracL top="1" botLbl="Frekvens" bot={<em>f</em>} />
-                <span className="fnum" style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>|</span>
-                <Vbl label="Vinkelhastighet"><em>ω</em></Vbl>
-                <span className="fnum">=</span>
-                <FracL top={<span>2<em>π</em></span>} botLbl="Periodtid" bot={<em>T</em>} />
-                <span className="fnum">=</span>
-                <span className="fnum">2<em>π</em></span>
-                <span className="fnum">·</span>
-                <Vbl label="Frekvens"><em>f</em></Vbl>
-                <span className="fnum" style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>|</span>
-                <Vbl label="Fart"><em>v</em></Vbl>
-                <span className="fnum">=</span>
-                <Vbl label="Vinkelhastighet"><em>ω</em></Vbl>
-                <span className="fnum">·</span>
-                <Vbl label="Banradie"><em>r</em></Vbl>
+            <div className="formula-card glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
+                <div className="formel">
+                    <Vbl label="Periodtid"><em>T</em></Vbl>
+                    <span className="fnum">=</span>
+                    <FracL top="1" botLbl="Frekvens" bot={<em>f</em>} />
+                </div>
+                <div className="formel">
+                    <Vbl label={<span>Vinkel&shy;hastighet</span>}><em>ω</em></Vbl>
+                    <span className="fnum">=</span>
+                    <FracL top={<span>2π</span>} botLbl="Periodtid" bot={<em>T</em>} />
+                    <span className="fnum">=</span>
+                    <span className="fnum">2π</span>
+                    <span className="fnum">·</span>
+                    <Vbl label="Frekvens"><em>f</em></Vbl>
+                </div>
+                <div className="formel">
+                    <Vbl label="Fart"><em>v</em></Vbl>
+                    <span className="fnum">=</span>
+                    <Vbl label={<span>Vinkel&shy;hastighet</span>}><em>ω</em></Vbl>
+                    <span className="fnum">·</span>
+                    <Vbl label="Banradie"><em>r</em></Vbl>
+                </div>
             </div>
         );
 
-        // ── Huvudapp ─────────────────────────────────────────────
+        const Readout = ({ label, value, unit, color }) => (
+            <div className="p-2 rounded-lg" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)' }}>
+                <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }} dangerouslySetInnerHTML={{ __html: label }} />
+                <div className="font-mono font-bold text-sm" style={{ color: color || 'var(--lab-ink)' }}>
+                    {value} <span className="font-normal text-xs" style={{ color: 'var(--lab-ink-muted)' }}>{unit}</span>
+                </div>
+            </div>
+        );
+
         const App = () => {
-            const [T, setT] = useState(4.0);         // periodtid (s) — kanonisk storhet
-            const [r, setR] = useState(1.2);         // banradie (m)
+            const [T, setT] = useState(4.0);
+            const [r, setR] = useState(1.2);
             const [running, setRunning] = useState(true);
-            const [show, setShow] = useState({
-                fart: true, vinkel: true, radskala: true, boll: true, graf: true, inre: false,
-            });
+            const [show, setShow] = useState({ fart: true, vinkel: true, radskala: true, inre: false, graf: false });
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [controlsOpen, setControlsOpen] = useState(true);
+            const [togglesOpen, setTogglesOpen] = useState(true);
+            const [dragit, setDragit] = useState(false);
+            const [matt, setMatt] = useState({ w: 690, h: 560 });
             const [, setTick] = useState(0);
 
             const sceneWrapRef = useRef(null);
-            const angRef = useRef(0.9);              // total rotationsvinkel (rad)
+            const svgRef = useRef(null);
+            const angRef = useRef(0.9);              // total vinkel sedan start (rad)
+            const dragRef = useRef(false);
             const pRef = useRef({});
 
-            // ── Härledda storheter ──
-            const f = 1 / T;                         // frekvens (Hz)
-            const om = TAU / T;                      // vinkelhastighet (rad/s)
-            const v = om * r;                        // fart i banan (m/s)
+            const f = 1 / T;
+            const om = TAU / T;
+            const v = om * r;
             pRef.current = { om, running };
 
-            // De tre reglagen är sammanlänkade: alla styr periodtiden T
             const setTc = (val) => setT(Math.min(TMAX, Math.max(TMIN, val)));
-            const setFromF = (fv) => setTc(1 / fv);
-            const setFromOm = (ov) => setTc(TAU / ov);
 
-            // ── Fysikloop (rAF) ──
             useEffect(() => {
                 let raf, last = performance.now();
                 const loop = (now) => {
@@ -397,21 +390,30 @@
                     const dt = Math.min((now - last) / 1000, 0.05);
                     last = now;
                     const p = pRef.current;
-                    if (p.running) angRef.current += p.om * dt;
-                    setTick(t => t + 1);
+                    if (p.running && !dragRef.current) {
+                        angRef.current += p.om * dt;
+                        setTick(t => t + 1);
+                    }
                 };
                 raf = requestAnimationFrame(loop);
                 return () => cancelAnimationFrame(raf);
             }, []);
 
-            // ── Fullskärm ──
             useEffect(() => {
-                const handler = () => {
-                    const fs = document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current;
-                    setIsFullscreen(fs);
-                    if (fs) setControlsOpen(false);   // starta hopfälld i fullskärm
+                const el = svgRef.current;
+                const mat = () => {
+                    const b = el.getBoundingClientRect();
+                    if (b.width > 50 && b.height > 50) setMatt({ w: Math.round(b.width), h: Math.round(b.height) });
                 };
+                mat();
+                const ro = new ResizeObserver(mat);
+                ro.observe(el);
+                return () => ro.disconnect();
+            }, []);
+
+            useEffect(() => {
+                const handler = () => setIsFullscreen(document.fullscreenElement === sceneWrapRef.current ||
+                    document.webkitFullscreenElement === sceneWrapRef.current);
                 document.addEventListener('fullscreenchange', handler);
                 document.addEventListener('webkitfullscreenchange', handler);
                 return () => {
@@ -428,317 +430,231 @@
             };
 
             const tShow = (key) => setShow(sh => ({ ...sh, [key]: !sh[key] }));
-            const reset = () => { angRef.current = 0; setRunning(true); };
+            const reset = () => { angRef.current = 0; setRunning(true); setTick(t => t + 1); };
 
-            // ── Aktuellt tillstånd ──
+            const P = plan(matt.w, matt.h, show.graf, isFullscreen, togglesOpen);
+
+            // Dra punkten runt cirkeln: rörelsen pausas och vinkeln följer med,
+            // också förbi hela varv åt båda hållen (men aldrig under 0).
+            const dra = (e) => {
+                if (!dragRef.current) return;
+                const b = svgRef.current.getBoundingClientRect();
+                const ny = Math.atan2(P.cy - (e.clientY - b.top), e.clientX - b.left - P.cx);
+                let d = (ny - angRef.current) % TAU;
+                if (d > Math.PI) d -= TAU;
+                if (d < -Math.PI) d += TAU;
+                angRef.current = Math.max(0, angRef.current + d);
+                setTick(t => t + 1);
+            };
+            const draStart = (e) => {
+                dragRef.current = true;
+                e.currentTarget.setPointerCapture(e.pointerId);
+                setRunning(false);
+                setDragit(true);
+            };
+            const draSlut = () => { dragRef.current = false; };
+
             const angTot = angRef.current;
-            const alpha = ((angTot % TAU) + TAU) % TAU;   // vinkel inom varvet (rad)
-            const varv = Math.floor(angTot / TAU);
+            const varv = Math.floor(angTot / TAU + 1e-9);
+            const alpha = Math.max(0, angTot - varv * TAU);   // vinkeln inom varvet (rad)
             const deg = alpha * 180 / Math.PI;
-            const bage = alpha * r;                       // båglängd (m)
+            const bage = alpha * r;
 
-            const Rpx = r * PXM;
-            const px = CX + Rpx * Math.cos(alpha);
-            const py = CY - Rpx * Math.sin(alpha);
-            const dir = [-Math.sin(alpha), -Math.cos(alpha)];   // tangentriktning (moturs)
+            const primaryLabel = running ? 'Pausa' : 'Starta';
 
-            // Grafens punkt: vik tillbaka vinkeln vid en hel periodmultipel som
-            // ryms i fönstret, så att kurvpunkten aldrig hoppar i höjdled
-            const kWrap = Math.max(1, Math.floor(TCURVE / T));
-            const tau = (angTot % (kWrap * TAU)) / om;    // "grafens tid" (s)
-            const dotX = GX0 + tau * PXS;
+            const sliders = (S) => (
+                <React.Fragment>
+                    <S label="Periodtid <em>T</em>" sub="Tiden för ett varv."
+                       value={T} min={TMIN} max={TMAX} step={0.1} unit="s" onChange={setTc} />
+                    <S label="Frekvens <em>f</em>" sub="Antalet varv per sekund."
+                       value={f} min={1 / TMAX} max={1 / TMIN} step={0.01} unit="Hz" onChange={x => setTc(1 / x)} decimals={2} />
+                    <S label="Vinkelhastighet <em>ω</em>" sub="Vinkeln per sekund."
+                       value={om} min={0.63} max={3.14} step={0.01} unit="rad/s" onChange={x => setTc(TAU / x)} decimals={2} />
+                    <S label="Banradie <em>r</em>" sub="Ändrar farten, men inte T, f eller ω."
+                       value={r} min={RMIN} max={RMAX} step={0.05} unit="m" onChange={setR} decimals={2} />
+                </React.Fragment>
+            );
 
-            const primaryLabel = running ? 'Pausa' : 'Fortsätt';
-
-            // ── Kryssrutor (uppe till höger på scenen) ──
             const sceneToggles = () => (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label><input type="checkbox" checked={show.fart} onChange={() => tShow('fart')} />
-                        <span className="st-swatch" style={{ background: COL.fart }}></span>
-                        <span>Fart <em>v</em></span></label>
+                        <span>Farten <em style={{ color: COL.fart }}>v</em></span></label>
                     <label><input type="checkbox" checked={show.vinkel} onChange={() => tShow('vinkel')} />
-                        <span className="st-swatch" style={{ background: COL.vinkel }}></span>
-                        <span>Vinkeln <em>α</em> och bågen</span></label>
+                        <span>Vinkeln <em style={{ color: COL.vinkelT }}>α</em> och bågen <em style={{ color: COL.punkt }}>b</em></span></label>
                     <label><input type="checkbox" checked={show.radskala} onChange={() => tShow('radskala')} />
-                        <span className="st-swatch" style={{ background: COL.muted }}></span>
-                        <span>Radianskala</span></label>
-                    <label><input type="checkbox" checked={show.boll} onChange={() => tShow('boll')} />
-                        <span className="st-swatch" style={{ background: COL.boll }}></span>
-                        <span>Svängande punkt</span></label>
-                    <label><input type="checkbox" checked={show.graf} onChange={() => tShow('graf')} />
-                        <span className="st-swatch" style={{ background: COL.ink }}></span>
-                        <span><em>y</em>–<em>t</em>-graf</span></label>
+                        <span>Skala i radianer</span></label>
                     <label><input type="checkbox" checked={show.inre} onChange={() => tShow('inre')} />
-                        <span className="st-swatch" style={{ background: COL.punkt }}></span>
-                        <span>Inre punkt (<em>r</em>/2)</span></label>
-                    {/* Styrknappar visas här BARA i fullskärm — i normalläget finns
-                        de i sidopanelen (aldrig dubblerade). */}
+                        <span>Punkt på halva radien</span></label>
+                    <label><input type="checkbox" checked={show.graf} onChange={() => tShow('graf')} />
+                        <span>Graf över punktens höjd</span></label>
                     {isFullscreen && (
-                        <div className="st-actions">
-                            <button className="btn-toggle" onClick={() => setRunning(rr => !rr)}>{primaryLabel}</button>
-                            <button className="btn-toggle" onClick={reset}>Börja om</button>
-                        </div>
+                        <React.Fragment>
+                            <div className="st-title" style={{ marginTop: 9 }}>Reglage</div>
+                            <div className="st-sliders">{sliders(StSlider)}</div>
+                            <div className="st-actions">
+                                <button className="btn-toggle" onClick={() => setRunning(x => !x)}>{primaryLabel}</button>
+                                <button className="btn-toggle" onClick={reset}>Börja om</button>
+                            </div>
+                        </React.Fragment>
                     )}
                 </div>
             );
 
-            // ── Scenen ──
             const scene = () => {
-                // sinuskurvan y(t) = r · sin(ω · t)
-                const pts = [];
-                for (let t = 0; t <= TCURVE + 1e-9; t += 0.04) {
-                    pts.push(`${(GX0 + t * PXS).toFixed(1)},${(CY - Rpx * Math.sin(om * t)).toFixed(1)}`);
-                }
-                const curve = pts.join(' ');
-
-                // vinkelsektor + cirkelbåge (moturs från vinkeln 0)
+                const { cx, cy, g, smal, pxm } = P;
+                const Rp = r * pxm;
+                const c = Math.cos(alpha), s = Math.sin(alpha);
+                const px = cx + Rp * c, py = cy - Rp * s;
+                const dir = [-s, -c];                       // tangenten, moturs
+                const FS = 17, FT = smal ? 14 : 15;         // beteckningar, tal
                 const laf = alpha > Math.PI ? 1 : 0;
-                const ex = CX + Rpx * Math.cos(alpha), ey = CY - Rpx * Math.sin(alpha);
-                const sectorPath = `M ${CX} ${CY} L ${CX + Rpx} ${CY} A ${Rpx} ${Rpx} 0 ${laf} 0 ${ex.toFixed(1)} ${ey.toFixed(1)} Z`;
-                const arcPath = `M ${CX + Rpx} ${CY} A ${Rpx} ${Rpx} 0 ${laf} 0 ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+                const arc = `A ${Rp} ${Rp} 0 ${laf} 0 ${px.toFixed(1)} ${py.toFixed(1)}`;
+                const vL = v * P.sv;
+                const fran = [px + 9 * dir[0], py + 9 * dir[1]];
+                const till = [fran[0] + vL * dir[0], fran[1] + vL * dir[1]];
+                const qx = cx + 0.5 * Rp * c, qy = cy - 0.5 * Rp * s;
 
-                // radianskalans streck och siffror (1–6 rad)
                 const radTicks = [];
                 for (let k = 1; k <= 6; k++) {
-                    const c = Math.cos(k), s = Math.sin(k);
+                    const a = Math.cos(k), b = Math.sin(k);
                     radTicks.push(
                         <g key={k}>
-                            <line x1={CX + (Rpx - 5) * c} y1={CY - (Rpx - 5) * s}
-                                  x2={CX + (Rpx + 5) * c} y2={CY - (Rpx + 5) * s}
-                                  stroke={COL.muted} strokeWidth="1.3" />
-                            {/* siffrorna inuti cirkeln — utanför sveper v-pilen förbi varje varv */}
-                            <text x={CX + (Rpx - 16) * c} y={CY - (Rpx - 16) * s + 4}
-                                  textAnchor="middle" fontSize="11" fill="var(--lab-ink-muted, #5a6170)">
-                                {k}
-                            </text>
+                            <line x1={cx + (Rp - 6) * a} y1={cy - (Rp - 6) * b} x2={cx + (Rp + 6) * a} y2={cy - (Rp + 6) * b}
+                                  stroke={COL.ink} strokeWidth="1.6" />
+                            <text x={cx + (Rp - 18) * a} y={cy - (Rp - 18) * b + 5} textAnchor="middle" fontSize={FT} fill={COL.muted}>{k}</text>
                         </g>
                     );
                 }
 
-                // fartpilen — startar vid punktens KANT i rörelseriktningen
-                const vLen = v * SV;
-                const vx1 = px + 6.5 * dir[0], vy1 = py + 6.5 * dir[1];
-                const vx2 = vx1 + vLen * dir[0], vy2 = vy1 + vLen * dir[1];
-                const vlx = vx2 + 15 * dir[0], vly = vy2 + 15 * dir[1];
-
-                // inre punkten på halva radien — samma vinkel, halva farten
-                const p2x = CX + 0.5 * Rpx * Math.cos(alpha);
-                const p2y = CY - 0.5 * Rpx * Math.sin(alpha);
-                const v2Len = 0.5 * vLen;
-
-                // måttlinje för periodtiden T under grafen
-                const dimX1 = GX0, dimX2 = GX0 + T * PXS;
-                const dimW = dimX2 - dimX1;
-
-                const projTargetX = show.graf ? dotX : BALLX + 9;
+                let graf = null;
+                if (g) {
+                    const topp = cy - RMAX * pxm - 26, bott = cy + RMAX * pxm + 14;
+                    const X = t => g.x0 + t * g.pxs, Y = y => cy - y * pxm;
+                    const pts = [];
+                    for (let i = 0; i <= 250; i++) { const t = i * TFON / 250; pts.push(X(t).toFixed(1) + ',' + Y(r * Math.sin(om * t)).toFixed(1)); }
+                    const kW = Math.max(1, Math.floor(TFON / T + 1e-9));
+                    const td = (angTot % (kW * TAU)) / om;
+                    const grid = [];
+                    for (let t = 2; t <= TFON; t += 2) grid.push(
+                        <g key={t}>
+                            <line x1={X(t)} y1={topp + 12} x2={X(t)} y2={bott} stroke="rgba(15,22,32,0.12)" strokeWidth="1" />
+                            <text x={X(t)} y={bott + 17} textAnchor="middle" fontSize={FT} fill={COL.ink}>{t}</text>
+                        </g>);
+                    graf = (
+                        <g pointerEvents="none">
+                            {grid}
+                            <text x={g.x0} y={bott + 17} textAnchor="middle" fontSize={FT} fill={COL.ink}>0</text>
+                            <text x={X(TFON) + (smal ? 21 : 26)} y={bott + 17} textAnchor="end" fontSize={FT} fill={COL.ink}>s</text>
+                            <line x1={g.x0} y1={cy} x2={g.x1 + 8} y2={cy} stroke={COL.axel} strokeWidth="2" />
+                            <polygon points={`${g.x1 + 16},${cy} ${g.x1 + 7},${cy - 4} ${g.x1 + 7},${cy + 4}`} fill={COL.axel} />
+                            <text x={g.x1 + 16} y={cy - 10} textAnchor="end" fontSize={FS} fontStyle="italic" fill={COL.ink}>t</text>
+                            <line x1={g.x0} y1={bott} x2={g.x0} y2={topp} stroke={COL.axel} strokeWidth="2" />
+                            <polygon points={`${g.x0},${topp - 8} ${g.x0 - 4},${topp + 1} ${g.x0 + 4},${topp + 1}`} fill={COL.axel} />
+                            <text x={g.x0 + 9} y={topp + 2} fontSize={FS} fontStyle="italic" fill={COL.ink}>y</text>
+                            <text x={g.x0 - 9} y={topp + 2} textAnchor="end" fontSize={FT} fill={COL.ink}>m</text>
+                            {[r, -r].map(y => (
+                                <g key={y}>
+                                    <line x1={g.x0 - 5} y1={Y(y)} x2={g.x0 + 5} y2={Y(y)} stroke={COL.ink} strokeWidth="1.4" />
+                                    <text x={g.x0 - 8} y={Y(y) + 5} textAnchor="end" fontSize={FT} fill={COL.ink}>{fmt(y, r * 10 % 1 > 0.01 && r * 10 % 1 < 0.99 ? 2 : 1)}</text>
+                                </g>))}
+                            <polyline points={pts.join(' ')} fill="none" stroke={COL.fart} strokeWidth="2.4" strokeLinejoin="round" />
+                            <line x1={px} y1={py} x2={X(td)} y2={py} stroke="rgba(15,22,32,0.4)" strokeWidth="1.2" strokeDasharray="5 4" />
+                            <circle cx={X(td)} cy={py} r="6" fill={COL.punkt} />
+                        </g>
+                    );
+                }
 
                 return (
-                    <svg viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
-                         fontFamily="Poppins, sans-serif">
+                    <svg ref={svgRef} viewBox={`0 0 ${matt.w} ${matt.h}`} fontFamily="Poppins, sans-serif"
+                         role="img" aria-label="En punkt rör sig moturs i en cirkelbana. Vinkeln, cirkelbågen och fartpilen är utritade.">
                         <defs>
                             <linearGradient id="paperG" x1="0" y1="0" x2="0" y2="1">
                                 <stop offset="0" stopColor="#f7f2e8" />
                                 <stop offset="1" stopColor="#ece3d2" />
                             </linearGradient>
                         </defs>
-                        <rect x="0" y="0" width={VBW} height={VBH} fill="url(#paperG)" />
-
-                        {/* Vinkelsektor + cirkelbåge (båglängden är α · r) */}
-                        {show.vinkel && alpha > 0.02 && (
-                            <g>
-                                <path d={sectorPath} fill={COL.vinkel} fillOpacity="0.22" stroke="none" />
-                                <path d={arcPath} fill="none" stroke={COL.bage} strokeWidth="3" />
-                            </g>
-                        )}
+                        <rect x="0" y="0" width={matt.w} height={matt.h} fill="url(#paperG)" />
                         {show.vinkel && (
-                            <line x1={CX} y1={CY} x2={CX + Rpx} y2={CY}
-                                  stroke="rgba(15,22,32,0.32)" strokeWidth="1" strokeDasharray="4 4" />
-                        )}
-
-                        {/* Cirkelbanan (samma stil som teorifigurerna) */}
-                        <circle cx={CX} cy={CY} r={Rpx} fill="none" stroke="#1f2530" strokeWidth="1.6" />
-                        <circle cx={CX} cy={CY} r="2.6" fill="#1f2530" />
-                        <line x1={CX} y1={CY} x2={px} y2={py}
-                              stroke={COL.muted} strokeWidth="1.5" strokeDasharray="5 4" />
-
-                        {/* Radianskala */}
-                        {show.radskala && radTicks}
-
-                        {/* α-etikett inuti sektorn (på bisektrisen — fri yta) */}
-                        {show.vinkel && alpha > 0.45 && alpha < 6.0 && Rpx > 55 && (
-                            <text x={CX + 0.56 * Rpx * Math.cos(alpha / 2)}
-                                  y={CY - 0.56 * Rpx * Math.sin(alpha / 2) + 5}
-                                  textAnchor="middle" fontSize="15" fontStyle="italic"
-                                  fill={COL.vinkelT}>α</text>
-                        )}
-
-                        {/* Projektionslinje: cirkelpunkt → svängande punkt → grafpunkt */}
-                        {(show.boll || show.graf) && (
-                            <line x1={px + 7} y1={py} x2={projTargetX} y2={py}
-                                  stroke="rgba(15,22,32,0.35)" strokeWidth="1" strokeDasharray="5 4" />
-                        )}
-
-                        {/* Den svängande punkten (harmonisk svängning) */}
-                        {show.boll && (
                             <g>
-                                <line x1={BALLX} y1={CY - Rpx - 12} x2={BALLX} y2={CY + Rpx + 12}
-                                      stroke="rgba(15,22,32,0.25)" strokeWidth="1.2" />
-                                <line x1={BALLX - 6} y1={CY - Rpx} x2={BALLX + 6} y2={CY - Rpx}
-                                      stroke="rgba(15,22,32,0.35)" strokeWidth="1.2" />
-                                <line x1={BALLX - 6} y1={CY + Rpx} x2={BALLX + 6} y2={CY + Rpx}
-                                      stroke="rgba(15,22,32,0.35)" strokeWidth="1.2" />
-                                <circle cx={BALLX} cy={py} r="9" fill={COL.boll} stroke={COL.bollK} strokeWidth="2" />
+                                {alpha > 0.02 && <path d={`M ${cx} ${cy} L ${cx + Rp} ${cy} ${arc} Z`} fill={COL.vinkel} fillOpacity="0.22" />}
+                                <line x1={cx} y1={cy} x2={cx + Rp} y2={cy} stroke={COL.ink} strokeWidth="1.4" />
                             </g>
                         )}
-
-                        {/* y–t-grafen */}
-                        {show.graf && (
+                        <circle cx={cx} cy={cy} r={Rp} fill="none" stroke={COL.ink} strokeWidth="1.8" />
+                        {show.vinkel && alpha > 0.02 && <path d={`M ${cx + Rp} ${cy} ${arc}`} fill="none" stroke={COL.punkt} strokeWidth="4.5" />}
+                        <line x1={cx} y1={cy} x2={px} y2={py} stroke={COL.ink} strokeWidth="1.8" />
+                        <circle cx={cx} cy={cy} r="3.4" fill={COL.ink} />
+                        {show.radskala && Rp > 55 && radTicks}
+                        {graf}
+                        {/* r står på den sida av radien där sektorn inte är */}
+                        {Rp > 55 && alpha < 5.7 && (
+                            <text x={cx + 0.6 * Rp * c - 14 * s} y={cy - 0.6 * Rp * s - 14 * c + 6} textAnchor="middle"
+                                  fontSize={FS} fontStyle="italic" fill={COL.ink}>r</text>
+                        )}
+                        {show.vinkel && alpha > 0.5 && (
                             <g>
-                                {/* axlar (ljusblå enligt svensk diagramstandard) */}
-                                <line x1={GX0 - 10} y1={CY} x2={GXEND} y2={CY} stroke={COL.axel} strokeWidth="1.6" />
-                                <polygon points={`${GXEND},${CY} ${GXEND - 9},${CY - 3.6} ${GXEND - 9},${CY + 3.6}`} fill={COL.axel} />
-                                <line x1={GX0} y1={GAXBOT} x2={GX0} y2={GAXTOP} stroke={COL.axel} strokeWidth="1.6" />
-                                <polygon points={`${GX0},${GAXTOP} ${GX0 - 3.6},${GAXTOP + 9} ${GX0 + 3.6},${GAXTOP + 9}`} fill={COL.axel} />
-                                <text x={GX0} y={GAXTOP - 10} textAnchor="middle" fontSize="13" fill={COL.ink}>
-                                    <tspan fontStyle="italic">y</tspan> (m)
-                                </text>
-                                <text x={GXEND - 2} y={CY + 20} textAnchor="end" fontSize="13" fill={COL.ink}>
-                                    <tspan fontStyle="italic">t</tspan> (s)
-                                </text>
-
-                                {/* kurvan y(t) = r · sin(ω · t) */}
-                                <polyline points={curve} fill="none" stroke={COL.ink} strokeWidth="1.8" />
-
-                                {/* måttlinje för periodtiden T (i fri yta under grafen) */}
-                                <line x1={dimX1} y1={CY} x2={dimX1} y2={DIMY}
-                                      stroke="rgba(15,22,32,0.3)" strokeWidth="1" strokeDasharray="4 4" />
-                                <line x1={dimX2} y1={CY} x2={dimX2} y2={DIMY}
-                                      stroke="rgba(15,22,32,0.3)" strokeWidth="1" strokeDasharray="4 4" />
-                                {dimW > 22 ? (
-                                    <g>
-                                        <line x1={dimX1 + 7} y1={DIMY} x2={dimX2 - 7} y2={DIMY}
-                                              stroke={COL.ink} strokeWidth="1.4" strokeLinecap="butt" />
-                                        <polygon points={`${dimX1},${DIMY} ${dimX1 + 7},${DIMY - 3.4} ${dimX1 + 7},${DIMY + 3.4}`} fill={COL.ink} />
-                                        <polygon points={`${dimX2},${DIMY} ${dimX2 - 7},${DIMY - 3.4} ${dimX2 - 7},${DIMY + 3.4}`} fill={COL.ink} />
-                                    </g>
-                                ) : (
-                                    <line x1={dimX1} y1={DIMY} x2={dimX2} y2={DIMY}
-                                          stroke={COL.ink} strokeWidth="1.4" strokeLinecap="butt" />
-                                )}
-                                <text x={(dimX1 + dimX2) / 2} y={DIMY + 18} textAnchor="middle" fontSize="13" fill={COL.ink}>
-                                    <tspan fontStyle="italic">T</tspan> = {fmt(T, 1)} s
-                                </text>
-
-                                {/* punkten på kurvan */}
-                                <circle cx={dotX} cy={py} r="5" fill={COL.punkt} />
+                                <text x={cx + 0.36 * Rp * Math.cos(alpha / 2)} y={cy - 0.36 * Rp * Math.sin(alpha / 2) + 6}
+                                      textAnchor="middle" fontSize={FS} fontStyle="italic" fill={COL.vinkelT}>α</text>
+                                <text x={cx + (Rp + 17) * Math.cos(alpha / 2)} y={cy - (Rp + 17) * Math.sin(alpha / 2) + 6}
+                                      textAnchor="middle" fontSize={FS} fontStyle="italic" fill={COL.punkt}>b</text>
                             </g>
                         )}
-
-                        {/* Inre punkten (r/2) — samma ω, halva farten */}
                         {show.inre && (
                             <g>
-                                <circle cx={p2x} cy={p2y} r="5" fill={COL.punkt} />
-                                {show.fart && (
-                                    <Arrow x1={p2x + 5.5 * dir[0]} y1={p2y + 5.5 * dir[1]}
-                                           x2={p2x + 5.5 * dir[0] + v2Len * dir[0]}
-                                           y2={p2y + 5.5 * dir[1] + v2Len * dir[1]}
-                                           color={COL.fart} width="4" head="11" />
-                                )}
+                                {show.fart && <Arrow x1={qx + 7 * dir[0]} y1={qy + 7 * dir[1]} x2={qx + (7 + vL / 2) * dir[0]} y2={qy + (7 + vL / 2) * dir[1]} color={COL.fart} width={4} head={12} />}
+                                <circle cx={qx} cy={qy} r="7" fill={COL.punkt} />
                             </g>
                         )}
-
-                        {/* Punkten i cirkelbanan + fartpilen (tangentiell, från kanten) */}
-                        <circle cx={px} cy={py} r="6" fill={COL.punkt} />
                         {show.fart && (
                             <g>
-                                <Arrow x1={vx1} y1={vy1} x2={vx2} y2={vy2} color={COL.fart} />
-                                <text x={vlx} y={vly + 4} textAnchor="middle" fontSize="15"
-                                      fontStyle="italic" fill={COL.fart}>v</text>
+                                <Arrow x1={fran[0]} y1={fran[1]} x2={till[0]} y2={till[1]} color={COL.fart} />
+                                <text x={till[0] + 14 * dir[0]} y={till[1] + 14 * dir[1] + 6} textAnchor="middle"
+                                      fontSize={FS} fontStyle="italic" fill={COL.fart}>v</text>
                             </g>
                         )}
-
-                        {/* Bildtexter */}
-                        <text x={CX} y="480" textAnchor="middle" fontSize="13"
-                              fill="var(--lab-ink-muted, #5a6170)">
-                            Cirkulär rörelse{show.radskala ? ' (skala i radianer)' : ''}
-                        </text>
-                        {show.boll && (
-                            <text x={BALLX} y="480" textAnchor="middle" fontSize="13"
-                                  fill="var(--lab-ink-muted, #5a6170)">Svängning</text>
-                        )}
+                        <circle cx={px} cy={py} r="9" fill={COL.punkt} />
+                        <circle cx={px} cy={py} r="26" fill="transparent" style={{ cursor: 'grab', touchAction: 'none' }}
+                                onPointerDown={draStart} onPointerMove={dra} onPointerUp={draSlut} onPointerCancel={draSlut} />
                     </svg>
                 );
             };
-
-            const Readout = ({ label, value, unit, color }) => (
-                <div className="p-2 rounded-lg" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)' }}>
-                    <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }} dangerouslySetInnerHTML={{ __html: label }} />
-                    <div className="font-mono font-bold text-sm" style={{ color: color || 'var(--lab-ink)' }}>
-                        {value} <span className="font-normal text-xs" style={{ color: 'var(--lab-ink-muted)' }}>{unit}</span>
-                    </div>
-                </div>
-            );
 
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Periodtid, frekvens och vinkelhastighet
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.4">Fysik nivå 2</a> / Periodtid, frekvens och vinkelhastighet
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Periodtid, frekvens, radianer och vinkelhastighet</h1>
-                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            En punkt rör sig i en cirkelbana. Dess höjdläge utför samtidigt en <strong>harmonisk
-                            svängning</strong> som ritar en sinuskurva i grafen. De tre reglagen för
-                            periodtiden <em>T</em>, frekvensen <em>f</em> och vinkelhastigheten <em>ω</em> är
-                            sammanlänkade — ändra ett av dem och se hur de andra två följer med. Visa vinkeln
-                            i radianer, cirkelbågen och farten <em>v</em> = <em>ω</em>&thinsp;·&thinsp;<em>r</em>.
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Periodtid, frekvens och vinkelhastighet</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 760 }}>
+                            En punkt rör sig med konstant fart i en cirkel. Ändra periodtiden, frekvensen eller
+                            vinkelhastigheten och se hur de andra två följer med. Du kan också dra punkten runt
+                            cirkeln och läsa av vinkeln i radianer.
                         </p>
 
                         <FormulaCard />
 
                         <main className="flex flex-col lg:flex-row gap-6">
-                            {/* Scen */}
                             <div className="lg:w-3/5 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     {scene()}
-
-                                    <div className="scene-info">
-                                        <span className="si-lbl">Vinkel <em style={{ textTransform: 'none' }}>α</em></span>
-                                        <span className="si-val">{fmt(alpha, 2)} rad ≈ {fmt(deg, 0)}°</span>
-                                        <span className="si-lbl" style={{ marginTop: 4 }}>Antal varv</span>
-                                        <span className="si-val">{varv}</span>
-                                    </div>
-
-                                    <div className="scene-hint">Reglagen för <em>T</em>, <em>f</em> och <em>ω</em> hänger ihop — ändra ett så följer de andra</div>
-                                    {sceneToggles()}
-
-                                    {/* Fullskärm: glidarna i en hopfällbar panel i underkant */}
                                     {isFullscreen && (
-                                        <React.Fragment>
-                                            <div className={`fs-controls ${controlsOpen ? '' : 'collapsed'}`}>
-                                                <FsSlider label="Periodtid (<em>T</em>)" value={T}
-                                                          min={TMIN} max={TMAX} step={0.1} unit="s" onChange={setTc} />
-                                                <FsSlider label="Frekvens (<em>f</em>)" value={f}
-                                                          min={0.10} max={1.00} step={0.01} unit="Hz" onChange={setFromF} decimals={2} />
-                                                <FsSlider label="Vinkelhastighet (<em>ω</em>)" value={om}
-                                                          min={0.6} max={6.3} step={0.01} unit="rad/s" onChange={setFromOm} decimals={2} />
-                                                <FsSlider label="Banradie (<em>r</em>)" value={r}
-                                                          min={RMIN} max={RMAX} step={0.05} unit="m" onChange={setR} decimals={2} />
-                                            </div>
-                                            <button className="fs-toggle-handle" onClick={() => setControlsOpen(o => !o)}
-                                                    title={controlsOpen ? 'Dölj reglage' : 'Visa reglage'}
-                                                    aria-expanded={controlsOpen}>
-                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"
-                                                     style={{ transform: controlsOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                                                    <path d="M6 9l6 6 6-6"/>
-                                                </svg>
-                                                <span>{controlsOpen ? 'Dölj reglage' : 'Reglage'}</span>
-                                            </button>
-                                        </React.Fragment>
+                                        <div className="scene-info">
+                                            <span className="si-val"><em>α</em> = {fmt(alpha, 2)} rad = {fmt(deg, 0)}°</span>
+                                            <span className="si-val"><em>b</em> = {fmt(bage, 2)} m</span>
+                                            <span className="si-val"><em>v</em> = {fmt(v, 2)} m/s</span>
+                                        </div>
                                     )}
-
+                                    {!dragit && !isFullscreen && <div className="scene-hint">Dra punkten runt cirkeln</div>}
+                                    {togglesOpen ? sceneToggles() : (
+                                        <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h10" /><path d="M18 7h2" /><path d="M4 17h2" /><path d="M10 17h10" /><circle cx="16" cy="7" r="2" /><circle cx="8" cy="17" r="2" /></svg>
+                                        </button>
+                                    )}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                             title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
@@ -754,112 +670,53 @@
                                 </div>
                             </div>
 
-                            {/* Kontroller */}
                             <div className="lg:w-2/5 order-2">
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="text-xs mb-2 p-2 rounded-lg" style={{ background: 'rgba(63,157,90,0.10)', color: 'var(--lab-ink-soft)' }}>
-                                        De tre översta reglagen beskriver <strong>samma sak</strong> på tre sätt —
-                                        ändrar du ett, följer de andra två med.
-                                    </div>
-                                    <Slider label="Periodtid (<em>T</em>)"
-                                            sub="Tiden för ett helt varv."
-                                            value={T} min={TMIN} max={TMAX} step={0.1} unit="s" onChange={setTc} />
-                                    <Slider label="Frekvens (<em>f</em>)"
-                                            sub="Antal varv per sekund — <em>f</em> = 1/<em>T</em>."
-                                            value={f} min={0.10} max={1.00} step={0.01} unit="Hz" onChange={setFromF} decimals={2} />
-                                    <Slider label="Vinkelhastighet (<em>ω</em>)"
-                                            sub="Vinkel per sekund — <em>ω</em> = 2π/<em>T</em> = 2π&thinsp;·&thinsp;<em>f</em>."
-                                            value={om} min={0.6} max={6.3} step={0.01} unit="rad/s" onChange={setFromOm} decimals={2} />
-                                    <Slider label="Banradie (<em>r</em>)"
-                                            sub="Påverkar varken <em>T</em>, <em>f</em> eller <em>ω</em> — men farten <em>v</em> = <em>ω</em>&thinsp;·&thinsp;<em>r</em> växer med radien."
-                                            value={r} min={RMIN} max={RMAX} step={0.05} unit="m" onChange={setR} decimals={2} />
+                                <div className="glass-card rounded-xl p-4 mb-3">
+                                    {!isFullscreen && sliders(Slider)}
                                     <div className="flex gap-2 mt-1">
-                                        <button className="btn-toggle flex-1" onClick={() => setRunning(rr => !rr)}>{primaryLabel}</button>
+                                        <button className="btn-toggle flex-1" onClick={() => setRunning(x => !x)}>{primaryLabel}</button>
                                         <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
                                     </div>
                                 </div>
-
-                                {/* Avläsning */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-4">
                                     <div className="flbl mb-2">Avläsning</div>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Periodtid <em>T</em>" value={fmt(T, 1)} unit="s" />
-                                        <Readout label="Frekvens <em>f</em>" value={fmt(f, 2)} unit="Hz" />
-                                        <Readout label="Vinkelhastighet <em>ω</em>" value={fmt(om, 2)} unit="rad/s" />
-                                        <Readout label="I grader: <em>ω</em>" value={fmt(360 / T, 1)} unit="°/s" />
-                                        <Readout label="Fart <em>v</em> = <em>ω</em> · <em>r</em>" value={fmt(v, 2)} unit="m/s" color={COL.fart} />
                                         <Readout label="Vinkel <em>α</em>" value={fmt(alpha, 2)} unit="rad" color={COL.vinkelT} />
-                                        <Readout label="Båglängd <em>α</em> · <em>r</em>" value={fmt(bage, 2)} unit="m" color={COL.bage} />
-                                        <Readout label="Antal varv" value={varv} unit="" />
+                                        <Readout label="Vinkel i grader" value={fmt(deg, 0)} unit="°" color={COL.vinkelT} />
+                                        <Readout label="Cirkelbåge <em>b</em> = <em>α</em> · <em>r</em>" value={fmt(bage, 2)} unit="m" color={COL.punkt} />
+                                        <Readout label="Fart <em>v</em> = <em>ω</em> · <em>r</em>" value={fmt(v, 2)} unit="m/s" color={COL.fart} />
+                                        <Readout label="Vinkelhastighet i grader" value={fmt(360 / T, 1)} unit="°/s" />
+                                        <Readout label="Hela varv" value={varv} unit="" />
                                     </div>
-                                    <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(63,157,90,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Ett varv är 2π&nbsp;rad&nbsp;≈&nbsp;6,28&nbsp;rad och tar
-                                        tiden <span style={{ whiteSpace: 'nowrap' }}><em>T</em> = {fmt(T, 1)}&nbsp;s</span>.
-                                        Alltså: <span style={{ whiteSpace: 'nowrap' }}><em>ω</em> = 2π/<em>T</em> = {fmt(om, 2)}&nbsp;rad/s</span>
-                                        {' '}och <span style={{ whiteSpace: 'nowrap' }}><em>f</em> = 1/<em>T</em> = {fmt(f, 2)}&nbsp;Hz</span>.
-                                    </div>
-                                </div>
-
-                                {/* Insikt */}
-                                <div className="glass-card rounded-xl p-3">
-                                    <div className="flbl mb-1">Tre bilder av samma rörelse</div>
-                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        Punkten i cirkelbanan, den <span style={{ color: COL.bollK, fontWeight: 600 }}>svängande
-                                        punkten</span> och kurvan i grafen har exakt samma
-                                        periodtid <em>T</em>, frekvens <em>f</em> och vinkelhastighet <em>ω</em>.
-                                        Den streckade linjen visar att de hela tiden ligger på samma höjd —
-                                        en harmonisk svängning är helt enkelt en cirkelrörelse sedd från sidan.
-                                    </p>
                                 </div>
                             </div>
                         </main>
 
-                        {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Periodtid och frekvens</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    En rörelse som upprepas kallas <strong>periodisk</strong>. Tiden för en
-                                    upprepning — ett varv eller en svängning — är <strong>periodtiden</strong> <em>T</em> (enhet s),
-                                    och antalet upprepningar per sekund är <strong>frekvensen</strong> <em>f</em> (enhet Hz).
-                                    De är varandras inverser: <em>T</em> = 1/<em>f</em>. Roterar något med
-                                    frekvensen 10&nbsp;Hz tar ett varv 1/10&nbsp;sekund.
+                                    <strong>Periodtiden</strong> <em>T</em> är tiden för ett varv. <strong>Frekvensen</strong> <em>f</em> är
+                                    antalet varv per sekund. Tar ett varv 4 sekunder hinner punkten
+                                    en fjärdedels varv på en sekund. Då är frekvensen 0,25 Hz.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Radianer</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    I radianmåttet är vinkeln lika med <strong>cirkelbågens längd mätt i
-                                    radier</strong> — bågen för 1&nbsp;rad är exakt en radie lång
-                                    (1&nbsp;rad&nbsp;≈&nbsp;57,3°). Slå på radianskalan och jämför med den röda
-                                    bågen: båglängden är alltid <em>α</em>&thinsp;·&thinsp;<em>r</em>. Ett helt
-                                    varv är 2π&nbsp;rad, eftersom omkretsen är
-                                    2π&thinsp;·&thinsp;<em>r</em>.
+                                    Vinkeln är 1 radian när den röda bågen är lika lång som radien. Dra punkten till ettan
+                                    på skalan och jämför. Ett helt varv är 2π rad, ungefär 6,28 rad.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkelhastighet och fart</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vinkelhastigheten <em>ω</em> = 2π/<em>T</em> anger hur stor vinkel som hinns
-                                    med per sekund (rad/s). Farten i banan
-                                    är <em>v</em> = <em>ω</em>&thinsp;·&thinsp;<em>r</em> — slå på den inre punkten
-                                    och se att alla punkter på samma skiva har <strong>samma <em>ω</em></strong> men
-                                    olika fart: längre ut hinner punkten en längre båge på samma tid.
+                                    Bocka i Punkt på halva radien. Båda punkterna vrider sig lika stor vinkel på samma tid,
+                                    så de har samma vinkelhastighet. Den yttre punkten har dubbelt så stor fart, eftersom den rör sig
+                                    en dubbelt så lång sträcka på samma tid.
                                 </p>
                             </div>
                         </div>
-
-                        <details className="glass-card rounded-xl p-4 mt-4">
-                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
-                            </summary>
-                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Frekvens och vinkelhastighet är samma sak."</strong> Nästan — men inte riktigt. Frekvensen räknar <em>varv</em> per sekund (Hz), vinkelhastigheten räknar <em>radianer</em> per sekund. Eftersom ett varv är 2π rad gäller <em>ω</em> = 2π&thinsp;·&thinsp;<em>f</em>.</li>
-                                <li><strong>"Vinkelhastigheten beror på radien."</strong> Nej. Alla punkter på en roterande skiva sveper samma vinkel på samma tid — samma <em>ω</em>, <em>T</em> och <em>f</em>. Det är farten <em>v</em> = <em>ω</em>&thinsp;·&thinsp;<em>r</em> som växer med radien.</li>
-                                <li><strong>"Hastigheten är konstant i en jämn cirkelrörelse."</strong> Farten (beloppet) är konstant, men hastigheten är en vektor med riktning — och riktningen ändras hela tiden. Titta på <em>v</em>-pilen: den pekar alltid längs banan, vinkelrätt mot radien.</li>
-                                <li><strong>"Radianer är en godtycklig gradskala."</strong> Radianen är definierad direkt ur cirkelns geometri: vinkeln vars båge är lika lång som radien. Därför blir båglängden så enkel som <em>α</em>&thinsp;·&thinsp;<em>r</em> — det fungerar bara i radianer, inte i grader.</li>
-                            </ul>
-                        </details>
                     </div>
                 </div>
             );

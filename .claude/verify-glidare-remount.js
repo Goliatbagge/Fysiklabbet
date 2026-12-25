@@ -4,7 +4,8 @@
  * mitt i ett drag, så att den inte går att ta tag i (se CLAUDE.md, "Glidare
  * får aldrig monteras om under ett drag").
  *
- * 1. En pilfunktion skickas som komponent: sliderSet((p) => <StSlider {...p} />).
+ * 1. En pilfunktion skickas som komponent: sliderSet((p) => <StSlider {...p} />)
+ *    eller sliders(({ label, ...p }) => <Slider {...p} />), som argument eller prop.
  *    Funktionen är ny vid varje render, React ser en ny komponenttyp och
  *    byter ut hela underträdet, input-elementet inräknat.
  * 2. En komponent (Versal = (...) => / function Versal(...)) som innehåller
@@ -23,13 +24,17 @@ for (const f of filer) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   const rader = src.split(/\r?\n/);
 
-  // 1. Inline-pilfunktion som returnerar JSX och skickas som argument
-  rader.forEach((r, i) => {
-    if (/\w+\(\s*\(?\s*\w*\s*\)?\s*=>\s*<[A-Z]/.test(r) && /\(\s*\(?\s*\w*\s*\)?\s*=>\s*<[A-Z]\w*\s*\{\.\.\./.test(r)) {
-      console.log(`FEL ${f}:${i + 1}  pilfunktion skickas som komponent: ${r.trim()}`);
-      fel++;
-    }
-  });
+  // 1. Pilfunktion som returnerar en komponent och skickas som argument eller
+  //    prop. Söks i hela texten, så att ett anrop på flera rader också hittas.
+  //    Listmetoder (.map m.fl.) är ofarliga: där är funktionen ingen komponent.
+  const PARAM = '(?:\\(\\s*(?:\\w+|\\{[^{}]*(?:\\{[^{}]*\\}[^{}]*)*\\})\\s*\\)|\\w+)';
+  const pilRe = new RegExp('(\\.?\\b\\w+)(?:\\(|=\\{)\\s*' + PARAM + '\\s*=>\\s*\\(?\\s*<[A-Z]\\w*', 'g');
+  for (const m of src.matchAll(pilRe)) {
+    if (/^\.?(map|flatMap|forEach|filter|find|reduce|from|then|useMemo|useCallback|memo|forwardRef|render)$/.test(m[1])) continue;
+    const rad = src.slice(0, m.index).split('\n').length;
+    console.log(`FEL ${f}:${rad}  pilfunktion skickas som komponent: ${m[0].replace(/\s+/g, ' ').trim()}`);
+    fel++;
+  }
 
   // 2. Komponent med <input definierad inuti en annan komponent.
   //    Heuristik: definitionen är indragen djupare än toppnivån i skriptet
@@ -37,6 +42,7 @@ for (const f of filer) {
   const defRe = /^(\s*)(?:const\s+([A-Z]\w*)\s*=\s*(?:\([^)]*\)|\w+)\s*=>|function\s+([A-Z]\w*)\s*\()/;
   const djup = [];   // indrag för öppna komponenter
   rader.forEach((r, i) => {
+    if (/<\/?script\b/.test(r)) djup.length = 0;   // ett nytt skript börjar om på toppnivån
     const m = r.match(defRe);
     if (!m) return;
     const ind = m[1].replace(/\t/g, '    ').length;

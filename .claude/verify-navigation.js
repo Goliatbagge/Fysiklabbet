@@ -54,6 +54,7 @@ const HTML_FILES_TO_CHECK = [
     'fysik2-laddade-partiklar-app.html',
     'fysik2-pulser-vagor-app.html',
     'fysik2-staende-vag-uppstar-app.html',
+    'fysik2-staende-vag-app.html',
     'fysik2-pipor-app.html',
     'fysik2-ljudniva-app.html',
     'fysik2-svangningstid-app.html',

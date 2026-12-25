@@ -83,6 +83,7 @@
             background-size: 24px 24px;
         }
         .blad.smal { flex-direction: column; height: auto; }
+        .scene-wrap:fullscreen .blad.smal { min-height: 100vh; }
         .uttr { flex: 1 1 62%; display: flex; flex-direction: column; min-width: 0; padding: 64px 18px 12px 26px; }
         .blad.smal .uttr { padding: 60px 12px 10px 12px; }
         .uttr-rubrik { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -678,6 +679,11 @@
             const j = <span><SymBas k={k} />{supTxt && <sup>{supTxt}</sup>}</span>;
             if (!ctx.lbl) return <span key={i}>{j}</span>;
             const ned = ctx.ned;
+            // ensam i ett bråk: smal etikett utan motvikt, så att bråkstrecket inte breddas
+            if (ctx.brak && grupp === 1) {
+                const et = <span className="flbl brak-etikett">{s.namn}</span>;
+                return <span key={i} className="stack">{!ned && et}{j}{ned && et}</span>;
+            }
             return (
                 <span key={i} className="stack">
                     <span className="flbl" style={{ visibility: ned ? 'hidden' : 'visible' }}>{s.namn}</span>
@@ -696,9 +702,9 @@
         }
         const TermJ = ({ t, ctx, extraNum, extraDen }) => {
             const num = t.f.filter(([, e]) => e > 0), den = t.f.filter(([, e]) => e < 0);
-            const N = prod(num, { ...ctx, ned: false }, extraNum);
+            const N = prod(num, { ...ctx, ned: false, brak: den.length > 0 }, extraNum);
             if (den.length === 0 && !extraDen) return <React.Fragment>{N}</React.Fragment>;
-            return <Brak t={N} n={prod(den, { ...ctx, ned: true }, extraDen)} />;
+            return <Brak t={N} n={prod(den, { ...ctx, ned: true, brak: true }, extraDen)} />;
         };
         const SumJ = ({ terms, ctx }) => (
             <React.Fragment>
@@ -947,7 +953,7 @@
                         </div>
                         {f && (
                             <div className="kort">
-                                <h4>Täcker du <SymBas k={tackt} /> får du</h4>
+                                <h4>Täcker du <span style={{ textTransform: 'none' }}><SymBas k={tackt} /></span> får du</h4>
                                 <div className="mx" style={{ fontSize: 26 }}><Ekv vl={f.vl} hl={f.hl} ctx={{}} /></div>
                                 <div className="mx mt-2" style={{ fontSize: 17, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
                                     <SymBas k={tackt} /><span>=</span><LedJ l={f.hl} ctx={{ tal: F.varden }} /><span>=</span>
@@ -972,14 +978,15 @@
         //  FÄRDIGA FÖRSÖK OCH GISSA-LÄGET
         // ════════════════════════════════════════════════════════
         const FORSOK = [
-            { id: 'ohmR', namn: 'Ohms lag', sub: 'lös ut resistansen', f: 'ohm', k: 'R' },
+            { id: 'mfs', namn: 'Medelfart', sub: 'lös ut sträckan', f: 'medelfart', k: 's' },
             { id: 'mf', namn: 'Medelfart', sub: 'lös ut tiden, som står i nämnaren', f: 'medelfart', k: 't' },
             { id: 'dens', namn: 'Densitet', sub: 'lös ut volymen', f: 'densitet', k: 'V' },
+            { id: 'bara', namn: 'Bara i ena ledet', sub: 'vad händer om man glömmer höger led?', f: 'medelfart', k: 's', bara: true },
+            { id: 'ohmR', namn: 'Ohms lag', sub: 'lös ut resistansen', f: 'ohm', k: 'R' },
             { id: 'ek', namn: 'Rörelseenergi', sub: 'lös ut hastigheten, med en rot', f: 'ek', k: 'v' },
             { id: 'hast', namn: 'Hastighet', sub: 'lös ut tiden: subtrahera först', f: 'hastighet', k: 't' },
             { id: 'gas', namn: 'Allmänna gaslagen', sub: 'lös ut temperaturen efter', f: 'gaslag', k: 'T_2' },
             { id: 'hs', namn: 'Första huvudsatsen', sub: 'lös ut värmen', f: 'huvudsats', k: 'Q' },
-            { id: 'bara', namn: 'Bara i ena ledet', sub: 'vad händer om man glömmer höger led?', f: 'ohm', k: 'R', bara: true },
         ];
         const slump = (a) => a[Math.floor(Math.random() * a.length)];
         const blanda = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
@@ -1069,6 +1076,8 @@
         // ════════════════════════════════════════════════════════
         //  HUVUDAPP
         // ════════════════════════════════════════════════════════
+        // Formlerna som eleven känner från grundskolan står först i listan.
+        const KANDA_FORMLER = ['medelfart', 'densitet', 'ohm'];
         const formelAv = (id) => M.FORMLER.find((f) => f.id === id);
         const UR = { ohm: 'Ohms lag', medelfart: 'formeln för medelfart', densitet: 'formeln för densitet', newton2: 'Newtons andra lag',
             tryck: 'formeln för tryck', effekt: 'formeln för effekt', ek: 'formeln för rörelseenergi', ep: 'formeln för lägesenergi',
@@ -1079,10 +1088,10 @@
         const App = () => {
             const q = new URLSearchParams(location.search).get('lage');
             const [lage, setLage] = useState(q === 'triangel' ? 'triangel' : 'verkstad');
-            const [fid, setFid] = useState('ohm');
+            const [fid, setFid] = useState('medelfart');
             const F = formelAv(fid);
-            const [mal, setMal] = useState('R');
-            const [rader, setRader] = useState(() => [startRad(formelAv('ohm'))]);
+            const [mal, setMal] = useState('t');
+            const [rader, setRader] = useState(() => [startRad(formelAv('medelfart'))]);
             const [vald, setVald] = useState(0);
             const [op, setOp] = useState(null);
             const [medd, setMedd] = useState(null);
@@ -1168,7 +1177,7 @@
                 valjFormel(f.f, f.k);
                 setBara(!!f.bara);
                 setLage('verkstad');
-                if (f.bara) setMedd({ text: <span>Dividera bara vänster led med <span className="mx"><em>I</em></span> och titta i Kontrollen. Kryssrutan <strong>Gör bara i vänster led</strong> är ikryssad.</span> });
+                if (f.bara) setMedd({ text: <span>Multiplicera bara vänster led med <span className="mx"><em>t</em></span> och titta i Kontrollen. Kryssrutan <strong>Gör bara i vänster led</strong> är ikryssad.</span> });
             };
 
             // chippen: faktorer att multiplicera eller dividera med, och termer att addera eller subtrahera
@@ -1240,7 +1249,12 @@
             const valjare = (kompakt) => (
                 <React.Fragment>
                     <select className="sel" value={fid} disabled={las || !!gissa} onChange={(e) => valjFormel(e.target.value)} style={kompakt ? { fontSize: 13, padding: '4px 6px' } : undefined}>
-                        {lista.map((f) => <option key={f.id} value={f.id}>{f.namn}</option>)}
+                        <optgroup label="Från grundskolan">
+                            {KANDA_FORMLER.map((id) => <option key={id} value={id}>{formelAv(id).namn}</option>)}
+                        </optgroup>
+                        <optgroup label="Kommer senare i kursen">
+                            {lista.filter((f) => !KANDA_FORMLER.includes(f.id)).map((f) => <option key={f.id} value={f.id}>{f.namn}</option>)}
+                        </optgroup>
                     </select>
                     {lage === 'verkstad' && (
                         <div className={kompakt ? 'malrad mt-1' : 'flex flex-wrap gap-2 mt-2'}>
@@ -1359,13 +1373,14 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Formelverkstaden
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-1.2">Fysik nivå 1</a> / Formelverkstaden
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Formelverkstaden</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
                             En formel är en likhet: vänster led är lika stort som höger led. Därför får du skriva om formeln, så länge du gör
                             samma räknesätt i båda led (men aldrig dividerar med noll). Välj en formel och den storhet du vill lösa ut, och skriv om formeln
                             ett steg i taget. I Kontrollen sätts exemplets värden in i varje rad, så att du ser att leden fortfarande är lika stora.
+                            Flera av formlerna kommer senare i kursen. Du behöver inte kunna dem för att öva på att skriva om dem.
                         </p>
 
                         <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
@@ -1409,7 +1424,7 @@
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="mode-seg mb-3">
                                         <button className={lage === 'verkstad' ? 'active' : ''} disabled={las} onClick={() => setLage('verkstad')}>Verkstaden</button>
-                                        <button className={lage === 'triangel' ? 'active' : ''} disabled={las || !!gissa} onClick={() => { setLage('triangel'); if (!F.tri) valjFormel('ohm'); }}>Formeltriangeln</button>
+                                        <button className={lage === 'triangel' ? 'active' : ''} disabled={las || !!gissa} onClick={() => { setLage('triangel'); if (!F.tri) valjFormel('medelfart'); }}>Formeltriangeln</button>
                                     </div>
                                     <div className="flbl mb-1" style={{ textAlign: 'left' }}>Formel</div>
                                     {!isFullscreen ? valjare(false) : <p className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>Formeln väljs i rutan uppe till höger i fullskärm.</p>}

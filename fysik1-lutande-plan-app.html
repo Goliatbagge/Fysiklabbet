@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lutande plan — Fysiklabbet</title>
-    <meta name="description" content="Låda (med friktion) och vagn (utan energiförluster) på ett lutande plan. Justera vinkel, massa och friktionstal, dela upp tyngdkraften i komposanter och se när lådan börjar glida.">
+    <meta name="description" content="Ändra lutningen på ett plan och se när lådan börjar glida. Dela upp tyngdkraften i komposanter och jämför dem med normalkraften och friktionskraften.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-lutande-plan-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Lutande plan — Fysik nivå 1">
-    <meta property="og:description" content="Låda (med friktion) och vagn (utan energiförluster) på ett lutande plan. Justera vinkel, massa och friktionstal, dela upp tyngdkraften i komposanter och se när lådan börjar glida.">
+    <meta property="og:description" content="Ändra lutningen på ett plan och se när lådan börjar glida. Dela upp tyngdkraften i komposanter och jämför dem med normalkraften och friktionskraften.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-lutande-plan-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Lutande plan — Fysik nivå 1">
-    <meta name="twitter:description" content="Låda (med friktion) och vagn (utan energiförluster) på ett lutande plan. Justera vinkel, massa och friktionstal, dela upp tyngdkraften i komposanter och se när lådan börjar glida.">
+    <meta name="twitter:description" content="Ändra lutningen på ett plan och se när lådan börjar glida. Dela upp tyngdkraften i komposanter och jämför dem med normalkraften och friktionskraften.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -48,6 +48,7 @@
 
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        @media (max-width: 600px) { .flbl { font-size: 9px; letter-spacing: 0; } }
         .fnum { color: var(--lab-ink); font-size: 19px; }
 
         /* Editerbar inmatningsruta bredvid glidarna — fritt värde (kan gå
@@ -64,22 +65,6 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
-        /* Info-ruta uppe till vänster i scenen (massa) — flyttad ut ur figuren
-           så den inte hamnar bakom kraftvektorerna. */
-        .scene-info {
-            position: absolute; top: 62px; left: 14px; z-index: 6;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 7px 12px;
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            display: flex; flex-direction: column; gap: 1px; pointer-events: none;
-        }
-        .scene-info .si-lbl { font-size: 10px; letter-spacing: 0.05em;
-            text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
-        .scene-info .si-val { font-size: 16px; font-weight: 700;
-            color: var(--lab-ink, #0f1620); font-family: 'JetBrains Mono', monospace; }
-
         .scene-wrap {
             position: relative;
             width: 100%;
@@ -94,7 +79,17 @@
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; border-radius: 0;
         }
-        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; }
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) > svg { height: auto !important; aspect-ratio: 384 / 404; }
+        }
+        @media (min-width: 601px) {
+            .scene-wrap:fullscreen:has(.scene-toggles) > svg { width: calc(100% - 290px); }
+        }
+        .forsok { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+        .forsok .btn-toggle { font-size: 13px; padding: 7px 6px; line-height: 1.25; }
+        .scene-toggles .forsok { margin-top: 5px; }
+        .scene-toggles .forsok .btn-toggle { font-size: 12px; padding: 6px 4px; }
 
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
@@ -114,7 +109,7 @@
             max-width: 250px;
         }
         .scene-wrap:fullscreen .scene-toggles,
-        .scene-wrap:-webkit-full-screen .scene-toggles { width: 270px; max-width: 270px; }
+        .scene-wrap:-webkit-full-screen .scene-toggles { width: 270px; max-width: 270px; max-height: calc(100vh - 28px); overflow-y: auto; }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
@@ -127,6 +122,14 @@
         .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
             width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
         }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-graf { grid-area: 2 / 1; } .rn-panel { grid-area: 1 / 2 / span 2; }
+            .rn-graf { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); column-gap: 20px; align-items: center; }
+            .rn-graf > .flbl { grid-column: 1 / -1; }
+        }
         .scene-toggles .st-slider { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
         .scene-toggles .st-slider-top {
             display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
@@ -137,7 +140,7 @@
             font-family: 'JetBrains Mono', monospace; white-space: nowrap;
         }
         .scene-toggles .st-slider input[type="range"] {
-            width: 100%; height: auto; accent-color: var(--lab-accent, #c8324a); cursor: pointer;
+            width: 100%; height: 4px; margin: 8px 0 7px; accent-color: var(--lab-accent, #c8324a); cursor: pointer;
         }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
@@ -252,457 +255,347 @@
 
         const G = 9.82;                 // tyngdfaktorn (N/kg)
         const DEG = Math.PI / 180;
-        const ALPHA_MAX = 45;
+        const ALPHA_MAX = 45;           // glidarens största vinkel (sifferfältet går till 90°)
+        const PLAN_M = 2.7;             // planets längd (m)
+        const T0 = 0.66;                // lådans startläge längs planet (0 = foten, 1 = toppen)
 
         const fmt = (num, decimals = 1) => {
             if (!isFinite(num)) return '–';
             const s = num.toFixed(decimals);
             if (parseFloat(s) === 0) return '0';
-            return s.replace('.', ',');
+            return s.replace('.', ',').replace('-', '−');
         };
-        // Vinkel: visa heltal utan decimal, men en decimal om man skrivit in t.ex. 30,5.
-        const fmtDeg = (a) => {
-            if (!isFinite(a)) return '–';
-            if (Math.abs(a - Math.round(a)) < 0.05) return String(Math.round(a));
-            return fmt(a, 1);
-        };
+        // Vinkel: heltal utan decimal, men en decimal om man skrivit in t.ex. 30,5
+        const fmtDeg = (a) => (Math.abs(a - Math.round(a)) < 0.05 ? String(Math.round(a)) : fmt(a, 1));
 
         const COL = {
-            tyngd: '#c8324a',  // crimson — tyngdkraft & dess komposanter
-            norm:  '#0d9488',  // teal — normalkraft
-            frik:  '#e0701a',  // orange — friktionskraft
-            acc:   '#7c3aed',  // violett — acceleration
-            ink:   '#0f1620',
+            tyngd: '#c8324a',  // röd: tyngdkraft och dess komposanter
+            norm: '#0d7a70',   // turkos: normalkraft
+            frik: '#b45309',   // orange: friktionskraft
+            res: '#7c3aed',    // violett: resulterande kraft (streckad)
+            ink: '#0f1620',
         };
 
-        // ── SVG-pil — mot ljus papperscen behövs ingen vit kontur. ──
-        // edge=true ger en tunn mörk kantlinje runt skaft + huvud så att en
-        // pil som ligger mot ett objekt med liknande färg (t.ex. friktion på
-        // den orangebruna lådan) inte smälter in. Använd ENDAST där pilen
-        // korsar/vidrör en figurdel — aldrig som vit halo (se CLAUDE.md).
-        const Arrow = ({ x1, y1, x2, y2, color, width = 7, head = 20, dash = false, opacity = 1, edge = false }) => {
+        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, dashed = false }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
-            if (len < 0.5) return null;
+            if (len < 1) return null;
+            head = Math.min(head, Math.max(5, len * 0.6));   // kort pil: mindre huvud, skaftet syns
             const hw = 0.42;
-            const bx = x2 - head * 0.82 * Math.cos(ang);
-            const by = y2 - head * 0.82 * Math.sin(ang);
-            const pL = [x2 - head * Math.cos(ang - hw), y2 - head * Math.sin(ang - hw)];
-            const pR = [x2 - head * Math.cos(ang + hw), y2 - head * Math.sin(ang + hw)];
-            const edgeCol = 'rgba(15,22,32,0.55)';
+            const bx = x2 - head * 0.82 * Math.cos(ang), by = y2 - head * 0.82 * Math.sin(ang);
+            const p = (s) => `${x2 - head * Math.cos(ang + s * hw)},${y2 - head * Math.sin(ang + s * hw)}`;
             return (
-                <g opacity={opacity}>
-                    {edge && (
-                        <line x1={x1} y1={y1} x2={bx} y2={by} stroke={edgeCol}
-                              strokeWidth={width + 3.5} strokeLinecap="round" />
-                    )}
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width}
-                          strokeLinecap="round" strokeDasharray={dash ? '7 6' : undefined} />
-                    <polygon points={`${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`} fill={color}
-                             stroke={edge ? edgeCol : 'rgba(15,22,32,0.18)'} strokeWidth={edge ? 2 : 1} strokeLinejoin="round" />
+                <g>
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width} strokeLinecap="butt"
+                          strokeDasharray={dashed ? '9 5' : undefined} />
+                    <polygon points={`${x2},${y2} ${p(-1)} ${p(1)}`} fill={color} />
                 </g>
             );
         };
 
-        const Tag = ({ x, y, color, size = 15, anchor = 'middle', weight = 700, children }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>
-                {children}
-            </text>
+        // F med index, i SVG
+        const FS = ({ i }) => (
+            <React.Fragment>
+                <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="0.74em">{i}</tspan><tspan dy="-3">{'\u200B'}</tspan>
+            </React.Fragment>
         );
-
-        // Liten kvadrat som markerar rät vinkel mellan ytan (d1) och normalen (d2).
-        const RightAngle = ({ x, y, d1, d2, size = 12, color = 'rgba(15,22,32,0.7)' }) => {
-            const a = { x: x + d1.x * size, y: y + d1.y * size };
-            const c = { x: x + (d1.x + d2.x) * size, y: y + (d1.y + d2.y) * size };
-            const b = { x: x + d2.x * size, y: y + d2.y * size };
-            return <polyline points={`${a.x},${a.y} ${c.x},${c.y} ${b.x},${b.y}`}
-                             fill="none" stroke={color} strokeWidth="1.7"
-                             strokeLinejoin="round" strokeLinecap="round" />;
-        };
+        const Tag = ({ x, y, color, size = 16, anchor = 'middle', weight = 700, children }) => (
+            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>{children}</text>
+        );
 
         const Slider = ({ label, value, min, max, step, onChange, children }) => (
             <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs flex-shrink-0" style={{ minWidth: 118, color: 'var(--lab-ink-soft)' }}
+                <span className="text-sm flex-shrink-0" style={{ minWidth: 104, color: 'var(--lab-ink-soft)' }}
                       dangerouslySetInnerHTML={{ __html: label }} />
                 <input type="range" min={min} max={max} step={step} value={value}
                        onChange={(e) => onChange(parseFloat(e.target.value))}
-                       className="flex-1 cursor-pointer" />
+                       className="flex-1 cursor-pointer" style={{ minWidth: 0 }} />
                 {children}
             </div>
         );
 
-        const StSlider = ({ label, value, min, max, step, onChange, valueNode }) => (
+        // Kompakt glidare för verktygsrutan (fullskärm).
+        const StSlider = ({ label, value, min, max, step, onChange, children }) => (
             <div className="st-slider">
                 <div className="st-slider-top">
                     <span dangerouslySetInnerHTML={{ __html: label }} />
-                    {valueNode}
+                    {children}
                 </div>
                 <input type="range" min={min} max={max} step={step} value={value}
                        onChange={(e) => onChange(parseFloat(e.target.value))} />
             </div>
         );
 
-        // Editerbar inmatningsruta — godtagit värde behöver INTE ligga inom
-        // glidarens intervall. min/max här är bara fysiska skyddsgränser
-        // (t.ex. vinkel 0–90°, massa > 0). Skriv in med komma eller punkt.
-        const NumInput = ({ value, min, max, onCommit, fmtFn, unit, color = 'var(--lab-accent, #c8324a)' }) => {
+        // Sifferfält bredvid glidaren. Värdet får ligga utanför glidarens
+        // intervall. min och max är bara fysiska gränser.
+        const NumInput = ({ value, min, max, onCommit, fmtFn, unit, namn }) => {
             const [txt, setTxt] = useState(() => fmtFn(value));
             const [editing, setEditing] = useState(false);
             useEffect(() => { if (!editing) setTxt(fmtFn(value)); }, [value, editing]);
             const commit = (raw) => {
-                const norm = raw.replace(',', '.').trim();
-                if (norm === '' || norm === '-' || norm === '.' || norm === '-.') return;
-                let n = parseFloat(norm);
+                const n = parseFloat(raw.replace(',', '.').trim());
                 if (!isFinite(n)) return;
-                if (min != null && n < min) n = min;
-                if (max != null && n > max) n = max;
-                onCommit(n);
+                onCommit(Math.min(max, Math.max(min, n)));
             };
             return (
                 <span className="num-wrap">
-                    <input className="num-in" type="text" inputMode="decimal" value={txt}
-                           style={{ color }} aria-label="Skriv in värde"
+                    <input className="num-in" type="text" inputMode="decimal" value={txt} aria-label={namn}
                            onFocus={() => setEditing(true)}
                            onChange={(e) => { setTxt(e.target.value); commit(e.target.value); }}
                            onBlur={() => { setEditing(false); setTxt(fmtFn(value)); }}
                            onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); }} />
-                    {unit && <span className="num-unit">{unit}</span>}
+                    <span className="num-unit">{unit}</span>
                 </span>
             );
         };
 
         // ════════════════════════════════════════════════════════
-        //  SCEN — lutande plan
+        //  SCEN: lutande plan
         // ════════════════════════════════════════════════════════
-        const VBW = 820, VBH = 540;
-        const GROUND_Y = 452;
-        const AX = 96;                  // foten (A) x — vinkeln α ligger här
-        const LHYP = 540;               // hypotenusans (planets) längd i px
-        const kF = 1.8;                 // px per N (kraftpilar) — generöst tilltaget
-                                        // så pilarna blir tydliga i det vanliga
-                                        // massområdet (5 kg → krafter 20–50 N).
-        const kA = 22;                  // px per (m/s²) (accelerationspil) — följer
-                                        // med upp så accelerationen inte ser kort ut.
-        // Taket (172 px) hindrar de största krafterna (hög massa, ~118 N) från
-        // att skjuta utanför scenen (t.ex. F_G nedåt vid liten vinkel). I det
-        // vanliga området (< ~95 N) klipps inget, så längderna förblir
-        // inbördes jämförbara där det spelar roll.
-        const lenF = (F) => (F <= 0.1 ? 0 : Math.max(13, Math.min(F * kF, 172)));
+        const MATT = {
+            bred: { W: 820, H: 560, AX: 118, L: 495, GY: 412, HALF: 42, HH: 52, K: 2.2, ts: 20, tr: 24, tx: 76, ty: 40, rad: 28, ink: 24 },
+            smal: { W: 384, H: 404, AX: 78, L: 232, GY: 308, HALF: 27, HH: 34, K: 1.35, ts: 15, tr: 17, tx: 52, ty: 25, rad: 21, ink: 18 },
+        };
+        const halvLangd = (M, m) => M.HALF * (1 + (Math.min(m, 12) - 1) * 0.022);
 
-        const PlaneScene = ({ alpha, m, mu, mode, tCur, sliding, atLimit, FG, FN, Fpar, Ff, aPhys, show, svgRef, dragging, drag, flipped, dragBox, draggingBox }) => {
-            const aRad = alpha * DEG;
-            const sinA = Math.sin(aRad), cosA = Math.cos(aRad);
-            // flip = -1 speglar scenen i x-led: foten flyttas till höger och
-            // planet lutar nedåt åt höger i stället för åt vänster. Alla
-            // x-komponenter i riktningsvektorerna multipliceras med flip.
-            const flip = flipped ? -1 : 1;
-            // I spegelläge ligger den höga kanten (toppens fotpunkt B) till vänster.
-            // För att den ska hamna nära vänsterkanten (och inte lämna tom yta)
-            // läggs foten A dynamiskt så att B alltid pinnas vid x = AX. Toppvertexen
-            // (drag-handtaget) hamnar då också vid x = AX. I normalläge ligger foten
-            // fast vid AX som vanligt.
-            const A = { x: flipped ? AX + LHYP * cosA : AX, y: GROUND_Y };
-            const u = { x: cosA * flip, y: -sinA };   // uppför planet
-            const nout = { x: -sinA * flip, y: -cosA }; // utåtnormal
-            const nin = { x: sinA * flip, y: cosA };  // inåt (ned i planet)
-            const dn = { x: -cosA * flip, y: sinA };  // nedför planet
-            const top = { x: A.x + LHYP * u.x, y: A.y + LHYP * u.y };
-            const Bx = A.x + LHYP * cosA * flip;      // toppens fotpunkt
-            const B = { x: Bx, y: GROUND_Y };
+        // Ungefärlig ruta för en etikett: räcker för att hålla isär texterna
+        const ruta = (x, y, anchor, w, ts) => ({ x0: anchor === 'end' ? x - w : x, x1: anchor === 'end' ? x : x + w, y0: y - ts, y1: y + 6 });
+        const krock = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
 
-            // objektets storlek — visuell storlek capas vid stora massor (fritt
-            // inmatade värden kan vara mycket stora) så lådan inte spränger scenen.
-            const mViz = Math.min(m, 14);
-            const HALF = 42 + (mViz - 1) * 1.3;       // halv längd längs planet
-            const HH = 52 + (mViz - 1) * 1.1;         // höjd
-            // kontaktpunkt (basens mitt) på hypotenusan, och tyngdpunkt C
-            const S = { x: A.x + tCur * LHYP * u.x, y: A.y + tCur * LHYP * u.y };
-            const C = { x: S.x + nout.x * (HH / 2), y: S.y + nout.y * (HH / 2) };
+        const PlaneScene = ({ alpha, m, mu, mode, t, v, FG, FN, F1, Ff, FR, rubrik, show, flipped, smal, setAlpha, taTag, flytta, slapp }) => {
+            const svgRef = useRef(null);
+            const M = smal ? MATT.smal : MATT.bred;
+            const { W, H, L, GY, ts } = M;
+            const a = alpha * DEG, sinA = Math.sin(a), cosA = Math.cos(a), f = flipped ? -1 : 1;
+            // I spegelvänt läge pinnas planets höga kant vid vänsterkanten.
+            const A = { x: flipped ? M.AX + L * cosA : M.AX, y: GY };
+            const u = { x: cosA * f, y: -sinA };        // uppför planet
+            const n = { x: -sinA * f, y: -cosA };       // rakt ut från planet
+            const P = (p, d, h) => ({ x: p.x + d * u.x + h * n.x, y: p.y + d * u.y + h * n.y });
+            const top = P(A, L, 0);
 
-            // pillängder (samma skala för alla krafter → längderna jämförbara)
-            const Lg = lenF(FG), Ln = lenF(FN), Lp = lenF(Fpar), Lf = lenF(Ff);
-            const La = (sliding && aPhys > 0.01) ? Math.max(14, Math.min(aPhys * kA, 172)) : 0;
+            const HALF = halvLangd(M, m), HH = M.HH * (1 + (Math.min(m, 12) - 1) * 0.02);
+            const S = P(A, t * L, 0);                   // kontaktytans mitt
+            const C = P(S, 0, HH / 2);                  // tyngdpunkten
 
-            // spetsar
-            const gTip = { x: C.x, y: C.y + Lg };                       // F_G rakt ned
-            const perpTip = { x: C.x + nin.x * Ln, y: C.y + nin.y * Ln };   // F_G·cosα (ned i planet)
-            const parTip = { x: C.x + dn.x * Lp, y: C.y + dn.y * Lp };      // F_G·sinα (nedför)
-            const normTip = { x: S.x + nout.x * Ln, y: S.y + nout.y * Ln }; // F_N (från ytan, lika lång som perp)
+            // Samma skala för alla krafter. Bara för mycket stora inskrivna
+            // massor krymps skalan, så att pilarna ryms.
+            const K = Math.min(M.K, (smal ? 92 : 150) / FG);
+            const gTip = { x: C.x, y: C.y + FG * K };
+            const p1 = P(C, -F1 * K, 0), p2 = P(C, 0, -FN * K);
+            const nTip = P(S, 0, FN * K);
+            const ned = v >= 0;                         // friktionen är riktad mot rörelsen
+            const fBas = P(S, ned ? HALF : -HALF, 3), fTip = P(fBas, (ned ? 1 : -1) * Ff * K, 0);
 
-            // vinkelbåge vid A — flyttas dynamiskt utåt om lådan skymmer foten
-            // (liten vinkel + låda nere vid foten) så att bågen och "α = ..."
-            // alltid går att läsa av. Bågens vertex ligger kvar i A; en större
-            // radie placerar både båge och etikett bortom lådans övre kant.
-            const R = 40;
-            const sNear = tCur * LHYP - HALF;          // lådans nedre kant (avstånd från A längs planet)
-            const sFar = tCur * LHYP + HALF;           // lådans övre kant
-            const boxAtFoot = sNear < R + 26;          // lådan skymmer foten
-            // Bågen skjuts dynamiskt åt höger när vinkeln MINSKAR. Öppningen mellan
-            // mark och plan vid bågens spets är ≈ Rang·sin α; genom att låta
-            // Rang ∝ 1/sin α hålls öppningen ungefär konstant (minGap), så att
-            // "α = ..." alltid får plats i kilen och inte hamnar ovanpå planlinjen.
-            // Vid lådan-vid-foten hålls bågen dessutom bortom lådans övre kant.
-            const minGap = 34;                         // önskad lodrät öppning (px) för läsbarhet
-            const Rread = alpha > 0.5 ? minGap / Math.sin(aRad) : R;
-            const boxClear = boxAtFoot ? sFar + 26 : 0;
-            const Rang = Math.min(Math.max(R, boxClear, Rread), LHYP * 0.72);
-            const arcEnd = { x: A.x + Rang * u.x, y: A.y + Rang * u.y };
-            const arc = `M ${A.x + Rang * flip} ${A.y} A ${Rang} ${Rang} 0 0 ${flipped ? 1 : 0} ${arcEnd.x} ${arcEnd.y}`;
-            // Etiketten sitter omedelbart till HÖGER om bågen, inne i den öppna
-            // kilen mellan mark och plan, så att "α = ..." tydligt hör ihop med bågen.
-            const angLbl = { x: A.x + flip * (Rang + 13), y: A.y - 8 };
+            const nara = t * L - HALF < M.rad + 14;     // lådan är nere vid foten
 
-            const stateText = mode === 'vagn'
-                ? (alpha < 0.5 ? 'Vågrätt — vagnen står still' : 'Vagnen rullar fritt nedför — inga energiförluster')
-                : (sliding ? 'Lådan glider — glidfriktion'
-                           : (atLimit ? 'På gränsen — maximal statisk friktion' : 'I vila — statisk friktion håller emot'));
-            const stateCol = sliding ? COL.acc : (atLimit ? COL.frik : 'rgba(15,22,32,0.7)');
+            // ── Etiketter ──
+            const hR = (smal ? 9 : 13) + (ned || !show.components ? 0 : ts * 0.8);
+            const inom = (x, w) => (f > 0 ? Math.max(x, w + 4) : Math.min(x, W - w - 4));
+            const bredd = (tal) => ts * (2.9 + String(tal).length * 0.56);
+            const mark = (y) => (y > GY - 10 && y < GY + ts + 2 ? GY + ts + 4 : y);
+            const start = f > 0 ? 'start' : 'end', slut = f > 0 ? 'end' : 'start';
+            const lG = { x: gTip.x + f * 12, y: Math.max(gTip.y + 4, S.y + ts * 1.5), a: start };
+            if (show.components) { lG.x = gTip.x + bredd(fmt(FG)) * 0.4; lG.a = 'end'; lG.y = gTip.y + ts + 2; }
+            lG.y = mark(lG.y);
+            let lf;
+            if (ned && alpha > 15) {                    // under planet, där det är tomt
+                const q = P(fBas, Ff * K / 2, -ts * 1.15);
+                lf = { x: q.x + f * 4, y: mark(q.y + ts * 0.6), a: start };
+                if (nara) lf.y = GY + ts + 4;                                   // nere vid foten: under marken
+                else if (f * (lf.x - top.x) + bredd(fmt(Ff)) > -4 && f * (lf.x - top.x) < 12) {   // förbi planets kant
+                    lf.x = top.x + f * (smal ? 6 : 12);
+                }
+            } else if (ned) {                           // flack lutning: ovanför planet
+                lf = { x: fTip.x + f * 6, y: fTip.y - bredd(fmt(Ff)) * Math.tan(a) - 9, a: start };
+                // når texten fram till knappen i toppen lyfts den ovanför den
+                if (f * (lf.x - top.x) + bredd(fmt(Ff)) > -18) lf.y = Math.min(lf.y, top.y - 19);
+            } else {                                    // på väg uppför: pilen är riktad nedför
+                lf = { x: inom(fTip.x - f * 2, bredd(fmt(Ff))), y: fTip.y - 10, a: slut };
+            }
+            if (show.forces && krock(ruta(lG.x, lG.y, lG.a, bredd(fmt(FG)), ts), ruta(lf.x, lf.y, lf.a, bredd(fmt(Ff)), ts))) lG.y = lf.y + ts + 8;
+            const nOver = P(S, 0, Math.max(FN * K, HH + (show.resultant && Math.abs(FR) > 0.05 ? hR + ts * 1.5 : 4)) + ts * 0.7);
+            const lN = { x: inom(nOver.x - f * 6, bredd(fmt(FN))), y: nOver.y + 4 };
+            if (Math.abs(lN.x - nOver.x) < 5 || f * (lN.x - nOver.x) > 0) lN.y -= ts * 0.5;
+            // F_1 utanför lådans kant, F_2 under kontaktytan
+            const q1 = P(C, -Math.max(F1 * K, HALF) - 6, 0);
+            const l1 = { x: inom(q1.x - f * 4, bredd(fmt(F1))), y: q1.y + (ned ? 2 : -ts * 0.6) };
+            const q2 = P(C, 0, -Math.max(FN * K, HH / 2 + ts) - 2);
+            const l2 = { x: q2.x + f * 10, y: mark(q2.y + 8), a: start };
+            if (show.components && show.forces && ned && alpha > 15 &&
+                krock(ruta(l2.x, l2.y, start, bredd(fmt(FN)), ts), ruta(lf.x, lf.y, start, bredd(fmt(Ff)), ts))) l2.y = lf.y + ts + 8;
 
-            // hjul för vagnen
-            const wheelR = Math.min(13, HH * 0.34);
-            const wy = C.y + HH / 2 - wheelR;         // hjulens centrumhöjd (lokal, oroterad)
+            if (show.components && krock(ruta(lG.x, lG.y, lG.a, bredd(fmt(FG)), ts), ruta(l2.x, l2.y, l2.a, bredd(fmt(FN)) + 8, ts))) lG.y = l2.y + ts + 4;
 
+            // Resulterande kraft: ovanför lådan, parallellt med planet
+            const rBas = P(S, FR >= 0 ? -HALF * 0.35 : HALF * 0.35, HH + hR);
+            const rTip = P(rBas, -FR * K, 0);
+            const upp = FR < 0;                         // bromsas på väg ned: F_R är riktad uppför
+            const lR = upp ? { x: rTip.x + f * 8, y: rTip.y + 5 } : Math.abs(FR) * K > ts * 2 ? { x: (rBas.x + rTip.x) / 2, y: (rBas.y + rTip.y) / 2 - 9 } : { x: rTip.x - f * 8, y: rTip.y + (show.components ? -4 : 5) };
+            if (!upp) lR.x = inom(lR.x, bredd(fmt(Math.abs(FR))));
+
+            // Vinkelbågen: längre ut när planet är flackt, så att talet ryms
+            const R = Math.min(L * 0.7, Math.max(M.rad * 1.5, alpha > 0.5 ? Math.min((ts + 10) / sinA, nara ? 1e9 : t * L - HALF - ts * 2.4) : 0, nara && alpha < 35 ? t * L + HALF + 12 : 0));
+            const flack = alpha < 8;                    // kilen är för smal för talet
+            const bp = { x: A.x + R * u.x, y: A.y + R * u.y };
+
+            const punkt = (e) => {
+                const c = svgRef.current.getScreenCTM();
+                return { x: (e.clientX - c.e) / c.a, y: (e.clientY - c.f) / c.d };
+            };
+            const vrid = (e) => {
+                const p = punkt(e), dy = GY - p.y;
+                const g = flipped ? Math.asin(Math.max(0, Math.min(1, dy / L))) : Math.atan2(dy, p.x - M.AX);
+                setAlpha(Math.max(0, Math.min(90, Math.round(g / DEG))));
+            };
+            const dra = (e) => { const p = punkt(e); flytta(((p.x - A.x) * u.x + (p.y - A.y) * u.y) / L); };
+            const halls = (e) => e.currentTarget.hasPointerCapture(e.pointerId);
+
+            const r = HH * 0.24;                        // vagnens hjul
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid meet"
                      style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <defs>
-                        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#f7f2e8" />
-                            <stop offset="100%" stopColor="#ece3d2" />
-                        </linearGradient>
-                        <linearGradient id="planeG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#d9c9a8" />
-                            <stop offset="100%" stopColor="#c2ad84" />
-                        </linearGradient>
                         <linearGradient id="boxG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#d2a25c" />
-                            <stop offset="100%" stopColor="#b9863f" />
+                            <stop offset="0%" stopColor="#d2a25c" /><stop offset="100%" stopColor="#b9863f" />
                         </linearGradient>
                         <linearGradient id="cartG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#5b9bd1" />
-                            <stop offset="100%" stopColor="#3f7cb4" />
+                            <stop offset="0%" stopColor="#5b9bd1" /><stop offset="100%" stopColor="#3f7cb4" />
                         </linearGradient>
                     </defs>
 
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#wallG)" />
+                    <polygon points={`${A.x},${GY} ${top.x},${GY} ${top.x},${top.y}`} fill="#ece2cc" stroke="#6f6047" strokeWidth="2.5" strokeLinejoin="round" />
+                    <line x1={-W} y1={GY} x2={2 * W} y2={GY} stroke="#6f6047" strokeWidth="2.5" />
 
-                    {/* lutande planet (triangel) */}
-                    <polygon points={`${A.x},${A.y} ${B.x},${B.y} ${top.x},${top.y}`}
-                             fill="url(#planeG)" stroke={COL.ink} strokeWidth="2.5" strokeLinejoin="round" />
-                    {/* marklinje (inga snedstreck) */}
-                    <line x1="30" y1={GROUND_Y} x2={VBW - 20} y2={GROUND_Y} stroke={COL.ink} strokeWidth="3" strokeLinecap="round" />
+                    {!flack && (
+                        <path d={`M ${A.x + R * f} ${GY} A ${R} ${R} 0 0 ${f > 0 ? 0 : 1} ${bp.x} ${bp.y}`} fill="none" stroke={COL.ink} strokeWidth="1.6" />
+                    )}
+                    <Tag x={flack ? A.x + f * L * 0.12 : A.x + f * (R + 8)} y={flack ? GY + ts + 4 : GY - 8} color={COL.ink} size={ts} anchor={start}>
+                        {flack && <tspan fontStyle="italic">α</tspan>}{flack && ' = '}{fmtDeg(alpha)}°
+                    </Tag>
 
-                    {/* vinkel α vid foten */}
-                    <path d={arc} fill="none" stroke={COL.ink} strokeWidth="1.6" />
-                    <text x={angLbl.x} y={angLbl.y} fontSize="22" fontWeight="700" fill={COL.ink}
-                          textAnchor={flipped ? 'end' : 'start'}>
-                        <tspan fontStyle="italic">α</tspan> = {fmtDeg(alpha)}°
-                    </text>
+                    <Tag x={M.tx} y={M.ty} color={COL.ink} size={M.tr} anchor="start">{rubrik}</Tag>
+                    <Tag x={M.tx} y={M.ty + M.rad} color="#3a4151" size={ts} anchor="start" weight={600}>
+                        <tspan fontStyle="italic">m</tspan> = {fmt(m)} kg{mode === 'lada' && <tspan dx={ts}><tspan fontStyle="italic">μ</tspan> = {fmt(mu, 2)}</tspan>}
+                    </Tag>
+                    <Tag x={M.tx} y={M.ty + 2 * M.rad} color="#3a4151" size={ts} anchor="start" weight={600}>
+                        <tspan fontStyle="italic">a</tspan> = {fmt(Math.abs(FR) / m, 1)}{'\u00a0'}m/s²<tspan dx={ts}><tspan fontStyle="italic">v</tspan> = {fmt(Math.abs(v), 1)}{'\u00a0'}m/s</tspan>
+                    </Tag>
 
-                    {/* tillståndstext överst */}
-                    <Tag x={VBW / 2} y={40} color={stateCol} size={21}>{stateText}</Tag>
-
-                    {/* ── OBJEKTET (roterat längs planet) — dra för att flytta längs planet ── */}
-                    <g transform={`rotate(${flipped ? alpha : -alpha} ${C.x} ${C.y})`}
-                       style={{ cursor: draggingBox ? 'grabbing' : 'grab' }}
-                       onPointerDown={dragBox.down} onPointerMove={dragBox.move}
-                       onPointerUp={dragBox.up} onPointerCancel={dragBox.up}>
+                    {/* lådan eller vagnen: går att dra längs planet */}
+                    <g transform={`rotate(${-alpha * f} ${C.x} ${C.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
+                       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); taTag(); dra(e); }}
+                       onPointerMove={(e) => { if (halls(e)) dra(e); }}
+                       onPointerUp={slapp} onPointerCancel={slapp}>
                         {mode === 'lada' ? (
                             <g>
-                                <rect x={C.x - HALF} y={C.y - HH / 2} width={HALF * 2} height={HH} rx="6"
-                                      fill="url(#boxG)" stroke="#8a5f24" strokeWidth="2.5" />
-                                <line x1={C.x - HALF + 6} y1={C.y - HH / 2 + 8} x2={C.x + HALF - 6} y2={C.y - HH / 2 + 8}
-                                      stroke="#8a5f24" strokeWidth="1.5" opacity="0.45" />
-                                <line x1={C.x - HALF + 6} y1={C.y + HH / 2 - 8} x2={C.x + HALF - 6} y2={C.y + HH / 2 - 8}
-                                      stroke="#8a5f24" strokeWidth="1.5" opacity="0.45" />
+                                <rect x={C.x - HALF} y={C.y - HH / 2} width={HALF * 2} height={HH} rx="4" fill="url(#boxG)" stroke="#8a5f24" strokeWidth="2.2" />
+                                {[0.33, 0.67].map((q) => (
+                                    <line key={q} x1={C.x - HALF + 4} y1={C.y - HH / 2 + HH * q} x2={C.x + HALF - 4} y2={C.y - HH / 2 + HH * q} stroke="#8a5f24" strokeWidth="1.3" opacity="0.5" />
+                                ))}
                             </g>
                         ) : (
                             <g>
-                                <rect x={C.x - HALF} y={C.y - HH / 2} width={HALF * 2} height={HH - wheelR} rx="5"
-                                      fill="url(#cartG)" stroke="#2c5a86" strokeWidth="2.5" />
-                                <circle cx={C.x - HALF + wheelR + 3} cy={wy} r={wheelR} fill="#2b2f36" stroke="#15181d" strokeWidth="2" />
-                                <circle cx={C.x + HALF - wheelR - 3} cy={wy} r={wheelR} fill="#2b2f36" stroke="#15181d" strokeWidth="2" />
-                                <circle cx={C.x - HALF + wheelR + 3} cy={wy} r="2.6" fill="#c9ced6" />
-                                <circle cx={C.x + HALF - wheelR - 3} cy={wy} r="2.6" fill="#c9ced6" />
+                                <rect x={C.x - HALF} y={C.y - HH / 2 + HH * 0.18} width={HALF * 2} height={HH * 0.56} rx="4" fill="url(#cartG)" stroke="#2c5a86" strokeWidth="2.2" />
+                                {[-1, 1].map((q) => (
+                                    <g key={q}>
+                                        <circle cx={C.x + q * (HALF - r - 4)} cy={C.y + HH / 2 - r} r={r} fill="#2b2f36" />
+                                        <circle cx={C.x + q * (HALF - r - 4)} cy={C.y + HH / 2 - r} r={r * 0.35} fill="#c9ced6" />
+                                    </g>
+                                ))}
                             </g>
                         )}
                     </g>
 
-                    {/* ── TYNGDKRAFT (diagonal) — visas med krafter ELLER komposanter ── */}
-                    {(show.forces || show.components) && (
+                    {show.components && (
                         <g>
-                            {/* När komposanterna visas tonas original-F_G kraftigt ned
-                                 (ghost) — komposanterna ERSÄTTER den, så den ska bara
-                                 antydas svagt som det uppdelade utgångsläget. */}
-                            <Arrow x1={C.x} y1={C.y} x2={gTip.x} y2={gTip.y} color={COL.tyngd}
-                                   opacity={show.components ? 0.18 : 1} />
-                            <circle cx={C.x} cy={C.y} r="3" fill={COL.tyngd}
-                                    opacity={show.components ? 0.5 : 1} />
-                            {/* När komposanterna visas är F_G diagonalen — ingen etikett
-                                 (annars krockar den med F_2). Bara i ren kraftvy får den värde. */}
-                            {!show.components && (
-                                <Tag x={gTip.x + flip * 13} y={gTip.y + 5} color={COL.tyngd} size={18} anchor={flipped ? 'end' : 'start'}>
-                                    <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">G</tspan>
-                                    <tspan dy="-4"> = {fmt(FG)} N</tspan>
-                                </Tag>
+                            <line x1={p1.x} y1={p1.y} x2={gTip.x} y2={gTip.y} stroke="rgba(15,22,32,0.4)" strokeWidth="1.2" strokeDasharray="3 4" />
+                            <line x1={p2.x} y1={p2.y} x2={gTip.x} y2={gTip.y} stroke="rgba(15,22,32,0.4)" strokeWidth="1.2" strokeDasharray="3 4" />
+                            <Arrow x1={C.x} y1={C.y} x2={p1.x} y2={p1.y} color={COL.tyngd} width={smal ? 4 : 5} head={smal ? 12 : 16} dashed />
+                            <Arrow x1={C.x} y1={C.y} x2={p2.x} y2={p2.y} color={COL.tyngd} width={smal ? 4 : 5} head={smal ? 12 : 16} dashed />
+                            {F1 > 0.05 && <Tag x={l1.x} y={l1.y} color={COL.tyngd} size={ts} anchor={slut}><FS i="1" /> = {fmt(F1)} N</Tag>}
+                            <Tag x={l2.x} y={l2.y} color={COL.tyngd} size={ts} anchor={l2.a}><FS i="2" /> = {fmt(FN)} N</Tag>
+                        </g>
+                    )}
+
+                    <Arrow x1={C.x} y1={C.y} x2={gTip.x} y2={gTip.y} color={COL.tyngd} width={smal ? 4.5 : 6} head={smal ? 13 : 18} />
+                    <circle cx={C.x} cy={C.y} r={smal ? 3 : 4} fill={COL.tyngd} />
+                    <Tag x={lG.x} y={lG.y} color={COL.tyngd} size={ts} anchor={lG.a}><FS i="G" /> = {fmt(FG)} N</Tag>
+
+                    {show.forces && (
+                        <g>
+                            <Arrow x1={S.x} y1={S.y} x2={nTip.x} y2={nTip.y} color={COL.norm} width={smal ? 4.5 : 6} head={smal ? 13 : 18} />
+                            {FN > 0.05 && <Tag x={lN.x} y={lN.y} color={COL.norm} size={ts} anchor={slut}><FS i="N" /> = {fmt(FN)} N</Tag>}
+                            {Ff > 0.05 && (
+                                <g>
+                                    <Arrow x1={fBas.x} y1={fBas.y} x2={fTip.x} y2={fTip.y} color={COL.frik} width={smal ? 4.5 : 6} head={smal ? 13 : 18} />
+                                    <Tag x={lf.x} y={lf.y} color={COL.frik} size={ts} anchor={lf.a}><FS i="f" /> = {fmt(Ff)} N</Tag>
+                                </g>
                             )}
                         </g>
                     )}
 
-                    {/* ── KOMPOSANTER (parallellogram + två streckade komposanter) ── */}
-                    {show.components && (
+                    {show.resultant && Math.abs(FR) > 0.05 && (
                         <g>
-                            <line x1={perpTip.x} y1={perpTip.y} x2={gTip.x} y2={gTip.y}
-                                  stroke={COL.tyngd} strokeWidth="1.3" strokeDasharray="3 4" opacity="0.28" />
-                            <line x1={parTip.x} y1={parTip.y} x2={gTip.x} y2={gTip.y}
-                                  stroke={COL.tyngd} strokeWidth="1.3" strokeDasharray="3 4" opacity="0.28" />
-                            {/* Komposanterna ritas SOLIDA och i full styrka — de är de
-                                 "nya" krafterna som ersätter den nedtonade F_G. */}
-                            <Arrow x1={C.x} y1={C.y} x2={parTip.x} y2={parTip.y} color={COL.tyngd} width={6} head={18} />
-                            <Arrow x1={C.x} y1={C.y} x2={perpTip.x} y2={perpTip.y} color={COL.tyngd} width={6} head={18} />
-                            {/* F_1 (parallell komposant, nedför) — etikett nedanför pilspetsen, till vänster */}
-                            <Tag x={parTip.x - flip * 8} y={parTip.y + 20} color={COL.tyngd} size={17} anchor={flipped ? 'start' : 'end'}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">1</tspan>
-                                <tspan dy="-4"> = {fmt(Fpar)} N</tspan>
-                            </Tag>
-                            {/* F_2 (vinkelrät komposant, in i planet) — etikett till höger om pilspetsen */}
-                            <Tag x={perpTip.x + flip * 11} y={perpTip.y + 6} color={COL.tyngd} size={17} anchor={flipped ? 'end' : 'start'}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">2</tspan>
-                                <tspan dy="-4"> = {fmt(FN)} N</tspan>
-                            </Tag>
+                            <Arrow x1={rBas.x} y1={rBas.y} x2={rTip.x} y2={rTip.y} color={COL.res} width={smal ? 4 : 5} head={smal ? 12 : 16} dashed />
+                            <Tag x={lR.x} y={lR.y} color={COL.res} size={ts} anchor={upp ? start : slut}><FS i="R" /> = {fmt(Math.abs(FR))} N</Tag>
                         </g>
                     )}
 
-                    {/* ── NORMALKRAFT & FRIKTION ── */}
-                    {show.forces && (
-                        <g>
-                            {/* Normalkraft — utgår från kontaktytan (S) mellan kloss och plan,
-                                 lika lång som vinkelräta komposanten */}
-                            <Arrow x1={S.x} y1={S.y} x2={normTip.x} y2={normTip.y} color={COL.norm} />
-                            <circle cx={S.x} cy={S.y} r="3" fill={COL.norm} />
-                            <Tag x={normTip.x + nout.x * 14} y={normTip.y + nout.y * 14 + 5} color={COL.norm} size={18} anchor={flipped ? 'start' : 'end'}>
-                                <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">N</tspan>
-                                <tspan dy="-4"> = {fmt(FN)} N</tspan>
-                            </Tag>
-                            {/* Friktionskraft — uppför planet, med angreppspunkt i lådans
-                                 NEDRE HÖGRA HÖRN (uppför-änden av baskanten). Då hamnar pilen
-                                 i fri yta uppför planet, utan att tränga ihop sig i mitten. */}
-                            {mode === 'lada' && Ff > 0.05 && (() => {
-                                const cR = { x: S.x + u.x * HALF, y: S.y + u.y * HALF };
-                                const ft = { x: cR.x + u.x * Lf, y: cR.y + u.y * Lf };
-                                // Korta pilar (liten friktion) får inte bli rena pilhuvuden —
-                                // skala huvudet efter skaftlängden.
-                                const fHead = Math.max(12, Math.min(20, Lf * 0.95));
-                                return (
-                                    <g>
-                                        <Arrow x1={cR.x} y1={cR.y} x2={ft.x} y2={ft.y} color={COL.frik} width={7} head={fHead} edge />
-                                        <circle cx={cR.x} cy={cR.y} r="5" fill={COL.frik} stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
-                                        {/* Etiketten STARTAR vid pilspetsen och löper utåt (uppför,
-                                             åt höger) i fri yta — aldrig ovanpå lådan. */}
-                                        <Tag x={ft.x + (boxAtFoot ? nout.x * 24 + flip * 4 : u.x * 8 + flip * 9)} y={ft.y + (boxAtFoot ? nout.y * 24 - 2 : u.y * 8 - 4)} color={COL.frik} size={17} anchor={flipped ? 'end' : 'start'}>
-                                            <tspan fontStyle="italic">F</tspan><tspan dy="4" fontSize="13">f</tspan>
-                                            <tspan dy="-4"> = {fmt(Ff)} N</tspan>
-                                        </Tag>
-                                    </g>
-                                );
-                            })()}
-                        </g>
-                    )}
-
-                    {/* ── ACCELERATION ── nedför planet, lyft strax ovanför ytan så den
-                         inte ligger ovanpå den parallella komposanten. */}
-                    {show.accel && La > 0 && (() => {
-                        const a0 = { x: C.x + nout.x * 18, y: C.y + nout.y * 18 };
-                        const a1 = { x: a0.x + dn.x * La, y: a0.y + dn.y * La };
-                        return (
-                            <g>
-                                <Arrow x1={a0.x} y1={a0.y} x2={a1.x} y2={a1.y} color={COL.acc} width={7} head={20} />
-                                <Tag x={a1.x + dn.x * 4 - flip * 4} y={a1.y + dn.y * 4 - 11} color={COL.acc} size={18} anchor={flipped ? 'start' : 'end'}>
-                                    <tspan fontStyle="italic">a</tspan> = {fmt(aPhys, 2)} m/s²
-                                </Tag>
-                            </g>
-                        );
-                    })()}
-
-                    {/* ── DRAG-HANDTAG vid plantoppen — dra upp/ned för att ändra α ──
-                         Mörk kontroll med vit ikon (samma konvention som fs-btn);
-                         vit stroke är tillåten på mörk yta, inte en halo på papper. */}
-                    <g style={{ cursor: dragging ? 'grabbing' : 'grab' }}
-                       onPointerDown={drag.down} onPointerMove={drag.move}
-                       onPointerUp={drag.up} onPointerCancel={drag.up}>
-                        {/* generös, osynlig träffyta */}
-                        <circle cx={top.x} cy={top.y} r="28" fill="transparent" />
-                        {/* synligt handtag */}
-                        <circle cx={top.x} cy={top.y} r="13" fill={COL.ink}
-                                stroke="#fff" strokeWidth="1.5"
-                                opacity={dragging ? 1 : 0.9} />
-                        <g stroke="#fff" strokeWidth="2" strokeLinecap="round"
-                           strokeLinejoin="round" fill="none">
-                            <line x1={top.x} y1={top.y - 7.5} x2={top.x} y2={top.y + 7.5} />
-                            <polyline points={`${top.x - 4},${top.y - 4} ${top.x},${top.y - 7.5} ${top.x + 4},${top.y - 4}`} />
-                            <polyline points={`${top.x - 4},${top.y + 4} ${top.x},${top.y + 7.5} ${top.x + 4},${top.y + 4}`} />
-                        </g>
+                    {/* handtaget vid planets topp ändrar lutningen */}
+                    <g style={{ cursor: 'grab', touchAction: 'none' }}
+                       onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); vrid(e); }}
+                       onPointerMove={(e) => { if (halls(e)) vrid(e); }}>
+                        <circle cx={top.x} cy={top.y} r="26" fill="transparent" />
+                        <circle cx={top.x} cy={top.y} r={smal ? 10 : 13} fill={COL.ink} />
+                        <path d={`M ${top.x} ${top.y - 6.5} V ${top.y + 6.5} M ${top.x - 3.5} ${top.y - 3.5} L ${top.x} ${top.y - 7} L ${top.x + 3.5} ${top.y - 3.5} M ${top.x - 3.5} ${top.y + 3.5} L ${top.x} ${top.y + 7} L ${top.x + 3.5} ${top.y + 3.5}`}
+                              fill="none" stroke="#f4f1ea" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                     </g>
                 </svg>
             );
         };
 
-        // ── Live-diagram: drivkraft & maxfriktion mot vinkeln α ──
-        const AngleGraph = ({ alpha, m, mu, mode, FG }) => {
-            const W = 320, H = 210, padL = 42, padR = 14, padT = 14, padB = 34;
-            const gw = W - padL - padR, gh = H - padT - padB;
-            // x-axeln växer om vinkeln skrivs in större än glidarens max, så
-            // att den aktuella punkten alltid ryms i diagrammet.
-            const axMax = Math.max(ALPHA_MAX, Math.ceil(alpha));
-            const yMax = Math.max(FG * 1.05, 12);
-            const px = (deg) => padL + (deg / axMax) * gw;
-            const py = (f) => padT + gh - (f / yMax) * gh;
-
-            const par = (deg) => FG * Math.sin(deg * DEG);
-            const fmax = (deg) => mu * FG * Math.cos(deg * DEG);
-
-            const N = 48;
-            const parPts = [], fmaxPts = [];
-            for (let i = 0; i <= N; i++) {
-                const deg = (i / N) * axMax;
-                parPts.push(`${px(deg)},${py(par(deg))}`);
-                fmaxPts.push(`${px(deg)},${py(fmax(deg))}`);
-            }
-            // tröskel: tan α = μ
-            const thr = Math.atan(mu) / DEG;
-            const showThr = mode === 'lada' && thr <= axMax;
-
+        // ── Diagram: F_1 och den största friktionskraften när lutningen ökar ──
+        const AngleGraph = ({ alpha, mu, mode, FG }) => {
+            const W = 340, H = 256, L = 40, R = 20, T = 34, B = 40;
+            const gw = W - L - R - 18, gh = H - T - B - 10;
+            const xMax = alpha > ALPHA_MAX ? 90 : ALPHA_MAX;
+            const f1 = (d) => FG * Math.sin(d * DEG), ff = (d) => mu * FG * Math.cos(d * DEG);
+            const lada = mode === 'lada';
+            const storst = Math.max(f1(xMax), lada ? ff(0) : 0);
+            const steg = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((q) => storst / q <= 5) || storst / 4;
+            const yMax = Math.ceil(storst / steg) * steg;
+            const px = (d) => L + (d / xMax) * gw, py = (k) => H - B - (k / yMax) * gh;
+            const kurva = (g) => Array.from({ length: 46 }, (_, i) => `${px(i / 45 * xMax).toFixed(1)},${py(g(i / 45 * xMax)).toFixed(1)}`).join(' ');
+            const grans = Math.atan(mu) / DEG;
+            const ax = '#38bdf8', txt = 'var(--lab-ink-soft)';
+            const yt = []; for (let k = steg; k <= yMax + 1e-9; k += steg) yt.push(k);
             return (
-                <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', fontFamily: "'DM Sans', sans-serif" }}>
-                    <line x1={padL} y1={py(0)} x2={W - padR} y2={py(0)} stroke="#38bdf8" strokeWidth="1.6" />
-                    <line x1={padL} y1={py(0)} x2={padL} y2={padT} stroke="#38bdf8" strokeWidth="1.6" />
-                    {/* tröskelvinkel */}
-                    {showThr && (
-                        <g>
-                            <line x1={px(thr)} y1={py(0)} x2={px(thr)} y2={padT} stroke="rgba(124,58,237,0.55)" strokeWidth="1.3" strokeDasharray="5 4" />
-                            <text x={px(thr) + 4} y={padT + 10} fontSize="10" fill={COL.acc} fontWeight="600">glider →</text>
-                        </g>
+                <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', fontFamily: "'DM Sans', sans-serif" }}
+                     role="img" aria-label="Diagram över komposanten nedför planet och den största friktionskraften som funktion av lutningsvinkeln">
+                    {yt.map((k) => <line key={k} x1={L} y1={py(k)} x2={px(xMax)} y2={py(k)} stroke="rgba(15,22,32,0.09)" />)}
+                    <line x1={L} y1={H - B} x2={W - R + 4} y2={H - B} stroke={ax} strokeWidth="1.8" />
+                    <polygon points={`${W - R + 11},${H - B} ${W - R + 2},${H - B - 4.5} ${W - R + 2},${H - B + 4.5}`} fill={ax} />
+                    <line x1={L} y1={H - B} x2={L} y2={T - 8} stroke={ax} strokeWidth="1.8" />
+                    <polygon points={`${L},${T - 16} ${L - 4.5},${T - 7} ${L + 4.5},${T - 7}`} fill={ax} />
+                    {[0, 1, 2, 3].map((q) => <text key={q} x={px(xMax * q / 3)} y={H - B + 18} textAnchor="middle" fontSize="13" fill={txt}>{xMax * q / 3}</text>)}
+                    {yt.map((k) => <text key={k} x={L - 7} y={py(k) + 4.5} textAnchor="end" fontSize="13" fill={txt}>{fmt(k, 0)}</text>)}
+                    {lada && grans < xMax && (
+                        <line x1={px(grans)} y1={py(0)} x2={px(grans)} y2={py(f1(grans))} stroke="rgba(15,22,32,0.5)" strokeWidth="1.3" strokeDasharray="5 4" />
                     )}
-                    {/* maxfriktion (endast låda) */}
-                    {mode === 'lada' && (
-                        <polyline points={fmaxPts.join(' ')} fill="none" stroke={COL.frik} strokeWidth="2.4" />
-                    )}
-                    {/* drivkraft nedför */}
-                    <polyline points={parPts.join(' ')} fill="none" stroke={COL.tyngd} strokeWidth="2.4" />
-                    {/* aktuell vinkel */}
-                    <line x1={px(alpha)} y1={py(0)} x2={px(alpha)} y2={padT} stroke="rgba(15,22,32,0.26)" strokeWidth="1" strokeDasharray="3 3" />
-                    <circle cx={px(alpha)} cy={py(par(alpha))} r="4.5" fill={COL.tyngd} />
-                    {mode === 'lada' && <circle cx={px(alpha)} cy={py(fmax(alpha))} r="4.5" fill={COL.frik} />}
-                    {/* etiketter */}
-                    <text x={padL + gw / 2} y={H - 6} textAnchor="middle" fontSize="11.5" fill="var(--lab-ink-soft)">
-                        lutningsvinkel <tspan fontStyle="italic">α</tspan> (°)
-                    </text>
-                    <text x={padL - 6} y={padT + 2} textAnchor="end" fontSize="11.5" fill="var(--lab-ink-soft)">kraft (N)</text>
+                    {lada && <polyline points={kurva(ff)} fill="none" stroke={COL.frik} strokeWidth="3" />}
+                    <polyline points={kurva(f1)} fill="none" stroke={COL.tyngd} strokeWidth="3" />
+                    {lada && <circle cx={px(alpha)} cy={py(ff(alpha))} r="5.5" fill={COL.frik} />}
+                    <circle cx={px(alpha)} cy={py(f1(alpha))} r="5.5" fill={COL.tyngd} />
+                    <text x={W - 4} y={H - B - 10} textAnchor="end" fontSize="15" fontStyle="italic" fill={txt}>α</text>
+                    <text x={W - 6} y={H - B + 18} textAnchor="end" fontSize="14" fill={txt}>°</text>
+                    <text x={L + 10} y={T - 6} fontSize="15" fontStyle="italic" fill={txt}>F</text>
+                    <text x={L - 10} y={T - 6} textAnchor="end" fontSize="14" fill={txt}>N</text>
                 </svg>
             );
         };
 
-        // ── Formelkort med ord-etiketter ──
+        // ── Formelkort: F_1 = m · g · sin α och F_2 = m · g · cos α ──
         const Vbl = ({ label, children }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
                 <span className="flbl">{label}</span>
@@ -710,110 +603,88 @@
                 <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
             </div>
         );
-        const FormulaCard = ({ alpha, m, Fpar }) => (
-            <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2" style={{ color: 'var(--lab-ink)' }}>
-                <Vbl label="Komposant nedför"><em>F</em><sub>1</sub></Vbl>
+        const Formel = ({ i, ord, fn, varde }) => (
+            <div className="flex items-center" style={{ columnGap: 'min(7px, 1.2vw)', whiteSpace: 'nowrap' }}>
+                <Vbl label={ord}><em>F</em><sub>{i}</sub></Vbl>
                 <span className="fnum">=</span>
                 <Vbl label="Massa"><em>m</em></Vbl>
                 <span className="fnum">·</span>
                 <Vbl label="Tyngdfaktor"><em>g</em></Vbl>
                 <span className="fnum">·</span>
-                <Vbl label="sin lutningsvinkel">sin <em>α</em></Vbl>
+                <Vbl label="Lutning">{fn} <em>α</em></Vbl>
                 <span className="fnum">=</span>
-                <span className="fnum">{fmt(m, 1)} · 9,82 · sin {fmtDeg(alpha)}°</span>
-                <span className="fnum">=</span>
-                <span className="fnum" style={{ fontWeight: 700 }}>{fmt(Fpar)} N</span>
+                <span className="fnum" style={{ fontWeight: 700, whiteSpace: 'nowrap'}}>{fmt(varde)} N</span>
+            </div>
+        );
+
+        const Matvarde = ({ color, varde, children }) => (
+            <div>
+                <div style={{ color, fontWeight: 700, fontSize: 17 }}>{varde}</div>
+                <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{children}</div>
             </div>
         );
 
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
-            const [alpha, setAlpha] = useState(12);     // lutningsvinkel (°) — under tröskeln, lådan vilar
+            const [alpha, setAlpha] = useState(12);     // lutningsvinkel (°), så liten att lådan är i vila
             const [m, setM] = useState(5);              // massa (kg)
             const [mu, setMu] = useState(0.30);         // friktionstal
-            const [mode, setMode] = useState('lada');   // 'lada' (friktion) | 'vagn' (utan)
+            const [mode, setMode] = useState('lada');   // 'lada' (friktion) | 'vagn' (utan energiförluster)
             const [running, setRunning] = useState(true);
-            const [show, setShow] = useState({ forces: true, components: false, accel: false });
-
-            const [tCur, setTCur] = useState(0.66);     // position längs planet (0=foten, 1=toppen)
-            const [v, setV] = useState(0);              // fart längs planet (px/s, internt)
-
+            const [show, setShow] = useState({ forces: true, components: false, resultant: true });
+            const [lage, setLage] = useState({ t: T0, v: 0 });   // läge längs planet och hastighet (m/s, positiv nedför)
+            const [hall, setHall] = useState(false);    // eleven håller i lådan
+            const [flipped, setFlipped] = useState(false);
+            const [open, setOpen] = useState(true);
+            const [smal, setSmal] = useState(() => window.innerWidth <= 600);
             const [isFullscreen, setIsFullscreen] = useState(false);
-            const [dragging, setDragging] = useState(false);       // drar plantoppen (ändrar α)
-            const [draggingBox, setDraggingBox] = useState(false); // drar själva lådan/vagnen längs planet
-            const [flipped, setFlipped] = useState(false);   // spegelvänd scen
             const sceneWrapRef = useRef(null);
-            const svgRef = useRef(null);
-            const rafRef = useRef(null);
-            const lastRef = useRef(null);
-            const vRef = useRef(0);
-            const tRef = useRef(0.66);
-            const draggingBoxRef = useRef(false);   // läses i animationsloopen
+            const ref = useRef({ t: T0, v: 0 });
+            const satt = (t, v) => { ref.current = { t, v }; setLage({ t, v }); };
 
-            const T0 = 0.66;
-            const HALF0 = 30 + (Math.min(m, 14) - 1) * 1.1;
-            const tFoot = (HALF0 + 10) / LHYP;          // stannar strax före foten
+            const M = smal ? MATT.smal : MATT.bred;
+            const tMin = (halvLangd(M, m) + (smal ? 22 : 3)) / M.L, tMax = 1 - (halvLangd(M, m) + 14) / M.L;
 
-            const aRad = alpha * DEG;
-            const sinA = Math.sin(aRad), cosA = Math.cos(aRad);
             const FG = m * G;
-            const FN = FG * cosA;
-            const Fpar = FG * sinA;                     // drivkraft nedför
-            const Ffmax = mode === 'lada' ? mu * FN : 0;
-            const sliding = v > 0.001;
-            const Ff = mode === 'lada' ? (sliding ? Ffmax : Math.min(Fpar, Ffmax)) : 0;
-            const atLimit = mode === 'lada' && !sliding && Fpar > 0.05 && Fpar >= Ffmax - 0.05;
-            const Fnet = Fpar - Ff;                     // nedför positiv
-            const aPhys = sliding ? Fnet / m : 0;       // m/s²
+            const FN = FG * Math.cos(alpha * DEG);
+            const F1 = FG * Math.sin(alpha * DEG);
+            const Fmax = mode === 'lada' ? mu * FN : 0;          // största friktion i vila = friktion vid glidning
+            const { t, v } = lage;
+            const glider = Math.abs(v) > 1e-9 || F1 > Fmax + 1e-6;   // rör sig, eller börjar röra sig om den släpps
+            const Ff = glider ? Fmax : F1;
+            const FR = F1 - (v < 0 ? -1 : 1) * Ff;              // positiv nedför planet
+            const vidFoten = t <= tMin + 1e-6 && Math.abs(v) < 1e-9 && glider;
 
-            // animationsloop
             useEffect(() => {
-                if (!running) { lastRef.current = null; return; }
-                // px per meter. Skalan följer föremålen: en 1 kg-låda (84 px) motsvarar
-                // då ca 40 cm och planet (540 px) 2,7 m. Med 58 px/m blev lådan
-                // 1,5 m stor och fallet vid 90° såg ut att gå för långsamt.
-                const PXPM = 200;
+                const h = () => setSmal(window.innerWidth <= 600);
+                window.addEventListener('resize', h);
+                return () => window.removeEventListener('resize', h);
+            }, []);
+
+            // Rörelsen enligt Newtons andra lag. Körs bara när något rör sig.
+            const ror = running && !hall && glider && !vidFoten;
+            useEffect(() => {
+                if (!ror) return;
+                let raf, last = null;
                 const step = (ts) => {
-                    if (lastRef.current == null) lastRef.current = ts;
-                    const dt = Math.min((ts - lastRef.current) / 1000, 0.05);
-                    lastRef.current = ts;
-
-                    // Medan användaren drar lådan är den "fasthållen" — frys
-                    // fysiken (ingen fart, ingen förflyttning) men håll loopen
-                    // vid liv så att glidningen återupptas när man släpper.
-                    if (draggingBoxRef.current) {
-                        vRef.current = 0; setV(0);
-                        rafRef.current = requestAnimationFrame(step);
-                        return;
-                    }
-
-                    const sA = Math.sin(alpha * DEG), cA = Math.cos(alpha * DEG);
-                    const fg = m * G, fpar = fg * sA;
-                    const ffmax = mode === 'lada' ? mu * fg * cA : 0;
-                    let nv = vRef.current;              // px/s
-                    if (nv <= 0.001) {
-                        if (fpar > ffmax + 0.001) {
-                            const aP = (fpar - ffmax) / m;        // m/s²
-                            nv = aP * PXPM * dt;
-                        } else nv = 0;
-                    } else {
-                        const aP = (fpar - ffmax) / m;
-                        nv = nv + aP * PXPM * dt;
-                        if (nv < 0) nv = 0;
-                    }
-                    if (nv > 4000) nv = 4000;
-                    let nt = tRef.current - (nv / LHYP) * dt;
-                    const footT = (30 + (Math.min(m, 14) - 1) * 1.1 + 10) / LHYP;
-                    if (nt <= footT) { nt = footT; nv = 0; }
-                    vRef.current = nv; tRef.current = nt;
-                    setV(nv); setTCur(nt);
-                    rafRef.current = requestAnimationFrame(step);
+                    if (last == null) last = ts;
+                    const dt = Math.min((ts - last) / 1000, 0.04);
+                    last = ts;
+                    const o = ref.current;
+                    let a = (F1 - (o.v < 0 ? -1 : 1) * Fmax) / m;
+                    if (Math.abs(a) < 1e-9) a = 0;
+                    let nv = o.v + a * dt;
+                    if ((o.v < 0 && nv >= 0) || (o.v > 0 && nv < 0)) nv = 0;     // vänder eller stannar
+                    let nt = o.t - (o.v + nv) / 2 * dt / PLAN_M;
+                    if (nt <= tMin) { nt = tMin; nv = 0; }
+                    if (nt >= tMax) { nt = tMax; nv = 0; }
+                    satt(nt, nv);
+                    raf = requestAnimationFrame(step);
                 };
-                rafRef.current = requestAnimationFrame(step);
-                return () => cancelAnimationFrame(rafRef.current);
-            }, [running, alpha, m, mu, mode]);
+                raf = requestAnimationFrame(step);
+                return () => cancelAnimationFrame(raf);
+            }, [ror, F1, Fmax, m, tMin]);
 
-            // fullskärm
             useEffect(() => {
                 const handler = () => setIsFullscreen(
                     document.fullscreenElement === sceneWrapRef.current ||
@@ -834,121 +705,80 @@
                 else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
 
-            // ── Dra plantoppen → räkna om lutningsvinkeln ──
-            // Vinkeln är riktningen från foten (A) till muspekaren; håll den i
-            // [0, 90] och avrunda till hela grader. Foten ligger till höger när
-            // scenen är spegelvänd, så x-riktningen mäts mot planets insida.
-            const pointToAlpha = (clientX, clientY) => {
-                const svg = svgRef.current;
-                if (!svg) return;
-                const ctm = svg.getScreenCTM();
-                if (!ctm) return;
-                const pt = svg.createSVGPoint();
-                pt.x = clientX; pt.y = clientY;
-                const loc = pt.matrixTransform(ctm.inverse());
-                const dy = GROUND_Y - loc.y;                     // uppåt positiv
-                let ang;
-                if (flipped) {
-                    // Toppvertexen är pinnad vid x = AX och rör sig vertikalt;
-                    // höjden över marken ger vinkeln direkt.
-                    ang = Math.asin(Math.max(0, Math.min(1, dy / LHYP))) / DEG;
-                } else {
-                    ang = Math.atan2(dy, loc.x - AX) / DEG;
-                }
-                ang = Math.max(0, Math.min(90, Math.round(ang)));
-                setAlpha(ang);
-            };
-            const drag = {
-                down: (e) => {
-                    e.preventDefault();
-                    setDragging(true);
-                    e.currentTarget.setPointerCapture?.(e.pointerId);
-                    pointToAlpha(e.clientX, e.clientY);
-                },
-                move: (e) => { if (dragging) pointToAlpha(e.clientX, e.clientY); },
-                up: (e) => {
-                    setDragging(false);
-                    e.currentTarget.releasePointerCapture?.(e.pointerId);
-                },
-            };
+            const flytta = (x) => satt(Math.max(tMin, Math.min(tMax, x)), 0);
+            const reset = () => { satt(T0, 0); setRunning(true); };
+            const byt = (x) => { setMode(x); reset(); };
+            const forsoket = (x, a, my, t0, v0) => { setMode(x); setAlpha(a); if (my != null) setMu(my); satt(t0, v0); setRunning(true); };
 
-            // ── Dra själva lådan/vagnen → flytta den längs planet ──
-            // Projicera muspekaren på planriktningen (foten A → toppen) och sätt
-            // positionen tCur. Klampas så att lådan stannar mellan foten och
-            // toppen. Farten nollas medan man drar; släpper man uppför ett brant
-            // plan börjar den glida ned igen av sig själv.
-            const pointToT = (clientX, clientY) => {
-                const svg = svgRef.current;
-                if (!svg) return;
-                const ctm = svg.getScreenCTM();
-                if (!ctm) return;
-                const pt = svg.createSVGPoint();
-                pt.x = clientX; pt.y = clientY;
-                const loc = pt.matrixTransform(ctm.inverse());
-                const aRad = alpha * DEG;
-                const sinA = Math.sin(aRad), cosA = Math.cos(aRad);
-                const flip = flipped ? -1 : 1;
-                const Ax = flipped ? AX + LHYP * cosA : AX;   // planets fot (samma som scenen)
-                const ux = cosA * flip, uy = -sinA;           // riktning uppför planet
-                let t = ((loc.x - Ax) * ux + (loc.y - GROUND_Y) * uy) / LHYP;
-                const mViz = Math.min(m, 14);
-                const HALF = 42 + (mViz - 1) * 1.3;           // halva lådans längd (som i scenen)
-                const tMax = 1 - (HALF + 6) / LHYP;           // övre kant kvar på planet
-                t = Math.max(tFoot, Math.min(tMax, t));
-                tRef.current = t; vRef.current = 0;
-                setTCur(t); setV(0);
+            const tStart = smal ? 0.68 : 0.8;
+            const den = mode === 'lada' ? 'Lådan' : 'Vagnen';
+            const verb = mode === 'lada' ? 'glider' : 'rullar';
+            const rubrik = hall ? `Du håller i ${den.toLowerCase()}`
+                : vidFoten ? `${den} är framme vid foten`
+                : !glider ? (F1 > 0.05 && F1 > Fmax - 0.05 ? 'På gränsen till att glida' : `${den} är i vila`)
+                : v < 0 ? `${den} bromsas på väg uppför`
+                : Math.abs(FR) < 0.05 && v > 0 ? 'Konstant hastighet'
+                : FR < 0 ? `${den} bromsas`
+                : `${den} accelererar nedför`;
+
+            const forsok = () => (
+                <div className="forsok">
+                    <button className="btn-toggle" onClick={() => forsoket('lada', 12, 0.30, T0, 0)}>1. I vila</button>
+                    <button className="btn-toggle" onClick={() => forsoket('lada', 20, Math.tan(20 * DEG), tStart, 0.5)}>2. Konstant hastighet</button>
+                    <button className="btn-toggle" onClick={() => forsoket('lada', 30, 0.40, tStart, 0)}>3. Acceleration</button>
+                    <button className="btn-toggle" onClick={() => forsoket('lada', 25, 0.25, 0.2, -4)}>4. Skjut uppför</button>
+                </div>
+            );
+            const styrning = () => (
+                <React.Fragment>
+                    <button className="btn-toggle flex-1" onClick={() => setRunning((x) => !x)}>{running ? 'Pausa' : 'Fortsätt'}</button>
+                    <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
+                </React.Fragment>
+            );
+            const falt = {
+                a: <NumInput value={alpha} min={0} max={90} fmtFn={fmtDeg} unit="°" namn="Lutningsvinkel i grader" onCommit={setAlpha} />,
+                m: <NumInput value={m} min={0.1} max={1000} fmtFn={(x) => fmt(x)} unit="kg" namn="Massa i kilogram" onCommit={setM} />,
+                mu: <NumInput value={mu} min={0} max={10} fmtFn={(x) => fmt(x, 2)} unit="" namn="Friktionstal" onCommit={setMu} />,
             };
-            const dragBox = {
-                down: (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    setDraggingBox(true);
-                    draggingBoxRef.current = true;
-                    e.currentTarget.setPointerCapture?.(e.pointerId);
-                    pointToT(e.clientX, e.clientY);
-                },
-                move: (e) => { if (draggingBoxRef.current) pointToT(e.clientX, e.clientY); },
-                up: (e) => {
-                    setDraggingBox(false);
-                    draggingBoxRef.current = false;
-                    lastRef.current = null;   // nollställ dt så glidningen inte hoppar
-                    e.currentTarget.releasePointerCapture?.(e.pointerId);
-                },
-            };
+            const kryss = (k, text) => (
+                <label>
+                    <input type="checkbox" checked={show[k]} onChange={() => setShow((s) => ({ ...s, [k]: !s[k] }))} />
+                    <span>{text}</span>
+                </label>
+            );
 
-            const tShow = (k) => setShow((sh) => ({ ...sh, [k]: !sh[k] }));
-            const resetPos = () => { vRef.current = 0; tRef.current = T0; setV(0); setTCur(T0); };
-            const reset = () => { resetPos(); setRunning(true); };
-            const setModeReset = (mo) => { setMode(mo); resetPos(); };
-
-            const primaryLabel = running ? 'Pausa' : 'Fortsätt';
-
-            const sceneToggles = () => (
+            const sceneToggles = () => !open ? (
+                <button className="st-show-btn" onClick={() => setOpen(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setOpen(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
-                    <label><input type="checkbox" checked={show.forces} onChange={() => tShow('forces')} /><span>Krafter</span></label>
-                    <label><input type="checkbox" checked={show.components} onChange={() => tShow('components')} /><span>Dela upp tyngdkraften</span></label>
-                    <label><input type="checkbox" checked={show.accel} onChange={() => tShow('accel')} /><span>Acceleration</span></label>
-                    <div className="st-title mt">Objekt</div>
-                    <label><input type="radio" name="mode" checked={mode === 'lada'} onChange={() => setModeReset('lada')} /><span>Låda (med friktion)</span></label>
-                    <label><input type="radio" name="mode" checked={mode === 'vagn'} onChange={() => setModeReset('vagn')} /><span>Vagn (inga energiförluster)</span></label>
-                    <div className="st-title mt">Vy</div>
-                    <label><input type="checkbox" checked={flipped} onChange={() => setFlipped((f) => !f)} /><span>Spegelvänd</span></label>
+                    {kryss('forces', 'Normalkraft och friktion')}
+                    {kryss('components', 'Komposanter')}
+                    {kryss('resultant', 'Resulterande kraft')}
                     {isFullscreen && (
                         <React.Fragment>
+                            <label>
+                                <input type="checkbox" checked={flipped} onChange={() => setFlipped((x) => !x)} />
+                                <span>Spegelvänd planet</span>
+                            </label>
+                            <div className="st-title mt">Föremål</div>
+                            <label><input type="radio" name="mode" checked={mode === 'lada'} onChange={() => byt('lada')} /><span>Låda (friktion)</span></label>
+                            <label><input type="radio" name="mode" checked={mode === 'vagn'} onChange={() => byt('vagn')} /><span>Vagn (inget bromsar)</span></label>
                             <div className="st-title mt">Reglage</div>
-                            <StSlider label="Lutningsvinkel <em>α</em>" value={alpha} min={0} max={ALPHA_MAX} step={1} onChange={setAlpha}
-                                      valueNode={<NumInput value={alpha} min={0} max={90} fmtFn={fmtDeg} unit="°" onCommit={setAlpha} />} />
-                            <StSlider label="Massa <em>m</em>" value={m} min={1} max={12} step={0.5} onChange={setM}
-                                      valueNode={<NumInput value={m} min={0.1} max={null} fmtFn={(v) => fmt(v, 1)} unit="kg" onCommit={setM} />} />
-                            {mode === 'lada' && (
-                                <StSlider label="Friktionstal <em>μ</em>" value={mu} min={0} max={1} step={0.01} onChange={setMu}
-                                          valueNode={<NumInput value={mu} min={0} max={null} fmtFn={(v) => fmt(v, 2)} color={COL.frik} onCommit={setMu} />} />
-                            )}
-                            <div className="st-actions">
-                                <button className="btn-toggle" onClick={() => setRunning((r) => !r)}>{primaryLabel}</button>
-                                <button className="btn-toggle" onClick={reset}>Börja om</button>
-                            </div>
+                            <StSlider label="Lutningsvinkel <em>α</em>" value={alpha} min={0} max={ALPHA_MAX} step={1} onChange={setAlpha}>{falt.a}</StSlider>
+                            <StSlider label="Massa <em>m</em>" value={m} min={1} max={12} step={0.5} onChange={setM}>{falt.m}</StSlider>
+                            {mode === 'lada' && <StSlider label="Friktionstal <em>μ</em>" value={mu} min={0} max={1} step={0.01} onChange={setMu}>{falt.mu}</StSlider>}
+                            <div className="st-title mt">Färdiga försök</div>
+                            {forsok()}
+                            <div className="st-actions">{styrning()}</div>
                         </React.Fragment>
                     )}
                 </div>
@@ -958,37 +788,27 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Lutande plan
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.7">Fysik nivå 1</a> / Lutande plan
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Lutande plan</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            På ett lutande plan delas tyngdkraften upp i två komposanter: en <strong>parallell</strong> med
-                            planet som drar föremålet nedför (<em>F</em><sub>1</sub> = <em>F</em><sub>G</sub> · sin <em>α</em>),
-                            och en <strong>vinkelrät</strong> mot planet (<em>F</em><sub>2</sub> = <em>F</em><sub>G</sub> · cos <em>α</em>)
-                            som balanseras av normalkraften <em>F</em><sub>N</sub>. En <strong>vagn</strong> rullar
-                            fritt (inga energiförluster) medan en <strong>låda</strong> hålls kvar av friktionen — ända tills
-                            lutningen blir så brant att drivkraften nedför överstiger den maximala friktionen. Öka vinkeln
-                            <em> α</em> och se när lådan släpper.
+                            Tyngdkraften på lådan delas upp i två komposanter: <em>F</em><sub>1</sub> nedför planet
+                            och <em>F</em><sub>2</sub> vinkelrätt mot planet. Öka lutningen tills <em>F</em><sub>1</sub> blir större än
+                            den största friktionskraften. Då börjar lådan glida.
                         </p>
 
-                        <FormulaCard alpha={alpha} m={m} Fpar={Fpar} />
+                        <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap gap-x-12 gap-y-1" style={{ color: 'var(--lab-ink)' }}>
+                            <Formel i="1" ord="Nedför" fn="sin" varde={F1} />
+                            <Formel i="2" ord="Vinkelrätt" fn="cos" varde={FN} />
+                        </div>
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            {/* Scen */}
-                            <div className="lg:w-3/5 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <PlaneScene alpha={alpha} m={m} mu={mu} mode={mode} tCur={tCur}
-                                                sliding={sliding} atLimit={atLimit} FG={FG} FN={FN}
-                                                Fpar={Fpar} Ff={Ff} aPhys={aPhys} show={show} svgRef={svgRef}
-                                                dragging={dragging} drag={drag} flipped={flipped}
-                                                dragBox={dragBox} draggingBox={draggingBox} />
-                                    <div className="scene-info">
-                                        <span className="si-lbl">Massa</span>
-                                        <span className="si-val"><span style={{ fontStyle: 'italic' }}>m</span> = {fmt(m, 1)} kg</span>
-                                    </div>
-                                    <div className="scene-hint">
-                                        Dra det översta hörnet för att ändra lutningen <em>α</em>. Luftmotstånd försummas.
-                                    </div>
+                                    <PlaneScene alpha={alpha} m={m} mu={mu} mode={mode} t={t} v={v} FG={FG} FN={FN} F1={F1} Ff={Ff} FR={vidFoten || hall ? 0 : FR}
+                                                rubrik={rubrik} show={show} flipped={flipped} smal={smal} setAlpha={setAlpha}
+                                                taTag={() => setHall(true)} slapp={() => setHall(false)} flytta={flytta} />
+                                    <div className="scene-hint">Dra i den svarta knappen för att ändra lutningen, eller i {den.toLowerCase()}.</div>
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                             title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
@@ -1005,112 +825,72 @@
                                 </div>
                             </div>
 
-                            {/* Kontroller */}
-                            <div className="lg:w-2/5 order-2">
-                                {/* Objektläge */}
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Objekt på planet</div>
-                                    <div className="mode-seg">
-                                        <button className={mode === 'vagn' ? 'active' : ''} onClick={() => setModeReset('vagn')}>
-                                            Vagn<span className="sub">inga energiförluster</span>
-                                        </button>
-                                        <button className={mode === 'lada' ? 'active' : ''} onClick={() => setModeReset('lada')}>
-                                            Låda<span className="sub">med friktion</span>
-                                        </button>
+                                    <div className="mode-seg mb-3">
+                                        <button className={mode === 'lada' ? 'active' : ''} onClick={() => byt('lada')}>Låda<span className="sub">med friktion</span></button>
+                                        <button className={mode === 'vagn' ? 'active' : ''} onClick={() => byt('vagn')}>Vagn<span className="sub">inget bromsar</span></button>
                                     </div>
+                                    <Slider label="Lutningsvinkel <em>α</em>" value={alpha} min={0} max={ALPHA_MAX} step={1} onChange={setAlpha}>{falt.a}</Slider>
+                                    <Slider label="Massa <em>m</em>" value={m} min={1} max={12} step={0.5} onChange={setM}>{falt.m}</Slider>
+                                    {mode === 'lada' && <Slider label="Friktionstal <em>μ</em>" value={mu} min={0} max={1} step={0.01} onChange={setMu}>{falt.mu}</Slider>}
+                                    <label className="text-sm" style={{ display: 'flex', alignItems: 'center', gap: 7, cursor: 'pointer', color: 'var(--lab-ink-soft)' }}>
+                                        <input type="checkbox" checked={flipped} onChange={() => setFlipped((x) => !x)} /> Spegelvänd planet
+                                    </label>
+                                    <div className="flbl mt-3 mb-2">Färdiga försök</div>
+                                    {forsok()}
+                                    <div className="flex gap-2 mt-3">{styrning()}</div>
                                 </div>
 
-                                {/* Reglage */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <Slider label="Lutningsvinkel <em>α</em>" value={alpha} min={0} max={ALPHA_MAX} step={1} onChange={setAlpha}>
-                                        <NumInput value={alpha} min={0} max={90} fmtFn={fmtDeg} unit="°" onCommit={setAlpha} />
-                                    </Slider>
-                                    <Slider label="Massa <em>m</em>" value={m} min={1} max={12} step={0.5} onChange={setM}>
-                                        <NumInput value={m} min={0.1} max={null} fmtFn={(v) => fmt(v, 1)} unit="kg" onCommit={setM} />
-                                    </Slider>
-                                    {mode === 'lada' && (
-                                        <Slider label="Friktionstal <em>μ</em>" value={mu} min={0} max={1} step={0.01} onChange={setMu}>
-                                            <NumInput value={mu} min={0} max={null} fmtFn={(v) => fmt(v, 2)} color={COL.frik} onCommit={setMu} />
-                                        </Slider>
-                                    )}
-                                    <div className="flex gap-2 mt-2">
-                                        <button className="btn-toggle flex-1" onClick={() => setRunning((r) => !r)}>{primaryLabel}</button>
-                                        <button className="btn-toggle flex-1" onClick={reset}>Börja om</button>
-                                    </div>
-                                </div>
-
-                                {/* Visningsval */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Visa i scenen</div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button className={`btn-toggle ${show.forces ? 'active' : ''}`} onClick={() => tShow('forces')}>Krafter</button>
-                                        <button className={`btn-toggle ${show.components ? 'active' : ''}`} onClick={() => tShow('components')}>Komposanter</button>
-                                        <button className={`btn-toggle ${show.accel ? 'active' : ''}`} onClick={() => tShow('accel')}>Acceleration</button>
-                                    </div>
-                                </div>
-
-                                {/* Avläsning */}
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2">Avläsning</div>
-                                    <div className="grid grid-cols-4 gap-2 text-center">
-                                        <div>
-                                            <div style={{ color: COL.tyngd, fontWeight: 700, fontSize: 16 }}>{fmt(Fpar)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>nedför <em>F</em><sub>1</sub></div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.norm, fontWeight: 700, fontSize: 16 }}>{fmt(FN)} N</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>normal <em>F</em><sub>N</sub></div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.frik, fontWeight: 700, fontSize: 16 }}>{mode === 'lada' ? fmt(Ff) + ' N' : '–'}</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>friktion <em>F</em><sub>f</sub></div>
-                                        </div>
-                                        <div>
-                                            <div style={{ color: COL.acc, fontWeight: 700, fontSize: 16 }}>{sliding ? fmt(aPhys, 2) : '0'}</div>
-                                            <div className="text-xs" style={{ color: 'var(--lab-ink-muted)' }}>accel. (m/s²)</div>
-                                        </div>
+                                    <div className="grid grid-cols-3 gap-x-2 gap-y-3 text-center">
+                                        <Matvarde color={COL.tyngd} varde={`${fmt(F1)} N`}>nedför planet <em>F</em><sub>1</sub></Matvarde>
+                                        <Matvarde color={COL.tyngd} varde={`${fmt(FN)} N`}>vinkelrätt <em>F</em><sub>2</sub></Matvarde>
+                                        <Matvarde color={COL.norm} varde={`${fmt(FN)} N`}>normalkraft <em>F</em><sub>N</sub></Matvarde>
+                                        <Matvarde color={COL.frik} varde={mode === 'lada' ? `${fmt(Ff)} N` : '0'}>friktionskraft <em>F</em><sub>f</sub></Matvarde>
+                                        <Matvarde color={COL.frik} varde={mode === 'lada' ? `${fmt(Fmax)} N` : '–'}>största friktion</Matvarde>
+                                        <Matvarde color={COL.res} varde={vidFoten || hall ? '0' : `${fmt(Math.abs(FR))} N`}>resulterande <em>F</em><sub>R</sub></Matvarde>
                                     </div>
                                 </div>
+                            </div>
 
-                                {/* Diagram */}
-                                <div className="glass-card rounded-xl p-3">
-                                    <div className="flbl mb-1">Drivkraft &amp; maxfriktion mot vinkeln</div>
-                                    <AngleGraph alpha={alpha} m={m} mu={mu} mode={mode} FG={FG} />
-                                    <p className="text-xs mt-1" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        Drivkraften nedför (<span style={{ color: COL.tyngd, fontWeight: 600 }}><em>F</em><sub>G</sub>·sin <em>α</em></span>) växer med vinkeln,
+                            <div className="glass-card rounded-xl p-3 rn-graf">
+                                    <div className="flbl mb-1">Krafterna när lutningen ökar</div>
+                                    <AngleGraph alpha={alpha} mu={mu} mode={mode} FG={FG} />
+                                    <p className="text-sm mt-1" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        <span style={{ color: COL.tyngd, fontWeight: 600 }}>Komposanten <em>F</em><sub>1</sub></span> ökar med lutningen.
                                         {mode === 'lada'
-                                            ? <span> medan maxfriktionen (<span style={{ color: COL.frik, fontWeight: 600 }}><em>μ</em>·<em>F</em><sub>G</sub>·cos <em>α</em></span>) avtar. Där de korsas (tan <em>α</em> = <em>μ</em>) börjar lådan glida.</span>
-                                            : <span> och vagnen, som rullar utan energiförluster, kommer i rörelse vid minsta lutning.</span>}
+                                            ? <span> <span style={{ color: COL.frik, fontWeight: 600 }}>Den största friktionskraften</span> minskar,
+                                                eftersom normalkraften minskar. Där graferna korsas börjar lådan glida.</span>
+                                            : <span> Inget bromsar vagnen, så den rullar så snart planet lutar.</span>}
                                     </p>
                                 </div>
-                            </div>
                         </main>
 
-                        {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-3 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Tyngdkraften delas upp</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkelrätt mot planet</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Tyngdkraften <em>F</em><sub>G</sub> = <em>m</em>·<em>g</em> pekar alltid rakt ned. På planet är
-                                    det praktiskt att dela upp den i en komposant <em>längs</em> planet (<em>F</em><sub>G</sub>·sin <em>α</em>)
-                                    och en <em>vinkelrät</em> mot planet (<em>F</em><sub>G</sub>·cos <em>α</em>). Bara den parallella
-                                    komposanten kan sätta föremålet i rörelse.
+                                    Lådan rör sig aldrig vinkelrätt mot planet. Där är krafterna lika stora och motriktade:
+                                    normalkraften <em>F</em><sub>N</sub> är lika stor som komposanten <em>F</em><sub>2</sub>.
+                                    Ju brantare planet är, desto mindre blir båda.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vagn utan energiförluster</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Längs planet</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vagnens lätta hjul rullar utan energiförluster, så inget bromsar vagnen: den accelererar nedför
-                                    så fort planet lutar. Accelerationen blir <em>a</em> = <em>g</em>·sin <em>α</em>, oberoende av
-                                    massan: en tung och en lätt vagn rullar lika fort.
+                                    När lådan är i vila eller har konstant hastighet är friktionskraften lika stor
+                                    som <em>F</em><sub>1</sub>. Är <em>F</em><sub>1</sub> större accelererar lådan nedför planet, och den
+                                    resulterande kraften är <em>F</em><sub>R</sub> = <em>F</em><sub>1</sub> − <em>F</em><sub>f</sub>.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Låda med friktion</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>När lådan glider uppför</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Friktionen håller lådan kvar så länge <em>F</em><sub>G</sub>·sin <em>α</em> ≤ <em>μ</em>·<em>F</em><sub>N</sub>.
-                                    Vid gränsen gäller tan <em>α</em> = <em>μ</em>. Därefter glider lådan med accelerationen
-                                    <em> a</em> = <em>g</em>(sin <em>α</em> − <em>μ</em>·cos <em>α</em>).
+                                    Friktionskraften är riktad mot rörelsen. Skjuts lådan uppför planet är friktionskraften riktad
+                                    nedför, åt samma håll som <em>F</em><sub>1</sub>. Lådan bromsas då mer på vägen upp än den accelererar på
+                                    vägen ned.
                                 </p>
                             </div>
                         </div>
@@ -1120,23 +900,26 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Normalkraften är lika med tyngdkraften.”</strong> Nej — på ett lutande plan balanserar
-                                    normalkraften bara den vinkelräta komposanten: <em>F</em><sub>N</sub> = <em>F</em><sub>G</sub>·cos <em>α</em>,
-                                    alltså mindre än <em>F</em><sub>G</sub>.</li>
-                                <li><strong>”Tyngre föremål glider lättare.”</strong> Nej — gränsen för glidning beror bara på
-                                    vinkeln och friktionstalet (tan <em>α</em> = <em>μ</em>), inte på massan. Både drivkraften och
-                                    maxfriktionen är proportionella mot <em>m</em>, så massan ”stryks bort”.</li>
-                                <li><strong>”En tung vagn rullar fortare nedför.”</strong> Nej — när inget bromsar är accelerationen
-                                    <em> g</em>·sin <em>α</em> för alla massor. Massan påverkar kraften, men inte accelerationen.</li>
-                                <li><strong>”Vagnen rullar utan friktion.”</strong> Rullning <em>kräver</em> faktiskt friktion:
-                                    det är den statiska friktionen mellan hjul och underlag som får hjulen att snurra. Den uträttar
-                                    dock inget arbete, så det rätta idealfallet är en vagn <em>utan energiförluster</em>.</li>
-                                <li><strong>”Friktionen är alltid <em>μ</em>·<em>F</em><sub>N</sub>.”</strong> Nej — det är maxvärdet.
-                                    Står lådan still är friktionen precis lika stor som drivkraften nedför, och kan vara mindre.</li>
-                                <li><strong>”Lådan glider med samma friktionstal som höll den kvar.”</strong> I verkligheten har de
-                                    flesta materialpar två friktionstal, ett statiskt för vila och ett dynamiskt för glidning, och
-                                    det statiska är oftast störst. Här räknar vi, som i kursen, med ett gemensamt <em>μ</em>.</li>
+                                <li><strong>”Normalkraften är lika stor som tyngdkraften.”</strong> Nej, på ett lutande plan är den lika stor
+                                    som komposanten <em>F</em><sub>2</sub>, och den är mindre än tyngdkraften.</li>
+                                <li><strong>”Tunga lådor börjar glida lättare.”</strong> Nej, om massan fördubblas fördubblas både <em>F</em><sub>1</sub> och
+                                    den största friktionskraften. Lådan börjar glida vid samma lutning.</li>
+                                <li><strong>”En tung vagn rullar fortare nedför.”</strong> Nej, när inget bromsar är accelerationen lika stor
+                                    för alla massor. Den beror bara på lutningen.</li>
+                                <li><strong>”Friktionskraften är alltid <em>μ</em> · <em>F</em><sub>N</sub>.”</strong> Nej, det är det största värdet. När
+                                    lådan är i vila är friktionskraften lika stor som <em>F</em><sub>1</sub>.</li>
                             </ul>
+                        </details>
+
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Vad är förenklat i modellen?</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                Simuleringen räknar med samma friktionstal i vila och vid glidning. I verkligheten är den största friktionskraften
+                                i vila ofta lite större. Vagnen har mycket lätta hjul som rullar utan att något bromsar. Luftmotståndet är
+                                inte med.
+                            </p>
                         </details>
                     </div>
                 </div>

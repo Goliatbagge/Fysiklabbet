@@ -34,12 +34,29 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <script src="svart-hal.js?v=7"></script>
-    <script>if (new URLSearchParams(location.search).has('embed')) document.documentElement.classList.add('embed-mode');</script>
+    <script>(function () { var q = new URLSearchParams(location.search); if (q.has('embed')) document.documentElement.classList.add('embed-mode'); if (q.has('embed') && q.has('mini')) document.documentElement.classList.add('mini-mode'); })();</script>
     <style>
         html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
         html.embed-mode #fb-feedback-widget { display: none !important; }
         html.embed-mode .pt-6 { padding-top: 0.5rem; }
         html.embed-mode .min-h-screen { min-height: 0 !important; }
+        /* Mini-läge (?embed=1&mini=1): teorin i fy2-5.5 visar bara scenen med verktygen under */
+        html.mini-mode .min-h-screen { padding: 0 !important; }
+        html.mini-mode .max-w-6xl, html.mini-mode .max-w-7xl { max-width: none; padding-top: 0 !important; }
+        html.mini-mode .max-w-6xl > :not(main), html.mini-mode .max-w-7xl > :not(main) { display: none !important; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) { height: auto; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 380px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-info { display: none; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-hint { position: static; max-width: none; background: none; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-toggles { position: static; width: auto; max-width: none; margin: 8px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .st-hide { display: none; }
+        html.mini-mode main > .order-2, html.mini-mode .lab-lang-rad { display: none !important; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-toggles { flex-direction: row; flex-wrap: wrap; gap: 2px 20px; }
+        html.mini-mode .scene-wrap:not(:fullscreen) .st-sliders { flex: 1 1 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 2px 24px; min-width: 0; }
+        html.mini-mode .scene-wrap:not(:fullscreen) .st-sliders > *, html.mini-mode .scene-wrap:not(:fullscreen) .st-slider input[type="range"] { min-width: 0; max-width: 100%; }
+        html.mini-mode .scene-wrap:not(:fullscreen) .st-slider-top { flex-wrap: wrap; }
+        html.mini-mode .scene-wrap:not(:fullscreen) .scene-toggles > .st-title,
+        html.mini-mode .scene-wrap:not(:fullscreen) .scene-toggles > label.ej-mini { display: none; }
         .dark-container { background: transparent; }
         .glass-card {
             background: var(--lab-bg, #f3eee4);
@@ -380,6 +397,7 @@
             </div>
         );
 
+        const MINI = document.documentElement.classList.contains('mini-mode');
         const App = () => {
             const cRef = useRef(null), wrapRef = useRef(null), api = useRef(null);
             const [fel, setFel] = useState(false);
@@ -457,7 +475,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Svart hål i 3D
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-5.5">Fysik nivå 2</a> / Svart hål i 3D
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Svart hål i 3D</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
@@ -501,10 +519,11 @@
                                             <button className="st-hide" onClick={() => setOpen(false)} aria-label="Dölj inställningar" title="Dölj inställningar" aria-expanded="true">
                                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
                                             </button>
+                                            {MINI && !isFullscreen && <div className="st-sliders">{reglage(StSlider)}</div>}
                                             <div className="st-title">Visa</div>
                                             <label><input type="checkbox" checked={show.skiva} onChange={() => t('skiva')} /><span>Ackretionsskivan</span></label>
-                                            <label><input type="checkbox" checked={show.dopp} onChange={() => t('dopp')} /><span>Doppler och rödförskjutning</span></label>
-                                            <label><input type="checkbox" checked={show.rut} onChange={() => t('rut')} /><span>Bakgrundens förvrängning</span></label>
+                                            <label className="ej-mini"><input type="checkbox" checked={show.dopp} onChange={() => t('dopp')} /><span>Doppler och rödförskjutning</span></label>
+                                            <label className="ej-mini"><input type="checkbox" checked={show.rut} onChange={() => t('rut')} /><span>Bakgrundens förvrängning</span></label>
                                             <label><input type="checkbox" checked={show.hor} onChange={() => t('hor')} /><span>Händelsehorisonten</span></label>
                                             {isFullscreen && (
                                                 <React.Fragment>

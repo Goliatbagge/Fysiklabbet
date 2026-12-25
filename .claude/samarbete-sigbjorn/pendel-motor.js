@@ -5,7 +5,7 @@
 // En matematisk pendel: en kula i ett lätt snöre med längden l, släppt från
 // vinkeln α₀. Rörelsen räknas med hela ekvationen α'' = −(g/l) · sin α
 // (inte småvinkelapproximationen), så att ett stort utslag ger en lite
-// längre svängningstid, som i verkligheten. Den exakta perioden är
+// längre svängningstid, som i verkligheten. Den exakta periodtiden är
 //     T = 2π · √(l/g) / AGM(1, cos(α₀/2))
 // (aritmetisk-geometriskt medelvärde). Massan finns inte med: kulans massa
 // påverkar inte svängningstiden.
@@ -50,12 +50,12 @@
     }
     // Uppmätt tid för tio svängningar, avrundad till hundradelar som på ett stoppur.
     // En felmätning är att eleven räknat nio eller elva svängningar: tiden
-    // blir då en hel period fel, inte bara några tiondelar som osäkerheten.
+    // blir då en hel periodtid fel, inte bara några tiondelar som osäkerheten.
     function matning(l, a0, rng = Math.random, felmatning = 0) {
         const t = (N_SV + felmatning) * period(l, a0) + REAKTION * (normal(rng) - normal(rng));
         return Math.round(t * 100) / 100;
     }
-    // En mätning som avviker mer än en halv period från medianen i samma
+    // En mätning som avviker mer än en halv periodtid från medianen i samma
     // uppställning är troligen en felmätning (fel antal svängningar). Med två
     // mätningar går det inte att veta vilken som är fel, så båda pekas ut.
     function misstankt(rader) {

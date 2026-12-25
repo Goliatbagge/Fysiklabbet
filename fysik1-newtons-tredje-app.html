@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Brandsläckaren i rymden — Fysiklabbet</title>
-    <meta name="description" content="Newtons tredje lag: aktion och reaktion — navigera en astronaut med brandsläckare i rymden och docka med satelliten.">
+    <meta name="description" content="Newtons tredje lag i rymden: brandsläckaren trycker gasen åt ett håll och gasen trycker astronauten åt det andra. Docka med satelliten.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-newtons-tredje-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Brandsläckaren i rymden — Fysik nivå 1">
-    <meta property="og:description" content="Newtons tredje lag: aktion och reaktion — navigera en astronaut med brandsläckare i rymden och docka med satelliten.">
+    <meta property="og:description" content="Newtons tredje lag i rymden: brandsläckaren trycker gasen åt ett håll och gasen trycker astronauten åt det andra. Docka med satelliten.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-newtons-tredje-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Brandsläckaren i rymden — Fysik nivå 1">
-    <meta name="twitter:description" content="Newtons tredje lag: aktion och reaktion — navigera en astronaut med brandsläckare i rymden och docka med satelliten.">
+    <meta name="twitter:description" content="Newtons tredje lag i rymden: brandsläckaren trycker gasen åt ett håll och gasen trycker astronauten åt det andra. Docka med satelliten.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -359,6 +359,8 @@
             </div>
         );
 
+        const T0 = (s) => (window.I18N ? I18N.t(s) : s);
+
         // ── Kraft och motkraft (SVG-overlay) ─────────────────────
         // Två exakt lika långa pilar: kraften på gasen (blå, mot pekaren)
         // och motkraften på astronauten (turkos, åt motsatta hållet).
@@ -370,10 +372,16 @@
             if (dist < 8) return null;
             const ux = dx / dist, uy = dy / dist;
 
-            const clampPt = (p) => ({
-                x: Math.max(10, Math.min(size.w - 10, p.x)),
-                y: Math.max(14, Math.min(size.h - 8, p.y)),
-            });
+            // Etiketten börjar vid pilens spets och går utåt. Nära kanten skjuts
+            // den in så att hela texten syns; går pilen brant läggs den över spetsen.
+            const etikettPlats = (tip, vx, vy, bredd) => {
+                const mitt = Math.abs(vx) < 0.35;
+                let x0 = mitt ? tip.x - bredd / 2 : (vx >= 0 ? tip.x + 12 : tip.x - 12 - bredd);
+                let y = tip.y + (mitt ? vy * 18 : vy * 14);
+                const xx = Math.max(10, Math.min(size.w - 10 - bredd, x0));
+                if (Math.abs(xx - x0) > 1 && !mitt) y = tip.y + (vy >= 0 ? 22 : -22);
+                return { x: xx + bredd / 2, y: Math.max(16, Math.min(size.h - 14, y)) };
+            };
 
             // Pil: skaftet slutar vid pilhuvudets BAS, spetsen i änden (vektorpil).
             const arrow = (tail, tip, color) => {
@@ -402,19 +410,18 @@
             const astroTip = { x: astroTail.x - ux * ARROW_LEN, y: astroTail.y - uy * ARROW_LEN };
 
             // Etiketten startar vid pilens spets och flödar utåt i fri rymd.
-            const gasLbl = clampPt({ x: gasTip.x + ux * 16, y: gasTip.y + uy * 16 });
-            const astroLbl = clampPt({ x: astroTip.x - ux * 16, y: astroTip.y - uy * 16 });
-            const anchorFor = (dirX) => (dirX >= 0 ? 'start' : 'end');
+            const gasLbl = etikettPlats(gasTip, ux, uy, 178);
+            const astroLbl = etikettPlats(astroTip, -ux, -uy, 206);
 
             return (
                 <svg className="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"
                      style={{ zIndex: 4 }} fontFamily="Poppins, sans-serif">
                     {arrow(gasTail, gasTip, COL_AKTION)}
                     {arrow(astroTail, astroTip, COL_REAKTION)}
-                    <text x={gasLbl.x} y={gasLbl.y} fill={COL_AKTION} fontSize="12.5" fontWeight="600"
-                          textAnchor={anchorFor(ux)} dominantBaseline="middle">Kraften på gasen</text>
-                    <text x={astroLbl.x} y={astroLbl.y} fill={COL_REAKTION} fontSize="12.5" fontWeight="600"
-                          textAnchor={anchorFor(-ux)} dominantBaseline="middle">Motkraften på astronauten</text>
+                    <text x={gasLbl.x} y={gasLbl.y} fill={COL_AKTION} fontSize="16" fontWeight="600"
+                          textAnchor="middle" dominantBaseline="middle">{T0('50 N på gasen')}</text>
+                    <text x={astroLbl.x} y={astroLbl.y} fill={COL_REAKTION} fontSize="16" fontWeight="600"
+                          textAnchor="middle" dominantBaseline="middle">{T0('50 N på astronauten')}</text>
                 </svg>
             );
         };
@@ -428,6 +435,12 @@
                 <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
             </div>
         );
+        const Brak = ({ t, n }) => (
+            <span className="inline-flex flex-col items-center" style={{ lineHeight: 1.2 }}>
+                <span style={{ padding: '0 3px' }}>{t}</span>
+                <span style={{ borderTop: '1.6px solid currentColor', padding: '0 3px' }}>{n}</span>
+            </span>
+        );
         const FormulaCard = () => (
             <div className="glass-card rounded-xl p-4 mb-5 flex flex-wrap items-center gap-x-3 gap-y-3"
                  style={{ color: 'var(--lab-ink)' }}>
@@ -436,7 +449,7 @@
                 <span className="fnum">−</span>
                 <Vbl label="Gasens kraft på astronauten"><em>F</em><sub>G på A</sub></Vbl>
                 <span className="fnum" style={{ marginLeft: 8, fontSize: 14, color: 'var(--lab-ink-soft)' }}>
-                    lika stora, motriktade — och de verkar på olika föremål
+                    lika stora och motsatt riktade, men på olika föremål
                 </span>
             </div>
         );
@@ -458,6 +471,7 @@
             const [showForces, setShowForces] = useState(true);
             const [elapsed, setElapsed] = useState(0);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(true);
 
             const sceneWrapRef = useRef(null);
             const surfaceRef = useRef(null);
@@ -467,6 +481,7 @@
             const rafRef = useRef(null);
             const lastTsRef = useRef(null);
             const particleIdRef = useRef(0);
+            const senasteMattRef = useRef(null);    // scenens mått vid förra bildrutan
             const pendingCenterRef = useRef(true);   // centrera astronauten när scenens mått är kända
 
             // Scenens storlek (fysiken räknar i scenkoordinater, inte fönstrets)
@@ -510,6 +525,11 @@
             // ── Spelläge ──
             const spawnSatellite = () => {
                 const { w, h } = sizeRef.current;
+                // liten scen (telefon): satelliten överst, astronauten nedanför
+                if (w < 620) {
+                    return { position: { x: w / 2, y: 118 }, velocity: { x: 0, y: 0 },
+                             rotation: 60 + Math.random() * 60, radius: SATELLITE_RADIUS };
+                }
                 const margin = 150;
                 let x = Math.random() * Math.max(1, w - margin * 2) + margin;
                 let y = Math.random() * Math.max(1, h - margin * 2) + margin;
@@ -523,8 +543,14 @@
                 };
             };
 
+            const startlage = (spel) => {
+                const a = getInitialAstronaut(sizeRef.current);
+                const { w, h } = sizeRef.current;
+                if (spel && w < 620) a.position.y = h - 60;
+                return a;
+            };
             const startGame = () => {
-                setAstronaut(getInitialAstronaut(sizeRef.current));
+                setAstronaut(startlage(true));
                 setParticles([]);
                 setIsDocked(false);
                 setElapsed(0);
@@ -536,7 +562,7 @@
                 setElapsed(0);
             };
             const restart = () => {
-                setAstronaut(getInitialAstronaut(sizeRef.current));
+                setAstronaut(startlage(!!satellite));
                 setParticles([]);
                 setIsSpraying(false);
                 setIsDocked(false);
@@ -605,6 +631,16 @@
                 let nextSatellite = satellite
                     ? { ...satellite, position: { ...satellite.position }, velocity: { ...satellite.velocity } }
                     : null;
+
+                // Scenen har bytt storlek (helskärm, vriden telefon): behåll
+                // lägena i förhållande till scenen, annars hamnar astronauten utanför
+                const forra = senasteMattRef.current;
+                if (forra && (forra.w !== w || forra.h !== h)) {
+                    const kx = w / forra.w, ky = h / forra.h;
+                    nextAstronaut.position.x *= kx; nextAstronaut.position.y *= ky;
+                    if (nextSatellite) { nextSatellite.position.x *= kx; nextSatellite.position.y *= ky; }
+                }
+                senasteMattRef.current = { w, h };
 
                 if (nextSatellite) {
                     setElapsed((e) => e + dt);
@@ -757,16 +793,16 @@
             const gameActive = !!satellite;
 
             const hintText = isDocked
-                ? 'Dockad — starta ett nytt försök i rutan uppe till höger.'
+                ? 'Dockad! Du kan starta ett nytt försök.'
                 : gameActive
-                    ? (window.I18N ? I18N.t('Navigera in i den gula dockningsporten — med fart under {v} m/s!', { v: fmt(DOCK_SPEED, 1) }) : `Navigera in i den gula dockningsporten — med fart under ${fmt(DOCK_SPEED, 1)} m/s!`)
-                    : 'Klicka/tryck och håll i scenen: brandsläckaren sprutar gas mot pekaren och motkraften puttar astronauten åt motsatta hållet.';
+                    ? (window.I18N ? I18N.t('Styr in i den gula dockningsporten med lägre fart än {v} m/s.', { v: fmt(DOCK_SPEED, 1) }) : `Styr in i den gula dockningsporten med lägre fart än ${fmt(DOCK_SPEED, 1)} m/s.`)
+                    : 'Tryck och håll i scenen. Brandsläckaren sprutar gas dit du trycker, och astronauten far åt andra hållet.';
 
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Brandsläckaren i rymden
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.3">Fysik nivå 1</a> / Brandsläckaren i rymden
                         </div>
 
                         <header className="flex flex-col md:flex-row justify-between items-start gap-4 mb-2">
@@ -789,13 +825,14 @@
                         </header>
 
                         <p className="mt-1 mb-4" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            En astronaut svävar fritt i rymden — utan säkerhetslina, men med en brandsläckare.
-                            Håll nere i scenen så sprutar släckaren gas mot pekaren: astronauten
-                            puttar <strong>gasen</strong> åt ett håll, och gasens lika stora <strong>motkraft</strong> puttar
-                            astronauten åt det motsatta. Det är <strong>Newtons tredje lag</strong> — och precis så
-                            manövrerade Bruce McCandless II vid historiens första fria rymdpromenad 1984.
-                            Starta <strong>spelläget</strong> för en utmaning: docka i satellitens gula port, tillräckligt sakta.
-                        </p>
+                            En astronaut svävar i rymden utan säkerhetslina, men med en brandsläckare.
+                                Tryck och håll i scenen, så sprutar släckaren gas åt det hållet. Astronauten
+                                trycker <strong>gasen</strong> åt ett håll, och gasen trycker tillbaka på
+                                astronauten med en lika stor <strong>motkraft</strong>. Det är <strong>Newtons
+                                tredje lag</strong>. På liknande sätt styrde Bruce McCandless II när han 1984 gjorde
+                                den första rymdpromenaden utan lina, men han sprutade ut kvävgas från en farkost på
+                                ryggen. Starta <strong>spelläget</strong> och försök docka i satellitens gula port.
+                            </p>
 
                         <FormulaCard />
 
@@ -829,8 +866,8 @@
                                                 <div className="dock-overlay">
                                                     <div className="dock-card">
                                                         <h2>Dockad!</h2>
-                                                        <p>Du nådde dockningsporten på {fmt(elapsed, 1)} s — framme i trygghet,
-                                                           helt utan att ha något att ta spjärn mot.</p>
+                                                        <p>Du nådde dockningsporten på {fmt(elapsed, 1)} s, helt utan något
+                                                            att ta spjärn mot.</p>
                                                         <div className="dock-actions">
                                                             <button className="st-btn" onClick={startGame}>Spela igen</button>
                                                             <button className="st-btn" onClick={stopGame}>Utforska fritt</button>
@@ -842,7 +879,22 @@
 
                                         <div className="scene-hint">{hintText}</div>
 
-                                        <div className="scene-toggles">
+                                        {!togglesOpen ? (
+<button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                        aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+) : (
+<div className="scene-toggles">
+<button className="st-hide" onClick={() => setTogglesOpen(false)}
+                            aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
                                             <div className="st-title">Visa</div>
                                             <label>
                                                 <input type="checkbox" checked={showForces}
@@ -856,11 +908,12 @@
                                             )}
                                             <div className="st-actions">
                                                 <button className="st-btn" onClick={gameActive ? stopGame : startGame}>
-                                                    {gameActive ? 'Avsluta spelläget' : 'Spelläge — docka!'}
+                                                    {gameActive ? 'Avsluta spelläget' : 'Spelläge: docka!'}
                                                 </button>
-                                                <button className="st-btn" onClick={restart}>↻ Börja om</button>
+                                                <button className="st-btn" onClick={restart}>Börja om</button>
                                             </div>
                                         </div>
+)}
 
                                         <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                                 title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
@@ -887,18 +940,18 @@
                                             <tr>
                                                 <td>Kraften på gasen</td>
                                                 <td style={{ color: '#2563c9', fontWeight: 600 }}>
-                                                    {isSpraying && !isDocked ? `${F_SPRAY} N` : '0'}
+                                                    {isSpraying && !isDocked ? `${F_SPRAY} N` : '0 N'}
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Motkraften på astronauten</td>
                                                 <td style={{ color: '#0d9488', fontWeight: 600 }}>
-                                                    {isSpraying && !isDocked ? `${F_SPRAY} N` : '0'}
+                                                    {isSpraying && !isDocked ? `${F_SPRAY} N` : '0 N'}
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Astronautens acceleration</td>
-                                                <td>{isSpraying && !isDocked ? `${fmt(A_SPRAY, 2)} m/s²` : '0'}</td>
+                                                <td>{isSpraying && !isDocked ? `${fmt(A_SPRAY, 2)} m/s²` : '0 m/s²'}</td>
                                             </tr>
                                             <tr>
                                                 <td>Astronautens fart</td>
@@ -919,16 +972,22 @@
                                         Så hänger det ihop
                                     </h3>
                                     <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                        Astronauten (med dräkt och släckare, <em>m</em> = 100 kg) trycker ut gasen med
-                                        kraften 50 N. Enligt Newtons tredje lag trycker gasen då tillbaka på astronauten
-                                        med en lika stor, motriktad kraft — det ger accelerationen
-                                        {' '}<em>a</em> = <em>F</em> / <em>m</em> = 0,50 m/s². När sprutandet upphör är
-                                        kraften noll och astronauten glider vidare med konstant fart (Newtons första lag)
-                                        — i rymden finns ingen friktion som bromsar.
+                                        Astronauten har massan <em>m</em> = 100 kg med dräkt och släckare och trycker ut
+                                        gasen med kraften 50 N. Enligt Newtons tredje lag trycker gasen tillbaka med
+                                        lika stor kraft. Newtons andra lag ger accelerationen:
+                                    </p>
+                                    <div className="flex items-center gap-x-2 my-2" style={{ color: 'var(--lab-ink)', fontSize: 15 }}>
+                                        <em>a</em><span>=</span>
+                                        <Brak t={<em>F</em>} n={<em>m</em>} /><span>=</span>
+                                        <Brak t="50 N" n="100 kg" /><span>= 0,50 m/s²</span>
+                                    </div>
+                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        När släckaren slutar spruta är kraften noll. Då fortsätter astronauten med
+                                        konstant fart (Newtons första lag), eftersom inget i rymden bromsar.
                                     </p>
                                     <p className="text-sm mt-2 pt-2" style={{ color: 'var(--lab-ink-soft)', borderTop: '1px solid var(--lab-line)' }}>
-                                        Att brandsläckaren dessutom är knäpptyst här är också fysik: ljud är tryckvågor
-                                        i ett medium, och i vakuumet mellan stjärnorna finns inget som kan bära dem.
+                                        Brandsläckaren hörs inte. Ljud är tryckvågor i till exempel luft, och i rymden
+                                        finns nästan inget som kan föra ljudet vidare.
                                     </p>
                                 </div>
                             </div>
@@ -939,26 +998,27 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kraft och motkraft</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Mot varje kraft på ett föremål verkar en lika stor, men motsatt riktad, kraft av
-                                    samma sort på ett <em>annat</em> föremål. Krafterna är alltid exakt lika stora —
-                                    även när det ena föremålet är ett gasmoln och det andra en astronaut.
+                                    Krafter uppträder alltid i par. Om A påverkar B med en kraft, påverkar B samtidigt A
+                                    med en lika stor, motsatt riktad kraft av samma sort. Det gäller även när A är en
+                                    astronaut och B är ett moln av gas.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Raketprincipen</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    I tomma rymden finns inget att ta spjärn mot — att vifta med armarna hjälper inte.
-                                    Det enda sättet att ändra sin rörelse är att kasta ut massa åt motsatt håll.
-                                    Brandsläckaren är i praktiken en liten raketmotor, och en riktig raket fungerar
-                                    likadant: den skjuter gas nedåt och puttas själv uppåt.
+                                    I rymden finns inget att trycka ifrån mot, så det hjälper inte att vifta med armarna.
+                                    Man måste kasta iväg något åt motsatt håll. Brandsläckaren är en liten
+                                    raketmotor. En riktig raket fungerar likadant: den trycker gas nedåt, och gasen
+                                    trycker raketen uppåt.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Motkrafter är inte jämviktskrafter</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Kraft och motkraft verkar på <em>två olika</em> föremål och kan därför aldrig
-                                    ta ut varandra. Jämviktskrafter (som tyngdkraft och normalkraft på en vikt)
-                                    verkar däremot på <em>samma</em> föremål — det är två helt olika begrepp.
+                                    Kraft och motkraft verkar på <em>två olika</em> föremål och tar därför aldrig ut
+                                    varandra. Jämviktskrafter verkar på <em>samma</em> föremål. Ett exempel är en vikt
+                                    på ett bord: jorden drar vikten nedåt med tyngdkraften, och bordet trycker den
+                                    uppåt med normalkraften.
                                 </p>
                             </div>
                         </div>
@@ -968,16 +1028,16 @@
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Den tunga satelliten knuffar hårdare än astronauten.”</strong> Nej — vid
-                                    en krock är krafterna exakt lika stora åt båda håll. Men effekten skiljer:
-                                    astronauten, med sin lilla massa, studsar iväg medan den tio gånger tyngre
-                                    satelliten bara sätts i långsam drift. Prova i spelläget!</li>
+                                <li><strong>”Satelliten har störst massa, så den knuffar hårdare än astronauten.”</strong>
+                                    {' '}Nej, vid en krock är krafterna lika stora. Men accelerationerna är olika.
+                                    Satelliten har tio gånger så stor massa som astronauten. Därför studsar astronauten
+                                    iväg, medan satelliten bara börjar röra sig långsamt. Prova i spelläget!</li>
                                 <li><strong>”Gasen har inget att trycka mot i vakuum, så släckaren borde inte
-                                    fungera.”</strong> Nej — kraftparet uppstår <em>mellan astronauten och gasen</em>.
-                                    Något yttre ”mothåll” behövs inte, vilket är precis därför raketer fungerar i rymden.</li>
-                                <li><strong>”När astronauten slutar spruta stannar hen.”</strong> Nej — utan kraft
-                                    fortsätter rörelsen med konstant fart (Newtons första lag). Vill du stanna måste
-                                    du spruta gas i färdriktningen.</li>
+                                    fungera.”</strong> Jo, för krafterna verkar <em>mellan astronauten och gasen</em>.
+                                    Det behövs inget annat att trycka mot. Därför fungerar raketer i rymden.</li>
+                                <li><strong>”När astronauten slutar spruta stannar astronauten.”</strong> Nej, utan
+                                    kraft fortsätter rörelsen med konstant fart (Newtons första lag). För att stanna
+                                    måste astronauten spruta gas framåt, i färdriktningen.</li>
                             </ul>
                         </details>
                     </div>

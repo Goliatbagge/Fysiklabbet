@@ -84,6 +84,10 @@
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* Fullskärm på bred skärm: scenen slutar där verktygsrutan börjar */
+        @media (min-width: 900px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen):has(.scene-toggles) > svg { width: calc(100% - 236px); }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -445,7 +449,7 @@
         const COL = {
             ink:   '#0f1620',
             soft:  'rgba(15,22,32,0.7)',
-            tyngd: '#2563c9',
+            tyngd: '#c0392b',
             tp:    '#2e9e4f',
             linje: '#334155',
             matt:  '#0f766e',
@@ -545,7 +549,7 @@
         })();
 
         // Skivan med hål, inritade linjer och tyngdpunkt. T: cm → skärm.
-        const Skiva = ({ form, T, linjer, visaTp, onHal, aktivtHal, klippId, onDown, tilt }) => {
+        const Skiva = ({ smal, form, T, linjer, visaTp, onHal, aktivtHal, klippId, onDown, tilt }) => {
             const d = sti(form.pts, T);
             const C = T([form.g.cx, form.g.cy]);
             return (
@@ -572,8 +576,8 @@
                         const p = T(h);
                         return (
                             <g key={i} style={{ cursor: onHal ? 'pointer' : 'default' }} onClick={onHal ? () => onHal(i) : undefined}>
-                                <circle cx={p[0]} cy={p[1]} r="11" fill="transparent" />
-                                <circle cx={p[0]} cy={p[1]} r="4.2" fill="#3b2a17" stroke="#8a6a3a" strokeWidth="1" opacity={i === aktivtHal ? 0 : 1} />
+                                <circle cx={p[0]} cy={p[1]} r={smal ? 26 : 11} fill="transparent" />
+                                <circle cx={p[0]} cy={p[1]} r={smal ? 6 : 4.2} fill="#3b2a17" stroke="#8a6a3a" strokeWidth="1" opacity={i === aktivtHal ? 0 : 1} />
                             </g>
                         );
                     })}
@@ -586,16 +590,18 @@
         //  SCENEN
         // ════════════════════════════════════════════════════════
         const Scen = (p) => {
-            const { lage, form, st, linjer, visaTp, svgRef } = p;
+            const { lage, smal, svgRef } = p;
+            // på telefon: bara tavlan, med avläsningen under i större text
+            const V = smal ? [10, 10, 690, 880] : [0, 0, VB_W, VB_H];
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+                <svg ref={svgRef} viewBox={V.join(' ')} preserveAspectRatio="xMidYMid meet" role="img"
                      aria-label="En skiva av papp hänger i en spik på en korktavla, med ett lod i samma spik. När skivan stannat ritas lodets snöre av på skivan. Två sådana linjer från olika hål korsar varandra i tyngdpunkten.">
                     <defs>
                         <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
                         </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
+                    <rect x={V[0]} y={V[1]} width={V[2]} height={V[3]} fill="url(#vagg)" />
                     <g fontFamily="Poppins, sans-serif">
                         <Korktavla />
                         {lage === 'hang' && <HangVy {...p} />}
@@ -607,7 +613,16 @@
             );
         };
 
-        const HangVy = ({ form, st, linjer, visaTp, svgRef, setHall, haller, onHal, dolj }) => {
+        // Avläsningen på telefon: rader under tavlan
+        const Rader = ({ rader }) => (
+            <g fontSize="25">
+                {rader.map((r, i) => <text key={i} x="24" y={676 + i * 34} fontWeight={r.fet ? 600 : 400} fill={r.farg || COL.ink}>{r.t}</text>)}
+            </g>
+        );
+        const FGl = () => <tspan><tspan fontStyle="italic">F</tspan><tspan fontSize="17" dy="6">G</tspan><tspan dy="-6">{'\u200b'}</tspan></tspan>;
+        const LGl = () => <tspan><tspan fontStyle="italic">l</tspan><tspan fontSize="17" dy="6">G</tspan><tspan dy="-6">{'\u200b'}</tspan></tspan>;
+
+        const HangVy = ({ smal, form, st, linjer, visaTp, svgRef, setHall, haller, onHal, dolj }) => {
             const vila = M.iVila(st, form);
             const T = hangd(form, st);
             const SP = spik(form, st.hal);
@@ -631,7 +646,7 @@
             };
             return (
                 <g>
-                    <Skiva form={form} T={T} linjer={linjer} visaTp={visaTp} onHal={dolj ? null : onHal} aktivtHal={st.hal} klippId="klippHang" onDown={dolj ? null : dra} />
+                    <Skiva smal={smal} form={form} T={T} linjer={linjer} visaTp={visaTp} onHal={dolj ? null : onHal} aktivtHal={st.hal} klippId="klippHang" onDown={dolj ? null : dra} />
                     {/* lodet i samma spik */}
                     <line x1={SP[0]} y1={SP[1]} x2={SP[0]} y2={LOD_Y - 26} stroke="#4b5563" strokeWidth="1.4" />
                     <path d={`M ${SP[0] - 8} ${LOD_Y - 26} L ${SP[0] + 8} ${LOD_Y - 26} L ${SP[0]} ${LOD_Y} Z`} fill="#6b7280" stroke="#374151" strokeWidth="1.2" strokeLinejoin="round" />
@@ -643,20 +658,32 @@
                         <g style={{ pointerEvents: 'none' }}>
                             <line x1={C[0]} y1={C[1]} x2={C[0]} y2={yMatt + 10} stroke={COL.tp} strokeWidth="1.6" strokeDasharray="6 4" />
                             <Pil x1={C[0]} y1={C[1]} x2={C[0]} y2={C[1] + 64} color={COL.tyngd} width={4} edge />
-                            <Bet x={C[0] + (lG >= 0 ? 10 : -10)} y={C[1] + 58} sym="F" idx="G" color={COL.tyngd} size={17} anchor={lG >= 0 ? 'start' : 'end'} />
+                            <Bet x={C[0] + (lG >= 0 ? 10 : -10)} y={C[1] + 58} sym="F" idx="G" color={COL.tyngd} size={smal ? 28 : 17} anchor={lG >= 0 ? 'start' : 'end'} />
                             {Math.abs(lG) > 0.5 && (
                                 <g>
                                     <line x1={SP[0]} y1={yMatt} x2={C[0]} y2={yMatt} stroke={COL.matt} strokeWidth="1.6" />
                                     <path d={`M ${SP[0]} ${yMatt} l ${lG > 0 ? 8 : -8} -4 l 0 8 Z M ${C[0]} ${yMatt} l ${lG > 0 ? -8 : 8} -4 l 0 8 Z`} fill={COL.matt} />
-                                    <text x={C[0] + (lG > 0 ? 10 : -10)} y={yMatt + 5} textAnchor={lG > 0 ? 'start' : 'end'} fontSize="14" fill={COL.matt}>
-                                        <tspan fontStyle="italic">l</tspan><tspan fontSize="10" dy="3">G</tspan><tspan dy="-3"> = {fmt(Math.abs(lG), 1)}{NB}cm</tspan>
+                                    <text x={C[0] + (lG > 0 ? 10 : -10)} y={yMatt + (smal ? 8 : 5)} textAnchor={lG > 0 ? 'start' : 'end'} fontSize={smal ? 28 : 14} fill={COL.matt}>
+                                        <tspan fontStyle="italic">l</tspan><tspan fontSize={smal ? 19 : 10} dy={smal ? 6 : 3}>G</tspan>{!smal && <tspan dy="-3"> = {fmt(Math.abs(lG), 1)}{NB}cm</tspan>}
                                     </text>
                                 </g>
                             )}
                         </g>
                     )}
                     {/* avläsningen */}
-                    <g transform="translate(0 70)" fontSize="15" fill={COL.ink}>
+                    {smal ? (
+                        <Rader rader={[
+                            { t: <tspan><tspan fontWeight="600">{form.namn}</tspan>, {fmt(form.massa, 0)}{NB}g, <FGl /> = {fmt(FG, 2)}{NB}N</tspan> },
+                            { t: visaTp ? <tspan><tspan fontStyle="italic">M</tspan> = <FGl /> · <LGl />, <LGl /> = {fmt(Math.abs(lG), 1)}{NB}cm</tspan> : 'Tyngdpunkten är dold.', farg: visaTp ? COL.ink : COL.soft },
+                            ...(visaTp ? [{ t: vila ? <tspan><tspan fontStyle="italic">M</tspan> = 0, skivan hänger still</tspan>
+                                : <tspan><tspan fontStyle="italic">M</tspan> = {fmt(FG * Math.abs(lG) / 100 * 1000, 0)}{NB}mNm {lG > 0 ? 'medurs' : 'moturs'}</tspan> }] : []),
+                            { t: 'Inritade linjer: ' + linjer.length, fet: true },
+                            ...(!vila ? [{ t: 'Skivan svänger fortfarande …', farg: COL.fel }]
+                                : linjer.length >= 2 ? [{ t: 'Linjerna korsas i tyngdpunkten.', farg: COL.tp, fet: true }]
+                                : radbryt(linjer.length === 0 ? 'Skivan hänger still. Rita av lodets snöre.' : 'Häng skivan i ett annat hål (tryck på hålet) och rita igen.', 46).map((t) => ({ t, farg: COL.soft }))),
+                            { t: 'Dra i skivan för att vrida den.', farg: COL.soft },
+                        ]} />
+                    ) : <g transform="translate(0 70)" fontSize="15" fill={COL.ink}>
                         <text x="712" y="70" fontSize="14" fontWeight="600">{form.namn}</text>
                         <text x="712" y="96">massa {fmt(form.massa, 0)}{NB}g</text>
                         <text x="712" y="122"><tspan fontStyle="italic">F</tspan><tspan fontSize="11" dy="4">G</tspan><tspan dy="-4"> = {fmt(FG, 2)}{NB}N</tspan></text>
@@ -679,13 +706,13 @@
                         {!vila && <text x="712" y="366" fontSize="13" fill={COL.fel}>Skivan svänger fortfarande …</text>}
                         <text x="712" y="400" fontSize="13" fill={COL.soft}>Dra i skivan för att vrida den</text>
                         <text x="712" y="418" fontSize="13" fill={COL.soft}>och släpp den sedan.</text>
-                    </g>
+                    </g>}
                 </g>
             );
         };
 
         // Nålspetsen: skivan sedd uppifrån, liggande på en nål.
-        const NalVy = ({ form, linjer, visaTp, nal, setNal, svgRef }) => {
+        const NalVy = ({ smal, form, linjer, visaTp, nal, setNal, svgRef }) => {
             const T0 = plant(form);
             const C = [form.g.cx, form.g.cy];
             const inne = nal && M.inuti(form.pts, nal[0], nal[1]);
@@ -720,7 +747,7 @@
                 <g>
                     <rect x="34" y="34" width="642" height="592" fill="transparent" onPointerDown={dra} style={{ cursor: 'crosshair' }} />
                     <g style={{ pointerEvents: 'none' }}>
-                        <Skiva form={form} T={T} linjer={linjer} visaTp={visaTp} aktivtHal={-1} klippId="klippNal" tilt={beta > 0} />
+                        <Skiva smal={smal} form={form} T={T} linjer={linjer} visaTp={visaTp} aktivtHal={-1} klippId="klippNal" tilt={beta > 0} />
                     </g>
                     {nP && (
                         <g style={{ pointerEvents: 'none' }}>
@@ -732,20 +759,27 @@
                             })()}
                         </g>
                     )}
-                    <g transform="translate(0 70)" fontSize="15" fill={COL.ink}>
+                    {smal ? (
+                        <Rader rader={[
+                            { t: 'Nålspetsen, sedd uppifrån', fet: true },
+                            ...radbryt(text, 46).map((t) => ({ t, farg })),
+                            ...(nal && inne && !balans && visaTp ? [{ t: `Nålen står ${fmt(avst, 1)}${NB}cm från tyngdpunkten.`, farg: COL.soft }] : []),
+                            ...(!nal || balans ? radbryt('Står nålen rakt under tyngdpunkten går lodlinjen genom stödpunkten och skivan balanserar.', 46).map((t) => ({ t, farg: COL.soft })) : []),
+                        ]} />
+                    ) : <g transform="translate(0 70)" fontSize="15" fill={COL.ink}>
                         <text x="712" y="70" fontSize="14" fontWeight="600">Nålspetsen, sedd uppifrån</text>
                         {radbryt(text, 34).map((r, i) => <text key={i} x="712" y={100 + i * 18} fontSize="13" fill={farg} fontWeight="600">{r}</text>)}
                         {nal && inne && !balans && visaTp && <text x="712" y="176" fontSize="13" fill={COL.soft}>Nålen står {fmt(avst, 1)}{NB}cm från tyngdpunkten.</text>}
                         <text x="712" y="210" fontSize="13" fill={COL.soft}>Står nålen rakt under tyngdpunkten</text>
                         <text x="712" y="228" fontSize="13" fill={COL.soft}>går lodlinjen genom stödpunkten</text>
                         <text x="712" y="246" fontSize="13" fill={COL.soft}>och skivan balanserar.</text>
-                    </g>
+                    </g>}
                 </g>
             );
         };
 
         // Gissa: skivan ligger plant, eleven klickar där tyngdpunkten ligger.
-        const GissaVy = ({ form, gissning, setGissning, svgRef, dolj }) => {
+        const GissaVy = ({ smal, form, gissning, setGissning, svgRef, dolj }) => {
             const T = plant(form);
             const klick = (e) => {
                 if (!dolj) return;
@@ -758,20 +792,26 @@
                 <g>
                     <rect x="34" y="34" width="642" height="592" fill="transparent" onPointerDown={klick} style={{ cursor: 'crosshair' }} />
                     <g style={{ pointerEvents: 'none' }}>
-                        <Skiva form={form} T={T} linjer={[]} visaTp={false} aktivtHal={-1} klippId="klippGissa" />
+                        <Skiva smal={smal} form={form} T={T} linjer={[]} visaTp={false} aktivtHal={-1} klippId="klippGissa" />
                         {g && <g><line x1={g[0] - 9} y1={g[1]} x2={g[0] + 9} y2={g[1]} stroke={COL.fel} strokeWidth="2.4" /><line x1={g[0]} y1={g[1] - 9} x2={g[0]} y2={g[1] + 9} stroke={COL.fel} strokeWidth="2.4" /></g>}
                     </g>
-                    <g transform="translate(0 70)" fontSize="13" fill={COL.soft}>
+                    {smal ? (
+                        <Rader rader={[
+                            { t: 'Var ligger tyngdpunkten?', fet: true },
+                            { t: 'Tryck där du tror att den ligger.', farg: COL.soft },
+                            { t: 'Sedan hängs skivan upp i två hål.', farg: COL.soft },
+                        ]} />
+                    ) : <g transform="translate(0 70)" fontSize="13" fill={COL.soft}>
                         <text x="712" y="70" fontSize="14" fontWeight="600" fill={COL.ink}>Var ligger tyngdpunkten?</text>
                         <text x="712" y="98">Klicka där du tror att den ligger.</text>
                         <text x="712" y="116">Sedan hängs skivan upp i två hål.</text>
-                    </g>
+                    </g>}
                 </g>
             );
         };
 
         // Rita en egen form: klicka ut hörnen.
-        const RitaVy = ({ ritPts, setRitPts, svgRef }) => {
+        const RitaVy = ({ smal, ritPts, setRitPts, svgRef }) => {
             const x0 = PLAN[0] - RUTA / 2 * SKP, y0 = PLAN[1] - RUTA / 2 * SKP;
             const T = (p) => [x0 + p[0] * SKP, y0 + p[1] * SKP];
             const klick = (e) => {
@@ -793,13 +833,21 @@
                         {ritPts.length > 1 && <polyline points={ritPts.map((p) => T(p).join(',')).join(' ')} fill="none" stroke="#8a6a3a" strokeWidth="2" strokeLinejoin="round" />}
                         {ritPts.map((p, i) => { const q = T(p); return <circle key={i} cx={q[0]} cy={q[1]} r={i === 0 ? 5.5 : 4} fill={i === 0 ? COL.tp : '#8a6a3a'} />; })}
                     </g>
-                    <g transform="translate(0 70)" fontSize="13" fill={COL.soft}>
+                    {smal ? (
+                        <Rader rader={[
+                            { t: 'Rita en egen form', fet: true },
+                            { t: 'Tryck ut hörnen i ordning runt formen.', farg: COL.soft },
+                            { t: `Rutorna är 5${NB}cm.`, farg: COL.soft },
+                            { t: 'Tryck på Klar när du är färdig.', farg: COL.soft },
+                            { t: 'Hörn: ' + ritPts.length },
+                        ]} />
+                    ) : <g transform="translate(0 70)" fontSize="13" fill={COL.soft}>
                         <text x="712" y="70" fontSize="14" fontWeight="600" fill={COL.ink}>Rita en egen form</text>
                         <text x="712" y="98">Klicka ut hörnen i ordning runt</text>
                         <text x="712" y="116">formen. Rutorna är 5{NB}cm.</text>
                         <text x="712" y="144">Tryck på Klar när du är färdig.</text>
                         <text x="712" y="172">Hörn: {ritPts.length}</text>
-                    </g>
+                    </g>}
                 </g>
             );
         };
@@ -919,6 +967,13 @@
             const [ritFel, setRitFel] = useState('');
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
             const [, setFrame] = useState(0);
             const [gissa, setGissa] = useState(null);       // { steg: 'klicka' | 'visar' | 'klar' }
             const [gissning, setGissning] = useState(null);
@@ -1093,7 +1148,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Tyngdpunkt och lodlinje
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.3">Fysik nivå 2</a> / Tyngdpunkt och lodlinje
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Tyngdpunkt och lodlinje</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1106,7 +1161,7 @@
                         <main className="flex flex-col lg:flex-row gap-6">
                             <div className="lg:w-2/3 xl:w-3/4 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scen lage={lage} form={form} st={st.current} linjer={linjer} visaTp={visaTp} svgRef={svgRef}
+                                    <Scen lage={lage} smal={smal} form={form} st={st.current} linjer={linjer} visaTp={visaTp} svgRef={svgRef}
                                           setHall={setHall} onHal={(i) => { sekvens.current++; hangUpp(form, i); }} dolj={dolj || (gissa && gissa.steg === 'visar')}
                                           nal={nal} setNal={setNal} gissning={gissning} setGissning={setGissning} ritPts={ritPts} setRitPts={setRitPts} />
                                     {sceneToggles()}
@@ -1124,7 +1179,7 @@
                                 </div>
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Skivan är av jämntjock papp, så tyngdpunkten ligger i formens geometriska mittpunkt. Klicka på ett hål för att
-                                    hänga skivan där. När tyngdpunkten (grön prick) visas ritas tyngdkraften ut som en blå pil från den, och hävarmen
+                                    hänga skivan där. När tyngdpunkten (grön prick) visas ritas tyngdkraften ut som en röd pil från den, och hävarmen
                                     som en måttlinje mellan lodets snöre och lodlinjen genom tyngdpunkten. Spiken påverkar också skivan med en kraft,
                                     men den angriper i vridningspunkten och har därför ingen hävarm och inget kraftmoment.
                                 </p>

@@ -66,6 +66,15 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
+        /* Scen och panel sida vid sida; försöken och gissa-läget under scenen */
+        .sim-rutnat { display: flex; flex-direction: column; gap: 20px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
+
         /* Scenen: en svg med egen proportion (1000 × 660). Mobilen (sektion 8 i
            styles-laborans-sim.css) dockar verktygen under den. */
         .scene-wrap {
@@ -83,7 +92,13 @@
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
-        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; }
+        /* På telefonen är energivågen och diagrammet en egen svg under kalorimetern.
+           I fullskärm ligger den efter verktygen tills försöket har startat. */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap > svg.scen-energi { position: static !important; order: 1 !important; }
+            body.lab-sim .scene-wrap > svg.scen-energi.fore { order: 9 !important; }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -154,7 +169,7 @@
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
             font-size: 13px; font-weight: 600; color: var(--lab-ink, #0f1620); line-height: 1.25;
         }
-        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; color: var(--lab-ink-soft, #3a4151); }
+        .forsok .sub { display: block; font-size: 11.5px; font-weight: 400; opacity: 0.85; }
         .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
         .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -293,7 +308,7 @@
     const VATTEN = { c_fast: 2200, c_flyt: 4180, ls: 334000 };
     const METALLER = {
         aluminium: { namn: 'Aluminium', c: 900 },
-        jarn:      { namn: 'Järn',      c: 460 },
+        jarn:      { namn: 'Järn',      c: 450 },
         koppar:    { namn: 'Koppar',    c: 390 },
         tenn:      { namn: 'Tenn',      c: 230 },
         bly:       { namn: 'Bly',       c: 130 },
@@ -576,7 +591,7 @@
             </g>
         );
         // En digital termometer: displayen och givaren.
-        const Termometer = ({ x, y, T, dolj, langd = 210, etikett }) => (
+        const Termometer = ({ x, y, T, dolj, fz, langd = 210, etikett }) => (
             <g>
                 <line x1={x} y1={y + 38} x2={x} y2={y + 38 + langd} stroke="#4b5563" strokeWidth="4" strokeLinecap="butt" />
                 <line x1={x} y1={y + 38 + langd - 14} x2={x} y2={y + 38 + langd} stroke="#9ca3af" strokeWidth="4" />
@@ -585,12 +600,16 @@
                 <text x={x + 33} y={y + 25} textAnchor="end" fontSize="16" fontWeight="700" fill="#0f1620" style={{ fontVariantNumeric: 'tabular-nums' }}>
                     {dolj ? '? °C' : `${fmt(T, 1)} °C`}
                 </text>
-                {etikett && <text x={x} y={y - 8} textAnchor="middle" fontSize="13" fill={COL.soft}>{etikett}</text>}
+                {etikett && <text x={x} y={y - 8} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>{etikett}</text>}
             </g>
         );
 
         const Scen = (p) => {
-            const { lage, cfg, st, fas, hall, t, hist, dryck, enh, flyg, nu, dolj, doljMetall, okand, ideal, forlust, ror } = p;
+            const { smal, helskarm, lage, cfg, st, fas, hall, t, hist, dryck, enh, flyg, nu, dolj, doljMetall, okand, ideal, forlust, ror } = p;
+            const fz = (n) => (smal ? Math.max(15, n + 1) : n);
+            // telefonens mått: energivågen och diagrammet ligger under kalorimetern
+            const S = smal ? { x0: 14, x1: 166, botten: 236, s: 11, gap: 2, per: 5, rubrik: 30 } : { ...ST, rubrik: 92 };
+            const D = smal ? { x0: 214, x1: 414, y0: 236, y1: 74 } : G;
             const A = st.A, B = st.B;
             const TA = M.temp(A), TB = M.temp(B);
             const smaltA = lage === 'is' ? M.smalt(A) : 0;
@@ -623,8 +642,8 @@
                                 {[0.25, 0.5, 0.75].map((f) => <line key={f} x1="0" y1={bh * f} x2="14" y2={bh * f} stroke="#5b7a99" strokeWidth="1.2" />)}
                             </g>
                         )}
-                        {fas === 'fore' && <Termometer x={106} y={250} T={TA} langd={150} etikett="varmt vatten" />}
-                        {fas === 'fore' && <text x="106" y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>{kg(A.m)} kg</text>}
+                        {fas === 'fore' && <Termometer fz={fz} x={106} y={250} T={TA} langd={150} etikett="varmt vatten" />}
+                        {fas === 'fore' && <text x="106" y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>{kg(A.m)} kg</text>}
                     </g>
                 );
             } else if (lage === 'metall') {
@@ -647,8 +666,8 @@
                             return <circle key={i} cx={64 + i * 26} cy={536 - fase * 80} r={2 + fase * 3} fill="none" stroke="rgba(255,255,255,0.85)" strokeWidth="1.3" />;
                         })}
                         <rect x="40" y="546" width="156" height="14" rx="3" fill="#374151" />
-                        <text x="118" y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>kokande vatten, 100 °C</text>
-                        {fas === 'fore' && <text x="118" y="410" textAnchor="middle" fontSize="13" fill={COL.soft}>{doljMetall ? 'okänd metall' : M.METALLER[A.typ].namn.toLowerCase()}, {kg(A.m)} kg</text>}
+                        <text x="118" y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>kokande vatten, 100 °C</text>
+                        {fas === 'fore' && <text x="118" y="410" textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>{doljMetall ? 'okänd metall' : M.METALLER[A.typ].namn.toLowerCase()}, {kg(A.m)} kg</text>}
                     </g>
                 );
             } else {
@@ -670,9 +689,9 @@
                 kalla = (
                     <g>
                         <path d="M 52 520 Q 120 576 188 520 Z" fill="#dbe4ec" stroke="#6f93b8" strokeWidth="2" />
-                        {fas === 'fore' && <text x="120" y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>is, {kg(A.m)} kg, {fmt(A.T0, 0)} °C</text>}
-                        {fas !== 'fore' && kvar > 0.002 && <text x="120" y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>is kvar: {kg(A.m * kvar)} kg</text>}
-                        {fas !== 'fore' && kvar <= 0.002 && <text x="120" y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>all is har smält</text>}
+                        {fas === 'fore' && <text x="120" y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>is, {kg(A.m)} kg, {fmt(A.T0, 0)} °C</text>}
+                        {fas !== 'fore' && kvar > 0.002 && <text x="120" y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>is kvar: {kg(A.m * kvar)} kg</text>}
+                        {fas !== 'fore' && kvar <= 0.002 && <text x="120" y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>all is har smält</text>}
                     </g>
                 );
             }
@@ -688,52 +707,43 @@
                     kum += Math.abs(ps.E) / enhet;
                     const hela = Math.floor(kum + 1e-9);
                     for (; lagd < hela; lagd++) {
-                        const k = lagd % ST.per, r = Math.floor(lagd / ST.per);
-                        ut.push(<rect key={`${ps.k}${lagd}`} x={x0 + k * (ST.s + ST.gap)} y={ST.botten - (r + 1) * (ST.s + ST.gap)} width={ST.s} height={ST.s} rx="2.5" fill={ps.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" />);
+                        const k = lagd % S.per, r = Math.floor(lagd / S.per);
+                        ut.push(<rect key={`${ps.k}${lagd}`} x={x0 + k * (S.s + S.gap)} y={S.botten - (r + 1) * (S.s + S.gap)} width={S.s} height={S.s} rx="2.5" fill={ps.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" />);
                     }
                 });
                 // den påbörjade brickan
                 const rest = kum - lagd;
                 if (rest > 0.02 && poster.length) {
-                    const k = lagd % ST.per, r = Math.floor(lagd / ST.per);
-                    ut.push(<rect key="rest" x={x0 + k * (ST.s + ST.gap)} y={ST.botten - r * (ST.s + ST.gap) - ST.gap - ST.s * rest} width={ST.s} height={ST.s * rest} rx="1.5" fill={poster[poster.length - 1].farg} opacity="0.7" />);
+                    const k = lagd % S.per, r = Math.floor(lagd / S.per);
+                    ut.push(<rect key="rest" x={x0 + k * (S.s + S.gap)} y={S.botten - r * (S.s + S.gap) - S.gap - S.s * rest} width={S.s} height={S.s * rest} rx="1.5" fill={poster[poster.length - 1].farg} opacity="0.7" />);
                 }
                 return ut;
             };
-            const bredd = ST.per * (ST.s + ST.gap) - ST.gap;
-            const xL = ST.x0, xR = ST.x1 - bredd;
+            const bredd = S.per * (S.s + S.gap) - S.gap;
+            const xL = S.x0, xR = S.x1 - bredd;
             const Eavg = avg.reduce((s, x) => s - x.E, 0), Eupp = upp.reduce((s, x) => s + x.E, 0);
-            const topp = ST.botten - Math.ceil(Eavg / enhet / ST.per) * (ST.s + ST.gap);
+            const topp = S.botten - Math.ceil(Eavg / enhet / S.per) * (S.s + S.gap);
 
             // ── T–t-diagrammet ──
             const { tMax, Tlo, Thi } = p.skala;
-            const tx = (tt) => G.x0 + (G.x1 - G.x0) * Math.min(1, tt / tMax);
-            const ty = (T) => G.y0 - (G.y0 - G.y1) * (T - Tlo) / (Thi - Tlo);
+            const tx = (tt) => D.x0 + (D.x1 - D.x0) * Math.min(1, tt / tMax);
+            const ty = (T) => D.y0 - (D.y0 - D.y1) * (T - Tlo) / (Thi - Tlo);
             const linje = (k) => hist.map((h, i) => `${i ? 'L' : 'M'} ${tx(h.t).toFixed(1)} ${ty(h[k]).toFixed(1)}`).join(' ');
             const steg = (Thi - Tlo) > 60 ? 20 : 10;
             const tick = [];
             for (let T = Math.ceil(Tlo / steg) * steg; T <= Thi; T += steg) tick.push(T);
-            const tSteg = tMax > 120 ? 60 : tMax > 50 ? 20 : 10;
+            const tSteg = tMax > 240 ? 60 : tMax > 120 ? 30 : tMax > 50 ? 20 : tMax > 25 ? 10 : 5;
             const tTick = [];
-            for (let tt = tSteg; tt < tMax; tt += tSteg) tTick.push(tt);
+            for (let tt = tSteg; tt < tMax * 0.92; tt += tSteg) tTick.push(tt);
             const fargA = lage === 'is' ? COL.smalt : lage === 'metall' ? COL.metall : COL.varm;
             const fargB = lage === 'is' ? COL.varm : COL.kall;
             const nn = namn(lage);
             if (lage === 'is' && smaltA > 0.999) nn.A = 'smältvattnet';
 
-            return (
-                <svg ref={p.svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
-                     aria-label="En kalorimeter på en labbänk med termometer och omrörare. Bredvid står staplar med joulebrickor för den avgivna och den upptagna energin, och ett diagram över de två temperaturerna.">
-                    <defs>
-                        <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
-                        </linearGradient>
-                        <pattern id="frigolit" width="10" height="10" patternUnits="userSpaceOnUse">
-                            <rect width="10" height="10" fill="#f4f1ea" />
-                            <circle cx="3" cy="3" r="2.2" fill="#e6e1d6" /><circle cx="8" cy="7" r="2" fill="#ebe6dc" />
-                        </pattern>
-                    </defs>
-                    <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
+            const L = smal ? { x: 14, y: 336, hoger: 430 } : { x: D.x0, y: D.y0 + 56, hoger: D.x1 + 8 };   // förklaringen och energiposterna
+            const rader = (lage === 'is' ? 4 : 2) + (forlust ? 2 : 0);
+            const apparat = (
+                <React.Fragment>
                     <rect x="20" y={BANK} width="440" height="14" fill="#cbb48c" stroke="#8a6230" strokeWidth="1" />
                     <g fontFamily="Poppins, sans-serif">
                         {kalla}
@@ -753,75 +763,115 @@
                             <ellipse cx={INRE.x + 22} cy={INRE.b - 24} rx="18" ry="4" fill="none" stroke="#6b7280" strokeWidth="3" />
                             <circle cx={INRE.x + 22} cy={KOPP.y - 72} r="5" fill="#374151" />
                         </g>
-                        <Termometer x={INRE.x + INRE.w - 30} y={KOPP.y - 110} T={Tkopp} dolj={dolj} langd={INRE.b - KOPP.y + 50} />
-                        <text x={KOPP.x + KOPP.w / 2} y={BANK + 24} textAnchor="middle" fontSize="13" fill={COL.soft}>
-                            {forlust ? 'kalorimeter med värmeförluster' : 'idealisk kalorimeter'}
+                        <Termometer fz={fz} x={INRE.x + INRE.w - 30} y={KOPP.y - 110} T={Tkopp} dolj={dolj} langd={INRE.b - KOPP.y + 50} />
+                        <text x={KOPP.x + KOPP.w / 2} y={BANK + 31} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>
+                            {forlust ? 'med värmeförluster' : 'idealisk kalorimeter'}
                         </text>
-                        <text x={KOPP.x + KOPP.w / 2} y={BANK + 42} textAnchor="middle" fontSize="13" fill={COL.soft}>
+                        <text x={KOPP.x + KOPP.w / 2} y={BANK + (smal ? 51 : 49)} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>
                             {lage === 'vatten' ? 'kallt vatten' : 'vatten'}, {kg(B.m)} kg{fas === 'fore' ? `, ${fmt(B.T0, 0)} °C` : ''}
                         </text>
 
+                        {t > 0 && <text x={KOPP.x + KOPP.w / 2} y={smal ? 178 : 170} textAnchor="middle" fontSize={fz(14)} fill={COL.soft}><tspan fontStyle="italic">t</tspan> = {fmt(t, 0)} s{fas === 'klar' ? ', temperaturen har slutat ändras' : ''}</text>}
+                    </g>
+                </React.Fragment>
+            );
+            const energi = (
+                    <g fontFamily="Poppins, sans-serif">
                         {/* energivågen */}
-                        <text x={(ST.x0 + ST.x1) / 2} y="92" textAnchor="middle" fontSize="16" fontWeight="600" fill={COL.ink}>Energivågen</text>
-                        <line x1={xL - 6} y1={ST.botten + 2} x2={xR + bredd + 6} y2={ST.botten + 2} stroke={COL.ink} strokeWidth="1.6" />
+                        <text x={(S.x0 + S.x1) / 2} y={S.rubrik} textAnchor="middle" fontSize={fz(16)} fontWeight="600" fill={COL.ink}>Energivågen</text>
+                        <line x1={xL - 6} y1={S.botten + 2} x2={xR + bredd + 6} y2={S.botten + 2} stroke={COL.ink} strokeWidth="1.6" />
                         {stapel(avg, xL)}
                         {stapel(upp, xR)}
-                        {Eavg > enhet * 0.5 && <text x={(ST.x0 + ST.x1) / 2} y={Math.max(topp, 120) + 10} textAnchor="middle" fontSize="26" fontWeight="600" fill={COL.ink}>=</text>}
+                        {Eavg > enhet * 0.5 && <text x={(S.x0 + S.x1) / 2} y={Math.max(topp, S.rubrik + 28) + 10} textAnchor="middle" fontSize={fz(26)} fontWeight="600" fill={COL.ink}>=</text>}
                         {flyg.map((f) => {
                             const u = Math.min(1, (nu - f.t0) / 420);
-                            const x = xL + bredd / 2 + (xR - xL) * u - ST.s / 2;
-                            const y = f.y - Math.sin(Math.PI * u) * 50;
-                            return <rect key={f.id} x={x} y={y} width={ST.s} height={ST.s} rx="2.5" fill={f.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" opacity={1 - u * 0.4} />;
+                            const x = xL + bredd / 2 + (xR - xL) * u - S.s / 2;
+                            const y = S.botten - (ST.botten - f.y) * (S.s + S.gap) / (ST.s + ST.gap) - Math.sin(Math.PI * u) * 50;
+                            return <rect key={f.id} x={x} y={y} width={S.s} height={S.s} rx="2.5" fill={f.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" opacity={1 - u * 0.4} />;
                         })}
-                        <text x={xL + bredd / 2} y={ST.botten + 24} textAnchor="middle" fontSize="14" fontWeight="600" fill={COL.ink}>avgiven</text>
-                        <text x={xR + bredd / 2} y={ST.botten + 24} textAnchor="middle" fontSize="14" fontWeight="600" fill={COL.ink}>upptagen</text>
-                        <text x={xL + bredd / 2} y={ST.botten + 44} textAnchor="middle" fontSize="13" fill={COL.soft}>{fmtE(Eavg)}</text>
-                        <text x={xR + bredd / 2} y={ST.botten + 44} textAnchor="middle" fontSize="13" fill={COL.soft}>{fmtE(Eupp)}</text>
-                        <text x={(ST.x0 + ST.x1) / 2} y={ST.botten + 72} textAnchor="middle" fontSize="13" fill={COL.soft}>1 bricka = {fmtE(enhet)}</text>
+                        <text x={xL + bredd / 2} y={S.botten + 24} textAnchor="middle" fontSize={fz(14)} fontWeight="600" fill={COL.ink}>avgiven</text>
+                        <text x={xR + bredd / 2} y={S.botten + 24} textAnchor="middle" fontSize={fz(14)} fontWeight="600" fill={COL.ink}>upptagen</text>
+                        <text x={xL + bredd / 2} y={S.botten + 44} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>{fmtE(Eavg)}</text>
+                        <text x={xR + bredd / 2} y={S.botten + 44} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>{fmtE(Eupp)}</text>
+                        <text x={(S.x0 + S.x1) / 2} y={S.botten + 72} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>1 bricka = {fmtE(enhet)}</text>
 
                         {/* temperaturen över tid */}
-                        <text x={G.x0} y={G.y1 - 26} fontSize="15" fontWeight="600" fill={COL.ink}>Temperaturen över tid</text>
-                        <line x1={G.x0} y1={G.y0} x2={G.x1 + 6} y2={G.y0} stroke={COL.ink} strokeWidth="1.2" />
-                        <polygon points={`${G.x1 + 10},${G.y0} ${G.x1 + 2},${G.y0 - 4} ${G.x1 + 2},${G.y0 + 4}`} fill={COL.ink} />
-                        <line x1={G.x0} y1={G.y0} x2={G.x0} y2={G.y1 - 6} stroke={COL.ink} strokeWidth="1.2" />
-                        <polygon points={`${G.x0},${G.y1 - 10} ${G.x0 - 4},${G.y1 - 2} ${G.x0 + 4},${G.y1 - 2}`} fill={COL.ink} />
-                        <text x={G.x0 + 8} y={G.y1 - 2} fontSize="13" fill={COL.soft}><tspan fontStyle="italic">T</tspan> (°C)</text>
-                        <text x={G.x1} y={G.y0 + 34} textAnchor="end" fontSize="13" fill={COL.soft}><tspan fontStyle="italic">t</tspan> (s)</text>
+                        <text x={smal ? D.x0 - 26 : D.x0} y={smal ? S.rubrik : D.y1 - 26} fontSize={fz(15)} fontWeight="600" fill={COL.ink}>Temperaturen över tid</text>
+                        <line x1={D.x0} y1={D.y0} x2={D.x1 + 6} y2={D.y0} stroke={COL.ink} strokeWidth="1.2" />
+                        <polygon points={`${D.x1 + 10},${D.y0} ${D.x1 + 2},${D.y0 - 4} ${D.x1 + 2},${D.y0 + 4}`} fill={COL.ink} />
+                        <line x1={D.x0} y1={D.y0} x2={D.x0} y2={D.y1 - 6} stroke={COL.ink} strokeWidth="1.2" />
+                        <polygon points={`${D.x0},${D.y1 - 10} ${D.x0 - 4},${D.y1 - 2} ${D.x0 + 4},${D.y1 - 2}`} fill={COL.ink} />
+                        <text x={D.x0 + 9} y={D.y1 - 5} fontSize={fz(13)} fontStyle="italic" fill={COL.soft}>T</text>
+                        <text x={D.x0 - 9} y={D.y1 - (smal ? 20 : 15)} textAnchor="end" fontSize={fz(13)} fill={COL.soft}>°C</text>
+                        <text x={D.x1 + 9} y={D.y0 - 9} textAnchor="middle" fontSize={fz(13)} fontStyle="italic" fill={COL.soft}>t</text>
+                        <text x={D.x1 + 9} y={D.y0 + 18} textAnchor="middle" fontSize={fz(13)} fill={COL.soft}>s</text>
                         {tick.map((T) => (
                             <g key={T}>
-                                <line x1={G.x0 - 4} y1={ty(T)} x2={G.x0} y2={ty(T)} stroke={COL.ink} strokeWidth="1" />
-                                <text x={G.x0 - 7} y={ty(T) + 4} textAnchor="end" fontSize="12" fill={COL.soft}>{fmt(T, 0)}</text>
+                                <line x1={D.x0 - 4} y1={ty(T)} x2={D.x0} y2={ty(T)} stroke={COL.ink} strokeWidth="1" />
+                                <text x={D.x0 - 7} y={ty(T) + 4} textAnchor="end" fontSize={fz(12)} fill={COL.soft}>{fmt(T, 0)}</text>
                             </g>
                         ))}
                         {tTick.map((tt) => (
                             <g key={tt}>
-                                <line x1={tx(tt)} y1={G.y0} x2={tx(tt)} y2={G.y0 + 4} stroke={COL.ink} strokeWidth="1" />
-                                <text x={tx(tt)} y={G.y0 + 17} textAnchor="middle" fontSize="12" fill={COL.soft}>{tt}</text>
+                                <line x1={tx(tt)} y1={D.y0} x2={tx(tt)} y2={D.y0 + 4} stroke={COL.ink} strokeWidth="1" />
+                                <text x={tx(tt)} y={D.y0 + 17} textAnchor="middle" fontSize={fz(12)} fill={COL.soft}>{tt}</text>
                             </g>
                         ))}
-                        {!dolj && ideal != null && <line x1={G.x0} y1={ty(ideal)} x2={G.x1} y2={ty(ideal)} stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="5 4" />}
+                        {!dolj && ideal != null && <line x1={D.x0} y1={ty(ideal)} x2={D.x1} y2={ty(ideal)} stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" strokeDasharray="5 4" />}
                         {hist.length > 1 && <path d={linje('A')} fill="none" stroke={fargA} strokeWidth="2.4" />}
                         {hist.length > 1 && <path d={linje('B')} fill="none" stroke={fargB} strokeWidth="2.4" />}
                         {/* förklaringen */}
                         <g>
-                            <line x1={G.x0} y1={G.y0 + 56} x2={G.x0 + 22} y2={G.y0 + 56} stroke={fargA} strokeWidth="3" />
-                            <text x={G.x0 + 30} y={G.y0 + 61} fontSize="13" fill={COL.ink}>{nn.A}{dolj ? '' : `: ${fmt(TA, 1)} °C`}</text>
-                            <line x1={G.x0} y1={G.y0 + 78} x2={G.x0 + 22} y2={G.y0 + 78} stroke={fargB} strokeWidth="3" />
-                            <text x={G.x0 + 30} y={G.y0 + 83} fontSize="13" fill={COL.ink}>{nn.B}{dolj ? '' : `: ${fmt(TB, 1)} °C`}</text>
-                            {!dolj && ideal != null && <line x1={G.x0} y1={G.y0 + 100} x2={G.x0 + 22} y2={G.y0 + 100} stroke="rgba(15,22,32,0.45)" strokeWidth="1.4" strokeDasharray="5 4" />}
-                            {!dolj && ideal != null && <text x={G.x0 + 30} y={G.y0 + 105} fontSize="13" fill={COL.ink}>beräknat utan förluster: {fmt(ideal, 1)} °C</text>}
+                            <line x1={L.x} y1={L.y} x2={L.x + 22} y2={L.y} stroke={fargA} strokeWidth="3" />
+                            <text x={L.x + 30} y={L.y + 5} fontSize={fz(13)} fill={COL.ink}>{nn.A}{dolj ? '' : `: ${fmt(TA, 1)} °C`}</text>
+                            <line x1={L.x} y1={L.y + 22} x2={L.x + 22} y2={L.y + 22} stroke={fargB} strokeWidth="3" />
+                            <text x={L.x + 30} y={L.y + 27} fontSize={fz(13)} fill={COL.ink}>{nn.B}{dolj ? '' : `: ${fmt(TB, 1)} °C`}</text>
+                            {!dolj && ideal != null && <line x1={L.x} y1={L.y + 44} x2={L.x + 22} y2={L.y + 44} stroke="rgba(15,22,32,0.45)" strokeWidth="1.4" strokeDasharray="5 4" />}
+                            {!dolj && ideal != null && <text x={L.x + 30} y={L.y + 49} fontSize={fz(13)} fill={COL.ink}>beräknat utan förluster: {fmt(ideal, 1)} °C</text>}
                         </g>
-                        <text x={G.x0} y={G.y0 + 140} fontSize="14" fontWeight="600" fill={COL.ink}>Vart energin tar vägen</text>
-                        {lista.length === 0 && <text x={G.x0} y={G.y0 + 162} fontSize="13" fill={COL.soft}>ingenting ännu</text>}
+                        <text x={L.x} y={L.y + 84} fontSize={fz(14)} fontWeight="600" fill={COL.ink}>Vart energin tar vägen</text>
+                        {lista.length === 0 && <text x={L.x} y={L.y + 106} fontSize={fz(13)} fill={COL.soft}>ingenting ännu</text>}
                         {lista.map((ps, i) => (
                             <g key={ps.k}>
-                                <rect x={G.x0} y={G.y0 + 152 + i * 21} width="13" height="13" rx="2" fill={ps.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" />
-                                <text x={G.x0 + 20} y={G.y0 + 163 + i * 21} fontSize="13" fill={COL.ink}>{ps.text}</text>
-                                <text x={G.x1 + 8} y={G.y0 + 163 + i * 21} textAnchor="end" fontSize="13" fill={COL.soft} style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtE(Math.abs(ps.E))}</text>
+                                <rect x={L.x} y={L.y + 96 + i * 21} width="13" height="13" rx="2" fill={ps.farg} stroke="rgba(15,22,32,0.35)" strokeWidth="0.7" />
+                                <text x={L.x + 20} y={L.y + 107 + i * 21} fontSize={fz(13)} fill={COL.ink}>{ps.text}</text>
+                                <text x={L.hoger} y={L.y + 107 + i * 21} textAnchor="end" fontSize={fz(13)} fill={COL.soft} style={{ fontVariantNumeric: 'tabular-nums' }}>{fmtE(Math.abs(ps.E))}</text>
                             </g>
                         ))}
-                        {t > 0 && <text x={KOPP.x + KOPP.w / 2} y="170" textAnchor="middle" fontSize="14" fill={COL.soft}><tspan fontStyle="italic">t</tspan> = {fmt(t, 0)} s{fas === 'klar' ? ', temperaturen har slutat ändras' : ''}</text>}
                     </g>
+            );
+            const defs = (
+                    <defs>
+                        <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
+                        </linearGradient>
+                        <pattern id="frigolit" width="10" height="10" patternUnits="userSpaceOnUse">
+                            <rect width="10" height="10" fill="#f4f1ea" />
+                            <circle cx="3" cy="3" r="2.2" fill="#e6e1d6" /><circle cx="8" cy="7" r="2" fill="#ebe6dc" />
+                        </pattern>
+                    </defs>
+            );
+            if (smal) return (
+                <React.Fragment>
+                    <svg viewBox="16 150 448 472" role="img" aria-label="En kalorimeter på en labbänk med termometer och omrörare.">
+                        {defs}
+                        <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
+                        {apparat}
+                    </svg>
+                    <svg className={`scen-energi ${fas}`} viewBox={`0 0 440 ${340 + 96 + 22 * Math.max(rader, lista.length)}`} role="img"
+                         aria-label="Staplar med joulebrickor för den avgivna och den upptagna energin, och ett diagram över de två temperaturerna.">
+                        {energi}
+                    </svg>
+                </React.Fragment>
+            );
+            // I fullskärm lämnas plats för inställningsrutan till höger om scenen.
+            return (
+                <svg viewBox={`0 0 ${helskarm ? 1290 : VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+                     aria-label="En kalorimeter på en labbänk med termometer och omrörare. Bredvid står staplar med joulebrickor för den avgivna och den upptagna energin, och ett diagram över de två temperaturerna.">
+                    {defs}
+                    <rect x="-1000" y="-1000" width="4000" height="3000" fill="#f3ecdf" />
+                    {apparat}
+                    {energi}
                 </svg>
             );
         };
@@ -891,7 +941,7 @@
             let rad = null;
             const Ttxt = dolj ? '?' : `${fmt(ideal.T, 1)} °C`;
             if (lage === 'vatten') {
-                rad = <div><Sub s="c" i="" />·<Sub s="m" i="v" />·<Sub s="ΔT" i="v" /> = <Sub s="c" i="" />·<Sub s="m" i="k" />·<Sub s="ΔT" i="k" />{' '}
+                rad = <div><Sub s="c" i="" /> · <Sub s="m" i="v" /> · <Sub s="ΔT" i="v" /> = <Sub s="c" i="" /> · <Sub s="m" i="k" /> · <Sub s="ΔT" i="k" />{' '}
                     ger {tal(4180, 0)} · {kg(A.m)} · ({fmt(A.T, 0)} − <em>T</em>) = {tal(4180, 0)} · {kg(B.m)} · (<em>T</em> − {fmt(B.T, 0)}), alltså <em>T</em> = {Ttxt}</div>;
             } else if (lage === 'metall') {
                 const c = M.METALLER[A.typ].c;
@@ -948,8 +998,8 @@
                         {dolj ? <div>Räkna ut sluttemperaturen innan du blandar.</div> : rad}
                         <div className="mt-1 text-base" style={{ color: 'var(--lab-ink-soft)' }}>
                             {lage === 'is'
-                                ? 'Medan isen smälter står temperaturen still vid 0 °C. Energin går till att bryta bindningarna i isen, inte till att höja temperaturen.'
-                                : <span>Utan energiförluster är den avgivna energin lika stor som den upptagna. Här är <span style={{ whiteSpace: 'nowrap' }}><em>c</em> · <em>m</em></span> = {doljMetall ? '?' : tal(M.METALLER[A.typ] ? M.METALLER[A.typ].c * A.m : 4180 * A.m, 0)} J/K för {namn(lage).A} och {tal(4180 * B.m, 0)} J/K för {namn(lage).B}: det som har störst <span style={{ whiteSpace: 'nowrap' }}><em>c</em> · <em>m</em></span> behöver mest energi för varje grad och ändrar därför temperatur minst. Sluttemperaturen hamnar närmast dess starttemperatur.</span>}
+                                ? 'Medan isen smälter står temperaturen still vid 0 °C. Energin går åt till att skilja vattenmolekylerna från varandra, inte till att höja temperaturen.'
+                                : <span>Utan energiförluster är den avgivna energin lika stor som den upptagna. Här är <span style={{ whiteSpace: 'nowrap' }}><em>c</em> · <em>m</em></span> = {doljMetall ? '?' : tal(M.METALLER[A.typ] ? M.METALLER[A.typ].c * A.m : 4180 * A.m, 0)} J/K för {namn(lage).A} och {tal(4180 * B.m, 0)} J/K för {namn(lage).B}: det som har störst <span style={{ whiteSpace: 'nowrap' }}><em>c</em> · <em>m</em></span> behöver mest energi för varje grad och ändrar därför temperatur minst. Sluttemperaturen hamnar närmast dess starttemperatur.</span>}
                             {' '}<em>c</em> för vatten är 4,18 kJ/(kg · K){lage === 'is' ? <span>, <em>c</em> för is 2,2 kJ/(kg · K) och <Sub s="l" i="s" /> för is 334 kJ/kg</span> : ''}.
                         </div>
                     </div>
@@ -961,11 +1011,11 @@
         //  FÄRDIGA FÖRSÖK OCH GISSA-LÄGET
         // ════════════════════════════════════════════════════════
         const FORSOK = [
-            { id: 'ex2',    namn: 'Exempel 2 i teorin', sub: 'Uppvärmning och avsvalning: 5,0 dl vid 80 °C i 3,0 dl vid 20 °C', lage: 'vatten', p: { mV: 0.5, TV: 80, mK: 0.3, TK: 20 } },
+            { id: 'ex2',    namn: 'Exempel 3 i teorin', sub: '5,0 dl vid 80 °C i 3,0 dl vid 20 °C', lage: 'vatten', p: { mV: 0.5, TV: 80, mK: 0.3, TK: 20 } },
             { id: 'lika',   namn: 'Lika mycket av varje', sub: '0,30 kg vid 80 °C och vid 20 °C', lage: 'vatten', p: { mV: 0.3, TV: 80, mK: 0.3, TK: 20 } },
             { id: 'koppar', namn: 'Kopparbit i vatten', sub: '0,10 kg koppar i 0,30 kg vatten', lage: 'metall', p: { metall: 'koppar', mM: 0.1, mW: 0.3, TW: 20 } },
             { id: 'okand',  namn: 'Den okända metallen', sub: 'räkna ut c och slå upp metallen', lage: 'metall', p: { metall: 'okand', mM: 0.2, mW: 0.2, TW: 20 } },
-            { id: 'isex',   namn: 'Is i varmt vatten', sub: 'Exempel 2 i Faser och fasövergångar', lage: 'is', p: { mW2: 1.0, TW2: 56, mIs: 2.0, TIs: -8 } },
+            { id: 'isex',   namn: 'Is i varmt vatten', sub: 'Exempel 3 i Faser och fasövergångar', lage: 'is', p: { mW2: 1.0, TW2: 56, mIs: 2.0, TIs: -8 } },
             { id: 'isbit',  namn: 'En isbit i ett glas', sub: '50 g is vid −18 °C, 0,30 kg vatten', lage: 'is', p: { mW2: 0.3, TW2: 20, mIs: 0.05, TIs: -18 } },
         ];
         const slump = (a) => a[Math.floor(Math.random() * a.length)];
@@ -1008,7 +1058,12 @@
             const [poang, setPoang] = useState({ ratt: 0, totalt: 0, svit: 0 });
 
             const sceneWrapRef = useRef(null);
-            const svgRef = useRef(null);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
             const stRef = useRef(null);
             const histRef = useRef([]);
             const hallRef = useRef(0);
@@ -1122,11 +1177,11 @@
                     const id = M.nyttForsok(c).ideal.T;
                     ratt = Math.abs(n - id) <= 0.5;
                     if (u.lage === 'vatten') {
-                        text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Det varma vattnet avger lika mycket energi som det kalla tar upp: c · m_v · (${fmt(u.p.TV, 0)} − T) = c · m_k · (T − ${fmt(u.p.TK, 0)}). Med m_v = ${kg(u.p.mV)} kg och m_k = ${kg(u.p.mK)} kg blir T = ${fmt(id, 1)} °C.`;
+                        text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Det varma vattnet avger lika mycket energi som det kalla upptar: c · m_v · (${fmt(u.p.TV, 0)} − T) = c · m_k · (T − ${fmt(u.p.TK, 0)}). Med m_v = ${kg(u.p.mV)} kg och m_k = ${kg(u.p.mK)} kg blir T = ${fmt(id, 1)} °C.`;
                         if (!ratt && Math.abs(n - (u.p.TV + u.p.TK) / 2) <= 0.5 && u.p.mV !== u.p.mK) text += ' Du tog medelvärdet av temperaturerna, men det gäller bara när det är lika mycket varmt som kallt vatten.';
                     } else {
                         const cm = M.METALLER[u.p.metall].c;
-                        text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Metallen avger lika mycket energi som vattnet tar upp: c_metall · m_metall · (100 − T) = c_vatten · m_vatten · (T − ${fmt(u.p.TW, 0)}). Med c_metall = ${tal(cm, 0)} J/(kg · K) blir sluttemperaturen T = ${fmt(id, 1)} °C.`;
+                        text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Metallen avger lika mycket energi som vattnet upptar: c_metall · m_metall · (100 − T) = c_vatten · m_vatten · (T − ${fmt(u.p.TW, 0)}). Med c_metall = ${tal(cm, 0)} J/(kg · K) blir sluttemperaturen T = ${fmt(id, 1)} °C.`;
                         const vagt = (u.p.mM * 100 + u.p.mW * u.p.TW) / (u.p.mM + u.p.mW);
                         if (!ratt && Math.abs(n - vagt) <= 1) text += ' Du viktade temperaturerna bara med massorna. Vatten behöver mycket mer energi per kilogram och grad än metallen, så sluttemperaturen hamnar nära vattnets.';
                     }
@@ -1136,7 +1191,7 @@
                     const Tm = Math.round(M.temp(st.B) * 10) / 10;
                     const c = M.cUrMatning(u.p.mM, 100, u.p.mW, u.p.TW, Tm);
                     ratt = val === u.met;
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Vattnet tog upp c_vatten · m_vatten · ΔT_vatten = ${tal(4180, 0)} · ${kg(u.p.mW)} · (${fmt(Tm, 1)} − ${fmt(u.p.TW, 0)}) = ${fmtE(4180 * u.p.mW * (Tm - u.p.TW))}. Metallen avgav lika mycket, så c_metall = ${fmtE(4180 * u.p.mW * (Tm - u.p.TW))} delat med ${kg(u.p.mM)} · (100 − ${fmt(Tm, 1)}) ≈ ${fmt(c / 1000, 2)} kJ/(kg · K). Det är ${M.METALLER[u.met].namn.toLowerCase()}, ${fmt(M.METALLER[u.met].c / 1000, 2)} kJ/(kg · K).`;
+                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Vattnet upptog c_vatten · m_vatten · ΔT_vatten = ${tal(4180, 0)} · ${kg(u.p.mW)} · (${fmt(Tm, 1)} − ${fmt(u.p.TW, 0)}) = ${fmtE(4180 * u.p.mW * (Tm - u.p.TW))}. Metallen avgav lika mycket, så c_metall = ${fmtE(4180 * u.p.mW * (Tm - u.p.TW))} delat med ${kg(u.p.mM)} · (100 − ${fmt(Tm, 1)}) ≈ ${fmt(c / 1000, 2)} kJ/(kg · K). Det är ${M.METALLER[u.met].namn.toLowerCase()}, ${fmt(M.METALLER[u.met].c / 1000, 2)} kJ/(kg · K).`;
                     setVisaOkand(true);
                 }
                 setSvarStatus({ ratt, text });
@@ -1234,21 +1289,21 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Kalorimetern
+                            <a href="index.html">Hem</a> / <a href={lage === 'is' ? 'katalog.html?id=fy1-6.3' : 'katalog.html?id=fy1-6.2'}>Fysik nivå 1</a> / Kalorimetern
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Kalorimetern</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            I en kalorimeter blandas två ämnen med olika temperatur. Det varma avger energi och det kalla tar upp lika mycket,
+                            I en kalorimeter möts något varmt och något kallt. Det varma avger energi och det kalla upptar lika mycket,
                             tills båda har samma temperatur. Blanda vatten, sänk ned en metallbit eller lägg i is, och följ joulebrickorna i
-                            energivågen. Med en okänd metall blir kalorimetern ett mätinstrument: räkna ut metallens specifika värmekapacitet och slå upp vilken metall det är.
+                            energivågen. Du kan också räkna ut den specifika värmekapaciteten för en okänd metall och ta reda på vilken metall det är.
                         </p>
 
                         <FormelKort lage={lage} cfg={cfg} ideal={ideal} matT={fas === 'klar' ? M.temp(st.B) : null} klar={fas === 'klar'} dolj={dolj} doljMetall={doljMetall} okand={okandTyp} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scen lage={lage} cfg={cfg} svgRef={svgRef} st={st} fas={fas} hall={hallRef.current} t={st.t} hist={histRef.current}
+                                    <Scen smal={smal} helskarm={isFullscreen} lage={lage} cfg={cfg} st={st} fas={fas} hall={hallRef.current} t={st.t} hist={histRef.current}
                                           enh={M.energier(st)} flyg={flygRef.current} nu={performance.now()} dolj={dolj} doljMetall={doljMetall} okand={okandTyp}
                                           ideal={forlust || fas !== 'fore' ? ideal.T : null} forlust={forlust} ror={fas === 'ror'} bricka={prov.bricka} skala={prov.skala} />
                                     {sceneToggles()}
@@ -1267,12 +1322,12 @@
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     {lage !== 'metall' && 'I verkligheten blandas vattnet på några sekunder. Simuleringen visar förloppet långsamt, som om det varma och det kalla vore två delar som omröraren för samman, så att du kan följa hur energin flyttas. Sluttemperaturen blir densamma. '}
                                     {forlust
-                                        ? `Med värmeförluster räknas det som i en verklig mätning. Kalorimeterns inre kopp, omrörare och termometer har tillsammans värmekapaciteten ${M.KOPP_C} J/K och börjar vid vattnets temperatur. Dessutom går lite energi genom isoleringen, mot rummets ${M.T_RUM} °C. När det varma vattnet eller metallbiten värmer det kalla tar koppen och rummet emot energi, och sluttemperaturen blir lite lägre än den beräknade. När is kyler vattnet ger koppen och rummet energi i stället, och sluttemperaturen blir lite högre.`
+                                        ? `Med värmeförluster räknas det som i en verklig mätning. Kalorimeterns inre kopp, omrörare och termometer har tillsammans värmekapaciteten ${M.KOPP_C} J/K och börjar vid vattnets temperatur. Dessutom går lite energi genom isoleringen, mot rummets ${M.T_RUM} °C. När det varma vattnet eller metallbiten värmer det kalla tar koppen och rummet emot energi, och sluttemperaturen blir lite lägre än den beräknade. När is kyler vattnet ger koppen och rummet energi i stället, och sluttemperaturen blir lite högre.`
                                         : 'En idealisk kalorimeter: koppen tar inte upp någon energi och ingen energi läcker ut. Slå på Med värmeförluster för att se vad som händer i en verklig mätning, där koppen också värms och lite energi läcker ut genom isoleringen.'}
                                 </p>
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Försök</div>
                                     <div className="mode-seg mb-3" style={{ flexDirection: 'column' }}>
@@ -1304,12 +1359,12 @@
                                     {isFullscreen && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger i fullskärm.</p>}
                                     {lage === 'metall' && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Metallbiten har värmts i kokande vatten, så den har temperaturen 100 °C.</p>}
                                     <div className="flex gap-2 mt-2">{knappar('flex-1')}</div>
-                                    <label className="flex items-center gap-2 text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>
-                                        <input type="checkbox" checked={forlust} disabled={las} onChange={() => setForlust((x) => !x)} /> Med värmeförluster (koppen värms och energi läcker ut)
-                                    </label>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            </div>
+
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
                                     <div className="forsok-lista">
                                         {FORSOK.map((f) => (
@@ -1320,7 +1375,7 @@
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{poang.ratt} av {poang.totalt} rätt{poang.svit > 1 ? `, ${poang.svit} i rad` : ''}</div>}
@@ -1374,7 +1429,7 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Så fungerar en kalorimeter</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     En kalorimeter är ett välisolerat kärl med lock, omrörare och termometer. Isoleringen gör att nästan ingen energi
-                                    går ut till rummet, så den energi som det varma avger tas upp av det kalla. Omrörningen gör att temperaturen blir
+                                    går ut till rummet, så det kalla upptar den energi som det varma avger. Omrörningen gör att temperaturen blir
                                     densamma i hela kärlet, och termometern visar när den har slutat ändras.
                                 </p>
                             </div>
@@ -1403,11 +1458,11 @@
                                 <li><strong>”Sluttemperaturen är alltid medelvärdet.”</strong> Bara när det är lika mycket av samma ämne, eller när båda har lika stort <em>c</em> · <em>m</em>. Annars hamnar
                                     sluttemperaturen närmast det som har störst <em>c</em> · <em>m</em>.</li>
                                 <li><strong>”Det kalla avger kyla.”</strong> Nej. Det är energi som går från det varma till det kalla. Det kalla blir varmare
-                                    för att det tar emot energi.</li>
-                                <li><strong>”Metallbiten och vattnet ändrar temperatur lika mycket.”</strong> Nej. Metallbiten avger lika mycket energi som vattnet tar upp, men vattnet
+                                    för att det upptar energi.</li>
+                                <li><strong>”Metallbiten och vattnet ändrar temperatur lika mycket.”</strong> Nej. Metallbiten avger lika mycket energi som vattnet upptar, men vattnet
                                     har oftast mycket större <em>c</em> · <em>m</em> och behöver därför mer energi för varje grad, så dess temperatur ändras mindre.</li>
                                 <li><strong>”Isen blir varmare medan den smälter.”</strong> Nej. Under smältningen står temperaturen still vid 0 °C. Energin går
-                                    åt till att bryta bindningarna mellan vattenmolekylerna i isen.</li>
+                                    åt till att skilja vattenmolekylerna i isen från varandra.</li>
                                 <li><strong>”En mätning som ger lite för låg temperatur är fel.”</strong> Nej. När blandningen är varmare än rummet visar den att energi har gått till kalorimeterns
                                     kopp och ut till rummet. Därför gör man mätningen snabbt och med god isolering.</li>
                             </ul>

@@ -84,6 +84,10 @@
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* i helskärm får verktygsrutan en egen spalt och skymmer inte staplarna */
+        @media (min-width: 601px) {
+            .scene-wrap.ruta-oppen:fullscreen > svg { width: calc(100vw - 260px); }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -427,14 +431,15 @@
         const COL = {
             ink:   '#0f1620',
             soft:  'rgba(15,22,32,0.7)',
-            tyngd: '#2563c9',
-            norm:  '#0d9488',
-            frik:  '#e0701a',
+            tyngd: '#c8324a',
+            norm:  '#0d7a70',
+            frik:  '#b45309',
             tp:    '#2e9e4f',
             P:     '#7c3aed',
-            Q:     '#c8324a',
+            Q:     '#1d4ed8',
             fast:  '#15803d',
             glid:  '#c2410c',
+            fel:   '#b42318',
         };
 
         // ════════════════════════════════════════════════════════
@@ -502,14 +507,14 @@
         );
 
         // Föremålet ritat i lokala koordinater: x = 0 i vänstra änden, y = 0 på mittlinjen.
-        const Foremal = ({ id, L, visaSkala }) => {
+        const Foremal = ({ id, L, visaSkala, smal }) => {
             const w = L * SK;
             if (id === 'linjal') {
                 const ticks = [];
                 for (let cm = 0; cm <= 100; cm++) {
                     const x = cm * SK / 100, lang = cm % 10 === 0 ? 8 : cm % 5 === 0 ? 5.5 : 3;
                     ticks.push(<line key={cm} x1={x} y1={-8} x2={x} y2={-8 + lang} stroke="#5b4220" strokeWidth={cm % 10 === 0 ? 1.1 : 0.7} />);
-                    if (visaSkala && cm % 10 === 0 && cm > 0 && cm < 100) ticks.push(<text key={'t' + cm} x={x} y={6.5} textAnchor="middle" fontSize="8" fill="#5b4220">{cm}</text>);
+                    if (visaSkala && !smal && cm % 10 === 0 && cm > 0 && cm < 100) ticks.push(<text key={'t' + cm} x={x} y={6.5} textAnchor="middle" fontSize="9" fill="#5b4220">{cm}</text>);
                 }
                 return (
                     <g>
@@ -602,7 +607,7 @@
         // ════════════════════════════════════════════════════════
         //  SCENEN
         // ════════════════════════════════════════════════════════
-        const Scen = ({ c, id, st, show, svgRef, flyttaFinger, vila, doljTp, tMax, dolj }) => {
+        const Scen = ({ smal, c, id, st, show, svgRef, flyttaFinger, vila, doljTp, tMax, dolj }) => {
             const k = M.krafter(c, st);
             const t = M.tp(c);
             const X = st.X;
@@ -617,6 +622,9 @@
                 rot = `rotate(${sgn * st.vinkel * 180 / Math.PI} ${piv} ${py})`;
             }
             const FSK = 80 / k.FG;
+            // på telefon: smalare utsnitt, större text och staplarna under spåret
+            const ts = (n) => (smal ? Math.max(27, n * 1.8) : n);
+            const ut = smal ? 82 : 56;
             const visaKr = show.krafter && !faller && !dolj;
             const xTpx = px(k.xT);
             const tpSyns = show.tp || st.fas === 'mott' || faller;
@@ -636,21 +644,21 @@
             };
             const mxP = c.mV > 0 ? px(X + c.xV) : null;
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+                <svg ref={svgRef} viewBox={smal ? '0 70 820 930' : `0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
                      aria-label="Ett avlångt föremål vilar på två pekfingrar. När fingrarna dras ihop glider de växelvis och möts under tyngdpunkten. Normalkrafterna visas som staplar, och ett spår visar fingrarnas lägen över tiden.">
                     <defs>
                         <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
                         </linearGradient>
                     </defs>
-                    <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
+                    <rect x="-600" y="-600" width="2200" height="2200" fill="#f1eadd" />
                     <g fontFamily="Poppins, sans-serif">
                         {/* händerna */}
                         <Hand x={px(st.pP)} y={yP} sida={-1} onDown={dra('P')} aktiv={vila} glider={gl('P')} rikt={st.riktning} />
                         <Hand x={px(st.pQ)} y={yQ} sida={1} onDown={dra('Q')} aktiv={vila} glider={gl('Q')} rikt={-st.riktning} />
                         {/* föremålet */}
                         <g transform={rot}>
-                            <g transform={`translate(${px(X)} ${Y_OBJ})`}><Foremal id={id} L={c.L} visaSkala /></g>
+                            <g transform={`translate(${px(X)} ${Y_OBJ})`}><Foremal id={id} L={c.L} visaSkala smal={smal} /></g>
                             {c.mV > 0 && <rect x={mxP - 9} y={Y_OBJ - 30} width="18" height="22" rx="2" fill="#b08d2e" stroke="#6b5410" strokeWidth="1.2" />}
                             {tpSyns && !doljTp && <circle cx={xTpx} cy={Y_OBJ} r="5.5" fill={COL.tp} stroke="#14532d" strokeWidth="1.2" />}
                         </g>
@@ -659,60 +667,62 @@
                             <g>
                                 {tpSyns && !doljTp && <Pil x1={xTpx} y1={Y_OBJ} x2={xTpx} y2={Y_OBJ + k.FG * FSK} color={COL.tyngd} width={4} edge />}
                                 {tpSyns && !doljTp && <line x1={xTpx + 3} y1={Y_OBJ + k.FG * FSK - 14} x2={xTpx + 52} y2={Y_OBJ + k.FG * FSK - 14} stroke={COL.tyngd} strokeWidth="1" opacity="0.6" />}
-                                {tpSyns && !doljTp && <Bet x={xTpx + 56} y={Y_OBJ + k.FG * FSK - 8} sym="F" idx="G" color={COL.tyngd} size={17} />}
+                                {tpSyns && !doljTp && <Bet x={xTpx + 56} y={Y_OBJ + k.FG * FSK - 8} sym="F" idx="G" color={COL.tyngd} size={ts(17)} />}
                                 <Pil x1={px(st.pP)} y1={yP} x2={px(st.pP)} y2={yP - k.FP * FSK} color={COL.norm} width={4} edge />
-                                <Bet x={px(st.pP) - 8} y={yP - k.FP * FSK - 6} sym="F" idx="P" color={COL.norm} size={17} anchor="end" />
+                                <Bet x={px(st.pP) - 8} y={yP - k.FP * FSK - 6} sym="F" idx="P" color={COL.norm} size={ts(17)} anchor="end" />
                                 <Pil x1={px(st.pQ)} y1={yQ} x2={px(st.pQ)} y2={yQ - k.FQ * FSK} color={COL.norm} width={4} edge />
-                                <Bet x={px(st.pQ) + 8} y={yQ - k.FQ * FSK - 6} sym="F" idx="Q" color={COL.norm} size={17} />
+                                <Bet x={px(st.pQ) + 8} y={yQ - k.FQ * FSK - 6} sym="F" idx="Q" color={COL.norm} size={ts(17)} />
                                 {st.fas === 'dra' && k.fP > 0.002 && <Pil x1={px(st.pP)} y1={yP} x2={px(st.pP) + st.riktning * k.fP * FSK * 2} y2={yP} color={COL.frik} width={3.5} head={11} edge />}
-                                {st.fas === 'dra' && k.fP > 0.002 && <Bet x={px(st.pP) + st.riktning * (k.fP * FSK * 2 + 4)} y={yP + 22} sym="F" idx="f" color={COL.frik} size={15} anchor={(+st.riktning) > 0 ? 'start' : 'end'} />}
+                                {st.fas === 'dra' && k.fP > 0.002 && <Bet x={px(st.pP) + st.riktning * (k.fP * FSK * 2 + 4)} y={yP + (smal ? 34 : 22)} sym="F" idx="f" color={COL.frik} size={ts(15)} anchor={(+st.riktning) > 0 ? 'start' : 'end'} />}
                                 {st.fas === 'dra' && k.fQ > 0.002 && <Pil x1={px(st.pQ)} y1={yQ} x2={px(st.pQ) - st.riktning * k.fQ * FSK * 2} y2={yQ} color={COL.frik} width={3.5} head={11} edge />}
-                                {st.fas === 'dra' && k.fQ > 0.002 && <Bet x={px(st.pQ) - st.riktning * (k.fQ * FSK * 2 + 4)} y={yQ + 22} sym="F" idx="f" color={COL.frik} size={15} anchor={(-st.riktning) > 0 ? 'start' : 'end'} />}
+                                {st.fas === 'dra' && k.fQ > 0.002 && <Bet x={px(st.pQ) - st.riktning * (k.fQ * FSK * 2 + 4)} y={yQ + (smal ? 34 : 22)} sym="F" idx="f" color={COL.frik} size={ts(15)} anchor={(-st.riktning) > 0 ? 'start' : 'end'} />}
                             </g>
                         )}
                         {/* fingrarnas namn och om de glider */}
                         {[['P', st.pP, yP], ['Q', st.pQ, yQ]].map(([f, p, y]) => (
-                            <text key={f} x={px(p) + (f === 'P' ? -56 : 56)} y={y + 38} textAnchor="middle" fontSize="17" fontWeight="700" fill={COL[f]}>{f}</text>
+                            <text key={f} x={px(p) + (f === 'P' ? -ut : ut)} y={y + (smal ? 68 : 38)} textAnchor="middle" fontSize={ts(17)} fontWeight="700" fill={COL[f]}>{f}</text>
                         ))}
                         {st.fas === 'dra' && [['P', st.pP, yP], ['Q', st.pQ, yQ]].map(([f, p, y]) => (
-                            <text key={'s' + f} x={px(p) + (f === 'P' ? -56 : 56)} y={y + 58} textAnchor="middle" fontSize="12.5" fontWeight="600"
+                            <text key={'s' + f} x={px(p) + (f === 'P' ? -ut : ut)} y={y + (smal ? 100 : 58)} textAnchor="middle" fontSize={ts(12.5)} fontWeight="600"
                                   fill={gl(f) ? COL.glid : COL.fast}>{gl(f) ? 'glider' : 'fast'}</text>
                         ))}
-                        {st.fas === 'mott' && <text x={xTpx} y={Y_OBJ - 58} textAnchor="middle" fontSize="16" fontWeight="700" fill={COL.tp}>Fingrarna möts under tyngdpunkten</text>}
-                        {faller && <text x={px(LAB_L / 2)} y={70} textAnchor="middle" fontSize="16" fontWeight="700" fill={COL.Q}>Ett finger har glidit av änden, och föremålet faller</text>}
+                        {st.fas === 'mott' && <text x={xTpx} y={Y_OBJ - (smal ? 76 : 58)} textAnchor="middle" fontSize={ts(16)} fontWeight="700" fill={COL.tp}>Fingrarna möts under tyngdpunkten</text>}
+                        {faller && <text x={px(LAB_L / 2)} y={smal ? 104 : 70} textAnchor="middle" fontSize={ts(15)} fontWeight="700" fill={COL.fel}>Ett finger har glidit av änden, och föremålet faller</text>}
 
                         {/* normalkrafterna som staplar */}
                         {(() => {
-                            const x0 = 850, yb = 420, hMax = 200;
+                            const x0 = smal ? 110 : 850, yb = smal ? 950 : 420, hMax = smal ? 180 : 200, dx = smal ? 130 : 66;
+                            // ledtexten: under staplarna, på telefon till höger om dem
+                            const nx = smal ? 390 : x0 - 12, ny = smal ? 850 : yb + 44, rad = smal ? 36 : 16;
                             const sk = hMax / k.FG;
                             const fastF = st.fas === 'dra' && st.fast !== 'båda' ? st.fast : null;
                             const grans = fastF ? (fastF === 'P' ? k.FP : k.FQ) * M.MU_VILA / M.MU : null;
                             const bar = (f, F, x) => (
                                 <g key={f}>
                                     <rect x={x} y={yb - F * sk} width="38" height={Math.max(0, F * sk)} fill={COL.norm} opacity={gl(f) ? 0.45 : 0.9} />
-                                    <text x={x + 19} y={yb + 20} textAnchor="middle" fontSize="15" fontWeight="700" fill={COL[f]}>{f}</text>
-                                    <text x={x + 19} y={yb - F * sk - 7} textAnchor="middle" fontSize="12" fill={COL.ink}>{fmt(F, 2)} N</text>
+                                    <text x={x + 19} y={yb + (smal ? 32 : 20)} textAnchor="middle" fontSize={ts(15)} fontWeight="700" fill={COL[f]}>{f}</text>
+                                    <text x={x + 19} y={yb - F * sk - 7} textAnchor="middle" fontSize={ts(13)} fill={COL.ink}>{fmt(F, 2)} N</text>
                                 </g>
                             );
-                            if (dolj) return <text x={x0 - 12} y={yb - hMax - 40} fontSize="13" fill={COL.soft}>Svara först.</text>;
-                            if (faller) return <g><text x={x0 - 12} y={yb - hMax - 40} fontSize="13" fill={COL.soft}>Bara ett finger bär.</text><text x={x0 - 12} y={yb - hMax - 22} fontSize="13" fill={COL.soft}>Tyngdpunkten ligger</text><text x={x0 - 12} y={yb - hMax - 4} fontSize="13" fill={COL.soft}>utanför det.</text></g>;
+                            if (dolj) return <text x={x0 - 12} y={yb - hMax - (smal ? 20 : 40)} fontSize={ts(13)} fill={COL.soft}>Svara först.</text>;
+                            if (faller) return <g><text x={x0 - 12} y={yb - hMax - (smal ? 20 : 40)} fontSize={ts(13)} fill={COL.soft}>Bara ett finger bär.</text><text x={x0 - 12} y={yb - hMax - (smal ? -16 : 22)} fontSize={ts(13)} fill={COL.soft}>Tyngdpunkten ligger</text><text x={x0 - 12} y={yb - hMax - (smal ? -52 : 4)} fontSize={ts(13)} fill={COL.soft}>utanför det.</text></g>;
                             return (
                                 <g>
-                                    <text x={x0 - 12} y={yb - hMax - 40} fontSize="14" fontWeight="600" fill={COL.ink}>Normalkrafterna</text>
-                                    <line x1={x0 - 8} y1={yb} x2={x0 + 118} y2={yb} stroke={COL.ink} strokeWidth="1.2" />
-                                    <line x1={x0 - 8} y1={yb - hMax} x2={x0 + 118} y2={yb - hMax} stroke={COL.tyngd} strokeWidth="1" strokeDasharray="3 3" opacity="0.7" />
-                                    <text x={x0 + 120} y={yb - hMax + 4} fontSize="11" fill={COL.tyngd}><tspan fontStyle="italic">F</tspan><tspan fontSize="8" dy="2">G</tspan></text>
+                                    <text x={x0 - 12} y={yb - hMax - (smal ? 34 : 40)} fontSize={ts(14)} fontWeight="600" fill={COL.ink}>Normalkrafterna</text>
+                                    <line x1={x0 - 8} y1={yb} x2={x0 + dx + 52} y2={yb} stroke={COL.ink} strokeWidth="1.2" />
+                                    <line x1={x0 - 8} y1={yb - hMax} x2={x0 + dx + 52} y2={yb - hMax} stroke={COL.tyngd} strokeWidth="1" strokeDasharray="3 3" opacity="0.7" />
+                                    <text x={smal ? x0 - 14 : x0 + dx + 54} textAnchor={smal ? 'end' : 'start'} y={yb - hMax + 4} fontSize={ts(12)} fill={COL.tyngd}><tspan fontStyle="italic">F</tspan><tspan fontSize={ts(12) * 0.7} dy="3">G</tspan></text>
                                     {bar('P', k.FP, x0)}
-                                    {bar('Q', k.FQ, x0 + 66)}
+                                    {bar('Q', k.FQ, x0 + dx)}
                                     {grans != null && grans * sk < hMax + 30 && (
                                         <g>
-                                            <line x1={(fastF === 'P' ? x0 + 66 : x0) - 4} y1={yb - grans * sk} x2={(fastF === 'P' ? x0 + 66 : x0) + 42} y2={yb - grans * sk}
+                                            <line x1={(fastF === 'P' ? x0 + dx : x0) - 4} y1={yb - grans * sk} x2={(fastF === 'P' ? x0 + dx : x0) + 42} y2={yb - grans * sk}
                                                   stroke={COL.glid} strokeWidth="2" strokeDasharray="5 3" />
-                                            <text x={(fastF === 'P' ? x0 + 66 : x0) + 46} y={yb - grans * sk + 4} textAnchor="start" fontSize="11" fontWeight="600" fill={COL.glid}>byte</text>
+                                            <text x={(fastF === 'P' ? x0 + dx : x0) + 46} y={yb - grans * sk + 4} textAnchor="start" fontSize={ts(12)} fontWeight="600" fill={COL.glid}>byte</text>
                                         </g>
                                     )}
-                                    <text x={x0 - 12} y={yb + 44} fontSize="12" fill={COL.soft}>Fingret med minst</text>
-                                    <text x={x0 - 12} y={yb + 60} fontSize="12" fill={COL.soft}>normalkraft glider.</text>
+                                    <text x={nx} y={ny} fontSize={ts(13)} fill={COL.soft}>Fingret med minst</text>
+                                    <text x={nx} y={ny + rad} fontSize={ts(13)} fill={COL.soft}>normalkraft glider.</text>
                                 </g>
                             );
                         })()}
@@ -729,8 +739,8 @@
                                     <line x1={X0} y1={SP_Y0} x2={px(LAB_L)} y2={SP_Y0} stroke={COL.ink} strokeWidth="1" opacity="0.4" />
                                     <line x1={X0 - 16} y1={SP_Y0 + 4} x2={X0 - 16} y2={SP_Y1 - 6} stroke={COL.ink} strokeWidth="1.2" />
                                     <polygon points={`${X0 - 16},${SP_Y1} ${X0 - 20},${SP_Y1 - 8} ${X0 - 12},${SP_Y1 - 8}`} fill={COL.ink} />
-                                    <text x={X0 - 22} y={SP_Y1 - 4} textAnchor="end" fontSize="12" fill={COL.soft} transform={`rotate(-90 ${X0 - 22} ${SP_Y1 - 4})`}>tid</text>
-                                    <text x={X0} y={SP_Y0 - 8} fontSize="13" fontWeight="600" fill={COL.ink}>Var fingrarna ligger längs föremålet, med tiden nedåt</text>
+                                    <text x={X0 - 22} y={SP_Y1 - (smal ? 40 : 4)} textAnchor="end" fontSize={ts(12)} fill={COL.soft} transform={`rotate(-90 ${X0 - 22} ${SP_Y1 - (smal ? 40 : 4)})`}>tid</text>
+                                    <text x={X0} y={SP_Y0 - 8} fontSize={ts(13)} fontWeight="600" fill={COL.ink}>{smal ? 'Fingrarnas läge på föremålet över tiden' : 'Var fingrarna ligger längs föremålet, med tiden nedåt'}</text>
                                     {st.spar.length > 1 && (
                                         <g>
                                             {tpSyns && !doljTp && <polyline points={linje('xT')} fill="none" stroke={COL.tp} strokeWidth="1.6" strokeDasharray="5 4" />}
@@ -740,8 +750,8 @@
                                             <circle cx={px(X1 + sista.pQ - sista.X)} cy={SP_Y0 + 10 + sista.t * sk} r="3.5" fill={COL.Q} />
                                         </g>
                                     )}
-                                    {st.spar.length <= 1 && <text x={px(LAB_L / 2)} y={(SP_Y0 + SP_Y1) / 2} textAnchor="middle" fontSize="13" fill={COL.soft}>Dra ihop fingrarna, så ritas spåret här.</text>}
-                                    {st.spar.length > 1 && <text x={X0 + 6} y={SP_Y1 + 14} fontSize="12" fill={COL.soft}>{st.byten === 0 ? 'Fingrarna har inte bytt roll än' : st.byten === 1 ? 'Fingrarna har bytt roll en gång' : `Fingrarna har bytt roll ${st.byten} gånger`}</text>}
+                                    {st.spar.length <= 1 && <text x={px(LAB_L / 2)} y={(SP_Y0 + SP_Y1) / 2} textAnchor="middle" fontSize={ts(13)} fill={COL.soft}>Dra ihop fingrarna, så ritas spåret här.</text>}
+                                    {st.spar.length > 1 && <text x={X0 + 6} y={SP_Y1 + (smal ? 22 : 14)} fontSize={ts(12)} fill={COL.soft}>{st.byten === 0 ? 'Fingrarna har inte bytt roll än' : st.byten === 1 ? 'Fingrarna har bytt roll en gång' : `Fingrarna har bytt roll ${st.byten} gånger`}</text>}
                                 </g>
                             );
                         })()}
@@ -897,6 +907,13 @@
             const c = { L: F.L, m: F.m, xG: F.xG, mV: vikt ? 0.2 : 0, xV: Math.min(xV / 100, F.L) };
             if (gissa && gissa.typ === 'mots') { c.mV = gissa.mV; c.xV = gissa.xV / 100; }
             const cRef = useRef(c); cRef.current = c;
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
             const sceneWrapRef = useRef(null);
             const svgRef = useRef(null);
             // Föremålet följer med det fasta fingret och vandrar i sidled. Startläget
@@ -989,7 +1006,7 @@
                     if (!isFinite(n)) { setSvarStatus({ ratt: false, text: 'Skriv in ett läge i centimeter, till exempel 62.' }); return; }
                     const m = M.FOREMAL.linjal.m, xT = (m * 50 + u.mV * u.xV) / (m + u.mV);
                     ratt = Math.abs(n - xT) <= 1;
-                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Momentlagen kring linjalens vänstra ände, där g förkortas bort: (0,15 kg + ${fmt(u.mV, 1)} kg) · x = 0,15 kg · 50 cm + ${fmt(u.mV, 1)} kg · ${u.xV} cm, så x = ${fmt(xT, 1)} cm. Där möts fingrarna.`;
+                    text = `${ratt ? 'Rätt!' : 'Inte riktigt.'} Momentlagen kring linjalens vänstra ände, där vi har dividerat bort g: (0,15 kg + ${fmt(u.mV, 1)} kg) · x = 0,15 kg · 50 cm + ${fmt(u.mV, 1)} kg · ${u.xV} cm, så x = ${fmt(xT, 1)} cm. Där möts fingrarna.`;
                     if (!ratt && Math.abs(n - 50) <= 1) text += ' Vikten flyttar tyngdpunkten från mitten mot vikten.';
                 } else {
                     const facit = (50 - u.fP) > (u.fQ - 50) ? 'P' : 'Q';
@@ -1079,7 +1096,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Linjalen på två fingrar
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.2">Fysik nivå 2</a> / Linjalen på två fingrar
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Linjalen på två fingrar</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1091,8 +1108,8 @@
 
                         <main className="flex flex-col lg:flex-row gap-6">
                             <div className="lg:w-2/3 xl:w-3/4 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scen c={c} id={obj} st={st.current} show={show} svgRef={svgRef} flyttaFinger={flyttaFinger} vila={vila && !las}
+                                <div className={'scene-wrap' + (togglesOpen ? ' ruta-oppen' : '')} data-theme="ljusPapper" ref={sceneWrapRef}>
+                                    <Scen smal={smal} c={c} id={obj} st={st.current} show={show} svgRef={svgRef} flyttaFinger={flyttaFinger} vila={vila && !las}
                                           doljTp={doljTp} tMax={tMax.current} dolj={dolj} />
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
@@ -1109,7 +1126,7 @@
                                 </div>
                                 <p className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Dra i fingrarna för att flytta dem innan du börjar. Krafterna på föremålet ritas skalenligt: normalkrafterna
-                                    från fingrarna och, när tyngdpunkten visas, tyngdkraften (blå) i tyngdpunkten (grön prick). Friktionskrafterna
+                                    från fingrarna och, när tyngdpunkten visas, tyngdkraften (röd) i tyngdpunkten (grön prick). Friktionskrafterna
                                     längs föremålet ritas i dubbel skala, så att de syns. Spåret under scenen
                                     visar var längs föremålet fingrarna har legat, med tiden nedåt.
                                 </p>
@@ -1122,7 +1139,7 @@
                                         {Object.entries(M.FOREMAL).map(([id, v]) => (
                                             <button key={id} className="forsok" disabled={las} onClick={() => valjObj(id)}
                                                     style={obj === id ? { background: 'var(--lab-ink)', color: 'var(--lab-bg)' } : undefined}>
-                                                {v.namn}<span className="sub">{fmt(v.L * 100, 0)}{' '}cm, {fmt(v.m * 1000, 0)}{' '}g</span>
+                                                {v.namn}<span className="sub" style={obj === id ? { color: 'inherit' } : undefined}>{fmt(v.L * 100, 0)}{' '}cm, {fmt(v.m * 1000, 0)}{' '}g</span>
                                             </button>
                                         ))}
                                     </div>

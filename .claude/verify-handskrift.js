@@ -72,10 +72,10 @@ const MARGINAL = 2;       /* tillåten överskjutning i px (pennbredd) */
  * precis på gränsen kan slå om mellan körningar. Får du "städad" på en
  * scen: kör om ett par gånger innan du tar bort den ur listan. */
 const TIDIGARE_GRANSKADE = new Set([
-  'brada', 'dampning', 'decimaler', 'faktorisera', 'fjader',
-  'fjaderenergi', 'grundpotens', 'harmonisk', 'karusell', 'kasthojd',
-  'lpskiva', 'mgn', 'olikanamnare', 'olikhet', 'periodfjader',
-  'potensforenkla', 'prefix', 'prioritering', 'samnamnare', 'sekundpendel',
+  'dampning', 'decimaler', 'faktorisera', 'fjader',
+  'fjaderenergi', 'grundpotens',
+  'mgn', 'olikanamnare', 'olikhet', 'periodfjader',
+  'potensforenkla', 'prefix', 'prioritering', 'samnamnare',
   'skiftnyckel', 'trebrak',
 ]);
 

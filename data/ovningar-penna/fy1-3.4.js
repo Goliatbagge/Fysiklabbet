@@ -144,79 +144,74 @@
     return slut(T, y);
   });
 
-  /* ---- Uppgift 2: tyngdkraften på en person ---- */
+  /* ---- Uppgift 2: tyngdfaktorn på Mars ---- */
   reg(2, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar personen som står på']],
-      [['marken.']]
-    ], 350));
-    T.line([110, 300], [410, 300]);
-    T.hatch([410, 300], [110, 300], 12);
-    T.pause(120);
-    var G = gubbe(T, 250, 300, 150);
+      [['Ritar instrumentet som står på']],
+      [['tre ben på Mars.']]
+    ], 330));
+    T.line([120, 270], [420, 270]);
+    T.hatch([420, 270], [120, 270], 12);
+    T.rect(220, 195, 310, 235);
+    T.line([232, 235], [215, 270]);
+    T.line([265, 235], [265, 270]);
+    T.line([298, 235], [315, 270]);
+    T.line([290, 195], [290, 165]);
+    T.circle(290, 158, 7);
     T.stepEnd();
-
     T.tanke(T.figurBubble(292, [
-      [['Tyngdkraften drar rakt nedåt']],
-      [['från tyngdpunkten, ungefär vid']],
-      [['höften.']]
-    ], 350));
-    T.lbl('m=75 kg', 290, 186, BLUE);
+      [['Massan och tyngdkraften är']],
+      [['givna. Tyngdfaktorn söker jag.']]
+    ], 330));
+    T.lbl('m=42 kg', 108, 218, BLUE);
     T.pause(150);
-    /* 0,08 px/N → F_G 59 px, spetsen strax ovanför marken */
-    T.dot(250, G.hip, BLUE);
-    T.arrow([250, G.hip], [250, G.hip + 59], BLUE);
-    T.lbl('F_G', 200, G.hip + 54, BLUE);
+    T.dot(252, 215, BLUE);
+    T.arrow([252, 215], [252, 305], BLUE);
+    T.lbl('F_G=156 N', 264, 308, BLUE);
     T.stepEnd();
 
-    var y = 450;
-    T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Tyngdkraften är massan gånger']],
-      [['tyngdfaktorn.']]
+    var y = 420;
+    T.tanke(T.bubble(120, T.bubbleTop(y - 0.4 * F), bw, [
+      [['Tyngdfaktorn är tyngdkraften på']],
+      [['varje kilogram. Jag dividerar']],
+      [['med massan.']]
     ]));
-    T.str('Tyngdkraft', padL, y, null, 0.62);
+    T.str('Tyngdfaktorn ur formeln för tyngdkraften', padL, y, null, 0.62);
     T.pause(300);
-    y += 2.1 * F;
-    T.str('F_G=m·g', padL, y);
+    y += 2.3 * F;
+    T.fracH('F_G', 'm', T.str('F_G=m·g⟺g=', padL, y), y);
     T.stepEnd();
 
-    y += adv + 1.7 * F;
-    T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
-      [['De 75 kg som personen "väger"']],
-      [['är massan. Den samlar jag i']],
-      [['klammern.']]
-    ]));
-    var klam = valueBracket(T.acts, ['m=75 kg', 'g=9,82 N/kg'],
+    y += adv + 2.2 * F;
+    var klam = valueBracket(T.acts, ['F_G=156 N', 'm=42 kg'],
                             padL, y, T.s, F);
     T.stepEnd();
     y = klam.yEnd;
 
-    y += adv + 1.7 * F;
+    y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv), bw, [
       [['Nu sätter jag in värdena ur']],
       [['klammern i formeln.']]
     ]));
-    var xIns = T.str('F_G=75·9,82=736,5 N', padL, y);
+    var xIns = T.str('=3,7142... N/kg',
+          T.fracH('156', '42', T.str('g=', padL, y), y) + 0.15 * F, y);
     T.stepEnd();
-
-    T.tanke(T.bubble(140, T.bubbleTop(y + 0.3 * F), bw, [
+    T.tanke(T.bubble(140, T.bubbleTop(y + 0.9 * F), bw, [
       [['Först nu avrundar jag. Massan']],
-      [['har två värdesiffror, så 736,5 N']],
-      [['blir 740 N.']]
+      [['har två värdesiffror.']]
     ]));
-    y = avr(T, F, xIns, y, '≈740 N');
+    y = avr(T, F, xIns, y, '≈3,7 N/kg');
     T.stepEnd();
 
-    y += adv + 1.2 * F;
+    y += adv + 1.4 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Ett kilogram väger ungefär 10 N,']],
-      [['så 75 kg blir ungefär 750 N.']],
-      [['Rimligt!']]
+      [['Mindre än på jorden men större']],
+      [['än på månen. Rimligt!']]
     ]));
-    T.underline(T.str('Svar: 740 N', padL, y), y);
+    T.underline(T.str('Svar: 3,7 N/kg', padL, y), y);
     T.stepEnd();
 
     return slut(T, y);
@@ -228,16 +223,16 @@
     var adv = 1.7 * F, bw = 292;
 
     T.tanke(T.figurBubble(292, [
-      [['Ritar föremålet som vilar på']],
-      [['det plana bordet.']]
+      [['Ritar vasen som står på det']],
+      [['vågräta bordet.']]
     ], 300));
     var L = golvLada(T, 110, 410, 250, 215, 305, 50);
     T.stepEnd();
 
     T.tanke(T.figurBubble(292, [
       [['Bordet trycker uppåt och tyngd-']],
-      [['kraften drar nedåt. Föremålet']],
-      [['vilar, så pilarna är lika långa.']]
+      [['kraften drar nedåt. Vasen är i']],
+      [['vila, så pilarna är lika långa.']]
     ], 300));
     T.lbl('m=5,0 kg', 72, 222, BLUE);
     T.pause(150);
@@ -252,11 +247,11 @@
 
     var y = 400;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Föremålet är i vila. Enligt']],
+      [['Vasen är i vila. Enligt']],
       [['Newtons första lag tar krafterna']],
       [['ut varandra.']]
     ]));
-    T.str('Föremålet vilar: kraftjämvikt i lodled', padL, y, null, 0.62);
+    T.str('Vasen är i vila: kraftjämvikt i lodled', padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
     var x1 = T.str('F_N=F_G', padL, y);
@@ -843,8 +838,8 @@
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Duken trycker med nästan dubbla']],
       [['tyngden. Den ska både bära']],
-      [['gymnasten och ge henne fart']],
-      [['uppåt. Rimligt!']]
+      [['gymnasten och ge fart uppåt.']],
+      [['Rimligt!']]
     ]));
     T.underline(T.str('Svar: 760 N', padL, y), y);
     T.stepEnd();
@@ -878,7 +873,7 @@
       [['accelererar uppåt, så F_S är']],
       [['lite längre.']]
     ], 340));
-    T.lbl('m=2 400 kg', 84, 245, BLUE);
+    T.lbl('m=2 400 kg', 48, 245, BLUE);
     T.pause(150);
     /* 0,0036 px/N → F_S 90 px, F_G 84,8 px */
     T.arrow([265, 215], [265, 125], BLUE);
@@ -956,6 +951,9 @@
     var adv = 1.7 * F, bw = 292;
     var cx = 260, foot = 290;
 
+    T.str('a)', padL, 60);
+    T.stepEnd();
+
     T.tanke(T.figurBubble(292, [
       [['Ritar personen som står på']],
       [['vågen i hissen.']]
@@ -1011,7 +1009,7 @@
     y = klam.yEnd;
 
     var delar = [
-      { rub: 'a) Hissen står stilla: a=0',
+      { rub: 'Hissen står stilla: a=0',
         b0: [[['Hissen står stilla, så']], [['accelerationen är noll.']]],
         ins: 'F_N=687,4+70·0=687,4 N', avr: '≈690 N',
         bA: [[['Massan har två värdesiffror.']]],
@@ -1069,10 +1067,13 @@
     /* 70 px/m: s=0,40 m → 28 px, h=0,85 m → 59,5 px */
     var y2 = foot - 0.44 * 200, y1 = y2 + 28, y3 = y2 - 59.5;
 
+    T.str('a)', padL, 60);
+    T.stepEnd();
+
     T.tanke(T.figurBubble(292, [
       [['Ritar spelaren och tre lägen för']],
       [['tyngdpunkten: i knäböjen, när']],
-      [['han lämnar golvet och högst upp.']]
+      [['golvet lämnas och högst upp.']]
     ], 380));
     T.line([90, foot], [410, foot]);
     T.hatch([410, foot], [90, foot], 12);
@@ -1101,8 +1102,8 @@
     T.tanke(T.figurBubble(292, [
       [['Under frånskjutet trycker golvet']],
       [['uppåt hårdare än tyngdkraften']],
-      [['drar nedåt. Annars får han ingen']],
-      [['fart uppåt.']]
+      [['drar nedåt. Annars blir det']],
+      [['ingen fart uppåt.']]
     ], 380));
     /* 0,06 px/N → F_N 143,6 px, F_G 46 px */
     T.arrow([cx + 5, foot], [cx + 5, foot - 143.6], BLUE);
@@ -1116,12 +1117,12 @@
     /* ---- a) farten när han lämnar golvet ---- */
     var y = 485;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['I luften bromsas han jämnt av']],
+      [['I luften bromsas hoppet jämnt av']],
       [['tyngdaccelerationen. Torricellis']],
       [['ekvation kopplar ihop farten']],
       [['med sträckan.']]
     ]));
-    T.str('a) Torricellis ekvation för färden uppåt i luften',
+    T.str('Torricellis ekvation för färden uppåt i luften',
           padL, y, null, 0.62);
     T.pause(300);
     y += 2.1 * F;
@@ -1202,7 +1203,7 @@
 
     y += adv + 2.2 * F;
     T.tanke(T.bubble(140, T.bubbleTop(y - adv, 1.2), bw, [
-      [['Han startar från stillastående,']],
+      [['Farten är noll från början,']],
       [['och slutfarten är farten från a),']],
       [['oavrundad.']]
     ]));
@@ -1241,7 +1242,7 @@
     /* ---- c) normalkraften under frånskjutet ---- */
     y += adv + 2.0 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Han accelererar uppåt, så']],
+      [['Spelaren accelererar uppåt, så']],
       [['krafterna tar inte ut varandra.']],
       [['Newtons andra lag gäller.']]
     ]));
@@ -1287,7 +1288,7 @@
 
     y += adv + 1.2 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['Drygt tre gånger hans tyngd. Det']],
+      [['Drygt tre gånger tyngden. Det']],
       [['märks i benen, men det är rimligt']],
       [['för ett kraftigt hopp.']]
     ]));

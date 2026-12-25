@@ -5961,3 +5961,7 @@ body.laborans .jul-knapp:focus-visible { outline-color: #fff6ea; }
 @media (max-resolution: 1.2dppx) {
     .katex .msupsub .mtight { -webkit-text-stroke: 0.3px currentColor; }
 }
+
+/* Hög scen på mobil (energistaplar, halvering): höjden får följa bredden, annars blir texten liten. */
+.lab-minisim .ms-sa-hog .ms-sa-scen,
+.lab-block-sammanfattning > .lab-minisim.ms-sida:not(.sam-sida) .ms-sa-hog .ms-sa-scen { max-height: none; max-width: 300px; margin-inline: auto; }

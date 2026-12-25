@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Radioaktivt sönderfall — Fysiklabbet</title>
-    <meta name="description" content="Protoner och neutroner — uppbyggnad av atomkärnan.">
+    <meta name="description" content="Se vad som händer i kärnan vid alfasönderfall, betasönderfall och gammasönderfall, och hur sönderfallsformeln skrivs.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-sonderfall.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Radioaktivt sönderfall — Fysik nivå 1">
-    <meta property="og:description" content="Protoner och neutroner — uppbyggnad av atomkärnan.">
+    <meta property="og:description" content="Se vad som händer i kärnan vid alfasönderfall, betasönderfall och gammasönderfall, och hur sönderfallsformeln skrivs.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-sonderfall.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Radioaktivt sönderfall — Fysik nivå 1">
-    <meta name="twitter:description" content="Protoner och neutroner — uppbyggnad av atomkärnan.">
+    <meta name="twitter:description" content="Se vad som händer i kärnan vid alfasönderfall, betasönderfall och gammasönderfall, och hur sönderfallsformeln skrivs.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -68,7 +68,7 @@
         }
         .equation-box sup { top: -0.55em; }
         .equation-box sub { bottom: -0.2em; }
-        /* Nuklidbeteckning: masstal över atomnummer, till vänster om symbolen */
+        /* Nuklidbeteckning: nukleontal över protontal, till vänster om symbolen */
         .nuc { display: inline-flex; align-items: center; font-weight: 600; }
         .nuc .nuc-az {
             display: inline-flex; flex-direction: column; align-items: flex-end;
@@ -129,7 +129,7 @@
 <body class="lab-sim">
         <div class="lab-topbar lab-topbar--on-sim">
         <div class="lab-topbar-inner">
-            <span>FYSIKLABBET — TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
+            <span>FYSIKLABBET: TEORI, SIMULERINGAR OCH ÖVNINGAR I FYSIK</span>
         </div>
     </div>
 
@@ -264,7 +264,6 @@
                 shortLabel: 'α',
                 protons: 88,
                 neutrons: 138,
-                nucleonRadius: 4,
                 seed: 17,
             },
             betaMinus: {
@@ -272,7 +271,6 @@
                 shortLabel: 'β⁻',
                 protons: 6,
                 neutrons: 8,
-                nucleonRadius: 13,
                 seed: 7,
             },
             betaPlus: {
@@ -280,7 +278,6 @@
                 shortLabel: 'β⁺',
                 protons: 9,
                 neutrons: 9,
-                nucleonRadius: 11,
                 seed: 23,
             },
             gamma: {
@@ -288,7 +285,6 @@
                 shortLabel: 'γ',
                 protons: 43,
                 neutrons: 56,
-                nucleonRadius: 5.5,
                 seed: 31,
             },
         };
@@ -368,14 +364,14 @@
             betaMinus: [
                 { mass:'14', Z:'6', sym:'C' }, '→',
                 { mass:'14', Z:'7', sym:'N' }, '+',
-                { mass:'0', Z:'-1', sym:'e⁻' }, '+',
-                'ν̄ₑ'
+                { mass:'0', Z:'−1', sym:'e' }, '+',
+                'ν̄'
             ],
             betaPlus: [
                 { mass:'18', Z:'9', sym:'F' }, '→',
                 { mass:'18', Z:'8', sym:'O' }, '+',
-                { mass:'0', Z:'1', sym:'e⁺' }, '+',
-                'νₑ'
+                { mass:'0', Z:'1', sym:'e' }, '+',
+                'ν'
             ],
             gamma: [
                 { mass:'99', Z:'43', sym:'Tc*' }, '→',
@@ -383,6 +379,23 @@
                 'γ'
             ],
         };
+
+        // Som fillText, men antineutrinons streck ritas för hand: teckensnittets
+        // eget streck hamnar bredvid bokstaven.
+        function fyllText(ctx, str, x, y) {
+            const i = str.indexOf('ν̄');
+            if (i < 0) { ctx.fillText(str, x, y); return; }
+            const fore = str.slice(0, i), ren = fore + 'ν' + str.slice(i + 2);
+            const x0 = ctx.textAlign === 'center' ? x - ctx.measureText(ren).width / 2 : x;
+            const size = parseFloat(ctx.font.match(/([\d.]+)px/)[1]);
+            const topp = y - size * (ctx.textBaseline === 'middle' ? 0.33 : 0.68);
+            ctx.save();
+            ctx.textAlign = 'left';
+            ctx.fillText(ren, x0, y);
+            const a = x0 + ctx.measureText(fore).width, b = ctx.measureText('ν').width;
+            ctx.fillRect(a + b * 0.08, topp, b * 0.84, Math.max(1.2, size * 0.075));
+            ctx.restore();
+        }
 
         /**
          * Draw a decay formula centred at (cx, cy) using canvas-rendered
@@ -425,7 +438,7 @@
                 if (p.type === 'text') {
                     ctx.font = `${symSize}px Poppins, sans-serif`;
                     ctx.textAlign = 'left';
-                    ctx.fillText(p.text, x, cy);
+                    fyllText(ctx, p.text, x, cy);
                 } else {
                     const midX = x + p.scriptColW / 2;
                     // Mass (superscript)
@@ -461,13 +474,13 @@
             if (decayType === 'betaMinus') {
                 const ejectProg = clamp((prodProg - 0.3) / 0.7, 0, 1);
                 items.push({ color: COL_ELECTRON, label: 'Elektron (e⁻)', show: showProducts && ejectProg > 0 });
-                items.push({ color: COL_NEUTRINO, label: 'Antineutrino (ν̄ₑ)', show: showProducts && ejectProg > 0.1 });
+                items.push({ color: COL_NEUTRINO, label: 'Antineutrino (ν̄)', show: showProducts && ejectProg > 0.1 });
             }
             // Beta⁺: same timing as beta⁻
             if (decayType === 'betaPlus') {
                 const ejectProg = clamp((prodProg - 0.3) / 0.7, 0, 1);
                 items.push({ color: COL_POSITRON, label: 'Positron (e⁺)', show: showProducts && ejectProg > 0 });
-                items.push({ color: COL_NEUTRINO, label: 'Neutrino (νₑ)', show: showProducts && ejectProg > 0.1 });
+                items.push({ color: COL_NEUTRINO, label: 'Neutrino (ν)', show: showProducts && ejectProg > 0.1 });
             }
             // Gamma: photon appears at prodProg ~0.1
             if (decayType === 'gamma')     items.push({ color: COL_GAMMA, label: 'Gammafoton (γ)', show: showProducts && prodProg > 0.1 });
@@ -475,11 +488,11 @@
             const visibleItems = items.filter(it => it.show);
 
             ctx.save();
-            ctx.font = '11px Poppins, sans-serif';
+            ctx.font = '13px Poppins, sans-serif';
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
             const dotR = 5;
-            const lineH = 18;
+            const lineH = 20;
             visibleItems.forEach((item, i) => {
                 const iy = y + i * lineH;
                 ctx.fillStyle = item.color;
@@ -490,7 +503,7 @@
                 ctx.fill();
                 ctx.shadowBlur = 0;
                 ctx.fillStyle = '#0f1620';
-                ctx.fillText(window.I18N ? I18N.t(item.label) : item.label, x + dotR * 2 + 6, iy);
+                fyllText(ctx, window.I18N ? I18N.t(item.label) : item.label, x + dotR * 2 + 6, iy);
             });
             ctx.restore();
         }
@@ -573,6 +586,8 @@
         }
 
         // ─── The Canvas simulation component ─────────────────────────────────
+        // Ritytan har fler bildpunkter än CSS-storleken, så att texten blir skarp på mobil
+        const DPR = Math.min(2, window.devicePixelRatio || 1);
         function DecayCanvas({ decayType }) {
             const canvasRef   = useRef(null);
             const stateRef    = useRef({ phase: 'idle', progress: 0, rafId: null, startTime: null });
@@ -650,7 +665,9 @@
                         if (fsEl && fsEl.contains(containerRef.current)) {
                             // Fullskärm: fyll bredden, lämna plats för knappraden under
                             const w = Math.round(rect.width || 750);
-                            const h = Math.max(240, window.innerHeight - 104);
+                            // Mobil: lämna också plats för verktygen under scenen
+                            const h = w < 560 ? Math.round(Math.min(w * 1.15, window.innerHeight - 300))
+                                              : Math.max(240, window.innerHeight - 104);
                             setCanvasSize({ w, h });
                         } else {
                             const w = Math.min(rect.width || 750, 750);
@@ -677,9 +694,10 @@
                 const canvas = canvasRef.current;
                 if (!canvas) return;
                 const ctx = canvas.getContext('2d');
-                const w = canvas.width;
-                const h = canvas.height;
-                const nr = cfg.nucleonRadius;
+                const dpr = canvas.width / canvasSize.w;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                const w = canvasSize.w;
+                const h = canvasSize.h;
                 const time = Date.now() / 1000;
                 const labels = LABEL_INFO[decayType];
 
@@ -707,17 +725,21 @@
                 const headingSize = Math.max(16, Math.min(24, w / 30));
                 const titleSize = Math.max(16, Math.min(22, w / 32));
                 const legendLines = { alpha: 3, betaMinus: 4, betaPlus: 4, gamma: 3 }[decayType];
-                const legendBottom = 16 + (legendLines - 1) * 18 + 9;
+                const legendBottom = 16 + (legendLines - 1) * 20 + 9;
                 const stateGap = decayType === 'gamma' ? 26 : 0;   // rad för "Exciterat tillstånd"/"Grundtillstånd"
                 const labelMin = (narrow ? legendBottom + 6 + titleSize / 2 : 24 + headingSize + 14) + stateGap;
                 const areaTop = narrow ? labelMin + titleSize / 2 + 10 : 0;
                 const areaBottom = narrow ? h - 40 : h;
                 function singleGeom() {
-                    const padding = nr * 3;
-                    const availR = Math.min(Math.min(w, h) * 0.42, (areaBottom - areaTop) / 2) - padding;
-                    const scale = maxGridR > 0 ? availR / (maxGridR + nr) : availR;
-                    const drawR = Math.max(nr, scale * 0.48);
-                    const cx = w / 2;
+                    // Nukleonerna nuddar varandra: radien är alltid knappt halva
+                    // avståndet mellan grannar. Små kärnor får ett tak på radien,
+                    // så att partiklarna som sänds ut får plats till höger.
+                    const beta = decayType === 'betaMinus' || decayType === 'betaPlus';
+                    const availR = Math.min(w * 0.27, h * 0.28, (areaBottom - areaTop) / 2 - 12);
+                    const maxDrawR = beta ? (narrow ? w / 28 : Math.max(20, h * 0.04)) : Infinity;
+                    const scale = Math.min(availR / (maxGridR + 0.5), maxDrawR / 0.48);
+                    const drawR = scale * 0.48;
+                    const cx = w * (!narrow ? 0.5 : beta ? 0.34 : 0.41);
                     const cy = narrow ? (areaTop + areaBottom) / 2 : h / 2;
                     const visR = maxGridR * scale + drawR;
                     const labelY = Math.max(cy - visR - 18, labelMin);
@@ -756,17 +778,17 @@
 
                     // Parent isotope label above the nucleus
                     const nLabels = NUCLEUS_LABELS[decayType];
-                    drawNucleusLabel(ctx, w / 2, labelY, nLabels.parent, titleSize, INK);
+                    drawNucleusLabel(ctx, cx, labelY, nLabels.parent, titleSize, INK);
 
                     // "Exciterat tillstånd" label for gamma
                     if (decayType === 'gamma') {
                         ctx.save();
                         ctx.globalAlpha = 0.75 + Math.sin(time * 2) * 0.15;
-                        ctx.font = `bold ${Math.max(11, titleSize * 0.6)}px Poppins, sans-serif`;
+                        ctx.font = `bold ${Math.max(12, titleSize * 0.6)}px Poppins, sans-serif`;
                         ctx.fillStyle = COL_AMBER_TEXT;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
-                        ctx.fillText(window.I18N ? I18N.t('Exciterat tillstånd') : 'Exciterat tillstånd', w / 2, stateY);
+                        ctx.fillText(window.I18N ? I18N.t('Exciterat tillstånd') : 'Exciterat tillstånd', cx, stateY);
                         ctx.restore();
                     }
 
@@ -855,7 +877,7 @@
 
                         // Alpha label above the cluster
                         if (prodProg > 0.4) {
-                            const alphaInfo = { mass: '4', Z: '2', symbol: 'He', name: 'Helium-4' };
+                            const alphaInfo = { mass: '4', Z: '2', symbol: 'He', name: '' };
                             ctx.save();
                             ctx.globalAlpha = clamp((prodProg - 0.4) / 0.25, 0, 1);
                             drawNucleusLabel(ctx, clusterCX, clusterCY - cR - drawR - 14, alphaInfo, lblSize, COL_ALPHA, '(α)');
@@ -961,7 +983,7 @@
                                 ctx.fillStyle = COL_NEUTRINO;
                                 ctx.textAlign = 'center';
                                 ctx.textBaseline = 'alphabetic';
-                                ctx.fillText('\u03BD\u0304\u2091', nx, narrow ? ny + nuRadius + 18 : ny - nuRadius - 10);
+                                fyllText(ctx, 'ν̄', nx, narrow ? ny + nuRadius + 18 : ny - nuRadius - 10);
                                 ctx.restore();
                             }
                         }
@@ -1065,7 +1087,7 @@
                                 ctx.fillStyle = COL_NEUTRINO;
                                 ctx.textAlign = 'center';
                                 ctx.textBaseline = 'alphabetic';
-                                ctx.fillText('\u03BD\u2091', nx, narrow ? ny + nuRadiusBp + 18 : ny - nuRadiusBp - 10);
+                                ctx.fillText('\u03BD', nx, narrow ? ny + nuRadiusBp + 18 : ny - nuRadiusBp - 10);
                                 ctx.restore();
                             }
                         }
@@ -1100,7 +1122,7 @@
                             const gtTopY = cy - (maxGridR * scale + drawR);
                             ctx.save();
                             ctx.globalAlpha = clamp((prodProg - 0.2) / 0.3, 0, 1);
-                            ctx.font = `bold ${Math.max(10, lblSize * 0.7)}px Poppins, sans-serif`;
+                            ctx.font = `bold ${Math.max(12, lblSize * 0.7)}px Poppins, sans-serif`;
                             ctx.fillStyle = '#0f1620';
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'middle';
@@ -1179,10 +1201,11 @@
                     const panelW = w / 2;
 
                     // Compute scale that fits a nucleus in a half-width panel
-                    const padding = nr * 3;
-                    const availR  = Math.min(panelW - 10, h - 80) * 0.40 - padding;
-                    const scale   = maxGridR > 0 ? availR / (maxGridR + nr) : availR;
-                    const drawR   = Math.max(nr, scale * 0.48);
+                    const beta = decayType === 'betaMinus' || decayType === 'betaPlus';
+                    const availR  = Math.min(panelW * (narrow && decayType === 'alpha' ? 0.23 : 0.30), (h - 170) * 0.4);
+                    const maxDrawR = beta ? w / (narrow ? 48 : 75) : Infinity;
+                    const scale   = Math.min(availR / (maxGridR + 0.5), maxDrawR / 0.48);
+                    const drawR   = scale * 0.48;
                     // Smal canvas: tätare produktpartiklar i delad vy (halva bredden per panel),
                     // och etiketterna visar bara nukliden (namnen står i korten under scenen)
                     const eOffS = narrow ? drawR * 3.5 : drawR * 5;
@@ -1208,7 +1231,7 @@
                     ctx.lineWidth = 1.5;
                     ctx.setLineDash([6, 6]);
                     ctx.beginPath();
-                    ctx.moveTo(w / 2, 10);
+                    ctx.moveTo(w / 2, narrow ? legendBottom + 4 : 10);
                     ctx.lineTo(w / 2, h - 10);
                     ctx.stroke();
                     ctx.setLineDash([]);
@@ -1251,7 +1274,7 @@
                     if (decayType === 'gamma') {
                         ctx.save();
                         ctx.globalAlpha = 0.85;
-                        ctx.font = `bold ${Math.max(10, lblSize * 0.7)}px Poppins, sans-serif`;
+                        ctx.font = `bold ${Math.max(12, lblSize * 0.7)}px Poppins, sans-serif`;
                         ctx.fillStyle = COL_AMBER_TEXT;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
@@ -1313,9 +1336,9 @@
                         ctx.restore();
 
                         // Alpha label
-                        const alphaInfo = { mass: '4', Z: '2', symbol: 'He', name: 'Helium-4' };
+                        const alphaInfo = { mass: '4', Z: '2', symbol: 'He', name: '' };
                         ctx.save();
-                        drawNucleusLabel(ctx, clusterCX, clusterCY - cR - drawR - 14, alphaInfo, lblSize, COL_ALPHA, '(\u03B1)');
+                        drawNucleusLabel(ctx, clusterCX, clusterCY - cR - drawR - 14, alphaInfo, lblSize, COL_ALPHA, narrow ? '' : '(\u03B1)');
                         ctx.restore();
                     }
 
@@ -1372,7 +1395,7 @@
 
                         const eInfo = { mass: '0', Z: '-1', symbol: 'e\u207B', name: '' };
                         ctx.save();
-                        drawNucleusLabel(ctx, eFinalX, narrow ? eFinalY + eRadius + 22 : eFinalY - eRadius - 18, eInfo, lblSize, COL_ALPHA, '(\u03B2\u207B)');
+                        drawNucleusLabel(ctx, eFinalX, narrow ? eFinalY + eRadius + 22 : eFinalY - eRadius - 18, eInfo, lblSize, COL_ALPHA, narrow ? '' : '(\u03B2\u207B)');
                         ctx.restore();
 
                         // Antineutrino at final position
@@ -1390,7 +1413,7 @@
                         ctx.fillStyle = COL_NEUTRINO;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'alphabetic';
-                        ctx.fillText('\u03BD\u0304\u2091', nuFinalX, narrow ? nuFinalY + nuRadius + 18 : nuFinalY - nuRadius - 10);
+                        fyllText(ctx, 'ν̄', nuFinalX, narrow ? nuFinalY + nuRadius + 18 : nuFinalY - nuRadius - 10);
                         ctx.restore();
                     }
 
@@ -1445,7 +1468,7 @@
 
                         const eInfoBp = { mass: '0', Z: '1', symbol: 'e\u207A', name: '' };
                         ctx.save();
-                        drawNucleusLabel(ctx, eFinalXBp, narrow ? eFinalYBp + eRadiusBp + 22 : eFinalYBp - eRadiusBp - 18, eInfoBp, lblSize, COL_ALPHA, '(\u03B2\u207A)');
+                        drawNucleusLabel(ctx, eFinalXBp, narrow ? eFinalYBp + eRadiusBp + 22 : eFinalYBp - eRadiusBp - 18, eInfoBp, lblSize, COL_ALPHA, narrow ? '' : '(\u03B2\u207A)');
                         ctx.restore();
 
                         // Neutrino at final position
@@ -1463,7 +1486,7 @@
                         ctx.fillStyle = COL_NEUTRINO;
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'alphabetic';
-                        ctx.fillText('\u03BD\u2091', nuFinalXBp, narrow ? nuFinalYBp + nuRadiusBp + 18 : nuFinalYBp - nuRadiusBp - 10);
+                        ctx.fillText('\u03BD', nuFinalXBp, narrow ? nuFinalYBp + nuRadiusBp + 18 : nuFinalYBp - nuRadiusBp - 10);
                         ctx.restore();
                     }
 
@@ -1482,7 +1505,7 @@
                         // "Grundtillstånd" label
                         const gtTopY = rcy - (maxGridR * scale + drawR);
                         ctx.save();
-                        ctx.font = `bold ${Math.max(10, lblSize * 0.7)}px Poppins, sans-serif`;
+                        ctx.font = `bold ${Math.max(12, lblSize * 0.7)}px Poppins, sans-serif`;
                         ctx.fillStyle = '#0f1620';
                         ctx.textAlign = 'center';
                         ctx.textBaseline = 'middle';
@@ -1560,7 +1583,7 @@
                     drawLegend(ctx, decayType, 64, 16, currentPhase, progress);
                 }
 
-            }, [decayType, nucleons, specialIndices, cfg]);
+            }, [decayType, nucleons, specialIndices, cfg, canvasSize]);
 
             // Animation loop
             const startAnimation = useCallback(() => {
@@ -1657,8 +1680,8 @@
                 <div ref={containerRef} style={{ width: '100%' }}>
                     <canvas
                         ref={canvasRef}
-                        width={canvasSize.w}
-                        height={canvasSize.h}
+                        width={Math.round(canvasSize.w * DPR)}
+                        height={Math.round(canvasSize.h * DPR)}
                         style={{ width: '100%', height: 'auto', borderRadius: '0.75rem', background: 'var(--lab-bg)' }}
                     />
                     <div className="flex gap-3 justify-center mt-5">
@@ -1712,7 +1735,7 @@
         }
 
         // ─── Equation display for each decay ─────────────────────────────────
-        // Nuklidbeteckning med masstalet ovanför atomnumret, till vänster om
+        // Nuklidbeteckning med nukleontalet ovanför protontalet, till vänster om
         // symbolen (som i genomgången), i stället för sup + sub på rad.
         function Nuc({ a, z, sym }) {
             return (
@@ -1742,7 +1765,7 @@
                         <span>+</span>
                         <Nuc a="0" z="−1" sym="e" />
                         <span>+</span>
-                        <span>&nu;&#x0305;<sub>e</sub></span>
+                        <span style={{ textDecoration: 'overline' }}>&nu;</span>
                     </React.Fragment>
                 ),
                 betaPlus: (
@@ -1751,9 +1774,9 @@
                         <span>&rarr;</span>
                         <Nuc a="18" z="8" sym="O" />
                         <span>+</span>
-                        <Nuc a="0" z="+1" sym="e" />
+                        <Nuc a="0" z="1" sym="e" />
                         <span>+</span>
-                        <span>&nu;<sub>e</sub></span>
+                        <span>&nu;</span>
                     </React.Fragment>
                 ),
                 gamma: (
@@ -1776,10 +1799,10 @@
         // ─── Explanation text for each decay ──────────────────────────────────
         function DecayExplanation({ decayType }) {
             const texts = {
-                alpha: 'En alfapartikel (2 protoner och 2 neutroner) lämnar kärnan. Masstalet minskar med 4 och atomnumret minskar med 2. Radium-226 omvandlas till Radon-222.',
-                betaMinus: 'En neutron i kärnan omvandlas till en proton. En elektron (e⁻), betapartikeln, och en antineutrino (ν̄ₑ) sänds ut. Atomnumret ökar med 1, masstalet är oförändrat. Kol-14 omvandlas till Kväve-14.',
-                betaPlus: 'En proton i kärnan omvandlas till en neutron. En positron (e⁺), betapartikeln, och en neutrino (νₑ) sänds ut. Atomnumret minskar med 1, masstalet är oförändrat. Fluor-18 omvandlas till Syre-18. Samma omvandling kan också ske genom elektroninfångning: kärnan fångar in en av atomens egna elektroner i stället för att sända ut en positron.',
-                gamma: 'Kärnan befinner sig i ett exciterat tillstånd (hög energi). Den avger energi som en gammafoton (elektromagnetisk strålning) och övergår till grundtillståndet. Varken masstal eller atomnummer förändras. Teknetium-99 i exciterat tillstånd övergår till grundtillståndet.',
+                alpha: 'En alfapartikel (2 protoner och 2 neutroner) lämnar kärnan. Nukleontalet minskar med 4 och protontalet med 2. Radium-226 omvandlas till radon-222.',
+                betaMinus: 'En neutron i kärnan omvandlas till en proton. Samtidigt bildas en elektron (e⁻) och en antineutrino, som lämnar kärnan. Elektronen kallas betapartikel och fanns inte i kärnan innan. Protontalet ökar med 1 och nukleontalet är oförändrat. Kol-14 omvandlas till kväve-14.',
+                betaPlus: 'En proton i kärnan omvandlas till en neutron. Samtidigt bildas en positron (e⁺) och en neutrino (ν), som lämnar kärnan. Positronen kallas betapartikel. Protontalet minskar med 1 och nukleontalet är oförändrat. Fluor-18 omvandlas till syre-18. Samma omvandling kan också ske genom elektroninfångning: kärnan fångar in en av atomens egna elektroner i stället för att sända ut en positron.',
+                gamma: 'Kärnan är exciterad, alltså har den mer energi än i grundtillståndet. Den sänder ut en gammafoton och får lägre energi. Varken nukleontalet eller protontalet ändras. Teknetium-99 i exciterat tillstånd övergår till grundtillståndet.',
             };
             return <p className="explanation-box">{texts[decayType]}</p>;
         }
@@ -1795,11 +1818,11 @@
             }
             if (decayType === 'betaMinus') {
                 items.push({ color: COL_ELECTRON, label: 'Elektron (e⁻)' });
-                items.push({ color: '#5a6170', label: 'Antineutrino (ν̄ₑ)' });
+                items.push({ color: '#5a6170', label: 'Antineutrino (ν̄)' });
             }
             if (decayType === 'betaPlus') {
                 items.push({ color: '#ec4899', label: 'Positron (e⁺)' });
-                items.push({ color: '#5a6170', label: 'Neutrino (νₑ)' });
+                items.push({ color: '#5a6170', label: 'Neutrino (ν)' });
             }
             if (decayType === 'gamma') {
                 items.push({ color: COL_AMBER_TEXT, label: 'Gammafoton (γ)' });
@@ -1921,7 +1944,7 @@
                         <div className="breadcrumb mb-4">
                             <a href="index.html">Hem</a>
                             <span className="mx-2">/</span>
-                            <a href="fysik1.html">Fysik nivå 1</a>
+                            <a href="katalog.html?id=fy1-9.1">Fysik nivå 1</a>
                             <span className="mx-2">/</span>
                             <span>Radioaktivt sönderfall</span>
                         </div>
@@ -1932,9 +1955,8 @@
                                 Radioaktivt sönderfall
                             </h1>
                             <p className="text-sm md:text-base max-w-2xl leading-relaxed" style={{ color: 'var(--lab-ink-soft, #3f4a5c)' }}>
-                                Utforska de fyra typerna av radioaktivt sönderfall. Varje atomkärna är uppbyggd
-                                av protoner (röda) och neutroner (grå). Välj sönderfall, starta det och se vilka
-                                partiklar som lämnar kärnan.
+                                Här ser du fyra typer av sönderfall. Protonerna är röda och neutronerna är grå.
+                                Välj ett sönderfall, starta det och se vad som lämnar kärnan.
                             </p>
                         </div>
 
@@ -2017,7 +2039,7 @@
 
                         {/* Equation */}
                         <div className="mb-4">
-                            <div className="section-kicker text-center">Kärnreaktionsformel</div>
+                            <div className="section-kicker text-center">Sönderfallsformel</div>
                             <DecayEquation decayType={activeTab} />
                         </div>
 
@@ -2031,22 +2053,22 @@
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                             <div className="glass-card-light rounded-xl p-4 info-card">
                                 <h3 className="text-sm font-semibold mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                                    Om visualiseringen
+                                    Så är simuleringen förenklad
                                 </h3>
                                 <p className="text-sm leading-relaxed" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                                    Kärnorna ritas med hexagonal packning för att efterlikna hur nukleoner sitter
-                                    tätt packade i verkligheten. Storlekarna är inte i skala: en riktig atomkärna
-                                    är bara ungefär en hundratusendel av atomens storlek.
+                                    Du bestämmer när kärnan sönderfaller. I verkligheten är det slumpmässigt. Kärnan är
+                                    egentligen klotformad, inte platt. Partiklarna är inte ritade i skala, och de rör
+                                    sig mycket fortare i verkligheten.
                                 </p>
                             </div>
                             <div className="glass-card-light rounded-xl p-4 info-card">
                                 <h3 className="text-sm font-semibold mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                                    Bevarandelagarna
+                                    Det här bevaras
                                 </h3>
                                 <p className="text-sm leading-relaxed" style={{ fontFamily: 'Poppins, sans-serif' }}>
-                                    Vid alla typer av sönderfall bevaras det totala masstalet (antalet nukleoner) och
-                                    den totala laddningen. Energi och rörelsemängd bevaras också. Det är kärnfysikens
-                                    grundlagar.
+                                    Vid alla sönderfall bevaras antalet nukleoner och den totala laddningen. Därför är
+                                    summan av de övre talen, och summan av de nedre talen, lika på båda sidor om pilen.
+                                    Energi och rörelsemängd bevaras också.
                                 </p>
                             </div>
                         </div>

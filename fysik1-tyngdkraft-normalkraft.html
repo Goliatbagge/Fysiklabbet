@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tyngdkraft och normalkraft — Fysiklabbet</title>
-    <meta name="description" content="Fyra situationer sida vid sida — låda på golv, låda på lutande plan, hand mot vägg och ballong mot tak. Dra i reglagen och se hur normalkraften alltid står vinkelrätt mot ytan och balanserar den pålagda kraften.">
+    <meta name="description" content="Ändra massan, byt mellan jorden, månen och Mars, tryck på lådan och luta underlaget. Se hur tyngdkraften och normalkraften ändras, i skala.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-tyngdkraft-normalkraft.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Tyngdkraft och normalkraft — Fysik nivå 1">
-    <meta property="og:description" content="Fyra situationer sida vid sida — låda på golv, låda på lutande plan, hand mot vägg och ballong mot tak. Dra i reglagen och se hur normalkraften alltid står vinkelrätt mot ytan och balanserar den pålagda kraften.">
+    <meta property="og:description" content="Ändra massan, byt mellan jorden, månen och Mars, tryck på lådan och luta underlaget. Se hur tyngdkraften och normalkraften ändras, i skala.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-tyngdkraft-normalkraft.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tyngdkraft och normalkraft — Fysik nivå 1">
-    <meta name="twitter:description" content="Fyra situationer sida vid sida — låda på golv, låda på lutande plan, hand mot vägg och ballong mot tak. Dra i reglagen och se hur normalkraften alltid står vinkelrätt mot ytan och balanserar den pålagda kraften.">
+    <meta name="twitter:description" content="Ändra massan, byt mellan jorden, månen och Mars, tryck på lådan och luta underlaget. Se hur tyngdkraften och normalkraften ändras, i skala.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -62,11 +62,14 @@
         }
         .stage:fullscreen, .stage:-webkit-full-screen {
             width: 100vw; height: 100vh; border-radius: 0;
-            display: flex; align-items: center; justify-content: center;
-            overflow: auto;
+            display: flex; overflow: auto;
         }
         .stage:fullscreen .panel-grid, .stage:-webkit-full-screen .panel-grid {
-            width: min(1100px, 94vw);
+            width: min(1100px, 100%); margin: auto;
+        }
+        /* bred skärm: alla fyra rutorna på en rad, så att inget behöver skrollas */
+        @media (min-width: 1100px) {
+            .stage:fullscreen .panel-grid { width: 100%; grid-template-columns: repeat(4, 1fr); }
         }
 
         .rt-toggle {
@@ -98,16 +101,25 @@
         .panel-svg svg { width: 100%; height: auto; display: block; }
         .panel-readout {
             display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 6px;
-            font-size: 13px; color: var(--lab-ink, #0f1620);
+            font-size: 14px; min-height: 46px; align-content: flex-start; color: var(--lab-ink, #0f1620);
         }
-        .panel-readout .ro-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .panel-readout .ro-val { font-weight: 700; }
         .panel-slider { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
         .panel-slider .ps-label {
             font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600;
-            min-width: 92px; flex-shrink: 0;
+            width: 92px; flex-shrink: 0; line-height: 1.25;
         }
-        .panel-slider input[type="range"] { flex: 1; cursor: pointer; }
+        .panel-slider input[type="range"] { flex: 1; min-width: 60px; cursor: pointer; }
+        .panel-slider .ro-val { min-width: 60px; text-align: right; font-size: 14px; font-weight: 700; }
+        .ro-not { color: var(--lab-ink-soft, #3f4754); font-weight: 400; }
+        .platsval { display: flex; gap: 6px; margin: 2px 0 6px; }
+        .platsval button {
+            flex: 1; padding: 6px 4px; border-radius: 8px; font-size: 14px; font-weight: 600;
+            background: #fffdf8; border: 1px solid rgba(15,22,32,0.28); color: var(--lab-ink, #0f1620); cursor: pointer;
+        }
+        .platsval button.vald { background: var(--lab-ink, #0f1620); color: #fffdf8; }
+        .panel-kryss { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 2px 0 6px; cursor: pointer; }
 
         .accordion-head {
             cursor: pointer; display: flex; justify-content: space-between;
@@ -201,319 +213,240 @@
             return s.replace('.', ',');
         };
 
-        // Färger för krafter
+        // Samma kraftfärger som i genomgången
         const COL = {
-            tyngd: '#7c3aed', // lila — tyngdkraft
-            push:  '#0284c7', // blå — pålagd kraft (hand / lyftkraft)
-            norm:  '#15803d', // grön — normalkraft (balanserar)
-            frik:  '#c4730f', // orange — friktion (håller lådan kvar på planet)
-            ink:   '#0f1620',
+            tyngd: '#c0392b', push: '#2563c9', norm: '#0b7f75', frik: '#a85a08', ink: '#0f1620',
         };
-
         const DEG = Math.PI / 180;
-        const ALPHA = 30;                 // lutande planets vinkel
-        const COSA = Math.cos(ALPHA * DEG);
-        const SINA = Math.sin(ALPHA * DEG);
+        const PLATSER = [
+            { id: 'jorden', namn: 'Jorden', g: 9.82, dec: 2 },
+            { id: 'manen', namn: 'Månen', g: 1.62, dec: 2 },
+            { id: 'mars', namn: 'Mars', g: 3.7, dec: 1 },
+        ];
 
-        // Pillängd (px) som funktion av kraft (N). Klampad så pilen aldrig
-        // blir kortare än en synlig stump.
-        const scale = (F, ref, lmax) => Math.max(7, (F / ref) * lmax);
-
-        // ── SVG-pil (mättad färg, ingen vit kontur på ljus bakgrund) ──
-        const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 15, dash = false, opacity = 1 }) => {
-            const ang = Math.atan2(y2 - y1, x2 - x1);
+        // Kraftpil. Längden är kraften gånger panelens skala, aldrig förlängd,
+        // så pilarna går att jämföra. Huvudet krymper bara när pilen är kort.
+        const Arrow = ({ x1, y1, x2, y2, color, width = 4.6, head = 12, dash = false, kant = false }) => {
             const len = Math.hypot(x2 - x1, y2 - y1);
-            if (len < 1) return null;
-            const hw = 0.42;
-            const bx = x2 - head * 0.82 * Math.cos(ang);
-            const by = y2 - head * 0.82 * Math.sin(ang);
-            const pL = [x2 - head * Math.cos(ang - hw), y2 - head * Math.sin(ang - hw)];
-            const pR = [x2 - head * Math.cos(ang + hw), y2 - head * Math.sin(ang + hw)];
+            if (len < 0.8) return null;
+            const h = Math.min(head, len * 0.6), b = h * 0.56, w = Math.min(width, b * 1.2);
+            const ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+            const bx = x2 - h * ux, by = y2 - h * uy;
+            const pts = `${bx - b * uy},${by + b * ux} ${x2},${y2} ${bx + b * uy},${by - b * ux}`;
             return (
-                <g opacity={opacity}>
-                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={width}
-                          strokeLinecap="round" strokeDasharray={dash ? '6 5' : undefined} />
-                    <polygon points={`${x2},${y2} ${pL[0]},${pL[1]} ${pR[0]},${pR[1]}`} fill={color} />
+                <g>
+                    {kant && <line x1={x1} y1={y1} x2={bx} y2={by} stroke="rgba(15,22,32,0.5)" strokeWidth={w + 2} strokeLinecap="butt" />}
+                    <line x1={x1} y1={y1} x2={bx} y2={by} stroke={color} strokeWidth={w}
+                          strokeLinecap="butt" strokeDasharray={dash ? '6 4' : undefined} />
+                    <polygon points={pts} fill={color} stroke={kant ? 'rgba(15,22,32,0.5)' : 'none'} strokeWidth="0.8" />
                 </g>
             );
         };
 
-        // Kraftbeteckning F_sub (F kursiv, index upprätt) — symbol utan värde.
-        const FLabel = ({ x, y, sub, color, anchor = 'middle', size = 15 }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={700} fill={color}>
+        // Kraftbeteckning: F kursivt, index upprätt
+        const FLabel = ({ x, y, sub, color, anchor = 'middle', size = 17 }) => (
+            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={600} fill={color}>
                 <tspan fontStyle="italic">F</tspan>
-                <tspan fontSize={size * 0.72} dy={size * 0.22}>{sub}</tspan>
+                {sub ? <tspan fontSize={size * 0.72} dy={size * 0.22}>{sub}</tspan> : null}
             </text>
         );
+        const Txt = ({ x, y, children, anchor = 'middle' }) => (
+            <text x={x} y={y} textAnchor={anchor} fontSize="14" fill={COL.ink}>{children}</text>
+        );
 
-        // Markmönster (snedstreck) under en vågrät linje
-        const Hatch = ({ x0, x1, y, n = 14, len = 9, color = 'rgba(15,22,32,0.40)' }) => {
-            const items = [];
-            const step = (x1 - x0) / n;
-            for (let i = 0; i <= n; i++) {
-                const xx = x0 + i * step;
-                items.push(<line key={i} x1={xx} y1={y} x2={xx - len} y2={y + len} stroke={color} strokeWidth="1.5" />);
-            }
-            return <g>{items}</g>;
+        const Golv = ({ x0, x1, y }) => {
+            const s = [];
+            for (let x = x0 + 10; x <= x1; x += 14) s.push(<line key={x} x1={x} y1={y} x2={x - 8} y2={y + 8} stroke="rgba(15,22,32,0.32)" strokeWidth="1.2" />);
+            return <g><line x1={x0} y1={y} x2={x1} y2={y} stroke={COL.ink} strokeWidth="2.2" />{s}</g>;
         };
 
-        // Liten kvadrat som markerar den räta vinkeln mellan en yta (d1) och
-        // normalkraften (d2). d1/d2 är enhetsvektorer ut från hörnpunkten (x,y).
-        const RightAngle = ({ x, y, d1, d2, size = 11, color = 'rgba(15,22,32,0.78)' }) => {
-            const a = { x: x + d1.x * size, y: y + d1.y * size };
-            const c = { x: x + (d1.x + d2.x) * size, y: y + (d1.y + d2.y) * size };
-            const b = { x: x + d2.x * size, y: y + d2.y * size };
-            return <polyline points={`${a.x},${a.y} ${c.x},${c.y} ${b.x},${b.y}`}
-                             fill="none" stroke={color} strokeWidth="1.7"
-                             strokeLinejoin="round" strokeLinecap="round" />;
-        };
+        // Liten kvadrat som visar den räta vinkeln mellan ytan (d1) och normalkraften (d2)
+        const RightAngle = ({ x, y, d1, d2, size = 13 }) => (
+            <polyline points={`${x + d1.x * size},${y + d1.y * size} ${x + (d1.x + d2.x) * size},${y + (d1.y + d2.y) * size} ${x + d2.x * size},${y + d2.y * size}`}
+                      fill="none" stroke="rgba(15,22,32,0.8)" strokeWidth="1.6" strokeLinejoin="round" />
+        );
 
-        // ════════════════════════════════════════════════════════
-        //  FYRA SMÅ SCENER (viewBox 0 0 300 260)
-        // ════════════════════════════════════════════════════════
-        const REF_KG = 1000, LMAX_FLOOR = 58, LMAX_INCL = 76;
-        const REF_HAND = 600, LMAX_HAND = 72;
-        // Ballongen är en vanlig festballong (latex, ~30 cm). Lyftkraften är
-        // tyngden av den undanträngda luften (1,2 kg/m³ · 9,82 N/kg =
-        // 11,8 N per m³), så volymen — och ballongens ritade storlek — växer
-        // med lyftkraften: 0,15 N motsvarar ~13 liter, 0,25 N ~21 liter.
-        // Ballongens tyngd = höljets tyngd + heliumets tyngd, där heliumet
-        // väger ungefär 14 % av den luft det tränger undan (0,17 mot
-        // 1,2 kg/m³).
-        const REF_LYFT = 0.25, LMAX_LYFT = 84;
-        const BALLONG_HOLJE = 0.035;      // höljets tyngd, N (~3,5 g latex)
-        const HELIUM_KVOT = 0.14;         // heliumets tyngd per newton lyftkraft
-        const LUFT_RHO_G = 1.2 * 9.82;    // luftens tyngd per m³, N/m³
-        const balloonFG = (FL) => BALLONG_HOLJE + HELIUM_KVOT * FL;
-        const balloonLiter = (FL) => FL / LUFT_RHO_G * 1000;
+        // ── Scenernas skalor, bildpunkter per newton ──
+        const PX_LADA = 0.2, PX_VAGG = 0.24, PX_BALLONG = 250;
+        const ladBredd = (m) => 46 + m * 0.6, ladHojd = (m) => 34 + m * 0.36;
 
-        // 1 ── Låda på golv ──────────────────────────────────────
-        const FloorScene = ({ F, rt }) => {
-            const L = scale(F, REF_KG, LMAX_FLOOR);
-            const floorY = 196, boxW = 78, boxH = 48, cx = 150, boxTop = floorY - boxH;
-            const cmY = boxTop + boxH / 2;
+        // 1. Låda på golv: massa, plats och en kraft nedåt (positiv) eller uppåt (negativ)
+        const FloorScene = ({ m, g, F, rt }) => {
+            const FG = m * g, lyfter = -F > FG + 1e-9, FN = Math.max(0, FG + F);
+            const y0 = 190, golv = lyfter ? y0 - 16 : y0, cx = 150;
+            const w = ladBredd(m), h = ladHojd(m), topp = golv - h, cm = golv - h / 2;
+            const tipG = cm + FG * PX_LADA;
             return (
-                <svg viewBox="0 0 300 260">
-                    <line x1="26" y1={floorY} x2="274" y2={floorY} stroke={COL.ink} strokeWidth="3" strokeLinecap="round" />
-                    <Hatch x0="36" x1="264" y={floorY} />
-                    <rect x={cx - boxW / 2} y={boxTop} width={boxW} height={boxH} rx="5"
-                          fill="#d9b382" stroke={COL.ink} strokeWidth="2" />
-                    {/* Tyngdkraft — från tyngdpunkten, rakt ned */}
-                    <Arrow x1={cx} y1={cmY} x2={cx} y2={cmY + L} color={COL.tyngd} />
-                    <circle cx={cx} cy={cmY} r="2.6" fill={COL.ink} />
-                    <FLabel x={cx + 12} y={cmY + L} sub="G" color={COL.tyngd} anchor="start" />
-                    {/* Normalkraft — från kontaktpunkten, rakt upp (sidoförskjuten för läsbarhet) */}
-                    <Arrow x1={cx - 17} y1={floorY} x2={cx - 17} y2={floorY - L} color={COL.norm} />
-                    <FLabel x={cx - 17} y={floorY - L - 7} sub="N" color={COL.norm} />
-                    {rt && <RightAngle x={cx - 17} y={floorY} d1={{ x: -1, y: 0 }} d2={{ x: 0, y: -1 }} />}
+                <svg viewBox="0 0 300 280" role="img" aria-label="En låda på ett golv med tyngdkraften nedåt och normalkraften uppåt.">
+                    <Golv x0={24} x1={276} y={y0} />
+                    <rect x={cx - w / 2} y={topp} width={w} height={h} rx="3" fill="#dcc096" stroke="#7a5a32" strokeWidth="1.8" />
+                    <line x1={cx - w / 2} y1={topp + h * 0.24} x2={cx + w / 2} y2={topp + h * 0.24} stroke="#b48a5a" strokeWidth="1.4" />
+                    {F > 0 && (
+                        <g transform={`translate(${cx} ${topp})`}>
+                            <path d="M-10,-48 L-11,-32 C-20,-30 -22,-24 -22,-16 V-6 Q-22,0 -16,0 H14 Q20,0 20,-6 V-18 C20,-26 18,-30 11,-32 L10,-48 Z" fill="#c98f63" stroke="#7a4e2e" strokeWidth="1.5" strokeLinejoin="round" />
+                            <path d="M-11,-1 V-15 M-1,-1 V-15 M9,-1 V-14" stroke="#7a4e2e" strokeWidth="1.2" fill="none" />
+                            <path d="M-21,-20 C-12,-24 4,-22 7,-17 C8,-12 1,-11 -6,-13" fill="#c98f63" stroke="#7a4e2e" strokeWidth="1.3" strokeLinecap="round" />
+                            <path d="M-15,-78 H15 L13,-42 H-13 Z" fill="#6f8fb5" stroke="#3f5f86" strokeWidth="1.4" />
+                        </g>
+                    )}
+                    {F < 0 && (
+                        <g>
+                            <line x1={cx - 9} y1="8" x2={cx - 9} y2={topp - 7} stroke="#7a6a4f" strokeWidth="2.4" />
+                            <path d={`M${cx - 15},${topp} a6,7 0 0 1 12,0`} fill="none" stroke="#5b6570" strokeWidth="2.6" />
+                        </g>
+                    )}
+                    {F > 0 && <Arrow x1={cx - 9} y1={topp} x2={cx - 9} y2={topp + F * PX_LADA} color={COL.push} />}
+                    {F < 0 && <Arrow x1={cx - 9} y1={topp - 7} x2={cx - 9} y2={topp - 7 + F * PX_LADA} color={COL.push} />}
+                    {F !== 0 && <FLabel x={cx - w / 2 - 8} y={F > 0 ? topp + 14 : topp - 8} color={COL.push} anchor="end" />}
+                    <Arrow x1={cx} y1={cm} x2={cx} y2={tipG} color={COL.tyngd} />
+                    <circle cx={cx} cy={cm} r="3" fill={COL.tyngd} />
+                    <FLabel x={cx - 10} y={Math.max(tipG, y0 + 27)} sub="G" color={COL.tyngd} anchor="end" />
+                    <Arrow x1={cx + 9} y1={golv} x2={cx + 9} y2={golv - FN * PX_LADA} color={COL.norm} />
+                    {FN > 0.5 && <FLabel x={cx + w / 2 + 10} y={Math.min(golv - FN * PX_LADA + 6, golv - 8)} sub="N" color={COL.norm} anchor="start" />}
+                    {rt && FN > 0.5 && <RightAngle x={cx + 9} y={golv} d1={{ x: 1, y: 0 }} d2={{ x: 0, y: -1 }} />}
+                    {lyfter && <Txt x={150} y={268}>Lådan lyfter från golvet</Txt>}
                 </svg>
             );
         };
 
-        // 2 ── Låda på lutande plan ───────────────────────────────
-        const InclineScene = ({ F, rt }) => {
-            const Lg = scale(F, REF_KG, LMAX_INCL);
-            const Ln = Lg * COSA;                       // F_G · cos α  (= F_N)
-            const Lp = Lg * SINA;                       // F_G · sin α  (= F_f, längs planet)
-            // Triangel: A (lågt vänster) → B (lågt höger) → topp (höger uppe)
-            const A = { x: 34, y: 206 }, Bx = 264;
-            const H = (Bx - A.x) * Math.tan(ALPHA * DEG);
-            const top = { x: Bx, y: A.y - H };
-            // Ytans riktning (uppför, mot höger) och utåtnormal (upp-vänster)
-            const u = { x: Math.cos(ALPHA * DEG), y: -Math.sin(ALPHA * DEG) };
-            const nout = { x: -Math.sin(ALPHA * DEG), y: -Math.cos(ALPHA * DEG) };
-            const nin = { x: Math.sin(ALPHA * DEG), y: Math.cos(ALPHA * DEG) };
-            // Kontaktpunkt P på hypotenusan, lådans tyngdpunkt C ovanför ytan
-            const t = 0.42;
-            const P = { x: A.x + (Bx - A.x) * t, y: A.y + (top.y - A.y) * t };
-            const half = 22;
-            const C = { x: P.x + nout.x * half, y: P.y + nout.y * half };
-            // Komposanternas och tyngdkraftens spetsar (parallellogram med F_G som diagonal)
-            const gTip = { x: C.x, y: C.y + Lg };
-            const perpTip = { x: C.x + nin.x * Ln, y: C.y + nin.y * Ln };
-            const parTip = { x: C.x - u.x * Lp, y: C.y - u.y * Lp };
+        // 2. Låda på ett underlag som lutar
+        const InclineScene = ({ m, alfa, rt, komp }) => {
+            const FG = m * 9.82, c = Math.cos(alfa * DEG), s = Math.sin(alfa * DEG);
+            const Lg = FG * PX_LADA, Ln = Lg * c, Lp = Lg * s;
+            const u = { x: c, y: -s }, n = { x: -s, y: -c };
+            const A = { x: 34, y: 192 }, L = 226;
+            const B = { x: A.x + L * u.x, y: A.y + L * u.y };
+            const P = { x: A.x + 0.5 * L * u.x, y: A.y + 0.5 * L * u.y };
+            const w = ladBredd(m), h = ladHojd(m);
+            const C = { x: P.x + n.x * h / 2, y: P.y + n.y * h / 2 };
+            const g = { x: C.x, y: C.y + Lg };
+            const perp = { x: C.x - n.x * Ln, y: C.y - n.y * Ln }, par = { x: C.x - u.x * Lp, y: C.y - u.y * Lp };
+            const N0 = { x: P.x + u.x * 6, y: P.y + u.y * 6 };
+            const f0 = { x: P.x + u.x * w / 2, y: P.y + u.y * w / 2 };
+            const dN = Math.max(Ln + 8, h + 14);
+            const yG = Math.max(g.y + 2, C.y + h / (2 * c) + 18);
+            const nT = { x: N0.x + n.x * Ln, y: N0.y + n.y * Ln };
             return (
-                <svg viewBox="0 0 300 260">
-                    <polygon points={`${A.x},${A.y} ${Bx},${A.y} ${top.x},${top.y}`}
-                             fill="#cdbb98" stroke={COL.ink} strokeWidth="2" strokeLinejoin="round" />
-                    <Hatch x0={A.x + 6} x1={Bx} y={A.y} n="13" />
-                    {/* vinkelmarkering vid A */}
-                    <path d={`M ${A.x + 34} ${A.y} A 34 34 0 0 0 ${A.x + 34 * u.x} ${A.y + 34 * u.y}`}
-                          fill="none" stroke={COL.ink} strokeWidth="1.4" />
-                    <text x={A.x + 41} y={A.y - 9} fontSize="13" fontWeight="600" fill={COL.ink}>{ALPHA}°</text>
-                    {/* lådan, roterad längs planet */}
-                    <g transform={`rotate(${-ALPHA} ${C.x} ${C.y})`}>
-                        <rect x={C.x - 28} y={C.y - half} width="56" height={half * 2} rx="4"
-                              fill="#d9b382" stroke={COL.ink} strokeWidth="2" />
+                <svg viewBox="0 0 300 280" role="img" aria-label="En låda på ett lutande underlag. Normalkraften är vinkelrät mot underlaget.">
+                    {alfa > 0 && <polygon points={`${A.x},${A.y} ${B.x},${A.y} ${B.x},${B.y}`} fill="rgba(15,22,32,0.05)" stroke="none" />}
+                    <Golv x0={24} x1={276} y={A.y} />
+                    {alfa > 0 && <path d={`M${A.x},${A.y} L${B.x},${B.y} V${A.y}`} fill="none" stroke={COL.ink} strokeWidth="1.8" strokeLinejoin="round" />}
+                    {alfa >= 10 && <path d={`M${A.x + 26},${A.y} A26,26 0 0 0 ${A.x + 26 * c},${A.y - 26 * s}`} fill="none" stroke={COL.ink} strokeWidth="1.4" />}
+                    {alfa >= 10 && <text x={alfa < 24 ? A.x + 14 : A.x + 30} y={alfa < 24 ? A.y + 24 : A.y - 5} fontSize="14" fill={COL.ink}>{alfa}°</text>}
+                    <g transform={`rotate(${-alfa} ${C.x} ${C.y})`}>
+                        <rect x={C.x - w / 2} y={C.y - h / 2} width={w} height={h} rx="3" fill="#dcc096" stroke="#7a5a32" strokeWidth="1.8" />
+                        <line x1={C.x - w / 2} y1={C.y - h * 0.26} x2={C.x + w / 2} y2={C.y - h * 0.26} stroke="#b48a5a" strokeWidth="1.4" />
                     </g>
-                    {/* parallellogram-guider som visar F_G:s uppdelning */}
-                    <line x1={perpTip.x} y1={perpTip.y} x2={gTip.x} y2={gTip.y} stroke={COL.tyngd} strokeWidth="1.2" strokeDasharray="3 4" opacity="0.4" />
-                    <line x1={parTip.x} y1={parTip.y} x2={gTip.x} y2={gTip.y} stroke={COL.tyngd} strokeWidth="1.2" strokeDasharray="3 4" opacity="0.4" />
-                    {/* komposant längs planet, F_G · sin α (streckad) */}
-                    <Arrow x1={C.x} y1={C.y} x2={parTip.x} y2={parTip.y} color={COL.tyngd} width={4} head={11} dash opacity={0.9} />
-                    {/* komposant vinkelrät mot planet, F_G · cos α — lika lång som F_N (streckad) */}
-                    <Arrow x1={C.x} y1={C.y} x2={perpTip.x} y2={perpTip.y} color={COL.tyngd} width={4} head={11} dash opacity={0.9} />
-                    {/* Tyngdkraft — från tyngdpunkten, rakt nedåt (heldragen) */}
-                    <Arrow x1={C.x} y1={C.y} x2={gTip.x} y2={gTip.y} color={COL.tyngd} />
-                    <circle cx={C.x} cy={C.y} r="2.6" fill={COL.ink} />
-                    <FLabel x={gTip.x + 11} y={gTip.y - 1} sub="G" color={COL.tyngd} anchor="start" />
-                    {/* Normalkraft — vinkelrät ut från ytan. Ritas från lådans tyngdpunkt C,
-                         dvs samma utgångspunkt som den vinkelräta tyngdkomposanten men åt motsatt
-                         håll, så att F_N och F_G·cos α blir EXAKT lika långa och speglar varandra
-                         (annars ser komposanten kortare ut, trots att de är lika stora). */}
-                    <Arrow x1={C.x} y1={C.y} x2={C.x + nout.x * Ln} y2={C.y + nout.y * Ln} color={COL.norm} />
-                    <FLabel x={C.x + nout.x * (Ln + 14)} y={C.y + nout.y * (Ln + 14) + 4} sub="N" color={COL.norm} anchor="end" />
-                    {/* Friktion — håller emot komposanten längs planet, annars skulle
-                         lådan glida. Skalenligt exakt lika lång som F_G · sin α men
-                         motriktad (uppför planet), med svansen i lådans bakkant vid
-                         kontaktytan — pilen sticker ut uppför planet, utanför lådan. */}
-                    <Arrow x1={P.x + u.x * 28} y1={P.y + u.y * 28}
-                           x2={P.x + u.x * (28 + Lp)} y2={P.y + u.y * (28 + Lp)} color={COL.frik} />
-                    <FLabel x={P.x + u.x * (28 + Lp + 6) + nout.x * 18}
-                            y={P.y + u.y * (28 + Lp + 6) + nout.y * 18 + 4} sub="f" color={COL.frik} anchor="start" />
-                    {/* rät vinkel mellan planet (u) och normalen (nout) vid kontaktpunkten P */}
-                    {rt && <RightAngle x={P.x} y={P.y} d1={u} d2={nout} />}
+                    {komp && alfa > 0 && (
+                        <g>
+                            <path d={`M${perp.x},${perp.y} L${g.x},${g.y} L${par.x},${par.y}`} fill="none" stroke={COL.tyngd} strokeWidth="1.2" strokeDasharray="3 4" opacity="0.55" />
+                            <Arrow x1={C.x} y1={C.y} x2={par.x} y2={par.y} color={COL.tyngd} width={3.2} head={10} dash />
+                            <Arrow x1={C.x} y1={C.y} x2={perp.x} y2={perp.y} color={COL.tyngd} width={3.2} head={10} dash />
+                        </g>
+                    )}
+                    <Arrow x1={C.x} y1={C.y} x2={g.x} y2={g.y} color={COL.tyngd} />
+                    <circle cx={C.x} cy={C.y} r="3" fill={COL.tyngd} />
+                    <FLabel x={C.x + 10} y={yG < A.y - 5 ? yG : Math.max(g.y, A.y + 27)} sub="G" color={COL.tyngd} anchor="start" />
+                    <Arrow x1={N0.x} y1={N0.y} x2={nT.x} y2={nT.y} color={COL.norm} />
+                    <FLabel x={N0.x + n.x * dN - 8} y={N0.y + n.y * dN + 2} sub="N" color={COL.norm} anchor="end" />
+                    {alfa > 0 && <Arrow x1={f0.x} y1={f0.y} x2={f0.x + u.x * Lp} y2={f0.y + u.y * Lp} color={COL.frik} />}
+                    {alfa > 0 && <FLabel x={f0.x + u.x * Lp + 4} y={f0.y + u.y * Lp - 12} sub="f" color={COL.frik} anchor="middle" />}
+                    {rt && <RightAngle x={N0.x} y={N0.y} d1={u} d2={n} />}
                 </svg>
             );
         };
 
-        // 3 ── Hand mot vägg (slank sidoprofil: handflatan platt mot väggen,
-        //      fingrarna pekar uppåt längs väggen, tummen sticker upp på närsidan,
-        //      underarmen kommer in förkortad från nedre vänster) ──
+        // 3. En hand trycker en bok mot en vägg
         const WallScene = ({ F, rt }) => {
-            const L = scale(F, REF_HAND, LMAX_HAND);
-            const wallX = 214;
-            const skin = '#e7b489', skin2 = '#efc09b';
-            // En bok ligger mot väggen; handen trycker handflatan platt mot bokens framsida.
-            const bookW = 18, bookX = wallX - bookW;   // bokens framsida (vänster) vid bookX
-            const xW = bookX;                // handens kant ligger an mot bokens framsida
-            // Underarm + hand i en sammanhängande, slank silhuett (vi ser handen från sidan,
-            // därför smal). Höger kant följer boken rakt; baksidan (vänster) är svagt konvex.
-            const handBack = `M ${xW} 60
-                Q ${xW - 8} 50, ${xW - 23} 56
-                C ${xW - 31} 86, ${xW - 33} 118, ${xW - 30} 146
-                C ${xW - 53} 162, ${xW - 95} 176, 72 196
-                L 46 212
-                C 40 220, 46 230, 58 231
-                C 112 224, 170 210, ${xW - 13} 188
-                C ${xW - 3} 180, ${xW} 172, ${xW} 160
-                L ${xW} 60 Z`;
-            // Knogveck på handryggen (svaga bläcklinjer)
-            const creases = [80, 104, 128].map((yy) => `M ${xW - 29} ${yy} q 6 4 10 2`);
-            // Bokens sidor (pappersedge mot handen, rygg mot väggen) + bladlinjer
-            const pageLines = [bookX + 3.5, bookX + 6.5, bookX + 9.5];
+            const L = F * PX_VAGG, bx = 172, vx = 212;
             return (
-                <svg viewBox="0 0 300 260">
-                    {/* vägg till höger */}
-                    <rect x={wallX} y="14" width="52" height="232" fill="#c8bda3" stroke={COL.ink} strokeWidth="2" />
-                    {[52, 92, 132, 172, 212].map((yy) => (
-                        <line key={yy} x1={wallX} y1={yy} x2={wallX + 52} y2={yy} stroke="rgba(15,22,32,0.16)" strokeWidth="1.1" />
-                    ))}
-                    {/* bok mot väggen (rygg åt höger mot väggen, bladkant åt vänster mot handen) */}
-                    <rect x={bookX} y="44" width={bookW} height="166" rx="2" fill="#efe6d2" stroke={COL.ink} strokeWidth="2.4" strokeLinejoin="round" />
-                    <rect x={bookX + bookW - 7} y="44" width="7" height="166" fill="#9c6b3f" />
-                    <line x1={bookX + bookW - 7} y1="44" x2={bookX + bookW - 7} y2="210" stroke={COL.ink} strokeWidth="1.6" />
-                    <g stroke="rgba(15,22,32,0.30)" strokeWidth="1">
-                        {pageLines.map((px, i) => <line key={i} x1={px} y1="48" x2={px} y2="206" />)}
+                <svg viewBox="0 0 300 280" role="img" aria-label="En hand trycker en bok mot en vägg. Väggen trycker tillbaka på boken med en normalkraft.">
+                    <rect x={vx} y="24" width="46" height="228" fill="#d5d3cd" stroke="#8d8a82" strokeWidth="1.6" />
+                    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M${vx},${62 + i * 38} h46 M${vx + (i % 2 ? 14 : 30)},${62 + i * 38} v-38`} stroke="#b9b6ae" strokeWidth="1.2" fill="none" />)}
+                    <rect x={bx} y="68" width={vx - bx} height="130" rx="2" fill="#f6f1e4" stroke="#5a3820" strokeWidth="1.8" />
+                    <rect x={vx - 8} y="68" width="8" height="130" fill="#8f4634" />
+                    <rect x={bx} y="68" width="6" height="130" fill="#8f4634" />
+                    {[12, 17, 22, 27].map((d) => <line key={d} x1={bx + d} y1="72" x2={bx + d} y2="194" stroke="rgba(15,22,32,0.2)" strokeWidth="1" />)}
+                    <g transform="translate(0 30)" strokeLinejoin="round">
+                        <path d="M8,150 H104 V184 H8 Z" fill="#6f8fb5" stroke="#3f5f86" strokeWidth="1.3" />
+                        <path d="M104,147 h9 v40 h-9 z" fill="#577aa3" />
+                        <path d="M113,151 C126,148 134,138 138,122 C143,102 148,70 154,46 C157,34 172,34 172,47 L172,150 C172,170 158,182 140,183 L113,184 Z" fill="#c98f63" stroke="#7a4e2e" strokeWidth="1.5" />
+                        <path d="M160,56 C158,80 156,102 154,120" fill="none" stroke="#a87045" strokeWidth="1.3" />
+                        <path d="M140,146 C146,136 152,122 162,116 C171,112 175,122 169,129 C163,138 160,152 152,160" fill="#d49c70" stroke="#7a4e2e" strokeWidth="1.5" strokeLinecap="round" />
                     </g>
-                    {/* underarm + hand (ovanpå boken → handflatan döljer bokens kant = kontakt) */}
-                    <path d={handBack} fill={skin2} stroke={COL.ink} strokeWidth="2" strokeLinejoin="round" />
-                    {/* knogveck */}
-                    <g fill="none" stroke="rgba(15,22,32,0.25)" strokeWidth="1.3" strokeLinecap="round">
-                        {creases.map((d, i) => <path key={i} d={d} />)}
-                    </g>
-                    {/* Handkraft — angreppspunkt vid kontaktytan handflata–bok (bokens
-                         framsida), pekar in mot boken (åt höger). Övre nivån. */}
-                    <Arrow x1={bookX} y1="104" x2={bookX + L} y2="104" color={COL.push} />
-                    <text x={bookX - 8} y="98" textAnchor="end" fontSize="13" fontWeight="700" fill={COL.push}>Handkraft</text>
-                    {/* Normalkraft — angreppspunkt vid kontaktytan vägg–bok (bokens baksida),
-                         pekar in mot boken (åt vänster). Nedre nivån. */}
-                    <Arrow x1={wallX} y1="150" x2={wallX - L} y2="150" color={COL.norm} />
-                    <FLabel x={wallX - L - 6} y="155" sub="N" color={COL.norm} anchor="end" />
-                    {/* rät vinkel mellan väggen (lodrät) och normalkraften (vågrät) vid kontaktytan */}
-                    {rt && <RightAngle x={wallX} y={150} d1={{ x: 0, y: -1 }} d2={{ x: -1, y: 0 }} />}
+                    <Arrow x1={bx} y1="116" x2={bx + L} y2="116" color={COL.push} kant />
+                    <FLabel x={bx + 14} y="56" color={COL.push} />
+                    <Arrow x1={vx} y1="126" x2={vx - L} y2="126" color={COL.norm} kant />
+                    <FLabel x={vx - 16} y="222" sub="N" color={COL.norm} />
+                    {rt && <RightAngle x={vx} y={126} d1={{ x: 0, y: 1 }} d2={{ x: -1, y: 0 }} />}
                 </svg>
             );
         };
 
-        // 4 ── Heliumballong mot tak ──────────────────────────────
-        //   Lyftkraft (upp) > Tyngdkraft (ned). Skillnaden pressar ballongen mot
-        //   taket, så normalkraften F_N = F_L − F_G.
+        // 4. En heliumballong mot ett tak. Lyftkraften är tyngden av luften som
+        // ballongen tränger undan (1,2 kg/m³ · 9,82 N/kg), så volymen växer med
+        // lyftkraften. Ballongens tyngd är höljets (cirka 3,5 g latex) plus
+        // heliumets, som väger ungefär 14 % av den undanträngda luften.
+        const balloonFG = (FL) => 0.035 + 0.14 * FL;
+        const balloonLiter = (FL) => FL / (1.2 * 9.82) * 1000;
         const CeilingScene = ({ F, rt }) => {
-            const FL = F;                          // lyftkraft (reglaget)
-            const FG = balloonFG(FL);              // ballongens tyngd (hölje + helium)
-            const FN = Math.max(0, FL - FG);       // normalkraft = lyft − tyngd
-            const Ll = scale(FL, REF_LYFT, LMAX_LYFT);
-            const Lg = scale(FG, REF_LYFT, LMAX_LYFT);
-            const Ln = scale(FN, REF_LYFT, LMAX_LYFT);
-            // Ballongens ritade storlek följer volymen: lyftkraften är tyngden av
-            // den undanträngda luften, så V ∝ F_L och radien ∝ ∛V.
-            const sz = Math.cbrt(FL / REF_LYFT);
-            const ceilY = 52, cx = 150, rx = 46 * sz, ry = 52 * sz;
-            const by = ceilY + ry - 1;       // toppen knappt 1 px in i taket → bara lätt tillplattad
-            const bot = by + ry;
-            // Pilarnas sidolägen följer ballongens storlek så att de ligger på
-            // ballongen även när den är liten.
-            const liftX = cx - rx * 0.57, gravX = cx + rx * 0.05, normX = cx + rx * 0.62;
-            const topY = ceilY + 8;          // strax under taket (kontaktnära)
+            const FG = balloonFG(F), FN = Math.max(0, F - FG);
+            const sz = Math.cbrt(F / 0.25), tak = 56, cx = 150;
+            const rx = 58 * sz, ry = 66 * sz, cy = tak + ry - 1, bot = cy + ry;
             return (
-                <svg viewBox="0 0 300 260">
-                    {/* snöre */}
-                    <path d={`M ${cx} ${bot - 2} Q ${cx + 12} ${bot + 24} ${cx - 6} ${bot + 48}`}
-                          fill="none" stroke={COL.ink} strokeWidth="1.4" opacity="0.7" />
-                    {/* ballong (ritas först — taket täcker toppen så den ser tillplattad ut) */}
-                    <ellipse cx={cx} cy={by} rx={rx} ry={ry} fill="#ef8d84" stroke={COL.ink} strokeWidth="2" />
-                    <ellipse cx={cx - rx * 0.36} cy={by - ry * 0.29} rx={rx * 0.24} ry={ry * 0.31} fill="rgba(255,255,255,0.4)" />
-                    <polygon points={`${cx - 6},${bot - 3} ${cx + 6},${bot - 3} ${cx},${bot + 6}`} fill="#ef8d84" stroke={COL.ink} strokeWidth="1.5" />
-                    {/* tak (täcker ballongens topp → inget mellanrum) */}
-                    <rect x="20" y="20" width="260" height={ceilY - 20} fill="#c8bda3" stroke={COL.ink} strokeWidth="2" />
-                    {/* rät vinkel mellan taket (vågrätt) och normalkraften (lodrät ned) */}
-                    {rt && <RightAngle x={normX} y={ceilY} d1={{ x: -1, y: 0 }} d2={{ x: 0, y: 1 }} />}
-                    {/* Lyftkraft — buren uppåt av heliumet (verkar på ballongen) */}
-                    <Arrow x1={liftX} y1={topY + Ll} x2={liftX} y2={topY} color={COL.push} />
-                    <text x={cx - rx - 4} y={topY + Ll / 2 + 4} textAnchor="end" fontSize="13" fontWeight="700" fill={COL.push}>Lyftkraft</text>
-                    {/* Tyngdkraft — nedåt från tyngdpunkten */}
-                    <circle cx={gravX} cy={by} r="2.4" fill={COL.ink} />
-                    <Arrow x1={gravX} y1={by} x2={gravX} y2={by + Lg} color={COL.tyngd} />
-                    <FLabel x={gravX - 9} y={by + Lg + 1} sub="G" color={COL.tyngd} anchor="end" />
-                    {/* Normalkraft — taket trycker ballongen nedåt (= F_L − F_G) */}
-                    <Arrow x1={normX} y1={topY} x2={normX} y2={topY + Ln} color={COL.norm} />
-                    <FLabel x={cx + rx + 4} y={topY + Ln / 2 + 4} sub="N" color={COL.norm} anchor="start" />
+                <svg viewBox="0 0 300 280" role="img" aria-label="En heliumballong trycks mot ett tak. Taket trycker på ballongen med en normalkraft nedåt.">
+                    <path d={`M${cx},${bot + 5} Q${cx + 14},${bot + 26} ${cx - 4},${bot + 46}`} fill="none" stroke={COL.ink} strokeWidth="1.4" opacity="0.7" />
+                    <polygon points={`${cx - 6},${bot + 7} ${cx + 6},${bot + 7} ${cx},${bot - 3}`} fill="#e9a79f" stroke="#a5483d" strokeWidth="1.4" />
+                    <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#f2bdb6" stroke="#a5483d" strokeWidth="1.8" />
+                    <ellipse cx={cx - rx * 0.5} cy={cy - ry * 0.36} rx={rx * 0.13} ry={ry * 0.22} fill="rgba(255,255,255,0.65)" transform={`rotate(24 ${cx - rx * 0.5} ${cy - ry * 0.36})`} />
+                    <rect x="24" y="14" width="252" height={tak - 14} fill="#e9d9b8" stroke="#a58a55" strokeWidth="1.6" />
+                    <path d={`M24,35 H276 M88,14 V35 M170,14 V35 M130,35 V${tak} M216,35 V${tak}`} stroke="#cdb988" strokeWidth="1.2" />
+                    <Arrow x1={cx - 9} y1={cy} x2={cx - 9} y2={cy - F * PX_BALLONG} color={COL.push} kant />
+                    <FLabel x={cx - rx - 8} y={cy - ry * 0.3} sub="L" color={COL.push} anchor="end" />
+                    <Arrow x1={cx} y1={cy} x2={cx} y2={cy + FG * PX_BALLONG} color={COL.tyngd} kant />
+                    <circle cx={cx} cy={cy} r="3" fill={COL.tyngd} />
+                    <FLabel x={cx - rx - 2} y={cy + ry * 0.62} sub="G" color={COL.tyngd} anchor="end" />
+                    <Arrow x1={cx + 10} y1={tak} x2={cx + 10} y2={tak + FN * PX_BALLONG} color={COL.norm} kant />
+                    <FLabel x={cx + rx + 8} y={cy - ry * 0.3} sub="N" color={COL.norm} anchor="start" />
+                    {rt && <RightAngle x={cx + 10} y={tak} d1={{ x: 1, y: 0 }} d2={{ x: 0, y: 1 }} />}
                 </svg>
             );
         };
 
-        // ── Ett rutnätskort ───────────────────────────────────────
-        const Panel = ({ title, scene, driveLabel, driveSub, driveCol, driveVal, normVal, normNote, extra,
-                         sliderLabel, value, min, max, step, onChange, dec = 0 }) => (
-            <div className="panel">
-                <div className="panel-title"><span>{title}</span></div>
-                <div className="panel-svg">{scene}</div>
-                <div className="panel-readout">
-                    <span style={{ color: driveCol }}>
-                        {driveLabel} <em>F</em>{driveSub ? <sub>{driveSub}</sub> : null} = <span className="ro-val">{fmt(driveVal, dec)} N</span>
-                    </span>
-                    {extra ? extra : null}
-                    <span style={{ color: COL.norm }}>
-                        Normalkraft <em>F</em><sub>N</sub> = <span className="ro-val">{fmt(normVal, dec)} N</span>
-                        {normNote ? <span style={{ color: 'var(--lab-ink-muted)', fontWeight: 400 }}> {normNote}</span> : null}
-                    </span>
-                </div>
-                <div className="panel-slider">
-                    <span className="ps-label">{sliderLabel}</span>
-                    <input type="range" min={min} max={max} step={step} value={value}
-                           onChange={(e) => onChange(parseFloat(e.target.value))} />
-                    <span className="ro-val" style={{ minWidth: 56, textAlign: 'right', color: driveCol }}>{fmt(value, dec)} N</span>
-                </div>
-            </div>
+        const Reglage = ({ label, value, min, max, step, onChange, visa, color }) => (
+            <label className="panel-slider">
+                <span className="ps-label">{label}</span>
+                <input type="range" min={min} max={max} step={step} value={value} aria-label={label}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+                <span className="ro-val" style={{ color: color || COL.ink }}>{visa}</span>
+            </label>
+        );
+        const Varde = ({ namn, sub, col, v, dec = 0, not }) => (
+            <span style={{ color: col }}>
+                {namn} <em>F</em>{sub ? <sub>{sub}</sub> : null} = <span className="ro-val">{fmt(v, dec)}{' '}N</span>
+                {not ? <span className="ro-not"> {not}</span> : null}
+            </span>
+        );
+        const Ord = ({ ord, children }) => (
+            <span className="flex flex-col items-center">
+                <span className="flbl">{ord}</span>
+                <span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{ord}</span>
+            </span>
         );
 
         const App = () => {
-            const [fFloor, setFFloor] = useState(500);
-            const [fIncline, setFIncline] = useState(700);
-            const [fHand, setFHand] = useState(250);
+            const [massa, setMassa] = useState(30);
+            const [plats, setPlats] = useState('jorden');
+            const [kraft, setKraft] = useState(100);
+            const [massa2, setMassa2] = useState(35);
+            const [alfa, setAlfa] = useState(30);
+            const [fHand, setFHand] = useState(150);
             const [fBalloon, setFBalloon] = useState(0.15);
             const [showRightAngle, setShowRightAngle] = useState(false);
+            const [komp, setKomp] = useState(false);
+            const p = PLATSER.find((q) => q.id === plats);
+            const FG = massa * p.g, FN = Math.max(0, FG + kraft), FG2 = massa2 * 9.82;
 
             const stageRef = useRef(null);
             const [isFullscreen, setIsFullscreen] = useState(false);
@@ -536,36 +469,32 @@
             };
 
             return (
-                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12">
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Tyngdkraft och normalkraft
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.4">Fysik nivå 1</a> / Tyngdkraft och normalkraft
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Tyngdkraft och normalkraft</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            Så fort två ytor är i kontakt och trycks mot varandra uppstår en <strong>normalkraft</strong> —
-                            en kraft <em>vinkelrät</em> (normal) mot ytan som hindrar föremålen från att tränga in i varandra.
-                            Normalkraften anpassar sig: den blir precis så stor som krävs för att balansera den kraft som
-                            pressar ytorna ihop. Dra i reglagen under varje ruta och se hur normalkraften alltid följer med.
+                            Tyngdkraften drar varje föremål nedåt. En yta som föremålet trycks mot trycker tillbaka
+                            med en <strong>normalkraft</strong>, som är vinkelrät mot ytan. Normalkraften blir precis så
+                            stor som behövs för att föremålet inte ska tränga in i ytan. Dra i reglagen och se hur
+                            krafterna ändras.
                         </p>
 
-                        {/* principkort */}
                         <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
-                            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-                                <span className="fnum">
-                                    <em>F</em><sub>N</sub> ⟂ kontaktytan
-                                </span>
-                                <span className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vågrätt underlag: <em>F</em><sub>N</sub> = <em>F</em><sub>G</sub>
-                                    <span style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>·</span>
-                                    Lutande plan: <em>F</em><sub>N</sub> = <em>F</em><sub>G</sub> · cos <em>α</em>
-                                    <span style={{ margin: '0 10px', color: 'var(--lab-ink-muted)' }}>·</span>
-                                    Mot vägg/tak: <em>F</em><sub>N</sub> = den pålagda kraften
-                                </span>
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                                <Ord ord="Tyngdkraft"><span style={{ color: COL.tyngd }}><em>F</em><sub>G</sub></span></Ord>
+                                <span className="fnum">=</span>
+                                <Ord ord="Massa"><em>m</em></Ord>
+                                <span className="fnum">·</span>
+                                <Ord ord="Tyngdfaktor"><em>g</em></Ord>
+                                <span className="fnum">= {fmt(massa)}{' '}kg · {fmt(p.g, p.dec)}{' '}N/kg</span>
+                                <span className="fnum" style={{ color: COL.tyngd }}>= {fmt(FG)}{' '}N</span>
+                                <span className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>(lådan på golvet)</span>
                             </div>
                         </div>
 
-                        {/* scenrutnät (fullskärms-mål) */}
                         <div className="stage" ref={stageRef}>
                             <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                     title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
@@ -580,96 +509,128 @@
                                 )}
                             </button>
 
-                            <label className="rt-toggle" title="Visa rät vinkel mellan ytan och normalkraften">
+                            <label className="rt-toggle">
                                 <input type="checkbox" checked={showRightAngle}
                                        onChange={(e) => setShowRightAngle(e.target.checked)} />
                                 <span>Visa rät vinkel</span>
                             </label>
 
                             <div className="panel-grid">
-                                <Panel title="Låda på golv"
-                                       scene={<FloorScene F={fFloor} rt={showRightAngle} />}
-                                       driveLabel="Tyngdkraft" driveSub="G" driveCol={COL.tyngd} driveVal={fFloor}
-                                       normVal={fFloor}
-                                       sliderLabel="Tyngdkraft" value={fFloor} min={100} max={1000} step={10} onChange={setFFloor} />
+                                <div className="panel">
+                                    <div className="panel-title">Låda på golv</div>
+                                    <div className="panel-svg"><FloorScene m={massa} g={p.g} F={kraft} rt={showRightAngle} /></div>
+                                    <div className="panel-readout">
+                                        <Varde namn="Tyngdkraft" sub="G" col={COL.tyngd} v={FG} />
+                                        {kraft !== 0 && <Varde namn={kraft > 0 ? 'Handens kraft nedåt' : 'Snörets kraft uppåt'} col={COL.push} v={Math.abs(kraft)} />}
+                                        <Varde namn="Normalkraft" sub="N" col={COL.norm} v={FN} />
+                                    </div>
+                                    <div className="platsval" role="group" aria-label="Plats">
+                                        {PLATSER.map((q) => (
+                                            <button key={q.id} type="button" className={q.id === plats ? 'vald' : ''} aria-pressed={q.id === plats}
+                                                    onClick={() => setPlats(q.id)}>{q.namn}</button>
+                                        ))}
+                                    </div>
+                                    <Reglage label="Massa" value={massa} min={10} max={50} step={1} onChange={setMassa} visa={fmt(massa) + ' kg'} />
+                                    <Reglage label="Dra upp, tryck ned" value={kraft} min={-250} max={250} step={10} onChange={setKraft} visa={fmt(Math.abs(kraft)) + ' N'} color={COL.push} />
+                                </div>
 
-                                <Panel title="Låda på lutande plan"
-                                       scene={<InclineScene F={fIncline} rt={showRightAngle} />}
-                                       driveLabel="Tyngdkraft" driveSub="G" driveCol={COL.tyngd} driveVal={fIncline}
-                                       extra={<span style={{ color: COL.frik }}>Friktion <em>F</em><sub>f</sub> = <span className="ro-val">{fmt(fIncline * SINA)} N</span> <span style={{ color: 'var(--lab-ink-muted)', fontWeight: 400 }}>(= <em>F</em><sub>G</sub> · sin {ALPHA}°)</span></span>}
-                                       normVal={fIncline * COSA} normNote={<span>(= <em>F</em><sub>G</sub> · cos {ALPHA}°)</span>}
-                                       sliderLabel="Tyngdkraft" value={fIncline} min={100} max={1000} step={10} onChange={setFIncline} />
+                                <div className="panel">
+                                    <div className="panel-title">Låda på lutande underlag</div>
+                                    <div className="panel-svg"><InclineScene m={massa2} alfa={alfa} rt={showRightAngle} komp={komp} /></div>
+                                    <div className="panel-readout">
+                                        <Varde namn="Tyngdkraft" sub="G" col={COL.tyngd} v={FG2} />
+                                        <Varde namn="Normalkraft" sub="N" col={COL.norm} v={FG2 * Math.cos(alfa * DEG)} />
+                                        <Varde namn="Friktion" sub="f" col={COL.frik} v={FG2 * Math.sin(alfa * DEG)} />
+                                    </div>
+                                    <label className="panel-kryss">
+                                        <input type="checkbox" checked={komp} onChange={(e) => setKomp(e.target.checked)} />
+                                        <span>Dela upp tyngdkraften i komposanter</span>
+                                    </label>
+                                    <Reglage label="Massa" value={massa2} min={10} max={50} step={1} onChange={setMassa2} visa={fmt(massa2) + ' kg'} />
+                                    <Reglage label="Lutning" value={alfa} min={0} max={45} step={1} onChange={setAlfa} visa={fmt(alfa) + '°'} />
+                                </div>
 
-                                <Panel title="Bok trycks mot vägg"
-                                       scene={<WallScene F={fHand} rt={showRightAngle} />}
-                                       driveLabel="Handkraft" driveSub="" driveCol={COL.push} driveVal={fHand}
-                                       normVal={fHand}
-                                       sliderLabel="Tryckkraft" value={fHand} min={50} max={600} step={5} onChange={setFHand} />
+                                <div className="panel">
+                                    <div className="panel-title">Bok som trycks mot en vägg</div>
+                                    <div className="panel-svg"><WallScene F={fHand} rt={showRightAngle} /></div>
+                                    <div className="panel-readout">
+                                        <Varde namn="Handens kraft" col={COL.push} v={fHand} />
+                                        <Varde namn="Normalkraft" sub="N" col={COL.norm} v={fHand} />
+                                        <span className="ro-not">Bara de vågräta krafterna på boken är utritade.</span>
+                                    </div>
+                                    <Reglage label="Handens kraft" value={fHand} min={20} max={300} step={5} onChange={setFHand} visa={fmt(fHand) + ' N'} color={COL.push} />
+                                </div>
 
-                                <Panel title="Heliumballong mot tak"
-                                       scene={<CeilingScene F={fBalloon} rt={showRightAngle} />}
-                                       driveLabel="Lyftkraft" driveSub="L" driveCol={COL.push} driveVal={fBalloon} dec={3}
-                                       extra={<React.Fragment>
-                                           <span style={{ color: COL.tyngd }}>Tyngdkraft <em>F</em><sub>G</sub> = <span className="ro-val">{fmt(balloonFG(fBalloon), 3)} N</span> <span style={{ color: 'var(--lab-ink-muted)', fontWeight: 400 }}>(hölje + helium)</span></span>
-                                           <span style={{ color: 'var(--lab-ink-muted)' }}>Volym ≈ <span className="ro-val">{fmt(balloonLiter(fBalloon))} liter</span></span>
-                                       </React.Fragment>}
-                                       normVal={fBalloon - balloonFG(fBalloon)} normNote={<span>(= <em>F</em><sub>L</sub> − <em>F</em><sub>G</sub>)</span>}
-                                       sliderLabel="Lyftkraft" value={fBalloon} min={0.05} max={0.25} step={0.01} onChange={setFBalloon} />
+                                <div className="panel">
+                                    <div className="panel-title">Heliumballong mot ett tak</div>
+                                    <div className="panel-svg"><CeilingScene F={fBalloon} rt={showRightAngle} /></div>
+                                    <div className="panel-readout">
+                                        <Varde namn="Lyftkraft" sub="L" col={COL.push} v={fBalloon} dec={3} />
+                                        <Varde namn="Tyngdkraft" sub="G" col={COL.tyngd} v={balloonFG(fBalloon)} dec={3} />
+                                        <Varde namn="Normalkraft" sub="N" col={COL.norm} v={fBalloon - balloonFG(fBalloon)} dec={3} />
+                                    </div>
+                                    <Reglage label="Ballongens volym" value={fBalloon} min={0.05} max={0.25} step={0.01} onChange={setFBalloon} visa={fmt(balloonLiter(fBalloon)) + ' liter'} />
+                                </div>
                             </div>
                         </div>
 
-                        <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-muted)' }}>
-                            Normalkraften (grön) pekar alltid <em>ut</em> från ytan, vinkelrätt mot den — uppåt från golvet,
-                            snett ut från det lutande planet, vågrätt från väggen och <em>nedåt</em> från taket.
-                            På det lutande planet håller dessutom friktionen (orange) emot komposanten längs planet. Utan
-                            den skulle lådan glida nedför. Ballongen växer när lyftkraften ökar: lyftkraften är lika stor
-                            som tyngden av den luft ballongen tränger undan, så en större lyftkraft kräver en större ballong.
-                            En vanlig festballong rymmer omkring 13 liter och får då lyftkraften 0,15 N, medan hölje och
-                            helium tillsammans väger ungefär 6 gram.
+                        <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
+                            Pilarna är ritade i skala. Samma skala gäller för de två lådorna, men boken och ballongen har
+                            egna skalor, eftersom krafterna på dem är av en helt annan storlek.
                         </p>
 
-                        {/* förklaring */}
                         <div className="grid md:grid-cols-3 gap-4 mt-8">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Alltid vinkelrät mot ytan</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkelrätt mot ytan</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Normalkraften står per definition <em>normalt</em> (vinkelrätt) mot kontaktytan, oavsett hur
-                                    ytan är vänd. Mot ett vågrätt golv pekar den rakt upp, mot ett lutande plan snett ut, och
-                                    mot ett tak rakt ned.
+                                    Normalkraften pekar alltid vinkelrätt ut från ytan. Från golvet pekar den rakt uppåt,
+                                    från ett lutande underlag snett uppåt, från väggen vågrätt och från taket rakt nedåt.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Den anpassar sig</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Så stor som behövs</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Normalkraften har inget eget fast värde — den blir precis så stor som behövs för att hålla
-                                    jämvikt vinkelrätt mot ytan. Trycker du hårdare mot väggen, trycker väggen lika hårt tillbaka.
-                                    På det lutande planet balanserar den bara tyngdkraftens vinkelräta komposant <em>F</em><sub>G</sub> · cos <em>α</em>.
-                                    Komposanten längs planet balanseras i stället av friktionskraften <em>F</em><sub>f</sub>.
-                                    Utan friktion skulle lådan glida nedför.
+                                    Trycker du nedåt på lådan blir normalkraften större än tyngdkraften. Drar du uppåt blir
+                                    den mindre. Drar du med en kraft som är större än tyngdkraften lyfter lådan, och då finns
+                                    ingen normalkraft längre.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Kontaktkraft</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Jämvikt eller motkraft?</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Normalkraften är en <em>kontaktkraft</em>: den finns bara så länge ytorna rör vid varandra.
-                                    Den är reaktionen (Newtons tredje lag) på att föremålet trycker mot ytan — lika stor och
-                                    motriktad.
+                                    Normalkraften och tyngdkraften verkar båda på lådan. De är därför inte varandras
+                                    motkrafter, även när de är lika stora. Motkraften till normalkraften är lådans tryck på
+                                    golvet, och motkraften till tyngdkraften är lådans dragning i jorden.
                                 </p>
                             </div>
                         </div>
 
                         <details className="glass-card rounded-xl p-4 mt-4">
                             <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
+                                <span>Mer om friktion, komposanter och lyftkraft</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                            </summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li>Lådan på det lutande underlaget glider inte, eftersom <strong>friktionen</strong> <em>F</em><sub>f</sub> håller emot.
+                                    Den verkar längs med underlaget. Du läser mer om friktion i avsnitt 3.6.</li>
+                                <li>Tyngdkraften kan delas upp i två <strong>komposanter</strong>. Den ena är vinkelrät mot underlaget och lika
+                                    stor som normalkraften, <em>F</em><sub>G</sub> · cos <em>α</em>. Den andra är riktad längs med underlaget och lika stor
+                                    som friktionen, <em>F</em><sub>G</sub> · sin <em>α</em>. Vinkeln <em>α</em> är underlagets lutning. Du läser mer om lutande plan i avsnitt 3.7.</li>
+                                <li>Luften trycker ballongen uppåt med en <strong>lyftkraft</strong> <em>F</em><sub>L</sub>, som är större för en större ballong.
+                                    Taket hindrar ballongen från att stiga. Då är <em>F</em><sub>N</sub> = <em>F</em><sub>L</sub> − <em>F</em><sub>G</sub>. Du läser mer om lyftkraft i kapitel 5.</li>
+                            </ul>
+                        </details>
+
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
                                 <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>”Normalkraften är alltid lika med tyngdkraften.”</strong> Nej — det gäller bara på ett
-                                    vågrätt underlag utan andra lodräta krafter. På ett lutande plan är <em>F</em><sub>N</sub> = <em>F</em><sub>G</sub> · cos <em>α</em>,
-                                    och mot en vägg eller ett tak bestäms den av den kraft som pressar (handkraften, tryckkraften), inte av tyngden.</li>
-                                <li><strong>”Normalkraften pekar alltid uppåt.”</strong> Nej — den pekar vinkelrätt <em>ut</em> från
-                                    ytan. Mot ett tak pekar den nedåt, mot en lodrät vägg vågrätt.</li>
-                                <li><strong>”Normalkraften finns hela tiden.”</strong> Nej — den uppstår bara vid kontakt. Lyfter du
-                                    handen från väggen försvinner den direkt.</li>
+                                <li><strong>”Normalkraften är alltid lika stor som tyngdkraften.”</strong> Det gäller bara när föremålet
+                                    är i vila på ett vågrätt underlag och inga andra lodräta krafter verkar på det.</li>
+                                <li><strong>”Normalkraften pekar alltid uppåt.”</strong> Den pekar vinkelrätt ut från ytan. Från ett tak
+                                    pekar den nedåt, och från en vägg är den vågrät.</li>
+                                <li><strong>”Massan är mindre på månen.”</strong> Massan är densamma. Det är tyngdkraften som är mindre,
+                                    eftersom tyngdfaktorn är mindre.</li>
                             </ul>
                         </details>
                     </div>
@@ -680,9 +641,12 @@
         ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
+    <script src="sim-dock.js" defer></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>
+    <script src="data/katalog.js"></script>
+    <script src="section-nav.js"></script>
 <script src="sidhuvud.js" defer></script>
 </body>
 </html>

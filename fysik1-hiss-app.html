@@ -68,14 +68,14 @@
         .formula-card .fgrupp + .fgrupp { padding-left: 24px;
                               border-left: 1px solid var(--lab-line, rgba(15,22,32,0.14)); }
 
-        /* Mobil: formeln får aldrig radbrytas. Behåll EN rad och skrolla
-           kortet i sidled i stället. */
+        /* Mobil: de två formlerna ligger under varandra, var och en på EN rad. */
         @media (max-width: 600px) {
-            .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
-                            justify-content: flex-start;
-                            -webkit-overflow-scrolling: touch; }
-            .formula-card > * { flex-shrink: 0; }
-            .formula-card .fnum { font-size: 16px; }
+            .formula-card { flex-direction: column; align-items: flex-start !important;
+                            padding-left: 14px !important; padding-right: 6px !important; }
+            .formula-card .flbl { font-size: 9px; }
+            .formula-card .fgrupp { gap: 3px; }
+            .formula-card .fgrupp + .fgrupp { padding-left: 0; border-left: 0; }
+            .formula-card .fnum { font-size: 17px; }
         }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
@@ -107,6 +107,9 @@
             width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: manipulation; }
+        /* Bred fullskärm: inställningsrutan får en egen spalt till höger,
+           så att den aldrig ligger ovanpå grafen. */
+        .scene-wrap.fs-bred > svg { width: calc(100% - 300px); }
 
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
@@ -128,6 +131,12 @@
             display: flex; align-items: center; gap: 7px; cursor: pointer;
             font-size: 13px; color: var(--lab-ink, #0f1620);
         }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-lag { grid-area: 2 / 1; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .scene-toggles .st-row { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
         .scene-toggles .st-row label { gap: 4px; }
         .scene-toggles input[type="checkbox"], .scene-toggles input[type="radio"] {
@@ -135,7 +144,7 @@
         }
         .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-swatch.dash {
-            background: repeating-linear-gradient(90deg, #c8324a 0 4px, transparent 4px 7px) !important;
+            background: repeating-linear-gradient(90deg, #7c3aed 0 4px, transparent 4px 7px) !important;
         }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
@@ -286,9 +295,10 @@
         const FONSTER = 30;             // grafens tidsfönster (s)
 
         const COL = {
-            tyngd: '#7c3aed',   // lila: tyngdkraft F_G (som i Tyngdkraft och normalkraft)
-            norm:  '#15803d',   // grön: normalkraft F_N
-            res:   '#c8324a',   // crimson, streckad: resulterande kraft F_R
+            tyngd: '#c8324a',   // röd: tyngdkraft F_G (samma färger som i genomgångarna 3.4 till 3.9)
+            norm:  '#0d7a70',   // turkos: normalkraft F_N
+            res:   '#7c3aed',   // violett, streckad: resulterande kraft F_R
+            ratt:  '#15803d', fel: '#c8324a',   // rätt och fel svar i gissa-läget
             acc:   '#e0701a',   // orange: acceleration a
             fart:  '#2563c9',   // blå: hastighet v
             ink:   '#0f1620',
@@ -1059,8 +1069,8 @@
                 const ky = smal ? y + 74 + Math.floor(i / 2) * (knH + 8) : y + 78;
                 let fill = '#f3eee4', stroke = 'rgba(15,22,32,0.4)', tc = COL.ink;
                 if (besvarad) {
-                    if (o.id === ratt) { fill = 'rgba(21,128,61,0.14)'; stroke = COL.norm; }
-                    else if (o.id === fraga.svar) { fill = 'rgba(200,50,74,0.10)'; stroke = COL.res; }
+                    if (o.id === ratt) { fill = 'rgba(21,128,61,0.14)'; stroke = COL.ratt; }
+                    else if (o.id === fraga.svar) { fill = 'rgba(200,50,74,0.10)'; stroke = COL.fel; }
                     else { tc = 'rgba(15,22,32,0.45)'; }
                 }
                 return (
@@ -1100,7 +1110,7 @@
                     {besvarad && (
                         <g>
                             <text x={x + 14} y={fy + 4} fontSize="14" fontWeight="700"
-                                  fill={fraga.svar === ratt ? COL.norm : COL.res}>
+                                  fill={fraga.svar === ratt ? COL.ratt : COL.fel}>
                                 {fraga.svar === ratt ? 'Rätt svar.' : (window.I18N ? I18N.t('Inte riktigt. Rätt svar är {svar}.', {svar: I18N.t(KANSLA_ORD[ratt])}) : 'Inte riktigt. Rätt svar är ' + KANSLA_ORD[ratt] + '.')}
                             </text>
                             {rader.map((r, i) => (
@@ -1236,8 +1246,8 @@
                     <Vbl label="Accele­ration"><em>a</em></Vbl>
                     <span className="fnum" style={{ margin: '0 4px' }}>⟺</span>
                     <Vbl label="Accele­ration"><em>a</em></Vbl>
-                    <span className="fnum">=</span>
-                    <Frac topLabel="Resulterande kraft" top={<span><em>F</em><sub>R</sub></span>}
+                    <span className="fnum" style={{ marginRight: 22 }}>=</span>
+                    <Frac topLabel={<span>Resulterande<br />kraft</span>} top={<span><em>F</em><sub>R</sub></span>}
                           bottomLabel="Massa" bottom={<em>m</em>} />
                 </div>
                 <span className="text-sm" style={{ color: 'var(--lab-ink-muted)' }}>Positiv riktning uppåt</span>
@@ -1304,6 +1314,7 @@
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [smal, setSmal] = useState(() => window.innerWidth <= 600);
+            const [bred, setBred] = useState(() => window.innerWidth >= 1000);
             const [, setTick] = useState(0);
             const sceneWrapRef = useRef(null);
             const tlRef = useRef(null);
@@ -1316,7 +1327,7 @@
             if (!tlRef.current) { tlRef.current = nyTL(0); }
 
             useEffect(() => {
-                const on = () => setSmal(window.innerWidth <= 600);
+                const on = () => { setSmal(window.innerWidth <= 600); setBred(window.innerWidth >= 1000); };
                 window.addEventListener('resize', on);
                 return () => window.removeEventListener('resize', on);
             }, []);
@@ -1507,7 +1518,7 @@
                             <span><em>F</em><sub>N</sub> och <em>F</em><sub>G</sub></span></label>
                         <label><input type="checkbox" checked={show.res} onChange={() => tShow('res')} />
                             <span className="st-swatch dash"></span>
-                            <span>Resultant <em>F</em><sub>R</sub></span></label>
+                            <span>Resulterande kraft <em>F</em><sub>R</sub></span></label>
                         <label><input type="checkbox" checked={show.acc} onChange={() => tShow('acc')} />
                             <span className="st-swatch" style={{ background: COL.acc }}></span>
                             <span>Acceleration <em>a</em></span></label>
@@ -1563,7 +1574,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Krafter i hissen
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-3.9">Fysik nivå 1</a> / Krafter i hissen
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Krafter i hissen</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1576,10 +1587,10 @@
 
                         <FormulaCard />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
+                        <main className="sim-rutnat">
                             {/* Scen */}
-                            <div className="lg:w-2/3 order-1">
-                                <div className={"scene-wrap" + (isFullscreen ? " is-fs" : "")} data-theme="ljusPapper" ref={sceneWrapRef}>
+                            <div className="rn-scen">
+                                <div className={"scene-wrap" + (isFullscreen ? " is-fs" : "") + (isFullscreen && bred && togglesOpen ? " fs-bred" : "")} data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scen L={L} smal={smal} st={st} m={m} show={show} dolj={dolj} tl={tl} tNow={tNow}
                                           hist={histRef.current} grafMode={grafMode} aMax={aMax} vMax={vMax}
                                           fraga={fraga} svara={svara} fortsatt={fortsatt} poang={poang} knappar={knappar} />
@@ -1600,7 +1611,7 @@
                             </div>
 
                             {/* Kontroller */}
-                            <div className="lg:w-1/3 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <div className="flbl mb-2">Åk till våning</div>
                                     <div className="flex gap-4 items-center">
@@ -1635,44 +1646,6 @@
                                     </p>
                                 </div>
 
-                                {/* Newtons andra lag med de aktuella värdena */}
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-3">Newtons andra lag just nu</div>
-                                    {dolj ? (
-                                        <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                            Svara på frågan i scenen först, så visas uträkningen.
-                                        </p>
-                                    ) : (
-                                        <div>
-                                            <div className="calc-row">
-                                                <span className="nowrap"><em>F</em><sub>G</sub> = <em>m</em> · <em>g</em></span>
-                                                <span className="nowrap">= {fmt(m, 0)} kg · 9,82 N/kg</span>
-                                                <span className="nowrap" style={{ color: COL.tyngd, fontWeight: 700 }}>= {fmt(K.FG, 1)} N</span>
-                                            </div>
-                                            <div className="calc-row">
-                                                <span className="nowrap"><em>F</em><sub>R</sub> = <em>F</em><sub>N</sub> − <em>F</em><sub>G</sub></span>
-                                                <span className="nowrap">= {fmt(K.FN, 1)} N − {fmt(K.FG, 1)} N</span>
-                                                <span className="nowrap" style={{ color: COL.res, fontWeight: 700 }}>= {fmt(K.FR, 1)} N</span>
-                                            </div>
-                                            <div className="calc-row">
-                                                <span className="nowrap"><em>a</em> = <Fr t={<span><em>F</em><sub>R</sub></span>} n={<em>m</em>} /></span>
-                                                <span className="nowrap">= <Fr t={fmt(K.FR, 1) + ' N'} n={fmt(m, 0) + ' kg'} /></span>
-                                                <span className="nowrap" style={{ color: COL.acc, fontWeight: 700 }}>= {fmt(K.a, 2)} m/s²</span>
-                                            </div>
-                                            <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
-                                                {Math.abs(K.FR) < 0.05
-                                                    ? <span>Den resulterande kraften är noll, så personen har ingen acceleration. <em>F</em><sub>N</sub> är lika stor som <em>F</em><sub>G</sub>.</span>
-                                                    : <span>Den resulterande kraften och accelerationen är riktade <strong>{rikt(K.FR)}</strong>. Normalkraften är {K.FN > K.FG ? 'större' : 'mindre'} än tyngdkraften, så personen känner sig <strong style={{ color: COL[K.kansla] }}>{KANSLA_ORD[K.kansla]}</strong>.</span>}
-                                            </p>
-                                        </div>
-                                    )}
-                                    <div className="grid grid-cols-3 gap-2 text-center mt-3 pt-3" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
-                                        <Avl val={fmt(st.v, 2) + ' m/s'} lbl="hastighet <em>v</em>" col={COL.fart} />
-                                        <Avl val={fmt(st.y, 1) + ' m'} lbl="höjd över bottenvåningen" />
-                                        <Avl val={gissa ? (window.I18N ? I18N.t('{r} av {n}', {r: poang.ratt, n: poang.n}) : `${poang.ratt} av ${poang.n}`) : '–'} lbl="rätta gissningar" />
-                                    </div>
-                                </div>
-
                                 <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2">Reglage</div>
                                     {reglage(Slider)}
@@ -1680,6 +1653,44 @@
                                         En vanlig hiss accelererar med ungefär 1 m/s² och har en toppfart på 1 till 2,5 m/s.
                                         Ändrad acceleration och toppfart gäller från nästa resa.
                                     </p>
+                                </div>
+                            </div>
+
+                            {/* Newtons andra lag med de aktuella värdena */}
+                            <div className="glass-card rounded-xl p-3 rn-lag">
+                                <div className="flbl mb-3">Newtons andra lag just nu</div>
+                                {dolj ? (
+                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                        Svara på frågan i scenen först, så visas uträkningen.
+                                    </p>
+                                ) : (
+                                    <div>
+                                        <div className="calc-row">
+                                            <span className="nowrap"><em>F</em><sub>G</sub> = <em>m</em> · <em>g</em></span>
+                                            <span className="nowrap">= {fmt(m, 0)} kg · 9,82 N/kg</span>
+                                            <span className="nowrap" style={{ color: COL.tyngd, fontWeight: 700 }}>= {fmt(K.FG, 1)} N</span>
+                                        </div>
+                                        <div className="calc-row">
+                                            <span className="nowrap"><em>F</em><sub>R</sub> = <em>F</em><sub>N</sub> − <em>F</em><sub>G</sub></span>
+                                            <span className="nowrap">= {fmt(K.FN, 1)} N − {fmt(K.FG, 1)} N</span>
+                                            <span className="nowrap" style={{ color: COL.res, fontWeight: 700 }}>= {fmt(K.FR, 1)} N</span>
+                                        </div>
+                                        <div className="calc-row">
+                                            <span className="nowrap"><em>a</em> = <Fr t={<span><em>F</em><sub>R</sub></span>} n={<em>m</em>} /></span>
+                                            <span className="nowrap">= <Fr t={fmt(K.FR, 1) + ' N'} n={fmt(m, 0) + ' kg'} /></span>
+                                            <span className="nowrap" style={{ color: COL.acc, fontWeight: 700 }}>= {fmt(K.a, 2)} m/s²</span>
+                                        </div>
+                                        <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                            {Math.abs(K.FR) < 0.05
+                                                ? <span>Den resulterande kraften är noll, så personen har ingen acceleration. <em>F</em><sub>N</sub> är lika stor som <em>F</em><sub>G</sub>.</span>
+                                                : <span>Den resulterande kraften och accelerationen är riktade <strong>{rikt(K.FR)}</strong>. Normalkraften är {K.FN > K.FG ? 'större' : 'mindre'} än tyngdkraften, så personen känner sig <strong style={{ color: COL[K.kansla] }}>{KANSLA_ORD[K.kansla]}</strong>.</span>}
+                                        </p>
+                                    </div>
+                                )}
+                                <div className="grid grid-cols-3 gap-2 text-center mt-3 pt-3" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
+                                    <Avl val={fmt(st.v, 2) + ' m/s'} lbl="hastighet <em>v</em>" col={COL.fart} />
+                                    <Avl val={fmt(st.y, 1) + ' m'} lbl="höjd över bottenvåningen" />
+                                    <Avl val={gissa ? (window.I18N ? I18N.t('{r} av {n}', {r: poang.ratt, n: poang.n}) : `${poang.ratt} av ${poang.n}`) : '–'} lbl="rätta gissningar" />
                                 </div>
                             </div>
                         </main>

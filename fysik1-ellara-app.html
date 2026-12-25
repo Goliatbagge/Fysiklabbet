@@ -5,23 +5,24 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elektriska kretsar — Fysiklabbet</title>
-    <meta name="description" content="Hur elektroner rör sig i likströms- och växelströmskretsar.">
+    <meta name="description" content="Se elektronerna röra sig i en krets. Ändra spänningen och resistansen och se hur strömmen ändras, med likström eller växelström.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-ellara-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Elektriska kretsar — Fysik nivå 1">
-    <meta property="og:description" content="Hur elektroner rör sig i likströms- och växelströmskretsar.">
+    <meta property="og:description" content="Se elektronerna röra sig i en krets. Ändra spänningen och resistansen och se hur strömmen ändras, med likström eller växelström.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-ellara-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Elektriska kretsar — Fysik nivå 1">
-    <meta name="twitter:description" content="Hur elektroner rör sig i likströms- och växelströmskretsar.">
+    <meta name="twitter:description" content="Se elektronerna röra sig i en krets. Ändra spänningen och resistansen och se hur strömmen ändras, med likström eller växelström.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
@@ -42,6 +43,11 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
         .fnum { color: var(--lab-ink, #0f1620); font-size: 19px; }
+
+        /* Scenens text: större på mobilen, där scenen är liten */
+        .sc-varde { font-size: 16px; }
+        .sc-forkl { font-size: 14px; }
+        @media (max-width: 600px) { .sc-varde { font-size: 21px; } .sc-forkl { font-size: 18px; } }
 
         .panel-rubrik { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
                         color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 10px; }
@@ -216,7 +222,7 @@
         // Ledningen är en rektangel. Positionen längs ledningen räknas
         // medurs från det övre vänstra hörnet: överledningen, högra sidan
         // (komponenten), bottenledningen och vänstra sidan (batteriet).
-        const VB_W = 640, VB_H = 400;
+        // Scenens grundruta är 640 × 400.
         const XL = 90, XR = 550, YT = 70, YB = 330;
         const LEN_T = XR - XL, LEN_R = YB - YT;
         const PER = 2 * (LEN_T + LEN_R);
@@ -269,7 +275,7 @@
         const CircuitScene = (props) => {
             const { circuitType, showElectrons, showArrows, current, voltage, resistance,
                     isBroken, batteryFlipped, onBatteryClick, showValues, componentType,
-                    sceneWrapRef, overlay } = props;
+                    sceneWrapRef, overlay, panelOppen } = props;
             const live = useRef(props);
             live.current = props;
             const elRefs = useRef([]);
@@ -413,6 +419,10 @@
             };
 
             const etikettX = XR - 36;
+            // I helskärm ligger inställningsrutan (cirka 250 px) till höger. Scenen
+            // får då extra plats till höger, så att rutan inte täcker komponenten.
+            const plats = panelOppen && window.innerWidth > 600
+                ? Math.round(576 * 255 / (window.innerWidth - 255)) : 0;
             const legend = [];
             if (showElectrons) legend.push('el');
             if (showElectrons && componentType === 'resistor') legend.push('jon');
@@ -420,7 +430,7 @@
 
             return (
                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef} style={{ userSelect: 'none' }}>
-                    <svg viewBox="32 18 576 356" fontFamily="'DM Sans', Poppins, system-ui, sans-serif"
+                    <svg viewBox={`32 18 ${576 + plats} 356`} fontFamily="Poppins, 'DM Sans', system-ui, sans-serif"
                          role="img" aria-label="Elektrisk krets med spänningskälla, amperemeter och en glödlampa eller resistor">
                         <defs>
                             <linearGradient id="papper" x1="0" y1="0" x2="0" y2="1">
@@ -459,8 +469,8 @@
                             </g>
                         </defs>
 
-                        <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#papper)" />
-                        <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#rutnat)" />
+                        <rect x="-600" y="-400" width="2000" height="1200" fill="url(#papper)" />
+                        <rect x="-600" y="-400" width="2000" height="1200" fill="url(#rutnat)" />
 
                         {/* Lampans sken ligger under ledningen, som ljus på papperet */}
                         {componentType === 'bulb' && !isBroken && (
@@ -516,7 +526,7 @@
 
                         {/* Värden */}
                         {showValues && (
-                            <g fontSize="16" fill={INK}>
+                            <g className="sc-varde" fill={INK}>
                                 <text x={AMP_X} y={YT - 28} textAnchor="middle">
                                     <tspan fontStyle="italic">I</tspan> = {fmtI(iVisas)} A
                                 </text>
@@ -530,7 +540,7 @@
                         )}
 
                         {/* Teckenförklaring nere till vänster inne i kretsen */}
-                        <g fontSize="13" fill={MUTED}>
+                        <g className="sc-forkl" fill={MUTED}>
                             {legend.map((typ, k) => {
                                 const y = YB - 30 - k * 22;
                                 const x = XL + 34;
@@ -805,17 +815,16 @@
             );
 
             return (
-                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1">Fysik nivå 1</a> / Elektriska kretsar
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.5">Fysik nivå 1</a> / Elektriska kretsar
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Elektriska kretsar</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            Spänningen från batteriet driver <strong>elektronerna</strong> runt i kretsen. Hur stor
-                            <strong> strömmen</strong> blir beror på <strong>resistansen</strong>: ju större resistans, desto
-                            mindre ström vid samma spänning. Det sambandet är <strong>Ohms lag</strong>. Elektronerna darrar
-                            hela tiden av värmerörelsen, men det är den långsamma driften längs ledningen som är strömmen.
+                            Ett batteri driver <strong>elektronerna</strong> runt i en krets. Ändra <strong>spänningen</strong> och
+                            <strong> resistansen</strong> och se vad som händer med <strong>strömmen</strong>. Enligt Ohms lag ger större
+                            spänning större ström, och större resistans ger mindre ström.
                         </p>
 
                         <FormulaCard U={voltage} R={resistance} I={current} broken={broken} />
@@ -839,6 +848,7 @@
                                     componentType={componentType}
                                     sceneWrapRef={sceneWrapRef}
                                     overlay={sceneOverlay}
+                                    panelOppen={isFullscreen && togglesOpen}
                                 />
                                 {circuitType === CircuitType.DC && (
                                     <p className="text-sm" style={{ color: 'var(--lab-ink-muted)', marginTop: -4 }}>
@@ -942,8 +952,8 @@
                                         <div className="panel-rubrik">{circuitType === CircuitType.DC ? 'Likström' : 'Växelström'}</div>
                                         <p className="text-sm leading-relaxed" style={{ color: 'var(--lab-ink-soft)' }}>
                                             {circuitType === CircuitType.DC
-                                                ? <span>I en likströmskrets driver batteriet elektronerna åt ett och samma håll: från minuspolen, genom kretsen, till pluspolen. Den överenskomna <strong>strömriktningen</strong> är den motsatta, från plus till minus. Batterier och solceller ger likström.</span>
-                                                : <span>I en växelströmskrets byter spänningen riktning hela tiden, och elektronerna svänger fram och tillbaka på ungefär samma ställe. De kommer ingenstans, men energin förs ändå vidare genom kretsen. Eluttagen i hemmet ger växelström med frekvensen 50&nbsp;Hz. Titta på lampan: den lyser starkast när strömmen är som störst.</span>}
+                                                ? <span>I en likströmskrets driver batteriet elektronerna åt samma håll hela tiden: från minuspolen, genom kretsen, till pluspolen. <strong>Strömriktningen</strong> är tvärtom, från plus till minus. Batterier och solceller ger likström.</span>
+                                                : <span>I en växelströmskrets byter spänningen riktning hela tiden, och elektronerna svänger fram och tillbaka på ungefär samma ställe. Ändå får lampan energi hela tiden. Eluttagen i hemmet ger växelström med frekvensen 50&nbsp;Hz. Titta på lampan: den lyser starkast när strömmen är som störst.</span>}
                                         </p>
                                         {circuitType === CircuitType.DC && batteryFlipped && (
                                             <p className="text-sm mt-3" style={{ color: 'var(--lab-accent)' }}>
@@ -954,10 +964,13 @@
                                     <div className="glass-card p-5 rounded-xl">
                                         <div className="panel-rubrik">Varför ger en resistor motstånd?</div>
                                         <p className="text-sm leading-relaxed" style={{ color: 'var(--lab-ink-soft)' }}>
-                                            I en metall sitter <strong>positiva joner</strong> i ett gitter, och elektronerna krockar med dem
-                                            på vägen. Varje krock bromsar elektronerna, så det krävs en spänning för att hålla dem i rörelse.
-                                            Byt till resistorn: inne i den studsar elektronerna mycket mer. Strömmen är ändå lika stor överallt
-                                            i kretsen, så de driver lika fort där som i ledningen.
+                                            En metall består av <strong>positiva joner</strong> som sitter tätt. Elektronerna krockar med dem hela
+                                            tiden och bromsas. Därför behövs en spänning för att hålla strömmen igång. Välj resistorn: där
+                                            krockar elektronerna mycket oftare än i ledningen. Strömmen är ändå lika stor överallt i kretsen.
+                                        </p>
+                                        <p className="text-sm leading-relaxed mt-3" style={{ color: 'var(--lab-ink-soft)' }}>
+                                            Här bestämmer du själv resistansen, och den ändras inte. I en riktig glödlampa blir tråden varm,
+                                            och då växer resistansen när strömmen ökar.
                                         </p>
                                     </div>
                                 </div>

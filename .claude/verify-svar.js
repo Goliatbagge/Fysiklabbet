@@ -26,8 +26,6 @@ const DIR = path.join(__dirname, '..', 'data', 'teori');
 const UNDANTAG = new Set([
     'fy2-1.2:Exempel 1 — Bräda på två bockar (C)',
     'fy2-2.8:Exempel 1 — Två pulser möts på ett snöre',
-    'fy2-5.2:Exempel 1 — Avstånd från parallax (C)',
-    'fy2-5.3:Exempel — Månens och solens vinkeldiameter (C)',
     'ma1c-4.1:Exempel 1: Bilverkstaden',
     'ma1c-4.2:Exempel 1: Tanka mopeden',
     'ma2c-2.1:Exempel 1 — Utveckla med kvadreringsreglerna',
@@ -80,8 +78,10 @@ for (const f of filer) {
             delar.push(forra);
         }
         if (forra) forra.text = stam.slice(forra.slut);
+        // "Rita en modell av kärnan. a) … b) …": verbet står en gång, före a).
+        const ritaAlla = delar.length && /\b(rita|skissa|konstruera)\b[^.?]*[.:]?\s*$/i.test(stam.slice(0, stam.search(/<br>\(?a\)/)));
         const svarBehov = delar.length
-            ? delar.filter(dl => !INGET_SVAR.test(dl.text)).length
+            ? delar.filter(dl => !INGET_SVAR.test(dl.text) && !(ritaAlla && !dl.text.includes('?'))).length
             : (INGET_SVAR.test(stam) ? 0 : 1);
         if (!svarBehov) continue;
 

@@ -3,23 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
+    <!-- Katalogen länkar till fysik2-konisk-pendel.html, som visar den här sidan i
+         en ram. section-nav.js visar samma avsnittsrad när sidan öppnas direkt. -->
+    <meta name="sim-variant-av" content="fysik2-konisk-pendel.html">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Konisk pendel — Fysiklabbet</title>
-    <meta name="description" content="Interaktiv 3D-simulering — vrid, zooma och visa krafter. Kan växlas till jämförelse med harmonisk svängning och plan pendel.">
+    <meta name="description" content="Vrid och zooma en konisk pendel i 3D. Ändra vinkelhastighet, trådlängd och massa, visa krafterna på vikten och se hur vinkeln och periodtiden ändras.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-konisk-pendel-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Konisk pendel — Fysik nivå 2">
-    <meta property="og:description" content="Interaktiv 3D-simulering — vrid, zooma och visa krafter. Kan växlas till jämförelse med harmonisk svängning och plan pendel.">
+    <meta property="og:description" content="Vrid och zooma en konisk pendel i 3D. Ändra vinkelhastighet, trådlängd och massa, visa krafterna på vikten och se hur vinkeln och periodtiden ändras.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-konisk-pendel-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Konisk pendel — Fysik nivå 2">
-    <meta name="twitter:description" content="Interaktiv 3D-simulering — vrid, zooma och visa krafter. Kan växlas till jämförelse med harmonisk svängning och plan pendel.">
+    <meta name="twitter:description" content="Vrid och zooma en konisk pendel i 3D. Ändra vinkelhastighet, trådlängd och massa, visa krafterna på vikten och se hur vinkeln och periodtiden ändras.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -73,6 +76,14 @@
             width: 100vw; height: 100vh; border-radius: 0;
         }
         .scene-wrap canvas { display: block; }
+        .tre-mount { position: absolute; inset: 0; }
+        /* Mobil: 3D-scenen får en egen höjd i flödet, verktygen dockas under */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap:not(:fullscreen) .tre-mount { position: relative; inset: auto; height: 400px; }
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .tre-mount {
+                position: sticky; inset: auto; top: 0; z-index: 2; flex: 0 0 auto; width: 100%; height: 52vh;
+            }
+        }
 
         .scene-hint {
             position: absolute; bottom: 8px; left: 10px; z-index: 5;
@@ -216,8 +227,8 @@
 
         // Färger för kraftvektorer (mättade för läsbarhet mot ljus scen)
         const COL = {
-            tension:   '#b8860b', // spännkraft T – mörk guld
-            gravity:   '#c8324a', // tyngdkraft mg – accent-röd
+            tension:   '#2563c9', // spännkraft – blå, som i genomgången
+            gravity:   '#c0392b', // tyngdkraft – röd
             vert:      '#0e7490', // T·cosα – teal
             horiz:     '#c2410c', // T·sinα – bränd orange
             centripetal:'#7c3aed' // nettokraft/centripetal – lila
@@ -295,14 +306,14 @@
                     <line x1={padL} y1={H - padB} x2={W - padR} y2={H - padB} stroke="#38bdf8" strokeWidth="1" />
                     {/* 90°-asymptot */}
                     <line x1={padL} y1={padT} x2={W - padR} y2={padT} stroke="rgba(15,22,32,0.25)" strokeWidth="1" strokeDasharray="3 3" />
-                    <text x={W - padR} y={padT + 11} textAnchor="end" fontSize="9" fill="var(--lab-ink-muted)">90° (nås aldrig)</text>
+                    <text x={padL + 8} y={padT + 14} textAnchor="start" fontSize="11" fill="var(--lab-ink-muted)">90° (nås aldrig)</text>
                     {/* kurva */}
                     <path d={path} fill="none" stroke="var(--lab-accent)" strokeWidth="2" />
                     {/* nuvarande punkt */}
                     {curTheta > 0 && <circle cx={cx} cy={cy} r="4" fill="var(--lab-ink)" />}
                     {/* etiketter */}
-                    <text x={padL - 6} y={padT + 4} textAnchor="end" fontSize="9" fill="var(--lab-ink-muted)" fontStyle="italic">α</text>
-                    <text x={W - padR} y={H - padB + 14} textAnchor="end" fontSize="9" fill="var(--lab-ink-muted)">ω (rad/s)</text>
+                    <text x={padL - 6} y={padT + 4} textAnchor="end" fontSize="11" fill="var(--lab-ink-muted)" fontStyle="italic">α</text>
+                    <text x={W - padR} y={H - padB + 14} textAnchor="end" fontSize="11" fill="var(--lab-ink-muted)"><tspan fontStyle="italic">ω</tspan> (rad/s)</text>
                 </svg>
             );
         };
@@ -350,7 +361,7 @@
                 // takfäste (vid pivot y=0)
                 const ceiling = new THREE.Mesh(
                     new THREE.BoxGeometry(1.1, 0.08, 1.1),
-                    new THREE.MeshStandardMaterial({ color: 0x9aa1ab, metalness: 0.3, roughness: 0.7 })
+                    new THREE.MeshStandardMaterial({ color: 0xe4e6e8, metalness: 0.05, roughness: 0.9 })
                 );
                 ceiling.position.y = 0.04;
                 scene.add(ceiling);
@@ -423,7 +434,8 @@
                     });
                     const tex = new THREE.CanvasTexture(cv);
                     tex.anisotropy = 4;
-                    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+                    const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false }));
+                    spr.renderOrder = 5;
                     spr.scale.set(cv.width * 0.00215, cv.height * 0.00215, 1);
                     return spr;
                 };
@@ -442,10 +454,10 @@
                 };
                 const labels = {
                     gravity: makeLabel([{t:'F',i:true},{t:'G',sub:true}], COL.gravity),
-                    tension: makeLabel([{t:'F',i:true},{t:'s',sub:true}], COL.tension),
-                    vert: makeLabel([{t:'F',i:true},{t:'s',sub:true},{t:' cos ',i:false},{t:'α',i:true}], COL.vert),
-                    horiz: makeLabel([{t:'F',i:true},{t:'s',sub:true},{t:' sin ',i:false},{t:'α',i:true}], COL.horiz),
-                    centripetal: makeLabel([{t:'F',i:true},{t:'c',sub:true}], COL.centripetal)
+                    tension: makeLabel([{t:'F',i:true},{t:'S',sub:true}], COL.tension),
+                    vert: makeLabel([{t:'F',i:true},{t:'S',sub:true},{t:' cos ',i:false},{t:'α',i:true}], COL.vert),
+                    horiz: makeLabel([{t:'F',i:true},{t:'S',sub:true},{t:' sin ',i:false},{t:'α',i:true}], COL.horiz),
+                    centripetal: makeLabel([{t:'F',i:true},{t:'C',sub:true}], COL.centripetal)
                 };
                 Object.values(labels).forEach(l => scene.add(l));
 
@@ -533,13 +545,19 @@
                     // krafter
                     const mg = m * g;
                     const tension = theta > 0 ? mg / Math.cos(theta) : mg;
+                    // alla pilar krymps lika mycket när spännkraften är så stor att pilen skulle gå utanför bilden
+                    const PIL = Math.min(FORCE_SCALE, Math.max(1.3, Math.hypot(r, h)) / tension);
                     const toPivot = new THREE.Vector3(0,0,0).sub(bobPos); // mass→pivot
                     const toCenter = new THREE.Vector3(-px, 0, -pz);      // horisontellt mot axeln
-                    setArrow(arrows.gravity, labels.gravity, new THREE.Vector3(0,-1,0), mg*FORCE_SCALE, bobPos, showForces.gravity, 'mg');
-                    setArrow(arrows.tension, labels.tension, toPivot, tension*FORCE_SCALE, bobPos, showForces.tension, 'T');
-                    setArrow(arrows.vert, labels.vert, new THREE.Vector3(0,1,0), tension*Math.cos(theta)*FORCE_SCALE, bobPos, showForces.components && theta>0, 'Tcos');
-                    setArrow(arrows.horiz, labels.horiz, toCenter, tension*Math.sin(theta)*FORCE_SCALE, bobPos, showForces.components && theta>0, 'Tsin');
-                    setArrow(arrows.centripetal, labels.centripetal, toCenter, tension*Math.sin(theta)*FORCE_SCALE, bobPos, showForces.centripetal && theta>0, 'F');
+                    setArrow(arrows.gravity, labels.gravity, new THREE.Vector3(0,-1,0), mg*PIL, bobPos, showForces.gravity, 'mg');
+                    setArrow(arrows.tension, labels.tension, toPivot, tension*PIL, bobPos, showForces.tension, 'T');
+                    setArrow(arrows.vert, labels.vert, new THREE.Vector3(0,1,0), tension*Math.cos(theta)*PIL, bobPos, showForces.components && theta>0, 'Tcos');
+                    setArrow(arrows.horiz, labels.horiz, toCenter, tension*Math.sin(theta)*PIL, bobPos, showForces.components && theta>0, 'Tsin');
+                    // samma pil som centripetalkraften: dess etikett får egen rad under
+                    setArrow(arrows.centripetal, labels.centripetal, toCenter, tension*Math.sin(theta)*PIL, bobPos, showForces.centripetal && theta>0, 'F');
+                    if (showForces.centripetal && showForces.components) labels.centripetal.position.y -= 0.19;
+                    // den lodräta komposantens etikett åt utsidan, fri från spännkraftens
+                    if (r > 0.01) { labels.vert.position.x += px / r * 0.3; labels.vert.position.z += pz / r * 0.3; }
 
                     controls.update();
                     renderer.render(scene, camera);
@@ -565,9 +583,36 @@
             }, []);
 
             return (
-                <div ref={mountRef} style={{ width: '100%', height: '100%' }}></div>
+                <div ref={mountRef} className="tre-mount"></div>
             );
         };
+
+        // ── Rottecken med bråk under (samma som i Resonans) ──────
+        const Sqrt = ({ children }) => (
+            <span style={{ display: 'inline-flex', alignItems: 'stretch' }}>
+                <svg style={{ alignSelf: 'stretch', width: 15, flexShrink: 0 }} viewBox="0 0 15 40"
+                     preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0.8 25 L4.6 21.5 L8 38 L14.6 1" fill="none" stroke="currentColor"
+                          strokeWidth="1.8" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+                </svg>
+                <span style={{ borderTop: '2px solid currentColor', padding: '2px 5px 0 3px' }}>{children}</span>
+            </span>
+        );
+
+        // Bråk under rottecken: orden står utanför roten (ovanför och under), så
+        // att rottecknet bara blir så brett som symbolerna.
+        const RotBrak = ({ topLbl, top, botLbl, bot }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.15 }}>
+                <span className="flbl brak-etikett" style={{ marginBottom: 3 }}>{topLbl}</span>
+                <Sqrt>
+                    <span className="fnum" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', lineHeight: 1.15 }}>
+                        <span style={{ padding: '0 3px 3px' }}>{top}</span>
+                        <span style={{ padding: '3px 3px 0', borderTop: '2px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bot}</span>
+                    </span>
+                </Sqrt>
+                <span className="flbl brak-etikett">{botLbl}</span>
+            </div>
+        );
 
         // ── Huvudapp ─────────────────────────────────────────────
         const App = () => {
@@ -641,13 +686,13 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Konisk pendel
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.7">Fysik nivå 2</a> / Konisk pendel
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Konisk pendel</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 760 }}>
-                            En massa snurrar i en vågrät cirkel medan snöret sveper ut en kon. Snöret kan
-                            aldrig bli vågrätt. Utforska hur vinkeln <em>α</em>, periodtiden och spännkraften
-                            beror på vinkelhastigheten <em>ω</em> — och upptäck att massan inte påverkar vinkeln.
+                            Vikten går runt i en vågrät cirkel, och tråden bildar en kon. Ändra
+                            vinkelhastigheten <em>ω</em> och se hur vinkeln <em>α</em>, periodtiden och spännkraften
+                            ändras. Ändra sedan massan. Vad händer med vinkeln?
                         </p>
 
                         {/* formelkort */}
@@ -656,47 +701,43 @@
                             {/* cos α = g / (ω²·l) */}
                             <div className="flex items-center gap-2">
                                 <div style={{ textAlign: 'center' }}>
-                                    <div className="flbl mb-1">Konvinkel</div>
+                                    <div className="flbl mb-1">Vinkel</div>
                                     <div className="fnum">cos&thinsp;<em>α</em></div>
                                 </div>
                                 <span style={{ color: 'var(--lab-ink-muted)', fontSize: '17px' }}>=</span>
                                 <div className="flex flex-col items-center">
-                                    <div className="flbl brak-etikett mb-1">Tyngdfaktor</div>
+                                    <div className="flbl brak-etikett mb-1">Tyngdacceleration</div>
                                     <div className="fnum" style={{ padding: '0 3px' }}><em>g</em></div>
                                     <div className="fden"><em>ω</em>²&thinsp;⋅&thinsp;<em>l</em></div>
-                                    <div className="flbl brak-etikett mt-1">Vinkelhast.² · längd</div>
+                                    <div className="flbl brak-etikett mt-1">Vinkelhastighet<br />och trådlängd</div>
                                 </div>
                             </div>
 
-                            {/* T_period = 2π√(l·cos α / g) */}
+                            {/* T = 2π√(l·cos α / g) */}
                             <div className="flex items-center gap-2">
                                 <div style={{ textAlign: 'center' }}>
-                                    <div className="flbl mb-1">Omloppstid</div>
-                                    <div className="fnum"><em>T</em><sub>period</sub></div>
+                                    <div className="flbl mb-1">Periodtid</div>
+                                    <div className="fnum"><em>T</em></div>
+                                    <div className="flbl mt-1" aria-hidden="true" style={{ visibility: 'hidden' }}>Periodtid</div>
                                 </div>
-                                <span style={{ color: 'var(--lab-ink-muted)', fontSize: '17px' }}>=</span>
-                                <span style={{ color: 'var(--lab-ink)', fontSize: '17px' }}>2π&thinsp;√(</span>
-                                <div className="flex flex-col items-center">
-                                    <div className="flbl brak-etikett mb-1">Snörlängd · cosinus</div>
-                                    <div className="fnum" style={{ padding: '0 3px' }}><em>l</em>&thinsp;cos&thinsp;<em>α</em></div>
-                                    <div className="fden"><em>g</em></div>
-                                    <div className="flbl brak-etikett mt-1">Tyngdfaktor</div>
-                                </div>
-                                <span style={{ color: 'var(--lab-ink)', fontSize: '17px' }}>)</span>
+                                <span className="fnum">=</span>
+                                <span className="fnum">2<em>π</em></span>
+                                <RotBrak topLbl="Trådens lodräta del" top={<React.Fragment><em>l</em>&thinsp;·&thinsp;cos&thinsp;<em>α</em></React.Fragment>}
+                                         botLbl="Tyngdacceleration" bot={<em>g</em>} />
                             </div>
 
-                            {/* F_s = F_G / cos α */}
+                            {/* F_S = F_G / cos α */}
                             <div className="flex items-center gap-2">
                                 <div style={{ textAlign: 'center' }}>
                                     <div className="flbl mb-1">Spännkraft</div>
-                                    <div className="fnum"><em>F</em><sub>s</sub></div>
+                                    <div className="fnum"><em>F</em><sub>S</sub></div>
                                 </div>
                                 <span style={{ color: 'var(--lab-ink-muted)', fontSize: '17px' }}>=</span>
                                 <div className="flex flex-col items-center">
                                     <div className="flbl brak-etikett mb-1">Tyngdkraft</div>
                                     <div className="fnum" style={{ padding: '0 3px' }}><em>F</em><sub>G</sub></div>
                                     <div className="fden">cos&thinsp;<em>α</em></div>
-                                    <div className="flbl brak-etikett mt-1">Konvinkel</div>
+                                    <div className="flbl brak-etikett mt-1">Vinkel</div>
                                 </div>
                             </div>
                         </div>
@@ -704,7 +745,7 @@
                         <main className="flex flex-col lg:flex-row gap-6">
                             {/* Scen */}
                             <div className="lg:w-3/5 order-1">
-                                <div className="scene-wrap" ref={sceneWrapRef}>
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <PendulumScene stateRef={stateRef} />
 
                                     {/* Inställningsrutan uppe till höger — hopfällbar, och i
@@ -738,7 +779,7 @@
                                         <label>
                                             <input type="checkbox" checked={showForces.tension} onChange={() => tf('tension')} />
                                             <span className="st-swatch" style={{ background: COL.tension }}></span>
-                                            <span>Spännkraft <em>F</em><sub>s</sub></span>
+                                            <span>Spännkraft <em>F</em><sub>S</sub></span>
                                         </label>
                                         <label>
                                             <input type="checkbox" checked={showForces.components} onChange={() => tf('components')} />
@@ -748,7 +789,7 @@
                                         <label>
                                             <input type="checkbox" checked={showForces.centripetal} onChange={() => tf('centripetal')} />
                                             <span className="st-swatch" style={{ background: COL.centripetal }}></span>
-                                            <span>Nettokraft <em>F</em><sub>c</sub></span>
+                                            <span>Centripetalkraft <em>F</em><sub>C</sub></span>
                                         </label>
                                         <div className="st-title" style={{ marginTop: 7 }}>Geometri</div>
                                         <label>
@@ -771,16 +812,16 @@
                                                 <div className="st-sliders">
                                                     <StSlider label="Vinkelhastighet (<em>ω</em>)" value={omega}
                                                               min={0} max={8} step={0.1} unit="rad/s" onChange={setOmega} />
-                                                    <StSlider label="Snörlängd (<em>l</em>)" value={L}
+                                                    <StSlider label="Trådlängd (<em>l</em>)" value={L}
                                                               min={0.3} max={2.0} step={0.05} unit="m" onChange={setL} decimals={2} />
                                                     <StSlider label="Massa (<em>m</em>)" value={m}
                                                               min={0.1} max={2.0} step={0.1} unit="kg" onChange={setM} decimals={2} />
-                                                    <StSlider label="Tyngdfaktor (<em>g</em>)" value={g}
-                                                              min={1.6} max={9.82} step={0.01} unit="N/kg" onChange={setG} decimals={2} />
+                                                    <StSlider label="Tyngdacceleration (<em>g</em>)" value={g}
+                                                              min={1.6} max={9.82} step={0.01} unit="m/s²" onChange={setG} decimals={2} />
                                                 </div>
                                                 <div className="st-actions">
-                                                    <button className={`btn-toggle ${!paused ? 'active' : ''}`} onClick={() => setPaused(false)}>▶ Spela</button>
-                                                    <button className={`btn-toggle ${paused ? 'active' : ''}`} onClick={() => setPaused(true)}>❚❚ Pausa</button>
+                                                    <button className={`btn-toggle ${!paused ? 'active' : ''}`} onClick={() => setPaused(false)}>Spela</button>
+                                                    <button className={`btn-toggle ${paused ? 'active' : ''}`} onClick={() => setPaused(true)}>Pausa</button>
                                                 </div>
                                             </React.Fragment>
                                         )}
@@ -799,44 +840,44 @@
                                             </svg>
                                         )}
                                     </button>
-                                    <div className="scene-hint">Dra för att rotera · scrolla för att zooma</div>
+                                    <div className="scene-hint">Dra för att vrida, scrolla eller nyp för att zooma</div>
                                 </div>
                                 {!d.spinning && (
                                     <div className="mt-3 p-3 rounded-lg text-sm" style={{ background: 'var(--lab-bg)', borderLeft: '3px solid var(--lab-accent)', color: 'var(--lab-ink-soft)' }}>
-                                        <strong>Pendeln hänger rakt ned.</strong> Vinkelhastigheten är för låg —
-                                        det krävs <em>ω</em> &gt; <em>ω</em><sub>min</sub> = √(<em>g</em>/<em>l</em>) ≈ {fmt(d.omegaMin)} rad/s
-                                        för att massan ska lyfta och börja gå i cirkel.
+                                        <strong>Pendeln hänger rakt ned.</strong> Vinkelhastigheten är för låg. Den
+                                        måste vara större än <em>ω</em><sub>min</sub> = √(<em>g</em>/<em>l</em>) ≈ {fmt(d.omegaMin)} rad/s
+                                        för att vikten ska börja gå runt i en cirkel.
                                     </div>
                                 )}
                             </div>
 
                             {/* Kontroller */}
                             <div className="lg:w-2/5 order-2">
-                                <Slider label="Vinkelhastighet (<em>ω</em>)" sub="<em>ω</em> styr systemet — vinkeln <em>α</em> ställer in sig själv."
+                                <Slider label="Vinkelhastighet (<em>ω</em>)" sub="Vinkeln <em>α</em> ställer in sig själv."
                                         value={omega} min={0} max={8} step={0.1} unit="rad/s" onChange={setOmega} />
-                                <Slider label="Snörlängd (<em>l</em>)" value={L} min={0.3} max={2.0} step={0.05} unit="m" onChange={setL} decimals={2} />
-                                <Slider label="Massa (<em>m</em>)" sub="Testa: ändra massan — vad händer med vinkeln och periodtiden?"
+                                <Slider label="Trådlängd (<em>l</em>)" value={L} min={0.3} max={2.0} step={0.05} unit="m" onChange={setL} decimals={2} />
+                                <Slider label="Massa (<em>m</em>)" sub="Vad händer med vinkeln och periodtiden?"
                                         value={m} min={0.1} max={2.0} step={0.1} unit="kg" onChange={setM} decimals={2} />
-                                <Slider label="Tyngdfaktor (<em>g</em>)" value={g} min={1.6} max={9.82} step={0.01} unit="N/kg" onChange={setG} decimals={2} />
+                                <Slider label="Tyngdacceleration (<em>g</em>)" value={g} min={1.6} max={9.82} step={0.01} unit="m/s²" onChange={setG} decimals={2} />
 
                                 <div className="flex gap-2 mb-4">
-                                    <button className={`btn-toggle flex-1 ${!paused ? 'active' : ''}`} onClick={() => setPaused(false)}>▶ Spela</button>
-                                    <button className={`btn-toggle flex-1 ${paused ? 'active' : ''}`} onClick={() => setPaused(true)}>❚❚ Pausa</button>
+                                    <button className={`btn-toggle flex-1 ${!paused ? 'active' : ''}`} onClick={() => setPaused(false)}>Spela</button>
+                                    <button className={`btn-toggle flex-1 ${paused ? 'active' : ''}`} onClick={() => setPaused(true)}>Pausa</button>
                                 </div>
 
                                 <div className="glass-card rounded-xl p-3 mb-4">
                                     <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>Beräknade värden</h3>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Konvinkel <em>α</em>" value={fmt(d.theta, 1)} unit="°" accent />
+                                        <Readout label="Vinkel <em>α</em>" value={fmt(d.theta, 1)} unit="°" accent />
                                         <Readout label="Radie <em>r</em>" value={fmt(d.r)} unit="m" />
-                                        <Readout label="Höjd <em>h</em>" value={fmt(d.h)} unit="m" />
-                                        <Readout label="Banfart <em>v</em>" value={fmt(d.v)} unit="m/s" />
-                                        <Readout label="Omloppstid <em>T</em><sub>period</sub>" value={fmt(d.period, 3)} unit="s" accent />
-                                        <Readout label="Spännkraft <em>F</em><sub>s</sub>" value={fmt(d.tension)} unit="N" />
+                                        <Readout label="Höjd till fästet <em>h</em>" value={fmt(d.h)} unit="m" />
+                                        <Readout label="Fart <em>v</em>" value={fmt(d.v)} unit="m/s" />
+                                        <Readout label="Periodtid <em>T</em>" value={d.spinning ? fmt(d.period, 2) : '\u2013'} unit={d.spinning ? 's' : ''} accent />
+                                        <Readout label="Spännkraft <em>F</em><sub>S</sub>" value={fmt(d.tension)} unit="N" />
                                     </div>
                                     <div className="mt-2 p-2 rounded-lg text-xs" style={{ background: 'rgba(14,116,144,0.08)', color: 'var(--lab-ink-soft)' }}>
-                                        Lodrät jämvikt: <em>F</em><sub>s</sub>cos<em>α</em> = {fmt(d.tension*Math.cos(d.theta*Math.PI/180))} N
-                                        &nbsp;=&nbsp; <em>F</em><sub>G</sub> = {fmt(d.mg)} N ✓
+                                        I höjdled: <em>F</em><sub>S</sub>&thinsp;·&thinsp;cos&thinsp;<em>α</em> = {fmt(d.tension*Math.cos(d.theta*Math.PI/180))} N
+                                        &nbsp;=&nbsp; <em>F</em><sub>G</sub> = {fmt(d.mg)} N
                                     </div>
                                 </div>
                             </div>
@@ -845,49 +886,47 @@
                         {/* Pedagogiska sektioner */}
                         <div className="grid md:grid-cols-2 gap-4 mt-6">
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>📈 Vinkeln mot vinkelhastigheten</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkeln ökar med vinkelhastigheten</h3>
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Kurvan visar <em>α</em> = arccos(<em>g</em>/(<em>ω</em>²<em>l</em>)). När <em>ω</em> ökar
-                                    närmar sig <em>α</em> 90° men når det aldrig — det skulle kräva oändlig spännkraft.
+                                    När <em>ω</em> ökar närmar sig vinkeln <em>α</em> 90°, men tråden blir aldrig helt
+                                    vågrät. En vågrät spännkraft kan inte bära upp tyngdkraften.
                                 </p>
                                 <ThetaOmegaGraph L={L} g={g} omega={omega} />
                             </div>
 
                             <div className="glass-card rounded-xl p-4">
-                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>💡 Oberoende av massan</h3>
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Massan påverkar inte periodtiden</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Eftersom <em>T</em><sub>period</sub> = 2π√(<em>h</em>/<em>g</em>) och <em>h</em> = <em>l</em>cos<em>α</em>
-                                    inte innehåller massan, är omloppstiden <strong>oberoende av massan</strong> — precis som
-                                    för en vanlig pendel. Dra i mass-reglaget och se att <em>α</em> och <em>T</em><sub>period</sub>
-                                    inte ändras (men spännkraften gör det!).
+                                    Massan finns inte med i formeln för periodtiden. Dra i reglaget för massan:{' '}
+                                    <em>α</em> och <em>T</em> ändras inte, men spännkraften blir större när massan ökar.
                                 </p>
                                 <div className="mt-3 p-2 rounded-lg text-sm" style={{ background: 'var(--lab-bg)', border: '1px dashed var(--lab-line-strong)', color: 'var(--lab-ink-soft)' }}>
-                                    Gränsfall <em>α</em> → 0: <em>T</em><sub>period</sub> → 2π√(<em>l</em>/<em>g</em>) = {fmt(d.planPeriod, 3)} s
-                                    — samma som en <strong>plan pendel</strong> med längden <em>l</em>.
+                                    När <em>α</em> är nära 0 blir periodtiden {fmt(d.planPeriod, 2)} s, samma som för
+                                    en vanlig pendel med lika lång tråd och små utslag.
                                 </div>
                             </div>
                         </div>
 
                         <details className="glass-card rounded-xl p-4 mt-4">
                             <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>⚠️ Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                                <span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                <li><strong>"Centrifugalkraften drar utåt."</strong> I markens (inertial)system finns bara två krafter: spännkraften och tyngdkraften. Centrifugalkraft är en skenkraft som bara dyker upp om man räknar i det roterande systemet.</li>
-                                <li><strong>"Spännkraften är lika med <em>F</em><sub>G</sub>."</strong> Nej — <em>F</em><sub>s</sub> = <em>F</em><sub>G</sub>/cos<em>α</em> är alltid <strong>större</strong> än <em>F</em><sub>G</sub> när <em>α</em> &gt; 0, eftersom snöret också måste ge den horisontella centripetalkraften.</li>
-                                <li><strong>"Tyngre massa ger större vinkel."</strong> Massan påverkar inte <em>α</em> alls — bara <em>ω</em> och <em>l</em> gör det. Tyngre massa ökar däremot spännkraften.</li>
+                                <li><strong>”Centrifugalkraften drar vikten utåt.”</strong> Bara två krafter verkar på vikten: tyngdkraften nedåt och spännkraften längs tråden. Tillsammans ger de en kraft in mot cirkelns medelpunkt.</li>
+                                <li><strong>”Spännkraften är lika stor som tyngdkraften.”</strong> När tråden lutar är spännkraften alltid större. Den ska både bära upp vikten och dra den inåt.</li>
+                                <li><strong>”En tyngre vikt ger större vinkel.”</strong> Vinkeln beror på <em>ω</em>, <em>l</em> och <em>g</em>, men inte på massan.</li>
                             </ul>
                         </details>
 
                         <details className="glass-card rounded-xl p-4 mt-4">
                             <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>
-                                <span>⚙️ Verklig tillämpning: centrifugalregulatorn</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
+                                <span>Så används den: centrifugalregulatorn</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span>
                             </summary>
                             <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                James Watt använde 1788 en centrifugalregulator (governor) för att styra ångmaskiner:
-                                två koniska pendlar kopplade till ångventilen. När maskinen gick för fort ökade <em>ω</em>,
-                                vinkeln <em>α</em> blev större och vikterna lyftes — vilket strypte ångtillförseln och saktade ned
-                                maskinen. Exakt den fysik du ser här, omsatt till automatisk reglering.
+                                I slutet av 1780-talet började James Watt styra sina ångmaskiner med en
+                                centrifugalregulator: två koniska pendlar som är kopplade till ångventilen. När maskinen går för
+                                fort ökar <em>ω</em>, och vinkeln <em>α</em> blir större. Då lyfts vikterna, ventilen släpper fram
+                                mindre ånga och maskinen saktar ned.
                             </p>
                         </details>
                     </div>
@@ -899,6 +938,8 @@
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>
+    <script src="data/katalog.js"></script>
+    <script src="section-nav.js"></script>
     <!-- Cloudflare Web Analytics: cookiefri besöksmätning, se CLAUDE.md. -->
     <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
             data-cf-beacon='{"token": "366677ecfe014a76b73f5bc78a489e0e"}'></script>

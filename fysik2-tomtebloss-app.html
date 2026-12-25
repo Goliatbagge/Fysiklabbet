@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tomtebloss och centrifug — Fysiklabbet</title>
-    <meta name="description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug — gnistorna och dropparna lämnar cirkelbanan tangentiellt, precis som Newtons första lag säger.">
+    <meta name="description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug. Gnistorna och dropparna fortsätter rakt fram längs cirkelns tangent.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-tomtebloss-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Tomtebloss och centrifug — Fysik nivå 2">
-    <meta property="og:description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug — gnistorna och dropparna lämnar cirkelbanan tangentiellt, precis som Newtons första lag säger.">
+    <meta property="og:description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug. Gnistorna och dropparna fortsätter rakt fram längs cirkelns tangent.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-tomtebloss-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Tomtebloss och centrifug — Fysik nivå 2">
-    <meta name="twitter:description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug — gnistorna och dropparna lämnar cirkelbanan tangentiellt, precis som Newtons första lag säger.">
+    <meta name="twitter:description" content="Tänd ett tomtebloss i en skruvdragare eller slunga vattnet ur en tvättsvamp i en centrifug. Gnistorna och dropparna fortsätter rakt fram längs cirkelns tangent.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
@@ -27,56 +27,16 @@
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
     <style>
-        /* ── Växlare mellan avsnittets två simuleringar ──
-           Samma komponent som Månens faser/Solförmörkelse och
-           Flytförmåga/Arkimedes princip använder. */
-        .intro-head {
-            display: flex; justify-content: space-between; align-items: flex-start;
-            gap: 18px; flex-wrap: wrap;
-        }
-        .sim-switch-wrap { flex-shrink: 0; }
-        .sim-switch-label {
-            display: block; text-align: right; margin-bottom: 4px;
-            font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase;
-            color: var(--lab-ink-muted, #8a8579); font-weight: 600;
-            font-family: var(--lab-font-mono, monospace);
-        }
-        .sim-switch {
-            display: inline-flex; gap: 4px; padding: 4px;
-            background: var(--lab-bg, #f3eee4);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 6px;
-        }
-        .sim-switch a, .sim-switch .sim-switch-active {
-            padding: 8px 16px; border-radius: 4px; border: 1px solid transparent;
-            font-size: 14px; font-weight: 600; text-decoration: none;
-            color: var(--lab-ink-soft, #3a4151);
-            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-        }
-        .sim-switch .sim-switch-active {
-            background: var(--lab-ink, #0f1620);
-            border-color: var(--lab-ink, #0f1620);
-            color: var(--lab-bg, #f3eee4);
-        }
-        .sim-switch a:hover {
-            color: var(--lab-ink, #0f1620);
-            border-color: var(--lab-line-strong, rgba(15,22,32,0.28));
-            background: var(--lab-bg-panel, #ffffff);
-        }
-        @media (max-width: 600px) {
-            .sim-switch-wrap { width: 100%; margin-bottom: 10px; }
-            .sim-switch-label { text-align: left; }
-            .sim-switch { display: flex; width: 100%; }
-            .sim-switch a, .sim-switch .sim-switch-active {
-                flex: 1; text-align: center; padding: 8px 10px; font-size: 13px;
-            }
-        }
+        .intro-section { text-align: left; max-width: 880px; margin: 0 auto 22px; padding: 0; }
+        .intro-section .section-title { text-align: left; margin: 0 0 10px; }
+        .intro-section .intro-text { text-align: left; max-width: none; margin: 0; }
+        .breadcrumb { max-width: 880px; margin-left: auto; margin-right: auto; }
 
         /* ── Lägesflikar (Tomtebloss / Centrifug) — samma stil som
            fysik1-tyngdfaktor-jorden.html ── */
         .sim-tabs {
-            display: flex; justify-content: center; gap: 8px;
-            flex-wrap: wrap; margin: 0 0 18px;
+            display: flex; gap: 8px; max-width: 880px; margin: 0 auto 18px;
+            flex-wrap: wrap;
         }
         .tab-button {
             font-family: 'Poppins', sans-serif;
@@ -103,6 +63,10 @@
            efter sin visade bredd (DPR-medveten), så det är bara
            max-bredden som behöver släppas. */
         .stor-minisim .minisim-card { max-width: 880px; }
+        /* reglaget ska synas både mot den mörka och den ljusa ramen */
+        body.lab-sim .stor-minisim .minisim-card:not(.ms-ljus) input[type="range"] { background: rgba(255,255,255,0.32); }
+        body.lab-sim .stor-minisim .minisim-card input[type="range"]::-webkit-slider-thumb { border-color: #c8324a; }
+        body.lab-sim .stor-minisim .minisim-card input[type="range"]::-moz-range-thumb { border-color: #c8324a; }
 
         .sim-forklaring {
             max-width: 880px; margin: 26px auto 0;
@@ -187,32 +151,16 @@
 
     <main class="container">
         <div class="breadcrumb">
-            <a href="index.html">Hem</a> / <a href="fysik2.html">Fysik nivå 2</a> / <span>Tomtebloss och centrifug</span>
+            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.5">Fysik nivå 2</a> / <span>Tomtebloss och centrifug</span>
         </div>
 
         <section class="intro-section">
-            <div class="intro-head">
-                <div>
-                    <h1 class="section-title">Tomtebloss och centrifug</h1>
-                    <p class="intro-text">
-                        Två klassiska demonstrationer av samma princip: fäst ett tomtebloss i en
-                        skruvdragare och tänd det i mörkret, eller lägg en blöt tvättsvamp i en
-                        centrifug. När rotationen startar lämnar gnistorna och vattendropparna
-                        inte banan rakt ut — de fortsätter <strong>tangentiellt</strong> i
-                        rörelsens riktning, precis som Newtons första lag säger. Växla fritt
-                        mellan de två försöken, ställ varvtalet, pausa och frys bilden eller se
-                        förloppet i ultrarapid.
-                    </p>
-                </div>
-                <!-- Växlare till avsnittets andra simulering -->
-                <div class="sim-switch-wrap">
-                    <span class="sim-switch-label">Simulering</span>
-                    <div class="sim-switch">
-                        <a href="fysik2-cirkular-rorelse-app.html">Cirkulär rörelse</a>
-                        <span class="sim-switch-active">Tomtebloss och centrifug</span>
-                    </div>
-                </div>
-            </div>
+            <h1 class="section-title">Tomtebloss och centrifug</h1>
+            <p class="intro-text">
+                Vart tar gnistorna vägen när ett tomtebloss snurrar? Och vattendropparna från en
+                blöt tvättsvamp i en centrifug? Gissa först. Tänd sedan tomteblosset, eller blöt
+                svampen, och starta. Pausa eller välj ultrarapid för att se riktningen tydligt.
+            </p>
         </section>
 
         <div class="sim-tabs" role="tablist" aria-label="Välj demonstration">
@@ -226,21 +174,20 @@
         </div>
 
         <section class="sim-forklaring">
-            <h2>Varför tangentiellt?</h2>
+            <h2>Varför längs tangenten?</h2>
             <p>
-                Newtons första lag (tröghetslagen) säger att en kropp fortsätter rakt
-                fram med konstant hastighet om ingen resulterande kraft verkar på den. Så
-                länge gnistan sitter kvar på tomteblosset — eller droppen i svampen —
-                tvingas den runt i cirkelbanan av centripetalkraften. I samma ögonblick
-                som den släpper försvinner den kraften, och gnistan eller droppen
-                behåller den hastighet den hade just då: riktad längs banans tangent.
-                Strålen av gnistor blir därför en tangent till cirkeln, inte en stråle
-                rakt ut från centrum.
+                Så länge gnistan sitter fast på tomteblosset, eller droppen i svampen, verkar en
+                kraft på den mot cirkelns medelpunkt. Det är centripetalkraften, och den ändrar
+                hastighetens riktning hela tiden.
             </p>
             <p>
-                Hela teorin, med formler för centripetalkraft och centripetalacceleration,
-                finns i genomgången
-                <a href="katalog.html?id=fy2-1.4">Cirkulär rörelse (Fysik nivå 2, 1.4)</a>.
+                När gnistan eller droppen lossnar försvinner den kraften. Enligt Newtons första lag
+                fortsätter den då rakt fram, i den riktning som hastigheten har just då. Den
+                riktningen är cirkelns tangent. Gnistorna åker alltså inte rakt ut från medelpunkten.
+            </p>
+            <p>
+                Läs mer i genomgången
+                <a class="artikel-lank" href="katalog.html?id=fy2-1.5">Cirkulär rörelse</a>.
             </p>
         </section>
     </main>
@@ -255,7 +202,7 @@
             'use strict';
 
             // Montera båda demonstrationerna via minisim-motorn (samma widgets
-            // som i teorigenomgången fy2-1.4, här i stort format).
+            // som i teorigenomgången fy2-1.5, här i stort format).
             var paneler = {
                 tomtebloss: document.getElementById('panel-tomtebloss'),
                 centrifug: document.getElementById('panel-centrifug')

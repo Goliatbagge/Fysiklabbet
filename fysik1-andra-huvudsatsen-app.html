@@ -50,8 +50,23 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1;
                 text-align: center; max-width: 150px; }
-        .fnum { color: var(--lab-ink); font-size: 20px; font-family: 'Poppins', sans-serif; }
-        .fnum-live { color: var(--lab-ink); font-size: 17px; font-family: 'Poppins', sans-serif; }
+        .fnum { color: var(--lab-ink); font-size: 20px; }
+        .fnum-live { color: var(--lab-ink); font-size: 17px; }
+        /* Uppläggningen: scenen, försöken under den och reglagen till höger. På mobil
+           kommer reglagen direkt efter scenen. */
+        .sim-rutnat { display: flex; flex-direction: column; gap: 20px; }
+        .rn-panel > :last-child { margin-bottom: 0; }
+        .rn-under { display: grid; gap: 12px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 4fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
+        .rn-panel .st-slider { margin-bottom: 10px; }
+        .rn-panel .st-slider-top { display: flex; justify-content: space-between; align-items: center; color: var(--lab-ink); font-size: 14px; }
+        .rn-panel .st-slider input[type="range"] { width: 100%; margin-top: 8px; }
+        .scene-toggles .mode-seg button { font-size: 12.5px; padding: 6px 4px; }
+        .scene-toggles .mode-seg, .scene-toggles .forsok-lista { flex-shrink: 0; }
+        .scene-toggles .forsok { font-size: 12.5px; padding: 6px 7px; }
 
         .num-wrap { display: inline-flex; align-items: baseline; gap: 3px;
                     flex-shrink: 0; justify-content: flex-end; min-width: 80px; }
@@ -81,11 +96,9 @@
             background: #f3eee4;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
-            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
+            width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0; background: linear-gradient(#f7f2e8, #ece3d2) !important;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
-        .handtag { cursor: grab; }
-        .handtag.drar { cursor: grabbing; }
 
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
@@ -158,46 +171,16 @@
         .forsok:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
         .forsok:disabled { opacity: 0.45; cursor: not-allowed; }
 
-        /* Avläsning */
-        .avl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-        .avl .v { font-weight: 700; font-size: 16px; font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
-        .avl .l { font-size: 11.5px; color: var(--lab-ink-muted, #5a6170); }
-
-        /* Resultatrutan efter ett försök */
-        .resultat { border-left: 4px solid var(--lab-accent, #c8324a); }
-        .resultat.ratt { border-left-color: #15803d; }
-
         /* Gissa-läget */
         .gissa-in { width: 90px; padding: 6px 8px; border-radius: 7px; font-size: 15px;
                     border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
                     background: #fff; font-family: 'JetBrains Mono', monospace; text-align: right; }
         .gissa-in:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
-        .kort3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-        .kort3 button {
-            padding: 8px 6px; border-radius: 8px; cursor: pointer; text-align: center;
-            background: var(--lab-bg, #f3eee4); border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            font-size: 13px; line-height: 1.45; color: var(--lab-ink, #0f1620);
-        }
-        .kort3 button:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
-        .kort3 button.vald { border-color: var(--lab-ink, #0f1620); box-shadow: 0 0 0 2px rgba(15,22,32,0.15); }
-        .kort3 button.basta { background: rgba(21,128,61,0.10); border-color: #15803d; }
-        .kort3 .bok { font-weight: 700; font-size: 15px; display: block; margin-bottom: 2px; }
-        .kort3 .stapel { height: 6px; border-radius: 3px; background: #d4930f; margin-top: 5px; }
 
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
         .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
             align-items: center; font-weight: 600; }
-        /* Remsorna på den plana sträckan */
-        .remsor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-        .remsor button {
-            padding: 6px 4px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; line-height: 1.2;
-            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-        }
-        .remsor button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
-        .remsor button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); border-color: var(--lab-ink, #0f1620); }
-        .remsor button:disabled { opacity: 0.5; cursor: not-allowed; }
     </style>
 </head>
 <body class="lab-sim">
@@ -432,9 +415,16 @@
         const KELVIN = 273.15;
 
         // ════════════════════════════════════════════════════════
-        //  SCENENS GEOMETRI (viewBox 1000 × 660)
+        //  SCENENS GEOMETRI: bred skärm (1000 × 660) eller smal (400 bred)
         // ════════════════════════════════════════════════════════
         const VB_W = 1000, VB_H = 660;
+        // Scenens delar ritas i samma koordinater på båda skärmarna. På smal skärm skalas de
+        // (k) och flyttas (tx, ty), och texten i dem görs större (t).
+        const lagg = (g) => `translate(${g.tx} ${g.ty}) scale(${g.k})`;
+        const BGEO = {
+            bred: { k: 1, tx: 0, ty: 0, t: 1, dia: 'translate(0 0)', logg: 'translate(0 0)' },
+            smal: { k: 0.74, tx: -11, ty: -61, t: 1.36, dia: 'translate(-582 524)', logg: 'translate(-583 60)' },
+        };
         const BENK = 560;                                   // bänkskivans ovansida i läge 1
         const LADA = { x: 30, y: 150, w: 510, h: 410, t: 20 };   // den isolerade lådan
         const GOLV = LADA.y + LADA.h - LADA.t;              // lådans inre botten
@@ -493,23 +483,24 @@
             <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx="1.6" fill={fill} stroke="rgba(15,22,32,0.55)" strokeWidth="0.9" />
         );
         // Labbänk i trä
-        const Bank = ({ y, h = 30 }) => (
+        const Bank = ({ y, h = 30, w = VB_W }) => (
             <g>
-                <rect x="0" y={y} width={VB_W} height={h} fill="#c9a578" />
-                <rect x="0" y={y} width={VB_W} height="5" fill="#dcbd92" />
+                <rect x="0" y={y} width={w} height={h} fill="#c9a578" />
+                <rect x="0" y={y} width={w} height="5" fill="#dcbd92" />
                 {[0.35, 0.6, 0.82].map((f, i) => (
-                    <path key={i} d={`M 0 ${y + h * f} C 220 ${y + h * f - 3} 420 ${y + h * f + 3} 640 ${y + h * f - 1} S 900 ${y + h * f + 2} 1000 ${y + h * f}`}
+                    <path key={i} d={`M 0 ${y + h * f} C 220 ${y + h * f - 3} 420 ${y + h * f + 3} 640 ${y + h * f - 1} S 900 ${y + h * f + 2} 1000 ${y + h * f} L ${w} ${y + h * f}`}
                           stroke="rgba(120,78,36,0.28)" strokeWidth="1.2" fill="none" />
                 ))}
-                <rect x="0" y={y + h} width={VB_W} height={VB_H - y - h} fill="#e3d7c1" />
-                <line x1="0" y1={y + h} x2={VB_W} y2={y + h} stroke="rgba(15,22,32,0.25)" strokeWidth="1" />
+                <rect x="0" y={y + h} width={w} height={VB_H - y - h} fill="#e3d7c1" />
+                <line x1="0" y1={y + h} x2={w} y2={y + h} stroke="rgba(15,22,32,0.25)" strokeWidth="1" />
             </g>
         );
 
         // ════════════════════════════════════════════════════════
         //  LÄGE 1: VARMT OCH KALLT
         // ════════════════════════════════════════════════════════
-        const BlockScen = ({ st, gap, Tvisad, hist, flyg, nu, dolj, kula, flode, klickBlock }) => {
+        const BlockScen = ({ st, gap, Tvisad, hist, flyg, nu, dolj, kula, flode, klickBlock, smal, B }) => {
+            const g = smal ? BGEO.smal : BGEO.bred;
             // termometrarna skickar sina värden trådlöst till dataloggern
             const rA = blockRekt(st, 'A', gap), rB = blockRekt(st, 'B', gap);
             const l = M.fordelning(st);
@@ -553,11 +544,11 @@
                         <rect x={probeX - 2} y={r.y - 52} width="4" height="70" fill="#b8bec7" stroke="#6b7280" strokeWidth="0.6" />
                         <rect x={probeX - 6} y={r.y - 92} width="12" height="42" rx="3" fill="#1f2937" />
                         <rect x={probeX - 3.5} y={r.y - 86} width="7" height="12" rx="1.5" fill={k === 'A' ? '#fdba74' : '#93c5fd'} />
-                        <text x={k === 'A' ? r.x : r.x + r.w} y={r.y - 128} textAnchor={k === 'A' ? 'start' : 'end'} fontSize="15" fontWeight="700" fill={COL.ink}>
-                            Block {k}
+                        <text x={k === 'A' ? r.x : r.x + r.w} y={r.y - 128} textAnchor={k === 'A' ? 'start' : 'end'} fontSize={15 * g.t} fontWeight="700" fill={COL.ink}>
+                            Block {k}<tspan fontWeight="400">, {fmt(k === 'A' ? st.NA / M.PER_KG : st.NB / M.PER_KG, 1)} kg</tspan>
                         </text>
-                        <text x={k === 'A' ? r.x : r.x + r.w} y={r.y - 110} textAnchor={k === 'A' ? 'start' : 'end'} fontSize="12.5" fill={COL.soft}>
-                            {fmt(k === 'A' ? st.NA / M.PER_KG : st.NB / M.PER_KG, 1)} kg, {k === 'A' ? st.qA : st.q - st.qA} brickor
+                        <text x={k === 'A' ? r.x : r.x + r.w} y={r.y - 105} textAnchor={k === 'A' ? 'start' : 'end'} fontSize={14 * g.t} fill={COL.soft}>
+                            {k === 'A' ? st.qA : st.q - st.qA} brickor
                         </text>
                     </g>
                 );
@@ -582,23 +573,26 @@
             const startX = st.q > 40 ? ox(st.qA0) : O.x0 + (st.qA0 + 0.5) * bw;
 
             // dataloggerns skärm
-            const G = { x0: 642, x1: 944, y0: 500, y1: 418 };
+            const G = { x0: 646, x1: 944, y0: 497, y1: 424 };
             const tSpann = 60;
             const t0 = hist.length ? Math.max(0, hist[hist.length - 1].t - tSpann) : 0;
-            const tx = (t) => G.x0 + (G.x1 - G.x0) * Math.max(0, t - t0) / tSpann;
+            const tx = (t) => G.x0 + (G.x1 - 6 - G.x0) * Math.max(0, t - t0) / tSpann;
             const ty = (T) => G.y0 - (G.y0 - G.y1) * Math.max(0, Math.min(1, T / 100));
             const linje = (k) => hist.map((h, i) => `${i ? 'L' : 'M'} ${tx(h.t).toFixed(1)} ${ty(h[k]).toFixed(1)}`).join(' ');
             const Ts = M.slutTemp(st);
 
             return (
                 <g fontFamily="Poppins, sans-serif">
-                    <Bank y={BENK} />
+                    {smal && <text x="56" y="34" fontSize="14" fill={COL.soft}>Isolerad låda: ingen energi går in eller ut</text>}
+                    {!smal && <Bank y={BENK} w={B} />}
+                    <g transform={lagg(g)}>
+                    {smal && <rect x="15" y={BENK} width="540" height="12" fill="#c9a578" stroke="#8a6230" strokeWidth="1" />}
                     {/* den isolerade lådan i genomskärning */}
                     <path d={`M ${LADA.x} ${LADA.y} L ${LADA.x} ${LADA.y + LADA.h} L ${LADA.x + LADA.w} ${LADA.y + LADA.h} L ${LADA.x + LADA.w} ${LADA.y}
                               L ${LADA.x + LADA.w - LADA.t} ${LADA.y} L ${LADA.x + LADA.w - LADA.t} ${GOLV} L ${LADA.x + LADA.t} ${GOLV} L ${LADA.x + LADA.t} ${LADA.y} Z`}
                           fill="url(#frigolit)" stroke="#8b8577" strokeWidth="1.6" strokeLinejoin="round" />
                     <rect x={LADA.x + LADA.t} y={LADA.y} width={LADA.w - 2 * LADA.t} height={GOLV - LADA.y} fill="rgba(255,252,244,0.55)" />
-                    <text x={LADA.x} y={LADA.y - 14} fontSize="13" fill={COL.soft}>Isolerad låda: ingen energi går in eller ut</text>
+                    {!smal && <text x={LADA.x + 50} y={LADA.y - 14} fontSize="14" fill={COL.soft}>Isolerad låda: ingen energi går in eller ut</text>}
 
                     {blockGrupp('A', rA, Tvisad.A)}
                     {blockGrupp('B', rB, Tvisad.B)}
@@ -614,37 +608,49 @@
                     {/* räknarna: brickor åt båda hållen genom kontaktytan */}
                     {gap < 2 && (
                         <g>
-                            <text x={MITT} y={LADA.y + 84} textAnchor="middle" fontSize="11.5" fontWeight="600" fill={COL.soft} letterSpacing="0.04em">GENOM KONTAKTYTAN</text>
+                            <text x={MITT} y={LADA.y + 84} textAnchor="middle" fontSize={13.5 * g.t} fontWeight="600" fill={COL.soft}>genom kontaktytan</text>
                             <Pil x1={MITT - 46} y1={LADA.y + 102} x2={MITT + 46} y2={LADA.y + 102} color={COL.varm} width={3} head={10} />
-                            <text x={MITT + 54} y={LADA.y + 107} fontSize="14" fontWeight="700" fill={COL.varm}>{flode.ab}</text>
+                            <text x={MITT + 54} y={LADA.y + 107} fontSize={14 * g.t} fontWeight="700" fill={COL.varm}>{flode.ab}</text>
                             <Pil x1={MITT + 46} y1={LADA.y + 124} x2={MITT - 46} y2={LADA.y + 124} color={COL.kall} width={3} head={10} />
-                            <text x={MITT - 54} y={LADA.y + 129} textAnchor="end" fontSize="14" fontWeight="700" fill={COL.kall}>{flode.ba}</text>
+                            <text x={MITT - 54} y={LADA.y + 129} textAnchor="end" fontSize={14 * g.t} fontWeight="700" fill={COL.kall}>{flode.ba}</text>
                         </g>
                     )}
 
-                    {/* teckenförklaring */}
-                    <g>
-                        <text x={LADA.x} y="622" fontSize="12.5" fill={COL.soft}>Atomens energi:</text>
-                        {ATOMFARG.map((c, i) => (
-                            <g key={i}>
-                                <circle cx={LADA.x + 112 + i * 34} cy="618" r={ATOM_R + 0.6} fill={c} stroke="rgba(40,18,6,0.55)" strokeWidth="0.8" />
-                                <text x={LADA.x + 120 + i * 34} y="622" fontSize="11.5" fill={COL.soft}>{i === ATOMFARG.length - 1 ? `${i}+` : i}</text>
-                            </g>
-                        ))}
-                        <text x={LADA.x + 112 + ATOMFARG.length * 34} y="622" fontSize="12.5" fill={COL.soft}>brickor</text>
-                        <Bricka x={LADA.x + 196 + ATOMFARG.length * 34} y={618} s={8} />
-                        <text x={LADA.x + 206 + ATOMFARG.length * 34} y="622" fontSize="12.5" fill={COL.soft}>en bricka: en lika stor energimängd</text>
                     </g>
 
+                    {/* teckenförklaring */}
+                    {smal ? (
+                        <g>
+                            <text x="14" y="394" fontSize="14" fill={COL.soft}>Antal brickor hos en atom:</text>
+                            {ATOMFARG.map((c, i) => (
+                                <g key={i}>
+                                    <circle cx={22 + i * 48} cy="415" r="6.5" fill={c} stroke="rgba(40,18,6,0.55)" strokeWidth="0.8" />
+                                    <text x={34 + i * 48} y="420" fontSize="14" fill={COL.soft}>{i === ATOMFARG.length - 1 ? `${i}+` : i}</text>
+                                </g>
+                            ))}
+                        </g>
+                    ) : (
+                        <g>
+                            <text x={LADA.x} y="623" fontSize="14" fill={COL.soft}>Antal brickor hos en atom:</text>
+                            {ATOMFARG.map((c, i) => (
+                                <g key={i}>
+                                    <circle cx={LADA.x + 206 + i * 38} cy="618" r={ATOM_R + 0.8} fill={c} stroke="rgba(40,18,6,0.55)" strokeWidth="0.8" />
+                                    <text x={LADA.x + 216 + i * 38} y="623" fontSize="14" fill={COL.soft}>{i === ATOMFARG.length - 1 ? `${i}+` : i}</text>
+                                </g>
+                            ))}
+                            <Bricka x={LADA.x + 474} y={618} s={9} />
+                            <text x={LADA.x + 486} y="623" fontSize="14" fill={COL.soft}>en bricka: en lika stor energimängd</text>
+                        </g>
+                    )}
 
                     {/* antalet sätt: millimeterpapper på väggen */}
-                    <g>
+                    <g transform={g.dia}>
                         <rect x="588" y="104" width="388" height="246" fill="#fbf8f1" stroke="rgba(15,22,32,0.22)" strokeWidth="1" />
                         <rect x="588" y="104" width="388" height="246" fill="url(#mmpapper)" />
                         <rect x="600" y="98" width="46" height="14" fill="rgba(214,196,150,0.7)" transform="rotate(-4 623 105)" />
                         <rect x="918" y="98" width="46" height="14" fill="rgba(214,196,150,0.7)" transform="rotate(5 941 105)" />
                         <text x="604" y="132" fontSize="14" fontWeight="700" fill={COL.ink}>Antalet sätt att fördela brickorna</text>
-                        <text x="604" y="150" fontSize="11.5" fill={COL.soft}>Kulan visar var systemet är just nu</text>
+                        <text x="604" y="150" fontSize="13" fill={COL.soft}>Kulan visar var systemet är just nu</text>
                         {st.q > 40
                             ? <path d={berg} fill="url(#berg)" stroke="#475569" strokeWidth="1.3" strokeLinejoin="round" />
                             : l.map((v, i) => {
@@ -655,31 +661,33 @@
                         {/* flaggan vid startfördelningen */}
                         <line x1={startX} y1={O.y0} x2={startX} y2={O.y1 + 6} stroke={COL.ink} strokeWidth="1.2" />
                         <path d={`M ${startX} ${O.y1 + 6} L ${startX + 22} ${O.y1 + 12} L ${startX} ${O.y1 + 18} Z`} fill={COL.grans} />
-                        <text x={startX + 26} y={O.y1 + 16} fontSize="11.5" fill={COL.soft}>start</text>
+                        <text x={startX + 26} y={O.y1 + 17} fontSize="13" fill={COL.soft}>start</text>
                         <circle cx={kx} cy={ky} r="8.5" fill="url(#kula)" stroke="#1f2937" strokeWidth="1.2" />
-                        <text x={O.x0} y={O.y0 + 16} textAnchor="middle" fontSize="11" fill={COL.soft}>0</text>
-                        <text x={O.x1} y={O.y0 + 16} textAnchor="middle" fontSize="11" fill={COL.soft}>{st.q}</text>
-                        <text x={(O.x0 + O.x1) / 2} y={O.y0 + 16} textAnchor="middle" fontSize="11" fill={COL.soft}>brickor i block A</text>
-                        <text x="604" y="338" fontSize="12.5" fill={COL.ink}>Nu: <Tiopot lg={lgNu} /> sätt. Toppen: <Tiopot lg={lgMax} /> sätt.</text>
+                        <text x={O.x0} y={O.y0 + 17} textAnchor="middle" fontSize="13" fill={COL.soft}>0</text>
+                        <text x={O.x1} y={O.y0 + 17} textAnchor="middle" fontSize="13" fill={COL.soft}>{st.q}</text>
+                        <text x={(O.x0 + O.x1) / 2} y={O.y0 + 17} textAnchor="middle" fontSize="13" fill={COL.soft}>brickor i block A</text>
+                        <text x="604" y="340" fontSize="13.5" fill={COL.ink}>Nu: <Tiopot lg={lgNu} /> sätt. Toppen: <Tiopot lg={lgMax} /> sätt.</text>
                     </g>
 
                     {/* dataloggern på bänken */}
-                    <g>
+                    <g transform={g.logg}>
                         <rect x="596" y="378" width="374" height="178" rx="10" fill="#2f3542" stroke="#161a22" strokeWidth="1.5" />
                         <rect x="603" y={BENK - 4} width="24" height="5" rx="2" fill="#161a22" />
                         <rect x="939" y={BENK - 4} width="24" height="5" rx="2" fill="#161a22" />
                         <rect x="608" y="390" width="350" height="128" rx="4" fill="#e7ecdc" stroke="#11151c" strokeWidth="1.5" />
-                        <text x={G.x0 + 6} y="405" fontSize="10.5" fill="#3b4232"><tspan fontStyle="italic">T</tspan> (°C)</text>
-                        <text x={G.x1} y="513" textAnchor="end" fontSize="10.5" fill="#3b4232"><tspan fontStyle="italic">t</tspan>, de senaste 60 s</text>
+                        <text x={G.x0 + 7} y="407" fontSize="13.5" fill="#3b4232" fontStyle="italic">T</text>
+                        <text x={G.x0 - 7} y="407" textAnchor="end" fontSize="13" fill="#3b4232">°C</text>
+                        <text x={G.x1 + 9} y={G.y0 - 4} textAnchor="end" fontSize="13.5" fill="#3b4232" fontStyle="italic">t</text>
+                        <text x={G.x1 + 8} y="513" textAnchor="end" fontSize="13" fill="#3b4232">de senaste 60 s</text>
                         <line x1={G.x0} y1={G.y0} x2={G.x1} y2={G.y0} stroke="#3b4232" strokeWidth="1" />
                         <line x1={G.x0} y1={G.y0} x2={G.x0} y2={G.y1} stroke="#3b4232" strokeWidth="1" />
-                        {[0, 50, 100].map((T) => <text key={T} x={G.x0 - 5} y={ty(T) + 3.5} textAnchor="end" fontSize="10" fill="#3b4232">{T}</text>)}
+                        {[0, 50, 100].map((T) => <text key={T} x={G.x0 - 5} y={ty(T) + 4.5} textAnchor="end" fontSize="13" fill="#3b4232">{T}</text>)}
                         {[50, 100].map((T) => <line key={T} x1={G.x0} y1={ty(T)} x2={G.x1} y2={ty(T)} stroke="rgba(59,66,50,0.18)" strokeWidth="1" />)}
                         {!dolj && <line x1={G.x0} y1={ty(Ts)} x2={G.x1} y2={ty(Ts)} stroke="rgba(59,66,50,0.55)" strokeWidth="1" strokeDasharray="4 3" />}
                         {!dolj && <path d={linje('A')} fill="none" stroke={COL.varm} strokeWidth="2.2" strokeLinejoin="round" />}
                         {!dolj && <path d={linje('B')} fill="none" stroke={COL.kall} strokeWidth="2.2" strokeLinejoin="round" />}
                         {dolj && <text x={(G.x0 + G.x1) / 2} y={(G.y0 + G.y1) / 2 + 5} textAnchor="middle" fontSize="13" fill="#3b4232">Skärmen är dold i gissa-läget</text>}
-                        <text x="612" y="542" fontSize="12" fontWeight="600" fill="#cbd5e1" letterSpacing="0.06em">DATALOGGER</text>
+                        <text x="612" y="542" fontSize="12.5" fontWeight="600" fill="#cbd5e1" letterSpacing="0.06em">DATALOGGER</text>
                         <text x="760" y="542" fontSize="15" fontWeight="700" fill="#fdba74"><SvgVar s="T" i="A" size={15} /> {dolj ? '?' : `${fmt(Tvisad.A, 1)} °C`}</text>
                         <text x="870" y="542" fontSize="15" fontWeight="700" fill="#93c5fd"><SvgVar s="T" i="B" size={15} /> {dolj ? '?' : `${fmt(Tvisad.B, 1)} °C`}</text>
                     </g>
@@ -703,14 +711,21 @@
         };
         // maskinens delar
         const BENK2 = 622;
-        const VARM = { x: 40, y: 42, w: 390, h: 100 }, KALL = { x: 40, y: 512, w: 390, h: 110 };
+        const VARM = { x: 80, y: 42, w: 350, h: 100 }, KALL = { x: 80, y: 512, w: 350, h: 110 };
+        // På smal skärm står lasten närmare maskinen, och mätaren och stegen ligger under scenen.
+        const MGEO = {
+            bred: { k: 1, tx: 0, ty: 0, t: 1, VARM, KALL, lx: 556, dx: 0, mat: { cx: 571, cy: 528, R: 92 }, st: { x: 798, y: 168, steg: 118 }, bev: { x: 798, y: 556 } },
+            smal: { k: 0.62, tx: -18, ty: 30, t: 1.42, VARM: { ...VARM, x: 40, w: 390 }, KALL: { ...KALL, x: 40, w: 390 }, lx: 436, dx: -120,
+                    mat: { cx: 110, cy: 560, R: 68 }, st: { x: 214, y: 466, steg: 62 }, bev: { x: 14, y: 636 } },
+        };
         const BAND_X = 170;                                  // där värmebanden går
         const CYL = { x: 100, y: 292, w: 140, h: 60 };
         const HJUL = { x: 330, y: 322, r: 50 };
-        const LAST_X = 556;                                  // där arbetsbandet når lasten
+        const LAST_X = 556;                                  // lastens vänsterkant i dess egna koordinater
         const VEV = 22, VEVSTAKE = 132;
 
-        const MaskinScen = ({ typ, Tv, Tk, Qv, W, Qk, mojlig, flyg2, nu, lyft, dolj, exempel, kor, klickMaskin }) => {
+        const MaskinScen = ({ typ, Tv, Tk, Qv, W, Qk, mojlig, flyg2, nu, lyft, dolj, exempel, kor, klickMaskin, smal, B }) => {
+            const g = smal ? MGEO.smal : MGEO.bred, { VARM, KALL, lx } = g, F = (x) => x * g.t;
             const ex_ = EXEMPEL[exempel] || null;
             const pump = typ === 'pump';
             const arbetet = lyft * 10 * 9.82;                  // J som maskinen hittills har gjort
@@ -736,25 +751,25 @@
             // Q_v-bandet, Q_k-bandet och W-bandet, riktade efter maskintypen
             const qvD = `M ${BAND_X} ${VARM.y + VARM.h} L ${BAND_X} ${CYL.y}`;
             const qkD = `M ${BAND_X} ${CYL.y + CYL.h} L ${BAND_X} ${KALL.y}`;
-            const wD = `M ${HJUL.x + HJUL.r} ${HJUL.y} L ${LAST_X} ${HJUL.y}`;
+            const wD = `M ${HJUL.x + HJUL.r} ${HJUL.y} L ${lx} ${HJUL.y}`;
             const behallare = (r, varm) => {
                 const namn = ex_ ? (varm ? ex_.varm : ex_.kall) : [varm ? 'Varm behållare' : 'Kall behållare', null];
                 const T = varm ? Tv : Tk;
                 return (
                     <g>
                         <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="10" fill={varm ? 'url(#het)' : 'url(#kallt)'} stroke={varm ? '#9a3412' : '#1e3a8a'} strokeWidth="2" />
-                        {varm
-                            ? [0, 1, 2, 3, 4, 5].map((i) => {
-                                const x = r.x + 230 + i * 26, f = (nu / 900 + i * 0.37) % 1;
+                        {smal || (!varm && T > 283) ? null : varm
+                            ? [1, 2, 3, 4, 5].map((i) => {
+                                const x = r.x + 222 + i * 21, f = (nu / 900 + i * 0.37) % 1;
                                 return <path key={i} d={`M ${x} ${r.y + r.h - 14} c -6 -10 6 -16 0 -26 s 6 -16 0 -26`} fill="none" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" opacity={go ? 0.25 + 0.5 * Math.sin(Math.PI * f) : 0.35} />;
                             })
-                            : (ex_ && ex_.last !== 'eluttag' ? [] : [[262, 0.3], [318, -0.4], [372, 0.2]]).map(([x, rot], i) => (
+                            : (ex_ && ex_.last !== 'eluttag' ? [] : [[302, 0.3], [344, -0.4], [386, 0.2]]).map(([x, rot], i) => (
                                 <rect key={i} x={x} y={r.y + 24 + (i % 2) * 8} width="30" height="26" rx="4" fill="rgba(240,249,255,0.85)" stroke="#60a5fa" strokeWidth="1.4" transform={`rotate(${rot * 20} ${x + 15} ${r.y + 37})`} />
                             ))}
-                        <text x={r.x + 16} y={r.y + 30} fontSize="15.5" fontWeight="700" fill={varm ? '#7c2d12' : '#1e3a8a'}>{namn[0]}</text>
-                        {namn[1] && <text x={r.x + 16} y={r.y + 49} fontSize="12" fill={COL.soft}>{namn[1]}</text>}
-                        <text x={r.x + 16} y={r.y + (namn[1] ? 76 : 62)} fontSize="15" fill={COL.ink}>
-                            <SvgVar s="T" i={varm ? 'v' : 'k'} size={15} /> = {fmt(T, 0)} K ({fmt(T - KELVIN, 0)} °C)
+                        <text x={r.x + 14} y={r.y + 28} fontSize={F(15.5)} fontWeight="700" fill={varm ? '#7c2d12' : '#1e3a8a'}>{namn[0]}</text>
+                        {namn[1] && <text x={r.x + 14} y={r.y + (smal ? 54 : 49)} fontSize={F(13)} fill={COL.soft}>{namn[1]}</text>}
+                        <text x={r.x + 14} y={r.y + (namn[1] ? (smal ? 86 : 76) : 62)} fontSize={F(15)} fill={COL.ink}>
+                            <SvgVar s="T" i={varm ? 'v' : 'k'} size={F(15)} /> = {fmt(T, 0)} K ({fmt(T - KELVIN, 0)} °C)
                         </text>
                     </g>
                 );
@@ -762,7 +777,10 @@
             const pilV = (x, y1, y2, c, E) => <Pil x1={x} y1={y1} x2={x} y2={y2} color={c} width={2.2} head={Math.max(12, b(E) * 0.42 + 9)} />;
             return (
                 <g fontFamily="Poppins, sans-serif">
-                    <Bank y={BENK2} h={38} />
+                    {smal && <text x="56" y="34" fontSize="16" fontWeight="600" fill={COL.ink}>{pump ? 'Värmepump' : 'Värmemaskin'}</text>}
+                    {!smal && <Bank y={BENK2} h={38} w={B} />}
+                    <g transform={lagg(g)}>
+                    {smal && <rect x="36" y={BENK2} width="634" height="14" fill="#c9a578" stroke="#8a6230" strokeWidth="1" />}
                     {behallare(VARM, true)}
                     {/* den kalla behållaren: ett glaskar med isvatten på bänken */}
                     {behallare(KALL, false)}
@@ -772,7 +790,7 @@
                     {band(qkD, Qk, COL.sliten, 'qk')}
                     {band(wD, W, wFarg, 'w')}
                     {/* den största möjliga arbetsmängden som streckad kontur */}
-                    {!pump && !dolj && Wmax * skala < 120 && (
+                    {!smal && !pump && !dolj && Wmax * skala < 120 && (
                         <rect x={HJUL.x + HJUL.r + 20} y={HJUL.y - Wmax * skala / 2} width={LAST_X - HJUL.x - HJUL.r - 40} height={Math.max(1, Wmax * skala)}
                               fill="none" stroke={COL.W} strokeWidth="1.4" strokeDasharray="5 4" />
                     )}
@@ -783,20 +801,20 @@
                     {/* riktningen */}
                     {pump ? pilV(BAND_X, CYL.y - 6, VARM.y + VARM.h + 4, COL.varm, Qv) : pilV(BAND_X, VARM.y + VARM.h + 10, CYL.y - 4, COL.varm, Qv)}
                     {pump ? pilV(BAND_X, KALL.y - 6, CYL.y + CYL.h + 4, '#475569', Qk) : pilV(BAND_X, CYL.y + CYL.h + 6, KALL.y - 4, '#475569', Qk)}
-                    {pump ? <Pil x1={LAST_X - 4} y1={HJUL.y} x2={HJUL.x + HJUL.r + 6} y2={HJUL.y} color={wFarg} width={2.2} head={Math.max(12, b(W) * 0.42 + 9)} />
-                          : <Pil x1={HJUL.x + HJUL.r + 6} y1={HJUL.y} x2={LAST_X - 4} y2={HJUL.y} color={wFarg} width={2.2} head={Math.max(12, b(W) * 0.42 + 9)} />}
+                    {pump ? <Pil x1={lx - 4} y1={HJUL.y} x2={HJUL.x + HJUL.r + 6} y2={HJUL.y} color={wFarg} width={2.2} head={Math.max(12, b(W) * 0.42 + 9)} />
+                          : <Pil x1={HJUL.x + HJUL.r + 6} y1={HJUL.y} x2={lx - 4} y2={HJUL.y} color={wFarg} width={2.2} head={Math.max(12, b(W) * 0.42 + 9)} />}
                     {/* etiketterna i fri yta bredvid banden */}
-                    <text x={BAND_X + b(Qv) / 2 + 14} y={(VARM.y + VARM.h + CYL.y) / 2 + 6} fontSize="16" fontWeight="700" fill={COL.varm}>
-                        <SvgVar s="Q" i="v" size={16} /> = {fmt(Qv, 0)} J
+                    <text x={BAND_X + b(Qv) / 2 + 14} y={(VARM.y + VARM.h + CYL.y) / 2 + 6} fontSize={F(16)} fontWeight="700" fill={COL.varm}>
+                        <SvgVar s="Q" i="v" size={F(16)} /> = {fmt(Qv, 0)} J
                     </text>
-                    <text x={BAND_X + b(Qk) / 2 + 14} y={(CYL.y + CYL.h + KALL.y) / 2 + 6} fontSize="16" fontWeight="700" fill="#475569">
-                        <SvgVar s="Q" i="k" size={16} /> = {fmt(Qk, 0)} J
+                    <text x={BAND_X + b(Qk) / 2 + 14} y={(CYL.y + CYL.h + KALL.y) / 2 + (smal ? 46 : 6)} fontSize={F(16)} fontWeight="700" fill="#475569">
+                        <SvgVar s="Q" i="k" size={F(16)} /> = {fmt(Qk, 0)} J
                     </text>
-                    <text x={(HJUL.x + HJUL.r + LAST_X) / 2} y={HJUL.y - Math.max(b(W), !pump && !dolj ? Wmax * skala : 0) / 2 - 12} textAnchor="middle" fontSize="16" fontWeight="700" fill={wFarg}>
+                    <text x={(HJUL.x + HJUL.r + lx) / 2} y={smal ? HJUL.y - 62 : HJUL.y - Math.max(b(W), !pump && !dolj ? Wmax * skala : 0) / 2 - 12} textAnchor="middle" fontSize={F(16)} fontWeight="700" fill={wFarg}>
                         <tspan fontStyle="italic">W</tspan> = {fmt(W, 0)} J
                     </text>
-                    {!pump && !dolj && Wmax * skala < 120 && (
-                        <text x={(HJUL.x + HJUL.r + LAST_X) / 2} y={HJUL.y + Math.max(b(W), Wmax * skala) / 2 + 20} textAnchor="middle" fontSize="12" fill={COL.W}>
+                    {!smal && !pump && !dolj && Wmax * skala < 120 && (
+                        <text x={(HJUL.x + HJUL.r + LAST_X) / 2} y={HJUL.y + Math.max(b(W), Wmax * skala) / 2 + 21} textAnchor="middle" fontSize="13.5" fill={COL.W}>
                             högst möjligt: {fmt(Wmax, 0)} J
                         </text>
                     )}
@@ -815,14 +833,15 @@
                         </g>
                         <circle cx={HJUL.x} cy={HJUL.y} r="9" fill="#1f2937" />
                         <circle cx={pin.x} cy={pin.y} r="5" fill="#9ca3af" stroke="#1f2937" strokeWidth="1.4" />
-                        <text x={HJUL.x} y={HJUL.y + HJUL.r + 26} textAnchor="middle" fontSize="15" fontWeight="700" fill={rod ? COL.grans : COL.ink}>
+                        <text x={HJUL.x} y={HJUL.y + HJUL.r + 26} textAnchor="middle" fontSize={F(15)} fontWeight="700" fill={rod ? COL.grans : COL.ink}>
                             {ex_ ? ex_.maskin : pump ? 'värmepumpen' : 'värmemaskinen'}
                         </text>
-                        {ex_ && <text x={HJUL.x} y={HJUL.y + HJUL.r + 44} textAnchor="middle" fontSize="12" fill={COL.soft}>{pump ? 'en värmepump' : 'en värmemaskin'}</text>}
+                        {ex_ && <text x={HJUL.x} y={HJUL.y + HJUL.r + 26 + F(18)} textAnchor="middle" fontSize={F(13.5)} fill={COL.soft}>{pump ? 'en värmepump' : 'en värmemaskin'}</text>}
                         {rod && <path d={`M ${HJUL.x - 34} ${HJUL.y - 34} L ${HJUL.x + 34} ${HJUL.y + 34} M ${HJUL.x + 34} ${HJUL.y - 34} L ${HJUL.x - 34} ${HJUL.y + 34}`} stroke={COL.grans} strokeWidth="7" strokeLinecap="round" />}
                     </g>
 
                     {/* lasten: en vikt, bilen, generatorn eller elmotorn */}
+                    <g transform={`translate(${g.dx} 0)`}>
                     {!pump && ex_ && ex_.last === 'bil' ? (
                         <g>
                             <g transform={`translate(566 ${HJUL.y - 48}) scale(1.75)`}>
@@ -836,21 +855,21 @@
                                     </g>
                                 ))}
                             </g>
-                            <line x1="556" y1={HJUL.y + 37} x2="790" y2={HJUL.y + 37} stroke="#6b5a45" strokeWidth="2.4" />
-                            {[0, 1, 2, 3, 4, 5].map((j) => <line key={j} x1={570 + ((j * 40 - (go ? nu / 4 : 0)) % 220 + 220) % 220} y1={HJUL.y + 42} x2={584 + ((j * 40 - (go ? nu / 4 : 0)) % 220 + 220) % 220} y2={HJUL.y + 42} stroke="#6b5a45" strokeWidth="2" />)}
-                            <text x="566" y={HJUL.y + 68} fontSize="13" fill={COL.soft}>arbetet driver bilen: {fmt(arbetet / 1000, 1)} kJ hittills</text>
+                            <line x1="556" y1={HJUL.y + 7.2} x2="790" y2={HJUL.y + 7.2} stroke="#6b5a45" strokeWidth="2.4" />
+                            {[0, 1, 2, 3, 4, 5].map((j) => <line key={j} x1={570 + ((j * 40 - (go ? nu / 4 : 0)) % 220 + 220) % 220} y1={HJUL.y + 13} x2={584 + ((j * 40 - (go ? nu / 4 : 0)) % 220 + 220) % 220} y2={HJUL.y + 13} stroke="#6b5a45" strokeWidth="2" />)}
+                            <text x={smal ? 566 : 610} y={HJUL.y + (smal ? 42 : 38)} fontSize={F(14)} fill={COL.soft}>arbetet driver bilen:<tspan x={smal ? 566 : 610} dy={F(19)}>{fmt(arbetet / 1000, 1)} kJ hittills</tspan></text>
                         </g>
                     ) : !pump && ex_ && ex_.last === 'generator' ? (
                         <g>
                             <rect x={LAST_X} y={HJUL.y - 36} width="104" height="72" rx="10" fill="url(#stal)" stroke="#374151" strokeWidth="2" />
                             <circle cx={LAST_X + 52} cy={HJUL.y} r="22" fill="#e5e7eb" stroke="#374151" strokeWidth="1.6" />
                             <path d={`M ${LAST_X + 36} ${HJUL.y} c 4 -12 8 -12 12 0 s 8 12 12 0 s 8 -12 8 -6`} fill="none" stroke="#b45309" strokeWidth="2.2" strokeLinecap="round" />
-                            <text x={LAST_X + 52} y={HJUL.y + 56} textAnchor="middle" fontSize="13" fontWeight="600" fill={COL.ink}>generator</text>
+                            <text x={LAST_X + 52} y={HJUL.y + 58} textAnchor="middle" fontSize={F(14)} fontWeight="600" fill={COL.ink}>generator</text>
                             <path d={`M ${LAST_X + 104} ${HJUL.y} L 720 ${HJUL.y} L 720 ${HJUL.y - 60}`} fill="none" stroke="#1f2937" strokeWidth="2.4" />
                             <circle cx="720" cy={HJUL.y - 82} r="20" fill={go ? '#fde68a' : '#f3f4f6'} stroke="#92400e" strokeWidth="1.8" />
                             <path d={`M 712 ${HJUL.y - 62} L 712 ${HJUL.y - 74} L 716 ${HJUL.y - 88} M 728 ${HJUL.y - 62} L 728 ${HJUL.y - 74} L 724 ${HJUL.y - 88}`} fill="none" stroke="#92400e" strokeWidth="1.4" />
                             <rect x="710" y={HJUL.y - 64} width="20" height="8" fill="#6b7280" />
-                            <text x={LAST_X} y={HJUL.y + 84} fontSize="13" fill={COL.soft}>el till elnätet: {fmt(arbetet / 1000, 1)} kJ hittills</text>
+                            <text x={smal ? LAST_X : LAST_X + 114} y={smal ? HJUL.y + 88 : HJUL.y + 26} fontSize={F(14)} fill={COL.soft}>el till elnätet:<tspan x={smal ? LAST_X : LAST_X + 114} dy={F(19)}>{fmt(arbetet / 1000, 1)} kJ hittills</tspan></text>
                         </g>
                     ) : !pump ? (
                         <g>
@@ -870,19 +889,20 @@
                             </g>
                             <path d={`M 699 ${viktY + 8} L 735 ${viktY + 8} L 741 ${viktY + 50} L 693 ${viktY + 50} Z`} fill="#57534e" stroke="#1c1917" strokeWidth="1.3" strokeLinejoin="round" />
                             <path d={`M 709 ${viktY + 8} C 709 ${viktY - 2} 725 ${viktY - 2} 725 ${viktY + 8}`} fill="none" stroke="#1c1917" strokeWidth="2" />
-                            <text x="717" y={viktY + 35} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#f5f5f4">10 kg</text>
-                            <text x="717" y={viktY + 70} textAnchor="middle" fontSize="12.5" fill={COL.soft}>lyft {fmt(lyft, 2)} m</text>
+                            {!smal && <text x="717" y={viktY + 35} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#f5f5f4">10 kg</text>}
+                            <text x="712" y={viktY + 72} textAnchor="middle" fontSize={F(14)} fill={COL.soft}>{smal ? <React.Fragment>10 kg<tspan x="712" dy="25">lyft {fmt(lyft, 1)} m</tspan></React.Fragment> : <React.Fragment>lyft {fmt(lyft, 1)} m</React.Fragment>}</text>
                         </g>
                     ) : (
                         <g>
                             <rect x={LAST_X} y={HJUL.y - 36} width="96" height="72" rx="10" fill="url(#stal)" stroke="#374151" strokeWidth="2" />
-                            <text x={LAST_X + 48} y={HJUL.y + 5} textAnchor="middle" fontSize="13.5" fontWeight="700" fill={COL.ink}>elmotor</text>
+                            <text x={LAST_X + 48} y={HJUL.y + 6} textAnchor="middle" fontSize={F(14)} fontWeight="700" fill={COL.ink}>elmotor</text>
                             <path d={`M ${LAST_X + 96} ${HJUL.y + 10} C 712 ${HJUL.y + 10} 740 ${HJUL.y + 30} 740 ${HJUL.y + 70}`} fill="none" stroke="#1f2937" strokeWidth="3" />
                             <rect x="721" y={HJUL.y + 70} width="38" height="44" rx="6" fill="#f3f4f6" stroke="#374151" strokeWidth="1.8" />
                             <circle cx="734" cy={HJUL.y + 92} r="3" fill="#374151" /><circle cx="746" cy={HJUL.y + 92} r="3" fill="#374151" />
-                            <text x={LAST_X} y={HJUL.y + 58} fontSize="12.5" fill={COL.soft}>{ex_ ? 'drivs med el från eluttaget' : 'arbetet kommer från en elmotor'}</text>
+                            <text x={LAST_X} y={HJUL.y + 60} fontSize={F(14)} fill={COL.soft}>{ex_ ? 'drivs med el' : 'arbetet kommer'}<tspan x={LAST_X} dy={F(19)}>{ex_ ? 'från eluttaget' : 'från en elmotor'}</tspan></text>
                         </g>
                     )}
+                    </g>
 
                     {/* brickor på väg */}
                     {flyg2.map((f) => {
@@ -891,29 +911,34 @@
                         return <Bricka key={f.id} x={f.x0 + (f.x1 - f.x0) * u} y={f.y0 + (f.y1 - f.y0) * u} s={11} fill={f.c} />;
                     })}
 
-                    {/* energins kvalitet: en stege från arbete till sliten värme */}
+                    </g>
+
+                    {/* energins kvalitet: en stege från arbete till värme med låg temperatur */}
                     <g>
-                        <text x="798" y="168" fontSize="14" fontWeight="700" fill={COL.ink}>Energins kvalitet</text>
-                        <rect x="800" y="190" width="12" height="290" rx="6" fill="url(#kvalitet)" />
-                        <text x="806" y="500" textAnchor="middle" fontSize="11" fill={COL.soft}>låg</text>
-                        <text x="806" y="184" textAnchor="middle" fontSize="11" fill={COL.soft}>hög</text>
-                        {[[COL.W, 'Arbete', 'kan bli all slags energi', <tspan><tspan fontStyle="italic">W</tspan> = {fmt(W, 0)} J</tspan>, 212],
-                          [COL.varm, 'Värme, hög temperatur', 'kan delvis bli arbete', <tspan><SvgVar s="Q" i="v" size={13} /> = {fmt(Qv, 0)} J</tspan>, 330],
-                          ['#64748b', 'Värme, låg temperatur', 'gör nästan ingen nytta', <tspan><SvgVar s="Q" i="k" size={13} /> = {fmt(Qk, 0)} J</tspan>, 448]].map(([c, t1, t2, v, y], i) => (
-                            <g key={i}>
-                                <line x1="812" y1={y - 7} x2="824" y2={y - 7} stroke={c} strokeWidth="2" />
-                                <text x="828" y={y - 3} fontSize="12" fontWeight="700" fill={COL.ink}>{t1}</text>
-                                <text x="828" y={y + 13} fontSize="11" fill={COL.soft}>{t2}</text>
-                                <text x="828" y={y + 31} fontSize="13" fontWeight="700" fill={c}>{v}</text>
-                            </g>
-                        ))}
-                        <text x="798" y="530" fontSize="12" fill={COL.ink}>Energin bevaras:</text>
-                        <text x="798" y="548" fontSize="12.5" fontWeight="700" fill={COL.ink}>{fmt(Qv, 0)} J = {fmt(W, 0)} J + {fmt(Qk, 0)} J</text>
+                        <text x={g.st.x} y={g.st.y} fontSize="15" fontWeight="700" fill={COL.ink}>Energins kvalitet</text>
+                        {!smal && <text x={g.st.x} y={g.st.y + 20} fontSize="13.5" fill={COL.soft}>hög</text>}
+                        <rect x={g.st.x + 2} y={g.st.y + (smal ? 12 : 28)} width="10" height={smal ? 182 : 308} rx="5" fill="url(#kvalitet)" />
+                        {!smal && <text x={g.st.x} y={g.st.y + 353} fontSize="13.5" fill={COL.soft}>låg</text>}
+                        {[[COL.W, 'Arbete', 'blir lätt annan energi', <tspan><tspan fontStyle="italic">W</tspan> = {fmt(W, 0)} J</tspan>],
+                          [COL.varm, 'Värme, hög temp.', 'blir delvis arbete', <tspan><SvgVar s="Q" i="v" size={14} /> = {fmt(Qv, 0)} J</tspan>],
+                          ['#475569', 'Värme, låg temp.', 'gör lite nytta', <tspan><SvgVar s="Q" i="k" size={14} /> = {fmt(Qk, 0)} J</tspan>]].map(([c, t1, t2, v], i) => {
+                            const y = g.st.y + (smal ? 30 : 54) + i * g.st.steg, x = g.st.x + 26;
+                            return (
+                                <g key={i}>
+                                    <line x1={g.st.x + 12} y1={y - 5} x2={x - 4} y2={y - 5} stroke={c} strokeWidth="2" />
+                                    <text x={x} y={y} fontSize="14" fontWeight="700" fill={COL.ink}>{t1}</text>
+                                    <text x={x} y={y + 18} fontSize="13.5" fill={COL.soft}>{t2}</text>
+                                    <text x={x} y={y + 37} fontSize="14" fontWeight="700" fill={c}>{v}</text>
+                                </g>
+                            );
+                        })}
+                        <text x={g.bev.x} y={g.bev.y} fontSize="13.5" fill={COL.ink}>Energin bevaras:</text>
+                        <text x={g.bev.x} y={g.bev.y + 20} fontSize="13.5" fontWeight="700" fill={COL.ink}>{fmt(Qv, 0)} J = {fmt(W, 0)} J + {fmt(Qk, 0)} J</text>
                     </g>
 
                     {/* mätaren: var maskinen ligger i förhållande till andra huvudsatsens gräns */}
                     {(() => {
-                        const cx = 556, cy = 528, R = 96;
+                        const { cx, cy, R } = g.mat;
                         // maskinen: verkningsgraden 0 … 100 %; pumpen: värmen från kalla sidan 0 … 2 · gränsen
                         const max = pump ? Math.max(2 * qkm, 1.25 * Qk, 1) : 1;
                         const varde = pump ? Qk : W / Qv, grans = pump ? qkm : M.etaMax(Tv, Tk);
@@ -933,33 +958,38 @@
                                         <line x1={pt(fg, R - 10).x} y1={pt(fg, R - 10).y} x2={pt(fg, R + 12).x} y2={pt(fg, R + 12).y} stroke={COL.ink} strokeWidth="2" />
                                     </React.Fragment>}
                                 {[0, 0.25, 0.5, 0.75, 1].map((f) => <line key={f} x1={pt(f, R - 7).x} y1={pt(f, R - 7).y} x2={pt(f, R + 7).x} y2={pt(f, R + 7).y} stroke="rgba(15,22,32,0.45)" strokeWidth="1" />)}
-                                {!pump && [0, 50, 100].map((v) => <text key={v} x={pt(v / 100, R + 26).x} y={pt(v / 100, R + 26).y + 4} textAnchor="middle" fontSize="10.5" fill={COL.soft}>{v} %</text>)}
+                                {!pump && [0, 50, 100].map((v) => <text key={v} x={pt(v / 100, R + (v === 50 ? 20 : smal ? 14 : 32)).x + (smal && v !== 50 ? (v ? -14 : 14) : 0)} y={pt(v / 100, R + 20).y + (v === 50 ? 2 : smal ? 18 : 4)} textAnchor="middle" fontSize="13" fill={COL.soft}>{v} %</text>)}
                                 <line x1={cx} y1={cy} x2={nal.x} y2={nal.y} stroke={COL.ink} strokeWidth="3" strokeLinecap="round" />
                                 <circle cx={cx} cy={cy} r="6" fill={COL.ink} />
-                                {!dolj && fg < 1 && <text x={pt((fg + 1) / 2, R - 30).x} y={pt((fg + 1) / 2, R - 30).y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill={COL.grans}>omöjligt</text>}
-                                <text x={cx} y={cy + 24} textAnchor="middle" fontSize="13" fontWeight="700" fill={COL.ink}>
-                                    {pump ? <tspan><SvgVar s="Q" i="k" size={13} /> = {fmt(Qk, 0)} J</tspan> : <tspan><tspan fontStyle="italic">η</tspan> = {fmt(100 * W / Qv, 0)} %</tspan>}
+                                {!smal && !dolj && !rod && fg < 1 && <text x={pt((fg + 1) / 2, R - (smal ? 46 : 40)).x} y={pt((fg + 1) / 2, R - (smal ? 46 : 40)).y + 4} textAnchor="middle" fontSize="13" fontWeight="700" fill={COL.grans}>omöjligt</text>}
+                                <text x={cx} y={cy + 25} textAnchor="middle" fontSize="15" fontWeight="700" fill={COL.ink}>
+                                    {pump ? <tspan><SvgVar s="Q" i="k" size={15} /> = {fmt(Qk, 0)} J</tspan> : <tspan><tspan fontStyle="italic">η</tspan> = {fmt(100 * W / Qv, 0)} %</tspan>}
                                 </text>
-                                <text x={cx} y={cy + 42} textAnchor="middle" fontSize="12" fill={COL.soft}>
+                                <text x={cx} y={cy + 45} textAnchor="middle" fontSize="13.5" fill={COL.soft}>
                                     {dolj ? 'gränsen är dold i gissa-läget'
                                         : pump ? <tspan>högst {fmt(qkm, 0)} J med <tspan fontStyle="italic">W</tspan> = {fmt(W, 0)} J</tspan>
-                                               : <tspan>största möjliga: <SvgVar s="η" i="max" size={12} /> = {fmt(100 * grans, 0)} %</tspan>}
+                                               : <tspan>{smal ? 'högst: ' : 'största möjliga: '}<SvgVar s="η" i="max" size={13.5} /> = {fmt(100 * grans, 0)} %</tspan>}
                                 </text>
                             </g>
                         );
                     })()}
 
                     {rod && (
-                        <text x="440" y="610" fontSize="13.5" fontWeight="700" fill={COL.grans}>
-                            {pump ? 'Omöjligt: så mycket värme går inte att flytta med så lite arbete.' : 'Omöjligt: högre verkningsgrad än den största möjliga.'}
+                        <text x={smal ? 14 : 452} y={smal ? 684 : 594} fontSize="14" fontWeight="700" fill={COL.grans}>
+                            {pump ? 'Omöjligt: så mycket värme går inte' : 'Omöjligt: verkningsgraden är högre'}
+                            <tspan x={smal ? 14 : 452} dy="19">{pump ? 'att flytta med så lite arbete.' : 'än den största möjliga.'}</tspan>
                         </text>
                     )}
                 </g>
             );
         };
 
-        const Scen = (p) => (
-            <svg ref={p.svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+        const Scen = (p) => {
+            const B = p.smal ? 400 : VB_W + (p.plats ? 280 : 0);       // plats för verktygsrutan i helskärm
+            const topp = p.smal || p.lage === 'maskin' ? 0 : 62;       // tom vägg ovanför lådan
+            const H = p.smal ? (p.lage === 'block' ? 884 : 712) : VB_H - topp;
+            return (
+            <svg ref={p.svgRef} viewBox={`0 ${topp} ${B} ${H}`} preserveAspectRatio={p.plats ? 'xMinYMid meet' : 'xMidYMid meet'} role="img"
                  aria-label="Två kopparblock i en isolerad låda vars atomer utbyter energi i form av brickor, med en datalogger och ett diagram över antalet sätt att fördela brickorna, eller en kolvmaskin mellan en varm och en kall behållare med energiband för värme och arbete.">
                 <defs>
                     <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
@@ -996,10 +1026,11 @@
                         <stop offset="0" stopColor={COL.W} /><stop offset="0.5" stopColor={COL.varm} /><stop offset="1" stopColor="#94a3b8" />
                     </linearGradient>
                 </defs>
-                <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
-                {p.lage === 'block' ? <BlockScen {...p} /> : <MaskinScen {...p} />}
+                <rect x="0" y="0" width={B} height={H + topp} fill="url(#vagg)" />
+                {p.lage === 'block' ? <BlockScen {...p} B={B} /> : <MaskinScen {...p} B={B} />}
             </svg>
-        );
+            );
+        };
 
         // ════════════════════════════════════════════════════════
         //  REGLAGE
@@ -1029,15 +1060,6 @@
                 </span>
             );
         };
-        const Slider = ({ label, value, min, max, step, onChange, disabled, children }) => (
-            <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs flex-shrink-0" style={{ minWidth: 112, color: 'var(--lab-ink-soft)' }}
-                      dangerouslySetInnerHTML={{ __html: label }} />
-                <input type="range" min={min} max={max} step={step} value={value} disabled={disabled}
-                       onChange={(e) => onChange(parseFloat(e.target.value))} className="flex-1 cursor-pointer" />
-                {children}
-            </div>
-        );
         const StSlider = ({ label, value, min, max, step, onChange, disabled, valueNode }) => (
             <div className="st-slider">
                 <div className="st-slider-top">
@@ -1063,11 +1085,11 @@
         // ════════════════════════════════════════════════════════
         const BrakL = ({ tl, t, n, nl }) => (
             <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
-                <span className="flbl">{tl}</span>
-                <span className="fnum" style={{ padding: '0 4px' }}>{t}</span>
+                <span className="flbl brak-etikett">{tl}</span>
+                <span className="fnum" style={{ padding: '0 3px' }}>{t}</span>
                 <span style={{ alignSelf: 'stretch', borderTop: '2px solid currentColor', margin: '2px 0' }} />
-                <span className="fnum" style={{ padding: '0 4px' }}>{n}</span>
-                <span className="flbl">{nl}</span>
+                <span className="fnum" style={{ padding: '0 3px' }}>{n}</span>
+                <span className="flbl brak-etikett">{nl}</span>
             </div>
         );
         const FormelKort = ({ lage, st, typ, Tv, Tk, Qv, W, Qk, mojlig, dolj, mA, mB, TA, TB }) => {
@@ -1076,7 +1098,7 @@
                 return (
                     <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
                         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mb-3">
-                            <div className="flex items-center gap-x-3">
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
                                 <Vbl label="Sluttemperatur"><Sub s="T" i="slut" /></Vbl>
                                 <span className="fnum">=</span>
                                 <BrakL tl="Massa · temperatur" t={<span><Sub s="m" i="A" /> · <Sub s="T" i="A" /> + <Sub s="m" i="B" /> · <Sub s="T" i="B" /></span>} n={<span><Sub s="m" i="A" /> + <Sub s="m" i="B" /></span>} nl="Total massa" />
@@ -1103,28 +1125,30 @@
                 <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
                     <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mb-3">
                         {typ === 'maskin' ? (
-                        <div className="flex items-center gap-x-3">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
                             <Vbl label="Verkningsgrad"><em>η</em></Vbl>
                             <span className="fnum">=</span>
-                            <BrakL tl="Nyttig energi" t={<Sub s="E" i="n" />} n={<Sub s="E" i="t" />} nl="Tillförd energi" />
+                            <BrakL tl={<span>Nyttig<br />energi</span>} t={<Sub s="E" i="n" />} n={<Sub s="E" i="t" />} nl={<span>Tillförd<br />energi</span>} />
                             <span className="fnum">=</span>
-                            <BrakL tl="Arbete" t={<em>W</em>} n={<Sub s="Q" i="v" />} nl="Värme in" />
+                            <BrakL tl="Arbete" t={<em>W</em>} n={<Sub s="Q" i="v" />} nl={<span>Värme<br />in</span>} />
+                            <div className="flex items-center gap-x-2">
                             <span className="fnum">≤</span>
-                            <Vbl label="Största möjliga"><Sub s="η" i="max" /></Vbl>
+                            <Vbl label={<span>Största<br />möjliga</span>}><Sub s="η" i="max" /></Vbl>
                             <span className="fnum">= 1 −</span>
-                            <BrakL tl="Kalla sidans temperatur" t={<Sub s="T" i="k" />} n={<Sub s="T" i="v" />} nl="Varma sidans temperatur" />
+                            <BrakL tl={<span>Kalla sidans<br />temperatur</span>} t={<Sub s="T" i="k" />} n={<Sub s="T" i="v" />} nl={<span>Varma sidans<br />temperatur</span>} />
+                            </div>
                         </div>
                         ) : (
-                        <div className="flex items-center gap-x-3">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-3">
                             <Vbl label="Värme från kalla sidan"><Sub s="Q" i="k" /></Vbl>
                             <span className="fnum">≤</span>
                             <Vbl label="Arbete"><em>W</em></Vbl>
                             <span className="fnum">·</span>
-                            <BrakL tl="Kalla sidans temperatur" t={<Sub s="T" i="k" />} n={<span><Sub s="T" i="v" /> − <Sub s="T" i="k" /></span>} nl="Temperaturskillnad" />
+                            <BrakL tl={<span>Kalla sidans<br />temperatur</span>} t={<Sub s="T" i="k" />} n={<span><Sub s="T" i="v" /> − <Sub s="T" i="k" /></span>} nl="Temperaturskillnad" />
                         </div>
                         )}
                         <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 440 }}>
-                            {typ === 'maskin' ? 'En värmemaskin måste släppa ut en del av värmen till något kallare.' : 'En värmepump behöver arbete för att flytta värme från kallt till varmt.'} Temperaturerna räknas i kelvin.
+                            {typ === 'maskin' ? 'En värmemaskin måste släppa ut en del av värmen till något kallare.' : 'En värmepump behöver arbete för att flytta värme från kallt till varmt.'} Temperaturerna räknas i kelvin. Formeln för gränsen är överkurs.
                         </div>
                     </div>
                     <div className="pt-3 fnum-live" style={{ borderTop: '1px solid var(--lab-line, rgba(15,22,32,0.14))' }}>
@@ -1191,6 +1215,12 @@
             const [kor, setKor] = useState(false);
 
             const [togglesOpen, setTogglesOpen] = useState(true);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)'), h = () => setSmal(mq.matches);
+                mq.addEventListener('change', h);
+                return () => mq.removeEventListener('change', h);
+            }, []);
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [, setFrame] = useState(0);
             const [gissa, setGissa] = useState(null);
@@ -1214,7 +1244,7 @@
             const kulaRef = useRef(0);
             const flodeRef = useRef({ ab: 0, ba: 0 });
             const live = useRef({});
-            live.current = { lage, ihop, snabb, kor, typ, Tv, Tk, eta, Qk2 };
+            live.current = { lage, ihop, snabb, kor, typ, Tv, Tk, eta, Qk2, smal };
 
             const nyttPar = (c) => {
                 stRef.current = M.nyttPar(c);
@@ -1293,14 +1323,15 @@
                             const nyB = (n, f0, f1) => Math.floor(Math.min(f1, 1) * n) - Math.floor(Math.min(f0, 1) * n);
                             const skicka = (n, c, x0, y0, x1, y1) => { for (let i = 0; i < n; i++) flyg2Ref.current.push({ id: idRef.current++, t0: ts + i * 40, c, x0, y0, x1, y1 }); };
                             const f0 = fas < forra ? 0 : forra, f1 = fas;
+                            const lx = (L.smal ? MGEO.smal : MGEO.bred).lx;
                             const vY = VARM.y + VARM.h, cT = CYL.y, cB = CYL.y + CYL.h, kY = KALL.y, hR = HJUL.x + HJUL.r;
                             if (!pump) {
                                 skicka(nyB(Math.round(v.Qv / BRICKA2), f0, f1), COL.varm, BAND_X, vY, BAND_X, cT);
-                                skicka(nyB(Math.round(v.W / BRICKA2), f0 - 0.6, f1 - 0.6), COL.W, hR, HJUL.y, LAST_X, HJUL.y);
+                                skicka(nyB(Math.round(v.W / BRICKA2), f0 - 0.6, f1 - 0.6), COL.W, hR, HJUL.y, lx, HJUL.y);
                                 skicka(nyB(Math.round(v.Qk / BRICKA2), f0 - 0.6, f1 - 0.6), COL.sliten, BAND_X, cB, BAND_X, kY);
                                 lyftRef.current += v.W / (10 * 9.82) * dt / 2;
                             } else {
-                                skicka(nyB(Math.round(v.W / BRICKA2), f0, f1), COL.W, LAST_X, HJUL.y, hR, HJUL.y);
+                                skicka(nyB(Math.round(v.W / BRICKA2), f0, f1), COL.W, lx, HJUL.y, hR, HJUL.y);
                                 skicka(nyB(Math.round(v.Qk / BRICKA2), f0, f1), COL.sliten, BAND_X, kY, BAND_X, cB);
                                 skicka(nyB(Math.round(v.Qv / BRICKA2), f0 - 0.6, f1 - 0.6), COL.varm, BAND_X, cT, BAND_X, vY);
                             }
@@ -1353,7 +1384,7 @@
                     if (!isFinite(n)) { setSvarStatus({ ratt: false, text: 'Skriv in ett tal, till exempel 45.' }); return; }
                     const f = (u.mA * u.TA + u.mB * u.TB) / (u.mA + u.mB);
                     ratt = Math.abs(n - f) <= 1;
-                    text = tr(ratt ? 'Rätt!' : 'Inte riktigt.') + ' ' + tr('T_slut = ({mA} · {TA} + {mB} · {TB}) delat med ({mA} + {mB}) = {f} °C.', { mA: fmt(u.mA, 1), TA: fmt(u.TA, 0), mB: fmt(u.mB, 1), TB: fmt(u.TB, 0), f: fmt(f, 1) });
+                    text = tr(ratt ? 'Rätt!' : 'Inte riktigt.') + ' ' + tr('T_slut = ({mA} · {TA} + {mB} · {TB}) delat med ({mA} + {mB}) = {f} °C.', { mA: fmt(u.mA, 1), TA: fmt(u.TA, 0), mB: fmt(u.mB, 1), TB: fmt(u.TB, 0), f: fmt(f, 1) });
                     if (!ratt && Math.abs(n - (u.TA + u.TB) / 2) <= 1 && u.mA !== u.mB) text += ' ' + tr('Du tog medelvärdet utan att väga in massorna. Blocket med större massa behöver mer energi för att ändra temperatur, så sluttemperaturen hamnar närmare dess starttemperatur.');
                     setIhop(true);
                 } else {
@@ -1361,9 +1392,9 @@
                     const facit = u.eta <= em;
                     ratt = (val === 'ja') === facit;
                     const vv = { Tk: fmt(u.Tk, 0), Tv: fmt(u.Tv, 0), em: fmt(100 * em, 0), eta: fmt(100 * u.eta, 0) };
-                    text = tr(ratt ? 'Rätt!' : 'Inte riktigt.') + ' ' + tr('η_max = 1 − T_k delat med T_v = 1 − {Tk} K delat med {Tv} K = {em} %.', vv) + ' '
-                        + (facit ? tr('{eta} % är lägre än så. Andra huvudsatsen tillåter maskinen, men bara en idealmaskin utan förluster når η_max, och verkliga motorer ligger långt under.', vv)
-                                 : tr('{eta} % är högre än så. Då skulle värme behöva gå från kallt till varmt av sig själv, och det tillåter inte andra huvudsatsen.', vv));
+                    text = tr(ratt ? 'Rätt!' : 'Inte riktigt.') + ' ' + tr('η_max = 1 − T_k delat med T_v = 1 − {Tk} K delat med {Tv} K = {em} %.', vv) + ' '
+                        + (facit ? tr('{eta} % är lägre än så. Andra huvudsatsen tillåter maskinen, men bara en idealmaskin utan förluster når η_max, och verkliga motorer ligger långt under.', vv)
+                                 : tr('{eta} % är högre än så. Då skulle värme behöva gå från kallt till varmt av sig själv, och det tillåter inte andra huvudsatsen.', vv));
                     setKor(true);
                 }
                 setSvarStatus({ ratt, text });
@@ -1389,19 +1420,17 @@
             const st = stRef.current;
             const v = maskinVal();
             const las = !!gissa;
-            const reglage = (Sl, kompakt) => {
+            const reglage = () => {
                 const rad = (label, value, min, max, step, onChange, unit, d = 0, l2 = las) => (
-                    <Sl key={label} label={label} value={value} min={min} max={max} step={step} onChange={onChange} disabled={l2}
-                        {...(kompakt ? { valueNode: <NumInput value={value} min={min} max={max} fmtFn={(x) => fmt(x, d)} unit={unit} disabled={l2} onCommit={onChange} /> } : {})}>
-                        {!kompakt && <NumInput value={value} min={min} max={max} fmtFn={(x) => fmt(x, d)} unit={unit} disabled={l2} onCommit={onChange} />}
-                    </Sl>
+                    <StSlider key={label} label={label} value={value} min={min} max={max} step={step} onChange={onChange} disabled={l2}
+                              valueNode={<NumInput value={value} min={min} max={max} fmtFn={(x) => fmt(x, d)} unit={unit} disabled={l2} onCommit={onChange} />} />
                 );
                 if (lage === 'block') return (
                     <React.Fragment>
                         {rad('Block A, massa', mA, 0.5, 3, 0.5, setMA, 'kg', 1)}
-                        {rad('Block A, <em>T</em>', TA, 5, 95, 1, setTA, '°C')}
+                        {rad('Block A, temperatur', TA, 5, 95, 1, setTA, '°C')}
                         {rad('Block B, massa', mB, 0.5, 3, 0.5, setMB, 'kg', 1)}
-                        {rad('Block B, <em>T</em>', TB, 5, 95, 1, setTB, '°C')}
+                        {rad('Block B, temperatur', TB, 5, 95, 1, setTB, '°C')}
                     </React.Fragment>
                 );
                 return (
@@ -1414,7 +1443,36 @@
                 );
             };
 
+            // Varje val finns på ett ställe: i panelen, eller i scenens ruta i helskärm.
+            const segment = (val, varde, satt) => (
+                <div className="mode-seg">
+                    {val.map(([k, n]) => <button key={k} className={varde === k ? 'active' : ''} disabled={las} onClick={() => satt(k)}>{n}</button>)}
+                </div>
+            );
+            const uppstallning = segment([['block', 'Två block'], ['maskin', 'Maskin']], lage, setLage);
+            const antalVal = segment([[10, 10], [40, 40], [200, 200]], q, setQ);
+            // Pumpen får vardagliga temperaturer när den väljs, och maskinen sina egna.
+            const bytTyp = (k) => {
+                if (k === typ) return;
+                setTyp(k); setExempel(null);
+                if (k === 'pump') { setTv(293); setTk(278); setQk2(300); } else { setTv(900); setTk(350); setEta(0.28); }
+            };
+            const typVal = segment([['maskin', 'Värmemaskin'], ['pump', 'Värmepump']], typ, bytTyp);
+            const snabbVal = (
+                <label className="flex items-center gap-2 text-sm" style={{ color: 'var(--lab-ink)' }}>
+                    <input type="checkbox" checked={snabb} onChange={() => setSnabb((x) => !x)} /><span>Snabbspola</span>
+                </label>
+            );
+            const styr = (
+                <React.Fragment>
+                    {lage === 'block'
+                        ? <button className="btn-start flex-1" onClick={() => setIhop((x) => !x)} disabled={las}>{ihop ? 'Dra isär blocken' : 'Tryck ihop blocken'}</button>
+                        : <button className="btn-start flex-1" onClick={() => setKor((x) => !x)} disabled={las}>{kor ? 'Pausa' : 'Starta'}</button>}
+                    <button className="btn-toggle flex-1" onClick={borjaOm} disabled={las}>Börja om</button>
+                </React.Fragment>
+            );
             const sceneToggles = () => {
+                if (!isFullscreen) return null;
                 if (!togglesOpen) return (
                     <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -1428,22 +1486,18 @@
                         <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
                             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
                         </button>
-                        <div className="st-title">Inställningar</div>
-                        {lage === 'block' && <label><input type="checkbox" checked={snabb} onChange={() => setSnabb((x) => !x)} /><span>Snabbspola</span></label>}
-                        {lage === 'maskin' && <label><input type="radio" name="typ" checked={typ === 'maskin'} onChange={() => setTyp('maskin')} disabled={las} /><span>Värmemaskin</span></label>}
-                        {lage === 'maskin' && <label><input type="radio" name="typ" checked={typ === 'pump'} onChange={() => setTyp('pump')} disabled={las} /><span>Värmepump</span></label>}
-                        {isFullscreen && (
-                            <React.Fragment>
-                                <div className="st-title mt">Reglage</div>
-                                <div className="st-sliders">{reglage(StSlider, true)}</div>
-                                <div className="st-actions">
-                                    {lage === 'block'
-                                        ? <button className="btn-start" onClick={() => setIhop((x) => !x)} disabled={las}>{ihop ? 'Pausa' : 'Tryck ihop blocken'}</button>
-                                        : <button className="btn-start" onClick={() => setKor((x) => !x)} disabled={las}>{kor ? 'Pausa' : 'Starta'}</button>}
-                                    <button className="btn-toggle" onClick={borjaOm} disabled={las}>Börja om</button>
-                                </div>
-                            </React.Fragment>
-                        )}
+                        <div className="st-title">Uppställning</div>
+                        {uppstallning}
+                        <div className="st-title mt">{lage === 'block' ? 'Antal brickor' : 'Typ av maskin'}</div>
+                        {lage === 'block' ? antalVal : typVal}
+                        <div className="st-title mt">Reglage</div>
+                        <div className="st-sliders">{reglage()}</div>
+                        {lage === 'block' && snabbVal}
+                        <div className="st-actions">{styr}</div>
+                        <div className="st-title mt">Färdiga försök</div>
+                        <div className="forsok-lista">
+                            {FORSOK.map((f) => <button key={f.id} className="forsok" disabled={las} onClick={() => korForsok(f)}>{f.namn}</button>)}
+                        </div>
                     </div>
                 );
             };
@@ -1453,7 +1507,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Termodynamikens andra huvudsats
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-6.5">Fysik nivå 1</a> / Termodynamikens andra huvudsats
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Termodynamikens andra huvudsats</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1464,13 +1518,15 @@
 
                         <FormelKort lage={lage} st={st} typ={typ} Tv={Tv} Tk={Tk} {...v} dolj={dolj} mA={mA} mB={mB} TA={TA} TB={TB} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
-                            <div className="lg:w-2/3 xl:w-3/4 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                        <main className="sim-rutnat">
+                            <div className="rn-scen">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}
+                                     style={!isFullscreen && !smal && lage === 'block' ? { aspectRatio: '1000 / 598' } : undefined}>
                                     <Scen lage={lage} svgRef={svgRef} st={st} gap={gapRef.current} kula={kulaRef.current} flode={flodeRef.current} kor={kor}
                                           klickBlock={() => { if (!las) setIhop((x) => !x); }} klickMaskin={() => { if (!las) setKor((x) => !x); }} Tvisad={Tvis.current} hist={histRef.current} flyg={flygRef.current} nu={performance.now()} dolj={dolj}
                                           typ={typ} Tv={Tv} Tk={Tk} {...v} flyg2={flyg2Ref.current} lyft={lyftRef.current}
-                                          exempel={exempel && exempel.typ === typ && !gissa ? exempel.id : null} />
+                                          exempel={exempel && exempel.typ === typ && !gissa ? exempel.id : null}
+                                          smal={smal} plats={isFullscreen && togglesOpen && !smal} />
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
@@ -1492,55 +1548,35 @@
                                             ungefär 1 på {chans > -6 ? fmt(Number(Math.pow(10, -chans).toPrecision(2)), 0) : <span>10<sup>{fmt(-chans, 0)}</sup></span>}. Hittills har systemet varit tillbaka i startfördelningen {st.tillbaka} gånger på {fmt(st.hopp, 0)} försök.
                                             Med 200 brickor händer det sällan, och i ett kilo koppar finns det omkring 10<sup>25</sup> atomer. Då händer det aldrig.</span>
                                         : <span>{exempel && exempel.typ === typ && exempel.id === 'bil'
-                                                ? tr('Bilmotorn är en värmemaskin. Den heta gasen från förbränningen trycker på kolvarna, och motorn gör om en del av värmen till arbete som driver bilen. Resten måste ut till den kalla sidan med avgaserna och genom kylaren. Därför blir en motor varm. Per varv: {Qv} J in, {W} J arbete och {Qk} J värme ut.', { Qv: fmt(v.Qv, 0), W: fmt(v.W, 0), Qk: fmt(v.Qk, 0) })
+                                                ? tr('Bilmotorn är en värmemaskin. Den heta gasen från förbränningen trycker på kolvarna, och motorn gör om en del av värmen till arbete som driver bilen. Resten måste ut till den kalla sidan med avgaserna och genom kylaren. Därför blir en motor varm. Per varv: {Qv} J in, {W} J arbete och {Qk} J värme ut.', { Qv: fmt(v.Qv, 0), W: fmt(v.W, 0), Qk: fmt(v.Qk, 0) })
                                             : exempel && exempel.typ === typ && exempel.id === 'kraft'
-                                                ? tr('Ett kraftverk som eldar bränsle eller har en kärnreaktor är en värmemaskin. Het ånga driver turbinen, som driver generatorn. Ångan måste sedan kylas till vatten igen, och den värmen går ut i kyltornet eller havet. Per varv: {Qv} J in, {W} J el och {Qk} J värme ut.', { Qv: fmt(v.Qv, 0), W: fmt(v.W, 0), Qk: fmt(v.Qk, 0) })
+                                                ? tr('Ett kraftverk som eldar bränsle eller har en kärnreaktor är en värmemaskin. Het ånga driver turbinen, som driver generatorn. Ångan måste sedan kylas till vatten igen, och den värmen går ut i kyltornet eller havet. Per varv: {Qv} J in, {W} J el och {Qk} J värme ut.', { Qv: fmt(v.Qv, 0), W: fmt(v.W, 0), Qk: fmt(v.Qk, 0) })
                                             : exempel && exempel.typ === typ && exempel.id === 'kyl'
                                                 ? 'Ett kylskåp är en värmepump. Kompressorn, som drivs med el, flyttar värme från skåpets insida ut i köket. Därför är gallret på kylskåpets baksida varmt. Värmen går aldrig av sig själv från kallt till varmt, det kräver arbete.'
                                             : typ === 'maskin' ? 'Klicka på maskinen för att starta eller pausa den. Under varje varv tar maskinen emot 200 J värme från den varma sidan. Arbetet lyfter en vikt på 10 kg. En bricka är 10 J.' : 'Klicka på maskinen för att starta eller pausa den. Pumpens arbete, 100 J per varv, kommer från en elmotor. En bricka är 10 J.'}</span>}
                                 </p>
                             </div>
 
-                            <div className="lg:w-1/3 xl:w-1/4 order-2">
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2" style={{ textAlign: 'left' }}>Uppställning</div>
-                                    <div className="forsok-lista mb-3">
-                                        {[['block', 'Varmt och kallt'], ['maskin', 'Värmemaskin och värmepump']].map(([k, n]) => (
-                                            <button key={k} className="forsok" disabled={las} onClick={() => setLage(k)}
-                                                    style={lage === k ? { background: 'var(--lab-ink)', color: 'var(--lab-bg)' } : undefined}>{n}</button>
-                                        ))}
-                                    </div>
-                                    {lage === 'block' ? (
-                                        <React.Fragment>
-                                            <div className="flbl mb-2" style={{ textAlign: 'left' }}>Antal brickor</div>
-                                            <div className="mode-seg">
-                                                {[10, 40, 200].map((n) => <button key={n} className={q === n ? 'active' : ''} disabled={las} onClick={() => setQ(n)}>{n}</button>)}
-                                            </div>
-                                        </React.Fragment>
-                                    ) : (
-                                        <div className="mode-seg">
-                                            {[['maskin', 'Värmemaskin'], ['pump', 'Värmepump']].map(([k, n]) => <button key={k} className={typ === k ? 'active' : ''} disabled={las} onClick={() => setTyp(k)}>{n}</button>)}
+                            <div className="rn-panel">
+                                {!isFullscreen && (
+                                    <React.Fragment>
+                                        <div className="glass-card rounded-xl p-3 mb-3">
+                                            <div className="flbl mb-2" style={{ textAlign: 'left' }}>Uppställning</div>
+                                            <div className="mb-3">{uppstallning}</div>
+                                            <div className="flbl mb-2" style={{ textAlign: 'left', maxWidth: 'none' }}>{lage === 'block' ? 'Antal brickor' : 'Typ av maskin'}</div>
+                                            {lage === 'block' ? antalVal : typVal}
                                         </div>
-                                    )}
-                                </div>
+                                        <div className="glass-card rounded-xl p-3 mb-3">
+                                            {reglage()}
+                                            {lage === 'block' && <div className="mt-2">{snabbVal}</div>}
+                                            <div className="flex gap-2 mt-3">{styr}</div>
+                                        </div>
+                                    </React.Fragment>
+                                )}
+                            </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    {!isFullscreen && reglage(Slider, false)}
-                                    {isFullscreen && <p className="text-xs mb-2" style={{ color: 'var(--lab-ink-soft)' }}>Reglagen finns i rutan uppe till höger i fullskärm.</p>}
-                                    <div className="flex gap-2 mt-2">
-                                        {lage === 'block'
-                                            ? <button className="btn-start flex-1" onClick={() => setIhop((x) => !x)} disabled={las}>{ihop ? 'Pausa' : 'Tryck ihop blocken'}</button>
-                                            : <button className="btn-start flex-1" onClick={() => setKor((x) => !x)} disabled={las}>{kor ? 'Pausa' : 'Starta'}</button>}
-                                        <button className="btn-toggle flex-1" onClick={borjaOm} disabled={las}>Börja om</button>
-                                    </div>
-                                    {lage === 'block' && (
-                                        <label className="flex items-center gap-2 text-sm mt-2" style={{ color: 'var(--lab-ink)' }}>
-                                            <input type="checkbox" checked={snabb} onChange={() => setSnabb((x) => !x)} /> Snabbspola: händer det att energin går baklänges?
-                                        </label>
-                                    )}
-                                </div>
-
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                            <div className="rn-under">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flbl mb-2" style={{ textAlign: 'left' }}>Färdiga försök</div>
                                     <div className="forsok-lista">
                                         {FORSOK.map((f) => (
@@ -1551,7 +1587,7 @@
                                     </div>
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
+                                <div className="glass-card rounded-xl p-3">
                                     <div className="flex items-center justify-between mb-2">
                                         <div className="flbl" style={{ textAlign: 'left' }}>Gissa-läge</div>
                                         {poang.totalt > 0 && <div className="text-xs" style={{ color: 'var(--lab-ink-soft)' }}>{tr('{r} av {n} rätt', { r: poang.ratt, n: poang.totalt })}{poang.svit > 1 ? tr(', {s} i rad', { s: poang.svit }) : ''}</div>}
@@ -1630,8 +1666,7 @@
                                     Ett större block behöver mer energi för att ändra temperatur.</li>
                                 <li><strong>”En tillräckligt bra motor kan göra all värme till arbete.”</strong> Nej. Även en perfekt värmemaskin måste
                                     släppa ut värme till något kallare. Dess verkningsgrad kan som mest bli 1 − <Brak t={<span><em>T</em><sub>k</sub></span>} n={<span><em>T</em><sub>v</sub></span>} />.</li>
-                                <li><strong>”En naturlag förbjuder värmen att gå baklänges.”</strong> Nej, det är bara osannolikt. Med tio brickor händer det
-                                    hela tiden, men med verkliga antal partiklar är det så osannolikt att det aldrig händer.</li>
+                                <li><strong>”Värmen kan aldrig gå baklänges, inte ens lite.”</strong> Jo, med få partiklar händer det. Med tio brickor händer det hela tiden. Med verkliga antal partiklar är det så osannolikt att det aldrig händer. Därför gäller andra huvudsatsen.</li>
                                 <li><strong>”Energin förbrukas i motorn.”</strong> Nej. Energin bevaras, men den får lägre kvalitet. Värmen som går ut till den
                                     kalla sidan finns kvar men gör inte mycket nytta.</li>
                                 <li><strong>”Ett kylskåp förstör värme.”</strong> Nej. Det flyttar värmen ut i köket och lägger dessutom till energin

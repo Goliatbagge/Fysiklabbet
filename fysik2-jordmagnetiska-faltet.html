@@ -260,7 +260,7 @@
 
     <div class="sida">
         <div class="breadcrumb mb-4" style="font-size: 13px">
-            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Jordmagnetiska fältet
+            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-3.6">Fysik nivå 2</a> / Jordmagnetiska fältet
         </div>
         <h1>Jordmagnetiska fältet</h1>
         <p class="ingress">
@@ -693,7 +693,9 @@
                 r.forEach(([t, stl]) => {
                     ctx.font = font(stl);
                     ctx.fillStyle = (stl === 'liten' && opt.farg2) ? opt.farg2 : (opt.farg || '#f2f4f8');
-                    ctx.shadowColor = 'rgba(5,9,18,0.9)'; ctx.shadowBlur = 5;
+                    // mörk kant, så att texten syns även mot de ljusa kontinenterna
+                    ctx.lineJoin = 'round'; ctx.lineWidth = f * 0.2; ctx.strokeStyle = 'rgba(9,16,32,0.82)';
+                    ctx.strokeText(t, x, stl === 'sub' ? y + f * 0.22 : y);
                     ctx.fillText(t, x, stl === 'sub' ? y + f * 0.22 : y);
                     x += ctx.measureText(t).width;
                 });
@@ -808,8 +810,10 @@
             polGrupp.add(ax);
             const gn = etikett([[['Geografiska nordpolen', 'n']]], { px: 14, farg: '#efe2b8', vikt: 600 });
             gn.position.set(0, R * 1.25 + 0.16, 0); polGrupp.add(gn);
+            gn.userData.krock = { prio: 2, steg: [0, -1, 1] };
             const gs = etikett([[['Geografiska sydpolen', 'n']]], { px: 14, farg: '#efe2b8', vikt: 600 });
             gs.position.set(0, -R * 1.25 - 0.12, 0); polGrupp.add(gs);
+            gs.userData.krock = { prio: 3, steg: [0, 1, -1] };
         }
         function polMarkor(fyll, kant) {
             const g = new THREE.Group();
@@ -824,6 +828,7 @@
         const nMagEt = etikett([[['Norra magnetiska polen', 'n']], [['en sydända', 'liten']]], { px: 14, farg: '#ffffff', farg2: '#d6dbe4', align: 'left' });
         const sMagEt = etikett([[['Södra magnetiska polen', 'n']], [['en nordända', 'liten']]], { px: 14, farg: '#ffd0c8', farg2: '#e6c2bb', align: 'left' });
         polGrupp.add(nMagEt, sMagEt);
+        nMagEt.userData.krock = { prio: 1, steg: [0, 1, -1] }; sMagEt.userData.krock = { prio: 1, steg: [0, -1, 1] };
 
         // Polens vandring 1831–2025
         const vandringGrupp = new THREE.Group();
@@ -843,6 +848,7 @@
                 const p = polVid(a);
                 e.position.copy(p.clone().multiplyScalar(R * 1.03));
                 e.userData.normal = p;
+                e.userData.krock = { prio: 4, steg: [0] };
                 vandringGrupp.add(e);
             });
         }
@@ -906,6 +912,7 @@
         }
         const kompassEt = etikett([[['Kompassen', 'n']]], { px: 13, farg: '#ffe2bd', align: 'left' });
         jordGrupp.add(kompassEt);
+        kompassEt.userData.krock = { prio: 0, steg: [0] };
 
         // Fältvektorn B och komposanterna i kompassens punkt
         const vektorGrupp = new THREE.Group();
@@ -1283,6 +1290,9 @@
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
             camera.updateProjectionMatrix();
+            // på bred skärm ligger inställningsrutan till höger ovanpå scenen, så bilden skjuts åt vänster
+            const bw = renderer.domElement.clientWidth, bh = renderer.domElement.clientHeight;
+            if (bw > 600) camera.setViewOffset(bw, bh, Math.min(110, bw * 0.13), 0, bw, bh); else camera.clearViewOffset();
             skalaEtiketter();
         }
         new ResizeObserver(storlek).observe(mount);
@@ -1330,6 +1340,60 @@
                 }
             });
         }
+        // Etiketter som skulle hamna på varandra (vanligt på en smal skärm)
+        // flyttas isär i höjdled. Det som ändå inte får plats göms.
+        function isarEtiketter() {
+            const W = renderer.domElement.clientWidth, H = renderer.domElement.clientHeight, tagna = [];
+            // rutor som ligger ovanpå scenen är också upptagna
+            const D = renderer.domElement.getBoundingClientRect();
+            wrap.querySelectorAll('.scene-toggles, .scene-info, .fs-btn').forEach(el => {
+                const q = el.getBoundingClientRect();
+                if (q.width && q.left < D.right && q.right > D.left && q.top < D.bottom && q.bottom > D.top) tagna.push([q.left - D.left - 4, q.top - D.top - 4, q.right - D.left + 4, q.bottom - D.top + 4]);
+            });
+            const synlig = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+            // beteckningarna vid kompassen står kvar, och de andra väjer för dem
+            etiketter.filter(sp => !sp.userData.krock && synlig(sp) && sp.material.opacity > 0).forEach(sp => {
+                const u = sp.userData, p = sp.getWorldPosition(new THREE.Vector3()).project(camera);
+                const x = (p.x + 1) / 2 * W - sp.center.x * u.w, y = (1 - p.y) / 2 * H - (1 - sp.center.y) * u.h;
+                tagna.push([x, y, x + u.w, y + u.h]);
+            });
+            etiketter.filter(sp => sp.userData.krock && synlig(sp) && (!sp.userData.normal || sp.material.opacity > 0))
+                .sort((a, b) => a.userData.krock.prio - b.userData.krock.prio)
+                .forEach(sp => {
+                    const u = sp.userData, w3 = sp.getWorldPosition(new THREE.Vector3());
+                    if (!u.normal) {
+                        // polernas namn ligger utanför jorden: göm dem när jorden är i vägen
+                        const c = camera.position, d = w3.clone().sub(c), L = d.length(), t = Math.max(0, Math.min(L, -c.dot(d) / L));
+                        if (c.clone().addScaledVector(d, t / L).length() < R * 1.02) { sp.material.opacity = 0; return; }
+                        sp.material.depthTest = false; sp.material.opacity = 1;
+                    }
+                    const p = w3.project(camera), x0 = (p.x + 1) / 2 * W, y0 = (1 - p.y) / 2 * H;
+                    const cx = u.krock.cx ?? (u.krock.cx = sp.center.x), bas = u.ankare ? sp.center.x : cx;
+                    const krockar = (q) => tagna.some(t => q[0] < t[2] && q[2] > t[0] && q[1] < t[3] && q[3] > t[1]);
+                    // på andra sidan markeringen ska avståndet till den vara lika stort
+                    const mark = u.ankare || u.yta;
+                    const xm = mark ? (mark.clone().applyQuaternion(jordGrupp.quaternion).project(camera).x + 1) / 2 * W : x0;
+                    const lage = (c, dy) => {
+                        const xc = c === bas ? x0 : 2 * xm - x0;
+                        // hela etiketten ska rymmas i sidled
+                        const v = Math.max(4, Math.min(W - u.w - 4, xc - c * u.w));
+                        return { c: (x0 - v) / u.w, dy, q: [v + 3, y0 - u.h / 2 + dy + 2, v + u.w - 3, y0 + u.h / 2 + dy - 2] };
+                    };
+                    const sidor = bas === 0.5 ? [0.5] : [bas, 1 - bas];
+                    const prov = [];
+                    if (u.krock.senast) prov.push(lage(...u.krock.senast));
+                    for (let k = 0; k <= 72; k += 6) sidor.forEach(c => u.krock.steg.forEach(s => prov.push(lage(c, s * k))));
+                    // tillbaka till ursprungsläget så fort det finns gott om plats
+                    const hem = lage(bas, 0);
+                    if (!krockar(hem.q.map((z, i) => z + (i < 2 ? -6 : 6)))) prov.unshift(hem);
+                    const val = prov.find(l => !krockar(l.q));
+                    if (!val) { sp.material.opacity = 0; return; }
+                    u.krock.senast = [val === hem ? bas : (val.c > 0.5 ? 1 : val.c < 0.5 ? 0 : 0.5), val.dy];
+                    if (bas === 0.5) u.krock.senast[0] = 0.5;
+                    sp.center.set(val.c, 0.5 + val.dy / u.h);
+                    tagna.push(val.q);
+                });
+        }
         let senast = performance.now();
         function loop(nu) {
             requestAnimationFrame(loop);
@@ -1344,6 +1408,7 @@
             }
             controls.update();
             doljBaksidan();
+            isarEtiketter();
             renderer.render(scene, camera);
         }
 

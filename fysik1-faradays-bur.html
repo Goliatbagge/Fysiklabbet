@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Faradays bur — Fysiklabbet</title>
-    <meta name="description" content="Hur ett metallhölje skärmar av elektriska fält.">
+    <meta name="description" content="En låda av metall i ett elektriskt fält. Följ elektronerna i metallen, mät fältet inuti och utanför och jämför med en låda av plast.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-faradays-bur.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Faradays bur — Fysik nivå 1">
-    <meta property="og:description" content="Hur ett metallhölje skärmar av elektriska fält.">
+    <meta property="og:description" content="En låda av metall i ett elektriskt fält. Följ elektronerna i metallen, mät fältet inuti och utanför och jämför med en låda av plast.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-faradays-bur.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Faradays bur — Fysik nivå 1">
-    <meta name="twitter:description" content="Hur ett metallhölje skärmar av elektriska fält.">
+    <meta name="twitter:description" content="En låda av metall i ett elektriskt fält. Följ elektronerna i metallen, mät fältet inuti och utanför och jämför med en låda av plast.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,48 +34,60 @@
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        .dark-container {
-            background: linear-gradient(135deg, #0a0a1a 0%, #0d1526 50%, #0a1020 100%);
-        }
+        .dark-container { background: transparent; }
         .glass-card {
-            background: rgba(15, 23, 42, 0.8);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(200, 50, 74, 0.15);
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .glass-card-light {
-            background: rgba(30, 41, 59, 0.6);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(15, 22, 32, 0.27999999999999997);
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
+
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.15; }
+
+        .scene-info {
+            position: absolute; bottom: 12px; left: 14px; z-index: 5;
+            background: rgba(246,242,234,0.94);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 10px; padding: 7px 12px;
+            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
+            display: flex; flex-direction: column; gap: 1px; pointer-events: none;
+            min-width: 150px;
         }
-        .glow-text {
-            text-shadow: 0 0 20px rgba(200, 50, 74, 0.5);
+        .scene-info .si-lbl { font-size: 10px; letter-spacing: 0.05em;
+            text-transform: uppercase; color: var(--lab-ink-muted, #5a6170); font-weight: 600; }
+        .scene-info .si-val { font-size: 15px; font-weight: 700;
+            color: var(--lab-ink, #0f1620); font-family: 'JetBrains Mono', monospace; }
+
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 960 / 540;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(15,22,32,0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(180deg, #f7f2e8 0%, #ece3d2 100%);
         }
-        .btn-glow {
-            box-shadow: 0 0 20px rgba(200, 50, 74, 0.3);
-            transition: all 0.3s ease;
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
         }
-        .btn-glow:hover {
-            box-shadow: 0 0 30px rgba(200, 50, 74, 0.5);
+        .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+        .tagbar { cursor: grab; touch-action: none; }
+        .btn-toggle.ratt, .btn-toggle.ratt:disabled { background: #1a7f4b; border-color: #1a7f4b; color: #fff; opacity: 1; }
+        .btn-toggle.fel, .btn-toggle.fel:disabled { background: #b3261e; border-color: #b3261e; color: #fff; opacity: 1; }
+        .scene-toggles .btn-toggle { font-size: 12.5px; padding: 6px 8px; }
+        .tagbar:active { cursor: grabbing; }
+
+        .scene-hint {
+            position: absolute; bottom: 10px; right: 12px; z-index: 5;
+            font-size: 12px; color: #e9edf3;
+            background: rgba(15,22,32,0.80); padding: 4px 11px; border-radius: 7px;
+            pointer-events: none; font-weight: 500; max-width: calc(100% - 40px);
         }
-        .step-indicator {
-            transition: all 0.3s ease;
-        }
-        .step-indicator.active {
-            background: rgba(200, 50, 74, 0.3);
-            border-color: #38bdf8;
-            color: #38bdf8;
-        }
-        .step-indicator.done {
-            background: rgba(34, 197, 94, 0.2);
-            border-color: rgba(34, 197, 94, 0.5);
-            color: #4ade80;
-        }
-        .step-indicator.pending {
-            background: rgba(15, 23, 42, 0.5);
-            border-color: rgba(200, 50, 74, 0.15);
-            color: #475569;
-        }
-        /* On-scene ruta uppe till höger i fullskärm (papper-stil) */
+
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
@@ -84,50 +96,45 @@
             border-radius: 10px; padding: 9px 13px;
             display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 250px; max-height: 70vh; overflow-y: auto;
+            max-width: 240px;
         }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
             color: var(--lab-ink-muted, #5a6170); font-weight: 600; margin-bottom: 2px;
         }
-        .scene-toggles .st-desc {
-            font-size: 12px; color: var(--lab-ink-soft, #3d4654);
-            line-height: 1.45; margin: 2px 0 0;
-        }
+        .scene-toggles .st-group { margin-top: 7px; }
         .scene-toggles label {
             display: flex; align-items: center; gap: 7px; cursor: pointer;
             font-size: 13px; color: var(--lab-ink, #0f1620);
         }
-        .scene-toggles input[type="radio"] {
-            width: 14px; height: 14px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
+        .scene-toggles input[type="checkbox"] {
+            width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0;
         }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
         .scene-toggles .st-actions {
             display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
             padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
         }
-        .btn-mini {
+
+        .btn-toggle {
             background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 8px; padding: 7px 10px; font-weight: 600; font-size: 13px;
-            cursor: pointer; transition: all 0.15s ease; font-family: inherit;
+            border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease; line-height: 1.25;
         }
-        .btn-mini:hover:not(:disabled) { border-color: var(--lab-accent, #c8324a); }
-        .btn-mini:disabled { opacity: 0.4; cursor: default; }
-            /* Mobil: scenen ligger i ett div.absolute.inset-0 som fyller ramen,
-           så sim-dock.js hittar ingen scen och verktygen hamnar över bilden.
-           Under 600 px läggs den i flödet med egen höjd, och ramen hugger
-           sitt innehåll (se fälla 5 under "Mobil (≤600px)" i CLAUDE.md,
-           rättat 2026-11-07). Canvasen ritas om vid resize. */
-        @media (max-width: 600px) {
-            body.lab-sim .scene-wrap:has(> .inset-0) {
-                height: auto !important; min-height: 0 !important; max-height: none !important;
-            }
-            body.lab-sim .scene-wrap > .inset-0 {
-                position: relative; inset: auto; flex: 0 0 auto; width: 100%; height: 440px;
-            }
-            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) > .inset-0 {
-                position: sticky; top: 0; z-index: 2; height: 58vh;
-            }
+        .btn-toggle:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+        .btn-toggle:disabled { opacity: 0.55; cursor: default; }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
+        .accordion-head { cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600; }
+        @media (min-width: 601px) {
+            .scene-wrap.is-fs.med-ruta > svg { width: calc(100% - 300px); }
+            .scene-hint { right: auto; left: 50%; transform: translateX(-50%); }
         }
     </style>
 </head>
@@ -206,1180 +213,577 @@
     <div id="root"></div>
 
     <script type="text/babel">
-        const { useState, useRef, useEffect, useCallback } = React;
+        const { useState, useEffect, useRef, useMemo } = React;
 
-        const WALL_THICKNESS = 22;
-        const NUM_ELECTRONS = 24;
-        const ELECTRON_ANIM_DURATION = 3500;
-        const ELECTRON_DELAY = 2000;
-        const FADE_DURATION = 800;
+        // ── fysiken: en låda av metall i ett yttre fält, sedd i genomskärning ──
+        // Burens yttre yta delas i korta bitar. Laddningen på varje bit löses ut
+        // så att potentialen blir lika stor överallt på metallen. Då blir fältet
+        // inuti noll av sig självt: det är inte inskrivet någonstans.
+        // Avstånd i cm, laddning i nC (buren är 10 cm djup), fältstyrka i kV/m.
+        const KF = 0.899;                               // k = 8,99 · 10⁹ i dessa enheter
+        const byggBur = (cx, cy, B, H, R, N) => {
+            // punkt på den rundade rektangeln, l = sträckan runt om från övre vänstra hörnet
+            const b = B - 2 * R, h = H - 2 * R, q = Math.PI * R / 2, omkrets = 2 * (b + h) + 4 * q;
+            const delar = [
+                [b, (t) => [cx - b / 2 + t, cy - H / 2, 0, -1]],
+                [q, (t) => { const a = -Math.PI / 2 + t / R; return [cx + b / 2 + R * Math.cos(a), cy - h / 2 + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }],
+                [h, (t) => [cx + B / 2, cy - h / 2 + t, 1, 0]],
+                [q, (t) => { const a = t / R; return [cx + b / 2 + R * Math.cos(a), cy + h / 2 + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }],
+                [b, (t) => [cx + b / 2 - t, cy + H / 2, 0, 1]],
+                [q, (t) => { const a = Math.PI / 2 + t / R; return [cx - b / 2 + R * Math.cos(a), cy + h / 2 + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }],
+                [h, (t) => [cx - B / 2, cy + h / 2 - t, -1, 0]],
+                [q, (t) => { const a = Math.PI + t / R; return [cx - b / 2 + R * Math.cos(a), cy - h / 2 + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }],
+            ];
+            const punkt = (l) => {
+                l = ((l % omkrets) + omkrets) % omkrets;
+                for (const [L, f] of delar) { if (l <= L) return f(l); l -= L; }
+                return delar[7][1](q);
+            };
+            const bitar = [];
+            for (let i = 0; i < N; i++) {
+                const a = punkt(i / N * omkrets), e = punkt((i + 1) / N * omkrets);
+                const L = Math.hypot(e[0] - a[0], e[1] - a[1]);
+                bitar.push({ x: a[0], y: a[1], c: (e[0] - a[0]) / L, s: (e[1] - a[1]) / L, L, mx: (a[0] + e[0]) / 2, my: (a[1] + e[1]) / 2 });
+            }
+            const pot = (p, x, y) => {
+                const dx = x - p.x, dy = y - p.y, u = dx * p.c + dy * p.s, w = Math.abs(-dx * p.s + dy * p.c) + 1e-9;
+                const F = (z) => 0.5 * z * Math.log(z * z + w * w) - z + w * Math.atan(z / w);
+                return -2 * KF * (F(u) - F(u - p.L));
+            };
+            // ekvationssystem: lika potential på alla bitar, given total laddning
+            const los = (yttre, total) => {
+                const M = bitar.map((p) => [...bitar.map((o) => pot(o, p.mx, p.my)), -1, -yttre(p.mx, p.my)]);
+                M.push([...bitar.map((o) => o.L), 0, total]);
+                const n = N + 1;
+                for (let i = 0; i < n; i++) {
+                    let r = i; for (let j = i + 1; j < n; j++) if (Math.abs(M[j][i]) > Math.abs(M[r][i])) r = j;
+                    [M[i], M[r]] = [M[r], M[i]];
+                    for (let j = i + 1; j < n; j++) {
+                        const f = M[j][i] / M[i][i]; if (f === 0) continue;
+                        for (let k = i; k <= n; k++) M[j][k] -= f * M[i][k];
+                    }
+                }
+                const X = Array(n).fill(0);
+                for (let i = n - 1; i >= 0; i--) { let v = M[i][n]; for (let k = i + 1; k < n; k++) v -= M[i][k] * X[k]; X[i] = v / M[i][i]; }
+                return X.slice(0, N);
+            };
+            return {
+                bitar, punkt, omkrets, N,
+                sFalt: los((x) => -(x - cx), 0),        // yttre fält 1 kV/m åt höger, oladdad bur
+                sLadd: los(() => 0, 10),                // buren har laddningen 1 nC (10 nC per meter djup)
+                inuti: (x, y) => {
+                    const ax = Math.abs(x - cx), ay = Math.abs(y - cy);
+                    if (ax > B / 2 || ay > H / 2) return false;
+                    return !(ax > b / 2 && ay > h / 2) || Math.hypot(ax - b / 2, ay - h / 2) < R;
+                },
+            };
+        };
+        // Fältet från laddningarna i buren, med laddningen S[i] per cm på bit i.
+        const burFalt = (bur, S, x, y) => {
+            let ex = 0, ey = 0;
+            for (let i = 0; i < bur.N; i++) {
+                const p = bur.bitar[i], dx = x - p.x, dy = y - p.y;
+                const u = dx * p.c + dy * p.s; let w = -dx * p.s + dy * p.c;
+                if (Math.abs(w) < 1e-6) w = w < 0 ? -1e-6 : 1e-6;
+                const eu = Math.log((u * u + w * w) / ((u - p.L) * (u - p.L) + w * w)) * S[i];
+                const ew = 2 * (Math.atan(u / w) - Math.atan((u - p.L) / w)) * S[i];
+                ex += eu * p.c - ew * p.s; ey += eu * p.s + ew * p.c;
+            }
+            return [KF * ex, KF * ey];
+        };
 
-        // Convert perimeter distance to x,y coordinates on the cage wall
-        function perimeterToXY(dist, cageRect) {
-            const { x, y, w, h } = cageRect;
-            const t = WALL_THICKNESS;
-            const perimeter = 2 * (w + h);
-            const d = ((dist % perimeter) + perimeter) % perimeter;
-            if (d < w) return { x: x + d, y: y + t / 2 };
-            if (d < w + h) return { x: x + w - t / 2, y: y + (d - w) };
-            if (d < 2 * w + h) return { x: x + w - (d - w - h), y: y + h - t / 2 };
-            return { x: x + t / 2, y: y + h - (d - 2 * w - h) };
-        }
+        const NB = '\u00a0';
+        const S = 30;                                   // px per cm
+        const SMAL = window.innerWidth <= 600;
+        const BRED = SMAL ? 17 : 32, HOJD = SMAL ? 15 : 18;
+        const VBW = BRED * S, VBH = HOJD * S;
+        const PX = 0.9;                                 // plattornas mitt, från kanten
+        const BB = SMAL ? 8 : 11, BH = SMAL ? 7 : 9;    // burens bredd och höjd
+        const CX = BRED / 2, CY = HOJD / 2 + (SMAL ? 0.4 : 0.3);
+        const BUR = byggBur(CX, CY, BB, BH, 1.1, 88);
+        const VMITT = BUR.omkrets - Math.PI * 1.1 / 2 - (BH - 2.2) / 2;   // mitten av vänster sida, längs omkretsen
+        const EMAX = 50, QMAX = 20;
+        const PXE = SMAL ? 1.7 : 2.4;                   // px per kV/m, fast skala
 
-        const STEP_DESCRIPTIONS = [
-            'Metallhöljet (Faradays bur) med sina laddningar. Buren är elektriskt neutral – lika många positiva som negativa laddningar.',
-            'Ett yttre elektriskt fält (högerriktat) läggs på. De fria elektronerna i metallen känner av fältet och vandrar långsamt åt vänster. De positiva laddningarna sitter fast i metallgittret.',
-            'Laddningsseparationen gör att vänster sida blir negativ och höger sida blir positiv.',
-            'Laddningsseparationen skapar ett inducerat fält (vänsterriktat, cyan) inuti buren som motverkar det yttre fältet.',
-            'Det inducerade fältet tar exakt ut det yttre fältet inuti buren. Resultat: noll fält inne i buren!',
-            'Testa själv! Rör musen över simuleringen. Utanför buren blåser fransarna åt höger av fältet. Inuti buren finns inget fält – fransarna hänger rakt ned.'
+        const fmt = (num, d = 0) => {
+            const s = num.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',').replace('-', '−');
+        };
+        const fmtE = (E) => (E < 0.05 ? '0' : fmt(E, E < 9.95 ? 1 : 0) + NB + 'kV/m');
+        const COL = { ink: '#1f2530', pos: '#c0392b', neg: '#2563c9', falt: '#6d2f94', yttre: '#4a5568', ladd: '#0b7285', linje: '#4a5568' };
+        const klamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+        const tathet = (lage) => {
+            const t = lage.material === 'metall';
+            return BUR.sFalt.map((v, i) => (t ? v * lage.E0 * lage.s + BUR.sLadd[i] * lage.Q : 0));
+        };
+
+        // ── fältlinjer ──
+        const DY = SMAL ? 1.4 : 1.75;                           // cm mellan linjerna när fältet är 30 kV/m
+        const folj = (E0, sig, x, y, dir) => {
+            const P = [[x, y]];
+            for (let i = 0; i < 900; i++) {
+                const f = burFalt(BUR, sig, x, y); f[0] += E0;
+                const l = Math.hypot(f[0], f[1]); if (l < 0.02) return { P, slut: null };
+                const h = 0.28, mx = x + dir * f[0] / l * h / 2, my = y + dir * f[1] / l * h / 2;
+                const g = burFalt(BUR, sig, mx, my); g[0] += E0;
+                const m = Math.hypot(g[0], g[1]); if (m < 0.02) return { P, slut: null };
+                x += dir * g[0] / m * h; y += dir * g[1] / m * h;
+                if (BUR.inuti(x, y)) return { P, slut: 'bur' };
+                P.push([x, y]);
+                if (x < PX || x > BRED - PX) return { P, slut: x < PX ? 'v' : 'h' };
+                if (y < -4 || y > HOJD + 4) return { P, slut: 'ut' };
+            }
+            return { P, slut: null };
+        };
+        const faltlinjer = (lage, sig) => {
+            const { E0, Q, s, material } = lage, ut = [];
+            const steg = 30 * DY;                       // samma flöde mellan alla linjer
+            const metall = material === 'metall';
+            const n0 = E0 > 0 ? Math.max(3, Math.round((HOJD - 1.6) * E0 / steg)) : 0;
+            const ytterY = (i) => HOJD / 2 + (i - (n0 - 1) / 2) * (HOJD - 1.6) / Math.max(1, n0);
+            if (!metall || (s < 0.02 && Q === 0)) {
+                for (let i = 0; i < n0; i++) ut.push([[PX, ytterY(i)], [BRED - PX, ytterY(i)]]);
+                return ut;
+            }
+            // linjer som passerar utanför buren
+            for (let i = 0; i < n0; i++) {
+                const L = folj(E0, sig, PX, ytterY(i), 1);
+                if (L.slut !== 'bur') ut.push(L.P);
+            }
+            // linjer som börjar eller slutar på buren
+            const N = 200, d = BUR.omkrets / N;
+            for (const t of [1, -1]) {
+                const cum = [0], start = VMITT;
+                for (let i = 0; i < N; i++) {
+                    const [x, y, nx, ny] = BUR.punkt(start + (i + 0.5) * d);
+                    const f = burFalt(BUR, sig, x + nx * 0.06, y + ny * 0.06);
+                    cum.push(cum[i] + Math.max(0, t * ((f[0] + E0) * nx + f[1] * ny)) * d);
+                }
+                const n = 2 * Math.round(cum[N] / steg / 2);    // lika många uppe och nere
+                for (let i = 0; i < n; i++) {
+                    const mal = (i + 0.5) / n * cum[N];
+                    let j = 0; while (j < N - 1 && cum[j + 1] < mal) j++;
+                    const [x, y, nx, ny] = BUR.punkt(start + (j + (mal - cum[j]) / ((cum[j + 1] - cum[j]) || 1)) * d);
+                    const L = folj(E0, sig, x + nx * 0.05, y + ny * 0.05, t);
+                    ut.push(t > 0 ? L.P : L.P.reverse());
+                }
+            }
+            // det som är kvar av fältet inuti medan elektronerna flyttar sig
+            const Ein = E0 * (1 - s), n = Math.round(BH * Ein / steg);
+            for (let i = 0; i < n; i++) {
+                const y = CY + (i - (n - 1) / 2) * BH / n;
+                ut.push([[CX - BB / 2, y], [CX + BB / 2, y]]);
+            }
+            return ut;
+        };
+        const spets = (P) => {
+            const L = [0];
+            const syns = P.filter(p => p[0] >= 0 && p[1] >= 0.2 && p[0] <= BRED && p[1] <= HOJD - 0.2);
+            if (syns.length < 2) return null;
+            for (let i = 1; i < syns.length; i++) L.push(L[i - 1] + Math.hypot(syns[i][0] - syns[i - 1][0], syns[i][1] - syns[i - 1][1]));
+            const tot = L[L.length - 1]; if (tot < 1.2) return null;
+            const s = tot / 2 + 0.18;
+            let j = 1; while (j < syns.length - 1 && L[j] < s) j++;
+            const t = (s - L[j - 1]) / ((L[j] - L[j - 1]) || 1), a = syns[Math.max(0, j - 2)], b = syns[Math.min(syns.length - 1, j + 1)];
+            return { x: syns[j - 1][0] + t * (syns[j][0] - syns[j - 1][0]), y: syns[j - 1][1] + t * (syns[j][1] - syns[j - 1][1]), v: Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI };
+        };
+
+        // ── elektronerna i burens väggar ──
+        // De positiva jonerna sitter fast. Elektronerna fördelas så att summan
+        // av plus och minus på varje ställe blir den laddning som räknats fram.
+        const NJON = SMAL ? 36 : 44;
+        const PER = NJON / BUR.omkrets;                 // joner per cm
+        const GE = 0.95 * PER / (Math.max(...BUR.sFalt) * EMAX);
+        const elektroner = (sig) => {
+            const N = 4 * BUR.N, d = BUR.omkrets / N;
+            const cum = [0];
+            for (let i = 0; i < N; i++) {
+                const l = (VMITT + (i + 0.5) * d) % BUR.omkrets;
+                cum.push(cum[i] + Math.max(0, PER - GE * sig[Math.min(BUR.N - 1, Math.floor(l / BUR.omkrets * BUR.N))]) * d);
+            }
+            const n = Math.round(cum[N]), ut = [];
+            for (let i = 0; i < n; i++) {
+                const mal = (i + 0.5) / n * cum[N];
+                let j = 0; while (j < N - 1 && cum[j + 1] < mal) j++;
+                ut.push(BUR.punkt(VMITT + (j + (mal - cum[j]) / ((cum[j + 1] - cum[j]) || 1)) * d));
+            }
+            return ut;
+        };
+        const JONER = Array.from({ length: NJON }, (_, i) => BUR.punkt(VMITT + i / PER));
+        const DJUP = 0.33;                              // laddningarna ritas så här långt in från ytan (cm)
+
+        const Pil = ({ x, y, ex, ey, L, col, dx = 0, sw = 5 }) => {
+            const h = Math.max(6, Math.min(15, L * 0.5));
+            return (
+                <g transform={`translate(${x} ${y}) rotate(${Math.atan2(ey, ex) * 180 / Math.PI}) translate(0 ${dx})`} pointerEvents="none">
+                    <line x1="0" y1="0" x2={L - h} y2="0" stroke={col} strokeWidth={sw} strokeLinecap="butt" />
+                    <polygon points={`${L},0 ${L - h},${-sw - 2} ${L - h},${sw + 2}`} fill={col} />
+                </g>
+            );
+        };
+        const Linjer = React.memo(({ linjer }) => (
+            <g pointerEvents="none">
+                {linjer.map((P, i) => {
+                    const p = spets(P);
+                    return (
+                        <g key={i}>
+                            <path d={'M' + P.map(q => (q[0] * S).toFixed(1) + ' ' + (q[1] * S).toFixed(1)).join('L')} fill="none" stroke={COL.linje} strokeWidth="1.7" strokeLinejoin="round" />
+                            {p && <polygon points="0,0 -12,-6 -12,6" fill={COL.linje} transform={`translate(${p.x * S} ${p.y * S}) rotate(${p.v})`} />}
+                        </g>
+                    );
+                })}
+            </g>
+        ));
+        const Platta = ({ x, t, på }) => (
+            <g>
+                <rect x={x * S - 13} y="10" width="26" height={VBH - 20} rx="5" fill={!på ? '#b9bfc8' : t > 0 ? COL.pos : COL.neg} stroke={!på ? '#6b7280' : t > 0 ? '#7d1f16' : '#143a80'} strokeWidth="1.4" />
+                {på && Array.from({ length: på }, (_, i) => {
+                    const y = 10 + (i + 0.5) / på * (VBH - 20);
+                    return <path key={i} d={`M${x * S - 6} ${y}h12` + (t > 0 ? `M${x * S} ${y - 6}v12` : '')} stroke="#f7f2e8" strokeWidth="2.4" strokeLinecap="round" />;
+                })}
+            </g>
+        );
+        const burPath = (inn) => {
+            const x = (CX - BB / 2 + inn) * S, y = (CY - BH / 2 + inn) * S, w = (BB - 2 * inn) * S, h = (BH - 2 * inn) * S, r = Math.max(4, (1.1 - inn) * S);
+            return `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${-(w - 2 * r)}a${r} ${r} 0 0 1 ${-r} ${-r}v${-(h - 2 * r)}a${r} ${r} 0 0 1 ${r} ${-r}z`;
+        };
+        const VAGG = 0.68;
+
+        const Remsa = ({ x, y, vinkel }) => (
+            <g transform={`translate(${x * S} ${y * S}) rotate(${vinkel})`} pointerEvents="none">
+                <rect x="-4" y="0" width="8" height={(SMAL ? 1.9 : 2.5) * S} rx="1.5" fill="#f2c14e" stroke="#94701a" strokeWidth="1.3" />
+                <circle r="3.4" fill={COL.ink} />
+            </g>
+        );
+
+        const Reglage = ({ etikett, varde, col, liten, ...inp }) => (
+            <div className={liten ? 'st-slider' : 'mb-3'}>
+                <div className={liten ? 'st-slider-top' : 'flex justify-between items-baseline mb-1 text-sm font-bold'} style={{ color: 'var(--lab-ink)' }}>
+                    <span>{etikett}</span>
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: col }}>{varde}</span>
+                </div>
+                <span className={liten ? 'sl-wrap' : ''}><input type="range" className={liten ? '' : 'w-full cursor-pointer'} {...inp} /></span>
+            </div>
+        );
+
+        const INNE = { x: CX, y: CY + 0.2 };
+        const FORSOK = {
+            falt:   { namn: 'Bur i ett fält', material: 'metall', E0: 30, Q: 0, remsor: false, m: INNE, spela: true },
+            laddad: { namn: 'Laddad bur', material: 'metall', E0: 0, Q: 16, remsor: true, m: { x: SMAL ? CX : CX + BB / 2 + 2.4, y: SMAL ? CY - BH / 2 - 1.8 : CY + 2.2 } },
+            plast:  { namn: 'Låda av plast', material: 'plast', E0: 30, Q: 0, remsor: false, m: INNE },
+        };
+        // Frågorna i Gissa. ute = mätaren står utanför buren.
+        const FRAGOR = [
+            { material: 'metall', E0: 40, Q: 0, m: [-0.25, 0.2], noll: true, f: 'Buren är av metall och mätaren står nära väggen, inuti. Fältet är noll överallt inuti, inte bara i mitten.' },
+            { material: 'plast', E0: 30, Q: 0, m: [0.1, -0.1], noll: false, f: 'Plast har inga elektroner som kan flytta sig fritt. Fältet går rakt igenom lådan.' },
+            { material: 'metall', E0: 0, Q: -16, m: [0.15, 0.15], noll: true, f: 'Överskottselektronerna sitter på burens utsida. Deras fält tar ut varandra inuti.' },
+            { material: 'metall', E0: 0, Q: 12, m: [0, -0.68], noll: false, f: 'Mätaren står utanför. Buren är laddad, så det finns ett fält runt den.' },
+            { material: 'metall', E0: 25, Q: 14, m: [-0.1, -0.2], noll: true, f: 'Buren är laddad och står dessutom i ett yttre fält. Elektronerna flyttar sig ändå tills fältet inuti är noll.' },
+            { material: 'metall', E0: 30, Q: 0, m: [SMAL ? 0 : 0.72, SMAL ? 0.68 : 0.1], noll: false, f: 'Mätaren står utanför. Buren tar bara bort fältet inuti sig.' },
         ];
 
-        function FaradayCanvas({ step, viewMode }) {
-            const canvasRef = useRef(null);
-            const containerRef = useRef(null);
-            const stepRef = useRef(step);
-            const viewModeRef = useRef(viewMode);
-            const animStartRef = useRef(null);
-            const fadeStartRef = useRef(null);
-            const prevStepRef = useRef(step);
-            const electronsRef = useRef([]);
-            const protonsRef = useRef([]);
-            const probeRef = useRef({ x: 0, y: 0, active: false, prevX: 0, prevY: 0, vx: 0, vy: 0 });
+        const App = () => {
+            const start = FORSOK[new URLSearchParams(location.search).get('start')] || FORSOK.falt;
+            const [lage, setLage] = useState({ material: start.material, E0: start.E0, Q: start.Q, s: 1 });
+            const [m, setM] = useState(start.m);
+            const [show, setShow] = useState({ linjer: true, elektroner: true, delar: true, remsor: start.remsor });
+            const [gissa, setGissa] = useState(null);           // { nr, valt }
+            const [poang, setPoang] = useState([0, 0]);
+            const [spelar, setSpelar] = useState(false);
+            const [isFullscreen, setIsFullscreen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(SMAL);
+            const wrapRef = useRef(null), svgRef = useRef(null), drag = useRef(null), anim = useRef(0);
+
+            const metall = lage.material === 'metall';
+            const sig = useMemo(() => tathet(lage), [lage]);
+            const linjer = useMemo(() => (show.linjer && !(gissa && !gissa.valt) ? faltlinjer(lage, sig) : []), [lage, sig, show.linjer, gissa]);
+            const el = useMemo(() => elektroner(sig), [sig]);
+            const inne = BUR.inuti(m.x, m.y);
+            const [bx, by] = metall ? burFalt(BUR, sig, m.x, m.y) : [0, 0];
+            const ex = lage.E0 + bx, ey = by, E = Math.hypot(ex, ey), B = Math.hypot(bx, by);
+
+            const stoppa = () => { anim.current++; setSpelar(false); };
+            const andra = (n) => { stoppa(); setLage(l => ({ ...l, s: 1, ...n })); };
+            // Elektronernas förflyttning, kraftigt nedsaktad
+            const spela = () => {
+                const nr = ++anim.current, t0 = performance.now(); setSpelar(true);
+                const steg = (nu) => {
+                    if (anim.current !== nr) return;
+                    const t = Math.max(0, (nu - t0) / 1000 - 0.8), klar = t > 5;
+                    setLage(l => ({ ...l, s: klar ? 1 : 1 - Math.exp(-t / 1.1) }));
+                    if (klar) setSpelar(false); else requestAnimationFrame(steg);
+                };
+                setLage(l => ({ ...l, s: 0 }));
+                requestAnimationFrame(steg);
+            };
+            const forsok = (k) => {
+                const f = FORSOK[k]; stoppa();
+                setLage({ material: f.material, E0: f.E0, Q: f.Q, s: 1 }); setM(f.m);
+                setShow(s => ({ ...s, remsor: f.remsor }));
+                if (f.spela) spela();
+            };
+            const fraga = (nr) => {
+                const f = FRAGOR[nr]; stoppa();
+                setLage({ material: f.material, E0: f.E0, Q: f.Q, s: 1 });
+                setM({ x: CX + f.m[0] * BB, y: CY + f.m[1] * BH });
+                setGissa({ nr, valt: null });
+            };
+            const nyFraga = () => { let nr; do { nr = Math.floor(Math.random() * FRAGOR.length); } while (gissa && nr === gissa.nr); fraga(nr); };
+            const svara = (a) => { setGissa(g => ({ ...g, valt: a })); setPoang(p => [p[0] + ((a === 'ja') === FRAGOR[gissa.nr].noll ? 1 : 0), p[1] + 1]); };
+            const avsluta = () => { setGissa(null); forsok('falt'); };
+            const dold = gissa && !gissa.valt;
+
+            const tillCm = (e) => {
+                const svg = svgRef.current, p = svg.createSVGPoint();
+                p.x = e.clientX; p.y = e.clientY;
+                const q = p.matrixTransform(svg.getScreenCTM().inverse());
+                return { x: q.x / S, y: q.y / S };
+            };
+            const dra = {
+                onPointerDown: (e) => { e.preventDefault(); const q = tillCm(e); drag.current = { dx: q.x - m.x, dy: q.y - m.y }; e.currentTarget.setPointerCapture(e.pointerId); },
+                onPointerMove: (e) => {
+                    if (!drag.current || dold) return;
+                    const q = tillCm(e);
+                    setM({ x: klamp(q.x - drag.current.dx, PX + 1, BRED - PX - 1), y: klamp(q.y - drag.current.dy, 0.7, HOJD - 0.7) });
+                },
+                onPointerUp: () => { drag.current = null; }, onPointerCancel: () => { drag.current = null; },
+            };
 
             useEffect(() => {
-                const prevStep = prevStepRef.current;
-                stepRef.current = step;
-                prevStepRef.current = step;
-                // Trigger electron animation when entering step 2
-                if (step === 2 && prevStep < 2) {
-                    animStartRef.current = performance.now();
-                } else if (step < 2) {
-                    animStartRef.current = null;
-                }
-                // Trigger fade animation when entering step 3
-                if (step === 3 && prevStep < 3) {
-                    fadeStartRef.current = performance.now();
-                } else if (step < 3) {
-                    fadeStartRef.current = null;
-                }
-            }, [step]);
-
-            useEffect(() => {
-                viewModeRef.current = viewMode;
-            }, [viewMode]);
-
-            const initParticles = useCallback((cageRect) => {
-                const particles = [];
-                const { x, y, w, h } = cageRect;
-                const t = WALL_THICKNESS;
-                const perimeter = 2 * (w + h);
-
-                for (let i = 0; i < NUM_ELECTRONS; i++) {
-                    const frac = (i + 0.25) / NUM_ELECTRONS;
-                    const dist = frac * perimeter;
-                    let ex, ey;
-                    if (dist < w) {
-                        ex = x + dist; ey = y + t / 2;
-                    } else if (dist < w + h) {
-                        ex = x + w - t / 2; ey = y + (dist - w);
-                    } else if (dist < 2 * w + h) {
-                        ex = x + w - (dist - w - h); ey = y + h - t / 2;
-                    } else {
-                        ex = x + t / 2; ey = y + h - (dist - 2 * w - h);
-                    }
-                    particles.push({ baseDist: dist, baseX: ex, baseY: ey, currentX: ex, currentY: ey, targetDist: dist });
-                }
-                return particles;
+                const h = () => { const fs = !!(document.fullscreenElement || document.webkitFullscreenElement); setIsFullscreen(fs); setTogglesOpen(fs || SMAL); };
+                document.addEventListener('fullscreenchange', h); document.addEventListener('webkitfullscreenchange', h);
+                return () => { anim.current++; document.removeEventListener('fullscreenchange', h); document.removeEventListener('webkitfullscreenchange', h); };
             }, []);
-
-            const initProtons = useCallback((cageRect) => {
-                const protons = [];
-                const { x, y, w, h } = cageRect;
-                const t = WALL_THICKNESS;
-                const perimeter = 2 * (w + h);
-
-                for (let i = 0; i < NUM_ELECTRONS; i++) {
-                    const frac = (i + 0.75) / NUM_ELECTRONS;
-                    const dist = frac * perimeter;
-                    let px, py;
-                    if (dist < w) {
-                        px = x + dist; py = y + t / 2;
-                    } else if (dist < w + h) {
-                        px = x + w - t / 2; py = y + (dist - w);
-                    } else if (dist < 2 * w + h) {
-                        px = x + w - (dist - w - h); py = y + h - t / 2;
-                    } else {
-                        px = x + t / 2; py = y + h - (dist - 2 * w - h);
-                    }
-                    protons.push({ x: px, y: py });
-                }
-                return protons;
-            }, []);
-
-            const computeElectronTargets = useCallback((electrons, cageRect, currentStep) => {
-                if (currentStep < 2) {
-                    electrons.forEach(e => { e.targetDist = e.baseDist; });
-                    return;
-                }
-                const { x, y, w, h } = cageRect;
-                const t = WALL_THICKNESS;
-                const leftCount = NUM_ELECTRONS - 2;
-
-                const sorted = electrons.map((e, i) => ({ ...e, idx: i })).sort((a, b) => a.baseX - b.baseX);
-                for (let i = 0; i < sorted.length; i++) {
-                    const idx = sorted[i].idx;
-                    if (i < leftCount) {
-                        // Left wall: perimeter dist goes from 2w+h (bottom) to 2w+2h (top)
-                        const spacing = (h - t * 2) / (leftCount + 1);
-                        const targetY = y + t + spacing * (i + 1);
-                        electrons[idx].targetDist = 2 * w + h + (y + h - targetY);
-                    } else {
-                        // Right wall: perimeter dist goes from w (top) to w+h (bottom)
-                        const ri = i - leftCount;
-                        const rightCount = NUM_ELECTRONS - leftCount;
-                        const spacing = (h - t * 2) / (rightCount + 1);
-                        const targetY = y + t + spacing * (ri + 1);
-                        electrons[idx].targetDist = w + (targetY - y);
-                    }
-                }
-            }, []);
-
-            const drawArrow = useCallback((ctx, fromX, fromY, toX, toY, color, lineWidth = 2) => {
-                const headLen = 10;
-                const angle = Math.atan2(toY - fromY, toX - fromX);
-                ctx.strokeStyle = color;
-                ctx.lineWidth = lineWidth;
-                ctx.beginPath();
-                ctx.moveTo(fromX, fromY);
-                ctx.lineTo(toX, toY);
-                ctx.stroke();
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                ctx.moveTo(toX, toY);
-                ctx.lineTo(toX - headLen * Math.cos(angle - 0.4), toY - headLen * Math.sin(angle - 0.4));
-                ctx.lineTo(toX - headLen * Math.cos(angle + 0.4), toY - headLen * Math.sin(angle + 0.4));
-                ctx.closePath();
-                ctx.fill();
-            }, []);
-
-            const drawExternalField = useCallback((ctx, width, height, cageX, cageY, cageW, cageH) => {
-                const arrowColor = 'rgba(245, 158, 11, 0.7)';
-                const arrowSpacing = 50;
-                const rows = Math.floor(height / arrowSpacing);
-                const margin = 20;
-                const headLen = 10;
-
-                const drawArrowhead = (ax, ay) => {
-                    ctx.fillStyle = arrowColor;
-                    ctx.beginPath();
-                    ctx.moveTo(ax, ay);
-                    ctx.lineTo(ax - headLen * Math.cos(0.4), ay - headLen * Math.sin(0.4));
-                    ctx.lineTo(ax - headLen * Math.cos(0.4), ay + headLen * Math.sin(0.4));
-                    ctx.closePath();
-                    ctx.fill();
-                };
-
-                for (let r = 1; r <= rows; r++) {
-                    const ay = r * arrowSpacing;
-                    const insideCage = ay > cageY - 10 && ay < cageY + cageH + 10;
-
-                    // Build line segments for this row
-                    const segments = [];
-                    if (insideCage) {
-                        segments.push({ x1: margin, x2: cageX - 2 });
-                        segments.push({ x1: cageX + cageW + 2, x2: width - margin });
-                    } else {
-                        segments.push({ x1: margin, x2: width - margin });
-                    }
-
-                    // Draw all line segments
-                    for (const seg of segments) {
-                        const segLen = seg.x2 - seg.x1;
-                        if (segLen < 20) continue;
-                        ctx.strokeStyle = arrowColor;
-                        ctx.lineWidth = 2;
-                        ctx.beginPath();
-                        ctx.moveTo(seg.x1, ay);
-                        ctx.lineTo(seg.x2, ay);
-                        ctx.stroke();
-                    }
-
-                    // Place 3 arrowheads across the full row width (at 25%, 50%, 75%)
-                    // For cage rows, one lands in each segment (left, inside, right)
-                    const fullLen = width - 2 * margin;
-                    for (const frac of [0.08, 0.5, 0.92]) {
-                        const ax = margin + fullLen * frac;
-                        // Only draw if it falls inside a visible segment
-                        const inSegment = segments.some(s => ax >= s.x1 && ax <= s.x2);
-                        if (inSegment) drawArrowhead(ax, ay);
-                    }
-                }
-            }, []);
-
-            const drawInducedField = useCallback((ctx, cageX, cageY, cageW, cageH) => {
-                const t = WALL_THICKNESS;
-                const innerLeft = cageX + t + 10;
-                const innerRight = cageX + cageW - t - 10;
-                const innerTop = cageY + t + 10;
-                const innerBottom = cageY + cageH - t - 10;
-                const innerRows = 4;
-                const innerSpacing = (innerBottom - innerTop) / (innerRows + 1);
-                for (let r = 1; r <= innerRows; r++) {
-                    const iy = innerTop + r * innerSpacing;
-                    drawArrow(ctx, innerRight, iy, innerLeft, iy, 'rgba(200, 50, 74, 0.6)', 2);
-                }
-            }, [drawArrow]);
-
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                let animId;
-
-                const render = (time) => {
-                    const { width, height } = canvas;
-                    if (width === 0 || height === 0) { animId = requestAnimationFrame(render); return; }
-
-                    const cageW = Math.min(440, width * 0.55);
-                    const cageH = Math.min(280, height * 0.55);
-                    const cageX = (width - cageW) / 2;
-                    const cageY = (height - cageH) / 2;
-                    const cageRect = { x: cageX, y: cageY, w: cageW, h: cageH };
-                    const t = WALL_THICKNESS;
-                    const currentStep = stepRef.current;
-                    const mode = viewModeRef.current;
-
-                    if (electronsRef.current.length === 0) {
-                        electronsRef.current = initParticles(cageRect);
-                        protonsRef.current = initProtons(cageRect);
-                    }
-
-                    const electrons = electronsRef.current;
-                    const protons = protonsRef.current;
-
-                    computeElectronTargets(electrons, cageRect, currentStep);
-
-                    // Electron animation progress (with 2s delay)
-                    const perimeter = 2 * (cageW + cageH);
-                    let eProgress = 1;
-                    if (currentStep >= 2 && animStartRef.current !== null) {
-                        const elapsed = time - animStartRef.current - ELECTRON_DELAY;
-                        if (elapsed < 0) {
-                            eProgress = 0;
-                        } else {
-                            eProgress = Math.min(1, elapsed / ELECTRON_ANIM_DURATION);
-                            eProgress = 1 - Math.pow(1 - eProgress, 3);
-                        }
-                    }
-                    electrons.forEach(e => {
-                        if (currentStep >= 2 && eProgress < 1) {
-                            // Interpolate along perimeter (shortest path)
-                            let diff = e.targetDist - e.baseDist;
-                            const half = perimeter / 2;
-                            if (diff > half) diff -= perimeter;
-                            if (diff < -half) diff += perimeter;
-                            const currentDist = e.baseDist + diff * eProgress;
-                            const pos = perimeterToXY(currentDist, cageRect);
-                            e.currentX = pos.x;
-                            e.currentY = pos.y;
-                        } else if (currentStep >= 2) {
-                            const pos = perimeterToXY(e.targetDist, cageRect);
-                            e.currentX = pos.x;
-                            e.currentY = pos.y;
-                        } else {
-                            e.currentX = e.baseX;
-                            e.currentY = e.baseY;
-                        }
-                    });
-
-                    // === BACKGROUND ===
-                    ctx.fillStyle = '#f3eee4';
-                    ctx.fillRect(0, 0, width, height);
-
-                    // === STEP 2+: EXTERNAL FIELD ===
-                    if (currentStep >= 2) {
-                        const showFieldInside = currentStep === 2 || (currentStep === 5 && mode !== 'resultant') || (currentStep === 6 && mode === 'separate');
-                        // Steps 2: field everywhere including inside
-                        // Steps 3-4: field outside + inside (electrons moving but field still present)
-                        // Step 5 separate: both fields inside
-                        // Step 5 default: external field inside + induced
-                        // Step 6 resultant: no field inside
-                        // Step 6 separate: both fields inside
-                        let fieldInside = false;
-                        if (currentStep === 2) fieldInside = true;
-                        else if (currentStep === 3 || currentStep === 4) fieldInside = true;
-                        else if (currentStep === 5) fieldInside = true; // always show external in step 5 (along with induced)
-                        else if (currentStep === 6 && mode === 'separate') fieldInside = true;
-
-                        drawExternalField(ctx, width, height, cageX, cageY, cageW, cageH);
-
-                        // Large + and − signs at left and right edges showing field source
-                        ctx.save();
-                        ctx.font = 'bold 64px Poppins, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-
-                        // + on the left (positive charge)
-                        ctx.shadowColor = 'rgba(239, 68, 68, 0.8)';
-                        ctx.shadowBlur = 25;
-                        ctx.fillStyle = '#f87171';
-                        ctx.fillText('+', 36, height / 2);
-
-                        // − on the right (negative charge)
-                        ctx.shadowColor = 'rgba(200, 50, 74, 0.8)';
-                        ctx.shadowBlur = 25;
-                        ctx.fillStyle = '#0f1620';
-                        ctx.fillText('−', width - 36, height / 2);
-
-                        ctx.restore();
-                    }
-
-                    // === CAGE ===
-                    const wallGrad = ctx.createLinearGradient(cageX, cageY, cageX + cageW, cageY + cageH);
-                    wallGrad.addColorStop(0, '#475569');
-                    wallGrad.addColorStop(0.5, '#64748b');
-                    wallGrad.addColorStop(1, '#475569');
-                    ctx.fillStyle = wallGrad;
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect(cageX, cageY, cageW, cageH, 6);
-                    else ctx.rect(cageX, cageY, cageW, cageH);
-                    ctx.fill();
-
-                    // Inner hollow — papper för att visa "lugnt fältfritt" inre
-                    ctx.fillStyle = '#f3eee4';
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect(cageX + t, cageY + t, cageW - 2 * t, cageH - 2 * t, 3);
-                    else ctx.rect(cageX + t, cageY + t, cageW - 2 * t, cageH - 2 * t);
-                    ctx.fill();
-
-                    // Borders
-                    ctx.strokeStyle = 'rgba(15, 22, 32, 0.5599999999999999)';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect(cageX, cageY, cageW, cageH, 6);
-                    else ctx.rect(cageX, cageY, cageW, cageH);
-                    ctx.stroke();
-                    ctx.strokeStyle = 'rgba(15, 22, 32, 0.27999999999999997)';
-                    ctx.lineWidth = 1;
-                    ctx.beginPath();
-                    if (ctx.roundRect) ctx.roundRect(cageX + t, cageY + t, cageW - 2 * t, cageH - 2 * t, 3);
-                    else ctx.rect(cageX + t, cageY + t, cageW - 2 * t, cageH - 2 * t);
-                    ctx.stroke();
-
-                    // === FIELD INSIDE CAGE (drawn after cage, same y-positions as external field) ===
-                    if (currentStep >= 2) {
-                        let showExtInside = false;
-                        let showInduced = false;
-
-                        if (currentStep === 2 || currentStep === 3) {
-                            showExtInside = true;
-                        } else if (currentStep === 4) {
-                            showExtInside = true;
-                            showInduced = true;
-                        } else if (currentStep === 5) {
-                            if (mode === 'separate') {
-                                showExtInside = true;
-                                showInduced = true;
-                            }
-                            // resultant: nothing inside
-                        }
-
-                        const innerLeft = cageX + t + 10;
-                        const innerRight = cageX + cageW - t - 10;
-                        const innerTop = cageY + t + 10;
-                        const innerBottom = cageY + cageH - t - 10;
-                        // Use same spacing as external field (arrowSpacing = 50)
-                        const arrowSpacing = 50;
-                        const fieldRows = Math.floor(height / arrowSpacing);
-
-                        const headLen = 10;
-
-                        if (showExtInside) {
-                            const extColor = 'rgba(245, 158, 11, 0.7)';
-                            for (let r = 1; r <= fieldRows; r++) {
-                                const ay = r * arrowSpacing;
-                                if (ay > innerTop && ay < innerBottom) {
-                                    const ly = ay;
-                                    ctx.strokeStyle = extColor;
-                                    ctx.lineWidth = 2;
-                                    ctx.beginPath();
-                                    ctx.moveTo(innerLeft, ly);
-                                    ctx.lineTo(innerRight, ly);
-                                    ctx.stroke();
-                                    // Arrowhead in the middle
-                                    const ax = (innerLeft + innerRight) / 2;
-                                    ctx.fillStyle = extColor;
-                                    ctx.beginPath();
-                                    ctx.moveTo(ax, ly);
-                                    ctx.lineTo(ax - headLen * Math.cos(0.4), ly - headLen * Math.sin(0.4));
-                                    ctx.lineTo(ax - headLen * Math.cos(0.4), ly + headLen * Math.sin(0.4));
-                                    ctx.closePath();
-                                    ctx.fill();
-                                }
-                            }
-                        }
-
-                        if (showInduced) {
-                            const indColor = 'rgba(200, 50, 74, 0.6)';
-                            for (let r = 1; r <= fieldRows; r++) {
-                                const ay = r * arrowSpacing;
-                                if (ay > innerTop && ay < innerBottom) {
-                                    const ly = ay + 8;
-                                    ctx.strokeStyle = indColor;
-                                    ctx.lineWidth = 2;
-                                    ctx.beginPath();
-                                    ctx.moveTo(innerRight, ly);
-                                    ctx.lineTo(innerLeft, ly);
-                                    ctx.stroke();
-                                    // Arrowhead pointing left in the middle
-                                    const ax = (innerLeft + innerRight) / 2;
-                                    ctx.fillStyle = indColor;
-                                    ctx.beginPath();
-                                    ctx.moveTo(ax, ly);
-                                    ctx.lineTo(ax + headLen * Math.cos(0.4), ly - headLen * Math.sin(0.4));
-                                    ctx.lineTo(ax + headLen * Math.cos(0.4), ly + headLen * Math.sin(0.4));
-                                    ctx.closePath();
-                                    ctx.fill();
-                                }
-                            }
-                        }
-
-                        // "Resulterande = 0" text
-                        if (currentStep === 5 && mode === 'resultant') {
-                            ctx.fillStyle = 'rgba(34, 197, 94, 0.8)';
-                            ctx.font = '14px Poppins, sans-serif';
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
-                            ctx.fillText((window.I18N ? I18N.t('Resulterande fält = 0') : 'Resulterande fält = 0'), cageX + cageW / 2, cageY + cageH / 2);
-                        }
-                    }
-
-                    // === FADE PROGRESS (step 3+: small charges fade out, big signs fade in) ===
-                    let fadeProgress = 0;
-                    if (currentStep >= 3) {
-                        if (fadeStartRef.current !== null) {
-                            fadeProgress = Math.min(1, (time - fadeStartRef.current) / FADE_DURATION);
-                            fadeProgress = 1 - Math.pow(1 - fadeProgress, 3); // ease-out
-                        } else {
-                            fadeProgress = 1;
-                        }
-                    }
-                    const smallChargeAlpha = 1 - fadeProgress;
-
-                    // === CHARGE SIGNS (step 3+): one big − left, one big + right ===
-                    if (currentStep >= 3 && fadeProgress > 0) {
-                        ctx.save();
-                        ctx.globalAlpha = fadeProgress;
-
-                        // Big minus on left wall (with outline for readability)
-                        ctx.font = 'bold 32px Poppins, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.textBaseline = 'middle';
-                        const minusX = cageX + t / 2;
-                        const minusY = cageY + cageH / 2;
-                        ctx.shadowColor = 'rgba(200, 50, 74, 1)';
-                        ctx.shadowBlur = 30;
-                        ctx.strokeStyle = '#0f1620';
-                        ctx.lineWidth = 5;
-                        ctx.lineJoin = 'round';
-                        ctx.strokeText('−', minusX, minusY);
-                        ctx.fillStyle = '#0f1620';
-                        ctx.fillText('−', minusX, minusY);
-
-                        // Big plus on right wall (with outline for readability)
-                        const plusX = cageX + cageW - t / 2;
-                        const plusY = cageY + cageH / 2;
-                        ctx.shadowColor = 'rgba(239, 68, 68, 1)';
-                        ctx.shadowBlur = 30;
-                        ctx.strokeStyle = '#0f1620';
-                        ctx.lineWidth = 5;
-                        ctx.lineJoin = 'round';
-                        ctx.strokeText('+', plusX, plusY);
-                        ctx.fillStyle = '#f87171';
-                        ctx.fillText('+', plusX, plusY);
-
-                        ctx.restore();
-                    }
-
-                    // === PROTONS (fade out at step 4+) ===
-                    if (smallChargeAlpha > 0) {
-                        ctx.save();
-                        ctx.globalAlpha = smallChargeAlpha;
-                        protons.forEach(p => {
-                            ctx.shadowBlur = 8;
-                            ctx.shadowColor = 'rgba(239, 68, 68, 0.7)';
-                            ctx.fillStyle = '#ef4444';
-                            ctx.font = 'bold 14px Arial';
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
-                            ctx.fillText('+', p.x, p.y);
-                        });
-                        ctx.restore();
-                    }
-
-                    // === ELECTRONS (fade out at step 4+) ===
-                    if (smallChargeAlpha > 0) {
-                        ctx.save();
-                        ctx.globalAlpha = smallChargeAlpha;
-                        electrons.forEach(e => {
-                            const glow = ctx.createRadialGradient(e.currentX, e.currentY, 0, e.currentX, e.currentY, 12);
-                            glow.addColorStop(0, 'rgba(200, 50, 74, 0.5)');
-                            glow.addColorStop(0.5, 'rgba(200, 50, 74, 0.15)');
-                            glow.addColorStop(1, 'rgba(2, 132, 199, 0)');
-                            ctx.beginPath();
-                            ctx.arc(e.currentX, e.currentY, 12, 0, Math.PI * 2);
-                            ctx.fillStyle = glow;
-                            ctx.fill();
-
-                            ctx.shadowBlur = 10;
-                            ctx.shadowColor = 'rgba(200, 50, 74, 0.9)';
-                            ctx.fillStyle = '#0f1620';
-                            ctx.font = 'bold 14px Arial';
-                            ctx.textAlign = 'center';
-                            ctx.textBaseline = 'middle';
-                            ctx.fillText('−', e.currentX, e.currentY);
-                        });
-                        ctx.restore();
-                    }
-
-                    // === LABEL ===
-                    ctx.fillStyle = 'rgba(15, 22, 32, 0.84)';
-                    ctx.font = '13px Poppins, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillText((window.I18N ? I18N.t('Metallhölje') : 'Metallhölje'), cageX + cageW / 2, cageY - 12);
-
-                    if (currentStep >= 2 && currentStep < 5) {
-                        ctx.font = 'italic 13px Poppins, sans-serif';
-                        ctx.textAlign = 'left';
-                        const extLabel = (window.I18N ? I18N.t('Yttre elektriskt fält →') : 'Yttre elektriskt fält →');
-                        const extLabelX = cageX + t + 14;
-                        const extLabelY = cageY + t + 18;
-                        const extLabelW = ctx.measureText(extLabel).width;
-                        ctx.fillStyle = 'rgba(10, 10, 26, 0.9)';
-                        ctx.fillRect(extLabelX - 6, extLabelY - 11, extLabelW + 12, 22);
-                        ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
-                        ctx.fillText(extLabel, extLabelX, extLabelY);
-                    }
-                    if (currentStep === 4) {
-                        ctx.font = 'italic 13px Poppins, sans-serif';
-                        ctx.textAlign = 'right';
-                        const indLabel = (window.I18N ? I18N.t('← Inducerat fält') : '← Inducerat fält');
-                        const indLabelX = cageX + cageW - t - 14;
-                        const indLabelY = cageY + cageH - t - 14;
-                        const indLabelW = ctx.measureText(indLabel).width;
-                        ctx.fillStyle = 'rgba(10, 10, 26, 0.9)';
-                        ctx.fillRect(indLabelX - indLabelW - 6, indLabelY - 11, indLabelW + 12, 22);
-                        ctx.fillStyle = 'rgba(200, 50, 74, 0.9)';
-                        ctx.fillText(indLabel, indLabelX, indLabelY);
-                    }
-
-                    // === PROBE (step 6) ===
-                    if (currentStep === 6 && probeRef.current.active) {
-                        const px = probeRef.current.x;
-                        const py = probeRef.current.y;
-
-                        // Smooth velocity tracking (exponential moving average)
-                        const rawVx = px - probeRef.current.prevX;
-                        const rawVy = py - probeRef.current.prevY;
-                        const smooth = 0.15;
-                        probeRef.current.vx += (rawVx - probeRef.current.vx) * smooth;
-                        probeRef.current.vy += (rawVy - probeRef.current.vy) * smooth;
-                        probeRef.current.prevX = px;
-                        probeRef.current.prevY = py;
-                        const vx = probeRef.current.vx;
-                        const vy = probeRef.current.vy;
-
-                        // "Drinkpinne" design: handle at top (mouse), stick down, fringes droop from top
-                        const stickLen = 120;
-                        const fringeAttachX = px;
-                        const fringeAttachY = py;
-                        const stickBottom = py + stickLen;
-
-                        // Draw the stick downward from the attachment point
-                        ctx.strokeStyle = '#a0aec0';
-                        ctx.lineWidth = 3;
-                        ctx.lineCap = 'round';
-                        ctx.beginPath();
-                        ctx.moveTo(px, fringeAttachY);
-                        ctx.lineTo(px, stickBottom);
-                        ctx.stroke();
-
-                        // Small handle ball at bottom of stick
-                        ctx.fillStyle = '#0f1620';
-                        ctx.beginPath();
-                        ctx.arc(px, stickBottom, 5, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.strokeStyle = '#0f1620';
-                        ctx.lineWidth = 1.5;
-                        ctx.stroke();
-
-                        // Threads from the top: hang down without field, arc up-right in field
-                        const numFringes = 12;
-                        const fringeLen = 80;
-
-                        // Gentle flutter
-                        const t1 = time * 0.002;
-                        const t2 = time * 0.0035;
-
-                        let anyInside = false;
-                        let anyOutside = false;
-
-                        // Helper: sample a cubic bezier at parameter bt
-                        const cubicBezierPt = (p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y, bt) => {
-                            const u = 1 - bt;
-                            return {
-                                x: u*u*u*p0x + 3*u*u*bt*p1x + 3*u*bt*bt*p2x + bt*bt*bt*p3x,
-                                y: u*u*u*p0y + 3*u*u*bt*p1y + 3*u*bt*bt*p2y + bt*bt*bt*p3y
-                            };
-                        };
-
-                        const fringeData = [];
-                        for (let i = 0; i < numFringes; i++) {
-                            const frac = i / (numFringes - 1);
-
-                            const flutter = Math.sin(t1 + i * 0.7) * 1.5 + Math.sin(t2 + i * 1.1) * 0.8;
-
-                            const attachInCage = fringeAttachX >= cageX && fringeAttachX <= cageX + cageW &&
-                                                 fringeAttachY >= cageY && fringeAttachY <= cageY + cageH;
-
-                            // Drag from mouse movement
-                            const dragScale = 1.5;
-                            const maxDrag = fringeLen * 0.4;
-                            const dragX = Math.max(-maxDrag, Math.min(maxDrag, -vx * dragScale));
-                            const dragY = Math.max(-maxDrag, Math.min(maxDrag, -vy * dragScale));
-
-                            // === Thread angles: spread evenly ===
-                            const angleDeg = -75 + frac * 150;
-                            const angle = angleDeg * Math.PI / 180;
-                            const len = 80 + Math.abs(angleDeg) * 0.3;
-
-                            // === WITHOUT FIELD: threads go outward-UP then droop far DOWN ===
-                            const dx = Math.sin(angle);
-                            const dy = -Math.cos(angle);
-                            const natCp1_x = fringeAttachX + dx * len * 0.45;
-                            const natCp1_y = fringeAttachY + dy * len * 0.45;
-                            const natCp2_x = fringeAttachX + dx * len * 0.75;
-                            const natCp2_y = fringeAttachY + dy * len * 0.1;
-                            const natEnd_x = fringeAttachX + dx * len * 0.55;
-                            const natEnd_y = fringeAttachY + len * 0.7;
-
-                            // === WITH FIELD: threads go UP then BEND RIGHT ===
-                            const fldLen = 40 + frac * 55;
-                            const fldCp1_x = fringeAttachX;
-                            const fldCp1_y = fringeAttachY - fldLen * 0.8;
-                            const fldCp2_x = fringeAttachX + fldLen * 0.8;
-                            const fldCp2_y = fringeAttachY - fldLen * 0.75;
-                            const fldEnd_x = fringeAttachX + fldLen * 1.1;
-                            const fldEnd_y = fringeAttachY - fldLen * 0.7;
-
-                            // === Field detection: only when probe is fully outside ===
-                            let fieldFrac;
-                            if (!attachInCage) {
-                                fieldFrac = 1;
-                            } else {
-                                fieldFrac = 0;
-                            }
-
-                            if (fieldFrac > 0.01) anyOutside = true;
-                            if (fieldFrac < 0.99) anyInside = true;
-
-                            const ff = fieldFrac;
-                            let endX = natEnd_x * (1 - ff) + fldEnd_x * ff + dragX * 0.4 + flutter * 0.15;
-                            let endY = natEnd_y * (1 - ff) + fldEnd_y * ff + dragY * 0.1 + flutter * 0.1;
-                            let cp1X = natCp1_x * (1 - ff) + fldCp1_x * ff + dragX * 0.15 + flutter * 0.08;
-                            let cp1Y = natCp1_y * (1 - ff) + fldCp1_y * ff + dragY * 0.05 + flutter * 0.05;
-                            let cp2X = natCp2_x * (1 - ff) + fldCp2_x * ff + dragX * 0.3 + flutter * 0.1;
-                            let cp2Y = natCp2_y * (1 - ff) + fldCp2_y * ff + dragY * 0.08 + flutter * 0.08;
-
-                            fringeData.push({ endX, endY, cp1X, cp1Y, cp2X, cp2Y, flutter, fieldFrac });
-                        }
-
-                        // Draw each thread as a distinct, visible line
-                        const segments = 24;
-                        for (const f of fringeData) {
-                            ctx.strokeStyle = '#0f1620';
-                            ctx.lineWidth = 1.5;
-                            ctx.lineCap = 'round';
-
-                            // Sample cubic bezier curve and detect cage entry
-                            const points = [];
-                            for (let s = 0; s <= segments; s++) {
-                                const pt = cubicBezierPt(fringeAttachX, fringeAttachY, f.cp1X, f.cp1Y, f.cp2X, f.cp2Y, f.endX, f.endY, s / segments);
-                                points.push(pt);
-                            }
-
-                            // If probe is inside cage, draw full curve (no clipping)
-                            // If probe is outside, detect where threads enter the cage
-                            const probeInCage = fringeAttachX >= cageX && fringeAttachX <= cageX + cageW &&
-                                                fringeAttachY >= cageY && fringeAttachY <= cageY + cageH;
-
-                            const ptInCage = (p) => p.x >= cageX && p.x <= cageX + cageW && p.y >= cageY && p.y <= cageY + cageH;
-
-                            if (probeInCage) {
-                                // Inside cage: draw natural curve, but if it exits the cage,
-                                // the part outside bends to the right (field-affected)
-                                let exitIdx = -1;
-                                for (let s = 1; s < points.length; s++) {
-                                    if (!ptInCage(points[s])) {
-                                        exitIdx = s;
-                                        break;
-                                    }
-                                }
-
-                                if (exitIdx === -1) {
-                                    // Entire curve stays inside — draw fully natural
-                                    ctx.beginPath();
-                                    ctx.moveTo(points[0].x, points[0].y);
-                                    for (let s = 1; s < points.length; s++) {
-                                        ctx.lineTo(points[s].x, points[s].y);
-                                    }
-                                    ctx.stroke();
-                                } else {
-                                    // Draw natural part inside cage
-                                    ctx.beginPath();
-                                    ctx.moveTo(points[0].x, points[0].y);
-                                    for (let s = 1; s <= exitIdx; s++) {
-                                        ctx.lineTo(points[s].x, points[s].y);
-                                    }
-                                    ctx.stroke();
-
-                                    // From exit point: determine which wall was crossed
-                                    const exitPt = points[exitIdx];
-                                    const remainFrac = 1 - exitIdx / segments;
-                                    const bendLen = fringeLen * 1.0 * remainFrac + 15;
-
-                                    // Only left wall: hang down (bending right would go back into cage)
-                                    // Right wall, top, bottom: bend to the right (field direction)
-                                    const exitedLeftWall = exitPt.x <= cageX;
-
-                                    if (bendLen > 3) {
-                                        anyOutside = true;
-                                        if (exitedLeftWall) {
-                                            // Exited through side wall: just hang straight down
-                                            const hangEndX = exitPt.x + f.flutter * 0.15;
-                                            const hangEndY = exitPt.y + bendLen * 0.7;
-                                            const hangCpX = exitPt.x + f.flutter * 0.08;
-                                            const hangCpY = exitPt.y + bendLen * 0.35;
-                                            ctx.beginPath();
-                                            ctx.moveTo(exitPt.x, exitPt.y);
-                                            ctx.quadraticCurveTo(hangCpX, hangCpY, hangEndX, hangEndY);
-                                            ctx.stroke();
-                                        } else {
-                                            // Exited through top/bottom: bend to the RIGHT
-                                            const bendEndX = exitPt.x + bendLen;
-                                            const bendEndY = exitPt.y + bendLen * 0.15;
-                                            const bendCpX = exitPt.x + bendLen * 0.4;
-                                            const bendCpY = exitPt.y + bendLen * 0.08;
-                                            ctx.beginPath();
-                                            ctx.moveTo(exitPt.x, exitPt.y);
-                                            ctx.quadraticCurveTo(bendCpX, bendCpY, bendEndX, bendEndY);
-                                            ctx.stroke();
-                                        }
-                                    }
-                                }
-                            } else {
-                                // Outside cage: find where thread enters cage and clip
-                                let entryIdx = -1;
-                                for (let s = 1; s < points.length; s++) {
-                                    const p = points[s];
-                                    if (p.x >= cageX && p.x <= cageX + cageW && p.y >= cageY && p.y <= cageY + cageH) {
-                                        entryIdx = s;
-                                        break;
-                                    }
-                                }
-
-                                if (entryIdx === -1) {
-                                    // Entire curve is outside — draw fully
-                                    ctx.beginPath();
-                                    ctx.moveTo(points[0].x, points[0].y);
-                                    for (let s = 1; s < points.length; s++) {
-                                        ctx.lineTo(points[s].x, points[s].y);
-                                    }
-                                    ctx.stroke();
-                                } else {
-                                    // Draw part outside cage
-                                    ctx.beginPath();
-                                    ctx.moveTo(points[0].x, points[0].y);
-                                    for (let s = 1; s <= entryIdx; s++) {
-                                        ctx.lineTo(points[s].x, points[s].y);
-                                    }
-                                    ctx.stroke();
-
-                                    // From entry point, hang straight down (no field)
-                                    const entryPt = points[entryIdx];
-                                    const remainLen = fringeLen * 0.5 * (1 - entryIdx / segments);
-                                    if (remainLen > 2) {
-                                        const hangEndX = entryPt.x + f.flutter * 0.2;
-                                        const hangEndY = entryPt.y + remainLen;
-                                        const hangCpX = entryPt.x + f.flutter * 0.1;
-                                        const hangCpY = entryPt.y + remainLen * 0.5;
-                                        ctx.beginPath();
-                                        ctx.moveTo(entryPt.x, entryPt.y);
-                                        ctx.quadraticCurveTo(hangCpX, hangCpY, hangEndX, hangEndY);
-                                        ctx.stroke();
-                                    }
-                                }
-                            }
-                        }
-
-                        // Small dot at the fringe attachment point
-                        ctx.fillStyle = '#0f1620';
-                        ctx.beginPath();
-                        ctx.arc(fringeAttachX, fringeAttachY, 4, 0, Math.PI * 2);
-                        ctx.fill();
-
-                        // Label below the stick
-                        const labelY = stickBottom + 18;
-                        ctx.font = '12px Poppins, sans-serif';
-                        ctx.textAlign = 'center';
-                        if (anyInside && anyOutside) {
-                            ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
-                            ctx.fillText((window.I18N ? I18N.t('Fält → utanför') : 'Fält → utanför'), px, labelY);
-                            ctx.fillStyle = 'rgba(34, 197, 94, 0.9)';
-                            ctx.fillText((window.I18N ? I18N.t('Inget fält inuti!') : 'Inget fält inuti!'), px, labelY + 14);
-                        } else if (anyInside) {
-                            ctx.fillStyle = 'rgba(34, 197, 94, 0.9)';
-                            ctx.fillText((window.I18N ? I18N.t('Inget fält!') : 'Inget fält!'), px, labelY);
-                        } else {
-                            ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
-                            ctx.fillText((window.I18N ? I18N.t('Fält →') : 'Fält →'), px, labelY);
-                        }
-                    }
-
-                    // Step 6 instruction when probe not active
-                    if (currentStep === 6 && !probeRef.current.active) {
-                        ctx.fillStyle = 'rgba(15, 22, 32, 0.7)';
-                        ctx.font = '16px Poppins, sans-serif';
-                        ctx.textAlign = 'center';
-                        ctx.fillText((window.I18N ? I18N.t('Rör musen över simuleringen för att använda fältprovaren') : 'Rör musen över simuleringen för att använda fältprovaren'), width / 2, height - 30);
-                    }
-
-                    animId = requestAnimationFrame(render);
-                };
-
-                animId = requestAnimationFrame(render);
-                return () => cancelAnimationFrame(animId);
-            }, [initParticles, initProtons, computeElectronTargets, drawArrow, drawExternalField, drawInducedField]);
-
-            useEffect(() => {
-                const handleResize = () => {
-                    if (containerRef.current && canvasRef.current) {
-                        const rect = containerRef.current.getBoundingClientRect();
-                        canvasRef.current.width = rect.width;
-                        canvasRef.current.height = rect.height;
-                        const cageW = Math.min(440, rect.width * 0.55);
-                        const cageH = Math.min(280, rect.height * 0.55);
-                        const cageX = (rect.width - cageW) / 2;
-                        const cageY = (rect.height - cageH) / 2;
-                        const cageRect = { x: cageX, y: cageY, w: cageW, h: cageH };
-                        electronsRef.current = initParticles(cageRect);
-                        protonsRef.current = initProtons(cageRect);
-                    }
-                };
-                window.addEventListener('resize', handleResize);
-                setTimeout(handleResize, 0);
-                return () => window.removeEventListener('resize', handleResize);
-            }, [initParticles, initProtons]);
-
-            // Mouse/touch tracking for probe in step 6
-            useEffect(() => {
-                const canvas = canvasRef.current;
-                if (!canvas) return;
-
-                const updateProbe = (clientX, clientY) => {
-                    const rect = canvas.getBoundingClientRect();
-                    probeRef.current.x = (clientX - rect.left) * (canvas.width / rect.width);
-                    probeRef.current.y = (clientY - rect.top) * (canvas.height / rect.height);
-                    probeRef.current.active = true;
-                };
-
-                const handleMouseMove = (e) => {
-                    if (stepRef.current === 6) updateProbe(e.clientX, e.clientY);
-                };
-                const handleMouseLeave = () => { probeRef.current.active = false; };
-                const handleTouchMove = (e) => {
-                    if (stepRef.current === 6 && e.touches.length > 0) {
-                        e.preventDefault();
-                        updateProbe(e.touches[0].clientX, e.touches[0].clientY);
-                    }
-                };
-                const handleTouchEnd = () => { probeRef.current.active = false; };
-
-                canvas.addEventListener('mousemove', handleMouseMove);
-                canvas.addEventListener('mouseleave', handleMouseLeave);
-                canvas.addEventListener('touchmove', handleTouchMove, { passive: false });
-                canvas.addEventListener('touchend', handleTouchEnd);
-                return () => {
-                    canvas.removeEventListener('mousemove', handleMouseMove);
-                    canvas.removeEventListener('mouseleave', handleMouseLeave);
-                    canvas.removeEventListener('touchmove', handleTouchMove);
-                    canvas.removeEventListener('touchend', handleTouchEnd);
-                };
-            }, []);
-
-            return (
-                <div ref={containerRef} className="absolute inset-0">
-                    <canvas ref={canvasRef} className="block" style={{ width: '100%', height: '100%', cursor: step === 6 ? 'none' : 'default' }} />
+            const toggleFullscreen = () => {
+                const e = wrapRef.current; if (!e) return;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+                else (e.requestFullscreen || e.webkitRequestFullscreen).call(e);
+            };
+            const tShow = (k) => setShow(s => ({ ...s, [k]: !s[k] }));
+
+            // ── verktygen (i sidopanelen, i helskärm i rutan uppe till höger) ──
+            const materialKnappar = () => (
+                <div className="flex flex-wrap gap-2 mb-3">
+                    {[['metall', 'Metall'], ['plast', 'Plast'], ['ingen', 'Ingen bur']].map(([k, n]) => (
+                        <button key={k} className={'btn-toggle' + (lage.material === k ? ' active' : '')} aria-pressed={lage.material === k} onClick={() => andra({ material: k })}>{n}</button>
+                    ))}
                 </div>
             );
-        }
-
-        function App() {
-            const [step, setStep] = useState(1);
-            const [viewMode, setViewMode] = useState('resultant');
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const sceneWrapRef = useRef(null);
-
-            const maxStep = 6;
-
-            // Fullskärm: lyssna på ändringar och rita om canvasen i nya storleken
-            useEffect(() => {
-                const handler = () => {
-                    setIsFullscreen(
-                        document.fullscreenElement === sceneWrapRef.current ||
-                        document.webkitFullscreenElement === sceneWrapRef.current
-                    );
-                    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
-                    setTimeout(() => window.dispatchEvent(new Event('resize')), 300);
-                };
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
-            }, []);
-
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                const isFs = document.fullscreenElement || document.webkitFullscreenElement;
-                if (isFs) {
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-                } else {
-                    (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
-                }
+            const reglagen = (liten) => (
+                <React.Fragment>
+                    <Reglage liten={liten} etikett="Yttre fältet" varde={fmtE(lage.E0)} col={COL.yttre} min="0" max={EMAX} step="5" value={lage.E0} onChange={(e) => andra({ E0: parseFloat(e.target.value) })} />
+                    {metall && <Reglage liten={liten} etikett="Burens laddning" varde={(lage.Q > 0 ? '+' : '') + fmt(lage.Q) + (lage.Q ? NB + 'nC' : '')} col={lage.Q > 0 ? COL.pos : lage.Q < 0 ? COL.neg : undefined} min={-QMAX} max={QMAX} step="4" value={lage.Q} onChange={(e) => andra({ Q: parseFloat(e.target.value) })} />}
+                    {metall && lage.E0 > 0 && <Reglage liten={liten} etikett="Elektronernas väg" varde={lage.s < 0.01 ? 'start' : lage.s > 0.99 ? 'framme' : fmt(lage.s * 100) + NB + '%'} min="0" max="100" step="1" value={Math.round(lage.s * 100)} onChange={(e) => andra({ s: e.target.value / 100 })} />}
+                </React.Fragment>
+            );
+            const spelaKnapp = () => <button className="btn-toggle w-full" onClick={spela} disabled={spelar || !metall || lage.E0 === 0}>{spelar ? 'Elektronerna flyttar sig …' : 'Slå på fältet igen'}</button>;
+            const forsokKnappar = () => (
+                <div className="flex flex-wrap gap-2">
+                    {Object.keys(FORSOK).map(k => <button key={k} className="btn-toggle" onClick={() => forsok(k)}>{FORSOK[k].namn}</button>)}
+                </div>
+            );
+            const gissaRuta = () => {
+                if (!gissa) return <button className="btn-toggle w-full" onClick={nyFraga}>Gissa vad mätaren visar</button>;
+                const f = FRAGOR[gissa.nr], ratt = f.noll ? 'ja' : 'nej';
+                return (
+                    <div>
+                        <div className="text-sm mb-2">Är fältet noll där mätaren står?</div>
+                        <div className="grid grid-cols-2 gap-2">
+                            {[['ja', 'Ja, noll'], ['nej', 'Nej, inte noll']].map(([a, t]) => (
+                                <button key={a} onClick={() => svara(a)} disabled={!!gissa.valt} className={'btn-toggle' + (gissa.valt && a === ratt ? ' ratt' : gissa.valt === a ? ' fel' : '')}>{t}</button>
+                            ))}
+                        </div>
+                        {gissa.valt && <div className="text-sm mt-2"><strong>{gissa.valt === ratt ? 'Rätt!' : 'Inte den här gången.'}</strong> {f.f}</div>}
+                        <div className="flex gap-2 mt-2 items-center flex-wrap">
+                            {gissa.valt && <button className="btn-toggle" onClick={nyFraga}>Nästa</button>}
+                            <button className="btn-toggle" onClick={avsluta}>Avsluta</button>
+                            {poang[1] > 0 && <span className="text-sm">{poang[0]} av {poang[1]} rätt</span>}
+                        </div>
+                    </div>
+                );
             };
 
-            const handleNext = () => {
-                if (step < maxStep) {
-                    const nextStep = step + 1;
-                    setStep(nextStep);
-                    if (nextStep === 5) setViewMode('resultant');
-                }
-            };
+            const sceneToggles = () => (!togglesOpen ? (
+                <button className="st-show-btn" onClick={() => setTogglesOpen(true)} aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
+                <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setTogglesOpen(false)} aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                    </button>
+                    <div className="st-title">Visa</div>
+                    <label><input type="checkbox" checked={show.linjer} onChange={() => tShow('linjer')} /><span>Fältlinjer</span></label>
+                    <label><input type="checkbox" checked={show.elektroner} onChange={() => tShow('elektroner')} /><span>Laddningar i buren</span></label>
+                    <label><input type="checkbox" checked={show.delar} onChange={() => tShow('delar')} /><span>Fältets två delar</span></label>
+                    <label><input type="checkbox" checked={show.remsor} onChange={() => tShow('remsor')} /><span>Remsor av folie</span></label>
+                    {isFullscreen && (
+                        <React.Fragment>
+                            {!gissa && <React.Fragment>
+                                <div className="st-title st-group">Buren</div>{materialKnappar()}
+                                <div className="st-title st-group">Reglage</div>
+                                <div className="st-sliders">{reglagen(true)}</div>
+                                <div className="st-actions">{spelaKnapp()}</div>
+                                <div className="st-title st-group">Färdiga försök</div>{forsokKnappar()}
+                            </React.Fragment>}
+                            <div className="st-title st-group">Gissa</div>{gissaRuta()}
+                        </React.Fragment>
+                    )}
+                </div>
+            ));
 
-            const handlePrev = () => {
-                if (step > 1) {
-                    setStep(step - 1);
-                    if (step - 1 < 5) setViewMode('resultant');
-                }
+            // folieremsorna lyfter där fältet är starkt vid ytan
+            const lyft = (sida) => {
+                if (!metall) return 0;
+                const f = burFalt(BUR, sig, CX + sida * (BB / 2 + 0.3), CY - 1);
+                return -sida * Math.atan(Math.pow((f[0] + lage.E0) / 26, 2)) * 180 / Math.PI;
             };
-
-            const handleReset = () => {
-                setStep(1);
-                setViewMode('resultant');
-            };
+            const X = m.x * S, Y = m.y * S;
+            const LE = E * PXE, L0 = lage.E0 * PXE, LB = B * PXE;
+            const visaDelar = show.delar && metall && !dold;
+            const riktn = (a, b) => (Math.hypot(a, b) < 0.05 ? null : (
+                <svg width="20" height="20" viewBox="-10 -10 20 20" aria-hidden="true" style={{ display: 'inline-block', verticalAlign: '-4px' }}>
+                    <g transform={`rotate(${Math.atan2(b, a) * 180 / Math.PI})`}><path d="M-8 0H3" stroke="currentColor" strokeWidth="2.6" /><polygon points="9,0 1,-5 1,5" fill="currentColor" /></g>
+                </svg>
+            ));
+            const nPl = Math.round(lage.E0 / 5) + (lage.E0 > 0 ? 1 : 0);
 
             return (
-                <div className="dark-container min-h-screen">
-                    <div className="max-w-6xl mx-auto py-8 px-4">
-                        <header className="text-center mb-8">
-                            <nav style={{ marginBottom: '1rem', fontSize: '0.9rem' }}>
-                                <a href="index.html" style={{ color: 'var(--lab-ink-muted)', textDecoration: 'none' }}>Hem</a>
-                                <span style={{ color: '#475569', margin: '0 0.5rem' }}>/</span>
-                                <a href="fysik1.html" style={{ color: 'var(--lab-ink-muted)', textDecoration: 'none' }}>Fysik nivå 1</a>
-                                <span style={{ color: '#475569', margin: '0 0.5rem' }}>/</span>
-                                <span style={{ color: '#c8324a' }}>Faradays bur</span>
-                            </nav>
-                            <h1 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-cyan-400 tracking-tight glow-text mb-4">
-                                Faradays bur
-                            </h1>
-                            <p className="text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                                Stega igenom hur ett metallhölje skärmar av elektriska fält.
-                            </p>
-                        </header>
-
-                        {/* Step indicators */}
-                        <div className="flex justify-center gap-2 mb-4">
-                            {Array.from({ length: maxStep }, (_, i) => {
-                                const s = i + 1;
-                                let cls = 'pending';
-                                if (s === step) cls = 'active';
-                                else if (s < step) cls = 'done';
-                                return (
-                                    <button key={s} onClick={() => { setStep(s); if (s === 5) setViewMode('resultant'); }}
-                                         className={`step-indicator w-8 h-8 rounded-full border-2 flex items-center justify-center text-xs font-bold cursor-pointer hover:scale-110 transition-transform`}
-                                         style={{
-                                             background: cls === 'active' ? 'rgba(200, 50, 74, 0.3)' : cls === 'done' ? 'rgba(34, 197, 94, 0.2)' : 'rgba(15, 23, 42, 0.5)',
-                                             borderColor: cls === 'active' ? '#38bdf8' : cls === 'done' ? 'rgba(34, 197, 94, 0.5)' : 'rgba(200, 50, 74, 0.15)',
-                                             color: cls === 'active' ? '#0f1620' : cls === 'done' ? '#4ade80' : '#475569'
-                                         }}>
-                                        {s}
-                                    </button>
-                                );
-                            })}
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.13">Fysik nivå 1</a> / Faradays bur
                         </div>
-
-                        {/* Step description */}
-                        <div className="glass-card rounded-xl p-4 mb-4 text-center">
-                            <p className="text-slate-300 text-sm">
-                                <span className="text-cyan-400 font-semibold">Steg {step}:</span>{' '}
-                                {STEP_DESCRIPTIONS[step - 1]}
-                            </p>
-                        </div>
-
-                        {/* Canvas */}
-                        <div className="glass-card rounded-2xl p-4 mb-6">
-                            <div className="scene-wrap relative w-full" ref={sceneWrapRef} data-theme="ljusPapper"
-                                 style={{ minHeight: '480px', maxHeight: isFullscreen ? 'none' : '560px', userSelect: 'none' }}>
-                                <FaradayCanvas step={step} viewMode={viewMode} />
-                                <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                        title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                                    {isFullscreen ? (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M9 3v6H3"/><path d="M15 21v-6h6"/><path d="M21 9h-6V3"/><path d="M3 15h6v6"/>
-                                        </svg>
-                                    ) : (
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M3 9V3h6"/><path d="M21 9V3h-6"/><path d="M3 15v6h6"/><path d="M21 15v6h-6"/>
-                                        </svg>
-                                    )}
-                                </button>
-                                {/* Fullskärm: stegkontroller uppe till höger */}
-                                {isFullscreen && (
-                                    <div className="scene-toggles">
-                                        <div className="st-title">Steg {step} av {maxStep}</div>
-                                        <div className="st-desc">{STEP_DESCRIPTIONS[step - 1]}</div>
-                                        {step === 5 && (
-                                            <React.Fragment>
-                                                <div className="st-title" style={{ marginTop: '7px' }}>Visa</div>
-                                                <label>
-                                                    <input type="radio" name="viewModeFs" value="resultant"
-                                                           checked={viewMode === 'resultant'}
-                                                           onChange={() => setViewMode('resultant')} />
-                                                    <span>Visa resulterande fält</span>
-                                                </label>
-                                                <label>
-                                                    <input type="radio" name="viewModeFs" value="separate"
-                                                           checked={viewMode === 'separate'}
-                                                           onChange={() => setViewMode('separate')} />
-                                                    <span>Visa separata fält</span>
-                                                </label>
-                                            </React.Fragment>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Faradays bur</h1>
+                        <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
+                            En låda av metall står mellan två laddade plattor. Slå på fältet och följ elektronerna i metallen.
+                            Dra sedan mätaren in i buren och ut igen. Var finns det ett fält? Vad händer om lådan är av plast?
+                        </p>
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-2/3 order-1">
+                                <div className={'scene-wrap' + (isFullscreen ? ' is-fs' : '') + (togglesOpen ? ' med-ruta' : '')} data-theme="ljusPapper" ref={wrapRef}>
+                                    <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet" fontFamily="Poppins, system-ui, sans-serif" role="img"
+                                         aria-label="En bur i genomskärning mellan en positiv och en negativ platta, med fältlinjer, laddningar i burens väggar och en mätare för fältstyrkan.">
+                                        <rect width={VBW} height={VBH} fill="transparent" />
+                                        <Linjer linjer={linjer} />
+                                        <Platta x={PX} t={1} på={nPl} />
+                                        <Platta x={BRED - PX} t={-1} på={nPl} />
+                                        {lage.material !== 'ingen' && (
+                                            <g pointerEvents="none">
+                                                <path d={burPath(0) + burPath(VAGG)} fillRule="evenodd" fill={metall ? '#d3d9e0' : 'rgba(120,190,170,0.35)'} stroke={metall ? '#3a424e' : '#3f7f6d'} strokeWidth="1.8" />
+                                                {metall && show.elektroner && !dold && JONER.map(([x, y, nx, ny], i) => {
+                                                    const px = (x - nx * DJUP) * S, py = (y - ny * DJUP) * S;
+                                                    return <path key={i} d={`M${px - 4.5} ${py}h9M${px} ${py - 4.5}v9`} stroke={COL.pos} strokeWidth="2.4" strokeLinecap="round" />;
+                                                })}
+                                                {metall && show.elektroner && !dold && el.map(([x, y, nx, ny], i) => (
+                                                    <g key={i} transform={`translate(${(x - nx * DJUP) * S} ${(y - ny * DJUP) * S})`}>
+                                                        <circle r="6" fill={COL.neg} stroke="#143a80" strokeWidth="1" /><path d="M-3 0H3" stroke="#f7f2e8" strokeWidth="1.8" strokeLinecap="round" />
+                                                    </g>
+                                                ))}
+                                            </g>
                                         )}
-                                        <div className="st-actions">
-                                            <button className="btn-mini" onClick={handleNext} disabled={step >= maxStep}>Nästa steg →</button>
-                                            <button className="btn-mini" onClick={handlePrev} disabled={step <= 1}>← Föregående steg</button>
-                                            <button className="btn-mini" onClick={handleReset}>Börja om</button>
-                                        </div>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-
-                        {/* Controls */}
-                        <div className="glass-card rounded-2xl p-6 mb-6">
-                            <div className="flex flex-col items-center gap-4">
-                                <div className="flex items-center gap-4">
-                                    <button
-                                        onClick={handleReset}
-                                        className="px-5 py-2.5 rounded-xl font-semibold text-slate-400 border-2 border-slate-600 hover:bg-slate-700/50 transition-all duration-200 text-sm"
-                                    >
-                                        Börja om
-                                    </button>
-                                    <button
-                                        onClick={handlePrev}
-                                        disabled={step <= 1}
-                                        className={`px-5 py-2.5 rounded-xl font-semibold transition-all duration-200 text-sm border-2 ${
-                                            step <= 1
-                                                ? 'text-slate-600 border-slate-700 cursor-not-allowed'
-                                                : 'text-slate-300 border-slate-500 hover:bg-slate-700/50'
-                                        }`}
-                                    >
-                                        ← Föregående steg
-                                    </button>
-                                    <button
-                                        onClick={handleNext}
-                                        disabled={step >= maxStep}
-                                        className={`px-6 py-2.5 rounded-xl font-semibold transition-all duration-200 text-sm border-2 ${
-                                            step >= maxStep
-                                                ? 'text-slate-600 border-slate-700 cursor-not-allowed'
-                                                : 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50 btn-glow'
-                                        }`}
-                                    >
-                                        Nästa steg →
+                                        {show.remsor && metall && !dold && (
+                                            <g>
+                                                <Remsa x={CX - BB / 2} y={CY - 1.6} vinkel={lyft(-1)} />
+                                                <Remsa x={CX + BB / 2} y={CY - 1.6} vinkel={lyft(1)} />
+                                                <Remsa x={CX - BB * 0.27} y={CY - BH / 2 + VAGG} vinkel={0} />
+                                                <Remsa x={CX + BB * 0.27} y={CY - BH / 2 + VAGG} vinkel={0} />
+                                            </g>
+                                        )}
+                                        {visaDelar && L0 >= 4 && <Pil x={X} y={Y} ex={1} ey={0} L={L0} col={COL.yttre} dx={-24} sw={3.6} />}
+                                        {visaDelar && LB >= 4 && <Pil x={X} y={Y} ex={bx} ey={by} L={LB} col={COL.ladd} dx={bx < 0 ? 24 : -24} sw={3.6} />}
+                                        {!dold && LE >= 4 && <Pil x={X} y={Y} ex={ex} ey={ey} L={LE} col={COL.falt} sw={6} />}
+                                        {!dold && (
+                                            <g transform={`translate(${klamp(X, 72, VBW - 72)} ${klamp(Y + (Y > VBH - 70 ? -42 : 42), 20, VBH - 20)})`} pointerEvents="none">
+                                                <rect x={E < 0.05 ? -40 : -68} y="-15" width={E < 0.05 ? 80 : 136} height="30" rx="7" fill="#f7f5ee" stroke={COL.falt} strokeWidth="1.3" />
+                                                <text y="7" textAnchor="middle" fontSize="20" fontWeight="600" fill={COL.falt}>𝔼 = {fmtE(E)}</text>
+                                            </g>
+                                        )}
+                                        <g className="tagbar" {...dra}>
+                                            <circle cx={X} cy={Y} r="28" fill="transparent" />
+                                            <circle cx={X} cy={Y} r="12" fill="#fffaf0" stroke={COL.falt} strokeWidth="3.5" />
+                                            {dold ? <text x={X} y={Y + 6} textAnchor="middle" fontSize="16" fontWeight="700" fill={COL.falt} pointerEvents="none">?</text> : <circle cx={X} cy={Y} r="3" fill={COL.falt} />}
+                                        </g>
+                                    </svg>
+                                    <div className="scene-hint">{dold ? 'Är fältet noll vid mätaren?' : 'Dra mätaren in i buren och ut igen.'}</div>
+                                    {sceneToggles()}
+                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {isFullscreen ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                            </svg>
+                                        ) : (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
+                                            </svg>
+                                        )}
                                     </button>
                                 </div>
+                                {!dold && <div className="glass-card rounded-xl p-4 mt-3" style={{ color: 'var(--lab-ink)' }}>
+                                    <div className="flbl mb-2">Vid mätaren, {lage.material === 'ingen' ? 'utan bur' : inne ? (metall ? 'inuti buren' : 'inuti lådan') : (metall ? 'utanför buren' : 'utanför lådan')}</div>
+                                    <div className="grid sm:grid-cols-3 gap-2" style={{ fontSize: 15 }}>
+                                        <div><div style={{ color: COL.yttre }}>Yttre fältet</div><strong style={{ color: COL.yttre }}>{fmtE(lage.E0)} {riktn(lage.E0, 0)}</strong></div>
+                                        <div><div style={{ color: COL.ladd }}>Fältet från buren</div><strong style={{ color: COL.ladd }}>{fmtE(B)} {riktn(bx, by)}</strong></div>
+                                        <div><div style={{ color: COL.falt }}>Tillsammans 𝔼</div><strong style={{ color: COL.falt }}>{fmtE(E)} {riktn(ex, ey)}</strong></div>
+                                    </div>
+                                </div>}
+                            </div>
 
-                                {step === 5 && (
-                                    <div className="flex gap-4 mt-2">
-                                        <label className="flex items-center gap-2 cursor-pointer">
-                                            <input
-                                                type="radio"
-                                                name="viewMode"
-                                                value="resultant"
-                                                checked={viewMode === 'resultant'}
-                                                onChange={() => setViewMode('resultant')}
-                                                className="accent-cyan-500"
-                                            />
-                                            <span className="text-slate-300 text-sm font-medium">Visa resulterande fält</span>
-                                        </label>
-                                        <label className="flex items-center gap-2 cursor-pointer">
-                                            <input
-                                                type="radio"
-                                                name="viewMode"
-                                                value="separate"
-                                                checked={viewMode === 'separate'}
-                                                onChange={() => setViewMode('separate')}
-                                                className="accent-cyan-500"
-                                            />
-                                            <span className="text-slate-300 text-sm font-medium">Visa separata fält</span>
-                                        </label>
-                                    </div>
-                                )}
+                            <div className="lg:w-1/3 order-2" style={{ color: 'var(--lab-ink)' }}>
+                                {!isFullscreen && !gissa && <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-2">Buren</div>
+                                    {materialKnappar()}{reglagen(false)}{spelaKnapp()}
+                                </div>}
+                                {!isFullscreen && !gissa && <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-2">Färdiga försök</div>{forsokKnappar()}
+                                </div>}
+                                {!isFullscreen && <div className="glass-card rounded-xl p-4 mb-3">
+                                    <div className="flbl mb-2">Gissa</div>{gissaRuta()}
+                                </div>}
                             </div>
-                        </div>
+                        </main>
 
-                        {/* Explanations */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="glass-card-light p-4 rounded-xl">
-                                <div className="flex items-start gap-3">
-                                    <div className="p-2 bg-amber-500/20 rounded-lg">
-                                        <span className="text-amber-400 text-xl font-bold">→</span>
-                                    </div>
-                                    <div>
-                                        <h3 className="text-slate-200 font-semibold mb-1">Yttre elektriskt fält</h3>
-                                        <p className="text-slate-400 text-sm">
-                                            Det yttre fältet verkar på de fria elektronerna i metallhöljet
-                                            och tvingar dem att röra sig mot ena sidan av buren.
-                                        </p>
-                                    </div>
+                        <div className="grid md:grid-cols-3 gap-4 mt-6">
+                            {[
+                                ['Elektronerna gör jobbet', 'Det yttre fältet drar elektronerna i metallen mot den positiva plattan. Den ena sidan av buren blir negativ och den andra positiv.'],
+                                ['Två fält som tar ut varandra', 'Laddningarna i buren skapar ett eget fält. Elektronerna slutar flytta sig först när det är lika starkt som det yttre fältet, men motsatt riktat. Då är fältet inuti noll.'],
+                                ['Laddningen sitter utanpå', 'Ladda buren och sätt på remsorna. De yttre remsorna lyfter och de inre hänger rakt ned. Överskottet av laddning sitter på utsidan.'],
+                            ].map(([h, t]) => (
+                                <div key={h} className="glass-card rounded-xl p-4">
+                                    <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>{h}</h3>
+                                    <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>{t}</p>
                                 </div>
-                            </div>
-                            <div className="glass-card-light p-4 rounded-xl">
-                                <div className="flex items-start gap-3">
-                                    <div className="p-2 bg-cyan-500/20 rounded-lg">
-                                        <span className="text-cyan-400 text-xl font-bold">←</span>
-                                    </div>
-                                    <div>
-                                        <h3 className="text-slate-200 font-semibold mb-1">Inducerat motfält</h3>
-                                        <p className="text-slate-400 text-sm">
-                                            Laddningsseparationen skapar ett eget fält i motsatt riktning
-                                            som exakt tar ut det yttre fältet inuti buren. Resultat: noll fält inne i buren!
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                            ))}
                         </div>
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>"Metallen stoppar fältet som en vägg stoppar vind."</strong> Nej. Det yttre fältet finns kvar inuti. Men laddningarna i buren skapar ett lika starkt fält åt motsatt håll, och summan blir noll.</li>
+                                <li><strong>"En låda av plast fungerar lika bra."</strong> Nej. I plast kan elektronerna inte flytta sig fritt. Välj plast och mät.</li>
+                                <li><strong>"Buren måste vara jordad."</strong> Nej. Fältet inuti är noll också när buren är laddad.</li>
+                            </ul>
+                        </details>
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Om modellen</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li>I verkligheten är elektronerna klara på en mycket kort tid, långt under en miljondels sekund. Här är förloppet kraftigt nedsaktat.</li>
+                                <li>Antalet laddningar i bilden är bara en symbol. I metallen finns ofattbart många fler, och bara en mycket liten del av dem behöver flytta sig.</li>
+                                <li>Buren är en tät låda som är lång på djupet. En bur av nät fungerar nästan lika bra, utom alldeles intill hålen.</li>
+                                <li>Plast påverkar egentligen fältet lite, men tar inte bort det. Det har vi bortsett från.</li>
+                                <li>Fältet mellan plattorna räknas som homogent. Pilarna ritas i en fast skala.</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
             );
-        }
+        };
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

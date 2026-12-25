@@ -34,11 +34,6 @@
 
   function reg(nr, fn) { HK.registrera('ov-fy2-1.3-u' + nr, fn); }
 
-  /* dividera bort en gemensam faktor: snett blått streck genom tecknet */
-  function stryk(T, F, x0, w, yb) {
-    T.line([x0 - 0.16 * F, yb + 0.32 * F],
-           [x0 + w + 0.16 * F, yb - 0.68 * F], BLUE);
-  }
   /* avrundningen fortsätter på insättningsraden så långt arket räcker,
    * annars på en ny rad som börjar med ≈ (pilzonen, se handskrift.js) */
   function avr(T, F, xIns, y, txt) {
@@ -603,9 +598,10 @@
   reg(6, function (cfg, F) {
     var T = physTools(F), padL = T.padL;
     var adv = 1.7 * F, bw = 292;
+    var vagg = !!cfg.vagg;
     var xE = 202.7, yB = 230, xL = 100, xR = 400, xTB = 250, xTV = 108;
     var yD = 300, yL = 332;
-    var ekvOp = V.mkEkvOp(T, false), multIn = V.mkMultIn(T),
+    var ekvOp = V.mkEkvOp(T, vagg), multIn = V.mkMultIn(T),
         samla = V.mkSamla(T);
 
     /* uppgiftens figur: står färdig från början, pennan ritar krafterna */
@@ -696,19 +692,15 @@
       [['Tyngdkrafterna är m·g, och']],
       [['hävarmarna tar jag ur figuren.']]
     ]));
-    var xg1 = padL + T.adv('m_V·');
-    var xg2 = padL + T.adv('m_V·g·(1,2-d)=m_B·');
-    var wg = T.adv('g') - 1.5;
-    T.str('m_V·g·(1,2-d)=m_B·g·(d-0,60)', padL, y);
+    var xw = T.str('m_V·g·(1,2-d)=m_B·g·(d-0,60)', padL, y);
     T.stepEnd();
 
     T.tanke(T.bubble(140, T.bubbleTop(y), bw, [
-      [['g finns som faktor i båda leden']],
-      [['och kan divideras bort.']]
+      [['g finns som faktor i båda leden.']],
+      [['Dividerar båda led med g.']]
     ]));
-    stryk(T, F, xg1, wg, y);
-    T.pause(260);
-    stryk(T, F, xg2, wg, y);
+    y = ekvOp(y, '/g', xw + 0.6 * F, 'm_V·g·(1,2-d)=m_B·g·(d-0,60)');
+    T.str('m_V·(1,2-d)=m_B·(d-0,60)', padL, y);
     T.stepEnd();
 
     y += adv + 1.4 * F;
@@ -751,6 +743,7 @@
       { fran: [xs.d0, xs.d1], till: [xs.e0, xs.e1], skriv: '2,4d', hojd: 24 },
       { fran: [xs.d0, xs.d1], till: [xs.f0, xs.f1], skriv: '-1,44', hojd: 34, dx: 4 }
     ]);
+    xw = xx;
     T.stepEnd();
 
     /* +1,2d i båda led: radens termer fångas för hopslagningen */
@@ -759,7 +752,7 @@
       [['Adderar 1,2d i båda led, så att']],
       [['d bara står i högerledet.']]
     ]));
-    y = ekvOp(y, '+1,2d', 0, function (yb) {
+    y = ekvOp(y, '+1,2d', xw + 0.9 * F, function (yb) {
       var g = segRad(T, padL, yb, [['1,44'], ['-1,2d'], ['+1,2d', 1],
                      ['='], ['2,4d'], ['-1,44'], ['+1,2d', 1]]);
       t.b0 = g[1][0]; t.b1 = g[1][1]; t.c0 = g[2][0]; t.c1 = g[2][1];
@@ -769,7 +762,8 @@
       [['−1,2d och +1,2d tar ut varandra.']],
       [['2,4d och 1,2d blir 3,6d.']]
     ]));
-    xx = samla(padL, y, [
+    if (vagg) xw = T.str('1,44=3,6d-1,44', padL, y);
+    else xw = samla(padL, y, [
       { skriv: '1,44' },
       { ringar: [[t.b0, t.b1, yOp], [t.c0, t.c1, yOp]], skriv: '' },
       { skriv: '=' },
@@ -785,7 +779,7 @@
       [['Adderar 1,44 i båda led, så att']],
       [['d-termen blir ensam.']]
     ]));
-    y = ekvOp(y, '+1,44', 0, function (yb) {
+    y = ekvOp(y, '+1,44', xw + 0.9 * F, function (yb) {
       var g = segRad(T, padL, yb, [['1,44'], ['+1,44', 1], ['=3,6d'],
                      ['-1,44'], ['+1,44', 1]]);
       t.a0 = g[0][0]; t.a1 = g[0][1]; t.b0 = g[1][0]; t.b1 = g[1][1];
@@ -795,7 +789,8 @@
       [['1,44 och 1,44 blir 2,88, och']],
       [['−1,44 och +1,44 tar ut varandra.']]
     ]));
-    samla(padL, y, [
+    if (vagg) xw = T.str('2,88=3,6d', padL, y);
+    else xw = samla(padL, y, [
       { ringar: [[t.a0, t.a1, yOp], [t.b0, t.b1, yOp]], skriv: '2,88' },
       { skriv: '=3,6d' },
       { ringar: [[t.c0, t.c1, yOp], [t.d0, t.d1, yOp]], skriv: '' }
@@ -806,7 +801,7 @@
       [['Delar båda led med 3,6 så att']],
       [['d blir ensam kvar.']]
     ]));
-    y = ekvOp(y, '/3,6', 0, '2,88=3,6d');
+    y = ekvOp(y, '/3,6', xw + 0.9 * F, '2,88=3,6d');
     T.str('0,80=d⟺d=0,80 m', padL, y);
     T.stepEnd();
 
@@ -819,6 +814,8 @@
     T.underline(T.str('Svar: 0,80 m', padL, y), y);
     T.stepEnd();
 
-    return slut(T, y);
+    var ut = slut(T, y);
+    ut.ekvval = 1;
+    return ut;
   });
 })();

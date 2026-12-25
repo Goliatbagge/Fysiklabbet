@@ -179,14 +179,14 @@
 
     y += adv + 0.6 * F;
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
-      [['De andra alternativen handlar']],
-      [['om andra lagar.']]
+      [['Jag prövar de andra']],
+      [['alternativen mot pucken.']]
     ]));
-    T.str('A: Newtons andra lag, F_R=m·a', padL, y, null, 0.62);
+    T.str('A: pucken glider utan drivande kraft', padL, y, null, 0.62);
     T.pause(200);
-    T.str('C: Newtons tredje lag', padL, y + 1.0 * F, null, 0.62);
+    T.str('C: den stannar bara om något bromsar', padL, y + 1.0 * F, null, 0.62);
     T.pause(200);
-    T.str('D: gravitationslagen', padL, y + 2.0 * F, null, 0.62);
+    T.str('D: säger inget om noll kraft', padL, y + 2.0 * F, null, 0.62);
     T.stepEnd();
 
     y += 2.0 * F + adv + 0.6 * F;
@@ -294,7 +294,7 @@
     T.lbl('v', x1 + 20, yT + 34, BLUE);
     T.pause(150);
     T.arrow([x0, yG - 3], [x0 - 40, yG - 3], BLUE);
-    T.lbl('F_f', x0 - 70, yG - 14, BLUE);
+    T.lbl('F_b_r_o_m_s', x0 - 78, yG - 16, BLUE);
     T.stepEnd();
 
     var y = 420;
@@ -318,7 +318,7 @@
     ]));
     T.str('A: ingen kraft framåt finns', padL, y, null, 0.62);
     T.pause(200);
-    T.str('B: motkraften verkar på vägen', padL, y + 1.0 * F, null, 0.62);
+    T.str('B: bromskraften pekar bakåt', padL, y + 1.0 * F, null, 0.62);
     T.pause(200);
     T.str('C: tyngdkraften pekar alltid nedåt', padL, y + 2.0 * F, null, 0.62);
     T.stepEnd();
@@ -894,7 +894,7 @@
     T.tanke(T.bubble(120, T.bubbleTop(y - adv), bw, [
       [['Repet drar nästan sex gånger så']],
       [['hårt som föraren trycker. Därför']],
-      [['fungerar knepet. Rimligt!']]
+      [['fungerar metoden. Rimligt!']]
     ]));
     T.underline(T.str('Svar: 1,7 kN', padL, y), y);
     T.stepEnd();

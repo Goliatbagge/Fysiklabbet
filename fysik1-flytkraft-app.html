@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flyta eller sjunka — Fysiklabbet</title>
-    <meta name="description" content="Dra föremål från labbänken ner i akvariet, läs flytkartan och gissa om de flyter, svävar eller sjunker — Arkimedes princip i praktiken.">
+    <meta name="description" content="Lägg olika föremål i ett akvarium. Räkna ut densiteten och gissa om föremålet flyter, svävar eller sjunker.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-flytkraft-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Flyta eller sjunka — Fysik nivå 1">
-    <meta property="og:description" content="Dra föremål från labbänken ner i akvariet, läs flytkartan och gissa om de flyter, svävar eller sjunker — Arkimedes princip i praktiken.">
+    <meta property="og:description" content="Lägg olika föremål i ett akvarium. Räkna ut densiteten och gissa om föremålet flyter, svävar eller sjunker.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-flytkraft-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Flyta eller sjunka — Fysik nivå 1">
-    <meta name="twitter:description" content="Dra föremål från labbänken ner i akvariet, läs flytkartan och gissa om de flyter, svävar eller sjunker — Arkimedes princip i praktiken.">
+    <meta name="twitter:description" content="Lägg olika föremål i ett akvarium. Räkna ut densiteten och gissa om föremålet flyter, svävar eller sjunker.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -35,6 +35,12 @@
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
         .dark-container { background: transparent; }
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        .rn-under { display: grid; gap: 16px; align-items: start; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; } .rn-under.tva { grid-template-columns: 1fr 1fr; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .glass-card {
             background: var(--lab-bg, #f3eee4);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
@@ -87,7 +93,15 @@
 
         /* ── Scen ─────────────────────────────────────────────────── */
         .scene-wrap { user-select: none; -webkit-user-select: none; }
-        .scene-wrap > svg { width: 100%; height: auto; display: block; touch-action: none; }
+        .scene-wrap > svg { width: 100%; height: auto; display: block; touch-action: pan-y; }
+        .diagram-smal { display: block; width: 100%; max-height: 360px; margin-top: 10px;
+            background: rgba(246,242,234,0.7); border: 1px solid var(--lab-line, rgba(15,22,32,0.14)); border-radius: 6px; }
+        .scene-toggles .diagram-smal { margin-top: 0; }
+        /* Mobil: formeln står alltid på en rad */
+        @media (max-width: 600px) {
+            .fkort { flex-wrap: nowrap !important; gap: 6px !important; }
+            .fkort .text-xs { font-size: 10px !important; letter-spacing: 0.02em !important; line-height: 1.25; max-width: 86px; }
+        }
         body.lab-sim .scene-wrap:fullscreen {
             display: flex !important; align-items: center; justify-content: center;
         }
@@ -271,6 +285,7 @@
         const POOL_AREA = (TANK_R - TANK_L) * POOL_DEPTH;   // bottenarea (m²)
         const WATER_V0 = 0.085;              // vätskevolym utan föremål (m³) = 85 L
         const SCENE_W_M = VB_W / PX;
+        const SMAL_X0 = 166, SMAL_X1 = 692;  // den del av scenen som visas på mobilen
         const HANG_X = 499 / PX;             // stativets upphängningspunkt (m)
         // Jämförelse av två föremål: båda hänger i stativet ovanför vätskan
         // tills eleven klickar Släpp. Med 10 L var (128 px breda) blir det
@@ -298,7 +313,7 @@
             { id: 'bensin',      name: 'Bensin',      rho: 700,   fill: 'rgba(224,187,110,0.42)', line: '#c19a45', drop: '#d3ab5e', drag: 0.8 },
             { id: 'olja',        name: 'Matolja',     rho: 920,   fill: 'rgba(202,186,84,0.48)',  line: '#a89a38', drop: '#bfae4e', drag: 2.5 },
             { id: 'vatten',      name: 'Vatten',      rho: 998,   fill: 'rgba(127,180,212,0.45)', line: '#5b86a8', drop: '#7fb4d4', drag: 1 },
-            { id: 'saltvatten',  name: 'Saltvatten',  rho: 1025,  fill: 'rgba(104,158,199,0.52)', line: '#4d7799', drop: '#6f9fc4', drag: 1.1 },
+            { id: 'saltvatten',  name: 'Saltvatten',  rho: 1028,  fill: 'rgba(104,158,199,0.52)', line: '#4d7799', drop: '#6f9fc4', drag: 1.1 },
             { id: 'honung',      name: 'Honung',      rho: 1420,  fill: 'rgba(209,152,44,0.62)',  line: '#9c711f', drop: '#c08c2a', drag: 16 },
             { id: 'kvicksilver', name: 'Kvicksilver', rho: 13546, fill: 'rgba(158,164,172,0.93)', line: '#6d747d', drop: '#9ea4ac', drag: 2.5 },
         ];
@@ -317,10 +332,10 @@
         const CUSTOM_STYLE = { fill: '#bb8f9c', edge: '#8a5f6d' };
         const MYSTERY_STYLE = { fill: '#ccd3d9', edge: '#8f99a4' };
 
-        // Kraftfärger — samma som teorigenomgångens figurer (fy1-5.5)
-        const COL_FL = '#d12f2f';   // lyftkraft
-        const COL_FG = '#6d4ca8';   // tyngdkraft
-        const COL_FN = '#2f9e44';   // normalkraft
+        // Kraftfärger — samma som i genomgångarnas figurer
+        const COL_FL = '#7c3aed';   // lyftkraft
+        const COL_FG = '#c0392b';   // tyngdkraft
+        const COL_FN = '#0b7f75';   // normalkraft
         const COL_OK = '#2f7d46';   // "flyter"/rätt svar
         const INK = '#0f1620';
         const INK_SOFT = '#3a4151';
@@ -395,9 +410,9 @@
                             if (!name) onChange({ ...obj, mat: null });
                             else onChange({ ...obj, mat: name, rho: MATERIALS.find(m => m.name === name).rho });
                         }}>
-                        <option value="">Eget material — välj densitet</option>
+                        <option value="">Eget material (välj densitet)</option>
                         {MATERIALS.map(m => (
-                            <option key={m.name} value={m.name}>{window.I18N ? I18N.t(m.name) : m.name} —{formatNum(m.rho)}{' '}kg/m³</option>
+                            <option key={m.name} value={m.name}>{window.I18N ? I18N.t(m.name) : m.name}, {formatNum(m.rho)}{' '}kg/m³</option>
                         ))}
                     </select>
                     <MiniSlider label={<span>Volym <em>V</em></span>} value={obj.V} min={1} max={10} step={0.25} unit="L"
@@ -415,21 +430,28 @@
         };
 
         // Skalenlig kraftpil: linjen slutar vid pilhuvudets BAS, butt-ändar.
-        function ForceArrow({ xPx, fromPy, lenPy, dir, color, sub, value, showValue, dot }) {
+        function ForceArrow({ xPx, fromPy, lenPy, dir, color, sub, value, showValue, dot, side = 1, fs = 14.5, fsSub = 10.5, xMax, yMax }) {
             if (lenPy < 3) return null;
             const HEAD = Math.max(9, Math.min(13, lenPy * 0.5));
             const HALF = HEAD * 0.62;
             const tipPy = fromPy + dir * lenPy;
             const basePy = tipPy - dir * HEAD;
-            const labelPy = tipPy + dir * 14 + (dir > 0 ? 4 : 0);
+            const labelPy0 = tipPy + dir * 14 + (dir > 0 ? 4 : 0);
+            const lblW = (18 + (showValue ? (fmtForce(value).length + 5) * 8 : 0)) * fs / 14.5;
+            // På mobilen hålls etiketten kvar i den beskurna scenen
+            const labelPy = yMax ? Math.min(labelPy0, yMax) : labelPy0;
+            const dx = labelPy < labelPy0 ? 13 : 8;
+            if (xMax && side > 0 && xPx + dx + lblW > xMax) side = -1;
             return (
                 <g>
                     {dot && <circle cx={xPx} cy={fromPy} r="2.6" fill={color} />}
                     <line x1={xPx} y1={fromPy} x2={xPx} y2={basePy} stroke={color} strokeWidth="3.4" strokeLinecap="butt" />
                     <polygon points={`${xPx - HALF},${basePy} ${xPx},${tipPy} ${xPx + HALF},${basePy}`} fill={color} />
-                    <text x={xPx + 8} y={labelPy} textAnchor="start" fontSize="14.5" fill={color}>
+                    {/* papper bakom etiketten, så att den går att läsa mot föremålet */}
+                    <rect x={side > 0 ? xPx + dx - 3 : xPx - dx + 3 - lblW - 4} y={labelPy - fs + 0.5} width={lblW + 4} height={fs + 5.5} rx="3" fill="rgba(246,242,234,0.86)" />
+                    <text x={xPx + side * dx} y={labelPy} textAnchor={side > 0 ? 'start' : 'end'} fontSize={fs} fill={color}>
                         <tspan fontStyle="italic">F</tspan>
-                        <tspan fontSize="10.5" dy="3">{sub}</tspan>
+                        <tspan fontSize={fsSub} dy="3">{sub}</tspan>
                         {showValue && <tspan dy="-3">{' = ' + fmtForce(value) + ' N'}</tspan>}
                     </text>
                 </g>
@@ -554,6 +576,15 @@
             const [showFN, setShowFN] = useState(false);
             const [showValues, setShowValues] = useState(false);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            // Mobil: scenen beskärs till det viktiga och texten görs större
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
+            const fz = (bred, mobil) => (smal ? mobil : bred);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [hangKey, setHangKey] = useState(0);   // ökas av färdiga försök → häng upp igen
             const [, setTick] = useState(0);
@@ -601,7 +632,7 @@
                     const hangY = (BENCH_PY - HANG_TOP_PY) / PX - bh;
                     return {
                         id: cfg.id, V: cfg.V, m: cfg.m,
-                        x: hanging ? (jamfor ? HANG_AB[cfg.id] : HANG_X) : (cfg.id === 'A' ? 0.50 : 1.68),
+                        x: hanging ? (jamfor ? HANG_AB[cfg.id] : HANG_X) : (cfg.id === 'A' ? (window.matchMedia('(max-width: 600px)').matches ? 0.55 : 0.50) : 1.68),
                         y: hanging ? hangY + bh / 2 : bh / 2, vy: 0,
                         grabbed: false, resting: !hanging, held: hanging,
                     };
@@ -846,13 +877,15 @@
                 let nx = p.x - d.dx;
                 let ny = p.y - d.dy;
                 // Klipp mot scenen (föremålets topp ska rymmas i bilden)
-                nx = Math.max(bw / 2 + 0.01, Math.min(SCENE_W_M - bw / 2 - 0.01, nx));
-                const topMax = (BENCH_PY - 12) / PX;
+                const [x0, x1] = smal ? [SMAL_X0 / PX, SMAL_X1 / PX] : [0, SCENE_W_M];
+                nx = Math.max(x0 + bw / 2 + 0.01, Math.min(x1 - bw / 2 - 0.01, nx));
+                const topMax = (BENCH_PY - (smal ? 140 : 12)) / PX;
                 ny = Math.min(ny, topMax - bh / 2 + 0.02);
                 // Under glaskanten → antingen i akvariet (innanför glaset)
                 // eller utanför på bänken
                 if (ny - bh / 2 < RIM_M - 0.005) {
-                    if (nx > TANK_L - 0.02 && nx < TANK_R + 0.02) {
+                    // (på mobilen finns ingen bänk till höger om akvariet)
+                    if (nx > TANK_L - 0.02 && (smal || nx < TANK_R + 0.02)) {
                         nx = Math.max(TANK_L + bw / 2 + 0.004, Math.min(TANK_R - bw / 2 - 0.004, nx));
                         ny = Math.max(FLOOR_M + bh / 2, ny);
                     } else {
@@ -915,6 +948,7 @@
                 const yy = hPy + Math.sin(x * 0.05 + time * 1.9) * 1.1 + Math.sin(x * 0.021 - time * 1.2) * 0.8;
                 surfPts.push(`${x},${yy.toFixed(1)}`);
             }
+            surfPts.push(`650,${(hPy + Math.sin(32.5 + time * 1.9) * 1.1 + Math.sin(13.65 - time * 1.2) * 0.8).toFixed(1)}`);
             const surfLine = 'M ' + surfPts.join(' L ');
             const fluidPath = surfLine + ` L 650,511 L 340,511 Z`;
 
@@ -941,19 +975,19 @@
                 }
                 return (
                     <g pointerEvents="none">
-                        <text x="95" y="150" textAnchor="middle" fontSize="11" fontWeight="600"
+                        <text x="95" y="150" textAnchor="middle" fontSize={fz(11, 13)} fontWeight="600"
                             letterSpacing="0.08em" fill={INK_SOFT}>FLYTKARTAN</text>
-                        <text x="95" y="164" textAnchor="middle" fontSize="9.5" fill={INK_MUTED}>
-                            <tspan fontStyle="italic">ρ</tspan> i kg/m³ — tätare nedåt</text>
+                        <text x="95" y={fz(165, 166)} textAnchor="middle" fontSize={fz(11, 13)} fill={INK_SOFT}>
+                            <tspan fontStyle="italic">ρ</tspan> i kg/m³, högre nedåt</text>
                         {/* skalstreck */}
                         {ticks.map(v => (
                             <g key={'t' + v}>
                                 <line x1={railX - 6} y1={pyOf(v)} x2={railX + 6} y2={pyOf(v)}
                                     stroke="rgba(15,22,32,0.45)" strokeWidth="1.2" />
                                 {/* siffran döljs om vätskans linje går genom den */}
-                                {Math.abs(pyOf(v) - fluidPyLine) > 11 && (
-                                    <text x={railX - 12} y={pyOf(v) + 3.5} textAnchor="end" fontSize="10"
-                                        fill={INK_MUTED}>{formatNum(v)}</text>
+                                {(pyOf(v) - fluidPyLine > 11 || pyOf(v) - fluidPyLine < -24) && (
+                                    <text x={railX - 12} y={pyOf(v) + 3.5} textAnchor="end" fontSize="12"
+                                        fill={INK_SOFT}>{formatNum(v)}</text>
                                 )}
                             </g>
                         ))}
@@ -963,17 +997,17 @@
                         {/* vätskans linje */}
                         <line x1="62" y1={fluidPyLine} x2="154" y2={fluidPyLine}
                             stroke={fluid.line} strokeWidth="2.6" strokeLinecap="butt" />
-                        <text x="42" y={fluidPyLine - 6} textAnchor="start" fontSize="10.5" fontWeight="600" fill={INK_SOFT}>
+                        <text x="42" y={fluidPyLine - 6} textAnchor="start" fontSize="12.5" fontWeight="600" fill={INK_SOFT}>
                             {fluid.name}
                         </text>
                         {/* zonetiketter: ovanför linjen flyter man, under sjunker man */}
                         {fluidPyLine - topPy > 40 && (
-                            <text x="152" y={(topPy + fluidPyLine) / 2 + 3} textAnchor="end" fontSize="10"
-                                fontStyle="italic" fill={INK_MUTED}>flyter</text>
+                            <text x="131" y={(topPy + fluidPyLine) / 2 + 3} textAnchor="start" fontSize="12"
+                                fill={INK_SOFT}>flyter</text>
                         )}
                         {botPy - fluidPyLine > 40 && (
-                            <text x="152" y={(fluidPyLine + botPy) / 2 + 3} textAnchor="end" fontSize="10"
-                                fontStyle="italic" fill={INK_MUTED}>sjunker</text>
+                            <text x="131" y={(fluidPyLine + botPy) / 2 + 3} textAnchor="start" fontSize="12"
+                                fill={INK_SOFT}>sjunker</text>
                         )}
                         {/* föremålens markörer */}
                         {markers.map(({ py, mx, d }) => {
@@ -983,7 +1017,7 @@
                                     <rect x={mx - 7.5} y={py - 7.5} width="15" height="15" rx="3"
                                         fill={st.fill} stroke={st.edge} strokeWidth="1.4" />
                                     {w.blocks.length > 1 && (
-                                        <text x={mx} y={py + 3.5} textAnchor="middle" fontSize="10"
+                                        <text x={mx} y={py + fz(3.5, 4.4)} textAnchor="middle" fontSize={fz(10, 12.5)}
                                             fontWeight="600" fill={INK}>{d.b.id}</text>
                                     )}
                                 </g>
@@ -994,7 +1028,7 @@
             };
 
             const renderScene = () => (
-                <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} viewBox={smal ? `${SMAL_X0} 130 ${SMAL_X1 - SMAL_X0} 484` : `0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet"
                     role="img" aria-label="Akvarium på en labbänk med föremål som kan dras, släppas och tryckas ner i vätskan; till vänster en flytkarta som jämför densiteter">
                     <defs>
                         <clipPath id="tankClip">
@@ -1011,7 +1045,7 @@
                     </g>
 
                     {/* Flytkartan (bakom föremålen) */}
-                    {renderFloatMap()}
+                    {!smal && renderFloatMap()}
 
                     {/* Labbstativ (Gissa-läget och jämförelsen av två föremål) */}
                     {(mode === 'gissa' || jamfor) && (() => {
@@ -1019,9 +1053,9 @@
                         const armL = hooks[0] - 4;
                         return (
                             <g pointerEvents="none">
-                                <rect x="700" y="508" width="100" height="12" rx="2" fill="#b8bfc7" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
-                                <rect x="746" y="150" width="8" height="358" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
-                                <rect x={armL} y="160" width={750 - armL} height="8" rx="3" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                                <rect x={fz(700, 666)} y="508" width={fz(100, 40)} height="12" rx="2" fill="#b8bfc7" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                                <rect x={fz(746, 672)} y="150" width="8" height="358" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
+                                <rect x={armL} y="160" width={fz(750, 680) - armL} height="8" rx="3" fill="#9aa2ab" stroke="rgba(15,22,32,0.5)" strokeWidth="1.2" />
                                 {hooks.map(hx => (
                                     <rect key={'hook' + hx} x={hx - 6} y="160" width="12" height="14" rx="2" fill="#6a7076" stroke="rgba(15,22,32,0.5)" strokeWidth="1" />
                                 ))}
@@ -1047,7 +1081,7 @@
                     {w.blocks.map(b => (
                         <g key={'blk' + b.id}
                             onPointerDown={onBlockDown(b)} onPointerMove={onBlockMove(b)}
-                            onPointerUp={onBlockUp(b)} onPointerCancel={onBlockUp(b)}>
+                            onPointerUp={onBlockUp(b)} onPointerCancel={onBlockUp(b)} style={{ touchAction: 'none' }}>
                             <BlockShape b={b} style={blockStyle(b)} />
                         </g>
                     ))}
@@ -1096,15 +1130,15 @@
                     {/* Vattennivå-avläsning i liter, till vänster om akvariet */}
                     <g pointerEvents="none">
                         <polygon points={`329,${hPy} 318,${hPy - 5} 318,${hPy + 5}`} fill="#0f1620" opacity="0.75" />
-                        <Chip xPx={280} yPy={hPy} text={formatNum(totalLiters, 1) + ' L'} size={12} bold />
+                        <Chip xPx={280} yPy={hPy} text={formatNum(totalLiters, 1) + ' L'} size={fz(12, 16.5)} bold />
                     </g>
 
                     {/* Facit-chip i Gissa-läget */}
                     {mode === 'gissa' && gissa.phase === 'svar' && blockData[0] && (
-                        <Chip xPx={495} yPy={218} bold size={12.5}
+                        <Chip xPx={495} yPy={fz(218, 214)} bold size={fz(12.5, 16.5)}
                             color={gissa.guess === blockData[0].status ? COL_OK : '#c8324a'}
-                            text={(gissa.guess === blockData[0].status ? 'Rätt gissat' : 'Fel gissat') +
-                                ' — föremålet ' + blockData[0].status.toLowerCase()} />
+                            text={(gissa.guess === blockData[0].status ? 'Rätt gissat, ' : 'Fel gissat, ') +
+                                'föremålet ' + blockData[0].status.toLowerCase()} />
                     )}
 
                     {/* Kraftpilar + föremålsetiketter (överst) */}
@@ -1120,21 +1154,21 @@
                             <g key={'lbl' + b.id} pointerEvents="none">
                                 {!hanger && showFL && FL > 0.5 && (
                                     <ForceArrow xPx={cx} fromPy={cy} lenPy={FL * sc} dir={-1}
-                                        color={COL_FL} sub="L" value={FL} showValue={showValues} />
+                                        color={COL_FL} sub="L" value={FL} showValue={showValues} side={-1} fs={fz(14.5, 17)} fsSub={fz(10.5, 16)} {...(smal ? { xMax: SMAL_X1 - 2, yMax: 594 } : {})} />
                                 )}
                                 {!hanger && showFG && (
                                     <ForceArrow xPx={cx} fromPy={cy} lenPy={FG * sc} dir={1}
-                                        color={COL_FG} sub="G" value={FG} showValue={showValues} dot />
+                                        color={COL_FG} sub="G" value={FG} showValue={showValues} dot fs={fz(14.5, 17)} fsSub={fz(10.5, 16)} {...(smal ? { xMax: SMAL_X1 - 2, yMax: 594 } : {})} />
                                 )}
                                 {!hanger && showFN && FN > 0.5 && (
                                     <ForceArrow xPx={cx + sp * 0.28} fromPy={cy + hp / 2} lenPy={FN * sc} dir={-1}
-                                        color={COL_FN} sub="N" value={FN} showValue={showValues} />
+                                        color={COL_FN} sub="N" value={FN} showValue={showValues} fs={fz(14.5, 17)} fsSub={fz(10.5, 16)} {...(smal ? { xMax: SMAL_X1 - 2, yMax: 594 } : {})} />
                                 )}
                                 {/* Föremålsbokstav */}
                                 {w.blocks.length > 1 && (
                                     <g>
-                                        <rect x={cx - sp / 2 + 3} y={cy - hp / 2 + 3} width="16" height="16" rx="3" fill="#0f1620" opacity="0.85" />
-                                        <text x={cx - sp / 2 + 11} y={cy - hp / 2 + 15} textAnchor="middle" fontSize="11"
+                                        <rect x={cx + sp / 2 - fz(19, 23)} y={cy - hp / 2 + 3} width={fz(16, 20)} height={fz(16, 20)} rx="3" fill="#0f1620" opacity="0.85" />
+                                        <text x={cx + sp / 2 - fz(11, 13)} y={cy - hp / 2 + fz(15, 19)} textAnchor="middle" fontSize={fz(11, 16.5)}
                                             fontWeight="600" fill="#f3eee4">{b.id}</text>
                                     </g>
                                 )}
@@ -1142,9 +1176,9 @@
                                     // Chip helt till vänster om kraftpilarnas mittlinje
                                     // (högerkant 10 px från centrum — pilspetsen är ~8 px
                                     // bred) så att F_G/F_L:s fulla längd alltid syns
-                                    const txt = fmtSmart(b.m, 2) + ' kg';
-                                    const cw = txt.length * 11 * 0.58 + 12;
-                                    return <Chip xPx={cx - 10 - cw / 2} yPy={cy + hp / 2 - 11} text={txt} size={11} />;
+                                    const txt = fmtSmart(b.m, smal && b.m >= 10 ? 1 : 2) + ' kg';
+                                    const cw = txt.length * fz(11, 16.5) * 0.58 + 12;
+                                    return <Chip xPx={cx - 10 - cw / 2} yPy={cy + hp / 2 - fz(11, 13.5)} text={txt} size={fz(11, 16.5)} />;
                                 })()}
                             </g>
                         );
@@ -1155,9 +1189,9 @@
                         const sp = dims(b.V).bw * PX;
                         const cx = toPx(b.x);
                         const cy = toPy(b.y);
-                        const txt = fmtSmart(b.m, 2) + ' kg';
-                        const cw = txt.length * 11 * 0.58 + 12;
-                        return <Chip key={'hm' + b.id} xPx={cx - sp / 2 - cw / 2 - 8} yPy={cy} text={txt} size={11} />;
+                        const txt = fmtSmart(b.m, smal && b.m >= 10 ? 1 : 2) + ' kg';
+                        const cw = txt.length * fz(11, 16.5) * 0.58 + 12;
+                        return <Chip key={'hm' + b.id} xPx={cx - sp / 2 - cw / 2 - 8} yPy={cy} text={txt} size={fz(11, 16.5)} />;
                     })}
                 </svg>
             );
@@ -1166,17 +1200,17 @@
             const fluidSelect = (extraProps) => (
                 <select value={fluidId} onChange={(e) => setFluidId(e.target.value)} {...(extraProps || {})}>
                     {FLUIDS.map(f => (
-                        <option key={f.id} value={f.id}>{window.I18N ? I18N.t(f.name) : f.name} —{formatNum(f.rho)}{' '}kg/m³</option>
+                        <option key={f.id} value={f.id}>{window.I18N ? I18N.t(f.name) : f.name}, {formatNum(f.rho)}{' '}kg/m³</option>
                     ))}
                 </select>
             );
 
             const PRESETS = [
-                { name: 'Samma volym', desc: 'trä och järn, 5 L var — olika massa',
+                { name: 'Samma volym', desc: 'trä och järn, 5 L av varje',
                   a: { mat: 'Trä (furu)', rho: 500, V: 5 }, b: { mat: 'Järn', rho: 7870, V: 5 } },
-                { name: 'Samma massa', desc: 'båda väger 3 kg — olika volym',
+                { name: 'Samma massa', desc: 'båda väger 3 kg, men volymen är olika',
                   a: { mat: null, rho: 600, V: 5 }, b: { mat: null, rho: 1500, V: 2 } },
-                { name: 'Samma densitet', desc: 'trä i två storlekar — flyter lika djupt',
+                { name: 'Samma densitet', desc: 'trä i två storlekar',
                   a: { mat: 'Trä (furu)', rho: 500, V: 2 }, b: { mat: 'Trä (furu)', rho: 500, V: 8 } },
             ];
             const applyPreset = (p) => { setObjA({ ...p.a }); setObjB({ ...p.b }); setTwoObjects(true); setHangKey(k => k + 1); };
@@ -1226,7 +1260,7 @@
                             </div>
                             <div className="text-sm" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 Vätskan är <strong>{fluid.name.toLowerCase()}</strong> ({formatNum(fluid.rho)}{' '}kg/m³).
-                                Beräkna föremålets densitet och jämför!
+                                Räkna ut föremålets densitet och jämför!
                             </div>
                             {gissa.phase === 'gissa' ? (
                                 <div className="flex gap-2">
@@ -1237,19 +1271,19 @@
                             ) : (
                                 <React.Fragment>
                                     <div className="text-sm font-semibold" style={{ color: gissaOk ? COL_OK : 'var(--lab-accent, #c8324a)' }}>
-                                        {gissaOk ? 'Rätt!' : 'Inte riktigt — du gissade "' + gissa.guess + '".'}
+                                        {gissaOk ? 'Rätt!' : 'Inte riktigt. Du gissade "' + gissa.guess + '".'}
                                     </div>
                                     <div className="text-sm" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
-                                        <em>ρ</em> = <em>m</em>{' '}/{' '}<em>V</em> = {formatNum(gissaRho)}{' '}kg/m³
+                                        Densiteten är {formatNum(gissaRho)}{' '}kg/m³
                                         {' '}{gissaActual === 'Flyter' ? '< ' : (gissaActual === 'Sjunker' ? '> ' : '≈ ')}
-                                        {formatNum(fluid.rho)}{' '}kg/m³ — föremålet {gissaActual.toLowerCase()}.
+                                        {formatNum(fluid.rho)}{' '}kg/m³. Föremålet {gissaActual.toLowerCase()}.
                                         Dra gärna i det och känn efter!
                                     </div>
                                     <button type="button" className="guess-btn" onClick={nextChallenge}>Nästa föremål</button>
                                 </React.Fragment>
                             )}
                             <div className="text-xs" style={{ color: 'var(--lab-ink-muted, #8a8579)' }}>
-                                Rätt: {gissa.right} av {gissa.total}{gissa.streak >= 2 ? (window.I18N ? I18N.t(' — svit: {n}', { n: gissa.streak }) : ' — svit: ' + gissa.streak) : ''}
+                                Rätt: {gissa.right} av {gissa.total}{gissa.streak >= 2 ? (window.I18N ? I18N.t(', {n} i rad', { n: gissa.streak }) : ', ' + gissa.streak + ' i rad') : ''}
                             </div>
                         </React.Fragment>
                     )}
@@ -1258,11 +1292,71 @@
 
             const statusColor = (st) => st === 'Flyter' ? COL_OK : (st === 'Sjunker' ? 'var(--lab-accent, #c8324a)' : '#8a6d1f');
 
+            // Avläsningarna: i sidopanelen, men under scenen när två föremål jämförs
+            const avlasningar = (
+                    <div className="p-4 glass-card" style={{ borderRadius: '6px' }}>
+                        <div className="text-sm font-semibold uppercase tracking-wide mb-2" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Avläsningar</div>
+                        <table className="readout-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    {blockData.map(d => <th key={d.b.id}>{w.blocks.length > 1 ? 'Föremål ' + d.b.id : 'Föremålet'}</th>)}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Massa <em>m</em></td>
+                                    {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.b.m, 2)}{' '}kg</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Volym <em>V</em></td>
+                                    {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.b.V * 1000, 2)}{' '}L</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Densitet <em>ρ</em></td>
+                                    {blockData.map(d => <td key={d.b.id}>{masked ? '?' : formatNum(d.rho) + ' kg/m³'}</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Tyngdkraft <em>F</em><sub>G</sub></td>
+                                    {blockData.map(d => <td key={d.b.id}>{fmtForce(d.FG)}{' '}N</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Lyftkraft <em>F</em><sub>L</sub></td>
+                                    {blockData.map(d => <td key={d.b.id}>{fmtForce(d.FL)}{' '}N</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Under ytan</td>
+                                    {blockData.map(d => <td key={d.b.id}>{formatNum(d.pct, 0)}{' '}%</td>)}
+                                </tr>
+                                <tr>
+                                    <td>Undanträngd volym</td>
+                                    {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.subV * 1000, 2)}{' '}L</td>)}
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    {blockData.map(d => (
+                                        <td key={d.b.id} style={{ color: masked ? 'var(--lab-ink-muted, #8a8579)' : statusColor(d.status), fontWeight: 600 }}>{masked ? '?' : d.status}</td>
+                                    ))}
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+            );
+
+            // På mobilen står diagrammet i en egen bild under scenen. I helskärm
+            // ligger det överst i verktygen, som dockas under scenen.
+            const diagramSmal = smal && (
+                <svg className="diagram-smal" viewBox="-20 132 250 388" preserveAspectRatio="xMidYMid meet"
+                    role="img" aria-label="Flytkartan: en skala med densiteter, där vätskan och föremålen är markerade.">
+                    {renderFloatMap()}
+                </svg>
+            );
+
             return (
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-8 pt-4 font-sans" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto">
                         <div className="breadcrumb mb-6">
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Flyta eller sjunka
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.5">Fysik nivå 1</a> / Flyta eller sjunka
                         </div>
                     </div>
 
@@ -1272,7 +1366,7 @@
                                 Flyta eller sjunka?
                             </h1>
                             {/* Formelkort: F_L = ρ · g · V med ord-etiketter */}
-                            <div className="mt-3 flex items-end gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
+                            <div className="fkort mt-3 flex items-end gap-3 flex-wrap" style={{ fontFamily: 'Poppins, sans-serif', color: 'var(--lab-ink, #0f1620)' }}>
                                 <div style={{ textAlign: 'center' }}>
                                     <div className="text-xs font-semibold mb-1" style={{ color: 'var(--lab-ink-muted, #8a8579)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Lyftkraft</div>
                                     <div className="text-2xl font-bold"><em>F</em><sub className="text-base">L</sub></div>
@@ -1294,11 +1388,9 @@
                                 </div>
                             </div>
                             <p className="mt-2" style={{ color: 'var(--lab-ink-soft, #3a4151)' }}>
-                                Dra föremålen från bänken ner i akvariet — släpp, tryck ner mot botten eller
-                                lyft upp dem igen. Jämför du två föremål hänger de i stativet ovanför vätskan
-                                tills du klickar Släpp, så att de släpps samtidigt. Flytkartan till vänster visar
-                                varför det blir som det blir, och i Gissa-läget förutsäger du resultatet innan
-                                föremålet släpps.
+                                Dra föremålet från bänken till akvariet och släpp det. Flyter, svävar eller sjunker det?
+                                Tryck också ned det under ytan och se hur lyftkraften ändras. Byt till läget Gissa
+                                när du vill testa om du kan förutsäga vad som händer.
                             </p>
                         </div>
 
@@ -1346,9 +1438,9 @@
                         </div>
                     </header>
 
-                    <main className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-6">
+                    <main className="max-w-6xl mx-auto sim-rutnat">
                         {/* Scen */}
-                        <div className="flex-grow lg:w-2/3 order-1">
+                        <div className="rn-scen">
                             <div className="glass-card rounded-2xl overflow-hidden">
                                 <div className="scene-wrap relative" data-theme="ljusPapper" ref={sceneWrapRef}
                                     style={{ backgroundImage: 'linear-gradient(rgba(200, 50, 74, 0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(200, 50, 74, 0.13) 1px, transparent 1px)', backgroundSize: '20px 20px' }}>
@@ -1390,6 +1482,7 @@
                                                 <path d="M6 12h12" />
                                             </svg>
                                         </button>
+                                        {smal && isFullscreen && diagramSmal}
                                         {isFullscreen && (
                                             <React.Fragment>
                                                 <div className="st-title">Läge</div>
@@ -1444,83 +1537,35 @@
                                 </div>
                             </div>
 
-                            {/* Förklaring under scenen */}
-                            <div className="mt-6 p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
+                            {smal && !isFullscreen && diagramSmal}
+                        </div>
+
+                        {/* Förklaring under scenen (efter panelen på smal skärm) */}
+                        <div className={'rn-under' + (jamfor ? ' tva' : '')} style={{ order: 3 }}>
+                            {jamfor && avlasningar}
+                            <div className="p-4 text-sm glass-card" style={{ borderRadius: '6px', color: 'var(--lab-ink-soft, #3a4151)' }}>
                                 <div className="font-semibold mb-2" style={{ color: 'var(--lab-ink, #0f1620)' }}>Så hänger det ihop</div>
                                 <ul className="list-disc pl-5 flex flex-col gap-1">
-                                    <li>Lyftkraften är lika stor som tyngden av den undanträngda vätskan:
-                                        {' '}<em>F</em><sub>L</sub>{' '}={' '}<em>ρ</em>{' '}·{' '}<em>g</em>{' '}·{' '}<em>V</em>, där <em>ρ</em> är <strong>vätskans</strong> densitet
-                                        och <em>V</em> är volymen under ytan.</li>
-                                    <li><strong>Flytkartan</strong> jämför densiteter med tätare längre ner:
-                                        hamnar föremålets markering <strong>ovanför</strong> vätskans linje flyter det,
-                                        <strong> under</strong> linjen sjunker det, och <strong>på</strong> linjen svävar det.
-                                        Precis som i verkligheten — det som är lättare än vätskan lägger sig ovanpå.</li>
-                                    <li>Ett flytande föremål sjunker ner precis så långt att <em>F</em><sub>L</sub>{' '}={' '}<em>F</em><sub>G</sub> —
-                                        andelen under ytan blir <em>ρ</em><sub>föremål</sub>{' '}/{' '}<em>ρ</em><sub>vätska</sub>.
-                                        Är föremålets densitet större än vätskans räcker lyftkraften inte till och
-                                        botten får bära resten med normalkraften <em>F</em><sub>N</sub>.</li>
-                                    <li>Trycker du ner ett flytande föremål ökar volymen under ytan — lyftkraften blir större än
-                                        tyngdkraften och föremålet skjuts upp igen när du släpper. Följ vattennivån i liter till
-                                        vänster: den stiger exakt med den undanträngda volymen.</li>
-                                    <li>I <strong>Gissa-läget</strong> hänger ett okänt föremål i stativet. Räkna ut
-                                        densiteten ur <em>m</em> och <em>V</em>, jämför med vätskans och svara —
-                                        sedan släpps föremålet och du ser direkt om du hade rätt.</li>
+                                    <li>Lyftkraften är lika stor som tyngdkraften på den vätska som föremålet tränger undan:
+                                        {' '}<em>F</em><sub>L</sub>{' = '}<em>ρ</em>{' · '}<em>g</em>{' · '}<em>V</em>. Här är <em>ρ</em> <strong>vätskans</strong> densitet
+                                        och <em>V</em> volymen under ytan.</li>
+                                    <li><strong>Flytkartan</strong> jämför densiteterna. Är föremålets markering <strong>ovanför</strong> vätskans
+                                        linje flyter det. Är den <strong>under</strong> linjen sjunker det. Är den <strong>på</strong> linjen svävar det.</li>
+                                    <li>När ett föremål flyter stilla är <em>F</em><sub>L</sub>{' = '}<em>F</em><sub>G</sub>.</li>
+                                    <li>När ett föremål ligger på bottnen är tyngdkraften större än lyftkraften. Bottnen
+                                        håller emot med normalkraften <em>F</em><sub>N</sub>.</li>
+                                    <li>Trycker du ned ett flytande föremål ökar volymen under ytan. Då blir lyftkraften större än
+                                        tyngdkraften, och föremålet stiger när du släpper det. Ytan i akvariet stiger också. Till vänster
+                                        ser du hur många liter vätskan och föremålet under ytan tar upp tillsammans.</li>
                                 </ul>
                             </div>
                         </div>
 
                         {/* Sidopanel */}
-                        <div className="lg:w-1/3 flex-shrink-0 order-2 flex flex-col gap-4">
+                        <div className="rn-panel flex flex-col gap-4">
                             {mode === 'utforska' ? utforskaControls('panel') : gissaCard}
 
-                            {/* Avläsningar */}
-                            <div className="p-4 glass-card" style={{ borderRadius: '6px' }}>
-                                <div className="text-sm font-semibold uppercase tracking-wide mb-2" style={{ color: 'var(--lab-ink-soft, #3a4151)', letterSpacing: '0.06em', fontFamily: 'var(--lab-font-mono, monospace)' }}>Avläsningar</div>
-                                <table className="readout-table">
-                                    <thead>
-                                        <tr>
-                                            <th></th>
-                                            {blockData.map(d => <th key={d.b.id}>{w.blocks.length > 1 ? 'Föremål ' + d.b.id : 'Föremålet'}</th>)}
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Massa <em>m</em></td>
-                                            {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.b.m, 2)}{' '}kg</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Volym <em>V</em></td>
-                                            {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.b.V * 1000, 2)}{' '}L</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Densitet <em>ρ</em></td>
-                                            {blockData.map(d => <td key={d.b.id}>{masked ? '?' : formatNum(d.rho) + ' kg/m³'}</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Tyngdkraft <em>F</em><sub>G</sub></td>
-                                            {blockData.map(d => <td key={d.b.id}>{fmtForce(d.FG)}{' '}N</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Lyftkraft <em>F</em><sub>L</sub></td>
-                                            {blockData.map(d => <td key={d.b.id}>{fmtForce(d.FL)}{' '}N</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Under ytan</td>
-                                            {blockData.map(d => <td key={d.b.id}>{formatNum(d.pct, 0)}{' '}%</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td>Undanträngd volym</td>
-                                            {blockData.map(d => <td key={d.b.id}>{fmtSmart(d.subV * 1000, 2)}{' '}L</td>)}
-                                        </tr>
-                                        <tr>
-                                            <td></td>
-                                            {blockData.map(d => (
-                                                <td key={d.b.id} style={{ color: masked ? 'var(--lab-ink-muted, #8a8579)' : statusColor(d.status), fontWeight: 600 }}>{masked ? '?' : d.status}</td>
-                                            ))}
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                            {!jamfor && avlasningar}
                         </div>
                     </main>
                 </div>

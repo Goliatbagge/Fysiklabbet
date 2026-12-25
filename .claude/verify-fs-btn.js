@@ -108,7 +108,7 @@ function granska(m, lage) {
         try {
             // 'load' i stället för networkidle2 — sidor som nätverkspollar
             // (t.ex. vagsimulatorn) blir annars aldrig "idle" och timar ut
-            await page.goto(`http://localhost:${PORT}/${f}`, { waitUntil: 'load', timeout: 30000 });
+            await page.goto(`${(process.env.BAS || `http://localhost:${PORT}`).replace(/\/$/, "")}/${f}`, { waitUntil: 'load', timeout: 30000 });
             await sleep(1200);
             fel = fel.concat(granska(await page.evaluate(MAT), 'normalläge'));
 

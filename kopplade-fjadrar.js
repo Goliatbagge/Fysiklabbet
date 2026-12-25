@@ -25,19 +25,22 @@
 (function () {
     'use strict';
 
-    var W = 560, H = 430;            // logisk ritstorlek (samma som minisims)
+    // Ritytans mått. Den smala varianten används när ytan är smalare än 420 px
+    // (mobilen): fjädrarna sitter tätare och texten blir större.
+    var BRED = { W: 560, H: 430, ceil: 40, xs: [100, 286, 462], nx: [100, 286, 462], par: 24,
+                 botten: 364, namn: 386, namnen: ['En fjäder', 'Seriekoppling', 'Parallellkoppling'],
+                 fk: 15, fv: 13, fn: 14, luft: 30 };
+    var SMAL = { W: 350, H: 512, ceil: 88, xs: [36, 146, 244], nx: [56, 168, 286], par: 16,
+                 botten: 424, namn: 456, namnen: ['En fjäder', 'I serie', 'Parallellt'],
+                 fk: 18, fv: 17, fn: 17, luft: 54 };
+    var W = BRED.W, H = BRED.H;      // logisk ritstorlek (samma som minisims)
     var G = 9.82;
     var FONT = '"Poppins", system-ui, sans-serif';
     var INK = '#1f2530';
     var BLUE = '#2563c9';
     var SPRING = '#7c828c';
-    var CEIL_Y = 40;
     var L0 = 72;                     // olastad fjäderlängd (px)
-    var XS = [100, 286, 462];        // upphängningarnas x
-    var PAR_D = 24;                  // parallellfjädrarnas avstånd från mitten
-    var NAMN = ['En fjäder', 'Seriekoppling', 'Parallellkoppling'];
-    var BOTTOM_LIMIT = 364;          // lägsta tillåtna viktunderkant (px)
-    var A_M = 0.02;                  // amplitud vid "Sätt i svängning" (m)
+    var A_MAX = 0.02;                // största amplitud vid "Sätt i svängning" (m)
     var HANG_S = 0.9;                // nedsänkningens längd (s)
 
     function fmt(v, d) {
@@ -56,15 +59,22 @@
         var t = 0;                   // tid sedan "Sätt i svängning" (s)
         var paused = false, slow = false;
         var visible = true, rafId = 0, lastTs = 0, dead = false;
+        var GEO = BRED, W, H, CEIL_Y, XS, PAR_D, NAMN, BOTTOM_LIMIT;
+        function valjGeo(g) {
+            GEO = g; W = g.W; H = g.H; CEIL_Y = g.ceil; XS = g.xs; PAR_D = g.par; NAMN = g.namnen; BOTTOM_LIMIT = g.botten;
+        }
+        valjGeo(BRED);
         var view = { s: 1, ox: 0, oy: 0, dpr: 1, cw: W, ch: H };
 
         function kR(i) { return i === 0 ? k : (i === 1 ? k / 2 : 2 * k); }
         function dl(i) { return m * G / kR(i); }                 // m
+        // aldrig större än att även de parallella fjädrarna är utdragna hela tiden
+        function amp() { return Math.min(A_MAX, 0.8 * dl(2)); }
         function period(i) { return 2 * Math.PI * Math.sqrt(m / kR(i)); }
         // skala: seriekopplingen (störst förlängning) ska rymmas med amplitud
         function pxm() {
-            var budget = BOTTOM_LIMIT - (CEIL_Y + 2 * L0) - 30;
-            return Math.min(760, budget / (dl(1) + A_M));
+            var budget = BOTTOM_LIMIT - (CEIL_Y + 2 * L0) - GEO.luft;
+            return Math.min(760, budget / (dl(1) + amp()));
         }
         function ease(u) { return u <= 0 ? 0 : u >= 1 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * u); }
         function lastFaktor() {
@@ -75,7 +85,7 @@
         // elongation (m, positiv NEDÅT) runt jämviktsläget
         function elong(i) {
             if (state !== 'svang') return 0;
-            return A_M * Math.cos(2 * Math.PI * t / period(i));
+            return amp() * Math.cos(2 * Math.PI * t / period(i));
         }
         // fjäderändens/viktfästets y (px) för upphängning i
         function hookY(i) {
@@ -89,7 +99,8 @@
         // ── Canvas-storlek ───────────────────────────────────────────────
         function resize() {
             var dpr = Math.min(2, window.devicePixelRatio || 1);
-            var cw = canvas.clientWidth || W;
+            var cw = canvas.clientWidth || BRED.W;
+            valjGeo(cw < 420 ? SMAL : BRED);
             // extraW: tom yta till höger om scenen (logiska enheter), där
             // Hookes lag-sidans inställningsruta ligger utan att skymma något
             var ex = typeof opts.extraW === 'function' ? opts.extraW() : (opts.extraW || 0);
@@ -157,13 +168,14 @@
             ctx.lineWidth = 2;
             ctx.lineCap = 'butt';
             ctx.beginPath();
-            ctx.moveTo(60, CEIL_Y);
-            ctx.lineTo(W - 24, CEIL_Y);
+            var tx = GEO === SMAL ? 12 : 60, tv = GEO === SMAL ? W - 12 : W - 24;
+            ctx.moveTo(tx, CEIL_Y);
+            ctx.lineTo(tv, CEIL_Y);
             ctx.stroke();
             ctx.lineWidth = 1;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            for (var x = 70; x <= W - 24; x += 14) {
+            for (var x = tx + 10; x <= tv; x += 14) {
                 ctx.moveTo(x, CEIL_Y);
                 ctx.lineTo(x - 8, CEIL_Y - 8);
             }
@@ -206,18 +218,19 @@
             ctx.strokeStyle = '#2f6db0';
             ctx.lineWidth = 1.6;
             ctx.stroke();
-            if (labelSide === 'right') text(label, cx + w / 2 + 6, top + h / 2 + 5, { size: 13 });
-            else if (labelSide === 'below') text(label, cx, top + h + 15, { size: 13, align: 'center' });
+            if (labelSide === 'right') text(label, cx + w / 2 + 6, top + h / 2 + 5, { size: GEO.fv });
+            else if (labelSide === 'below') text(label, cx, top + h + 19, { size: GEO.fv, align: 'center' });
         }
 
         // måttlinje (dubbelpil) i x från y1 (olastad ände) till y2 (jämvikt)
-        function dimLine(x, y1, y2, xFrom, label, labelLines) {
+        function dimLine(x, y1, y2, xFrom, label) {
+            var hoger = x > xFrom, ut = hoger ? 4 : -4;
             ctx.strokeStyle = 'rgba(31,37,48,0.45)';
             ctx.lineWidth = 1;
             ctx.setLineDash([4, 3]);
             ctx.beginPath();
-            ctx.moveTo(xFrom, y1); ctx.lineTo(x - 4, y1);
-            ctx.moveTo(xFrom, y2); ctx.lineTo(x - 4, y2);
+            ctx.moveTo(xFrom, y1); ctx.lineTo(x + ut, y1);
+            ctx.moveTo(xFrom, y2); ctx.lineTo(x + ut, y2);
             ctx.stroke();
             ctx.setLineDash([]);
             var len = y2 - y1;
@@ -233,8 +246,9 @@
             ctx.moveTo(x, y2); ctx.lineTo(x - 3.4, y2 - hd); ctx.lineTo(x + 3.4, y2 - hd); ctx.closePath();
             ctx.fill();
             var mid = (y1 + y2) / 2;
-            mixed(x - 7, mid - 3, [{ t: 'Δ', it: false }, { t: 'l', it: true }], 'right', 15, INK);
-            text(label, x - 7, mid + 14, { size: 14, align: 'right' });
+            var lx = hoger ? x + 7 : x - 7, la = hoger ? 'left' : 'right';
+            mixed(lx, mid - 3, [{ t: 'Δ', it: false }, { t: 'l', it: true }], la, GEO.fk, INK);
+            text(label, lx, mid + (hoger ? 17 : 14), { size: GEO.fn, align: la });
         }
 
         function render() {
@@ -244,25 +258,29 @@
             var dimAlfa = state === 'hangt' || state === 'svang' ? 1 :
                 (state === 'hanger' ? Math.max(0, (hangT - HANG_S) / 0.3) : 0);
 
+            // fjäderkonstantens k: till höger om fjädern, i den smala scenen till
+            // vänster, eftersom förlängningen måttsätts till höger där
+            var kx = GEO === SMAL ? -14 : 15, ka = GEO === SMAL ? 'right' : 'left', vs = GEO === SMAL ? 'below' : 'right';
+
             // ── 1: en fjäder ──
             var x = XS[0], y1 = hookY(0);
             spring(x, CEIL_Y, y1);
-            mixed(x + 15, (CEIL_Y + y1) / 2 + 5, [{ t: 'k', it: true }], 'left', 15, BLUE);
+            mixed(x + kx, (CEIL_Y + y1) / 2 + 5, [{ t: 'k', it: true }], ka, GEO.fk, BLUE);
 
             // ── 2: seriekoppling (skarven mitt emellan) ──
             var xs = XS[1], y2 = hookY(1);
             var mid = (CEIL_Y + y2) / 2;
             spring(xs, CEIL_Y, mid);
             spring(xs, mid, y2);
-            mixed(xs + 15, (CEIL_Y + mid) / 2 + 5, [{ t: 'k', it: true }], 'left', 15, BLUE);
-            mixed(xs + 15, (mid + y2) / 2 + 5, [{ t: 'k', it: true }], 'left', 15, BLUE);
+            mixed(xs + kx, (CEIL_Y + mid) / 2 + 5, [{ t: 'k', it: true }], ka, GEO.fk, BLUE);
+            mixed(xs + kx, (mid + y2) / 2 + 5, [{ t: 'k', it: true }], ka, GEO.fk, BLUE);
 
             // ── 3: parallellkoppling ──
             var xp = XS[2], y3 = hookY(2);
             spring(xp - PAR_D, CEIL_Y, y3);
             spring(xp + PAR_D, CEIL_Y, y3);
-            mixed(xp - PAR_D + 13, (CEIL_Y + y3) / 2 + 5, [{ t: 'k', it: true }], 'left', 15, BLUE);
-            mixed(xp + PAR_D + 13, (CEIL_Y + y3) / 2 + 5, [{ t: 'k', it: true }], 'left', 15, BLUE);
+            mixed(xp - PAR_D + (GEO === SMAL ? -14 : 13), (CEIL_Y + y3) / 2 + 5, [{ t: 'k', it: true }], ka, GEO.fk, BLUE);
+            mixed(xp + PAR_D + 13, (CEIL_Y + y3) / 2 + 5, [{ t: 'k', it: true }], 'left', GEO.fk, BLUE);
             // stången som fjädrarna bär (lätt, ritas alltid)
             ctx.fillStyle = '#8a7a62';
             ctx.strokeStyle = INK;
@@ -274,10 +292,10 @@
             if (alfa > 0) {
                 ctx.globalAlpha = alfa;
                 var hel = fmt(m * 1000, 0) + ' g';
-                block(x, y1, 36, 30, hel, 'right');
-                block(xs, y2, 36, 30, hel, 'right');
+                block(x, y1, 36, 30, hel, vs);
+                block(xs, y2, 36, 30, hel, vs);
                 // en vikt mitt under stången, så att fjädrarna delar lika
-                block(xp, y3 + 5, 36, 30, hel, 'right');
+                block(xp, y3 + 5, 36, 30, hel, vs);
                 ctx.globalAlpha = 1;
             }
 
@@ -286,8 +304,9 @@
                 ctx.globalAlpha = dimAlfa;
                 var P = pxm();
                 for (var i = 0; i < 3; i++) {
-                    var dx = i === 2 ? XS[2] - PAR_D - 38 : XS[i] - 36;
-                    var xFrom = i === 2 ? XS[2] - PAR_D - 12 : XS[i] - 9;
+                    var sida = GEO === SMAL ? 1 : -1;
+                    var dx = i === 2 ? XS[2] + sida * (PAR_D + (sida > 0 ? 18 : 38)) : XS[i] + sida * (sida > 0 ? 26 : 36);
+                    var xFrom = i === 2 ? XS[2] + sida * (PAR_D + 12) : XS[i] + sida * 9;
                     dimLine(dx, naturY(i), naturY(i) + dl(i) * P, xFrom,
                         fmt(dl(i) * 100, 1) + ' cm');
                 }
@@ -296,12 +315,14 @@
 
             // ── namn, periodtid och antal svängningar ──
             for (var j = 0; j < 3; j++) {
-                text(window.I18N ? I18N.t(NAMN[j]) : NAMN[j], XS[j], 386, { size: 14, align: 'center', bold: true });
+                text(window.I18N ? I18N.t(NAMN[j]) : NAMN[j], GEO.nx[j], GEO.namn, { size: GEO.fn, align: 'center', bold: true });
                 if (visaT && state === 'svang') {
-                    mixed(XS[j], 405, [{ t: 'T', it: true }, { t: ' = ' + fmt(period(j), 2) + ' s', it: false }],
-                        'center', 14, INK);
+                    mixed(GEO.nx[j], GEO.namn + (GEO === SMAL ? 23 : 19), [{ t: 'T', it: true }, { t: ' = ' + fmt(period(j), 2) + ' s', it: false }],
+                        'center', GEO.fn, INK);
                     var n = Math.floor(t / period(j) + 1e-9);
-                    text(window.I18N ? I18N.t(n === 1 ? '{n} svängning' : '{n} svängningar', { n: n }) : n + (n === 1 ? ' svängning' : ' svängningar'), XS[j], 423,
+                    // i den smala scenen ryms inte "12 svängningar" i tre kolumner
+                    if (GEO === SMAL) text('Antal: ' + n, GEO.nx[j], GEO.namn + 45, { size: 16, align: 'center', color: '#4a5260' });
+                    else text(window.I18N ? I18N.t(n === 1 ? '{n} svängning' : '{n} svängningar', { n: n }) : n + (n === 1 ? ' svängning' : ' svängningar'), GEO.nx[j], GEO.namn + 37,
                         { size: 13, align: 'center', color: '#4a5260' });
                 }
             }
@@ -485,9 +506,9 @@
             hangBtn.className = 'minisim-btn' + (s.state === 'tom' ? ' ms-primar' : '');
             pausBtn.disabled = s.state !== 'svang';
             pausBtn.textContent = s.paused ? 'Fortsätt' : 'Pausa';
-            info.textContent = s.state === 'svang'
+            info.innerHTML = s.state === 'svang'
                 ? 'Tid: ' + fmt(s.t, 1) + ' s'
-                : (s.state === 'tom' ? 'Alla fjädrar har k = ' + fmt(s.k, 0) + ' N/m.'
+                : (s.state === 'tom' ? 'Alla fjädrar har <em>k</em>\u00a0=\u00a0' + fmt(s.k, 0) + '\u00a0N/m.'
                                      : 'Samma massa, ' + fmt(s.m * 1000, 0) + ' g, i varje upphängning.');
         }
         var lastInfo = 0;

@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Plan matematisk pendel — Fysiklabbet</title>
-    <meta name="description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till Månen eller gissa vilken okänd planet den hänger på.">
+    <meta name="description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till månen eller gissa vilken okänd planet den hänger på.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-pendel-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Plan matematisk pendel — Fysik nivå 2">
-    <meta property="og:description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till Månen eller gissa vilken okänd planet den hänger på.">
+    <meta property="og:description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till månen eller gissa vilken okänd planet den hänger på.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-pendel-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Plan matematisk pendel — Fysik nivå 2">
-    <meta name="twitter:description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till Månen eller gissa vilken okänd planet den hänger på.">
+    <meta name="twitter:description" content="Mät pendelns periodtid med en ljusgrind, lägg mätpunkterna i ett diagram och läs av tyngdaccelerationen ur lutningen. Prova olika längder, massor och utslag, flytta pendeln till månen eller gissa vilken okänd planet den hänger på.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
            och går ihop med strecket ovanför. Ordetiketterna står utanför
            roten, över täljaren och under nämnaren. */
         .rb { display: inline-grid; grid-template-columns: auto auto; align-items: stretch; }
-        .rb-lbl { grid-column: 2; text-align: center; }
+        .rb-lbl { grid-column: 2; justify-self: center; width: 0; display: flex; justify-content: center; white-space: nowrap; }
         .rb-lbl.topp { grid-row: 1; margin-bottom: 4px; }
         .rb-lbl.botten { grid-row: 3; margin-top: 4px; }
         .rb-cell { grid-column: 1; grid-row: 2; position: relative; width: 17px; }
@@ -446,9 +446,9 @@
             { id: 'stort', namn: 'Stort utslag (formeln slutar gälla)',
               set: { l: 1.0, a0: 60, m: 100, plats: 'jorden' }, ghost: { l: 1.0, m: 100, a0: 5 },
               text: 'A släpps från 60° och B från 5°, båda med <em>l</em> = 1,00 m. A hänger efter: formeln gäller bara för små utslag, och vid 60° är periodtiden cirka 7 % längre.' },
-            { id: 'manen', namn: 'Pendeln på Månen',
+            { id: 'manen', namn: 'Pendeln på månen',
               set: { l: 1.0, a0: 10, m: 100, plats: 'mon' }, ghost: null,
-              text: 'På Månen är <em>g</em> = 1,62 m/s². Samma pendel behöver ungefär 2,5 gånger så lång tid: <em>T</em> = 4,94 s.' },
+              text: 'På månen är <em>g</em> = 1,62 m/s². Samma pendel behöver ungefär 2,5 gånger så lång tid: <em>T</em> = 4,94 s.' },
         ];
 
         // ── SVG-pil: en sammanhängande polygon ──
@@ -531,10 +531,10 @@
             for (let i = 0; i <= 41; i++) {
                 const v = i * 0.05, yy = PY + v * S;
                 const maj = i % 10 === 0, mid = i % 2 === 0;
-                rulerTicks.push(<line key={i} x1={rx + 26} y1={yy} x2={rx + 26 - (maj ? 15 : mid ? 10 : 6)} y2={yy}
-                                      stroke="#5b4a12" strokeWidth={maj ? 1.4 : 0.9} />);
+                rulerTicks.push(<line key={i} x1={rx + 26} y1={yy} x2={rx + 26 - (maj ? 6 : mid ? 10 : 6)} y2={yy}
+                                      stroke="#5b4a12" strokeWidth={maj ? 2 : 0.9} />);
                 if (maj) rulerTicks.push(
-                    <text key={'t' + i} x={rx + 8} y={yy + 4} fontSize="12" textAnchor="middle" fill="#5b4a12"
+                    <text key={'t' + i} x={rx + 10} y={yy + 4} fontSize="12" textAnchor="middle" fill="#5b4a12"
                           fontWeight="600">{i === 0 ? '0' : fmt(v, 1) + ''}</text>);
             }
 
@@ -739,7 +739,7 @@
         };
 
         const Diagram = React.memo(({ pts, mode, g, visaKurva, curL, gissa, onMode, onClear }) => {
-            const W = 380, H = 300, L = 58, R = 372, T0 = 16, B = 244;
+            const W = 380, H = 272, L = 40, R = 346, T0 = 34, B = 244;
             const t2 = mode === 'T2';
             const val = (p) => t2 ? p.T * p.T : p.T;
             let ymaxDat = pts.reduce((a, p) => Math.max(a, val(p)), 0);
@@ -811,13 +811,11 @@
                         <polygon points={`${R + 12},${B} ${R + 3},${B - 4} ${R + 3},${B + 4}`} fill="#0f1620" />
                         <line x1={L} y1={B} x2={L} y2={T0 - 4} stroke="#0f1620" strokeWidth="1.8" />
                         <polygon points={`${L},${T0 - 11} ${L - 4},${T0 - 2} ${L + 4},${T0 - 2}`} fill="#0f1620" />
-                        <text x={(L + R) / 2} y={B + 38} textAnchor="middle" fontSize="13" fill="#0f1620">
-                            Pendellängd <tspan fontStyle="italic">l</tspan> (m)
-                        </text>
-                        <text transform={`rotate(-90 15 ${(T0 + B) / 2})`} x="15" y={(T0 + B) / 2} textAnchor="middle" fontSize="13" fill="#0f1620">
-                            {t2 ? <tspan>Periodtid i kvadrat <tspan fontStyle="italic">T</tspan>² (s²)</tspan>
-                                : <tspan>Periodtid <tspan fontStyle="italic">T</tspan> (s)</tspan>}
-                        </text>
+                        {/* storheten på ena sidan om axeln, enheten på den andra */}
+                        <text x={R + 16} y={B - 8} textAnchor="middle" fontSize="15" fontStyle="italic" fill="#0f1620">l</text>
+                        <text x={R + 24} y={B + 17} textAnchor="middle" fontSize="14" fill="#0f1620">m</text>
+                        <text x={L + 9} y={T0 - 10} fontSize="15" fill="#0f1620"><tspan fontStyle="italic">T</tspan>{t2 ? '²' : ''}</text>
+                        <text x={L - 9} y={T0 - 10} textAnchor="end" fontSize="14" fill="#0f1620">{t2 ? 's²' : 's'}</text>
                         {/* aktuell längd */}
                         <line x1={X(curL)} y1={T0} x2={X(curL)} y2={B} stroke="#c8324a" strokeWidth="1.2" strokeDasharray="2 4" opacity="0.8" />
                         <polygon points={`${X(curL)},${B - 1} ${X(curL) - 5},${B + 8} ${X(curL) + 5},${B + 8}`} fill="#c8324a" />
@@ -842,7 +840,7 @@
                                 {gissa ? <span>Använd sambandet <em>k</em> = 4π²/<em>g</em> för att bestämma <em>g</em>.</span>
                                        : <span>Då är <em>g</em> = 4π²/<em>k</em> = {fmt(gEst, 2)} m/s².</span>}</span>
                         ) : (
-                            <span>Kurvan böjer av: fyrdubblas <em>l</em> fördubblas <em>T</em>. Byt till <em>T</em>² mot <em>l</em> så blir sambandet en rät linje.</span>
+                            <span>Kurvan böjer av. När <em>l</em> blir fyra gånger så lång blir <em>T</em> bara dubbelt så lång. Byt till <em>T</em>² mot <em>l</em> så blir sambandet en rät linje.</span>
                         )}
                     </p>
                     {pts.length > 0 && <button className="btn-toggle mt-2" style={{ padding: '4px 10px', fontSize: 12.5 }} onClick={onClear}>Rensa mätserien</button>}
@@ -1412,14 +1410,14 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2">Fysik nivå 2</a> / Plan matematisk pendel
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.5">Fysik nivå 2</a> / Plan matematisk pendel
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Plan matematisk pendel</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
                             En liten kula i ett tunt snöre svänger fram och tillbaka. Dra i kulan för att välja utslag och släpp.
                             Ljusgrinden vid jämviktsläget mäter tiden för tio svängningar, och du lägger mätpunkten i diagrammet.
                             Ändra pendelns längd och mät igen: i diagrammet över <em>T</em>² mot <em>l</em> hamnar punkterna på en rät linje
-                            genom origo, och linjens lutning är 4π²/<em>g</em>. Flytta pendeln till Månen, jämför två pendlar
+                            genom origo, och linjens lutning är 4π²/<em>g</em>. Flytta pendeln till månen, jämför två pendlar
                             eller gissa vilken okänd planet den hänger på.
                         </p>
 
@@ -1502,7 +1500,7 @@
                                     </div>
                                     <p className="anm mt-2">
                                         Pausa och stega fram eller tillbaka med knapparna under scenen. Ändrar du längd, utslag eller plats återgår pendeln till startläget.
-                                        Massan påverkar inte rörelsen. Väljer du dämpad svängning bromsas pendeln
+                                        Utan luftmotstånd påverkar massan inte rörelsen. Väljer du dämpad svängning bromsas pendeln
                                         av luftmotståndet, och utslaget avtar för varje svängning.
                                     </p>
                                 </div>
@@ -1518,10 +1516,11 @@
                             </summary>
                             <ul className="mt-3 space-y-2" style={{ color: 'var(--lab-ink-soft)', fontSize: 14.5, lineHeight: 1.55, paddingLeft: 18, listStyle: 'disc' }}>
                                 <li>Pendellängden <em>l</em> räknas från upphängningspunkten till kulans tyngdpunkt. Därför går snöret ända fram till pricken i kulans mitt, och måttbandets avläsning görs där.</li>
-                                <li>Tyngdkraften <em>F</em><sub>G</sub> delas i en komposant längs snöret och en tangentiell komposant <em>F</em><sub>1</sub> = <em>F</em><sub>G</sub>&thinsp;·&thinsp;sin&nbsp;<em>α</em>. Spännkraften <em>F</em><sub>S</sub> tar upp den första, och bara <em>F</em><sub>1</sub> för pendeln mot jämviktsläget.</li>
-                                <li>Massan ingår inte i formeln. <em>F</em><sub>1</sub> är proportionell mot massan, men det är också kulans tröghet, så massan förkortas bort. Prova försöket med samma längd och olika massa.</li>
+                                <li>Tyngdkraften <em>F</em><sub>G</sub> delas i en komposant längs snöret och en tangentiell komposant <em>F</em><sub>1</sub> = <em>F</em><sub>G</sub>&thinsp;·&thinsp;sin&nbsp;<em>α</em>. Bara <em>F</em><sub>1</sub> ändrar farten, och den är alltid riktad mot jämviktsläget.</li>
+                                <li>Spännkraften <em>F</em><sub>S</sub> ändras medan pendeln svänger. I vändläget är den lite mindre än tyngdkraften. I lägsta läget är den större, eftersom kulan rör sig i en cirkelbåge och det krävs en resulterande kraft uppåt. Visa krafterna och se hur pilen växer och krymper.</li>
+                                <li>Massan ingår inte i formeln. Med dubbelt så stor massa blir <em>F</em><sub>1</sub> dubbelt så stor, men det krävs också dubbelt så stor kraft för samma acceleration. Prova försöket med samma längd och olika massa.</li>
                                 <li>Kvadrerar du formeln får du <em>T</em>² = (4π²/<em>g</em>)&thinsp;·&thinsp;<em>l</em>, en rät linje genom origo med lutningen 4π²/<em>g</em>. Läs av lutningen och räkna ut <em>g</em> ur den.</li>
-                                <li>Formeln gäller bara för små utslag, eftersom den bygger på att sin&nbsp;<em>α</em> ≈ <em>α</em> (i radianer). Vid 23° blir felet cirka 1 %, vid 45° cirka 4 % och vid 60° cirka 7 %. Simuleringen räknar rörelsen exakt, så du ser avvikelsen själv.</li>
+                                <li>Formeln gäller bara för små utslag, eftersom kraften mot jämviktsläget bara då är proportionell mot utslaget. Vid 23° blir felet cirka 1 %, vid 45° cirka 4 % och vid 60° cirka 7 %. Simuleringen räknar rörelsen exakt, så du ser avvikelsen själv.</li>
                                 <li>Sekundpendeln har periodtiden 2,00 s, så den passerar jämviktsläget en gång per sekund. Vid <em>g</em> = 9,82 m/s² är den knappt en meter lång, <em>l</em> ≈ 0,995 m.</li>
                             </ul>
                         </details>

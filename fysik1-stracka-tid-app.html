@@ -5,24 +5,25 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Läge-tid-diagram — Fysiklabbet</title>
-    <meta name="description" content="Att läsa läge och hastighet ur ett s-t-diagram.">
+    <meta name="description" content="Följ en cyklist längs en väg medan läge-tid-diagrammet ritas. Dra i sekanten och tangenten och beräkna medelhastighet och momentanhastighet.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-stracka-tid-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Läge-tid-diagram — Fysik nivå 1">
-    <meta property="og:description" content="Att läsa läge och hastighet ur ett s-t-diagram.">
+    <meta property="og:description" content="Följ en cyklist längs en väg medan läge-tid-diagrammet ritas. Dra i sekanten och tangenten och beräkna medelhastighet och momentanhastighet.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik1-stracka-tid-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Läge-tid-diagram — Fysik nivå 1">
-    <meta name="twitter:description" content="Att läsa läge och hastighet ur ett s-t-diagram.">
+    <meta name="twitter:description" content="Följ en cyklist längs en väg medan läge-tid-diagrammet ritas. Dra i sekanten och tangenten och beräkna medelhastighet och momentanhastighet.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
     <script>window.__CB = (function () { var m = Date.parse(document.lastModified) || Date.now(), s; try { s = +localStorage.flVersion; if (Math.abs(m - s) < 20000) return String(s); localStorage.flVersion = m; } catch (e) {} return String(m); })(); /* publiceringstiden, se CLAUDE.md "Versionsnummer" */</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans.css?v=' + window.__CB + '">');</script>
     <script>document.write('<link rel="stylesheet" href="styles-laborans-sim.css?v=' + window.__CB + '">');</script>
@@ -31,37 +32,53 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone@7.29.7/babel.min.js"></script>
     <style>
-        .formula-box {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 1rem;
-            border-radius: 0.5rem;
-            font-family: 'Courier New', monospace;
-            font-size: 1.1rem;
-            text-align: center;
-            margin: 0.5rem 0;
+        html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
+        html.embed-mode #fb-feedback-widget { display: none !important; }
+        html.embed-mode .pt-6 { padding-top: 0.5rem; }
+        html.embed-mode .min-h-screen { min-height: 0 !important; }
+        .dark-container { background: transparent; }
+        .glass-card {
+            background: var(--lab-bg, #f3eee4);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
         }
-        .calc-step {
-            background: #f0f9ff;
-            border-left: 4px solid #3b82f6;
-            padding: 0.75rem;
-            margin: 0.5rem 0;
-            border-radius: 0.25rem;
-        }
-        .highlight-value {
-            background: #fef3c7;
-            padding: 0.25rem 0.5rem;
-            border-radius: 0.25rem;
-            font-weight: bold;
-            color: #92400e;
-        }
+        input[type="range"] { accent-color: var(--lab-accent, #c8324a); }
 
-        /* ── Scen-wrapper + fullskärm (grafen) ── */
-        .scene-wrap { aspect-ratio: 7 / 4; user-select: none; }
-        /* Bara den DIREKTA scen-svg:n ska fylla wrappern (inte ikon-svg:n i .fs-btn). */
+        /* Formel-etiketter */
+        .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+                color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
+        .fnum { color: var(--lab-ink); font-size: 19px; }
+        .fden { border-top: 2px solid var(--lab-ink); margin-top: 3px; padding-top: 3px;
+                color: var(--lab-ink); font-size: 17px; }
+
+        /* Scen-wrapper + fullskärm */
+        .scene-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 700 / 570;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(200, 50, 74, 0.18);
+            box-shadow: inset 0 3px 12px rgba(15,22,32,0.10);
+            user-select: none;
+            background: #f6f2ea;
+        }
+        .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
+            aspect-ratio: auto;
+            width: 100vw; height: 100vh; border-radius: 0;
+        }
+        /* OBS: bara den DIREKTA scen-svg:n ska fylla wrappern. Utan '>' träffar
+           regeln även ikon-svg:n inne i .fs-btn och blåser upp den till 40 px
+           (kanterna spiller utanför cirkeln). */
         .scene-wrap > svg { display: block; width: 100%; height: 100%; }
 
-        /* Visningsval-ruta uppe till höger på scenytan (typ av rörelse + lutning) */
+        .scene-hint {
+            position: absolute; bottom: 8px; left: 10px; z-index: 5;
+            font-size: 11px; color: var(--lab-ink-muted, #5a6170);
+            background: rgba(246,242,234,0.78); padding: 3px 8px; border-radius: 6px;
+            pointer-events: none;
+        }
+
+        /* On-scene rutor (uppe till höger): metodval + visningsval */
         .scene-toggles {
             position: absolute; top: 14px; right: 14px; z-index: 6;
             background: rgba(246,242,234,0.94);
@@ -70,7 +87,7 @@
             border-radius: 10px; padding: 9px 13px;
             display: flex; flex-direction: column; gap: 3px;
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-            max-width: 240px;
+            max-width: 250px;
         }
         .scene-toggles .st-title {
             font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
@@ -82,13 +99,44 @@
             font-size: 13px; color: var(--lab-ink, #0f1620);
         }
         .scene-toggles input { width: 15px; height: 15px; accent-color: var(--lab-accent, #c8324a); flex-shrink: 0; }
+        .scene-toggles .st-swatch { width: 14px; height: 4px; border-radius: 2px; flex-shrink: 0; }
 
-        /* Inställningsrutan är hopfällbar (.st-hide/.st-show-btn) och rymmer
-           reglagen i fullskärm (.st-sliders) — centrala klasser i
-           styles-laborans-sim.css, se placeringsregeln i CLAUDE.md
-           (omskriven 2026-08-31; bottenpanelen .fs-controls låg ovanpå
-           grafens negativa lägesområde och Tid-axelns etikett längst ned
-           i scenen). */
+        /* Återställ/Spela om i scen-rutan (endast fullskärm) */
+        .scene-toggles .st-actions {
+            display: flex; flex-direction: column; gap: 7px; margin-top: 9px;
+            padding-top: 9px; border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14));
+        }
+        .scene-toggles .st-actions .btn-toggle { width: 100%; font-size: 13px; padding: 7px 10px; }
+
+        /* Knappar */
+        .btn-toggle {
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .btn-toggle:hover:not(.active) { border-color: var(--lab-accent, #c8324a); }
+        .btn-toggle.active {
+            background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4);
+            border-color: var(--lab-ink, #0f1620);
+        }
+
+        /* Sifferfält */
+        .num-input {
+            width: 64px; padding: 5px 8px; border-radius: 7px;
+            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
+            background: var(--lab-bg, #f3eee4); color: var(--lab-ink, #0f1620);
+            font-family: var(--lab-font-mono, monospace); font-size: 14px; font-weight: 600;
+            text-align: right;
+        }
+        .num-input:focus { outline: none; border-color: var(--lab-accent, #c8324a); }
+
+        .accordion-head {
+            cursor: pointer; display: flex; justify-content: space-between;
+            align-items: center; font-weight: 600;
+        }
+        details > summary { list-style: none; cursor: pointer; }
+        details > summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body class="bg-gray-50 lab-sim">
@@ -168,865 +216,444 @@
     <script type="text/babel">
         const { useState, useEffect, useRef } = React;
 
-        // Kompakt reglage-rad för inställningsrutan uppe till höger i
-        // fullskärm: etikett + värde på en rad, glidaren under. Definieras
-        // UTANFÖR komponenten: annars blir den en ny komponenttyp vid varje
-        // render och glidaren monteras om mitt i draget.
-        const StSlider = ({ label, value, min, max, step, unit, onChange, fmtFn }) => (
+        const fmt = (n, d = 1) => {
+            const s = n.toFixed(d);
+            if (parseFloat(s) === 0) return '0';
+            return s.replace('.', ',').replace('-', '−');
+        };
+
+        // ── Rörelserna ───────────────────────────────────────────
+        // Tiden går från 0 till 10 s och läget hålls mellan −40 m och 80 m.
+        const TMAX = 10, SMIN = -40, SMAX = 80, A = 0.6;
+        const RORELSER = {
+            konstant: { namn: 'Konstant hastighet', min: -3, max: 6, start: 5, etikett: 'Hastighet, <em>v</em>',
+                s: (v, t) => v * t, v: (v) => v },
+            okande: { namn: 'Ökande hastighet', min: 0, max: 3, start: 1, etikett: 'Hastighet vid starten',
+                s: (v, t) => v * t + A * t * t / 2, v: (v, t) => v + A * t },
+            minskande: { namn: 'Minskande hastighet', min: 3, max: 6, start: 5, etikett: 'Hastighet vid starten',
+                s: (v, t) => v * t - A * t * t / 2, v: (v, t) => v - A * t },
+            // ut med farten v, inbromsning 3,5–4,5 s, stilla, och tillbaka från 5,5–6,5 s
+            tur: { namn: 'Fram och tillbaka', min: 1, max: 6, start: 6, etikett: 'Fart på vägen',
+                s: (v, t) => {
+                    if (t <= 3.5) return v * t;
+                    if (t <= 4.5) return v * (3.5 + (t - 3.5) - (t - 3.5) ** 2 / 2);
+                    if (t <= 5.5) return 4 * v;
+                    if (t <= 6.5) return 4 * v - v * (t - 5.5) ** 2 / 2;
+                    return 3.5 * v - v * (t - 6.5);
+                },
+                v: (v, t) => t <= 3.5 ? v : t <= 4.5 ? v * (4.5 - t) : t <= 5.5 ? 0 : t <= 6.5 ? -v * (t - 5.5) : -v },
+        };
+        const VISA = [['inget', 'Bara grafen'], ['sekant', 'Medelhastighet (sekant)'], ['tangent', 'Momentanhastighet (tangent)']];
+        const klam = (x, a, b) => Math.max(a, Math.min(b, x));
+
+        const FARG = { graf: '#c0392b', linje: '#2563c9', ink: '#0f1620', dov: '#4a5260', axel: '#38bdf8' };
+
+        // ── Cyklisten: hjulen står på vägen i (x, y) ─────────────
+        const Cyklist = ({ x, y, hall, vridning }) => {
+            const ped = vridning * 0.45, fot = (f) => [-1 + 4.6 * Math.cos(ped + f), -9 + 4.6 * Math.sin(ped + f)];
+            const ben = (f, farg) => {
+                const [fx, fy] = fot(f), hx = -7, hy = -27, mx = (fx + hx) / 2, my = (fy + hy) / 2;
+                const L = Math.hypot(fx - hx, fy - hy), h = Math.sqrt(Math.max(0, 11 * 11 - L * L / 4));
+                const kx = mx + h * (hy - fy) / L * -1, ky = my + h * (hx - fx) / L;
+                return <polyline points={`${hx},${hy} ${kx},${ky} ${fx},${fy}`} fill="none" stroke={farg} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round" />;
+            };
+            const hjul = (cx) => (
+                <g transform={`translate(${cx} -9.5)`}>
+                    <circle r="9" fill="none" stroke={FARG.ink} strokeWidth="1.9" />
+                    <g transform={`rotate(${vridning * 180 / Math.PI})`} stroke="rgba(15,22,32,0.45)" strokeWidth="0.8">
+                        <line x1="-9" x2="9" /><line y1="-9" y2="9" />
+                        <line x1="-6.4" y1="-6.4" x2="6.4" y2="6.4" /><line x1="-6.4" y1="6.4" x2="6.4" y2="-6.4" />
+                    </g>
+                </g>
+            );
+            return (
+                <g transform={`translate(${x} ${y}) scale(${hall < 0 ? -1.15 : 1.15} 1.15)`}>
+                    {hjul(-14)}{hjul(14)}
+                    {ben(Math.PI, '#31506e')}
+                    <g stroke="#c8324a" strokeWidth="2.2" fill="none" strokeLinejoin="round" strokeLinecap="round">
+                        <path d="M -14 -9.5 L -1 -9 L 9 -23 L -7 -23 Z M -14 -9.5 L -7 -23 L -1 -9 M 14 -9.5 L 8.6 -26" />
+                    </g>
+                    <path d="M -11 -25.5 L -4 -25.5 M 6.5 -27 L 11.5 -28 L 12.5 -25.5" stroke={FARG.ink} strokeWidth="2.2" fill="none" strokeLinecap="round" />
+                    {ben(0, '#1f3a55')}
+                    <path d="M -7 -28 L 1 -41" stroke="#2a7f8a" strokeWidth="7" strokeLinecap="round" />
+                    <path d="M 1 -40 L 5 -32 L 10.5 -28.5" stroke="#d9a07a" strokeWidth="2.8" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <circle cx="5" cy="-49" r="4.6" fill="#d9a07a" />
+                    <path d="M -0.5 -49.5 A 5.6 5.6 0 0 1 10.6 -50.5 Z" fill={FARG.ink} />
+                </g>
+            );
+        };
+
+        // ── Scenen: vägen överst, diagrammet under ───────────────
+        const Scen = ({ smal, fullskarm, f, g, t, spelar, visa, svar, t1, t2, svgRef, onDrag }) => {
+            const W = smal ? 400 : 700, H = 570, fs = smal ? 16 : 15;
+            const vx0 = smal ? 40 : 56, vx1 = W - (smal ? 30 : 40), vagY = 122;
+            const X = (s) => vx0 + (s - SMIN) / (SMAX - SMIN) * (vx1 - vx0);
+            const gx0 = smal ? 44 : 56, gx1 = W - (smal ? 30 : 40), gy0 = 208, gy1 = H - 22;
+            const GX = (tt) => gx0 + tt / TMAX * (gx1 - gx0), GY = (s) => gy1 - (s - SMIN) / (SMAX - SMIN) * (gy1 - gy0);
+            const bana = (slut) => { const p = []; const n = Math.max(1, Math.round(slut * 20)); for (let i = 0; i <= n; i++) { const q = slut * i / n; p.push(`${GX(q).toFixed(1)},${GY(f(q)).toFixed(1)}`); } return p.join(' '); };
+            const sNu = f(t), vNu = g(t);
+            const steg = []; for (let s = SMIN; s <= SMAX; s += 20) steg.push(s);
+            const text = (x, y, inn, o = {}) => <text x={x} y={y} fontSize={o.fs || fs} textAnchor={o.a || 'middle'} fill={o.c || FARG.dov} fontWeight={o.b || 400}>{inn}</text>;
+            const pil = (x1, y1, x2, y2) => {
+                const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, w = (y2 - y1) / L, bx = x2 - u * 10, by = y2 - w * 10;
+                return <g><line x1={x1} y1={y1} x2={bx} y2={by} stroke={FARG.axel} strokeWidth="2" /><polygon points={`${bx - w * 4.5},${by + u * 4.5} ${x2},${y2} ${bx + w * 4.5},${by - u * 4.5}`} fill={FARG.axel} /></g>;
+            };
+            // linjen (sekant eller tangent) och dess trappsteg
+            let hjalp = null;
+            if (!spelar && visa !== 'inget') {
+                const ta = visa === 'sekant' ? t1 : klam(t - 2, 0, TMAX - 4), tb = visa === 'sekant' ? t2 : ta + 4;
+                const lut = visa === 'sekant' ? (f(t2) - f(t1)) / (t2 - t1) : vNu, m = visa === 'sekant' ? f(t1) - lut * t1 : sNu - lut * t;
+                const lin = (q) => m + lut * q;
+                let a = Math.max(0, ta - 1.2), b = Math.min(TMAX, tb + 1.2);
+                const granser = [(SMIN - m) / lut, (SMAX - m) / lut].filter(isFinite);
+                if (granser.length === 2) { a = Math.max(a, Math.min(...granser)); b = Math.min(b, Math.max(...granser)); }
+                const sa = lin(ta), sb = lin(tb), ds = sb - sa;
+                const hx = (GX(ta) + GX(tb)) / 2, y0 = GY(0);
+                // Δt på den sida om trappsteget som inte är inne i triangeln, aldrig på tidsaxeln eller dess tal
+                const under = ds >= -0.05;
+                let dtY = GY(sa) + (under ? fs + 5 : -8);
+                if (dtY > y0 - 5 && dtY - fs < y0 + fs + 8) dtY = under ? y0 + 2 * fs + 12 : y0 - 8;
+                if (!under && dtY > GY(sa) - 5) dtY = GY(sa) - 8;
+                // Δs på första lediga plats: varken grafen, linjen, tidsaxeln eller Δt får gå igenom texten
+                const br = fs * 6.4, hoger = GX(tb) + 9 + br < W, lx = hoger ? GX(tb) + 9 : W - 6 - br;
+                const ledig = (y) => {
+                    if (y - fs < gy0 - 6 || y > gy1 - 4) return false;
+                    if (y > y0 - 4 && y - fs < y0 + fs + 6) return false;
+                    if (!hoger && y > Math.min(GY(sa), GY(sb)) - 3 && y - fs < Math.max(GY(sa), GY(sb)) + 3) return false;
+                    if (Math.abs(y - dtY) < fs + 3 && lx < hx + br / 2) return false;
+                    for (let i = 0; i <= 24; i++) {
+                        const px = lx - 4 + (br + 4) * i / 24, q = (px - gx0) / (gx1 - gx0) * TMAX;
+                        if (q > TMAX || q < 0) continue;
+                        const ys = [GY(f(q))]; if (q >= a && q <= b) ys.push(GY(lin(q)));
+                        if (!hoger && q >= ta && q <= tb) ys.push(GY(sa));
+                        if (ys.some((k) => k > y - fs - 3 && k < y + 6)) return false;
+                    }
+                    return true;
+                };
+                const mitt = (GY(sa) + GY(sb)) / 2 + 5;
+                let dsY = mitt;
+                for (let k = 0; k <= 170; k += 5) { if (ledig(mitt - k)) { dsY = mitt - k; break; } if (ledig(mitt + k)) { dsY = mitt + k; break; } }
+                const dsText = <React.Fragment>Δ<tspan fontStyle="italic">s</tspan> = {fmt(ds)} m</React.Fragment>;
+                hjalp = (
+                    <g>
+                        <line x1={GX(a)} y1={GY(lin(a))} x2={GX(b)} y2={GY(lin(b))} stroke={FARG.linje} strokeWidth="2.6" />
+                        <line x1={GX(ta)} y1={GY(sa)} x2={GX(tb)} y2={GY(sa)} stroke={FARG.linje} strokeWidth="1.8" strokeDasharray="5 4" />
+                        <line x1={GX(tb)} y1={GY(sa)} x2={GX(tb)} y2={GY(sb)} stroke={FARG.linje} strokeWidth="1.8" strokeDasharray="5 4" />
+                        {text(hx, dtY, <React.Fragment>Δ<tspan fontStyle="italic">t</tspan> = {fmt(tb - ta)} s</React.Fragment>, { c: FARG.linje, b: 600 })}
+                        {text(lx, dsY, dsText, { c: FARG.linje, b: 600, a: 'start' })}
+                    </g>
+                );
+            }
+            const grepp = (id, tt, farg) => (
+                <g key={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={(e) => onDrag(e, id, (px) => (px - gx0) / (gx1 - gx0) * TMAX)}>
+                    <circle cx={GX(tt)} cy={GY(f(tt))} r="22" fill="transparent" style={{ touchAction: 'none' }} />
+                    <circle cx={GX(tt)} cy={GY(f(tt))} r="7" fill={farg} stroke="#f6f2ea" strokeWidth="1.5" />
+                </g>
+            );
+            return (
+                <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio={fullskarm && !smal ? 'xMinYMid meet' : 'xMidYMid meet'}
+                     fontFamily="Poppins, sans-serif" role="img" aria-label="En cyklist på en rak väg och ett läge-tid-diagram över rörelsen">
+                    {/* vägen med läget i meter */}
+                    <rect x="0" y={vagY} width={W} height="9" fill="#b9bdbf" />
+                    <line x1="0" y1={vagY} x2={W} y2={vagY} stroke={FARG.dov} strokeWidth="1.4" />
+                    {steg.map((s) => <g key={s}><line x1={X(s)} y1={vagY} x2={X(s)} y2={vagY + 9} stroke={FARG.ink} strokeWidth={s === 0 ? 2.6 : 1.4} />{text(X(s), vagY + 27, fmt(s, 0), { b: s === 0 ? 700 : 400 })}</g>)}
+                    {text((vx0 + vx1) / 2, vagY + 48, <React.Fragment>läge <tspan fontStyle="italic">s</tspan> (m)</React.Fragment>, { c: FARG.ink })}
+                    <g>{/* träd vid läget 0 */}
+                        <line x1={X(0)} y1={vagY} x2={X(0)} y2={vagY - 34} stroke="#7a5a3c" strokeWidth="5" />
+                        <circle cx={X(0)} cy={vagY - 50} r="19" fill="#7fa56f" /><circle cx={X(0) - 12} cy={vagY - 40} r="12" fill="#8db27c" /><circle cx={X(0) + 12} cy={vagY - 41} r="12" fill="#739963" />
+                    </g>
+                    <Cyklist x={X(sNu)} y={vagY} hall={vNu < -0.001 ? -1 : (vNu > 0.001 || t < 5 ? 1 : -1)} vridning={(X(sNu) - X(0)) / 10.4} />
+                    {/* diagrammet */}
+                    {steg.map((s) => <line key={'h' + s} x1={gx0} y1={GY(s)} x2={gx1} y2={GY(s)} stroke="rgba(15,22,32,0.13)" strokeWidth="1" />)}
+                    {Array.from({ length: TMAX }, (_, i) => <line key={'v' + i} x1={GX(i + 1)} y1={gy0} x2={GX(i + 1)} y2={gy1} stroke="rgba(15,22,32,0.13)" strokeWidth="1" />)}
+                    {pil(gx0, gy1, gx0, gy0 - 26)}{pil(gx0, GY(0), gx1 + 20, GY(0))}
+                    {steg.map((s) => <React.Fragment key={'t' + s}>{text(gx0 - 7, GY(s) + 5, fmt(s, 0), { a: 'end' })}</React.Fragment>)}
+                    {Array.from({ length: TMAX / 2 }, (_, i) => <React.Fragment key={'x' + i}>{text(GX(2 * i + 2), GY(0) + fs + 4, 2 * i + 2)}</React.Fragment>)}
+                    {text(gx0 + 10, gy0 - 14, <tspan fontStyle="italic">s</tspan>, { a: 'start', c: FARG.ink })}{text(gx0 - 9, gy0 - 14, 'm', { a: 'end', c: FARG.ink })}
+                    {text(gx1 + 16, GY(0) - 9, <tspan fontStyle="italic">t</tspan>, { c: FARG.ink })}{text(gx1 + 16, GY(0) + fs + 4, 's', { c: FARG.ink })}
+                    {spelar && <polyline points={bana(TMAX)} fill="none" stroke={FARG.graf} strokeWidth="2" opacity="0.18" />}
+                    <polyline points={bana(spelar ? Math.max(t, 0.05) : TMAX)} fill="none" stroke={FARG.graf} strokeWidth="3.2" strokeLinejoin="round" />
+                    {(visa === 'inget' || spelar) && <g stroke="rgba(15,22,32,0.4)" strokeWidth="1.2" strokeDasharray="3 4">
+                        <line x1={GX(t)} y1={GY(0)} x2={GX(t)} y2={GY(sNu)} /><line x1={gx0} y1={GY(sNu)} x2={GX(t)} y2={GY(sNu)} />
+                    </g>}
+                    {hjalp}
+                    {visa === 'sekant' && !spelar ? [grepp('t1', t1, FARG.linje), grepp('t2', t2, FARG.linje)] : null}
+                    {(visa !== 'sekant' || spelar) && grepp('t', t, FARG.ink)}
+                </svg>
+            );
+        };
+
+        // ── Reglage (på toppnivå, så att de inte monteras om) ────
+        const Reglage = ({ label, value, min, max, step, unit, onChange }) => (
             <div className="st-slider">
-                <div className="st-slider-top">
+                <div className="st-slider-top" style={{ display: 'flex', justifyContent: 'space-between', gap: 10 }}>
                     <span dangerouslySetInnerHTML={{ __html: label }} />
-                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink, #0f1620)' }}>
-                        {fmtFn(value)} {unit}
-                    </span>
+                    <span style={{ whiteSpace: 'nowrap', fontWeight: 600, color: 'var(--lab-ink)' }}>{fmt(value)} {unit}</span>
                 </div>
-                <input type="range" min={min} max={max} step={step} value={value}
-                       onChange={(e) => onChange(parseFloat(e.target.value))} />
+                <input type="range" min={min} max={max} step={step} value={value} aria-label={label.replace(/<[^>]+>/g, '')}
+                       onChange={(e) => onChange(parseFloat(e.target.value))} style={{ width: '100%' }} />
             </div>
         );
+        const Vbl = ({ label, children }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.1 }}>
+                <span className="flbl">{label}</span><span className="fnum">{children}</span>
+                <span className="flbl" aria-hidden="true" style={{ visibility: 'hidden' }}>{label}</span>
+            </div>
+        );
+        const Brak = ({ top, bottom, over, under, size = 19 }) => (
+            <div className="flex flex-col items-center" style={{ lineHeight: 1.15, fontSize: size }}>
+                {over && <span className="flbl brak-etikett">{over}</span>}
+                <span style={{ padding: '0 3px 3px' }}>{top}</span>
+                <span style={{ padding: '3px 3px 0', borderTop: '2px solid currentColor', alignSelf: 'stretch', textAlign: 'center' }}>{bottom}</span>
+                {under && <span className="flbl brak-etikett">{under}</span>}
+            </div>
+        );
+        const Varde = ({ label, children }) => (
+            <div style={{ border: '1px solid var(--lab-line, rgba(15,22,32,0.14))', borderRadius: 8, padding: '7px 10px' }}>
+                <div className="flbl" style={{ textTransform: 'none', letterSpacing: 0, fontSize: 12 }}>{label}</div>
+                <div style={{ fontWeight: 600, fontSize: 17, color: 'var(--lab-ink)' }}>{children}</div>
+            </div>
+        );
+        const par = (x) => x < -0.05 ? `(${fmt(x)})` : fmt(x);
 
-        const DistanceTimeSimulation = () => {
-            const [motionType, setMotionType] = useState('constant-velocity');
-            const [s0, setS0] = useState(0); // Initial position (m)
-            const [velocity, setVelocity] = useState(5); // Velocity (m/s)
-            const [showSlope, setShowSlope] = useState(false);
-            const [showKValue, setShowKValue] = useState(false); // Visa k-värdet (lutningen) vid tangenten
-            const [tangentTime, setTangentTime] = useState(5); // Time for tangent point
+        const App = () => {
+            const [typ, setTyp] = useState('konstant');
+            const [s0, setS0] = useState(0);
+            const [v, setV] = useState(4);
+            const [t, setT] = useState(5);
+            const [t1, setT1] = useState(2);
+            const [t2, setT2] = useState(6);
+            const [visa, setVisa] = useState('inget');
+            const [svar, setSvar] = useState(false);
+            const [spelar, setSpelar] = useState(false);
+            const [smal, setSmal] = useState(() => window.innerWidth <= 600);
+            const [fullskarm, setFullskarm] = useState(false);
+            const [ruta, setRuta] = useState(true);
+            const wrapRef = useRef(null), svgRef = useRef(null), dragRef = useRef(null);
 
-            // Fullskärm
-            const [isFullscreen, setIsFullscreen] = useState(false);
-            const [togglesOpen, setTogglesOpen] = useState(true);
-            const sceneWrapRef = useRef(null);
+            const R = RORELSER[typ];
+            const f = (q) => s0 + R.s(v, q), g = (q) => R.v(v, q);
+
             useEffect(() => {
-                const handler = () => setIsFullscreen(
-                    document.fullscreenElement === sceneWrapRef.current ||
-                    document.webkitFullscreenElement === sceneWrapRef.current
-                );
-                document.addEventListener('fullscreenchange', handler);
-                document.addEventListener('webkitfullscreenchange', handler);
-                return () => {
-                    document.removeEventListener('fullscreenchange', handler);
-                    document.removeEventListener('webkitfullscreenchange', handler);
-                };
+                const h = () => setSmal(window.innerWidth <= 600);
+                const fsH = () => setFullskarm((document.fullscreenElement || document.webkitFullscreenElement) === wrapRef.current && !!wrapRef.current);
+                window.addEventListener('resize', h);
+                document.addEventListener('fullscreenchange', fsH); document.addEventListener('webkitfullscreenchange', fsH);
+                return () => { window.removeEventListener('resize', h); document.removeEventListener('fullscreenchange', fsH); document.removeEventListener('webkitfullscreenchange', fsH); };
             }, []);
-            const toggleFullscreen = () => {
-                const el = sceneWrapRef.current;
-                if (!el) return;
-                if (document.fullscreenElement || document.webkitFullscreenElement)
-                    (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+            const vaxlaFullskarm = () => {
+                const el = wrapRef.current;
+                if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
                 else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
             };
 
-            // Dra tangeringspunkten med musen/fingret
-            const svgRef = useRef(null);
-            const draggingRef = useRef(false);
-            const [isDragging, setIsDragging] = useState(false);
-
-            const clientToTime = (clientX, clientY) => {
-                const svg = svgRef.current;
-                if (!svg || !svg.getScreenCTM) return null;
-                const ctm = svg.getScreenCTM();
-                if (!ctm) return null;
-                const pt = svg.createSVGPoint();
-                pt.x = clientX; pt.y = clientY;
-                const loc = pt.matrixTransform(ctm.inverse());
-                // Invertera scaleX: t = (x − padding) / graphWidth · FIXED_MAX_TIME
-                let t = ((loc.x - padding) / graphWidth) * FIXED_MAX_TIME;
-                t = Math.round(t * 10) / 10; // steglöst (0,1 s) — matchar 1-decimals visning
-                return Math.max(0, Math.min(FIXED_MAX_TIME, t));
-            };
-
-            const startTangentDrag = (e) => {
-                draggingRef.current = true;
-                setIsDragging(true);
-                const t = clientToTime(e.clientX, e.clientY);
-                if (t !== null) setTangentTime(t);
-                e.preventDefault();
-            };
-
+            // uppspelning i verklig tid
             useEffect(() => {
-                const move = (e) => {
-                    if (!draggingRef.current) return;
-                    const t = clientToTime(e.clientX, e.clientY);
-                    if (t !== null) setTangentTime(t);
+                if (!spelar) return;
+                let id, forr = null, tid = t >= TMAX - 0.01 ? 0 : t;
+                const steg = (nu) => {
+                    if (forr !== null) tid += Math.min(0.1, (nu - forr) / 1000);
+                    forr = nu;
+                    if (tid >= TMAX) { setT(TMAX); setSpelar(false); return; }
+                    setT(tid);
+                    id = requestAnimationFrame(steg);
                 };
-                const up = () => {
-                    if (!draggingRef.current) return;
-                    draggingRef.current = false;
-                    setIsDragging(false);
+                id = requestAnimationFrame(steg);
+                return () => cancelAnimationFrame(id);
+            }, [spelar]);
+
+            // dra i punkterna på grafen
+            useEffect(() => {
+                const flytta = (e) => {
+                    const d = dragRef.current; if (!d || !svgRef.current) return;
+                    const p = svgRef.current.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+                    const q = klam(Math.round(d.tid(p.matrixTransform(svgRef.current.getScreenCTM().inverse()).x) * 10) / 10, 0, TMAX);
+                    if (d.id === 't') setT(q);
+                    if (d.id === 't1') setT1((x) => d.t2 === undefined ? x : klam(q, 0, d.t2 - 0.5));
+                    if (d.id === 't2') setT2((x) => d.t1 === undefined ? x : klam(q, d.t1 + 0.5, TMAX));
                 };
-                window.addEventListener('pointermove', move);
-                window.addEventListener('pointerup', up);
-                return () => {
-                    window.removeEventListener('pointermove', move);
-                    window.removeEventListener('pointerup', up);
-                };
+                const slapp = () => { dragRef.current = null; };
+                window.addEventListener('pointermove', flytta); window.addEventListener('pointerup', slapp); window.addEventListener('pointercancel', slapp);
+                return () => { window.removeEventListener('pointermove', flytta); window.removeEventListener('pointerup', slapp); window.removeEventListener('pointercancel', slapp); };
             }, []);
+            const borjaDra = (e, id, tid) => { e.preventDefault(); setSpelar(false); setSvar(false); dragRef.current = { id, tid, t1, t2 }; };
 
-            // Helper function to format numbers with comma as decimal separator (Swedish standard)
-            const formatNumber = (num, decimals = 1) => {
-                return num.toFixed(decimals).replace('.', ',');
-            };
-            // en decimal för värden — men exakt 0 skrivs utan decimal ("0")
-            const fmt = (num) => {
-                const s = formatNumber(num, 1);
-                return (s === '0,0' || s === '-0,0') ? '0' : s;
+            const valjTyp = (k) => { setSpelar(false); setSvar(false); setTyp(k); setV(RORELSER[k].start); };
+            const valjVisa = (k) => { setSpelar(false); setSvar(false); setVisa(k); if (k === 'tangent') setT((x) => Math.round((x > 9.9 ? 5 : x) * 10) / 10); };
+            const borjaOm = () => { setSpelar(false); setSvar(false); setT(0); };
+            const andra = (satt) => (x) => { setSvar(false); satt(x); };
+            const spelText = spelar ? 'Pausa' : t >= TMAX - 0.01 ? 'Spela igen' : 'Spela';
+
+            // värden till uträkningen
+            const ta = visa === 'sekant' ? t1 : klam(t - 2, 0, TMAX - 4), tb = visa === 'sekant' ? t2 : ta + 4;
+            const lut = visa === 'sekant' ? (f(t2) - f(t1)) / (t2 - t1) : g(t);
+            const ds = lut * (tb - ta);
+            let vag = 0; for (let i = 0; i < 400; i++) vag += Math.abs(g(t1 + (t2 - t1) * (i + 0.5) / 400)) * (t2 - t1) / 400;
+            const visaV = visa !== 'tangent' || svar;
+
+            const beskrivning = () => {
+                if (typ === 'konstant') return v === 0 ? 'Grafen är vågrät: läget ändras inte, och cyklisten står still.'
+                    : v > 0 ? 'Grafen är en rät linje: hastigheten är konstant. Läget ökar lika mycket varje sekund.'
+                    : 'Linjen lutar nedåt: läget minskar, och hastigheten är negativ. Cyklisten rör sig åt det negativa hållet.';
+                if (typ === 'okande') return 'Kurvan blir brantare och brantare: hastigheten ökar hela tiden.';
+                if (typ === 'minskande') return 'Kurvan blir flackare: hastigheten minskar. ' + (v < 5.95 ? 'Där kurvan är som högst är hastigheten noll. Sedan är hastigheten negativ, och cyklisten har vänt.' : 'Efter 10 s är hastigheten noll.');
+                return 'Uppåt: cyklisten rör sig framåt. Vågrätt: cyklisten står still. Nedåt: cyklisten rör sig tillbaka.';
             };
 
-            // Kursiv variabel (HTML)
-            const V = ({ children }) => <em>{children}</em>;
-            // Bråk med rakt divisionsstreck (HTML) – täljare över nämnare
-            const Frac = ({ num, den }) => (
-                <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center', verticalAlign: 'middle', margin: '0 0.3em' }}>
-                    <span style={{ padding: '0 0.45em', lineHeight: 1.15 }}>{num}</span>
-                    <span style={{ borderTop: '1.6px solid currentColor', padding: '0 0.45em', lineHeight: 1.25, width: '100%', textAlign: 'center' }}>{den}</span>
-                </span>
+            const reglage = () => (
+                <div className="st-sliders" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <Reglage label="Läge vid starten, <em>s</em>₀" value={s0} min={-10} max={20} step={1} unit="m" onChange={andra(setS0)} />
+                    <Reglage label={R.etikett} value={v} min={R.min} max={R.max} step={0.5} unit="m/s" onChange={andra(setV)} />
+                    {visa !== 'sekant' && <Reglage label="Tid, <em>t</em>" value={t} min={0} max={TMAX} step={0.1} unit="s" onChange={(x) => { setSpelar(false); setSvar(false); setT(x); }} />}
+                </div>
             );
 
-            // Calculate position at time t
-            const getPosition = (t) => {
-                switch(motionType) {
-                    case 'constant-velocity':
-                        return s0 + velocity * t;
-                    case 'accelerating':
-                        // s = s0 + v0*t + (1/2)*a*t²
-                        // Using velocity as v0 and acceleration = 1 m/s²
-                        return s0 + velocity * t + 0.5 * 1 * Math.pow(t, 2);
-                    case 'decelerating':
-                        // Deceleration with a = -0.5 m/s²
-                        return s0 + velocity * t + 0.5 * (-0.5) * Math.pow(t, 2);
-                    default:
-                        return s0;
-                }
-            };
-
-            // Calculate instantaneous velocity at time t (slope)
-            const getVelocityAtTime = (t) => {
-                switch(motionType) {
-                    case 'constant-velocity':
-                        return velocity;
-                    case 'accelerating':
-                        // v = v0 + at, where a = 1 m/s²
-                        return velocity + 1 * t;
-                    case 'decelerating':
-                        // v = v0 + at, where a = -0.5 m/s²
-                        return velocity + (-0.5) * t;
-                    default:
-                        return velocity;
-                }
-            };
-
-            // Calculate average velocity (slope) between two points
-            const getAverageSlope = (t1, t2) => {
-                const s1 = getPosition(t1);
-                const s2 = getPosition(t2);
-                return (s2 - s1) / (t2 - t1);
-            };
-
-            // SVG parameters
-            const svgWidth = 700;
-            const svgHeight = 400;
-            const padding = 60;
-            const graphWidth = svgWidth - 2 * padding;
-            const graphHeight = svgHeight - 2 * padding;
-
-            // Fixed scale for pedagogical clarity
-            const FIXED_MAX_TIME = 20;
-            const FIXED_MAX_S = 150;
-            const FIXED_MIN_S = -150;
-
-            const minS = FIXED_MIN_S;
-            const maxS = FIXED_MAX_S;
-
-            // Y-axis values: jämna 50-steg (-150 … 0 … 150) för lättläst rutnät
-            const sStep = 50;
-            const yAxisValues = [];
-            for (let s = minS; s <= maxS; s += sStep) {
-                yAxisValues.push(s);
-            }
-            // X-axel: rutnät och etiketter var 2:e sekund (0, 2, … 20)
-            const tStep = 2;
-            const xAxisValues = [];
-            for (let t = 0; t <= FIXED_MAX_TIME; t += tStep) {
-                xAxisValues.push(t);
-            }
-
-            // Scale functions with fixed ranges
-            const scaleX = (t) => padding + (t / FIXED_MAX_TIME) * graphWidth;
-            const scaleY = (s) => svgHeight - padding - ((s - minS) / (maxS - minS)) * graphHeight;
-
-            // Generate path for graph
-            const generatePath = () => {
-                const points = [];
-                const steps = 100;
-                for (let i = 0; i <= steps; i++) {
-                    const t = (i / steps) * FIXED_MAX_TIME;
-                    const s = getPosition(t);
-                    points.push(`${scaleX(t)},${scaleY(s)}`);
-                }
-                return `M ${points.join(' L ')}`;
-            };
-
-            const avgSlope = getAverageSlope(2, 6);
-            const velocityAtTangent = getVelocityAtTime(tangentTime);
-            const positionAtTangent = getPosition(tangentTime);
-
-            // Δs/Δt-triangel på tangenten (samma två punkter används i grafen och i uträkningen).
-            // Fönstret ligger till vänster om tangeringspunkten; klamras in mot vänsterkanten.
-            const TRI_DT = 4;
-            let triTb = tangentTime;
-            let triTa = tangentTime - TRI_DT;
-            if (triTa < 0) { triTa = 0; triTb = TRI_DT; }
-            const tangentLineS = (tau) => positionAtTangent + velocityAtTangent * (tau - tangentTime);
-            const triSa = tangentLineS(triTa);
-            const triSb = tangentLineS(triTb);
-            const triDt = triTb - triTa;
-            const triDs = triSb - triSa;
-
             return (
-                <div className="min-h-screen bg-gray-50 py-8 px-4">
-                    <div className="max-w-7xl mx-auto">
-                        {/* Header */}
-                        <div className="text-center mb-8">
-                            <h1 className="text-5xl font-bold text-gray-900 mb-4">Läge-tid-diagram</h1>
-                            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                                Utforska hur läget förändras över tid. Lär dig tolka grafer och beräkna hastighet från lutning!
-                            </p>
+                <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
+                    <div className="max-w-6xl mx-auto pt-6">
+                        <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-2.3">Fysik nivå 1</a> / Läge-tid-diagram
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Läge-tid-diagram</h1>
+                        <p className="mt-2 mb-4" style={{ color: 'var(--lab-ink-soft)', maxWidth: 780 }}>
+                            En cyklist rör sig längs en rak väg. Diagrammet under vägen visar cyklistens läge vid varje tidpunkt.
+                            Tryck på <strong>Spela</strong> och jämför rörelsen med grafen. Dra sedan i punkterna på grafen.
+                        </p>
+                        <div className="glass-card rounded-xl p-4 mb-5 flex flex-wrap items-center gap-x-2 gap-y-3" style={{ color: 'var(--lab-ink)' }}>
+                            <Vbl label="Hastighet"><em>v</em></Vbl><span className="fnum">=</span>
+                            <div style={{ padding: '0 26px 0 32px' }}><Brak over="Förflyttning" under="Tid" top={<span>Δ<em>s</em></span>} bottom={<span>Δ<em>t</em></span>} /></div>
+                            <span className="fnum">=</span>
+                            <Brak top={<span><em>s</em>₂ − <em>s</em>₁</span>} bottom={<span><em>t</em>₂ − <em>t</em>₁</span>} />
+                            <span style={{ marginLeft: 14, color: 'var(--lab-ink-soft)' }}>= linjens lutning</span>
                         </div>
 
-                        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            {/* Main Graph Area */}
-                            <div className="lg:col-span-2 space-y-6">
-                                {/* Graph */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h2 className="text-2xl font-bold mb-4 text-gray-800">Läge-tid-graf</h2>
-                                    <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <svg ref={svgRef} viewBox={`0 0 ${svgWidth} ${svgHeight}`} preserveAspectRatio="xMidYMid meet" className="bg-white">
-                                        <defs>
-                                            <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
-                                                <polygon points="0 0, 10 3, 0 6" fill="#38bdf8" />
-                                            </marker>
-                                        </defs>
-
-                                        {/* Grid lines */}
-                                        {xAxisValues.map((t, i) => (
-                                            <line
-                                                key={`grid-x-${i}`}
-                                                x1={scaleX(t)}
-                                                y1={padding}
-                                                x2={scaleX(t)}
-                                                y2={svgHeight - padding}
-                                                stroke="#a7b0bd"
-                                                strokeWidth="1"
-                                            />
-                                        ))}
-                                        {yAxisValues.map((s, i) => (
-                                            <line
-                                                key={`grid-y-${i}`}
-                                                x1={padding}
-                                                y1={scaleY(s)}
-                                                x2={svgWidth - padding}
-                                                y2={scaleY(s)}
-                                                stroke="#a7b0bd"
-                                                strokeWidth="1"
-                                            />
-                                        ))}
-
-                                        {/* Axes with arrows (cyan, svensk diagramkonvention) */}
-                                        <line
-                                            x1={padding}
-                                            y1={scaleY(0)}
-                                            x2={svgWidth - padding + 10}
-                                            y2={scaleY(0)}
-                                            stroke="#38bdf8"
-                                            strokeWidth="2"
-                                            markerEnd="url(#arrowhead)"
-                                        />
-                                        <line
-                                            x1={padding}
-                                            y1={svgHeight - padding}
-                                            x2={padding}
-                                            y2={padding - 10}
-                                            stroke="#38bdf8"
-                                            strokeWidth="2"
-                                            markerEnd="url(#arrowhead)"
-                                        />
-
-                                        {/* Axis labels */}
-                                        {xAxisValues.map((t, i) => (
-                                            <text
-                                                key={`label-x-${i}`}
-                                                x={scaleX(t)}
-                                                y={scaleY(0) + 20}
-                                                textAnchor="middle"
-                                                fontSize="12"
-                                                fill="#666"
-                                            >
-                                                {t}
-                                            </text>
-                                        ))}
-                                        {yAxisValues.map((s, i) => (
-                                            <text
-                                                key={`label-y-${i}`}
-                                                x={padding - 10}
-                                                y={scaleY(s) + 5}
-                                                textAnchor="end"
-                                                fontSize="12"
-                                                fill="#666"
-                                            >
-                                                {s}
-                                            </text>
-                                        ))}
-
-                                        {/* Axis titles */}
-                                        <text x={svgWidth / 2} y={svgHeight - 10} textAnchor="middle" fontSize="16" fontWeight="bold" fill="#334155">
-                                            Tid (s)
-                                        </text>
-                                        <text
-                                            x={20}
-                                            y={svgHeight / 2}
-                                            textAnchor="middle"
-                                            fontSize="16"
-                                            fontWeight="bold"
-                                            fill="#334155"
-                                            transform={`rotate(-90, 20, ${svgHeight / 2})`}
-                                        >
-                                            Läge (m)
-                                        </text>
-
-                                        {/* Main graph line */}
-                                        <path
-                                            d={generatePath()}
-                                            fill="none"
-                                            stroke="#ef4444"
-                                            strokeWidth="3"
-                                        />
-
-                                        {/* Slope indicator */}
-                                        {showSlope && motionType === 'constant-velocity' && (
-                                            <>
-                                                {/* Slope triangle */}
-                                                <line
-                                                    x1={scaleX(2)}
-                                                    y1={scaleY(getPosition(2))}
-                                                    x2={scaleX(6)}
-                                                    y2={scaleY(getPosition(6))}
-                                                    stroke="#10b981"
-                                                    strokeWidth="2"
-                                                    strokeDasharray="5,5"
-                                                />
-                                                <line
-                                                    x1={scaleX(2)}
-                                                    y1={scaleY(getPosition(2))}
-                                                    x2={scaleX(6)}
-                                                    y2={scaleY(getPosition(2))}
-                                                    stroke="#10b981"
-                                                    strokeWidth="2"
-                                                />
-                                                <line
-                                                    x1={scaleX(6)}
-                                                    y1={scaleY(getPosition(2))}
-                                                    x2={scaleX(6)}
-                                                    y2={scaleY(getPosition(6))}
-                                                    stroke="#10b981"
-                                                    strokeWidth="2"
-                                                />
-                                                <text
-                                                    x={(scaleX(2) + scaleX(6)) / 2}
-                                                    y={scaleY(getPosition(2)) + 20}
-                                                    textAnchor="middle"
-                                                    fontSize="14"
-                                                    fill="#10b981"
-                                                    fontWeight="bold"
-                                                >
-                                                    Δ<tspan fontStyle="italic">t</tspan> = 4,0 s
-                                                </text>
-                                                <text
-                                                    x={scaleX(6) + 35}
-                                                    y={(scaleY(getPosition(2)) + scaleY(getPosition(6))) / 2}
-                                                    textAnchor="middle"
-                                                    fontSize="14"
-                                                    fill="#10b981"
-                                                    fontWeight="bold"
-                                                >
-                                                    Δ<tspan fontStyle="italic">s</tspan> = {fmt(getPosition(6) - getPosition(2))} m
-                                                </text>
-                                                {showKValue && (
-                                                    <text
-                                                        x={(scaleX(2) + scaleX(6)) / 2 - 6}
-                                                        y={(scaleY(getPosition(2)) + scaleY(getPosition(6))) / 2 - 14}
-                                                        textAnchor="end"
-                                                        fontSize="15"
-                                                        fill="#10b981"
-                                                        fontWeight="bold"
-                                                    >
-                                                        <tspan fontStyle="italic">k</tspan> = {fmt(avgSlope)} m/s
-                                                    </text>
-                                                )}
-                                            </>
-                                        )}
-
-                                        {/* Tangent line for curved graphs */}
-                                        {showSlope && motionType !== 'constant-velocity' && (
-                                            <>
-                                                {/* Tangent at selected time */}
-                                                {(() => {
-                                                    const t = tangentTime;
-                                                    const s = getPosition(t);
-                                                    const v = getVelocityAtTime(t);
-                                                    // Extend tangent line across entire graph
-                                                    const x1 = scaleX(0);
-                                                    const y1 = scaleY(s - v * t);
-                                                    const x2 = scaleX(20);
-                                                    const y2 = scaleY(s + v * (20 - t));
-
-                                                    return (
-                                                        <>
-                                                            <line
-                                                                x1={x1}
-                                                                y1={y1}
-                                                                x2={x2}
-                                                                y2={y2}
-                                                                stroke="#2563eb"
-                                                                strokeWidth="3"
-                                                                strokeDasharray="8,4"
-                                                            />
-                                                            {/* Stor osynlig greppyta för enklare drag */}
-                                                            <circle
-                                                                cx={scaleX(t)}
-                                                                cy={scaleY(s)}
-                                                                r="18"
-                                                                fill="transparent"
-                                                                style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
-                                                                onPointerDown={startTangentDrag}
-                                                            />
-                                                            <circle
-                                                                cx={scaleX(t)}
-                                                                cy={scaleY(s)}
-                                                                r={isDragging ? 8 : 6}
-                                                                fill="#2563eb"
-                                                                style={{ cursor: isDragging ? 'grabbing' : 'grab' }}
-                                                                onPointerDown={startTangentDrag}
-                                                            />
-                                                            <text
-                                                                x={scaleX(t) - 14}
-                                                                y={scaleY(s) - 18}
-                                                                fontSize="14"
-                                                                fill="#2563eb"
-                                                                fontWeight="bold"
-                                                                textAnchor="end"
-                                                                style={{ pointerEvents: 'none' }}
-                                                            >
-                                                                Tangent vid <tspan fontStyle="italic">t</tspan> = {fmt(t)} s
-                                                            </text>
-                                                            {showKValue && (() => {
-                                                                // Full uträkning av k med raka divisionsstreck (Frac via foreignObject).
-                                                                // Boxen ligger till höger om tangeringspunkten när den får plats där;
-                                                                // annars uppe till vänster (ovanför tangenten, fritt från triangeln
-                                                                // som ritas under tangenten).
-                                                                const boxW = 235, boxH = 50;
-                                                                // Δs-etiketten ligger till höger om benet vid positiv lutning – ge då
-                                                                // k-uträkningen extra avstånd så den inte krockar med Δs-etiketten.
-                                                                const gap = (velocityAtTangent >= 0) ? 108 : 16;
-                                                                const fitsRight = scaleX(t) + gap + boxW <= svgWidth - 4;
-                                                                const bx = fitsRight
-                                                                    ? scaleX(t) + gap
-                                                                    : Math.max(padding + 4, scaleX(t) - 14 - boxW);
-                                                                const by = fitsRight
-                                                                    ? Math.max(padding + 4, Math.min(scaleY(s) + 8, svgHeight - boxH))
-                                                                    : Math.max(padding + 4, scaleY(s) - 8 - boxH);
-                                                                return (
-                                                                    <foreignObject x={bx} y={by} width={boxW} height={boxH} style={{ overflow: 'visible' }}>
-                                                                        <div xmlns="http://www.w3.org/1999/xhtml" style={{ display: 'flex', alignItems: 'center', justifyContent: fitsRight ? 'flex-start' : 'flex-end', gap: '0.3em', color: '#2563eb', fontWeight: 'bold', fontSize: '14px', lineHeight: 1.1, whiteSpace: 'nowrap' }}>
-                                                                            <em>k</em> <span>=</span>
-                                                                            <Frac num={<>Δ<em>s</em></>} den={<>Δ<em>t</em></>} /> <span>=</span>
-                                                                            <Frac num={<>{fmt(triDs)} m</>} den={<>{fmt(triDt)} s</>} /> <span>=</span>
-                                                                            <span>{fmt(v)} m/s</span>
-                                                                        </div>
-                                                                    </foreignObject>
-                                                                );
-                                                            })()}
-
-                                                            {/* Δs/Δt-triangel på tangenten (visas med k-värdet).
-                                                                Horisontella Δt-benet ritas UNDER tangenten (vid lägsta s-värdet),
-                                                                vertikala Δs-benet vid den ände som har högsta s-värdet. */}
-                                                            {showKValue && (() => {
-                                                                const lowS = Math.min(triSa, triSb);
-                                                                const highS = Math.max(triSa, triSb);
-                                                                const horizY = scaleY(lowS);    // horisontella benet (Δt) – under tangenten
-                                                                const vertX = (triSa >= triSb) ? scaleX(triTa) : scaleX(triTb); // vid högsta s
-                                                                const triColor = '#0e7c66';
-                                                                // Δs-etiketten placeras UTANFÖR triangeln, bredvid det vertikala benet:
-                                                                // för positiv lutning ligger benet vid punkten (höger ände) → etikett till
-                                                                // höger; för negativ lutning ligger benet vid vänster ände → etikett till vänster.
-                                                                const dsRight = velocityAtTangent >= 0;
-                                                                return (
-                                                                    <>
-                                                                        {/* Vertikalt ben (Δs) */}
-                                                                        <line x1={vertX} y1={scaleY(lowS)} x2={vertX} y2={scaleY(highS)}
-                                                                              stroke={triColor} strokeWidth="2" />
-                                                                        {/* Horisontellt ben (Δt) – under tangenten */}
-                                                                        <line x1={scaleX(triTa)} y1={horizY} x2={scaleX(triTb)} y2={horizY}
-                                                                              stroke={triColor} strokeWidth="2" />
-                                                                        {/* Δs-etikett (utanför benet) */}
-                                                                        <text x={dsRight ? vertX + 8 : vertX - 8} y={(scaleY(lowS) + scaleY(highS)) / 2 + 5}
-                                                                              textAnchor={dsRight ? 'start' : 'end'} fontSize="14" fill={triColor} fontWeight="bold">
-                                                                            Δ<tspan fontStyle="italic">s</tspan> = {fmt(triDs)} m
-                                                                        </text>
-                                                                        {/* Δt-etikett (under horisontella benet) */}
-                                                                        <text x={(scaleX(triTa) + scaleX(triTb)) / 2} y={horizY + 20}
-                                                                              textAnchor="middle" fontSize="14" fill={triColor} fontWeight="bold">
-                                                                            Δ<tspan fontStyle="italic">t</tspan> = {fmt(triDt)} s
-                                                                        </text>
-                                                                    </>
-                                                                );
-                                                            })()}
-                                                        </>
-                                                    );
-                                                })()}
-                                            </>
-                                        )}
-                                    </svg>
-
-                                    {/* Inställningsrutan uppe till höger (endast fullskärm) — hopfällbar
-                                        med .st-hide/.st-show-btn, och i fullskärm bor även glidarna här
-                                        (placeringsregeln 2026-08-31: bottenpanelen .fs-controls låg ovanpå
-                                        grafens negativa lägesområde och Tid-axelns etikett). */}
-                                    {isFullscreen && (
-                                        !togglesOpen ? (
-                                            <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
-                                                    aria-label="Visa inställningar" title="Visa inställningar" aria-expanded="false">
-                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                                                    <line x1="4" y1="8" x2="20" y2="8" />
-                                                    <circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
-                                                    <line x1="4" y1="16" x2="20" y2="16" />
-                                                    <circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
-                                                </svg>
-                                            </button>
-                                        ) : (
+                        <main className="flex flex-col lg:flex-row gap-6">
+                            <div className="lg:w-3/5 order-1">
+                                <div className="scene-wrap" data-theme="ljusPapper" ref={wrapRef}>
+                                    <Scen smal={smal} fullskarm={fullskarm} f={f} g={g} t={t} spelar={spelar} visa={visa} svar={svar} t1={t1} t2={t2} svgRef={svgRef} onDrag={borjaDra} />
+                                    {fullskarm && (ruta ? (
                                         <div className="scene-toggles">
-                                            <button className="st-hide" onClick={() => setTogglesOpen(false)}
-                                                    aria-label="Fäll ihop inställningar" title="Fäll ihop inställningar" aria-expanded="true">
-                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                                     strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
-                                                    <path d="M6 12h12" />
-                                                </svg>
+                                            <button className="st-hide" onClick={() => setRuta(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
                                             </button>
-                                            <div className="st-title">Typ av rörelse</div>
-                                            {[['constant-velocity', 'Konstant hastighet'], ['accelerating', 'Accelererande rörelse'], ['decelerating', 'Retarderande rörelse']].map(([m, lbl]) => (
-                                                <label key={m}>
-                                                    <input type="radio" name="motionTypeFs" checked={motionType === m} onChange={() => setMotionType(m)} />
-                                                    <span>{lbl}</span>
-                                                </label>
-                                            ))}
+                                            <div className="st-title">Rörelse</div>
+                                            {Object.entries(RORELSER).map(([k, r]) => <label key={k}><input type="radio" name="typFs" checked={typ === k} onChange={() => valjTyp(k)} /><span>{r.namn}</span></label>)}
                                             <div className="st-title mt">Visa</div>
-                                            <label>
-                                                <input type="checkbox" checked={showSlope} onChange={(e) => setShowSlope(e.target.checked)} />
-                                                <span>Lutning (hastighet)</span>
-                                            </label>
-                                            {showSlope && (
-                                                <label>
-                                                    <input type="checkbox" checked={showKValue} onChange={(e) => setShowKValue(e.target.checked)} />
-                                                    <span>k-värde (lutning)</span>
-                                                </label>
-                                            )}
-                                            {/* Reglage — visas här BARA i fullskärm; i normalläget bor de i
-                                                sidopanelen (aldrig dubblerade). */}
+                                            {VISA.map(([k, n]) => <label key={k}><input type="radio" name="visaFs" checked={visa === k} onChange={() => valjVisa(k)} /><span>{n}</span></label>)}
+                                            {visa !== 'inget' && <div style={{ fontSize: 13, marginTop: 4, color: 'var(--lab-ink)' }}>
+                                                {svar ? <strong><em>v</em>{visa === 'sekant' && <sub>m</sub>} = {fmt(lut)} m/s</strong>
+                                                    : <button className="btn-toggle" style={{ fontSize: 13, padding: '5px 10px' }} onClick={() => setSvar(true)}>Visa svaret</button>}
+                                            </div>}
                                             <div className="st-title mt">Reglage</div>
-                                            <div className="st-sliders">
-                                                <StSlider fmtFn={fmt} label="Startläge (<em>s</em>₀)" value={s0}
-                                                          min={-20} max={30} step={1} unit="m" onChange={setS0} />
-                                                <StSlider fmtFn={fmt} label={motionType === 'constant-velocity' ? 'Hastighet (<em>v</em>)' : 'Starthastighet (<em>v</em>₀)'}
-                                                          value={velocity} min={-10} max={10} step={1} unit="m/s" onChange={setVelocity} />
-                                                {showSlope && (
-                                                    <StSlider fmtFn={fmt} label="Tangeringspunkt (<em>t</em>)" value={tangentTime}
-                                                              min={0} max={20} step={1} unit="s" onChange={setTangentTime} />
-                                                )}
+                                            {reglage()}
+                                            <div className="st-actions">
+                                                <button className="btn-toggle" onClick={() => setSpelar(!spelar)}>{spelText}</button>
+                                                <button className="btn-toggle" onClick={borjaOm}>Börja om</button>
                                             </div>
                                         </div>
-                                        )
-                                    )}
-
-                                    {/* Fullskärmsknapp (kanonisk ikon, uppe till vänster) */}
-                                    <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
-                                            title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
-                                        {isFullscreen ? (
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" />
+                                    ) : (
+                                        <button className="st-show-btn" onClick={() => setRuta(true)} aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                                                <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                                                <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
                                             </svg>
+                                        </button>
+                                    ))}
+                                    <button className="fs-btn" onClick={vaxlaFullskarm} aria-label="Fullskärm" title={fullskarm ? 'Lämna fullskärm' : 'Fullskärm'}>
+                                        {fullskarm ? (
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 3v6H3" /><path d="M15 21v-6h6" /><path d="M21 9h-6V3" /><path d="M3 15h6v6" /></svg>
                                         ) : (
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                                                <path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" />
-                                            </svg>
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 9V3h6" /><path d="M21 9V3h-6" /><path d="M3 15v6h6" /><path d="M21 15v6h-6" /></svg>
                                         )}
                                     </button>
-                                    </div>
-
-                                    {/* Status display */}
-                                    <div className="mt-4 p-4 bg-blue-50 rounded-lg border-2 border-blue-200">
-                                        <h3 className="font-bold text-lg mb-2 text-blue-900">📊 Aktuell status vid <em>t</em> = {fmt(tangentTime)} s:</h3>
-                                        <div className="grid grid-cols-2 gap-4">
-                                            <div>
-                                                <span className="text-gray-600">Läge:</span>
-                                                <span className="ml-2 font-bold text-xl text-blue-600">{fmt(positionAtTangent)} m</span>
-                                            </div>
-                                            <div>
-                                                <span className="text-gray-600">Hastighet:</span>
-                                                <span className="ml-2 font-bold text-xl text-green-600">{fmt(velocityAtTangent)} m/s</span>
-                                            </div>
-                                        </div>
-                                        <p className="mt-2 text-sm text-gray-700">
-                                            {motionType === 'constant-velocity' && velocityAtTangent > 0 && "➡️ Objektet rör sig framåt med konstant hastighet"}
-                                            {motionType === 'constant-velocity' && velocityAtTangent < 0 && "⬅️ Objektet rör sig bakåt med konstant hastighet"}
-                                            {motionType === 'constant-velocity' && velocityAtTangent === 0 && "⏸️ Objektet står still"}
-                                            {motionType === 'accelerating' && "🚀 Objektet accelererar (hastigheten ökar)"}
-                                            {motionType === 'decelerating' && "🛑 Objektet retarderar (hastigheten minskar)"}
-                                        </p>
-                                    </div>
                                 </div>
-
-                                {/* Slope Analysis */}
-                                {showSlope && (
-                                    <div className="bg-green-50 rounded-xl shadow-lg p-6 border-2 border-green-200">
-                                        <h2 className="text-2xl font-bold mb-4 text-green-900">📐 Lutningsanalys (Hastighet)</h2>
-                                        <div className="formula-box bg-gradient-to-r from-green-500 to-emerald-600" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4em' }}>
-                                            <em>v</em> <span>=</span> <Frac num={<>Δ<em>s</em></>} den={<>Δ<em>t</em></>} /> <span>=</span> <span><em>k</em>-värde</span>
-                                        </div>
-                                        <div className="calc-step">
-                                            <p className="font-semibold mb-2">Beräkning av lutning:</p>
-                                            {motionType === 'constant-velocity' && (
-                                                <>
-                                                    <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                        Lutning <em>k</em> = <Frac num={<><em>s</em>₂ − <em>s</em>₁</>} den={<><em>t</em>₂ − <em>t</em>₁</>} />
-                                                    </p>
-                                                    <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                        <em>k</em> = <Frac num={<>{fmt(getPosition(6))} − {fmt(getPosition(2))}</>} den={<>6,0 − 2,0</>} />
-                                                    </p>
-                                                    <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                        <em>k</em> = <Frac num={fmt(getPosition(6) - getPosition(2))} den="4,0" />
-                                                    </p>
-                                                    <p className="mt-2"><span className="highlight-value">Hastighet <em>v</em> = {fmt(avgSlope)} m/s</span></p>
-                                                </>
-                                            )}
-                                            {motionType !== 'constant-velocity' && (
-                                                <>
-                                                    <p>För kurvig graf använder vi tangentens lutning vid <em>t</em> = {fmt(tangentTime)} s:</p>
-                                                    {showKValue && (
-                                                        <>
-                                                            <p className="text-sm text-gray-600 mt-2 mb-1">Vi läser av två punkter på tangenten och bildar en lutningstriangel:</p>
-                                                            <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                                Lutning <em>k</em> = <Frac num={<>Δ<em>s</em></>} den={<>Δ<em>t</em></>} />
-                                                            </p>
-                                                            <p style={{ display: 'flex', alignItems: 'center', gap: '0.35em', flexWrap: 'wrap' }}>
-                                                                <em>k</em> = <Frac num={<>{fmt(triDs)} m</>} den={<>{fmt(triDt)} s</>} />
-                                                            </p>
-                                                        </>
-                                                    )}
-                                                    <p className="mt-2"><span className="highlight-value">Momentanhastighet <em>v</em>({fmt(tangentTime)} s) = {fmt(velocityAtTangent)} m/s</span></p>
-                                                    <p className="text-sm text-gray-600 mt-2">
-                                                        {motionType === 'accelerating' ? 'Hastigheten ökar med tiden (acceleration)' : 'Hastigheten minskar med tiden (retardation)'}
-                                                    </p>
-                                                </>
-                                            )}
-                                        </div>
-                                        <div className="mt-4 p-4 bg-white rounded border-l-4 border-green-500">
-                                            <p className="font-semibold text-green-900">💡 Fysikalisk tolkning:</p>
-                                            <p className="text-gray-700">
-                                                Lutningen på en <em>s</em>-<em>t</em>-graf visar <strong>hastigheten</strong>.
-                                                {motionType === 'constant-velocity' && " En konstant lutning betyder konstant hastighet."}
-                                                {motionType === 'accelerating' && " En ökande lutning (uppåtböjd kurva) betyder att hastigheten ökar."}
-                                                {motionType === 'decelerating' && " En minskande lutning (nedåtböjd kurva) betyder att hastigheten minskar."}
-                                            </p>
-                                        </div>
-                                    </div>
-                                )}
                             </div>
 
-                            {/* Controls */}
-                            <div className="space-y-6">
-                                {/* Motion Type */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">Typ av rörelse</h3>
-                                    <div className="space-y-3">
-                                        <label className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition ${motionType === 'constant-velocity' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                                            <input
-                                                type="radio"
-                                                name="motionType"
-                                                value="constant-velocity"
-                                                checked={motionType === 'constant-velocity'}
-                                                onChange={(e) => setMotionType(e.target.value)}
-                                                className="w-5 h-5"
-                                            />
-                                            <span className="ml-3 font-medium">Konstant hastighet</span>
-                                        </label>
-                                        <label className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition ${motionType === 'accelerating' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                                            <input
-                                                type="radio"
-                                                name="motionType"
-                                                value="accelerating"
-                                                checked={motionType === 'accelerating'}
-                                                onChange={(e) => setMotionType(e.target.value)}
-                                                className="w-5 h-5"
-                                            />
-                                            <span className="ml-3 font-medium">Accelererande rörelse</span>
-                                        </label>
-                                        <label className={`flex items-center p-3 rounded-lg border-2 cursor-pointer transition ${motionType === 'decelerating' ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-gray-300'}`}>
-                                            <input
-                                                type="radio"
-                                                name="motionType"
-                                                value="decelerating"
-                                                checked={motionType === 'decelerating'}
-                                                onChange={(e) => setMotionType(e.target.value)}
-                                                className="w-5 h-5"
-                                            />
-                                            <span className="ml-3 font-medium">Retarderande rörelse</span>
-                                        </label>
+                            <div className="lg:w-2/5 order-2">
+                                {!fullskarm && <React.Fragment>
+                                    <div className="flex gap-2 mb-4">
+                                        <button className="btn-toggle flex-1" style={{ borderColor: 'var(--lab-accent)', color: 'var(--lab-accent)' }} onClick={() => setSpelar(!spelar)}>{spelText}</button>
+                                        <button className="btn-toggle" onClick={borjaOm}>Börja om</button>
                                     </div>
-                                </div>
-
-                                {/* Parameters */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">⚙️ Parametrar</h3>
-
-                                    {/* Initial position */}
-                                    <div className="mb-6">
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="font-semibold text-gray-700">Startläge (<em>s</em>₀)</label>
-                                            <span className="text-lg font-bold text-blue-600">{fmt(s0)} m</span>
-                                        </div>
-                                        <input
-                                            type="range"
-                                            min="-20"
-                                            max="30"
-                                            step="1"
-                                            value={s0}
-                                            onChange={(e) => setS0(parseFloat(e.target.value))}
-                                            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-                                        />
-                                        <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                            <span>−20,0 m</span>
-                                            <span>30,0 m</span>
-                                        </div>
+                                    <div className="flbl mb-2">Rörelse</div>
+                                    <div className="grid grid-cols-2 gap-2 mb-4">
+                                        {Object.entries(RORELSER).map(([k, r]) => <button key={k} className={`btn-toggle ${typ === k ? 'active' : ''}`} aria-pressed={typ === k} style={{ padding: '8px 8px', fontSize: 14 }} onClick={() => valjTyp(k)}>{r.namn}</button>)}
                                     </div>
-
-                                    {/* Velocity */}
-                                    <div className="mb-6">
-                                        <div className="flex justify-between items-center mb-2">
-                                            <label className="font-semibold text-gray-700">
-                                                {motionType === 'constant-velocity' ? <>Hastighet (<em>v</em>)</> : <>Starthastighet (<em>v</em>₀)</>}
-                                            </label>
-                                            <span className="text-lg font-bold text-green-600">{fmt(velocity)} m/s</span>
-                                        </div>
-                                        <input
-                                            type="range"
-                                            min="-10"
-                                            max="10"
-                                            step="1"
-                                            value={velocity}
-                                            onChange={(e) => setVelocity(parseFloat(e.target.value))}
-                                            className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer"
-                                        />
-                                        <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                            <span>−10,0 m/s</span>
-                                            <span>10,0 m/s</span>
-                                        </div>
+                                    <div className="flbl mb-2">Visa i diagrammet</div>
+                                    <div className="flex flex-col gap-2 mb-4">
+                                        {VISA.map(([k, n]) => <button key={k} className={`btn-toggle ${visa === k ? 'active' : ''}`} aria-pressed={visa === k} style={{ fontSize: 14 }} onClick={() => valjVisa(k)}>{n}</button>)}
                                     </div>
-                                </div>
+                                    <div className="glass-card rounded-xl p-3 mb-4">{reglage()}</div>
+                                </React.Fragment>}
 
-                                {/* Display options */}
-                                <div className="bg-white rounded-xl shadow-lg p-6">
-                                    <h3 className="text-xl font-bold mb-4 text-gray-800">👁️ Visningsalternativ</h3>
-
-                                    <label className="flex items-center mb-4 cursor-pointer">
-                                        <input
-                                            type="checkbox"
-                                            checked={showSlope}
-                                            onChange={(e) => setShowSlope(e.target.checked)}
-                                            className="w-5 h-5 text-green-600"
-                                        />
-                                        <span className="ml-3 font-medium">Visa tangent</span>
-                                    </label>
-
-                                    {/* k-värde (lutningen) på grafen */}
-                                    {showSlope && (
-                                        <label className="flex items-center mb-4 cursor-pointer">
-                                            <input
-                                                type="checkbox"
-                                                checked={showKValue}
-                                                onChange={(e) => setShowKValue(e.target.checked)}
-                                                className="w-5 h-5 text-green-600"
-                                            />
-                                            <span className="ml-3 font-medium">Visa k-värde (lutning)</span>
-                                        </label>
-                                    )}
-
-                                    {/* Tangent time slider */}
-                                    {showSlope && (
-                                        <div className="mt-4 p-4 bg-green-50 rounded-lg border border-green-200">
-                                            <div className="flex justify-between items-center mb-2">
-                                                <label className="text-sm font-medium text-green-900">Tangeringspunkt</label>
-                                                <span className="font-bold text-green-700"><em>t</em> = {fmt(tangentTime)} s</span>
+                                <div className="glass-card rounded-xl p-3" style={{ color: 'var(--lab-ink)' }}>
+                                    {visa === 'sekant' ? <h3 className="font-bold text-sm mb-2">Medelhastighet mellan {fmt(t1)} s och {fmt(t2)} s</h3>
+                                        : <React.Fragment>
+                                            <h3 className="font-bold text-sm mb-2">Just nu</h3>
+                                            <div className="grid grid-cols-3 gap-2">
+                                                <Varde label={<span>Tid, <em>t</em></span>}>{fmt(t)} s</Varde>
+                                                <Varde label={<span>Läge, <em>s</em></span>}>{fmt(f(t))} m</Varde>
+                                                <Varde label={<span>Hastighet, <em>v</em></span>}>{visaV ? <span>{fmt(g(t))} m/s</span> : '?'}</Varde>
                                             </div>
-                                            <input
-                                                type="range"
-                                                min="0"
-                                                max="20"
-                                                step="1"
-                                                value={tangentTime}
-                                                onChange={(e) => setTangentTime(parseFloat(e.target.value))}
-                                                className="w-full h-2 bg-green-200 rounded-lg appearance-none cursor-pointer"
-                                            />
-                                            <div className="flex justify-between text-xs text-gray-500 mt-1">
-                                                <span>0 s</span>
-                                                <span>20,0 s</span>
-                                            </div>
+                                        </React.Fragment>}
+                                    <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>
+                                        {visa === 'inget' ? beskrivning()
+                                            : visa === 'sekant' ? 'Sekanten går genom två punkter på grafen. Dess lutning är medelhastigheten. Dra i punkterna och beräkna lutningen med värdena i diagrammet.'
+                                            : 'Tangenten lutar lika mycket som grafen i punkten. Dess lutning är momentanhastigheten. Dra i punkten och beräkna lutningen med värdena i diagrammet.'}
+                                    </p>
+                                    {visa !== 'inget' && !svar && <button className="btn-toggle mt-3" onClick={() => { setSpelar(false); setSvar(true); }}>Visa uträkningen</button>}
+                                    {visa !== 'inget' && svar && <div className="mt-3">
+                                        <div className="flex flex-wrap items-center gap-x-2 gap-y-2">
+                                            <span className="fnum"><em>v</em>{visa === 'sekant' && <sub>m</sub>} =</span>
+                                            <Brak top={<span>Δ<em>s</em></span>} bottom={<span>Δ<em>t</em></span>} size={17} />
+                                            <span className="fnum">=</span>
+                                            {visa === 'sekant' && <React.Fragment><Brak top={`${fmt(f(t2))} − ${par(f(t1))}`} bottom={`${fmt(t2)} − ${fmt(t1)}`} size={16} /><span className="fnum">=</span></React.Fragment>}
+                                            <Brak top={`${fmt(ds)} m`} bottom={`${fmt(tb - ta)} s`} size={16} />
+                                            <span className="fnum">{Math.abs(+ds.toFixed(1) / +(tb - ta).toFixed(1) - +lut.toFixed(1)) < 1e-6 ? '=' : '≈'}</span>
+                                            <strong className="fnum" style={{ whiteSpace: 'nowrap' }}>{fmt(lut)} m/s</strong>
                                         </div>
-                                    )}
+                                        {visa === 'sekant' && <p className="text-sm mt-3" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.6 }}>
+                                            Under samma tid är sträckan {fmt(vag)} m, så medelfarten är {fmt(vag / (t2 - t1))} m/s. {Math.abs(vag - Math.abs(ds)) > 0.06
+                                                ? 'Medelfarten är större än medelhastighetens storlek, eftersom cyklisten har vänt.'
+                                                : 'Den är lika stor som medelhastighetens storlek, eftersom cyklisten inte har vänt.'}
+                                        </p>}
+                                    </div>}
                                 </div>
+                            </div>
+                        </main>
 
-                                {/* Formulas */}
-                                <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl shadow-lg p-6 border-2 border-purple-200">
-                                    <h3 className="text-xl font-bold mb-4 text-purple-900">📚 Formelsamling</h3>
-                                    <div className="space-y-3 text-sm">
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Läge vid konstant hastighet:</p>
-                                            <p className="font-mono mt-1"><em>s</em>(<em>t</em>) = <em>s</em>₀ + <em>v</em>⋅<em>t</em></p>
-                                            <p className="text-xs text-gray-600 mt-1"><em>s</em>₀ = {fmt(s0)} m, <em>v</em> = {fmt(velocity)} m/s</p>
-                                        </div>
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Hastighet från lutning:</p>
-                                            <p className="font-mono mt-1" style={{ display: 'flex', alignItems: 'center', gap: '0.35em' }}>
-                                                <em>v</em> = <Frac num={<>Δ<em>s</em></>} den={<>Δ<em>t</em></>} />
-                                            </p>
-                                        </div>
-                                        <div className="bg-white p-3 rounded shadow">
-                                            <p className="font-bold text-purple-800">Med acceleration:</p>
-                                            <p className="font-mono mt-1"><em>s</em>(<em>t</em>) = <em>s</em>₀ + <em>v</em>₀⋅<em>t</em> + ½⋅<em>a</em>⋅<em>t</em>²</p>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Info box */}
-                                <div className="bg-amber-50 rounded-xl shadow-lg p-6 border-2 border-amber-200">
-                                    <h3 className="text-xl font-bold mb-3 text-amber-900">💡 Kom ihåg!</h3>
-                                    <ul className="space-y-2 text-sm text-amber-900">
-                                        <li>✓ <strong>Lutning</strong> på <em>s</em>-<em>t</em>-graf = <strong>Hastighet</strong></li>
-                                        <li>✓ Rät linje = konstant hastighet</li>
-                                        <li>✓ Uppåtböjd kurva = ökande hastighet (acceleration)</li>
-                                        <li>✓ Nedåtböjd kurva = minskande hastighet (retardation)</li>
-                                        <li>✓ Horisontell linje = stillastående (<em>v</em> = 0)</li>
-                                        <li>✓ Brantare lutning = högre hastighet</li>
-                                    </ul>
-                                </div>
+                        <div className="grid md:grid-cols-2 gap-4 mt-6">
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Så läser du diagrammet</h3>
+                                <ul className="text-sm space-y-1" style={{ color: 'var(--lab-ink-soft)', listStyle: 'disc', paddingLeft: 18 }}>
+                                    <li>Lutningen är hastigheten. Ju brantare grafen är, desto större är farten.</li>
+                                    <li>Rät linje: hastigheten är konstant.</li>
+                                    <li>Vågrät linje: föremålet står still.</li>
+                                    <li>Grafen går nedåt: läget minskar och hastigheten är negativ.</li>
+                                </ul>
+                            </div>
+                            <div className="glass-card rounded-xl p-4">
+                                <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Att pröva</h3>
+                                <ul className="text-sm space-y-1" style={{ color: 'var(--lab-ink-soft)', listStyle: 'disc', paddingLeft: 18 }}>
+                                    <li>Välj Fram och tillbaka och lägg sekantens punkter vid 0 s och 10 s. Vad blir medelhastigheten? Och medelfarten?</li>
+                                    <li>Välj Ökande hastighet. Flytta sekantens punkter så nära varandra du kan. Jämför med tangenten i samma läge.</li>
+                                    <li>Välj Minskande hastighet. Var är tangenten vågrät, och vad gör cyklisten då?</li>
+                                </ul>
                             </div>
                         </div>
+                        <details className="glass-card rounded-xl p-4 mt-4">
+                            <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}><span>Vanliga missuppfattningar</span><span style={{ color: 'var(--lab-ink-muted)' }}>▾</span></summary>
+                            <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
+                                <li><strong>”Grafen visar hur vägen ser ut.”</strong> Nej, vägen är rak hela tiden. Grafen visar hur läget ändras med tiden.</li>
+                                <li><strong>”Högt upp i diagrammet betyder hög hastighet.”</strong> Nej, höjden visar läget. Det är lutningen som visar hastigheten.</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
             );
         };
 
-        ReactDOM.render(<DistanceTimeSimulation />, document.getElementById('root'));
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
     </script>
     <script src="feedback.js" defer></script>
     <script src="sim-dock.js" defer></script>

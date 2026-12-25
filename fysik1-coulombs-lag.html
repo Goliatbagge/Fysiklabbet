@@ -263,7 +263,10 @@
         // fritt över papperet.
         // ─────────────────────────────────────────────────────────────────
         const S = 30;                           // px per cm
-        const BRED = 32, HOJD = 18;             // papperets storlek (cm)
+        // Papperets storlek (cm). På en smal skärm är papperet mindre, så att
+        // laddningarna, pilarna och beteckningarna blir stora nog att läsa och dra.
+        const SMAL = window.innerWidth <= 600;
+        const BRED = SMAL ? 17 : 32, HOJD = SMAL ? 14 : 18;
         const VBW = BRED * S, VBH = HOJD * S;
         const R = 20;                           // kulans radie (px)
         const DMIN = (2 * R + 8) / S;           // minsta avstånd mellan mittpunkterna (cm)
@@ -319,9 +322,9 @@
                 const a = g * Math.PI / 180;
                 const x = cx + rad * Math.cos(a), y = cy + rad * Math.sin(a);
                 if (x < w / 2 + 8 || x > VBW - w / 2 - 8 || y < 22 || y > VBH - 14) continue;
-                if (x > VBW - 300 && y < 235) continue;                       // inställningsrutan
+                if (!SMAL && x > VBW - 300 && y < 235) continue;                       // inställningsrutan
                 if (x < 330 && y < 80) continue;                              // fullskärmsknappen och pilskalan
-                if (x < 300 && y > VBH - 110) continue;                       // avläsningsrutan
+                if (!SMAL && x < 300 && y > VBH - 110) continue;                       // avläsningsrutan
                 let d = Math.abs(a - motAndra) % (2 * Math.PI); if (d > Math.PI) d = 2 * Math.PI - d;
                 if (d < 0.5) continue;                                        // inte mot den andra laddningen
                 val = { a, x, y }; break;
@@ -538,9 +541,9 @@
         const App = () => {
             const [q1, setQ1] = useState(5);
             const [q2, setQ2] = useState(-5);
-            const [p1, setP1] = useState({ x: 11, y: 9 });
-            const [p2, setP2] = useState({ x: 21, y: 9 });
-            const [show, setShow] = useState({ kraft: true, ringar: false, rutor: true, tecken: true, bet: true, varden: false, linje: true });
+            const [p1, setP1] = useState(SMAL ? { x: 3.5, y: 7 } : { x: 11, y: 9 });
+            const [p2, setP2] = useState(SMAL ? { x: 13.5, y: 7 } : { x: 21, y: 9 });
+            const [show, setShow] = useState({ kraft: true, ringar: false, rutor: true, tecken: true, bet: true, varden: SMAL, linje: true });
             const [ankare, setAnkare] = useState(1);         // laddningen som ringarna ligger kring
             const [tag, setTag] = useState(null);            // avstånd och kraft när man tog tag i en laddning
             const [isFullscreen, setIsFullscreen] = useState(false);
@@ -657,14 +660,13 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Coulombs lag
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.2">Fysik nivå 1</a> / Coulombs lag
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Coulombs lag</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
-                            Utforska den elektriska kraften mellan två laddningar. Dra laddningarna vart du vill på
-                            papperet, klicka på en laddning för att byta tecken och ändra laddningarnas storlek med
-                            reglagen. Kraftpilarna är alltid <strong>lika långa</strong> på båda laddningarna, och
-                            ringarna visar hur stor kraften blir på olika avstånd.
+                            Hur mycket större blir kraften om du halverar avståndet? Gissa, dra laddningarna närmare
+                            varandra och läs av. Klicka på en laddning för att byta tecken. Kan du få den ena
+                            kraftpilen att bli längre än den andra?
                         </p>
 
                         <FormulaCard />
@@ -719,7 +721,7 @@
                                     </div>
                                     <div className="text-xs mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                         Laddningarna sätts in <strong>utan tecken</strong>, i coulomb, och avståndet i meter.
-                                        Riktningen resonerar man sig fram till.
+                                        Riktningen får du genom att tänka efter.
                                     </div>
                                 </div>
                             </div>
@@ -762,15 +764,14 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Avståndet står i kvadrat</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Dubbelt avstånd ger en fjärdedel av kraften, tre gånger så långt avstånd en niondel.
-                                    Jämför ringarna på 5, 10 och 15 cm, eller dra en laddning och läs av i rutan nere
-                                    till vänster hur kraften ändras.
+                                    Jämför ringarna på 5, 10 och 15 cm, eller dra en laddning och läs av hur kraften
+                                    ändras.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Räkna utan tecken</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Sätt in laddningarnas belopp i formeln och strunta i tecknen. Kraftens riktning
-                                    bestämmer du genom att resonera: <strong>lika tecken repellerar</strong> och{' '}
+                                    Strunta i laddningarnas tecken när du räknar. Riktningen får du genom att tänka efter: <strong>lika tecken repellerar</strong> och{' '}
                                     <strong>olika tecken attraherar</strong>.
                                 </p>
                             </div>

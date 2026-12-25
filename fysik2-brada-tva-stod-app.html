@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mer kraftmoment — Fysiklabbet</title>
-    <meta name="description" content="En bräda på två bockar. Dra i lasten och i stöden och se stödkrafterna F_P och F_Q live. Välj vridningspunkt fritt (vid ett stöd blir dess hävarm 0) och lös ut den andra kraften med momentlagen — och se brädan välta när tyngdpunkten passerar ett stöd.">
+    <title>Brädan på två bockar — Fysiklabbet</title>
+    <meta name="description" content="En bräda på två bockar. Dra i lasten och i bockarna och se hur stödkrafterna ändras. Välj vridningspunkten i den ena bocken, så får kraften där hävarmen 0, och räkna ut den andra med momentlagen. Se också när brädan välter.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-brada-tva-stod-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
-    <meta property="og:title" content="Mer kraftmoment — Fysik nivå 2">
-    <meta property="og:description" content="En bräda på två bockar. Dra i lasten och i stöden och se stödkrafterna F_P och F_Q live. Välj vridningspunkt fritt (vid ett stöd blir dess hävarm 0) och lös ut den andra kraften med momentlagen — och se brädan välta när tyngdpunkten passerar ett stöd.">
+    <meta property="og:title" content="Brädan på två bockar — Fysik nivå 2">
+    <meta property="og:description" content="En bräda på två bockar. Dra i lasten och i bockarna och se hur stödkrafterna ändras. Välj vridningspunkten i den ena bocken, så får kraften där hävarmen 0, och räkna ut den andra med momentlagen. Se också när brädan välter.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-brada-tva-stod-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mer kraftmoment — Fysik nivå 2">
-    <meta name="twitter:description" content="En bräda på två bockar. Dra i lasten och i stöden och se stödkrafterna F_P och F_Q live. Välj vridningspunkt fritt (vid ett stöd blir dess hävarm 0) och lös ut den andra kraften med momentlagen — och se brädan välta när tyngdpunkten passerar ett stöd.">
+    <meta name="twitter:title" content="Brädan på två bockar — Fysik nivå 2">
+    <meta name="twitter:description" content="En bräda på två bockar. Dra i lasten och i bockarna och se hur stödkrafterna ändras. Välj vridningspunkten i den ena bocken, så får kraften där hävarmen 0, och räkna ut den andra med momentlagen. Se också när brädan välter.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -62,21 +62,30 @@
         .num-unit { font-size: 12px; color: var(--lab-ink-soft, #5a6170);
                     font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
 
+        .sim-rutnat { display: flex; flex-direction: column; gap: 24px; }
+        @media (min-width: 1024px) {
+            .sim-rutnat { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; align-items: start; }
+            .rn-scen { grid-area: 1 / 1; } .rn-under { grid-area: 2 / 1; } .rn-panel { grid-area: 1 / 2 / span 2; }
+        }
         .scene-wrap {
             position: relative;
             width: 100%;
-            height: 540px;
+            aspect-ratio: 800 / 500;
             border-radius: 12px;
             overflow: hidden;
             border: 1px solid rgba(15,22,32,0.18);
             box-shadow: inset 0 3px 12px rgba(15,22,32,0.08);
             user-select: none;
-            background: #f3eee4;
+            background: #f1eadd;
         }
         .scene-wrap:fullscreen, .scene-wrap:-webkit-full-screen {
-            width: 100vw; height: 100vh; border-radius: 0;
+            width: 100vw; height: 100vh; border-radius: 0; aspect-ratio: auto;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* i helskärm får verktygsrutan en egen spalt, så att den aldrig skymmer brädan */
+        @media (min-width: 601px) {
+            .scene-wrap.ruta-oppen:fullscreen > svg { width: calc(100vw - 300px); }
+        }
 
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
@@ -119,7 +128,7 @@
             transition: all 0.15s ease;
         }
         .pivot-seg button.active {
-            background: #d13b2e; border-color: #d13b2e; color: #fff;
+            background: var(--lab-ink, #0f1620); border-color: var(--lab-ink, #0f1620); color: #fff;
         }
 
         .btn-toggle {
@@ -147,20 +156,6 @@
         .ctl-line .ctl-lbl { font-size: 11px; color: var(--lab-ink-soft);
             min-width: 64px; flex-shrink: 0; }
         .ctl-line input[type="range"] { flex: 1; cursor: pointer; min-width: 40px; }
-
-        .fs-sliders {
-            position: absolute; top: 64px; left: 14px; z-index: 6;
-            width: 340px; max-width: 46vw; max-height: 62vh; overflow-y: auto;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 11px 13px; color: var(--lab-ink);
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-        }
-        .fs-sliders .ctl-row { background: rgba(255,255,255,0.5); }
-        .fs-sliders .fs-title { font-size: 11px; letter-spacing: 0.05em;
-            text-transform: uppercase; color: var(--lab-ink-muted); font-weight: 600;
-            margin-bottom: 8px; }
 
         details > summary { list-style: none; cursor: pointer; }
         details > summary::-webkit-details-marker { display: none; }
@@ -253,23 +248,23 @@
             if (parseFloat(s) === 0) return '0';
             return s.replace('.', ',');
         };
-        const fmtPos = (num) => {          // position i meter (0…L), en decimal
+        const fmtPos = (num) => {          // position i meter (0…L)
             if (!isFinite(num)) return '–';
-            const s = num.toFixed(1);
+            const s = num.toFixed(2);
             if (parseFloat(s) === 0) return '0';
             return s.replace('.', ',');
         };
 
         const COL = {
-            tyngd: '#c8324a',   // crimson — tyngdkraft (nedåt)
-            stod:  '#0d7a52',   // grön — stödkraft (uppåt)
-            arm:   '#0d9488',   // teal — hävarm
+            tyngd: '#c8324a',   // tyngdkraft
+            stod:  '#0d7a70',   // normalkrafterna från bockarna
+            arm:   '#3a4654',   // hävarmarnas måttlinjer
             ink:   '#0f1620',
             ok:    '#0d7a52',
-            fall:  '#d13b2e',   // röd — vältning / vald vridningspunkt
+            fall:  '#b42318',
         };
 
-        // ── SVG-pil — mot ljus papperscen behövs ingen vit kontur. ──
+        // ── SVG-pil — med spetsen i (x2, y2) ──
         const Arrow = ({ x1, y1, x2, y2, color, width = 6, head = 18, opacity = 1 }) => {
             const ang = Math.atan2(y2 - y1, x2 - x1);
             const len = Math.hypot(x2 - x1, y2 - y1);
@@ -329,23 +324,33 @@
         // ════════════════════════════════════════════════════════
         //  Geometri
         // ════════════════════════════════════════════════════════
-        const VBW = 860, VBH = 520;
-        const PLANK_W = 600;               // brädans bredd på skärmen (px) — konstant;
-                                           // längd-glidaren ändrar bara skalan (PXM)
-        const WORLD0_X = 130;              // skärm-x för världskoordinat 0
-        const PLANK_Y = 300;               // brädans ovansida (px)
-        const PLANK_T = 15;                // brädans tjocklek (px)
-        const CONTACT_Y = PLANK_Y + PLANK_T;   // stödens kontakt mot brädans undersida
-        const GROUND_Y = 436;
-        const ARROW_MAX = 104;             // längsta kraftpil (px) — nedåtpilar
-                                           // ryms mellan brädan (315) och marken (436)
-        // px per meter för en given brädlängd (håller brädan PLANK_W px bred)
-        const pxmFor = (Lb) => PLANK_W / Lb;
-        // världskoordinat (m) → skärm-x, för en given brädlängd
-        const sxFor = (Lb) => (w) => WORLD0_X + w * pxmFor(Lb);
+        // 75 px per meter: brädan, bockarna (0,95 m) och personen (1,7 m) ritas i
+        // samma skala, och en kortare bräda ser kortare ut.
+        const PXM = 75, LMAX = 8;
+        const PLANK_Y = 222;                   // brädans ovansida (px)
+        const PLANK_T = 14;                    // brädans tjocklek (px)
+        const CONTACT_Y = PLANK_Y + PLANK_T;   // bockarnas kontakt mot brädans undersida
+        const GROUND_Y = CONTACT_Y + 71;
+        const ARROW_MAX = 92;                  // längsta kraftpil (px)
+        const PERSON_H = 1.7 * PXM;
+        // världskoordinat 0 = brädans vänstra ände i utgångsläget, brädan mitt i scenen
+        const x0For = (Lb) => 100 + (LMAX - Lb) / 2 * PXM;
+        const sxFor = (Lb) => (w) => x0For(Lb) + w * PXM;
+
+        // kompakt reglage till verktygsrutan i helskärm
+        const StSlider = ({ label, value, min, max, step, unit, dec = 1, onChange, off }) => (
+            <div className="st-slider" style={{ opacity: off ? 0.4 : 1 }}>
+                <div className="st-slider-top">
+                    <span>{label}</span>
+                    <NumInput value={value} min={min} max={max} fmtFn={(v) => fmt(v, dec)} unit={unit}
+                              color="var(--lab-ink)" onCommit={onChange} />
+                </div>
+                <Slider value={value} min={min} max={max} step={step} onChange={onChange} />
+            </div>
+        );
 
         // ── En bock (stöd) ──
-        const Sawhorse = ({ x, letter, isPivot, drag, sx, onDown, onMove, onUp }) => {
+        const Sawhorse = ({ x, letter, fs, sida, isPivot, drag, sx, onDown, onMove, onUp }) => {
             const cx = sx(x);
             const topY = CONTACT_Y;
             return (
@@ -353,17 +358,17 @@
                    onPointerDown={(e) => onDown(e, letter)}
                    onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
                     {/* generös träffyta */}
-                    <rect x={cx - 26} y={topY - 4} width="52" height={GROUND_Y - topY + 8} fill="transparent" />
+                    <rect x={cx - 26} y={topY + 1} width="52" height={GROUND_Y - topY + 36} fill="transparent" />
                     {/* ben */}
                     <line x1={cx - 4} y1={topY} x2={cx - 22} y2={GROUND_Y} stroke="#8a6a3a" strokeWidth="5" strokeLinecap="round" />
                     <line x1={cx + 4} y1={topY} x2={cx + 22} y2={GROUND_Y} stroke="#8a6a3a" strokeWidth="5" strokeLinecap="round" />
                     {/* tvärslå */}
-                    <line x1={cx - 13.5} y1={topY + 40} x2={cx + 13.5} y2={topY + 40} stroke="#8a6a3a" strokeWidth="4" strokeLinecap="round" />
+                    <line x1={cx - 13.5} y1={topY + 37} x2={cx + 13.5} y2={topY + 37} stroke="#8a6a3a" strokeWidth="4" strokeLinecap="round" />
                     {/* topplist */}
                     <rect x={cx - 15} y={topY - 3} width="30" height="7" rx="2" fill="#9a7846" stroke="#7c5a2a" strokeWidth="1.2" />
                     {/* markör om vald vridningspunkt */}
-                    {isPivot && <circle cx={cx} cy={CONTACT_Y - PLANK_T / 2} r="4.4" fill={COL.fall} />}
-                    <text x={cx} y={GROUND_Y + 18} textAnchor="middle" fontSize="15" fontWeight="700" fill={COL.ink}>{letter}</text>
+                    {isPivot && <circle cx={cx} cy={CONTACT_Y - PLANK_T / 2} r="5" fill={COL.ink} />}
+                    <text x={cx + sida * (22 + 0.6 * fs)} y={GROUND_Y - 6} textAnchor="middle" fontSize={fs} fontWeight="700" fill={COL.ink}>{letter}</text>
                 </g>
             );
         };
@@ -372,7 +377,7 @@
         const Person = ({ fx, footY }) => {
             const hipY = footY - 42, shoY = footY - 74, headY = footY - 90;
             return (
-                <g>
+                <g transform={`translate(${fx} ${footY}) scale(${PERSON_H / 103}) translate(${-fx} ${-footY - 3})`}>
                     {/* generös träffyta */}
                     <rect x={fx - 20} y={headY - 12} width="40" height={footY - headY + 16} fill="transparent" />
                     {/* ben */}
@@ -397,11 +402,20 @@
         // ════════════════════════════════════════════════════════
         //  Scenen
         // ════════════════════════════════════════════════════════
-        const Scene = ({ svgRef, sx, Lb, plankX, phys, person, show, xP, xQ, pivot,
+        const Scene = ({ svgRef, sx, Lb, plankX, phys, person, show, xP, xQ, pivot, smal,
                          drag, onDown, onMove, onUp }) => {
             const { FP, FQ, FG, FL, stable, tipDeg, xcg } = phys;
             const total = FG + FL;
             const scale = ARROW_MAX / Math.max(FP, FQ, FG, FL, 1);
+            // på telefon: smalare utsnitt och större text, bara beteckningarna
+            // (talen står i rutorna intill)
+            const fs = smal ? 25 : 15;
+            // bockens bokstav står på utsidan, men byter sida om personens kraftpil är där
+            const bokstavSida = (w) => {
+                const s = w === xP ? -1 : 1;
+                const lx = sx(w) + s * (22 + 0.6 * fs);
+                return person.on && Math.abs(sx(person.x) - lx) < 8 + 0.5 * fs ? -s : s;
+            };
             const lenF = (F) => F * scale;
             const xG = plankX + Lb / 2;
 
@@ -417,12 +431,12 @@
             const pivotTipX = xcg < xP ? xP : xQ;
 
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} viewBox={smal ? '70 26 660 444' : '0 0 800 500'} preserveAspectRatio="xMidYMid meet"
                      style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <defs>
                         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#f7f2e8" />
-                            <stop offset="100%" stopColor="#ece3d2" />
+                            <stop offset="0%" stopColor="#f1eadd" />
+                            <stop offset="100%" stopColor="#f1eadd" />
                         </linearGradient>
                         <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
                             <stop offset="0%" stopColor="#caa46a" />
@@ -430,46 +444,42 @@
                         </linearGradient>
                     </defs>
 
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#skyG)" />
+                    <rect x="-800" y="-800" width="2400" height="2100" fill="url(#skyG)" />
 
                     {/* status */}
-                    <Tag x={VBW / 2} y={40} color={statusCol} size={22}>{statusText}</Tag>
+                    <Tag x={400} y={smal ? 54 : 36} color={statusCol} size={smal ? 28 : 21}>{statusText}</Tag>
 
                     {/* mark */}
-                    <line x1="30" y1={GROUND_Y} x2={VBW - 20} y2={GROUND_Y}
-                          stroke={COL.ink} strokeWidth="3" strokeLinecap="round" />
+                    <rect x="-800" y={GROUND_Y} width="2400" height="10" fill="#d3cabb" />
+                    <line x1="-800" y1={GROUND_Y} x2="1600" y2={GROUND_Y} stroke="#6f6656" strokeWidth="1.6" />
 
-                    {/* hävarmar — måttlinjer i fri yta ovanför brädan, mätta från
-                        vald vridningspunkt (röd) till varje tyngdkrafts verkningslinje */}
+                    {/* hävarmarna: måttlinjer i fri yta under marken, från vald
+                        vridningspunkt till varje krafts riktningslinje */}
                     {show.arms && stable && (() => {
-                        const yTop = 92, gap = 24;
-                        const items = [{ key: 'G', x: xG, sym: 'G', col: COL.tyngd }];
-                        if (person.on) items.push({ key: 'L', x: person.x, sym: 'L', col: COL.tyngd });
-                        // det andra stödets hävarm
-                        const otherX = pivot === 'P' ? xQ : xP;
-                        items.push({ key: 'S', x: otherX, sym: pivot === 'P' ? 'Q' : 'P', col: COL.stod });
-                        const rows = items.filter((it) => Math.abs(it.x - xPiv) >= 0.03);
+                        const yTop = GROUND_Y + 62, gap = smal ? 38 : 32;
+                        const items = [{ x: xG, sym: 'G' }];
+                        if (person.on) items.push({ x: person.x, sym: 'L' });
+                        items.push(pivot === 'P' ? { x: xQ, sym: 'Q' } : { x: xP, sym: 'P' });
+                        const langd = (it) => Math.abs(it.x - xPiv);
+                        const rows = items.filter((it) => langd(it) >= 0.03).sort((a, b) => langd(b) - langd(a));
+                        const a0 = sx(xPiv);
                         return (
                             <g>
-                                {/* lodrät referens genom vridpunkten */}
-                                <line x1={sx(xPiv)} y1={yTop - 12} x2={sx(xPiv)} y2={PLANK_Y}
-                                      stroke="rgba(13,148,136,0.5)" strokeWidth="1.4" strokeDasharray="4 5" />
+                                <line x1={a0} y1={GROUND_Y + 44} x2={a0} y2={yTop + (rows.length - 1) * gap + 5}
+                                      stroke={COL.arm} strokeWidth="1.2" strokeDasharray="4 4" />
                                 {rows.map((it, k) => {
-                                    const yA = yTop + k * gap;
-                                    const xEnd = sx(it.x);
-                                    const arm = Math.abs(it.x - xPiv);
-                                    const anchor = it.x >= xPiv ? 'start' : 'end';
-                                    const lx = xEnd + (it.x >= xPiv ? 8 : -8);
+                                    const yA = yTop + k * gap, xEnd = sx(it.x);
+                                    const len = Math.abs(xEnd - a0), mot = it.x >= xPiv ? 1 : -1;
                                     return (
-                                        <g key={'arm' + it.key}>
-                                            <line x1={xEnd} y1={yA} x2={xEnd} y2={PLANK_Y}
-                                                  stroke="rgba(13,148,136,0.5)" strokeWidth="1.4" strokeDasharray="4 5" />
-                                            <Arrow x1={sx(xPiv)} y1={yA} x2={xEnd} y2={yA} color={COL.arm} width={2.4} head={9} />
-                                            <Arrow x1={xEnd} y1={yA} x2={sx(xPiv)} y2={yA} color={COL.arm} width={2.4} head={9} />
-                                            <Tag x={lx} y={yA - 5} color={COL.arm} size={13} anchor={anchor}>
+                                        <g key={'arm' + it.sym}>
+                                            <line x1={xEnd} y1={GROUND_Y + 44} x2={xEnd} y2={yA + 5}
+                                                  stroke={COL.arm} strokeWidth="1.2" strokeDasharray="4 4" />
+                                            <Arrow x1={len > 20 ? a0 + mot * 8 : a0} y1={yA} x2={xEnd} y2={yA} color={COL.arm} width={1.8} head={Math.min(10, len * 0.6)} />
+                                            {len > 20 && <Arrow x1={a0 + mot * 9} y1={yA} x2={a0} y2={yA} color={COL.arm} width={1.8} head={10} />}
+                                            <Tag x={xEnd + mot * 10} y={yA + 0.34 * fs} color={COL.arm} size={fs} anchor={mot > 0 ? 'start' : 'end'}>
                                                 <tspan fontStyle="italic">l</tspan>
-                                                <tspan dy="3" fontSize="10">{it.sym}</tspan>
-                                                <tspan dy="-3"> = {fmt(arm, 2)} m</tspan>
+                                                <tspan dy={0.24 * fs} fontSize={0.75 * fs}>{it.sym}</tspan>
+                                                {!smal && <tspan dy={-0.24 * fs}> = {fmt(Math.abs(it.x - xPiv), 2)} m</tspan>}
                                             </Tag>
                                         </g>
                                     );
@@ -479,9 +489,9 @@
                     })()}
 
                     {/* bockarna (ritas bakom brädan) */}
-                    <Sawhorse x={xP} letter="P" isPivot={pivot === 'P'} drag={drag === 'P'} sx={sx}
+                    <Sawhorse x={xP} letter="P" fs={smal ? 25 : 16} sida={bokstavSida(xP)} isPivot={pivot === 'P'} drag={drag === 'P'} sx={sx}
                               onDown={onDown} onMove={onMove} onUp={onUp} />
-                    <Sawhorse x={xQ} letter="Q" isPivot={pivot === 'Q'} drag={drag === 'Q'} sx={sx}
+                    <Sawhorse x={xQ} letter="Q" fs={smal ? 25 : 16} sida={bokstavSida(xQ)} isPivot={pivot === 'Q'} drag={drag === 'Q'} sx={sx}
                               onDown={onDown} onMove={onMove} onUp={onUp} />
 
                     {/* brädan + personen roterar tillsammans vid vältning */}
@@ -490,79 +500,90 @@
                         <g style={{ cursor: drag === 'plank' ? 'grabbing' : 'grab' }}
                            onPointerDown={(e) => onDown(e, 'plank')}
                            onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-                            <rect x={sx(plankX)} y={PLANK_Y} width={Lb * pxmFor(Lb)} height={PLANK_T} rx="4"
+                            <rect x={sx(plankX)} y={PLANK_Y} width={Lb * PXM} height={PLANK_T} rx="4"
                                   fill="url(#beamG)" stroke="#7c5a2a" strokeWidth="2.4" />
                         </g>
                         {/* tyngdpunktsmarkering */}
-                        <circle cx={sx(xG)} cy={PLANK_Y + PLANK_T / 2} r="2.6" fill="#7c5a2a" />
+                        <circle cx={sx(xG)} cy={PLANK_Y + PLANK_T / 2} r="3.4" fill={COL.tyngd} />
                         {person.on && <Person fx={sx(person.x)} footY={PLANK_Y} />}
                         {/* personens träffyta (överst → grabbas före brädan) */}
                         {person.on && (
                             <g style={{ cursor: drag === 'person' ? 'grabbing' : 'grab' }}
                                onPointerDown={(e) => onDown(e, 'person')}
                                onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
-                                <rect x={sx(person.x) - 20} y={PLANK_Y - 102} width="40" height="104"
+                                <rect x={sx(person.x) - 26} y={PLANK_Y - PERSON_H} width="52" height={PERSON_H}
                                       fill="transparent" />
                             </g>
                         )}
                     </g>
 
-                    {show.forces && stable && (
-                        <g>
-                            {/* stödkrafter — uppåt, ovanför brädan */}
-                            {FP > 0.5 && (
-                                <g>
-                                    <Arrow x1={sx(xP)} y1={PLANK_Y} x2={sx(xP)} y2={PLANK_Y - lenF(FP)}
-                                           color={COL.stod} width={6} head={16} />
-                                    <Tag x={sx(xP) - 9} y={PLANK_Y - lenF(FP) + 5} color={COL.stod} size={13} anchor="end">
-                                        <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">P</tspan>
-                                        <tspan dy="-3"> = {fmt(FP)} N</tspan>
-                                    </Tag>
-                                </g>
-                            )}
-                            {FQ > 0.5 && (
-                                <g>
-                                    <Arrow x1={sx(xQ)} y1={PLANK_Y} x2={sx(xQ)} y2={PLANK_Y - lenF(FQ)}
-                                           color={COL.stod} width={6} head={16} />
-                                    <Tag x={sx(xQ) + 9} y={PLANK_Y - lenF(FQ) + 5} color={COL.stod} size={13} anchor="start">
-                                        <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">Q</tspan>
-                                        <tspan dy="-3"> = {fmt(FQ)} N</tspan>
-                                    </Tag>
-                                </g>
-                            )}
-                            {/* tyngdkrafter — nedåt, under brädan. Etiketten sätts vid
-                                pilens bas (strax under brädan) och riktas in mot den fria
-                                mittzonen mellan bockarna, så den aldrig hamnar på ett stöd. */}
-                            {(() => {
-                                const mid = (xP + xQ) / 2;
-                                const wLabel = (wx, sym, F, ly) => {
-                                    const left = wx >= mid;               // etikett åt den fria mitten
-                                    const anchor = left ? 'end' : 'start';
-                                    const lx = sx(wx) + (left ? -10 : 10);
+                    {show.forces && stable && (() => {
+                        // Etiketterna läggs på första lediga plats bredvid sin pil:
+                        // aldrig på en bock, på personen, på en annan pil eller på en
+                        // annan etikett.
+                        const upp = [{ x: sx(xP), F: FP, sym: 'P' }, { x: sx(xQ), F: FQ, sym: 'Q' }].filter((k) => k.F > 0.5);
+                        const ned = [{ x: sx(xG), F: FG, sym: 'G' }];
+                        if (person.on && FL > 0.5) ned.push({ x: sx(person.x), F: FL, sym: 'L' });
+                        if (ned.length > 1 && Math.abs(ned[0].x - ned[1].x) < 8) {     // pilarna intill varandra
+                            const v = ned[1].x < ned[0].x ? 1 : -1;
+                            ned[0].x += 4 * v; ned[1].x -= 4 * v;
+                        }
+                        const hinder = [];
+                        upp.forEach((k) => hinder.push([k.x - 9, PLANK_Y - lenF(k.F), k.x + 9, PLANK_Y]));
+                        ned.forEach((k) => hinder.push([k.x - 9, CONTACT_Y, k.x + 9, CONTACT_Y + lenF(k.F)]));
+                        [xP, xQ].forEach((w) => {
+                            hinder.push([sx(w) - 23, CONTACT_Y, sx(w) + 23, GROUND_Y + 3]);
+                            const bx = sx(w) + bokstavSida(w) * (22 + 0.6 * fs);
+                            hinder.push([bx - 0.5 * fs, GROUND_Y - 6 - fs, bx + 0.5 * fs, GROUND_Y]);
+                        });
+                        if (person.on) hinder.push([sx(person.x) - 22, PLANK_Y - PERSON_H - 4, sx(person.x) + 22, PLANK_Y]);
+                        const bredd = (F) => (smal ? 1.5 : 1.5 + 0.5 * (fmt(F, 0).length + 3)) * fs;
+                        const plats = (k, rader, sidor) => {
+                            const b = bredd(k.F);
+                            let bast = null;
+                            for (const y of rader) for (const s of sidor) {
+                                const a = s > 0 ? k.x + 10 : k.x - 10 - b;
+                                const r = [a, y - 0.85 * fs, a + b, y + 0.35 * fs];
+                                if (a < (smal ? 72 : 4) || a + b > (smal ? 728 : 796)) continue;
+                                const n = hinder.filter((h) => r[0] < h[2] && r[2] > h[0] && r[1] < h[3] && r[3] > h[1]).length;
+                                if (!bast || n < bast.n) bast = { n, y, x: a, r };
+                                if (n === 0) { hinder.push(r); return bast; }
+                            }
+                            if (bast) hinder.push(bast.r);
+                            return bast;
+                        };
+                        const etikett = (k, p, color) => p && (
+                            <Tag x={p.x} y={p.y} color={color} size={fs} anchor="start">
+                                <tspan fontStyle="italic">F</tspan><tspan dy={0.24 * fs} fontSize={0.75 * fs}>{k.sym}</tspan>
+                                {!smal && <tspan dy={-0.24 * fs}> = {fmt(k.F, 0)} N</tspan>}
+                            </Tag>
+                        );
+                        const huvud = (L) => Math.max(7, Math.min(16, L * 0.6));
+                        return (
+                            <g style={{ pointerEvents: 'none' }}>
+                                {upp.map((k) => {
+                                    const L = lenF(k.F), topp = PLANK_Y - L;
                                     return (
-                                        <Tag x={lx} y={ly} color={COL.tyngd} size={13} anchor={anchor}>
-                                            <tspan fontStyle="italic">F</tspan><tspan dy="3" fontSize="10">{sym}</tspan>
-                                            <tspan dy="-3"> = {fmt(F)} N</tspan>
-                                        </Tag>
+                                        <g key={k.sym}>
+                                            <Arrow x1={k.x} y1={PLANK_Y} x2={k.x} y2={topp} color={COL.stod} width={6} head={huvud(L)} />
+                                            {etikett(k, plats(k, [Math.min(topp + 0.4 * fs, PLANK_Y - 8), topp - 6, PLANK_Y - PERSON_H - 12],
+                                                k.sym === 'P' ? [-1, 1] : [1, -1]), COL.stod)}
+                                        </g>
                                     );
-                                };
-                                return (
-                                    <g>
-                                        <Arrow x1={sx(xG)} y1={CONTACT_Y} x2={sx(xG)} y2={CONTACT_Y + lenF(FG)}
-                                               color={COL.tyngd} width={6} head={16} />
-                                        {wLabel(xG, 'G', FG, CONTACT_Y + 17)}
-                                        {person.on && FL > 0.5 && (
-                                            <g>
-                                                <Arrow x1={sx(person.x)} y1={CONTACT_Y} x2={sx(person.x)} y2={CONTACT_Y + lenF(FL)}
-                                                       color={COL.tyngd} width={6} head={16} />
-                                                {wLabel(person.x, 'L', FL, CONTACT_Y + 36)}
-                                            </g>
-                                        )}
-                                    </g>
-                                );
-                            })()}
-                        </g>
-                    )}
+                                })}
+                                {ned.map((k) => {
+                                    const L = lenF(k.F);
+                                    return (
+                                        <g key={k.sym}>
+                                            <Arrow x1={k.x} y1={CONTACT_Y} x2={k.x} y2={CONTACT_Y + L} color={COL.tyngd} width={6} head={huvud(L)} />
+                                            {etikett(k, plats(k, [CONTACT_Y + 1.25 * fs, CONTACT_Y + 2.6 * fs, GROUND_Y + 10 + fs],
+                                                ned.length > 1 && k.x > ned[1 - ned.indexOf(k)].x ? [1, -1] : [-1, 1]), COL.tyngd)}
+                                        </g>
+                                    );
+                                })}
+                            </g>
+                        );
+                    })()}
                 </svg>
             );
         };
@@ -571,8 +592,8 @@
         const Frac = ({ num, den }) => (
             <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'center',
                            verticalAlign: 'middle', margin: '0 5px' }}>
-                <span style={{ padding: '0 7px' }}>{num}</span>
-                <span style={{ borderTop: '1.6px solid currentColor', padding: '1px 7px 0',
+                <span style={{ padding: '0 3px' }}>{num}</span>
+                <span style={{ borderTop: '1.6px solid currentColor', padding: '1px 3px 0',
                                alignSelf: 'stretch', textAlign: 'center' }}>{den}</span>
             </span>
         );
@@ -605,21 +626,21 @@
             <div className="glass-card rounded-xl p-4 mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
                  style={{ color: 'var(--lab-ink)' }}>
                 <div className="flex flex-col items-center">
-                    <span className="flbl">Kraft från vänstra stödet</span>
+                    <span className="flbl">Kraft från vänstra bocken</span>
                     <span className="fnum" style={{ fontWeight: 700, color: COL.stod }}>
-                        <em>F</em><sub>P</sub> = {stable ? fmt(FP) : '–'} N
+                        <em>F</em><sub>P</sub> = {stable ? fmt(FP) + ' N' : '–'}
                     </span>
                 </div>
                 <div className="flex flex-col items-center">
-                    <span className="flbl">Kraft från högra stödet</span>
+                    <span className="flbl">Kraft från högra bocken</span>
                     <span className="fnum" style={{ fontWeight: 700, color: COL.stod }}>
-                        <em>F</em><sub>Q</sub> = {stable ? fmt(FQ) : '–'} N
+                        <em>F</em><sub>Q</sub> = {stable ? fmt(FQ) + ' N' : '–'}
                     </span>
                 </div>
                 <span className="px-3 py-1 rounded-full text-sm font-semibold"
-                      style={{ background: stable ? 'rgba(13,122,82,0.14)' : 'rgba(209,59,46,0.12)',
+                      style={{ background: stable ? 'rgba(13,122,82,0.14)' : 'rgba(180,35,24,0.12)',
                                color: stable ? COL.ok : COL.fall }}>
-                    {stable ? 'Jämvikt' : 'Välter — tyngdpunkten utanför stöden'}
+                    {stable ? 'Jämvikt' : 'Välter: tyngdpunkten utanför bockarna'}
                 </span>
             </div>
         );
@@ -635,9 +656,9 @@
                         <div className="flbl mb-2" style={{ color: 'var(--lab-ink)' }}>Beräkning</div>
                         <p className="text-sm">
                             Den gemensamma tyngdpunkten ligger <strong>utanför</strong> sträckan mellan
-                            stöden. Då kan inte båda stöden trycka uppåt samtidigt — det ena skulle behöva
-                            <em> dra</em> nedåt, vilket en bock inte kan. Brädan tippar och välter. Flytta
-                            lasten eller stöden så att tyngdpunkten hamnar mellan P och Q igen.
+                            bockarna. För jämvikt skulle den ena bocken behöva
+                            <em> dra</em> brädan nedåt, och det kan den inte. Brädan välter. Flytta
+                            lasten eller bockarna så att tyngdpunkten hamnar mellan P och Q igen.
                         </p>
                     </div>
                 );
@@ -651,39 +672,48 @@
             const solvedSym = solveQ ? 'Q' : 'P';
             const otherSym = solveQ ? 'P' : 'Q';
 
-            const weightMomNum = FG * lG + (person.on ? FL * lL : 0);
+            // en last på andra sidan vridningspunkten vrider åt andra hållet: dess
+            // moment står då på samma sida som den sökta kraftens
+            const sida = (w) => (solveQ ? w - xP : xQ - w);
+            const termer = [{ sym: 'G', F: FG, l: lG, plus: sida(xG) >= 0 }];
+            if (person.on) termer.push({ sym: 'L', F: FL, l: lL, plus: sida(person.x) >= 0 });
+            const med = termer.filter((k) => k.plus), mot = termer.filter((k) => !k.plus);
+            const Term = (k, i) => <span key={k.sym}>{i > 0 && ' + '}<Fsub s={k.sym} /> · <Lsub s={k.sym} /></span>;
+            const taljare = (vis) => [...med.map((k, i) => <span key={k.sym}>{i > 0 && ' + '}{vis(k)}</span>),
+                                      ...mot.map((k) => <span key={k.sym}> − {vis(k)}</span>)];
             return (
                 <div className="glass-card rounded-xl p-3 mb-3" style={{ color: 'var(--lab-ink)' }}>
-                    <div className="flbl mb-2">Beräkning — vridningspunkt i {pivot}</div>
+                    <div className="flbl mb-2">Beräkning med vridningspunkten i {pivot}</div>
                     <p className="text-sm mb-3" style={{ color: 'var(--lab-ink-soft)' }}>
-                        Med vridningspunkten i <strong>{pivot}</strong> går <Fsub s={pivot} />:s
-                        verkningslinje genom punkten — dess hävarm är 0, så den ger inget kraftmoment.
-                        Momentlagen ger då direkt <Fsub s={solvedSym} />.
+                        Kraften <Fsub s={pivot} /> verkar i vridningspunkten <strong>{pivot}</strong>. Dess
+                        hävarm är 0, så den ger inget kraftmoment, och momentlagen
+                        ger <Fsub s={solvedSym} />.
+                        {mot.length > 0 && <span> {mot[0].sym === 'L' ? 'Personens' : 'Brädans'} tyngdkraft
+                        verkar på andra sidan {pivot} och vrider därför åt samma håll som <Fsub s={solvedSym} />.</span>}
                     </p>
                     <div className="text-sm space-y-2" style={{ lineHeight: 1.9 }}>
                         <div>
-                            <Fsub s={solvedSym} /> · <Lsub s={solvedSym} /> ={' '}
-                            <Fsub s="G" /> · <Lsub s="G" />
-                            {person.on && <span> + <Fsub s="L" /> · <Lsub s="L" /></span>}
+                            <Fsub s={solvedSym} /> · <Lsub s={solvedSym} />
+                            {mot.map((k) => <span key={k.sym}> + {Term(k, 0)}</span>)} ={' '}
+                            {med.map(Term)}
                         </div>
                         <div className="flex items-center flex-wrap">
                             <Fsub s={solvedSym} /> ={' '}
                             <Frac
-                                num={<span><Fsub s="G" /> · <Lsub s="G" />{person.on && <span> + <Fsub s="L" /> · <Lsub s="L" /></span>}</span>}
+                                num={<span>{taljare((k) => Term(k, 0))}</span>}
                                 den={<Lsub s={solvedSym} />} />
                         </div>
                         <div className="flex items-center flex-wrap" style={{ color: 'var(--lab-ink-soft)' }}>
                             <span style={{ color: 'var(--lab-ink)' }}><Fsub s={solvedSym} /> =&nbsp;</span>
                             <Frac
-                                num={<span>{fmt(FG)} · {fmt(lG, 2)}{person.on && <span> + {fmt(FL)} · {fmt(lL, 2)}</span>}</span>}
+                                num={<span>{taljare((k) => fmt(k.F) + ' · ' + fmt(k.l, 2))}</span>}
                                 den={<span>{fmt(d, 2)}</span>} />
                             <span style={{ color: 'var(--lab-ink)' }}>&nbsp;= <strong>{fmt(solved)} N</strong></span>
                         </div>
                         <div style={{ paddingTop: 6, borderTop: '1px solid var(--lab-line)' }}>
                             Kraftjämvikt: <Fsub s="P" /> + <Fsub s="Q" /> = <Fsub s="G" />
                             {person.on && <span> + <Fsub s="L" /></span>}
-                            &nbsp;⟹&nbsp;
-                            <Fsub s={otherSym} /> = {fmt(total)} − {fmt(solved)} = <strong>{fmt(other)} N</strong>
+                            <br /><Fsub s={otherSym} /> = {fmt(total)} − {fmt(solved)} = <strong>{fmt(other)} N</strong>
                         </div>
                     </div>
                 </div>
@@ -700,7 +730,6 @@
                 <div>
                     <div className="ctl-row">
                         <div className="ctl-head">
-                            <span className="ctl-chip" style={{ background: '#b4894a' }}>B</span>
                             <span className="ctl-name">Brädan</span>
                         </div>
                         <div className="ctl-line">
@@ -717,16 +746,15 @@
 
                     <div className="ctl-row">
                         <div className="ctl-head">
-                            <span className="ctl-chip" style={{ background: COL.stod }}>P</span>
-                            <span className="ctl-name">Stöd P och Q (bockarnas läge)</span>
+                            <span className="ctl-name">Bockarnas läge</span>
                         </div>
                         <div className="ctl-line">
-                            <span className="ctl-lbl">Stöd P</span>
+                            <span className="ctl-lbl">Bock P</span>
                             <Slider value={toB(xP)} min={0.1} max={toB(xQ) - 0.4} step={0.05} onChange={(v) => setXP(v + plankX)} />
                             <NumInput value={toB(xP)} min={0} max={toB(xQ) - 0.3} fmtFn={fmtPos} unit="m" color={COL.stod} onCommit={(v) => setXP(v + plankX)} />
                         </div>
                         <div className="ctl-line">
-                            <span className="ctl-lbl">Stöd Q</span>
+                            <span className="ctl-lbl">Bock Q</span>
                             <Slider value={toB(xQ)} min={toB(xP) + 0.4} max={Lb - 0.1} step={0.05} onChange={(v) => setXQ(v + plankX)} />
                             <NumInput value={toB(xQ)} min={toB(xP) + 0.3} max={Lb} fmtFn={fmtPos} unit="m" color={COL.stod} onCommit={(v) => setXQ(v + plankX)} />
                         </div>
@@ -734,7 +762,6 @@
 
                     <div className="ctl-row">
                         <div className="ctl-head">
-                            <span className="ctl-chip" style={{ background: '#3f6fa3' }}>L</span>
                             <span className="ctl-name">Last (person)</span>
                             <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, cursor: 'pointer' }}>
                                 <input type="checkbox" checked={person.on}
@@ -775,6 +802,14 @@
             const [show, setShow] = useState({ forces: true, arms: false });
             const [isFullscreen, setIsFullscreen] = useState(false);
             const [drag, setDrag] = useState(null);
+            const [ruta, setRuta] = useState(true);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
             const [tipDeg, setTipDeg] = useState(0);
 
             const sceneWrapRef = useRef(null);
@@ -785,7 +820,6 @@
             const tipRef = useRef(0);
 
             // skala + koordinatavbildning (beror på brädans längd)
-            const PXM = pxmFor(Lb);
             const sx = sxFor(Lb);
 
             // stöden och lasten hålls på brädan; xP < xQ
@@ -822,7 +856,10 @@
             // ── vältnings-animation ──
             useEffect(() => {
                 const step = () => {
-                    const target = stable ? 0 : (xcg < xP ? -26 : 26);
+                    // brädan välter tills änden når marken
+                    const ut = PXM * (xcg < xP ? xP - plankX : plankX + Lb - xQ);
+                    const v = Math.min(26, Math.asin(Math.min(1, (GROUND_Y - CONTACT_Y) / Math.max(1, ut))) * 180 / Math.PI);
+                    const target = stable ? 0 : (xcg < xP ? -v : v);
                     const cur = tipRef.current;
                     const next = cur + (target - cur) * 0.14;
                     if (Math.abs(next - cur) > 0.02) {
@@ -836,7 +873,7 @@
                 };
                 rafRef.current = requestAnimationFrame(step);
                 return () => cancelAnimationFrame(rafRef.current);
-            }, [stable, xcg, xP]);
+            }, [stable, xcg, xP, xQ, plankX, Lb]);
 
             // ── fullskärm ──
             useEffect(() => {
@@ -875,7 +912,7 @@
                 const pt = svg.createSVGPoint();
                 pt.x = clientX; pt.y = clientY;
                 const p = pt.matrixTransform(ctm.inverse());
-                return (p.x - WORLD0_X) / PXM;      // skärm-x → världskoord (m)
+                return (p.x - x0For(Lb)) / PXM;      // skärm-x → världskoord (m)
             };
             const applyDrag = (what, wx) => {
                 if (what === 'person') {
@@ -922,6 +959,9 @@
 
             const sceneToggles = () => (
                 <div className="scene-toggles">
+                    <button className="st-hide" onClick={() => setRuta(false)} aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 12h12" /></svg>
+                    </button>
                     <div className="st-title">Visa</div>
                     <label><input type="checkbox" checked={show.forces} onChange={() => tShow('forces')} /><span>Krafter</span></label>
                     <label><input type="checkbox" checked={show.arms} onChange={() => tShow('arms')} /><span>Hävarmar</span></label>
@@ -930,6 +970,18 @@
                         <button className={pivot === 'P' ? 'active' : ''} onClick={() => setPivot('P')}>P</button>
                         <button className={pivot === 'Q' ? 'active' : ''} onClick={() => setPivot('Q')}>Q</button>
                     </div>
+                    {isFullscreen && (
+                        <div className="st-sliders">
+                            <div className="st-title mt">Reglage</div>
+                            <StSlider label="Brädans massa" value={m} min={5} max={40} step={0.5} unit="kg" onChange={setM} />
+                            <StSlider label="Brädans längd" value={Lb} min={2.5} max={8} step={0.5} unit="m" onChange={setL} />
+                            <StSlider label="Bock P" value={xP - plankX} min={0.1} max={xQ - plankX - 0.4} step={0.05} unit="m" dec={2} onChange={(v) => setXP(v + plankX)} />
+                            <StSlider label="Bock Q" value={xQ - plankX} min={xP - plankX + 0.4} max={Lb - 0.1} step={0.05} unit="m" dec={2} onChange={(v) => setXQ(v + plankX)} />
+                            <label><input type="checkbox" checked={person.on} onChange={() => setPerson((p) => ({ ...p, on: !p.on }))} /><span>Person på brädan</span></label>
+                            <StSlider label="Personens massa" value={person.m} min={20} max={120} step={1} unit="kg" dec={0} off={!person.on} onChange={(v) => setPerson((p) => ({ ...p, m: v }))} />
+                            <StSlider label="Personens plats" value={person.x - plankX} min={0} max={Lb} step={0.05} unit="m" dec={2} off={!person.on} onChange={(v) => setPerson((p) => ({ ...p, x: v + plankX }))} />
+                        </div>
+                    )}
                     {isFullscreen && (
                         <div className="st-actions">
                             <button className="btn-toggle" onClick={reset}>Börja om</button>
@@ -942,33 +994,35 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Mer kraftmoment
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.2">Fysik nivå 2</a> / Brädan på två bockar
                         </div>
-                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Mer kraftmoment</h1>
+                        <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Brädan på två bockar</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            En bräda vilar på <strong>två bockar</strong>. Hur stor kraft bär varje bock upp?
-                            Vridningspunkten kan väljas <strong>fritt</strong> — lägger vi den vid det ena
-                            stödet blir just den kraftens hävarm 0, och momentlagen <em>M</em> = <em>F</em> · <em>l</em> ger
-                            direkt den andra stödkraften. En bra tumregel: <strong>ju närmare tyngdpunkten
-                            ett stöd sitter, desto större del av tyngden bär det upp.</strong> Dra i lasten
-                            och i bockarna — och se vad som händer när tyngdpunkten hamnar utanför stöden.
+                            En bräda vilar på två bockar. Hur stor kraft trycker varje bock uppåt med?
+                            Vridningspunkten får väljas fritt. Väljer vi den i den ena bocken får kraften
+                            där hävarmen 0, och momentlagen ger den andra kraften. Dra i personen, i brädan
+                            och i bockarna, och se när brädan välter.
                         </p>
 
                         <FormulaCard />
                         <ResultCard FP={FP} FQ={FQ} stable={stable} />
 
-                        <main className="flex flex-col lg:flex-row gap-6">
+                        <main className="sim-rutnat">
                             {/* Scen */}
-                            <div className="lg:w-3/5 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                            <div className="rn-scen">
+                                <div className={'scene-wrap' + (ruta ? ' ruta-oppen' : '')} data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scene svgRef={svgRef} sx={sx} Lb={Lb} plankX={plankX}
                                            phys={phys} person={person} show={show}
-                                           xP={xP} xQ={xQ} pivot={pivot} drag={drag}
+                                           xP={xP} xQ={xQ} pivot={pivot} smal={smal} drag={drag}
                                            onDown={onDown} onMove={onMove} onUp={onUp} />
                                     <div className="scene-hint">
-                                        Dra i brädan, i personen eller i bockarna. Allt svarar direkt.
+                                        Dra i brädan, i personen eller i bockarna.
                                     </div>
-                                    {sceneToggles()}
+                                    {ruta ? sceneToggles() : (
+                                        <button className="st-show-btn" onClick={() => setRuta(true)} aria-label="Visa verktygen" title="Visa verktygen">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+                                        </button>
+                                    )}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm"
                                             title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (
@@ -982,40 +1036,23 @@
                                         )}
                                     </button>
 
-                                    {isFullscreen && (
-                                        <div className="fs-sliders">
-                                            <div className="fs-title">Bräda, stöd och last</div>
-                                            <Controls m={m} setM={setM} Lb={Lb} setL={setL} plankX={plankX}
-                                                      xP={xP} setXP={setXP} xQ={xQ} setXQ={setXQ}
-                                                      person={person} setPerson={setPerson} reset={reset} />
-                                        </div>
-                                    )}
                                 </div>
                             </div>
 
                             {/* Kontroller */}
-                            <div className="lg:w-2/5 order-2">
+                            <div className="rn-panel">
                                 <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Bräda, stöd och last</div>
+                                    <div className="flbl mb-2">Bräda, bockar och last</div>
                                     <Controls m={m} setM={setM} Lb={Lb} setL={setL} plankX={plankX}
                                               xP={xP} setXP={setXP} xQ={xQ} setXQ={setXQ}
                                               person={person} setPerson={setPerson} reset={reset} />
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Visa i scenen</div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button className={`btn-toggle ${show.forces ? 'active' : ''}`} onClick={() => tShow('forces')}>Krafter</button>
-                                        <button className={`btn-toggle ${show.arms ? 'active' : ''}`} onClick={() => tShow('arms')}>Hävarmar</button>
-                                        <button className="btn-toggle" onClick={reset}>Börja om</button>
-                                    </div>
-                                    <div className="flbl mt-3 mb-1">Vridningspunkt för beräkningen</div>
-                                    <div className="pivot-seg" style={{ maxWidth: 160 }}>
-                                        <button className={pivot === 'P' ? 'active' : ''} onClick={() => setPivot('P')}>P</button>
-                                        <button className={pivot === 'Q' ? 'active' : ''} onClick={() => setPivot('Q')}>Q</button>
-                                    </div>
-                                </div>
+                                <button className="btn-toggle mb-3" onClick={reset}>Börja om</button>
+                            </div>
 
+                            {/* Under scenen på bred skärm */}
+                            <div className="rn-under">
                                 <CalcPanel m={m} Lb={Lb} plankX={plankX} person={person} xP={xP} xQ={xQ} pivot={pivot}
                                            FG={FG} FL={FL} FP={FP} FQ={FQ} stable={stable} />
                             </div>
@@ -1026,9 +1063,9 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Fri vridningspunkt</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    När två stödkrafter är okända kan vi lägga vridningspunkten vid det ena
-                                    stödet. Då går den kraftens verkningslinje genom punkten, hävarmen blir
-                                    0 och den ger inget moment — och vi kan lösa ut den andra kraften direkt.
+                                    När två stödkrafter är okända kan vi välja vridningspunkten vid det ena
+                                    stödet. Den kraftens riktningslinje går då genom vridningspunkten, så hävarmen
+                                    är 0 och kraften ger inget moment. Kvar i momentlagen finns bara en okänd kraft.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
@@ -1037,15 +1074,15 @@
                                     Brädan står stilla, så krafterna uppåt är lika stora som krafterna nedåt:
                                     <em> F</em><sub>P</sub> + <em>F</em><sub>Q</sub> = <em>F</em><sub>G</sub>
                                     {' '}(+ <em>F</em><sub>L</sub>). Har du räknat ut den ena stödkraften får du
-                                    den andra gratis ur denna balans.
+                                    den andra med kraftjämvikten.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Stabilitet</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Så länge den gemensamma tyngdpunkten ligger <em>mellan</em> stöden är
-                                    brädan stabil. Vandrar tyngdpunkten förbi ett stöd kan bocken inte längre
-                                    hålla emot — brädan tippar och välter.
+                                    brädan stabil. Hamnar den utanför ett stöd kan brädan inte längre
+                                    vara i jämvikt, och då välter den.
                                 </p>
                             </div>
                         </div>
@@ -1058,14 +1095,14 @@
                                 <li><strong>”Båda stöden bär lika mycket.”</strong> Bara om tyngdpunkten ligger
                                     mitt emellan dem. Sitter den närmare det ena stödet bär det stödet mer.</li>
                                 <li><strong>”Vridningspunkten måste ligga där brädan verkligen vrider sig.”</strong>
-                                    Nej — i jämvikt vrider den sig inte alls. Vi får välja vridningspunkt fritt,
-                                    och ett smart val gör att en okänd kraft försvinner ur ekvationen.</li>
+                                    I jämvikt vrider sig brädan inte alls. Vridningspunkten får väljas fritt,
+                                    och ett bra val gör att en okänd kraft försvinner ur ekvationen.</li>
                                 <li><strong>”Lasten måste vara mellan stöden.”</strong> Den kan stå på en
                                     utskjutande del. Men flyttar den sig så långt ut att den gemensamma
                                     tyngdpunkten passerar stödet, välter brädan.</li>
                                 <li><strong>”Ett tyngre föremål väger alltid ned sin sida.”</strong> Det är
-                                    momentet, inte tyngden, som avgör. En lätt last långt ut kan tippa brädan
-                                    lika gärna som en tung last nära stödet.</li>
+                                    momentet, inte tyngden, som avgör. En lätt last långt ut kan ge lika stort moment
+                                    som en tung last nära stödet.</li>
                             </ul>
                         </details>
                     </div>

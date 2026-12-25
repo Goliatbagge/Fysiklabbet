@@ -1331,7 +1331,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2">Fysik nivå 2</a> / Intensitet och ljudnivå
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-2.11">Fysik nivå 2</a> / Intensitet och ljudnivå
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Intensitet och ljudnivå</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
@@ -1401,10 +1401,9 @@
                                     </label>
                                     <div className="text-sm p-2 rounded-lg" style={{ background: 'rgba(37,99,201,0.07)', color: 'var(--lab-ink-soft)' }}>
                                         <strong style={{ color: 'var(--lab-ink)' }}>Lyssna själv.</strong> Slå på ljudet med högtalarknappen uppe till
-                                        vänster i scenen och kryssa i Två likadana ljudkällor. Intensiteten blir dubbelt så stor, men ljudet låter bara
+                                        vänster i scenen och kryssa i Två likadana ljudkällor. Vi räknar med att de inte svänger i takt. Då blir intensiteten dubbelt så stor, men ljudet låter bara
                                         lite starkare: 3&nbsp;dB är en liten skillnad för örat. Gör sedan effekten tio gånger så stor.
-                                        Först när intensiteten blir ungefär tio gånger så stor, alltså 10&nbsp;dB mer, upplever
-                                        de flesta att ljudet låter dubbelt så starkt. Det är därför decibelskalan är logaritmisk.
+                                        Då blir ljudnivån 10&nbsp;dB högre, och de flesta tycker att ljudet låter ungefär dubbelt så starkt.
                                     </div>
                                     {ljudPa && (
                                         <div className="text-xs mt-2" style={{ color: 'var(--lab-ink-muted)' }}>
@@ -1463,9 +1462,7 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Samma effekt, större sfär</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Högtalaren sänder ut samma effekt var du än står. På dubbla avståndet har sfären
-                                    som effekten sprids över fyra gånger så stor area, så genom varje kvadratmeter går
-                                    bara en fjärdedel. Det ser du på prickarna: varje prick är en bestämd mängd
+                                    Högtalaren sänder ut samma effekt var du än står. På dubbla avståndet är sfärens area fyra gånger så stor. Genom varje kvadratmeter går då bara en fjärdedel av effekten. Det ser du på prickarna: varje prick är en bestämd mängd
                                     energi, och högtalaren skickar ut fler prickar per sekund ju större effekten är.
                                     Längre ut sprids samma prickar över en större yta och ligger glesare.
                                 </p>
@@ -1474,17 +1471,14 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Decibelskalan är logaritmisk</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Dubbel intensitet ger ungefär 3&nbsp;dB mer, eftersom 10 · lg&nbsp;2&nbsp;≈&nbsp;3.
-                                    Tio gånger så stor intensitet ger 10&nbsp;dB mer. Ljudnivån 40&nbsp;dB är därför inte fyra
-                                    gånger så stark som 10&nbsp;dB, utan 1&nbsp;000 gånger så stark.
+                                    Tio gånger så stor intensitet ger 10&nbsp;dB mer. Vid 40&nbsp;dB är intensiteten därför 1&nbsp;000 gånger så stor som vid 10&nbsp;dB, inte fyra gånger så stor.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Från hörbarhetsgräns till smärtgräns</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Örat hör ned till <em>I</em><sub>0</sub> = 10<sup>−12</sup>&nbsp;W/m², vilket är 0&nbsp;dB.
-                                    Smärtgränsen går vid 1&nbsp;W/m², alltså 120&nbsp;dB. Däremellan ryms hela vår ljudvärld:
-                                    en viskning kring 20&nbsp;dB, ett samtal kring 60&nbsp;dB och risk för hörselskada från
-                                    85&nbsp;dB vid långvarig exponering.
+                                    Smärtgränsen går vid 1&nbsp;W/m², alltså 120&nbsp;dB. En viskning ligger kring 20&nbsp;dB och ett samtal kring 60&nbsp;dB. Hör man 85&nbsp;dB varje dag under lång tid finns risk för hörselskada.
                                 </p>
                             </div>
                         </div>
@@ -1511,7 +1505,7 @@
                                 <li><strong>"På dubbla avståndet är ljudet hälften så starkt."</strong> Nej. Intensiteten avtar med kvadraten på avståndet, så dubbla avståndet ger en fjärdedel av intensiteten, och ljudnivån sjunker med 6&nbsp;dB.</li>
                                 <li><strong>"Två högtalare på 60&nbsp;dB ger 120&nbsp;dB."</strong> Nej. Intensiteterna adderas, så två likadana källor ger dubbel intensitet. Det är bara 3&nbsp;dB mer, alltså 63&nbsp;dB. Kryssa i Två likadana ljudkällor och prova.</li>
                                 <li><strong>"40&nbsp;dB är dubbelt så starkt som 20&nbsp;dB."</strong> Nej. 20&nbsp;dB mer betyder 100 gånger så stor intensitet. Varje steg på 10&nbsp;dB är en tiodubbling.</li>
-                                <li><strong>"0&nbsp;dB betyder att det är helt tyst."</strong> Nej. 0&nbsp;dB är hörbarhetsgränsen, den svagaste intensitet örat kan uppfatta (<em>I</em><sub>0</sub> = 10<sup>−12</sup>&nbsp;W/m²). Ett ännu svagare ljud har negativ ljudnivå, det är bara för svagt för att höras.</li>
+                                <li><strong>"0&nbsp;dB betyder att det är helt tyst."</strong> Nej. 0&nbsp;dB är hörbarhetsgränsen, den svagaste intensitet örat kan uppfatta (<em>I</em><sub>0</sub> = 10<sup>−12</sup>&nbsp;W/m²). Ett ännu svagare ljud har negativ ljudnivå, men vi hör det inte.</li>
                             </ul>
                         </details>
                     </div>

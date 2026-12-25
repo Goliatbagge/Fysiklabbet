@@ -39,6 +39,9 @@ const SKYDD = [
   /\b(?:d|points|viewBox|transform|path|dasharray|strokeDasharray)\s*:\s*(?:"[^"]*"|'[^']*'|`[^`]*`)/g,
   // JSX-banor: d={`M ${x} ${y} c -6 -10 6 -16 0 -26 s 6 …`}
   /\b(?:d|points|transform|viewBox)\s*=\s*\{\s*`[^`]*`\s*\}/g,
+  // SVG-banor som bara är strängar i koden: 'M 0 -15 A 15 15 0 1 1 0 15 …'
+  // (månfasernas ikoner försvann när "15 A" lästes som femton ampere)
+  /["'`]M ?-?[\d.$][^"'`\n]*["'`]/g,
   /https?:\/\/\S+/g,
 ];
 

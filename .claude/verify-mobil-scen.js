@@ -241,7 +241,7 @@ function granska(m, lage) {
         sidfel.length = 0;
         let fel = [], varning = [];
         try {
-            await page.goto(`http://localhost:${PORT}/${f}`, { waitUntil: 'networkidle2', timeout: 30000 });
+            await page.goto(`${(process.env.BAS || `http://localhost:${PORT}`).replace(/\/$/, "")}/${f}`, { waitUntil: 'networkidle2', timeout: 30000 });
             await sleep(800);
             await tillToppen();
             let r = granska(await page.evaluate(MAT), 'normalläge');

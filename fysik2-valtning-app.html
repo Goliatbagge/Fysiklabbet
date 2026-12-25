@@ -84,6 +84,10 @@
             width: 100vw; height: 100vh; aspect-ratio: auto; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* Fullskärm på bred skärm: scenen slutar där verktygsrutan börjar */
+        @media (min-width: 900px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen):has(.scene-toggles) > svg { width: calc(100% - 236px); }
+        }
         .handtag { cursor: grab; }
         .handtag.drar { cursor: grabbing; }
 
@@ -424,16 +428,17 @@
         );
         const Sub = ({ s, i }) => <span><em>{s}</em><sub>{i}</sub></span>;
 
+        const NB = ' ';
         const COL = {
             ink:   '#0f1620',
             soft:  'rgba(15,22,32,0.7)',
-            tyngd: '#2563c9',
-            norm:  '#0d9488',
-            frik:  '#e0701a',
+            tyngd: '#c0392b',
+            norm:  '#0d7a70',
+            frik:  '#b45309',
             stod:  '#8b5cf6',
             tp:    '#2e9e4f',
             vrid:  '#d13b2e',
-            grans: '#c8324a',
+            grans: '#7c2d12',
         };
         const UNDERLAG = {
             is:     { namn: 'Is', mu: 0.1, farg: '#dbeafe' },
@@ -524,7 +529,7 @@
         // ════════════════════════════════════════════════════════
         //  LÄGE 1: LUTA KLOSSEN
         // ════════════════════════════════════════════════════════
-        const Lage1 = ({ c, st, show, svgRef, setHall, dolj }) => {
+        const Lage1 = ({ smal, c, st, show, svgRef, setHall, dolj }) => {
             const s = st.sida;
             const piv = [BX + s * c.b / 2 * SK, BANK_Y];
             const P = (p) => { const q = vrid(p, st.theta, s); return [piv[0] + q[0] * SK, piv[1] - q[1] * SK]; };
@@ -551,6 +556,7 @@
             // bågen för lutningsvinkeln mellan bänken och klossens undersida
             const r = 46, ang = st.theta;
             const a1 = [piv[0] - s * r, piv[1]], a2 = [piv[0] - s * r * Math.cos(ang), piv[1] - r * Math.sin(ang)];
+            const rA = !smal ? r + 14 : ang < 35 * RAD ? c.b * SK + 24 : r + 20;   // etikettens avstånd från hörnet
             return (
                 <g fontFamily="Poppins, sans-serif">
                     <rect x="40" y={BANK_Y} width="560" height="14" fill="#cbb48c" stroke="#8a6230" strokeWidth="1" />
@@ -567,28 +573,41 @@
                                 // utgår alltid från tyngdpunkten; normalkraften flyttas så mycket åt sidan
                                 // så att pilarna inte ritas ovanpå varandra
                                 const plant = st.theta < 0.002 || st.liggande, d = plant ? 11 : 0;
+                                const dG = smal ? Math.min(50, BANK_Y - 22 - tpS[1]) : 50;   // etiketten ovanför bänken
                                 const xs = L.horn.map(P).map((q) => q[0]); const xr = Math.max(...xs) + 14, xl = Math.min(...xs) - 14;
                                 return <g>
                                     <Pil x1={tpS[0]} y1={tpS[1]} x2={tpS[0]} y2={tpS[1] + 70} color={COL.tyngd} width={4} edge />
-                                    <line x1={xr - 6} y1={tpS[1] + 50} x2={tpS[0] + 4} y2={tpS[1] + 50} stroke={COL.tyngd} strokeWidth="1" opacity="0.6" />
-                                    <Bet x={xr} y={tpS[1] + 56} sym="F" idx="G" color={COL.tyngd} size={18} />
+                                    <line x1={xr - 6} y1={tpS[1] + dG} x2={tpS[0] + 4} y2={tpS[1] + dG} stroke={COL.tyngd} strokeWidth="1" opacity="0.6" />
+                                    <Bet x={xr} y={tpS[1] + dG + 6} sym="F" idx="G" color={COL.tyngd} size={smal ? 28 : 18} />
                                     {plant && <Pil x1={tpS[0] - d} y1={BANK_Y} x2={tpS[0] - d} y2={BANK_Y - 70} color={COL.norm} width={4} edge />}
                                     {plant && <line x1={xl + 6} y1={BANK_Y - 52} x2={tpS[0] - d - 4} y2={BANK_Y - 52} stroke={COL.norm} strokeWidth="1" opacity="0.6" />}
-                                    {plant && <Bet x={xl} y={BANK_Y - 46} sym="F" idx="N" color={COL.norm} size={18} anchor="end" />}
+                                    {plant && <Bet x={xl} y={BANK_Y - 46} sym="F" idx="N" color={COL.norm} size={smal ? 28 : 18} anchor="end" />}
                                 </g>; })()}
                         </g>
                     )}
                     {st.theta > 2 * RAD && st.theta < 89 * RAD && (
                         <g>
                             <path d={`M ${a1[0]} ${a1[1]} A ${r} ${r} 0 0 ${s > 0 ? 1 : 0} ${a2[0]} ${a2[1]}`} fill="none" stroke={COL.ink} strokeWidth="1.6" />
-                            <text x={piv[0] - s * (r + 14) * Math.cos(ang / 2)} y={piv[1] - (r + 14) * Math.sin(ang / 2) + 5} textAnchor="middle" fontSize="15" fill={COL.ink}><tspan fontStyle="italic">α</tspan></text>
+                            <text x={piv[0] - s * rA * Math.cos(ang / 2)} y={piv[1] - rA * Math.sin(ang / 2) + 5} textAnchor="middle" fontSize={smal ? 26 : 15} fill={COL.ink}><tspan fontStyle="italic">α</tspan></text>
                         </g>
                     )}
-                    {forbi && !st.liggande && st.theta > 0.002 && <text x={BX} y={BANK_Y + 48} textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.grans}>{st.hallen ? 'Lodlinjen har passerat vridningspunkten: släpper du nu välter klossen' : 'Lodlinjen har passerat vridningspunkten: klossen välter'}</text>}
-                    {st.liggande && <text x={BX} y={BANK_Y + 48} textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.grans}>Klossen har vält</text>}
+                    {!smal && forbi && !st.liggande && st.theta > 0.002 && <text x={BX} y={BANK_Y + 48} textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.grans}>{st.hallen ? 'Lodlinjen har passerat vridningspunkten: släpper du nu välter klossen' : 'Lodlinjen har passerat vridningspunkten: klossen välter'}</text>}
+                    {!smal && st.liggande && <text x={BX} y={BANK_Y + 48} textAnchor="middle" fontSize="15" fontWeight="600" fill={COL.grans}>Klossen har vält</text>}
 
-                    {/* avläsningen */}
-                    <g fontSize="15" fill={COL.ink}>
+                    {/* avläsningen: på telefon under bänken, i större text */}
+                    {smal ? (
+                        <g fontSize="24" fill={COL.ink}>
+                            {(st.liggande ? ['Klossen har vält.']
+                                : forbi && st.theta > 0.002 ? ['Lodlinjen har passerat vridningspunkten:', st.hallen ? 'släpper du nu välter klossen.' : 'klossen välter.']
+                                : ['Dra i klossen åt sidan för att luta den,', 'och släpp för att se vad som händer.']).map((r, i) => (
+                                <text key={i} x="0" y={556 + i * 30} fontWeight={forbi || st.liggande ? 600 : 400} fill={forbi || st.liggande ? COL.grans : COL.soft}>{r}</text>
+                            ))}
+                            <text x="0" y="634"><tspan fontStyle="italic">b</tspan> = {fmt(c.b * 100, 0)}{NB}cm, <tspan fontStyle="italic">h</tspan> = {fmt(c.h * 100, 0)}{NB}cm</text>
+                            <text x="0" y="668">tyngdpunktens höjd <tspan fontStyle="italic">h</tspan><tspan fontSize="17" dy="6">T</tspan><tspan dy="-6"> = {fmt(M.tp(c).hT * 100, 1)}{NB}cm</tspan></text>
+                            <text x="0" y="702">lutning <tspan fontStyle="italic">α</tspan> = {grader(st.theta)}</text>
+                            <text x="0" y="736" fill={COL.grans}>vältningsvinkel <tspan fontStyle="italic">α</tspan><tspan fontSize="17" dy="6">v</tspan><tspan dy="-6"> = {dolj ? '?' : grader(av)}</tspan></text>
+                        </g>
+                    ) : <g fontSize="15" fill={COL.ink}>
                         <text x="650" y="140" fontSize="14" fontWeight="600">Klossen</text>
                         <text x="650" y="168"><tspan fontStyle="italic">b</tspan> = {fmt(c.b * 100, 0)} cm,{'  '}<tspan fontStyle="italic">h</tspan> = {fmt(c.h * 100, 0)} cm</text>
                         <text x="650" y="196">tyngdpunktens höjd <tspan fontStyle="italic">h</tspan><tspan fontSize="11" dy="4">T</tspan><tspan dy="-4"> = {fmt(M.tp(c).hT * 100, 1)} cm</tspan></text>
@@ -597,7 +616,7 @@
                         <text x="650" y="292" fill={COL.grans}>vältningsvinkel <tspan fontStyle="italic">α</tspan><tspan fontSize="11" dy="4">v</tspan><tspan dy="-4"> = {dolj ? '?' : grader(av)}</tspan></text>
                         <text x="650" y="340" fontSize="13" fill={COL.soft}>Dra i klossen åt sidan för att luta den,</text>
                         <text x="650" y="358" fontSize="13" fill={COL.soft}>och släpp för att se vad som händer.</text>
-                    </g>
+                    </g>}
                 </g>
             );
         };
@@ -605,7 +624,7 @@
         // ════════════════════════════════════════════════════════
         //  LÄGE 2: KLOSSEN PÅ PLANKAN
         // ════════════════════════════════════════════════════════
-        const Lage2 = ({ c, st, show, underlag, dolj }) => {
+        const Lage2 = ({ smal, c, st, show, underlag, dolj }) => {
             const phi = st.phi;
             // plankans koordinater (x längs plankan uppåt, y vinkelrätt ut) till skärmen
             const plank = (x, y) => [HX + (x * Math.cos(phi) - y * Math.sin(phi)) * SK, HY - (x * Math.sin(phi) + y * Math.cos(phi)) * SK];
@@ -629,7 +648,8 @@
             // F_G:s etikett till vänster om klossen, och inte på samma höjd som F_N:s
             const yN = (nP[1] + nT[1]) / 2;
             let yG = tpS[1] + k.FG * FSK * 0.6;
-            if (Math.abs(yG - yN) < 26) yG = yN + (st.fas === 'valter' ? 0 : 26);
+            const isar = smal ? 38 : 26;
+            if (Math.abs(yG - yN) < isar) yG = yN + (st.fas === 'valter' ? 0 : smal && yN - isar > tpS[1] + 6 ? -isar : isar);
             const vilar = st.fas === 'vila';
             return (
                 <g fontFamily="Poppins, sans-serif">
@@ -644,7 +664,7 @@
                     <circle cx={HX} cy={HY} r="7" fill="#374151" />
                     {/* vinkelmätaren */}
                     <path d={`M ${HX + 80} ${HY} A 80 80 0 0 0 ${HX + 80 * Math.cos(phi)} ${HY - 80 * Math.sin(phi)}`} fill="none" stroke={COL.ink} strokeWidth="1.6" />
-                    <text x={HX + 112 * Math.cos(phi + 13 * RAD)} y={HY - 112 * Math.sin(phi + 13 * RAD)} fontSize="15" fill={COL.ink}><tspan fontStyle="italic">α</tspan> = {grader(phi)}</text>
+                    <text x={smal ? 400 : HX + 112 * Math.cos(phi + 13 * RAD)} y={smal ? 574 : HY - 112 * Math.sin(phi + 13 * RAD)} fontSize={smal ? 25 : 15} fill={COL.ink}>{smal ? 'lutning ' : ''}<tspan fontStyle="italic">α</tspan> = {grader(phi)}</text>
 
                     {vilar && <line x1={plank(u, 0)[0]} y1={plank(u, 0)[1]} x2={plank(u + c.b, 0)[0]} y2={plank(u + c.b, 0)[1]} stroke={COL.stod} strokeWidth="6" />}
                     <KlossRitad c={c} P={P} sida={-1} visaLod={show.lod} golvY={golvY} />
@@ -653,78 +673,84 @@
                         <g>
                             <Pil x1={tpS[0]} y1={tpS[1]} x2={tpS[0]} y2={tpS[1] + k.FG * FSK} color={COL.tyngd} width={4} edge />
                             <line x1={tpS[0] - 4} y1={yG} x2={xLag + 6} y2={yG} stroke={COL.tyngd} strokeWidth="1" opacity="0.6" />
-                            <Bet x={xLag} y={yG + 6} sym="F" idx="G" color={COL.tyngd} size={18} anchor="end" />
+                            <Bet x={xLag} y={yG + 6} sym="F" idx="G" color={COL.tyngd} size={smal ? 28 : 18} anchor="end" />
                             {st.fas !== 'valter' && (
                                 <g>
                                     <Pil x1={nP[0]} y1={nP[1]} x2={nT[0]} y2={nT[1]} color={COL.norm} width={4} edge />
                                     <line x1={(nP[0] + nT[0]) / 2 - 4} y1={(nP[1] + nT[1]) / 2} x2={xLag + 6} y2={(nP[1] + nT[1]) / 2} stroke={COL.norm} strokeWidth="1" opacity="0.6" />
-                                    <Bet x={xLag} y={(nP[1] + nT[1]) / 2 + 6} sym="F" idx="N" color={COL.norm} size={18} anchor="end" />
+                                    <Bet x={xLag} y={(nP[1] + nT[1]) / 2 + 6} sym="F" idx="N" color={COL.norm} size={smal ? 28 : 18} anchor="end" />
                                     {k.Ff > 0.01 && <Pil x1={bak[0]} y1={bak[1]} x2={fT[0]} y2={fT[1]} color={COL.frik} width={4} edge />}
-                                    {k.Ff > 0.01 && <Bet x={fT[0] + 6} y={fT[1] - 8} sym="F" idx="f" color={COL.frik} size={18} />}
+                                    {k.Ff > 0.01 && <Bet x={fT[0] + 6} y={fT[1] - 8} sym="F" idx="f" color={COL.frik} size={smal ? 28 : 18} />}
                                 </g>
                             )}
                         </g>
                     )}
-                    <text x="380" y="120" textAnchor="middle" fontSize="16" fontWeight="700" fill={st.handelse ? COL.grans : COL.soft}>
+                    <text x={smal ? 40 : 380} y={smal ? 574 : 120} textAnchor={smal ? 'start' : 'middle'} fontSize={smal ? 27 : 16} fontWeight="700" fill={st.handelse ? COL.grans : COL.soft}>
                         {st.handelse === 'glider' ? 'Klossen glider' : st.handelse === 'valter' ? 'Klossen välter' : vilar && phi > 0 ? 'Klossen står kvar' : ''}
                     </text>
 
                     {/* kartan: glida eller välta */}
                     {(() => {
-                        const D = { x0: 740, x1: 960, y0: 380, y1: 160 }, MX = 1.2;
+                        const D = smal ? { x0: 92, x1: 332, y0: 936, y1: 740 } : { x0: 740, x1: 960, y0: 380, y1: 160 }, MX = 1.2;
+                        const tx = smal ? 385 : D.x0 - 20, ty = smal ? 790 : D.y0 + 60;   // texten vid kartan
                         const dx = (v) => D.x0 + (D.x1 - D.x0) * Math.min(v, MX) / MX, dy = (v) => D.y0 - (D.y0 - D.y1) * Math.min(v, MX) / MX;
                         const ta = M.tanAlfa(c);
                         return (
                             <g>
-                                <text x={D.x0 - 20} y={D.y1 - 34} fontSize="14" fontWeight="600" fill={COL.ink}>Glider eller välter?</text>
+                                <text x={tx} y={smal ? 752 : D.y1 - 34} fontSize={smal ? 25 : 14} fontWeight="600" fill={COL.ink}>Glider eller välter?</text>
                                 <polygon points={`${D.x0},${D.y0} ${D.x1},${D.y1} ${D.x0},${D.y1}`} fill="rgba(37,99,201,0.12)" />
                                 <polygon points={`${D.x0},${D.y0} ${D.x1},${D.y0} ${D.x1},${D.y1}`} fill="rgba(200,50,74,0.12)" />
                                 <line x1={D.x0} y1={D.y0} x2={D.x1} y2={D.y1} stroke={COL.ink} strokeWidth="1" strokeDasharray="4 4" />
-                                <text x={D.x0 + 8} y={D.y1 + 20} fontSize="13" fill="#1e40af">glider först</text>
-                                <text x={D.x1 - 8} y={D.y0 - 10} textAnchor="end" fontSize="13" fill={COL.grans}>välter först</text>
+                                <text x={D.x0 + 8} y={D.y1 + (smal ? 28 : 20)} fontSize={smal ? 24 : 13} fill="#1e40af">glider först</text>
+                                <text x={D.x1 - 8} y={D.y0 - 10} textAnchor="end" fontSize={smal ? 24 : 13} fill={COL.grans}>välter först</text>
                                 <line x1={D.x0} y1={D.y0} x2={D.x1 + 6} y2={D.y0} stroke={COL.ink} strokeWidth="1.2" />
                                 <polygon points={`${D.x1 + 10},${D.y0} ${D.x1 + 2},${D.y0 - 4} ${D.x1 + 2},${D.y0 + 4}`} fill={COL.ink} />
                                 <line x1={D.x0} y1={D.y0} x2={D.x0} y2={D.y1 - 6} stroke={COL.ink} strokeWidth="1.2" />
                                 <polygon points={`${D.x0},${D.y1 - 10} ${D.x0 - 4},${D.y1 - 2} ${D.x0 + 4},${D.y1 - 2}`} fill={COL.ink} />
-                                <text x={D.x1} y={D.y0 + 32} textAnchor="end" fontSize="12" fill={COL.soft}>friktionstal <tspan fontStyle="italic">μ</tspan></text>
-                                <text x={D.x0 - 6} y={D.y1 - 14} fontSize="12" fill={COL.soft}>tan <tspan fontStyle="italic">α</tspan><tspan fontSize="9" dy="3">v</tspan><tspan dy="-3"> (formen och lasten)</tspan></text>
+                                <text x={D.x1} y={D.y0 + (smal ? 54 : 32)} textAnchor="end" fontSize={smal ? 24 : 12} fill={COL.soft}>friktionstal <tspan fontStyle="italic">μ</tspan></text>
+                                <text x={D.x0 - 6} y={D.y1 - 14} fontSize={smal ? 24 : 12} fill={COL.soft}>tan <tspan fontStyle="italic">α</tspan><tspan fontSize={smal ? 17 : 9} dy={smal ? 5 : 3}>v</tspan>{!smal && <tspan dy="-3"> (formen och lasten)</tspan>}</text>
                                 {[0.5, 1].map((v) => (
                                     <g key={v}>
-                                        <text x={dx(v)} y={D.y0 + 14} textAnchor="middle" fontSize="10" fill={COL.soft}>{fmt(v, 1)}</text>
-                                        <text x={D.x0 - 5} y={dy(v) + 4} textAnchor="end" fontSize="10" fill={COL.soft}>{fmt(v, 1)}</text>
+                                        <text x={dx(v)} y={D.y0 + (smal ? 25 : 14)} textAnchor="middle" fontSize={smal ? 22 : 10} fill={COL.soft}>{fmt(v, 1)}</text>
+                                        <text x={D.x0 - 5} y={dy(v) + (smal ? 8 : 4)} textAnchor="end" fontSize={smal ? 22 : 10} fill={COL.soft}>{fmt(v, 1)}</text>
                                     </g>
                                 ))}
                                 {!dolj && ta <= MX && <circle cx={dx(c.mu)} cy={dy(ta)} r="7" fill={COL.grans} stroke="#7f1d1d" strokeWidth="1.2" />}
                                 {!dolj && ta > MX && <g><polygon points={`${dx(c.mu)},${D.y1 - 2} ${dx(c.mu) - 7},${D.y1 + 10} ${dx(c.mu) + 7},${D.y1 + 10}`} fill={COL.grans} stroke="#7f1d1d" strokeWidth="1.2" />
-                                    <text x={dx(c.mu) + 11} y={D.y1 + 10} fontSize="11" fill={COL.grans}>{fmt(ta, 1)}</text></g>}
-                                <text x={D.x0 - 20} y={D.y0 + 60} fontSize="13" fill={COL.ink}>glider vid <tspan fontStyle="italic">α</tspan><tspan fontSize="10" dy="3">g</tspan><tspan dy="-3"> = {dolj ? '?' : grader(ag)}</tspan></text>
-                                <text x={D.x0 - 20} y={D.y0 + 82} fontSize="13" fill={COL.ink}>välter vid <tspan fontStyle="italic">α</tspan><tspan fontSize="10" dy="3">v</tspan><tspan dy="-3"> = {dolj ? '?' : grader(av)}</tspan></text>
+                                    <text x={dx(c.mu) + 11} y={D.y1 + (smal ? 52 : 10)} fontSize={smal ? 22 : 11} fill={COL.grans}>{fmt(ta, 1)}</text></g>}
+                                <text x={tx} y={ty} fontSize={smal ? 25 : 13} fill={COL.ink}>glider vid <tspan fontStyle="italic">α</tspan><tspan fontSize={smal ? 17 : 10} dy={smal ? 6 : 3}>g</tspan><tspan dy={smal ? -6 : -3}> = {dolj ? '?' : grader(ag)}</tspan></text>
+                                <text x={tx} y={ty + (smal ? 36 : 22)} fontSize={smal ? 25 : 13} fill={COL.ink}>välter vid <tspan fontStyle="italic">α</tspan><tspan fontSize={smal ? 17 : 10} dy={smal ? 6 : 3}>v</tspan><tspan dy={smal ? -6 : -3}> = {dolj ? '?' : grader(av)}</tspan></text>
                             </g>
                         );
                     })()}
-                    <text x="40" y="600" fontSize="14" fill={COL.ink}>underlag: {ug.namn}, <tspan fontStyle="italic">μ</tspan> = {fmt(c.mu, 1)}</text>
-                    {show.krafter && st.fas !== 'klar' && <text x="40" y="626" fontSize="14" fill={COL.ink}>
-                        <tspan fill={COL.tyngd}><tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">G</tspan><tspan dy="-3"> = {fmt(k.FG, 1)} N</tspan></tspan>
-                        {st.fas !== 'valter' && <tspan fill={COL.norm} dx="20"><tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">N</tspan><tspan dy="-3"> = {fmt(k.FN, 1)} N</tspan></tspan>}
-                        {st.fas !== 'valter' && <tspan fill={COL.frik} dx="20"><tspan fontStyle="italic">F</tspan><tspan fontSize="10" dy="3">f</tspan><tspan dy="-3"> = {fmt(k.Ff, 1)} N</tspan></tspan>}
+                    <text x="40" y={smal ? 612 : 600} fontSize={smal ? 25 : 14} fill={COL.ink}>underlag: {ug.namn}, <tspan fontStyle="italic">μ</tspan> = {fmt(c.mu, 1)}</text>
+                    {show.krafter && st.fas !== 'klar' && <text x="40" y={smal ? 650 : 626} fontSize={smal ? 25 : 14} fill={COL.ink}>
+                        <tspan fill={COL.tyngd}><tspan fontStyle="italic">F</tspan><tspan fontSize={smal ? 17 : 10} dy={smal ? 6 : 3}>G</tspan><tspan dy={smal ? -6 : -3}> = {fmt(k.FG, 1)} N</tspan></tspan>
+                        {st.fas !== 'valter' && <tspan fill={COL.norm} dx="20"><tspan fontStyle="italic">F</tspan><tspan fontSize={smal ? 17 : 10} dy={smal ? 6 : 3}>N</tspan><tspan dy={smal ? -6 : -3}> = {fmt(k.FN, 1)} N</tspan></tspan>}
+                        {st.fas !== 'valter' && <tspan fill={COL.frik} dx="20"><tspan fontStyle="italic">F</tspan><tspan fontSize={smal ? 17 : 10} dy={smal ? 6 : 3}>f</tspan><tspan dy={smal ? -6 : -3}> = {fmt(k.Ff, 1)} N</tspan></tspan>}
                     </text>}
-                    {st.handelse && Math.abs(M.tanAlfa(c) - c.mu) < 0.01 && <text x="380" y="144" textAnchor="middle" fontSize="13" fill={COL.soft}>Gränserna nås samtidigt. I verkligheten avgör minsta skillnad i underlaget.</text>}
+                    {st.handelse && Math.abs(M.tanAlfa(c) - c.mu) < 0.01 && (smal
+                        ? ['Gränserna nås', 'samtidigt. Minsta', 'skillnad i underlaget', 'avgör.'].map((r, i) => <text key={i} x="385" y={874 + i * 31} fontSize="24" fill={COL.soft}>{r}</text>)
+                        : <text x="380" y="144" textAnchor="middle" fontSize="13" fill={COL.soft}>Gränserna nås samtidigt. I verkligheten avgör minsta skillnad i underlaget.</text>)}
                 </g>
             );
         };
 
-        const Scen = (p) => (
-            <svg ref={p.svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet" role="img"
+        // På telefon: en smal scen med avläsningen under, så att texten går att läsa.
+        const utsnitt = (lage, smal) => !smal ? [0, 0, VB_W, VB_H] : lage === 1 ? [-20, 110, 640, 646] : [5, -20, 705, 1030];
+
+        const Scen = (p) => { const V = utsnitt(p.lage, p.smal); return (
+            <svg ref={p.svgRef} viewBox={V.join(' ')} preserveAspectRatio="xMidYMid meet" role="img"
                  aria-label="En kloss på en labbänk som lutas tills den välter, eller en kloss på en planka som vevas upp tills klossen glider eller välter. Tyngdpunkten, lodlinjen och stödytan är utritade.">
                 <defs>
                     <linearGradient id="vagg" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0" stopColor="#f7f2e8" /><stop offset="1" stopColor="#ece3d2" />
                     </linearGradient>
                 </defs>
-                <rect x="0" y="0" width={VB_W} height={VB_H} fill="url(#vagg)" />
+                <rect x={V[0]} y={V[1]} width={V[2]} height={V[3]} fill="url(#vagg)" />
                 {p.lage === 1 ? <Lage1 {...p} st={p.st1} /> : <Lage2 {...p} st={p.st2} />}
             </svg>
-        );
+        ); };
 
         // ════════════════════════════════════════════════════════
         //  REGLAGE
@@ -864,6 +890,13 @@
             const [veva, setVeva] = useState(false);
             const [togglesOpen, setTogglesOpen] = useState(true);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [smal, setSmal] = useState(() => window.matchMedia('(max-width: 600px)').matches);
+            useEffect(() => {
+                const mq = window.matchMedia('(max-width: 600px)');
+                const f = () => setSmal(mq.matches);
+                mq.addEventListener('change', f);
+                return () => mq.removeEventListener('change', f);
+            }, []);
             const [, setFrame] = useState(0);
             const [gissa, setGissa] = useState(null);
             const [svarTxt, setSvarTxt] = useState('');
@@ -1021,7 +1054,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-7xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Vältning
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.3">Fysik nivå 2</a> / Vältning
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Vältning</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
@@ -1035,7 +1068,7 @@
                         <main className="flex flex-col lg:flex-row gap-6">
                             <div className="lg:w-2/3 xl:w-3/4 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
-                                    <Scen lage={lage} c={c} st1={st1.current} st2={st2.current} show={show} svgRef={svgRef} setHall={setHall} underlag={underlag} dolj={dolj} />
+                                    <Scen lage={lage} smal={smal} c={c} st1={st1.current} st2={st2.current} show={show} svgRef={svgRef} setHall={setHall} underlag={underlag} dolj={dolj} />
                                     {sceneToggles()}
                                     <button className="fs-btn" onClick={toggleFullscreen} aria-label="Fullskärm" title={isFullscreen ? 'Lämna fullskärm' : 'Fullskärm'}>
                                         {isFullscreen ? (

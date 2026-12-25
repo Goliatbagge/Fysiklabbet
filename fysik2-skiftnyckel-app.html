@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skiftnyckeln och hävarmen — Fysiklabbet</title>
-    <meta name="description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen — det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje — ändras i realtid. Räcker kraftmomentet M = F · l för att lossa den tröga muttern?">
+    <meta name="description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen, det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje, ändras i realtid. Räcker kraftmomentet M = F · l för att lossa muttern?">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-skiftnyckel-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Skiftnyckeln och hävarmen — Fysik nivå 2">
-    <meta property="og:description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen — det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje — ändras i realtid. Räcker kraftmomentet M = F · l för att lossa den tröga muttern?">
+    <meta property="og:description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen, det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje, ändras i realtid. Räcker kraftmomentet M = F · l för att lossa muttern?">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-skiftnyckel-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Skiftnyckeln och hävarmen — Fysik nivå 2">
-    <meta name="twitter:description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen — det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje — ändras i realtid. Räcker kraftmomentet M = F · l för att lossa den tröga muttern?">
+    <meta name="twitter:description" content="Dra i kraftpilen på en skiftnyckel: flytta angreppspunkten längs skaftet, vinkla kraften och se hävarmen, det vinkelräta avståndet från vridningspunkten till kraftens riktningslinje, ändras i realtid. Räcker kraftmomentet M = F · l för att lossa muttern?">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -95,6 +95,14 @@
             width: 100vw; height: 100vh; border-radius: 0;
         }
         .scene-wrap > svg { display: block; width: 100%; height: 100%; touch-action: none; }
+        /* Bred helskärm: verktygsrutan har en egen spalt till höger, så att
+           den aldrig ligger ovanpå scenen. */
+        .scene-wrap.fs-bred > svg { width: calc(100% - 350px); }
+        @media (min-width: 601px) {
+            body.lab-sim .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-toggles { width: 322px; max-width: 322px; }
+        }
+        .scene-toggles .st-sliders { margin-top: 9px; padding-top: 9px;
+            border-top: 1px solid var(--lab-line, rgba(15,22,32,0.14)); }
 
         .scene-hint {
             position: absolute; bottom: 10px; left: 12px; z-index: 5;
@@ -162,19 +170,6 @@
             min-width: 92px; flex-shrink: 0; }
         .ctl-line input[type="range"] { flex: 1; cursor: pointer; min-width: 40px; }
 
-        .fs-sliders {
-            position: absolute; top: 64px; left: 14px; z-index: 6;
-            width: 340px; max-width: 46vw; max-height: 62vh; overflow-y: auto;
-            background: rgba(246,242,234,0.94);
-            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 10px; padding: 11px 13px; color: var(--lab-ink);
-            box-shadow: 0 2px 8px rgba(15,22,32,0.12);
-        }
-        .fs-sliders .ctl-row { background: rgba(255,255,255,0.5); }
-        .fs-sliders .fs-title { font-size: 11px; letter-spacing: 0.05em;
-            text-transform: uppercase; color: var(--lab-ink-muted); font-weight: 600;
-            margin-bottom: 8px; }
 
         /* marscherande streck på rotationsbågen när muttern lossnar */
         @keyframes lossnar-dash { to { stroke-dashoffset: -26; } }
@@ -335,8 +330,9 @@
             );
         };
 
+        let TK = 1;                        // textskala i scenen (sätts i App)
         const Tag = ({ x, y, color, size = 15, anchor = 'middle', weight = 700, children }) => (
-            <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={weight} fill={color}>
+            <text x={x} y={y} textAnchor={anchor} fontSize={size * TK} fontWeight={weight} fill={color}>
                 {children}
             </text>
         );
@@ -416,10 +412,16 @@
             // hävarmsetiketten: nära 90° ligger hävarmen längs skaftet — etiketten
             // läggs då under skaftet; annars strax bortom fotpunkten (fri yta)
             const armNear90 = Math.abs(uDot) < 0.2;
+            // så långt bortom fotpunkten att texten (cirka 124 px bred) går fri från
+            // riktningslinjen, vilket håll hävarmen än har
+            const utanfor = 8 + 62 * TK * Math.abs(m.x) + 10 * TK * Math.abs(m.y);
             const armLblRaw = armNear90
-                ? { x: P.x + 0.72 * (foot.x - P.x) + 38 * n.x, y: P.y + 0.72 * (foot.y - P.y) + 38 * n.y }
-                : { x: foot.x - 30 * m.x, y: foot.y - 30 * m.y };
-            const armLbl = { x: clamp(armLblRaw.x, 76, VBW - 76),
+                ? { x: P.x + (TK > 1 ? 0.62 : 0.72) * (foot.x - P.x) + (TK > 1 ? 74 : 38) * n.x, y: P.y + (TK > 1 ? 0.62 : 0.72) * (foot.y - P.y) + (TK > 1 ? 74 : 38) * n.y }
+                : { x: foot.x - utanfor * m.x, y: foot.y - utanfor * m.y };
+            // pekar hävarmen uppåt mot rubriken läggs etiketten i stället till höger
+            // om fotpunkten, ovanför riktningslinjen
+            const uppe = !armNear90 && armLblRaw.y < 96;
+            const armLbl = uppe ? { x: foot.x + 20, y: foot.y + 2, a: 'start' } : { x: clamp(armLblRaw.x, 76, VBW - 76),
                              y: clamp(armLblRaw.y, 26, VBH - 12) };
             // måttlinjen för d flyttas längre ned när hävarmen ligger nära skaftet,
             // så att de två etiketterna inte trängs under skaftet
@@ -456,14 +458,18 @@
             const arcP = (r, deg) => ({ x: G.x + r * Math.cos(deg * RAD), y: G.y + r * Math.sin(deg * RAD) });
             const A0 = arcP(rA, a0), A1 = arcP(rA, a1);
             // vinkeletiketten: på bisektrisen, så långt ut att den går fri från
-            // skaftet — för mycket spetsiga vinklar läggs den i stället strax
-            // bortom kraftlinjen där ytan är fri
+            // skaftet — för mycket spetsiga vinklar läggs den i stället på andra
+            // sidan om skaftet, där ytan är fri
             const halfSin = Math.sin(clamp(alpha, 6, 354) / 2 * RAD);
-            const rLbl = clamp(30 / halfSin, 46, 110);
+            const rLbl = clamp(30 * TK / halfSin, (alpha > 180 ? 62 : 46) * TK, 110);
             const largeA = alpha > 180 ? 1 : 0;
-            const Albl = rLbl * halfSin >= 20
+            const brett = rLbl * halfSin >= 20 * TK;
+            const Albl = brett
                 ? arcP(rLbl, a0 - alpha / 2)
-                : arcP(54, a1 + (alpha < 180 ? -16 : 16));
+                : { ...arcP(48 * TK, a0 + (alpha < 180 ? 55 : -55)), a: 'start' };
+            // etiketten växer bort från kraftpilen, så att den aldrig hamnar på den
+            const bis = Math.cos((a0 - alpha / 2) * RAD);
+            if (brett) Albl.a = bis > 0.3 ? 'start' : bis < -0.3 ? 'end' : 'middle';
 
             // rotationsbågen kring muttern (uppe till vänster om huvudet) — pilspetsen
             // sitter i den ände som rörelsen pekar mot: moturs eller medurs
@@ -482,7 +488,7 @@
             const showArmLine = lpx > 7;
 
             return (
-                <svg ref={svgRef} viewBox={`0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
+                <svg ref={svgRef} viewBox={TK > 1 ? '40 0 700 520' : `0 0 ${VBW} ${VBH}`} preserveAspectRatio="xMidYMid meet"
                      style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <defs>
                         <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
@@ -491,18 +497,18 @@
                         </linearGradient>
                     </defs>
 
-                    <rect x="0" y="0" width={VBW} height={VBH} fill="url(#skyG)" />
+                    <rect x="-1200" y="-800" width={VBW + 2400} height={VBH + 1600} fill="url(#skyG)" />
 
                     {/* status överst — vänster om visa-rutan uppe till höger */}
-                    <Tag x={300} y={36} color={COL.ink} size={21}>
+                    <Tag x={TK > 1 ? 400 : 300} y={36} color={COL.ink} size={TK > 1 ? 18 : 21}>
                         <tspan>Kraftmoment </tspan>
                         <tspan fontStyle="italic">M</tspan>
                         <tspan> = {fmt(M, 1)} Nm</tspan>
                         {M > 0.05 && <tspan> ({medurs ? 'medurs' : 'moturs'})</tspan>}
                     </Tag>
-                    <Tag x={300} y={60} color={loose ? COL.ok : COL.soft} size={15} weight={600}>
-                        {loose ? (window.I18N ? I18N.t('Muttern lossnar! (den kärvar upp till {m} Nm)', { m: fmt(M_KRAV, 1) }) : `Muttern lossnar! (den kärvar upp till ${fmt(M_KRAV, 1)} Nm)`)
-                               : (window.I18N ? I18N.t('Muttern sitter fast — det krävs {m} Nm för att lossa den', { m: fmt(M_KRAV, 1) }) : `Muttern sitter fast — det krävs ${fmt(M_KRAV, 1)} Nm för att lossa den`)}
+                    <Tag x={TK > 1 ? 400 : 300} y={TK > 1 ? 70 : 60} color={loose ? COL.ok : COL.soft} size={15} weight={600}>
+                        {loose ? (window.I18N ? I18N.t('Muttern lossnar! Det krävdes {m} Nm', { m: fmt(M_KRAV, 1) }) : `Muttern lossnar! Det krävdes ${fmt(M_KRAV, 1)} Nm`)
+                               : (window.I18N ? I18N.t('Muttern sitter fast, det krävs {m} Nm', { m: fmt(M_KRAV, 1) }) : `Muttern sitter fast, det krävs ${fmt(M_KRAV, 1)} Nm`)}
                     </Tag>
 
                     {/* skiftnyckeln */}
@@ -561,7 +567,7 @@
                                     {/* rät vinkel vid fotpunkten */}
                                     <polyline points={`${foot.x + 9 * m.x},${foot.y + 9 * m.y} ${foot.x + 9 * m.x + 9 * f.x},${foot.y + 9 * m.y + 9 * f.y} ${foot.x + 9 * f.x},${foot.y + 9 * f.y}`}
                                               fill="none" stroke={COL.ink} strokeWidth="1.4" />
-                                    <Tag x={armLbl.x} y={armLbl.y + 5}
+                                    <Tag anchor={armLbl.a || 'middle'} x={armLbl.x} y={armLbl.y + 5}
                                          color={COL.arm} size={14}>
                                         <tspan>Hävarm </tspan>
                                         <tspan fontStyle="italic">l</tspan>
@@ -572,7 +578,7 @@
                                 <Tag x={P.x + 30} y={P.y + 158} color={COL.arm} size={14} anchor="start">
                                     <tspan>Hävarm </tspan>
                                     <tspan fontStyle="italic">l</tspan>
-                                    <tspan> = 0 — riktningslinjen går genom vridningspunkten</tspan>
+                                    <tspan> = 0</tspan>
                                 </Tag>
                             )}
                         </g>
@@ -583,7 +589,7 @@
                         <g>
                             <path d={`M ${A0.x} ${A0.y} A ${rA} ${rA} 0 ${largeA} 0 ${A1.x} ${A1.y}`}
                                   fill="none" stroke={COL.ink} strokeWidth="1.5" />
-                            <Tag x={Albl.x} y={Albl.y + 5} color={COL.ink} size={14} weight={600}>
+                            <Tag x={Albl.x} y={Albl.y + 5} color={COL.ink} size={14} weight={600} anchor={Albl.a || 'middle'}>
                                 <tspan fontStyle="italic">α</tspan>
                                 <tspan> = {fmt(alpha, 0)}°</tspan>
                             </Tag>
@@ -666,7 +672,7 @@
                                   background: loose ? COL.ok : 'rgba(90,97,112,0.55)' }} />
                     <div className="m-gauge-tick" style={{ left: `${(M_KRAV / GAUGE_MAX) * 100}%` }} />
                     <div className="m-gauge-ticklbl" style={{ left: `${(M_KRAV / GAUGE_MAX) * 100}%` }}>
-                        kärvar till {fmt(M_KRAV, 1)} Nm
+                        lossnar vid {fmt(M_KRAV, 1)} Nm
                     </div>
                 </div>
             </div>
@@ -696,11 +702,11 @@
                         </div>
                         <div style={{ paddingTop: 6, borderTop: '1px solid var(--lab-line)', color: 'var(--lab-ink-soft)' }}>
                             {sinAbs > 0.9999
-                                ? <span>Vinkelrät kraft ger den längsta möjliga hävarmen — hela avståndet <em>d</em>.</span>
+                                ? <span>En vinkelrät kraft ger den längsta hävarmen, hela avståndet <em>d</em>.</span>
                                 : sinAbs < 0.26
-                                    ? <span>Nästan parallell kraft — riktningslinjen går nära vridningspunkten och hävarmen krymper mot noll.</span>
-                                    : <span>Kraften drar snett — bara komposanten vinkelrät mot skaftet bidrar till vridningen.</span>}
-                            {medurs && <span> Kraften drar på skaftets andra sida — momentet vrider <strong>medurs</strong> och räknas negativt.</span>}
+                                    ? <span>Kraften är nästan parallell med skaftet. Riktningslinjen går nära vridningspunkten, så hävarmen är kort.</span>
+                                    : <span>Kraften drar snett, så hävarmen är kortare än avståndet <em>d</em>.</span>}
+                            {medurs && <span> Momentet vrider <strong>medurs</strong> och räknas som negativt.</span>}
                         </div>
                     </div>
                 </div>
@@ -771,6 +777,14 @@
             const [alpha, setAlphaRaw] = useState(() => qNum('a', DEF.alpha, 0, 360));
             const [show, setShow] = useState(qShow);
             const [isFullscreen, setIsFullscreen] = useState(false);
+            const [togglesOpen, setTogglesOpen] = useState(true);
+            const [bredd, setBredd] = useState(() => window.innerWidth);
+            useEffect(() => {
+                const on = () => setBredd(window.innerWidth);
+                window.addEventListener('resize', on);
+                return () => window.removeEventListener('resize', on);
+            }, []);
+            TK = bredd <= 600 ? 1.6 : 1;      // större scentext på mobilen
             const [drag, setDrag] = useState(null);
 
             const sceneWrapRef = useRef(null);
@@ -857,12 +871,35 @@
 
             const tShow = (k) => setShow((sh) => ({ ...sh, [k]: !sh[k] }));
 
-            const sceneToggles = () => (
+            const sceneToggles = () => (isFullscreen && !togglesOpen) ? (
+                <button className="st-show-btn" onClick={() => setTogglesOpen(true)}
+                        aria-label="Visa verktygen" title="Visa verktygen" aria-expanded="false">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                        <line x1="4" y1="8" x2="20" y2="8" /><circle cx="14.5" cy="8" r="2.7" fill="currentColor" stroke="none" />
+                        <line x1="4" y1="16" x2="20" y2="16" /><circle cx="9.5" cy="16" r="2.7" fill="currentColor" stroke="none" />
+                    </svg>
+                </button>
+            ) : (
                 <div className="scene-toggles">
+                    {isFullscreen && (
+                        <button className="st-hide" onClick={() => setTogglesOpen(false)}
+                                aria-label="Fäll ihop verktygen" title="Fäll ihop verktygen" aria-expanded="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+                        </button>
+                    )}
                     <div className="st-title">Visa</div>
                     <label><input type="checkbox" checked={show.arm} onChange={() => tShow('arm')} /><span>Hävarm och riktningslinje</span></label>
                     <label><input type="checkbox" checked={show.angle} onChange={() => tShow('angle')} /><span>Vinkel <em>α</em></span></label>
                     <label><input type="checkbox" checked={show.dist} onChange={() => tShow('dist')} /><span>Avstånd <em>d</em> längs skaftet</span></label>
+                    {isFullscreen && (
+                        <div className="st-sliders">
+                            <div className="st-title">Reglage</div>
+                            <Controls F={F} setF={setF} d={d} setD={setD}
+                                      alpha={alpha} setAlpha={setAlpha} preset={preset} />
+                        </div>
+                    )}
                     {isFullscreen && (
                         <div className="st-actions">
                             <button className="btn-toggle" onClick={reset}>Börja om</button>
@@ -875,20 +912,19 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Skiftnyckeln och hävarmen
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.1">Fysik nivå 2</a> / Skiftnyckeln och hävarmen
                         </div>
                         <header className="flex flex-col md:flex-row justify-between items-start gap-4">
                             <div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Skiftnyckeln och hävarmen</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            En trög mutter ska lossas med en skiftnyckel. Flytta kraftens{' '}
-                            <strong>angreppspunkt</strong> längs skaftet, vrid kraften ett helt varv och ändra
-                            dess storlek — och se <strong>hävarmen</strong> ändras i realtid. Hävarmen <em>l</em> är det{' '}
-                            <strong>kortaste avståndet</strong> från vridningspunkten till kraftens streckade{' '}
-                            <strong>riktningslinje</strong>: bara när kraften drar vinkelrätt mot skaftet är
-                            hävarmen lika lång som avståndet till angreppspunkten. Drar du på skaftets andra
-                            sida vrider momentet <strong>medurs</strong> i stället för moturs — positivt moment
-                            är moturs, negativt är medurs. Räcker kraftmomentet{' '}
+                            En mutter sitter hårt och ska lossas med en skiftnyckel. Flytta kraftens{' '}
+                            <strong>angreppspunkt</strong> längs skaftet, vrid kraften och ändra dess storlek.{' '}
+                            <strong>Hävarmen</strong> <em>l</em> är det <strong>vinkelräta avståndet</strong> från
+                            vridningspunkten till kraftens streckade <strong>riktningslinje</strong>. Bara när
+                            kraften är vinkelrät mot skaftet är hävarmen lika lång som avståndet till
+                            angreppspunkten. Ett moment <strong>moturs</strong> är positivt och ett moment{' '}
+                            <strong>medurs</strong> är negativt. Räcker kraftmomentet{' '}
                             <em>M</em> = <em>F</em> · <em>l</em> för att muttern ska lossna?
                         </p>
                             </div>
@@ -914,7 +950,7 @@
                         <main className="flex flex-col lg:flex-row gap-6">
                             {/* Scen */}
                             <div className="lg:w-3/5 order-1">
-                                <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
+                                <div className={'scene-wrap' + (isFullscreen && bredd >= 1000 && togglesOpen ? ' fs-bred' : '')} data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <Scene svgRef={svgRef} F={F} d={d} alpha={alpha} show={show}
                                            phys={phys} loose={loose} drag={drag}
                                            onDown={onDown} onMove={onMove} onUp={onUp} />
@@ -934,14 +970,6 @@
                                             </svg>
                                         )}
                                     </button>
-
-                                    {isFullscreen && (
-                                        <div className="fs-sliders">
-                                            <div className="fs-title">Kraften</div>
-                                            <Controls F={F} setF={setF} d={d} setD={setD}
-                                                      alpha={alpha} setAlpha={setAlpha} preset={preset} />
-                                        </div>
-                                    )}
                                 </div>
                             </div>
 
@@ -953,15 +981,7 @@
                                               alpha={alpha} setAlpha={setAlpha} preset={preset} />
                                 </div>
 
-                                <div className="glass-card rounded-xl p-3 mb-3">
-                                    <div className="flbl mb-2">Visa i scenen</div>
-                                    <div className="flex flex-wrap gap-2">
-                                        <button className={`btn-toggle ${show.arm ? 'active' : ''}`} onClick={() => tShow('arm')}>Hävarm</button>
-                                        <button className={`btn-toggle ${show.angle ? 'active' : ''}`} onClick={() => tShow('angle')}>Vinkel</button>
-                                        <button className={`btn-toggle ${show.dist ? 'active' : ''}`} onClick={() => tShow('dist')}>Avstånd</button>
-                                        <button className="btn-toggle" onClick={reset}>Börja om</button>
-                                    </div>
-                                </div>
+                                <button className="btn-toggle mb-3" onClick={reset}>Börja om</button>
 
                                 <CalcPanel F={F} d={d} alpha={alpha} l={l} M={M} medurs={medurs} moturs={moturs} />
                             </div>
@@ -974,17 +994,17 @@
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Hävarmen är inte avståndet till angreppspunkten, utan det vinkelräta
                                     avståndet från vridningspunkten till kraftens riktningslinje. Slå på
-                                    ”Hävarm” och vinkla kraften — hävarmen är alltid det kortaste avståndet,
-                                    och det markeras med en rät vinkel mot riktningslinjen.
+                                    ”Hävarm” och vrid kraften. Hävarmen är alltid det kortaste avståndet
+                                    till linjen, och den räta vinkeln är utmärkt.
                                 </p>
                             </div>
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vinkeln spelar roll</h3>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Bara den del av kraften som drar vinkelrätt mot skaftet vrider. Med
+                                    Ju snedare kraften drar, desto kortare blir hävarmen. Med
                                     vinkeln <em>α</em> mellan kraft och skaft är hävarmen{' '}
                                     <em>l</em> = <em>d</em> · sin <em>α</em>. Vid 90° är hela avståndet
-                                    hävarm — vid 0° går riktningslinjen genom vridningspunkten och
+                                    hävarm. Vid 0° går riktningslinjen genom vridningspunkten och
                                     momentet blir 0, hur stor kraften än är.
                                 </p>
                             </div>
@@ -993,8 +1013,8 @@
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Kraftmomentet <em>M</em> = <em>F</em> · <em>l</em> kan ökas på två sätt:
                                     ta i mer, eller flytta handen längre ut. Dubbelt så lång hävarm ger
-                                    dubbelt så stort moment med samma kraft — därför har hjulmutternycklar
-                                    långa skaft och dörrhandtag sitter långt från gångjärnen.
+                                    dubbelt så stort moment med samma kraft. Därför har fälgkors
+                                    långa armar, och dörrhandtag sitter långt från gångjärnen.
                                 </p>
                             </div>
                         </div>
@@ -1005,16 +1025,16 @@
                             </summary>
                             <ul className="mt-3 space-y-2 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                 <li><strong>”Hävarmen är avståndet till handen.”</strong> Bara när kraften är
-                                    vinkelrät mot skaftet. Drar du snett är hävarmen kortare — det är det
+                                    vinkelrät mot skaftet. Drar du snett är hävarmen kortare. Det är det
                                     vinkelräta avståndet till riktningslinjen som räknas.</li>
-                                <li><strong>”Mer kraft är enda sättet att vrida hårdare.”</strong> Nej — samma
+                                <li><strong>”Mer kraft är enda sättet att vrida hårdare.”</strong> Nej, samma
                                     moment nås med halva kraften om hävarmen görs dubbelt så lång. Prova
                                     försöken ”Längst ut” och ”Nära muttern” med samma kraft.</li>
                                 <li><strong>”En kraft längs skaftet vrider också, bara lite.”</strong> Inte
                                     alls: riktningslinjen går då genom vridningspunkten, hävarmen är 0 och
-                                    momentet blir exakt 0 — muttern rubbas inte.</li>
-                                <li><strong>”Vinkeln gör bara liten skillnad.”</strong> sin 30° = 0,5 — drar
-                                    du i 30° mot skaftet halveras hävarmen, och momentet med den.</li>
+                                    momentet blir exakt 0. Muttern rubbas inte.</li>
+                                <li><strong>”Vinkeln gör bara liten skillnad.”</strong> sin 30° = 0,5. Drar
+                                    du i 30° mot skaftet halveras hävarmen, och då halveras också momentet.</li>
                             </ul>
                         </details>
                     </div>

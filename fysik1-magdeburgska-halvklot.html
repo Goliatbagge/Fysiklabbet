@@ -36,6 +36,7 @@
     }
     </script>
     <style>
+        .sida button, .sida input { font-family: inherit; }
         .sida { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; font-family: 'DM Sans', sans-serif; }
         @media (min-width: 768px) { .sida { padding-left: 2rem; padding-right: 2rem; } }
         .sida h1 { font-size: 2.1rem; font-weight: 900; letter-spacing: -0.02em; color: var(--lab-ink); }
@@ -57,9 +58,14 @@
         .vbl .dold { visibility: hidden; }
 
         .layout { display: flex; flex-direction: column; gap: 1.5rem; }
-        @media (min-width: 1024px) { .layout { flex-direction: row; align-items: flex-start; } }
-        .scen-kol { flex: 1 1 auto; min-width: 0; }
-        @media (min-width: 1024px) { .scen-kol { width: 63%; } .panel-kol { width: 37%; } }
+        .under-kol { display: flex; flex-direction: column; gap: 1rem; }
+        @media (min-width: 1024px) {
+            .layout { display: grid; grid-template-columns: minmax(0, 63fr) minmax(0, 37fr); grid-template-rows: auto 1fr; align-items: start; }
+            .scen-kol { grid-area: 1 / 1; } .under-kol { grid-area: 2 / 1; } .panel-kol { grid-area: 1 / 2 / span 2; }
+            /* Samma värden står i panelen bredvid; rutan skymde stativet */
+            .scene-wrap:not(:fullscreen) .scene-info { display: none; }
+        }
+        .scen-kol { min-width: 0; }
         .panel-kol { flex-shrink: 0; display: flex; flex-direction: column; gap: 1rem; }
 
         .scene-wrap {
@@ -131,6 +137,7 @@
             box-shadow: 0 2px 8px rgba(15,22,32,0.12);
             max-width: 236px;
         }
+        .scene-toggles > * { flex-shrink: 0; }
         .scene-wrap:is(:fullscreen, :-webkit-full-screen) .scene-toggles {
             max-width: 280px; max-height: calc(100vh - 28px); overflow-y: auto;
         }
@@ -306,7 +313,7 @@
 
     <div class="sida">
         <div class="breadcrumb mb-4" style="font-size: 13px">
-            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Magdeburgska halvkloten
+            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-5.4">Fysik nivå 1</a> / Magdeburgska halvkloten
         </div>
         <h1>Magdeburgska halvkloten</h1>
         <p class="ingress">
@@ -379,7 +386,7 @@
                         <label><input type="checkbox" id="tMolek" checked><span class="st-dot" style="background:#0f5c74"></span><span>Luftmolekyler</span></label>
                         <label><input type="checkbox" id="tPilar" checked><span class="st-swatch" style="background:linear-gradient(90deg,#1f5fbf 50%,#d9711c 50%)"></span><span>Tryckkrafter</span></label>
                         <label><input type="checkbox" id="tSnitt"><span class="st-swatch" style="background:#c9a14a"></span><span>Genomskärning</span></label>
-                        <label><input type="checkbox" id="tTyngd" checked><span class="st-swatch" style="background:#2b7a3d"></span><span>Tyngdkraft</span></label>
+                        <label><input type="checkbox" id="tTyngd" checked><span class="st-swatch" style="background:#c0392b"></span><span>Tyngdkraft</span></label>
                         <label><input type="checkbox" id="tNamn" checked><span class="st-swatch" style="background:transparent"></span><span>Namn på föremålen</span></label>
                         <div class="st-title st-group">Vy</div>
                         <div class="seg" style="grid-template-columns: 1fr 1fr 1fr" id="vyer">
@@ -420,7 +427,7 @@
                     </div>
                     <div class="stapel-rad">
                         <div class="stapel-rubrik"><span>Tyngden drar isär, <em>F</em><sub>G</sub>&nbsp;=&nbsp;<em>m</em>&nbsp;·&nbsp;<em>g</em></span><strong id="bG">0 N</strong></div>
-                        <div class="stapel"><div id="barG" style="background:#2b7a3d;width:0"></div></div>
+                        <div class="stapel"><div id="barG" style="background:#c0392b;width:0"></div></div>
                     </div>
                     <div class="status" id="status"></div>
                     <table class="varden">
@@ -450,7 +457,7 @@
                         <div class="reg-rad"><span>Pump</span></div>
                         <div class="seg" id="pumpVal" style="grid-template-columns: 1fr 1fr; margin-bottom: 8px">
                             <button data-typ="hand" class="active">Handpump</button>
-                            <button data-typ="komp">Kompressor</button>
+                            <button data-typ="komp">Eldriven pump</button>
                         </div>
                         <div class="reg-rad"><span>Vikter på hängaren</span><strong id="mVarde">20 kg</strong></div>
                         <input type="range" id="mReg" min="0" max="160" step="1" value="20" aria-label="Vikter på hängaren">
@@ -463,7 +470,9 @@
                         <div class="platser" id="platser"></div>
                     </div>
                 </div>
+            </div>
 
+            <div class="under-kol">
                 <div class="glass-card kort">
                     <h2>Färdiga försök</h2>
                     <div class="forsok" id="forsok"></div>
@@ -485,7 +494,7 @@
                     </ul>
                 </details>
 
-                <p class="liten">Handpumpen tar 0,20 liter per slag och kommer som lägst ned till 1,0 kPa. Kompressorn suger 1,6 liter per sekund och kommer ned till 0,2 kPa. Lufttrycket på höjderna kommer från standardatmosfären. Undre halvklotet med krok väger 0,5 kg och hängaren 1,0 kg, och båda räknas in i den hängande massan. Tyngdfaktorn är <em>g</em>&nbsp;=&nbsp;9,82&nbsp;N/kg, och på Månen 1,62&nbsp;N/kg.</p>
+                <p class="liten">Handpumpen tar 0,20 liter per slag och kommer som lägst ned till 1,0 kPa. Den eldrivna pumpen suger 1,6 liter per sekund och kommer ned till 0,2 kPa. Lufttrycket på höjderna kommer från standardatmosfären. Undre halvklotet med krok väger 0,5 kg och hängaren 1,0 kg, och båda räknas in i den hängande massan. Tyngdfaktorn är <em>g</em>&nbsp;=&nbsp;9,82&nbsp;N/kg, och på Månen 1,62&nbsp;N/kg.</p>
             </div>
         </div>
     </div>
@@ -1083,7 +1092,7 @@
             skaft.scale.set(rr, Math.max(shaft, 1e-4), rr); skaft.position.set(0, shaft / 2, 0);
             spets.scale.set(rr * 2.4, head, rr * 2.4); spets.position.set(0, shaft + head / 2, 0);
         }
-        const BLA = '#1f5fbf', ORANGE = '#d9711c', GRON = '#2b7a3d';
+        const BLA = '#1f5fbf', ORANGE = '#d9711c', ROD = '#c0392b';
         let pilarUt = [], pilarIn = [];
         const PILVINKLAR = [20, 50, 90, 130, 160, 200, 230, 270, 310, 340].map(v => v * Math.PI / 180);
         function byggPilar() {
@@ -1111,9 +1120,9 @@
                 if (!st.show.pilar || !st.show.snitt || li < 0.01) pi.visible = false;
             });
         }
-        const pilG = pil(GRON, 0.03, true);
+        const pilG = pil(ROD, 0.03, true);
         scene.add(pilG);
-        const tpPrick = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), pilMat(GRON, true));
+        const tpPrick = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 12), pilMat(ROD, true));
         tpPrick.renderOrder = 16;
         scene.add(tpPrick);
 
@@ -1123,7 +1132,7 @@
         // mörka (Månen). Samma färg mot båda bakgrunderna gav nästan osynlig text.
         // En etikett som ligger mot bänken (motBank) behåller bläcket, för där är
         // det bänkens färg som syns bakom texten, inte himlen.
-        const MORK_FARG = { '#0f1620': '#f3eee4', [BLA]: '#8db8ff', [ORANGE]: '#f4a85c', [GRON]: '#7bd88f' };
+        const MORK_FARG = { '#0f1620': '#f3eee4', [BLA]: '#8db8ff', [ORANGE]: '#f4a85c', [ROD]: '#ff9a8c' };
         const morkScen = () => st.plats === 'manen';
         function ritaEtikett(spr) {
             const { delar, opt, c } = spr.userData;
@@ -1384,7 +1393,7 @@
             kompG.visible = typ === 'komp';
             pumpPort.set(PUMP_X + (typ === 'komp' ? KOMP_PORT_X : -0.55), 1.95, PUMP_Z);
             byggSlang();
-            bytEtikettText(etPump, [{ t: typ === 'komp' ? 'Kompressor' : 'Vakuumpump' }]);
+            bytEtikettText(etPump, [{ t: typ === 'komp' ? 'Eldriven pump' : 'Vakuumpump' }]);
             document.querySelectorAll('#pumpVal button').forEach(b => b.classList.toggle('active', b.dataset.typ === typ));
         }
         document.querySelectorAll('#pumpVal button').forEach(b => b.addEventListener('click', () => { valjPump(b.dataset.typ); uppdateraPanel(true); }));
@@ -1606,7 +1615,7 @@
                 else txt = `Lufttryckets kraft räckte inte till tyngden ${newton(FG)}, så vikterna föll. Höj lyftbordet för att sätta ihop kloten igen.`;
             } else if (!last) {
                 txt = st.p0 - st.p < 0.5
-                    ? 'Kloten är fulla av luft. Trycket är lika stort inuti som utanför, så ingenting håller ihop dem. Pumpa ut luften.'
+                    ? 'Kloten är fulla av luft. Trycket är lika högt inuti som utanför, så ingenting håller ihop dem. Pumpa ut luften.'
                     : `Lyftbordet bär vikterna. Kloten kan bära ${fmt(Math.max(0, F) / gNu(), 1)}${NBSP}kg. Sänk bordet och se om de håller.`;
             } else {
                 klass = 'haller';
@@ -1623,7 +1632,7 @@
             $('kKran').disabled = !st.fast;
             $('kPump1').disabled = !st.fast; $('kPump10').disabled = !st.fast;
             const komp = st.pumpTyp === 'komp';
-            $('kPump1').textContent = komp ? (st.kompPa ? 'Stäng av kompressorn' : 'Starta kompressorn') : 'Ett pumpslag';
+            $('kPump1').textContent = komp ? (st.kompPa ? 'Stäng av pumpen' : 'Starta pumpen') : 'Ett pumpslag';
             $('kPump10').style.display = komp ? 'none' : '';
 
             // steg
@@ -1639,7 +1648,7 @@
             let hint;
             if (!st.fast) hint = 'Klicka på lyftbordet för att höja det och sätta ihop kloten igen.';
             else if (!s1) hint = st.pumpTyp === 'komp'
-                ? (st.kompPa ? 'Kompressorn suger ut luften ur kloten.' : 'Klicka på kompressorn för att starta den.')
+                ? (st.kompPa ? 'Pumpen suger ut luften ur kloten.' : 'Klicka på pumpen för att starta den.')
                 : 'Klicka på vakuumpumpen för att pumpa ut luften.';
             else if (!last) hint = 'Klicka på lyftbordet för att sänka det.';
             else hint = st.kranOppen ? 'Luft strömmar in. Klicka på kranen för att stänga den.' : 'Klicka på kranen för att släppa in luft.';
@@ -1659,6 +1668,9 @@
             if (!w || !h) return;
             renderer.setSize(w, h, false);
             camera.aspect = w / h;
+            // i helskärm ligger verktygsrutan till höger: flytta försöket åt vänster så att pumpen syns
+            if (w > 900 && (document.fullscreenElement || document.webkitFullscreenElement)) camera.setViewOffset(w, h, 125, 0, w, h);
+            else camera.clearViewOffset();
             camera.updateProjectionMatrix();
             skalaEtiketter();
             const staende = w / h < 1.2;
@@ -1884,11 +1896,12 @@
             stallPil(pilG, new THREE.Vector3(0, yMitt, 0), new THREE.Vector3(0, -L, 0));
             pilG.visible = st.show.tyngd;
             tpPrick.position.set(0, yMitt, 0); tpPrick.visible = st.show.tyngd;
-            const txt = 'FG' + Math.round(FG);
+            const smal = window.innerWidth < 600; // på mobilen står värdet i avläsningen, annars hamnar det på slangen
+            const txt = 'FG' + (smal ? '' : Math.round(FG));
             if (txt !== etFGtext) {
                 etFGtext = txt;
                 if (etFG) { scene.remove(etFG); etiketter.splice(etiketter.indexOf(etFG), 1); }
-                etFG = etikett([{ t: 'F', i: true }, { t: 'G', sub: true }, { t: ' = ' + newton(FG) }], { cx: 0, farg: GRON });
+                etFG = etikett([{ t: 'F', i: true }, { t: 'G', sub: true }, { t: smal ? '' : ' = ' + newton(FG) }], { cx: 0, farg: ROD });
                 skalaEtiketter();
             }
             etFG.position.set(0.12, SOM_Y + st.fall + viktTopY + 0.85, 0);

@@ -260,7 +260,7 @@
     var NOFF = [POFF[0] - NUK.mittX, POFF[1] - NUK.mittY]; // kärnans (och atomens) mitt
     var E = [0, -1.25 - RJ];                                // jordens mitt (marken ligger 1,25 m under fingret)
     var S = [E[0] - AU, E[1]];                              // solen, på riktigt avstånd
-    var G = [S[0] - 1.5e20, S[1] + 1.95e20];                // Vintergatans mitt, 26 000 ljusår bort
+    var G = [S[0] - 1.5e20, S[1] + 1.95e20];                // Vintergatans mitt, 26 000 ljusår bort
     var ANDR = [G[0] + 2.2e22, G[1] + 0.9e22];
     var M33 = [G[0] + 2.4e22, G[1] - 1.05e22];
     var VIRGO = [G[0] - 4.4e23, G[1] + 2.2e23];
@@ -1698,13 +1698,13 @@
             info: { namn: 'Atomer i en DNA-molekyl', matt: '10^{' + MINUS + '9}' + NB + 'm', text: 'Kol, kväve, syre, väte och fosfor sitter ihop i ett bestämt mönster. Atomerna har kemins vanliga färger: kol grå, syre röd, kväve blå, fosfor orange och väte vit.' } }),
         lagerDef({ id: 'dna', s: 2.4e-8, fin: [-1.5, -0.9], fout: [0.5, 1.2], rita: ritaDna,
             etikett: { namn: 'DNA', matt: '2' + NB + 'nm bred' },
-            info: { namn: 'DNA', matt: '2' + NB + '·' + NB + '10^{' + MINUS + '9}' + NB + 'm bred', text: 'DNA är en dubbelspiral som bär arvsanlagen. Den är bara 2 nanometer bred, men DNA:t i en enda cell blir ungefär 2 meter långt om man sträcker ut det.' } }),
+            info: { namn: 'DNA', matt: '2' + NB + '·' + NB + '10^{' + MINUS + '9}' + NB + 'm bred', text: 'DNA är en dubbelspiral som bär arvsanlagen. Den är bara 2 nanometer bred, men DNA:t i en enda cell blir ungefär 2 meter långt om man sträcker ut det.' } }),
         lagerDef({ id: 'kromatin', s: 3e-7, fin: [-1.3, -0.8], fout: [0.5, 1.1], rita: ritaKromatin,
             etikett: { namn: 'Kromatin', matt: '' },
             info: { namn: 'Kromatin', matt: '10^{' + MINUS + '8}' + NB + 'm per pärla', text: 'För att få plats i cellkärnan är DNA:t lindat runt små proteinkulor, nukleosomer, som pärlor på ett snöre.' } }),
         lagerDef({ id: 'virus', s: 1.2e-7, off: [8e-8, 3.2e-8], jmf: true, fin: [-1.7, -1.1], fout: [0.4, 0.9], rita: ritaVirus,
             etikett: { namn: 'Virus', matt: '120' + NB + 'nm' },
-            info: { namn: 'Virus', matt: '1,2' + NB + '·' + NB + '10^{' + MINUS + '7}' + NB + 'm', text: 'Ett coronavirus är så litet att det inte syns i ett vanligt ljusmikroskop. Synligt ljus har våglängder på 400 till 700 nanometer, och det är mer än hela viruset.' } }),
+            info: { namn: 'Virus', matt: '1,2' + NB + '·' + NB + '10^{' + MINUS + '7}' + NB + 'm', text: 'Ett coronavirus är så litet att det inte syns i ett vanligt ljusmikroskop. Synligt ljus har våglängder på 400 till 700 nanometer, och det är mer än hela viruset.' } }),
         lagerDef({ id: 'bakterie', s: 2e-6, off: [1.35e-6, -0.95e-6], jmf: true, fin: [-1.6, -1.0], fout: [0.4, 0.9], rita: ritaBakterie,
             etikett: { namn: 'Bakterie', matt: '2' + NB + 'µm' },
             info: { namn: 'Bakterie', matt: '2' + NB + '·' + NB + '10^{' + MINUS + '6}' + NB + 'm', text: 'Bakterien E. coli är en egen levande cell. I din tarm finns ungefär lika många bakterier som det finns celler i resten av kroppen.' } }),
@@ -1721,7 +1721,7 @@
         lagerDef({ id: 'hud', s: 2e-3, fyll: 3, zon: [-3.95, -3.45, -2.8, -2.3], rita: ritaHud,
             info: { namn: 'Fingertoppens hud', matt: '10^{' + MINUS + '3}' + NB + 'm', text: 'Ränderna i huden ligger ungefär en halv millimeter isär, och prickarna är svettporer. Mönstret i ditt fingeravtryck är unikt. Inte ens enäggstvillingar har samma.' }, zf: -2.75 }),
         lagerDef({ id: 'har', s: 7e-5, jmf: false, fin: [-1.8, -1.2], fout: [0.6, 1.1], rita: ritaHar, ingenEtikett: true,
-            info: { namn: 'Ett hårstrå', matt: '7' + NB + '·' + NB + '10^{' + MINUS + '5}' + NB + 'm tjockt', text: 'Ett hårstrå är ungefär 0,07 millimeter tjockt, nästan det tunnaste du kan se utan förstoring. Det växer ur en hårsäck, ett litet hål i huden.' }, zf: -3.6 }),
+            info: { namn: 'Ett hårstrå', matt: '7' + NB + '·' + NB + '10^{' + MINUS + '5}' + NB + 'm tjockt', text: 'Ett hårstrå är ungefär 0,07 millimeter tjockt, nästan det tunnaste du kan se utan förstoring. Det växer ur en hårsäck, ett litet hål i huden.' }, zf: -3.6 }),
         lagerDef({ id: 'sand', s: 6e-4, off: [-3.3e-4, -3.1e-4], jmf: true, fin: [-1.6, -1.0], fout: [0.2, 0.5], rita: ritaSand,
             etikett: { namn: 'Sandkorn', matt: '0,6' + NB + 'mm' },
             info: { namn: 'Ett sandkorn', matt: '6' + NB + '·' + NB + '10^{' + MINUS + '4}' + NB + 'm', text: 'Enligt grova uppskattningar finns det fler stjärnor i det observerbara universum än sandkorn på alla jordens stränder.' } }),
@@ -1738,7 +1738,7 @@
             info: { namn: 'Ett träd', matt: '18' + NB + 'm', text: 'Ett träd bygger nästan hela sin massa av koldioxid ur luften och vatten, inte av jord.' } }),
         lagerDef({ id: 'eiffel', s: 330, off: [100, -1.25], mitt: [0, 165], jmf: true, etikettR: 0.22, etikettSida: 'left', fout: [0.6, 1.2], rita: ritaEiffel,
             etikett: { namn: 'Eiffeltornet', matt: '330' + NB + 'm' },
-            info: { namn: 'Eiffeltornet', matt: '330' + NB + 'm', text: 'Järnet i Eiffeltornet utvidgas när det blir varmt. En het sommardag kan tornet vara upp till 15 centimeter högre än en kall vinterdag.' } }),
+            info: { namn: 'Eiffeltornet', matt: '330' + NB + 'm', text: 'Järnet i Eiffeltornet utvidgas när det blir varmt. En het sommardag kan tornet vara upp till 15 centimeter högre än en kall vinterdag.' } }),
         lagerDef({ id: 'burj', s: 828, off: [300, -1.25], mitt: [0, 414], jmf: true, etikettR: 0.12, fout: [0.6, 1.2], rita: ritaBurj,
             etikett: { namn: 'Burj Khalifa', matt: '828' + NB + 'm' },
             info: { namn: 'Burj Khalifa', matt: '828' + NB + 'm', text: 'Världens högsta byggnad står i Dubai och har över 160 våningar. Högst upp är luften ungefär fem grader kallare än vid marken, eftersom luften svalnar med höjden.' } }),
@@ -1749,13 +1749,13 @@
             etikett: { namn: 'Mount Everest', matt: '8' + NB + '849' + NB + 'm' },
             info: { namn: 'Mount Everest', matt: '8' + NB + '849' + NB + 'm', text: 'Jordens högsta berg. Ändå är höjden bara drygt en tusendel av jordens radie, så från rymden ser jorden nästan helt slät ut.' }, zf: 4.5 }),
         lagerDef({ id: 'atmos', s: 1e5, endastInfo: true,
-            info: { namn: 'Atmosfären', matt: '10^{5}' + NB + 'm', text: 'Gränsen till rymden brukar sättas 100 kilometer upp. Om jorden vore ett äpple skulle hela atmosfären vara ungefär lika tunn som skalet.' }, zf: 5.35 }),
+            info: { namn: 'Atmosfären', matt: '10^{5}' + NB + 'm', text: 'Gränsen till rymden brukar sättas 100 kilometer upp. Om jorden vore ett äpple skulle hela atmosfären vara ungefär lika tunn som skalet.' }, zf: 5.35 }),
         lagerDef({ id: 'jorden', s: 2 * RJ, off: E, zon: [-2.6, -2.1, 98, 99], fin: [-3.0, -2.6], etikettMin: 0, fout: [98, 99], rita: ritaJorden,
             etikett: { namn: 'Jorden', matt: '12' + NB + '700' + NB + 'km' }, etikettMax: 1.4,
             info: { namn: 'Jorden', matt: '12' + NB + '700' + NB + 'km', text: 'Ljuset hinner runt jorden ungefär sju och ett halvt varv på en sekund. Atmosfären syns som en tunn, blå hinna längs kanten.' } }),
         lagerDef({ id: 'mane', s: 3.47e6, off: [E[0] + 0.95e7, E[1] + 0.45e7], jmf: true, fin: [-1.7, -1.1], fout: [0.5, 1.0], rita: ritaMane,
             etikett: { namn: 'Månen', matt: '3' + NB + '500' + NB + 'km' },
-            info: { namn: 'Månen', matt: '3' + NB + '500' + NB + 'km', text: 'Här står månen nära jorden så att storlekarna går att jämföra. I verkligheten är den 384' + NB + '000 kilometer bort, och ljuset tar drygt en sekund dit.' }, zf: 7.2 }),
+            info: { namn: 'Månen', matt: '3' + NB + '500' + NB + 'km', text: 'Här står månen nära jorden så att storlekarna går att jämföra. I verkligheten är den 384' + NB + '000 kilometer bort, och ljuset tar drygt en sekund dit.' }, zf: 7.2 }),
         lagerDef({ id: 'manbana', s: 7.69e8, off: E, fin: [-1.7, -1.1], fout: [0.25, 0.6], rita: ritaManbana, ingenEtikett: true,
             info: { namn: 'Månens bana', matt: '7,7' + NB + '·' + NB + '10^{8}' + NB + 'm', text: 'Här syns månen på sitt riktiga avstånd. Ungefär 30 jordklot får plats mellan jorden och månen.' } }),
         lagerDef({ id: 'jupiter', s: 1.43e8, off: [5.5e8, E[1] + 0.4e8], jmf: true, fin: [-2.1, -1.6], fout: [0.6, 1.1], rita: ritaJupiter,
@@ -1763,11 +1763,11 @@
             info: { namn: 'Jupiter', matt: '143' + NB + '000' + NB + 'km', text: 'Jupiter är solsystemets största planet. Över 1' + NB + '300 jordklot skulle få plats i den.' }, zf: 9.25 }),
         lagerDef({ id: 'solen', s: 1.39e9, off: [-1.25e9, E[1]], jmf: true, fin: [-1.3, -0.8], fout: [0.3, 0.8], rita: ritaSolen,
             etikett: { namn: 'Solen', matt: '1,4' + NB + 'miljoner km' },
-            info: { namn: 'Solen', matt: '1,4' + NB + 'miljoner km', text: 'Solen innehåller 99,8 % av solsystemets massa. Ungefär en miljon jordklot skulle få plats i den.' }, zf: 9.65 }),
+            info: { namn: 'Solen', matt: '1,4' + NB + 'miljoner km', text: 'Solen innehåller 99,8 % av solsystemets massa. Ungefär en miljon jordklot skulle få plats i den.' }, zf: 9.65 }),
         lagerDef({ id: 'jordbana', s: 3e11, endastInfo: true,
-            info: { namn: 'Jordens bana', matt: '3' + NB + '·' + NB + '10^{11}' + NB + 'm', text: 'Jorden är 150 miljoner kilometer från solen. Solljuset som når dig nu lämnade solen för drygt åtta minuter sedan.' } }),
+            info: { namn: 'Jordens bana', matt: '3' + NB + '·' + NB + '10^{11}' + NB + 'm', text: 'Jorden är 150 miljoner kilometer från solen. Solljuset som når dig nu lämnade solen för drygt åtta minuter sedan.' } }),
         lagerDef({ id: 'solsystem', s: 9e12, off: S, zon: [10.0, 10.6, 98, 99], fin: [-2.2, -1.5], fout: [98, 99], rita: ritaSolsystem, ingenEtikett: true,
-            info: { namn: 'Solsystemet', matt: '9' + NB + '·' + NB + '10^{12}' + NB + 'm', text: 'Neptunus, den yttersta planeten, går i en bana som är 9 miljarder kilometer bred. Rymdsonden Voyager 1 har färdats i nästan 50 år och är nu mer än 160 gånger så långt från solen som jorden.' } }),
+            info: { namn: 'Solsystemet', matt: '9' + NB + '·' + NB + '10^{12}' + NB + 'm', text: 'Neptunus, den yttersta planeten, går i en bana som är 9 miljarder kilometer bred. Rymdsonden Voyager 1 har färdats i nästan 50 år och är nu mer än 160 gånger så långt från solen som jorden.' } }),
         lagerDef({ id: 'oort', s: 3e16, off: S, fout: [1.0, 1.6], rita: ritaOort,
             etikett: { namn: 'Oorts moln', matt: '' },
             info: { namn: 'Oorts moln', matt: 'cirka 3' + NB + 'ljusår', text: 'Ett jättelikt skal av isklumpar runt solsystemet, och många kometer tros komma därifrån. Ingen har sett molnet direkt. Det är för mörkt och för långt bort.' } }),
@@ -1777,12 +1777,12 @@
             info: { namn: 'Solens grannskap', matt: 'cirka 3' + NB + '000' + NB + 'ljusår', text: 'Orionnebulosan är ett gasmoln där nya stjärnor föds just nu. Plejaderna är en hop unga, blå stjärnor som du kan se med blotta ögat en vinterkväll.' } }),
         lagerDef({ id: 'vintergatan', s: 9.5e20, off: G, fin: [-1.9, -1.2], fout: [0.4, 0.9], rita: ritaVintergatan,
             etikett: { namn: 'Vintergatan', matt: '100' + NB + '000' + NB + 'ljusår' },
-            info: { namn: 'Vintergatan', matt: '100' + NB + '000' + NB + 'ljusår', text: 'Vår galax har mellan 100 och 400 miljarder stjärnor. Solen ligger ungefär 26' + NB + '000 ljusår från mitten och går ett varv runt den på drygt 200 miljoner år.' } }),
+            info: { namn: 'Vintergatan', matt: '100' + NB + '000' + NB + 'ljusår', text: 'Vår galax har mellan 100 och 400 miljarder stjärnor. Solen ligger ungefär 26' + NB + '000 ljusår från mitten och går ett varv runt den på drygt 200 miljoner år.' } }),
         lagerDef({ id: 'lokala', s: 1e23, off: G, fin: [-1.6, -1.0], fout: [0.3, 0.8], rita: ritaLokala, ingenEtikett: true,
             info: { namn: 'Lokala galaxgruppen', matt: 'cirka 10' + NB + 'miljoner ljusår', text: 'Andromedagalaxen är den största i gruppen. Den närmar sig Vintergatan och kan krocka med den om några miljarder år.' }, zf: 22.75 }),
         lagerDef({ id: 'virgo', s: 1.4e23, off: VIRGO, fout: [0.4, 0.9], rita: ritaVirgo,
             etikett: { namn: 'Virgohopen', matt: '54' + NB + 'miljoner ljusår bort' },
-            info: { namn: 'Virgohopen', matt: 'cirka 15' + NB + 'miljoner ljusår', text: 'En hop med över tusen galaxer, 54 miljoner ljusår bort. I mitten finns galaxen M87, vars svarta hål var det första som fotograferades.' }, zf: 24.1 }),
+            info: { namn: 'Virgohopen', matt: 'cirka 15' + NB + 'miljoner ljusår', text: 'En hop med över tusen galaxer, 54 miljoner ljusår bort. I mitten finns galaxen M87, vars svarta hål var det första som fotograferades.' }, zf: 24.1 }),
         lagerDef({ id: 'laniakea', s: 4.9e24, off: LANI, fout: [0.4, 0.9], rita: ritaLaniakea,
             etikett: { namn: 'Laniakea', matt: '520' + NB + 'miljoner ljusår' },
             info: { namn: 'Laniakea', matt: '520' + NB + 'miljoner ljusår', text: 'Laniakea betyder ”omätlig himmel” på hawaiiska. I den här superhopen rör sig omkring 100' + NB + '000 galaxer, Vintergatan inräknad, mot en gemensam punkt.' } }),
@@ -1790,7 +1790,7 @@
             info: { namn: 'Det kosmiska nätet', matt: 'miljarder ljusår', text: 'Galaxerna ligger inte jämnt utspridda. De samlas längs trådar och väggar runt enorma tomrum, ungefär som skummet i ett badkar.' } }),
         lagerDef({ id: 'universum', s: 8.8e26, fin: [-1.6, -1.0], fout: [0.8, 1.4], rita: ritaUniversum,
             etikett: { namn: 'Det observerbara universum', matt: '93' + NB + 'miljarder ljusår' },
-            info: { namn: 'Det observerbara universum', matt: '93' + NB + 'miljarder ljusår', text: 'Universum är 13,8 miljarder år gammalt, men eftersom rummet har utvidgats ligger kanten 46 miljarder ljusår bort i varje riktning. Ytterst syns den kosmiska bakgrundsstrålningen, ljus från universums barndom.' }, zf: 27.3 })
+            info: { namn: 'Det observerbara universum', matt: '93' + NB + 'miljarder ljusår', text: 'Universum är 13,8 miljarder år gammalt, men eftersom rummet har utvidgats ligger kanten 46 miljarder ljusår bort i varje riktning. Ytterst syns den kosmiska bakgrundsstrålningen, ljus från universums barndom.' }, zf: 27.3 })
     ];
     var RITORDNING = LAGER.filter(function (l) { return l.rita; }).sort(function (a, b) {
         if (a.fyll || b.fyll) return (a.fyll ? a.fyll : 99) - (b.fyll ? b.fyll : 99);
@@ -1834,7 +1834,7 @@
             '.us-avl-tal{font-size:26px;font-weight:700;line-height:1.15;color:#fff;white-space:nowrap}',
             '.us-avl-tal sup{font-size:0.62em;line-height:0}',
             '.us-avl-ord{font-size:12.5px;color:#ffd98a;white-space:nowrap}',
-            '.us-tips{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(6,8,24,0.72);border-radius:20px;padding:6px 14px;font-size:12.5px;color:#e8ecff;pointer-events:none;transition:opacity 0.6s;white-space:nowrap;z-index:2}',
+            '.us-tips{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);background:rgba(6,8,24,0.72);border-radius:20px;padding:6px 14px;font-size:12.5px;color:#e8ecff;pointer-events:none;transition:opacity 0.6s;white-space:nowrap;z-index:2}',
             '.us-linjal{display:block;width:100%;height:58px;cursor:pointer;touch-action:none;outline:none}',
             '.us-linjal:focus-visible{box-shadow:inset 0 0 0 2px #ffd23f}',
             '.us-under{display:flex;gap:16px;padding:10px 16px 14px;align-items:flex-start}',
@@ -2042,7 +2042,7 @@
                     if (!ljus) { c.shadowColor = 'rgba(0,0,20,0.85)'; c.shadowBlur = 6; }
                     c.fillStyle = ljus ? '#0c1633' : '#ffffff';
                     richText(c, e.namn, p[0], p[1], 13.5, 600, p[2]);
-                    if (e.matt) { c.fillStyle = ljus ? '#7a2e00' : '#ffd98a'; richText(c, e.matt, p[0], p[1] + 16, 12, 400, p[2]); }
+                    if (e.matt) { c.fillStyle = ljus ? '#0c1633' : '#ffd98a'; richText(c, e.matt, p[0], p[1] + 16, 12, 400, p[2]); }
                     c.restore();
                     break;
                 }

@@ -444,7 +444,7 @@
         const FORSOK = [
             { id: 'pyth', namn: 'Tre stjärnor från vila (3, 4 och 5)', m: [3, 4, 5],
               s: [1, 3, 0, 0, -2, -1, 0, 0, 1, -1, 0, 0],
-              text: 'Stjärnor med 3, 4 och 5 solmassor står i hörnen av en rätvinklig triangel med sidorna 300, 400 och 500 AU och släpps från vila. Varje stjärna står mitt emot den sida som har dess massa i längd. Problemet ställdes 1913 men gick inte att lösa för hand. Först 1967 räknade en dator fram hur det slutar.' },
+              text: 'Stjärnor med 3, 4 och 5 solmassor står i hörnen av en rätvinklig triangel med sidorna 300, 400 och 500 AU och släpps från vila. Stjärnan med 3 solmassor står mitt emot sidan 300 AU, stjärnan med 4 solmassor mitt emot sidan 400 AU och stjärnan med 5 solmassor mitt emot sidan 500 AU. Problemet ställdes 1913 men gick inte att lösa för hand. Först 1967 räknade en dator fram hur det slutar.' },
             { id: 'atta', namn: 'Åttan', m: [1, 1, 1],
               s: [0.97000436, -0.24308753, -V3[0] / 2, -V3[1] / 2, -0.97000436, 0.24308753, -V3[0] / 2, -V3[1] / 2, 0, 0, V3[0], V3[1]],
               text: 'Tre lika tunga stjärnor jagar varandra längs samma åttformade bana. Banan hittades med dator 1993 och bevisades år 2000. Den är stabil, men bara om starten är precis rätt.' },
@@ -1295,6 +1295,14 @@
                         const krockar = (r) => r.x0 < 6 || r.x1 > W - 6 - hoger || r.y0 < 4 || r.y1 > H - 4
                             || lagda.some((q) => r.x0 < q.x1 + 4 && r.x1 > q.x0 - 4 && r.y0 < q.y1 + 2 && r.y1 > q.y0 - 2)
                             || pos.some(([sx, sy], k) => sx > r.x0 - radie(k) - 2 && sx < r.x1 + radie(k) + 2 && sy > r.y0 - radie(k) - 2 && sy < r.y1 + radie(k) + 2);
+                        // Ligger etiketten på linjen mellan två stjärnor? Undviks när det finns en annan plats.
+                        const paLinje = (r) => PAR.some(([a, b]) => {
+                            for (let k = 1; k < 60; k++) {
+                                const px = pos[a][0] + (pos[b][0] - pos[a][0]) * k / 60, py = pos[a][1] + (pos[b][1] - pos[a][1]) * k / 60;
+                                if (px > r.x0 - 4 && px < r.x1 + 4 && py > r.y0 - 3 && py < r.y1 + 3) return true;
+                            }
+                            return false;
+                        });
                         const ordning = [0, 1, 2].sort((a, b) => st.m[b] - st.m[a]);
                         for (const i of ordning) {
                             const [x, y] = pos[i];
@@ -1310,7 +1318,9 @@
                             for (const [ux, uy, f] of kand) {
                                 const cx = x + ux * (off + tw / 2 * Math.abs(ux)), cy = y + uy * (off * f + fh * 0.4);
                                 const r = { x0: cx - tw / 2, x1: cx + tw / 2, y0: cy - fh * 0.6, y1: cy + fh * 0.6 };
-                                if (!krockar(r)) { val = r; break; }
+                                if (krockar(r)) continue;
+                                if (!paLinje(r)) { val = r; break; }
+                                if (!val) val = r;
                             }
                             if (!val) continue;       // hellre ingen etikett än en som ligger på en annan
                             lagda.push(val);
@@ -1387,7 +1397,7 @@
                         if (st.gh && st.ghandelse && st.ghandelse.i !== h.i) msg += ` I kopian kastas i stället stjärnan med ${massaText(st.m[st.ghandelse.i])} ut.`;
                     }
                     if (st.krock) {
-                        msg = `Stjärnorna med ${massaText(st.m[st.krock.i])} och ${massaText(st.m[st.krock.j])} krockar efter ${fmt(st.krock.t * AR_PER_T, 0)} år. Riktiga stjärnor har en storlek, så så nära kan de inte passera. Flytta någon stjärna och försök igen.`;
+                        msg = `Stjärnorna med ${massaText(st.m[st.krock.i])} och ${massaText(st.m[st.krock.j])} krockar efter ${fmt(st.krock.t * AR_PER_T, 0)} år. Riktiga stjärnor har en storlek, så de kan inte passera så nära varandra. Flytta någon stjärna och försök igen.`;
                     }
                     if (msg) {
                         g.font = `500 ${Math.round(13 * tk)}px Poppins, sans-serif`;
@@ -1532,13 +1542,13 @@
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
                             <a href="index.html">Hem</a> / {FRAN_FY2
                                 ? <React.Fragment><a href="katalog.html?id=fy2">Fysik nivå 2</a> / <a href="katalog.html?id=fy2-5.6">Stjärnbildning</a></React.Fragment>
-                                : <a href="katalog.html?id=fy1">Fysik nivå 1</a>} / Trekropparsproblemet
+                                : <a href="katalog.html?id=fy1-3.5">Fysik nivå 1</a>} / Trekropparsproblemet
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Trekropparsproblemet</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 840 }}>
                             Två stjärnor som drar i varandra går att räkna ut med papper och penna. Med tre stjärnor går det inte längre:
                             varje stjärna dras av de två andra med Newtons gravitationslag, och krafterna ändras hela tiden när avstånden
-                            ändras. Här räknar datorn fram förloppet i hundratusentals små steg. Släpp stjärnorna och se hur nära
+                            ändras. Här räknar datorn fram förloppet i tiotusentals små steg. Släpp stjärnorna och se hur nära
                             passager slungar dem runt, tills en av dem ofta kastas ut ur systemet för gott.
                         </p>
 
@@ -1619,7 +1629,7 @@
 
                                 <div className="glass-card rounded-xl p-3">
                                     {fartReglage}
-                                    <p className="anm mt-2">Stjärnorna rör sig med några km/s, så det tar tusentals år för dem att flytta sig några hundra AU.</p>
+                                    <p className="anm mt-2">Stjärnorna rör sig med några km/s, så det tar hundratals år för dem att flytta sig några hundra AU.</p>
                                 </div>
 
                                 <div className="lg:hidden flex flex-col gap-3">{paneler}</div>
@@ -1637,7 +1647,7 @@
                                 <li>Eftersom avståndet är kvadrerat växer kraften mycket snabbt när två stjärnor kommer nära varandra. Vid en nära passage blir kraften tusentals gånger större än vanligt under en kort stund, och stjärnorna slungas iväg. En rymdsond utnyttjar samma sak när den tar fart förbi en planet.</li>
                                 <li>För två stjärnor finns en formel som ger banan för all framtid: en ellips. För tre stjärnor finns ingen sådan formel. Förloppet måste räknas fram steg för steg, och just därför kallas det trekropparsproblemet.</li>
                                 <li>Rörelsen är kaotisk. Slå på kopian, där en stjärna är flyttad 0,01 AU (1,5 miljoner km, mindre än fyra gånger avståndet till månen) av flera hundra AU. Först följs kopian och originalet åt, sedan går de skilda vägar, och i det pythagoreiska försöket är det en annan stjärna som kastas ut.</li>
-                                <li>När en stjärna kastas ut tar den med sig rörelseenergi, och de två som blir kvar kommer närmare varandra och bildar en tät dubbelstjärna. Ett AU (astronomisk enhet) är avståndet mellan jorden och solen, ungefär 150 miljoner km, och en solmassa är 1,99 · 10<sup>30</sup> kg.</li>
+                                <li>När en stjärna kastas ut får den så hög fart att de två andra aldrig hinner dra tillbaka den. De två som blir kvar kommer närmare varandra och bildar en tät dubbelstjärna. Ett AU (astronomisk enhet) är avståndet mellan jorden och solen, ungefär 150 miljoner km, och en solmassa är 1,99 · 10<sup>30</sup> kg.</li>
                             </ul>
                         </details>
                     </div>

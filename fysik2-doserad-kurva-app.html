@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doserad kurva — Fysiklabbet</title>
-    <meta name="description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans centrum. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
+    <meta name="description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans medelpunkt. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-doserad-kurva-app.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Doserad kurva — Fysik nivå 2">
-    <meta property="og:description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans centrum. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
+    <meta property="og:description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans medelpunkt. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-doserad-kurva-app.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Doserad kurva — Fysik nivå 2">
-    <meta name="twitter:description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans centrum. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
+    <meta name="twitter:description" content="En bil kör genom en doserad kurva, där vägbanan lutar in mot kurvans medelpunkt. Ändra fart, doseringsvinkel, radie och underlag och se tyngdkraften, normalkraften och friktionskraften i 3D och i ett tvärsnitt. Hitta farten där ingen friktion behövs, och se bilen glida utåt eller inåt när greppet inte räcker.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -143,6 +143,7 @@
         .seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
         .seg button small { display: block; font-weight: 500; font-size: 11px; opacity: 0.75; }
 
+        .forkl > details { min-width: 0; }
         .rd-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
                   padding: 4px 0; border-bottom: 1px dashed rgba(15,22,32,0.14); font-size: 14px; }
         .rd-row:last-child { border-bottom: 0; }
@@ -251,7 +252,7 @@
         /* =====================================================================
            Doserad kurva.
            En bil kör med konstant fart v runt en cirkulär kurva med radien r.
-           Vägbanan lutar vinkeln α in mot kurvans centrum (doseringen).
+           Vägbanan lutar vinkeln α in mot kurvans medelpunkt (doseringen).
            Tre krafter verkar på bilen: tyngdkraften F_G, normalkraften F_N
            (vinkelrätt mot vägbanan) och friktionskraften F_f (längs vägbanan).
            Deras resultant är centripetalkraften F_C = m · v² / r, vågrät och
@@ -298,10 +299,10 @@
         const COL = {
             ink:   '#0f1620',
             fart:  '#2563c9',  // hastighet v (som i Cirkulär rörelse)
-            fc:    '#b8860b',  // centripetalkraften F_C (streckad)
-            frik:  '#e0701a',  // friktionskraft F_f
+            fc:    '#7c3aed',  // centripetalkraften F_C (streckad)
+            frik:  '#b45309',  // friktionskraft F_f
             tyngd: '#c8324a',  // tyngdkraft F_G
-            norm:  '#0d9488',  // normalkraft F_N
+            norm:  '#0d7a70',  // normalkraft F_N
             vmax:  '#9b2c2c',
             vmin:  '#1f4fa3',
             hall:  '#3f7d3a',
@@ -362,13 +363,19 @@
             let parts = parts0;
             const c = document.createElement('canvas');
             const ctx = c.getContext('2d');
-            const FS = 64, PAD = 12;
+            const FS = 64, PAD = 16;
             const fontFor = (p) => `${p.italic ? 'italic ' : ''}${p.weight || 600} ${p.small ? FS * 0.72 : FS}px Poppins, sans-serif`;
             const rita = () => {
                 let w = 0;
                 parts.forEach((p) => { ctx.font = fontFor(p); w += ctx.measureText(p.t).width; });
                 c.width = Math.max(2, Math.ceil(w) + PAD * 2);
                 c.height = FS + PAD * 2 + 12;
+                // Pappersskylt bakom texten: kraftfärgerna syns dåligt mot asfalten.
+                const R = 18, B = c.width, HH = c.height;
+                ctx.fillStyle = 'rgba(247,242,232,0.92)';
+                ctx.beginPath();
+                ctx.moveTo(R, 0); ctx.arcTo(B, 0, B, HH, R); ctx.arcTo(B, HH, 0, HH, R);
+                ctx.arcTo(0, HH, 0, 0, R); ctx.arcTo(0, 0, B, 0, R); ctx.closePath(); ctx.fill();
                 let x = PAD;
                 parts.forEach((p) => {
                     ctx.font = fontFor(p);
@@ -818,7 +825,7 @@
                 const knopp = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14), new THREE.MeshStandardMaterial({ color: 0x1f2530, roughness: 0.4 }));
                 knopp.position.y = 5.2;
                 centrumG.add(stolpe, knopp);
-                const centrumLapp = textSprite([{ t: 'kurvans centrum', color: COL.ink, weight: 600, small: true }]);
+                const centrumLapp = textSprite([{ t: 'kurvans medelpunkt', color: COL.ink, weight: 600, small: true }]);
                 centrumLapp.position.set(0, 6.6, 0);
                 scene.add(centrumLapp);
                 const radieLinje = streckPil(COL.ink, 2.4);
@@ -1062,7 +1069,8 @@
                     pFG.visible = sh.krafter; pFN.visible = sh.krafter && ut.N > 1; tpPrick.visible = sh.krafter;
                     tpPrick.position.copy(tp);
                     pFf.visible = sh.krafter && Math.abs(ut.f) * K3 > 0.06;
-                    pFC.visible = sh.fc && vFC.length() > 0.06;
+                    // glider bilen är resultanten inte riktad vågrätt mot medelpunkten: visa då ingen F_C
+                    pFC.visible = sh.fc && !ut.glider && vFC.length() > 0.06;
                     pV.visible = sh.fart && p.v > 0.2 && vy !== 'bakifran';
                     // komposanterna ritas bara i vyn bakifrån: i perspektiv ser de inte vinkelräta ut
                     const visaK = sh.krafter && sh.kompos && vy === 'bakifran';
@@ -1329,7 +1337,7 @@
             const bage = alfa >= 2
                 ? `M ${L.x + bR} ${L.y} A ${bR} ${bR} 0 0 0 ${L.x + bR * ca} ${L.y - bR * sa}` : null;
             const am = a / 2;
-            const alfaLapp = alfa >= 14
+            const alfaLapp = alfa >= 26
                 ? { x: L.x + (bR + 14) * Math.cos(am), y: L.y - (bR + 14) * Math.sin(am) + 6 }
                 : { x: L.x + bR + 20, y: L.y + 18 };
 
@@ -1384,7 +1392,7 @@
         // ─────────────────────────────────────────────────────────────────
         // Fartkartan: vilka kombinationer av α och v håller bilen kvar?
         // ─────────────────────────────────────────────────────────────────
-        const KW = 540, KH = 320, KL = 56, KR = 22, KT = 18, KB = 46;
+        const KW = 540, KH = 336, KL = 72, KR = 46, KT = 38, KB = 40;
         const kx = (al) => KL + al / A_MAX * (KW - KL - KR);
         const ky = (v) => KH - KB - v / V_MAX * (KH - KT - KB);
         const kyKlipp = (v) => ky(Math.min(V_MAX, v));
@@ -1452,12 +1460,11 @@
                     {tickA.filter(t => !smal || t % 10 === 0).map(t => <text key={'ta' + t} x={kx(t)} y={ky(0) + 12 + 5 * fs} textAnchor="middle" fontSize={12.5 * fs} fill="#3a4150" fontFamily="DM Sans, sans-serif">{t}</text>)}
                     {tickV.filter(t => t > 0 && (!smal || t % 10 === 0)).map(t => <text key={'tv' + t} x={kx(0) - 7} y={ky(t) + 4.5 * fs} textAnchor="end" fontSize={12.5 * fs} fill="#3a4150" fontFamily="DM Sans, sans-serif">{t}</text>)}
                     <text x={kx(0) - 7} y={ky(0) + 4.5 * fs} textAnchor="end" fontSize={12.5 * fs} fill="#3a4150" fontFamily="DM Sans, sans-serif">0</text>
-                    <text x={kx(A_MAX)} y={KH - 4} textAnchor="end" fontSize={14 * fs} fill={COL.ink} fontFamily="DM Sans, sans-serif">
-                        doseringsvinkel <tspan fontStyle="italic">α</tspan> (°)
-                    </text>
-                    <text x={kx(0) + 12} y={ky(V_MAX) - 2} textAnchor="start" fontSize={14 * fs} fill={COL.ink} fontFamily="DM Sans, sans-serif">
-                        fart <tspan fontStyle="italic">v</tspan> (m/s)
-                    </text>
+                    {/* storheten på ena sidan om axeln, enheten på den andra */}
+                    <text x={kx(A_MAX) + 20} y={ky(0) - 9} textAnchor="middle" fontSize={16 * fs} fontStyle="italic" fill={COL.ink} fontFamily="DM Sans, sans-serif">α</text>
+                    <text x={kx(A_MAX) + 20} y={ky(0) + 12 + 5 * fs} textAnchor="middle" fontSize={12.5 * fs} fill={COL.ink} fontFamily="DM Sans, sans-serif">°</text>
+                    <text x={kx(0) + 10} y={ky(V_MAX) - 6 - 9 * fs} textAnchor="start" fontSize={16 * fs} fontStyle="italic" fill={COL.ink} fontFamily="DM Sans, sans-serif">v</text>
+                    <text x={kx(0) - 10} y={ky(V_MAX) - 6 - 9 * fs} textAnchor="end" fontSize={12.5 * fs} fill={COL.ink} fontFamily="DM Sans, sans-serif">m/s</text>
                     {/* bilens läge */}
                     <line x1={kx(alfa)} y1={ky(0)} x2={kx(alfa)} y2={ky(v)} stroke={COL.ink} strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
                     <line x1={kx(0)} y1={ky(v)} x2={kx(alfa)} y2={ky(v)} stroke={COL.ink} strokeWidth="1" strokeDasharray="3 3" opacity="0.55" />
@@ -1490,7 +1497,7 @@
             <div className="glass-card rounded-xl p-4 mb-6" style={{ color: 'var(--lab-ink)' }}>
                 <div className="flex flex-wrap items-start gap-x-10 gap-y-5">
                     <div>
-                        <div className="fcap">Resultanten krökar banan</div>
+                        <div className="fcap">Kraften mot kurvans medelpunkt</div>
                         <div className="flex items-center gap-x-2">
                             <Vbl lbl="Centripetalkraft" color={COL.fc}><em>F</em><sub>C</sub></Vbl>
                             <Op>=</Op>
@@ -1679,6 +1686,12 @@
                         <label><input type="checkbox" checked={slow} onChange={() => setSlow(s => !s)} /><span>Ultrarapid</span></label>
                         {isFullscreen && (
                             <React.Fragment>
+                                <div className="st-title mt">Vy</div>
+                                <div className="seg" style={{ gridTemplateColumns: 'repeat(3, 1fr)' }}>
+                                    {[['folj', 'Följ bilen'], ['bakifran', 'Bakifrån'], ['hela', 'Hela banan']].map(([id, namn]) => (
+                                        <button key={id} className={vy === id ? 'active' : ''} onClick={() => valjVy(id)}>{namn}</button>
+                                    ))}
+                                </div>
                                 <div className="st-title mt">Reglage</div>
                                 <div className="st-sliders">{reglageFS}</div>
                                 <div className="st-actions">
@@ -1695,15 +1708,15 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Doserad kurva
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy2-1.5">Fysik nivå 2</a> / Doserad kurva
                         </div>
                         <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Doserad kurva</h1>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 860 }}>
-                            En bil som kör runt en kurva behöver en kraft in mot kurvans centrum. På en plan väg måste
-                            friktionen mellan däcken och vägen ge hela den kraften. I en doserad kurva lutar vägbanan in
-                            mot centrum, och då hjälper normalkraften till. Ändra farten, lutningen, radien och underlaget,
-                            och se när friktionen pekar nedför vägbanan, när den pekar uppför och när den inte behövs alls.
-                            Räcker inte greppet glider bilen utåt eller inåt.
+                            När en bil kör genom en kurva måste den resulterande kraften vara riktad mot kurvans medelpunkt.
+                            På en plan väg kommer hela den kraften från friktionen mellan däcken och vägen. I en doserad
+                            kurva lutar vägbanan inåt, och då hjälper normalkraften till. Ändra farten, lutningen, radien och
+                            underlaget. När är friktionen riktad nedför vägbanan, när är den riktad uppför, och när behövs
+                            den inte alls? Om friktionen inte räcker till glider bilen.
                         </p>
 
                         <FormulaCard />
@@ -1712,12 +1725,12 @@
                             <div className="lg:w-2/3 order-1">
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     <BanaScene wrapRef={sceneWrapRef} />
-                                    <div className="scene-info" style={ut.av ? { pointerEvents: 'auto' } : undefined}>
+                                    <div className="scene-info" style={ut.av ? { pointerEvents: 'auto', maxWidth: 200 } : undefined}>
                                         <div className="si-status" style={{ color: statusFarg }}>{status}</div>
                                         {ut.av !== 0 && (
                                             <div className="si-rad" style={{ marginTop: 3 }}>
                                                 {ut.av === 1 ? 'Farten är för hög för greppet. ' : 'Farten är för låg för greppet. '}
-                                                Ändra något reglage, eller
+                                                Ändra något reglage eller
                                                 <button className="btn-toggle" style={{ display: 'block', marginTop: 6, padding: '4px 10px', fontSize: 13 }}
                                                         onClick={() => SIM.reset && SIM.reset()}>Försök igen</button>
                                             </div>
@@ -1832,7 +1845,7 @@
                                             <svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true">
                                                 <polygon points="0,5 8,0.5 8,4 26,4 26,6 8,6 8,9.5" fill="currentColor" />
                                             </svg>
-                                            kurvans centrum ligger åt vänster
+                                            kurvans medelpunkt ligger åt vänster
                                         </div>
                                     </div>
                                     <label className="text-sm flex items-center gap-2 cursor-pointer" style={{ color: 'var(--lab-ink)' }}>
@@ -1844,13 +1857,14 @@
                                         Dela upp krafterna i komposanter
                                     </label>
                                 </div>
-                                <Tvarsnitt alfa={alfa} N={ut.N} f={ut.f} acc={ut.acc} kompos={show.kompos} visaFC={show.fc} glider={ut.glider} varden={show.varden} />
+                                <Tvarsnitt alfa={alfa} N={ut.N} f={ut.f} acc={ut.acc} kompos={show.kompos} visaFC={show.fc && !ut.glider} glider={ut.glider} varden={show.varden} />
                                 <div className="grid sm:grid-cols-2 gap-x-5 mt-2">
                                     <div className="rd-row"><span>Tyngdkraft <em>F</em><sub>G</sub></span><span className="rv" style={{ color: COL.tyngd }}>{kN(MASSA * G)}</span></div>
                                     <div className="rd-row"><span>Normalkraft <em>F</em><sub>N</sub></span><span className="rv" style={{ color: COL.norm }}>{kN(ut.N)}</span></div>
                                     <div className="rd-row"><span>Friktionskraft <em>F</em><sub>f</sub></span><span className="rv" style={{ color: COL.frik }}>{kN(ut.f)}</span></div>
-                                    <div className="rd-row"><span>Centripetalkraft <em>F</em><sub>C</sub></span><span className="rv" style={{ color: COL.fc }}>{kN(MASSA * ut.acc)}</span></div>
+                                    <div className="rd-row"><span>Centripetalkraft <em>F</em><sub>C</sub></span>{ut.glider ? <span className="rv" style={{ color: COL.vmax }}>bilen glider</span> : <span className="rv" style={{ color: COL.fc }}>{kN(MASSA * ut.acc)}</span>}</div>
                                 </div>
+                                {ut.glider && <div className="text-sm mt-1" style={{ color: 'var(--lab-ink-soft)' }}>Friktionen räcker inte till. Därför lämnar bilen cirkelbanan.</div>}
                                 <div className="text-sm mt-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Friktionen: <strong style={{ color: 'var(--lab-ink)' }}>{friktRiktning}</strong>
                                 </div>
@@ -1867,16 +1881,16 @@
                                 </div>
                                 <p className="text-xs mt-3" style={{ color: 'var(--lab-ink-muted)' }}>
                                     Bilens massa är 1&nbsp;200&nbsp;kg och <em>g</em> = 9,82&nbsp;N/kg. Kraftpilarna är skalenliga
-                                    med samma skala hela tiden. Normalkraften och friktionen angriper där hjulen möter vägen,
-                                    och tyngdkraften i tyngdpunkten. Centripetalkraften är streckad: den är summan av de andra
-                                    krafterna, ingen egen kraft.
+                                    med samma skala hela tiden. Normalkraften och friktionen verkar där hjulen möter vägen.
+                                    Tyngdkraften ritas från tyngdpunkten. Centripetalkraften är streckad, eftersom den är
+                                    resultanten av de andra krafterna och ingen egen kraft.
                                 </p>
                             </div>
 
                             <div className="glass-card rounded-xl p-4 karta">
                                 <div className="flbl mb-1">Fartkartan: dra punkten</div>
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Varje punkt är en kombination av doseringsvinkel och fart, för radien {fmt(r, 0)}&nbsp;m och
+                                    Varje punkt är en kombination av doseringsvinkel <em>α</em> och fart <em>v</em>, för radien {fmt(r, 0)}&nbsp;m och
                                     friktionstalet {fmt(mu, 2)}. Dra punkten för att ändra båda på en gång.
                                 </p>
                                 <Fartkarta alfa={alfa} v={v} r={r} mu={mu} onSatt={(al, vv) => { setAlfa(al); setV(vv); }} />
@@ -1897,7 +1911,7 @@
                                         ? <span><span className="mono">{fmt(g.vmax, 1)}&nbsp;m/s</span>.</span>
                                         : <span>hur höga farter som helst, i alla fall i teorin.</span>}{' '}
                                     {alfa > 0
-                                        ? <span>Friktionen behövs inte alls bara vid en enda fart, <span className="mono">{fmt(g.v0, 1)}&nbsp;m/s</span>. Ju lägre friktionstal, desto smalare blir det gröna bandet runt den farten.</span>
+                                        ? <span>Vid en enda fart behövs ingen friktion: <span className="mono">{fmt(g.v0, 1)}&nbsp;m/s</span>. Ju lägre friktionstal, desto smalare blir det gröna bandet runt den farten.</span>
                                         : <span>På en plan väg finns ingen friktionsfri fart: utan friktion går det inte att svänga alls.</span>}
                                 </p>
                             </div>
@@ -1907,17 +1921,17 @@
                             <details className="glass-card rounded-xl p-4" open>
                                 <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>Vilka krafter verkar på bilen?<span>+</span></summary>
                                 <ol>
-                                    <li><strong>Tyngdkraften <em>F</em><sub>G</sub></strong> pekar rakt nedåt och angriper i
+                                    <li><strong>Tyngdkraften <em>F</em><sub>G</sub></strong> är riktad rakt nedåt och ritas från
                                         tyngdpunkten.</li>
                                     <li><strong>Normalkraften <em>F</em><sub>N</sub></strong> är vinkelrät mot vägbanan. När vägen
-                                        lutar in mot centrum lutar normalkraften också inåt, och dess vågräta komposant pekar mot
-                                        kurvans centrum.</li>
+                                        lutar inåt lutar normalkraften också inåt. Dess vågräta komposant är riktad mot
+                                        kurvans medelpunkt.</li>
                                     <li><strong>Friktionskraften <em>F</em><sub>f</sub></strong> verkar längs vägbanan, mellan
-                                        däcken och vägen. Den kan peka nedför vägbanan (inåt) eller uppför (utåt), beroende på
+                                        däcken och vägen. Den är riktad nedför vägbanan (inåt) eller uppför (utåt), beroende på
                                         farten.</li>
                                     <li><strong>Resultanten är centripetalkraften <em>F</em><sub>C</sub></strong>. Cirkelbanan
-                                        ligger i ett vågrätt plan, så resultanten är vågrät och pekar in mot centrum, inte längs
-                                        vägbanan. Slå på komposanterna i tvärsnittet: de lodräta delarna tar ut varandra, och de
+                                        ligger i ett vågrätt plan, så resultanten är vågrät och riktad mot medelpunkten, inte längs
+                                        vägbanan. Visa komposanterna i tvärsnittet: de lodräta komposanterna och tyngdkraften tar ut varandra, och de
                                         vågräta blir tillsammans <Tex t={String.raw`F_C = \dfrac{m \cdot v^2}{r}`} />.</li>
                                 </ol>
                             </details>
@@ -1926,14 +1940,17 @@
                                 <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>Farten där ingen friktion behövs<span>+</span></summary>
                                 <p>Utan friktion verkar bara tyngdkraften och normalkraften. Normalkraftens lodräta komposant
                                     bär bilens tyngd, och den vågräta ska vara hela centripetalkraften:</p>
-                                <Tex d t={String.raw`F_N \cdot \sin\alpha = \frac{m \cdot v^2}{r} \qquad F_N \cdot \cos\alpha = m \cdot g`} />
+                                <Tex d t={String.raw`\begin{aligned} F_N \cdot \sin\alpha &= \frac{m \cdot v^2}{r} \\[4pt] F_N \cdot \cos\alpha &= m \cdot g \end{aligned}`} />
                                 <p>Dividera den första ekvationen med den andra. Då försvinner både <em>F</em><sub>N</sub> och
                                     massan:</p>
-                                <Tex d t={String.raw`\tan\alpha = \frac{v^2}{r \cdot g} \quad\Longleftrightarrow\quad v_0 = \sqrt{r \cdot g \cdot \tan\alpha}`} />
+                                <Tex d t={String.raw`\tan\alpha = \frac{v^2}{r \cdot g}`} />
+                                <p>Multiplicera båda led med <Tex t={String.raw`r \cdot g`} /> och dra sedan roten ur båda led.
+                                    Den fart vi får kallar vi <Tex t={String.raw`v_0`} />:</p>
+                                <Tex d t={String.raw`\begin{aligned} v^2 &= r \cdot g \cdot \tan\alpha \\[4pt] v_0 &= \sqrt{r \cdot g \cdot \tan\alpha} \end{aligned}`} />
                                 <p>Med <Tex t={String.raw`r = 60\ \mathrm{m}`} /> och <Tex t={String.raw`\alpha = 15^\circ`} /> blir
-                                    farten ungefär 13&nbsp;m/s, alltså 45&nbsp;km/h. Kör bilen i den farten pekar friktionen
-                                    ingenstans, och bilen klarar kurvan även på blankis. Den friktionsfria farten beror inte på
-                                    bilens massa: en lastbil och en cykel får samma fart.</p>
+                                    farten ungefär 13&nbsp;m/s, alltså 45&nbsp;km/h. I den farten är friktionen noll,
+                                    och bilen klarar kurvan även på blank is. Den friktionsfria farten beror inte på
+                                    massan: den är lika stor för en lastbil och en cykel.</p>
                             </details>
 
                             <details className="glass-card rounded-xl p-4">
@@ -1941,11 +1958,11 @@
                                 <p><strong>Snabbare än den friktionsfria farten</strong> räcker normalkraften inte till, och
                                     friktionen måste peka nedför vägbanan, inåt. Vid gränsen är
                                     <Tex t={String.raw`\ F_f = \mu \cdot F_N`} />, och kraftekvationerna vågrätt och lodrätt blir</p>
-                                <Tex d t={String.raw`F_N \cdot \sin\alpha + \mu \cdot F_N \cdot \cos\alpha = \frac{m \cdot v^2}{r} \qquad F_N \cdot \cos\alpha - \mu \cdot F_N \cdot \sin\alpha = m \cdot g`} />
+                                <Tex d t={String.raw`\begin{aligned} F_N \cdot \sin\alpha + \mu \cdot F_N \cdot \cos\alpha &= \frac{m \cdot v^2}{r} \\[4pt] F_N \cdot \cos\alpha - \mu \cdot F_N \cdot \sin\alpha &= m \cdot g \end{aligned}`} />
                                 <p>Division ger den högsta farten:</p>
                                 <Tex d t={String.raw`v_\text{max} = \sqrt{\frac{r \cdot g \cdot (\sin\alpha + \mu \cdot \cos\alpha)}{\cos\alpha - \mu \cdot \sin\alpha}}`} />
                                 <p><strong>Långsammare än den friktionsfria farten</strong> skulle bilen glida nedför, och
-                                    friktionen pekar uppför vägbanan. Samma räkning med ombytta tecken ger</p>
+                                    friktionen är riktad uppför vägbanan. Samma räkning med ombytta tecken ger</p>
                                 <Tex d t={String.raw`v_\text{min} = \sqrt{\frac{r \cdot g \cdot (\sin\alpha - \mu \cdot \cos\alpha)}{\cos\alpha + \mu \cdot \sin\alpha}}`} />
                                 <p>Är <Tex t={String.raw`\tan\alpha \leq \mu`} /> blir täljaren noll eller negativ, och då kan
                                     bilen stå still i kurvan utan att glida. På en plan väg, <Tex t={String.raw`\alpha = 0`} />,
@@ -1962,13 +1979,13 @@
                                         ändra farten lite åt något håll så glider den. På fartkartan har det gröna bandet krympt
                                         till nästan en linje.</li>
                                     <li><strong>Gör kurvan plan</strong> (<em>α</em> = 0°). Nu finns ingen friktionsfri fart, och
-                                        all kraft in mot centrum måste komma från friktionen.</li>
+                                        all kraft mot medelpunkten måste komma från friktionen.</li>
                                     <li><strong>Brant kurva och halt underlag:</strong> sänk farten mot noll. Bilen glider ned mot
                                         innerkanten, precis som en låda på ett lutande plan.</li>
-                                    <li><strong>Ändra radien</strong> och se det gröna bandet på fartkartan flytta sig. En större
-                                        radie tillåter högre fart.</li>
-                                    <li><strong>Titta bakifrån</strong> när bilen tar i hårt. Angreppspunkten för normalkraften
-                                        flyttar sig mot ytterhjulen: de bär mer av bilen än innerhjulen.</li>
+                                    <li><strong>Ändra radien</strong> och se det gröna bandet på fartkartan flytta sig. Med större
+                                        radie kan farten vara högre.</li>
+                                    <li><strong>Titta bakifrån</strong> när farten är hög. Punkten där normalkraften
+                                        verkar flyttas mot ytterhjulen. Vägen trycker alltså mer på dem än på innerhjulen.</li>
                                 </ul>
                             </details>
 
@@ -1976,30 +1993,31 @@
                                 <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>Vanliga missförstånd<span>+</span></summary>
                                 <ul>
                                     <li><strong>”Centrifugalkraften slungar ut bilen.”</strong> Det finns ingen kraft som drar
-                                        bilen utåt. Bilen vill fortsätta rakt fram enligt Newtons första lag, och glider utåt
-                                        när krafterna inåt inte räcker för att kröka banan.</li>
-                                    <li><strong>”Friktionen pekar alltid in mot centrum.”</strong> Bara när bilen kör fortare än
-                                        den friktionsfria farten. Kör den långsammare pekar friktionen uppför vägbanan, utåt.</li>
-                                    <li><strong>”Resultanten pekar längs vägbanan.”</strong> Nej, bilen rör sig i ett vågrätt
-                                        plan, så resultanten är vågrät och pekar mot kurvans centrum.</li>
+                                        bilen utåt. Utan resulterande kraft fortsätter bilen rakt fram enligt Newtons första lag. Den
+                                        glider utåt när krafterna inåt är för små.</li>
+                                    <li><strong>”Friktionen är alltid riktad inåt.”</strong> Bara när bilen kör fortare än
+                                        den friktionsfria farten. Kör den långsammare är friktionen riktad uppför vägbanan, utåt.</li>
+                                    <li><strong>”Resultanten är riktad längs vägbanan.”</strong> Nej, bilen rör sig i ett vågrätt
+                                        plan, så resultanten är vågrät och riktad mot kurvans medelpunkt.</li>
                                     <li><strong>”Normalkraften är lika stor som tyngdkraften.”</strong> Bara på ett plant
-                                        underlag utan acceleration i höjdled. I en doserad kurva är normalkraften större än
-                                        tyngdkraften, eftersom den både bär bilen och hjälper till att kröka banan.</li>
-                                    <li><strong>”En tung bil klarar kurvan bättre.”</strong> Massan finns på båda sidor i
-                                        ekvationerna och tar ut sig själv. Högsta och lägsta fart beror bara på <em>r</em>,
+                                        underlag utan acceleration i höjdled. I en doserad kurva beror normalkraften på farten.
+                                        Vid den friktionsfria farten är den större än tyngdkraften, eftersom dess lodräta komposant
+                                        ensam är lika stor som tyngdkraften. Kör bilen mycket långsamt är normalkraften i stället mindre.</li>
+                                    <li><strong>”En tung bil klarar kurvan bättre.”</strong> Massan finns i båda led i
+                                        ekvationerna och kan förkortas bort. Högsta och lägsta fart beror bara på <em>r</em>,
                                         <em> α</em>, <em>μ</em> och <em>g</em>.</li>
                                 </ul>
                             </details>
 
                             <details className="glass-card rounded-xl p-4">
                                 <summary className="accordion-head" style={{ color: 'var(--lab-ink)' }}>Doserade kurvor i verkligheten<span>+</span></summary>
-                                <p>Motorvägarnas av- och påfarter doseras ofta några grader, så att de går att köra även när
+                                <p>Motorvägarnas av- och påfarter doseras ofta några grader, så att det behövs mindre friktion när
                                     vägen är hal. Cykelbanor i velodromer lutar upp till drygt 40°, och ovalbanor för
                                     racerbilar har doseringar på 20 till 30°. Även järnvägens kurvor doseras: ytterrälen
                                     ligger högre än innerrälen, så att tåget lutar in mot kurvan och passagerarna inte
-                                    pressas ut mot sidan.</p>
+                                    känner sig tryckta åt sidan.</p>
                                 <p>Ett flygplan som svänger gör samma sak i luften. Det lutar vingarna, och lyftkraften får
-                                    då en vågrät komposant som krökar banan, precis som normalkraften i den doserade kurvan.</p>
+                                    då en vågrät komposant mot kurvans medelpunkt, precis som normalkraften i den doserade kurvan.</p>
                             </details>
                         </div>
                     </div>

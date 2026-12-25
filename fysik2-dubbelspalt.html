@@ -5,21 +5,21 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dubbelspaltexperimentet — Fysiklabbet</title>
-    <meta name="description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och släcker ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
+    <meta name="description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och tar ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik2-dubbelspalt.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Dubbelspaltexperimentet — Fysik nivå 2">
-    <meta property="og:description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och släcker ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
+    <meta property="og:description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och tar ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
     <meta property="og:url" content="https://fysiklabbet.se/fysik2-dubbelspalt.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Dubbelspaltexperimentet — Fysik nivå 2">
-    <meta name="twitter:description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och släcker ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
+    <meta name="twitter:description" content="Dubbelspaltexperimentet i 3D eller som planvy ovanifrån, med en växlingsknapp emellan. Vågytan visar hur de två vågsystemen bakom spalterna förstärker och tar ut varandra, skärmen fångar mönstret som ljusband eller som partiklar en i taget, och en detektor vid spalterna visar hur banden försvinner så snart vägen observeras. Ändra våglängd, spaltavstånd och skärmavstånd, mät vägskillnaden med ett klick och se gitterformeln n · λ = d · sin α i scenen.">
     <meta name="twitter:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;500;600&family=Martian+Mono:wdth,wght@75..112,400..600&family=Red+Hat+Display:wght@500..900&family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -38,13 +38,32 @@
     <script>
         var __q = new URLSearchParams(location.search);
         if (__q.has('embed')) document.documentElement.classList.add('embed-mode');
+        if (__q.has('embed') && __q.has('mini')) document.documentElement.classList.add('mini-mode');
     </script>
     <style>
         html.embed-mode .lab-topbar, html.embed-mode .lab-header, html.embed-mode .breadcrumb { display: none !important; }
         html.embed-mode #fb-feedback-widget { display: none !important; }
         html.embed-mode .pt-6 { padding-top: 0.5rem; }
         html.embed-mode .min-h-screen { min-height: 0 !important; }
+        /* Mini-läge (?embed=1&mini=1): teorin i fy2-4.2 visar bara scenen med de viktigaste reglagen under */
+        html.mini-mode .min-h-screen { padding: 0 !important; }
+        html.mini-mode .max-w-6xl { max-width: none; padding-top: 0 !important; }
+        html.mini-mode .max-w-6xl > :not(main) { display: none !important; }
+        html.mini-mode main > .order-2 { display: none !important; }
+        html.mini-mode main > .order-1 { width: 100%; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-stage { height: 360px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .scene-toggles {
+            position: static; width: auto; max-width: none; margin: 8px; padding: 10px 13px;
+        }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .st-hide { display: none; }
+        html.mini-mode .vy-btn, html.mini-mode .lab-lang-rad { display: none; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .st-actions { flex-direction: row; gap: 8px; }
+        html.mini-mode body.lab-sim .scene-wrap:not(:fullscreen) .st-actions .btn-toggle { flex: 1; }
+        html.mini-mode .mini-val { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 6px; }
         .dark-container { background: transparent; }
+        .brak { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.25; margin: 0 2px; }
+        .brak > span:first-child { border-bottom: 1.5px solid currentColor; padding: 0 3px; }
+        .brak > span:last-child { padding: 0 3px; }
         .glass-card {
             background: var(--lab-bg, #f3eee4);
             border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
@@ -54,13 +73,11 @@
         .flbl { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase;
                 color: var(--lab-ink-muted, #5a6170); font-weight: 600; line-height: 1.1; }
         .fnum { color: var(--lab-ink); font-size: 19px; }
-        .fnum em { font-family: 'KaTeX_Math', 'Times New Roman', serif; font-style: italic; }
+        .fnum em { font-style: italic; }
         .fnum sub { font-style: normal; font-size: 12px; }
         @media (max-width: 600px) {
-            .formula-card { flex-wrap: nowrap !important; overflow-x: auto;
-                            justify-content: flex-start;
-                            -webkit-overflow-scrolling: touch; }
-            .formula-card > * { flex-shrink: 0; }
+            .formula-card > div:first-child { gap: 5px !important; }
+            .formula-card .flbl { font-size: 8.5px; letter-spacing: 0.02em; }
             .formula-card .fnum { font-size: 16px; }
         }
 
@@ -120,6 +137,7 @@
         @media (max-width: 600px) {
             .dim-switch { top: 50px; left: 10px; padding: 2px; }
             .dim-switch button { width: 32px; height: 24px; font-size: 11.5px; }
+            html.mini-mode .dim-switch { top: 58px; }
         }
         .vy-btn {
             position: absolute; top: 108px; left: 14px; z-index: 7;
@@ -146,16 +164,24 @@
             background: rgba(15,22,32,0.72); padding: 4px 11px; border-radius: 7px;
             pointer-events: none; font-weight: 500;
         }
+        /* På mobil lägger den gemensamma stilen ledtexten i flödet, överst i
+           scenen och bakom fullskärmsknappen. Här hör den till scenens nederkant. */
+        @media (max-width: 600px) {
+            body.lab-sim .scene-wrap .scene-stage > .scene-hint {
+                position: absolute; top: auto; bottom: 8px; left: 8px; margin: 0;
+                max-width: calc(100% - 16px); font-size: 11.5px;
+            }
+        }
         /* Avläsning uppe till vänster under knapparna: träffräknaren i
            partikelläget. Ljus text på den mörka scenen, ingen ruta. */
         .scene-info.si-diskret {
-            position: absolute; top: 116px; left: 16px; z-index: 5;
+            position: absolute; top: 158px; left: 16px; z-index: 5;
             color: #dfe7f5; font-size: 13px; font-weight: 600;
             text-shadow: 0 1px 2px rgba(0,0,0,0.6);
             pointer-events: none; background: none; border: none; box-shadow: none;
         }
         .scene-info.si-diskret span { display: block; font-weight: 400; font-size: 11.5px; color: #aab7cf; }
-        @media (max-width: 600px) { .scene-info.si-diskret { top: 96px; left: 12px; } }
+        @media (max-width: 600px) { .scene-info.si-diskret { top: 126px; left: 12px; } }
 
         /* Inställningsrutan uppe till höger: kryssrutor och radioknappar i
            båda lägena, glidare och styrknappar bara i fullskärm. Hopfällbar
@@ -339,7 +365,7 @@
         };
         const N_SUB = 7;     // Huygens-delkällor per spalt
 
-        const LAM_MIN = 380, LAM_MAX = 750;      // nm
+        const LAM_MIN = 400, LAM_MAX = 700;      // nm
         const D_MIN = 0.8, D_MAX = 6;            // µm
         const B_MIN = 0.2, B_MAX = 1.6;          // µm
         const L_MIN = 8, L_MAX = 30;             // µm
@@ -536,6 +562,15 @@
             </div>
         );
         // Kompakt rad i inställningsrutan (fullskärm): etikett + sifferfält, glidaren under
+        // Bråk med vågrätt streck i löptext
+        const Brak = ({ t, n }) => (<span className="brak"><span>{t}</span><span>{n}</span></span>);
+
+        const MINI = document.documentElement.classList.contains('mini-mode');
+        // ?kalla=elektron i adressen startar med elektronkanonen och en partikel
+        // i taget (samma läge som det färdiga försöket Elektroner en i taget).
+        // I mini-läget visas då elektronförsökets reglage (teorin i fy2-4.6).
+        const START_ELEKTRON = new URLSearchParams(location.search).get('kalla') === 'elektron';
+
         const StSlider = ({ label, value, min, max, step, onChange, decimals, unit }) => (
             <div className="st-slider">
                 <div className="st-slider-top">
@@ -895,11 +930,13 @@
                 const LBL = '#e9eef8';
                 const lblSrcLaser = makeLabel([{ t: 'Laser' }], LBL, 2.7);
                 const lblSrcEl = makeLabel([{ t: 'Elektronkanon' }], LBL, 2.7);
-                lblSrcLaser.position.set(GEO.SRC_X - 1.7, GEO.H / 2 + 1.7, 0);
+                const lblSrcKul = makeLabel([{ t: 'Kulkanon' }], LBL, 2.7);
+                lblSrcLaser.position.set(GEO.SRC_X + 1.2, GEO.H / 2 + 1.7, 0);
                 lblSrcEl.position.copy(lblSrcLaser.position);
-                scene.add(lblSrcLaser); scene.add(lblSrcEl);
+                lblSrcKul.position.copy(lblSrcLaser.position);
+                scene.add(lblSrcLaser); scene.add(lblSrcEl); scene.add(lblSrcKul);
                 const lblPlate = makeLabel([{ t: T('Dubbelspalt') }], LBL, 2.7);
-                lblPlate.position.set(0, GEO.H + 0.9, 0);
+                lblPlate.position.set(0, GEO.H + 1.75, 0);
                 scene.add(lblPlate);
                 const lblScreen = makeLabel([{ t: T('Skärm') }], LBL, 2.7);
                 scene.add(lblScreen);
@@ -1168,8 +1205,11 @@
                         srcLight.color.setRGB(col[0], col[1], col[2]);
                         bandsDirty = true;
                     }
-                    lblSrcLaser.visible = st.source === 'ljus';
-                    lblSrcEl.visible = st.source === 'elektron';
+                    // I tankeexperimentet skjuts kulor, inte ljus eller elektroner
+                    const kulor = st.mode === 'partikel' && st.partMode === 'kulor';
+                    lblSrcKul.visible = kulor;
+                    lblSrcLaser.visible = !kulor && st.source === 'ljus';
+                    lblSrcEl.visible = !kulor && st.source === 'elektron';
                     beam.visible = st.mode === 'vag';
 
                     // geometri
@@ -1213,7 +1253,7 @@
                     }
                     const Ishow = pm === 'detektor' ? Iobs : pm === 'kulor' ? Ikul : I;
                     ph.I = Ishow;
-                    buildMaxima(lamUm, st.d, st.L, st.show.max);
+                    buildMaxima(lamUm, st.d, st.L, st.show.max && harInterferens(st));
                     updateCurve(Ishow, st.L, st.show.kurva);
                     detGroup.visible = pm === 'detektor';
                     placeDets(st.d, st.b);
@@ -1273,8 +1313,10 @@
                                         const zs = open[Math.floor(Math.random() * open.length)];
                                         p.slit = zs;
                                         p.z = zs + (Math.random() - 0.5) * st.b * 0.9;
-                                        let hz = p.pm === 'detektor' ? sampleZ(zs < 0 ? cdfA : cdfB)
-                                                                     : p.z + randn() * kulSigma(st.L);
+                                        const dra = () => p.pm === 'detektor' ? sampleZ(zs < 0 ? cdfA : cdfB) : p.z + randn() * kulSigma(st.L);
+                                        let hz = dra();
+                                        // träffar utanför skärmen lottas om, i stället för att hopa sig på kanten
+                                        for (let q = 0; q < 20 && Math.abs(hz) > GEO.W / 2 - 0.3; q++) hz = dra();
                                         hz = Math.max(-GEO.W / 2 + 0.3, Math.min(GEO.W / 2 - 0.3, hz));
                                         p.hitZ = hz;
                                         p.hitY = GEO.H * (0.12 + 0.76 * Math.random());
@@ -1351,7 +1393,12 @@
                 const onResize = () => {
                     const w = mount.clientWidth, hh = mount.clientHeight;
                     if (!w || !hh) return;
-                    camera.aspect = w / hh; camera.updateProjectionMatrix();
+                    camera.aspect = w / hh;
+                    // På en smal scen vidgas synfältet, så att lasern och skärmen ryms.
+                    const vid = Math.min(1.35, Math.max(1, 1.15 / camera.aspect));
+                    camera.fov = 2 * Math.atan(Math.tan(FOV * Math.PI / 360) * vid) * 180 / Math.PI;
+                    dotMat.uniforms.uFovK.value = 2 * Math.tan(FOV / 2 * DEG) * vid;
+                    camera.updateProjectionMatrix();
                     renderer.setSize(w, hh);
                     dotMat.uniforms.uHeightPx.value = hh * renderer.getPixelRatio();
                 };
@@ -1650,7 +1697,9 @@
                                         const zs = open[Math.floor(Math.random() * open.length)];
                                         p.slit = zs;
                                         p.z = zs + (Math.random() - 0.5) * st.b * 0.9;
-                                        let hz = p.pm === 'detektor' ? sampleZ(zs < 0 ? cdfA : cdfB) : p.z + randn() * kulSigma(st.L);
+                                        const dra = () => p.pm === 'detektor' ? sampleZ(zs < 0 ? cdfA : cdfB) : p.z + randn() * kulSigma(st.L);
+                                        let hz = dra();
+                                        for (let q = 0; q < 20 && Math.abs(hz) > GEO.W / 2 - 0.3; q++) hz = dra();
                                         hz = Math.max(-GEO.W / 2 + 0.3, Math.min(GEO.W / 2 - 0.3, hz));
                                         p.hitZ = hz;
                                         p.kz = (hz - p.z) / (st.L - 0.1);
@@ -1726,7 +1775,11 @@
                     ctx.fillRect(X(GEO.SRC_X) - 0.35 * s, Z(0) - srcH / 2 - 2, 0.35 * s, srcH + 4);
                     ctx.restore();
                     glowDot(X(GEO.SRC_X), Z(0), 0.9 * s, col, 0.9);
-                    label(st.source === 'elektron' ? 'Elektronkanon' : 'Laser', X(GEO.SRC_X) - srcW / 2, Z(0) - srcH / 2 - 12);
+                    // Etiketten får inte klippas av scenens vänsterkant
+                    const kalla = pm === 'kulor' ? 'Kulkanon' : st.source === 'elektron' ? 'Elektronkanon' : 'Laser';
+                    const trang = kalla.length * 9 > X(0) - 30;   // smal skärm: mindre text, ovanför A och B
+                    label(kalla, Math.max(X(GEO.SRC_X) - srcW / 2, kalla.length * (trang ? 3.7 : 4.4) + 8),
+                        Z(0) - srcH / 2 - (trang ? 30 : 12), { size: trang ? 12 : 14 });
 
                     // plattan med spalterna
                     const pw = Math.max(6, GEO.PLATE_T * s);
@@ -1741,9 +1794,10 @@
                     ctx.fillStyle = '#8c6a3a';
                     if (!st.slitA) ctx.fillRect(X(0) - pw / 2 - 4, Z(zA - hb) - 2, 4, b * s + 4);
                     if (!st.slitB) ctx.fillRect(X(0) - pw / 2 - 4, Z(zB - hb) - 2, 4, b * s + 4);
-                    label(T('Dubbelspalt'), X(0), top - 12);
-                    label('A', X(0) - pw / 2 - 9, Z(zA), { color: '#8fc1ff', align: 'right', size: 13 });
-                    label('B', X(0) - pw / 2 - 9, Z(zB), { color: '#ff9a8f', align: 'right', size: 13 });
+                    // på en smal scen börjar etiketten till höger om 3D/2D-knappen
+                    if (cw < 480) label(T('Dubbelspalt'), 88, top - 12, { align: 'left' }); else label(T('Dubbelspalt'), X(0), top - 12);
+                    label('A', X(0) - pw / 2 - 16, Z(zA), { color: '#8fc1ff', align: 'right', size: 13 });
+                    label('B', X(0) - pw / 2 - 16, Z(zB), { color: '#ff9a8f', align: 'right', size: 13 });
 
                     // detektorerna
                     if (pm === 'detektor') {
@@ -1763,7 +1817,7 @@
                     }
 
                     // maximilinjer och vinkelbågen
-                    if (st.show.max) {
+                    if (st.show.max && harInterferens(st)) {
                         const list = maximaList(lamUm, d, L);
                         ctx.save();
                         ctx.strokeStyle = 'rgba(244,247,255,0.8)'; ctx.lineWidth = 1.2;
@@ -1879,8 +1933,11 @@
         };
 
         // ── Intensitetsdiagram i sidopanelen ──
-        const IntensityGraph = ({ I, lamUm, d, L, colHex, measureZ }) => {
-            const Wpx = 320, Hpx = 130, padL = 30, padR = 46, padT = 12, padB = 26;
+        // Interferens mellan spalterna finns bara när båda är öppna och ingen
+        // mäter vägen (eller räknar med vanliga små kulor)
+        const harInterferens = (st) => st.slitA && st.slitB && (st.mode !== 'partikel' || st.partMode === 'kvant');
+        const IntensityGraph = ({ I, lamUm, d, L, colHex, measureZ, medMax }) => {
+            const Wpx = 320, Hpx = 140, padL = 18, padR = 24, padT = 16, padB = 26;
             const gw = Wpx - padL - padR, gh = Hpx - padT - padB;
             const path = useMemo(() => {
                 if (!I) return '';
@@ -1893,7 +1950,7 @@
                 }
                 return pts.join(' ');
             }, [I]);
-            const maxima = maximaList(lamUm, d, L);
+            const maxima = medMax ? maximaList(lamUm, d, L) : [];
             const zx = (z) => padL + (z + GEO.W / 2) / GEO.W * gw;
             return (
                 <svg viewBox={`0 0 ${Wpx} ${Hpx}`} width="100%" style={{ display: 'block' }} role="img"
@@ -1905,18 +1962,19 @@
                     {[-10, -5, 0, 5, 10].map(z => (
                         <g key={z}>
                             <line x1={zx(z)} y1={padT + gh} x2={zx(z)} y2={padT + gh + 4} stroke="#1f2530" strokeWidth="1" />
-                            <text x={zx(z)} y={padT + gh + 15} textAnchor="middle" fontSize="9.5" fill="#1f2530" fontFamily="Poppins, sans-serif">{z}</text>
+                            <text x={zx(z)} y={padT + gh + 15} textAnchor="middle" fontSize="11" fill="#1f2530" fontFamily="Poppins, sans-serif">{z}</text>
                         </g>
                     ))}
-                    <text x={padL + gw + 16} y={padT + gh + 3.5} textAnchor="start" fontSize="9.5" fill="#1f2530" fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">x</tspan> (µm)</text>
-                    <text x={padL - 6} y={padT + 2} textAnchor="end" fontSize="9.5" fill="#1f2530" fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">I</tspan></text>
+                    <text x={padL + gw + 11} y={padT + gh - 7} textAnchor="middle" fontSize="11" fill="#1f2530" fontFamily="Poppins, sans-serif" fontStyle="italic">x</text>
+                    <text x={padL + gw + 11} y={padT + gh + 15} textAnchor="middle" fontSize="11" fill="#1f2530" fontFamily="Poppins, sans-serif">µm</text>
+                    <text x={padL + 8} y={padT - 1} textAnchor="start" fontSize="11" fill="#1f2530" fontFamily="Poppins, sans-serif"><tspan fontStyle="italic">I</tspan></text>
                     {maxima.map((m, i) => (
                         <line key={i} x1={zx(m.z)} y1={padT} x2={zx(m.z)} y2={padT + gh} stroke="#9aa0a6" strokeWidth="0.8" strokeDasharray="3 3" />
                     ))}
                     <path d={path} fill="none" stroke={colHex} strokeWidth="2" strokeLinejoin="round" />
                     {maxima.length <= 7 && maxima.filter(m => m.n <= 3 && zx(m.z) > padL + 16 && zx(m.z) < padL + gw - 4).map((m, i) => (
-                        <text key={'t' + i} x={zx(m.z)} y={padT - 2} textAnchor="middle" fontSize="8.5" fill="#5a6170" fontFamily="Poppins, sans-serif">
-                            <tspan fontStyle="italic">n</tspan>={m.n}
+                        <text key={'t' + i} x={zx(m.z)} y={padT - 2} textAnchor="middle" fontSize="10" fill="#5a6170" fontFamily="Poppins, sans-serif">
+                            <tspan fontStyle="italic">n</tspan>{" = " + m.n}
                         </text>
                     ))}
                     {measureZ != null && (
@@ -1933,8 +1991,8 @@
             const [b, setB] = useState(0.6);
             const [L, setL] = useState(18);
             const [rate, setRate] = useState(60);
-            const [source, setSource] = useState('ljus');
-            const [mode, setMode] = useState('vag');
+            const [source, setSource] = useState(START_ELEKTRON ? 'elektron' : 'ljus');
+            const [mode, setMode] = useState(START_ELEKTRON ? 'partikel' : 'vag');
             const [show, setShow] = useState({ vagyta: true, max: false, kurva: false });
             // Partiklarna: 'kvant' = det verkliga försöket utan mätning,
             // 'detektor' = observatör som registrerar vilken spalt,
@@ -2030,6 +2088,7 @@
             const x1 = isFinite(alpha1) ? L * Math.tan(alpha1) : NaN;
             const maxima = maximaList(lamUm, d, L);
             const nMax = maxima.length;
+            const interf = harInterferens({ slitA, slitB, mode, partMode });
             const vEl = H_PLANCK / (M_E * lam * 1e-9);
             const fLight = C_LIGHT / (lam * 1e-9);
             const colHex = rgbHex(mixRGB(sceneColor(source, lam), [0, 0, 0], source === 'elektron' ? 0.25 : 0.12));
@@ -2040,11 +2099,12 @@
                 const k = ds / lamUm;
                 const m = Math.round(k);
                 let verdict, typ;
-                if (Math.abs(k - m) < 0.12) { verdict = m === 1 ? T('Vägskillnaden är {m} hel våglängd: vågorna från A och B kommer i fas, konstruktiv interferens. Maximum av ordningen n = {m}.', { m }) : T('Vägskillnaden är {m} hela våglängder: vågorna från A och B kommer i fas, konstruktiv interferens. Maximum av ordningen n = {m}.', { m }); typ = 'max'; }
+                if (!interf) { verdict = T('Här finns ingen interferens mellan spalterna, så vägskillnaden ger varken ljusa eller mörka band.'); typ = 'mellan'; }
+                else if (Math.abs(k - m) < 0.12) { verdict = m === 1 ? T('Vägskillnaden är {m} hel våglängd: vågorna från A och B kommer i fas, konstruktiv interferens. Maximum av ordningen n = {m}.', { m }) : T('Vägskillnaden är {m} hela våglängder: vågorna från A och B kommer i fas, konstruktiv interferens. Maximum av ordningen n = {m}.', { m }); typ = 'max'; }
                 else if (Math.abs(k - Math.floor(k) - 0.5) < 0.12) { verdict = T('Vägskillnaden är {k} + ½ våglängder: vågtopp från den ena spalten möter vågdal från den andra, destruktiv interferens. Här är det mörkt (en nodlinje).', { k: Math.floor(k) }); typ = 'min'; }
                 else { verdict = T('Varken helt i fas eller helt i motfas: vågorna förstärker varandra delvis. Flytta markören mot ett ljust band eller ett mörkt.'); typ = 'mellan'; }
                 return { rA, rB, ds, k, verdict, typ };
-            }, [measureZ, L, d, lamUm]);
+            }, [measureZ, L, d, lamUm, interf]);
 
             const Readout = ({ label, value, unit, accent }) => (
                 <div className="p-2 rounded-lg" style={{ background: 'var(--lab-bg)', border: '1px solid var(--lab-line-strong)' }}>
@@ -2110,7 +2170,35 @@
                                 <path d="M6 12h12" />
                             </svg>
                         </button>
-                        {isFullscreen ? toggleBlocks('-fs') : (
+                        {isFullscreen ? toggleBlocks('-fs') : (MINI && START_ELEKTRON) ? (
+                            <React.Fragment>
+                                <div className="mini-val">
+                                    <label><input type="radio" name="pm-mini" checked={partMode === 'kvant'} onChange={() => { setPartMode('kvant'); clearScreen(); }} /><span>Ingen mätning</span></label>
+                                    <label><input type="radio" name="pm-mini" checked={partMode === 'detektor'} onChange={() => { setPartMode('detektor'); clearScreen(); }} /><span>Detektor vid spalterna</span></label>
+                                    <label><input type="radio" name="pm-mini" checked={partMode === 'kulor'} onChange={() => { setPartMode('kulor'); clearScreen(); }} /><span>Vanliga små kulor</span></label>
+                                </div>
+                                <div className="st-sliders">
+                                    <StSlider label={partMode === 'kulor' ? 'Kulor per sekund' : 'Elektroner per sekund'} value={rate} min={RATE_MIN} max={RATE_MAX} step={1} decimals={0} unit="/s" onChange={setRate} />
+                                </div>
+                                <div className="st-actions">
+                                    <button className="btn-toggle" onClick={() => setRunning(r => !r)}>{running ? 'Paus' : 'Start'}</button>
+                                    <button className="btn-toggle" onClick={clearScreen}>Rensa skärmen</button>
+                                </div>
+                            </React.Fragment>
+                        ) : MINI ? (
+                            <React.Fragment>
+                                <div className="mini-val">
+                                    <label><input type="checkbox" checked={show.vagyta} onChange={() => tShow('vagyta')} /><span>Vågyta</span></label>
+                                    <label><input type="checkbox" checked={show.max} onChange={() => tShow('max')} /><span>Maximilinjer</span></label>
+                                    <label><input type="checkbox" checked={show.kurva} onChange={() => tShow('kurva')} /><span>Intensitetskurva</span></label>
+                                    <label><input type="checkbox" checked={slow} onChange={() => setSlow(v => !v)} /><span>Ultrarapid</span></label>
+                                </div>
+                                <div className="st-sliders">
+                                    <StSlider label="Våglängd <em>λ</em>" value={lam} min={LAM_MIN} max={LAM_MAX} step={1} decimals={0} unit="nm" onChange={setLam} />
+                                    <StSlider label="Spaltavstånd <em>d</em>" value={d} min={D_MIN} max={D_MAX} step={0.05} decimals={2} unit="µm" onChange={setD} />
+                                </div>
+                            </React.Fragment>
+                        ) : (
                             <React.Fragment>
                                 <div className="st-title">Visa</div>
                                 <label><input type="checkbox" checked={show.vagyta} onChange={() => tShow('vagyta')} /><span className="st-swatch" style={{ background: colHex }}></span><span>Vågyta</span></label>
@@ -2161,25 +2249,18 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12" style={{ fontFamily: 'Poppins, sans-serif' }}>
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy2">Fysik nivå 2</a> / Dubbelspaltexperimentet
+                            <a href="index.html">Hem</a> / <a href={START_ELEKTRON ? 'katalog.html?id=fy2-4.6' : 'katalog.html?id=fy2-4.2'}>Fysik nivå 2</a> / Dubbelspaltexperimentet
                         </div>
                         <div className="intro-head">
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Dubbelspaltexperimentet</h1>
                         </div>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            En laser lyser mot en platta med två smala spalter, och på skärmen bakom
-                            uppstår <strong>interferensmönstret</strong>: ljusa band där vågorna från de
-                            två spalterna kommer i fas och mörka där de släcker ut varandra. Vågytan på
-                            golvet visar hur de två vågsystemen breder ut sig och möts, och banden på
-                            skärmen ligger exakt där vågtopparna träffar den. Med knappen uppe till
-                            vänster växlar du mellan <strong>3D</strong> och en <strong>planvy rakt
-                            ovanifrån</strong>, som figurerna i genomgången. Byt till <strong>en
-                            partikel i taget</strong> och se samma mönster växa fram, prick för prick.
-                            Sätt sedan en <strong>detektor</strong> vid spalterna som registrerar vilken
-                            spalt varje partikel går genom, och se banden försvinna: mäts vägen beter sig
-                            partikeln som en partikel, mäts den inte som en våg. Klicka på skärmen för
-                            att mäta vägskillnaden, och kryssa i maximilinjerna för att se gitterformeln
-                            ritad i rummet.
+                            En laser lyser på två smala spalter. På skärmen bakom syns ett
+                            <strong> interferensmönster</strong>: ljusa band där vågorna från spalterna är i
+                            fas och mörka band där de tar ut varandra. Dra i våglängden och spaltavståndet och
+                            se hur banden flyttar sig. Klicka på skärmen för att mäta vägskillnaden. Du kan
+                            också skicka <strong>en partikel i taget</strong> och se samma mönster växa fram,
+                            prick för prick.
                         </p>
 
                         {/* Formelkort: gitterformeln med ord-etiketter, samma uppställning som i genomgången */}
@@ -2207,7 +2288,7 @@
                             </div>
                             <div className="text-sm" style={{ color: 'var(--lab-ink-soft)', maxWidth: 470 }}>
                                 Första ordningens maximum (<em>n</em> = 1) med de aktuella värdena:
-                                sin <em>α</em><sub>1</sub> = <em>λ</em>/<em>d</em> = {fmtNum(lam, 0)} nm / {fmtNum(d * 1000, 0)} nm
+                                sin <em>α</em><sub>1</sub> = <Brak t={<em>λ</em>} n={<em>d</em>} /> = <Brak t={fmtNum(lam, 0) + '\u00a0nm'} n={fmtNum(d * 1000, 0) + '\u00a0nm'} />
                                 = {fmt(sin1, 3)}{isFinite(alpha1)
                                     ? <span>, alltså <em>α</em><sub>1</sub> = {fmt(alpha1 / DEG, 1)}°. På skärmen {fmt(L, 1)} µm bort hamnar det {fmt(x1, 2)} µm från centralmaximum.</span>
                                     : <span>. Det är mer än 1, så inget första maximum finns: våglängden är längre än spaltavståndet och bara centralmaximum blir kvar.</span>}
@@ -2252,14 +2333,16 @@
                                         {mode === 'partikel' && (
                                             <div className="scene-info si-diskret">
                                                 {fmtNum(ui.hits, 0)} träffar
-                                                <span>{source === 'elektron' ? 'elektroner' : 'fotoner'} på skärmen</span>
+                                                <span>{partMode === 'kulor' ? 'kulor' : source === 'elektron' ? 'elektroner' : 'fotoner'} på skärmen</span>
                                                 {partMode === 'detektor' && (
                                                     <span>genom A: {fmtNum(ui.hitsA, 0)} · genom B: {fmtNum(ui.hitsB, 0)}</span>
                                                 )}
                                             </div>
                                         )}
                                         <div className="scene-hint">{dim === '3d'
-                                            ? 'Dra för att vrida kameran · rulla för att zooma · klicka på skärmen för att mäta vägskillnaden'
+                                            ? (MINI && START_ELEKTRON && !isFullscreen
+                                                ? 'Dra för att vrida kameran · rulla för att zooma'
+                                                : 'Dra för att vrida kameran · rulla för att zooma · klicka på skärmen för att mäta vägskillnaden')
                                             : 'Planvy ovanifrån · klicka på skärmen för att mäta vägskillnaden'}</div>
 
                                         {/* Snabbverktyg i mobilens ark-läge (styrs av sektion 8 i CSS:en) */}
@@ -2310,7 +2393,7 @@
 
                                 <Slider label="Våglängd (<em>λ</em>)"
                                         sub={source === 'elektron'
-                                            ? T('Elektronernas de Broglie-våglängd. Med <em>λ</em> = <em>h</em>/(<em>m</em> · <em>v</em>) svarar den mot farten {v} m/s.', { v: fmtNum(vEl, 0) })
+                                            ? T('Även elektroner har en våglängd. Så här långa vågor har elektroner med farten {v} m/s.', { v: fmtNum(vEl, 0) })
                                             : T('Ljusets våglängd. Färgen i scenen följer med: {f} THz just nu.', { f: fmtNum(fLight / 1e12, 0) })}
                                         value={lam} min={LAM_MIN} max={LAM_MAX} step={1} unit="nm" onChange={setLam} decimals={0} />
                                 <Slider label="Spaltavstånd (<em>d</em>)"
@@ -2356,12 +2439,12 @@
                                 <div className="glass-card rounded-xl p-3 mb-3">
                                     <h3 className="font-bold text-sm mb-2" style={{ color: 'var(--lab-ink)' }}>Avläsningar</h3>
                                     <div className="grid grid-cols-2 gap-2">
-                                        <Readout label="Första maximum <em>α</em><sub>1</sub>" value={isFinite(alpha1) ? fmt(alpha1 / DEG, 1) : 'finns ej'} unit={isFinite(alpha1) ? '°' : ''} accent />
-                                        <Readout label="Avstånd centralmax till 1:a max" value={isFinite(x1) ? fmt(x1, 2) : '–'} unit="µm" />
-                                        <Readout label="Maxima på skärmen" value={fmtNum(nMax, 0)} unit="st" />
+                                        <Readout label="Första maximum <em>α</em><sub>1</sub>" value={interf && isFinite(alpha1) ? fmt(alpha1 / DEG, 1) : 'finns ej'} unit={interf && isFinite(alpha1) ? '°' : ''} accent />
+                                        <Readout label="Avstånd centralmax till 1:a max" value={interf && isFinite(x1) ? fmt(x1, 2) : '–'} unit={interf && isFinite(x1) ? 'µm' : ''} />
+                                        <Readout label="Maxima på skärmen" value={interf ? fmtNum(nMax, 0) : 'finns ej'} unit={interf ? 'st' : ''} />
                                         {source === 'elektron'
-                                            ? <Readout label="Elektronernas fart <em>v</em> = <em>h</em>/(<em>m</em> · <em>λ</em>)" value={fmtNum(vEl, 0)} unit="m/s" />
-                                            : <Readout label="Ljusets frekvens <em>f</em> = <em>c</em>/<em>λ</em>" value={fmtNum(fLight / 1e12, 0)} unit="THz" />}
+                                            ? <Readout label="Elektronernas fart <em>v</em>" value={fmtNum(vEl, 0)} unit="m/s" />
+                                            : <Readout label="Ljusets frekvens <em>f</em>" value={fmtNum(fLight / 1e12, 0)} unit="THz" />}
                                     </div>
                                 </div>
 
@@ -2398,7 +2481,7 @@
                                         från centralmaximum. Den breda kupan som dämpar de yttre banden kommer av
                                         diffraktionen i varje enskild spalt.
                                     </p>
-                                    <IntensityGraph I={ui.I} lamUm={lamUm} d={d} L={L} colHex={colHex} measureZ={measureZ} />
+                                    <IntensityGraph I={ui.I} lamUm={lamUm} d={d} L={L} colHex={colHex} measureZ={measureZ} medMax={interf} />
                                 </div>
                             </div>
                         </main>
@@ -2408,11 +2491,10 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Vad visar vågytan?</h3>
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Vågytan är samma bild som vattenvågorna i genomgången, fast i tre
-                                    dimensioner: en plan våg kommer från vänster, och varje spalt blir en
+                                    Vågytan visar ljusvågen som om den var en vattenvåg. En plan våg kommer från vänster, och varje spalt blir en
                                     ny vågkälla som sänder ut halvcirkelformade vågfronter. Bakom plattan
                                     överlappar de två vågsystemen. Där vågtopp möter vågtopp blir
-                                    utslaget dubbelt så stort, där vågtopp möter vågdal blir det noll.
+                                    vågen dubbelt så hög. Där vågtopp möter vågdal tar de ut varandra.
                                 </p>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Titta ovanifrån, i 3D med kameravyn eller i planvyn, och följ de lugna
@@ -2426,11 +2508,11 @@
                             <div className="glass-card rounded-xl p-4">
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>En partikel i taget</h3>
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
-                                    Skruva ner till några partiklar per sekund. Varje foton eller elektron
+                                    Välj <em>En partikel i taget</em> och dra ned till några partiklar per sekund. Varje foton eller elektron
                                     träffar skärmen i <strong>en enda punkt</strong>, som en partikel. Men
                                     punkterna hamnar inte var som helst: efter några hundra träffar har de
                                     ritat exakt samma band som vågorna gav. Var en enskild partikel landar
-                                    går inte att förutsäga, bara sannolikheten, och sannolikheten är
+                                    går inte att förutsäga, bara sannolikheten, och den ges av
                                     vågens intensitet.
                                 </p>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
@@ -2465,12 +2547,11 @@
                                     utan att informationen om vägen finns: en mätning som kunde avslöja
                                     spalten räcker, hur skonsam den än är. Att det inte blir två skarpa
                                     streck beror på att partikeln fortfarande har sin våglängd och
-                                    diffrakterar genom den spalt den passerar: spalterna är smala i
-                                    förhållande till avståndet mellan dem, så varje spalts eget ljus
+                                    diffrakterar genom den spalt den passerar: spalterna är ungefär
+                                    lika smala som våglängden, så varje spalts eget ljus
                                     sprids ut över hela skärmen. Så är det också i verkliga försök, både
                                     med laser och med elektroner. Två åtskilda fält kräver att varje
-                                    spalts diffraktionsbredd, ungefär <em>ℓ</em> · <em>λ</em>/<em>b</em>, är mindre
-                                    än spaltavståndet <em>d</em>. Det färdiga försöket <em>Två skilda fält</em>
+                                    spalt sprider ljuset mindre än spaltavståndet <em>d</em>. Det färdiga försöket <em>Två skilda fält</em>
                                     ställer in just det: breda spalter långt isär, kort våglängd och
                                     skärmen nära.
                                 </p>
@@ -2481,15 +2562,15 @@
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Kryssa i <em>Maximilinjer</em>. Från mitten mellan spalterna går en
                                     linje till varje ljust band, och vinkeln mellan centrallinjen och
-                                    linjen till första maximet är avböjningsvinkeln <em>α</em><sub>1</sub>.
-                                    Gitterformeln säger att sin <em>α</em><sub><em>n</em></sub> = <em>n</em> · <em>λ</em>/<em>d</em>:
+                                    linjen till första ordningens maximum är avböjningsvinkeln <em>α</em><sub>1</sub>.
+                                    Gitterformeln är <em>n</em> · <em>λ</em> = <em>d</em> · sin <em>α</em><sub><em>n</em></sub>:
                                     längre våglängd eller mindre spaltavstånd ger större vinklar och glesare band.
                                 </p>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Prova: dra våglängden från blått till rött och se banden glida isär
                                     medan färgen ändras. Dra sedan ihop spalterna, så sprids banden ännu
-                                    mer. Blir <em>λ</em> större än <em>d</em> försvinner sidomaxima helt,
-                                    precis som formeln förutsäger, eftersom sin <em>α</em> aldrig kan bli större än 1.
+                                    mer. Vore <em>λ</em> större än <em>d</em> skulle sidomaxima försvinna helt, eftersom
+                                    sin <em>α</em> aldrig kan bli större än 1. Så litet spaltavstånd går inte att ställa in här.
                                 </p>
                             </div>
 
@@ -2497,8 +2578,9 @@
                                 <h3 className="font-bold mb-2" style={{ color: 'var(--lab-ink)' }}>Täck för en spalt</h3>
                                 <p className="text-sm mb-2" style={{ color: 'var(--lab-ink-soft)' }}>
                                     Stäng spalt B. Kvar blir en enkelspalt, och interferensbanden
-                                    försvinner: skärmen visar i stället ett brett, mjukt centralt maximum
-                                    med svaga sidomaxima, diffraktionsmönstret från en enda spalt. Öppna
+                                    försvinner: skärmen visar i stället ett brett, mjukt centralt maximum.
+                                    Det är diffraktionsmönstret från en enda spalt. Är spalten bredare än våglängden
+                                    syns också svaga sidomaxima: prova <em>b</em> = 1,6 µm och blått ljus. Öppna
                                     spalten igen och banden är tillbaka, inne i samma breda kupa.
                                 </p>
                                 <p className="text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
@@ -2517,14 +2599,16 @@
                             <p className="mt-3 text-sm" style={{ color: 'var(--lab-ink-soft)' }}>
                                 Scenen är i mikrometerskala: spalterna sitter några mikrometer isär och
                                 skärmen står några tiotal mikrometer bort, där den i en vanlig laboration står
-                                tusen gånger längre bort. Alla mått är riktiga, och gitterformeln gäller precis
-                                som vanligt. Den lilla uppställningen är vald för att vinklarna ska bli
+                                ungefär hundra tusen gånger längre bort. Alla mått är riktiga. Gitterformeln gäller när
+                                skärmen står långt bort jämfört med spaltavståndet. Här står den ganska nära, så banden kan
+                                hamna lite vid sidan av maximilinjerna, mest när spaltavståndet är stort och skärmen nära. Den lilla uppställningen är vald för att vinklarna ska bli
                                 stora nog att se: med en labbdubbelspalt på 0,1 mm och en skärm 2 m bort
-                                är första maximets vinkel bara 0,4°, och vågorna på golvet skulle vara
+                                är vinkeln till första ordningens maximum bara 0,4°, och vågorna på golvet skulle vara
                                 omöjliga att urskilja. Elektronernas våglängd i scenen svarar mot ganska
-                                långsamma elektroner, kring tusen meter per sekund. I det klassiska
-                                elektronexperimentet är elektronerna mycket snabbare, våglängden bara någon
-                                tusendel så lång och spalterna därför mycket smalare, men bilden är densamma.
+                                långsamma elektroner, kring tusen meter per sekund. I riktiga försök
+                                är elektronerna mycket snabbare och våglängden mindre än en tiotusendel så lång.
+                                Spalterna är ungefär lika små som här, så vinklarna blir mycket små och mönstret
+                                måste förstoras för att synas. Mönstret är av samma slag.
                             </p>
                         </details>
 
@@ -2537,7 +2621,7 @@
                                 <li><strong>&quot;Ljuset går genom den ena spalten eller den andra.&quot;</strong> Om det vore så skulle mönstret bli summan av två enkelspaltmönster, utan mörka band. Täck för en spalt i taget och lägg ihop bilderna: det blir aldrig dubbelspaltens mönster.</li>
                                 <li><strong>&quot;Längre skärmavstånd ger större vinklar.&quot;</strong> Vinklarna bestäms enbart av <em>λ</em> och <em>d</em>. Ett längre avstånd gör bara att samma vinklar ger större avstånd på skärmen, <em>x</em> = <em>ℓ</em> · tan <em>α</em>.</li>
                                 <li><strong>&quot;Med detektor blir partikeln en kula som går rakt fram, så skärmen visar två streck.&quot;</strong> Nej. Detektorn tar bort interferensen mellan de två vägarna, men partikeln har kvar sin våglängd och diffrakterar genom den spalt den faktiskt passerar, precis som i enkelspaltförsöket. Därför blir fältet brett. Två smala streck är kul-tankeexperimentets bild, där vågnaturen är helt borttagen. Först med breda spalter långt isär, kort våglängd och en nära skärm blir varje spalts eget mönster smalt nog för att synas som två skilda fält.</li>
-                                <li><strong>&quot;Detektorn stör partikeln mekaniskt, därför försvinner banden.&quot;</strong> Det avgörande är inte hur hårt detektorn påverkar partikeln utan att den ger information om vägen. Så snart det i princip går att veta vilken spalt partikeln tog finns inga två vägar att lägga ihop, och interferensen uteblir. Tas informationen bort kommer banden tillbaka.</li>
+                                <li><strong>&quot;Detektorn stör partikeln mekaniskt, därför försvinner banden.&quot;</strong> Det avgörande är inte hur hårt detektorn påverkar partikeln utan att den ger information om vägen. Så snart det i princip går att veta vilken spalt partikeln tog finns inga två vägar att lägga ihop, och interferensen uteblir. Stängs detektorn av kommer banden tillbaka.</li>
                                 <li><strong>&quot;Mörkt betyder att ljuset försvann.&quot;</strong> Energin försvinner inte. Den som saknas i de mörka banden finns i de ljusa: interferensen flyttar ljuset, den förstör det inte.</li>
                             </ul>
                         </details>

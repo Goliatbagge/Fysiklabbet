@@ -5,7 +5,7 @@
     <script src="i18n.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Elektrisk influens — Fysiklabbet</title>
-    <meta name="description" content="Hur en neutral aluminiumburk attraheras av en laddad stav.">
+    <meta name="description" content="Dra en laddad stav mot en neutral aluminiumburk och se den rulla. Ladda en ballong mot håret och fäst den i taket.">
     <link rel="canonical" href="https://fysiklabbet.se/fysik1-influens.html">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
@@ -159,27 +159,7 @@
         .mode-seg button.active { background: var(--lab-ink, #0f1620); color: var(--lab-bg, #f3eee4); }
         .mode-seg button .sub { display: block; font-size: 11px; font-weight: 400; opacity: 0.8; }
 
-        /* ── Meddelandet när staven nuddar burken: ett papperskort över scenen ── */
-        .contact-overlay {
-            position: absolute; inset: 0; z-index: 20;
-            background: rgba(15, 22, 32, 0.42);
-            display: flex; align-items: center; justify-content: center;
-            animation: contact-pop 0.3s ease-out;
-        }
-        .contact-banner {
-            background: var(--lab-bg-panel, #ffffff);
-            border: 1px solid var(--lab-line-strong, rgba(15,22,32,0.28));
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(15, 22, 32, 0.22);
-            padding: 22px 26px;
-            max-width: 440px; width: 90%;
-            text-align: center; color: var(--lab-ink, #0f1620);
-        }
-        @keyframes contact-pop {
-            0% { opacity: 0; transform: scale(0.94); }
-            100% { opacity: 1; transform: scale(1); }
-        }
-            /* Mobil: scenen ligger i ett div.absolute.inset-0 som fyller ramen,
+        /* Mobil: scenen ligger i ett div.absolute.inset-0 som fyller ramen,
            så sim-dock.js hittar ingen scen och verktygen hamnar över bilden.
            Under 600 px läggs den i flödet med egen höjd, och ramen hugger
            sitt innehåll (se fälla 5 under "Mobil (≤600px)" i CLAUDE.md,
@@ -313,8 +293,8 @@
 
         // ==================== RITHJÄLPARE (laboranstemat) ====================
         // Samma pappersbotten med kollegieblocks-rutnät som minisimuleringarna,
-        // och laddningstecken ritade som streck i teorifigurernas färger
-        // (plus #c0392b, minus #2563c9) — inte som glyfer med glöd.
+        // och laddningar i teorifigurernas färger
+        // (plus #c0392b, minus #2563c9).
         const PAPER_INK = '#0f1620';
         const PLUS_RED = '#c0392b';
         const MINUS_BLUE = '#2563c9';
@@ -331,16 +311,40 @@
             for (let y = 26; y < height; y += 26) { ctx.moveTo(0, y + 0.5); ctx.lineTo(width, y + 0.5); }
             ctx.stroke();
         }
-        function drawSign(ctx, x, y, positive, size, lw) {
-            ctx.save();
-            ctx.strokeStyle = positive ? PLUS_RED : MINUS_BLUE;
-            ctx.lineWidth = lw || 2.2;
-            ctx.lineCap = 'round';
+        // Scenen räknas i egna längdenheter. På en smal skärm blir allt mindre
+        // och i helskärm på en stor skärm större, så att försöket får plats
+        // och fyller scenen.
+        const skala = (w, h) => Math.max(0.64, Math.min(1.5, w / 675, h / 500));
+        // När scenen byter storlek flyttas föremålen i proportion till den nya ytan.
+        function anpassaScen(container, canvas, state, xs, ys) {
+            const r = container.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(r.width * dpr);
+            canvas.height = Math.round(r.height * dpr);
+            const k = skala(r.width, r.height), w = r.width / k, h = r.height / k;
+            if (state.scenW) {
+                xs.forEach(n => { state[n] *= w / state.scenW; });
+                ys.forEach(n => { state[n] *= h / state.scenH; });
+                (state.dipoles || []).forEach(d => { d.x *= w / state.scenW; });
+            }
+            state.scenW = w; state.scenH = h;
+        }
+        // Laddningarna ritas som i teorins figurer: en röd skiva med plus
+        // eller en blå med minus, lika tydliga mot ljus och mörk botten.
+        function drawSign(ctx, x, y, positive, r) {
             ctx.beginPath();
-            ctx.moveTo(x - size / 2, y); ctx.lineTo(x + size / 2, y);
-            if (positive) { ctx.moveTo(x, y - size / 2); ctx.lineTo(x, y + size / 2); }
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fillStyle = positive ? PLUS_RED : MINUS_BLUE;
+            ctx.fill();
+            ctx.strokeStyle = '#fbf7ee';
+            ctx.lineWidth = Math.max(1.4, r * 0.28);
+            ctx.lineCap = 'round';
+            const a = r * 0.55;
+            ctx.beginPath();
+            ctx.moveTo(x - a, y); ctx.lineTo(x + a, y);
+            if (positive) { ctx.moveTo(x, y - a); ctx.lineTo(x, y + a); }
             ctx.stroke();
-            ctx.restore();
         }
 
         // ==================== LEDARE SIMULATION (BURK) ====================
@@ -365,8 +369,8 @@
             const CAN_RADIUS = 60;
             const FLOOR_Y_RATIO = 0.25;
 
-            const ATTRACTION_STRENGTH = 300000;
-            const REPULSION_STRENGTH = 300000;
+            const ATTRACTION_STRENGTH = 600000;
+            const REPULSION_STRENGTH = 600000;
             const DAMPING = 0.96;
 
             const STATIC_FRICTION_THRESHOLD = 3.0;
@@ -385,33 +389,29 @@
             });
 
             const initCharges = useCallback(() => {
-                const particles = [];
-                const rows = 4;
-                const cols = 4;
-                const step = (CAN_RADIUS * 1.4) / Math.max(rows, cols);
-
-                let idCounter = 0;
-                for (let r = -rows/2; r < rows/2; r++) {
-                    for (let c = -cols/2; c < cols/2; c++) {
-                        const x = (c + 0.5) * step;
-                        const y = (r + 0.5) * step;
-
-                        if (Math.sqrt(x*x + y*y) < CAN_RADIUS - 10) {
-                            particles.push({
-                                id: idCounter++,
-                                basePosition: { x, y },
-                                currentPosition: { x, y }
-                            });
-                        }
+                // Varannan plats i ett rutnät är en proton och varannan en elektron.
+                // Då syns alla tecken var för sig, och burken är neutral överallt.
+                const steg = 20, protoner = [], platser = [];
+                for (let r = -1.5; r <= 1.5; r++) {
+                    for (let c = -1.5; c <= 1.5; c++) {
+                        const plats = { x: c * steg, y: r * steg };
+                        ((r + c) % 2 === 0 ? protoner : platser).push(plats);
                     }
                 }
+                const particles = platser.map((p, i) => ({
+                    id: i, proton: protoner[i], basePosition: p, currentPosition: { ...p }
+                }));
+                physicsState.current.charged = false;
                 physicsState.current.electrons = particles;
             }, []);
 
             useEffect(() => {
                 if (!containerRef.current) return;
-                const width = containerRef.current.clientWidth;
-                const height = containerRef.current.clientHeight;
+                const k = skala(containerRef.current.clientWidth, containerRef.current.clientHeight);
+                const width = containerRef.current.clientWidth / k;
+                const height = containerRef.current.clientHeight / k;
+                physicsState.current.scenW = width;
+                physicsState.current.scenH = height;
 
                 const floorY = height * (1 - FLOOR_Y_RATIO);
                 const canY = floorY - CAN_RADIUS;
@@ -434,13 +434,14 @@
             const handleInput = useCallback((clientX, clientY) => {
                 if (!canvasRef.current) return;
                 const rect = canvasRef.current.getBoundingClientRect();
-                const x = clientX - rect.left;
-                const y = clientY - rect.top;
+                const k = skala(rect.width, rect.height);
+                const x = (clientX - rect.left) / k;
+                const y = (clientY - rect.top) / k;
 
-                const floorY = rect.height * (1 - FLOOR_Y_RATIO);
+                const floorY = rect.height / k * (1 - FLOOR_Y_RATIO);
                 const maxRodY = floorY - ROD_HEIGHT/2;
 
-                physicsState.current.rodX = Math.max(ROD_WIDTH/2, Math.min(rect.width - ROD_WIDTH/2, x));
+                physicsState.current.rodX = Math.max(ROD_WIDTH/2, Math.min(rect.width / k - ROD_WIDTH/2, x));
                 physicsState.current.rodY = Math.max(ROD_HEIGHT/2, Math.min(maxRodY, y));
             }, []);
 
@@ -448,21 +449,40 @@
                 const canvas = canvasRef.current;
                 if (!canvas) return;
 
-                const onMouseMove = (e) => handleInput(e.clientX, e.clientY);
-                const onTouchMove = (e) => {
-                    e.preventDefault();
-                    handleInput(e.touches[0].clientX, e.touches[0].clientY);
+                // Staven följer med så länge knappen eller fingret hålls nere. Greppet
+                // behåller sitt läge på staven, så den hoppar inte när man tar tag i den.
+                let grepp = null;
+                const lokal = (e) => {
+                    const r = canvas.getBoundingClientRect(), k = skala(r.width, r.height);
+                    return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k, k };
                 };
-                const onMouseDown = (e) => handleInput(e.clientX, e.clientY);
+                const over = (p) => {
+                    const s = physicsState.current;
+                    return Math.abs(p.x - s.rodX) < ROD_WIDTH / 2 + 14 && Math.abs(p.y - s.rodY) < ROD_HEIGHT / 2 + 16;
+                };
+                const onDown = (e) => {
+                    const p = lokal(e), s = physicsState.current;
+                    if (!over(p)) return;
+                    grepp = { dx: (s.rodX - p.x) * p.k, dy: (s.rodY - p.y) * p.k };
+                    canvas.setPointerCapture(e.pointerId);
+                    canvas.style.cursor = 'grabbing';
+                };
+                const onMove = (e) => {
+                    if (grepp) handleInput(e.clientX + grepp.dx, e.clientY + grepp.dy);
+                    else canvas.style.cursor = over(lokal(e)) ? 'grab' : 'default';
+                };
+                const onUp = () => { grepp = null; canvas.style.cursor = 'grab'; };
 
-                canvas.addEventListener('mousemove', onMouseMove);
-                canvas.addEventListener('touchmove', onTouchMove, { passive: false });
-                canvas.addEventListener('mousedown', onMouseDown);
+                canvas.addEventListener('pointerdown', onDown);
+                canvas.addEventListener('pointermove', onMove);
+                canvas.addEventListener('pointerup', onUp);
+                canvas.addEventListener('pointercancel', onUp);
 
                 return () => {
-                    canvas.removeEventListener('mousemove', onMouseMove);
-                    canvas.removeEventListener('touchmove', onTouchMove);
-                    canvas.removeEventListener('mousedown', onMouseDown);
+                    canvas.removeEventListener('pointerdown', onDown);
+                    canvas.removeEventListener('pointermove', onMove);
+                    canvas.removeEventListener('pointerup', onUp);
+                    canvas.removeEventListener('pointercancel', onUp);
                 };
             }, [handleInput]);
 
@@ -475,7 +495,10 @@
                 let animationFrameId;
 
                 const render = (time) => {
-                    const { width, height } = canvas;
+                    const dpr = canvas.width / (canvas.clientWidth || canvas.width || 1)
+                        * skala(canvas.clientWidth, canvas.clientHeight);
+                    const width = canvas.width / dpr, height = canvas.height / dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                     const state = physicsState.current;
 
                     if (width === 0 || height === 0) {
@@ -512,7 +535,7 @@
                     const dirX = dist > 0 ? distVectorX / dist : 1;
                     const dirY = dist > 0 ? distVectorY / dist : 0;
 
-                    const inductionStrength = Math.min(30000 / (effDist * effDist), 1);
+                    const inductionStrength = Math.min(Math.pow(140 / effDist, 3), 1) * (state.charged ? 0.45 : 1);
 
                     state.electrons.forEach(p => {
                         const cos = Math.cos(state.canRotation);
@@ -539,8 +562,10 @@
                     state.electrons.forEach(p => {
                         const cos = Math.cos(state.canRotation);
                         const sin = Math.sin(state.canRotation);
-                        const pX = state.canX + (p.basePosition.x * cos - p.basePosition.y * sin);
-                        const pY = canY + (p.basePosition.x * sin + p.basePosition.y * cos);
+                        // Elektroner som har kommit från staven har ingen proton i burken
+                        const pr = p.proton;
+                        const pX = pr ? state.canX + (pr.x * cos - pr.y * sin) : 0;
+                        const pY = pr ? canY + (pr.x * sin + pr.y * cos) : 0;
 
                         const eX = state.canX + p.currentPosition.x;
                         const eY = canY + p.currentPosition.y;
@@ -551,7 +576,7 @@
                         const distP = Math.sqrt(distP2);
                         const dirPx = (state.rodX - pX) / distP;
 
-                        const forceProton = (ATTRACTION_STRENGTH / distP2) * dirPx;
+                        const forceProton = pr ? (ATTRACTION_STRENGTH / distP2) * dirPx : 0;
 
                         const deX = eX - state.rodX;
                         const deY = eY - rodY;
@@ -564,7 +589,10 @@
                         netForce += (forceProton + forceElectron);
                     });
 
-                    if (Math.abs(state.canV) < 2.0 && Math.abs(netForce) < STATIC_FRICTION_THRESHOLD) {
+                    // Efter kontakten är burken negativ, precis som staven. Då repelleras den.
+                    if (state.charged) netForce = Math.sign(state.canX - state.rodX) * 5e6 / (effDist * effDist);
+
+                    if (Math.abs(state.canV) < 2.0 && Math.abs(netForce) < (state.charged ? 40 : STATIC_FRICTION_THRESHOLD)) {
                         netForce = 0;
                         state.canV = 0;
                     }
@@ -572,7 +600,7 @@
                     const acceleration = netForce;
                     state.canV += acceleration * deltaTime;
 
-                    if (Math.abs(netForce) < STATIC_FRICTION_THRESHOLD * 2) {
+                    if (Math.abs(netForce) < (state.charged ? 60 : STATIC_FRICTION_THRESHOLD * 2)) {
                         state.canV *= DAMPING;
                     } else {
                         state.canV *= 0.998;
@@ -584,9 +612,15 @@
                     const minDist = ROD_WIDTH/2 + CAN_RADIUS;
 
                     if (collisionDist < minDist + 5 && collisionDist > 0) {
-                        if (onContactRef.current) {
-                            onContactRef.current();
-                            return;
+                        if (!state.charged) {
+                            state.charged = true;
+                            state.canV = 0;
+                            const nya = [[-10, -46], [-10, 46], [38, -30], [38, 30]];
+                            nya.forEach(([x, y], i) => state.electrons.push({
+                                id: 100 + i, proton: null, basePosition: { x, y },
+                                currentPosition: { x: -dirX * 45, y: -dirY * 45 + (i - 1.5) * 8 }
+                            }));
+                            if (onContactRef.current) onContactRef.current();
                         }
                         const pushX = (collisionDistX / collisionDist) * (minDist - collisionDist);
                         state.canX += pushX;
@@ -597,6 +631,9 @@
                     }
 
                     state.canX += state.canV * deltaTime;
+                    // Burken stannar mot scenens kanter
+                    if (state.canX < CAN_RADIUS + 2) { state.canX = CAN_RADIUS + 2; state.canV = Math.max(0, state.canV); }
+                    if (state.canX > width - CAN_RADIUS - 2) { state.canX = width - CAN_RADIUS - 2; state.canV = Math.min(0, state.canV); }
 
                     const dx = state.canV * deltaTime;
                     state.canRotation += dx / CAN_RADIUS;
@@ -613,8 +650,7 @@
                     ctx.lineWidth = 2;
                     ctx.stroke();
 
-                    // Ebonitstaven — ritad som i teorifigurerna (gul plaststav med
-                    // blå minustecken), med en mjuk bläckskugga mot papperet
+                    // Ebonitstaven: ebonit är ett svart, hårt gummi. Mjuk bläckskugga mot papperet.
                     const rx0 = state.rodX - ROD_WIDTH / 2;
                     const ry0 = rodY - ROD_HEIGHT / 2;
                     const rodPath = () => {
@@ -627,19 +663,21 @@
                     ctx.shadowOffsetY = 2;
                     ctx.shadowColor = 'rgba(15, 22, 32, 0.22)';
                     const rodGradient = ctx.createLinearGradient(0, ry0, 0, ry0 + ROD_HEIGHT);
-                    rodGradient.addColorStop(0, '#efe3a2');
-                    rodGradient.addColorStop(0.45, '#e3d384');
-                    rodGradient.addColorStop(1, '#cdbb62');
+                    rodGradient.addColorStop(0, '#4a505a');
+                    rodGradient.addColorStop(0.45, '#2b2f36');
+                    rodGradient.addColorStop(1, '#1b1e23');
                     ctx.fillStyle = rodGradient;
                     rodPath();
                     ctx.fill();
                     ctx.restore();
-                    ctx.strokeStyle = '#b6a64e';
+                    ctx.strokeStyle = '#0f1620';
                     ctx.lineWidth = 2;
                     rodPath();
                     ctx.stroke();
-                    for (let i = 1; i < 4; i++) {
-                        drawSign(ctx, rx0 + i * ROD_WIDTH / 4, rodY, false, 12, 2.6);
+                    // Fyra av stavens elektroner går över till burken vid kontakt
+                    const antal = state.charged ? 3 : 7;
+                    for (let i = 1; i <= antal; i++) {
+                        drawSign(ctx, rx0 + i * ROD_WIDTH / (antal + 1), rodY, false, 6.5);
                     }
 
                     // Aluminiumburken sedd från gaveln: ljus metall med bläckkant
@@ -676,17 +714,16 @@
                     ctx.ellipse(CAN_RADIUS * 0.45, 0, 9, 14, 0, 0, Math.PI * 2);
                     ctx.fill();
 
-                    // De fasta positiva laddningarna följer burkens rotation
-                    if (showChargesRef.current) {
-                        state.electrons.forEach(p => drawSign(ctx, p.basePosition.x, p.basePosition.y, true, 9, 2.2));
-                    }
                     ctx.restore();
 
-                    // De rörliga elektronerna ritas i burkens oroterade ram
+                    // Protonerna sitter fast och följer med när burken rullar, men
+                    // plustecknen ritas upprätt. Elektronerna rör sig fritt.
                     if (showChargesRef.current) {
                         ctx.save();
                         ctx.translate(state.canX, canY);
-                        state.electrons.forEach(p => drawSign(ctx, p.currentPosition.x, p.currentPosition.y, false, 11, 2.6));
+                        const co = Math.cos(state.canRotation), si = Math.sin(state.canRotation);
+                        state.electrons.forEach(({ proton: q }) => q && drawSign(ctx, q.x * co - q.y * si, q.x * si + q.y * co, true, 7));
+                        state.electrons.forEach(p => drawSign(ctx, p.currentPosition.x, p.currentPosition.y, false, 7));
                         ctx.restore();
                     }
 
@@ -703,14 +740,8 @@
             useEffect(() => {
                 const handleResize = () => {
                     if (containerRef.current && canvasRef.current) {
-                        const rect = containerRef.current.getBoundingClientRect();
-                        canvasRef.current.width = rect.width;
-                        canvasRef.current.height = rect.height;
-
-                        if (!Number.isFinite(physicsState.current.canX) || physicsState.current.canX > rect.width + 200 || physicsState.current.canX < -200) {
-                            physicsState.current.canX = rect.width * 0.75;
-                            physicsState.current.rodX = rect.width * 0.15;
-                        }
+                        anpassaScen(containerRef.current, canvasRef.current, physicsState.current,
+                            ['canX', 'rodX'], ['rodY']);
                     }
                 };
 
@@ -721,28 +752,12 @@
             }, []);
 
             return (
-                <div ref={containerRef} className="absolute inset-0 cursor-move">
+                <div ref={containerRef} className="absolute inset-0">
                     <canvas
                         ref={canvasRef}
                         className="block touch-none"
                         style={{ width: '100%', height: '100%' }}
                     />
-                </div>
-            );
-        };
-
-        const ContactOverlay = ({ onReset }) => {
-            return (
-                <div className="contact-overlay" onClick={onReset}>
-                    <div className="contact-banner" onClick={(e) => e.stopPropagation()}>
-                        <div className="flbl mb-2">Staven nuddade burken</div>
-                        <p className="text-sm mb-4" style={{ color: 'var(--lab-ink-soft)', lineHeight: 1.65 }}>
-                            Nu överförs elektroner från den negativt laddade staven till burken.
-                            Burken blir negativt laddad och är inte längre neutral. Eftersom både
-                            staven och burken nu är negativa repellerar de varandra.
-                        </p>
-                        <button className="btn-toggle active" onClick={onReset}>Börja om</button>
-                    </div>
                 </div>
             );
         };
@@ -839,8 +854,11 @@
 
             useEffect(() => {
                 if (!containerRef.current) return;
-                const width = containerRef.current.clientWidth;
-                const height = containerRef.current.clientHeight;
+                const k = skala(containerRef.current.clientWidth, containerRef.current.clientHeight);
+                const width = containerRef.current.clientWidth / k;
+                const height = containerRef.current.clientHeight / k;
+                physicsState.current.scenW = width;
+                physicsState.current.scenH = height;
 
                 physicsState.current.balloonX = width * 0.3;
                 physicsState.current.balloonY = height * 0.6;
@@ -852,7 +870,7 @@
                 physicsState.current.isDragging = false;
                 physicsState.current.isStuck = false;
                 physicsState.current.headX = width * 0.7;
-                physicsState.current.headY = height * 0.75;
+                physicsState.current.headY = height - HEAD_HEIGHT / 2 - 78;
                 physicsState.current.dipoles = initDipoles(width);
                 physicsState.current.electrons = initElectrons();
                 physicsState.current.hairStrands = initHairStrands();
@@ -862,8 +880,9 @@
             const handleInput = useCallback((clientX, clientY, isDown = false) => {
                 if (!canvasRef.current) return;
                 const rect = canvasRef.current.getBoundingClientRect();
-                const x = clientX - rect.left;
-                const y = clientY - rect.top;
+                const k = skala(rect.width, rect.height);
+                const x = (clientX - rect.left) / k;
+                const y = (clientY - rect.top) / k;
                 const state = physicsState.current;
 
                 const distToBalloon = Math.sqrt(
@@ -959,7 +978,10 @@
                 let animationFrameId;
 
                 const render = (time) => {
-                    const { width, height } = canvas;
+                    const dpr = canvas.width / (canvas.clientWidth || canvas.width || 1)
+                        * skala(canvas.clientWidth, canvas.clientHeight);
+                    const width = canvas.width / dpr, height = canvas.height / dpr;
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                     const state = physicsState.current;
 
                     if (width === 0 || height === 0) {
@@ -1044,8 +1066,8 @@
                         ctx.strokeStyle = 'rgba(15, 22, 32, 0.75)';
                         ctx.lineWidth = 1.4;
                         ctx.stroke();
-                        drawSign(ctx, dipoleWidth / 4, 0, true, 8, 2);
-                        drawSign(ctx, -dipoleWidth / 4, 0, false, 8, 2);
+                        drawSign(ctx, dipoleWidth / 4, 0, true, 5.5);
+                        drawSign(ctx, -dipoleWidth / 4, 0, false, 5.5);
                         ctx.restore();
                     });
 
@@ -1120,7 +1142,7 @@
                     ctx.fill();
 
                     // Eye highlights
-                    ctx.fillStyle = '#0f1620';
+                    ctx.fillStyle = '#ffffff';
                     ctx.beginPath();
                     ctx.arc(-17, -12, 2, 0, Math.PI * 2);
                     ctx.fill();
@@ -1180,7 +1202,7 @@
                             const radius = HEAD_HEIGHT / 2 + 15;
                             const x = Math.sin(arcAngle) * radius;
                             const y = -Math.cos(arcAngle) * radius;
-                            drawSign(ctx, x, y, true, 11, 2.6);
+                            drawSign(ctx, x, y, true, 7);
                         }
                         ctx.shadowBlur = 0;
                     }
@@ -1238,7 +1260,7 @@
                             const x = Math.cos(angle) * electronRadius;
                             const y = Math.sin(angle) * electronRadius;
 
-                            drawSign(ctx, x, y, false, 11, 2.6);
+                            drawSign(ctx, x, y, false, 7);
                         }
                         ctx.shadowBlur = 0;
                     }
@@ -1271,9 +1293,9 @@
             useEffect(() => {
                 const handleResize = () => {
                     if (containerRef.current && canvasRef.current) {
-                        const rect = containerRef.current.getBoundingClientRect();
-                        canvasRef.current.width = rect.width;
-                        canvasRef.current.height = rect.height;
+                        anpassaScen(containerRef.current, canvasRef.current, physicsState.current,
+                            ['balloonX', 'headX'], ['balloonY']);
+                        physicsState.current.headY = physicsState.current.scenH - HEAD_HEIGHT / 2 - 78;
                     }
                 };
 
@@ -1308,17 +1330,17 @@
 
         const TEXTER = {
             ledare: {
-                gor: 'Dra ebonitstaven mot burken och se hur burken börjar rulla efter staven. Nuddar staven burken hoppar elektroner över till burken, och då stöts burken i stället bort.',
+                gor: 'Dra den laddade staven mot burken utan att röra den. Burken börjar rulla. Kan du få den att rulla över hela bänken? Prova sedan att nudda burken med staven. Vad händer då?',
                 kort: [
-                    { titel: 'Ebonitstav', text: 'Negativt laddad efter att ha gnidits mot päls. De negativa laddningarna repellerar elektronerna i burken.' },
-                    { titel: 'Influens i ledare', text: 'Elektronerna i burken flyttar sig fritt bort från staven. Sidan närmast staven blir positiv och attraheras av staven.' },
+                    { titel: 'Ebonitstav', text: 'Ebonit är ett svart, hårt gummi. Staven har gnidits med päls och fått för många elektroner. Den är negativ.' },
+                    { titel: 'Influens i ledare', text: 'Elektronerna i burken stöts bort från staven. Sidan närmast staven blir positiv och attraheras. Den andra sidan repelleras, men den är längre bort, så den kraften är mindre.' },
                 ],
             },
             isolator: {
-                gor: 'Gnugga ballongen mot håret så att den laddas, och dra den sedan upp mot taket. Dipolerna i taket vrider sig och ballongen fastnar.',
+                gor: 'Gnugga ballongen mot håret några gånger så att den laddas. Dra den sedan upp till taket och släpp. Vad händer med molekylerna i taket?',
                 kort: [
-                    { titel: 'Laddad ballong', text: 'När ballongen gnuggas mot hår överförs elektroner till ballongen, som blir negativt laddad.' },
-                    { titel: 'Influens i isolator', text: 'I en isolator kan elektroner inte röra sig fritt. I stället vrids dipolerna så att deras positiva ändar pekar mot ballongen.' },
+                    { titel: 'Laddad ballong', text: 'Elektroner flyttar från håret till ballongen. Ballongen blir negativ och håret blir lika mycket positivt.' },
+                    { titel: 'Influens i isolator', text: 'I en isolator kan elektronerna inte flytta sig genom hela materialet. Men molekylerna är dipoler, med en positiv och en negativ ände. De positiva ändarna vänds mot ballongen och attraheras.' },
                 ],
             },
         };
@@ -1346,7 +1368,7 @@
             };
 
             const hint = mode === 'ledare'
-                ? (showContact ? 'Klicka på Börja om för att göra om försöket.' : 'Flytta staven med musen eller fingret.')
+                ? (showContact ? 'Elektroner gick över från staven till burken. Nu är båda negativa och repellerar varandra.' : 'Dra staven mot burken.')
                 : isolatorHint;
             const t = TEXTER[mode];
 
@@ -1403,7 +1425,7 @@
                 <div className="min-h-screen dark-container px-4 md:px-8 pb-12">
                     <div className="max-w-6xl mx-auto pt-6">
                         <div className="breadcrumb mb-4" style={{ fontSize: 13 }}>
-                            <a href="index.html">Hem</a> / <a href="katalog.html#fy1">Fysik nivå 1</a> / Elektrisk influens
+                            <a href="index.html">Hem</a> / <a href="katalog.html?id=fy1-7.1">Fysik nivå 1</a> / Elektrisk influens
                         </div>
                         <div className="intro-head">
                             <h1 className="text-3xl md:text-4xl font-black tracking-tight" style={{ color: 'var(--lab-ink)' }}>Elektrisk influens</h1>
@@ -1417,13 +1439,10 @@
                             </div>
                         </div>
                         <p className="mt-2 mb-5" style={{ color: 'var(--lab-ink-soft)', maxWidth: 820 }}>
-                            Ett laddat föremål kan dra till sig ett neutralt föremål utan att röra det.
-                            Laddningarna i det neutrala föremålet omfördelas, och det kallas <strong>influens</strong>.
-                            I en <strong>ledare</strong>, som aluminiumburken, rör sig elektronerna fritt: de stöts
-                            bort från den negativa ebonitstaven, burkens närmaste sida blir positiv och burken
-                            rullar mot staven. I en <strong>isolator</strong>, som taket ballongen fastnar på, sitter
-                            elektronerna fast, men molekylernas <strong>dipoler</strong> vrider sig så att de
-                            positiva ändarna vänds mot ballongen.
+                            Ett laddat föremål kan dra till sig ett neutralt föremål utan att röra det. Det beror
+                            på att laddningarna i det neutrala föremålet flyttar sig. Det kallas <strong>influens</strong>.
+                            Prova med en burk av aluminium, som är en <strong>ledare</strong>, och med ett tak, som är
+                            en <strong>isolator</strong>.
                         </p>
 
                         <main className="flex flex-col lg:flex-row gap-6">
@@ -1432,9 +1451,8 @@
                                 <div className="scene-wrap" data-theme="ljusPapper" ref={sceneWrapRef}>
                                     {mode === 'ledare'
                                         ? <LedareCanvas showCharges={showCharges} resetSignal={resetSignal}
-                                                        onContact={showContact ? null : handleContact} />
+                                                        onContact={handleContact} />
                                         : <IsolatorCanvas resetSignal={resetSignal} onHint={setIsolatorHint} />}
-                                    {mode === 'ledare' && showContact && <ContactOverlay onReset={reset} />}
 
                                     <div className="scene-hint">{hint}</div>
                                     {sceneToggles()}

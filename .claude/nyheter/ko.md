@@ -18,8 +18,11 @@ Format per post:
 - **Ljus ser en atom utan att belysa den: Rydbergpolaritoner läser av en atoms tillstånd över 100 gånger snabbare (MIT, Vuletić, Tsesses m.fl.)** — kvantfysik/optik. Physical Review X (23 december 2026), DOI 10.1103/bm5h-5jpx, ”Controlling Rydberg Atom-Polariton Interactions: From Exceptional Points to Fast Readout”. PRX är öppen; originalet ej läst än. Källa (Phys.org 2026-12-23): https://phys.org/news/2026-12-physicists-atom-illuminating.html
   (tillagd 2026-12-24)
 
-- **En detektor som missar nästan hälften av fotonerna räcker för att visa kvantmekanikens spöklika korrelationer (Bells olikhet utan detektionskryphål)** — kvantfysik. Originalet ej kontrollerat. Källa (Phys.org 2026-12-23): https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html
-  (tillagd 2026-12-24)
+- **Physics World 2026 Breakthrough of the Year: byggarna av de första kärnklockorna (torium-229)** — kärnfysik/metrologi; OBS kärnklockan redan publicerad 2026-10-08 och kärnfysik 2026-12-22, bara som eventuell årskrönika. Källa (Physics World 2026-12-17): https://physicsworld.com/a/builders-of-the-first-nuclear-clocks-share-the-physics-world-2026-breakthrough-of-the-year/
+  (tillagd 2026-12-25)
+
+- **Robotsimmare visar styrkor och svagheter i simuleringar av strömning (Phys.org 2026-12-24)** — strömningslära; OBS strömningslära 2026-12-14 och 2026-12-09, vänta. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-robotic-reveals-strengths-limitations-fluid.html
+  (tillagd 2026-12-25)
 
 - **Romans koronagraf dämpar stjärnljuset mer än tio miljoner gånger (NASA)** — astronomi/optik; OBS astronomi 2026-12-23 och Roman 2026-12-12. Källa: https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html
   (tillagd 2026-12-24)

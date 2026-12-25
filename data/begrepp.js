@@ -6065,6 +6065,30 @@ window.BEGREPP = [
       { type: 'p', html: 'Gömböcens form påminner om skalet hos vissa sköldpaddor, som kan vända sig när de hamnat på rygg. I Budapest står en gömböc som stor staty.' }
     ]
   },
+  {
+    id: 'epr-styrning',
+    term: 'EPR-styrning',
+    former: ['epr-styrning', 'epr-styrningen', 'kvantstyrning', 'kvantstyrningen', 'styrningstest', 'styrningstestet', 'styrningstester'],
+    kort: 'När två partiklar är sammanflätade kan den som mäter på den ena påverka vilka tillstånd den andra hamnar i, på ett sätt som inte går att förklara med att partiklarna haft bestämda egenskaper från början. Det kan visas med ett test där bara den ena parten behöver lita på sin egen mätutrustning.',
+    relaterade: ['kvantsammanflatning', 'bells-olikhet', 'detektionskryphal', 'polarisation'],
+    body: [
+      { type: 'p', html: 'Tänk dig två fotoner som skapats tillsammans och är sammanflätade. Alice får den ena och Bob den andra. Alice kan välja mellan olika sätt att mäta sin foton, till exempel olika riktningar för polarisationen. Beroende på vilket sätt hon väljer hamnar Bobs foton i olika uppsättningar av tillstånd. Det kallas styrning: Alice styr, på avstånd, vilka tillstånd Bobs foton kan befinna sig i.' },
+      { type: 'p', html: 'Alice kan ändå inte skicka meddelanden till Bob på det här sättet. Tittar Bob bara på sina egna mätresultat ser de likadana ut, vad Alice än gör. Först när de två jämför sina listor efteråt syns det att resultaten hänger ihop på ett sätt som ingen förklaring med vanliga, förutbestämda egenskaper kan ge. Ordet styrning kommer från Erwin Schrödinger, som använde det 1935 i ett svar på Einstein, Podolsky och Rosens berömda artikel om sammanflätade partiklar. Därav namnet EPR-styrning.' },
+      { type: 'p', html: 'Det praktiska med ett styrningstest är att bara Bob behöver lita på sin utrustning. Klarar resultaten testet vet han att fotonerna verkligen var sammanflätade, även om Alice skulle försöka lura honom. Det gör styrning användbar när man vill dela hemliga krypteringsnycklar eller ta fram äkta slumptal med någon vars utrustning man inte kan kontrollera, till exempel på en satellit.' }
+    ]
+  },
+  {
+    id: 'detektionskryphal',
+    term: 'Detektionskryphål',
+    former: ['detektionskryphålet', 'detektionskryphål', 'detektionskryphålen'],
+    kort: 'Möjligheten att resultatet i ett kvanttest beror på att bara en del av partiklarna registreras. De som missas kan ha fallit bort på ett sätt som får resultatet att se kvantmekaniskt ut, genom fusk eller av naturliga skäl. Kryphålet stängs med detektorer som fångar tillräckligt stor andel av partiklarna.',
+    relaterade: ['epr-styrning', 'bells-olikhet', 'kvantsammanflatning'],
+    body: [
+      { type: 'p', html: 'Inga detektorer är perfekta. När man skickar fotoner genom fibrer, linser och stråldelare försvinner en del på vägen, och en del detektorer reagerar inte på alla fotoner som träffar dem. I de flesta försök är det bara ett irritationsmoment. Men i tester som ska bevisa att två partiklar är sammanflätade blir det ett allvarligt problem.' },
+      { type: 'p', html: 'Tänk dig någon som vill lura ett sådant test. Hon får säga ”jag missade fotonen” när hon vill. Då kan hon i förväg gissa vilken mätning hon kommer att bli ombedd att göra, och bara rapportera ett resultat när gissningen var rätt. Resten skyller hon på detektorn. De resultat som blir kvar kan då se ut precis som om partiklarna vore sammanflätade, fast de inte är det. Det kallas detektionskryphålet, eftersom fusket gömmer sig i de missade partiklarna.' },
+      { type: 'p', html: 'För att stänga kryphålet måste detektorerna fånga en tillräckligt stor andel av partiklarna, så stor att fusk med gissningar inte längre går ihop. Hur stor andelen måste vara beror på testet. I ett styrningstest, där bara den ena parten inte är betrodd, går gränsen vid hälften av partiklarna när den parten har två mätningar att välja mellan, eftersom en gissning blir rätt ungefär varannan gång. I det enklaste belltestet, där ingen är betrodd, krävs mer än två tredjedelar. Försök med supraledande detektorer, som kan fånga över nio av tio fotoner, har gjort det möjligt att stänga kryphålet.' }
+    ]
+  },
 ];
 
 

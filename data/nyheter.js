@@ -107,6 +107,76 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-26-detektorn-som-missar-varannan-foton",
+    date: "2026-12-26",
+    title: "En enda detektor som missar nästan varannan foton räcker för ett fuskfritt kvanttest",
+    deck: "Fysiker vid Griffith University i Australien har påvisat EPR-styrning, en av kvantmekanikens märkligaste effekter, utan att lita på den ena partens utrustning. Det räckte med en enda detektor, och den parten registrerade bara drygt hälften av fotonerna. Med två mätinställningar och en detektionseffektivitet på 50 procent eller lägre går det inte, hur försöket än byggs.",
+    category: "Kvantfysik",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-26-detektorn-som-missar-varannan-foton.jpg",
+    imageAlt: "Ett litet chip format som ett nyckelhål ligger på en vit, mjuk yta. Den runda delen är grön med en gyllene cirkel i mitten, och från den löper ett gyllene skaft med två smala gröna linjer.",
+    imageCredit: "Foto: National Institute of Standards and Technology (NIST), allmän egendom, via Wikimedia Commons. Utsnitt. Chipet bär en supraledande nanotrådsdetektor för enstaka fotoner, samma sorts detektor som i försöket, men bilden är från 2014 och visar inte studiens egen detektor.",
+    tags: ["kvantfysik", "epr-styrning", "kvantsammanflätning", "fotoner", "polarisation", "detektionskryphålet", "belltest", "kvantkommunikation"],
+    sources: [
+      { name: "Phys.org: Detector that misses almost half its photons is all it takes to prove quantum spookiness (pressmeddelande från Griffith University, 23 december 2026)", url: "https://phys.org/news/2026-12-detector-photons-quantum-spookiness.html" },
+      { name: "arXiv: förtrycket arXiv:2601.03817 i fulltext (Detection-loophole-free nonlocality in the simplest scenario)", url: "https://arxiv.org/abs/2601.03817" },
+      { name: "Newton: den publicerade studien (öppen, CC BY 4.0)", url: "https://doi.org/10.1016/j.newton.2026.100773" }
+    ],
+    research: {
+      citation: "N. T. Raveendranath, T. J. Baker, E. Polino, M. Haddara, L. K. Shalm, V. B. Verma, G. J. Pryde, S. Slussarenko, H. M. Wiseman och N. Tischler, ”The simplest detection-loophole-free quantum steering”, Newton (december 2026), artikel 100773, DOI 10.1016/j.newton.2026.100773. Förtrycket heter ”Detection-loophole-free nonlocality in the simplest scenario”, arXiv:2601.03817 (7 januari 2026).",
+      url: "https://doi.org/10.1016/j.newton.2026.100773"
+    },
+    larare: {
+      moment: [
+        { label: "Fotoelektrisk effekt", href: "katalog.html?id=fy2-4.5" },
+        { label: "Våg-partikeldualitet och de Broglies hypotes", href: "katalog.html?id=fy2-4.6" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "I försöket omvandlades fotoner med våglängden 775 nm till par av fotoner med våglängden 1 550 nm. Beräkna energin i elektronvolt för en foton av varje slag och visa att energin bevaras när en foton blir två.",
+        "En fuskande Alice gissar i förväg vilken av sina mätinställningar hon kommer att bli ombedd att använda, och säger att fotonen försvann när hon gissat fel. Hur stor andel av fotonerna verkar hon då fånga om hon har två inställningar? Tre? Varför måste Alice alltså registrera en större andel än så för att testet ska bli fuskfritt?",
+        "Alices val av mätning påverkar vilka tillstånd Bobs foton hamnar i. Förklara varför hon ändå inte kan skicka ett meddelande till Bob på det sättet, och vad Bob måste göra för att upptäcka sambandet."
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Ett mätinstrument som tappar bort nästan varannan foton låter som ett dåligt mätinstrument. Ändå var det precis vad som behövdes när fysiker vid Griffith University i Brisbane i Australien, tillsammans med kollegor vid NIST i USA och Nanyang Technological University i Singapore, gjorde vad de beskriver som det enklaste möjliga fuskfria testet av så kallad EPR-styrning. Den ena parten hade en enda detektor och registrerade bara 51,6&nbsp;procent av fotonerna, räknat med allt som gick förlorat på vägen och med en osäkerhet på 0,4&nbsp;procentenheter. Det räckte. Studien är publicerad i den granskade tidskriften <em>Newton</em>. Siffrorna här kommer från forskarnas förtryck på arXiv, som är samma arbete under en annan titel.' },
+
+      { type: 'h2', text: 'Einsteins spöklika verkan' },
+      { type: 'p', html: 'År 1935 publicerade Albert Einstein, Boris Podolsky och Nathan Rosen en artikel som skulle visa att kvantmekaniken är ofullständig. Två partiklar som har växelverkat kan hamna i ett sammanflätat tillstånd, där mätresultaten på den ena hänger ihop med resultaten på den andra, hur långt isär de än är. Samma år svarade Erwin Schrödinger. Han påpekade att den som mäter på den ena partikeln då påverkar vilket tillstånd den andra partikeln hamnar i, och han kallade det styrning. I dag heter fenomenet EPR-styrning, efter de tre författarnas initialer.' },
+      { type: 'p', html: 'Tänk dig två personer, Alice och Bob, som får var sin foton ur ett sammanflätat par. Alice väljer hur hon mäter sin foton. Beroende på valet hamnar Bobs foton i olika uppsättningar av tillstånd, på ett sätt som ingen klassisk förklaring kan efterlikna. Alice kan ändå inte skicka något meddelande till Bob på det sättet. Tittar Bob bara på sina egna resultat ser de likadana ut vad Alice än väljer, och sambandet syns först när de jämför sina listor efteråt.' },
+
+      { type: 'h2', text: 'Ett test där bara den ena litar på sig själv' },
+      { type: 'p', html: 'Det som gör styrning användbart är att testet bara kräver förtroende åt ena hållet. Bob litar på sin egen utrustning, men inte på Alice eller hennes apparater. Klarar mätresultaten testet vet han ändå att fotonerna verkligen var sammanflätade. I ett belltest, den sortens försök som gav Nobelpriset i fysik 2022, behöver ingen utrustning alls vara betrodd, inte ens den egna, och det ställer högre krav på försöket. Styrning är alltså en mellanform mellan ett test där båda parterna litar på sin utrustning och ett belltest.' },
+
+      { type: 'h2', text: 'Kryphålet i de försvunna fotonerna' },
+      { type: 'p', html: 'Problemet är att fotoner försvinner på vägen: i fibrer, i linser och i detektorer som inte reagerar. Om Alice får säga ”jag missade fotonen” när det passar henne kan en oärlig Alice fuska. Hon kan skicka Bob vanliga, icke sammanflätade fotoner och i förväg gissa vilken av sina två mätningar hon kommer att bli ombedd att göra. Har hon gissat rätt rapporterar hon ett utslag som passar Bobs foton, och har hon gissat fel säger hon att fotonen försvann. Med två mätningar gissar hon rätt ungefär varannan gång, och utåt ser det ut som en detektor som fångar hälften av fotonerna. Fysikerna kallar det detektionskryphålet.' },
+      { type: 'p', html: 'Därför måste Alice registrera mer än hälften av fotonerna för att fusket ska bli omöjligt. Gränsen är generell: med $X$ mätinställningar hos Alice ligger den på andelen $\\dfrac{1}{X}$, och vid eller under den går styrning inte att påvisa, hur försöket än byggs. Det var känt sedan tidigare. Det nya är att man kan komma godtyckligt nära gränsen med det allra enklaste försöket, och med en enda detektor hos Alice.' },
+      { type: 'quote', html: 'För att bevisa styrning på ett strikt sätt kan Bob inte ta Alices utrustning på förtroende. Det skapar en svaghet som kallas detektionskryphålet. En oärlig Alice skulle kunna fejka sambanden genom att bara rapportera de resultat som passar henne och låtsas att hon tappade fotonen annars.', cite: 'Nandana Thuranalloor Raveendranath, studiens försteförfattare, i Griffith Universitys pressmeddelande' },
+
+      { type: 'h2', text: 'Tolv möjliga mönster och en enda detektor' },
+      { type: 'p', html: 'Redan 2012 räknade forskare vid bland annat Griffith ut det enklaste tänkbara styrningstestet. Alice väljer mellan två mätningar med två möjliga utfall var, och Bob gör en enda mätning med tre möjliga utfall. Det ger 2&nbsp;·&nbsp;2&nbsp;·&nbsp;3&nbsp;=&nbsp;12 möjliga mönster av utslag. Försöket då räknade bara med de fotoner som faktiskt registrerades, så en fuskande Alice hade kunnat lura det. Tidigare fuskfria styrningsförsök med fotoner har haft två detektorer hos Alice och ett extra utfall för när ingen av dem klickar, och då blir det fler möjliga mönster.' },
+      { type: 'p', html: 'Den nya studien visar att det inte behövs. Alice klarar sig med en enda detektor som antingen klickar eller inte, och ett uteblivet klick räknas som ett av hennes två utfall. Så länge Alice registrerar mer än hälften av fotonerna går styrning att påvisa med samma tolv mönster. Ett oväntat resultat är att Alices två mätningar ska vara nästan likadana när detektorn är dålig, fast man brukar tänka att styrningen blir starkast när mätningarna är så olika som möjligt.' },
+      { type: 'p', html: 'Forskarna visar också att gränsen på 50&nbsp;procent gäller hur svag sammanflätningen än är, så länge den finns och tillståndet är rent, alltså helt fritt från brus. Där skiljer sig styrning från det enklaste belltestet med en detektor hos varje part. Där krävs mer än två tredjedelar, och den gränsen går bara att närma sig med tillstånd som knappt är sammanflätade. Med fullt sammanflätade fotoner krävs omkring 83&nbsp;procent.' },
+
+      { type: 'image', src: 'nyheter/bilder/2026-12-26-detektorn-som-missar-varannan-foton-2.jpg', alt: 'Färglagd mikroskopbild av ett tätt mönster av smala, parallella lodräta linjer mellan två breda, rosa fält.', caption: 'En supraledande nanotrådsdetektor i mikroskop. De lodräta linjerna är nanotråden, som slingrar sig fram och tillbaka över ytan där fotonerna ska träffa. Bilden visar en annan detektor än den i försöket.', credit: 'Bild: Baek/NIST (allmän egendom), via Wikimedia Commons. Färglagd av NIST, skalstrecket bortbeskuret.' },
+
+      { type: 'h2', text: 'Försöket i laboratoriet' },
+      { type: 'p', html: 'I försöket lyste en laser med våglängden 775&nbsp;nanometer in i en kristall där en foton ibland omvandlas till två, som här fick hälften av energin var. Våglängden blir då dubbelt så lång, 1&nbsp;550&nbsp;nanometer, samma som i fiberoptiska nät. Paren var sammanflätade i polarisationen, och tillståndet stämde till 99,5&nbsp;procent med ett fullt sammanflätat tillstånd. Alice valde mätning genom att vrida en optisk platta som ändrar ljusets polarisation, och bakom den satt en polariserande stråldelare och en enda supraledande nanotrådsdetektor. Bob sorterade sina fotoner i tre utgångar.' },
+      { type: 'p', html: 'Sedan sänkte forskarna Alices detektionseffektivitet steg för steg, genom att utnyttja att detektorns känslighet beror på ljusets polarisation. Effektiviteten omfattar allt som gick förlorat på Alices sida, inte bara detektorn. Även vid 51,6&nbsp;procent låg resultaten utanför vad en fuskande Alice kan åstadkomma, med en marginal på mer än 21 standardavvikelser. Varje mätning upprepades tio gånger för att bestämma osäkerheten. Försöket täpper till detektionskryphålet. Det gjordes i ett laboratorium, och studien gör inga anspråk på att stänga andra kryphål, till exempel att mätningarna ska ske så långt isär att ingen ljussignal hinner gå mellan dem.' },
+
+      { type: 'h2', text: 'Enklare utrustning för kvantlänkar' },
+      { type: 'p', html: 'EPR-styrning är grunden för metoder där två parter delar en hemlig krypteringsnyckel eller tar fram äkta slumptal, även när den ena partens utrustning inte går att kontrollera. Att Alice bara behöver en detektor, som dessutom får missa nästan hälften av fotonerna, gör att hennes del kan bli mindre, enklare och billigare. Forskarna nämner en avlägsen station, en satellit eller utrustning i någon annans lokaler.' },
+      { type: 'quote', html: 'Vi har hittat det verkliga minimum för ett fuskfritt styrningstest. Det gör testet praktiskt överallt där ett labb man litar på behöver kopplas till utrustning som det inte kan inspektera.', cite: 'Nora Tischler, fysiker vid Griffith University och handledare för projektet, i universitetets pressmeddelande' },
+      { type: 'p', html: 'Nästa steg är att undersöka om metoden håller i större kvantnätverk med fler parter.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'En fotons energi är $E = \\dfrac{h \\cdot c}{\\lambda}$. När en foton med våglängden 775&nbsp;nm omvandlas till två fotoner med lika mycket energi får var och en halva energin och alltså dubbla våglängden, 1&nbsp;550&nbsp;nm.',
+        'Det var också Schrödinger som 1935 myntade ordet sammanflätning, på tyska <em>Verschränkung</em>.',
+        'Gränsen för det enklaste belltestet med fullt sammanflätade fotoner är $2 \\cdot (\\sqrt{2} - 1) \\approx 0{,}83$, alltså omkring 83&nbsp;procent av fotonerna.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-25-den-ensamma-stoten-i-xenonet",
     date: "2026-12-25",
     title: "En ensam stöt i sju ton flytande xenon kan vara ett spår av mörk materia, men det räcker inte för en upptäckt",

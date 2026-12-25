@@ -53931,7 +53931,8 @@ Strömmen är lika stor genom båda resistorerna, eftersom de sitter i serie.
         {
             level: 3,
             question: `Två resistorer ger tillsammans ersättningsresistansen $40\\ \\mathrm{\\Omega}$ när de seriekopplas, men bara $7{,}5\\ \\mathrm{\\Omega}$ när de parallellkopplas. Hur stora är de två resistanserna? Ange båda värdena i Ω.`,
-            answer: { values: [10, 30], unit: 'Ω' },
+            answer: { value: 30, unit: 'Ω' },
+            delsvar: [{ values: [10, 30], unit: 'Ω' }],
             solution: `Vi kallar resistanserna $R_1$ och $R_2$.
 
 **Seriekopplingen** ger
@@ -104329,7 +104330,7 @@ Alla stjärnans mörka linjer är nu förklarade.
         {
             level: 2,
             question: `Vätets fyra synliga spektrallinjer har våglängderna $410$, $434$, $486$ och $656\\ \\mathrm{nm}$. Ljuset från ett rör med lysande vätgas skickas genom ett gitter med 800 spalter per millimeter. En elev vrider en spektrometer runt gittret och kan mäta i alla riktningar framåt, på ena sidan om centralmax. I första ordningen ser hon alla fyra linjerna.<br>a) Vilka av linjerna ser hon i andra ordningen? Svara med våglängderna.<br>b) Vilka av linjerna ser hon i tredje ordningen? Svara med våglängderna.<br>c) Finns det någon fjärde ordning?`,
-            answer: { values: [410, 434, 486], unit: 'nm' },
+            answer: { value: 410, unit: 'nm' },
             delsvar: [
                 { del: 'a', values: [410, 434, 486], unit: 'nm', etikett: 'linjer i andra ordningen' },
                 { del: 'b', values: [410], unit: 'nm', etikett: 'linjer i tredje ordningen' },
@@ -224144,7 +224145,7 @@ $$
 s_6 = \\frac{486\\left(\\left(\\frac{1}{3}\\right)^6 - 1\\right)}{\\frac{1}{3} - 1}
 $$
 
-I täljaren är $\\left(\\frac{1}{3}\\right)^6 = \\frac{1}{729}$. Vi multiplicerar in 486, och $\\dfrac{486}{729}$ kan förkortas med 243 till $\\dfrac{2}{3}$. Nämnaren är $\\dfrac{1}{3} - 1 = -\\dfrac{2}{3}$:
+I täljaren är $\\left(\\frac{1}{3}\\right)^6 = \\dfrac{1}{729}$. Vi multiplicerar in 486, och $\\dfrac{486}{729}$ kan förkortas med 243 till $\\dfrac{2}{3}$. Nämnaren är $\\dfrac{1}{3} - 1 = -\\dfrac{2}{3}$:
 
 $$
 s_6 = \\frac{\\frac{2}{3} - 486}{-\\frac{2}{3}}

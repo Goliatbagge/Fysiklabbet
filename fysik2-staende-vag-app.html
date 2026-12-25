@@ -712,7 +712,7 @@
                     {/* Bukarnas utslag över tid: visar hur svängningen växer, svävar och dör ut */}
                     {show.tid && (
                         <g>
-                            <text x={TX0} y={TY - TH - 9} fontSize={smal ? 26 : 15} fill={COL.grå}>{tr('Utslaget de senaste 10 sekunderna')}</text>
+                            <text x={TX0} y={TY - TH - 9} fontSize={smal ? 26 : 15} fill={COL.grå}>{tr('Utslaget de senaste 10 sekunderna')}</text>
                             <rect x={TX0} y={TY - TH - 2} width={TX1 - TX0} height={2 * TH + 4} rx="4" fill="#fffdf8" stroke="#8a8f98" strokeWidth="1" />
                             <polygon ref={tidRef} fill={COL.buk} fillOpacity="0.35" stroke={COL.buk} strokeWidth="1.4" strokeLinejoin="round" />
                         </g>
@@ -873,7 +873,7 @@
                             {kort('Bara vissa frekvenser', <span>Vibratorns våg reflekteras vid trissan. Den går fram och tillbaka många gånger. När ett helt antal halva våglängder ryms på snöret förstärker varje varv det förra, och då växer en stor stående våg fram. Vid andra frekvenser släcker vågorna ut varandra. Därför blir övertonernas frekvenser 2, 3, 4, … gånger grundtonens frekvens.</span>)}
                             {kort('Kortare snöre', <span>Ett kortare snöre ger kortare våglängd. Utbredningshastigheten ändras inte. Enligt <em>v</em> = <em>f</em> · <em>λ</em> måste frekvensen då bli högre. Det är så gitarristen får en ljusare ton.</span>)}
                             {kort('Tyngre vikt', <span>En tyngre vikt spänner snöret hårdare. Då ökar utbredningshastigheten, och alla toner får högre frekvens. Prova med fyra gånger så stor massa: hastigheten blir dubbelt så stor.</span>)}
-                            {kort('Svävning', <span>Välj en frekvens som ligger strax intill en ton. Då växer och krymper utslaget om vartannat. Skillnaden mellan frekvenserna avgör hur ofta: skiljer de sig med 0,5 Hz växer utslaget 0,5 gånger per sekund, alltså en gång varannan sekund. Ju närmare tonen man kommer, desto långsammare går det.</span>)}
+                            {kort('Svävning', <span>Välj en frekvens som ligger strax intill en ton. Då växer och krymper utslaget om vartannat. Skillnaden mellan frekvenserna avgör hur ofta: skiljer de sig med 0,5 Hz växer utslaget 0,5 gånger per sekund, alltså en gång varannan sekund. Ju närmare tonen man kommer, desto långsammare går det.</span>)}
                             {kort('Vad hör man?', <span>Slå på ljudet och ändra frekvensen. Tonen kommer mest från vibratorn och har samma frekvens som svängningen. Under cirka 20 Hz är grundtonen för låg för örat. När en stående våg växer fram far snöret snabbt genom luften, och då hörs det svischa. Ljudet är uträknat, inte inspelat.</span>)}
                         </div>
                     </div>

@@ -527,3 +527,11 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   Ta en egen skärmdump av sidan med några slumpade uppgifter (valpanelen
   till vänster syns). Länka med `?amne=matematik` eller utan parameter, inte
   till en adress med `&u=`. Bocka av här när brevet är skrivet.
+
+- **Fysiken har fått en stor genomgång (publicerad 2026-12-25).**
+  Alla avsnitt i Fysik nivå 1 och 2 är genomlästa, med nya figurer, exempel med
+  pennlösning och fler övningar. Lyft gärna två eller tre av de nya
+  simuleringarna: `katalog.html?id=fy1-7.14&block=minisim-1` (Millikans försök),
+  `katalog.html?id=fy1-9.6&block=minisim-1` (bygg partiklar av kvarkar) och
+  `fysik2-staende-vag-app.html` (omgjord, med ljud och svävning). Bocka av här
+  när brevet är skrivet.

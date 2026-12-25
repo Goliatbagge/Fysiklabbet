@@ -52339,8 +52339,8 @@
     y += adv + 3.0 * F;
     K.tk([
       [['Nu är det bara avståndet som']],
-      [['skyddar. Hur många gånger mindre']],
-      [['måste dosen bli?']]
+      [['skyddar. Hur många gånger för']],
+      [['stor är dosen?']]
     ]);
     T.str('b)', padL, y);
     T.pause(300);

@@ -1,0 +1,30 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-25) ===
+03:15:06  [idag] Dagens nyhet finns (förberedd i går).
+03:15:06  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-25) ===
+03:20:03  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:30:07  [idag] Artikeln för 2026-12-26 är skriven, granskad och committad på grenen `nyhetsjobb` (86508006). Jag har inte pushat och inte skickat något mejl.
+03:30:07  [idag] 
+03:30:07  [idag] **Artikeln:** ”En enda detektor som missar nästan varannan foton räcker för ett fuskfritt kvanttest” (Kvantfysik, id `2026-12-26-detektorn-som-missar-varannan-foton`).
+03:30:07  [idag] - Den handlar om en studie från Griffith University, NIST och Nanyang Technological University, publicerad i den granskade tidskriften *Newton*. Forskarna påvisade EPR-styrning, där Alices mätning på sin foton styr vilka tillstånd Bobs foton kan hamna i, utan att Bob behöver lita på Alices utrustning. Alice hade en enda detektor och registrerade bara 51,6 % av fotonerna. Med två mätinställningar går det inte vid 50 % eller lägre.
+03:30:07  [idag] - Den publicerade versionen gick inte att öppna (förlaget svarar 403). Jag läste i stället hela förtrycket, arXiv:2601.03817, och artikeln säger att siffrorna kommer därifrån.
+03:30:07  [idag] - Gårdagens artikel är partikelfysik och den förra kvantfysikartikeln är från 11 december, så områdesregeln håller.
+03:30:07  [idag] - Båda bilderna kommer från NIST och är allmän egendom. Huvudbilden är ett chip med en supraledande enfotondetektor, och i brödtexten finns en mikroskopbild av en sådan detektor. Ingen AI-bild genererades.
+03:30:07  [idag] - Två nya ordlisteposter: EPR-styrning och detektionskryphål.
+03:30:07  [idag] 
+03:30:07  [idag] **Granskningen:** Utgivaren och fysikgranskaren svarade båda först RÄTTA FÖRST. Det viktigaste felet var att 51,6 % hade tillskrivits detektorn, fast talet räknar in allt som går förlorat på Alices sida. Dessutom var skillnaden mot ett belltest fel beskriven, och texten påstod att 50 %-gränsen går att nå, när man bara kan komma godtyckligt nära den. Alla punkter är rättade, och båda gav GODKÄND på den slutliga versionen.
+03:30:07  [idag] 
+03:30:07  [idag] **Kontroller:** `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte` och `verify-sitemap` är gröna. `build-nyheter-og.js` är körd. Loggarna `publicerat.md`, `ko.md` och `granskningar.md` är uppdaterade.
+03:30:07  [idag] 
+03:30:07  [idag] Bygget skrev om radsluten i cirka 800 andra filer. De ingår inte i committen, och arbetskatalogen återställs vid nästa körning av jobbet.
+03:30:08  [idag] Claude avslutade med kod 0
+03:30:08  [idag] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:30:17  [idag] Pushat till main.
+03:30:18  [idag] Artikel 2026-12-26 pushad: 2026-12-26-detektorn-som-missar-varannan-foton
+03:31:48  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-26-detektorn-som-missar-varannan-foton
+03:31:48  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-26).
+03:31:48  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:32:47  [idag] Mejlet skickat till [ägaren] (meddelande-id 1a2ab0b217ab92de), och kvittofilen är skriven.
+03:32:48  [idag] Claude avslutade med kod 0
+03:32:48  [idag] Mejlet till ägaren är skickat.
+03:32:48  [idag] === Nyhetsjobb: slut ===

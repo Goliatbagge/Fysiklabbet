@@ -16,7 +16,7 @@ Format:
   kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus** (molnet saknar Chrome): kör
   `/brev-till-octopus` lokalt, testskicka och schemalägg. Bilderna i nyheter/brev/ pushades till main.
   Förhandsvisningen (JPEG) skickades till användaren.
-- EmailOctopus: kampanjen "Nyhetsbrev nr 20 - 2026-12-27" upplagd 2026-12-26 (automatiskt), testmejl skickat. Ej schemalagd.
+- EmailOctopus: kampanjen "Nyhetsbrev nr 20 - 2026-12-27" upplagd 2026-12-26 (automatiskt), testmejl skickat. Innehållet uppdaterat till senaste utkastet (7f6c4781, ny inledning) och nytt testmejl skickat 2026-12-26. SCHEMALAGD till söndag 2026-12-27 kl 06.00 svensk tid, 40 mottagare (på användarens begäran).
 - Preheader: "Plus en ljusbåge som klättrar, ett tjugotal nya simuleringar och en bil som mätte ett jordskalv."
 - Brevperiod 2026-12-20 till 2026-12-26: sju artiklar, alla länkade. Söndagens artikel (12-27, draken från
   juraperioden) sparas till nästa brev. `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js`

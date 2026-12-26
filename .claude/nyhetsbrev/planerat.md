@@ -536,9 +536,11 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   `fysik2-staende-vag-app.html` (omgjord, med ljud och svävning). Bocka av här
   när brevet är skrivet.
 
-- **Genomgång på film: 4.3 Svartkroppsstrålning och 4.4 Ljusets brytning
+- **Genomgång på film: 4.2 Ljus, diffraktion och interferens, 4.3
+  Svartkroppsstrålning och 4.4 Ljusets brytning
   (publicerade 2026-12-26, efter att brevet 2026-12-27 skrevs: ta med dem i
-  nästa brev).** Fysik nivå 2, `katalog.html?id=fy2-4.3&block=genomgang-film`
+  nästa brev).** Fysik nivå 2, `katalog.html?id=fy2-4.2&block=genomgang-film`
+  (hur ljus plus ljus kan bli mörker), `katalog.html?id=fy2-4.3&block=genomgang-film`
   (hur vi vet hur varm solen är) och `katalog.html?id=fy2-4.4&block=genomgang-film`
   (varför en penna i ett glas vatten ser bruten ut). Kommer fler filmer samma
   vecka räcker en gemensam punkt. Bocka av här när brevet är skrivet.

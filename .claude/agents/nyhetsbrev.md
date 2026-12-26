@@ -154,6 +154,18 @@ matnyttigt att man tar med sig något in i klassrummet.
    Committa utkast + logg om användaren ber om det, enligt projektets
    vanliga regler.
 
+## Nytt testmejl efter varje ändring
+
+**Ändras brevet efter att ett testmejl gått ut ska ett nytt testmejl alltid
+skickas, utan att användaren behöver be om det** (stående regel 2026-12-26).
+Gäller lokala sessioner, eftersom molnet saknar Chrome:
+
+1. Kör `node .claude/verify-nyhetsbrev.js <datum>`, committa och pusha till
+   main (testmejlet utgår från `origin/main`).
+2. Ta bort dubblettspärren `.claude/server/logg/nyhetsbrev-test-<datum>.skickat`.
+3. `Start-ScheduledTask 'Fysiklabbet nyhetsbrev testmejl'` och vänta tills
+   `.claude/server/logg/nyhetsbrev-test.log` säger "testmejl skickat".
+
 ## Brevets delar
 
 **Sektionsordningen är fast** (uttryckligt önskemål 2026-09-26): anslag,

@@ -107,6 +107,72 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-27-draken-som-neutronerna-hittade",
+    date: "2026-12-27",
+    title: "Neutroner avslöjade en liten drake från juraperioden, och den har fått namn efter ett svenskt metalband",
+    deck: "Ett 156 miljoner år gammalt fossil från Wyoming syntes knappt i röntgen. Med neutroner vid Paul Scherrer-institutet i Schweiz framträdde i stället skelettet av en 45 centimeter lång reptil, en okänd art som nu döpts efter Amon Amarth.",
+    category: "Strålningsfysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-27-draken-som-neutronerna-hittade.jpg",
+    imageAlt: "En ljus, fläckig stenhäll med flera smala, mörka reptilskelett med långa halsar och svansar som slingrar sig åt olika håll.",
+    imageCredit: "Foto: Tiouraren (Y.-C. Tsai), CC BY-SA 4.0, via Wikimedia Commons. Utsnitt. Bilden visar fossil av Hyphalosaurus från Kina, en yngre släkting ur samma reptilgrupp, inte den nya arten.",
+    tags: ["strålningsfysik", "neutroner", "röntgenstrålning", "tomografi", "dämpning", "väte", "fossil", "paleontologi", "paul scherrer-institutet"],
+    sources: [
+      { name: "Physics World: Neutron and X-ray imaging reveals new Jurassic reptile species (21 december 2026)", url: "https://physicsworld.com/a/neutron-and-x-ray-imaging-reveals-new-jurassic-reptile-species/" },
+      { name: "EurekAlert!: Neutrons, death metal and a tiny prehistoric dragon (pressmeddelande från Paul Scherrer-institutet, 19 november 2026)", url: "https://www.eurekalert.org/news-releases/1152574" },
+      { name: "Royal Society Open Science: den publicerade studien (öppen, CC BY 4.0)", url: "https://doi.org/10.1098/rsos.261553" }
+    ],
+    research: {
+      citation: "T. M. Scheyer, G. Sobral, V. Buffa, J. Pople, R. Zboray, S. Azad, I. A. Benjamin, S. Clarke, D. C. Medich, V. V. Yakovlev, Y. Schicker-Siber, H.-J. Siber, N. Knötschke och P. Trtik, ”Neutron and X-ray computed tomography reveals new early-branching choristodere from the lower Morrison Formation of Wyoming, USA”, Royal Society Open Science 13, 261553 (november 2026), DOI 10.1098/rsos.261553.",
+      url: "https://doi.org/10.1098/rsos.261553"
+    },
+    larare: {
+      moment: [
+        { label: "Atomkärnan", href: "katalog.html?id=fy1-9.1" },
+        { label: "Stråldoser", href: "katalog.html?id=fy1-9.5" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" }
+      ],
+      fragor: [
+        "En neutron som stöter centralt mot en vilande väteatomkärna, en proton med nästan samma massa, kan stanna nästan helt. Studsar den i stället mot en tung atomkärna behåller den nästan hela sin fart. Använd rörelsemängdens bevarande och en elastisk stöt för att förklara skillnaden, och resonera om varför väterika material bromsar neutroner så bra.",
+        "Antag att en neutronstråle dämpas till hälften efter 2 cm sten. Hur stor andel finns kvar efter 6 cm? Varför syns ett ben som innehåller väte som ett avvikande område i neutronbilden, fast det ligger inbäddat i sten?",
+        "Röntgen gav dåliga bilder av de stora stenblocken men bra bilder av de små bitarna med skallben. Vilka egenskaper hos provet och strålningen kan förklara det, och varför är det en fördel att ha två metoder som växelverkar med materia på olika sätt?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Sommaren 2022 grävde ett lag från Sauriermuseum Aathal i Schweiz fram en rad små kotor i en sandstenshäll i Meilyn Quarry i Wyoming i USA. Fyndet fick smeknamnet ”Paul, ormen”, efter Paul Bomers från Nederländerna som hittade det. Någon orm var det inte. I november beskrev forskare vid Zürichs universitet, Paul Scherrer-institutet (PSI) och flera andra institutioner djuret som en helt ny art, <em>Meilynodraco amonamarthi</em>, i den granskade tidskriften <em>Royal Society Open Science</em>. Det var neutroner som gjorde det möjligt.' },
+
+      { type: 'h2', text: 'En orm, en dinosaurieunge eller en krokodilsläkting?' },
+      { type: 'p', html: 'Det mesta av skelettet låg kvar inne i stenen, och de ben som syntes på ytan var ofta kluvna mitt itu. För att se resten utan att förstöra fossilet används tomografi: man tar genomlysningsbilder av provet från hundratals vinklar och låter en dator räkna fram hur det ser ut inuti, snitt för snitt. Ett första försök gjordes med röntgen vid materialforskningsinstitutet Empa i Dübendorf, med 4&nbsp;628 bilder under fyra hela varv. Bilderna fick för låg upplösning och kontrast för att fossilet skulle gå att rekonstruera.' },
+      { type: 'p', html: 'Så länge bara ryggraden syntes fanns flera gissningar: en orm, en nykläckt dinosaurie eller en krokodilsläkting.' },
+      { type: 'quote', html: 'För varje dag blev det tydligare att vi inte hade att göra med en uråldrig orm eller en dinosaurieunge, utan med något helt oväntat.', cite: 'Torsten Scheyer, paleontolog vid Zürichs universitet, i Physics World' },
+
+      { type: 'h2', text: 'Neutroner ser väte' },
+      { type: 'p', html: 'Röntgenstrålning växelverkar främst med atomernas elektroner. Därför dämpas den mer ju tätare ett material är och ju högre atomnummer dess atomer har. Det gör röntgen bra på att skilja täta mineral från lättare material, men sämre när benet och stenen runt omkring dämpar strålningen ungefär lika mycket, eller när järnrika mineral stänger ute en stor del av den.' },
+      { type: 'p', html: 'Neutroner är oladdade och påverkas knappt av elektronerna. De växelverkar i stället med atomkärnorna, och hur starkt en viss sorts atom dämpar neutroner följer inte atomnumret. Väte sticker ut: en väteatom sprider långsamma, termiska neutroner omkring 20 till 40 gånger mer än en syre- eller kiselatom. Därför syns väterika ämnen tydligt i en neutronbild.' },
+      { type: 'quote', html: 'Neutroner är särskilt känsliga för väte. Och väte finns också i hydroxiapatit, ett mineral som ingår i benen.', cite: 'Pavel Trtik, materialforskare vid PSI, i institutets pressmeddelande' },
+      { type: 'p', html: 'Hydroxiapatit, Ca<sub>5</sub>(PO<sub>4</sub>)<sub>3</sub>OH, är ett kalciumfosfat med en hydroxidgrupp, och det är den som innehåller vätet.' },
+
+      { type: 'h2', text: 'Femton timmars exponering' },
+      { type: 'p', html: 'Alla fyra stenblocken undersöktes vid NEUTRA, PSI:s station för avbildning med termiska neutroner. Neutronerna kommer från spallationskällan SINQ, där protoner från en accelerator slår loss neutroner ur ett mål av bly. Neutronerna bromsas sedan in tills de rör sig med typiskt omkring 2&nbsp;km/s. Varje block avbildades från 626 vinklar under ett helt varv, med tre bilder per vinkel, alltså 1&nbsp;878 bilder. Varje neutronbild exponerades i 30&nbsp;sekunder, så bara exponeringen tog drygt 15&nbsp;timmar per block. Med samma detektor togs också röntgenbilder av några av blocken, med 6&nbsp;sekunder per bild.' },
+      { type: 'p', html: 'I neutronbilderna framträdde kotor, revben, korsben, bäcken, ben från bakbenen och en del av svansen. Neutronerna lyste också upp limmet som fogat ihop sprickor i stenen, eftersom även lim innehåller mycket väte. Pavel Trtik tror därför att vätefria lim, som släpper igenom neutroner bättre, kanske kan användas när sköra fossil ska stabiliseras inför en neutronundersökning, men att priset kan sätta stopp för det i praktiken.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-27-draken-som-neutronerna-hittade-2.jpg', alt: 'Två kolumner med bilder av samma avlånga stenblock. Till vänster röntgensnitt där stenen är jämnt grå, till höger neutronsnitt där en rad ljusa kotor syns. Längst ned orange tredimensionella modeller av benen, grynig till vänster och sammanhängande till höger.', caption: 'Samma stenblock avbildat med röntgen (till vänster) och neutroner (till höger). Överst snitt genom blocket, i mitten ett foto av ytan och längst ned de ben som gick att ta fram ur bilderna, i orange. I neutronbilderna syns kotor och revben tydligt. Den vänstra pilen pekar på ett område med mycket lim, som neutronerna också fångar upp.', credit: 'Bild: T. M. Scheyer m.fl., Royal Society Open Science 13, 261553 (2026), CC BY 4.0' },
+      { type: 'p', html: 'Skallen hade lossnat från kroppen och låg utspridd i mindre stenbitar runt huvudblocken. Femton bitar som var mindre än 8&nbsp;centimeter och kunde innehålla ben undersöktes med röntgentomografi vid Zürichs universitet, där de små proverna gav tillräckligt bra bilder. Sju av dem innehöll ben, bland annat en nästan hel hjärnskål som är mindre än två centimeter. Sammanlagt fick forskarna gå igenom tiotusentals snittbilder innan djuret tog form.' },
+
+      { type: 'h2', text: 'En gammal gren med nära släkt i dag?' },
+      { type: 'p', html: 'Djuret tillhör koristoderna, en grupp sötvattensreptiler som levde från juraperioden, kanske redan från trias, tills för omkring 10&nbsp;miljoner år sedan. De överlevde alltså de icke-flygande dinosaurierna med mer än 50&nbsp;miljoner år. Den nya arten levde för omkring 156&nbsp;miljoner år sedan, troligen delvis i vatten i ett flodlandskap, och är det äldsta fyndet av gruppen i Nordamerika. Den placeras vid basen av gruppens släktträd. Ett ben i hjärnskålen, vid innerörat, liknar motsvarande ben hos kronreptilerna, den grupp som omfattar alla nu levande reptiler. Det kan tyda på att koristoderna hör till samma grupp som dagens reptiler, en av flera idéer om var de hör hemma.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-27-draken-som-neutronerna-hittade-3.jpg', alt: 'Svart siluett av en ödleliknande reptil med lång svans, där de bevarade benen är inritade i vitt och grått.', caption: 'Rekonstruktion av <em>Meilynodraco amonamarthi</em>. De vita och grå benen är dem som hittades i bilderna, och skalstrecket är 5&nbsp;centimeter.', credit: 'Bild: T. M. Scheyer m.fl., Royal Society Open Science 13, 261553 (2026), CC BY 4.0. Bokstaven för delbilden borttagen.' },
+
+      { type: 'h2', text: 'Ormen, draken och dödsmetallen' },
+      { type: 'p', html: 'Släktnamnet <em>Meilynodraco</em> kommer från stenbrottet och det grekiska <em>drakōn</em>, som betyder orm eller drake. Artnamnet hedrar det svenska melodiska death metal-bandet Amon Amarth. Bandets namn betyder ”domens kulle” på Tolkiens alviska språk sindarin och syftar på Domedagsberget i Sagan om ringen, och på scen har bandet ofta världsormen Jörmungandr. Torsten Scheyer beskrivs i pressmeddelandet som både Tolkienentusiast och hårdrocksfan. Fossilet har skänkts till Wyoming Dinosaur Center i USA, så att det förblir tillgängligt för forskare.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Röntgen- och gammastrålning, liksom en neutronstråle, dämpas när den passerar ett material ungefär enligt $I = I_0 \\cdot e^{-\\mu \\cdot x}$, där $x$ är tjockleken och $\\mu$ beror på både materialet och strålningen. Kontrasten i en genomlysningsbild uppstår när olika delar av provet har olika $\\mu$.',
+        'Neutronen upptäcktes 1932 av James Chadwick. Eftersom den växelverkar med atomkärnorna och inte med elektronerna tränger den lätt igenom många metaller, till exempel bly, som dämpar röntgenstrålning kraftigt.',
+        'Koristodernas mest kända medlem, <em>Champsosaurus</em>, såg ut som en smal krokodil och levde kvar efter att de icke-flygande dinosaurierna dött ut.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-26-detektorn-som-missar-varannan-foton",
     date: "2026-12-26",
     title: "En enda detektor som missar nästan varannan foton räcker för ett fuskfritt kvanttest",

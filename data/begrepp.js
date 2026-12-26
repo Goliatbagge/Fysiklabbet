@@ -1358,6 +1358,42 @@ window.BEGREPP = [
     ]
   },
   {
+    id: 'tomografi',
+    term: 'Tomografi',
+    former: ['tomografi', 'tomografin', 'röntgentomografi', 'röntgentomografin', 'neutrontomografi', 'neutrontomografin', 'datortomografi', 'datortomografin'],
+    kort: 'En metod att se insidan av ett föremål utan att skära i det. Man tar genomlysningsbilder från många vinklar, och en dator räknar fram hur föremålet ser ut i varje snitt.',
+    relaterade: ['neutronspridning', 'kvanttomografi'],
+    body: [
+      { type: 'p', html: 'En vanlig röntgenbild är en skuggbild. Strålningen går rakt igenom föremålet, och bilden visar hur mycket som stoppades på vägen. Allt som låg i strålens väg läggs ovanpå varandra, ungefär som när man håller upp en hand framför en ficklampa: man ser handens kontur men inte vad som ligger framför eller bakom vad.' },
+      { type: 'p', html: 'Tomografi löser det genom att ta många skuggbilder från olika håll, ofta hundratals eller tusentals medan föremålet eller strålkällan vrids ett helt varv. Varje bild säger lite om var det material som dämpar strålningen mest sitter. En dator kombinerar sedan alla bilderna och räknar baklänges fram hur mycket strålning varje liten volymbit i föremålet dämpar. Resultatet blir en hög med snittbilder, som skivor i ett bröd, som kan sättas ihop till en tredimensionell modell. Ordet kommer från grekiskans <em>tomos</em>, skiva.' },
+      { type: 'p', html: 'På sjukhuset kallas metoden datortomografi och görs med röntgen. Inom forskningen används även neutroner, som dämpas starkt av väte men tränger igenom många metaller, så att två metoder tillsammans kan visa olika saker i samma prov. Tomografi används för att undersöka fossil, gjutgods, batterier och konstföremål utan att förstöra dem.' }
+    ]
+  },
+  {
+    id: 'spallationskalla',
+    term: 'Spallationskälla',
+    former: ['spallationskälla', 'spallationskällan', 'spallationskällor', 'spallationskällorna', 'spallation', 'spallationen'],
+    kort: 'En anläggning som tillverkar neutroner genom att skjuta protoner med mycket hög energi mot ett mål av tung metall, så att neutroner slås loss ur atomkärnorna.',
+    relaterade: ['neutronspridning'],
+    body: [
+      { type: 'p', html: 'Neutroner är användbara för att undersöka material, men de är svåra att få tag på. De sitter hårt bundna i atomkärnorna, och fria neutroner sönderfaller efter i genomsnitt knappt en kvart. De måste alltså tillverkas på plats. Starka neutronstrålar för forskning kommer från forskningsreaktorer eller spallationskällor.' },
+      { type: 'p', html: 'I en spallationskälla accelereras protoner till mycket hög fart och skjuts in i ett mål av en tung metall, till exempel bly, volfram eller kvicksilver. När en proton träffar en tung atomkärna slår den sönder den delvis, ungefär som en biljardkula som slår isär en hög kulor, och tio eller fler neutroner flyger ut. Ordet kommer från engelskans <em>spall</em>, flisa.' },
+      { type: 'p', html: 'De utslagna neutronerna är alldeles för snabba för att vara användbara och bromsas därför in i en moderator, till exempel vatten, tungt vatten eller flytande väte, där de stöter mot lätta atomkärnor tills deras fart motsvarar moderatorns temperatur. Sedan leds de ut till mätstationer runt målet. I Lund byggs European Spallation Source (ESS), som ska bli en av världens kraftigaste neutronkällor.' }
+    ]
+  },
+  {
+    id: 'koristoder',
+    term: 'Koristoder',
+    former: ['koristoder', 'koristoderna', 'koristod', 'koristoden'],
+    kort: 'En utdöd grupp reptiler som levde i sötvatten från juraperioden tills för omkring 10 miljoner år sedan, och alltså överlevde de icke-flygande dinosaurierna.',
+    relaterade: ['tomografi'],
+    body: [
+      { type: 'p', html: 'Koristoderna (latin Choristodera) var reptiler som levde i och vid sjöar och floder på norra halvklotet. Vissa var små och liknade ödlor, andra hade lång hals och simmade, och de största såg ut som smala krokodiler med lång nos. De är varken krokodiler, ödlor eller dinosaurier, utan en egen gren.' },
+      { type: 'p', html: 'Gruppen dök upp under juraperioden, kanske redan under trias, och fanns kvar tills för omkring 10&nbsp;miljoner år sedan. När asteroiden slog ned för 66&nbsp;miljoner år sedan och de icke-flygande dinosaurierna dog ut klarade sig koristoderna. Ett skäl kan vara att livet i sötvatten skyddade dem bättre än livet på land.' },
+      { type: 'p', html: 'Var de hör hemma i reptilernas släktträd är fortfarande omdiskuterat. Kronreptilerna är den grupp som omfattar den senaste gemensamma förfadern till alla nu levande reptiler och alla dess ättlingar, även utdöda som dinosaurierna, och frågan är om koristoderna hör till den gruppen eller grenade av tidigare. Fossilen är ofta söndriga, så varje nytt skelett där benen sitter ihop kan flytta grenen.' }
+    ]
+  },
+  {
     id: 'neutronspridning',
     term: 'Neutronspridning',
     former: ['neutronspridning', 'neutronspridningen', 'neutroninstrument', 'neutroninstrumentet', 'neutronstråle', 'neutronstrålen'],

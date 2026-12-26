@@ -48,6 +48,13 @@ if (!komm) {
 const streck = html.match(/&mdash;|&ndash;|—|–/g);
 if (streck) fel.push(`${streck.length} tankstreck i brevet (förbjudna) — byt mot komma, kolon eller punkt.`);
 
+// ── 2b. Kolon i brödtexten (överanvänds, påpekat 2026-12-26) ──────────
+// Bara styckena <p>; fotokrediterna ("Foto: …") ligger i <div>.
+const kolon = [...html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)]
+    .map(m => m[1].replace(/<[^>]+>/g, ''))
+    .flatMap(t => t.match(/[^.!?:]{0,40}:\s[^.!?]{0,25}/g) || []);
+if (kolon.length > 1) varn.push(`${kolon.length} kolon i brödtexten, skriv om de flesta: ${kolon.map(k => '"' + k.trim() + '"').join(', ')}`);
+
 // ── 3. EmailOctopus-taggarna ──────────────────────────────────────────
 for (const tag of ['UnsubscribeURL', 'SenderInfo', 'RewardsURL']) {
     if (!html.includes(`{{${tag}}}`)) fel.push(`Sidfoten saknar {{${tag}}} — EmailOctopus vägrar skicka utan den.`);

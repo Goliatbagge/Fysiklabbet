@@ -30,7 +30,7 @@ matnyttigt att man tar med sig något in i klassrummet.
   både veckobrevet och välkomstmejlet). Varken em-streck `—`/`&mdash;` eller
   tankstreck-i-mening av annat slag får förekomma i brödtext, rubriker,
   bildtexter, ämnesrad eller preheader. Skriv om satsen i stället: sätt punkt
-  och börja ny mening, använd komma, kolon eller parentes. Ett inskott som
+  och börja ny mening, använd komma eller parentes. Ett inskott som
   `veckans fysiknyheter — utvalda och förklarade` blir
   `veckans fysiknyheter, utvalda och förklarade`; ett tillägg som
   `fysiknyheter från forskningsvärlden — de som får plats i breven` blir
@@ -40,6 +40,12 @@ matnyttigt att man tar med sig något in i klassrummet.
   (`10<sup>−17</sup>`, `2016–2020`). Kontrollera före leverans:
   `grep -c "mdash\|—" .claude/nyhetsbrev/utkast/ÅÅÅÅ-MM-DD.html` ska ge 0
   bortsett från sådana namn.
+- **Undvik kolon i brödtexten** (påpekat igen 2026-12-26). Mönstret
+  "påstående: förklaring" ("syns mönstret: laddningarna hamnar …", "en fråga
+  om friktion: varför …") överanvänds och låter maskinskrivet. Sätt punkt,
+  eller bind ihop satserna med "eftersom", "att" eller "så". Ett enstaka
+  kolon får stå när det verkligen är bäst, till exempel före en uppräkning.
+  `verify-nyhetsbrev.js` varnar vid fler än ett i brödtexten.
 
 ## Arbetsflöde varje gång du körs
 
@@ -164,6 +170,14 @@ sektionen Veckans fysik, inte direkt under anslaget.
    den.
 2. **Hälsning/anslag** — 2–4 meningar som sätter tonen. Här bor värmen och
    glimten. Variera; börja aldrig två veckor i rad likadant.
+   **⛔ Forcera aldrig fram en fysikreferens** (uttryckligt önskemål
+   2026-12-26). Anslaget får vara en vanlig mänsklig hälsning, och ofta är
+   det bäst så: önska skön julledighet och gott nytt år, trevlig helg eller
+   lycka till med terminsstarten. En krok ska vara något som faktiskt HÄNDER
+   och som läsaren bryr sig om. Något som inte händer är en icke-nyhet.
+   Avskräckande exempel, struket av användaren: "i år får vi ingen sekund
+   extra att fira på", följt av skottsekundens historia. Sådant läses som
+   AI-text. Är du tveksam till kroken, skriv hälsningen.
    **Första meningen ska INTE leta efter en gemensam nämnare i veckans
    nyheter** ("en vecka av förstagångare") — det blir nästan alltid krystat
    (uttryckligt önskemål 2026-10-03). Ta i stället en krok utanför veckans

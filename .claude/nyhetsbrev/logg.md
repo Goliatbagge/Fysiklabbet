@@ -11,6 +11,35 @@ Format:
 - Teaser: <vad som utlovades inför nästa vecka>
 ```
 
+## 2026-12-27 — "Få en oljedroppe att sväva, och en ensam stöt i mörkret"
+- Status: UTKAST skrivet lördag 2026-12-26 (molnsession, före 08.00 svensk tid). Tänkt utskick söndag 2026-12-27
+  kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus** (molnet saknar Chrome): kör
+  `/brev-till-octopus` lokalt, testskicka och schemalägg. Bilderna i nyheter/brev/ pushades till main.
+  Förhandsvisningen (JPEG) skickades till användaren.
+- Preheader: "Plus en ljusbåge som klättrar, ett tjugotal nya simuleringar och en bil som mätte ett jordskalv."
+- Brevperiod 2026-12-20 till 2026-12-26: sju artiklar, alla länkade. Söndagens artikel (12-27, draken från
+  juraperioden) sparas till nästa brev. `verify-nyhetsbrev.js`, `verify-sprak.js` och `verify-nbsp-enhet.js`
+  utan fel (längdvarning, drygt 700 ord).
+- Nyheter: 2026-12-25-den-ensamma-stoten-i-xenonet (hjälte), 2026-12-20-kameran-som-sag-marken-brista och
+  2026-12-24-kropparna-som-alltid-reser-sig (miniatyrer). Läs även: flytvästen (12-21, förra brevets teaser, infriad),
+  novan (12-23), myonatomen (12-22), kvanttestet (12-26).
+- Nytt på sajten: fysiken genomläst (planerat.md), Millikans försök, kvarkarna och Jacobs stege (alla med skärmdump),
+  kort om omgjord stående våg, äggfallet, ljusklockan, stjärnans födelse, filmerna fy2-3.9 och ma1c-6.3 och
+  matematikens genomläsning. Utelämnat: geobrädan, virvelströmmarna (fy2-3.13), svarsmarginaler, interna ändringar.
+- Anslag: nyårsafton torsdag 31 december och skottsekunden. Senaste skottsekunden 2016-12-31, ingen vid årsskiftet
+  (IERS Bulletin C 72), avskaffas från 2027-05-20 (CGPM, resolution 5, 2026-10-15). Kontrollerat i sökresultat
+  (Scientific American, timeanddate, IANA:s tz-lista); originalsidorna gick inte att öppna från molnet.
+- Veckans händelser (sökt 2026-12-26 för 27 december till 2 januari): inget himlaskådespel i veckan.
+  **TILL NÄSTA BREV (2027-01-03):** Kvadrantiderna har maximum natten 3 till 4 januari, cirka 04.30 svensk tid den 4
+  januari, med tunn månskära som går upp sent (IMO: ZHR 80). Bra krok i anslaget. Bortvalt: supermånen 24 december
+  (passerad), Venus, Jupiter och Mars (vanliga fenomen).
+- Bilder: nyheter/brev/2026-12-27-{millikan,kvarkar,jacobs-stege,lz-hero,jordskalv-thumb,gomboc-thumb}.jpg.
+  Skärmdumparna tagna i Chromium med biblioteken från npm via page.route() (CDN spärrade).
+- Veckans tips: utelämnat (brevet redan långt). tips.md orörd.
+- Teaser: friktion och statisk elektricitet i glas (Peng m.fl., Phys. Rev. Lett.), [BREVTEASER] i ko.md, ej publicerat.
+  Teasat 2026-12-27. OBS: teaserdatumet i ko.md och bockningarna i planerat.md gjordes inte (uppdraget tillät bara
+  utkast, logg och bilder i commit).
+
 ## 2026-12-20 — "Matematik nivå 2a, och en ring som skjuts mot taket"
 - Status: UTKAST skrivet lördag 2026-12-19 (molnsession, klart cirka 05.25 svensk tid, före 08.00). Tänkt utskick
   söndag 2026-12-20 (fjärde advent) kl 06.00 svensk tid. **Kampanjen är INTE upplagd i EmailOctopus**

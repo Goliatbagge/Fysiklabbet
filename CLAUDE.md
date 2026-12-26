@@ -1953,17 +1953,17 @@ och bäddas in i sitt avsnitt på sajten i samma arbetspass, och pushas till
 main. Gör så här:
 
 1. Lägg ett `::: video`-block direkt under avsnittets `# Rubrik` i
-   `data/teori/<id>.md`, med meningen före:
+   `data/teori/<id>.md`:
    ```
-   Hela genomgången finns också som film, där begreppen och formlerna förklaras steg för steg.
-
    ::: video
    ankare: genomgang-film
    titel: Genomgång: <avsnittets titel>
    youtube: <video-id>
    :::
    ```
-   Ingen `länk:`-rad: spelaren har redan "Titta på YouTube".
+   Ingen `länk:`-rad: spelaren har redan "Titta på YouTube". Skriv ingen
+   mening före filmen: renderarna sätter rubriken "Genomgång på film"
+   ovanför varje film med `ankare: genomgang-film` (användarkrav 2026-12-26).
 2. `node data/teori/build.js`, och committa bara md-filen och
    `data/teori/bundle.js` (inte de engelska filerna, som byggs om av sig själv).
 3. En rad i `UPDATES` i `index.html` med

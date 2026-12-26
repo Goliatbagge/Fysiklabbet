@@ -9,8 +9,6 @@ section: '6.2'
 
 # Sinus och cosinus
 
-Hela genomgången finns också som film, där begreppen och formlerna förklaras steg för steg.
-
 ::: video
 ankare: genomgang-film
 titel: Genomgång: Sinus och cosinus

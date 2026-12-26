@@ -2938,6 +2938,11 @@ details.lab-forklaring > .formel-harledning-body { padding-top: 12px; }
     max-width: min(380px, calc(70vh * 9 / 16));
     margin-left: auto; margin-right: auto;
 }
+/* Kort rubrik ovanför genomgångsfilmen (ankare: genomgang-film) */
+.lab-video .lab-video-rubrik {
+    margin-bottom: 8px; font-size: 17px; line-height: 1.4;
+    font-weight: 600; color: var(--lab-ink);
+}
 .lab-video figcaption {
     display: flex; flex-direction: column; gap: 4px; margin-top: 8px;
 }

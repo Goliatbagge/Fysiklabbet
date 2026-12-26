@@ -479,8 +479,12 @@
             // video-N finns alltid som reserv. Se scrollaTillBlock.
             let ank = ' data-blocknr="video-' + (nr || 1) + '"';
             if (cfg.ankare) ank += ' data-block="' + blockSlug(cfg.ankare) + '"';
+            // Genomgångsfilmen får en kort rubrik OVANFÖR i stället för titeln
+            // under, som bara upprepar avsnittets rubrik.
+            const arGenomgang = cfg.ankare === 'genomgang-film';
+            const rubrik = arGenomgang ? '<div class="lab-video-rubrik">' + I18N.t('Genomgång på film') + '</div>' : '';
             const cap = [];
-            if (cfg.titel) cap.push('<span class="lab-video-titel">' + escapeHtml(cfg.titel) + '</span>');
+            if (cfg.titel && !arGenomgang) cap.push('<span class="lab-video-titel">' + escapeHtml(cfg.titel) + '</span>');
             const meta = [];
             if (cfg['källa'] || cfg.kalla) meta.push(escapeHtml(cfg['källa'] || cfg.kalla));
             if (cfg['länk'] || cfg.lank) {
@@ -488,7 +492,7 @@
                 meta.push('<a href="' + url + '" target="_blank" rel="noopener">' + I18N.t('Se filmen i original') + '</a>');
             }
             if (meta.length) cap.push('<span class="lab-video-kalla">' + meta.join(' · ') + '</span>');
-            const caption = '<figcaption>' + cap.join('') + '</figcaption>';
+            const caption = cap.length ? '<figcaption>' + cap.join('') + '</figcaption>' : '';
             if (cfg.fil) {
                 const poster = (cfg.affisch ? ' poster="' + escapeHtml(cfg.affisch) + '"' : '');
                 return '<figure class="lab-video' + staende + '"' + ank + '><div class="lab-video-ram" style="aspect-ratio:' + ratio + '">' +
@@ -504,7 +508,7 @@
             if (!src) {
                 return '<div class="lab-video lab-video-lank"' + ank + '>' + cap.join('') + '</div>';
             }
-            return '<figure class="lab-video' + staende + '"' + ank + '><div class="lab-video-ram" style="aspect-ratio:' + ratio + '">' +
+            return '<figure class="lab-video' + staende + '"' + ank + '>' + rubrik + '<div class="lab-video-ram" style="aspect-ratio:' + ratio + '">' +
                 '<iframe src="' + src + '" title="' + escapeHtml(cfg.titel || I18N.t('Videoklipp')) + '"' +
                 ' loading="lazy" frameborder="0" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>' +
                 '</div>' + caption + '</figure>';

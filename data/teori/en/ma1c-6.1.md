@@ -1,5 +1,5 @@
 ---
-kalla: def5f707d2
+kalla: a72af702dd
 id: ma1c-6.1
 title: The tangent of an angle
 course: Matematik nivå 1c

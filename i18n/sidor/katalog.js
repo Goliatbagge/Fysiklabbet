@@ -22,6 +22,7 @@ I18N.add({
     'Härledning': 'Derivation',
     'Bildkällor': 'Image credits',
     'Se filmen i original': 'Watch the original film',
+    'Genomgång på film': 'Video lesson',
     'Videoklipp': 'Video clip',
     'Fördjupning kommer snart.': 'Going further: coming soon.',
     'Teorigenomgång kommer snart.': 'Theory coming soon.',

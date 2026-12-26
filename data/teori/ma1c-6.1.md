@@ -9,8 +9,6 @@ section: '6.1'
 
 # Tangens för en vinkel
 
-Hela genomgången finns också som film, där begreppen och formlerna förklaras steg för steg.
-
 ::: video
 ankare: genomgang-film
 titel: Genomgång: Tangens för en vinkel

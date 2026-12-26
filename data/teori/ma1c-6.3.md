@@ -9,8 +9,6 @@ section: '6.3'
 
 # Bestämma vinklar med inversa funktioner
 
-Hela genomgången finns också som film, där begreppen och formlerna förklaras steg för steg.
-
 ::: video
 ankare: genomgang-film
 titel: Genomgång: Bestämma vinklar med inversa funktioner

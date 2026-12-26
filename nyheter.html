@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nyheter — Fysiklabbet</title>
-    <meta name="description" content="Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.">
+    <meta name="description" content="Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska, från forskningsfronten till klassrummet.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" href="favicon.svg">
     <link rel="alternate" type="application/rss+xml" title="Fysiklabbet — fysiknyheter" href="https://fysiklabbet.se/feed.xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Fysiklabbet">
     <meta property="og:title" content="Nyheter — Fysiklabbet">
-    <meta property="og:description" content="Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.">
+    <meta property="og:description" content="Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska, från forskningsfronten till klassrummet.">
     <meta property="og:url" content="https://fysiklabbet.se/nyheter.html">
     <meta property="og:image" content="https://fysiklabbet.se/og-fysiklabbet.png">
     <meta property="og:image:width" content="1200">
@@ -899,8 +899,8 @@
             return (
                 <div className="article-felrapport">
                     <p className="article-felrapport-text">
-                        <strong>Hittade du ett fel i artikeln?</strong> Berätta gärna
-                        — rapporten läses av en människa och artikeln rättas vid behov.
+                        <strong>Hittade du ett fel i artikeln?</strong> Berätta gärna.
+                        Rapporten läses av en människa och artikeln rättas vid behov.
                     </p>
                     <button type="button" className="article-felrapport-btn"
                             onClick={() => rapporteraFel(a)}>
@@ -1025,8 +1025,8 @@
                         <span className="lab-mono-label">Nyheter · en ny varje dag</span>
                         <h1 className="news-hero-title">Fysik­nyheter</h1>
                         <p className="news-hero-lead">
-                            Det senaste från forskningsfronten — neutriner, svarta hål,
-                            kvantdatorer och allt däremellan — sammanfattat på svenska och
+                            Det senaste från forskningsfronten (neutriner, svarta hål,
+                            kvantdatorer och allt däremellan), sammanfattat på svenska och
                             skrivet för att vara lätt att ta till sig. Källa anges alltid, och
                             där det går länkar vi direkt till originalforskningen. Krångliga
                             fackord är understrukna i artiklarna och förklaras i ordlistan.
@@ -1042,7 +1042,7 @@
                             <div className="news-filter">
                                 <input className="news-search" type="search" value={query}
                                        onChange={e => setQuery(e.target.value)}
-                                       placeholder="Sök bland nyheterna — rubrik, ämne eller nyckelord …"
+                                       placeholder="Sök bland nyheterna: rubrik, ämne eller nyckelord …"
                                        aria-label="Sök bland nyheterna" />
                                 <div className={'news-cats-wrap' + (fade.l ? ' fade-l' : '') + (fade.r ? ' fade-r' : '')}>
                                     {fade.l && (
@@ -1082,7 +1082,7 @@
                         )}
 
                         {NYHETER.length === 0 && (
-                            <div className="news-empty">Inga nyheter publicerade ännu — kom tillbaka snart!</div>
+                            <div className="news-empty">Inga nyheter publicerade ännu. Kom tillbaka snart!</div>
                         )}
 
                         {filtering ? (
@@ -1100,7 +1100,7 @@
                                 </div>
                                 {matches.length === 0 ? (
                                     <div className="news-empty">
-                                        Ingen nyhet matchar — prova ett annat sökord eller en annan kategori.
+                                        Ingen nyhet matchar. Prova ett annat sökord eller en annan kategori.
                                     </div>
                                 ) : (
                                     <div className="news-grid">
@@ -1461,7 +1461,7 @@
                             className={'lab-bionic-toggle' + (bionic ? ' is-on' : '')}
                             onClick={() => setBionic(b => !b)}
                             aria-pressed={bionic}
-                            title="Bionisk läsning — fetmarkerar början av varje ord som lässtöd">
+                            title="Bionisk läsning: fetmarkerar början av varje ord som lässtöd">
                             <span className="lab-bionic-knob" />
                             <span><b>Bio</b>nisk <b>läs</b>ning</span>
                         </button>
@@ -1469,7 +1469,7 @@
                             className={'lab-bionic-toggle' + (dyslexia ? ' is-on' : '')}
                             onClick={() => setDyslexia(d => !d)}
                             aria-pressed={dyslexia}
-                            title="Dyslexivänligt typsnitt (OpenDyslexic) — anpassat för läsare med dyslexi">
+                            title="Dyslexivänligt typsnitt (OpenDyslexic), anpassat för läsare med dyslexi">
                             <span className="lab-bionic-knob" />
                             <span className="lab-dys-label">Dyslexivänligt</span>
                         </button>

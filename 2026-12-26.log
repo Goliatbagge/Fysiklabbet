@@ -1,0 +1,46 @@
+03:15:05  [idag] === Nyhetsjobb: start (2026-12-26) ===
+03:15:16  [idag] Dagens nyhet finns (förberedd i går).
+03:15:17  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:05  [imorgon] === Nyhetsjobb: start (2026-12-26) ===
+03:20:07  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:37:48  [idag] Morgondagens nyhet är skriven, granskad och committad på grenen `nyhetsjobb` (commit `ee4fbca2`). Jag har varken pushat eller skickat något mejl.
+03:37:48  [idag] 
+03:37:48  [idag] **Artikeln:** ”Neutroner avslöjade en liten drake från juraperioden, och den har fått namn efter ett svenskt metalband” (`2026-12-27-draken-som-neutronerna-hittade`, kategori Strålningsfysik, datum 2026-12-27). Datumgrinden döljer den till midnatt.
+03:37:48  [idag] 
+03:37:49  [idag] - **Nyheten:** ett 156 miljoner år gammalt reptilfossil från Wyoming syntes knappt i röntgen. Med neutroner vid Paul Scherrer-institutet framträdde skelettet, och det visade sig vara en okänd art, *Meilynodraco amonamarthi*. Den är döpt efter det svenska bandet Amon Amarth.
+03:37:49  [idag] - **Fysiken i texten:** röntgen dämpas av elektronerna, neutroner av atomkärnorna, och väte sprider neutroner 20 till 40 gånger mer än syre och kisel. Texten tar också upp tomografi, spallationskällan SINQ, dämpningslagen och drygt 15 timmars exponering per block.
+03:37:49  [idag] - **Originalstudien:** Scheyer m.fl., *Royal Society Open Science* 13, 261553 (november 2026), granskad och öppet tillgänglig. Den lästes i fulltext via Europe PMC, eftersom förlagets sida spärrade automatiska anrop.
+03:37:49  [idag] - **Område:** gårdagens artikel var kvantfysik, så det blir inte samma område två dagar i rad.
+03:37:49  [idag] - **Bilder, ingen AI-bild:**
+03:37:49  [idag]   - Huvudbilden är ett fossil av *Hyphalosaurus* från Wikimedia Commons (CC BY-SA 4.0), en yngre släkting ur samma reptilgrupp. Bildtexten säger att det inte är den nya arten. Studiens fältfoton var för små för en huvudbild.
+03:37:49  [idag]   - I brödtexten ligger två figurer ur studien (CC BY 4.0): röntgen jämfört med neutroner, och skelettrekonstruktionen.
+03:37:49  [idag] - **Ordlistan:** tre nya begrepp, tomografi, spallationskälla och koristoder.
+03:37:49  [idag] 
+03:37:49  [idag] **Granskningen:** både utgivaren och fysikgranskaren gav först RÄTTA FÖRST. Jag rättade alla punkter, bland annat dessa:
+03:37:49  [idag] - ”hittade” blev ”avslöjade” i rubriken
+03:37:49  [idag] - slutsatsen om släktskapen och Trtiks förslag om lim fick tillbaka sina förbehåll
+03:37:49  [idag] - faktarutan förklarar nu varför neutroner tränger igenom metaller med växelverkan med kärnorna, inte med att de saknar laddning
+03:37:49  [idag] - ordlistan säger nu att ESS i Lund fortfarande byggs
+03:37:49  [idag] 
+03:37:49  [idag] Båda granskade den nya versionen och godkände den. Utslagen står i `granskningar.md`.
+03:37:49  [idag] 
+03:37:49  [idag] **Kontrollerna:** `verify-navigation`, `verify-begrepp` och `verify-nyheter-matte` är gröna, och `build-nyheter-og.js` är körd. Två kontroller flaggar fel som inte gäller den nya texten:
+03:37:49  [idag] - `verify-nbsp-enhet` flaggar bara fältet `readingTime` (”5 min”), som skrivs likadant i alla artiklar, och en äldre artikel.
+03:37:49  [idag] - `verify-sprak` ger fyra fel, alla i äldre artiklar.
+03:37:49  [idag] 
+03:37:49  [idag] Jag tog ingen skärmdump av den renderade sidan, så hur artikeln ser ut i webbläsaren har jag inte kontrollerat.
+03:37:49  [idag] 
+03:37:49  [idag] **I committen:** artikeln, bilderna, delningssidan, `feed.xml`, `sitemap.xml`, ordlistan och loggarna. Bygget skrev också om ett par hundra delningssidor och några i18n-filer, men de skiljer sig bara i radslut och ligger kvar ocommittade.
+03:37:49  [idag] 
+03:37:49  [idag] **Kön:** två nya uppslag har lagts in. Det ena gäller statisk elektricitet (ISTA, Nature), som ligger för nära brevteasern om friktion i glas för att publiceras nu. Det andra gäller lukt och molekylegenskaper. Brevteasern är orörd.
+03:37:50  [idag] Claude avslutade med kod 0
+03:37:50  [idag] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:38:14  [idag] Pushat till main.
+03:38:14  [idag] Artikel 2026-12-27 pushad: 2026-12-27-draken-som-neutronerna-hittade
+03:39:45  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-27-draken-som-neutronerna-hittade
+03:39:45  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-27).
+03:39:45  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:42:10  [idag] Granskningsmejlet för artikeln om draken från juraperioden (2026-12-27) är skickat till [ägaren], och kvittot är skrivet.
+03:42:13  [idag] Claude avslutade med kod 0
+03:42:13  [idag] Mejlet till ägaren är skickat.
+03:42:15  [idag] === Nyhetsjobb: slut ===

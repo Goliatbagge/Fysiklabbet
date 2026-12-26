@@ -11,7 +11,7 @@ för någon månad sedan är en perfekt tipskandidat nu).
 
 | Funktion | Länk | Vad den gör / vinkel | Kroken (när den är extra aktuell) | Senast tipsad |
 |---|---|---|---|---|
-| Nationella prov med lösningar | np.html | Träna på tidigare NP i matematik, uppgift för uppgift med fullständiga lösningar och förklaringar | Inför NP-perioden (april–maj), inför omprov | – |
+| Nationella prov med lösningar | np.html | Frisläppta prov samlade kurs för kurs; på varje nivå i matematik och fysik har minst ett prov lösningar steg för steg, med penna eller som text | Inför NP-perioden (april–maj), inför omprov | 2026-12-27 |
 | Repetitionspaketen | fysik-repetition.html | Repetera ett kapitel i spelform: para ihop formler, sortera begrepp, ordna i följd, sant/falskt | Skolstart (aug), inför prov, terminsslut | 2026-08-02 |
 | Exit tickets | katalog.html | Snabbförhör efter varje teoriavsnitt — några klick, direkt facit med förklaringar | Hela läsåret; "kolla att genomgången satt" | 2026-08-23 |
 | Övningar i tre nivåer | katalog.html | Varje avsnitt har övningsuppgifter N1–N3 med lösningar, kalibrerade mot kursprovsnivå | Inför prov | 2026-09-20 |

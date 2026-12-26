@@ -157,8 +157,9 @@ matnyttigt att man tar med sig något in i klassrummet.
 ## Brevets delar
 
 **Sektionsordningen är fast** (uttryckligt önskemål 2026-09-26): anslag,
-**Nytt på Fysiklabbet**, **Veckans tips**, **Veckans fysik** (hjälte,
-miniatyrer, Läs även) och sist **Nästa vecka**. Sajtens eget material
+**Nytt på Fysiklabbet**, **Veckans fysik** (hjälte, miniatyrer, Läs även),
+**Veckans tips** och sist **Nästa vecka**. (Tipset flyttades till slutet av
+brevet 2026-12-26.) Sajtens eget material
 går alltså före veckans fysiknyheter. Låt anslagets sista mening leda in
 i sajtnyheterna, inte i fysiknyheterna. Hjältebilden ligger överst i
 sektionen Veckans fysik, inte direkt under anslaget.
@@ -233,8 +234,12 @@ sektionen Veckans fysik, inte direkt under anslaget.
      funktionen inte kan.
    - Tonfallet är "du har väl inte glömt att …" / "visste du att …" —
      varmt och hjälpsamt, aldrig säljigt.
-   - Hoppa över sektionen om något annat i brevet redan lyfter samma
-     funktion (dubblera aldrig), eller om brevet redan är långt.
+   - Dubblera aldrig: lyfter något annat i brevet redan samma funktion,
+     välj ett annat tips.
+   - **Tipset får inte falla bort vecka efter vecka** (påpekat 2026-12-26:
+     tio brev i rad saknade det med motiveringen "brevet redan långt").
+     Nya prenumeranter behöver det. Kontrollera i loggen: hade förra brevet
+     inget tips ska det här ha ett. Är brevet långt, stryk något annat.
    - **Fyll på katalogen**: när något som lanserats i "Nytt på
      Fysiklabbet" mognat är det en framtida tipskandidat — lägg in det i
      `tips.md` med beskrivning, länk och lämpliga årstidskrokar.

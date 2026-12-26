@@ -24,7 +24,7 @@ Format:
 - Nyheter: 2026-12-25-den-ensamma-stoten-i-xenonet (hjälte), 2026-12-20-kameran-som-sag-marken-brista och
   2026-12-24-kropparna-som-alltid-reser-sig (miniatyrer). Läs även: flytvästen (12-21, förra brevets teaser, infriad),
   novan (12-23), myonatomen (12-22), kvanttestet (12-26).
-- Nytt på sajten: fysiken genomläst (planerat.md), Millikans försök, kvarkarna och Jacobs stege (alla med skärmdump).
+- Nytt på sajten: fysiken och matematiken genomlästa (planerat.md), Millikans försök, kvarkarna och Jacobs stege (alla med skärmdump).
   Struket av användaren: stycket "Och så lite till" (stående våg, äggfallet, ljusklockan, stjärnans födelse, filmerna
   fy2-3.9 och ma1c-6.3, matematikens genomläsning). Utelämnat: geobrädan, virvelströmmarna (fy2-3.13), svarsmarginaler, interna ändringar.
 - Anslag: en enkel julhälsning och gott nytt år. Omskrivet av användaren 2026-12-26: första versionen handlade om
@@ -35,7 +35,7 @@ Format:
   (passerad), Venus, Jupiter och Mars (vanliga fenomen).
 - Bilder: nyheter/brev/2026-12-27-{millikan,kvarkar,jacobs-stege,lz-hero,jordskalv-thumb,gomboc-thumb}.jpg.
   Skärmdumparna tagna i Chromium med biblioteken från npm via page.route() (CDN spärrade).
-- Veckans tips: utelämnat (brevet redan långt). tips.md orörd.
+- Veckans tips: nationella prov med lösningar (np.html), sist i brevet före Nästa vecka. Tillagt på användarens begäran.
 - Teaser: friktion och statisk elektricitet i glas (Peng m.fl., Phys. Rev. Lett.), [BREVTEASER] i ko.md, ej publicerat.
   Teasat 2026-12-27. OBS: teaserdatumet i ko.md och bockningarna i planerat.md gjordes inte (uppdraget tillät bara
   utkast, logg och bilder i commit).

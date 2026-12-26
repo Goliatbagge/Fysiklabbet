@@ -5,13 +5,13 @@
 #
 # 1. node .claude/nyhetsbrev/testmejl.js kontrollerar att söndagens utkast
 #    finns på origin/main. Saknas det: nytt försök var tionde minut, högst
-#    sex gånger.
+#    tolv gånger (till deadline 08.00).
 # 2. En headless Claude-session med Chrome (/nyhetsbrev-testmejl) lägger upp
 #    kampanjen i EmailOctopus och trycker på "Send as test". Den schemalägger
 #    aldrig. (Gmail-kopplingen prövades först men tar bort alla bilder.)
 #
 # Körs av den schemalagda uppgiften "Fysiklabbet nyhetsbrev testmejl"
-# (lördagar 08:15), se installera-nyhetsbrev-test-task.ps1.
+# (lördagar 06:00), se installera-nyhetsbrev-test-task.ps1.
 # Ett testmejl per utkast: en markörfil i logg-mappen hindrar dubbletter.
 #
 # Behörigheter: sessionen får ENDAST webbläsarverktygen, läsning, de
@@ -33,12 +33,12 @@ Logga '--- nyhetsbrev-test startar ---'
 Set-Location $repo
 
 $info = $null
-for ($forsok = 1; $forsok -le 7; $forsok++) {
+for ($forsok = 1; $forsok -le 13; $forsok++) {
     $ut = & node .claude/nyhetsbrev/testmejl.js 2>&1 | Out-String
     $kod = $LASTEXITCODE
     if ($kod -eq 0) { $info = $ut.Trim() | ConvertFrom-Json; break }
     Logga "Försök ${forsok}: $($ut.Trim()) (exit $kod)"
-    if ($kod -ne 2 -or $forsok -eq 7) { Logga '--- avbrutet, inget testmejl skickat ---'; exit 1 }
+    if ($kod -ne 2 -or $forsok -eq 13) { Logga '--- avbrutet, inget testmejl skickat ---'; exit 1 }
     Start-Sleep -Seconds 600
 }
 

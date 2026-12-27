@@ -6125,6 +6125,42 @@ window.BEGREPP = [
       { type: 'p', html: 'För att stänga kryphålet måste detektorerna fånga en tillräckligt stor andel av partiklarna, så stor att fusk med gissningar inte längre går ihop. Hur stor andelen måste vara beror på testet. I ett styrningstest, där bara den ena parten inte är betrodd, går gränsen vid hälften av partiklarna när den parten har två mätningar att välja mellan, eftersom en gissning blir rätt ungefär varannan gång. I det enklaste belltestet, där ingen är betrodd, krävs mer än två tredjedelar. Försök med supraledande detektorer, som kan fånga över nio av tio fotoner, har gjort det möjligt att stänga kryphålet.' }
     ]
   },
+  {
+    id: 'tribologi',
+    term: 'Tribologi',
+    former: ['tribologi', 'tribologin', 'tribolog', 'tribologen', 'tribologer', 'tribologerna'],
+    kort: 'Läran om vad som händer när ytor glider eller rullar mot varandra: friktion, slitage och smörjning. Den förklarar allt från varför is är hal till hur länge ett kullager håller.',
+    relaterade: ['verklig-kontaktarea', 'triboelektricitet'],
+    body: [
+      { type: 'p', html: 'Varje gång du går, cyklar eller bromsar bilen är det tribologi som avgör hur det går. Ordet kommer från grekiskans <em>tribein</em>, att gnida. Tribologin handlar om tre saker som hänger ihop: friktionen, alltså kraften som motverkar att ytorna glider, slitaget, alltså hur material nöts bort, och smörjningen, alltså hur man med olja, fett eller vatten kan minska båda.' },
+      { type: 'p', html: 'Det låter enkelt, men friktion är svår att förutsäga. I skolan räknar man med att friktionskraften är friktionstalet gånger normalkraften, och friktionstalet slår man upp i en tabell. I verkligheten beror det på hur ytorna ser ut på mycket liten skala, på temperaturen, på fukten i luften och ibland på elektriska laddningar som bildas när ytorna gnids mot varandra. Därför mäter tribologer friktion i noga kontrollerade försök och tittar på ytorna med mikroskop som ser detaljer mindre än en tusendels millimeter.' },
+      { type: 'p', html: 'Kunskapen har stor betydelse i samhället. En stor del av den energi som går åt i bilar och maskiner försvinner som värme i friktion, och slitage gör att delar måste bytas. Samtidigt behövs friktion: utan den skulle däck, skosulor och bromsar inte fungera. Tribologi används för att konstruera allt från konstgjorda höftleder till skidor och de maskiner som tillverkar datorchip.' }
+    ]
+  },
+  {
+    id: 'verklig-kontaktarea',
+    term: 'Verklig kontaktarea',
+    former: ['verklig kontaktarea', 'verkliga kontaktarean', 'verklig kontaktyta', 'verkliga kontaktytan'],
+    kort: 'Den del av två ytor som faktiskt rör vid varandra. Den är oftast mycket mindre än den yta man ser, eftersom även släta ytor bara nuddar varandra i små toppar.',
+    relaterade: ['tribologi'],
+    body: [
+      { type: 'p', html: 'Ställ en bok på ett bord. Det ser ut som om hela bokens undersida ligger mot bordet, men så är det inte. Båda ytorna är fulla av små kullar och dalar, så små att man inte ser dem, och det är bara de högsta topparna som faktiskt nuddar varandra. Den sammanlagda arean av alla dessa beröringspunkter kallas den verkliga kontaktarean, och den kan vara bara en liten bråkdel av den yta man ser.' },
+      { type: 'p', html: 'Den verkliga kontaktarean förklarar en gammal iakttagelse om friktion: friktionskraften beror på hur hårt ytorna pressas ihop, men knappt på hur stor yta som ligger an. Friktionen uppstår i kontaktpunkterna och växer med den verkliga kontaktarean. Trycker man hårdare plattas topparna till, fler toppar kommer i kontakt och den verkliga kontaktarean växer i takt med kraften. En liten och en stor kloss av samma material med samma tyngd får därför ungefär lika stor verklig kontaktarea, och samma friktion.' },
+      { type: 'p', html: 'Att mäta den verkliga kontaktarean är svårt, eftersom den gömmer sig mellan två ytor. Ett sätt är att göra den ena ytan av glas och belägga den med färgmolekyler som lyser mycket starkare där de kläms fast mellan ytorna. Med ett känsligt mikroskop kan man då se kontaktpunkterna som lysande fläckar och mäta deras area.' }
+    ]
+  },
+  {
+    id: 'atomkraftmikroskop',
+    term: 'Atomkraftmikroskop',
+    former: ['atomkraftmikroskop', 'atomkraftmikroskopet', 'atomkraftmikroskopen', 'atomkraftsmikroskop', 'atomkraftsmikroskopet'],
+    kort: 'Ett mikroskop som inte bildar sin bild med ljus utan känner sig fram över en yta med en mycket vass nål. Det kan mäta höjdskillnader mindre än en miljondels millimeter.',
+    relaterade: ['verklig-kontaktarea'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du blundar och för fingret över en yta för att känna hur den ser ut. Ett atomkraftmikroskop gör samma sak, men med en nål vars spets bara är några miljondels millimeter bred. Nålen sitter längst ut på en tunn, böjlig arm som bara är några tiondels millimeter lång. När nålen förs fram och tillbaka över provet böjs armen upp och ner efter ytans kullar och dalar.' },
+      { type: 'p', html: 'För att mäta hur mycket armen böjs riktas en laserstråle mot dess baksida. Den reflekterade strålen träffar en ljuskänslig detektor, och minsta böjning av armen flyttar ljusfläcken. Rad för rad byggs på så sätt en karta av ytans höjd. Ofta får armen svänga upp och ner medan den förs över ytan, så att nålen bara knackar lätt på provet i stället för att skrapa på det.' },
+      { type: 'p', html: 'Eftersom bilden inte bildas med ljus begränsas mikroskopet inte av ljusets våglängd. Det kan avbilda enskilda molekyler, proteiner och virus och mäta ytors ojämnhet ned till bråkdelar av en nanometer. Det används för att undersöka allt från halvledarchip och glas till levande celler.' }
+    ]
+  },
 ];
 
 

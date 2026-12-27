@@ -12,10 +12,10 @@ Format per post:
 
 ## Kö
 
-- **Statisk elektricitet gör glas mindre halt: släta ytor laddas upp mer och fastnar (Peng, Demirkurt, Roch, Brouwer, Weber och Bonn, Amsterdam)** **[BREVTEASER]** (nominerad 2026-12-20 när flytvästen löstes in 2026-12-21: att grövre glas glider lättare för att det laddas upp mindre är oväntat och går att säga i en mening; PRL med öppet förtryck arXiv:2606.02128, titeln kontrollerad 2026-12-20; vänta någon vecka efter friktion 2026-12-02 och ellära 2026-12-21) — mekanik/friktion + elektrostatik: grövre glaskulor gav cirka 30 % lägre friktion i torr luft, släta ytor samlar mer laddning, mjuk röntgen joniserar gasen och tar bort skillnaden. L. Peng m.fl., ”Roughness-Controlled Tribocharging Governs Friction in Dry Glass Contacts”, Phys. Rev. Lett. 137, 256202 (15 december 2026), DOI 10.1103/9cl1-ztw6; öppet förtryck arXiv:2606.02128 (ej läst). OBS friktion 2026-12-02 och triboladdning 2026-10-24, vänta någon vecka. Källa (Phys.org 2026-12-16): https://phys.org/news/2026-12-static-electricity-surfaces-slippery.html
-  (tillagd 2026-12-19)
+- **Matematisk modell förklarar varför en katt kan spinna länge (Blyuss och Kyrychko)** **[BREVTEASER]** (nominerad 2026-12-27 när friktionen i glas löstes in 2026-12-28: varför en katt kan spinna så länge och så jämnt går att säga i en mening och lockar en 16-åring) — biofysik/svängningar, självsvängande stämband. K. B. Blyuss och Y. N. Kyrychko, ”Mathematical model of cat purring”, Phys. Rev. E (22 december 2026), DOI 10.1103/37y1-ms8v, öppen CC BY 4.0 enligt Crossref (fulltexten ej läst än). OBS biofysik/biomekanik senast 2026-12-17. Källa: https://phys.org/news/2026-12-cat-purring-math.html
+  (tillagd 2026-12-23)
 
-- **Ett nästan osynligt lager kol från luften avgör åt vilket håll statisk elektricitet går när kulor stöter ihop (ISTA, Grosjean och Waitukaitis)** — elektrostatik/kontaktelektrifiering; en tunn hinna av kolföreningar från luften bryter symmetrin mellan två likadana oxidytor, mätupplösning motsvarande 500 elektroner, kolet återkommer på ungefär ett dygn och vattnet fortare. Nature 651, 626 (december 2026), DOI 10.1038/s41586-025-10088-w, ”Adventitious carbon breaks symmetry in oxide contact electrification”. Originalet ej läst. OBS samma område som brevteasern (triboladdning och friktion i glas): publicera den inte förrän brevteasern är inlöst och någon vecka har gått. Källa (ScienceDaily 2026-12-20): https://www.sciencedaily.com/releases/2026/12/261217005712.htm
+- **Ett nästan osynligt lager kol från luften avgör åt vilket håll statisk elektricitet går när kulor stöter ihop (ISTA, Grosjean och Waitukaitis)** — elektrostatik/kontaktelektrifiering; en tunn hinna av kolföreningar från luften bryter symmetrin mellan två likadana oxidytor, mätupplösning motsvarande 500 elektroner, kolet återkommer på ungefär ett dygn och vattnet fortare. Nature 651, 626 (december 2026), DOI 10.1038/s41586-025-10088-w, ”Adventitious carbon breaks symmetry in oxide contact electrification”. Originalet ej läst. OBS samma område som friktionen i glas (publicerad 2026-12-28): vänta minst en vecka. Källa (ScienceDaily 2026-12-20): https://www.sciencedaily.com/releases/2026/12/261217005712.htm
   (tillagd 2026-12-26)
 
 - **Vilka egenskaper hos en molekyl avgör hur den luktar? Det beror på lukten (Zanineli m.fl.)** — biofysik/molekylsvängningar; 3 445 molekyler i 113 doftkategorier, vibrationer förutsäger pepparrot, körsbär och kål bäst, elektroniska egenskaper ger kryddigt och svavel, struktur ger mynta och fisk. Phys. Rev. E (2026), DOI 10.1103/wj92-qk7z, ”Heterogeneous molecular signatures of human odor perception”. Originalet ej läst (leta arXiv-förtryck). Källa (Phys.org 2026-12-25): https://phys.org/news/2026-12-molecular-properties.html
@@ -32,9 +32,6 @@ Format per post:
 
 - **Romans koronagraf dämpar stjärnljuset mer än tio miljoner gånger (NASA)** — astronomi/optik; OBS astronomi 2026-12-23 och Roman 2026-12-12. Källa: https://phys.org/news/2026-12-nasa-roman-coronagraph-key-goal.html
   (tillagd 2026-12-24)
-
-- **Matematisk modell förklarar varför en katt kan spinna länge (Phys.org 2026-12-23)** — biofysik/svängningar; OBS biofysik/biomekanik 2026-12-17. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-cat-purring-math.html
-  (tillagd 2026-12-23)
 
 - **Tre tidskristaller på ett chip låser sig i gemensam rytm (Phys.org 2026-12-23)** — svängningar/kopplade oscillatorer, kvantfysik. Originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-crystals-chip-rhythm.html
   (tillagd 2026-12-23)

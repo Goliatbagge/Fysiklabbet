@@ -107,6 +107,73 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-28-statiken-som-bromsar-glaset",
+    date: "2026-12-28",
+    title: "Grövre glas glider lättare, och det är statisk elektricitet som avgör",
+    deck: "Polerade ytor brukar ge mindre friktion. Forskare i Amsterdam lät glaskulor glida mot glas i torr kvävgas och fick friktionen att sjunka med omkring 30 procent när kulorna gjordes grövre. De släta ytorna laddades upp mer, och laddningarna drog ihop ytorna.",
+    category: "Mekanik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-28-statiken-som-bromsar-glaset.jpg",
+    imageAlt: "En hand håller en röd ballong strax ovanför ett huvud med långt, brunt hår. Flera hårstrån står ut från huvudet och följer ballongen mot en grön bakgrund.",
+    imageCredit: "Foto: MikeRun, CC BY-SA 4.0, via Wikimedia Commons. Utsnitt. Bilden visar statisk elektricitet mellan hår och ballong, inte forskarnas försök.",
+    tags: ["mekanik", "friktion", "friktionstal", "normalkraft", "statisk elektricitet", "triboelektricitet", "elektrisk kraft", "laddning", "kondensator", "glas", "tribologi", "amsterdam"],
+    sources: [
+      { name: "Phys.org: How static electricity makes surfaces less slippery (16 december 2026)", url: "https://phys.org/news/2026-12-static-electricity-surfaces-slippery.html" },
+      { name: "arXiv: förtrycket av studien (öppet, CC BY 4.0)", url: "https://arxiv.org/abs/2606.02128" },
+      { name: "Physical Review Letters: den publicerade studien", url: "https://doi.org/10.1103/9cl1-ztw6" }
+    ],
+    research: {
+      citation: "L. Peng, B. Demirkurt, T. Roch, A. M. Brouwer, B. Weber och D. Bonn, ”Roughness-Controlled Tribocharging Governs Friction in Dry Glass Contacts”, Physical Review Letters 137, 256202 (15 december 2026), DOI 10.1103/9cl1-ztw6. Förtryck: arXiv:2606.02128.",
+      url: "https://doi.org/10.1103/9cl1-ztw6"
+    },
+    simulering: {
+      href: "fysik1-friktion-app.html",
+      name: "Friktion",
+      text: "Dra i en låda och se hur friktionskraften växer tills lådan börjar glida. Byt underlag och normalkraft och se hur friktionstalet bestämmer hur stor kraft som behövs."
+    },
+    larare: {
+      moment: [
+        { label: "Friktion", href: "katalog.html?id=fy1-3.6" },
+        { label: "Laddning och influens", href: "katalog.html?id=fy1-7.1" },
+        { label: "Krafter mellan laddningar och Coulombs lag", href: "katalog.html?id=fy1-7.2" }
+      ],
+      fragor: [
+        "Friktionskraften brukar skrivas $F_f = \\mu \\cdot F_N$. Om ytorna dessutom drar i varandra med en elektrisk kraft, hur borde man då skriva om sambandet? Varför ser det ut som om friktionstalet blivit större, fast det är något annat som har ändrats?",
+        "Efter röntgenbehandlingen hade den släta och den grova kulan nästan samma friktionstal. Varför är det ett starkare belägg för att laddningen orsakar skillnaden än att bara mäta att den släta kulan har mer laddning?",
+        "Forskarnas överslag gav en elektrisk kraft på närmare 7 N, fast kulorna bara pressades mot glaset med 0,415 N och ändå gled. Vilka antaganden i överslaget kan vara fel, och vad säger det om var laddningen sitter?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Vill man att något ska glida lätt brukar man polera det. Tanken är att små ojämnheter i ytorna hakar i varandra och bromsar, så ju slätare ytor, desto mindre friktion. Forskare vid Amsterdams universitet och forskningsinstitutet ARCNL har nu visat att det kan bli tvärtom för glas mot glas i torr kvävgas. När de gjorde glaskulor grövre sjönk friktionen med omkring 30&nbsp;procent. Förklaringen är statisk elektricitet. Resultatet publicerades den 15 december i den granskade tidskriften <em>Physical Review Letters</em>.' },
+
+      { type: 'h2', text: 'Kulor som glider några mikrometer' },
+      { type: 'p', html: 'I försöket pressades en glaskula med diametern 3,68&nbsp;millimeter mot ett slätt objektglas, alltså en sådan glasskiva som används i mikroskop. En reometer, ett instrument som normalt mäter hur trögflytande vätskor är, flyttade kulan längs glaset och mätte samtidigt hur hårt den trycktes mot glaset och hur stor kraft som behövdes för att den skulle glida. Det gick mycket långsamt, 0,25&nbsp;mikrometer per sekund, i drag om 5&nbsp;mikrometer. Allt skedde i en kammare med kvävgas där den relativa luftfuktigheten bara var 0,8&nbsp;procent.' },
+      { type: 'p', html: 'Kulorna var olika grova. Med ett atomkraftmikroskop, som känner av ytan med en nål, mättes hur brant ytan lutar i snitt på liten skala. För den slätaste kulan lutade ytan bara omkring en hundradel, alltså en höjdändring på en enhet per hundra enheter i sidled. Den grövsta lutade ungefär nio gånger mer.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-28-statiken-som-bromsar-glaset-2.jpg', alt: 'Till vänster en grå tredimensionell skiss av en kula i en hållare som vilar på en glasskiva, med en jonisator bredvid. Till höger fyra färgade kartor där rött är högt och blått lågt: tre kartor av kulornas yta, från jämn till full av repor, och en jämnt brusig karta av glasskivan.', caption: 'Till vänster försöksuppställningen: glaskulan sitter i en hållare på reometern och glider mot en glasskiva. Lådan märkt ”Photoionizer” sänder ut mjuk röntgenstrålning som tar bort laddningarna. Till höger ytan hos de tre kulorna, från den slätaste (b) till den grövsta (d), och glasskivan (e), uppmätta med atomkraftmikroskop. Färgskalan går upp till 340&nbsp;nanometer för kulorna men bara 2&nbsp;nanometer för skivan, och den vita skalstapeln är 10&nbsp;mikrometer.', credit: 'Bild: L. Peng m.fl., arXiv:2606.02128 (2026), CC BY 4.0. Utsnitt.' },
+
+      { type: 'h2', text: 'Högre tryck men ändå lägre friktion' },
+      { type: 'p', html: 'För alla tre kulorna växte friktionskraften i proportion till den kraft som pressade ihop ytorna. Det är den vanliga regeln $F_f = \\mu \\cdot F_N$, där $F_f$ är friktionskraften, $F_N$ normalkraften och $\\mu$ friktionstalet. Men friktionstalet var minst för den grövsta kulan.' },
+      { type: 'p', html: 'Det blir ännu märkligare när man ser hur ytorna faktiskt rör vid varandra. Två ytor som ser släta ut nuddar bara varandra i små fläckar, och den verkliga kontaktarean är mycket mindre än den man ser. Forskarna mätte den med ett mikroskop som kan urskilja detaljer på omkring 30&nbsp;nanometer. Den släta kulan låg an mot glaset i en nästan sammanhängande fläck, medan den grövsta bara nuddade i spridda små punkter. Medeltrycket i kontaktpunkterna, kraft per verklig kontaktarea, blev därför omkring tre gånger högre för den grova kulan, men friktionstalet var ändå lägre.' },
+
+      { type: 'h2', text: 'Laddningarna drar ihop ytorna' },
+      { type: 'p', html: 'När två isolatorer gnids mot varandra blir de elektriskt laddade, samma fenomen som får håret att resa sig efter en ballong. Två bitar av samma glas kan laddas med motsatta tecken, och då attraherar ytorna varandra. Den elektriska kraften pressar ihop ytorna utöver den kraft som trycker kulan mot glaset. Normalkraften mellan ytorna blir då större, och därmed också friktionen. I fuktig luft läcker laddningen lättare bort längs ytorna, men i den torra kvävgasen kan den stanna kvar.' },
+      { type: 'p', html: 'För att pröva idén lyfte forskarna isär ytorna efter fyra glidningar och belyste dem med mjuk röntgenstrålning, alltså röntgen med låg energi. Strålningen joniserar kvävemolekylerna i gasen, så att det bildas både positiva och negativa joner. Jonerna dras till ytornas laddningar och neutraliserar dem. Efteråt hade den släta kulans friktionstal sjunkit från ungefär 0,20 till 0,18, nära den grova kulans 0,17. Den grova kulan påverkades nästan inte alls. När den släta kulan sedan fick glida vidare steg friktionstalet igen, till omkring 0,21 efter fyra nya drag, medan den grova låg kvar på samma nivå.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-28-statiken-som-bromsar-glaset-3.jpg', alt: 'Diagram med friktionstal på lodrät axel och glidningens nummer, 1 till 8, på vågrät axel. Orange fyrkanter för den släta kulan ligger kring 0,20, sjunker till knappt 0,18 efter röntgen vid nummer 5 och stiger sedan till 0,21. Röda romber för den grova kulan ligger stadigt kring 0,17.', caption: 'Friktionstalet för den släta kulan (orange) och den grova (röd) under åtta glidningar. Före den gråa delen har ytorna glidit mot varandra och laddats upp. Där röntgenstrålningen tagit bort laddningarna har kulorna nästan samma friktionstal, och sedan laddas den släta kulan upp igen.', credit: 'Bild: L. Peng m.fl., arXiv:2606.02128 (2026), CC BY 4.0. Utsnitt (delbild a).' },
+      { type: 'p', html: 'Forskarna mätte också laddningen direkt. Tre urladdade kulor fick glida 20&nbsp;millimeter över en glasskiva och flyttades sedan snabbt ner i en så kallad faradaybägare, en jordad metallbehållare kopplad till en känslig mätare som registrerar hur mycket laddning som förs in. De släta kulorna bar klart mer laddning än de grova, tillsammans typiskt omkring 0,6&nbsp;nanocoulomb, vilket motsvarar närmare fyra miljarder elementarladdningar.' },
+
+      { type: 'h2', text: 'Varför håller de släta ytorna kvar laddningen?' },
+      { type: 'p', html: 'En del av förklaringen är att den släta kulan har större kontaktyta och därför laddas upp fortare. Men forskarna tror att det viktigaste är hur bra laddningen stannar kvar. Mellan grova ytor är glappen större, och samma laddning ger då en större spänning över glappet. Vassa toppar på ytan förstärker dessutom det elektriska fältet lokalt. Det kan räcka för att gasen i glappet joniseras och laddningen läcker bort, ungefär som en liten gnista. Den här delen är en tolkning som artikeln föreslår, inte något som mätts direkt.' },
+      { type: 'p', html: 'Forskarna konstaterar också att bara en del av laddningen kan sitta mitt i kontakten. Om all den uppmätta laddningen satt jämnt fördelad på de ytor där kulorna och glaset trycks mot varandra skulle den elektriska kraften enligt deras överslag bli närmare 7&nbsp;newton, mer än femton gånger den kraft som pressade kulorna mot glaset. Då hade kulorna knappast kunnat glida, men det gjorde de. Resten av laddningen sitter troligen utanför själva kontaktytan. Att mäta exakt var laddningen finns under glidningen är nästa steg.' },
+      { type: 'p', html: 'Delvis samma forskare har tidigare visat att grövre ytor kan vara halare i fuktig luft, eftersom små vattenbryggor mellan släta ytor fungerar som lim. Nu visar de att något liknande händer i torr kvävgas, med elektriska laddningar i stället för vatten. Det kan spela roll där små föremål ska placeras mycket noggrant, till exempel i maskiner som tillverkar datorchip, där även små skillnader i friktion påverkar hur exakt delarna hamnar.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Två motsatt laddade parallella ytor med laddningen $Q$ på arean $A$ attraherar varandra med kraften $F = \\dfrac{Q^2}{2 \\cdot \\varepsilon_0 \\cdot A}$, där $\\varepsilon_0 \\approx 8{,}85 \\cdot 10^{-12}\\ \\mathrm{F/m}$ är den elektriska fältkonstanten. Kraften beror inte på avståndet mellan ytorna så länge det är litet, och det är därför laddningar kan dra ihop ytor även över glapp där andra krafter mellan molekyler inte når.',
+        'Med $Q = 0{,}6\\ \\mathrm{nC}$ och den yta som kulorna trycks mot glaset över, beräknad som om ytorna vore helt släta, omkring 3&nbsp;000 kvadratmikrometer sammanlagt för de tre kulorna, ger formeln $F \\approx 7\\ \\mathrm{N}$.',
+        'Läran om friktion, slitage och smörjning heter tribologi, efter grekiskans <em>tribein</em>, att gnida. Samma ord finns i triboelektricitet, den laddning som uppstår när ytor rör vid varandra.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-27-draken-som-neutronerna-hittade",
     date: "2026-12-27",
     title: "Neutroner avslöjade en liten drake från juraperioden, och den har fått namn efter ett svenskt metalband",

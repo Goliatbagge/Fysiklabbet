@@ -827,6 +827,8 @@
         }
 
         function Breadcrumb({ course, chapter, section }) {
+            // section är avsnittets fasta id; numret som visas kan vara ett annat (visas).
+            const avs = section && (window.KATALOG_FLAT || []).find(k => k.course === course && k.num === section);
             // Hoppar över "Katalog" och "Fysik" — eftersom sidan numera bara
             // har två ingångar (Fysik / Fysik nivå 2) börjar vi direkt med
             // kursnamnet.
@@ -846,7 +848,7 @@
                     {section && (
                         <React.Fragment>
                             <span className="lab-breadcrumb-sep">/</span>
-                            <span className="lab-breadcrumb-tail">{section}</span>
+                            <span className="lab-breadcrumb-tail">{(avs && avs.visas) || section}</span>
                         </React.Fragment>
                     )}
                 </div>
@@ -920,7 +922,7 @@
                                     <div className="lab-search-result-desc">{emTitle(sim.description)}</div>
                                 </div>
                                 <div className="lab-search-result-meta">
-                                    {sim.course.toUpperCase()}<br />{sim.num}
+                                    {sim.course.toUpperCase()}<br />{sim.visas || sim.num}
                                 </div>
                             </a>
                         ))}
@@ -3843,7 +3845,7 @@
                 if (/\.(S|E|A)$/.test(num)) continue;
                 const list = OVNINGAR[teoriId(course, s.num)] || [];
                 const upp = list.filter(u => u.level === 3);
-                if (upp.length) grupper.push({ num: s.num, title: s.title, upp });
+                if (upp.length) grupper.push({ num: s.num, visas: s.visas || s.num, title: s.title, upp });
             }
             return grupper;
         }
@@ -3879,14 +3881,14 @@
                             <button key={g.num} type="button"
                                 className={'lab-ovningar-filter-btn' + (valt === g.num ? ' active' : '')}
                                 onClick={() => setValt(g.num)}>
-                                {g.num} {emTitle(g.title)} <span className="lab-ovningar-filter-count">{g.upp.length}</span>
+                                {g.visas} {emTitle(g.title)} <span className="lab-ovningar-filter-count">{g.upp.length}</span>
                             </button>
                         ))}
                     </div>
                     {grupper.map(g => (
                         <div key={g.num} className="lab-ovningar-grupp">
                             <h4 className="lab-ovningar-grupp-rubrik">
-                                <span className="lab-ovningar-grupp-num">{g.num}</span> {emTitle(g.title)}
+                                <span className="lab-ovningar-grupp-num">{g.visas}</span> {emTitle(g.title)}
                             </h4>
                             {g.upp.map((u, i) => {
                                 const idx = nr++;
@@ -4488,7 +4490,7 @@
                                                     e.preventDefault();
                                                     pickSection(s.num);
                                                 }}>
-                                                <span className="lab-section-item-num">{s.num}{(s.fordjupning || s.overkurs) ? '*' : ''}</span>
+                                                <span className="lab-section-item-num">{s.visas || s.num}{(s.fordjupning || s.overkurs) ? '*' : ''}</span>
                                                 <span className="lab-section-item-title">{emTitle(s.title)}</span>
                                                 <span className="lab-section-item-arrow">
                                                     {section === s.num ? '●' : '→'}
@@ -4510,14 +4512,14 @@
                                             <React.Fragment>
                                                 <div className="lab-section-content-head">
                                                     <span className="lab-mono-label">
-                                                        Kapitel {chapterNumber} · {chapter || ''} · Avsnitt {activeSection.num}{activeSection.fordjupning ? ' · Fördjupning' : activeSection.overkurs ? ' · Överkurs' : ''}
+                                                        Kapitel {chapterNumber} · {chapter || ''} · Avsnitt {activeSection.visas || activeSection.num}{activeSection.fordjupning ? ' · Fördjupning' : activeSection.overkurs ? ' · Överkurs' : ''}
                                                     </span>
                                                     <span className="lab-mono-label">
                                                         {sectionIdx + 1} / {sections.length}
                                                     </span>
                                                 </div>
                                                 <h2 className="lab-section-title">
-                                                    <span className="lab-section-title-num">{activeSection.num}{(activeSection.fordjupning || activeSection.overkurs) ? '*' : ''}</span><wbr />
+                                                    <span className="lab-section-title-num">{activeSection.visas || activeSection.num}{(activeSection.fordjupning || activeSection.overkurs) ? '*' : ''}</span><wbr />
                                                     {emTitle(activeSection.title)}
                                                 </h2>
 
@@ -4745,7 +4747,7 @@
                                                 {presenting && activeSection && (
                                                     <PresentationMode
                                                         id={textId}
-                                                        num={activeSection.num}
+                                                        num={activeSection.visas || activeSection.num}
                                                         title={activeSection.title}
                                                         chapter={chapter}
                                                         chapterNumber={chapterNumber}
@@ -4967,7 +4969,7 @@
         // överst på sidan. När julen är på hämtas jul.css, jul.js och
         // data/teori/jul.js, och genomgången läses ur TEORI['<id>@jul'].
         // Valet sparas, och adressen får &jul=1 så att den går att dela.
-        const JULAVSNITT = ['fy2-3.4'];
+        const JULAVSNITT = ['fy2-3.4', 'fy2-3.15'];
         const julId = (id) => id + '@jul';
         let julHamtning = null;
         function hamtaJul() {

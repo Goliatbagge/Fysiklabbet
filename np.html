@@ -1146,7 +1146,7 @@
                 const kod = KURSKOD[s.course];
                 if (!kod) continue;
                 ut[kod + '-' + s.num] = {
-                    num: s.num, titel: s.title, kurs: s.course, kapitel: s.chapter,
+                    num: s.visas || s.num, titel: s.title, kurs: s.course, kapitel: s.chapter,
                 };
             }
             return ut;

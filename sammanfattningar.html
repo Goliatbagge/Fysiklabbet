@@ -513,7 +513,7 @@ body.laborans { overflow: hidden; }
         const nr = String(s.chapterNumber);
         let kap = kurs.kapitel.find(k => k.nr === nr);
         if (!kap) { kap = { nr, namn: s.chapter, avsnitt: [] }; kurs.kapitel.push(kap); }
-        kap.avsnitt.push({ id, kurs: s.course, kap: nr, kapitel: s.chapter, nr: s.num, titel: s.title, markning: (s.fordjupning || s.overkurs) ? 'Fördjupning' : '', md: sam, el: null, ruta: null });
+        kap.avsnitt.push({ id, kurs: s.course, kap: nr, kapitel: s.chapter, nr: String(s.visas || s.num), num: String(s.num), titel: s.title, markning: (s.fordjupning || s.overkurs) ? 'Fördjupning' : '', md: sam, el: null, ruta: null });
     }
     // Avsnitt som 3.S eller 3.E (inget tal efter punkten) läggs sist.
     const avsnittsNr = (a) => { const n = Number(String(a.nr).split('.')[1]); return isNaN(n) ? 999 : n; };
@@ -819,8 +819,8 @@ body.laborans { overflow: hidden; }
             const kapitel = valdaKapitel();
             p.set('kurs', valdKurs);
             p.set('kap', kapitel.map(k => k.nr).join(','));
-            // Bortvalda avsnitt i de valda kapitlen: ?utan=3.2,3.5
-            const utan = kapitel.flatMap(k => k.avsnitt).filter(a => !valdaAvs.has(a.id)).map(a => a.nr);
+            // Bortvalda avsnitt i de valda kapitlen: ?utan=3.2,3.5 (fasta id, inte visade nummer)
+            const utan = kapitel.flatMap(k => k.avsnitt).filter(a => !valdaAvs.has(a.id)).map(a => a.num);
             if (utan.length) p.set('utan', utan.join(','));
         }
         p.set('tid', tidSel.value);
@@ -887,7 +887,7 @@ body.laborans { overflow: hidden; }
         const kap = kapParam.length ? kapParam : finns;   // inget kapitel angivet: hela kursen
         const utan = (params.get('utan') || '').split(',').map(s => s.trim()).filter(Boolean);
         const avs = kursParam.kapitel.filter(k => kap.includes(k.nr)).flatMap(k => k.avsnitt)
-            .filter(a => !utan.includes(String(a.nr)));
+            .filter(a => !utan.includes(a.num));
         if (avs.length) {
             valdKurs = kursParam.kod;
             valdaAvs = new Set(avs.map(a => a.id));

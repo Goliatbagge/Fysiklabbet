@@ -8132,6 +8132,9 @@ window.EXITTICKETS = {
       'En laddning som rör sig längs fältlinjerna påverkas inte. Det är bara den del av rörelsen som är vinkelrät mot fältet som ger kraft.',
     ],
   },
+],
+
+'fy2-3.15': [
   {
     question: 'En elektron går i en cirkelbana vinkelrätt mot ett homogent magnetfält. Vad händer med elektronens fart under ett varv?',
     choices: [
@@ -8162,6 +8165,86 @@ window.EXITTICKETS = {
       'Radien halveras om fältet fördubblas, inte farten. En snabbare partikel är svårare att böja av.',
       'Farten står i kvadrat i centripetalkraften, men en gång till i den magnetiska kraften. En faktor *v* förkortas bort, så radien blir bara dubbelt så stor.',
       'Det är periodtiden $T = \\dfrac{2\\pi \\cdot m}{q \\cdot B}$ som inte beror på farten. Radien gör det.',
+    ],
+  },
+  {
+    question: 'Vilket samband är utgångspunkten när du räknar på en laddad partikel som går i en cirkelbana i ett magnetfält?',
+    choices: [
+      'Den magnetiska kraften är lika stor som tyngdkraften',
+      'Den magnetiska kraften är centripetalkraften',
+      'Den magnetiska kraften är noll',
+      'Den magnetiska kraften är lika stor som den elektriska kraften',
+    ],
+    correct: 1,
+    why: [
+      'Tyngdkraften på en partikel är så liten att den kan försummas. Den har ingen betydelse för cirkelbanan.',
+      'Kraften är vinkelrät mot hastigheten och pekar mot cirkelns medelpunkt. Därför är $F_\\mathrm{m} = F_\\mathrm{c}$, alltså $q \\cdot v \\cdot B = \\dfrac{m \\cdot v^2}{r}$.',
+      'Utan kraft hade partikeln fortsatt rakt fram med konstant fart. Det är kraften som böjer banan till en cirkel.',
+      'I ett område med bara ett magnetfält finns ingen elektrisk kraft från något yttre fält.',
+    ],
+  },
+  {
+    question: 'En proton går moturs i en cirkelbana i ett magnetfält. Åt vilket håll går en elektron i samma fält?',
+    choices: [
+      'Också moturs',
+      'Elektronen går rakt fram',
+      'Medurs',
+      'Det beror på elektronens fart',
+    ],
+    correct: 2,
+    why: [
+      'Protonen och elektronen har laddningar med olika tecken, så krafterna på dem är motsatt riktade när de rör sig åt samma håll.',
+      'Elektronen är laddad och påverkas av en magnetisk kraft när den rör sig vinkelrätt mot fältet. Därför kröks dess bana.',
+      'Elektronen har negativ laddning, så strömriktningen är motsatt rörelseriktningen. Kraften blir motsatt riktad jämfört med protonens, och elektronen går åt andra hållet.',
+      'Farten har betydelse för hur stor cirkeln blir, men inte för åt vilket håll partikeln går runt.',
+    ],
+  },
+  {
+    question: 'Två protoner går i cirkelbanor i samma homogena magnetfält. Den ena har dubbelt så stor fart som den andra. Vilken av protonerna gör ett varv på kortast tid?',
+    choices: [
+      'Den snabbare',
+      'De behöver lika lång tid',
+      'Den långsammare',
+      'Det går inte att avgöra utan att veta flödestätheten',
+    ],
+    correct: 1,
+    why: [
+      'Den snabbare protonen har också dubbelt så stor radie, så dess varv är dubbelt så långt.',
+      'Dubbla farten ger dubbla radien och därför dubbelt så lång omkrets. Tiden för ett varv blir densamma, $T = \\dfrac{2\\pi \\cdot m}{q \\cdot B}$.',
+      'Den långsammare protonen har visserligen ett kortare varv, men den rör sig långsammare i samma grad.',
+      'Flödestätheten är densamma för båda protonerna, så den behövs inte för jämförelsen.',
+    ],
+  },
+  {
+    question: 'En laddad partikel kommer in snett mot fältlinjerna i ett homogent magnetfält, och banan blir en skruvlinje. Vad händer med den del av hastigheten som är parallell med fältlinjerna?',
+    choices: [
+      'Den ökar hela tiden',
+      'Den minskar till noll',
+      'Den böjs runt i en cirkel',
+      'Den är konstant',
+    ],
+    correct: 3,
+    why: [
+      'Ingen magnetisk kraft verkar längs fältlinjerna, så den delen av hastigheten kan inte öka.',
+      'Magnetfältet bromsar inte partikeln. Farten är konstant i ett magnetfält.',
+      'Det är den del av hastigheten som är vinkelrät mot fältet som böjs runt i en cirkel.',
+      'Komposanten längs fältet ger ingen magnetisk kraft. Partikeln rör sig därför framåt med konstant fart samtidigt som den går runt.',
+    ],
+  },
+  {
+    question: 'En elektron och en proton kommer med samma fart vinkelrätt in i samma magnetfält. Vilken partikel får störst radie i sin cirkelbana?',
+    choices: [
+      'Elektronen, eftersom den är lättare',
+      'Radierna är lika stora, eftersom laddningarna är lika stora',
+      'Protonen, eftersom den har större massa',
+      'Elektronen, eftersom den är negativ',
+    ],
+    correct: 2,
+    why: [
+      'En lättare partikel böjs av lättare och får därför en mindre cirkel.',
+      'Laddningarna är lika stora och krafterna är därför lika stora, men massorna är olika. Samma kraft böjer av en tung partikel mindre.',
+      'Ur $q \\cdot v \\cdot B = \\dfrac{m \\cdot v^2}{r}$ får vi $r = \\dfrac{m \\cdot v}{q \\cdot B}$. Med samma fart, laddning och fält ger större massa en större radie.',
+      'Laddningens tecken avgör åt vilket håll partikeln går runt, inte hur stor cirkeln är.',
     ],
   },
 ],

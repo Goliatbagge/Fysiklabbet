@@ -460,6 +460,7 @@
         })();
 
         const UPDATES = [
+            { date: '2026-12-27', href: 'katalog.html?id=fy2-3.15', title: 'Nytt avsnitt: cirkelbana i magnetfält', text: 'Hur stor cirkeln blir, varför farten inte spelar någon roll för tiden ett varv tar och när banan blir en skruvlinje. Masspektrometern kommer nu direkt efteråt i Fysik nivå 2.' },
             { date: '2026-12-26', href: 'katalog.html?id=fy2-3.13&block=genomgang-film', title: 'Genomgång på film: virvelströmmar', text: 'Avsnittet om virvelströmmar i Fysik nivå 2 finns nu också som film, överst i avsnittet. Hur kan en pendel av aluminium bromsas in utan att något nuddar den? Filmen visar strömmarna som uppstår inne i metallen, och hur de används i magnetbromsar och induktionshällar.' },
             { date: '2026-12-26', href: 'katalog.html?id=fy2-3.14&block=genomgang-film', title: 'Genomgång på film: magnetfältsmätare och Halleffekt', text: 'Avsnittet om magnetfältsmätare och Halleffekt i Fysik nivå 2 finns nu också som film, överst i avsnittet. Hur kan en mobil veta var norr är, utan någon kompassnål? Filmen visar hur elektronerna trycks åt sidan i en tunn platta, och hur spänningen som uppstår används för att mäta magnetfält.' },
             { date: '2026-12-26', href: 'katalog.html?id=fy2-4.1&block=genomgang-film', title: 'Genomgång på film: elektromagnetiska vågor och ljus', text: 'Avsnittet om elektromagnetiska vågor och ljus i Fysik nivå 2 finns nu också som film, överst i avsnittet. Vad har en lampa, en mobilmast, en mikrovågsugn och en röntgenapparat gemensamt? Filmen går igenom hela spektrumet, från radiovågor till gammastrålning, och visar varför ljuset blir svagare när vi går längre bort.' },
@@ -882,7 +883,7 @@
                                     </div>
                                     <div className="lab-search-result-desc">{sim.description}</div>
                                 </div>
-                                <div className="lab-search-result-meta">{sim.course.toUpperCase()}<br />{sim.num}</div>
+                                <div className="lab-search-result-meta">{sim.course.toUpperCase()}<br />{sim.visas || sim.num}</div>
                             </a>
                         ))}
                     </div>

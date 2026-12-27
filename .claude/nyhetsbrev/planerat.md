@@ -547,3 +547,8 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   (hur vi vet hur varm solen är) och `katalog.html?id=fy2-4.4&block=genomgang-film`
   (varför en penna i ett glas vatten ser bruten ut). Kommer fler filmer samma
   vecka räcker en gemensam punkt. Bocka av här när brevet är skrivet.
+
+- **Nytt avsnitt: Cirkelbana i magnetfält (2026-12-27).** Fysik nivå 2,
+  `katalog.html?id=fy2-3.15`. Utbrutet ur avsnittet om laddade partiklar, med
+  egna övningar. Kapitlets ordning och nummer är ändrade: skriv inga
+  avsnittsnummer för kapitel 3, bara titlar. Bocka av här när brevet är skrivet.

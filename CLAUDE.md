@@ -1348,6 +1348,29 @@ efter ett lärarmejl). Samma mekanism som Matematik 1b/1c: `DELADE` +
 - `fy1-3.S` (sammanfattningen) och enhetskollen fy1-3 täcker ännu inte
   kraftmomentet.
 
+## ⚠️ Fysik nivå 2 kapitel 3: visat nummer och fast id skiljer sig åt
+
+Ordningen i kapitlet ändrades 2026-12-27: cirkelbanan bröts ut ur 3.4 till
+ett eget avsnitt, och masspektrometern flyttades fram. **Avsnittens id
+ändrades inte**, för annars hade gamla länkar (YouTube, sociala medier,
+nyhetsbrev, Google, lärares planeringar) lett till fel avsnitt.
+
+| Visas som | id och filnamn | Avsnitt |
+|---|---|---|
+| 3.4 | `fy2-3.4` | Laddade partiklar i magnetfält |
+| 3.5 | `fy2-3.15` | Cirkelbana i magnetfält |
+| 3.6 | `fy2-3.12` | Hastighetsväljare och masspektrometer |
+| 3.7–3.13 | `fy2-3.5`–`fy2-3.11` | Strömförande ledare … Transformator |
+| 3.14 | `fy2-3.13` | Virvelströmmar |
+| 3.15 | `fy2-3.14` | Magnetfältsmätare och Halleffekt |
+
+- `num` i `data/katalog.js` är det fasta id:t, `visas` är numret som skrivs
+  ut. **Skriv ut `visas || num`, bygg id och adresser med `num`.**
+- Säger användaren "3.7" om det här kapitlet menas numret på sajten, alltså
+  `fy2-3.5`. Slå upp i tabellen innan du öppnar en fil, och fråga vid
+  tveksamhet.
+- Skriv aldrig ett avsnittsnummer i löptext för kapitlet. Länka med titeln.
+
 ## ⚠️ KRITISK: Navigation i ALLA HTML-filer
 
 **Varje HTML-simulering MÅSTE innehålla:**

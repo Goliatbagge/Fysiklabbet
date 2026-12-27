@@ -250,7 +250,7 @@
                         return true;
                     }).map(function (b, j) {
                         return '<li class="lab-ovningsblad-rad"><div class="lab-ovningsblad-text">' +
-                            (j === 0 ? '<p class="ob-avsnitt">Avsnitt <a class="artikel-lank" href="katalog.html?id=' + esc(a.id) + ':ovningsblad">' + esc(a.num) + ' ' + em(a.title) + '</a></p>' : '') +
+                            (j === 0 ? '<p class="ob-avsnitt">Avsnitt <a class="artikel-lank" href="katalog.html?id=' + esc(a.id) + ':ovningsblad">' + esc(a.visas || a.num) + ' ' + em(a.title) + '</a></p>' : '') +
                             '<div class="lab-ovningsblad-titel">' + em(b.titel) + '</div>' +
                             '<div class="lab-ovningsblad-meta"><span class="lab-ovningsblad-niva">Nivå: ' + esc((b.niva || []).join(' - ')) + '</span>' +
                             (b.antal ? '<span> · ' + b.antal + ' uppgifter</span>' : '') + '</div>' +

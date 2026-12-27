@@ -547,3 +547,8 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   (hur vi vet hur varm solen är) och `katalog.html?id=fy2-4.4&block=genomgang-film`
   (varför en penna i ett glas vatten ser bruten ut). Kommer fler filmer samma
   vecka räcker en gemensam punkt. Bocka av här när brevet är skrivet.
+
+- **Ny simulering: ljudets hastighet i stål, vatten och luft (byggd 2026-12-27).**
+  Fysik nivå 2, `katalog.html?id=fy2-2.10&block=ljudmaterial`. En klocka vid
+  en fyr ringer, och ljudet når mätstationen 1 km bort efter 0,20 s genom stålet,
+  0,67 s genom vattnet och 2,92 s genom luften. Bocka av här när brevet är skrivet.

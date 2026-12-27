@@ -56,6 +56,7 @@
  *           ytvag (fy2-2.7, visa: vatten | rayleigh: partiklarnas banor i en ytvåg),
  *           fasvag (fy2-2.7: en våg med partiklar i fas och i motfas),
  *           vagstallning (fy2-2.7: en puls vandrar nedåt i en hängande vågställning),
+ *           ljudmaterial (fy2-2.10: en klocka vid en fyr hörs genom stål, vatten och luft, 3D),
  *           vagtank (fy2-2.13: vågfronter bryts vid gränsen mellan djupt och grunt vatten, åt båda hållen)
  *           vagbotten (fy2-2.13: vattnets banor från djupt till grunt vatten, varför vågen saktar in)
  *           udde (fy2-2.13: vågor böjs mot en udde, energin samlas där och sprids ut i bukterna)
@@ -726,6 +727,29 @@
         '.ms-bl-avl{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-family:' + FONT + ';font-size:14px;color:#8a93a5;font-style:normal;font-variant-numeric:tabular-nums;}',
         '.ms-bl-avl b{font-weight:600;font-size:16px;}',
         '.minisim-card.ms-bl .minisim-btn.ms-vald{border-color:#d06a30;color:#ffd9bf;background:#2a1a12;}',
+        '.ms-lm-banor{display:grid;gap:5px;margin-top:10px;font-family:' + FONT + ';font-size:14px;color:#aab1bf;font-style:normal;line-height:1.3;font-variant-numeric:tabular-nums;}',
+        '.ms-lm-rad{display:grid;grid-template-columns:62px 112px 1fr 62px;align-items:center;gap:8px;}',
+        '.ms-lm-namn{font-weight:600;font-size:15px;}',
+        '.ms-lm-spar{display:block;height:9px;border-radius:5px;background:#1c222e;overflow:hidden;}',
+        '.ms-lm-spar i{display:block;height:100%;width:0;border-radius:5px;opacity:.85;}',
+        '.ms-lm-rad.ms-klar .ms-lm-spar i{opacity:1;}',
+        '.ms-lm-tid{text-align:right;font-weight:600;font-size:15px;color:#f3eee4;white-space:nowrap;}',
+        '.ms-lm-et{position:absolute;left:0;top:0;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;font:600 15px ' + FONT + ';font-style:normal;color:#fdf6e8;background:rgba(10,14,22,.62);padding:3px 9px;border-radius:4px;}',
+        '.ms-lm-klocka{position:absolute;left:12px;bottom:10px;font:600 26px/1 ' + FONT + ';font-style:normal;color:#fdf6e8;background:rgba(10,14,22,.62);padding:7px 11px;border-radius:4px;font-variant-numeric:tabular-nums;pointer-events:none;}',
+        '.ms-lm .minisim-canvas{aspect-ratio:664/370;height:auto;}',
+        '.ms-lm-regl{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;}',
+        '.ms-lm-regl .minisim-slider-row{flex:1 1 280px;}',
+        '.minisim-card.ms-lm:fullscreen .ms-lm-regl,.minisim-card.ms-lm:-webkit-full-screen .ms-lm-regl{width:min(92vw,760px);}',
+        '.ms-lm-knappar{gap:7px;}.ms-lm-knappar .minisim-btn{padding:9px 11px;}.ms-lm-knappar .minisim-btn:disabled{opacity:.45;cursor:default;}',
+        '.ms-lm-info{color:#aab1bf;min-height:2.9em;}',
+        '.minisim-card.ms-lm .minisim-btn.ms-vald{border-color:#d06a30;color:#ffd9bf;background:#2a1a12;}',
+        '.minisim-card.ms-lm:fullscreen .ms-lm-banor,.minisim-card.ms-lm:-webkit-full-screen .ms-lm-banor{width:min(92vw,760px);}',
+        '@media (max-width:600px){.ms-lm .minisim-canvas{aspect-ratio:1/1;}.ms-lm-et{font-size:14px;padding:2px 7px;}.ms-lm-klocka{font-size:22px;}',
+        '.ms-lm-banor{gap:8px;}.ms-lm-rad{grid-template-columns:auto 1fr auto;gap:3px 8px;}.ms-lm-spar{grid-column:1/-1;grid-row:2;}',
+        '.ms-lm-knappar{display:grid;grid-template-columns:1fr 1fr;}.ms-lm-knappar .minisim-btn{padding:11px 6px;}',
+        '.ms-lm-regl .minisim-slider-row{flex-basis:100%;flex-wrap:nowrap;}.ms-lm-regl .minisim-slider{flex:1 1 0;width:0;min-width:0;}.ms-lm-regl .minisim-slider-val{min-width:0;white-space:nowrap;}',
+        '.minisim-card.ms-lm:fullscreen{justify-content:flex-start;overflow-y:auto;}.minisim-card.ms-lm:fullscreen .minisim-scene{width:100%;}.minisim-card.ms-lm:fullscreen .minisim-canvas{aspect-ratio:auto;height:44vh;}}',
+        '.minisim-card.ms-lm:fullscreen .minisim-info{width:min(92vw,760px);}.minisim-card.ms-lm:fullscreen .minisim-controls{width:min(92vw,760px);}',
         '.minisim-card.ms-bl:fullscreen .ms-bl-svar,.minisim-card.ms-bl:-webkit-full-screen .ms-bl-svar{width:min(92vw,640px);}',
         '.minisim-card.ms-bl:fullscreen .minisim-scene,.minisim-card.ms-bl:-webkit-full-screen .minisim-scene{width:100%;}',
         '.lab-minisim p{margin:0;}'
@@ -30409,6 +30433,960 @@
         storlek(); sync(); render();
     }
 
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: ljudmaterial (fy2-2.10: ljudets hastighet i olika material)
+    // ══════════════════════════════════════════════════════════════════════
+    // Ett slag, tre vägar. En klocka vid en fyr hänger i ett stålrör. Röret går
+    // vidare längs en pir och även ned i vattnet, så när klockan ringer går
+    // ljudet samtidigt genom stålet, vattnet och luften till en mätstation på
+    // avståndet s (100–1 000 m), där en givare på röret, en hydrofon och en
+    // mikrofon tar emot det. Hastigheterna är genomgångens tabellvärden.
+    //
+    // Koordinater (m): x längs piren med klockan vid x = 0, y uppåt från
+    // vattenytan, z mot kameran. Bara vågfronternas tjocklek och lyktornas
+    // sken är förstorade: de följer kamerans avstånd, så att de syns både på
+    // nära håll och i översikten. Blå timmen, eftersom de lysande
+    // vågfronterna behöver en mörk bakgrund.
+    function buildLjudmaterial(node, cfg) {
+        var MED = [
+            { id: 'stal', namn: 'Stål', i: 'i stål', v: 5000, ca: 'cirka ', farg: '#ffc14d', rgb: [1.0, 0.72, 0.25] },
+            { id: 'vatten', namn: 'Vatten', i: 'i vatten', v: 1500, ca: 'cirka ', farg: '#5cc8ff', rgb: [0.30, 0.76, 1.0] },
+            { id: 'luft', namn: 'Luft', i: 'i luft', v: 343, ca: '', farg: '#f4f1ea', rgb: [0.98, 0.96, 0.90] }
+        ];
+        var FONT_C = 'Poppins, system-ui, sans-serif';
+        var SLOW = 3;                            // ultrarapid: farten delas med detta
+        var s = 1000;                            // avståndet till mätstationen (m)
+        var t = null;                            // tid sedan slaget (s), null = inget slag än
+        var slag = null;                         // kläppens rörelse: { fas, u }
+        var framme = [false, false, false];
+        var vyVal = 'folj';
+
+        function tal(v, d) {
+            var p = msTal(v, d).split(',');
+            p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+            return p.join(',');
+        }
+        function ank(i) { return s / MED[i].v; }
+
+        // ── Kortet ────────────────────────────────────────────────────────
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-bred ms-lm';
+        if (cfg.titel) {
+            var tt = document.createElement('div');
+            tt.className = 'minisim-title';
+            tt.textContent = cfg.titel;
+            card.appendChild(tt);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.style.touchAction = 'pan-y';
+        canvas.style.cursor = 'grab';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'En klocka vid en fyr ringer. Den hänger i ett stålrör som löper längs en pir. Ljudet går samtidigt genom röret, ' +
+            'vattnet och luften till en mätstation långt bort. Det kommer först fram genom stålet, sedan genom ' +
+            'vattnet och sist genom luften.');
+        scene.appendChild(canvas);
+        var sndBtn = document.createElement('button');
+        sndBtn.type = 'button';
+        sndBtn.className = 'minisim-sndbtn';
+        sndBtn.setAttribute('aria-label', 'Ljud på/av');
+        var SND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>';
+        var SND_PA = SND + '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+        var SND_AV = SND + '<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>';
+        sndBtn.innerHTML = SND_PA;
+        sndBtn.title = 'Stäng av ljudet';
+        scene.appendChild(sndBtn);
+        function etikett(cls) {
+            var e = document.createElement('div');
+            e.className = 'ms-lm-et ' + (cls || '');
+            scene.appendChild(e);
+            return e;
+        }
+        var klocka = document.createElement('div');
+        klocka.className = 'ms-lm-klocka';
+        scene.appendChild(klocka);
+        card.appendChild(scene);
+        msFullskarm(card, scene, 664 / 370, 248);
+
+        // De tre banorna: hur långt ljudet har hunnit i varje material.
+        var banor = document.createElement('div');
+        banor.className = 'ms-lm-banor';
+        var rader = MED.map(function (m) {
+            var r = document.createElement('div');
+            r.className = 'ms-lm-rad';
+            r.innerHTML = '<span class="ms-lm-namn" style="color:' + m.farg + '">' + m.namn +
+                '</span><span class="ms-lm-v">' + m.ca + tal(m.v, 0) + '\u00a0m/s</span>' +
+                '<span class="ms-lm-spar"><i style="background:' + m.farg + '"></i></span>' +
+                '<span class="ms-lm-tid"></span>';
+            banor.appendChild(r);
+            return { el: r, fyll: r.querySelector('i'), tid: r.querySelector('.ms-lm-tid') };
+        });
+        card.appendChild(banor);
+
+        function rad() {
+            var d = document.createElement('div');
+            d.className = 'minisim-controls';
+            card.appendChild(d);
+            return d;
+        }
+        function knapp(text, plats, cls) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn' + (cls ? ' ' + cls : '');
+            b.textContent = text;
+            plats.appendChild(b);
+            return b;
+        }
+        var r1 = rad();
+        r1.classList.add('ms-lm-knappar');
+        var slaBtn = knapp('Ring i klockan', r1, 'ms-primar');
+        var omBtn = knapp('Börja om', r1);
+        var vyer = [['folj', 'Följ ljudet'], ['slag', 'Klockan'], ['over', 'Översikt'], ['mat', 'Mätstationen']];
+        var vyBtn = {};
+        vyer.forEach(function (v) { vyBtn[v[0]] = knapp(v[1], r1); });
+
+        var sRad = document.createElement('div');
+        sRad.className = 'minisim-slider-row';
+        sRad.innerHTML = '<span class="minisim-slider-lbl">Avstånd <em>s</em></span>' +
+            '<input type="range" class="minisim-slider" min="100" max="1000" step="50" value="1000" ' +
+            'aria-label="Avståndet till mätstationen i meter"><span class="minisim-slider-val"></span>';
+        var sIn = sRad.querySelector('input'), sVal = sRad.querySelector('.minisim-slider-val');
+        var slowLbl = document.createElement('label');
+        slowLbl.className = 'minisim-check';
+        var slowCb = document.createElement('input');
+        slowCb.type = 'checkbox';
+        slowCb.checked = true;
+        slowLbl.appendChild(slowCb);
+        slowLbl.appendChild(document.createTextNode(' Ultrarapid (en tredjedel av farten)'));
+        var r2 = document.createElement('div');
+        r2.className = 'ms-lm-regl';
+        card.appendChild(r2);
+        r2.appendChild(sRad);
+        r2.appendChild(slowLbl);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod ms-lm-info';
+        card.appendChild(info);
+        node.appendChild(card);
+
+        // ── Ljud (Web Audio) ──────────────────────────────────────────────
+        // Samma slag, men olika klang: genom stålet kort och ljust, genom
+        // vattnet dovt, genom luften svagt och med de höga tonerna dämpade.
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var actx = null, ljudPa = true;
+        function vakna() {
+            if (!AC) return;
+            if (!actx) { try { actx = new AC(); } catch (e) { AC = null; return; } }
+            if (actx.state === 'suspended') actx.resume();
+        }
+        var KLANG = {     // klockans deltoner: underton, grundton, ters, kvint, oktav ...
+            slag: { toner: [330, 660, 785, 990, 1320, 1980, 2640], tid: 2.6, styrka: 0.17, lp: 9000 },
+            stal: { toner: [1320, 1980, 2640, 3960], tid: 0.5, styrka: 0.2, lp: 12000 },
+            vatten: { toner: [165, 330, 660], tid: 0.7, styrka: 0.34, lp: 700 },
+            luft: { toner: [330, 660, 785, 990, 1320], tid: 2.4, styrka: 0.16, lp: 2200 }
+        };
+        function klang(id) {
+            if (!actx || !ljudPa) return;
+            var k = KLANG[id], t0 = actx.currentTime + 0.005;
+            var ut = actx.createGain(), lp = actx.createBiquadFilter();
+            lp.type = 'lowpass'; lp.frequency.value = k.lp;
+            ut.gain.value = k.styrka;
+            lp.connect(ut); ut.connect(actx.destination);
+            k.toner.forEach(function (f, n) {
+                var o = actx.createOscillator(), g = actx.createGain(), T = k.tid / (1 + 0.35 * n);
+                o.frequency.value = f;
+                g.gain.setValueAtTime(0, t0);
+                g.gain.linearRampToValueAtTime(1 / (1 + 0.6 * n), t0 + 0.003);
+                g.gain.exponentialRampToValueAtTime(0.0008, t0 + T);
+                o.connect(g); g.connect(lp);
+                o.start(t0); o.stop(t0 + T + 0.02);
+            });
+        }
+        sndBtn.addEventListener('click', function () {
+            ljudPa = !ljudPa;
+            sndBtn.innerHTML = ljudPa ? SND_PA : SND_AV;
+            sndBtn.title = ljudPa ? 'Stäng av ljudet' : 'Sätt på ljudet';
+        });
+
+        // ── Texter ────────────────────────────────────────────────────────
+        function syncText() {
+            sVal.textContent = tal(s, 0) + ' m';
+            for (var i = 0; i < 3; i++) {
+                var andel = t === null ? 0 : Math.min(1, t * MED[i].v / s);
+                rader[i].fyll.style.width = (100 * andel).toFixed(2) + '%';
+                var klar = andel >= 1;
+                rader[i].tid.textContent = klar ? tal(ank(i), 2) + ' s' : '';
+                rader[i].el.classList.toggle('ms-klar', klar);
+            }
+            klocka.textContent = tal(t === null ? 0 : Math.min(t, ank(2)), 2) + ' s';
+            var nu;
+            if (t === null) {
+                nu = 'Klockan hänger i ett stålrör som går längs hela piren och ned i vattnet. ' +
+                    'Vilket ljud kommer först fram till mätstationen? Gissa och ring sedan.';
+            } else if (!framme[2]) {
+                nu = 'Vågfronterna är ritade så att de syns. I verkligheten är ljudvågorna osynliga.';
+            } else {
+                nu = 'Samma klocka hördes tre gånger. Ljudet kom fram efter cirka ' + tal(ank(0), 2) + ' s genom stålet, ' +
+                    tal(ank(1), 2) + ' s genom vattnet och ' + tal(ank(2), 2) + ' s genom luften.';
+            }
+            if (info.textContent !== nu) info.textContent = nu;
+            omBtn.disabled = t === null && !slag;
+            for (var v in vyBtn) vyBtn[v].classList.toggle('ms-vald', v === vyVal);
+        }
+        syncText();
+
+        laddaThree().then(function () {
+            try {
+                if (!window.THREE) throw new Error('three');
+                bygg(window.THREE);
+            } catch (e) {
+                info.textContent = 'Kunde inte ladda 3D-grafiken.';
+                if (window.console) console.warn(e);
+            }
+        });
+
+        function bygg(THREE) {
+            var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            var sc = new THREE.Scene();
+            var DIS = 0x8fabb3;                  // diset vid horisonten
+            function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
+            // r128 lägger på diset efter färgkodningen, så färgen anges i sRGB.
+            sc.fog = new THREE.FogExp2(DIS, 0.00024);
+            var cam = new THREE.PerspectiveCamera(42, 664 / 370, 0.2, 9000);
+            var i;
+            var DY = 1.1;                        // pirens däck över vattnet (m)
+            var RZ = 1.62, RY = 1.32, RR = 0.11; // stålrörets z, höjd och radie
+            function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+
+            // frö, så att landskapet ser likadant ut varje gång
+            var fro = 11;
+            function rnd() { fro = (fro * 16807) % 2147483647; return (fro - 1) / 2147483646; }
+
+            // ---- ljus: månen och de varma lamporna på piren ----
+            sc.add(new THREE.HemisphereLight(0xa9cbe8, 0x32414c, 0.85));
+            var sol = new THREE.DirectionalLight(0xcfe2ff, 0.75);
+            sol.castShadow = true;
+            sol.shadow.mapSize.set(1024, 1024);
+            sol.shadow.camera.left = sol.shadow.camera.bottom = -16;
+            sol.shadow.camera.right = sol.shadow.camera.top = 16;
+            sol.shadow.camera.near = 1; sol.shadow.camera.far = 120;
+            sol.shadow.bias = -0.0015;
+            sc.add(sol); sc.add(sol.target);
+            var varm = new THREE.PointLight(0xffb566, 1.5, 17, 1.6);
+            sc.add(varm);
+            function solVid(x) {
+                sol.position.set(x + 20, 38, 30);
+                sol.target.position.set(x, 0, 0);
+                varm.position.set(x ? x + 2.2 : 1.4, 4.0, x ? 1.6 : 3.0);
+            }
+            solVid(0);
+
+            // ---- himmel och hav delar samma himmelsfunktion ----
+            var HIMMEL =
+                'const vec3 MANE = vec3(-.3300,.1080,-.9378);' +
+                'vec3 himmelsfarg(vec3 n){ float h = max(n.y, 0.);' +
+                'vec3 c = mix(vec3(.561,.671,.702), vec3(.36,.55,.67), smoothstep(0., .10, h));' +
+                'c = mix(c, vec3(.13,.29,.47), smoothstep(.07, .30, h));' +
+                'c = mix(c, vec3(.03,.08,.20), smoothstep(.26, .90, h));' +
+                'float g = max(dot(n, MANE), 0.); c += vec3(.20,.24,.24) * pow(g, 40.);' +
+                'return c; }';
+            var himmel = new THREE.Mesh(new THREE.SphereGeometry(7000, 32, 20), new THREE.ShaderMaterial({
+                side: THREE.BackSide, depthWrite: false, fog: false,
+                vertexShader: 'varying vec3 d; void main(){ d = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+                fragmentShader: 'precision highp float; varying vec3 d;' + HIMMEL +
+                    'float slump(vec3 p){ return fract(sin(dot(p, vec3(12.99,78.23,37.72))) * 43758.5); }' +
+                    'void main(){ vec3 n = normalize(d); vec3 c = himmelsfarg(n);' +
+                    'float g = dot(n, MANE); c = mix(c, vec3(1.,.98,.90), smoothstep(.99955, .99968, g));' +
+                    'vec3 q = floor(n * 210.); vec3 m = fract(n * 210.) - .5;' +
+                    'float st = step(.9965, slump(q)) * smoothstep(.22, .0, length(m)); c += st * .8 * smoothstep(.10, .40, n.y);' +
+                    'c = mix(c, vec3(.561,.671,.702), 1. - smoothstep(-.01, .03, n.y));' +
+                    'gl_FragColor = vec4(c, 1.); }'
+            }));
+            sc.add(himmel);
+
+            var uVatten = { tid: { value: 0 }, r: { value: -1 }, bredd: { value: 10 }, styrka: { value: 0 },
+                            disT: { value: 0.00024 } };
+            var vatten = new THREE.Mesh(new THREE.PlaneGeometry(14000, 14000), new THREE.ShaderMaterial({
+                uniforms: uVatten,
+                vertexShader: 'varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+                fragmentShader:
+                    'precision highp float; varying vec3 w; uniform float tid, r, bredd, styrka, disT;' + HIMMEL +
+                    'void main(){ vec3 v = w - cameraPosition; float L = length(v); v /= L;' +
+                    // små krusningar nära kameran och långa dyningar längre bort
+                    'float k = exp(-L / 60.), k2 = exp(-L / 900.);' +
+                    'float a = sin(w.x*2.1 + w.z*1.3 + tid*1.4) + sin(w.x*-1.2 + w.z*2.9 + tid*1.9) + .6*sin(w.x*4.7 - w.z*3.1 + tid*2.6);' +
+                    'float b = sin(w.x*1.7 - w.z*2.3 + tid*1.2) + sin(w.x*3.3 + w.z*.9 - tid*1.7);' +
+                    'float a2 = sin(w.x*.071 + w.z*.113 + tid*.5) + sin(w.x*-.043 + w.z*.187 + tid*.7);' +
+                    'vec3 n = normalize(vec3(a*.030*k + a2*.012*k2, 1., b*.030*k + a2*.020*k2));' +
+                    'float f = pow(1. - max(dot(-v, n), 0.), 4.);' +
+                    'vec3 sp = reflect(v, n); sp.y = abs(sp.y);' +
+                    'vec3 c = mix(vec3(.018,.085,.135), himmelsfarg(sp), clamp(.05 + .85*f, 0., 1.));' +
+                    'c += vec3(.75,.80,.72) * pow(max(dot(sp, MANE), 0.), 260.) * .55;' +
+                    'c = mix(c, vec3(.561,.671,.702), 1. - exp(-disT*disT*L*L));' +
+                    // vågfronten i vattnet: lysande ringar på avståndet r från röret
+                    'float d = r - length(w.xz - vec2(0., 1.62));' +
+                    'float band = d > 0. ? exp(-d/(bredd*1.5)) * (.5 + .5*cos(d/bredd*6.283)) : exp(-d*d/(bredd*bredd*.03));' +
+                    'c += vec3(.05,.62,.95) * band * styrka;' +
+                    'gl_FragColor = vec4(c, 1.); }'
+            }));
+            vatten.rotation.x = -Math.PI / 2;
+            sc.add(vatten);
+
+            function duk(n, rita) {
+                var c = document.createElement('canvas');
+                c.width = c.height = n;
+                rita(c.getContext('2d'), n);
+                var x = new THREE.CanvasTexture(c);
+                x.encoding = THREE.sRGBEncoding;
+                return x;
+            }
+            function mat(h, rough, metal) {
+                return new THREE.MeshStandardMaterial({ color: lin(h), roughness: rough == null ? 0.9 : rough, metalness: metal || 0 });
+            }
+            var tra = mat(0x8a7560), traMork = mat(0x5b4c40), stal = mat(0xb4bec8, 0.35, 0.35),
+                svart = mat(0x23282f, 0.6, 0.2), vit = mat(0xf0ece2, 0.8), rod = mat(0xa8321f, 0.85),
+                massing = mat(0xd9a03a, 0.28, 0.45), rep = mat(0xe6d9bd, 0.95), gul = mat(0xe8b02c, 0.5);
+            massing.emissive = lin(0x3a2406);
+            var lyser = new THREE.MeshBasicMaterial({ color: 0xffd894 });
+            function lagg3(geo, m, x, y, z, plats) {
+                var o = new THREE.Mesh(geo, m);
+                o.position.set(x, y, z);
+                o.castShadow = o.receiveShadow = true;
+                (plats || sc).add(o);
+                return o;
+            }
+            function lada(m, x, y, z, dx, dy, dz, plats) { return lagg3(new THREE.BoxGeometry(dx, dy, dz), m, x, y, z, plats); }
+            function stang(a, b, r, m, plats) {
+                var o = lagg3(new THREE.CylinderGeometry(r, r, a.distanceTo(b), 14), m, 0, 0, 0, plats);
+                o.position.copy(a).add(b).multiplyScalar(0.5);
+                o.quaternion.setFromUnitVectors(V(0, 1, 0), b.clone().sub(a).normalize());
+                return o;
+            }
+            function rorBana(p, r, m, plats) {
+                var o = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p), 48, r, 14), m);
+                o.castShadow = true;
+                (plats || sc).add(o);
+                return o;
+            }
+
+            // ---- piren: däck, bärlinor, pålar, rörfästen och lyktor ----
+            // Allt är instansierat för 1 km. byggPir() visar bara så många
+            // delar som avståndet till mätstationen kräver.
+            var dummy = new THREE.Object3D();
+            function serie(geo, m, antal, stall, farger) {
+                var o = new THREE.InstancedMesh(geo, m, antal);
+                for (var q = 0; q < antal; q++) {
+                    dummy.position.set(0, 0, 0); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1);
+                    stall(q, dummy);
+                    dummy.updateMatrix();
+                    o.setMatrixAt(q, dummy.matrix);
+                    if (farger) o.setColorAt(q, lin(farger[Math.floor(rnd() * farger.length)]));
+                }
+                o.castShadow = o.receiveShadow = true;
+                o.frustumCulled = false;
+                sc.add(o);
+                return o;
+            }
+            var X0 = -2.6;                       // pirens början
+            var plank = serie(new THREE.BoxGeometry(0.27, 0.06, 2.7), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95 }), 3370,
+                function (q, o) { o.position.set(X0 + q * 0.3, DY - 0.03, 0); o.rotation.y = (rnd() - 0.5) * 0.012; },
+                [0x8d7a66, 0x9a8671, 0x7d6b59, 0x857462, 0x93826f]);
+            var palar = serie(new THREE.CylinderGeometry(0.14, 0.15, 4, 10), traMork, 406,
+                function (q, o) { o.position.set(-1.6 + Math.floor(q / 2) * 5, -1.0, q % 2 ? 1.12 : -1.12); });
+            var fasten = serie(new THREE.BoxGeometry(0.1, 0.34, 0.42), svart, 203,
+                function (q, o) { o.position.set(3.4 + q * 5, RY - 0.24, RZ - 0.18); });
+            var flans = serie(new THREE.CylinderGeometry(0.17, 0.17, 0.12, 18), stal, 80,
+                function (q, o) { o.position.set(5.9 + q * 12.5, RY, RZ); o.rotation.z = Math.PI / 2; });
+            var LYKT = 25;                       // avståndet mellan lyktorna (m)
+            var stolpar = serie(new THREE.CylinderGeometry(0.045, 0.06, 2.7, 8), svart, 41,
+                function (q, o) { o.position.set(6 + q * LYKT, DY + 1.35, -1.2); });
+            var lyktor = serie(new THREE.SphereGeometry(0.15, 12, 10), lyser, 41,
+                function (q, o) { o.position.set(6 + q * LYKT, DY + 2.82, -1.2); });
+            lyktor.castShadow = false;
+            var linor = [-1.12, 1.12].map(function (z) { return lada(traMork, 0, DY - 0.19, z, 1, 0.24, 0.16); });
+            var ror = lagg3(new THREE.CylinderGeometry(RR, RR, 1, 20).rotateZ(Math.PI / 2), stal, 0, RY, RZ);
+            var RORSLUT = 5.5;                   // röret slutar så långt efter mätstationen (m)
+
+            // Lyktornas sken: punkter som aldrig blir mindre än några bildpunkter.
+            var uSken = { h: { value: 370 } };
+            function sken(pos, farg, stor) {
+                var g = new THREE.BufferGeometry();
+                g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+                var p = new THREE.Points(g, new THREE.ShaderMaterial({
+                    uniforms: { h: uSken.h, f: { value: new THREE.Color(farg) }, s: { value: stor } },
+                    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+                    vertexShader: 'uniform float h, s; void main(){ vec4 p = modelViewMatrix * vec4(position,1.); gl_Position = projectionMatrix * p; gl_PointSize = clamp(s * h * 1.3 / -p.z, h * .011, h * .42); }',
+                    fragmentShader: 'uniform vec3 f; void main(){ float d = length(gl_PointCoord - .5) * 2.; float a = pow(max(0., 1. - d), 2.4); gl_FragColor = vec4(f * a, 1.); }'
+                }));
+                p.frustumCulled = false;
+                sc.add(p);
+                return p;
+            }
+            var lp = [];
+            for (i = 0; i < 41; i++) lp.push(6 + i * LYKT, DY + 2.82, -1.2);
+            var lyktSken = sken(lp, '#ffb45e', 1.5);
+
+            function byggPir() {
+                var slut = s + 7;
+                plank.count = Math.min(3370, Math.ceil((slut - X0) / 0.3));
+                palar.count = Math.min(406, 2 * Math.ceil((slut + 1.6) / 5));
+                fasten.count = Math.min(203, Math.floor((s + RORSLUT - 3.4) / 5) + 1);
+                flans.count = Math.min(80, Math.floor((s - 5.9) / 12.5) + 1);
+                var nl = Math.min(41, Math.floor((s - 8) / LYKT) + 1);
+                stolpar.count = lyktor.count = nl;
+                lyktSken.geometry.setDrawRange(0, nl);
+                linor.forEach(function (l) { l.scale.x = slut - X0; l.position.x = (slut + X0) / 2; });
+                ror.scale.x = s + RORSLUT; ror.position.x = (s + RORSLUT) / 2;
+            }
+            byggPir();
+
+            // ---- klockan ----
+            // Klockan hänger i ett böjt stålrör. Samma rör går vidare längs
+            // piren och ned i vattnet, så slaget når alla tre materialen.
+            var KX = -0.95, KTOPP = 3.02;        // klockans mitt och upphängning
+            stang(V(0, -3, RZ), V(0, 2.9, RZ), RR, stal);
+            rorBana([V(0, 2.8, RZ), V(-0.02, 3.2, RZ), V(-0.22, 3.5, RZ), V(-0.5, 3.6, RZ), V(-0.78, 3.5, RZ), V(-0.93, 3.25, RZ), V(KX, KTOPP - 0.02, RZ)], RR, stal);
+            lagg3(new THREE.SphereGeometry(0.19, 20, 14), stal, 0, RY, RZ);
+            var klocka3 = new THREE.Group();
+            klocka3.position.set(KX, KTOPP, RZ);
+            sc.add(klocka3);
+            // profil (radie, höjd): krona, axel, midja och slagring
+            var pf = [[0, 0.02], [0.10, 0.02], [0.13, -0.03], [0.24, -0.07], [0.31, -0.15], [0.345, -0.28], [0.37, -0.45], [0.41, -0.62], [0.49, -0.77],
+                      [0.57, -0.86], [0.585, -0.90], [0.56, -0.92], [0.51, -0.90], [0.44, -0.76], [0.36, -0.60], [0.32, -0.42], [0.29, -0.24], [0.18, -0.11], [0, -0.09]]
+                .map(function (p) { return new THREE.Vector2(p[0], p[1]); });
+            var kl = new THREE.Mesh(new THREE.LatheGeometry(pf, 56), massing);
+            massing.side = THREE.DoubleSide;
+            kl.castShadow = true;
+            klocka3.add(kl);
+            [[0.352, -0.31], [0.358, -0.36], [0.455, -0.70]].forEach(function (p) {
+                var o = new THREE.Mesh(new THREE.TorusGeometry(p[0], 0.011, 8, 56), massing);
+                o.rotation.x = Math.PI / 2; o.position.y = p[1];
+                klocka3.add(o);
+            });
+            var pendel = new THREE.Group();      // kläppen med sitt rep
+            pendel.position.set(KX, KTOPP - 0.14, RZ);
+            sc.add(pendel);
+            stang(V(0, 0, 0), V(0, -0.74, 0), 0.026, svart, pendel);
+            lagg3(new THREE.SphereGeometry(0.105, 20, 16), svart, 0, -0.72, 0, pendel);
+            stang(V(0, -0.8, 0), V(0, -1.35, 0), 0.017, rep, pendel);
+            lagg3(new THREE.SphereGeometry(0.05, 12, 10), rep, 0, -1.37, 0, pendel);
+            var TRAFF = 0.47;                    // kläppens vinkel när kulan når klockans vägg (rad)
+            var vinkel = 0;
+
+            // ---- skäret med fyren ----
+            function sten(x, y, z, bx, hy, bz, farg) {
+                var g = new THREE.IcosahedronGeometry(1, 4), p = g.attributes.position;
+                var fa = rnd() * 9;
+                for (var q = 0; q < p.count; q++) {
+                    var X = p.getX(q), Y = p.getY(q), Z = p.getZ(q);
+                    var n = 1 + 0.10 * Math.sin(3.1 * X + fa) * Math.cos(2.7 * Z - fa) + 0.06 * Math.sin(7.3 * X + 5 * Y + fa) + 0.045 * Math.sin(11 * Z - 6 * Y);
+                    p.setXYZ(q, X * n, Y * n, Z * n);
+                }
+                g.computeVertexNormals();
+                var o = lagg3(g, new THREE.MeshStandardMaterial({ color: lin(farg), roughness: 1, flatShading: true }), x, y, z);
+                o.scale.set(bx, hy, bz);
+                return o;
+            }
+            sten(-17, -0.4, -7, 14, 2.5, 9, 0x8c8583);
+            sten(-10, -0.5, -2.0, 7.4, 1.9, 5, 0x9a8f8a);
+            sten(-27, -0.5, -3, 8, 1.8, 6, 0x7d7977);
+            sten(-29, -0.5, -12, 9, 2.4, 7, 0x868080);
+            sten(-5.2, -0.5, 6.4, 1.9, 1.0, 1.3, 0x857d7a);
+            sten(-12, -0.3, 6.2, 2.4, 1.0, 1.7, 0x928885);
+            var FX = -30, FZ = -12, FY = 2.0;
+            lagg3(new THREE.CylinderGeometry(1.55, 1.75, 0.6, 32), mat(0x6f6a68), FX, FY, FZ);
+            [vit, rod, vit].forEach(function (m, n) {
+                var r0 = 1.4 - n * 0.16;
+                lagg3(new THREE.CylinderGeometry(r0 - 0.16, r0, 2.3, 32), m, FX, FY + 1.45 + n * 2.3, FZ);
+            });
+            lagg3(new THREE.CylinderGeometry(1.35, 1.2, 0.18, 32), svart, FX, FY + 7.3, FZ);
+            lagg3(new THREE.CylinderGeometry(0.72, 0.72, 1.15, 20), lyser, FX, FY + 7.95, FZ).castShadow = false;
+            for (i = 0; i < 8; i++) {
+                var fv = i * Math.PI / 4;
+                stang(V(FX + 0.76 * Math.cos(fv), FY + 7.35, FZ + 0.76 * Math.sin(fv)), V(FX + 0.76 * Math.cos(fv), FY + 8.55, FZ + 0.76 * Math.sin(fv)), 0.035, svart);
+                stang(V(FX + 1.27 * Math.cos(fv), FY + 7.35, FZ + 1.27 * Math.sin(fv)), V(FX + 1.27 * Math.cos(fv), FY + 7.95, FZ + 1.27 * Math.sin(fv)), 0.025, svart);
+            }
+            var racke = lagg3(new THREE.TorusGeometry(1.27, 0.03, 8, 40), svart, FX, FY + 7.95, FZ);
+            racke.rotation.x = Math.PI / 2;
+            lagg3(new THREE.SphereGeometry(0.9, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), rod, FX, FY + 8.5, FZ);
+            lada(traMork, FX + 0.72, FY + 1.2, FZ + 1.18, 0.75, 1.7, 0.3).rotation.y = 0.55;
+            sken([FX, FY + 7.95, FZ], '#ffd9a0', 6);
+
+            // en röd sjöbod (används både på skäret och vid mätstationen)
+            function sjobod(x, y, z, plats, vrid) {
+                var g = new THREE.Group();
+                g.position.set(x, y, z); g.rotation.y = vrid || 0;
+                (plats || sc).add(g);
+                var B = 3.4, D = 2.7, H = 2.05, T = 1.05;
+                lada(rod, 0, H / 2, 0, B, H, D, g);
+                var gf = new THREE.Shape();
+                gf.moveTo(-D / 2, 0); gf.lineTo(0, T); gf.lineTo(D / 2, 0);
+                var gg = new THREE.ExtrudeGeometry(gf, { depth: B, bevelEnabled: false });
+                gg.rotateY(Math.PI / 2);
+                lagg3(gg, rod, -B / 2, H, 0, g);
+                [-1, 1].forEach(function (q) {
+                    var L = Math.hypot(D / 2, T) + 0.28;
+                    var tak = lada(svart, 0, H + T / 2 + 0.02, q * D / 4 + q * 0.06, B + 0.4, 0.09, L, g);
+                    tak.rotation.x = q * Math.atan2(T, D / 2);
+                    [-1, 1].forEach(function (u) { lada(vit, u * B / 2, H / 2, q * D / 2, 0.15, H, 0.15, g); });
+                });
+                lada(vit, -0.75, 1.2, D / 2 + 0.02, 0.98, 0.98, 0.05, g);
+                var f = lada(lyser, -0.75, 1.2, D / 2 + 0.05, 0.8, 0.8, 0.03, g);
+                f.castShadow = false;
+                lada(vit, -0.75, 1.2, D / 2 + 0.075, 0.06, 0.8, 0.02, g);
+                lada(vit, -0.75, 1.2, D / 2 + 0.075, 0.8, 0.06, 0.02, g);
+                lada(vit, 0.85, 0.92, D / 2 + 0.02, 0.98, 1.84, 0.05, g);
+                lada(traMork, 0.85, 0.9, D / 2 + 0.05, 0.8, 1.74, 0.03, g);
+                return g;
+            }
+            sjobod(-9.4, 1.18, -3.2, null, 0.35);
+
+            // öar med granskog vid horisonten
+            var oar = [];
+            for (i = 0; i < 26; i++) {
+                var bak = i < 19;
+                oar.push(bak ? [-1500 + i * 190 + rnd() * 90, -(520 + rnd() * 1150), 70 + rnd() * 170, 9 + rnd() * 17] :
+                    [i % 2 ? -(420 + rnd() * 900) : 1650 + rnd() * 700, -450 + rnd() * 900, 60 + rnd() * 90, 8 + rnd() * 10]);
+            }
+            serie(new THREE.SphereGeometry(1, 20, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), oar.length,
+                function (q, o) { o.position.set(oar[q][0], -2, oar[q][1]); o.scale.set(oar[q][2], oar[q][3], oar[q][2] * 0.45); }, [0x4d5d5a, 0x57625e, 0x465652]).castShadow = false;
+            var ng = 900;
+            serie(new THREE.ConeGeometry(1, 2, 6), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, flatShading: true }), ng,
+                function (q, o) {
+                    var a = oar[q % oar.length], u = (rnd() + rnd() + rnd()) / 1.5 - 1, w = (rnd() * 2 - 1) * 0.6;
+                    var top = Math.sqrt(Math.max(0, 1 - u * u - w * w)), hj = 7 + rnd() * 8;
+                    o.position.set(a[0] + u * a[2], -3 + a[3] * top + hj * 0.8, a[1] + w * a[2] * 0.45);
+                    o.scale.set(hj * 0.34, hj, hj * 0.34);
+                }, [0x24403a, 0x2c4a41, 0x1f3833]).castShadow = false;
+
+            // en eka förtöjd vid piren
+            var eka = new THREE.Group();
+            eka.position.set(5.6, 0.12, 3.9); eka.rotation.y = 0.16;
+            sc.add(eka);
+            var skrov = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0x9c6a3c, 0.6));
+            skrov.material.side = THREE.DoubleSide;
+            skrov.scale.set(2.1, 0.5, 0.72); skrov.position.y = 0.32; skrov.castShadow = true;
+            eka.add(skrov);
+            var reling = new THREE.Mesh(new THREE.TorusGeometry(1, 0.035, 8, 48), vit);
+            reling.rotation.x = Math.PI / 2; reling.scale.set(2.1, 0.72, 1.3); reling.position.y = 0.32;
+            eka.add(reling);
+            [-0.8, 0.5].forEach(function (x) { lada(tra, x, 0.2, 0, 0.28, 0.05, 1.2, eka); });
+            rorBana([V(4.0, 0.46, 3.6), V(3.7, 0.35, 2.7), V(3.42, 0.95, 1.3)], 0.018, rep);
+
+            // ---- mätstationen ----
+            var st = new THREE.Group();
+            sc.add(st);
+            // bredare plattform innanför röret, med en sjöbod
+            for (i = 0; i < 28; i++) lada(tra, -1.0 + i * 0.3, DY - 0.03, -2.9, 0.27, 0.06, 3.3, st);
+            [[-0.9, -4.3], [3, -4.3], [6.9, -4.3]].forEach(function (p) { stang(V(p[0], -3, p[1]), V(p[0], DY - 0.05, p[1]), 0.14, traMork, st); });
+            sjobod(4.7, DY, -2.75, st);
+            var glod = duk(128, function (x, n) {
+                var g = x.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2);
+                g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.25, 'rgba(255,255,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+                x.fillStyle = g; x.fillRect(0, 0, n, n);
+            });
+            function lampa(m, x, y, z) {
+                var mt = new THREE.MeshBasicMaterial({ color: 0x3a3d42 });
+                var k = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 12), mt);
+                k.position.set(x, y, z);
+                st.add(k);
+                var hal = new THREE.Sprite(new THREE.SpriteMaterial({ map: glod, color: new THREE.Color(m.farg),
+                    transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+                hal.position.copy(k.position);
+                st.add(hal);
+                return { mat: mt, hal: hal, pos: k.position, tand: -9 };
+            }
+            // givaren är en klämma runt röret
+            var giv = lagg3(new THREE.CylinderGeometry(0.19, 0.19, 0.34, 24), gul, 0, RY, RZ, st);
+            giv.rotation.z = Math.PI / 2;
+            lada(gul, 0, RY + 0.2, RZ, 0.2, 0.12, 0.2, st);
+            // mikrofon på stativ
+            var MZ = -0.35, MY = DY + 1.6;
+            stang(V(0, DY + 0.7, MZ), V(0, MY, MZ), 0.028, svart, st);
+            [0.5, 2.6, 4.7].forEach(function (a) {
+                stang(V(0, DY + 0.75, MZ), V(0.5 * Math.cos(a), DY, MZ + 0.5 * Math.sin(a)), 0.022, svart, st);
+            });
+            lagg3(new THREE.SphereGeometry(0.17, 20, 16), mat(0x3c4048, 1), 0, MY + 0.12, MZ, st);
+            // hydrofonen hänger ned i vattnet från en boj
+            var HZ = 4.6;
+            lagg3(new THREE.SphereGeometry(0.36, 24, 16), rod, 0, 0.12, HZ, st);
+            var ring = lagg3(new THREE.TorusGeometry(0.355, 0.045, 10, 32), vit, 0, 0.14, HZ, st);
+            ring.rotation.x = Math.PI / 2;
+            stang(V(0, 0.4, HZ), V(0, 0.92, HZ), 0.03, svart, st);
+            rorBana([V(0, 0.45, HZ), V(0.5, 0.2, 3.9), V(1.0, 0.35, 2.7), V(1.25, 1.0, 1.5), V(1.7, 1.13, 0.4), V(2.6, 1.13, -0.9), V(3.4, 1.4, -1.4)], 0.018, svart, st);
+            rorBana([V(0.1, RY + 0.24, RZ), V(0.6, 1.3, 1.2), V(1.3, 1.13, 0.2), V(2.5, 1.13, -1.0), V(3.4, 1.45, -1.4)], 0.018, svart, st);
+            var LAMP = [
+                lampa(MED[0], 0, RY + 0.34, RZ),
+                lampa(MED[1], 0, 1.0, HZ),
+                lampa(MED[2], 0, MY + 0.38, MZ)
+            ];
+
+            // ljusglimten vid klockan i slagögonblicket, så att starten syns i översikten
+            var glimt = new THREE.Sprite(new THREE.SpriteMaterial({ map: glod, color: 0xffe2a0, transparent: true, opacity: 0,
+                blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+            glimt.position.set(KX, KTOPP - 0.5, RZ);
+            sc.add(glimt);
+
+            // ---- vågfronterna ----
+            // Stål: en lysande puls som löper längs röret, och uppför klockans rör.
+            var uStal = { x: { value: -100 }, l: { value: 20 }, styrka: { value: 0 } };
+            var stalGeo = new THREE.CylinderGeometry(1, 1, 1, 12, 60, true);
+            stalGeo.rotateZ(-Math.PI / 2);        // längs x, från −0,5 till 0,5
+            var stalVag = new THREE.Mesh(stalGeo, new THREE.ShaderMaterial({
+                uniforms: uStal, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+                vertexShader: 'varying float wx; varying vec3 nn; varying vec3 vv; void main(){ vec4 p = modelMatrix * vec4(position,1.); wx = p.x;' +
+                    'nn = normalize(vec3(0., position.y, position.z)); vv = cameraPosition - p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+                fragmentShader: 'precision highp float; varying float wx; varying vec3 nn; varying vec3 vv; uniform float x, l, styrka;' +
+                    'void main(){ float d = x - wx; float a = d > 0. ? exp(-d/l) : 0.; if (wx < 0.) a = 0.;' +
+                    'vec2 q = normalize(vv.yz); float f = abs(dot(normalize(nn.yz), q)); f = pow(f, 2.);' +
+                    'a *= f * styrka; vec3 c = mix(vec3(1.,.58,.10), vec3(1.,.93,.66), exp(-max(d,0.)/l*5.));' +
+                    'gl_FragColor = vec4(c * a, 1.); }'
+            }));
+            stalVag.frustumCulled = false;
+            sc.add(stalVag);
+            // Luft: ringar strax över vattenytan och en tunn halvklotformad front.
+            var uLuft = { r: { value: -1 }, bredd: { value: 10 }, styrka: { value: 0 } };
+            var luftVag = new THREE.Mesh(new THREE.PlaneGeometry(4200, 4200), new THREE.ShaderMaterial({
+                uniforms: uLuft, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+                vertexShader: 'varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+                fragmentShader: 'precision highp float; varying vec3 w; uniform float r, bredd, styrka;' +
+                    'void main(){ float d = r - length(w.xz); float a;' +
+                    'if (d > 0.) a = exp(-d/(bredd*1.3)) * pow(.5 + .5*cos(d/bredd*6.283), 1.6); else a = exp(-d*d/(bredd*bredd*.02));' +
+                    'gl_FragColor = vec4(vec3(1.,.95,.86) * a * styrka, 1.); }'
+            }));
+            luftVag.rotation.x = -Math.PI / 2;
+            luftVag.position.y = 0.3;
+            luftVag.frustumCulled = false;
+            sc.add(luftVag);
+            var uKlot = { styrka: { value: 0 } };
+            var klot = new THREE.Mesh(new THREE.SphereGeometry(1, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.ShaderMaterial({
+                uniforms: uKlot, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+                vertexShader: 'varying vec3 n; varying vec3 v; void main(){ vec4 p = modelMatrix * vec4(position,1.); n = position; v = cameraPosition - p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+                fragmentShader: 'varying vec3 n; varying vec3 v; uniform float styrka; void main(){ float f = 1. - abs(dot(normalize(n), normalize(v)));' +
+                    'gl_FragColor = vec4(vec3(1.,.96,.88) * (.025 + .5*pow(f, 3.5)) * styrka, 1.); }'
+            }));
+            klot.frustumCulled = false;
+            sc.add(klot);
+
+            // ---- etiketter i scenen ----
+            var etSlag = etikett(), etMat = etikett('ms-lm-grepp');
+            etSlag.textContent = 'Klockan';
+            var etM = MED.map(function (m) { var e = etikett('ms-lm-liten'); e.style.color = m.farg; return e; });
+            var NAMN = ['Givare på röret', 'Hydrofon i vattnet', 'Mikrofon i luften'];
+            var tmp = V(0, 0, 0);
+            function lagg(e, x, y, z, visa, dy, dx) {
+                tmp.set(x, y, z).project(cam);
+                var w = canvas.clientWidth, h = canvas.clientHeight;
+                var px = (tmp.x + 1) / 2 * w + (dx || 0), py = (1 - tmp.y) / 2 * h + (dy || 0);
+                var ok = visa && tmp.z < 1 && px > 4 && px < w - 4 && py > 10 && py < h - 4;
+                e.style.opacity = ok ? '1' : '0';
+                e.style.pointerEvents = 'none';
+                if (!ok) return null;
+                var halv = e.offsetWidth / 2 + 6;
+                // hörnen upptill tillhör fullskärms- och ljudknappen
+                var kant = py < 84 ? halv + 50 : halv;
+                e.style.transform = 'translate(-50%,-100%) translate(' + Math.max(kant, Math.min(w - kant, px)).toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+                return { x: px, y: py };
+            }
+
+            // ---- kameran ----
+            // Varje vy ger ögats läge och blickpunkten. Eget drag vrider
+            // kameran runt blickpunkten och nollställs när vyn byts.
+            var egen = { yaw: 0, pitch: 0 };
+            var kamS = 0;                        // låser översikten medan mätstationen dras
+            function vyLage(namn) {
+                var asp = cam.aspect, smal = Math.max(1, 1.55 / asp);
+                if (namn === 'slag') return { o: V(2.7 * smal, 2.55, 1.6 + 5.0 * smal), b: V(-1.15, 2.35, 1.0) };
+                if (namn === 'mat') return { o: V(s + 5.4 * smal, 4.3, 1 + 9.6 * smal), b: V(s - 0.2, 1.45, 0.9) };
+                // översikten ser piren från sidan, så att fronterna går att jämföra
+                var k = kamS || s;
+                return { o: V(0.40 * k, 0.20 * k * smal, 0.86 * k * smal), b: V(0.485 * k, 0.045 * k, 0) };
+            }
+            var nuVy = 'slag', fran = null, fas = 1, flygtid = 1.4;
+            var oga = V(0, 0, 0), blick = V(0, 0, 0);
+            var stilla = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function flyg(namn, tid) {
+                if (namn === nuVy && fas >= 1 && !egen.yaw && !egen.pitch && !kamS) return;
+                fran = { o: oga.clone(), b: blick.clone() };
+                egen.yaw = egen.pitch = 0;
+                nuVy = namn; fas = stilla ? 1 : 0; flygtid = tid;
+                kick();
+            }
+            function stallKamera(dt) {
+                var m = vyLage(nuVy);
+                if (fas < 1 && fran) {
+                    fas = Math.min(1, fas + dt / flygtid);
+                    var e = fas * fas * (3 - 2 * fas);
+                    // avståndet till blickpunkten ändras exponentiellt, så att
+                    // en flygtur från 10 m till 600 m känns jämn
+                    var d0 = fran.o.clone().sub(fran.b), d1 = m.o.clone().sub(m.b);
+                    var L = Math.exp(Math.log(d0.length()) * (1 - e) + Math.log(d1.length()) * e);
+                    var Lm = d1.length() - d0.length();
+                    var eb = Math.abs(Lm) > 1 ? (L - d0.length()) / Lm : e;
+                    if (Lm < 0) eb = Math.max(eb, 0);
+                    blick.copy(fran.b).lerp(m.b, eb);
+                    var ri = d0.normalize().lerp(d1.normalize(), e);
+                    if (ri.length() < 0.2) ri.y += 0.4;
+                    oga.copy(blick).addScaledVector(ri.normalize(), L);
+                } else { oga.copy(m.o); blick.copy(m.b); }
+                var r = oga.clone().sub(blick), R = r.length();
+                var yaw = Math.atan2(r.x, r.z) + egen.yaw;
+                var pitch = Math.max(-0.12, Math.min(1.45, Math.asin(r.y / R) + egen.pitch));
+                cam.position.set(blick.x + R * Math.cos(pitch) * Math.sin(yaw), Math.max(1.0, blick.y + R * Math.sin(pitch)),
+                    blick.z + R * Math.cos(pitch) * Math.cos(yaw));
+                cam.lookAt(blick);
+                cam.near = Math.max(0.15, R * 0.012);
+                cam.updateProjectionMatrix();
+                cam.updateMatrixWorld();
+                himmel.position.copy(cam.position);
+                solVid(cam.position.x > s * 0.6 ? s : 0);
+                return R;
+            }
+
+            // ---- slaget ----
+            function sla() {
+                vakna();
+                t = null; framme = [false, false, false];
+                LAMP.forEach(function (l) { l.tand = -9; });
+                slag = { fas: 'lyft', u: 0, fran: vinkel };
+                // Står kameran redan på avstånd går den direkt till översikten.
+                if (vyVal === 'folj' && nuVy !== 'slag') flyg('over', 1.2);
+                syncText(); kick();
+            }
+            slaBtn.addEventListener('click', sla);
+            omBtn.addEventListener('click', function () {
+                t = null; slag = null; vinkel = klocka3.rotation.z = 0; framme = [false, false, false];
+                LAMP.forEach(function (l) { l.tand = -9; });
+                tSlag = -9;
+                if (vyVal === 'folj') flyg('slag', 1.3);
+                syncText(); kick();
+            });
+            function valjVy(v) {
+                vyVal = v;
+                flyg(v === 'folj' ? (slag || (t !== null && !framme[2]) ? 'over' : 'slag') : v, 1.2);
+                syncText(); kick();
+            }
+            vyer.forEach(function (v) { vyBtn[v[0]].addEventListener('click', function () { valjVy(v[0]); }); });
+            function nyttAvstand(ns) {
+                s = Math.max(100, Math.min(1000, Math.round(ns / 50) * 50));
+                sIn.value = String(s);
+                st.position.x = s;
+                byggPir();
+                if (t !== null || slag) { t = null; slag = null; vinkel = 0; framme = [false, false, false]; LAMP.forEach(function (l) { l.tand = -9; }); }
+                syncText(); kick();
+            }
+            sIn.addEventListener('input', function () {
+                nyttAvstand(parseFloat(sIn.value));
+                if (nuVy === 'slag') flyg('over', 1.0);
+            });
+
+            // ---- dra i bilden, dra i mätstationen, klicka på klockan ----
+            var drag = null, matPos = null, slagPos = null;
+            var stral = new THREE.Raycaster(), plan = new THREE.Plane(V(0, 1, 0), 0);
+            function lokal(e) {
+                var b = canvas.getBoundingClientRect();
+                return { x: e.clientX - b.left, y: e.clientY - b.top };
+            }
+            function vidMat(p) { return nuVy === 'over' && matPos && Math.hypot(p.x - matPos.x, p.y - matPos.y - 4) < 44; }
+            function vidSlag(p) { return slagPos && Math.hypot(p.x - slagPos.x, p.y - slagPos.y) < (nuVy === 'slag' ? 70 : 26); }
+            canvas.addEventListener('pointerdown', function (e) {
+                if (e.button && e.button !== 0) return;
+                var p = lokal(e);
+                drag = { x: e.clientX, y: e.clientY, id: e.pointerId, typ: vidMat(p) ? 'mat' : (vidSlag(p) ? 'slag' : 'vrid'), flyttat: 0 };
+                if (drag.typ === 'mat') kamS = s;
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                var p = lokal(e);
+                if (!drag || e.pointerId !== drag.id) {
+                    canvas.style.cursor = vidMat(p) ? 'ew-resize' : (vidSlag(p) ? 'pointer' : 'grab');
+                    return;
+                }
+                var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+                drag.flyttat += Math.abs(dx) + Math.abs(dy);
+                drag.x = e.clientX; drag.y = e.clientY;
+                if (drag.typ === 'mat') {
+                    stral.setFromCamera({ x: p.x / canvas.clientWidth * 2 - 1, y: 1 - p.y / canvas.clientHeight * 2 }, cam);
+                    if (stral.ray.intersectPlane(plan, tmp)) nyttAvstand(tmp.x);
+                } else if (drag.typ === 'vrid' || drag.flyttat > 8) {
+                    drag.typ = 'vrid';
+                    var k = 3.2 / Math.max(260, canvas.clientWidth);
+                    egen.yaw -= dx * k;
+                    egen.pitch = Math.max(-1, Math.min(1, egen.pitch + dy * k * 0.8));
+                }
+                kick();
+            });
+            function slapp(e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                if (e.type === 'pointerup' && drag.typ === 'slag' && drag.flyttat <= 8) sla();
+                if (kamS) { flyg('over', 0.7); kamS = 0; }
+                drag = null;
+            }
+            canvas.addEventListener('pointerup', slapp);
+            canvas.addEventListener('pointercancel', slapp);
+
+            // ---- tidssteg ----
+            var tSlag = -9;                      // när klockan slog, på väggklockan
+            var tidVagg = 0;                     // väggklockan, för lampor och krusningar
+            function stega(dt) {
+                tidVagg += dt;
+                if (slag) {
+                    slag.u += dt;
+                    if (slag.fas === 'lyft') {
+                        var q = Math.min(1, slag.u / 0.45);
+                        vinkel = slag.fran + (-0.9 * TRAFF - slag.fran) * q * q * (3 - 2 * q);
+                        if (q >= 1) {
+                            // Hela piren ska synas INNAN klockan slår. Annars är
+                            // ljudet i stålet framme medan kameran ännu flyttar sig.
+                            if (vyVal === 'folj') flyg('over', 1.8);
+                            slag = { fas: 'vanta', u: 0 };
+                        }
+                    } else if (slag.fas === 'vanta') {
+                        if (fas < 1) slag.u = 0;
+                        else if (slag.u > (vyVal === 'folj' ? 0.5 : 0)) slag = { fas: 'fall', u: 0 };
+                    } else if (slag.fas === 'fall') {
+                        var f = Math.min(1, slag.u / 0.24);
+                        vinkel = TRAFF * (-0.9 + 1.9 * f * f);
+                        if (f >= 1) {
+                            slag = { fas: 'studs', u: 0 };
+                            t = 0; klang('slag');
+                            tSlag = tidVagg;
+                        }
+                    } else {
+                        var a = slag.u;
+                        vinkel = TRAFF * Math.cos(a * 5.2) * Math.exp(-a * 1.9);
+                        klocka3.rotation.z = 0.012 * Math.sin(a * 55) * Math.exp(-a * 3);
+                        if (a > 3.5) { vinkel = klocka3.rotation.z = 0; slag = null; }
+                    }
+                }
+                if (t !== null && t < ank(2) + 1.2) {
+                    t += dt / (slowCb.checked ? SLOW : 1);
+                    for (var m = 0; m < 3; m++) if (!framme[m] && t >= ank(m)) {
+                        framme[m] = true; LAMP[m].tand = tidVagg; klang(MED[m].id);
+                    }
+                    // sista biten: kameran flyger till mätstationen och möter luftvågen
+                    if (vyVal === 'folj' && nuVy === 'over' && fas >= 1 && ank(2) - t < 1.5 / (slowCb.checked ? SLOW : 1)) {
+                        flyg('mat', 1.2);
+                    }
+                    syncText();
+                }
+            }
+
+            function rita(dt) {
+                var R = stallKamera(dt);
+                pendel.rotation.z = vinkel;
+                uVatten.tid.value = tidVagg;
+                var pa = t !== null;
+                // fronternas tjocklek följer avståndet till det man tittar på
+                var B = Math.max(1.1, Math.min(R * 0.045, 40));
+                var slut = pa ? Math.max(0, Math.min(1, (ank(2) + 1.15 - t) / 0.6)) : 0;
+                stalVag.visible = pa;
+                if (pa) {
+                    var xs = MED[0].v * t, tj = Math.max(0.19, R * 0.006);
+                    uStal.x.value = xs;
+                    uStal.l.value = Math.max(6, R * 0.22);
+                    uStal.styrka.value = 1.3;
+                    stalVag.scale.set(s + RORSLUT, tj, tj);
+                    stalVag.position.set((s + RORSLUT) / 2, RY, RZ);
+                }
+                uVatten.r.value = pa ? MED[1].v * t : -1;
+                uVatten.bredd.value = B * 1.4;
+                uVatten.styrka.value = pa ? 1.05 * Math.max(0, Math.min(1, (2 * s + 400 - MED[1].v * t) / 500)) : 0;
+                var rl = pa ? MED[2].v * t : 0;
+                luftVag.visible = klot.visible = pa && slut > 0;
+                uLuft.r.value = rl; uLuft.bredd.value = B;
+                uLuft.styrka.value = 0.85 * slut;
+                uKlot.styrka.value = 0.8 * slut * R / (R + 45);   // svagare när kameran står mitt i vågen
+                klot.scale.set(rl + 0.01, rl + 0.01, rl + 0.01);
+
+                LAMP.forEach(function (l, n) {
+                    var pa2 = framme[n], al = tidVagg - l.tand;
+                    l.mat.color.set(pa2 ? MED[n].farg : '#3a3d42');
+                    var g = pa2 ? 0.45 + 1.1 * Math.exp(-al * 2.2) : 0;
+                    l.hal.material.opacity = Math.min(1, g);
+                    var sk = (pa2 ? 0.8 + 1.5 * Math.exp(-al * 2.2) : 0.01) * Math.max(1, nuVy === 'mat' ? 1 : R * 0.03);
+                    l.hal.scale.set(sk, sk, 1);
+                });
+                var ga = Math.exp(-Math.max(0, tidVagg - tSlag) * 2.6);
+                glimt.material.opacity = ga; glimt.visible = ga > 0.01;
+                glimt.scale.setScalar(R * 0.16 * (0.5 + 0.5 * ga));
+                renderer.render(sc, cam);
+
+                var nara = nuVy === 'mat' && fas > 0.8, over = nuVy === 'over' && fas > 0.55;
+                slagPos = lagg(etSlag, KX, 4, RZ, over, -30);
+                if (nuVy === 'slag') { tmp.set(KX, KTOPP - 0.55, RZ).project(cam); slagPos = { x: (tmp.x + 1) / 2 * canvas.clientWidth, y: (1 - tmp.y) / 2 * canvas.clientHeight }; }
+                etMat.textContent = 'Mätstation ' + tal(s, 0) + '\u00a0m';
+                matPos = lagg(etMat, s, 4, 0, over, -14);
+                LAMP.forEach(function (l, n) {
+                    var namn = canvas.clientWidth < 460 ? MED[n].namn : NAMN[n];
+                    var txt = framme[n] ? namn + ': ' + tal(ank(n), 2) + '\u00a0s' : namn;
+                    if (etM[n].textContent !== txt) etM[n].textContent = txt;
+                    // hydrofonens etikett står under bojen, annars krockar den med givarens
+                    if (canvas.clientWidth < 460) lagg(etM[n], s + l.pos.x, l.pos.y, l.pos.z, nara, [-12, 24, -14][n], [-52, 72, 0][n]);
+                    else lagg(etM[n], s + l.pos.x, n === 1 ? -0.45 : l.pos.y, l.pos.z, nara, n === 1 ? 32 : (n ? -14 : 46));
+                });
+            }
+
+            // ---- storlek och ritloop ----
+            function storlek() {
+                var w = canvas.clientWidth || 664, h = canvas.clientHeight || 370;
+                renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+                renderer.setSize(w, h, false);
+                uSken.h.value = h * renderer.getPixelRatio();
+                cam.aspect = w / h;
+                kick();
+            }
+            var synlig = true, igang = false, senast = 0;
+            function aktiv() {
+                return !!slag || fas < 1 || !!drag || (t !== null && (t < ank(2) + 1.2 || tidVagg - LAMP[2].tand < 2.5));
+            }
+            function steg(nu) {
+                var dt = senast ? Math.min(0.05, (nu - senast) / 1000) : 0.016;
+                senast = nu;
+                stega(dt);
+                rita(dt);
+                if (aktiv() && synlig && !document.hidden) requestAnimationFrame(steg);
+                else { igang = false; senast = 0; }
+            }
+            function kick() {
+                if (igang) return;
+                igang = true;
+                requestAnimationFrame(steg);
+            }
+            if ('ResizeObserver' in window) new ResizeObserver(storlek).observe(canvas);
+            else window.addEventListener('resize', storlek);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (en) {
+                    synlig = en[0].isIntersecting;
+                    if (synlig) kick();
+                }, { threshold: 0.05 }).observe(card);
+            }
+            document.addEventListener('visibilitychange', function () { if (!document.hidden) kick(); });
+            slowCb.addEventListener('change', kick);
+
+            st.position.x = s;
+            // Test-handtag för skärmdumpsskript: vy, tid sedan slaget och avstånd.
+            card._ljud = {
+                satt: function (vy, tid, avst) {
+                    if (avst) nyttAvstand(avst);
+                    slag = null; vinkel = 0; t = tid; nuVy = vy; fas = 1; egen.yaw = egen.pitch = 0;
+                    for (var m = 0; m < 3; m++) { framme[m] = tid !== null && tid >= ank(m); LAMP[m].tand = framme[m] ? tidVagg - 0.3 : -9; }
+                    storlek(); syncText(); rita(0);
+                },
+                lage: function () { return { t: t, vy: nuVy, flygKlar: fas >= 1, framme: framme.slice(), s: s }; }
+            };
+            storlek();
+            rita(0);
+        }
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
                   millikan: buildMillikan, kvarkar: buildKvarkar,
                   elektronstrom: buildElektronstrom,
@@ -30458,7 +31436,7 @@
                   reppuls: buildReppuls, staendevag: buildStaendevag, gitarrton: buildGitarrton,
                   snurrslang: buildSnurrslang, pipton: buildPipton, provror: buildProvror,
                   varmekansla: buildVarmekansla, smaltrace: buildSmaltrace,
-                  blixtljud: buildBlixtljud, tongenerator: buildTongenerator, simsida: buildSimsida,
+                  blixtljud: buildBlixtljud, ljudmaterial: buildLjudmaterial, tongenerator: buildTongenerator, simsida: buildSimsida,
                   vagtank: buildVagtank,
                   hogtalarpar: buildHogtalarpar, vagskillnad: buildVagskillnad,
                   universumsskala: buildUniversumsskala,

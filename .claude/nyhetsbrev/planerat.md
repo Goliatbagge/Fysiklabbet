@@ -545,7 +545,9 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   (från radiovågor till gammastrålning), `katalog.html?id=fy2-4.2&block=genomgang-film`
   (hur ljus plus ljus kan bli mörker), `katalog.html?id=fy2-4.3&block=genomgang-film`
   (hur vi vet hur varm solen är) och `katalog.html?id=fy2-4.4&block=genomgang-film`
-  (varför en penna i ett glas vatten ser bruten ut). Kommer fler filmer samma
+  (varför en penna i ett glas vatten ser bruten ut). Även 4.7 Spektrallinjer
+  (publicerad 2026-12-27), `katalog.html?id=fy2-4.7&block=genomgang-film`
+  (hur linjerna i solljuset visar vad solen består av). Kommer fler filmer samma
   vecka räcker en gemensam punkt. Bocka av här när brevet är skrivet.
 
 - **MÅSTE MED i brevet 2027-01-03 (användarens önskemål 2026-12-27: "den här

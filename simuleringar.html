@@ -193,7 +193,7 @@
                                     <div className="lab-search-result-desc">{sim.description}</div>
                                 </div>
                                 <div className="lab-search-result-meta">
-                                    {sim.course.toUpperCase()}<br />{sim.num}
+                                    {sim.course.toUpperCase()}<br />{sim.visas || sim.num}
                                 </div>
                             </a>
                         ))}
@@ -407,7 +407,7 @@
                                         <div className="sim-list">
                                             {area.sims.map(s => (
                                                 <a className="sim-row" href={s.href} key={s.href + '|' + s.name}>
-                                                    <span className="sim-row-num">{s.num}</span>
+                                                    <span className="sim-row-num">{s.visas || s.num}</span>
                                                     <span className="sim-row-body">
                                                         <span className="sim-row-title">{s.name}</span>
                                                         <span className="sim-row-desc">{s.desc}</span>

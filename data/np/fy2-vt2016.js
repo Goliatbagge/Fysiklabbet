@@ -964,7 +964,7 @@ window.NP_PROV['fy2-vt2016'] = {
         // ================= UPPGIFT 17 =================
         {
             nr: 17, del: 'A', poang: [0, 0, 3], omrade: 'Masspektrometer — laddade partiklar i fält',
-            genomgangar: ['fy2-3.12', 'fy2-3.4'],
+            genomgangar: ['fy2-3.12', 'fy2-3.15', 'fy2-3.4'],
             fraga: 'Institutionen där Anders, Kalle och Ulrika forskar har fått en leverans av argon. ' +
                 'De använder en masspektrometer för att bestämma vilka argonisotoper som finns i ' +
                 'leveransen. I masspektrometern skickas envärt positiva argonjoner, $\\mathrm{Ar}^+$, ' +

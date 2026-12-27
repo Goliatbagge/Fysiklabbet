@@ -51,12 +51,12 @@
     const v = SIM_NAMES[section.href];
     const items = v == null ? [section.title] : (Array.isArray(v) ? v : [v]);
     const out = items.map(it => (typeof it === 'string')
-      ? { name: it, desc: section.description, href: section.href, num: section.num, kw: null }
+      ? { name: it, desc: section.description, href: section.href, num: section.num, visas: section.visas, kw: null }
       : {
           name: it.name,
           desc: it.desc || section.description,
           href: it.href || section.href,
-          num: section.num,
+          num: section.num, visas: section.visas,
           kw: it.kw || null,
         });
     // Skyddsnät: en andra eller tredje simulering (href2/href3) som saknar
@@ -64,7 +64,7 @@
     for (const extra of [section.href2, section.href3, section.href4]) {
       if (extra && !out.some(s => s.href === extra)) {
         out.push({ name: section.title, desc: section.description, href: extra,
-                   num: section.num, kw: null });
+                   num: section.num, visas: section.visas, kw: null });
       }
     }
     return out;
@@ -143,7 +143,7 @@
       title: section.title,
       description: section.description,
       course: section.course,
-      num: section.num,
+      num: section.num, visas: section.visas,
       icon: section.icon,
       resultHref: 'katalog.html#' + code + '-' + section.num,
       hay: normalize(sectionWords),
@@ -167,7 +167,7 @@
         title: s.name,
         description: s.desc,
         course: section.course,
-        num: section.num,
+        num: section.num, visas: section.visas,
         icon: section.icon,
         resultHref: s.href,
         hay: normalize(flera ? ownWords : ownWords + ' ' + sectionWords),

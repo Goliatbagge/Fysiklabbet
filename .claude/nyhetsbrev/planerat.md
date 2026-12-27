@@ -548,7 +548,17 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   (varför en penna i ett glas vatten ser bruten ut). Kommer fler filmer samma
   vecka räcker en gemensam punkt. Bocka av här när brevet är skrivet.
 
-- **Ny simulering: ljudets hastighet i stål, vatten och luft (byggd 2026-12-27).**
-  Fysik nivå 2, `katalog.html?id=fy2-2.10&block=ljudmaterial`. En klocka vid
-  en fyr ringer, och ljudet når mätstationen 1 km bort efter 0,20 s genom stålet,
-  0,67 s genom vattnet och 2,92 s genom luften. Bocka av här när brevet är skrivet.
+- **MÅSTE MED i brevet 2027-01-03 (användarens önskemål 2026-12-27: "den här
+  fina måste du ha med i nästa veckas veckobrev också").** Ny simulering:
+  ljudets hastighet i stål, vatten och luft. Lyft den under "Nytt på
+  Fysiklabbet" med en egen skärmdump av scenen (klockan vid fyren, eller
+  översikten med den blå ringen i vattnet och den vita i luften). Länk:
+  `katalog.html?id=fy2-2.10&block=ljudmaterial`. En klocka vid en fyr ringer,
+  och ljudet når mätstationen 1 km bort efter 0,20 s genom stålet, 0,67 s genom
+  vattnet och 2,92 s genom luften. Gissa ordningen innan du ringer. Skriv
+  "simulering", aldrig "minisimulering". Bocka av här när brevet är skrivet.
+
+- **Nytt avsnitt: Cirkelbana i magnetfält (2026-12-27).** Fysik nivå 2,
+  `katalog.html?id=fy2-3.15`. Utbrutet ur avsnittet om laddade partiklar, med
+  egna övningar. Kapitlets ordning och nummer är ändrade: skriv inga
+  avsnittsnummer för kapitel 3, bara titlar. Bocka av här när brevet är skrivet.

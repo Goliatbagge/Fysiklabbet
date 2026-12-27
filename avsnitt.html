@@ -849,10 +849,10 @@
                             {' · '}
                             Kapitel {meta.chapterNumber} · {chapterLabel}
                             {' · '}
-                            Avsnitt {meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
+                            Avsnitt {meta.visas || meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
                         </div>
                         <h1 className="lab-article-title">
-                            <span className="lab-article-title-num">{meta.num}{(meta.fordjupning || meta.overkurs) ? '*' : ''}</span>
+                            <span className="lab-article-title-num">{meta.visas || meta.num}{(meta.fordjupning || meta.overkurs) ? '*' : ''}</span>
                             {emTitle(meta.title)}
                         </h1>
                         {meta.description && (
@@ -888,11 +888,11 @@
                         {' · '}
                         Kapitel {meta.chapterNumber} · {chapterLabel}
                         {' · '}
-                        Avsnitt {meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
+                        Avsnitt {meta.visas || meta.num}{meta.fordjupning ? ' · Fördjupning' : meta.overkurs ? ' · Överkurs' : ''}
                     </div>
 
                     <h1 className="lab-article-title">
-                        <span className="lab-article-title-num">{meta.num}{(meta.fordjupning || meta.overkurs) ? '*' : ''}</span>
+                        <span className="lab-article-title-num">{meta.visas || meta.num}{(meta.fordjupning || meta.overkurs) ? '*' : ''}</span>
                         {emTitle(fm.title || meta.title)}
                     </h1>
 

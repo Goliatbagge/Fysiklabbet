@@ -89754,7 +89754,7 @@ Rimlighet: i a) var ledarens fält mindre än spolens på avståndet $1{,}5\\ \\
     ],
 
     'fy2-3.4': [
-        // ── Nivå 1 (Grund) ───────────────────────────────────────────────
+        // ── Grund ──
         {
             level: 1,
             question: `En proton med hastigheten $3{,}0\\cdot 10^6\\ \\mathrm{m/s}$ rör sig vinkelrätt mot ett magnetfält med flödestätheten $0{,}50\\ \\mathrm{T}$. Beräkna den magnetiska kraften på protonen. Räkna med $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.
@@ -89811,8 +89811,6 @@ $$ B = \\frac{4{,}0\\cdot 10^{-13}}{1{,}602\\cdot 10^{-19} \\cdot 5{,}0\\cdot 10
 
 **Svar:** Magnetfältet är ungefär $0{,}50\\ \\mathrm{T}$.`,
         },
-
-        // ── Nivå 2 (Mellan) ───────────────────────────────────────────────
         {
             level: 1,
             question: `En elektron rör sig **nedåt** med hastigheten $4{,}0\\cdot 10^6\\ \\mathrm{m/s}$ i ett magnetfält $B = 0{,}25\\ \\mathrm{T}$ som är riktat **in i pappret**. Bestäm den magnetiska kraftens storlek och riktning på elektronen. Räkna med $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.
@@ -89831,93 +89829,6 @@ $$ F = q\\cdot v\\cdot B = 1{,}602\\cdot 10^{-19} \\cdot 4{,}0\\cdot 10^6 \\cdot
 
 **Svar:** Kraften är $1{,}6\\cdot 10^{-13}\\ \\mathrm{N}$ riktad **åt vänster**.`,
         },
-        {
-            level: 2,
-            question: `En proton skjuts vinkelrätt in i ett magnetfält med $B = 0{,}40\\ \\mathrm{T}$. Den magnetiska kraften kröker protonens bana till en cirkel med radien $r = 3{,}5\\ \\mathrm{cm}$. Bestäm protonens hastighet. Räkna med $m_p = 1{,}673\\cdot 10^{-27}\\ \\mathrm{kg}$ och $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.`,
-            answer: { value: 1.34e6, unit: 'm/s' },
-            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
-
-$$ F_\\mathrm{m} = F_\\mathrm{c} $$
-
-Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
-
-$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
-
-Vi dividerar båda led med *v*:
-
-$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
-
-Vi multiplicerar båda led med *r*:
-
-$$ q \\cdot B \\cdot r = m \\cdot v $$
-
-Vi dividerar båda led med *m*:
-
-$$ v = \\frac{q \\cdot B \\cdot r}{m} $$
-
-Mätvärden:
-$$
-\\left[ \\begin{array}{l}
-q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C} \\\\
-B = 0{,}40\\ \\mathrm{T} \\\\
-r = 0{,}035\\ \\mathrm{m} \\\\
-m = 1{,}673\\cdot 10^{-27}\\ \\mathrm{kg}
-\\end{array} \\right]
-$$
-
-$$ v = \\frac{1{,}602\\cdot 10^{-19} \\cdot 0{,}40 \\cdot 0{,}035}{1{,}673\\cdot 10^{-27}} = 1{,}340\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} \\approx 1{,}34\\cdot 10^6\\ \\mathrm{m/s} $$
-
-**Svar:** Protonens hastighet är ungefär $1{,}3\\cdot 10^6\\ \\mathrm{m/s}$.`,
-        },
-
-        // ── Nivå 3 (Avancerad) ───────────────────────────────────────────────
-        {
-            level: 3,
-            question: `En **elektron** och en **proton** accelereras genom samma spänning $U$ och kommer sedan in i samma magnetfält $B$ vinkelrätt. Båda får cirkelbanor i fältet. Bestäm kvoten mellan banradierna, $\\dfrac{r_\\mathrm{p}}{r_\\mathrm{e}}$, om $\\dfrac{m_\\mathrm{p}}{m_\\mathrm{e}} = 1\\,836$.`,
-            answer: { value: 42.85, unit: '' },
-            solution: `**Farten efter accelerationen.** Den elektriska energin $W = q \\cdot U$ blir rörelseenergi $E_\\mathrm{k} = \\dfrac{m \\cdot v^2}{2}$:
-
-$$ q \\cdot U = \\frac{m \\cdot v^2}{2} $$
-
-Vi löser ut farten:
-
-$$ v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} \\tag{1} $$
-
-Partiklarna har olika massa och får därför olika fart, trots att spänningen är densamma.
-
-**Banradien.** Den magnetiska kraften är centripetalkraften i banan:
-
-$$ F_\\mathrm{m} = F_\\mathrm{c} $$
-
-Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
-
-$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
-
-Vi dividerar båda led med *v*:
-
-$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
-
-Vi multiplicerar båda led med *r*:
-
-$$ q \\cdot B \\cdot r = m \\cdot v $$
-
-Vi dividerar båda led med $q \\cdot B$:
-
-$$ r = \\frac{m \\cdot v}{q \\cdot B} \\tag{2} $$
-
-Farten ur (1), $v = \\sqrt{\\dfrac{2 \\cdot q \\cdot U}{m}}$, insatt i (2), $r = \\dfrac{m \\cdot v}{q \\cdot B}$, ger
-
-$$ r = \\frac{m}{q \\cdot B} \\cdot \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} = \\frac{1}{B} \\cdot \\sqrt{\\frac{2 \\cdot m \\cdot U}{q}} $$
-
-Banradien är **proportionell mot $\\sqrt{m}$** (eftersom $q$, $U$ och $B$ är samma för båda).
-
-Allt utom massan stryks när vi bildar kvoten:
-
-$$ \\frac{r_\\text{p}}{r_\\text{e}} = \\sqrt{\\frac{m_\\text{p}}{m_\\text{e}}} = \\sqrt{1\\,836} = 42{,}84\\ldots \\approx 43 $$
-
-**Svar:** Protonens banradie är ungefär $43$ gånger så stor som elektronens.`,
-        },
-        // ── Påfyllning: Grund ───────────────────────────────────────
         {
             level: 1,
             question: `En proton rör sig åt höger i ett magnetfält som är riktat ut ur papperet (prickarna i figuren). Åt vilket håll är den magnetiska kraften på protonen riktad?
@@ -89991,7 +89902,48 @@ Fältet står vinkelrätt mot både strömriktningen och kraften, så det kan va
 
 **Svar:** In i papperet`,
         },
-        // ── Påfyllning: Mellan ──────────────────────────────────────
+        // ── Mellan ──
+        {
+            level: 2,
+            question: `En proton accelereras från vila genom spänningen $0{,}80\\ \\mathrm{kV}$. Sedan kommer den vinkelrätt in i ett magnetfält med flödestätheten $0{,}12\\ \\mathrm{T}$. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$.<br>a) Hur stor fart har protonen när den kommer in i fältet? Svara i m/s.<br>b) Hur stor är den magnetiska kraften på protonen? Svara i newton.`,
+            answer: { value: 390000, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 390000, unit: 'm/s', tol: 0.02 },
+                { del: 'b', value: 7.5e-15, unit: 'N', tol: 0.02 },
+            ],
+            solution: `**a)** Den elektriska energin $W = q \\cdot U$ blir rörelseenergi $E_\\mathrm{k} = \\dfrac{m \\cdot v^2}{2}$:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} $$
+
+Vi multiplicerar båda led med 2:
+
+$$ 2 \\cdot q \\cdot U = m \\cdot v^2 $$
+
+Vi dividerar båda led med *m* och drar roten ur båda led:
+
+$$ v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+U = 0{,}80\\ \\mathrm{kV} = 800\\ \\mathrm{V} \\\\
+m = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ v = \\sqrt{\\frac{2 \\cdot 1{,}602 \\cdot 10^{-19} \\cdot 800}{1{,}673 \\cdot 10^{-27}}} = 3{,}914\\ldots \\cdot 10^{5}\\ \\mathrm{m/s} \\approx 3{,}9 \\cdot 10^{5}\\ \\mathrm{m/s} $$
+
+**Svar:** $3{,}9 \\cdot 10^{5}\\ \\mathrm{m/s}$
+
+**b)** Protonen rör sig vinkelrätt mot fältet:
+
+$$ F = q \\cdot v \\cdot B $$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 3{,}914\\ldots \\cdot 10^{5} \\cdot 0{,}12 = 7{,}524\\ldots \\cdot 10^{-15}\\ \\mathrm{N} \\approx 7{,}5 \\cdot 10^{-15}\\ \\mathrm{N} $$
+
+**Svar:** $7{,}5 \\cdot 10^{-15}\\ \\mathrm{N}$`,
+        },
         {
             level: 2,
             question: `En jon med laddningen $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ skjuts vinkelrätt in i ett homogent magnetfält, flera gånger med olika farter. Diagrammet visar den uppmätta magnetiska kraften *F* på jonen som funktion av farten *v*. Bestäm magnetfältets flödestäthet. Svara i tesla.
@@ -90095,6 +90047,630 @@ Vid $\\alpha = 0^\\circ$, när protonen rör sig längs fältlinjerna, blir kraf
         },
         {
             level: 2,
+            question: `I en magnetkamera ligger en patient i ett magnetfält med flödestätheten $3{,}0\\ \\mathrm{T}$. I ett blodkärl strömmar blodet med farten $0{,}40\\ \\mathrm{m/s}$ vinkelrätt mot fältet, se figuren. I blodet finns natriumjoner, $\\mathrm{Na}^+$, och kloridjoner, $\\mathrm{Cl}^-$. Jonernas laddningar har storleken $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" width="390" height="195" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="Ett blodkärl där blodet strömmar åt höger med hastigheten v. Magnetfältet B är riktat in i papperet, markerat med röda kryss. I blodet finns en positiv natriumjon och en negativ kloridjon."><path d="M10 42 C80 36 200 48 290 42 V112 C200 106 80 118 10 112 Z" fill="#f6d5d0"/><path d="M10 42 C80 36 200 48 290 42 M10 112 C80 118 200 106 290 112" fill="none" stroke="#b4473a" stroke-width="3"/><line x1="28" y1="16" x2="36" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="28" y1="24" x2="36" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="28" y1="73" x2="36" y2="81" stroke="#c0392b" stroke-width="1.6"/><line x1="28" y1="81" x2="36" y2="73" stroke="#c0392b" stroke-width="1.6"/><line x1="28" y1="130" x2="36" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="28" y1="138" x2="36" y2="130" stroke="#c0392b" stroke-width="1.6"/><line x1="78" y1="16" x2="86" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="78" y1="24" x2="86" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="78" y1="130" x2="86" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="78" y1="138" x2="86" y2="130" stroke="#c0392b" stroke-width="1.6"/><line x1="128" y1="16" x2="136" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="128" y1="24" x2="136" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="128" y1="130" x2="136" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="128" y1="138" x2="136" y2="130" stroke="#c0392b" stroke-width="1.6"/><line x1="178" y1="16" x2="186" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="178" y1="24" x2="186" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="178" y1="130" x2="186" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="178" y1="138" x2="186" y2="130" stroke="#c0392b" stroke-width="1.6"/><line x1="228" y1="16" x2="236" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="228" y1="24" x2="236" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="228" y1="130" x2="236" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="228" y1="138" x2="236" y2="130" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="16" x2="268" y2="24" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="24" x2="268" y2="16" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="73" x2="268" y2="81" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="81" x2="268" y2="73" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="130" x2="268" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="260" y1="138" x2="268" y2="130" stroke="#c0392b" stroke-width="1.6"/><circle cx="76" cy="77" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="71.5" y1="77" x2="80.5" y2="77" stroke="#2563c9" stroke-width="2"/><line x1="76" y1="72.5" x2="76" y2="81.5" stroke="#2563c9" stroke-width="2"/><line x1="85" y1="77" x2="110" y2="77" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="119,77 110,82 110,72" fill="#1f7a3f"/><text x="100" y="69" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><text x="76" y="62" font-size="12" text-anchor="middle" fill="#0f1620">Na⁺</text><circle cx="190" cy="77" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="185.5" y1="77" x2="194.5" y2="77" stroke="#2563c9" stroke-width="2"/><line x1="199" y1="77" x2="224" y2="77" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="233,77 224,82 224,72" fill="#1f7a3f"/><text x="214" y="69" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><text x="190" y="62" font-size="12" text-anchor="middle" fill="#0f1620">Cl⁻</text><text x="292" y="24" font-size="13" text-anchor="end" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+a) Hur stor är den magnetiska kraften på en natriumjon? Svara i newton.<br>b) Åt vilket håll i figuren är kraften på natriumjonen riktad?<br>c) Åt vilket håll är kraften på kloridjonen riktad?`,
+            answer: { value: 1.9e-19, unit: 'N', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 1.9e-19, unit: 'N', tol: 0.02 },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Jonen rör sig vinkelrätt mot fältet:
+
+$$ F = q \\cdot v \\cdot B $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 0{,}40\\ \\mathrm{m/s} \\\\
+B = 3{,}0\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 0{,}40 \\cdot 3{,}0 = 1{,}922\\ldots \\cdot 10^{-19}\\ \\mathrm{N} \\approx 1{,}9 \\cdot 10^{-19}\\ \\mathrm{N} $$
+
+**Svar:** $1{,}9 \\cdot 10^{-19}\\ \\mathrm{N}$
+
+**b)** Natriumjonen är positiv, så strömriktningen är åt höger, samma som rörelseriktningen. Tummen åt höger och pekfingret in i papperet ger att långfingret pekar uppåt i figuren.
+
+**Svar:** Uppåt i figuren.
+
+**c)** Kloridjonen är negativ. Strömriktningen är då motsatt rörelseriktningen, alltså åt vänster. Tummen åt vänster och pekfingret in i papperet ger att långfingret pekar nedåt i figuren.
+
+**Svar:** Nedåt i figuren.`,
+        },
+        {
+            level: 2,
+            question: `En elektron rör sig med farten $4{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ i ett homogent magnetfält med flödestätheten $0{,}060\\ \\mathrm{T}$. Den magnetiska kraften på elektronen är $2{,}5 \\cdot 10^{-14}\\ \\mathrm{N}$. Hur stor är den spetsiga vinkeln mellan elektronens hastighet och fältlinjerna? Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och svara i grader.`,
+            answer: { value: 41, unit: '°', tol: 0.03 },
+            solution: `Hastigheten kan vara snett mot fältet:
+
+$$ F = q \\cdot v \\cdot B \\cdot \\sin \\alpha $$
+
+Vi dividerar båda led med $q \\cdot v \\cdot B$:
+
+$$ \\sin \\alpha = \\frac{F}{q \\cdot v \\cdot B} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+F = 2{,}5 \\cdot 10^{-14}\\ \\mathrm{N} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 4{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+B = 0{,}060\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ \\sin \\alpha = \\frac{2{,}5 \\cdot 10^{-14}}{1{,}602 \\cdot 10^{-19} \\cdot 4{,}0 \\cdot 10^{6} \\cdot 0{,}060} = 0{,}6502\\ldots $$
+
+$$ \\alpha = \\sin^{-1}(0{,}6502\\ldots) = 40{,}55\\ldots^\\circ \\approx 41^\\circ $$
+
+**Svar:** $41^\\circ$`,
+        },
+        {
+            level: 2,
+            question: `En proton rör sig vågrätt mot öster med farten $2{,}0\\ \\mathrm{km/s}$. Man vill att ett vågrätt magnetfält ska ge protonen en magnetisk kraft som precis bär upp dess tyngd, så att protonen fortsätter rakt fram i stället för att falla. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$ och $g = 9{,}82\\ \\mathrm{N/kg}$.<br>a) Hur stor flödestäthet behövs? Svara i tesla.<br>b) Åt vilket väderstreck ska fältet vara riktat? Motivera.<br>c) Jordens magnetfält är ungefär $50\\ \\mu\\mathrm{T}$. Ska man ta hänsyn till tyngdkraften när man räknar på protoner som rör sig i jordens magnetfält? Motivera med en beräkning.`,
+            answer: { value: 5.1e-11, unit: 'T', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 5.1e-11, unit: 'T', tol: 0.03 },
+                { del: 'b' },
+                { del: 'c' },
+            ],
+            solution: `**a)** Protonen fortsätter rakt fram om den magnetiska kraften uppåt är lika stor som tyngdkraften nedåt. Då är den resulterande kraften noll:
+
+$$ q \\cdot v \\cdot B = m \\cdot g \\quad\\Leftrightarrow\\quad B = \\frac{m \\cdot g}{q \\cdot v} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+v = 2{,}0\\ \\mathrm{km/s} = 2{,}0 \\cdot 10^{3}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{1{,}673 \\cdot 10^{-27} \\cdot 9{,}82}{1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3}} = 5{,}127\\ldots \\cdot 10^{-11}\\ \\mathrm{T} \\approx 5{,}1 \\cdot 10^{-11}\\ \\mathrm{T} $$
+
+**Svar:** Flödestätheten ska vara $5{,}1 \\cdot 10^{-11}\\ \\mathrm{T}$.
+
+**b)** Protonen är positiv, så strömriktningen är densamma som rörelseriktningen, mot öster. Kraften ska vara riktad uppåt. Med tummen mot öster och långfingret uppåt pekar pekfingret mot norr.
+
+**Svar:** Fältet ska vara riktat mot norr.
+
+**c)** I jordens magnetfält blir den magnetiska kraften på protonen
+
+$$ F = q \\cdot v \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3} \\cdot 50 \\cdot 10^{-6} = 1{,}602 \\cdot 10^{-20}\\ \\mathrm{N} $$
+
+medan tyngdkraften är
+
+$$ F_G = m \\cdot g = 1{,}673 \\cdot 10^{-27} \\cdot 9{,}82 = 1{,}642\\ldots \\cdot 10^{-26}\\ \\mathrm{N} $$
+
+Kvoten är
+
+$$ \\frac{F}{F_G} = \\frac{1{,}602 \\cdot 10^{-20}}{1{,}642\\ldots \\cdot 10^{-26}} \\approx 9{,}75 \\cdot 10^{5} $$
+
+Den magnetiska kraften är alltså nästan en miljon gånger större än tyngdkraften, redan vid en fart som är låg för en proton. Därför kan tyngdkraften försummas.
+
+**Svar:** Nej. Den magnetiska kraften är cirka $10^{6}$ gånger större än tyngdkraften, så tyngdkraften kan försummas.`,
+        },
+        // ── Avancerad ──
+        {
+            level: 3,
+            question: `En elektron rör sig parallellt med en lång rak ledare, åt samma håll som strömmen i ledaren. Strömmen är $12\\ \\mathrm{A}$, elektronens fart är $2{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ och avståndet till ledaren är $3{,}0\\ \\mathrm{cm}$, se figuren. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och konstanten $k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 140" width="377" height="182" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="En lång rak ledare där strömmen I går åt höger. Ovanför ledaren, på avståndet 3,0 cm, rör sig en elektron åt höger med hastigheten v."><line x1="14" y1="112" x2="276" y2="112" stroke="#b87333" stroke-width="6"/><line x1="196" y1="96" x2="237" y2="96" stroke="#0f1620" stroke-width="2.4"/><polygon points="246,96 237,101 237,91" fill="#0f1620"/><text x="221" y="88" font-size="13" text-anchor="middle" fill="#0f1620"><tspan font-style="italic">I</tspan></text><circle cx="120" cy="40" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="115.5" y1="40" x2="124.5" y2="40" stroke="#2563c9" stroke-width="2"/><line x1="129" y1="40" x2="168" y2="40" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="177,40 168,45 168,35" fill="#1f7a3f"/><text x="154" y="31" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><line x1="76" y1="40" x2="108" y2="40" stroke="#5a6170" stroke-width="1" stroke-dasharray="4 3"/><line x1="84" y1="76" x2="84" y2="50" stroke="#5a6170" stroke-width="1.2"/><polygon points="84,41 89,50 79,50" fill="#5a6170"/><line x1="84" y1="74" x2="84" y2="103" stroke="#5a6170" stroke-width="1.2"/><polygon points="84,112 79,103 89,103" fill="#5a6170"/><text x="75" y="79" font-size="13" text-anchor="end" fill="#5a6170">3,0 cm</text></svg>
+
+a) Hur stor är den magnetiska kraften på elektronen i det ögonblick som figuren visar? Svara i newton.<br>b) Dras elektronen mot ledaren eller trycks den bort från den? Motivera.`,
+            answer: { value: 2.6e-17, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 2.6e-17, unit: 'N', tol: 0.03 },
+                { del: 'b' },
+            ],
+            solution: `**a)** Strömmen i ledaren ger ett magnetfält där elektronen är. Flödestätheten är
+
+$$ B = k \\cdot \\frac{I}{d} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+k = 2 \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+I = 12\\ \\mathrm{A} \\\\
+d = 3{,}0\\ \\mathrm{cm} = 0{,}030\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 2 \\cdot 10^{-7} \\cdot \\frac{12}{0{,}030} = 8{,}0 \\cdot 10^{-5}\\ \\mathrm{T} $$
+
+Fältlinjerna är cirklar runt ledaren, så fältet är vinkelrätt mot elektronens hastighet:
+
+$$ F = q \\cdot v \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{6} \\cdot 8{,}0 \\cdot 10^{-5} = 2{,}563\\ldots \\cdot 10^{-17}\\ \\mathrm{N} \\approx 2{,}6 \\cdot 10^{-17}\\ \\mathrm{N} $$
+
+**Svar:** $2{,}6 \\cdot 10^{-17}\\ \\mathrm{N}$
+
+**b)** Tumregeln med tummen åt höger, längs strömmen i ledaren, ger att fältet ovanför ledaren är riktat ut ur papperet. Elektronen är negativ och rör sig åt höger, så dess strömriktning är åt vänster. Högerhandsregeln med tummen åt vänster och pekfingret ut ur papperet ger att långfingret pekar uppåt i figuren, bort från ledaren.
+
+Det stämmer med att två ledare med motsatta strömriktningar trycks från varandra.
+
+**Svar:** Elektronen trycks bort från ledaren.`,
+        },
+        {
+            level: 3,
+            question: `En lång rak spole har $800$ varv och längden $25\\ \\mathrm{cm}$. Strömmen genom spolen är $1{,}5\\ \\mathrm{A}$. Inuti spolen rör sig en elektron med farten $3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$. Hastigheten bildar vinkeln $35^\\circ$ med spolens axel. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A}$.<br>a) Hur stor är den magnetiska kraften på elektronen? Svara i newton.<br>b) Spolen dras ut till dubbla längden. Antalet varv, strömmen och elektronens hastighet är desamma. Hur stor blir kraften då? Svara i newton.<br>c) Hur ska elektronen röra sig inuti spolen för att inte påverkas av någon magnetisk kraft? Motivera.`,
+            answer: { value: 1.7e-15, unit: 'N', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 1.7e-15, unit: 'N', tol: 0.03 },
+                { del: 'b', value: 8.3e-16, unit: 'N', tol: 0.03 },
+                { del: 'c' },
+            ],
+            solution: `**a)** Först räknar vi ut flödestätheten inuti spolen:
+
+$$ B = \\mu_0 \\cdot \\frac{n \\cdot I}{l} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+\\mu_0 = 4\\pi \\cdot 10^{-7}\\ \\mathrm{T \\cdot m/A} \\\\
+n = 800 \\\\
+I = 1{,}5\\ \\mathrm{A} \\\\
+l = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = 4\\pi \\cdot 10^{-7} \\cdot \\frac{800 \\cdot 1{,}5}{0{,}25} = 6{,}031\\ldots \\cdot 10^{-3}\\ \\mathrm{T} $$
+
+Fältlinjerna inuti spolen är parallella med axeln. Vinkeln mellan hastigheten och fältlinjerna är därför $\\alpha = 35^\\circ$:
+
+$$ F = q \\cdot v \\cdot B \\cdot \\sin \\alpha $$
+
+$$ F = 1{,}602 \\cdot 10^{-19} \\cdot 3{,}0 \\cdot 10^{6} \\cdot 6{,}031\\ldots \\cdot 10^{-3} \\cdot \\sin 35^\\circ = 1{,}662\\ldots \\cdot 10^{-15}\\ \\mathrm{N} \\approx 1{,}7 \\cdot 10^{-15}\\ \\mathrm{N} $$
+
+**Svar:** $1{,}7 \\cdot 10^{-15}\\ \\mathrm{N}$
+
+**b)** I $B = \\mu_0 \\cdot \\dfrac{n \\cdot I}{l}$ står längden i nämnaren. Dubbelt så lång spole ger hälften så stor flödestäthet. Kraften $F = q \\cdot v \\cdot B \\cdot \\sin \\alpha$ är proportionell mot flödestätheten, så även kraften halveras:
+
+$$ F = \\frac{1{,}662\\ldots \\cdot 10^{-15}}{2} = 8{,}314\\ldots \\cdot 10^{-16}\\ \\mathrm{N} \\approx 8{,}3 \\cdot 10^{-16}\\ \\mathrm{N} $$
+
+**Svar:** $8{,}3 \\cdot 10^{-16}\\ \\mathrm{N}$
+
+**c)** Kraften är noll när $\\sin \\alpha = 0$, alltså när hastigheten är parallell med fältlinjerna. Inuti spolen är de parallella med axeln.
+
+**Svar:** Elektronen ska röra sig parallellt med spolens axel, åt valfritt håll.`,
+        },
+        {
+            level: 3,
+            question: `I ett försök skjuts elektroner med farten $5{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ in i ett homogent magnetfält. Vinkeln $\\alpha$ mellan hastigheten och fältlinjerna ändras, och den magnetiska kraften på en elektron bestäms varje gång. Tabellen visar resultaten.
+
+| $\\alpha$ | $F$ ($10^{-15}$ N) |
+|---|---|
+| 15° | 6,3 |
+| 30° | 11,9 |
+| 45° | 17,1 |
+| 60° | 20,7 |
+| 90° | 24,0 |
+
+a) Vilken storhet ska du ha på den vågräta axeln för att mätpunkterna ska ligga längs en rät linje? Motivera.<br>b) Använd alla mätvärden för att bestämma magnetfältets flödestäthet. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och svara i millitesla.`,
+            answer: { value: 30, unit: 'mT', tol: 0.04 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 30, unit: 'mT', tol: 0.04 },
+            ],
+            solution: `**a)** Kraften är $F = q \\cdot v \\cdot B \\cdot \\sin \\alpha$. Laddningen, farten och flödestätheten är konstanta. Därför är kraften proportionell mot $\\sin \\alpha$, men inte mot vinkeln $\\alpha$.
+
+**Svar:** Värdet av $\\sin \\alpha$. Då ger mätpunkterna en rät linje genom origo.
+
+**b)** Vi räknar ut $\\sin \\alpha$ för varje vinkel:
+
+| $\\sin \\alpha$ | $F$ ($10^{-15}$ N) |
+|---|---|
+| 0,259 | 6,3 |
+| 0,500 | 11,9 |
+| 0,707 | 17,1 |
+| 0,866 | 20,7 |
+| 1,000 | 24,0 |
+
+Vi ritar in punkterna och anpassar en rät linje genom origo, till exempel med ett digitalt verktyg. Linjens lutning är
+
+$$ k = 2{,}4 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+${makeDiagram({
+    xMax: 1, yMax: 25,
+    xTicks: [0, 0.2, 0.4, 0.6, 0.8, 1],
+    yTicks: [0, 5, 10, 15, 20, 25],
+    xLabel: 'sin <tspan font-style="italic">α</tspan>',
+    yLabel: '<tspan font-style="italic">F</tspan> (10<tspan baseline-shift="super" font-size="9">−15</tspan> N)',
+    aria: 'Diagram med sinus för vinkeln alfa på den vågräta axeln och kraften F på den lodräta. De fem mätpunkterna ligger nära en rät linje genom origo.',
+    paths: [{ points: [[0, 0], [1, 24]] }]
+}).replace('</svg>', [[0.259, 6.3], [0.5, 11.9], [0.707, 17.1], [0.866, 20.7], [1, 24]].map(([x, F]) => `<circle cx="${60 + x * 400}" cy="${290 - F / 25 * 260}" r="4.5" fill="#0f1620"/>`).join('') + '</svg>')}
+
+Lutningen är det som står framför $\\sin \\alpha$ i formeln $F = q \\cdot v \\cdot B \\cdot \\sin \\alpha$:
+
+$$ k = q \\cdot v \\cdot B $$
+
+Vi dividerar båda led med $q \\cdot v$:
+
+$$ B = \\frac{k}{q \\cdot v} = \\frac{2{,}4 \\cdot 10^{-14}}{1{,}602 \\cdot 10^{-19} \\cdot 5{,}0 \\cdot 10^{6}} = 0{,}02996\\ldots\\ \\mathrm{T} \\approx 30\\ \\mathrm{mT} $$
+
+**Svar:** $30\\ \\mathrm{mT}$`,
+        },
+        {
+            level: 3,
+            question: `En partikel med massan *m* och laddningen *q* accelereras från vila genom spänningen *U*. Sedan kommer den vinkelrätt in i ett magnetfält med flödestätheten *B*.<br>a) Visa att den magnetiska kraften på partikeln är proportionell mot $\\sqrt{U}$.<br>b) Med hur många procent måste spänningen ökas för att kraften ska bli 50 % större?`,
+            answer: { value: 125, unit: '%', tol: 0.01 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 125, unit: '%', tol: 0.01 },
+            ],
+            solution: `**a)** Den elektriska energin $W = q \\cdot U$ blir rörelseenergi $E_\\mathrm{k} = \\dfrac{m \\cdot v^2}{2}$:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} $$
+
+Vi multiplicerar båda led med 2:
+
+$$ 2 \\cdot q \\cdot U = m \\cdot v^2 $$
+
+Vi dividerar båda led med *m* och drar roten ur båda led:
+
+$$ v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} $$
+
+Farten insatt i $F = q \\cdot v \\cdot B$ ger
+
+$$ F = q \\cdot B \\cdot \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} = q \\cdot B \\cdot \\sqrt{\\frac{2 \\cdot q}{m}} \\cdot \\sqrt{U} $$
+
+Allt framför $\\sqrt{U}$ är konstant för en viss partikel i ett visst fält. Därför är kraften proportionell mot $\\sqrt{U}$, vilket skulle visas.
+
+**b)** Kallar vi den nya spänningen $U_2$ och den gamla $U_1$ ska kvoten mellan krafterna vara 1,5. Konstanterna är desamma och kan förkortas:
+
+$$ \\frac{F_2}{F_1} = \\frac{\\sqrt{U_2}}{\\sqrt{U_1}} = \\sqrt{\\frac{U_2}{U_1}} = 1{,}5 $$
+
+Vi kvadrerar båda led:
+
+$$ \\frac{U_2}{U_1} = 1{,}5^2 = 2{,}25 $$
+
+Den nya spänningen är 2,25 gånger den gamla. Ökningen är 1,25 gånger den gamla spänningen, alltså 125 %.
+
+**Svar:** 125 %`,
+        },
+        {
+            level: 3,
+            question: `En proton rör sig i papperets plan i ett homogent magnetfält som är riktat rakt uppåt i figuren. Flödestätheten är $0{,}20\\ \\mathrm{T}$. Protonens hastighet har komposanten $v_x = 3{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$ åt höger och komposanten $v_y = 4{,}0 \\cdot 10^{5}\\ \\mathrm{m/s}$ uppåt. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 190" width="322" height="266" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="Tre röda fältlinjer pekar rakt uppåt. En proton rör sig snett uppåt höger. Hastigheten är uppdelad i en komposant åt höger, 3,0 gånger tio upphöjt till 5 meter per sekund, och en uppåt, 4,0 gånger tio upphöjt till 5 meter per sekund."><line x1="24" y1="180" x2="24" y2="12" stroke="#c0392b" stroke-width="1.6"/><polygon points="19,101 24,91 29,101" fill="#c0392b"/><line x1="144" y1="180" x2="144" y2="12" stroke="#c0392b" stroke-width="1.6"/><polygon points="139,101 144,91 149,101" fill="#c0392b"/><line x1="214" y1="180" x2="214" y2="12" stroke="#c0392b" stroke-width="1.6"/><polygon points="209,101 214,91 219,101" fill="#c0392b"/><text x="204" y="24" font-size="13" text-anchor="end" fill="#c0392b"><tspan font-style="italic">B</tspan></text><circle cx="66" cy="146" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="61.5" y1="146" x2="70.5" y2="146" stroke="#2563c9" stroke-width="2"/><line x1="66" y1="141.5" x2="66" y2="150.5" stroke="#2563c9" stroke-width="2"/><line x1="71.4" y1="138.8" x2="114.6" y2="81.2" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="120,74 118.6,84.2 110.6,78.2" fill="#1f7a3f"/><g stroke-dasharray="5 3"><line x1="75" y1="146" x2="111" y2="146" stroke="#1f7a3f" stroke-width="1.8"/><polygon points="120,146 111,151 111,141" fill="#1f7a3f"/><line x1="66" y1="137" x2="66" y2="83" stroke="#1f7a3f" stroke-width="1.8"/><polygon points="66,74 71,83 61,83" fill="#1f7a3f"/></g><text x="100" y="164" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan><tspan font-size="10" dy="3">x</tspan></text><text x="58" y="104" font-size="13" text-anchor="end" fill="#1f7a3f"><tspan font-style="italic">v</tspan><tspan font-size="10" dy="3">y</tspan></text><text x="100" y="86" font-size="13" text-anchor="end" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Bestäm den magnetiska kraftens storlek och riktning. Svara i newton.<br>b) Magnetfältet vrids så att det i stället är riktat åt höger, med samma flödestäthet. Protonens hastighet är densamma. Bestäm kraftens storlek och riktning nu. Svara i newton.`,
+            answer: { value: 9.6e-15, unit: 'N', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 9.6e-15, unit: 'N', tol: 0.02 },
+                { del: 'b', value: 1.3e-14, unit: 'N', tol: 0.03 },
+            ],
+            solution: `**a)** Bara den del av hastigheten som är vinkelrät mot fältet ger en magnetisk kraft. Fältet är riktat uppåt, så det är komposanten åt höger, $v_x$:
+
+$$ F = q \\cdot v_x \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 3{,}0 \\cdot 10^{5} \\cdot 0{,}20 = 9{,}612 \\cdot 10^{-15}\\ \\mathrm{N} \\approx 9{,}6 \\cdot 10^{-15}\\ \\mathrm{N} $$
+
+Protonen är positiv. Högerhandsregeln med tummen åt höger och pekfingret uppåt ger att långfingret pekar ut ur papperet.
+
+**Svar:** $9{,}6 \\cdot 10^{-15}\\ \\mathrm{N}$, riktad rakt ut ur papperet.
+
+**b)** Nu är fältet riktat åt höger. Då är det komposanten uppåt, $v_y$, som är vinkelrät mot fältet:
+
+$$ F = q \\cdot v_y \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 4{,}0 \\cdot 10^{5} \\cdot 0{,}20 = 1{,}281\\ldots \\cdot 10^{-14}\\ \\mathrm{N} \\approx 1{,}3 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+Högerhandsregeln med tummen uppåt och pekfingret åt höger ger att långfingret pekar in i papperet.
+
+**Svar:** $1{,}3 \\cdot 10^{-14}\\ \\mathrm{N}$, riktad rakt in i papperet.`,
+        },
+        {
+            level: 3,
+            question: `En elektron rör sig rakt uppåt i figuren med farten $2{,}5 \\cdot 10^{6}\\ \\mathrm{m/s}$. Där elektronen är finns två magnetfält samtidigt. Det ena är riktat åt höger och har flödestätheten $B_1 = 30\\ \\mathrm{mT}$. Det andra är riktat in i papperet och har flödestätheten $B_2 = 40\\ \\mathrm{mT}$. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="324" height="243" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="En elektron rör sig rakt uppåt i papperets plan. Ett magnetfält B1 pekar åt höger och ett annat magnetfält B2 är riktat in i papperet, markerat med röda kryss."><line x1="26" y1="20" x2="34" y2="28" stroke="#c0392b" stroke-width="1.6"/><line x1="26" y1="28" x2="34" y2="20" stroke="#c0392b" stroke-width="1.6"/><line x1="26" y1="62" x2="34" y2="70" stroke="#c0392b" stroke-width="1.6"/><line x1="26" y1="70" x2="34" y2="62" stroke="#c0392b" stroke-width="1.6"/><line x1="26" y1="104" x2="34" y2="112" stroke="#c0392b" stroke-width="1.6"/><line x1="26" y1="112" x2="34" y2="104" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="20" x2="84" y2="28" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="28" x2="84" y2="20" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="62" x2="84" y2="70" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="70" x2="84" y2="62" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="104" x2="84" y2="112" stroke="#c0392b" stroke-width="1.6"/><line x1="76" y1="112" x2="84" y2="104" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="20" x2="174" y2="28" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="28" x2="174" y2="20" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="62" x2="174" y2="70" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="70" x2="174" y2="62" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="104" x2="174" y2="112" stroke="#c0392b" stroke-width="1.6"/><line x1="166" y1="112" x2="174" y2="104" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="20" x2="220" y2="28" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="28" x2="220" y2="20" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="62" x2="220" y2="70" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="70" x2="220" y2="62" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="104" x2="220" y2="112" stroke="#c0392b" stroke-width="1.6"/><line x1="212" y1="112" x2="220" y2="104" stroke="#c0392b" stroke-width="1.6"/><line x1="14" y1="146" x2="226" y2="146" stroke="#c0392b" stroke-width="1.6"/><polygon points="177,141 187,146 177,151" fill="#c0392b"/><text x="200" y="137" font-size="13" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">B</tspan>₁</text><text x="228" y="90" font-size="13" text-anchor="end" fill="#c0392b"><tspan font-style="italic">B</tspan>₂</text><circle cx="120" cy="116" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="115.5" y1="116" x2="124.5" y2="116" stroke="#2563c9" stroke-width="2"/><line x1="120" y1="107" x2="120" y2="65" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="120,56 125,65 115,65" fill="#1f7a3f"/><text x="130" y="74" font-size="13" text-anchor="start" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text></svg>
+
+a) Hur stor är den resulterande magnetiska kraften på elektronen? Svara i newton.<br>b) Hur stor vinkel bildar kraften med papperets plan, och åt vilket håll är den riktad? Svara i grader.`,
+            answer: { value: 2e-14, unit: 'N', tol: 0.02 },
+            delsvar: [
+                { del: 'a', value: 2e-14, unit: 'N', tol: 0.02 },
+                { del: 'b', value: 37, unit: '°', tol: 0.02 },
+            ],
+            solution: `**a)** Båda fälten är vinkelräta mot elektronens hastighet. Vi räknar ut kraften från vart och ett av fälten:
+
+$$ F_1 = q \\cdot v \\cdot B_1 = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}5 \\cdot 10^{6} \\cdot 0{,}030 = 1{,}2015 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+$$ F_2 = q \\cdot v \\cdot B_2 = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}5 \\cdot 10^{6} \\cdot 0{,}040 = 1{,}602 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+Elektronen är negativ och rör sig uppåt, så strömriktningen är nedåt. Högerhandsregeln med tummen nedåt ger krafternas riktningar:
+
+- Fältet åt höger ger kraften $F_1$ rakt ut ur papperet.
+- Fältet in i papperet ger kraften $F_2$ åt höger.
+
+Krafterna är vinkelräta mot varandra. Den resulterande kraften är hypotenusan i en rätvinklig triangel, och Pythagoras sats ger
+
+$$ F = \\sqrt{F_1^2 + F_2^2} = \\sqrt{(1{,}2015 \\cdot 10^{-14})^2 + (1{,}602 \\cdot 10^{-14})^2} = 2{,}0025 \\cdot 10^{-14}\\ \\mathrm{N} \\approx 2{,}0 \\cdot 10^{-14}\\ \\mathrm{N} $$
+
+**Svar:** $2{,}0 \\cdot 10^{-14}\\ \\mathrm{N}$
+
+**b)** $F_2$ ligger i papperets plan och $F_1$ är vinkelrät mot det. I triangeln är $F_1$ motstående katet till den sökta vinkeln $\\alpha$, och $F_2$ är närliggande katet:
+
+$$ \\tan \\alpha = \\frac{F_1}{F_2} = \\frac{1{,}2015 \\cdot 10^{-14}}{1{,}602 \\cdot 10^{-14}} = 0{,}75 $$
+
+$$ \\alpha = \\tan^{-1}(0{,}75) = 36{,}86\\ldots^\\circ \\approx 37^\\circ $$
+
+**Svar:** Kraften är riktad snett åt höger och ut ur papperet. Den bildar vinkeln $37^\\circ$ med papperets plan.`,
+        },
+        {
+            level: 3,
+            question: `I ett tankeexperiment släpps en liten kloss från vila på ett långt plan med lutningen $30^\\circ$. Klossen har massan $0{,}10\\ \\mathrm{g}$ och den positiva laddningen $50\\ \\mu\\mathrm{C}$. I verkligheten går det inte att ge en så liten kloss så stor laddning. Friktionen och luftmotståndet är försumbara. Klossen glider i ett homogent magnetfält med flödestätheten $2{,}0\\ \\mathrm{T}$, riktat in i papperet, se figuren. Räkna med $g = 9{,}82\\ \\mathrm{N/kg}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 176" width="378" height="246" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="Ett lutande plan som sluttar nedåt höger med lutningen 30 grader. En positivt laddad kloss glider nedför planet med hastigheten v. Magnetfältet B är riktat in i papperet, markerat med röda kryss."><polygon points="24,30 231.8,150 24,150" fill="#e6dcc6" stroke="#5a6170" stroke-width="1.6"/><line x1="96" y1="14" x2="104" y2="22" stroke="#c0392b" stroke-width="1.6"/><line x1="96" y1="22" x2="104" y2="14" stroke="#c0392b" stroke-width="1.6"/><line x1="136" y1="14" x2="144" y2="22" stroke="#c0392b" stroke-width="1.6"/><line x1="136" y1="22" x2="144" y2="14" stroke="#c0392b" stroke-width="1.6"/><line x1="136" y1="46" x2="144" y2="54" stroke="#c0392b" stroke-width="1.6"/><line x1="136" y1="54" x2="144" y2="46" stroke="#c0392b" stroke-width="1.6"/><line x1="176" y1="14" x2="184" y2="22" stroke="#c0392b" stroke-width="1.6"/><line x1="176" y1="22" x2="184" y2="14" stroke="#c0392b" stroke-width="1.6"/><line x1="176" y1="46" x2="184" y2="54" stroke="#c0392b" stroke-width="1.6"/><line x1="176" y1="54" x2="184" y2="46" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="14" x2="216" y2="22" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="22" x2="216" y2="14" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="46" x2="216" y2="54" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="54" x2="216" y2="46" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="78" x2="216" y2="86" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="86" x2="216" y2="78" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="14" x2="248" y2="22" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="22" x2="248" y2="14" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="46" x2="248" y2="54" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="54" x2="248" y2="46" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="78" x2="248" y2="86" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="86" x2="248" y2="78" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="110" x2="248" y2="118" stroke="#c0392b" stroke-width="1.6"/><line x1="240" y1="118" x2="248" y2="110" stroke="#c0392b" stroke-width="1.6"/><polygon points="107.1,78 134.9,94 144.9,76.7 117.1,60.7" fill="#d9e6f7" stroke="#2563c9" stroke-width="2"/><line x1="121" y1="77.3" x2="131" y2="77.3" stroke="#2563c9" stroke-width="2"/><line x1="126" y1="72.3" x2="126" y2="82.3" stroke="#2563c9" stroke-width="2"/><line x1="139.9" y1="85.3" x2="173.6" y2="104.8" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="181.4,109.3 171.1,109.2 176.1,100.5" fill="#1f7a3f"/><text x="172.8" y="88.2" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><path d="M185.8 150 A46 46 0 0 1 192 127" fill="none" stroke="#0f1620" stroke-width="1.3"/><text x="163.8" y="143" font-size="12" text-anchor="middle" fill="#0f1620">30°</text><text x="263" y="38" font-size="13" text-anchor="end" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+a) Förklara varför klossen till slut lättar från planet.<br>b) Hur stor fart har klossen när den lättar? Svara i m/s.<br>c) Hur långt har klossen glidit längs planet när den lättar? Svara i meter.`,
+            answer: { value: 8.5, unit: 'm/s', tol: 0.02 },
+            delsvar: [
+                { del: 'a' },
+                { del: 'b', value: 8.5, unit: 'm/s', tol: 0.02 },
+                { del: 'c', value: 7.4, unit: 'm', tol: 0.03 },
+            ],
+            solution: `**a)** Klossen är positiv, så strömriktningen är densamma som hastigheten, nedför planet. Högerhandsregeln med tummen nedför planet och pekfingret in i papperet ger en kraft vinkelrätt ut från planet.
+
+Kraften $F = q \\cdot v \\cdot B$ ökar när farten ökar. Vinkelrätt mot planet är krafterna i balans så länge klossen ligger kvar, så normalkraften minskar när den magnetiska kraften ökar. Till slut är normalkraften noll, och då lättar klossen.
+
+**Svar:** Den magnetiska kraften är riktad ut från planet och ökar med farten. När den är lika stor som tyngdkraftens komposant vinkelrätt mot planet är normalkraften noll.
+
+**b)** När klossen lättar är den magnetiska kraften lika stor som tyngdkraftens komposant vinkelrätt mot planet:
+
+$$ q \\cdot v \\cdot B = m \\cdot g \\cdot \\cos 30^\\circ $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ v = \\frac{m \\cdot g \\cdot \\cos 30^\\circ}{q \\cdot B} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 0{,}10\\ \\mathrm{g} = 1{,}0 \\cdot 10^{-4}\\ \\mathrm{kg} \\\\
+g = 9{,}82\\ \\mathrm{N/kg} \\\\
+q = 50\\ \\mu\\mathrm{C} = 5{,}0 \\cdot 10^{-5}\\ \\mathrm{C} \\\\
+B = 2{,}0\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{1{,}0 \\cdot 10^{-4} \\cdot 9{,}82 \\cdot \\cos 30^\\circ}{5{,}0 \\cdot 10^{-5} \\cdot 2{,}0} = 8{,}504\\ldots\\ \\mathrm{m/s} \\approx 8{,}5\\ \\mathrm{m/s} $$
+
+**Svar:** $8{,}5\\ \\mathrm{m/s}$
+
+**c)** Den magnetiska kraften är vinkelrät mot planet och påverkar inte accelerationen längs planet. Den får klossen bara av tyngdkraftens komposant nedför planet:
+
+$$ m \\cdot a = m \\cdot g \\cdot \\sin 30^\\circ $$
+
+Vi dividerar båda led med *m*:
+
+$$ a = g \\cdot \\sin 30^\\circ = 9{,}82 \\cdot \\sin 30^\\circ = 4{,}91\\ \\mathrm{m/s^2} $$
+
+Accelerationen är konstant och klossen startar från vila, så $v^2 = 2 \\cdot a \\cdot s$. Vi dividerar båda led med $2 \\cdot a$:
+
+$$ s = \\frac{v^2}{2 \\cdot a} = \\frac{8{,}504\\ldots^2}{2 \\cdot 4{,}91} = 7{,}365\\ldots\\ \\mathrm{m} \\approx 7{,}4\\ \\mathrm{m} $$
+
+**Svar:** $7{,}4\\ \\mathrm{m}$`,
+        },
+    ],
+
+    // Visas som 3.5 (se fältet visas i data/katalog.js).
+    'fy2-3.15': [
+        // ── Grund ──
+        {
+            level: 1,
+            question: `En alfapartikel rör sig med farten $2{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ vinkelrätt mot ett homogent magnetfält med flödestätheten $0{,}80\\ \\mathrm{T}$. Bestäm radien i alfapartikelns cirkelbana. Alfapartikeln har massan $m = 6{,}645 \\cdot 10^{-27}\\ \\mathrm{kg}$ och laddningen $q = 3{,}204 \\cdot 10^{-19}\\ \\mathrm{C}$. Svara i centimeter.`,
+            answer: { value: 5.2, unit: 'cm', tol: 0.02 },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 6{,}645 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
+v = 2{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+q = 3{,}204 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 0{,}80\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ r = \\frac{6{,}645 \\cdot 10^{-27} \\cdot 2{,}0 \\cdot 10^{6}}{3{,}204 \\cdot 10^{-19} \\cdot 0{,}80} = 0{,}05184\\ldots\\ \\mathrm{m} \\approx 5{,}2\\ \\mathrm{cm} $$
+
+**Svar:** $5{,}2\\ \\mathrm{cm}$`,
+        },
+        {
+            level: 1,
+            question: `En elektron går i en cirkelbana i ett homogent magnetfält. Banans radie är $4{,}0\\ \\mathrm{cm}$ och elektronens fart är $2{,}0 \\cdot 10^{7}\\ \\mathrm{m/s}$. Hur stor är den magnetiska kraften på elektronen? Räkna med $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$ och svara i newton.`,
+            answer: { value: 9.1e-15, unit: 'N', tol: 0.02 },
+            solution: `Den magnetiska kraften är centripetalkraften i cirkelbanan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} = \\frac{m \\cdot v^2}{r} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 2{,}0 \\cdot 10^{7}\\ \\mathrm{m/s} \\\\
+r = 4{,}0\\ \\mathrm{cm} = 0{,}040\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ F_\\mathrm{m} = \\frac{9{,}109 \\cdot 10^{-31} \\cdot (2{,}0 \\cdot 10^{7})^2}{0{,}040} = 9{,}109 \\cdot 10^{-15}\\ \\mathrm{N} \\approx 9{,}1 \\cdot 10^{-15}\\ \\mathrm{N} $$
+
+**Svar:** $9{,}1 \\cdot 10^{-15}\\ \\mathrm{N}$`,
+        },
+        {
+            level: 1,
+            question: `En partikel går medurs i en cirkelbana. Magnetfältet är riktat in i papperet, se figuren. Vad kan du säga om partikelns laddning?
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 190" width="299" height="247" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="Ett magnetfält in i papperet, markerat med röda kryss. En partikel går i en streckad cirkelbana. I banans översta punkt pekar hastigheten v åt höger, så partikeln går medurs."><line x1="20" y1="18" x2="28" y2="26" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="26" x2="28" y2="18" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="58" x2="28" y2="66" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="66" x2="28" y2="58" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="98" x2="28" y2="106" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="106" x2="28" y2="98" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="138" x2="28" y2="146" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="146" x2="28" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="172" x2="28" y2="180" stroke="#c0392b" stroke-width="1.6"/><line x1="20" y1="180" x2="28" y2="172" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="18" x2="78" y2="26" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="26" x2="78" y2="18" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="98" x2="78" y2="106" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="106" x2="78" y2="98" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="172" x2="78" y2="180" stroke="#c0392b" stroke-width="1.6"/><line x1="70" y1="180" x2="78" y2="172" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="58" x2="128" y2="66" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="66" x2="128" y2="58" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="98" x2="128" y2="106" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="106" x2="128" y2="98" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="138" x2="128" y2="146" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="146" x2="128" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="172" x2="128" y2="180" stroke="#c0392b" stroke-width="1.6"/><line x1="120" y1="180" x2="128" y2="172" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="58" x2="178" y2="66" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="66" x2="178" y2="58" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="138" x2="178" y2="146" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="146" x2="178" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="172" x2="178" y2="180" stroke="#c0392b" stroke-width="1.6"/><line x1="170" y1="180" x2="178" y2="172" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="18" x2="216" y2="26" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="26" x2="216" y2="18" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="58" x2="216" y2="66" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="66" x2="216" y2="58" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="98" x2="216" y2="106" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="106" x2="216" y2="98" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="138" x2="216" y2="146" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="146" x2="216" y2="138" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="172" x2="216" y2="180" stroke="#c0392b" stroke-width="1.6"/><line x1="208" y1="180" x2="216" y2="172" stroke="#c0392b" stroke-width="1.6"/><circle cx="112" cy="104" r="58" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="112" cy="46" r="8" fill="#2563c9"/><line x1="120" y1="46" x2="159" y2="46" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="168,46 159,51 159,41" fill="#1f7a3f"/><text x="146" y="37" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><text x="222" y="46" font-size="13" text-anchor="end" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>`,
+            choices: ['Den är positiv', 'Den är noll', 'Den är negativ', 'Det går inte att avgöra'],
+            correct: 2,
+            solution: `Partikeln går i en cirkel, så den påverkas av en kraft mot cirkelns medelpunkt. I banans översta punkt är kraften alltså riktad nedåt, och hastigheten är riktad åt höger.
+
+Vi prövar med en positiv laddning. Då är tummen åt höger och pekfingret in i papperet, och långfingret pekar uppåt. Det är fel håll. En negativ laddning har motsatt strömriktning och får kraften nedåt, vilket stämmer med figuren.
+
+**Svar:** Laddningen är negativ.`,
+        },
+        {
+            level: 1,
+            question: `En proton går i en cirkelbana med radien $0{,}15\\ \\mathrm{m}$ i ett magnetfält. Protonens fart är $1{,}2 \\cdot 10^{6}\\ \\mathrm{m/s}$. Hur lång tid tar ett varv? Svara i mikrosekunder.`,
+            answer: { value: 0.79, unit: 'μs', tol: 0.02 },
+            solution: `Farten är konstant. Under ett varv rör sig protonen cirkelns omkrets $2\\pi \\cdot r$, så periodtiden är
+
+$$ T = \\frac{2\\pi \\cdot r}{v} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+r = 0{,}15\\ \\mathrm{m} \\\\
+v = 1{,}2 \\cdot 10^{6}\\ \\mathrm{m/s}
+\\end{array} \\right]
+$$
+
+$$ T = \\frac{2\\pi \\cdot 0{,}15}{1{,}2 \\cdot 10^{6}} = 7{,}853\\ldots \\cdot 10^{-7}\\ \\mathrm{s} \\approx 0{,}79\\ \\mu\\mathrm{s} $$
+
+**Svar:** $0{,}79\\ \\mu\\mathrm{s}$`,
+        },
+        {
+            level: 1,
+            question: `En elektron går i en cirkelbana i ett homogent magnetfält. En annan elektron har samma fart, men går i ett fält med dubbelt så stor flödestäthet. Hur stor är radien i den andra elektronens bana, jämfört med den första?`,
+            choices: ['Hälften så stor', 'Lika stor', 'Dubbelt så stor', 'Fyra gånger så stor'],
+            correct: 0,
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Massan, farten och laddningen är desamma för de två elektronerna. Flödestätheten står i nämnaren, så dubbelt så stor flödestäthet ger hälften så stor radie. Ett starkare fält böjer av elektronen mer.
+
+**Svar:** Hälften så stor.`,
+        },
+        {
+            level: 1,
+            question: `En elektron med farten $8{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ rör sig vinkelrätt mot ett homogent magnetfält. Elektronen går i en cirkelbana med radien $2{,}0\\ \\mathrm{cm}$. Bestäm magnetfältets flödestäthet. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$. Svara i millitesla.`,
+            answer: { value: 2.3, unit: 'mT', tol: 0.02 },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot r$:
+
+$$ B = \\frac{m \\cdot v}{q \\cdot r} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 8{,}0 \\cdot 10^{6}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+r = 2{,}0\\ \\mathrm{cm} = 0{,}020\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ B = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 8{,}0 \\cdot 10^{6}}{1{,}602 \\cdot 10^{-19} \\cdot 0{,}020} = 2{,}274\\ldots \\cdot 10^{-3}\\ \\mathrm{T} \\approx 2{,}3\\ \\mathrm{mT} $$
+
+**Svar:** $2{,}3\\ \\mathrm{mT}$`,
+        },
+        {
+            level: 1,
+            question: `En proton skjuts in i ett homogent magnetfält. Hastigheten bildar vinkeln $60^\\circ$ med fältlinjerna. Hur ser protonens bana ut i fältet?`,
+            choices: ['Som en rät linje', 'Som en cirkel', 'Som en parabel', 'Som en skruvlinje'],
+            correct: 3,
+            solution: `Protonen kommer in snett mot fältet, så hastigheten har två komposanter. Komposanten vinkelrätt mot fältet böjs runt i en cirkel. Komposanten längs fältet påverkas inte, så protonen rör sig samtidigt framåt med konstant fart. Tillsammans blir banan en skruvlinje.
+
+Vinkeln hade behövt vara $90^\\circ$ för en cirkel och $0^\\circ$ för en rät linje.
+
+**Svar:** Som en skruvlinje.`,
+        },
+        // ── Mellan ──
+        {
+            level: 2,
+            question: `En proton skjuts vinkelrätt in i ett magnetfält med $B = 0{,}40\\ \\mathrm{T}$. Den magnetiska kraften kröker protonens bana till en cirkel med radien $r = 3{,}5\\ \\mathrm{cm}$. Bestäm protonens hastighet. Räkna med $m_p = 1{,}673\\cdot 10^{-27}\\ \\mathrm{kg}$ och $q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C}$.`,
+            answer: { value: 1.34e6, unit: 'm/s' },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med *m*:
+
+$$ v = \\frac{q \\cdot B \\cdot r}{m} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602\\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 0{,}40\\ \\mathrm{T} \\\\
+r = 0{,}035\\ \\mathrm{m} \\\\
+m = 1{,}673\\cdot 10^{-27}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{1{,}602\\cdot 10^{-19} \\cdot 0{,}40 \\cdot 0{,}035}{1{,}673\\cdot 10^{-27}} = 1{,}340\\ldots \\cdot 10^{6}\\ \\mathrm{m/s} \\approx 1{,}34\\cdot 10^6\\ \\mathrm{m/s} $$
+
+**Svar:** Protonens hastighet är ungefär $1{,}3\\cdot 10^6\\ \\mathrm{m/s}$.`,
+        },
+        {
+            level: 2,
             question: `En elektron med farten $3{,}0 \\cdot 10^{6}\\ \\mathrm{m/s}$ kommer vinkelrätt in i ett magnetfält med flödestätheten $2{,}0\\ \\mathrm{mT}$. Den magnetiska kraften gör att elektronen rör sig i en cirkelbana. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.<br>a) Bestäm banans radie. Svara i millimeter.<br>b) Hur lång tid tar ett varv? Svara i nanosekunder.`,
             answer: { value: 8.5, unit: 'mm', tol: 0.02 },
             delsvar: [
@@ -90182,52 +90758,229 @@ För två protoner i samma fält är $m$, $q$ och $B$ lika, så radien är propo
         },
         {
             level: 2,
-            question: `En proton rör sig vågrätt mot öster med farten $2{,}0\\ \\mathrm{km/s}$. Man vill att ett vågrätt magnetfält ska ge protonen en magnetisk kraft som precis bär upp dess tyngd, så att protonen fortsätter rakt fram i stället för att falla. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$ och $g = 9{,}82\\ \\mathrm{N/kg}$.<br>a) Hur stor flödestäthet behövs? Svara i tesla.<br>b) Åt vilket väderstreck ska fältet vara riktat? Motivera.<br>c) Jordens magnetfält är ungefär $50\\ \\mu\\mathrm{T}$. Ska man ta hänsyn till tyngdkraften när man räknar på protoner som rör sig i jordens magnetfält? Motivera med en beräkning.`,
-            answer: { value: 5.1e-11, unit: 'T', tol: 0.03 },
-            delsvar: [
-                { del: 'a', value: 5.1e-11, unit: 'T', tol: 0.03 },
-                { del: 'b' },
-                { del: 'c' },
-            ],
-            solution: `**a)** Protonen fortsätter rakt fram om den magnetiska kraften uppåt är lika stor som tyngdkraften nedåt. Då är den resulterande kraften noll:
+            question: `Protoner går i cirkelbanor i ett homogent magnetfält med flödestätheten $0{,}35\\ \\mathrm{T}$. Hur många varv hinner en proton på $1{,}0\\ \\mathrm{ms}$? Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$. Avrunda till två värdesiffror.`,
+            answer: { value: 5300, unit: 'varv', tol: 0.02 },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
 
-$$ q \\cdot v \\cdot B = m \\cdot g \\quad\\Leftrightarrow\\quad B = \\frac{m \\cdot g}{q \\cdot v} $$
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Under ett varv rör sig protonen omkretsen $2\\pi \\cdot r$ med farten *v*. Radien $r = \\dfrac{m \\cdot v}{q \\cdot B}$ insatt i $T = \\dfrac{2\\pi \\cdot r}{v}$ ger
+
+$$ T = \\frac{2\\pi}{v} \\cdot \\frac{m \\cdot v}{q \\cdot B} = \\frac{2\\pi \\cdot m}{q \\cdot B} $$
+
+Farten förkortas bort. Därför behöver vi inte veta hur snabb protonen är.
 
 Mätvärden:
 $$
 \\left[ \\begin{array}{l}
 m = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg} \\\\
-g = 9{,}82\\ \\mathrm{N/kg} \\\\
 q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
-v = 2{,}0\\ \\mathrm{km/s} = 2{,}0 \\cdot 10^{3}\\ \\mathrm{m/s}
+B = 0{,}35\\ \\mathrm{T}
 \\end{array} \\right]
 $$
 
-$$ B = \\frac{1{,}673 \\cdot 10^{-27} \\cdot 9{,}82}{1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3}} = 5{,}127\\ldots \\cdot 10^{-11}\\ \\mathrm{T} \\approx 5{,}1 \\cdot 10^{-11}\\ \\mathrm{T} $$
+$$ T = \\frac{2\\pi \\cdot 1{,}673 \\cdot 10^{-27}}{1{,}602 \\cdot 10^{-19} \\cdot 0{,}35} = 1{,}874\\ldots \\cdot 10^{-7}\\ \\mathrm{s} $$
 
-**Svar:** Flödestätheten ska vara $5{,}1 \\cdot 10^{-11}\\ \\mathrm{T}$.
+Antalet varv är den totala tiden delad med tiden för ett varv:
 
-**b)** Protonen är positiv, så strömriktningen är densamma som rörelseriktningen, mot öster. Kraften ska vara riktad uppåt. Med tummen mot öster och långfingret uppåt pekar pekfingret mot norr.
+$$ \\frac{1{,}0 \\cdot 10^{-3}}{1{,}874\\ldots \\cdot 10^{-7}} = 5\\,334{,}0\\ldots \\approx 5\\,300 $$
 
-**Svar:** Fältet ska vara riktat mot norr.
-
-**c)** I jordens magnetfält blir den magnetiska kraften på protonen
-
-$$ F = q \\cdot v \\cdot B = 1{,}602 \\cdot 10^{-19} \\cdot 2{,}0 \\cdot 10^{3} \\cdot 50 \\cdot 10^{-6} = 1{,}602 \\cdot 10^{-20}\\ \\mathrm{N} $$
-
-medan tyngdkraften är
-
-$$ F_G = m \\cdot g = 1{,}673 \\cdot 10^{-27} \\cdot 9{,}82 = 1{,}642\\ldots \\cdot 10^{-26}\\ \\mathrm{N} $$
-
-Kvoten är
-
-$$ \\frac{F}{F_G} = \\frac{1{,}602 \\cdot 10^{-20}}{1{,}642\\ldots \\cdot 10^{-26}} \\approx 9{,}75 \\cdot 10^{5} $$
-
-Den magnetiska kraften är alltså nästan en miljon gånger större än tyngdkraften, redan vid en fart som är låg för en proton. Därför kan tyngdkraften försummas.
-
-**Svar:** Nej. Den magnetiska kraften är cirka $10^{6}$ gånger större än tyngdkraften, så tyngdkraften kan försummas.`,
+**Svar:** Cirka 5 300 varv`,
         },
-        // ── Påfyllning: Avancerad ───────────────────────────────────
+        {
+            level: 2,
+            question: `I en partikeldetektor lämnar en partikel ett spår som är en cirkelbåge med radien $0{,}40\\ \\mathrm{m}$. Magnetfältet är vinkelrätt mot spåret och har flödestätheten $1{,}5\\ \\mathrm{T}$. Partikelns laddning är $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$, men massan och farten är okända. Farten är liten jämfört med ljusets fart. Bestäm partikelns rörelsemängd, $p = m \\cdot v$. Svara i kg·m/s.`,
+            answer: { value: 9.6e-20, unit: 'kg·m/s', tol: 0.02 },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Högerledet är rörelsemängden $p = m \\cdot v$. Vi behöver alltså inte veta massan och farten var för sig:
+
+$$ p = q \\cdot B \\cdot r $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 1{,}5\\ \\mathrm{T} \\\\
+r = 0{,}40\\ \\mathrm{m}
+\\end{array} \\right]
+$$
+
+$$ p = 1{,}602 \\cdot 10^{-19} \\cdot 1{,}5 \\cdot 0{,}40 = 9{,}612 \\cdot 10^{-20}\\ \\mathrm{kg \\cdot m/s} \\approx 9{,}6 \\cdot 10^{-20}\\ \\mathrm{kg \\cdot m/s} $$
+
+**Svar:** $9{,}6 \\cdot 10^{-20}\\ \\mathrm{kg \\cdot m/s}$`,
+        },
+        {
+            level: 2,
+            question: `En elektron med farten $1{,}5 \\cdot 10^{7}\\ \\mathrm{m/s}$ kommer in i ett område med ett homogent magnetfält. Fältet är riktat ut ur papperet och har flödestätheten $4{,}0\\ \\mathrm{mT}$. Elektronen följer en fjärdedels cirkel och lämnar området rakt uppåt, se figuren. Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 190" width="351" height="257" style="max-width:100%;height:auto;display:block;margin:16px auto;background:#fbf8f1;border:1px solid rgba(15,22,32,0.12);border-radius:6px;font-family:Poppins,sans-serif" role="img" aria-label="En elektron kommer in från vänster i ett område med ett magnetfält ut ur papperet, markerat med röda prickar. I området följer elektronen en fjärdedels cirkel och lämnar området rakt uppåt."><rect x="96" y="50" width="130" height="116" fill="#f6ebe7" stroke="#c98d7c" stroke-width="1.2"/><circle cx="116" cy="68" r="2.6" fill="#c0392b"/><circle cx="116" cy="96" r="2.6" fill="#c0392b"/><circle cx="116" cy="124" r="2.6" fill="#c0392b"/><circle cx="116" cy="152" r="2.6" fill="#c0392b"/><circle cx="150" cy="68" r="2.6" fill="#c0392b"/><circle cx="150" cy="96" r="2.6" fill="#c0392b"/><circle cx="150" cy="152" r="2.6" fill="#c0392b"/><circle cx="184" cy="124" r="2.6" fill="#c0392b"/><circle cx="184" cy="152" r="2.6" fill="#c0392b"/><circle cx="212" cy="68" r="2.6" fill="#c0392b"/><circle cx="212" cy="96" r="2.6" fill="#c0392b"/><circle cx="212" cy="124" r="2.6" fill="#c0392b"/><circle cx="212" cy="152" r="2.6" fill="#c0392b"/><path d="M36 140 H96 A90 90 0 0 0 186 50 V14" fill="none" stroke="#2563c9" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="28" cy="140" r="9" fill="#fbf8f1" stroke="#2563c9" stroke-width="2"/><line x1="23.5" y1="140" x2="32.5" y2="140" stroke="#2563c9" stroke-width="2"/><line x1="37" y1="140" x2="69" y2="140" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="78,140 69,145 69,135" fill="#1f7a3f"/><text x="58" y="131" font-size="13" text-anchor="middle" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><line x1="186" y1="40" x2="186" y2="17" stroke="#1f7a3f" stroke-width="2.4"/><polygon points="186,8 191,17 181,17" fill="#1f7a3f"/><text x="196" y="22" font-size="13" text-anchor="start" fill="#1f7a3f"><tspan font-style="italic">v</tspan></text><text x="218" y="44" font-size="13" text-anchor="middle" fill="#c0392b"><tspan font-style="italic">B</tspan></text></svg>
+
+a) Bestäm radien i elektronens bana. Svara i centimeter.<br>b) Hur lång tid är elektronen i området? Svara i nanosekunder.`,
+            answer: { value: 2.1, unit: 'cm', tol: 0.03 },
+            delsvar: [
+                { del: 'a', value: 2.1, unit: 'cm', tol: 0.03 },
+                { del: 'b', value: 2.2, unit: 'ns', tol: 0.03 },
+            ],
+            solution: `**a)** Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+m = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg} \\\\
+v = 1{,}5 \\cdot 10^{7}\\ \\mathrm{m/s} \\\\
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 4{,}0\\ \\mathrm{mT} = 4{,}0 \\cdot 10^{-3}\\ \\mathrm{T}
+\\end{array} \\right]
+$$
+
+$$ r = \\frac{9{,}109 \\cdot 10^{-31} \\cdot 1{,}5 \\cdot 10^{7}}{1{,}602 \\cdot 10^{-19} \\cdot 4{,}0 \\cdot 10^{-3}} = 0{,}02132\\ldots\\ \\mathrm{m} \\approx 2{,}1\\ \\mathrm{cm} $$
+
+**Svar:** $2{,}1\\ \\mathrm{cm}$
+
+**b)** Sträckan i området är en fjärdedel av cirkelns omkrets $2\\pi \\cdot r$. Farten är konstant, eftersom kraften är vinkelrät mot hastigheten:
+
+$$ t = \\frac{s}{v} = \\frac{2\\pi \\cdot r}{4 \\cdot v} = \\frac{2\\pi \\cdot 0{,}02132\\ldots}{4 \\cdot 1{,}5 \\cdot 10^{7}} = 2{,}232\\ldots \\cdot 10^{-9}\\ \\mathrm{s} \\approx 2{,}2\\ \\mathrm{ns} $$
+
+**Svar:** $2{,}2\\ \\mathrm{ns}$`,
+        },
+        {
+            level: 2,
+            question: `En proton går i en cirkelbana med radien $25\\ \\mathrm{cm}$ i ett homogent magnetfält med flödestätheten $0{,}60\\ \\mathrm{T}$. Hur stor rörelseenergi har protonen? Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{p} = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}$. Svara i joule.`,
+            answer: { value: 1.7e-13, unit: 'J', tol: 0.03 },
+            solution: `Den magnetiska kraften är vinkelrät mot hastigheten och är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med *m*:
+
+$$ v = \\frac{q \\cdot B \\cdot r}{m} $$
+
+Mätvärden:
+$$
+\\left[ \\begin{array}{l}
+q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C} \\\\
+B = 0{,}60\\ \\mathrm{T} \\\\
+r = 25\\ \\mathrm{cm} = 0{,}25\\ \\mathrm{m} \\\\
+m = 1{,}673 \\cdot 10^{-27}\\ \\mathrm{kg}
+\\end{array} \\right]
+$$
+
+$$ v = \\frac{1{,}602 \\cdot 10^{-19} \\cdot 0{,}60 \\cdot 0{,}25}{1{,}673 \\cdot 10^{-27}} = 1{,}436\\ldots \\cdot 10^{7}\\ \\mathrm{m/s} $$
+
+Farten är ungefär 5 % av ljusets fart, så vi kan räkna klassiskt:
+
+$$ E_\\mathrm{k} = \\frac{m \\cdot v^2}{2} = \\frac{1{,}673 \\cdot 10^{-27} \\cdot (1{,}436\\ldots \\cdot 10^{7})^2}{2} = 1{,}725\\ldots \\cdot 10^{-13}\\ \\mathrm{J} \\approx 1{,}7 \\cdot 10^{-13}\\ \\mathrm{J} $$
+
+**Svar:** $1{,}7 \\cdot 10^{-13}\\ \\mathrm{J}$`,
+        },
+        // ── Avancerad ──
+        {
+            level: 3,
+            question: `En **elektron** och en **proton** accelereras genom samma spänning $U$ och kommer sedan in i samma magnetfält $B$ vinkelrätt. Båda får cirkelbanor i fältet. Bestäm kvoten mellan banradierna, $\\dfrac{r_\\mathrm{p}}{r_\\mathrm{e}}$, om $\\dfrac{m_\\mathrm{p}}{m_\\mathrm{e}} = 1\\,836$.`,
+            answer: { value: 42.85, unit: '' },
+            solution: `**Farten efter accelerationen.** Den elektriska energin $W = q \\cdot U$ blir rörelseenergi $E_\\mathrm{k} = \\dfrac{m \\cdot v^2}{2}$:
+
+$$ q \\cdot U = \\frac{m \\cdot v^2}{2} $$
+
+Vi löser ut farten:
+
+$$ v = \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} \\tag{1} $$
+
+Partiklarna har olika massa och får därför olika fart, trots att spänningen är densamma.
+
+**Banradien.** Den magnetiska kraften är centripetalkraften i banan:
+
+$$ F_\\mathrm{m} = F_\\mathrm{c} $$
+
+Med $F_\\mathrm{m} = q \\cdot v \\cdot B$ och $F_\\mathrm{c} = \\dfrac{m \\cdot v^2}{r}$ ger det
+
+$$ q \\cdot v \\cdot B = \\frac{m \\cdot v^2}{r} $$
+
+Vi dividerar båda led med *v*:
+
+$$ q \\cdot B = \\frac{m \\cdot v}{r} $$
+
+Vi multiplicerar båda led med *r*:
+
+$$ q \\cdot B \\cdot r = m \\cdot v $$
+
+Vi dividerar båda led med $q \\cdot B$:
+
+$$ r = \\frac{m \\cdot v}{q \\cdot B} \\tag{2} $$
+
+Farten ur (1), $v = \\sqrt{\\dfrac{2 \\cdot q \\cdot U}{m}}$, insatt i (2), $r = \\dfrac{m \\cdot v}{q \\cdot B}$, ger
+
+$$ r = \\frac{m}{q \\cdot B} \\cdot \\sqrt{\\frac{2 \\cdot q \\cdot U}{m}} = \\frac{1}{B} \\cdot \\sqrt{\\frac{2 \\cdot m \\cdot U}{q}} $$
+
+Banradien är **proportionell mot $\\sqrt{m}$** (eftersom $q$, $U$ och $B$ är samma för båda).
+
+Allt utom massan stryks när vi bildar kvoten:
+
+$$ \\frac{r_\\text{p}}{r_\\text{e}} = \\sqrt{\\frac{m_\\text{p}}{m_\\text{e}}} = \\sqrt{1\\,836} = 42{,}84\\ldots \\approx 43 $$
+
+**Svar:** Protonens banradie är ungefär $43$ gånger så stor som elektronens.`,
+        },
         {
             level: 3,
             question: `En elektron accelereras från vila genom spänningen $2{,}0\\ \\mathrm{kV}$ och skjuts sedan vinkelrätt in i ett område med ett homogent magnetfält, se figuren. Området är $d = 5{,}0\\ \\mathrm{cm}$ brett och fältet är riktat in i papperet. Hur stor måste flödestätheten minst vara för att elektronen inte ska ta sig igenom området utan vända tillbaka? Räkna med $q = 1{,}602 \\cdot 10^{-19}\\ \\mathrm{C}$ och $m_\\mathrm{e} = 9{,}109 \\cdot 10^{-31}\\ \\mathrm{kg}$. Svara i millitesla.

@@ -99,6 +99,18 @@ def yt_miniatyr(vid):
     return None
 
 
+def visat_nummer(avsnitt):
+    """Numret som sajten visar. Det skiljer sig från id:t i Fysik nivå 2
+    kapitel 3 (fältet visas i data/katalog.js): fy2-3.5 visas som 3.7."""
+    nummer = avsnitt.split('-', 1)[1]
+    if not avsnitt.startswith('fy2-'):
+        return nummer
+    rot = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    with open(os.path.join(rot, 'data', 'katalog.js'), encoding='utf-8') as fil:
+        m = re.search(r"num: '" + re.escape(nummer) + r"', visas: '([^']+)'", fil.read())
+    return m.group(1) if m else nummer
+
+
 def main():
     urval = set(sys.argv[1:])
     alla = videor()
@@ -118,7 +130,7 @@ def main():
             info = json.loads(hamta('https://www.youtube.com/oembed?format=json&url=' +
                                     urllib.parse.quote('https://www.youtube.com/watch?v=' + vid)))
             titel = info.get('title', '')
-            if not re.match(re.escape(nummer) + r'(\s|$)', titel):
+            if not any(re.match(re.escape(n) + r'(\s|$)', titel) for n in (nummer, visat_nummer(avsnitt))):
                 fel.append('%s: YouTube-titeln "%s" börjar inte med %s (fel film-id?)' % (avsnitt, titel, nummer))
         except Exception as e:
             varn.append('%s: kunde inte hämta titeln för %s (%s)' % (avsnitt, vid, e))

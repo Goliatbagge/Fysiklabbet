@@ -118,7 +118,7 @@
             const nr = String(s.chapterNumber);
             let kap = kurs.kapitel.find(k => k.nr === nr);
             if (!kap) { kap = { nr, namn: s.chapter, avsnitt: [] }; kurs.kapitel.push(kap); }
-            const avsnittspost = { id, num: String(s.num), titel: s.title, kalla, uppgifter: perAvsnitt[kalla] };
+            const avsnittspost = { id, num: String(s.visas || s.num), titel: s.title, kalla, uppgifter: perAvsnitt[kalla] };
             kap.avsnitt.push(avsnittspost);
             for (const u of perAvsnitt[kalla]) {
                 if (!u.kurser.some(k => k.avsnitt === id)) {

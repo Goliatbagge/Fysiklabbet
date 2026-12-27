@@ -393,7 +393,7 @@ function loadAvsnittData() {
       beskrivning: rent(s.description),
       kurs: s.course,
       kapitel: rent(s.chapter),
-      num: s.num,
+      num: s.visas || s.num,
     }));
 }
 

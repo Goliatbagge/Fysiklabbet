@@ -1,0 +1,35 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-27) ===
+03:15:08  [idag] Dagens nyhet finns (förberedd i går).
+03:15:09  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-27) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:28:12  [idag] Morgondagens nyhet är skriven, godkänd och committad på grenen `nyhetsjobb` (9e1c2fba). Jag har inte pushat och inte skickat något mejl, som uppdraget sa.
+03:28:12  [idag] 
+03:28:12  [idag] **Artikeln:** "Grövre glas glider lättare, och det är statisk elektricitet som avgör" (Mekanik), med datumet 2026-12-28 och id `2026-12-28-statiken-som-bromsar-glaset`.
+03:28:12  [idag] - Den bygger på Peng m.fl. i *Physical Review Letters* (15 december 2026). Jag läste det öppna förtrycket arXiv:2606.02128 i sin helhet, även tilläggsmaterialet.
+03:28:12  [idag] - Forskarna i Amsterdam lät glaskulor glida mot glas i torr kvävgas. De grövre kulorna gav omkring 30 % lägre friktion. De släta ytorna laddades upp mer, och laddningarna drog ihop ytorna. När laddningarna togs bort med mjuk röntgenstrålning försvann nästan hela skillnaden.
+03:28:12  [idag] - Uppslaget var veckans brevteaser och nämndes i söndagens brev. Måndag är första tillåtna dagen, så artikeln löser in löftet till prenumeranterna. I `ko.md` är kattens spinnande (Phys. Rev. E, öppen artikel) nu ny brevteaser, men jag har inte läst den studien än.
+03:28:12  [idag] - Gårdagens artikel handlade om strålningsfysik, så två dagar i rad krockar inte.
+03:28:12  [idag] 
+03:28:12  [idag] **Bilder:** Huvudbilden är ett foto från Wikimedia Commons (CC BY-SA 4.0) på hår som dras mot en ballong. Bildkrediten säger att fotot inte visar själva försöket. I texten ligger två beskurna figurer ur förtrycket (CC BY 4.0): uppställningen med kulornas ytor och friktionstalet före och efter röntgen. Ingen AI-bild behövdes.
+03:28:12  [idag] 
+03:28:12  [idag] **Granskningen:** Utgivaren och fysikgranskaren svarade båda först RÄTTA FÖRST. Jag rättade allt de tog upp, bland annat en mellanrubrik som sa motsatsen till resultatet, "torr luft" som skulle vara kvävgas och en felaktig beskrivning av normalkraften. Efter det godkände båda den nya versionen. Utslagen står i `granskningar.md`.
+03:28:12  [idag] 
+03:28:12  [idag] **Övrigt:**
+03:28:12  [idag] - Tre nya ord i ordlistan: tribologi, verklig kontaktarea och atomkraftmikroskop.
+03:28:12  [idag] - Artikeln länkar till simuleringen Friktion.
+03:28:12  [idag] - `verify-navigation`, `verify-begrepp`, `verify-nyheter-matte`, `verify-nbsp-enhet` och språkkontrollen gick igenom utan fel.
+03:28:12  [idag] - En skärmdump av förhandsvisningen visar att text, formler och bilder ser rätt ut.
+03:28:12  [idag] 
+03:28:12  [idag] Byggskriptet ändrade också filer som inte hör till nyheten: radsluten i de gamla delningssidorna samt `i18n/`-filerna och `data/en/begrepp-sok.js`. Dem tog jag inte med i committen, och de ligger kvar som oincheckade ändringar i arbetskatalogen.
+03:28:13  [idag] Claude avslutade med kod 0
+03:28:13  [idag] Kastar 816 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:28:21  [idag] Pushat till main.
+03:28:21  [idag] Artikel 2026-12-28 pushad: 2026-12-28-statiken-som-bromsar-glaset
+03:29:52  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-28-statiken-som-bromsar-glaset
+03:29:52  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-28).
+03:29:52  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:31:00  [idag] E-postmejlet skickades till [ägaren] (meddelande-id 1a2b55632b4740e5), med [[UTGIVARE]] ersatt av en sammanfattning av utgivarens rättelser (torr luft → kvävgas, ett ord, hårda mellanslag, bildkrediternas "utsnitt" och AFM-armens längdjämförelse). Kvittofilen är skriven.
+03:31:01  [idag] Claude avslutade med kod 0
+03:31:01  [idag] Mejlet till ägaren är skickat.
+03:31:01  [idag] === Nyhetsjobb: slut ===

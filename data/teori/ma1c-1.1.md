@@ -9,6 +9,12 @@ section: '1.1'
 
 # Talmängder och negativa tal
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Talmängder och negativa tal
+youtube: c9I7EbbRSwo
+:::
+
 ## Talmängder
 
 Alla tal kan delas in i så kallade **[[talmängder|En samling av tal med en gemensam egenskap, till exempel alla heltal eller alla tal på tallinjen.]]**.

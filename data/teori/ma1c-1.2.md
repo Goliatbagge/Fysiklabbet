@@ -9,6 +9,12 @@ section: '1.2'
 
 # Bråk
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Bråk
+youtube: bHhxSs8_RPo
+:::
+
 Cirkeln i figuren nedan är indelad i fyra lika stora delar. Varje del är
 då en fjärdedel av cirkeln. En av delarna är skuggad, alltså en
 fjärdedel, som i bråkform skrivs $\dfrac{1}{4}$.

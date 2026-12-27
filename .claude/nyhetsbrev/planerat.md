@@ -560,12 +560,14 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   vattnet och 2,92 s genom luften. Gissa ordningen innan du ringer. Skriv
   "simulering", aldrig "minisimulering". Bocka av här när brevet är skrivet.
 
-- **Genomgång på film i matematik: Talmängder och negativa tal samt Bråk
-  (publicerade 2026-12-27).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
+- **Genomgång på film i matematik: Talmängder och negativa tal, Bråk
+  samt Addition och subtraktion av bråk (publicerade 2026-12-27).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
   `katalog.html?id=ma1c-1.1&block=genomgang-film` (varför minus och minus ger
-  plus, och när det inte gäller) och
+  plus, och när det inte gäller),
   `katalog.html?id=ma1c-1.2&block=genomgang-film` (vem som får mest choklad,
-  och när lika tal får strykas). Fler avsnitt i kapitel 1 är på väg, så en
+  och när lika tal får strykas) och
+  `katalog.html?id=ma1c-1.3&block=genomgang-film` (varför en halv pizza plus
+  en tredjedels pizza inte blir två femtedelar). Fler avsnitt i kapitel 1 är på väg, så en
   gemensam punkt för matematikfilmerna räcker. Bocka av här när brevet är
   skrivet.
 

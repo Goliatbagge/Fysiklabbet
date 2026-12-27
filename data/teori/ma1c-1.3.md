@@ -9,6 +9,12 @@ section: '1.3'
 
 # Addition och subtraktion av bråk
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Addition och subtraktion av bråk
+youtube: IEagIOgQ-kE
+:::
+
 Nämnaren säger hur stora delarna är. En åttondel plus två åttondelar är
 tre åttondelar, precis som ett äpple plus två äpplen är tre äpplen. Delar
 av olika storlek går däremot inte att räkna ihop direkt. Därför måste bråken

@@ -9,6 +9,12 @@ section: '1.4'
 
 # Multiplikation och division av bråk
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Multiplikation och division av bråk
+youtube: ru5bNVznPUg
+:::
+
 ## Multiplikation med bråk
 
 ::: formel "Multiplikation med bråk"

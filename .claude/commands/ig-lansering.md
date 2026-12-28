@@ -96,6 +96,13 @@ node .claude/some/spela-in-reel.js --url http://localhost:8000/<sim>.html \
 - **Längd 6–12 s.** Förloppet ska hinna visas i sin helhet; ett kast
   eller ett fall är klart på 5–6 s, en pendel behöver några perioder.
   Instagram kräver minst 3 s; över 15 s tappar man tittaren.
+- **Ljudet ska med när det ger mervärde** (användarkrav 2026-12-28).
+  Skriptet tar med simuleringens eget ljud (Web Audio) av sig självt och
+  skriver ut när ljuden hörs i filmen. Har simuleringen ljud som hör till
+  förloppet (klockan slår, svampen fräser, tonen ändras): behåll det, slå
+  på ljudet med `--forklick` om det är av från början, och kontrollera
+  att tiderna stämmer med det som syns. Tillför ljudet inget (bara ett
+  jämnt surr), kör `--ljud av`. Lägg aldrig på musik eller annat ljud.
 - **Filmen ritas bildruta för bildruta** med en styrd klocka (tar ett par
   minuter; `--start` och `--paus` räknas i filmens tid). Kontrollera att
   den flyter: `ffmpeg -i <fil>.mp4 -vf mpdecimate -an -f null -` ska ge
@@ -174,7 +181,8 @@ logga.
    hela ramen syns — rubrikbandet överst och `fysiklabbet.se` nederst.
    Klippet är 4:5 och ska inte beskäras.
 3. Nästa → Nästa. Inga filter, ingen trimning, ingen ljudpålägg
-   (Instagram kan föreslå musik — avböj; klippet har ett tyst spår).
+   (Instagram kan föreslå musik, avböj). Har filmen simuleringens ljud:
+   kontrollera att ljudet inte är avstängt i dialogen.
    Dyker en omslagsbild-väljare upp: låt standard vara, den ligger mitt i
    klippet.
 4. Skriv bildtexten (steg 2). Kontrollera i DOM:en att texten ligger i

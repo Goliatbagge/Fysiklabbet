@@ -78,7 +78,8 @@ därför filmen åt båda kanalerna:
 
 - Spela in med `.claude/some/spela-in-reel.js` enligt reglerna i
   `ig-lansering.md` steg 2b (val av knappar, minisimulering via
-  `--block`/`--valj`, 6–12 s, kontroll av en bildruta med ffmpeg).
+  `--block`/`--valj`, 6–12 s, simuleringens eget ljud när det ger
+  mervärde, kontroll av en bildruta med ffmpeg).
   Spara som `.shots/<namn>-reel.mp4`.
 - Skriv filnamnet i dagens `lansering:`-rad (`reel: .shots/<namn>-reel.mp4`),
   även om Facebook-uppladdningen sedan misslyckas. Instagram-jobbet

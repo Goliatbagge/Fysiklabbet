@@ -38,6 +38,7 @@
 //             kräver minst 3 s.
 //   --format  4:5 (standard, 1080×1350 — fyller flödet) eller 9:16
 //             (1080×1920, helskärmsreel).
+//   --ljud    "av" ger ett tyst ljudspår (standard: simuleringens ljud).
 //   --js      Valfri JavaScript-sträng som körs i sidan före inspelningen
 //             (t.ex. sätta ett reglage: "document.querySelector('#fart').value=9200").
 //
@@ -66,8 +67,17 @@
 //
 // Kräver puppeteer-core i %TEMP%\pptr-test (samma som verifierarna) och
 // ffmpeg (winget Gyan.FFmpeg; sökvägen hittas via PATH eller miljövariabeln
-// FFMPEG). Ljudspår: tyst AAC-spår läggs till — Instagram nekar ibland
-// helt ljudlösa filer.
+// FFMPEG).
+//
+// LJUD (sedan 2026-12-27): simuleringarnas egna ljud kommer med i filmen.
+// De skapas med Web Audio i koden, så sidans AudioContext byts mot en
+// OfflineAudioContext som renderas exakt 1/30 s per bildruta, i takt med den
+// styrda klockan. Ljudet hamnar därför på rätt bildruta hur långsam
+// inspelningen än är. Ljudet kommer bara om simuleringen själv spelar det:
+// använd simuleringens egna knappar (--klick), inte ett testhandtag som
+// flyttar tiden förbi slagen. Är simuleringen tyst (eller med --ljud av)
+// läggs ett tyst AAC-spår till, eftersom Instagram ibland nekar helt
+// ljudlösa filer. Skriptet skriver ut när i filmen ljuden kommer.
 
 const path = require('path');
 const fs = require('fs');
@@ -125,6 +135,7 @@ const VIEW_H = H;
 // still tills steg(ms) flyttar fram den; då körs förfallna timers och
 // rAF-kön med den nya tiden, inne i en riktig bildruta så att det ritade
 // kommer med i nästa skärmdump.
+const SR = 48000, SPF = SR / FPS;       // ljudprov per bildruta
 const KLOCKA = `(() => {
   const P = performance, pNow = P.now.bind(P), dNow = Date.now;
   const nRaf = window.requestAnimationFrame.bind(window);
@@ -170,25 +181,98 @@ const KLOCKA = `(() => {
       try { if (typeof m.cb === 'function') m.cb(...m.a); } catch (e) { console.error(e); }
     }
   }
+  // WebGL: behåll bilden mellan bildrutorna, annars blir enstaka skärmdumpar svarta.
+  const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (n, a) {
+    if (/webgl/.test(n)) a = Object.assign({}, a || {}, { preserveDrawingBuffer: true });
+    return gc.call(this, n, a);
+  };
+  // --- ljudet: en offline-kontext per AudioContext, ett steg per bildruta ---
+  const SR = ${SR}, SPF = ${SPF}, MAXS = ${LANGD + 3};
+  const ljud = []; let ruta = 0;
+  const OAC = window.OfflineAudioContext;
+  if (OAC) {
+    const p = OAC.prototype;
+    class ReelAudio extends OAC {
+      constructor() { super(2, SR * MAXS, SR); this._r = { lage: 'running', n: 0, seg: [], klar: null }; ljud.push(this); }
+      get state() { return this._r ? this._r.lage : 'running'; }
+      get baseLatency() { return 0; }
+      get outputLatency() { return 0; }
+      resume() { if (this._r.lage !== 'closed') this._r.lage = 'running'; return Promise.resolve(); }
+      suspend() { if (this._r.lage !== 'closed') this._r.lage = 'suspended'; return Promise.resolve(); }
+      close() { this._r.lage = 'closed'; return Promise.resolve(); }
+      async _steg(i) {
+        const q = this._r;
+        if (q.lage !== 'running') return;
+        q.seg.push([i, q.n++]);
+        const stopp = p.suspend.call(this, q.n * SPF / SR);
+        if (!q.klar) q.klar = p.startRendering.call(this); else p.resume.call(this);
+        await stopp;
+      }
+      async _slut() { const q = this._r; if (!q.klar) return null; p.resume.call(this); return { buf: await q.klar, seg: q.seg }; }
+    }
+    window.AudioContext = window.webkitAudioContext = ReelAudio;
+  }
+  window.__reelLjud = async N => {
+    const ut = new Float32Array(N * SPF * 2);
+    for (const c of ljud) {
+      const res = await c._slut(); if (!res) continue;
+      const v = res.buf.getChannelData(0), h = res.buf.getChannelData(1);
+      for (const [i, n] of res.seg) for (let k = 0; k < SPF; k++) {
+        const u = (i * SPF + k) * 2, a = n * SPF + k;
+        if (u + 1 < ut.length) { ut[u] += v[a]; ut[u + 1] += h[a]; }
+      }
+    }
+    const b = new Uint8Array(ut.buffer); let str = '';
+    for (let i = 0; i < b.length; i += 32768) str += String.fromCharCode.apply(null, b.subarray(i, i + 32768));
+    return btoa(str);
+  };
   window.__reelKlocka = {
     frys() { pBas = pNow(); dBas = dNow(); t = pBas; styrd = true; },
     steg(ms) {
-      return new Promise(res => nRaf(() => {
+      return new Promise(res => nRaf(async () => {
         t += ms;
         korTimers();
         tom(t);
+        const i = ruta++;
+        await Promise.all(ljud.map(c => c._steg(i)));
         nRaf(() => nST(res, 0));
       }));
     },
   };
 })();`;
 
+// Lägger simuleringens ljud på den färdiga filmen. Toppen höjs till cirka
+// -2 dB (högst 8 gånger), så att det hörs i en telefon.
+function laggPaLjud(prov) {
+  const x = new Float32Array(prov.buffer.slice(prov.byteOffset, prov.byteOffset + prov.length));
+  let topp = 0; for (const v of x) topp = Math.max(topp, Math.abs(v));
+  if (topp < 1e-4) { console.log('ljud: simuleringen spelade inget ljud, tyst ljudspår'); return; }
+  const niva = [];                             // var ljuden börjar: energin i 20 ms-fönster
+  const F = SR / 50 * 2;
+  for (let i = 0; i + F <= x.length; i += F) { let e = 0; for (let k = 0; k < F; k++) e += x[i + k] ** 2; niva.push(Math.sqrt(e / F)); }
+  const tider = [];
+  niva.forEach((e, i) => { const f = i ? niva[i - 1] : 0; if (e > topp * 0.02 && e > f * 1.6) { const t = i / 50; if (!tider.length || t - tider[tider.length - 1] > 0.12) tider.push(t); } });
+  const k = Math.min(8, 0.8 / topp);
+  const raa = ut + '.f32', tmp = ut + '.ljud.mp4';
+  fs.writeFileSync(raa, Buffer.from(x.map(v => v * k).buffer));
+  const m = spawnSync(ffmpeg, ['-y', '-loglevel', 'error', '-i', ut, '-f', 'f32le', '-ar', String(SR), '-ac', '2', '-i', raa,
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'afade=t=out:st=' + (LANGD - 0.5) + ':d=0.5',
+    '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', tmp], { encoding: 'utf8' });
+  fs.unlinkSync(raa);
+  if (m.status !== 0) { console.error('ljudet kunde inte läggas på:\n' + m.stderr); process.exitCode = 6; return; }
+  fs.renameSync(tmp, ut);
+  console.log('ljud: toppnivå ' + topp.toFixed(3) + ', förstärkt ' + k.toFixed(1) + ' gånger, ljud vid ' + tider.map(t => t.toFixed(2).replace('.', ',') + ' s').join(', '));
+}
+
 // --- själva inspelningen ---------------------------------------------
 (async () => {
   const browser = await puppeteer.launch({
     executablePath: CHROME, headless: 'new',
     args: [`--window-size=${VIEW_W},${VIEW_H}`, '--autoplay-policy=no-user-gesture-required',
-           '--hide-scrollbars', '--font-render-hinting=none'],
+           '--hide-scrollbars', '--font-render-hinting=none',
+           // grafikkortet i stället för mjukvarurendering: 3D-scener spelas in många gånger fortare
+           '--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'],
     defaultViewport: { width: VIEW_W, height: VIEW_H, deviceScaleFactor: 2 },
   });
   const page = await browser.newPage();
@@ -196,17 +280,24 @@ const KLOCKA = `(() => {
   let url = arg.url;
   if (arg.block && !/[?&]block=/.test(url)) url += (url.includes('?') ? '&' : '?') + 'block=' + arg.block;
   await page.goto(url, { waitUntil: 'networkidle2', timeout: 60000 });
+  await page.waitForSelector(VALJ, { timeout: 45000 }).catch(() => {});   // sidan byggs först när skripten laddats
   await page.evaluate(() => document.fonts && document.fonts.ready);
   await new Promise(r => setTimeout(r, 2000));
 
   // Klick på knapp/etikett via text (samma helper som skärmdumpsskripten).
   async function klicka(txt, utanPaus) {
     const ok = await page.evaluate(t => {
-      const kand = [...document.querySelectorAll('button, label, a, summary, [role="button"]')];
+      // Knappar i den filmade scenen går först: flera minisimuleringar på
+      // samma sida kan ha en knapp med samma text.
+      const SEL = 'button, label, a, summary, [role="button"]';
+      const kand = [...document.querySelectorAll('[data-reel="1"] :is(' + SEL + ')'), ...document.querySelectorAll(SEL)];
       const b = kand.find(b => (b.textContent || '').trim().toLowerCase().includes(t.toLowerCase()));
       if (!b) return null;
-      b.scrollIntoView({ block: 'center' });
+      // Under inspelningen ligger scenen fast i ramen: rulla inte sidan,
+      // annars hamnar skärmdumpens klipp på sidans innehåll i stället.
+      if (!b.closest('[data-reel="1"]')) b.scrollIntoView({ block: 'center' });
       b.click();
+      if (document.querySelector('[data-reel="1"]')) window.scrollTo(0, 0);
       return b.textContent.trim().slice(0, 40);
     }, txt);
     console.log((ok ? 'klickade: ' : 'HITTADE INTE: ') + (ok || txt));
@@ -312,22 +403,32 @@ const KLOCKA = `(() => {
   ], { stdio: ['pipe', 'ignore', 'pipe'] });
   let fferr = '';
   ff.stderr.on('data', d => { fferr += d; });
-  const ffKlar = new Promise(r => ff.on('close', r));
+  let ffDod = false;
+  ff.stdin.on('error', () => {});
+  const ffKlar = new Promise(r => ff.on('close', k => { ffDod = true; r(k); }));
 
   await page.evaluate(() => window.__reelKlocka.frys());
   const t0 = Date.now();
   for (let i = 0; i < N; i++) {
     for (const t of (klickVid.get(i) || [])) await klicka(t, true);
     await page.evaluate(ms => window.__reelKlocka.steg(ms), 1000 / FPS);
-    const buf = await page.screenshot({ type: 'jpeg', quality: 94, clip: { x: 0, y: 0, width: W, height: H } });
-    if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
+    // captureBeyondViewport MÅSTE vara false: annars ändrar puppeteer vyns storlek
+    // vid varje bild. Då nollställs canvasen (svarta rutor) och simuleringens loop
+    // stannar gång på gång, så att filmen nästan står still.
+    const buf = await page.screenshot({ type: 'jpeg', quality: 94, captureBeyondViewport: false, clip: { x: 0, y: 0, width: W, height: H } });
+    if (ffDod) break;                          // felet skrivs ut nedan
+    if (!ff.stdin.write(buf)) await Promise.race([new Promise(r => ff.stdin.once('drain', r)), ffKlar]);
     if (i % FPS === FPS - 1) process.stdout.write(`\r${i + 1}/${N} bildrutor (${Math.round((Date.now() - t0) / 1000)} s)`);
   }
   process.stdout.write('\n');
   ff.stdin.end();
   const kod = await ffKlar;
+  const prov = arg.ljud === 'av' || kod !== 0 ? null
+    : Buffer.from(await page.evaluate(n => window.__reelLjud(n), N), 'base64');
   await browser.close();
   if (kod !== 0) { console.error('ffmpeg misslyckades:\n' + fferr); process.exit(5); }
+
+  if (prov) laggPaLjud(prov);
 
   const probe = spawnSync(path.join(path.dirname(ffmpeg), 'ffprobe'), [
     '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,r_frame_rate:format=duration',

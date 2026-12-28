@@ -1,0 +1,41 @@
+03:15:01  [idag] === Nyhetsjobb: start (2026-12-28) ===
+03:15:06  [idag] Dagens nyhet finns (förberedd i går).
+03:15:06  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:03  [imorgon] === Nyhetsjobb: start (2026-12-28) ===
+03:20:04  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:35:58  [idag] Morgondagens nyhet är skriven, granskad och committad (`9f6b7f52`) på grenen `nyhetsjobb`. Jag har inte pushat och inte skickat något mejl.
+03:35:58  [idag] 
+03:35:58  [idag] **Artikeln:** *Lite rött ljus kan nå in i livmodern, visar en datormodell*. Id `2026-12-29-ljuset-som-nar-livmodern`, kategori Optik, datum 2026-12-29 utan tidsfält.
+03:35:58  [idag] - **Studien:** Isaac, Heerikhuisen och Reid, *J. R. Soc. Interface* 23(245), 20260519. Den publicerades 23 december 2026, är granskad och har licensen CC BY 4.0. Jag läste hela texten och alla tabeller via Europe PMC.
+03:35:58  [idag] - **Innehåll:** forskarna följde omkring en miljard ljuspaket per våglängd genom en modell av magen hos en gravid kvinna. Rött ljus når in, blått fastnar i de yttre lagren. Med en förenklad ljuskälla lika stark som solljus mitt på dagen kommer som mest omkring 0,14 lux fram, ungefär som en klar månskensnatt. Med en tunn tröja blir det omkring en tusendel så mycket.
+03:35:58  [idag] - **Grannen:** artikeln 2026-12-28 handlar om friktion och statisk elektricitet, alltså ett annat område. Kattens spinnande rördes inte, eftersom det är fryst som brevteaser till efter brevet 2027-01-03.
+03:35:58  [idag] - **Bilder:** huvudbilden är ett foto från Wikimedia Commons av ljus som lyser rött genom fingrar (CC BY-SA 4.0). Bildtexten säger att det inte är forskarnas modell. I brödtexten finns två figurer ur studien (CC BY 4.0). Ingen AI-bild behövdes.
+03:35:58  [idag] - **Ordlistan:** två nya begrepp, Monte Carlo-simulering och belysningsstyrka.
+03:35:58  [idag] 
+03:35:58  [idag] **Granskning:** både utgivaren och fysikgranskaren svarade först RÄTTA FÖRST.
+03:35:58  [idag] - Fysikgranskaren hade fyra invändningar. Andelen ljus som reflekteras ges av Fresnels ekvationer, inte av brytningslagen. Hemoglobin absorberar märkbart även i rött. Ljuskällan i modellen lägger hela effekten i synligt ljus, ungefär dubbelt så mycket synligt ljus som riktigt solljus, så resultatet är en övre gräns. Ingressen påstod för mycket om solljus.
+03:35:58  [idag] - Utgivaren hade sju punkter, bland annat att ingressen kallade den förenklade ljuskällan för solljus och att bildtexten läste figurens färgskala fel.
+03:35:58  [idag] - Alla punkter är rättade. Fysikgranskaren godkände den nya versionen.
+03:35:58  [idag] - Utgivarens efterkontroll hittade bara ett fel kvar, i en formulering som utgivaren själv föreslagit: talen på färgskalan är exponenter, inte tiopotenser. Jag rättade det ordagrant efter utgivarens förslag. Utgivaren sa att den ändringen inte behövde granskas igen, så jag lät bli att skicka den på ny granskning.
+03:35:58  [idag] 
+03:35:58  [idag] **Kontroller:** alla verifierare är gröna: navigation, begrepp, språk, hårda mellanslag, formler och sitemap. Jag kontrollerade också artikeln i en skärmdump.
+03:35:58  [idag] 
+03:35:58  [idag] **Bortvalda kandidater:** två kandidater föll bort för att de redan publicerats. Det gällde meddelandet som skickades med gravitation genom en hissvägg (2026-11-30) och den svävande magneten som snurrar rekordsnabbt. Jag noterade dem i `ko.md` så att de inte tas upp igen.
+03:35:58  [idag] 
+03:35:58  [idag] **Det jag lämnade utanför committen:** när delningssidorna byggdes om ändrades radsluten i många andra genererade filer, men innehållet är detsamma. De är inte med i committen. Committen innehåller bara nyhetsfilerna:
+03:35:58  [idag] - `data/nyheter.js`
+03:35:58  [idag] - `data/begrepp.js` och `data/begrepp-sok.js`
+03:35:58  [idag] - `feed.xml` och `sitemap.xml`
+03:35:58  [idag] - de tre bilderna och delningssidan
+03:35:58  [idag] - `publicerat.md`, `ko.md` och `granskningar.md`
+03:35:59  [idag] Claude avslutade med kod 0
+03:35:59  [idag] Kastar 817 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:36:07  [idag] Pushat till main.
+03:36:07  [idag] Artikel 2026-12-29 pushad: 2026-12-29-ljuset-som-nar-livmodern
+03:37:37  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-29-ljuset-som-nar-livmodern
+03:37:38  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-29).
+03:37:38  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:38:45  [idag] Mejlet är skickat till [ägaren] och kvittofilen skriven.
+03:38:46  [idag] Claude avslutade med kod 0
+03:38:46  [idag] Mejlet till ägaren är skickat.
+03:38:46  [idag] === Nyhetsjobb: slut ===

@@ -562,15 +562,19 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
 
 - **Genomgång på film i matematik: Talmängder och negativa tal, Bråk,
   Addition och subtraktion av bråk (publicerade 2026-12-27) samt
-  Multiplikation och division av bråk (publicerad 2026-12-28).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
+  Multiplikation och division av bråk och Potenser med positiva
+  heltalsexponenter (publicerade 2026-12-28).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
   `katalog.html?id=ma1c-1.1&block=genomgang-film` (varför minus och minus ger
   plus, och när det inte gäller),
   `katalog.html?id=ma1c-1.2&block=genomgang-film` (vem som får mest choklad,
   och när lika tal får strykas),
   `katalog.html?id=ma1c-1.3&block=genomgang-film` (varför en halv pizza plus
-  en tredjedels pizza inte blir två femtedelar) och
+  en tredjedels pizza inte blir två femtedelar),
   `katalog.html?id=ma1c-1.4&block=genomgang-film` (hur många flaskor tre
-  liter saft räcker till, och varför vi dividerar med bråk som vi gör). Fler avsnitt i kapitel 1 är på väg, så en
+  liter saft räcker till, och varför vi dividerar med bråk som vi gör) och
+  `katalog.html?id=ma1c-1.6&block=genomgang-film` (hur snabbt en bild
+  sprids när alla skickar den vidare till tre, och varför potenslagarna
+  fungerar). Fler avsnitt i kapitel 1 är på väg, så en
   gemensam punkt för matematikfilmerna räcker. Bocka av här när brevet är
   skrivet.
 

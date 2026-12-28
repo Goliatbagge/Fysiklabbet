@@ -9,6 +9,12 @@ section: '1.6'
 
 # Potenser med positiva heltalsexponenter
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Potenser med positiva heltalsexponenter
+youtube: NLc288UFUes
+:::
+
 En lång addition av lika termer kan skrivas kortare som en multiplikation:
 $3 + 3 + 3 + 3 + 3 = 5 \cdot 3$. På liknande sätt kan en lång multiplikation av
 lika faktorer skrivas kortare som en **potens**:

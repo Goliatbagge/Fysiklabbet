@@ -107,6 +107,67 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-29-ljuset-som-nar-livmodern",
+    date: "2026-12-29",
+    title: "Lite rött ljus kan nå in i livmodern, visar en datormodell",
+    deck: "Det har länge antagits att det är helt mörkt i livmodern. Forskare i Nya Zeeland har följt en miljard ljuspaket per färg genom en modell av magen hos en gravid kvinna. Med en förenklad ljuskälla, ungefär lika stark som solljus mitt på dagen, når som mest ett svagt, nästan bara rött ljus in, ungefär lika starkt som månsken. Med en tunn tröja blir det bara omkring en tusendel så mycket.",
+    category: "Optik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-29-ljuset-som-nar-livmodern.jpg",
+    imageAlt: "En hand hålls upp mot starkt ljus bakifrån. Fingrarna lyser rött och orange i kanterna och vid fingertopparna, där ljuset tränger igenom huden, mot en suddig grön bakgrund.",
+    imageCredit: "Foto: Davepoo2014, CC BY-SA 4.0, via Wikimedia Commons. Utsnitt. Bilden visar ljus som lyser igenom fingrar, inte forskarnas modell.",
+    tags: ["optik", "ljus", "våglängd", "absorption", "spridning", "brytning", "reflektion", "monte carlo-simulering", "belysningsstyrka", "lux", "medicinsk fysik", "biofysik", "foster", "university of waikato"],
+    sources: [
+      { name: "Phys.org: Computer simulations challenge the idea that the womb is completely dark (26 december 2026)", url: "https://phys.org/news/2026-12-simulations-idea-womb-dark.html" },
+      { name: "Journal of the Royal Society Interface: den publicerade studien (öppen, CC BY 4.0)", url: "https://doi.org/10.1098/rsif.2026.0519" },
+      { name: "PubMed Central: fulltexten till studien", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13895875/" }
+    ],
+    research: {
+      citation: "Z. Isaac, J. Heerikhuisen och V. M. Reid, ”Monte Carlo modelling of visible-light transport to the human uterine environment”, Journal of the Royal Society Interface 23, nummer 245, artikel 20260519 (december 2026), DOI 10.1098/rsif.2026.0519.",
+      url: "https://doi.org/10.1098/rsif.2026.0519"
+    },
+    larare: {
+      moment: [
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" },
+        { label: "Ljusets brytning", href: "katalog.html?id=fy2-4.4" }
+      ],
+      fragor: [
+        "Rött ljus har längre våglängd än blått. Varför tränger rött ljus djupare in i kroppen, fast blått ljus har mer energi per foton? Vilka två saker i vävnaden avgör hur långt ljuset kommer?",
+        "Med enbart absorption avtar intensiteten som $I = I_0 \\cdot e^{-\\mu_\\mathrm{a} \\cdot x}$. Räkna ut hur stor andel av ljuset som passerar ett muskellager på 0,48&nbsp;cm vid 450&nbsp;nm ($\\mu_\\mathrm{a} = 5{,}67\\ \\mathrm{cm^{-1}}$) och vid 650&nbsp;nm ($\\mu_\\mathrm{a} = 1{,}0\\ \\mathrm{cm^{-1}}$). Varför blir verkligheten ännu sämre för det blå ljuset när spridningen räknas med?",
+        "Forskarna betonar att deras detektor inte är ett öga. Vilka skillnader mellan detektorn i modellen och ett riktigt fosters öga kan göra att ljuset som fostret faktiskt ser blir större eller mindre än 0,138&nbsp;lux?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Det har länge antagits att ett foster lever i nästan totalt mörker. Ljuset måste ta sig igenom hud, fett, muskler och livmoderns vägg, och de flesta har utgått från att nästan inget kommer fram. Tre forskare vid University of Waikato i Nya Zeeland har nu räknat på saken med en datormodell som följer ljuset genom en böjd modell av magen hos en gravid kvinna. Svaret är att en liten del av ljuset kan nå fram, och att nästan allt det är rött. Studien publicerades i december i den granskade tidskriften <em>Journal of the Royal Society Interface</em>.' },
+
+      { type: 'h2', text: 'En miljard ljuspaket per färg' },
+      { type: 'p', html: 'Zac Isaac, Jacob Heerikhuisen och Vincent Reid byggde magen som en uppsättning kapslade ellipsoider, ungefär som skalen i en lök. Ytterst ligger huden, sedan fettet, musklerna, livmoderns vägg och fostervattnet. Längst fram på magen är lagren tunnast, sammanlagt omkring 2,3&nbsp;centimeter, och ut mot sidorna blir de tjockare. Fettlagret växer till exempel från 1&nbsp;centimeter fram till 2,5&nbsp;centimeter på sidorna. En centimeter in i fostervattnet sitter en tänkt detektor som registrerar allt ljus som kommer dit.' },
+      { type: 'p', html: 'Sedan släppte de in ljus, en färg i taget: sju våglängder från violett ljus vid 400&nbsp;nanometer till rött vid 700&nbsp;nanometer. För varje våglängd följde datorn omkring en miljard små ljuspaket, vart och ett för sig. Ett paket går en slumpvis lång sträcka, studsar åt ett nytt håll när det träffar något i vävnaden och förlorar lite av sin energi varje gång en del av ljuset absorberas. När ett paket når gränsen mellan två lager räknar programmet ut hur stor chansen är att det reflekteras. Går det vidare bryts det enligt samma brytningslag som gäller när ljus går från luft till vatten. Metoden kallas Monte Carlo-simulering, efter kasinot i Monaco, eftersom slumpen avgör varje enskilt steg. Med tillräckligt många paket blir medelvärdet ändå mycket noggrant.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-29-ljuset-som-nar-livmodern-2.jpg', alt: 'Tredimensionell skiss av en halv kupol i genomskärning med tunna skal i olika färger: hud, fett, muskel, livmoder och fostervatten, och innerst ett nät som är detektorytan. Blå pilar ovanför visar ljusets riktning rakt nedåt, och en röd sicksacklinje visar ett ljuspakets väg genom skalen.', caption: 'Forskarnas modell av magen: skal av hud (Skin), fett (Adipose), muskel (Muscle), livmoderns vägg (Uterus) och fostervatten (Amniotic fluid), med detektorytan innerst. De blå pilarna visar hur ljuset faller in, och den röda linjen är en skiss av ett ljuspakets slingrande väg. Måtten på axlarna är i centimeter.', credit: 'Bild: Z. Isaac, J. Heerikhuisen och V. M. Reid, J. R. Soc. Interface (2026), CC BY 4.0.' },
+
+      { type: 'h2', text: 'Rött kommer fram, blått fastnar' },
+      { type: 'p', html: 'Skillnaden mellan färgerna var enorm. När en tunn ljusstråle riktades mot magens framsida kom omkring fem miljoner gånger mer rött ljus vid 650&nbsp;nanometer fram till detektorn än blått ljus vid 450&nbsp;nanometer. Och när ljuset föll in över hela magen gav det violetta ljuset vid 400&nbsp;nanometer inget mätbart utslag vid detektorn alls.' },
+      { type: 'p', html: 'Det beror på två saker. Vävnaden absorberar kortvågigt ljus mycket bättre än långvågigt. Det viktigaste ämnet är hemoglobinet i blodet, som absorberar starkast nära 425&nbsp;nanometer och en del även mellan 500 och 600&nbsp;nanometer, men betydligt svagare i det röda. Kortvågigt ljus sprids dessutom mer, så att det tvingas ta en längre, krokigare väg och hinner absorberas på vägen. Samma sak syns om man lyser med en ficklampa genom fingrarna: det som tränger igenom är rött.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-29-ljuset-som-nar-livmodern-3.jpg', alt: 'Två genomskärningar av en välvd mage bredvid varandra, med färgskala från rött och gult till blått och svart. Till vänster, för 450 nanometer, är bara ett tunt ytterskikt färgat och resten svart. Till höger, för 650 nanometer, når grönt och blått mycket djupare och en svag prickig ton syns ända in vid den rosa linjen.', caption: 'Hur mycket ljus som finns på olika djup i magen när blått ljus (450&nbsp;nm, till vänster) och rött ljus (650&nbsp;nm, till höger) faller in över hela ytan. Färgskalan är logaritmisk: talen på skalan är exponenter, så −4 betyder 10<sup>−4</sup>. En enhet nedåt betyder en tiondel så mycket ljus, och mellan två markerade tal skiljer det en faktor hundra. De vita linjerna är gränserna mellan lagren och den rosa linjen detektorytan i fostervattnet. Det blå ljuset dör ut i de yttre lagren, medan det röda når in.', credit: 'Bild: Z. Isaac, J. Heerikhuisen och V. M. Reid, J. R. Soc. Interface (2026), CC BY 4.0. Utsnitt (övre och nedre delbilden).' },
+
+      { type: 'h2', text: 'Som en natt i månsken' },
+      { type: 'p', html: 'För att få ett tal som går att jämföra med vardagen lät forskarna magen bestrålas med 1&nbsp;000&nbsp;watt per kvadratmeter, ungefär lika mycket som direkt solljus mitt på dagen. Hela effekten lades i synligt ljus, jämnt fördelad på de sju våglängderna. I riktigt solljus är bara knappt hälften av effekten synligt ljus, och resten är mest infrarött. Ljuskällan i modellen är alltså en förenkling, med mer synligt ljus än solen ger, och resultatet blir en övre gräns. Detektorn i fostervattnet fick då en belysningsstyrka på omkring 0,14&nbsp;lux. Det är ungefär som utomhus en klar natt, någonstans mellan halvmåne och fullmåne.' },
+      { type: 'p', html: 'En tunn tröja, 1,2&nbsp;millimeter tjock i modellen, gjorde stor skillnad. Ljuset som nådde detektorn minskade då till ungefär en tusendel, omkring 0,0002&nbsp;lux, som en natt utan måne. Modellen visade också att mest ljus når fram under magens främsta del, där lagren är tunnast, och mindre ute vid sidorna. I en modell av en tidigare del av graviditeten, med tjockare lager, kom mindre ljus fram.' },
+
+      { type: 'h2', text: 'Detektorn är inget öga' },
+      { type: 'p', html: 'Forskarna är noga med vad resultatet inte säger. Det säger inte vad ett foster ser. Ett riktigt foster tittar sällan rakt mot ljuskällan, ögonlocken kan vara stängda och ingen vet hur känsligt ett fosters öga är för olika färger. Luxvärdet bygger på den vuxna människans ögonkänslighet och används bara som en jämförelse.' },
+      { type: 'quote', html: 'Detektorn är en idealiserad yta inne i modellen som fångar upp ljuset, inte en anatomisk modell av ett öga.', cite: 'Zac Isaac, Jacob Heerikhuisen och Vincent M. Reid i studien (översatt)' },
+      { type: 'p', html: 'Modellen saknar också moderkakan, fostrets kropp, revben och organ, och blodkärlen finns bara med genom vävnadens egenskaper. Mätvärdena för muskler och livmoder kommer från vävnad som undersökts utanför kroppen och som innehåller mindre blod än levande vävnad. Det talar för att modellen ger för mycket ljus. Å andra sidan absorberar blod som är samlat i kärl mindre än samma mängd blod jämnt utspritt i vävnaden. Forskarna konstaterar att mer blod i modellen framför allt skulle ta bort mer av det kortvågiga ljuset, och då bara förstärka slutsatsen att det som når in är rött. Forskarna kallar själva 0,14&nbsp;lux en övre gräns för just den här ljuskällan och modellen, inte ett exakt värde för varje graviditet.' },
+      { type: 'p', html: 'Frågan är inte bara en kuriositet. Tidigare försök har visat att foster i slutet av graviditeten reagerar när rött laserljus riktas mot mammans mage, och hos möss påverkar ljus i livmodern hur ögat utvecklas. Med modellen kan forskare räkna ut hur mycket ljus som når fostret för olika ljuskällor och kläder, och planera sådana försök bättre.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'Om ljuset bara absorberades, utan att spridas, skulle intensiteten avta som $I = I_0 \\cdot e^{-\\mu_\\mathrm{a} \\cdot x}$, där $x$ är sträckan och $\\mu_\\mathrm{a}$ absorptionskoefficienten. För muskel använder modellen $\\mu_\\mathrm{a} = 5{,}67\\ \\mathrm{cm^{-1}}$ vid 450&nbsp;nm men bara $1{,}0\\ \\mathrm{cm^{-1}}$ vid 650&nbsp;nm. Genom 0,48&nbsp;cm muskel kommer då cirka 7&nbsp;procent av det blå ljuset igenom men cirka 62&nbsp;procent av det röda. Spridningen gör vägen längre och skillnaden ännu större.',
+        'Belysningsstyrka mäts i lux. En klar natt med fullmåne ger högst några tiondels lux, ett vanligt rum hundratals lux och direkt solljus tiotusentals lux.',
+        'Monte Carlo-metoden fick sitt namn på 1940-talet, när fysiker som arbetade med neutroner började låta slumptal ersätta beräkningar som var för svåra att lösa exakt. I dag används den för allt från strålbehandling till väderprognoser.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-28-statiken-som-bromsar-glaset",
     date: "2026-12-28",
     title: "Grövre glas glider lättare, och det är statisk elektricitet som avgör",

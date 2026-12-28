@@ -63,6 +63,30 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'monte-carlo-simulering',
+    term: 'Monte Carlo-simulering',
+    former: ['monte carlo-simulering', 'monte carlo-simuleringen', 'monte carlo-simuleringar', 'monte carlo-simuleringarna', 'monte carlo-metoden', 'monte carlo-metod'],
+    kort: 'En beräkningsmetod där datorn låter slumpen avgöra vad som händer i varje litet steg och sedan upprepar försöket väldigt många gånger. Medelvärdet av alla försök ger svaret.',
+    relaterade: ['belysningsstyrka'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du vill veta hur stor chansen är att få minst en sexa på fyra tärningskast. Du kan räkna ut det, men du kan också kasta fyra tärningar tiotusen gånger och räkna hur ofta det blev en sexa. Ju fler gånger du kastar, desto närmare kommer du det rätta svaret. Det är grundidén i en Monte Carlo-simulering, bara att datorn gör kasten.' },
+      { type: 'p', html: 'Metoden är användbar när något är för krångligt att räkna ut exakt, men varje litet steg är lätt att beskriva. Ett exempel är ljus som går in i hud. Varje ljuspartikel går en kort sträcka, studsar åt ett slumpvis håll eller absorberas. Att räkna ut hur miljarder sådana sicksackvägar summeras är omöjligt för hand, men en dator kan följa en partikel i taget, slå en tärning vid varje steg och till sist se hur många som kom fram och var de hamnade.' },
+      { type: 'p', html: 'Metoden fick sitt namn på 1940-talet efter kasinot i Monte Carlo i Monaco, eftersom den bygger på slump precis som roulette. De första som använde den i stor skala var fysiker som räknade på hur neutroner rör sig genom material. I dag används den bland annat för att planera strålbehandling, ta fram väderprognoser, räkna på risker i ekonomi och tolka mätningar i partikelacceleratorer.' }
+    ]
+  },
+  {
+    id: 'belysningsstyrka',
+    term: 'Belysningsstyrka',
+    former: ['belysningsstyrka', 'belysningsstyrkan', 'belysningsstyrkor', 'belysningsstyrkorna'],
+    kort: 'Ett mått på hur mycket synligt ljus som faller på en yta, vägt efter hur känsligt människans öga är för olika färger. Enheten är lux.',
+    relaterade: ['monte-carlo-simulering'],
+    body: [
+      { type: 'p', html: 'Ljus bär energi, och man kan mäta hur många watt ljus som faller på varje kvadratmeter. Men ögat är inte lika känsligt för alla färger. Det är mest känsligt för gulgrönt ljus kring 555&nbsp;nanometer och mycket mindre känsligt för djupt rött och violett. Två lampor som sänder ut lika många watt kan därför se olika ljusa ut. Belysningsstyrkan tar hänsyn till detta: varje färg räknas med en vikt efter hur ljus den ser ut för en människa.' },
+      { type: 'p', html: 'Enheten är lux. En lux är ungefär det ljus ett stearinljus ger på en yta en meter bort. En klar natt med fullmåne ger högst några tiondels lux, ett vanligt klassrum några hundra lux och direkt solljus mitt på dagen tiotusentals lux. Ögat klarar alltså att se i ljus som skiljer sig flera miljoner gånger.' },
+      { type: 'p', html: 'Belysningsstyrka används när man planerar belysning i skolor och på arbetsplatser, i kameror som ställer in exponeringen och när man vill jämföra ljus i olika miljöer. Eftersom måttet bygger på den vuxna människans öga säger det däremot inget om hur ljuset upplevs av ett djur eller av ett öga som ännu inte är färdigutvecklat.' }
+    ]
+  },
+  {
     id: 'eutektisk-legering',
     term: 'Eutektisk legering',
     former: ['eutektisk legering', 'eutektiska legeringen', 'eutektiska legeringar', 'eutektiska legeringarna', 'eutektisk blandning', 'eutektiska blandningen'],

@@ -889,6 +889,13 @@ Format per post:
   https://phys.org/news/2026-09-higher-dimensional-black-holes-exact.html
   (tillagd 2026-09-26)
 
+## Fynd som inte användes (2026-12-28) — kan tas upp senare
+
+- **Hubble ser tecken på att en stjärnas magnetfält leder bort en planets avdunstande atmosfär (Nature Astronomy, DOI 10.1038/s41550-026-03038-7)** — astronomi; OBS astronomi 2026-12-23. Originalet ej kontrollerat (troligen betalvägg, leta arXiv). Källa (Phys.org 2026-12-24): https://phys.org/news/2026-12-hubble-star-magnetic-field-siphoning.html
+- **Viktad oktaeder och ikosaeder som reser sig själva utan att ändra form (arXiv:2612.06550)** — mekanik/tyngdpunkt; OBS gömböc publicerad 2026-12-24 och mekanik 2026-12-28, vänta länge. Källa (Phys.org 2026-12-22): https://phys.org/news/2026-12-weighted-octahedron-icosahedron.html
+- **Physics World: mekaniken bakom att kornax tappar kornen, och sanddyner som klimatarkiv på jorden och Mars** — mekanik/geofysik; originalen ej kontrollerade. Källor: https://physicsworld.com/a/researchers-uncover-the-mechanics-of-barley-head-loss/ och https://physicsworld.com/a/sand-dunes-could-shed-light-on-ancient-climate-both-on-earth-and-on-mars/
+- Redan publicerade, ta INTE upp igen: gravitationsmeddelandet genom hissväggen (2026-11-30) och den Meissner-svävande mikrorotorn (Vinante m.fl.).
+
 ## Fynd som inte användes (2026-11-14) — kan tas upp senare
 
 - **Attosekundpulser av hård röntgen når rekordintensitet (Physics World)** — röntgen/acceleratorfysik. OBS frielektronlaser 2026-10-18. Originalet ej kontrollerat. Källa: https://physicsworld.com/a/attosecond-hard-x-ray-pulses-reach-record-high-intensities/

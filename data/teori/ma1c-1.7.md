@@ -9,6 +9,12 @@ section: '1.7'
 
 # Negativa exponenter och exponenten noll
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Negativa exponenter och exponenten noll
+youtube: hzZ7d8i6fzQ
+:::
+
 ## Exponenten noll
 
 $7^3$ är en produkt av 3 faktorer 7, det vill säga $7^3 = 7 \cdot 7 \cdot 7$. Men

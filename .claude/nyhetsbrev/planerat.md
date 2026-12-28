@@ -561,9 +561,10 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   "simulering", aldrig "minisimulering". Bocka av här när brevet är skrivet.
 
 - **Genomgång på film i matematik: Talmängder och negativa tal, Bråk,
-  Addition och subtraktion av bråk (publicerade 2026-12-27) samt
+  Addition och subtraktion av bråk (publicerade 2026-12-27),
   Multiplikation och division av bråk och Potenser med positiva
-  heltalsexponenter (publicerade 2026-12-28).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
+  heltalsexponenter (publicerade 2026-12-28) samt Negativa exponenter och
+  exponenten noll (publicerad 2026-12-29).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
   `katalog.html?id=ma1c-1.1&block=genomgang-film` (varför minus och minus ger
   plus, och när det inte gäller),
   `katalog.html?id=ma1c-1.2&block=genomgang-film` (vem som får mest choklad,
@@ -571,10 +572,11 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   `katalog.html?id=ma1c-1.3&block=genomgang-film` (varför en halv pizza plus
   en tredjedels pizza inte blir två femtedelar),
   `katalog.html?id=ma1c-1.4&block=genomgang-film` (hur många flaskor tre
-  liter saft räcker till, och varför vi dividerar med bråk som vi gör) och
+  liter saft räcker till, och varför vi dividerar med bråk som vi gör),
   `katalog.html?id=ma1c-1.6&block=genomgang-film` (hur snabbt en bild
   sprids när alla skickar den vidare till tre, och varför potenslagarna
-  fungerar). Fler avsnitt i kapitel 1 är på väg, så en
+  fungerar) och `katalog.html?id=ma1c-1.7&block=genomgang-film` (varför ett
+  tal upphöjt till noll är 1, och vad en negativ exponent betyder). Fler avsnitt i kapitel 1 är på väg, så en
   gemensam punkt för matematikfilmerna räcker. Bocka av här när brevet är
   skrivet.
 

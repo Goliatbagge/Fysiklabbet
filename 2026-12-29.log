@@ -58,3 +58,14 @@
 11:46:29  [svar] Claude avslutade med kod 0
 11:46:30  [svar] Inga obehandlade svar.
 11:46:30  [svar] === Nyhetsjobb: slut ===
+13:15:03  [imorgon] === Nyhetsjobb: start (2026-12-29) ===
+13:15:03  [imorgon] Dagens och morgondagens nyhet finns redan. Inget att göra.
+13:15:03  [imorgon] === Nyhetsjobb: slut ===
+15:45:04  [svar] === Nyhetsjobb: start (2026-12-29) ===
+15:45:18  [svar] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+15:46:29  [svar] SVAR: NONE
+15:46:29  [svar] 
+15:46:29  [svar] Alla fyra granskningstrådar (29/12, 28/12, 27/12, 26/12) har bara ett meddelande vardera — jobbets eget "Att granska"-mejl, inget svar från ägaren. Räknas som godkända utan åtgärd. Resultatet skrivet till `svar-besked.txt`.
+15:46:36  [svar] Claude avslutade med kod 0
+15:46:36  [svar] Inga obehandlade svar.
+15:46:37  [svar] === Nyhetsjobb: slut ===

@@ -6185,6 +6185,42 @@ window.BEGREPP = [
       { type: 'p', html: 'Eftersom bilden inte bildas med ljus begränsas mikroskopet inte av ljusets våglängd. Det kan avbilda enskilda molekyler, proteiner och virus och mäta ytors ojämnhet ned till bråkdelar av en nanometer. Det används för att undersöka allt från halvledarchip och glas till levande celler.' }
     ]
   },
+  {
+    id: 'maskininlarning',
+    term: 'Maskininlärning',
+    former: ['maskininlärning', 'maskininlärningen', 'maskininlärningsmetod', 'maskininlärningsmetoden', 'maskininlärningsmetoder', 'maskininlärningsmodell', 'maskininlärningsmodellen', 'maskininlärningsmodeller', 'slumpskog', 'slumpskogen', 'slumpskogar', 'beslutsträd', 'beslutsträdet', 'beslutsträden'],
+    kort: 'Datorprogram som hittar mönster i data genom att tränas på många exempel där svaret redan är känt, i stället för att följa regler som någon skrivit för hand.',
+    relaterade: ['neuralt-natverk'],
+    body: [
+      { type: 'p', html: 'Tänk dig att du ska lära en dator att avgöra om en frukt är ett äpple eller ett päron. Du kan försöka skriva regler om färg, form och vikt, men snart hittar du undantag. Med maskininlärning gör man i stället tvärtom: datorn får mätvärden för tusentals frukter där svaret redan är känt, och programmet letar själv fram de mönster som skiljer dem åt. Sedan prövas det på frukter som det aldrig har sett, för att se hur ofta det gissar rätt.' },
+      { type: 'p', html: 'Det finns många sorters maskininlärning. Ett beslutsträd är en serie ja-eller-nej-frågor, ungefär som leken Tjugo frågor: är frukten tyngre än 150&nbsp;gram? Är den grön? En slumpskog består av hundratals sådana träd, där varje träd har tränats på ett slumpvis urval av exemplen och egenskaperna. Träden röstar, och majoriteten avgör. Fördelen är att man i efterhand kan se vilka egenskaper som betydde mest för svaret. Neurala nätverk är en annan sort, som ofta gissar bättre men är svårare att tolka.' },
+      { type: 'p', html: 'Inom fysiken används maskininlärning för att sortera mätdata från partikeldetektorer och teleskop och för att leta efter nya material. Men en modell hittar samband, inte orsaker. Att två saker ofta förekommer tillsammans betyder inte att den ena orsakar den andra, och en modell som tränats på skeva exempel lär sig skeva svar. Därför måste resultaten prövas med riktiga försök.' }
+    ]
+  },
+  {
+    id: 'luktreceptor',
+    term: 'Luktreceptor',
+    former: ['luktreceptor', 'luktreceptorn', 'luktreceptorer', 'luktreceptorerna'],
+    kort: 'Ett protein i ytan på nervcellerna i näsan som reagerar när en doftmolekyl fäster vid det. Människan har omkring 400 olika sorter.',
+    relaterade: ['maskininlarning'],
+    body: [
+      { type: 'p', html: 'Högst upp i näshålan finns ett litet område, ungefär lika stort som ett frimärke, med flera miljoner nervceller. I varje nervcells yta sitter proteiner som kallas luktreceptorer. När en doftmolekyl följer med luften in och fäster vid en receptor ändrar receptorn form, och det sätter i gång en kedja av kemiska reaktioner som till slut skickar en elektrisk signal till hjärnan.' },
+      { type: 'p', html: 'Människan har omkring 400 fungerande sorter av luktreceptorer, och varje nervcell har bara en sort. Ändå kan vi skilja på väldigt många fler dofter än 400. Det beror på att varje receptor reagerar på flera olika doftämnen, och att varje doftämne får flera olika receptorer att reagera. Hjärnan läser av mönstret av vilka receptorer som är aktiva, ungefär som ett ord byggs av en kombination av bokstäver.' },
+      { type: 'p', html: 'Generna för luktreceptorerna hittades 1991 av Richard Axel och Linda Buck, som fick Nobelpriset i fysiologi eller medicin 2004 för upptäckten av luktreceptorerna och för hur luktsinnet är organiserat. Fortfarande vet man bara för en liten del av receptorerna vilka doftämnen de reagerar på. Det är också omstritt vad receptorn egentligen känner av: om det bara är molekylens form, eller om även hur molekylen svänger och hur elektronerna är fördelade spelar roll.' }
+    ]
+  },
+  {
+    id: 'tathetsfunktionalteori',
+    term: 'Täthetsfunktionalteori',
+    former: ['täthetsfunktionalteori', 'täthetsfunktionalteorin', 'täthetsfunktionalberäkning', 'täthetsfunktionalberäkningar', 'täthetsfunktionalberäkningarna'],
+    kort: 'En kvantmekanisk beräkningsmetod som räknar ut hur elektronerna fördelar sig i en molekyl eller ett material, och därmed dess form, energi och egenskaper.',
+    relaterade: ['kvantmekanik', 'molekylorbital'],
+    body: [
+      { type: 'p', html: 'Allt som en molekyl gör, hur den ser ut, hur stark den är och hur den reagerar med andra ämnen, bestäms av dess elektroner. I princip går det att räkna ut med kvantmekanikens ekvationer. Problemet är att varje elektron påverkar alla andra. Redan med några tiotal elektroner blir en exakt räkning, där man håller reda på hur alla elektronerna rör sig samtidigt, så stor att ingen dator i världen skulle hinna med den.' },
+      { type: 'p', html: 'Täthetsfunktionalteorin löser det med ett knep. I stället för att hålla reda på varje elektron räknar man bara på elektrontätheten: hur mycket elektron det finns i varje punkt i rummet. Det har visats att molekylens lägsta energi i princip kan bestämmas enbart ur tätheten. Det gör beräkningarna enormt mycket enklare. Priset är att en del av elektronernas samspel måste uppskattas med ungefärliga formler, och olika formler ger lite olika svar.' },
+      { type: 'p', html: 'Metoden används i dag för att räkna fram egenskaper hos allt från läkemedel till nya material för batterier och solceller. Med den kan man till exempel hitta den form som ger molekylen lägst energi och räkna ut hur dess atomer svänger. Walter Kohn fick Nobelpriset i kemi 1998 för att ha utvecklat metoden.' }
+    ]
+  },
 ];
 
 

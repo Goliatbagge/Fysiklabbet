@@ -107,6 +107,69 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-30-luktens-fysik",
+    date: "2026-12-30",
+    title: "Vad som avgör hur en molekyl luktar beror på vilken lukt det är",
+    deck: "Är det molekylens form eller hur den svänger som avgör vad näsan känner? Forskare i Brasilien har räknat fram egenskaperna hos 3 445 doftämnen och låtit datorn leta mönster. Lukten av pepparrot och körsbär hängde mest ihop med hur molekylerna svänger, mynta och fisk med formen och lök och kött med hur elektronerna är fördelade. Någon enda nyckel till luktsinnet hittade de inte.",
+    category: "Biofysik",
+    readingTime: "5 min",
+    image: "nyheter/bilder/2026-12-30-luktens-fysik.jpg",
+    imageAlt: "Ett tjugotal tjocka, knotiga och ljust beigea pepparrotsrötter ligger staplade på ett gult bord på en torghandel, med buntar av gröna sparrisar och sallad i bakgrunden.",
+    imageCredit: "Foto: Amanda Slater, CC BY-SA 2.0, via Wikimedia Commons. Utsnitt.",
+    tags: ["biofysik", "molekylfysik", "lukt", "luktsinne", "luktreceptorer", "molekylvibrationer", "harmonisk svängning", "fotonenergi", "täthetsfunktionalteori", "maskininlärning", "kvantmekanik", "cnpem", "physical review e"],
+    sources: [
+      { name: "Phys.org: Which molecular properties allow us to detect smells? It depends on the smell (25 december 2026)", url: "https://phys.org/news/2026-12-molecular-properties.html" },
+      { name: "Physical Review E: den publicerade studien", url: "https://doi.org/10.1103/wj92-qk7z" },
+      { name: "arXiv: förtrycket av studien (öppet, CC BY 4.0)", url: "https://arxiv.org/abs/2604.09758" }
+    ],
+    research: {
+      citation: "P. Zanineli, E. V. C. Lopes, G. R. Schleder, L. N. Lemos, F. Crasto de Lima och A. Fazzio, ”Heterogeneous molecular signatures of human odor perception”, Physical Review E 114, 064406 (15 december 2026), DOI 10.1103/wj92-qk7z.",
+      url: "https://doi.org/10.1103/wj92-qk7z"
+    },
+    larare: {
+      moment: [
+        { label: "Harmonisk svängning", href: "katalog.html?id=fy2-2.3" },
+        { label: "Svängningstid i fjäder", href: "katalog.html?id=fy2-2.4" },
+        { label: "Elektromagnetiska vågor och ljus", href: "katalog.html?id=fy2-4.1" },
+        { label: "Bohrs atommodell och energinivåer", href: "katalog.html?id=fy2-4.8" }
+      ],
+      fragor: [
+        "En molekylvibration har energin $E = 0{,}29\\ \\mathrm{eV}$. Beräkna frekvensen och våglängden hos en foton med samma energi. I vilken del av det elektromagnetiska spektrumet ligger den?",
+        "Om en bindning mellan två atomer ses som en fjäder gäller $f = \\dfrac{1}{2\\pi} \\cdot \\sqrt{\\dfrac{k}{m}}$. Varför svänger en bindning till en väteatom fortare än en bindning till en tyngre atom? Hur mycket ändras frekvensen ungefär om väteatomen byts mot deuterium, som har dubbelt så stor massa, om man räknar som om väteatomen svänger mot en orörlig molekyl?",
+        "Datorn gissade rätt i mer än 80&nbsp;procent av fallen för vissa lukter. Varför var det viktigt att forskarna tränade varje modell på lika många molekyler med och utan lukten? Vad hade en modell som alltid svarar nej fått för träffsäkerhet annars?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Varför luktar pepparrot stickande och mynta svalt, fast båda bara är molekyler som flyger in i näsan? Det är en av sinnesfysiologins äldsta frågor, och svaret är fortfarande omstritt. Sex forskare vid det brasilianska forskningscentret CNPEM i Campinas och Federala universitetet i ABC har nu angripit frågan med kvantmekaniska beräkningar och maskininlärning. Deras slutsats är att olika lukter verkar hänga ihop med helt olika egenskaper hos molekylerna. Studien publicerades den 15&nbsp;december i den granskade tidskriften <em>Physical Review E</em>.' },
+
+      { type: 'h2', text: 'Form eller svängning?' },
+      { type: 'p', html: 'I näsan sitter omkring 400 olika sorters luktreceptorer, proteiner i nervcellernas yta som reagerar när en doftmolekyl fastnar på dem. Den klassiska förklaringen är att formen avgör: molekylen passar in i receptorn ungefär som en nyckel i ett lås. Men det finns molekyler med nästan samma form som luktar helt olika, och molekyler med olika form som luktar likadant.' },
+      { type: 'p', html: 'Redan på 1930-talet föreslogs därför en annan idé. Atomerna i en molekyl svänger hela tiden fram och tillbaka, och varje molekyl har sin egen uppsättning svängningsfrekvenser. Kanske är det svängningarna som näsan känner av. År 1996 föreslog biofysikern Luca Turin hur det skulle kunna gå till: receptorn kanske känner av svängningarna genom att elektroner tunnlar genom molekylen bara när svängningen har rätt energi. Beräkningar har visat att en sådan mekanism är fysikaliskt möjlig, men om näsan faktiskt använder den är inte klarlagt. Ett sätt att pröva idén är att byta ut väteatomerna i ett doftämne mot den tyngre isotopen deuterium, så att svängningarna ändras men formen nästan inte. Sådana försök har gett motstridiga resultat.' },
+
+      { type: 'h2', text: 'Atomer som kulor på fjädrar' },
+      { type: 'p', html: 'Forskarna, med P. Zanineli som förste författare och Adalberto Fazzio som projektets ledare, utgick från en databas från 2001 med 3&nbsp;523 doftämnen, där experter har beskrivit lukten med en eller flera av 114 lukttyper som citrus, kanel, vitlök och vax. Med täthetsfunktionalteori, en kvantmekanisk metod som räknar ut hur elektronerna fördelar sig i en molekyl, beräknade de en form där varje molekyls energi är som lägst. För 3&nbsp;445 av molekylerna gick beräkningen hela vägen fram.' },
+      { type: 'p', html: 'Ur beräkningarna fick varje molekyl 80 egenskaper i tre grupper. Molekylens byggnad, alltså storlek och form, beskrevs med 21 mått, bland annat massan, antalet ringar och hur många bindningar som kan vrida sig. Elektronerna beskrevs med nio, bland annat molekylens dipolmoment och hur laddningen är fördelad på kol, väte och övriga atomer. Resten var svängningarna. Där räknar programmet som om atomerna vore kulor sammankopplade med fjädrar som följer Hookes lag. Lätta atomer och styva bindningar ger snabba svängningar, precis som en lätt vikt i en styv fjäder. Svängningarnas energier sorterades sedan i 50 lika breda intervall mellan 0 och 0,5&nbsp;elektronvolt.' },
+      { type: 'p', html: 'Energin hänger ihop med frekvensen genom $E = h \\cdot f$, där $h$ är Plancks konstant. En svängning med energin 0,3&nbsp;elektronvolt har frekvensen omkring 7&nbsp;·&nbsp;10<sup>13</sup>&nbsp;hertz, alltså sjuttio biljoner svängningar per sekund. Det motsvarar infrarött ljus med en våglängd på drygt 4&nbsp;mikrometer, och det är därför molekylers svängningar kan mätas med infrarött ljus.' },
+
+      { type: 'h2', text: 'Datorn letar mönster' },
+      { type: 'p', html: 'Först letade forskarna efter enkla samband. Lukterna kål, rädisa, pepparrot och stickande hängde ihop med svängningar i ett smalt energiband mellan 0,28 och 0,30&nbsp;elektronvolt. Vitlök, lök och mustigt hängde ihop med hur många atomer i molekylen som kan delta i vätebindningar och hur många atomer som varken är kol eller väte. Starkast var sambandet för fett, vax och olja, som hängde ihop med långa, böjliga kolkedjor och långsamma svängningar.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-30-luktens-fysik-2.jpg', alt: 'Tre grupper av strukturformler för molekyler, ritade som sicksacklinjer med ringar. Till vänster i brunt tre molekyler under rubriken Horseradish molecules, där två innehåller svavelatomer (S) och en en SH-grupp på en sexkantig ring. I mitten i lila tre långa kolkedjor under rubriken Waxy molecules. Till höger i grönt två kedjor med svavelatomer under rubriken Garlic molecules.', caption: 'Exempel ur studien på molekyler som luktar pepparrot (Horseradish, till vänster), vax (Waxy, i mitten) och vitlök (Garlic, till höger). Hörnen och de fria linjeändarna i sicksacklinjerna är kolatomer, väteatomerna på kolatomerna är inte utritade, och S och O betyder svavel och syre. Vaxmolekylerna har långa, böjliga kolkedjor.', credit: 'Bild: P. Zanineli m.fl., arXiv:2604.09758 (2026), CC BY 4.0. Utsnitt ur figur 1, delbildsbokstäverna borttagna.' },
+      { type: 'p', html: 'Sedan tränade de en så kallad slumpskog, en maskininlärningsmetod där 200 beslutsträd var för sig gissar om en molekyl har en viss lukt och sedan röstar. Varje lukt fick en egen modell, tränad på lika många molekyler med som utan lukten, så att ren gissning skulle ge rätt i hälften av fallen. Hela proceduren gjordes om 100 gånger med nya slumpvis valda molekyler. För bland annat mandel och kamfer gissade modellen rätt i mer än 80&nbsp;procent av fallen, medan till exempel svamp var betydligt svårare.' },
+      { type: 'p', html: 'När forskarna summerade hur mycket varje grupp av egenskaper betydde för modellens svar blev bilden splittrad. Svängningarna betydde mest för bland annat rädisa, pepparrot, körsbär och kål. Elektronernas fördelning betydde mest för bland annat jäsning, bensin, hö, vitlök, lök och kött. Formen betydde mest för bland annat kamfer, lösningsmedel, mynta, fisk, bröd, popcorn och tall. För mysk var bilden blandad: både svängningar och formmått fanns bland de viktigaste egenskaperna.' },
+
+      { type: 'h2', text: 'Ingen universalnyckel' },
+      { type: 'quote', html: 'Det tyder på att ett universellt kodningsschema inte fångar luktupplevelsen.', cite: 'P. Zanineli m.fl. i studien (översatt)' },
+      { type: 'p', html: 'Resultatet stämmer med den bild som har vuxit fram sedan 1990-talet: varje receptor reagerar på flera olika doftämnen, och varje doft aktiverar flera receptorer, så att lukten blir ett mönster snarare än en enda signal. Forskarna jämförde också med en databas över vilka doftämnen som får olika mänskliga receptorer att reagera. Vissa receptorer hängde mer ihop med elektronernas egenskaper och långsamma svängningar, andra mer med formen.' },
+      { type: 'p', html: 'Forskarna betonar själva att studien visar samband, inte orsaker. Gränsen mellan grupperna är inte heller skarp, eftersom hur en molekyl svänger bestäms av vilka atomer den består av och hur de sitter ihop. Dessutom vet man i dag vilka doftämnen som aktiverar bara omkring en tiondel av näsans receptorer, och på några punkter går modellen emot försök. En receptor som modellen kopplade till fettlukt har i laboratoriet främst reagerat på blomdofter. Studien avgör alltså inte striden mellan form och svängning, men den ger en karta som visar vilka lukter det är mest lovande att pröva i försök. På sikt kan sådan kunskap bli till nytta för elektroniska näsor, sensorer som ska känna igen ämnen i luften.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'En svängning med energin $E = 0{,}29\\ \\mathrm{eV}$ har frekvensen $f = \\dfrac{E}{h} \\approx 7{,}0 \\cdot 10^{13}\\ \\mathrm{Hz}$ och motsvarar infrarött ljus med våglängden $\\lambda = \\dfrac{c}{f} \\approx 4{,}3\\ \\mu\\mathrm{m}$, ungefär sex gånger längre än rött ljus.',
+        'För en fjäder gäller $f = \\dfrac{1}{2\\pi} \\cdot \\sqrt{\\dfrac{k}{m}}$. En deuteriumatom har ungefär dubbelt så stor massa som en väteatom, och när den byter plats med väte i en bindning till kol blir svängningens frekvens ungefär en fjärdedel lägre, medan molekylens form knappt ändras.',
+        'Richard Axel och Linda Buck fick Nobelpriset i fysiologi eller medicin 2004 bland annat för att de 1991 hittade generna för luktreceptorerna.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-29-ljuset-som-nar-livmodern",
     date: "2026-12-29",
     title: "Lite rött ljus kan nå in i livmodern, visar en datormodell",

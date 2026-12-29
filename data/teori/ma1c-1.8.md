@@ -9,6 +9,12 @@ section: '1.8'
 
 # Rationella exponenter
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Rationella exponenter
+youtube: D4Ij9s5tmrA
+:::
+
 Ett tal som kan skrivas som ett bråk av två heltal kallas rationellt. En
 exponent som är ett bråk, till exempel $\dfrac{1}{2}$ eller $\dfrac{2}{3}$,
 kallas därför **rationell exponent**.

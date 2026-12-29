@@ -9,6 +9,12 @@ section: '1.9'
 
 # Grundpotensform och prefix
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Grundpotensform och prefix
+youtube: YdAZQFlfRs0
+:::
+
 ## Grundpotensform
 
 En potens med basen 10 kallas **tiopotens**. Med tiopotenser går det att

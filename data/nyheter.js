@@ -109,7 +109,7 @@ const NYHETER_ALL = [
   {
     id: "2026-12-30-luktens-fysik",
     date: "2026-12-30",
-    title: "Vad som avgör hur en molekyl luktar beror på vilken lukt det är",
+    title: "Ingen enskild egenskap hos molekylen förklarar alla lukter",
     deck: "Är det molekylens form eller hur den svänger som avgör vad näsan känner? Forskare i Brasilien har räknat fram egenskaperna hos 3 445 doftämnen och låtit datorn leta mönster. Lukten av pepparrot och körsbär hängde mest ihop med hur molekylerna svänger, mynta och fisk med formen och lök och kött med hur elektronerna är fördelade. Någon enda nyckel till luktsinnet hittade de inte.",
     category: "Biofysik",
     readingTime: "5 min",

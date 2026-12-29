@@ -564,8 +564,8 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   Addition och subtraktion av bråk (publicerade 2026-12-27),
   Multiplikation och division av bråk och Potenser med positiva
   heltalsexponenter (publicerade 2026-12-28) samt Negativa exponenter och
-  exponenten noll, Rationella exponenter och Grundpotensform och prefix
-  (publicerade 2026-12-29).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
+  exponenten noll, Rationella exponenter, Grundpotensform och prefix
+  och Prioriteringsregler (publicerade 2026-12-29).** Matematik nivå 1c, samma avsnitt finns i nivå 1b.
   `katalog.html?id=ma1c-1.1&block=genomgang-film` (varför minus och minus ger
   plus, och när det inte gäller),
   `katalog.html?id=ma1c-1.2&block=genomgang-film` (vem som får mest choklad,
@@ -579,9 +579,11 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   fungerar), `katalog.html?id=ma1c-1.7&block=genomgang-film` (varför ett
   tal upphöjt till noll är 1, och vad en negativ exponent betyder),
   `katalog.html?id=ma1c-1.8&block=genomgang-film` (varför exponenten en
-  halv betyder kvadratroten) och
+  halv betyder kvadratroten),
   `katalog.html?id=ma1c-1.9&block=genomgang-film` (mycket stora och mycket
-  små tal, från väteatomen till Neptunus). Fler avsnitt i kapitel 1 är på väg, så en
+  små tal, från väteatomen till Neptunus) och
+  `katalog.html?id=ma1c-1.10&block=genomgang-film` (varför 5 + 2 · 3 blir
+  11 och inte 21). Fler avsnitt i kapitel 1 är på väg, så en
   gemensam punkt för matematikfilmerna räcker. Bocka av här när brevet är
   skrivet.
 

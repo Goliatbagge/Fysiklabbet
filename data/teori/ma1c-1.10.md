@@ -9,6 +9,12 @@ section: '1.10'
 
 # Prioriteringsregler
 
+::: video
+ankare: genomgang-film
+titel: Genomgång: Prioriteringsregler
+youtube: 8R7Hdz9qQLw
+:::
+
 ::: härledning "Introduktion"
 Beräkningen $5 + 2 \cdot 3$ ger olika svar beroende på i vilken ordning man
 räknar.

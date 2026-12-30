@@ -592,7 +592,8 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   egna övningar. Kapitlets ordning och nummer är ändrade: skriv inga
   avsnittsnummer för kapitel 3, bara titlar. Bocka av här när brevet är skrivet.
 
-- **Ny simulering: spräck ett vinglas med ljud (2026-12-30).** Fysik nivå 2,
+- **SKA MED i brevet söndag 2027-01-03 (Sams beslut 2026-12-30).**
+  **Ny simulering: spräck ett vinglas med ljud (2026-12-30).** Fysik nivå 2,
   avsnittet Resonans, `katalog.html?id=fy2-2.6&block=vinglas`. Knacka på glaset,
   lyssna på tonen och försök spräcka det med en högtalare på en teaterscen, i 3D.
   Rätt frekvens är viktigare än hög ljudnivå, och ett tjockt glas håller ändå.

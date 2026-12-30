@@ -1,0 +1,38 @@
+03:15:02  [idag] === Nyhetsjobb: start (2026-12-30) ===
+03:15:05  [idag] Dagens nyhet finns (förberedd i går).
+03:15:05  [idag] Startar Claude Code (headless, modell opus, nyckel)...
+03:20:02  [imorgon] === Nyhetsjobb: start (2026-12-30) ===
+03:20:02  [imorgon] En körning pågår redan (lås 5 min gammalt). Avslutar.
+03:34:38  [idag] Artikeln till den 31 december är skriven, godkänd och committad på `nyhetsjobb` (0e8f56a6). Jag har varken pushat eller skickat något mejl.
+03:34:38  [idag] 
+03:34:38  [idag] **Artikel:** "En liten satellit mätte hur solstormarna 2024 bromsade den" (`2026-12-31-stormen-som-bromsade-satelliten`, kategori Rymdväder, utan klockslag).
+03:34:38  [idag] - Den bygger på två granskade och öppna studier från Institute of Science Tokyo: Earth, Planets and Space 78, 231 och Scientific Reports, 2026. Den andra är publicerad som antaget manus före slutredigeringen, och det står i artikeln. Jag har läst båda i fulltext.
+03:34:38  [idag] - Forskarna använde navigeringsdata från den lilla kubsaten NinjaSat. De följde satellitens mekaniska energi i stället för höjden, och fick ut hur termosfären sväller av solens UV-strålning (med 1–3 dygns fördröjning) och av uppvärmningen kring polerna under stormarna i maj och oktober 2024 (inom några timmar).
+03:34:38  [idag] - Kopplingen till kurserna är energin i en satellitbana, $E = \dfrac{v^2}{2} - \dfrac{G \cdot M}{r}$, och att bromsningen gör satelliten snabbare. Faktarutan och lärarfrågorna innehåller egna räkningar: 7,6 km/s, 95 min, −29 MJ/kg och knappt 200 m per dygn, vilket stämmer med studiens höjddata.
+03:34:38  [idag] - Grannartikeln den 30 december handlar om biofysik. Rymdväder förekom senast den 4 juli.
+03:34:38  [idag] 
+03:34:38  [idag] **Bilder** (ingen AI-bild):
+03:34:38  [idag] - Huvudbild: NASA-foto (public domain) av norrskenet den 11 maj 2024 med rymdstationens spår över himlen.
+03:34:38  [idag] - I brödtexten: figur 1 och övre delen av figur 2 ur studien i Earth, Planets and Space (CC BY 4.0).
+03:34:38  [idag] 
+03:34:38  [idag] **Granskning:**
+03:34:38  [idag] - Utgivaren gav RÄTTA FÖRST: median i stället för genomsnitt, en källa för Gannonstormen, Starlinks startbana som ingen källa belade, och densiteten knuten till solmaximumet 2024.
+03:34:38  [idag] - Fysikgranskaren godkände artikeln men rättade två saker i ordlisteposten termosfär.
+03:34:38  [idag] - Efter rättningarna gav båda GODKÄND. Utslagen är loggade i `granskningar.md`.
+03:34:38  [idag] 
+03:34:38  [idag] **Övrigt:**
+03:34:38  [idag] - Tre nya begrepp i ordlistan: termosfär, jonosfär och kubsat.
+03:34:38  [idag] - `publicerat.md` är uppdaterad, och två nya uppslag ligger i `ko.md`: Dubbelhopen i Perseus och den skiktade supraledaren som tål 40 tesla. Kattens spinnande är fortfarande brevteaser och rördes inte.
+03:34:38  [idag] - Verifierarna för navigering, ordlista, formler, hårda mellanslag, språk och sitemap är gröna, och `build-nyheter-og.js` är körd.
+03:34:38  [idag] - Bygget skrev också om `i18n/` och en mängd filer i `katalog/dela/`. De hör inte till nyheten, så jag lämnade dem okommittade i arbetskatalogen.
+03:34:39  [idag] Claude avslutade med kod 0
+03:34:39  [idag] Kastar 817 ocommittade filändringar före rebasen (kopia i logg\ocommittat.patch).
+03:34:46  [idag] Pushat till main.
+03:34:46  [idag] Artikel 2026-12-31 pushad: 2026-12-31-stormen-som-bromsade-satelliten
+03:36:16  [idag] https://fysiklabbet.se/nyheter.html?forhand=2026-12-31-stormen-som-bromsade-satelliten
+03:36:16  [idag] Mejlet byggt av mallen (C:\claude\Fysiklabbet-nyhetsjobb\.claude\nyheter\logg\mejl-2026-12-31).
+03:36:16  [idag] Startar Claude Code (headless, modell sonnet, vanlig inloggning, Gmail)...
+03:37:16  [idag] Mejlet skickat och kvittofilen skriven.
+03:37:16  [idag] Claude avslutade med kod 0
+03:37:16  [idag] Mejlet till ägaren är skickat.
+03:37:16  [idag] === Nyhetsjobb: slut ===

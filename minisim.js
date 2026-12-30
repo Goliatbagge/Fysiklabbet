@@ -756,6 +756,9 @@
         '.ms-vg-varden{position:absolute;left:10px;right:10px;bottom:9px;display:flex;flex-wrap:wrap;gap:5px 8px;pointer-events:none;font:500 13.5px/1.25 ' + FONT + ';font-style:normal;color:#d9d3c8;}',
         '.ms-vg-varden span{background:rgba(10,8,12,.66);padding:4px 9px;border-radius:4px;white-space:nowrap;}',
         '.ms-vg-varden b{color:#fff6e6;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;margin-left:3px;}',
+        '.ms-vg-teck{position:absolute;left:62px;top:11px;right:62px;display:flex;flex-wrap:wrap;gap:4px 8px;pointer-events:none;font:500 13.5px/1.25 ' + FONT + ';font-style:normal;color:#e8e2d6;}.ms-vg-teck[hidden],.ms-vg-teck [hidden]{display:none;}',
+        '.ms-vg-teck>*{background:rgba(10,8,12,.72);padding:4px 9px;border-radius:4px;white-space:nowrap;font-weight:500;}.ms-vg-teck>b{color:#ffcf87;font-weight:600;}.ms-vg-teck>b.ms-vg-mot{color:#ff9d82;}.ms-vg-teck>b:empty{display:none;}',
+        '.ms-vg-teck i{display:inline-block;width:16px;height:5px;border-radius:2px;margin-right:7px;vertical-align:2px;background:#ffb545;}.ms-vg-teck .ms-vg-t2 i{background:#6cc3ff;}',
         '.ms-vg-regl{flex-wrap:nowrap;gap:8px;}.ms-vg-regl .minisim-slider-lbl{min-width:148px;}.ms-vg-regl .minisim-slider-val{min-width:54px;text-align:right;}',
         '.minisim-btn.ms-vg-steg{padding:0;width:34px;height:34px;flex:0 0 34px;font-size:19px;line-height:1;}',
         '.ms-vg-glas{gap:7px;}.ms-vg-glas .minisim-btn{padding:8px 11px;}',
@@ -777,13 +780,13 @@
                 k + ' .minisim-scene{flex:1 1 auto;width:auto;height:calc(100vh - 32px);}' + k + ' .minisim-canvas{aspect-ratio:auto;height:100%;}' +
                 k + ' .ms-vg-panel{flex:0 0 400px;max-height:calc(100vh - 32px);overflow-y:auto;}' +
                 k + ' .ms-vg-diag{grid-template-columns:1fr;gap:8px;}' + k + ' .ms-vg-regl{flex-wrap:wrap;}' + k + ' .ms-vg-regl .minisim-slider-lbl{flex:1 1 calc(100% - 90px);order:-2;}' + k + ' .ms-vg-regl .minisim-slider-val{order:-1;}' +
-                k + ' .ms-vg-panel>*{width:auto;}}' +
+                k + ' .ms-vg-panel>*{width:auto;}' + k + ' .ms-vg-etext{min-height:1.35em;}' + k + ' .ms-vg-stapel{margin-bottom:5px;}' + k + ' .ms-vg-graf{max-width:350px;}' + k + ' .ms-vg-panel{align-self:center;}' + k + ' .ms-vg-panel .minisim-btn:not(.ms-vg-steg){padding:7px 10px;}}' +
                 '@media (max-width:900px){' + k + '{justify-content:flex-start;align-items:stretch;overflow-y:auto;}' + k + ' .minisim-scene{width:100%;position:sticky;top:0;z-index:2;}' +
                 k + ' .minisim-canvas{aspect-ratio:auto;height:46vh;}' + k + ' .ms-vg-panel>*{width:auto;}}';
         }).join(''),
         '@media (min-width:1000px){.lab-pres .minisim-card.ms-vg:not(:fullscreen){display:flex;gap:18px;align-items:center;width:min(1180px,calc(100vw - 80px));max-width:none;margin-left:50%;transform:translateX(-50%);}',
         '.lab-pres .minisim-card.ms-vg:not(:fullscreen) .minisim-scene{flex:1 1 0;min-width:0;}.lab-pres .minisim-card.ms-vg:not(:fullscreen) .minisim-canvas{aspect-ratio:auto;height:min(66vh,560px);}',
-        '.lab-pres .minisim-card.ms-vg:not(:fullscreen) .ms-vg-panel{flex:0 0 470px;min-width:0;}.lab-pres .ms-vg .ms-lm-info{min-height:4.2em;}.lab-pres .ms-vg .minisim-btn{font-size:14.5px;}.lab-pres .ms-vg-regl .minisim-slider-lbl{min-width:140px;}}',
+        '.lab-pres .minisim-card.ms-vg:not(:fullscreen) .ms-vg-panel{flex:0 0 470px;min-width:0;}.lab-pres .ms-vg .ms-lm-info{min-height:4.2em;font-size:14px;line-height:1.35;}.lab-pres .minisim-card.ms-vg:not(:fullscreen) .minisim-btn:not(.ms-vg-steg){padding:8px 11px;}.lab-pres .ms-vg-not{font-size:12px;line-height:1.3;}.lab-pres .ms-vg .minisim-btn{font-size:14.5px;}.lab-pres .ms-vg-regl .minisim-slider-lbl{min-width:140px;}}',
         /* slut vinglas */
         '.minisim-card.ms-bl:fullscreen .ms-bl-svar,.minisim-card.ms-bl:-webkit-full-screen .ms-bl-svar{width:min(92vw,640px);}',
         '.minisim-card.ms-bl:fullscreen .minisim-scene,.minisim-card.ms-bl:-webkit-full-screen .minisim-scene{width:100%;}',
@@ -31446,6 +31449,16 @@
     // i sekunden, går inte att se. Den ritas därför i ultrarapid och 20
     // gånger så stor. Ljudvågen går i samma långsamma takt.
     //
+    // ULTRARAPID (knappen). Svängningen går då ännu långsammare och bara var
+    // hundrade svängning visas, så att man ser amplituden växa från förtätning
+    // till förtätning. Amplitudens tid går i samma takt: M/f sekunder per
+    // svängning i bilden. Tonens kraft är förenklad: ett tryck mot den sida av
+    // randen som är närmast högtalaren. En förtätning trycker den inåt, en
+    // förtunning (lägre tryck utanför än innanför) ger en kraft utåt. Med randens läge u = Re(z·e^{iψ}) (utåt positivt)
+    // är trycket sin ψ, så vid resonans (z reellt) är det alltid riktat åt samma
+    // håll som randens hastighet. Långt från resonans är det med rörelsen halva
+    // tiden och mot den halva tiden.
+    //
     // Längder i scenen är centimeter. Scenen är mörk, eftersom glaset och
     // ljudvågen annars inte syns.
     function buildVinglas(node, cfg) {
@@ -31455,6 +31468,8 @@
             { id: 'tjockt', namn: 'Tjockt glas', f0: 780, Q: 400, a0: 0.00015, brott: 0.25, k: 3.3, dämpt: 'Glaset klingar bara en kort stund. Dämpningen är stor.' }
         ];
         var FMIN = 400, FMAX = 900, FORST = 20, VISF = 1.15;   // VISF: svängningar per sekund i bilden
+        var ultra = false, UVIS = 0.4, UHOPP = 100;             // ultrarapid: var hundrade svängning visas
+        var fMal = FORST, fNu = FORST;                          // förstoringen av glasets rörelse
         var gi = 0, f = 440, L = 138;
         var tonPa = false, tTon = 0;
         var zr = 0, zi = 0;                      // långsam amplitud (mm)
@@ -31477,6 +31492,18 @@
             var F = Math.PI * G().f0 * a0(), d = 2 * Math.PI * (G().f0 - fx), g = 1 / tau();
             return F / Math.sqrt(g * g + d * d);
         }
+
+        // Förstoringen i ultrarapid väljs när inställningarna ändras, aldrig medan
+        // amplituden växer: annars skulle glaset se ut att krympa.
+        function valjForst() {
+            if (!ultra) { fMal = FORST; return; }
+            var m = Math.max(amp(), tonPa ? Math.min(G().brott, (Math.abs(f - G().f0) === 1 ? 1.6 : 1) * jamn(f)) : 0);
+            fMal = m > 0 && m * 500 <= 12.5 ? 500 : m * 100 <= 12.5 ? 100 : FORST;
+        }
+        // Trycket mot randen (1 = störst inåt) och randens hastighet inåt, båda
+        // i ultrarapidens fas.
+        function tryck() { return Math.sin(psi); }
+        function fartIn() { var A = amp(); return A < 1e-6 ? 0 : (zr * Math.sin(psi) + zi * Math.cos(psi)) / A; }
 
         // ── Kortet ────────────────────────────────────────────────────────
         var card = document.createElement('div');
@@ -31515,6 +31542,12 @@
             '<span>Amplitud <b class="ms-vg-am"></b></span>';
         scene.appendChild(ruta);
         var vF0 = ruta.querySelector('.ms-vg-f0'), vF = ruta.querySelector('.ms-vg-ft'), vA = ruta.querySelector('.ms-vg-am');
+        var teck = document.createElement('div');
+        teck.className = 'ms-vg-teck';
+        teck.innerHTML = '<span class="ms-vg-t1"><i></i>Ljudets tryck på glaset</span><span class="ms-vg-t2"><i></i>Randens rörelse</span><b></b>';
+        teck.hidden = true;
+        scene.appendChild(teck);
+        var tT1 = teck.querySelector('.ms-vg-t1'), tDom = teck.querySelector('b');
         card.appendChild(scene);
         msFullskarm(card, scene, 664 / 400, 0);
 
@@ -31538,8 +31571,13 @@
         var r1 = rad('ms-lm-knappar');
         var knBtn = knapp('Knacka på glaset', r1);
         var tonBtn = knapp('Spela tonen', r1, 'ms-primar');
-        var nyBtn = knapp('Nytt glas', r1);
+        var rattBtn = knapp('Rätt frekvens', r1);
+        rattBtn.title = 'Ställ in tonen på glasets egenfrekvens';
+        var ulBtn = knapp('Ultrarapid', r1);
+        ulBtn.title = 'Se hur ljudets förtätningar trycker på glaset';
+        ulBtn.setAttribute('aria-pressed', 'false');
         var vyBtn = knapp('Se uppifrån', r1);
+        var nyBtn = knapp('Nytt glas', r1);
 
         var info = document.createElement('div');
         info.className = 'minisim-info ms-brod ms-lm-info';
@@ -31588,7 +31626,11 @@
         var bIn = eBox.querySelector('.ms-vg-in'), bUt = eBox.querySelector('.ms-vg-ut'), eText = eBox.querySelector('.ms-vg-etext');
         var not = document.createElement('div');
         not.className = 'ms-vg-not';
-        not.textContent = 'Glasets rörelse är ritad 20 gånger så stor och i ultrarapid. I verkligheten svänger det hundratals gånger i sekunden. Amplituden växer och minskar i verklig tid.';
+        function notText() {
+            return ultra ? 'Bara var hundrade svängning visas. Glasets rörelse är ritad ' + fMal + ' gånger så stor, och luftens är också förstorad. Avståndet mellan två förtätningar är våglängden, ' +
+                Math.round(34300 / f) + ' cm. Kraften är förenklad: bara trycket mot sidan närmast högtalaren visas.' + (tonPa && Math.abs(f - G().f0) > 1 ? ' Insvängningen är förkortad.' : '')
+                : 'Glasets rörelse är ritad 20 gånger så stor och långsammare än i verkligheten, där det svänger hundratals gånger i sekunden. Amplituden växer och minskar i verklig tid.';
+        }
         panel.appendChild(not);
         node.appendChild(card);
 
@@ -31635,7 +31677,7 @@
                 '<text x="' + (gi === 2 ? GR.x0 + 8 : GR.x1) + '" y="' + (yb - 5) + '" text-anchor="' + (gi === 2 ? 'start' : 'end') + '" fill="#ff9d82">glaset spricker</text>';
             if (matt[gi]) {
                 s += '<line x1="' + gx(g.f0) + '" x2="' + gx(g.f0) + '" y1="' + GR.y0 + '" y2="' + (GR.y1 - 6) + '" stroke="#ffd894" stroke-dasharray="3 3"/>' +
-                    '<text x="' + (gx(g.f0) - 6) + '" y="' + (GR.y1 + 2) + '" text-anchor="end" fill="#ffd894"><tspan font-style="italic">f</tspan><tspan dy="3" font-size="10">0</tspan></text>';
+                    '<text x="' + (gx(g.f0) + (gi === 1 ? 6 : -6)) + '" y="' + (GR.y1 + 2) + '" text-anchor="' + (gi === 1 ? 'start' : 'end') + '" fill="#ffd894"><tspan font-style="italic">f</tspan><tspan dy="3" font-size="10">0</tspan></text>';
             }
             for (fx in punkter) s += '<circle cx="' + gx(+fx).toFixed(1) + '" cy="' + gy(punkter[fx]).toFixed(1) + '" r="3" fill="#7fb8ff"/>';
             if (!brustet) {
@@ -31705,11 +31747,22 @@
                     'Efter ' + tal(brustet.tid, 1) + ' s var amplituden ' + tal(g.brott, 2) + ' mm.';
             }
             if (!tonPa) {
+                if (matt[gi] && f === g.f0 && A <= 0.004) return 'Tonen är inställd på glasets egenfrekvens, ' + g.f0 + ' Hz. Spela tonen' + (ultra ? ' och se när förtätningarna når glaset.' : '. Slå på Ultrarapid om du vill se hur ljudet trycker på glaset.');
                 if (A > 0.004) return 'Fri svängning: ingen driver glaset, så det klingar med sin egenfrekvens, ' + g.f0 + ' Hz. ' + g.dämpt;
                 if (!matt[gi]) return 'Kan en ton spräcka glaset? Och vad är viktigast, att den är stark eller att den har rätt frekvens? Gissa först. Knacka sedan på glaset och lyssna.';
                 return 'Glasets egenfrekvens är ' + g.f0 + ' Hz. Vilken ton ska du spela för att glaset ska svänga så mycket som möjligt?';
             }
             var d = Math.abs(f - g.f0), J = jamn(f), klar = tTon > 3.5 * tau();
+            if (ultra && d === 0 && A <= 1.05 * J) {
+                return 'Resonans! Förtätningen trycker på just när randen är på väg inåt. När randen är på väg utåt kommer förtunningen, och då trycker luften inuti glaset den utåt. ' +
+                    (klar && J <= g.brott ? 'Lika mycket energi blir till värme, så amplituden är jämn.' : 'Amplituden växer.');
+            }
+            if (ultra && d > 6) {
+                return 'Fel frekvens: förtätningen når glaset när randen vänder. Trycket är riktat med rörelsen halva tiden och mot den halva tiden. Nästan all energi som tillförs tas tillbaka.';
+            }
+            if (ultra && d > 0) {
+                return 'Nära! Men tonen är ' + d + ' Hz fel, så förtätningarna kommer lite för ' + (f < g.f0 ? 'sent' : 'tidigt') + '. Ibland trycker de mot rörelsen, och då tillförs mindre energi än vid resonans.';
+            }
             if (d === 0) {
                 if (A > 1.05 * J) return 'Tonen är rätt, men amplituden minskar. Mer energi blir till värme än tonen tillför.';
                 if (J > g.brott) return 'Resonans! Varje knuff kommer i rätt ögonblick och tillför energi. Amplituden växer.';
@@ -31734,6 +31787,12 @@
             var tx = tonPa ? 'Stoppa tonen' : 'Spela tonen';
             if (tonBtn.textContent !== tx) tonBtn.textContent = tx;
             tonBtn.disabled = knBtn.disabled = !!brustet;
+            var nt = notText();
+            if (not.textContent !== nt) not.textContent = nt;
+            ulBtn.classList.toggle('ms-vald', ultra);
+            ulBtn.setAttribute('aria-pressed', ultra ? 'true' : 'false');
+            rattBtn.disabled = !!brustet || (matt[gi] && f === G().f0);
+            syncTeck();
             nyBtn.disabled = !brustet;
             nyBtn.classList.toggle('ms-primar', !!brustet);
             glBtn.forEach(function (b, n) { b.classList.toggle('ms-vald', n === gi); });
@@ -31757,6 +31816,20 @@
             ritaGraf();
         }
 
+        var domNu = '';
+        function syncTeck() {
+            var pa = ultra && !brustet && (tonPa || amp() > 0.0004);
+            teck.hidden = !pa;
+            if (!pa) { domNu = ''; return; }
+            tT1.hidden = !tonPa;
+            var p = tryck() * fartIn();
+            if (!tonPa) domNu = '';
+            else if (p > 0.04) domNu = 'Trycket är riktat med rörelsen';
+            else if (p < -0.04) domNu = 'Trycket är riktat mot rörelsen';
+            if (tDom.textContent !== domNu) tDom.textContent = domNu;
+            tDom.className = domNu.indexOf('mot') > 0 ? 'ms-vg-mot' : '';
+        }
+
         // ── Fysiken ───────────────────────────────────────────────────────
         var tJamn = 0;
         function fysik(dt) {
@@ -31765,6 +31838,10 @@
             // z' = (−γ + iδ)z + F. Jämviktsvärdet är zs = F/(γ − iδ).
             var n = ga * ga + d * d, sr = F * ga / n, si = F * d / n;
             var e = Math.exp(-ga * dt), c = Math.cos(d * dt), s = Math.sin(d * dt);
+            // Vid fel frekvens kortas insvängningen i ultrarapid. Svävningen skulle
+            // annars vrida fasen så mycket mellan två visade svängningar att pilen
+            // för randens rörelse pekade fel.
+            if (ultra && tonPa && Math.abs(g.f0 - f) > 1) { e = Math.exp(-ga * dt * 6); c = 1; s = 0; }
             var ar = zr - sr, ai = zi - si;
             zr = sr + e * (ar * c - ai * s);
             zi = si + e * (ar * s + ai * c);
@@ -31789,6 +31866,7 @@
         }
         function nyttGlas() {
             brustet = null; zr = zi = 0; tonPa = false; tTon = 0; Ein = Eut = 0; knack = null;
+            valjForst();
             if (tre) tre.helt();
             syncText(); syncLjud(); kick();
         }
@@ -31807,17 +31885,28 @@
         tonBtn.addEventListener('click', function () {
             vakna();
             if (tonPa && amp() > 0.004) matt[gi] = true;     // glaset klingar vidare med egenfrekvensen
-            tonPa = !tonPa; tTon = 0; tJamn = 0;
+            tonPa = !tonPa; tTon = 0; tJamn = 0; valjForst();
             syncText(); syncLjud(); kick();
         });
         nyBtn.addEventListener('click', nyttGlas);
+        rattBtn.addEventListener('click', function () {
+            matt[gi] = true; f = G().f0; tTon = 0; tJamn = 0; valjForst();
+            syncText(); syncLjud(); kick();
+        });
+        ulBtn.addEventListener('click', function () {
+            ultra = !ultra; tJamn = 0; valjForst();
+            // Uppifrån syns både högtalaren, förtätningarna och glasets rand.
+            if (ultra) vyVal = 'topp';
+            if (tre) tre.flyg();
+            syncText(); kick();
+        });
         vyBtn.addEventListener('click', function () {
             vyVal = vyVal === 'sida' ? 'topp' : 'sida';
             if (tre) tre.flyg();
             syncText(); kick();
         });
-        slF.inp.addEventListener('input', function () { f = Math.round(+slF.inp.value); tTon = 0; tJamn = 0; syncText(); syncLjud(); kick(); });
-        slL.inp.addEventListener('input', function () { L = Math.round(+slL.inp.value); punkter = {}; tJamn = 0; syncText(); syncLjud(); kick(); });
+        slF.inp.addEventListener('input', function () { f = Math.round(+slF.inp.value); tTon = 0; tJamn = 0; valjForst(); syncText(); syncLjud(); kick(); });
+        slL.inp.addEventListener('input', function () { L = Math.round(+slL.inp.value); punkter = {}; tJamn = 0; valjForst(); syncText(); syncLjud(); kick(); });
 
         // ── Loopen ────────────────────────────────────────────────────────
         var tre = null, synlig = true, igang = false, senast = 0;
@@ -31838,12 +31927,13 @@
                 knack.u += dt;
                 if (!knack.slog && knack.u >= 0.42) {
                     knack.slog = true; matt[gi] = true;
-                    zr = gi === 2 ? 0.05 : 0.12; zi = 0; psi = 0;
+                    zr = gi === 2 ? 0.05 : 0.12; zi = 0; psi = 0; valjForst();
                 }
                 if (knack.u > 1.1) knack = null;
             }
-            psi += 2 * Math.PI * VISF * dt;
-            fysik(dt);
+            psi += 2 * Math.PI * (ultra ? UVIS : VISF) * dt;
+            fNu += (fMal - fNu) * Math.min(1, dt * 5);
+            fysik(ultra ? dt * UVIS * UHOPP / (tonPa ? f : G().f0) : dt);
         }
         // Kortet är ur bild eller fliken dold: låt inte tonen ligga kvar.
         function tystna() {
@@ -31873,11 +31963,13 @@
                 if (o.L) L = o.L;
                 if (o.matt) matt[gi] = true;
                 if (o.ton != null) { tonPa = o.ton; tTon = tJamn = 0; }
+                if (o.ultra != null) ultra = o.ultra;
+                valjForst(); fNu = fMal;
                 if (o.vy) { vyVal = o.vy; if (tre) tre.flyg(true); }
                 syncText();
             },
             kor: function (tid) { for (var u = 0; u < tid - 1e-9; u += 1 / 60) { framat(1 / 60); if (tre) tre.stega(1 / 60); } if (tre) { tre.rita(1); } syncText(); },
-            lage: function () { return { A: amp(), f: f, L: L, ton: tonPa, brustet: brustet, tid: tTon, tau: tau(), jamn: jamn(f), Ein: Ein, Eut: Eut }; }
+            lage: function () { return { A: amp(), f: f, L: L, ton: tonPa, brustet: brustet, tid: tTon, tau: tau(), jamn: jamn(f), Ein: Ein, Eut: Eut, zr: zr, zi: zi, psi: psi, p: tryck(), v: fartIn(), forst: fMal }; }
         };
 
         laddaThree().then(function () {
@@ -32198,6 +32290,61 @@
                 skalV.push(vs);
             }
 
+            // ---- luften i ultrarapid ----
+            // Prickar som flyttas fram och tillbaka längs ljudets riktning. De
+            // hamnar tätt där trycket är störst: s = S·sin Φ, p ~ −ds/dr ~ cos Φ,
+            // där Φ = ψ − π/2 − k(r − D) och D är avståndet till glasets närmaste sida.
+            var DN = DIST - 3.62;
+            var luU = { psi: { value: 0 }, k: { value: 0.1 }, st: { value: 0 }, px: { value: 3 }, D: { value: DN } };
+            (function () {
+                var N = 4200, a = new Float32Array(N * 3), q;
+                for (q = 0; q < N; q++) {
+                    a[3 * q] = -4 + 62 * rnd();
+                    a[3 * q + 1] = (rnd() - 0.5) * 34;
+                    a[3 * q + 2] = 12 + 8 * rnd();
+                }
+                var g = new THREE.BufferGeometry();
+                g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+                var m = new THREE.ShaderMaterial({
+                    transparent: true, depthWrite: false, uniforms: luU,
+                    vertexShader: 'uniform float psi, k, st, px, D; varying vec4 c; void main(){' +
+                        'float r = position.x, F = psi - 1.5707963 - k * (r - D); r += 5.5 * min(1., st * 1.25) * sin(F);' +
+                        'float p = max(0., cos(F)), tat = p * p * p;' +
+                        'vec2 e = vec2(' + (-Math.cos(FI)).toFixed(5) + ',' + (-Math.sin(FI)).toFixed(5) + '), t = vec2(-e.y, e.x);' +
+                        'vec2 xz = vec2(' + HP.x.toFixed(3) + ',' + HP.z.toFixed(3) + ') + e * r + t * position.y;' +
+                        'float ut = smoothstep(1., 3.5, r) * (1. - smoothstep(D + 14., D + 24., r)) * (1. - smoothstep(10., 17., abs(position.y)));' +
+                        'ut *= smoothstep(4.7, 5.5, length(xz));' +
+                        'c = vec4(mix(vec3(.50,.58,.72), vec3(1.,.72,.34), tat), ut * st * (.34 + .66 * tat));' +
+                        'vec4 q = viewMatrix * vec4(xz.x, position.z, xz.y, 1.); gl_Position = projectionMatrix * q; gl_PointSize = px * (.8 + .75 * tat) * 60. / -q.z; }',
+                    fragmentShader: 'varying vec4 c; void main(){ float d = length(gl_PointCoord - .5); gl_FragColor = vec4(c.rgb, c.a * smoothstep(.5, .32, d)); }'
+                });
+                var o = new THREE.Points(g, m);
+                o.frustumCulled = false; o.renderOrder = 0; o.name = 'luft';
+                sc.add(o);
+                luU.o = o;
+            })();
+            // Pilarna vid randens närmaste sida: ljudets tryck och randens hastighet
+            function pil(farg) {
+                var g = new THREE.Group(), m = new THREE.MeshBasicMaterial({ color: farg, depthTest: false, transparent: true });
+                var a = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 1, 14), m), b = new THREE.Mesh(new THREE.ConeGeometry(0.78, 1.7, 20), m);
+                a.renderOrder = b.renderOrder = 12;
+                g.add(a); g.add(b); g.visible = false; sc.add(g);
+                // Pilen från r0 (cm från glasets mitt mot högtalaren), längd l med tecken: + inåt
+                g.stall = function (r0, l, sida, spets) {
+                    var L1 = Math.abs(l), rik = l > 0 ? -1 : 1;
+                    g.visible = L1 > 0.5;
+                    if (!g.visible) return;
+                    var hu = Math.min(1.7, L1 * 0.6), bas = spets && l > 0 ? r0 + L1 : r0;
+                    var ex = Math.cos(FI), ez = Math.sin(FI);
+                    g.position.set(ex * bas - ez * sida, YR + (sida > 0 ? 2.1 : 0.3), ez * bas + ex * sida);
+                    g.quaternion.setFromUnitVectors(V(0, 1, 0), V(ex * rik, 0, ez * rik));
+                    a.scale.y = L1 - hu; a.position.y = (L1 - hu) / 2;
+                    b.scale.set(Math.min(1, hu / 1.2), hu / 1.7, Math.min(1, hu / 1.2)); b.position.y = L1 - hu / 2;
+                };
+                return g;
+            }
+            var pilP = pil(0xffb545), pilV = pil(0x6cc3ff);
+
             // ---- skeden som knackar ----
             var sked = new THREE.Group();
             var silver = mat(0xd9dde2, 0.2, 0.75);
@@ -32389,7 +32536,9 @@
             var egen = { yaw: 0, pitch: 0 }, oga = V(0, 0, 0), blick = V(0, 0, 0), fas = 1, fran = null;
             function vyLage() {
                 var smal = cam.aspect < 1.3;
+                if (vyVal === 'topp' && ultra) return { o: V(smal ? -11 : -12, smal ? 88 : 72, smal ? 2 : 1.5), b: V(smal ? -11 : -12, 14, smal ? -2.6 : -2.4) };
                 if (vyVal === 'topp') return { o: V(smal ? -4 : -7, smal ? 66 : 63, 4.5), b: V(smal ? -4 : -7, 14, 0.8) };
+                if (ultra) return smal ? { o: V(13, 27, 64), b: V(-7, 14.2, 0) } : { o: V(16, 25, 54), b: V(-10, 13.6, 0) };   // plats för pilarna
                 return smal ? { o: V(13, 23, 58), b: V(-6, 10.6, 0) } : { o: V(16, 21.5, 50), b: V(-10, 10.0, 0) };
             }
             var stilla = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32452,21 +32601,27 @@
                 stegSkarvor(dt);
                 stallKamera(dt);
                 // Randens utslag: Re(z·e^{iψ}) i mm, förstorat och i cm.
-                uA.value = brustet ? 0 : (zr * Math.cos(psi) - zi * Math.sin(psi)) * FORST / 10;
+                uA.value = brustet ? 0 : (zr * Math.cos(psi) - zi * Math.sin(psi)) * fNu / 10;
                 uGlod.value = brustet ? 0 : Math.min(1, amp() / G().brott);
-                viloMat.opacity = brustet || vyVal !== 'topp' ? 0 : Math.min(0.75, amp() * 6);
-                // Ljudvågen: skalet når glaset när trycket där är som störst.
-                var mal = tonPa ? 0.14 + 0.66 * (L - 100) / 40 : 0;
+                viloMat.opacity = brustet || vyVal !== 'topp' ? 0 : Math.min(0.75, amp() * fNu * 0.3);
+                // Ljudvågen: skalet når glasets närmaste sida när trycket där är störst,
+                // och vid resonans är randen då på väg inåt med sin största fart.
+                var mal = tonPa ? (ultra ? 0.5 + 0.4 * (L - 100) / 40 : 0.14 + 0.66 * (L - 100) / 40) : 0;
                 vagSt += (mal - vagSt) * Math.min(1, dt * 8 + (dt ? 0 : 1));
-                var lam = 34300 / f, n0 = psi / (2 * Math.PI) + 0.25;   // kraften ligger en kvarts period före randens läge vid resonans
+                var lam = 34300 / f, n0 = psi / (2 * Math.PI) - 0.25;
                 skalV.forEach(function (s, k) {
-                    var r = DIST + (n0 - Math.floor(n0) + k - 2) * lam;
+                    var r = DN + (n0 - Math.floor(n0) + k - 2) * lam;
                     s.visible = vagSt > 0.004 && r > 5;
                     if (!s.visible) return;
                     s.scale.setScalar(r);
-                    s.material.uniforms.st.value = vagSt * Math.min(1, (r - 5) / 5) * Math.max(0, 1 - Math.max(0, r - DIST + 3) / 16);
+                    s.material.uniforms.st.value = vagSt * Math.min(1, (r - 5) / 5) * Math.max(0, 1 - Math.max(0, r - DN) / 16);
                 });
-                membran.position.x = tonPa || vagSt > 0.004 ? 0.75 * vagSt / 0.80 * Math.cos(psi + Math.PI / 2 + 2 * Math.PI * DIST / lam) : 0;
+                membran.position.x = tonPa || vagSt > 0.004 ? 0.75 * vagSt / 0.80 * Math.sin(psi - Math.PI / 2 + 2 * Math.PI * DN / lam) : 0;
+                luU.o.visible = ultra && vagSt > 0.004;
+                luU.psi.value = psi % (2 * Math.PI); luU.k.value = 2 * Math.PI / lam; luU.st.value = vagSt;
+                var visaP = ultra && !brustet, rr = 3.75 + uA.value;
+                pilP.stall(rr, visaP && tonPa ? 6.5 * tryck() * (0.55 + 0.45 * (L - 100) / 40) : 0, 1.15, true);
+                pilV.stall(rr, visaP && amp() > 2e-5 ? 6.5 * fartIn() * Math.min(1, 0.3 + amp() * fNu / 12) : 0, -1.15, true);
                 skedAxel.visible = !!knack;
                 if (knack) {
                     var u = knack.u, a = u < 0.42 ? 0.5 * (1 - Math.pow(u / 0.42, 2)) : 0.42 * Math.min(1, (u - 0.42) / 0.45);
@@ -32479,6 +32634,7 @@
                 var w = canvas.clientWidth || 664, h = canvas.clientHeight || 400;
                 renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
                 renderer.setSize(w, h, false);
+                luU.px.value = 0.0062 * h * renderer.getPixelRatio();
                 cam.aspect = w / h;
                 // Håll scenens bredd på smala skärmar
                 cam.fov = cam.aspect < 1.3 ? 34 : 30;

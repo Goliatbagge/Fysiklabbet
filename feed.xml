@@ -6,7 +6,16 @@
     <atom:link href="https://fysiklabbet.se/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Dagliga fysiknyheter, populärvetenskapligt skrivna på svenska — från forskningsfronten till klassrummet.</description>
     <language>sv-SE</language>
-    <lastBuildDate>Tue, 29 Dec 2026 07:18:07 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 02:00:15 GMT</lastBuildDate>
+    <item>
+      <title>Ingen enskild egenskap hos molekylen förklarar alla lukter</title>
+      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-30-luktens-fysik</link>
+      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-30-luktens-fysik</guid>
+      <pubDate>Wed, 30 Dec 2026 04:00:00 GMT</pubDate>
+      <category>Biofysik</category>
+      <description>Är det molekylens form eller hur den svänger som avgör vad näsan känner? Forskare i Brasilien har räknat fram egenskaperna hos 3 445 doftämnen och låtit datorn leta mönster. Lukten av pepparrot och körsbär hängde mest ihop med hur molekylerna svänger, mynta och fisk med formen och lök och kött med hur elektronerna är fördelade. Någon enda nyckel till luktsinnet hittade de inte.</description>
+      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-30-luktens-fysik.jpg" length="342474" type="image/jpeg"/>
+    </item>
     <item>
       <title>Lite rött ljus kan nå in i livmodern, visar en datormodell</title>
       <link>https://fysiklabbet.se/nyheter.html?id=2026-12-29-ljuset-som-nar-livmodern</link>
@@ -177,15 +186,6 @@
       <category>Kvantfysik</category>
       <description>I ett elektronmikroskop i Göttingen har forskare låtit en fri elektron passera på båda sidor om ett litet prisma samtidigt. Fotonen som elektronen sänder ut får en polarisation som beror på vilken väg elektronen tog, och mätningar visar att elektronen och fotonen blir sammanflätade. Det är första gången sammanflätning mellan en fri elektron och en foton har påvisats på det här sättet.</description>
       <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-11-elektronen-och-fotonen.jpg" length="544875" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Starkaste beläggen hittills för att myonen får sin massa av higgsfältet</title>
-      <link>https://fysiklabbet.se/nyheter.html?id=2026-12-10-higgs-och-myonerna</link>
-      <guid isPermaLink="true">https://fysiklabbet.se/nyheter.html?id=2026-12-10-higgs-och-myonerna</guid>
-      <pubDate>Thu, 10 Dec 2026 04:00:00 GMT</pubDate>
-      <category>Partikelfysik</category>
-      <description>Experimentet ATLAS vid CERN har gått igenom alla protonkrockar från LHC:s senaste mätperiod och hittat de hittills starkaste beläggen för att higgsbosonen kan sönderfalla till en myon och en antimyon. Det är ett direkt test av att även myonen, en tyngre släkting till elektronen, får sin massa av higgsfältet.</description>
-      <enclosure url="https://fysiklabbet.se/nyheter/bilder/2026-12-10-higgs-och-myonerna.jpg" length="345937" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

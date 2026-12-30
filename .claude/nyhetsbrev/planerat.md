@@ -591,3 +591,10 @@ Bocka av eller stryk punkter när de är klara och har nämnts i ett brev.
   `katalog.html?id=fy2-3.15`. Utbrutet ur avsnittet om laddade partiklar, med
   egna övningar. Kapitlets ordning och nummer är ändrade: skriv inga
   avsnittsnummer för kapitel 3, bara titlar. Bocka av här när brevet är skrivet.
+
+- **Ny simulering: spräck ett vinglas med ljud (2026-12-30).** Fysik nivå 2,
+  avsnittet Resonans, `katalog.html?id=fy2-2.6&block=vinglas`. Knacka på glaset,
+  lyssna på tonen och försök spräcka det med en högtalare på en teaterscen, i 3D.
+  Rätt frekvens är viktigare än hög ljudnivå, och ett tjockt glas håller ändå.
+  I ultrarapid syns hur ljudets förtätningar trycker på glaset i takt med svängningen.
+  Skriv "simulering", aldrig "minisimulering". Bocka av här när brevet är skrivet.

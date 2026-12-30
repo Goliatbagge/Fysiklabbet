@@ -20,6 +20,16 @@
  *
  * KÖRNING
  *   node .claude/verify-sitemap.js
+ *   node .claude/verify-sitemap.js --vanta-pa-ombygge   (bara push-kontrollen)
+ *
+ * --vanta-pa-ombygge: en datumgrindad artikel blir synlig vid midnatt utan att
+ * någon pushar, och den schemalagda körningen bygger om flödet först en stund
+ * senare. En push i det glappet gav ett rött kryss och ett mejl fast ingen
+ * gjort fel. Med flaggan blir det en varning i stället, men bara för artiklar
+ * som blivit synliga det senaste dygnet OCH redan har sin delningssida (har
+ * byggskriptet aldrig körts saknas den). Allt annat är fel som vanligt. Den
+ * schemalagda körningen ska INTE ha flaggan: den bygger om just när
+ * kontrollen fäller.
  * Körs dessutom automatiskt av .github/workflows/verifiera-sitemap.yml vid
  * varje push till main — det är det egentliga skyddsnätet.
  *
@@ -59,7 +69,26 @@ try {
   console.error('❌ Kunde inte läsa data/nyheter.js:', e.message);
   process.exit(1);
 }
-const publicerade = B.publishedOnly(artiklar);
+let publicerade = B.publishedOnly(artiklar);
+const antalPublicerade = publicerade.length;
+
+if (process.argv.includes('--vanta-pa-ombygge')) {
+  const d = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const p = (n) => String(n).padStart(2, '0');
+  const dygnSedan = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` +
+    `T${p(d.getHours())}:${p(d.getMinutes())}`;
+  const byggt = (las('feed.xml') || '') + (las('sitemap.xml') || '');
+  const vantar = new Set(publicerade.filter((a) =>
+    (a.date + 'T' + (a.time || '00:00')) > dygnSedan &&
+    !byggt.includes(`?id=${encodeURIComponent(a.id)}<`) &&
+    fs.existsSync(path.join(B.OUT_DIR, `${a.id}.html`))));
+  if (vantar.size) {
+    // Resten av kontrollen jämför mot läget strax innan artikeln blev synlig.
+    publicerade = publicerade.filter((a) => !vantar.has(a));
+    varning.push('Nyss synlig artikel som ännu inte finns i feed.xml och sitemap.xml: ' +
+      `${[...vantar].map((a) => a.id).join(', ')}. Den schemalagda körningen bygger om.`);
+  }
+}
 
 // ── 1. Är feed.xml aktuell? ───────────────────────────────────────────────
 const feedPaDisk = las('feed.xml');
@@ -241,7 +270,7 @@ if (feedPaDisk && publicerade.length) {
 // ── Rapport ───────────────────────────────────────────────────────────────
 console.log('Kontroll av feed.xml, sitemap.xml och delningssidor');
 console.log('='.repeat(60));
-console.log(`Artiklar i data/nyheter.js : ${artiklar.length} (${publicerade.length} publicerade)`);
+console.log(`Artiklar i data/nyheter.js : ${artiklar.length} (${antalPublicerade} publicerade)`);
 console.log(`Begrepp i data/begrepp.js  : ${B.loadBegrepp().length}`);
 console.log(`Teoriavsnitt (katalog.js)  : ${B.loadAvsnitt().length}`);
 console.log(`Nationella prov            : ${B.loadProv().length}`);

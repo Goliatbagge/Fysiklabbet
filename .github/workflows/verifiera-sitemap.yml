@@ -74,8 +74,11 @@ jobs:
         with:
           node-version: '20'
 
+      # Flaggan gör att en artikel som nyss passerat datumgrinden inte fäller
+      # en push som råkar komma före den schemalagda ombyggnaden. Jobbet
+      # nedan ska INTE ha den: det bygger om just när kontrollen fäller.
       - name: Kontrollera feed.xml, sitemap.xml och delningssidor
-        run: node .claude/verify-sitemap.js
+        run: node .claude/verify-sitemap.js --vanta-pa-ombygge
 
       - name: Kontrollera att nyheternas formler sätts med KaTeX
         run: node .claude/verify-nyheter-matte.js

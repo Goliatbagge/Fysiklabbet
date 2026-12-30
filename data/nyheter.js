@@ -107,6 +107,81 @@
  */
 const NYHETER_ALL = [
   {
+    id: "2026-12-31-stormen-som-bromsade-satelliten",
+    date: "2026-12-31",
+    title: "En liten satellit mätte hur solstormarna 2024 bromsade den",
+    deck: "När solen är som mest aktiv sväller jordens yttre atmosfär, och satelliterna i låga banor bromsas och sjunker. Japanska forskare har använt navigeringsdata från den lilla röntgensatelliten NinjaSat för att följa förloppet under 2024. Under årets två kraftigaste geomagnetiska stormar började satelliten sjunka snabbare inom några timmar, och det var uppvärmningen av luften kring polerna som låg bakom.",
+    category: "Rymdväder",
+    readingTime: "6 min",
+    image: "nyheter/bilder/2026-12-31-stormen-som-bromsade-satelliten.jpg",
+    imageAlt: "Norrsken i rosa, lila och gulgrönt över ett kuperat landskap på natten, med en slingrande väg och ett snöklätt berg vid horisonten. Till höger står ett lövlöst träd i siluett. Högt upp på himlen syns ett kort, rakt ljusspår från den internationella rymdstationen.",
+    imageCredit: "Foto: NASA/Bill Dunford, via NASA Scientific Visualization Studio och Wikimedia Commons (public domain). Norrskenet nära Malad City i Idaho, USA, den 11 maj 2024. Utsnitt.",
+    tags: ["rymdväder", "geomagnetisk storm", "gannonstormen", "norrsken", "termosfär", "jonosfär", "satellit", "kubsat", "ninjasat", "luftmotstånd", "omloppsbana", "mekanisk energi", "energiprincipen", "gravitation", "solen", "ultraviolett strålning", "solmaximum"],
+    sources: [
+      { name: "Phys.org: How solar radiation affects the Earth's upper atmosphere and satellite movement (29 december 2026)", url: "https://phys.org/news/2026-12-solar-affects-earth-upper-atmosphere.html" },
+      { name: "Earth, Planets and Space: studien om solens ultravioletta strålning (öppen, CC BY 4.0)", url: "https://doi.org/10.1186/s40623-026-02557-x" },
+      { name: "Scientific Reports: studien om stormarna i maj och oktober 2024 (öppen, CC BY 4.0)", url: "https://doi.org/10.1038/s41598-026-72547-2" },
+      { name: "Space.com: Geomagnetic storm named to honor space weather scientist who died suddenly in 2024", url: "https://www.space.com/stargazing/auroras/nasa-names-geomagnetic-storm-for-1st-time-honoring-a-space-weather-scientist-who-died-suddenly-in-2024" },
+      { name: "RIKEN: NinjaSat, satellitens data och uppdrag", url: "https://cosmic.riken.jp/en/ninjasat/" },
+      { name: "NASA Scientific Visualization Studio: What Happened During the Biggest Geomagnetic Storm in Over 20 Years", url: "https://svs.gsfc.nasa.gov/14835" },
+      { name: "CIRES: Minor geomagnetic storm, big impact (om förlusten av Starlinksatelliter i februari 2022)", url: "https://cires.colorado.edu/news/minor-geomagnetic-storm-big-impact-february-2022-starlink-satellite-loss" }
+    ],
+    research: {
+      citation: "H. Tanaka, T. Nakagawa, S. Nozawa, T. Tamagawa m.fl., ”Thermospheric response to solar EUV variability probed with orbital-energy decay from NinjaSat CubeSat GNSS telemetry”, Earth, Planets and Space 78, 231 (19 oktober 2026), DOI 10.1186/s40623-026-02557-x, samt H. Tanaka m.fl., ”Hour-scale response of low-Earth-orbit satellite altitude to extreme geomagnetic storms revealed by the NinjaSat CubeSat during the 2024 solar maximum”, Scientific Reports (2 oktober 2026), DOI 10.1038/s41598-026-72547-2. Båda är kollegialt granskade och öppet tillgängliga (CC BY 4.0); den andra är publicerad som antaget manus före slutredigeringen.",
+      url: "https://doi.org/10.1186/s40623-026-02557-x"
+    },
+    larare: {
+      moment: [
+        { label: "Gravitationslagen", href: "katalog.html?id=fy1-3.5" },
+        { label: "Energiprincipen", href: "katalog.html?id=fy1-4.4" },
+        { label: "Elektrisk effekt", href: "katalog.html?id=fy1-7.9" },
+        { label: "Energi och gravitation i cirkelbanor", href: "katalog.html?id=fy2-1.6" },
+        { label: "Simulering: Satellit i omloppsbana", href: "fysik2-satellitbana-app.html" }
+      ],
+      fragor: [
+        "Luftmotståndet bromsar satelliten, men ändå går den fortare när den kommit längre ned. Använd $v = \\sqrt{\\dfrac{G \\cdot M}{r}}$ och $E = \\dfrac{m \\cdot v^2}{2} - \\dfrac{G \\cdot M \\cdot m}{r}$ och förklara vad som händer med rörelseenergin, lägesenergin och den totala energin när banradien minskar.",
+        "NinjaSat förlorade typiskt omkring 800 J per kilogram och dygn. För en cirkelbana gäller $E = -\\dfrac{G \\cdot M}{2r}$ per kilogram. Hur mycket sjunker banan per dygn på 500 km höjd? Använd $G \\cdot M = 3{,}986 \\cdot 10^{14}\\ \\mathrm{m^3/s^2}$ och jordradien 6 371 km.",
+        "Dst-indexet hängde lika starkt ihop med satellitens sjunkande som PC-indexet. Varför drog forskarna ändå slutsatsen att det inte är ringströmmen som värmer luften? Vad säger det om skillnaden mellan ett samband och en orsak?"
+      ]
+    },
+    body: [
+      { type: 'p', html: 'Natten mellan den 10 och 11 maj 2024 syntes norrsken på platser där det nästan aldrig syns. Det var den kraftigaste geomagnetiska stormen sedan 2003, och den har fått namnet Gannonstormen efter den amerikanska rymdfysikern Jennifer Gannon, som dog drygt en vecka före stormen. Högt ovanför norrskenet hände samtidigt något som inte syns med blotta ögat: satelliterna i låga banor började sjunka fortare.' },
+      { type: 'p', html: 'En forskargrupp ledd av doktoranden Hayato Tanaka vid Institute of Science Tokyo har nu följt förloppet med en oväntad mätare: NinjaSat, en japansk kubsat som väger drygt 8&nbsp;kg och var byggd för att observera röntgenstrålning från bland annat neutronstjärnor. Resultaten har publicerats i två kollegialt granskade studier, i <em>Earth, Planets and Space</em> och <em>Scientific Reports</em>.' },
+
+      { type: 'h2', text: 'Luft som sväller när den värms' },
+      { type: 'p', html: 'Ovanför omkring 90&nbsp;km höjd börjar termosfären, ett lager där luften är mycket tunn men där solens extrema ultravioletta strålning värmer den till flera hundra grader, ibland över tusen. På 500&nbsp;km höjd, där NinjaSat kretsade, var luftens densitet under solmaximumet 2024 bara i storleksordningen 10<sup>−12</sup>&nbsp;kg/m³, och luften vid marken är omkring en biljon gånger tätare. Men en satellit där uppe har farten omkring 7,6&nbsp;km/s, och de få molekyler den kolliderar med bromsar den ändå.' },
+      { type: 'p', html: 'När solen är aktiv värms termosfären mer och sväller uppåt. Då når tätare luft upp till satelliternas höjd, och bromsningen blir större. År 2024 låg solen nära sitt maximum i den elvaåriga solcykeln, och under geomagnetiska stormar kan uppvärmningen öka kraftigt på bara några timmar. Hur allvarligt det kan bli visade sig i februari 2022, när SpaceX förlorade 38 av 49 nyuppskjutna Starlinksatelliter efter en ganska svag storm. Satelliterna hade just skjutits upp, och de föll ned och brann upp i atmosfären.' },
+
+      { type: 'h2', text: 'Höjden duger inte som mått' },
+      { type: 'p', html: 'NinjaSat hade en mottagare för satellitnavigering, samma sorts teknik som GPS-mottagaren i en mobiltelefon, som var tionde minut rapporterade satellitens läge och fart. Att bara följa höjden räckte inte. Banan är inte en perfekt cirkel, och jorden är tillplattad vid polerna, så höjden över jordytan svängde mellan ungefär 490 och 530&nbsp;km under varje varv på omkring 95&nbsp;minuter. Den långsamma minskningen på grund av bromsningen drunknade i de svängningarna.' },
+      { type: 'p', html: 'Forskarna räknade i stället ut satellitens mekaniska energi per kilogram, rörelseenergi plus lägesenergi: $E = \\dfrac{v^2}{2} - \\dfrac{G \\cdot M}{r}$, där $v$ är farten, $M$ jordens massa och $r$ avståndet till jordens medelpunkt. De lade också till en korrektion för att jordens utbuktning vid ekvatorn ändrar gravitationen en aning. Utan luftmotstånd är energin konstant: när satelliten stiger byts rörelseenergi mot lägesenergi, och när den sjunker byts den tillbaka. Med korrektionen blev energins svängningar under ett varv bara omkring en femtiondel så stora som med den enkla formeln. Det som fanns kvar av förändringen kom från luftmotståndet.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-31-stormen-som-bromsade-satelliten-2.jpg', alt: 'Tre diagram över varandra med tiden från 1 till 3 juli 2024 på den vågräta axeln. Överst svänger höjden regelbundet mellan cirka 490 och 530 km. I mitten svänger energin lika regelbundet mellan cirka minus 40 och plus 40 kJ per kg. Nederst varierar energin oregelbundet och bara mellan cirka minus 1 och plus 1 kJ per kg.', caption: 'NinjaSats mätningar under två dygn i juli 2024. Överst (a) höjden, som svänger mellan ungefär 490 och 530&nbsp;km under varje varv. I mitten (b) den mekaniska energin per kilogram räknad som om jorden vore ett perfekt klot, som svänger lika regelbundet. Nederst (c) energin med korrektionen för jordens utbuktning vid ekvatorn. Lägg märke till att skalan nederst bara spänner över ungefär en fyrtiondel av skalan i mitten.', credit: 'Bild: H. Tanaka m.fl., Earth, Planets and Space 78, 231 (2026), CC BY 4.0. Figur 1.' },
+      { type: 'p', html: 'Under perioden april till november 2024 förlorade satelliten typiskt omkring 800&nbsp;J per kilogram och dygn. Det låter lite i förhållande till banans hela energi, omkring −29&nbsp;MJ per kilogram, men räcker för att banan ska sjunka knappt 200&nbsp;meter per dygn. Mellan stormarna i maj och oktober sjönk satellitens medelhöjd från 503,5 till 474,3&nbsp;km.' },
+      { type: 'p', html: 'Det märkliga är att bromsningen gör satelliten snabbare. I en cirkelbana är farten $v = \\sqrt{\\dfrac{G \\cdot M}{r}}$, så en lägre bana betyder högre fart. När satelliten sjunker minskar lägesenergin dubbelt så mycket som rörelseenergin ökar, och skillnaden blir värme i luften och i satelliten.' },
+      { type: 'p', html: 'För att kontrollera metoden jämförde forskarna med luftens täthet uppmätt av tre andra satelliter, Swarm&nbsp;A, Swarm&nbsp;B och GRACE-FO, som flyger på liknande höjd. Kurvorna följde varandra väl. Energiförlusten följde också solens extrema ultravioletta strålning, med en fördröjning på ungefär ett till tre dygn.' },
+      { type: 'image', src: 'nyheter/bilder/2026-12-31-stormen-som-bromsade-satelliten-3.jpg', alt: 'Ett linjediagram från april till december 2024 med fyra kurvor i rött, blått, orange och grönt som följer varandra. Alla har en hög, smal topp vid en streckad linje märkt Gannon storm i mitten av maj och flera toppar i oktober och november.', caption: 'Hur fort NinjaSat förlorade energi varje dygn (rött) jämfört med luftens täthet uppmätt av satelliterna Swarm&nbsp;A, Swarm&nbsp;B och GRACE-FO (övriga färger), april till november 2024. Varje kurva är delad med sitt eget medianvärde. Den streckade linjen i maj markerar Gannonstormen. Linjerna i oktober (Y&amp;S) markerar dagar med förhöjd täthet som en annan studie har hittat i Starlinksatelliternas banor.', credit: 'Bild: H. Tanaka m.fl., Earth, Planets and Space 78, 231 (2026), CC BY 4.0. Övre delen av figur 2, delbildsbokstaven borttagen.' },
+
+      { type: 'h2', text: 'Stormen märktes inom timmar' },
+      { type: 'p', html: 'Den andra studien handlar om årets två största stormar, som började den 10 maj och den 10 oktober 2024. Inom två dygn hade NinjaSat sjunkit 0,25&nbsp;km (maj) respektive 0,29&nbsp;km (oktober) mer än den annars skulle ha gjort. Den extra bromsningen gick inte att förklara med solens ultravioletta strålning.' },
+      { type: 'p', html: 'Forskarna jämförde satellitens sjunkande med olika mått på stormen. Bäst stämde det så kallade PC-indexet, som mäter hur mycket energi från solvinden som strömmar in i jonosfären över polområdena. Där uppe, på omkring 110 till 130&nbsp;km höjd, flyter starka elektriska strömmar som värmer luften, på samma sätt som en ström värmer en ledare med resistans. PC-indexet steg samtidigt med eller upp till omkring tre timmar före satellitens snabbare sjunkande. Den uppvärmda luften behöver alltså några timmar för att svälla upp till 500&nbsp;km höjd och sprida sig.' },
+      { type: 'p', html: 'Uppvärmningen var stor. Enligt forskarnas beräkning var effekten över ena halvklotet som mest omkring 1&nbsp;320&nbsp;gigawatt i maj och 1&nbsp;760&nbsp;gigawatt i oktober. Det är två och en halv till tre gånger mer än den uppvärmning som solens ultravioletta strålning stod för samtidigt, och mer än tio gånger mer än under lugna förhållanden.' },
+      { type: 'p', html: 'Ett annat vanligt mått, Dst-indexet, hängde lika starkt ihop med satellitens sjunkande. Men det mäter en ström av laddade partiklar som kretsar kring jorden flera jordradier ut, och det nådde sitt största utslag omkring tre timmar efter att satelliten börjat sjunka snabbare. Något som kommer efter kan inte vara orsaken. Forskarnas tolkning är att båda styrs av samma störning i solvinden.' },
+      { type: 'p', html: 'Den japanska röntgensatelliten XRISM, som går lite högre upp och i en bana som aldrig kommer längre från ekvatorn än 31 breddgrader, bromsades också i maj men inte märkbart i oktober. Stormarna var ungefär lika kraftiga när de var som starkast, men i oktober var strömmarna kring polerna riktigt starka under bara hälften så lång tid, 10 timmar mot 20 i maj. Forskarna tror att den uppvärmda luften då inte hann sprida sig mot ekvatorn.' },
+
+      { type: 'h2', text: 'Några timmars varsel' },
+      { type: 'p', html: 'De modeller som i dag används för att beräkna luftmotståndet bygger på mått på stormen som uppdateras var tredje timme eller som släpar efter, och de underskattar ofta tätheten under stora stormar. PC-indexet finns tillgängligt varje minut. Enligt forskarna skulle det kunna ge upp till omkring tre timmars varsel innan satelliterna börjar sjunka snabbare, vilket är viktigt när tusentals satelliter ska undvika att krocka.' },
+      { type: 'p', html: 'Resultaten bygger på en enda satellit och två stormar, och forskarna påpekar själva att höjden och avståndet från ekvatorn inte går att skilja åt med bara NinjaSat och XRISM. Fördröjningen efter solens strålning är också osäker: den ligger någonstans mellan några timmar och omkring fyra dygn. Men studierna visar att data som många satelliter redan skickar ned kan användas för att följa rymdvädret.' },
+      { type: 'quote', html: 'NinjaSat byggdes inte som en rymdvädersatellit. Men vi upptäckte att data från navigeringsmottagaren, som satt där för att bestämma satellitens läge och bana, också kunde visa hur termosfären varierar.', cite: 'Hayato Tanaka, Institute of Science Tokyo (översatt, förkortat)' },
+      { type: 'p', html: 'NinjaSat själv klarade sig inte undan luftmotståndet. Efter att ha observerat 32 röntgenkällor kom den sista kontakten med satelliten den 17 september 2025, och sedan brann den upp i atmosfären.' },
+
+      { type: 'fact', title: 'Visste du?', items: [
+        'På 500&nbsp;km höjd är avståndet till jordens medelpunkt omkring 6&nbsp;870&nbsp;km. Farten i en cirkelbana blir då $v = \\sqrt{\\dfrac{G \\cdot M}{r}} \\approx 7{,}6\\ \\mathrm{km/s}$, och ett varv tar ungefär 95&nbsp;minuter.',
+        'Den totala energin per kilogram i en cirkelbana är $E = -\\dfrac{G \\cdot M}{2r} \\approx -29\\ \\mathrm{MJ/kg}$. Att den är negativ betyder att satelliten är bunden till jorden. När den förlorar energi blir $E$ mer negativ och banan mindre.',
+        'Norrskenet lyser främst på 100 till 300&nbsp;km höjd, alltså i samma lager av atmosfären som bromsar satelliterna.'
+      ] }
+    ]
+  },
+  {
     id: "2026-12-30-luktens-fysik",
     date: "2026-12-30",
     title: "Ingen enskild egenskap hos molekylen förklarar alla lukter",

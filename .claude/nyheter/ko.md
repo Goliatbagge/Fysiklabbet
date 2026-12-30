@@ -15,6 +15,12 @@ Format per post:
 - **Matematisk modell förklarar varför en katt kan spinna länge (Blyuss och Kyrychko)** **[BREVTEASER]** (nominerad 2026-12-27 när friktionen i glas löstes in 2026-12-28: varför en katt kan spinna så länge och så jämnt går att säga i en mening och lockar en 16-åring) — biofysik/svängningar, självsvängande stämband. K. B. Blyuss och Y. N. Kyrychko, ”Mathematical model of cat purring”, Phys. Rev. E (22 december 2026), DOI 10.1103/37y1-ms8v, öppen CC BY 4.0 enligt Crossref (fulltexten ej läst än). OBS biofysik/biomekanik senast 2026-12-17. Källa: https://phys.org/news/2026-12-cat-purring-math.html
   (tillagd 2026-12-23)
 
+- **Dubbelhopen i Perseus är inte ett bundet par: NGC 869 och NGC 884 är lika gamla men glider isär (Zahra Al m.fl., Istanbuls universitet)** — astronomi/gravitation, bunden eller obunden (flykthastighet), synlig med blotta ögat i vinterhimlen; 12 ± 1 miljoner år, 2,29 kpc, 6 409 och 4 547 solmassor, avståndet ökar med mer än 1 kpc på 100 miljoner år. MNRAS (2026), DOI 10.1093/mnras/stag2280, ”Revisiting the Double Cluster in Perseus: are NGC 869 and NGC 884 a true binary system?”, MNRAS är öppen; originalet ej läst än. OBS astronomi 2026-12-12, 12-18, 12-23. Källa (Phys.org 2026-12-28): https://phys.org/news/2026-12-cluster-perseus-isnt-true-binary.html
+  (tillagd 2026-12-30)
+
+- **Skiktad supraledare Ba6Ta11S28 tål över 40 tesla, mer än åtta gånger Paulgränsen (Jian Wang, Pekinguniversitetet)** — supraledning, elektronpar med rörelsemängd skild från noll. Junfa Lin m.fl., ”Exceedingly Large In-Plane Critical Field of Finite-Momentum Pairing State in Bulk Superlattices”, Phys. Rev. Lett. (2026), DOI 10.1103/qtf9-lpgg; originalet ej läst (leta arXiv). OBS supraledning 2026-12-19. Källa (Phys.org 2026-12-29): https://phys.org/news/2026-12-layered-superconductor-extreme-magnetic-fields.html
+  (tillagd 2026-12-30)
+
 - **Fotoner från en enda kalciumjon mäter hur stabilt magnetfältet är i en supraledande magnet utan flytande helium (Phys.org 2026-12-29)** — metrologi/jonfällor; originalet ej kontrollerat. Källa: https://phys.org/news/2026-12-stability-liquid-helium-free-superconducting.html
   (tillagd 2026-12-29)
 

@@ -63,6 +63,42 @@
 // namnet, och webbläsaren avbryter med "Identifier has already been declared".
 window.BEGREPP = [
   {
+    id: 'termosfar',
+    term: 'Termosfär',
+    former: ['termosfär', 'termosfären', 'termosfärer', 'termosfärerna'],
+    kort: 'Lagret av jordens atmosfär från ungefär 90 km höjd och flera hundra kilometer uppåt. Luften är extremt tunn, men solens ultravioletta strålning värmer den till flera hundra grader och ibland över tusen.',
+    relaterade: ['jonosfar', 'rymdvader', 'kubsat'],
+    body: [
+      { type: 'p', html: 'Atmosfären delas in i lager efter hur temperaturen ändras med höjden. Längst ned ligger troposfären, där vädret finns, och ovanför den stratosfären och mesosfären. Vid ungefär 90&nbsp;km höjd börjar termosfären, och där stiger temperaturen kraftigt uppåt. Ordet kommer av grekiskans <em>thermos</em>, varm.' },
+      { type: 'p', html: 'Värmen kommer från solens extrema ultravioletta strålning. Den har så kort våglängd, och därmed så hög fotonenergi, att den absorberas av de få molekyler som finns där uppe och kan slå loss elektroner från dem. Energin hamnar till slut som rörelseenergi hos molekylerna, som då rör sig fort, och det är just det temperatur betyder. Luften är ändå så tunn att den inte skulle kännas varm: på 500&nbsp;km höjd är densiteten bara mellan ungefär 10<sup>−13</sup> och 10<sup>−12</sup>&nbsp;kilogram per kubikmeter, beroende på hur aktiv solen är, och luften vid marken är mer än en biljon gånger tätare. Det är som att stå bredvid en enstaka het gnista: den är het, men det finns för lite av den för att värma dig.' },
+      { type: 'p', html: 'Den internationella rymdstationen och tusentals andra satelliter kretsar inne i termosfären. När solen är aktiv, eller under en geomagnetisk storm, värms termosfären mer och sväller uppåt, ungefär som luften i en ballong som värms. Då når tätare luft upp till satelliternas höjd, de bromsas mer och sjunker fortare. Därför måste satelliter i låga banor då och då lyftas med raketmotorer, och därför faller utrangerade satelliter till slut ned och brinner upp.' }
+    ]
+  },
+  {
+    id: 'jonosfar',
+    term: 'Jonosfär',
+    former: ['jonosfär', 'jonosfären', 'jonosfärer', 'jonosfärerna'],
+    kort: 'Den del av den övre atmosfären, från ungefär 60 km höjd och uppåt, där solens strålning slagit loss elektroner från atomer och molekyler. Gasen blir då elektriskt ledande och kan bära strömmar och reflektera radiovågor.',
+    relaterade: ['termosfar', 'rymdvader', 'plasma'],
+    body: [
+      { type: 'p', html: 'När solens ultravioletta strålning och röntgenstrålning träffar atomer och molekyler högt upp i atmosfären kan den slå loss elektroner. Kvar blir positiva joner och fria elektroner. Den del av atmosfären där det finns gott om sådana laddade partiklar kallas jonosfären. Den överlappar till stor del termosfären.' },
+      { type: 'p', html: 'Eftersom laddningarna kan röra sig fritt leder jonosfären elektrisk ström. Kring polerna, där jordens magnetfält leder in partiklar och energi från solvinden, kan strömmarna under en geomagnetisk storm bli mycket starka. Strömmarna värmer luften på samma sätt som en ström värmer en ledare med resistans, och det är också där norrskenet lyser.' },
+      { type: 'p', html: 'Jonosfären påverkar radiotrafik och satellitnavigering. Kortvågsradio kan studsa mot den och nå runt jordklotet, medan signalerna från navigeringssatelliter fördröjs en aning när de passerar den. Under stormar ändras jonosfären snabbt, och då kan positionsbestämningen med satellitnavigering bli sämre.' }
+    ]
+  },
+  {
+    id: 'kubsat',
+    term: 'Kubsat',
+    former: ['kubsat', 'kubsaten', 'kubsater', 'kubsaterna', 'cubesat'],
+    kort: 'En liten satellit byggd av standardiserade kuber som är 10 cm i sida och väger högst ett par kilo var. Kubsater är billiga att bygga och skjuta upp, och används av universitet, skolor och forskare.',
+    relaterade: ['termosfar'],
+    body: [
+      { type: 'p', html: 'En kubsat, på engelska <em>CubeSat</em>, byggs av enheter som kallas U. En enhet är en kub med sidan 10&nbsp;cm, alltså lika stor som en literförpackning. En satellit av storleken 6U består av sex sådana enheter och är ungefär lika stor som en portfölj.' },
+      { type: 'p', html: 'Standardmåtten gör att kubsater kan skjutas upp i färdiga behållare tillsammans med en större last, och de behöver inte en egen raket. Därför kostar de en bråkdel av en vanlig satellit. Standarden togs fram 1999 vid universitet i Kalifornien för att studenter skulle kunna bygga egna satelliter, och i dag har tusentals skjutits upp.' },
+      { type: 'p', html: 'De flesta kubsater kretsar på några hundra kilometers höjd, där luften är tunn men inte obefintlig. Luftmotståndet bromsar dem sakta, och efter några månader eller år faller de ned och brinner upp i atmosfären. Det gör att de inte blir kvar som rymdskrot.' }
+    ]
+  },
+  {
     id: 'monte-carlo-simulering',
     term: 'Monte Carlo-simulering',
     former: ['monte carlo-simulering', 'monte carlo-simuleringen', 'monte carlo-simuleringar', 'monte carlo-simuleringarna', 'monte carlo-metoden', 'monte carlo-metod'],

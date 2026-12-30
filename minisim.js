@@ -57,6 +57,7 @@
  *           fasvag (fy2-2.7: en våg med partiklar i fas och i motfas),
  *           vagstallning (fy2-2.7: en puls vandrar nedåt i en hängande vågställning),
  *           ljudmaterial (fy2-2.10: en klocka vid en fyr hörs genom stål, vatten och luft, 3D),
+ *           vinglas (fy2-2.6: knacka på ett vinglas, spela en ton och spräck det med resonans, 3D),
  *           vagtank (fy2-2.13: vågfronter bryts vid gränsen mellan djupt och grunt vatten, åt båda hållen)
  *           vagbotten (fy2-2.13: vattnets banor från djupt till grunt vatten, varför vågen saktar in)
  *           udde (fy2-2.13: vågor böjs mot en udde, energin samlas där och sprids ut i bukterna)
@@ -750,6 +751,40 @@
         '.ms-lm-regl .minisim-slider-row{flex-basis:100%;flex-wrap:nowrap;}.ms-lm-regl .minisim-slider{flex:1 1 0;width:0;min-width:0;}.ms-lm-regl .minisim-slider-val{min-width:0;white-space:nowrap;}',
         '.minisim-card.ms-lm:fullscreen{justify-content:flex-start;overflow-y:auto;}.minisim-card.ms-lm:fullscreen .minisim-scene{width:100%;}.minisim-card.ms-lm:fullscreen .minisim-canvas{aspect-ratio:auto;height:44vh;}}',
         '.minisim-card.ms-lm:fullscreen .minisim-info{width:min(92vw,760px);}.minisim-card.ms-lm:fullscreen .minisim-controls{width:min(92vw,760px);}',
+        /* vinglas (fy2-2.6) */
+        '.ms-vg .minisim-canvas{aspect-ratio:664/400;height:auto;}',
+        '.ms-vg-varden{position:absolute;left:10px;right:10px;bottom:9px;display:flex;flex-wrap:wrap;gap:5px 8px;pointer-events:none;font:500 13.5px/1.25 ' + FONT + ';font-style:normal;color:#d9d3c8;}',
+        '.ms-vg-varden span{background:rgba(10,8,12,.66);padding:4px 9px;border-radius:4px;white-space:nowrap;}',
+        '.ms-vg-varden b{color:#fff6e6;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;margin-left:3px;}',
+        '.ms-vg-regl{flex-wrap:nowrap;gap:8px;}.ms-vg-regl .minisim-slider-lbl{min-width:148px;}.ms-vg-regl .minisim-slider-val{min-width:54px;text-align:right;}',
+        '.minisim-btn.ms-vg-steg{padding:0;width:34px;height:34px;flex:0 0 34px;font-size:19px;line-height:1;}',
+        '.ms-vg-glas{gap:7px;}.ms-vg-glas .minisim-btn{padding:8px 11px;}',
+        '.ms-vg .ms-lm-info{margin-top:10px;font-size:14.5px;color:#d5dae4;min-height:4.1em;font-family:' + FONT + ';font-style:normal;}',
+        '.ms-vg-diag{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;align-items:center;margin-top:6px;font-family:' + FONT + ';font-style:normal;color:#c3cad8;}',
+        '.ms-vg-rub{font-weight:600;font-size:14px;color:#e6eaf2;margin-bottom:8px;}',
+        '.ms-vg-stapel{font-size:13.5px;margin-bottom:9px;line-height:1.3;}',
+        /* nollan ligger 16 % in, så att en negativ stapel (energi tas bort) syns */
+        '.ms-vg-stapel i{position:relative;display:block;height:13px;margin-top:3px;border-radius:3px;background:linear-gradient(90deg,transparent 16%,#6b7486 16%,#6b7486 calc(16% + 1px),transparent calc(16% + 1px)),#1c222e;overflow:hidden;}',
+        '.ms-vg-stapel b{position:absolute;top:0;bottom:0;width:0;left:16%;}.ms-vg-in{background:#ffb545;}.ms-vg-ut{background:#ff7a59;}',
+        '.ms-vg-etext{font-size:13.5px;line-height:1.35;min-height:2.7em;color:#d5dae4;}',
+        '.ms-vg-not{font:400 12.5px/1.4 ' + FONT + ';font-style:normal;color:#8a93a5;margin-top:8px;}',
+        '@media (max-width:600px){.ms-vg .minisim-canvas{aspect-ratio:1/1;}.ms-vg-varden{position:static;display:block;font-size:13.5px;margin-top:7px;}.ms-vg-varden span{display:flex;justify-content:space-between;padding:1px 0;background:none;}.ms-vg-varden b{font-size:14.5px;}',
+        '.ms-vg-regl{flex-wrap:wrap;gap:6px 8px;}.ms-vg-regl .minisim-slider-lbl{flex:1 1 calc(100% - 90px);min-width:0;order:-2;}.ms-vg-regl .minisim-slider-val{order:-1;}.ms-vg-steg.minisim-btn{width:42px;height:40px;flex-basis:42px;}',
+        '.ms-vg-glas{display:grid;grid-template-columns:1fr 1.25fr 1fr;}.ms-vg-glas .minisim-btn{padding:10px 3px;font-size:13px;}.ms-vg-diag{grid-template-columns:1fr;gap:10px;}.ms-vg .ms-lm-info{min-height:5.6em;}}',
+        ['fullscreen', '-webkit-full-screen'].map(function (fs) {
+            var k = '.minisim-card.ms-vg.ms-svgfs:' + fs;
+            return '@media (min-width:901px){' + k + '{flex-direction:row;align-items:center;justify-content:center;gap:22px;padding:16px;}' +
+                k + ' .minisim-scene{flex:1 1 auto;width:auto;height:calc(100vh - 32px);}' + k + ' .minisim-canvas{aspect-ratio:auto;height:100%;}' +
+                k + ' .ms-vg-panel{flex:0 0 400px;max-height:calc(100vh - 32px);overflow-y:auto;}' +
+                k + ' .ms-vg-diag{grid-template-columns:1fr;gap:8px;}' + k + ' .ms-vg-regl{flex-wrap:wrap;}' + k + ' .ms-vg-regl .minisim-slider-lbl{flex:1 1 calc(100% - 90px);order:-2;}' + k + ' .ms-vg-regl .minisim-slider-val{order:-1;}' +
+                k + ' .ms-vg-panel>*{width:auto;}}' +
+                '@media (max-width:900px){' + k + '{justify-content:flex-start;align-items:stretch;overflow-y:auto;}' + k + ' .minisim-scene{width:100%;position:sticky;top:0;z-index:2;}' +
+                k + ' .minisim-canvas{aspect-ratio:auto;height:46vh;}' + k + ' .ms-vg-panel>*{width:auto;}}';
+        }).join(''),
+        '@media (min-width:1000px){.lab-pres .minisim-card.ms-vg:not(:fullscreen){display:flex;gap:18px;align-items:center;width:min(1180px,calc(100vw - 80px));max-width:none;margin-left:50%;transform:translateX(-50%);}',
+        '.lab-pres .minisim-card.ms-vg:not(:fullscreen) .minisim-scene{flex:1 1 0;min-width:0;}.lab-pres .minisim-card.ms-vg:not(:fullscreen) .minisim-canvas{aspect-ratio:auto;height:min(66vh,560px);}',
+        '.lab-pres .minisim-card.ms-vg:not(:fullscreen) .ms-vg-panel{flex:0 0 470px;min-width:0;}.lab-pres .ms-vg .ms-lm-info{min-height:4.2em;}.lab-pres .ms-vg .minisim-btn{font-size:14.5px;}.lab-pres .ms-vg-regl .minisim-slider-lbl{min-width:140px;}}',
+        /* slut vinglas */
         '.minisim-card.ms-bl:fullscreen .ms-bl-svar,.minisim-card.ms-bl:-webkit-full-screen .ms-bl-svar{width:min(92vw,640px);}',
         '.minisim-card.ms-bl:fullscreen .minisim-scene,.minisim-card.ms-bl:-webkit-full-screen .minisim-scene{width:100%;}',
         '.lab-minisim p{margin:0;}'
@@ -31387,6 +31422,1080 @@
         }
     }
 
+    // ══════════════════════════════════════════════════════════════════════
+    //  typ: vinglas (fy2-2.6: resonans i ett vinglas på en teaterscen)
+    // ══════════════════════════════════════════════════════════════════════
+    // Tre steg som följer genomgången: knacka på glaset (fri svängning, då mäts
+    // egenfrekvensen), spela en ton (tvungen svängning) och hitta tonen som får
+    // glaset att spricka (resonans). Tre glas visar vad dämpningen betyder.
+    //
+    // FYSIKEN. Glasets rand svänger i sin lägsta böjningsmod (cos 2θ): cirkeln
+    // blir omväxlande avlång åt två håll. Moden räknas som en dämpad
+    // harmonisk oscillator med egenfrekvensen f0 och godhetstalet Q. Med den
+    // långsamma komplexa amplituden z (mm) gäller nära resonans
+    //     z' = −z/τ + i·2π(f0 − f)·z + F,   τ = Q/(π·f0),   F = π·f0·a0,
+    // där a0 är utslaget som samma tryck skulle ge om det verkade konstant.
+    // Lösningen stegas exakt, så tidssteget spelar ingen roll. Vid resonans blir
+    // amplituden Q·a0. Storlekarna är rimliga värden, inte mätdata:
+    // a0 ≈ 0,5 µm vid 140 dB för ett tunt kristallglas (böjstyvhet hos en ring
+    // med radien 4 cm och väggen 1 mm), och brottet sker vid 0,5 mm, vilket ger
+    // en böjspänning på ungefär 30 MPa. Vattnet sänker f0 eftersom det svänger
+    // med: (f0/f)² = 1 + α(d/H)⁴ med α ≈ 3 (French, Am. J. Phys. 1983).
+    //
+    // Amplituden växer och avtar i VERKLIG tid. Själva svängningen, 500 gånger
+    // i sekunden, går inte att se. Den ritas därför i ultrarapid och 20
+    // gånger så stor. Ljudvågen går i samma långsamma takt.
+    //
+    // Längder i scenen är centimeter. Scenen är mörk, eftersom glaset och
+    // ljudvågen annars inte syns.
+    function buildVinglas(node, cfg) {
+        var GLAS = [
+            { id: 'tunt', namn: 'Tunt glas', f0: 560, Q: 1500, a0: 0.00050, brott: 0.50, k: 1, dämpt: 'Glaset klingar länge. Dämpningen är liten.' },
+            { id: 'vatten', namn: 'Glas med vatten', f0: 450, Q: 1200, a0: 0.00055, brott: 0.50, k: 0.91, dämpt: 'Vattnet svänger med glaset, så tonen är lägre än i det tomma glaset.' },
+            { id: 'tjockt', namn: 'Tjockt glas', f0: 780, Q: 400, a0: 0.00015, brott: 0.25, k: 3.3, dämpt: 'Glaset klingar bara en kort stund. Dämpningen är stor.' }
+        ];
+        var FMIN = 400, FMAX = 900, FORST = 20, VISF = 1.15;   // VISF: svängningar per sekund i bilden
+        var gi = 0, f = 440, L = 138;
+        var tonPa = false, tTon = 0;
+        var zr = 0, zi = 0;                      // långsam amplitud (mm)
+        var psi = 0;                             // tonens fas i ultrarapid
+        var matt = [false, false, false];        // egenfrekvensen uppmätt?
+        var brustet = null;                      // { t, f, L, tid }
+        var punkter = {};                        // uppmätta punkter i diagrammet: f → A
+        var Ein = 0, Eut = 0;                    // energi per svängning, utjämnad
+        var vyVal = 'sida';
+        var knack = null;                        // skedens rörelse
+        var FONT_C = 'Poppins, system-ui, sans-serif';
+
+        function G() { return GLAS[gi]; }
+        function tau() { return G().Q / (Math.PI * G().f0); }
+        function a0() { return G().a0 * Math.pow(10, (L - 140) / 20); }
+        function amp() { return Math.sqrt(zr * zr + zi * zi); }
+        function tal(v, d) { return msTal(v, d); }
+        // Amplituden när svängningen blivit jämn (mm)
+        function jamn(fx) {
+            var F = Math.PI * G().f0 * a0(), d = 2 * Math.PI * (G().f0 - fx), g = 1 / tau();
+            return F / Math.sqrt(g * g + d * d);
+        }
+
+        // ── Kortet ────────────────────────────────────────────────────────
+        var card = document.createElement('div');
+        card.className = 'minisim-card ms-bred ms-lm ms-vg';
+        if (cfg.titel) {
+            var tt = document.createElement('div');
+            tt.className = 'minisim-title';
+            tt.textContent = cfg.titel;
+            card.appendChild(tt);
+        }
+        var scene = document.createElement('div');
+        scene.className = 'minisim-scene';
+        var canvas = document.createElement('canvas');
+        canvas.className = 'minisim-canvas';
+        canvas.style.touchAction = 'pan-y';
+        canvas.style.cursor = 'grab';
+        canvas.setAttribute('role', 'img');
+        canvas.setAttribute('aria-label',
+            'Ett vinglas står på ett bord på en teaterscen, framför en högtalare. När tonen har samma frekvens som glasets egenfrekvens ' +
+            'svänger glasets rand så mycket att glaset spricker. Med en annan ton händer nästan ingenting.');
+        scene.appendChild(canvas);
+        var SND = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+            'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/>';
+        var SND_PA = SND + '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+        var SND_AV = SND + '<line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>';
+        var sndBtn = document.createElement('button');
+        sndBtn.type = 'button';
+        sndBtn.className = 'minisim-sndbtn';
+        sndBtn.setAttribute('aria-label', 'Ljud på/av');
+        sndBtn.innerHTML = SND_PA;
+        sndBtn.title = 'Stäng av ljudet';
+        scene.appendChild(sndBtn);
+        var ruta = document.createElement('div');
+        ruta.className = 'ms-vg-varden';
+        ruta.innerHTML = '<span>Glasets egenfrekvens <b class="ms-vg-f0"></b></span><span>Tonens frekvens <b class="ms-vg-ft"></b></span>' +
+            '<span>Amplitud <b class="ms-vg-am"></b></span>';
+        scene.appendChild(ruta);
+        var vF0 = ruta.querySelector('.ms-vg-f0'), vF = ruta.querySelector('.ms-vg-ft'), vA = ruta.querySelector('.ms-vg-am');
+        card.appendChild(scene);
+        msFullskarm(card, scene, 664 / 400, 0);
+
+        var panel = document.createElement('div');
+        panel.className = 'ms-vg-panel';
+        card.appendChild(panel);
+        function rad(cls) {
+            var d = document.createElement('div');
+            d.className = 'minisim-controls' + (cls ? ' ' + cls : '');
+            panel.appendChild(d);
+            return d;
+        }
+        function knapp(text, plats, cls) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'minisim-btn' + (cls ? ' ' + cls : '');
+            b.textContent = text;
+            plats.appendChild(b);
+            return b;
+        }
+        var r1 = rad('ms-lm-knappar');
+        var knBtn = knapp('Knacka på glaset', r1);
+        var tonBtn = knapp('Spela tonen', r1, 'ms-primar');
+        var nyBtn = knapp('Nytt glas', r1);
+        var vyBtn = knapp('Se uppifrån', r1);
+
+        var info = document.createElement('div');
+        info.className = 'minisim-info ms-brod ms-lm-info';
+        info.setAttribute('aria-live', 'polite');
+        panel.appendChild(info);
+
+        function reglage(etik, min, max, val, aria) {
+            var d = document.createElement('div');
+            d.className = 'minisim-slider-row ms-vg-regl';
+            d.innerHTML = '<span class="minisim-slider-lbl">' + etik + '</span>' +
+                '<button type="button" class="minisim-btn ms-vg-steg" aria-label="Minska">\u2212</button>' +
+                '<input type="range" class="minisim-slider" min="' + min + '" max="' + max + '" step="1" value="' + val + '" aria-label="' + aria + '">' +
+                '<button type="button" class="minisim-btn ms-vg-steg" aria-label="Öka">+</button>' +
+                '<span class="minisim-slider-val"></span>';
+            panel.appendChild(d);
+            var inp = d.querySelector('input'), b = d.querySelectorAll('button');
+            function hopp(s) {
+                inp.value = String(parseFloat(inp.value) + s);
+                inp.dispatchEvent(new Event('input'));
+            }
+            b[0].addEventListener('click', function () { hopp(-1); });
+            b[1].addEventListener('click', function () { hopp(1); });
+            return { inp: inp, val: d.querySelector('.minisim-slider-val') };
+        }
+        var slF = reglage('Tonens frekvens <em>f</em>', FMIN, FMAX, f, 'Tonens frekvens i hertz');
+        var slL = reglage('Ljudnivå vid glaset', 100, 140, L, 'Ljudnivån vid glaset i decibel');
+
+        var r3 = rad('ms-vg-glas');
+        var glBtn = GLAS.map(function (g, n) {
+            var b = knapp(g.namn, r3);
+            b.addEventListener('click', function () { bytGlas(n); });
+            return b;
+        });
+
+
+        var diag = document.createElement('div');
+        diag.className = 'ms-vg-diag';
+        panel.appendChild(diag);
+        var gBox = document.createElement('div'), eBox = document.createElement('div');
+        gBox.className = 'ms-vg-graf'; eBox.className = 'ms-vg-energi';
+        diag.appendChild(gBox); diag.appendChild(eBox);
+        eBox.innerHTML = '<div class="ms-vg-rub">Energi i varje svängning</div>' +
+            '<div class="ms-vg-stapel"><span>Tonen tillför</span><i><b class="ms-vg-in"></b></i></div>' +
+            '<div class="ms-vg-stapel"><span>Blir till värme</span><i><b class="ms-vg-ut"></b></i></div>' +
+            '<div class="ms-vg-etext"></div>';
+        var bIn = eBox.querySelector('.ms-vg-in'), bUt = eBox.querySelector('.ms-vg-ut'), eText = eBox.querySelector('.ms-vg-etext');
+        var not = document.createElement('div');
+        not.className = 'ms-vg-not';
+        not.textContent = 'Glasets rörelse är ritad 20 gånger så stor och i ultrarapid. I verkligheten svänger det hundratals gånger i sekunden. Amplituden växer och minskar i verklig tid.';
+        panel.appendChild(not);
+        node.appendChild(card);
+
+        // ── Diagrammet: amplituden mot tonens frekvens ────────────────────
+        // Eleven mäter själv: en ton som får ljuda tills svängningen är jämn
+        // lämnar en punkt. Kurvan ritas aldrig ut i förväg.
+        var GR = { w: 400, h: 190, x0: 40, x1: 372, y0: 152, y1: 32 };
+        var gSvg = null, gLev = null;
+        function gx(v) { return GR.x0 + (v - FMIN) / (FMAX - FMIN) * (GR.x1 - GR.x0); }
+        function gy(a) { return GR.y0 - Math.min(0.62, a) / 0.6 * (GR.y0 - GR.y1); }
+        function ritaBas() {
+            var s = '<svg viewBox="0 0 ' + GR.w + ' ' + GR.h + '" width="100%" role="img" aria-label="Diagram med glasets amplitud mot tonens frekvens" ' +
+                'font-family="' + FONT_C + '" font-size="13" fill="#c3cad8" style="font-style:normal;display:block">';
+            var v;
+            for (v = 0.2; v < 0.61; v += 0.2) {
+                s += '<line x1="' + GR.x0 + '" x2="' + GR.x1 + '" y1="' + gy(v) + '" y2="' + gy(v) + '" stroke="#262d3a"/>' +
+                    '<text x="' + (GR.x0 - 6) + '" y="' + (gy(v) + 4.5) + '" text-anchor="end">' + tal(v, 1) + '</text>';
+            }
+            for (v = FMIN; v < FMAX; v += 100) {
+                s += '<line x1="' + gx(v) + '" x2="' + gx(v) + '" y1="' + GR.y0 + '" y2="' + (GR.y0 + 4) + '" stroke="#38bdf8"/>' +
+                    '<text x="' + gx(v) + '" y="' + (GR.y0 + 18) + '" text-anchor="middle">' + v + '</text>';
+            }
+            var bx = GR.x1 + 16, ty = GR.y1 - 16;
+            s += '<line x1="' + GR.x0 + '" x2="' + (bx - 8) + '" y1="' + GR.y0 + '" y2="' + GR.y0 + '" stroke="#38bdf8" stroke-width="1.5"/>' +
+                '<polygon points="' + bx + ',' + GR.y0 + ' ' + (bx - 9) + ',' + (GR.y0 - 4) + ' ' + (bx - 9) + ',' + (GR.y0 + 4) + '" fill="#38bdf8"/>' +
+                '<line x1="' + GR.x0 + '" x2="' + GR.x0 + '" y1="' + GR.y0 + '" y2="' + (ty + 8) + '" stroke="#38bdf8" stroke-width="1.5"/>' +
+                '<polygon points="' + GR.x0 + ',' + ty + ' ' + (GR.x0 - 4) + ',' + (ty + 9) + ' ' + (GR.x0 + 4) + ',' + (ty + 9) + '" fill="#38bdf8"/>' +
+                '<text x="' + (GR.x0 + 9) + '" y="' + (ty + 10) + '" font-style="italic">A</text>' +
+                '<text x="' + (GR.x0 - 8) + '" y="' + (ty + 4) + '" text-anchor="end">mm</text>' +
+                '<text x="' + bx + '" y="' + (GR.y0 - 9) + '" text-anchor="end" font-style="italic">f</text>' +
+                '<text x="' + bx + '" y="' + (GR.y0 + 18) + '" text-anchor="end">Hz</text>' +
+                '<g class="ms-vg-lev"></g></svg>';
+            gBox.innerHTML = s;
+            gLev = gBox.querySelector('.ms-vg-lev');
+        }
+        var gSen = '';
+        msSmal(gBox, function (smal) {
+            GR = smal && gBox.clientWidth < 310 ? { w: 270, h: 180, x0: 36, x1: 240, y0: 144, y1: 32 } : { w: 400, h: 190, x0: 40, x1: 372, y0: 152, y1: 32 };
+            ritaBas(); gSen = ''; ritaGraf();
+        });
+        function ritaGraf() {
+            var g = G(), yb = gy(g.brott), s = '', fx;
+            s += '<line x1="' + GR.x0 + '" x2="' + GR.x1 + '" y1="' + yb + '" y2="' + yb + '" stroke="#ff8a6b" stroke-width="1.4" stroke-dasharray="6 4"/>' +
+                '<text x="' + (gi === 2 ? GR.x0 + 8 : GR.x1) + '" y="' + (yb - 5) + '" text-anchor="' + (gi === 2 ? 'start' : 'end') + '" fill="#ff9d82">glaset spricker</text>';
+            if (matt[gi]) {
+                s += '<line x1="' + gx(g.f0) + '" x2="' + gx(g.f0) + '" y1="' + GR.y0 + '" y2="' + (GR.y1 - 6) + '" stroke="#ffd894" stroke-dasharray="3 3"/>' +
+                    '<text x="' + (gx(g.f0) - 6) + '" y="' + (GR.y1 + 2) + '" text-anchor="end" fill="#ffd894"><tspan font-style="italic">f</tspan><tspan dy="3" font-size="10">0</tspan></text>';
+            }
+            for (fx in punkter) s += '<circle cx="' + gx(+fx).toFixed(1) + '" cy="' + gy(punkter[fx]).toFixed(1) + '" r="3" fill="#7fb8ff"/>';
+            if (!brustet) {
+                var A = amp();
+                s += '<line x1="' + gx(f) + '" x2="' + gx(f) + '" y1="' + GR.y0 + '" y2="' + gy(A).toFixed(1) + '" stroke="#ffffff" stroke-width="2"/>' +
+                    '<circle cx="' + gx(f) + '" cy="' + gy(A).toFixed(1) + '" r="5" fill="#ffffff"/>';
+            }
+            if (s !== gSen) { gLev.innerHTML = s; gSen = s; }
+        }
+
+        // ── Ljud (Web Audio) ──────────────────────────────────────────────
+        // Tonen spelas alltid svagt: ljudnivån i scenen gäller glaset, inte
+        // elevens hörlurar.
+        var AC = window.AudioContext || window.webkitAudioContext;
+        var actx = null, ljudPa = true, mast = null, oTon = null, gTon = null, oGl = null, gGl = null;
+        function vakna() {
+            if (!AC) return;
+            if (!actx) {
+                try { actx = new AC(); } catch (e) { AC = null; return; }
+                mast = actx.createGain(); mast.gain.value = ljudPa ? 1 : 0; mast.connect(actx.destination);
+                oTon = actx.createOscillator(); gTon = actx.createGain(); gTon.gain.value = 0;
+                oTon.connect(gTon); gTon.connect(mast); oTon.start();
+                oGl = actx.createOscillator(); gGl = actx.createGain(); gGl.gain.value = 0;
+                oGl.connect(gGl); gGl.connect(mast); oGl.start();
+            }
+            if (actx.state === 'suspended') actx.resume();
+        }
+        function syncLjud() {
+            if (!actx) return;
+            var n = actx.currentTime;
+            oTon.frequency.setTargetAtTime(f, n, 0.01);
+            gTon.gain.setTargetAtTime(tonPa ? 0.02 + 0.05 * (L - 100) / 40 : 0, n, 0.02);
+            // En fri svängning klingar med egenfrekvensen, en tvungen med tonens.
+            oGl.frequency.setTargetAtTime(tonPa ? f : G().f0, n, 0.004);
+            gGl.gain.setTargetAtTime(brustet ? 0 : Math.min(0.12, 0.55 * amp()), n, 0.012);
+        }
+        function klirr() {
+            if (!actx) return;
+            var n = actx.currentTime, len = Math.floor(actx.sampleRate * 0.5), i;
+            var buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+            for (i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / len * 9);
+            var src = actx.createBufferSource(), hp = actx.createBiquadFilter(), g = actx.createGain();
+            src.buffer = buf; hp.type = 'highpass'; hp.frequency.value = 2600; g.gain.value = 0.22;
+            src.connect(hp); hp.connect(g); g.connect(mast); src.start(n);
+            for (i = 0; i < 34; i++) {
+                var o = actx.createOscillator(), h = actx.createGain(), t0 = n + (i < 8 ? 0 : 1.1 * Math.pow(Math.random(), 1.5));
+                var T = 0.08 + 0.35 * Math.random();
+                o.frequency.value = 2200 + 6500 * Math.random();
+                h.gain.setValueAtTime(0, t0);
+                h.gain.linearRampToValueAtTime(0.012 + 0.03 * Math.random(), t0 + 0.002);
+                h.gain.exponentialRampToValueAtTime(0.0002, t0 + T);
+                o.connect(h); h.connect(mast); o.start(t0); o.stop(t0 + T + 0.02);
+            }
+        }
+        sndBtn.addEventListener('click', function () {
+            ljudPa = !ljudPa;
+            sndBtn.innerHTML = ljudPa ? SND_PA : SND_AV;
+            sndBtn.title = ljudPa ? 'Stäng av ljudet' : 'Sätt på ljudet';
+            if (mast) mast.gain.setTargetAtTime(ljudPa ? 1 : 0, actx.currentTime, 0.01);
+        });
+
+        // ── Texter ────────────────────────────────────────────────────────
+        function lage() {
+            var g = G(), A = amp();
+            if (brustet) {
+                return 'Glaset sprack. Tonen hade samma frekvens som glasets egenfrekvens, ' + G().f0 + ' Hz, så varje knuff kom i rätt ögonblick. ' +
+                    'Efter ' + tal(brustet.tid, 1) + ' s var amplituden ' + tal(g.brott, 2) + ' mm.';
+            }
+            if (!tonPa) {
+                if (A > 0.004) return 'Fri svängning: ingen driver glaset, så det klingar med sin egenfrekvens, ' + g.f0 + ' Hz. ' + g.dämpt;
+                if (!matt[gi]) return 'Kan en ton spräcka glaset? Och vad är viktigast, att den är stark eller att den har rätt frekvens? Gissa först. Knacka sedan på glaset och lyssna.';
+                return 'Glasets egenfrekvens är ' + g.f0 + ' Hz. Vilken ton ska du spela för att glaset ska svänga så mycket som möjligt?';
+            }
+            var d = Math.abs(f - g.f0), J = jamn(f), klar = tTon > 3.5 * tau();
+            if (d === 0) {
+                if (A > 1.05 * J) return 'Tonen är rätt, men amplituden minskar. Mer energi blir till värme än tonen tillför.';
+                if (J > g.brott) return 'Resonans! Varje knuff kommer i rätt ögonblick och tillför energi. Amplituden växer.';
+                if (!klar) return 'Resonans! Amplituden växer, men den växer allt långsammare.';
+                if (gi === 2) return 'Tonen är rätt, men amplituden har slutat växa. Det tjocka glaset är styvt och har stor dämpning. Därför håller det även vid 140 dB.';
+                return 'Tonen är rätt, men amplituden slutade växa innan glaset sprack. Nu blir all energi som tonen tillför till värme. Pröva en starkare ton.';
+            }
+            if (d <= 6) return 'Nära! Men tonen är ' + d + ' Hz fel, så knuffarna kommer inte i rätt ögonblick. Tonen tillför mindre energi, och amplituden blir mindre än vid resonans.';
+            return 'Tvungen svängning: glaset svänger med tonens frekvens, men nästan inte alls. Knuffarna kommer i otakt. ' +
+                (L >= 136 ? 'Det hjälper inte att ljudet är öronbedövande starkt.' : 'Pröva en annan frekvens.');
+        }
+        function syncText() {
+            slF.val.textContent = f + ' Hz';
+            slL.val.textContent = L + ' dB';
+            slF.inp.value = String(f); slL.inp.value = String(L);
+            vF0.textContent = matt[gi] ? G().f0 + ' Hz' : '?';
+            vF.textContent = tonPa ? f + ' Hz' : 'ingen ton';
+            var A = brustet ? G().brott : amp();
+            vA.textContent = (A < 0.0005 ? '0' : tal(A, A < 0.0095 ? 3 : 2)) + ' mm';
+            var nu = lage();
+            if (info.textContent !== nu) info.textContent = nu;
+            var tx = tonPa ? 'Stoppa tonen' : 'Spela tonen';
+            if (tonBtn.textContent !== tx) tonBtn.textContent = tx;
+            tonBtn.disabled = knBtn.disabled = !!brustet;
+            nyBtn.disabled = !brustet;
+            nyBtn.classList.toggle('ms-primar', !!brustet);
+            glBtn.forEach(function (b, n) { b.classList.toggle('ms-vald', n === gi); });
+            vyBtn.textContent = vyVal === 'sida' ? 'Se uppifrån' : 'Se från sidan';
+            // Staplarna: full längd är energin när det tunna glaset drivs med 140 dB
+            // och är på väg att spricka.
+            function stapel(b, v) {
+                var p = Math.max(-1, Math.min(1, v / 0.9));
+                b.style.width = (Math.abs(p) * 82).toFixed(1) + '%';
+                b.style.left = (p < 0 ? 16 + p * 82 : 16).toFixed(1) + '%';
+            }
+            stapel(bIn, brustet ? 0 : Ein); stapel(bUt, brustet ? 0 : Eut);
+            var et;
+            if (brustet) et = '';
+            else if (Ein > 0.03 && Ein > Eut * 1.12) et = 'Mer energi in än ut. Amplituden växer.';
+            else if (Eut > 0.03 && Ein >= 0.8 * Eut) et = 'Lika mycket in som ut. Amplituden är jämn.';
+            else if (Eut > 0.004 && Ein < Eut * 0.8) et = 'Mer energi ut än in. Amplituden minskar.';
+            else if (tonPa) et = Eut > 0.002 ? 'Bara lite energi tillförs.' : 'Nästan ingen energi tillförs.';
+            else et = '';
+            if (eText.textContent !== et) eText.textContent = et;
+            ritaGraf();
+        }
+
+        // ── Fysiken ───────────────────────────────────────────────────────
+        var tJamn = 0;
+        function fysik(dt) {
+            if (brustet) return;
+            var g = G(), ga = 1 / tau(), d = tonPa ? 2 * Math.PI * (g.f0 - f) : 0, F = tonPa ? Math.PI * g.f0 * a0() : 0;
+            // z' = (−γ + iδ)z + F. Jämviktsvärdet är zs = F/(γ − iδ).
+            var n = ga * ga + d * d, sr = F * ga / n, si = F * d / n;
+            var e = Math.exp(-ga * dt), c = Math.cos(d * dt), s = Math.sin(d * dt);
+            var ar = zr - sr, ai = zi - si;
+            zr = sr + e * (ar * c - ai * s);
+            zi = si + e * (ar * s + ai * c);
+            var A = amp();
+            // energi per svängning: in 2·Re(F·z), ut 2·|z|²/τ (samma skala)
+            var norm = g.k * GLAS[0].f0 / g.f0, ut = Math.min(1, dt / 0.09);
+            Ein += (2 * F * zr * norm - Ein) * ut;
+            Eut += (2 * A * A * ga * norm - Eut) * ut;
+            if (tonPa) {
+                tTon += dt; tJamn += dt;
+                if (tJamn > 4 * tau()) { punkter[f] = Math.sqrt(sr * sr + si * si); if (f === g.f0) matt[gi] = true; }
+                if (A >= g.brott) spricker();
+            } else if (A < 1e-4) { zr = zi = 0; }
+        }
+        function spricker() {
+            punkter[f] = G().brott;
+            matt[gi] = matt[gi] || f === G().f0;
+            brustet = { f: f, L: L, tid: tTon, t: 0 };
+            tonPa = false; Ein = Eut = 0;
+            klirr();
+            if (tre) tre.spracka();
+        }
+        function nyttGlas() {
+            brustet = null; zr = zi = 0; tonPa = false; tTon = 0; Ein = Eut = 0; knack = null;
+            if (tre) tre.helt();
+            syncText(); syncLjud(); kick();
+        }
+        function bytGlas(n) {
+            gi = n; punkter = {};
+            nyttGlas();
+        }
+        function knacka() {
+            if (brustet || knack) return;
+            vakna();
+            tonPa = false;
+            knack = { u: 0, slog: false };
+            syncText(); kick();
+        }
+        knBtn.addEventListener('click', knacka);
+        tonBtn.addEventListener('click', function () {
+            vakna();
+            if (tonPa && amp() > 0.004) matt[gi] = true;     // glaset klingar vidare med egenfrekvensen
+            tonPa = !tonPa; tTon = 0; tJamn = 0;
+            syncText(); syncLjud(); kick();
+        });
+        nyBtn.addEventListener('click', nyttGlas);
+        vyBtn.addEventListener('click', function () {
+            vyVal = vyVal === 'sida' ? 'topp' : 'sida';
+            if (tre) tre.flyg();
+            syncText(); kick();
+        });
+        slF.inp.addEventListener('input', function () { f = Math.round(+slF.inp.value); tTon = 0; tJamn = 0; syncText(); syncLjud(); kick(); });
+        slL.inp.addEventListener('input', function () { L = Math.round(+slL.inp.value); punkter = {}; tJamn = 0; syncText(); syncLjud(); kick(); });
+
+        // ── Loopen ────────────────────────────────────────────────────────
+        var tre = null, synlig = true, igang = false, senast = 0;
+        function aktiv() {
+            return tonPa || !!knack || amp() > 0.0004 || (tre && tre.aktiv());
+        }
+        function steg(nu) {
+            var dt = senast ? Math.min(0.05, (nu - senast) / 1000) : 0.016;
+            senast = nu;
+            framat(dt);
+            if (tre) tre.rita(dt);
+            syncText(); syncLjud();
+            if (aktiv() && synlig && !document.hidden) requestAnimationFrame(steg);
+            else { igang = false; senast = 0; tystna(); }
+        }
+        function framat(dt) {
+            if (knack) {
+                knack.u += dt;
+                if (!knack.slog && knack.u >= 0.42) {
+                    knack.slog = true; matt[gi] = true;
+                    zr = gi === 2 ? 0.05 : 0.12; zi = 0; psi = 0;
+                }
+                if (knack.u > 1.1) knack = null;
+            }
+            psi += 2 * Math.PI * VISF * dt;
+            fysik(dt);
+        }
+        // Kortet är ur bild eller fliken dold: låt inte tonen ligga kvar.
+        function tystna() {
+            if (!actx || (synlig && !document.hidden)) return;
+            gTon.gain.setTargetAtTime(0, actx.currentTime, 0.02);
+            gGl.gain.setTargetAtTime(0, actx.currentTime, 0.02);
+        }
+        function kick() {
+            if (igang) return;
+            igang = true;
+            requestAnimationFrame(steg);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(function (en) {
+                synlig = en[0].isIntersecting;
+                if (synlig) kick(); else tystna();
+            }, { threshold: 0.02 }).observe(card);
+        }
+        document.addEventListener('visibilitychange', function () { if (document.hidden) tystna(); else kick(); });
+        syncText();
+
+        // Test-handtag för skärmdumps- och fysikskript.
+        card._vg = {
+            satt: function (o) {
+                if (o.glas != null) bytGlas(o.glas);
+                if (o.f) f = o.f;
+                if (o.L) L = o.L;
+                if (o.matt) matt[gi] = true;
+                if (o.ton != null) { tonPa = o.ton; tTon = tJamn = 0; }
+                if (o.vy) { vyVal = o.vy; if (tre) tre.flyg(true); }
+                syncText();
+            },
+            kor: function (tid) { for (var u = 0; u < tid - 1e-9; u += 1 / 60) { framat(1 / 60); if (tre) tre.stega(1 / 60); } if (tre) { tre.rita(1); } syncText(); },
+            lage: function () { return { A: amp(), f: f, L: L, ton: tonPa, brustet: brustet, tid: tTon, tau: tau(), jamn: jamn(f), Ein: Ein, Eut: Eut }; }
+        };
+
+        laddaThree().then(function () {
+            try {
+                if (!window.THREE) throw new Error('three');
+                tre = bygg(window.THREE);
+                kick();
+            } catch (e) {
+                info.textContent = 'Kunde inte ladda 3D-grafiken.';
+                if (window.console) console.warn(e);
+            }
+        });
+
+        // ══ 3D-scenen ═════════════════════════════════════════════════════
+        function bygg(THREE) {
+            var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+            renderer.outputEncoding = THREE.sRGBEncoding;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            var sc = new THREE.Scene();
+            sc.background = new THREE.Color(0x0a0608);
+            var cam = new THREE.PerspectiveCamera(30, 664 / 400, 2, 900);
+            function lin(h) { return new THREE.Color(h).convertSRGBToLinear(); }
+            function V(x, y, z) { return new THREE.Vector3(x, y, z); }
+            var fro = 7;
+            function rnd() { fro = (fro * 16807) % 2147483647; return (fro - 1) / 2147483646; }
+            function mat(h, rough, metal) {
+                return new THREE.MeshStandardMaterial({ color: lin(h), roughness: rough == null ? 0.9 : rough, metalness: metal || 0 });
+            }
+            function lagg(geo, m, x, y, z, plats) {
+                var o = new THREE.Mesh(geo, m);
+                o.position.set(x, y, z);
+                o.castShadow = o.receiveShadow = true;
+                (plats || sc).add(o);
+                return o;
+            }
+            var i, j;
+
+            // Bordsskivan ligger i y = 0. Glaset står i origo.
+            var HP = V(-27, 13.5, -7);           // högtalarkonens mitt
+            var FI = Math.atan2(HP.z, HP.x);     // riktningen från glaset till högtalaren
+            var DIST = Math.hypot(HP.x, HP.z);
+            var GOLV = -78, BORD = 17;
+
+            // ---- ljus ----
+            sc.add(new THREE.HemisphereLight(0x8a90c0, 0x3a1c14, 0.26));
+            var spot = new THREE.SpotLight(0xfff0d6, 2.1, 0, 0.235, 0.75, 1);
+            spot.position.set(26, 175, 95);
+            spot.target.position.set(-8, 0, -6);
+            spot.castShadow = true;
+            spot.shadow.mapSize.set(2048, 2048);
+            spot.shadow.camera.near = 80; spot.shadow.camera.far = 400;
+            spot.shadow.bias = -0.0006; spot.shadow.radius = 4;
+            sc.add(spot); sc.add(spot.target);
+            var ramp = new THREE.PointLight(0xff9a4a, 0.42, 320, 1.4);   // rampljuset nedifrån
+            ramp.position.set(30, -60, 60);
+            sc.add(ramp);
+            var pool = new THREE.SpotLight(0xffd9b0, 0.85, 0, 0.36, 1, 1);
+            pool.position.set(60, 120, 70); pool.target.position.set(12, 22, -92);
+            sc.add(pool); sc.add(pool.target);
+            var kant = new THREE.DirectionalLight(0x7d9cff, 0.12);
+            kant.position.set(-60, 50, -60);
+            sc.add(kant);
+
+            // ---- ridån: veck i sammet ----
+            var rg = new THREE.PlaneGeometry(520, 300, 420, 24), rp = rg.attributes.position;
+            for (i = 0; i < rp.count; i++) {
+                var X = rp.getX(i), Y = rp.getY(i);
+                var u = X * 0.27 + 1.4 * Math.sin(X * 0.031) + 0.25 * Math.sin(Y * 0.02 + X * 0.05);
+                rp.setZ(i, 4.4 * Math.sin(u) + 1.5 * Math.sin(2.3 * u + 1) + 0.8 * Math.sin(X * 0.9));
+            }
+            rg.computeVertexNormals();
+            var ridaMat = new THREE.MeshStandardMaterial({ color: lin(0x9c1420), roughness: 0.85, emissive: lin(0x140204) });
+            var rida = new THREE.Mesh(rg, ridaMat);
+            rida.position.set(0, 70, -92);
+            rida.receiveShadow = true;
+            sc.add(rida);
+            var frans = new THREE.Mesh(new THREE.PlaneGeometry(520, 7), mat(0xb98a3a, 0.7, 0.2));
+            frans.position.set(0, GOLV + 6, -84);
+            sc.add(frans);
+
+            // ---- scengolvet ----
+            var gc = document.createElement('canvas');
+            gc.width = 1024; gc.height = 512;
+            var gk = gc.getContext('2d');
+            for (i = 0; i < 16; i++) {
+                gk.fillStyle = 'hsl(24,' + (34 + rnd() * 8) + '%,' + (17 + rnd() * 6) + '%)';
+                gk.fillRect(i * 64, 0, 64, 512);
+                gk.strokeStyle = 'rgba(0,0,0,.16)';
+                for (j = 0; j < 9; j++) { var gxx = i * 64 + rnd() * 64; gk.beginPath(); gk.moveTo(gxx, 0); gk.bezierCurveTo(gxx + 5, 170, gxx - 5, 340, gxx, 512); gk.stroke(); }
+                gk.fillStyle = 'rgba(0,0,0,.75)'; gk.fillRect(i * 64, 0, 2, 512);
+            }
+            var gt = new THREE.CanvasTexture(gc);
+            gt.encoding = THREE.sRGBEncoding; gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(3, 2);
+            var golv = new THREE.Mesh(new THREE.PlaneGeometry(520, 360), new THREE.MeshStandardMaterial({ map: gt, roughness: 0.42 }));
+            golv.rotation.x = -Math.PI / 2; golv.position.set(0, GOLV, 88);
+            golv.receiveShadow = true;
+            sc.add(golv);
+
+            // ---- bordet: mässingskant, mörk skiva och sammetsduk ----
+            var skiva = lagg(new THREE.CylinderGeometry(BORD, BORD, 1.4, 96), mat(0x2b1a14, 0.28, 0.1), 0, -0.7, 0);
+            var ring = lagg(new THREE.TorusGeometry(BORD, 0.55, 14, 96), mat(0xd6a548, 0.28, 0.6), 0, -0.7, 0);
+            ring.rotation.x = Math.PI / 2;
+            lagg(new THREE.CylinderGeometry(1.7, 2.3, -GOLV - 4, 28), mat(0xb98a3a, 0.3, 0.6), 0, GOLV / 2, 0);
+            lagg(new THREE.CylinderGeometry(4, 14, 4, 40), mat(0x8f6a2c, 0.35, 0.6), 0, GOLV + 2, 0);
+
+            // ---- högtalaren på en pelare ----
+            var hp = new THREE.Group();
+            hp.position.copy(HP);
+            hp.rotation.y = -(FI + Math.PI);     // lokal +x pekar mot glaset
+            sc.add(hp);
+            var tc = document.createElement('canvas');
+            tc.width = 256; tc.height = 512;
+            var tk = tc.getContext('2d');
+            tk.fillStyle = '#6b3d22'; tk.fillRect(0, 0, 256, 512);
+            for (i = 0; i < 90; i++) {
+                tk.strokeStyle = 'rgba(' + (rnd() < 0.5 ? '35,16,6' : '150,92,50') + ',' + (0.10 + 0.22 * rnd()) + ')';
+                tk.lineWidth = 0.6 + 2 * rnd();
+                var tx = rnd() * 256; tk.beginPath(); tk.moveTo(tx, 0); tk.bezierCurveTo(tx + 14, 170, tx - 14, 330, tx + 5, 512); tk.stroke();
+            }
+            var ttx = new THREE.CanvasTexture(tc); ttx.encoding = THREE.sRGBEncoding;
+            var valnot = new THREE.MeshStandardMaterial({ map: ttx, roughness: 0.4 });
+            lagg(new THREE.BoxGeometry(17, 31, 21), valnot, -8.8, -3.4, 0, hp);
+            lagg(new THREE.BoxGeometry(0.5, 29.6, 19.6), mat(0x17181c, 0.75), -0.2, -3.4, 0, hp);
+            var krom = mat(0xc9ced6, 0.25, 0.7), svartM = mat(0x1d1e22, 0.6), kon = mat(0x3b3e46, 0.8);
+            function ringX(r, tj, m, y, x) {
+                var o = lagg(new THREE.TorusGeometry(r, tj, 12, 64), m, x == null ? 0.2 : x, y, 0, hp);
+                o.rotation.y = Math.PI / 2;
+                return o;
+            }
+            ringX(7.6, 0.42, krom, 0);
+            ringX(6.6, 0.62, svartM, 0, 0.3);
+            var membran = new THREE.Group();     // rör sig med tonen
+            hp.add(membran);
+            kon.side = THREE.DoubleSide;
+            var kg = lagg(new THREE.CylinderGeometry(6.4, 2.0, 2.6, 56, 1, true), kon, -1.0, 0, 0, membran);
+            kg.rotation.z = -Math.PI / 2;
+            var damm = lagg(new THREE.SphereGeometry(2.3, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x8a8f9a, 0.3, 0.5), -2.0, 0, 0, membran);
+            damm.rotation.z = -Math.PI / 2; damm.scale.y = 0.6;
+            lagg(new THREE.CylinderGeometry(7.0, 7.0, 0.3, 48), mat(0x060608, 1), -3.4, 0, 0, hp).rotation.z = Math.PI / 2;
+            ringX(2.1, 0.25, krom, -12.6);
+            var disk = lagg(new THREE.SphereGeometry(1.5, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x9aa0aa, 0.3, 0.5), 0.1, -12.6, 0, hp);
+            disk.rotation.z = -Math.PI / 2; disk.scale.y = 0.55;
+            lagg(new THREE.CylinderGeometry(9, 9, 1.6, 48), mat(0x2b1a14, 0.35), HP.x - 8.4, -6.2, HP.z - 2.3);
+            lagg(new THREE.CylinderGeometry(3, 3.6, -GOLV - 7, 28), mat(0xb98a3a, 0.3, 0.6), HP.x - 8.4, (GOLV - 7) / 2, HP.z - 2.3);
+
+            // ---- glasmaterialet ----
+            // Egen shader: glaset speglar en enkel påhittad omgivning (ridån,
+            // salongens mörker och tre lampor) och syns mest i kanterna.
+            // uA är randens utslag i cm (redan förstorat), FI riktningen mot ljudet.
+            var OMG =
+                'vec3 omg(vec3 d){' +
+                'vec3 c = mix(vec3(.035,.02,.02), vec3(.035,.04,.075), smoothstep(-.3,.5,d.y));' +
+                'c += vec3(.13,.012,.016) * smoothstep(-.1,-.9,d.z) * smoothstep(-.6,.2,d.y);' +
+                'c += vec3(1.,.93,.80) * 1.6 * smoothstep(.972,.992, dot(d, normalize(vec3(.22,.85,.48))));' +
+                'float a = atan(d.x, d.z);' +
+                'float h = smoothstep(-.45,-.15,d.y) * smoothstep(.75,.35,d.y);' +
+                'c += vec3(.75,.88,1.) * 1.5 * h * smoothstep(.13,.07,abs(a + 1.05));' +
+                'c += vec3(1.,.80,.55) * 1.15 * h * smoothstep(.09,.04,abs(a - 1.25));' +
+                'c += vec3(1.,.5,.2) * .55 * smoothstep(-.25,-.6,d.y) * smoothstep(-.2,.8,d.z);' +
+                'return c; }';
+            var uA = { value: 0 }, uGlod = { value: 0 };
+            function glasMat(farg, tathet, opt) {
+                opt = opt || {};
+                return new THREE.ShaderMaterial({
+                    uniforms: { uA: opt.still ? { value: 0 } : uA, fi: { value: FI }, farg: { value: new THREE.Color(farg) }, tat: { value: tathet },
+                                glod: opt.still ? { value: 0 } : uGlod, inv: { value: opt.inv ? -1 : 1 } },
+                    transparent: true, depthWrite: false, side: opt.side == null ? THREE.FrontSide : opt.side,
+                    blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation,
+                    vertexShader:
+                        'uniform float uA, fi; varying vec3 n, w; varying float hojd, utsl;' +
+                        'void main(){ vec3 p = position, m = normal; float r = length(p.xz);' +
+                        'float s = clamp((p.y - 8.6) / 11.4, 0., 1.); s = pow(s, 1.5); hojd = s; utsl = 0.;' +
+                        'if (r > .001 && uA != 0.) { vec3 er = vec3(p.x, 0., p.z) / r, et = vec3(-er.z, 0., er.x);' +
+                        'float t = 2. * (atan(p.z, p.x) - fi), k = uA * s * min(1., r / 3.);' +
+                        'float ur = k * cos(t), ut = -.5 * k * sin(t); utsl = cos(t) * s;' +
+                        'p += er * ur + et * ut;' +
+                        'float dl = (-2. * k * sin(t) - ut) / r; m = normalize(m - et * dl * dot(m, er)); }' +
+                        'n = normalize(mat3(modelMatrix) * m); vec4 q = modelMatrix * vec4(p, 1.); w = q.xyz;' +
+                        'gl_Position = projectionMatrix * viewMatrix * q; }',
+                    fragmentShader:
+                        'precision highp float; uniform vec3 farg; uniform float tat, glod, inv; varying vec3 n, w; varying float hojd, utsl;' + OMG +
+                        'void main(){ vec3 v = normalize(w - cameraPosition); vec3 m = normalize(n) * inv; if (dot(m, v) > 0.) m = -m;' +
+                        'float c = clamp(-dot(m, v), 0., 1.); float F = .04 + .80 * pow(1. - c, 5.);' +
+                        'float kant = pow(1. - c, 3.);' +
+                        'vec3 sp = omg(reflect(v, m));' +
+                        'vec3 ig = omg(refract(v, m, .78));' +
+                        'vec3 k = sp * (F + .06) + farg * farg * (kant * .22 + tat * .35) + ig * kant * .06;' +
+                        'k += vec3(1.,.55,.22) * glod * hojd * abs(utsl) * (.10 + .35 * kant);' +
+                        'float a = clamp(kant * .30 + tat, 0., .92);' +
+                        'gl_FragColor = vec4(min(vec3(1.), pow(k, vec3(1. / 1.7))), a); }'
+                });
+            }
+
+            // ---- glasets profil ----
+            var YB = 9.4, YR = 20;               // skålens botten och rand
+            var skal = new THREE.CatmullRomCurve3([[0.55, 8.7], [1.25, 9.15], [2.6, 10.1], [3.75, 11.8], [4.2, 13.8], [4.18, 15.6], [3.95, 17.6], [3.62, 20]]
+                .map(function (p) { return V(p[0], p[1], 0); }), false, 'centripetal');
+            function radie(y) {
+                // skalans radie på höjden y, genom intervallhalvering
+                var a = 0, b = 1, k;
+                for (k = 0; k < 24; k++) { var m = (a + b) / 2; if (skal.getPoint(m).y < y) a = m; else b = m; }
+                return skal.getPoint(a).x;
+            }
+            function profil(p) { return p.map(function (q) { return new THREE.Vector2(q[0], q[1]); }); }
+            function skalYta(tj, fran) {
+                var p = [], k, q;
+                for (k = 0; k <= 40; k++) { q = skal.getPoint(fran + (1 - fran) * k / 40); p.push([q.x, q.y]); }
+                var ut = p.slice(), inn = [];
+                for (k = 40; k >= 0; k--) inn.push([Math.max(0.02, p[k][0] - tj), p[k][1] + (k < 6 ? tj * 0.6 : 0)]);
+                return { ut: profil(ut.concat([[p[40][0] - tj / 2, p[40][1] + tj * 0.55]])), inn: profil([[p[40][0] - tj / 2, p[40][1] + tj * 0.55]].concat(inn)) };
+            }
+            var glas = new THREE.Group(), fot = new THREE.Group(), skalG = new THREE.Group();
+            sc.add(glas); glas.add(fot); glas.add(skalG);
+            function lagGlas(geo, m, ordn, plats) {
+                var o = new THREE.Mesh(geo, m);
+                o.renderOrder = ordn; o.frustumCulled = false;
+                plats.add(o);
+                return o;
+            }
+            // foten och skaftet, står kvar när skålen spricker
+            var fp = profil([[0, 0.05], [3.5, 0.05], [3.62, 0.16], [3.5, 0.3], [2.2, 0.5], [1.0, 0.95], [0.48, 1.8], [0.36, 3.4], [0.34, 5.6], [0.42, 7.4], [0.62, 8.5], [0.55, 8.7]]);
+            var fg = new THREE.LatheGeometry(new THREE.SplineCurve(fp.slice(2)).getPoints(60), 72);
+            lagGlas(fg, glasMat('#a9d2e8', 0.05, { still: true, side: THREE.BackSide }), 2, fot);
+            lagGlas(fg, glasMat('#a9d2e8', 0.05, { still: true }), 5, fot);
+            var skalar = [], randen = null, vatten = null;
+            var randMat = new THREE.ShaderMaterial({
+                uniforms: { uA: uA, fi: { value: FI }, glod: uGlod }, transparent: true, depthWrite: false,
+                vertexShader: 'uniform float uA, fi; varying float t2; void main(){ vec3 p = position; float r = length(p.xz); vec3 er = vec3(p.x,0.,p.z)/r, et = vec3(-er.z,0.,er.x);' +
+                    'float t = 2.*(atan(p.z,p.x)-fi); t2 = cos(t); p += er*uA*cos(t) - et*.5*uA*sin(t); gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.); }',
+                fragmentShader: 'uniform float glod; varying float t2; void main(){ vec3 c = mix(vec3(.80,.93,1.), vec3(1.,.62,.28), glod * abs(t2)); gl_FragColor = vec4(c, .62 + .38 * glod * abs(t2)); }'
+            });
+            var viloMat = new THREE.LineDashedMaterial({ color: 0xffffff, transparent: true, opacity: 0, dashSize: 0.45, gapSize: 0.35, depthTest: false });
+            var vp = [];
+            for (i = 0; i <= 96; i++) vp.push(V(3.62 * Math.cos(i * Math.PI / 48), YR + 0.1, 3.62 * Math.sin(i * Math.PI / 48)));
+            var vilo = new THREE.Line(new THREE.BufferGeometry().setFromPoints(vp), viloMat);   // randens viloläge
+            vilo.computeLineDistances(); vilo.renderOrder = 9;
+            glas.add(vilo);
+
+            function byggSkal() {
+                while (skalG.children.length) { var o = skalG.children[0]; skalG.remove(o); o.geometry.dispose(); }
+                var tjock = gi === 2, tj = tjock ? 0.42 : 0.13, y = skalYta(tj, 0);
+                var fa = tjock ? '#9fd0c0' : '#b4dcf2', ta = tjock ? 0.05 : 0.010;
+                var gu = new THREE.LatheGeometry(y.ut, 112), gn = new THREE.LatheGeometry(y.inn, 112);
+                lagGlas(gu, glasMat(fa, ta, { side: THREE.BackSide }), 1, skalG);
+                lagGlas(gn, glasMat(fa, ta), 2, skalG);
+                if (gi === 1) {
+                    // Vattnet når två tredjedelar upp i skålen
+                    var yv = 16.6, pv = [], k;
+                    for (k = 0; k <= 26; k++) { var h = 9.3 + (yv - 9.3) * k / 26; pv.push([Math.max(0, radie(h) - 0.16) * (k ? 1 : 0.4), h]); }
+                    pv.unshift([0, 9.25]);
+                    lagGlas(new THREE.LatheGeometry(profil(pv), 96), glasMat('#3f8fc4', 0.20), 3, skalG);
+                    var top = new THREE.RingGeometry(0.01, pv[pv.length - 1][0], 96, 6);
+                    top.rotateX(-Math.PI / 2); top.translate(0, yv, 0);
+                    vatten = lagGlas(top, glasMat('#7cc6ee', 0.26, { side: THREE.DoubleSide }), 4, skalG);
+                }
+                lagGlas(gn, glasMat(fa, ta * 0.5, { side: THREE.BackSide }), 5, skalG);
+                lagGlas(gu, glasMat(fa, ta), 6, skalG);
+                var tr = new THREE.TorusGeometry(3.62 - tj / 2, Math.max(0.07, tj / 2), 10, 128);
+                tr.rotateX(Math.PI / 2); tr.translate(0, YR + 0.03, 0);
+                randen = lagGlas(tr, randMat, 7, skalG);
+            }
+
+            // ---- skugga och ljusfläck under glaset ----
+            function flack(rita, r, y, blend) {
+                var c = document.createElement('canvas');
+                c.width = c.height = 256;
+                rita(c.getContext('2d'));
+                var m = new THREE.Mesh(new THREE.PlaneGeometry(2 * r, 2 * r), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, blending: blend }));
+                m.rotation.x = -Math.PI / 2; m.position.y = y;
+                sc.add(m);
+                return m;
+            }
+            function toning(k, x, y, r, a, b) {
+                var g = k.createRadialGradient(x, y, 0, x, y, r);
+                g.addColorStop(0, a); g.addColorStop(1, b);
+                k.fillStyle = g; k.fillRect(0, 0, 256, 256);
+            }
+            var sk = flack(function (k) { toning(k, 128, 128, 120, 'rgba(0,0,0,.55)', 'rgba(0,0,0,0)'); }, 6, 0.03, THREE.NormalBlending);
+            var ljusf = flack(function (k) {
+                toning(k, 128, 128, 126, 'rgba(255,226,180,.30)', 'rgba(255,226,180,0)');
+                k.strokeStyle = 'rgba(255,244,220,.55)'; k.lineWidth = 5; k.filter = 'blur(4px)';
+                k.beginPath(); k.ellipse(128, 128, 46, 74, 0.35, 0.6, 3.6); k.stroke();
+                k.beginPath(); k.ellipse(128, 128, 26, 60, 0.35, 3.4, 6.0); k.stroke();
+            }, 6.5, 0.05, THREE.AdditiveBlending);
+            ljusf.position.set(-3.6, 0.05, -5.4);
+
+            // ---- strålkastarens kägla och damm i luften ----
+            var kagla = new THREE.Mesh(new THREE.CylinderGeometry(5, 46, 230, 48, 1, true), new THREE.ShaderMaterial({
+                transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+                vertexShader: 'varying vec3 n, w; varying float h; void main(){ h = uv.y; n = normalize(mat3(modelMatrix)*normal); vec4 q = modelMatrix*vec4(position,1.); w = q.xyz; gl_Position = projectionMatrix*viewMatrix*q; }',
+                fragmentShader: 'varying vec3 n, w; varying float h; void main(){ float c = abs(dot(normalize(n), normalize(w - cameraPosition))); gl_FragColor = vec4(vec3(1.,.90,.74) * pow(c, 2.4) * (.02 + .10*h), 1.); }'
+            }));
+            kagla.position.set(6, 40, -22); kagla.rotation.set(0.42, 0, -0.17);
+            sc.add(kagla);
+            var dp = [];
+            for (i = 0; i < 90; i++) dp.push(-70 + 130 * rnd(), -20 + 75 * rnd(), -60 + 75 * rnd());
+            var dg = new THREE.BufferGeometry();
+            dg.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
+            sc.add(new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffe2b8, size: 0.32, transparent: true, opacity: 0.33, depthWrite: false })));
+
+            // ---- ljudvågen ----
+            // Skal av klot runt högtalaren. Avståndet mellan två skal är tonens
+            // våglängd i verklig skala, 343/f, alltså 60 cm vid 570 Hz.
+            var VAG = 3, skalV = [];
+            for (i = 0; i < VAG; i++) {
+                var vm = new THREE.ShaderMaterial({
+                    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+                    uniforms: { st: { value: 0 } },
+                    vertexShader: 'varying float v; varying vec3 n, w; void main(){ v = acos(clamp(normalize(position).y, -1., 1.)); n = normalize(mat3(modelMatrix)*position); vec4 q = modelMatrix*vec4(position,1.); w = q.xyz; gl_Position = projectionMatrix*viewMatrix*q; }',
+                    fragmentShader: 'uniform float st; varying float v; varying vec3 n, w; void main(){ float k = 1. - smoothstep(.12, .44, v); float c = abs(dot(normalize(n), normalize(w - cameraPosition))); gl_FragColor = vec4(vec3(1., .74, .42) * k * (.10 + 1.15 * pow(1. - c, 2.)) * st, 1.); }'
+                });
+                var vs = new THREE.Mesh(new THREE.SphereGeometry(1, 96, 64, 0, Math.PI * 2, 0, 0.45), vm);
+                vs.position.copy(HP);
+                vs.quaternion.setFromUnitVectors(V(0, 1, 0), V(-HP.x, 1.5, -HP.z).normalize());
+                vs.renderOrder = 0; vs.frustumCulled = false;
+                sc.add(vs);
+                skalV.push(vs);
+            }
+
+            // ---- skeden som knackar ----
+            var sked = new THREE.Group();
+            var silver = mat(0xd9dde2, 0.2, 0.75);
+            silver.emissive = lin(0x22252a);
+            var sb = lagg(new THREE.SphereGeometry(1, 28, 20), silver, 0, 0, 0, sked);
+            sb.scale.set(0.42, 2.0, 1.25);
+            var ss = lagg(new THREE.CylinderGeometry(0.17, 0.3, 11, 14), silver, 0, 7.2, 0, sked);
+            ss.scale.z = 1.5;
+            var skedAxel = new THREE.Group();
+            skedAxel.add(sked);
+            sked.position.y = -13;
+            // Skeden slår mot randen på sidan som vetter bort från högtalaren.
+            skedAxel.position.set(3.62 + 0.42 - 3.0, YR - 0.9 + 12.8, 1.4);
+            skedAxel.visible = false;
+            sc.add(skedAxel);
+
+            // ---- skärvorna ----
+            // Skålen delas i oregelbundna bitar av den riktiga ytan. Varje bit
+            // faller fritt och studsar mot bordet, i ultrarapid.
+            var skarvor = [], droppar = null, dropD = [], pol = null, bryt = null;
+            function byggSkarvor() {
+                tomSkarvor();
+                var tj = gi === 2 ? 0.42 : 0.13, NT = 17, NS = 6, H = [], a, b;
+                for (b = 0; b <= NS; b++) {
+                    H.push([]);
+                    for (a = 0; a < NT; a++) {
+                        var kantrad = b === 0 || b === NS;
+                        H[b].push({ t: (a + (rnd() - 0.5) * 0.66 + (b % 2) * 0.5) / NT * Math.PI * 2, s: 0.12 + 0.88 * (b + (kantrad ? 0 : (rnd() - 0.5) * 0.6)) / NS });
+                    }
+                }
+                function hp2(b, a) { var q = H[b][((a % NT) + NT) % NT]; return { t: q.t + (a >= NT ? Math.PI * 2 : 0), s: q.s }; }
+                var m1 = glasMat(gi === 2 ? '#a8dccb' : '#bfe4f7', gi === 2 ? 0.13 : 0.075, { still: true, side: THREE.DoubleSide });
+                for (b = 0; b < NS; b++) for (a = 0; a < NT; a++) {
+                    var h = [hp2(b, a), hp2(b, a + 1), hp2(b + 1, a + 1), hp2(b + 1, a)];
+                    var delar = rnd() < 0.62 ? (rnd() < 0.5 ? [[0, 1, 2, 2], [0, 2, 3, 3]] : [[0, 1, 3, 3], [1, 2, 3, 3]]) : [[0, 1, 2, 3]];
+                    delar.forEach(function (d) { skarva([h[d[0]], h[d[1]], h[d[2]], h[d[3]]], tj, m1, b === 0 && rnd() < 0.55); });
+                }
+            }
+            function skarva(h, tj, m, kvar) {
+                var N = 4, P = [], q, u, v, c = V(0, 0, 0), tm = 0;
+                for (v = 0; v <= N; v++) for (u = 0; u <= N; u++) {
+                    var x = u / N, y = v / N;
+                    var t = (1 - y) * ((1 - x) * h[0].t + x * h[1].t) + y * ((1 - x) * h[3].t + x * h[2].t);
+                    var s = (1 - y) * ((1 - x) * h[0].s + x * h[1].s) + y * ((1 - x) * h[3].s + x * h[2].s);
+                    q = skal.getPoint(Math.max(0, Math.min(1, s)));
+                    P.push([t, q.x, q.y]); tm += t;
+                }
+                tm /= P.length;
+                var pos = [], ix = [], lag;
+                for (lag = 0; lag < 2; lag++) P.forEach(function (p) {
+                    var r = p[1] - lag * tj;
+                    pos.push(r * Math.cos(p[0]), p[2], r * Math.sin(p[0]));
+                });
+                for (q = 0; q < pos.length; q += 3) { c.x += pos[q]; c.y += pos[q + 1]; c.z += pos[q + 2]; }
+                c.multiplyScalar(3 / pos.length);
+                for (q = 0; q < pos.length; q += 3) { pos[q] -= c.x; pos[q + 1] -= c.y; pos[q + 2] -= c.z; }
+                var M = (N + 1) * (N + 1);
+                for (v = 0; v < N; v++) for (u = 0; u < N; u++) {
+                    var k = v * (N + 1) + u;
+                    ix.push(k, k + N + 1, k + 1, k + 1, k + N + 1, k + N + 2);
+                    ix.push(M + k, M + k + 1, M + k + N + 1, M + k + 1, M + k + N + 2, M + k + N + 1);
+                }
+                var g = new THREE.BufferGeometry();
+                g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+                g.setIndex(ix); g.computeVertexNormals();
+                g.computeBoundingSphere();
+                var o = new THREE.Mesh(g, m);
+                o.position.copy(c); o.renderOrder = 6; o.visible = false;
+                sc.add(o);
+                var er = V(Math.cos(tm), 0, Math.sin(tm)), hojd = (c.y - 9) / 11;
+                var buk = Math.abs(Math.cos(2 * (tm - FI)));
+                var fart = (14 + 52 * buk * rnd() + 16 * rnd()) * (0.25 + 0.75 * hojd);
+                skarvor.push({
+                    o: o, c0: c.clone(), v0: er.clone().multiplyScalar(fart).add(V((rnd() - 0.5) * 16, 6 + 34 * rnd() * hojd, (rnd() - 0.5) * 16)),
+                    w0: V(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(26), v: V(0, 0, 0), w: V(0, 0, 0),
+                    n: er.clone(), kvar: kvar, rad: Math.min(0.9, g.boundingSphere.radius * 0.35), stilla: false, tj: tj
+                });
+            }
+            function tomSkarvor() {
+                skarvor.forEach(function (s) { sc.remove(s.o); s.o.geometry.dispose(); });
+                skarvor = [];
+            }
+            (function () {
+                droppar = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 9), new THREE.MeshStandardMaterial({ color: lin(0x9fd6f5), roughness: 0.08, metalness: 0.1, transparent: true, opacity: 0.5 }), 520);
+                droppar.visible = false; droppar.frustumCulled = false; droppar.renderOrder = 5;
+                sc.add(droppar);
+                var c = document.createElement('canvas');
+                c.width = c.height = 256;
+                var k = c.getContext('2d');
+                k.filter = 'blur(3px)'; k.fillStyle = '#fff'; k.beginPath();
+                for (i = 0; i <= 80; i++) {
+                    var v = i / 80 * Math.PI * 2, r = 96 + 13 * Math.sin(3 * v + 1) + 8 * Math.sin(5 * v) + 4 * Math.sin(9 * v + 2);
+                    k.lineTo(128 + r * Math.cos(v), 128 + r * Math.sin(v));
+                }
+                k.fill();
+                pol = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshStandardMaterial({ color: lin(0x5b86a0), roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.5, alphaMap: new THREE.CanvasTexture(c), depthWrite: false }));
+                pol.rotation.x = -Math.PI / 2; pol.position.y = 0.06; pol.visible = false;
+                sc.add(pol);
+            })();
+            var blixt = new THREE.PointLight(0xdff2ff, 0, 60, 1.5);
+            blixt.position.set(0, 15, 6);
+            sc.add(blixt);
+
+            var qa = new THREE.Quaternion(), va = V(0, 0, 0), UPP = V(0, 1, 0), dum = new THREE.Object3D();
+            function spracka() {
+                bryt = { u: 0 };
+                skalG.visible = false; vilo.visible = false;
+                skarvor.forEach(function (s) {
+                    s.o.visible = true; s.stilla = s.kvar;
+                    s.o.position.copy(s.c0); s.o.quaternion.set(0, 0, 0, 1);
+                    s.v.copy(s.v0); s.w.copy(s.w0);
+                });
+                if (gi === 1) {
+                    dropD = [];
+                    for (var k = 0; k < 520; k++) {
+                        var v = rnd() * Math.PI * 2, h = 10 + 6.4 * rnd(), r = (radie(h) - 0.3) * Math.sqrt(rnd());
+                        dropD.push({ x: r * Math.cos(v), y: h, z: r * Math.sin(v), r: 0.10 + 0.34 * rnd() * rnd(),
+                            vx: Math.cos(v) * (4 + 26 * rnd()), vy: -6 + 20 * rnd(), vz: Math.sin(v) * (4 + 26 * rnd()) });
+                    }
+                    droppar.visible = true; pol.visible = true;
+                }
+            }
+            function helt() {
+                bryt = null;
+                skalG.visible = true; vilo.visible = true;
+                droppar.visible = pol.visible = false; blixt.intensity = 0;
+                byggSkal(); byggSkarvor();
+            }
+            function stegSkarvor(dtv) {
+                if (!bryt || bryt.klar) return;
+                bryt.u += dtv;
+                blixt.intensity = 2.2 * Math.exp(-bryt.u * 5);
+                // en tolftedel av farten först, sedan allt snabbare
+                var fart = bryt.u < 1.6 ? 1 / 12 : Math.min(0.5, 1 / 12 + (bryt.u - 1.6) * 0.22);
+                var dt = dtv * fart, n = Math.max(1, Math.ceil(dt / 0.002)), h = dt / n, alla = true;
+                for (var q = 0; q < n; q++) {
+                    skarvor.forEach(function (s) {
+                        if (s.stilla) return;
+                        alla = false;
+                        s.v.y -= 982 * h;
+                        s.o.position.addScaledVector(s.v, h);
+                        var wl = s.w.length();
+                        if (wl > 0.01) { qa.setFromAxisAngle(va.copy(s.w).multiplyScalar(1 / wl), wl * h); s.o.quaternion.premultiply(qa); }
+                        var p = s.o.position, inne = Math.hypot(p.x, p.z) < BORD;
+                        if (p.y < s.rad && p.y > -1.5 && inne && s.v.y < 0) {
+                            p.y = s.rad;
+                            s.v.y *= -0.26; s.v.x *= 0.62; s.v.z *= 0.62; s.w.multiplyScalar(0.5);
+                            if (s.v.y < 9) { s.stilla = true; s.lagg = 0; }
+                        } else if (p.y < GOLV) { s.stilla = true; s.o.visible = false; }
+                    });
+                    dropD.forEach(function (d) {
+                        if (d.still) return;
+                        d.vy -= 982 * h;
+                        d.x += d.vx * h; d.y += d.vy * h; d.z += d.vz * h;
+                        if (d.y < 0.08 && Math.hypot(d.x, d.z) < BORD && d.y > -2) { d.y = 0.05; d.still = true; }
+                        else if (d.y < GOLV) d.still = true;
+                    });
+                }
+                // bitarna lägger sig platt i stället för att balansera på en kant
+                var lagger = false;
+                skarvor.forEach(function (s) {
+                    if (s.lagg == null || s.kvar || s.lagg >= 1) return;
+                    lagger = true;
+                    s.lagg = Math.min(1, s.lagg + dtv * 4);
+                    va.copy(s.n).applyQuaternion(s.o.quaternion);
+                    var upp = va.y >= 0 ? UPP : UPP.clone().negate();
+                    qa.setFromUnitVectors(va, upp);
+                    qa.slerp(new THREE.Quaternion(), 1 - Math.min(1, dtv * 9));
+                    s.o.quaternion.premultiply(qa);
+                    s.o.position.y += (0.12 + s.tj - s.o.position.y) * Math.min(1, dtv * 9);
+                });
+                if (droppar.visible) {
+                    var still = 0;
+                    dropD.forEach(function (d, k) {
+                        if (d.still) still++;
+                        dum.position.set(d.x, d.y, d.z);
+                        dum.scale.set(d.r, d.still ? d.r * 0.22 : d.r, d.r);
+                        dum.updateMatrix();
+                        droppar.setMatrixAt(k, dum.matrix);
+                    });
+                    droppar.instanceMatrix.needsUpdate = true;
+                    var pr = 9.5 * Math.pow(still / Math.max(1, dropD.length), 0.6);
+                    pol.scale.set(pr, pr, 1);
+                }
+                if ((alla && !lagger && bryt.u > 2) || bryt.u > 9) { bryt.klar = true; blixt.intensity = 0; }
+            }
+
+            // ---- kameran ----
+            var egen = { yaw: 0, pitch: 0 }, oga = V(0, 0, 0), blick = V(0, 0, 0), fas = 1, fran = null;
+            function vyLage() {
+                var smal = cam.aspect < 1.3;
+                if (vyVal === 'topp') return { o: V(smal ? -4 : -7, smal ? 66 : 63, 4.5), b: V(smal ? -4 : -7, 14, 0.8) };
+                return smal ? { o: V(13, 23, 58), b: V(-6, 10.6, 0) } : { o: V(16, 21.5, 50), b: V(-10, 10.0, 0) };
+            }
+            var stilla = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function flyg(direkt) {
+                fran = { o: oga.clone(), b: blick.clone() };
+                egen.yaw = egen.pitch = 0;
+                fas = direkt || stilla ? 1 : 0;
+            }
+            function stallKamera(dt) {
+                var m = vyLage();
+                if (fas < 1) {
+                    fas = Math.min(1, fas + dt / 1.1);
+                    var e = fas * fas * (3 - 2 * fas);
+                    oga.copy(fran.o).lerp(m.o, e); blick.copy(fran.b).lerp(m.b, e);
+                    // behåll avståndet under svängen, så att kameran inte dyker genom glaset
+                    var L0 = fran.o.distanceTo(fran.b), L1 = m.o.distanceTo(m.b), ri = oga.clone().sub(blick).normalize();
+                    oga.copy(blick).addScaledVector(ri, L0 + (L1 - L0) * e);
+                } else { oga.copy(m.o); blick.copy(m.b); }
+                var r = oga.clone().sub(blick), R = r.length();
+                var yaw = Math.max(-1.25, Math.min(1.25, Math.atan2(r.x, r.z) + egen.yaw));
+                var pitch = Math.max(-0.02, Math.min(1.5, Math.asin(r.y / R) + egen.pitch));
+                cam.position.set(blick.x + R * Math.cos(pitch) * Math.sin(yaw), blick.y + R * Math.sin(pitch), blick.z + R * Math.cos(pitch) * Math.cos(yaw));
+                cam.lookAt(blick);
+            }
+
+            // ---- dra för att vrida, klicka på glaset för att knacka ----
+            var drag = null;
+            function vidGlas(e) {
+                var b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+                var a = V(0, 20, 0).project(cam), c = V(0, 9, 0).project(cam);
+                function X(p) { return (p.x + 1) / 2 * b.width; } function Y(p) { return (1 - p.y) / 2 * b.height; }
+                var r = Math.abs(X(V(4.4, 15, 0).project(cam)) - X(V(-4.4, 15, 0).project(cam))) / 2 + 6;
+                return !brustet && Math.abs(x - (X(a) + X(c)) / 2) < r + 4 && y > Math.min(Y(a), Y(c)) - r * 0.7 && y < Math.max(Y(a), Y(c)) + r * 0.7;
+            }
+            canvas.addEventListener('pointerdown', function (e) {
+                if (e.button && e.button !== 0) return;
+                drag = { x: e.clientX, y: e.clientY, id: e.pointerId, glas: vidGlas(e), l: 0 };
+                try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+            });
+            canvas.addEventListener('pointermove', function (e) {
+                if (!drag || e.pointerId !== drag.id) { canvas.style.cursor = vidGlas(e) ? 'pointer' : 'grab'; return; }
+                var dx = e.clientX - drag.x, dy = e.clientY - drag.y, k = 3 / Math.max(260, canvas.clientWidth);
+                drag.x = e.clientX; drag.y = e.clientY; drag.l += Math.abs(dx) + Math.abs(dy);
+                if (drag.l > 6) {
+                    egen.yaw = Math.max(-1.5, Math.min(1.5, egen.yaw - dx * k));
+                    egen.pitch = Math.max(-1.2, Math.min(1.2, egen.pitch + dy * k * 0.8));
+                    kick();
+                }
+            });
+            function slapp(e) {
+                if (!drag || e.pointerId !== drag.id) return;
+                if (e.type === 'pointerup' && drag.glas && drag.l <= 6) knacka();
+                drag = null;
+            }
+            canvas.addEventListener('pointerup', slapp);
+            canvas.addEventListener('pointercancel', slapp);
+
+            var vagSt = 0;
+            function rita(dt) {
+                stegSkarvor(dt);
+                stallKamera(dt);
+                // Randens utslag: Re(z·e^{iψ}) i mm, förstorat och i cm.
+                uA.value = brustet ? 0 : (zr * Math.cos(psi) - zi * Math.sin(psi)) * FORST / 10;
+                uGlod.value = brustet ? 0 : Math.min(1, amp() / G().brott);
+                viloMat.opacity = brustet || vyVal !== 'topp' ? 0 : Math.min(0.75, amp() * 6);
+                // Ljudvågen: skalet når glaset när trycket där är som störst.
+                var mal = tonPa ? 0.14 + 0.66 * (L - 100) / 40 : 0;
+                vagSt += (mal - vagSt) * Math.min(1, dt * 8 + (dt ? 0 : 1));
+                var lam = 34300 / f, n0 = psi / (2 * Math.PI) + 0.25;   // kraften ligger en kvarts period före randens läge vid resonans
+                skalV.forEach(function (s, k) {
+                    var r = DIST + (n0 - Math.floor(n0) + k - 2) * lam;
+                    s.visible = vagSt > 0.004 && r > 5;
+                    if (!s.visible) return;
+                    s.scale.setScalar(r);
+                    s.material.uniforms.st.value = vagSt * Math.min(1, (r - 5) / 5) * Math.max(0, 1 - Math.max(0, r - DIST + 3) / 16);
+                });
+                membran.position.x = tonPa || vagSt > 0.004 ? 0.75 * vagSt / 0.80 * Math.cos(psi + Math.PI / 2 + 2 * Math.PI * DIST / lam) : 0;
+                skedAxel.visible = !!knack;
+                if (knack) {
+                    var u = knack.u, a = u < 0.42 ? 0.5 * (1 - Math.pow(u / 0.42, 2)) : 0.42 * Math.min(1, (u - 0.42) / 0.45);
+                    skedAxel.rotation.z = 0.235 + a;
+                    skedAxel.position.y = YR + 11.9 + (u > 0.75 ? (u - 0.75) * 40 : 0);
+                }
+                renderer.render(sc, cam);
+            }
+            function storlek() {
+                var w = canvas.clientWidth || 664, h = canvas.clientHeight || 400;
+                renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+                renderer.setSize(w, h, false);
+                cam.aspect = w / h;
+                // Håll scenens bredd på smala skärmar
+                cam.fov = cam.aspect < 1.3 ? 34 : 30;
+                cam.updateProjectionMatrix();
+                rita(0);
+            }
+            if ('ResizeObserver' in window) new ResizeObserver(storlek).observe(canvas);
+            else window.addEventListener('resize', storlek);
+            helt();
+            storlek();
+            return {
+                rita: rita, stega: stegSkarvor, spracka: spracka, helt: helt, flyg: flyg,
+                aktiv: function () { return fas < 1 || !!drag || (bryt && !bryt.klar) || vagSt > 0.004; }
+            };
+        }
+    }
+
     var TYPES = { tomtebloss: buildTomtebloss,
                   millikan: buildMillikan, kvarkar: buildKvarkar,
                   elektronstrom: buildElektronstrom,
@@ -31436,7 +32545,7 @@
                   reppuls: buildReppuls, staendevag: buildStaendevag, gitarrton: buildGitarrton,
                   snurrslang: buildSnurrslang, pipton: buildPipton, provror: buildProvror,
                   varmekansla: buildVarmekansla, smaltrace: buildSmaltrace,
-                  blixtljud: buildBlixtljud, ljudmaterial: buildLjudmaterial, tongenerator: buildTongenerator, simsida: buildSimsida,
+                  blixtljud: buildBlixtljud, ljudmaterial: buildLjudmaterial, vinglas: buildVinglas, tongenerator: buildTongenerator, simsida: buildSimsida,
                   vagtank: buildVagtank,
                   hogtalarpar: buildHogtalarpar, vagskillnad: buildVagskillnad,
                   universumsskala: buildUniversumsskala,
